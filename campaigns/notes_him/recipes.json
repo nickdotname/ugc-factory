@@ -2382,6 +2382,82 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "full_ride",
+   "file": "full-ride_s04_notes_him_728167.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "notes_him",
+   "seed": 728167,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "caption": "i don't need therapy i need a parking spot right in front of the store",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "m003",
+    "kind": "self",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_notes_him_618665.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "notes_him",
+   "seed": 618665,
+   "window": [
+    39.07,
+    49.93
+   ],
+   "plan": {
+    "caption": "i don't overthink, i just replay one conversation from tuesday for the rest of the year",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "m033",
+    "kind": "self",
+    "look": "reef",
+    "ink": "white",
+    "face": "tall",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.51,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -2391,7 +2467,6 @@
     "m003",
     "m005",
     "m009",
-    "m010",
     "m014",
     "m015",
     "m019",
@@ -2425,7 +2500,6 @@
     "m090",
     "m097",
     "m100",
-    "m103",
     "m108",
     "m113"
    ],
@@ -2498,9 +2572,9 @@
     "none": 1.0
    },
    "set": {
-    "card": 1.0,
+    "card": 2.0,
     "poster": 0.0,
-    "block": 2.0
+    "block": 1.0
    },
    "paper": {
     "white": 3.0,

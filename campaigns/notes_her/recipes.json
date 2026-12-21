@@ -2348,6 +2348,81 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s05_notes_her_717675.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "notes_her",
+   "seed": 717675,
+   "window": [
+    102.59,
+    110.46
+   ],
+   "plan": {
+    "caption": "me: i'm saving money",
+    "kind": "two-beat",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h005",
+    "kind": "two-beat",
+    "look": "citrus",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.85,
+    "bass": 0.83,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s04_notes_her_686816.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 686816,
+   "window": [
+    95.93,
+    102.48
+   ],
+   "plan": {
+    "caption": "i'm in my soft era but if you test me the hard era is still installed",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h024",
+    "kind": "self",
+    "look": "blush",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.52,
+    "bass": 0.68,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -2371,9 +2446,9 @@
     "none": 1.0
    },
    "set": {
-    "card": 1.0,
+    "card": 2.0,
     "poster": 0.0,
-    "block": 2.0
+    "block": 1.0
    },
    "paper": {
     "white": 3.0,
@@ -2400,7 +2475,6 @@
     "h015",
     "h041",
     "h021",
-    "h027",
     "h025",
     "h014",
     "h036",
@@ -2410,10 +2484,11 @@
     "h073",
     "h074",
     "h039",
-    "h020",
     "h076",
     "h035",
-    "h007"
+    "h007",
+    "h024",
+    "h077"
    ],
    "kind": [
     "song",

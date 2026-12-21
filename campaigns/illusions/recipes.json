@@ -6779,6 +6779,423 @@
    },
    "lyrics_proven": true,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_illusion_162787.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 162787,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "note",
+    "palette": "candy",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "hard",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_illusion_121392.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 121392,
+   "window": [
+    103.65,
+    111.7
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "bike",
+    "palette": "ember",
+    "ask": "which",
+    "phase": "pct",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.43,
+    "bass": 0.53,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_illusion_709055.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 709055,
+   "window": [
+    83.11,
+    92.28
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "shadow",
+    "shape": "helix",
+    "palette": "candy",
+    "ask": "which",
+    "phase": "secs",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.29,
+    "bass": 0.28,
+    "other": 0.94
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_illusion_346448.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 346448,
+   "window": [
+    44.33,
+    50.26
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "pct",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.61,
+    "bass": 0.75,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_illusion_657185.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 657185,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "question": "can you tell / which way it faces? | there was never / a right answer",
+    "flipto": "towards",
+    "seconds": 16.6,
+    "flip_at": 4.63,
+    "second_flip_at": null,
+    "closer_at": 13.0
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ice",
+    "flipto": "towards",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s07_illusion_338017.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 338017,
+   "window": [
+    151.31,
+    159.18
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "shadow",
+    "shape": "chair",
+    "palette": "acid",
+    "ask": "dare",
+    "phase": "pct",
+    "level": "hard",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.25,
+    "drums": 0.86,
+    "bass": 0.76,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s03_illusion_684869.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 684869,
+   "window": [
+    76.79,
+    83.34
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "cube",
+    "palette": "acid",
+    "ask": "sure",
+    "phase": "pct",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.64,
+    "bass": 0.7,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_depth_402874.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "depth",
+   "seed": 402874,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "star",
+    "kind": "dome",
+    "texture": "moss",
+    "repeat": "128",
+    "pulse": "off",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_angle_147370.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "angle",
+   "seed": 147370,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cubes",
+    "orient": "d",
+    "palette": "sand",
+    "turn": "left",
+    "size": "8",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_ghost_258115.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "ghost",
+   "seed": 258115,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "ONLY WHEN / IT MOVES",
+     "PAUSE / ME",
+     "NOTHING / HERE",
+     "NOTTA / PROBLEM"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "moves",
+    "tone": "bone",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_still_706564.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "still",
+   "seed": 706564,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "nothing in this video moves. only the colours change",
+    "trial": true
+   },
+   "knobs": {
+    "cast": "mixed",
+    "tone": "candy",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_lift_855459.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "lift",
+   "seed": 855459,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "rose",
+    "floor": "grid",
+    "way": "left",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {

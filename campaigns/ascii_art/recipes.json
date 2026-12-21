@@ -6977,6 +6977,406 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s07_cover_ascii_485299.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 485299,
+   "window": [
+    156.81,
+    167.72
+   ],
+   "plan": {
+    "window": [
+     156.81,
+     167.72
+    ],
+    "piece": "nighttrain",
+    "band": false,
+    "trial": true,
+    "title": "Night Train",
+    "artist": "Close Quarters",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nighttrain",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.66,
+    "bass": 0.64,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_cover_ascii_863209.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 863209,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "window": [
+     0.42,
+     15.11
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_cover_ascii_560141.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 560141,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "window": [
+     0.36,
+     14.48
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": false,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_cover_ascii_643613.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 643613,
+   "window": [
+    44.67,
+    51.53
+   ],
+   "plan": {
+    "window": [
+     44.67,
+     51.53
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": false,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.39,
+    "bass": 0.84,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_cover_ascii_430782.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 430782,
+   "window": [
+    123.21,
+    129.14
+   ],
+   "plan": {
+    "window": [
+     123.21,
+     129.14
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": true,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.45,
+    "drums": 0.77,
+    "bass": 0.86,
+    "other": 0.7
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_cover_ascii_570393.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 570393,
+   "window": [
+    16.31,
+    23.07
+   ],
+   "plan": {
+    "window": [
+     16.31,
+     23.07
+    ],
+    "piece": "tunnel",
+    "band": false,
+    "trial": false,
+    "title": "Tunnel",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tunnel",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.93,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "suspended",
+   "file": "suspended_s01_cover_ascii_787273.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 787273,
+   "window": [
+    18.63,
+    29.4
+   ],
+   "plan": {
+    "window": [
+     18.63,
+     29.4
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.81,
+    "bass": 0.43,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s06_cover_ascii_956744.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 956744,
+   "window": [
+    120.57,
+    130.41
+   ],
+   "plan": {
+    "window": [
+     120.57,
+     130.41
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.94,
+    "drums": 0.9,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "fixation",
+   "file": "fixation_s01_cover_ascii_814928.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 814928,
+   "window": [
+    12.37,
+    22.35
+   ],
+   "plan": {
+    "window": [
+     12.37,
+     22.35
+    ],
+    "piece": "record",
+    "band": false,
+    "trial": true,
+    "title": "Side A",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "record",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.02,
+    "drums": 0.06,
+    "bass": 0.03,
+    "other": 0.44
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_cover_ascii_385069.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 385069,
+   "window": [
+    140.29,
+    151.75
+   ],
+   "plan": {
+    "window": [
+     140.29,
+     151.75
+    ],
+    "piece": "dragon",
+    "band": false,
+    "trial": false,
+    "title": "Dragon curve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "dragon",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.63,
+    "bass": 0.92,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {

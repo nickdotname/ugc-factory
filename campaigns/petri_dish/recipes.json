@@ -6150,6 +6150,615 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s03-s04_satisfy_440471.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "satisfy",
+   "seed": 440471,
+   "window": [
+    70.15,
+    85.89
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 3.934,
+    "disturb_at": 0.546,
+    "settle": 0.447,
+    "turns": 3.5,
+    "taken": 0,
+    "poured": 0,
+    "seconds": 13.77,
+    "worst_at": 2.07,
+    "full_at": 10.57,
+    "hold_from": 11.77,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "can it repair itself in time?",
+    "s_per_frame": 0.66
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.81,
+    "bass": 0.7,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_satisfy_472869.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 472869,
+   "window": [
+    83.11,
+    96.86
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 4.584,
+    "disturb_at": 1.236,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 275147,
+    "poured": 0,
+    "line": "a visual representation of the healing power of time",
+    "s_per_frame": 0.68,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.26,
+    "bass": 0.3,
+    "other": 0.93
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_satisfy_594689.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "satisfy",
+   "seed": 594689,
+   "window": [
+    137.81,
+    148.34
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 3.51,
+    "disturb_at": 0.893,
+    "settle": 0.447,
+    "turns": 3.5,
+    "taken": 0,
+    "poured": 0,
+    "seconds": 12.3,
+    "worst_at": 2.4,
+    "full_at": 9.17,
+    "hold_from": 10.3,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "back to perfect, or not quite?",
+    "s_per_frame": 0.668
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.79,
+    "bass": 0.15,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_satisfy_853051.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 853051,
+   "window": [
+    52.71,
+    64.78
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 4.024,
+    "disturb_at": 0.566,
+    "settle": 0.55,
+    "turns": 11.0,
+    "taken": 274916,
+    "poured": 0,
+    "seconds": 44.27,
+    "worst_at": 1.33,
+    "full_at": 40.5,
+    "hold_from": 42.27,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will the crater disappear?",
+    "s_per_frame": 0.567
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "long",
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "scoop",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.52,
+    "bass": 0.23,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s08_satisfy_55346.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "satisfy",
+   "seed": 55346,
+   "window": [
+    179.99,
+    190.47
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "turn_s": 4.364,
+    "disturb_at": 0.56,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 0,
+    "poured": 0,
+    "seconds": 13.1,
+    "worst_at": 2.2,
+    "full_at": 9.83,
+    "hold_from": 11.1,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will the spiral smooth out?",
+    "s_per_frame": 0.676
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.62,
+    "bass": 0.5,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_satisfy_332473.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 332473,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 5.34,
+    "disturb_at": 1.333,
+    "settle": 0.447,
+    "turns": 3.0,
+    "taken": 244481,
+    "poured": 0,
+    "line": "back to where it started",
+    "s_per_frame": 0.606
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "foam",
+    "bar": "comb",
+    "disturb": "scoop",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_satisfy_732345.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "satisfy",
+   "seed": 732345,
+   "window": [
+    135.61,
+    149.32
+   ],
+   "plan": {
+    "material": "black",
+    "bar": "comb",
+    "disturb": "pour",
+    "turn_s": 3.429,
+    "disturb_at": 0.456,
+    "settle": 0.55,
+    "turns": 4.0,
+    "taken": 0,
+    "poured": 150000,
+    "seconds": 13.7,
+    "worst_at": 1.6,
+    "full_at": 10.63,
+    "hold_from": 11.7,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "does it heal before the end?",
+    "s_per_frame": 0.681,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "black",
+    "bar": "comb",
+    "disturb": "pour",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_satisfy_577553.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 577553,
+   "window": [
+    59.91,
+    75.11
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "turn_s": 4.342,
+    "disturb_at": 0.671,
+    "settle": 0.447,
+    "turns": 3.0,
+    "taken": 244828,
+    "poured": 0,
+    "seconds": 13.03,
+    "worst_at": 1.43,
+    "full_at": 8.73,
+    "hold_from": 11.03,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "does it heal before the end?",
+    "s_per_frame": 0.546
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.59,
+    "bass": 0.9,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "suspended",
+   "file": "suspended_s02_satisfy_14207.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 14207,
+   "window": [
+    32.99,
+    48.37
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "turn_s": 6.154,
+    "disturb_at": 0.519,
+    "settle": 0.2,
+    "turns": 2.25,
+    "taken": 275786,
+    "poured": 0,
+    "seconds": 13.83,
+    "worst_at": 1.8,
+    "full_at": 9.4,
+    "hold_from": 11.83,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "how long until it is perfect?",
+    "s_per_frame": 0.456,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.68,
+    "bass": 0.29,
+    "other": 0.4
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_turing_9895.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "turing",
+   "seed": 9895,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "coral",
+    "palette": "reef",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_ebru_995497.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "ebru",
+   "seed": 995497,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "stir",
+    "palette": "ocean",
+    "bath": "stone",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_sandart_925683.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "sandart",
+   "seed": 925683,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "palette": "rainbow",
+    "pitch": 72.0,
+    "drag": 77,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -0.892,
+    "done": 7.005,
+    "line": "",
+    "s_per_frame": 0.322,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "rainbow",
+    "line": "none",
+    "opener": "punch",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s05_soapfilm_578048.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "soapfilm",
+   "seed": 578048,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "puff": "kick",
+    "drain": "fast",
+    "puffs": 13,
+    "pop_at_s": 13.62,
+    "line": "the colours are the film's thickness",
+    "s_per_frame": 0.224,
+    "trial": true
+   },
+   "knobs": {
+    "puff": "kick",
+    "drain": "fast",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {

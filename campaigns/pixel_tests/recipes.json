@@ -112,6 +112,33 @@
     "parts",
     "filter"
    ]
+  },
+  "kickgame": {
+   "device": [
+    "plug",
+    "needle",
+    "switch",
+    "fuse"
+   ],
+   "crowd": [
+    "round",
+    "robots",
+    "critters"
+   ],
+   "speed": [
+    "rush",
+    "steady"
+   ],
+   "palette": [
+    "aurora",
+    "crystal",
+    "night"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
+   ]
   }
  },
  "nightly": [
@@ -2786,6 +2813,268 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s02_tests8_933434.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "tests8",
+   "seed": 933434,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "cave",
+    "crt": "false",
+    "opener": "punch",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_tests8_381426.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "tests8",
+   "seed": 381426,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "tests8",
+    "test": "tap",
+    "world": "city",
+    "crt": "true",
+    "opener": "hit",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_tests8_997668.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "tests8",
+   "seed": 997668,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "forest",
+    "crt": "true",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_tests8_212280.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 212280,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "cave",
+    "crt": "true",
+    "opener": "hit",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_oddone_103639.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 103639,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "D7"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "swirl",
+    "palette": "forest",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_oddone_623590.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 623590,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "one of these is off the beat",
+    "answer": "E7"
+   },
+   "knobs": {
+    "kind": "bars",
+    "field": "scatter",
+    "palette": "arcade",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_kickgame_67261.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "kickgame",
+   "seed": 67261,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     25,
+     122,
+     148,
+     484,
+     525,
+     541,
+     556,
+     581
+    ],
+    "final": 612,
+    "traps": [
+     355,
+     403,
+     428,
+     445,
+     468,
+     497,
+     512,
+     570,
+     599
+    ],
+    "levels": [
+     0.0,
+     3.896,
+     10.417
+    ],
+    "half_time": true
+   },
+   "knobs": {
+    "device": "plug",
+    "crowd": "critters",
+    "speed": "rush",
+    "palette": "crystal",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2819,6 +3108,13 @@
    "game": {
     "parts": 3.0,
     "filter": 1.0
+   }
+  },
+  "kickgame": {
+   "duo": {
+    "santa": 2.0,
+    "elf": 2.0,
+    "none": 1.0
    }
   }
  },
@@ -2926,6 +3222,33 @@
    "game": [
     "parts",
     "filter"
+   ]
+  },
+  "kickgame": {
+   "device": [
+    "plug",
+    "needle",
+    "switch",
+    "fuse"
+   ],
+   "crowd": [
+    "round",
+    "robots",
+    "critters"
+   ],
+   "speed": [
+    "rush",
+    "steady"
+   ],
+   "palette": [
+    "aurora",
+    "crystal",
+    "night"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
    ]
   }
  }

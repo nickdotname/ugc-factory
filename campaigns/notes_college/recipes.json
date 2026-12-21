@@ -1934,6 +1934,81 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "full_ride",
+   "file": "full-ride_s02_notes_college_780115.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 780115,
+   "window": [
+    35.25,
+    50.54
+   ],
+   "plan": {
+    "caption": "my resume: proficient in excel, beer pong, and leaving before breakfast",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c039",
+    "kind": "self",
+    "look": "lilac",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "black",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.7,
+    "bass": 0.65,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_notes_college_638608.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 638608,
+   "window": [
+    72.77,
+    80.82
+   ],
+   "plan": {
+    "caption": "you're not a real college kid until you've snuck someone out past the RA at 6am",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c046",
+    "kind": "self",
+    "look": "mint",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "duo": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.78,
+    "bass": 0.28,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -1958,9 +2033,9 @@
     "none": 1.0
    },
    "set": {
-    "card": 1.0,
+    "card": 2.0,
     "poster": 0.0,
-    "block": 2.0
+    "block": 1.0
    },
    "paper": {
     "white": 3.0,
@@ -1977,10 +2052,6 @@
  "offers": {
   "notes_college": {
    "line": [
-    "c017",
-    "c028",
-    "c034",
-    "c037",
     "c039",
     "c043",
     "c046",

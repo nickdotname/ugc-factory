@@ -186,6 +186,36 @@
     "elf",
     "none"
    ]
+  },
+  "fight": {
+   "lineup": [
+    "bfs-dfs-spiral-frontier",
+    "dfs-open-astar-voronoi",
+    "wall-levy-bfs-dfs",
+    "spiral-walk-astar-frontier",
+    "voronoi-wall-open-levy",
+    "open-wall-frontier",
+    "frontier-levy-walk",
+    "bfs-dfs-spiral-walk-levy",
+    "frontier-levy-voronoi-astar-open"
+   ],
+   "shape": [
+    "circle",
+    "square",
+    "ring",
+    "maze",
+    "rocks"
+   ],
+   "start": [
+    "corners",
+    "cross",
+    "scatter"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ]
   }
  },
  "nightly": [
@@ -2976,6 +3006,292 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_race2_480121.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "race2",
+   "seed": 480121,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "24",
+    "theme": "chalk",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "pill",
+    "lanes": "shuffled",
+    "duo": "elf",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_cs_45201.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "cs",
+   "seed": 45201,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "t0": 105.8046,
+    "t1": 116.4884,
+    "beats": 32
+   },
+   "knobs": {
+    "topic": "bigo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_fight_385408.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "fight",
+   "seed": 385408,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.3311,
+    "t1": 112.6922,
+    "beats": 45,
+    "land": 40,
+    "rounds": 5589,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "walk",
+     "levy"
+    ],
+    "winner": "levy",
+    "shares": {
+     "bfs": 0.1517,
+     "dfs": 0.171,
+     "spiral": 0.1202,
+     "walk": 0.1378,
+     "levy": 0.2754
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-walk-levy",
+    "shape": "rocks",
+    "start": "cross",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_fight_312611.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "fight",
+   "seed": 312611,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "t0": 87.3335,
+    "t1": 105.108,
+    "beats": 54,
+    "land": 48,
+    "rounds": 6684,
+    "lineup": [
+     "frontier",
+     "levy",
+     "voronoi",
+     "astar",
+     "open"
+    ],
+    "winner": "open",
+    "shares": {
+     "frontier": 0.1178,
+     "levy": 0.2171,
+     "voronoi": 0.2391,
+     "astar": 0.1253,
+     "open": 0.3006
+    }
+   },
+   "knobs": {
+    "lineup": "frontier-levy-voronoi-astar-open",
+    "shape": "ring",
+    "start": "corners",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_race_10506.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "race",
+   "seed": 10506,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "44",
+    "theme": "synth",
+    "font": "inter",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "maze": "bfs-dfs-astar",
+    "duo": "santa",
+    "opener": "punch",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_race_479374.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "race",
+   "seed": 479374,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "maze": "dijkstra-greedy-astar",
+    "duo": "santa",
+    "opener": "punch",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_race_662789.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "race",
+   "seed": 662789,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "sorts",
+    "beats": "24",
+    "theme": "paper",
+    "font": "montserrat",
+    "grid": "none",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "lineup": "mixed",
+    "bars_look": "dots",
+    "duo": "santa",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -3037,6 +3353,31 @@
     "santa": 2.0,
     "elf": 2.0,
     "none": 1.0
+   }
+  },
+  "fight": {
+   "lineup": {
+    "bfs-dfs-spiral-frontier": 3.0,
+    "dfs-open-astar-voronoi": 3.0,
+    "wall-levy-bfs-dfs": 3.0,
+    "spiral-walk-astar-frontier": 2.0,
+    "voronoi-wall-open-levy": 2.0,
+    "open-wall-frontier": 2.0,
+    "frontier-levy-walk": 1.0,
+    "bfs-dfs-spiral-walk-levy": 1.0,
+    "frontier-levy-voronoi-astar-open": 1.0
+   },
+   "shape": {
+    "circle": 3.0,
+    "square": 1.0,
+    "ring": 1.0,
+    "maze": 2.0,
+    "rocks": 2.0
+   },
+   "start": {
+    "corners": 2.0,
+    "cross": 1.0,
+    "scatter": 1.0
    }
   }
  },
@@ -3225,6 +3566,36 @@
     "santa",
     "elf",
     "none"
+   ]
+  },
+  "fight": {
+   "lineup": [
+    "bfs-dfs-spiral-frontier",
+    "dfs-open-astar-voronoi",
+    "wall-levy-bfs-dfs",
+    "spiral-walk-astar-frontier",
+    "voronoi-wall-open-levy",
+    "open-wall-frontier",
+    "frontier-levy-walk",
+    "bfs-dfs-spiral-walk-levy",
+    "frontier-levy-voronoi-astar-open"
+   ],
+   "shape": [
+    "circle",
+    "square",
+    "ring",
+    "maze",
+    "rocks"
+   ],
+   "start": [
+    "corners",
+    "cross",
+    "scatter"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
    ]
   }
  }

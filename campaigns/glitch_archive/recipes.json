@@ -2922,6 +2922,70 @@
     ]
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_glitch_756711.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "glitch",
+   "seed": 756711,
+   "window": [
+    65.57,
+    77.42
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "source": "space",
+    "mode": "full",
+    "accent": "none",
+    "tone": "natural",
+    "pace": "1",
+    "label": "none",
+    "main": "mosh",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.92,
+    "bass": 0.66,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nasa:ksc_021707_themis_sep",
+    "svs:5616"
+   ],
+   "segments": [
+    [
+     "nasa:ksc_021707_themis_sep",
+     25.8,
+     28.77
+    ],
+    [
+     "svs:5616",
+     29.4,
+     32.37
+    ],
+    [
+     "nasa:ksc_021707_themis_sep",
+     26.33,
+     29.3
+    ],
+    [
+     "nasa:ksc_021707_themis_sep",
+     26.33,
+     29.83
+    ]
+   ],
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {

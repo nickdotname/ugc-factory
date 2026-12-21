@@ -604,6 +604,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s06_notes_date_387259.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "notes_date",
+   "seed": 387259,
+   "window": [
+    120.57,
+    134.34
+   ],
+   "plan": {
+    "caption": "he called me \"wifey material\" while i was leaving at 4am",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d052",
+    "kind": "friend",
+    "look": "flamingo",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.91,
+    "bass": 0.78,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_notes_date_967336.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "notes_date",
+   "seed": 967336,
+   "window": [
+    44.33,
+    53.22
+   ],
+   "plan": {
+    "caption": "i'm in my \"don't text me after you finish\" era",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d025",
+    "kind": "self",
+    "look": "mauve",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "black",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.63,
+    "bass": 0.75,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -642,10 +718,8 @@
     "d049",
     "d051",
     "d052",
-    "d053",
     "d054",
     "d055",
-    "d057",
     "d058",
     "d059",
     "d060",
@@ -719,9 +793,9 @@
     "strong": 2.0
    },
    "set": {
-    "card": 1.0,
+    "card": 2.0,
     "poster": 0.0,
-    "block": 2.0
+    "block": 1.0
    },
    "paper": {
     "white": 3.0,

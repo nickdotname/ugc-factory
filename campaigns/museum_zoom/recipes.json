@@ -3454,6 +3454,188 @@
     "nga:39759"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_spot_236884.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "spot",
+   "seed": 236884,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "work": "cleveland:123149",
+    "changes": [
+     [
+      94,
+      234,
+      64,
+      "clone"
+     ],
+     [
+      127,
+      70,
+      64,
+      "flip"
+     ],
+     [
+      525,
+      401,
+      64,
+      "clone"
+     ],
+     [
+      254,
+      227,
+      64,
+      "flip"
+     ],
+     [
+      535,
+      212,
+      64,
+      "clone"
+     ]
+    ],
+    "seconds": 20.0
+   },
+   "knobs": {
+    "count": "5",
+    "frame": "gilt",
+    "work": "cleveland:123149",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "cleveland:123149"
+   ],
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "fixation",
+   "file": "fixation_s02_zoom_424607.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "zoom",
+   "seed": 424607,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "work": "nga:52452",
+    "dive": "glide",
+    "mark": "none",
+    "wall": "gallery",
+    "tour": "one",
+    "build": "none",
+    "hook": "where",
+    "opener": "punch",
+    "credit": "persistent",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nga:52452"
+   ],
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s07_artplay_414033.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "artplay",
+   "seed": 414033,
+   "window": [
+    156.81,
+    165.54
+   ],
+   "plan": {
+    "play": "reveal",
+    "hook": "how early can you name it?"
+   },
+   "knobs": {
+    "play": "reveal",
+    "work": "nga:45877",
+    "opener": "sweep",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.67,
+    "bass": 0.63,
+    "other": 0.28
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "nga:45877"
+   ],
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_artplay_300625.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "artplay",
+   "seed": 300625,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "play": "puzzle",
+    "hook": "which painting is this?"
+   },
+   "knobs": {
+    "play": "puzzle",
+    "work": "nga:46524",
+    "opener": "punch",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:46524"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -4110,7 +4292,6 @@
     "aic:268693",
     "aic:27992",
     "aic:28862",
-    "aic:30901",
     "aic:4374",
     "aic:4378",
     "aic:4783",
@@ -4152,7 +4333,6 @@
     "cleveland:136911",
     "cleveland:138885",
     "cleveland:140492",
-    "cleveland:141639",
     "cleveland:142315",
     "cleveland:143234",
     "cleveland:144496",
@@ -4186,12 +4366,10 @@
     "nga:1224",
     "nga:1226",
     "nga:30228",
-    "nga:39759",
     "nga:42935",
     "nga:45866",
     "nga:45872",
     "nga:45986",
-    "nga:46578",
     "nga:46652",
     "nga:46657",
     "nga:52178",

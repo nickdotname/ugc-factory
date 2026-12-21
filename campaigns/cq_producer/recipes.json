@@ -23659,6 +23659,191 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_producer_443034.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "producer",
+   "seed": 443034,
+   "window": [
+    168.97,
+    183.78
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Vocals",
+    "steps": [
+     [
+      168.97,
+      [
+       "Vocals"
+      ],
+      "VOCAL ONLY"
+     ],
+     [
+      171.933,
+      [
+       "Drums",
+       "Vocals"
+      ],
+      "+ DRUMS"
+     ],
+     [
+      173.414,
+      [
+       "Bass",
+       "Drums",
+       "Vocals"
+      ],
+      "+ BASS"
+     ],
+     [
+      174.896,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 174.896,
+    "line": "acapella to full song in 6 seconds",
+    "pal": [
+     [
+      255,
+      196,
+      92
+     ],
+     [
+      255,
+      92,
+      120
+     ],
+     [
+      110,
+      170,
+      255
+     ],
+     [
+      90,
+      225,
+      170
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "montserrat",
+    "segs": [
+     [
+      168.97,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "",
+    "hook_angle": "none",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 5,
+    "trial": true
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "0",
+    "first": "Vocals",
+    "punch": "0.03",
+    "caption": "montserrat",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.66,
+    "bass": 0.68,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "full_ride",
+   "file": "full-ride_s03_breakdown_489872.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 489872,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "caption": "Full Ride through a filter, low to high.",
+    "window": [
+     52.41,
+     69.22
+    ],
+    "parts": [
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "stems",
+    "mode": "filter",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      1.53
+     ],
+     [
+      "LOW-PASS",
+      1.53,
+      7.63
+     ],
+     [
+      "HIGH-PASS",
+      7.63,
+      12.23
+     ],
+     [
+      "FULL MIX",
+      12.23,
+      16.8
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "mint",
+    "look": "garage",
+    "order": "drums-bass-vocals",
+    "mode": "filter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",

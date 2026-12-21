@@ -3141,6 +3141,178 @@
    },
    "lyrics_proven": false,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07-s09_stare_741725.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07-s09",
+   "style": "stare",
+   "seed": 741725,
+   "window": [
+    105.89,
+    158.56
+   ],
+   "plan": {
+    "t0": 105.89,
+    "t1": 165.657,
+    "switch": 50.77
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "sunset",
+    "length": "long",
+    "credit": "end",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.5,
+    "bass": 0.52,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s02_hue_387558.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "hue",
+   "seed": 387558,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "rb_violet",
+    "page": "light",
+    "flip": "false",
+    "stripe": "12",
+    "shape": "sphere",
+    "grid": "two",
+    "voice": "off",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_hue_329460.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "hue",
+   "seed": 329460,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "cobalt",
+    "page": "light",
+    "flip": "true",
+    "voice": "off",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "suspended",
+   "file": "suspended_s02_hue_392192.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "hue",
+   "seed": 392192,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "rc_grey",
+    "page": "light",
+    "flip": "false",
+    "stripe": "12",
+    "voice": "off",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s07_measure_140850.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "measure",
+   "seed": 140850,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ponzo",
+    "palette": "chalk",
+    "flip": "false",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
   }
  ],
  "odds": {
@@ -3259,9 +3431,11 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_grey",
+    "ob_grey",
+    "rc_grey",
+    "rg_grey",
+    "yb_grey"
    ],
    "page": [
     "dark",

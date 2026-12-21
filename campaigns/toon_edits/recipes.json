@@ -173,6 +173,23 @@
     "star",
     "tendril",
     "triple"
+   ],
+   "proof": [
+    "thirds",
+    "tenx"
+   ],
+   "curve": [
+    "arch",
+    "ess",
+    "hook",
+    "loop",
+    "swoop",
+    "wave"
+   ],
+   "terms": [
+    "6",
+    "7",
+    "8"
    ]
   }
  },
@@ -6185,6 +6202,113 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_math_728404.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "math",
+   "seed": 728404,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "nines",
+    "theme": "chalk",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "proof": "thirds",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "full_ride",
+   "file": "full-ride_s04_math_664550.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "math",
+   "seed": 664550,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "bezier",
+    "theme": "mono",
+    "font": "inter",
+    "grid": "grid",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "curve": "swoop",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "suspended",
+   "file": "suspended_s05_math_716911.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "math",
+   "seed": 716911,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "basel",
+    "theme": "chalk",
+    "font": "inter",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "terms": "6",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -6442,6 +6566,23 @@
     "star",
     "tendril",
     "triple"
+   ],
+   "proof": [
+    "thirds",
+    "tenx"
+   ],
+   "curve": [
+    "arch",
+    "ess",
+    "hook",
+    "loop",
+    "swoop",
+    "wave"
+   ],
+   "terms": [
+    "6",
+    "7",
+    "8"
    ]
   }
  }

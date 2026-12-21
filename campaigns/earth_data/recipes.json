@@ -5412,6 +5412,308 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_track_403387.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "track",
+   "seed": 403387,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "caption": "one day of the space station",
+    "lon0": -107.33,
+    "lap_frames": 12.86,
+    "seconds": 8.77,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "credit": "end",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_track_615470.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "track",
+   "seed": 615470,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "lon0": -178.02,
+    "lap_frames": 17.19,
+    "seconds": 10.7
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "single",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_track_530100.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "track",
+   "seed": 530100,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "lon0": 95.19,
+    "lap_frames": 26.32,
+    "seconds": 15.53
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_duel_43604.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "duel",
+   "seed": 43604,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "pair": "big_box",
+    "mode": "duel",
+    "reveal": 402,
+    "winner": "walmart",
+    "tally": [
+     42,
+     9
+    ],
+    "seconds": 16.97,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "big_box",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_duel_231605.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "duel",
+   "seed": 231605,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "pair": "dollar",
+    "mode": "duel",
+    "reveal": 496,
+    "winner": "dollar_general",
+    "tally": [
+     36,
+     13
+    ],
+    "seconds": 21.0,
+    "source": "store locators via github.com/stiles/locations, 2024"
+   },
+   "knobs": {
+    "pair": "dollar",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "full_ride",
+   "file": "full-ride_s02_earth_37833.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "earth",
+   "seed": 37833,
+   "window": [
+    33.59,
+    47.35
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "satellites",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "group": "all",
+    "opener": "ticker",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.69,
+    "bass": 0.66,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_earth_666729.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "earth",
+   "seed": 666729,
+   "window": [
+    46.35,
+    53.21
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "quakes",
+    "palette": "paper",
+    "spin": "slow",
+    "hook": "fact",
+    "region": "Port Moresby",
+    "opener": "ticker",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.82,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_earth_36050.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "earth",
+   "seed": 36050,
+   "window": [
+    215.87,
+    221.8
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "daylight",
+    "palette": "marble",
+    "spin": "slow",
+    "hook": "question",
+    "opener": "typed",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.6,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
@@ -5453,11 +5755,10 @@
     "geo": 1.0
    },
    "region": {
-    "world": 12.0,
+    "world": 11.0,
     "Tokyo": 1.0,
     "Los Angeles": 1.0,
     "Anchorage": 1.0,
-    "San Juan": 1.0,
     "Jakarta": 1.0,
     "Athens": 1.0,
     "Istanbul": 1.0,
@@ -5563,7 +5864,6 @@
     "Tokyo",
     "Los Angeles",
     "Anchorage",
-    "San Juan",
     "Jakarta",
     "Athens",
     "Istanbul",

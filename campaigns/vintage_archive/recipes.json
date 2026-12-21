@@ -1377,6 +1377,105 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s02_feel_140571.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "feel",
+   "seed": 140571,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "t0": 46.5972,
+    "t1": 62.335,
+    "beats": 32
+   },
+   "knobs": {
+    "ask": "move",
+    "moves": "pump",
+    "accent": "duo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_feel_692314.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "feel",
+   "seed": 692314,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "t0": 142.08452222222223,
+    "t1": 156.89933703703704,
+    "beats": 40
+   },
+   "knobs": {
+    "ask": "nod",
+    "moves": "pump",
+    "accent": "duo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "prologue",
+   "file": "prologue_s04_bassspot_308905.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "bassspot",
+   "seed": 308905,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "t0": 88.9139,
+    "t1": 104.1866,
+    "beats": 28,
+    "hz": 111.36703491210938
+   },
+   "knobs": {
+    "room": "club",
+    "ask": "hits",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {

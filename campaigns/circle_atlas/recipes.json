@@ -1947,6 +1947,119 @@
    "lyrics_proven": false,
    "series": 46,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_morph_559807.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "morph",
+   "seed": 559807,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "caption": "the same 60 circles draw every country",
+    "countries": [
+     "Mexico",
+     "Finland",
+     "Argentina",
+     "Italy"
+    ],
+    "window": [
+     162.455,
+     174.322
+    ],
+    "seconds": 11.87
+   },
+   "knobs": {
+    "country": "Mexico",
+    "palette": "chalk",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01-s02_reveal_167833.mp4",
+   "song": "notta-problem",
+   "section": "s01-s02",
+   "style": "reveal",
+   "seed": 167833,
+   "window": [
+    25.72,
+    67.67
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Kentucky",
+    "palette": "night",
+    "ask": "when",
+    "finish": "flood",
+    "length": "short",
+    "opener": "none",
+    "credit": "persistent",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.5,
+    "bass": 0.21,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03-s04_reveal_882930.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03-s04",
+   "style": "reveal",
+   "seed": 882930,
+   "window": [
+    86.36,
+    131.05
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Namibia",
+    "palette": "chalk",
+    "finish": "flood",
+    "length": "long",
+    "opener": "typed",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "series": 48,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {

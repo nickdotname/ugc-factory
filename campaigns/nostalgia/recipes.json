@@ -2983,6 +2983,201 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_defrag_956113.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "defrag",
+   "seed": 956113,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "caption": "defragmenting drive C",
+    "moves": 771,
+    "files": 52,
+    "done_s": 13.12,
+    "seconds": 14.83
+   },
+   "knobs": {
+    "look": "rainbow",
+    "files": "many",
+    "words": "none",
+    "credit": "none",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_defrag_958015.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "defrag",
+   "seed": 958015,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "caption": "defragmenting drive C",
+    "moves": 793,
+    "files": 55,
+    "done_s": 12.64,
+    "seconds": 14.33
+   },
+   "knobs": {
+    "look": "rainbow",
+    "files": "many",
+    "words": "none",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_memory_508190.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "memory",
+   "seed": 508190,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "t0": 184.5,
+    "t1": 208.5
+   },
+   "knobs": {
+    "format": "dayarc",
+    "script": "3A",
+    "credit": "none",
+    "duo": "elf",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_memory_895031.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "memory",
+   "seed": 895031,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "t0": 42.02,
+    "t1": 66.02000000000001,
+    "trial": true
+   },
+   "knobs": {
+    "format": "nap",
+    "script": "4B",
+    "credit": "end",
+    "duo": "santa",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_memorytake_154343.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "memorytake",
+   "seed": 154343,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "t0": 1.3438,
+    "t1": 19.1218,
+    "route": [
+     "bedroom",
+     "hallway",
+     "kitchen",
+     "living",
+     "backyard",
+     "street"
+    ],
+    "stunts": [
+     "roll",
+     "loop",
+     "whip",
+     "push",
+     "orbit"
+    ]
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "six",
+    "duo": "elf",
+    "line": "POV: it's the last saturday of summer break",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "menu": {
@@ -3150,6 +3345,39 @@
     "vocals",
     "instrumental"
    ]
+  },
+  "memorytake": {
+   "open": [
+    "bedroom",
+    "hallway",
+    "kitchen"
+   ],
+   "pace": [
+    "five",
+    "six"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
+   ],
+   "line": [
+    "POV: a whole summer day, 2003",
+    "POV: it's the last saturday of summer break",
+    "POV: you're 9 and the day lasts forever",
+    "POV: summer 2004. no phone, no plans",
+    "POV: one day of summer break, start to finish"
+   ],
+   "credit": [
+    "end",
+    "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
   }
  },
  "offers": {
@@ -3303,6 +3531,39 @@
    "duo": [
     "santa",
     "elf",
+    "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
+  },
+  "memorytake": {
+   "open": [
+    "bedroom",
+    "hallway",
+    "kitchen"
+   ],
+   "pace": [
+    "five",
+    "six"
+   ],
+   "duo": [
+    "santa",
+    "elf",
+    "none"
+   ],
+   "line": [
+    "POV: a whole summer day, 2003",
+    "POV: it's the last saturday of summer break",
+    "POV: you're 9 and the day lasts forever",
+    "POV: summer 2004. no phone, no plans",
+    "POV: one day of summer break, start to finish"
+   ],
+   "credit": [
+    "end",
     "none"
    ],
    "audio": [

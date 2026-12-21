@@ -3865,6 +3865,49 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_cover_277322.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "cover",
+   "seed": 277322,
+   "window": [
+    33.71,
+    49.5
+   ],
+   "plan": {
+    "window": [
+     33.71,
+     47.75
+    ],
+    "piece": "wheat_cypresses",
+    "band": false,
+    "trial": false,
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg"
+   },
+   "knobs": {
+    "scene": "wheat_cypresses",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.49,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
