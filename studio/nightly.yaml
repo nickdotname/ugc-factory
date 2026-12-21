@@ -93,6 +93,11 @@ targets:
     paused: true
     per_night: 1
     join: 12
+  - campaign: cq_band       # close__quarters, 2026-12-21: the one-take music video (studio/bandtake_video.py): a school day (hallway, classroom,
+    style: bandtake         # dorm, subway, rooftop) that ends on a stage, the hat duo playing, every sung phrase written in the place. Paused
+    paused: true            # until Dylan has seen the sample; the page stays at one post a day (trial reels). ~20-25 min of render each.
+    per_night: 1
+    join: 22
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
     style: breakdown          # crowd: full mix, drums alone, bass alone, the voice alone, everything back; each part really heard alone
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
@@ -415,6 +420,11 @@ targets:
     style: sides
     per_night: 1
     join: 20
+  - campaign: nick_studio   # 2026-12-21: the till receipt (studio/receipt_video.py): the song as the punchline in a look only this page has.
+    style: receipt          # Paused until Dylan has seen the samples. When it goes live, `sides` above goes to per_night 0: all three band
+    paused: true            # pages carry sides, and this page is meant to look like neither of the others. posts_per_day stays 2.
+    per_night: 1
+    join: 12
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
     per_night: 1               # 4 until 2026-11-25: type videos median ~20; one a day while the account is checked

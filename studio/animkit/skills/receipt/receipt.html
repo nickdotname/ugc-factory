@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Mono';font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Heavy';font-weight:400;src:url(fonts/archivo-black-400-normal.woff2) format('woff2')}
+*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0a0e}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0b0a0e}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// The Loose Change's receipt (2026-12-21): a till printer on a corner-shop counter at night. Everything is a function of
+// time, so frames can be drawn in any order. SPEC.rows = [{k: kind, t: when it is printed (<0: already there), ...}].
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+const SPEC = __SPEC__, DUR = SPEC.dur, W = 1080, H = 1920;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k, sm = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+let sd = 11 + (SPEC.seed || 0) * 13; const rnd = () => { sd = (sd + 0x6D2B79F5) | 0; let t = Math.imul(sd ^ sd >>> 15, 1 | sd); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const rr = (a, b) => a + rnd() * (b - a);
+await Promise.all([document.fonts.load('500 60px Mono'), document.fonts.load('400 60px Heavy')]);
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene(); const camera = new THREE.PerspectiveCamera(30, W / H, .1, 80);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture; scene.environmentIntensity = .32;
+const NIGHTS = { red: ['#ff3b4e', '#ffb03a', '#35d0ff'], green: ['#36e07f', '#ffd24a', '#ff5fa2'], blue: ['#3f7bff', '#ff4fa0', '#ffe07a'], amber: ['#ff9d2e', '#ff4d3d', '#6fe3d2'] };
+const PAL = NIGHTS[SPEC.night] || NIGHTS.red;
+const paint = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+
+// ---------------------------------------------------------------- the shop behind: shelves and signs far out of focus
+const bg = paint(720, 1280, (g, w, h) => {
+  const G = g.createLinearGradient(0, 0, 0, h); G.addColorStop(0, '#15121c'); G.addColorStop(.55, '#241a22'); G.addColorStop(1, '#0c0a0e'); g.fillStyle = G; g.fillRect(0, 0, w, h);
+  g.filter = 'blur(26px)';
+  for (let r = 0; r < 5; r++) { const y = 130 + r * 175; g.fillStyle = 'rgba(255,220,180,.10)'; g.fillRect(0, y + 118, w, 12);
+    for (let x = -20; x < w; x += rr(34, 60)) { g.fillStyle = `hsla(${rr(0, 360)},${rr(35, 75)}%,${rr(28, 52)}%,.75)`; const hh = rr(60, 112); g.fillRect(x, y + 118 - hh, rr(26, 46), hh); } }
+  g.filter = 'blur(3.5px)'; g.lineWidth = 9; g.strokeStyle = PAL[0]; g.shadowColor = PAL[0]; g.shadowBlur = 60; g.beginPath(); g.ellipse(w * .5, 500, 170, 78, 0, 0, 7); g.stroke();
+  g.fillStyle = PAL[1]; g.shadowColor = PAL[1]; g.font = '400 80px Heavy'; g.textAlign = 'center'; for (let i = 0; i < 2; i++) g.fillText('OPEN', w * .5, 529);
+  g.shadowBlur = 0; g.filter = 'blur(5px)'; for (let i = 0; i < 26; i++) { g.globalAlpha = rr(.12, .4); g.fillStyle = PAL[i % 3]; g.beginPath(); g.arc(rr(0, w), rr(0, h * .8), rr(9, 30), 0, 7); g.fill(); } g.globalAlpha = 1;
+});
+const back = new THREE.Mesh(new THREE.PlaneGeometry(11.25, 20), new THREE.MeshBasicMaterial({ map: bg, toneMapped: false })); back.position.set(0, 4.6, -9); back.scale.setScalar(1.06); scene.add(back);
+
+// ---------------------------------------------------------------- the counter and the printer
+const wood = paint(1024, 512, (g, w, h) => { g.fillStyle = '#3a2418'; g.fillRect(0, 0, w, h); for (let i = 0; i < 420; i++) { g.strokeStyle = `rgba(${rr(10, 120)},${rr(10, 60)},${rr(5, 30)},.22)`; g.lineWidth = rr(1, 4); const y = rr(0, h); g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(w * .3, y + rr(-14, 14), w * .6, y + rr(-14, 14), w, y + rr(-8, 8)); g.stroke(); } });
+const counter = new THREE.Mesh(new THREE.BoxGeometry(14, .4, 9), new THREE.MeshPhysicalMaterial({ map: wood, roughness: .3, clearcoat: .7, clearcoatRoughness: .22 })); counter.position.set(0, -.2, 0); counter.receiveShadow = true; scene.add(counter);
+const pr = new THREE.Group(); scene.add(pr);
+const dark = new THREE.MeshPhysicalMaterial({ color: 0x26272d, roughness: .52, clearcoat: .3 }), mid = new THREE.MeshStandardMaterial({ color: 0x3a3c45, roughness: .6 }), black = new THREE.MeshStandardMaterial({ color: 0x050506, roughness: .9 });
+const rb = (w, h, d, r, m, x, y, z) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 5, r), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; pr.add(o); return o; };
+rb(4.3, 1.5, 2.6, .22, dark, 0, .75, -.3); rb(3.95, .34, 1.7, .12, mid, 0, 1.5, -.55); rb(3.62, .1, .3, .04, black, 0, 1.66, 0); rb(3.7, .16, .1, .04, mid, 0, 1.7, .2);
+const label = new THREE.Mesh(new THREE.PlaneGeometry(1.9, .5), new THREE.MeshStandardMaterial({ transparent: true, roughness: .5, map: paint(512, 134, (g, w, h) => { g.fillStyle = PAL[1]; g.beginPath(); g.roundRect(6, 6, w - 12, h - 12, 18); g.fill(); g.fillStyle = '#141014'; g.font = '400 62px Heavy'; g.textAlign = 'center'; g.fillText('NO REFUNDS', w / 2, 90, w - 50); }) })); label.position.set(-.85, .82, 1.012); label.rotation.z = -.035; pr.add(label);
+const led = new THREE.Mesh(new THREE.SphereGeometry(.06, 16, 12), new THREE.MeshBasicMaterial({ color: 0x5dff8a })); led.position.set(1.7, .95, 1.0); pr.add(led);
+const feedBtn = rb(.5, .22, .08, .04, mid, 1.45, .6, 1.0);
+
+// ---------------------------------------------------------------- what is printed
+const CW = 1024, PX = 3.4 / CW;                       // canvas pixels -> world units (the roll is 3.4 wide)
+const ROW = { head: 128, sub: 54, rule: 40, item: 92, total: 116, big: 176, gap: 34, foot: 62, tail: 60 };
+const rows = SPEC.rows.map((r) => ({ ...r, h: r.h || ROW[r.k] })); let acc = 26; for (const r of rows) { r.y = acc; acc += r.h; } const CH = Math.ceil(acc + 30);
+const PAPERS = { white: '#f6f4ee', cream: '#f6ecd2', yellow: '#fbe88f', pink: '#f9cfd8' };
+const paperMap = paint(CW, CH, (g, w, h) => {
+  g.fillStyle = PAPERS[SPEC.paper] || PAPERS.white; g.fillRect(0, 0, w, h); for (let i = 0; i < h * 1.4; i++) { g.fillStyle = `rgba(90,70,60,${rr(0, .05)})`; g.fillRect(rr(0, w), rr(0, h), rr(1, 5), 1); }
+  const ink = '#191a22', M = 56; g.textBaseline = 'alphabetic';
+  const fit = (t, font, size, max) => { let s = size; do { g.font = font.replace('$', s); s -= 2; } while (g.measureText(t).width > max && s > 20); return s + 2; };
+  for (const r of rows) { const b = r.y + r.h; g.fillStyle = ink; g.textAlign = 'center';
+    if (r.k === 'head') { fit(r.text, '400 $px Heavy', 92, w - 2 * M); g.fillText(r.text, w / 2, b - 26); }
+    if (r.k === 'sub') { g.font = '500 38px Mono'; g.fillText(r.text, w / 2, b - 16); }
+    if (r.k === 'rule') { g.font = '500 38px Mono'; g.fillText('-'.repeat(40), w / 2, b - 12, w - 2 * M); }
+    if (r.k === 'item') { g.font = '500 58px Mono'; g.strokeStyle = ink; g.lineWidth = 1.6; const s = 58; g.textAlign = 'left'; g.fillText(r.what, M, b - 26); g.strokeText(r.what, M, b - 26); g.textAlign = 'right'; g.fillText(r.how, w - M, b - 26); g.strokeText(r.how, w - M, b - 26); }
+    if (r.k === 'total') { g.fillRect(M - 16, r.y + 8, w - 2 * M + 32, r.h - 16); g.fillStyle = '#f8f6f0'; g.font = '400 70px Heavy'; g.textAlign = 'left'; g.fillText('TOTAL', M + 14, b - 33); g.textAlign = 'right'; g.fillText(r.text || '', w - M - 14, b - 33); }
+    if (r.k === 'big') { g.save(); g.font = '400 100px Heavy'; const tw = g.measureText(r.text).width, sx = Math.min(2.0, (w - 2 * M) / tw), sy = r.h * .0106; g.translate(w / 2, b - 20); g.scale(sx, sy); g.fillText(r.text, 0, 0); g.restore(); }
+    if (r.k === 'foot') { g.font = '500 40px Mono'; g.fillText(r.text, w / 2, b - 16, w - 2 * M); }
+  }
+  // the thermal head's faint bands, and the torn edge along the top
+  for (let y = 0; y < h; y += 7) { g.fillStyle = 'rgba(246,244,238,.10)'; g.fillRect(0, y, w, 1.5); }
+  g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, 0); for (let x = 0; x <= w; x += 16) g.lineTo(x, (x / 16) % 2 ? 0 : 12); g.lineTo(w, 0); g.fill();
+});
+const NS = 90, geo = new THREE.PlaneGeometry(3.4, 1, 12, NS), paperMat = new THREE.MeshStandardMaterial({ map: paperMap, roughness: .82, side: THREE.DoubleSide, alphaTest: .5, envMapIntensity: .7, emissive: 0xffffff, emissiveMap: paperMap, emissiveIntensity: .1 });
+const paper = new THREE.Mesh(geo, paperMat); paper.castShadow = true; scene.add(paper);
+const FEED = .1;
+const START = rows.filter((r) => r.t < 0).reduce((a, r) => a + r.h, 26);
+const LIP = 48;                                            // the slot's lip hides this much of the strip
+function printed(t) { let L = START + LIP; for (const r of rows) if (r.t >= 0) L += r.h * sm(r.t - FEED, r.t + .01, t); return L; }      // canvas pixels out of the slot; a row is out as its word is sung
+const LAST = rows[rows.length - 1].t;
+function shape(L, t, lift) {                               // the strip from the slot (s = 0) to its torn end (s = L): up, leaning back a little, its end curling over
+  const p = geo.attributes.position, uv = geo.attributes.uv, N = NS + 1, len = L * PX; let y = 1.66, z = .06, ds = len / NS; const pts = [];
+  const jolt = Math.exp(-14 * Math.max(0, t - lastFeed(t))) * .05;
+  for (let i = 0; i < N; i++) { const s = i * ds, u = s / 7.2, th = -.10 - .02 * Math.sin(t * 1.3 + s * .5) - jolt * u + .16 * u * u * u + .9 * Math.pow(clamp((s - (len - .5)) / .5, 0, 1), 2) * .5; pts.push([y, z, th, s]); y += Math.cos(th) * ds; z += Math.sin(th) * ds; }
+  for (let i = 0; i < N; i++) { const j = NS - i, [yy, zz, , s] = pts[j]; for (let k = 0; k <= 12; k++) { const q = i * 13 + k, x = (k / 12 - .5) * 3.4; p.setXYZ(q, x, yy, zz + .035 * Math.pow(x / 1.7, 2) * Math.min(1, s)); uv.setXY(q, k / 12, 1 - Math.min(CH - 2, L - s / PX) / CH); } }
+  p.needsUpdate = uv.needsUpdate = true; geo.computeVertexNormals();
+  paper.position.set(lift * 1.2, lift * 13, lift * 2); paper.rotation.z = -lift * .5;
+}
+function lastFeed(t) { let a = -9; for (const r of rows) if (r.t >= 0 && r.t <= t && r.t > a) a = r.t; return a; }
+
+// ---------------------------------------------------------------- the loose change: coins landing round the printer on the kicks
+const coinTex = (big, col) => paint(256, 256, (g, w) => { g.fillStyle = col; g.fillRect(0, 0, w, w); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 7; g.beginPath(); g.arc(128, 128, 112, 0, 7); g.stroke(); g.fillStyle = 'rgba(0,0,0,.42)'; g.font = '400 118px Heavy'; g.textAlign = 'center'; g.fillText(big, 131, 173); g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText(big, 126, 168); });
+const KINDS = [['25', '#c9ccd3', .25], ['10', '#d4d6dc', .18], ['5', '#bfc2c9', .22], ['1', '#c77a45', .19]].map(([n, c, r]) => { const f = new THREE.MeshPhysicalMaterial({ map: coinTex(n, c), metalness: .85, roughness: .3 }), e = new THREE.MeshPhysicalMaterial({ color: c, metalness: .9, roughness: .35 }); return { g: new THREE.CylinderGeometry(r, r, .055, 40), m: [e, f, f], r }; });
+const coins = [], spots = [];
+(SPEC.coins || []).forEach((t0, i) => { const K = KINDS[Math.floor(rnd() * 4)], side = i % 2 ? 1 : -1; let x, z, tries = 0;
+  do { x = side * rr(.1, 1.95); z = rr(.5, .82); } while (spots.some((s) => Math.hypot(s[0] - x, s[1] - z) < .36) && ++tries < 30); spots.push([x, z]);
+  const m = new THREE.Mesh(K.g, K.m); m.castShadow = m.receiveShadow = true; scene.add(m); coins.push({ m, t0, x, z, y: 1.53 + (tries >= 30 ? .055 : 0), vx: rr(-.5, .5), sp: rr(9, 15), yaw: rr(0, 6.3), ax: rr(0, 6.3) }); });
+function coinAt(c, t) { const a = t - c.t0; c.m.visible = a > -.45; if (!c.m.visible) return;            // t0 is the moment it lands
+  if (a < 0) { c.m.position.set(c.x - c.vx * a * -.6, c.y + 26 * a * a * .5 + -a * 6, c.z); c.m.rotation.set(a * c.sp, c.yaw, a * c.sp * .7); return; }
+  const b = a < .26 ? .34 * Math.sin(Math.PI * a / .26) : a < .42 ? .1 * Math.sin(Math.PI * (a - .26) / .16) : 0, w = .5 * Math.exp(-6 * a);
+  c.m.position.set(c.x, c.y + b + .2 * w * .3, c.z); c.m.rotation.set(w * Math.sin(a * 34 + c.ax), c.yaw + a * 5 * Math.exp(-3 * a), w * Math.cos(a * 34 + c.ax)); }
+
+// ---------------------------------------------------------------- light
+const key = new THREE.SpotLight(0xffe6c8, 150, 30, .62, .6, 2); key.position.set(-3.2, 10.5, 6.5); key.target.position.set(0, 2.6, 0); key.castShadow = true; key.shadow.mapSize.set(1536, 1536); key.shadow.bias = -.0004; key.shadow.radius = 5; scene.add(key, key.target);
+const sign = new THREE.PointLight(PAL[0], 40, 16, 1.8); sign.position.set(4.2, 5.4, 1.2); scene.add(sign); const sign2 = new THREE.PointLight(PAL[2], 26, 14, 1.8); sign2.position.set(-4.2, 2.2, 2.2); scene.add(sign2);
+const env = (list, t, k) => { let e = 0; for (const h of list || []) if (h <= t) e = Math.max(e, Math.exp(-k * (t - h))); return e; };
+
+function renderAt(t) {
+  t = clamp(t, 0, DUR); const hit = SPEC.hit, k = env(SPEC.kicks, t, 11), s = env(SPEC.snares, t, 9), on = sm(hit - .04, hit + .08, t);
+  const tear = SPEC.tear, lift = t > tear ? Math.pow(clamp((t - tear) / .34, 0, 1), 2) : 0, again = t > tear + .30;
+  if (again) shape((START + LIP) * sm(tear + .30, DUR - .03, t), t, 0); else shape(printed(t), t, lift);        // torn off; the next one feeds out: frame 0
+  coins.forEach((c) => coinAt(c, t));
+  if (t > tear) coins.forEach((c) => { if (c.t0 >= 0) { const f = sm(tear, tear + .3, t); c.m.position.z += 1.5 * f; c.m.position.y -= 3 * f * f; } });      // swept off, so the loop starts clean
+  const push = sm(0, hit, t), L = printed(t) * PX, big = SPEC.dur > 0 ? on * (1 - lift) : 0;
+  const FAR = Math.max(1, (printed(DUR) * PX) / 5.5), far = lerp(1, FAR, sm(0, .55, (L - 2.6) / Math.max(.1, FAR * 5.5 - 2.6)));   // a long receipt: the camera backs off as it grows
+  const cy = lerp(4.05, 4.0, push), look = lerp(3.92, 3.86, push);
+  camera.fov = lerp(30.5, 29.2, push) - 2.4 * on * (t < tear ? 1 : 1 - lift) - .35 * k; camera.position.set(.22 * Math.sin(t * .55) + .02 * s * Math.sin(t * 90), cy + 1.35 - .5 * big + 1.1 * (far - 1), 13.6 * far); camera.lookAt(0, look - .28 * big + 2.6 * (far - 1), .2); camera.rotation.z += .006 * Math.sin(t * .8) + .008 * s * (Math.floor(t * 2) % 2 ? 1 : -1); camera.updateProjectionMatrix();
+  sign.intensity = 40 * (.75 + .75 * k + .5 * on); sign2.intensity = 26 * (.7 + .9 * s); back.material.color.setScalar(.85 + .3 * k + .18 * on);
+  key.intensity = 150 * (1 + .1 * k); const fe = t - lastFeed(t); led.material.color.set(fe < .12 ? 0xffffff : 0x3dd46a); pr.position.y = fe < .1 && fe >= 0 ? .012 * Math.sin(fe * 200) : 0;
+  renderer.render(scene, camera);
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script></div></body></html>
