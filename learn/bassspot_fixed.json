@@ -1,0 +1,1 @@
+{"knobs": {"room": "club", "ask": "spot"}, "menu": {"room": ["club", "basement", "hall"], "ask": ["spot", "stand", "hits"]}, "weights": {"room": {"club": 2.0, "basement": 1.0, "hall": 1.0}, "ask": {"spot": 3.0, "stand": 1.0, "hits": 1.0}}, "plan": {"t0": 40.4945, "t1": 55.7058, "beats": 36, "hz": 37.85133361816406}}
