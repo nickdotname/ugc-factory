@@ -1180,6 +1180,11 @@
 "followers": 95,
 "follows": 51,
 "media": 58
+},
+"2026-12-21": {
+"followers": 144,
+"follows": 51,
+"media": 60
 }
 },
 "him_ig": {
@@ -1282,6 +1287,11 @@
 "followers": 57,
 "follows": 51,
 "media": 61
+},
+"2026-12-21": {
+"followers": 59,
+"follows": 51,
+"media": 63
 }
 },
 "illusions_ig": {
@@ -1384,6 +1394,11 @@
 "followers": 269,
 "follows": 255,
 "media": 130
+},
+"2026-12-21": {
+"followers": 300,
+"follows": 255,
+"media": 136
 }
 },
 "lowpoly_ig": {
@@ -1929,6 +1944,11 @@
 "followers": 23,
 "follows": 9,
 "media": 49
+},
+"2026-12-21": {
+"followers": 22,
+"follows": 9,
+"media": 52
 }
 },
 "petri_ig": {
@@ -3024,6 +3044,11 @@
 "followers": 93,
 "follows": 74,
 "media": 0
+},
+"2026-12-21": {
+"followers": 166,
+"follows": 80,
+"media": 4
 }
 },
 "zoom_ig": {
@@ -3139,5 +3164,5 @@
 }
 }
 },
-"updated": "2026-12-21T03:31:57.408675Z"
+"updated": "2026-12-21T11:01:42.485463Z"
 }
