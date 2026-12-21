@@ -3393,6 +3393,125 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "talk",
+   "file": "talk_s07_sides_817123.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "sides",
+   "seed": 817123,
+   "window": [
+    139.77,
+    157.47
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     141.02,
+     166.6
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -1.4,
+     "bass": 7.0
+    }
+   },
+   "knobs": {
+    "skin": "garage",
+    "palette": "dusk",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.31,
+    "drums": 0.84,
+    "bass": 0.68,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-21",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_type_372608.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "type",
+   "seed": 372608,
+   "window": [
+    110.27,
+    121.73
+   ],
+   "plan": null,
+   "knobs": {
+    "layout": "block",
+    "palette": "magenta",
+    "font": "fraunces",
+    "motion": "block",
+    "texture": "photocopy",
+    "echo": "none",
+    "flip": "line",
+    "opener": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.66,
+    "bass": 0.77,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -3690,10 +3809,9 @@
     "sprouts"
    ],
    "palette": [
-    "candy",
-    "ember",
-    "royal",
-    "siren"
+    "dusk",
+    "mint",
+    "sodium"
    ],
    "egg": [
     "right",

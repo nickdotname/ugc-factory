@@ -1,11 +1,4 @@
 {
- "2026-12-14": {
-  "ascii": 2,
-  "dc": 1,
-  "direct": 1,
-  "other": 4,
-  "psy": 1
- },
  "2026-12-15": {
   "direct": 8,
   "earth": 1,
@@ -49,6 +42,9 @@
  },
  "2026-12-20": {
   "direct": 5
+ },
+ "2026-12-21": {
+  "lowpoly": 2
  },
  "last": {
   "8bit": {
@@ -105,7 +101,7 @@
   },
   "lowpoly": {
    "app": "browser",
-   "at": "2026-12-13T12:26:41.350Z"
+   "at": "2026-12-21T06:43:51.541Z"
   },
   "nostalgia": {
    "app": "browser",
@@ -147,21 +143,20 @@
  "out": {},
  "week": {
   "8bit": 1,
-  "ascii": 6,
+  "ascii": 4,
   "cinema": 2,
   "date": 1,
-  "dc": 1,
-  "direct": 38,
+  "direct": 37,
   "earth": 1,
   "glitch": 1,
   "her": 1,
   "him": 2,
   "illusions": 1,
+  "lowpoly": 2,
   "notes": 2,
-  "other": 9,
+  "other": 5,
   "petri": 3,
   "physics": 1,
-  "psy": 1,
   "tinycode": 6,
   "toon": 2
  }
