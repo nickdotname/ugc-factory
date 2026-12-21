@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:33:06.461252Z",
+  "generated_at": "2026-12-21T12:00:53.751435Z",
   "items": [
     {
       "id": "bda3aa42-7524-48a9-85ae-6a42721a4b6c",
@@ -475,6 +475,51 @@
         "kw": "line"
       },
       "cover_at_ms": 11000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a1e51205-3824-4915-9036-c3d0b22b45a2",
+      "scheduled_for": "2026-12-21T21:51:42.857142-05:00",
+      "rendered_at": "2026-12-21T12:00:53.751435Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-21/a1e51205-3824-4915-9036-c3d0b22b45a2.mp4",
+      "caption": "this is why your code is slow\n[sorting visualized] [algorithms] [coding] [computer science]\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.325,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
       "posts": [],
       "captions": {},
       "titles": {},
