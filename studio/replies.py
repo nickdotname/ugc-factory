@@ -70,6 +70,21 @@ TOKENS = {'races_ig': 'IG_TOKEN_2', 'tests8_ig': 'IG_TOKEN_3', 'notes_ig': 'IG_T
 OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change'}
 BAND = {'close_quarters_ig'}            # the band's own account doesn't tag itself
 
+
+OUR_IDS = {i for i, _ in ACCOUNTS.values()}
+
+
+def ours(c, uid=None):
+    """True when a comment was written by one of our accounts, or its author can't be told (2026-12-20, Dylan: "some
+    of the accounts are now replying to themselves"): tokens from Instagram Login can return comments with no
+    `username`, so the page's own song-credit comment looked like a stranger's and the model thanked it. The author is
+    read from `username` and from `from` {id, username}; a comment with neither is left alone."""
+    f = c.get('from') or {}
+    name = str(c.get('username') or f.get('username') or '').lower()
+    fid = str(f.get('id') or '')
+    if not name and not fid: return True
+    return name in OURS or fid in OUR_IDS or (uid is not None and fid == str(uid))
+
 PER_RUN, PER_HOUR, PER_DAY = 10, 30, 200  # 2026-12-17 evening (Dylan: "make sure gpt is responding to all comments"); was 6, 15, 80. replies per account (2026-12-17, Dylan: "why only 10, there's more comments"; was 3, 6, 30)
 AI_SHARE = 1.0                          # every comment goes to the model (it still SKIPs spam, hate, bots); was 0.6
 AI_PER_HOUR, AI_PER_DAY = 30, 200       # was 12, 70; model-written replies per account (was 3, 12) (also count against PER_HOUR / PER_DAY)
@@ -329,7 +344,7 @@ def run(dry=False, now=None):
     s = load_state()
     if s.get('v', 1) < 3: s['done'] = {}; s['seen'] = {}; s['v'] = 3   # 2026-12-17: a second look at everything passed over (v2: before the model key worked; v3: posts past the newest 25, comments past 50, a 7-day age limit, and model replies dropped before the fallback thanks). Comments we already answered are recognised by our reply under them.
     prune(s, now); titles = song_titles(); sent_total = 0; live = set(); pages = page_tokens()
-    read_accounts = read_posts = read_comments = 0; skipped = []     # for the one-line summary the publish log shows
+    read_accounts = read_posts = read_comments = own_seen = 0; skipped = []     # for the one-line summary the publish log shows
     shared_dead = False                                              # the shared IG_TOKEN was refused this run
     for account, (uid, handle) in ACCOUNTS.items():
         own = TOKENS.get(account)
@@ -353,7 +368,7 @@ def run(dry=False, now=None):
             mid, n = str(m['id']), int(m.get('comments_count') or 0)
             if now - when(m['timestamp']) > POST_AGE or n == 0 or s['seen'].get(mid) == n: continue
             try:
-                comments = graph_all('%s/comments' % mid, token, most=500, fields='id,text,username,timestamp,replies{username}', limit=50)
+                comments = graph_all('%s/comments' % mid, token, most=500, fields='id,text,username,from,timestamp,replies{username,from}', limit=50)
             except NoPermission as exc:
                 print('no permission to read comments on %s: %s\n-> the %s needs instagram_manage_comments' % (handle, exc, own or 'IG_TOKEN'))
                 skipped.append(handle); shared_dead = shared_dead or not own; break     # this account only (2026-12-17: it used to stop every page)
@@ -363,8 +378,10 @@ def run(dry=False, now=None):
             held = False                                                       # a question left for a later run (over the cap)
             for c in sorted(comments, key=lambda c: c.get('timestamp', '')):
                 cid = str(c['id'])
-                if cid in s['done'] or str(c.get('username', '')).lower() in OURS: continue
-                if any(str(r.get('username', '')).lower() in OURS for r in (c.get('replies') or {}).get('data', [])):
+                if cid in s['done']: continue
+                if ours(c, uid):                                               # our own comment (the song credit, an earlier reply)
+                    own_seen += 1; s['done'][cid] = now.isoformat(); continue
+                if any(ours(r, uid) for r in (c.get('replies') or {}).get('data', [])):
                     s['done'][cid] = now.isoformat(); continue                 # we already answered it (by hand or earlier)
                 if now - when(c['timestamp']) > MAX_AGE:
                     s['done'][cid] = now.isoformat(); continue                 # too old: never looked at again
@@ -399,8 +416,8 @@ def run(dry=False, now=None):
         live.update(str(m['id']) for m in media)
     if live: s['seen'] = {k: v for k, v in s['seen'].items() if k in live}   # posts that dropped out of the last 25
     save(s, dry)
-    print('replies: read %d posts on %d of %d accounts, looked at %d new comments, %s %d (%d model-written%s)%s' % (
-        read_posts, read_accounts, len(ACCOUNTS), read_comments, 'would answer' if dry else 'answered', sent_total, ai_sent,
+    print('replies: read %d posts on %d of %d accounts, looked at %d new comments (%d our own, skipped), %s %d (%d model-written%s)%s' % (
+        read_posts, read_accounts, len(ACCOUNTS), read_comments, own_seen, 'would answer' if dry else 'answered', sent_total, ai_sent,
         '' if key else ', no OPENAI_API_KEY',
         '; skipped %s' % ', '.join(skipped) if skipped else ''))
     return sent_total
