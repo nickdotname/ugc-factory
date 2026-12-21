@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T09:39:37.371262Z",
+  "generated_at": "2026-12-21T11:37:10.722038Z",
   "items": [
     {
       "id": "325d1cc6-460b-4320-921c-b455a445cd47",
@@ -36,6 +36,96 @@
       "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f3b526fa-74c3-43c3-bab6-c71d2f48ba37",
+      "scheduled_for": "2026-12-21T16:32:00-05:00",
+      "rendered_at": "2026-12-21T11:37:10.722038Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-21/f3b526fa-74c3-43c3-bab6-c71d2f48ba37.mp4",
+      "caption": "the real border, traced by nothing but spinning circles\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.458,
+        "anchor_y": 0.721,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b2191f68-9978-44cf-acfb-8cf6211eb03b",
+      "scheduled_for": "2026-12-21T20:12:00-05:00",
+      "rendered_at": "2026-12-21T11:37:10.722038Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-21/b2191f68-9978-44cf-acfb-8cf6211eb03b.mp4",
+      "caption": "the same outline nine times, each with twice as many circles as before\nfourier series · epicycles · math animation · maps\n🎧 Won't Be the Same Again – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.458,
+        "anchor_y": 0.487,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 17500,
       "posts": [],
       "captions": {},
       "titles": {},
