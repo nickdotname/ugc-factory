@@ -66,7 +66,7 @@ accounts:
   names: [illusions_ig]
 
 posting:
-  posts_per_day: 12 # 2026-12-19 experiments: + 1 illusion (1.62x, n=115). Was 11: 2026-12-16: motion retired (-2). Was 13: # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").           # 2026-12-15 (evening): + 1 still + 1 lift, the two reels Dylan sent rebuilt; he saw the samples ("They're all good"). 10 earlier that day: + 1 ghost (words hidden in noise, a trial reel). 9 the same day: + 1 for the motion illusion (3 a night, trending). 8 from the 2026-12-14 audit: illusion 6 + depth 1 + angle 1 (trials). 6 from 12-06 held ~1,760 median and took the week from 60k to 76k views; 8 in 12-23 NY is one every ~82 min
+  posts_per_day: 9 # 2026-12-21: 9 (was 12). The 11 h window holds posts an hour apart, so 12-13 a day booked every second slot (6-7 went out); 9 is one every 73 min, and pages were at 9-11 just before Instagram's 12-19 restrictions. 2026-12-19 experiments: + 1 illusion (1.62x, n=115). Was 11: 2026-12-16: motion retired (-2). Was 13: # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").           # 2026-12-15 (evening): + 1 still + 1 lift, the two reels Dylan sent rebuilt; he saw the samples ("They're all good"). 10 earlier that day: + 1 ghost (words hidden in noise, a trial reel). 9 the same day: + 1 for the motion illusion (3 a night, trending). 8 from the 2026-12-14 audit: illusion 6 + depth 1 + angle 1 (trials). 6 from 12-06 held ~1,760 median and took the week from 60k to 76k views; 8 in 12-23 NY is one every ~82 min
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 24   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
@@ -163,7 +163,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {illusion: 7, depth: 1, angle: 1, ghost: 1, still: 1, lift: 1}   # 2026-12-14: the two trial styles get one slot each and no more
+  style_quota: {illusion: 4, depth: 1, angle: 1, ghost: 1, still: 1, lift: 1}   # 2026-12-14: the two trial styles get one slot each and no more
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

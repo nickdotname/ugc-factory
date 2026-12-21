@@ -467,3 +467,30 @@ The clock's own cron (`17 */2 * * *`) did not fire either: the 08:20 run ended a
 14:10 to 16:05 (no posts were due in that gap). Restarted by hand at 16:05; `clock.yml` now starts its next run as
 its last step (`if: always()`), held by the `clock` concurrency group until the current one ends, so the backup
 clock no longer depends on GitHub's cron while the Worker is down.
+
+## A slot grid tighter than the hour gap books every second slot (2026-12-21)
+Top-up keeps an account's posts an hour apart. 13 a day in a 12:00-23:00 window is a slot every 51 minutes, so each slot was
+too close to the one before and every second one was thrown away: petri 6-7 of 13, physics 7 of 13, illusions 6 of 12, 100-110
+minutes apart. It looked like a queue-size limit; raising `posting.max_buffer_queue` (#489) changed nothing, because the
+fan-out top-up only read the account's own cap (10). Now `_slots_a_day` never makes a grid finer than the gap and
+`tests/test_booking_slots.py` fails when a live page asks for more than its window holds.
+In the same place: a clip was tried against the first open slot only, and any later booking of its subject blocked it, so
+ascii.terminal.dreams booked 0 of 16 waiting clips and physics 1 of 19. `_match_slots` fills slot by slot.
+
+## The learner's scores were off by half a point for five days (2026-12-16 to 12-21)
+The change that ranked trials among trials added the "no figure" half point to every normal reel on top of its rank, so the
+average score was 0.92 instead of 0.5. nightly's dice (`thompson`) read that as "everything with posts is a sure winner" and
+stopped trying new options, and four posts were enough to retire an ordinary one. The trial list held Instagram media ids while
+posts are filed under outbox ids, so no trial was ever seen as one. Check: the mean of `stats` in `studio/weights.json`
+is about 0.5 on every page, and EXPERIMENTS.md has `trial` rows.
+
+## Views come in two sizes (2026-12-21)
+1,456 posts, 11-27 to 12-19: most stop at 100-250 views, about a quarter go on to 1,000-3,000, few land in between. Which side a
+post falls on follows its style (18% of the variation inside a page, 4% expected by chance) and its subject, not the hour, the gap
+since the last post, or whether it was a trial (none beyond chance). So count how many posts were sent on (over 800), not only the
+median: on five posts the median of an ordinary style reads 150 or 1,600 by luck. EXPERIMENTS.md now shows both.
+
+## A page answered itself after a rename (2026-12-19 to 12-21)
+Of the pages' newest 25 posts, only sonic.dancer and math.explainer had replied to their own song credit (4 each): both had been
+renamed and `studio/replies.py` ACCOUNTS still had the old handles. #485 (author id) ended it (last one 01:0x UTC on 12-21, none
+since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` in dash_data.py and `handle:` in accounts.yaml.

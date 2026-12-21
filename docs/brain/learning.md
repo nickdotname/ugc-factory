@@ -9,6 +9,7 @@ Back to [[README]].
 3. **Scores.** `studio/learn.py` ranks each post within its campaign on the signals Instagram ranks Reels by
    (completion carries the most weight), joins it to its recipe, and writes per-option statistics and per-song /
    per-section weights to `studio/weights.json`, retiring options that keep losing.
+   A page read only through public figures ([[playbooks/insights-tokens]]) is ranked on views 80% and likes per view 20%.
 4. **Choosing.** `studio/nightly.py` picks songs and sections (fewest videos first, weighted by what gets watched),
    then knobs by Thompson sampling over those statistics; 20% of videos (`EXPLORE`) are left entirely to chance so
    new looks keep getting tried. `--set k=v` forces a look for a run (try a new format now).
