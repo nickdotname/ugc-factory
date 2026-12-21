@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Style `spirit` (@psychedelic.station, 2026-12-20, paused until Dylan has seen the sample): the duo, Red in the Santa
-hat and Blue in the elf hat, on their couch at night, talking with a huge spirit face that has appeared in the room
-during the trip. A quiet, funny, kind two-way conversation: a sculpted face with big eyes that blink and look at whoever
-is talking, brows that move with the mood, a mouth that moves on the voice's word timings, a mane of thousands of
-flowing strands that breathes; hard cuts close-up to close-up on who speaks (a wide to open, a big close-up on the
-turn), italic subtitles low on screen one phrase at a time, an end card with the episode's title and the song (OWN_CREDIT).
+"""Style `spirit` (@psychedelic.station, 2026-12-20): the duo, Red in the Santa hat and Blue in the elf hat, at night,
+talking with a spirit that has come to them during the trip: what it is (a fur face, a mushroom, an old tree, the moon, a
+cactus, a jellyfish, a frog) and where they sit (their living room, a forest clearing, the desert at dusk, a city rooftop,
+a lake dock, a crystal cave, a beach) are knobs, so consecutive posts look different. A quiet, funny, kind two-way
+conversation: the being has big eyes that blink and look at whoever is talking, brows that move with the mood, a mouth
+that moves on the voice's word timings, and its own idle motion; hard cuts close-up to close-up on who speaks (a wide to
+open, a big close-up on the turn), italic subtitles low on screen one phrase at a time, an end card with the episode's
+title and the song (OWN_CREDIT).
 After a reference reel Dylan sent ("Chris and Cal"): the idea only; our scripts, characters, room and creature.
 
 Every line is voiced by Kokoro (studio/voice.py), one voice per character; the song is ducked 15 dB under the speech and
@@ -12,8 +14,12 @@ its singer muted under the words (voice.mix with the stems). No voice (Kokoro mi
 reachable) = no video (exit 3): the conversation is the format. Snapshots (--snap) time the lines from their length.
 
 Scripts: studio/spirit/scripts.py. Page: studio/animkit/skills/sims/spirit.html on the shared sims kit (build_spirit.py).
-Knobs: script (SUBJECT), spirit (its colour: jade, teal, violet), spiritvoice (fable, emma), paper (the wallpaper),
-voice (always on: the AI-voice label in src/cli.py follows knobs.voice).
+Knobs: script (SUBJECT); being (what the spirit is: face, mushroom, tree, moon, cactus, jelly, frog; Dylan 2026-12-21 "the
+spirit should be different, sometimes a mushroom in the woods"); place (where: room, forest, desert, rooftop, lake, cave,
+beach; drawn with PAIRS so fitting pairs come up more but any pair can); spirit (the being's light colour: its own menu per
+being, HUES); spiritvoice (a Kokoro voice from the being's own short list, BEING_VOICES); paper (the wallpaper, room only);
+voice (always on: the AI-voice label in src/cli.py follows knobs.voice). The scripts' {me} {seat} {in_place} ... words are
+filled for the being and place (scripts.fill).
 
     python studio/spirit_video.py SONG_DIR SEED OUT.mp4 [--snap 1.5,8,20]    (CQ_WINDOW="t0,t1": t0 is where the song starts)
 """
@@ -25,12 +31,35 @@ import knobs as K
 from spirit import scripts as S
 
 VOICES = {'RED': 'am_puck', 'BLUE': 'am_fenrir'}             # the duo; the spirit's is the `spiritvoice` knob
-SPIRIT_VOICES = {'fable': ('bm_fable', 0.9), 'emma': ('bf_emma', 0.92)}
+SPIRIT_VOICES = {'fable': ('bm_fable', 0.9), 'emma': ('bf_emma', 0.92), 'george': ('bm_george', 0.9), 'isabella': ('bf_isabella', 0.92),
+                 'lewis': ('bm_lewis', 0.86), 'nicole': ('af_nicole', 0.95), 'onyx': ('am_onyx', 0.9), 'michael': ('am_michael', 0.92),
+                 'sky': ('af_sky', 0.92), 'aoede': ('af_aoede', 0.92), 'daniel': ('bm_daniel', 0.92), 'echo': ('am_echo', 0.94)}
+BEINGS = ('face', 'mushroom', 'tree', 'moon', 'cactus', 'jelly', 'frog')
+PLACES = ('room', 'forest', 'desert', 'rooftop', 'lake', 'cave', 'beach')
+BEING_VOICES = {'face': ('fable', 'emma'), 'mushroom': ('george', 'isabella'), 'tree': ('lewis', 'fable'), 'moon': ('nicole', 'emma'),
+                'cactus': ('onyx', 'michael'), 'jelly': ('sky', 'aoede'), 'frog': ('daniel', 'echo')}
+HUES = {'face': ('jade', 'jade', 'teal', 'violet'), 'mushroom': ('amber', 'violet', 'teal'), 'tree': ('moss', 'amber'), 'moon': ('silver', 'silver', 'gold'),
+        'cactus': ('rose', 'gold'), 'jelly': ('cyan', 'violet', 'rose'), 'frog': ('lime', 'teal')}
+# the odds of each place for each being (in PLACES order): fitting pairs likely (mushroom in the forest or a cave, the moon
+# over a rooftop, a beach or the desert, the frog on the lake), every pair possible
+PAIRS = {'face':     (4, 2, 1, 2, 1, 2, 1),
+         'mushroom': (1, 6, 0.5, 1, 1, 4, 0.5),
+         'tree':     (1, 5, 1, 1, 3, 0.5, 1),
+         'moon':     (1, 1, 3, 5, 3, 0.3, 4),
+         'cactus':   (1, 0.5, 7, 2, 0.5, 0.5, 1),
+         'jelly':    (1, 1, 0.5, 1, 3, 3, 4),
+         'frog':     (1, 2, 0.3, 0.7, 7, 1, 1)}
 SPEEDS = (1.0, 1.08, 1.16)                                    # the whole script read faster when it would pass MAX_DUR
 LEAD, GAP, BEAT, HOLD, ENDCARD = 0.5, 0.32, 0.85, 1.4, 2.7    # first line, between lines, the '...' beat, after the last line, the end card
 MIN_DUR, MAX_DUR = 45.0, 89.0
 DUCK_DB, VOICE_LUFS = -15.0, -14.0
-SPIRIT_FX = 'aecho=0.8:0.5:55|110:0.22|0.12,lowshelf=g=2:f=180'   # a little room round the spirit, a little weight
+SPIRIT_FX = {'face': 'aecho=0.8:0.5:55|110:0.22|0.12,lowshelf=g=2:f=180',     # a little room round the spirit, a little weight
+             'mushroom': 'aecho=0.8:0.5:45|90:0.2|0.1,lowshelf=g=2:f=200',
+             'tree': 'aecho=0.8:0.55:70|140:0.25|0.15,lowshelf=g=4:f=160',     # an old, woody voice
+             'moon': 'aecho=0.8:0.6:90|180:0.28|0.18,lowshelf=g=1:f=180',      # far away and big
+             'cactus': 'aecho=0.8:0.4:35:0.15,lowshelf=g=1:f=200',             # dry desert air
+             'jelly': 'chorus=0.6:0.9:50|60:0.4|0.32:0.25|0.4:2|1.3,aecho=0.8:0.5:60:0.2',
+             'frog': 'aecho=0.8:0.45:40:0.18,lowshelf=g=3:f=150'}
 
 
 def estimate(text, speed=1.0):
@@ -109,11 +138,14 @@ def main():
     song_dir, seed, out = a[0], int(a[1]), os.path.abspath(a[2])
     rng = random.Random(seed * 7919 + 61)
     key = K.pick('script', sorted(S.SCRIPTS), rng)
-    hue = K.pick('spirit', ['jade', 'jade', 'teal', 'violet'], rng)
-    sv = K.pick('spiritvoice', sorted(SPIRIT_VOICES), rng)
+    being = K.pick('being', list(BEINGS), rng)
+    place = K.pick('place', list(PLACES), rng, weights=list(PAIRS.get(being, PAIRS['face'])))
+    hue = K.pick('spirit', list(HUES.get(being, HUES['face'])), rng)
+    sv = K.pick('spiritvoice', list(BEING_VOICES.get(being, BEING_VOICES['face'])), rng)
     paper = K.pick('paper', ['teal', 'mustard', 'rose', 'sky'], rng)
+    if place != 'room': K.drop('paper')                           # only the living room has wallpaper
     K.pick('voice', ['on'], rng)                                   # every line is voiced: the AI-voice label goes on the post
-    script = S.SCRIPTS[key]
+    script = S.fill(S.SCRIPTS[key], being, place)
     try: song = json.load(open(os.path.join(song_dir, 'song.json')))
     except (OSError, ValueError): song = {}
     credit = '%s · %s' % (song.get('title') or os.path.basename(song_dir.rstrip('/')).replace('-', ' ').title(), song.get('artist') or 'Close Quarters')
@@ -133,7 +165,7 @@ def main():
                         wav, n, words = voice.speak(S.spoken(text), voice=v, speed=base * speed, out_wav=os.path.join(tmp, 'l%02d_%s.wav' % (k, speed)))
                         if who == 'SPIRIT':
                             fx = os.path.join(tmp, 'l%02d_%s_fx.wav' % (k, speed))
-                            if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', SPIRIT_FX, fx], capture_output=True).returncode == 0: wav = fx
+                            if subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', SPIRIT_FX.get(being, SPIRIT_FX['face']), fx], capture_output=True).returncode == 0: wav = fx
                         voiced[(k, speed)] = (wav, n, words)
                     return voiced[(k, speed)][1], voiced[(k, speed)][2]
                 lines, end, dur = plan(script, said)
@@ -154,7 +186,7 @@ def main():
     if n and t0 + dur > n - 0.5:                                    # the song ends first: start earlier, on a beat
         t0 = max(0.0, n - 0.5 - dur)
         if grid: t0 = max([g for g in grid if g <= t0] or [0.0])
-    sp = dict(dur=dur, end=end, lines=lines, shots=shots(lines, script['turn'], end), title=script['title'], credit=credit, hue=hue, paper=paper, seed=seed)
+    sp = dict(dur=dur, end=end, lines=lines, shots=shots(lines, script['turn'], end), title=script['title'], credit=credit, hue=hue, paper=paper, seed=seed, being=being, place=place)
     sj = os.path.join(tmp, 'spirit.json'); sp['out'] = os.path.join(tmp, 'spirit.mp4')
     json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
@@ -165,7 +197,7 @@ def main():
         r = subprocess.run([sys.executable, build, sj, '--snap', snap], env=env, capture_output=True, text=True)
         os.makedirs(out, exist_ok=True); sd = os.path.join(tmp, 'spirit.snaps')
         for f in sorted(os.listdir(sd)) if os.path.isdir(sd) else []: shutil.copy(os.path.join(sd, f), os.path.join(out, f))
-        print(r.stdout[-1500:], r.stderr[-1500:]); print('script', key, 'dur', dur, 'shots', [(s['t0'], s['name']) for s in sp['shots']])
+        print(r.stdout[-1500:], r.stderr[-1500:]); print('script', key, being, place, hue, sv, 'dur', dur, 'shots', [(s['t0'], s['name']) for s in sp['shots']])
         if not os.environ.get('CQ_KEEP'): shutil.rmtree(tmp, ignore_errors=True)
         else: print('kept', tmp)
         return
@@ -188,7 +220,7 @@ def main():
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
     rec = K.record()
-    rec['spec'] = dict(script=key, title=script['title'], dur=dur, speed=used, lines=len(lines), shots=len(sp['shots']))
+    rec['spec'] = dict(script=key, being=being, place=place, title=script['title'], dur=dur, speed=used, lines=len(lines), shots=len(sp['shots']))
     json.dump(dict(rec, plan=dict(t0=round(t0, 3), t1=round(t0 + dur, 3), script=key)), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True)
     print('done', out, rec['knobs'], '%.1f s' % dur)
