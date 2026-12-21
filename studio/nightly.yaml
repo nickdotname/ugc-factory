@@ -370,7 +370,7 @@ targets:
     # live 2026-12-20 (Dylan: "all these new formats are great let's get them going")
     per_night: 1
     join: 25
-    mix: {grade: {sa: 2}, light: {night: 2}}   # the page's one PS2 look (Dylan 2026-12-17, as listen)
+    mix: {grade: {sa: 1}, light: {night: 1}}   # the page's one PS2 look (Dylan 2026-12-17, as listen)
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
@@ -722,7 +722,7 @@ targets:
     # 2026-12-19: the walker (point-light, towards you or away) is the page's lead format by the reference standard measured
     # from the niche's top reels, rebuilt to it (12-17 s, question at 0 s, a flip on a beat 4-5 s in, a closing line;
     # captions/illusion-walker.txt). One slot a night is a walker; one stays the learner's. Take `walker: 1` out to undo.
-    mix: {kind: {'cloud|shadow': 3, ames: 1, walker: 1}}
+    mix: {kind: {'cloud|shadow': 2, ames: 1, walker: 1}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
