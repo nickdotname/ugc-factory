@@ -1,0 +1,1 @@
+mazerun_fixation render seconds: 32
