@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T20:30:37.393267Z",
+  "generated_at": "2026-12-21T09:38:10.275883Z",
   "items": [
     {
       "id": "9fd70201-4983-488d-acf9-1b9ab39598d0",
@@ -114,63 +114,6 @@
       "last_error": null
     },
     {
-      "id": "a7ce55d9-43a1-4e82-91a3-64ed3f4a0d45",
-      "scheduled_for": "2026-12-16T17:02:30-05:00",
-      "rendered_at": "2026-12-16T19:14:06.623774Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-16/a7ce55d9-43a1-4e82-91a3-64ed3f4a0d45.mp4",
-      "caption": "t is time. k is the kick. that's the whole trick.\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.403,
-        "anchor_y": 0.715,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7cd6ccc2-4def-4a74-b94e-938481b80be7",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T14:08:20-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "t is time. k is the kick. that's the whole trick.\n🎧 Epilogue: Dismissal – @close__quarters #creativecoding #generativeart #mathart #python\n\nstream Epilogue: Dismissal: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "3604ec5f-58fe-45de-833d-18fd4fe0852a",
       "scheduled_for": "2026-12-17T12:55:00-05:00",
       "rendered_at": "2026-12-16T08:47:03.803647Z",
@@ -221,63 +164,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0ec39df6-2f37-4501-9e76-00fcf45d44b9",
-      "scheduled_for": "2026-12-17T15:21:40-05:00",
-      "rendered_at": "2026-12-17T11:07:59.729696Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/0ec39df6-2f37-4501-9e76-00fcf45d44b9.mp4",
-      "caption": "made of trigonometry and a kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.285,
-        "anchor_y": 0.646,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b4c36119-25ae-468a-8505-a8a7299d0664",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T16:35:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "made of trigonometry and a kick drum\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #generativeart #mathart #python\n\nlink in bio to stream Won't Be the Same Again"
-      },
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -397,63 +283,6 @@
       "last_error": null
     },
     {
-      "id": "a5b5f83d-f61c-4c15-b4bf-c9a939f2fdcd",
-      "scheduled_for": "2026-12-18T22:41:40-05:00",
-      "rendered_at": "2026-12-18T10:42:17.327826Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/a5b5f83d-f61c-4c15-b4bf-c9a939f2fdcd.mp4",
-      "caption": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.509,
-        "anchor_y": 0.446,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c8082ffd-7133-436d-8e49-a78ead10b8a6",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T17:48:20-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "a picture you could fit in a tweet\n🎧 Notta Problem – @close__quarters #creativecoding #mathart #algorithmicart #python\n\nstream Notta Problem: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "fd520ff9-7de4-4939-9171-f1ebf9c243a1",
       "scheduled_for": "2026-12-20T16:35:00-05:00",
       "rendered_at": "2026-12-20T20:30:37.393267Z",
@@ -564,116 +393,6 @@
       "last_error": null
     },
     {
-      "id": "3778b73d-c4e1-4c99-b0cf-2ba2270f651e",
-      "scheduled_for": "2026-12-20T19:01:40-05:00",
-      "rendered_at": "2026-12-20T20:30:37.393267Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/3778b73d-c4e1-4c99-b0cf-2ba2270f651e.mp4",
-      "caption": "generative art, one tiny program at a time\n[creative coding] [python] [tiny code] [generative art]\n🎧 Won't Be the Same Again – @close__quarters #creativecoding #mathart #algorithmicart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.277,
-        "anchor_y": 0.313,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-40b666d0-ee86-4b99-8101-926cb663aa1c",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T19:01:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2e6a3367-614c-423a-9b5a-b2e635d3d498",
-      "scheduled_for": "2026-12-20T20:15:00-05:00",
-      "rendered_at": "2026-12-20T20:30:37.393267Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/2e6a3367-614c-423a-9b5a-b2e635d3d498.mp4",
-      "caption": "a sketch in numpy, set to the album\ncode art · generative art · python art · math art\n🎧 Prologue: Before – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.311,
-        "anchor_y": 0.65,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a736f07a-f286-4da6-bb1c-8527e75ad383",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T20:15:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "516dd3ab-6a81-43dc-ad41-9c911ec026cf",
       "scheduled_for": "2026-12-20T21:28:20-05:00",
       "rendered_at": "2026-12-20T20:30:37.393267Z",
@@ -729,186 +448,23 @@
       "last_error": null
     },
     {
-      "id": "c9c31fdd-82ab-47c5-9714-a1619efd4636",
-      "scheduled_for": "2026-12-20T22:41:40-05:00",
-      "rendered_at": "2026-12-20T20:30:37.393267Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/c9c31fdd-82ab-47c5-9714-a1619efd4636.mp4",
-      "caption": "short enough to read before the drop\ncode art · generative art · python art · math art\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #mathart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.683,
-        "anchor_y": 0.713,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 1500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-153d613c-052a-4cf9-9dab-dec3ba58cbda",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T21:28:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "5c46a200-2fbb-4134-8d14-b56fdaec4c4a",
+      "id": "772e0d1c-a6cb-4e02-801e-d8281cee0867",
       "scheduled_for": "2026-12-21T12:55:00-05:00",
-      "rendered_at": "2026-12-20T20:30:37.393267Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/5c46a200-2fbb-4134-8d14-b56fdaec4c4a.mp4",
-      "caption": "a few lines of python and some flat colour\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #bauhaus #swissdesign",
+      "rendered_at": "2026-12-21T09:38:10.275883Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/772e0d1c-a6cb-4e02-801e-d8281cee0867.mp4",
+      "caption": "the kick pushes a number. the number moves everything.\n🎧 Talk – @close__quarters #creativecoding #generativeart #mathart #python",
       "title": null,
       "parts": {
-        "hook": "hook_13.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.405,
-        "anchor_y": 0.283,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Notta Problem by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-26a078f5-2779-482f-aab3-cc447dfbd087",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T12:55:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "240c2593-606d-42c2-98b6-db85db9010a9",
-      "scheduled_for": "2026-12-21T14:08:20-05:00",
-      "rendered_at": "2026-12-20T20:30:37.393267Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/240c2593-606d-42c2-98b6-db85db9010a9.mp4",
-      "caption": "a picture you could fit in a tweet\n[creative coding] [python] [tiny code] [generative art]\n🎧 Suspended – @close__quarters #creativecoding #mathart #algorithmicart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.528,
-        "anchor_y": 0.258,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c36d0acc-b972-40c8-894b-505495ce71d7",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T12:55:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d59350b8-27b7-4fbb-8f6b-0101a4130294",
-      "scheduled_for": "2026-12-21T15:21:40-05:00",
-      "rendered_at": "2026-12-20T20:30:37.393267Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d59350b8-27b7-4fbb-8f6b-0101a4130294.mp4",
-      "caption": "this is what sin and cos look like when they dance\ncreative coding · generative art · python · numpy\n🎧 Notta Problem – @close__quarters #generativeart #creativecoding #codeart #tinycode",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.55,
-        "anchor_y": 0.291,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.556,
+        "anchor_y": 0.493,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -918,30 +474,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f4ad1968-a970-4458-9249-321e70f0ba1f",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T15:21:40-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Talk by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 3500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
