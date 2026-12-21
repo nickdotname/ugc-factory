@@ -1,0 +1,37 @@
+boss scene failed:
+rendering v.mp4 ...
+render failed:
+
+◆  Rendering v → /tmp/boss-2qtxm4z7/v.mp4
+   30fps · high · auto workers (4 cores detected)
+   GPU: browser GPU (auto-detect)
+
+[?25l│
+◇  Browser: env
+[?25h
+  ✗ missing_timeline_registry: Missing `window.__timelines` registration.
+    Fix: Register each composition timeline on `window.__timelines[compositionId]`.
+  ⚠ composition_file_too_large: This HTML composition file has 507 lines. Smaller sub-compositions are easier to read, iterate on, and diff.
+    Fix: Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently.
+  ⚠ missing_data_no_timeline: This composition has no `window.__timelines` registration but is missing `data-no-timeline`. The producer polls for timeline registration for up to 45 seconds before timing out, adding 45 s to every render.
+    Fix: Add `data-no-timeline` to the root element to skip the poll: `<div data-composition-id="..." data-no-timeline ...>`.
+  Continuing render despite lint issues. Use --strict to block errors.
+
+
+
+  Hyperframes collects anonymous usage data to improve the tool.
+  File paths and composition content are never collected.
+  If you sign in to HeyGen, your account (email, or username) is linked to your usage.
+
+  Disable anytime: hyperframes telemetry disable
+
+	not a dynamic executable
+
+✗  Chrome cannot start
+
+   Failed to run "/usr/bin/google-chrome" --version (signal SIGKILL, ETIMEDOUT).
+   Select a working Chrome/Chromium binary for this OS and architecture with HYPERFRAMES_BROWSER_PATH, or reinstall with: npx hyperframes browser ensure --force
+
+
+
+seconds: 7
