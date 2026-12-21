@@ -19,7 +19,7 @@ All times New York (UTC−5 in winter). Back to [[README]].
 | Mon 04:41 | 09:41 Mon | `footage.yml` | grows the public-domain footage library ([[footage]]) |
 | Mon/Thu | | `retro.yml` | PS2-style clips made on Kaggle GPUs for retro.vibes.arcade |
 
-GitHub's own cron in `publish.yml` (8,23,38,53) is only a backup; the Worker is the clock. The daily jobs fire only in the
+GitHub's own cron in `publish.yml` (8,23,38,53) is only a backup; the Worker is the clock, and `clock.yml` (2026-12-21) starts publish on any 5-minute mark the Worker misses. The daily jobs fire only in the
 first 5 minutes of their quarter hour (`m % 15 < 5`), so the 5-minute cadence doesn't start them three times.
 
 The order matters: **studio before render before topup.** Render is demand-driven: it fills tomorrow and stops.
