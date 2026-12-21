@@ -1965,8 +1965,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-67c5136a-f989-4ac1-a481-e760c6a108cd",
+      "post_ids": {
+        "fourier_ig": "igo-67c5136a-f989-4ac1-a481-e760c6a108cd"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
