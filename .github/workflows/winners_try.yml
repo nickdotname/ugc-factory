@@ -13,20 +13,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {style: satisfy, seed: '5', song: talk, win: '30,46', name: satisfy_stamp_lava, knobs: '{"scene":"groove","progress":"none","disturb":"stamp","stamp":"heart","material":"lava","pattern":"petals","acts":"two","line":"top","opener":"none"}'}
-          - {style: satisfy, seed: '6', song: notta-problem, win: '40,56', name: satisfy_poke_berry, knobs: '{"scene":"groove","progress":"none","disturb":"poke","material":"berry","pattern":"rings","acts":"two","line":"top","opener":"none"}'}
-          - {style: satisfy, seed: '8', song: suspended, win: '40,56', name: satisfy_scoop_lagoon_star, knobs: '{"scene":"groove","progress":"none","disturb":"scoop","material":"lagoon","pattern":"star","acts":"two","line":"top","opener":"none"}'}
-          - {style: satisfy, seed: '9', song: talk, win: '30,46', name: satisfy_counter_paw_sand, knobs: '{"scene":"groove","progress":"counter","length":"short","disturb":"stamp","stamp":"paw","material":"sand","pattern":"rings"}'}
-          - {style: cane, seed: '5', song: talk, win: '30,48', name: cane_moon, knobs: '{"roll":"moon","clay":"night","line":"top"}'}
-          - {style: cane, seed: '7', song: notta-problem, win: '40,58', name: cane_eye, knobs: '{"roll":"eye","clay":"candy","line":"top"}'}
-          - {style: cane, seed: '8', song: suspended, win: '40,58', name: cane_koi, knobs: '{"roll":"koi","clay":"lilac","line":"top"}'}
-          - {style: hollow, seed: '5', song: talk, win: '30,54', name: hollow_terracotta, knobs: '{"paint":"terracotta","ask":"which"}'}
-          - {style: hollow, seed: '6', song: prologue, win: '30,54', name: hollow_porcelain, knobs: '{"paint":"porcelain","ask":"turn"}'}
-          - {style: illusion, seed: '5', song: talk, win: '30,46', name: illusion_cat, knobs: '{"kind":"cloud","shape":"cat","palette":"candy","ask":"sure"}'}
-          - {style: illusion, seed: '6', song: talk, win: '30,46', name: illusion_elephant, knobs: '{"kind":"shadow","shape":"elephant","palette":"ember","ask":"which"}'}
-          - {style: tinycode, seed: '5', song: talk, win: '30,45', name: tinycode_mandelbrot, knobs: '{"program":"mandelbrot","opener":"live","palette":"neon","glow":"1.0","trail":"0.0"}'}
-          - {style: tinycode, seed: '6', song: talk, win: '30,40', name: tinycode_truchet, knobs: '{"program":"truchet","opener":"live","palette":"neon","glow":"1.0","trail":"0.0"}'}
-          - {style: stare, seed: '5', song: prologue, win: '30,46', name: stare_parrot, knobs: '{"kind":"colour","scene":"parrot","length":"short"}'}
+          - {style: hollow, seed: '6', song: prologue, win: '30,54', name: hollow_gold, knobs: '{"paint":"gold","ask":"turn"}'}
+          - {style: spinodd, seed: '6', song: talk, win: '30,42', name: spinodd_cats, knobs: '{"thing":"cat","field":"wave","size":"8","ink":"indigo"}'}
+          - {style: spinodd, seed: '7', song: notta-problem, win: '40,52', name: spinodd_elephants, knobs: '{"thing":"elephant","field":"swirl","size":"9","ink":"brick"}'}
+          - {style: tinycode, seed: '5', song: talk, win: '30,42', name: tinycode_sunrise, knobs: '{"program":"sunrise","opener":"live","palette":"neon","glow":"1.0","trail":"0.0"}'}
+          - {style: tinycode, seed: '6', song: suspended, win: '40,50', name: tinycode_city, knobs: '{"program":"city","opener":"live","palette":"neon","glow":"1.0","trail":"0.0"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,11 +32,11 @@ jobs:
           CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} timeout 5400 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
           echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.time.txt; ls -la out
       - name: publish to the anim-try-out branch
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           ls out/*.mp4 >/dev/null 2>&1 || exit 1
-          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-            mkdir -p "$RUNNER_TEMP/o/winners" && cp out/* "$RUNNER_TEMP/o/winners/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "winners samples (${{ matrix.name }})" && git push -q origin anim-try-out) && break
-            sleep $((i * 5 + RANDOM % 9))
-          done
+          for f in out/*; do n=$(basename "$f")
+            for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+              sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/winners?ref=anim-try-out" --jq ".[]|select(.name==\"$n\")|.sha" || true)
+              python3 -c "import base64,json,sys; d=dict(message='winners samples ($n)',branch='anim-try-out',content=base64.b64encode(open('$f','rb').read()).decode()); '$sha' and d.update(sha='$sha'); json.dump(d,open('/tmp/b.json','w'))"
+              gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/winners/$n" --input /tmp/b.json --silent && break; sleep $((i * 3 + RANDOM % 7)); done; done
