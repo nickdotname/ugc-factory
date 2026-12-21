@@ -107,8 +107,8 @@ def frame(i):
             put(c, 'this c: z stays close, for ever', INTER, 46, ST.fg, 1355, rise(k, GO + 0.6))
             put(c, 'it is in the set. paint it dark.', INTER, 44, ST.muted, 1420, rise(k, GO + 1.4))
         else:
-            n = int(min(STEPS_OUT, (k - OUT) * STEPS_OUT / (ZOOM - OUT - 0.9)))
-            put(c, 'this c: z flies off after %d step%s' % (n, '' if n == 1 else 's') if n < STEPS_OUT else 'this c: z flew off in %d steps' % STEPS_OUT, INTER, 46, ST.c, 1355, 1)
+            n = max(1, int(min(STEPS_OUT, (k - OUT) * STEPS_OUT / (ZOOM - OUT - 0.9))))      # never "flies off after 0 steps"
+            put(c, 'this c: z after %d step%s …' % (n, '' if n == 1 else 's') if n < STEPS_OUT else 'this c: z flew off in %d steps' % STEPS_OUT, INTER, 46, ST.c, 1355, 1)
             put(c, 'outside. the colour says how fast.', INTER, 44, ST.muted, 1420, rise(k, OUT + 1.0))
     if ZOOM <= k < END:
         put(c, 'zoom ×%s' % commas(int(round(m))), FONT, 100, ST.fg, 1275, 1, 1 + 0.03 * kick)
