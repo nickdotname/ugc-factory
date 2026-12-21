@@ -465,6 +465,15 @@ def _cut(url, dur, out_dir, key, now=False):
     return kept
 
 
+def release():
+    """The library's release, asked for up to four times: one failed call stopped the whole weekly run on 2026-12-21."""
+    for wait in (5, 20, 60, None):
+        r = subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True)
+        if r.returncode == 0: return json.loads(r.stdout)
+        if wait is None: sys.exit('footage-library release: %s' % r.stderr[-300:])
+        time.sleep(wait)
+
+
 def fetch(maximum, themes=()):
     """Find, cut and upload up to `maximum` new pieces. Every query is asked in turn and may give PER_QUERY films
     before the next is asked; only when all have had a turn do they give more. (Before, a popular query such as
@@ -527,7 +536,7 @@ def pull(themes=(), assets=()):
     want = [e for e in index().get('clips', []) if (not themes or e['theme'] in themes) and (not assets or e['asset'] in assets) and fits(e)]
     missing = [e for e in want if not os.path.exists(os.path.join(CACHE, e['asset']))]
     if not missing: return want
-    rel = json.loads(subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
+    rel = release()
     ids = {a['name']: a['id'] for a in rel.get('assets', [])}
     for e in missing:
         if e['asset'] not in ids: continue
@@ -542,7 +551,7 @@ def purge():
     idx = index(); asked = {q for ql in _read_json(QUERIES).values() for q in ql}
     bad = [e for e in idx.get('clips', []) if e.get('source') != 'own' and (blocked(e.get('title', '') + ' ' + e.get('query', '')) or e.get('query') not in asked or not fits(e))]
     if not bad: print('nothing to remove'); return
-    rel = json.loads(subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
+    rel = release()
     ids = {a['name']: a['id'] for a in rel.get('assets', [])}
     for e in bad:
         if e['asset'] in ids: subprocess.run(['gh', 'api', '-X', 'DELETE', 'repos/%s/releases/assets/%d' % (REPO, ids[e['asset']])], check=True)
