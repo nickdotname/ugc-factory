@@ -32,10 +32,12 @@ def nightly_defs(*names):
 
 def test_stare_is_at_most_one_in_five_and_its_join_fits_the_long_form():
     per = {t['style']: t.get('per_night', 0) for t in targets()}
-    assert per['stare'] * 5 <= sum(per.values()), per                 # 2026-12-19: 1 of 6 a night
+    # 2026-12-21: 1 in 3 (was 1 in 5, the 12-18 Muse note written while the old stare lost): the rebuilt stare did
+    # ~1,464 median since 12-15 against hue's 162, so it takes 2 of 6
+    assert per['stare'] * 3 <= sum(per.values()), per
     cfg = yaml.safe_load(_rd(os.path.join(REPO, 'campaigns', 'stare_lab', 'config.yaml')))
     q = cfg['selection']['style_quota']
-    assert q['stare'] * 5 <= sum(q.values()), q                       # and of the day's posts: 1 of 6
+    assert q['stare'] * 3 <= sum(q.values()), q                       # and of the day's posts: 2 of 6
     stare = next(t for t in targets() if t['style'] == 'stare')
     assert stare['join'] >= 64                                        # the long form's 64 s (stare_video.LENGTHS)
     assert cfg['video']['max_duration_sec'] >= 64
