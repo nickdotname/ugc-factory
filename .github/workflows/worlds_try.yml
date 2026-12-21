@@ -1,0 +1,52 @@
+# Samples of psychedelic.station's spirit conversation with the new being/place knobs (studio/spirit_video.py) for review.
+# Runs on pushes to the worlds-try branch (never main); videos go to the anim-try-out branch (worlds/).
+name: worlds-try
+on:
+  push:
+    branches: [worlds-try]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {style: spirit, seed: '11', song: talk, win: '30,120', tag: mushroom-forest, knobs: '{"script":"time","being":"mushroom","place":"forest","spirit":"amber","spiritvoice":"george"}'}
+          - {style: spirit, seed: '12', song: fixation, win: '20,110', tag: moon-rooftop, knobs: '{"script":"moon","being":"moon","place":"rooftop","spirit":"silver","spiritvoice":"nicole"}'}
+          - {style: spirit, seed: '13', song: suspended, win: '25,115', tag: frog-lake, knobs: '{"script":"nice","being":"frog","place":"lake","spirit":"lime","spiritvoice":"daniel"}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+      - name: Install the narrator (Kokoro)
+        if: matrix.style == 'spirit'
+        run: |
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9"
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+          python -c "import sys; sys.path.insert(0, 'studio'); import voice; [voice.warm(v) for v in ('bm_george', 'af_nicole', 'bm_daniel', 'am_puck', 'am_fenrir')]; print('voices ready')"
+      - name: render
+        run: |
+          mkdir -p out
+          start=$(date +%s)
+          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) timeout 8400 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.tag }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.tag }}.time.txt
+          ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/worlds" && cp out/*.mp4 out/*.json out/*.txt "$RUNNER_TEMP/o/worlds/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "worlds samples (${{ matrix.tag }})" && git push -q origin anim-try-out) && break
+            sleep $((i * 7))
+          done
