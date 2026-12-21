@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Fixation \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "the name is at the end\n\ud83c\udfa7 Fixation \u2013 @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+  "channel_id": "17841412150686933",
+  "cover_at_ms": 7000,
+  "created_at": "2026-12-21T21:14:40.992409+00:00",
+  "first_comment": "\ud83c\udfa7 Fixation \u2013 @close__quarters (EDUCATION, out now)",
+  "id": "igo-9812f7f9-df98-42f3-902f-64bf2b305635",
+  "scheduled_for": "2026-12-21T17:42:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-16/2abed5e5-b601-4f27-a69b-2c3c4d623d99.mp4",
+  "video_volume": null
+}
