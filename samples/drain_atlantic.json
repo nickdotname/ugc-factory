@@ -1,0 +1,1 @@
+{"knobs": {"route": "atlantic"}, "menu": {"route": ["pacific", "atlantic"]}, "weights": {}, "plan": {"route": "atlantic", "dry": {"0": 29.1, "-125": 33.4, "-3000": 46.5, "-5500": 94.9, "-6000": 99.3}, "t0": 30.005, "t1": 47.471}}
