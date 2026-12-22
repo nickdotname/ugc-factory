@@ -1,6 +1,39 @@
-  try 1 https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETO HTTP Error 404: Not Found
-  try 2 https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETO HTTP Error 404: Not Found
-  try 3 https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETO HTTP Error 404: Not Found
-  try 4 https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETO HTTP Error 404: Not Found
-  try 5 https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETO HTTP Error 404: Not Found
-could not fetch https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc
+people file 483694490
+BoundingBox(left=-180.0, bottom=-90.0, right=180.0, top=90.0) | 0.02, 0.00,-180.00|
+| 0.00,-0.02, 90.00|
+| 0.00, 0.00, 1.00|
+etopo (10800, 21600) -10752.08203125 8157.3564453125
+world           3544 KB  error median 9.7 m, 99% 58.6 m, max 202 m
+tonga            306 KB  error median 4.4 m, 99% 20.9 m, max 62 m
+japan_deep       306 KB  error median 3.9 m, 99% 19.9 m, max 62 m
+andes            306 KB  error median 3.0 m, 99% 20.1 m, max 57 m
+banda            306 KB  error median 3.7 m, 99% 18.9 m, max 57 m
+northsea         306 KB  error median 1.1 m, 99% 5.4 m, max 14 m
+beringia         306 KB  error median 2.8 m, 99% 20.3 m, max 57 m
+sunda            306 KB  error median 5.3 m, 99% 30.6 m, max 90 m
+sahul            306 KB  error median 4.6 m, 99% 25.9 m, max 75 m
+mariana          306 KB  error median 4.8 m, 99% 21.9 m, max 75 m
+usa              306 KB  error median 6.7 m, 99% 37.8 m, max 109 m
+canada           306 KB  error median 6.9 m, 99% 38.7 m, max 139 m
+australia        306 KB  error median 3.8 m, 99% 19.9 m, max 61 m
+brazil           306 KB  error median 4.7 m, 99% 26.3 m, max 83 m
+egypt            306 KB  error median 0.9 m, 99% 3.9 m, max 12 m
+japan            306 KB  error median 4.8 m, 99% 25.6 m, max 73 m
+uk               306 KB  error median 0.7 m, 99% 3.3 m, max 9 m
+italy            306 KB  error median 2.8 m, 99% 15.1 m, max 44 m
+mexico           306 KB  error median 6.6 m, 99% 33.6 m, max 89 m
+france           306 KB  error median 1.5 m, 99% 7.6 m, max 21 m
+tonga {'lat': -21.5, 'lon': -178.0, 'half': 950, 'low': -10729, 'high': 1741, 'quakes': 18822, 'deepest': 701, 'below300': 6032, 'below100': 7921}
+japan_deep {'lat': 37.0, 'lon': 138.0, 'half': 950, 'low': -9814, 'high': 3157, 'quakes': 13311, 'deepest': 645, 'below300': 350, 'below100': 910}
+andes {'lat': -21.0, 'lon': -66.5, 'half': 1050, 'low': -7942, 'high': 6438, 'quakes': 6151, 'deepest': 627, 'below300': 121, 'below100': 2932}
+banda {'lat': -6.5, 'lon': 121.0, 'half': 1150, 'low': -7577, 'high': 3036, 'quakes': 13355, 'deepest': 676, 'below300': 734, 'below100': 4128}
+usa {'lat': 38.4, 'lon': -96.3, 'half': 2400, 'low': -7304, 'high': 4567, 'people': 341583352, 'land_km2': 7952222, 'cell_km': 21, 'cells': 17593, 'half_cells': 401, 'half_km2': 176841, 'half_share': 2.224, 'empty_share': 35.9, 'tallest': 4009986} 250 KB
+canada {'lat': 61.0, 'lon': -94.0, 'half': 2850, 'low': -5536, 'high': 5328, 'people': 38941628, 'land_km2': 9829992, 'cell_km': 25, 'cells': 5662, 'half_cells': 30, 'half_km2': 18750, 'half_share': 0.191, 'empty_share': 88.2, 'tallest': 1899689} 123 KB
+australia {'lat': -27.8, 'lon': 134.0, 'half': 2150, 'low': -7119, 'high': 3688, 'people': 26950344, 'land_km2': 7719223, 'cell_km': 19, 'cells': 11992, 'half_cells': 27, 'half_km2': 9747, 'half_share': 0.126, 'empty_share': 92.6, 'tallest': 1237003} 135 KB
+brazil {'lat': -14.6, 'lon': -53.5, 'half': 2300, 'low': -7935, 'high': 6305, 'people': 219049236, 'land_km2': 8517549, 'cell_km': 20, 'cells': 18376, 'half_cells': 198, 'half_km2': 79200, 'half_share': 0.93, 'empty_share': 48.0, 'tallest': 4892609} 256 KB
+egypt {'lat': 26.9, 'lon': 30.4, 'half': 660, 'low': -3348, 'high': 2384, 'people': 42089, 'land_km2': 298, 'cell_km': 6, 'cells': 29, 'half_cells': 1, 'half_km2': 36, 'half_share': 12.1, 'empty_share': 0, 'tallest': 23759} 0 KB
+japan {'lat': 37.6, 'lon': 137.2, 'half': 1250, 'low': -9806, 'high': 3146, 'people': 121784618, 'land_km2': 378406, 'cell_km': 11, 'cells': 3854, 'half_cells': 110, 'half_km2': 13310, 'half_share': 3.517, 'empty_share': 0, 'tallest': 1982106} 68 KB
+uk {'lat': 55.0, 'lon': -3.4, 'half': 640, 'low': -2978, 'high': 1603, 'people': 68184739, 'land_km2': 246649, 'cell_km': 6, 'cells': 7611, 'half_cells': 315, 'half_km2': 11340, 'half_share': 4.598, 'empty_share': 6.0, 'tallest': 529474} 132 KB
+italy {'lat': 41.9, 'lon': 12.6, 'half': 680, 'low': -4251, 'high': 4145, 'people': 58494311, 'land_km2': 303471, 'cell_km': 6, 'cells': 8847, 'half_cells': 476, 'half_km2': 17136, 'half_share': 5.647, 'empty_share': 6.8, 'tallest': 448771} 129 KB
+mexico {'lat': 23.8, 'lon': -102.2, 'half': 1650, 'low': -6642, 'high': 4744, 'people': 130420240, 'land_km2': 1970062, 'cell_km': 14, 'cells': 10002, 'half_cells': 164, 'half_km2': 32144, 'half_share': 1.632, 'empty_share': 32.7, 'tallest': 2378849} 140 KB
+france {'lat': 46.5, 'lon': 2.6, 'half': 560, 'low': -4557, 'high': 4121, 'people': 64639789, 'land_km2': 540136, 'cell_km': 5, 'cells': 22180, 'half_cells': 785, 'half_km2': 19625, 'half_share': 3.633, 'empty_share': 0.3, 'tallest': 632581} 309 KB
