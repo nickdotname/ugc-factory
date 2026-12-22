@@ -13,12 +13,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {m: design_1, pip: 'qwen-tts librosa'}
-          - {m: design_2, pip: 'qwen-tts librosa'}
-          - {m: design_3, pip: 'qwen-tts librosa'}
-          - {m: custom_ryan, pip: 'qwen-tts librosa'}
-          - {m: custom_aiden, pip: 'qwen-tts librosa'}
-          - {m: chatter, pip: 'chatterbox-tts librosa'}
+          - {m: chatter, part: 0, pip: 'chatterbox-tts librosa faster-whisper'}
+          - {m: chatter, part: 1, pip: 'chatterbox-tts librosa faster-whisper'}
+          - {m: chatter, part: 2, pip: 'chatterbox-tts librosa faster-whisper'}
+          - {m: ryan, part: 0, pip: 'qwen-tts librosa faster-whisper'}
+          - {m: ryan, part: 1, pip: 'qwen-tts librosa faster-whisper'}
+          - {m: ryan, part: 2, pip: 'qwen-tts librosa faster-whisper'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,5 +30,5 @@ jobs:
           (sudo timeout 90 apt-get update -qq && sudo timeout 120 apt-get install -y -qq ffmpeg sox espeak-ng) >/dev/null 2>&1 || echo "apt is down"
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile ${{ matrix.pip }} || echo "pip trouble"
-          python -u voice_try.py ${{ matrix.m }}
+          python -u read_try.py ${{ matrix.m }} ${{ matrix.part }}/3
           bash publish_try.sh ${{ matrix.m }}
