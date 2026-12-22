@@ -91,6 +91,9 @@ class Video:
         q = quad(self.meta['panels'][panel][0][self.meta['sub'] // 2]); w = int(np.hypot(*(q[1] - q[0])) * 1.3); h = int(np.hypot(*(q[3] - q[0])) * 1.3)
         rows, size, heads = self.fit(text, w, h); M = Image.new('L', (w, h), 0); C = np.zeros((h, w, 3), np.float32); C[:] = HUE.get(hue, (1, 1, 1))
         f = [ImageFont.truetype(self.font, s) for s in size]; tall = [s * self.pitch for s in size]; y = (h - sum(tall)) / 2
+        if PAGE == 'date':                                            # the letters stand on the board's own rails: a row a bay, four bays
+            bay = h / 4; cap = ImageFont.truetype(self.font, 100).getbbox('H', anchor='ls'); size = [min(s, int(bay * .80 / (-cap[1] / 100))) for s in size]; size = [min(size)] * len(size)
+            f = [ImageFont.truetype(self.font, s) for s in size]; tall = [bay] * len(rows); y = bay * ((4 - len(rows)) // 2)
         for k, row in enumerate(rows):
             tone = HUE.get(hue, (1, 1, 1)); y0 = y
             if PAGE == 'her':
@@ -103,7 +106,7 @@ class Video:
                 for c, ww in zip(row, wide):
                     if c != ' ':
                         g = Image.new('L', (int(size[k] * 1.6), int(size[k] * 2)), 0); ImageDraw.Draw(g).text((size[k] * .8, size[k] * 1.45), c, font=f[k], fill=255, anchor='ms')
-                        g = g.rotate(float(self.rng.normal(0, .9)), resample=Image.BICUBIC, center=(size[k] * .8, size[k] * 1.45)); at = (int(x + ww / 2 - size[k] * .8), int(y + tall[k] * .90 - size[k] * 1.45 + self.rng.normal(0, 1.2)))
+                        g = g.rotate(float(self.rng.normal(0, .9)), resample=Image.BICUBIC, center=(size[k] * .8, size[k] * 1.45)); at = (int(x + ww / 2 - size[k] * .8), int(y + bay - 7 - size[k] * 1.45 + self.rng.normal(0, .8)))
                         M.paste(255, at, g)
                     x += ww
             else:                                                     # by hand: every letter a touch crooked, rows climbing a little
