@@ -513,7 +513,29 @@ function roomSetup(B) {
   screenL.intensity = pn === 'desk' && lt !== 'day' ? 2.2 : 0; screenL.position.set(PL.desk.spots.a[0], .95, PL.desk.spots.a[1] + .45);
   fxAll.forEach((o) => { o.visible = false; }); shade.root.visible = (B.fx || []).includes('figure');
 }
+// a figure in the room (2026-12-21): letters as big as a sofa over the back wall, or bars growing out of the floor. SIGNS: one
+// group for the letters (a painted plane with a stack of darker ones behind it, so it has a side), three columns
+const SGN = new THREE.Group(); scene.add(SGN); SGN.visible = false;
+const sgC = document.createElement('canvas'); sgC.width = 1400; sgC.height = 560; const sgT = new THREE.CanvasTexture(sgC); sgT.colorSpace = THREE.SRGBColorSpace;
+for (let k = 7; k >= 0; k--) { const m = new THREE.Mesh(new THREE.PlaneGeometry(4.0, 1.6), new THREE.MeshBasicMaterial({ map: sgT, transparent: true, alphaTest: .4, fog: false, color: k ? ACCC.clone().multiplyScalar(.28) : 0xffffff })); m.position.set(k * .012, -k * .016, -k * .035); SGN.add(m); }
+const sgGlow = halo(4.6, ACCC.getHex(), .35); sgGlow.position.z = -.5; SGN.add(sgGlow);
+const COLS = [0, 1, 2].map(() => { const g = new THREE.Group(); scene.add(g); g.visible = false; const c = document.createElement('canvas'); c.width = 512; c.height = 160; const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+  const bar = add(g, new THREE.BoxGeometry(.5, 1, .5), new THREE.MeshStandardMaterial({ color: ACCC, emissive: ACCC, emissiveIntensity: .45, roughness: .4 }), 0, .5, 0), cage = add(g, new THREE.BoxGeometry(.54, 2.3, .54), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .14, depthWrite: false }), 0, 1.15, 0, { cast: false });
+  const lb = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .47), new THREE.MeshBasicMaterial({ map: tx, transparent: true, fog: false })); lb.position.set(0, 2.62, .1); g.add(lb); return { g, bar, cage, c, tx }; });
+const inkText = (g, txt, x, y, px, max, fill, w = 800) => { g.font = `${w} ${px}px Montserrat`; const k = Math.min(1, max / g.measureText(txt).width); g.font = `${w} ${px * k}px Montserrat`; g.fillStyle = fill; g.fillText(txt, x, y); return px * k; };
+function signSetup(B) {
+  SGN.visible = !!B.sign; COLS.forEach((o, k) => { o.g.visible = !!(B.cols && B.cols[k]); });
+  if (B.sign) { const g = sgC.getContext('2d'); g.clearRect(0, 0, 1400, 560); g.textAlign = 'center'; g.textBaseline = 'middle'; inkText(g, B.sign[0], 700, B.sign[1] ? 230 : 280, 340, 1340, '#' + ACCC.clone().lerp(new THREE.Color(0xffffff), .45).getHexString()); if (B.sign[1]) inkText(g, B.sign[1], 700, 480, 84, 1340, '#ffffff', 600); sgT.needsUpdate = true; }
+  (B.cols || []).slice(0, 3).forEach(([l], k) => { const o = COLS[k], g = o.c.getContext('2d'); g.clearRect(0, 0, 512, 160); g.fillStyle = 'rgba(12,8,28,.82)'; rrectOn(g, 4, 4, 504, 152, 30); g.fill(); g.textAlign = 'center'; g.textBaseline = 'middle'; const ws = l.split(' '), h = Math.ceil(ws.length / 2), two = l.length > 13 && ws.length > 1; if (two) { inkText(g, ws.slice(0, h).join(' '), 256, 50, 58, 470, '#fff'); inkText(g, ws.slice(h).join(' '), 256, 112, 58, 470, '#fff'); } else inkText(g, l, 256, 82, 74, 470, '#fff'); o.tx.needsUpdate = true; });
+}
+const rrectOn = (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
+function signFrame(B, t, a, u) {
+  const P = PL[B.place || 'couch'], st = (B.place === 'street'), x = P.focus[0] + (st ? .2 : 0), z = P.focus[2] - (st ? 1.6 : .55);
+  if (B.sign) { const p = pop(a, .35); SGN.position.set(x, lerp(3.4, 2.62, Math.min(1, p)) + .03 * Math.sin(t * 2), z); SGN.scale.setScalar(.85 + .15 * p); SGN.rotation.set(0, .1 * Math.sin(t * 1.1), .02 * Math.sin(t * 1.7)); }
+  (B.cols || []).slice(0, 3).forEach(([, v0, v1], k, L) => { const o = COLS[k], h = Math.max(.04, lerp(v0, v1, ease((u - .1 - k * .08) / .5)) * 2.3); o.g.position.set(x + (k - (L.length - 1) / 2) * 1.62, 0, z + .1); o.bar.scale.y = h; o.bar.position.y = h / 2; });
+}
 function roomFrame(B, t, a, u, idx) {
+  signFrame(B, t, a, u);
   const pn = B.place || 'couch', P = PL[pn], who = B.who || LEAD, lead = who === 'both' ? LEAD : who, other = lead === 'red' ? 'blue' : 'red', both = who === 'both';
   const act = B.act || 'sit', sp = P.spots, fx = B.fx || [];
   SIM[lead].root.visible = true; SIM[other].root.visible = both; feet.red.visible = feet.blue.visible = false;
@@ -554,13 +576,14 @@ function roomFrame(B, t, a, u, idx) {
   phone.visible = lead === 'red' && act === 'phone'; phone2.visible = lead === 'blue' && act === 'phone';
   book.visible = act === 'read'; if (book.visible) { const hl = L.B.handL.getWorldPosition(new THREE.Vector3()), hr = L.B.handR.getWorldPosition(new THREE.Vector3()); book.position.copy(hl).add(hr).multiplyScalar(.5).add(new THREE.Vector3(0, .07, 0)); book.rotation.set(-.9, lyaw, 0); }
   // the camera: one shot per beat, a slow push in, a different angle beat to beat
-  const cam = B.cam || 'wide', side = (idx % 2 ? 1 : -1) * 7, foc = cam === 'face' ? L.top(-.2) : cam === 'close' ? L.top(-.48) : new THREE.Vector3(...(pn === 'street' ? [lpos[0] + .3, .95, lpos[2] - .3] : P.focus));
+  const sg = B.cam === 'sign', cam = sg ? 'wide' : B.cam || 'wide', side = (idx % 2 ? 1 : -1) * 7, foc = cam === 'face' ? L.top(-.2) : cam === 'close' ? L.top(-.48) : new THREE.Vector3(...(pn === 'street' ? [lpos[0] + .3, .95, lpos[2] - .3] : P.focus));
   const zoom = { wide: 330, close: 470, face: 760 }[cam] * lerp(1, 1.07, u) * (1 + .06 * Math.exp(-a * 9));   // a small punch on the cut
   const pitch = cam === 'face' ? 8 : cam === 'close' ? 14 : P.pitch;
   let az = P.az + side + 4 * u;
   if ((act === 'lie' || act === 'jerk') && cam !== 'wide') az = P.az + 35;
   if (pn === 'street' && act === 'fly') foc.y += .6;
-  gameCam({ target: [foc.x, foc.y, foc.z], az, pitch: (act === 'lie' || act === 'jerk') && cam === 'face' ? 55 : pitch, zoom });
+  if (sg) { foc.set(P.focus[0], 1.42, P.focus[2]); az = side * .7 + 4 * u; }
+  gameCam({ target: [foc.x, foc.y, foc.z], az, pitch: (act === 'lie' || act === 'jerk') && cam === 'face' ? 55 : sg ? 7 : pitch, zoom: sg ? lerp(238, 258, u) * (1 + .06 * Math.exp(-a * 9)) : zoom });
   camera.fov = 40; camera.updateProjectionMatrix();
   // fx around the lead's head
   const hd = L.top(-.2), up = new THREE.Vector3(0, 1, 0);
@@ -809,7 +832,7 @@ function enterBeat(i) {
   statEl.querySelector('.big').textContent = B.big || ''; statEl.querySelector('.big').style.fontSize = (B.bigpx || 180) + 'px'; statEl.querySelector('.big').style.color = '#' + ACCC.clone().lerp(new THREE.Color(0xffffff), .38).getHexString(); statEl.querySelector('.big').style.textShadow = `0 0 40px ${ACC}88, 0 6px 0 rgba(0,0,0,.35)`; statEl.querySelector('.sub').textContent = B.sub || '';
   metEl.innerHTML = (B.bars || []).map(([l, a, b_]) => `<div class="meter"><div class="ml"><span>${l}</span><span style="color:${ACC}">${b_ > a + .02 ? '↑' : b_ < a - .02 ? '↓' : '='}</span></div><div class="tr"><div class="fl" style="background:linear-gradient(90deg,${ACC}aa,${ACC})"></div></div></div>`).join('');
   endEl.querySelector('.nt').textContent = SPEC.next_title || B.cap[1];
-  if (B.scene === 'room') roomSetup(B);
+  if (B.scene === 'room') { roomSetup(B); signSetup(B); }
   if (B.scene === 'brain' || ['stat', 'meters', 'notes', 'end', 'eeg', 'popout', 'magnets', 'layout', 'pattern', 'twist', 'stamp'].includes(B.scene)) brainSetup(B.scene === 'brain' ? B : { region: 'none' });
   if (B.scene === 'molecule') molSetup(B);
   if (B.scene === 'receptor') rcSetup(B);
