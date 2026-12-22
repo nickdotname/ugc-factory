@@ -101,3 +101,15 @@ def test_long_video_on_a_real_song(RV):
     assert ghost > 0.002
     s = make(length="short", country="Paraguay")
     assert s.length == "short" and s.n < 14 * RV.FPS and s.ladder[0] == 3 and s.credit                 # the old format, unchanged
+
+
+def test_mid_is_long_without_the_ghost_or_the_tail(RV):
+    RV.K.FORCED.update(length="mid", country="Italy")
+    try: v = RV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 40.0, 60.0)
+    finally: RV.K.FORCED.clear()
+    assert v.length == "mid" and [s[2] for s in v.stages] == RV.MID_LADDER and 14 * RV.FPS <= v.n <= 22 * RV.FPS
+    a = v.draw(0); lit = (abs(a[500:1300].astype(int) - v.bg.astype(int)).sum(2) > 12).mean()
+    RV.K.FORCED.update(length="long", country="Italy")
+    try: g = RV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 40.0, 60.0).draw(0)
+    finally: RV.K.FORCED.clear()
+    assert (a != g).any() and lit < (abs(g[500:1300].astype(int) - v.bg.astype(int)).sum(2) > 12).mean()       # no outline to read on frame 0

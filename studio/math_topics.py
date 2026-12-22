@@ -9,9 +9,10 @@ TOPICS = {
     # 2026-12-19, the six-bar bank (Dylan: "different every day"): one weight each to start, the learner takes it from there
     'odds': 2, 'pythag': 2, 'euler': 2, 'darts': 2, 'basel': 2, 'nines': 2, 'birthday': 2, 'mandel': 2,
     'collatz': 2, 'sunflower': 2, 'bezier': 2, 'galton': 2, 'logistic': 2, 'ulam': 2,
+    'shapes': 3,    # 2026-12-21: four shapes and their waves drawn at once (the page's `fourier` had 436 views against 128-158 for the other six)
 }
-SIX_BAR = ('odds', 'pythag', 'euler', 'darts', 'basel', 'nines', 'birthday', 'mandel', 'collatz', 'sunflower', 'bezier', 'galton', 'logistic', 'ulam')
+SIX_BAR = ('odds', 'pythag', 'euler', 'darts', 'basel', 'nines', 'birthday', 'mandel', 'collatz', 'sunflower', 'bezier', 'galton', 'logistic', 'ulam', 'shapes')
 OWN = {'odds': 'side', 'pythag': 'legs', 'euler': 'turn', 'darts': 'darts', 'basel': 'terms', 'nines': 'proof', 'birthday': 'crowd', 'mandel': 'spot',
-       'collatz': 'start', 'sunflower': 'rival', 'bezier': 'curve', 'galton': 'rows', 'logistic': 'x0', 'ulam': 'centre',
+       'collatz': 'start', 'sunflower': 'rival', 'bezier': 'curve', 'galton': 'rows', 'logistic': 'x0', 'ulam': 'centre', 'shapes': 'sides',
        'fold': 'target', 'sci8': 'subject'}
 LIVE = [t for t, w in TOPICS.items() if w > 0]

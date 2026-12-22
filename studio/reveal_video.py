@@ -16,7 +16,9 @@ Knobs (studio/knobs.py): country (the subject: a country or a US state; its leve
 palette, ask (the opening line, short only), finish (fade, or flood: the closed outline fills to the brim from the bottom
 up, then the name), length.
 
-`length` (2026-12-19, long 3 : short 1; short is everything above, kept so the two can be compared). **long** is the
+`length` (2026-12-19 long 3 : short 1; since 2026-12-21 long 2 : mid 2 : short 1; short is everything above, kept so they can be
+compared). **mid** (2026-12-21) is long's page at 15-21 s with two things taken out that gave it nothing to wait for: the ghost
+(it showed the answer's outline on frame 0) and the stages past 64 circles (12 s in which the picture stopped changing). **long** is the
 standard measured from the niche's top reels: 30-45 s, the circle count doubling 1, 2, 4 ... 256 (nine stages, the first
 two half as long), so the guess gets easier step by step; the real outline as a faint ghost behind the drawing from frame
 0; small at the top "No. 045" (the series, CQ_SERIES from nightly) and the promise "guess the country before N = 32"
@@ -42,6 +44,8 @@ CX, CY, SIZE = W / 2, 900.0, 800.0          # the outline's longer side on scree
 M = 1024                                    # samples round the outline
 LADDER = [1, 2, 4, 8, 16, 32, 64, 128, 256]   # long: the circle count doubles every stage
 SHARE = [.5, .5, .75, 1, 1, 1, 1.1, 1.1, 1.1]  # long: how the seconds before the fill are shared out (1 and 2 circles pass quickly)
+MID_LADDER = [1, 2, 4, 8, 16, 32, 64]       # mid: it stops where the eye does (from 64 to 256 circles the outline moves by under a pixel or two)
+MID_SHARE = [.7, .8, 1, 1.1, 1.1, 1, .9]
 HOLD = 2.5                                  # long: seconds the filled, named shape is held (the frame people screenshot)
 WHAT = {'country': 'country', 'state': 'US state'}
 EASY_STATES = ['Texas', 'Florida', 'California', 'Alaska', 'Michigan', 'Louisiana', 'Oklahoma', 'Idaho']
@@ -100,7 +104,7 @@ def long_window(song_dir, t0, need=46.0, least=32.0):
     return round(t0, 2), round(min(dur, t0 + need), 2)
 
 
-def long_plan(beats, kicks, drums, n):
+def long_plan(beats, kicks, drums, n, share=SHARE, lo=26.9, hi=41.5, near=33.0):
     """Where a long video's stages fall. beats: [(beat number in the song, frame)], kicks: frames, drums: loudness per
     frame, n: frames on hand. -> (cuts, end) or None: cuts are the ten frames the nine stages start and stop on (the
     last is the fill), every one a beat; end is the video's length in frames.
@@ -112,15 +116,15 @@ def long_plan(beats, kicks, drums, n):
     kicks = np.asarray(kicks, int); best = None
     for j, (b, f) in enumerate(beats):
         f = int(round(f)); t = f / FPS
-        if f < 0 or not 26.9 <= t <= 41.5 or f + tail > n: continue
+        if f < 0 or not lo <= t <= hi or f + tail > n: continue
         sc = 3.0 * (b % 4 == 0) + 1.5 * (b % 8 == 0) + 1.0 * (b % 16 == 0)
         sc += 2.0 * bool(len(kicks) and np.min(np.abs(kicks - f)) <= 2)
-        sc += float(np.mean(drums[f:f + FPS]) - np.mean(drums[max(0, f - FPS):f])) - abs(t - 33.0) / 6.0
+        sc += float(np.mean(drums[f:f + FPS]) - np.mean(drums[max(0, f - FPS):f])) - abs(t - near) / 6.0
         if best is None or sc > best[0]: best = (sc, j)
     if best is None: return None
     j = best[1]; bf = [int(round(f)) for _, f in beats]
     first = next(k for k, f in enumerate(bf) if f >= 0)
-    cum = np.cumsum(SHARE) / sum(SHARE); cuts = [0]
+    cum = np.cumsum(share) / sum(share); cuts = [0]
     for c in cum[:-1]:
         k = j - 2 * int(round((j - (first + c * (j - first))) / 2))          # an even number of beats before the fill
         cuts.append(bf[max(first, min(j, k))])
@@ -158,11 +162,12 @@ class Video:
         # the moment it is full (the satisfying end state: a closed outline, filled exactly, nothing over the line).
         self.finish = K.pick('finish', ['fade', 'flood'], random.Random(seed * 13 + 5))
         # `length` (2026-12-19), on its own dice: long = the 30-45 s doubling ladder with the ghost outline (module docstring)
-        self.length = K.pick('length', ['long', 'short'], random.Random(seed * 29 + 11), weights=[3, 1])
-        if self.length == 'long':
-            win = long_window(song_dir, t0)
+        self.length = K.pick('length', ['long', 'mid', 'short'], random.Random(seed * 29 + 11), weights=[2, 2, 1])
+        self.long = self.length in ('long', 'mid')              # the same page; mid has no ghost and stops at 64 circles
+        if self.long:
+            win = long_window(song_dir, t0) if self.length == 'long' else long_window(song_dir, t0, 24.0, 20.0)
             if win: t0, t1 = win; self.t0, self.t1 = t0, t1
-            else: self.short_instead('the song has under 32 s left')
+            else: self.short_instead('the song has too little left')
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.spb = a['spb']
         self.kick = audio.hits(a['kicks'], n, 7.0)
         song = json.load(open(os.path.join(song_dir, 'song.json'))); self.title = song.get('title', self.slug)
@@ -177,11 +182,11 @@ class Video:
         self.c0 = c[k == 0][0]; self.terms = [(int(k[j]), c[j]) for j in order]; self.true = z
 
         # Stages on the beat grid: one full turn each, whole beats long; the answer gets the last beats.
-        if self.length == 'long':
-            plan = long_plan(a['beats'], a['kicks'], a['drums'], n)
-            if plan is None: self.short_instead('no strong beat 27-41 s into %s %.1f-%.1f s' % (self.slug, t0, t1))
-        if self.length == 'long':
-            cuts, end = plan; ladder = [N for N in LADDER if N <= len(self.terms)]; cuts = cuts[:len(ladder)] + cuts[-1:]
+        if self.long:
+            plan = long_plan(a['beats'], a['kicks'], a['drums'], n) if self.length == 'long' else long_plan(a['beats'], a['kicks'], a['drums'], n, MID_SHARE, 12.4, 18.5, 15.0)
+            if plan is None: self.short_instead('no strong beat to fill on in %s %.1f-%.1f s' % (self.slug, t0, t1))
+        if self.long:
+            cuts, end = plan; ladder = [N for N in (LADDER if self.length == 'long' else MID_LADDER) if N <= len(self.terms)]; cuts = cuts[:len(ladder)] + cuts[-1:]
             self.ladder = ladder; self.n = n = end; self.t1 = t0 + n / FPS; self.kick = self.kick[:n]
             self.stages = [(cuts[j], cuts[j + 1], ladder[j]) for j in range(len(ladder))]; self.reveal = cuts[-1]
             self.credit = ''                 # long draws its own line from frame 0 (song_line): the `credit` knob is persistent | both
@@ -214,7 +219,7 @@ class Video:
 
     def short_instead(self, why):
         """A long video that cannot be made here is drawn short, and recorded as short."""
-        print('reveal: drawn short (%s)' % why, flush=True); self.length = 'short'; K.CHOSEN['length'] = 'short'
+        print('reveal: drawn short (%s)' % why, flush=True); self.length = 'short'; self.long = False; K.CHOSEN['length'] = 'short'
 
     def finish_setup(self, z):
         th = np.linspace(0, 2 * np.pi, M, endpoint=False)
@@ -225,14 +230,14 @@ class Video:
         self.f_big = font('Montserrat-ExtraBold.ttf', 74); self.f_name = font('Anton-Regular.ttf', 150)
         self.f_num = font('DejaVuSansMono-Bold.ttf', 66); self.f_mid = font('Figtree.ttf', 46); self.f_small = font('Figtree.ttf', 38); self.f_credit = font('DejaVuSansMono-Bold.ttf', 26)
         self._first = None
-        if self.length == 'long':
+        if self.long:
             self.f_n = font('DejaVuSansMono-Bold.ttf', 96); self.f_err = font('DejaVuSansMono-Bold.ttf', 56)
             self.f_promise = font('Figtree.ttf', 50, 700); self.f_tag = font('DejaVuSansMono-Bold.ttf', 36)
             self.f_song = font('Figtree.ttf', 36, 600); self.f_src = font('Figtree.ttf', 30, 500)
             self.ghost = tuple(float(x) for x in self.bg * (1 - GHOST) + self.ink * GHOST)
 
     def P(self, z):
-        return np.c_[CX + self.size * z.real, (885.0 if self.length == 'long' else CY) - self.size * z.imag]   # long: 15 px higher, clear of the large N
+        return np.c_[CX + self.size * z.real, (885.0 if self.long else CY) - self.size * z.imag]   # long: 15 px higher, clear of the large N
 
     def stage(self, i):
         for j, (a, b, N) in enumerate(self.stages):
@@ -243,8 +248,8 @@ class Video:
         img = np.empty((H, W, 3), np.float32); img[:] = self.bg; k = float(self.kick[min(i, self.n - 1)])
         glow = np.zeros_like(img)
         S16 = lambda x, y: (int(round(x * 16)), int(round(y * 16)))
-        s = self.stage(i); long = self.length == 'long'
-        if long:                                                               # the real outline, faint, under everything, from frame 0
+        s = self.stage(i); long = self.long
+        if self.length == 'long':                                                               # the real outline, faint, under everything, from frame 0
             cv2.polylines(img, [(self.P(self.true) * 16).astype(np.int32)], True, self.ghost, 2, cv2.LINE_AA, 4)
         if s is not None:
             j, a, b, N = s; u = (i - a) / max(1, b - a); th = 2 * np.pi * u
@@ -395,7 +400,7 @@ class Video:
         if r.returncode: sys.exit('mux failed')
         rec = K.record(); rec['outline_source'] = 'Natural Earth 1:110m countries, 1:50m US states (public domain)'
         rec['kind'] = self.kind; rec['seconds'] = round(self.n / FPS, 2); rec['drawn'] = [round(self.t0, 2), round(self.t1, 2)]
-        if self.length == 'long': rec.update(series=self.series, own_credit=True, ladder=self.ladder, promise=self.promise)   # own_credit: nightly burns no end card over the held frame
+        if self.long: rec.update(series=self.series, own_credit=True, ladder=self.ladder, promise=self.promise)   # own_credit: nightly burns no end card over the held frame
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'])
 
 

@@ -26,12 +26,12 @@ def frame(i):
     k, kick, c = begin(CL, BG, i)
     show = shown(k)
     a = angle(k); th = np.radians(a) * J - math.pi / 2
-    n = M if k < TITLE + 0.3 or k >= TURN else int(min(M, 1 + (M - 1) * (max(0.0, k - GO) / (TURN - GO - 0.5)) ** 2))
+    n = M if k < TITLE + 0.3 or k >= TURN else int(min(M, 24 + (M - 24) * (max(0.0, k - GO) / (TURN - GO - 0.5)) ** 1.5))      # a couple of dozen seeds at once: one dot on its own was a blank second
     P = np.stack([CX + RAD * np.cos(th), CY + RAD * np.sin(th)], 1)[:n]
     circle(c, (CX, CY), R + 16, mix(ST.bg, ST.muted, 0.35), 2)
     col = ST.a if abs(a - GOLD) < 0.005 else ST.d
     dots(c, P, 6.5 + 1.5 * kick, col, 0.35 + 0.65 * show if k < TITLE + 0.8 else 1.0)
-    hook(c, ST, k, kick, [('why do sunflowers', 78, ST.fg, 330), ('all use the same', 74, ST.fg, 1250), ('angle?', 140, ST.a, 1375)])
+    hook(c, ST, k, kick, [('why do sunflowers', 78, ST.fg, 330), ('keep choosing one', 74, ST.fg, 1250), ('angle?', 140, ST.a, 1375)])
     two = '%d/%d of a turn: only %d spokes' % (SPOKES[0], SPOKES[1], SPOKES[1]) if SPOKES else 'half a degree off: gaps spiral out'
     chips(c, ST, k, [(GO, GO + 2.5, 1, 'each seed turns by one fixed angle', ST.d), (GO + 2.5, TURN, 2, two, ST.c), (TURN, FULL, 3, 'now change the angle', ST.d), (FULL, END, 4, 'no spokes, no gaps', ST.a)])
     if GO <= k < END:

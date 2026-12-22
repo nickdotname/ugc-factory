@@ -350,7 +350,7 @@ TOPICS = {
     'brain': [   # 86 billion neurons (Azevedo et al. 2009); thousands of synapses each, 100+ trillion in all
         (2, sc_neurons, [('YOUR BRAIN HAS', WHITE, 2), ('86 BILLION', GOLD, 4), ('NEURONS', WHITE, 3)], None),
         (1, sc_head, [("BUT THAT'S NOT", WHITE, 2), ('THE CRAZY', GOLD, 3), ('NUMBER', WHITE, 3)], None),
-        (2, sc_network, [('EACH LINKS TO ABOUT', WHITE, 2), ('{}', GOLD, 4), ('OTHERS', WHITE, 3)], (0, 7000, '{:,.0f}')),
+        (2, sc_network, [('ONE CAN HAVE ABOUT', WHITE, 2), ('{}', GOLD, 4), ('CONNECTIONS', WHITE, 2)], (0, 7000, '{:,.0f}')),
         (2, sc_field, [("THAT'S OVER", WHITE, 2), ('100 TRILLION', GOLD, 3), ('CONNECTIONS', WHITE, 2)], None),
         (1, sc_galaxy, [('MORE THAN THE STARS', WHITE, 1), ('IN 250', GOLD, 4), ('MILKY WAYS', WHITE, 3)], None),
     ],

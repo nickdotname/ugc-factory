@@ -62,7 +62,7 @@ def frame(i):
     for xv in (A_, B_): poly(c, [(X(xv), Y(0)), (X(xv), Y(f(xv) + 0.35))], ST.c, 4)
     # words
     if k < TITLE + 0.8:                         # the question, whole, from frame 0
-        a = 1 - float(ease_out((k - TITLE - 0.3) / 0.45))
+        a = 1 - float(ease_out((k - TITLE + 0.35) / 0.4))        # gone before the next title comes in: the two used to overlap for half a beat
         paste(c, tex(r'$?$', 300, ST.hx(ST.c)), X(2), Y(1.05), 1 + 0.06 * kick, a)
         paste(c, say('how do you measure the area', FONT, 64, ST.fg), W / 2, 372, 1, a)
         paste(c, say('of a curved shape?', FONT, 104, ST.a), W / 2, 466, 1 + 0.03 * kick, a)

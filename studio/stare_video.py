@@ -125,7 +125,7 @@ class Video:
         self.stems_start = float(song.get('stems_start_sec') or 0)
         r = random.Random(seed)
         self.kind = K.pick('kind', ['colour', 'colour', 'spiral', 'chaser'], r)
-        self.scene = K.pick('scene', sorted(S.SCENES), r)
+        self.scene = K.pick('scene', sorted(S.SCENES), r, weights=[1 if s in ('aurora', 'desert', 'tulips') else 2 for s in sorted(S.SCENES)])
         self.spin = K.pick('spin', ['in', 'out'], r)
         want = K.pick('length', ['long', 'short'], r, [1, 1])   # 2026-12-19 Dylan: "some of Muse's advice and some of our own": even odds, the posts decide
         self.length, t0, t1 = plan_window(want, t0, song_end(song_dir, song))
