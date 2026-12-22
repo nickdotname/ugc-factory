@@ -157,7 +157,11 @@ class Video:
         drop_beats = [b for b in B if b < last]
         # slow songs drop on the 8ths too, so the bath fills
         if step > 16: drop_beats = sorted(set(drop_beats + [b + step // 2 for b in drop_beats if b + step // 2 < last]))
-        slots = [0] + [b for b in drop_beats if b > 3]
+        # 2026-12-21: the tray opens already full of ink and the combs come at about 4 s. Three dots on grey were the cover and the
+        # first stroke, the part people watch marbling for, came after 13 s (skipped 44%, n=3). Plain `stone` has no stroke: it keeps its length.
+        full = 0
+        if nstroke: full = 26 if self.pattern != 'tulip' else 12; drop_beats = [b for b in drop_beats if b <= 3.6 * FPS]
+        slots = [0] * (full + 1) + [b for b in drop_beats if b > 3]
         ops = []
         C = PW / 2
         if self.pattern == 'tulip':
@@ -186,6 +190,7 @@ class Video:
             o['d'] = max(3, min(8, nxt - o['f'] - 1))
         # the first drops have already landed at frame 0 (one per centre, or four stones), so the cover is not empty
         pre = 4 if self.pattern != 'tulip' else max(1, len({o['c'] for o in ops}))
+        pre = max(pre, full)
         for o in ops[:pre]: o['f'] = -o['d'] - 1
         # strokes, each two beats, starting on the first beat after the drops
         sb = [b for b in B if b >= (ops[-1]['f'] + ops[-1]['d'] + 2)] if ops else B
@@ -211,6 +216,7 @@ class Video:
             if k + stroke_beats >= len(sb): break
             s['f'] = sb[k]; s['d'] = max(10, sb[k + stroke_beats] - sb[k] - 2)
             ops.append(s)
+        if strokes and ops[-1]['k'] != 'drop': self.n = max(int(9.2 * FPS), min(n, ops[-1]['f'] + ops[-1]['d'] + int(3.4 * FPS))); self.t1 = self.t0 + self.n / FPS
         return ops
 
     def comb(self, axis, spacing, alternate, r, shift=0.0):
