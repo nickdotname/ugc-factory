@@ -41,3 +41,19 @@ def test_feel_pairs_are_real_tempos():
     lens = np.hypot(*(p['le'] - p['ls'])); assert abs(lens - F.L['ua']) < 1e-6     # limbs keep their length in every pose
     src = (REPO / 'studio' / 'feel_video.py').read_text()
     assert "tempo < 115" in src and "tempo * 2, tempo, 'EVERY 8TH NOTE'" in src and "tempo, tempo / 2, 'EVERY BEAT', 'EVERY OTHER BEAT'" in src
+
+
+def test_the_two_tempos_are_a_double_and_named_notes_are_right():
+    pytest.importorskip('numpy'); pytest.importorskip('cairocffi'); pytest.importorskip('scipy'); pytest.importorskip('soundfile')
+    import feel_video as F, bassspot_video as B
+    assert F.bpm_pair(221.08) == ('221', '110.5') and F.bpm_pair(122.0) == ('122', '61')      # it said 221 against 111
+    assert B.pitch(61.2) == '61 Hz (B1)' and B.pitch(37.9) == '38 Hz'                         # between two notes: no name
+
+
+def test_frame_zero_is_the_whole_page():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cairocffi'); pytest.importorskip('scipy'); pytest.importorskip('librosa')
+    import feel_video as F, bassspot_video as B
+    song = str(REPO / 'studio' / 'songs' / 'wont-be-the-same-again')
+    for R in (F.Run, B.Run):
+        run = R(song, 5, 40.0); a, b, z = (run.picture(i) for i in (0, 40, run.n - 1))
+        assert (a > 200).mean() > 0.8 * (b > 200).mean() > 0 and (z > 200).mean() > 0.7 * (b > 200).mean()   # it opened and closed on black

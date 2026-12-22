@@ -185,7 +185,7 @@ VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers
 VISUAL['fight'] = 'fight_video.py'  # algorithm.races (2026-12-20, paused target until Dylan has seen the samples): algorithms fight for one arena (studio/fight_sim.py)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
-VISUAL['spot'] = 'spot_video.py'    # zoom.into.art: spot the difference in a public-domain painting (changes made in code, circled on the beats)
+VISUAL['spot'] = 'spot_video.py'    # zoom.into.art: spot the difference in a public-domain painting (changes made in code; never circled, 2026-12-21)
 VISUAL['years'] = 'years_video.py'  # vintage.media.archive: pre-1931 film, one year a cut in year order, in our own gate with a rolling year counter and museum labels
 VISUAL['duel'] = 'duel_video.py'    # earth.data.live: "does your state have more X or Y?" (or the most of one thing), a US map filling in on the beats (data: studio/data/duel/)
 VISUAL['familiar'] = 'familiar_video.py'  # retro.vibes.arcade (2026-12-17, Dylan: "good enough to post"): one held PS2 vista (rooftop at dusk), a nostalgia line
@@ -686,7 +686,7 @@ def instrumental(out, song_dir):
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
-OWN_CREDIT = {'touch', 'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
+OWN_CREDIT = {'touch', 'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue', 'artplay', 'math', 'spot', 'zoom'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
 
 
 def end_credit(out, song_dir, seed, forced=None):
