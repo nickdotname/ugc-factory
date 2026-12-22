@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The data under earth.data.live's 3D formats (studio/earth3d_video.py), made once on GitHub Actions and committed small.
 
-    python scripts/build_earth3d.py DOWNLOAD_DIR [OUT_DIR]        (needs numpy, opencv, netCDF4, rasterio, scipy)
+    python scripts/build_earth3d.py DOWNLOAD_DIR [OUT_DIR]        (needs numpy, opencv, rasterio, scipy)
 
   relief   NOAA NCEI ETOPO 2022, 60 arc-seconds, ice surface (US government work, public domain)
            world.jp2: 7200 x 3600, every pixel the mean of 3 x 3; <place>.jp2: 1400 x 1400 around a point in Lambert's
@@ -21,7 +21,7 @@ LANDS = {'usa': (38.4, -96.3, 2400), 'canada': (61.0, -94.0, 2850), 'australia':
          'japan': (37.6, 137.2, 1250), 'uk': (55.0, -3.4, 640), 'italy': (41.9, 12.6, 680), 'mexico': (23.8, -102.2, 1650), 'france': (46.5, 2.6, 560)}
 ISO = {'usa': 'USA', 'canada': 'CAN', 'australia': 'AUS', 'brazil': 'BRA', 'egypt': 'EGY', 'japan': 'JPN', 'uk': 'GBR', 'italy': 'ITA', 'mexico': 'MEX', 'france': 'FRA'}
 QUAKES = ('tonga', 'japan_deep', 'andes', 'banda')
-ETOPO = 'https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc'
+ETOPO = 'https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif'
 GHS = 'https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_4326_30ss/V1-0/GHS_POP_E2025_GLOBE_R2023A_4326_30ss_V1_0.zip'
 NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson'
 USGS = 'https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&eventtype=earthquake&orderby=time-asc&minmagnitude=4.5&starttime=%s&endtime=%s&minlatitude=%.3f&maxlatitude=%.3f&minlongitude=%.3f&maxlongitude=%.3f'
@@ -61,10 +61,9 @@ def save(name, z, out):
 
 
 def relief(dl, out, facts):
-    import netCDF4
+    import rasterio
     from scipy import ndimage as nd
-    with netCDF4.Dataset(get(ETOPO, os.path.join(dl, 'etopo.nc'))) as d: z = np.asarray(d['z'][:], np.float32); lat = np.asarray(d['lat'][:])
-    if lat[0] < lat[-1]: z = z[::-1]
+    with rasterio.open(get(ETOPO, os.path.join(dl, 'etopo.tif'))) as d: z = d.read(1).astype(np.float32); print(d.bounds, d.transform, flush=True)
     print('etopo', z.shape, float(z.min()), float(z.max()), flush=True); hh, ww = z.shape
     save('world', z.reshape(hh // 3, 3, ww // 3, 3).mean((1, 3)), out)
     area = np.cos(np.radians(90 - (np.arange(hh) + .5) * 180 / hh)); area = area / area.sum() / ww; lv = list(range(0, -11001, -50)); dry = []
@@ -134,5 +133,6 @@ def people(dl, out, facts):
 if __name__ == '__main__':
     dl = sys.argv[1]; out = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'studio', 'data', 'earth3d')
     os.makedirs(dl, exist_ok=True); os.makedirs(out, exist_ok=True); facts = dict(sources=dict(relief='NOAA NCEI ETOPO 2022 (public domain)', quakes='USGS ComCat (public domain)', people='GHS-POP R2023A, epoch 2025, European Commission JRC (CC BY 4.0)', borders='Natural Earth 1:10m (public domain)'), built=time.strftime('%Y-%m-%d', time.gmtime()))
+    zp = get(GHS, os.path.join(dl, 'ghs.zip')); print('people file', os.path.getsize(zp), flush=True)      # the big one first: a moved file is found out at once
     relief(dl, out, facts); quakes(dl, out, facts); people(dl, out, facts)
     with open(os.path.join(out, 'facts.json'), 'w') as fh: json.dump(facts, fh, indent=1)

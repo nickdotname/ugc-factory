@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q numpy opencv-python-headless netCDF4 rasterio scipy
+      - run: pip install -q numpy opencv-python-headless rasterio scipy
       - run: python scripts/build_earth3d.py "$RUNNER_TEMP/dl" "$RUNNER_TEMP/earth3d" 2>&1 | tee "$RUNNER_TEMP/log.txt"
       - name: publish to the anim-try-out branch
         if: always()
