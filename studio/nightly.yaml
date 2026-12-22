@@ -363,6 +363,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: earth_data     # studio/drain_video.py (2026-12-22): PULL THE PLUG, the oceans drained in 3D
+    style: drain
+    audio: instrumental
+    paused: true               # until Dylan has seen the samples; then it takes one of `duel`'s four slots
+    experiment: true
+    per_night: 1
+    join: 30
   - campaign: earth_data     # studio/fits_video.py: what fits inside Africa / Australia / Brazil / the lower 48, at true size, one camera, no cut.
     audio: instrumental        # the page has no vocals. Paused until Dylan has seen the sample; when live, the globe scene's slot; stays 9.
     style: fits
