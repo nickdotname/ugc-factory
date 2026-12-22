@@ -1,80 +1,27 @@
 {
-  "generated_at": "2026-12-22T11:49:45.199985Z",
+  "generated_at": "2026-12-22T17:05:43.631505Z",
   "items": [
     {
-      "id": "b131dba1-507b-4905-a644-b546ec957894",
+      "id": "e0592967-624c-4559-818a-d7775b8fb3ea",
       "scheduled_for": "2026-12-22T15:23:00-05:00",
-      "rendered_at": "2026-12-22T11:33:16.066275Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-22/b131dba1-507b-4905-a644-b546ec957894.mp4",
-      "caption": "are you filming\n🎧 Suspended – @close__quarters #skateboarding #relatable",
+      "rendered_at": "2026-12-22T17:05:43.631505Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-22/e0592967-624c-4559-818a-d7775b8fb3ea.mp4",
+      "caption": "my back's covered in scratches. it was a hedge\n🎧 Evil Close Quarters – @close__quarters #skateboarding #skatelife #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.536,
-        "anchor_y": 0.454,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "him_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-aa37310b-7596-441c-800d-042ad8cb29b3",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T20:23:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "b4bcf657-a3b9-436a-abe9-f6f42fcfbdb9",
-      "scheduled_for": "2026-12-22T20:23:00-05:00",
-      "rendered_at": "2026-12-22T11:33:16.066275Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-22/b4bcf657-a3b9-436a-abe9-f6f42fcfbdb9.mp4",
-      "caption": "she likes smart guys so now i'm\n🎧 Evil Close Quarters – @close__quarters #skateboarding #songlyrics #relatable",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.305,
-        "anchor_y": 0.326,
+        "anchor_x": 0.283,
+        "anchor_y": 0.626,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -86,23 +33,13 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "him_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-739e658c-41a5-4ca9-b85f-72a023217a20",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T15:23:00-05:00"
-        }
-      ],
+      "cover_at_ms": 5000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
