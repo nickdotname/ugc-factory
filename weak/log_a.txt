@@ -1,5 +1,37 @@
+   skip epilogue-dismissal s09 for boss: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for boss: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for boss: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for boss: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for boss: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for boss: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== retro_arcade: 1 videos (boss)
+ok   myth-of-sisyphus_s05_boss_542254.mp4
+::error::nightly target retro_arcade / boss crashed:
 Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 323, in <module>
-    ROLE_LIST = re.compile(r'\A[^\n]+\n\n(?:[^\n]+\n){2,}[^\n]+\Z')
-                ^^
-NameError: name 're' is not defined
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for onenight: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for onenight: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip epilogue-dismissal s09-s10 for onenight: {'vocals': 0.0, 'drums': 0.12, 'bass': 0.12, 'other': 0.61}
+   skip fixation s04 for onenight: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for onenight: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for onenight: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for onenight: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== nostalgia: 1 videos (onenight)
+ok   notta-problem_s01-s02_onenight_715347.mp4
+::error::nightly target nostalgia / onenight crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
