@@ -61,3 +61,10 @@ def test_the_plate_shortens_names_at_a_word_and_the_note_has_a_glyph():
     assert "self.credit = '♪" not in src and "f_note" in src            # the note is drawn in a font that has it
     note = ImageFont.truetype(str(REPO / "fonts" / "DejaVuSansMono-Bold.ttf"), 26)
     assert note.getmask("\u266a").getbbox() != ImageFont.truetype(str(REPO / "fonts" / "DejaVuSansMono-Bold.ttf"), 26).getmask("\uffff").getbbox()
+
+
+def test_the_guessing_plays_never_name_the_painting():
+    src = (STUDIO / "artplay_video.py").read_text(encoding="utf-8")
+    assert "guess = self.play in ('reveal', 'puzzle')" in src and "if i >= self.name_at and not guess:" in src
+    for f in ("artplay", "artplay-reveal", "artplay-puzzle"):
+        assert "name is at the end" not in (REPO / "campaigns" / "museum_zoom" / "captions" / (f + ".txt")).read_text(encoding="utf-8")
