@@ -58,6 +58,7 @@ const evAt = (k, t) => { for (const e of EVS) if (e.k === k && t >= e.t0 && t < 
 const BEING = SPEC.being || 'face', PLACE = SPEC.place || 'room';
 const WET = PLACE === 'lake' || PLACE === 'beach';
 const SEAT_Z = 1.48, SEAT_C = 1.56, BZ = -1.7;
+const LOOSE = [];      // things that fall or drift through the place, kept off faces (clearView)
 const PLC = { tick: [], grade: [1, 1, 1], key: 0xffd2a8, keyK: 1.1, keyAt: [0, 1.7, .35], moon: true };
 // a sky: a gradient dome (bottom -> top colours by height) with stars that twinkle
 function sky(stops, { stars = 900, starFrom = .05, glow = null } = {}) {
@@ -387,7 +388,7 @@ const PLACES = {
     for (let i = 0; i < 30; i++) { const g = new THREE.Group(); scene.add(g); const a = rr(0, 6.28), r = rr(1.9, 4); if (i % 3 === 0) { add(g, new THREE.CylinderGeometry(.17, .1, .2, 20, 1, true), new THREE.MeshPhongMaterial({ color: 0xf2f0f8, side: THREE.DoubleSide, shininess: 90 }), 0, 0, 0); add(g, new THREE.TorusGeometry(.07, .02, 8, 16), china, .19, 0, 0); }
       else if (i % 3 === 1) add(g, new THREE.PlaneGeometry(.34, .5), matte({ map: cardT[i % 4], side: THREE.DoubleSide }), 0, 0, 0); else if (i % 6 === 2) { add(g, new THREE.BoxGeometry(.5, .06, .5), wood, 0, 0, 0); add(g, new THREE.BoxGeometry(.5, .6, .05), wood, 0, .33, -.23); for (const [x, z] of [[-.2, -.2], [.2, -.2], [-.2, .2], [.2, .2]]) add(g, new THREE.BoxGeometry(.05, .45, .05), wood, x, -.25, z); }
       else { add(g, new THREE.TorusGeometry(.12, .03, 8, 20), gold, 0, .2, 0); add(g, new THREE.CylinderGeometry(.025, .025, .4, 8), gold, 0, -.1, 0); add(g, new THREE.BoxGeometry(.12, .05, .03), gold, .06, -.26, 0); }
-      fl.push([g, a, r, rr(-2, 5), rr(.15, .5), rr(0, 6)]); }
+      fl.push([g, a, r, rr(-2, 5), rr(.15, .5), rr(0, 6)]); LOOSE.push(g); }
     PLC.tick.push((t) => { for (const [g, y0] of up) g.position.y = ((y0 + t * 2.6) % SPAN) - SPAN / 2 + 1; for (const [h1, h2, v] of spin) { h1.rotation.z = t * v * .3; h2.rotation.z = t * v * 2; } for (const [g, a, r, y, v, p] of fl) { g.position.set(Math.sin(a + t * .05) * r, y + .8 * Math.sin(t * v + p), Math.cos(a + t * .05) * r); g.rotation.set(t * v + p, t * v * .7, p); } });
     for (const [x, y, z, c] of [[0, 9, 0, 0xffd8a0], [2.5, -4, -2, 0x9a80ff]]) { const L = new THREE.PointLight(c, 3, 22, 1.2); L.position.set(x, y, z); scene.add(L); }
     motes(60, [-4, 4, -3, 6, -4, 4], 0xffe0a0, { size: 4, speed: 1.2, blink: .6 });
@@ -980,12 +981,12 @@ const BEINGS = {
         gl_FragColor = vec4(c * n * f * beam * 1.9 * uK, 1.); }` })); m.renderOrder = 7; return m; };
     const flat = disc(1.22, 3.1, 0); flat.rotation.x = -1.16; fg.add(flat); const arc = disc(1.02, 1.62, 1); arc.position.z = -.12; fg.add(arc);
     const ringM = add(fg, new THREE.TorusGeometry(1.03, .018, 10, 120), new THREE.MeshBasicMaterial({ color: new THREE.Color(HU.lite), fog: false }), 0, 0, 0, { cast: false });
-    const h1 = halo(7, HU.glow, .3); h1.position.z = -.6; h1.material.fog = false; fg.add(h1);
+    const h1 = halo(4.7, HU.glow, .42); h1.position.z = -.6; h1.material.fog = false; fg.add(h1);
     const N = 260, P = new Float32Array(N * 3), sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(P, 3)); const S = [...Array(N)].map(() => [rr(0, 6.28), rnd(), rr(-.5, .5), rr(.05, .13)]);
     const fall = new THREE.Points(sg, new THREE.PointsMaterial({ color: new THREE.Color(HU.lite), size: .05 * fs, transparent: true, opacity: .9, fog: false, blending: THREE.AdditiveBlending, depthWrite: false })); fall.frustumCulled = false; fg.add(fall);
     const pl = new THREE.PointLight(GLOW, 2.4, 14, 1.2); pl.position.set(0, -.4, 2.2); root.add(pl); if (PLC.lights) PLC.lights.push([root.position.x, root.position.z, HU.glow, 1.3]);
     const Y0 = root.position.y;
-    return { root, fg, fs, R, float: true, frame: 1.3, sky: !inside,
+    return { grave: true, root, fg, fs, R, float: true, frame: 1.3, sky: !inside,
       tick(t, br, o, nod) { U.uT.value = t; U.uK.value = .9 + .15 * br + .5 * o; root.position.y = Y0 + .05 * Math.sin(t * .5) * fs; fg.rotation.set(nod * .5, .04 * Math.sin(t * .23), .05 * Math.sin(t * .17)); flat.rotation.x = -1.16 + .05 * Math.sin(t * .3); ringM.scale.setScalar(1 + .012 * br);
         S.forEach(([a, u, z, v], k) => { const q = (u + t * v) % 1, r = 4.2 - 3.1 * q * q, an = a + 5 * q * q + t * .1; P[k * 3] = Math.cos(an) * r; P[k * 3 + 1] = Math.sin(an) * r * .8; P[k * 3 + 2] = z * (1 - q) - .4; }); sg.attributes.position.needsUpdate = true; pl.intensity = 2 + .8 * br + 2 * o; } };
   },
@@ -1075,13 +1076,14 @@ function setCam(t) {
   const hand = V(.012 * Math.sin(t * 1.3) + .006 * Math.sin(t * 3.1), .01 * Math.sin(t * 1.1 + 1) + .005 * Math.sin(t * 2.7), 0);
 roll = 0; const inside = !!(PLC.room || PLC.inside), mid = headW('RED').add(headW('BLUE')).multiplyScalar(.5), who = /^(RED|BLUE)/.test(nm) ? nm.replace(/[a-z]+$/, '') : null, sdw = who === 'RED' ? -1 : 1;
   if (nm === 'ev' || nm === 'ev2') { tgt = mid.clone().add(V(0, -.16, 0)); pos = V(nm === 'ev2' ? .9 : 0, mid.y + (nm === 'ev2' ? -.35 : .3), mid.z - 2.05); fov = 60; }
-  else if (nm === 'top') { const y = inside ? 3.7 : 7.5; tgt = V(0, .2, -.15); pos = V(.01, y + SY, .25); fov = inside ? 78 : 50; roll = -.5 + .5 * u; }
+  else if (nm === 'top' && !inside) { tgt = V(0, lerp(1.0 + SY, F0.y, .4), lerp(DZ, F0.z, .5)); pos = V(lerp(1.3, .6, u), 3.7 + SY, DZ + 3.4); fov = 60; }
+  else if (nm === 'top') { const y = inside ? 3.7 : 7.5; tgt = V(0, .2, -.15); pos = V(.01, y + SY, .25); fov = 78; roll = -.5 + .5 * u; }
   else if (nm === 'feet') { tgt = V(.05, .98 + SY, DZ); pos = V(.12 + .2 * u, .07 + SY, DZ - 1.25); fov = 72; }             // from the street: ankles, then the giants above
   else if (nm === 'shoe') { tgt = V(-.3, .07 + SY, DZ - .06); pos = V(.18, .3 + SY, DZ - .85); fov = 46; }
   else if (nm === 'low') { tgt = F0.clone().add(V(0, .15 * KF, 0)); pos = V(0, .26 + SY, lerp(DZ, Math.max(F0.z, -1.7), .3)); fov = 76; roll = .1; }
   else if (nm === 'far') { tgt = V(0, 1.5 + SY, -.1); pos = inside ? V(2.5, 2.3, 2.6) : V(5.4, 2.6 + SY, 5.6); fov = inside ? 74 : 48; }
   else if (nm === 'eyes') { const e = SPI.R.eyes.map((q) => q.ball.getWorldPosition(V(0, 0, 0))); tgt = e[0].clone().add(e[1]).multiplyScalar(.5); pos = tgt.clone().add(V(0, 0, Math.max(1.55 * KF, e[0].distanceTo(e[1]) * 1.75 + .45 * KF))); fov = 38; }
-  else if (nm === 'orbit') { const a = lerp(.8, -.62, smooth(0, 1, u)), r = inside ? 2.9 : 3.7; tgt = V(0, lerp(1.25 + UPY + SY, F0.y, .5), -.4); pos = V(Math.sin(a) * r, 1.6 + SY, -.2 + Math.cos(a) * r); fov = 62; }
+  else if (nm === 'orbit') { const a = lerp(.42, -.36, smooth(0, 1, u)), r = inside ? 2.9 : 3.7; tgt = V(F0.x * .6, lerp(1.25 + UPY + SY, F0.y, .55), lerp(-.4, F0.z, .65)); pos = V(Math.sin(a) * r, 1.95 + SY, -.2 + Math.cos(a) * r); fov = 67; }
   else if (nm === 'duolow') { tgt = mid.clone().add(V(0, -.02, 0)); pos = V(-.35, .55 + SY + UPY * .4, mid.z - 1.75); fov = 60; roll = -.12; }
   else if (nm === 'REDside' || nm === 'BLUEside') { const h = headW(who); tgt = h.clone().add(V(0, .02, 0)); pos = h.clone().add(V(-sdw * .75, .02, -1.0)); fov = 46; }
   else if (nm === 'REDx' || nm === 'BLUEx') { const h = headW(who); tgt = h.clone().add(V(0, .04, 0)); pos = h.clone().add(V(sdw * .08, -.02, -.78)); fov = 40; roll = sdw * .06; }
@@ -1118,6 +1120,13 @@ roll = 0; const inside = !!(PLC.room || PLC.inside), mid = headW('RED').add(head
 //   frozen  the world stops (embers, water, leaves, the spirit), only the two of them move
 const dropY = (q) => lerp(26, 0, q * q * .55 + q * .45);
 const pivot = new THREE.Group(); scene.add(pivot); pivot.add(SPI.root);
+const FACE_SHOT = /^(spirit|eyes|eye1|low|side|end|RED|BLUE)/;
+function clearView(t) {      // 2026-12-21: a giant forearm crossed the black hole and a playing card sat on its mouth, both nearer than the face
+  const nm = shotAt(t)[0].name, ev = EVS.some((e) => t >= e.t0 && t < e.t1 && /tiny|drop|behind|copies|heads|flip|flop/.test(e.k)), spirit = /^(spirit|eyes|eye1|end)/.test(nm);
+  for (const who of ['RED', 'BLUE']) PPL[who].sim.root.visible = ev || !spirit;
+  const face = FACE_SHOT.test(nm), at = !face ? null : /^(RED|BLUE)/.test(nm) ? headW(nm.replace(/[a-z]+$/, '')) : F0, dir = camera.getWorldDirection(V(0, 0, 0)), far = at ? at.clone().sub(camera.position).dot(dir) + .7 : 0;
+  for (const g of LOOSE) g.visible = !at || g.position.clone().sub(camera.position).dot(dir) > far;      // by depth, not by place in the picture: nothing pops in
+}
 const wireM = new THREE.MeshBasicMaterial({ color: new THREE.Color(HU.lite), wireframe: true });
 const streaks = (() => { const P = []; for (let i = 0; i < 260; i++) { const x = rr(-7, 7), z = rr(-7, 7), y = rr(-9, 9), l = rr(.6, 2.2); if (Math.hypot(x, z) < 1.3) continue; P.push(x, y, z, x, y + l, z); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .65, fog: false })); m.frustumCulled = false; m.visible = false; scene.add(m); return m; })();
 const SIMS = [PPL.RED.sim, PPL.BLUE.sim]; for (const q of SIMS) q.root.traverse((o) => o.layers.enable(1));
@@ -1132,7 +1141,7 @@ function update(t) {
   let nod = 0; if (cur && cur.who === 'SPIRIT') for (const [, ws] of cur.words || []) if (t >= ws) nod += .05 * Math.exp(-(t - ws) / .18) * smooth(ws, ws + .05, t);
   const [sm, bl, bt, eo] = spiritMood(t), o = openOf('SPIRIT', t);
   const fz = EVS.find((e) => e.k === 'frozen'), tw = fz && t < fz.t1 && t >= fz.t0 ? fz.t0 : t;      // the world's own clock (stops in `frozen`)
-  SPI.tick(tw, br, o, nod); SPI.R.build(o, sm);
+  SPI.tick(tw, br, o, nod); SPI.R.build(o, SPI.grave ? sm * .35 - .2 : sm);
   pivot.position.set(0, 0, 0); pivot.rotation.set(0, 0, 0); pivot.scale.setScalar(1);
   const qd = evAt('drop', t), qb = evAt('behind', t); streaks.visible = qd >= 0;
   if (qd >= 0) { const y = dropY(qd); pivot.position.set(.1 * Math.sin(t), y - .9, 1.9); pivot.rotation.set(-.25, .1 * Math.sin(t * .9), .25 * Math.sin(t * 1.2)); streaks.position.set(0, y + ((t * 21) % 4) - 1, 0); }
@@ -1213,7 +1222,7 @@ postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMate
     gl_FragColor = vec4(c, 1.); }` })));
 function renderAt(tl) {
   const t = tl + OFF;
-  update(t); setCam(t);
+  update(t); setCam(t); clearView(t);
   const qw = evAt('wire', t); scene.overrideMaterial = null;
   renderer.setRenderTarget(rtA); renderer.render(scene, camera);
   const qc = evAt('copies', t);
@@ -1223,7 +1232,8 @@ function renderAt(tl) {
     for (let r = 0; r < n; r++) for (let k = -3; k <= 3; k++) { if (!r && !k) continue; camera.position.copy(c0).add(V(-(k * 1.75 + (r % 2) * .85), 0, -r * 1.35)); camera.updateMatrixWorld(); renderer.render(scene, camera); }
     camera.layers.set(0); camera.position.copy(c0); camera.updateMatrixWorld(); scene.background = bg; renderer.autoClear = true;
   }
-  if (qw >= 0 && (qw < .7 || hash2(Math.floor(t * 15), 3, 5) > qw)) { const bg = scene.background; scene.background = new THREE.Color(HU.dark).multiplyScalar(.35); scene.overrideMaterial = wireM; renderer.render(scene, camera); scene.overrideMaterial = null; scene.background = bg; }
+  const filled = qw >= 0 ? Math.round(RH * smooth(.26, .6, qw)) : RH;       // the colour rises through the picture once (2026-12-21: it flickered back and forth and read as a render fault)
+  if (filled < RH) { const bg = scene.background; scene.background = new THREE.Color(HU.dark).multiplyScalar(.35); scene.overrideMaterial = wireM; rtA.scissor.set(0, filled, RW, RH - filled); rtA.scissorTest = true; renderer.setRenderTarget(rtA); renderer.render(scene, camera); rtA.scissorTest = false; scene.overrideMaterial = null; scene.background = bg; }
   PU.uT.value = t; renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   if (!SPEC.painted) subsAt(t);       // painted episodes get their words after the paint (studio/spirit_video.py)
   document.getElementById('c').style.opacity = clamp((TOT - t) / .35, 0, 1).toFixed(3);

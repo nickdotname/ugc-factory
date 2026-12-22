@@ -69,7 +69,8 @@ class Words:
         for i, l in enumerate(lines): d.text(((W - f.getlength(l)) / 2, 34 + i * lh), l, font=f, fill=255)
         if sp: m = m.transform(m.size, Image.AFFINE, (1, .2, -.2 * h / 2, 0, 1, 0), Image.BICUBIC)      # the serif leans: our font has no italic
         sh = np.asarray(m.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3)), np.float32) / 255 * .95
-        sh = np.maximum(sh, np.minimum(1, np.asarray(m.filter(ImageFilter.GaussianBlur(16)), np.float32) / 255 * 1.6) * .75)
+        # a soft dark band behind the words: over the black hole's white disc the thin serif could not be read (2026-12-21)
+        sh = np.maximum(sh, np.minimum(1, np.asarray(m.filter(ImageFilter.MaxFilter(25)).filter(ImageFilter.GaussianBlur(20)), np.float32) / 255 * 1.5) * .72)
         a = np.asarray(m, np.float32) / 255; c = np.array(self.tint if sp else (255, 255, 255), np.float32)
         alpha = np.maximum(a, sh)[..., None]; rgb = a[..., None] * c
         self.memo[(text, who)] = (alpha, rgb, 1395 - h); return self.memo[(text, who)]
