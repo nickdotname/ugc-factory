@@ -1,4 +1,4 @@
-# Sample material for the learning pages. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
+# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
 name: learn-try
 on:
   push:
@@ -6,48 +6,43 @@ on:
 permissions:
   contents: write
 jobs:
-  fetch:
+  sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {"style": "math3d", "seed": "5", "song": "talk", "win": "40,60", "name": "big_gradient", "knobs": "{\"topic\":\"gradient\",\"look\":\"ink\"}"}
+          - {"style": "math3d", "seed": "6", "song": "suspended", "win": "40,60", "name": "big_shadow", "knobs": "{\"topic\":\"shadow\",\"look\":\"ink\"}"}
+          - {"style": "math3d", "seed": "7", "song": "notta-problem", "win": "40,60", "name": "big_waves", "knobs": "{\"topic\":\"waves\",\"look\":\"ink\"}"}
+          - {"style": "math3d", "seed": "8", "song": "fixation", "win": "40,60", "name": "big_hopf", "knobs": "{\"topic\":\"hopf\",\"look\":\"plum\"}"}
+          - {"style": "math3d", "seed": "9", "song": "wont-be-the-same-again", "win": "40,60", "name": "big_bend", "knobs": "{\"topic\":\"bend\",\"look\":\"plum\"}"}
+          - {"style": "math3d", "seed": "7", "song": "full-ride", "win": "40,60", "name": "big_holes", "knobs": "{\"topic\":\"holes\",\"look\":\"plum\"}"}
+          - {"style": "portrait", "seed": "5", "song": "talk", "win": "40,60", "name": "portrait_guess", "knobs": "{\"work\":\"aic:80607\"}"}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: |
-          pip install -q opencv-python-headless numpy; mkdir -p out
-          cat > /tmp/f.py <<'P'
-          import json, os, time, urllib.parse, urllib.request
-          os.environ['OPENCV_IO_MAX_IMAGE_PIXELS'] = str(1 << 34)
-          import cv2, numpy as np
-          UA = {'User-Agent': 'art-library-fetch/1.0 python-urllib'}
-          def op(u):
-              for k in range(6):
-                  try:
-                      with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=600) as r: return r.read()
-                  except Exception as e: print('retry', u[:90], e, flush=True); time.sleep(10 * (k + 1))
-              raise SystemExit('gave up')
-          def find(words):
-              q = urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=words, prop='imageinfo', iiprop='url|size|extmetadata'))
-              ps = (json.loads(op('https://commons.wikimedia.org/w/api.php?' + q)).get('query') or {}).get('pages') or {}
-              return sorted(((p['imageinfo'][0]['width'], p['imageinfo'][0]['height'], p['title'], p['imageinfo'][0]['url'], (p['imageinfo'][0].get('extmetadata') or {}).get('LicenseShortName', {}).get('value')) for p in ps.values() if p.get('imageinfo')), reverse=True)
-          seen = {}
-          for words in ('Hunters in the Snow Bruegel', 'Jagers in de Sneeuw Bruegel', 'Jäger im Schnee Bruegel', 'Bruegel Winter Kunsthistorisches hunters', 'Pieter Bruegel Winter Google Art Project'):
-              for r in find(words): seen[r[2]] = r
-          rs = sorted(seen.values(), reverse=True)
-          for r in rs: print('found', r[0], r[1], r[4], r[2], flush=True)
-          best = [r for r in rs if 1.33 < r[0] / r[1] < 1.45 and any(k in r[2].lower() for k in ('hunters', 'jäger', 'jagers', 'winter')) and 'ublic' in str(r[4])]
-          print('taking', best[0]); d = op(best[0][3]); print(len(d) / 1e6, 'MB')
-          w = best[0][0]; how = cv2.IMREAD_REDUCED_COLOR_2 if w > 24000 else cv2.IMREAD_COLOR
-          im = cv2.imdecode(np.frombuffer(d, np.uint8), how); print(im.shape)
-          s = 12000 / im.shape[1]
-          if s < 1: im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
-          cv2.imwrite('out/hunters_src.jpg', im, [1, 90]); json.dump(best[0], open('out/hunters_src.json', 'w')); print(im.shape, os.path.getsize('out/hunters_src.jpg') / 1e6)
-          P
-          python /tmp/f.py
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libcairo2
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          if [ "${{ matrix.style }}" = math3d ]; then sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null; bash studio/animkit/setup.sh; fi
+      - name: render
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CQ_KNOBS: ${{ matrix.knobs }}
+        run: |
+          mkdir -p out; start=$(date +%s)
+          CQ_WINDOW=${{ matrix.win }} HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) timeout 4800 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
+          echo "render seconds: $(( $(date +%s) - start ))"; ls -la out
       - name: publish to the anim-try-out branch
         run: |
+          ls out/*.mp4 >/dev/null 2>&1 || exit 1
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8 9 10; do
             rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-            mkdir -p "$RUNNER_TEMP/o/learn" && cp out/* "$RUNNER_TEMP/o/learn/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn: painting source" && git push -q origin anim-try-out) && break
+            mkdir -p "$RUNNER_TEMP/o/learn" && cp out/*.mp4 "$RUNNER_TEMP/o/learn/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn samples (${{ matrix.name }})" && git push -q origin anim-try-out) && break
             sleep $((i * 7))
           done
