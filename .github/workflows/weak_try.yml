@@ -1,0 +1,68 @@
+# Proof runs of paused formats through studio/nightly.py (branch weak-try only, never on main); videos go to anim-try-out/weak.
+name: weak-try
+'on':
+  push:
+    branches:
+    - weak-try
+    paths:
+    - .github/workflows/weak_try.yml
+permissions:
+  contents: write
+concurrency:
+  group: weak-try
+  cancel-in-progress: false
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+        - name: a
+          styles: skit,receipt,onenight,boss
+        - name: b
+          styles: detail,flight,sign_her,sign_him,sign_date,sign_college
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      CQ_BUDGET_MIN: '285'
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        cache: pip
+        cache-dependency-path: 'requirements.txt
+
+          studio/requirements.txt
+
+          '
+    - name: Install ffmpeg and fonts
+      run: '# espeak-ng: the fallback G2P of Kokoro, the narrator (studio/voice.py)
+
+        bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng
+
+        '
+    - name: Install dependencies
+      run: '# EGL + Mesa: studio/gl.py draws real shaders off-screen (llvmpipe, no GPU) and bpy''s Workbench needs them too.
+
+        sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+
+        pip install -q -r requirements.txt -r studio/requirements.txt
+
+        '
+    - uses: actions/cache@v4
+      with:
+        path: studio/models
+        key: salient-u2netp-v1
+    - name: Install the animation kit
+      continue-on-error: true
+      run: "if grep -qE \"style: (math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)\" studio/nightly.yaml; then\n  bash studio/animkit/setup.sh && echo \"HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)\" >> \"$GITHUB_ENV\"\nelse echo \"no animkit page tonight\"; fi\n"
+    - name: Prove
+      run: 'python studio/nightly.py --proof "${{ matrix.styles }}" 2>&1 | tee proof.log | grep -vE ''"level": "(debug|info)"'' ; exit ${PIPESTATUS[0]}'
+    - name: Publish to anim-try-out
+      if: always()
+      run: "mkdir -p out; for f in inbox/*/hooks/*.mp4; do [ -f \"$f\" ] && cp \"$f\" out/; done; cp work/proof/*.json out/ 2>/dev/null || true; grep -vE '\"level\": \"(debug|info)\"' proof.log | tail -n 400 > \"out/log_${{ matrix.name }}.txt\"\ngit config --global user.name cq-bot; git config --global user.email \"41898282+github-actions[bot]@users.noreply.github.com\"\nfor i in 1 2 3 4 5 6 7 8; do\n  rm -rf \"$RUNNER_TEMP/o\" && git clone -q --depth 1 --branch anim-try-out \"https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}\" \"$RUNNER_TEMP/o\"\n  mkdir -p \"$RUNNER_TEMP/o/weak\" && cp out/* \"$RUNNER_TEMP/o/weak/\"; (cd \"$RUNNER_TEMP/o\" && git add -A && git commit -qm \"weak links proof (${{ matrix.name }})\" && git push -q origin anim-try-out) && break\n  sleep $((i * 7))\ndone\n"
