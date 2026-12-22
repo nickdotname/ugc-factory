@@ -390,7 +390,14 @@ class TestShippedWorkflows:
         """
         import yaml
 
-        for name in ("render.yml", "topup.yml", "preflight.yml", "cleanup.yml",
+        # preflight goes through the discovered campaigns in one job instead of a matrix (2026-12-22)
+        config = yaml.safe_load(self._wf("preflight.yml"))["jobs"]["config"]
+        assert config["needs"] == "discover" and any(
+            "needs.discover.outputs.campaigns" in str((step.get("env") or {}).get("CAMPAIGNS"))
+            for step in config["steps"]
+        )
+
+        for name in ("render.yml", "topup.yml", "cleanup.yml",
                      "metrics.yml", "diagnose.yml"):
             doc = yaml.safe_load(self._wf(name))
             jobs = doc["jobs"]
