@@ -3,6 +3,7 @@ name: story-voice-try
 on:
   push:
     branches: [story-voice-try]
+concurrency: {group: story-voice-try, cancel-in-progress: false}   # one try run at a time: live posts share these runners
 permissions:
   contents: write
 jobs:
@@ -42,7 +43,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 2
       matrix:
         pack: ${{ fromJson(needs.plan.outputs.packs) }}
     steps:
