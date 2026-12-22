@@ -1,0 +1,97 @@
+   skip epilogue-dismissal s09 for pentip: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for pentip: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for pentip: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for pentip: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for pentip: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for pentip: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== circle_atlas: 1 videos (pentip)
+FAIL evil-close-quarters_s05_pentip_29684.mp4
+   exit 1  knobs {} {"CQ_USED": "/tmp/cq_used_circle_atlas.json"}
+sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); R = Run(song_dir, seed)
+                                                                                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/pentip_video.py", line 32, in __init__
+    bt = [b for b in song['beat_times'] if b >= t0 - .01]; self.t0 = bt[0]; n = int((min(t1, self.t0 + MAXS) - self.t0) / (bt[4] - bt[0])) or 1
+                                                                                                                           ~~^^^
+IndexError: list index out of range
+   retrying evil-close-quarters_s05_pentip_29684.mp4 on its own
+FAIL evil-close-quarters_s05_pentip_29684.mp4
+   exit 1  knobs {} {"CQ_USED": "/tmp/cq_used_circle_atlas.json"}
+sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); R = Run(song_dir, seed)
+                                                                                           ^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/pentip_video.py", line 32, in __init__
+    bt = [b for b in song['beat_times'] if b >= t0 - .01]; self.t0 = bt[0]; n = int((min(t1, self.t0 + MAXS) - self.t0) / (bt[4] - bt[0])) or 1
+                                                                                                                           ~~^^^
+IndexError: list index out of range
+::error::nightly target circle_atlas / pentip crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for memory: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for memory: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for memory: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for memory: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for memory: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for memory: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== nostalgia: 1 videos (memory)
+ok   subway-maintenance_s03_memory_828149.mp4
+::error::nightly target nostalgia / memory crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for cover_ascii: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for cover_ascii: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for cover_ascii: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for cover_ascii: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for cover_ascii: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for cover_ascii: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== ascii_art: 10 videos (cover_ascii)
+ok   prologue_s10_cover_ascii_9872.mp4
+ok   hair-of-the-dog_s02_cover_ascii_865690.mp4
+ok   evil-close-quarters_s04_cover_ascii_271881.mp4
+ok   wont-be-the-same-again_s05_cover_ascii_172164.mp4
+ok   epilogue-dismissal_s08_cover_ascii_938539.mp4
+ok   suspended_s04_cover_ascii_130804.mp4
+ok   recess-rewind_s04_cover_ascii_744745.mp4
+ok   talk_s02_cover_ascii_646322.mp4
+ok   notta-problem_s03_cover_ascii_401852.mp4
+ok   passage-waiting_s05_cover_ascii_857369.mp4
+::error::nightly target ascii_art / cover_ascii crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for spinodd: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for spinodd: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for spinodd: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for spinodd: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for spinodd: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for spinodd: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== illusions: 1 videos (spinodd)
+ok   passage-waiting_s04_spinodd_497768.mp4
+::error::nightly target illusions / spinodd crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
