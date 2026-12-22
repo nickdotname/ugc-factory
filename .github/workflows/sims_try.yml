@@ -1,15 +1,16 @@
-# Samples for the 2026-12-21 sims review (earth, physics, races, tests). Runs on pushes to sims-try only (never on main);
-# videos go to the anim-try-out branch (sims/).
+# Samples of the 2026-12-21 sims review. Runs on pushes to sims-try only (never on main); two jobs, each publishes every
+# video to the anim-try-out branch (sims/) as soon as it is done.
 name: sims-try
 on:
   push:
     branches: [sims-try]
+concurrency: {group: sims-try, cancel-in-progress: true}
 permissions:
   contents: write
 jobs:
   sample:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
       GITHUB_REPOSITORY: ${{ github.repository }}
@@ -24,33 +25,37 @@ jobs:
       - name: setup
         run: |
           bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
-          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
           pip install -q -r requirements.txt -r studio/requirements.txt
           bash studio/animkit/setup.sh
-          python studio/earthdata.py pull || true
-      - name: render
+          mkdir -p studio/earthdata/cache
+          for i in 1 2 3; do gh release download earth-data -R "$GITHUB_REPOSITORY" -p map_day.jpg -D studio/earthdata/cache --clobber && break; sleep 20; done
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+          cd "$RUNNER_TEMP/o" && git sparse-checkout set sims
+      - name: render and publish one by one
         run: |
-          mkdir -p out
-          n=0
+          mkdir -p out; n=0; ok=0
           while IFS='|' read -r style seed song win name knobs; do
             n=$((n + 1)); [ $((n % 2)) = ${{ matrix.part }} ] || continue
             start=$(date +%s)
             HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) CQ_KNOBS="$knobs" CQ_WINDOW=$win python studio/${style}_video.py studio/songs/$song $seed out/$name.mp4 < /dev/null 2>&1 | tail -8 || true
             echo "$name render seconds: $(( $(date +%s) - start ))" | tee out/$name.time.txt
+            [ -s out/$name.mp4 ] || continue
+            ok=1
+            for i in 1 2 3 4 5 6; do
+              ( cd "$RUNNER_TEMP/o" && git fetch -q --depth 1 origin anim-try-out && git reset -q --hard origin/anim-try-out && mkdir -p sims && cp "$GITHUB_WORKSPACE"/out/$name.* sims/ && git add sims && git commit -qm "sims sample $name" && git push -q origin HEAD:anim-try-out ) < /dev/null && break
+              sleep $((i * 3))
+            done
           done <<'LIST'
-          sinksort|5|talk|23,45|sinksort_talk_v2|{"palette":"neon"}
-          fits|5|talk|23,45|fits_africa_v2|{"host":"africa","inks":"pop"}
+          downhill|11|fixation|30,52|downhill_dusk|{"peak":"dusk","palette":"neon"}
+          sinksort|5|talk|23,45|sinksort_talk|{"palette":"neon"}
+          mazerun|9|suspended|30,52|maze3d_suspended|{"size":"17","palette":"neon"}
+          dominoes|5|talk|23,45|dominoes_talk|{"palette":"spectrum"}
+          fits|5|talk|23,45|fits_africa|{"host":"africa","inks":"pop"}
+          timing|5|talk|30,50|timing_blackout|{"test":"blackout","palette":"night"}
+          timing|6|fixation|30,50|timing_band|{"test":"band","palette":"aurora","crowd":"robots"}
+          timing|7|talk|30,50|timing_catch|{"test":"catch","palette":"night"}
+          fits|6|fixation|30,52|fits_australia|{"host":"australia","inks":"cool"}
+          downhill|5|talk|23,45|downhill_ice|{"peak":"ice","palette":"candy"}
           LIST
-          ls -la out
-      - name: publish to the anim-try-out branch
-        run: |
-          ls out/*.mp4 >/dev/null 2>&1 || exit 1
-          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-          cd "$RUNNER_TEMP/o" && git sparse-checkout set sims
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            git fetch -q --depth 1 origin anim-try-out && git reset -q --hard origin/anim-try-out
-            mkdir -p sims && cp "$GITHUB_WORKSPACE"/out/*.mp4 "$GITHUB_WORKSPACE"/out/*.json "$GITHUB_WORKSPACE"/out/*.txt sims/; git add sims && git commit -qm "sims samples (${{ matrix.part }})" && git push -q origin HEAD:anim-try-out && exit 0
-            sleep $((i * 3 + RANDOM % 9))
-          done
-          exit 1
+          [ $ok = 1 ]
