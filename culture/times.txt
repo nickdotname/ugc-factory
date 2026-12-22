@@ -1,2 +1,1 @@
-motel .4 28: 77 s
-aisle .4 28: 108 s
+motel .6 20: 398 s
