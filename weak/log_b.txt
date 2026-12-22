@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 323, in <module>
+    ROLE_LIST = re.compile(r'\A[^\n]+\n\n(?:[^\n]+\n){2,}[^\n]+\Z')
+                ^^
+NameError: name 're' is not defined
