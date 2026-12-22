@@ -71,6 +71,9 @@ LOOK = {
     'hue':      dict(line=True, size=28, cy=1480),
     'stare':    dict(line=True, size=28, cy=1482),
     'measure':  dict(line=True, size=28, cy=1470),
+    'defrag':   dict(line=True, size=30, cy=1484),                      # 2026-12-21: the two-line card covered the finished drive, the payoff
+    'brick':    dict(line=True, size=30, cy=1516),                      # and the title behind the wall
+    'harmo':    dict(line=True, size=30, cy=1476),                      # and the finished drawing
     'ebru':     dict(line=True, size=28, cy=1512),                      # under its 'drops N' counter (y 1452)
     'depth':    dict(line=True, size=28, cy=1650),                      # these three keep their credit's place, low (backlog)
     'turing':   dict(line=True, size=28, cy=1650),
