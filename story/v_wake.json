@@ -1,0 +1,1 @@
+{"knobs": {"choice": "wake", "duo": "santa"}, "menu": {"choice": ["hour", "night", "wake"], "duo": ["santa", "elf"]}, "weights": {}, "spec": {"dur": 41.752, "choice": "wake"}, "plan": {"t0": 30.0, "t1": 71.75200000000001}}
