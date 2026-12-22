@@ -51,9 +51,9 @@ def test_both_formats_are_wired_and_paused():
     yaml = pytest.importorskip("yaml")
     ts = {t["style"]: t for t in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"]}
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
-    for style, camp in (("nyclight", "nyc_daily"), ("unmosh", "glitch_archive"), ("fog_date", "notes_date"), ("fog_college", "notes_college"), ("fog_him", "notes_him")):
+    for style, camp in (("nyclight", "nyc_daily"), ("unmosh", "glitch_archive"), ("sign_her", "notes_her"), ("sign_him", "notes_him"), ("sign_date", "notes_date"), ("sign_college", "notes_college")):
         assert ts[style]["campaign"] == camp and ts[style]["paused"] is True
-        assert (style.startswith("fog_") or "VISUAL['%s'] = '%s_video.py'" % (style, style) in src) and (REPO / "studio" / (style + "_video.py")).exists()
+        assert (style.startswith("sign_") or "VISUAL['%s'] = '%s_video.py'" % (style, style) in src) and (REPO / "studio" / (style + "_video.py")).exists()
         text = (REPO / "campaigns" / camp / "captions" / (style + ".txt")).read_text(encoding="utf-8")
         assert text.count("{name}") >= 5 and not re.search(r"\b(comment|follow|tag|save|share|link in bio)\b", text, re.I)
 
@@ -66,20 +66,14 @@ def test_four_shots_on_downbeats():
     assert all(line == line.lower() and "?" not in line for v in N.CLOSERS.values() for line in v)
 
 
-def test_fog_lines_are_short_and_fit_the_glass():
+def test_sign_lines_are_short_and_the_plates_are_whole():
     import json
-    bank = json.loads((REPO / "studio" / "notes" / "fog.json").read_text(encoding="utf-8"))
-    for page in ("date", "college", "him"):
+    bank = json.loads((REPO / "studio" / "notes" / "signs.json").read_text(encoding="utf-8"))
+    for page, scene in (("him", "deck"), ("college", "chalk"), ("her", "aisle"), ("date", "motel")):
         assert len(bank[page]) >= 12 and len({tuple(r) for r in bank[page]}) == len(bank[page])
         for a, b in bank[page]:
-            assert len((a + " " + b).split()) <= 14 and a == a.lower() and b == b.lower() and "?" not in a + b
-    pytest.importorskip("numpy"); pytest.importorskip("cv2"); pytest.importorskip("PIL"); pytest.importorskip("librosa")
-    import fog_video as F
-    F.PAGE = "him"
-    for hand in F.HANDS:
-        F.K.FORCED.clear(); F.K.FORCED.update(fog="him10", hand=hand)
-        v = F.Video(str(REPO / "studio" / "songs" / "talk"), 3, 20.0, 32.0)
-        F.K.FORCED.clear()
-        assert v.size >= 120 and 2.0 <= v.done <= 3.3 and 5.0 <= v.n / F.FPS <= 9.5
-        assert all(F.X0 - v.size <= g[1] <= F.X1 for g in v.glyphs)
-        assert abs(v.mask(0.0) - v.mask((v.n - 1) / F.FPS)).mean() < 0.02          # the breath brings back frame 0
+            assert len((a + " " + b).replace("|", " ").split()) <= 18
+            assert not re.search(r"\b(comment|follow|tag|share|save|link in bio)\b", a + " " + b, re.I)
+        meta = json.loads((REPO / "studio" / "signs" / (scene + ".json")).read_text(encoding="utf-8"))
+        assert (REPO / "studio" / "signs" / (scene + ".mp4")).stat().st_size > 100_000
+        assert all(len(v) == meta["frames"] and all(len(f) == meta["sub"] for f in v) for v in meta["panels"].values())

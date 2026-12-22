@@ -1,0 +1,19 @@
+# @dining.hall.philosopher, the lines on real-looking things (style sign_college, studio/sign_video.py). The caption opens on the setup
+# on the thing (src/cli.py TEXT_CARD_STYLES); this is the rest: the song credit and three or four real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #collegelife #relatable
+
+---
+🎧 {name} – @close__quarters #dormlife #relatable
+
+---
+🎧 {name} – @close__quarters #collegehumor #collegelife
+
+---
+🎧 {name} – @close__quarters #relatable #finalsweek
+
+---
+🎧 {name} – @close__quarters #collegelife #dormlife #relatable
+
+---
+🎧 {name} – @close__quarters #collegehumor #relatable #rap

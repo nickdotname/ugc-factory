@@ -895,22 +895,29 @@ targets:
     per_night: 1
     join: 12
     trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
-  # 2026-12-21: a line written on fogged glass (studio/fog_video.py, bank studio/notes/fog.json): an extra beside the cards.
-  # Paused until Dylan has seen the samples. crying.in.trader.joes and moth.ate.my.notes left out (not reachable / restricted).
-  - campaign: notes_date
-    style: fog_date
-    paused: true
-    experiment: true
-    per_night: 1
-    join: 12
-  - campaign: notes_college
-    style: fog_college
+  # 2026-12-21: the line on a real-looking thing that moves to finish it (studio/sign_video.py, bank studio/notes/signs.json).
+  # Paused until Dylan has seen the samples. When he says yes: un-pause, and take the slot from the gradient cards
+  # (notes_<page> per_night 2 -> 1), never from more posts a day. moth.ate.my.notes left out (restricted).
+  - campaign: notes_her
+    style: sign_her
     paused: true
     experiment: true
     per_night: 1
     join: 12
   - campaign: notes_him
-    style: fog_him
+    style: sign_him
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
+  - campaign: notes_date
+    style: sign_date
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
+  - campaign: notes_college
+    style: sign_college
     paused: true
     experiment: true
     per_night: 1

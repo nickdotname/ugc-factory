@@ -1,0 +1,19 @@
+# @grip.tape.thoughts, the lines on real-looking things (style sign_him, studio/sign_video.py). The caption opens on the setup
+# on the thing (src/cli.py TEXT_CARD_STYLES); this is the rest: the song credit and three or four real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #skatelife #relatable
+
+---
+🎧 {name} – @close__quarters #skateboarding #relatable
+
+---
+🎧 {name} – @close__quarters #guyhumor #relatable #skatelife
+
+---
+🎧 {name} – @close__quarters #skateboarding #mood
+
+---
+🎧 {name} – @close__quarters #relatable #skatelife #guyhumor
+
+---
+🎧 {name} – @close__quarters #skateboarding #relatable #rap
