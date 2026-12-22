@@ -115,6 +115,18 @@ targets:
     paused: true            # until Dylan has seen the sample; the page stays at one post a day (trial reels). ~20-25 min of render each.
     per_night: 1
     join: 20                # it takes its own 15-25 s of whole bars from where the stretch starts
+  - campaign: cq_band       # close__quarters, 2026-12-22 (studio/clones_video.py): the band's dance footage on the breakdown's structure:
+    style: clones             # one of them per part of the song, shadows until their part is heard, a crowd of them when it is all back.
+    paused: true              # until Dylan has seen the sample; needs the stem separator, like the breakdown
+    per_night: 1
+    join: 20
+    trial: true
+  - campaign: cq_band       # close__quarters, 2026-12-22 (studio/rhymes_video.py): a verse on one page, every rhyme struck in the colour
+    style: rhymes             # of its sound, the rhyme scheme left standing at the end. Seven verses, six songs.
+    paused: true              # until Dylan has seen the sample
+    per_night: 1
+    join: 20
+    trial: true
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
     style: breakdown          # crowd: full mix, drums alone, bass alone, the voice alone, everything back; each part really heard alone
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
