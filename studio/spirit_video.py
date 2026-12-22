@@ -96,16 +96,11 @@ def being_fx(being, wav, dur, out, told=False):
 
 
 def told(key, being, tmp):
-    """The episode from the storytellers' bank: {line: (wav, seconds, [(word, start, end)])}, every line its own clip."""
-    import voice, soundfile as sf
-    out = {}
-    for i, take in enumerate(voice.perform('spirit-' + key, lines_of(key), tmp)):
-        y, sr = sf.read(take['wav'], dtype='float32')
-        for n, (k, a, b, ws) in enumerate(take['lines']):
-            z = take['lines'][n + 1][1] - .03 if n + 1 < len(take['lines']) else take['dur']; w = os.path.join(tmp, 't%02d.wav' % k)
-            sf.write(w, y[int(max(0, a - .03) * sr):int(z * sr)], sr); d, off = z - max(0, a - .03), max(0, a - .03); ws = [(x, s - off, e - off) for x, s, e in ws]; q = 1.0
-            if S.SCRIPTS[key]['lines'][k][0] == 'SPIRIT': w, d, q = being_fx(being, w, d, os.path.join(tmp, 't%02d_fx.wav' % k), told=True)
-            out[k] = (w, d, [(x, s * q, e * q) for x, s, e in ws])
+    """The episode from the storytellers' bank: {line: (wav, seconds, [(word, start, end)])}, the spirit's lines in its own treatment."""
+    import voice
+    out = voice.clips('spirit-' + key, lines_of(key), tmp)
+    for k, (w, d, ws) in out.items():
+        if S.SCRIPTS[key]['lines'][k][0] == 'SPIRIT': w, d, q = being_fx(being, w, d, w[:-4] + '_fx.wav', told=True); out[k] = (w, d, [(x, s * q, e * q) for x, s, e in ws])
     return out
 
 
@@ -244,10 +239,7 @@ def main():
                 def said(k, speed=speed):
                     who, text, _m = script['lines'][k]
                     if bank and (k, speed) not in voiced:
-                        wav, n, words = bank[k]
-                        if speed != 1:
-                            w2 = os.path.join(tmp, 'b%02d_%s.wav' % (k, speed)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'atempo=%s' % speed, w2], check=True)
-                            wav, n, words = w2, n / speed, [(w, s / speed, e / speed) for w, s, e in words]
+                        wav, n, words = voice.faster(bank[k], speed, os.path.join(tmp, 'b%02d_%s.wav' % (k, speed)))
                         voiced[(k, speed)] = (wav, n, words)
                     v, base = SPIRIT_VOICES[sv] if who == 'SPIRIT' else (VOICES[who], 1.0)
                     if (k, speed) not in voiced:

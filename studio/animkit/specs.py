@@ -257,7 +257,7 @@ def spec(kind, seed, pick=None):
         return dict(mode=kind, place=place, say=say, lines=line, needs=MOMENT_NEEDS[kind], wallpaper=pk('wallpaper', SIMS_PAPER, r), shirt=r.choice(SIMS_SHIRT), gem=False,
                     flavor=pk('flavor', TRIP_FLAVOR, r), cam=pk('angle', TRIP_CAM, r), words=r.sample(TRIP_WORDS[place], 4),
                     people=pk('entities', ['place', 'jesters'], r) if place != 'home' else 'jesters', shots=trip_shots(r), wedges=r.choice([6, 8, 12]), hue0=round(r.random(), 2), duo=pk('duo', DUO, r),
-                    talk=r.sample(TRIP_TALK[place], 3), plot=plot['beats'])
+                    talk=r.sample(TRIP_TALK[place], 3), plot=plot['beats'], plotname=plot['name'])
     if kind in ('trip', 'memory'):
         bank = TRIP_LINES if kind == 'trip' else MEMORY_LINES
         line = pk('message', [a + ' / ' + b for a, b in bank], r).split(' / ')

@@ -136,7 +136,7 @@ def perform(pack, lines, tmp):
         if not py or not os.path.exists(py): raise VoiceUnavailable('%s: %d paragraphs are not in the bank and Chatterbox is not installed' % (pack, len(todo)))
         js = os.path.join(tmp, 'narrator.json'); secs = float(os.environ.get('CQ_NARRATOR_SECONDS') or LIVE_SECONDS)
         json.dump(dict(jobs=todo, seconds=secs), open(js, 'w'))
-        try: r = subprocess.run([py, N.__file__, '--jobs', js], capture_output=True, text=True, timeout=secs + 600)
+        try: r = subprocess.run([py, N.__file__, '--jobs', js], capture_output=True, text=True, timeout=secs + 600, env=dict(os.environ, **({'HF_HOME': os.environ['CQ_NARRATOR_HF']} if os.environ.get('CQ_NARRATOR_HF') else {})))
         except subprocess.TimeoutExpired: raise VoiceUnavailable('%s: the live reading took too long' % pack)
         if r.returncode: raise VoiceUnavailable('%s: the live reading stopped: %s' % (pack, (r.stdout + r.stderr)[-300:]))
         for t in out:
@@ -147,6 +147,26 @@ def perform(pack, lines, tmp):
             n = len(N.clean(lines[k][1]).split()); mine = ws[at:at + n]; at += n; spans.append([k, mine[0][1], mine[-1][2], [tuple(w) for w in mine]])
         spans[0][1] = 0.0; spans[-1][2] = t['dur']; t['lines'] = [tuple(x) for x in spans]; t.pop('words')
     return out
+
+
+def clips(pack, lines, tmp):
+    """perform(), cut into one clip a line: {line: (wav, seconds, [(word, start, end)])}. For the styles that place every line themselves."""
+    import soundfile as sf
+    out = {}
+    for take in perform(pack, lines, tmp):
+        y, sr = sf.read(take['wav'], dtype='float32')
+        for n, (k, a, b, ws) in enumerate(take['lines']):
+            a = max(0.0, a - .03); z = take['lines'][n + 1][1] - .03 if n + 1 < len(take['lines']) else take['dur']; z = min(z, b + .22); w = os.path.join(tmp, 'line%02d.wav' % k)
+            c = y[int(a * sr):int(z * sr)].copy(); f = min(len(c), int(.02 * sr)); c[-f:] *= [1 - i / f for i in range(f)]; sf.write(w, c, sr); out[k] = (w, round(z - a, 3), [(x, round(s - a, 3), round(e - a, 3)) for x, s, e in ws])
+    return out
+
+
+def faster(clip, speed, out):
+    """A clip read `speed` times as fast (the pitch stays)."""
+    wav, d, ws = clip
+    if abs(speed - 1) < .005: return clip
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', 'atempo=%.4f' % speed, out], check=True)
+    return out, d / speed, [(w, s / speed, e / speed) for w, s, e in ws]
 
 
 # ---- the mix ----------------------------------------------------------------------------------------------------

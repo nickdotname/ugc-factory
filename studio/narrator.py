@@ -113,6 +113,10 @@ def packs():
     from spirit import scripts as S
     out = {'blox-' + k: X.lines_of(k) for k in X.STORIES}
     out.update({'spirit-' + k: V.lines_of(k) for k in S.SCRIPTS if S.weights([k])[0]})
+    sys.path[:0] = [os.path.join(HERE, 'animkit')]
+    import specs, moment_video as MV, mind_video as MD
+    out.update({'trip-' + p['name']: MV.lines_of(p['beats']) for pl in specs.TRIP_PLOTS.values() for p in pl})
+    out.update({'mind-' + k: MD.lines_of(k) for k in MD.S.TOPICS})
     return out
 
 

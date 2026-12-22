@@ -119,6 +119,12 @@ def plan_plot(plot, length, dur, cd=17.0, speeds=PLOT_SPEEDS, max_dur=PLOT_MAX_D
     return placed, dur
 
 
+CAST = {'INNER': 'narrator', 'OUTER': 'narrator', 'AUNT': 'woman', 'MOM': 'woman', 'TEACHER': 'elder', 'DAD': 'elder'}      # 2026-12-22: the storytellers (studio/narrator.py); Kokoro is the fallback for a whole plot
+
+
+def lines_of(plot): return [(CAST.get(who, 'woman'), text) for _t, who, text in plot]
+
+
 def plot_voices(sp, tmp):
     """The trip's plot (specs.TRIP_PLOT): every line spoken in its voice, placed at its beat (OUTER half a second late,
     nothing overlapping), and the captions for muted viewing. The peak line and the comedown's lines (the twist) always
@@ -128,11 +134,17 @@ def plot_voices(sp, tmp):
     import voice
     plot = [tuple(b) for b in (sp.get('plot') or [])]
     cd = sp.get('comedown') or 17.0
-    said = {}
+    said, bank = {}, {}
+    try:
+        if os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('off')
+        bank = voice.clips('trip-%s' % sp.get('plotname'), lines_of(plot), tmp)
+    except Exception as exc: print('moment: the storytellers are not here (%s): Kokoro reads it' % exc, file=sys.stderr)
+    sp['narrator'] = 'chatterbox' if bank else 'kokoro'
 
     def say(k, speed):
         if (k, speed) not in said:
             t, who, text = plot[k]
+            if bank: said[(k, speed)] = voice.faster(bank[k], speed / PLOT_SPEEDS[0], os.path.join(tmp, 'p%02d_%s.wav' % (k, speed)))[:2]; return said[(k, speed)]
             v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
             said[(k, speed)] = voice.speak(text, voice=v, speed=speed)[:2]
         return said[(k, speed)]
