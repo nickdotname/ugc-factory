@@ -45,7 +45,7 @@ TOPICS = {
     'gradient': dict(hook='what is the steepest way up a hill?', says=['each white line is one height', 'always go the steepest way', 'it meets every line at 90°'],
                      tex=r'$\nabla f\ \perp\ \{\,f=c\,\}$', note='the gradient points straight across the level lines'),
     'shadow': dict(hook='a square grid is hiding on this ball', says=['a lamp on top, light through the glass', 'turn the ball: the squares bend', 'but every corner stays 90°'],
-                   tex=r'$(X,Y)=\dfrac{2}{1-z}\,(x,y)$', note='stereographic projection: shapes bend, angles do not'),
+                   tex=r'$(X,Y)=\dfrac{2}{1-z}\,(x,y)$', note='stereographic projection keeps every angle'),
     'waves': dict(hook='can you build a cube out of waves?', says=['one wave each way: a hill', 'add faster, smaller waves', 'and the sides stand up'],
                   tex=r'$\dfrac{1}{2}+\dfrac{2}{\pi}\left(\cos x-\dfrac{\cos 3x}{3}+\dfrac{\cos 5x}{5}-\cdots\right)$', note='this sum in x, times the same sum in y'),
     'hopf': dict(hook='no two of these touch. all are linked', says=['take any two: linked, once', 'a ring of them makes a doughnut', 'keep adding: they fill space'],
