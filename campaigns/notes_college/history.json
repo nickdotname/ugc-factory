@@ -1967,8 +1967,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-c63625d8-7fe6-4d17-8eb2-15e78ed44434",
+      "post_ids": {
+        "college_ig": "igo-c63625d8-7fe6-4d17-8eb2-15e78ed44434"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
