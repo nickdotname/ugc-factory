@@ -91,6 +91,9 @@ class Video:
         q = quad(self.meta['panels'][panel][0][self.meta['sub'] // 2]); w = int(np.hypot(*(q[1] - q[0])) * 1.3); h = int(np.hypot(*(q[3] - q[0])) * 1.3)
         rows, size, heads = self.fit(text, w, h); M = Image.new('L', (w, h), 0); C = np.zeros((h, w, 3), np.float32); C[:] = HUE.get(hue, (1, 1, 1))
         f = [ImageFont.truetype(self.font, s) for s in size]; tall = [s * self.pitch for s in size]; y = (h - sum(tall)) / 2
+        if PAGE == 'date':                                            # the letters stand on the board's own rails: a row a bay, four bays
+            bay = h / 4; cap = ImageFont.truetype(self.font, 100).getbbox('H', anchor='ls'); size = [min(s, int(bay * .80 / (-cap[1] / 100))) for s in size]; size = [min(size)] * len(size)
+            f = [ImageFont.truetype(self.font, s) for s in size]; tall = [bay] * len(rows); y = bay * ((4 - len(rows)) // 2)
         for k, row in enumerate(rows):
             tone = HUE.get(hue, (1, 1, 1)); y0 = y
             if PAGE == 'her':
@@ -103,7 +106,7 @@ class Video:
                 for c, ww in zip(row, wide):
                     if c != ' ':
                         g = Image.new('L', (int(size[k] * 1.6), int(size[k] * 2)), 0); ImageDraw.Draw(g).text((size[k] * .8, size[k] * 1.45), c, font=f[k], fill=255, anchor='ms')
-                        g = g.rotate(float(self.rng.normal(0, .9)), resample=Image.BICUBIC, center=(size[k] * .8, size[k] * 1.45)); at = (int(x + ww / 2 - size[k] * .8), int(y + tall[k] * .90 - size[k] * 1.45 + self.rng.normal(0, 1.2)))
+                        g = g.rotate(float(self.rng.normal(0, .9)), resample=Image.BICUBIC, center=(size[k] * .8, size[k] * 1.45)); at = (int(x + ww / 2 - size[k] * .8), int(y + bay - 7 - size[k] * 1.45 + self.rng.normal(0, .8)))
                         M.paste(255, at, g)
                     x += ww
             else:                                                     # by hand: every letter a touch crooked, rows climbing a little
@@ -125,9 +128,9 @@ class Video:
     def fit(self, text, w, h):
         """The break that lets the words be biggest: (rows, a size each, is the first row a head?)."""
         if PAGE == 'her':
-            rows = text.split('|'); heads = len(rows) > 1; fn = lambda s: ImageFont.truetype(self.font, s); big = 230 if len(rows) < 3 else 172
+            rows = text.split('|'); heads = len(rows) > 1; fn = lambda s: ImageFont.truetype(self.font, s); big = 330 if len(rows) < 3 else 250
             while big > 40 and fn(big).getlength(rows[0]) > w * .92: big -= 3
-            small = min(int(big * (.80 if len(rows) > 2 else .74)), 150)
+            small = min(int(big * (.96 if len(rows) > 2 else .74)), 200)
             while small > 40 and max([fn(small).getlength(x) for x in rows[1:]] + [0]) > w * .90: small -= 3
             while (big + small * (len(rows) - 1)) * self.pitch + big * .2 > h * .97: big -= 3; small = min(small, int(big * .86))
             return rows, [big] + [small] * (len(rows) - 1), heads
@@ -180,7 +183,7 @@ class Video:
         c = c / np.maximum(m, 1e-4)[..., None]; m = np.clip(m, 0, 1)[..., None]; base = self.base[k].astype(np.float32)
         if PAGE == 'date':
             dark = np.float32([.035, .03, .03]); ink = np.where(self.which(k, first, second, P, S), base * (np.float32([.80, .035, .03]) if self.hue == 'red' else dark), base * dark)
-        else: ink = self.inked(k, base) * c
+        else: ink = np.minimum(self.inked(k, base) * {'her': 1.28, 'college': 1.14}.get(PAGE, 1.06), 250) * c
         return base * (1 - m) + ink * m
 
     def inked(self, k, base):
