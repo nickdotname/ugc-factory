@@ -25,8 +25,8 @@ jobs:
             else for f in $O/*.png; do ffmpeg -v error -y -i $f -q:v 1 out/pv-$S-$(basename ${f%.png}).jpg; done; fi
             echo "$S $SCALE $SPP: $(( $(date +%s) - t0 )) s" | tee -a out/times.txt
             for i in 1 2 3 4 5 6 7 8; do
-              rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-              mkdir -p "$RUNNER_TEMP/o/culture"; cp out/*.mp4 out/*.json out/*.jpg out/*.txt "$RUNNER_TEMP/o/culture/" 2>/dev/null
+              rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+              git -C "$RUNNER_TEMP/o" sparse-checkout set culture; mkdir -p "$RUNNER_TEMP/o/culture"; cp out/*.mp4 out/*.json out/*.jpg out/*.txt "$RUNNER_TEMP/o/culture/" 2>/dev/null || true
               (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "culture $S" && git push -q origin anim-try-out) && break
               sleep $((RANDOM % 9 + i * 4))
             done
