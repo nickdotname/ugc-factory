@@ -511,3 +511,7 @@ Of the pages' newest 25 posts, only sonic.dancer and math.explainer had replied 
 renamed and `studio/replies.py` ACCOUNTS still had the old handles. #485 (author id) ended it (last one 01:0x UTC on 12-21, none
 since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` in dash_data.py and `handle:` in accounts.yaml.
 - **2026-12-22: nightly.py used `re` without importing it** (came in with #511, an hour on main) with every test green (tests load its definitions one by one and step over failures). Nothing would have been made for any page that night. Now tests/test_nightly.py checks every name; after any change to nightly.py run `python studio/nightly.py --proof <style>` on a try branch before 06:45 UTC.
+
+## Try renders (2026-12-22)
+- **`anim-try-out` loses files when several helpers publish at once**: publish_try.sh gives up after ten rejected pushes and the job is still green. Push each helper's samples to a branch of its own (`<branch>-out`). Run artifacts can't be downloaded from a cloud session (the storage host is blocked).
+- **Try runs share the runners with `publish.yml`**: seven queued render jobs made live posts late. `max-parallel: 2`, one try run at a time, stills locally first.
