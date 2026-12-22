@@ -1,8 +1,9 @@
 """A public-domain portrait drawn by Fourier circles (fourier.reveal, after Dylan's 2026-12-17 reference): the picture
 becomes one closed line (lineart.py), x(t) and y(t) each a sum of circles. One chain of circles along the top draws
 x, one down the left draws y, dashed lines meet at the pen. Six passes, each with more harmonics (3 ... 2,000); the
-count is the big number, each pass's line stays behind faintly. At the end the painting shows through, and its name.
-Works: studio/csviz/portraits.json (art-library assets, CC0/public domain, with a crop to the head)."""
+count is the big number, each pass's line stays behind faintly. It never says who it is: no name, no painting, no
+artist, at the end or anywhere else (puzzle formats do not show the answer).
+Works: studio/csviz/portraits.json (CC0/public-domain PAINTINGS of historical people, with a crop to the head)."""
 import io, json, math, os
 import numpy as np
 import cv2
@@ -11,9 +12,9 @@ from core import *
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAGES = [3, 10, 30, 100, 400, 2000]            # 16,384 looked the same as 2,000: a pass in which nothing happened
-SPAN = 3.8                          # beats per pass
+SPAN = 3.4                          # beats per pass
 T0 = 1.0                            # the first pass starts on beat 1
-BOX = (190, 620, 1010, 1560)        # where the drawing sits
+BOX = (230, 600, 990, 1350)        # where the drawing sits
 NCIRC = 90                          # circles drawn per chain (the rest are too small to see; the pen uses all)
 
 
@@ -23,8 +24,8 @@ def formula():
     import matplotlib.pyplot as plt
     plt.rcParams['mathtext.fontset'] = 'cm'
     fig = plt.figure(figsize=(5.4, 1.3), dpi=100)
-    fig.text(0.0, 0.62, r'$x_N(t)=\sum_{k=1}^{N}\,(a_k\cos 2\pi kt+b_k\sin 2\pi kt)$', fontsize=17, color='#d8dbe2')
-    fig.text(0.0, 0.08, r'$y_N(t)=\sum_{k=1}^{N}\,(c_k\cos 2\pi kt+d_k\sin 2\pi kt)$', fontsize=17, color='#d8dbe2')
+    fig.text(0.0, 0.62, r'$x_N(t)=a_0+\sum_{k=1}^{N}\,(a_k\cos 2\pi kt+b_k\sin 2\pi kt)$', fontsize=16, color='#d8dbe2')
+    fig.text(0.0, 0.08, r'$y_N(t)=c_0+\sum_{k=1}^{N}\,(c_k\cos 2\pi kt+d_k\sin 2\pi kt)$', fontsize=16, color='#d8dbe2')
     buf = io.BytesIO(); fig.savefig(buf, format='png', transparent=True); plt.close(fig)
     a = cv2.imdecode(np.frombuffer(buf.getvalue(), np.uint8), cv2.IMREAD_UNCHANGED)          # BGRA
     a = a.astype(np.float32); a[..., :3] *= a[..., 3:4] / 255.0                               # cairo wants premultiplied
@@ -32,17 +33,8 @@ def formula():
     return cairo.ImageSurface.create_for_data(memoryview(a.reshape(-1)), cairo.FORMAT_ARGB32, w, h, w * 4), a
 
 
-def picture(work):
-    p = os.path.join('/tmp/cq_art', work['asset'])
-    if not os.path.exists(p):
-        import sys; sys.path.insert(0, os.path.join(HERE, '..')); import art
-        os.makedirs('/tmp/cq_art', exist_ok=True); data = art.download(work['asset'])
-        open(p, 'wb').write(data)
-    return cv2.imread(p)
-
-
 class Scene:
-    beats = 28
+    beats = 24
 
     def __init__(self, r, work=None):
         import knobs as K, lineart
@@ -51,7 +43,6 @@ class Scene:
         self.work = next(w for w in works if w['key'] == self.work) if isinstance(self.work, str) else self.work
         face = os.path.join(HERE, 'faces', self.work['key'].replace(':', '_'))
         z, self.jump = lineart.from_drawing(face + '.png')                 # line art made once by faceprep.py
-        crop = cv2.imread(face + '_crop.jpg')
         n = len(z)
         # fit the drawing into BOX
         x0, y0, x1, y1 = BOX; pmin = complex(z.real.min(), z.imag.min())
@@ -71,17 +62,9 @@ class Scene:
                 ks = fr[keep]; cs = S[keep]; o = np.argsort(-np.abs(cs))[:NCIRC]
                 return ks[o], cs[o]
             self.chains.append((chain(X), chain(Y)))
-        # the painting, faint, for the end: the same crop, placed and scaled exactly under its line
-        hh, ww = crop.shape[:2]
-        g = cv2.cvtColor(cv2.resize(crop, (int(ww * sc), int(hh * sc)), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2BGRA).astype(np.float32)
-        gh_, gw_ = g.shape[:2]; yy, xx = np.mgrid[0:gh_, 0:gw_]
-        m = np.clip(1.6 - 1.6 * np.hypot((xx - gw_ / 2) / (gw_ * 0.5), (yy - gh_ * 0.46) / (gh_ * 0.55)), 0, 1) ** 1.5   # a soft oval, no hard frame
-        g *= m[..., None]; g[..., 3] = 255 * m                                                                           # premultiplied
-        self.ghost = np.ascontiguousarray(g.astype(np.uint8))
-        o = off - pmin * sc; self.ghost_at = (float(o.real), float(o.imag))
         self.fsurf, self._fa = formula()
 
-    T_FIRST = 0.35                      # how much of the 10-harmonic scribble shows behind the question on frame 0
+    T_FIRST = 0.6                      # how much of the 10-harmonic scribble shows behind the question on frame 0
 
     def stage(self, b):
         k = int(clamp((b - T0) // SPAN, 0, len(STAGES) - 1)); return k, clamp((b - T0 - k * SPAN) / SPAN)
@@ -118,10 +101,6 @@ class Scene:
         k, t = self.stage(b)
         final = smooth(ramp(b, T0 + SPAN * len(STAGES) - 0.4, T0 + SPAN * len(STAGES) + 0.8))
         gold, orange = (232, 190, 120), (244, 138, 92)
-        if final > 0:                                       # the painting under the line, faint
-            gh = self.ghost; h, w = gh.shape[:2]
-            a = gh; s = cairo.ImageSurface.create_for_data(memoryview(a.reshape(-1)), cairo.FORMAT_ARGB32, w, h, w * 4)
-            c.save(); c.set_source_surface(s, *self.ghost_at); c.paint_with_alpha(0.55 * final); c.restore()
         if b < T0 + 1.5:                                    # frame 0 is not an empty page: the whole drawing as a scribble, going as the first pass starts
             self.pen_line(c, self.curves[1], 1.0, orange, self.T_FIRST * (1 - smooth(ramp(b, T0, T0 + 1.5))), 1.8, False)
         # earlier passes stay behind faintly
@@ -142,22 +121,10 @@ class Scene:
             c.arc(pen[0], pen[1], 5 + 2 * kick, 0, 2 * math.pi); fill(c, (255, 236, 200), a)
         # the count
         pop = out_back(ramp(b - T0 - k * SPAN, 0, 0.5)) if b >= T0 else 1
-        cnt = 1 - smooth(ramp(b, T0 + SPAN * len(STAGES) - 0.4, T0 + SPAN * len(STAGES) + 0.2))
-        text(c, 'Harmonics', W / 2, 1640, 'tex', 34, C['grey'], cnt)
-        text(c, '{:,}'.format(STAGES[k]), W / 2, 1706, 'tex', 72, orange, cnt, scale=0.85 + 0.15 * pop + 0.03 * kick)
-        c.save(); c.set_source_surface(self.fsurf, 50, 60); c.paint_with_alpha(0.85 * (1 - final)); c.restore()
-        q = 1 - final
+        cnt = 1
+        text(c, 'Harmonics', W / 2, 1408, 'tex', 34, C['grey'], cnt)
+        text(c, '{:,}'.format(STAGES[k]), W / 2, 1466, 'tex', 72, orange, cnt, scale=0.85 + 0.15 * pop + 0.03 * kick)
+        c.save(); c.set_source_surface(self.fsurf, 50, 60); c.paint_with_alpha(0.85); c.restore()
+        q = 1
         text(c, 'GUESS WHO', W / 2, 250, 'bold', 76, C['white'], q, track=2, scale=1 + 0.02 * kick)
-        text(c, 'how many circles until you know?', W / 2, 330, 'semi', 38, orange, q)
-        if 3 <= k <= 5:
-            text(c, 'know it yet?', W / 2, 1560, 'semi', 34, C['grey'], q * smooth(ramp(b - T0 - k * SPAN, 0.2, 0.8)))
-        if final > 0:
-            w = self.work
-            fa = smooth(ramp(b, T0 + SPAN * len(STAGES) + 0.3, T0 + SPAN * len(STAGES) + 1.3))
-            pop = out_back(ramp(b, T0 + SPAN * len(STAGES) + 0.3, T0 + SPAN * len(STAGES) + 1.0))
-            text(c, "it's", W / 2, 240, 'tex', 44, C['grey'], fa)
-            text(c, w['who'], W / 2, 320, 'texb', 70, orange, fa, scale=0.85 + 0.15 * pop)
-            import re; yr = re.search(r'(c\. )?\d{4}', w['date']); yr = yr.group(0) if yr else w['date']
-            title = w['title'] if len(w['title']) < 44 else w['title'][:w['title'].rfind(' ', 0, 44)] + '\u2026'
-            text(c, '%s, %s' % (title, yr), W / 2, 1650, 'texi', 34, C['grey'], fa)
-            text(c, '%s \u00b7 %s' % (w['artist'], w['museum']), W / 2, 1700, 'tex', 28, C['grey'], fa * 0.8)
+        text(c, 'how many waves until you know?', W / 2, 330, 'semi', 38, orange, q)

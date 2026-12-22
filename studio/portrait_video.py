@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """fourier.reveal, style `portrait` (2026-12-18, after Dylan's reference): a public-domain portrait drawn by Fourier
-circles, 3 to 16,384 harmonics. The drawing is studio/csviz/portrait.py; this runs it through cs_video's frame, beat
+circles, 3 to 2,000 harmonics; who it is is never said. The drawing is studio/csviz/portrait.py; this runs it through cs_video's frame, beat
 clock, audio and record (same CLI: SONG_DIR SEED OUT.mp4 | SHEET.png --frames a,b,c)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

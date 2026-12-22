@@ -53,4 +53,4 @@ def test_math3d_claims_hold():
 def test_portraits_have_their_line_art():
     for w in json.loads((REPO / 'studio' / 'csviz' / 'portraits.json').read_text()):
         f = REPO / 'studio' / 'csviz' / 'faces' / w['key'].replace(':', '_')
-        assert Path(str(f) + '.png').exists() and Path(str(f) + '_crop.jpg').exists() and w['who'] and w['museum']
+        assert Path(str(f) + '.png').exists() and w['who'] and w['museum']
