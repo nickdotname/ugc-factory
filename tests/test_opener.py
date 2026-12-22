@@ -14,6 +14,7 @@ BAND = {'band', 'producer', 'lofi', 'cursor', 'cutout', 'mv'}          # their f
 LATER = {'ascii', 'illusion', 'stare', 'hue', 'measure', 'lowpoly', 'town'}   # files other work had open on 2026-12-02
 ASKED = {'places', 'drain', 'pentip', 'boss', 'onenight', 'skit', 'receipt', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'flight', 'cane', 'hollow', 'spinodd', 'detail', 'math3d', 'portrait', 'touch', 'kickgame', 'memory', 'postcard', 'angle', 'depth', 'turing', 'ebru', 'marble', 'smoke', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'sides', 'strings', 'bauhaus', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'race2', 'fight', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot',
          'arcadetake', 'triptake', 'memorytake', 'onetake', 'blox', 'holo', 'mind', 'spirit', 'math', 'tubes', 'punch_her', 'punch_him', 'punch_date', 'punch_college'}         # their question is on frame 0 and the picture is choreographed to the beats: nothing to open with
+ASKED |= {'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks'}      # 2026-12-22: moving on frame 0, one line, a bar line to wait for
 NATIVE = {'peek', 'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
 
 

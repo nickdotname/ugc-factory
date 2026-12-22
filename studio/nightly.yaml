@@ -639,6 +639,13 @@ targets:
     trial: true                # 2026-12-15: trial lane, like marble
     per_night: 0               # 2026-12-21 Muse builder: 114-143 views (n=5, 2.4-2.9 s watch, the page's shortest): retired early, before the holidays end. 1 from 2026-12-13
     join: 30
+  - campaign: physics_sims     # studio/smash_video.py (2026-12-22): a ball breaks one glass floor on every hit, down to a gold one
+    style: smash
+    paused: true               # until Dylan has seen the sample. When un-pausing: smash: 1 in campaigns/physics_sims/config.yaml style_quota, from tubes' one (112-134 views, n = 3)
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: ascii_art     # the ASCII account: 3D scenes drawn in letters, with their code (scene and look are knobs)
     style: ascii
     trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network")
@@ -847,6 +854,20 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: petri_dish     # studio/wash_video.py (2026-12-22): a pressure washer takes a filthy tiled floor back to its pattern, row by row
+    style: wash
+    paused: true               # until Dylan has seen the sample. When un-pausing: wash: 1 in campaigns/petri_dish/config.yaml style_quota, from one of satisfy's five
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: petri_dish     # studio/rink_video.py (2026-12-22): an ice resurfacer closes a skated-up rink, one lap in at a time
+    style: rink
+    paused: true               # until Dylan has seen the sample. When un-pausing: rink: 1 in campaigns/petri_dish/config.yaml style_quota, from one of satisfy's five, on the other nights
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: illusion
@@ -920,6 +941,13 @@ targets:
     experiment: true
     per_night: 1
     join: 16
+  - campaign: illusions     # studio/turbine_video.py (2026-12-22): a wind turbine in silhouette: facing you, or facing away
+    style: turbine
+    paused: true               # until Dylan has seen the sample. When un-pausing: turbine: 1 in campaigns/illusions/config.yaml style_quota, from depth's or lift's one
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: algo_races    # algorithm.races: sorting and pathfinding algorithms racing each other (studio/race_video.py)
     style: race
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md), numbers read off the profile (its token cannot read them, so the
@@ -932,6 +960,13 @@ targets:
     retire: {theme: [chalk, mono], opener: [typed], topic: [sorts]}
     per_night: 2               # 5 until 2026-11-26
     join: 30
+  - campaign: algo_races     # studio/vacuum_video.py (2026-12-22): four robot vacuums, one messy room, first to 100%
+    style: vacuum
+    paused: true               # until Dylan has seen the sample. When un-pausing: vacuum: 1 in campaigns/algo_races/config.yaml style_quota, from one of fight's two
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
     style: tests8
     retire: {test: [flashes, read, beat, cups, code]}                  # the pre-rebuild tests: still on recipes.json's menu, so nightly could force them; the renderer has five
@@ -972,6 +1007,13 @@ targets:
                                # existing footage and not showing them, and an account with ten such posts in 30 days loses recommendations
                                # altogether until it stops. The page needs pictures of its own (docs/brain/backlog.md). 2 a night until then.
     join: 12
+  - campaign: toon_edits     # studio/blocks_video.py (2026-12-22): two blocks and a wall count out pi, 3, 31, 314, ...
+    style: blocks
+    paused: true               # until Dylan has seen the sample. When un-pausing: blocks: 1 in campaigns/toon_edits/config.yaml style_quota, from one of math's two
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: museum_zoom     # @zoom.into.art
     style: zoom
     per_night: 0               # 2 until 2026-12-08: the games below take two of the page's three posts a day
@@ -1087,6 +1129,13 @@ targets:
   # @eye.trick.lab (from 2026-11-26) is the one eye-tricks page (docs/brain/reviews/2026-11-26). 2026-11-28: both posts so far
   # (stare, colour kind) did ~1,580 views and 9.5 s of watch, so stare takes two of the three a night; hue (the review's
   # pick of the two unproven ones) the third; measure waits until stare and hue have five posts each. posts_per_day 3.
+  - campaign: circle_atlas     # studio/mystery_video.py (2026-12-22): one line drawn by 160 circles; what is it, before it closes
+    style: mystery
+    paused: true               # until Dylan has seen the sample. When un-pausing: mystery: 1 in campaigns/circle_atlas/config.yaml style_quota, from one of reveal's two (174 median, n = 44)
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: stare_lab        # stare-at-the-dot illusions (studio/stare_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: stare
@@ -1117,6 +1166,7 @@ targets:
     style: measure
     trial: true                # 2026-12-15: trial lane
     per_night: 2               # 2026-12-21 Muse builder: 1,502-1,774 on 4 of 6 since 12-16 (a hue slot). 1 from 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
+    retire: {kind: [shadow]}   # 2026-12-22: the shadow board, held until Dylan has seen it; take the line out to turn it on (and give it a weight in measure_video.py)
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
     style: ebru                # paused until the Instagram account exists (docs/brain/ready-pages.md); campaign=ink_marbling still renders it
@@ -1127,6 +1177,7 @@ targets:
     style: measure             # paused until the Instagram account exists (docs/brain/ready-pages.md); campaign=ruler_says_no still renders it
     paused: true
     per_night: 2
+    retire: {kind: [shadow]}   # 2026-12-22: the shadow board, held until Dylan has seen it; take the line out to turn it on (and give it a weight in measure_video.py)
     join: 24
   - campaign: colour_lies      # colour.lies (planned): colour illusions asked, then proven with hex codes read off the frame (studio/hue_video.py). Ready page:
     style: hue                 # paused until the Instagram account exists (docs/brain/ready-pages.md); campaign=colour_lies still renders it
