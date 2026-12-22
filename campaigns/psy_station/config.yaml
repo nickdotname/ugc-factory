@@ -66,6 +66,7 @@ accounts:
 posting:
   posts_per_day: 10 # 2026-12-21: + 1 spirit. 2026-12-20: + 1 spirit + 1 holo (Dylan saw the samples: "keep these and post them"). 2026-12-20: + 1 triptake (one-take in the page's own style, Dylan approved). # 2026-12-20: + 1 mind (the brain-science explainers, selection.style_quota mind 1). 2026-12-18: + 2 tripintro (Dylan: "psych trip is amazing and ready to be posted"). 2026-12-16: + 1 harmo (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").               # visualisers; with 2 fact reels the account posts 3 a day (2 until 2026-11-27, 4 until 2026-11-25, 8 before)
   cover_at_sec: 0          # the grid cover: frame 0 is drawn as the cover (no lyric on it, docs/brain/styles.md psy)
+  cover_styles: {harmo: 6}   # 2026-12-22: its frame 0 is one faint thread on black; by 4-6 s the figure is drawn
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 20   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
