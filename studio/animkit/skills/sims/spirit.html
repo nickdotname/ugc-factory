@@ -996,7 +996,7 @@ const BEINGS = {
     const FH = 1.42, fs = .74, rS = (h) => h < 0 ? .95 : .98 * Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, h - 1.5) / 1.35, 2.6)), .5) * (1 - .1 * gau(h, .75, .3, 9)) + .04 * Math.exp(-h / .3);
     const pts = []; for (let i = 0; i <= 70; i++) { const h = -.1 + i / 70 * 2.94; pts.push(new THREE.Vector2(Math.max(.001, rS(h)), h)); }
     const g = new THREE.LatheGeometry(pts, 140); g.rotateY(Math.PI); const ax = Math.abs;
-    const feat = (x, y) => .3 * Math.exp(-Math.pow(x / .12, 2)) * smooth(.36, .1, y) * smooth(-.3, -.12, y) + .12 * gau(x, y + .17, .2, .09) + .2 * Math.exp(-Math.pow((y - .4) / .1, 2)) * smooth(.95, .5, ax(x)) - .16 * gau(ax(x) - .36, y - .15, .19, .14) + .09 * gau(ax(x) - .55, y + .12, .2, .16) - .05 * gau(x, y + .44, .34, .06) + .1 * gau(x, y + .72, .32, .14);
+    const feat = (x, y) => .3 * Math.exp(-Math.pow(x / .12, 2)) * smooth(.36, .1, y) * smooth(-.3, -.12, y) + .12 * gau(x, y + .17, .2, .09) + .2 * Math.exp(-Math.pow((y - .4) / .1, 2)) * smooth(.95, .5, ax(x)) - .2 * gau(ax(x) - .31, y - .13, .2, .15) + .09 * gau(ax(x) - .55, y + .12, .2, .16) - .05 * gau(x, y + .44, .34, .06) + .1 * gau(x, y + .72, .32, .14);
     relief(g, FH, fs, feat); const p = g.attributes.position, C = [], n = g.attributes.normal;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .05 * (vnoise(x * 3 + 5, y * 3 + z * 2, 8) - .5) * (1 - .8 * gau(x / fs, (y - FH) / fs, .8, .8) * (z > 0 ? 1 : 0)); p.setXYZ(i, x * k, y, z * k); const m = smooth(.45, .85, vnoise(x * 2 + 3, y * 2 + z, 9) + .45 * n.getY(i) + .3 * smooth(.7, .0, y)); const c = new THREE.Color(0xe6e0d8).lerp(new THREE.Color(0x7f9a58), m * .85); C.push(c.r, c.g, c.b); }
     g.computeVertexNormals(); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
@@ -1006,7 +1006,7 @@ const BEINGS = {
     const mat = new THREE.MeshPhongMaterial({ map: st, bumpMap: st, bumpScale: 1.4, shininess: 4, specular: 0x111111, vertexColors: true, emissive: 0xffffff, emissiveMap: gt, emissiveIntensity: .5 }); add(root, g, mat, 0, 0, 0);
     const side = new THREE.DirectionalLight(0xffd8b0, 1.1); side.position.set(-3, 2.2, 1.2); side.target = root; root.add(side);
     const fg = new THREE.Group(); fg.position.set(0, FH, 0); fg.scale.setScalar(fs); root.add(fg); const Rf = rS(FH) / fs, zf = (x, y) => Math.sqrt(Math.max(0, Math.pow(rS(FH + y * fs) / fs, 2) - x * x)) + feat(Math.asin(clamp(x / Rf, -1, 1)) * Rf, y);
-    const R = rig(fg, { zf, ex: .36, ey: .15, er: .15, eyeOut: .5, iris: HU.iris, lid: '#8a857e', lidE: .05, lash: '#2a2622', brow: '#6a665f', browR: .06, browE: .05, browY: .42, browW: 1.1, mouthY: -.44, mw: 1.15, lip: '#7a756e', inside: '#120c0a', teeth: HU.mid, socket: '#0c0a0a', eyeE: .85 });
+    const R = rig(fg, { zf, ex: .31, ey: .13, er: .155, eyeOut: .2, gaze: .55, open: .78, iris: HU.iris, lid: '#8f8a80', lidE: .06, lash: '#2a2622', brow: '#5e5a53', browR: .05, browE: .03, browY: .37, browW: .95, browZ: (x, y) => zf(x, y) - .055, mouthY: -.44, mw: 1.15, lip: '#7a756e', inside: '#120c0a', teeth: HU.mid, socket: '#0c0a0a', eyeE: .85 });
     for (let k = 0; k < 9; k++) { const a = rr(0, 6.28), r = rr(1.15, 1.9); rock(root, Math.cos(a) * r, .02, Math.sin(a) * r, [rr(.15, .4), rr(.1, .3), rr(.15, .4)], '#7a756c', 60 + k); }
     for (let k = 0; k < 26; k++) { const a = rr(0, 6.28), b = add(root, new THREE.ConeGeometry(.02, rr(.2, .5), 4), new THREE.MeshLambertMaterial({ color: 0x5a7a3a }), Math.cos(a) * rr(.95, 1.3), .15, Math.sin(a) * rr(.95, 1.3), { cast: false }); b.rotation.z = rr(-.3, .3); }
     const fl = new THREE.PointLight(0xffe6c8, 7, 7, 1.1); fl.position.set(-1.3, FH + 1.0, 2.2); root.add(fl); const gl = new THREE.PointLight(GLOW, .8, 4, 1.4); gl.position.set(.9, .6, 1.8); root.add(gl); motes(40, [-2.4, 2.4, .2, 3.2, BZ - 1.4, BZ + 1.8], HU.lite, { size: 3.4, speed: .2, blink: .8, rise: .12 });
@@ -1064,6 +1064,10 @@ const blinkAt = (t, s) => { const p = 3.1 + 1.7 * hash2(Math.floor((t + s) / 3.7
 
 // ------------------------------------------------------------ cameras (the same shots for every being: framed on its face, F0, by its size, KF)
 const shotAt = (t) => { let c = SHOTS[0] || { t0: 0, name: 'wide' }, nx = TOT; for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].t0) { c = SHOTS[i]; nx = SHOTS[i + 1] ? SHOTS[i + 1].t0 : TOT; } return [c, (t - c.t0) / Math.max(.5, nx - c.t0)]; };
+// the eyes are what a close-up is of: how far back the camera must be for both of them, and the lids round them, to fill `share` of the
+// picture's width (2026-12-22: by the being's nominal size alone, a wide face lost its eyes to the edges of the frame)
+const eyePos = () => SPI.R.eyes.map((q) => q.ball.getWorldPosition(V(0, 0, 0)));
+const eyesIn = (e, fov, share) => (e[0].distanceTo(e[1]) + 2.5 * SPI.R.O.er * SPI.fs) / share / (2 * Math.tan(fov * Math.PI / 360) * W / H);
 const headW = (who) => PPL[who].sim.B.head.localToWorld(V(0, .1, .02));
 const SY = PLC.seatY || 0;
 const DZ = POSE === 'stand' ? .85 : POSE === 'float' || POSE === 'fall' ? .9 : SEAT_Z, UPY = POSE === 'stand' ? .42 : POSE === 'float' || POSE === 'fall' ? .5 : 0;     // how far forward and how much higher than on the seat
@@ -1082,7 +1086,7 @@ roll = 0; const inside = !!(PLC.room || PLC.inside), mid = headW('RED').add(head
   else if (nm === 'shoe') { tgt = V(-.3, .07 + SY, DZ - .06); pos = V(.18, .3 + SY, DZ - .85); fov = 46; }
   else if (nm === 'low') { tgt = F0.clone().add(V(0, .15 * KF, 0)); pos = V(0, .26 + SY, lerp(DZ, Math.max(F0.z, -1.7), .3)); fov = 76; roll = .1; }
   else if (nm === 'far') { tgt = V(0, 1.5 + SY, -.1); pos = inside ? V(2.5, 2.3, 2.6) : V(5.4, 2.6 + SY, 5.6); fov = inside ? 74 : 48; }
-  else if (nm === 'eyes') { const e = SPI.R.eyes.map((q) => q.ball.getWorldPosition(V(0, 0, 0))); tgt = e[0].clone().add(e[1]).multiplyScalar(.5); pos = tgt.clone().add(V(0, 0, Math.max(1.55 * KF, e[0].distanceTo(e[1]) * 1.75 + .45 * KF))); fov = 38; }
+  else if (nm === 'eyes') { const e = SPI.R.eyes.map((q) => q.ball.getWorldPosition(V(0, 0, 0))); tgt = e[0].clone().add(e[1]).multiplyScalar(.5); pos = tgt.clone().add(V(0, 0, Math.max(1.55 * KF, eyesIn(e, 38, .74)))); fov = 38; }
   else if (nm === 'orbit') { const a = lerp(.42, -.36, smooth(0, 1, u)), r = inside ? 2.9 : 3.7; tgt = V(F0.x * .6, lerp(1.25 + UPY + SY, F0.y, .55), lerp(-.4, F0.z, .65)); pos = V(Math.sin(a) * r, 1.95 + SY, -.2 + Math.cos(a) * r); fov = 67; }
   else if (nm === 'duolow') { tgt = mid.clone().add(V(0, -.02, 0)); pos = V(-.35, .55 + SY + UPY * .4, mid.z - 1.75); fov = 60; roll = -.12; }
   else if (nm === 'REDside' || nm === 'BLUEside') { const h = headW(who); tgt = h.clone().add(V(0, .02, 0)); pos = h.clone().add(V(-sdw * .75, .02, -1.0)); fov = 46; }
@@ -1093,8 +1097,8 @@ roll = 0; const inside = !!(PLC.room || PLC.inside), mid = headW('RED').add(head
   else if (nm === 'wide') { tgt = V(F0.x - .3, 1.62 + SY * .5 + (F0.y - 1.8) * .62 + up * .5, F0.z); pos = V(1.05, 1.48 + SY, 2.65); fov = 58; }
   else if (nm === 'side') { tgt = V(-.1, lerp(1.25 + SY, F0.y, .72), lerp(SEAT_Z, F0.z, .8)); pos = V(-1.75, 1.35 + SY, 1.75); fov = 54; }
   else if (nm === 'spirit2') { tgt = at(0, up / fr * .6, 0); pos = at(-.7, -.35 + up / fr * .6, 2.4); fov = 46; }
-  else if (nm === 'spiritx') { const kx = KF * Math.max(1, (SPI.frame || 1) * .92); tgt = at(0, -.08, 0, kx); pos = at(.04, -.06, 2.05, kx); fov = 42; }
-  else if (nm === 'end') { tgt = at(0, .05, 0, KF); pos = at(0, 0, 1.7, KF); fov = 52; }
+  else if (nm === 'spiritx') { const kx = KF * Math.max(1, (SPI.frame || 1) * .92); tgt = at(0, -.08, 0, kx); pos = at(.04, -.06, 2.05, kx); fov = 42; const e = eyePos(), dz = eyesIn(e, 42, .66) - (pos.z - (e[0].z + e[1].z) / 2); if (dz > 0) pos.z += dz; }
+  else if (nm === 'end') { tgt = at(0, .05, 0, KF); pos = at(0, 0, 1.7, KF); fov = 52; const e = eyePos(), dz = eyesIn(e, 52, .7) - (pos.z - (e[0].z + e[1].z) / 2); if (dz > 0) pos.z += dz; }
   else { tgt = at(0, -.04 + up / fr * .5, 0); pos = at(.1, -.05 + up / fr * .5, 2.75); fov = 46; }
   if (/^spirit/.test(nm) && pos.y < 1.75 + SY && pos.z > SEAT_Z - .45) { const k = (SEAT_Z - .45 - tgt.z) / Math.max(.01, pos.z - tgt.z); pos.lerp(tgt, 1 - k); fov = Math.min(80, 2 * Math.atan(Math.tan(fov * Math.PI / 360) / Math.max(.2, k)) * 180 / Math.PI); }   // a wide framing must not put the camera behind the duo's seat
   pos.lerp(tgt, push * u); pos.add(hand);
@@ -1117,6 +1121,7 @@ roll = 0; const inside = !!(PLC.room || PLC.inside), mid = headW('RED').add(head
 //   wire    the whole world shows its wireframe, then fills in again                         tiny    they stand on the spirit's face, the size of a thumb
 //   eye     out of the black of the spirit's pupil                                            behind  the spirit rises, huge, behind their backs
 //   flop    flip the other way: upright, then over
+//   hue     every colour in the world is its opposite, and then it is not (2026-12-22)
 //   frozen  the world stops (embers, water, leaves, the spirit), only the two of them move
 const dropY = (q) => lerp(26, 0, q * q * .55 + q * .45);
 const pivot = new THREE.Group(); scene.add(pivot); pivot.add(SPI.root);
@@ -1150,18 +1155,20 @@ function update(t) {
    pivot.updateMatrixWorld(true);
   const listen = cur && cur.who !== 'SPIRIT' ? cur.who : (last && last.who !== 'SPIRIT' ? last.who : 'RED');
   const lookP = (last && last.mood === 'think' && last.who === 'SPIRIT') ? V(F0.x - .9 * KF, F0.y + 1.4 * KF, F0.z + 1.5 * KF) : V(PPL[listen].x, 1.2 + SY, SEAT_Z);
+  const inEye = evAt('eye', t) >= 0 && /^ev/.test(nmS);      // coming out of the pupil, it looks straight at us (it was rolled away: frame one was an eyeball's white)
   const sac = V(.08 * (hash2(Math.floor(t / 1.7), 1, 9) - .5), .06 * (hash2(Math.floor(t / 1.7), 2, 9) - .5), 0);
   const bk = blinkAt(t, 0);
   const qi = SPI.fg.getWorldQuaternion(new THREE.Quaternion()).invert();
-  SPI.R.eyes.forEach((e) => { const ew = e.ball.getWorldPosition(V(0, 0, 0)), d = lookP.clone().add(sac).sub(ew).normalize();
+  SPI.R.eyes.forEach((e) => { const ew = e.ball.getWorldPosition(V(0, 0, 0)), d = (inEye ? camera.position : lookP).clone().add(sac).sub(ew).normalize();
     d.applyQuaternion(qi);
-    e.ball.rotation.set(clamp(-Math.asin(d.y), -.5, .5), clamp(Math.atan2(d.x, d.z), -.6, .6), 0);
-    const open = clamp(eo * (1 - bk), 0, 1);
+    const G = SPI.R.O.gaze || 1; e.ball.rotation.set(clamp(-Math.asin(d.y), -.5 * G, .5 * G), clamp(Math.atan2(d.x, d.z), -.6 * G, .6 * G), 0);
+    const open = clamp(eo * (1 - bk), 0, 1) * (SPI.R.O.open || 1);
     e.up.rotation.x = lerp(.2, -.62, open) ; e.lo.rotation.x = lerp(.16, .62, Math.min(1, open * 1.1 + .1)) - (sm > .6 ? (sm - .6) * .5 : 0);
     const lift = bl + (e.s > 0 && Math.abs(bt) < .01 && sm > .3 && sm < .5 ? .06 : 0);
     e.bg.position.y = e.by + lift + .015 * o; e.bg.rotation.z = -e.s * bt * .5; });
   if (evAt('tiny', t) >= 0) { frontL.position.copy(F0).add(V(1.2, 1.6, 4)); frontL.target.position.copy(F0); } else { frontL.position.copy(FL0); frontL.target.position.set(0, 1, 1.5); }
   spiritL.intensity = 1.3 + .35 * br + .7 * o;
+  { const q = evAt('hue', t), e = q < 0 ? null : EVS.find((x) => x.k === 'hue' && t >= x.t0 && t < x.t1), k = !e ? 0 : e.t0 < .2 ? 1 - smooth(.82, .97, q) : smooth(.12, .4, q); renderer.domElement.style.filter = k > .004 ? 'hue-rotate(' + (180 * k).toFixed(1) + 'deg) saturate(' + (1 + .35 * k).toFixed(2) + ')' : 'none'; }
   for (const f of PLC.tick) f(tw);
   // the duo: sitting, breathing, looking up at it (or at each other), talking with their faces and a hand
   for (const who of ['RED', 'BLUE']) {

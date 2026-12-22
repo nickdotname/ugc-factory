@@ -151,7 +151,7 @@ EST = ('far', 'orbit', 'top', 'wide')                            # how an act op
 EST_AT = {'lilliput': ('far', 'feet'), 'hole': ('top', 'far', 'wide'), 'table': ('far', 'orbit', 'wide'), 'space': ('far', 'orbit', 'wide')}      # places with a view of their own
 POOL = {'SPIRIT': ('spirit', 'spirit2', 'eyes', 'low', 'side'), 'RED': ('RED', 'REDside', 'REDx'), 'BLUE': ('BLUE', 'BLUEside', 'BLUEx')}
 REACT = {'SPIRIT': ('duolow', 'duo', 'far'), 'RED': ('eyes', 'BLUEside', 'far'), 'BLUE': ('spirit2', 'REDside', 'far')}
-EVENT_SHOT = {'heads': 'duo', 'wire': 'orbit', 'frozen': 'orbit'}      # the others open on their own camera, `ev` (spirit.html setCam), `ev2` its other side
+EVENT_SHOT = {'heads': 'duo', 'wire': 'orbit', 'frozen': 'orbit', 'hue': 'duo'}      # the others open on their own camera, `ev` (spirit.html setCam), `ev2` its other side
 
 
 def shots(lines, turn, end, acts=((0, 'room', 'sit'),), events=(), rng=None):
