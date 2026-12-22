@@ -1,0 +1,1 @@
+fits_africa render seconds: 235
