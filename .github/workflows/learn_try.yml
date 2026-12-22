@@ -1,10 +1,10 @@
-# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
+# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files are kept as artifacts for a week.
 name: learn-try
 on:
   push:
     branches: [learn-try]
 permissions:
-  contents: write
+  contents: read
 jobs:
   sample:
     runs-on: ubuntu-latest
@@ -38,12 +38,27 @@ jobs:
           mkdir -p out; start=$(date +%s)
           CQ_WINDOW=${{ matrix.win }} HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) timeout 4800 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
           echo "render seconds: $(( $(date +%s) - start ))"; ls -la out
-      - name: publish to the anim-try-out branch
-        run: |
-          ls out/*.mp4 >/dev/null 2>&1 || exit 1
-          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-            mkdir -p "$RUNNER_TEMP/o/learn" && cp out/*.mp4 "$RUNNER_TEMP/o/learn/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn samples (${{ matrix.name }})" && git push -q origin anim-try-out) && break
-            sleep $((i * 7))
-          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.name }}", path: "out/*", if-no-files-found: error, retention-days: 7}
+  fetch:
+    if: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          pip install -q opencv-python-headless numpy; mkdir -p out
+          cat > /tmp/f.py <<'P'
+          import os, time, urllib.request
+          os.environ['OPENCV_IO_MAX_IMAGE_PIXELS'] = str(1 << 34)
+          import cv2, numpy as np
+          for k in range(6):
+              try: d = urllib.request.urlopen(urllib.request.Request('https://upload.wikimedia.org/wikipedia/commons/d/d5/The_Hunters_in_the_Snow.jpg', headers={'User-Agent': 'art-library-fetch/1.0 python-urllib'}), timeout=900).read(); break
+              except Exception as e: print('retry', e, flush=True); time.sleep(20 * (k + 1))
+          im = cv2.imdecode(np.frombuffer(d, np.uint8), cv2.IMREAD_REDUCED_COLOR_2); s = 12000 / im.shape[1]
+          im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA); cv2.imwrite('out/hunters_src.jpg', im, [1, 90]); print(im.shape)
+          P
+          python /tmp/f.py
+      - uses: actions/upload-artifact@v4
+        with: {name: hunters_src, path: "out/*", retention-days: 7}
