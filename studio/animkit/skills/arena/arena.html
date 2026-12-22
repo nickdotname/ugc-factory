@@ -139,10 +139,10 @@ M.maze = () => {
   const n = S.maze.length, U = 20 / n, X = (c) => (c - (n - 1) / 2) * U, walls = [], open = [];
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) (S.maze[y][x] === '#' ? walls : open).push([y, x]);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), new THREE.MeshStandardMaterial({ color: 0x0a0e1a, roughness: .55, metalness: .3 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-  const key = new THREE.DirectionalLight(0xa9bcff, 1.5); key.position.set(-10, 12, 5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0008; Object.assign(key.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15 }); scene.add(key);
+  const key = new THREE.DirectionalLight(0xc4d0ff, 2.3); key.position.set(-10, 12, 5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0008; Object.assign(key.shadow.camera, { left: -15, right: 15, top: 15, bottom: -15 }); scene.add(key);
   scene.add(new THREE.HemisphereLight(0x5a74c0, 0x05060a, .7));
   const wb = boxes(new THREE.BoxGeometry(1, 1, 1), walls.length, { rough: .5, metal: .15 }), tb = boxes(new THREE.BoxGeometry(1, 1, 1), open.length, { cast: false });
-  const WH = U * 1.45, stone = new THREE.Color(0x323f6e), first = new Map(); S.lanes.forEach((L, j) => L.cells.forEach(([y, x], k) => { const id = y * n + x; if (!first.has(id)) first.set(id, [j, k]); }));
+  const WH = U * 1.45, stone = new THREE.Color(0x4d60a0), first = new Map(); S.lanes.forEach((L, j) => L.cells.forEach(([y, x], k) => { const id = y * n + x; if (!first.has(id)) first.set(id, [j, k]); }));
   const last = S.lanes.map((L) => { const m = new Map(); L.cells.forEach(([y, x], k) => { const id = y * n + x; if (!m.has(id)) m.set(id, []); m.get(id).push(k); }); return m; });
   const win = S.lanes.findIndex((L) => L.won), route = new Map(); S.lanes[win].route.forEach(([y, x], k) => route.set(y * n + x, k)); const RL = S.lanes[win].route.length;
   const heads = S.lanes.map((L, j) => { const b = new THREE.Mesh(new THREE.SphereGeometry(U * .62, 24, 16), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: COL[j].clone().lerp(new THREE.Color(1, 1, 1), .45), emissiveIntensity: 2.2 })); scene.add(b);
@@ -164,7 +164,7 @@ M.maze = () => {
     gem.position.set(0, 1.15 + .12 * Math.sin(t * 2.4), 0); gem.rotation.y = t * 1.5; gem.scale.setScalar(1 + .16 * kick + (over ? .7 * Math.exp(-(f - S.land) / 9) : 0)); const cc = over ? COL[win] : gold; gem.material.emissive.copy(cc); core.color.copy(cc); coreH.material.color.copy(cc); shaft.material.uniforms.c.value.copy(cc);
     core.intensity = 16 + 10 * kick + (over ? 60 * Math.exp(-(f - S.land) / 12) : 0); shaft.material.uniforms.a.value = .3 + .15 * kick; coreH.material.opacity = .45; coreH.scale.setScalar(5 + (over ? 5 * Math.exp(-(f - S.land) / 14) : 0));
     const z = smooth(S.go + 60, S.land - 6, f), pull = over ? smooth(0, 46, f - S.land) : 0, a = lerp(.32, -.28, f / N), D = lerp(lerp(62, 46, z), 57, pull), el = lerp(lerp(.82, 1.0, z), 1.0, pull);
-    look(Math.sin(a) * Math.cos(el) * D, Math.sin(el) * D, Math.cos(a) * Math.cos(el) * D, 0, 0, lerp(1.7, 1.0, z), 38);
+    look(Math.sin(a) * Math.cos(el) * D, Math.sin(el) * D, Math.cos(a) * Math.cos(el) * D, 0, 0, lerp(3.1, 2.7, z), 38);
     const now = S.lanes.map((L) => T ? at(L.pct, T - 1) : 0), rank = [0, 1, 2, 3].sort((p, q) => now[q] - now[p] || (S.lanes[q].won - S.lanes[p].won)); cards([0, 1, 3, 2].map((j) => ({ name: S.lanes[j].name, line: f < S.go ? S.lanes[j].line : '', right: f < S.go ? '' : ORD[rank.indexOf(j)], pct: now[j], col: S.cols[j], hot: f >= S.go && rank[0] === j, dim: over && j !== win })));
     $('line').textContent = '';
     if (over) title(S.lanes[win].name + ' WINS', S.cols[win], 'in ' + S.steps + ' steps'); else title('FIRST TO THE CORE', '', 'four algorithms. the same maze, turned four ways');
