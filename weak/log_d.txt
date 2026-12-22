@@ -1,0 +1,68 @@
+   skip epilogue-dismissal s09 for fits: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for fits: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for fits: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for fits: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for fits: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for fits: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== earth_data: 1 videos (fits)
+ok   full-ride_s03_fits_716616.mp4
+::error::nightly target earth_data / fits crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for math3d: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for math3d: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for math3d: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for math3d: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for math3d: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for math3d: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== toon_edits: 1 videos (math3d)
+ok   myth-of-sisyphus_s03_math3d_386120.mp4
+::error::nightly target toon_edits / math3d crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip fixation s04 for receipt: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for receipt: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for receipt: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for receipt: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== nick_studio: 1 videos (receipt)
+ok   notta-problem_s03_receipt_654418.mp4
+::error::nightly target nick_studio / receipt crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip fixation s04 for skit: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for skit: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for skit: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for skit: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== nick_studio: 1 videos (skit)
+ok   notta-problem_s03_skit_470872.mp4
+::error::nightly target nick_studio / skit crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
