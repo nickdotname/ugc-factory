@@ -6,8 +6,8 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 8bit.tests | Passage (Waiting) | 26274 |  |  | - | kickgame plug · critters · rush | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/215a3778-386f-478f-8b6f-ac9a1076f34e.mp4) |
-| 2 | 8bit.tests | Epilogue: Dismissal | 21916 |  |  | - | oddone clocks · swirl | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/02a93486-e6d3-4c7a-801a-6afa36fe0474.mp4) |
+| 1 | 8bit.tests | Passage (Waiting) | 26849 |  |  | - | kickgame plug · critters · rush | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/215a3778-386f-478f-8b6f-ac9a1076f34e.mp4) |
+| 2 | 8bit.tests | Epilogue: Dismissal | 22477 |  |  | - | oddone clocks · swirl | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/02a93486-e6d3-4c7a-801a-6afa36fe0474.mp4) |
 | 3 | digital.petri.dish | Suspended | 19532 | 0 | 2 | - | satisfy groove · scoop · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/69b6b256-53d0-4d3c-95d5-0969ab7f9f3d.mp4) |
 | 4 | ascii.terminal.dreams | Silver and Gold | 1244 | 9 | 8 | - | cover_ascii wave | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2.mp4) |
 | 5 | ascii.terminal.dreams | Won't Be the Same Again | 1872 | 6 | 11 | - | cover_ascii spill | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/27716af7-93ad-478c-ae77-816604682a7d.mp4) |
