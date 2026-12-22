@@ -60,13 +60,15 @@ def test_a_skit_reacts_by_two_seconds_and_answers_on_the_line(monkeypatch):
     for mid, scripts in V.S.SKITS.items():
         m = MOMENTS[mid]
         for sk in scripts:
-            for cam, text, by, red, blue in sk["before"] + sk["after"]:
-                assert cam in ("red", "blue", "two") and by in ("red", "blue") and {red, blue} <= set(V.S.ACTS)
+            for cam, text, by, red, blue, *more in sk["before"] + sk["after"]:
+                assert (cam == "prop") == any("prop" in x for x in more) and all(x["prop"].split(":")[0] in V.S.PROPS for x in more if "prop" in x), mid
+                assert cam in ("red", "blue", "two", "prop") and by in ("red", "blue") and {red, blue} <= set(V.S.ACTS)
                 assert len(text) <= 26 and text == text.lower() and not BAIT.search(text), text
             p = V.plan(m, sk, [m["hit"] - 0.5 * k for k in range(28, -1, -1)])
             assert p["shots"][0]["t0"] == 0 and p["shots"][1]["cam"] != p["shots"][0]["cam"] and p["shots"][1]["t0"] <= 2.3, mid
             assert abs(p["t0"] + p["hit"] - m["hit"]) < 0.002 and p["dur"] <= 14.5
-    assert all("'%s'" % a in page for a in V.S.ACTS)
+    assert all("'%s'" % a in page or " %s: '" % a in page for a in V.S.ACTS) and all("k === '%s'" % k in page for k in V.S.PROPS)
+    assert len(V.S.SKITS) >= 14                                                   # one a night has to last two weeks before a joke comes back
 
 
 def test_the_show_is_always_the_last_place(monkeypatch):

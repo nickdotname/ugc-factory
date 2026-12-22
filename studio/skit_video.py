@@ -19,7 +19,7 @@ import skits as S
 from receipt_video import sung_words
 
 READ = (0.95, 0.17)                               # seconds a caption stays: a base, and per word
-AFTER = 1.9                                       # the last dry line
+AFTER = 1.7                                       # the last dry line
 ROOMS = ['mint', 'pink', 'sky', 'yellow']
 BUILDER = os.path.join(HERE, 'animkit', 'skills', 'sims', 'build_skit.py')
 
@@ -27,6 +27,13 @@ BUILDER = os.path.join(HERE, 'animkit', 'skills', 'sims', 'build_skit.py')
 def moments(slug=None):
     with open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8') as f: ms = json.load(f)['moments']
     return [m for m in ms if m['id'] in S.SKITS and (slug is None or m['slug'] == slug)]
+
+
+def shot(b, t0, t1):
+    """One beat of the script as the page wants it: the sixth thing in a beat is what is shown or worn."""
+    x = b[5] if len(b) > 5 else {}
+    return dict(t0=t0, t1=t1, cam=b[0], text=b[1], by=b[2], red=b[3], blue=b[4], **({'prop': x['prop']} if 'prop' in x else {}),
+                **({'wear': x['wear'].split(':')[::-1]} if 'wear' in x else {}))
 
 
 def plan(m, sk, beats):
@@ -39,11 +46,11 @@ def plan(m, sk, beats):
         on = [x for x in beats if x <= t + 0.02]
         cuts.insert(0, max(on) if on and t - max(on) < spb else t)
     t0 = max(0.0, cuts[0]); at = lambda x: round(x - t0, 3)
-    shots = [dict(t0=at(max(t0, a)), t1=at(b_), cam=b[0], text=b[1], by=b[2], red=b[3], blue=b[4]) for a, b_, b in zip(cuts, cuts[1:], sk['before'])]
+    shots = [shot(b, at(max(t0, a)), at(b_)) for a, b_, b in zip(cuts, cuts[1:], sk['before'])]
     end = m['t_end'] + 0.12
     shots.append(dict(t0=at(m['hit']), t1=at(end), cam='sing', text='', by=sk['who'], red='sing' if sk['who'] == 'red' else 'freeze', blue='sing' if sk['who'] == 'blue' else 'freeze'))
     for b in sk['after']:
-        shots.append(dict(t0=at(end), t1=at(end + AFTER), cam=b[0], text=b[1], by=b[2], red=b[3], blue=b[4])); end += AFTER
+        shots.append(shot(b, at(end), at(end + AFTER))); end += AFTER
     return dict(t0=round(t0, 3), hit=at(m['hit']), sung_end=at(m['t_end'] + 0.12), dur=at(end), shots=shots)
 
 
@@ -63,7 +70,7 @@ def main():
         if rows and len(' '.join(x for x, _ in rows[-1])) + 1 + len(w) <= 22 and len(rows[-1]) < 5: rows[-1].append([w, t])
         else: rows.append([[w, t]])
     sp = dict(scenes=[dict(name='garage', t0=0, t1=p['dur'])], beats=[round(b - p['t0'], 3) for b in beats if b - p['t0'] < p['dur'] + 1], shots=p['shots'], sung=rows, sungEnd=p['sung_end'], hit=p['hit'], who=sk['who'],
-              dur=p['dur'], title=song['title'], room=room, seed=seed, credit='♪ %s / %s' % (song['title'].lower(), song.get('artist', 'Close Quarters').lower()))
+              dur=p['dur'], title=song['title'], room=room, seed=seed, set=sk.get('set', ''), credit='♪ %s / %s' % (song['title'].lower(), song.get('artist', 'Close Quarters').lower()))
     if os.environ.get('CQ_TAKE_SCALE'): sp['scale'] = float(os.environ['CQ_TAKE_SCALE'])
     tmp = tempfile.mkdtemp(prefix='skit-'); vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json'); sp['out'] = vid
     with open(sj, 'w') as f: json.dump(sp, f, ensure_ascii=False)

@@ -59,21 +59,21 @@ const PLACES = {
     flat(5.6, 22, matte({ color: 0x9a9488 }), 0, 4.14, -7.5, 0, Math.PI / 2); flat(5.6, 4.2, basic(0xffffff, { map: paint(128, 96, (g, w, h) => { g.fillStyle = '#5a5148'; g.fillRect(0, 0, w, h); for (const x of [34, 66]) { g.fillStyle = '#7c3a30'; g.fillRect(x, 30, 28, 66); g.fillStyle = '#ffe9b0'; g.fillRect(x + 8, 38, 12, 22); } g.fillStyle = '#ff4a3a'; g.fillRect(50, 16, 28, 9); }) }), 0, 2.1, -18.4);
     const ls = []; for (let i = 0; i < 6; i++) { box(scene, 1.5, .06, .4, basic(0xfff4d8), 0, 4.1, 1 - i * 3.2, { cast: false }); if (i < 3) ls.push(lampAt(0, 3.0, 1.5 - i * 5, 0xffe9c4, 13, 11)); }
     sign(scene, CREDIT, 1.5, .59, 2.66, 1.5, .4, -Math.PI / 2 + .45);
-    return { gate: [0, 1.2, -4], board: board(2.75, 1.3, 0, 2.75, -.9, 'banner'), sun: .35, hemi: .55, bg: '#120f16', beat(k, h) { ls.forEach((l, i) => { l.intensity = 13 * (i === (h % 3) ? 1.5 : .8); }); } };
+    return { gate: [0, 1.2, -4], board: board(2.36, 1.12, 0, 3.02, -.9, 'banner'), sun: .35, hemi: .55, bg: '#120f16', beat(k, h) { ls.forEach((l, i) => { l.intensity = 13 * (i === (h % 3) ? 1.5 : .8); }); } };
   },
   classroom() {
     floor(RX0, RX1, RZ0, RZ1, '#8a7a5a', 'planks', [.5, .5]); const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: 'mustard', h: 4.4 }); wall([RX1, RZ0], [RX1, RZ1], { paper: 'mustard', h: 4.4, cut: [[0, 4.4], [1.6, 4.4], [2.6, .16], [RZ1 - RZ0, .16]] }); door(wb, GATE[0] - RX0 + .95);
     for (const [x, z] of [[-2.5, -.6], [-2.5, 1.3], [2.5, 1.3], [2.4, -.6]]) { const d = group(null, x, 0, z); rbox(d, .95, .06, .6, .02, matte({ map: woodTex('#b88a4a') }), 0, .74, 0); for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(d, .02, .02, .72, matte({ color: 0x6a6a72 }), i * .4, .36, j * .24); rbox(d, .3, .05, .22, .01, matte({ color: new THREE.Color(PAL[(x > 0) + (z > 0)]) }), .1, .8, 0); }
     sign(scene, CREDIT, 1.4, .55, -2.6, 1.55, RZ0 + .1); const l = lampAt(0, 3.6, 1.6, 0xffe0b0, 16), r = lampAt(-2.6, 2.4, .6, new THREE.Color(PAL[1]), 9);
     NPCDEF.push(['classroom', { shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, [-2.5, 0, -1.4], .5, 'teacher'], ['classroom', { shirt: '#c84a3a' }, [-2.5, 0, .75], 2.6, 'kid'], ['classroom', { shirt: '#3a8a5a', hair: '#1a1a1a' }, [2.5, 0, .75], -2.6, 'kid']);
-    return { gate: [2.85, 1.2, RZ0], board: board(3.05, 1.6, 0, 2.8, RZ0 + .12, 'chalk'), sun: .7, hemi: .8, bg: '#171018', beat(k) { r.intensity = 9 * (.5 + 1.2 * k); } };
+    return { gate: [2.85, 1.2, RZ0], board: board(2.95, 1.5, 0, 3.32, RZ0 + .12, 'chalk'), sun: .7, hemi: .8, bg: '#171018', beat(k) { r.intensity = 9 * (.5 + 1.2 * k); } };
   },
   dorm() {
     floor(RX0, RX1, RZ0, RZ1, '#3d3560', 'carpet', [.5, .5]); const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: 'sky', h: 4.4 }); wall([RX1, RZ0], [RX1, RZ1], { paper: 'sky', h: 4.4, cut: [[0, 4.4], [1.6, 4.4], [2.6, .16], [RZ1 - RZ0, .16]] }); door(wb, GATE[0] - RX0 + .95);
     bed(null, -2.55, -1.3, 0, '#7a3a8a'); amp(1.55, -2.05, 0, .95); rug(0, .5, 2.6, 1.8, '#5a2a6a', '#ffb060', '#2a6a8a'); lamp(null, -1.5, -2.2, 1.4);
     const bulbs = []; for (let i = 0; i < 15; i++) { const x = -3.4 + i * .48, y = 3.95 - .28 * Math.sin(Math.PI * (i % 5) / 4 + .01), m = basic(new THREE.Color(PAL[i % 4])); add(scene, new THREE.SphereGeometry(.055, 10, 8), m, x, y, RZ0 + .2, { cast: false }); bulbs.push(m); }
     sign(scene, CREDIT, 1.3, .51, -2.55, 1.75, RZ0 + .1); const a = lampAt(-1.8, 3, 1, new THREE.Color(PAL[0]), 13), b = lampAt(2.2, 2.6, 1.4, new THREE.Color(PAL[2]), 13);
-    return { gate: [2.85, 1.2, RZ0], play: true, board: board(3.0, 1.45, 0, 2.8, RZ0 + .14, 'neon'), sun: .2, hemi: .42, bg: '#0d0a18', beat(k, h) { a.intensity = 13 * (.55 + k); b.intensity = 13 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set(PAL[(i + h) % 4])); } };
+    return { gate: [2.85, 1.2, RZ0], play: true, board: board(2.95, 1.42, 0, 3.24, RZ0 + .14, 'neon'), sun: .2, hemi: .42, bg: '#0d0a18', beat(k, h) { a.intensity = 13 * (.55 + k); b.intensity = 13 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set(PAL[(i + h) % 4])); } };
   },
   subway() {
     ground(4.4, 20, tiles('#4a4d58', '#3f424c', 6, 26), -5.5); const steel = gloss({ color: 0xaeb4bf }, 70), seat = gloss({ color: new THREE.Color('#f08a24') }, 50), seat2 = gloss({ color: new THREE.Color('#ffc23a') }, 50);
@@ -81,14 +81,14 @@ const PLACES = {
     for (const s of [-1, 1]) { flat(18, 3.9, matte({ color: 0xc9cdd5 }), s * 2.2, 1.95, -5.5, -s * Math.PI / 2); for (let i = 0; i < 6; i++) { const z = 2.2 - i * 2.7; flat(2.05, 1.05, basic(0xffffff, { map: T, fog: false }), s * 2.17, 1.85, z, -s * Math.PI / 2); rbox(scene, .5, .1, 2.0, .04, i % 2 ? seat : seat2, s * 1.9, .48, z); rbox(scene, .1, .55, 2.0, .04, i % 2 ? seat : seat2, s * 2.12, .8, z); flat(1.9, .34, matte({ map: CREDIT }), s * 2.16, 2.72, z, -s * Math.PI / 2); cyl(scene, .025, .025, 3.7, steel, s * 1.45, 1.85, z - 1.2); } box(scene, .04, .04, 16, steel, s * 1.45, 2.95, -5, { cast: false }); }
     flat(4.4, 18, matte({ color: 0xaab0ba }), 0, 4.0, -5.5, 0, Math.PI / 2); flat(4.4, 4, matte({ map: paint(256, 232, (g, w, h) => { g.fillStyle = '#b9bec8'; g.fillRect(0, 0, w, h); g.fillStyle = '#8d939e'; g.fillRect(88, 40, 80, 192); g.fillStyle = '#1a2038'; g.fillRect(100, 58, 56, 70); g.fillStyle = '#ffd27a'; g.fillRect(112, 70, 10, 10); }) }), 0, 2, -14.2);
     const ls = []; for (let i = 0; i < 5; i++) { box(scene, .5, .05, 2.2, basic(0xf4fbff), 0, 3.95, 2 - i * 3, { cast: false }); if (i < 3) ls.push(lampAt(0, 2.8, 2 - i * 4, 0xdff0ff, 12, 9)); }
-    return { gate: [0, 1.5, -4], board: board(2.75, 1.2, 0, 2.75, -1.0, 'led'), sun: .3, hemi: .6, bg: '#07070f', sway: true, beat(k, h, t) { T.offset.x = (t * 1.7) % 1; const off = h % 8 === 7 && k > .55; ls.forEach((l) => { l.intensity = off ? 2 : 12 * (.85 + .3 * k); }); } };
+    return { gate: [0, 1.5, -4], board: board(2.36, 1.05, 0, 3.0, -1.0, 'led'), sun: .3, hemi: .6, bg: '#07070f', sway: true, beat(k, h, t) { T.offset.x = (t * 1.7) % 1; const off = h % 8 === 7 && k > .55; ls.forEach((l) => { l.intensity = off ? 2 : 12 * (.85 + .3 * k); }); } };
   },
   rooftop() {
     skyline(-13); ground(9, 9, tiles('#3a3644', '#35313f', 5, 5), 0); for (const [x, z, w, d] of [[0, -3.6, 9, .3], [-4.4, 0, .3, 7.4], [4.4, 0, .3, 7.4]]) box(scene, w, .8, d, matte({ color: 0x6a4650 }), x, .4, z);
     const tk = group(null, -3.1, 0, -3.0); for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(tk, .05, .05, 2, matte({ color: 0x2a2024 }), i * .5, 1, j * .5); cyl(tk, .8, .85, 1.5, matte({ map: woodTex('#7a4a30', 128, 128, 'y') }), 0, 2.7, 0, { n: 28 }); cyl(tk, .02, .95, .55, matte({ color: 0x3a2a2c }), 0, 3.7, 0, { n: 28 });
     amp(2.6, -2.3, -.4); amp(-1.9, -2.5, .2, .8); const bulbs = []; for (let i = 0; i < 17; i++) { const u = i / 16, m = basic(0xffd89a); add(scene, new THREE.SphereGeometry(.06, 10, 8), m, -4 + 8 * u, 4.55 - 1.4 * Math.sin(Math.PI * ((u * 2) % 1)) * .5, -1.6, { cast: false }); bulbs.push(m); }
     sign(scene, CREDIT, 1.5, .59, 2.55, 1.6, -2.0, -.35, true); const a = lampAt(-2.6, 3, 2, new THREE.Color(PAL[0]), 17), b = lampAt(2.8, 2.8, 2, new THREE.Color(PAL[2]), 17);
-    return { gate: [1.2, 2.1, -3.6], play: true, board: board(3.0, 1.5, 0, 2.85, -2.4, 'neon'), sun: .35, hemi: .5, bg: '#2a1840', far: 90, beat(k, h) { a.intensity = 17 * (.55 + k); b.intensity = 17 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set((i + h) % 2 ? 0xffd89a : 0xff9a50)); } };
+    return { gate: [1.2, 2.1, -3.6], play: true, board: board(2.95, 1.45, 0, 3.28, -2.4, 'neon'), sun: .35, hemi: .5, bg: '#2a1840', far: 90, beat(k, h) { a.intensity = 17 * (.55 + k); b.intensity = 17 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set((i + h) % 2 ? 0xffd89a : 0xff9a50)); } };
   },
   stage() {
     const st = matte({ color: 0x17151d }); box(scene, 9, .5, 5.4, st, 0, -.25, -.4); flat(40, 30, matte({ color: 0x08070b }), 0, -1.6, 6, 0, -Math.PI / 2); flat(26, 14, matte({ color: 0x0b0910 }), 0, 4, -5.2);
@@ -97,7 +97,7 @@ const PLACES = {
     const fadeT = paint(8, 128, (g, w, h) => fade(g, 0, 0, 0, h, [[0, '#ffffff'], [.25, '#8a8a8a'], [1, '#000000']], [0, 0, w, h])), beams = []; for (let i = 0; i < 6; i++) { const g = new THREE.CylinderGeometry(.07, .85, 8.5, 20, 1, true); g.translate(0, -4.25, 0); const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(PAL[i % 4]), transparent: true, opacity: .2, alphaMap: fadeT, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }), b = new THREE.Mesh(g, m); b.position.set(-3.6 + i * 1.44, 6.6, -1.4); b.renderOrder = 3; scene.add(b); beams.push(b); }
     const crowd = []; const cm = basic(0x241a3a); for (let i = 0; i < 34; i++) { const g = group(null, -4.2 + (i % 17) * .52 + rr(-.1, .1), -.62, 3.3 + Math.floor(i / 17) * .95); add(g, new THREE.SphereGeometry(.17, 14, 10), cm, 0, 1.12, 0, { cast: false }); add(g, new THREE.CapsuleGeometry(.2, .5, 4, 10), cm, 0, .62, 0, { cast: false }); for (const s of [-1, 1]) if (rnd() < .6) add(g, new THREE.CapsuleGeometry(.05, .55, 3, 8), cm, s * .22, 1.25, 0, { cast: false, r: [0, 0, -s * .25] }); g.userData.p = rr(0, .3); crowd.push(g); }
     const a = lampAt(-3, 4.4, 2.6, new THREE.Color(PAL[0]), 24, 12), b = lampAt(3, 4.4, 2.6, new THREE.Color(PAL[2]), 24, 12), c = lampAt(0, 4.4, 3.4, 0xfff0d8, 26, 11);
-    return { play: true, mic: true, board: board(5.0, 2.5, 0, 3.15, -3.0, 'wall'), sun: .3, hemi: .55, bg: '#07060c', far: 60, cam: [[-1.6, 2.0, 9.4], [.7, 1.75, 7.6], [0, 1.9, -.6], [0, 1.95, -.8]], beat(k, h, t) { a.intensity = 24 * (.4 + 1.1 * k); b.intensity = 24 * (.4 + 1.1 * k); a.color.set(PAL[h % 4]); b.color.set(PAL[(h + 1) % 4]); beams.forEach((m, i) => { m.rotation.z = .42 * Math.sin(t * 1.1 + i * 1.1) + (i - 2.5) * -.07; m.rotation.x = .3 + .12 * Math.sin(t * .9 + i); m.material.color.set(PAL[(i + h) % 4]); m.material.opacity = .16 + .3 * k; });
+    return { play: true, mic: true, board: board(5.0, 2.5, 0, 3.15, -3.0, 'wall'), sun: .3, hemi: .55, bg: '#07060c', far: 60, cam: [[-1.9, 1.25, 8.6], [.6, 1.6, 6.5], [0, 1.95, -.6], [0, 2.0, -.8]], beat(k, h, t) { a.intensity = 24 * (.4 + 1.1 * k); b.intensity = 24 * (.4 + 1.1 * k); a.color.set(PAL[h % 4]); b.color.set(PAL[(h + 1) % 4]); beams.forEach((m, i) => { m.rotation.z = .42 * Math.sin(t * 1.1 + i * 1.1) + (i - 2.5) * -.07; m.rotation.x = .3 + .12 * Math.sin(t * .9 + i); m.material.color.set(PAL[(i + h) % 4]); m.material.opacity = .16 + .3 * k; });
       crowd.forEach((g, i) => { g.position.y = -.62 + .17 * Math.abs(Math.sin(Math.PI * (SPEC._bp || 0) + g.userData.p)); }); dr.userData.cym.forEach((m, i) => { m.rotation.x = .16 * k * Math.sin(t * 40 + i); }); } };
   },
 };
@@ -123,23 +123,27 @@ const post = quad(new THREE.ShaderMaterial({ uniforms: U, depthTest: false, dept
   void main(){ vec2 d = vUv - .5; float r = dot(d, d); vec2 uv = vUv + d * r * (.05 + .25 * uH); float ca = .0012 + .01 * uH + .003 * uB;
     vec3 c = vec3(0.); for (int i = 0; i < 6; i++) { float s = 1. - float(i) * .018 * uH; c += vec3(texture2D(tC, .5 + (uv - .5) * s * (1. + ca)).r, texture2D(tC, .5 + (uv - .5) * s).g, texture2D(tC, .5 + (uv - .5) * s * (1. - ca)).b); } c /= 6.;
     vec3 gl = vec3(0.); for (int i = 0; i < 12; i++) { float a = float(i) * .5236; for (int j = 1; j < 7; j++) { vec3 q = texture2D(tC, uv + vec2(cos(a + float(j) * .26), sin(a + float(j) * .26) * .5625) * .0052 * float(j)).rgb; gl += max(q - .62, 0.) * (1. - float(j) * .14); } } c += gl / 37. * 1.35;
-    float l = dot(c, vec3(.299, .587, .114)); c = mix(vec3(l), c, 1.2); c = c * c * (3. - 2. * c) * .45 + c * .62; c += (n(vUv * 900.) - .5) * .02; c *= 1. - r * .85; c = mix(c, uC * 1.2 + .3, uF * .6);
+    float l = dot(c, vec3(.299, .587, .114)); c = mix(vec3(l), c, 1.2); c = min(c, 1.); c = c * c * (3. - 2. * c) * .45 + c * .62; c += (n(vUv * 900.) - .5) * .02; c *= 1. - r * .85; c = mix(c, uC * 1.2 + .3, uF * .6);
     gl_FragColor = vec4(clamp(c, 0., 1.), 1.);
     #include <colorspace_fragment>
   }` }));
 const tunnel = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 32), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, transparent: true, depthWrite: false, toneMapped: false, map: paint(1024, 512, (g, w, h) => { g.fillStyle = '#0a0816'; g.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { g.fillStyle = PAL[Math.floor(rnd() * 4)]; g.globalAlpha = rr(.25, .95); const y = rr(0, h); g.fillRect(rr(-60, w), y, rr(60, 420), rr(1.5, 8)); } g.globalAlpha = 1; }) })); tunnel.renderOrder = -2; scene.add(tunnel);
 const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), bgCol = new THREE.Color();
 function phraseAt(t) { let p = PH[0] || null; for (const q of PH) if (q.t0 - .12 <= t) p = q; return p && t < p.t1 + .35 ? p : null; }
+// the one at the mic (cast[0]) sings the words that are sung; the other one is enjoying it
+const SUNG_AT = PH.flatMap((p) => p.words.map((q, i) => [q[1], Math.min(p.words[i + 1] ? p.words[i + 1][1] : q[1] + .45, q[1] + .5)]));
+function mouth(t, j) { if (j) return Math.floor(t / 2.3) % 3 === 2 ? 'smug' : 'grin'; for (const [a, b] of SUNG_AT) if (t >= a - .03 && t < a + (b - a) * .68) return 'sing'; return 'calm'; }
+const credit = document.createElement('div'); credit.style.cssText = "position:absolute;left:0;right:0;top:1440px;text-align:center;font:600 34px 'Poppins',sans-serif;color:#fff;text-shadow:0 0 10px #000,0 2px 6px #000"; credit.textContent = SPEC.credit || ''; document.getElementById('ui').append(credit);
 function setState(t) {
   const cm = camAt(t), bp = beatPos(t), S = chain[cm.show], f = bp - Math.floor(bp), k = Math.exp(-5 * f), h = Math.floor(bp); SPEC._bp = bp;
-  camera.position.copy(cm.pos); camera.quaternion.copy(cm.q); if (S.sway) camera.rotateZ(.012 * Math.sin(t * 2.3)); camera.fov = cm.fov - 1.5 * k * (1 - cm.heat); camera.near = .05; camera.far = 170; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  camera.position.copy(cm.pos); camera.quaternion.copy(cm.q); if (S.sway) camera.rotateZ(.012 * Math.sin(t * 2.3)); const bar = ((bp % 4) + 4) % 4, kick = S.i + Math.floor(bp / 4); camera.fov = cm.fov - (1.2 * k + 4.5 * Math.exp(-2.6 * bar) * (kick % 2)) * (1 - cm.heat); camera.rotateZ(.03 * Math.exp(-2.2 * bar) * (kick % 2 ? 1 : -1) * (1 - cm.heat)); camera.near = .05; camera.far = 170; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   chain.forEach((c) => c.g.visible = c === S); bgCol.set(S.bg || '#0b0912'); scene.background = bgCol; scene.fog.color.copy(bgCol); scene.fog.near = 14; scene.fog.far = S.far || 34;
   sun.position.copy(S.pos).add(V(-4, 9, 7).applyAxisAngle(UPV, S.yaw)); sun.target.position.copy(S.pos); sun.intensity = S.sun; hemi.intensity = S.hemi; hemi.color.set(0xcdd4ff); fill.intensity = .25;
   if (S.beat) S.beat(k, h, t);
   tunnel.position.copy(camera.position); tunnel.rotation.set(.3, t * 2.2, .25); tunnel.material.opacity = smooth(0, .35, cm.heat); tunnel.visible = cm.heat > .01;
   const show = !!S.play; gtr.visible = show; micS.visible = show;
-  cast.forEach(([kind, sim, x], j) => { const P = show ? playing(null, bp, j) : dance(S.moves[j], bp, 0, j * 2), p = loc(S, [x + P.pos[0], P.pos[1], .45 + P.pos[2]]);
-    P.pos = [p.x, p.y, p.z]; P.yaw = (P.yaw || 0) + S.yaw + (j ? -.2 : .2); sim.pose(P); sim.face('calm'); shadowOf[j].position.set(p.x, S.pos.y + .016, p.z); shadowOf[j].visible = p.y < S.pos.y + .2;
+  cast.forEach(([kind, sim, x], j) => { const P = show ? playing(null, bp, j) : dance(MOVES[(MOVES.indexOf(S.moves[j]) + Math.floor(Math.max(0, bp) / 4)) % MOVES.length], bp, 0, j * 2), p = loc(S, [x + P.pos[0], P.pos[1], .45 + P.pos[2]]);
+    P.pos = [p.x, p.y, p.z]; P.yaw = (P.yaw || 0) + S.yaw + (j ? -.2 : .2); sim.pose(P); sim.face(mouth(t, j)); shadowOf[j].position.set(p.x, S.pos.y + .016, p.z); shadowOf[j].visible = p.y < S.pos.y + .2;
     if (!j && show) { const m = loc(S, [x + .1, 0, .45 + .36]); micS.position.copy(m); micS.rotation.y = S.yaw + .2; } });
   NPC.forEach(({ n, c, p, yaw, role, k: kk }) => { n.root.visible = c === S; if (c !== S) return; const P = { ...STAND, yaw: yaw + c.yaw, head: [.05 + .25 * k, .2 * Math.sin(t * .7 + kk), 0], handL: [.26, .96, .1], handR: role === 'teacher' ? [-.35, 1.5, .3] : [-.26, .96, .1], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .7, curlR: .7, drop: .04 * k }; const w = loc(c, p); P.pos = [w.x, w.y, w.z]; n.pose(P); n.face('calm'); });
   if (S.board) writeBoard(S.board, phraseAt(t), t, S.i + (S.name === 'stage' ? h : 0));
