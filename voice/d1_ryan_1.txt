@@ -1,0 +1,10 @@
+   35 s  ready
+  116 s  1.0  heard 1.00  2.14 words/s  pitch [98, 154, 207]  = 5.97   Right now, they have 311. They made a whole album in this room. 15 songs. And Gary, the landlord, is already measuring.
+  201 s  1.1  heard 1.00  1.70 words/s  pitch [128, 185, 223]  = 5.56   Right now they have 311. They made a whole album in this room. 15 songs. And Gary the Landlord is already measuring
+  285 s  1.2  heard 1.00  1.74 words/s  pitch [118, 164, 211]  = 5.61   Right now, they have 311. They made a whole album in this room. 15 songs, and Gary, the landlord, is already measuring.
+  319 s  4.0  heard 1.00  1.99 words/s  pitch [158, 244, 288]  = 5.75   And by 6 o 'clock, they have one new follower, it's Gary.
+  349 s  4.1  heard 1.00  2.25 words/s  pitch [124, 198, 254]  = 6.00   And by 6 o 'clock, they have one new follower, it's Gary.
+  376 s  4.2  heard 1.00  2.44 words/s  pitch [172, 225, 252]  = 5.76   And by six o 'clock they have one new follower. It's Gary
+  422 s  7.0  heard 0.98  1.99 words/s  pitch [110, 218, 258]  = 5.89   Good enough to save the room? No. He also finds them fifty dollars for littering.
+  489 s  7.1  heard 0.93  1.51 words/s  pitch [123, 208, 272]  = 5.26   Good enough to save the room? Hahahaha! No, he also finds them $50 for littering.
+  532 s  7.2  heard 0.98  2.05 words/s  pitch [65, 128, 226]  = 5.92   Good enough to save the room, no, he also finds them $50 for littering.
