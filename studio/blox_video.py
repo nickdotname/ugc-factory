@@ -27,8 +27,11 @@ import knobs as K
 import blox_stories as B
 
 VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric',      # Red tells the story; Blue is the drier, lower voice
-          'green': 'am_liam', 'dog': 'bm_lewis', 'suit': 'am_onyx', 'mayor': 'bm_george'}   # 2026-12-21: the third brother, the dog (a very serious one), the men in suits
-SPEED = {'n': 1.18, 'red': 1.08, 'blue': 1.0, 'green': 1.05, 'dog': .95, 'suit': 1.0, 'mayor': 1.0}
+          'green': 'am_liam', 'dog': 'bm_lewis', 'suit': 'am_onyx', 'mayor': 'bm_george', 'kim': 'af_sarah', 'mail': 'am_echo'}   # 2026-12-21: the third brother, the dog (a very serious one), the men in suits
+# 2026-12-22 (Dylan on Kokoro: "a little too robotic"; on Chatterbox: "this one is perfect"): studio/narrator.py's storytellers read
+# the story, a paragraph a breath, from the bank in studio/voices; the Kokoro voices above are the fallback for a whole story.
+CAST = {'n': 'narrator', 'red': 'narrator', 'blue': 'blue', 'green': 'kid', 'dog': 'elder', 'suit': 'suit', 'mayor': 'elder', 'kim': 'woman', 'mail': 'suit'}
+SPEED = {'kim': 1.0, 'mail': 1.0, 'n': 1.18, 'red': 1.08, 'blue': 1.0, 'green': 1.05, 'dog': .95, 'suit': 1.0, 'mayor': 1.0}
 GAP = 0.12
 TAIL = 2.0                                         # the last picture, with the song named (2.6 until 2026-12-21: too long a wait on a still frame)
 
@@ -159,29 +162,49 @@ def phrases(words):
     return words
 
 
-def build(story, tmp, speak):
-    """-> (spec for story.html, [(wav, offset, dur)], [(sound, at)])"""
-    st = STORIES[story]; t = 0.25; shots, words, voices, counter, sounds = [], [], [], [], []
-    for k, (who, text, shs, extra) in enumerate(st['beats']):
+def lines_of(story): return [(CAST[b[0]], clean(b[1])) for b in STORIES[story]['beats']]
+
+
+def timed(story, tmp, speak, tell):
+    """When every beat is said: [(start, seconds, [(word, start, end)])], the voice clips, and when the talking ends. tell: voice.perform
+    (whole paragraphs, the pauses are the storyteller's own); speak: Kokoro, a beat at a time; neither: an estimate."""
+    beats = STORIES[story]['beats']; t = .25; out, voices = [], []
+    if tell:
+        for take in tell('blox-' + story, lines_of(story), tmp):
+            if beats[take['lines'][0][0]][1].startswith('...'): t += .25                       # a held breath
+            voices.append((take['wav'], t, take['dur']))
+            for k, a, b, ws in take['lines']: out.append((t + a, b - a, [(w, s - a, e - a) for w, s, e in ws]))
+            t += take['dur'] + GAP
+        return out, voices, t
+    for k, (who, text, _shs, _x) in enumerate(beats):
         if speak:
-            wav, d, ws = speak(clean(text), voice=VOICES[who], speed=SPEED[who], out_wav=os.path.join(tmp, 'b%02d.wav' % k))
-            voices.append((wav, t, d))
+            wav, d, ws = speak(clean(text), voice=VOICES[who], speed=SPEED[who], out_wav=os.path.join(tmp, 'b%02d.wav' % k)); voices.append((wav, t, d))
         else: d, ws = estimate(text, who)
-        if text.endswith('...') or text.startswith('...'): d += 0.25                        # a held breath
+        if text.endswith('...') or text.startswith('...'): d += 0.25
+        out.append((t, d, ws)); t += d + GAP
+    return out, voices, t
+
+
+def build(story, tmp, speak, tell=None):
+    """-> (spec for story.html, [(wav, offset, dur)], [(sound, at)])"""
+    st = STORIES[story]; shots, words, counter, sounds = [], [], [], []
+    when, voices, over = timed(story, tmp, speak, tell)
+    for k, (who, text, shs, extra) in enumerate(st['beats']):
+        t, d, ws = when[k]; end = when[k + 1][0] if k + 1 < len(when) else over
         keys = keywords(text); src = clean(text).split()
         for i, w in enumerate(ws):
-            word, a = w[0], w[1]; b = ws[i + 1][1] if i + 1 < len(ws) else max(w[2], d - 0.05)
+            word, a = w[0], w[1]; b = ws[i + 1][1] if i + 1 < len(ws) else max(w[2], min(d, end - t) - 0.05)
             bare = re.sub(r"[^a-z0-9']", '', word.lower())
             words.append(dict(t0=round(t + a, 3), t1=round(t + b, 3), w=word.upper().strip('.,'), k=1 if bare in keys else 0, c=who if who != 'n' else '',
                               stop=1 if (src[i] if len(src) == len(ws) else word)[-1:] in '.,?!:' else 0))
         if 'n' in extra: counter.append([round(t + (0.0 if k == 0 else d * 0.5), 2), extra['n']])
-        sounds += [(x[0], round(t + x[1], 3)) + tuple(x[2:]) for x in extra.get('sfx') or []]
-        end = t + d + GAP; n = min(len(shs), max(1, int(d / 0.85)))
+        k_ = min(1.5, max(.6, (end - t) / (estimate(text, who)[0] + GAP))) if tell else 1.0           # a sound is written for the estimated read: it keeps its place in the picture
+        sounds += [(x[0], round(t + x[1] * k_, 3)) + tuple(x[2:]) for x in extra.get('sfx') or []]
+        n = min(len(shs), max(1, int(d / 0.85)))
         for j in range(n):
             a, b = t + (end - t) * j / n, t + (end - t) * (j + 1) / n
             shots.append(dict(shs[j if n == len(shs) else j - n], t0=round(a, 3), t1=round(b, 3)))
-        t = end
-    shots[0]['t0'] = 0.0; shots[-1]['t1'] = round(t + TAIL, 3)                     # the last picture holds under the credit
+    t = over; shots[0]['t0'] = 0.0; shots[-1]['t1'] = round(t + TAIL, 3)                     # the last picture holds under the credit
     return dict(shots=shots, words=phrases(words), counter=dict(label=st['counter'], values=counter) if counter else None, dur=round(t + TAIL, 2)), voices, sounds
 
 
@@ -192,14 +215,19 @@ def main():
     story = K.pick('story', sorted(STORIES), r)
     song = json.load(open(os.path.join(song_dir, 'song.json')))
     tmp = tempfile.mkdtemp(prefix='blox-')
-    speak = None
+    speak = tell = None
     if '--frames' not in sys.argv and K.pick('voice', ['on'], r) == 'on':
+        import voice
         try:
-            import voice; voice.warm(VOICES['n']); speak = voice.speak
+            if os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('off')
+            takes = voice.perform('blox-' + story, lines_of(story), tmp); tell = lambda *_a: takes
+        except voice.VoiceUnavailable as exc: print('blox: the storyteller is not here (%s): Kokoro reads it' % exc, file=sys.stderr)
+        try:
+            if not tell: voice.warm(VOICES['n']); speak = voice.speak
         except Exception as exc:
             if os.environ.get('CQ_NEED_VOICE'): sys.exit('blox: no voice (%s)' % exc)
             print('blox: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
-    sp, voices, sounds = build(story, tmp, speak)
+    sp, voices, sounds = build(story, tmp, speak, tell)
     sp['seed'] = seed; sp['scale'] = float(os.environ.get('CQ_BLOX_SCALE') or 0.75); sp['credit'] = '\u266a %s \u2014 %s' % (song.get('title', ''), song.get('artist', 'Close Quarters'))
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
@@ -225,7 +253,7 @@ def main():
     rr = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '20'),
                          '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if rr.returncode: sys.exit('mux failed: ' + rr.stderr[-800:])
-    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, words=len(sp['words']))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
+    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, narrator='chatterbox' if tell else 'kokoro' if speak else 'none', words=len(sp['words']))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs'], '%.1f s' % sp['dur'])
 
 

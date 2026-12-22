@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Narration for @what.if.town: Kokoro-82M reads the story, ffmpeg lays it over the song.
+"""Narration: a storyteller reads the script, ffmpeg lays it over the song.
+
+Two engines. The story pages (blox, spirit) use perform(): the Chatterbox readings of studio/narrator.py, looked up in the repo's
+bank, read live when a story is new and Chatterbox is installed. speak() is Kokoro-82M, one line at a time: every other voiced
+style, and the story pages' fallback for a WHOLE story (a narrator never changes in the middle of one).
 
     path, dur, words = speak("what if every door in town opened at once", voice=VOICES['lowpoly_stories'])
     mix(song_clip_m4a, [(path, 2.4)], out_m4a, stems=stems_of(song_dir), t0=t0 - stems_start)
@@ -107,6 +111,42 @@ def warm(voice='af_heart'):
     try: pipe.load_voice(voice)
     except Exception as exc: raise VoiceUnavailable('voice %s not available: %s' % (voice, exc))
     return pipe
+
+
+# ---- the storyteller (studio/narrator.py) ---------------------------------------------------------------------------
+LIVE_SECONDS = 1500                              # the longest a render may wait for a story to be read live (~5-7 s of work a second of speech, x takes)
+
+
+def perform(pack, lines, tmp):
+    """A story read by its storyteller: lines [(voice, text)] -> takes [dict(wav, dur, who, lines=[(line, start, end, words)])],
+    one take per paragraph (narrator.paragraphs), line and word times in the take's own seconds. From the bank; what the bank does
+    not have is read live if CQ_NARRATOR points at a python with Chatterbox. VoiceUnavailable unless EVERY paragraph is there."""
+    import json
+    import narrator as N
+    bank = N.load(pack)['takes']; ogg = os.path.join(N.BANK, pack + '.ogg'); todo, out = [], []
+    for i, (who, ks) in enumerate(N.paragraphs(lines)):
+        text = N.clean(' '.join(lines[k][1] for k in ks)); wav = os.path.join(tmp, 'take%02d.wav' % i); t = bank.get(N.key(who, text))
+        if t:
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', ogg, '-ss', '%.3f' % t['at'], '-t', '%.3f' % t['dur'], '-ac', '1', '-ar', str(SR), wav], capture_output=True, text=True)
+            if r.returncode or not os.path.exists(wav): raise VoiceUnavailable('the reading of %s could not be cut: %s' % (pack, r.stderr[-200:]))
+        else: todo.append(dict(who=who, text=text, wav=wav))
+        out.append(dict(wav=wav, who=who, ks=ks, words=t and t['words'], dur=t and t['dur']))
+    if todo:
+        py = os.environ.get('CQ_NARRATOR')
+        if not py or not os.path.exists(py): raise VoiceUnavailable('%s: %d paragraphs are not in the bank and Chatterbox is not installed' % (pack, len(todo)))
+        js = os.path.join(tmp, 'narrator.json'); secs = float(os.environ.get('CQ_NARRATOR_SECONDS') or LIVE_SECONDS)
+        json.dump(dict(jobs=todo, seconds=secs), open(js, 'w'))
+        try: r = subprocess.run([py, N.__file__, '--jobs', js], capture_output=True, text=True, timeout=secs + 600)
+        except subprocess.TimeoutExpired: raise VoiceUnavailable('%s: the live reading took too long' % pack)
+        if r.returncode: raise VoiceUnavailable('%s: the live reading stopped: %s' % (pack, (r.stdout + r.stderr)[-300:]))
+        for t in out:
+            if t['words'] is None: d = json.load(open(t['wav'] + '.json')); t.update(words=d['words'], dur=d['dur'])
+    for t in out:
+        ws, at, spans = t['words'], 0, []
+        for k in t.pop('ks'):
+            n = len(N.clean(lines[k][1]).split()); mine = ws[at:at + n]; at += n; spans.append([k, mine[0][1], mine[-1][2], [tuple(w) for w in mine]])
+        spans[0][1] = 0.0; spans[-1][2] = t['dur']; t['lines'] = [tuple(x) for x in spans]; t.pop('words')
+    return out
 
 
 # ---- the mix ----------------------------------------------------------------------------------------------------
