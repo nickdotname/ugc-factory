@@ -349,6 +349,12 @@ TOON_NOT = re.compile(r'collection|compil|\b(19[0-9]{2})\s*[-–]\s*(19[0-9]{2})
                       r'subtit|how to use|dial phone|best of|top \d+|\d{2,} cartoons', re.I)
 
 
+# Other places Pexels returns for a New York query. 2026-12-13: a Philadelphia skyline went out on nyc.daily.aesthetic.
+ELSEWHERE = re.compile(r'philadelphia|chicago|boston|toronto|london|tokyo|paris|hong kong|shanghai|singapore|dubai|los angeles|san francisco|seattle|miami|'
+                       r'atlanta|houston|dallas|denver|detroit|pittsburgh|baltimore|washington dc|jersey city|sydney|melbourne|berlin|istanbul|seoul|sao paulo|'
+                       r'mexico city|vancouver|montreal|las vegas|minneapolis|cleveland|moscow|bangkok|kuala lumpur|frankfurt', re.I)
+
+
 def fits(e):
     """Whether an index entry belongs in its theme (nyc: a New York place, not news; toons: one cartoon from 1930 or
     before, nobody's live trademark, no compilation or remix). Our own clips always do."""
@@ -357,8 +363,9 @@ def fits(e):
         if (e.get('year') or 0) > 1930: return False                   # indexed with a year past the PD line (Aristocr1940 said 1930)
         t = '%s %s' % (e.get('title', ''), e.get('key', ''))
         return not TRADEMARK.search(t) and not TOON_NOT.search(t)
-    if e.get('theme') != 'nyc': return True
     t = e.get('title', '')
+    if e.get('theme') == 'nyc_now': return not ELSEWHERE.search(t)         # Pexels answers "manhattan skyline" with Philadelphia too
+    if e.get('theme') != 'nyc': return True
     return bool(NYC_WORDS.search(t)) and not NYC_NOT.search(t)
 
 
@@ -458,6 +465,15 @@ def _cut(url, dur, out_dir, key, now=False):
     return kept
 
 
+def release():
+    """The library's release, asked for up to four times: one failed call stopped the whole weekly run on 2026-12-21."""
+    for wait in (5, 20, 60, None):
+        r = subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True)
+        if r.returncode == 0: return json.loads(r.stdout)
+        if wait is None: sys.exit('footage-library release: %s' % r.stderr[-300:])
+        time.sleep(wait)
+
+
 def fetch(maximum, themes=()):
     """Find, cut and upload up to `maximum` new pieces. Every query is asked in turn and may give PER_QUERY films
     before the next is asked; only when all have had a turn do they give more. (Before, a popular query such as
@@ -485,6 +501,7 @@ def fetch(maximum, themes=()):
                 if key in seen: continue
                 took += 1
                 if theme == 'nyc' and not fits(dict(theme=theme, title=title)): seen.add(key); SEEN.add(key); continue   # not New York, or news
+                if theme == 'nyc_now' and not fits(dict(theme=theme, title=title)): seen.add(key); SEEN.add(key); continue   # another city
                 if theme == 'toons' and not fits(dict(theme=theme, title=title, key=key)): continue                       # a live character, a compilation, a remix
                 if theme == 'bright' and src == 'nasa' and (not BRIGHT_NASA.search(title) or BRIGHT_NOT.search(title)): seen.add(key); SEEN.add(key); continue   # b-roll of people, commentary
                 try: pieces = cut(url, dur, work, key, **({'now': True} if theme in NOW else {}))
@@ -519,7 +536,7 @@ def pull(themes=(), assets=()):
     want = [e for e in index().get('clips', []) if (not themes or e['theme'] in themes) and (not assets or e['asset'] in assets) and fits(e)]
     missing = [e for e in want if not os.path.exists(os.path.join(CACHE, e['asset']))]
     if not missing: return want
-    rel = json.loads(subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
+    rel = release()
     ids = {a['name']: a['id'] for a in rel.get('assets', [])}
     for e in missing:
         if e['asset'] not in ids: continue
@@ -534,7 +551,7 @@ def purge():
     idx = index(); asked = {q for ql in _read_json(QUERIES).values() for q in ql}
     bad = [e for e in idx.get('clips', []) if e.get('source') != 'own' and (blocked(e.get('title', '') + ' ' + e.get('query', '')) or e.get('query') not in asked or not fits(e))]
     if not bad: print('nothing to remove'); return
-    rel = json.loads(subprocess.run(['gh', 'api', 'repos/%s/releases/tags/%s' % (REPO, RELEASE)], capture_output=True, text=True, check=True).stdout)
+    rel = release()
     ids = {a['name']: a['id'] for a in rel.get('assets', [])}
     for e in bad:
         if e['asset'] in ids: subprocess.run(['gh', 'api', '-X', 'DELETE', 'repos/%s/releases/assets/%d' % (REPO, ids[e['asset']])], check=True)

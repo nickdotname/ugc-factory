@@ -64,7 +64,7 @@ accounts:
   names: [nyc_ig]
 
 posting:
-  posts_per_day: 3 # 2026-12-18: + 1 nycroute (3D route map, Dylan saw the sample). When nycfeel goes live (its nightly target is paused until Dylan approves), both slots are nycfeel (selection.style_quota). Before: 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-06 review (median 23): 2 until 12-06; 4 until 2026-11-28 (5 before): a shown Pexels clip is spent; 37 clips, ~10-12 videos left
+  posts_per_day: 2 # 2026-12-21: nycroute retired (a made-up map with real names); + 1 when nyclight goes live. 2026-12-18: + 1 nycroute (3D route map, Dylan saw the sample). When nycfeel goes live (its nightly target is paused until Dylan approves), both slots are nycfeel (selection.style_quota). Before: 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-06 review (median 23): 2 until 12-06; 4 until 2026-11-28 (5 before): a shown Pexels clip is spent; 37 clips, ~10-12 videos left
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -173,7 +173,7 @@ selection:
   # nycfeel is to be the page's only format (Dylan: "completely replace the current daily nyc"). The quota fills both slots
   # with it and caps it there; old nyc/sides clips only fill a slot nycfeel cannot. Inert while nycfeel's target is paused.
   quota_only: true                # 2026-12-17: postcards and nothing else, even when short (a sides clip took a slot)
-  style_quota: {postcard: 2, nycroute: 1}      # 2026-12-17: postcards only (Dylan); was {nycfeel: 2}
+  style_quota: {postcard: 2}      # 2026-12-21: nycroute out; nyclight: 1 joins when it goes live. 2026-12-17: postcards only (Dylan); was {nycfeel: 2}
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
