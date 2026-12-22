@@ -1,19 +1,11 @@
 [
  {
-  "r": "under",
-  "s": "talk",
-  "w": "40,60",
+  "r": "claw",
+  "s": "full-ride",
+  "w": "30,52",
   "n": 5,
-  "o": "under_tonga",
-  "k": "{\"place\": \"tonga\"}"
- },
- {
-  "r": "under",
-  "s": "evil-close-quarters",
-  "w": "40,60",
-  "n": 6,
-  "o": "under_japan",
-  "k": "{\"place\": \"japan_deep\"}"
+  "o": "claw_a",
+  "k": "{\"prize\": \"red\", \"line\": \"three coins. will it hold on?\"}"
  },
  {
   "r": "people",
@@ -24,11 +16,11 @@
   "k": "{\"land\": \"australia\"}"
  },
  {
-  "r": "people",
-  "s": "silver-and-gold",
+  "r": "under",
+  "s": "evil-close-quarters",
   "w": "40,60",
   "n": 6,
-  "o": "people_canada",
-  "k": "{\"land\": \"canada\"}"
+  "o": "under_japan",
+  "k": "{\"place\": \"japan_deep\"}"
  }
 ]
