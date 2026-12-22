@@ -165,7 +165,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {kickgame: 1, tests8: 4, oddone: 2}   # 2026-12-15: the new format gets two slots a day beside the three tests
+  style_quota: {kickgame: 1, tests8: 3, oddone: 2, timing: 1}   # 2026-12-15: the new format gets two slots a day beside the three tests
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

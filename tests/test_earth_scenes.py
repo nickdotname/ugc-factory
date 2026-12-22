@@ -190,7 +190,7 @@ def test_a_night_is_spread_over_the_scenes():
     mine = [t for t in cfg["targets"] if t["campaign"] == "earth_data" and not t.get("paused")]
     earth = next(t for t in mine if t["style"] == "earth")
     mix = earth["mix"]["scene"]
-    assert max(mix.values()) <= 2 and sum(mix.values()) == earth["per_night"]
+    assert max(mix.values()) <= 2 and earth["per_night"] in (0, sum(mix.values()))      # 0 since 2026-12-21: `fits` has its slot
     named = {s for k in mix for s in k.split("|")}
     assert set(NEW) == named and not named & set(earth["retire"]["scene"])        # 2026-12-21: one globe a night, from the new scenes
     assert conf["selection"]["style_quota"] == {t["style"]: t["per_night"] for t in mine if t["per_night"]}

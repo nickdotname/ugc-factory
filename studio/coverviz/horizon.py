@@ -66,11 +66,14 @@ def draw(i):
     fire = mix(mix(HOT, WARM, np.clip(heat * 2.2, 0, 1)), COOL,
                np.clip(heat * 2 - .8, 0, 1))
     side = 1 - .42 * np.cos(a) * fall
-    tint = mix(np.tile(TYPE, (len(x), 1)), fire, np.clip(fall * 1.6, 0, 1))
-    tint = np.clip(tint * (side * (.92 + .4 * S.pulse[i] * fall))[:, None], 0, 255)
+    cold = np.tile(TYPE, (len(x), 1))
+    tint = mix(cold, fire, np.clip(fall * 1.6, 0, 1))
+    side = side * (.92 + .4 * S.pulse[i] * fall)
+    tint = np.clip(tint * side[:, None], 0, 255)
     # nothing gets out of the shadow, except what passes in front
     size = HOLE * np.clip(u * 16, 0, 1) * (1 - home) * beat
-    dark = (np.hypot(x - cx, y - cy) < size) & ~((np.sin(a) > 0) & (fall > .6))
+    front = (np.sin(a) > 0) & (fall > .6)
+    dark = (np.hypot(x - cx, y - cy) < size) & ~front
     ch, col = blank(S.R, S.C)
     rr, cc = (y / 16).astype(int), (x / 9).astype(int)
     ok = ~dark & (rr >= 0) & (rr < S.R) & (cc >= 0) & (cc < S.C)

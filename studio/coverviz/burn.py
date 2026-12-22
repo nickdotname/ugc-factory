@@ -14,8 +14,9 @@ import numpy as np
 from ink import blank, noise, ramp
 
 PAPER, CHAR = (214, 220, 236), (74, 40, 34)
-FLAME = np.array([(20, 4, 10), (120, 14, 16), (226, 50, 14), (255, 128, 20),
-                  (255, 206, 70), (255, 250, 214)], np.float32)
+FLAME = np.array([(20, 4, 10), (120, 14, 16), (226, 50, 14),
+                  (255, 128, 20), (255, 206, 70), (255, 250, 214)],
+                 np.float32)
 
 
 def setup(s):
@@ -32,7 +33,8 @@ def setup(s):
     # when the edge of the fire gets to each letter: it starts low,
     # climbs three times as fast as it sinks, and frays as it goes
     y, x = np.mgrid[0:s.R, 0:s.C].astype(np.float32)
-    away = np.hypot((x - 46) * .5, np.where(y < 50, 50 - y, 3 * (y - 50)))
+    high = np.where(y < 50, 50 - y, 3 * (y - 50))
+    away = np.hypot((x - 46) * .5, high)
     when = away / 62 + .30 * (noise(x / 26, y / 15, 0, s.seed, 4) - .5)
     when = when - when[49, 46]
     when = .01 + .90 * np.clip(when / when.max(), 0, 1) ** .8
@@ -43,7 +45,8 @@ def step(i):
     global heat, embers
     # fire rises, leans in the wind, and cools on its way up
     wind = 1.1 * np.sin(i * .045) + .5 * np.sin(i * .13)
-    up = np.float32([[1, 0, wind * .35], [0, 1, -(.62 + .5 * S.pulse[i])]])
+    lift = .62 + .5 * S.pulse[i]
+    up = np.float32([[1, 0, wind * .35], [0, 1, -lift]])
     rise = cv2.warpAffine(heat, up, (S.C, S.R))
     lick = cv2.blur(r.random(heat.shape).astype(np.float32), (5, 3))
     heat = np.clip(rise * (1 - .24 * lick), 0, 1)
@@ -55,12 +58,14 @@ def step(i):
     hot = np.argwhere(heat > .8)
     for _ in range(int(9 * S.kick[i]) if len(hot) else 0):
         y, x = hot[r.integers(len(hot))]
-        embers.append([y, x, r.uniform(-.5, .5), r.uniform(.5, 1.2), 1.])
+        drift, speed = r.uniform(-.5, .5), r.uniform(.5, 1.2)
+        embers.append([y, x, drift, speed, 1.])
     for e in embers:
         e[0] -= e[3]
         e[1] += e[2] + wind * .3 + .4 * np.sin(i * .3 + e[3] * 9)
         e[4] -= .022
-    embers = [e for e in embers if e[4] > 0 and e[0] > 1 and 0 < e[1] < S.C - 1]
+    embers = [e for e in embers
+              if e[4] > 0 and e[0] > 1 and 0 < e[1] < S.C - 1]
 
 
 def draw(i):

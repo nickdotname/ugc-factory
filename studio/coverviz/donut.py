@@ -32,11 +32,13 @@ def setup(s):
     P = mid * R2 + N * R1
     v, w = v.ravel(), w.ravel()
     # icing to a wavy edge, and three hundred sprinkles pushed in it
-    iced = np.sin(v) > .12 + .13 * np.sin(5 * w) + .09 * np.sin(11 * w + 1)
+    edge = .12 + .13 * np.sin(5 * w) + .09 * np.sin(11 * w + 1)
+    iced = np.sin(v) > edge
     C = np.where(iced[:, None], ICING, DOUGH).astype(np.float32)
     r = np.random.default_rng(s.seed)
     for k in range(300):
-        a, b, lean = r.uniform(.5, 2.64), r.uniform(0, 6.283), r.uniform(0, 3.14)
+        a, b = r.uniform(.5, 2.64), r.uniform(0, 6.283)
+        lean = r.uniform(0, 3.14)
         dv, dw = v - a, (w - b + 3.1416) % 6.2832 - 3.1416
         dw = dw * (R2 + np.cos(a))
         along = dv * np.cos(lean) + dw * np.sin(lean)
@@ -78,14 +80,16 @@ def draw(i):
     for when, c, size in bites:
         if when <= b:
             q = c + ball * size
-            ring = np.hypot(np.hypot(q[:, 0], q[:, 2]) - R2, q[:, 1]) < R1
+            out = np.hypot(q[:, 0], q[:, 2]) - R2
+            ring = np.hypot(out, q[:, 1]) < R1
             ring &= ~bitten(c + ball * size * 1.02, b)
             pts.append(q[ring]); nrm.append(-ball[ring])
             tint.append(np.tile(np.float32(CRUMB), (ring.sum(), 1)))
     p, n, c = map(np.concatenate, (pts, nrm, tint))
     # tip it towards us, turn it, nod it on the beat
     turn, tip = way(b), .92 + .16 * np.sin(.9 * t) - .07 * S.pulse[i]
-    ca, sa, cb, sb = np.cos(turn), np.sin(turn), np.cos(tip), np.sin(tip)
+    ca, sa = np.cos(turn), np.sin(turn)
+    cb, sb = np.cos(tip), np.sin(tip)
     spin = np.array([[ca, 0, -sa], [0, 1, 0], [sa, 0, ca]])
     spin = np.array([[1, 0, 0], [0, cb, sb], [0, -sb, cb]]) @ spin
     p, n = p @ spin.T, n @ spin.T
@@ -101,7 +105,8 @@ def draw(i):
     glow = .30 + .22 * np.clip(n[k, 1], 0, 1) + .74 * light
     glow = np.where(c[k, 2] == CRUMB[2], .55 + .45 * glow, glow)
     ch, col = blank(S.R, S.C)
-    ch[row_[k], col_[k]] = ramp(np.clip(.2 + glow * .8, 0, 1), '.:-=+*%#@')
+    bright = np.clip(.2 + glow * .8, 0, 1)
+    ch[row_[k], col_[k]] = ramp(bright, '.:-=+*%#@')
     hue = np.clip(c[k] * glow[:, None], 0, 255)
     col[row_[k], col_[k]] = mix(hue, np.full_like(hue, 255), shine * .8)
     # crumbs fly from the mouth after every bite
