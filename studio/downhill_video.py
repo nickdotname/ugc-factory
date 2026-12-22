@@ -23,12 +23,12 @@ RULES = {'gd': dict(lr=0.15), 'momentum': dict(lr=0.022, m=0.9), 'rmsprop': dict
 NAME = {'gd': 'GRADIENT DESCENT', 'momentum': 'MOMENTUM', 'rmsprop': 'RMSPROP', 'adam': 'ADAM'}
 LINE = {'gd': 'always straight downhill', 'momentum': 'builds up speed', 'rmsprop': 'same stride on any slope', 'adam': 'speed and stride, both'}
 ORDER = ['gd', 'momentum', 'rmsprop', 'adam']
-X, Z = 6.0, 10.5                                # the land: x -X..X, z -Z (far, high) .. Z (near, low)
+X, Z, BANK = 11.0, 14.0, 9.4                               # the land: x -X..X, z -Z (far, high) .. Z (near, low)
 LAKE, LAKE_R, START_Z = (0.0, 7.6), 0.95, -8.6
 
 
 class Land:
-    """height(x, z) = a slope to the lake + a basin round it + hills and pits (gaussians). grad() is exact."""
+    """height(x, z) = a slope to the lake, a basin round it, a bank behind it + hills and pits (gaussians). grad() is exact."""
     def __init__(self, seed):
         r = random.Random(seed); self.b = []
         for _ in range(9): self.b.append((r.uniform(-4.6, 4.6), r.uniform(-7.0, 5.2), r.uniform(0.8, 1.7), r.uniform(0.9, 1.6)))           # hills
@@ -36,18 +36,20 @@ class Land:
         self.b = np.array(self.b)
 
     def height(self, x, z):
-        x, z = np.asarray(x, float), np.asarray(z, float); h = 0.44 * (Z - z) + 0.035 * x * x
+        x, z = np.asarray(x, float), np.asarray(z, float); h = 0.44 * (10.5 - z) + 0.035 * x * x + 0.3 * np.clip(z - BANK, 0, None) ** 2
         d = (x - LAKE[0]) ** 2 + (z - LAKE[1]) ** 2; h = h - 2.4 * np.exp(-d / (2 * 2.3 ** 2))
         for bx, bz, a, s in self.b: h = h + a * np.exp(-((x - bx) ** 2 + (z - bz) ** 2) / (2 * s * s))
-        return h + 6.0 * np.clip((np.abs(x) - 5.2) / 1.6, 0, None) ** 2
+        o = np.clip((np.abs(x) - 5.2) / 1.6, 0, None); return h + 4.5 * (1 - np.exp(-o * o)) - 0.035 * np.clip(x * x - 27, 0, None)                    # the valley's sides, level past them
 
     def grad(self, x, z):
         gx, gz = 0.07 * x, -0.44; dx, dz = x - LAKE[0], z - LAKE[1]; e = 2.4 * math.exp(-(dx * dx + dz * dz) / (2 * 2.3 ** 2)) / 2.3 ** 2
         gx += e * dx; gz += e * dz
+        if z > BANK: gz += 0.6 * (z - BANK)
         for bx, bz, a, s in self.b:
             g = -a * math.exp(-((x - bx) ** 2 + (z - bz) ** 2) / (2 * s * s)) / (s * s); gx += g * (x - bx); gz += g * (z - bz)
         o = (abs(x) - 5.2) / 1.6
-        if o > 0: gx += 12.0 * o / 1.6 * math.copysign(1, x)
+        if o > 0: gx += 9.0 * o * math.exp(-o * o) / 1.6 * math.copysign(1, x)
+        if x * x > 27: gx -= 0.07 * x
         return gx, gz
 
 
@@ -99,7 +101,7 @@ def draw_lots(seed, want=None, tries=700, cap=300):
 def plan(song_dir, seed, t0):
     import race3d as R
     r = random.Random(seed * 7919 + 5); pal = K.pick('palette', sorted(R.PALETTES), r); peak = K.pick('peak', ['dusk', 'ice', 'ember'], r); want = K.pick('first', ORDER, r)
-    s, land, who, runs, home, a, ch, stuck = draw_lots(seed, want); c = R.Clock(song_dir, t0); sp = c.spec(seed, pal); G = (72, 126)
+    s, land, who, runs, home, a, ch, stuck = draw_lots(seed, want); c = R.Clock(song_dir, t0); sp = c.spec(seed, pal); G = (110, 116)
     xs, zs = np.linspace(-X, X, G[0]), np.linspace(-Z, Z, G[1]); gx, gz = np.meshgrid(xs, zs); H = land.height(gx, gz)
     lanes = []
     for k in who:

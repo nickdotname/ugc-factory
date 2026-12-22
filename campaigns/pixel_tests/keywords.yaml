@@ -13,3 +13,6 @@ tests8-memory:
   - [memory test, memory game, pixel art, 8 bit]
 tests8-count:
   - [counting test, fireworks, pixel art, 8 bit]
+timing:
+  - [rhythm test, beat test, pixel art, 8 bit]
+  - [music test, ear training, pixel art, 8bit]
