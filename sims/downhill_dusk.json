@@ -1,0 +1,1 @@
+{"knobs": {"palette": "neon", "peak": "dusk", "first": "momentum"}, "menu": {"palette": ["arcade", "candy", "neon"], "peak": ["dusk", "ice", "ember"], "first": ["gd", "momentum", "rmsprop", "adam"]}, "weights": {}, "plan": {"land": 859852040, "winner": "momentum", "steps": 228, "runner_up": ["gd", 246], "lead_changes": 7, "stuck": ["rmsprop", "adam"], "t0": 30.113, "t1": 48.113}}
