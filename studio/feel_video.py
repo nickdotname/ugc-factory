@@ -17,6 +17,7 @@ before an outro card. Ours keeps that page and draws everything again for our so
   hip-hop song is never sold as 52 BPM. Every move lands on the song's own beat grid (studio/mathviz/beat.py).
 * No question to the comments: the last line is "OR BOTH? LISTEN AGAIN." (a rewatch, not a comment ask), and the
   outro is the song credit, not a handle.
+* Since 2026-12-21 the panels take turns (both, A alone, B alone, both): it was one unchanging page for 15 s.
 Knobs: ask (the question), moves (the A dancer's move set), accent (the colour pair)."""
 import json, math, os, random, subprocess, sys
 import numpy as np
@@ -125,6 +126,11 @@ def credit_of(song_dir):
     return s.get('title', os.path.basename(os.path.normpath(song_dir))), s.get('artist', 'Close Quarters')
 
 
+def bpm_pair(a):
+    """The two numbers on the panels, A exactly twice B: 221 against 111 (each rounded on its own) read as a mistake."""
+    a = int(round(a)); return '%d' % a, ('%d' % (a // 2) if a % 2 == 0 else '%.1f' % (a / 2))
+
+
 class Run:
     def __init__(self, song_dir, seed, t0):
         self.song_dir = song_dir; self.slug = os.path.basename(os.path.normpath(song_dir))
@@ -140,6 +146,7 @@ class Run:
             self.ua, self.bpm_a, self.bpm_b, self.say_a, self.say_b = 0.5, tempo * 2, tempo, 'EVERY 8TH NOTE', 'EVERY BEAT'
         else:                                             # every beat against every other beat
             self.ua, self.bpm_a, self.bpm_b, self.say_a, self.say_b = 1.0, tempo, tempo / 2, 'EVERY BEAT', 'EVERY OTHER BEAT'
+        self.bpm_a, self.bpm_b = bpm_pair(self.bpm_a)
         nb = int(max(8, 4 * round(15.0 * tempo / 240.0)))
         self.nb = nb
         master = os.path.join(song_dir, 'master.ogg'); dur = sf.info(master).duration
@@ -174,7 +181,7 @@ class Run:
         for gy in np.arange(y + 18 * S, y + h, 28 * S): c.move_to(x, gy); c.line_to(x + w, gy)
         c.stroke(); c.restore()
         text(c, label, x + 22 * S, y + 30 * S, 'semi', 19 * S, col, a, 'l')
-        text(c, '%d BPM' % round(bpm), x + w / 2, y + 52 * S, 'bold', 40 * S, col, a, 'c', scale=1.0 + 0.05 * flash)
+        text(c, '%s BPM' % bpm, x + w / 2, y + 52 * S, 'bold', 40 * S, col, a, 'c', scale=1.0 + 0.05 * flash)
         text(c, say, x + w / 2, y + 93 * S, 'jb', 15 * S, WHITE, 0.92 * a, 'c', track=2)
         floor = y + h - 58 * S; cx = x + w / 2
         c.set_source_rgba(*rgb(col, 0.55 * a)); c.set_line_width(1.6 * S)
@@ -233,10 +240,9 @@ class Run:
     # -- one frame --
     def picture(self, i):
         b = float(self.bpos[i]); c = self.frame.begin()
-        end = self.nb - (2.2 * self.song['tempo'] / 60.0)     # the outro: the last ~2.2 s
-        dim = 1.0 - 0.86 * smooth((b - end) / 1.0)
-        intro = smooth(b / 0.6)
-        a = dim * intro
+        end = self.nb - (1.6 * self.song['tempo'] / 60.0)     # the credit: the last ~1.6 s, in the band under the dancers, who keep dancing
+        dim = 1.0
+        a = dim                                               # whole from frame 0: it is the cover, and the page used to open on black
         self.brackets(c, a); self.header(c, a)
         q1, q2 = ASKS[self.ask]
         text(c, q1, W / 2, 215 * S, 'bold', 66 * S, WHITE, a, 'c')
@@ -244,24 +250,31 @@ class Run:
         ua, ub = self.ua, 2 * self.ua
         units_a, units_b = b / ua, b / ub
         fa = math.exp(-(units_a % 1) * 6); fb = math.exp(-(units_b % 1) * 4)
-        bib = int(math.floor(b)) % 4
-        self.panel(c, 55 * S, 385 * S, 295 * S, 455 * S, self.ca, 'A', self.bpm_a, self.say_a, MOVES[self.moves], units_a, 0.34, bib, fa, a, 0.92)
-        self.panel(c, 372 * S, 385 * S, 293 * S, 455 * S, self.cb, 'B', self.bpm_b, self.say_b, B_MOVES, units_b, 0.5, bib, fb, a, 0.92)
-        text(c, 'SAME SONG. TWO WAYS TO MOVE.', W / 2, 875 * S, 'jb', 21 * S, WHITE, a, 'c', track=2)
+        bib_a, bib_b = int(units_a) % 4, int(units_b) % 4       # each panel counts its own four: B's dots move on every other beat, as its label says
+        turns = [self.nb * k / 4 for k in (1, 2, 3)]            # both, then A's turn, B's turn, both again: something changes every couple of bars
+        na = smooth((b - turns[0]) / 0.6) * (1 - smooth((b - turns[1]) / 0.6)); nb = smooth((b - turns[1]) / 0.6) * (1 - smooth((b - turns[2]) / 0.6)); g = na - nb
+        wa, wb = (294 + 62 * g) * S, (294 - 62 * g) * S         # the one whose turn it is grows, the other steps back
+        self.panel(c, 55 * S, 385 * S, wa, 455 * S, self.ca, 'A', self.bpm_a, self.say_a, MOVES[self.moves], units_a, 0.34, bib_a, fa, a * (1 - 0.72 * nb), 0.92 + (0.07 if g > 0 else 0.14) * g)
+        self.panel(c, 665 * S - wb, 385 * S, wb, 455 * S, self.cb, 'B', self.bpm_b, self.say_b, B_MOVES, units_b, 0.5, bib_b, fb, a * (1 - 0.72 * na), 0.92 - 0.14 * g)
+        text(c, 'SAME SONG. TWO WAYS TO MOVE.', W / 2, 875 * S, 'jb', 21 * S, WHITE, a * (1 - max(na, nb)), 'c', track=2)
+        for k, col, l, say in ((na, self.ca, 'A', self.say_a), (nb, self.cb, 'B', self.say_b)):
+            if k > 0.01: text(c, 'NOW ONLY %s: %s' % (l, say), W / 2, 875 * S, 'jb', 21 * S, col, a * k, 'c', track=2)
         self.ticks(c, b, a)
-        turn = self.nb * 0.6
-        t1 = 1 - smooth((b - turn) / 0.5); t2 = smooth((b - turn - 0.3) / 0.5)
+        turn = turns[2]
+        o = smooth((b - end) / 0.8)
+        t1 = 1 - smooth((b - turn) / 0.5); t2 = smooth((b - turn - 0.3) / 0.5) * (1 - smooth((b - end + 0.4) / 0.6))
         if t1 > 0:
             text(c, 'A   /   B', W / 2, 1036 * S, 'bold', 40 * S, WHITE, a * t1, 'c')
-            text(c, 'WATCH BOTH.', W / 2, 1080 * S, 'jb', 20 * S, self.ca, a * t1, 'c', track=2)
+            text(c, 'WATCH BOTH.', W / 2, 1080 * S, 'jb', 20 * S, self.ca, a * t1 * (1 - max(na, nb)), 'c', track=2)
+            for k, col, l in ((na, self.ca, 'A'), (nb, self.cb, 'B')):
+                if k > 0.01: text(c, 'NOD WITH %s.' % l, W / 2, 1080 * S, 'jb', 20 * S, col, a * t1 * k, 'c', track=2)
         if t2 > 0:
             text(c, 'OR BOTH?', W / 2, 1036 * S, 'jb', 28 * S, WHITE, a * t2, 'c', track=2)
             text(c, 'LISTEN AGAIN.', W / 2, 1080 * S, 'jb', 20 * S, self.cb, a * t2, 'c', track=2)
-        o = smooth((b - end - 0.4) / 1.0)
         if o > 0:
-            text(c, 'SONG', W / 2, 560 * S, 'jb', 18 * S, GREY, o, 'c', track=4)
-            text(c, self.title.upper(), W / 2, 625 * S, 'bold', 64 * S, WHITE, o, 'c')
-            text(c, '%s \u00b7 EDUCATION' % self.artist.upper(), W / 2, 685 * S, 'jb', 19 * S, self.ca, o, 'c', track=2)
+            t = self.title.upper(); size = min(44.0, 44.0 * 560 * S / max(1.0, text_w(t, 'bold', int(44 * S))))      # never wider than the page
+            text(c, t, W / 2, 1036 * S, 'bold', size * S, WHITE, o, 'c')
+            text(c, '%s \u00b7 EDUCATION' % self.artist.upper(), W / 2, 1082 * S, 'jb', 19 * S, self.ca, o, 'c', track=2)
         return self.frame.finish(i, bloom=0.5)
 
     def sound(self, wav):

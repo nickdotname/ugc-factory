@@ -41,8 +41,13 @@ def test_renders_when_a_work_is_cached(SV, monkeypatch):
     try: v = SV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 23.0, 43.0)
     except SystemExit: pytest.skip("no wide work cached")
     finally: SV.K.FORCED.clear()
-    f = v.frame(v.ring_at[-1] + 8); assert f.shape == (SV.H, SV.W, 3)
-    assert v.ring_at == sorted(v.ring_at) and v.ring_at[-1] <= v.n - 3 * SV.FPS + 1
+    f = v.frame(v.hunt_end + 8); assert f.shape == (SV.H, SV.W, 3)
+    assert v.hunt_end < v.name_at <= v.n - 1.5 * SV.FPS
+
+
+def test_the_answer_is_never_drawn():
+    src = (REPO / "studio" / "spot_video.py").read_text()          # 2026-12-21: puzzle formats do not show the answer at the end
+    assert "ring_at" not in src and "RING" not in src and "cv2.ellipse" not in src
 
 
 def test_caption_bank():

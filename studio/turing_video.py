@@ -108,7 +108,7 @@ class Video:
 
         def at_or_after(f):
             nb = [b for b in B if b >= f]; return nb[0] if nb else None
-        grow = at_or_after(int(4.5 * FPS))
+        grow = at_or_after(int(3.0 * FPS))                                  # 4.5 until 2026-12-21: the average viewer had gone before anything grew
         if grow is None: print('not rendered: too short to ask (%s)' % self.slug); sys.exit(3)
         self.t_grow = grow
         scratch = at_or_after(grow + int(3.6 * FPS))
@@ -122,7 +122,7 @@ class Video:
         # drops: four already down at frame 0, then one on each kick of the question (at most 10 more)
         kicks = sorted(set(int(x) for x in a['kicks'] if 0 < x < grow))
         if len(kicks) > 10: kicks = kicks[::int(math.ceil(len(kicks) / 10))]
-        self.drops = {0: [self._spot() for _ in range(4)]}
+        self.drops = {0: [self._spot() for _ in range(9)]}
         for f in kicks: self.drops.setdefault(f, []).append(self._spot())
         self.wipe_at = (int(GH * r.uniform(0.40, 0.58)), int(GW * r.uniform(0.38, 0.62)), int(GW * 0.36))
         # steps per frame: slow while asking, then fast enough that the dish fills in ~3 s
@@ -142,6 +142,8 @@ class Video:
         """Run the dish once, frame by frame: (A copy not needed) B of every frame and the step count."""
         if self._cache: return self._cache
         d = Dish(self.F, self.k); out = {}
+        for (y, x) in self.drops.pop(0, []): d.drop(y, x)
+        d.run(420)                                                        # frame 0 shows cells already growing, not four specks
         for i in range(self.n):
             for (y, x) in self.drops.get(i, []): d.drop(y, x)
             if self.t_scratch[0] <= i <= self.t_scratch[1]:

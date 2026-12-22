@@ -34,8 +34,9 @@ import used as _used
 W, H, FPS = 1080, 1920, 30
 SKIP = 3                                      # nightly's exit code for "no video"
 # Works seen on review and left out: sketch sheets with little to find, a closed book, a bathing scene.
-SKIP = {'cleveland:675346', 'cleveland:675347', 'cleveland:675348', 'cleveland:95343', 'cleveland:140492'}
+LEFT_OUT = {'cleveland:675346', 'cleveland:675347', 'cleveland:675348', 'cleveland:95343', 'cleveland:140492'}
 SAFE_TOP, SAFE_BOTTOM = 250, H - 420
+MAX_S = 12.0                                  # a dive holds a still picture: nightly's 20-26 s windows left 16 s of nothing happening
 CY = 930                                      # where the picture's centre sits on screen at the start
 BOX_W, BOX_H = 1030, 1180                      # the picture fits inside this at the start
 
@@ -52,7 +53,10 @@ def place(cx, cy, w, h):
     """Where a point is in the picture, in words."""
     col = 'left' if cx < w / 3 else 'right' if cx > 2 * w / 3 else ''
     row = 'top' if cy < h / 3 else 'bottom' if cy > 2 * h / 3 else ''
-    if row and col: return '%s %s corner' % (row, col)
+    # a corner is said only for a real one (inside the outer quarter both ways): "look at the top left corner" once dived into a
+    # face a third of the way in, past an empty corner (William Constable, 2026-12-18)
+    corner = min(cx, w - cx) < w / 4 and min(cy, h - cy) < h / 4
+    if row and col: return ('%s %s corner' if corner else '%s %s') % (row, col)
     if row: return '%s edge' % row if row == 'top' else 'bottom'
     if col: return '%s side' % col
     return 'middle'
@@ -96,11 +100,12 @@ def shown_works(path=os.path.join(REPO, 'campaigns', 'museum_zoom', 'recipes.jso
 
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
+        t1 = min(t1, t0 + MAX_S)
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed); self.r = r
         works = art.pull()
         if not works: sys.exit('the art library is empty: run the art workflow first')
-        by = {w['key']: w for w in works if w['key'] not in SKIP}                                         # the work is a knob: nightly.py's FRESH rule keeps it from repeating
+        by = {w['key']: w for w in works if w['key'] not in LEFT_OUT}                                         # the work is a knob: nightly.py's FRESH rule keeps it from repeating
         # a work this account has shown is never shown again (studio/used.py: nightly's record, plus the works of every
         # video rendered before the record existed): Instagram recommends only the first of near-identical videos
         U = _used.load(); shown = shown_works()
@@ -117,7 +122,7 @@ class Video:
         self.dive = K.pick('dive', ['snap', 'glide'], r)
         self.mark = K.pick('mark', ['ring', 'none'], r, weights=[2, 3])
         self.wall = K.pick('wall', ['gallery', 'blur'], r, weights=[3, 2])
-        self.tour = K.pick('tour', ['one', 'two'], r, weights=[3, 2])
+        self.tour = K.pick('tour', ['one', 'two'], r, weights=[1, 3])            # 3 : 2 the other way until 2026-12-21
         # `build` (2026-12-02, docs/brain/research/satisfying-artsy.md), on its own dice so older seeds come out as before:
         # none = the work hangs whole from frame 0; tiles = it starts as 20 scattered pieces that snap into place one after
         # another (the piece holding the detail last), the frame flashes on when it is whole, and the dive follows.

@@ -1,0 +1,72 @@
+[
+ {
+  "key": "aic:80607",
+  "who": "Vincent van Gogh",
+  "artist": "Vincent van Gogh",
+  "title": "Self-Portrait",
+  "date": "1887",
+  "museum": "Art Institute of Chicago (CC0)",
+  "crop": [
+   0.12,
+   0.08,
+   0.92,
+   0.92
+  ]
+ },
+ {
+  "key": "nga:565",
+  "who": "George Washington",
+  "artist": "Gilbert Stuart",
+  "title": "George Washington (Vaughan-Sinclair portrait)",
+  "date": "1795",
+  "museum": "National Gallery of Art (CC0)",
+  "crop": [
+   0.12,
+   0.06,
+   0.8,
+   0.62
+  ]
+ },
+ {
+  "key": "nga:46114",
+  "who": "Napoleon Bonaparte",
+  "artist": "Jacques-Louis David",
+  "title": "The Emperor Napoleon in His Study at the Tuileries",
+  "date": "1812",
+  "museum": "National Gallery of Art (CC0)",
+  "crop": [
+   0.24,
+   0.06,
+   0.62,
+   0.36
+  ]
+ },
+ {
+  "key": "nga:53104",
+  "who": "Benjamin Franklin",
+  "artist": "after Jean-Baptiste Greuze",
+  "title": "Benjamin Franklin",
+  "date": "19th century",
+  "museum": "National Gallery of Art (CC0)",
+  "crop": [
+   0.25,
+   0.05,
+   0.8,
+   0.55
+  ]
+ },
+ {
+  "key": "nga:69391",
+  "who": "Thomas Jefferson",
+  "artist": "Gilbert Stuart",
+  "title": "Thomas Jefferson",
+  "date": "c. 1821",
+  "museum": "National Gallery of Art (CC0)",
+  "crop": [
+   0.28,
+   0.08,
+   0.82,
+   0.58
+  ]
+ }
+]

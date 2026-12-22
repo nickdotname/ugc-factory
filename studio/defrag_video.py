@@ -17,7 +17,7 @@ from the first cell, and wherever a cell holds the wrong block it fetches the ri
 blocks fly). The swaps are spread over the video by the beat grid: each beat gets an equal share, fast at the beat and
 easing off, so the sweep surges on every beat. The progress bar and the percent are counted from the grid itself.
 
-Knobs: look (rainbow: each file its own colour, so the finished drive is a spectrum; classic: the old blue/dark-blue/
+Knobs: look (photo, 2026-12-21: the finished drive is a picture, knob photo; rainbow: each file its own colour, so the finished drive is a spectrum; classic: the old blue/dark-blue/
 white scheme, a block turning dark once it is in place), files (few / many), words (line / none).
 tests/test_defrag.py checks that the drive really ends sorted, that frame 0 is scrambled and readable, and the loop.
 Exits 3 (no video) under 8 s.
@@ -34,14 +34,16 @@ import credit as _credit
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 PITCH, BLOCK = 24, 21                           # a cell every 24 px, the block 21 px: a 3 px seam
-COLS, ROWS = 37, 28
-WX0, WY0, WX1, WY1 = 54, 380, 1026, 1370        # the window
-GX, GY = 96, 470                                # the grid's top-left
+COLS, ROWS = 41, 37                             # 37 x 28 until 2026-12-21: the window covered half the phone and the rest was flat teal
+WX0, WY0, WX1, WY1 = 16, 306, 1064, 1450        # the window
+GX, GY = 48, 384                                # the grid's top-left
 FLY = 0.30                                      # seconds a block is in the air
 FADE = 9
 DESKTOP = (0, 112, 116)
 FACE, LIGHT, SHADE, DARK = (198, 196, 190), (250, 250, 246), (128, 126, 122), (36, 36, 36)
-LOOKS = ['rainbow', 'rainbow', 'classic']
+LOOKS = ['rainbow', 'rainbow', 'classic', 'photo']      # photo (2026-12-21): the sorted drive is a picture, coming in row by row like a slow download
+PHOTOS = {'dock': 'SUMMER.BMP', 'tv': 'SATURDAY.BMP', 'house': 'OURHOUSE.BMP', 'dog': 'BUDDY.BMP', 'cake': 'BDAY_07.BMP'}
+PHOTO_LINES = ['there was one photo left on the family computer', 'the last file on the drive', 'somebody never deleted this one', 'found one photo on the old computer']
 FILES = {'few': (18, 26), 'many': (44, 60)}
 LINES = ['sunday afternoon on the family computer', 'the most satisfying thing an old pc ever did',
          'you watched this for an hour once', 'the family computer, after dinner, 2003',
@@ -69,6 +71,49 @@ def hsv(h, s, v):
     return tuple(int(x) for x in c)
 
 
+def photo(name, k=6):
+    """One of our own pictures, drawn big and boiled down to a colour a cell: (ROWS, COLS, 3)."""
+    w, h = COLS * k, ROWS * k; im = Image.new('RGB', (w, h)); d = ImageDraw.Draw(im); X = lambda v: v * k
+    def sky(stops, y0=0, y1=ROWS):
+        for y in range(int(y0 * k), int(y1 * k)):
+            u = (y / k - y0) / (y1 - y0) * (len(stops) - 1); i = min(len(stops) - 2, int(u)); f = u - i
+            d.line([(0, y), (w, y)], fill=tuple(int(a + (b - a) * f) for a, b in zip(stops[i], stops[i + 1])))
+    def box(x0, y0, x1, y1, c): d.rectangle([X(x0), X(y0), X(x1) - 1, X(y1) - 1], fill=c)
+    def disc(x, y, r, c, ry=None): ry = ry or r; d.ellipse([X(x - r), X(y - ry), X(x + r), X(y + ry)], fill=c)
+    def poly(pts, c): d.polygon([(X(a), X(b)) for a, b in pts], fill=c)
+    if name == 'dock':                                       # two kids on the end of a dock, the sun going down
+        sky([(58, 40, 120), (190, 70, 130), (255, 130, 80), (255, 205, 110)], 0, 20); disc(20.5, 18, 6.5, (255, 244, 190)); sky([(240, 140, 90), (90, 60, 130), (40, 36, 90)], 20, 37)
+        for q in range(7): box(20.5 - 6 + q * .7, 21 + q * 2, 20.5 + 6 - q * .7, 21.8 + q * 2, (255, 220, 150))
+        poly([(9, 27), (32, 27), (39, 37), (2, 37)], (92, 56, 44))
+        for q in range(3): box(3, 29 + q * 3, 38, 29.5 + q * 3, (62, 36, 34))
+        for x, hat, sh in ((14.5, (226, 40, 44), (150, 30, 40)), (26.5, (50, 140, 240), (30, 80, 170))):
+            box(x - 3, 21, x + 3, 28, sh); disc(x, 18.8, 2.7, (62, 34, 34)); poly([(x - 2.9, 17.6), (x + 2.9, 17.6), (x + 1, 11.5)], hat); box(x - 3, 17, x + 3, 18.4, (250, 246, 240)); disc(x + 1, 11.6, 1.2, (250, 246, 240))
+    elif name == 'tv':                                       # Saturday, 7 AM
+        sky([(232, 150, 160), (214, 120, 140)]);
+        for x in range(0, 41, 6): box(x, 0, x + 3, 30, (240, 172, 176))
+        box(0, 30, 41, 37, (120, 70, 50)); d.rounded_rectangle([X(4), X(6), X(37), X(31)], X(3), fill=(110, 64, 38)); d.rounded_rectangle([X(6.5), X(8.5), X(29), X(28)], X(3), fill=(30, 26, 30)); d.rounded_rectangle([X(7.5), X(9.5), X(28), X(27)], X(3), fill=(96, 200, 244))
+        disc(17.7, 18.2, 6.6, (255, 214, 60)); disc(15.4, 16.6, .95, (40, 30, 30), 1.5); disc(20, 16.6, .95, (40, 30, 30), 1.5); d.arc([X(13.8), X(15), X(21.6), X(22.6)], 25, 155, fill=(40, 30, 30), width=X(1))
+        disc(33, 13, 1.9, (240, 220, 180)); disc(33, 19, 1.9, (240, 220, 180)); [box(31, 23 + q * 1.8, 35, 24 + q * 1.8, (60, 36, 26)) for q in range(3)]
+        d.line([(X(18), X(6)), (X(10), X(0))], fill=(70, 70, 80), width=X(1)); d.line([(X(22), X(6)), (X(31), X(0))], fill=(70, 70, 80), width=X(1))
+    elif name == 'house':                                    # the lights are on
+        sky([(24, 26, 74), (70, 60, 130), (180, 100, 140)], 0, 28); disc(33, 6, 3.6, (255, 246, 214)); [box(x, y, x + 1, y + 1, (240, 240, 255)) for x, y in ((4, 4), (11, 7), (18, 3), (25, 8), (7, 12), (37, 14))]
+        box(0, 28, 41, 37, (44, 96, 64)); poly([(17, 28), (24, 28), (30, 37), (13, 37)], (190, 170, 150)); box(8, 17, 33, 29, (222, 190, 150)); poly([(5, 17.5), (20.5, 7), (36, 17.5)], (150, 56, 52)); box(27, 8, 30, 14, (120, 60, 56))
+        for x in (11, 25): box(x, 19.5, x + 5, 24.5, (255, 214, 90)); box(x + 2.1, 19.5, x + 2.9, 24.5, (150, 100, 60))
+        box(18, 20.5, 23, 29, (120, 60, 40)); disc(22, 25, .7, (250, 220, 120)); disc(3, 20, 4.5, (30, 74, 52), 6); box(2.3, 25, 3.7, 30, (80, 50, 40)); disc(38.5, 22, 3.6, (30, 74, 52), 5)
+    elif name == 'dog':                                      # he was a very good dog
+        sky([(120, 200, 240), (170, 224, 250)]); box(0, 31, 41, 37, (96, 180, 84)); poly([(8, 37), (33, 37), (30, 27), (11, 27)], (214, 140, 72))
+        disc(20.5, 17, 12, (224, 152, 80), 12); disc(20.5, 9, 3, (244, 214, 170), 8); poly([(9, 8), (3, 12), (4, 25), (11, 21)], (140, 78, 44)); poly([(32, 8), (38, 12), (37, 25), (30, 21)], (140, 78, 44))
+        disc(20.5, 22.5, 7, (248, 226, 190), 5.6); disc(15, 14.5, 1.9, (40, 26, 22), 2.3); disc(26, 14.5, 1.9, (40, 26, 22), 2.3); disc(15.6, 13.6, .8, (255, 255, 255)); disc(26.6, 13.6, .8, (255, 255, 255)); disc(20.5, 19.2, 2.7, (36, 24, 24), 1.9)
+        box(20, 21, 21, 23.5, (60, 36, 32)); d.rounded_rectangle([X(18.4), X(23.4), X(22.6), X(29.5)], X(2), fill=(244, 110, 130)); box(11, 28.6, 30, 31, (220, 40, 46)); disc(20.5, 32, 1.8, (255, 214, 70))
+    else:                                                    # cake: seven candles
+        sky([(70, 40, 96), (110, 56, 120)]); [disc(x, y, 1, c) for x, y, c in ((4, 5, (255, 120, 160)), (36, 4, (110, 220, 255)), (8, 13, (255, 220, 90)), (34, 14, (140, 240, 150)), (3, 21, (110, 220, 255)), (38, 23, (255, 220, 90)))]
+        box(0, 31, 41, 37, (190, 120, 80)); disc(20.5, 31.5, 18, (240, 240, 246), 2.4); d.rounded_rectangle([X(5.5), X(17), X(35.5), X(31.5)], X(2), fill=(250, 170, 190)); box(5.5, 24, 35.5, 25.6, (255, 240, 220)); d.rounded_rectangle([X(5.5), X(15.6), X(35.5), X(20)], X(2), fill=(255, 250, 244))
+        [disc(8 + q * 4.2, 20, 1.7, (255, 250, 244), 2.4) for q in range(7)]
+        for q in range(7):
+            x = 8 + q * 4.2; box(x - .7, 9.5, x + .7, 15.8, ((90, 190, 250), (255, 214, 80), (150, 230, 130))[q % 3]); disc(x, 7.4, 1.5, (255, 170, 60), 2.2); disc(x, 7.9, .8, (255, 246, 190), 1.3)
+    return np.asarray(im.resize((COLS, ROWS), Image.BOX))
+
+
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0 = t0; self.seed = seed
@@ -85,7 +130,9 @@ class Video:
         self.n = n = int(round(self.first + bars * 4 * spb)); self.t1 = t0 + n / FPS
         self.kicks = a.get('kicks', np.array([], int))
         self.title = song.get('title', self.slug); self.credit = '♪ %s – Close Quarters' % self.title
-        self.line = LINES[r.randrange(len(LINES))] if self.words == 'line' else ''
+        self.photo = K.pick('photo', sorted(PHOTOS), random.Random(seed * 13 + 1)) if self.look == 'photo' else None
+        pool = PHOTO_LINES if self.photo else LINES; n = r.randrange(len(LINES))
+        self.line = pool[n % len(pool)] if self.words == 'line' or self.photo else ''
         self.build(random.Random(seed * 7 + 3))
         self.static = self.chrome()
 
@@ -107,6 +154,11 @@ class Video:
             m = min(free, r.choice((1, 2, 3, 6))); runs.append([-1] * m); free -= m
         r.shuffle(runs); start = np.array([x for run in runs for x in run], int)
         self.target, self.start, self.nfiles = target, start, nf
+        if self.photo:                                       # every cell a pixel of the picture: a "file" is one of its 40 colours
+            pal = Image.fromarray(photo(self.photo)).quantize(40, dither=Image.Dither.NONE); target = np.asarray(pal).reshape(-1).astype(int); nf = int(target.max()) + 1
+            self.pcol = np.array(pal.getpalette()[:nf * 3], np.uint8).reshape(nf, 3); runs, p = [], 0
+            while p < N: m = r.choice((1, 1, 2, 2, 3, 4)); runs.append(target[p:p + m].tolist()); p += m
+            r.shuffle(runs); start = np.array([x for run in runs for x in run], int); self.target, self.start, self.nfiles = target, start, nf
         # the walk: at each cell that holds the wrong block, fetch the right one from further on (the nearest)
         A = start.copy(); moves = []
         where = {}
@@ -123,7 +175,8 @@ class Video:
         assert (A == target).all()
         self.moves = moves
         # colours
-        if self.look == 'rainbow':
+        if self.photo: self.fcol = np.concatenate([self.pcol, np.array([(250, 250, 248)], np.uint8)])
+        elif self.look == 'rainbow':
             self.fcol = np.array([hsv(0.98 * f / nf, 0.62, 0.98) for f in range(nf)] + [(250, 250, 248)], np.uint8)
         else:
             self.fcol = np.array([(64, 160, 255)] * nf + [(250, 250, 248)], np.uint8)
@@ -160,10 +213,12 @@ class Video:
     # ---------------------------------------------------------------- drawing
     def chrome(self):
         im = Image.new('RGB', (W, H), DESKTOP); d = ImageDraw.Draw(im)
+        bevel(d, 0, 1828, W, H, fill=FACE); bevel(d, 12, 1842, 190, 1908, fill=FACE); d.ellipse([28, 1858, 62, 1892], fill=(230, 80, 70)); d.text((74, 1856), 'Menu', font=font(32), fill=DARK)       # a task bar: the bottom of the phone is a desktop, not a wall
+        bevel(d, 206, 1842, 640, 1908, sunk=True, fill=(214, 212, 206)); d.text((226, 1858), 'Drive C', font=font(28), fill=DARK); bevel(d, W - 200, 1842, W - 12, 1908, sunk=True, fill=FACE); d.text((W - 176, 1858), '4:07 PM', font=font(28, False), fill=DARK)
         bevel(d, WX0, WY0, WX1, WY1, fill=FACE)
         for x in range(WX0 + 6, WX1 - 5):                                         # title bar: navy into teal-blue
             u = (x - WX0) / (WX1 - WX0); d.line([(x, WY0 + 6), (x, WY0 + 54)], fill=(int(8 + 20 * u), int(24 + 110 * u), int(110 + 100 * u)))
-        d.text((WX0 + 22, WY0 + 14), 'Defragmenting Drive C', font=font(28), fill=(255, 255, 255))
+        d.text((WX0 + 22, WY0 + 14), 'Recovering %s' % PHOTOS[self.photo] if self.photo else 'Defragmenting Drive C', font=font(28), fill=(255, 255, 255))
         for k in range(3):                                                          # three title buttons, drawn
             bx = WX1 - 52 - k * 44; bevel(d, bx, WY0 + 13, bx + 36, WY0 + 47, fill=FACE)
         bx = WX1 - 52; d.line([(bx + 10, WY0 + 21), (bx + 26, WY0 + 39)], fill=DARK, width=4); d.line([(bx + 26, WY0 + 21), (bx + 10, WY0 + 39)], fill=DARK, width=4)
@@ -172,8 +227,8 @@ class Video:
         gx1, gy1 = GX + COLS * PITCH, GY + ROWS * PITCH
         bevel(d, GX - 10, GY - 10, gx1 + 8, gy1 + 8, sunk=True, fill=(250, 250, 248))
         # legend
-        ly = gy1 + 30; f = font(24, False)
-        items = ([('not yet in place', tuple(self.fcol[0])), ('in place', tuple(self.done_col))] if self.look == 'classic' else []) + [('free space', (250, 250, 248))]
+        ly = gy1 + 22; f = font(24, False)
+        items = ([('not yet in place', tuple(self.fcol[0])), ('in place', tuple(self.done_col))] if self.look == 'classic' else []) + ([] if self.photo else [('free space', (250, 250, 248))])
         x = GX
         for name, col in items:
             if col is None: continue
@@ -181,7 +236,8 @@ class Video:
             x += 52 + int(d.textlength(name, font=f)) + 24
         if self.look == 'rainbow':
             d.text((x, ly - 2), '(one colour a file)', font=f, fill=(80, 80, 80))
-        self.bar = (GX, ly + 100, gx1, ly + 146)
+        if self.photo: d.text((GX, ly - 2), '%d x %d pixels, 1 photo' % (COLS, ROWS), font=f, fill=DARK)
+        self.bar = (GX, ly + 82, gx1, ly + 124)
         bevel(d, *self.bar, sunk=True, fill=(250, 250, 248))
         return np.asarray(im).copy()
 
@@ -221,14 +277,14 @@ class Video:
         im = Image.fromarray(f); d = ImageDraw.Draw(im)
         if self.line:
             fl = font(52); w = d.textlength(self.line, font=fl)
-            while w > 960: fl = font(fl.size - 2); w = d.textlength(self.line, font=fl)
-            d.text(((W - w) / 2 + 3, 283), self.line, font=fl, fill=(0, 50, 52)); d.text(((W - w) / 2, 280), self.line, font=fl, fill=(255, 255, 255))
+            while w > 1000: fl = font(fl.size - 2); w = d.textlength(self.line, font=fl)
+            d.text(((W - w) / 2 + 3, 235), self.line, font=fl, fill=(0, 50, 52)); d.text(((W - w) / 2, 232), self.line, font=fl, fill=(255, 255, 255))
         x0, y0, x1, y1 = self.bar; fs = font(30)
-        status = 'Defragmentation is complete.' if done else ('Reading drive information...' if prog == 0 else 'Defragmenting file system...')
-        d.text((x0, y0 - 52), status, font=fs, fill=DARK)
-        pct = '%d%% complete' % int(prog * 100); d.text((x1 - d.textlength(pct, font=fs), y0 - 52), pct, font=fs, fill=DARK)
+        status = ('1 photo recovered.' if done else 'Recovering file...') if self.photo else 'Defragmentation is complete.' if done else ('Reading drive information...' if prog == 0 else 'Defragmenting file system...')
+        d.text((x0, y0 - 46), status, font=fs, fill=DARK)
+        pct = '%d%% complete' % int(prog * 100); d.text((x1 - d.textlength(pct, font=fs), y0 - 46), pct, font=fs, fill=DARK)
         if self.credit:
-            fc = font(30, False); w = d.textlength(self.credit, font=fc); d.text(((W - w) / 2, 1476), self.credit, font=fc, fill=(200, 236, 236))
+            fc = font(30, False); w = d.textlength(self.credit, font=fc); d.text(((W - w) / 2, 1466), self.credit, font=fc, fill=(200, 236, 236))
         out = np.asarray(im).copy()
         # the progress bar: segmented blue blocks, as the old ones were
         segs = int((x1 - x0 - 12) // 26); on = int(round(prog * segs))
@@ -267,7 +323,7 @@ class Video:
         if not done and nxt < COLS * ROWS:                                         # the walk's head: a red frame on its cell
             x, y = self.cell_xy(nxt); cv2.rectangle(f, (x - 3, y - 3), (x + BLOCK + 2, y + BLOCK + 2), (220, 30, 30), 3)
         f = self.text(f, i, 1.0 if done else self.progress(nxt), done)
-        if done:
+        if done and not self.photo:
             beat_after = self.t_done + 0.25 * FPS
             f = self.dialog(f, (i - beat_after) / 5.0)
         return f
@@ -299,7 +355,7 @@ class Video:
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
-        rec = K.record(); rec['plan'] = dict(caption=self.line or 'defragmenting drive C', moves=len(self.moves), files=self.nfiles,
+        rec = K.record(); rec['plan'] = dict(caption=self.line or 'defragmenting drive C', photo=self.photo or '', moves=len(self.moves), files=self.nfiles,
                                              done_s=round(self.t_done / FPS, 2), seconds=round(self.n / FPS, 2))
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done', out, rec['knobs'])
 

@@ -5,7 +5,7 @@ talking with a spirit that has come to them during the trip.
 episode is filmed in acts (S.stage): an impossible thing is already happening on frame one, the place under the talk changes
 three to five times, the camera never holds long, a glowing line drawing acts out the hardest line, and every frame is repainted
 with brush strokes (studio/paint: brush.c, inserts.py, film.py). The being: what it is (a fur face, a mushroom, an old tree, the moon, a
-cactus, a jellyfish, a frog) and where they sit (their living room, a forest clearing, the desert at dusk, a city rooftop,
+cactus, a jellyfish, a frog, a black hole, a stone head, a television) and where they sit (their living room, a forest clearing, the desert at dusk, a city rooftop,
 a lake dock, a crystal cave, a beach) are knobs, so consecutive posts look different. A quiet, funny, kind two-way
 conversation: the being has big eyes that blink and look at whoever is talking, brows that move with the mood, a mouth
 that moves on the voice's word timings, and its own idle motion; hard cuts close-up to close-up on who speaks (a wide to
@@ -38,12 +38,14 @@ VOICES = {'RED': 'am_puck', 'BLUE': 'am_fenrir'}             # the duo; the spir
 SPIRIT_VOICES = {'fable': ('bm_fable', 0.9), 'emma': ('bf_emma', 0.92), 'george': ('bm_george', 0.9), 'isabella': ('bf_isabella', 0.92),
                  'lewis': ('bm_lewis', 0.86), 'nicole': ('af_nicole', 0.95), 'onyx': ('am_onyx', 0.9), 'michael': ('am_michael', 0.92),
                  'sky': ('af_sky', 0.92), 'aoede': ('af_aoede', 0.92), 'daniel': ('bm_daniel', 0.92), 'echo': ('am_echo', 0.94)}
-BEINGS = ('face', 'mushroom', 'tree', 'moon', 'cactus', 'jelly', 'frog')
+BEINGS = ('face', 'mushroom', 'tree', 'moon', 'cactus', 'jelly', 'frog', 'blackhole', 'stone', 'tv')      # the last three 2026-12-21
 PLACES = ('room', 'forest', 'desert', 'rooftop', 'lake', 'cave', 'beach')      # where it starts and ends; between, the acts go anywhere (S.stage: also space, doors)
 BEING_VOICES = {'face': ('fable', 'emma'), 'mushroom': ('george', 'isabella'), 'tree': ('lewis', 'fable'), 'moon': ('nicole', 'emma'),
-                'cactus': ('onyx', 'michael'), 'jelly': ('sky', 'aoede'), 'frog': ('daniel', 'echo')}
+                'cactus': ('onyx', 'michael'), 'jelly': ('sky', 'aoede'), 'frog': ('daniel', 'echo'),
+                'blackhole': ('onyx', 'lewis'), 'stone': ('lewis', 'george'), 'tv': ('echo', 'nicole')}
 HUES = {'face': ('jade', 'jade', 'teal', 'violet'), 'mushroom': ('amber', 'violet', 'teal'), 'tree': ('moss', 'amber'), 'moon': ('silver', 'silver', 'gold'),
-        'cactus': ('rose', 'gold'), 'jelly': ('cyan', 'violet', 'rose'), 'frog': ('lime', 'teal')}
+        'cactus': ('rose', 'gold'), 'jelly': ('cyan', 'violet', 'rose'), 'frog': ('lime', 'teal'),
+        'blackhole': ('amber', 'violet', 'cyan'), 'stone': ('amber', 'silver', 'teal'), 'tv': ('cyan', 'rose', 'violet')}
 # the odds of each place for each being (in PLACES order): fitting pairs likely (mushroom in the forest or a cave, the moon
 # over a rooftop, a beach or the desert, the frog on the lake), every pair possible
 PAIRS = {'face':     (4, 2, 1, 2, 1, 2, 1),
@@ -52,7 +54,10 @@ PAIRS = {'face':     (4, 2, 1, 2, 1, 2, 1),
          'moon':     (1, 1, 3, 5, 3, 0.3, 4),
          'cactus':   (1, 0.5, 7, 2, 0.5, 0.5, 1),
          'jelly':    (1, 1, 0.5, 1, 3, 3, 4),
-         'frog':     (1, 2, 0.3, 0.7, 7, 1, 1)}
+         'frog':     (1, 2, 0.3, 0.7, 7, 1, 1),
+         'blackhole': (1, 1, 6, 4, 3, 0.5, 4),
+         'stone':    (0.5, 3, 5, 0.5, 1, 2, 6),
+         'tv':       (1, 6, 4, 2, 1, 2, 3)}
 SPEEDS = (1.0, 1.08, 1.16)                                    # the whole script read faster when it would pass MAX_DUR
 LEAD, GAP, BEAT, HOLD, ENDCARD = 0.5, 0.32, 0.85, 1.4, 2.7    # first line, between lines, the '...' beat, after the last line, the end card
 MIN_DUR, MAX_DUR = 45.0, 89.0
@@ -63,7 +68,10 @@ SPIRIT_FX = {'face': 'aecho=0.8:0.5:55|110:0.22|0.12,lowshelf=g=2:f=180',     # 
              'moon': 'aecho=0.8:0.6:90|180:0.28|0.18,lowshelf=g=1:f=180',      # far away and big
              'cactus': 'aecho=0.8:0.4:35:0.15,lowshelf=g=1:f=200',             # dry desert air
              'jelly': 'chorus=0.6:0.9:50|60:0.4|0.32:0.25|0.4:2|1.3,aecho=0.8:0.5:60:0.2',
-             'frog': 'aecho=0.8:0.45:40:0.18,lowshelf=g=3:f=150'}
+             'frog': 'aecho=0.8:0.45:40:0.18,lowshelf=g=3:f=150',
+             'blackhole': 'aecho=0.8:0.65:120|260:0.32|0.22,lowshelf=g=6:f=140',
+             'stone': 'aecho=0.8:0.6:70|150:0.3|0.2,lowshelf=g=5:f=150',
+             'tv': 'highpass=f=260,lowpass=f=3600,aecho=0.8:0.35:22:0.15'}
 
 
 def estimate(text, speed=1.0):

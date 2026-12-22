@@ -2,6 +2,7 @@
 
     python studio/art.py fetch [--max N]     (GitHub Actions: find, download and upload new works)
     python studio/art.py pull                (download the library into studio/art/cache)
+    python studio/art.py details             (GitHub Actions: the paintings of studio/detail/works.json that the release lacks)
 
 Only works their museum releases as public domain / CC0, at full size:
   nga        The National Gallery of Art, Washington (open data on GitHub; open-access images over IIIF)
@@ -14,7 +15,7 @@ library. The queries are in studio/art/queries.json ("met>Bruegel" asks one muse
 What is never taken: nudes, scenes of violence or martyrdom, battles, and caricature (BLOCK, on the title, the
 artist's note and the museum's tags), and any picture that is mostly skin or too small to zoom into.
 """
-import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import glob, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DIR = os.path.join(HERE, 'art')
 INDEX = os.path.join(DIR, 'index.json'); QUERIES = os.path.join(DIR, 'queries.json'); CACHE = os.path.join(DIR, 'cache')
@@ -337,8 +338,29 @@ def pull():
     return [e for e in want if os.path.exists(os.path.join(CACHE, e['asset']))]
 
 
+def details():
+    """The `detail` style's paintings (studio/detail/fetch.py, from Wikimedia Commons), uploaded as detail_<key>.jpg. One
+    already in the release is left alone."""
+    sys.path.insert(0, os.path.join(HERE, 'detail'))
+    import fetch as D
+    with open(os.path.join(HERE, 'detail', 'works.json')) as f: works = [dict(w, asset='detail_%s.jpg' % w['key']) for w in json.load(f)['works']]
+    for p in sorted(glob.glob(os.path.join(HERE, 'flight', '*.json'))):               # and the layered flights' (studio/flight_video.py)
+        with open(p) as f: w = json.load(f)
+        works.append(dict(w, asset='flight_%s.jpg' % w['key']))
+    rid, there = release(); work = os.path.join(DIR, 'new'); os.makedirs(work, exist_ok=True); bad = []
+    for w in works:
+        name = w['asset']
+        if name in there: continue
+        p = D.fetch(w, work)
+        if not p: bad.append(w['key']); continue
+        with open(p, 'rb') as fh: _gh('POST', 'https://uploads.github.com/repos/%s/releases/%d/assets?name=%s' % (REPO, rid, name), fh.read(), 'image/jpeg')
+        print('+ ' + name, flush=True)
+    if bad: sys.exit('not fetched: ' + ', '.join(bad))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else ''
     if cmd == 'fetch': fetch(int(sys.argv[sys.argv.index('--max') + 1]) if '--max' in sys.argv else 60)
+    elif cmd == 'details': details()
     elif cmd == 'pull': print(len(pull()), 'works cached')
     else: sys.exit(__doc__)

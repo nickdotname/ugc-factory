@@ -129,7 +129,46 @@ def desert(d, r, w, h):
     d.rectangle([x, y - 0.16 * h, x + 0.09 * w, y - 0.14 * h], fill=(30, 140, 60))
 
 
-SCENES = {'sunset': (sunset, (240, 90, 40)), 'beach': (beach, (0, 150, 200)), 'balloons': (balloons, (220, 40, 40)),
+# 2026-12-21: the two scenes with one big familiar shape in its known colour (sunset, beach) got a batch on 9 of 13 posts, the busy
+# or unfamiliar ones (tulips, aurora, desert) on 5 of 15. Three more of the first kind: you know what colour each should be.
+def parrot(d, r, w, h):
+    vgrad(d, w, 0, h, (150, 225, 150), (30, 140, 90)); m = r.choice([1, -1]); X = lambda u: w * (0.5 + m * (u - 0.5))
+    def el(x, y, a, b, c): x0, x1 = sorted((X(x - a), X(x + a))); d.ellipse([x0, h * (y - b), x1, h * (y + b)], fill=c)
+    P = lambda pts, c: d.polygon([(X(x), h * y) for x, y in pts], fill=c)
+    P([(0, .80), (1, .70), (1, .76), (0, .86)], (110, 65, 30))                                   # the branch
+    P([(.40, .62), (.56, .62), (.34, 1.02), (.24, 1.0)], (30, 90, 220)); P([(.46, .62), (.60, .62), (.44, 1.02), (.35, 1.02)], (225, 30, 40))
+    el(.53, .52, .175, .27, (230, 35, 40)); el(.60, .24, .15, .15, (230, 35, 40))                # body, head
+    P([(.38, .36), (.52, .38), (.50, .62), (.34, .84), (.33, .60)], (255, 205, 20)); P([(.37, .48), (.49, .50), (.46, .66), (.31, .92), (.31, .68)], (30, 90, 225))
+    el(.655, .235, .068, .075, (252, 246, 235)); el(.65, .225, .022, .022, (20, 20, 25))
+    P([(.70, .16), (.82, .22), (.82, .36), (.76, .30), (.70, .32)], (40, 38, 44))
+    for x in (.48, .57): el(x, .785, .03, .025, (70, 60, 60))
+
+
+def fruit(d, r, w, h):
+    vgrad(d, w, 0, h * 0.62, (60, 150, 220), (170, 220, 245)); vgrad(d, w, h * 0.62, h, (250, 225, 160), (225, 180, 100))
+    E = lambda x, y, a, b, c: d.ellipse([w * (x - a), h * (y - b), w * (x + a), h * (y + b)], fill=c)
+    E(.5, .86, .36, .045, (190, 140, 70)); m = r.choice([0, 1]); L, R = (.30, .70) if m else (.70, .30)
+    for k in range(9): a = k * 2.4; E(.5 + .035 * k ** .5 * math.cos(a) * 1.6, .30 + .10 * (k / 9), .05, .05, (125, 45, 160) if k % 2 else (150, 65, 185))
+    E(L, .56, .17, .17, (225, 30, 40)); d.line([(w * L, h * .42), (w * (L + .03), h * .31)], fill=(90, 55, 25), width=int(w * .018)); E(L + .075, .335, .06, .028, (50, 160, 55))   # an apple
+    E(R, .57, .165, .165, (255, 140, 0)); E(R + .02, .425, .035, .018, (50, 150, 50))             # an orange
+    q = [(w * (.5 + .27 * math.cos(t)), h * (.44 + .24 * math.sin(t))) for t in [math.pi * (.10 + .80 * k / 30) for k in range(31)]]
+    d.line(q, fill=(255, 220, 30), width=int(w * .105), joint='curve')                             # a banana across the front
+    for x, y in (q[0], q[-1]): d.ellipse([x - w * .03, y - w * .03, x + w * .03, y + w * .03], fill=(110, 80, 30))
+    d.polygon([(w * .17, h * .68), (w * .83, h * .68), (w * .68, h * .88), (w * .32, h * .88)], fill=(35, 95, 200)); d.rectangle([w * .15, h * .655, w * .85, h * .70], fill=(60, 125, 225))
+
+
+def lighthouse(d, r, w, h):
+    vgrad(d, w, 0, h * 0.6, (30, 120, 225), (165, 220, 250)); vgrad(d, w, h * 0.6, h, (10, 90, 170), (20, 140, 190)); x = w * r.choice([.36, .64])
+    for k in range(3): y = h * r.uniform(.08, .3); cx = w * r.uniform(.05, .95); [d.ellipse([cx + j * w * .05 - w * .05, y - h * .03 - (j == 1) * h * .02, cx + j * w * .05 + w * .05, y + h * .03], fill=(255, 255, 255)) for j in range(3)]
+    d.polygon(ridge(r, w, h * .80, h * .05, .6) + [(w, h), (0, h)], fill=(70, 165, 60)); wd = lambda y: w * (.075 + .055 * y)
+    for k in range(6):
+        a, b = k / 6, (k + 1) / 6; y0, y1 = h * (.28 + .52 * a), h * (.28 + .52 * b)
+        d.polygon([(x - wd(a), y0), (x + wd(a), y0), (x + wd(b), y1), (x - wd(b), y1)], fill=(225, 30, 40) if k % 2 == 0 else (255, 252, 245))
+    d.rectangle([x - w * .095, h * .265, x + w * .095, h * .285], fill=(40, 40, 50)); d.rectangle([x - w * .06, h * .19, x + w * .06, h * .265], fill=(255, 225, 80)); d.polygon([(x - w * .08, h * .19), (x + w * .08, h * .19), (x, h * .12)], fill=(200, 25, 35))
+
+
+SCENES = {'parrot': (parrot, (230, 35, 40)), 'fruit': (fruit, (255, 140, 0)), 'lighthouse': (lighthouse, (225, 30, 40)),
+          'sunset': (sunset, (240, 90, 40)), 'beach': (beach, (0, 150, 200)), 'balloons': (balloons, (220, 40, 40)),
           'autumn': (autumn, (230, 100, 0)), 'tulips': (tulips, (220, 30, 60)), 'aurora': (aurora, (20, 190, 110)),
           'desert': (desert, (220, 100, 30))}
 

@@ -31,7 +31,7 @@ import knobs as K
 import credit as _credit
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
-CX, CY, R = 540, 940, 470                       # the figure fits a 940 px circle round the middle
+CX, CY, R, RY = 540, 890, 500, 575              # the figure fills the safe area (a 940 px circle of hairlines until 2026-12-21)
 SUB = 64                                        # pen steps a frame
 SWINGS = 3                                      # the main pendulum's swings a beat
 FADE, HOLD = 9, 1.4                             # the loop's crossfade; seconds the finished figure rests
@@ -92,7 +92,7 @@ class Video:
         e = np.exp(-self.d * t)
         x = (self.A[0] * np.sin(self.f[0] * t + self.p[0]) + self.A[1] * np.sin(self.f[1] * t + self.p[1])) * e
         y = (self.A[2] * np.sin(self.f[2] * t + self.p[2]) + self.A[3] * np.sin(self.f[3] * t + self.p[3])) * e
-        return CX + R * x, CY + R * y
+        return CX + R * x, CY + RY * y
 
     def ink(self, t):
         b = (t - self.lead) / self.spb; (h0, h1) = self.hues
@@ -125,8 +125,8 @@ class Video:
         while k < ib:
             t = self.ts[k]; nb = (math.floor((t - self.lead) / self.spb) + 1) * self.spb + self.lead
             kend = min(ib, max(k + 1, int(nb * SUB)))
-            col = tuple(float(c) * 0.75 for c in self.ink(t + 1e-6))
-            cv2.polylines(layer, [P[k - ia:kend - ia + 1].reshape(-1, 1, 2)], False, col, 1, cv2.LINE_AA, 4)
+            col = tuple(float(c) * 0.62 for c in self.ink(t + 1e-6))
+            cv2.polylines(layer, [P[k - ia:kend - ia + 1].reshape(-1, 1, 2)], False, col, 2, cv2.LINE_AA, 4)
             k = kend
         self.canvas += layer
         np.minimum(self.canvas, 3.0, out=self.canvas)
@@ -154,8 +154,8 @@ class Video:
         if self.line:
             fl = font(54); w = d.textlength(self.line, font=fl)
             while w > 940: fl = font(fl.size - 2); w = d.textlength(self.line, font=fl)
-            d.text(((W - w) / 2, 290), self.line, font=fl, fill=(245, 245, 245))
-            s = 'ratio %s' % self.ratio; fs = font(30, False); d.text(((W - d.textlength(s, font=fs)) / 2, 362), s, font=fs, fill=(150, 150, 160))
+            d.text(((W - w) / 2, 226), self.line, font=fl, fill=(245, 245, 245))
+            s = 'ratio %s' % self.ratio; fs = font(30, False); d.text(((W - d.textlength(s, font=fs)) / 2, 292), s, font=fs, fill=(150, 150, 160))
         if self.credit:
             fc = font(30, False); w = d.textlength(self.credit, font=fc); d.text(((W - w) / 2, 1476), self.credit, font=fc, fill=(170, 170, 180))
         return np.asarray(im).copy()

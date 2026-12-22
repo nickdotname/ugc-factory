@@ -24,7 +24,7 @@ def _plan(m, t0=42.02, t1=65.37, order=None):
 
 def test_wired_but_not_live():
     n = _rd('studio', 'nightly.py')
-    assert "VISUAL['lyricworld'] = 'lyricworld_video.py'" in n and "NEEDS_WORDS = {'lyricworld'}" in n
+    assert "VISUAL['lyricworld'] = 'lyricworld_video.py'" in n and "'lyricworld'" in re.search(r'^NEEDS_WORDS = [^\n]*', n, re.M).group(0)
     for name in ('WHOLE', 'OWN_CREDIT'):
         assert "'lyricworld'" in re.search(r'^%s = \{[^\n]*' % name, n, re.M).group(0)
     assert "'lyricworld'" not in re.search(r'^SPEAKS = \{[^\n]*', n, re.M).group(0)      # the song is the sound: no voice-over
