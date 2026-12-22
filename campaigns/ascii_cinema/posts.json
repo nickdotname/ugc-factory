@@ -4,473 +4,4141 @@
       "post_id": "igo-691d4ca7-0b07-4e68-a603-548040d9aabc",
       "service": "instagram",
       "sent_at": "2026-11-24T03:11:03.678249Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 128.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 93.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.903,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.936416666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 78.4,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-23855b2e-b009-49d5-a8ba-0449795eb334": {
       "post_id": "igo-23855b2e-b009-49d5-a8ba-0449795eb334",
       "service": "instagram",
       "sent_at": "2026-11-24T02:16:10.480912Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 217.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 172.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 4.429,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 13.508666666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 67.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-9523275a-0d38-4877-b702-ab91757f88cf": {
       "post_id": "igo-9523275a-0d38-4877-b702-ab91757f88cf",
       "service": "instagram",
       "sent_at": "2026-11-24T03:46:04.142504Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 71.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 60.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 1.974,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 2.0401833333333332,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 95.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-e74eafab-8f88-4acf-8fc6-3b776ef5be1b": {
       "post_id": "igo-e74eafab-8f88-4acf-8fc6-3b776ef5be1b",
       "service": "instagram",
       "sent_at": "2026-11-24T13:06:04.414616Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 107.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 98.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.636,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.43755,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 78.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-10f712c3-d568-473b-80b6-8426efeca083": {
       "post_id": "igo-10f712c3-d568-473b-80b6-8426efeca083",
       "service": "instagram",
       "sent_at": "2026-11-24T18:06:30.087377Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 40.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 31.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.259,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 1.79295,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 72.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-5bb86814-9694-45ec-a7f1-2b58e49b61e2": {
       "post_id": "igo-5bb86814-9694-45ec-a7f1-2b58e49b61e2",
       "service": "instagram",
       "sent_at": "2026-11-24T16:06:50.561178Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 127.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 118.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.739,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 5.433633333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 81.4,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-137f915c-ff02-4b9f-8be6-11acca135edf": {
       "post_id": "igo-137f915c-ff02-4b9f-8be6-11acca135edf",
       "service": "instagram",
       "sent_at": "2026-11-24T19:06:32.147981Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 95.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 79.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.762,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 3.7757333333333336,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 81.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-3dfc0dc4-935a-4661-ba79-4c3022cd22be": {
       "post_id": "igo-3dfc0dc4-935a-4661-ba79-4c3022cd22be",
       "service": "instagram",
       "sent_at": "2026-11-24T23:07:30.689946Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 11.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 4.229,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.5639666666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 57.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-36811bdb-3fbd-4b6f-942a-fca421ddaead": {
       "post_id": "igo-36811bdb-3fbd-4b6f-942a-fca421ddaead",
       "service": "instagram",
       "sent_at": "2026-11-25T13:06:30.927569Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 114.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 97.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.336,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.128383333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 79.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-28dcd698-1bc0-44a1-812b-982d53f052c0": {
       "post_id": "igo-28dcd698-1bc0-44a1-812b-982d53f052c0",
       "service": "instagram",
       "sent_at": "2026-11-25T16:12:02.854496Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 109.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 95.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.224,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 3.522466666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 82.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-2477245d-32ad-428b-9239-fc3146055bef": {
       "post_id": "igo-2477245d-32ad-428b-9239-fc3146055bef",
       "service": "instagram",
       "sent_at": "2026-11-25T19:06:23.938876Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 130.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 101.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 7.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.531,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.937250000000001,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 73.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-1c17f88f-93c6-4a26-bfec-97024c774ac1": {
       "post_id": "igo-1c17f88f-93c6-4a26-bfec-97024c774ac1",
       "service": "instagram",
       "sent_at": "2026-11-25T22:07:06.269200Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 112.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 98.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.636,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.525566666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 74.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-19f2ebb8-5956-42d5-afc4-7bc72490ed28": {
       "post_id": "igo-19f2ebb8-5956-42d5-afc4-7bc72490ed28",
       "service": "instagram",
       "sent_at": "2026-11-26T01:06:41.078030Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 127.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 105.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.343,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.608766666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 83.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-d5abd914-60c7-41ce-b563-b60768be3145": {
       "post_id": "igo-d5abd914-60c7-41ce-b563-b60768be3145",
       "service": "instagram",
       "sent_at": "2026-11-26T13:07:32.804844Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 112.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 100.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.041,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 3.5734833333333333,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 82.9,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-fdf32bae-66e5-49a9-b29c-14317f6764fe": {
       "post_id": "igo-fdf32bae-66e5-49a9-b29c-14317f6764fe",
       "service": "instagram",
       "sent_at": "2026-11-27T13:06:37.094268Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 117.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 95.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.197,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 3.8095333333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 85.6,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-d24abee5-3aa6-4702-8d89-027b7406fd7e": {
       "post_id": "igo-d24abee5-3aa6-4702-8d89-027b7406fd7e",
       "service": "instagram",
       "sent_at": "2026-11-28T13:07:12.831588Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 91.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 77.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 1.8980000000000001,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 2.595066666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 86.6,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-87f89e4b-662f-4bd8-85e9-b06372f6796f": {
       "post_id": "igo-87f89e4b-662f-4bd8-85e9-b06372f6796f",
       "service": "instagram",
       "sent_at": "2026-11-29T17:06:58.119336Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 132.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 113.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.462,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.8010166666666665,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 82.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-79b0584f-0da0-4696-ba37-544d0893b468": {
       "post_id": "igo-79b0584f-0da0-4696-ba37-544d0893b468",
       "service": "instagram",
       "sent_at": "2026-11-30T00:26:34.592811Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 106.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 90.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.467,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.111833333333333,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 71.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-b252d1bf-ea47-4d83-aebf-a75ecd97d4e8": {
       "post_id": "igo-b252d1bf-ea47-4d83-aebf-a75ecd97d4e8",
       "service": "instagram",
       "sent_at": "2026-11-30T17:06:34.851806Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 113.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 94.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.5180000000000002,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.491716666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 82.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-e3e562e5-39af-4a1a-907f-25cebeb9a55e": {
       "post_id": "igo-e3e562e5-39af-4a1a-907f-25cebeb9a55e",
       "service": "instagram",
       "sent_at": "2026-12-01T00:27:09.672595Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 37.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 27.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.5020000000000002,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 1.2928833333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 83.9,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-72ad4b91-418e-41c7-88b1-a96f789e167e": {
       "post_id": "igo-72ad4b91-418e-41c7-88b1-a96f789e167e",
       "service": "instagram",
       "sent_at": "2026-12-01T17:07:27.073610Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 96.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 84.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.072,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.352166666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 83.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-07497d9b-f381-470a-b4d8-fae4a5529d7a": {
       "post_id": "igo-07497d9b-f381-470a-b4d8-fae4a5529d7a",
       "service": "instagram",
       "sent_at": "2026-12-02T00:26:41.572990Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 74.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 66.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.697,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 3.0576000000000003,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 76.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-30fabb56-69cf-4876-8e8a-ec93ee316f62": {
       "post_id": "igo-30fabb56-69cf-4876-8e8a-ec93ee316f62",
       "service": "instagram",
       "sent_at": "2026-12-03T00:26:55.625888Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 11.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 12.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.741,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.5026,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 81.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-6ddbf813-07a3-442a-9bd2-6d8dd2788a30": {
       "post_id": "igo-6ddbf813-07a3-442a-9bd2-6d8dd2788a30",
       "service": "instagram",
       "sent_at": "2026-12-02T20:46:38.762321Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 39.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 34.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.532,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 1.51925,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 75.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-9a61f54d-c140-4179-91b1-4d330e56e082": {
       "post_id": "igo-9a61f54d-c140-4179-91b1-4d330e56e082",
       "service": "instagram",
       "sent_at": "2026-12-02T17:06:33.777541Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 132.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 108.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.2920000000000003,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 6.365433333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 78.4,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-b2ea0be2-42ab-4682-a0ff-b512d9c8d4ba": {
       "post_id": "igo-b2ea0be2-42ab-4682-a0ff-b512d9c8d4ba",
       "service": "instagram",
       "sent_at": "2026-12-04T00:27:28.634964Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 42.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 35.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.129,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 1.92995,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 70.3,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-1aa86b69-4618-4ba2-aace-d3c66b4d7da1": {
       "post_id": "igo-1aa86b69-4618-4ba2-aace-d3c66b4d7da1",
       "service": "instagram",
       "sent_at": "2026-12-04T17:07:23.325687Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 14.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 13.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 1.907,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.44498333333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 85.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-978e1156-56b5-42f1-9e59-a127cf482db8": {
       "post_id": "igo-978e1156-56b5-42f1-9e59-a127cf482db8",
       "service": "instagram",
       "sent_at": "2026-12-04T20:47:36.460744Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 15.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 12.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.924,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.5849166666666666,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 66.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-b5dc46db-88ac-4b1b-bf68-d66f9260575c": {
       "post_id": "igo-b5dc46db-88ac-4b1b-bf68-d66f9260575c",
       "service": "instagram",
       "sent_at": "2026-12-05T00:26:31.974053Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 51.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 43.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.072,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 2.2529,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 72.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-95146791-ece8-4679-ae28-9de9a0b5d6aa": {
       "post_id": "igo-95146791-ece8-4679-ae28-9de9a0b5d6aa",
       "service": "instagram",
       "sent_at": "2026-12-06T17:06:35.955276Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 68.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 60.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.476,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 2.6004333333333336,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 77.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-c4e10819-971f-40e2-ba61-cac9c37027ab": {
       "post_id": "igo-c4e10819-971f-40e2-ba61-cac9c37027ab",
       "service": "instagram",
       "sent_at": "2026-12-06T20:46:42.439548Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 154.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 132.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.779,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 8.69175,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 66.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-758074d2-46b6-4360-b08e-5dac09fb0fa7": {
       "post_id": "igo-758074d2-46b6-4360-b08e-5dac09fb0fa7",
       "service": "instagram",
       "sent_at": "2026-12-07T00:26:19.266319Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 62.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 52.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.572,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 2.3148500000000003,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 77.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-a11416b1-09c8-4fb0-b28c-3fa6aeadc535": {
       "post_id": "igo-a11416b1-09c8-4fb0-b28c-3fa6aeadc535",
       "service": "instagram",
       "sent_at": "2026-12-07T20:46:56.227206Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 29.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 23.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.0180000000000002,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.9084666666666668,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 85.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-14164b93-f05c-4ba7-a5f4-d2201a5301e8": {
       "post_id": "igo-14164b93-f05c-4ba7-a5f4-d2201a5301e8",
       "service": "instagram",
       "sent_at": "2026-12-07T17:06:45.941546Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 20.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 17.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 1.683,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.47703333333333336,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 94.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-7174162b-e2b1-4a11-915c-4d45044a3184": {
       "post_id": "igo-7174162b-e2b1-4a11-915c-4d45044a3184",
       "service": "instagram",
       "sent_at": "2026-12-08T00:26:43.006279Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 23.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 18.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.636,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.8788,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 80.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-d268aa89-ff21-4d0f-8d4c-c7f96df11ad2": {
       "post_id": "igo-d268aa89-ff21-4d0f-8d4c-c7f96df11ad2",
       "service": "instagram",
       "sent_at": "2026-12-08T17:06:42.845942Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 26.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 16.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.677,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.7587333333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 94.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-fa134ec5-7196-4ab8-8e2f-e1e9feb13b67": {
       "post_id": "igo-fa134ec5-7196-4ab8-8e2f-e1e9feb13b67",
       "service": "instagram",
       "sent_at": "2026-12-09T17:06:51.308463Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 122.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 112.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 1.816,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 3.3608833333333337,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 91.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-fe0a7c2e-5ac6-4441-9604-8823b18a7c9a": {
       "post_id": "igo-fe0a7c2e-5ac6-4441-9604-8823b18a7c9a",
       "service": "instagram",
       "sent_at": "2026-12-09T22:36:40.162016Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 16.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 11.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 5.946,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 1.1893666666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 50.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-fbf8e29d-18eb-4e5a-9c34-de346bf2934d": {
       "post_id": "igo-fbf8e29d-18eb-4e5a-9c34-de346bf2934d",
       "service": "instagram",
       "sent_at": "2026-12-10T17:06:53.510729Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 128.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 103.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.879,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 5.0393,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 71.4,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-d88b17ed-fc6a-4973-a096-509ace8c6849": {
       "post_id": "igo-d88b17ed-fc6a-4973-a096-509ace8c6849",
       "service": "instagram",
       "sent_at": "2026-12-10T22:36:50.430338Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 142.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 116.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.952,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 5.8060833333333335,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 69.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-ff4eefcf-101d-4c66-aab2-e3a34b25b3ed": {
       "post_id": "igo-ff4eefcf-101d-4c66-aab2-e3a34b25b3ed",
       "service": "instagram",
       "sent_at": "2026-12-11T17:06:57.298223Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 130.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 117.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.1790000000000003,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 6.200550000000001,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 70.9,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-f3938eed-3995-4f77-88b1-013708392e8f": {
       "post_id": "igo-f3938eed-3995-4f77-88b1-013708392e8f",
       "service": "instagram",
       "sent_at": "2026-12-11T22:37:50.047510Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 325.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 273.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 6.1290000000000004,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 27.685716666666668,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 49.4,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-5663af72-b5c9-4762-8e5e-a21914346713": {
       "post_id": "igo-5663af72-b5c9-4762-8e5e-a21914346713",
       "service": "instagram",
       "sent_at": "2026-12-12T17:06:37.595581Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 334.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 242.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 6.23,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 25.027233333333335,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 52.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-1f831b33-a2b9-45ba-90b3-850f0f0072ae": {
       "post_id": "igo-1f831b33-a2b9-45ba-90b3-850f0f0072ae",
       "service": "instagram",
       "sent_at": "2026-12-12T22:36:55.873902Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 8.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 4.7700000000000005,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.4770666666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 50.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-31a4e0e3-05c7-4563-ad16-0e09b45365a8": {
       "post_id": "igo-31a4e0e3-05c7-4563-ad16-0e09b45365a8",
       "service": "instagram",
       "sent_at": "2026-12-13T17:06:34.238460Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 118.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 105.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.649,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.592216666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 75.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-7fef1e71-9bf6-4e49-94b1-6369e947ba85": {
       "post_id": "igo-7fef1e71-9bf6-4e49-94b1-6369e947ba85",
       "service": "instagram",
       "sent_at": "2026-12-13T22:37:09.785723Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 175.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 146.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.2520000000000002,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 8.509416666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 71.3,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-9399006a-a020-4aba-b73e-2fae8bd2882e": {
       "post_id": "igo-9399006a-a020-4aba-b73e-2fae8bd2882e",
       "service": "instagram",
       "sent_at": "2026-12-14T17:07:27.558875Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 123.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 99.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.233,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 5.7656833333333335,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 68.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-a56c7f97-0060-4fdc-a685-d4e4d9dfbd17": {
       "post_id": "igo-a56c7f97-0060-4fdc-a685-d4e4d9dfbd17",
       "service": "instagram",
       "sent_at": "2026-12-14T22:36:24.951502Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 130.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 104.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.739,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 6.794016666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 68.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-4352162a-6af3-44c7-af70-80d90cf26278": {
       "post_id": "igo-4352162a-6af3-44c7-af70-80d90cf26278",
       "service": "instagram",
       "sent_at": "2026-12-15T17:06:53.416140Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 124.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 105.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 6.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.0540000000000003,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 5.396833333333333,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 71.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-7f91a9fe-e3d3-437a-942b-be7c4275f24a": {
       "post_id": "igo-7f91a9fe-e3d3-437a-942b-be7c4275f24a",
       "service": "instagram",
       "sent_at": "2026-12-15T22:37:04.680067Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 132.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 104.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.9210000000000003,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 7.319516666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 63.4,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-c0b3d79a-9cd0-4c95-b186-fea8bcf12fe5": {
       "post_id": "igo-c0b3d79a-9cd0-4c95-b186-fea8bcf12fe5",
       "service": "instagram",
       "sent_at": "2026-12-16T17:07:44.792638Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 103.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 91.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.403,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 5.161616666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 68.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-6c2eb9f4-fa11-4b76-ad93-ba5af6c65ba7": {
       "post_id": "igo-6c2eb9f4-fa11-4b76-ad93-ba5af6c65ba7",
       "service": "instagram",
       "sent_at": "2026-12-17T00:27:34.091006Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 129.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 113.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 6.015000000000001,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 11.329600000000001,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 54.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-5f9ea7dc-a47e-4d3b-8b9b-4f90e1d8b589": {
       "post_id": "igo-5f9ea7dc-a47e-4d3b-8b9b-4f90e1d8b589",
       "service": "instagram",
       "sent_at": "2026-12-16T22:37:33.002686Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 133.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 118.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.444,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 6.717483333333334,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 73.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-9c98e07a-1a86-4e3d-b6c5-d68fd4883caf": {
       "post_id": "igo-9c98e07a-1a86-4e3d-b6c5-d68fd4883caf",
       "service": "instagram",
       "sent_at": "2026-12-17T17:08:28.648119Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 174.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 152.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 4.127,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 10.455516666666668,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 63.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-7d4ed5cf-f752-4a59-8369-6c98c1d3c2f6": {
       "post_id": "igo-7d4ed5cf-f752-4a59-8369-6c98c1d3c2f6",
       "service": "instagram",
       "sent_at": "2026-12-18T00:27:07.820421Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 83.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 105.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.6550000000000002,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 3.496666666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 75.9,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-cbec6182-db63-4cdf-92e3-d679930e1ca6": {
       "post_id": "igo-cbec6182-db63-4cdf-92e3-d679930e1ca6",
       "service": "instagram",
       "sent_at": "2026-12-18T20:49:00.424250Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 117.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 113.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.62,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.804416666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 76.4,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-ee590d74-5bcc-4c3e-8544-35c667fecba6": {
       "post_id": "igo-ee590d74-5bcc-4c3e-8544-35c667fecba6",
       "service": "instagram",
       "sent_at": "2026-12-18T17:07:11.280601Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 136.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 125.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.8000000000000003,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 7.917350000000001,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 64.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-24f08b00-2fad-4a2c-80fa-a44a18dc916e": {
       "post_id": "igo-24f08b00-2fad-4a2c-80fa-a44a18dc916e",
       "service": "instagram",
       "sent_at": "2026-12-19T00:33:07.665330Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 402.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 328.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 13.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 5.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 4.203,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 24.381866666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 65.8,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     },
     "igo-7276a61f-4a99-4584-b155-a82ba492b075": {
       "post_id": "igo-7276a61f-4a99-4584-b155-a82ba492b075",
       "service": "instagram",
       "sent_at": "2026-12-19T17:29:05.263457Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 150.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 124.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.215,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 4.76375,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 82.2,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
       "account": "cinema_ig",
-      "fetched_at": "2026-12-21T21:42:42.253281Z"
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
+    },
+    "igo-93b96e1f-8578-46f3-8e21-e7ec9ed72bd8": {
+      "post_id": "igo-93b96e1f-8578-46f3-8e21-e7ec9ed72bd8",
+      "service": "instagram",
+      "sent_at": "2026-12-22T00:26:49.818086Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 50.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "cinema_ig",
+      "fetched_at": "2026-12-22T00:45:03.623745Z"
     }
   }
 }
