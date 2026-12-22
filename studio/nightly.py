@@ -18,7 +18,7 @@ So what has worked is used most, what has hardly been tried still gets tried, an
 (learn.py "retires" it) stops being chosen. One video in ten (EXPLORE) is left entirely to the renderer's
 own dice, which keeps the comparison honest and lets new looks in.
 """
-import argparse, datetime, json, os, random, subprocess, sys, tempfile
+import argparse, datetime, json, os, random, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import yaml
 
