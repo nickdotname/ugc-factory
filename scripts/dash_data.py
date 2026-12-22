@@ -41,7 +41,7 @@ OURS_ONLY = {'nickdotname_ig'}
 METRICS = {'views': 'views', 'reach': 'reach', 'reactions': 'likes', 'comments': 'comments', 'shares': 'shares',
            'saves': 'saves', 'averageTimeWatched': 'watch', 'skipRate': 'skip', 'follows': 'follows', 'profileVisits': 'visits'}
 # the knobs that say what a studio video is about, per style (same idea as studio/nightly.py's SUBJECT)
-WHAT = {'flight': ['work'], 'detail': ['work'], 'math3d': ['topic', 'look'], 'portrait': ['work'], 'punch_her': ['moment', 'react', 'kind'], 'punch_him': ['moment', 'react', 'kind'], 'punch_date': ['moment', 'react', 'kind'], 'punch_college': ['moment', 'react', 'kind'], 'spirit': ['script', 'being', 'place', 'spirit', 'spiritvoice'], 'holo': ['figure', 'grade', 'pace', 'q'], 'kickgame': ['device', 'crowd', 'speed'], 'triptake': ['open', 'pace', 'duo', 'message'], 'memorytake': ['open', 'pace', 'line'], 'arcadetake': ['open', 'pace', 'tag'], 'mind': ['topic', 'kind', 'pace', 'voice', 'look'], 'fight': ['lineup', 'shape', 'start'], 'lyricworld': ['open', 'palette', 'light'], 'onetake': ['open', 'palette', 'pace', 'look'], 'blox': ['story'], 'tubes': ['palette', 'turns', 'duo'], 'feel': ['ask', 'moves', 'accent'], 'bassspot': ['room', 'ask'], 'memory': ['format', 'script'], 'tripintro': ['plot', 'message', 'wallpaper'], 'arcade3d': ['skill', 'title', 'message'], 'nycroute': ['place', 'hook'], 'cs': ['topic', 'duo'], 'familiar': ['set', 'light', 'line'], 'listen': ['first', 'mode'], 'years': ['tint', 'gate'], 'spot': ['count'], 'hose': ['stage', 'tint'], 'duel': ['pair', 'order'], 'race2': ['topic', 'duo'], 'race': ['topic', 'duo'], 'notes': ['set', 'duo'], 'notes_her': ['set', 'duo'], 'notes_him': ['set', 'duo'], 'notes_date': ['set', 'duo'], 'notes_college': ['set', 'duo'], 'defrag': ['look'], 'harmo': ['ratio'], 'track': ['palette', 'ink'], 'morph': ['country'], 'brick': ['order', 'palette'], 'math': ['topic', 'subject', 'lineup', 'maze', 'side', 'legs', 'turn', 'darts', 'crowd', 'spot', 'start', 'rival', 'curve', 'rows', 'centre', 'proof'], 'physics': ['scene', 'rule', 'duo'], 'fluid': ['obstacle', 'view'], 'ascii': ['scene'],
+WHAT = {'touch': ['clip'], 'flight': ['work'], 'detail': ['work'], 'math3d': ['topic', 'look'], 'portrait': ['work'], 'punch_her': ['moment', 'react', 'kind'], 'punch_him': ['moment', 'react', 'kind'], 'punch_date': ['moment', 'react', 'kind'], 'punch_college': ['moment', 'react', 'kind'], 'spirit': ['script', 'being', 'place', 'spirit', 'spiritvoice'], 'holo': ['figure', 'grade', 'pace', 'q'], 'kickgame': ['device', 'crowd', 'speed'], 'triptake': ['open', 'pace', 'duo', 'message'], 'memorytake': ['open', 'pace', 'line'], 'arcadetake': ['open', 'pace', 'tag'], 'mind': ['topic', 'kind', 'pace', 'voice', 'look'], 'fight': ['lineup', 'shape', 'start'], 'lyricworld': ['open', 'palette', 'light'], 'onetake': ['open', 'palette', 'pace', 'look'], 'blox': ['story'], 'tubes': ['palette', 'turns', 'duo'], 'feel': ['ask', 'moves', 'accent'], 'bassspot': ['room', 'ask'], 'memory': ['format', 'script'], 'tripintro': ['plot', 'message', 'wallpaper'], 'arcade3d': ['skill', 'title', 'message'], 'nycroute': ['place', 'hook'], 'cs': ['topic', 'duo'], 'familiar': ['set', 'light', 'line'], 'listen': ['first', 'mode'], 'years': ['tint', 'gate'], 'spot': ['count'], 'hose': ['stage', 'tint'], 'duel': ['pair', 'order'], 'race2': ['topic', 'duo'], 'race': ['topic', 'duo'], 'notes': ['set', 'duo'], 'notes_her': ['set', 'duo'], 'notes_him': ['set', 'duo'], 'notes_date': ['set', 'duo'], 'notes_college': ['set', 'duo'], 'defrag': ['look'], 'harmo': ['ratio'], 'track': ['palette', 'ink'], 'morph': ['country'], 'brick': ['order', 'palette'], 'math': ['topic', 'subject', 'lineup', 'maze', 'side', 'legs', 'turn', 'darts', 'crowd', 'spot', 'start', 'rival', 'curve', 'rows', 'centre', 'proof'], 'physics': ['scene', 'rule', 'duo'], 'fluid': ['obstacle', 'view'], 'ascii': ['scene'],
         'psy': ['field'], 'collage': ['palette'], 'liminal': ['place'], 'earth': ['scene', 'place', 'region', 'group', 'basin', 'span'], 'glitch': ['source'],
         'retro': ['theme', 'hook'], 'rocket': ['format'], 'type': ['layout'], 'band': ['wall'], 'producer': ['layout'],
         'lofi': ['theme', 'pop'], 'cursor': ['world'], 'growth': ['look'], 'vintage': ['tint', 'trip'], 'nyc': ['kind'], 'cutout': ['stage', 'bg'], 'mv': ['frame', 'words'], 'tinycode': ['program'], 'cinema': ['look', 'cell'], 'alife': ['start', 'palette'], 'satisfy': ['scene', 'disturb', 'material'], 'sandart': ['scene', 'palette', 'figure'], 'soapfilm': ['puff', 'drain'], 'scene': ['scene', 'place'], 'illusion': ['kind', 'shape'], 'reveal': ['country'], 'stare': ['kind', 'scene'], 'ebru': ['pattern', 'palette'], 'measure': ['kind', 'palette'], 'hue': ['kind', 'set'], 'angle': ['kind', 'orient'], 'depth': ['shape', 'texture'], 'turing': ['pattern', 'palette'], 'stopit': ['thing', 'ask', 'duo'], 'marble': ['animal', 'board'], 'strings': ['palette', 'ask', 'duo'], 'bauhaus': ['look', 'palette'], 'planet': ['world', 'sky'], 'escalate': ['story', 'set'], 'postcard': ['lead', 'line', 'shots'], 'nycfeel': ['format', 'hood', 'event', 'borough', 'caption', 'mission', 'talk', 'item', 'lead', 'time', 'line'], 'sides': ['pair', 'palette'], 'breakdown': ['look', 'order', 'ask'], 'ghost': ['script', 'tone'], 'still': ['cast', 'tone'], 'lift': ['palette', 'floor'], 'oddone': ['kind', 'field'], 'smoke': ['palette', 'snow'], 'cover': ['scene'], 'cover_band': ['scene'], 'cover_ascii': ['scene'], 'dream': ['scene'], 'artplay': ['play']}
@@ -60,11 +60,14 @@ def load(path, default):
 
 
 GRAPH = 'https://graph.facebook.com/v27.0/'
+UA = 'Mozilla/5.0 (ugc-factory dashboard)'
 PFP_EVERY = 86400                                 # seconds between fetches of an account's profile picture
 
 
 def _get(url, token=None):
-    req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token} if token else {})
+    # Cloudflare answers urllib's own name (Python-urllib/3.x) with 403: every page's bio taps were blank on the
+    # dashboard until 2026-12-21 while studio/learn.py, which sends a name, read the same address.
+    req = urllib.request.Request(url, headers={'User-Agent': UA, **({'Authorization': 'Bearer ' + token} if token else {})})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
 
@@ -184,10 +187,22 @@ def taps(old):
         row = [int((stats[d] or {}).get(k, 0)) for d in days]
         at = last.get(k) if isinstance(last.get(k), dict) else {}
         out[name].update(taps=row, taps7=sum(row), tap_last=at.get('at'))
+        # taps opened inside the Instagram app (link/worker.js "instagram", counted since that worker is deployed): the
+        # rest are browsers, which includes scanners and our own checks
+        if isinstance(stats.get('instagram'), dict): out[name]['taps_ig'] = int(stats['instagram'].get(k, 0))
         # listen-page buttons pressed after a tap on this account's link (link/worker.js "out"), e.g. {"spotify": 3}
         presses = (stats.get('out') or {}).get(k) if isinstance(stats.get('out'), dict) else None
         out[name]['listens7'] = {s: int(n) for s, n in presses.items()} if isinstance(presses, dict) else {}
     return out
+
+
+def bio_tracked(website, link):
+    """Does the page's bio open its own counted link? True / False, None when the bio is unknown. A bio that says
+    closequarters.vip and not listen.closequarters.vip/<page> sends people on uncounted."""
+    if not website or not link: return None
+    u = urllib.parse.urlparse(website if '//' in website else '//' + website)
+    return (u.path.rstrip('/').lower() == link.lower()
+            and (u.hostname or '').startswith(('listen.closequarters.', 'cq-listen.')))
 
 
 def iso(s):
@@ -325,6 +340,9 @@ def main(out):
                                **followers(hist, a, today), **(tapped.get(a) or {}))
                           for a in accs],
                 posts=rows)
+    for a in data['accounts']:
+        ok = bio_tracked(a.get('website'), a.get('link'))
+        if ok is not None: a['bio_tracked'] = ok
     try:                                         # yesterday's winners to repost by hand with the real track (scripts/repost_list.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import repost_list
         data['repost'] = repost_list.write(rows, os.path.dirname(os.path.abspath(out)))

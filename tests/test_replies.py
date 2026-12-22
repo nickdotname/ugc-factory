@@ -248,3 +248,44 @@ def test_never_answers_itself():
     assert R.ours({'from': {'id': R.ACCOUNTS['math_ig'][0]}}, uid)
     assert R.ours({'text': '🎧 Talk – @close__quarters'}, uid)          # no author: left alone
     assert not R.ours({'username': 'someone.else', 'from': {'id': '123', 'username': 'someone.else'}}, uid)
+
+
+def test_pause_game_wins_are_cheered(tmp_path, monkeypatch):
+    """A wordless comment on PAUSE ON THE KICK is a screenshot of the winning frame (2026-12-21)."""
+    now = dt.datetime(2026, 12, 22, 1, 0, tzinfo=dt.timezone.utc)
+    ts = (now - dt.timedelta(minutes=30)).isoformat()
+    comments = [{"id": "p%d" % i, "username": "u%d" % i, "timestamp": ts} for i in range(5)] + [
+        {"id": "t1", "text": "Klarte det", "username": "u9", "timestamp": ts}]
+    uid, posted, asked = R.ACCOUNTS["tests8_ig"][0], [], []
+
+    def graph(method, path, token, **params):
+        if path.endswith("/media"):
+            return {"data": [{"id": "m1", "comments_count": 6, "timestamp": ts, "caption": "one pause #8bit #pauseit"}] if path.startswith(uid) else []}
+        if path.endswith("/comments"):
+            return {"data": comments}
+        posted.append(params["message"])
+        return {"id": "r"}
+
+    def ai(account, caption, comment, title, cid, key, game=None):
+        asked.append((comment, bool(game)))
+        return "you did it"
+    monkeypatch.setattr(R, "graph", graph); monkeypatch.setattr(R, "ai_reply", ai)
+    monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json"))
+    monkeypatch.setattr(R, "song_titles", lambda: {"m1": "Passage (Waiting)"})
+    for k in ("IG_TOKEN", "IG_TOKEN_3", "OPENAI_API_KEY"):
+        monkeypatch.setenv(k, "x")
+    R.run(now=now)
+    wins = [m for m in posted if m != "you did it"]
+    assert len(wins) == len(set(wins)) == 5 and all("Passage (Waiting) by @close__quarters" in w for w in wins)
+    assert asked == [("Klarte det", True)]
+    assert json.loads((tmp_path / "state.json").read_text())["wins"] == {"m1": 5}
+
+
+def test_verdicts_only_in_pause_games():
+    game = R.game_of("a few frames #pauseit")
+    assert game and R.game_of("find the odd one #braintest") is None
+    assert R.clean_ai("nailed it, the party lives", game=game) and R.clean_ai("nailed it") is None
+    assert R.clean_ai("follow for more", game=game) is None
+    assert all(R.clean_ai(w, game=game) for w in game["wins"])                # no asks, short enough
+    assert "do not say whether it is right" in R.ai_prompt("tests8_ig", "x", "y", "Talk", True)
+    assert "cheer the win" in R.ai_prompt("tests8_ig", "x", "y", "Talk", True, game)
