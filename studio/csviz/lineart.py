@@ -1,23 +1,22 @@
-"""A picture as one closed line, for Fourier circles to draw: smooth the paint away (median, bilateral, mean shift),
-find its lines with a difference of Gaussians, thin them to one pixel, trace each stroke, and join the strokes into
+"""A line drawing as one closed line, for Fourier circles to draw: thin its lines to one pixel, trace each stroke, and join the strokes into
 one tour (nearest stroke next). The tour is resampled to n points evenly by length; `jump` marks the samples on the
 straight hops between strokes, so a detailed drawing can lift the pen there."""
 import cv2
 import numpy as np
-from skimage.morphology import skeletonize, remove_small_objects
 
 
-def lines(img, box, H=700, sigma=1.8, eps=-0.35, keep=80):
-    hh, ww = img.shape[:2]
-    crop = img[int(box[1] * hh):int(box[3] * hh), int(box[0] * ww):int(box[2] * ww)]
-    crop = cv2.resize(crop, (int(crop.shape[1] * H / crop.shape[0]), H), interpolation=cv2.INTER_AREA)
-    sm = cv2.medianBlur(crop, 7)
-    for _ in range(2): sm = cv2.bilateralFilter(sm, 9, 30, 7)
-    sm = cv2.pyrMeanShiftFiltering(sm, 8, 18)
-    g = cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY).astype(np.float32)
-    d = cv2.GaussianBlur(g, (0, 0), sigma) - 0.99 * cv2.GaussianBlur(g, (0, 0), sigma * 1.6)
-    b = remove_small_objects(d < eps, max_size=keep)
-    return skeletonize(b), crop
+def thin(m):
+    """A boolean picture thinned to lines one pixel wide (Zhang and Suen, 1984), in numpy: no scikit-image on Actions."""
+    m = np.pad(m.astype(np.uint8), 1)
+    while True:
+        gone = 0
+        for step in (0, 1):
+            P = [np.roll(m, s, (0, 1)) for s in ((1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1))]     # N, NE, E, SE, S, SW, W, NW
+            near = sum(P); turns = sum((P[k] == 0) & (P[(k + 1) % 8] == 1) for k in range(8)); N, E, S, W_ = P[0], P[2], P[4], P[6]
+            sides = (N * E * S == 0) & (E * S * W_ == 0) if step == 0 else (N * E * W_ == 0) & (N * S * W_ == 0)
+            kill = (m == 1) & (near >= 2) & (near <= 6) & (turns == 1) & sides
+            m[kill] = 0; gone += int(kill.sum())
+        if not gone: return m[1:-1, 1:-1].astype(bool)
 
 
 def strokes(sk, least=12):
@@ -41,16 +40,10 @@ def tour(cs):
 
 
 def from_drawing(png, n=32768):
-    """A clean line drawing (black lines on white, studio/csviz/faces/*.png) as one tour, like path()."""
+    """A clean line drawing (black lines on white, studio/csviz/faces/*.png) as one tour: its points as complex numbers, and which of them are on a hop."""
     g = cv2.imread(png, cv2.IMREAD_GRAYSCALE)
-    sk = skeletonize(g < 128)
+    sk = thin(g < 128)
     return _tour_path(tour(strokes(sk)), n)
-
-
-def path(img, box, n=32768, **kw):
-    sk, crop = lines(img, box, **kw)
-    z, J = _tour_path(tour(strokes(sk)), n)
-    return z, J, crop
 
 
 def _tour_path(cs, n):
