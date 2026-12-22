@@ -5,9 +5,9 @@
 
 Every scene is one locked shot of a thing with an empty writing surface, and one move that takes the writing away and
 brings other writing back: a skateboard kickflips, a lecture-hall board slides up, an aisle sign turns on its chains, a
-truck passes a motel sign. The move is rendered twice, once with the surface bare (`base`) and once with it covered in
-the ink (`ink`); the nightly renderer mixes the two through the words, so chalk, paint and plastic letters take the
-scene's own light and shadow. meta.json holds where the surface's corners are, at SUB moments inside every frame's
+truck passes a motel sign. The move is rendered with the surface bare (`base`), and the frames named in REFS once more
+with it covered in ink (`ink`); the nightly renderer carries that ink along with the surface, lit as the bare one is, and
+shows it through the words, so chalk, paint and plastic letters take the scene's own light and shadow. meta.json holds where the surface's corners are, at SUB moments inside every frame's
 shutter, so words blur with the thing they are on. Nothing here is run at night: only when a scene changes.
 """
 import json, math, os, random, sys
@@ -18,6 +18,7 @@ from bpy_extras.object_utils import world_to_camera_view
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(os.path.dirname(HERE))
 W, H, FPS, SUB, SHUTTER = 1080, 1920, 30, 7, 0.55
 R = random.Random(4)
+REFS = {'deck': [0], 'chalk': [0, -1], 'aisle': [0], 'motel': []}          # the frames also drawn covered in ink
 
 
 # ------------------------------------------------------------------ small helpers
@@ -59,6 +60,17 @@ def box(size, at, m, parent=None, bevel=0.0, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=at, rotation=rot); o = bpy.context.object; o.scale = size; bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     if bevel: b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 4
     return put(o, m, parent)
+
+
+class Pile:
+    """Hundreds of plain boxes as one mesh a material: a thousand separate cubes took minutes to make."""
+    def __init__(self): self.d = {}
+    def add(self, size, at, m):
+        v, f = self.d.setdefault(m.name, ([], [])); b = len(v); (a, c, e), (x, y, z) = [q / 2 for q in size], at
+        v += [(x + i * a, y + j * c, z + k * e) for i in (-1, 1) for j in (-1, 1) for k in (-1, 1)]; f += [tuple(b + q for q in r) for r in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]
+    def done(self):
+        for n, (v, f) in self.d.items():
+            me = bpy.data.meshes.new(n); me.from_pydata(v, [], f); me.update(); me.materials.append(bpy.data.materials[n]); bpy.context.collection.objects.link(bpy.data.objects.new(n, me))
 
 
 def cyl(r, depth, at, m, parent=None, rot=(0, 0, 0), bevel=0.0):
@@ -136,7 +148,7 @@ def deck():
         for q in (-1, 1): cyl(.265, .34, (q * .84, y, -.47), white, root, (0, math.pi / 2, 0), .07)
         for q in (-1, 1):
             for z in (-1, 1): cyl(.048, .03, (q * .21, y + z * .29, .012), bolt, root, bevel=.012)
-    rest = .735; N = 24; root.rotation_mode = 'XYZ'; turn = empty('turn'); turn.rotation_euler = (0, 0, -.07); root.parent = turn
+    rest = .735; N = 23; root.rotation_mode = 'XYZ'; turn = empty('turn'); turn.rotation_euler = (0, 0, -.07); root.parent = turn
     def pose(t):                                                    # t in frames
         air = min(1.0, max(0.0, (t - 2.5) / 16.0)); h = 3.0 * 4 * air * (1 - air); e = air * air * (3 - 2 * air) * .45 + air * .55
         pop = math.sin(math.pi * min(1, max(0, t / 5.0))) * .16 + (.10 * math.sin(math.pi * air)); land = max(0.0, t - 18.5); b = .07 * abs(math.sin(land * 1.1)) * math.exp(-land * .8)
@@ -173,7 +185,7 @@ def chalk():
     box((.15, .05, .045), (.33, -.02, .022), noisy(mat('felt', rough=1), (.10, .09, .08), (.42, .40, .37), scale=20), front, .008)
     box((WB, .15, .02), (0, .03, -.05), alu, bevel=.004); 
     area((-1.4, -2.6, 3.9), (0, .1, 1.2), 2.8, 118, (1, .93, .82), .3); area((1.6, -3.4, 3.6), (.2, .1, 1), 2.4, 46, (.85, .93, 1), .3)
-    N = 26
+    N = 23
     for k in range(-4, N * 2 + 8):
         t = k / 2; u = min(1.0, max(0.0, t / 19.0)); e = u * u * (3 - 2 * u); land = max(0.0, t - 19); front.location = (0, 0, (HB + .05) * e - .012 * abs(math.sin(land * .9)) * math.exp(-land * .5)); front.keyframe_insert('location', frame=t)
     linear(front); camera((.10, -5.1, .84), (.0, .1, .82), 70)
@@ -191,17 +203,17 @@ def aisle():
     for k in range(9):
         for x in (-1.15, 1.15): box((.22, 2.2, .04), (x, k * 3.2 - 1, 4.06), tube)
     shelf = mat('shelf', (.78, .78, .76), .4); pal = [(.75, .06, .04), (.90, .42, .03), (.95, .74, .06), (.05, .28, .62), (.10, .45, .16), (.85, .83, .78), (.55, .08, .32), (.03, .5, .55), (.88, .30, .38)]
-    M = [mat('p%d' % k, c, .32) for k, c in enumerate(pal)]; tag = mat('tag', (.96, .93, .55), .6)
+    M = [mat('p%d' % k, c, .32) for k, c in enumerate(pal)]; tag = mat('tag', (.96, .93, .55), .6); pile = Pile()
     for s in (-1, 1):
         box((.06, 34, 2.7), (s * 2.55, 13, 1.35), shelf)
         for lv in range(5):
             z = .12 + lv * .52; box((.75, 34, .035), (s * 2.18, 13, z), shelf); y = -3.0
             while y < 24:
-                w = R.uniform(.55, 1.5); m = R.choice(M); h = R.uniform(.26, .43); n = max(2, int(w / R.uniform(.13, .24))); box((.05, .16, .05), (s * 1.79, y + w / 2, z - .01), tag)
+                w = R.uniform(.55, 1.5); m = R.choice(M); h = R.uniform(.26, .43); n = max(2, int(w / R.uniform(.13, .24))); pile.add((.05, .16, .05), (s * 1.79, y + w / 2, z - .01), tag)
                 for q in range(n):
-                    if R.random() < .95: box((R.uniform(.28, .4), w / n * .92, h * R.uniform(.97, 1.0)), (s * 2.03, y + (q + .5) * w / n, z + .02 + h / 2), m)
+                    if R.random() < .95: pile.add((R.uniform(.28, .4), w / n * .92, h * R.uniform(.97, 1.0)), (s * 2.03, y + (q + .5) * w / n, z + .02 + h / 2), m)
                 y += w + .02
-    box((6, .1, 4.2), (0, 27, 2.1), mat('end', (.86, .84, .78), .7)); box((3.6, .1, .8), (0, 26.9, 2.9), mat('endsign', (.75, .1, .06), .5))
+    pile.done(); box((6, .1, 4.2), (0, 27, 2.1), mat('end', (.86, .84, .78), .7)); box((3.6, .1, .8), (0, 26.9, 2.9), mat('endsign', (.75, .1, .06), .5))
     root = empty('sign', (0, 0, 2.52)); green = noisy(mat('green', rough=.34), (.010, .115, .075), (.013, .135, .09), scale=1.2, lo=.3, hi=.7); white = mat('white', (.93, .92, .86), .4)
     p = box((1.50, .045, 1.30), (0, 0, 0), green, root, .02); trim = mat('trim', (.93, .92, .86), .35)
     for z in (-.665, .665): box((1.56, .06, .035), (0, 0, z), trim, root, .008)
@@ -212,7 +224,7 @@ def aisle():
             z = .70 + k * .045; bpy.ops.mesh.primitive_torus_add(major_radius=.021, minor_radius=.0052, location=(x, 0, z), rotation=(math.pi / 2, 0, (k % 2) * math.pi / 2)); o = bpy.context.object; o.scale = (1, 1.35, 1); put(o, steel, root)
     box((1.3, .05, .04), (0, 0, 1.62), steel, root)
     area((-1.2, -3.2, 3.6), (0, 0, 2.5), 1.6, 34, (1, .97, .92)); area((1.8, -2.6, 1.2), (0, 0, 2.5), 1.6, 9, (1, .95, .9))
-    N = 46
+    N = 40
     for k in range(-4, N * 2 + 8):
         t = k / 2; c, w = 13.0, .20                                    # a push, then a damped swing about the half turn
         a = math.pi * (0 if t <= 0 else (1 - math.cos(math.pi * min(1, t / c))) / 2) + (0 if t <= c * .62 else .20 * math.sin((t - c * .62) * w) * math.exp(-(t - c * .62) * .085) * min(1, (t - c * .62) / 5) * (1 if t < N - 8 else max(0, (N - t) / 8)))
@@ -270,7 +282,7 @@ def main():
     name, out = sys.argv[1], sys.argv[2]; opt = lambda k, d: type(d)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else d
     os.makedirs(out, exist_ok=True); s = reset(opt('--spp', 96), opt('--scale', 1.0)); n, panels, swap = SCENES[name](); cam = s.camera
     which = [int(x) for x in opt('--frames', '').split(',') if x] or list(range(n)); half = 'half' in sys.argv
-    meta = dict(scene=name, frames=n, w=W, h=H, sub=SUB, panels={k: [] for k in panels}, ink=bool(swap))
+    meta = dict(scene=name, frames=n, w=W, h=H, sub=SUB, panels={k: [] for k in panels}, ink=[r % n for r in REFS[name]])
     for f in range(n):
         for k, (ob, cs) in panels.items():
             row = []
@@ -279,9 +291,9 @@ def main():
                 row.append([[round(v.x * W, 2), round((1 - v.y) * H, 2)] for v in (world_to_camera_view(s, cam, ob.matrix_world @ Vector(c)) for c in cs)])
             meta['panels'][k].append(row)
     json.dump(meta, open(os.path.join(out, 'meta.json'), 'w'))
-    for kind in ['base'] + (['ink'] if swap else []):
+    for kind in ('base', 'ink'):
         for ob, slot, a, b in swap: ob.data.materials[slot] = a if kind == 'base' else b
-        for f in which:
+        for f in (which if kind == 'base' else [r for r in meta['ink'] if r in which]):
             p = os.path.join(out, '%s_%03d.png' % (kind, f))
             if os.path.exists(p) and '--resume' in sys.argv: continue
             s.frame_set(f); s.render.filepath = p; bpy.ops.render.render(write_still=True)
