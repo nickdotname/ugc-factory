@@ -119,8 +119,10 @@ class MullerLyer:
 
 class Ebbinghaus:
     def __init__(s, r, flip, pal):
-        s.pal = pal; s.R = r.choice([52, 58, 64]); s.big = (s.R * 1.5, s.R * 3.0, 6); s.small = (s.R * 0.42, s.R * 1.75, 8)
-        s.ca, s.cb = ((540, 770), (540, 1240)) if not flip else ((540, 1240), (540, 770))
+        s.pal = pal; s.R = r.choice([66, 70, 74])  # 52-64 until 2026-12-22: the two flowers filled a third of the phone
+        s.big = (s.R * 1.5, s.R * 3.0, 6); s.small = (s.R * 0.42, s.R * 1.75, 8)
+        big, small = 4.5 * s.R, 2.17 * s.R; top = 940 - big - small - 6          # half-heights of the two flowers; stacked, they fill y 440-1440
+        s.ca, s.cb = ((540, top + big), (540, top + 2 * big + small + 12)) if not flip else ((540, top + 2 * small + big + 12), (540, top + small))
     def draw(s, img, ctx, slide, meas, base):
         cb = (s.cb[0], s.cb[1] + (s.ca[1] - s.cb[1]) * slide)
         if ctx > 0:

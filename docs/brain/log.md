@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22: **the winning pages' numbers, turned into weights** ([[reviews/2026-12-22-winning-pages]]): stare and hue lean to the two calm songs (13 of 16 against 4 of 16; new `songs:` key on a nightly target), races open on the maze, the burned-in SONG card leaves stopit, physics, the pour, sandart, ebru, turing, tinycode, depth, angle, lift and ghost, Ebbinghaus fills the phone, the Mandelbrot zooms from frame 1. No page posts more.
 - 2026-12-22: **the show starts on @the.loose.change** (`show`, day 1 of 30; Dylan: "this one is perfect! lets start posting"): Gary the landlord, one narrator, votes in the comments. post_file.yml can post through Buffer, at a set time, and keeps a log. nick_studio 2 -> 1 a day beside it. boss: the clip with the black shots is never booked (`require: [view]`). [[styles]]
 - 2026-12-22: **experiments**: algorithm.races race2 back on, 1 a night (winning 9.52x, n=6; posts_per_day 7 -> 8); zoom.into.art artplay 2 -> 3 (1.72x, n=10; posts_per_day 4 -> 5). duel / track / stopit held at the 11 h window's ceiling. [[reviews/2026-12-22-experiments]]
 - 2026-12-22: **sonic.dancer, `places`** (live: feel 1, bassspot 1, places 1): the same song from seven places, after a headphones reel Dylan sent. **drain** (live, one of duel's slots): the title is the song's name (Dylan). [[styles]]
