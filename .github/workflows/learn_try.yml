@@ -1,4 +1,4 @@
-# Puts an earlier try run's samples on anim-try-out (learn/). Runs on pushes to learn-try only (never on main).
+# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
 name: learn-try
 on:
   push:
@@ -7,14 +7,26 @@ permissions:
   contents: write
   actions: read
 jobs:
-  collect:
+  flight:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
       - uses: actions/download-artifact@v4
-        with: {run-id: "50941087192", github-token: "${{ github.token }}", path: out, merge-multiple: true}
-      - run: |
-          ls -la out
+        with: {run-id: "50941087192", github-token: "${{ github.token }}", path: out, merge-multiple: true, pattern: "[bm]*"}
+      - name: setup
+        run: |
+          rm -f out/hunters_src.jpg; ls -la out
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libcairo2
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          mkdir -p /tmp/d studio/art/cache && python studio/detail/fetch.py /tmp/d hunters && cp /tmp/d/hunters.jpg studio/art/cache/flight_hunters.jpg
+      - name: render
+        run: |
+          CQ_WINDOW=40,70 python studio/flight_video.py studio/songs/passage-waiting 5 out/flight_hunters.mp4 2>&1 | tail -5; ls -la out
+      - name: publish to the anim-try-out branch
+        run: |
           cd "$GITHUB_WORKSPACE/out"; for i in 1 2 3 4 5 6 7 8; do
             rm -rf "$RUNNER_TEMP/o"; git clone -q --filter=blob:none --no-checkout --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
             G="git -C $RUNNER_TEMP/o"; $G config user.name cq-bot; $G config user.email "41898282+github-actions[bot]@users.noreply.github.com"; $G read-tree HEAD
