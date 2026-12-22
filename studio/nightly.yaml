@@ -39,7 +39,9 @@ targets:
     # build/strip stories should land in 10-14 s, so no whole-stretch cut and nothing joined past 14 s.
     retire: {cut: [full]}
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md): with no pictures 118 median (n=9), with them 14-25 (n=17).
-    mix: {pictures: {'0.0': 1}}
+    # 2026-12-21: `look: zoom` (every part alone in turn, its track opening over the screen, the full song only at the end)
+    # waits for Dylan's eye: today's look only until then.
+    mix: {pictures: {'0.0': 1}, look: {tracks: 1}}
     per_night: 1               # 2026-12-06 review: dylancantor23 median 38 (trial reels); ~1 automated a day, Dylan adds filmed posts. 3 until 12-06, 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
     join: 14                # glue neighbouring sections into videos up to this many seconds (45 until 2026-11-29)
   # close__quarters, 2026-11-24: the band's own dance footage is what has worked (two hand-posted dance videos: 169 and
