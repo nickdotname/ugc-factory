@@ -794,7 +794,7 @@ function update(t, SX = null) {
   bars.visible = !!P.bars; if (P.bars) { camera.updateMatrixWorld(); bars.position.set(0, -.3, -.7).applyMatrix4(camera.matrixWorld); bars.quaternion.copy(camera.quaternion); bars.rotateZ(.04 * Math.sin(t * 1.7)); }
   camera.updateMatrixWorld();
   // text
-  if (MODE === 'nap') { const a = t - S.t0; LINE.textContent = S.text || ''; LINE.style.opacity = (smooth(.15, .7, a) * (1 - smooth(S.t1 - S.t0 - .25, S.t1 - S.t0, a))).toFixed(2); TITLE.style.opacity = STAMP.style.opacity = REC.style.opacity = 0; }
+  if (MODE === 'nap') { const a = t - S.t0; LINE.textContent = S.text || ''; LINE.style.opacity = ((i === 0 ? 1 : smooth(.12, .4, a)) * (1 - smooth(S.t1 - S.t0 - .25, S.t1 - S.t0, a))).toFixed(2); TITLE.style.opacity = STAMP.style.opacity = REC.style.opacity = 0; }
   else { const a = t - S.t0; TITLE.textContent = SPEC.title || ''; TITLE.style.opacity = '1';      // the title stays the whole way (smaller after the first shot)
     TITLE.style.fontSize = i === 0 ? '78px' : '54px'; TITLE.style.top = i === 0 ? '330px' : '250px';
     LINE.textContent = S.text || ''; LINE.style.opacity = S.text ? smooth(.2, .6, a).toFixed(2) : 0;
@@ -802,7 +802,7 @@ function update(t, SX = null) {
     REC.textContent = '▶ PLAY'; REC.style.opacity = mod(t, 1.2) < .8 ? '1' : '0'; }
   if (PICK) { LINE.style.opacity = TITLE.style.opacity = STAMP.style.opacity = REC.style.opacity = 0; PU.uFade.value = 0; return; }
   SONG.style.opacity = SPEC.song ? (smooth(DUR - 2.4, DUR - 1.9, t)).toFixed(2) : 0;   // the song credit over the last 2 s
-  PU.uFade.value = 1 - smooth(0, .25, t) * (1 - smooth(DUR - .35, DUR, t)) ;
+  PU.uFade.value = smooth(DUR - .35, DUR, t);          // 2026-12-22: the picture and its first line are there on frame 0 (it faded up from black, words last)
 }
 // ---- mode `pick`: four places in a grid on frame 0, a cursor hopping between them, a stake, a count from five; then each
 // place in turn (SPEC.shots[].line, two comforts and one quiet wrong detail); then the grid again, waiting. SPEC.grid:
