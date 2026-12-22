@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
           - {out: clones_ride, style: clones, song: full-ride, seed: 7, win: '10,30', knobs: '{"palette":"poster","last":"inks","ask":"guy","order":"bass"}'}
