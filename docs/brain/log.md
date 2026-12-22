@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-21: replies on PAUSE ON THE KICK cheer the win (Dylan: "they got it correct"): a wordless comment there is the screenshot of the winning frame, so it gets one of 16 cheers, none repeated under a post until all are used; written comments ("Klarte det") are taken at their word. Everywhere else we still never say right or wrong.
 - 2026-12-21: **`touch` live on glitch.archive.exe**, one a day (Dylan: "These are great"): his first-person clips, plain until the hand lands, then 14-18 s of hard glitch run by the kicks, bass and snares; song muffled until the touch. Each clip once. New clips go in studio/touch/clips.json.
 - 2026-12-21: spirit episodes rebuilt after a reel-by-reel study of the source account Dylan pointed to (start mid-crisis, act the idea out, change place every 10-20 s, line-drawing cutaways, painted frames). Ours: acts, 10 shock events, 5 new places (space, doors, rabbit hole, giant table, tiny town), 12 new shots, 18 drawings, brush-stroke paint pass (studio/paint/), 10 new `trip` scripts drawn 10 : deep 4 : light 1. Our own characters, worlds and lines.
 - 2026-12-21: psychedelic.station spirit 1 -> 2 a night (10 posts a day), nostalgia defrag 2 -> 3 (Dylan OK'd both).
