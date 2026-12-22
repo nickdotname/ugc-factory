@@ -1,0 +1,21 @@
+    10 s  torch.jit.script
+     ^^^^^^^^^^^^^^^^
+AttributeError: module 'torch.jit' has no attribute 'script'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/voice_try.py", line 18, in <module>
+    for n, v, L in (('kid', 'am_puck', TOWN), ('spirit', 'am_onyx', STAR)): save('kokoro_' + n, [sf.read(voice.speak(x, voice=v)[0])[0] for x in L], 24000)
+                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/voice_try.py", line 18, in <listcomp>
+    for n, v, L in (('kid', 'am_puck', TOWN), ('spirit', 'am_onyx', STAR)): save('kokoro_' + n, [sf.read(voice.speak(x, voice=v)[0])[0] for x in L], 24000)
+                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/voice.py", line 83, in speak
+    pipe = pipeline()
+           ^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/voice.py", line 52, in pipeline
+    except Exception as exc: raise VoiceUnavailable('kokoro model not available: %s' % exc)  # not cached, host unreachable
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+voice.VoiceUnavailable: kokoro model not available: module 'torch.jit' has no attribute 'script'
+
