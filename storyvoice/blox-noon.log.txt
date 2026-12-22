@@ -1,0 +1,29 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 0.99  4.00 words/s  pitch [94, 129, 193]  = 6.49  (51 s)  Don't let go. In this town, gravity quits at noon, for one minute, so you tie yourself to something heavy. The mayor picked a couch, passed the clouds, you don't come down. That was March.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.15 words/s  pitch [104, 183, 216]  = 6.51  (48 s)  Don't let go! In this town, gravity quits at noon. For one minute, so you tie yourself to something heavy. The mayor picked a couch. Past the clouds, you don't come down. That was March.
+   narrator 0  heard 1.00  5.11 words/s  pitch [99, 130, 193]  = 5.97  (41 s)  So every day my brother Blue holds my rope. Double knot. Yesterday we had a fight, he tied it without talking. It was a single knot. Blue had a whole tree to hold onto.
+   narrator 1  heard 1.00  4.75 words/s  pitch [106, 144, 204]  = 6.13  (43 s)  So every day, my brother Blue holds my rope. Double knot. Yesterday we had a fight. He tied it without talking. It was a single knot. Blue had a whole tree to hold onto.
+   narrator 2  heard 0.99  4.07 words/s  pitch [105, 163, 237]  = 6.59  (50 s)  Every day, my brother Blue holds my rope. Double knot. Yesterday, we had a fight. He tied it without talking. It was a single knot. Blue had a whole tree to hold onto.
+   narrator 0  heard 1.00  5.28 words/s  pitch [96, 146, 207]  = 5.98  (21 s)  He looked up at me, and he let go. Why would you do that?
+   narrator 1  heard 1.00  5.70 words/s  pitch [87, 107, 286]  = 5.84  (20 s)  He looked up at me, and he let go. Why would you do that?
+   narrator 2  heard 1.00  4.95 words/s  pitch [144, 215, 287]  = 6.07  (20 s)  He looked up at me, and he let go. Why would you do that?
+   narrator 3  heard 1.00  3.66 words/s  pitch [88, 204, 272]  = 6.82  (26 s)  He looked up at me and he let go. Why would you do that?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  4.03 words/s  pitch [86, 128, 152]  = 6.58  (19 s)  You were getting small.
+   blue 1  heard 0.92  4.12 words/s  pitch [114, 161, 227]  = 6.21  (18 s)  You are getting small.
+   narrator 0  heard 1.00  3.40 words/s  pitch [109, 138, 257]  = 6.69  (22 s)  Now we're both past the clouds, and something bumped my head.
+   narrator 1  heard 1.00  4.44 words/s  pitch [99, 134, 245]  = 6.47  (19 s)  Now we're both past the clouds, and something bumped my head!
+   elder 0  heard 1.00  2.26 words/s  pitch [77, 95, 122]  = 6.46  (18 s)  Shoes off.
+   elder 1  heard 1.00  1.96 words/s  pitch [0, 0, 0]  = 6.00  (19 s)  Shoes off
+   narrator 0  heard 1.00  3.89 words/s  pitch [266, 270, 273]  = 6.03  (13 s)  It's nice up here.
+   narrator 1  heard 1.00  4.04 words/s  pitch [103, 180, 285]  = 6.84  (13 s)  It's nice up here.
+blox-noon: 7 paragraphs, 29 s, worst heard 0.99
