@@ -43,7 +43,7 @@ ACCOUNTS = {
     'earth_ig': ('17841434102536869', 'earth.data.live'),
     'retro_ig': ('17841464864158066', 'retro.vibes.arcade'),
     'rocket_ig': ('17841474364662873', 'rocket.league.lit'),
-    'vintage_ig': ('17841450664049438', 'vintage.media.archive'),
+    'vintage_ig': ('17841450664049438', 'sonic.dancer'),
     'nyc_ig': ('17841417506734646', 'nyc.daily.aesthetic'),
     'tinycode_ig': ('17841456251449087', 'tiny.code.loops'),
     'cinema_ig': ('17841474330049873', 'ascii.cinema.tty'),
@@ -60,14 +60,14 @@ ACCOUNTS = {
     'lowpoly_ig': ('17841466172284190', 'what.if.town'),
     'date_ig': ('17841480776357296', 'situationship.notes'),
     'zoom_ig': ('17841412150686933', 'zoom.into.art'),
-    'toon_ig': ('17841465424467444', 'rubberhose.radio'),
+    'toon_ig': ('17841465424467444', 'math.explainer'),
 }
 # Accounts with no Facebook Page (Unified login) have a token of their own, in the slot accounts.yaml names; the rest
 # share IG_TOKEN, except the two Pages Adrianne owns (eyetrick_ig, fourier_ig), read with their Page token from
 # IG_PAGE_TOKENS (Instagram user id -> token), the way src/publishers/instagram.py posts to them.
 TOKENS = {'races_ig': 'IG_TOKEN_2', 'tests8_ig': 'IG_TOKEN_3', 'notes_ig': 'IG_TOKEN_4', 'her_ig': 'IG_TOKEN_6', 'him_ig': 'IG_TOKEN_5',
           'toon_ig': 'IG_TOKEN_7', 'zoom_ig': 'IG_TOKEN_8', 'date_ig': 'IG_TOKEN_9', 'college_ig': 'IG_TOKEN_10', 'lowpoly_ig': 'IG_TOKEN_11'}
-OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change'}
+OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change', 'vintage.media.archive', 'rubberhose.radio'}   # and what two pages used to be called
 BAND = {'close_quarters_ig'}            # the band's own account doesn't tag itself
 
 

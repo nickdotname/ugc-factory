@@ -91,6 +91,9 @@ class AccountConfig(StrictModel):
     provider: Provider = Provider.BUFFER
     #: Direct Instagram only.
     login: InstagramLogin = InstagramLogin.INSTAGRAM
+    #: Direct Instagram only: the account's username. Its public figures (views, likes, comments) are read by it when the
+    #: account's own token may not read insights (``InstagramPublisher.read_publicly``).
+    handle: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._]{1,30}$")
     #: Direct Instagram only: publish every post as a trial reel.
     trial_reels: bool = False
     #: Direct Instagram only: Instagram has given this account trial reels, so the videos the trial lane marks
