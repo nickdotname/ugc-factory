@@ -1,82 +1,34 @@
 [
  {
-  "r": "claw",
-  "s": "full-ride",
-  "w": "30,52",
-  "n": 5,
-  "o": "claw_a",
-  "k": "{\"prize\": \"red\", \"line\": \"three coins. will it hold on?\"}"
- },
- {
-  "r": "claw",
-  "s": "evil-close-quarters",
-  "w": "30,52",
-  "n": 8,
-  "o": "claw_b",
-  "k": "{\"prize\": \"blue\", \"line\": \"it's always the last coin\"}"
- },
- {
-  "r": "corner",
-  "s": "hair-of-the-dog",
+  "r": "under",
+  "s": "talk",
   "w": "40,60",
-  "n": 7,
-  "o": "corner_b",
-  "k": "{\"room\": \"basement\", \"corner\": \"tl\", \"line\": \"friday night, 2003\"}"
+  "n": 5,
+  "o": "under_tonga",
+  "k": "{\"place\": \"tonga\"}"
  },
  {
-  "r": "corner",
+  "r": "under",
+  "s": "evil-close-quarters",
+  "w": "40,60",
+  "n": 6,
+  "o": "under_japan",
+  "k": "{\"place\": \"japan_deep\"}"
+ },
+ {
+  "r": "people",
+  "s": "full-ride",
+  "w": "40,60",
+  "n": 5,
+  "o": "people_australia",
+  "k": "{\"land\": \"australia\"}"
+ },
+ {
+  "r": "people",
   "s": "silver-and-gold",
   "w": "40,60",
-  "n": 9,
-  "o": "corner_c",
-  "k": "{\"room\": \"attic\", \"corner\": \"tr\", \"line\": \"nobody move\"}"
- },
- {
-  "r": "nycdata",
-  "s": "recess-rewind",
-  "w": "40,60",
-  "n": 4,
-  "o": "ny_subway",
-  "k": "{\"topic\": \"subway\", \"palette\": \"ice\", \"turn\": \"left\"}"
- },
- {
-  "r": "nycdata",
-  "s": "talk",
-  "w": "40,60",
-  "n": 4,
-  "o": "ny_nye",
-  "k": "{\"topic\": \"nye\", \"palette\": \"ember\", \"turn\": \"left\"}"
- },
- {
-  "r": "nycdata",
-  "s": "full-ride",
-  "w": "40,60",
-  "n": 4,
-  "o": "ny_icecream",
-  "k": "{\"topic\": \"icecream\", \"palette\": \"ice\", \"turn\": \"right\"}"
- },
- {
-  "r": "nycdata",
-  "s": "subway-maintenance",
-  "w": "40,60",
-  "n": 4,
-  "o": "ny_rats2",
-  "k": "{\"topic\": \"rats\", \"palette\": \"toxic\", \"turn\": \"right\"}"
- },
- {
-  "r": "drain",
-  "s": "prologue",
-  "w": "30,50",
   "n": 6,
-  "o": "drain_atlantic",
-  "k": "{\"route\": \"atlantic\"}"
- },
- {
-  "r": "drain",
-  "s": "talk",
-  "w": "40,60",
-  "n": 6,
-  "o": "drain_pacific",
-  "k": "{\"route\": \"pacific\"}"
+  "o": "people_canada",
+  "k": "{\"land\": \"canada\"}"
  }
 ]
