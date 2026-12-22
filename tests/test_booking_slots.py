@@ -60,6 +60,15 @@ def test_a_window_past_midnight_is_one_day(tmp_path, monkeypatch) -> None:
     assert len(_open(config)) == 4
 
 
+def test_missing_posts_come_back_over_a_week() -> None:
+    """2026-12-21: 6 a day really posted of 13 asked climbs a post a day and is whole on the 28th."""
+    from datetime import date
+    days = [cli._ramped(13, 6.0, date(2026, 12, d)) for d in range(21, 30)]
+    assert days == [6, 7, 8, 9, 10, 11, 12, 13, 13]
+    assert cli._ramped(5, 5.6, date(2026, 12, 22)) == 5 and cli._ramped(4, 0, date(2026, 12, 22)) == 4       # full already; a new page
+    assert cli._ramped(3, 0.2, date(2026, 12, 21)) == 1                                                       # never none
+
+
 def _subjects(monkeypatch, names) -> None:
     monkeypatch.setattr(cli, "_clip_subjects", lambda cfg, subject: {"talk": names})
     monkeypatch.setattr(cli, "_style_shares", lambda slug: {})

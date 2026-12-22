@@ -447,6 +447,10 @@ targets:
     cap: {source: {options: [band], every: 4}}
     per_night: 2               # 2026-12-19 experiments: winning (88 vs 23.5, n=42) and the retired pick-a-side slot was unfilled (2 a day, 1 rendered; the queue ran dry 12-19): +1. The band cap stays 1 in 4. 1 from 2026-12-06 review: median 82; 2 until 12-06, 5 until 2026-11-26
     join: 20                   # 30 until 2026-11-27: <=10 s completed 0.35, 20-35 s 0.13
+  - campaign: glitch_archive  # 2026-12-21: TOUCH (studio/touch_video.py). Dylan saw the samples ("These are great"): live.
+    style: touch               # one of his first-person clips a video, each shown once: with none left the renderer exits 3
+    per_night: 1               # (no video) and the page posts its other glitches
+    join: 24
   - campaign: rocket_league  # rocket.league.lit: our Rocket League clips to the songs, straight or as montages (studio/rocket_lib.py for the clips)
     style: rocket
     # 2026-11-28: footage is never shown twice (studio/used.py; campaigns/rocket_league/shown.json is what the 27 library

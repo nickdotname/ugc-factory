@@ -2133,6 +2133,19 @@ def _slots_a_day(config: CampaignConfig) -> int:
     return max(1, min(p.posts_per_day, window // int(_SLOT_GAP.total_seconds() // 60)))
 
 
+#: The week Instagram put restrictions on the network (2026-12-19) the pages posted 85-103 a day of the 132 their configs
+#: ask for. Booking full days all at once would be a jump, so the missing posts come back over a week (Dylan, 2026-12-21).
+RAMP_FROM, RAMP_TO = date(2026, 12, 21), date(2026, 12, 28)
+
+
+def _ramped(a_day: int, used_to: float, day: date) -> int:
+    """How many posts `day` may hold while the page climbs from what it really posted (`used_to` a day) to `a_day`."""
+    if day >= RAMP_TO or used_to <= 0 or used_to >= a_day:
+        return a_day
+    done = max(0, (day - RAMP_FROM).days) / (RAMP_TO - RAMP_FROM).days
+    return min(a_day, max(1, round(used_to + (a_day - used_to) * done)))
+
+
 def _open_slots(
     config: CampaignConfig, account: AccountConfig, publisher: Publisher, channel: str, queue: Queue,
     now: datetime, log: StructuredLogger,
@@ -2148,10 +2161,14 @@ def _open_slots(
         p.scheduled_for for i in queue.items for p in i.posts
         if p.account == account.name and p.scheduled_for is not None and p.status in holding
     }
+    used_to = 0.0
     try:
         taken |= set(publisher.scheduled_slots(channel))
         if isinstance(publisher, InstagramPublisher):
             taken |= set(publisher.published_since(channel, midnight))
+            if local.date() < RAMP_TO:
+                week = midnight.replace(year=RAMP_FROM.year, month=RAMP_FROM.month, day=RAMP_FROM.day)
+                used_to = sum(t < week for t in publisher.published_since(channel, week - timedelta(days=7))) / 7
     except Exception as exc:  # noqa: BLE001 - never let the guard stop the top-up
         log.warning("scheduled_slots_unavailable", error=str(exc)[:200])
     a_day = _slots_a_day(config)
@@ -2169,7 +2186,7 @@ def _open_slots(
     ):
         if cycle(slot) > last_day:
             break
-        if (not shared and per_day[cycle(slot)] >= a_day) or any(abs(slot - t) < _SLOT_GAP for t in taken):
+        if (not shared and per_day[cycle(slot)] >= _ramped(a_day, used_to, cycle(slot))) or any(abs(slot - t) < _SLOT_GAP for t in taken):
             continue
         out.append(slot)
         taken.add(slot)
