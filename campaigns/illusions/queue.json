@@ -578,16 +578,16 @@
         {
           "account": "illusions_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1b434582-b4ef-4caa-be53-c1e6d92059f7",
           "last_error": null,
           "scheduled_for": "2026-12-23T17:13:20-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
