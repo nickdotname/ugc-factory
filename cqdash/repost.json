@@ -8,8 +8,8 @@
    "what": "station",
    "posted": "2026-12-20T23:11:08.744522Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/53e2c2f9-6717-4e15-945d-14feeb74900a.mp4",
-   "score": 834.7,
-   "views": 1469,
+   "score": 834.9,
+   "views": 1486,
    "shares": 99,
    "saves": 7
   },
@@ -20,8 +20,8 @@
    "what": "tunnel",
    "posted": "2026-12-21T01:21:11.191280Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/7fd275f5-f6ea-4204-a44d-3247e37571ac.mp4",
-   "score": 68.9,
-   "views": 1689,
+   "score": 69.0,
+   "views": 1698,
    "shares": 2,
    "saves": 9
   },
@@ -32,8 +32,8 @@
    "what": "groove · swirl · pink",
    "posted": "2026-12-20T21:06:42.861456Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/3d29508a-ace2-46c9-bf16-09ee2b426bf8.mp4",
-   "score": 56.8,
-   "views": 5284,
+   "score": 57.0,
+   "views": 5296,
    "shares": 0,
    "saves": 1
   },
@@ -45,9 +45,21 @@
    "posted": "2026-12-20T19:11:51.143770Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d8a44018-6ff6-44c6-8837-527d185c8d98.mp4",
    "score": 47.2,
-   "views": 1921,
+   "views": 1923,
    "shares": 0,
    "saves": 7
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Prologue: Before",
+   "style": "cover_ascii",
+   "what": "crossing",
+   "posted": "2026-12-21T04:32:58.994853Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/3e87bb56-bfa5-4c96-af2b-2dd7a8652283.mp4",
+   "score": 42.4,
+   "views": 640,
+   "shares": 0,
+   "saves": 9
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -57,7 +69,7 @@
    "posted": "2026-12-20T22:07:01.450132Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0aaa59d1-5a81-46a4-a4d3-5c6058924587.mp4",
    "score": 36.5,
-   "views": 451,
+   "views": 455,
    "shares": 0,
    "saves": 8
   },
@@ -69,19 +81,7 @@
    "posted": "2026-12-20T18:55:47.050606Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/0e2a6731-675b-4d4b-8584-18103a843036.mp4",
    "score": 35.6,
-   "views": 758,
-   "shares": 0,
-   "saves": 7
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Prologue: Before",
-   "style": "cover_ascii",
-   "what": "crossing",
-   "posted": "2026-12-21T04:32:58.994853Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/3e87bb56-bfa5-4c96-af2b-2dd7a8652283.mp4",
-   "score": 33.6,
-   "views": 557,
+   "views": 759,
    "shares": 0,
    "saves": 7
   },
