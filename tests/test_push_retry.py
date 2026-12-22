@@ -99,3 +99,14 @@ def test_jobs_that_wait_their_turn_read_the_branch_tip(name):
     steps = yaml.safe_load((WORKFLOWS / f"{name}.yml").read_text())["jobs"][name]["steps"]
     checkout = next(s for s in steps if str(s.get("uses", "")).startswith("actions/checkout"))
     assert checkout["with"]["ref"] == "${{ github.ref_name }}"
+
+
+def test_a_lost_booking_turns_the_job_red():
+    """The three-try loop these steps had ended in `sleep`, so a commit that never landed left a green job: a fact reel or a
+    file held in outbox/ would simply not be posted, and a reply would be written again."""
+    for path in WORKFLOWS.glob("*.yml"):
+        for job in (yaml.safe_load(path.read_text()).get("jobs") or {}).values():
+            for step in job.get("steps") or []:
+                run = str(step.get("run") or "")
+                if "git add outbox" in run or "git add replies" in run:
+                    assert "bash scripts/push_retry.sh" in run, f"{path.name}: {step.get('name')}"
