@@ -152,9 +152,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-53e86216-35cf-40f3-8615-d74eaaf059e9",
           "last_error": null,
           "scheduled_for": "2026-12-23T15:21:40-05:00"
         }
@@ -163,7 +163,7 @@
         "instagram": "the whole program is on screen. this is all of it.\n🎧 Passage (Waiting) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Passage (Waiting): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
