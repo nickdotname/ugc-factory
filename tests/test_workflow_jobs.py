@@ -59,9 +59,8 @@ def test_cached_packages_need_no_mirror(tmp_path, cache, mirrors):
     tools = {
         "sudo": 'while [ "${1#*=}" != "$1" ]; do export "$1"; shift; done\n[ "$1" = rm ] && exit 0\nexec "$@"\n',
         "timeout": 'shift 3; exec "$@"\n',
-        "apt-get": f'echo "$*" >> {log}\ncase "$*" in *--no-download*) [ {cache} = good ] || exit 1;; esac\n'
-                   f'case "$*" in *install*) touch {done};; esac\n',
-        "dpkg": "exit 0\n",
+        "apt-get": f'echo "$*" >> {log}\ncase "$*" in *install*) touch {done};; esac\n',
+        "dpkg": f'[ "$1" = -i ] || exit 0\n[ {cache} = good ] && touch {done}\n',
         "dpkg-query": f'[ -f {done} ] && echo "install ok installed"\n',
     }
     for name, body in tools.items():
@@ -69,4 +68,4 @@ def test_cached_packages_need_no_mirror(tmp_path, cache, mirrors):
     r = subprocess.run(["bash", str(ROOT / "scripts/apt_install.sh"), "ffmpeg"], capture_output=True, text=True, timeout=30,
                        env={**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "APT_CACHE_DIR": str(debs)})
     assert r.returncode == 0, r.stdout + r.stderr
-    assert log.read_text().count(" update ") == mirrors
+    assert (log.read_text() if log.exists() else "").count(" update ") == mirrors

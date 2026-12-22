@@ -157,7 +157,7 @@ class GitHubReleasesStore(MediaStore):
             attempt += 1
             if attempt > 1 or waits_left < 2:
                 # The try before read the file to its end; send it from the start.
-                if hasattr(body, "seek"):
+                if body is not None and hasattr(body, "seek"):
                     body.seek(0)
             try:
                 response = self._session.request(
