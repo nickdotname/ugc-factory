@@ -1,0 +1,17 @@
+   43 s  ready
+   97 s  0.0  heard 1.00  4.01 words/s  pitch [104, 145, 209]  = 6.55   This is close quarters. They have 30 days to hit a thousand followers or their landlord turns their practice room into a pickleball court.
+  136 s  0.1  heard 1.00  4.03 words/s  pitch [106, 195, 227]  = 6.60   This is close quarters. They have 30 days to hit a thousand followers, or their landlord turns their practice room into a pickleball court.
+  182 s  0.2  heard 0.96  3.45 words/s  pitch [94, 159, 222]  = 6.48   This is close quarters. They have 30 days to hit 1 ,000 followers, or their landlord turns their practice room into a pickleball court.
+  225 s  0.3  heard 1.00  4.03 words/s  pitch [127, 202, 253]  = 6.53   This is close quarters. They have 30 days to hit a thousand followers, or their landlord turns their practice room into a pickleball court.
+  256 s  3.0  heard 1.00  3.26 words/s  pitch [104, 119, 208]  = 6.48   They tape them to every pole, every bus stop, and one very slow dog.
+  281 s  3.1  heard 1.00  4.22 words/s  pitch [99, 133, 211]  = 6.51   They tape them to every pole, every bus stop, and one very slow dog.
+  307 s  3.2  heard 0.98  4.01 words/s  pitch [98, 132, 185]  = 6.37   They take them to every pole, every bus stop, and one very slow dog.
+  333 s  3.3  heard 0.99  3.95 words/s  pitch [124, 195, 230]  = 6.44   They taped them to every pole, every bus stop, and one very slow dog.
+  364 s  6.0  heard 1.00  3.54 words/s  pitch [105, 176, 216]  = 6.65   He sits in that car for 40 minutes. And then, finally, he texts back. It's good.
+  393 s  6.1  heard 1.00  3.89 words/s  pitch [104, 193, 259]  = 6.75   He sits in that car for 40 minutes, and then finally, he texts back, it's good.
+  423 s  6.2  heard 1.00  3.78 words/s  pitch [105, 139, 179]  = 6.50   He sits in that car for 40 minutes, and then, finally, he texts back. It's good.
+  449 s  6.3  heard 1.00  4.40 words/s  pitch [121, 209, 309]  = 6.49   He sits in that car for 40 minutes, and then finally he texts back. It's good!
+  492 s  9.0  heard 1.00  3.75 words/s  pitch [96, 168, 227]  = 6.82   Tomorrow, they can only afford one move. A, play a show in the laundromat downstairs. Or B, get Gary to sing on the next song. You decide.
+  533 s  9.1  heard 1.00  4.06 words/s  pitch [97, 132, 189]  = 6.49   Tomorrow, they can only afford one move. A, play a show in the laundromat downstairs, or B, get Gary to sing on the next song. You decide.
+  576 s  9.2  heard 0.99  3.97 words/s  pitch [98, 143, 200]  = 6.53   Tomorrow, they can only afford one move. A, play a show on the laundromat downstairs, or B, get Gary to sing on the next song. You decide.
+  615 s  9.3  heard 1.00  4.40 words/s  pitch [107, 188, 222]  = 6.39   Tomorrow, they can only afford one move. A, play a show in the laundromat downstairs, or B, get Gary to sing on the next song. You decide.
