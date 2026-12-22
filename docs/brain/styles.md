@@ -1040,7 +1040,7 @@ frame 0; every sentence its own picture; a plan, and the plan is what goes wrong
 explanation.
 - **blox** (`studio/blox_physics.py`, 12 stories + `lies` rewritten): one law of physics is different and what follows is true where it is stated as fact (sources in the
   file, sums in tests/test_blox.py): moon (tide x8 at half the distance, x27 at a third), sound (walking speed: a mile is 19 minutes; look behind him), eyes, small (Haldane: the
-  fall can't hurt you, the wet can), slow, complain, echo, switch (8 min 20 s), hole (42 minutes), penny, storm, brake (786 mph at New York; the dinosaurs' 23.5 h day).
+  fall can't hurt you, the wet can), slow, complain, echo, switch (8 min 20 s), hole (42 minutes), penny, storm, brake (787 mph at New York; the dinosaurs' 23.5 h day).
 - **blox picture**, the two biggest gaps against the scouted reels: (1) *dead close-ups*: every one was the same angle of two small dots; now faces are drawn from parts (bigger
   eyes, brows, blinks, a mood kept WHILE talking, a head that goes with the words) and a close-up picks from five angles; (2) *an empty street, always noon*: cobbles, kerbs,
   fences, flowers, lamps, benches, parked cars, strings of lights, clouds, and knob `light` (day, gold). New props: moon, sea, hole, boulder, lever, wallswitch, pennies, tinydoor,

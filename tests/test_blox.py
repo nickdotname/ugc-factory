@@ -56,5 +56,5 @@ def test_the_physics_stories_do_their_sums():
     assert round(math.pi * math.sqrt(6.371e6 / 9.81) / 60) == 42 and 84 in n('hole')
     for d, v in ((5, .16), (10, 5.12), (20, 5242.88), (30, 5368709.12)): assert abs(2 ** (d - 1) / 100 - v) < 1e-6 and v in n('penny')
     assert 2 ** 29 * 2.5e-6 > 1300 and 'thirteen hundred tons' in say('penny')             # tonnes of cents at 2.5 g
-    assert round(1037.6 * math.cos(math.radians(40.71))) == n('brake')[0] == 786
+    assert round(1037.6 * math.cos(math.radians(40.71))) == n('brake')[0] == 787
     assert abs(1609 / 343 - 5) < .5
