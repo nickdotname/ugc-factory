@@ -6,59 +6,17 @@ on:
 permissions:
   contents: read
 jobs:
-  git:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with: {ref: main, path: old, persist-credentials: true}
-      - uses: actions/checkout@v4
-        with: {ref: main, path: new, persist-credentials: true}
-      - run: |
-          cd new; s=$(date +%s); git fetch -q --no-tags origin "+refs/heads/main:refs/remotes/origin/main"; echo "NEW fetch $(( $(date +%s) - s )) s"
-          cd ../old; s=$(date +%s); timeout 1200 git pull --rebase >/dev/null 2>&1; echo "OLD pull --rebase $(( $(date +%s) - s )) s, exit $?"; du -sh .git ../new/.git
-  first:
-    runs-on: ubuntu-latest
-    outputs: {n: "${{ steps.c.outputs.campaigns }}"}
-    steps:
-      - uses: actions/checkout@v4
-      - id: c
-        run: python3 scripts/campaigns.py --live | tee -a "$GITHUB_OUTPUT"
-      - run: echo "start $(date +%s)"
-      - uses: ./.github/actions/apt
-        with: {packages: ffmpeg}
-      - run: ls ~/.cq-debs | wc -l; du -sh ~/.cq-debs; ffmpeg -version | head -1
-  studio_packages:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/apt
-        with: {packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri}
-      - run: du -sh ~/.cq-debs; espeak-ng --version; fc-list | grep -ci inter
-  second:
-    needs: [first, studio_packages]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: ./.github/actions/apt
-        with: {packages: ffmpeg}
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11", cache: pip, cache-dependency-path: requirements.txt}
-      - run: pip install -q -r requirements.txt
-      - name: Plan a render of petri_dish (reads every library, changes nothing)
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-        run: |
-          gh api rate_limit --jq '.resources.core'
-          s=$(date +%s); python -m src.cli render --campaign petri_dish --plan --dry-run | tail -30; echo "plan took $(( $(date +%s) - s )) s"
-          gh api rate_limit --jq '.resources.core'
-  second_studio:
-    needs: [studio_packages]
+  cached_studio:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/apt
         with: {packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri}
       - run: espeak-ng --version; fc-list | grep -ci inter; ffmpeg -version | head -1
+  cached_render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/apt
+        with: {packages: ffmpeg}
+      - run: ffmpeg -version | head -1; ffmpeg -v error -f lavfi -i testsrc2=d=1 -c:v libx264 /tmp/a.mp4 && ffprobe -v error -show_entries format=duration /tmp/a.mp4
