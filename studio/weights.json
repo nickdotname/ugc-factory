@@ -4583,7 +4583,7 @@
     "hook angle": {
      "relatable": [
       8,
-      3.26,
+      3.27,
       0.461
      ],
      "none": [
@@ -5403,7 +5403,7 @@
      ],
      "2": [
       21,
-      8.77,
+      8.78,
       0.468
      ]
     },
@@ -11970,7 +11970,7 @@
      ],
      "full": [
       19,
-      11.42,
+      11.43,
       0.389
      ]
     },
@@ -15211,7 +15211,7 @@
     "knob:grid": {
      "none": [
       21,
-      14.01,
+      14.02,
       0.47
      ],
      "dots": [
@@ -19551,7 +19551,7 @@
      ],
      "coloured sand, combed on the beat": [
       1,
-      0.86,
+      0.87,
       0.458
      ],
      "no paint: every colour is light bouncing inside a film of soap": [
@@ -19735,7 +19735,7 @@
      ],
      "brackets": [
       30,
-      22.86,
+      22.87,
       0.524
      ]
     },
@@ -21983,7 +21983,7 @@
      ],
      "20-35s": [
       25,
-      18.47,
+      18.48,
       0.418
      ],
      "under 10s": [
@@ -22191,7 +22191,7 @@
      "the Penrose triangle can't exist. this one does, as long as you stand exactly here": [
       1,
       0.9,
-      0.452
+      0.453
      ],
      "nothing in any one frame. the letters are only in the movement": [
       1,
@@ -22494,7 +22494,7 @@
      "d": [
       1,
       0.9,
-      0.452
+      0.453
      ],
      "a": [
       1,
@@ -22515,7 +22515,7 @@
      ],
      "ice": [
       22,
-      13.22,
+      13.23,
       0.507
      ],
      "acid": [
@@ -25398,7 +25398,7 @@
      "one half at a time, then every beat, then a freeze": [
       1,
       0.87,
-      0.587
+      0.588
      ],
      "the freeze is where you find out who was listening": [
       1,
@@ -28408,7 +28408,7 @@
     "style": {
      "tests8": [
       20,
-      17.04,
+      17.05,
       0.377
      ],
      "oddone": [
@@ -28993,7 +28993,7 @@
     "knob:topic": {
      "tests8": [
       20,
-      17.04,
+      17.05,
       0.377
      ]
     },
@@ -33338,7 +33338,7 @@
      ],
      "wont_be_the_same_again": [
       15,
-      10.88,
+      10.89,
       0.454
      ],
      "silver_and_gold": [
@@ -33385,7 +33385,7 @@
      ],
      "talk/s07": [
       2,
-      1.24,
+      1.25,
       0.281
      ],
      "prologue/s08": [
@@ -34386,7 +34386,7 @@
      ],
      "reef": [
       6,
-      3.35,
+      3.36,
       0.505
      ],
      "scene": [
@@ -38203,7 +38203,7 @@
      ],
      "you've been here before": [
       1,
-      0.4,
+      0.41,
       0.316
      ],
      "don't turn around": [
@@ -38352,7 +38352,7 @@
      ],
      "full_ride/s04": [
       1,
-      0.4,
+      0.41,
       0.316
      ],
      "evil_close_quarters/s02-s03": [
@@ -49162,7 +49162,7 @@
      ],
      "your eyes guessed. the numbers didn't": [
       2,
-      1.82,
+      1.83,
       0.471
      ]
     },
