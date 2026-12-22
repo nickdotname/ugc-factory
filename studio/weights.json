@@ -15211,7 +15211,7 @@
     "knob:grid": {
      "none": [
       21,
-      14.02,
+      14.01,
       0.47
      ],
      "dots": [
@@ -15284,7 +15284,7 @@
      ],
      "bfs-dfs-astar": [
       10,
-      7.0,
+      6.99,
       0.528
      ],
      "dijkstra-greedy-astar": [
@@ -16871,7 +16871,7 @@
      ],
      "notta_problem/s01": [
       1,
-      0.81,
+      0.8,
       0.568
      ],
      "talk/s01": [
@@ -17145,7 +17145,7 @@
      ],
      "a planet and its ring, in ASCII": [
       1,
-      0.81,
+      0.8,
       0.568
      ],
      "ASCII cover art for Talk \u2014 Close Quarters": [
@@ -17527,7 +17527,7 @@
      ],
      "saturn": [
       1,
-      0.81,
+      0.8,
       0.568
      ],
      "education": [
@@ -19551,7 +19551,7 @@
      ],
      "coloured sand, combed on the beat": [
       1,
-      0.87,
+      0.86,
       0.458
      ],
      "no paint: every colour is light bouncing inside a film of soap": [
@@ -19941,7 +19941,7 @@
     "knob:scene": {
      "groove": [
       53,
-      40.59,
+      40.58,
       0.587
      ],
      "ferro": [
@@ -22515,7 +22515,7 @@
      ],
      "ice": [
       22,
-      13.23,
+      13.22,
       0.507
      ],
      "acid": [
@@ -22635,7 +22635,7 @@
      ],
      "mug": [
       7,
-      4.06,
+      4.05,
       0.499
      ],
      "chair": [
@@ -28408,7 +28408,7 @@
     "style": {
      "tests8": [
       20,
-      17.05,
+      17.04,
       0.377
      ],
      "oddone": [
@@ -28993,7 +28993,7 @@
     "knob:topic": {
      "tests8": [
       20,
-      17.05,
+      17.04,
       0.377
      ]
     },
@@ -49162,7 +49162,7 @@
      ],
      "your eyes guessed. the numbers didn't": [
       2,
-      1.83,
+      1.82,
       0.471
      ]
     },
