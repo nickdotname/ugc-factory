@@ -302,7 +302,7 @@ def window_of(t, menu, learned, sub):
 
 def fresh_line(style, recent, r):
     name, pre = BANKED[style]
-    blocks = open(os.path.join(HERE, 'notes', name), encoding='utf-8').read().split('\n---\n')[1:]
+    with open(os.path.join(HERE, 'notes', name), encoding='utf-8') as fh: blocks = fh.read().split('\n---\n')[1:]
     ids = ['%s%03d' % (pre, k + 1) for k, b in enumerate(blocks) if b.strip()]   # the same ids text_video.bank() gives
     used = [x for x in recent if x]
     left = [i for i in ids if i not in used]
