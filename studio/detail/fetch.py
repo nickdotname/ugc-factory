@@ -5,7 +5,7 @@ studio/detail/works.json, each from the one named file on Wikimedia Commons (a f
 
 Checks that Commons marks the file public domain, keeps it at up to MAX px on its long side as OUT_DIR/<key>.jpg and
 prints one line per work (size, licence, page). studio/art.py `pinned` uploads them to the art-library release."""
-import io, json, os, sys, time, urllib.parse, urllib.request
+import glob, io, json, os, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'art-library-fetch/1.0 python-urllib/3'}
@@ -42,11 +42,13 @@ def fetch(work, out):
     if not ('public domain' in lic.lower() or lic.lower().startswith(('pd', 'cc0'))): print('%-12s NOT PD: %s' % (work['key'], lic)); return None
     os.environ['OPENCV_IO_MAX_IMAGE_PIXELS'] = str(1 << 34)
     url = i['url']
-    big = max(i['width'], i['height']) / MAX               # a gigapixel scan is decoded straight at 1/2, 1/4 or 1/8 of its size
+    most = work.get('max', MAX); big = max(i['width'], i['height']) / most               # a gigapixel scan is decoded straight at 1/2, 1/4 or 1/8 of its size
     how = cv2.IMREAD_REDUCED_COLOR_8 if big >= 8 else cv2.IMREAD_REDUCED_COLOR_4 if big >= 4 else cv2.IMREAD_REDUCED_COLOR_2 if big >= 2 else cv2.IMREAD_COLOR
     img = cv2.imdecode(np.frombuffer(_open(url, raw=True), np.uint8), how)
     if img is None: print('%-12s could not be decoded' % work['key']); return None
-    s = MAX / max(img.shape[:2])
+    if work.get('crop'):                                  # the panel without its frame: shares of the width and height
+        x0, y0, x1, y1 = work['crop']; h, w = img.shape[:2]; img = img[round(y0 * h):round(y1 * h), round(x0 * w):round(x1 * w)]
+    s = most / max(img.shape[:2])
     if s < 1: img = cv2.resize(img, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
     p = os.path.join(out, work['key'] + '.jpg'); cv2.imwrite(p, img, [cv2.IMWRITE_JPEG_QUALITY, 87])
     print('%-12s %s x %s -> %d x %d, %.1f MB, %s, %s' % (work['key'], i['width'], i['height'], img.shape[1], img.shape[0], os.path.getsize(p) / 1e6, lic, i.get('descriptionurl')))
@@ -57,5 +59,7 @@ if __name__ == '__main__':
     os.environ.setdefault('OPENCV_IO_MAX_IMAGE_PIXELS', str(1 << 34))
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); want = sys.argv[2:]
     with open(os.path.join(HERE, 'works.json')) as f: works = json.load(f)['works']
+    for p in sorted(glob.glob(os.path.join(HERE, '..', 'flight', '*.json'))):        # the layered flights' paintings (studio/flight_video.py), under the same rules
+        with open(p) as f: works.append(json.load(f))
     for w in works:
         if not want or w['key'] in want: fetch(w, out)

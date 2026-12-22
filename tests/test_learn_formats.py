@@ -11,7 +11,7 @@ BAIT = re.compile(r"\b(comment|tag a|tag your|like this|follow|share this|save t
 
 def test_new_formats_wait_for_a_sample():
     cfg = yaml.safe_load((REPO / 'studio' / 'nightly.yaml').read_text())
-    for style, camp in (('detail', 'museum_zoom'), ('math3d', 'toon_edits'), ('portrait', 'circle_atlas')):
+    for style, camp in (('flight', 'museum_zoom'), ('detail', 'museum_zoom'), ('math3d', 'toon_edits'), ('portrait', 'circle_atlas')):
         ts = [t for t in cfg['targets'] if t['style'] == style]
         assert len(ts) == 1 and ts[0]['campaign'] == camp and ts[0]['per_night'] == 1
         bank = (REPO / 'campaigns' / camp / 'captions' / (style + '.txt')).read_text()
@@ -54,3 +54,15 @@ def test_portraits_have_their_line_art():
     for w in json.loads((REPO / 'studio' / 'csviz' / 'portraits.json').read_text()):
         f = REPO / 'studio' / 'csviz' / 'faces' / w['key'].replace(':', '_')
         assert Path(str(f) + '.png').exists() and w['who'] and w['museum']
+
+
+def test_a_flight_starts_and_ends_on_the_painting():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('librosa')
+    import flight_video as F
+    for key in F.WORKS:
+        s = F.spec(key); P, B = s['path'], s['bird']
+        assert P[0][1:4] == [0, 0, 0] and P[0][1:] == P[-1][1:] and B[0][1:5] == B[-1][1:5] and B[0][3] == 1.0 and P[-1][0] == B[-1][0]
+        assert all((F.DIR and (Path(F.DIR) / L['mask']).exists()) for L in s['layers'][1:]) and s['museum'] and s['date'] and s['src'].startswith('https://')
+        t = np.arange(0, P[-1][0], 1 / 30); X = np.array([F.smooth_path(P, x) for x in t]); v = np.abs(np.diff(X[:, 3]))
+        assert v.max() < .05                                         # one path: no cut, no jump
+    H = np.eye(3) - np.outer([0, 0, 0], [1, 2, 3]); assert np.allclose(H, np.eye(3))

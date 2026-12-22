@@ -53,6 +53,7 @@ TOPICS = {
     'bend': dict(hook='a spiral ramp is a tunnel in disguise', says=['measure two lines on it', 'now bend it', 'nothing stretched'],
                  tex=r'$\mathbf{x}_\theta=\cos\theta\ \mathbf{h}+\sin\theta\ \mathbf{c}$', note='h a helicoid, c a catenoid: both are soap films'),
 }
+REST = ('holes',)           # not drawn: from the camera's side the solid never quite closes its hole, so the claim is told and not seen
 BIG = ('gradient', 'shadow', 'waves', 'hopf', 'bend')
 HILLS = [[1.95, -.55, .45, 1.5], [1.15, 1.35, -.75, .75], [.45, -1.6, -1.5, .7]]          # height, x, y, width: a summit, a lower one, a knoll
 SHORE = .1                                                                                 # below this there is no hill
@@ -209,7 +210,7 @@ def main():
     import beat as audio
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     r = random.Random(seed * 7919 + 101)
-    topic = K.pick('topic', list(TOPICS), r); big = topic in BIG; look = K.pick('look', ['ink', 'plum'] if big else LOOKS, r, weights=[3, 2] if big else [3, 2, 2]); check(topic)
+    topic = K.pick('topic', [t for t in TOPICS if t not in REST or K.FORCED.get('topic') == t], r); big = topic in BIG; look = K.pick('look', ['ink', 'plum'] if big else LOOKS, r, weights=[3, 2] if big else [3, 2, 2]); check(topic)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0
     song = json.load(open(os.path.join(song_dir, 'song.json'))); slug = os.path.basename(os.path.normpath(song_dir))
     b0 = math.ceil(audio.beat_of_time(song, t0) / 4) * 4; ts = audio.time_of_beat(song, b0)
