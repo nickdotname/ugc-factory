@@ -51,7 +51,7 @@ def main():
     p = PT.plan(song, t0, PT.PACES[pace], r, opening, WORLDS, STUNTS, forced_route=fr or route(PT.PACES[pace], opening, r), forced_stunts=fs)
     ph = phrases(song_dir, p['start'], p['dur'], p['beats'])
     if not ph: print('skip: nothing sung in this stretch'); sys.exit(3)
-    sp = PT.base_spec(song, p, seed); sp.update(phrases=ph, duo=lead, palette=palette, scale=0.75, mb=4)
+    sp = PT.base_spec(song, p, seed); sp.update(phrases=ph, duo=lead, palette=palette, scale=0.75, mb=4, credit='♪ %s / %s' % (song['title'].lower(), song.get('artist', 'Close Quarters').lower()))
     if os.environ.get('CQ_TAKE_SCALE'): sp['scale'] = float(os.environ['CQ_TAKE_SCALE'])
     PT.run_html('bandtake', BUILDER, sp, p, song_dir, out)
 
