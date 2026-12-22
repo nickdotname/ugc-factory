@@ -1,0 +1,2 @@
+motel .6 20
+aisle .6 18

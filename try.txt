@@ -1,4 +1,0 @@
-chalk .6 28
-deck .6 28
-motel .6 32
-aisle .6 28

@@ -1,0 +1,3 @@
+sign_him_filming|sign_him|full-ride|3|20,32|{"sign":"him1","hue":"yellow"}
+sign_college_wifi|sign_college|talk|5|24,36|{"sign":"college2","hue":"yellow"}
+painting_wheat|cover|talk|5|23,37|{"scene":"wheat_cypresses","opener":"none"}
