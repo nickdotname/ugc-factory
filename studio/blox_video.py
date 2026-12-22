@@ -25,12 +25,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'mathviz'))
 import knobs as K
 import blox_stories as B
+import blox_physics as B3
 
 VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric',      # Red tells the story; Blue is the drier, lower voice
-          'green': 'am_liam', 'dog': 'bm_lewis', 'suit': 'am_onyx', 'mayor': 'bm_george', 'kim': 'af_sarah', 'mail': 'am_echo'}   # 2026-12-21: the third brother, the dog (a very serious one), the men in suits
+          'green': 'am_liam', 'dog': 'bm_lewis', 'suit': 'am_onyx', 'mayor': 'bm_george', 'kim': 'af_sarah', 'mail': 'am_liam'}   # 2026-12-21: the third brother, the dog (a very serious one), the men in suits
 # 2026-12-22 (Dylan on Kokoro: "a little too robotic"; on Chatterbox: "this one is perfect"): studio/narrator.py's storytellers read
 # the story, a paragraph a breath, from the bank in studio/voices; the Kokoro voices above are the fallback for a whole story.
-CAST = {'n': 'narrator', 'red': 'narrator', 'blue': 'blue', 'green': 'kid', 'dog': 'elder', 'suit': 'suit', 'mayor': 'elder', 'kim': 'woman', 'mail': 'suit'}
+CAST = {'n': 'narrator', 'red': 'narrator', 'blue': 'blue', 'green': 'kid', 'dog': 'elder', 'suit': 'suit', 'mayor': 'elder', 'kim': 'woman', 'mail': 'kid'}
 SPEED = {'kim': 1.0, 'mail': 1.0, 'n': 1.18, 'red': 1.08, 'blue': 1.0, 'green': 1.05, 'dog': .95, 'suit': 1.0, 'mayor': 1.0}
 GAP = 0.12
 TAIL = 2.0                                         # the last picture, with the song named (2.6 until 2026-12-21: too long a wait on a still frame)
@@ -133,7 +134,7 @@ STORIES = {
 
 
 for _k in B.CUT: STORIES.pop(_k, None)
-STORIES.update(B.STORIES)                          # 2026-12-21: ten new ones and soup rewritten (studio/blox_stories.py)
+STORIES.update(B.STORIES); STORIES.update(B3.STORIES)                          # 2026-12-21: ten new ones and soup rewritten (studio/blox_stories.py); 2026-12-22: twelve where one law of physics is different (studio/blox_physics.py)
 
 
 def clean(text): return text.replace('*', '')
@@ -205,7 +206,7 @@ def build(story, tmp, speak, tell=None):
             a, b = t + (end - t) * j / n, t + (end - t) * (j + 1) / n
             shots.append(dict(shs[j if n == len(shs) else j - n], t0=round(a, 3), t1=round(b, 3)))
     t = over; shots[0]['t0'] = 0.0; shots[-1]['t1'] = round(t + TAIL, 3)                     # the last picture holds under the credit
-    return dict(shots=shots, words=phrases(words), counter=dict(label=st['counter'], values=counter) if counter else None, dur=round(t + TAIL, 2)), voices, sounds
+    return dict(shots=shots, words=phrases(words), counter=dict(label=st['counter'], values=counter, pre=st.get('pre', '')) if counter else None, dur=round(t + TAIL, 2)), voices, sounds
 
 
 def main():
