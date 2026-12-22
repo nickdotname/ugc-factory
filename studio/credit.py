@@ -139,7 +139,7 @@ class Credit:
         r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)      # own dice: the other knobs come out as before
         self.mode = K.pick('credit', opts, r, weights=[ODDS[MODES.index(o)] for o in opts])
         self.active = True
-        self.look = dict(DEFAULT, **LOOK.get(style, {}), **(look or {}))
+        self.look = {**DEFAULT, **LOOK.get(style, {}), **(look or {})}
         span = min(int(round(END_S * FPS)), int(0.4 * self.n))
         self.start = self.n - span
         self._card = None

@@ -106,7 +106,7 @@ F = sin(9 * u + t) + sin(8 * v - t)
 F += sin(7 * (u + v) + 2 * t)
 F += sin(11 * hypot(u, v) - 3 * t)
 C = F / 8 + .1 * t
-F = .4 + .4 * (F / 4) ** 2 + .5 * k""",
+F = .5 + .4 * (F / 4) ** 2 + .2 * k""",
     'tunnel': """g = linspace(-1, 1, 1000)
 u, v = meshgrid(g, g)
 r = hypot(u, v) + .01
@@ -260,11 +260,11 @@ F = F * (abs(v) < .66*b*cos(1.6*u))
 C = where(r < .42, .45 + r/3, .95)""",
     'cat': """g = linspace(-1.1, 1.1, 1000)
 u, v = meshgrid(g, -g)
-x, y = abs(u), v + .3
+x, y = abs(u), v + .3 + .04*k
 h = hypot(x, 1.2*y) < .6
 h |= (y>.2)*(y+3*abs(x-.32) < .94)
-x = x - .24
-e = hypot(x, 1.5*y - .1) < .16
+x, q = x-.24, 1.5+20*(t%3 > 2.8)
+e = hypot(x, q*(y - .07)) < .16
 p = abs(x-.05*sin(t)) < .015+.07*k
 F = where(h, e & ~p, hypot(u,v) < 1)
 C = where(h, .45, .1 + .1*v)""",
@@ -493,7 +493,7 @@ class Video:
 
 
 Video.frame = _polish.wrap(_opener.wrap(Video.frame), 'tinycode')      # bloom, grain, grade, vignette: studio/polish.py
-_credit.attach(Video, 'tinycode')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
+_credit.attach(Video, 'tinycode', look=lambda v: dict(top=1522) if v.wide else {})      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

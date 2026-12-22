@@ -617,7 +617,7 @@ targets:
     # programs, and every video that draws one of them goes out as a trial reel (shown to non-followers, joins the
     # profile by itself if it does well: nightly.py `lane`). Take a program off the `trial` list once its numbers say
     # it belongs with the winners; put the next new ones on it.
-    mix: {program: {'seeds|plasma|tiles|metaballs': 2, 'julia|voronoi|kaleido|flow|sort|heart': 2}}
+    mix: {program: {'seeds|plasma|tiles|metaballs': 2, 'julia|voronoi|kaleido|flow|sort|heart': 2}, opener: {live: 5}}   # live 2026-12-21: five of the eight open on the running picture, three stay the learner's to compare with
     trial: {program: [julia, voronoi, kaleido, flow, sort, heart]}
     # nightly.py window_of now caps the no-repeat window at live programs - per_night, so several a night
     # no longer collapses to one (the reason this was 2).
@@ -719,7 +719,8 @@ targets:
     # 2026-12-06 review: wheel (n=3, median 474) and group (n=7, 314) retired beside cone (n=3, 209); walker (n=1) and the
     # new axis/feet/pinna/binding stay on trial.
     # bone (white on black): 2026-12-21, n=17: median 474, 9 with no test batch at all, against 15 of 93 for the coloured ones
-    retire: {kind: [cone, wheel, group, motion], palette: [bone]}   # motion: 2026-12-16, Dylan on the profile grid ("pause the video, the deer disappears" at 0-214 against 1,800-2,000 for ames/stereogram/spin): "I don't think this new format is working, let's go back"
+    # stage lit (2026-12-21): the shape in a lit studio on a mirror floor instead of on black. Waits for Dylan's yes: take `stage` out of this line.
+    retire: {kind: [cone, wheel, group, motion], palette: [bone], stage: [lit]}   # motion: 2026-12-16, Dylan on the profile grid ("pause the video, the deer disappears" at 0-214 against 1,800-2,000 for ames/stereogram/spin): "I don't think this new format is working, let's go back"
                 # cone: 0 of 3 posts got a batch. The renderer's free-draw weights (2026-11-28, watched): cloud 6 / shadow 5 /
                                                      # group 2 / wheel 1 / stripes, necker, walker, ames 1 each. Every cloud and shadow post (a new object each time) got
                                                      # a batch; group and wheel won only their first post (the same picture every time), so they now vary per video.
@@ -735,7 +736,8 @@ targets:
     # 2026-12-19: the walker (point-light, towards you or away) is the page's lead format by the reference standard measured
     # from the niche's top reels, rebuilt to it (12-17 s, question at 0 s, a flip on a beat 4-5 s in, a closing line;
     # captions/illusion-walker.txt). One slot a night is a walker; one stays the learner's. Take `walker: 1` out to undo.
-    mix: {kind: {'cloud|shadow': 3, ames: 1, walker: 1}}
+    # walker 1 -> 2 (2026-12-21), from the learner's two free picks: 3 of 7 went past 2,300 (5,931 and 6,380 the page's best) against 22% of the style.
+    mix: {kind: {'cloud|shadow': 3, ames: 1, walker: 2}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.

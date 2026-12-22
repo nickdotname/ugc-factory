@@ -434,6 +434,10 @@ class Video:
             if t0 + T > end - 0.1: t0 = self.t0 = max(0.0, end - T - 0.1)
         self.n = n = int(round(turns * self.turn)); self.t1 = t0 + n / FPS
         if self.n > a['n'] or t0 != a['t0']: a = audio.load(self.slug, t0, self.t1); self.kick = audio.hits(a['kicks'], self.n, 6.0)
+        # `stage` (2026-12-21): void = the shape on black, as always; lit = a dark coloured studio with a pool of light behind it and a
+        # floor it is mirrored in. Drawn from the flat picture, so it tells nobody which way the shape turns. Retired in nightly.yaml until Dylan has seen it.
+        self.stage = K.pick('stage', ['void', 'lit'], random.Random(seed + 77), weights=[1, 0])
+        if self.kind not in ('cloud', 'shadow'): K.drop('stage'); self.stage = 'void'
         self.full = shape(self.shape, 32000, seed) if self.shape and self.kind == 'shadow' else None
         if self.shape: self.pts = shape(self.shape, 5200, seed); self.col = np.array([self.pal[k % len(self.pal)] for k in range(len(self.pts))], np.float32)
         if self.shape and self.level:                                          # the ring it stands on: five circles of dots under its lowest point
@@ -651,6 +655,7 @@ class Video:
                 al = silhouette(CX + S * x * pers, CY - S * y * pers, rad=7, close=12) * sh   # 2026-12-21: six times the dots, so the edge is a clean outline, not a row of bumps
                 img[:] = img * (1 - al[..., None]) + (self.pal[0] * (0.85 + 0.15 * k))[None, None, :] * al[..., None]
         if self.kind not in ('stripes', 'feet', 'pinna', 'binding', 'motion'): img = img + cv2.GaussianBlur(img, (0, 0), 9) * 0.35   # no glow where it would change the illusion (feet: luminance; binding: it lights the hidden corners; motion: a wide glow would leak the figure's coherent shift into a still frame)
+        if self.stage == 'lit': img = self.on_stage(img, k)
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
         if top and self.level and i < self.marks[0]:                           # the dare: three words in tall capitals, and its level
             d.text((W / 2, 300), ASKS['dare'], font=self._tall(132), fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
@@ -666,6 +671,17 @@ class Video:
         if self.kind == 'wheel': d.text((W / 2, 1418), '%d turns a minute' % self._rpm, font=self.f_mid, fill=(235, 235, 245), anchor='mm')
         d.text((W / 2, 1472), self.credit, font=self.f_small, fill=(180, 180, 195), anchor='mm')   # inside Instagram's safe area (y 250-1500)
         return np.asarray(im)
+
+    def on_stage(self, img, k):
+        """The finished flat picture stood on a lit floor: a wall glow behind it, its own mirror image fading away below."""
+        if not hasattr(self, '_stage'):
+            a = np.array(max(self.pal, key=lambda c: max(c) - min(c)), np.float32); a = a / a.max(); far = np.array([a[2], a[0], a[1]]) * 0.45 + np.array([0.12, 0.16, 0.42]); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); fl = 1392
+            wall = np.exp(-(((xx - W / 2) / 560) ** 2 + ((yy - 860) / 620) ** 2)); floor = np.exp(-(((xx - W / 2) / 620) ** 2 + ((yy - fl - 30) / 190) ** 2)); m = np.clip((yy - fl) / 26, 0, 1); m = m * m * (3 - 2 * m)
+            base = (wall * (1 - m) * 135 + floor * m * 150)[..., None] * far + 7 * far
+            noise = np.random.default_rng(4).normal(0, 0.9, (H, W, 1)).astype(np.float32); self._stage = (base + noise, m, fl, np.exp(-np.clip(yy - fl, 0, None) / 150))
+        base, m, fl, fade = self._stage; ref = np.zeros_like(img); n = H - fl; ref[fl:] = img[fl - n:fl][::-1]; ref = cv2.GaussianBlur(ref, (0, 0), sigmaX=5, sigmaY=11)
+        body = img * (1 - m[..., None]) + ref * (0.34 * m * fade)[..., None]; a = np.clip(body.max(2, keepdims=True) / 110, 0, 1)
+        return base * (1 + 0.10 * k) * (1 - 0.8 * a) + body
 
     def _tall(self, size, name='Anton-Regular.ttf'):
         if not hasattr(self, '_talls'): self._talls = {}

@@ -48,6 +48,8 @@ def test_one_toy_turns_the_wrong_way_and_the_loop_closes():
 def test_the_wide_layout_waits_for_dylan_and_the_new_programs_run():
     t = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'tinycode'][0]
     assert t['retire']['layout'] == ['wide']
+    t = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'illusion' and t['campaign'] == 'illusions'][0]
+    assert t['retire']['stage'] == ['lit']
     np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('PIL'); pytest.importorskip('librosa')
     import tinycode_video as T
     for name in ('city', 'sunrise', 'eye', 'cat'):

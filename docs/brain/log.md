@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-21 · **Winners against their references** ([[reviews/2026-12-21-winners]]): ebru and turing start in the middle of the action, soapfilm brighter, silhouettes get clean outlines, walker 2 a night. Held for Dylan: tinycode `layout: wide`, illusion `stage: lit`, and `spinodd` rebuilt as a pool of ducks.
 - 2026-12-21 · **Winning pages widened** ([[reviews/2026-12-21-winners]]): petri's dish gets comb patterns, a stamp, a poke, layered sands and a second act (black retired, counter 1:1); illusions seven new shapes (bone retired); tinycode six programs and the `live` opener; stare three scenes. The end card stays off illusion, measure and satisfy and off anything under 9 s. Three new formats, paused: `cane` (petri), `hollow` and `spinodd` (illusions).
 - 2026-12-21: spirit episodes rebuilt after a reel-by-reel study of the source account Dylan pointed to (start mid-crisis, act the idea out, change place every 10-20 s, line-drawing cutaways, painted frames). Ours: acts, 10 shock events, 5 new places (space, doors, rabbit hole, giant table, tiny town), 12 new shots, 18 drawings, brush-stroke paint pass (studio/paint/), 10 new `trip` scripts drawn 10 : deep 4 : light 1. Our own characters, worlds and lines.
 - 2026-12-21: psychedelic.station spirit 1 -> 2 a night (10 posts a day), nostalgia defrag 2 -> 3 (Dylan OK'd both).
