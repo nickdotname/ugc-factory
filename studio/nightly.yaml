@@ -445,6 +445,12 @@ targets:
     style: bassspot
     per_night: 1
     join: 16
+  - campaign: vintage_archive     # @sonic.dancer: the same song from seven places (studio/places_video.py, after a reel Dylan sent 2026-12-22)
+    style: places
+    paused: true                  # until Dylan has seen the sample; then it takes one of feel's two slots
+    experiment: true
+    per_night: 1
+    join: 32
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel

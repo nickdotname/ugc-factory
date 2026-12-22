@@ -67,3 +67,13 @@ def test_the_two_dancers_take_turns():
     left = lambda p: (p[:, 90:520] > 150).sum(); right = lambda p: (p[:, 650:990] > 150).sum()
     both, a, b = at(.12), at(.42), at(.67)
     assert left(a) > 5 * right(a) and right(b) > 5 * left(b) and min(left(both), right(both)) > 200
+
+
+def test_places_drew_the_filters_it_plays():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cairocffi'); pytest.importorskip('scipy'); pytest.importorskip('soundfile')
+    import places_video as P
+    y = np.random.default_rng(1).normal(0, .16, (P.SR * 2, 2)); at = lambda db, hz: float(np.interp(hz, P.F, db))
+    db = {k: P.heard(y, k, np.random.default_rng(2))[1] for k in P.P}
+    assert at(db['phone'], 60) < -40 < at(db['phone'], 3000) and at(db['car'], 6000) < -35 < at(db['car'], 100) and not db['studio'].any()
+    for k in P.P: assert db[k][(P.F > 250) & (P.F < 9000)].max() > -3                # something a phone can play, everywhere
+    assert all(set(o) == set(P.P) and o[-1] == 'studio' for o in P.ORDERS.values())
