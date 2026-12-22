@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22: **the band's page named on screen on the pages people see** (`credit: tag`, [[styles]]): illusion, hue, stare, track, duel, tinycode, the races (race, race2) and kickgame join satisfy and oddone, in about half of their videos, on the credit's own dice. Counted before: 100% of views had the band in the caption, 19% (12-08 to 12-22) had no credit on screen at all, and none showed @close__quarters. Medians by credit mode did not differ consistently, so a credit has not been seen to cost views.
 - 2026-12-22: **corner, claw, nycdata** (paused, samples being sent), **four puzzles** and the on-screen band tag on the two biggest pages. nostalgia 6 -> 4 a day: memory 2, memorytake 1, onenight 1, defrag out. [[styles]]
 - 2026-12-22: **the show starts on @the.loose.change** (`show`, day 1 of 30; Dylan: "this one is perfect! lets start posting"): Gary the landlord, one narrator, votes in the comments. post_file.yml can post through Buffer, at a set time, and keeps a log. nick_studio 2 -> 1 a day beside it. boss: the clip with the black shots is never booked (`require: [view]`). [[styles]]
 - 2026-12-22: **experiments**: algorithm.races race2 back on, 1 a night (winning 9.52x, n=6; posts_per_day 7 -> 8); zoom.into.art artplay 2 -> 3 (1.72x, n=10; posts_per_day 4 -> 5). duel / track / stopit held at the 11 h window's ceiling. [[reviews/2026-12-22-experiments]]
