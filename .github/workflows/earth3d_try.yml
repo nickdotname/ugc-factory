@@ -1,0 +1,30 @@
+# Data and samples for earth.data.live's 3D formats. Runs on pushes to earth3d-try only (never on main).
+name: earth3d-try
+on:
+  push:
+    branches: [earth3d-try]
+permissions:
+  contents: write
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q numpy opencv-python-headless netCDF4 rasterio scipy
+      - run: python scripts/build_earth3d.py "$RUNNER_TEMP/dl" "$RUNNER_TEMP/earth3d" 2>&1 | tee "$RUNNER_TEMP/log.txt"
+      - name: publish to the anim-try-out branch
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/earth3d"; cp "$RUNNER_TEMP/log.txt" "$RUNNER_TEMP/earth3d/"
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+          cd "$RUNNER_TEMP/o" && git sparse-checkout set earth3d
+          for i in 1 2 3 4 5 6; do
+            git fetch -q --depth 1 origin anim-try-out && git reset -q --hard origin/anim-try-out
+            mkdir -p earth3d/data && cp "$RUNNER_TEMP"/earth3d/* earth3d/data/; git add earth3d && git commit -qm "earth3d data" && git push -q origin HEAD:anim-try-out && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
