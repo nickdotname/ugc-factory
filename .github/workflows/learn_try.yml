@@ -1,64 +1,23 @@
-# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files are kept as artifacts for a week.
+# Puts an earlier try run's samples on anim-try-out (learn/). Runs on pushes to learn-try only (never on main).
 name: learn-try
 on:
   push:
     branches: [learn-try]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
-  sample:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {"style": "math3d", "seed": "5", "song": "talk", "win": "40,60", "name": "big_gradient", "knobs": "{\"topic\":\"gradient\",\"look\":\"ink\"}"}
-          - {"style": "math3d", "seed": "6", "song": "suspended", "win": "40,60", "name": "big_shadow", "knobs": "{\"topic\":\"shadow\",\"look\":\"ink\"}"}
-          - {"style": "math3d", "seed": "7", "song": "notta-problem", "win": "40,60", "name": "big_waves", "knobs": "{\"topic\":\"waves\",\"look\":\"ink\"}"}
-          - {"style": "math3d", "seed": "8", "song": "fixation", "win": "40,60", "name": "big_hopf", "knobs": "{\"topic\":\"hopf\",\"look\":\"plum\"}"}
-          - {"style": "math3d", "seed": "9", "song": "wont-be-the-same-again", "win": "40,60", "name": "big_bend", "knobs": "{\"topic\":\"bend\",\"look\":\"plum\"}"}
-          - {"style": "math3d", "seed": "7", "song": "full-ride", "win": "40,60", "name": "big_holes", "knobs": "{\"topic\":\"holes\",\"look\":\"plum\"}"}
-          - {"style": "portrait", "seed": "5", "song": "talk", "win": "40,60", "name": "portrait_guess", "knobs": "{\"work\":\"aic:80607\"}"}
-          - {"style": "math", "seed": "8", "song": "recess-rewind", "win": "30,60", "name": "math_roll", "knobs": "{\"topic\":\"roll\",\"theme\":\"midnight\",\"wheels\":\"2-3-4-5-6-7\",\"font\":\"poppins\"}"}
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - name: setup
-        run: |
-          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libcairo2
-          pip install -q -r requirements.txt -r studio/requirements.txt
-          if [ "${{ matrix.style }}" = math3d ]; then sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null; bash studio/animkit/setup.sh; fi
-      - name: render
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CQ_KNOBS: ${{ matrix.knobs }}
-        run: |
-          mkdir -p out; start=$(date +%s)
-          CQ_WINDOW=${{ matrix.win }} HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) timeout 4800 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
-          echo "render seconds: $(( $(date +%s) - start ))"; ls -la out
-      - uses: actions/upload-artifact@v4
-        with: {name: "${{ matrix.name }}", path: "out/*", if-no-files-found: error, retention-days: 7}
-  fetch:
-    if: true
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {run-id: "50941087192", github-token: "${{ github.token }}", path: out, merge-multiple: true}
       - run: |
-          pip install -q opencv-python-headless numpy; mkdir -p out
-          cat > /tmp/f.py <<'P'
-          import os, time, urllib.request
-          os.environ['OPENCV_IO_MAX_IMAGE_PIXELS'] = str(1 << 34)
-          import cv2, numpy as np
-          for k in range(6):
-              try: d = urllib.request.urlopen(urllib.request.Request('https://upload.wikimedia.org/wikipedia/commons/d/d5/The_Hunters_in_the_Snow.jpg', headers={'User-Agent': 'art-library-fetch/1.0 python-urllib'}), timeout=900).read(); break
-              except Exception as e: print('retry', e, flush=True); time.sleep(20 * (k + 1))
-          im = cv2.imdecode(np.frombuffer(d, np.uint8), cv2.IMREAD_REDUCED_COLOR_2); s = 12000 / im.shape[1]
-          im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA); cv2.imwrite('out/hunters_src.jpg', im, [1, 90]); print(im.shape)
-          P
-          python /tmp/f.py
-      - uses: actions/upload-artifact@v4
-        with: {name: hunters_src, path: "out/*", retention-days: 7}
+          ls -la out
+          cd "$GITHUB_WORKSPACE/out"; for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --filter=blob:none --no-checkout --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            G="git -C $RUNNER_TEMP/o"; $G config user.name cq-bot; $G config user.email "41898282+github-actions[bot]@users.noreply.github.com"; $G read-tree HEAD
+            for f in *; do [ -f "$f" ] && $G update-index --add --cacheinfo "100644,$($G hash-object -w "$PWD/$f"),learn/$f"; done
+            T=$($G write-tree --missing-ok); C=$($G commit-tree "$T" -p HEAD -m "learn samples"); $G push -q origin "$C:refs/heads/anim-try-out" && exit 0; sleep $((i * 5))
+          done; exit 1
