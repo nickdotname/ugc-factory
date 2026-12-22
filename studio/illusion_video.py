@@ -434,6 +434,7 @@ class Video:
             if t0 + T > end - 0.1: t0 = self.t0 = max(0.0, end - T - 0.1)
         self.n = n = int(round(turns * self.turn)); self.t1 = t0 + n / FPS
         if self.n > a['n'] or t0 != a['t0']: a = audio.load(self.slug, t0, self.t1); self.kick = audio.hits(a['kicks'], self.n, 6.0)
+        self.full = shape(self.shape, 32000, seed) if self.shape and self.kind == 'shadow' else None
         if self.shape: self.pts = shape(self.shape, 5200, seed); self.col = np.array([self.pal[k % len(self.pal)] for k in range(len(self.pts))], np.float32)
         if self.shape and self.level:                                          # the ring it stands on: five circles of dots under its lowest point
             ang = np.linspace(0, 2 * np.pi, 96, endpoint=False); rad = np.linspace(.60, .88, 5)
@@ -646,7 +647,8 @@ class Video:
                 for j in np.argsort(near):                                     # far ones first, so near ones cover them when cued
                     cv2.circle(img, P(sx[j], sy[j]), int(max(1.0, rad[j]) * 16), tuple(float(v) for v in self.col[j] * lum[j]), -1, cv2.LINE_AA, 4)
             if sh > 0:                                                         # opens into the dots over the cue's first 0.35 (was a cut)
-                al = silhouette(sx, sy) * sh
+                q = self.full; x = q[:, 0] * ct + q[:, 2] * st; z = -q[:, 0] * st + q[:, 2] * ct; y = q[:, 1] * math.cos(e) - z * math.sin(e); pers = 1 / (1 - 0.22 * cu * z)
+                al = silhouette(CX + S * x * pers, CY - S * y * pers, rad=7, close=12) * sh   # 2026-12-21: six times the dots, so the edge is a clean outline, not a row of bumps
                 img[:] = img * (1 - al[..., None]) + (self.pal[0] * (0.85 + 0.15 * k))[None, None, :] * al[..., None]
         if self.kind not in ('stripes', 'feet', 'pinna', 'binding', 'motion'): img = img + cv2.GaussianBlur(img, (0, 0), 9) * 0.35   # no glow where it would change the illusion (feet: luminance; binding: it lights the hidden corners; motion: a wide glow would leak the figure's coherent shift into a still frame)
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)

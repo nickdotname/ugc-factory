@@ -83,7 +83,7 @@ def smooth(u): u = min(1.0, max(0.0, u)); return u * u * (3 - 2 * u)
 def picture(roll, C, u):
     """The face of the slice at u (0..1, once round the film)."""
     ground, _, _, ink, c1, c2, c3, c4 = C; p = Pen(ground); T = 2 * math.pi
-    if roll in ('moon', 'bloom'): u = (u + 0.5) % 1.0              # frame 0 is the cover: the full moon, the open flower
+    if roll in ('moon', 'bloom', 'sprout'): u = (u + 0.5) % 1.0    # frame 0 is the cover: the full moon, the open flower
     if roll == 'moon':                                             # the moon through its month, over a sea with a boat
         sky = mix(C[5], ink, 0.35 + 0.35 * math.cos(T * u)); p.disc(0, 0, 1.2, sky)
         for k in range(9):
@@ -133,7 +133,7 @@ def picture(roll, C, u):
             for sd in (1, -1): e = cx[2] + nn[2] * sd * 0.06; p.disc(e[0], e[1], 0.022, C[3])
     else:                                                          # sprout: the sun goes over, a plant grows, flowers, and goes back into its seed
         day = 0.5 - 0.5 * math.cos(T * u); p.disc(0, 0, 1.2, mix(mix(C[5], C[3], 0.55), mix(C[5], (255, 255, 255), 0.45), day))
-        a = math.pi * (1.1 - 1.2 * u); sx, sy = 0.68 * math.cos(a), -0.1 + 0.72 * math.sin(a)
+        a = math.pi * (1.4 - 1.8 * u); sx, sy = 0.68 * math.cos(a), -0.1 + 0.72 * math.sin(a)
         for k in range(10): p.poly(petal(sx, sy, T * k / 10 + T * u, 0.26, 0.03), C[4])
         p.disc(sx, sy, 0.16, C[4], 0.004)
         g = smooth(min(u / 0.55, (1.0 - u) / 0.22)); xs = np.linspace(-1.1, 1.1, 60)
