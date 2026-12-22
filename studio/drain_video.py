@@ -7,7 +7,7 @@ in relief, the sea going down thousands of metres on the beat, the floor coming 
 The ground is NOAA's ETOPO 2022 (land and sea floor measured together), drawn 22 times as tall as it is and said so on
 screen; the per cent of the planet that is dry at each level is counted from it (facts.json). Knobs: route (which side of
 the Earth it follows down; SUBJECT)."""
-import math, os, sys
+import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import earth3d as E
 
@@ -26,6 +26,7 @@ def plan(song_dir, seed, t0, work):
     import cv2, numpy as np, knobs as K, random
     r = random.Random(seed * 7919 + 47); route = K.pick('route', list(ROUTES), r); R = ROUTES[route]; f = E.load('facts')['world']; z = E.heights('world')
     clock = E.Clock(song_dir, t0, 8, least=1.9)
+    with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: song = json.load(fh).get('title', '')      # the title on screen is the song's (Dylan, 2026-12-22)
     # the map: colour by height, lit from the north-west, darker down in the valleys
     h, w = z.shape; la = np.radians(90 - (np.arange(h) + .5) * 180 / h)[:, None]; zz = np.pad(z, ((0, 0), (60, 60)), mode='wrap'); light = np.zeros_like(zz)
     for sg, k, a in ((0, 26, .5), (3, 60, .35), (12, 160, .25)):
@@ -42,8 +43,8 @@ def plan(song_dir, seed, t0, work):
         for (a, A), (b, B) in zip(level, level[1:]):
             if x <= b: u = (x - a) / (b - a); return A + (B - A) * u * u * u * (u * (6 * u - 15) + 10)
         return level[-1][1]
-    says = [[0, .55, '%.0f%% of the Earth is dry' % D(0)], [.55, 1.75, 'the sea starts going down'], [1.75, 2.9, 'this deep, it is the last ice age']] + [[round(2.9 + .15 * k, 2), round(3.05 + .15 * k, 2), '%.0f%% of the planet is dry' % D(lev(2.97 + .15 * k))] for k in range(23)] + [[6.35, 8.01, 'only the trenches are left']]
-    spec = dict(clock.spec(seed), mode='drain', globe=True, bg='#03050b', ew=3600, eh=1800, up=up, line=.55, level=level, round=5 if False else 25, title='PULL THE PLUG', zero='sea level',
+    says = [[0, .55, '%.0f%% of the Earth is dry' % D(0)], [.55, 1.75, 'the sea starts going down'], [1.75, 2.9, 'this deep, it is the last ice age']] + [[round(2.9 + .15 * k, 2), round(3.05 + .15 * k, 2), '%d%% of the planet is dry' % min(99, D(lev(2.97 + .15 * k)))] for k in range(23)] + [[6.35, 8.01, 'only the trenches are left']]
+    spec = dict(clock.spec(seed), mode='drain', globe=True, bg='#03050b', ew=3600, eh=1800, up=up, line=.55, level=level, round=5 if False else 25, title=song, zero='sea level',
                 cam=[[c[0], c[1] + 90, c[2], c[3], 0, 0, 0, c[4]] for c in R['cam']], says=says, names=[dict(t=n[0], p=at(n[1], n[2]), a=n[3], b=n[4], size=40, c='#fff3c4') for n in R['names']], path=None, side=1, low=0, rings=[],
                 src='ground: NOAA ETOPO 2022, height x%d' % EXAG)
     return spec, {'ground.jpg': p, 'elev.bin': q}, clock, dict(route=route, dry={str(k): round(D(k), 1) for k in (0, -125, -3000, -5500, -6000)})

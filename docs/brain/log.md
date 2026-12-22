@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22: **sonic.dancer, `places`** (live: feel 1, bassspot 1, places 1): the same song from seven places, after a headphones reel Dylan sent. **drain** (live, one of duel's slots): the title is the song's name (Dylan). [[styles]]
 - 2026-12-22: **boss**: the shot through the boss's eyes hid its own body from the camera (the printer filled the frame with black in the rehearsal render).
 - 2026-12-21: **fourier.reveal, `pentip`** (paused, sample sent): the pen's own view of a face being drawn by 700 circles. [[styles]]
 - 2026-12-21: **ascii.terminal.dreams, three new scenes** (studio/coverviz/horizon.py, burn.py, donut.py), after spill, the page's best: the letters are a material and one thing happens to them. Retired for ascii.cinema.tty as ever. **Switched on** (samples seen by Dylan): boss, math3d, detail, onenight, skit, hollow, spinodd (ducks), mazerun, sinksort, downhill, dominoes, fits, timing, 1 a night each in the slots of the weakest style on their page; posts a day unchanged. algorithm.races keeps both pathfinding slots (its best); cs, race2 and one sort make room. sign_her / sign_him: a small test, trial reels only. Off: receipt (no sample seen), marblerace, cane, portrait, flight, bandtake.
