@@ -1,0 +1,34 @@
+# Samples of the 2026-12-22 one-thing-to-wait-for formats, on pushes to pages-try only; results go to anim-try-out (pages/).
+name: pages-try
+on:
+  push:
+    branches: [pages-try]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {s: wash, song: prologue, w: '20,44', seed: 8}
+          - {s: rink, song: epilogue-dismissal, w: '20,44', seed: 5}
+          - {s: turbine, song: talk, w: '20,42', seed: 6}
+          - {s: vacuum, song: evil-close-quarters, w: '20,44', seed: 2}
+          - {s: smash, song: talk, w: '60,82', seed: 5}
+          - {s: mystery, song: prologue, w: '20,42', seed: 9, k: '{"thing": "reindeer"}'}
+          - {s: blocks, song: notta-problem, w: '40,64', seed: 6}
+          - {s: measure, song: epilogue-dismissal, w: '20,42', seed: 5, k: '{"kind": "shadow", "palette": "chalk"}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: draw
+        env: {GH_TOKEN: '${{ github.token }}', CQ_WINDOW: '${{ matrix.w }}', CQ_KNOBS: '${{ matrix.k }}'}
+        run: |
+          bash scripts/apt_install.sh ffmpeg
+          pip install -q -r studio/requirements.txt
+          mkdir -p out; time python -W ignore studio/${{ matrix.s }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.s }}.mp4
+          bash publish_try.sh ${{ matrix.s }}
