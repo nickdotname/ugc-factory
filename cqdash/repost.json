@@ -34,6 +34,18 @@
    "saves": 2
   },
   {
+   "handle": "tiny.code.loops",
+   "song": "Evil Close Quarters",
+   "style": "tinycode",
+   "what": "attractor",
+   "posted": "2026-12-22T02:31:28.517791Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/c9c31fdd-82ab-47c5-9714-a1619efd4636.mp4",
+   "score": 130.9,
+   "views": 1086,
+   "shares": 8,
+   "saves": 14
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Silver and Gold",
    "style": "cover_ascii",
@@ -76,22 +88,10 @@
    "what": "seeds",
    "posted": "2026-12-21T21:38:17.568423Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/0ec39df6-2f37-4501-9e76-00fcf45d44b9.mp4",
-   "score": 103.2,
-   "views": 1125,
+   "score": 103.4,
+   "views": 1136,
    "shares": 7,
    "saves": 9
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Evil Close Quarters",
-   "style": "tinycode",
-   "what": "attractor",
-   "posted": "2026-12-22T02:31:28.517791Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/c9c31fdd-82ab-47c5-9714-a1619efd4636.mp4",
-   "score": 85.8,
-   "views": 982,
-   "shares": 3,
-   "saves": 13
   }
  ]
 }
