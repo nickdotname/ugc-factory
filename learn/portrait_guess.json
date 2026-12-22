@@ -1,0 +1,1 @@
+{"knobs": {"topic": "portrait", "work": "aic:80607"}, "menu": {"topic": ["portrait"], "work": ["aic:80607", "nga:565", "nga:46114", "nga:53104", "nga:69391"]}, "weights": {"topic": {"portrait": 1.0}}, "plan": {"t0": 40.6956, "t1": 52.4989, "beats": 24}}
