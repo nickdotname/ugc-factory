@@ -10,9 +10,11 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
           - {name: bandtake_talk, style: bandtake, song: talk, seed: 12, win: '99,120', knobs: '{"open":"rooftop","pace":"five","palette":"edu","duo":"santa"}'}
+          - {name: skit_be-honest, style: skit, song: prologue, seed: 2, win: '20,30', knobs: '{"moment":"prologue.1","room":"yellow"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
