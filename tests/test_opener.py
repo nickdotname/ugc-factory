@@ -14,7 +14,7 @@ BAND = {'band', 'producer', 'lofi', 'cursor', 'cutout', 'mv'}          # their f
 LATER = {'ascii', 'illusion', 'stare', 'hue', 'measure', 'lowpoly', 'town'}   # files other work had open on 2026-12-02
 ASKED = {'cane', 'hollow', 'spinodd', 'detail', 'math3d', 'portrait', 'touch', 'kickgame', 'memory', 'postcard', 'angle', 'depth', 'turing', 'ebru', 'marble', 'smoke', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'sides', 'strings', 'bauhaus', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'race2', 'fight', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot',
          'arcadetake', 'triptake', 'memorytake', 'onetake', 'blox', 'holo', 'mind', 'spirit', 'math', 'tubes', 'punch_her', 'punch_him', 'punch_date', 'punch_college'}         # their question is on frame 0 and the picture is choreographed to the beats: nothing to open with
-NATIVE = {'peek', 'fast'}                                               # drawn by the renderer itself (tinycode)
+NATIVE = {'peek', 'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
 
 
 def fresh(monkeypatch, forced=''):
