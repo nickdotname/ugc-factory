@@ -1,0 +1,4 @@
+    39 s  loaded
+   140 s  qwen_ryan 17.6 s of speech
+   211 s  qwen_aiden 12.4 s of speech
+   354 s  qwen_ryan_star 24.7 s of speech
