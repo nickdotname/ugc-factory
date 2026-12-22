@@ -1,0 +1,13 @@
+   44 s  ready
+  148 s  0.0  heard 1.00  2.67 words/s  pitch [130, 179, 213]  = 5.98   This is close quarters. They have 30 days to hit a thousand followers, or their landlord turns their practice room into a pickleball court.
+  220 s  0.1  heard 1.00  2.79 words/s  pitch [117, 202, 245]  = 6.29   This is close quarters. They have 30 days to hit a thousand followers, or their landlord turns their practice room into a pickleball court.
+  293 s  0.2  heard 1.00  2.72 words/s  pitch [158, 240, 278]  = 6.08   This is close quarters. They have 30 days to hit a thousand followers, or their landlord turns their practice room into a pickleball court.
+  345 s  3.0  heard 1.00  2.29 words/s  pitch [103, 191, 239]  = 6.14   They tape them to every pole, every bus stop, and one very slow dog.
+  417 s  3.1  heard 0.96  1.60 words/s  pitch [109, 168, 243]  = 5.53   They tape them to every pull, every bus stop, and one very slow dog.
+  468 s  3.2  heard 0.98  2.29 words/s  pitch [128, 213, 262]  = 5.90   They take them to every pole, every bus stop, and one very slow dog.
+  523 s  6.0  heard 0.98  2.43 words/s  pitch [155, 171, 236]  = 5.69   Sits in that car for 40 minutes and then finally he texts back. It's good
+  608 s  6.1  heard 1.00  1.57 words/s  pitch [87, 130, 171]  = 5.62   He sits in that car for 40 minutes, and then, finally, he texts back, It's good.
+  665 s  6.2  heard 1.00  2.32 words/s  pitch [111, 144, 189]  = 5.85   He sits in that car for 40 minutes. And then finally he texts back. It's good.
+  773 s  9.0  heard 1.00  2.07 words/s  pitch [120, 165, 201]  = 5.70   Tomorrow, they can only afford one move. A, play a show in the laundromat downstairs. Or B, get Gary to sing on the next song. You decide.
+  888 s  9.1  heard 1.00  1.90 words/s  pitch [155, 229, 280]  = 5.70   Tomorrow, they can only afford one move. A, play a show in the laundromat downstairs. Or B, get Gary to sing on the next song. You decide.
+ 1002 s  9.2  heard 0.97  1.96 words/s  pitch [108, 158, 206]  = 5.61   Tomorrow, they can only afford one move. A, play a show in the laundromat downstairs. Or B, get Gary to sing on the next song. Ha ha ha, you decide.
