@@ -38,7 +38,7 @@ jobs:
         with: {name: refs, path: studio/voices/ref}
   read:
     needs: [plan, refs]
-    if: always() && needs.plan.result == 'success' && needs.refs.result != 'failure'
+    if: '!cancelled() && needs.plan.result == ''success'' && needs.refs.result != ''failure'''
     runs-on: ubuntu-latest
     timeout-minutes: 170
     strategy:
