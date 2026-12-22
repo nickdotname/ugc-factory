@@ -6,34 +6,29 @@
     CQ_KNOBS='{"lineup":"bfs-dfs-astar-wall"}' forces knobs.
 
 Why: `race`'s mazes were the page's best subject (1,431 median, n=18, against 213 for sorting) but drawn as three
-strips 90 px high, with the result a page of text. Here the whole screen is one maze. It is one quarter-maze turned
+strips 90 px high, with the result a page of text. Here the whole screen is one maze, a lit 3D one since the second
+pass that day (studio/animkit/skills/arena/arena.html: walls with height, four lights, a camera that closes in). It is one quarter-maze turned
 four times about the middle, so every algorithm searches exactly the same maze from its own corner and nobody has an
 easier side; the exit is the middle. One step each a tick. First to the middle wins, on a bar line near the end.
 
 What is real: every lit cell is a step the named algorithm took (search() below runs them). What is chosen: the maze.
 Of the seeds tried, one is kept where the first two arrive close together and the lead changes hands on the way, and
-the winner is drawn first from the line-up, so A* does not win every night. The bars are how close each one's best
-cell is to the exit, by the shortest way through the maze.
+the winner is drawn first from the line-up, so A* does not win every night. The per cent is how close each
+one's best cell is to the exit, by the shortest way through the maze.
 
-Knobs: lineup (the subject), palette, size (the quarter's side in cells). No voice, no end card over the result (OWN_CREDIT).
+Knobs: lineup (the subject), palette, size (the quarter's side in cells). No voice.
 """
 import collections, heapq, json, math, os, random, sys
-import numpy as np, cv2
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-for p in (HERE, os.path.join(HERE, 'mathviz'), os.path.join(HERE, 'csviz')): sys.path.insert(0, p)
+sys.path.insert(0, HERE)
 import knobs as K
-import core
-from core import W, H, FPS, C
-import fight_video as FV
 
 NAME = {'bfs': 'Breadth-First', 'dfs': 'Depth-First', 'astar': 'A*', 'greedy': 'Greedy', 'wall': 'Wall Follower', 'both': 'Coin Flip'}
 LINE = {'bfs': 'tries every path at once', 'dfs': 'follows one path to its end', 'astar': 'steps so far + distance left', 'greedy': 'always towards the exit',
         'wall': 'left hand on the wall', 'both': 'picks an open path at random'}
 LINEUPS = ['bfs-dfs-astar-greedy', 'bfs-dfs-astar-wall', 'dfs-greedy-wall-astar', 'bfs-greedy-wall-both', 'dfs-both-astar-greedy', 'bfs-dfs-wall-both']
-PALETTES = FV.PALETTES
-INTRO, PX, Y0 = 4, 860, 430                    # beats before GO; the maze's side in pixels; its top
-WALL, FLOOR = (62, 74, 104), (15, 19, 29)
 STEP = ((0, 1), (1, 0), (0, -1), (-1, 0))
 
 
@@ -104,6 +99,13 @@ def search(g, start, goal, kind, seed=0):
     return order, route[::-1]
 
 
+def turned(p, k, n):
+    """A cell of the top-left quarter, in quarter k (turned clockwise k times about the middle)."""
+    y, x = p
+    for _ in range(k): y, x = x, n - 1 - y
+    return [int(y), int(x)]
+
+
 def left(g, goal):
     """Steps to the exit from every cell, the shortest way."""
     d = np.full(g.shape, -1, int); d[goal] = 0; dq = collections.deque([goal])
@@ -133,104 +135,18 @@ def draw_lots(lineup, q, seed, tries=260):
     return best[1:]
 
 
-class Run(FV.Fight):
-    """The maze race on fight's stage: the same clock, sound, finish and output (studio/fight_video.py)."""
-    def __init__(self, song_dir, seed, t0):
-        self.song_dir = song_dir; self.slug = os.path.basename(os.path.normpath(song_dir)); r = random.Random(seed * 7919 + 13)
-        self.lineup = K.pick('lineup', LINEUPS, r).split('-'); self.palette = K.pick('palette', sorted(PALETTES), r)
-        self.q = int(K.pick('size', ['25', '31'], r, weights=[2, 1]))
-        self.g, runs, near, self.dist, self.steps, self.swaps = draw_lots(self.lineup, self.q, seed)
-        self.runs = [runs[nm] for nm in self.lineup]; self.near = [near[nm] for nm in self.lineup]
-        self.cols = [np.array(c, np.float32) for c in PALETTES[self.palette]]
-        self.order = sorted(range(4), key=lambda j: self.steps[self.lineup[j]]); self.win = self.order[0]; self.total = self.steps[self.lineup[self.win]]
-        self.clock(song_dir, t0)
-        b = self.bpos; w = 1 + 1.2 * self.kick + 0.7 * self.snare + 1.0 * np.exp(-6 * np.mod(b, 4.0))
-        u = np.clip((b - INTRO) / max(1, self.land - INTRO), 0, 1); w *= np.clip((b - INTRO), 0, 1) * (b < self.land) * (1.25 - 0.55 * u)   # the last stretch slows
-        cum = np.cumsum(w); cum /= max(cum[-1], 1e-9); self.tick = np.floor(cum * self.total).astype(int); self.tick[b >= self.land] = self.total
-        n = len(self.g); self.cell = PX // n; self.px = self.cell * n; self.ax0 = (W - self.px) // 2; self.ay0 = Y0
-        fr = self.frame; self.vig = np.repeat(np.clip(fr.vig * 255, 0, 255).astype(np.uint8), 3, 2)
-        gr = [cv2.resize(fr.grain[k, ..., 0], (W, H), interpolation=cv2.INTER_NEAREST) for k in range(4)]
-        self.grain_p = [np.repeat(np.clip(x, 0, 255).astype(np.uint8)[..., None], 3, 2) for x in gr]; self.grain_n = [np.repeat(np.clip(-x, 0, 255).astype(np.uint8)[..., None], 3, 2) for x in gr]
-
-    def clock(self, song_dir, t0):
-        import soundfile as sf
-        audio = FV.audio; song = self.song = FV._json(os.path.join(song_dir, 'song.json')); spb = 60.0 / song['tempo']; self.race, self.hold = FV.lengths(spb)
-        self.land = INTRO + self.race; nb = self.beats = self.land + self.hold; dur = sf.info(os.path.join(song_dir, 'master.ogg')).duration
-        last = math.floor((audio.beat_of_time(song, dur) - nb - 1) / 4) * 4; b0 = max(0, min(int(math.ceil(audio.beat_of_time(song, t0) / 4.0 - 1e-6) * 4), last))
-        self.b0 = b0; self.ts = audio.time_of_beat(song, b0); self.te = audio.time_of_beat(song, b0 + nb); self.nf = int(round((self.te - self.ts) * FPS))
-        self.bpos = np.array([audio.beat_of_time(song, self.ts + i / FPS) - b0 for i in range(self.nf)])
-        a = audio.load(self.slug, self.ts, self.te)
-        self.kick = audio.hits(a['kicks'], self.nf, 8.0) if len(a.get('kicks', [])) else np.zeros(self.nf)
-        self.snare = audio.hits(a['snares'], self.nf, 9.0) if len(a.get('snares', [])) else np.zeros(self.nf)
-        self.credit = FV.credit(song_dir); self.frame = core.Frame(1)
-
-    def turned(self, p, k):
-        """A cell of the top-left quarter, in quarter k (turned clockwise k times about the middle)."""
-        y, x = p; n = len(self.g)
-        for _ in range(k): y, x = x, n - 1 - y
-        return y, x
-
-    def maze(self, i):
-        n = len(self.g); b = float(self.bpos[i]); done = b >= self.land; T = int(self.tick[i])
-        img = np.empty((n, n, 3), np.float32); img[:] = FLOOR; q = self.q
-        for j, (ys, xs) in enumerate(((slice(0, q + 1),) * 2, (slice(0, q + 1), slice(q + 2, n)), (slice(q + 2, n),) * 2, (slice(q + 2, n), slice(0, q + 1)))): img[ys, xs] += self.cols[j] * 0.10   # each corner in its colour, from frame 0
-        for j, (order, route) in enumerate(self.runs):
-            m = min(T, len(order)); fade = 0.35 if done and j != self.win else 1.0
-            for k in range(m):
-                p = self.turned(order[k], j); img[p] = np.maximum(img[p] if img[p].sum() > 160 else 0, self.cols[j] * (0.42 + 0.58 * math.exp(-(m - k) / 26.0)) * fade)
-        if done:
-            route = self.runs[self.win][1]; m = int(min(1.0, (b - self.land) / 1.0) * len(route))
-            for p in route[:m]: img[self.turned(p, self.win)] = (255, 255, 255)
-        img[self.g] = np.array(WALL, np.float32) * (1 + 0.35 * float(self.kick[i]))
-        return img
-
-    def picture(self, i):
-        fr = self.frame; c = fr.begin(); b = float(self.bpos[i]); done = b >= self.land; T = int(self.tick[i]); kick = float(self.kick[i])
-        fr.surf.flush(); big = cv2.resize(np.clip(self.maze(i)[..., ::-1], 0, 255).astype(np.uint8), (self.px, self.px), interpolation=cv2.INTER_NEAREST)
-        fr.a[self.ay0:self.ay0 + self.px, self.ax0:self.ax0 + self.px, :3] = big; fr.surf.mark_dirty()
-        at = lambda p: (self.ax0 + (p[1] + 0.5) * self.cell, self.ay0 + (p[0] + 0.5) * self.cell)
-        X, Y = at((self.q + 1, self.q + 1)); rad = self.cell * (1.9 + 0.35 * kick); col = tuple(int(v) for v in self.cols[self.win]) if done else C['yellow']
-        c.arc(X, Y, rad, 0, 2 * math.pi); core.fill(c, col); c.arc(X, Y, rad + 7 + 5 * math.sin(b * math.pi) ** 2, 0, 2 * math.pi); core.stroke(c, col, 4)
-        for j, (order, _) in enumerate(self.runs):                                 # each one's head
-            hx, hy = at(self.turned(order[min(max(T - 1, 0), len(order) - 1)], j)); cj = tuple(int(v) for v in self.cols[j]); a = 1.0 if not done or j == self.win else 0.4
-            if not T: c.arc(hx, hy, self.cell * 1.7 + 9 * math.sin(b * math.pi) ** 2, 0, 2 * math.pi); core.stroke(c, cj, 6)
-            c.arc(hx, hy, self.cell * 0.95, 0, 2 * math.pi); core.fill(c, C['white'], a); c.arc(hx, hy, self.cell * 0.95, 0, 2 * math.pi); core.stroke(c, cj, 5)
-        core.text(c, 'the same maze, four ways', W / 2, 262, 'sans', 34, C['grey'])
-        core.text(c, 'who reaches the middle first?', W / 2, 330, 'bold', 64, C['white'], scale=1 + 0.02 * kick)
-        core.text(c, '\u266a', 110, 394, 'sym', 24, C['grey'], 0.95, 'l'); core.text(c, self.credit[2:], 138, 394, 'sans', 24, C['grey'], 0.95, 'l')
-        core.text(c, 'STEP %04d' % T, 970, 394, 'mono', 24, C['grey'], 0.95, 'r')
-        # the standings: a bar each in its own corner's order (the two on the left are the maze's left corners)
-        d0 = float(self.dist[1, 1]); now = [self.near[j][min(max(T - 1, 0), len(self.near[j]) - 1)] if T else d0 for j in range(4)]
-        lead = min(range(4), key=lambda j: now[j]); top = self.ay0 + self.px + 26; cw, ch = 423, 92
-        for j, slot in enumerate((0, 1, 3, 2)):
-            cj = tuple(int(v) for v in self.cols[j]); x = 110 + (slot % 2) * (cw + 14); y = top + (slot // 2) * (ch + 12); hot = (j == self.win) if done else (T > 0 and j == lead); a = 1.0 if not done or hot else 0.45
-            core.rrect(c, x, y, cw, ch, 14); core.fill(c, core.mixc((20, 25, 37), cj, 0.20 if hot else 0.0), 0.97)
-            if hot: core.rrect(c, x, y, cw, ch, 14); core.stroke(c, cj, 3.5)
-            core.text(c, NAME[self.lineup[j]], x + 18, y + 30, 'bold', 34, C['white'], a, 'l')
-            place = {0: '1st', 1: '2nd', 2: '3rd', 3: '4th'}[sorted(range(4), key=lambda v: (now[v], self.steps[self.lineup[v]])).index(j)]
-            if T: core.text(c, place if not done or j == self.win else '%d to go' % now[j], x + cw - 16, y + 30, 'bold', 30, cj, a, 'r')
-            if not T: core.text(c, LINE[self.lineup[j]], x + 18, y + 66, 'sans', 24, C['grey'], 1.0, 'l'); continue
-            core.rrect(c, x + 18, y + 58, cw - 36, 16, 8); core.fill(c, (36, 43, 62)); u = 1 - now[j] / d0
-            if u > 0.02: core.rrect(c, x + 18, y + 58, max(16, (cw - 36) * u), 16, 8); core.fill(c, cj, a)
-        mx, my = W / 2, self.ay0 + self.px * 0.27
-        if INTRO <= b < INTRO + 0.9:
-            e = core.out_back((b - INTRO) / 0.3); core.text(c, 'GO', mx, my, 'bold', 170, C['yellow'], 1 - core.out_cubic((b - INTRO - 0.5) / 0.4), scale=max(0.05, e))
-        if done:
-            e = core.out_back((b - self.land) / 0.35); s = NAME[self.lineup[self.win]] + ' wins'; sz = 76
-            while core.text_w(s, 'bold', sz) > 640: sz -= 2
-            core.rrect(c, mx - 360, my - 66, 720, 132, 30); core.fill(c, (8, 10, 16), 0.9 * min(1, e)); core.text(c, s, mx, my, 'bold', sz, tuple(int(v) for v in self.cols[self.win]), min(1, e), scale=max(0.05, e))
-        out = self.finish(i); tail = self.nf - i
-        if tail <= 9:
-            if not hasattr(self, '_f0'): self._f0 = self.picture(0).astype(np.float32)
-            a = (10 - tail) / 10.0; out = (out.astype(np.float32) * (1 - a) + self._f0 * a).astype(np.uint8)
-        return out
-
-    def plan(self):
-        return dict(t0=self.ts, t1=self.te, beats=self.beats, land=self.land, lineup=self.lineup, winner=self.lineup[self.win], steps=self.steps, lead_changes=self.swaps, shares=self.steps)
+def plan(song_dir, seed, t0):
+    import race3d as R
+    r = random.Random(seed * 7919 + 13); lineup = K.pick('lineup', LINEUPS, r).split('-'); pal = K.pick('palette', sorted(R.PALETTES), r)
+    q = int(K.pick('size', ['17', '21'], r, weights=[1, 1])); g, runs, near, dist, steps, swaps = draw_lots(lineup, q, seed); n = len(g)
+    order = sorted(lineup, key=lambda nm: steps[nm]); total = steps[order[0]]; d0 = int(dist[1, 1]); c = R.Clock(song_dir, t0); sp = c.spec(seed, pal); lanes = []
+    for j, nm in enumerate(lineup):
+        cells = runs[nm][0][:total]
+        lanes.append(dict(name=NAME[nm].upper(), line=LINE[nm], cells=[turned(p, j, n) for p in cells], pct=[round(100 * (1 - int(v) / d0)) for v in near[nm]], won=nm == order[0],
+                          route=[turned(p, j, n) for p in runs[nm][1]] if nm == order[0] else []))
+    sp.update(mode='maze', maze=[''.join('#' if v else '.' for v in row) for row in g], lanes=lanes, steps=total, tick=c.ticks(total))
+    return sp, c.ts, dict(lineup=lineup, order=order, steps=steps, lead_changes=swaps)
 
 
 if __name__ == '__main__':
-    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
-    w = os.environ.get('CQ_WINDOW'); v = Run(song_dir, seed, float(w.split(',')[0]) if w else 23.0)
-    if '--frames' in sys.argv: v.sheet(out, sys.argv[sys.argv.index('--frames') + 1].split(','))
-    else: v.video(out)
+    import race3d; race3d.cli(plan)
