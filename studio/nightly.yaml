@@ -316,12 +316,45 @@ targets:
     experiment: true
     per_night: 1
     join: 20
-  - campaign: algo_races     # studio/mazerun_video.py (2026-12-21): one maze turned four ways, four algorithms, first to the middle wins.
+  - campaign: algo_races     # studio/mazerun_video.py (2026-12-21): one 3D maze turned four ways, four algorithms, first to the core.
     style: mazerun             # Paused until Dylan has seen the sample. When it goes live: per_night 2, take race to 1 (its three
     paused: true               # little mazes are the same idea, smaller), and style_quota {mazerun: 2}; posts_per_day stays 7.
     experiment: true
     per_night: 1
     join: 22
+  # 2026-12-21, Dylan: "algo races could have some stronger formats". Three 3D races (three.js, studio/race3d.py), all paused
+  # until he has seen the samples. When they go live: race 3 -> 0 and race2 / cs keep one each, so posts_per_day stays 7.
+  - campaign: algo_races     # studio/sinksort_video.py: SORT OR SINK, four sorts on slabs over lava, the last one goes under on a bar line
+    style: sinksort
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: algo_races     # studio/downhill_video.py: gradient descent, momentum, RMSprop and Adam on one mountain, first into the lake
+    style: downhill
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: physics_sims     # studio/dominoes_video.py: 2,000 dominoes, a loop let go on every hit, 0 on a bar line. Paused until Dylan has seen
+    style: dominoes            # the sample; when live, tubes' slot and one stopit; posts_per_day stays 13.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: earth_data     # studio/fits_video.py: what fits inside Africa / Australia / Brazil / the lower 48, at true size, one camera, no cut.
+    audio: instrumental        # the page has no vocals. Paused until Dylan has seen the sample; when live, the globe scene's slot; stays 9.
+    style: fits
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 30
+  - campaign: pixel_tests     # studio/timing_video.py: three sound-led tests after the kick game (keep the beat, who stops playing, pause on the snare).
+    style: timing              # Paused until Dylan has seen the samples; when live, two of tests8's four slots; stays 7.
+    paused: true
+    experiment: true
+    per_night: 2
+    join: 26
   - campaign: physics_sims     # studio/marblerace_video.py (2026-12-21): six marbles, one drop; the gate, the spinners and the bumpers run on
     style: marblerace          # the song, the winner crosses on a bar line. Paused until Dylan has seen the sample. When it goes live:
     paused: true               # per_night 2 for tubes 1 + one stopit in config.yaml's style_quota; posts_per_day stays 13.

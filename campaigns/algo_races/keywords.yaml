@@ -22,3 +22,9 @@ race2-primes:
 mazerun:
   - [maze solving, pathfinding, algorithms, computer science]
   - [maze algorithm, algorithm visualization, coding, simulation]
+sinksort:
+  - [sorting algorithms, sorting algorithm visualization, 3d animation, computer science]
+  - [sorting race, algorithms, coding, simulation]
+downhill:
+  - [gradient descent, optimization algorithms, machine learning, simulation]
+  - [adam optimizer, gradient descent visualization, neural networks, algorithms]

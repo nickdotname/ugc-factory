@@ -9,7 +9,7 @@ BAIT = re.compile(r"\b(comment|tag a|tag your|like this|follow|share this|watch 
 
 @pytest.fixture(scope="module")
 def MR():
-    for m in ("numpy", "cv2", "librosa", "cairocffi"): pytest.importorskip(m)
+    for m in ("numpy",): pytest.importorskip(m)
     for p in ("studio", "studio/mathviz", "studio/csviz"): sys.path.insert(0, str(REPO / p))
     return pytest.importorskip("mazerun_video")
 
