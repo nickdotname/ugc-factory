@@ -1,0 +1,4 @@
+motel .4 28 --frames 0,5,9
+aisle .4 28 --frames 0,8
+chalk .67 40
+deck .67 36
