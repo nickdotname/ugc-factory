@@ -104,7 +104,10 @@ def burst(song_dir, seed, t0, out):
     t0 = bt[0]; step = 1
     while bt[step] - bt[0] < .44: step += 1                                   # a place never flashes by faster than ~2 a second
     cuts = [round(x - t0, 3) for x in bt[::step]][:13]; d = round(cuts[12] + 5.2, 3)
-    names = [n for n in BURST if n != stop]; r.shuffle(names)
+    names = [n for n in BURST if n != stop]; kind = lambda n: n[:2] if n[0] != 'p' or n[:2] == 'po' else n      # po_ / ma_ / tr_ / th_ are one place each
+    for _ in range(400):                                                       # the brightest first, and never the same place twice running
+        r.shuffle(names)
+        if names[0] in ('po_a', 'ma_a', 'th_a', 'p_curb') and all(kind(a) != kind(b) for a, b in zip(names, names[1:12] + [stop])): break
     shots = [dict(t0=cuts[i], t1=round(cuts[i] + 2.75, 3), shot=names[i], line=a) for i in range(12)] + [dict(t0=cuts[12], t1=d, shot=stop, line=b)]
     sp = dict(mode='pick', duo=K.pick('duo', ['santa', 'elf'], r), song='\u266a %s \u2014 %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')), dur=d, shots=shots, grid=None)
     N.finish(sp, [('click', c, .35) for c in cuts[1:12]] + [('chime', cuts[12], .6)], song_dir, t0, d, os.path.abspath(out), dict(film='burst', line=a))
