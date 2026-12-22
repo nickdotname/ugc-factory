@@ -32,8 +32,10 @@ def terms(k):
 def frame(i):
     k, kick, c = begin(CL, BG, i)
     show = shown(k)
-    n = terms(k); seen = min(SHOW, n) if k >= GO else SHOW
-    dim = 1.0 if k >= GO else 0.3 * (1 - show)
+    n = terms(k); seen = min(SHOW, n) if k >= GO else 0
+    dim = 1.0
+    for j in range(seen + 1, SHOW + 1):                    # the squares still to come, dim: the cover, then their places (never a blank frame)
+        s = U / j; x = XS[j - 1]; fill(c, [(x, BASE), (x + s, BASE), (x + s, BASE - s), (x, BASE - s)], COLS[(j - 1) % 4], 0.30 - 0.16 * show)
     for j in range(1, seen + 1):
         s = U / j; x = XS[j - 1]; e = pop(k, GO + j - 1, 0.4) if (k >= GO and j <= SLOW) else 1.0
         e = min(e, 1.15); q = [(x, BASE), (x + s * e, BASE), (x + s * e, BASE - s * e), (x, BASE - s * e)]

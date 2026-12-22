@@ -744,6 +744,7 @@ def plan_story(story):
             [(150, 255, 180), (255, 150, 80), (120, 190, 255), (240, 230, 120)]]
     pal_ = pals[K.pick('colours', [0, 1, 2], R)]
     first = K.pick('first', ['Vocals', 'Drums'], R)
+    look = K.pick('look', ['tracks', 'zoom'], random.Random(seed * 151 + 7))       # its own dice: today's videos keep theirs
     L = T1 - T0; b0 = t2b(T0); bar = 4 * SPB
     sol, add = (8, 4) if bar < 2.6 else (4, 4)                     # beats: about four seconds alone, then a bar per part
     steps = 3 if story == 'build' else 1
@@ -752,7 +753,19 @@ def plan_story(story):
     other = 'Drums' if first == 'Vocals' else 'Vocals'
     if _seg_energy(first, T0, b2t(b0 + sol)) < 0.12 and _seg_energy(other, T0, b2t(b0 + sol)) >= 0.12:
         first = other; K.CHOSEN['first'] = first        # the recipe's knob says what played (it said Drums on a vocal-first build)
-    if story == 'build':
+    solos = []
+    if look == 'zoom':                                   # every part alone, the whole song only at three quarters: something new every bar or two
+        solos = [nm for nm in ('Drums', 'Bass', 'Vocals', 'Other')]
+        step = 4 * max(1, int(round(0.23 * L / bar)))
+        got = []
+        for nm in solos:
+            if len(got) < 3 and _seg_energy(nm, b2t(b0 + step * len(got)), b2t(b0 + step * (len(got) + 1))) >= 0.10: got.append(nm)
+        solos = got
+    if len(solos) >= 2:
+        story, first = 'parts', solos[0]; K.CHOSEN['story'] = story; K.CHOSEN['first'] = first
+        sets = [{nm} for nm in solos] + [ALL]; labels = [ST_NAME[nm] + ' ONLY' for nm in solos] + ['FULL MIX']
+        at = [b0 + step * i for i in range(len(sets))]
+    elif story == 'build':
         rest = ['Drums', 'Bass'] if first == 'Vocals' else ['Bass', 'Other']
         sets = [{first}, {first, rest[0]}, {first, rest[0], rest[1]}, ALL]
         labels = [ST_NAME[first] + ' ONLY', '+ ' + ST_NAME[rest[0]], '+ ' + ST_NAME[rest[1]], 'FULL MIX']
@@ -763,10 +776,14 @@ def plan_story(story):
         at = [b0, b0 + lead_in, b0 + lead_in + sol]
     steps_ = [[round(b2t(b), 3), sorted(s), lab] for b, s, lab in zip(at, sets, labels) if b2t(b) < T1 - 0.5]
     drop = next((t for t, s, _ in steps_[1:] if len(s) == 4), None)
-    rl = random.Random(seed * 613 + 1); line = rl.choice(STORY_LINES[(story, first)])
+    rl = random.Random(seed * 613 + 1)
+    if story == 'parts':
+        nms = [ST_NAME[x].lower() for x in solos]
+        line = '%s. then all of it' % '. '.join(nms)
+    else: line = rl.choice(STORY_LINES[(story, first)])
     if '{s}' in line:
         line = line.format(s=int(round(drop - T0))) if drop and drop - T0 >= 2 else rl.choice([l for l in STORY_LINES[(story, first)] if '{s}' not in l])
-    return dict(story=story, first=first, steps=steps_, drop=drop, line=line, pal=pal_, bg=(12, 13, 17),
+    return dict(story=story, first=first, steps=steps_, drop=drop, line=line, look=look if story == 'parts' else 'tracks', pal=pal_, bg=(12, 13, 17),
                 punch=K.pick('punch', [0.015, 0.03], R), caption=K.pick('caption', ['inter', 'inter', 'anton', 'montserrat'], R), segs=[[T0, [None, 110], 0, []]])
 
 def story_step(plan, T):
@@ -813,12 +830,26 @@ def _label(d, text, cx, y, font, fill, bgc, pad=(30, 14), radius=22):
     d.rounded_rectangle([cx - tw / 2 - pad[0], y - pad[1], cx + tw / 2 + pad[0], y + h + pad[1] * 0.6], radius=radius, fill=bgc)
     d.text((cx - tw / 2, y), text, font=font, fill=fill)
 
+def lanes(plan, st, on, since):
+    """[(top, bottom)] of the four tracks. `zoom`: the part that plays alone opens up over most of the screen and the
+    others shut to a strip; the full mix gives them all the same room again. A quarter of a second from one to the next."""
+    room = 4 * LANE_H
+    def hs(live):
+        if plan.get('look') != 'zoom' or len(live) != 1: return [LANE_H] * 4
+        return [room - 3 * 92 if nm in live else 92 for nm in ST_ORDER]
+    old, new = hs(prev_on(plan, st)), hs(on); e = 1 - (1 - min(1.0, since / 0.26)) ** 3; y = LANE_Y0; out_ = []
+    if st == plan['steps'][0][0]: old = new
+    for a_, b_ in zip(old, new):
+        h = int(round(a_ + (b_ - a_) * e)); out_.append((y, y + h)); y += h + LANE_GAP
+    return out_
+
 LANE_Y0, LANE_H, LANE_GAP, HEAD_W, PH_X = 598, 192, 12, 238, 560   # tracks 598-1402, the meters under them to 1496
 def story_frame(f, feat, plan, ctx, rng):
     bands, low = feat; T = T0 + f / FPS; beat = t2b(T)
     st, on, lab = story_step(plan, T); on = set(on); since = T - st
     if lab == 'ALL BACK IN' and since > 8 * SPB: lab = 'FULL MIX'                  # after two bars it is just the song again
-    pal = plan['pal']; bg = plan['bg']
+    pal = plan['pal']; bg = plan['bg']; zoom = plan.get('look') == 'zoom'
+    if zoom: bg = tuple(int(c) for c in mixc(bg, pal[ST_ORDER.index(next(iter(on)))], .3 if len(on) == 1 else 0))      # the room takes the colour of the part
     a = np.empty((H, W, 3), np.uint8); a[:] = bg
     grad = np.linspace(0, 1, H)[:, None, None]; a[:] = (np.array(bg) * (1 - grad * .4) + np.array((24, 26, 34)) * grad * .4).astype(np.uint8)
     im = Image.fromarray(a); d = ImageDraw.Draw(im)
@@ -843,18 +874,18 @@ def story_frame(f, feat, plan, ctx, rng):
     acc = (255, 255, 255) if full else tuple(pal[ST_ORDER.index(sorted(on, key=ST_ORDER.index)[-1])])
     _label(d, lab, W / 2, 470 - int(58 * (pop - 1) / 2), fb, (14, 15, 20), acc)
     # the arrangement: four tracks, header on the left, the clip with its waveform scrolling under the playhead
-    ppb = 74; vis0 = beat - PH_X / ppb
+    rows_ = lanes(plan, st, on, since); ppb = 74; vis0 = beat - PH_X / ppb
     for i, nm in enumerate(ST_ORDER):
-        y0 = LANE_Y0 + i * (LANE_H + LANE_GAP); y1 = y0 + LANE_H; live = nm in on; col = tuple(pal[i])
+        y0, y1 = rows_[i]; thin = y1 - y0 < 150; live = nm in on; col = tuple(pal[i])
         d.rounded_rectangle([12, y0, HEAD_W, y1], radius=12, fill=(30, 32, 40))
         d.rectangle([12, y0, 24, y1], fill=col if live else (70, 72, 80))
-        fn = F(INTER_XB, 34 if len(ST_NAME[nm]) < 8 else 22); d.text((38, y0 + 18), ST_NAME[nm], font=fn, fill=(240, 240, 245) if live else (110, 114, 124))
+        fn = F(INTER_XB, 34 if len(ST_NAME[nm]) < 8 else 22); d.text((38, y0 + (4 if thin else 18)), ST_NAME[nm], font=fn, fill=(240, 240, 245) if live else (110, 114, 124))
         solo = live and len(on) == 1
         for bi, (txt, lit, lc) in enumerate((('M', not live, (255, 186, 40)), ('S', solo, (80, 170, 255)))):
-            bx = 38 + bi * 64; by = y1 - 62
+            bx = 38 + bi * 64; by = y1 - (50 if thin else 62)
             d.rounded_rectangle([bx, by, bx + 52, by + 44], radius=8, fill=lc if lit else (52, 55, 64))
             d.text((bx + 15, by + 4), txt, font=F(INTER_XB, 32), fill=(20, 20, 24) if lit else (150, 154, 164))
-        lv = ev(nm, T) if live else 0.0; mh = int((LANE_H - 24) * min(1.0, lv))          # the track's meter
+        lv = ev(nm, T) if live else 0.0; mh = int((y1 - y0 - 24) * min(1.0, lv))          # the track's meter
         d.rectangle([HEAD_W - 30, y0 + 12, HEAD_W - 14, y1 - 12], fill=(16, 17, 22))
         if mh: d.rectangle([HEAD_W - 30, y1 - 12 - mh, HEAD_W - 14, y1 - 12], fill=(90, 220, 120) if lv < .8 else (250, 200, 70))
         # the clip: track colour when it plays, grey when muted, the waveform dark inside it, like the DAW draws it
@@ -867,7 +898,7 @@ def story_frame(f, feat, plan, ctx, rng):
             v = ev(nm, b2t(beat + (x - PH_X) / ppb)) * amp
             if v > 1: d.line([x, mid - v, x, mid + v], fill=wave, width=2)
         if live and since < 0.35 and st > plan['steps'][0][0] and nm not in prev_on(plan, st):     # a part coming in lights up
-            fl = Image.new('RGBA', (W - cx0, LANE_H), (255, 255, 255, int(200 * (1 - since / 0.35))))
+            fl = Image.new('RGBA', (W - cx0, y1 - y0), (255, 255, 255, int((90 if zoom else 200) * (1 - since / 0.35))))
             im.paste(fl, (cx0, y0), fl)
     # bar lines and numbers, then the playhead over everything
     top, bot = LANE_Y0 - 10, LANE_Y0 + 4 * (LANE_H + LANE_GAP) - LANE_GAP
@@ -897,8 +928,13 @@ def story_frame(f, feat, plan, ctx, rng):
         # the first frame, 124-161. The corner sprite that only came in at the drop left the first seconds faceless.)
         dropped = bool(plan.get('drop')) and T >= plan['drop']; who_ = FACE_WHO[0] if FACE_WHO else 'dylan'
         name_ = ctx.setdefault('face2' if dropped else 'face0', _faces.pick(who_, 2 if dropped else 0, (seed, 'drop' if dropped else 'open')))
-        a = _faces.paste_sprite(np.ascontiguousarray(a), name_, W * 0.76, bot + 4, 560 if dropped else 500,
-                                (T - plan['drop']) if dropped else T - T0, T, beat % 1, block=plan.get('face_block', 6))
+        since_ = (T - plan['drop']) if dropped else T - T0
+        if zoom:                   # a new reaction for every part, bigger each time
+            si_ = [s_[0] for s_ in plan['steps']].index(st); pics = ctx.setdefault('zoomf', [])
+            while len(pics) <= si_: pics.append(_faces.pick(who_, 2 if len(pics) == len(plan['steps']) - 1 else min(2, len(pics)), (seed, 'part', len(pics)), avoid=pics[-1] if pics else None))
+            name_, since_ = pics[si_], since
+        a = _faces.paste_sprite(np.ascontiguousarray(a), name_, W * (0.74 if zoom else 0.76), bot + 4, (700 if dropped else 600) if zoom else 560 if dropped else 500,
+                                since_, T, beat % 1, block=plan.get('face_block', 6))
     # the frame punches in on each new part (hardest on the full mix) and, once the drums are in, a little on the beat
     z = 1.0
     if since < 0.4: z += (0.05 if full else 0.025) * np.exp(-since * 10)

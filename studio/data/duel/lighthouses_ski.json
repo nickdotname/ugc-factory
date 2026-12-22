@@ -82,7 +82,7 @@
    "WY": 0
   },
   "ski_areas": {
-   "AK": 12,
+   "AK": 24,
    "AL": 1,
    "AR": 0,
    "AZ": 1,
@@ -138,10 +138,10 @@
  "source": "Lighthouses: OpenStreetMap (nwr[\"man_made\"=\"lighthouse\"]), via Overpass. Ski areas: OpenStreetMap (nwr[\"landuse\"=\"winter_sports\"]), via Overpass.",
  "source_short": "Lighthouses: OpenStreetMap (ODbL); Ski areas: OpenStreetMap (ODbL), 2026",
  "dates": {
-  "lighthouses": "OpenStreetMap, fetched 2026-12-17",
-  "ski_areas": "OpenStreetMap, fetched 2026-12-17"
+  "lighthouses": "OpenStreetMap, fetched 2026-12-21",
+  "ski_areas": "OpenStreetMap, fetched 2026-12-21"
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor.",
+ "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor.",
  "id": "lighthouses_ski",
- "fetched": "2026-12-17"
+ "fetched": "2026-12-21"
 }

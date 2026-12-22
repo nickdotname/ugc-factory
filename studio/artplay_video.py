@@ -9,13 +9,13 @@ revealing the painting ... putting multiple paintings together ... changing the 
 a lot to choose from and vary while it's figuring everything out." The dives (studio/zoom_video.py) go on; this file
 is four more things to do with the same library (studio/art.py: public domain / CC0 works). Knob `play`:
 
-  reveal   the picture starts as a handful of colour blocks and doubles its detail every two beats; the name comes last
+  reveal   the picture starts as a handful of colour blocks and doubles its detail every two beats
   puzzle   35 pieces lie scattered round the wall and snap into place one hit at a time, the middle last
   restyle  the same painting as pixel art, halftone dots, a mosaic, cut paper and a pencil sketch, a bar each, then itself
   swap     two paintings hang together and trade colours on the drop (each keeps its drawing, takes the other's palette)
 
-The top line says what to do or what is happening; the plate under the picture shows "? ? ?" until the name is given
-(title, artist, date and museum from the museum's record). A work this account has shown is not shown again.
+The top line says what to do or what is happening; the plate under the picture stays "? ? ?" in reveal and puzzle
+(puzzles never show the answer) and names the work in the other two (title, artist, date, museum, from its record). A work this account has shown is not shown again.
 """
 import json, os, random, subprocess, sys
 import numpy as np, cv2
@@ -116,7 +116,7 @@ class Video:
         r = random.Random(seed); self.r = r; self.seed = seed
         works = art.pull()
         if not works: sys.exit('the art library is empty: run the art workflow first')
-        by = {w['key']: w for w in works if w['key'] not in Z.SKIP}
+        by = {w['key']: w for w in works if w['key'] not in Z.LEFT_OUT}
         U = _used.load(); shown = Z.shown_works()
         fresh = {k: w for k, w in by.items() if not _used.seen(U, k) and k not in shown}
         self.play = K.pick('play', PLAYS, r)
@@ -231,7 +231,8 @@ class Video:
         for j, row in enumerate(rows): d.text((W / 2, y0 + 64 * j), row, font=self.f_hook, fill=(255, 255, 255), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
         if label: d.text((W / 2, 424), label, font=self.f_small, fill=(236, 206, 130), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
         y = 1426                                                                 # the plate: the name, when it is given
-        if i >= self.name_at:
+        guess = self.play in ('reveal', 'puzzle')                                # a puzzle never shows its answer, at the end either
+        if i >= self.name_at and not guess:
             where = lambda e: e['museum'].replace('The ', '')
             if len(self.works) == 1:
                 e = self.works[0]
@@ -243,7 +244,7 @@ class Video:
                     tail = ' · %s · %s' % ((e.get('artist') or 'unknown').split(' (')[0], where(e)); f = self.f_two
                     row = self.cut(d, e['title'].split(' (')[0], f, max(200, W - 90 - d.textlength(tail, font=f))) + tail
                     d.text((W / 2, y - 36 + 42 * j), self.cut(d, row, f, W - 70), font=f, fill=(250, 244, 230) if j == 0 else (226, 220, 206), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
-        elif self.play in ('reveal', 'puzzle'):
+        elif guess:
             d.text((W / 2, y - 20), '?  ?  ?', font=self.f_title, fill=(236, 206, 130), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
         # the song. Figtree has no ♪ (it drew an empty box, 2026-12-08), so the note is set in DejaVu and the words follow it
         nw, tw = d.textlength('\u266a ', font=self.f_note), d.textlength(self.credit, font=self.f_credit); x = (W - nw - tw) / 2

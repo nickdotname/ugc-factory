@@ -39,7 +39,7 @@ N = _nightly()
 
 def test_the_menu_is_deep_and_every_six_bar_topic_has_a_scene_a_knob_and_captions():
     assert len(MT.SIX_BAR) >= 8 and len(MT.LIVE) >= 12 and MT.TOPICS['derivative'] == 0
-    assert set(MT.SIX_BAR) <= set(MT.LIVE)
+    assert set(MT.SIX_BAR) - {'shapes', 'roll'} <= set(MT.LIVE)                   # those two wait at 0 until Dylan has seen a sample
     caps = os.path.join(REPO, 'campaigns', 'toon_edits', 'captions')
     hooks = []
     for t in MT.SIX_BAR:
@@ -72,7 +72,7 @@ def test_the_renderer_draws_from_the_same_menu_and_six_bar_topics_are_always_24_
 def test_nightly_asks_for_a_topic_before_its_first_render_and_keeps_three_nights_apart():
     old = {'topic': ['integral', 'fourier', 'derivative', 'zeta', 'fold', 'sci8'], 'beats': ['44', '24']}
     menu, odds = N['math_menu'](old, {'topic': {'fourier': 3.0}, 'beats': {'44': 1.0, '24': 2.0}})
-    assert set(menu['topic']) == set(MT.TOPICS) and menu['beats'] == ['44', '24']
+    assert set(menu['topic']) == set(MT.TOPICS) - {t for t in ('shapes', 'roll') if not MT.TOPICS[t]} and menu['beats'] == ['44', '24']
     assert odds['topic']['derivative'] == 0 and odds['topic']['ulam'] > 0 and odds['beats'] == {'44': 1.0, '24': 2.0}
     assert N['SUBJECT']['math'] == 'topic'
     L = {'retired': {'knob:topic': ['derivative']}}

@@ -11,7 +11,7 @@ on:
         default: "60"
   push:
     branches: [main]
-    paths: ["studio/art.py", "studio/art/queries.json", "studio/coverart.py", ".github/workflows/art.yml"]
+    paths: ["studio/art.py", "studio/art/queries.json", "studio/detail/works.json", "studio/flight/*.json", "studio/detail/fetch.py", "studio/coverart.py", ".github/workflows/art.yml"]
 
 permissions:
   contents: write
@@ -34,6 +34,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python studio/art.py fetch --max "${{ github.event.inputs.max || '60' }}"
+      - name: The famous paintings of the `detail` style (studio/detail/works.json, from Wikimedia Commons)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python studio/art.py details
       - name: Cover art (studio/coverart.py, the ASCII cover-art format's pinned pictures)
         env:
           GH_TOKEN: ${{ github.token }}

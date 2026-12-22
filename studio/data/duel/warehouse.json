@@ -49,7 +49,7 @@
    "KY": 4,
    "LA": 4,
    "MA": 8,
-   "MD": 11,
+   "MD": 12,
    "ME": 1,
    "MI": 19,
    "MN": 15,
@@ -62,7 +62,7 @@
    "NH": 0,
    "NJ": 21,
    "NM": 3,
-   "NV": 8,
+   "NV": 9,
    "NY": 21,
    "OH": 13,
    "OK": 4,
@@ -109,13 +109,13 @@
    "MO": 19,
    "MS": 7,
    "MT": 2,
-   "NC": 21,
+   "NC": 22,
    "ND": 3,
    "NE": 5,
    "NH": 2,
    "NJ": 8,
    "NM": 7,
-   "NV": 1,
+   "NV": 7,
    "NY": 12,
    "OH": 26,
    "OK": 13,
@@ -138,22 +138,22 @@
  "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
  "source_short": "All The Places (CC0), 2026-12-05",
  "dates": {
-  "costco": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)",
-  "sams_club": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)"
+  "costco": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)",
+  "sams_club": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)"
  },
  "atp": {
   "costco": {
    "spider": "costco_ca_gb_us",
-   "total": 654,
+   "total": 656,
    "states": 46
   },
   "sams_club": {
    "spider": "sams_club",
-   "total": 589,
+   "total": 596,
    "states": 44
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "warehouse",
- "fetched": "2026-12-17"
+ "fetched": "2026-12-21"
 }

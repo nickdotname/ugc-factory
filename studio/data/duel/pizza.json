@@ -55,20 +55,20 @@
    "MO": 165,
    "MS": 81,
    "MT": 28,
-   "NC": 319,
+   "NC": 321,
    "ND": 16,
    "NE": 36,
    "NH": 48,
    "NJ": 179,
-   "NM": 64,
-   "NV": 27,
+   "NM": 65,
+   "NV": 68,
    "NY": 243,
    "OH": 288,
    "OK": 92,
    "OR": 103,
    "PA": 285,
    "RI": 27,
-   "SC": 131,
+   "SC": 132,
    "SD": 24,
    "TN": 201,
    "TX": 791,
@@ -137,13 +137,13 @@
  "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
  "source_short": "All The Places (CC0), 2026-12-05",
  "dates": {
-  "dominos": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)",
-  "pizza_hut": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)"
+  "dominos": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)",
+  "pizza_hut": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)"
  },
  "atp": {
   "dominos": {
    "spider": "dominos_pizza_us",
-   "total": 7282,
+   "total": 7327,
    "states": 51
   },
   "pizza_hut": {
@@ -152,7 +152,7 @@
    "states": 51
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "pizza",
- "fetched": "2026-12-17"
+ "fetched": "2026-12-21"
 }

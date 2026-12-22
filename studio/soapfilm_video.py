@@ -72,7 +72,7 @@ class Film:
         self.T = self.t_pop + 0.9
         v.n = int(round(self.T * FPS))
         self.lut = film_lut()
-        self.gain = 6.5                                                 # the studio light the film reflects (it reflects ~4-15 %)
+        self.gain = 11.0                                                # the studio light the film reflects (it reflects ~4-15 %)
         g = (np.arange(NG) + 0.5) / NG * 2 - 1
         self.gx, self.gy = np.meshgrid(g, g)
         hh = (np.arange(NH) + 0.5) / NH * 2 - 1

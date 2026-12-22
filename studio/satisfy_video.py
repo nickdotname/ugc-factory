@@ -85,10 +85,51 @@ MATERIALS = {                  # albedo (linear-ish 0..1), grain: height noise i
     'lilac': dict(alb=(0.74, 0.62, 0.90), grain=0.5, foam=0.0, sheen=0.04, spark=0.10, sss=(0.05, 0.03, 0.08), dish=(0.92, 0.91, 0.91)),
     'clay':  dict(alb=(0.80, 0.42, 0.28), grain=0.55, foam=0.0, sheen=0.03, spark=0.12, sss=(0.07, 0.02, 0.0), dish=(0.90, 0.88, 0.85)),
 }
+# 2026-12-21 (network review): the page's best post did 28,629 and every breakout was this scene, but the last ~50 differ
+# only in colour. Four LAYERED materials: a second colour under the top coat (`under`), so the grooves are drawn in it
+# and whatever digs into the dish shows it, and the wound visibly changes colour as it heals.
+MATERIALS.update({
+    'lava':   dict(alb=(0.13, 0.12, 0.125), under=(1.0, 0.36, 0.07), grain=0.5, foam=0.0, sheen=0.08, spark=0.3, sss=(0.05, 0.01, 0.0), dish=(0.30, 0.29, 0.30)),
+    'berry':  dict(alb=(0.95, 0.93, 0.91), under=(0.86, 0.10, 0.30), grain=0.4, foam=0.2, sheen=0.05, spark=0.05, sss=(0.06, 0.02, 0.03), dish=(0.92, 0.91, 0.90)),
+    'cocoa':  dict(alb=(0.36, 0.20, 0.13), under=(0.99, 0.84, 0.62), grain=0.5, foam=0.0, sheen=0.05, spark=0.05, sss=(0.03, 0.015, 0.0), dish=(0.92, 0.90, 0.86)),
+    'lagoon': dict(alb=(0.86, 0.70, 0.48), under=(0.02, 0.62, 0.66), grain=0.55, foam=0.0, sheen=0.03, spark=0.12, sss=(0.03, 0.03, 0.01), dish=(0.92, 0.91, 0.89)),
+})
+UNDER_FROM = 9.0               # how far under the surface the second colour starts, px (the comb's grooves are 8-9 deep: they just show it)
 DISHES = {'white': (0.90, 0.90, 0.89), 'steel': (0.55, 0.57, 0.60), 'blush': (0.93, 0.80, 0.80)}   # ferro's dish
 BARS = ['comb', 'tines']
-DISTURB = ['scoop', 'swirl', 'pour']
-DISTURB_ODDS = [3, 2, 1]
+DISTURB = ['scoop', 'swirl', 'pour', 'stamp', 'poke']
+DISTURB_ODDS = [3, 2, 1, 3, 2]
+# 2026-12-21: `pattern`, what the comb leaves. rings: the reference's circles. petals / star: the comb slides in and out as
+# the dish turns under it (an even number of waves a turn, so both halves of the bar agree), drawing a flower or a
+# pointed star of parallel lines. The bar is the plain comb then (its teeth move, so they are not drawn).
+PATTERNS = ['rings', 'petals', 'star']; PATTERN_ODDS = [3, 2, 2]
+STAMPS = ['heart', 'star', 'moon', 'flower', 'paw']       # the stamp's outline (knob `stamp`)
+STAMP_HALF = 150.0             # half the stamp's box, px
+
+
+# 2026-12-21, 49 groove posts: sand 8 of 10 broke out (over 3,300 views, median 8,415), pink 4 of 10, foam 9 of 19, black
+# 1 of 12 (2,314): black is off. The layered ones start high so they get their posts.
+MATERIAL_ODDS = {'sand': 4, 'pink': 2, 'foam': 2, 'black': 0, 'azure': 1, 'mint': 2, 'lilac': 1, 'clay': 1, 'lava': 3, 'berry': 3, 'cocoa': 2, 'lagoon': 3}
+
+
+def stamp_sdf(name, m=300):
+    """A stamp's outline as signed distances in px of the dish (negative inside), on an m x m square."""
+    a = np.zeros((m, m), np.uint8); c = m / 2; P = lambda pts: np.array([[(c + x * c * 0.86, c - y * c * 0.86) for x, y in pts]], np.int32)
+    if name == 'heart':
+        t = np.linspace(0, 2 * np.pi, 200); cv2.fillPoly(a, P(list(zip(np.sin(t) ** 3, (13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t)) / 16 + 0.1))), 255)
+    elif name == 'star':
+        cv2.fillPoly(a, P([((1 if k % 2 == 0 else 0.45) * math.sin(k * math.pi / 5), (1 if k % 2 == 0 else 0.45) * math.cos(k * math.pi / 5) - 0.06) for k in range(10)]), 255)
+    elif name == 'moon':
+        cv2.circle(a, (int(c), int(c)), int(c * 0.84), 255, -1); cv2.circle(a, (int(c * 1.42), int(c * 0.86)), int(c * 0.68), 0, -1)
+    elif name == 'flower':
+        for k in range(6): cv2.circle(a, (int(c + c * 0.50 * math.sin(k * math.pi / 3)), int(c - c * 0.50 * math.cos(k * math.pi / 3))), int(c * 0.33), 255, -1)
+        cv2.circle(a, (int(c), int(c)), int(c * 0.36), 255, -1); cv2.circle(a, (int(c), int(c)), int(c * 0.17), 0, -1)
+    else:                                                                    # paw
+        cv2.ellipse(a, (int(c), int(c * 1.36)), (int(c * 0.46), int(c * 0.37)), 0, 0, 360, 255, -1)
+        for x, y, w, h, r in ((-0.62, 0.02, .19, .26, -22), (-0.24, 0.52, .19, .28, -8), (0.24, 0.52, .19, .28, 8), (0.62, 0.02, .19, .26, 22)):
+            cv2.ellipse(a, (int(c + x * c), int(c - y * c)), (int(c * w), int(c * h)), r, 0, 360, 255, -1)
+    k = 2 * STAMP_HALF / m
+    return ((cv2.distanceTransform(255 - a, cv2.DIST_L2, 5) - cv2.distanceTransform(a, cv2.DIST_L2, 5)) * k).astype(np.float64)
 
 # the light: from the top left, ~33 degrees up (screen x right, y down, z up)
 _L = np.array([-0.52, -0.62, 0.0]); _L[2] = math.tan(math.radians(33)) * np.hypot(_L[0], _L[1]); _L /= np.linalg.norm(_L)
@@ -148,7 +189,7 @@ def _sweep(h, loose, c, prof, j0, ncol, rr, settle):
         j = (j0 - k) % nt
         for r in range(nr):
             w = max(rr[r] * (2 * np.pi / nt), 0.05)
-            t = prof[r]; h0 = h[r, j]
+            t = prof[r, j]; h0 = h[r, j]
             if h0 > t + 1e-4:
                 c[r] += (h0 - t) * w; h[r, j] = t
                 if h0 - t > 0.6: loose[r, j] = 1.0
@@ -167,7 +208,7 @@ def _sweep_keep(h, loose, c, prof, j0, ncol, rr, settle, keep):
         j = (j0 - k) % nt
         for r in range(nr):
             w = max(rr[r] * (2 * np.pi / nt), 0.05)
-            t = prof[r]; h0 = h[r, j]
+            t = prof[r, j]; h0 = h[r, j]
             if h0 > t + 1e-4:
                 cut = (h0 - t) * (1.0 - keep)
                 c[r] += cut * w; h[r, j] = h0 - cut
@@ -198,7 +239,7 @@ def _relax(h, loose, rr, prof, tanr, iters):
                     h[r, j] -= q; h[r, jn] += q
                     loose[r, jn] = max(loose[r, jn], 0.5 * loose[r, j])
                 # across rings (outward)
-                s = (h[r, j] - prof[r]) - (h[r + 1, j] - prof[r + 1]); ex = abs(s) - tanr * 0.95
+                s = (h[r, j] - prof[r, j]) - (h[r + 1, j] - prof[r + 1, j]); ex = abs(s) - tanr * 0.95
                 if ex > 0:
                     a2 = max(rr[r + 1], 0.5)
                     q = 0.12 * ex * (1.0 if s > 0 else -1.0) * loose[r, j]
@@ -288,6 +329,35 @@ def _plough(h, loose, rr, cx, cy, rt, depth, floor):
                     wgt = math.sin((d - 1) / 1.2 * np.pi) ** 2
                     if p == 0: ring += wgt * area
                     else: h[r, j] += vol * wgt / max(ring, 1e-6); loose[r, j] = max(loose[r, j], 0.8)
+
+
+@njit(cache=True)
+def _press(h, loose, rr, cx, cy, ca, sa, sdf, half, zb):
+    """Press a flat stamp into the material: `sdf` is its outline as signed distances (px, negative inside) on a square
+    of half-width `half`, turned by (ca, sa), centred on (cx, cy) in the dish's frame. Inside, nothing stays above zb;
+    round the edge a low berm of what was pushed out rises once (only where the stamp has just gone deeper)."""
+    nr, nt = h.shape; dr = rr[1] - rr[0]; dt = 2 * np.pi / nt; m = sdf.shape[0]
+    R = math.sqrt(cx * cx + cy * cy); th = math.atan2(cy, cx); big = half * 1.42
+    r0 = max(1, int((R - big) / dr)); r1 = min(nr - 1, int((R + big) / dr) + 1); vol = 0.0
+    for r in range(r0, r1):
+        rad = rr[r]
+        if rad < 1: continue
+        span = min(np.pi, big / rad + 0.02) if rad > big * 0.5 else np.pi
+        j0 = int((th - span) / dt) - 1; j1 = min(int((th + span) / dt) + 2, int((th - span) / dt) - 1 + nt)
+        for jj in range(j0, j1):
+            j = jj % nt; a = j * dt
+            x = rad * math.cos(a) - cx; y = rad * math.sin(a) - cy
+            u = (x * ca + y * sa + half) / (2 * half) * (m - 1); v = (-x * sa + y * ca + half) / (2 * half) * (m - 1)
+            if u < 0 or v < 0 or u >= m - 1 or v >= m - 1: continue
+            iu, iv = int(u), int(v); fu, fv = u - iu, v - iv
+            d = (sdf[iv, iu] * (1 - fu) + sdf[iv, iu + 1] * fu) * (1 - fv) + (sdf[iv + 1, iu] * (1 - fu) + sdf[iv + 1, iu + 1] * fu) * fv
+            if d < 0:
+                z = zb + 5.0 * math.exp(d / 3.0)
+                if h[r, j] > z: vol += (h[r, j] - z) * rad * dr * dt; h[r, j] = z
+            elif d < 16:
+                w = math.sin(d / 16 * np.pi) ** 2
+                h[r, j] += 1.1 * w; loose[r, j] = max(loose[r, j], 0.25 * w)
+    return vol
 
 
 @njit(cache=True)
@@ -482,10 +552,17 @@ class Groove:
 
     def __init__(self, v, r):
         self.v = v; self.r = r
-        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[2, 1, 2, 2, 2, 2, 3, 4])   # azure, black, clay, foam, lilac, mint, pink, sand in sorted order (2026-12-14: sand and pink lead, black reads weakest on a phone)
+        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[MATERIAL_ODDS[m] for m in sorted(MATERIALS)])
         self.mat = MATERIALS[self.mat_name]
         self.bar = K.pick('bar', BARS, r, weights=[2, 1])
         self.disturb = K.pick('disturb', DISTURB, r, weights=DISTURB_ODDS)
+        r6 = random.Random(getattr(v, 'seed', 0) * 23 + 11)                                   # the 2026-12-21 knobs, on their own dice
+        self.pattern = K.pick('pattern', PATTERNS, r6, weights=PATTERN_ODDS)
+        if self.pattern != 'rings': self.bar = 'comb'; K.drop('bar')
+        self.stamp = K.pick('stamp', STAMPS, r6)
+        if self.disturb != 'stamp': K.drop('stamp')
+        else: self.sdf = stamp_sdf(self.stamp)
+        want_acts = K.pick('acts', ['one', 'two'], r6)
         self.rr = ((np.arange(NR) + 0.5) * DR).astype(np.float64)
         if self.bar == 'comb': self.pitch, self.tw, self.depth, self.bw = 24.0, 13.0, 8.0, 40.0
         else: self.pitch, self.tw, self.depth, self.bw = 30.0, 8.0, 9.0, 18.0
@@ -494,7 +571,18 @@ class Groove:
         g[self.rr < 14] = 0                                                    # the hub
         self.g = g
         self.prof = (LEVEL - self.depth * g).astype(np.float64)
-        self.h = np.repeat(self.prof[:, None], NT, 1).astype(np.float64)
+        # the comb's profile at every column of the dish: rings, or rings that swing in and out round the turn
+        th = np.arange(NT) * DT; self.waves = {'rings': 0, 'petals': 8, 'star': 10}[self.pattern]
+        if self.waves:
+            w_ = np.sin(self.waves * th) if self.pattern == 'petals' else 2 / np.pi * np.arcsin(0.985 * np.sin(self.waves * th))
+            q = np.clip(self.rr / RM, 0, 1)[:, None]
+            rr2 = self.rr[:, None] - (27.0 if self.pattern == 'petals' else 30.0) * q * w_[None, :]
+            u2 = (rr2 / self.pitch) % 1.0 - 0.5
+            g2 = np.clip(1 - (2 * np.abs(u2) * self.pitch / self.tw) ** 2, 0, 1) ** 0.55
+            g2[self.rr < 14] = 0
+            self.prof2 = (LEVEL - self.depth * g2).astype(np.float64)
+        else: self.prof2 = np.repeat(self.prof[:, None], NT, 1).astype(np.float64)
+        self.h = self.prof2.copy()
         self.loose = np.zeros((NR, NT), np.float64)
         self.c0 = (230.0 * (0.35 + 0.65 * self.rr / RM)).astype(np.float64)    # the pile each half of the bar carries at rest (px^2)
         self.c = np.stack([self.c0.copy(), self.c0.copy()])
@@ -535,16 +623,28 @@ class Groove:
         self.T = v.n / FPS
         self.t_stop = self.T - HOLD; self.t_slow = self.t_stop - SLOW          # counter: the turn eases from t_slow, stands still from t_stop
         self._tool_plan()
+        # `acts` (2026-12-21): the 28,629 post and the rest are healed by ~5 s and nothing happens after, which is where the
+        # average viewer leaves (6.5 s). two: the tool comes back once, on a beat, when the clip has the turns to heal it.
+        self.act2 = None
+        if self.counter: K.drop('acts')
+        else:
+            end0 = self.tool.keys[-1][0] - self.tool.keys[0][0]                # how long the tool needs the dish
+            opts = [f / FPS - self.tb for f in v.beat_frames if f / FPS - self.tb >= max(end0 + 0.2, self.T * 0.36)]
+            opts = [o for o in opts if self.T - (o + self.tool.keys[-1][0]) >= max(1.2 * self.rev / 2, 1.8)]
+            if want_acts == 'two' and opts: self.act2 = opts[0]
+            K.CHOSEN['acts'] = 'two' if self.act2 else 'one'                   # what was made
+        self.act = 0
         # how much a pass leaves: SETTLE, or less when there are few passes left after the disturbance, so the dish is
         # perfect again (< 4 % of the dent) a pass before the end, whatever the song's tempo
-        done = {'scoop': self.td, 'swirl': getattr(self, 'swirl', (0, self.tb))[1], 'pour': getattr(self, 'pour', (0, self.tb))[1]}[self.disturb]
-        passes = int((self.T - done) // (self.rev / 2))
+        done = {'scoop': self.td, 'swirl': getattr(self, 'swirl', (0, self.tb))[1], 'pour': getattr(self, 'pour', (0, self.tb))[1],
+                'stamp': self.tb + 0.2, 'poke': getattr(self, 'pokes', [self.tb])[-1] + 0.1}[self.disturb]
+        passes = int((self.T - done - (self.act2 or 0)) // (self.rev / 2))
         self.settle = min(SETTLE, 0.04 ** (1.0 / max(passes - 1, 1)))
         if self.counter:
             # the repair is spread evenly over the clip: by time t a dent keeps rem(t) of itself, falling in a straight
             # line from 1 when the damage is done to 0 at heal_end, half a turn before the dish starts to slow, so the
             # last half turn at full speed leaves nothing (settle 0) and the counter reaches 100% before the hold
-            self.done = {'scoop': self.carve[1] if self.disturb == 'scoop' else 0, 'swirl': done, 'pour': done}[self.disturb]
+            self.done = {'scoop': self.carve[1] if self.disturb == 'scoop' else 0, 'swirl': done, 'pour': done, 'stamp': done, 'poke': done}[self.disturb]
             self.heal_end = max(self.t_slow - self.rev / 2, self.done + 0.5)
         self.load = 0.0; self.taken = 0.0; self.dropped = False; self.poured = 0.0
         self.substeps = 4
@@ -574,7 +674,7 @@ class Groove:
     def deficit(self):
         """What is out of place, in px^3: the material missing below the comb's profile (scoop, swirl), or standing above
         it (pour, which takes nothing away)."""
-        d = self.h - self.prof[:, None]
+        d = self.h - self.prof2
         d = np.clip(d, 0, None) if self.disturb == 'pour' else np.clip(-d, 0, None)
         return float((d * (self.rr[:, None] * DR * DT)).sum())
 
@@ -638,6 +738,23 @@ class Groove:
                               (tb, (start[0], start[1], LEVEL - 18, hand)), (tb + dur, (end[0], end[1], LEVEL - 18, hand)),
                               (tb + dur + 0.25, (end[0], end[1], 70, hand)),
                               (tb + dur + 1.3, (end[0] + 900 * ux, end[1] + 900 * uy, 160, hand))], T if not self.counter else 1e9)
+        elif self.disturb == 'stamp':
+            # straight down on the beat, rides round with the dish for a moment, straight up: a clean print, 300 px across
+            P = (c + 0.5 * RM * math.cos(ang), c + 0.5 * RM * math.sin(ang)); self.P1 = P; self.hold = 0.22
+            fx, fy = P[0] + 900 * ux, P[1] + 900 * uy; up = -math.pi / 2 + r.uniform(-0.25, 0.25); self.carve = (tb - 0.05, tb + self.hold)
+            self.tool = Tool([(min(tb - 1.5, -0.25), (fx, fy, 150, up)), (tb - 0.35, (P[0], P[1], 110, up)), (tb, (P[0], P[1], LEVEL - 21, up)),
+                              (tb + self.hold, (P[0], P[1], LEVEL - 21, up)), (tb + self.hold + 0.35, (P[0], P[1], 120, up)),
+                              (tb + self.hold + 1.4, (fx, fy, 160, up))], T if not self.counter else 1e9)
+        elif self.disturb == 'poke':
+            # a round-ended rod pokes one hole a beat, four or five in a row, walking across the dish
+            k = 5 if self.v.spb < 0.62 else 4; self.pokes = [tb + j * self.v.spb for j in range(k)]
+            keys = [(min(tb - 1.5, -0.25), (far[0], far[1], 150, hand))]
+            for j, tp in enumerate(self.pokes):
+                rad_ = (0.24 + 0.62 * ((j * 0.62) % 1.0)) * RM; an = ang + 0.30 * math.sin(2.4 * j)
+                x, y = c + rad_ * math.cos(an), c + rad_ * math.sin(an)
+                keys += [(tp - min(0.16, 0.3 * self.v.spb), (x, y, 78, hand)), (tp, (x, y, LEVEL - 22, hand)), (tp + min(0.16, 0.3 * self.v.spb), (x, y, 78, hand))]
+            x, y = keys[-1][1][:2]; keys.append((self.pokes[-1] + 1.3, (x + 900 * ux, y + 900 * uy, 160, hand)))
+            self.tool = Tool(keys, T if not self.counter else 1e9)
         else:   # pour
             dur = max(2 * self.v.spb, 1.0)
             self.pour = (tb, tb + dur)
@@ -680,7 +797,7 @@ class Groove:
             bh = top + 4 * np.sqrt(np.clip(1 - v ** 6, 0, 1)) - 1.5
             m = np.clip(bw / 2 - np.abs(q) + 0.5, 0, 1)
             gr = np.interp(np.abs(t), self.rr, self.g)
-            tooth = (behind >= -0.5) & (behind < 4.5) & (gr > 0.35) & (np.abs(t) < RM + 2)
+            tooth = (behind >= -0.5) & (behind < 4.5) & (gr > 0.35) & (np.abs(t) < RM + 2) & (self.waves == 0)
             tm = tooth.astype(np.float32)
             bh = np.where(tooth, LEVEL + 9, bh); m = np.maximum(m, tm)
         else:
@@ -720,11 +837,13 @@ class Groove:
     def tool_at(self, t):
         """The tool's state; while the spoon is in the material (and after) it rides round with the dish, so the scoop
         is one clean crater, not a smear."""
-        st, tt = self.tool.at(t)
+        st, tt = (None, None) if self.act2 is None or t - self.act2 < self.tool.keys[0][0] else self.tool.at(t - self.act2)
+        if st is not None and tt > t - self.act2 + 1e-9: st = None                # the loop's wrap belongs to the first act
+        if st is None: st, tt = self.tool.at(t)
         if st is not None and self.disturb == 'swirl' and self.swirl[0] <= tt <= self.swirl[1]:
             x, y = self.swirl_pt((tt - self.swirl[0]) / (self.swirl[1] - self.swirl[0]))
             return (x, y, st[2], st[3]), tt
-        if st is None or self.disturb != 'scoop' or tt < self.carve[0]: return st, tt
+        if st is None or self.disturb not in ('scoop', 'stamp') or tt < self.carve[0]: return st, tt
         ang = self.omega * (min(tt, self.carve[1]) - self.carve[0])
         x, y, z, a = st; X, Y = x - S / 2, y - S / 2
         ca, sa = math.cos(ang), math.sin(ang)
@@ -736,7 +855,7 @@ class Groove:
             for s in range(self.substeps):
                 t = (f + (s + 1) / self.substeps) / FPS - 1.0 / FPS      # the sim is at frame f's time after the last substep
                 self._substep(t, 1.0 / FPS / self.substeps)
-            _relax(self.h, self.loose, self.rr, self.prof, REPOSE, 4)
+            _relax(self.h, self.loose, self.rr, self.prof2, REPOSE, 4)
             self.loose *= 0.92; self.loose[self.loose < 0.03] = 0.0
             # the pile: topped up (from along the bar) when it has run thin, spilling over the dish's edge when too big
             for k in range(2):
@@ -756,12 +875,20 @@ class Groove:
             j0 = int(math.floor(prev)); j1 = int(math.floor(pos))
             if j0 > j1 and self.counter:
                 st_ = self.settle_at(t)
-                _sweep_keep(self.h, self.loose, self.c[k], self.prof, j0 % NT, j0 - j1, self.rr, st_, st_ if self.disturb == 'pour' else 0.0)
-            elif j0 > j1: _sweep(self.h, self.loose, self.c[k], self.prof, j0 % NT, j0 - j1, self.rr, self.settle)
+                _sweep_keep(self.h, self.loose, self.c[k], self.prof2, j0 % NT, j0 - j1, self.rr, st_, st_ if self.disturb == 'pour' else 0.0)
+            elif j0 > j1: _sweep(self.h, self.loose, self.c[k], self.prof2, j0 % NT, j0 - j1, self.rr, self.settle)
+        if self.act2 is not None and self.act == 0 and t >= self.act2 + self.tool.keys[0][0]: self.act = 1; self.taken = 0.0; self.dropped = False
         st, tt = self.tool_at(t)
         if st is None: return
         x, y, z, a = st
-        if self.disturb == 'scoop':
+        if self.disturb == 'stamp':
+            if self.carve[0] <= tt <= self.carve[1]:
+                dx, dy = self.world_to_dish(x, y, phi); a2 = a + math.pi / 2 - phi      # the stamp's own up points along the handle angle
+                self.taken += _press(self.h, self.loose, self.rr, dx, dy, math.cos(a2), math.sin(a2), self.sdf, STAMP_HALF, max(z, LEVEL - 21))
+        elif self.disturb == 'poke':
+            if z < LEVEL + 6 and any(abs(tt - p) < 0.05 for p in self.pokes):
+                dx, dy = self.world_to_dish(x, y, phi); _plough(self.h, self.loose, self.rr, dx, dy, 36.0, 17.0, max(z, LEVEL - 22))
+        elif self.disturb == 'scoop':
             if self.carve[0] <= tt <= self.carve[1] + 1e-6:
                 dx, dy = self.world_to_dish(x, y, phi); ca, sa = math.cos(a - phi), math.sin(a - phi)
                 self.taken += _carve(self.h, self.loose, self.rr, dx, dy, ca, sa, 84.0, 62.0, z, 30.0, 10.0)
@@ -818,8 +945,12 @@ class Groove:
         tint = 1 + 0.03 * rot(self.tex_tint)
         base = np.array(self.mat['alb'], np.float32)
         dish = np.array(self.mat['dish'], np.float32)
+        under = self.mat.get('under'); show = None
+        if under is not None:                                                  # the second colour, from UNDER_FROM px down (measured before the grain)
+            show = np.clip((LEVEL - (terr - grain) - (UNDER_FROM - 5.5)) / 4.0, 0, 1).astype(np.float32)
         for ch in range(3):
-            alb[..., ch] = base[ch] * tint * mm + dish[ch] * self.dish_m + 0.012 * (1 - mm - self.dish_m)
+            top_ = base[ch] if under is None else base[ch] * (1 - show) + under[ch] * show
+            alb[..., ch] = top_ * tint * mm + dish[ch] * self.dish_m + 0.012 * (1 - mm - self.dish_m)
         metal = np.zeros((S, S), np.float32)
         spec = (self.mat['sheen'] * mm + 0.25 * self.dish_m).astype(np.float32)
         sparkle = None
@@ -852,6 +983,8 @@ class Groove:
                 full = 150000.0
                 load = full if tt < self.pour[0] else max(0.0, full * (1 - (tt - self.pour[0]) / (self.pour[1] - self.pour[0])))
             return self._spoon(x, y, z, ux, uy, load, Hm, alb, metal, spec)
+        if self.disturb == 'stamp': return self._block(x, y, z, a, Hm, alb, metal, spec)
+        if self.disturb == 'poke': return self._stylus(x, y, z, ux, uy, Hm, alb, metal, spec, tip=30.0)
         return self._stylus(x, y, z, ux, uy, Hm, alb, metal, spec)
 
     def _spoon(self, x, y, z, ux, uy, load, Hm, alb, metal, spec):
@@ -898,10 +1031,29 @@ class Groove:
         shadow = shadow * soft_mask_shadow(hfull, above + 70, S) ** 0.6
         return full, shadow
 
-    def _stylus(self, x, y, z, ux, uy, Hm, alb, metal, spec):
-        tip = (x, y); far = (x + 700 * ux, y + 700 * uy)
+    def _block(self, x, y, z, a, Hm, alb, metal, spec):
+        """The stamp from above: a steel plate in its outline with a bevelled edge and a round knob; a little larger the
+        higher it is held (it is nearer the camera)."""
+        a2 = a + math.pi / 2; k = 1.0 + 0.0011 * max(0.0, z - LEVEL); half = STAMP_HALF * k; m_ = self.sdf.shape[0]
+        ca, sa = math.cos(a2), math.sin(a2); X = self.light.xx - x; Y = self.light.yy - y
+        u = ((X * ca + Y * sa) + half) / (2 * half) * (m_ - 1); v = ((-X * sa + Y * ca) + half) / (2 * half) * (m_ - 1)
+        d = cv2.remap(self.sdf.astype(np.float32), u.astype(np.float32), v.astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=60.0) * k
+        m = np.clip(0.5 - d, 0, 1).astype(np.float32)
+        q = np.hypot(X, Y); knob = np.clip(34 * k - q + 0.5, 0, 1).astype(np.float32) * (m > 0.5 if self.stamp != 'moon' else 0)
+        if self.stamp == 'flower': knob = knob * 0
+        hh = z + 22 - 13 * np.clip(1 + d / 13, 0, 1) ** 2 + knob * (16 + 20 * np.sqrt(np.clip(1 - (q / (34 * k)) ** 2, 0, 1)))
+        Hm[:] = Hm * (1 - m) + hh * m
+        metal[:] = np.maximum(metal * (1 - m), 0.8 * m); spec[:] = spec * (1 - m)
+        for ch, w in enumerate((0.60, 0.61, 0.64)): alb[..., ch] = alb[..., ch] * (1 - m) + w * m
+        return m, soft_mask_shadow(m, float(max(4.0, z - LEVEL + 12)), S)
+
+    def _stylus(self, x, y, z, ux, uy, Hm, alb, metal, spec, tip=0.0):
+        ball = tip; tip = (x, y); far = (x + 700 * ux, y + 700 * uy)
         m, t, vv = capsule_mask(S, tip, far, 7.5, 13.0)
         hh = z + 9 + 160 * t + 6 * np.sqrt(np.clip(1 - vv * vv, 0, 1))
+        if ball:                                                               # poke: a steel ball on the end of the rod
+            q = np.hypot(self.light.xx - x, self.light.yy - y); bm = np.clip(ball - q + 0.5, 0, 1).astype(np.float32)
+            hh = np.where(bm > 0, np.maximum(z + ball + ball * np.sqrt(np.clip(1 - (q / ball) ** 2, 0, 1)), 0), hh + ball); m = np.maximum(m, bm)
         Hm[:] = Hm * (1 - m) + hh * m
         metal[:] = np.maximum(metal * (1 - m), m); spec[:] = spec * (1 - m)
         for ch in range(3): alb[..., ch] = alb[..., ch] * (1 - m) + 0.66 * m
@@ -912,6 +1064,7 @@ class Groove:
         s0 = (tip[0] + sx * above, tip[1] + sy * above); s1 = (far[0] + sx * (above + 160), far[1] + sy * (above + 160))
         sm = np.zeros((S, S), np.float32)
         cv2.line(sm, (int(s0[0]), int(s0[1])), (int(s1[0]), int(s1[1])), 1.0, 22, cv2.LINE_AA)
+        if ball: cv2.circle(sm, (int(s0[0]), int(s0[1])), int(ball), 1.0, -1, cv2.LINE_AA)
         sm = cv2.GaussianBlur(sm, (0, 0), 3 + 0.12 * above)
         return m, 1 - 0.55 * np.clip(sm, 0, 1)
 
@@ -941,13 +1094,15 @@ class Groove:
         Hm, Hs, alb, metal, spec, sparkle, phi = self.heights(i)
         tm, tshadow = self.tool_layer(i, Hm, alb, metal, spec)
         extra = None
-        if tm is not None: extra = tshadow * (1 - tm) + tm
+        if tm is not None:
+            extra = tshadow * (1 - tm) + tm
+            if self.disturb in ('stamp', 'poke'): Hs = np.where(tm > 0.5, LEVEL + 8, Hs)      # the tool does not wear the grooves' shadows
         sss = np.array(self.mat['sss'], np.float32)[None, None, :] * self.mat_m[..., None]
         out = self.light.shade(Hm, alb, spec, metal, sss, sparkle=sparkle, Hshadow=Hs, extra_shadow=extra)
         return self.particles(out, i)
 
     def plan(self):
-        d = dict(material=self.mat_name, bar=self.bar, disturb=self.disturb, turn_s=round(self.rev, 3),
+        d = dict(material=self.mat_name, bar=self.bar, disturb=self.disturb, pattern=self.pattern, act2=None if self.act2 is None else round(self.act2 + self.tb, 3), turn_s=round(self.rev, 3),
                  disturb_at=round(self.tb, 3), settle=round(self.settle, 3), turns=round(self.T / self.rev, 2), taken=round(self.taken), poured=round(self.poured))
         if self.counter:
             d.update(seconds=round(self.T, 2), worst_at=round(self.peak / FPS, 2), full_at=None if self.full_at is None else round(self.full_at / FPS, 2),
@@ -971,7 +1126,7 @@ class Video:
         self.scene_name = K.pick('scene', SCENES, r, weights=SCENE_ODDS)
         # the progress device and its length (groove only), on their own dice so every other knob comes out as before
         r4 = random.Random(seed * 17 + 9)
-        self.progress = K.pick('progress', ['counter', 'none'], r4, weights=[5, 1])
+        self.progress = K.pick('progress', ['counter', 'none'], r4, weights=[1, 1])     # 5 : 1 until 2026-12-21: every post with numbers (n=49, 23 breakouts) is `none` and the counter had none yet, so they share the page evenly until it has
         self.length = K.pick('length', ['short', 'long'], r4, weights=[2, 1])
         if self.scene_name != 'groove': K.drop('progress'); K.drop('length'); self.progress = 'none'
         elif self.progress == 'none': K.drop('length')                    # the old loop has one length
@@ -1001,9 +1156,7 @@ class Video:
         self.line = K.pick('line', ['top', 'none'], r3, weights=[2, 1])
         bank = lines_bank(); opts = bank.get(self.scene_name, []) + bank.get('*', [])
         self.says = r3.choice(opts) if (self.line == 'top' and opts) else ''
-        self.f_line = font('Figtree.ttf', 46); self.f_credit = font('DejaVuSansMono-Bold.ttf', 28)
-        try: self.f_line.set_variation_by_axes([600])
-        except Exception: pass
+        self.f_line, _ = fit_line(self.says, 'Figtree.ttf', 58, 900, floor=40); self.f_credit = font('DejaVuSansMono-Bold.ttf', 28)
         self.question = ''
         if self.progress == 'counter':
             # the question takes the top line's place (the `line` knob has no say, so it is not recorded)
@@ -1191,7 +1344,7 @@ class Sisyphus:
 
     def __init__(self, v, r):
         self.v = v; self.r = r
-        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[2, 2, 2, 1, 2, 2, 2, 3])
+        self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[0 if 'under' in MATERIALS[m] else 3 if m == 'sand' else 2 for m in sorted(MATERIALS)])
         self.mat = MATERIALS[self.mat_name]
         self.light = v.light
         spb = v.spb

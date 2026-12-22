@@ -16,7 +16,7 @@ reply that acknowledges what the comment said, in the page's own voice; about on
 and @close__quarters. The model can decline (spam, hate, arguments, bots, nothing to say), and only some comments get
 an answer (AI_SHARE), under their own lower caps (AI_PER_HOUR, AI_PER_DAY), so the pages never answer everything.
 No engagement bait: replies never ask for likes, follows, comments or tags. Comment text goes to the model and is not
-kept anywhere.
+kept anywhere. Pause games are the exception to "never say right or wrong": see GAMES.
 
 Started by publish.yml once every quarter hour. Needs IG_TOKEN with instagram_manage_comments. Without that
 permission it says so and stops; the publish job carries on.
@@ -43,7 +43,7 @@ ACCOUNTS = {
     'earth_ig': ('17841434102536869', 'earth.data.live'),
     'retro_ig': ('17841464864158066', 'retro.vibes.arcade'),
     'rocket_ig': ('17841474364662873', 'rocket.league.lit'),
-    'vintage_ig': ('17841450664049438', 'vintage.media.archive'),
+    'vintage_ig': ('17841450664049438', 'sonic.dancer'),
     'nyc_ig': ('17841417506734646', 'nyc.daily.aesthetic'),
     'tinycode_ig': ('17841456251449087', 'tiny.code.loops'),
     'cinema_ig': ('17841474330049873', 'ascii.cinema.tty'),
@@ -60,14 +60,14 @@ ACCOUNTS = {
     'lowpoly_ig': ('17841466172284190', 'what.if.town'),
     'date_ig': ('17841480776357296', 'situationship.notes'),
     'zoom_ig': ('17841412150686933', 'zoom.into.art'),
-    'toon_ig': ('17841465424467444', 'rubberhose.radio'),
+    'toon_ig': ('17841465424467444', 'math.explainer'),
 }
 # Accounts with no Facebook Page (Unified login) have a token of their own, in the slot accounts.yaml names; the rest
 # share IG_TOKEN, except the two Pages Adrianne owns (eyetrick_ig, fourier_ig), read with their Page token from
 # IG_PAGE_TOKENS (Instagram user id -> token), the way src/publishers/instagram.py posts to them.
 TOKENS = {'races_ig': 'IG_TOKEN_2', 'tests8_ig': 'IG_TOKEN_3', 'notes_ig': 'IG_TOKEN_4', 'her_ig': 'IG_TOKEN_6', 'him_ig': 'IG_TOKEN_5',
           'toon_ig': 'IG_TOKEN_7', 'zoom_ig': 'IG_TOKEN_8', 'date_ig': 'IG_TOKEN_9', 'college_ig': 'IG_TOKEN_10', 'lowpoly_ig': 'IG_TOKEN_11'}
-OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change'}
+OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change', 'vintage.media.archive', 'rubberhose.radio'}   # and what two pages used to be called
 BAND = {'close_quarters_ig'}            # the band's own account doesn't tag itself
 
 
@@ -174,6 +174,29 @@ VOICE = {   # how each page talks; anything missing is a page posting short musi
 _bait = re.compile(r"\b(follow|like|comment|tag|share|save|subscribe|dm|link in bio|check out)\b", re.I)
 
 
+# Pause games (2026-12-21, Dylan: "we should have these respond a little better since they got it correct"). On PAUSE ON THE
+# KICK a player posts the screenshot of the frame they stopped on: the game itself says YOU SAVED THE PARTY there, so
+# this is the one place a win may be cheered (everywhere else we never say right or wrong). The API gives a picture
+# comment no text, so a wordless comment on such a post is taken as a screenshot. A post is known by its caption's tag.
+GAMES = {'#pauseit': dict(
+    what='a pause game: you pause the video exactly on the kick drum to plug the sound back in and save the party. It has three levels, each faster, and the last one has fake-outs',
+    wins=['you saved the party 🎉', 'clean pause. the whole crowd thanks you', 'right on the kick. the party lives', 'look at that crowd, that is all you 🙌',
+          'okay those are drummer reflexes', 'plugged in and perfectly on time 🔌', 'the speakers are back because of you', 'that thumb has rhythm',
+          'party officially saved. legend', 'a few frames wide and you hit it 👏', 'you are on aux for life now', 'the crowd goes wild 🎉',
+          'proof received. party hero', 'caught it mid-kick, so clean', 'everybody in there is dancing because of you', 'that pause was surgical'],
+    credit='🎧 now playing: %s by @close__quarters')}
+
+
+def game_of(caption):
+    return next((g for tag, g in GAMES.items() if tag in str(caption or '').lower()), None)
+
+
+def win_reply(game, media_id, k, title):
+    """The k-th cheer under one post: every line comes up once before any repeats, in an order of the post's own."""
+    order = sorted(game['wins'], key=lambda w: hashlib.sha1((str(media_id) + w).encode()).hexdigest())
+    return order[k % len(order)] + ' ' + (game['credit'] % title if title else '🎧 the song is by @close__quarters')
+
+
 def wants_song(comment_id):
     return int(hashlib.sha1(('song' + str(comment_id)).encode()).hexdigest(), 16) % 1000 < AI_SONG_SHARE * 1000
 
@@ -182,18 +205,21 @@ def asked(comment_id):
     return int(hashlib.sha1(('ask' + str(comment_id)).encode()).hexdigest(), 16) % 1000 < AI_SHARE * 1000
 
 
-def ai_prompt(account, caption, comment, title, song):
+def ai_prompt(account, caption, comment, title, song, game=None):
     """The model writes only the answer; song_credit() adds the song's name after it, so the name is always right."""
-    return ('You write one Instagram comment reply as %s. The post caption: "%s". A viewer commented: "%s".\n'
+    guess = ('If they guessed an answer to a quiz or test, do not say whether it is right or wrong (you do not know); react to the guess instead. ')
+    if game:
+        guess = ('The post is %s. If the comment, in any language, says they did it or shows off, take their word for it and cheer the win like a '
+                 'friend who watched it happen, in English; if they missed or find it hard, be on their side and tease the game, not them. ' % game['what'])
+    return (('You write one Instagram comment reply as %s. The post caption: "%s". A viewer commented: "%s".\n'
             'Reply in under 14 words, lowercase and casual like a real person, answering or acknowledging what they actually '
             'said (answer a question if you can, agree, joke lightly); do not ask them anything back. If the comment is only emoji, '
             'answer with a few warm words. Plain text only: no code, no code blocks, no ascii art, '
-            'no markdown, no quotes. At most one emoji. Do not mention the song or the music. If they guessed an answer to a '
-            'quiz or test, do not say whether it is right or wrong (you do not know); react to the guess instead. Never ask '
+            'no markdown, no quotes. At most one emoji. Do not mention the song or the music. ' + guess + 'Never ask '
             'them to follow, like, comment, share, save or tag anyone, never use hashtags or links, never say you are an AI.\n'
             'If the comment is spam, a bot, hateful, an argument, sexual, about self-harm, or there is nothing good to '
-            'say, answer exactly SKIP.' % (VOICE.get(account, 'a page posting short videos'), str(caption or '')[:300],
-                                         str(comment or '')[:400]))
+            'say, answer exactly SKIP.') % (VOICE.get(account, 'a page posting short videos'), str(caption or '')[:300],
+                                         str(comment or '').strip()[:400] or '(a picture or GIF with no words; you cannot see it, so just be glad they joined in)'))
 
 
 def song_credit(account, title):
@@ -203,13 +229,13 @@ def song_credit(account, title):
     return ('🎧 the song is %s by @close__quarters' % title) if title else '🎧 the song is by @close__quarters'   # 2026-12-17 (Dylan): say "the song is ...", plainly
 
 
-def ai_reply(account, caption, comment, title, comment_id, key):
+def ai_reply(account, caption, comment, title, comment_id, key, game=None):
     """A model-written answer, or None (the model passed, or the answer broke a rule). Tries the Responses API and then
     Chat Completions, down a list of cheap models (2026-12-17: the first live run got 404 from chat/completions for
     gpt-5-mini), and remembers the first that answers for the rest of the run."""
     import requests
     song = wants_song(comment_id)
-    prompt = ai_prompt(account, caption, comment, title, song)
+    prompt = ai_prompt(account, caption, comment, title, song, game)
     h = {'Authorization': 'Bearer ' + key}
     tries = [_WORKS[0]] if _WORKS else [(api, m) for m in AI_MODELS for api in ('responses', 'chat')]
     last = None
@@ -228,9 +254,9 @@ def ai_reply(account, caption, comment, title, comment_id, key):
         else:
             text = j['choices'][0]['message']['content']
         if not _WORKS: _WORKS.append((api, model)); print('model replies via %s %s' % (api, model))
-        a = clean_ai(text, False)
+        a = clean_ai(text, False, game)
         if not a and not str(text or '').strip().upper().startswith('SKIP'):
-            a = fallback(comment_id)          # the model wrote something the rules threw out: a plain thanks instead of silence
+            a = 'the party thanks you 🙌' if game else fallback(comment_id)          # the model wrote something the rules threw out: a plain thanks instead of silence
         return (a + ' ' + song_credit(account, title)) if a else None
     raise RuntimeError('no model answered (%s)' % last)
 
@@ -251,12 +277,12 @@ def fallback(comment_id):
     return FALLBACKS[int(hashlib.sha1(('fb' + str(comment_id)).encode()).hexdigest(), 16) % len(FALLBACKS)]
 
 
-def clean_ai(text, song=False):
+def clean_ai(text, song=False, game=None):
     t = ' '.join(str(text or '').strip().strip('"').strip("'").split())
     t = t.replace('🎧', '').strip()                                   # the song line brings its own; the model's doubled it
     if not t or t.upper().startswith('SKIP') or len(t) > 140 or '#' in t or 'http' in t.lower(): return None
     if '`' in t or any(c in t for c in '╔╗╚╝║═│─┌┐└┘') or 'print(' in t: return None    # 2026-12-17: ascii boxes and code blocks
-    if _verdict.search(t): return None      # 2026-12-17 (Dylan): "you can't [say] almost missed that... we have no idea": no right/wrong on a guess
+    if not game and _verdict.search(t): return None      # 2026-12-17 (Dylan): "you can't [say] almost missed that... we have no idea": no right/wrong on a guess
     body = t.replace('@close__quarters', '')
     if _bait.search(body) or ('@' in body): return None      # no asks, and the only @ allowed is the band's
     if '@close__quarters' in t and not song: return None
@@ -319,7 +345,7 @@ def load_state():
     try:
         with open(STATE) as fh: s = json.load(fh)
     except Exception: s = {}
-    s.setdefault('seen', {}); s.setdefault('done', {}); s.setdefault('sent', {}); s.setdefault('ai', {})
+    s.setdefault('seen', {}); s.setdefault('done', {}); s.setdefault('sent', {}); s.setdefault('ai', {}); s.setdefault('wins', {})   # wins: cheers given under each pause-game post
     return s
 
 
@@ -393,7 +419,11 @@ def run(dry=False, now=None):
                         s['done'][cid] = now.isoformat(); continue             # not ours to answer: never looked at again
                     if now - when(c['timestamp']) < AI_MIN_AGE: held = True; continue
                     if budget <= 0 or ai_room(s, account, now) <= 0: held = True; continue
-                    try: text = ai_reply(account, m.get('caption'), c.get('text'), titles.get(mid), cid, key)
+                    game = game_of(m.get('caption'))
+                    try:
+                        if game and not str(c.get('text') or '').strip():      # a picture with no words: their winning frame
+                            k = s['wins'].get(mid, 0); text = win_reply(game, mid, k, titles.get(mid)); s['wins'][mid] = k + 1
+                        else: text = ai_reply(account, m.get('caption'), c.get('text'), titles.get(mid), cid, key, **({'game': game} if game else {}))
                     except Exception as exc:
                         print('model reply failed on %s: %s' % (handle, str(exc)[:120])); held = True; continue
                     kind = 'ai'
@@ -414,7 +444,7 @@ def run(dry=False, now=None):
             if blocked: break
             if not held: s['seen'][mid] = n
         live.update(str(m['id']) for m in media)
-    if live: s['seen'] = {k: v for k, v in s['seen'].items() if k in live}   # posts that dropped out of the last 25
+    if live: s['seen'] = {k: v for k, v in s['seen'].items() if k in live}; s['wins'] = {k: v for k, v in s['wins'].items() if k in live}   # posts that dropped out of the last 25
     save(s, dry)
     print('replies: read %d posts on %d of %d accounts, looked at %d new comments (%d our own, skipped), %s %d (%d model-written%s)%s' % (
         read_posts, read_accounts, len(ACCOUNTS), read_comments, own_seen, 'would answer' if dry else 'answered', sent_total, ai_sent,

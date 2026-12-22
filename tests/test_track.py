@@ -24,9 +24,25 @@ def test_ground_track_matches_nasa(TV):
     assert 15.4 < TV.LAPS < 15.6
 
 
+def test_every_subject_is_real_and_sourced(TV):
+    import numpy as np
+    lat, lon = TV.under_sun(2026, np.arange(365))                                          # the sun: tropic to tropic, a figure 8
+    assert abs(lat.max() - 23.43) < 0.05 and abs(lat.min() + 23.43) < 0.05 and 3 < np.abs(lon).max() < 4.5
+    rows = TV.poles(); assert rows[0][0] == 1590 and len(rows) >= 430 and all(60 < r[1] < 90 for r in rows)
+    for k, v in TV.SUBJECTS.items():
+        for l in v['lines'] + [v['end']]: assert not BAIT.search(l) and 'right now' not in l, k
+
+
+def test_sgp4_flies_the_station(TV):
+    pytest.importorskip("sgp4"); import datetime as dt
+    two = ('1 25544U 98067A   24001.50000000  .00016717  00000-0  30000-3 0  9990', '2 25544  51.6400 100.0000 0003000  50.0000 310.0000 15.50000000    09')
+    lat, lon = TV.flown(two, dt.datetime(2024, 1, 1, 12, tzinfo=dt.timezone.utc), range(0, 1440, 1))
+    assert 51.2 < lat.max() < 52.0 and -52.0 < lat.min() < -51.2
+
+
 def test_a_day_on_the_beats(TV):
     import numpy as np
-    TV.K.FORCED.update(palette='night', ink='rainbow')
+    TV.K.FORCED.update(palette='night', ink='rainbow', subject='iss')
     try: v = TV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 23.0, 38.0)
     finally: TV.K.FORCED.clear()
     assert 8 * TV.FPS <= v.n <= 16.5 * TV.FPS and v.t_end < v.n - TV.FADE
