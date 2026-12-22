@@ -25,7 +25,7 @@ jobs:
       - name: publish
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          D=culture/${{ matrix.job.name }}; S=${{ matrix.job.scene }}
+          D=culture/${{ matrix.job.name }}-${{ matrix.job.scene }}; S=${{ matrix.job.scene }}
           for i in 1 2 3 4 5 6 7 8 9 10; do
             rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
             mkdir -p "$RUNNER_TEMP/o/$D"; cp out/$S/meta.json "$RUNNER_TEMP/o/$D/"
