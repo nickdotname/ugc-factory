@@ -46,4 +46,3 @@ studio/coverart/cache/
 # Full-quality stems separated for one video's stretch (studio/hifi.py): made in the run, never kept.
 studio/hifi/
 studio/postcard/cache/
-studio/touch/cache/

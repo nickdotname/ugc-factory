@@ -1,5 +1,5 @@
-{"_": "First-person phone clips a hand touches something in (Dylan's own, filmed for @glitch.archive.exe from 2026-12-21). touch = the second of contact, at = where on the frame (0-1), from = earliest usable second (nobody in shot), to = last usable second, storm = the colourful stretch the long glitch feeds on.",
+{"_": "First-person phone clips a hand touches something in (Dylan's own, filmed for @glitch.archive.exe from 2026-12-21; no faces, plates, addresses or screens). Times are seconds of the asset, 30 fps upright 1080x1920, no sound. touch = the moment of contact, at = where on the frame (0-1), from/to = first and last usable second, storm = the colourful stretch the long glitch feeds on.",
  "clips": [
-  {"id": "door", "asset": "touch_door.mp4", "from": 1.0, "touch": 2.47, "at": [0.70, 0.50], "to": 6.4, "storm": [1.4, 4.1]},
-  {"id": "chalk", "asset": "touch_chalk.mp4", "from": 3.0, "touch": 5.95, "at": [0.53, 0.09], "to": 10.38, "storm": [3.6, 10.3]}
+  {"id": "door", "asset": "touch_door.mp4", "from": 0.1, "touch": 1.57, "at": [0.70, 0.50], "to": 3.45, "storm": [0.5, 3.2]},
+  {"id": "chalk", "asset": "touch_chalk.mp4", "from": 0.3, "touch": 2.95, "at": [0.53, 0.09], "to": 7.35, "storm": [0.6, 7.3]}
  ]}
