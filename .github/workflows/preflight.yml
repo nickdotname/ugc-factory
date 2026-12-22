@@ -100,11 +100,9 @@ jobs:
     needs: discover
     if: ${{ needs.discover.outputs.campaigns != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    strategy:
-      fail-fast: false
-      matrix:
-        campaign: ${{ fromJson(needs.discover.outputs.campaigns) }}
+    # One job for all of them, one after another. As a matrix a change to src/ started 40 jobs, and the repo has 20 runners:
+    # on 2026-12-22 checks and trial renders held them all and the 23:00 publish run waited in line behind them.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -115,8 +113,10 @@ jobs:
       - run: pip install -q -r requirements.txt
 
       - name: Preflight campaign
-        if: ${{ inputs.campaign == '' || inputs.campaign == matrix.campaign }}
         env:
+          CAMPAIGNS: ${{ inputs.campaign || join(fromJson(needs.discover.outputs.campaigns), ' ') }}
+          # a run started by hand looks at every library it checks, a pull request only at those it touched
+          TOUCHED: ${{ github.event_name == 'workflow_dispatch' && '*' || join(fromJson(needs.discover.outputs.touched), ' ') }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_API_KEY_2: ${{ secrets.BUFFER_API_KEY_2 }}
           BUFFER_API_KEY_3: ${{ secrets.BUFFER_API_KEY_3 }}
@@ -145,6 +145,14 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: >-
-          python -m src.cli preflight --campaign "${{ matrix.campaign }}"
-          ${{ (github.event_name == 'workflow_dispatch' || contains(fromJson(needs.discover.outputs.touched), matrix.campaign)) && ' ' || '--offline' }}
+        run: |
+          bad=""
+          for c in $CAMPAIGNS; do
+            how=--offline
+            case " $TOUCHED " in *" $c "*|" * ") how="" ;; esac
+            echo "::group::$c ${how:-with its libraries}"
+            python -m src.cli preflight --campaign "$c" $how || bad="$bad $c"
+            echo "::endgroup::"
+            rm -rf "work/$c"
+          done
+          [ -z "$bad" ] || { echo "::error::preflight failed for:$bad"; exit 1; }

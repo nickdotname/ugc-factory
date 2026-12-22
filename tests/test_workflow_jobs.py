@@ -69,3 +69,18 @@ def test_cached_packages_need_no_mirror(tmp_path, cache, mirrors):
                        env={**os.environ, "PATH": f"{bin_}:{os.environ['PATH']}", "APT_CACHE_DIR": str(debs)})
     assert r.returncode == 0, r.stdout + r.stderr
     assert (log.read_text() if log.exists() else "").count(" update ") == mirrors
+
+
+@pytest.mark.parametrize("touched,online", [("*", {"a", "b", "c"}), ("b", {"b"}), ("", set())])
+def test_preflight_checks_every_campaign_in_one_job(tmp_path, touched, online):
+    job = yaml.safe_load((WORKFLOWS / "preflight.yml").read_text())["jobs"]["config"]
+    assert "strategy" not in job
+    (tmp_path / "python").write_text('#!/bin/sh\necho "$5 $6" >> "$LOG"\n[ "$5" != b ]\n'); (tmp_path / "python").chmod(0o755)
+    run = next(s for s in job["steps"] if s.get("name") == "Preflight campaign")["run"]
+    log = tmp_path / "log"
+    r = subprocess.run(["bash", "-e", "-c", run], capture_output=True, text=True, cwd=tmp_path,
+                       env={**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}", "LOG": str(log), "CAMPAIGNS": "a b c", "TOUCHED": touched})
+    seen = [line.split() for line in log.read_text().splitlines()]
+    assert [x[0] for x in seen] == ["a", "b", "c"]               # one that fails does not hide the ones after it
+    assert {x[0] for x in seen if len(x) == 1} == online
+    assert r.returncode == 1 and "preflight failed for: b" in r.stdout

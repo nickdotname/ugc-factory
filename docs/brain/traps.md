@@ -297,6 +297,9 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
 - Don't merge between 05:30 and 09:15 UTC (the hour before the studio starts until topup has run), and leave an hour between two merges that each touch `src/`, `accounts.yaml` or the workflow.
 - `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
 - 2026-12-19: the night's studio spent the hour at 09:46 UTC and every ingest after it failed, so petri_dish, illusions, ascii_art, nick_studio and toon_edits rendered and recorded their videos and lost them with the runner (recipes.json says 12-19, the `assets-*` releases don't). `studio/nightly.py` `rate_wait()` now waits for the reset after a failed ingest and tries once more, as long as the run has the time (budget + 30 min). To spot it: a campaign with `nightly` entries for today but no asset uploaded today.
+- **The runners are shared too (20 at once, 2026-12-22).** A pull request that touched `src/` started one `config` job per campaign (40);
+  with trial renders beside them every runner was taken and the 23:00 publish run waited in line, posts with it. preflight now checks
+  the campaigns in one job. Trial workflows (`*-try`) hold runners just the same: run a few at a time around posting hours (17:00-04:00 UTC).
 - **2026-12-22: a render run was the biggest spender**: every clip of every library is downloaded, and each was an API call,
   about 2,900 a run. The second render inside the hour (11:47) failed on 19 pages. Clips now come from their public link
   (`browser_download_url`, no API request; the API is the fallback), which leaves the library lists, about 380. (A render job's token read `limit: 5000` on 12-22, not the 1,000 above.) Render also waits up
