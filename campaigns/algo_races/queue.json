@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:33:52.553935Z",
+  "generated_at": "2026-12-22T17:06:52.171675Z",
   "items": [
     {
       "id": "3707d30d-d706-405c-98b2-3118eff310fb",
@@ -222,182 +222,68 @@
       "last_error": null
     },
     {
-      "id": "d525a9d2-1318-4a5d-a79c-4217e54ca0d6",
+      "id": "655e1839-5805-4307-aa96-2a4c7aa75c64",
       "scheduled_for": "2026-12-22T12:26:00-05:00",
-      "rendered_at": "2026-12-22T09:34:42.978259Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-22/d525a9d2-1318-4a5d-a79c-4217e54ca0d6.mp4",
-      "caption": "a computer science lecture in 20 seconds, no slides\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "rendered_at": "2026-12-22T17:06:52.171675Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-22/655e1839-5805-4307-aa96-2a4c7aa75c64.mp4",
+      "caption": "pick one before it starts\npathfinding · maze solving · a star search · breadth first search · depth first search\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.483,
-        "anchor_y": 0.474,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.283,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a0bed1e5-9a67-4a65-9d10-649cb7ff9724",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T14:00:17.142857-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "17d6a49a-a176-4b3c-8df5-13f797fae99f",
-      "scheduled_for": "2026-12-22T14:00:17.142857-05:00",
-      "rendered_at": "2026-12-22T09:34:42.978259Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-22/17d6a49a-a176-4b3c-8df5-13f797fae99f.mp4",
-      "caption": "every step lands on the beat\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.462,
-        "anchor_y": 0.338,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-291936f2-0dbc-4fef-b1a1-b170c99583c9",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T15:34:34.285714-05:00"
-        }
-      ],
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "cf9fcd3a-b6d4-4ead-98a9-fb5a8bd104d5",
-      "scheduled_for": "2026-12-22T15:34:34.285714-05:00",
-      "rendered_at": "2026-12-22T09:34:42.978259Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-22/cf9fcd3a-b6d4-4ead-98a9-fb5a8bd104d5.mp4",
-      "caption": "your professor drew this on a whiteboard. this moves\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "id": "d17efe78-993c-4036-9bad-305716b295ad",
+      "scheduled_for": "2026-12-22T13:48:30-05:00",
+      "rendered_at": "2026-12-22T17:06:52.171675Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-22/d17efe78-993c-4036-9bad-305716b295ad.mp4",
+      "caption": "the gap at the end is the whole lesson\npathfinding · maze solving · a star search · breadth first search · depth first search\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.377,
-        "anchor_y": 0.746,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8134ace8-78ef-4015-992e-a5296e8f8fee",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T17:08:51.428571-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ad4f40eb-8960-4aa8-9c83-0b9532977f2d",
-      "scheduled_for": "2026-12-22T17:08:51.428571-05:00",
-      "rendered_at": "2026-12-22T09:34:42.978259Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-22/ad4f40eb-8960-4aa8-9c83-0b9532977f2d.mp4",
-      "caption": "rewatch and follow a different one\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.262,
-        "anchor_y": 0.626,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.619,
+        "anchor_y": 0.505,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -405,59 +291,6 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8274bca8-8fbd-4ac3-b01f-ae38a7d4f482",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T14:00:17.142857-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "6ad3edcf-e754-41eb-a427-27d96d294a54",
-      "scheduled_for": "2026-12-22T18:43:08.571428-05:00",
-      "rendered_at": "2026-12-22T09:34:42.978259Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-22/6ad3edcf-e754-41eb-a427-27d96d294a54.mp4",
-      "caption": "same problem. same start. different plans\n🎧 Recess (Rewind) – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.609,
-        "anchor_y": 0.454,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
       "creative": "recess_rewind",
@@ -465,23 +298,15 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8afd9f2a-a315-4c51-b854-ecf214247a26",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T15:34:34.285714-05:00"
-        }
-      ],
+      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
