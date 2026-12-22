@@ -1,4 +1,4 @@
-# Full renders of the two band formats, on pushes to swarm-band-try only; results go to anim-try-out (band/). Nothing is posted.
+# Full renders of the two band formats, on pushes to swarm-band-try only; results are run artifacts. Nothing is posted.
 name: band-try
 on:
   push:
@@ -15,8 +15,6 @@ jobs:
       matrix:
         include:
           - {out: clones_ride, style: clones, song: full-ride, seed: 7, win: '10,30', knobs: '{"palette":"poster","last":"inks","ask":"guy","order":"bass"}'}
-          - {out: clones_same, style: clones, song: wont-be-the-same-again, seed: 9, win: '110,130', knobs: '{"palette":"riso","last":"inks","ask":"guy"}'}
-          - {out: clones_fix, style: clones, song: fixation, seed: 7, win: '93,112', knobs: '{"palette":"night","last":"inks","ask":"one"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,4 +29,6 @@ jobs:
             export CQ_SEPARATOR=$HOME/.sep/bin/audio-separator CQ_SEP_MODELS=$HOME/.sep-models; mkdir -p ~/.sep-models
           fi
           mkdir -p out; time python -u studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.out }}.mp4
-          rm -f out/*.wav; ls -la out; bash publish_try.sh ${{ matrix.out }}
+          rm -f out/*.wav; ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: '${{ matrix.out }}', path: out/, retention-days: 3}
