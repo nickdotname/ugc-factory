@@ -159,6 +159,7 @@ funnel:
 
 selection:
   # style_quota {mv: 1} removed 2026-12-06: at 1 a day it would take the only slot every day. Was: one slot a day for the band's music-video clips (studio/mv_video.py) since 2026-11-28; producer fills the rest
+  style_quota: {breakdown: 1, sides: 1, producer: 1}   # 2026-12-22: the day's three slots, one each; left to the draw, producer took 15 of 19 from 12-17 on (57 median over all, 3.5 s watched)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
