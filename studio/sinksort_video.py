@@ -49,7 +49,7 @@ def draw_lots(lineup, n, seed, tries=140):
     for _ in range(tries):
         v = list(range(1, n + 1)); r.shuffle(v); ops = {k: list(A[k](v)) for k in lineup}; c = {k: len(ops[k]) for k in lineup}
         o = sorted(lineup, key=c.get); third, last = c[o[2]], c[o[3]]
-        if last - third < 6 or c[o[0]] == c[o[1]]: continue
+        if last - third < 6 or len(set(c.values())) < 4: continue                                   # no shared places
         near = (third - c[o[1]]) / third; edge = (last - third) / last
         score = 2.0 * (o[3] == want) - 2.2 * near - 2.0 * abs(edge - 0.08) - 0.5 * (third - c[o[0]]) / third
         if best is None or score > best[0]: best = (score, v, ops, o, third + max(2, min(5, (last - third) // 2)))
