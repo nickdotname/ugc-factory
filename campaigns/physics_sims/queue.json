@@ -42,9 +42,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ad991479-e051-49cb-b892-779cd5004215",
           "last_error": null,
           "scheduled_for": "2026-12-22T20:58:20-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "sound on: the ball is the drummer\nescape the rings · bouncing ball · physics simulation · satisfying\n🎧 Hair of the Dog – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nHair of the Dog is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
