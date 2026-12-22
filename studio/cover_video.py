@@ -39,6 +39,8 @@ PIECES = {
     'rally': ('rally', False, 8), 'station': ('station', False, 8), 'saturn': ('saturn', False, 7),
     # 2026-12-10: the dot grid (page.py BACKING): a solid picture of ten thousand marks, things that happen on the bars
     'crossing': ('crossing', False, 9), 'spill': ('spill', False, 7), 'dragon': ('dragon', False, 7),
+    # 2026-12-21: the page as a material (after spill, the best of them): a black hole eats it, it burns, and the donut gets eaten
+    'horizon': ('horizon', False, 8), 'burn': ('burn', False, 8), 'donut': ('donut', False, 8),
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,

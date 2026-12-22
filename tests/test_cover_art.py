@@ -106,7 +106,7 @@ def test_every_live_piece_has_a_caption_bank_without_bait():
 
 def test_code_scenes_show_their_own_draw_function():
     import page, importlib
-    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "rally", "saturn", "station", "crossing", "spill", "dragon", "nighttrain", "dance", "picture"):
+    for name in ("lighthouse", "tunnel", "record", "starry", "wave", "earthrise", "rally", "saturn", "station", "crossing", "spill", "dragon", "nighttrain", "horizon", "burn", "donut", "dance", "picture"):
         M = importlib.import_module(name)
         code = page.source(M)
         assert any(l.startswith("def draw") for l in code)
