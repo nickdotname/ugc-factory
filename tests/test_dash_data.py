@@ -199,6 +199,27 @@ def test_bio_link_taps_per_account(dash, monkeypatch: pytest.MonkeyPatch) -> Non
     assert accs["nyc_ig"]["taps7"] == 4 and accs["nyc_ig"]["link"] == "/nyc"
 
 
+def test_fetches_give_a_name(dash, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Cloudflare refuses urllib's default User-Agent with 403, which left every page's taps blank."""
+    import io
+
+    mod, _ = dash
+    asked = []
+    monkeypatch.setattr(mod.urllib.request, "urlopen", lambda req, timeout=0: (asked.append(req), io.BytesIO(b"{}"))[1])
+    mod._get("https://links.example.test/stats")
+    mod._get("https://graph.example.test/x", "tok")
+    assert all("Python" not in r.get_header("User-agent") for r in asked)
+    assert asked[0].get_header("Authorization") is None and asked[1].get_header("Authorization") == "Bearer tok"
+
+
+def test_a_bio_that_skips_the_counted_link_is_flagged(dash) -> None:
+    mod, _ = dash
+    assert mod.bio_tracked("http://listen.closequarters.vip/petri", "/petri") is True
+    assert mod.bio_tracked("http://closequarters.vip", "/races") is False
+    assert mod.bio_tracked("http://listen.closequarters.vip/toon", "/math") is False
+    assert mod.bio_tracked(None, "/math") is None
+
+
 def test_every_handle_has_a_bio_link_path(dash) -> None:
     mod, _ = dash
     assert set(mod.LINKS.values()) == set(mod.HANDLES), "one tracked path per account (link/README.md, learn.py LINK_NAMES)"
