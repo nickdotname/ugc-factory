@@ -208,6 +208,12 @@ nightly target, then ask the operator to open the account in the app (appeal, re
 - Fix: every committing matrix job (render, metrics, analytics, queue) now calls `scripts/push_retry.sh`:
   up to 12 attempts with a spread-out sleep, and the step **fails** (red) if the commit never lands.
 - Recovery: re-dispatch `render.yml` with `campaign=<c>`, then `topup.yml`.
+- **2026-12-22: the retry itself took 2 to 12 minutes.** Its bare `git pull --rebase` on a depth-1 checkout fetched every branch
+  (~500, with history) and every release tag. A render job spent 50 s rendering and 5 min committing; metrics, one campaign
+  after another, ran 2 to 4 hours with 3 hours between starts, so the next run overlapped it and 32 commits in two days were lost
+  to a conflict in `posts.json` (each job read the commit its run was dispatched at). `push_retry.sh` now fetches its own branch
+  only, no tags, and metrics, topup, analytics and queue check out the branch tip. `tests/test_push_retry.py` fails a workflow
+  that pulls without naming a branch.
 
 ## 2026-11-29: studio died on ascii ("dict() got multiple values for keyword argument 'clean'")
 `nightly.choose` merged the renderer's odds, the hand `PRIOR` and the learned stats with `dict(a, **b, **c)`, which

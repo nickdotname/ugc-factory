@@ -63,7 +63,11 @@ jobs:
       group: metrics-${{ matrix.campaign }}-${{ inputs.campaign || 'all' }}
       cancel-in-progress: false
     steps:
+      # The branch tip, not the commit this run was dispatched at: the jobs go one after another, and one that starts
+      # late would read files a job before it has changed since (docs/brain/traps.md, 2026-12-22).
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
