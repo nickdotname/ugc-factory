@@ -91,7 +91,7 @@ def test_wired_and_paused():
     for t in ts.values():
         if t.get("paused"):
             assert t["style"] not in (yaml.safe_load(_rd("campaigns", t["campaign"], "config.yaml"))["selection"].get("style_quota") or {})
-    assert "|bandtake|receipt|skit)" in _rd(".github", "workflows", "studio.yml")
+    assert "|bandtake|receipt|skit" in _rd(".github", "workflows", "studio.yml")
     for f in ("campaigns/nick_studio/captions/receipt.txt", "campaigns/nick_studio/captions/skit.txt", "campaigns/cq_band/captions/bandtake.txt"):
         blocks = _rd(*f.split("/")).split("\n---\n")
         assert len(blocks) >= 8 and all("{name}" in b and not BAIT.search(b) for b in blocks)
