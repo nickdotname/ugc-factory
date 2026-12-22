@@ -81,9 +81,9 @@ class Video:
             ok, f = cap.read()
             if not ok: break
             fs.append(f[..., ::-1] if f.shape[1] == W else cv2.resize(f, (W, H), interpolation=cv2.INTER_CUBIC)[..., ::-1])
-        cap.release(); need = self.N * (2 if self.meta['ink'] else 1)
+        cap.release(); need = self.N + len(self.meta['ink'])
         if len(fs) != need: sys.exit('plates %s: %d frames, not %d' % (self.scene, len(fs), need))
-        self.base = fs[:self.N]; self.ink = fs[self.N:]
+        self.base = fs[:self.N]; self.ink = dict(zip(self.meta['ink'], fs[self.N:]))
 
     # ------------------------------------------------------------ the words, flat
     def paint(self, text, panel, hue):
@@ -119,7 +119,7 @@ class Video:
             n = self.rng.normal(0, 1, m.shape).astype(np.float32); s = cv2.GaussianBlur(m, (0, 0), 1.6); m = np.clip((s - .47 + .10 * cv2.GaussianBlur(n, (0, 0), 1.1) * 2.2) * 4.5 + .4, 0, 1) * (.90 + .10 * np.clip(cv2.GaussianBlur(n, (0, 0), 5) * 9, -1, 1))
         if PAGE == 'college':                                         # chalk: the slate's grain shows through, streaked, dust around it
             n = cv2.GaussianBlur(self.rng.normal(0, 1, m.shape).astype(np.float32), (0, 0), 1.0) * 3.2; st = cv2.GaussianBlur(self.rng.normal(0, 1, m.shape).astype(np.float32), (0, 0), sigmaX=9, sigmaY=1.2) * 6
-            m = np.clip(cv2.GaussianBlur(m, (0, 0), 1.3) * (.80 + .24 * n + .10 * st), 0, .97) + .055 * cv2.GaussianBlur(m, (0, 0), 16)
+            m = np.clip(cv2.GaussianBlur(m, (0, 0), 1.3) * (.86 + .13 * n + .17 * st), 0, .97) + .055 * cv2.GaussianBlur(m, (0, 0), 16)
         return np.clip(m, 0, 1), C, quad([(0, 0), (w, 0), (w, h), (0, h)])
 
     def fit(self, text, w, h):
@@ -179,10 +179,23 @@ class Video:
                 m += a / len(subs); c += b * (a / len(subs))[..., None]
         c = c / np.maximum(m, 1e-4)[..., None]; m = np.clip(m, 0, 1)[..., None]; base = self.base[k].astype(np.float32)
         if PAGE == 'date':
-            ink = np.where(c[..., :1] > 0, 0, 0) + base * (np.float32([.80, .035, .03]) if (self.hue == 'red') else np.float32([.035, .03, .03]))
-            blk = base * np.float32([.035, .03, .03]); L = self.which(k, first, second, P, S); ink = np.where(L, ink, blk)
-        else: ink = self.ink[k].astype(np.float32) * c
+            dark = np.float32([.035, .03, .03]); ink = np.where(self.which(k, first, second, P, S), base * (np.float32([.80, .035, .03]) if self.hue == 'red' else dark), base * dark)
+        else: ink = self.inked(k, base) * c
         return base * (1 - m) + ink * m
+
+    def inked(self, k, base):
+        """Plate k as if its surface were covered in ink: the inked frame, carried along with the surface and lit as the
+        bare surface is lit now (their ratio, softened, so the grain of the bare surface does not print through)."""
+        if k in self.ink: return self.ink[k].astype(np.float32)
+        P = self.meta['panels']; mid = self.meta['sub'] // 2; out = np.zeros_like(base); soft = lambda f: cv2.GaussianBlur(cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA).mean(-1), (0, 0), 7)
+        for name in {'him': ('a',), 'her': ('a', 'b'), 'college': ('b', 'top', 'a')}[PAGE]:
+            ref = max(self.ink) if name in ('b', 'top') and PAGE == 'college' else min(self.ink); q = quad(P[name][k][mid])
+            if not self.faces(q): continue
+            q0 = quad(P['a' if PAGE == 'her' else name][ref][mid]); grow = lambda z: z.mean(0) + (z - z.mean(0)) * 1.04; M = cv2.getPerspectiveTransform(grow(q0), grow(q))
+            go = lambda f: cv2.warpPerspective(f.astype(np.float32), M, (W, H), flags=cv2.INTER_LINEAR); on = np.zeros((H, W), np.uint8); cv2.fillConvexPoly(on, np.int32(grow(q)), 1)
+            gain = cv2.resize(np.clip((soft(base) + 3) / (soft(go(self.base[ref])) + 3), .1, 1.5) ** .72, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]
+            out = np.where(on[..., None] > 0, go(self.ink[ref]) * gain, out)
+        return np.clip(out, 0, 255)
 
     def which(self, k, first, second, P, S):
         """date: where the words now showing are the sting's (it may be red; the setup is always black)."""

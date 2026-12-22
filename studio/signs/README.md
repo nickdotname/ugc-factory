@@ -1,7 +1,7 @@
 # The plates behind sign_video.py
 
-`deck.mp4`, `chalk.mp4`, `aisle.mp4` hold the move twice: every frame with the writing surface bare, then every frame
-with it covered in ink. `motel.mp4` holds it once (its letters are opaque plastic: they only darken the light box).
+`<scene>.mp4` holds every frame of the move with the writing surface bare, then the few frames named in REFS once more,
+covered in ink (the motel has none: its letters are opaque plastic, they only darken the light box).
 `<scene>.json` says where the surface's corners are at seven moments in every frame's shutter.
 
 Made by `plates.py` in Blender (`pip install bpy==5.3.1`, Python 3.13), on GitHub Actions, never at night. To change a
