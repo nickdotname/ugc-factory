@@ -334,15 +334,12 @@ def test_rate_wait_does_not_wait_for_other_failures_or_past_the_run(monkeypatch)
 
 def test_every_name_nightly_uses_exists():
     """2026-12-22: `re` was used and never imported: the whole night would have stopped at import, and every test passed,
-    because they load the definitions one by one and step over what fails."""
-    import ast, builtins
-    path = os.path.join(STUDIO, 'nightly.py'); src = _read(path); tree = ast.parse(src)
-    known = set(dir(builtins)) | {'__file__', '__name__', '__doc__'}
-    for n in ast.walk(tree):
-        if isinstance(n, (ast.Import, ast.ImportFrom)): known |= {(a.asname or a.name).split('.')[0] for a in n.names}
-        elif isinstance(n, (ast.FunctionDef, ast.ClassDef)): known.add(n.name)
-        elif isinstance(n, ast.Name) and isinstance(n.ctx, (ast.Store, ast.Del)): known.add(n.id)
-        elif isinstance(n, ast.arg): known.add(n.arg)
-        elif isinstance(n, ast.ExceptHandler) and n.name: known.add(n.name)
-    missing = sorted({n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)} - known)
-    assert not missing, missing
+    because the tests load the definitions one by one and step over what fails."""
+    import builtins, symtable
+    top = symtable.symtable(_read(os.path.join(STUDIO, 'nightly.py')), 'nightly.py', 'exec')
+    known = {x.get_name() for x in top.get_symbols() if x.is_assigned() or x.is_imported() or x.is_namespace()} | set(dir(builtins)) | {'__file__', '__name__', '__doc__'}
+    missing = {x.get_name() for x in top.get_symbols() if x.is_referenced()} - known
+    todo = list(top.get_children())
+    while todo:
+        t = todo.pop(); todo += t.get_children(); missing |= {x.get_name() for x in t.get_symbols() if x.is_global() and x.is_referenced() and x.get_name() not in known}
+    assert not missing, sorted(missing)
