@@ -289,3 +289,27 @@ def test_verdicts_only_in_pause_games():
     assert all(R.clean_ai(w, game=game) for w in game["wins"])                # no asks, short enough
     assert "do not say whether it is right" in R.ai_prompt("tests8_ig", "x", "y", "Talk", True)
     assert "cheer the win" in R.ai_prompt("tests8_ig", "x", "y", "Talk", True, game)
+
+
+def test_own_account_only_trial_reels(tmp_path, monkeypatch):
+    """2026-12-22 (Dylan): on @dylancantor23 only the trial reels we posted are answered, never his own posts."""
+    now = dt.datetime(2026, 12, 22, 16, 0, tzinfo=dt.timezone.utc)
+    ts = (now - dt.timedelta(minutes=30)).isoformat(); posted = []; read = []
+    box = tmp_path / "outbox"; box.mkdir()
+    for i, d in enumerate([{"media_id": "trial1", "trial": True}, {"media_id": "normal1", "trial": False},
+                           {"media_id": "refused1", "trial": True, "trial_refused": True}]):
+        (box / ("igo-%d.json" % i)).write_text(json.dumps(d))
+
+    def graph(method, path, token, **params):
+        if path.endswith("/media"):
+            if path.split("/")[0] != R.ACCOUNTS["dylancantor23_ig"][0]: return {"data": []}
+            return {"data": [{"id": m, "comments_count": 1, "timestamp": ts} for m in ("his_own", "trial1", "normal1", "refused1")]}
+        if path.endswith("/comments"):
+            read.append(path.split("/")[0])
+            return {"data": [{"id": "c_" + path.split("/")[0], "text": "what song is this", "username": "x", "timestamp": ts}]}
+        posted.append(path.split("/")[0]); return {"id": "r"}
+
+    monkeypatch.setattr(R, "graph", graph); monkeypatch.setattr(R, "REPO", str(tmp_path))
+    monkeypatch.setattr(R, "STATE", str(tmp_path / "state.json")); monkeypatch.setenv("IG_TOKEN", "x")
+    assert R.run(now=now) == 1
+    assert posted == ["c_trial1"] and read == ["trial1"]

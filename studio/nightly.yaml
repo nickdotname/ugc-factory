@@ -1028,7 +1028,7 @@ targets:
     style: notes_college
     per_night: 2
     join: 12
-    retire: {look: [paper], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
+    retire: {look: [paper], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
     per_night: 1               # 5 until 2026-11-26
