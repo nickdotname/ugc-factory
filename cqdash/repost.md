@@ -6,11 +6,11 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 8bit.tests | Passage (Waiting) | 21714 |  |  | - | kickgame plug · critters · rush | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/215a3778-386f-478f-8b6f-ac9a1076f34e.mp4) |
+| 1 | 8bit.tests | Passage (Waiting) | 23741 |  |  | - | kickgame plug · critters · rush | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/215a3778-386f-478f-8b6f-ac9a1076f34e.mp4) |
 | 2 | digital.petri.dish | Suspended | 17646 | 0 | 2 | - | satisfy groove · scoop · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/69b6b256-53d0-4d3c-95d5-0969ab7f9f3d.mp4) |
-| 3 | ascii.terminal.dreams | Won't Be the Same Again | 1854 | 6 | 11 | - | cover_ascii spill | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/27716af7-93ad-478c-ae77-816604682a7d.mp4) |
-| 4 | ascii.terminal.dreams | Evil Close Quarters | 1156 | 3 | 16 | - | cover_ascii lighthouse | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0e413cd5-5983-4535-8b14-04d0a7939954.mp4) |
-| 5 | ascii.terminal.dreams | Silver and Gold | 975 | 6 | 7 | - | cover_ascii wave | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2.mp4) |
-| 6 | tiny.code.loops | Notta Problem | 1965 | 1 | 11 | - | tinycode sort | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d59350b8-27b7-4fbb-8f6b-0101a4130294.mp4) |
-| 7 | 8bit.tests | Epilogue: Dismissal | 5791 |  |  | - | oddone clocks · swirl | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/02a93486-e6d3-4c7a-801a-6afa36fe0474.mp4) |
+| 3 | 8bit.tests | Epilogue: Dismissal | 14793 |  |  | - | oddone clocks · swirl | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/02a93486-e6d3-4c7a-801a-6afa36fe0474.mp4) |
+| 4 | ascii.terminal.dreams | Won't Be the Same Again | 1854 | 6 | 11 | - | cover_ascii spill | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/27716af7-93ad-478c-ae77-816604682a7d.mp4) |
+| 5 | ascii.terminal.dreams | Evil Close Quarters | 1156 | 3 | 16 | - | cover_ascii lighthouse | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0e413cd5-5983-4535-8b14-04d0a7939954.mp4) |
+| 6 | ascii.terminal.dreams | Silver and Gold | 975 | 6 | 7 | - | cover_ascii wave | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2.mp4) |
+| 7 | tiny.code.loops | Notta Problem | 1965 | 1 | 11 | - | tinycode sort | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d59350b8-27b7-4fbb-8f6b-0101a4130294.mp4) |
 | 8 | digital.petri.dish | Prologue: Before | 5258 | 0 | 0 | - | satisfy groove · pour · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/481ca529-0b43-4d0c-a9fe-390708a20ab5.mp4) |
