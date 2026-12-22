@@ -578,6 +578,13 @@ targets:
     experiment: true
     per_night: 1
     join: 12
+  - campaign: glitch_archive   # studio/bytes_video.py, 2026-12-22: a famous picture's JPEG, one real byte of the file changed a beat, all put
+    style: bytes               # back on a bar line. When Dylan says yes: paused off, and `space` (26 posts, median 94, best 167) can go
+    paused: true               # to glitch's retire list, which would leave that style with too few unseen clips to fill the page alone.
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 14
   - campaign: rocket_league  # rocket.league.lit: our Rocket League clips to the songs, straight or as montages (studio/rocket_lib.py for the clips)
     style: rocket
     # 2026-11-28: footage is never shown twice (studio/used.py; campaigns/rocket_league/shown.json is what the 27 library
@@ -662,8 +669,12 @@ targets:
     # 2026-12-16 (Dylan on the night train: not high quality enough; "crossing and all those were actually strong, it's just
     # occasionally some aren't"): nighttrain retired, the rest stay in the lane while the ASCII engine is improved.
     # nighttrain back 2026-12-16 evening, rebuilt on the new ASCII engine (studio/coverviz/shade.py); Dylan saw it: "Yes all of this is good".
-    mix: {scene: {'nighttrain|rally|record|lighthouse|earthrise|crossing': 2}}
-    trial: {scene: [nighttrain, rally, record, lighthouse, earthrise, crossing]}
+    # 2026-12-22 (posts of the last weeks, views): record 162 median, best 176 (n=4), earthrise 187, best 517 (n=4), dragon 218,
+    # best 420 (n=4): retired. lighthouse left the trial lane (651 median, best 1,251, n=4). cube, glass and launch are new and
+    # wait for Dylan's yes: take them out of `retire` here and give them a weight (8) in studio/cover_video.py PIECES.
+    mix: {scene: {'nighttrain|rally|crossing': 2}}
+    trial: {scene: [nighttrain, rally, crossing]}
+    retire: {scene: [record, earthrise, dragon, cube, glass, launch]}
     per_night: 10              # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -779,7 +790,10 @@ targets:
     # (studio/cover_ascii_video.py): the same train, dragon and Saturn on two linked pages a day apart. Those are
     # terminal's alone now; this page is the pictures (paintings, prints, NASA photographs, the capped band pieces).
     # `retire` also stops the clips already made from being booked. tests/test_cover_art.py keeps the two pools apart.
-    retire: {scene: [horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain]}
+    # 2026-12-22: blue_marble 117 median, best 127 (n=3); awa (an empty sea with the print's paper edge showing, 167, n=1) and
+    # ryogoku (a dark sheet with one thin line, never posted) off. The sorted_ pieces (studio/coverviz/unsort.py: the painting
+    # sorted by colour puts itself back together) wait for Dylan's yes: take them out here and give them a weight in PIECES.
+    retire: {scene: [blue_marble, awa, ryogoku, sorted_great_wave, sorted_wheat_cypresses, sorted_scream, sorted_starry_night, sorted_irises, sorted_fuji_red, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain]}
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
