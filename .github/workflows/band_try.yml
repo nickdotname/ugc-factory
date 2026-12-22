@@ -12,11 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: skit_be-honest, style: skit, song: prologue, seed: 2, win: '20,30', knobs: '{"moment":"prologue.1","room":"yellow"}'}
-          - {name: skit_small-amp, style: skit, song: myth-of-sisyphus, seed: 2, win: '20,30', knobs: '{"moment":"myth-of-sisyphus.1","room":"sky"}'}
-          - {name: skit_wearing-the-drums, style: skit, song: full-ride, seed: 2, win: '20,30', knobs: '{"moment":"full-ride.3","room":"pink"}'}
-          - {name: skit_the-something, style: skit, song: notta-problem, seed: 2, win: '20,30', knobs: '{"moment":"notta-problem.1","room":"pink"}'}
-          - {name: receipt_boulder, style: receipt, song: myth-of-sisyphus, seed: 8, win: '20,30', knobs: '{"moment":"myth-of-sisyphus.1","night":"blue","paper":"white"}'}
+          - {name: bandtake_talk, style: bandtake, song: talk, seed: 12, win: '99,120', knobs: '{"open":"rooftop","pace":"five","palette":"edu","duo":"santa"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
