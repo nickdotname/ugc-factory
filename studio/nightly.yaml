@@ -719,7 +719,8 @@ targets:
     # 2026-12-06 review: wheel (n=3, median 474) and group (n=7, 314) retired beside cone (n=3, 209); walker (n=1) and the
     # new axis/feet/pinna/binding stay on trial.
     # bone (white on black): 2026-12-21, n=17: median 474, 9 with no test batch at all, against 15 of 93 for the coloured ones
-    retire: {kind: [cone, wheel, group, motion], palette: [bone]}   # motion: 2026-12-16, Dylan on the profile grid ("pause the video, the deer disappears" at 0-214 against 1,800-2,000 for ames/stereogram/spin): "I don't think this new format is working, let's go back"
+    # stage lit (2026-12-21): the shape in a lit studio on a mirror floor instead of on black. Waits for Dylan's yes: take `stage` out of this line.
+    retire: {kind: [cone, wheel, group, motion], palette: [bone], stage: [lit]}   # motion: 2026-12-16, Dylan on the profile grid ("pause the video, the deer disappears" at 0-214 against 1,800-2,000 for ames/stereogram/spin): "I don't think this new format is working, let's go back"
                 # cone: 0 of 3 posts got a batch. The renderer's free-draw weights (2026-11-28, watched): cloud 6 / shadow 5 /
                                                      # group 2 / wheel 1 / stripes, necker, walker, ames 1 each. Every cloud and shadow post (a new object each time) got
                                                      # a batch; group and wheel won only their first post (the same picture every time), so they now vary per video.
