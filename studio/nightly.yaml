@@ -310,6 +310,7 @@ targets:
   - campaign: psy_station     # studio/spirit_video.py (2026-12-20): the duo on their couch talk with a huge spirit face that has
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
                                 # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
+    retire: {being: [stone]}    # 2026-12-22: its eyes slide to the frame's edges in the close-ups (seen on a full render); back when that is fixed
     per_night: 2   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
     join: 95
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
@@ -327,7 +328,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: morph
     experiment: true
-    per_night: 1
+    per_night: 0
     join: 20
   # 2026-12-16: built from Dylan's references; live as experiments after he saw the samples ("these are all solid").
   - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
@@ -392,7 +393,7 @@ targets:
     join: 18
   - campaign: circle_atlas     # @fourier.reveal: riding the pen tip out of 700 circles to a face (studio/pentip_video.py, 2026-12-21)
     style: pentip
-    paused: true               # until Dylan says yes; then it takes `morph`'s slot (names every country at once: nothing to guess)
+    # live 2026-12-21 (Dylan: "still use all the videos you've generated"), in `morph`'s slot
     experiment: true
     per_night: 1
     join: 18
