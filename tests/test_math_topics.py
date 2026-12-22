@@ -100,13 +100,13 @@ def test_a_topic_comes_back_as_a_different_video():
     assert N['own_fresh']({'topic': list(MT.TOPICS)}, {'topic': 'ulam'}, past, {}, random.Random(1)) == {'topic': 'ulam'}           # menu not recorded yet
 
 
-def test_the_page_makes_and_books_three_a_night():
+def test_the_page_makes_and_books_two_a_night_beside_the_3d_one():
     import yaml
     with open(os.path.join(STUDIO, 'nightly.yaml'), encoding='utf-8') as fh:
         t = next(x for x in yaml.safe_load(fh)['targets'] if x.get('campaign') == 'toon_edits' and x.get('style') == 'math')
     with open(os.path.join(REPO, 'campaigns', 'toon_edits', 'config.yaml'), encoding='utf-8') as fh:
         cfg = yaml.safe_load(fh)
-    assert t['per_night'] == cfg['posting']['posts_per_day'] == cfg['selection']['style_quota']['math'] == 3
+    assert t['per_night'] == cfg['selection']['style_quota']['math'] == 2 and cfg['selection']['style_quota']['math3d'] == 1 and cfg['posting']['posts_per_day'] == 3
     assert 'derivative' in t['retire']['topic']
     assert len(MT.LIVE) >= 12                                                      # what 3 a night rests on
     from src.cli import BANK_KNOBS

@@ -69,6 +69,6 @@ def test_new_formats_wait_for_dylan_and_ask_for_nothing():
     yaml = pytest.importorskip("yaml"); cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8")); src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     for camp, styles in {**NEW, "algo_races": NEW["algo_races"] + ["mazerun"]}.items():
         for st in styles:
-            t = [x for x in cfg["targets"] if x["campaign"] == camp and x["style"] == st]; assert len(t) == 1 and t[0].get("paused") is True, st
+            t = [x for x in cfg["targets"] if x["campaign"] == camp and x["style"] == st]; assert len(t) == 1 and (st != "marblerace" or t[0].get("paused") is True), st      # live 2026-12-21 but marblerace
             assert "VISUAL['%s'] = '%s_video.py'" % (st, st) in src
             cap = (REPO / "campaigns" / camp / "captions" / (st + ".txt")).read_text(encoding="utf-8"); assert cap.count("---") >= 3 and not BAIT.search(cap), st
