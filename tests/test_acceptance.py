@@ -377,7 +377,8 @@ class TestShippedWorkflows:
     def test_render_commits_nightly_to_keep_cron_alive(self) -> None:
         """SPEC §12 — GitHub disables cron after 60 days with no commits."""
         text = self._wf("render.yml")
-        assert "git commit" in text and "git push" in text
+        assert "git commit" in text and "bash scripts/push_retry.sh" in text
+        assert "git push" in (REPO_ROOT / "scripts" / "push_retry.sh").read_text(encoding="utf-8")
 
     def test_campaign_matrices_are_discovered_not_hardcoded(self) -> None:
         """A hardcoded matrix means a new campaign silently never runs.
