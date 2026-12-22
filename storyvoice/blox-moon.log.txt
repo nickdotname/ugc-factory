@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.22 words/s  pitch [103, 130, 192]  = 6.37  (78 s)  In this town, my brother Blue caught the moon. With a rope, he wanted a nightlight. Every night he pulled it a little closer, but the moon pulls back. Halfway here, the tide is eight times higher.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.16 words/s  pitch [107, 156, 216]  = 6.48  (64 s)  In this town, my brother Blue caught the moon, with a rope. He wanted a nightlight. Every night he pulled it a little closer, but the moon pulls back. Halfway here, the tide is eight times higher.
+   narrator 0  heard 1.00  4.35 words/s  pitch [109, 156, 231]  = 6.43  (67 s)  We lost the beach, then the bakery. A third of the way, it's 27, so the whole town told him to let it go. He untied the knot, he waved, it took all night. Blue kept his end of the rope.
+   narrator 1  heard 1.00  4.64 words/s  pitch [108, 166, 213]  = 6.21  (64 s)  We lost the beach, then the bakery. A third of the way, it's 27. So the whole town told him to let it go. He untied the knot. He waved. It took all night. Blue kept his end of the rope.
+   narrator 0  heard 1.00  3.84 words/s  pitch [79, 137, 151]  = 6.59  (19 s)  Last night, something tugged on it.
+   narrator 1  heard 0.93  3.53 words/s  pitch [96, 157, 209]  = 6.27  (20 s)  Last night, something tubbed on it.
+blox-moon: 3 paragraphs, 21 s, worst heard 1.00

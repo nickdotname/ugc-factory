@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.68 words/s  pitch [100, 134, 237]  = 6.83  (84 s)  In this town, sound moves at walking speed. Say hi from across the street. It gets here in 10 seconds. Run faster than a song and you hear it backwards. On Tuesday, my brother Blue was a mile away, waving both arms,
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  3.75 words/s  pitch [104, 140, 215]  = 6.71  (77 s)  In this town, sound moves at walking speed. Say hi from across the street. It gets here in 10 seconds, run faster than a song, and you hear it backwards. On Tuesday, my brother Blue was a mile away, waving both arms.
+   narrator 0  heard 0.99  3.79 words/s  pitch [111, 146, 205]  = 6.51  (61 s)  He was yelling something, a mile is 19 minutes. So I waited, I wilved back, I had some pizza, then he started running at me, which was weird, and finally it got here.
+   narrator 1  heard 1.00  3.69 words/s  pitch [107, 179, 259]  = 6.84  (62 s)  He was yelling something, a mile is 19 minutes, so I waited, I waved back, I had some pizza, then he started running at me, which was weird, and finally it got here.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  2.16 words/s  pitch [85, 145, 175]  = 6.73  (23 s)  Red, behind you.
+   blue 1  heard 1.00  2.07 words/s  pitch [76, 157, 190]  = 6.84  (25 s)  Red, behind you.
+blox-sound: 3 paragraphs, 23 s, worst heard 1.00

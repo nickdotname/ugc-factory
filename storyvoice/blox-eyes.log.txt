@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.89 words/s  pitch [99, 138, 223]  = 6.23  (60 s)  In this town, you don't get older while somebody's looking at you. The mayor gives a lot of speeches. He's 140. My brother Blue and I were born on the same day. I'm 11. He's 52.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.94 words/s  pitch [103, 158, 237]  = 6.22  (56 s)  In this town, you don't get older while somebody's looking at you. The mayor gives a lot of speeches. He's 140. My brother Blue and I were born on the same day. I'm 11. He's 52.
+   narrator 0  heard 1.00  3.83 words/s  pitch [100, 132, 240]  = 6.77  (35 s)  because he has never looked away, not at dinner, not when I sleep, look at something else.
+   narrator 1  heard 0.96  4.85 words/s  pitch [81, 131, 213]  = 6.05  (30 s)  Because he has never lived away, not at dinner, not when I sleep, look at something else.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  5.88 words/s  pitch [86, 137, 180]  = 6.75  (20 s)  in a minute.
+   blue 1  heard 1.00  4.83 words/s  pitch [81, 119, 210]  = 6.84  (20 s)  in a minute.
+   narrator 0  heard 1.00  4.33 words/s  pitch [108, 154, 233]  = 6.46  (43 s)  So for our birthday, I bought him a mirror. And it worked, he's looking at himself. He stopped getting older. This morning, I turned 12.
+   narrator 1  heard 1.00  4.18 words/s  pitch [96, 152, 244]  = 6.60  (45 s)  So, for our birthday, I bought him a mirror. And it worked. He's looking at himself. He stopped getting older. This morning, I turned 12.
+blox-eyes: 4 paragraphs, 20 s, worst heard 1.00
