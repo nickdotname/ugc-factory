@@ -27,8 +27,8 @@ import knobs as K
 import blox_stories as B
 
 VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric',      # Red tells the story; Blue is the drier, lower voice
-          'green': 'am_liam', 'dog': 'bm_lewis', 'suit': 'am_onyx'}   # 2026-12-21: the third brother, the dog (a very serious one), the men in suits
-SPEED = {'n': 1.18, 'red': 1.08, 'blue': 1.0, 'green': 1.05, 'dog': .95, 'suit': 1.0}
+          'green': 'am_liam', 'dog': 'bm_lewis', 'suit': 'am_onyx', 'mayor': 'bm_george'}   # 2026-12-21: the third brother, the dog (a very serious one), the men in suits
+SPEED = {'n': 1.18, 'red': 1.08, 'blue': 1.0, 'green': 1.05, 'dog': .95, 'suit': 1.0, 'mayor': 1.0}
 GAP = 0.12
 TAIL = 2.0                                         # the last picture, with the song named (2.6 until 2026-12-21: too long a wait on a still frame)
 
