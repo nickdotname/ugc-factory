@@ -19,8 +19,9 @@ sudo rm -f /var/lib/man-db/auto-update            # no man-page index rebuild af
 debs="${APT_CACHE_DIR:-}"; debs="${debs/#\~/$HOME}"; keep=""
 if [ -n "$debs" ]; then
   if ls "$debs"/*.deb >/dev/null 2>&1; then
-    # --no-download with the files named: apt settles the order and refuses a set that does not fit this image
-    if sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 180 apt-get $OPTS install -y -qq --no-download --no-install-recommends "$debs"/*.deb >/dev/null \
+    # dpkg, not apt-get: without package lists apt refuses the files ("Unable to fetch some archives"). The set is the
+    # one apt chose for this very image (the cache key), so dpkg has everything it needs.
+    if sudo DEBIAN_FRONTEND=noninteractive timeout -k 10 180 dpkg -i "$debs"/*.deb >/dev/null \
        && installed "$@"; then
       echo "installed from the cache: $*"; exit 0
     fi
