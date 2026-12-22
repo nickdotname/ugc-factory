@@ -117,7 +117,7 @@ function renderAt(t) {
   coins.forEach((c) => coinAt(c, t));
   if (t > tear) coins.forEach((c) => { if (c.t0 >= 0) { const f = sm(tear, tear + .3, t); c.m.position.z += 1.5 * f; c.m.position.y -= 3 * f * f; } });      // swept off, so the loop starts clean
   const home = sm(tear + .06, DUR - .02, t), push = sm(0, hit, t) * (1 - home), L = printed(t) * PX, big = SPEC.dur > 0 ? on * (1 - lift) : 0;
-  const FAR = Math.max(1, (printed(DUR) * PX) / 5.5), far = lerp(1, FAR, sm(0, .55, (L - 2.6) / Math.max(.1, FAR * 5.5 - 2.6)) * (1 - home));   // a long receipt: the camera backs off as it grows
+  const FAR = Math.max(1, (printed(DUR) * PX) / 5.05), far = lerp(1, FAR, sm(0, .55, (L - 2.6) / Math.max(.1, FAR * 5.05 - 2.6)) * (1 - home));   // a long receipt: the camera backs off as it grows
   const cy = lerp(4.05, 4.0, push), look = lerp(3.92, 3.86, push);
   camera.fov = lerp(30.5, 29.2, push) - 2.4 * on * (t < tear ? 1 : 1 - lift) - .35 * k; camera.position.set(.22 * Math.sin(t * .55) * (1 - home) + .02 * s * Math.sin(t * 90), cy + 1.35 - .5 * big + 1.1 * (far - 1), 13.6 * far); camera.lookAt(0, look - .28 * big + 2.6 * (far - 1), .2); camera.rotation.z += .006 * Math.sin(t * .8) * (1 - home) + .008 * s * (Math.floor(t * 2) % 2 ? 1 : -1); camera.updateProjectionMatrix();
   sign.intensity = 40 * (.75 + .75 * k + .5 * on); sign2.intensity = 26 * (.7 + .9 * s); back.material.color.setScalar(.85 + .3 * k + .18 * on);
