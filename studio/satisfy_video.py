@@ -1153,7 +1153,7 @@ class Video:
         self.scene = {'groove': Groove, 'ferro': Ferro, 'sisyphus': Sisyphus}[self.scene_name](self, r2)
         self.t0, self.t1 = t0, t0 + self.n / FPS
         r3 = random.Random(seed * 11 + 5)                                 # the line's own dice
-        self.line = K.pick('line', ['top', 'none'], r3, weights=[2, 1])
+        self.line = K.pick('line', ['top', 'none'], r3, weights=[3, 1])   # 2 : 1 until 2026-12-22: over 5,000 views with a line on 12 of 29, without on 3 of 20 (p = 0.06)
         bank = lines_bank(); opts = bank.get(self.scene_name, []) + bank.get('*', [])
         self.says = r3.choice(opts) if (self.line == 'top' and opts) else ''
         self.f_line, _ = fit_line(self.says, 'Figtree.ttf', 58, 900, floor=40); self.f_credit = font('DejaVuSansMono-Bold.ttf', 28)
