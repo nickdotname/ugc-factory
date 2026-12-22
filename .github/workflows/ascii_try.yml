@@ -1,0 +1,39 @@
+# Samples of the ASCII / glitch pieces, on pushes to ascii-try only; results go to branch anim-try-out (ascii/).
+name: ascii-try
+on:
+  push:
+    branches: [ascii-try]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {r: cover_ascii, s: cube, song: talk, w: '23,38'}
+          - {r: cover_ascii, s: glass, song: fixation, w: '40,55'}
+          - {r: cover_ascii, s: launch, song: full-ride, w: '40,55'}
+          - {r: cover, s: sorted_scream, song: notta-problem, w: '40,55'}
+          - {r: bytes, s: great_wave, song: suspended, w: '40,55'}
+          - {r: bytes, s: blue_marble, song: talk, w: '23,38'}
+          - {r: cover_ascii, s: tunnel, song: talk, w: '23,38'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: draw
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          (sudo timeout 90 apt-get update -qq && sudo timeout 120 apt-get install -y -qq ffmpeg) >/dev/null 2>&1 || echo "apt is down"
+          pip install -q -r studio/requirements.txt
+          mkdir -p out; K=scene; [ "${{ matrix.r }}" = bytes ] && K=photo
+          CQ_WINDOW=${{ matrix.w }} CQ_KNOBS="{\"$K\":\"${{ matrix.s }}\",\"opener\":\"none\"}" python -W ignore studio/${{ matrix.r }}_video.py studio/songs/${{ matrix.song }} 5 out/${{ matrix.s }}.mp4 2>&1 | grep -v Corrupt
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/ascii" && cp out/* "$RUNNER_TEMP/o/ascii/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "ascii samples (${{ matrix.s }})" && git push -q origin anim-try-out) && break
+            sleep $((RANDOM % 12 + i * 3))
+          done
