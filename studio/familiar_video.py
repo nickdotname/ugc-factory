@@ -8,7 +8,7 @@ pulled wider than in `listen`, the song itself (no device processing), and one s
     python studio/familiar_video.py SONG_DIR SEED OUT.mp4            (CQ_WINDOW="t0,t1")
     python studio/familiar_video.py SONG_DIR SEED SHEET.png --frames 20,140,250
 
-Knobs: set (the place's set), light (night / golden / snow), line (the caption on screen)."""
+Knobs: film (held: that; burst: twelve places on the beat, then one held, 2026-12-21), set (the place's set), light (night / golden / snow), line (the caption on screen)."""
 import json, math, os, random, sys
 import numpy as np
 import soundfile as sf
@@ -85,7 +85,33 @@ class Familiar(L.Video):
             json.dump(j, open(out[:-4] + '.json', 'w'))
 
 
+# ---- film `burst` (2026-12-21): the held rooftop is one dark still for 13 s (57-72% skip). Twelve places nobody has been to and
+# everybody remembers, one a beat, somebody small with their back to us in each, and then it stops in one of them. Drawn by
+# nostalgia.html's `pick` sets (onenight_video.py): a scout's note that a page's 6.6 s run of places did 45K against its usual 9K.
+BURST = ['po_a', 'p_curb', 'ma_a', 'p_porch', 'tr_a', 'p_level', 'th_a', 'ma_b', 'p_flies', 'po_b', 'tr_b', 'p_cook', 'th_b', 'p_all', 'p_sick']
+STOP = ['po_a', 'ma_a', 'th_a', 'tr_a']
+BURST_LINES = [("you've been to one of these", 'this one'), ('which one did you dream about?', 'this one'), ('nobody took you here. you remember it anyway.', 'especially this one'),
+               ('you were small in one of these', 'this one')]
+
+
+def burst(song_dir, seed, t0, out):
+    import onenight_video as N
+    r = random.Random('burst:%d' % seed)
+    with open(os.path.join(song_dir, 'song.json')) as f: song = json.load(f)
+    stop = K.pick('set', STOP, r); a, b = BURST_LINES[r.randrange(len(BURST_LINES))]
+    bt = [x for x in song.get('beat_times') or [] if x >= t0 - .05]
+    if len(bt) < 30: print('not rendered: no beats'); sys.exit(3)
+    t0 = bt[0]; step = 1
+    while bt[step] - bt[0] < .44: step += 1                                   # a place never flashes by faster than ~2 a second
+    cuts = [round(x - t0, 3) for x in bt[::step]][:13]; d = round(cuts[12] + 5.2, 3)
+    names = [n for n in BURST if n != stop]; r.shuffle(names)
+    shots = [dict(t0=cuts[i], t1=round(cuts[i] + 2.75, 3), shot=names[i], line=a) for i in range(12)] + [dict(t0=cuts[12], t1=d, shot=stop, line=b)]
+    sp = dict(mode='pick', duo=K.pick('duo', ['santa', 'elf'], r), song='\u266a %s \u2014 %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')), dur=d, shots=shots, grid=None)
+    N.finish(sp, [('click', c, .35) for c in cuts[1:12]] + [('chime', cuts[12], .6)], song_dir, t0, d, os.path.abspath(out), dict(film='burst', line=a))
+
+
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     w = os.environ.get('CQ_WINDOW'); t0, t1 = (float(x) for x in w.split(',')) if w else (23.0, 47.0)
+    if K.pick('film', ['held', 'burst'], random.Random('film:%d' % seed)) == 'burst': burst(song_dir, seed, t0, out); sys.exit(0)
     Familiar(song_dir, seed, t0, t1).render(out)

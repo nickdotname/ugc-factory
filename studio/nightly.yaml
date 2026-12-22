@@ -27,9 +27,15 @@ targets:
     experiment: true
     per_night: 1
     join: 8
+  - campaign: retro_arcade     # studio/boss_video.py (2026-12-21): a PS2-era boss fight against an alarm clock, a printer, a vending machine, a cart
+    style: boss                # with one bad wheel, a microwave at 2 AM; every beat is a hit, two phases. Paused until Dylan has seen the sample;
+    paused: true               # then it takes one of `listen`'s two slots.
+    per_night: 1
+    join: 24
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
+    dice: {film: {held: 1, burst: 0}}   # burst (2026-12-21): twelve places on the beat, then one held. 0 until Dylan has seen the sample; then held 0, burst 1
     experiment: true
     per_night: 1
     join: 16                   # held 8-16 s of whole bars; under 8 the renderer exits 3
@@ -252,6 +258,7 @@ targets:
   - campaign: nostalgia     # studio/defrag_video.py: a 90s defrag window sorting a drive into a rainbow
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: defrag
+    dice: {look: {rainbow: 2, classic: 1, photo: 0}}   # photo (2026-12-21): the finished drive is a picture (five of our own). New look: 0 until Dylan has seen the sample, then 2
     experiment: true
     per_night: 3   # 2026-12-21: 2 -> 3 (Dylan OK'd: 203 median against the page's 35). 2026-12-20 Muse builder: defrag 202 median (n=3) against dream 47 (n=12) since 12-01: dream's slot comes here. Was 1.
     join: 20
@@ -261,6 +268,7 @@ targets:
     experiment: true
     per_night: 4   # 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
     retire: {voice: ['off']}   # the story is the format: no silent trips
+    dice: {acts: {one: 1, four: 0}}   # four (2026-12-21): four takes, the impossible thing on frame one. 0 until Dylan has seen the sample
     join: 24                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s, up to 24 when the last line needs it (moment_video.PLOT_MAX_DUR): sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
   - campaign: psy_station      # studio/triptake_video.py (2026-12-20): the one-take music video in the page's own sims trip kit, the duo
     audio: instrumental        # dancing through 5-6 of its places (living room, funeral home, classroom, dinner, bedroom, street), a stunt on
@@ -280,8 +288,9 @@ targets:
     per_night: 1              # Live 2026-12-20 (Dylan saw anim-try-out/mind/: "These are strong but let's do some w voiceovers to see what perform better"):
                               # knob voice on/off (Kokoro narrator am_michael, song -15 dB under it). One 70-88 s HyperFrames render (20-30 min).
                               # Vocals in (Dylan prefers vocal layers in new formats); the singer is muted only under the narration.
-    dice: {kind: {mind: 2, drug: 2, mystery: 1}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off (2026-12-20 Dylan: "actual trippy subjects": mind 2 : drug 2 : mystery 1); mystery (2026-12-20): everyday "why does X happen" cases
+    dice: {kind: {mind: 2, drug: 2, mystery: 1}, stage: {cards: 1, room: 0}}   # Instagram limits reach on drug content (studio/post_factreel.py DRUGS): drug 0 turns those topics off (2026-12-20 Dylan: "actual trippy subjects": mind 2 : drug 2 : mystery 1); mystery (2026-12-20): everyday "why does X happen" cases
                               # knob look (sims 2 : stick 1, 2026-12-20): the duo in sims rooms or as big-eyed stick figures
+                              # stage room (2026-12-21): figures and meters stand in the room with the duo, not on a purple card. 0 until Dylan has seen the sample
     join: 100
   - campaign: psy_station     # studio/spirit_video.py (2026-12-20): the duo on their couch talk with a huge spirit face that has
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
@@ -392,6 +401,12 @@ targets:
     # the libraries' tape stock from being booked (src/cli.py _retired_clips).
     per_night: 0               # 1 until 2026-11-29, 3 until 2026-11-27 (4 before, 7 before that)
     join: 40
+  - campaign: nostalgia     # studio/onenight_video.py (2026-12-21): PICK WHERE YOU WAKE UP. Four places in a grid on frame 0, a stake, a count from
+    style: onenight         # three, then each place: two comforts and one quiet wrong detail. Paused until Dylan has seen the sample; then it
+    paused: true            # takes one of `memory`'s two slots (never more posts a day).
+    audio: instrumental
+    per_night: 1
+    join: 46
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-18 (Dylan: "go for it"): Muse's formats in the PS2-look suburb: "POV: you wake up from a nap" (loops) and the POV day arc with camcorder stamps (studio/nostalgia_video.py)
     style: memory
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
