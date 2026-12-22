@@ -15,7 +15,7 @@ carries about its own weight of water; an insect that gets wet is held by it. sl
 distance. switch: 149.6 million km / 299,792 km/s = 499 s, eight minutes and nineteen seconds. hole: with no air, a fall through a
 uniform Earth takes 42 minutes one way and 84 there and back, wherever you start. penny: day n pays 2^(n-1) cents: 16 cents, $5.12, $5,242.88,
 $5,368,709.12; a US cent weighs 2.5 g, so day 30 alone is 1,342 tonnes. storm: sound covers a mile in about 5 s. brake: at New York's
-latitude the ground moves at 1,037 mph x cos 40.7 = 786 mph; 70 million years ago a day was 23 and a half hours (de Winter et
+latitude the ground moves at 1,037 mph x cos 40.7 = 787 mph; 70 million years ago a day was 23 and a half hours (de Winter et
 al., Paleoceanography and Paleoclimatology, 2020)."""
 from blox_stories import S, P, C
 
@@ -181,10 +181,10 @@ STORIES = {
     ]),
     # the world is moving and nobody feels it. Turn: it has been done before. Last line: when
     'brake': dict(counter='HOW FAST WE ARE GOING (MPH)', beats=[
-        ('n', "In this town, there's a lever on the hill. It says *brake*.", [S('hill', C((.8, 2.7, 13.4), (0, 2.1, 1)), pos={'red': [.35, -1.3, 10], 'blue': [2.0, -.4, -40]}, acts={'red': 'look', 'blue': 'point'}, moods={'red': 'worried', 'blue': 'grin'}, props=[P('lever', (0, 0, 1)), P('sign', (0, .62, 2.3), text='BRAKE', w=2.1, h=.75)])], {'n': 786}),
+        ('n', "In this town, there's a lever on the hill. It says *brake*.", [S('hill', C((.8, 2.7, 13.4), (0, 2.1, 1)), pos={'red': [.35, -1.3, 10], 'blue': [2.0, -.4, -40]}, acts={'red': 'look', 'blue': 'point'}, moods={'red': 'worried', 'blue': 'grin'}, props=[P('lever', (0, 0, 1)), P('sign', (0, .62, 2.3), text='BRAKE', w=2.1, h=.75)])], {'n': 787}),
         ('n', "Nobody knew what it was *for*.", [S('hill', C((.6, 2.5, 10.4), (.1, 2.0, 1)), who=['red'], pos={'red': [1.35, -.2, -25]}, acts={'red': 'shrug'}, moods={'red': 'blank'}, props=[P('lever', (0, 0, 1))])], {}),
         ('n', "The ground here is doing almost eight hundred miles an *hour*. So are you. That's why you don't feel it.", [S('town', C((0, 3, 13), (0, 2.4, -4), push=2.4), extras=6, crowdmood='smile'), S('beach', C((-3, 1.4, 11), (0, 3, -10), f2=(3, 1.4, 11)), who=['kim'], pos={'kim': [0, 3, 0]}, acts={'kim': 'cheer'}, moods={'kim': 'grin'})], {}),
-        ('n', "Blue pulled it one *inch*.", [S('hill', C((.8, 2.6, 9.4), (0, 2.1, 1)), who=['blue'], pos={'blue': [1.0, .1, -65]}, acts={'blue': 'carry'}, moods={'blue': 'grin'}, props=[P('lever', (0, 0, 1), v=[-.6, -.35])])], {'n': 776, 'sfx': [('wind', .5)]}),
+        ('n', "Blue pulled it one *inch*.", [S('hill', C((.8, 2.6, 9.4), (0, 2.1, 1)), who=['blue'], pos={'blue': [1.0, .1, -65]}, acts={'blue': 'carry'}, moods={'blue': 'grin'}, props=[P('lever', (0, 0, 1), v=[-.6, -.35])])], {'n': 777, 'sfx': [('wind', .5)]}),
         ('n', "The ground slowed down. We *didn't*.", [S('town', C((0, 2.6, 13), (0, 2, 0)), who=['mail', 'kim'], pos={'mail': [-3, 2, 60, .6], 'kim': [-1, 1, 60, .9]}, go={'mail': [2.6, 2, .3], 'kim': [3.4, 1, .4]}, tilt={'mail': -70, 'kim': -60}, acts={'mail': 'fall', 'kim': 'fall'}, moods={'mail': 'shock', 'kim': 'shock'}, fx='shake', props=[P('car', (-4, 0, -5), to=(4.4, .3, -5), rz=-12), P('couch', (-5, .2, -1.5), to=(3.4, .6, -1.5), rz=-25), P('dog', (-3, 0, 4.4), to=(3.6, .4, 4.4), rz=-20)])], {'sfx': [('crash', .5), ('bark', .9), ('crash', 1.3)]}),
         ('n', "The mayor *loved* it. The days got longer. So did lunch.", [S('kitchen', C((-1.4, 3.4, 7), (0, 2.2, 0)), who=['mayor'], pos={'mayor': [0, -1, 0]}, acts={'mayor': 'hold'}, moods={'mayor': 'grin'}, props=[P('pizza', (-1.4, 1.56, 1.1), s=.9), P('bowl', (1.5, 1.56, 1.1), s=.8), P('pizza', (.1, 1.56, 1.3), s=.7)])], {'n': 760, 'sfx': [('ding', .6)]}),
         ('n', "But I looked it *up*. When the dinosaurs were here, a day was half an hour shorter.", [S('classroom', 'board', who=[], card='A DAY, THEN:|23.5 HOURS'), S('classroom', C((-2.4, 3, 9.4), (0, 2.6, 0)), who=['red'], pos={'red': [-.4, 4, 20]}, moods={'red': 'worried'}, acts={'red': 'point'}, card='A DAY, THEN:|23.5 HOURS')], {}),
