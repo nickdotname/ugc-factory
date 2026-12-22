@@ -151,6 +151,21 @@ _DENIED = re.compile(r"permission|does not exist", re.I)
 #: as the login token can fix.
 _MISSING = re.compile(r"does not exist|missing permissions", re.I)
 
+#: Posts refused in a row, with none answered, before an account's other posts are not asked about in that run: the
+#: refusal is the token's, not the post's (2026-12-21: 464 wasted requests a run on ten such accounts).
+DENIED_TRIES = 3
+
+#: The figures anyone may read of a public professional account (Business Discovery, ``view_count`` for Reels), for an
+#: account whose own token may not read insights. No watch time, skip rate, shares or saves: those need the token.
+_PUBLIC_FIGURES: tuple[tuple[str, str, str], ...] = (
+    ("view_count", "views", "Views"),
+    ("like_count", "reactions", "Reactions"),
+    ("comments_count", "comments", "Comments"),
+)
+PUBLIC_PAGE = 50
+PUBLIC_PAGES = 5
+
+
 def _collaborators(item: Mapping[str, Any]) -> str:
     """The post's collaborators as Instagram takes them: a JSON list of up to
     three usernames, without the @. Empty when there are none."""
@@ -285,6 +300,17 @@ class InstagramPublisher(Publisher):
         #: command reads it to turn a silent "no numbers" into a red job.
         self.insights_denied: dict[str, dict[str, Any]] = {}
         self._last_denial: str | None = None
+        #: Accounts read through Business Discovery this run, by channel id: how many posts got figures that way.
+        self.public_figures_used: dict[str, int] = {}
+        self._public: tuple[str, str] | None = None
+        self._handles: dict[str, str] = {}
+
+    def read_publicly(self, asker_id: str, token: str, handles: Mapping[str, str]) -> None:
+        """Where to read an account's public figures when its own token may not read insights: ``asker_id`` is one of our
+        accounts on a Facebook Page and ``token`` its login token (instagram_basic, instagram_manage_insights,
+        pages_read_engagement); ``handles`` maps channel id to username."""
+        self._public = (asker_id, token)
+        self._handles = {str(k): v for k, v in handles.items() if v}
 
     # ----------------------------------------------------------------- plumbing
 
@@ -424,6 +450,11 @@ class InstagramPublisher(Publisher):
                 for i in self.outbox.for_channel(channel_id, QUEUED, PUBLISHING)
             ) if d
         ]
+
+    def published_since(self, channel_id: str, since: datetime) -> list[datetime]:
+        """When each post this account has sent since then went out."""
+        times = (_parse_dt(i.get("published_at")) for i in self.outbox.for_channel(channel_id, PUBLISHED))
+        return [t for t in times if t is not None and t >= _utc(since)]
 
     def find_scheduled_post(
         self, channel_id: str, scheduled_for: datetime
@@ -848,47 +879,111 @@ class InstagramPublisher(Publisher):
         self._fan_refusals[key] = None
         return {"data": list(body.get("data") or []) + list(fans.get("data") or [])}
 
-    def fetch_post_metrics(self, channel_id: str, limit: int = 200) -> list[PostMetrics]:
-        """Per-post figures for what this account published through here."""
+    def _public_metrics(
+        self, channel_id: str, wanted: Mapping[str, datetime | None]
+    ) -> dict[str, tuple[MetricRow, ...]]:
+        """media id -> views, likes and comments, for the account's own posts in ``wanted`` (media id -> when it went
+        out), as any professional account may read them. Empty when no reader was given or Instagram refuses."""
+        handle = self._handles.get(channel_id)
+        if self._public is None or not handle or not wanted:
+            return {}
+        asker, token = self._public
+        found: dict[str, tuple[MetricRow, ...]] = {}
+        oldest = min((w for w in wanted.values() if w), default=None)
+        names = ",".join(name for name, *_ in _PUBLIC_FIGURES)
+        after = ""
+        for _ in range(PUBLIC_PAGES):
+            media = f"media.limit({PUBLIC_PAGE}){after}{{id,timestamp,{names}}}"
+            try:
+                body = self._call(
+                    "GET", asker,
+                    {"fields": f"business_discovery.username({handle}){{{media}}}"},
+                    token=token,
+                )
+            except PublishError as exc:
+                self._log.warning("instagram_public_figures_unavailable", handle=handle, error=str(exc)[:200])
+                break
+            page = (body.get("business_discovery") or {}).get("media") or {}
+            rows = page.get("data") or []
+            for row in rows:
+                mid = str(row.get("id") or "")
+                if mid in wanted and row.get("view_count") is not None:
+                    found[mid] = tuple(
+                        MetricRow(type=kind, name=label, value=float(row[name]))
+                        for name, kind, label in _PUBLIC_FIGURES if row.get(name) is not None
+                    )
+            cursor = ((page.get("paging") or {}).get("cursors") or {}).get("after")
+            last = _parse_dt(str(rows[-1].get("timestamp") or "").replace("+0000", "+00:00")) if rows else None
+            if not cursor or not rows or len(found) == len(wanted) or (oldest and last and last < oldest):
+                break
+            after = f".after({cursor})"
+        return found
+
+    def fetch_post_metrics(
+        self, channel_id: str, limit: int = 200, since: datetime | None = None
+    ) -> list[PostMetrics]:
+        """Per-post figures for what this account published through here (from ``since`` on, when given).
+
+        A post the token may not read is looked up in the account's public figures instead (``read_publicly``)."""
         self._acting = channel_id
         done = [
             i for i in self.outbox.for_channel(channel_id, PUBLISHED)
             if i.get("media_id")
+            and (since is None or (_parse_dt(i.get("published_at")) or since) >= _utc(since))
         ]
         done.sort(key=lambda i: str(i.get("published_at") or ""), reverse=True)
-        collected: list[PostMetrics] = []
+        done = done[:limit]
+        metrics: dict[str, tuple[MetricRow, ...]] = {}
         denials: list[str] = []
-        for item in done[:limit]:
-            collected.append(PostMetrics(
-                post_id=str(item["id"]),
-                service=Service.INSTAGRAM.value,
-                sent_at=_parse_dt(item.get("published_at")),
-                metrics=self._media_metrics(str(item["media_id"])),
-            ))
+        answered = False
+        for item in done:
+            if not answered and len(denials) >= DENIED_TRIES and (
+                len(denials) >= 3 * DENIED_TRIES or all("(#10)" in d for d in denials)
+            ):
+                break            # the token's refusal, not the posts' ("does not exist" may be a few deleted posts)
+            media_id = str(item["media_id"])
+            metrics[media_id] = self._media_metrics(media_id)
             if self._last_denial:
                 denials.append(self._last_denial)
+            else:
+                answered = True
         self.insights_denied.pop(channel_id, None)
-        if collected and len(denials) == len(collected):
+        self.public_figures_used.pop(channel_id, None)
+        if denials and not answered:
             # Not one post could be read, and every refusal was about
             # permission: the token lacks the insights scope (or the Page role
             # the Insights task). Ten accounts ran blind for a week on a warning.
+            public = self._public_metrics(
+                channel_id, {str(i["media_id"]): _parse_dt(i.get("published_at")) for i in done}
+            )
+            metrics.update(public)
+            if public:
+                self.public_figures_used[channel_id] = len(public)
             code = re.search(r"code (\d+)", denials[0])
             self.insights_denied[channel_id] = {
-                "posts": len(collected),
+                "posts": len(done),
                 "error_class": InvalidPostError.__name__,
                 "graph_code": int(code.group(1)) if code else None,
                 "error": denials[0],
             }
             self._log.warning(
                 "instagram_insights_denied", channel_id_suffix=channel_id[-4:],
-                **self.insights_denied[channel_id],
+                public_figures=len(public), **self.insights_denied[channel_id],
             )
         self._log.info(
             "instagram_post_metrics_fetched",
-            channel_id_suffix=channel_id[-4:], posts=len(collected),
+            channel_id_suffix=channel_id[-4:], posts=len(done),
             requests=self.request_count,
         )
-        return collected
+        return [
+            PostMetrics(
+                post_id=str(item["id"]),
+                service=Service.INSTAGRAM.value,
+                sent_at=_parse_dt(item.get("published_at")),
+                metrics=metrics.get(str(item["media_id"]), ()),
+            )
+            for item in done
+        ]
 
     def fetch_metrics(
         self, channel_id: str, start: datetime, end: datetime
