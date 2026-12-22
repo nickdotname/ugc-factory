@@ -248,7 +248,17 @@
       "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -291,7 +301,17 @@
       "first_comment": "music: Hair of the Dog · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -334,7 +354,17 @@
       "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -430,7 +460,17 @@
       "first_comment": "🎧 Fixation – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -473,7 +513,17 @@
       "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -516,7 +566,17 @@
       "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -559,7 +619,17 @@
       "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -602,7 +672,17 @@
       "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -645,7 +725,17 @@
       "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -688,7 +778,17 @@
       "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -731,10 +831,20 @@
       "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "ascii_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-22T12:50:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
