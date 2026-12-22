@@ -35,7 +35,7 @@ jobs:
             r illusion 6 suspended 40,55 stage_dancer '{"kind":"shadow","shape":"dancer","stage":"lit"}'
           fi
           ls -la out
-      - name: publish to the anim-try-out branch (plain git: no API calls)
+      - name: publish to the anim-try-out branch by plain git
         run: |
           ls out/*.mp4 >/dev/null 2>&1 || exit 1
           for i in 1 2 3 4 5 6; do
