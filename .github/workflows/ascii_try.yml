@@ -13,7 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {r: cover_ascii, s: cube, song: talk, w: '23,38'}
           - {r: cover_ascii, s: glass, song: fixation, w: '40,55'}
+          - {r: bytes, s: great_wave, song: suspended, w: '40,55'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,3 +33,6 @@ jobs:
             mkdir -p "$RUNNER_TEMP/o/ascii" && cp out/* "$RUNNER_TEMP/o/ascii/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "ascii samples (${{ matrix.s }})" && git push -q origin anim-try-out) && break
             sleep $((RANDOM % 12 + i * 3))
           done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'ascii-${{ matrix.s }}', path: out, retention-days: 5}
