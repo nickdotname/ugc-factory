@@ -1,0 +1,62 @@
+# The storytellers' readings (studio/narrator.py), on pushes to story-voice-try only. Results go to anim-try-out (storyvoice/).
+name: story-voice-try
+on:
+  push:
+    branches: [story-voice-try]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {packs: '${{ steps.p.outputs.packs }}', refs: '${{ steps.p.outputs.refs }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          echo "packs=$(python3 -c "import json;print(json.dumps([l.strip() for l in open('try_packs.txt') if l.strip()]))")" >> "$GITHUB_OUTPUT"
+          ls studio/voices/ref/*.flac >/dev/null 2>&1 && echo "refs=have" >> "$GITHUB_OUTPUT" || echo "refs=make" >> "$GITHUB_OUTPUT"
+  refs:
+    needs: plan
+    if: needs.plan.outputs.refs == 'make'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 espeak-ng
+          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "kokoro>=0.9" soundfile numpy
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+          python studio/narrator.py --refs
+          mkdir -p out && cp studio/voices/ref/*.flac out/
+          bash publish_try.sh storyvoice_ref
+      - uses: actions/upload-artifact@v4
+        with: {name: refs, path: studio/voices/ref}
+  read:
+    needs: [plan, refs]
+    if: always() && needs.plan.result == 'success' && needs.refs.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        pack: ${{ fromJson(needs.plan.outputs.packs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.refs == 'make'
+        with: {name: refs, path: studio/voices/ref}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          (sudo timeout 90 apt-get update -qq && sudo timeout 120 apt-get install -y -qq ffmpeg) >/dev/null 2>&1 || echo "apt is down"
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile pyyaml pillow chatterbox-tts librosa faster-whisper || echo "pip trouble"
+          mkdir -p out
+          for p in ${{ matrix.pack }}; do python -u studio/narrator.py --read $p out 2>&1 | grep -v "it/s\|WARNING" | tee -a out/$p.log.txt; done
+          bash publish_try.sh storyvoice
