@@ -12,15 +12,24 @@ jobs:
   plates:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 200
+    timeout-minutes: 300
     strategy: {fail-fast: false, matrix: {job: "${{ fromJSON(needs.plan.outputs.m) }}"}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.13'}
       - run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 ffmpeg
           pip -q install bpy==5.3.1
           python studio/signs/plates.py ${{ matrix.job.scene }} out/${{ matrix.job.scene }} --scale ${{ matrix.job.scale }} --spp ${{ matrix.job.spp }} --frames ${{ matrix.job.frames }} | tail -5
-      - uses: actions/upload-artifact@v4
-        with: {name: "${{ matrix.job.name }}", path: out}
+      - name: publish
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          D=culture/${{ matrix.job.name }}; S=${{ matrix.job.scene }}
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/$D"; cp out/$S/meta.json "$RUNNER_TEMP/o/$D/"
+            for f in out/$S/*.png; do ffmpeg -v error -y -i $f -q:v 1 -pix_fmt yuvj444p "$RUNNER_TEMP/o/$D/$(basename ${f%.png}).jpg"; done
+            (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "culture $D" && git push -q origin anim-try-out) && break
+            sleep $((RANDOM % 15 + i * 4))
+          done
