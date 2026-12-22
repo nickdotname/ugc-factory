@@ -1025,7 +1025,7 @@ Short 3D game-style scenes from open-source templates (MIT, artemnovitckii/claud
 `studio/bassspot_video.py` (not `spot`, which is zoom.into.art's spot-the-difference). After @thebasstheory.co "WHERE'S THE BEST SPOT FOR BASS?": two speakers and a DJ box over a floor heat map, two chibi dancers walk from a cold spot (A / WEAKER BASS) to the hottest (B / FOUND IT.), ten-step meter. The map is the song's own bass note (strongest 30-160 Hz peak of the stretch) from two speakers with one bounce off each wall (2D image sources); the label gives note and Hz. The sound follows the lead dancer: the master split at 150 Hz, the low part turned down by up to 14 dB where the field is weak, so the bass audibly arrives at B. Knobs: room (club, basement, hall), ask. **2026-12-21:** whole from frame 0 to the end, the credit on the bottom line; the label says the map is simulated and names the note only within 25 cents.
 
 
-## places (sonic.dancer, 2026-12-22, paused)
+## places (sonic.dancer, live 2026-12-22)
 `studio/places_video.py`. After a reel Dylan sent (@vrtonung, one song through five headphones, 19K likes): the song never stops and every two bars you hear it from somewhere else: a phone's speaker, the car outside, next door at 2 am, the club bathroom, someone else's earbuds, under water, and last the studio (the pay-off, loudest). Places instead of brands. The line on screen is the filter's own response; the sound is an equaliser, a decaying-noise room, width and drive, and the frame says "simulated". Every place keeps 250-900 Hz so it is heard on a phone. Knobs: `order` (subject), `ask` (last line).
 
 

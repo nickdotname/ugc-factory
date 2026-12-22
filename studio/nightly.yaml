@@ -366,7 +366,7 @@ targets:
   - campaign: earth_data     # studio/drain_video.py (2026-12-22): the oceans drained in 3D
     style: drain
     audio: instrumental
-    paused: true               # until Dylan has seen the samples; then it takes one of `duel`'s four slots
+    # live 2026-12-22: one of `duel`'s four slots (Dylan asked for the song's name as the title, then "we can merge these all")
     experiment: true
     per_night: 1
     join: 30
@@ -439,7 +439,7 @@ targets:
     join: 18
   - campaign: vintage_archive     # @sonic.dancer (was vintage.media.archive, 2026-12-18 Dylan: "turn vintage media archive into a music theory based one"):
     style: feel                   # which beat do you feel? (studio/feel_video.py, after @thebasstheory.co)
-    per_night: 2
+    per_night: 1   # 2 until 2026-12-22 (places)
     join: 16
   - campaign: vintage_archive     # @sonic.dancer: where's the best spot for bass? (studio/bassspot_video.py, after @thebasstheory.co)
     style: bassspot
@@ -447,7 +447,7 @@ targets:
     join: 16
   - campaign: vintage_archive     # @sonic.dancer: the same song from seven places (studio/places_video.py, after a reel Dylan sent 2026-12-22)
     style: places
-    paused: true                  # until Dylan has seen the sample; then it takes one of feel's two slots
+    # live 2026-12-22 (Dylan: "we can merge these all"): one of feel's two slots
     experiment: true
     per_night: 1
     join: 32
@@ -455,7 +455,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel
     experiment: true
-    per_night: 4   # 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
+    per_night: 3   # 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
     join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
