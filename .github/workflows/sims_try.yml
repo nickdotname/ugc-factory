@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7]
+        part: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,25 +26,25 @@ jobs:
           bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
           sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
           pip install -q -r requirements.txt -r studio/requirements.txt
-          bash studio/animkit/setup.sh
+          python studio/earthdata.py pull || true
       - name: render
         run: |
           mkdir -p out
           n=0
           while IFS='|' read -r style seed song win name knobs; do
-            n=$((n + 1)); [ $((n % 8)) = ${{ matrix.part }} ] || continue
+            n=$((n + 1)); [ $((n % 4)) = ${{ matrix.part }} ] || continue
             start=$(date +%s)
             HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) CQ_KNOBS="$knobs" CQ_WINDOW=$win python studio/${style}_video.py studio/songs/$song $seed out/$name.mp4 < /dev/null 2>&1 | tail -8 || true
             echo "$name render seconds: $(( $(date +%s) - start ))" | tee out/$name.time.txt
           done <<'LIST'
-          sinksort|5|talk|23,45|sinksort_talk|{"palette":"neon"}
-          sinksort|8|hair-of-the-dog|40,62|sinksort_dog|{"palette":"candy"}
-          downhill|5|talk|23,45|downhill_ice|{"peak":"ice","palette":"candy"}
-          downhill|11|fixation|30,52|downhill_dusk|{"peak":"dusk","palette":"neon"}
-          mazerun|9|suspended|30,52|maze3d_suspended|{"size":"17","palette":"neon"}
-          mazerun|14|full-ride|40,62|maze3d_full|{"size":"21","palette":"arcade"}
-          dominoes|5|talk|23,45|dominoes_talk|{"palette":"spectrum"}
-          dominoes|7|evil-close-quarters|40,62|dominoes_evil|{"palette":"heat"}
+          fits|5|talk|23,45|fits_africa|{"host":"africa","inks":"pop"}
+          fits|6|fixation|30,52|fits_australia|{"host":"australia","inks":"cool"}
+          timing|5|talk|30,50|timing_blackout|{"test":"blackout","palette":"night"}
+          timing|6|fixation|30,50|timing_band|{"test":"band","palette":"aurora","crowd":"robots"}
+          timing|7|talk|30,50|timing_catch|{"test":"catch","palette":"night"}
+          marblerace|5|talk|23,45|marblerace_talk|{"palette":"midnight"}
+          stopit|6|evil-close-quarters|30,46|stopit_neon|{"world":"neon","mode":"three","opener":"none","credit":"none"}
+          track|6|talk|23,39|track_sun|{"subject":"sun","palette":"night","ink":"rainbow","credit":"persistent"}
           LIST
           ls -la out
       - name: publish to the anim-try-out branch
