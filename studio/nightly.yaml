@@ -736,7 +736,8 @@ targets:
     # 2026-12-19: the walker (point-light, towards you or away) is the page's lead format by the reference standard measured
     # from the niche's top reels, rebuilt to it (12-17 s, question at 0 s, a flip on a beat 4-5 s in, a closing line;
     # captions/illusion-walker.txt). One slot a night is a walker; one stays the learner's. Take `walker: 1` out to undo.
-    mix: {kind: {'cloud|shadow': 3, ames: 1, walker: 1}}
+    # walker 1 -> 2 (2026-12-21), from the learner's two free picks: 3 of 7 went past 2,300 (5,931 and 6,380 the page's best) against 22% of the style.
+    mix: {kind: {'cloud|shadow': 3, ames: 1, walker: 2}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
