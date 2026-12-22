@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Subway Maintenance \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "it looks random until the line comes round\n\ud83c\udfa7 Subway Maintenance \u2013 @close__quarters #dataviz #datavisualization #earth #space #maps",
+  "channel_id": "17841434102536869",
+  "cover_at_ms": 7000,
+  "created_at": "2026-12-22T13:07:29.645324+00:00",
+  "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
+  "id": "igo-4f3aa8f6-2f09-49e1-85e8-bec7dccf3e6e",
+  "scheduled_for": "2026-12-22T18:41:40-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-22/6664c6f0-5255-4e4e-963e-fbd0e040259d.mp4",
+  "video_volume": null
+}
