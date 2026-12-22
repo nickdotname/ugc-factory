@@ -831,13 +831,13 @@ targets:
     retire: {scene: [pendulum, chladni]}   # 2026-12-16: Dylan approved rake (and soapfilm); pendulum and chladni read too small on a phone, kept off until improved
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 2   # 2026-12-22 Muse builder: 1 -> 2, soapfilm's slot (sandart 1,607 / 3,319 / 2,251, n=3).
     join: 24
   - campaign: petri_dish    # a soap film's real thin-film colours, swirled on the beat, then it pops (studio/soapfilm_video.py)
     style: soapfilm
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-22 Muse builder: 294 / 1,104 / 244 (n=3), the page's floor beside satisfy 2,770 and sandart 2,251: off, its slot to sandart. Was 1.
     join: 24
   - campaign: petri_dish    # 2026-12-21: a clay cane sliced on the beat; every slice is the next frame of the picture inside it (studio/cane_video.py)
     style: cane             # paused until Dylan has seen the sample. When un-pausing: cane: 1 in campaigns/petri_dish/config.yaml style_quota, from soapfilm's 1 (294, skipped 67%, n=1)
@@ -926,7 +926,9 @@ targets:
     # since 12-07 only paths passed 1,500. Two of three a night are paths. chalk and mono never carried a post (paths in
     # chalk 160), and no video with the typed opener has passed 250 since 12-07.
     mix: {topic: {paths: 2}}
-    retire: {theme: [chalk, mono], opener: [typed]}
+    # 2026-12-22 Muse builder: sorts 141 / 222 / 534 / 142 / 147 / 157 since 12-15 (old stock still booking) against paths 1,378-1,669
+    # on 7 of 8: the sorting race leaves, and its unbooked clips with it (cli._retired_clips).
+    retire: {theme: [chalk, mono], opener: [typed], topic: [sorts]}
     per_night: 2               # 5 until 2026-11-26
     join: 30
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
@@ -941,7 +943,9 @@ targets:
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
-    per_night: 2            # "comment the square" line (no engagement bait). He saw the sample.
+    per_night: 3            # "comment the square" line (no engagement bait). He saw the sample.
+    # 2026-12-22 Muse builder: 2 -> 3. 8bit.tests' per-post views are readable now: oddone 2,282 median (n=11, none under 405) with
+    # 88,282 / 40,274 / 20,066 / 14,793, the page's four biggest; tests8 1,287 on its last 10. posts_per_day 7 -> 8.
     join: 16
   - campaign: pixel_tests   # 2026-12-20: PAUSE ON THE KICK (studio/kickgame_video.py), after a reel Dylan sent: the party only has sound
     style: kickgame         # on the song's real kicks; levels every bar / faster / traps; the win held on the last downbeat, loops.
