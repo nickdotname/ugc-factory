@@ -1,5 +1,5 @@
 name: culture-try
-on: {push: {branches: [culture-try]}}
+on: {push: {branches: [culture-signs-try]}}
 permissions: {contents: write}
 jobs:
   plan:
