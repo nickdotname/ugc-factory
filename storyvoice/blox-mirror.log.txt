@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.35 words/s  pitch [101, 172, 235]  = 6.51  (50 s)  In this town, your mirror is one hour ahead. Spinach. Bad hair. You see it coming, you just can't stop it. My brother Blue saw a broken bed, so he slept on the floor. It fell on him.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.05 words/s  pitch [101, 164, 214]  = 6.59  (43 s)  In this town, your mirror is one hour ahead. Spinach! Bad hair! You see it coming, you just can't stop it. My brother Blue saw a broken bed, so he slept on the floor. It fell on him.
+   narrator 0  heard 1.00  4.69 words/s  pitch [102, 124, 199]  = 6.18  (34 s)  This morning, I looked in the mirror, and nobody was there. I had one hour, I gave Blue my dog, I told him he's my best friend, I told him who broke his guitar.
+   narrator 1  heard 0.99  4.34 words/s  pitch [110, 153, 221]  = 6.31  (38 s)  This morning I looked in the mirror, and nobody was there. I had one hour, I gave Lou my dog. I told him he's my best friend. I told him who broke his guitar.
+   narrator 0  heard 1.00  3.13 words/s  pitch [103, 138, 231]  = 6.53  (29 s)  One minute left, and Blue goes, Let's get pizza! Oh! The bathroom was empty, because I was at pizza.
+   narrator 1  heard 1.00  2.55 words/s  pitch [116, 160, 237]  = 6.15  (34 s)  One minute left. And Blue goes, Let's get pizza! Oh! The bathroom was empty. Because I was at pizza.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  2.70 words/s  pitch [98, 125, 218]  = 6.81  (17 s)  So, who broke my what?
+   blue 1  heard 1.00  2.80 words/s  pitch [103, 153, 204]  = 6.69  (17 s)  So, who broke my what?
+   narrator 0  heard 1.00  4.46 words/s  pitch [106, 140, 189]  = 6.20  (19 s)  I looked at the mirror on the wall. In one hour, I'm wearing a cast.
+   narrator 1  heard 1.00  4.76 words/s  pitch [112, 172, 218]  = 6.14  (19 s)  I looked at the mirror on the wall. In one hour, I'm wearing a cast.
+   narrator 2  heard 1.00  4.53 words/s  pitch [95, 172, 221]  = 6.43  (19 s)  I looked at the mirror on the wall. In one hour, I'm wearing a cast.
+blox-mirror: 5 paragraphs, 30 s, worst heard 0.99

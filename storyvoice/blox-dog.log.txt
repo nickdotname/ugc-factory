@@ -1,0 +1,26 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.26 words/s  pitch [99, 127, 195]  = 6.40  (35 s)  In this town, your dog can talk for one minute a year. Last year, he used it all on the word squirrel. This year, we wrote questions. We cooked. We held a meeting.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.73 words/s  pitch [102, 193, 258]  = 6.32  (32 s)  In this town, your dog can talk. For one minute a year, last year he used it all on the word squirrel. This year we wrote questions. We cooked, we held a meeting.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   elder 0  heard 1.00  2.18 words/s  pitch [77, 141, 149]  = 6.67  (12 s)  squirrel
+   elder 1  heard 0.29  2.10 words/s  pitch [0, 0, 0]  = 1.71  (12 s)  Thrill.
+   narrator 0  heard 1.00  1.88 words/s  pitch [90, 165, 191]  = 6.76  (10 s)  Biscuit, please.
+   narrator 1  heard 0.78  1.53 words/s  pitch [280, 282, 286]  = 4.72  (10 s)  Skit, please.
+   elder 0  heard 1.00  1.41 words/s  pitch [87, 197, 398]  = 6.82  (18 s)  squirrel, squirrel, squirrel
+   elder 1  heard 1.00  1.37 words/s  pitch [398, 398, 398]  = 5.96  (18 s)  squirrel, squirrel, squirrel
+   narrator 0  heard 1.00  4.21 words/s  pitch [90, 123, 208]  = 6.58  (13 s)  Three seconds left, he looked at the ceiling.
+   narrator 1  heard 1.00  4.12 words/s  pitch [143, 208, 258]  = 6.39  (13 s)  Three seconds left, he looked at the ceiling.
+   elder 0  heard 0.90  3.15 words/s  pitch [75, 126, 201]  = 6.10  (20 s)  Oh, the man in the attics is high.
+   elder 1  heard 1.00  3.17 words/s  pitch [75, 117, 156]  = 6.61  (19 s)  Oh, the man in the attic says, hi.
+   narrator 0  heard 1.00  4.08 words/s  pitch [118, 188, 281]  = 6.65  (21 s)  Blue always said the footsteps were the pipes. He can't tell us anything else until next year.
+   narrator 1  heard 0.96  4.07 words/s  pitch [117, 151, 218]  = 6.20  (21 s)  Blue always set the footsteps where the pipes. He can't tell us anything else until next year.
+blox-dog: 7 paragraphs, 22 s, worst heard 1.00

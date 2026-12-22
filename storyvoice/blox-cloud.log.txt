@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 0.99  4.05 words/s  pitch [112, 162, 215]  = 6.43  (36 s)  in this town when you're sad it rains, only on you. And a cloud never goes away, it just moves to somebody else. I had mine all spring, people cross the street."
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 0.99  4.25 words/s  pitch [107, 169, 239]  = 6.49  (34 s)  in this town. When you're sad, it rains. Only on you. And a cloud never goes away. It just moves to somebody else. I had mine all spring. People cross the street?"
+   narrator 0  heard 1.00  4.14 words/s  pitch [101, 143, 214]  = 6.54  (39 s)  Then, one morning it was gone. I ran around like an idiot. My brother Blue moved into the basement. He said he liked the quiet. His shoes were always wet. So I opened the door.
+   narrator 1  heard 1.00  4.62 words/s  pitch [105, 174, 228]  = 6.32  (35 s)  Then, one morning it was gone. I ran around like an idiot. My brother Blue moved into the basement. He said he liked the quiet. His shoes were always wet, so I opened the door.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.37 words/s  pitch [65, 103, 166]  = 6.84  (13 s)  It's only water.
+   blue 1  heard 1.00  2.49 words/s  pitch [94, 147, 172]  = 6.61  (14 s)  It's only water.
+   narrator 0  heard 0.99  4.17 words/s  pitch [86, 161, 234]  = 6.53  (39 s)  Give it back. He wouldn't. So I sat down under it. It rained half as hard on two. Then Mrs. Kim came down. By Friday it was the whole street. You could barely feel it."
+   narrator 1  heard 0.98  4.64 words/s  pitch [130, 193, 258]  = 6.08  (34 s)  of it back. He wouldn't. So I sat down under it. It rains half as hard on two. Then Mrs. Kim came down. By Friday, it was the whole street. You could barely feel it."
+blox-cloud: 4 paragraphs, 26 s, worst heard 0.99

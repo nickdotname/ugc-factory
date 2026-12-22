@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.64 words/s  pitch [106, 151, 224]  = 6.72  (48 s)  In this town, if nobody says your name for a day, you disappear, so every morning my brother Blue says all of them. All 212. It takes him three hours. It's embarrassing. Yesterday he lost his voice.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.48 words/s  pitch [91, 134, 197]  = 6.39  (41 s)  In this town, if nobody says your name for a day, you disappear, so every morning my brother Blue says all of them, all 212. It takes him three hours, it's embarrassing. Yesterday, he lost his voice.
+   narrator 0  heard 1.00  3.38 words/s  pitch [91, 146, 225]  = 6.68  (54 s)  I know four names. By noon, half the street was gone. So I ran. Every house. Every door. What's your name? Nobody had ever asked them. One minute to midnight, 211. Everyone was back. And nobody had said mine.
+   narrator 1  heard 1.00  3.84 words/s  pitch [105, 191, 245]  = 6.77  (47 s)  I know four names. By noon, half the street was gone. So I ran. Every house, every door. What's your name? Nobody had ever asked them. One minute to midnight, 211. Everyone was back. And nobody had said mine.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 0.67  2.01 words/s  pitch [99, 144, 171]  = 4.55  (13 s)  RID
+   blue 1  heard 1.00  2.28 words/s  pitch [82, 143, 157]  = 6.66  (11 s)  Red.
+   narrator 0  heard 1.00  3.75 words/s  pitch [145, 171, 209]  = 6.37  (11 s)  He'd been saving his voice.
+   narrator 1  heard 1.00  4.15 words/s  pitch [99, 169, 263]  = 6.84  (10 s)  He'd been saving his voice.
+blox-hello: 4 paragraphs, 25 s, worst heard 1.00

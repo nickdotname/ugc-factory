@@ -1,0 +1,30 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.92 words/s  pitch [101, 141, 218]  = 6.67  (41 s)  In this town, secrets are heavy. The mayor fell through his own floor. I can't keep one, so I float. My brother Blue holds the string he always has. This year, he started leaving cracks.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.41 words/s  pitch [128, 187, 225]  = 6.21  (39 s)  In this town, secrets are heavy. The mayor fell through his own floor. I can't keep one, so I float. My brother Blue holds the string he always has. This year, he started leaving cracks.
+   narrator 0  heard 1.00  4.18 words/s  pitch [99, 199, 211]  = 6.53  (17 s)  He broke the porch. He broke the bus. What are you hiding?
+   narrator 1  heard 1.00  4.51 words/s  pitch [118, 197, 240]  = 6.31  (16 s)  He broke the porch. He broke the bus. What are you hiding?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  2.23 words/s  pitch [86, 129, 150]  = 6.56  (12 s)  Nothing.
+   blue 1  heard 1.00  2.18 words/s  pitch [194, 202, 205]  = 6.06  (12 s)  Nothing.
+   narrator 0  heard 1.00  5.63 words/s  pitch [116, 151, 199]  = 5.58  (11 s)  He went in up to his knees.
+   narrator 1  heard 0.74  5.99 words/s  pitch [105, 117, 194]  = 3.91  (11 s)  He went and knocked to his knees.
+   narrator 2  heard 1.00  5.57 words/s  pitch [113, 210, 219]  = 5.73  (11 s)  He went in up to his knees.
+   narrator 3  heard 1.00  4.87 words/s  pitch [156, 187, 205]  = 5.69  (12 s)  He went in up to his knees.
+   blue 0  heard 1.00  3.63 words/s  pitch [104, 135, 167]  = 6.31  (24 s)  If I tell you I get light, then who holds the string?
+   blue 1  heard 1.00  3.32 words/s  pitch [105, 135, 171]  = 6.48  (25 s)  If I tell you I get light, then who holds the string?
+   narrator 0  heard 1.00  4.70 words/s  pitch [86, 117, 204]  = 6.34  (19 s)  So that night, I got a secret of my own, it's a small one, but I'm standing.
+   narrator 1  heard 0.95  4.99 words/s  pitch [112, 142, 224]  = 5.78  (19 s)  But that night, I got a secret of my own. It's a small one, but I'm standing.
+   blue 0  heard 1.00  3.42 words/s  pitch [0, 0, 0]  = 6.00  (14 s)  What is it?
+   blue 1  heard 1.00  5.07 words/s  pitch [129, 194, 249]  = 6.66  (13 s)  What is it?
+   narrator 0  heard 1.00  1.76 words/s  pitch [96, 123, 125]  = 6.27  (8 s)  Nothing.
+   narrator 1  heard 1.00  1.94 words/s  pitch [90, 127, 154]  = 6.54  (8 s)  nothing.
+blox-heavy: 8 paragraphs, 24 s, worst heard 1.00
