@@ -67,11 +67,11 @@ accounts:
   names: [tests8_ig]
 
 posting:
-  posts_per_day: 7 # 2026-12-20: + 1 kickgame (pause on the kick, Dylan approved). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 3 tests + 2 `oddone` (one in the grid breaks the rule; Dylan saw the sample). 3 since docs/brain/reviews/2026-11-26
+  posts_per_day: 8 # 2026-12-22 Muse builder: + 1 oddone (2,282 median, n=11; the page's four biggest posts). 2026-12-20: + 1 kickgame (pause on the kick, Dylan approved). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 3 tests + 2 `oddone` (one in the grid breaks the rule; Dylan saw the sample). 3 since docs/brain/reviews/2026-11-26
   cover_at_sec: 0.5        # the grid cover: the test's title card ("COUNT THE FLASHES"), never the answer (src/cover.py)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
-  max_buffer_queue: 14   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
+  max_buffer_queue: 16   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
@@ -165,7 +165,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {kickgame: 1, tests8: 3, oddone: 2, timing: 1}   # 2026-12-15: the new format gets two slots a day beside the three tests
+  style_quota: {kickgame: 1, tests8: 3, oddone: 3, timing: 1}   # 2026-12-22: oddone 2 -> 3   # 2026-12-15: the new format gets two slots a day beside the three tests
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

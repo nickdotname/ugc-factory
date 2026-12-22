@@ -142,11 +142,13 @@ def test_wired_as_live_experiments():
         assert len(mine) == 1, style
         t = mine[0]
         assert t['campaign'] == 'petri_dish' and not t.get('paused') and t['trial'] is True and t['experiment'] is True      # live 2026-12-16 (Dylan saw the samples)
-        assert t['per_night'] == 1
+    # 2026-12-22 Muse builder: soapfilm off (294 median, n=3), its slot to sandart (2,251)
+    per = {t['style']: t['per_night'] for t in cfg['targets'] if t.get('style') in ('sandart', 'soapfilm')}
+    assert per == {'sandart': 2, 'soapfilm': 0}
     sand = next(t for t in cfg['targets'] if t.get('style') == 'sandart')
     assert set(sand['retire']['scene']) == {'pendulum', 'chladni'}                     # rake only until the other two read on a phone
     q = yaml.safe_load(open(os.path.join(REPO, 'campaigns', 'petri_dish', 'config.yaml')))['selection']['style_quota']
-    assert q['sandart'] == 1 and q['soapfilm'] == 1
+    assert q['sandart'] == 2 and 'soapfilm' not in q   # a 0 in style_quota would end the quota loop (cli._quota_picks breaks)
     import opener
     for style in ('sandart', 'soapfilm'):
         assert opener.menu(style)[0] == 'none' and len(opener.menu(style)) >= 3
