@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:39:36.023830Z",
+  "generated_at": "2026-12-22T17:03:17.339845Z",
   "items": [
     {
       "id": "d36a3242-a199-409b-9544-d7c15f178503",
@@ -329,114 +329,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "35c35a95-416f-40d3-ba59-d1a9fd7f2484",
-      "scheduled_for": "2026-12-22T12:55:00-05:00",
-      "rendered_at": "2026-12-22T09:37:58.996928Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-22/35c35a95-416f-40d3-ba59-d1a9fd7f2484.mp4",
-      "caption": "the k in the code is the kick drum\n🎧 Hair of the Dog – @close__quarters #creativecoding #mathart #algorithmicart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.428,
-        "anchor_y": 0.391,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Hair of the Dog by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5a6db3f7-65b8-45a0-8ec8-ae710f823f19",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T19:01:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a8c63824-5df4-4d5d-9f28-ce54b8eec73b",
-      "scheduled_for": "2026-12-22T14:08:20-05:00",
-      "rendered_at": "2026-12-22T11:39:36.023830Z",
-      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-22/a8c63824-5df4-4d5d-9f28-ce54b8eec73b.mp4",
-      "caption": "pause on the code. it's short enough to copy.\ncode art · generative art · python art · math art\n🎧 Prologue: Before – @close__quarters #creativecoding #generativeart #mathart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.43,
-        "anchor_y": 0.734,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "tinycode_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-56d4c042-1dee-475c-90bf-598ae948a07f",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T20:15:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
