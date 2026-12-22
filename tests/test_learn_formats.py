@@ -11,7 +11,7 @@ BAIT = re.compile(r"\b(comment|tag a|tag your|like this|follow|share this|save t
 
 def test_new_formats_wait_for_a_sample():
     cfg = yaml.safe_load((REPO / 'studio' / 'nightly.yaml').read_text())
-    for style, camp in (('flight', 'museum_zoom'), ('detail', 'museum_zoom'), ('math3d', 'toon_edits'), ('portrait', 'circle_atlas')):
+    for style, camp in (('flight', 'museum_zoom'), ('detail', 'museum_zoom'), ('math3d', 'toon_edits'), ('portrait', 'circle_atlas'), ('pentip', 'circle_atlas')):
         ts = [t for t in cfg['targets'] if t['style'] == style]
         assert len(ts) == 1 and ts[0]['campaign'] == camp and ts[0]['per_night'] == 1
         bank = (REPO / 'campaigns' / camp / 'captions' / (style + '.txt')).read_text()
