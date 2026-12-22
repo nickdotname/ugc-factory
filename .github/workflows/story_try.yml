@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 200
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 5
       matrix:
         job: ${{ fromJSON(needs.plan.outputs.jobs) }}
     steps:
@@ -46,24 +46,8 @@ jobs:
           python -c "import sys; sys.path.insert(0, 'studio'); import voice; [voice.warm(v) for v in '${{ matrix.job.voices }}'.split()]; print('voices ready')"
       - name: make
         env:
-          CQ_KNOBS: ${{ matrix.job.knobs }}
-          CQ_WINDOW: ${{ matrix.job.win }}
-          CMD: ${{ matrix.job.cmd }}
-          NAME: ${{ matrix.job.name }}
+          ITEMS: ${{ toJSON(matrix.job.items) }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p out snaps; export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) O=out/$NAME
-          start=$(date +%s); eval "timeout 11000 $CMD" 2>&1 | tail -40 | tee out/$NAME.log.txt
-          d=$(grep -o '/tmp/[^ ]*snaps' out/$NAME.log.txt | tail -1); [ -n "$d" ] && [ -d "$d" ] && cp "$d"/* snaps/ 2>/dev/null
-          if ls snaps/* >/dev/null 2>&1; then python sheet_try.py snaps out/$NAME.jpg; fi
-          echo "seconds: $(( $(date +%s) - start ))" >> out/$NAME.log.txt
-          f=out/$NAME.mp4; if [ -f "$f" ]; then ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 "$f" >> out/$NAME.log.txt; ffmpeg -hide_banner -nostats -i "$f" -af ebur128=peak=true -f null - 2>&1 | tail -14 >> out/$NAME.log.txt; fi
-          ls -la out
-      - name: publish
-        if: always()
-        run: |
-          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5 6 7 8 9 10; do
-            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-            mkdir -p "$RUNNER_TEMP/o/story" && cp out/* "$RUNNER_TEMP/o/story/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "story samples (${{ matrix.job.name }})" && git push -q origin anim-try-out) && break
-            sleep $((RANDOM % 20 + i * 4))
-          done
+          export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)
+          python -u run_try.py
