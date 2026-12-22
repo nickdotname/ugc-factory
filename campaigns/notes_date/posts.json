@@ -52,49 +52,163 @@
       "post_id": "igo-379c95d7-3d7d-40d8-b8a5-3911733d9bb8",
       "service": "instagram",
       "sent_at": "2026-12-19T17:39:43.556913Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 121.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "date_ig",
-      "fetched_at": "2026-12-22T02:46:05.351663Z"
+      "fetched_at": "2026-12-22T04:47:44.332175Z"
     },
     "igo-e9f2796a-5854-44e6-abc4-bf710b366316": {
       "post_id": "igo-e9f2796a-5854-44e6-abc4-bf710b366316",
       "service": "instagram",
       "sent_at": "2026-12-19T23:12:41.409934Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 135.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "date_ig",
-      "fetched_at": "2026-12-22T02:46:05.351663Z"
+      "fetched_at": "2026-12-22T04:47:44.332175Z"
     },
     "igo-f3a854dc-543a-4f50-8c93-d42f54bfe851": {
       "post_id": "igo-f3a854dc-543a-4f50-8c93-d42f54bfe851",
       "service": "instagram",
       "sent_at": "2026-12-20T17:06:38.214908Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 139.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 6.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "date_ig",
-      "fetched_at": "2026-12-22T02:46:05.351663Z"
+      "fetched_at": "2026-12-22T04:47:44.332175Z"
     },
     "igo-c2a53a5f-8a87-43cd-9c8b-afe5d2668b8f": {
       "post_id": "igo-c2a53a5f-8a87-43cd-9c8b-afe5d2668b8f",
       "service": "instagram",
       "sent_at": "2026-12-20T22:36:35.792300Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 135.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "date_ig",
-      "fetched_at": "2026-12-22T02:46:05.351663Z"
+      "fetched_at": "2026-12-22T04:47:44.332175Z"
     },
     "igo-4e9a1abd-5311-4c79-b88d-c6c749941bad": {
       "post_id": "igo-4e9a1abd-5311-4c79-b88d-c6c749941bad",
       "service": "instagram",
       "sent_at": "2026-12-21T17:07:08.751929Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 123.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "date_ig",
-      "fetched_at": "2026-12-22T02:46:05.351663Z"
+      "fetched_at": "2026-12-22T04:47:44.332175Z"
     },
     "igo-cddc41f7-1df3-4fe6-8470-acd18c59eea9": {
       "post_id": "igo-cddc41f7-1df3-4fe6-8470-acd18c59eea9",
       "service": "instagram",
       "sent_at": "2026-12-21T22:37:20.658052Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 123.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "date_ig",
-      "fetched_at": "2026-12-22T02:46:05.351663Z"
+      "fetched_at": "2026-12-22T04:47:44.332175Z"
     }
   }
 }
