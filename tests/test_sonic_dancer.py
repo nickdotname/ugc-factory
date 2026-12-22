@@ -57,3 +57,13 @@ def test_frame_zero_is_the_whole_page():
     for R in (F.Run, B.Run):
         run = R(song, 5, 40.0); a, b, z = (run.picture(i) for i in (0, 40, run.n - 1))
         assert (a > 200).mean() > 0.8 * (b > 200).mean() > 0 and (z > 200).mean() > 0.7 * (b > 200).mean()   # it opened and closed on black
+
+
+def test_the_two_dancers_take_turns():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cairocffi'); pytest.importorskip('librosa')
+    import feel_video as F
+    run = F.Run(str(REPO / 'studio' / 'songs' / 'talk'), 5, 40.0)
+    at = lambda share: run.picture(int(np.searchsorted(run.bpos, run.nb * share)))[700:1200].astype(int).max(2)
+    left = lambda p: (p[:, 90:520] > 150).sum(); right = lambda p: (p[:, 650:990] > 150).sum()
+    both, a, b = at(.12), at(.42), at(.67)
+    assert left(a) > 5 * right(a) and right(b) > 5 * left(b) and min(left(both), right(both)) > 200
