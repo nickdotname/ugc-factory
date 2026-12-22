@@ -93,7 +93,7 @@ ACCENTS = ['rgb', 'blocks', 'none']
 TONES = ['natural', 'thermal', 'mono', 'duotone', 'xray', 'night']
 TONE_ODDS = [6, 1, 1, 0, 1, 2]                             # natural first; duotone only when nightly forces it
 MODES = ['transition', 'bed', 'full']
-MODE_ODDS = [1, 0, 4]                                     # full since 2026-12-08 (the reference pages: the mosh is the picture); bed only when forced (the band)
+MODE_ODDS = [1, 0, 2]                                     # full 2 : 1 since 2026-12-21 (skip rate: full median 76%, n=8, transition 58%, n=14; views level). 1 : 4 before: full since 2026-12-08 (the reference pages: the mosh is the picture); bed only when forced (the band)
 FULL_CLEAN = 21                                            # frames of plain picture before a `full` video starts to melt (0.7 s)
 TRANSITION = 15                                            # frames a cut melts for in mode `transition` (0.5 s)
 MIN_SHOT, FIRST_SHOT = 60, 90                              # frames: no shot under 2 s, the first at least 3 s
@@ -103,7 +103,9 @@ TITLE_FRAMES = 60                                          # the opener's name i
 NAMES = [(r'artemis ii', 'Artemis II launch, NASA'), (r'antares', 'Antares launch, NASA'),
          (r'titan ii', 'NOAA-M on a Titan II, NASA'), (r'galileo flyby', 'Earth seen by Galileo, 1990'),
          (r'earth views from the international space station|earth day 2017', 'Earth from the space station, NASA'),
-         (r'earth from orbit', 'Earth from orbit, NASA'), (r'aurora time lapse', 'Aurora over Alaska, NASA')]
+         (r'earth from orbit', 'Earth from orbit, NASA'), (r'aurora time lapse', 'Aurora over Alaska, NASA'),
+         (r'olympics on the', 'Games on the space station, NASA'), (r'saturn v', 'Saturn V launch, NASA'), (r'gemini xii', 'Gemini 12, 1966, NASA'),
+         (r'final space shuttle', 'The last shuttle crew, NASA'), (r'expedition 65', 'Earth from the space station, NASA')]
 # Films in the library that are not material for this account, found by looking at every clip (2026-11-24): presenters
 # and talking heads, explainer graphics with captions, sponsor films (brand logos, a car-company cartoon mascot), a
 # slaughterhouse, ribbon-cuttings with officials, the escalator of a living politician's tower, broadcaster logos.
@@ -111,7 +113,8 @@ SKIP_TITLE = re.compile(r'space station live|space to ground|space zinnias|asked
                         r'uncovering winter|airborne cold weather|forest dynamics|forest fires or game|golden escalator|'
                         r'beef rings the bell|coach for cinderella|achievement usa|roll-oh|wood chopping|radio transmitter|'
                         r'inauguration|dedication|highway 101 opening|cargo ship backup|earth at night seen from space|'
-                        r'marine snow|nexans|shortest escalators|your fire department|aurora 7|earth from outer space|sounding rocket', re.I)
+                        r'marine snow|nexans|shortest escalators|your fire department|aurora 7|earth from outer space|sounding rocket|'
+                        r'arctic sea ice|icesat|moon phase and libration|remembers apollo|ksc-07', re.I)     # 2026-12-21: charts, dates and captions burned into the picture (three of the last four posts opened on one), and a server room
 SKIP_ASSET = {'78c9f9f1aa71d547.mp4', 'b746123e96794085.mp4',      # Artemis II: the crew with their names on screen
               '1720051a1fa6d2a8.mp4'}                              # NASA Earth from Orbit 2012: ozone map with dates
 QW, QH = W // 4, H // 4                                            # motion is measured at quarter size

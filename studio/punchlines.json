@@ -1,5 +1,5 @@
 {
- "about": "Song-as-punchline moments for the notes pages (studio/punchline_video.py). Each moment is a sung line (text exactly as in the song's lines.json, from its first word at `t` to `t_end`, the next word or the line's end) and the on-screen setups, per page, that it answers. `hit` is the line's first sung attack measured in the vocal stem (the nearest onset to the word's lines.json time + lead, never more than 100 ms off); `window` is the default audio window (the hit 3.0 s in, 1.5 s after the line); the renderer moves the start so the hit lands at its own cue (`min_cue`: at least this much of the song before the line, so its setup line is heard). Only lines that pass studio/sync_check.py (their section passes and the line is trusted). `explicit`: the window's audio has swears, drugs or sex in it (fine on these pages; recorded). Pages: her (crying.in.trader.joes), him (grip.tape.thoughts), date (situationship.notes), college (dining.hall.philosopher). No band or song name on screen, no asks.",
+ "about": "Song-as-punchline moments for the notes pages (studio/punchline_video.py). Each moment is a sung line (text exactly as in the song's lines.json, from its first word at `t` to `t_end`, the next word or the line's end) and the on-screen setups, per page, that it answers. `hit` is the line's first sung attack measured in the vocal stem (the nearest onset to the word's lines.json time + lead, never more than 100 ms off); `window` is the default audio window (the hit 2.6 s in, 1.5 s after the line); the renderer moves the start so the hit lands at its own cue (`min_cue`: at least this much of the song before the line, so its setup line is heard). Only lines that pass studio/sync_check.py (their section passes and the line is trusted). `explicit`: the window's audio has swears, drugs or sex in it (fine on these pages; recorded). Pages: her (crying.in.trader.joes), him (grip.tape.thoughts), date (situationship.notes), college (dining.hall.philosopher). No band or song name on screen, no asks.",
  "lead": 0.04,
  "moments": [
   {
@@ -10,7 +10,7 @@
    "t_end": 26.14,
    "hit": 23.754,
    "window": [
-    20.75,
+    21.15,
     27.64
    ],
    "explicit": true,
@@ -25,16 +25,16 @@
    },
    "setups": {
     "college": [
-     "my parents: you have a job, why are you always broke\nme:",
-     "work study at 8am, the function at 11pm. i call it balance"
+     "my parents: why are you always broke\nme:",
+     "8am shift, 11pm function"
     ],
     "him": [
-     "clocked out at 6, at the ledge by 6:15. the only schedule i've ever kept",
-     "my boss asking why i never pick up the late shift"
+     "clocked out at 6, at the ledge by 6:15",
+     "my boss: can you stay late\nme:"
     ],
     "her": [
-     "pov: you worked a double and you're still going out",
-     "me after a 10 hour shift promising myself a quiet night in"
+     "pov: you worked a double and still went out",
+     "me: tonight i'm staying in\nalso me:"
     ]
    }
   },
@@ -46,7 +46,7 @@
    "t_end": 135.88,
    "hit": 133.706,
    "window": [
-    130.71,
+    131.11,
     137.38
    ],
    "explicit": false,
@@ -61,12 +61,12 @@
    },
    "setups": {
     "college": [
-     "pov: 2am on the library's quiet floor and the exam is at 9",
-     "my friends posting the party on their stories while i'm"
+     "2am, library, exam at 9",
+     "everyone's at the party. meanwhile me:"
     ],
     "him": [
-     "she said she likes smart guys so now i'm",
-     "board's in the closet till finals are over. current status:"
+     "she likes smart guys so now i'm",
+     "board's in the closet till finals are over"
     ]
    }
   },
@@ -78,7 +78,7 @@
    "t_end": 183.31,
    "hit": 180.506,
    "window": [
-    177.51,
+    177.91,
     184.81
    ],
    "explicit": true,
@@ -95,12 +95,12 @@
    },
    "setups": {
     "him": [
-     "she says i'm just a friend but somewhere on her phone",
-     "she left me on read but i know for a fact"
+     "she told her friends i'm \"just some guy\"",
+     "left on read but i know"
     ],
     "her": [
-     "the confidence of a man i've talked to twice:",
-     "the guy i ghosted in october, still telling his friends"
+     "the confidence of a man i've ghosted twice:",
+     "a man i kissed once, in 2023:"
     ]
    }
   },
@@ -112,7 +112,7 @@
    "t_end": 171.47,
    "hit": 169.082,
    "window": [
-    166.08,
+    166.48,
     172.97
    ],
    "explicit": true,
@@ -128,11 +128,11 @@
    },
    "setups": {
     "him": [
-     "the 40th try on the same kickflip and the curb is winning",
-     "security kicked us out of the third spot today and my homie is"
+     "40th try. same trick. same curb",
+     "kicked out of our third spot today"
     ],
     "college": [
-     "me in the group project chat when nobody has done their slide"
+     "nobody's done their slides and it's due tonight"
     ]
    }
   },
@@ -144,7 +144,7 @@
    "t_end": 100.49,
    "hit": 96.833,
    "window": [
-    93.83,
+    94.23,
     101.99
    ],
    "explicit": true,
@@ -161,14 +161,14 @@
    },
    "setups": {
     "her": [
-     "my intrusive thoughts the second i close my eyes",
-     "every embarrassing thing i said in 7th grade at 3am:"
+     "every thought i avoided all day, at 3am",
+     "the thing i said in 7th grade:"
     ],
     "college": [
-     "my unfinished assignments the moment i lie down"
+     "my assignments the second i lie down"
     ],
     "him": [
-     "the trick i bailed on today, replaying all night like"
+     "the trick i bailed on today:"
     ]
    }
   },
@@ -180,7 +180,7 @@
    "t_end": 109.39,
    "hit": 107.833,
    "window": [
-    104.83,
+    105.23,
     110.89
    ],
    "explicit": true,
@@ -195,15 +195,15 @@
    },
    "setups": {
     "him": [
-     "skate season's over and the indoor park is 40 minutes away. my december:",
-     "everyone asking why i stopped posting clips"
+     "the boys: you skating today\nme:",
+     "why i stopped skating in december:"
     ],
     "college": [
-     "the email i didn't send my professor about why i skipped the 9am",
-     "pov: the walk from your dorm to the dining hall in december"
+     "why i skipped the 9am:",
+     "the dining hall is four minutes away"
     ],
     "her": [
-     "reasons i cancelled plans:\n1. i'm tired\n2. i'm broke\n3."
+     "her: come out tonight\nme:"
     ]
    }
   },
@@ -215,7 +215,7 @@
    "t_end": 169.69,
    "hit": 167.857,
    "window": [
-    164.86,
+    165.26,
     171.19
    ],
    "explicit": true,
@@ -231,13 +231,13 @@
    "setups": {
     "him": [
      "she asked why i never text back",
-     "the boys asking where i've been for two weeks"
+     "the boys: where have you been\nme:"
     ],
     "college": [
-     "my advisor asking why i'm failing two classes"
+     "my advisor: you're failing two classes\nme:"
     ],
     "date": [
-     "what he'll say when i ask why he went quiet for 9 days"
+     "nine days of silence and his excuse is"
     ]
    }
   },
@@ -249,7 +249,7 @@
    "t_end": 21.29,
    "hit": 18.535,
    "window": [
-    15.54,
+    15.94,
     22.79
    ],
    "explicit": false,
@@ -265,14 +265,14 @@
    },
    "setups": {
     "college": [
-     "friendsgiving in a dorm with one microwave and seven people",
+     "one dorm microwave, seven people, no plates",
      "couldn't afford the flight home so"
     ],
     "him": [
-     "one pizza, six of us on the curb after the session"
+     "one pizza, six of us, one curb"
     ],
     "her": [
-     "my girls and a rotisserie chicken on my bedroom floor"
+     "my girls, my bedroom floor, one rotisserie chicken"
     ]
    }
   },
@@ -284,7 +284,7 @@
    "t_end": 64.49,
    "hit": 60.906,
    "window": [
-    57.91,
+    58.31,
     65.99
    ],
    "explicit": true,
@@ -299,15 +299,15 @@
    },
    "setups": {
     "him": [
-     "she liked my post from three years ago at 1am",
-     "she says she doesn't care but she watched my story four minutes after i posted it"
+     "she liked my post from 2022 at 1am",
+     "\"i don't even think about him\""
     ],
     "date": [
-     "me knowing his mom's birthday, his ex's dog and his 2019 haircut",
-     "accidentally liked his cousin's wedding photo while"
+     "me, knowing his mom's birthday and his ex's dog",
+     "accidentally liked his cousin's wedding photo"
     ],
     "her": [
-     "deep in his tagged photos at 2am with a shaking thumb"
+     "2am, three years deep, thumb shaking"
     ]
    }
   },
@@ -319,7 +319,7 @@
    "t_end": 80.95,
    "hit": 77.717,
    "window": [
-    74.72,
+    75.12,
     82.45
    ],
    "explicit": true,
@@ -335,11 +335,11 @@
    },
    "setups": {
     "college": [
-     "my roommate who keeps the dorm at 80 degrees\nme:",
-     "the one thing my roommate and i will never agree on"
+     "my roommate: it's freezing in here\nme:",
+     "why nobody touches our thermostat"
     ],
     "him": [
-     "my mom yelling about the thermostat\nme, who pays for nothing:"
+     "my mom: who touched the thermostat\nme:"
     ]
    }
   },
@@ -351,7 +351,7 @@
    "t_end": 18.49,
    "hit": 15.906,
    "window": [
-    12.91,
+    13.31,
     19.99
    ],
    "explicit": true,
@@ -367,14 +367,14 @@
    },
    "setups": {
     "him": [
-     "told her not to try the drop-in. she tried the drop-in",
-     "my homie's girl asking why he's on crutches again"
+     "told her not to try the drop-in",
+     "why's he on crutches again\nme:"
     ],
     "her": [
-     "my group chat after i said 'i'm not texting him' and texted him"
+     "my best friend when i text him anyway"
     ],
     "date": [
-     "my best friend explaining to the group chat why i'm at his place again"
+     "my best friend, finding out i'm at his place"
     ]
    }
   },
@@ -386,7 +386,7 @@
    "t_end": 43.09,
    "hit": 39.927,
    "window": [
-    36.93,
+    37.33,
     44.59
    ],
    "explicit": true,
@@ -402,14 +402,14 @@
    },
    "setups": {
     "college": [
-     "sunday 9am brunch after a saturday that never ended",
-     "my plan for the morning after the darty:"
+     "slept two hours. brunch is at 9",
+     "the morning after the darty:"
     ],
     "her": [
-     "mimosas at 10am because last night isn't over yet"
+     "mimosas at 10am because we're not done"
     ],
     "him": [
-     "morning after the party and the boys are already at the spot"
+     "the boys, 7am, after that party:"
     ]
    }
   },
@@ -421,7 +421,7 @@
    "t_end": 25.53,
    "hit": 23.261,
    "window": [
-    20.26,
+    20.66,
     27.03
    ],
    "explicit": true,
@@ -437,14 +437,14 @@
    },
    "setups": {
     "her": [
-     "him on the 'easy' hike i picked, red in the face, saying he's chilling",
-     "my boyfriend pretending he's not dying on the stairs to my apartment"
+     "him, on the \"easy\" hike, bright red",
+     "my boyfriend after the stairs to my apartment"
     ],
     "him": [
-     "me pushing my board up the hill i said was 'nothing'"
+     "me halfway up the hill i called \"nothing\""
     ],
     "college": [
-     "the walk to my 8am from the other side of campus"
+     "the walk to my 8am"
     ]
    }
   },
@@ -456,7 +456,7 @@
    "t_end": 59.67,
    "hit": 55.954,
    "window": [
-    52.95,
+    53.35,
     61.17
    ],
    "explicit": true,
@@ -472,8 +472,8 @@
    },
    "setups": {
     "college": [
-     "the 12 page paper is due at midnight. it's 9pm. i have the title",
-     "my professor: you've had three weeks for this\nme:"
+     "12 pages due at midnight. it's 9",
+     "professor: you've had three weeks\nme:"
     ],
     "her": [
      "my to-do list at 4pm on a sunday"
@@ -488,7 +488,7 @@
    "t_end": 49.85,
    "hit": 48.234,
    "window": [
-    45.23,
+    45.63,
     51.35
    ],
    "explicit": false,
@@ -503,14 +503,14 @@
    },
    "setups": {
     "her": [
-     "i didn't do anything productive today",
-     "he didn't text back so i'm going to bed early"
+     "got nothing done today",
+     "he didn't text back"
     ],
     "date": [
-     "it ended before it even had a name"
+     "it ended before it had a name"
     ],
     "college": [
-     "got a c on the midterm i stayed up all night for"
+     "stayed up all night for a c"
     ]
    }
   },
@@ -522,7 +522,7 @@
    "t_end": 181.69,
    "hit": 179.583,
    "window": [
-    176.58,
+    176.98,
     183.19
    ],
    "explicit": false,
@@ -538,12 +538,12 @@
    },
    "setups": {
     "her": [
-     "to the friend who's been here since middle school",
-     "no matter where we all end up"
+     "to the friend i've had since middle school",
+     "wherever we all end up"
     ],
     "date": [
      "we didn't work out but",
-     "it's over and i'd still do it all again because"
+     "i'd do the whole thing again because"
     ]
    }
   },
@@ -555,7 +555,7 @@
    "t_end": 142.73,
    "hit": 141.537,
    "window": [
-    138.54,
+    138.94,
     144.23
    ],
    "explicit": true,
@@ -570,11 +570,11 @@
    },
    "setups": {
     "her": [
-     "what i need after a bad day isn't advice. it's",
-     "my love language is honestly so simple:"
+     "i don't need advice. i need",
+     "things that would fix me:"
     ],
     "date": [
-     "i don't need flowers or a paragraph. i need"
+     "i don't need flowers. i need"
     ]
    }
   },
@@ -586,7 +586,7 @@
    "t_end": 109.69,
    "hit": 106.597,
    "window": [
-    103.6,
+    104.0,
     111.19
    ],
    "explicit": true,
@@ -602,15 +602,15 @@
    },
    "setups": {
     "date": [
-     "we never dated. we never even kissed. and yet",
-     "the talking stage lasted three weeks and the grieving has lasted three months"
+     "we never even kissed",
+     "a three week talking stage. three months later:"
     ],
     "her": [
-     "crying over a man i went on zero dates with",
-     "me grieving the future i planned with a guy from my 10am"
+     "crying over a man i never dated",
+     "he has a girlfriend. i had our wedding planned"
     ],
     "college": [
-     "the guy from my lecture switched seats and"
+     "my lecture crush switched his seat"
     ]
    }
   },
@@ -622,7 +622,7 @@
    "t_end": 143.28,
    "hit": 140.399,
    "window": [
-    137.4,
+    137.8,
     144.78
    ],
    "explicit": true,
@@ -639,13 +639,13 @@
    "setups": {
     "date": [
      "he looked at me across the party once",
-     "we've been texting for a week and i'm already sick about it"
+     "we've been texting for a week"
     ],
     "her": [
-     "he said 'hey' in the lecture hall and"
+     "he said \"hey\" in the elevator"
     ],
     "him": [
-     "she sat next to me on the curb for ten minutes and"
+     "she sat next to me on the curb"
     ]
    }
   },
@@ -657,7 +657,7 @@
    "t_end": 85.21,
    "hit": 83.197,
    "window": [
-    80.2,
+    80.6,
     86.71
    ],
    "explicit": false,
@@ -672,11 +672,11 @@
    },
    "setups": {
     "date": [
-     "'wyd' at 2am after four days on delivered",
-     "the 'u up' text after a week of silence. no thanks"
+     "\"wyd\" after four days on delivered",
+     "the \"u up\" after a week of nothing"
     ],
     "her": [
-     "dating in your 20s is just a guy who 'doesn't know what he wants'"
+     "another guy who \"doesn't know what he wants\""
     ]
    }
   },
@@ -688,7 +688,7 @@
    "t_end": 194.25,
    "hit": 191.919,
    "window": [
-    188.92,
+    189.32,
     195.75
    ],
    "explicit": false,
@@ -703,11 +703,11 @@
    },
    "setups": {
     "him": [
-     "my dad when i said i'm taking a year off to skate",
-     "my uncle at thanksgiving when i said i'm filming a part"
+     "my dad, watching me film a skate part",
+     "my uncle, every single thanksgiving:"
     ],
     "college": [
-     "my family when i said i'm switching to a music major"
+     "told my family i switched to music"
     ]
    }
   },
@@ -719,7 +719,7 @@
    "t_end": 179.94,
    "hit": 177.865,
    "window": [
-    174.87,
+    175.27,
     181.44
    ],
    "explicit": true,
@@ -734,11 +734,11 @@
    },
    "setups": {
     "college": [
-     "the email i send my professor every thursday",
-     "the sun came out and the whole quad is outside"
+     "the email my professor gets every thursday",
+     "first warm day of the year"
     ],
     "her": [
-     "my 9am when the bed is this warm"
+     "my 9am vs this warm bed"
     ]
    }
   },
@@ -750,7 +750,7 @@
    "t_end": 144.51,
    "hit": 140.51,
    "window": [
-    137.51,
+    137.91,
     146.01
    ],
    "explicit": true,
@@ -767,8 +767,8 @@
    },
    "setups": {
     "date": [
-     "whole day together, he paid for lunch, then at 11pm",
-     "we're not dating, we just do everything couples do except the part i want"
+     "he paid for lunch. it's 11pm now",
+     "so what are you two\nus:"
     ],
     "her": [
      "my situationship summed up:"
@@ -783,7 +783,7 @@
    "t_end": 134.69,
    "hit": 130.972,
    "window": [
-    127.97,
+    128.37,
     136.19
    ],
    "explicit": false,
@@ -798,14 +798,14 @@
    },
    "setups": {
     "her": [
-     "three talking stages, two almosts and an ex who still watches my stories",
-     "me deleting the dating app for the sixth time"
+     "three talking stages. zero boyfriends",
+     "deleting the app for the sixth time"
     ],
     "date": [
-     "my roster went 0 for 4 this month"
+     "my roster went 0 for 4"
     ],
     "him": [
-     "she picked the guy with the car. the board and i have each other"
+     "she picked the guy with the car"
     ]
    }
   },
@@ -818,7 +818,7 @@
    "hit": 51.014,
    "min_cue": 3.3,
    "window": [
-    48.01,
+    48.41,
     55.93
    ],
    "explicit": false,
@@ -833,14 +833,14 @@
    },
    "setups": {
     "her": [
-     "my best friend after she ate my leftovers again",
-     "my sister borrowing my top without asking for the 400th time"
+     "she ate my leftovers again",
+     "my sister, wearing my top right now:"
     ],
     "him": [
-     "my oldest homie after he snaked my line"
+     "my oldest homie just snaked my line"
     ],
     "college": [
-     "my hometown best friend who ended up at the same school as me"
+     "my best friend, using my towel again:"
     ]
    }
   },
@@ -852,7 +852,7 @@
    "t_end": 79.49,
    "hit": 71.883,
    "window": [
-    68.88,
+    69.28,
     80.99
    ],
    "explicit": false,
@@ -868,14 +868,14 @@
    },
    "setups": {
     "her": [
-     "new city, new friends, and the high school group chat is still going",
-     "my college friends meeting my hometown friends for the first time"
+     "new city, same group chat",
+     "my college friends just met my hometown friends"
     ],
     "college": [
-     "freshman year friends vs the ones who've known me since kindergarten"
+     "my freshman year friends met my home friends"
     ],
     "him": [
-     "new crew at the park but i'll always call my first skate buddy"
+     "new crew. still call my first skate buddy"
     ]
    }
   },
@@ -887,7 +887,7 @@
    "t_end": 31.73,
    "hit": 28.381,
    "window": [
-    25.38,
+    25.78,
     33.23
    ],
    "explicit": false,
@@ -903,14 +903,14 @@
    },
    "setups": {
     "him": [
-     "the homie talking trash about my kickflip and he can't even ollie",
-     "he challenged me to a game of skate in front of everyone"
+     "he can't ollie and he's talking about my kickflip",
+     "he called me out in front of everyone"
     ],
     "her": [
-     "when the group chat starts roasting me at midnight"
+     "the group chat's roasting me at midnight"
     ],
     "college": [
-     "my roommate who started the passive aggressive sticky note war"
+     "my roommate left a sticky note. so did i"
     ]
    }
   },
@@ -923,7 +923,7 @@
    "hit": 74.344,
    "min_cue": 1.6,
    "window": [
-    71.34,
+    71.74,
     76.59
    ],
    "explicit": false,
@@ -938,17 +938,17 @@
    },
    "setups": {
     "date": [
-     "the guy who held the door at the coffee shop for two seconds",
-     "the bartender called me 'trouble' once and"
+     "he held the door for two seconds",
+     "the bartender called me \"trouble\" once"
     ],
     "her": [
-     "the guy on the train reading an actual paper book"
+     "he was reading an actual paper book"
     ],
     "college": [
-     "the guy in the back of my 10am who brings a thermos"
+     "he brings a thermos to our 10am"
     ],
     "him": [
-     "the girl at the skatepark who landed a heelflip in jeans"
+     "she landed a heelflip in jeans"
     ]
    }
   },
@@ -960,7 +960,7 @@
    "t_end": 61.86,
    "hit": 59.64,
    "window": [
-    56.64,
+    57.04,
     63.36
    ],
    "explicit": false,
@@ -977,8 +977,8 @@
    },
    "setups": {
     "him": [
-     "the boys filmed the whole clip and i rolled in after",
-     "me arriving at the session when everyone's packing up"
+     "they filmed the whole thing without me",
+     "me, arriving as everyone's packing up"
     ],
     "college": [
      "me walking into my 9am at 9:40"
@@ -993,7 +993,7 @@
    "t_end": 45.81,
    "hit": 43.799,
    "window": [
-    40.8,
+    41.2,
     47.31
    ],
    "explicit": false,
@@ -1008,11 +1008,11 @@
    },
    "setups": {
     "him": [
-     "me trying to land a trick after five hours at the park",
+     "hour five. one more try",
      "my legs on the 80th try"
     ],
     "college": [
-     "me trying to go out after three exams in one week"
+     "three exams this week and she says \"bars?\""
     ]
    }
   },
@@ -1024,7 +1024,7 @@
    "t_end": 29.23,
    "hit": 27.58,
    "window": [
-    24.58,
+    24.98,
     30.73
    ],
    "explicit": false,
@@ -1039,14 +1039,14 @@
    },
    "setups": {
     "date": [
-     "he texted 'miss u' and i don't even have him saved",
-     "pov: a 'hey stranger' from a number you deleted"
+     "\"miss you\" from a number i don't have",
+     "pov: \"hey stranger\""
     ],
     "her": [
-     "the guy from saturday texting 'last night was fun'"
+     "saturday's guy: last night was fun\nme:"
     ],
     "college": [
-     "me replying to the guy from the party who 'had the best time'"
+     "party guy: had the best time\nme:"
     ]
    }
   },
@@ -1058,7 +1058,7 @@
    "t_end": 18.45,
    "hit": 16.417,
    "window": [
-    13.42,
+    13.82,
     19.95
    ],
    "explicit": true,
@@ -1073,11 +1073,11 @@
    },
    "setups": {
     "date": [
-     "he blocked me in march and just liked my story",
-     "my ex after he saw me glowing at the party"
+     "he blocked me in march",
+     "my ex after he saw me glowing"
     ],
     "her": [
-     "the 'i hope we can still be friends' text two months later"
+     "\"i hope we can still be friends\""
     ]
    }
   },
@@ -1089,7 +1089,7 @@
    "t_end": 35.99,
    "hit": 33.083,
    "window": [
-    30.08,
+    30.48,
     37.49
    ],
    "explicit": false,
@@ -1105,11 +1105,11 @@
    },
    "setups": {
     "date": [
-     "him at 1am: you're different\nme, who knows better:",
-     "he said 'text me when you get home' and i already know how this ends"
+     "him at 1am: you're different\nme:",
+     "\"text me when you get home\" he said"
     ],
     "her": [
-     "the 2am 'i miss you' he'll pretend he never sent"
+     "his 2am \"i miss you\""
     ]
    }
   },
@@ -1121,7 +1121,7 @@
    "t_end": 73.2,
    "hit": 70.322,
    "window": [
-    67.32,
+    67.72,
     74.7
    ],
    "explicit": true,
@@ -1138,14 +1138,14 @@
    },
    "setups": {
     "her": [
-     "i replied 'haha' six times and he's still going",
-     "the guy who keeps asking for my number after i said i have a boyfriend (i don't)"
+     "i've replied \"haha\" six times",
+     "told him i have a boyfriend. he said \"and\""
     ],
     "college": [
-     "my roommate's boyfriend who's been on our couch since september"
+     "my roommate's boyfriend, on our couch since september:"
     ],
     "date": [
-     "left him on read three times and he just double texted 'hello??'"
+     "on read three times and he sends \"hello??\""
     ]
    }
   },
@@ -1157,7 +1157,7 @@
    "t_end": 106.63,
    "hit": 102.708,
    "window": [
-    99.71,
+    100.11,
     108.13
    ],
    "explicit": false,
@@ -1173,14 +1173,14 @@
    },
    "setups": {
     "her": [
-     "me at brunch giving a 40 minute update on a man i met twice",
-     "my friends after i said 'okay quick story'"
+     "me at brunch about a man i met twice",
+     "\"ok quick story\""
     ],
     "college": [
-     "me in office hours when the professor asks one question"
+     "me after doing one page of the reading"
     ],
     "him": [
-     "me telling the story of my slam for the tenth time"
+     "me telling the slam story again"
     ]
    }
   },
@@ -1192,7 +1192,7 @@
    "t_end": 108.99,
    "hit": 106.661,
    "window": [
-    103.66,
+    104.06,
     110.49
    ],
    "explicit": false,
@@ -1207,11 +1207,11 @@
    },
    "setups": {
     "him": [
-     "she asked 'what are we' at 1am",
-     "she said 'do whatever you want' and i know better"
+     "she asked \"what are we\" at 1am",
+     "\"do whatever you want\" she said"
     ],
     "date": [
-     "him after i texted 'we need to have a conversation'"
+     "him, reading my \"can you call me real quick\""
     ]
    }
   },
@@ -1223,7 +1223,7 @@
    "t_end": 48.35,
    "hit": 44.751,
    "window": [
-    41.75,
+    42.15,
     49.85
    ],
    "explicit": true,
@@ -1239,15 +1239,15 @@
    },
    "setups": {
     "her": [
-     "new hair, new playlist, blocked his number",
-     "i'm in my villain era and the bangs are not up for discussion"
+     "new hair. new playlist. blocked him",
+     "the bangs are staying"
     ],
     "date": [
-     "pov: you finally deleted his number and stopped checking his story",
-     "after the breakup i'm moving different"
+     "pov: you finally deleted his number",
+     "he misses the old me"
     ],
     "him": [
-     "she left and i got new bearings"
+     "she left. i got new bearings"
     ]
    }
   },
@@ -1259,7 +1259,7 @@
    "t_end": 114.45,
    "hit": 112.483,
    "window": [
-    109.48,
+    109.88,
     115.95
    ],
    "explicit": true,
@@ -1274,11 +1274,11 @@
    },
    "setups": {
     "him": [
-     "my mom asking why my grades dropped",
-     "the boys asking why i haven't been to the park all week"
+     "my mom: what happened to your grades\nme:",
+     "she said i'm bad at texting"
     ],
     "college": [
-     "my advisor asking why i dropped to 12 credits"
+     "advisor: twelve credits?\nme:"
     ]
    }
   },
@@ -1290,7 +1290,7 @@
    "t_end": 133.39,
    "hit": 130.879,
    "window": [
-    127.88,
+    128.28,
     134.89
    ],
    "explicit": true,
@@ -1305,14 +1305,14 @@
    },
    "setups": {
     "date": [
-     "his dating profile prompt: 'looking for my partner in crime'",
-     "found out he's on the apps while he's 'not ready for a relationship'"
+     "looking for \"my partner in crime\"",
+     "he's \"not ready\" but he's on the apps"
     ],
     "her": [
-     "my friend made me look at my ex's new dating profile"
+     "she showed me my ex's new profile"
     ],
     "him": [
-     "my homie's dating profile is all fish pics"
+     "homie's profile: six photos, all fish"
     ]
    }
   },
@@ -1324,7 +1324,7 @@
    "t_end": 85.53,
    "hit": 83.087,
    "window": [
-    80.09,
+    80.49,
     87.03
    ],
    "explicit": true,
@@ -1339,11 +1339,11 @@
    },
    "setups": {
     "her": [
-     "3am and my brain is replaying something i said in class",
-     "me trying to sleep after one coffee at 6pm"
+     "3am, replaying something i said in 2019",
+     "me after one coffee at 6pm"
     ],
     "college": [
-     "2am in finals week, four tabs open and the room next door is having a party"
+     "finals week. four tabs. roommate on speaker"
     ]
    }
   }

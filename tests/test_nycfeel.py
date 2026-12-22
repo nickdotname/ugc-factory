@@ -131,9 +131,9 @@ def test_registered():
     nyc = {t['style']: t for t in cfg['targets'] if t['campaign'] == 'nyc_daily'}
     assert nyc['nycfeel'].get('paused') and nyc['nycfeel'].get('experiment')    # 2026-12-17: the postcards replaced it (tests/test_postcard.py)
     assert nyc['nyc'].get('paused')                                                 # the old formats
-    assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] not in ('postcard', 'nycroute'))   # 2026-12-18: + nycroute (Dylan saw it)
+    assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] not in ('postcard',) and t.get('per_night'))   # 2026-12-21: nycroute retired (per_night 0); 2026-12-18: + nycroute (Dylan saw it)
     camp = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text(encoding="utf-8"))
-    assert sum(camp['selection']['style_quota'].values()) == camp['posting']['posts_per_day'] and set(camp['selection']['style_quota']) == {'postcard', 'nycroute'}
+    assert sum(camp['selection']['style_quota'].values()) == camp['posting']['posts_per_day'] and set(camp['selection']['style_quota']) == {'postcard'}
 
 
 @pytest.mark.parametrize("borough", ['bronx', 'brooklyn', 'manhattan', 'queens', 'staten', 'subway', 'mixed'])

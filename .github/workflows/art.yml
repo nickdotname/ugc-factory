@@ -26,6 +26,7 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}'}      # the newest index, not the one from when this run was queued: a run that waited for another could not push (2026-12-22)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"

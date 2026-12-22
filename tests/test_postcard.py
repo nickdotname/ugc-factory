@@ -16,7 +16,7 @@ def test_postcards_are_the_page():
     assert not nyc["postcard"].get("paused") and nyc["postcard"]["per_night"] == 2 and nyc["postcard"].get("require") == ["format"]
     assert nyc["nycfeel"].get("paused")
     cfg = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text())
-    assert cfg["selection"]["style_quota"] == {"postcard": 2, "nycroute": 1}   # 2026-12-18: + the route map (Dylan saw it)
+    assert cfg["selection"]["style_quota"] == {"postcard": 2}   # 2026-12-21: the route map retired (a made-up map with real names)
 
 
 def test_ready_moments_and_captions():

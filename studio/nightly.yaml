@@ -25,13 +25,22 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: nycroute            # live 2026-12-18 (Dylan saw the sample). Learnable: place, hook (incl. none)
     experiment: true
-    per_night: 1
+    # 2026-12-21: retired. The city is random blocks with real names on them ("Astor Place" two blocks from "East River"),
+    # which a New Yorker spots at once; 1 and 25 views. Its slot waits for `nyclight`. Needs a real street map to come back.
+    per_night: 0
     join: 8
   - campaign: retro_arcade     # studio/boss_video.py (2026-12-21): a PS2-era boss fight against an alarm clock, a printer, a vending machine, a cart
     style: boss                # with one bad wheel, a microwave at 2 AM; every beat is a hit, two phases. Paused until Dylan has seen the sample;
     paused: true               # then it takes one of `listen`'s two slots.
     per_night: 1
     join: 24
+  - campaign: nyc_daily        # studio/nyclight_video.py: tonight's sunset in New York (computed, dated) over the city going from sunset to morning
+    audio: instrumental
+    style: nyclight
+    paused: true               # until Dylan has seen the sample AND the footage theme nyc_now has new clips (every clip in it was shown by 12-16)
+    experiment: true
+    per_night: 1
+    join: 12
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
@@ -553,6 +562,12 @@ targets:
     style: touch               # one of his first-person clips a video, each shown once: with none left the renderer exits 3
     per_night: 1               # (no video) and the page posts its other glitches
     join: 24
+  - campaign: glitch_archive   # studio/unmosh_video.py: wreckage that repairs itself on the drop, our goals and NASA launches
+    style: unmosh
+    paused: true               # until Dylan has seen the samples
+    experiment: true
+    per_night: 1
+    join: 12
   - campaign: rocket_league  # rocket.league.lit: our Rocket League clips to the songs, straight or as montages (studio/rocket_lib.py for the clips)
     style: rocket
     # 2026-11-28: footage is never shown twice (studio/used.py; campaigns/rocket_league/shown.json is what the 27 library
@@ -1025,6 +1040,33 @@ targets:
     per_night: 1
     join: 12
     trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
+  # 2026-12-21: the line on a real-looking thing that moves to finish it (studio/sign_video.py, bank studio/notes/signs.json).
+  # Paused until Dylan has seen the samples. When he says yes: un-pause, and take the slot from the gradient cards
+  # (notes_<page> per_night 2 -> 1), never from more posts a day. moth.ate.my.notes left out (restricted).
+  - campaign: notes_her
+    style: sign_her
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
+  - campaign: notes_him
+    style: sign_him
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
+  - campaign: notes_date
+    style: sign_date
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
+  - campaign: notes_college
+    style: sign_college
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 12
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)
