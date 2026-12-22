@@ -1,0 +1,664 @@
+[
+ {
+  "who": "red",
+  "text": "We have thirty days to save this band.",
+  "wav": "show1_00_red.wav",
+  "dur": 2.15,
+  "heard": [
+   [
+    "We",
+    0.0,
+    0.12
+   ],
+   [
+    "have",
+    0.12,
+    0.28
+   ],
+   [
+    "30",
+    0.28,
+    0.64
+   ],
+   [
+    "days",
+    0.64,
+    0.9
+   ],
+   [
+    "to",
+    0.9,
+    1.16
+   ],
+   [
+    "save",
+    1.16,
+    1.34
+   ],
+   [
+    "this",
+    1.34,
+    1.56
+   ],
+   [
+    "band.",
+    1.56,
+    1.86
+   ]
+  ],
+  "score": 0.977
+ },
+ {
+  "who": "red",
+  "text": "This is our page. Two hundred and sixty-eight followers.",
+  "wav": "show1_01_red.wav",
+  "dur": 2.767,
+  "heard": [
+   [
+    "This",
+    0.0,
+    0.18
+   ],
+   [
+    "is",
+    0.18,
+    0.32
+   ],
+   [
+    "our",
+    0.32,
+    0.48
+   ],
+   [
+    "page,",
+    0.48,
+    0.78
+   ],
+   [
+    "268",
+    1.84,
+    1.84
+   ],
+   [
+    "followers.",
+    1.84,
+    2.4
+   ]
+  ],
+  "score": 0.951
+ },
+ {
+  "who": "blue",
+  "text": "Two of them are us.",
+  "wav": "show1_02_blue.wav",
+  "dur": 0.945,
+  "heard": [
+   [
+    "Two",
+    0.0,
+    0.16
+   ],
+   [
+    "of",
+    0.16,
+    0.28
+   ],
+   [
+    "them",
+    0.28,
+    0.38
+   ],
+   [
+    "are",
+    0.38,
+    0.5
+   ],
+   [
+    "us.",
+    0.5,
+    0.72
+   ]
+  ],
+  "score": 0.984
+ },
+ {
+  "who": "red",
+  "text": "In thirty days, we need a thousand.",
+  "wav": "show1_03_red.wav",
+  "dur": 1.975,
+  "heard": [
+   [
+    "In",
+    0.0,
+    0.18
+   ],
+   [
+    "30",
+    0.18,
+    0.56
+   ],
+   [
+    "days,",
+    0.56,
+    0.86
+   ],
+   [
+    "we",
+    0.86,
+    1.06
+   ],
+   [
+    "need",
+    1.06,
+    1.2
+   ],
+   [
+    "a",
+    1.2,
+    1.32
+   ],
+   [
+    "thousand.",
+    1.32,
+    1.66
+   ]
+  ],
+  "score": 0.979
+ },
+ {
+  "who": "blue",
+  "text": "Or what?",
+  "wav": "show1_04_blue.wav",
+  "dur": 0.55,
+  "heard": [
+   [
+    "Or",
+    0.0,
+    0.14
+   ],
+   [
+    "what?",
+    0.14,
+    0.36
+   ]
+  ],
+  "score": 0.999
+ },
+ {
+  "who": "red",
+  "text": "Or... we sell the drums.",
+  "wav": "show1_05_red.wav",
+  "dur": 2.119,
+  "heard": [
+   [
+    "Or",
+    0.0,
+    0.28
+   ],
+   [
+    "we",
+    0.28,
+    1.14
+   ],
+   [
+    "sell",
+    1.14,
+    1.38
+   ],
+   [
+    "the",
+    1.38,
+    1.54
+   ],
+   [
+    "drums.",
+    1.54,
+    1.78
+   ]
+  ],
+  "score": 0.984
+ },
+ {
+  "who": "blue",
+  "text": "MY drums?",
+  "wav": "show1_06_blue.wav",
+  "dur": 0.896,
+  "heard": [
+   [
+    "Me",
+    0.0,
+    0.32
+   ],
+   [
+    "drums?",
+    0.32,
+    0.64
+   ]
+  ],
+  "score": 0.847
+ },
+ {
+  "who": "red",
+  "text": "They're the only thing we own.",
+  "wav": "show1_07_red.wav",
+  "dur": 1.45,
+  "heard": [
+   [
+    "They're",
+    0.0,
+    0.22
+   ],
+   [
+    "the",
+    0.22,
+    0.3
+   ],
+   [
+    "only",
+    0.3,
+    0.46
+   ],
+   [
+    "thing",
+    0.46,
+    0.7
+   ],
+   [
+    "we",
+    0.7,
+    0.86
+   ],
+   [
+    "own.",
+    0.86,
+    1.16
+   ]
+  ],
+  "score": 0.972
+ },
+ {
+  "who": "red",
+  "text": "So here's what we're trying to save.",
+  "wav": "show1_08_red.wav",
+  "dur": 1.744,
+  "heard": [
+   [
+    "So",
+    0.0,
+    0.24
+   ],
+   [
+    "here's",
+    0.24,
+    0.58
+   ],
+   [
+    "what",
+    0.58,
+    0.7
+   ],
+   [
+    "we're",
+    0.7,
+    0.86
+   ],
+   [
+    "trying",
+    0.86,
+    1.02
+   ],
+   [
+    "to",
+    1.02,
+    1.16
+   ],
+   [
+    "save.",
+    1.16,
+    1.4
+   ]
+  ],
+  "score": 0.967
+ },
+ {
+  "who": "red",
+  "text": "Okay. We have eleven dollars.",
+  "wav": "show1_09_red.wav",
+  "dur": 2.298,
+  "heard": [
+   [
+    "Okay,",
+    0.0,
+    0.38
+   ],
+   [
+    "we",
+    0.94,
+    1.12
+   ],
+   [
+    "have",
+    1.12,
+    1.26
+   ],
+   [
+    "$11.",
+    1.26,
+    1.66
+   ]
+  ],
+  "score": 0.991
+ },
+ {
+  "who": "red",
+  "text": "I say we buy a billboard.",
+  "wav": "show1_10_red.wav",
+  "dur": 1.571,
+  "heard": [
+   [
+    "I",
+    0.0,
+    0.16
+   ],
+   [
+    "say",
+    0.16,
+    0.36
+   ],
+   [
+    "we",
+    0.36,
+    0.52
+   ],
+   [
+    "buy",
+    0.52,
+    0.72
+   ],
+   [
+    "a",
+    0.72,
+    0.88
+   ],
+   [
+    "billboard.",
+    0.88,
+    1.18
+   ]
+  ],
+  "score": 0.991
+ },
+ {
+  "who": "blue",
+  "text": "That's a popsicle stick.",
+  "wav": "show1_11_blue.wav",
+  "dur": 1.025,
+  "heard": [
+   [
+    "That's",
+    0.0,
+    0.22
+   ],
+   [
+    "a",
+    0.22,
+    0.28
+   ],
+   [
+    "popsicle",
+    0.28,
+    0.68
+   ],
+   [
+    "stick.",
+    0.68,
+    0.92
+   ]
+  ],
+  "score": 0.972
+ },
+ {
+  "who": "blue",
+  "text": "I say we play a show. At the laundromat.",
+  "wav": "show1_12_blue.wav",
+  "dur": 2.72,
+  "heard": [
+   [
+    "I",
+    0.0,
+    0.16
+   ],
+   [
+    "say",
+    0.16,
+    0.42
+   ],
+   [
+    "we",
+    0.42,
+    0.62
+   ],
+   [
+    "play",
+    0.62,
+    0.86
+   ],
+   [
+    "a",
+    0.86,
+    1.02
+   ],
+   [
+    "show",
+    1.02,
+    1.28
+   ],
+   [
+    "at",
+    1.28,
+    1.86
+   ],
+   [
+    "the",
+    1.86,
+    1.98
+   ],
+   [
+    "laundromat.",
+    1.98,
+    2.54
+   ]
+  ],
+  "score": 0.995
+ },
+ {
+  "who": "red",
+  "text": "For who?",
+  "wav": "show1_13_red.wav",
+  "dur": 0.709,
+  "heard": [
+   [
+    "For",
+    0.0,
+    0.24
+   ],
+   [
+    "who?",
+    0.24,
+    0.48
+   ]
+  ],
+  "score": 0.994
+ },
+ {
+  "who": "blue",
+  "text": "Whoever's pants are in there.",
+  "wav": "show1_14_blue.wav",
+  "dur": 1.337,
+  "heard": [
+   [
+    "Whoever's",
+    0.0,
+    0.4
+   ],
+   [
+    "pants",
+    0.4,
+    0.66
+   ],
+   [
+    "are",
+    0.66,
+    0.86
+   ],
+   [
+    "in",
+    0.86,
+    0.96
+   ],
+   [
+    "there?",
+    0.96,
+    1.16
+   ]
+  ],
+  "score": 0.971
+ },
+ {
+  "who": "red",
+  "text": "So you decide. A, the billboard. Or B, the laundromat.",
+  "wav": "show1_15_red.wav",
+  "dur": 4.658,
+  "heard": [
+   [
+    "So",
+    0.0,
+    0.24
+   ],
+   [
+    "you",
+    0.24,
+    0.38
+   ],
+   [
+    "decide,",
+    0.38,
+    0.8
+   ],
+   [
+    "A,",
+    1.18,
+    1.54
+   ],
+   [
+    "the",
+    2.06,
+    2.12
+   ],
+   [
+    "billboard,",
+    2.12,
+    2.5
+   ],
+   [
+    "or",
+    3.24,
+    3.4
+   ],
+   [
+    "B,",
+    3.4,
+    3.68
+   ],
+   [
+    "the",
+    3.86,
+    3.92
+   ],
+   [
+    "laundromat.",
+    3.92,
+    4.48
+   ]
+  ],
+  "score": 0.968
+ },
+ {
+  "who": "red",
+  "text": "Most votes wins, and we actually do it. Tomorrow.",
+  "wav": "show1_16_red.wav",
+  "dur": 4.453,
+  "heard": [
+   [
+    "Most",
+    0.0,
+    0.36
+   ],
+   [
+    "votes",
+    0.36,
+    0.64
+   ],
+   [
+    "wins.",
+    0.64,
+    0.98
+   ],
+   [
+    "And",
+    1.86,
+    1.94
+   ],
+   [
+    "we",
+    1.94,
+    2.06
+   ],
+   [
+    "actually",
+    2.06,
+    2.38
+   ],
+   [
+    "do",
+    2.38,
+    2.62
+   ],
+   [
+    "it.",
+    2.62,
+    3.12
+   ],
+   [
+    "Tomorrow.",
+    3.76,
+    4.08
+   ]
+  ],
+  "score": 0.962
+ },
+ {
+  "who": "blue",
+  "text": "Please pick B.",
+  "wav": "show1_17_blue.wav",
+  "dur": 0.883,
+  "heard": [
+   [
+    "Please",
+    0.0,
+    0.3
+   ],
+   [
+    "pick",
+    0.3,
+    0.52
+   ],
+   [
+    "B.",
+    0.52,
+    0.74
+   ]
+  ],
+  "score": 0.995
+ }
+]

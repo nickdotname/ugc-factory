@@ -1,0 +1,20 @@
+    77 s  blue designed
+   117 s  ready
+   149 s  red 2.15 s 0.98 We have 30 days to save this band.
+   177 s  red 2.77 s 0.95 This is our page, 268 followers.
+   191 s  blue 0.94 s 0.98 Two of them are us.
+   215 s  red 1.98 s 0.98 In 30 days, we need a thousand.
+   226 s  blue 0.55 s 1.00 Or what?
+   251 s  red 2.12 s 0.98 Or we sell the drums.
+   301 s  blue 0.90 s 0.85 Me drums?
+   323 s  red 1.45 s 0.97 They're the only thing we own.
+   347 s  red 1.74 s 0.97 So here's what we're trying to save.
+   374 s  red 2.30 s 0.99 Okay, we have $11.
+   397 s  red 1.57 s 0.99 I say we buy a billboard.
+   410 s  blue 1.02 s 0.97 That's a popsicle stick.
+   436 s  blue 2.72 s 0.99 I say we play a show at the laundromat.
+   453 s  red 0.71 s 0.99 For who?
+   468 s  blue 1.34 s 0.97 Whoever's pants are in there?
+   511 s  red 4.66 s 0.97 So you decide, A, the billboard, or B, the laundromat.
+   552 s  red 4.45 s 0.96 Most votes wins. And we actually do it. Tomorrow.
+   569 s  blue 0.88 s 1.00 Please pick B.
