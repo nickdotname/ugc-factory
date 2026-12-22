@@ -1102,6 +1102,9 @@ robot goes on miming; three rounds; needs three audible stems), **catch** (a thi
 - Five lit surfaces in the dark, the camera moving because the idea needs it (Dylan: "math explainer could do more 3D"): gradient (a climb seen from the side, then straight down as a map: the path meets every height line at 90 degrees), shadow (stereographic projection as a stained-glass ball with a lamp on top; the floor is ray-traced from the ball in the shader, so turning the ball bends the grid and never the corners), waves (a cube from a Fourier series each way, 1 to 30 waves, the sums drawn on the walls), hopf (every two circles linked once: Gauss's linking integral in the check), bend (helicoid to catenoid, two lengths measured on the drawn curves every frame).
 - Solid objects: hexcut, third, cubes, mobius (holes is written but not drawn: REST).
 Knobs: topic, look (ink, cream, plum; the five surfaces are ink or plum).
+## pentip (fourier.reveal, paused, 2026-12-21)
+`studio/pentip_video.py`: `portrait`'s faces, seen from the pen. One closed line, its Fourier series sorted by size, 700 circles tip to tail; the camera starts 17x in on the last one and backs away while the pen speeds up; the face is whole for the last two seconds and is never named. Knobs `work` (SUBJECT), `ink`. About 5 frames a second on two cores.
+
 ## portrait (fourier.reveal, paused, 2026-12-21; from PR #414)
 `studio/portrait_video.py`, `studio/csviz/portrait.py`, five faces in `csviz/portraits.json`: CC0 paintings of historical people only (no photographs), line art made once by `csviz/faceprep.py`. x(t) and y(t) each a chain of circles; 3, 10, 30, 100, 400, 2,000 harmonics. It never says who it is: no name, painting or artist on screen or in the caption. Knob: work.
 ## math topics `roll` and `shapes` (math.explainer, both at weight 0 in studio/math_topics.py until Dylan has seen a sample, 2026-12-21)
