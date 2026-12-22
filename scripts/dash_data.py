@@ -60,11 +60,14 @@ def load(path, default):
 
 
 GRAPH = 'https://graph.facebook.com/v27.0/'
+UA = 'Mozilla/5.0 (ugc-factory dashboard)'
 PFP_EVERY = 86400                                 # seconds between fetches of an account's profile picture
 
 
 def _get(url, token=None):
-    req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token} if token else {})
+    # Cloudflare answers urllib's own name (Python-urllib/3.x) with 403: every page's bio taps were blank on the
+    # dashboard until 2026-12-21 while studio/learn.py, which sends a name, read the same address.
+    req = urllib.request.Request(url, headers={'User-Agent': UA, **({'Authorization': 'Bearer ' + token} if token else {})})
     with urllib.request.urlopen(req, timeout=20) as r:
         return r.read()
 
@@ -184,10 +187,22 @@ def taps(old):
         row = [int((stats[d] or {}).get(k, 0)) for d in days]
         at = last.get(k) if isinstance(last.get(k), dict) else {}
         out[name].update(taps=row, taps7=sum(row), tap_last=at.get('at'))
+        # taps opened inside the Instagram app (link/worker.js "instagram", counted since that worker is deployed): the
+        # rest are browsers, which includes scanners and our own checks
+        if isinstance(stats.get('instagram'), dict): out[name]['taps_ig'] = int(stats['instagram'].get(k, 0))
         # listen-page buttons pressed after a tap on this account's link (link/worker.js "out"), e.g. {"spotify": 3}
         presses = (stats.get('out') or {}).get(k) if isinstance(stats.get('out'), dict) else None
         out[name]['listens7'] = {s: int(n) for s, n in presses.items()} if isinstance(presses, dict) else {}
     return out
+
+
+def bio_tracked(website, link):
+    """Does the page's bio open its own counted link? True / False, None when the bio is unknown. A bio that says
+    closequarters.vip and not listen.closequarters.vip/<page> sends people on uncounted."""
+    if not website or not link: return None
+    u = urllib.parse.urlparse(website if '//' in website else '//' + website)
+    return (u.path.rstrip('/').lower() == link.lower()
+            and (u.hostname or '').startswith(('listen.closequarters.', 'cq-listen.')))
 
 
 def iso(s):
@@ -325,6 +340,9 @@ def main(out):
                                **followers(hist, a, today), **(tapped.get(a) or {}))
                           for a in accs],
                 posts=rows)
+    for a in data['accounts']:
+        ok = bio_tracked(a.get('website'), a.get('link'))
+        if ok is not None: a['bio_tracked'] = ok
     try:                                         # yesterday's winners to repost by hand with the real track (scripts/repost_list.py)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import repost_list
         data['repost'] = repost_list.write(rows, os.path.dirname(os.path.abspath(out)))
