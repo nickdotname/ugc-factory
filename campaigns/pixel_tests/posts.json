@@ -4,337 +4,1135 @@
       "post_id": "igo-54085597-fe3a-4620-9293-b6974860c87e",
       "service": "instagram",
       "sent_at": "2026-11-24T18:08:03.581737Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 131.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-47bbe9c3-df66-4bba-ad4a-6f8ed99883de": {
       "post_id": "igo-47bbe9c3-df66-4bba-ad4a-6f8ed99883de",
       "service": "instagram",
       "sent_at": "2026-11-25T13:37:34.679380Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 123.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-a1f66ede-5caf-46f3-bf23-e01594e472b4": {
       "post_id": "igo-a1f66ede-5caf-46f3-bf23-e01594e472b4",
       "service": "instagram",
       "sent_at": "2026-11-25T16:38:00.177245Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 131.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-f5bfbc1b-6898-47f1-8e70-775858edf6d8": {
       "post_id": "igo-f5bfbc1b-6898-47f1-8e70-775858edf6d8",
       "service": "instagram",
       "sent_at": "2026-11-25T19:36:39.310041Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 153.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-670738a8-66b2-4f77-b0fe-a56d5499dd7e": {
       "post_id": "igo-670738a8-66b2-4f77-b0fe-a56d5499dd7e",
       "service": "instagram",
       "sent_at": "2026-11-25T22:37:03.661938Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 125.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-4f77fd02-80a8-4a6c-8739-8334e1d60f1d": {
       "post_id": "igo-4f77fd02-80a8-4a6c-8739-8334e1d60f1d",
       "service": "instagram",
       "sent_at": "2026-11-26T01:36:33.973687Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 143.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-04b1c346-e08a-4649-8e61-84ad81f5082b": {
       "post_id": "igo-04b1c346-e08a-4649-8e61-84ad81f5082b",
       "service": "instagram",
       "sent_at": "2026-11-26T13:37:53.017315Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 131.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-1ce0a206-fe7d-49bb-a9b5-e1c196de2232": {
       "post_id": "igo-1ce0a206-fe7d-49bb-a9b5-e1c196de2232",
       "service": "instagram",
       "sent_at": "2026-11-26T16:39:44.306651Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 516.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-a543adc0-b156-4442-aa2a-85db7e911dea": {
       "post_id": "igo-a543adc0-b156-4442-aa2a-85db7e911dea",
       "service": "instagram",
       "sent_at": "2026-11-26T19:36:37.720012Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 1105.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 6.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-096db7a0-b767-43df-99e8-677820e916f0": {
       "post_id": "igo-096db7a0-b767-43df-99e8-677820e916f0",
       "service": "instagram",
       "sent_at": "2026-11-26T22:37:40.230357Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 136.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-f3621ed1-0c91-4d69-8d7f-c85bbb646f52": {
       "post_id": "igo-f3621ed1-0c91-4d69-8d7f-c85bbb646f52",
       "service": "instagram",
       "sent_at": "2026-11-27T16:38:00.264882Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 118.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-be7c0bd2-a55b-4d99-b6cd-df77244c5da7": {
       "post_id": "igo-be7c0bd2-a55b-4d99-b6cd-df77244c5da7",
       "service": "instagram",
       "sent_at": "2026-11-28T13:37:26.537221Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 1335.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 6.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-af14a3fc-98fd-4631-ad77-12b31b2881c6": {
       "post_id": "igo-af14a3fc-98fd-4631-ad77-12b31b2881c6",
       "service": "instagram",
       "sent_at": "2026-11-29T17:37:36.319979Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 257.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-9935dcd3-53b7-4ff7-848e-619f5d595a41": {
       "post_id": "igo-9935dcd3-53b7-4ff7-848e-619f5d595a41",
       "service": "instagram",
       "sent_at": "2026-11-29T21:16:52.334489Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 422.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-98af2575-7c67-49c7-afc3-5209a83e2872": {
       "post_id": "igo-98af2575-7c67-49c7-afc3-5209a83e2872",
       "service": "instagram",
       "sent_at": "2026-11-30T00:56:38.582567Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 137.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-c50eee4f-9a5e-4415-a6cf-d2fdbdefb6f7": {
       "post_id": "igo-c50eee4f-9a5e-4415-a6cf-d2fdbdefb6f7",
       "service": "instagram",
       "sent_at": "2026-11-30T17:37:43.879925Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 116.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-76057b83-3b4c-4f1f-bb0d-371208e55779": {
       "post_id": "igo-76057b83-3b4c-4f1f-bb0d-371208e55779",
       "service": "instagram",
       "sent_at": "2026-12-01T21:16:36.961428Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 196.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-353b2933-d995-430c-970f-0ddb06bf76f5": {
       "post_id": "igo-353b2933-d995-430c-970f-0ddb06bf76f5",
       "service": "instagram",
       "sent_at": "2026-12-02T00:56:27.273725Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 127.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-f567d37b-12c4-4c07-a06f-b8f7c9336fbf": {
       "post_id": "igo-f567d37b-12c4-4c07-a06f-b8f7c9336fbf",
       "service": "instagram",
       "sent_at": "2026-12-02T21:17:05.810942Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 1159.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-180ddb7d-dd34-462e-853c-ec8f3943eee3": {
       "post_id": "igo-180ddb7d-dd34-462e-853c-ec8f3943eee3",
       "service": "instagram",
       "sent_at": "2026-12-02T17:37:17.639759Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 162.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-549c9b27-85c4-476d-b8b6-ef7a6b3b87c2": {
       "post_id": "igo-549c9b27-85c4-476d-b8b6-ef7a6b3b87c2",
       "service": "instagram",
       "sent_at": "2026-12-03T17:34:52.608612Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 152.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-75206374-87d7-412e-93a3-a33721ae88ea": {
       "post_id": "igo-75206374-87d7-412e-93a3-a33721ae88ea",
       "service": "instagram",
       "sent_at": "2026-12-03T21:16:46.484871Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 118.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-18ef12fc-6464-42d7-a7e6-8faea50fdd89": {
       "post_id": "igo-18ef12fc-6464-42d7-a7e6-8faea50fdd89",
       "service": "instagram",
       "sent_at": "2026-12-04T17:37:46.346257Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 207.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-ae9f0139-5643-4c05-95d3-5f3c8427b1cf": {
       "post_id": "igo-ae9f0139-5643-4c05-95d3-5f3c8427b1cf",
       "service": "instagram",
       "sent_at": "2026-12-05T17:38:17.592829Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 125.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-e29cd03c-aa92-4e6f-ae04-9ea596cc07d7": {
       "post_id": "igo-e29cd03c-aa92-4e6f-ae04-9ea596cc07d7",
       "service": "instagram",
       "sent_at": "2026-12-05T21:16:36.568583Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 149.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-74ae8140-3d8b-474d-b562-afa824bc936a": {
       "post_id": "igo-74ae8140-3d8b-474d-b562-afa824bc936a",
       "service": "instagram",
       "sent_at": "2026-12-06T00:56:35.003903Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 124.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-cf042cd1-0789-461a-bad1-5fb1b8165b28": {
       "post_id": "igo-cf042cd1-0789-461a-bad1-5fb1b8165b28",
       "service": "instagram",
       "sent_at": "2026-12-06T17:37:46.725094Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 139.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-6470be56-94b3-4601-a48f-5341b61daadd": {
       "post_id": "igo-6470be56-94b3-4601-a48f-5341b61daadd",
       "service": "instagram",
       "sent_at": "2026-12-06T21:16:43.929697Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 329.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-d57af758-8a5f-40d6-94f9-e547d4316655": {
       "post_id": "igo-d57af758-8a5f-40d6-94f9-e547d4316655",
       "service": "instagram",
       "sent_at": "2026-12-07T21:16:44.857313Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 190.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-099510b2-865e-4c4e-bcd7-076b751090ff": {
       "post_id": "igo-099510b2-865e-4c4e-bcd7-076b751090ff",
       "service": "instagram",
       "sent_at": "2026-12-07T17:38:05.283548Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 119.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-e85b4aea-c9e1-4253-89fd-7f639108070c": {
       "post_id": "igo-e85b4aea-c9e1-4253-89fd-7f639108070c",
       "service": "instagram",
       "sent_at": "2026-12-08T00:56:49.181959Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 66.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-80ba9389-f077-4a40-b1b5-eb2b4c7ce749": {
       "post_id": "igo-80ba9389-f077-4a40-b1b5-eb2b4c7ce749",
       "service": "instagram",
       "sent_at": "2026-12-08T17:37:24.487015Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 141.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-66c4df70-82f3-4e08-bc97-ecb4e3b1b58a": {
       "post_id": "igo-66c4df70-82f3-4e08-bc97-ecb4e3b1b58a",
       "service": "instagram",
       "sent_at": "2026-12-08T21:16:49.706673Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 249.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-80f5ec19-3118-4f06-ac22-4ba7d0c92b16": {
       "post_id": "igo-80f5ec19-3118-4f06-ac22-4ba7d0c92b16",
       "service": "instagram",
       "sent_at": "2026-12-09T00:56:42.962925Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 118.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-026f726d-1985-49ad-ab64-ff2b785680fe": {
       "post_id": "igo-026f726d-1985-49ad-ab64-ff2b785680fe",
       "service": "instagram",
       "sent_at": "2026-12-09T21:16:44.353796Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 123.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-a927d859-3baa-4949-8fb4-d70cab20d836": {
       "post_id": "igo-a927d859-3baa-4949-8fb4-d70cab20d836",
       "service": "instagram",
       "sent_at": "2026-12-09T17:37:50.946931Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 119.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-f298f1c4-322a-42c7-8e5e-c8b9d0709a3f": {
       "post_id": "igo-f298f1c4-322a-42c7-8e5e-c8b9d0709a3f",
       "service": "instagram",
       "sent_at": "2026-12-10T00:56:42.802042Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 123.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-a6c4e41d-fa28-4740-a5c1-a41df3f6140e": {
       "post_id": "igo-a6c4e41d-fa28-4740-a5c1-a41df3f6140e",
       "service": "instagram",
       "sent_at": "2026-12-10T17:37:26.362385Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 132.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-1b4c7119-d093-4e5e-90c3-8bc411e919b4": {
       "post_id": "igo-1b4c7119-d093-4e5e-90c3-8bc411e919b4",
       "service": "instagram",
       "sent_at": "2026-12-10T21:16:59.485363Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 127.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-feba4949-56d0-436d-9458-ff2968490668": {
       "post_id": "igo-feba4949-56d0-436d-9458-ff2968490668",
       "service": "instagram",
       "sent_at": "2026-12-11T17:37:44.652486Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 110.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-66c9c262-a5d1-43ee-b11d-07b9dd452f7f": {
       "post_id": "igo-66c9c262-a5d1-43ee-b11d-07b9dd452f7f",
       "service": "instagram",
       "sent_at": "2026-12-11T21:16:43.624203Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 160.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 3.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-d5df5f98-e40a-4d60-9eee-9b8d308cb6ac": {
       "post_id": "igo-d5df5f98-e40a-4d60-9eee-9b8d308cb6ac",
       "service": "instagram",
       "sent_at": "2026-12-12T00:56:56.637646Z",
-      "metrics": [],
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 130.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T03:25:45.534345Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-93e209c8-5cc6-4a78-bbe7-16ad6f58a521": {
       "post_id": "igo-93e209c8-5cc6-4a78-bbe7-16ad6f58a521",
@@ -361,7 +1159,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-2dcee054-3cab-483f-9b07-7e437b93610d": {
       "post_id": "igo-2dcee054-3cab-483f-9b07-7e437b93610d",
@@ -388,7 +1186,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-90499e29-7ea6-42d1-860d-972b3c110b7e": {
       "post_id": "igo-90499e29-7ea6-42d1-860d-972b3c110b7e",
@@ -415,7 +1213,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-c1a25488-dbe5-4eca-b559-7874a44434aa": {
       "post_id": "igo-c1a25488-dbe5-4eca-b559-7874a44434aa",
@@ -442,7 +1240,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-5aae6c85-bbf7-492d-9a27-0677062c5a9a": {
       "post_id": "igo-5aae6c85-bbf7-492d-9a27-0677062c5a9a",
@@ -469,7 +1267,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-16290890-3268-40da-9cad-2e3b6d0723d3": {
       "post_id": "igo-16290890-3268-40da-9cad-2e3b6d0723d3",
@@ -496,7 +1294,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-8966c183-9ad2-4be6-8835-a702c1293e28": {
       "post_id": "igo-8966c183-9ad2-4be6-8835-a702c1293e28",
@@ -523,7 +1321,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-3a596563-93fe-4f23-9db2-5942bae8b483": {
       "post_id": "igo-3a596563-93fe-4f23-9db2-5942bae8b483",
@@ -550,7 +1348,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-7bf69b96-3d69-4e0e-98c8-8bec757cde40": {
       "post_id": "igo-7bf69b96-3d69-4e0e-98c8-8bec757cde40",
@@ -577,7 +1375,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-afdb57a2-fd92-4096-984f-838ff2d481c6": {
       "post_id": "igo-afdb57a2-fd92-4096-984f-838ff2d481c6",
@@ -587,7 +1385,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 20003.0,
+          "value": 20035.0,
           "unit": "count"
         },
         {
@@ -599,12 +1397,12 @@
         {
           "type": "comments",
           "name": "Comments",
-          "value": 287.0,
+          "value": 289.0,
           "unit": "count"
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-9d2793cc-a552-459f-a84c-5b86bd80ba3e": {
       "post_id": "igo-9d2793cc-a552-459f-a84c-5b86bd80ba3e",
@@ -631,7 +1429,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-9131f17b-88f3-4294-a83a-4553c5e10852": {
       "post_id": "igo-9131f17b-88f3-4294-a83a-4553c5e10852",
@@ -641,7 +1439,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2730.0,
+          "value": 2731.0,
           "unit": "count"
         },
         {
@@ -658,7 +1456,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-06b99b52-962e-4308-9878-fbdccc360c20": {
       "post_id": "igo-06b99b52-962e-4308-9878-fbdccc360c20",
@@ -685,7 +1483,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-1af048f9-7780-42db-8cc1-2cd8c52d6ad1": {
       "post_id": "igo-1af048f9-7780-42db-8cc1-2cd8c52d6ad1",
@@ -712,7 +1510,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-43722885-6998-4424-9caf-101d6ff8e835": {
       "post_id": "igo-43722885-6998-4424-9caf-101d6ff8e835",
@@ -739,7 +1537,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-a6e57931-3e8f-4e40-842f-6d514533c2b4": {
       "post_id": "igo-a6e57931-3e8f-4e40-842f-6d514533c2b4",
@@ -766,7 +1564,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-fac21ce4-dc41-4a70-b775-ab6e6d082fb2": {
       "post_id": "igo-fac21ce4-dc41-4a70-b775-ab6e6d082fb2",
@@ -793,7 +1591,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-670ee4f1-6ea2-4f49-95f6-0a6500b153fc": {
       "post_id": "igo-670ee4f1-6ea2-4f49-95f6-0a6500b153fc",
@@ -803,7 +1601,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 86978.0,
+          "value": 87474.0,
           "unit": "count"
         },
         {
@@ -820,7 +1618,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-e8b2dd15-4f86-4667-8794-de0f9d2b4e44": {
       "post_id": "igo-e8b2dd15-4f86-4667-8794-de0f9d2b4e44",
@@ -847,7 +1645,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-508275ef-5a28-4704-b6fc-2120b10b71ab": {
       "post_id": "igo-508275ef-5a28-4704-b6fc-2120b10b71ab",
@@ -874,7 +1672,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-4820c971-1e0d-414e-a3e8-73326fbca146": {
       "post_id": "igo-4820c971-1e0d-414e-a3e8-73326fbca146",
@@ -901,7 +1699,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-36720e4a-2883-4b50-a5c0-54b59467a67b": {
       "post_id": "igo-36720e4a-2883-4b50-a5c0-54b59467a67b",
@@ -928,7 +1726,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-70107fcc-1207-48a7-a320-c82f6687e93a": {
       "post_id": "igo-70107fcc-1207-48a7-a320-c82f6687e93a",
@@ -955,7 +1753,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-ae1782b1-90c7-4911-91f5-41a6c1aa159e": {
       "post_id": "igo-ae1782b1-90c7-4911-91f5-41a6c1aa159e",
@@ -982,7 +1780,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-964c350e-e745-4c63-b9de-5ed6b42aab98": {
       "post_id": "igo-964c350e-e745-4c63-b9de-5ed6b42aab98",
@@ -1009,7 +1807,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-d9491c2c-5703-4885-b0a7-d9974be8d4ff": {
       "post_id": "igo-d9491c2c-5703-4885-b0a7-d9974be8d4ff",
@@ -1036,7 +1834,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-eeec0980-5a20-4d27-b0a6-fdc06cdc6a97": {
       "post_id": "igo-eeec0980-5a20-4d27-b0a6-fdc06cdc6a97",
@@ -1063,7 +1861,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-d2e3f8be-6454-47c4-9f5b-de3aa3cd6d77": {
       "post_id": "igo-d2e3f8be-6454-47c4-9f5b-de3aa3cd6d77",
@@ -1090,7 +1888,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-9484d4aa-c553-4951-878d-c261f4c02479": {
       "post_id": "igo-9484d4aa-c553-4951-878d-c261f4c02479",
@@ -1117,7 +1915,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-9113e14b-500d-4043-ac22-917055d57074": {
       "post_id": "igo-9113e14b-500d-4043-ac22-917055d57074",
@@ -1144,7 +1942,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-14784845-f41b-4dba-bbdc-64424e52a662": {
       "post_id": "igo-14784845-f41b-4dba-bbdc-64424e52a662",
@@ -1154,7 +1952,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2192.0,
+          "value": 2224.0,
           "unit": "count"
         },
         {
@@ -1166,12 +1964,12 @@
         {
           "type": "comments",
           "name": "Comments",
-          "value": 58.0,
+          "value": 60.0,
           "unit": "count"
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-00da394a-9328-425c-818d-6622b9d2fb3e": {
       "post_id": "igo-00da394a-9328-425c-818d-6622b9d2fb3e",
@@ -1181,13 +1979,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 19991.0,
+          "value": 21714.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 371.0,
+          "value": 387.0,
           "unit": "count"
         },
         {
@@ -1198,7 +1996,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-fed2fb64-d7ab-4210-9ec1-73a38af3733b": {
       "post_id": "igo-fed2fb64-d7ab-4210-9ec1-73a38af3733b",
@@ -1208,7 +2006,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1524.0,
+          "value": 1528.0,
           "unit": "count"
         },
         {
@@ -1225,7 +2023,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-577acc70-b583-41bc-aa68-0315b7b7c85f": {
       "post_id": "igo-577acc70-b583-41bc-aa68-0315b7b7c85f",
@@ -1235,7 +2033,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1285.0,
+          "value": 1286.0,
           "unit": "count"
         },
         {
@@ -1252,7 +2050,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-b6045c69-a143-47ba-b51a-f890872ab8ec": {
       "post_id": "igo-b6045c69-a143-47ba-b51a-f890872ab8ec",
@@ -1262,7 +2060,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1380.0,
+          "value": 1384.0,
           "unit": "count"
         },
         {
@@ -1279,7 +2077,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-3bdc217f-bc43-4c13-b63a-57885e877fd2": {
       "post_id": "igo-3bdc217f-bc43-4c13-b63a-57885e877fd2",
@@ -1289,13 +2087,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 335.0,
+          "value": 502.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 3.0,
+          "value": 5.0,
           "unit": "count"
         },
         {
@@ -1306,7 +2104,7 @@
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     },
     "igo-646457bd-c6bf-4c6d-ba83-9faa655f1be1": {
       "post_id": "igo-646457bd-c6bf-4c6d-ba83-9faa655f1be1",
@@ -1316,24 +2114,24 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2633.0,
+          "value": 5791.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 27.0,
+          "value": 44.0,
           "unit": "count"
         },
         {
           "type": "comments",
           "name": "Comments",
-          "value": 13.0,
+          "value": 23.0,
           "unit": "count"
         }
       ],
       "account": "tests8_ig",
-      "fetched_at": "2026-12-22T05:21:09.261558Z"
+      "fetched_at": "2026-12-22T09:30:20.565664Z"
     }
   }
 }
