@@ -27,23 +27,19 @@ jobs:
           r() { CQ_KNOBS="$6" CQ_WINDOW=$4 timeout 3000 python studio/$1_video.py studio/songs/$3 $2 out/$5.mp4 2>&1 | tail -5; }
           T='"palette":"neon","glow":"1.0","trail":"0.0","opener":"live","layout":"wide"'
           if [ "${{ matrix.batch }}" = clay ]; then
-            r cane 5 talk 23,38 cane_moon '{"roll":"moon","clay":"night"}'
             r cane 6 suspended 40,55 cane_koi '{"roll":"koi","clay":"candy"}'
           else
             r tinycode 6 suspended 40,50 wide_city "{\"program\":\"city\",$T}"
             r tinycode 5 talk 30,40 wide_cat "{\"program\":\"cat\",$T}"
             r tinycode 8 notta-problem 40,50 wide_eye "{\"program\":\"eye\",$T}"
-            r tinycode 8 talk 30,42 wide_plasma "{\"program\":\"plasma\",$T}"
-            r illusion 5 talk 30,45 stage_cat '{"kind":"cloud","shape":"cat","stage":"lit"}'
             r illusion 6 suspended 40,55 stage_dancer '{"kind":"shadow","shape":"dancer","stage":"lit"}'
           fi
           ls -la out
-      - name: publish to the anim-try-out branch
-        env: {GH_TOKEN: "${{ github.token }}"}
+      - name: publish to the anim-try-out branch (plain git: no API calls)
         run: |
           ls out/*.mp4 >/dev/null 2>&1 || exit 1
-          for f in out/*; do n=$(basename "$f")
-            for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
-              sha=$(gh api "repos/$GITHUB_REPOSITORY/contents/winners?ref=anim-try-out" --jq ".[]|select(.name==\"$n\")|.sha" || true)
-              python3 -c "import base64,json,sys; d=dict(message='winners samples ($n)',branch='anim-try-out',content=base64.b64encode(open('$f','rb').read()).decode()); '$sha' and d.update(sha='$sha'); json.dump(d,open('/tmp/b.json','w'))"
-              gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/winners/$n" --input /tmp/b.json --silent && break; sleep $((i * 3 + RANDOM % 7)); done; done
+          for i in 1 2 3 4 5 6; do
+            rm -rf /tmp/o; git clone -q --depth 1 --filter=blob:none --no-checkout -b anim-try-out "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" /tmp/o
+            cd /tmp/o; git sparse-checkout set winners; git checkout -q; cp $GITHUB_WORKSPACE/out/* winners/; git add winners
+            git -c user.name=Claude -c user.email=noreply@anthropic.com commit -q -m "winners samples"; git push -q origin anim-try-out && exit 0
+            cd /; sleep $((i * 7)); done; exit 1
