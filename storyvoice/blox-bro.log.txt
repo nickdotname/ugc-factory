@@ -1,0 +1,18 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.21 words/s  pitch [106, 158, 226]  = 6.51  (77 s)  In this town, something falls from the sky every time you say bro, my brother Blue is building me a house. If I can shut up for one week, bro, watch this, a fridge, a piano, Mrs. Kim's car.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  3.57 words/s  pitch [98, 118, 239]  = 6.77  (82 s)  In this town, something falls from the sky every time you say bro. My brother Blue is building me a house. If I can shut up for one week? Bro, watch this. A fridge. A piano. Mrs. Kim's car.
+   narrator 0  heard 0.96  4.36 words/s  pitch [94, 153, 196]  = 6.16  (56 s)  though. Seven days, not one word. I made it six. On the seventh he showed me, I opened my mouth to say thank you. Bro, a house spell on the house.
+   narrator 1  heard 0.99  4.08 words/s  pitch [100, 162, 222]  = 6.56  (60 s)  So… seven days. Not one word, I made it six. On the seventh he showed me. I opened my mouth to say thank you? Bro, a housebell on the house.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  2.56 words/s  pitch [80, 111, 143]  = 6.59  (21 s)  bro
+   blue 1  heard 0.67  1.10 words/s  pitch [101, 160, 229]  = 4.83  (26 s)  Mmm, bro.
+blox-bro: 3 paragraphs, 20 s, worst heard 0.99
