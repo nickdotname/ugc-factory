@@ -37,6 +37,8 @@ Nick's older Buffer channels (not Close Quarters).
 (illusion 4, depth, angle, ghost, still, lift 1 each), physics.bounce.lab 9 (stopit 4, physics 4, tubes 1): one every 73 minutes,
 the most that spreads evenly with room for a late post. moth.ate.my.notes paused (restricted by Instagram).
 
+**2026-12-21 winners review** ([[reviews/2026-12-21-winners]]): this review changed no page's daily count. Built and paused: `cane` for digital.petri.dish, `hollow` and `spinodd` for rotation.illusions.
+
 **2026-12-17 experiments** ([[reviews/2026-12-17-experiments]]): one more a day of each winning format: ascii.terminal.dreams 9 (cover_ascii 7), digital.petri.dish 10 (satisfy 5), physics.bounce.lab 12 (stopit 3), eye.trick.lab 6 (hue 3), nostalgia.hub.vhs 4 (dream 2) + fact reels.
 
 **2026-12-14 audit** ([[reviews/2026-12-14]]): digital.petri.dish 6 a day (satisfy 4 + turing 1 + ebru 1; ferro and alife off),
