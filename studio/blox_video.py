@@ -171,7 +171,9 @@ def timed(story, tmp, speak, tell):
     (whole paragraphs, the pauses are the storyteller's own); speak: Kokoro, a beat at a time; neither: an estimate."""
     beats = STORIES[story]['beats']; t = .25; out, voices = [], []
     if tell:
-        for take in tell('blox-' + story, lines_of(story), tmp):
+        takes = tell('blox-' + story, lines_of(story), tmp)
+        for take in takes:
+            if take is takes[-1]: t += .3                                                      # and one before the last line
             if beats[take['lines'][0][0]][1].startswith('...'): t += .25                       # a held breath
             voices.append((take['wav'], t, take['dur']))
             for k, a, b, ws in take['lines']: out.append((t + a, b - a, [(w, s - a, e - a) for w, s, e in ws]))
