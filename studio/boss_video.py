@@ -51,7 +51,7 @@ def plan(beats, t0, seed=0, bars=BARS):
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     rng = random.Random('boss:%d' % seed)
-    boss = K.pick('boss', sorted(BOSSES), rng)
+    boss = K.pick('boss', sorted(BOSSES), rng); K.pick('view', ['clear'], rng)      # the shot through its eyes is clear since 2026-12-22; nightly.yaml requires this knob, so the clip with the black shots is never booked
     with open(os.path.join(song_dir, 'song.json')) as f: song = json.load(f)
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 30.0
     bt = song.get('beat_times') or []; t0 = min((b for b in bt if b >= t0 - .05), default=t0)       # starts on a beat

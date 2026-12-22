@@ -81,7 +81,8 @@ def prepare(template, spec, dur, work, three=False):
                     'postprocessing/Pass.js', 'postprocessing/OutputPass.js', 'postprocessing/UnrealBloomPass.js', 'postprocessing/GTAOPass.js',
                     'postprocessing/BokehPass.js', 'shaders/CopyShader.js', 'shaders/LuminosityHighPassShader.js', 'shaders/OutputShader.js',
                     'shaders/GTAOShader.js', 'shaders/PoissonDenoiseShader.js', 'shaders/BokehShader.js', 'math/SimplexNoise.js',
-                    'objects/Reflector.js']:                # the one-take music video's wet ground (2026-12-19)
+                    'objects/Reflector.js',                # the one-take music video's wet ground (2026-12-19)
+                    'loaders/TTFLoader.js', 'loaders/FontLoader.js', 'libs/opentype.module.js']:      # letters of clay (2026-12-21)
             link(t / 'examples' / 'jsm' / rel, work / 'vendor' / 'three' / 'addons' / rel)
 
 
