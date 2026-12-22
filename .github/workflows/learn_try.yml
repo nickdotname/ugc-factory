@@ -29,9 +29,12 @@ jobs:
               q = urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=words, prop='imageinfo', iiprop='url|size|extmetadata'))
               ps = (json.loads(op('https://commons.wikimedia.org/w/api.php?' + q)).get('query') or {}).get('pages') or {}
               return sorted(((p['imageinfo'][0]['width'], p['imageinfo'][0]['height'], p['title'], p['imageinfo'][0]['url'], (p['imageinfo'][0].get('extmetadata') or {}).get('LicenseShortName', {}).get('value')) for p in ps.values() if p.get('imageinfo')), reverse=True)
-          for key, words in (('hunters', 'Bruegel Hunters in the Snow Google Art Project'), ('snowstorm', 'Hiroshige bird Google Art Project'), ('babel', 'Bruegel Tower of Babel Vienna Google Art Project')):
-              for r in find(words): print(key, r[0], r[1], r[4], r[2], flush=True)
-          best = [r for r in find('Pieter Bruegel the Elder Hunters in the Snow Winter Google Art Project') if 1.3 < r[0] / r[1] < 1.48 and 'unter' in r[2]]
+          seen = {}
+          for words in ('Hunters in the Snow Bruegel', 'Jagers in de Sneeuw Bruegel', 'Jäger im Schnee Bruegel', 'Bruegel Winter Kunsthistorisches hunters', 'Pieter Bruegel Winter Google Art Project'):
+              for r in find(words): seen[r[2]] = r
+          rs = sorted(seen.values(), reverse=True)
+          for r in rs: print('found', r[0], r[1], r[4], r[2], flush=True)
+          best = [r for r in rs if 1.33 < r[0] / r[1] < 1.45 and any(k in r[2].lower() for k in ('hunters', 'jäger', 'jagers', 'winter')) and 'ublic' in str(r[4])]
           print('taking', best[0]); d = op(best[0][3]); print(len(d) / 1e6, 'MB')
           w = best[0][0]; how = cv2.IMREAD_REDUCED_COLOR_2 if w > 24000 else cv2.IMREAD_COLOR
           im = cv2.imdecode(np.frombuffer(d, np.uint8), how); print(im.shape)
