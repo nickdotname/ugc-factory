@@ -1,0 +1,23 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.71 words/s  pitch [106, 132, 217]  = 6.72  (54 s)  In this town, when somebody yells, the floor is lava, it's lava! You get 5 seconds, nobody knows who yells it, it happened at school, it happened at a wedding, grandpa hasn't touched the ground since March,
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.27 words/s  pitch [118, 174, 230]  = 6.39  (41 s)  In this town, when somebody yells, the floor is lava, it's lava. You get five seconds. Nobody knows who yells it. It happened at school. It happened at a wedding. Grandpa hasn't touched the ground since March.
+   narrator 0  heard 0.98  3.30 words/s  pitch [96, 139, 239]  = 6.53  (33 s)  So everyone keeps the couch close, every yard, every sidewalk, my brother Blue sells couches. Last night, I heard someone on the roof.
+   narrator 1  heard 1.00  3.57 words/s  pitch [97, 180, 240]  = 6.78  (30 s)  so everyone keeps a couch close. Every yard. Every sidewalk. My brother Blue sells couches. Last night I heard someone on the roof.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.30 words/s  pitch [103, 127, 196]  = 6.65  (16 s)  The floor is lava.
+   blue 1  heard 1.00  2.17 words/s  pitch [105, 142, 202]  = 6.66  (17 s)  The floor is lava.
+   narrator 0  heard 1.00  4.34 words/s  pitch [94, 120, 152]  = 6.17  (14 s)  We looked at each other for a long time.
+   narrator 1  heard 1.00  4.98 words/s  pitch [88, 130, 265]  = 6.20  (13 s)  We looked at each other for a long time.
+   narrator 2  heard 1.00  4.60 words/s  pitch [93, 133, 205]  = 6.35  (13 s)  We looked at each other for a long time.
+   blue 0  heard 1.00  3.63 words/s  pitch [104, 142, 163]  = 6.29  (17 s)  I can do you a free footstool.
+   blue 1  heard 1.00  4.05 words/s  pitch [90, 142, 158]  = 6.20  (16 s)  I can do you a free footstool.
+blox-lava: 5 paragraphs, 23 s, worst heard 1.00
