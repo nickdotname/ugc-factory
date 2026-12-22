@@ -1,0 +1,13 @@
+   32 s  ready
+   79 s  2.0  heard 0.90  3.33 words/s  pitch [108, 147, 212]  = 5.90   So Dylan has an idea, 1 ,000 flyers. But the print shop charges 10 cents a page and they have 11 dollars. So 110 flyers.
+  112 s  2.1  heard 0.96  3.97 words/s  pitch [124, 182, 228]  = 6.21   So Dylan has an idea, 1000 flyers, but the print shop charges 10 cents a page and they have 11 dollars, so 110 flyers.
+  146 s  2.2  heard 0.90  3.84 words/s  pitch [103, 143, 222]  = 6.11   So Dylan has an idea. 1 ,000 flyers. But the print shop charges 10 cents a page and they have 11 dollars. So 110 flyers.
+  180 s  2.3  heard 0.92  3.83 words/s  pitch [106, 181, 222]  = 6.21   Dylan has an idea. 1 ,000 flyers. But the print shop charges 10 cents a page and they have $11. So, 110 flyers.
+  217 s  5.0  heard 1.00  4.15 words/s  pitch [103, 135, 205]  = 6.47   He wants to know why there's a flyer on his car. Nick apologizes four different ways, but Gary stops answering because the flyer has a QR code on it and he just scanned it.
+  254 s  5.1  heard 1.00  4.21 words/s  pitch [102, 147, 204]  = 6.45   He wants to know why there's a flyer on his car. Nick apologizes, four different ways. But Gary stops answering, because the flyer has a QR code on it and he just scanned it.
+  293 s  5.2  heard 1.00  4.07 words/s  pitch [84, 138, 242]  = 6.65   He wants to know why there's a flyer on his car. Nick apologizes four different ways, but Gary stops answering because the flyer has a QR code on it and he just scanned it.
+  328 s  5.3  heard 0.98  4.42 words/s  pitch [88, 183, 243]  = 6.35   He wants to know why does a flyer on his car? Nick apologizes four different ways, but Gary stops answering because the flyer has a QR code on it and he just scanned it.
+  355 s  8.0  heard 1.00  3.58 words/s  pitch [91, 145, 205]  = 6.76   So that's day one, 312 followers, negative $50, and one real fan who is evicting them.
+  379 s  8.1  heard 1.00  4.03 words/s  pitch [89, 168, 235]  = 6.67   So that's day one, 312 followers, negative $50, and one real fan who is evicting them?
+  405 s  8.2  heard 1.00  4.04 words/s  pitch [90, 151, 218]  = 6.67   So that's day one. 312 followers, negative $50, and one real fan who is evicting them.
+  431 s  8.3  heard 1.00  3.58 words/s  pitch [104, 183, 235]  = 6.76   So that's day one, 312 followers, negative $50, and one real fan who is evicting them.
