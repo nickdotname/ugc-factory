@@ -266,9 +266,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3c2882cc-dba5-4469-b27e-858744b0d192",
           "last_error": null,
           "scheduled_for": "2026-12-23T16:35:00-05:00"
         }
@@ -277,7 +277,7 @@
         "instagram": "the code on top draws the picture below. live.\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nlink in bio to stream Recess (Rewind)"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
