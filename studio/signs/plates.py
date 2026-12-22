@@ -143,7 +143,7 @@ def deck():
         return rest + h + b, pop, -2 * math.pi * e
     for k in range(-4, N * 2 + 8):
         t = k / 2; z, p, r = pose(t); root.location = (0, 0, z); root.rotation_euler = (p, r, 0); root.keyframe_insert('location', frame=t); root.keyframe_insert('rotation_euler', frame=t)
-    linear(root); camera((0, -2.3, 17.2), (0, .02, .7), 84)
+    linear(root); camera((0, -2.3, 17.2), (0, .02, .7), 97)
     x, y = .86, 1.72; return N, {'a': (root, [(-x, y, .03), (x, y, .03), (x, -y, .03), (-x, -y, .03)])}, [(o, 0, grip, paint)]
 
 

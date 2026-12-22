@@ -35,7 +35,8 @@ PINNED = [
     dict(key='irises', title='Irises', artist='Vincent van Gogh', year='1890', search='Irises Van Gogh 1890 Metropolitan'),
     dict(key='water_pitcher', title='Young Woman with a Water Pitcher', artist='Johannes Vermeer', year='c. 1662',
          search='Young Woman with a Water Pitcher Vermeer'),
-    dict(key='starry_night', title='The Starry Night', artist='Vincent van Gogh', year='1889',
+    # the pinned file is the 1888 river, not the 1889 village: seen on a frame 2026-12-21, the title was wrong until then
+    dict(key='starry_night', title='Starry Night Over the Rhône', artist='Vincent van Gogh', year='1888',
          search='Van Gogh Starry Night Google Art Project'),
     dict(key='scream', title='The Scream', artist='Edvard Munch', year='1893',
          commons='File:Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg'),

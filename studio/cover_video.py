@@ -41,11 +41,12 @@ PIECES = {
     'crossing': ('crossing', False, 9), 'spill': ('spill', False, 7), 'dragon': ('dragon', False, 7),
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
-    'great_wave': ('picture', False, 2), 'blue_marble': ('picture', False, 2), 'wheat_cypresses': ('picture', False, 1),
-    'irises': ('picture', False, 1), 'scream': ('picture', False, 1),
-    # in the library but off (weight 0, never drawn): too dark or too busy in letters at 77 x 32 (looked at 2026-12-07)
-    'starry_night': ('picture', False, 0), 'water_lilies': ('picture', False, 0), 'water_pitcher': ('picture', False, 0),
-    'fuji_red': ('picture', False, 0), 'awa': ('picture', False, 0), 'ryogoku': ('picture', False, 0),
+    # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,
+    # solid colour, and the paint running along its own strokes. That also brought back the six that were off for being
+    # too dark or too busy in letters.
+    'starry_night': ('brush', False, 3), 'great_wave': ('brush', False, 2), 'wheat_cypresses': ('brush', False, 2), 'scream': ('brush', False, 2),
+    'awa': ('brush', False, 2), 'fuji_red': ('brush', False, 2), 'ryogoku': ('brush', False, 1), 'irises': ('brush', False, 1), 'water_lilies': ('brush', False, 1),
+    'blue_marble': ('brush', False, 1), 'water_pitcher': ('brush', False, 1),
     # the band's own material, heavily processed; at most 1 in 4 of the page's posts (nightly.yaml cap)
     'dance': ('dance', True, 1), 'education': ('picture', True, 1), 'paris': ('picture', True, 1),
 }
@@ -63,7 +64,7 @@ def clamp(song_dir, t0, t1):
 def available(scene, slug, t0, t1):
     """Whether a piece can be drawn for this stretch (its picture is in a library; a band clip covers the stretch)."""
     import picture
-    return picture.available(scene, slug, t0, t1) if PIECES[scene][0] in ('picture', 'dance') else True
+    return picture.available(scene, slug, t0, t1) if PIECES[scene][0] in ('picture', 'dance', 'brush') else True
 
 
 def main(pieces=PIECES, handle=HANDLE, check_faces=True, fallback=None, clear=False, trial=False):

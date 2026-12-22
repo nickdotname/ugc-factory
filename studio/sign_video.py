@@ -131,13 +131,14 @@ class Video:
             while small > 40 and max([fn(small).getlength(x) for x in rows[1:]] + [0]) > w * .90: small -= 3
             while (big + small * (len(rows) - 1)) * self.pitch + big * .2 > h * .97: big -= 3; small = min(small, int(big * .86))
             return rows, [big] + [small] * (len(rows) - 1), heads
-        best = None; f = ImageFont.truetype(self.font, 100)
+        best = None; f = ImageFont.truetype(self.font, 100); cap = {'him': 300, 'college': 330, 'date': 330}[PAGE]; full = w * (.93 if PAGE == 'college' else .97); even = 1.0 if PAGE == 'date' else 1.55
         for rows in breaks(text):
             if len(rows) > 6: continue
-            wide = max(f.getlength(x) + (7.5 * len(x) if PAGE == 'date' else 0) for x in rows) / 100; s = min(w * (.97 if PAGE != 'college' else .93) / wide, h * .96 / (self.pitch * len(rows)))
-            s = min(s, {'him': 260, 'college': 330, 'date': 330}[PAGE]); s -= .5 * sum(len(x) < 3 for x in rows)
-            if best is None or s > best[0]: best = (s, rows)
-        return best[1], [int(best[0])] * len(best[1]), False
+            fill = [full / (f.getlength(x) + (7.5 * len(x) if PAGE == 'date' else 0)) * 100 for x in rows]          # by hand, a short row is written bigger, up to half as big again
+            low = min(fill); size = [min(q, low * even, cap) for q in fill]; k = min(1.0, h * .96 / (self.pitch * sum(size))); size = [q * k for q in size]
+            score = sum(q * f.getlength(x) / 100 * q for q, x in zip(size, rows)) ** .5 + min(size) * 1.2 - 30 * sum(len(x) < 3 for x in rows)
+            if best is None or score > best[0]: best = (score, rows, size)
+        return best[1], [int(q) for q in best[2]], False
 
     def leftovers(self):
         """What the last class left on the board above, wiped with a dry eraser."""
