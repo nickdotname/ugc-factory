@@ -1,0 +1,52 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.15 words/s  pitch [105, 164, 220]  = 6.52  (43 s)  Nick, why is there a town around our feet?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.09 words/s  pitch [106, 123, 184]  = 6.36  (26 s)  Nick, why is there a town around our feet?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.10 words/s  pitch [84, 136, 172]  = 6.62  (39 s)  Don't move. They're tying your shoe to a church.
+   blue 1  heard 1.00  3.91 words/s  pitch [85, 150, 173]  = 6.41  (35 s)  Don't move. They're tying your shoe to a church.
+   reed 0  heard 1.00  4.17 words/s  pitch [136, 192, 225]  = 5.92  (36 s)  They've had three meetings about you. They think you're weather.
+   reed 1  heard 0.99  3.09 words/s  pitch [137, 196, 258]  = 6.53  (43 s)  They've had three meetings about you. They think your weather...
+   narrator 0  heard 0.92  3.23 words/s  pitch [111, 183, 303]  = 6.34  (22 s)  When not weather, we're people.
+   narrator 1  heard 1.00  3.17 words/s  pitch [146, 204, 255]  = 6.56  (22 s)  We're not weather, we're people.
+   reed 0  heard 1.00  4.12 words/s  pitch [130, 147, 208]  = 5.91  (32 s)  That's what they've been shouting at you.
+   reed 1  heard 1.00  4.51 words/s  pitch [128, 213, 233]  = 5.85  (32 s)  That's what they've been shouting at you.
+   reed 2  heard 1.00  3.70 words/s  pitch [141, 162, 232]  = 6.15  (32 s)  That's what they've been shouting at you.
+   reed 3  heard 1.00  3.92 words/s  pitch [136, 159, 197]  = 5.92  (32 s)  That's what they've been shouting at you.
+   blue 0  heard 1.00  3.77 words/s  pitch [127, 186, 202]  = 6.47  (27 s)  They're talking to us?
+   blue 1  heard 1.00  3.84 words/s  pitch [152, 186, 260]  = 6.54  (27 s)  They're talking to us?
+   reed 0  heard 1.00  3.72 words/s  pitch [137, 170, 222]  = 6.13  (44 s)  the whole time. You're just too big and too slow to hear it.
+   reed 1  heard 1.00  3.40 words/s  pitch [139, 177, 216]  = 6.25  (46 s)  The whole time, you're just too big and too slow to hear it.
+   narrator 0  heard 1.00  3.25 words/s  pitch [95, 205, 224]  = 6.61  (32 s)  Okay, now everything is huge. Is something moving up there?
+   narrator 1  heard 1.00  3.46 words/s  pitch [107, 204, 245]  = 6.72  (29 s)  Okay, now everything is huge. Is something moving up there?
+   blue 0  heard 1.00  3.18 words/s  pitch [83, 120, 189]  = 6.77  (36 s)  Hey, down here, it can't hear us.
+   blue 1  heard 1.00  2.88 words/s  pitch [130, 133, 159]  = 5.99  (36 s)  Hey, down here. It can't hear us.
+   reed 0  heard 1.00  3.80 words/s  pitch [120, 155, 185]  = 6.03  (34 s)  To it, you're a noise near the teacup.
+   reed 1  heard 1.00  3.61 words/s  pitch [68, 182, 220]  = 6.53  (36 s)  To it you're a noise near the teacup
+   narrator 0  heard 1.00  3.86 words/s  pitch [210, 213, 222]  = 5.97  (23 s)  So is anybody the right size?
+   narrator 1  heard 0.94  4.36 words/s  pitch [90, 162, 216]  = 6.13  (22 s)  So, was anybody the right size?
+   narrator 2  heard 1.00  3.45 words/s  pitch [154, 164, 245]  = 6.35  (23 s)  So, is anybody the right size?
+   reed 0  heard 1.00  3.14 words/s  pitch [138, 159, 210]  = 6.35  (77 s)  Go down, and there are whole worlds in a drop of water. Go up, and your galaxy is a dot. Who is standing in the middle?
+   reed 1  heard 1.00  3.29 words/s  pitch [139, 173, 218]  = 6.31  (74 s)  Go down, and there are whole worlds in a drop of water. Go up, and your galaxy is a dot. Who is standing in the middle?
+   blue 0  heard 1.00  1.84 words/s  pitch [0, 0, 0]  = 6.00  (23 s)  Us?
+   blue 1  heard 1.00  2.11 words/s  pitch [0, 0, 0]  = 6.00  (24 s)  Us?
+   blue 2  heard 1.00  2.13 words/s  pitch [0, 0, 0]  = 6.00  (23 s)  Us?
+   blue 3  heard 1.00  2.49 words/s  pitch [0, 0, 0]  = 6.00  (23 s)  Us?
+   blue 4  heard 1.00  1.98 words/s  pitch [0, 0, 0]  = 6.00  (23 s)  Us?
+   blue 5  heard 0.33  1.66 words/s  pitch [0, 0, 0]  = 2.00  (29 s)  Goss?
+   reed 0  heard 1.00  3.33 words/s  pitch [148, 211, 275]  = 6.46  (36 s)  Everyone who ever looked has said that.
+   reed 1  heard 1.00  3.29 words/s  pitch [108, 168, 255]  = 6.69  (34 s)  Everyone who ever looked has said that.
+   narrator 0  heard 1.00  5.37 words/s  pitch [96, 112, 203]  = 5.92  (27 s)  What if something small is trying to talk to us right now?
+   narrator 1  heard 1.00  5.77 words/s  pitch [148, 162, 254]  = 5.51  (26 s)  What if something small is trying to talk to us right now?
+   narrator 2  heard 1.00  4.44 words/s  pitch [108, 172, 225]  = 6.37  (32 s)  What if something small is trying to talk to us right now?
+   blue 0  heard 1.00  2.34 words/s  pitch [99, 152, 209]  = 6.75  (32 s)  Dylan, lift your foot.
+   blue 1  heard 1.00  2.50 words/s  pitch [77, 135, 203]  = 6.84  (31 s)  Dylan, lift your foot.
+spirit-giants: 16 paragraphs, 45 s, worst heard 0.99
