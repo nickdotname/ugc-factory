@@ -187,13 +187,13 @@ def test_a_night_is_spread_over_the_scenes():
     yaml = pytest.importorskip("yaml")
     with open(REPO / "studio" / "nightly.yaml") as fh: cfg = yaml.safe_load(fh)
     with open(REPO / "campaigns" / "earth_data" / "config.yaml") as fh: conf = yaml.safe_load(fh)
-    mine = [t for t in cfg["targets"] if t["campaign"] == "earth_data"]
+    mine = [t for t in cfg["targets"] if t["campaign"] == "earth_data" and not t.get("paused")]
     earth = next(t for t in mine if t["style"] == "earth")
     mix = earth["mix"]["scene"]
     assert max(mix.values()) <= 2 and sum(mix.values()) == earth["per_night"]
     named = {s for k in mix for s in k.split("|")}
-    assert set(NEW) <= named and {"satellites", "quakes"} <= named
-    assert len(mix) == earth["per_night"]                                        # every video of a night a different slot
+    assert set(NEW) == named and not named & set(earth["retire"]["scene"])        # 2026-12-21: one globe a night, from the new scenes
+    assert conf["selection"]["style_quota"] == {t["style"]: t["per_night"] for t in mine if t["per_night"]}
     assert sum(t["per_night"] for t in mine) == conf["posting"]["posts_per_day"]
 
 

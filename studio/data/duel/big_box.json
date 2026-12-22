@@ -56,13 +56,13 @@
    "MO": 125,
    "MS": 72,
    "MT": 14,
-   "NC": 177,
+   "NC": 179,
    "ND": 14,
    "NE": 39,
    "NH": 18,
    "NJ": 36,
-   "NM": 36,
-   "NV": 18,
+   "NM": 37,
+   "NV": 35,
    "NY": 83,
    "OH": 138,
    "OK": 108,
@@ -90,7 +90,7 @@
    "CO": 46,
    "CT": 24,
    "DC": 4,
-   "DE": 4,
+   "DE": 5,
    "FL": 136,
    "GA": 51,
    "HI": 10,
@@ -102,20 +102,20 @@
    "KY": 15,
    "LA": 16,
    "MA": 52,
-   "MD": 39,
+   "MD": 40,
    "ME": 6,
    "MI": 54,
    "MN": 72,
    "MO": 38,
    "MS": 7,
    "MT": 7,
-   "NC": 56,
+   "NC": 57,
    "ND": 4,
    "NE": 15,
    "NH": 9,
    "NJ": 56,
    "NM": 10,
-   "NV": 6,
+   "NV": 18,
    "NY": 109,
    "OH": 66,
    "OK": 15,
@@ -138,22 +138,22 @@
  "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
  "source_short": "All The Places (CC0), 2026-12-05",
  "dates": {
-  "walmart": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)",
-  "target": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)"
+  "walmart": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)",
+  "target": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)"
  },
  "atp": {
   "walmart": {
    "spider": "walmart_us",
-   "total": 4005,
+   "total": 4025,
    "states": 50
   },
   "target": {
    "spider": "target_us",
-   "total": 2012,
+   "total": 2027,
    "states": 51
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "big_box",
- "fetched": "2026-12-17"
+ "fetched": "2026-12-21"
 }

@@ -332,6 +332,52 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: algo_races     # studio/mazerun_video.py (2026-12-21): one 3D maze turned four ways, four algorithms, first to the core.
+    style: mazerun             # Paused until Dylan has seen the sample. When it goes live: per_night 2, take race to 1 (its three
+    paused: true               # little mazes are the same idea, smaller), and style_quota {mazerun: 2}; posts_per_day stays 7.
+    experiment: true
+    per_night: 1
+    join: 22
+  # 2026-12-21, Dylan: "algo races could have some stronger formats". Three 3D races (three.js, studio/race3d.py), all paused
+  # until he has seen the samples. When they go live: race 3 -> 0 and race2 / cs keep one each, so posts_per_day stays 7.
+  - campaign: algo_races     # studio/sinksort_video.py: SORT OR SINK, four sorts on slabs over lava, the last one goes under on a bar line
+    style: sinksort
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: algo_races     # studio/downhill_video.py: gradient descent, momentum, RMSprop and Adam on one mountain, first into the lake
+    style: downhill
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: physics_sims     # studio/dominoes_video.py: 2,000 dominoes, a loop let go on every hit, 0 on a bar line. Paused until Dylan has seen
+    style: dominoes            # the sample; when live, tubes' slot; posts_per_day stays as it is.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: earth_data     # studio/fits_video.py: what fits inside Africa / Australia / Brazil / the lower 48, at true size, one camera, no cut.
+    audio: instrumental        # the page has no vocals. Paused until Dylan has seen the sample; when live, the globe scene's slot; stays 9.
+    style: fits
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 30
+  - campaign: pixel_tests     # studio/timing_video.py: three sound-led tests after the kick game (keep the beat, who stops playing, pause on the snare).
+    style: timing              # Paused until Dylan has seen the samples; when live, two of tests8's four slots; stays 7.
+    paused: true
+    experiment: true
+    per_night: 2
+    join: 26
+  - campaign: physics_sims     # studio/marblerace_video.py (2026-12-21): six marbles, one drop; the gate, the spinners and the bumpers run on
+    style: marblerace          # the song, the winner crosses on a bar line. Paused until Dylan has seen the sample. When it goes live:
+    paused: true               # it takes a slot in config.yaml's style_quota; posts_per_day stays as it is.
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: algo_races     # studio/fight_video.py (2026-12-20, after a reel Dylan sent): algorithms fight for one arena,
     style: fight               # same speed, own strategy (studio/fight_sim.py). Live 2026-12-20 after Dylan saw the samples
     experiment: true           # ("These are strong"); no narration on this page (Dylan).
@@ -389,7 +435,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel
     experiment: true
-    per_night: 2   # 2026-12-19 Dylan: every page posts its best. see track. Was 1.
+    per_night: 4   # 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
     join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -522,7 +568,7 @@ targets:
   - campaign: physics_sims  # satisfying physics sims: every collision lands on a hit from the song
     style: physics
     trial_share: 0.34          # 2026-12-16 (Dylan): some of the proven posts go to non-followers as trials too
-    retire: {scene: [square, pendulum, escape]}      # docs/brain/reviews/2026-11-26: circle and rings stay; escape 2026-12-19
+    retire: {scene: [square, pendulum, escape, circle]}      # docs/brain/reviews/2026-11-26: circle and rings stay; escape 2026-12-19
     # 2026-12-02: the ring escape (PR #217/#218, Dylan's pick) came up once in a week at 1 a night across 3 scenes, so
     # one slot a night is now always the escape (its eq and mode knobs still learn) and the other is circle or rings.
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md): rings 3,225 median (n=4) and circle 1,793 (n=3) against the escape's 197 (n=3):
@@ -533,8 +579,9 @@ targets:
     # 2026-12-21 (Muse builder): rings 1,352-1,867 views on every post since 12-14 (n=3) but only one booked every ~3 days
     # (the same-subject hold counted the page's other styles; fixed per style in src/cli.py the same day). Marble, smoke
     # and strings retired the same day (never over 233); two of their three slots come here: rings 4, circle 1.
+    # 2026-12-21 review: circle 187 median (n=13, 2 over 600) leaves too; its slot goes back to the pour (fluid, below).
     mix: {scene: {rings: 3}}
-    per_night: 4   # 2026-12-21: was 5; the page posts 9 a day now (campaigns/physics_sims/config.yaml). 2026-12-21: 3 -> 5 (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
+    per_night: 3   # 2026-12-21: 5 -> 4 (rings only). 3 -> 5 the same morning (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
@@ -545,13 +592,17 @@ targets:
     # for 3 a night (with 8 it made 2, and was about to make 1).
     # 2026-12-06 review: note (n=3, median 165), title (n=3, 161) and airfoil (n=4, 150) against headphones 633 and mic 414.
     retire: {obstacle: [cylinder, note, title, airfoil], view: [smoke], scene: [tunnel]}   # 2026-12-15 review: the pour 1,255 median (n=13), the wind tunnel 151 (n=21): pours only
-    per_night: 0   # 2026-12-18 Muse audit: fluid sims were 40% of output and the bottom of the table (11-21 views); ball-in-rings gets the slots               # 2026-12-14 audit: a slot to stopit. 3 until 12-14, 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
+    # 2026-12-21 review: the style's 166 median was two things: the wind tunnel (152, n=24; the older shapes 165, n=26) and the
+    # exact pour (1,212, n=18, 10 over 600; bulb 4 of 4). Off on 12-18 with the tunnel; the pour comes back, two a night.
+    mix: {scene: {pour: 1}}
+    per_night: 1   # 0 from 2026-12-18 Muse audit: fluid sims were 40% of output and the bottom of the table (11-21 views); ball-in-rings gets the slots               # 2026-12-14 audit: a slot to stopit. 3 until 12-14, 4 until 2026-12-02 (a slot to the ring escape), 3 until 2026-11-29, 2 until 2026-11-26
     join: 30
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
     trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
     retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
-    per_night: 4   # 2026-12-21: was 6; the page posts 9 a day now (campaigns/physics_sims/config.yaml). 2026-12-19 Dylan: every page posts its best. stopit 1,183 median (n=13) against 218 for the bouncing balls (n=14). Was 4.               ; 2026-12-17 experiments: winning (217 median vs fluid 160, 1.36x, n=18), +1; still every video a trial. 2 from the 2026-12-14 audit: bollard/cra
+    # 2026-12-21 review: 22 things (was 4), five worlds to drive through, and `mode: three` (a new thing each time round).
+    per_night: 4   # 2026-12-19 Dylan: every page posts its best. stopit 1,183 median (n=13) against 218 for the bouncing balls (n=14). Was 4.               ; 2026-12-17 experiments: winning (217 median vs fluid 160, 1.36x, n=18), +1; still every video a trial. 2 from the 2026-12-14 audit: bollard/cra
     join: 30
   - campaign: physics_sims  # 2026-12-13 trial (studio/marble_video.py): marbles rain into a hidden animal, a 2048 number doubling to 8,192
     style: marble
@@ -604,9 +655,12 @@ targets:
     # fireballs, storms, daylight). The page's 8 stay track 3 + duel 2 + these 3, and the 3 are three different things:
     # one satellites (now also by constellation, knob `group`), one quakes (also by city or M4.5+, `region` / `floor`),
     # one of the new five (the learner's pick among them; with no posts yet they come out about evenly). Was satellites 2, quakes 1.
-    mix: {scene: {satellites: 1, quakes: 1, 'fires|aurora|fireballs|storms|daylight': 1}}
-    retire: {cut: [full], spin: [fast], scene: [flights]}
-    per_night: 3   # 2026-12-20: 4 -> 3 (flights to track). 4 from 2026-12-19 Dylan: every page posts its best. the globe scenes give two slots to track and duel. Was 5.
+    # 2026-12-21 review: a globe that only turns passed 600 views 24 times in 121 posts (20%); a line being drawn (track, 9 of
+    # 9) or a map being decided (duel, 6 of 7) nearly always does. One a night, always from the five new scenes, which
+    # have no numbers yet; satellites (213, n=31), quakes (174, n=31) and iss leave. Their two slots go to duel.
+    mix: {scene: {'fires|aurora|fireballs|storms|daylight': 1}}
+    retire: {cut: [full], spin: [fast], scene: [flights, satellites, quakes, iss]}
+    per_night: 1   # 2026-12-21: 3 -> 1. 2026-12-20: 4 -> 3 (flights to track). 4 from 2026-12-19 Dylan: every page posts its best. the globe scenes give two slots to track and duel. Was 5.
     join: 30
   - campaign: retro_arcade  # retro.vibes.arcade: PS2-era game levels made on Kaggle (studio/retro_gen.py), cut on the bar
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -860,6 +914,7 @@ targets:
     # with six posts in 49 over 1,100; four of the six were `pause` or `tap` (pause 242 median, the only test above the
     # floor). Two of three a night are those; beat (116), cups (133) and code leave.
     mix: {test: {'pause|tap': 2}}
+    # 2026-12-21: memory, count and pause no longer tell the answer at the end (Dylan's rule for puzzles); shorter by it.
     per_night: 4               # 5 until 2026-11-26
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent

@@ -77,6 +77,26 @@ def load_pair(pid):
     return d
 
 
+def pair_odds(pids):
+    """How often each subject is drawn: a close result (or one nobody can call) more than a foregone one (2026-12-21)."""
+    out = []
+    for p in pids:
+        d = load_pair(p)
+        if d['kind'] == 'most': out.append(2); continue
+        a, b = (d['counts'][s['key']] for s in d['sides']); wa, wb = (sum(x[c] > y[c] for c in a) for x, y in ((a, b), (b, a)))
+        out.append(5 if min(wa, wb) >= 18 else 3 if min(wa, wb) >= 9 else 1)
+    return out
+
+
+def readable(col, bg):
+    """A side's colour as type: a yellow or a light blue is pulled darker on the light page, a dark one lighter at night."""
+    lum = lambda c: 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
+    for _ in range(12):
+        if abs(lum(col) - lum(bg)) > 105: break
+        col = tuple(int(v * 0.9) for v in col) if lum(bg) > 128 else tuple(int(v + (255 - v) * 0.14) for v in col)
+    return col
+
+
 def ease_out_back(u, s=2.2):
     u = min(max(u, 0.0), 1.0) - 1; return 1 + u * u * ((s + 1) * u + s)
 
@@ -104,7 +124,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0 = t0; self.seed = seed
         r = random.Random(seed); song = json.loads(_read(os.path.join(song_dir, 'song.json')))
-        self.pid = K.pick('pair', pairs(), r); self.D = load_pair(self.pid)
+        ids = pairs(); self.pid = K.pick('pair', ids, r, weights=pair_odds(ids)); self.D = load_pair(self.pid)
         self.palette = K.pick('palette', ['paper', 'paper', 'night'], r); self.P = PALETTES[self.palette]
         self.mode = self.D['kind']
         self.order = K.pick('order', ['shuffle', 'sweep', 'suspense'], r) if self.mode == 'duel' else 'rising'
@@ -327,7 +347,7 @@ class Video:
             d.text((x0 + 470 - 26 - tw, y0 + 52 - fs.size * 0.62), num, font=fs, fill=(P['lose'] if lose else P['ink']) + (255,))
         # the tug of war: the share of the states filled so far, the middle marked
         y = 622; x0, x1 = 60, W - 60; tot = max(1, a + b)
-        ca, cb = hexc(sides[0]['map']), hexc(sides[1]['map'])
+        ca, cb = hexc(sides[0]['map']), hexc(sides[1]['map']); ta, tb = readable(ca, P['bg']), readable(cb, P['bg'])
         d.rounded_rectangle((x0, y, x1, y + 18), 9, fill=P['empty'] + (255,))
         if a + b:
             xm = x0 + (x1 - x0) * a / tot
@@ -337,8 +357,8 @@ class Video:
         fsm = font('Figtree', 26)
         if not done: s_ = '%d of 51' % (a + b)
         else:
-            ta = sum(D['counts'][sides[0]['key']].values()); tb = sum(D['counts'][sides[1]['key']].values())
-            s_ = '%s %s  ·  %s %s' % (f'{ta:,}', sides[0]['name'], f'{tb:,}', sides[1]['name']) + ('  (%s)' % D['unit'] if D.get('unit') else '')
+            na = sum(D['counts'][sides[0]['key']].values()); nb = sum(D['counts'][sides[1]['key']].values())
+            s_ = '%s %s  ·  %s %s' % (f'{na:,}', sides[0]['name'], f'{nb:,}', sides[1]['name']) + ('  (%s)' % D['unit'] if D.get('unit') else '')
         d.text(((W - d.textlength(s_, font=fsm)) / 2, y + 30), s_, font=fsm, fill=P['dim'])
         # the ticker: the state just filled, its two counts
         y = 1300
@@ -348,7 +368,7 @@ class Video:
                 al = int(255 * min(1, (age + 1) / 3)); dy = max(0, 8 - age * 2)
                 na, nb_ = D['counts'][sides[0]['key']][c], D['counts'][sides[1]['key']][c]
                 fn = font('Montserrat-ExtraBold', 44); fnum = font('Montserrat-ExtraBold', 44); fu = font('Figtree', 30)
-                parts = [(usmap.NAMES[c], fn, P['ink']), ('   ', fu, P['ink']), (f'{na:,}', fnum, ca), ('  vs  ', fu, P['dim']), (f'{nb_:,}', fnum, cb)]
+                parts = [(usmap.NAMES[c], fn, P['ink']), ('   ', fu, P['ink']), (f'{na:,}', fnum, ta), ('  vs  ', fu, P['dim']), (f'{nb_:,}', fnum, tb)]
                 tw = sum(d.textlength(t, font=ff) for t, ff, _ in parts); x = (W - tw) / 2
                 for t, ff, col in parts:
                     d.text((x, y + dy + (44 - ff.size) * 0.7), t, font=ff, fill=col + (al,)); x += d.textlength(t, font=ff)
@@ -375,8 +395,8 @@ class Video:
             v = self.vmax * k / (x1 - x0 - 1)
             d.line((x0 + k, y, x0 + k, y + 20), fill=self.ramp(round(v) if v < 0.5 else v) + (255,))
         fs = font('Figtree', 26)
-        d.text((x0 - 14 - d.textlength('0', font=fs), y - 4), '0', font=fs, fill=P['dim']); d.text((x1 + 14, y - 4), str(self.vmax), font=fs, fill=P['dim'])
-        note = '%s per state%s' % (D.get('unit', ''), ' (total)' if D.get('measure', 'total') == 'total' else ' per 1M people')
+        d.text((x0 - 14 - d.textlength('0', font=fs), y - 4), '0', font=fs, fill=P['dim']); d.text((x1 + 14, y - 4), f'{self.vmax:,}', font=fs, fill=P['dim'])
+        note = '%s per state%s' % (D.get('subject') or D.get('unit', ''), ' (total)' if D.get('measure', 'total') == 'total' else ' per 1M people')
         d.text(((W - d.textlength(note, font=fs)) / 2, y + 30), note, font=fs, fill=P['dim'])
         # rank labels on the map for the revealed top rows
         rows = [(j, v, cs) for j, (v, cs) in enumerate(self.top)]
@@ -387,10 +407,9 @@ class Video:
             if i < t: continue
             for c in cs:
                 cx, cy = self.map[c].c; u = ease_out_back(min(1, (i - t) / 7))
-                rad = 24 * u
+                rad = 24 * u; s = f'{v:,}'; fl = font('Montserrat-ExtraBold', max(1, int(26 * u))); hw = max(rad, d.textlength(s, font=fl) / 2 + 11 * u)
                 if c == 'DC': cx += 14; cy += 8
-                d.ellipse((cx - rad, cy - rad, cx + rad, cy + rad), fill=P['card'] + (255,), outline=P['ink'] + (255,), width=3)
-                fl = font('Montserrat-ExtraBold', max(1, int(26 * u))); s = str(v)
+                d.rounded_rectangle((cx - hw, cy - rad, cx + hw, cy + rad), rad, fill=P['card'] + (255,), outline=P['ink'] + (255,), width=3)
                 d.text((cx - d.textlength(s, font=fl) / 2, cy - 17 * u), s, font=fl, fill=P['ink'] + (255,))
         # the list under the map: 5th to 1st, the 1st hidden until the reveal
         y0 = 1138; rh = 0
@@ -412,7 +431,7 @@ class Video:
             ff = fn
             while d.textlength(label, font=ff) > 560 and ff.size > 18: ff = font('Montserrat-ExtraBold', ff.size - 2)
             d.text((210 + dx, ry + (36 - ff.size) * 0.6), label, font=ff, fill=(col if j == 0 else P['ink']) + (int(255 * u),))
-            s = '%d %s' % (v, D.get('unit', '')) if j == 0 else str(v)
+            s = (f'{v:,} ' + D.get('unit', '')).strip() if j == 0 else f'{v:,}'
             d.text((910 - d.textlength(s, font=fv), ry), s, font=fv, fill=col + (int(255 * u),))
 
     def static_lines(self):

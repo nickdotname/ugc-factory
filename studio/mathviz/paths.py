@@ -154,7 +154,7 @@ def frame(i):
         shown = [(r_, OVER + 0.3, j) for j, r_ in enumerate(rows)] if k < WHY or SHORT else []
         if k >= WHY: shown += [(r_, WHY, j) for j, r_ in enumerate(why)]
         for y_, ((s, col, sz, fnt), t0, j) in enumerate(shown):
-            e = float(ease_back((k - t0 - 0.5 * j) / 0.4)); paste(c, text(s, F(fnt, sz), col, stroke=3 if fnt == FONT else 0), W / 2, 820 + 100 * y_, e, min(1, e))
+            e = float(ease_back((k - t0 - 0.5 * j) / 0.4)); paste(c, text(s, F(fnt, sz), col, stroke=3 if fnt == FONT and not ST.light else 0), W / 2, 820 + 100 * y_, e, min(1, e))
         least, most = (round(100 * len(RES[nm][0]) / OPEN) for nm in (min(NAMES, key=lambda nm: len(RES[nm][0])), max(NAMES, key=lambda nm: len(RES[nm][0]))))
         if not SHORT: paste(c, text('same maze: %d%% of it searched vs %d%%' % (least, most), F(INTER, 40), ST.muted), W / 2, 1560, 1, float(ease_out((k - 41.5) / 0.6)))
     amp, ph = shake_at(k, HITS, ST)

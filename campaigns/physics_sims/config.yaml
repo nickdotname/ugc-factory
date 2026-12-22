@@ -152,7 +152,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {tubes: 1, physics: 4, stopit: 4}   # 2026-12-21 Muse builder: strings, marble and smoke off (never over 233); their slots to rings (1,352-1,867 every post; 10 unbooked in stock). Was {tubes 1, strings 1, physics 3, stopit 6, marble 1, smoke 1}. 2026-12-14: a style gets its slots and no more
+  style_quota: {tubes: 1, physics: 3, stopit: 4, fluid: 1}   # 2026-12-21 review, inside the page's 9 a day: rings 3, the pour back with 1 (1,212 median, n=18). Earlier that day: 2026-12-21 Muse builder: strings, marble and smoke off (never over 233); their slots to rings (1,352-1,867 every post; 10 unbooked in stock). Was {tubes 1, strings 1, physics 3, stopit 6, marble 1, smoke 1}. 2026-12-14: a style gets its slots and no more
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
