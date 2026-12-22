@@ -1,0 +1,26 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.74 words/s  pitch [89, 139, 207]  = 6.82  (89 s)  In this town, rock -paper -scissors is the law. Loser has to do it. That's how we got a mayor. That's how we got a dentist. Against me, my brother Blue has never lost. Ten years.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.29 words/s  pitch [101, 139, 217]  = 6.48  (62 s)  In this town, rock, paper, scissors is the law. Loser has to do it. That's how we got a mayor. That's how we got a dentist. Against me, my brother Blue has never lost. 10 years.
+   narrator 0  heard 1.00  4.48 words/s  pitch [101, 132, 193]  = 6.26  (54 s)  I do the dishes. I had a root canal. His root canal. Then the volcano woke up. Somebody had to go turn it off. The whole town played. It came down to us.
+   narrator 1  heard 1.00  4.60 words/s  pitch [99, 178, 249]  = 6.39  (53 s)  I do the dishes, I had a root canal, his root canal, then the volcano woke up, somebody had to go turn it off, the whole town played, it came down to us.
+   narrator 0  heard 0.97  4.17 words/s  pitch [104, 162, 206]  = 6.29  (49 s)  Here's the thing. Blue only throws rock. I've known since I was six, so I drew scissors. Like always. He drew paper. You always throw rock.
+   narrator 1  heard 0.95  3.60 words/s  pitch [113, 189, 251]  = 6.47  (56 s)  Here's the thing, blue only froze rock. I've known since I was six, so I drew scissors. Like always, he threw paper. You always throw rock.
+   narrator 2  heard 0.97  4.60 words/s  pitch [96, 166, 249]  = 6.20  (47 s)  Here's the thing, blue only throws rock. I've known since I was six, so I threw scissors. Like always, heat your paper. You always throw rock.
+   narrator 3  heard 0.97  4.12 words/s  pitch [114, 189, 252]  = 6.42  (52 s)  It's the thing. Blue only throws rock. I've known since I was six, so I threw scissors. Like always. He threw paper. You always throw rock.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.59 words/s  pitch [91, 127, 167]  = 6.61  (28 s)  You always let me win.
+   blue 1  heard 1.00  2.92 words/s  pitch [105, 133, 159]  = 6.42  (30 s)  You always let me win.
+   narrator 0  heard 1.00  3.99 words/s  pitch [108, 134, 216]  = 6.55  (30 s)  So, he has to go. The law doesn't say he goes alone.
+   narrator 1  heard 1.00  4.00 words/s  pitch [107, 141, 230]  = 6.62  (31 s)  So he has to go. The law doesn't say he goes alone.
+   blue 0  heard 1.00  3.55 words/s  pitch [129, 146, 178]  = 6.33  (25 s)  Best of three?
+   blue 1  heard 1.00  3.61 words/s  pitch [132, 150, 191]  = 6.37  (25 s)  Best of three?
+blox-rps: 6 paragraphs, 31 s, worst heard 0.95
