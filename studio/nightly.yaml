@@ -428,10 +428,17 @@ targets:
     experiment: true
     per_night: 1
     join: 18
+  - campaign: museum_zoom     # studio/seek_video.py: three things to find in one crowded painting while the camera crosses it once a round
+    style: seek
+    paused: true               # until Dylan has seen a sample; then it takes `spot`'s slot. One painting so far, nine sets.
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: museum_zoom     # studio/spot_video.py: spot the difference in a public-domain painting
     style: spot
     experiment: true
-    per_night: 1
+    keep_stock: true
+    per_night: 0               # 2026-12-22: median 41 over 7 posts (artplay 146.5); its slot is `seek`'s once Dylan has seen that
     join: 20
   - campaign: vintage_archive     # studio/years_video.py: pre-1931 film, one year a cut. 2026-12-18: the page became sonic.dancer (music theory); retired, stock kept
     style: years
@@ -979,6 +986,7 @@ targets:
   - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
     style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
     per_night: 3   # 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
+    retire: {play: [puzzle]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
     join: 15
   - campaign: notes_date     # @situationship.notes
     style: notes_date          # back 2026-12-18 (Dylan: "situation notes unlocked trials"); paused 2026-11-26 for weak reach
@@ -1079,6 +1087,65 @@ targets:
     experiment: true
     per_night: 1
     join: 12
+  # 2026-12-22: text with one thing to wait for (studio/typed_video.py, bank studio/notes/typed.json). unsent: an answer typed,
+  # deleted, typed again, then what is really sent. edit: a note corrected a line at a time, the title last. Paused until
+  # Dylan has seen the samples. When he says yes: un-pause and set notes_<page> per_night to 0, never more posts a day.
+  - campaign: notes_her
+    style: unsent_her
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
+  - campaign: notes_him
+    style: unsent_him
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
+  - campaign: notes_date
+    style: unsent_date
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
+  - campaign: notes_college
+    style: unsent_college
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
+  - campaign: notes_her
+    style: edit_her
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
+  - campaign: notes_him
+    style: edit_him
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
+  - campaign: notes_date
+    style: edit_date
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
+  - campaign: notes_college
+    style: edit_college
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
+    trial_share: 0.5
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)
