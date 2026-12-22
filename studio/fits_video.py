@@ -144,7 +144,8 @@ class Video:
         def spot(p, Q, h=0.0):
             q = self.B.T @ (Q @ p['mid']); return W / 2 + q[1] * R * (1 + h), CY - q[2] * R * (1 + h), q[0]
         def label(p, x, y): text(x, y, p['name'].replace(', lower 48', '').upper().replace('UNITED KINGDOM', 'UK'), int(np.clip(math.sqrt(p['km2']) / PF.ER * R * .24, 21, 62)), wide=max(76, math.sqrt(p['km2']) / PF.ER * R * .95), stroke=4)
-        if i < self.land[0]: x = smooth((self.land[0] - i) / 12); q = self.B.T @ np.array(self.S['centre']); text(W / 2 + q[1] * R, CY - q[2] * R, self.S['name'], int(104 * max(.05, x)), stroke=5, wide=640) if x > .1 else None
+        gone = self.go[0] + .22 * (self.land[0] - self.go[0])                                  # its name is out of the way before the first one arrives
+        if i < gone + 8: x = smooth((gone + 8 - i) / 8); q = self.B.T @ np.array(self.S['centre']); text(W / 2 + q[1] * R, CY - q[2] * R, self.S['name'], int(104 * max(.05, x)), stroke=5, wide=640) if x > .1 else None
         for k, p in enumerate(self.pieces[:self.done]): label(p, *spot(p, p['R'])[:2])
         for k, p, Q, h, u in act:
             x, y, z = spot(p, Q, h)

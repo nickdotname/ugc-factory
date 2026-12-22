@@ -127,7 +127,7 @@ M.sort = () => {
       under[j].intensity = 46 + 26 * kick + (j === lost ? 150 * smooth(S.land - 40, S.land, f) * (1 - .6 * sunk) : 0); });
     bars.done(); sparks.position.set(0, .6, slabs[lost].z + 1); sparks.scale.set(16, 5, 1); sparks.material.opacity = over ? .75 * Math.exp(-(f - S.land) / 26) : 0;
     const u = f / N, z = smooth(S.land - 70, S.land + 4, f), a = -.12 + .24 * u;                       // drifts across, then leans in on the last slab
-    look(Math.sin(a) * 26, lerp(28, 34, z), Math.cos(a) * lerp(26.5, 17.5, z), 0, 0, lerp(-.8, .35, z), 40);
+    look(Math.sin(a) * 26, lerp(28, 34, z), Math.cos(a) * lerp(26.5, 17.5, z), 0, 0, lerp(-.8, -.45, z), 40);
     $('line').textContent = over ? '' : 'STEP ' + Math.floor(T) + ' OF ' + S.budget; if (over) title(S.lanes[lost].name + ' SANK', '#ff8a4a', 'it had ' + (S.lanes[lost].steps - S.budget) + ' steps to go'); else title('SORT OR SINK', '', 'same numbers. every step, all four sink a little');
   };
 };
