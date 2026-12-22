@@ -69,6 +69,7 @@ def main():
     for w, t in words:
         if rows and len(' '.join(x for x, _ in rows[-1])) + 1 + len(w) <= 22 and len(rows[-1]) < 5: rows[-1].append([w, t])
         else: rows.append([[w, t]])
+    if len(rows) > 1 and len(rows[-1]) == 1: last = rows.pop(); rows[-1] += last                   # never one word left on a screen of its own
     sp = dict(scenes=[dict(name='garage', t0=0, t1=p['dur'])], beats=[round(b - p['t0'], 3) for b in beats if b - p['t0'] < p['dur'] + 1], shots=p['shots'], sung=rows, sungEnd=p['sung_end'], hit=p['hit'], who=sk['who'],
               dur=p['dur'], title=song['title'], room=room, seed=seed, set=sk.get('set', ''), credit='♪ %s / %s' % (song['title'].lower(), song.get('artist', 'Close Quarters').lower()))
     if os.environ.get('CQ_TAKE_SCALE'): sp['scale'] = float(os.environ['CQ_TAKE_SCALE'])

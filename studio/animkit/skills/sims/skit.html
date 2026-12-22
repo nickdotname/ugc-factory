@@ -101,9 +101,9 @@ function renderAt(t) {
     P.pos = [x * (singing && !near ? .82 : 1.12) + P.pos[0], P.pos[1], .3 + P.pos[2]]; P.yaw = (P.yaw || 0) + face; sim.pose(P); sim.face(FACE(what, t, j, a0)); HELD[j].visible = what === 'text'; WORN[j].visible = !!(b.wear && b.wear[0] === (j ? 'blue' : 'red')); shadowOf[j].position.set(P.pos[0], .017, P.pos[2]); });
   gtr.visible = b.blue === 'play' || SPEC.guitar === true; if (b.prop) showProp(b.prop); rock.visible = SPEC.set === 'boulder'; rock.rotation.z = .05 * Math.sin(t * 2);
   cap.style.visibility = b.text ? 'visible' : 'hidden'; if (b.text) { cap.textContent = b.text; if ((b.text || '').startsWith('*')) cap.style.fontStyle = 'italic'; else cap.style.fontStyle = 'normal'; cap.style.color = b.by === 'red' ? RED : BLUE; const s = 1 + (i ? .14 : 0) * Math.exp(-16 * a0) * Math.cos(a0 * 26); cap.style.transform = `translateX(-50%) rotate(${b.by === 'red' ? -1.6 : 1.6}deg) scale(${s.toFixed(4)})`; cap.style.width = 'max-content'; cap.style.top = b.by === 'red' ? '318px' : '330px'; }
-  let row = null; for (const r of SUNG) if (r[0][1] <= t + .03) row = r; const last = SUNG.length ? SUNG[SUNG.length - 1] : null; if (row && t > SPEC.sungEnd) row = null;
+  let row = null; for (const r of SUNG) if (r[0][1] <= t + .03) row = r; const last = SUNG.length ? SUNG[SUNG.length - 1] : null; if (row && (t > SPEC.sungEnd || !singing)) row = null;
   sung.style.visibility = row ? 'visible' : 'hidden'; if (row) { sung.innerHTML = row.map(([w, tw]) => `<span style="color:${tw <= t + .03 ? (SPEC.who === 'red' ? '#ff6a5c' : '#7cc0ff') : '#ffffff'}">${w}</span>`).join(' '); sung.style.transform = `scale(${(1 + .08 * Math.exp(-12 * Math.max(0, t - row[0][1]))).toFixed(4)})`; }
-  U.uF.value = Math.abs(t - HIT) < .034 ? .75 : 0;
+  U.uF.value = Math.abs(t - HIT) < .034 ? .4 : 0;
   renderer.setRenderTarget(rtS); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(post, postCam);
 }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
