@@ -20,6 +20,7 @@ jobs:
           - {"style": "math3d", "seed": "9", "song": "wont-be-the-same-again", "win": "40,60", "name": "big_bend", "knobs": "{\"topic\":\"bend\",\"look\":\"plum\"}"}
           - {"style": "math3d", "seed": "7", "song": "full-ride", "win": "40,60", "name": "big_holes", "knobs": "{\"topic\":\"holes\",\"look\":\"plum\"}"}
           - {"style": "portrait", "seed": "5", "song": "talk", "win": "40,60", "name": "portrait_guess", "knobs": "{\"work\":\"aic:80607\"}"}
+          - {"style": "math", "seed": "8", "song": "recess-rewind", "win": "30,60", "name": "math_roll", "knobs": "{\"topic\":\"roll\",\"theme\":\"midnight\",\"wheels\":\"2-3-4-5-6-7\",\"font\":\"poppins\"}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
