@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-21T12:29:30.309006Z",
+  "generated_at": "2026-12-22T11:49:45.199985Z",
   "items": [
     {
-      "id": "74f7e688-97cd-42cc-a63e-b4e60d91eff4",
-      "scheduled_for": "2026-12-21T15:23:00-05:00",
-      "rendered_at": "2026-12-21T11:33:12.703908Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-21/74f7e688-97cd-42cc-a63e-b4e60d91eff4.mp4",
-      "caption": "i don't need therapy i need a parking spot right in front of the store\n🎧 Full Ride – @close__quarters #skateboarding #skatelife #relatable",
+      "id": "b131dba1-507b-4905-a644-b546ec957894",
+      "scheduled_for": "2026-12-22T15:23:00-05:00",
+      "rendered_at": "2026-12-22T11:33:16.066275Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-22/b131dba1-507b-4905-a644-b546ec957894.mp4",
+      "caption": "are you filming\n🎧 Suspended – @close__quarters #skateboarding #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.405,
-        "anchor_y": 0.525,
+        "anchor_x": 0.536,
+        "anchor_y": 0.454,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "full_ride",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "cover_at_ms": 4000,
+      "cover_at_ms": 3500,
       "posts": [
         {
           "account": "him_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-3bacf09b-f91a-4cb0-b852-44f2dd51fb18",
+          "buffer_post_id": "igo-aa37310b-7596-441c-800d-042ad8cb29b3",
           "last_error": null,
-          "scheduled_for": "2026-12-21T20:23:00-05:00"
+          "scheduled_for": "2026-12-22T20:23:00-05:00"
         }
       ],
       "captions": {},
@@ -55,49 +55,49 @@
       "last_error": null
     },
     {
-      "id": "2c590717-f4c8-444c-a45e-6faafc4902aa",
-      "scheduled_for": "2026-12-21T20:23:00-05:00",
-      "rendered_at": "2026-12-21T11:33:12.703908Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-21/2c590717-f4c8-444c-a45e-6faafc4902aa.mp4",
-      "caption": "i don't overthink, i just replay one conversation from tuesday for the rest of the year\n🎧 Silver and Gold – @close__quarters #skatelife #relatable #humor #skater",
+      "id": "b4bcf657-a3b9-436a-abe9-f6f42fcfbdb9",
+      "scheduled_for": "2026-12-22T20:23:00-05:00",
+      "rendered_at": "2026-12-22T11:33:16.066275Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-22/b4bcf657-a3b9-436a-abe9-f6f42fcfbdb9.mp4",
+      "caption": "she likes smart guys so now i'm\n🎧 Evil Close Quarters – @close__quarters #skateboarding #songlyrics #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.438,
-        "anchor_y": 0.254,
+        "anchor_x": 0.305,
+        "anchor_y": 0.326,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Silver and Gold by @close__quarters, off the album EDUCATION",
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
+      "cover_at_ms": 3500,
       "posts": [
         {
           "account": "him_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-42e5d8db-4e34-49f5-95df-a0ca8c165f9e",
+          "buffer_post_id": "igo-739e658c-41a5-4ca9-b85f-72a023217a20",
           "last_error": null,
-          "scheduled_for": "2026-12-22T15:23:00-05:00"
+          "scheduled_for": "2026-12-23T15:23:00-05:00"
         }
       ],
       "captions": {},

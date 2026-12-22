@@ -467,6 +467,8 @@ The clock's own cron (`17 */2 * * *`) did not fire either: the 08:20 run ended a
 14:10 to 16:05 (no posts were due in that gap). Restarted by hand at 16:05; `clock.yml` now starts its next run as
 its last step (`if: always()`), held by the `clock` concurrency group until the current one ends, so the backup
 clock no longer depends on GitHub's cron while the Worker is down.
+It shares the repo's GitHub hour: when the hour is spent (2026-12-22 11:47, two renders) its run check fails, counts as "a run
+exists" and starts nothing until the reset (11:45 to 12:05 silent). A hand start with a personal token works meanwhile.
 
 ## A slot grid tighter than the hour gap books every second slot (2026-12-21)
 Top-up keeps an account's posts an hour apart. 13 a day in a 12:00-23:00 window is a slot every 51 minutes, so each slot was

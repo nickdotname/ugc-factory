@@ -2466,6 +2466,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-22T11:33:16.066275Z",
+      "item_id": "b131dba1-507b-4905-a644-b546ec957894",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "are you filming\n🎧 Suspended – @close__quarters #skateboarding #relatable",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.536,
+        "anchor_y": 0.454,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-aa37310b-7596-441c-800d-042ad8cb29b3",
+      "post_ids": {
+        "him_ig": "igo-aa37310b-7596-441c-800d-042ad8cb29b3"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-22T11:33:16.066275Z",
+      "item_id": "b4bcf657-a3b9-436a-abe9-f6f42fcfbdb9",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "she likes smart guys so now i'm\n🎧 Evil Close Quarters – @close__quarters #skateboarding #songlyrics #relatable",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.305,
+        "anchor_y": 0.326,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-739e658c-41a5-4ca9-b85f-72a023217a20",
+      "post_ids": {
+        "him_ig": "igo-739e658c-41a5-4ca9-b85f-72a023217a20"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

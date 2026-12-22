@@ -1,171 +1,6 @@
 {
-  "generated_at": "2026-12-21T12:00:56.973005Z",
+  "generated_at": "2026-12-22T11:35:55.309468Z",
   "items": [
-    {
-      "id": "aee46e4d-f0ba-474d-8dd4-98e7f6192a47",
-      "scheduled_for": "2026-12-15T19:32:00-05:00",
-      "rendered_at": "2026-12-15T08:32:54.370821Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-15/aee46e4d-f0ba-474d-8dd4-98e7f6192a47.mp4",
-      "caption": "old paintings, new tricks\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.326,
-        "anchor_y": 0.589,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Full Ride by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "old paintings, new tricks\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nlink in bio to stream Full Ride"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2abed5e5-b601-4f27-a69b-2c3c4d623d99",
-      "scheduled_for": "2026-12-17T12:12:00-05:00",
-      "rendered_at": "2026-12-16T15:30:06.189201Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-16/2abed5e5-b601-4f27-a69b-2c3c4d623d99.mp4",
-      "caption": "the name is at the end\n🎧 Fixation – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.25,
-        "anchor_y": 0.646,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Fixation – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9812f7f9-df98-42f3-902f-64bf2b305635",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T17:42:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the name is at the end\n🎧 Fixation – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Fixation: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a1d60424-6610-41b3-b8fa-969c0f86db52",
-      "scheduled_for": "2026-12-17T15:52:00-05:00",
-      "rendered_at": "2026-12-16T15:30:06.189201Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-16/a1d60424-6610-41b3-b8fa-969c0f86db52.mp4",
-      "caption": "how fast did you get it?\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.53,
-        "anchor_y": 0.726,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ae5771fe-f76b-474a-a82b-f784ee761391",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T20:27:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "how fast did you get it?\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nPrologue: Before is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "857a10c2-da12-4e4d-a254-1f66016905d0",
       "scheduled_for": "2026-12-17T20:27:00-05:00",
@@ -217,114 +52,6 @@
       },
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c5987b07-c958-4e6d-a9af-b203de71ab0a",
-      "scheduled_for": "2026-12-18T12:12:00-05:00",
-      "rendered_at": "2026-12-17T11:08:02.602180Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-17/c5987b07-c958-4e6d-a9af-b203de71ab0a.mp4",
-      "caption": "the name is at the end\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.654,
-        "anchor_y": 0.426,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4101423a-5bb2-42ed-973b-48a9888a1830",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T14:57:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the name is at the end\n🎧 Evil Close Quarters – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nEvil Close Quarters is out now. link in bio to stream it"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "daccf180-987e-4ac8-8d39-d65528afa6cf",
-      "scheduled_for": "2026-12-19T14:57:00-05:00",
-      "rendered_at": "2026-12-19T10:23:45.660052Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-19/daccf180-987e-4ac8-8d39-d65528afa6cf.mp4",
-      "caption": "how fast did you get it?\n🎧 Prologue: Before – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.254,
-        "anchor_y": 0.291,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9f2c149e-3f46-479b-953d-133dd53a3cf5",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T17:42:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -383,220 +110,6 @@
       "last_error": null
     },
     {
-      "id": "36030dc0-175d-40a3-a7f9-42290d61303a",
-      "scheduled_for": "2026-12-20T20:27:00-05:00",
-      "rendered_at": "2026-12-20T20:29:00.754310Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-20/36030dc0-175d-40a3-a7f9-42290d61303a.mp4",
-      "caption": "old paintings, new tricks\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.628,
-        "anchor_y": 0.409,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "b843531e-a638-43fa-adc7-95fd613956bc",
-      "scheduled_for": "2026-12-21T12:12:00-05:00",
-      "rendered_at": "2026-12-20T20:29:00.754310Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-20/b843531e-a638-43fa-adc7-95fd613956bc.mp4",
-      "caption": "the name is at the end\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.297,
-        "anchor_y": 0.452,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Full Ride by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-53ba20a4-e066-4783-9ae1-572b1d8bcb60",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T20:27:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bab9edbd-dbc4-4079-8d93-b5e74f350914",
-      "scheduled_for": "2026-12-21T14:57:00-05:00",
-      "rendered_at": "2026-12-21T11:34:36.844365Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-21/bab9edbd-dbc4-4079-8d93-b5e74f350914.mp4",
-      "caption": "the details are the whole point\n🎧 Fixation – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.73,
-        "anchor_y": 0.513,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-38b3d5be-96b9-4932-a82c-93e332340cb0",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T12:12:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "aa6fa9d6-d828-42e4-b15e-24b83a39f731",
-      "scheduled_for": "2026-12-21T17:42:00-05:00",
-      "rendered_at": "2026-12-21T11:34:36.844365Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-21/aa6fa9d6-d828-42e4-b15e-24b83a39f731.mp4",
-      "caption": "how fast did you get it?\n🎧 Recess (Rewind) – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.452,
-        "anchor_y": 0.681,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c867c06d-608c-4cd9-9afc-57677dfb23d7",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T12:12:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "71efc718-d81d-4b43-9814-5af0eab4aa65",
       "scheduled_for": "2026-12-21T20:27:00-05:00",
       "rendered_at": "2026-12-21T11:34:36.844365Z",
@@ -650,23 +163,23 @@
       "last_error": null
     },
     {
-      "id": "3d66029b-e6b4-4b76-8383-be2604dc066a",
+      "id": "bee33e82-34bc-4910-8844-c4cef572399c",
       "scheduled_for": "2026-12-22T12:12:00-05:00",
-      "rendered_at": "2026-12-21T11:34:36.844365Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-21/3d66029b-e6b4-4b76-8383-be2604dc066a.mp4",
-      "caption": "the same painting twice. a few things changed in the second\n🎧 Subway Maintenance – @close__quarters #arthistory #spotthedifference #museum #paintings #publicdomain",
+      "rendered_at": "2026-12-22T09:40:56.545719Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-22/bee33e82-34bc-4910-8844-c4cef572399c.mp4",
+      "caption": "public domain, full resolution\n🎧 Passage (Waiting) – @close__quarters #arthistory #museum #artdetails #oldart #closerlook",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.46,
-        "anchor_y": 0.426,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.489,
+        "anchor_y": 0.507,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -676,30 +189,104 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 12000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-67709692-fc7a-466e-a08b-6df0e6711d31",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T12:12:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 3500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5b4b7024-99d8-4568-af22-0f69f66b502d",
+      "scheduled_for": "2026-12-22T14:57:00-05:00",
+      "rendered_at": "2026-12-22T11:35:55.309468Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-22/5b4b7024-99d8-4568-af22-0f69f66b502d.mp4",
+      "caption": "no name on this one, on purpose\n🎧 Epilogue: Dismissal – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.699,
+        "anchor_y": 0.605,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ae1419c1-bfc8-414b-b9ef-47fd7cf10277",
+      "scheduled_for": "2026-12-22T17:42:00-05:00",
+      "rendered_at": "2026-12-22T11:35:55.309468Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-22/ae1419c1-bfc8-414b-b9ef-47fd7cf10277.mp4",
+      "caption": "old paintings, new tricks\n🎧 Recess (Rewind) – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.368,
+        "anchor_y": 0.589,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

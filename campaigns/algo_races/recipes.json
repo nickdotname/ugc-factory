@@ -216,6 +216,62 @@
     "candy",
     "neon"
    ]
+  },
+  "mazerun": {
+   "lineup": [
+    "bfs-dfs-astar-greedy",
+    "bfs-dfs-astar-wall",
+    "dfs-greedy-wall-astar",
+    "bfs-greedy-wall-both",
+    "dfs-both-astar-greedy",
+    "bfs-dfs-wall-both"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "size": [
+    "17",
+    "21"
+   ]
+  },
+  "sinksort": {
+   "lineup": [
+    "insertion-selection-heap-cocktail",
+    "quick-merge-shell-heap",
+    "bubble-insertion-heap-selection",
+    "shell-merge-insertion-selection",
+    "quick-heap-shell-insertion",
+    "bubble-cocktail-selection-heap"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "bars": [
+    "20",
+    "24"
+   ]
+  },
+  "downhill": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "peak": [
+    "dusk",
+    "ice",
+    "ember"
+   ],
+   "first": [
+    "gd",
+    "momentum",
+    "rmsprop",
+    "adam"
+   ]
   }
  },
  "nightly": [
@@ -3292,6 +3348,328 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_mazerun_546680.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "mazerun",
+   "seed": 546680,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "lineup": [
+     "bfs",
+     "dfs",
+     "wall",
+     "both"
+    ],
+    "order": [
+     "wall",
+     "dfs",
+     "both",
+     "bfs"
+    ],
+    "steps": {
+     "bfs": 200,
+     "dfs": 152,
+     "wall": 149,
+     "both": 166
+    },
+    "lead_changes": 7,
+    "t0": 53.011,
+    "t1": 70.178
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-wall-both",
+    "palette": "neon",
+    "size": "21",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_sinksort_489144.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "sinksort",
+   "seed": 489144,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "lineup": [
+     "quick",
+     "heap",
+     "shell",
+     "insertion"
+    ],
+    "order": [
+     "quick",
+     "shell",
+     "insertion",
+     "heap"
+    ],
+    "steps": {
+     "quick": 118,
+     "heap": 197,
+     "shell": 137,
+     "insertion": 170
+    },
+    "budget": 175,
+    "lead_changes": 12,
+    "t0": 17.83,
+    "t1": 35.563
+   },
+   "knobs": {
+    "lineup": "quick-heap-shell-insertion",
+    "palette": "neon",
+    "bars": "20",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_downhill_509328.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "downhill",
+   "seed": 509328,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "land": 594981630,
+    "winner": "rmsprop",
+    "steps": 150,
+    "runner_up": [
+     "adam",
+     155
+    ],
+    "lead_changes": 3,
+    "stuck": [
+     "momentum",
+     "gd"
+    ],
+    "t0": 139.784,
+    "t1": 157.451
+   },
+   "knobs": {
+    "palette": "neon",
+    "peak": "ice",
+    "first": "rmsprop",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_fight_686732.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "fight",
+   "seed": 686732,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 123.2922,
+    "t1": 140.4546,
+    "beats": 54,
+    "land": 48,
+    "rounds": 5956,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "frontier"
+    ],
+    "winner": "frontier",
+    "shares": {
+     "bfs": 0.1859,
+     "dfs": 0.2093,
+     "spiral": 0.2156,
+     "frontier": 0.2349
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-frontier",
+    "shape": "rocks",
+    "start": "corners",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_fight_323850.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "fight",
+   "seed": 323850,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 105.8917,
+    "t1": 123.7653,
+    "beats": 41,
+    "land": 36,
+    "rounds": 8739,
+    "lineup": [
+     "spiral",
+     "walk",
+     "astar",
+     "frontier"
+    ],
+    "winner": "frontier",
+    "shares": {
+     "spiral": 0.2343,
+     "walk": 0.2568,
+     "astar": 0.2276,
+     "frontier": 0.2814
+    }
+   },
+   "knobs": {
+    "lineup": "spiral-walk-astar-frontier",
+    "shape": "circle",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_race_447095.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "race",
+   "seed": 447095,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "paper",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "pill",
+    "maze": "bfs-dfs-astar",
+    "duo": "santa",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_race_172044.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "race",
+   "seed": 172044,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "paths",
+    "beats": "24",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "maze": "bfs-dfs-astar",
+    "duo": "none",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -3378,6 +3756,12 @@
     "corners": 2.0,
     "cross": 1.0,
     "scatter": 1.0
+   }
+  },
+  "mazerun": {
+   "size": {
+    "17": 1.0,
+    "21": 1.0
    }
   }
  },
@@ -3596,6 +3980,62 @@
     "arcade",
     "candy",
     "neon"
+   ]
+  },
+  "mazerun": {
+   "lineup": [
+    "bfs-dfs-astar-greedy",
+    "bfs-dfs-astar-wall",
+    "dfs-greedy-wall-astar",
+    "bfs-greedy-wall-both",
+    "dfs-both-astar-greedy",
+    "bfs-dfs-wall-both"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "size": [
+    "17",
+    "21"
+   ]
+  },
+  "sinksort": {
+   "lineup": [
+    "insertion-selection-heap-cocktail",
+    "quick-merge-shell-heap",
+    "bubble-insertion-heap-selection",
+    "shell-merge-insertion-selection",
+    "quick-heap-shell-insertion",
+    "bubble-cocktail-selection-heap"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "bars": [
+    "20",
+    "24"
+   ]
+  },
+  "downhill": {
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "peak": [
+    "dusk",
+    "ice",
+    "ember"
+   ],
+   "first": [
+    "gd",
+    "momentum",
+    "rmsprop",
+    "adam"
    ]
   }
  }

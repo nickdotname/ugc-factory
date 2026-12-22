@@ -3075,6 +3075,224 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_tests8_368284.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "tests8",
+   "seed": 368284,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "tests8",
+    "test": "tap",
+    "world": "forest",
+    "crt": "false",
+    "opener": "hit",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_tests8_800237.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "tests8",
+   "seed": 800237,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "city",
+    "crt": "false",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_tests8_569574.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "tests8",
+   "seed": 569574,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "tests8",
+    "test": "count",
+    "world": "forest",
+    "crt": "false",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_oddone_727802.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "oddone",
+   "seed": 727802,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "E3"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "swirl",
+    "palette": "forest",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_oddone_768827.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "oddone",
+   "seed": 768827,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "one arrow spins the wrong way",
+    "answer": "C3"
+   },
+   "knobs": {
+    "kind": "arrows",
+    "field": "scatter",
+    "palette": "forest",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_kickgame_719958.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "kickgame",
+   "seed": 719958,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     58,
+     161,
+     180,
+     219,
+     264,
+     322
+    ],
+    "final": 374,
+    "traps": [
+     238,
+     283,
+     341
+    ],
+    "levels": [
+     0.0,
+     3.763,
+     7.191
+    ],
+    "half_time": false,
+    "trial": true
+   },
+   "knobs": {
+    "device": "switch",
+    "crowd": "critters",
+    "speed": "steady",
+    "palette": "aurora",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {

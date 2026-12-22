@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-21T12:01:18.709416Z",
+  "generated_at": "2026-12-22T11:34:34.947499Z",
   "items": [
     {
-      "id": "7aa8ae4f-7260-45c4-ad48-1ab6fb8c7796",
-      "scheduled_for": "2026-12-21T12:58:00-05:00",
-      "rendered_at": "2026-12-21T09:33:50.365589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-21/7aa8ae4f-7260-45c4-ad48-1ab6fb8c7796.mp4",
-      "caption": "he's not the one, he's the lesson. i'm just taking the class twice\n🎧 Evil Close Quarters – @close__quarters #girlythings #relatable #thoughts",
+      "id": "33641ff8-c36e-428b-a27c-c404bdacb2fc",
+      "scheduled_for": "2026-12-22T12:58:00-05:00",
+      "rendered_at": "2026-12-22T09:39:38.907927Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-22/33641ff8-c36e-428b-a27c-c404bdacb2fc.mp4",
+      "caption": "i'm in my soft era but if you test me the hard era is still installed\n🎧 Prologue: Before – @close__quarters #relatable #girlhumor #overthinking #mood",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.289,
-        "anchor_y": 0.499,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.403,
+        "anchor_y": 0.274,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
+      "cover_at_ms": 3500,
       "posts": [
         {
           "account": "her_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-6249e5a6-e692-4612-a6ee-8bc4d9f1258e",
+          "buffer_post_id": "igo-73b39fe1-db34-4d59-b5c8-c6c5cefe0c91",
           "last_error": null,
-          "scheduled_for": "2026-12-21T18:58:00-05:00"
+          "scheduled_for": "2026-12-22T18:58:00-05:00"
         }
       ],
       "captions": {},
@@ -55,49 +55,49 @@
       "last_error": null
     },
     {
-      "id": "b354825b-7cf0-41b0-8eb1-a10184e54a44",
-      "scheduled_for": "2026-12-21T18:58:00-05:00",
-      "rendered_at": "2026-12-21T09:33:50.365589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-21/b354825b-7cf0-41b0-8eb1-a10184e54a44.mp4",
-      "caption": "i bought a planner and now i plan to use the planner\n🎧 Myth of Sisyphus – @close__quarters #relatable #girlhumor #overthinking #mood",
+      "id": "3dec59d3-855f-4437-a520-dac5da431d6c",
+      "scheduled_for": "2026-12-22T18:58:00-05:00",
+      "rendered_at": "2026-12-22T09:39:38.907927Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-22/3dec59d3-855f-4437-a520-dac5da431d6c.mp4",
+      "caption": "me: i'm saving money\n🎧 Talk – @close__quarters #girlhumor #relatable #latenightthoughts",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.672,
-        "anchor_y": 0.334,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.268,
+        "anchor_y": 0.326,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Myth of Sisyphus by @close__quarters, off the album EDUCATION",
+      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 4000,
+      "cover_at_ms": 4500,
       "posts": [
         {
           "account": "her_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-198f70e9-a985-4a8f-9807-4321f9c89f0e",
+          "buffer_post_id": "igo-3fc52890-5d72-4ccb-8264-d7a8bc95ebde",
           "last_error": null,
-          "scheduled_for": "2026-12-22T12:58:00-05:00"
+          "scheduled_for": "2026-12-23T12:58:00-05:00"
         }
       ],
       "captions": {},

@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Silver and Gold \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "The Scream (1893), Edvard Munch, in ASCII\nthe painting set in letters by code, the code is underneath\nthe scream \u00b7 edvard munch \u00b7 ascii art \u00b7 creative coding\n\ud83c\udfa7 Silver and Gold \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+  "channel_id": "17841474330049873",
+  "cover_at_ms": 6000,
+  "created_at": "2026-12-22T13:04:07.457694+00:00",
+  "first_comment": "\ud83c\udfa7 Silver and Gold \u2013 @close__quarters (EDUCATION, out now)",
+  "id": "igo-3e55060d-2726-42ed-9af0-ca841c439f0c",
+  "scheduled_for": "2026-12-22T15:45:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-22/5cc8c6f4-404a-4169-9df8-59c99f1d5c3b.mp4",
+  "video_volume": null
+}

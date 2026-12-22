@@ -2,27 +2,47 @@
  "day": "2026-12-21",
  "posts": [
   {
+   "handle": "8bit.tests",
+   "song": "Passage (Waiting)",
+   "style": "kickgame",
+   "what": "plug · critters · rush",
+   "posted": "2026-12-21T20:46:34.305373Z",
+   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/215a3778-386f-478f-8b6f-ac9a1076f34e.mp4",
+   "score": 237.4,
+   "views": 23741
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Suspended",
+   "style": "satisfy",
+   "what": "groove · scoop · pink",
+   "posted": "2026-12-22T02:12:52.114827Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/69b6b256-53d0-4d3c-95d5-0969ab7f9f3d.mp4",
+   "score": 184.5,
+   "views": 17646,
+   "shares": 0,
+   "saves": 2
+  },
+  {
+   "handle": "8bit.tests",
+   "song": "Epilogue: Dismissal",
+   "style": "oddone",
+   "what": "clocks · swirl",
+   "posted": "2026-12-22T01:29:05.112098Z",
+   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/02a93486-e6d3-4c7a-801a-6afa36fe0474.mp4",
+   "score": 147.9,
+   "views": 14793
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Won't Be the Same Again",
    "style": "cover_ascii",
    "what": "spill",
    "posted": "2026-12-21T20:07:41.501311Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/27716af7-93ad-478c-ae77-816604682a7d.mp4",
-   "score": 110.2,
-   "views": 1817,
+   "score": 110.5,
+   "views": 1854,
    "shares": 6,
-   "saves": 11
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Notta Problem",
-   "style": "tinycode",
-   "what": "sort",
-   "posted": "2026-12-21T20:26:37.155445Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d59350b8-27b7-4fbb-8f6b-0101a4130294.mp4",
-   "score": 65.5,
-   "views": 1345,
-   "shares": 1,
    "saves": 11
   },
   {
@@ -32,8 +52,32 @@
    "what": "lighthouse",
    "posted": "2026-12-21T19:01:34.850186Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0e413cd5-5983-4535-8b14-04d0a7939954.mp4",
-   "score": 57.9,
-   "views": 587,
+   "score": 99.6,
+   "views": 1156,
+   "shares": 3,
+   "saves": 16
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Silver and Gold",
+   "style": "cover_ascii",
+   "what": "wave",
+   "posted": "2026-12-21T21:11:26.741994Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2.mp4",
+   "score": 85.8,
+   "views": 975,
+   "shares": 6,
+   "saves": 7
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Notta Problem",
+   "style": "tinycode",
+   "what": "sort",
+   "posted": "2026-12-21T20:26:37.155445Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d59350b8-27b7-4fbb-8f6b-0101a4130294.mp4",
+   "score": 71.7,
+   "views": 1972,
    "shares": 1,
    "saves": 11
   },
@@ -44,58 +88,10 @@
    "what": "groove · pour · foam",
    "posted": "2026-12-21T19:18:20.429078Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/481ca529-0b43-4d0c-a9fe-390708a20ab5.mp4",
-   "score": 50.9,
-   "views": 5094,
+   "score": 52.6,
+   "views": 5258,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Silver and Gold",
-   "style": "cover_ascii",
-   "what": "wave",
-   "posted": "2026-12-21T21:11:26.741994Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2.mp4",
-   "score": 33.8,
-   "views": 579,
-   "shares": 2,
-   "saves": 3
-  },
-  {
-   "handle": "earth.data.live",
-   "song": "Won't Be the Same Again",
-   "style": "track",
-   "what": "paper · single",
-   "posted": "2026-12-21T20:21:27.751689Z",
-   "video": "https://factory.nickbenak.com/v/render-earth_data-2026-12-20/1d863387-391d-47d6-a81e-5572dbd7d8bd.mp4",
-   "score": 25.1,
-   "views": 1709,
-   "shares": 0,
-   "saves": 2
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Evil Close Quarters",
-   "style": "turing",
-   "what": "holes · moss",
-   "posted": "2026-12-21T21:06:52.263116Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/7a0d3eb0-65af-4e5a-abd7-8457c54da272.mp4",
-   "score": 23.7,
-   "views": 2372,
-   "shares": 0,
-   "saves": 0
-  },
-  {
-   "handle": "rotation.illusions",
-   "song": "Recess (Rewind)",
-   "style": "depth",
-   "what": "fish · confetti",
-   "posted": "2026-12-21T19:13:51.537397Z",
-   "video": "https://factory.nickbenak.com/v/render-illusions-2026-12-19/b012fd8e-c95e-44e8-bf45-d72639b66cde.mp4",
-   "score": 22.6,
-   "views": 1458,
-   "shares": 0,
-   "saves": 2
   }
  ]
 }

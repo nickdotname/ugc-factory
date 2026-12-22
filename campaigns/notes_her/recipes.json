@@ -82,7 +82,38 @@
     "h077",
     "h078",
     "h079",
-    "h080"
+    "h080",
+    "h081",
+    "h082",
+    "h083",
+    "h084",
+    "h085",
+    "h086",
+    "h087",
+    "h088",
+    "h089",
+    "h090",
+    "h091",
+    "h092",
+    "h093",
+    "h094",
+    "h095",
+    "h096",
+    "h097",
+    "h098",
+    "h099",
+    "h100",
+    "h101",
+    "h102",
+    "h103",
+    "h104",
+    "h105",
+    "h106",
+    "h107",
+    "h108",
+    "h109",
+    "h110",
+    "h111"
    ],
    "look": [
     "citrus",
@@ -130,6 +161,66 @@
    "duo": [
     "sticker",
     "none"
+   ]
+  },
+  "punch_her": {
+   "moment": [
+    "evil-close-quarters.1",
+    "evil-close-quarters.3"
+   ],
+   "setup": [
+    "evil-close-quarters.1#1",
+    "evil-close-quarters.1#2"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "blush",
+    "citrus",
+    "rainbow",
+    "sorbet"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
+   ]
+  },
+  "sign_her": {
+   "sign": [
+    "her1",
+    "her2",
+    "her3",
+    "her4",
+    "her5",
+    "her6",
+    "her7",
+    "her8",
+    "her9",
+    "her10",
+    "her11",
+    "her12"
+   ],
+   "hue": [
+    "yellow",
+    "white"
    ]
   }
  },
@@ -2423,6 +2514,125 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_notes_her_621020.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 621020,
+   "window": [
+    82.55,
+    97.36
+   ],
+   "plan": {
+    "caption": "five things i told my hairdresser:",
+    "kind": "list",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h083",
+    "kind": "list",
+    "look": "blush",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "duo": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.72,
+    "bass": 0.67,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_punch_her_350840.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "punch_her",
+   "seed": 350840,
+   "window": [
+    20.894,
+    27.64
+   ],
+   "plan": {
+    "caption": "pov: you worked a double and still went out",
+    "kind": "pov",
+    "t0": 20.894,
+    "t1": 27.64,
+    "cue": 2.86,
+    "hit": 23.754,
+    "moment": "evil-close-quarters.1",
+    "line": "Work all day so I can play all night.",
+    "explicit": true,
+    "page": "her"
+   },
+   "knobs": {
+    "moment": "evil-close-quarters.1",
+    "setup": "evil-close-quarters.1#1",
+    "kind": "pov",
+    "look": "rainbow",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "react": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.69,
+    "bass": 0.76,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s04_sign_her_861291.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "sign_her",
+   "seed": 861291,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "caption": "aisle 9, frozen foods",
+    "sting": "good for crying, cold on the eyes, no one stays long, ice cream",
+    "scene": "aisle",
+    "page": "her",
+    "t0": 73.8938,
+    "t1": 81.5861,
+    "hit": 2.3,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "her2",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2460,35 +2670,73 @@
     "sticker": 0.0,
     "none": 1.0
    }
+  },
+  "punch_her": {
+   "look": {
+    "blush": 2.0,
+    "citrus": 2.0,
+    "rainbow": 3.0,
+    "sorbet": 2.0
+   },
+   "ink": {
+    "black": 2.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 2.0,
+    "strong": 3.0
+   },
+   "set": {
+    "card": 2.0,
+    "block": 1.0
+   },
+   "react": {
+    "lyric": 1.0,
+    "none": 1.0,
+    "punch": 2.0
+   }
+  },
+  "sign_her": {
+   "hue": {
+    "yellow": 3.0,
+    "white": 1.0
+   }
   }
  },
  "offers": {
   "notes_her": {
    "line": [
-    "h029",
-    "h013",
-    "h006",
-    "h043",
-    "h005",
-    "h023",
-    "h022",
-    "h015",
-    "h041",
-    "h021",
-    "h025",
-    "h014",
-    "h036",
-    "h010",
-    "h079",
-    "h017",
-    "h073",
-    "h074",
-    "h039",
-    "h076",
-    "h035",
-    "h007",
-    "h024",
-    "h077"
+    "h081",
+    "h082",
+    "h083",
+    "h084",
+    "h085",
+    "h086",
+    "h087",
+    "h088",
+    "h089",
+    "h090",
+    "h091",
+    "h092",
+    "h093",
+    "h094",
+    "h095",
+    "h096",
+    "h097",
+    "h098",
+    "h099",
+    "h100",
+    "h101",
+    "h102",
+    "h103",
+    "h104",
+    "h105",
+    "h106",
+    "h107",
+    "h108",
+    "h109",
+    "h110",
+    "h111"
    ],
    "kind": [
     "song",
@@ -2533,6 +2781,66 @@
    "duo": [
     "sticker",
     "none"
+   ]
+  },
+  "punch_her": {
+   "moment": [
+    "evil-close-quarters.1",
+    "evil-close-quarters.3"
+   ],
+   "setup": [
+    "evil-close-quarters.1#1",
+    "evil-close-quarters.1#2"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "blush",
+    "citrus",
+    "rainbow",
+    "sorbet"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
+   ]
+  },
+  "sign_her": {
+   "sign": [
+    "her1",
+    "her2",
+    "her3",
+    "her4",
+    "her5",
+    "her6",
+    "her7",
+    "her8",
+    "her9",
+    "her10",
+    "her11",
+    "her12"
+   ],
+   "hue": [
+    "yellow",
+    "white"
    ]
   }
  }

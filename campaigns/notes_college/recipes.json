@@ -63,7 +63,73 @@
     "c059",
     "c060",
     "c061",
-    "c062"
+    "c062",
+    "c063",
+    "c064",
+    "c065",
+    "c066",
+    "c067",
+    "c068",
+    "c069",
+    "c070",
+    "c071",
+    "c072",
+    "c073",
+    "c074",
+    "c075",
+    "c076",
+    "c077",
+    "c078",
+    "c079",
+    "c080",
+    "c081",
+    "c082",
+    "c083",
+    "c084",
+    "c085",
+    "c086",
+    "c087",
+    "c088",
+    "c089",
+    "c090",
+    "c091",
+    "c092",
+    "c093",
+    "c094",
+    "c095",
+    "c096",
+    "c097",
+    "c098",
+    "c099",
+    "c100",
+    "c101",
+    "c102",
+    "c103",
+    "c104",
+    "c105",
+    "c106",
+    "c107",
+    "c108",
+    "c109",
+    "c110",
+    "c111",
+    "c112",
+    "c113",
+    "c114",
+    "c115",
+    "c116",
+    "c117",
+    "c118",
+    "c119",
+    "c120",
+    "c121",
+    "c122",
+    "c123",
+    "c124",
+    "c125",
+    "c126",
+    "c127",
+    "c128"
    ],
    "look": [
     "citrus",
@@ -114,6 +180,53 @@
    "duo": [
     "sticker",
     "none"
+   ]
+  },
+  "punch_college": {
+   "moment": [
+    "fixation.1",
+    "fixation.2",
+    "fixation.3"
+   ],
+   "setup": [
+    "fixation.1#1"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "lilac",
+    "mint",
+    "sky",
+    "tangerine"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong",
+    "tall"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
    ]
   }
  },
@@ -2009,6 +2122,127 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_notes_college_626290.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "notes_college",
+   "seed": 626290,
+   "window": [
+    17.67,
+    24.43
+   ],
+   "plan": {
+    "caption": "end of the semester. 4 swipes left, 9 days to go. i'm living like a castaway",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c072",
+    "kind": "self",
+    "look": "tangerine",
+    "ink": "black",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "white",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.9,
+    "bass": 0.9,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s04_notes_college_783631.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 783631,
+   "window": [
+    79.47,
+    88.7
+   ],
+   "plan": {
+    "caption": "people at every house party:",
+    "kind": "list"
+   },
+   "knobs": {
+    "line": "c068",
+    "kind": "list",
+    "look": "sky",
+    "ink": "black",
+    "face": "strong",
+    "set": "card",
+    "duo": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s02_punch_college_887096.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "punch_college",
+   "seed": 887096,
+   "window": [
+    94.453,
+    101.99
+   ],
+   "plan": {
+    "caption": "my assignments the second i lie down",
+    "kind": "me",
+    "t0": 94.453,
+    "t1": 101.99,
+    "cue": 2.38,
+    "hit": 96.833,
+    "moment": "fixation.1",
+    "line": "They only visit me when I'm sleeping, talking to me on my shoulder like damn its a demon",
+    "explicit": true,
+    "page": "college",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "fixation.1",
+    "setup": "fixation.1#1",
+    "kind": "me",
+    "look": "tangerine",
+    "ink": "white",
+    "face": "tall",
+    "set": "block",
+    "paper": "white",
+    "react": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.9,
+    "bass": 0.58,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -2047,15 +2281,111 @@
     "sticker": 0.0,
     "none": 1.0
    }
+  },
+  "punch_college": {
+   "look": {
+    "lilac": 2.0,
+    "mint": 2.0,
+    "sky": 2.0,
+    "tangerine": 2.0
+   },
+   "ink": {
+    "black": 2.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 3.0,
+    "strong": 2.0,
+    "tall": 1.0
+   },
+   "set": {
+    "card": 2.0,
+    "block": 1.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
+   },
+   "react": {
+    "lyric": 1.0,
+    "none": 1.0,
+    "punch": 2.0
+   }
   }
  },
  "offers": {
   "notes_college": {
    "line": [
-    "c039",
     "c043",
-    "c046",
-    "c060"
+    "c060",
+    "c063",
+    "c064",
+    "c065",
+    "c066",
+    "c067",
+    "c068",
+    "c069",
+    "c070",
+    "c071",
+    "c072",
+    "c073",
+    "c074",
+    "c075",
+    "c076",
+    "c077",
+    "c078",
+    "c079",
+    "c080",
+    "c081",
+    "c082",
+    "c083",
+    "c084",
+    "c085",
+    "c086",
+    "c087",
+    "c088",
+    "c089",
+    "c090",
+    "c091",
+    "c092",
+    "c093",
+    "c094",
+    "c095",
+    "c096",
+    "c097",
+    "c098",
+    "c099",
+    "c100",
+    "c101",
+    "c102",
+    "c103",
+    "c104",
+    "c105",
+    "c106",
+    "c107",
+    "c108",
+    "c109",
+    "c110",
+    "c111",
+    "c112",
+    "c113",
+    "c114",
+    "c115",
+    "c116",
+    "c117",
+    "c118",
+    "c119",
+    "c120",
+    "c121",
+    "c122",
+    "c123",
+    "c124",
+    "c125",
+    "c126",
+    "c127",
+    "c128"
    ],
    "kind": [
     "song",
@@ -2101,6 +2431,53 @@
    "duo": [
     "sticker",
     "none"
+   ]
+  },
+  "punch_college": {
+   "moment": [
+    "fixation.1",
+    "fixation.2",
+    "fixation.3"
+   ],
+   "setup": [
+    "fixation.1#1"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "lilac",
+    "mint",
+    "sky",
+    "tangerine"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong",
+    "tall"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
    ]
   }
  }

@@ -171,6 +171,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "film": [
+    "held",
+    "burst"
    ]
   },
   "arcade3d": {
@@ -290,6 +294,15 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "boss": {
+   "boss": [
+    "cart",
+    "clock",
+    "microwave",
+    "printer",
+    "vending"
    ]
   }
  },
@@ -2187,6 +2200,265 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_arcade3d_342343.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "arcade3d",
+   "seed": 342343,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 47.66,
+    "t1": 54.66
+   },
+   "knobs": {
+    "skill": "sims",
+    "message": "Hunger restored / by absolutely nothing",
+    "wallpaper": "rose",
+    "duo": "elf",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "full_ride",
+   "file": "full-ride_s02_arcade3d_681438.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "arcade3d",
+   "seed": 681438,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "t0": 28.72,
+    "t1": 35.72,
+    "trial": true
+   },
+   "knobs": {
+    "skill": "ps2",
+    "title": "RESPECT +100",
+    "joke": "back for wheel of fortune",
+    "prompt": "Press \u25b3 to honk",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "full_ride",
+   "file": "full-ride_s01_boss_542254.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "boss",
+   "seed": 542254,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.691,
+    "t1": 22.721
+   },
+   "knobs": {
+    "boss": "printer",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_familiar_467400.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "familiar",
+   "seed": 467400,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "caption": "some places only exist in memory...",
+    "place": ""
+   },
+   "knobs": {
+    "film": "held",
+    "set": "rooftop",
+    "light": "golden",
+    "line": "some places only exist in memory...",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "full_ride",
+   "file": "full-ride_s04_brick_467191.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "brick",
+   "seed": 467191,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 35,
+    "seconds": 15.43
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "sweep",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_listen_210764.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "listen",
+   "seed": 210764,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "mode": "tour",
+    "bars": "2",
+    "hud": "eq",
+    "count": "5",
+    "light": "night",
+    "grade": "sa",
+    "title": "year",
+    "first": "vinyl",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "full_ride",
+   "file": "full-ride_s03_arcadetake_134047.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "arcadetake",
+   "seed": 134047,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "t0": 52.4072,
+    "t1": 75.3382,
+    "route": [
+     "park",
+     "stoop",
+     "court",
+     "bedroom",
+     "rooftop"
+    ],
+    "stunts": [
+     "orbit",
+     "loop",
+     "whip",
+     "roll"
+    ]
+   },
+   "knobs": {
+    "open": "park",
+    "pace": "five",
+    "light": "night",
+    "grade": "sa",
+    "tag": "summer",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -2352,6 +2624,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "film": [
+    "held",
+    "burst"
    ]
   },
   "arcade3d": {
@@ -2472,6 +2748,15 @@
     "on",
     "off"
    ]
+  },
+  "boss": {
+   "boss": [
+    "cart",
+    "clock",
+    "microwave",
+    "printer",
+    "vending"
+   ]
   }
  },
  "odds": {
@@ -2534,6 +2819,10 @@
     "it was always summer here...": 1.0,
     "some places only exist in memory...": 1.0,
     "it felt like this forever...": 1.0
+   },
+   "film": {
+    "held": 1.0,
+    "burst": 0.0
    }
   },
   "arcadetake": {

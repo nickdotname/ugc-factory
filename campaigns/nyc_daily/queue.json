@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-21T12:00:42.050757Z",
+  "generated_at": "2026-12-22T11:35:32.358704Z",
   "items": [
     {
-      "id": "2fa5e253-510e-4da9-9ac4-961b56c88adf",
-      "scheduled_for": "2026-12-20T16:25:00-05:00",
-      "rendered_at": "2026-12-20T17:46:37.697886Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-20/2fa5e253-510e-4da9-9ac4-961b56c88adf.mp4",
-      "caption": "dominoes on the sidewalk till the streetlights come on\n🎧 Silver and Gold – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "id": "214b806d-04d3-44c2-b32f-a9bce4fb17f6",
+      "scheduled_for": "2026-12-22T12:45:00-05:00",
+      "rendered_at": "2026-12-22T09:35:52.063576Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-22/214b806d-04d3-44c2-b32f-a9bce4fb17f6.mp4",
+      "caption": "coffee in a blue cup, the 7 at sunset, fireworks from a roof\n🎧 Fixation – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
       "title": null,
       "parts": {
         "hook": "hook_01.mp4",
@@ -16,8 +16,61 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.74,
-        "anchor_y": 0.393,
+        "anchor_x": 0.683,
+        "anchor_y": 0.383,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-42aaaa79-775e-4c8a-85f2-fe774b813f70",
+          "last_error": null,
+          "scheduled_for": "2026-12-23T12:45:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "608742a4-e1d5-4bb3-a266-e67be46983a6",
+      "scheduled_for": "2026-12-22T18:15:00-05:00",
+      "rendered_at": "2026-12-22T09:35:52.063576Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-22/608742a4-e1d5-4bb3-a266-e67be46983a6.mp4",
+      "caption": "nobody tells you how good the regular days are\n🎧 Silver and Gold – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.464,
+        "anchor_y": 0.381,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -33,230 +86,18 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Silver and Gold. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
+      "cover_at_ms": 5500,
       "posts": [
         {
           "account": "nyc_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-d9614a4b-52bf-482c-bd98-840c35e032c2",
+          "buffer_post_id": "igo-6a3d0941-55a1-47c8-ae46-17dc425bbbf0",
           "last_error": null,
-          "scheduled_for": "2026-12-22T16:25:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d9a505bb-4b93-41e8-9d15-093a6a31e494",
-      "scheduled_for": "2026-12-20T20:05:00-05:00",
-      "rendered_at": "2026-12-20T17:46:37.697886Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-20/d9a505bb-4b93-41e8-9d15-093a6a31e494.mp4",
-      "caption": "a whole summer in five seconds\n🎧 Recess (Rewind) – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.283,
-        "anchor_y": 0.291,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T20:05:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "4369e582-bb5b-49ee-ac70-dd69d7c7ca6b",
-      "scheduled_for": "2026-12-21T12:45:00-05:00",
-      "rendered_at": "2026-12-21T09:36:11.751850Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-21/4369e582-bb5b-49ee-ac70-dd69d7c7ca6b.mp4",
-      "caption": "every train ride home looks like this in my head\n🎧 Myth of Sisyphus – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.695,
-        "anchor_y": 0.738,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-368c3dd0-ac61-4f58-9f9a-eb462003a10b",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T16:25:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d3a3064d-2b60-4254-b46c-18c36e21a172",
-      "scheduled_for": "2026-12-21T16:25:00-05:00",
-      "rendered_at": "2026-12-21T09:36:11.751850Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-21/d3a3064d-2b60-4254-b46c-18c36e21a172.mp4",
-      "caption": "a whole summer in five seconds\n🎧 Subway Maintenance – @close__quarters #nyc #newyork #newyorkcity #nycaesthetic #nyclife",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.375,
-        "anchor_y": 0.625,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5c44866e-04ac-4d57-8aff-f4bc7b3d85f6",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T20:05:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0227c739-9a83-4f0f-b24d-bd9d8feeade9",
-      "scheduled_for": "2026-12-21T20:05:00-05:00",
-      "rendered_at": "2026-12-21T09:36:11.751850Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-21/0227c739-9a83-4f0f-b24d-bd9d8feeade9.mp4",
-      "caption": "walking is the best way to see this city\n🎧 Recess (Rewind) – @close__quarters #nyc #brooklyn #manhattan #citylife",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.379,
-        "anchor_y": 0.697,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-25a9f943-0be9-4917-896b-8b80f80047c5",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T12:45:00-05:00"
+          "scheduled_for": "2026-12-23T18:15:00-05:00"
         }
       ],
       "captions": {},

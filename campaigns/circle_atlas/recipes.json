@@ -201,7 +201,8 @@
    ],
    "length": [
     "long",
-    "short"
+    "short",
+    "mid"
    ]
   },
   "morph": {
@@ -252,6 +253,21 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "pentip": {
+   "work": [
+    "aic:80607",
+    "nga:565",
+    "nga:46114",
+    "nga:53104",
+    "nga:69391"
+   ],
+   "ink": [
+    "gold",
+    "mint",
+    "rose",
+    "fire"
    ]
   }
  },
@@ -2060,6 +2076,108 @@
    "lyrics_proven": false,
    "series": 48,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s01_pentip_29684.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "pentip",
+   "seed": 29684,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "t0": 7.355,
+    "t1": 21.201
+   },
+   "knobs": {
+    "work": "nga:565",
+    "ink": "rose",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05-s06_reveal_389207.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05-s06",
+   "style": "reveal",
+   "seed": 389207,
+   "window": [
+    130.4,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Georgia",
+    "palette": "blueprint",
+    "ask": "early",
+    "finish": "fade",
+    "length": "short",
+    "opener": "typed",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.74,
+    "bass": 0.6,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05-s06_reveal_890873.mp4",
+   "song": "notta-problem",
+   "section": "s05-s06",
+   "style": "reveal",
+   "seed": 890873,
+   "window": [
+    101.28,
+    137.59
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "country": "Kenya",
+    "palette": "night",
+    "finish": "flood",
+    "length": "long",
+    "opener": "typed",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.77,
+    "bass": 0.46,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "series": 50,
+   "clip": "hook_10.mp4"
   }
  ],
  "offers": {
@@ -2261,6 +2379,7 @@
    ],
    "length": [
     "long",
+    "mid",
     "short"
    ]
   },
@@ -2312,6 +2431,21 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "pentip": {
+   "work": [
+    "aic:80607",
+    "nga:565",
+    "nga:46114",
+    "nga:53104",
+    "nga:69391"
+   ],
+   "ink": [
+    "gold",
+    "mint",
+    "rose",
+    "fire"
    ]
   }
  },
@@ -2483,7 +2617,8 @@
     "both": 2.0
    },
    "length": {
-    "long": 3.0,
+    "long": 2.0,
+    "mid": 2.0,
     "short": 1.0
    }
   },

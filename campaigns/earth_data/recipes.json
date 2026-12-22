@@ -170,6 +170,16 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "subject": [
+    "iss",
+    "hubble",
+    "tiangong",
+    "stations",
+    "landsat",
+    "michibiki",
+    "sun",
+    "pole"
    ]
   },
   "duel": {
@@ -182,7 +192,33 @@
     "pizza",
     "quakes_tornadoes",
     "warehouse",
-    "lighthouses_ski"
+    "lighthouses_ski",
+    "bowls",
+    "car_parts",
+    "cheap_groceries",
+    "chicken",
+    "chicken2",
+    "corner",
+    "diners",
+    "diners2",
+    "dinner",
+    "dinner2",
+    "dollar2",
+    "drivein",
+    "electronics",
+    "groceries",
+    "icecream",
+    "lighthouses_volcanoes",
+    "most_costco",
+    "most_dairy_queen",
+    "most_ihop",
+    "most_quakes",
+    "most_tornadoes",
+    "most_waffle_house",
+    "subs",
+    "tacos",
+    "truck_stops",
+    "wings"
    ],
    "palette": [
     "paper",
@@ -208,6 +244,24 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "fits": {
+   "host": [
+    "africa",
+    "australia",
+    "brazil",
+    "usa"
+   ],
+   "inks": [
+    "cool",
+    "pop"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
    ]
   }
  },
@@ -5714,6 +5768,386 @@
    },
    "lyrics_proven": false,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "full_ride",
+   "file": "full-ride_s03_track_334104.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "track",
+   "seed": 334104,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "caption": "the ISS, one full day, every lap",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 21 Dec 2026, 13:36 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0"
+    },
+    "lon0": -57.49,
+    "lap_frames": 22.93,
+    "seconds": 13.67
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "iss",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_track_162870.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "track",
+   "seed": 162870,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "caption": "where the noon sun is straight overhead",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": -5.72,
+    "lap_frames": 325.67,
+    "seconds": 12.87,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_track_553754.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "track",
+   "seed": 553754,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "caption": "the sun at noon UTC, every day of a year",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": -172.0,
+    "lap_frames": 316.87,
+    "seconds": 12.4,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s02_track_587613.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "track",
+   "seed": 587613,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 21 Dec 2026, 13:36 UTC",
+    "facts": {
+     "n": "39.2\u00b0",
+     "s": "39.2\u00b0",
+     "n2": "39.2\u00b0"
+    },
+    "lon0": -143.65,
+    "lap_frames": 328.53,
+    "seconds": 13.13,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "michibiki",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_fits_716616.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "fits",
+   "seed": 716616,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "t0": 92.9814,
+    "t1": 114.04390228854052,
+    "host": "brazil",
+    "pieces": [
+     "India",
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Germany"
+    ],
+    "landings": [
+     114,
+     240,
+     360,
+     481,
+     511,
+     541
+    ]
+   },
+   "knobs": {
+    "host": "brazil",
+    "inks": "pop",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_duel_771082.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "duel",
+   "seed": 771082,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "pair": "burgers2",
+    "mode": "duel",
+    "reveal": 312,
+    "winner": "burger_king",
+    "tally": [
+     34,
+     15
+    ],
+    "seconds": 15.4,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "burgers2",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_duel_97652.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "duel",
+   "seed": 97652,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "pair": "warehouse",
+    "mode": "duel",
+    "reveal": 446,
+    "winner": "sams_club",
+    "tally": [
+     19,
+     28
+    ],
+    "seconds": 19.97,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "warehouse",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s03_duel_833466.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "duel",
+   "seed": 833466,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "pair": "national_parks",
+    "mode": "most",
+    "reveal": 276,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 12.87,
+    "source": "National Park Service, 63 national parks (2026)",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "national_parks",
+    "palette": "night",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_duel_356669.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "duel",
+   "seed": 356669,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "pair": "pharmacy",
+    "mode": "duel",
+    "reveal": 507,
+    "winner": "walgreens",
+    "tally": [
+     25,
+     26
+    ],
+    "seconds": 21.0,
+    "source": "store locators via github.com/stiles/locations, 2024"
+   },
+   "knobs": {
+    "pair": "pharmacy",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -5785,6 +6219,16 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "subject": {
+    "iss": 2.0,
+    "hubble": 1.0,
+    "tiangong": 1.0,
+    "stations": 2.0,
+    "landsat": 1.0,
+    "michibiki": 1.0,
+    "sun": 1.0,
+    "pole": 1.0
    }
   },
   "duel": {
@@ -5793,6 +6237,42 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "pair": {
+    "big_box": 3.0,
+    "bowls": 1.0,
+    "burgers2": 3.0,
+    "car_parts": 5.0,
+    "cheap_groceries": 3.0,
+    "chicken": 5.0,
+    "chicken2": 3.0,
+    "corner": 5.0,
+    "diners": 3.0,
+    "diners2": 3.0,
+    "dinner": 3.0,
+    "dinner2": 3.0,
+    "dollar2": 3.0,
+    "drivein": 3.0,
+    "electronics": 1.0,
+    "groceries": 5.0,
+    "icecream": 1.0,
+    "lighthouses_ski": 3.0,
+    "lighthouses_volcanoes": 3.0,
+    "most_costco": 2.0,
+    "most_dairy_queen": 2.0,
+    "most_ihop": 2.0,
+    "most_quakes": 2.0,
+    "most_tornadoes": 2.0,
+    "most_waffle_house": 2.0,
+    "national_parks": 2.0,
+    "pharmacy": 5.0,
+    "pizza": 3.0,
+    "quakes_tornadoes": 3.0,
+    "subs": 3.0,
+    "tacos": 1.0,
+    "truck_stops": 3.0,
+    "warehouse": 5.0,
+    "wings": 3.0
    }
   }
  },
@@ -5948,19 +6428,54 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "subject": [
+    "iss",
+    "hubble",
+    "tiangong",
+    "stations",
+    "landsat",
+    "michibiki",
+    "sun",
+    "pole"
    ]
   },
   "duel": {
    "pair": [
     "big_box",
+    "bowls",
     "burgers2",
-    "dollar",
+    "car_parts",
+    "cheap_groceries",
+    "chicken",
+    "chicken2",
+    "corner",
+    "diners",
+    "diners2",
+    "dinner",
+    "dinner2",
+    "dollar2",
+    "drivein",
+    "electronics",
+    "groceries",
+    "icecream",
     "lighthouses_ski",
+    "lighthouses_volcanoes",
+    "most_costco",
+    "most_dairy_queen",
+    "most_ihop",
+    "most_quakes",
+    "most_tornadoes",
+    "most_waffle_house",
     "national_parks",
     "pharmacy",
     "pizza",
     "quakes_tornadoes",
-    "warehouse"
+    "subs",
+    "tacos",
+    "truck_stops",
+    "warehouse",
+    "wings"
    ],
    "palette": [
     "paper",
@@ -5986,6 +6501,24 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "fits": {
+   "host": [
+    "africa",
+    "australia",
+    "brazil",
+    "usa"
+   ],
+   "inks": [
+    "cool",
+    "pop"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
    ]
   }
  }

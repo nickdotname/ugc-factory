@@ -118,7 +118,70 @@
     "m113",
     "m114",
     "m115",
-    "m116"
+    "m116",
+    "m117",
+    "m118",
+    "m119",
+    "m120",
+    "m121",
+    "m122",
+    "m123",
+    "m124",
+    "m125",
+    "m126",
+    "m127",
+    "m128",
+    "m129",
+    "m130",
+    "m131",
+    "m132",
+    "m133",
+    "m134",
+    "m135",
+    "m136",
+    "m137",
+    "m138",
+    "m139",
+    "m140",
+    "m141",
+    "m142",
+    "m143",
+    "m144",
+    "m145",
+    "m146",
+    "m147",
+    "m148",
+    "m149",
+    "m150",
+    "m151",
+    "m152",
+    "m153",
+    "m154",
+    "m155",
+    "m156",
+    "m157",
+    "m158",
+    "m159",
+    "m160",
+    "m161",
+    "m162",
+    "m163",
+    "m164",
+    "m165",
+    "m166",
+    "m167",
+    "m168",
+    "m169",
+    "m170",
+    "m171",
+    "m172",
+    "m173",
+    "m174",
+    "m175",
+    "m176",
+    "m177",
+    "m178",
+    "m179"
    ],
    "look": [
     "citrus",
@@ -169,6 +232,72 @@
    "duo": [
     "sticker",
     "none"
+   ]
+  },
+  "punch_him": {
+   "moment": [
+    "evil-close-quarters.1",
+    "evil-close-quarters.2",
+    "evil-close-quarters.3",
+    "evil-close-quarters.4"
+   ],
+   "setup": [
+    "evil-close-quarters.2#1",
+    "evil-close-quarters.2#2"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "cobalt",
+    "lagoon",
+    "meadow",
+    "reef"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong",
+    "tall"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
+   ]
+  },
+  "sign_him": {
+   "sign": [
+    "him1",
+    "him2",
+    "him3",
+    "him4",
+    "him5",
+    "him6",
+    "him7",
+    "him8",
+    "him9",
+    "him10",
+    "him11",
+    "him12",
+    "him13",
+    "him14"
+   ],
+   "hue": [
+    "white",
+    "yellow",
+    "pink"
    ]
   }
  },
@@ -2458,50 +2587,208 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_notes_him_792000.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "notes_him",
+   "seed": 792000,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "caption": "my back's covered in scratches. it was a hedge",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "m161",
+    "kind": "two-beat",
+    "look": "reef",
+    "ink": "black",
+    "face": "tall",
+    "set": "card",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_punch_him_70269.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "punch_him",
+   "seed": 70269,
+   "window": [
+    131.326,
+    137.38
+   ],
+   "plan": {
+    "caption": "she likes smart guys so now i'm",
+    "kind": "statement",
+    "t0": 131.326,
+    "t1": 137.38,
+    "cue": 2.38,
+    "hit": 133.706,
+    "moment": "evil-close-quarters.2",
+    "line": "Sittin' here studyin' basic algos, tryin' to cope",
+    "explicit": false,
+    "page": "him",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "evil-close-quarters.2",
+    "setup": "evil-close-quarters.2#1",
+    "kind": "statement",
+    "look": "reef",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "react": "lyric",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.67,
+    "bass": 0.76,
+    "other": 0.73
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s04_sign_him_884259.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "sign_him",
+   "seed": 884259,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "caption": "are you filming",
+    "sting": "you weren't filming",
+    "scene": "deck",
+    "page": "him",
+    "t0": 73.8938,
+    "t1": 80.0476,
+    "hit": 2.3,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "him1",
+    "hue": "white",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
   "notes_him": {
    "line": [
-    "m002",
-    "m003",
-    "m005",
-    "m009",
-    "m014",
     "m015",
-    "m019",
     "m022",
     "m024",
     "m025",
-    "m026",
-    "m033",
-    "m034",
-    "m036",
     "m038",
     "m042",
-    "m043",
-    "m044",
     "m049",
     "m050",
-    "m051",
-    "m057",
     "m058",
-    "m059",
     "m060",
-    "m061",
     "m063",
-    "m068",
-    "m071",
     "m075",
-    "m077",
-    "m079",
-    "m082",
     "m083",
-    "m090",
     "m097",
     "m100",
-    "m108",
-    "m113"
+    "m117",
+    "m118",
+    "m119",
+    "m120",
+    "m121",
+    "m122",
+    "m123",
+    "m124",
+    "m125",
+    "m126",
+    "m127",
+    "m128",
+    "m129",
+    "m130",
+    "m131",
+    "m132",
+    "m133",
+    "m134",
+    "m135",
+    "m136",
+    "m137",
+    "m138",
+    "m139",
+    "m140",
+    "m141",
+    "m142",
+    "m143",
+    "m144",
+    "m145",
+    "m146",
+    "m147",
+    "m148",
+    "m149",
+    "m150",
+    "m151",
+    "m152",
+    "m153",
+    "m154",
+    "m155",
+    "m156",
+    "m157",
+    "m158",
+    "m159",
+    "m160",
+    "m161",
+    "m162",
+    "m163",
+    "m164",
+    "m165",
+    "m166",
+    "m167",
+    "m168",
+    "m169",
+    "m170",
+    "m171",
+    "m172",
+    "m173",
+    "m174",
+    "m175",
+    "m176",
+    "m177",
+    "m178",
+    "m179"
    ],
    "kind": [
     "song",
@@ -2548,6 +2835,72 @@
     "sticker",
     "none"
    ]
+  },
+  "punch_him": {
+   "moment": [
+    "evil-close-quarters.1",
+    "evil-close-quarters.2",
+    "evil-close-quarters.3",
+    "evil-close-quarters.4"
+   ],
+   "setup": [
+    "evil-close-quarters.2#1",
+    "evil-close-quarters.2#2"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "cobalt",
+    "lagoon",
+    "meadow",
+    "reef"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong",
+    "tall"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
+   ]
+  },
+  "sign_him": {
+   "sign": [
+    "him1",
+    "him2",
+    "him3",
+    "him4",
+    "him5",
+    "him6",
+    "him7",
+    "him8",
+    "him9",
+    "him10",
+    "him11",
+    "him12",
+    "him13",
+    "him14"
+   ],
+   "hue": [
+    "white",
+    "yellow",
+    "pink"
+   ]
   }
  },
  "odds": {
@@ -2585,6 +2938,39 @@
    "duo": {
     "sticker": 0.0,
     "none": 1.0
+   }
+  },
+  "punch_him": {
+   "look": {
+    "cobalt": 2.0,
+    "lagoon": 2.0,
+    "meadow": 2.0,
+    "reef": 2.0
+   },
+   "ink": {
+    "black": 1.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 1.0,
+    "strong": 3.0,
+    "tall": 2.0
+   },
+   "set": {
+    "card": 2.0,
+    "block": 1.0
+   },
+   "react": {
+    "lyric": 1.0,
+    "none": 1.0,
+    "punch": 2.0
+   }
+  },
+  "sign_him": {
+   "hue": {
+    "white": 3.0,
+    "yellow": 2.0,
+    "pink": 1.0
    }
   }
  }

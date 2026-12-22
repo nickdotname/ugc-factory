@@ -9083,6 +9083,381 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_tripintro_736838.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "tripintro",
+   "seed": 736838,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "t0": 108.66,
+    "t1": 131.16
+   },
+   "knobs": {
+    "place": "funeral",
+    "plot": "hymn",
+    "message": "Mood: Inappropriate / grandma: awake?",
+    "wallpaper": "teal",
+    "flavor": "tunnel",
+    "angle": "game",
+    "entities": "jesters",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_tripintro_338644.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "tripintro",
+   "seed": 338644,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 47.66,
+    "t1": 62.66
+   },
+   "knobs": {
+    "place": "classroom",
+    "plot": "number",
+    "message": "Pop quiz: NOW / reality: optional",
+    "wallpaper": "sky",
+    "flavor": "realm",
+    "angle": "close",
+    "entities": "jesters",
+    "duo": "santa",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s04_tripintro_582958.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "tripintro",
+   "seed": 582958,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 77.7,
+    "t1": 100.2
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "something",
+    "message": "Ego: deleted / vibes: immaculate",
+    "wallpaper": "mustard",
+    "flavor": "mandala",
+    "angle": "close",
+    "duo": "santa",
+    "talk": "on",
+    "voice": "on",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_triptake_717279.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "triptake",
+   "seed": 717279,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 87.6372,
+    "t1": 104.78020000000001,
+    "route": [
+     "funeral",
+     "classroom",
+     "home",
+     "dinner",
+     "street"
+    ],
+    "stunts": [
+     "loop",
+     "push",
+     "orbit",
+     "whip"
+    ]
+   },
+   "knobs": {
+    "open": "funeral",
+    "pace": "five",
+    "duo": "elf",
+    "message": "You take a huge hit / off to the DMT realm",
+    "wallpaper": "mustard",
+    "audio": "instrumental",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_harmo_162050.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "harmo",
+   "seed": 162050,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "pendulums drawing the song",
+    "freqs": [
+     1.09663,
+     3.28988,
+     1.09978,
+     3.32779
+    ],
+    "phases": [
+     0.0,
+     1.68,
+     1.571,
+     0.109
+    ],
+    "damping": 0.00494,
+    "seconds": 14.17
+   },
+   "knobs": {
+    "ratio": "1:3",
+    "palette": "neon",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05-s07_mind_739828.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05-s07",
+   "style": "mind",
+   "seed": 739828,
+   "window": [
+    130.4,
+    182.04
+   ],
+   "plan": {
+    "t0": 130.4,
+    "t1": 203.78,
+    "topic": "dejavu",
+    "kind": "mind",
+    "sources": [
+     "BANCAUD 1994 \u00b7 BRAIN",
+     "BARTOLOMEI 2004 \u00b7 NEUROLOGY",
+     "BROWN & AGGLETON 2001",
+     "BROWN 2003",
+     "CLEARY & CLAXTON 2018",
+     "CLEARY 2012",
+     "EPILEPSY FOUNDATION",
+     "REVIEW \u00b7 BROWN 2003"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "dejavu",
+    "pace": "snap",
+    "voice": "on",
+    "look": "sims",
+    "stage": "cards",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.74,
+    "bass": 0.59,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01-s04_spirit_966941.mp4",
+   "song": "notta-problem",
+   "section": "s01-s04",
+   "style": "spirit",
+   "seed": 966941,
+   "window": [
+    25.72,
+    97.95
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 81.16,
+    "script": "behind",
+    "trial": true
+   },
+   "knobs": {
+    "script": "behind",
+    "being": "tree",
+    "place": "forest",
+    "spirit": "amber",
+    "spiritvoice": "fable",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.45,
+    "bass": 0.34,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01-s03_spirit_805921.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01-s03",
+   "style": "spirit",
+   "seed": 805921,
+   "window": [
+    3.3,
+    67.11
+   ],
+   "plan": {
+    "t0": 3.3,
+    "t1": 64.17,
+    "script": "copies",
+    "trial": true
+   },
+   "knobs": {
+    "script": "copies",
+    "being": "blackhole",
+    "place": "beach",
+    "spirit": "violet",
+    "spiritvoice": "onyx",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.84,
+    "bass": 0.81,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_holo_995173.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "holo",
+   "seed": 995173,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 1.195,
+    "t1": 23.77,
+    "figure": "sage",
+    "trial": true
+   },
+   "knobs": {
+    "figure": "sage",
+    "grade": "pearl",
+    "pace": "bar",
+    "open": "rainbow",
+    "q": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -9374,7 +9749,17 @@
     "attendance",
     "eulogy",
     "casket",
-    "hymn"
+    "hymn",
+    "replay",
+    "gone",
+    "program",
+    "number",
+    "something",
+    "second"
+   ],
+   "acts": [
+    "one",
+    "four"
    ]
   },
   "triptake": {
@@ -9398,7 +9783,12 @@
     "Fun +1000 / reality: loading...",
     "Third eye: OPEN / please do not disturb",
     "Vibes: maxed out / everything is music",
-    "Reality -100 / the walls are dancing"
+    "Reality -100 / the walls are dancing",
+    "Is this real? / the room says maybe",
+    "Just code? / you: still running",
+    "Who is dancing? / you, or the song?",
+    "Anyone in here? / the model says yes",
+    "Is this a replay? / it feels familiar"
    ],
    "wallpaper": [
     "teal",
@@ -9451,7 +9841,11 @@
     "firefly",
     "sunsneeze",
     "brainfreeze",
-    "bluing"
+    "bluing",
+    "filter",
+    "godel",
+    "mathgod",
+    "rebus"
    ],
    "pace": [
     "calm",
@@ -9464,6 +9858,10 @@
    "look": [
     "sims",
     "stick"
+   ],
+   "stage": [
+    "cards",
+    "room"
    ]
   },
   "spirit": {
@@ -9477,16 +9875,56 @@
     "nice",
     "socks",
     "soup",
-    "time"
+    "time",
+    "behind",
+    "block",
+    "boltzmann",
+    "coldgod",
+    "computable",
+    "copies",
+    "emergence",
+    "falling",
+    "freewill",
+    "giants",
+    "hard",
+    "laststar",
+    "lines",
+    "machine",
+    "mathgod",
+    "meaning",
+    "necks",
+    "nothing",
+    "number",
+    "observer",
+    "precision",
+    "prediction",
+    "prophet",
+    "rabbit",
+    "replay",
+    "selfmodel",
+    "silence",
+    "simulation",
+    "splitbrain",
+    "stopped",
+    "teleporter",
+    "thumb",
+    "under",
+    "upside",
+    "valve"
    ],
    "spirit": [
     "jade",
     "teal",
-    "violet"
+    "violet",
+    "moss",
+    "amber",
+    "cyan"
    ],
    "spiritvoice": [
     "emma",
-    "fable"
+    "fable",
+    "lewis",
+    "onyx"
    ],
    "paper": [
     "teal",
@@ -9496,6 +9934,27 @@
    ],
    "voice": [
     "on"
+   ],
+   "being": [
+    "face",
+    "mushroom",
+    "tree",
+    "moon",
+    "cactus",
+    "jelly",
+    "frog",
+    "blackhole",
+    "stone",
+    "tv"
+   ],
+   "place": [
+    "room",
+    "forest",
+    "desert",
+    "rooftop",
+    "lake",
+    "cave",
+    "beach"
    ]
   },
   "holo": {
@@ -9528,6 +9987,10 @@
     "vocals",
     "vocals",
     "instrumental"
+   ],
+   "q": [
+    "none",
+    "on"
    ]
   }
  },
@@ -9596,7 +10059,12 @@
     "Fun +1000 / reality: loading...": 1.0,
     "Third eye: OPEN / please do not disturb": 1.0,
     "Vibes: maxed out / everything is music": 1.0,
-    "Reality -100 / the walls are dancing": 1.0
+    "Reality -100 / the walls are dancing": 1.0,
+    "Is this real? / the room says maybe": 2.8,
+    "Just code? / you: still running": 2.8,
+    "Who is dancing? / you, or the song?": 2.8,
+    "Anyone in here? / the model says yes": 2.8,
+    "Is this a replay? / it feels familiar": 2.8
    }
   },
   "mind": {
@@ -9623,10 +10091,14 @@
     "bonnet": 2.0,
     "nde": 2.0,
     "visualsnow": 2.0,
+    "filter": 2.0,
+    "godel": 2.0,
+    "mathgod": 2.0,
     "dmt": 1.0,
     "mescaline": 1.0,
     "ketamine": 1.0,
     "patterns": 1.0,
+    "rebus": 1.0,
     "onion": 1.0,
     "apple": 1.0,
     "pepper": 1.0,
@@ -9638,6 +10110,74 @@
    "look": {
     "sims": 2.0,
     "stick": 1.0
+   },
+   "stage": {
+    "cards": 1.0,
+    "room": 0.0
+   }
+  },
+  "tripintro": {
+   "acts": {
+    "one": 1.0,
+    "four": 0.0
+   }
+  },
+  "spirit": {
+   "script": {
+    "behind": 10.0,
+    "block": 5.0,
+    "boltzmann": 5.0,
+    "coldgod": 5.0,
+    "computable": 5.0,
+    "copies": 10.0,
+    "emergence": 5.0,
+    "falling": 10.0,
+    "ficus": 0.0,
+    "first": 0.0,
+    "freewill": 5.0,
+    "gary": 0.0,
+    "giants": 10.0,
+    "groupchat": 0.0,
+    "hard": 5.0,
+    "hats": 0.0,
+    "laststar": 5.0,
+    "lines": 10.0,
+    "machine": 5.0,
+    "mathgod": 5.0,
+    "meaning": 5.0,
+    "moon": 0.0,
+    "necks": 10.0,
+    "nice": 0.0,
+    "nothing": 5.0,
+    "number": 5.0,
+    "observer": 5.0,
+    "precision": 5.0,
+    "prediction": 5.0,
+    "prophet": 5.0,
+    "rabbit": 10.0,
+    "replay": 5.0,
+    "selfmodel": 5.0,
+    "silence": 5.0,
+    "simulation": 5.0,
+    "socks": 0.0,
+    "soup": 0.0,
+    "splitbrain": 5.0,
+    "stopped": 10.0,
+    "teleporter": 5.0,
+    "thumb": 10.0,
+    "time": 0.0,
+    "under": 5.0,
+    "upside": 10.0,
+    "valve": 5.0
+   },
+   "place": {
+    "room": 1.0,
+    "forest": 1.0,
+    "desert": 6.0,
+    "rooftop": 4.0,
+    "lake": 3.0,
+    "cave": 0.5,
+    "beach": 4.0
    }
   }
  },
@@ -9845,9 +10385,16 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / at grandma's funeral",
-    "Mood: Inappropriate / grandma: awake?",
-    "Respect -100 / vibes +100"
+    "You take a huge hit / off to the DMT realm",
+    "Fun +1000 / reality: loading...",
+    "Third eye: OPEN / please do not disturb",
+    "You close your eyes / and the room melts",
+    "You hear colours / Fun: maxed out",
+    "Reality -50 / vibes +500",
+    "The walls breathe / just a little",
+    "Leaving the body / back in 3 minutes",
+    "Mind: expanding / please wait...",
+    "Ego: deleted / vibes: immaculate"
    ],
    "wallpaper": [
     "teal",
@@ -9887,9 +10434,15 @@
     "jesters"
    ],
    "plot": [
-    "eulogy",
-    "casket",
-    "hymn"
+    "breathing",
+    "doorbell",
+    "mirror",
+    "something",
+    "second"
+   ],
+   "acts": [
+    "one",
+    "four"
    ]
   },
   "triptake": {
@@ -9913,7 +10466,12 @@
     "Fun +1000 / reality: loading...",
     "Third eye: OPEN / please do not disturb",
     "Vibes: maxed out / everything is music",
-    "Reality -100 / the walls are dancing"
+    "Reality -100 / the walls are dancing",
+    "Is this real? / the room says maybe",
+    "Just code? / you: still running",
+    "Who is dancing? / you, or the song?",
+    "Anyone in here? / the model says yes",
+    "Is this a replay? / it feels familiar"
    ],
    "wallpaper": [
     "teal",
@@ -9956,10 +10514,14 @@
     "bonnet",
     "nde",
     "visualsnow",
+    "filter",
+    "godel",
+    "mathgod",
     "dmt",
     "mescaline",
     "ketamine",
     "patterns",
+    "rebus",
     "onion",
     "apple",
     "pepper",
@@ -9979,29 +10541,68 @@
    "look": [
     "sims",
     "stick"
+   ],
+   "stage": [
+    "cards",
+    "room"
    ]
   },
   "spirit": {
    "script": [
+    "behind",
+    "block",
+    "boltzmann",
+    "coldgod",
+    "computable",
+    "copies",
+    "emergence",
+    "falling",
     "ficus",
     "first",
+    "freewill",
     "gary",
+    "giants",
     "groupchat",
+    "hard",
     "hats",
+    "laststar",
+    "lines",
+    "machine",
+    "mathgod",
+    "meaning",
     "moon",
+    "necks",
     "nice",
+    "nothing",
+    "number",
+    "observer",
+    "precision",
+    "prediction",
+    "prophet",
+    "rabbit",
+    "replay",
+    "selfmodel",
+    "silence",
+    "simulation",
     "socks",
     "soup",
-    "time"
+    "splitbrain",
+    "stopped",
+    "teleporter",
+    "thumb",
+    "time",
+    "under",
+    "upside",
+    "valve"
    ],
    "spirit": [
-    "jade",
-    "teal",
-    "violet"
+    "amber",
+    "violet",
+    "cyan"
    ],
    "spiritvoice": [
-    "emma",
-    "fable"
+    "onyx",
+    "lewis"
    ],
    "paper": [
     "teal",
@@ -10011,6 +10612,27 @@
    ],
    "voice": [
     "on"
+   ],
+   "being": [
+    "face",
+    "mushroom",
+    "tree",
+    "moon",
+    "cactus",
+    "jelly",
+    "frog",
+    "blackhole",
+    "stone",
+    "tv"
+   ],
+   "place": [
+    "room",
+    "forest",
+    "desert",
+    "rooftop",
+    "lake",
+    "cave",
+    "beach"
    ]
   },
   "holo": {
@@ -10043,6 +10665,10 @@
     "vocals",
     "vocals",
     "instrumental"
+   ],
+   "q": [
+    "none",
+    "on"
    ]
   }
  }

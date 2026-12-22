@@ -2306,6 +2306,80 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-22T09:43:50.053352Z",
+      "item_id": "e6294f5a-735d-4a4d-bf8c-97cd5c45ae0e",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "in this town if nobody says your name for a day you disappear\n🎧 Suspended – @close__quarters #inthistown #storytime #animation #whatif #shortstory",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.589,
+        "anchor_y": 0.309,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-cdf0f3cc-efb7-4dda-ae1f-c4e58255f32d",
+      "post_ids": {
+        "lowpoly_ig": "igo-cdf0f3cc-efb7-4dda-ae1f-c4e58255f32d"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-22T09:43:50.053352Z",
+      "item_id": "82dea6d9-36a8-4def-9a4b-a7291a08bc82",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "in this town something falls from the sky every time you say bro\n🎧 Notta Problem – @close__quarters #inthistown #storytime #animation #whatif #shortstory",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.379,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-614c489d-f95c-4b9c-a787-a3cbfa8306c6",
+      "post_ids": {
+        "lowpoly_ig": "igo-614c489d-f95c-4b9c-a787-a3cbfa8306c6"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }

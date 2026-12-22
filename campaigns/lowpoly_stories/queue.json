@@ -1,52 +1,52 @@
 {
-  "generated_at": "2026-12-21T12:01:24.703528Z",
+  "generated_at": "2026-12-22T11:33:28.076199Z",
   "items": [
     {
-      "id": "0743faf7-81ba-4199-862e-92f2c0943b1e",
-      "scheduled_for": "2026-12-21T12:29:00-05:00",
-      "rendered_at": "2026-12-21T11:33:10.393710Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-21/0743faf7-81ba-4199-862e-92f2c0943b1e.mp4",
-      "caption": "my brother talks in his sleep. tuesday it rained pianos\n[what if] [animated story] [narrated story] [story with a twist]\n🎧 Won't Be the Same Again – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
+      "id": "e6294f5a-735d-4a4d-bf8c-97cd5c45ae0e",
+      "scheduled_for": "2026-12-22T12:29:00-05:00",
+      "rendered_at": "2026-12-22T09:43:50.053352Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-22/e6294f5a-735d-4a4d-bf8c-97cd5c45ae0e.mp4",
+      "caption": "in this town if nobody says your name for a day you disappear\nwhat if · animated story · narrated story · story with a twist\n🎧 Suspended – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.364,
-        "anchor_y": 0.275,
+        "anchor_x": 0.589,
+        "anchor_y": 0.309,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "wont_be_the_same_again",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 the song is Won't Be the Same Again by @close__quarters, from their album EDUCATION",
+      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 21000,
+      "cover_at_ms": 9500,
       "posts": [
         {
           "account": "lowpoly_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-026ba7da-cdcc-4bf6-8356-7370d839a95f",
+          "buffer_post_id": "igo-cdf0f3cc-efb7-4dda-ae1f-c4e58255f32d",
           "last_error": null,
-          "scheduled_for": "2026-12-22T12:29:00-05:00"
+          "scheduled_for": "2026-12-23T12:29:00-05:00"
         }
       ],
       "captions": {},
@@ -57,26 +57,26 @@
       "last_error": null
     },
     {
-      "id": "90aea78b-8832-4a03-9365-96a8ca920e98",
-      "scheduled_for": "2026-12-21T16:09:00-05:00",
-      "rendered_at": "2026-12-21T11:33:10.393710Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-21/90aea78b-8832-4a03-9365-96a8ca920e98.mp4",
-      "caption": "my brother is up before everyone, every single morning. today i went after him\nin this town · story time · short story · 3d animation\n🎧 Notta Problem – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
+      "id": "82dea6d9-36a8-4def-9a4b-a7291a08bc82",
+      "scheduled_for": "2026-12-22T16:09:00-05:00",
+      "rendered_at": "2026-12-22T09:43:50.053352Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-22/82dea6d9-36a8-4def-9a4b-a7291a08bc82.mp4",
+      "caption": "in this town something falls from the sky every time you say bro\n🎧 Notta Problem – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.311,
-        "anchor_y": 0.675,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.379,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -90,71 +90,18 @@
       "variants": {},
       "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
-        "kw": "line"
+        "kw": "none"
       },
-      "cover_at_ms": 12000,
+      "cover_at_ms": 14000,
       "posts": [
         {
           "account": "lowpoly_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-06fc92ea-206f-4ccb-ab6d-50360de74c03",
+          "buffer_post_id": "igo-614c489d-f95c-4b9c-a787-a3cbfa8306c6",
           "last_error": null,
-          "scheduled_for": "2026-12-22T16:09:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "707ed601-cc11-48ba-9b23-9ad2255c1e31",
-      "scheduled_for": "2026-12-21T19:49:00-05:00",
-      "rendered_at": "2026-12-21T11:33:10.393710Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-21/707ed601-cc11-48ba-9b23-9ad2255c1e31.mp4",
-      "caption": "subway, rooftop, the moon, a stage. one camera move\n🎧 Evil Close Quarters – @close__quarters #animation #oneshot #3danimation #musicvideo #blocky",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.64,
-        "anchor_y": 0.374,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9069fa84-31bb-4a24-9432-e12ed39b436c",
-          "last_error": null,
-          "scheduled_for": "2026-12-22T19:49:00-05:00"
+          "scheduled_for": "2026-12-23T16:09:00-05:00"
         }
       ],
       "captions": {},
