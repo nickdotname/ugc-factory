@@ -23,7 +23,7 @@ RULES = {'gd': dict(lr=0.15), 'momentum': dict(lr=0.022, m=0.9), 'rmsprop': dict
 NAME = {'gd': 'GRADIENT DESCENT', 'momentum': 'MOMENTUM', 'rmsprop': 'RMSPROP', 'adam': 'ADAM'}
 LINE = {'gd': 'always straight downhill', 'momentum': 'builds up speed', 'rmsprop': 'same stride on any slope', 'adam': 'speed and stride, both'}
 ORDER = ['gd', 'momentum', 'rmsprop', 'adam']
-X, Z, BANK = 11.0, 14.0, 9.4                               # the land: x -X..X, z -Z (far, high) .. Z (near, low)
+X, Z0, Z1, BANK = 11.0, -19.0, 14.0, 9.4                               # the land: x -X..X, z Z0 (far, high) .. Z1 (near, low)
 LAKE, LAKE_R, START_Z = (0.0, 7.6), 0.95, -8.6
 
 
@@ -72,9 +72,9 @@ def descend(land, kind, x, z, steps):
 
 def level_starts(land):
     """Four points side by side at one height near the top."""
-    xs = [-2.7, -0.9, 0.9, 2.7]; want = float(np.mean([land.height(x, START_Z) for x in xs])); out = []
+    xs = [-1.8, -0.6, 0.6, 1.8]; want = float(np.mean([land.height(x, START_Z) for x in xs])); out = []
     for x in xs:
-        zs = np.linspace(-10.2, -6.4, 400); h = land.height(np.full(400, x), zs); out.append((x, float(zs[int(np.argmin(np.abs(h - want)))])))
+        zs = np.linspace(-10.4, -6.8, 400); h = land.height(np.full(400, x), zs); out.append((x, float(zs[int(np.argmin(np.abs(h - want)))])))
     return out if max(abs(float(land.height(*p)) - want) for p in out) < 0.03 else None
 
 
@@ -101,13 +101,13 @@ def draw_lots(seed, want=None, tries=700, cap=300):
 def plan(song_dir, seed, t0):
     import race3d as R
     r = random.Random(seed * 7919 + 5); pal = K.pick('palette', sorted(R.PALETTES), r); peak = K.pick('peak', ['dusk', 'ice', 'ember'], r); want = K.pick('first', ORDER, r)
-    s, land, who, runs, home, a, ch, stuck = draw_lots(seed, want); c = R.Clock(song_dir, t0); sp = c.spec(seed, pal); G = (110, 116)
-    xs, zs = np.linspace(-X, X, G[0]), np.linspace(-Z, Z, G[1]); gx, gz = np.meshgrid(xs, zs); H = land.height(gx, gz)
+    s, land, who, runs, home, a, ch, stuck = draw_lots(seed, want); c = R.Clock(song_dir, t0); sp = c.spec(seed, pal); G = (110, 140)
+    xs, zs = np.linspace(-X, X, G[0]), np.linspace(Z0, Z1, G[1]); gx, gz = np.meshgrid(xs, zs); H = land.height(gx, gz)
     lanes = []
     for k in who:
         p = runs[k][:a + 2]; far = [math.hypot(x - LAKE[0], z - LAKE[1]) for x, z in p]
         lanes.append(dict(name=NAME[k], line=LINE[k], path=[[round(x, 3), round(float(land.height(x, z)), 3), round(z, 3)] for x, z in p], far=[round(v, 2) for v in far], won=k == home[0], stuck=k in stuck))
-    sp.update(mode='hill', lanes=lanes, steps=a, tick=c.ticks(a), grid=dict(w=G[0], h=G[1], x=X, z=Z, y=[round(float(v), 3) for v in H.ravel()]), lake=[LAKE[0], round(float(land.height(*LAKE)), 3), LAKE[1], LAKE_R], peak=peak)
+    sp.update(mode='hill', lanes=lanes, steps=a, tick=c.ticks(a), grid=dict(w=G[0], h=G[1], x=X, z0=Z0, z1=Z1, y=[round(float(v), 3) for v in H.ravel()]), lake=[LAKE[0], round(float(land.height(*LAKE)), 3), LAKE[1], LAKE_R], peak=peak)
     return sp, c.ts, dict(land=s, winner=home[0], steps=a, runner_up=(home[1], len(runs[home[1]]) - 1), lead_changes=ch, stuck=stuck)
 
 
