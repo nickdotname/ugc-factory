@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.73 words/s  pitch [99, 154, 222]  = 6.78  (49 s)  In his town, whoever falls asleep first gets the other one's dreams. I have nightmares, teeth, falling, the one with the stairs. But I haven't had one in years. Blue is asleep by eight every night. I thought he was just boring.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.57 words/s  pitch [97, 142, 222]  = 6.40  (42 s)  In this town, whoever falls asleep first gets the other one's dreams. I have nightmares. Teeth falling, the one with the stairs. But I haven't had one in years. Blue is asleep by eight. Every night. I thought he was just boring.
+   narrator 0  heard 1.00  3.89 words/s  pitch [95, 137, 207]  = 6.69  (43 s)  He wakes up tired. I never asked why. Last night I fell asleep first, by accident. I got his dream, a beach, a dog, me, laughing, then I did the math, asleep by eight, since I was six.
+   narrator 1  heard 0.99  3.41 words/s  pitch [105, 160, 220]  = 6.56  (49 s)  He wakes up tired. I never asked why. Last night I fell asleep first. By accident. I got his dream. A beach. A jog. Me. Laughing. Then I did the math. Asleep by eight. Since I was six.
+   narrator 0  heard 1.00  3.37 words/s  pitch [90, 128, 278]  = 6.84  (11 s)  You've been taking my nightmares.
+   narrator 1  heard 1.00  3.47 words/s  pitch [76, 198, 236]  = 6.84  (11 s)  You've been taking my nightmares.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.35 words/s  pitch [109, 129, 166]  = 6.40  (18 s)  Somebody has to do the stairs one.
+   blue 1  heard 1.00  3.18 words/s  pitch [91, 124, 162]  = 6.52  (19 s)  Somebody has to do the stairs. 1
+blox-dream: 4 paragraphs, 26 s, worst heard 1.00

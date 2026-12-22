@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 0.99  4.18 words/s  pitch [106, 167, 215]  = 6.41  (54 s)  In this town, whatever is written on the chalkboard is true. For one day, Monday, somebody wrote No Gravity. We lost the mailman. My brother blew us up before everyone, every single morning. I thought he just liked the quiet.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.46 words/s  pitch [99, 151, 252]  = 6.46  (41 s)  In this town, whatever is written on the chalkboard is true. For one day, Monday somebody wrote No Gravity We Lost the Mailman, my brother Blue is up before everyone, every single morning, I thought he just liked the quiet.
+   narrator 0  heard 1.00  4.51 words/s  pitch [105, 143, 196]  = 6.22  (28 s)  Today I woke up early, and I followed him, he was at the board, writing what he writes every day. Red is my brother. How long?
+   narrator 1  heard 1.00  4.57 words/s  pitch [105, 180, 254]  = 6.40  (28 s)  Today I woke up early, and I followed him. He was at the board, writing what he writes every day. Red is my brother. How long?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.64 words/s  pitch [101, 130, 165]  = 6.33  (20 s)  Since you showed up at our door, you were four.
+   blue 1  heard 1.00  4.02 words/s  pitch [106, 142, 185]  = 6.20  (19 s)  Since you showed up at our door, you were four.
+   narrator 0  heard 1.00  3.88 words/s  pitch [84, 124, 191]  = 6.74  (23 s)  Nine years of mornings. He never missed one. Tomorrow, I'm getting up first. I know what I'm writing.
+   narrator 1  heard 1.00  4.21 words/s  pitch [104, 140, 223]  = 6.52  (21 s)  Nine years of mornings, he never missed one. Tomorrow I'm getting up first. I know what I'm writing."
+blox-chalk: 4 paragraphs, 23 s, worst heard 1.00
