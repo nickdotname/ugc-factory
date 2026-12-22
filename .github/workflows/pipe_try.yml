@@ -7,7 +7,7 @@ permissions:
 jobs:
   go:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,9 +28,17 @@ jobs:
           IG_TOKEN_10: ${{ secrets.IG_TOKEN_10 }}
           IG_TOKEN_11: ${{ secrets.IG_TOKEN_11 }}
         run: |
-          for c in algo_races notes_him ascii_cinema notes_her stare_lab; do python -m src.cli metrics --campaign $c --days 30 --instagram-only; echo "EXIT $c $?"; done 2>&1 | grep -vE "instagram_(insights_unavailable|fan|extra|page_token)" | cut -c1-400
-          python - <<'P'
-          import json
-          for c in ('algo_races','notes_him','ascii_cinema','notes_her','stare_lab'):
-              p=json.load(open(f'campaigns/{c}/posts.json'))['posts'].values(); print('RESULT',c,len(p),'posts',sum(any(m['type']=='views' for m in x['metrics']) for x in p),'with views')
+          C="algo_races pixel_tests lowpoly_stories museum_zoom toon_edits notes_him notes_her notes_college notes_date notes_app"
+          for c in $C; do python -m src.cli metrics --campaign $c --days 45; echo "EXIT $c $?"; done 2>&1 | grep -E "^EXIT|insights_denied_public|Traceback|Error" | cut -c1-300
+          python - $C <<'P'
+          import json, sys
+          for c in sys.argv[1:]:
+              p = json.load(open(f'campaigns/{c}/posts.json'))['posts']
+              n = 0
+              for k, x in p.items():
+                  m = {r['type']: r['value'] for r in x['metrics']}
+                  if 'views' in m:
+                      n += 1
+                      print('ROW', c, k, x['sent_at'], int(m['views']), int(m.get('reactions') or 0), int(m.get('comments') or 0))
+              print('RESULT', c, len(p), 'posts', n, 'with views')
           P
