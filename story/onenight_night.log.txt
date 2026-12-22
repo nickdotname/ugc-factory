@@ -1,0 +1,17 @@
+done /home/runner/work/ugc-factory/ugc-factory/out/onenight_night.mp4 {'choice': 'night', 'duo': 'santa'} 42.4 s
+seconds: 1089
+42.381000,14370311
+  Integrated loudness:
+    I:         -10.0 LUFS
+    Threshold: -20.0 LUFS
+
+  Loudness range:
+    LRA:         2.5 LU
+    Threshold: -29.9 LUFS
+    LRA low:   -11.4 LUFS
+    LRA high:   -9.0 LUFS
+
+  True peak:
+    Peak:       -0.2 dBFS
+[out#0/null @ 0x55b92b07d440] video:516KiB audio:7948KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 1271 fps=373 q=-0.0 Lsize=N/A time=00:00:42.36 bitrate=N/A speed=12.4x elapsed=0:00:03.41    
