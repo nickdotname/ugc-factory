@@ -390,6 +390,12 @@ targets:
     experiment: true
     per_night: 1
     join: 18
+  - campaign: circle_atlas     # @fourier.reveal: riding the pen tip out of 700 circles to a face (studio/pentip_video.py, 2026-12-21)
+    style: pentip
+    paused: true               # until Dylan says yes; then it takes `morph`'s slot (names every country at once: nothing to guess)
+    experiment: true
+    per_night: 1
+    join: 18
   - campaign: circle_atlas     # @fourier.reveal: GUESS WHO, a public-domain portrait drawn by Fourier circles (studio/portrait_video.py; from PR #414)
     style: portrait
     paused: true               # until Dylan has seen a sample; then it takes `morph`'s slot (morph 151, n = 5, against reveal 170)
