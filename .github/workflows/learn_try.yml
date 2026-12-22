@@ -1,4 +1,4 @@
-# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
+# Puts an earlier try run's sample on anim-try-out (learn/). Runs on pushes to learn-try only (never on main).
 name: learn-try
 on:
   push:
@@ -7,29 +7,14 @@ permissions:
   contents: write
   actions: read
 jobs:
-  flight:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - name: setup
-        run: |
-          mkdir -p out
-          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libcairo2
-          pip install -q -r requirements.txt -r studio/requirements.txt
-          mkdir -p /tmp/d studio/art/cache && python studio/detail/fetch.py /tmp/d hunters && cp /tmp/d/hunters.jpg studio/art/cache/flight_hunters.jpg
-      - name: render
-        run: |
-          CQ_WINDOW=40,70 python studio/flight_video.py studio/songs/passage-waiting 5 out/flight_hunters.mp4 2>&1 | tail -5; ls -la out
-      - name: the finished ones of an earlier run
-        env:
+      - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for n in big_waves big_bend math_roll; do for i in 1 2 3 4 5 6 7 8; do gh run download 50941087192 -R ${{ github.repository }} -n $n -D out && break; sleep 60; done; done; ls -la out
-      - name: publish to the anim-try-out branch
-        run: |
+          mkdir -p out; for i in 1 2 3 4 5 6 7 8 9; do gh run download 50941087192 -R ${{ github.repository }} -n big_waves -D out && break; sleep 60; done; ls -la out
           cd "$GITHUB_WORKSPACE/out"; for i in 1 2 3 4 5 6 7 8; do
             rm -rf "$RUNNER_TEMP/o"; git clone -q --filter=blob:none --no-checkout --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
             G="git -C $RUNNER_TEMP/o"; $G config user.name cq-bot; $G config user.email "41898282+github-actions[bot]@users.noreply.github.com"; $G read-tree HEAD
