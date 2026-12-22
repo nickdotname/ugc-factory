@@ -42,7 +42,7 @@ def plan(song_dir, seed, t0, work):
         for (a, A), (b, B) in zip(level, level[1:]):
             if x <= b: u = (x - a) / (b - a); return A + (B - A) * u * u * u * (u * (6 * u - 15) + 10)
         return level[-1][1]
-    says = [[0, .55, '%.0f%% of the Earth is dry' % D(0)], [.55, 1.75, 'the sea starts going down'], [1.75, 2.9, 'this deep, it is the last ice age']] + [[round(2.9 + .15 * k, 2), round(3.05 + .15 * k, 2), '%.0f%% of the planet is dry' % D(lev(2.97 + .15 * k))] for k in range(23)] + [[6.35, 8.01, 'only the trenches are left']]
+    says = [[0, .55, '%.0f%% of the Earth is dry' % D(0)], [.55, 1.75, 'the sea starts going down'], [1.75, 2.9, 'this deep, it is the last ice age']] + [[round(2.9 + .15 * k, 2), round(3.05 + .15 * k, 2), '%d%% of the planet is dry' % min(99, D(lev(2.97 + .15 * k)))] for k in range(23)] + [[6.35, 8.01, 'only the trenches are left']]
     spec = dict(clock.spec(seed), mode='drain', globe=True, bg='#03050b', ew=3600, eh=1800, up=up, line=.55, level=level, round=5 if False else 25, title='PULL THE PLUG', zero='sea level',
                 cam=[[c[0], c[1] + 90, c[2], c[3], 0, 0, 0, c[4]] for c in R['cam']], says=says, names=[dict(t=n[0], p=at(n[1], n[2]), a=n[3], b=n[4], size=40, c='#fff3c4') for n in R['names']], path=None, side=1, low=0, rings=[],
                 src='ground: NOAA ETOPO 2022, height x%d' % EXAG)
