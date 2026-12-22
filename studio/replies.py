@@ -423,7 +423,7 @@ def run(dry=False, now=None):
                     try:
                         if game and not str(c.get('text') or '').strip():      # a picture with no words: their winning frame
                             k = s['wins'].get(mid, 0); text = win_reply(game, mid, k, titles.get(mid)); s['wins'][mid] = k + 1
-                        else: text = ai_reply(account, m.get('caption'), c.get('text'), titles.get(mid), cid, key, game)
+                        else: text = ai_reply(account, m.get('caption'), c.get('text'), titles.get(mid), cid, key, **({'game': game} if game else {}))
                     except Exception as exc:
                         print('model reply failed on %s: %s' % (handle, str(exc)[:120])); held = True; continue
                     kind = 'ai'
