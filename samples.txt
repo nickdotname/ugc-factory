@@ -1,0 +1,9 @@
+sign_him_filming|sign_him|full-ride|3|20,32|{"sign":"him1","hue":"yellow"}
+sign_college_wifi|sign_college|talk|5|24,36|{"sign":"college2","hue":"yellow"}
+painting_wheat|cover|talk|5|23,37|{"scene":"wheat_cypresses","opener":"none"}
+sign_date_valued|sign_date|silver-and-gold|4|30,42|{"sign":"date1","hue":"red"}
+sign_her_cereal|sign_her|notta-problem|6|24,36|{"sign":"her1","hue":"yellow"}
+sign_him_sixweeks|sign_him|evil-close-quarters|11|40,52|{"sign":"him3","hue":"white"}
+sign_college_exam|sign_college|fixation|12|24,36|{"sign":"college1","hue":"pink"}
+sign_date_onebed|sign_date|subway-maintenance|13|24,36|{"sign":"date3","hue":"red"}
+sign_her_crying|sign_her|suspended|14|40,52|{"sign":"her2","hue":"yellow"}

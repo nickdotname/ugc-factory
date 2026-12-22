@@ -1,3 +1,0 @@
-sign_date_valued|sign_date|silver-and-gold|4|30,42|{"sign":"date1","hue":"red"}
-sign_her_cereal|sign_her|notta-problem|6|24,36|{"sign":"her1","hue":"yellow"}
-painting_scream|cover|suspended|7|30,44|{"scene":"scream","opener":"none"}
