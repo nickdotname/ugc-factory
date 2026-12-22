@@ -40,18 +40,18 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-23T17:42:00-05:00"
         }
       ],
       "captions": {
         "instagram": "old paintings, new tricks\n🎧 Full Ride – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
