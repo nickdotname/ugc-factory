@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T09:34:11.469448Z",
+  "generated_at": "2026-12-22T11:35:04.849772Z",
   "items": [
     {
       "id": "9323cb51-e1ea-44df-aa45-1820af84e404",
@@ -369,6 +369,51 @@
       "posts": [],
       "captions": {
         "instagram": "what one stem of Myth of Sisyphus sounds like by itself\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8a2a3d65-96fb-4a8e-8677-c9fb75c26b58",
+      "scheduled_for": "2026-12-23T16:10:00-05:00",
+      "rendered_at": "2026-12-22T11:35:04.849772Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-22/8a2a3d65-96fb-4a8e-8677-c9fb75c26b58.mp4",
+      "caption": "the same 20 seconds of Myth of Sisyphus, with everything but one part taken away\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.672,
+        "anchor_y": 0.713,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Myth of Sisyphus – @close__quarters. one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {
+        "instagram": "the same 20 seconds of Myth of Sisyphus, with everything but one part taken away\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",
