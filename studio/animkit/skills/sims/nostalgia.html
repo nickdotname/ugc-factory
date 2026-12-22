@@ -583,7 +583,16 @@ const mod = (a, b) => ((a % b) + b) % b;
 // ---- the kid
 const DUO = { santa: { shirt: '#c8302a', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'santa' }, elf: { shirt: '#2f8ee6', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'elf' } };   // studio/duo.py
 const kid = makeSim(DUO[SPEC.duo] ? Object.assign({}, KID, DUO[SPEC.duo], { jeans: KID.jeans }) : KID); kid.root.scale.setScalar(.72);
-function kidPose(name, t, at) {
+// mode `pick` (style onenight, 2026-12-21): more people in the house, and things to do with your hands
+const PICK = MODE === 'pick', SMALL = (o) => { const n = makeSim(o); n.root.scale.setScalar(.72); n.root.visible = false; return n; };
+const kid2 = PICK ? SMALL(Object.assign({}, KID, DUO[SPEC.duo === 'elf' ? 'santa' : 'elf'], { jeans: KID.jeans })) : null;
+const kid3 = PICK ? SMALL({ shirt: '#8d97a3', jeans: '#6c7480', hair: '#3a3a40', skin: '#cfc6c0', shoes: '#c8c8c8' }) : null;      // the one nobody invited
+const mom = PICK ? makeSim({ shirt: '#c87a9a', jeans: '#5a6a8a', hair: '#6a3a1a', skin: '#e8b48c' }) : null; if (mom) mom.root.visible = false;
+const PAD = PICK ? [0, 1, 2].map(() => { const g = new THREE.Group(); rbox(g, .2, .035, .1, .015, matte({ color: 0x2a2a34 }), 0, 0, 0); for (const s of [-1, 1]) rbox(g, .05, .05, .1, .02, matte({ color: 0x2a2a34 }), s * .085, -.01, .03); scene.add(g); g.visible = false; return g; }) : [];
+const TORCH = PICK ? new THREE.PointLight(0xbfe0ff, 0, 2.6, 1.4) : null; if (TORCH) scene.add(TORCH);
+const FLIES = PICK ? [...Array(26)].map(() => { const h = halo(.16, 0xe8ff7a, 0); scene.add(h); return h; }) : [];
+function kidPose(name, t, at) { kidPoseOf(kid, name, t, at, 0); }
+function kidPoseOf(kid, name, t, at, n) {
   const p = at || [0, 0, 0], yaw = at ? at[3] || 0 : 0;
   kid.root.visible = name !== 'none'; kid.root.rotation.set(0, 0, 0); if (name === 'none') return;
   const P = { ...STAND, pos: [p[0], p[1], p[2]], yaw, handL: [.25, .84, .06], handR: [-.25, .84, .06] };
@@ -593,7 +602,13 @@ function kidPose(name, t, at) {
   if (name === 'look_up') { P.head = [-.5, 0, 0]; P.neck = [-.2, 0, 0]; P.spine = [-.08, 0, 0]; }
   if (name === 'sit') { P.drop = .5; P.footL = [.12, 0, .5]; P.footR = [-.12, 0, .5]; P.spine = [-.1, 0, 0]; P.handL = [.25, .5, .3]; P.handR = [-.25, .5, .3]; }
   if (name === 'wave') { P.handR = [-.3, 1.75, .15]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; }
-  kid.pose(P); if (name === 'lie') { kid.root.rotation.set(-Math.PI / 2, 0, 0); }
+  if (PAD[n]) PAD[n].visible = name === 'play';
+  if (name === 'play') { P.drop = .47; P.footL = [.13, 0, .5]; P.footR = [-.13, 0, .5]; P.spine = [.16, 0, .05 * Math.sin(t * 2.3 + n)]; P.head = [.02, .06 * Math.sin(t * 1.3 + n * 2), .1 * Math.sin(t * 2.3 + n)]; const j = .012 * Math.sin(t * 17 + n * 2); P.handL = [.1, .74 + j, .36]; P.handR = [-.1, .74 - j, .36]; P.elbowL = [.9, -.6, -.2]; P.elbowR = [-.9, -.6, -.2]; }
+  if (name === 'chill' || name === 'stillsit') { const q = name === 'chill' ? 1 : 0; P.drop = .5; P.footL = [.14, -.02, .46]; P.footR = [-.14, -.02, .42]; P.spine = [-.02, 0, .03 * q * Math.sin(t * 1.2 + n)]; P.head = [-.06 * q, .45 * q * Math.sin(t * .5 + n * 2.4), 0]; P.handL = [.2, .52, .34]; P.handR = [-.2, .52, .34]; }
+  if (name === 'phone') { P.handR = [-.13, 1.5, .1]; P.elbowR = [-1, -.3, .1]; P.head = [.1, .3 * Math.sin(t * .9), -.12]; }
+  if (name === 'cook') { P.handR = [-.16 + .05 * Math.sin(t * 5), 1.08, .42]; P.handL = [.24, 1.0, .3]; P.elbowR = [-.9, -.4, -.2]; P.head = [.28, .1 * Math.sin(t), 0]; P.spine = [.08, 0, 0]; }
+  kid.pose(P); if (name === 'play' && PAD[n]) { kid.root.updateMatrixWorld(true); PAD[n].position.set(0, .775, .38).applyMatrix4(kid.root.matrixWorld); PAD[n].rotation.set(.5, yaw, 0); }
+  if (name === 'lie') { kid.root.rotation.set(-Math.PI / 2, 0, 0); }
 }
 // ---- shots: a camera move, a time of day, the kid, things moving
 const HOUSE_C = [(HX0 + HX1) / 2, 1.4, HZ1];
@@ -620,6 +635,28 @@ const SHOT = {
   door_handle: { tod: 'blue', cam: [[PX + 1.9, 1.35, HZ1 + 1.9], [PX + 1.6, 1.25, HZ1 + 1.3]], look: [[PX + 1.3, 1.0, HZ1], [PX + 1.3, 1.0, HZ1]], fov: 44, kid: ['none'], porch: 1, lamps: -9 },
   window_watch: { tod: 'night', cam: [[-2.4, 1.3, -6.6], [-2.4, 1.35, -6.2]], look: [[-3.8, 1.45, HZ0], [-3.8, 1.45, HZ0]], fov: 44, kid: ['still', [[-3.8, 0, HZ0 + .45, Math.PI]]], lamps: -9 },
 };
+const BEHIND = { cam: [[-1.66, 1.72, 1.86], [-1.74, 1.62, 1.84]], look: [[-4.0, .74, -.02], [-4.0, .78, -.1]], fov: 80, tv: 1 }, FACING = { cam: [[-3.75, 1.0, -1.34], [-3.75, 1.0, -1.15]], look: [[-3.75, .84, 1.2], [-3.75, .84, 1.2]], fov: 62, tv: 1, notv: 1 };      // over the back of the couch, at the TV
+Object.assign(SHOT, {   // mode `pick`: somebody in every one, mostly from behind
+  p_sick: { ...BEHIND, tod: 'morning', kid: ['stillsit', [[-3.35, 0, 1.12, Math.PI]]] },
+  p_soup: { tod: 'afternoon', cam: [[1.5, 1.4, 1.5], [1.2, 1.35, 1.2]], look: [[.3, 1.0, -1.0], [.3, 1.0, -1.0]], fov: 48, kid: ['none'], steam: 1 },
+  p_mom: { tod: 'afternoon', cam: [[-4.5, 1.3, -.7], [-4.35, 1.3, -.4]], look: [[-3.8, 1.35, 2.2], [-3.8, 1.35, 2.2]], fov: 50, kid: ['stillsit', [[-3.35, 0, 1.12, Math.PI]]], mom: [-3.75, -.12, 3.35, Math.PI] },
+  p_porch: { tod: 'golden', cam: [[PX - .4, 1.15, 6.6], [PX - .1, 1.15, 6.0]], look: [[PX + 1.0, 1.05, HZ1], [PX + 1.0, 1.05, HZ1]], fov: 44, kid: ['walk', [[PX + 1.0, .08, HZ1 + 2.3, Math.PI], [PX + 1.0, .12, HZ1 + 1.1, Math.PI]]], bike: 1 },
+  p_cook: { tod: 'dusk', cam: [[1.7, 1.45, 1.3], [1.45, 1.4, 1.0]], look: [[.35, 1.0, -.9], [.35, 1.0, -.9]], fov: 48, kid: ['cook', [[.45, 0, -.55, Math.PI]]], steam: 1 },
+  p_phone: { tod: 'blue', cam: [[-.7, 1.25, -2.0], [-.35, 1.2, -2.35]], look: [[1.6, 1.0, -4.1], [1.6, 1.0, -4.1]], fov: 44, kid: ['phone', [[1.5, 0, -3.9, 2.4]]] },
+  p_level: { ...BEHIND, tod: 'night', kid: ['play', [[-3.35, 0, 1.12, Math.PI]]], kid2: ['play', [[-4.45, 0, 1.12, Math.PI]]] },
+  p_front: { ...FACING, tod: 'night', kid: ['play', [[-3.25, 0, 1.12, Math.PI]]], kid2: ['play', [[-4.25, 0, 1.12, Math.PI]]] },
+  p_three: { ...FACING, tod: 'night', kid: ['play', [[-3.15, 0, 1.12, Math.PI]]], kid2: ['play', [[-4.35, 0, 1.12, Math.PI]]], kid3: ['stillsit', [[-3.75, 0, 1.12, Math.PI]]] },
+  p_curb: { tod: 'dusk', cam: [[.9, 1.0, 2.9], [.5, 1.0, 3.2]], look: [[-.5, .75, 5.6], [-.5, .75, 5.6]], fov: 48, kid: ['chill', [[-.1, -.02, 5.25, .1]]], kid2: ['chill', [[-.95, -.02, 5.25, -.1]]], lamps: .7, flies: 1 },
+  p_bikes: { ...SHOT.lawn_run, tod: 'golden', kid2: ['run', [[4.9, 0, 3.0, -Math.PI / 2], [-2.6, 0, 3.0, -Math.PI / 2]]] },
+  p_all: { tod: 'blue', cam: [[-.5, 1.25, 3.2], [-.5, 2.1, 2.62]], look: [[-.5, .75, 5.6], [-.5, 1.0, 6.2]], fov: 56, kid: ['chill', [[-.1, -.02, 5.25, .1]]], kid2: ['chill', [[-.95, -.02, 5.25, -.1]]], lamps: -9, flies: 1 },
+  p_toon: { ...BEHIND, tod: 'morning', kid: ['chill', [[-3.35, 0, 1.12, Math.PI]]] },
+  p_name: { tod: 'morning', cam: [[-3.75, 1.02, .75], [-3.75, 1.0, .1]], look: [[-3.75, .97, -1], [-3.75, .97, -1]], fov: 44, kid: ['none'], tv: 1, tvname: 1 },
+  p_bed: { tod: 'night', cam: [[-2.5, 1.5, -2.35], [-2.75, 1.35, -2.6]], look: [[-4.5, .7, -3.6], [-4.5, .7, -3.6]], fov: 46, kid: ['stillsit', [[-4.95, .4, -3.6, Math.PI / 2]]], torch: [-4.4, 1.05, -3.6], dark: 1 },
+  p_door: { tod: 'night', cam: [[-4.3, 1.1, -3.9], [-4.1, 1.1, -3.7]], look: [[-2.0, 1.1, -1.5], [-2.0, 1.1, -1.5]], fov: 50, kid: ['none'], dark: 1, hall: 1 },
+  p_ride: { ...SHOT.street_pov, tod: 'golden' },
+  p_mail: { tod: 'golden', cam: [[PX - 1.8, 1.25, 6.6], [PX + .9, 1.25, 6.35]], look: [[PX + 2.2, 1.0, 5.3], [PX + 2.2, 1.05, 5.4]], fov: 48, kid: ['none'], bars: 1, bob: .5 },
+  p_flies: { tod: 'blue', cam: [[PX + 2.6, 1.3, HZ1 + .5], [PX + 2.3, 1.3, HZ1 + .7]], look: [[PX + .8, .8, HZ1 + 3.4], [PX + .8, .8, HZ1 + 3.4]], fov: 54, kid: ['chill', [[PX + 1.35, -.05, HZ1 + 1.75, .1]]], kid2: ['chill', [[PX + .6, -.05, HZ1 + 1.75, -.1]]], porch: 1, lamps: -9, flies: 1 },
+});
 SHOT.window_watch.kid[0] = 'idle';
 SHOT.ext_night = { ...SHOT.ext_golden, tod: 'night', lamps: -9 };     // the nap's last shot rhymes with its first, so it loops
 // ---- PS2 look: render small, 15-bit colour with an ordered dither, scaled up with hard pixels
@@ -652,18 +689,24 @@ const LINE = mk('nl'), TITLE = mk('tt'), STAMP = mk('st'), REC = mk('rec'), SONG
 SONG.textContent = SPEC.song ? 'song – ' + SPEC.song : '';
 // ---- the clock: SHOTS = [{t0, t1, shot, text, stamp, tod?}]
 function shotAt(t) { let i = 0; while (i < SHOTS.length - 1 && t >= SHOTS[i + 1].t0) i++; return i; }
-function update(t) {
-  const i = shotAt(t), S = SHOTS[i] || { t0: 0, t1: DUR, shot: 'ext_golden' }, P = SHOT[S.shot] || SHOT.ext_golden, u = clamp((t - S.t0) / (S.t1 - S.t0), 0, 1), e = u * u * (3 - 2 * u) * .6 + u * .4;
+function update(t, SX = null) {
+  const i = shotAt(t), S = SX || SHOTS[i] || { t0: 0, t1: DUR, shot: 'ext_golden' }, P = SHOT[S.shot] || SHOT.ext_golden, u = clamp((t - S.t0) / (S.t1 - S.t0), 0, 1), e = u * u * (3 - 2 * u) * .6 + u * .4;
   const lit = setTod(S.tod || P.tod, t);
   setLamps(P.lamps === -9 ? -9 : P.lamps != null ? S.t0 + P.lamps : (lit > .5 ? -9 : null), t);
   const pr = P.porch || lit > .5; porchHalo.material.opacity = pr ? .8 : 0; porchL.intensity = pr ? 6 : 0; porchLamp.material.color.set(pr ? '#fff0c0' : '#a8a090');
   drawTV(t, !!P.tv); tvGlow.intensity = P.tv ? 2.2 + .6 * Math.sin(t * 13) : 0;
   blades.rotation.y = t * (P.fanSpin ? 3.2 : 1.2); bike.visible = !!P.bike || S.shot === 'porch_tilt';
   handM.rotation.z = -t * .3; handH.rotation.z = -t * .025 - 1.1; handM.position.set(.07 * Math.sin(t * .3), .07 * Math.cos(t * .3), .035);
-  steam.forEach((s, k) => { const a = mod(t * .5 + k / steam.length, 1); s.position.set(.5 + .05 * Math.sin(t * 2 + k), 1.15 + a * .9, HZM + .4); s.material.opacity = P.steam ? .25 * Math.sin(a * Math.PI) : 0; s.scale.setScalar(.3 + a * .6); });
+  steam.forEach((s, k) => { const a = mod(t * .5 + k / steam.length, 1); s.position.set(.5 + .05 * Math.sin(t * 2 + k), 1.15 + a * .9, HZM + .4); s.material.opacity = P.steam ? (PICK ? .1 : .25) * Math.sin(a * Math.PI) : 0; s.scale.setScalar(.3 + a * .6); });
   // the kid
   const K = P.kid || ['none'], path = K[1];
   if (path) { const a = path[0], b = path[1] || path[0], q = [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u), a[3]]; kidPose(K[0] === 'idle' ? 'stand' : K[0], t, q); } else kidPose('none', t);
+  tv.visible = !P.notv;
+  if (PICK) { const who = (o, K2, n) => { if (K2) { const a = K2[1][0], b = K2[1][1] || a; kidPoseOf(o, K2[0], t + .7 * n, [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u), a[3]], n); } else kidPoseOf(o, 'none', t, null, n); }; who(kid2, P.kid2, 1); who(kid3, P.kid3, 2); if (!P.kid || P.kid[0] !== 'play') PAD[0].visible = false; if (!P.kid2 || P.kid2[0] !== 'play') PAD[1].visible = false;
+    mom.root.visible = !!P.mom; if (P.mom) mom.pose({ ...STAND, pos: P.mom.slice(0, 3), yaw: P.mom[3], handR: [-.34, 1.72, .16 + .1 * Math.sin(t * 5)], elbowR: [-1, -.2, .2], curlR: 0, handL: [.26, .96, .06], head: [0, .05 * Math.sin(t), 0] });
+    TORCH.intensity = P.torch ? 5 + .4 * Math.sin(t * 9) : P.hall ? (Math.sin(t * 2.1) > -.2 ? 4 : 0) : 0; TORCH.color.set(P.hall ? '#ffc870' : '#bfe0ff'); if (P.torch || P.hall) TORCH.position.set(...(P.torch || [-1.75, .25, -1.2])); if (P.dark) { ROOMS.forEach((l) => { l.intensity = .2; }); hemi.intensity = .2; }
+    FLIES.forEach((h, k) => { h.material.opacity = P.flies ? .9 * Math.max(0, Math.sin(t * (1 + .5 * hash2(k, 1, 9)) + k * 2)) : 0; h.position.set(-4 + 9 * hash2(k, 2, 9) + .3 * Math.sin(t * .7 + k), .3 + 1.6 * hash2(k, 3, 9) + .15 * Math.sin(t + k), 3 + 6 * hash2(k, 4, 9)); });
+    if (P.tvname) { const g = tvC.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(70, 22, 50, 15, 0, 0, 7); g.fill(); g.fillStyle = '#111'; g.font = '700 14px Poppins'; g.textAlign = 'center'; g.fillText('hi, ' + (SPEC.duo === 'elf' ? 'nick' : 'dylan') + '.', 70, 27); tvT.needsUpdate = true; } }
   // the camera
   const c = [0, 1, 2].map((k) => lerp(P.cam[0][k], P.cam[1][k], e)), l = [0, 1, 2].map((k) => lerp(P.look[0][k], P.look[1][k], e));
   if (P.bob) { c[1] += .05 * P.bob * Math.abs(Math.sin(t * (P.bob > 1 ? 9 : 5))); l[1] += .03 * Math.sin(t * 4.5); }
@@ -678,10 +721,42 @@ function update(t) {
     LINE.textContent = S.text || ''; LINE.style.opacity = S.text ? smooth(.2, .6, a).toFixed(2) : 0;
     STAMP.innerHTML = S.stamp ? (S.stamp + '<br>' + (SPEC.date || 'AUG 31 2003')) : ''; STAMP.style.opacity = S.stamp ? '1' : '0';
     REC.textContent = '▶ PLAY'; REC.style.opacity = mod(t, 1.2) < .8 ? '1' : '0'; }
+  if (PICK) { LINE.style.opacity = TITLE.style.opacity = STAMP.style.opacity = REC.style.opacity = 0; PU.uFade.value = 0; return; }
   SONG.style.opacity = SPEC.song ? (smooth(DUR - 2.4, DUR - 1.9, t)).toFixed(2) : 0;   // the song credit over the last 2 s
   PU.uFade.value = 1 - smooth(0, .25, t) * (1 - smooth(DUR - .35, DUR, t)) ;
 }
-function renderAt(t) { update(t); renderer.setRenderTarget(rtLow); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(ps2Scene, ps2Cam); }
+// ---- mode `pick`: four places in a grid on frame 0, a cursor hopping between them, a stake, a count from five; then each
+// place in turn (SPEC.shots[].line, two comforts and one quiet wrong detail); then the grid again, waiting. SPEC.grid:
+// {t: when the count ends, back: when the grid returns, places: [{name, shot}], stake, top, end}
+const GR = SPEC.grid || null, CELL = (k) => [64 + (k % 2) * 484, 372 + Math.floor(k / 2) * 508, 468, 492]; let pk = null, curKey = '';
+if (PICK) {
+  const st = document.createElement('style'); st.textContent = `
+.pk{position:absolute;left:60px;right:60px;text-align:center;color:#fff;font:800 74px/1.04 'Montserrat';-webkit-text-stroke:12px #0b0d22;paint-order:stroke fill}
+.pk.cell{right:auto;width:468px;left:0;font-size:35px;-webkit-text-stroke:8px #0b0d22}.pk.num{font-size:330px;-webkit-text-stroke:30px #0b0d22;color:#ffd84a}
+.pk.box{left:0;right:auto;border:9px solid #ffd84a;border-radius:8px;box-shadow:0 0 34px rgba(255,216,74,.75)}
+.pk.nm{color:#ffd84a;font-size:44px;-webkit-text-stroke:9px #0b0d22;letter-spacing:.03em}.pk.ln{font-size:60px;text-wrap:balance}.pk.cr{font:600 38px 'Poppins';-webkit-text-stroke:0;text-shadow:0 3px 10px rgba(0,0,0,.8)}`; document.head.appendChild(st);
+  pk = { top: mk('pk'), cells: GR.places.map(() => mk('pk cell')), box: mk('pk box'), num: mk('pk num'), nm: mk('pk nm'), ln: mk('pk ln'), cr: mk('pk cr') };
+}
+function draw3d(S, t, x, y, w, h) {                    // one place into one rectangle of the picture, low-res and dithered
+  const lw = Math.round(w / 3), lh = Math.round(h / 3), k = lw + 'x' + lh; if (k !== curKey) { rtLow.setSize(lw, lh); PU.uRes.value.set(lw, lh); curKey = k; }
+  update(t, S); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setRenderTarget(rtLow); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.setViewport(x, H - y - h, w, h); renderer.setScissor(x, H - y - h, w, h); renderer.setScissorTest(true); renderer.render(ps2Scene, ps2Cam); renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
+}
+function pickAt(t) {
+  const grid = t < GR.t || t >= GR.back, a = t < GR.t ? t : t - GR.back; Object.values(pk).flat().forEach((d) => { d.style.opacity = 0; });
+  if (grid) {
+    renderer.setRenderTarget(null); renderer.setClearColor(0x0b0d22, 1); renderer.clear();
+    GR.places.forEach((p, k) => { const [x, y, w, h] = CELL(k); draw3d({ t0: t < GR.t ? 0 : GR.back, t1: t < GR.t ? GR.t : DUR, shot: p.shot, tod: p.tod }, t, x, y, w, h); const c = pk.cells[k]; c.style.cssText = `left:${x}px;top:${y + h - 62 - (p.name.length > 22 ? 34 : 0)}px;opacity:1`; c.textContent = p.name; });
+    const hop = t < GR.t ? Math.floor(t / (GR.t / 12)) : 0, sel = t < GR.t ? [0, 1, 3, 2, 0, 1, 3, 2, 3, 1, 0, 2][hop % 12] : [0, 1, 3, 2][Math.floor(a / .55) % 4], [bx, by, bw, bh] = CELL(sel);
+    pk.box.style.cssText = `left:${bx - 9}px;top:${by - 9}px;width:${bw}px;height:${bh}px;opacity:1`;
+    pk.top.style.cssText = 'top:222px;opacity:1'; pk.top.textContent = t < GR.t ? (t < 1.5 ? GR.top : GR.stake) : GR.end; pk.top.style.fontSize = (pk.top.textContent.length > 20 ? 60 : 78) + 'px';
+    if (t < GR.t) { const c0 = 1.2, step = (GR.t - c0) / 5, n = Math.floor((t - c0) / step); if (t > c0) { const q = ((t - c0) % step) / step; pk.num.style.cssText = `top:700px;opacity:${(1 - smooth(.6, 1, q)).toFixed(2)};transform:scale(${(1.25 - .25 * smooth(0, .2, q)).toFixed(3)})`; pk.num.textContent = 5 - n; } }
+    else { pk.cr.style.cssText = 'top:1430px;opacity:1'; pk.cr.textContent = SPEC.song || ''; }
+    return;
+  }
+  const S = SHOTS[shotAt(t)], b = t - S.t0; draw3d(S, t, 0, 0, W, H);
+  pk.nm.style.cssText = 'top:250px;opacity:1'; pk.nm.textContent = S.name || ''; pk.ln.style.cssText = `top:322px;opacity:${smooth(.12, .3, b).toFixed(2)}`; pk.ln.textContent = S.line || '';
+}
+function renderAt(t) { if (PICK) { pickAt(t); return; } update(t); renderer.setRenderTarget(rtLow); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(ps2Scene, ps2Cam); }
 window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
 renderAt(window.__hfThreeTime || 0);
 </script>
