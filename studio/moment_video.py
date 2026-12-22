@@ -194,7 +194,7 @@ def main():
     if snap and talk and sp.get('plot') and not plotted:                                       # a trip's timing without a narrator: ~0.4 s a word
         placed, sp['dur'] = plan_plot([tuple(x) for x in sp['plot']], lambda k, v, at: .4 * len(sp['plot'][k][2].split()) + .2, 22.5)
         sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; plotted = ([], sp['subs'])
-    acts = takes(sp['place'], K.pick('second', list(SECOND[sp['place']]), random.Random(seed * 7 + 3)), sp['dur'], rng=random.Random(seed)) if plotted else None
+    acts = takes(sp['place'], K.pick('second', list(SECOND[sp['place']]), random.Random(seed * 7 + 3)), sp['dur'], rng=random.Random(seed)) if plotted and K.pick('acts', ['one', 'four'], random.Random(seed * 11 + 5)) == 'four' else None
     sj = os.path.join(tmp, 'intro.json')
     with open(sj, 'w') as fh: json.dump(sp, fh, ensure_ascii=False)
     env = dict(os.environ)

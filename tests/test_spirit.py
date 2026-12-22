@@ -210,7 +210,7 @@ def test_every_script_opens_on_a_question():
 
 def test_deep_scripts_are_drawn_four_to_one():
     S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
-    assert S.DEPTH_WEIGHT == {'trip': 10, 'deep': 4, 'light': 1}
+    assert S.DEPTH_WEIGHT == {'trip': 10, 'deep': 5, 'light': 0}
     assert all(s.get('depth') in S.DEPTH_WEIGHT for s in S.SCRIPTS.values())
     for k in ('mathgod', 'valve', 'precision', 'coldgod', 'prophet'): assert S.SCRIPTS[k]['depth'] == 'deep'
     for k in ('ficus', 'gary', 'groupchat', 'moon', 'hats', 'first', 'socks', 'nice', 'time', 'soup'): assert S.SCRIPTS[k]['depth'] == 'light'
@@ -238,11 +238,11 @@ def test_nightly_offers_every_script_with_its_depth():
     S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
     menu, odds = ns['spirit_menu']({'script': ['ficus', 'gary'], 'being': ['face', 'moon']}, {'being': {'face': 1.0}})
     assert menu['script'] == sorted(S.SCRIPTS) and menu['being'] == ['face', 'moon'] and odds['being'] == {'face': 1.0}
-    assert odds['script']['replay'] == 4.0 and odds['script']['ficus'] == 1.0
+    assert odds['script']['replay'] == 5.0 and odds['script']['ficus'] == 0
     assert "if style == 'spirit': menu, odds = spirit_menu(menu, odds)" in src and 'first=not tonight, odds=odds)' in src
     got = [ns['freshen']('spirit', menu, {}, ['mathgod'], {}, random.Random(s), odds=odds)['script'] for s in range(400)]
     deep = sum(S.SCRIPTS[k]['depth'] != 'light' for k in got) / len(got)
-    assert deep > 0.8 and 'mathgod' not in got
+    assert deep > 0.95 and 'mathgod' not in got
 
 
 def test_holo_and_triptake_open_on_a_question():

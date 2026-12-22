@@ -771,12 +771,105 @@ SCRIPTS = {
         ('SPIRIT', 'Nobody knows.', 'calm'),
         ('BLUE', '...Dylan. It stopped again.', 'wow'),
     ]),
+    # ------------------------------------------------------------------ five more hard ones (2026-12-21, "genuinely hard
+    # questions about existence, not friendly chat"). Facts as their sources put them: Sperry and Gazzaniga's split-brain
+    # patients (the chicken shed), Einstein's letter to the Besso family (1955), Fermi's question, Hawking radiation.
+    'splitbrain': dict(title='Two of You', depth='deep', turn=9, lines=[
+        ('SPIRIT', 'Dylan. How many people are in your head right now?', 'think'),
+        ('RED', 'One. Obviously one.', 'think'),
+        ('SPIRIT', 'Surgeons used to cut the bridge between the two halves of a brain. To stop seizures.', 'calm'),
+        ('BLUE', 'And the person was fine. They walked. They talked. They felt like one person.', 'think'),
+        ('SPIRIT', 'Then Roger Sperry and Michael Gazzaniga showed each half a different picture.', 'think'),
+        ('SPIRIT', 'One half saw a chicken claw. The other saw snow. The hand it runs picked a shovel.', 'calm'),
+        ('RED', 'So they asked him why he picked a shovel.', 'think'),
+        ('SPIRIT', 'The half that talks never saw the snow. It answered anyway. Instantly.', 'calm'),
+        ('BLUE', 'What did it say?', 'wow'),
+        ('SPIRIT', 'You need a shovel to clean out the chicken shed.', 'smirk'),
+        ('RED', 'He made it up.', 'wow'),
+        ('BLUE', "He didn't know he made it up. That's the horrible part.", 'sad'),
+        ('SPIRIT', 'Gazzaniga called it the interpreter. It explains what you did, after you did it. Yours is running now.', 'calm'),
+        ('RED', 'Then why did I come here tonight?', 'think'),
+        ('SPIRIT', '...Go on. I would love to hear what it says.', 'smirk'),
+    ]),
+    'block': dict(title='Still Happening', depth='deep', turn=8, lines=[
+        ('BLUE', 'Spirit. What if yesterday is still happening?', 'think'),
+        ('RED', "It isn't. It's gone. That's what yesterday means.", 'think'),
+        ('SPIRIT', 'Gone where?', 'smirk'),
+        ('RED', '...Just gone.', 'think'),
+        ('BLUE', "In relativity there's no single now. Two people moving past each other disagree about what's happening at this moment, far away.", 'think'),
+        ('SPIRIT', 'Follow that far enough and you get the block. Every moment, laid out at once. Nothing passes.', 'calm'),
+        ('RED', 'Then why does it feel like it passes?', 'wow'),
+        ('SPIRIT', 'When his oldest friend died, Einstein wrote to the family.', 'calm'),
+        ('SPIRIT', 'He said the difference between past, present and future is only a stubbornly persistent illusion.', 'warm'),
+        ('BLUE', 'He died a month later.', 'sad'),
+        ('RED', "Hold on. If it's all there already, the ending is there too.", 'wow'),
+        ('SPIRIT', 'Your first day. Your last day. Neither one is before the other finishes.', 'calm'),
+        ('BLUE', "That's not comforting. That means the worst one is still happening.", 'sad'),
+        ('SPIRIT', 'And the best one.', 'warm'),
+        ('RED', 'So what if this one never ends?', 'think'),
+        ('SPIRIT', '...Then somewhere in the block, you are always about to ask me that.', 'smirk'),
+    ]),
+    'under': dict(title='Going Under', depth='deep', turn=9, lines=[
+        ('RED', 'Nick. Where did you go when they put you under?', 'think'),
+        ('BLUE', "Nowhere. They said count back from ten. I got to seven. Then it was three hours later.", 'think'),
+        ('SPIRIT', 'Not asleep. Asleep, you know time went by. That was a cut in the film.', 'calm'),
+        ('RED', 'But he came back. So he was somewhere.', 'think'),
+        ('BLUE', 'My brain never stopped. The cells were still firing.', 'think'),
+        ('SPIRIT', 'Yes. Under anesthesia the parts keep going. What fades is how well they talk to each other.', 'think'),
+        ('RED', "So you're not the parts. You're the conversation.", 'wow'),
+        ('SPIRIT', 'Then for three hours nobody was having it.', 'calm'),
+        ('BLUE', 'And who woke up?', 'think'),
+        ('SPIRIT', 'Somebody with your memories, who was told he was Nick.', 'calm'),
+        ('RED', "That's every morning, though.", 'sad'),
+        ('SPIRIT', 'Doctors have been switching it off since 1846. How it switches off is still argued about.', 'think'),
+        ('BLUE', "I wasn't scared. There was nobody there to be scared.", 'think'),
+        ('RED', 'Is that what it is? Being dead?', 'sad'),
+        ('SPIRIT', 'You were gone for billions of years before you were born. Did you mind?', 'calm'),
+        ('BLUE', '...No.', 'think'),
+        ('SPIRIT', '...Then what exactly are you afraid of losing?', 'think'),
+    ]),
+    'silence': dict(title='The Great Silence', depth='deep', turn=8, lines=[
+        ('BLUE', 'Spirit. Why has nobody out there ever answered?', 'think'),
+        ('SPIRIT', 'Enrico Fermi asked it over lunch in 1950. Where is everybody?', 'calm'),
+        ('RED', "Space is big. They're just far away.", 'think'),
+        ('BLUE', "The galaxy has over a hundred billion stars and it's ten billion years older than us. Somebody had time.", 'think'),
+        ('SPIRIT', 'So something stops them. Robin Hanson called it the Great Filter.', 'think'),
+        ('RED', 'Maybe getting started is the hard part. Maybe life almost never happens.', 'think'),
+        ('SPIRIT', 'Then the filter is behind you. And you are the only ones who ever looked up.', 'calm'),
+        ('BLUE', 'And if getting started is easy?', 'wow'),
+        ('SPIRIT', 'Then it is in front of you. And nobody has ever got past it.', 'calm'),
+        ('RED', "So if we find life on Mars, that's bad news.", 'wow'),
+        ('SPIRIT', 'Nick Bostrom said it would be the worst headline ever printed.', 'think'),
+        ('BLUE', 'I used to want them to answer.', 'sad'),
+        ('RED', 'Which one do you want? Alone, or doomed?', 'think'),
+        ('SPIRIT', 'There is a third one. They are out there, they can hear you, and they are staying quiet.', 'calm'),
+        ('BLUE', 'Why would they stay quiet?', 'wow'),
+        ('SPIRIT', '...Lower your voice.', 'smirk'),
+    ]),
+    'laststar': dict(title='The Last Star', depth='deep', turn=9, lines=[
+        ('RED', 'Does anything matter if the last star goes out?', 'think'),
+        ('BLUE', "That's trillions of years away.", 'smirk'),
+        ('SPIRIT', 'He did not ask when. He asked if.', 'calm'),
+        ('BLUE', "Fine. Then no. No light, no heat, nobody to remember. It's all erased.", 'think'),
+        ('SPIRIT', 'After the stars, only black holes. Hawking showed that even those leak away. A number of years with more than sixty zeros.', 'calm'),
+        ('RED', 'And after that?', 'sad'),
+        ('SPIRIT', 'Nothing happens. And it keeps not happening.', 'calm'),
+        ('BLUE', "So every song, every person. It's a sandcastle.", 'sad'),
+        ('RED', "But it still happened. You can't make it not have happened.", 'think'),
+        ('SPIRIT', 'Thomas Nagel had an answer. If nothing now matters in a million years, then that does not matter now either.', 'think'),
+        ('BLUE', '...Say that again.', 'wow'),
+        ('SPIRIT', 'The end of the universe has no opinion about tonight.', 'calm'),
+        ('RED', "Then who does? If it's only us, that's a lot of weight.", 'think'),
+        ('SPIRIT', 'Yes. You wanted it to be somebody else.', 'smirk'),
+        ('BLUE', 'So does it matter or not?', 'think'),
+        ('SPIRIT', '...You are asking the only part of the universe that can answer.', 'calm'),
+    ]),
 }
 
 # How often each script is drawn (spirit_video.py: K.pick('script', ..., weights=weights())). Dylan 2026-12-21: "make the
 # psychedelic videos trippier, subject matters about existence etc. ... big heavy questions off the bat": the deep ones
 # (the big questions and the Math is God five) come up four times as often as the older light ones, which stay in.
-DEPTH_WEIGHT = {'trip': 10, 'deep': 4, 'light': 1}
+DEPTH_WEIGHT = {'trip': 10, 'deep': 5, 'light': 0}      # light off 2026-12-21 (Dylan: hard questions, "not friendly chat"): the scripts stay in the bank
 
 
 def weights(keys=None):
@@ -797,6 +890,9 @@ BEING_WORDS = {
     'cactus':   dict(me='cactus', bits='spines'),
     'jelly':    dict(me='jellyfish', bits='tentacles'),
     'frog':     dict(me='frog', bits='spots'),
+    'blackhole': dict(me='black hole', bits='stars'),
+    'stone':    dict(me='stone head', bits='cracks'),
+    'tv':       dict(me='television', bits='channels'),
 }
 PLACE_WORDS = {
     'room':    dict(seat='couch', place='building', in_place='in this living room', in_here='in here', flood='your apartment'),
@@ -846,9 +942,11 @@ def chunks(words, max_chars=30, max_words=6):
 # it from here: an impossible opening that fits the subject, a drawing over the longest explanation, and three or four places.
 OPENERS = dict(computable='wire', prediction='eye', emergence='tiny', number='wire', hard='heads', simulation='wire', boltzmann='frozen', freewill='drop',
                teleporter='copies', nothing='eye', selfmodel='heads', observer='behind', machine='eye', replay='frozen', meaning='drop',
+               splitbrain='heads', block='frozen', under='drop', silence='behind', laststar='wire',
                mathgod='flip', valve='eye', precision='flip', coldgod='behind', prophet='behind')
 DRAWINGS = dict(computable='sentence', prediction='guess', emergence='life', number='flatland', hard='eyes', simulation='nest', boltzmann='pages', freewill='dominos',
                 teleporter='teleport', nothing='nothing', selfmodel='hand', observer='eyes', machine='nest', replay='loop', meaning='loop',
+                splitbrain='sentence', block='pages', under='eyes', silence='nothing', laststar='loop',
                 mathgod='flatland', valve='guess', precision='guess', coldgod='eyes', prophet='sentence')
 ALL_PLACES = ('room', 'forest', 'desert', 'rooftop', 'lake', 'cave', 'beach', 'space', 'doors', 'hole', 'table', 'lilliput')
 

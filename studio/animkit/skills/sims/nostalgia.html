@@ -814,14 +814,14 @@ if (PICK) {
 .pk.cell{right:auto;width:513px;left:0;font-size:45px;-webkit-text-stroke:10px #0b0d22;text-wrap:balance}.pk.band{left:0;right:0;top:868px;height:184px;background:#0b0d22;border-top:7px solid #ffd84a;border-bottom:7px solid #ffd84a}.pk.top{top:868px;height:184px;display:flex;align-items:center;justify-content:center}.pk.num{font-size:260px;-webkit-text-stroke:30px #0b0d22;color:#ffd84a}
 .pk.box{left:0;right:auto;border:9px solid #ffd84a;border-radius:8px;box-shadow:0 0 34px rgba(255,216,74,.75)}
 .pk.nm{color:#ffd84a;font-size:44px;-webkit-text-stroke:9px #0b0d22;letter-spacing:.03em}.pk.ln{font-size:60px;text-wrap:balance}.pk.cr{font:600 38px 'Poppins';-webkit-text-stroke:0;text-shadow:0 3px 10px rgba(0,0,0,.8)}`; document.head.appendChild(st);
-  pk = { box: mk('pk box'), band: mk('pk band'), top: mk('pk top'), cells: GR.places.map(() => mk('pk cell')), num: mk('pk num'), nm: mk('pk nm'), ln: mk('pk ln'), cr: mk('pk cr') };
+  pk = { box: mk('pk box'), band: mk('pk band'), top: mk('pk top'), cells: (GR ? GR.places : []).map(() => mk('pk cell')), num: mk('pk num'), nm: mk('pk nm'), ln: mk('pk ln'), cr: mk('pk cr') };
 }
 function draw3d(S, t, x, y, w, h) {                    // one place into one rectangle of the picture, low-res and dithered
   const lw = Math.round(w / 3), lh = Math.round(h / 3), k = lw + 'x' + lh; if (k !== curKey) { rtLow.setSize(lw, lh); PU.uRes.value.set(lw, lh); curKey = k; }
   update(t, S); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setRenderTarget(rtLow); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.setViewport(x, H - y - h, w, h); renderer.setScissor(x, H - y - h, w, h); renderer.setScissorTest(true); renderer.render(ps2Scene, ps2Cam); renderer.setScissorTest(false); renderer.setViewport(0, 0, W, H);
 }
 function pickAt(t) {
-  const grid = t < GR.t || t >= GR.back, a = t < GR.t ? t : t - GR.back; Object.values(pk).flat().forEach((d) => { d.style.opacity = 0; });
+  const grid = GR && (t < GR.t || t >= GR.back), a = !GR ? 0 : t < GR.t ? t : t - GR.back; Object.values(pk).flat().forEach((d) => { d.style.opacity = 0; });
   if (grid) {                                          // the four places fill the screen; a band across the middle says what this is, then counts 3, 2, 1
     renderer.setRenderTarget(null); renderer.setClearColor(0x0b0d22, 1); renderer.clear();
     GR.places.forEach((p, k) => { const [x, y, w, h] = CELL(k); draw3d({ t0: t < GR.t ? 0 : GR.back, t1: t < GR.t ? GR.t : DUR, shot: p.shot, tod: p.tod }, t, x, y, w, h); const c = pk.cells[k]; c.style.cssText = `left:${x + 12}px;top:${k < 2 ? 262 : 1092}px;opacity:1`; c.textContent = p.name; });
@@ -833,6 +833,8 @@ function pickAt(t) {
     return;
   }
   const S = SHOTS[shotAt(t)], b = t - S.t0; draw3d(S, t, 0, 0, W, H);
+  if (!GR) {                                          // a burst (familiar_video.py cut=burst): no grid, one line over all the places, a second one for the place it stops in
+    pk.ln.style.cssText = 'top:262px;opacity:1;font-size:72px'; pk.ln.textContent = S.line || ''; if (t > DUR - 2.6) { pk.cr.style.cssText = 'top:1450px;opacity:1'; pk.cr.textContent = SPEC.song || ''; } return; }
   pk.nm.style.cssText = 'top:250px;opacity:1'; pk.nm.textContent = S.name || ''; pk.ln.style.cssText = `top:322px;opacity:${smooth(.12, .3, b).toFixed(2)}`; pk.ln.textContent = S.line || '';
 }
 function renderAt(t) { if (PICK) { pickAt(t); return; } update(t); renderer.setRenderTarget(rtLow); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(ps2Scene, ps2Cam); }

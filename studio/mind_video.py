@@ -249,7 +249,7 @@ def main():
         if got: sp, lines = got
         else: K.CHOSEN['voice'] = 'off'                         # never a `voice: on` video without a voice
     sp['look'] = look
-    if look == 'sims': sp['beats'] = stage_beats(sp['beats'], seed)
+    if look == 'sims' and K.pick('stage', ['cards', 'room'], random.Random(seed * 5 + 9)) == 'room': sp['beats'] = stage_beats(sp['beats'], seed)
     tmp = tempfile.mkdtemp(prefix='mind-')
     sj = os.path.join(tmp, 'mind.json'); sp['out'] = os.path.join(tmp, 'mind.mp4')
     json.dump(sp, open(sj, 'w'), ensure_ascii=False)
