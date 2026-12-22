@@ -1,0 +1,5 @@
+    23 s  loaded
+   134 s  qwen_kid 13.4 s of speech
+   262 s  qwen_deadpan 15.6 s of speech
+   380 s  qwen_spirit 14.2 s of speech
+   503 s  qwen_spirit_f 14.9 s of speech
