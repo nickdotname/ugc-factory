@@ -1,0 +1,1 @@
+{"knobs": {"moment": "suspended.1", "script": "suspended.1#1", "room": "mint"}, "menu": {"moment": ["suspended.1", "suspended.3"], "script": ["suspended.1#1"], "room": ["mint", "pink", "sky", "yellow"]}, "weights": {}, "plan": {"t0": 22.355, "t1": 31.05, "hit": 27.58, "moment": "suspended.1", "line": "Text sent, can you remind me your name?", "explicit": false}}
