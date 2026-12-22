@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Style `show` (@the.loose.change): one episode of the 30-day story (studio/show/episodes.py) as a comic that moves.
 
-    python studio/show_video.py SONG_DIR DAY OUT.mp4 --voices DIR [--n 268] [--frames auto --sheet OUT.png]
+    python studio/show_video.py SONG_DIR DAY OUT.mp4 --voices DIR [--n 312] [--frames auto --sheet OUT.png]
 
 DIR holds the lines already spoken (<name>.json: who, text, wav, dur, heard words with times). The song runs the whole way
 under it, singer out and low while they talk, and comes up in full, with its words on screen, when the band plays. The
-page is build_show.py on the skit engine. --n: the page's real follower count that day."""
+page is build_show.py on the skit engine. --n: @close__quarters' real follower count that day."""
 import json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -14,7 +14,8 @@ import pagetake as PT, voice as VO
 from show import episodes as EP
 from receipt_video import sung_words
 
-GAP, BUILDER = .13, os.path.join(HERE, 'animkit', 'skills', 'sims', 'build_show.py')
+GAP = .13
+SK = os.path.join(HERE, 'animkit', 'skills'); BUILD = {'comic': os.path.join(SK, 'sims', 'build_show.py'), 'clay': os.path.join(SK, 'clay', 'build_clay.py')}
 arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 
 
@@ -32,7 +33,8 @@ def phrases(text, heard, t0, dur):
 
 
 def main():
-    song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '268')); vdir = arg('--voices')
+    look = arg('--look', 'clay')
+    song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices')
     V = json.load(open([os.path.join(vdir, f) for f in sorted(os.listdir(vdir)) if f.endswith('.json')][0])); V = {v['text']: v for v in V}
     M = {m['id']: m for m in json.load(open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8'))['moments']}; fill = lambda s: s.replace('{n}', format(n, ','))
     t, shots, lines, stamps, vt, wavs, hit, sung, send, voteT, vote, song0 = 0.0, [], [], [], [], [], None, [], 0, None, None, 0
@@ -64,12 +66,19 @@ def main():
     print('show: day %d, %.1f s, the band at %.1f-%.1f' % (day, dur, hit or 0, send), flush=True)
     if '--frames' in sys.argv:
         a = arg('--frames'); times = [.02] + [(s['t0'] * .35 + s['t1'] * .65) for s in shots] if a == 'auto' else [float(q) for q in a.split(',')]
-        rr = subprocess.run([sys.executable, BUILDER, sj, '--snap', ','.join('%.3f' % q for q in times)], env=PT.chrome_env(), capture_output=True, text=True); print(rr.stdout[-400:], rr.stderr[-1500:]); snaps = sj[:-5] + '.snaps'
+        rr = subprocess.run([sys.executable, BUILD[look], sj, '--snap', ','.join('%.3f' % q for q in times)], env=PT.chrome_env(), capture_output=True, text=True); print(rr.stdout[-400:], rr.stderr[-1500:]); snaps = sj[:-5] + '.snaps'
         files = sorted(os.path.join(snaps, f) for f in os.listdir(snaps) if f.endswith('.png')) if os.path.isdir(snaps) else []
         if files: PT.OT.sheet(files, [os.path.basename(f).split('-at-')[-1][:-4] for f in files], arg('--sheet', out[:-4] + '.png'))
         return
-    rr = subprocess.run([sys.executable, BUILDER, sj], env=PT.chrome_env(), capture_output=True, text=True)
+    rr = subprocess.run([sys.executable, BUILD[look], sj], env=PT.chrome_env(), capture_output=True, text=True)
     if not os.path.exists(vid): sys.exit('show scene failed:\n%s%s' % (rr.stdout[-2000:], rr.stderr[-2000:]))
+    if look == 'clay' and hit:                    # while the band plays the show turns into a comic: that stretch comes from the other page
+        off = lambda v: round(v - hit, 3); one = [dict(s, t0=0.0, t1=off(send)) for s in shots if s['cam'] == 'sing']; cj, cv = os.path.join(tmp, 'c.json'), os.path.join(tmp, 'c.mp4')
+        json.dump(dict(sp, out=cv, shots=one, hit=0.0, sung=[[[w, off(a)] for w, a in row] for row in sung], sungEnd=off(send), beats=[off(b) for b in beats if b >= hit - .01], dur=off(send), scenes=[dict(name='garage', t0=0, t1=off(send))], show=dict(sp['show'], lines=[], stamps=[], voteT=None)), open(cj, 'w'), ensure_ascii=False)
+        rr = subprocess.run([sys.executable, BUILD['comic'], cj], env=PT.chrome_env(), capture_output=True, text=True); joined = os.path.join(tmp, 'j.mp4')
+        if not os.path.exists(cv): sys.exit('the comic part failed:\n%s%s' % (rr.stdout[-2000:], rr.stderr[-2000:]))
+        a, b = round(hit * 30), round(send * 30)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', cv, '-filter_complex', "[0:v]fps=30,split[x][y];[x]trim=end_frame=%d,setpts=PTS-STARTPTS[p];[1:v]fps=30,trim=end_frame=%d,tpad=stop_mode=clone:stop=3,trim=end_frame=%d,setpts=PTS-STARTPTS[q];[y]trim=start_frame=%d,setpts=PTS-STARTPTS[r];[p][q][r]concat=n=3:v=1[v]" % (a, b - a, b - a, b), '-map', '[v]', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', joined], check=True); vid = joined
     clip, mix = os.path.join(tmp, 's.wav'), os.path.join(tmp, 'm.m4a')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % song0, '-t', '%.3f' % dur, '-i', PT.master_of(song_dir), '-af', 'afade=t=out:st=%.2f:d=0.7' % (dur - .7), clip], check=True)
     talk = [(0.0, hit - .12), (send, dur)] if hit else [(0.0, dur)]

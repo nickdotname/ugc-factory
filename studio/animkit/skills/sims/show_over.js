@@ -14,7 +14,7 @@ const SH = SPEC.show, showCss = document.createElement('style'); showCss.textCon
 .vote em{font-style:normal;flex:none;width:128px;height:128px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:600 92px/1 Poppins}
 .how{position:absolute;left:0;right:0;top:896px;text-align:center;font:600 46px/1 Poppins;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}`; document.head.appendChild(showCss);
 const shEl = (c, h = '') => { const e = document.createElement('div'); e.className = c; e.innerHTML = h; document.getElementById('ui').append(e); return e; };
-const dayE = shEl('day', 'DAY ' + SH.day), leftE = shEl('left', SH.left + ' days left'), mE = shEl('meter', `<i style="width:${(100 * SH.n / SH.goal).toFixed(1)}%"></i><b>${SH.n.toLocaleString('en-US')} / ${SH.goal.toLocaleString('en-US')}</b>`), mL = shEl('mlab', 'followers, for real'), sayE = shEl('say'), stampE = shEl('stamp');
+const dayE = shEl('day', 'DAY ' + SH.day), leftE = shEl('left', SH.left + ' days left'), mE = shEl('meter', `<i style="width:${(100 * SH.n / SH.goal).toFixed(1)}%"></i><b>${SH.n.toLocaleString('en-US')} / ${SH.goal.toLocaleString('en-US')}</b>`), mL = shEl('mlab', '@close__quarters, real count'), sayE = shEl('say'), stampE = shEl('stamp');
 const vA = shEl('vote'), vB = shEl('vote'), howE = shEl('how', 'vote in the poll or the comments'); if (SH.vote) { vA.innerHTML = `<em style="background:#ff3b30">A</em><span>${SH.vote[0]}</span>`; vB.innerHTML = `<em style="background:#2f8dff">B</em><span>${SH.vote[1]}</span>`; }
 vA.style.top = '430px'; vB.style.top = '660px'; credit.style.top = '236px';
 const shCol = { red: '#ff5a4d', blue: '#5fb0ff', white: '#ffffff', yellow: '#ffe14a', green: '#5be07a' };
