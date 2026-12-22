@@ -237,8 +237,8 @@ def test_nightly_offers_every_script_with_its_depth():
         if name in want: exec(compile(ast.Module([node], []), 'nightly.py', 'exec'), ns)
     S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
     menu, odds = ns['spirit_menu']({'script': ['ficus', 'gary'], 'being': ['face', 'moon']}, {'being': {'face': 1.0}})
-    assert menu['script'] == sorted(S.SCRIPTS) and menu['being'] == ['face', 'moon'] and odds['being'] == {'face': 1.0}
-    assert odds['script']['replay'] == 5.0 and odds['script']['ficus'] == 0
+    assert menu['script'] == sorted(k for k in S.SCRIPTS if S.SCRIPTS[k]['depth'] != 'light') and menu['being'] == ['face', 'moon'] and odds['being'] == {'face': 1.0}
+    assert odds['script']['replay'] == 5.0 and 'ficus' not in odds['script']
     assert "if style == 'spirit': menu, odds = spirit_menu(menu, odds)" in src and 'first=not tonight, odds=odds)' in src
     got = [ns['freshen']('spirit', menu, {}, ['mathgod'], {}, random.Random(s), odds=odds)['script'] for s in range(400)]
     deep = sum(S.SCRIPTS[k]['depth'] != 'light' for k in got) / len(got)

@@ -833,7 +833,7 @@ function pickAt(t) {
     return;
   }
   const S = SHOTS[shotAt(t)], b = t - S.t0; draw3d(S, t, 0, 0, W, H);
-  if (!GR) {                                          // a burst (familiar_video.py cut=burst): no grid, one line over all the places, a second one for the place it stops in
+  if (!GR) {                                          // a burst (familiar_video.py film=burst): no grid, one line over all the places, a second one for the place it stops in
     pk.ln.style.cssText = 'top:262px;opacity:1;font-size:72px'; pk.ln.textContent = S.line || ''; if (t > DUR - 2.6) { pk.cr.style.cssText = 'top:1450px;opacity:1'; pk.cr.textContent = SPEC.song || ''; } return; }
   pk.nm.style.cssText = 'top:250px;opacity:1'; pk.nm.textContent = S.name || ''; pk.ln.style.cssText = `top:322px;opacity:${smooth(.12, .3, b).toFixed(2)}`; pk.ln.textContent = S.line || '';
 }
