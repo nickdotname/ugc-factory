@@ -39,6 +39,10 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
   08:42. A clip with no recipe has no style, so `style_quota` fell back to old clips and render dropped them all as
   repeats (`repeat_dropped ... kept: 0`) on nine campaigns; stare_lab booked nothing and @eye.trick.lab went quiet.
   Render's checkouts now take the branch tip (`ref: ${{ github.ref_name }}`).
+  **And the wait has a limit (2026-12-22):** the nightly ran to 11:06, render gave up waiting at 09:33 and rendered 20 videos whose
+  recipes were pushed only at 11:06. With no style on record they took the page's general caption, and mazerun, sinksort and downhill
+  counted as short although their clips were picked. nightly now pushes recipes page by page, render waits for *any* studio run (it
+  only looked at the newest), and nostalgia and algo_races have runners of their own.
 - **Double-booked minutes.** A hand-run render plus already-booked posts produced two posts on one minute; topup
   now also avoids minutes the network already holds (`scheduled_slots`).
 - **One exhausted creative used to fail the whole campaign**, and one too-short clip failed the render; both are

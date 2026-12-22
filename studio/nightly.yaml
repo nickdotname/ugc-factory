@@ -13,7 +13,9 @@ first_fill_cap: 16
 # eye.trick and others (nick_studio 57 min, nyc_daily 53, physics_sims 52, psy_station 51, and lowpoly_stories needs
 # ~2 h for its blox stories and one-take). These campaigns get a studio run of their own each night, side by side
 # (publish.yml starts studio.yml with campaign=<c> at 06:45, beside the plain nightly), so a slow page can't starve the rest.
-own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station]
+# 2026-12-22: the plain nightly took 260 of its 285 minutes and ended at 11:06, half an hour before the last render of the day.
+# nostalgia (56 min: onenight 28, memorytake 16, memory 12) and algo_races (31 min: three 3D races) move out: about 170 left.
+own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station, nostalgia, algo_races]
 targets:
   - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
