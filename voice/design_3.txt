@@ -1,0 +1,3 @@
+   37 s  ready
+  244 s  take 0  20.7 s  2.57 words/s  pitch [94, 137, 186]
+  428 s  take 1  19.9 s  2.67 words/s  pitch [80, 112, 166]
