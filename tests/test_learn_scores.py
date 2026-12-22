@@ -39,3 +39,13 @@ def test_a_verdict_needs_more_than_luck():
     style = lambda n, views, over: dict(normal=dict(n=n, views=views, over=over, sends=0.0, first=5))
     board = lambda over: learn.experiments(dict(targets=[]), dict(p=dict(styles=dict(a=style(5, 1600.0, over), b=style(40, 170.0, 16)))))[0]['p']['a/normal']['verdict']
     assert board(5) == 'winning' and board(3) == 'level'
+
+
+def test_a_style_that_ran_only_in_the_pages_good_days_is_no_winner():
+    row = lambda st, views, age: (dict(views=views, age=age), dict(style=st))
+    old = [row('b', 1600 if i % 8 == 0 else 150, 10 + i / 2) for i in range(40)]      # the page's ordinary weeks
+    new = [row('a', 1700, 3 + i / 5) for i in range(6)]
+    verdict = lambda rows: learn.experiments(dict(targets=[]), dict(p=dict(styles=learn.style_table(rows, [0.5] * len(rows)))))[0]['p']['a/normal']['verdict']
+    good = [row('b', 1650, 3 + i / 5) for i in range(6)]                               # everything got through those days
+    flat = [row('b', 150, 3 + i / 5) for i in range(6)]
+    assert verdict(old + new + good) == 'level' and verdict(old + new + flat) == 'winning'

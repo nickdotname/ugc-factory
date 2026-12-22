@@ -485,10 +485,24 @@ posts are filed under outbox ids, so no trial was ever seen as one. Check: the m
 is about 0.5 on every page, and EXPERIMENTS.md has `trial` rows.
 
 ## Views come in two sizes (2026-12-21)
-1,456 posts, 11-27 to 12-19: most stop at 100-250 views, about a quarter go on to 1,000-3,000, few land in between. Which side a
-post falls on follows its style (18% of the variation inside a page, 4% expected by chance) and its subject, not the hour, the gap
-since the last post, or whether it was a trial (none beyond chance). So count how many posts were sent on (over 800), not only the
-median: on five posts the median of an ordinary style reads 150 or 1,600 by luck. EXPERIMENTS.md now shows both.
+2,158 settled posts, the ten blind pages included (read through Business Discovery): most stop at 100-250 views and the rest go on to
+1,000-3,000, few land in between. Nine pages split this way (924 posts). Shuffle tests inside each page, share of the split explained
+against what chance alone gives:
+
+| what | explains | chance | |
+|---|---|---|---|
+| style | 18% | 4% | real |
+| style + subject | 40% | 18% | real (algorithm.races: pathfinding 15 of 23 went on, sorting 5 of 25) |
+| week, same style | 16% | 5% | real |
+| day, same style and week | 41% | 38% | borderline (p 0.05); on 8bit.tests 77% against 42% (p 0.005) |
+| hour, same style and week | 36% | 34% | not shown (p 0.14; 21:00 +9 points, 15:00 -9) |
+| song, same style and week | 49% | 46% | not shown (p 0.10) |
+| gap since the last post, same style and week | 18% | 16% | not shown (p 0.26) |
+| trial flag, same style and week | 9% | 9% | not shown (p 0.43, few trials) |
+
+So: count how many posts were sent on (over 800), not only the median, and compare a style with the page's other posts of the same
+days. EXPERIMENTS.md does both. Correcting the learner's weights for the day was tried and left out: it did not predict the next six
+days better (correlation 0.49 against 0.53, 62 style pairs). what.if.town is not such a page: 2 of 51 posts passed 800, median 194.
 
 ## A page answered itself after a rename (2026-12-19 to 12-21)
 Of the pages' newest 25 posts, only sonic.dancer and math.explainer had replied to their own song credit (4 each): both had been

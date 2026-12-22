@@ -314,7 +314,12 @@ def style_table(rows, score, age_of=None):
         g['v'].append(n['views']); g['s'].append(1000 * (n.get('sends') or 0.0)); g['sc'].append(sc); g['age'].append(n.get('age', 0))
         if n.get('done') is not None: g['d'].append(n['done'])
     age_of = age_of or {}
-    return {st: {lane: dict(n=len(g['v']), views=med(g['v']), over=sum(v >= PASS for v in g['v']), sends=round(sum(g['s']) / len(g['s']), 2), done=med(g['d']), score=round(sum(g['sc']) / len(g['sc']), 3),
+    def peers(st, lane, ages):
+        """[how many passed, how many] of the page's other styles' posts in this lane, sent while this style was running."""
+        lo, hi = min(ages) - SAME_DAYS, max(ages) + SAME_DAYS
+        v = [n['views'] for n, o in rows if o.get('style') not in (None, st) and ('trial' if n.get('trial') else 'normal') == lane and lo <= n.get('age', 0) <= hi]
+        return [sum(x >= PASS for x in v), len(v)]
+    return {st: {lane: dict(peers=peers(st, lane, g['age']), n=len(g['v']), views=med(g['v']), over=sum(v >= PASS for v in g['v']), sends=round(sum(g['s']) / len(g['s']), 2), done=med(g['d']), score=round(sum(g['sc']) / len(g['sc']), 3),
                             first=age_of.get(st, round(max(g['age']), 1)))
                  for lane, g in lanes.items()} for st, lanes in out.items()}
 
@@ -350,10 +355,14 @@ def knob_table(rows, retired=None):
 
 
 # Instagram shows a new Reel to ~100-200 people and sends about one in four of ours on to 1,000-3,000 (2026-12-21, 1,456 posts:
-# hardly any land in between). So a style's median is a coin that lands on 150 or 1,600, and five posts of the same style can
+# hardly any land in between; 2,158 posts with the blind pages read the same). So a style's median is a coin that lands on 150 or 1,600, and five posts of the same style can
 # read as a winner or a loser. PASS is the line between the two groups; a verdict also needs the share of posts over it to
 # differ by more than luck (`luck`), and is `level` until it does.
-PASS, LUCK = 800, 0.1
+# Whole pages also have good and bad days (nine two-size pages, 924 posts: the day explains more than chance even inside one
+# style, p=0.002), so a style that ran only in a good week looks like a winner. A verdict is checked against the page's other
+# posts from the same days too (`peers`, SAME_DAYS either side) once there are EXP_MIN of them. The weights are not corrected
+# for the day: tried on the same posts, it did not predict the next six days better (correlation 0.49 against 0.53).
+PASS, LUCK, SAME_DAYS = 800, 0.1, 1.0
 
 
 def luck(a, n, b, m):
@@ -391,6 +400,10 @@ def experiments(cfg, campaigns):
                 # split pages only: where nothing on the page is ever sent on, the medians are all there is
                 hits, rest, m = a.get('over') or 0, sum(b.get('over') or 0 for b in others), sum(b['n'] for b in others)
                 if verdict in ('winning', 'losing') and 0 < hits + rest < a['n'] + m and luck(hits, a['n'], rest, m) > LUCK: verdict = 'level'
+                ph, pn = a.get('peers') or (0, 0)
+                if verdict in ('winning', 'losing') and pn >= EXP_MIN and ph + hits > 0:
+                    better = hits * pn > ph * a['n']
+                    if better != (verdict == 'winning') or luck(hits, a['n'], ph, pn) > LUCK: verdict = 'level'
                 new = (camp, st) in marked or (a.get('first') is not None and a['first'] <= 21)
                 board.setdefault(camp, {})['%s/%s' % (st, lane)] = dict(a, base_views=bv, ratio=None if ratio is None else round(ratio, 2), verdict=verdict, new=new)
                 rows.append('| %s | %s%s | %s | %d | %s | %d of %d | %s | %s | %s | **%s** |' % (camp, st, ' (new)' if new else '', lane, a['n'], a['views'], hits, a['n'], bv, '-' if ratio is None else '%.2fx' % ratio, a['sends'], verdict))
@@ -398,7 +411,7 @@ def experiments(cfg, campaigns):
             'against trials). A verdict needs %d posts: winning is %.1fx the others or better, losing %.1fx or worse. (new) = started within' % (EXP_MIN, EXP_WIN, EXP_LOSE),
             '21 days or marked `experiment: true` in nightly.yaml.', '',
             '"Sent on" is how many of its posts passed %d views, the line between Instagram\'s first small audience and the next; a winner or loser' % PASS,
-            'has to differ there by more than luck too.', '',
+            'has to differ there by more than luck too, also against the page\'s other posts of the same days (pages have good and bad days).', '',
             '| page | style | lane | posts | median views | sent on | others | ratio | sends/1k | verdict |', '|---|---|---|---|---|---|---|---|---|---|'] + (rows or ['| none yet | | | | | | | | | |'])
     # Inside an experiment: every value of every knob against the style's own median, same lane (the breakdown's `mode`,
     # `look`, `accent`...). Same thresholds; a value the learner has retired says so. The daily review retires losers by
