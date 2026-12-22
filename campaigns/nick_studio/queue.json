@@ -40,18 +40,18 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-24T18:00:00-05:00"
         }
       ],
       "captions": {
         "instagram": "it starts slow. by the end it switches on every beat\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -91,7 +91,17 @@
       "first_comment": "this is Myth of Sisyphus, from the album EDUCATION by @close__quarters",
       "caption_knobs": {},
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "one half at a time, then every beat, then a freeze\nMyth of Sisyphus – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
