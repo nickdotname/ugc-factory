@@ -69,6 +69,9 @@ TOKENS = {'races_ig': 'IG_TOKEN_2', 'tests8_ig': 'IG_TOKEN_3', 'notes_ig': 'IG_T
           'toon_ig': 'IG_TOKEN_7', 'zoom_ig': 'IG_TOKEN_8', 'date_ig': 'IG_TOKEN_9', 'college_ig': 'IG_TOKEN_10', 'lowpoly_ig': 'IG_TOKEN_11'}
 OURS = {u for _, u in ACCOUNTS.values()} | {'the.loose.change', 'vintage.media.archive', 'rubberhose.radio'}   # and what two pages used to be called
 BAND = {'close_quarters_ig'}            # the band's own account doesn't tag itself
+# A person's own account: only the trial reels this engine posted there are answered (2026-12-22, Dylan: "gpt is still
+# responding on my Instagram. It should only do it for trial reels"). Anything he posts himself is his to answer.
+TRIALS_ONLY = {'dylancantor23_ig'}
 
 
 OUR_IDS = {i for i, _ in ACCOUNTS.values()}
@@ -153,6 +156,17 @@ def song_titles():
         if m: out[str(d['media_id'])] = m.group(1).strip()
     return out
 
+
+
+def trial_ids():
+    """Media ids of the reels we posted as trials (outbox/igo-*.json). A post with no record here is not one of them."""
+    out = set()
+    for f in glob.glob(os.path.join(REPO, 'outbox', 'igo-*.json')):
+        try:
+            with open(f) as fh: d = json.load(fh)
+        except Exception: continue
+        if d.get('media_id') and d.get('trial') is True and not d.get('trial_refused'): out.add(str(d['media_id']))
+    return out
 
 
 # ---------------------------------------------------------------- model-written replies to other comments
@@ -371,6 +385,7 @@ def run(dry=False, now=None):
     if s.get('v', 1) < 3: s['done'] = {}; s['seen'] = {}; s['v'] = 3   # 2026-12-17: a second look at everything passed over (v2: before the model key worked; v3: posts past the newest 25, comments past 50, a 7-day age limit, and model replies dropped before the fallback thanks). Comments we already answered are recognised by our reply under them.
     prune(s, now); titles = song_titles(); sent_total = 0; live = set(); pages = page_tokens()
     read_accounts = read_posts = read_comments = own_seen = 0; skipped = []     # for the one-line summary the publish log shows
+    trials = None                                                    # read once, when an account in TRIALS_ONLY comes up
     shared_dead = False                                              # the shared IG_TOKEN was refused this run
     for account, (uid, handle) in ACCOUNTS.items():
         own = TOKENS.get(account)
@@ -388,6 +403,9 @@ def run(dry=False, now=None):
             continue
         except Exception as exc:
             print('could not read %s: %s' % (handle, exc)); skipped.append(handle); continue
+        if account in TRIALS_ONLY:
+            if trials is None: trials = trial_ids()
+            media = [m for m in media if str(m['id']) in trials]
         read_accounts += 1; read_posts += len(media)
         budget = min(PER_RUN, room(s, account, now)); blocked = False
         for m in media:
