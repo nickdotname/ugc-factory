@@ -13,10 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {m: kokoro, pip: '"kokoro>=0.9" -r requirements.txt'}
-          - {m: design, pip: qwen-tts}
-          - {m: custom, pip: qwen-tts}
-          - {m: chatterbox, pip: 'chatterbox-tts "setuptools<81"'}
+          - {m: show1, pip: 'qwen-tts faster-whisper'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
