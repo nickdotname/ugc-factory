@@ -213,7 +213,7 @@ def aisle():
                 for q in range(n):
                     if R.random() < .95: pile.add((R.uniform(.28, .4), w / n * .92, h * R.uniform(.97, 1.0)), (s * 2.03, y + (q + .5) * w / n, z + .02 + h / 2), m)
                 y += w + .02
-    pile.done(); box((6, .1, 4.2), (0, 27, 2.1), mat('end', (.86, .84, .78), .7)); box((3.6, .1, .8), (0, 26.9, 2.9), mat('endsign', (.75, .1, .06), .5))
+    pile.done(); box((6, .1, 4.2), (0, 27, 2.1), mat('end', (.86, .84, .78), .7))
     root = empty('sign', (0, 0, 2.52)); green = noisy(mat('green', rough=.34), (.010, .115, .075), (.013, .135, .09), scale=1.2, lo=.3, hi=.7); white = mat('white', (.93, .92, .86), .4)
     p = box((1.50, .045, 1.30), (0, 0, 0), green, root, .02); trim = mat('trim', (.93, .92, .86), .35)
     for z in (-.665, .665): box((1.56, .06, .035), (0, 0, z), trim, root, .008)
@@ -229,7 +229,7 @@ def aisle():
         t = k / 2; c, w = 13.0, .20                                    # a push, then a damped swing about the half turn
         a = math.pi * (0 if t <= 0 else (1 - math.cos(math.pi * min(1, t / c))) / 2) + (0 if t <= c * .62 else .20 * math.sin((t - c * .62) * w) * math.exp(-(t - c * .62) * .085) * min(1, (t - c * .62) / 5) * (1 if t < N - 8 else max(0, (N - t) / 8)))
         root.rotation_euler = (.05 * math.sin(min(t, N) / N * 2 * math.pi) * (0 if t <= 0 or t >= N else 1) * (1 - max(0, t) / N), 0, a); root.keyframe_insert('rotation_euler', frame=t)
-    linear(root); camera((0, -4.3, 1.55), (0, 0, 2.30), 62, .9, 4.35)
+    linear(root); camera((0, -5.15, 1.50), (0, 0, 2.24), 62, .9, 5.2)
     x, z, y = .69, .59, .024; f = [(-x, -y, z), (x, -y, z), (x, -y, -z), (-x, -y, -z)]; b = [(x, y, z), (-x, y, z), (-x, y, -z), (x, y, -z)]
     return N, {'a': (root, f), 'b': (root, b)}, [(p, 0, green, white)]
 
@@ -258,14 +258,16 @@ def motel():
     for k in range(5): box((BW, .018, .012), (0, -.07, Z - BH / 2 + .012 + k * (BH - .024) / 4), rail)
     # the head: a red panel with the word in tubes, a cream arrow edge with bulbs
     HZ = 3.62; box((2.18, .26, .84), (0, .10, HZ), red, bevel=.05); box((2.30, .20, .06), (0, .10, HZ + .45), cream, bevel=.02); box((2.30, .20, .06), (0, .10, HZ - .45), cream, bevel=.02)
-    neon = mat('neon', emit=(.12, .85, 1), power=16); words('MOTEL', 'Montserrat-ExtraBold.ttf', .62, (0, -.075, HZ - .215), neon, .0135)
+    neon = mat('neon', emit=(.12, .85, 1), power=16); words('MOTEL', 'Montserrat-ExtraBold.ttf', .62, (0, -.075, HZ - .215), neon, .0115)
     bulb = mat('bulb', emit=(1, .66, .28), power=22)
     for k in range(15):
         for z in (HZ + .45, HZ - .45): bpy.ops.mesh.primitive_uv_sphere_add(radius=.026, location=(-1.08 + k * 2.16 / 14, -.02, z)); put(bpy.context.object, bulb)
-    box((1.40, .20, .40), (0, .10, 1.30), steel, bevel=.03); nr = mat('neonr', emit=(1, .055, .03), power=15); words('NO VACANCY', 'Montserrat-ExtraBold.ttf', .185, (0, -.02, 1.235), nr, .0075)
+    box((1.40, .20, .40), (0, .10, 1.30), steel, bevel=.03); nr = mat('neonr', emit=(1, .055, .03), power=15); words('NO VACANCY', 'Montserrat-ExtraBold.ttf', .185, (0, -.02, 1.235), nr, .0042)
     # the truck: close, dark, marker lights along its foot and top
-    tr = empty('truck'); side = noisy(mat('side', rough=.38), (.06, .065, .075), (.10, .105, .12), scale=.8); box((9.0, .1, 3.9), (4.5, -2.6, 2.35), side, tr)
-    for k in range(19): box((.03, .03, 3.9), (.25 + k * .48, -2.665, 2.35), mat('rib', (.12, .125, .14), .35), tr)
+    tr = empty('truck'); side = noisy(mat('side', rough=.42), (.50, .51, .53), (.70, .70, .70), scale=.9, detail=10, lo=.3, hi=.7, stretch=(.4, 1, 1.6)); box((9.0, .1, 3.9), (4.5, -2.6, 2.35), side, tr)
+    rib = mat('rib', (.42, .43, .45), .4); stripe = mat('stripe', (.62, .07, .03), .45); box((9.0, .02, .34), (4.5, -2.655, 1.62), stripe, tr); box((9.0, .02, .10), (4.5, -2.655, 1.30), stripe, tr)
+    area((-1.0, -7.4, 3.6), (0, -2.6, 2.2), 2.2, 34, (.55, .66, 1)); area((2.4, -6.6, .8), (0, -2.6, 1.6), 1.0, 12, (1, .62, .35))      # the street's own light on its side
+    for k in range(19): box((.03, .03, 3.9), (.25 + k * .48, -2.665, 2.35), rib, tr)
     amber = mat('amber', emit=(1, .35, .04), power=45)
     for k in range(7): box((.14, .04, .05), (.3 + k * 1.4, -2.68, .72), amber, tr); box((.14, .04, .05), (.3 + k * 1.4, -2.68, 4.0), amber, tr)
     N = 18; k0, k1 = 2.0, -11.6
