@@ -24,7 +24,7 @@ PIECES = {
     'irises': dict(src='coverart', flow='wind', focus=(.5, .5)),
     'water_pitcher': dict(src='coverart', flow='still', focus=(.5, .4), zoom=1.1),
     'starry_night': dict(src='coverart', flow='sky', focus=(.5, .45)),
-    'scream': dict(src='coverart', flow='sky', focus=(.5, .62)),
+    'scream': dict(src='coverart', flow='sky', focus=(.5, .63), zoom=1.75),
     'blue_marble': dict(src='coverart', flow='spin', focus=(.5, .5), fit=True),
     'fuji_red': dict(src='art', key='cleveland:111654', flow='sky', focus=(.5, .5), title='Fine Wind, Clear Morning (Red Fuji)'),
     'awa': dict(src='art', key='cleveland:111650', flow='water', focus=(.5, .5), title='The Whirlpools of Awa'),

@@ -17,14 +17,24 @@ PALETTE = dict(accent=(255, 176, 60), hud=(196, 200, 212))
 # where each stroke field runs: how far the paint travels in a cycle (px of the 1080 wide picture), which way it turns
 SPEED = {'starry_night': 70, 'wheat_cypresses': 70, 'scream': 64, 'great_wave': 54, 'awa': 64, 'ryogoku': 40, 'water_lilies': 40, 'irises': 36, 'fuji_red': 40, 'blue_marble': 40, 'water_pitcher': 20}
 
+# what must not run: a face (x, y, radius, in shares of the art's width and height)
+STILL = {'scream': (.55, .48, .2), 'water_pitcher': (.5, .3, .16)}
+
 
 def choose(scene, slug, strength=0):
-    global SRC, FILE, TITLE, ARTIST, YEAR, FOCUS, ZOOM, REACH, FIT
-    picture.choose(scene, slug, strength); FILE = {'starry_night': 'starry_rhone'}.get(scene, scene) + '.py'; REACH = SPEED.get(scene, 30)
+    global SRC, FILE, TITLE, ARTIST, YEAR, FOCUS, ZOOM, REACH, FIT, FACE
+    picture.choose(scene, slug, strength); FILE = {'starry_night': 'starry_rhone'}.get(scene, scene) + '.py'; REACH = SPEED.get(scene, 30); FACE = STILL.get(scene)
     SRC, TITLE, ARTIST, YEAR, FOCUS, ZOOM, FIT = picture.SRC, picture.TITLE, picture.ARTIST, picture.YEAR, picture.FOCUS, picture.ZOOM, picture.FIT
 
 
 def meta(): return picture.meta()
+
+
+def calm(x, y):
+    """0 over the face, 1 away from it."""
+    if not FACE: return 1.0
+    h, w = x.shape; d = np.hypot(x - FACE[0] * w, (y - FACE[1] * h) * .8) / (FACE[2] * w)
+    return np.clip((d - .75) / .6, 0, 1).astype(np.float32)
 
 
 def load(s):
@@ -53,6 +63,7 @@ def setup(s):
     h, w = pic.shape[:2]
     y, x = np.mgrid[0:h, 0:w].astype(np.float32)
     vx, vy, angle = strokes(pic.mean(-1))
+    vx, vy = vx * calm(x, y), vy * calm(x, y)    # faces stay
 
 
 def strokes(grey):
