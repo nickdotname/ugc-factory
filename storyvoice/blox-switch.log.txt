@@ -1,0 +1,21 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.43 words/s  pitch [115, 139, 220]  = 6.52  (47 s)  In this town, the sun has a switch. My brother Blue leaned on it. For 4 minutes, he was eating. And nothing happened. That's the scary part. Sunlight takes 8 minutes and 20 seconds to get here.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.04 words/s  pitch [99, 160, 207]  = 6.58  (41 s)  In this town, the sun has a switch. My brother Blue leaned on it. For four minutes, he was eating, and nothing happened. That's the scary part. Sunlight takes eight minutes and twenty seconds to get here.
+   narrator 0  heard 0.98  3.84 words/s  pitch [98, 149, 206]  = 6.58  (47 s)  So the dark was already on its way. And you can't call it back. We told one person, by minute five, the mayor was getting back the money. The mailman told Mrs. Kim he's loved her since March. Three, two, one.
+   narrator 1  heard 1.00  3.84 words/s  pitch [102, 165, 219]  = 6.70  (47 s)  So the dark was already on its way. And you can't call it back, we told one person. By minute five, the mayor was giving back the money. The mailman told Mrs. Kim he's loved her since March. Three, two, one.
+   narrator 0  heard 1.00  4.19 words/s  pitch [96, 150, 211]  = 6.55  (26 s)  Stars. At noon, for four minutes, nobody said a word. Then the light came back, and the mailman was still holding her hand.
+   narrator 1  heard 1.00  4.31 words/s  pitch [132, 160, 229]  = 6.25  (26 s)  Stars. At noon. For four minutes, nobody said a word. Then the light came back, and the mailman was still holding her hand.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  4.50 words/s  pitch [117, 153, 173]  = 5.79  (15 s)  Should I lean on it again?
+   blue 1  heard 1.00  4.57 words/s  pitch [113, 170, 202]  = 5.95  (15 s)  Should I lean on it again?
+   blue 2  heard 1.00  3.48 words/s  pitch [98, 142, 162]  = 6.42  (17 s)  Should I lean on it again?
+blox-switch: 4 paragraphs, 28 s, worst heard 1.00

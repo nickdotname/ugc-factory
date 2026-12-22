@@ -1,0 +1,22 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.93 words/s  pitch [102, 130, 178]  = 6.45  (36 s)  In this town, there's a hole that goes all the way through. Drop in a pizza. 42 minutes later, it's on the other side of the world. Then it falls back.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 0.99  5.06 words/s  pitch [96, 133, 210]  = 6.06  (30 s)  In this town, there's a hole that goes all the way through, dropping a pizza. 42 minutes later, it's on the other side of the world. Then, it falls back.
+   narrator 0  heard 1.00  3.85 words/s  pitch [120, 137, 192]  = 6.40  (18 s)  That's how we lost the mailman. He comes by every 84 minutes.
+   narrator 1  heard 1.00  3.82 words/s  pitch [105, 137, 227]  = 6.72  (18 s)  That's how we lost the mailman. He comes by every 84 minutes.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   kid 0  heard 1.00  1.95 words/s  pitch [103, 141, 161]  = 6.45  (12 s)  Morning
+   kid 1  heard 1.00  1.03 words/s  pitch [223, 227, 277]  = 6.22  (14 s)  Morning!
+   narrator 0  heard 1.00  4.39 words/s  pitch [94, 126, 169]  = 6.25  (43 s)  So my brother Blue went in to get him, 42 minutes there, 42 minutes back, and up he came, no mailman, but he hugged me so hard he kept saying how much he missed me. It's been an hour.
+   narrator 1  heard 0.99  4.48 words/s  pitch [101, 162, 213]  = 6.28  (41 s)  So my brother blew in to get him. 42 minutes there, 42 minutes back, and up he came. No mailman. But he hugged me so hard he kept saying how much he missed me. It's been an hour.
+   narrator 0  heard 1.00  4.61 words/s  pitch [142, 176, 214]  = 6.41  (10 s)  And then Blue climbed out.
+   narrator 1  heard 1.00  3.69 words/s  pitch [80, 122, 210]  = 6.84  (10 s)  And then, Blue climbed out.
+blox-hole: 5 paragraphs, 23 s, worst heard 0.99

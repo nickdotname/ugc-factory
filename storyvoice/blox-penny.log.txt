@@ -1,0 +1,19 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 0.95  3.67 words/s  pitch [102, 157, 198]  = 6.33  (44 s)  In this town, the mayor pays you $1 ,000 a day, or one penny. That doubles. I took the thousand. My brother Blue took the penny. Day five, 16 cents. Everybody laughed. I bought a car.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 0.91  3.65 words/s  pitch [101, 135, 201]  = 6.12  (44 s)  In this town, the mayor pays you $1 ,000 a day, or one penny that doubles. I took the $1 ,000. My brother Blue took the penny. Day 5. 16 cents. Everybody laughed. I bought a car.
+   narrator 2  heard 1.00  3.55 words/s  pitch [102, 156, 217]  = 6.69  (45 s)  In this town, the mayor pays you a thousand dollars a day, or one penny that doubles. I took the thousand. My brother Blue took the penny. Day five. Sixteen cents. Everybody laughed. I bought a car.
+   narrator 0  heard 0.88  3.85 words/s  pitch [104, 149, 225]  = 5.96  (41 s)  Day 10. $5. I felt bad for him. Day 20. $5 ,000. Day 30. $5 ,000 ,000. The mayor paid him in pennies. That's more than 1 ,300 tons. We used to have a house there.
+   narrator 1  heard 0.91  4.04 words/s  pitch [94, 142, 216]  = 6.14  (41 s)  Day 10, $5, I felt bad for him. Day 20, 5 ,000. Day 30, 5 million. The mayor paid him, and pennies. That's more than 1 ,300 tons. We used to have a house there.
+   narrator 2  heard 0.88  3.72 words/s  pitch [88, 151, 200]  = 6.08  (44 s)  Day 10, $5. I felt bad for him. Day 20, $5 ,000. Day 30, $5 ,000 ,000. The mayor paid him. In pennies, that's more than 1 ,300 tons. We used to have a house there.
+   narrator 3  heard 0.87  3.87 words/s  pitch [92, 184, 250]  = 5.96  (42 s)  Day 10, $5, I felt bad for him. Day 25 ,000. Day 30, $5 ,000 ,000. The mayor paid him. And pennies? That's more than 1 ,300 tons. We used to have a house there.
+   narrator 0  heard 1.00  3.52 words/s  pitch [87, 130, 158]  = 6.51  (15 s)  And it's a long month. Tomorrow is Day 31.
+   narrator 1  heard 0.73  3.30 words/s  pitch [83, 134, 206]  = 5.04  (15 s)  Tomorrow is day 31.
+blox-penny: 3 paragraphs, 23 s, worst heard 0.91

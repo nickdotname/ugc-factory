@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.15 words/s  pitch [122, 151, 204]  = 6.24  (27 s)  In this town, every time somebody complains, gravity goes up.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  3.57 words/s  pitch [85, 163, 233]  = 6.78  (16 s)  In this town, every time somebody complains, gravity goes up.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   woman 0  heard 1.00  3.34 words/s  pitch [151, 179, 219]  = 6.38  (15 s)  They moved the mailbox.
+   woman 1  heard 0.97  4.00 words/s  pitch [149, 191, 223]  = 6.25  (15 s)  They move the mailbox.
+   narrator 0  heard 1.00  4.12 words/s  pitch [88, 154, 224]  = 6.63  (31 s)  That was Monday. By Friday, I weighed as much as a fridge. The bus gave up. So the mayor made a law. Only say nice things.
+   narrator 1  heard 1.00  3.76 words/s  pitch [108, 159, 241]  = 6.78  (33 s)  That was Monday. By Friday, I weighed as much as a fridge. The bus gave up, so the mayor made a law. Only say nice things.
+   elder 0  heard 1.00  2.87 words/s  pitch [79, 122, 135]  = 6.54  (14 s)  Lovely Hat Blue
+   elder 1  heard 1.00  2.47 words/s  pitch [87, 115, 132]  = 6.42  (15 s)  Lovely Hat Blue
+   narrator 0  heard 1.00  4.13 words/s  pitch [90, 130, 198]  = 6.58  (32 s)  And it worked, we should have stopped there. Somebody loved the weather, somebody loved the soup. We need one complaint, one. So we all looked at Mrs. Kim.
+   narrator 1  heard 0.97  4.35 words/s  pitch [109, 138, 211]  = 6.14  (30 s)  And it worked, we should have stopped there. Somebody loved the weather, somebody loved the soup. We need one complaint, one, so we all adit Mrs. Kim.
+   woman 0  heard 1.00  4.03 words/s  pitch [154, 175, 197]  = 6.25  (14 s)  What a beautiful view.
+   woman 1  heard 1.00  2.90 words/s  pitch [141, 216, 272]  = 6.66  (16 s)  What a beautiful view!
+blox-complain: 6 paragraphs, 22 s, worst heard 1.00

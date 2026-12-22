@@ -1,0 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.45 words/s  pitch [117, 172, 223]  = 6.27  (41 s)  In this town, the echo comes first. You hear yourself. Then you have to say it. The mayor heard, I quit. He held it in for nine days. My brother Blue heard, that was me. We still don't know what he did.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.72 words/s  pitch [107, 168, 233]  = 6.27  (41 s)  In this town, the echo comes first, you hear yourself, then you have to say it. The mayor heard, I quit. He held it in for nine days. My brother Blue heard, that was me. We still don't know what he did.
+   narrator 0  heard 1.00  3.96 words/s  pitch [104, 146, 212]  = 6.59  (38 s)  Last week, on the hill, I heard my own voice yell help. So I stayed in bed. A whole week. No stairs. No soup. Tonight, I heard one more. It was blue.
+   narrator 1  heard 1.00  4.16 words/s  pitch [98, 135, 210]  = 6.54  (35 s)  Last week on the hill I heard my own voice yell, Help, so I stayed in bed. A whole week. No stairs. No soup. Tonight I heard one more. It was blue.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.13 words/s  pitch [89, 130, 198]  = 6.81  (16 s)  Red, who's that behind you?
+   blue 1  heard 1.00  2.61 words/s  pitch [84, 140, 242]  = 6.84  (17 s)  Red, who's that behind you?
+   narrator 0  heard 1.00  4.62 words/s  pitch [109, 189, 217]  = 6.24  (14 s)  Blue isn't home yet. That's his key in the door.
+   narrator 1  heard 1.00  4.45 words/s  pitch [107, 184, 216]  = 6.33  (14 s)  Blue isn't home yet. That's his key in the door.
+blox-echo: 4 paragraphs, 23 s, worst heard 1.00
