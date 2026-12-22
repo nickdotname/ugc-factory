@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import mimetypes
 import os
-import random
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -204,7 +203,7 @@ class GitHubReleasesStore(MediaStore):
         if self._rate_wait_sec <= 0 or not reset.isdigit():
             return False
         # Jobs that ran dry together must not all come back on the same second.
-        seconds = max(0.0, int(reset) - self._clock.now().timestamp()) + 5 + random.random() * 40
+        seconds = max(0.0, int(reset) - self._clock.now().timestamp()) + 5 + time.monotonic_ns() % 40
         if seconds > self._rate_wait_sec:
             return False
         self._log.warning("github_rate_wait", seconds=round(seconds), reset=reset)
