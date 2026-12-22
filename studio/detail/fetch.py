@@ -8,7 +8,7 @@ prints one line per work (size, licence, page). studio/art.py `pinned` uploads t
 import io, json, os, sys, time, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-UA = {'User-Agent': 'CloseQuartersArt/1.0 (https://closequarters.vip) python-urllib/3'}
+UA = {'User-Agent': 'art-library-fetch/1.0 python-urllib/3'}
 MAX = 8000
 
 
