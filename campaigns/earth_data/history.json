@@ -6178,8 +6178,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-189db89e-f069-4053-80ab-cb180d2d965c",
+      "post_ids": {
+        "earth_ig": "igo-189db89e-f069-4053-80ab-cb180d2d965c"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
