@@ -44,3 +44,17 @@ def test_every_story_builds_and_has_its_captions():
             assert '{name}' in credit and '@close__quarters' in credit
             assert not re.search(r'comment|tag a|follow|like if|share this', hook, re.I)
     assert "'story'" in _rd('src', 'cli.py').split('BANK_KNOBS = ')[1].split('\n')[0].replace('"', "'")
+
+
+def test_the_physics_stories_do_their_sums():
+    """What blox_physics.py states as fact (2026-12-22)."""
+    import math
+    b = _mod(); say = lambda k: ' '.join(x[1] for x in b.STORIES[k]['beats']).replace('*', ''); n = lambda k: [x[3]['n'] for x in b.STORIES[k]['beats'] if 'n' in x[3]]
+    assert 2 ** 3 in n('moon') and 3 ** 3 in n('moon')                                    # tide ~ 1 / distance cubed
+    assert round(1609 / 1.4 / 60) == 19 == n('sound')[0] and round(14 / 1.4) == 10
+    assert abs(149.6e6 / 299792.458 - 500) < 2 and n('switch')[0] == 500
+    assert round(math.pi * math.sqrt(6.371e6 / 9.81) / 60) == 42 and 84 in n('hole')
+    for d, v in ((5, .16), (10, 5.12), (20, 5242.88), (30, 5368709.12)): assert abs(2 ** (d - 1) / 100 - v) < 1e-6 and v in n('penny')
+    assert 2 ** 29 * 2.5e-6 > 1300 and 'thirteen hundred tons' in say('penny')             # tonnes of cents at 2.5 g
+    assert round(1037.6 * math.cos(math.radians(40.71))) == n('brake')[0] == 786
+    assert abs(1609 / 343 - 5) < .5
