@@ -1,0 +1,45 @@
+[
+ {
+  "who": "blue",
+  "text": "My drums?",
+  "wav": "show1b_00_blue.wav",
+  "dur": 0.612,
+  "heard": [
+   [
+    "My",
+    0.0,
+    0.18
+   ],
+   [
+    "drums?",
+    0.18,
+    0.4
+   ]
+  ],
+  "score": 0.999
+ },
+ {
+  "who": "blue",
+  "text": "Wait. My drums?",
+  "wav": "show1b_01_blue.wav",
+  "dur": 1.279,
+  "heard": [
+   [
+    "Wait,",
+    0.0,
+    0.28
+   ],
+   [
+    "my",
+    0.64,
+    0.76
+   ],
+   [
+    "drums?",
+    0.76,
+    1.0
+   ]
+  ],
+  "score": 0.992
+ }
+]
