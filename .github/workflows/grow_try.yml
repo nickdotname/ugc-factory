@@ -1,0 +1,37 @@
+# Full renders of samples, on pushes to grow-try only; results go to anim-try-out (samples/).
+name: grow-try
+on:
+  push:
+    branches: [grow-try]
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {m: '${{ steps.m.outputs.m }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: echo "m=$(python3 -c "import json;print(json.dumps(json.load(open('samples.json'))))")" >> $GITHUB_OUTPUT
+  draw:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        s: ${{ fromJson(needs.list.outputs.m) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android || true
+          for i in 1 2 3 4; do (sudo timeout 120 apt-get update -qq && sudo timeout 240 apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-inter libsndfile1 libcairo2 libegl1 libgl1 libgl1-mesa-dri) >/dev/null 2>&1 && break; sleep 20; done
+          pip install -q -r requirements.txt -r studio/requirements.txt segno
+          bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: draw
+        env: {CQ_WINDOW: '${{ matrix.s.w }}', CQ_KNOBS: '${{ matrix.s.k }}', GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p out; python -u studio/${{ matrix.s.r }}_video.py studio/songs/${{ matrix.s.s }} ${{ matrix.s.n }} out/${{ matrix.s.o }}.mp4
+          sed -i 's#/o/voice#/o/samples#g' publish_try.sh; bash publish_try.sh ${{ matrix.s.o }}
