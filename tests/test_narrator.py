@@ -57,4 +57,4 @@ def test_a_story_nobody_has_read_falls_back_whole(tmp_path, monkeypatch):
 
 def test_the_night_installs_it_only_for_an_unread_story():
     y = open(os.path.join(REPO, '.github', 'workflows', 'studio.yml')).read()
-    assert 'studio/narrator.py --missing' in y and y.count('steps.narrator.outputs.unread > 0') == 2 and 'CQ_NARRATOR=' in y
+    assert 'studio/narrator.py --missing' in y and y.count('steps.narrator.outputs.unread > 0') == 2 and 'CQ_NARRATOR=' in y and '-gt 12' in y

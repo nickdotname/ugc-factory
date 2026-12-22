@@ -125,8 +125,11 @@ jobs:
         continue-on-error: true
         run: |
           n=0
-          if grep -qE "style: (tripintro|blox|mind|spirit)" studio/nightly.yaml; then n=$(python studio/narrator.py --missing | wc -l); fi
-          echo "unread stories: $n"; echo "unread=$n" >> "$GITHUB_OUTPUT"
+          case "$CAMPAIGN" in lowpoly_stories|psy_station) n=$(python studio/narrator.py --missing | wc -l);; esac
+          echo "unread stories: $n"
+          # a few new scripts are read live; a big backlog is not a night's work (the runners also post): those stay on Kokoro
+          [ "$n" -gt 12 ] && n=0
+          echo "unread=$n" >> "$GITHUB_OUTPUT"
 
       - name: Cache the storyteller's model
         if: steps.narrator.outputs.unread > 0
