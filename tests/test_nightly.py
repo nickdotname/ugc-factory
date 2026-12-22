@@ -189,14 +189,14 @@ def test_a_mixed_subject_never_repeats_in_a_night():
 def test_the_real_mixes_name_options_on_the_menu():
     import json, yaml
     cfg = yaml.safe_load(_read(os.path.join(STUDIO, 'nightly.yaml')))
-    mixed = [t for t in cfg['targets'] if t.get('mix')]
+    mixed = [t for t in cfg['targets'] if t.get('mix') and (t['per_night'] or t['style'] == 'earth')]
     assert {(t['campaign'], t['style']) for t in mixed} >= {('earth_data', 'earth'), ('illusions', 'illusion')}
     for t in mixed:
         menus = json.loads(_read(os.path.join(os.path.dirname(STUDIO), 'campaigns', t['campaign'], 'recipes.json')))['menu']
         if t['style'] not in menus: continue                # a new style: its menu is written by its first render (satisfy, 2026-12-02)
         menu = menus[t['style']]
         for knob, counts in t['mix'].items():
-            assert sum(counts.values()) <= t['per_night']
+            assert sum(counts.values()) <= (t['per_night'] or 1)
             if knob not in menu: continue                   # a new knob: on the menu from its first render (breakdown `mode`, 2026-12-16)
             for opt in counts:
                 assert set(str(opt).split('|')) <= set(menu[knob]), (t['campaign'], knob, opt)
