@@ -1,0 +1,3 @@
+    41 s  loaded
+   125 s  chatterbox_town 9.8 s of speech
+   213 s  chatterbox_star 12.2 s of speech
