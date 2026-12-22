@@ -6,7 +6,7 @@
 
 Clay canes (millefiori, rock candy) are built so the same picture runs through the whole roll, and people watch them being
 sliced for exactly that. Here the picture changes a little along the roll, so every slice is a frame: cut fast enough,
-the roll plays a film. A steel blade lands on every beat, the slice tips off the edge of the board, and the new face
+the roll plays a film. A thin steel blade lands on every beat (a full cleaver until its flat hid the scene and flashed it grey eight times a second), the slice tips off the edge of the board, and the new face
 is the next frame. One cut a beat for the first bars, then two a beat, then the blade
 stops on a bar line on the picture it began with (so the reel loops).
 
@@ -259,7 +259,7 @@ def trace(rw, rh, spp, T, wood, state, sl, nsl, board, back0, back1, cam, foc, j
                 u = (px + jit[s, 0] - rw / 2) / (rw / 2) / foc; v = (rh / 2 - py - jit[s, 1]) / (rw / 2) / foc
                 dx, dy, dz = u, v, -1.0; dy, dz = dy * ca + dz * sa, -dy * sa + dz * ca; q = 1 / math.sqrt(dx * dx + dy * dy + dz * dz); dx *= q; dy *= q; dz *= q
                 front = state[s, 0]; first = int(state[s, 1]); eb = state[s, 2]
-                blade = (-1.62, 1.62, eb, eb + 2.5, CUT - 0.016, CUT + 0.016); spine = (-1.66, 1.66, eb + 2.42, eb + 2.62, CUT - 0.07, CUT + 0.07)
+                blade = (-1.62, 1.62, eb, eb + 0.26, CUT - 0.016, CUT + 0.016); spine = (-1.66, 1.66, eb + 0.22, eb + 0.34, CUT - 0.07, CUT + 0.07)
                 t, what, sub, j = _hit(0.0, cy, cz, dx, dy, dz, front, board, blade, spine, sl[s], nsl)
                 if what == 0:                                                 # the backdrop: a lit paper sweep
                     g = min(1.0, max(0.0, 0.5 + 0.5 * v * foc / 1.78)); w = math.exp(-((u * foc + 0.35) ** 2 + (v * foc - 0.5) ** 2) * 0.55)
