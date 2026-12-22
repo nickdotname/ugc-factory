@@ -1,1 +1,1 @@
-sinksort_talk render seconds: 656
+sinksort_talk render seconds: 419
