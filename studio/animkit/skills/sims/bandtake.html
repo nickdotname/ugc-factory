@@ -66,14 +66,14 @@ const PLACES = {
     for (const [x, z] of [[-2.5, -.6], [-2.5, 1.3], [2.5, 1.3], [2.4, -.6]]) { const d = group(null, x, 0, z); rbox(d, .95, .06, .6, .02, matte({ map: woodTex('#b88a4a') }), 0, .74, 0); for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(d, .02, .02, .72, matte({ color: 0x6a6a72 }), i * .4, .36, j * .24); rbox(d, .3, .05, .22, .01, matte({ color: new THREE.Color(PAL[(x > 0) + (z > 0)]) }), .1, .8, 0); }
     sign(scene, CREDIT, 1.4, .55, -2.6, 1.55, RZ0 + .1); const l = lampAt(0, 3.6, 1.6, 0xffe0b0, 16), r = lampAt(-2.6, 2.4, .6, new THREE.Color(PAL[1]), 9);
     NPCDEF.push(['classroom', { shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, [-2.5, 0, -1.4], .5, 'teacher'], ['classroom', { shirt: '#c84a3a' }, [-2.5, 0, .75], 2.6, 'kid'], ['classroom', { shirt: '#3a8a5a', hair: '#1a1a1a' }, [2.5, 0, .75], -2.6, 'kid']);
-    return { gate: [2.85, 1.2, RZ0], board: board(2.95, 1.5, 0, 3.32, RZ0 + .12, 'chalk'), sun: .7, hemi: .8, bg: '#171018', beat(k) { r.intensity = 9 * (.5 + 1.2 * k); } };
+    return { gate: [2.85, 1.2, RZ0], board: board(2.62, 1.36, 0, 3.26, RZ0 + .12, 'chalk'), sun: .7, hemi: .8, bg: '#171018', beat(k) { r.intensity = 9 * (.5 + 1.2 * k); } };
   },
   dorm() {
     floor(RX0, RX1, RZ0, RZ1, '#3d3560', 'carpet', [.5, .5]); const wb = wall([RX0, RZ0], [RX1, RZ0], { paper: 'sky', h: 4.4 }); wall([RX1, RZ0], [RX1, RZ1], { paper: 'sky', h: 4.4, cut: [[0, 4.4], [1.6, 4.4], [2.6, .16], [RZ1 - RZ0, .16]] }); door(wb, GATE[0] - RX0 + .95);
     bed(null, -2.55, -1.3, 0, '#7a3a8a'); amp(1.55, -2.05, 0, .95); rug(0, .5, 2.6, 1.8, '#5a2a6a', '#ffb060', '#2a6a8a'); lamp(null, -1.5, -2.2, 1.4);
     const bulbs = []; for (let i = 0; i < 15; i++) { const x = -3.4 + i * .48, y = 3.95 - .28 * Math.sin(Math.PI * (i % 5) / 4 + .01), m = basic(new THREE.Color(PAL[i % 4])); add(scene, new THREE.SphereGeometry(.055, 10, 8), m, x, y, RZ0 + .2, { cast: false }); bulbs.push(m); }
     sign(scene, CREDIT, 1.3, .51, -2.55, 1.75, RZ0 + .1); const a = lampAt(-1.8, 3, 1, new THREE.Color(PAL[0]), 13), b = lampAt(2.2, 2.6, 1.4, new THREE.Color(PAL[2]), 13);
-    return { gate: [2.85, 1.2, RZ0], play: true, board: board(2.95, 1.42, 0, 3.24, RZ0 + .14, 'neon'), sun: .2, hemi: .42, bg: '#0d0a18', beat(k, h) { a.intensity = 13 * (.55 + k); b.intensity = 13 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set(PAL[(i + h) % 4])); } };
+    return { gate: [2.85, 1.2, RZ0], play: true, board: board(2.62, 1.3, 0, 3.2, RZ0 + .14, 'neon'), sun: .2, hemi: .42, bg: '#0d0a18', beat(k, h) { a.intensity = 13 * (.55 + k); b.intensity = 13 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set(PAL[(i + h) % 4])); } };
   },
   subway() {
     ground(4.4, 20, tiles('#4a4d58', '#3f424c', 6, 26), -5.5); const steel = gloss({ color: 0xaeb4bf }, 70), seat = gloss({ color: new THREE.Color('#f08a24') }, 50), seat2 = gloss({ color: new THREE.Color('#ffc23a') }, 50);
@@ -88,7 +88,7 @@ const PLACES = {
     const tk = group(null, -3.1, 0, -3.0); for (const i of [-1, 1]) for (const j of [-1, 1]) cyl(tk, .05, .05, 2, matte({ color: 0x2a2024 }), i * .5, 1, j * .5); cyl(tk, .8, .85, 1.5, matte({ map: woodTex('#7a4a30', 128, 128, 'y') }), 0, 2.7, 0, { n: 28 }); cyl(tk, .02, .95, .55, matte({ color: 0x3a2a2c }), 0, 3.7, 0, { n: 28 });
     amp(2.6, -2.3, -.4); amp(-1.9, -2.5, .2, .8); const bulbs = []; for (let i = 0; i < 17; i++) { const u = i / 16, m = basic(0xffd89a); add(scene, new THREE.SphereGeometry(.06, 10, 8), m, -4 + 8 * u, 4.55 - 1.4 * Math.sin(Math.PI * ((u * 2) % 1)) * .5, -1.6, { cast: false }); bulbs.push(m); }
     sign(scene, CREDIT, 1.5, .59, 2.55, 1.6, -2.0, -.35, true); const a = lampAt(-2.6, 3, 2, new THREE.Color(PAL[0]), 17), b = lampAt(2.8, 2.8, 2, new THREE.Color(PAL[2]), 17);
-    return { gate: [1.2, 2.1, -3.6], play: true, board: board(2.95, 1.45, 0, 3.28, -2.4, 'neon'), sun: .35, hemi: .5, bg: '#2a1840', far: 90, beat(k, h) { a.intensity = 17 * (.55 + k); b.intensity = 17 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set((i + h) % 2 ? 0xffd89a : 0xff9a50)); } };
+    return { gate: [1.2, 2.1, -3.6], play: true, board: board(2.62, 1.32, 0, 3.24, -2.4, 'neon'), sun: .35, hemi: .5, bg: '#2a1840', far: 90, beat(k, h) { a.intensity = 17 * (.55 + k); b.intensity = 17 * (.55 + .8 * k); bulbs.forEach((m, i) => m.color.set((i + h) % 2 ? 0xffd89a : 0xff9a50)); } };
   },
   stage() {
     const st = matte({ color: 0x17151d }); box(scene, 9, .5, 5.4, st, 0, -.25, -.4); flat(40, 30, matte({ color: 0x08070b }), 0, -1.6, 6, 0, -Math.PI / 2); flat(26, 14, matte({ color: 0x0b0910 }), 0, 4, -5.2);
@@ -129,7 +129,9 @@ const post = quad(new THREE.ShaderMaterial({ uniforms: U, depthTest: false, dept
   }` }));
 const tunnel = new THREE.Mesh(new THREE.SphereGeometry(60, 48, 32), new THREE.MeshBasicMaterial({ side: THREE.BackSide, fog: false, transparent: true, depthWrite: false, toneMapped: false, map: paint(1024, 512, (g, w, h) => { g.fillStyle = '#0a0816'; g.fillRect(0, 0, w, h); for (let i = 0; i < 260; i++) { g.fillStyle = PAL[Math.floor(rnd() * 4)]; g.globalAlpha = rr(.25, .95); const y = rr(0, h); g.fillRect(rr(-60, w), y, rr(60, 420), rr(1.5, 8)); } g.globalAlpha = 1; }) })); tunnel.renderOrder = -2; scene.add(tunnel);
 const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), bgCol = new THREE.Color();
-function phraseAt(t) { let p = PH[0] || null; for (const q of PH) if (q.t0 - .12 <= t) p = q; return p && t < p.t1 + .35 ? p : null; }
+// a stretch that starts before the singing shows the song's title until the first line is near, never a line nobody is singing yet
+const TITLED = { t0: 0, t1: 1e9, words: String(TITLE).split(' ').map((w) => [w.toUpperCase(), -9]) };
+function phraseAt(t) { if (PH[0] && t < PH[0].t0 - 1.1) return TITLED; let p = PH[0] || null; for (const q of PH) if (q.t0 - .12 <= t) p = q; return p && t < p.t1 + .35 ? p : null; }
 // the one at the mic (cast[0]) sings the words that are sung; the other one is enjoying it
 const SUNG_AT = PH.flatMap((p) => p.words.map((q, i) => [q[1], Math.min(p.words[i + 1] ? p.words[i + 1][1] : q[1] + .45, q[1] + .5)]));
 function mouth(t, j) { if (j) return Math.floor(t / 2.3) % 3 === 2 ? 'smug' : 'grin'; for (const [a, b] of SUNG_AT) if (t >= a - .03 && t < a + (b - a) * .68) return 'sing'; return 'calm'; }
