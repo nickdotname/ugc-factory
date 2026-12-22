@@ -604,7 +604,9 @@ targets:
     # the thin programs (docs/brain/reviews/2026-11-26, science.md); 2026-12-06 review (docs/brain/reviews/2026-12-06.md):
     # interference (n=3, median 229), tunnel (n=4, 189) and spirograph (n=3, 155) against seeds 2,295 / plasma 2,126 /
     # tiles 1,775 / metaballs 1,490. knot and sunflower (n=2) stay in the learner's hands.
-    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph]}
+    # layout wide (2026-12-21): the picture at the phone's full width with the program under it, instead of a small square on black.
+    # Waits for Dylan's yes: take `layout` out of this line to turn it on.
+    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph], layout: [wide]}
     # Three of the five a night are the winners (no program twice in a night: mix_for keeps a group's pick off tonight's
     # and, where it can, the window's programs); the other two are the learner's (attractor, rose, knot, sunflower...).
     # 2026-12-14: six new programs of the two kinds that win (dense: julia, voronoi, kaleido, flow; a process that ends:
@@ -700,7 +702,7 @@ targets:
     per_night: 1
     join: 24
   - campaign: petri_dish    # 2026-12-21: a clay cane sliced on the beat; every slice is the next frame of the picture inside it (studio/cane_video.py)
-    style: cane             # paused until Dylan has seen the sample. When un-pausing: cane: 1 in campaigns/petri_dish/config.yaml style_quota, from satisfy's 9
+    style: cane             # paused until Dylan has seen the sample. When un-pausing: cane: 1 in campaigns/petri_dish/config.yaml style_quota, from soapfilm's 1 (294, skipped 67%, n=1)
     paused: true
     trial: true
     experiment: true
@@ -766,14 +768,14 @@ targets:
     per_night: 1
     join: 16
   - campaign: illusions     # 2026-12-21: the hollow-face illusion, a mask that turns one way and seems to turn back (studio/hollow_video.py)
-    style: hollow           # paused until Dylan has seen the sample. When un-pausing: hollow: 1 in campaigns/illusions/config.yaml style_quota, from angle's 1
+    style: hollow           # paused until Dylan has seen the sample. When un-pausing: hollow: 1 in campaigns/illusions/config.yaml style_quota, from still's 1 (1,393, n=3)
     paused: true
     trial: true
     experiment: true
     per_night: 1
     join: 24
-  - campaign: illusions     # 2026-12-21: 64 or 81 little printed animals turning, one the wrong way; the answer is never shown (studio/spinodd_video.py)
-    style: spinodd          # paused until Dylan has seen the sample. When un-pausing: spinodd: 1 in campaigns/illusions/config.yaml style_quota, from depth's 1
+  - campaign: illusions     # 2026-12-21: over a hundred bath toys turning on a pool, one the wrong way; the answer is never shown (studio/spinodd_video.py)
+    style: spinodd          # paused until Dylan has seen the sample. When un-pausing: spinodd: 1 in campaigns/illusions/config.yaml style_quota, from angle's 1 (the page's weakest: 1,241, skipped 53%, n=6)
     paused: true
     trial: true
     experiment: true

@@ -32,16 +32,28 @@ def test_the_cane_plays_one_film_and_ends_where_it_began():
         assert np.abs(a - b).mean() > 3 and np.abs(a - c).mean() < 1.5, roll
 
 
-def test_one_animal_turns_the_wrong_way_and_the_loop_closes():
-    np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('librosa')
+def test_one_toy_turns_the_wrong_way_and_the_loop_closes():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('numba'); pytest.importorskip('librosa')
     import spinodd_video as S
-    v = S.Video.__new__(S.Video); v.size = 8; v.way = 1; v.odd = (3, 4); v.rev = 2.0; v.ph = np.random.default_rng(1).random((8, 8))
-    step = lambda c, r: (v.angle(c, r, 1) - v.angle(c, r, 0) + 60) % 120 - 60
-    back = [(c, r) for c in range(8) for r in range(8) if step(c, r) < 0]
-    assert back == [(3, 4)]
-    assert all(abs((v.angle(c, r, 60) - v.angle(c, r, 0) + 60) % 120 - 60) < 1e-6 for c in range(8) for r in range(8))
-    src = _rd('studio', 'spinodd_video.py')
-    assert src.count("answer=") == 1                      # kept for us in the recipe, never drawn
+    for seed in range(6):
+        v = S.Video.__new__(S.Video); v.seed = seed; v.field = S.FIELDS[seed % 3]; v.rev = 2.0; v.place(); n = len(v.at)
+        assert 90 <= n <= 140
+        step = [(v.angle(j, 1) - v.angle(j, 0) + 60) % 120 - 60 for j in range(n)]
+        assert [j for j in range(n) if step[j] * v.way < 0] == [v.odd]
+        assert all(abs((v.angle(j, 60) - v.angle(j, 0) + 60) % 120 - 60) < 1e-6 for j in range(n))
+        x, y = v.at[v.odd]; assert 190 < x < 890 and S.SAFE[0] < y < S.SAFE[1]                  # clear of the words and of Instagram's bars
+    assert _rd('studio', 'spinodd_video.py').count('answer=') == 1                               # kept for us in the recipe, never drawn
+
+
+def test_the_wide_layout_waits_for_dylan_and_the_new_programs_run():
+    t = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'tinycode'][0]
+    assert t['retire']['layout'] == ['wide']
+    np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('PIL'); pytest.importorskip('librosa')
+    import tinycode_video as T
+    for name in ('city', 'sunrise', 'eye', 'cat'):
+        code = T.PROGRAMS[name]; assert len(code.split('\n')) <= 10 and max(map(len, code.split('\n'))) <= 36, name
+        for t_, k in ((0.0, 0.0), (1.5, 1.0), (6.0, 0.3)):
+            ns = dict(T.NS, t=t_, k=k, b=0.0, N=60000); exec(code, ns); assert np.isfinite(np.asarray(ns['F'], float)).all(), name
 
 
 def test_end_card_leaves_short_loops_and_these_pages_alone():
