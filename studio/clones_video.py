@@ -136,31 +136,33 @@ class Video:
         self._sp = {}; self._words = {}; self.f_credit = ImageFont.truetype(LV.INTER_SB, 34)
 
     # ---- the figures
-    def sprite(self, delay, i, ink=None, dark=None):
-        """The cut-out `delay` beats away, premultiplied RGBA float, with its paper edge; ink: printed in one colour; dark: a shadow."""
-        T = self.t0 + i / FPS + delay * self.spb; key = (int(T * 10), ink, dark)
+    def sprite(self, delay, i, ink=None, dark=None, small=False):
+        """The cut-out `delay` beats away, premultiplied RGBA float, with its paper edge; ink: printed in one colour; dark: a shadow;
+        small: at half size, for the rows behind (a crowd of full-size ones took 2 s a frame and 3 GB)."""
+        T = self.t0 + i / FPS + delay * self.spb; key = (int(T * 10), ink, dark, small)
         if key in self._sp: return self._sp[key]
-        if len(self._sp) > 240: self._sp.clear()
+        if len(self._sp) > 150: self._sp.clear()
         im = LV.person(self.who, T)
         if im is None: return None
-        a = np.asarray(im).astype(np.float32); rgb, al = a[..., :3], a[..., 3:] / 255.0
-        al = al * np.minimum(1, np.minimum(np.arange(540), np.arange(540)[::-1]) / 26.0)[None, :, None].astype(np.float32)      # an arm that left the phone's picture fades out, never a straight cut
+        if small: im = im.resize((270, 480), Image.BILINEAR)
+        q = 2 if small else 1; ew = 540 // q; a = np.asarray(im).astype(np.float32); rgb, al = a[..., :3], a[..., 3:] / 255.0
+        al = al * np.minimum(1, np.minimum(np.arange(ew), np.arange(ew)[::-1]) / (26.0 / q))[None, :, None].astype(np.float32)      # an arm that left the phone's picture fades out, never a straight cut
         if dark: rgb = np.zeros_like(rgb) + np.array(dark, np.float32); edge = al
         else:
             if ink is not None:                                            # a two-colour print: ink in the shadows, paper in the light
                 l = np.clip((rgb @ np.array([0.3, 0.59, 0.11], np.float32) / 255 - 0.10) * 1.9, 0, 1)[..., None]; c = np.array(ink, np.float32)
                 rgb = np.where(l < 0.5, INK + (c - INK) * l * 2, c + (np.array(PAPER, np.float32) - c) * (l - 0.5) * 2)
             else: rgb = np.clip((rgb - 118) * 1.12 + 128, 0, 255)
-            edge = cv2.dilate(al[..., 0], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)))[..., None]
+            edge = cv2.dilate(al[..., 0], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13 // q | 1, 13 // q | 1)))[..., None]
         pm = rgb * al + np.array(PAPER if not dark else dark, np.float32) * (edge - al).clip(0, 1); out = np.concatenate([pm, np.maximum(edge, al)], 2).astype(np.float32)
-        out[952:] = out[951]; out = np.concatenate([out, np.repeat(out[951:952], 340, 0)], 0)                     # the footage ends at the thigh: carried down, so nobody floats
-        ys, xs = np.nonzero(al[..., 0] > 0.5); out = (out, float(np.median(xs)) if len(xs) else 270.0, float(ys.min()) if len(ys) else 0.0)
+        cut = 952 // q; out[cut:] = out[cut - 1]; out = np.concatenate([out, np.repeat(out[cut - 1:cut], 340 // q, 0)], 0)                     # the footage ends at the thigh: carried down, so nobody floats
+        ys, xs = np.nonzero(al[..., 0] > 0.5); out = (out, q * float(np.median(xs)) if len(xs) else 270.0, q)
         self._sp[key] = out; return out
 
     def put(self, c, sp, x, base, h, sx=1.0, sy=1.0, rot=0.0, flip=False, cam=(1.0, 540.0), shade=1.0, clip=None):
         """Draw a figure standing at x on `base`, its 960-row frame `h` high, through the camera (zoom about the floor, centre x)."""
         if sp is None: return
-        im, mx, _top = sp; z, cx = cam; s = h / 960.0 * z; X = 540 + (x - cx) * z; Y = FLOOR + (base - FLOOR) * z
+        im, mx, half = sp; z, cx = cam; s = h / 960.0 * z; X = 540 + (x - cx) * z; Y = FLOOR + (base - FLOOR) * z
         ax, ay = s * sx * (-1 if flip else 1), s * sy; co, si = math.cos(rot), math.sin(rot)
         M = np.array([[ax * co, -ay * si, 0], [ax * si, ay * co, 0]], np.float32); M[:, 2] = (X, Y) - M[:, :2] @ np.array([mx, 958.0])
         cor = np.array([[0, 0], [540, 0], [540, 1300], [0, 1300]], np.float32) @ M[:, :2].T + M[:, 2]
@@ -168,7 +170,7 @@ class Video:
         x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(clip or FLOOR, y1)
         if x1 <= x0 or y1 <= y0: return
         M[:, 2] -= (x0, y0); src = im
-        if s < 0.6: src = cv2.resize(im, (270, 650), interpolation=cv2.INTER_AREA); M[:, :2] *= 2.0
+        M[:, :2] *= half
         lay = cv2.warpAffine(src, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR); reg = c[y0:y1, x0:x1]
         reg *= 1 - lay[..., 3:]; reg += lay[..., :3] * shade
 
@@ -225,7 +227,7 @@ class Video:
                     if abs(540 + (x - cx) * z - 540) > 540 + h * z * 0.3: continue
                     col = None if self.last == 'natural' else self.pal[self.parts[(ink + k) % n]]
                     hop = 14 * self.kick[i] * (1 if (int(x) + k) % 2 else 0.4)
-                    self.put(c, self.sprite(dl, i, ink=col), x, base + (1 - up[k]) * h * 0.8 - hop, h, flip=fl, cam=cam, shade=1 - 0.06 * k, clip=FLOOR)
+                    self.put(c, self.sprite(dl, i, ink=col, small=True), x, base + (1 - up[k]) * h * 0.8 - hop, h, flip=fl, cam=cam, shade=1 - 0.06 * k, clip=FLOOR)
         # the ones who are the parts
         for p in sorted(self.parts, key=lambda p: (p in heard, p == new)):
             on = p in heard; x = self.slot[p]; e = float(self.env[p][min(i, self.n - 1)]) if on else 0.0; sx = sy = 1.0; rot = 0.0; hop = 0.0
