@@ -1,0 +1,131 @@
+{
+ "mode": "producer",
+ "seed": 5,
+ "song": "evil-close-quarters",
+ "window": [
+  20.0,
+  33.0
+ ],
+ "plan": {
+  "story": "parts",
+  "first": "Drums",
+  "steps": [
+   [
+    20.0,
+    [
+     "Drums"
+    ],
+    "DRUMS ONLY"
+   ],
+   [
+    22.963,
+    [
+     "Bass"
+    ],
+    "BASS ONLY"
+   ],
+   [
+    25.926,
+    [
+     "Vocals"
+    ],
+    "VOCAL ONLY"
+   ],
+   [
+    28.889,
+    [
+     "Bass",
+     "Drums",
+     "Other",
+     "Vocals"
+    ],
+    "FULL MIX"
+   ]
+  ],
+  "drop": 28.889,
+  "line": "drums. bass. vocal. then all of it",
+  "look": "zoom",
+  "pal": [
+   [
+    255,
+    196,
+    92
+   ],
+   [
+    255,
+    92,
+    120
+   ],
+   [
+    110,
+    170,
+    255
+   ],
+   [
+    90,
+    225,
+    170
+   ]
+  ],
+  "bg": [
+   12,
+   13,
+   17
+  ],
+  "punch": 0.015,
+  "caption": "inter",
+  "segs": [
+   [
+    20.0,
+    [
+     null,
+     110
+    ],
+    0,
+    []
+   ]
+  ],
+  "hook": "drums. bass. vocal. then all of it",
+  "hook_angle": "story",
+  "hook_mode": "story",
+  "faces": true,
+  "face_block": 6
+ },
+ "knobs": {
+  "story": "parts",
+  "colours": "0",
+  "first": "Drums",
+  "look": "zoom",
+  "punch": "0.015",
+  "caption": "inter"
+ },
+ "menu": {
+  "story": [
+   "build",
+   "strip"
+  ],
+  "colours": [
+   "0",
+   "1",
+   "2"
+  ],
+  "first": [
+   "Vocals",
+   "Drums"
+  ],
+  "look": [
+   "tracks",
+   "zoom"
+  ],
+  "punch": [
+   "0.015",
+   "0.03"
+  ],
+  "caption": [
+   "inter",
+   "anton",
+   "montserrat"
+  ]
+ },
+ "weights": {}
+}
