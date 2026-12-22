@@ -1978,8 +1978,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-7c31a6c6-0599-4521-b08e-572c65627aad",
+      "post_ids": {
+        "retro_ig": "igo-7c31a6c6-0599-4521-b08e-572c65627aad"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
