@@ -514,11 +514,24 @@ class PostCache(Model):
     posts: dict[str, PostMetrics] = Field(default_factory=dict)
 
     def merged_with(self, fresh: Iterable[PostMetrics]) -> "PostCache":
-        """Newer figures win; posts absent from this fetch are kept."""
+        """Newer figures win; posts absent from this fetch are kept, and so is any figure the fetch did not bring.
+
+        2026-12-21: ascii.cinema.tty lost its Page link, every refusal came back as a post with no figures, and the
+        cache threw away the numbers of all 59 of its posts."""
         combined = dict(self.posts)
         for post in fresh:
-            if post.post_id:
-                combined[post.post_id] = post
+            if not post.post_id:
+                continue
+            old = combined.get(post.post_id)
+            if old is not None:
+                brought = {row.type for row in post.metrics}
+                kept = tuple(row for row in old.metrics if row.type not in brought)
+                if kept:
+                    post = post.model_copy(update={
+                        "metrics": (*post.metrics, *kept),
+                        "fetched_at": post.fetched_at if brought else old.fetched_at,
+                    })
+            combined[post.post_id] = post
         return PostCache(posts=combined)
 
 

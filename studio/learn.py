@@ -47,7 +47,7 @@ with the real numbers beside it, goes to studio/LEARNED.md.
 
 This never fails the nightly job: anything unreadable is skipped and reported.
 """
-import glob, datetime, json, os, statistics, sys
+import glob, datetime, json, math, os, statistics, sys
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -70,6 +70,9 @@ VISIT = 0.2             # a profile visit counts this much of a follow in `fans`
 # own comment off the count, so TALK is usable again when a campaign earns a second comment; put it back here then.
 TALK = (('done', 0.25), ('sends', 0.25), ('talk', 0.15), ('views', 0.15), ('saved', 0.05), ('held', 0.15))
 MIX_FOR = {}
+# Pages whose token may not read insights are read through Instagram's public figures (src/publishers/instagram.py
+# read_publicly): views, likes and comments, nothing on watching or sharing. Those posts are ranked on what there is.
+PUBLIC_MIX = (('views', 0.8), ('liked', 0.2))
 OWN_COMMENTS = 1        # comments on every post that are ours (the first comment credits the song): not people talking
 NAMES = {'done': 'completion', 'sends': 'sends per reach', 'talk': 'comments per reach', 'views': 'views',
          'saved': 'saves per reach', 'held': 'not being skipped', 'fans': 'follows and profile visits per reach'}
@@ -95,7 +98,8 @@ def numbers(post):
     skip = m.get('skipRate')
     fol, vis = m.get('follows'), m.get('profileVisits')
     fans = None if fol is None and vis is None else (float(fol or 0) + VISIT * float(vis or 0)) / reach
-    return dict(views=views, fans=fans, follows=None if fol is None else float(fol or 0), watch=m.get('averageTimeWatched'), keep=keep,
+    public = m.get('reach') is None and m.get('averageTimeWatched') is None and m.get('shares') is None
+    return dict(public=public, liked=float(m.get('reactions') or 0) / max(views, 30.0), views=views, fans=fans, follows=None if fol is None else float(fol or 0), watch=m.get('averageTimeWatched'), keep=keep,
                 sends=float(m.get('shares') or 0) / reach, saved=float(m.get('saves') or 0) / reach,
                 talk=None if m.get('comments') is None else max(float(m['comments'] or 0) - OWN_COMMENTS, 0.0) / reach,
                 held=None if skip is None else 1 - float(skip) / (100.0 if float(skip) > 1 else 1.0),
@@ -143,14 +147,35 @@ def ranks(values):
 
 
 def trial_ids():
-    """Instagram media ids of the posts that went out as trial reels (outbox/igo-*.json `trial`). A trial is shown only to
-    people who do not follow the page, so it nearly always reaches fewer: it is ranked against other trials, never against
-    the page's normal reels (2026-12-16: trial options were being scored as losers and retired)."""
+    """The posts that went out as trial reels (outbox/igo-*.json `trial`), by outbox id (what history.json and posts.json file
+    a post under) and by Instagram media id. A trial is shown only to people who do not follow the page, so it nearly always
+    reaches fewer: it is ranked against other trials, never against the page's normal reels (2026-12-16: trial options were
+    being scored as losers and retired). Until 2026-12-21 this returned media ids alone, which no post is filed under, so
+    not one trial was ever recognised."""
     out = set()
     for f in glob.glob(os.path.join(REPO, 'outbox', 'igo-*.json')):
-        try: d = json.load(open(f))
-        except (OSError, ValueError): continue
-        if d.get('trial') in (True, 'True', 'true') and d.get('media_id'): out.add(str(d['media_id']))
+        d = load(f, {})
+        if d.get('trial') in (True, 'True', 'true'): out |= {str(d[k]) for k in ('id', 'media_id') if d.get(k)}
+    return out
+
+
+def scores(ns, mix):
+    """One score per post (0 worst, 1 best): its rank on each measure of `mix` among the posts it can be compared with.
+    Trials are ranked among trials and normal reels among normal reels; a post known only by its public figures (`public`:
+    the account's token may not read insights) among the others like it, on PUBLIC_MIX. A post with no figure for a measure
+    scores the middle on it. (2026-12-16 to 12-21 the middle was added to every normal reel on top of its rank, so means sat
+    near 0.9 instead of 0.5: nightly's dice took any option with posts over one without, and 4 posts were enough to retire
+    an ordinary one.)"""
+    out = [0.5] * len(ns)
+    lanes = {}
+    for i, n in enumerate(ns): lanes.setdefault((bool(n.get('trial')), bool(n.get('public'))), []).append(i)
+    for (_, public), members in lanes.items():
+        total = {i: 0.0 for i in members}
+        for key, share in (PUBLIC_MIX if public else mix):
+            have = [i for i in members if ns[i].get(key) is not None]
+            rk = dict(zip(have, ranks([ns[i][key] for i in have])))
+            for i in members: total[i] += share * rk.get(i, 0.5)
+        for i, v in total.items(): out[i] = v
     return out
 
 
@@ -219,14 +244,7 @@ def learn(camp, zone, now, trials=None):
         return dict(posts=0, waiting=young, weights={}), ['%d posts are too new to count yet.' % young if young else 'No posts with numbers yet.', '']
 
     # one score per post: its rank on each measure, mixed
-    score = [0.0] * len(rows)
-    for key, share in MIX_FOR.get(camp, MIX):
-        for group in (False, True):                              # trials ranked among trials, normal reels among normal reels
-            have = [(i, r[0][key]) for i, r in enumerate(rows) if r[0].get(key) is not None and bool(r[0].get('trial')) == group]
-            for (i, _), rk in zip(have, ranks([v for _, v in have])):
-                score[i] += share * rk
-        for i in set(range(len(rows))) - {i for i, _ in have}:
-            score[i] += share * 0.5                          # no figure for this measure: neither good nor bad
+    score = scores([r[0] for r in rows], MIX_FOR.get(camp, MIX))
     med = lambda xs: statistics.median(xs) if xs else 0
     text = ['%d posts counted%s. Typical post: %d views, %.1f seconds watched.' % (
         len(rows), ' (%d more are too new)' % young if young else '',
@@ -296,7 +314,12 @@ def style_table(rows, score, age_of=None):
         g['v'].append(n['views']); g['s'].append(1000 * (n.get('sends') or 0.0)); g['sc'].append(sc); g['age'].append(n.get('age', 0))
         if n.get('done') is not None: g['d'].append(n['done'])
     age_of = age_of or {}
-    return {st: {lane: dict(n=len(g['v']), views=med(g['v']), sends=round(sum(g['s']) / len(g['s']), 2), done=med(g['d']), score=round(sum(g['sc']) / len(g['sc']), 3),
+    def peers(st, lane, ages):
+        """[how many passed, how many] of the page's other styles' posts in this lane, sent while this style was running."""
+        lo, hi = min(ages) - SAME_DAYS, max(ages) + SAME_DAYS
+        v = [n['views'] for n, o in rows if o.get('style') not in (None, st) and ('trial' if n.get('trial') else 'normal') == lane and lo <= n.get('age', 0) <= hi]
+        return [sum(x >= PASS for x in v), len(v)]
+    return {st: {lane: dict(peers=peers(st, lane, g['age']), n=len(g['v']), views=med(g['v']), over=sum(v >= PASS for v in g['v']), sends=round(sum(g['s']) / len(g['s']), 2), done=med(g['d']), score=round(sum(g['sc']) / len(g['sc']), 3),
                             first=age_of.get(st, round(max(g['age']), 1)))
                  for lane, g in lanes.items()} for st, lanes in out.items()}
 
@@ -331,6 +354,26 @@ def knob_table(rows, retired=None):
     return out
 
 
+# Instagram shows a new Reel to ~100-200 people and sends about one in four of ours on to 1,000-3,000 (2026-12-21, 1,456 posts:
+# hardly any land in between; 2,158 posts with the blind pages read the same). So a style's median is a coin that lands on 150 or 1,600, and five posts of the same style can
+# read as a winner or a loser. PASS is the line between the two groups; a verdict also needs the share of posts over it to
+# differ by more than luck (`luck`), and is `level` until it does.
+# Whole pages also have good and bad days (nine two-size pages, 924 posts: the day explains more than chance even inside one
+# style, p=0.002), so a style that ran only in a good week looks like a winner. A verdict is checked against the page's other
+# posts from the same days too (`peers`, SAME_DAYS either side) once there are EXP_MIN of them. The weights are not corrected
+# for the day: tried on the same posts, it did not predict the next six days better (correlation 0.49 against 0.53).
+PASS, LUCK, SAME_DAYS = 800, 0.1, 1.0
+
+
+def luck(a, n, b, m):
+    """How likely a gap this wide between a of n and b of m posts over PASS is when both have the same chance (one-sided,
+    Fisher's exact test). 1.0 when either side has no posts."""
+    if not n or not m: return 1.0
+    if a * m < b * n: a, n, b, m = b, m, a, n
+    hits, total = a + b, n + m
+    return sum(math.comb(hits, k) * math.comb(total - hits, n - k) for k in range(a, min(n, hits) + 1) if n - k <= total - hits) / math.comb(total, n)
+
+
 EXP_MIN, EXP_WIN, EXP_LOSE = 5, 1.3, 0.6      # posts before a verdict; median views against the page's established styles, same lane
 
 
@@ -354,13 +397,22 @@ def experiments(cfg, campaigns):
                 elif ratio >= EXP_WIN: verdict = 'winning'
                 elif ratio <= EXP_LOSE: verdict = 'losing'
                 else: verdict = 'level'
+                # split pages only: where nothing on the page is ever sent on, the medians are all there is
+                hits, rest, m = a.get('over') or 0, sum(b.get('over') or 0 for b in others), sum(b['n'] for b in others)
+                if verdict in ('winning', 'losing') and 0 < hits + rest < a['n'] + m and luck(hits, a['n'], rest, m) > LUCK: verdict = 'level'
+                ph, pn = a.get('peers') or (0, 0)
+                if verdict in ('winning', 'losing') and pn >= EXP_MIN and ph + hits > 0:
+                    better = hits * pn > ph * a['n']
+                    if better != (verdict == 'winning') or luck(hits, a['n'], ph, pn) > LUCK: verdict = 'level'
                 new = (camp, st) in marked or (a.get('first') is not None and a['first'] <= 21)
                 board.setdefault(camp, {})['%s/%s' % (st, lane)] = dict(a, base_views=bv, ratio=None if ratio is None else round(ratio, 2), verdict=verdict, new=new)
-                rows.append('| %s | %s%s | %s | %d | %s | %s | %s | %s | **%s** |' % (camp, st, ' (new)' if new else '', lane, a['n'], a['views'], bv, '-' if ratio is None else '%.2fx' % ratio, a['sends'], verdict))
+                rows.append('| %s | %s%s | %s | %d | %s | %d of %d | %s | %s | %s | **%s** |' % (camp, st, ' (new)' if new else '', lane, a['n'], a['views'], hits, a['n'], bv, '-' if ratio is None else '%.2fx' % ratio, a['sends'], verdict))
     text = ['# Experiments', '', 'Updated by studio/learn.py. Each style against the page\'s other styles in the same lane (median views; trials',
             'against trials). A verdict needs %d posts: winning is %.1fx the others or better, losing %.1fx or worse. (new) = started within' % (EXP_MIN, EXP_WIN, EXP_LOSE),
             '21 days or marked `experiment: true` in nightly.yaml.', '',
-            '| page | style | lane | posts | median views | others | ratio | sends/1k | verdict |', '|---|---|---|---|---|---|---|---|---|'] + (rows or ['| none yet | | | | | | | | |'])
+            '"Sent on" is how many of its posts passed %d views, the line between Instagram\'s first small audience and the next; a winner or loser' % PASS,
+            'has to differ there by more than luck too, also against the page\'s other posts of the same days (pages have good and bad days).', '',
+            '| page | style | lane | posts | median views | sent on | others | ratio | sends/1k | verdict |', '|---|---|---|---|---|---|---|---|---|---|'] + (rows or ['| none yet | | | | | | | | | |'])
     # Inside an experiment: every value of every knob against the style's own median, same lane (the breakdown's `mode`,
     # `look`, `accent`...). Same thresholds; a value the learner has retired says so. The daily review retires losers by
     # hand (nightly.yaml `retire:`) or lets learn.py's own rule do it.

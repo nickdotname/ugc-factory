@@ -45,4 +45,4 @@ def test_a_share_of_a_proven_style_goes_out_as_trials():
     got = [bool(lane(t, {'caption': 'c%d' % k}, {'scene': 'x%d' % k}).get('trial')) for k in range(400)]
     assert 0.2 < sum(got) / len(got) < 0.4                                       # about the share asked for
     assert got == [bool(lane(t, {'caption': 'c%d' % k}, {'scene': 'x%d' % k}).get('trial')) for k in range(400)]   # stable per video
-    assert lane({}, {'a': 1}, {}) == {'a': 1}
+    assert lane({'trial_share': 0}, {'a': 1}, {}) == {'a': 1}                      # 0 keeps a target out of the default share (2026-12-19)

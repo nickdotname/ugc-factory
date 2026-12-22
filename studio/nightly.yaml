@@ -416,7 +416,7 @@ targets:
     # live 2026-12-20 (Dylan: "all these new formats are great let's get them going")
     per_night: 1
     join: 25
-    mix: {grade: {sa: 2}, light: {night: 2}}   # the page's one PS2 look (Dylan 2026-12-17, as listen)
+    mix: {grade: {sa: 1}, light: {night: 1}}   # the page's one PS2 look (Dylan 2026-12-17, as listen)
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
     style: mv
     per_night: 0               # 1 from 2026-11-28 to 12-06; dylancantor23 is 1 a day now (producer), this stock stays bookable
@@ -722,7 +722,7 @@ targets:
     # short 12-14 s (2) or long 35-45 s (1). The renderer takes those seconds from the song itself, starting at the
     # section's start (as illusion_video.py does), so `join` stays 30: it only bounds where a video may START, and a
     # long video is not a 45 s section. campaigns/petri_dish/config.yaml max_duration_sec is 60.
-    per_night: 9               # 2026-12-20 experiments: still winning (2,568.5 vs 1,421, 1.81x, n=56; 5 posts since the raise, posts 1.5-3.7 days old 1,702-11,584), +1. 8 from 2026-12-19 experiments: still winning (2,565 vs 796, 3.22x, n=51; 4 posts since the raise, recent days 2,200-3,200), +1. 7 from 2026-12-18 experiments: still winning (2,565 vs 198, 12.95x, n=47), +1. 5 from 2026-12-17 experiments: winning (2,564 median vs the page's other styles 198, n=42), +1. 4 from 12-06; 2 from 2026-12-02 to 12-06
+    per_night: 5   # 2026-12-21: was 9; the page posts 9 a day now (campaigns/petri_dish/config.yaml). 2026-12-20 experiments: still winning (2,568.5 vs 1,421, 1.81x, n=56; 5 posts since the raise, posts 1.5-3.7 days old 1,702-11,584), +1. 8 from 2026-12-19 experiments: still winning (2,565 vs 796, 3.22x, n=51; 4 posts since the raise, recent days 2,200-3,200), +1. 7 from 2026-12-18 experiments: still winning (2,565 vs 198, 12.95x, n=47), +1. 5 from 2026-12-17 experiments: winning (2,564 median vs the page's other styles 198, n=42), +1. 4 from 12-06; 2 from 2026-12-02 to 12-06
     join: 30
   # 2026-12-14 (Dylan: more formats per account, the way sand garden lifted this one): two finished renderers that were
   # waiting for accounts of their own (docs/brain/ready-pages.md) go on trial here, one a night each. Both are dishes:
@@ -780,11 +780,11 @@ targets:
     # 2026-12-19: the walker (point-light, towards you or away) is the page's lead format by the reference standard measured
     # from the niche's top reels, rebuilt to it (12-17 s, question at 0 s, a flip on a beat 4-5 s in, a closing line;
     # captions/illusion-walker.txt). One slot a night is a walker; one stays the learner's. Take `walker: 1` out to undo.
-    mix: {kind: {'cloud|shadow': 3, ames: 1, walker: 1}}
+    mix: {kind: {'cloud|shadow': 2, ames: 1, walker: 1}}
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
-    per_night: 7               # 2026-12-19 experiments: winning (1,757 vs the trials' 1,088, 1.62x, n=115; the 12-16 dip was motion and is retired), +1. 6 from 2026-12-16: motion retired (7 with three motion on 12-15). 6 from 2026-12-06 (5 before)
+    per_night: 4   # 2026-12-21: was 7; the page posts 9 a day now (campaigns/illusions/config.yaml). 2026-12-19 experiments: winning (1,757 vs the trials' 1,088, 1.62x, n=115; the 12-16 dip was motion and is retired), +1. 6 from 2026-12-16: motion retired (7 with three motion on 12-15). 6 from 2026-12-06 (5 before)
     join: 30
   # 2026-12-14: two finished ready-page renderers on trial on the network's best page, one a night each (captions/depth.txt,
   # captions/angle.txt; campaigns/illusions style_quota). Both are "can you see it?" pictures, the page's own question.
@@ -843,6 +843,7 @@ targets:
     join: 16
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
     style: notes
+    paused: true               # 2026-12-21: page restricted by Instagram (campaigns/notes_app/config.yaml)
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
     join: 12
     retire: {look: [notes], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
