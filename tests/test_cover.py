@@ -123,7 +123,7 @@ def test_topup_sends_the_campaigns_cover_then_the_versions_then_the_videos() -> 
 
 
 def test_a_style_can_have_its_own_cover(monkeypatch) -> None:
-    config = _config(0); config.posting.cover_styles = {"harmo": 6}
+    base = _config(0); config = base.model_copy(update={"posting": base.posting.model_copy(update={"cover_styles": {"harmo": 6.0}})})
     monkeypatch.setattr(cli, "_clip_styles", lambda c: {_item(None).creative: {"hook_01.mp4": "harmo"}})
     assert cli._cover_ms(config, _item(4000), None) == 6000
     monkeypatch.setattr(cli, "_clip_styles", lambda c: {_item(None).creative: {"hook_01.mp4": "mind"}})
