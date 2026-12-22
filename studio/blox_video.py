@@ -228,7 +228,7 @@ def main():
             if os.environ.get('CQ_NEED_VOICE'): sys.exit('blox: no voice (%s)' % exc)
             print('blox: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
     sp, voices, sounds = build(story, tmp, speak, tell)
-    sp['seed'] = seed; sp['scale'] = float(os.environ.get('CQ_BLOX_SCALE') or 0.75); sp['credit'] = '\u266a %s \u2014 %s' % (song.get('title', ''), song.get('artist', 'Close Quarters'))
+    sp['light'] = K.pick('light', ['day', 'gold'], random.Random(seed * 131 + 9)); sp['seed'] = seed; sp['scale'] = float(os.environ.get('CQ_BLOX_SCALE') or 0.75); sp['credit'] = '\u266a %s \u2014 %s' % (song.get('title', ''), song.get('artist', 'Close Quarters'))
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
