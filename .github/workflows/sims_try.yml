@@ -47,15 +47,8 @@ jobs:
               sleep $((i * 3))
             done
           done <<'LIST'
-          downhill|11|fixation|30,52|downhill_dusk|{"peak":"dusk","palette":"neon"}
           sinksort|5|talk|23,45|sinksort_talk|{"palette":"neon"}
+          downhill|11|fixation|30,52|downhill_dusk|{"peak":"dusk","palette":"neon"}
           mazerun|9|suspended|30,52|maze3d_suspended|{"size":"17","palette":"neon"}
-          dominoes|5|talk|23,45|dominoes_talk|{"palette":"spectrum"}
-          fits|5|talk|23,45|fits_africa|{"host":"africa","inks":"pop"}
-          timing|5|talk|30,50|timing_blackout|{"test":"blackout","palette":"night"}
-          timing|6|fixation|30,50|timing_band|{"test":"band","palette":"aurora","crowd":"robots"}
-          timing|7|talk|30,50|timing_catch|{"test":"catch","palette":"night"}
-          fits|6|fixation|30,52|fits_australia|{"host":"australia","inks":"cool"}
-          downhill|5|talk|23,45|downhill_ice|{"peak":"ice","palette":"candy"}
           LIST
           [ $ok = 1 ]
