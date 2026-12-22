@@ -5,7 +5,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'kit'))
 
-DEFAULTS = {'rows': [], 'hit': 4.0, 'tear': 8.0, 'dur': 8.7, 'kicks': [], 'snares': [], 'coins': [], 'night': 'red', 'paper': 'white', 'seed': 1}
+DEFAULTS = {'rows': [], 'hit': 4.0, 'tear': 8.0, 'dur': 8.7, 'kicks': [], 'snares': [], 'coins': [], 'night': 'red', 'paper': 'white', 'seed': 1, 'scale': 0.8}
 
 if __name__ == '__main__':
     import anim
