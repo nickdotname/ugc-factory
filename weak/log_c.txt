@@ -1,0 +1,54 @@
+   skip epilogue-dismissal s09 for mazerun: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for mazerun: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for mazerun: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for mazerun: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for mazerun: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for mazerun: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== algo_races: 1 videos (mazerun)
+ok   recess-rewind_s04_mazerun_546680.mp4
+::error::nightly target algo_races / mazerun crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for sinksort: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for sinksort: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for sinksort: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for sinksort: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for sinksort: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for sinksort: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== algo_races: 1 videos (sinksort)
+ok   myth-of-sisyphus_s08_sinksort_489144.mp4
+::error::nightly target algo_races / sinksort crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for downhill: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for downhill: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for downhill: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for downhill: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for downhill: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for downhill: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== algo_races: 1 videos (downhill)
+ok   epilogue-dismissal_s01_downhill_509328.mp4
+::error::nightly target algo_races / downhill crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
