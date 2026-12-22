@@ -22003,6 +22003,69 @@
     ]
    ],
    "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_wbtsa_a2-2_cutout_366807.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "wbtsa_a2-2",
+   "style": "cutout",
+   "seed": 366807,
+   "window": [
+    152.55,
+    159.41
+   ],
+   "plan": {
+    "hook": "new album. old moves.",
+    "window": [
+     152.55,
+     159.41
+    ],
+    "scenes": [
+     "big",
+     "big",
+     "echo",
+     "big",
+     "echo"
+    ],
+    "people": [
+     "a"
+    ],
+    "footage": [
+     "wbtsa_a2"
+    ],
+    "trial": false
+   },
+   "knobs": {
+    "stage": "big",
+    "palette": "candy",
+    "trip": "split",
+    "outline": "8",
+    "bg": "space",
+    "tone": "duo",
+    "hook": "new album. old moves.",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.79,
+    "bass": 0.51,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "wbtsa_a2"
+   ],
+   "segments": [
+    [
+     "wbtsa_a2",
+     152.55,
+     159.45
+    ]
+   ],
+   "clip": "hook_49.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22451,6 +22514,7 @@
    "hook": [
     "the band, dancing to the band",
     "we danced to our own album",
+    "our album. our living room.",
     "new album. old moves.",
     "none"
    ]

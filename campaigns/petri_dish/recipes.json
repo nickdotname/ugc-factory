@@ -67,7 +67,11 @@
     "azure",
     "clay",
     "lilac",
-    "mint"
+    "mint",
+    "berry",
+    "cocoa",
+    "lagoon",
+    "lava"
    ],
    "bar": [
     "comb",
@@ -76,7 +80,9 @@
    "disturb": [
     "scoop",
     "swirl",
-    "pour"
+    "pour",
+    "stamp",
+    "poke"
    ],
    "line": [
     "top",
@@ -109,6 +115,15 @@
    "length": [
     "short",
     "long"
+   ],
+   "pattern": [
+    "rings",
+    "petals",
+    "star"
+   ],
+   "acts": [
+    "one",
+    "two"
    ]
   },
   "turing": {
@@ -246,6 +261,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "figure": [
+    "lissajous",
+    "rosette",
+    "star"
    ]
   },
   "soapfilm": {
@@ -6759,6 +6779,418 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_satisfy_866617.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 866617,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "material": "mint",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "petals",
+    "act2": null,
+    "turn_s": 4.342,
+    "disturb_at": 0.967,
+    "settle": 0.55,
+    "turns": 10.0,
+    "taken": 244779,
+    "poured": 0,
+    "seconds": 43.43,
+    "worst_at": 2.33,
+    "full_at": 39.57,
+    "hold_from": 41.43,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will the pattern survive this?",
+    "s_per_frame": 0.604,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "long",
+    "material": "mint",
+    "disturb": "scoop",
+    "pattern": "petals",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "prologue",
+   "file": "prologue_s07_satisfy_804531.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "satisfy",
+   "seed": 804531,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "material": "clay",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "star",
+    "act2": null,
+    "turn_s": 4.364,
+    "disturb_at": 1.505,
+    "settle": 0.342,
+    "turns": 3.0,
+    "taken": 244571,
+    "poured": 0,
+    "seconds": 13.1,
+    "worst_at": 2.8,
+    "full_at": 9.73,
+    "hold_from": 11.1,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will the pattern survive this?",
+    "s_per_frame": 0.928,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "clay",
+    "disturb": "scoop",
+    "pattern": "star",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_satisfy_967269.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 967269,
+   "window": [
+    14.21,
+    24.35
+   ],
+   "plan": {
+    "material": "azure",
+    "bar": "tines",
+    "disturb": "pour",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 3.38,
+    "disturb_at": 0.932,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 0,
+    "poured": 150000,
+    "seconds": 13.53,
+    "worst_at": 2.0,
+    "full_at": 9.9,
+    "hold_from": 11.53,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "can it level the pile?",
+    "s_per_frame": 0.939
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "azure",
+    "bar": "tines",
+    "disturb": "pour",
+    "pattern": "rings",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.92,
+    "bass": 0.91,
+    "other": 0.16
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s01_satisfy_589746.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 589746,
+   "window": [
+    12.37,
+    26.35
+   ],
+   "plan": {
+    "material": "lilac",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 3.994,
+    "disturb_at": 0.742,
+    "settle": 0.525,
+    "turns": 3.5,
+    "taken": 275723,
+    "poured": 0,
+    "seconds": 13.97,
+    "worst_at": 1.63,
+    "full_at": 10.13,
+    "hold_from": 11.97,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will the hole close up?",
+    "s_per_frame": 0.915
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "lilac",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.14,
+    "drums": 0.08,
+    "bass": 0.03,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s04_satisfy_54743.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 54743,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "material": "clay",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": 6.069,
+    "turn_s": 6.154,
+    "disturb_at": 1.454,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 275538,
+    "poured": 0,
+    "line": "every scratch smooths out eventually",
+    "s_per_frame": 0.579
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "clay",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "acts": "two",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_turing_143164.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "turing",
+   "seed": 143164,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "maze",
+    "palette": "chalk",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_ebru_822037.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "ebru",
+   "seed": 822037,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "wave",
+    "palette": "forest",
+    "bath": "cream",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "prologue",
+   "file": "prologue_s10_sandart_466671.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "sandart",
+   "seed": 466671,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "palette": "pastel",
+    "figure": "lissajous",
+    "swing_s": 1.091,
+    "drawn_s": 16.7,
+    "line": "every kick leaves a bead in the line",
+    "s_per_frame": 0.465,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pendulum",
+    "palette": "pastel",
+    "figure": "lissajous",
+    "line": "top",
+    "opener": "punch",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s02_soapfilm_45615.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "soapfilm",
+   "seed": 45615,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "puff": "beat",
+    "drain": "slow",
+    "puffs": 14,
+    "pop_at_s": 13.828,
+    "line": "a soap film thinning in real time",
+    "s_per_frame": 0.377,
+    "trial": true
+   },
+   "knobs": {
+    "puff": "beat",
+    "drain": "slow",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -6786,13 +7218,17 @@
     "sisyphus": 2.0
    },
    "material": {
-    "azure": 2.0,
-    "black": 1.0,
-    "clay": 2.0,
+    "azure": 1.0,
+    "berry": 3.0,
+    "black": 0.0,
+    "clay": 1.0,
+    "cocoa": 2.0,
     "foam": 2.0,
-    "lilac": 2.0,
+    "lagoon": 3.0,
+    "lava": 3.0,
+    "lilac": 1.0,
     "mint": 2.0,
-    "pink": 3.0,
+    "pink": 2.0,
     "sand": 4.0
    },
    "bar": {
@@ -6802,7 +7238,9 @@
    "disturb": {
     "scoop": 3.0,
     "swirl": 2.0,
-    "pour": 1.0
+    "pour": 1.0,
+    "stamp": 3.0,
+    "poke": 2.0
    },
    "line": {
     "top": 2.0,
@@ -6815,12 +7253,17 @@
     "none": 1.0
    },
    "progress": {
-    "counter": 5.0,
+    "counter": 1.0,
     "none": 1.0
    },
    "length": {
     "short": 2.0,
     "long": 1.0
+   },
+   "pattern": {
+    "rings": 3.0,
+    "petals": 2.0,
+    "star": 2.0
    }
   },
   "turing": {
@@ -6865,6 +7308,11 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "figure": {
+    "lissajous": 2.0,
+    "rosette": 3.0,
+    "star": 2.0
    }
   },
   "soapfilm": {
@@ -6945,9 +7393,13 @@
    ],
    "material": [
     "azure",
+    "berry",
     "black",
     "clay",
+    "cocoa",
     "foam",
+    "lagoon",
+    "lava",
     "lilac",
     "mint",
     "pink",
@@ -6960,7 +7412,9 @@
    "disturb": [
     "scoop",
     "swirl",
-    "pour"
+    "pour",
+    "stamp",
+    "poke"
    ],
    "line": [
     "top",
@@ -6993,6 +7447,15 @@
    "length": [
     "short",
     "long"
+   ],
+   "pattern": [
+    "rings",
+    "petals",
+    "star"
+   ],
+   "acts": [
+    "one",
+    "two"
    ]
   },
   "turing": {
@@ -7130,6 +7593,11 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "figure": [
+    "lissajous",
+    "rosette",
+    "star"
    ]
   },
   "soapfilm": {

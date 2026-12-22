@@ -23,7 +23,15 @@
     "julia",
     "kaleido",
     "sort",
-    "voronoi"
+    "voronoi",
+    "cat",
+    "city",
+    "eye",
+    "lace",
+    "mandelbrot",
+    "planet",
+    "sunrise",
+    "truchet"
    ],
    "palette": [
     "acid",
@@ -44,7 +52,8 @@
    "opener": [
     "none",
     "peek",
-    "fast"
+    "fast",
+    "live"
    ],
    "credit": [
     "persistent",
@@ -55,6 +64,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "layout": [
+    "editor",
+    "wide"
    ]
   },
   "sides": {
@@ -4724,12 +4737,335 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_bauhaus_458593.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "bauhaus",
+   "seed": 458593,
+   "window": [
+    19.37,
+    25.83
+   ],
+   "plan": {
+    "look": "cylinders",
+    "palette": "swiss",
+    "chars": 115,
+    "lines": 4,
+    "beats": [
+     0.005,
+     15.231
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "cylinders",
+    "palette": "swiss",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.9,
+    "bass": 0.91,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_tinycode_431179.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 431179,
+   "window": [
+    52.75,
+    59.51
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "sunset",
+    "glow": "1.5",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.89,
+    "bass": 0.88,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s02_tinycode_752231.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 752231,
+   "window": [
+    86.97,
+    100.95
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "neon",
+    "glow": "1.0",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.9,
+    "bass": 0.58,
+    "other": 0.5
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_tinycode_793503.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 793503,
+   "window": [
+    97.71,
+    117.83
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "flow",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.52,
+    "bass": 0.49,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_tinycode_902553.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 902553,
+   "window": [
+    64.39,
+    75.25
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "voronoi",
+    "palette": "ice",
+    "glow": "0.6",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.61,
+    "bass": 0.91,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_tinycode_257196.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 257196,
+   "window": [
+    21.65,
+    33.5
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "attractor",
+    "palette": "sunset",
+    "glow": "1.0",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s04_tinycode_736369.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 736369,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "rose",
+    "palette": "acid",
+    "glow": "0.6",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "none",
+    "credit": "both",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "prologue",
+   "file": "prologue_s07_tinycode_145213.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 145213,
+   "window": [
+    149.87,
+    158.6
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "sort",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "fast",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.64,
+    "bass": 0.6,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_tinycode_710679.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 710679,
+   "window": [
+    58.23,
+    68.76
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "tiles",
+    "palette": "acid",
+    "glow": "0.6",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "none",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.7,
+    "bass": 0.79,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
   "tinycode": {
    "program": {
     "attractor": 2.0,
+    "cat": 2.0,
+    "city": 2.0,
+    "eye": 2.0,
     "flow": 2.0,
     "galaxy": 1.0,
     "heart": 2.0,
@@ -4737,9 +5073,12 @@
     "julia": 2.0,
     "kaleido": 2.0,
     "knot": 1.0,
+    "lace": 2.0,
     "lissajous": 1.0,
+    "mandelbrot": 2.0,
     "metaballs": 2.0,
     "orbits": 1.0,
+    "planet": 2.0,
     "plasma": 2.0,
     "ridges": 1.0,
     "rose": 2.0,
@@ -4747,7 +5086,9 @@
     "sort": 2.0,
     "spirograph": 1.0,
     "sunflower": 1.0,
+    "sunrise": 2.0,
     "tiles": 2.0,
+    "truchet": 2.0,
     "tunnel": 2.0,
     "voronoi": 2.0
    },
@@ -4761,6 +5102,10 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "layout": {
+    "editor": 1.0,
+    "wide": 0.0
    }
   },
   "sides": {
@@ -4791,6 +5136,9 @@
   "tinycode": {
    "program": [
     "attractor",
+    "cat",
+    "city",
+    "eye",
     "flow",
     "galaxy",
     "heart",
@@ -4798,9 +5146,12 @@
     "julia",
     "kaleido",
     "knot",
+    "lace",
     "lissajous",
+    "mandelbrot",
     "metaballs",
     "orbits",
+    "planet",
     "plasma",
     "ridges",
     "rose",
@@ -4808,7 +5159,9 @@
     "sort",
     "spirograph",
     "sunflower",
+    "sunrise",
     "tiles",
+    "truchet",
     "tunnel",
     "voronoi"
    ],
@@ -4831,7 +5184,8 @@
    "opener": [
     "none",
     "peek",
-    "fast"
+    "fast",
+    "live"
    ],
    "credit": [
     "persistent",
@@ -4842,6 +5196,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "layout": [
+    "editor",
+    "wide"
    ]
   },
   "sides": {

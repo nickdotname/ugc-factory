@@ -92,7 +92,9 @@
     "bezier",
     "galton",
     "logistic",
-    "ulam"
+    "ulam",
+    "shapes",
+    "roll"
    ],
    "beats": [
     "44",
@@ -190,6 +192,38 @@
     "6",
     "7",
     "8"
+   ],
+   "legs": [
+    "3-4",
+    "2-3",
+    "5-12",
+    "8-15",
+    "1-2",
+    "4-7",
+    "3-5",
+    "6-8"
+   ],
+   "turn": [
+    "pi",
+    "half",
+    "third"
+   ]
+  },
+  "math3d": {
+   "topic": [
+    "hexcut",
+    "third",
+    "cubes",
+    "mobius",
+    "gradient",
+    "shadow",
+    "waves",
+    "hopf",
+    "bend"
+   ],
+   "look": [
+    "ink",
+    "plum"
    ]
   }
  },
@@ -6309,6 +6343,107 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_math3d_386120.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "math3d",
+   "seed": 386120,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 56.156,
+    "t1": 69.966
+   },
+   "knobs": {
+    "topic": "hopf",
+    "look": "plum",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s02-s03_math_216224.mp4",
+   "song": "fixation",
+   "section": "s02-s03",
+   "style": "math",
+   "seed": 216224,
+   "window": [
+    80.3,
+    114.77
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "pythag",
+    "theme": "paper",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "tag",
+    "legs": "3-5",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.87,
+    "bass": 0.64,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_math_860722.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "math",
+   "seed": 860722,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "euler",
+    "theme": "synth",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "1.0",
+    "chip": "pill",
+    "turn": "third",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -6374,7 +6509,9 @@
     "bezier": 2.0,
     "galton": 2.0,
     "logistic": 2.0,
-    "ulam": 2.0
+    "ulam": 2.0,
+    "shapes": 0.0,
+    "roll": 0.0
    },
    "beats": {
     "44": 1.0,
@@ -6389,6 +6526,17 @@
     "heart": 0.0,
     "eyes": 1.0,
     "fission": 1.0
+   },
+   "turn": {
+    "pi": 3.0,
+    "half": 1.0,
+    "third": 1.0
+   }
+  },
+  "math3d": {
+   "look": {
+    "ink": 3.0,
+    "plum": 2.0
    }
   }
  },
@@ -6485,7 +6633,9 @@
     "bezier",
     "galton",
     "logistic",
-    "ulam"
+    "ulam",
+    "shapes",
+    "roll"
    ],
    "beats": [
     "44",
@@ -6583,6 +6733,38 @@
     "6",
     "7",
     "8"
+   ],
+   "legs": [
+    "3-4",
+    "2-3",
+    "5-12",
+    "8-15",
+    "1-2",
+    "4-7",
+    "3-5",
+    "6-8"
+   ],
+   "turn": [
+    "pi",
+    "half",
+    "third"
+   ]
+  },
+  "math3d": {
+   "topic": [
+    "hexcut",
+    "third",
+    "cubes",
+    "mobius",
+    "gradient",
+    "shadow",
+    "waves",
+    "hopf",
+    "bend"
+   ],
+   "look": [
+    "ink",
+    "plum"
    ]
   }
  }

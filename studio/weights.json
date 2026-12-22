@@ -22176,7 +22176,7 @@
      "the pattern repeats every few centimetres, except where the shape is. that one difference is what your eyes turn into depth": [
       1,
       0.95,
-      0.333
+      0.332
      ],
      "the gap is the beam length times the square root of three. from the front it is zero": [
       1,
@@ -22206,7 +22206,7 @@
      "your brain assumes things that touch in the picture touch in space. this one only touches in the picture": [
       1,
       0.92,
-      0.453
+      0.452
      ]
     },
     "knob:ask": {
@@ -22499,7 +22499,7 @@
      "a": [
       1,
       0.92,
-      0.453
+      0.452
      ]
     },
     "knob:palette": {
@@ -25398,7 +25398,7 @@
      "one half at a time, then every beat, then a freeze": [
       1,
       0.87,
-      0.588
+      0.587
      ],
      "the freeze is where you find out who was listening": [
       1,

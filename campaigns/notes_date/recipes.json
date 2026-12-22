@@ -71,7 +71,75 @@
     "d067",
     "d068",
     "d069",
-    "d070"
+    "d070",
+    "d071",
+    "d072",
+    "d073",
+    "d074",
+    "d075",
+    "d076",
+    "d077",
+    "d078",
+    "d079",
+    "d080",
+    "d081",
+    "d082",
+    "d083",
+    "d084",
+    "d085",
+    "d086",
+    "d087",
+    "d088",
+    "d089",
+    "d090",
+    "d091",
+    "d092",
+    "d093",
+    "d094",
+    "d095",
+    "d096",
+    "d097",
+    "d098",
+    "d099",
+    "d100",
+    "d101",
+    "d102",
+    "d103",
+    "d104",
+    "d105",
+    "d106",
+    "d107",
+    "d108",
+    "d109",
+    "d110",
+    "d111",
+    "d112",
+    "d113",
+    "d114",
+    "d115",
+    "d116",
+    "d117",
+    "d118",
+    "d119",
+    "d120",
+    "d121",
+    "d122",
+    "d123",
+    "d124",
+    "d125",
+    "d126",
+    "d127",
+    "d128",
+    "d129",
+    "d130",
+    "d131",
+    "d132",
+    "d133",
+    "d134",
+    "d135",
+    "d136",
+    "d137",
+    "d138"
    ],
    "look": [
     "dusk",
@@ -115,6 +183,44 @@
    "duo": [
     "sticker",
     "none"
+   ]
+  },
+  "punch_date": {
+   "moment": [
+    "talk.2"
+   ],
+   "setup": [
+    "talk.2#1"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "ember",
+    "flamingo",
+    "mauve",
+    "sunset"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
    ]
   }
  },
@@ -680,6 +786,126 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s02_notes_date_646562.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "notes_date",
+   "seed": 646562,
+   "window": [
+    53.05,
+    60.92
+   ],
+   "plan": {
+    "caption": "he \"doesn't do sleepovers\"",
+    "kind": "two-beat",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d112",
+    "kind": "two-beat",
+    "look": "sunset",
+    "ink": "black",
+    "face": "strong",
+    "set": "block",
+    "duo": "none",
+    "paper": "lime",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.86,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_notes_date_979271.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "notes_date",
+   "seed": 979271,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "caption": "things he left at my place:",
+    "kind": "list"
+   },
+   "knobs": {
+    "line": "d077",
+    "kind": "list",
+    "look": "mauve",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s05_punch_date_111434.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "punch_date",
+   "seed": 111434,
+   "window": [
+    103.801,
+    110.49
+   ],
+   "plan": {
+    "caption": "him, reading my \"can you call me real quick\"",
+    "kind": "statement",
+    "t0": 103.801,
+    "t1": 110.49,
+    "cue": 2.86,
+    "hit": 106.661,
+    "moment": "talk.2",
+    "line": "talk to her it feels just like a trap",
+    "explicit": false,
+    "page": "date",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "talk.2",
+    "setup": "talk.2#1",
+    "kind": "statement",
+    "look": "sunset",
+    "ink": "black",
+    "face": "round",
+    "set": "card",
+    "react": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
@@ -689,50 +915,94 @@
     "d002",
     "d003",
     "d005",
-    "d006",
     "d008",
     "d009",
     "d010",
     "d011",
     "d012",
     "d015",
-    "d017",
-    "d018",
-    "d019",
-    "d020",
-    "d021",
-    "d022",
-    "d023",
-    "d025",
     "d026",
     "d027",
     "d028",
     "d031",
     "d032",
     "d034",
-    "d035",
     "d036",
-    "d041",
     "d043",
     "d044",
-    "d049",
-    "d051",
-    "d052",
-    "d054",
     "d055",
-    "d058",
-    "d059",
-    "d060",
-    "d061",
-    "d062",
     "d063",
     "d064",
-    "d065",
     "d066",
     "d067",
-    "d068",
-    "d069",
-    "d070"
+    "d071",
+    "d072",
+    "d073",
+    "d074",
+    "d075",
+    "d076",
+    "d077",
+    "d078",
+    "d079",
+    "d080",
+    "d081",
+    "d082",
+    "d083",
+    "d084",
+    "d085",
+    "d086",
+    "d087",
+    "d088",
+    "d089",
+    "d090",
+    "d091",
+    "d092",
+    "d093",
+    "d094",
+    "d095",
+    "d096",
+    "d097",
+    "d098",
+    "d099",
+    "d100",
+    "d101",
+    "d102",
+    "d103",
+    "d104",
+    "d105",
+    "d106",
+    "d107",
+    "d108",
+    "d109",
+    "d110",
+    "d111",
+    "d112",
+    "d113",
+    "d114",
+    "d115",
+    "d116",
+    "d117",
+    "d118",
+    "d119",
+    "d120",
+    "d121",
+    "d122",
+    "d123",
+    "d124",
+    "d125",
+    "d126",
+    "d127",
+    "d128",
+    "d129",
+    "d130",
+    "d131",
+    "d132",
+    "d133",
+    "d134",
+    "d135",
+    "d136",
+    "d137",
+    "d138"
    ],
    "kind": [
     "song",
@@ -774,6 +1044,44 @@
     "sticker",
     "none"
    ]
+  },
+  "punch_date": {
+   "moment": [
+    "talk.2"
+   ],
+   "setup": [
+    "talk.2#1"
+   ],
+   "kind": [
+    "pov",
+    "reply",
+    "me",
+    "list",
+    "statement"
+   ],
+   "look": [
+    "ember",
+    "flamingo",
+    "mauve",
+    "sunset"
+   ],
+   "ink": [
+    "black",
+    "white"
+   ],
+   "face": [
+    "round",
+    "strong"
+   ],
+   "set": [
+    "card",
+    "block"
+   ],
+   "react": [
+    "lyric",
+    "none",
+    "punch"
+   ]
   }
  },
  "odds": {
@@ -806,6 +1114,31 @@
    "duo": {
     "sticker": 0.0,
     "none": 1.0
+   }
+  },
+  "punch_date": {
+   "look": {
+    "ember": 2.0,
+    "flamingo": 2.0,
+    "mauve": 2.0,
+    "sunset": 3.0
+   },
+   "ink": {
+    "black": 1.0,
+    "white": 3.0
+   },
+   "face": {
+    "round": 2.0,
+    "strong": 2.0
+   },
+   "set": {
+    "card": 2.0,
+    "block": 1.0
+   },
+   "react": {
+    "lyric": 1.0,
+    "none": 1.0,
+    "punch": 2.0
    }
   }
  }

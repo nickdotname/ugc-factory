@@ -23844,6 +23844,282 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_producer_89548.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "producer",
+   "seed": 89548,
+   "window": [
+    44.33,
+    56.16
+   ],
+   "plan": {
+    "story": "build",
+    "first": "Drums",
+    "steps": [
+     [
+      44.33,
+      [
+       "Drums"
+      ],
+      "DRUMS ONLY"
+     ],
+     [
+      47.293,
+      [
+       "Bass",
+       "Drums"
+      ],
+      "+ BASS"
+     ],
+     [
+      48.774,
+      [
+       "Bass",
+       "Drums",
+       "Other"
+      ],
+      "+ INSTRUMENTS"
+     ],
+     [
+      50.256,
+      [
+       "Bass",
+       "Drums",
+       "Other",
+       "Vocals"
+      ],
+      "FULL MIX"
+     ]
+    ],
+    "drop": 50.256,
+    "line": "the beat on its own, then everything",
+    "look": "tracks",
+    "pal": [
+     [
+      150,
+      255,
+      180
+     ],
+     [
+      255,
+      150,
+      80
+     ],
+     [
+      120,
+      190,
+      255
+     ],
+     [
+      240,
+      230,
+      120
+     ]
+    ],
+    "bg": [
+     12,
+     13,
+     17
+    ],
+    "punch": 0.03,
+    "caption": "montserrat",
+    "segs": [
+     [
+      44.33,
+      [
+       null,
+       110
+      ],
+      0,
+      []
+     ]
+    ],
+    "hook": "the beat on its own, then everything",
+    "hook_angle": "story",
+    "hook_mode": "story",
+    "faces": true,
+    "face_block": 5,
+    "trial": true
+   },
+   "knobs": {
+    "story": "build",
+    "colours": "2",
+    "first": "Drums",
+    "look": "tracks",
+    "punch": "0.03",
+    "caption": "montserrat",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.77,
+    "other": 0.66
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_sides_967002.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "sides",
+   "seed": 967002,
+   "window": [
+    79.53,
+    88.3
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus: pick a side.",
+    "window": [
+     80.9,
+     109.11
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      52
+     ],
+     [
+      "left",
+      52,
+      212
+     ],
+     [
+      "right",
+      212,
+      370
+     ],
+     [
+      "swap2",
+      370,
+      475
+     ],
+     [
+      "swap1",
+      475,
+      528
+     ],
+     [
+      "count",
+      528,
+      582
+     ],
+     [
+      "all",
+      582,
+      846
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 3.6,
+     "bass": 8.0
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "fretboard",
+    "palette": "neon",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.8,
+    "bass": 0.63,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_breakdown_672486.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "breakdown",
+   "seed": 672486,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus, taken down to one part.",
+    "window": [
+     42.05,
+     59.68
+    ],
+    "parts": [
+     "VOCALS",
+     "DRUMS"
+    ],
+    "hits": "stems",
+    "mode": "strip",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      3.53
+     ],
+     [
+      "NO VOCALS",
+      3.53,
+      7.03
+     ],
+     [
+      "DRUMS",
+      7.03,
+      10.6
+     ],
+     [
+      "FULL MIX",
+      10.6,
+      17.6
+     ]
+    ],
+    "lift_db": {
+     "G1": -0.9,
+     "G2": 2.3
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "mint",
+    "look": "bedroom",
+    "order": "drums-bass-vocals",
+    "mode": "strip",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -23899,6 +24175,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "look": [
+    "tracks",
+    "zoom"
    ]
   },
   "mv": {
@@ -24070,6 +24350,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "look": [
+    "tracks",
+    "zoom"
    ]
   },
   "mv": {
@@ -24127,9 +24411,9 @@
     "sprouts"
    ],
    "palette": [
-    "coral",
-    "ember",
-    "gold"
+    "dusk",
+    "neon",
+    "stage"
    ],
    "egg": [
     "right",
