@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T11:35:04.849772Z",
+  "generated_at": "2026-12-22T17:24:09.788296Z",
   "items": [
     {
       "id": "9323cb51-e1ea-44df-aa45-1820af84e404",
@@ -414,6 +414,51 @@
       "posts": [],
       "captions": {
         "instagram": "the same 20 seconds of Myth of Sisyphus, with everything but one part taken away\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8a0e5b55-a965-43d3-ace8-e71f90ffa669",
+      "scheduled_for": "2026-12-23T19:50:00-05:00",
+      "rendered_at": "2026-12-22T17:24:09.788296Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-22/8a0e5b55-a965-43d3-ace8-e71f90ffa669.mp4",
+      "caption": "the moment it all plays together\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_25.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.421,
+        "anchor_y": 0.348,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {
+        "instagram": "the moment it all plays together\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",
