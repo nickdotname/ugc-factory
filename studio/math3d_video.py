@@ -48,7 +48,7 @@ TOPICS = {
                    tex=r'$(X,Y)=\dfrac{2}{1-z}\,(x,y)$', note='stereographic projection: shapes bend, angles do not'),
     'waves': dict(hook='can you build a cube out of waves?', says=['one wave each way: a hill', 'add faster, smaller waves', 'and the sides stand up'],
                   tex=r'$\dfrac{1}{2}+\dfrac{2}{\pi}\left(\cos x-\dfrac{\cos 3x}{3}+\dfrac{\cos 5x}{5}-\cdots\right)$', note='this sum in x, times the same sum in y'),
-    'hopf': dict(hook='none of these circles touch. all are linked', says=['take any two: linked, once', 'a ring of them makes a doughnut', 'keep adding: they fill space'],
+    'hopf': dict(hook='no two of these touch. all are linked', says=['take any two: linked, once', 'a ring of them makes a doughnut', 'keep adding: they fill space'],
                  tex=r'$S^1\ \to\ S^3\ \to\ S^2$', note='the Hopf fibration: one circle for each point of a ball'),
     'bend': dict(hook='a spiral ramp is a tunnel in disguise', says=['measure two lines on it', 'now bend it', 'nothing stretched'],
                  tex=r'$\mathbf{x}_\theta=\cos\theta\ \mathbf{h}+\sin\theta\ \mathbf{c}$', note='h a helicoid, c a catenoid: both are soap films'),
