@@ -1,0 +1,603 @@
+# Lines taken off the text pages (2026-12-22): they failed "would a 20-year-old send this to one specific friend?".
+# Kept so an id in recipes.json can still be read back. Not a bank: nothing draws from this file. `id`, then the line.
+---
+h001
+i said "i'm fine" so convincingly that now i have to actually be fine
+---
+h003
+i don't need a man i need someone to hold the bag while i try things on
+---
+h010
+i want a love like the one i made up in my head before i fell asleep
+---
+h015
+i'm the friend who says "send me the address" and then calls you from the parking lot anyway
+---
+h017
+i'm not a picky eater i just know exactly what i want and it's never on the menu
+---
+h022
+i will cancel plans to stay home and then get sad that i'm home
+---
+h031
+i need a friend who says "let's go" before i finish the sentence
+---
+h032
+my mom calling me by my full name from the other room is still the scariest sound i know
+---
+h034
+"we should hang out soon" is the most beautiful lie two girls can tell each other
+---
+h039
+told myself i'd go to bed early and then learned the entire history of a royal family
+---
+h041
+he asked what i'm doing later like i don't have a skincare routine and a show to finish
+---
+h075
+"we should hang out soon" is the fifth time we've said it this year. this is me naming a real date
+---
+h076
+the group chat has had "wine night?" pinned since march. i'm calling it. friday
+---
+m006
+she said "you never listen" or something like that
+---
+m012
+the gym was closed so i ate a whole pizza out of respect
+---
+m015
+a man will stand in front of an open fridge for ten minutes and close it with nothing
+---
+m016
+one compliment on my shoes and i'm thinking about it for three business days
+---
+m022
+me pretending i know what the mechanic is talking about: yeah that makes sense
+---
+m024
+i peaked when i parallel parked on the first try with people watching
+---
+m025
+if a girl laughs at my joke i'm telling it again in case she missed it
+---
+m031
+bro said "trust me" and that's how we ended up here
+---
+m038
+bro got a haircut and became a different person. the personality got shorter too
+---
+m042
+when the food arrives and nobody talks: the most peaceful moment men experience
+---
+m046
+i said i'd be there in 10 and i haven't found my keys yet
+---
+m049
+me: i'm staying in tonight
+
+her: "you up?"
+
+me: i was never down
+---
+m050
+my rizz is just making eye contact and immediately looking at my shoes
+---
+m054
+she wants a man who can cook, clean and commit. i can cook
+---
+m056
+"one drink" said the man who is now giving a speech at a stranger's birthday
+---
+m058
+nothing hits like a girl who laughs at your joke and then makes a dirtier one
+---
+m060
+she called me "baby" by accident and i've been planning the wedding ever since
+---
+m063
+bro said he's "talking to someone" which means he liked one photo and is now in love
+---
+m067
+she said "you're cute" and i didn't sleep for three days
+---
+m069
+landed a kickflip once in 2019 and i've been chasing that feeling ever since
+---
+m070
+my mom: "be careful"
+
+me, about to jump 7 stairs i've never seen before: absolutely
+---
+m073
+the security guard is the final boss of every good spot
+---
+m075
+she asked where i see myself in 5 years and i said "hopefully still able to ollie"
+---
+m078
+bro took 47 tries and then landed it while no one was filming
+---
+m083
+4 hours at the park, 3 tricks, 1 bruise the shape of a country. great day
+---
+m085
+skating at 1am because the parking lot is finally empty and so is my brain
+---
+m089
+bros will say "one more try" and then take nine
+---
+m095
+yo bro you got a charger?
+---
+m096
+u said "on my way" 40 minutes ago
+
+the skatepark is 4 minutes away
+
+40 - 4 = you're still in bed
+---
+m097
+horrifying fact:
+
+people in the 1800s had to skate without wheels
+---
+m100
+i don't use capital letters because my thumbs are tired from pushing
+---
+m102
+when i was 8 i thought skaters were cool. now i'm 21 and i know we are just guys with bad knees
+---
+m103
+my girl: "you'll get hurt"
+
+me 4 seconds later: correct
+---
+m106
+bro landed one trick and started talking about sponsors
+---
+d001
+we've been cracking for 3 months and he still spells my name wrong
+---
+d002
+he said "come over" and i was already in the uber
+---
+d003
+my bop era was supposed to be a phase. it's been 2 years
+---
+d005
+he's not my boyfriend he's just my 2am customer service line
+---
+d008
+i told him to text me when he gets home and he never left
+---
+d009
+ran it back with my ex and now i owe my friends an apology and $20
+---
+d010
+the link was mid but the breakfast after was 10/10
+---
+d011
+i said one drink. i woke up in a different zip code
+---
+d012
+me deleting his number for the 4th time this month
+---
+d013
+he's a 2 but he's a 2 who shows up at 1am with tacos
+---
+d015
+he asked what i'm looking for and i said "tonight"
+---
+d024
+he likes my posts like he hasn't seen everything already
+---
+d026
+just saw my roster and honestly i need to make some trades
+---
+d027
+the best part of the hookup was the 4 minutes i spent looking for my other earring
+---
+d031
+he kissed my forehead and i got scared he wanted to meet my parents
+---
+d032
+we hooked up once and now he thinks he can like my stories
+---
+d033
+my therapist said stop going back. my ex said come over. guess who's more convincing
+---
+d034
+the group chat when i say "don't judge me": ok who did you crack
+---
+d036
+dated a guy for his apartment. the apartment was the best part
+---
+d037
+if he's spending the night he's leaving with a toothbrush and an attitude
+---
+d043
+girls night ended with 3 of us in a stranger's kitchen eating cereal
+---
+d044
+my friends rate my links like it's a restaurant review
+---
+d046
+his room smelled like axe and bad decisions and i loved it
+---
+d048
+we're exclusive in the sense that neither of us has asked
+---
+d055
+not me checking if my situationship watched my story while he's in my bed
+---
+d063
+you hit me with "haha" and i've been drafting a reply since tuesday. this is the reply
+---
+d064
+to the friend who said "don't text him": i didn't. i sent him this. that's different. legally
+---
+d067
+if you leave before i wake up again i'm keeping the hoodie. these are the terms and conditions
+---
+c005
+went to a frat party for the free drinks and left with a guy named either kyle or kevin
+---
+c010
+group project went from zoom call to cracking real quick
+---
+c014
+i hooked up with my TA's roommate so i feel like i should get extra credit
+---
+c015
+"just one drink" at the darty
+
+3 hours later, i'm doing a keg stand in a stranger's backyard
+---
+c016
+he said come over to study and we did not open a single book
+---
+c018
+me telling my mom i'm at the library with a man's hoodie on
+---
+c019
+every dorm has that one couple you can hear through 3 floors
+---
+c022
+the RA asked if everything's ok in our room. ma'am no
+---
+c025
+i'm not saying the party was crazy but someone's mattress ended up on the roof
+---
+c026
+he texted "wyd" during my final and honestly i considered it
+---
+c027
+the library 3rd floor is not for studying and everyone knows it
+---
+c029
+we met at a party, hooked up, and now we sit next to each other in organic chemistry
+---
+c034
+the parking ticket was the most committed thing anyone did for me this semester
+---
+c036
+"come to the pregame" is how every bad story i have starts
+---
+c043
+my professor said office hours are for questions. the question: why did i drink on a tuesday
+---
+c051
+the dining hall omelet guy knows more about my love life than my mom
+---
+c052
+thanksgiving break: lying to my family about everything i did since august
+---
+c057
+group project: you did the slides, i did the talking, he said "looks good". we got an a. nobody learned anything
+---
+c061
+laundry day is the only day i look like i have my life together, because i'm wearing the last clean thing
+---
+c062
+to the one who still sits next to me in orgo after everything: we're adults. pass the notes
+---
+n003
+we're not dating we just know each other's class schedules and sleep schedules and passwords
+---
+n004
+"what are we" is crazy when i don't even know what i'm having for dinner
+---
+n005
+i don't have a type i have a pattern and it's getting embarrassing
+---
+n006
+the situationship ended and i still have to see their mutuals like nothing happened
+---
+n007
+normalize saying "i'll be there in 5" from your bed with the lights off
+---
+n008
+i'm in my healing era
+
+(i muted their story)
+---
+n009
+my ex watching my story from their friend's account like i can't count
+---
+n013
+my professor said "this should take 20 minutes"
+
+who is "this" and who is taking it
+---
+n015
+due at 11:59 means i start at 11:07 and meet god at 11:58
+---
+n016
+i'm not late i'm on the scenic route of my own decisions
+---
+n017
+my bank account said "be so serious right now"
+---
+n018
+i need a nap, a hug, and $4,000
+
+in no particular order
+---
+n019
+i don't want a relationship i want someone to send me songs and leave me alone
+---
+n020
+being the funny friend is crazy because who is checking on the comedian
+---
+n023
+my love language is making you a playlist and then being weird about it
+---
+n024
+deleted the app. redownloaded the app. the cycle continues
+---
+n025
+started the semester with a planner
+
+ending it with a prayer
+---
+n026
+i am one minor inconvenience away from dropping out and becoming a lighthouse keeper
+---
+n028
+they left me on delivered so i left the country
+
+(emotionally)
+---
+n029
+if you see me being normal about it no you didn't
+---
+n030
+things i said i'd do this semester:
+- sleep
+- go to office hours
+- not text them
+
+0 for 3
+---
+n031
+how to get over someone:
+- delete the pictures
+- block the number
+- hear one song
+- start over
+---
+n032
+red flags i ignored because they had good music taste:
+
+- all of them
+---
+n033
+my week:
+- mon: locked in
+- tue: locked in
+- wed: one text
+- thu: unlocked
+---
+n034
+being in a band is easy:
+- write the song
+- record the song
+- argue about the snare for 6 weeks
+- release it and refresh
+---
+n038
+forget my ex
+
+i still think about
+
+the group project where i did everything
+---
+n039
+people talk about love
+
+nobody talks about
+
+hearing your alarm sound in public
+---
+n040
+"you've changed"
+
+thank you i was terrible
+---
+n042
+"it's not that deep"
+
+i live at the bottom of the ocean
+---
+n043
+"just be yourself"
+
+that's how we got here
+---
+n045
+i'm not ignoring your text i'm bouncing a mix and it's emotional
+---
+n046
+my situationship knows every lyric and none of my feelings
+---
+n047
+whoever is playing bass on this owes me an apology
+---
+n048
+this song came on and i forgave someone who didn't ask
+---
+n049
+i sent this song instead of saying how i feel
+
+again
+---
+n050
+me explaining that the song isn't about them
+
+(it's about them)
+---
+n051
+if this song is playing i'm either healed or about to make a mistake
+---
+n052
+put this on and suddenly i'm the main character in a movie about doing laundry
+---
+n053
+sent them this song
+
+they said "nice"
+
+we're over
+---
+n054
+office hours are just speed dating for people who didn't do the reading
+---
+n057
+i pay tuition to teach myself from a video at 2x speed
+---
+n058
+the library at 2am is a personality test and i'm failing
+---
+n059
+"we'll go over it in class" was a lie and we both knew
+---
+n060
+my degree is in getting an extension
+---
+n062
+finals week me and regular me have never met
+---
+n063
+i said "i work better under pressure"
+
+the pressure is here
+
+it's just pressure
+---
+n064
+attendance is mandatory but so is my nap
+---
+n065
+the 8am class and i have agreed to see other people
+---
+n066
+they said "i'm not ready for a relationship" and then got ready immediately
+
+with someone else
+---
+n067
+"i'm bad at texting"
+
+ok but you're good at posting
+---
+n069
+we matched energies and both gave nothing
+---
+n070
+i want to be mysterious but i tell everyone everything immediately
+---
+n071
+every time i say "i'm done" a sequel gets announced
+---
+n072
+my friends: don't text them
+
+me: ok
+
+(the text was already sent)
+---
+n073
+i'm not jealous i'm just curious in a way that ruins my day
+---
+n074
+situationship anniversary:
+
+8 months of "let's not put a label on it"
+---
+n076
+not over it
+
+just quieter about it
+---
+n077
+i forgive but my notes app doesn't
+---
+n078
+my notes app at 3am is either a grocery list or a confession
+
+no in between
+---
+n080
+falling for someone's music taste before i fall for them
+---
+n081
+i got ready for the party and the party was me taking pictures in my room
+---
+n082
+i'm a lot. but i'm a lot of fun
+---
+n083
+i flirt like i'm going to die tomorrow and text back like i died yesterday
+---
+n084
+kissing someone with great music taste is a religious experience. that's all i'm saying
+---
+n085
+his hands, his voice, his playlist. i'm not okay
+---
+n086
+you're the friend i send songs to at 2am and never explain. this is one of them
+---
+n087
+the group chat has 3 people who talk and 5 who just react. you know which one you are
+---
+n089
+i rehearsed the whole conversation. you just said "hey" and i forgot all of it
+---
+n090
+if you got this with no caption, it's about us and i'm not elaborating
+---
+n091
+you say "5 minutes away" from your bed. i say "take your time" from the parking lot. balance
+---
+n092
+the song isn't about you
+
+(the second verse is about you)
+---
+n093
+my notes app has a list called "things to say to you". the song does it better
+---
+n094
+we don't talk anymore but if this came on in a store i'd still think you'd like it
+---
+n095
+you're not getting a text. you're getting this. that's worse and we both know it
+---
+n061
+group project roles:
+- the one who does it
+- the one who formats it
+- the one who says "looks good"
+- the ghost
