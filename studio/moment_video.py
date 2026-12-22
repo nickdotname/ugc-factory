@@ -164,7 +164,7 @@ def takes(place, second, total, cd=17.0, rng=None):
     r = rng or random.Random(1); f = lambda t: round(t * 30) / 30
     a, b, c, d = 0.0, f(6.2), f(10.9), f(cd - 0.1)
     look = r.choice(['low', 'wide']); side = r.choice(['dutch', 'face'])
-    out = [dict(place=place, at=a, end=b, inner=4.3, on=.5, geo=.12, box=1, cuts=[[0, 'npc' if place != 'home' else 'low'], [1.5, look], [3.1, 'face'], [4.6, 'pov']]),
+    out = [dict(place=place, at=a, end=b, inner=4.3, on=.5, geo=.12, box=1, cuts=[[0, 'npc' if place != 'home' else 'low'], [1.5, look], [3.1, 'face'], [4.6, 'dutch']]      # pov came out as a brown blur),
            dict(place=second, at=b, end=c, inner=3.3, on=.75, geo=.35, guest=place, cuts=[[0, 'wide'], [1.4, 'guest'], [2.8, side], [3.8, 'npc']]),
            dict(place=place, at=c, end=d, inner=5.0, on=.6, geo=.2, giant=1, t3=5.0 + (d - c) - 1.5, cuts=[[0, 'giant'], [2.0, 'giantface'], [3.4, 'doll']]),
            dict(place=place, at=d, end=f(total), inner=1.0, on=0.0, geo=0.0, calm=1, cuts=[[0, 'wide'], [min(2.4, (total - d) / 2), 'face']])]
