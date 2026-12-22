@@ -617,7 +617,7 @@ targets:
     # programs, and every video that draws one of them goes out as a trial reel (shown to non-followers, joins the
     # profile by itself if it does well: nightly.py `lane`). Take a program off the `trial` list once its numbers say
     # it belongs with the winners; put the next new ones on it.
-    mix: {program: {'seeds|plasma|tiles|metaballs': 2, 'julia|voronoi|kaleido|flow|sort|heart': 2}}
+    mix: {program: {'seeds|plasma|tiles|metaballs': 2, 'julia|voronoi|kaleido|flow|sort|heart': 2}, opener: {live: 5}}   # live 2026-12-21: five of the eight open on the running picture, three stay the learner's to compare with
     trial: {program: [julia, voronoi, kaleido, flow, sort, heart]}
     # nightly.py window_of now caps the no-repeat window at live programs - per_night, so several a night
     # no longer collapses to one (the reason this was 2).
