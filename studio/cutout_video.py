@@ -283,10 +283,10 @@ class Video:
             im = self.cut(sc['who'], T)
             if im: self.place(canvas, im, W / 2 + 60 + dx, H * 0.95 + dy * 0.4, H * (0.82 + 0.05 * bounce) * sz, rot=rot * 0.6, sx=sx, sy=sy)
         elif kind == 'grid':
-            nb = int((T - sc['t0']) / self.spb) + 1; cells = [(c, r_) for r_ in range(3) for c in range(2)][:min(6, 2 + 2 * nb)]   # four at once, not two small figures on an empty ground
+            nb = int((T - sc['t0']) / self.spb) + 1; cells = [(c, r_) for r_ in range(3) for c in range(3)][:min(9, 3 + 3 * nb)]   # two rows at once; since 2026-12-21 a wall of nine shoulder to shoulder (it was six small figures with the ground showing round them)
             for n_, (c, r_) in enumerate(cells):
                 im = self.cut(sc['who'], T - 0.05 * n_, tint=(sc['tint'] + n_) % len(TINTS), width=6)
-                if im: self.place(canvas, im, W * (0.27 + 0.46 * c), H * (0.47 + 0.26 * r_), H * 0.25 * (1 + 0.08 * bounce))
+                if im: self.place(canvas, im, W * (0.17 + 0.33 * c), H * (0.52 + 0.24 * r_), H * 0.35 * (1 + 0.08 * bounce))
         else:                                                                          # duo
             a_, b_ = (sc['others'] + sc['others'])[:2]
             if kb % 2: a_, b_ = b_, a_

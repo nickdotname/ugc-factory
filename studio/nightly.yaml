@@ -428,8 +428,8 @@ targets:
     per_night: 1
     join: 12
   - campaign: nick_studio   # 2026-12-21: a cartoon skit of the hat duo (studio/skit_video.py), after the reels that travel for bands: a problem
-    style: skit             # on frame 0, a reaction by 2 s, the sung line as the answer. Paused until Dylan has seen the sample. Three
-    paused: true            # scripts so far (studio/skits.py): write more before it runs nightly, or it repeats within the week.
+    style: skit             # on frame 0, a reaction by 2 s, the sung line as the answer. Paused until Dylan has seen the sample.
+    paused: true            # 18 scripts (studio/skits.py). Live: this + receipt, and `type` and `sides` on this page go to per_night 0.
     per_night: 1
     join: 12
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
