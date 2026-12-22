@@ -7,8 +7,8 @@ Four lanes, the same number of steps each (a step: one polygon doubling, one ter
   Nilakantha    3 + 4/(2*3*4) - 4/(4*5*6) + ... : 3.14159 for good from term 46.
   Leibniz       4 - 4/3 + 4/5 - ... : still 3.1 something at the end (it needs ~200,000 terms).
   darts         random darts in a square: 4 x the share inside the quarter circle; wobbles, never settles.
-A lane "has" 3.14159 when its estimate rounds to it and stays there; every number on screen is computed. The tick
-rate is set so Nilakantha lands on a bar line (beat 16 of 24, 28 of 44); Archimedes is in first well before; at
+A lane "has" 3.14159 when its estimate rounds to it and stays there; every number on screen is computed. The clock
+speeds up, for all four alike: Archimedes lands half way, Nilakantha on a bar line (beat 16 of 24, 28 of 44); at
 the end the two that never got there show where they are and what they would need. Loops into frame 0 (24 beats).
 """
 import sys, os, math, random
@@ -68,16 +68,21 @@ def first_stable(seq):
 STEPS = 400
 TR = traces(STEPS)
 FIRST = {nm: first_stable(TR[nm]) for nm in NAMES}                     # archimedes 8, nilakantha 46, others None
-RATE = FIRST['nilakantha'] / (NILA_AT - RACE0)                          # steps a beat, the same in every lane
-FIN = {nm: (RACE0 + FIRST[nm] / RATE if FIRST[nm] is not None else None) for nm in NAMES}
+# The clock speeds up, the same in every lane, so the 8th step lands half way (at a steady rate Archimedes won a beat after GO
+# and the other seven tenths of the race had no question left in it, 2026-12-21): steps done at u = 0..1 of the race are
+# N ((1 + SPEED)^u - 1) / SPEED, which is N at u = 1 and FIRST[archimedes] at u = 0.5.
+_N = FIRST['nilakantha']; SPEED = (_N / FIRST['archimedes'] - 1) ** 2 - 1
+def step_at_u(u): return _N * ((1 + SPEED) ** u - 1) / SPEED
+def beat_of_step(n): return RACE0 + (NILA_AT - RACE0) * math.log(1 + SPEED * n / _N) / math.log(1 + SPEED)
+FIN = {nm: (beat_of_step(FIRST[nm]) if FIRST[nm] is not None else None) for nm in NAMES}
 PLACE = {nm: k + 1 for k, nm in enumerate(sorted([n for n in NAMES if FIN[n]], key=lambda n: FIN[n]))}
-LAST_STEP = int((OVER - RACE0) * RATE)
+LAST_STEP = int(step_at_u((OVER - RACE0) / (NILA_AT - RACE0)))
 HITS = {round(FIN[nm] * 2) / 2: 0.7 for nm in NAMES if FIN[nm]}; HITS.update({RACE0: 0.9})
 LANE_Y0, LANE_H, GAP = 468, 236, 14
 COL = {nm: c for nm, c in zip(NAMES, (ST.a, ST.b, ST.c, ST.d))}
 
 
-def steps_at(kb): return 0 if kb < RACE0 else min(STEPS, int((kb - RACE0) * RATE))
+def steps_at(kb): return 0 if kb < RACE0 else min(STEPS, int(step_at_u((kb - RACE0) / (NILA_AT - RACE0)) + 1e-6))
 
 
 def digits(c, x, cx, cy, col, size, done):
@@ -160,7 +165,7 @@ def frame(i):
                 ('(it needs about 200,000)', ST.muted, 38, INTER),
                 ('darts: %.5f after %s' % (TR['darts'][n], f'{20 * n:,}'), COL['darts'], 42, FONT)]
         for j, (s, col, sz, fnt) in enumerate(rows):
-            e = float(ease_back((k - OVER - 0.3 - 0.4 * j) / 0.4)); paste(c, text(s, F(fnt, sz), col, stroke=3 if fnt == FONT else 0), W / 2, 760 + 104 * j, e, min(1, e))
+            e = float(ease_back((k - OVER - 0.3 - 0.4 * j) / 0.4)); paste(c, text(s, F(fnt, sz), col, stroke=3 if fnt == FONT and not ST.light else 0), W / 2, 760 + 104 * j, e, min(1, e))
     amp, ph = shake_at(k, HITS, ST)
     o = finish(c, k, amp, ph, 1 + 0.008 * kick, W / 2, H / 2, ST)
     return overlay_fixed(o, ST, k, CL.beats, CREDIT)

@@ -1043,20 +1043,66 @@ Looked at and left alone: marble (8,192 one-cell marbles), smoke (already has it
 ## tubes (physics.bounce.lab, 2026-12-19)
 `studio/tubes_video.py` + `studio/animkit/skills/marble/tubes.html`. After @marblemusic4d's First Note Challenge. A red-and-white marble bounces down and back and forth through dark metal tubes; each hit lights a tube (rainbow, neon or warm) on a melody note of the song, read from the vocal stem (else the lead stem) with pyin, octave slips folded; a beat fills rests over 1.5 beats. Sound: the song alone (no piano, Dylan). Frame one: 'This marble plays “<song>”'; a note counter; the credit. Knobs: palette, turns (zigzag | wander). 12-18 s, trial lane.
 
+## The 2026-12-21 sims review: track, duel, stopit, tests8, races, and two new formats
+- **track** (earth.data.live) has a `subject`: ISS, Hubble, Tiangong, both stations at once, Landsat 9, Michibiki (a figure
+  8), the point under the noon sun through a year (computed), the north magnetic pole 1590-2025 (NOAA NCEI,
+  `studio/data/north_pole.json`). Satellites are flown with SGP4 on the day's CelesTrak elements over the 24 h up to when
+  they were taken; date and source on screen. No elements: only the ISS, on the worked-out orbit, and it says so.
+  North is towards the camera now (Antarctica was). `subject` is in nightly's SUBJECT.
+- **duel** has 33 subjects (`scripts/fetch_duel_data.py`), drawn 5 / 3 / 1 by how close the result is; `most` works
+  for any count. `pair` is in SUBJECT. The fetch threw away every shop whose branch name held "Las Vegas" ("gas" inside a
+  word): Walmart in Nevada read 18, now 35; all counts refetched 2026-12-21. `dollar` (2024) replaced by `dollar2`.
+- **stopit**: 23 things (car retired), `world` (town, desert, neon, snow, moon), `mode` (loop / three: a new thing every time round).
+- **tests8**: pause, memory and count end on the question; no answer is shown.
+- **race2 pi**: the clock speeds up for all four alike, so first place lands half way instead of one beat after GO.
+- **mazerun** (`studio/mazerun_video.py`, algorithm.races, paused target): one maze carved for a quarter and turned four
+  times, one algorithm a corner, first to the core, on a bar line. BFS, DFS, A*, greedy, wall follower, random frontier;
+  one step each a tick. The seed is chosen for a close finish and lead changes, the winner drawn from the line-up first.
+  Drawn in 3D on the arena stage since the second pass (below); the flat drawing is gone.
+- **marblerace** (`studio/marblerace_video.py`, physics.bounce.lab, paused target): six equal marbles, a course of pegs,
+  ramps, spinners (a quarter turn a beat), bumpers (they fire while a kick sounds), gates, islands; numba, 960 steps a
+  second. The finish line is where the leader is on the closing bar; the drop is chosen for a close, late-changing race.
+- The burned-in SONG end card shrinks to fit a long title, and is off on track, duel, race, race2, tests8, oddone (it sat on the
+  winner or the question).
+
+## The 3D stage: sinksort, mazerun, downhill, dominoes (2026-12-21, all paused)
+`studio/race3d.py` (clock, step warp, render, mux) + `studio/animkit/skills/arena/arena.html` (three.js, one `mode` each).
+The plan is made in Python and only drawn there: a step on screen is a step that ran. `steps` are the same count for
+every racer on every frame; kicks, snares and downbeats push the pace; the finish is a bar line. No voice (Dylan).
+`--frames 0,150,300` draws a sheet in ~20 s; a full render is ~7 min on a runner (measured: 476 s for 18 s of downhill, 656 s for sinksort; dominoes 1,395 s for 20.7 s, so never more than one a night).
+Needs `bash studio/animkit/setup.sh` (studio.yml does it when one of them is on).
+- **sinksort**: SORT OR SINK. Four sorts, one shuffled list, four slabs over lava; every step lowers all of them alike,
+  a finisher is lifted out, and the budget runs out with one still unsorted (its real remaining steps are shown). The
+  per cent is inversions cleared. Heapsort's dips to 0 first: building a heap adds disorder, that is real.
+- **downhill**: gradient descent, momentum, RMSprop, Adam from the same height, first into the lake. The land's gradient
+  is exact (tested against differences); one setting each for every mountain (RULES). STUCK = settled in a pit. The seed
+  is chosen for a close second, lead changes and a casualty; who wins is drawn first (knob `first`).
+- **dominoes** (physics.bounce.lab): 2,000 (or 1,500) in 21 closed loops filling the frame round the number; each loop is
+  let go on a real hit and runs both ways; the number counts what still stands, 0 on a bar line; then they all stand up
+  again, so it loops. Fallen ones keep their lit face: the frame fills with light, never flickers.
+
+## fits (earth.data.live, 2026-12-21, paused)
+`studio/fits_video.py`, places from `scripts/pack_fits.py` -> `studio/data/fits.json`. One camera, no cut, nothing taken
+away: countries lift off, fly over the globe and land inside Africa / Australia / Brazil / the lower 48 as rigid shapes,
+so the size is true. Big ones on bar lines every ~4 s, small ones every second; the bar shows how full it is. Borders and
+areas Natural Earth 1:50m, ground NASA Blue Marble. No country at war is used as a piece. An overlap of up to 3 % of a
+piece is allowed (coast wiggles). Knobs: host (subject), inks.
+
+## timing (8bit.tests, 2026-12-21, paused)
+`studio/timing_video.py`, after the kick game's first post (2,941 views in about two hours, n=1). Knob `test`:
+**blackout** (the song and lights go out for 1, 2, 3 bars; keep tapping), **band** (one of four stems drops out on a downbeat, its
+robot goes on miming; three rounds; needs three audible stems), **catch** (a thief at a window only on real snares, 4 / 3
+/ 2 frames, a cat on the kicks from level 3). Ends on a question, never an answer. Its sound is its own (OWN_SOUND).
 ## detail (zoom.into.art, paused, 2026-12-21)
 `studio/detail_video.py`, words and coordinates in `studio/detail/works.json` (each work with the page its facts were checked on). A famous painting fills frame 0 under a claim ("there is a skull hidden in this painting"); the camera flies to 3-4 stops, landing on bar lines, one line each; then the whole work with artist, date and museum; loops. ~14-17 s. Why not `zoom`: its spots are picked by computer (a face, the busiest patch), so the hook promised something that was not there. The Ambassadors has a `turn: skull`: an affine squeeze along the smear's own axis (6.4 to 1), animated. Pictures: public-domain files from Wikimedia Commons, up to 8,000 px, put in the art-library release as `detail_<key>.jpg` by the art job (`python studio/art.py details`), which must run once before the target is un-paused. To add a painting: a row in works.json; say only what the source says; look at the crop of every stop. Knob: work.
-
 ## flight (zoom.into.art, paused, 2026-12-21)
 `studio/flight_video.py`, one file a painting in `studio/flight/<key>.json` with its masks beside it (cut by `studio/flight/prep.py`). A painting taken apart into planes from far to near (1/depth = a + b u + c v: a card stands, ground lies down) and flown through on one unbroken path, 27 s; frame 0 and the last frame are the painting itself. A bird in the picture is lifted out and leads; the sky is closed behind it. What was hidden behind something is filled with the painting's own brushwork mirrored in from the edges. "follow the bird" for 2 s, then no words but the work and the song. Reference mechanic: layers, one path, a small guide (scout notes on @andrey.zakirzyanov); paintings are public domain. So far: hunters (Bruegel, 1565). To add one: a dark-on-light picture with real depth cuts best; look at frames every 2 s for places where a filled area stays on screen, and route the camera away. The painting's file comes from the art job, like `detail`.
-
 ## math3d (math.explainer, paused, 2026-12-21)
 `studio/math3d_video.py` + `studio/animkit/skills/math3d/solid.html` (three.js through HyperFrames). The question stays on screen from frame 0, the picture explains, three steps on the bar lines, the formula only at the end, set in Computer Modern (`tex_svg`, matplotlib's mathtext as an inline SVG). `check(topic)` proves the claim with numbers and stops the render if it fails; `data(topic)` is what both the check and the picture use.
 - Five lit surfaces in the dark, the camera moving because the idea needs it (Dylan: "math explainer could do more 3D"): gradient (a climb seen from the side, then straight down as a map: the path meets every height line at 90 degrees), shadow (stereographic projection as a stained-glass ball with a lamp on top; the floor is ray-traced from the ball in the shader, so turning the ball bends the grid and never the corners), waves (a cube from a Fourier series each way, 1 to 30 waves, the sums drawn on the walls), hopf (every two circles linked once: Gauss's linking integral in the check), bend (helicoid to catenoid, two lengths measured on the drawn curves every frame).
 - Solid objects: hexcut, third, cubes, mobius (holes is written but not drawn: REST).
 Knobs: topic, look (ink, cream, plum; the five surfaces are ink or plum).
-
 ## portrait (fourier.reveal, paused, 2026-12-21; from PR #414)
 `studio/portrait_video.py`, `studio/csviz/portrait.py`, five faces in `csviz/portraits.json`: CC0 paintings of historical people only (no photographs), line art made once by `csviz/faceprep.py`. x(t) and y(t) each a chain of circles; 3, 10, 30, 100, 400, 2,000 harmonics. It never says who it is: no name, painting or artist on screen or in the caption. Knob: work.
-
 ## math topics `roll` and `shapes` (math.explainer, both at weight 0 in studio/math_topics.py until Dylan has seen a sample, 2026-12-21)
 Everything at once, the whole page on frame 0. `roll`: four to six circles rolling inside one ring, their finished curves faint from the start; one trip draws, the next wipes, so there is no seam; the half-size one draws a straight line. `shapes`: four shapes and their waves; how far each is from a sine is measured.

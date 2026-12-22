@@ -49,3 +49,10 @@ def test_a_boss_fight_fits_and_ends_on_a_downbeat():
         p = m.plan([i * step for i in range(200)], 0, seed=2)
         assert p['hits'] == sorted(p['hits']) and max(p['hits']) < p['ko'] < p['dur'] <= 24 and p['cuts'][0][0] == 0
     for b in m.BOSSES.values(): assert len(b['attack']) == 3 and not BAIT.search(b['win'] + b['sub'])
+
+
+def test_every_boss_hangs_its_parts_on_something():
+    """2026-12-21: box(null, ...) in the printer and the vending machine threw, and both fights rendered black."""
+    page = _rd('studio', 'animkit', 'skills', 'sims', 'boss.html')
+    assert not re.search(r'\b(r?box|cyl|add)\(null,', page)
+    for b in _load('boss_video').BOSSES: assert re.search(r'^  %s\(r\) \{' % b, page, re.M), b

@@ -129,7 +129,7 @@ def frame(i):
                 ('every divisor: %s' % f"{len(TR['naive']):,}", COL['naive'], 50, FONT),
                 ('the sieve is 2,300 years old', ST.muted, 40, INTER)]
         for j, (s, col, sz, fnt) in enumerate(rows):
-            e = float(ease_back((k - OVER - 0.3 - 0.4 * j) / 0.4)); paste(c, text(s, F(fnt, sz), col, stroke=3 if fnt == FONT else 0), W / 2, 760 + 104 * j, e, min(1, e))
+            e = float(ease_back((k - OVER - 0.3 - 0.4 * j) / 0.4)); paste(c, text(s, F(fnt, sz), col, stroke=3 if fnt == FONT and not ST.light else 0), W / 2, 760 + 104 * j, e, min(1, e))
     amp, ph = shake_at(k, HITS, ST)
     o = finish(c, k, amp, ph, 1 + 0.008 * kick, W / 2, H / 2, ST)
     return overlay_fixed(o, ST, k, CL.beats, CREDIT)

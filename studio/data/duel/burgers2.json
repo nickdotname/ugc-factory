@@ -139,8 +139,8 @@
  "source": "All The Places (alltheplaces.xyz, CC0), each company's store locator; All The Places run 2026-12-05-13-32-33.",
  "source_short": "All The Places (CC0), 2026-12-05",
  "dates": {
-  "burger_king": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)",
-  "wendys": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-17)"
+  "burger_king": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)",
+  "wendys": "2026-12-05 (ATP run 2026-12-05-13-32-33, fetched 2026-12-21)"
  },
  "atp": {
   "burger_king": {
@@ -154,7 +154,7 @@
    "states": 51
   }
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor; counted by the store's point in the state polygons.",
+ "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor; counted by the store's point in the state polygons.",
  "id": "burgers2",
- "fetched": "2026-12-17"
+ "fetched": "2026-12-21"
 }

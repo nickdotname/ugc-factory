@@ -29,7 +29,7 @@
  ],
  "counts": {
   "earthquakes": {
-   "AK": 19205,
+   "AK": 19206,
    "AL": 23,
    "AR": 54,
    "AZ": 141,
@@ -40,7 +40,7 @@
    "DE": 1,
    "FL": 2,
    "GA": 18,
-   "HI": 16951,
+   "HI": 16950,
    "IA": 1,
    "ID": 2373,
    "IL": 16,
@@ -138,10 +138,10 @@
  "source": "Earthquakes: USGS ComCat, M2.5+, 2016-2025. Tornadoes: NOAA SPC tornado database (1950-2025_actual_tornadoes.csv), 2016-2025.",
  "source_short": "Earthquakes: USGS; Tornadoes: NOAA SPC, 2026",
  "dates": {
-  "earthquakes": "USGS, 2016-2025, fetched 2026-12-17",
-  "tornadoes": "NOAA SPC, 2016-2025, fetched 2026-12-17"
+  "earthquakes": "USGS, 2016-2025, fetched 2026-12-21",
+  "tornadoes": "NOAA SPC, 2016-2025, fetched 2026-12-21"
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-17: totals over each side's floor.",
+ "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor.",
  "id": "quakes_tornadoes",
- "fetched": "2026-12-17"
+ "fetched": "2026-12-21"
 }
