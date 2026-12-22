@@ -43,6 +43,14 @@ per path and whether it came from the Instagram app or a browser. `studio/learn.
 `studio/clicks.json` and the "Bio link taps" table in `studio/LEARNED.md` every night; `scripts/dash_data.py`
 puts the 7-day taps on each account's card on the dashboard. No secret is needed to read it.
 
+`instagram` (2026-12-21) is the part of `week` opened inside the Instagram app: the honest number of people. Most taps
+so far came from plain browsers, and `direct` / `other` (56 of 94 taps, 12-12 to 12-21) belong to no page: scanners and
+our own checks. Deploy the worker again for it to appear.
+
+**Did they listen?** closequarters.vip (repo closequarters-site, `track.js`) calls `/go/<service>?ref=<page>` when a
+visitor who came from a page's bio opens a streaming service or presses play there (`site`). That fills `out` with the
+redirect left as it is; it needs no worker change.
+
 **Is it counting?** Open the account's link from a phone, then `/stats`: that path's `last.at` is the time
 you tapped. If it is not, the worker is not reaching KV (Settings → Bindings must show `CLICKS` →
 `cq-listen-clicks`). `studio/clicks.json` held one day (2026-11-22, the day the links went into the bios)
