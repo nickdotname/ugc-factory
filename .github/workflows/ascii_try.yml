@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         include:
           - {r: cover_ascii, s: cube, song: talk, w: '23,38'}
