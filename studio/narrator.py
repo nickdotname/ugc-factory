@@ -184,7 +184,7 @@ def read(who, text, deadline=None, log=print):
         sc = 6 * ok - .5 * off + .7 * swing; one = time.time() - t1
         log('   %s %d  heard %.2f  %.2f words/s  pitch %s  = %.2f  (%d s)  %s' % (who, k, ok, rate, p, sc, one, ' '.join(h[0] for h in heard)))
         if best is None or sc > best[0]: best = (sc, y, heard, dict(take=k, heard=round(ok, 3), rate=round(rate, 2), pitch=p, score=round(sc, 2)))
-        if k >= 1 and best[3]['heard'] >= GOOD and best[0] >= 6 * GOOD - .15 + .55: break
+        if k >= 1 and best[3]['heard'] >= GOOD and best[0] >= (5.85 if who in SPIRITS else 6.2): break         # the spirits are calm: less swing is right for them
         if deadline and time.time() + one > deadline: break
     return best[1], m.sr, fit(text, best[2]), best[3]
 

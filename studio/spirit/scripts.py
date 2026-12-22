@@ -206,7 +206,7 @@ SCRIPTS = {
         ('SPIRIT', 'Sit down more.', 'smirk'),
         ('BLUE', "Okay. So everything is math. Atoms, music, the way pinecones spiral. It's all numbers.", 'wow'),
         ('RED', "And it doesn't care if anyone's watching. Two plus two is four even when nobody's home.", 'think'),
-        ('SPIRIT', 'True. Math was here before the couch. Before the city. Before the dinosaurs.', 'calm'),
+        ('SPIRIT', 'True. Math was here before the trees. Before the city. Before the dinosaurs.', 'calm'),
         ('BLUE', 'So math is god.', 'wow'),
         ('SPIRIT', 'Then what am I?', 'think'),
         ('RED', '...A really big hallucination?', 'think'),
