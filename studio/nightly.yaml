@@ -321,9 +321,27 @@ targets:
     experiment: true           # ("These are strong"); no narration on this page (Dylan).
     per_night: 2   # 2026-12-20: fills the retired pick-a-side slot too, so the page's 7 a day are all made
     join: 20
+  - campaign: toon_edits     # @math.explainer: one idea as a solid 3D object (studio/math3d_video.py), what Dylan asked for on 2026-12-18
+    style: math3d
+    paused: true               # until Dylan has seen a sample; then style_quota {math3d: 1, math: 2} (posts_per_day stays 3)
+    experiment: true
+    per_night: 1
+    join: 18
+  - campaign: circle_atlas     # @fourier.reveal: GUESS WHO, a public-domain portrait drawn by Fourier circles (studio/portrait_video.py; from PR #414)
+    style: portrait
+    paused: true               # until Dylan has seen a sample; then it takes `morph`'s slot (morph 151, n = 5, against reveal 170)
+    experiment: true
+    per_night: 1
+    join: 18
   - campaign: toon_edits     # studio/hose_video.py: our own rubber-hose cartoon band, drawn in code
     style: hose
     paused: true               # 2026-12-18: the page is becoming a 3D math explainer account (Dylan)
+    experiment: true
+    per_night: 1
+    join: 18
+  - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
+    style: detail
+    paused: true               # until Dylan has seen a sample; then it takes `zoom`'s slot (style_quota {detail: 1, artplay: 2, spot: 1})
     experiment: true
     per_night: 1
     join: 18
