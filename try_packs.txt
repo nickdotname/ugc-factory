@@ -1,6 +1,14 @@
-blox-moon blox-sound blox-eyes blox-small blox-slow
-blox-complain blox-echo blox-switch blox-hole blox-penny
-blox-storm blox-brake blox-lies blox-words blox-bro
-blox-chalk blox-dream blox-lost blox-no blox-nine
-blox-mirror blox-heavy blox-hello blox-dog blox-cloud
-blox-soup blox-noon
+spirit-color spirit-dreamer spirit-theatre
+spirit-lastsecond spirit-replace spirit-dontask
+spirit-oneofus spirit-swap spirit-upside
+spirit-necks spirit-falling spirit-lines
+spirit-behind spirit-thumb spirit-rabbit
+spirit-stopped spirit-mathgod spirit-valve
+spirit-precision spirit-coldgod spirit-prophet
+spirit-meaning spirit-computable spirit-prediction
+spirit-emergence spirit-number spirit-hard
+spirit-simulation spirit-boltzmann spirit-freewill
+spirit-teleporter spirit-nothing spirit-selfmodel
+spirit-observer spirit-machine spirit-replay
+spirit-splitbrain spirit-block spirit-under
+spirit-silence spirit-laststar
