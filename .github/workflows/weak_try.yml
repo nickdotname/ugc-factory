@@ -21,9 +21,15 @@ jobs:
       matrix:
         include:
         - name: a
-          styles: skit,receipt,onenight,boss
+          styles: boss,onenight
         - name: b
-          styles: detail,flight,sign_her,sign_him,sign_date,sign_college
+          styles: detail,sign_her,sign_him,timing,hollow
+        - name: c
+          styles: mazerun,sinksort,downhill
+        - name: d
+          styles: skit,receipt,math3d,fits
+        - name: e
+          styles: pentip,spinodd,cover_ascii,memory
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
