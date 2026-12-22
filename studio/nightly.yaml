@@ -1021,7 +1021,6 @@ targets:
   - campaign: toon_edits     # studio/blocks_video.py (2026-12-22): two blocks and a wall count out pi, 3, 31, 314, ...
     style: blocks
     paused: true               # until Dylan has seen the sample. When un-pausing: blocks: 1 in campaigns/toon_edits/config.yaml style_quota, from one of math's two
-    trial: true
     experiment: true
     per_night: 1
     join: 24

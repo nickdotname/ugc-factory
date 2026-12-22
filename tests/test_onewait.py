@@ -20,7 +20,7 @@ def _mod(name):
 def test_wired_paused_and_captioned(style):
     assert "VISUAL['%s'] = '%s_video.py'" % (style, style) in _rd('studio', 'nightly.py')
     mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == style]
-    assert len(mine) == 1 and mine[0]['campaign'] == HOME[style] and mine[0]['trial'] is True
+    assert len(mine) == 1 and mine[0]['campaign'] == HOME[style] and bool(mine[0].get('trial')) == (style != 'blocks')      # math.explainer's account has no trial reels set up
     blocks = _rd('campaigns', HOME[style], 'captions', style + '.txt').strip().split('\n---\n')
     assert len(blocks) >= 5
     for b in blocks:
