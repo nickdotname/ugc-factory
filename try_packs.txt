@@ -1,12 +1,2 @@
-trip-eulogy trip-casket trip-hymn trip-replay trip-gone trip-question14 trip-slides
-trip-attendance trip-program trip-number trip-gravy trip-grace trip-seconds trip-prediction
-trip-selfmodel trip-breathing trip-doorbell trip-mirror trip-something trip-second
-spirit-theatre mind-synesthesia mind-sleepdep mind-lucid
-mind-paralysis mind-dejavu mind-flow mind-anesthesia
-mind-schizophrenia mind-panic mind-lsd mind-psilocybin
-mind-ganzfeld mind-flicker mind-alice mind-bonnet
-mind-nde mind-visualsnow mind-filter mind-godel
-mind-mathgod mind-dmt mind-mescaline mind-ketamine
-mind-patterns mind-rebus mind-onion mind-apple
-mind-pepper mind-firefly mind-sunsneeze mind-brainfreeze
-mind-bluing
+spirit-color spirit-dontask spirit-swap spirit-replace
+spirit-oneofus spirit-lastsecond spirit-dreamer spirit-theatre
