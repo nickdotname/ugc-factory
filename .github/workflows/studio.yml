@@ -213,6 +213,8 @@ jobs:
         run: python studio/learn.py || echo "::warning::the learning step failed and was skipped"
 
       - name: Render and add to the libraries
+        env:
+          CQ_PUSH_RECIPES: '1'   # nightly.py pushes a campaign's recipes.json as soon as its clips are in the library
         run: |
           python studio/nightly.py ${CAMPAIGN:+--only "$CAMPAIGN"} ${COUNT:+--count "$COUNT"} ${SET:+--set "$SET"}
 
@@ -222,8 +224,8 @@ jobs:
           git config user.name  "ugc-factory"
           git config user.email "ugc-factory@users.noreply.github.com"
           git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md studio/clicks.json studio/EXPERIMENTS.md studio/experiments.json 2>/dev/null || git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md
-          git diff --cached --quiet && exit 0
-          git commit -q -m "studio: new videos [skip ci]"
+          # no early exit: a commit nightly.py made and could not push goes out here too
+          git diff --cached --quiet || git commit -q -m "studio: new videos [skip ci]"
           # The stats files are rewritten whole each run, so on a clash this run's copy wins
           # (-X theirs, in a rebase, is the commit being replayed: ours).
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null || true; sleep 5; done

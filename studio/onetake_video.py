@@ -138,6 +138,12 @@ def sheet(files, labels, out, cols=6):
     im.save(out)
 
 
+def look_with(world, odds, seed):
+    """A look, by its odds, whose routes go through `world`."""
+    names = [k for k in sorted(odds) if k in LK.PAGE and world in pool_for(k)] or ['blox']
+    return random.Random(seed * 31 + 7).choices(names, weights=[odds.get(k, 1) for k in names])[0]
+
+
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0
@@ -150,6 +156,11 @@ def main():
         names = [k for k in sorted(LOOK_ODDS) if k in LK.PAGE]
         look = random.Random(seed * 31 + 7).choices(names, weights=[LOOK_ODDS[k] for k in names])[0]
     if look not in LK.PAGE: print('onetake: no look %r, drawing blox' % look, file=sys.stderr); look = 'blox'
+    # The first world and the look are chosen apart (nightly.py keeps `open` fresh), and ps2 / vhs only go through some worlds.
+    # The world wins: 2026-12-22 it was asked for shrooms, drew ps2 or vhs, opened on clouds again and was thrown away as a repeat.
+    want = K.FORCED.get('open')
+    if want in WORLDS and want not in pool_for(look) and not os.environ.get('CQ_ONETAKE_LOOK'):
+        look = look_with(want, LOOK_ODDS, seed)
     opening = K.pick('open', pool_for(look), r)
     palette = K.pick('palette', sorted(PALETTES), r, weights=[1, 1, 2])            # neon is the look the worlds were lit for
     pace = K.pick('pace', sorted(PACES), r)
