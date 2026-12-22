@@ -76,8 +76,9 @@ jobs:
       # The render tests exercise real ffmpeg; the concat-corruption failures
       # they cover are silent in production, so they belong in CI.
       - name: Install ffmpeg
-        run: |
-          bash scripts/apt_install.sh ffmpeg
+        uses: ./.github/actions/apt
+        with:
+          packages: ffmpeg
 
       - name: Install dependencies
         run: pip install -q -r requirements-dev.txt

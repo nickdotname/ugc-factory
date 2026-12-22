@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import mimetypes
 import os
+import random
 import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
@@ -37,6 +38,12 @@ GITHUB_UPLOADS = "https://uploads.github.com"
 
 #: GitHub's per-file cap on Release assets (SPEC §3).
 MAX_ASSET_BYTES = 2 * 1024 * 1024 * 1024
+
+#: How long a job may sleep for GitHub's hourly allowance to come back, in
+#: seconds (0: fail at once). render.yml sets it: its jobs have the time, and a
+#: render that gives up leaves a page with nothing booked (2026-12-22: 19 pages
+#: in one run). A publish run must never sleep, so the default stays 0.
+RATE_WAIT_ENV = "UGC_RATE_WAIT_SEC"
 
 REQUEST_TIMEOUT_SEC = 60
 UPLOAD_TIMEOUT_SEC = 600
@@ -100,6 +107,7 @@ class GitHubReleasesStore(MediaStore):
         *,
         session: requests.Session | None = None,
         sleep: Callable[[float], None] = time.sleep,
+        rate_wait_sec: float | None = None,
     ) -> None:
         if "/" not in repo:
             raise MediaStoreError(f"repo must be 'owner/name', got {repo!r}")
@@ -111,6 +119,10 @@ class GitHubReleasesStore(MediaStore):
         # Injected so tests exercise the retry path without actually waiting;
         # backoff delay is behaviour, not something to skip in tests.
         self._sleep = sleep
+        self._rate_wait_sec = (
+            float(os.environ.get(RATE_WAIT_ENV) or 0)
+            if rate_wait_sec is None else rate_wait_sec
+        )
 
     # ------------------------------------------------------------------ http
 
@@ -135,11 +147,21 @@ class GitHubReleasesStore(MediaStore):
     ) -> requests.Response:
         """Issue a request, retrying only what is worth retrying (SPEC §12)."""
         last: Exception | None = None
-        for attempt in range(1, attempts + 1):
+        # Taken out once, before the loop: popped inside it, a second try went
+        # out without its Accept / Content-Type and got JSON for a video.
+        headers = self._headers(**kwargs.pop("headers", {}))
+        body = kwargs.get("data")
+        waits_left = 2
+        attempt = 0
+        while attempt < attempts:
+            attempt += 1
+            if attempt > 1 or waits_left < 2:
+                # The try before read the file to its end; send it from the start.
+                if hasattr(body, "seek"):
+                    body.seek(0)
             try:
                 response = self._session.request(
-                    method, url, headers=self._headers(**kwargs.pop("headers", {})),
-                    timeout=timeout, **kwargs
+                    method, url, headers=headers, timeout=timeout, **kwargs
                 )
             except requests.RequestException as exc:
                 last = exc
@@ -156,6 +178,10 @@ class GitHubReleasesStore(MediaStore):
                 # rather than by message text (SPEC §2.2).
                 if response.headers.get("X-RateLimit-Remaining") == "0":
                     reset = response.headers.get("X-RateLimit-Reset", "?")
+                    if waits_left and self._wait_for_reset(reset):
+                        waits_left -= 1
+                        attempt -= 1   # not this request's fault
+                        continue
                     raise MediaStoreError(
                         f"GitHub rate limit exhausted, resets at {reset}"
                     )
@@ -172,6 +198,18 @@ class GitHubReleasesStore(MediaStore):
             return response
 
         raise MediaStoreError(f"{method} {url} exhausted retries: {last}")
+
+    def _wait_for_reset(self, reset: str) -> bool:
+        """Sleep until the hourly allowance is back; False if that is too far off."""
+        if self._rate_wait_sec <= 0 or not reset.isdigit():
+            return False
+        # Jobs that ran dry together must not all come back on the same second.
+        seconds = max(0.0, int(reset) - self._clock.now().timestamp()) + 5 + random.random() * 40
+        if seconds > self._rate_wait_sec:
+            return False
+        self._log.warning("github_rate_wait", seconds=round(seconds), reset=reset)
+        self._sleep(seconds)
+        return True
 
     # -------------------------------------------------------------- releases
 
@@ -235,7 +273,8 @@ class GitHubReleasesStore(MediaStore):
             if dest.is_file() and dest.stat().st_size == int(asset["size"]):
                 downloaded.append(dest)
                 continue
-            self._download_one(int(asset["id"]), dest)
+            if not self._download_public(asset, dest):
+                self._download_one(int(asset["id"]), dest)
             downloaded.append(dest)
 
         self._log.info("assets_downloaded", tag=tag, count=len(downloaded))
@@ -246,6 +285,38 @@ class GitHubReleasesStore(MediaStore):
         if release is None:
             return []
         return [str(a["name"]) for a in (release.get("assets") or [])]
+
+    def _download_public(self, asset: dict[str, Any], dest: Path) -> bool:
+        """Fetch a clip from its public link, which costs no API request.
+
+        Every clip of every library used to be an API call: about 2,900 a
+        render run, against an hourly allowance the whole repo shares. The
+        second render inside an hour then failed on 19 of 28 pages
+        (2026-12-22). False (a private repo, a hiccup, a short file) sends the
+        caller to the API instead. No token goes along: the link redirects to
+        another host.
+        """
+        url = str(asset.get("browser_download_url") or "")
+        if not url:
+            return False
+        temp = dest.with_suffix(dest.suffix + ".part")
+        try:
+            response = self._session.request(
+                "GET", url, stream=True, timeout=UPLOAD_TIMEOUT_SEC
+            )
+            if response.ok:
+                with temp.open("wb") as handle:
+                    for chunk in response.iter_content(chunk_size=1024 * 1024):
+                        handle.write(chunk)
+                if temp.stat().st_size == int(asset["size"]):
+                    temp.replace(dest)
+                    return True
+            why = f"HTTP {response.status_code}, {temp.stat().st_size if temp.exists() else 0} bytes"
+        except requests.RequestException as exc:
+            why = str(exc)
+        temp.unlink(missing_ok=True)
+        self._log.warning("asset_public_download_failed", name=dest.name, why=why[:200])
+        return False
 
     def _download_one(self, asset_id: int, dest: Path) -> None:
         response = self._request(

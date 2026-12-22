@@ -1,0 +1,29 @@
+name: install packages
+description: >
+  Ubuntu packages, kept between runs. The .deb files are cached per runner image, so a job installs them from the cache
+  in seconds and only the first job on a new image talks to an apt mirror (scripts/apt_install.sh). A mirror that was
+  down failed render jobs on 12-08, 12-09, 12-16 and 12-20, and on slow days this step took up to 15 minutes a job.
+inputs:
+  packages:
+    description: space-separated package names
+    required: true
+runs:
+  using: composite
+  steps:
+    - id: key
+      shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+      # The image is part of the key: a .deb set is only right for the libraries it was resolved against.
+      run: |
+        echo "key=apt-${ImageOS:-linux}-${ImageVersion:-0}-$(printf '%s' "$PACKAGES" | sha256sum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache@v4
+      continue-on-error: true
+      with:
+        path: ~/.cq-debs
+        key: ${{ steps.key.outputs.key }}
+    - shell: bash
+      env:
+        PACKAGES: ${{ inputs.packages }}
+        APT_CACHE_DIR: ~/.cq-debs
+      run: bash scripts/apt_install.sh $PACKAGES

@@ -31,11 +31,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: list
-        run: |
-          slugs=$(find campaigns -mindepth 1 -maxdepth 1 -type d \
-                    -not -name '_*' -exec basename {} \; | sort)
-          echo "found: $slugs"
-          echo "campaigns=$(printf '%s\n' $slugs | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+        env:
+          ONLY: ${{ inputs.campaign }}
+        run: python3 scripts/campaigns.py --only "$ONLY" --live >> "$GITHUB_OUTPUT"
 
   topup:
     needs: discover
