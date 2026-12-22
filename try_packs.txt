@@ -1,4 +1,6 @@
-blox-lava
-blox-rps
-spirit-giants
-spirit-copies
+blox-moon blox-sound blox-eyes blox-small blox-slow
+blox-complain blox-echo blox-switch blox-hole blox-penny
+blox-storm blox-brake blox-lies blox-words blox-bro
+blox-chalk blox-dream blox-lost blox-no blox-nine
+blox-mirror blox-heavy blox-hello blox-dog blox-cloud
+blox-soup blox-noon
