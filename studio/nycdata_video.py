@@ -18,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE);
 import knobs as K, pagetake as PT
 W, H, FPS = 1080, 1920, 30; DATA = os.path.join(HERE, 'data', 'nyc')
 TOPICS = {'rats': dict(title='every rat new york\nreported this year', unit='rat sightings', src='311 reports, jan 1 to dec 20. each tower is a few city blocks', cell=.62, tall=7.5),
-          'icecream': dict(title='every time new york called\nabout an ice cream truck', unit='complaints', src='311 noise reports, 2025 and 2026', cell=.8, tall=6.0),
+          'icecream': dict(title='every time new york called\nabout an ice cream truck', unit='complaints', src='311 noise reports, 2025 and 2026', cell=.8, tall=4.8),
           'nye': dict(title='every noise complaint\nlast new year\u2019s eve', unit='complaints', src='311 reports, 6 pm to 8 am, dec 31 2025', cell=.8, tall=5.5),
           'subway': dict(title='new york waking up', unit='trains running', src='every weekday subway train, from the MTA timetable', cell=1, tall=1)}
 PALS = {'ember': ((9, 8, 20), (34, 30, 58), [(96, 40, 130), (214, 52, 110), (255, 122, 52), (255, 220, 120)]), 'toxic': ((5, 14, 16), (18, 44, 48), [(12, 70, 78), (24, 132, 92), (170, 230, 70), (246, 255, 170)]), 'ice': ((7, 11, 28), (28, 38, 76), [(52, 70, 170), (60, 150, 235), (130, 225, 255), (255, 255, 255)])}
@@ -110,10 +110,10 @@ class Run:
         if self.topic == 'subway': h = int(now) // 60; lab = '%d:%02d am' % (h % 12 or 12, int(now) % 60)
         else: w_ = self.start + D.timedelta(minutes=float(now)); lab = w_.strftime('%-I:%M %p').lower() if self.topic == 'nye' else w_.strftime('%B %-d' if self.topic == 'rats' else '%B %Y').lower()
         pop(540, 1428, lab, 46); pop(540, 1484, '%s \u00b7 @close__quarters' % self.song['title'], 28, col=(214, 214, 226))
-        for k, (name, n, at) in enumerate(self.fr):
-            a = t - self.end - .25 - .42 * k
-            if a < 0: continue
-            X, Y, _ = self.pr(at[0], at[1], 0); f = 40; txt = '%d. %s  %s' % (k + 1, name.lower(), format(n, ',')); tw = d.textlength(txt, font=self.ft(f)); yy = 960 + k * 78; xx = 44; d.rounded_rectangle((xx, yy - 32, xx + tw + 44, yy + 32), 16, fill=(255, 255, 255) if a > .06 else dim); d.text((xx + 22, yy), txt, font=self.ft(f), fill=self.bg, anchor='lm'); d.line((xx + tw + 44, yy, X, Y), fill=(255, 255, 255), width=4); d.ellipse((X - 9, Y - 9, X + 9, Y + 9), fill=(255, 255, 255))
+        on = [(k, *q) for k, q in enumerate(self.fr) if t - self.end - .25 - .42 * k >= 0]; tag = lambda k, name, n: '%d. %s  %s' % (k + 1, name.lower(), format(n, ',')); wide = lambda *q: d.textlength(tag(*q), font=self.ft(40)) + 44
+        for k, name, n, at in on:                                   # the lines first, so no line runs over a number
+            X, Y, _ = self.pr(at[0], at[1], 0); d.line((44 + wide(k, name, n), 960 + k * 78, X, Y), fill=(255, 255, 255), width=4); d.ellipse((X - 9, Y - 9, X + 9, Y + 9), fill=(255, 255, 255))
+        for k, name, n, _at in on: yy = 960 + k * 78; d.rounded_rectangle((44, yy - 32, 44 + wide(k, name, n), yy + 32), 16, fill=(255, 255, 255)); d.text((66, yy), tag(k, name, n), font=self.ft(40), fill=self.bg, anchor='lm')
         return np.asarray(p)
 
 
