@@ -1,0 +1,113 @@
+/*__TRIP_KIT__*/
+// ############################################################################################
+// #  SCENE (ugc-factory): "skit" (the.loose.change, 2026-12-21). A comic strip that moves: the hat duo in a practice #
+// #  room, hard cuts between them, a caption colour each, and the sung line as the answer. Kit: trip.html's; signs,  #
+// #  dance: triptake.html's; the amps, drums and guitar: bandtake.html's (build_skit.py splices). The look is this    #
+// #  page's own: flat ink colours, black outlines, dots in the shadows.                                               #
+// ############################################################################################
+await Promise.all(['500', '600'].map((w) => document.fonts.load(w + ' 60px Poppins')));
+/*__TAKE_SIGNS__*/
+const NPCDEF = [], RED = '#ff3b30', BLUE = '#2f8dff', ROOMS = { yellow: ['#ffc928', '#f08a1c', '#ff7a3c', '#a83a2a'], mint: ['#4fd6a8', '#1f8f86', '#ffd23f', '#d9862a'], pink: ['#ff8fb4', '#d14a86', '#ffd23f', '#e07a2a'], sky: ['#86c8ff', '#3a6fd0', '#ffa24a', '#c2552a'] };
+// two wall colours: one behind the red hat, one behind the blue one, so every cut changes the whole picture
+const [WALL, FLOOR, WALL2, FLOOR2] = ROOMS[SPEC.room] || ROOMS.yellow, PAL = [WALL, RED, BLUE, '#ffb52e'];
+const basic = (c, o = {}) => new THREE.MeshBasicMaterial(Object.assign({ color: c }, o));
+/*__BAND_GEAR__*/
+const PLACES = { garage() {
+  const w = new THREE.Mesh(new THREE.PlaneGeometry(30, 16.2), basic(0xffffff, { fog: false, map: paint(1024, 552, (g, W_, H_) => { g.fillStyle = '#bdbdbd'; g.fillRect(0, 0, W_, H_); g.fillStyle = '#ffffff'; for (let i = 0; i < 36; i++) { g.save(); g.translate(W_ / 2, H_ / 2); g.rotate(i * Math.PI / 18); g.beginPath(); g.moveTo(0, 0); g.lineTo(1300, -56); g.lineTo(1300, 56); g.fill(); g.restore(); } }) })); w.position.set(0, 1.9, -3.2); w.name = 'wall'; scene.add(w);
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(26, 12), matte({ color: new THREE.Color(FLOOR) })); f.rotation.x = -Math.PI / 2; f.position.z = 1; f.name = 'floor'; f.receiveShadow = true; scene.add(f);
+  amp(-2.0, -1.5, .3, 1.15); amp(2.1, -1.5, -.3, 1.1); drums(0, -1.9); rug(0, .5, 3.4, 2.1, '#8a2a4a', '#ffd98a', '#2a3a6a');
+  const l = new THREE.PointLight(0xfff0d8, 9, 10, 1.3); l.position.set(-1.5, 3.4, 3); scene.add(l); return {}; } };
+/*__TAKE_CORE__*/
+/*__BAND_GUITAR__*/
+micS.visible = false;
+// ------------------------------------------------------------ the things in the joke: a phone in the hand, a drum round the waist, a boulder,
+// and one thing filling the frame ('phone:41:07', 'thermostat:68', 'dial:8', 'clock:9:40', 'note:floor 6')
+const HELD = cast.map(([, sim]) => { const g = new THREE.Group(); rbox(g, .085, .17, .014, .012, matte({ color: 0x15161c }), 0, 0, 0); add(g, new THREE.PlaneGeometry(.07, .145), basic(0xbfe6ff), 0, 0, -.009, { r: [0, Math.PI, 0], cast: false }); g.position.set(0, -.09, .03); g.rotation.set(-.5, 0, 0); sim.B.handR.add(g); g.visible = false; return g; });
+const WORN = cast.map(([, sim]) => { const g = new THREE.Group(), shell = gloss({ color: 0xffc23a }, 60), rim = matte({ color: 0xf1ede4 }); add(g, new THREE.CylinderGeometry(.37, .37, .34, 36, 1, true), shell, 0, .02, 0); shell.side = THREE.DoubleSide; for (const y of [-.16, .2]) add(g, new THREE.TorusGeometry(.375, .022, 8, 40), rim, 0, y, 0, { r: [Math.PI / 2, 0, 0] }); sim.B.spine.add(g); g.visible = false; return g; });
+const rock = (() => { const g = new THREE.IcosahedronGeometry(1.0, 3), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + .09 * Math.sin(x * 5 + y * 3) + .07 * Math.sin(z * 7 - y * 4) + .05 * Math.sin(x * 11); p.setXYZ(i, x * k, y * k, z * k); } g.computeVertexNormals(); const m = new THREE.Mesh(g, matte({ color: 0x9a938c })); m.position.set(0, .95, -1.0); m.castShadow = true; scene.add(m); m.visible = false; return m; })();
+const ins = new THREE.Group(); ins.position.set(40, 0, 0); scene.add(ins); let insKey = '';
+{ const w = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), basic(0xffffff, { fog: false, map: paint(512, 512, (g, w) => { g.fillStyle = '#bdbdbd'; g.fillRect(0, 0, w, w); g.fillStyle = '#fff'; for (let i = 0; i < 24; i++) { g.save(); g.translate(w / 2, w / 2); g.rotate(i * Math.PI / 12); g.beginPath(); g.moveTo(0, 0); g.lineTo(700, -46); g.lineTo(700, 46); g.fill(); g.restore(); } }) })); w.position.set(0, 1.65, -1.6); w.name = 'wall'; ins.add(w); }
+const thing = new THREE.Group(); thing.position.set(0, 1.5, 0); ins.add(thing);
+const face2 = (w, h, tex, z = .09) => add(thing, new THREE.PlaneGeometry(w, h), basic(0xffffff, { map: tex, transparent: true, depthWrite: false }), 0, 0, z, { cast: false });
+function showProp(spec) { if (spec === insKey) return; insKey = spec; thing.clear(); const k = spec.slice(0, spec.indexOf(':')), v = spec.slice(spec.indexOf(':') + 1), ink = '#14121a';
+  const txt = (g, s, x, y, size, col = ink, al = 'center', max = 900) => { g.font = `600 ${size}px Poppins`; g.fillStyle = col; g.textAlign = al; g.fillText(s, x, y, max); };
+  if (k === 'phone') { rbox(thing, .62, 1.16, .08, .07, matte({ color: 0x1b1c24 }), 0, 0, 0); const [who, ...ls] = v.split('|'); face2(.55, 1.08, paint(512, 1006, (g, w, h) => { g.fillStyle = '#f4f6fb'; g.beginPath(); g.roundRect(0, 0, w, h, 46); g.fill(); g.fillStyle = '#dfe5f2'; g.fillRect(0, 60, w, 130); txt(g, who, w / 2, 145, 52, ink, 'center', w - 60);
+      ls.forEach((s, i) => { const me = s.startsWith('>'), q = me ? s.slice(1) : s; g.font = '600 62px Poppins'; const bw = Math.min(w - 90, g.measureText(q).width + 70), y = 260 + i * 160, x = me ? w - 34 - bw : 34; g.fillStyle = me ? '#2f8dff' : '#d5d9e4'; g.beginPath(); g.roundRect(x, y, bw, 118, 44); g.fill(); txt(g, q, x + bw / 2, y + 81, 62, me ? '#fff' : ink, 'center', bw - 46); }); })); }
+  if (k === 'thermostat') { cyl(thing, .5, .5, .12, matte({ color: 0xe9e6df }), 0, 0, 0, { r: [Math.PI / 2, 0, 0], n: 48 }); face2(.92, .92, paint(512, 512, (g, w) => { g.fillStyle = '#17202c'; g.beginPath(); g.arc(256, 256, 226, 0, 7); g.fill(); for (let i = 0; i < 40; i++) { const a = Math.PI * (.8 + 1.4 * i / 39); g.strokeStyle = i < 12 ? '#59b8ff' : '#48566a'; g.lineWidth = 8; g.beginPath(); g.moveTo(256 + 180 * Math.cos(a), 256 + 180 * Math.sin(a)); g.lineTo(256 + 210 * Math.cos(a), 256 + 210 * Math.sin(a)); g.stroke(); } txt(g, v + '°', 268, 325, 200, '#ffffff'); })); }
+  if (k === 'dial') { rbox(thing, 1.0, 1.0, .1, .05, matte({ color: 0x24242c }), 0, 0, 0); face2(.98, .98, paint(512, 512, (g, w) => { for (let i = 0; i <= 10; i++) { const a = Math.PI * (.75 + 1.5 * i / 10); txt(g, '' + i, 256 + 206 * Math.cos(a), 272 + 206 * Math.sin(a), 46, i === +v ? '#ffd23f' : '#ffffff'); } })); const a = Math.PI * (.75 + 1.5 * (+v) / 10), n = cyl(thing, .27, .3, .16, matte({ color: 0xe8e2d4 }), 0, 0, .12, { r: [Math.PI / 2, 0, 0], n: 40 }); void n; box(thing, .2, .045, .03, matte({ color: 0xd8302a }), .15 * Math.cos(a), -.15 * Math.sin(a), .215).rotation.z = -a; }
+  if (k === 'clock') { cyl(thing, .52, .52, .1, matte({ color: 0xd8302a }), 0, 0, 0, { r: [Math.PI / 2, 0, 0], n: 48 }); const [h, m] = v.split(':').map(Number); face2(.94, .94, paint(512, 512, (g, w) => { g.fillStyle = '#fffaf0'; g.beginPath(); g.arc(256, 256, 236, 0, 7); g.fill(); for (let i = 1; i <= 12; i++) { const a = i * Math.PI / 6 - Math.PI / 2; txt(g, '' + i, 256 + 190 * Math.cos(a), 274 + 190 * Math.sin(a), 52); } for (const [a, l, q] of [[(h % 12 + m / 60) * Math.PI / 6, 100, 22], [m * Math.PI / 30, 150, 14]]) { g.strokeStyle = ink; g.lineWidth = q; g.lineCap = 'round'; g.beginPath(); g.moveTo(256, 256); g.lineTo(256 + l * Math.sin(a), 256 - l * Math.cos(a)); g.stroke(); } })); }
+  if (k === 'note') { box(thing, .98, .98, .02, matte({ color: 0xfff3b0 }), 0, 0, 0); const ls = v.split('|'); face2(.94, .94, paint(512, 512, (g, w) => ls.forEach((s, i) => txt(g, s, 256, 256 + 32 + (i - (ls.length - 1) / 2) * 118, 96, ink, 'center', 460))), .02); }
+}
+// ------------------------------------------------------------ acting: cast[0] is the red hat, cast[1] the blue one
+const HANDS = { handL: [.26, .96, .1], handR: [-.26, .96, .1], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .6, curlR: .6 };
+function acting(a, t, a0, bp, j) {                          // a: what (skits.py ACTS), a0: seconds since the beat began
+  const pop_ = 1 - Math.exp(-14 * Math.max(0, a0)), sw = Math.sin(Math.PI * bp), hit = Math.exp(-6 * (bp - Math.floor(bp))), away = j ? 1 : -1, P = { ...STAND, ...HANDS, pos: [0, 0, 0], sway: [0, 0], spine: [0, 0, 0], head: [0, 0, 0], drop: 0 };
+  if (a === 'play' || a === 'sing') Object.assign(P, playing(null, bp, j ? 1 : 0));
+  if (a === 'sing') { P.handR = [-.5, lerp(1, 1.72, pop_) + .06 * sw, .34]; P.handL = [.5, lerp(1, 1.62, pop_) - .06 * sw, .34]; P.elbowR = [-1, -.2, .1]; P.elbowL = [1, -.2, .1]; P.curlL = P.curlR = .05; P.head = [-.12 - .12 * hit, .1 * sw, .08 * sw]; P.spine = [-.06, .06 * sw, .06 * sw]; P.drop = .05 * hit; }
+  if (a === 'hopeful') { P.handL = [.09, 1.26, .27]; P.handR = [-.09, 1.26, .27]; P.elbowL = [1, -.6, 0]; P.elbowR = [-1, -.6, 0]; P.curlL = P.curlR = .5; P.head = [-.08, 0, .16 * pop_ * away]; P.drop = .03 * Math.abs(Math.sin(t * 7)) * Math.exp(-a0); }
+  if (a === 'blank') { P.head = [.02, 0, 0]; P.drop = .008 * Math.sin(t * 2); }
+  if (a === 'freeze') P.head = [0, 0, 0];
+  if (a === 'breathe') { P.spine = [-.13 * smooth(0, .8, a0), 0, 0]; P.head = [-.2 * smooth(0, .8, a0), 0, 0]; P.handR = [-.1, lerp(1, 1.2, pop_), .26]; P.handL = [.3, 1.0 + .05 * smooth(0, .8, a0), .1]; }
+  if (a === 'look') { P.head = [.25 * pop_, .75 * pop_ * away, 0]; P.spine = [.05, .25 * pop_ * away, 0]; }
+  if (a === 'shrug') { P.handL = [.46, lerp(1, 1.24, pop_), .26]; P.handR = [-.46, lerp(1, 1.24, pop_), .26]; P.elbowL = [.7, -1, 0]; P.elbowR = [-.7, -1, 0]; P.curlL = P.curlR = 0; P.head = [0, 0, .22 * pop_ * away]; }
+  if (a === 'arms') { P.handL = [-.1, 1.17, .23]; P.handR = [.1, 1.13, .25]; P.elbowL = [1, -.3, .2]; P.elbowR = [-1, -.3, .2]; P.curlL = P.curlR = .8; P.head = [.1, 0, 0]; }
+  if (a === 'point') { P[j ? 'handR' : 'handL'] = [(j ? -1 : 1) * .55, lerp(1, 1.42, pop_), .32]; P[j ? 'curlR' : 'curlL'] = .8; P.head = [0, -.35 * pop_ * away, 0]; }
+  if (a === 'nod') { P.head = [.3 * Math.max(0, Math.sin(a0 * 9)) * Math.exp(-a0 * .8), 0, 0]; P.handR = [-.3, lerp(1, 1.3, pop_), .3]; P.curlR = 1; }
+  if (a === 'text') { P.handR = [-.1, 1.24 + .012 * Math.sin(t * 9), .32]; P.elbowR = [-1, -.6, 0]; P.curlR = .8; P.head = [.3, .1, 0]; }
+  if (a === 'talk') { P.handL = [.34, 1.3 + .1 * Math.sin(t * 7.1), .34]; P.handR = [-.34, 1.3 + .1 * Math.sin(t * 8.3 + 1), .34]; P.elbowL = [.8, -.8, 0]; P.elbowR = [-.8, -.8, 0]; P.curlL = P.curlR = .1; P.head = [.07 * Math.sin(t * 8), .1 * Math.sin(t * 3), .05 * Math.sin(t * 5)]; }
+  if (a === 'cough') { const c = Math.max(0, Math.sin(a0 * 7)) * Math.exp(-a0 * .5); P.handR = [-.03, 1.5, .2]; P.elbowR = [-.9, -.5, .3]; P.curlR = 1; P.spine = [.22 * c, 0, 0]; P.head = [.3 * c, .3 * away, 0]; P.drop = .05 * c; }
+  if (a === 'slump') { P.spine = [.24 * pop_, 0, 0]; P.head = [.42 * pop_, 0, .1 * away]; P.drop = .06 * pop_; P.handL = [.2, .86, .16]; P.handR = [-.2, .86, .16]; }
+  return P;
+}
+// ------------------------------------------------------------ the cuts
+const BEATS = SPEC.shots || [], HIT = SPEC.hit || 4, SUNG = SPEC.sung || [];
+// a line said: from the waist. a *stage direction*: right into the face. the sung line: low and near on the singer, then both
+const CAMS = { red: [[-1.05, 1.62, 3.9], [-.69, 1.78, .3], 25.5], blue: [[1.05, 1.62, 3.9], [.69, 1.82, .3], 26.5], redX: [[-1.0, 1.66, 2.9], [-.69, 1.74, .3], 26], blueX: [[1.0, 1.66, 2.9], [.69, 1.79, .3], 27.5], two: [[0, 1.6, 6.4], [0, 1.78, .3], 27], sing: [[0, .95, 6.0], [0, 1.8, .3], 29], singer: [[0, .95, 3.7], [0, 1.88, .3], 31], prop: [[40, 1.5, 4.2], [40, 1.72, 0], 26] };
+function beatAt(t) { let k = 0; for (let i = 0; i < BEATS.length; i++) if (BEATS[i].t0 <= t + 1e-4) k = i; return k; }
+function FACE(what, t, j, a0) {
+  if (what === 'sing') { for (const r of SUNG) for (let k = 0; k < r.length; k++) { const a = r[k][1], e = Math.min(r[k + 1] ? r[k + 1][1] : a + .4, a + .42); if (t >= a - .03 && t < a + (e - a) * .7) return 'sing'; } return 'grin'; }
+  if (what === 'talk') return Math.sin(t * 19) + .5 * Math.sin(t * 31) > -.1 ? 'sing' : 'grin';
+  return { freeze: 'panic', hopeful: 'grin', shrug: 'curious', look: 'curious', arms: 'cross', point: 'cross', nod: 'smug', play: 'smug', cough: 'panic', slump: 'flat' }[what] || 'flat';
+}
+const css = document.createElement('style'); css.textContent = `.cap{position:absolute;left:50%;top:300px;max-width:940px;padding:26px 44px 30px;background:#fff;border:9px solid #111;border-radius:34px;font:600 92px/1.04 'Poppins',sans-serif;letter-spacing:-.025em;text-align:center;box-shadow:12px 14px 0 #111}
+.sung{position:absolute;left:60px;right:60px;top:306px;text-align:center;font:600 146px/1.0 'Poppins',sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#fff;-webkit-text-stroke:22px #111;paint-order:stroke fill}`; document.head.appendChild(css);
+const cap = document.createElement('div'); cap.className = 'cap'; const sung = document.createElement('div'); sung.className = 'sung'; document.getElementById('ui').append(cap, sung);
+const credit = document.createElement('div'); credit.style.cssText = "position:absolute;left:0;right:0;top:232px;text-align:center;font:600 34px 'Poppins',sans-serif;color:#fff;-webkit-text-stroke:8px #111;paint-order:stroke fill"; credit.textContent = SPEC.credit || ''; document.getElementById('ui').append(credit);
+// ------------------------------------------------------------ ink: colours in steps, a black line where the picture changes, dots in the shade
+const rtS = new THREE.WebGLRenderTarget(RW, RH, { samples: 4, depthTexture: new THREE.DepthTexture(RW, RH) }); rtS.texture.colorSpace = THREE.SRGBColorSpace;
+const U = { tC: { value: rtS.texture }, tD: { value: rtS.depthTexture }, px: { value: new THREE.Vector2(1 / RW, 1 / RH) }, uF: { value: 0 } };
+const post = new THREE.Scene(); post.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }', fragmentShader: `
+  uniform sampler2D tC, tD; uniform vec2 px; uniform float uF; varying vec2 vUv;
+  float z(vec2 u){ float d = texture2D(tD, u).x; return (2. * .1 * 60.) / (60.1 - (d * 2. - 1.) * 59.9); }
+  float L(vec2 u){ return dot(texture2D(tC, u).rgb, vec3(.299, .587, .114)); }
+  void main(){ vec3 c = texture2D(tC, vUv).rgb; vec2 o = px * 1.6; float z0 = z(vUv);
+    float ed = abs(z(vUv + vec2(o.x, 0.)) + z(vUv - vec2(o.x, 0.)) - 2. * z0) + abs(z(vUv + vec2(0., o.y)) + z(vUv - vec2(0., o.y)) - 2. * z0);
+    float el = abs(L(vUv + vec2(o.x, 0.)) - L(vUv - vec2(o.x, 0.))) + abs(L(vUv + vec2(0., o.y)) - L(vUv - vec2(0., o.y)));
+    float line = clamp(smoothstep(.035, .09, ed / z0) + smoothstep(.34, .6, el), 0., 1.);
+    float l = dot(c, vec3(.299, .587, .114)), m = max(max(c.r, c.g), max(c.b, .001)); vec3 h = c / m; float q = (floor(sqrt(m) * 4.5) + .75) / 4.75; vec3 k = h * q * q; k = mix(vec3(dot(k, vec3(.3, .59, .11))), k, 1.35) * 1.18;
+    vec2 g = mat2(.7071, -.7071, .7071, .7071) * (vUv / px) / 8.5; float dot_ = length(fract(g) - .5); k *= 1. - .3 * smoothstep(.34, .22, dot_) * smoothstep(.3, .1, l);
+    k = mix(k, vec3(.055), line); k = mix(k, vec3(1.), uF); gl_FragColor = vec4(clamp(k, 0., 1.), 1.);
+    #include <colorspace_fragment>
+  }` })));
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+function renderAt(t) {
+  t = clamp(t, 0, SPEC.dur - 1 / 60); const S = chain[0], i = beatAt(t), b = BEATS[i], a0 = t - b.t0, bp = beatPos(t), u = clamp(a0 / Math.max(.4, b.t1 - b.t0), 0, 1), singing = b.cam === 'sing';
+  S.g.visible = true; const warm = b.cam === 'prop' ? b.by === 'red' : b.cam === 'two' ? i % 2 === 0 : singing ? SPEC.who === 'red' : b.cam === 'red', rowI = singing ? SUNG.filter((r) => r[0][1] <= t + .03).length : 0, C0 = new THREE.Color(warm ? WALL : WALL2);
+  scene.background = C0; scene.traverse((o) => { if (o.name === 'wall') { o.material.color.copy(C0); if (o.position.x < 20) o.rotation.z = singing ? Math.floor(bp) * Math.PI / 18 : 0; } if (o.name === 'floor') o.material.color.set(warm ? FLOOR : FLOOR2); }); scene.fog.near = 40; scene.fog.far = 90; sun.position.set(-4, 8, 7); sun.intensity = 1.7; hemi.intensity = 1.5; fill.intensity = .5;
+  const near = singing && rowI % 2 === 1 && rowI < SUNG.length, sx = SPEC.who === 'red' ? -.69 : .69, C = near ? CAMS.singer.map((q, n) => n < 2 ? [q[0] + sx * (n ? 1 : .55), q[1], q[2]] : q) : CAMS[(b.text || '').startsWith('*') && CAMS[b.cam + 'X'] ? b.cam + 'X' : b.cam];
+  const [p, l, fov] = C, push = singing ? .1 * Math.exp(-6 * (bp - Math.floor(bp))) : .13 * u, tilt = singing ? .05 * (Math.floor(bp) % 2 ? 1 : -1) : b.cam === 'red' ? -.03 : b.cam === 'blue' ? .03 : 0;
+  camera.position.set(lerp(p[0], l[0], push), lerp(p[1], l[1], push), lerp(p[2], l[2], push)); camera.lookAt(...l); camera.rotation.z += tilt; camera.fov = fov + (i ? 9 * Math.exp(-20 * a0) : 0); camera.near = .1; camera.far = 60; camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  cast.forEach(([, sim, x], j) => { const what = b[j ? 'blue' : 'red'], P = acting(what, t, a0, bp, j), face = singing && what === 'sing' ? 0 : what === 'look' ? 0 : (j ? -.34 : .34);
+    P.pos = [x * (singing && !near ? .82 : 1.12) + P.pos[0], P.pos[1], .3 + P.pos[2]]; P.yaw = (P.yaw || 0) + face; sim.pose(P); sim.face(FACE(what, t, j, a0)); HELD[j].visible = what === 'text'; WORN[j].visible = !!(b.wear && b.wear[0] === (j ? 'blue' : 'red')); shadowOf[j].position.set(P.pos[0], .017, P.pos[2]); });
+  gtr.visible = b.blue === 'play' || SPEC.guitar === true; if (b.prop) showProp(b.prop); rock.visible = SPEC.set === 'boulder'; rock.rotation.z = .05 * Math.sin(t * 2);
+  cap.style.visibility = b.text ? 'visible' : 'hidden'; if (b.text) { cap.textContent = b.text; if ((b.text || '').startsWith('*')) cap.style.fontStyle = 'italic'; else cap.style.fontStyle = 'normal'; cap.style.color = b.by === 'red' ? RED : BLUE; const s = 1 + (i ? .14 : 0) * Math.exp(-16 * a0) * Math.cos(a0 * 26); cap.style.transform = `translateX(-50%) rotate(${b.by === 'red' ? -1.6 : 1.6}deg) scale(${s.toFixed(4)})`; cap.style.width = 'max-content'; cap.style.top = b.by === 'red' ? '318px' : '330px'; }
+  let row = null; for (const r of SUNG) if (r[0][1] <= t + .03) row = r; const last = SUNG.length ? SUNG[SUNG.length - 1] : null; if (row && (t > SPEC.sungEnd || !singing)) row = null;
+  sung.style.visibility = row ? 'visible' : 'hidden'; if (row) { sung.innerHTML = row.map(([w, tw]) => `<span style="color:${tw <= t + .03 ? (SPEC.who === 'red' ? '#ff6a5c' : '#7cc0ff') : '#ffffff'}">${w}</span>`).join(' '); sung.style.transform = `scale(${(1 + .08 * Math.exp(-12 * Math.max(0, t - row[0][1]))).toFixed(4)})`; }
+  U.uF.value = Math.abs(t - HIT) < .034 ? .4 : 0;
+  renderer.setRenderTarget(rtS); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(post, postCam);
+}
+window.addEventListener('hf-seek', (e) => renderAt(e.detail.time));
+renderAt(window.__hfThreeTime || 0);
+</script>
+</div>
+</body></html>
