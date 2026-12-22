@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-20, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-21, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | ascii.terminal.dreams | Epilogue: Dismissal | 1487 | 99 | 7 | - | cover_ascii station | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/53e2c2f9-6717-4e15-945d-14feeb74900a.mp4) |
-| 2 | ascii.terminal.dreams | Full Ride | 1702 | 2 | 9 | - | cover_ascii tunnel | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/7fd275f5-f6ea-4204-a44d-3247e37571ac.mp4) |
-| 3 | digital.petri.dish | Notta Problem | 5296 | 0 | 1 | - | satisfy groove · swirl · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/3d29508a-ace2-46c9-bf16-09ee2b426bf8.mp4) |
-| 4 | tiny.code.loops | Notta Problem | 1923 | 0 | 7 | - | bauhaus blocks · bauhaus | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d8a44018-6ff6-44c6-8837-527d185c8d98.mp4) |
-| 5 | ascii.terminal.dreams | Prologue: Before | 710 | 0 | 9 | - | cover_ascii crossing | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/3e87bb56-bfa5-4c96-af2b-2dd7a8652283.mp4) |
-| 6 | ascii.terminal.dreams | Fixation | 455 | 0 | 8 | - | cover_ascii nighttrain | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0aaa59d1-5a81-46a4-a4d3-5c6058924587.mp4) |
-| 7 | ascii.terminal.dreams | Evil Close Quarters | 760 | 0 | 7 | - | ascii galaxy | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-08/0e2a6731-675b-4d4b-8584-18103a843036.mp4) |
-| 8 | digital.petri.dish | Prologue: Before | 3317 | 0 | 0 | - | sandart rake · desert | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/9b0ae637-3200-4e24-8624-35894c1d76d1.mp4) |
+| 1 | ascii.terminal.dreams | Won't Be the Same Again | 1817 | 6 | 11 | - | cover_ascii spill | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/27716af7-93ad-478c-ae77-816604682a7d.mp4) |
+| 2 | tiny.code.loops | Notta Problem | 1345 | 1 | 11 | - | tinycode sort | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/d59350b8-27b7-4fbb-8f6b-0101a4130294.mp4) |
+| 3 | ascii.terminal.dreams | Evil Close Quarters | 587 | 1 | 11 | - | cover_ascii lighthouse | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/0e413cd5-5983-4535-8b14-04d0a7939954.mp4) |
+| 4 | digital.petri.dish | Prologue: Before | 5094 | 0 | 0 | - | satisfy groove · pour · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/481ca529-0b43-4d0c-a9fe-390708a20ab5.mp4) |
+| 5 | ascii.terminal.dreams | Silver and Gold | 579 | 2 | 3 | - | cover_ascii wave | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-20/5799e7e3-5c4f-482c-9f0b-72fc57a9c0c2.mp4) |
+| 6 | earth.data.live | Won't Be the Same Again | 1709 | 0 | 2 | - | track paper · single | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-20/1d863387-391d-47d6-a81e-5572dbd7d8bd.mp4) |
+| 7 | digital.petri.dish | Evil Close Quarters | 2372 | 0 | 0 | - | turing holes · moss | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-19/7a0d3eb0-65af-4e5a-abd7-8457c54da272.mp4) |
+| 8 | rotation.illusions | Recess (Rewind) | 1458 | 0 | 2 | - | depth fish · confetti | [mp4](https://factory.nickbenak.com/v/render-illusions-2026-12-19/b012fd8e-c95e-44e8-bf45-d72639b66cde.mp4) |
