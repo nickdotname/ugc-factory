@@ -1,0 +1,26 @@
+name: culture-try
+on: {push: {branches: [culture-try]}}
+permissions: {contents: write}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {m: "${{ steps.p.outputs.m }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "m=$(python3 -c "import json;print(json.dumps(json.load(open('try.json'))))")" >> $GITHUB_OUTPUT
+  plates:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy: {fail-fast: false, matrix: {job: "${{ fromJSON(needs.plan.outputs.m) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1
+          pip -q install bpy==5.3.1
+          python studio/signs/plates.py ${{ matrix.job.scene }} out/${{ matrix.job.scene }} --scale ${{ matrix.job.scale }} --spp ${{ matrix.job.spp }} --frames ${{ matrix.job.frames }} | tail -5
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.job.name }}", path: out}
