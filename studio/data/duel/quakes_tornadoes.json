@@ -138,10 +138,10 @@
  "source": "Earthquakes: USGS ComCat, M2.5+, 2016-2025. Tornadoes: NOAA SPC tornado database (1950-2025_actual_tornadoes.csv), 2016-2025.",
  "source_short": "Earthquakes: USGS; Tornadoes: NOAA SPC, 2026",
  "dates": {
-  "earthquakes": "USGS, 2016-2025, fetched 2026-12-21",
-  "tornadoes": "NOAA SPC, 2016-2025, fetched 2026-12-21"
+  "earthquakes": "USGS, 2016-2025, fetched 2026-12-22",
+  "tornadoes": "NOAA SPC, 2016-2025, fetched 2026-12-22"
  },
- "checked": "scripts/fetch_duel_data.py 2026-12-21: totals over each side's floor.",
+ "checked": "scripts/fetch_duel_data.py 2026-12-22: totals over each side's floor.",
  "id": "quakes_tornadoes",
- "fetched": "2026-12-21"
+ "fetched": "2026-12-22"
 }
