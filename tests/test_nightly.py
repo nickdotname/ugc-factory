@@ -330,3 +330,16 @@ def test_rate_wait_does_not_wait_for_other_failures_or_past_the_run(monkeypatch)
                           sleep=slept.append) is False
     assert N['rate_wait'](now=now, fetch=lambda: (_ for _ in ()).throw(OSError('offline')), sleep=slept.append) is False
     assert slept == []
+
+
+def test_every_name_nightly_uses_exists():
+    """2026-12-22: `re` was used and never imported: the whole night would have stopped at import, and every test passed,
+    because the tests load the definitions one by one and step over what fails."""
+    import builtins, symtable
+    top = symtable.symtable(_read(os.path.join(STUDIO, 'nightly.py')), 'nightly.py', 'exec')
+    known = {x.get_name() for x in top.get_symbols() if x.is_assigned() or x.is_imported() or x.is_namespace()} | set(dir(builtins)) | {'__file__', '__name__', '__doc__'}
+    missing = {x.get_name() for x in top.get_symbols() if x.is_referenced()} - known
+    todo = list(top.get_children())
+    while todo:
+        t = todo.pop(); todo += t.get_children(); missing |= {x.get_name() for x in t.get_symbols() if x.is_global() and x.is_referenced() and x.get_name() not in known}
+    assert not missing, sorted(missing)

@@ -1476,6 +1476,106 @@
    },
    "lyrics_proven": true,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_feel_460878.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "feel",
+   "seed": 460878,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "t0": 11.7142,
+    "t1": 26.529,
+    "beats": 40
+   },
+   "knobs": {
+    "ask": "feel",
+    "moves": "shuffle",
+    "accent": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_feel_140845.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "feel",
+   "seed": 140845,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "t0": 128.1203,
+    "t1": 143.52,
+    "beats": 36
+   },
+   "knobs": {
+    "ask": "count",
+    "moves": "pump",
+    "accent": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_bassspot_591702.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "bassspot",
+   "seed": 591702,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "t0": 56.1586,
+    "t1": 70.9734,
+    "beats": 40,
+    "hz": 60.73036193847656,
+    "trial": true
+   },
+   "knobs": {
+    "room": "hall",
+    "ask": "spot",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {

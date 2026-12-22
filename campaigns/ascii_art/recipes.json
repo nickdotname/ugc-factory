@@ -103,7 +103,10 @@
     "station",
     "saturn",
     "dragon",
-    "nighttrain"
+    "nighttrain",
+    "horizon",
+    "burn",
+    "donut"
    ],
    "opener": [
     "none",
@@ -7377,6 +7380,406 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "prologue",
+   "file": "prologue_s10_cover_ascii_9872.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "cover_ascii",
+   "seed": 9872,
+   "window": [
+    230.11,
+    236.66
+   ],
+   "plan": {
+    "window": [
+     230.11,
+     236.66
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.44,
+    "drums": 0.64,
+    "bass": 0.48,
+    "other": 1.07
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s02_cover_ascii_744745.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 744745,
+   "window": [
+    80.59,
+    86.58
+   ],
+   "plan": {
+    "window": [
+     80.59,
+     86.58
+    ],
+    "piece": "nighttrain",
+    "band": false,
+    "trial": true,
+    "title": "Night Train",
+    "artist": "Close Quarters",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nighttrain",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.99,
+    "drums": 0.9,
+    "bass": 0.52,
+    "other": 0.33
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_cover_ascii_938539.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 938539,
+   "window": [
+    32.75,
+    44.58
+   ],
+   "plan": {
+    "window": [
+     32.75,
+     44.58
+    ],
+    "piece": "station",
+    "band": false,
+    "trial": false,
+    "title": "Platform",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "station",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.91,
+    "bass": 0.91,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_cover_ascii_865690.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 865690,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "window": [
+     17.88,
+     32.0
+    ],
+    "piece": "saturn",
+    "band": false,
+    "trial": false,
+    "title": "Ringed planet",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "saturn",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_cover_ascii_172164.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 172164,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "window": [
+     70.16,
+     84.85
+    ],
+    "piece": "spill",
+    "band": false,
+    "trial": false,
+    "title": "Spill",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "spill",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_cover_ascii_271881.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 271881,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "window": [
+     2.06,
+     17.0
+    ],
+    "piece": "tunnel",
+    "band": false,
+    "trial": false,
+    "title": "Tunnel",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tunnel",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "full_ride",
+   "file": "full-ride_s04_cover_ascii_857369.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 857369,
+   "window": [
+    83.35,
+    95.58
+   ],
+   "plan": {
+    "window": [
+     83.35,
+     95.58
+    ],
+    "piece": "wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831"
+   },
+   "knobs": {
+    "scene": "wave",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s05_cover_ascii_130804.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 130804,
+   "window": [
+    97.03,
+    104.72
+   ],
+   "plan": {
+    "window": [
+     97.03,
+     104.72
+    ],
+    "piece": "lighthouse",
+    "band": false,
+    "trial": true,
+    "title": "Lighthouse",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "lighthouse",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.57,
+    "bass": 0.24,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_cover_ascii_646322.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 646322,
+   "window": [
+    74.23,
+    84.29
+   ],
+   "plan": {
+    "window": [
+     74.23,
+     84.29
+    ],
+    "piece": "earthrise",
+    "band": false,
+    "trial": true,
+    "title": "Earthrise",
+    "artist": "William Anders, Apollo 8",
+    "year": "1968"
+   },
+   "knobs": {
+    "scene": "earthrise",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.77,
+    "bass": 0.29,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s02_cover_ascii_401852.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 401852,
+   "window": [
+    53.05,
+    66.82
+   ],
+   "plan": {
+    "window": [
+     53.05,
+     66.82
+    ],
+    "piece": "starry",
+    "band": false,
+    "trial": false,
+    "title": "The Starry Night",
+    "artist": "Vincent van Gogh",
+    "year": "1889"
+   },
+   "knobs": {
+    "scene": "starry",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.85,
+    "bass": 0.8,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
@@ -7446,6 +7849,9 @@
   },
   "cover_ascii": {
    "scene": {
+    "horizon": 8.0,
+    "burn": 8.0,
+    "donut": 8.0,
     "crossing": 9.0,
     "spill": 7.0,
     "dragon": 7.0,
@@ -7553,6 +7959,9 @@
   },
   "cover_ascii": {
    "scene": [
+    "horizon",
+    "burn",
+    "donut",
     "crossing",
     "spill",
     "dragon",

@@ -467,6 +467,8 @@ The clock's own cron (`17 */2 * * *`) did not fire either: the 08:20 run ended a
 14:10 to 16:05 (no posts were due in that gap). Restarted by hand at 16:05; `clock.yml` now starts its next run as
 its last step (`if: always()`), held by the `clock` concurrency group until the current one ends, so the backup
 clock no longer depends on GitHub's cron while the Worker is down.
+It shares the repo's GitHub hour: when the hour is spent (2026-12-22 11:47, two renders) its run check fails, counts as "a run
+exists" and starts nothing until the reset (11:45 to 12:05 silent). A hand start with a personal token works meanwhile.
 
 ## A slot grid tighter than the hour gap books every second slot (2026-12-21)
 Top-up keeps an account's posts an hour apart. 13 a day in a 12:00-23:00 window is a slot every 51 minutes, so each slot was
@@ -508,3 +510,4 @@ days better (correlation 0.49 against 0.53, 62 style pairs). what.if.town is not
 Of the pages' newest 25 posts, only sonic.dancer and math.explainer had replied to their own song credit (4 each): both had been
 renamed and `studio/replies.py` ACCOUNTS still had the old handles. #485 (author id) ended it (last one 01:0x UTC on 12-21, none
 since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` in dash_data.py and `handle:` in accounts.yaml.
+- **2026-12-22: nightly.py used `re` without importing it** (came in with #511, an hour on main) with every test green (tests load its definitions one by one and step over failures). Nothing would have been made for any page that night. Now tests/test_nightly.py checks every name; after any change to nightly.py run `python studio/nightly.py --proof <style>` on a try branch before 06:45 UTC.

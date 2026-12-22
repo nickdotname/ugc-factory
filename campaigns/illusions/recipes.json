@@ -39,7 +39,14 @@
     "star",
     "note",
     "bike",
-    "dancer"
+    "dancer",
+    "cat",
+    "elephant",
+    "dino",
+    "swan",
+    "sailboat",
+    "cactus",
+    "windmill"
    ],
    "palette": [
     "acid",
@@ -90,6 +97,10 @@
     "away",
     "both",
     "towards"
+   ],
+   "stage": [
+    "void",
+    "lit"
    ]
   },
   "depth": {
@@ -304,6 +315,46 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "hollow": {
+   "paint": [
+    "gold",
+    "jade",
+    "porcelain",
+    "terracotta"
+   ],
+   "way": [
+    "left",
+    "right"
+   ],
+   "ask": [
+    "turn",
+    "watch",
+    "which"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "spinodd": {
+   "thing": [
+    "duck",
+    "flamingo",
+    "boat"
+   ],
+   "water": [
+    "day",
+    "peach",
+    "night"
+   ],
+   "field": [
+    "wave",
+    "swirl",
+    "scatter"
    ]
   }
  },
@@ -7196,6 +7247,330 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_illusion_103583.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 103583,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "shadow",
+    "shape": "rocket",
+    "palette": "candy",
+    "ask": "which",
+    "phase": "secs",
+    "stage": "void",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s03-s04_illusion_200368.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "illusion",
+   "seed": 200368,
+   "window": [
+    70.15,
+    85.89
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "secs",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.81,
+    "bass": 0.7,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_illusion_296351.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 296351,
+   "window": [
+    19.37,
+    25.83
+   ],
+   "plan": {
+    "question": "do you see its face / or its back? | 15 dots. / the rest is you",
+    "flipto": "both",
+    "seconds": 16.9,
+    "flip_at": 4.23,
+    "second_flip_at": 9.3,
+    "closer_at": 13.53,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "both",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.9,
+    "bass": 0.91,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_illusion_69045.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 69045,
+   "window": [
+    82.61,
+    89.12
+   ],
+   "plan": {
+    "question": "which way / is it walking? | same dots. / you choose.",
+    "flipto": "away",
+    "seconds": 15.2,
+    "flip_at": 4.7,
+    "second_flip_at": null,
+    "closer_at": 11.8
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "away",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.79,
+    "bass": 0.79,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_depth_963999.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "depth",
+   "seed": 963999,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "shape": "notes",
+    "kind": "dome",
+    "texture": "moss",
+    "repeat": "120",
+    "pulse": "off",
+    "credit": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_ghost_61656.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "ghost",
+   "seed": 61656,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "THIS IS / NOT HERE",
+     "PAUSE / AND SEE",
+     "TOLD / YOU",
+     "PASSAGE / WAITING"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "ghost",
+    "tone": "bone",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_lift_544165.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "lift",
+   "seed": 544165,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "night",
+    "floor": "checker",
+    "way": "right",
+    "credit": "end",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s06_hollow_99765.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "hollow",
+   "seed": 99765,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "t0": 119.384,
+    "t1": 135.117,
+    "turns": 4,
+    "turn_s": 3.934,
+    "s_per_frame": 1.47,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "gold",
+    "way": "left",
+    "ask": "watch",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s02_spinodd_497768.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "spinodd",
+   "seed": 497768,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "t0": 46.597,
+    "t1": 52.497,
+    "turns": 3,
+    "toys": 128,
+    "line": "They all turn the same way.\nOne does not.",
+    "answer": [
+     747,
+     1312
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "duck",
+    "water": "day",
+    "field": "wave",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -7232,6 +7607,10 @@
     "away": 2.0,
     "both": 2.0,
     "towards": 1.0
+   },
+   "stage": {
+    "void": 1.0,
+    "lit": 0.0
    }
   },
   "depth": {
@@ -7279,6 +7658,26 @@
     "parts": 3.0,
     "filter": 1.0
    }
+  },
+  "hollow": {
+   "credit": {
+    "persistent": 2.0,
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
+   }
+  },
+  "spinodd": {
+   "thing": {
+    "duck": 2.0,
+    "flamingo": 1.0,
+    "boat": 1.0
+   },
+   "water": {
+    "day": 2.0,
+    "peach": 1.0,
+    "night": 1.0
+   }
   }
  },
  "offers": {
@@ -7320,7 +7719,14 @@
     "star",
     "note",
     "bike",
-    "dancer"
+    "dancer",
+    "cat",
+    "elephant",
+    "dino",
+    "swan",
+    "sailboat",
+    "cactus",
+    "windmill"
    ],
    "palette": [
     "acid",
@@ -7371,6 +7777,10 @@
     "away",
     "both",
     "towards"
+   ],
+   "stage": [
+    "void",
+    "lit"
    ]
   },
   "depth": {
@@ -7581,6 +7991,46 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "hollow": {
+   "paint": [
+    "gold",
+    "jade",
+    "porcelain",
+    "terracotta"
+   ],
+   "way": [
+    "left",
+    "right"
+   ],
+   "ask": [
+    "turn",
+    "watch",
+    "which"
+   ],
+   "credit": [
+    "persistent",
+    "end",
+    "both",
+    "none"
+   ]
+  },
+  "spinodd": {
+   "thing": [
+    "duck",
+    "flamingo",
+    "boat"
+   ],
+   "water": [
+    "day",
+    "peach",
+    "night"
+   ],
+   "field": [
+    "wave",
+    "swirl",
+    "scatter"
    ]
   }
  }

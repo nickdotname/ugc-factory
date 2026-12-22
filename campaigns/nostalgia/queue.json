@@ -1,77 +1,24 @@
 {
-  "generated_at": "2026-12-21T12:00:56.346514Z",
+  "generated_at": "2026-12-22T11:33:51.626556Z",
   "items": [
     {
-      "id": "e09e9fb0-a3fc-455d-afbe-716751103ce0",
-      "scheduled_for": "2026-12-21T12:32:00-05:00",
-      "rendered_at": "2026-12-21T09:34:05.402235Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-21/e09e9fb0-a3fc-455d-afbe-716751103ce0.mp4",
-      "caption": "you're the only one left in the building and the tape is still rolling\n🎧 Won't Be the Same Again – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "id": "792087af-f5d9-4c17-a26f-8d9d6e1e9f23",
+      "scheduled_for": "2026-12-22T12:32:00-05:00",
+      "rendered_at": "2026-12-22T09:34:47.173444Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-22/792087af-f5d9-4c17-a26f-8d9d6e1e9f23.mp4",
+      "caption": "your mom is somewhere in the building. you can't hear her anymore\n🎧 Hair of the Dog – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_01.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.626,
-        "anchor_y": 0.26,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 14000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "da75ba70-d969-4ece-bf01-e9e17ce7d9df",
-      "scheduled_for": "2026-12-21T14:22:00-05:00",
-      "rendered_at": "2026-12-21T09:34:05.402235Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-21/da75ba70-d969-4ece-bf01-e9e17ce7d9df.mp4",
-      "caption": "you're the last one here. nobody told you they were closing\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.481,
-        "anchor_y": 0.34,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.436,
+        "anchor_y": 0.313,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -79,25 +26,25 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "hair_of_the_dog",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 10500,
+      "cover_at_ms": 9000,
       "posts": [
         {
           "account": "nostalgia_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-25f09266-9d42-4b8c-b1a9-cae274652f2b",
+          "buffer_post_id": "igo-0674cedb-e438-47bb-9033-c3dc25e02a86",
           "last_error": null,
-          "scheduled_for": "2026-12-21T18:02:00-05:00"
+          "scheduled_for": "2026-12-22T14:22:00-05:00"
         }
       ],
       "captions": {},
@@ -108,102 +55,49 @@
       "last_error": null
     },
     {
-      "id": "4d22944c-ace4-4fdb-9dc2-ca4968fa2917",
-      "scheduled_for": "2026-12-21T16:12:00-05:00",
-      "rendered_at": "2026-12-21T09:34:05.402235Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-21/4d22944c-ace4-4fdb-9dc2-ca4968fa2917.mp4",
-      "caption": "you were sure it was bigger than this\n🎧 Notta Problem – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "id": "7c120c24-380b-43bf-a0d5-c8108464c3bd",
+      "scheduled_for": "2026-12-22T14:22:00-05:00",
+      "rendered_at": "2026-12-22T09:34:47.173444Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-22/7c120c24-380b-43bf-a0d5-c8108464c3bd.mp4",
+      "caption": "you rewind it and you're still there\n🎧 Subway Maintenance – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.666,
-        "anchor_y": 0.699,
+        "anchor_x": 0.37,
+        "anchor_y": 0.385,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7276ac07-ecbe-4591-853a-815176ffe309",
-          "last_error": null,
-          "scheduled_for": "2026-12-21T19:52:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d685441e-da33-4f5a-949f-3b9674ac6bac",
-      "scheduled_for": "2026-12-21T18:02:00-05:00",
-      "rendered_at": "2026-12-21T09:34:05.402235Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-21/d685441e-da33-4f5a-949f-3b9674ac6bac.mp4",
-      "caption": "you can still smell this room\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.348,
-        "anchor_y": 0.589,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "first_comment": "music: Subway Maintenance · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "cover_at_ms": 8000,
+      "cover_at_ms": 12500,
       "posts": [
         {
           "account": "nostalgia_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-60f8b152-e081-401f-bea3-f9722e500928",
+          "buffer_post_id": "igo-815cc636-8c4e-47dd-9707-92e74a255c9a",
           "last_error": null,
-          "scheduled_for": "2026-12-21T21:42:00-05:00"
+          "scheduled_for": "2026-12-23T12:32:00-05:00"
         }
       ],
       "captions": {},
@@ -214,11 +108,64 @@
       "last_error": null
     },
     {
-      "id": "6fd38318-b322-4b81-ac91-a4bd342fea3d",
-      "scheduled_for": "2026-12-21T19:52:00-05:00",
-      "rendered_at": "2026-12-21T09:34:05.402235Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-21/6fd38318-b322-4b81-ac91-a4bd342fea3d.mp4",
-      "caption": "it's 2001, you don't have a phone, and nobody knows where you are\n🎧 Evil Close Quarters – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "id": "17b60d74-0e32-4892-b3dc-e2004f172154",
+      "scheduled_for": "2026-12-22T16:12:00-05:00",
+      "rendered_at": "2026-12-22T09:34:47.173444Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-22/17b60d74-0e32-4892-b3dc-e2004f172154.mp4",
+      "caption": "you're the kid holding the camcorder. nobody showed you how to stop it\n🎧 Epilogue: Dismissal – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.73,
+        "anchor_y": 0.446,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-25dbed99-6d69-4b61-8833-beed163edd02",
+          "last_error": null,
+          "scheduled_for": "2026-12-23T14:22:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "18080339-438f-48ac-874e-22df970c1b17",
+      "scheduled_for": "2026-12-22T18:02:00-05:00",
+      "rendered_at": "2026-12-22T09:34:47.173444Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-22/18080339-438f-48ac-874e-22df970c1b17.mp4",
+      "caption": "you're waiting to be picked up. it's getting dark outside\n🎧 Won't Be the Same Again – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
       "title": null,
       "parts": {
         "hook": "hook_08.mp4",
@@ -228,10 +175,63 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.389,
-        "anchor_y": 0.593,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.534,
+        "anchor_y": 0.607,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 23500,
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-92d693a6-363a-411b-b48f-c6aae5f41216",
+          "last_error": null,
+          "scheduled_for": "2026-12-23T16:12:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fd12dfa7-a9a6-4566-8436-4ec1e81d1d53",
+      "scheduled_for": "2026-12-22T19:52:00-05:00",
+      "rendered_at": "2026-12-22T09:34:47.173444Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-22/fd12dfa7-a9a6-4566-8436-4ec1e81d1d53.mp4",
+      "caption": "you've been here before. you just don't know which year\n🎧 Subway Maintenance – @close__quarters #nostalgia #vhs #liminalspaces #90skids #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.401,
+        "anchor_y": 0.554,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -240,23 +240,23 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "music: Subway Maintenance · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "cover_at_ms": 8500,
+      "cover_at_ms": 7000,
       "posts": [
         {
           "account": "nostalgia_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-06e74872-6c35-463f-a97c-7804c65f1bf0",
+          "buffer_post_id": "igo-53bb1087-11a7-4d0b-adee-5ba3a0e6ac25",
           "last_error": null,
-          "scheduled_for": "2026-12-22T12:32:00-05:00"
+          "scheduled_for": "2026-12-23T18:02:00-05:00"
         }
       ],
       "captions": {},

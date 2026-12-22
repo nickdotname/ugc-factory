@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Evil Close Quarters \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "it's not luck. it's the algorithm\n\ud83c\udfa7 Evil Close Quarters \u2013 @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+  "channel_id": "17841454673847359",
+  "cover_at_ms": 3000,
+  "created_at": "2026-12-22T09:02:31.579882+00:00",
+  "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+  "id": "igo-a7039740-52ec-4568-b5ce-85b5d1512184",
+  "scheduled_for": "2026-12-23T12:26:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-19/44f8f9a4-41b5-4183-b117-1d9e67dceeea.mp4",
+  "video_volume": null
+}

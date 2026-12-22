@@ -310,6 +310,7 @@ targets:
   - campaign: psy_station     # studio/spirit_video.py (2026-12-20): the duo on their couch talk with a huge spirit face that has
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
                                 # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
+    retire: {being: [stone]}    # 2026-12-22: its eyes slide to the frame's edges in the close-ups (seen on a full render); back when that is fixed
     per_night: 2   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
     join: 95
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
@@ -327,7 +328,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: morph
     experiment: true
-    per_night: 1
+    per_night: 0
     join: 20
   # 2026-12-16: built from Dylan's references; live as experiments after he saw the samples ("these are all solid").
   - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
@@ -362,6 +363,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: earth_data     # studio/drain_video.py (2026-12-22): the oceans drained in 3D
+    style: drain
+    audio: instrumental
+    # live 2026-12-22: one of `duel`'s four slots (Dylan asked for the song's name as the title, then "we can merge these all")
+    experiment: true
+    per_night: 1
+    join: 30
   - campaign: earth_data     # studio/fits_video.py: what fits inside Africa / Australia / Brazil / the lower 48, at true size, one camera, no cut.
     audio: instrumental        # the page has no vocals. Paused until Dylan has seen the sample; when live, the globe scene's slot; stays 9.
     style: fits
@@ -387,6 +395,12 @@ targets:
     join: 20
   - campaign: toon_edits     # @math.explainer: one idea as a solid 3D object (studio/math3d_video.py), what Dylan asked for on 2026-12-18
     style: math3d
+    experiment: true
+    per_night: 1
+    join: 18
+  - campaign: circle_atlas     # @fourier.reveal: riding the pen tip out of 700 circles to a face (studio/pentip_video.py, 2026-12-21)
+    style: pentip
+    # live 2026-12-21 (Dylan: "still use all the videos you've generated"), in `morph`'s slot
     experiment: true
     per_night: 1
     join: 18
@@ -425,17 +439,23 @@ targets:
     join: 18
   - campaign: vintage_archive     # @sonic.dancer (was vintage.media.archive, 2026-12-18 Dylan: "turn vintage media archive into a music theory based one"):
     style: feel                   # which beat do you feel? (studio/feel_video.py, after @thebasstheory.co)
-    per_night: 2
+    per_night: 1   # 2 until 2026-12-22 (places)
     join: 16
   - campaign: vintage_archive     # @sonic.dancer: where's the best spot for bass? (studio/bassspot_video.py, after @thebasstheory.co)
     style: bassspot
     per_night: 1
     join: 16
+  - campaign: vintage_archive     # @sonic.dancer: the same song from seven places (studio/places_video.py, after a reel Dylan sent 2026-12-22)
+    style: places
+    # live 2026-12-22 (Dylan: "we can merge these all"): one of feel's two slots
+    experiment: true
+    per_night: 1
+    join: 32
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel
     experiment: true
-    per_night: 4   # 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
+    per_night: 3   # 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
     join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -811,13 +831,13 @@ targets:
     retire: {scene: [pendulum, chladni]}   # 2026-12-16: Dylan approved rake (and soapfilm); pendulum and chladni read too small on a phone, kept off until improved
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 2   # 2026-12-22 Muse builder: 1 -> 2, soapfilm's slot (sandart 1,607 / 3,319 / 2,251, n=3).
     join: 24
   - campaign: petri_dish    # a soap film's real thin-film colours, swirled on the beat, then it pops (studio/soapfilm_video.py)
     style: soapfilm
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-22 Muse builder: 294 / 1,104 / 244 (n=3), the page's floor beside satisfy 2,770 and sandart 2,251: off, its slot to sandart. Was 1.
     join: 24
   - campaign: petri_dish    # 2026-12-21: a clay cane sliced on the beat; every slice is the next frame of the picture inside it (studio/cane_video.py)
     style: cane             # paused until Dylan has seen the sample. When un-pausing: cane: 1 in campaigns/petri_dish/config.yaml style_quota, from soapfilm's 1 (294, skipped 67%, n=1)
@@ -906,7 +926,9 @@ targets:
     # since 12-07 only paths passed 1,500. Two of three a night are paths. chalk and mono never carried a post (paths in
     # chalk 160), and no video with the typed opener has passed 250 since 12-07.
     mix: {topic: {paths: 2}}
-    retire: {theme: [chalk, mono], opener: [typed]}
+    # 2026-12-22 Muse builder: sorts 141 / 222 / 534 / 142 / 147 / 157 since 12-15 (old stock still booking) against paths 1,378-1,669
+    # on 7 of 8: the sorting race leaves, and its unbooked clips with it (cli._retired_clips).
+    retire: {theme: [chalk, mono], opener: [typed], topic: [sorts]}
     per_night: 2               # 5 until 2026-11-26
     join: 30
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
@@ -921,7 +943,9 @@ targets:
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
-    per_night: 2            # "comment the square" line (no engagement bait). He saw the sample.
+    per_night: 3            # "comment the square" line (no engagement bait). He saw the sample.
+    # 2026-12-22 Muse builder: 2 -> 3. 8bit.tests' per-post views are readable now: oddone 2,282 median (n=11, none under 405) with
+    # 88,282 / 40,274 / 20,066 / 14,793, the page's four biggest; tests8 1,287 on its last 10. posts_per_day 7 -> 8.
     join: 16
   - campaign: pixel_tests   # 2026-12-20: PAUSE ON THE KICK (studio/kickgame_video.py), after a reel Dylan sent: the party only has sound
     style: kickgame         # on the song's real kicks; levels every bar / faster / traps; the win held on the last downbeat, loops.

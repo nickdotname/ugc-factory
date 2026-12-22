@@ -14,7 +14,10 @@
     "beach",
     "desert",
     "sunset",
-    "tulips"
+    "tulips",
+    "fruit",
+    "lighthouse",
+    "parrot"
    ],
    "spin": [
     "in",
@@ -3588,6 +3591,214 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "prologue",
+   "file": "prologue_s03-s05_stare_397258.mp4",
+   "song": "prologue",
+   "section": "s03-s05",
+   "style": "stare",
+   "seed": 397258,
+   "window": [
+    69.4,
+    126.27
+   ],
+   "plan": {
+    "t0": 69.4,
+    "t1": 128.467,
+    "switch": 50.07
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "aurora",
+    "length": "long",
+    "credit": "both",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.69,
+    "bass": 0.64,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03-s04_stare_482522.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03-s04",
+   "style": "stare",
+   "seed": 482522,
+   "window": [
+    55.62,
+    100.07
+   ],
+   "plan": {
+    "t0": 55.62,
+    "t1": 116.353,
+    "switch": 51.73
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "desert",
+    "length": "long",
+    "credit": "end",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.7,
+    "bass": 0.72,
+    "other": 0.49
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_hue_616905.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "hue",
+   "seed": 616905,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "ob_grey",
+    "page": "dark",
+    "flip": "false",
+    "stripe": "12",
+    "voice": "off",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_hue_479072.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "hue",
+   "seed": 479072,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "yb_red",
+    "page": "dark",
+    "flip": "false",
+    "stripe": "12",
+    "shape": "square",
+    "grid": "two",
+    "voice": "off",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_measure_253915.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "measure",
+   "seed": 253915,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ebbinghaus",
+    "palette": "paper",
+    "flip": "false",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s01_measure_728064.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "measure",
+   "seed": 728064,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "hering",
+    "palette": "blueprint",
+    "flip": "false",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -3637,6 +3848,18 @@
    "length": {
     "long": 1.0,
     "short": 1.0
+   },
+   "scene": {
+    "aurora": 1.0,
+    "autumn": 2.0,
+    "balloons": 2.0,
+    "beach": 2.0,
+    "desert": 1.0,
+    "fruit": 2.0,
+    "lighthouse": 2.0,
+    "parrot": 2.0,
+    "sunset": 2.0,
+    "tulips": 1.0
    }
   },
   "measure": {
@@ -3670,6 +3893,9 @@
     "balloons",
     "beach",
     "desert",
+    "fruit",
+    "lighthouse",
+    "parrot",
     "sunset",
     "tulips"
    ],
@@ -3706,9 +3932,14 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_white",
+    "ob_yellow",
+    "om_teal",
+    "rb_violet",
+    "rc_pink",
+    "rg_gold",
+    "yb_green",
+    "yb_red"
    ],
    "page": [
     "dark",

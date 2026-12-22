@@ -1,116 +1,6 @@
 {
-  "generated_at": "2026-12-21T12:29:23.642643Z",
+  "generated_at": "2026-12-22T11:49:01.441462Z",
   "items": [
-    {
-      "id": "bd9503ec-1f35-4525-b63b-ba01da7d4f7d",
-      "scheduled_for": "2026-12-21T12:30:00-05:00",
-      "rendered_at": "2026-12-20T17:43:38.322604Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-20/bd9503ec-1f35-4525-b63b-ba01da7d4f7d.mp4",
-      "caption": "keep up with the verse.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.509,
-        "anchor_y": 0.689,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Notta Problem — off EDUCATION by @close__quarters. save the album in bio so it comes back",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b2996f8ea0c81de37562655",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T12:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "keep up with the verse.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "aad85358-29f5-4aea-ba3e-bd3641ffdb4b",
-      "scheduled_for": "2026-12-21T18:00:00-05:00",
-      "rendered_at": "2026-12-20T20:24:45.655332Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-20/aad85358-29f5-4aea-ba3e-bd3641ffdb4b.mp4",
-      "caption": "left gets one part of the song, right gets another. then they trade\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.74,
-        "anchor_y": 0.395,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this is Talk from EDUCATION. save it so it finds you later 🎧",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "left gets one part of the song, right gets another. then they trade\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "e4ae7352-2ba3-4196-b926-ac99afb76cdd",
       "scheduled_for": "2026-12-22T12:30:00-05:00",
@@ -159,6 +49,51 @@
       ],
       "captions": {
         "instagram": "it starts slow. by the end it switches on every beat\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8518c5e2-3d7e-4392-88de-325466e27b5c",
+      "scheduled_for": "2026-12-22T18:00:00-05:00",
+      "rendered_at": "2026-12-22T09:42:22.690398Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-22/8518c5e2-3d7e-4392-88de-325466e27b5c.mp4",
+      "caption": "one half at a time, then every beat, then a freeze\nMyth of Sisyphus – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.332,
+        "anchor_y": 0.303,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this is Myth of Sisyphus, from the album EDUCATION by @close__quarters",
+      "caption_knobs": {},
+      "cover_at_ms": 11500,
+      "posts": [],
+      "captions": {
+        "instagram": "one half at a time, then every beat, then a freeze\nMyth of Sisyphus – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",

@@ -128,6 +128,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "stopit": {
@@ -135,7 +139,26 @@
     "car",
     "bollard",
     "crate",
-    "cone"
+    "cone",
+    "duck",
+    "donut",
+    "snowman",
+    "pumpkin",
+    "gift",
+    "fridge",
+    "tv",
+    "sofa",
+    "hydrant",
+    "toilet",
+    "piano",
+    "cactus",
+    "rocket",
+    "mushroom",
+    "chair",
+    "umbrella",
+    "dumbbell",
+    "cake",
+    "plane"
    ],
    "sky": [
     "golden",
@@ -166,6 +189,17 @@
     "santa",
     "elf",
     "none"
+   ],
+   "world": [
+    "town",
+    "desert",
+    "neon",
+    "snow",
+    "moon"
+   ],
+   "mode": [
+    "loop",
+    "three"
    ]
   },
   "marble": {
@@ -306,6 +340,17 @@
     "santa",
     "elf",
     "none"
+   ]
+  },
+  "dominoes": {
+   "palette": [
+    "spectrum",
+    "heat",
+    "ocean"
+   ],
+   "total": [
+    "2000",
+    "1500"
    ]
   }
  },
@@ -7858,6 +7903,324 @@
    },
    "lyrics_proven": true,
    "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "suspended",
+   "file": "suspended_s02_tubes_230269.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "tubes",
+   "seed": 230269,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "t0": 28.894,
+    "t1": 46.894,
+    "notes": 38,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "turns": "zigzag",
+    "duo": "santa",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "fixation",
+   "file": "fixation_s01_dominoes_769577.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "dominoes",
+   "seed": 769577,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "total": 2000,
+    "hits": [
+     61,
+     80,
+     106,
+     121,
+     143,
+     188,
+     195,
+     240,
+     255,
+     263,
+     270,
+     300,
+     316,
+     337,
+     345,
+     360,
+     368,
+     390,
+     480,
+     495,
+     534
+    ],
+    "zero": 540,
+    "land": 541,
+    "t0": 12.087,
+    "t1": 33.087
+   },
+   "knobs": {
+    "palette": "ocean",
+    "total": "2000",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s06_physics_529901.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "physics",
+   "seed": 529901,
+   "window": [
+    120.57,
+    128.44
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "melody",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "ask",
+    "duo": "santa",
+    "opener": "none",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.96,
+    "drums": 0.91,
+    "bass": 0.78,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_physics_333653.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "physics",
+   "seed": 333653,
+   "window": [
+    52.75,
+    66.27
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "ice",
+    "trail": "short",
+    "hook": "song",
+    "duo": "elf",
+    "opener": "typed",
+    "credit": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.89,
+    "bass": 0.88,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_fluid_160187.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "fluid",
+   "seed": 160187,
+   "window": [
+    62.51,
+    73.37
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a bottle to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bottle",
+    "paint": "sunset",
+    "opener": "punch",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.59,
+    "bass": 0.91,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_stopit_931355.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 931355,
+   "window": [
+    76.11,
+    89.14
+   ],
+   "plan": {
+    "things": [
+     "bollard"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bollard",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "neon",
+    "mode": "loop",
+    "opener": "count",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.7,
+    "bass": 0.82,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_stopit_682645.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 682645,
+   "window": [
+    32.75,
+    39.51
+   ],
+   "plan": {
+    "things": [
+     "cone"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cone",
+    "sky": "noon",
+    "ask": "stop",
+    "duo": "santa",
+    "world": "moon",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.91,
+    "bass": 0.92,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "talk",
+   "file": "talk_s02_stopit_947515.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 947515,
+   "window": [
+    53.85,
+    63.69
+   ],
+   "plan": {
+    "things": [
+     "crate"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "crate",
+    "sky": "noon",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "neon",
+    "mode": "loop",
+    "opener": "count",
+    "credit": "persistent",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.86,
+    "bass": 0.8,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -7905,10 +8268,29 @@
   },
   "stopit": {
    "thing": {
-    "car": 4.0,
-    "bollard": 3.0,
-    "crate": 3.0,
-    "cone": 2.0
+    "car": 0.0,
+    "bollard": 2.0,
+    "crate": 2.0,
+    "cone": 2.0,
+    "duck": 3.0,
+    "donut": 3.0,
+    "snowman": 3.0,
+    "pumpkin": 3.0,
+    "gift": 3.0,
+    "fridge": 3.0,
+    "tv": 3.0,
+    "sofa": 3.0,
+    "hydrant": 3.0,
+    "toilet": 3.0,
+    "piano": 3.0,
+    "cactus": 3.0,
+    "rocket": 3.0,
+    "mushroom": 3.0,
+    "chair": 3.0,
+    "umbrella": 3.0,
+    "dumbbell": 3.0,
+    "cake": 3.0,
+    "plane": 3.0
    },
    "sky": {
     "golden": 2.0,
@@ -7925,6 +8307,13 @@
     "santa": 2.0,
     "elf": 2.0,
     "none": 1.0
+   },
+   "world": {
+    "town": 2.0,
+    "desert": 1.0,
+    "neon": 2.0,
+    "snow": 2.0,
+    "moon": 1.0
    }
   },
   "physics": {
@@ -8016,6 +8405,12 @@
     "santa": 2.0,
     "elf": 2.0,
     "none": 1.0
+   }
+  },
+  "dominoes": {
+   "total": {
+    "2000": 3.0,
+    "1500": 1.0
    }
   }
  },
@@ -8139,6 +8534,10 @@
     "end",
     "both",
     "none"
+   ],
+   "endcard": [
+    "on",
+    "off"
    ]
   },
   "stopit": {
@@ -8146,7 +8545,26 @@
     "car",
     "bollard",
     "crate",
-    "cone"
+    "cone",
+    "duck",
+    "donut",
+    "snowman",
+    "pumpkin",
+    "gift",
+    "fridge",
+    "tv",
+    "sofa",
+    "hydrant",
+    "toilet",
+    "piano",
+    "cactus",
+    "rocket",
+    "mushroom",
+    "chair",
+    "umbrella",
+    "dumbbell",
+    "cake",
+    "plane"
    ],
    "sky": [
     "golden",
@@ -8177,6 +8595,17 @@
     "santa",
     "elf",
     "none"
+   ],
+   "world": [
+    "town",
+    "desert",
+    "neon",
+    "snow",
+    "moon"
+   ],
+   "mode": [
+    "loop",
+    "three"
    ]
   },
   "marble": {
@@ -8317,6 +8746,17 @@
     "santa",
     "elf",
     "none"
+   ]
+  },
+  "dominoes": {
+   "palette": [
+    "spectrum",
+    "heat",
+    "ocean"
+   ],
+   "total": [
+    "2000",
+    "1500"
    ]
   }
  }

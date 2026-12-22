@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-21T12:01:28.949340Z",
+  "generated_at": "2026-12-22T11:34:25.127883Z",
   "items": [
     {
-      "id": "b659e213-d361-4827-9eec-a0a32e0a71d3",
-      "scheduled_for": "2026-12-21T18:20:00-05:00",
-      "rendered_at": "2026-12-21T09:35:48.928252Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-21/b659e213-d361-4827-9eec-a0a32e0a71d3.mp4",
-      "caption": "loud on the bus, quiet in your head\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "id": "ca9b672e-0c67-44cd-b080-616af71c68ef",
+      "scheduled_for": "2026-12-22T18:20:00-05:00",
+      "rendered_at": "2026-12-22T09:35:59.424160Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-22/ca9b672e-0c67-44cd-b080-616af71c68ef.mp4",
+      "caption": "one song from EDUCATION, fifteen seconds at a time\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_13.mp4",
+        "hook": "hook_11.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.632,
-        "anchor_y": 0.442,
+        "anchor_x": 0.448,
+        "anchor_y": 0.615,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "full_ride",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "EDUCATION is out now — Full Ride is one of 15. save it, link in bio",
+      "first_comment": "Fixation is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d515e610-3954-45d1-b1f4-e60a37338caf",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T18:20:00-05:00"
-        }
-      ],
+      "cover_at_ms": 9000,
+      "posts": [],
       "captions": {
-        "instagram": "loud on the bus, quiet in your head\nFull Ride – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Full Ride — Close Quarters · EDUCATION"
+        "instagram": "one song from EDUCATION, fifteen seconds at a time\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Fixation — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

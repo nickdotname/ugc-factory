@@ -70,6 +70,8 @@ def prepare(template, spec, dur, work, three=False):
     for f in (KIT / 'fonts').glob('*.woff2'):
         link(f, work / 'fonts' / f.name)
     link(KIT / 'vendor' / 'gsap.min.js', work / 'vendor' / 'gsap.min.js')
+    for name, src in (spec.get('files') or {}).items():      # big data a page fetches itself: {name: path} -> data/<name>
+        link(Path(src), work / 'data' / name)
     if three:
         t = KIT / 'node_modules' / 'three'
         link(t / 'build' / 'three.module.js', work / 'vendor' / 'three' / 'three.module.js')

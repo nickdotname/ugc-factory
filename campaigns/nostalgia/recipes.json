@@ -3178,6 +3178,240 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_defrag_44302.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "defrag",
+   "seed": 44302,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "caption": "defragmenting drive C",
+    "photo": "",
+    "moves": 1155,
+    "files": 48,
+    "done_s": 10.43,
+    "seconds": 12.1
+   },
+   "knobs": {
+    "look": "rainbow",
+    "files": "many",
+    "words": "none",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_defrag_675587.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "defrag",
+   "seed": 675587,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "caption": "sunday afternoon on the family computer",
+    "photo": "",
+    "moves": 1093,
+    "files": 49,
+    "done_s": 13.59,
+    "seconds": 15.27,
+    "trial": true
+   },
+   "knobs": {
+    "look": "classic",
+    "files": "many",
+    "words": "line",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_defrag_270271.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "defrag",
+   "seed": 270271,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "caption": "defragmenting drive C",
+    "photo": "",
+    "moves": 1197,
+    "files": 23,
+    "done_s": 14.69,
+    "seconds": 16.37
+   },
+   "knobs": {
+    "look": "rainbow",
+    "files": "few",
+    "words": "none",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01-s02_onenight_715347.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01-s02",
+   "style": "onenight",
+   "seed": 715347,
+   "window": [
+    42.02,
+    86.37
+   ],
+   "plan": {
+    "t0": 42.02,
+    "t1": 83.751,
+    "trial": true
+   },
+   "knobs": {
+    "choice": "night",
+    "duo": "santa",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.55,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_memory_828149.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "memory",
+   "seed": 828149,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 65.62,
+    "t1": 89.62,
+    "trial": true
+   },
+   "knobs": {
+    "script": "4A",
+    "format": "nap",
+    "credit": "end",
+    "duo": "elf",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-22",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_memorytake_74744.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "memorytake",
+   "seed": 74744,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "t0": 43.5751,
+    "t1": 66.1241,
+    "route": [
+     "hallway",
+     "kitchen",
+     "living",
+     "backyard",
+     "street",
+     "mall"
+    ],
+    "stunts": [
+     "loop",
+     "roll",
+     "whip",
+     "orbit",
+     "loop"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "hallway",
+    "pace": "six",
+    "duo": "none",
+    "line": "POV: it's the last saturday of summer break",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "menu": {
@@ -3293,7 +3527,8 @@
   "defrag": {
    "look": [
     "rainbow",
-    "classic"
+    "classic",
+    "photo"
    ],
    "files": [
     "few",
@@ -3328,7 +3563,21 @@
    "script": [
     "4A",
     "4B",
-    "3A"
+    "3A",
+    "alone",
+    "curfew",
+    "firstday",
+    "grandma",
+    "grounded",
+    "halfday",
+    "moving",
+    "nophones",
+    "project",
+    "saturday",
+    "school",
+    "sick",
+    "sleepover",
+    "sunday"
    ],
    "credit": [
     "end",
@@ -3371,6 +3620,23 @@
    "credit": [
     "end",
     "none"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
+  },
+  "onenight": {
+   "choice": [
+    "hour",
+    "night",
+    "wake"
+   ],
+   "duo": [
+    "santa",
+    "elf"
    ],
    "audio": [
     "vocals",
@@ -3488,7 +3754,8 @@
   "defrag": {
    "look": [
     "rainbow",
-    "classic"
+    "classic",
+    "photo"
    ],
    "files": [
     "few",
@@ -3517,12 +3784,26 @@
   },
   "memory": {
    "format": [
-    "nap",
-    "dayarc"
+    "nap"
    ],
    "script": [
+    "3A",
     "4A",
-    "4B"
+    "4B",
+    "alone",
+    "curfew",
+    "firstday",
+    "grandma",
+    "grounded",
+    "halfday",
+    "moving",
+    "nophones",
+    "project",
+    "saturday",
+    "school",
+    "sick",
+    "sleepover",
+    "sunday"
    ],
    "credit": [
     "end",
@@ -3572,6 +3853,23 @@
     "vocals",
     "instrumental"
    ]
+  },
+  "onenight": {
+   "choice": [
+    "hour",
+    "night",
+    "wake"
+   ],
+   "duo": [
+    "santa",
+    "elf"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
   }
  },
  "odds": {
@@ -3587,6 +3885,11 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "look": {
+    "rainbow": 2.0,
+    "classic": 1.0,
+    "photo": 0.0
    }
   }
  }
