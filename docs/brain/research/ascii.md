@@ -137,6 +137,25 @@ letters on black. It is not true of ten thousand small square cells with a mark 
 size the marks are a texture and the colours are the picture. So a scene for the dot grid is painted as a picture
 (soft fields, discs, glows), then marked; a scene for the letter grid is drawn as lines.
 
+## Seventh pass (2026-12-22): ranked at phone size, and one event to wait for
+
+Every live look drawn at 360 px wide. Ranked by eye against the reference pages in the passes above (no reference page was
+opened again this time), with our own median views:
+
+1. spill (1,872), donut, horizon, burn (no numbers yet): the page or the object is destroyed while you watch. Colour, one body.
+2. tunnel (1,525), saturn (1,434), station (484, best 1,704): one bold shape in depth, one or two hues.
+3. crossing, starry, lighthouse, wave (405-651): full frames, but the same picture at second 1 and second 12.
+4. rally, nighttrain, dragon (218-275): small or thin subject; you have to look for what moves.
+5. record, earthrise (163-188), and cinema's still paintings (80-125): nothing changes.
+
+What separates 1 from 5 is not the letters: it is that frame 300 looks nothing like frame 0. Mean difference between frame 0
+and frames 120 / 300 at phone size: spill 36, horizon 38, burn 38, donut 32, against saturn 4, nighttrain 4, record 7.
+(saturn and tunnel show it is not the only way.) What separated the whole set from the references was brightness: see
+traps.md, "A letter picture that looks dark on a phone".
+
+Glyph choice was already shape-matched (six samples a cell, two contrast steps; https://alexharri.com/blog/ascii-rendering), so
+that was left alone. Built: cube, glass, launch, unsort, bytes ([[styles]]).
+
 ## Ideas not built
 
 - Shape letters in the typesetter (letters.py, goldfish): needs per-family shape vectors.
