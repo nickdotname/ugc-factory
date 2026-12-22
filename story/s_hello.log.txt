@@ -1,0 +1,5 @@
+note: ignoring unknown spec fields: scale
+wrote 16 snapshots to /tmp/blox-l6s4pj9v/v.snaps
+ 
+snaps in /tmp/blox-l6s4pj9v/v.snaps dur 31.8
+seconds: 97
