@@ -9,7 +9,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--campaign', required=True); ap.add_argument('--video', required=True)
-ap.add_argument('--song', required=True); ap.add_argument('--caption', required=True); ap.add_argument('--at', default='', help='ISO time with zone, blank = now'); ap.add_argument('--log', default='', help='a json list this post is added to'); a = ap.parse_args()
+ap.add_argument('--song', required=True); ap.add_argument('--caption', required=True); ap.add_argument('--at', default='', help='ISO time with zone, blank = now'); ap.add_argument('--log', default='', help='a json list this post is added to'); ap.add_argument('--replace', default='', help='a post Buffer still holds that this one takes the place of'); a = ap.parse_args()
 cfg = yaml.safe_load(open(os.path.join(REPO, 'campaigns', a.campaign, 'config.yaml')))
 name = ((cfg.get('accounts') or {}).get('names') or [None])[0]
 if not name: sys.exit('campaign has no account')
@@ -26,7 +26,7 @@ text = a.caption.replace('\\n', '\n').replace('{name}', title)
 
 def logged(pid):
     if not a.log: return
-    p = os.path.join(REPO, a.log); L = json.load(open(p)) if os.path.exists(p) else []
+    p = os.path.join(REPO, a.log); L = [x for x in (json.load(open(p)) if os.path.exists(p) else []) if x['id'] != a.replace.strip()]
     L.append(dict(id=pid, account=name, due=at.isoformat(), video='%s/%s/%s' % (base, tag, nm), caption=text))
     json.dump(L, open(p, 'w'), indent=1, ensure_ascii=False)
 
@@ -37,7 +37,9 @@ if acct.get('provider') not in ('instagram', 'youtube'):          # this account
     from src.publishers.base import PublishRequest
     from src.publishers.buffer import BufferPublisher
     key = os.environ.get(acct['api_key_secret']) or sys.exit('%s is not set' % acct['api_key_secret'])
-    r = BufferPublisher(key, get_logger(command='post_file'), organization_id=acct.get('organization_id')).create_post(PublishRequest(
+    B = BufferPublisher(key, get_logger(command='post_file'), organization_id=acct.get('organization_id'))
+    if a.replace.strip(): B.delete_post(a.replace.strip()); print('took back', a.replace)          # first the old one: two copies would be worse than none
+    r = B.create_post(PublishRequest(
         channel_id=str(acct['channel_id']), text=text, video_url='%s/%s/%s' % (base, tag, nm), scheduled_for=max(at, now + datetime.timedelta(minutes=3)), share_to_feed=True))
     logged(r.post_id); print('Buffer holds', r.post_id, 'for', name, 'at', r.scheduled_for); sys.exit()
 pid = 'igo-' + str(uuid.uuid4())
