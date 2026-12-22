@@ -97,18 +97,18 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-23T14:08:20-05:00"
         }
       ],
       "captions": {
         "instagram": "this is what sin and cos look like when they dance\n🎧 Full Ride – @close__quarters #generativeart #creativecoding #codeart #tinycode\n\nlink in bio to stream Full Ride"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
