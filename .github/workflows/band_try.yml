@@ -13,6 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - {out: clones_ride, style: clones, song: full-ride, seed: 7, win: '10,30', knobs: '{"palette":"poster","last":"inks","ask":"guy","order":"bass"}'}
           - {out: clones_same, style: clones, song: wont-be-the-same-again, seed: 9, win: '110,130', knobs: '{"palette":"riso","last":"inks","ask":"guy"}'}
           - {out: clones_fix, style: clones, song: fixation, seed: 7, win: '93,112', knobs: '{"palette":"night","last":"inks","ask":"one"}'}
     steps:
