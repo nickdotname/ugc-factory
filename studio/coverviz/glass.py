@@ -22,7 +22,7 @@ SHARDS = 90
 
 
 def setup(s):
-    global S, page, hits, spot, piece, mid, edge, lean, away, cut
+    global S, page, hits, spot, piece, mid, edge, lean, away, cut, free
     S = s
     text = ' '.join(open(__file__).read().split('# ---\n')[-1].split())
     page = np.full((s.R, s.C), ' ', '<U1')
@@ -31,7 +31,7 @@ def setup(s):
         page[row] = list((text * 2)[at:at + s.C])
     # a hit on every bar line; the last leaves time to see it fall
     first = np.ceil(s.beat[0] / 4 - .1) * 4
-    last = np.floor((s.beat[-1] - 6.5) / 4) * 4
+    last = np.floor((s.beat[-1] - 7.5) / 4) * 4
     hits = np.arange(min(first, last), last + 1, 4)
     r = np.random.default_rng(s.seed)
     spot = np.array([r.uniform(-90, 90), r.uniform(-20, 60)])
@@ -53,6 +53,12 @@ def setup(s):
     away = np.stack([(mid[:, 0] - spot[0]) * (.35 + push),
                      (mid[:, 1] - spot[1]) * (.35 + push),
                      -r.uniform(60, 420, SHARDS) * (.4 + push)], 1)
+
+
+    # every hit after the first knocks a few out; the last, the rest
+    rank = np.argsort(np.argsort(far)) / SHARDS
+    k = np.ceil((rank / .38) ** .67 * (len(hits) - 2)).astype(int)
+    free = hits[np.clip(k, 1, len(hits) - 1)]
 
 
 def place():
@@ -82,20 +88,21 @@ def morning(t, won):
     return ch, sky * (1 + .5 * np.exp(-won * 1.6))
 
 
-def pane(won):
-    # where every shard is now: the letter and light in each cell
+def pane(b):
+    # the shards in the air now: the letter and light in each cell
     x, y = place()
     ch, col = blank(S.R, S.C)
     depth = np.full(x.shape, 1e9)
-    go = .9 * won / (1 + .30 * won)            # fast, then floating
     ray = np.stack([x, y, 0 * x + EYE], -1).reshape(-1, 3)
-    for k in range(SHARDS):
+    for k in np.nonzero(free <= b)[0]:
+        won = b - free[k]
+        go = .9 * won / (1 + .50 * won)        # fast, then floating
         a = go * (.35 + .5 * abs(away[k, 2]) / 420)
         X, Y, Z = lean[k]
         K = np.array([[0, -Z, Y], [Z, 0, -X], [-Y, X, 0]])
         turn = np.eye(3) + np.sin(a) * K + (1 - np.cos(a)) * K @ K
         at = np.append(mid[k], EYE) + away[k] * go
-        at[1] += 13 * won * won                 # and down
+        at[1] += 5 * won * won                 # and down
         # the ray through a cell meets the shard's plane: where?
         n = turn[:, 2]
         z = (n @ at) / (ray @ n + 1e-6)
@@ -123,24 +130,24 @@ def draw(i):
     x, y = place()
     won = b - hits[-1]                          # beats since it broke
     n = (hits <= b).sum()
-    if won < 0:
-        ch, col = page.copy(), np.tile(np.float32(TYPE), (S.R, S.C, 1))
+    ch, col = morning(t, won if won > 0 else 9)
+    hold = free[piece] > b                      # still in the frame
+    if hold.any():
+        type_ = np.tile(np.float32(TYPE), (S.R, S.C, 1))
         # the cracks so far: each hit drives them further out
         since = b - hits[n - 1] if n else 9
         jump = 1 - np.exp(-7 * since)
-        far = 90 + 620 * (n - 1 + jump) / len(hits)
+        far = 110 + 640 * (n - 1 + jump) / len(hits)
         d = np.hypot(x - spot[0], y - spot[1])
         on = edge & (d < far)
-        ch[on] = cut[on]
+        letter = np.where(on, cut, page)
         glow = np.clip(1.25 - .8 * d / far + .5 * np.exp(-since), 0, 1)
-        col[on] = mix(TYPE, LEAK, glow)[on]
         soft = np.exp(-d / 130) * n / len(hits)
-        col = np.where(on[..., None], col, mix(col, LEAK, soft * .7))
-    else:
-        ch, col = morning(t, won)
-        c2, k2 = pane(won)
-        on = c2 != ' '
-        ch[on], col[on] = c2[on], k2[on]
+        type_ = mix(type_, LEAK, np.where(on, glow, soft * .7))
+        ch[hold], col[hold] = letter[hold], type_[hold]
+    c2, k2 = pane(b)
+    on = c2 != ' '
+    ch[on], col[on] = c2[on], k2[on]
     # the ball: out towards us and back, once a bar; then through
     u = ((b - hits[0]) % 4) / 4
     out = 4 * u * (1 - u) * 520 if won < 0 else -900 * won
