@@ -987,6 +987,18 @@ low-poly: Dylan rejected that look twice).
 ## cs (algorithm.races, live 2026-12-17)
 
 `studio/cs_video.py` + `studio/csviz/` (core.py: cairo vectors at 1080x1920, Inter + Latin Modern from `fonts/` through Pillow masks, bloom, drifting dot grid, eased motion, kick pulses). 32 beats, question on frame 0, every number computed. Topics: `memory` (if L1 took 1 s: the hierarchy as low-poly slabs, a request falling through, latencies x2e9), `bigo` (curves rescaling, then six lanes racing one log clock at 1 us/op: n^2 11.6 days, 2^n 10^301,016 years), `bsearch` (binary search zooming into a million vs a linear scan). ~50 s a video on 2 cores. Next topics: CPU scheduling, paging, deadlock, cache lines, pipelines, hash tables.
+## The story pages' new looks (2026-12-21)
+
+- **onenight** (nostalgia.hub.vhs, paused; `studio/onenight_video.py`, mode `pick` of `sims/nostalgia.html`): four places fill the screen on frame 0, a cursor hops, a stake, a count from three; then 12 shots of 2.75 s on the beat, three a place: two comforts, one quiet wrong detail that is never explained; the grid comes back with the song. Knob `choice`: wake (a pool, a mall, a night train, a treehouse; "you stay until the song ends"), night, hour. ~42 s.
+- **boss** (retro.vibes.arcade, paused; `studio/boss_video.py`, `sims/boss.html`): a boss fight against an everyday thing, every beat a hit, a second phase, a last line. Knob `boss`: clock, printer, vending, cart, microwave. ~18 s.
+- **defrag `look: photo`**: every cell is a pixel of one of our own pictures (knob `photo`: dock, tv, house, dog, cake), coming in row by row; no dialog over it at the end.
+- **familiar `film: burst`**: twelve of the `pick` places, one a beat (never faster than ~2 a second), then one held for 5 s.
+- **tripintro `acts: four`** (`moment_video.takes`): the impossible thing on frame one, a second place, somebody looking into the room, then quiet. **mind `stage: room`** (`mind_video.stage_beats`): numbers and meters stand in the room with the duo.
+- **blox**: stories live in `studio/blox_stories.py`, with the five tests a story has to pass at its top. Sound effects are drawn in `studio/sfx.py` (no samples).
+- **spirit beings** blackhole, stone and tv; `DEPTH_WEIGHT` light 0 means those scripts stay in the bank and are not offered.
+
+The four knob looks are at 0 in nightly.yaml (`dice:`) until Dylan has seen the samples.
+
 ## familiar (retro.vibes.arcade, live 2026-12-17)
 
 `studio/familiar_video.py` (Blender via the listen kit, `studio/listen/rooms.py` `Rooftop`): one held, slowly drifting PS2 shot of someone sitting on a rooftop ledge, back to us, over a generic skyline at dusk or night; plain song; one small nostalgia line mid-frame ("this feels familiar..."). Knobs: set, light, line. Dylan (2026-12-17): good enough to post, keep improving: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better backgrounds and characters, more animation.
