@@ -13,18 +13,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {style: spinodd, seed: '5', song: talk, win: '30,42', name: ducks_day, knobs: '{"thing":"duck","water":"day","field":"wave"}'}
-          - {style: spinodd, seed: '6', song: suspended, win: '40,52', name: boats_night, knobs: '{"thing":"boat","water":"night","field":"scatter"}'}
-          - {style: spinodd, seed: '9', song: prologue, win: '30,54', name: flamingos_peach, knobs: '{"thing":"flamingo","water":"day","field":"swirl"}'}
+          - {style: illusion, seed: '6', song: suspended, win: '40,55', name: stage_dancer, knobs: '{"kind":"shadow","shape":"dancer","stage":"lit"}'}
+          - {style: illusion, seed: '5', song: talk, win: '30,45', name: stage_cat, knobs: '{"kind":"cloud","shape":"cat","stage":"lit"}'}
           - {style: tinycode, seed: '6', song: suspended, win: '40,50', name: wide_city, knobs: '{"palette":"neon","glow":"1.0","trail":"0.0","opener":"live","program":"city","layout":"wide"}'}
-          - {style: tinycode, seed: '6', song: suspended, win: '40,50', name: before_city, knobs: '{"palette":"neon","glow":"1.0","trail":"0.0","opener":"live","program":"city","layout":"editor"}'}
           - {style: tinycode, seed: '5', song: talk, win: '30,40', name: wide_cat, knobs: '{"palette":"neon","glow":"1.0","trail":"0.0","opener":"live","program":"cat","layout":"wide"}'}
-          - {style: tinycode, seed: '8', song: notta-problem, win: '40,50', name: wide_eye, knobs: '{"palette":"neon","glow":"1.0","trail":"0.0","opener":"live","program":"eye","layout":"wide"}'}
           - {style: tinycode, seed: '8', song: talk, win: '30,42', name: wide_plasma, knobs: '{"palette":"neon","glow":"1.0","trail":"0.0","opener":"live","program":"plasma","layout":"wide"}'}
           - {style: cane, seed: '5', song: talk, win: '23,38', name: cane_moon, knobs: '{"roll":"moon","clay":"night"}'}
           - {style: cane, seed: '6', song: suspended, win: '40,55', name: cane_koi, knobs: '{"roll":"koi","clay":"candy"}'}
-          - {style: ebru, seed: '8', song: talk, win: '30,45', name: ebru_gelgit, knobs: '{"pattern":"gelgit","palette":"ocean","bath":"cream"}'}
-          - {style: illusion, seed: '7', song: talk, win: '30,45', name: shadow_guitar, knobs: '{"kind":"shadow","shape":"guitar","palette":"ember"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
