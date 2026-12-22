@@ -263,7 +263,7 @@ def halves(k, u, t):         # one second, half a second, a quarter: the steps n
         b = a + (x1 - a) / 2; q = ease(.12 + .8 * (1 - .8 ** i), .12 + .8 * (1 - .8 ** (i + 1)), u)
         if q <= 0: break
         k.path([(a + (b - a) * j / 20, y - (b - a) * .55 * math.sin(math.pi * j / 20)) for j in range(21)], GOLD, 7, 1, q); n = i + 1 if q > .5 else n; k.path([(b, y - 24), (b, y + 24)], GOLD, 5, q); a = b
-    k.text('THOUGHTS: %s' % ('{:,}'.format(3 ** n) if n > 3 else str(max(1, n))), 540, y + 300, 1.6, WHITE, ease(.14, .2, u))
+    k.text('THOUGHTS: %s' % (max(1, n)), 540, y + 300, 1.6, WHITE, ease(.14, .2, u))
 
 
 def oneline(k, u, t):        # one line runs up and down through time; where it crosses NOW there is somebody, every time
