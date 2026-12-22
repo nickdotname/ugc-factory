@@ -13,16 +13,17 @@ jobs:
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libsm6 libxkbcommon0 libegl1 ffmpeg
           pip -q install bpy==5.3.1
+          pip -q install -r requirements.txt -r studio/requirements.txt
       - name: render and publish, scene by scene
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           while read -r S SCALE SPP FRAMES; do
             [ -z "$S" ] && continue
-            t0=$(date +%s); O=out/$S-$SCALE; python studio/signs/plates.py $S $O --scale $SCALE --spp $SPP $FRAMES | tail -2
+            t0=$(date +%s); O=out/$S-$SCALE; timeout 1500 python -u studio/signs/plates.py $S $O --scale $SCALE --spp $SPP $FRAMES < /dev/null | grep -E 'Saved|Error' || true
             if [ -z "$FRAMES" ]; then
               mkdir -p seq && rm -f seq/*; k=0; for f in $O/base_*.png $O/ink_*.png; do [ -f "$f" ] && cp $f $(printf seq/%03d.png $k) && k=$((k+1)); done
-              ffmpeg -v error -y -framerate 30 -i seq/%03d.png -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p out/$S.mp4; cp $O/meta.json out/$S.json
-            else for f in $O/*.png; do ffmpeg -v error -y -i $f -q:v 1 out/pv-$S-$(basename ${f%.png}).jpg; done; fi
+              mkdir -p out; ffmpeg -nostdin -v error -y -framerate 30 -i seq/%03d.png -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p out/$S.mp4; cp $O/meta.json out/$S.json; cp out/$S.mp4 out/$S.json studio/signs/
+            else for f in $O/*.png; do ffmpeg -nostdin -v error -y -i $f -q:v 1 out/pv-$S-$(basename ${f%.png}).jpg; done; fi
             echo "$S $SCALE $SPP: $(( $(date +%s) - t0 )) s" | tee -a out/times.txt
             for i in 1 2 3 4 5 6 7 8; do
               rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
@@ -31,3 +32,18 @@ jobs:
               sleep $((RANDOM % 9 + i * 4))
             done
           done < try.txt
+      - name: samples
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p smp
+          while IFS='|' read -r NAME STYLE SONG SEED WIN KNOBS; do
+            [ -z "$NAME" ] && continue
+            CQ_KNOBS="$KNOBS" CQ_WINDOW=$WIN CQ_PRESET=medium timeout 1500 python studio/${STYLE}_video.py studio/songs/$SONG $SEED smp/$NAME.mp4 < /dev/null 2>&1 | tail -4 || true
+          done < samples.txt
+          ls -la smp
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            git -C "$RUNNER_TEMP/o" sparse-checkout set culture; mkdir -p "$RUNNER_TEMP/o/culture"; cp smp/*.mp4 smp/*.json "$RUNNER_TEMP/o/culture/" 2>/dev/null || true
+            (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "culture samples" && git push -q origin anim-try-out) && break
+            sleep $((RANDOM % 9 + i * 4))
+          done
