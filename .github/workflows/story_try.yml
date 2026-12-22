@@ -29,10 +29,13 @@ jobs:
         with: {python-version: "3.11"}
       - name: setup
         run: |
-          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng imagemagick
-          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          # the apt mirror was down on 12-21 (three tries, 13 minutes, then nothing): take ffmpeg from pip when it is
+          (sudo timeout 60 apt-get update -qq && sudo timeout 90 apt-get install -y -qq ffmpeg espeak-ng libegl1 libgl1 libgl1-mesa-dri fonts-dejavu-core fonts-liberation) >/dev/null 2>&1 || echo "apt is down"
+          if ! command -v ffprobe >/dev/null; then pip install -q static-ffmpeg && d=$(python -c "import static_ffmpeg.run as r; print(__import__('os').path.dirname(r.get_or_fetch_platform_executables_else_raise()[0]))"); sudo ln -sf $d/ffmpeg $d/ffprobe /usr/local/bin/; fi
+          ffmpeg -version | head -1
           pip install -q -r requirements.txt -r studio/requirements.txt
           bash studio/animkit/setup.sh
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then pip install -q matplotlib; sudo mkdir -p /usr/share/fonts/truetype/dejavu; sudo cp $(python -c "import matplotlib;print(matplotlib.get_data_path())")/fonts/ttf/DejaVuSans*.ttf /usr/share/fonts/truetype/dejavu/; fi
           if [ "${{ matrix.job.bpy }}" = "1" ]; then pip install -q "bpy>=4.2,<5"; fi
       - name: Install the narrator (Kokoro)
         if: matrix.job.voices != ''
@@ -51,7 +54,7 @@ jobs:
           mkdir -p out snaps; export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) O=out/$NAME
           start=$(date +%s); eval "timeout 11000 $CMD" 2>&1 | tail -40 | tee out/$NAME.log.txt
           d=$(grep -o '/tmp/[^ ]*snaps' out/$NAME.log.txt | tail -1); [ -n "$d" ] && [ -d "$d" ] && cp "$d"/* snaps/ 2>/dev/null
-          if ls snaps/* >/dev/null 2>&1; then montage $(ls -v snaps/*) -resize 270x480 -tile 7x -geometry +3+3 out/$NAME.jpg; fi
+          if ls snaps/* >/dev/null 2>&1; then python sheet_try.py snaps out/$NAME.jpg; fi
           echo "seconds: $(( $(date +%s) - start ))" >> out/$NAME.log.txt
           f=out/$NAME.mp4; if [ -f "$f" ]; then ffprobe -v error -show_entries format=duration,bit_rate -of csv=p=0 "$f" >> out/$NAME.log.txt; ffmpeg -hide_banner -nostats -i "$f" -af ebur128=peak=true -f null - 2>&1 | tail -14 >> out/$NAME.log.txt; fi
           ls -la out
