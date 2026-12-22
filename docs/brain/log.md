@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22: **the show starts on @the.loose.change** (`show`, day 1 of 30; Dylan: "this one is perfect! lets start posting"): Gary the landlord, one narrator, votes in the comments. post_file.yml can post through Buffer, at a set time, and keeps a log. nick_studio 2 -> 1 a day beside it. boss: the clip with the black shots is never booked (`require: [view]`). [[styles]]
 - 2026-12-22: **sonic.dancer, `places`** (live: feel 1, bassspot 1, places 1): the same song from seven places, after a headphones reel Dylan sent. **drain** (live, one of duel's slots): the title is the song's name (Dylan). [[styles]]
 - 2026-12-22: **boss**: the shot through the boss's eyes hid its own body from the camera (the printer filled the frame with black in the rehearsal render).
 - 2026-12-21: **fourier.reveal, `pentip`** (paused, sample sent): the pen's own view of a face being drawn by 700 circles. [[styles]]

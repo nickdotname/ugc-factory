@@ -31,6 +31,7 @@ targets:
     join: 8
   - campaign: retro_arcade     # studio/boss_video.py (2026-12-21): a PS2-era boss fight against an alarm clock, a printer, a vending machine, a cart
     style: boss                # with one bad wheel, a microwave at 2 AM; every beat is a hit, two phases. Paused until Dylan has seen the sample;
+    require: [view]            # 2026-12-22: the one clip made before the black shots were fixed has no such knob
     per_night: 1
     join: 24
   - campaign: nyc_daily        # studio/nyclight_video.py: tonight's sunset in New York (computed, dated) over the city going from sunset to morning
