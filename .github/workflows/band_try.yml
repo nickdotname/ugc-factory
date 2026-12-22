@@ -12,8 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: producer_zoom_evil, style: producer, song: evil-close-quarters, seed: 5, win: '20,33', knobs: '{"look":"zoom","colours":"0"}'}
-          - {name: producer_zoom_fixation, style: producer, song: fixation, seed: 9, win: '96,110', knobs: '{"look":"zoom","colours":"2"}'}
+          - {name: skit_be-honest, style: skit, song: prologue, seed: 2, win: '20,30', knobs: '{"moment":"prologue.1","room":"yellow"}'}
+          - {name: skit_small-amp, style: skit, song: myth-of-sisyphus, seed: 2, win: '20,30', knobs: '{"moment":"myth-of-sisyphus.1","room":"sky"}'}
+          - {name: skit_wearing-the-drums, style: skit, song: full-ride, seed: 2, win: '20,30', knobs: '{"moment":"full-ride.3","room":"pink"}'}
+          - {name: skit_the-something, style: skit, song: notta-problem, seed: 2, win: '20,30', knobs: '{"moment":"notta-problem.1","room":"pink"}'}
+          - {name: receipt_boulder, style: receipt, song: myth-of-sisyphus, seed: 8, win: '20,30', knobs: '{"moment":"myth-of-sisyphus.1","night":"blue","paper":"white"}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -29,6 +32,7 @@ jobs:
         run: |
           mkdir -p out
           export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)
+          for i in 1 2 3 4; do timeout 60 $HYPERFRAMES_BROWSER_PATH --version && break; done   # warm: a cold Chrome times the renderer out
           CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} timeout 5000 python $([ ${{ matrix.style }} = producer ] && echo studio/lyric_video.py studio/songs/${{ matrix.song }} producer || echo studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }}) ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -25
           ls -la out
       - name: publish
