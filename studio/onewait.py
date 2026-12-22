@@ -120,7 +120,7 @@ class Base:
             if i % 90 == 0: print(i, '/', self.n, flush=True)
         p.stdin.close(); p.wait()
         aud = out[:-4] + '.m4a'; audio.audio_clip(self.slug, self.t0, self.t1, aud)
-        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', out])
+        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-t', '%.3f' % (self.n / FPS), '-movflags', '+faststart', out])     # not -shortest: it dropped the last frames, and the loop fade with them
         os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         with open(out[:-4] + '.json', 'w') as fh: json.dump(self.record(), fh, ensure_ascii=False)
