@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22: **experiments**: algorithm.races race2 back on, 1 a night (winning 9.52x, n=6; posts_per_day 7 -> 8); zoom.into.art artplay 2 -> 3 (1.72x, n=10; posts_per_day 4 -> 5). duel / track / stopit held at the 11 h window's ceiling. [[reviews/2026-12-22-experiments]]
 - 2026-12-22: **sonic.dancer, `places`** (live: feel 1, bassspot 1, places 1): the same song from seven places, after a headphones reel Dylan sent. **drain** (live, one of duel's slots): the title is the song's name (Dylan). [[styles]]
 - 2026-12-22: **boss**: the shot through the boss's eyes hid its own body from the camera (the printer filled the frame with black in the rehearsal render).
 - 2026-12-21: **fourier.reveal, `pentip`** (paused, sample sent): the pen's own view of a face being drawn by 700 circles. [[styles]]
