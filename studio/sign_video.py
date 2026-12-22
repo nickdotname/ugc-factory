@@ -128,9 +128,9 @@ class Video:
     def fit(self, text, w, h):
         """The break that lets the words be biggest: (rows, a size each, is the first row a head?)."""
         if PAGE == 'her':
-            rows = text.split('|'); heads = len(rows) > 1; fn = lambda s: ImageFont.truetype(self.font, s); big = 230 if len(rows) < 3 else 172
+            rows = text.split('|'); heads = len(rows) > 1; fn = lambda s: ImageFont.truetype(self.font, s); big = 330 if len(rows) < 3 else 250
             while big > 40 and fn(big).getlength(rows[0]) > w * .92: big -= 3
-            small = min(int(big * (.80 if len(rows) > 2 else .74)), 150)
+            small = min(int(big * (.96 if len(rows) > 2 else .74)), 200)
             while small > 40 and max([fn(small).getlength(x) for x in rows[1:]] + [0]) > w * .90: small -= 3
             while (big + small * (len(rows) - 1)) * self.pitch + big * .2 > h * .97: big -= 3; small = min(small, int(big * .86))
             return rows, [big] + [small] * (len(rows) - 1), heads
@@ -183,7 +183,7 @@ class Video:
         c = c / np.maximum(m, 1e-4)[..., None]; m = np.clip(m, 0, 1)[..., None]; base = self.base[k].astype(np.float32)
         if PAGE == 'date':
             dark = np.float32([.035, .03, .03]); ink = np.where(self.which(k, first, second, P, S), base * (np.float32([.80, .035, .03]) if self.hue == 'red' else dark), base * dark)
-        else: ink = self.inked(k, base) * c
+        else: ink = np.minimum(self.inked(k, base) * {'her': 1.28, 'college': 1.14}.get(PAGE, 1.06), 250) * c
         return base * (1 - m) + ink * m
 
     def inked(self, k, base):
