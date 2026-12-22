@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {m: show1b, pip: 'qwen-tts faster-whisper'}
+          - {m: show1c, pip: 'qwen-tts faster-whisper'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
