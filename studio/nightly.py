@@ -800,14 +800,19 @@ def vocal_or_not(out, song_dir, seed, forced=None):
 _STARTED = __import__('time').time()
 
 
+def past_budget():
+    """Whether the run has used its time (CQ_BUDGET_MIN minutes, 0 or unset: no limit)."""
+    budget = float(os.environ.get('CQ_BUDGET_MIN') or 0)
+    return bool(budget) and (__import__('time').time() - _STARTED) / 60.0 > budget
+
+
 def render(job, solo=False):
     song_dir, style, seed, out, (t0, t1) = job[:5]
     # 2026-12-19: the 12-18 night ran into the job's time limit (210 min) and was cancelled mid-render. Past the budget
     # (CQ_BUDGET_MIN, set by studio.yml under its timeout) a render is skipped, so the run ends on its own and every
     # finished video is recorded and ingested; the skipped ones come back the next night.
-    budget = float(os.environ.get('CQ_BUDGET_MIN') or 0)
-    if budget and (__import__('time').time() - _STARTED) / 60.0 > budget:
-        print('   skip %s: past the night\'s %d-minute budget' % (os.path.basename(out), budget), flush=True); return None
+    if past_budget():
+        print('   skip %s: past the night\'s %s-minute budget' % (os.path.basename(out), os.environ.get('CQ_BUDGET_MIN')), flush=True); return None
     # Moving colour fields fall apart into blocks at a low bitrate, and Instagram re-encodes whatever it is given,
     # so they get the most room; the flat-colour desktop and waveform styles need less.
     crf, cap, buf = ('23', '6M', '12M') if style in VISUAL else ('24', '4M', '8M')
@@ -908,6 +913,57 @@ def prove_clip(camp, style, folder, done, rec):
     else: print('PROVEN %s / %s: %s' % (camp, style, ', '.join(e['file'] for e in mine)), flush=True)
 
 
+REFILL = 2            # other stretches tried when a renderer refuses the one it was given (exit SKIP)
+NO_REFILL = set(PUNCH) | {'postcard'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
+
+
+def spares(cands, picked, refused):
+    """Tonight's unused stretches, best first, the songs whose stretch was just refused last."""
+    return sorted([c for c in cands if c not in picked], key=lambda c: c[0] in refused)
+
+
+def refill(skipped, cands, picked, make, attempt, tries=REFILL):
+    """A second chance for each skipped video, on another stretch. 2026-12-22: a renderer that said "not in this stretch"
+    (8 snares to play, only 1 visible change) cost its page the video, though 40 other stretches were waiting: 8bit.tests,
+    zoom.into.art and glitch.archive each came up short, night after night. make(k, cand) -> (job, meta) for slot k;
+    attempt(job) -> True / False / None. Returns {slot: (job, meta, ok)} for the slots that got a video or a crash."""
+    out, picked, refused = {}, list(picked), {picked[k][0] for k in skipped if k < len(picked)}
+    for k in skipped:
+        for _ in range(tries):
+            left = spares(cands, picked, refused)
+            if not left: return out
+            c = left[0]; picked.append(c); job, meta = make(k, c)
+            print('   instead: %s' % os.path.basename(job[3]), flush=True)
+            ok = attempt(job)
+            if ok is not None: out[k] = (job, meta, ok); break
+            refused.add(c[0])
+    return out
+
+
+def push_recipes(camp, style, run=None, tries=4):
+    """Commit this campaign's recipes.json and push it now, not when the whole night is over (CQ_PUSH_RECIPES=1, studio.yml).
+    The clips are in the library the moment they are ingested, and the 08:30 render starts while the nightly is still going
+    (until 11:06 on 12-22). It picked clips no recipe described yet: 20 of the 33 videos rendered at 09:33 that day had no style on record, so
+    their style's reserved slot stayed empty and they got the page's general caption. It also keeps what was made when a
+    run is cancelled. Never stops the night: a push that fails is left for the next one, and for the job's last step."""
+    if os.environ.get('CQ_PUSH_RECIPES') != '1': return False
+    who = ['-c', 'user.name=ugc-factory', '-c', 'user.email=ugc-factory@users.noreply.github.com']
+    def git(*args, timeout=90):
+        try: return (run or subprocess.run)(['git', *who, *args], cwd=REPO, capture_output=True, text=True, timeout=timeout).returncode == 0
+        except subprocess.TimeoutExpired: return False
+    path = 'campaigns/%s/recipes.json' % camp
+    git('add', '--', path)
+    if not git('diff', '--cached', '--quiet', '--', path): git('commit', '-q', '-m', 'studio: %s %s [skip ci]' % (camp, style), '--', path)
+    for k in range(tries):
+        # the branch by name, no tags: a bare fetch on the job's shallow checkout takes minutes (docs/brain/traps.md 2026-12-20)
+        if git('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main'):
+            if not git('rebase', '-q', '--autostash', '-X', 'theirs', 'refs/remotes/origin/main'): git('rebase', '--abort')
+            elif git('push', '-q', 'origin', 'HEAD:refs/heads/main'): return True
+        if k < tries - 1: __import__('time').sleep(3 * (k + 1))
+    print('::warning::%s recipes not pushed yet; the next push takes them along' % camp, flush=True)
+    return False
+
+
 def run_target(t):
     """Render one nightly.yaml target's videos and ingest them into their libraries."""
     global failed
@@ -996,7 +1052,7 @@ def run_target(t):
         for c in cands:
             if len(picked) >= want: break
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
-    jobs, meta, tonight = [], [], []
+    jobs, meta, tonight, used_cands = [], [], [], []         # used_cands: the stretch each job took, job for job
     tonight_knobs = []                                        # every knob set tonight, for `cap:`
     tonight_moments = []                                      # punch styles: the lines picked tonight
     sib_scenes = sibling_scenes(camp, today) if SUBJECT.get(style) == 'scene' else []   # scenes a linked ASCII page just showed
@@ -1058,22 +1114,37 @@ def run_target(t):
         if cut != 'full': win = tighten(os.path.join(HERE, 'songs', slug), win, random.Random(seed), short=cut == 'short')
         if cut == 'short' and style in FOOTAGE: lyr, extra = False, dict(extra, CQ_LOOP='1')   # a 6-9 s loop of the band: no words on it (CQ_LYRICS=none), its last 9 frames fade into frame 0
         seeds.add(seed); inbox = os.path.join(REPO, 'inbox', folder.get(cr, '%s-%s' % (camp, cr)), 'hooks'); os.makedirs(inbox, exist_ok=True)
-        out = os.path.join(inbox, '%s_%s_%s_%d.mp4' % (slug, sid, style, seed)); jobs.append((os.path.join(HERE, 'songs', slug), style, seed, out, win, (kn, extra), lyr)); meta.append((cr, slug, sid, cut, how))
+        out = os.path.join(inbox, '%s_%s_%s_%d.mp4' % (slug, sid, style, seed)); jobs.append((os.path.join(HERE, 'songs', slug), style, seed, out, win, (kn, extra), lyr)); meta.append((cr, slug, sid, cut, how)); used_cands.append(next(c for c in picked if c[0] == slug and c[2] == sid))
+    def another(k, c):
+        """Slot k's video on another stretch: the same knobs, a new seed, cut the same way."""
+        slug, cr, sid, win, lyr = c; (kn, extra), how = jobs[k][5], meta[k][4]
+        seed = rng.randrange(1000, 10 ** 6)
+        while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
+        seeds.add(seed); cut = meta[k][3]; extra = {x: v for x, v in extra.items() if x != 'CQ_LOOP'}
+        if cut != 'full': win = tighten(os.path.join(HERE, 'songs', slug), win, random.Random(seed), short=cut == 'short')
+        if cut == 'short' and style in FOOTAGE: lyr, extra = False, dict(extra, CQ_LOOP='1')
+        inbox = os.path.join(REPO, 'inbox', folder.get(cr, '%s-%s' % (camp, cr)), 'hooks'); os.makedirs(inbox, exist_ok=True)
+        out = os.path.join(inbox, '%s_%s_%s_%d.mp4' % (slug, sid, style, seed))
+        return (os.path.join(HERE, 'songs', slug), style, seed, out, win, (kn, extra), lyr), (cr, slug, sid, cut, how)
+
+    def attempt(job):
+        """One video made on its own; a footage style's is added to what the account has shown."""
+        ok = render(job)
+        if ok is False:
+            print('   retrying %s on its own' % os.path.basename(job[3]), flush=True)
+            ok = render(job, solo=True)
+        if ok and style in SHOWS_FOOTAGE and os.path.exists(job[3][:-4] + '.json'):
+            with open(job[3][:-4] + '.json') as fh: tonight_used.append(_used.of_recipe(json.load(fh)))
+            _used.write(past_shown + rec.get('nightly', []) + tonight_used, used_path)
+        return ok
+
+    tonight_used = []
     print('== %s: %d videos (%s)' % (camp, len(jobs), style), flush=True)
     if style in SHOWS_FOOTAGE:
         # One at a time, each render's footage added to CQ_USED before the next starts: rendered side by side, two
         # videos of one night could not see each other (2026-11-29: both glitch videos showed the same 3.1 s of the
         # Shuttle launch, both nyc videos pexels:32641156).
-        oks, tonight_used = [], []
-        for job in jobs:
-            ok = render(job)
-            if ok is False:
-                print('   retrying %s on its own' % os.path.basename(job[3]), flush=True)
-                ok = render(job, solo=True)
-            oks.append(ok)
-            if ok and os.path.exists(job[3][:-4] + '.json'):
-                with open(job[3][:-4] + '.json') as fh: tonight_used.append(_used.of_recipe(json.load(fh)))
-                _used.write(past_shown + rec.get('nightly', []) + tonight_used, used_path)
+        oks = [attempt(job) for job in jobs]
     else:
         with ThreadPoolExecutor(max(1, min(4, os.cpu_count() or 2))) as ex: oks = list(ex.map(render, jobs))
         # A render that crashed beside the others (numpy, OpenCV and ffmpeg each starting a thread per core, four
@@ -1082,6 +1153,9 @@ def run_target(t):
             if oks[k] is False:
                 print('   retrying %s on its own' % os.path.basename(job[3]), flush=True)
                 oks[k] = render(job, solo=True)
+    skipped = [k for k, ok in enumerate(oks) if ok is None]
+    if skipped and style not in NO_REFILL and not past_budget():
+        for k, (job, m, ok) in refill(skipped, cands, used_cands, another, attempt).items(): jobs[k], meta[k], oks[k] = job, m, ok
     done = set()
     sub = SUBJECT.get(style)
     w = window_of(t, menu, L, sub) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
@@ -1121,6 +1195,7 @@ def run_target(t):
                 for e in rec['nightly']:
                     if e.get('creative') == cr and e.get('date') == today and e.get('file') in named: e['clip'] = named[e['file']]
     json.dump(rec, open(recp, 'w'), indent=1)
+    if done and not a.no_ingest: push_recipes(camp, style)
 
 
 # One target failing (a crash in its renderer's knob set-up, a bad song file) must not cost every target after it:
