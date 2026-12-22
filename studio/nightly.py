@@ -2,6 +2,7 @@
 """Render tonight's new videos for every target in studio/nightly.yaml and add them to the libraries.
 
     python studio/nightly.py [--only CAMPAIGN] [--count N] [--no-ingest]
+    python studio/nightly.py --proof skit,receipt        (one of each, paused or not, through this whole script; nothing is uploaded or recorded)
 
 For each target it lists every (song, stretch of lyrics) the campaign can use, prefers the ones
 with the fewest videos so far, gives each a seed nothing has used, renders it with that style's
@@ -24,8 +25,10 @@ import yaml
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--only', default=''); ap.add_argument('--count', type=int, default=0); ap.add_argument('--no-ingest', action='store_true')
 ap.add_argument('--set', default='', help='knobs every video of this run must use, e.g. "scene=bridge" or "topic=zeta,target=sun"')
+ap.add_argument('--proof', default='', help='styles to prove end to end, paused or not: rendered here with tonight\'s own steps, checked by `ugc ingest --dry-run`; nothing uploaded, no recipe written')
 a = ap.parse_args(); cfg = yaml.safe_load(open(os.path.join(HERE, 'nightly.yaml'))); today = datetime.date.today().isoformat()
 MINC = cfg.get('min_confidence', 0.45); failed = False
+PROOF = {x for x in a.proof.replace(' ', '').split(',') if x}      # 2026-12-22: a format that has only run on a -try branch is not known to run here
 LEARNED = (json.load(open(os.path.join(HERE, 'weights.json'))) if os.path.exists(os.path.join(HERE, 'weights.json')) else {}).get('campaigns', {})   # from learn.py
 
 def stretches(song, join, floor=None, sync=None):
@@ -886,14 +889,29 @@ def rate_wait(now=None, fetch=None, sleep=None):
     return True
 
 
+def proven(camp, style, folder, done, rec):
+    """--proof: what this target made goes through ingest's own checks (length, size, streams, the next free name) and stays
+    here. The recipes it would have written go to work/proof/, never to the campaign."""
+    global failed
+    mine = [e for e in rec.get('nightly', []) if e.get('date') == today and e.get('style') == style and os.path.exists(os.path.join(REPO, 'inbox', folder.get(e['creative'], '%s-%s' % (camp, e['creative'])), 'hooks', e['file']))]
+    for cr in sorted(done):
+        r = subprocess.run([sys.executable, '-m', 'src.cli', 'ingest', '--campaign', camp, '--creative', cr, '--dry-run'], cwd=REPO)
+        if r.returncode: failed = True; print('::error::ingest would refuse %s / %s / %s' % (camp, cr, style), flush=True)
+    os.makedirs(os.path.join(REPO, 'work', 'proof'), exist_ok=True)
+    with open(os.path.join(REPO, 'work', 'proof', '%s-%s.json' % (camp, style)), 'w') as fh: json.dump(mine, fh, indent=1, ensure_ascii=False)
+    if not mine: failed = True; print('::error::proof: %s / %s made no video' % (camp, style), flush=True)
+    else: print('PROVEN %s / %s: %s' % (camp, style, ', '.join(e['file'] for e in mine)), flush=True)
+
+
 def run_target(t):
     """Render one nightly.yaml target's videos and ingest them into their libraries."""
     global failed
     camp, style = t['campaign'], t['style']
     if a.only and a.only != camp: return
-    if t.get('paused') and (a.only != camp or camp in set(cfg.get('own_runner') or [])):   # own-runner nights pass --only too (2026-12-20: they rendered paused targets)
+    if PROOF and style not in PROOF: return
+    if not PROOF and t.get('paused') and (a.only != camp or camp in set(cfg.get('own_runner') or [])):   # own-runner nights pass --only too (2026-12-20: they rendered paused targets)
         print('skip', camp, style, '(paused)'); return
-    if not a.only and camp in set(cfg.get('own_runner') or []):          # 2026-12-20: the heavy 3D pages render on their own runners
+    if not PROOF and not a.only and camp in set(cfg.get('own_runner') or []):          # 2026-12-20: the heavy 3D pages render on their own runners
         print('skip', camp, '(own runner: publish.yml starts studio.yml with campaign=%s at 06:45)' % camp); return
     cdir = os.path.join(REPO, 'campaigns', camp)
     if not os.path.exists(os.path.join(cdir, 'config.yaml')): print('skip', camp, '(no such campaign)'); return
@@ -1085,6 +1103,7 @@ def run_target(t):
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
         win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if style in PUNCH and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
         rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
+    if PROOF: return proven(camp, style, folder, done, rec)
     if not a.no_ingest:
         for cr in sorted(done):
             rep = os.path.join(REPO, 'work', 'ingest-%s-%s.json' % (camp, cr)); os.makedirs(os.path.dirname(rep), exist_ok=True)
