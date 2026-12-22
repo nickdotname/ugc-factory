@@ -1,0 +1,32 @@
+# Narrator samples from open models, on pushes to voice-try only; results go to anim-try-out (voice/).
+name: voice-try
+on:
+  push:
+    branches: [voice-try]
+permissions:
+  contents: write
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {m: kokoro, pip: '"kokoro>=0.9" -r requirements.txt'}
+          - {m: design, pip: qwen-tts}
+          - {m: custom, pip: qwen-tts}
+          - {m: chatterbox, pip: 'chatterbox-tts "setuptools<81"'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: say
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android || true
+          (sudo timeout 90 apt-get update -qq && sudo timeout 120 apt-get install -y -qq ffmpeg sox espeak-ng) >/dev/null 2>&1 || echo "apt is down"
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile ${{ matrix.pip }} || echo "pip trouble"
+          python -u voice_try.py ${{ matrix.m }}
+          bash publish_try.sh ${{ matrix.m }}
