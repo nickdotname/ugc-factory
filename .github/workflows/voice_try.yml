@@ -13,7 +13,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {m: show1c, pip: 'qwen-tts faster-whisper'}
+          - {m: design_1, pip: 'qwen-tts librosa'}
+          - {m: design_2, pip: 'qwen-tts librosa'}
+          - {m: design_3, pip: 'qwen-tts librosa'}
+          - {m: custom_ryan, pip: 'qwen-tts librosa'}
+          - {m: custom_aiden, pip: 'qwen-tts librosa'}
+          - {m: chatter, pip: 'chatterbox-tts librosa'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
