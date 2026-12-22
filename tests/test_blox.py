@@ -31,12 +31,13 @@ def test_blox_is_wired_into_the_night():
 def test_every_story_builds_and_has_its_captions():
     b = _mod()
     assert len(b.STORIES) >= 8 and "names" not in b.STORIES
+    page = _rd('studio', 'animkit', 'skills', 'blox', 'story.html'); sets = re.findall(r"^addSet\('(\w+)'", page, re.M)
     for name, st in b.STORIES.items():
-        sp, voices = b.build(name, '/tmp', None)
+        sp, voices, _sounds = b.build(name, '/tmp', None)
         assert 20 <= sp["dur"] <= 50 and not voices
         assert sp['shots'][0]['t0'] == 0 and all(a['t1'] <= c['t0'] + 1e-6 for a, c in zip(sp['shots'], sp['shots'][1:]))
-        assert st['beats'][0][1].lower().startswith('in this town')                 # the rule is the first thing said
-        assert all(s['set'] in ('town', 'bedroom', 'classroom') for s in sp['shots'])
+        assert any(x[1].lower().startswith('in this town') for x in st['beats'][:2])   # the rule comes first, or right after one line from inside it (noon)
+        assert all(s['set'] in sets for s in sp['shots']) and all("  %s: (g" % p['p'] in page for s in sp['shots'] for p in s.get('props', []))
         blocks = [x.strip() for x in _rd('campaigns', 'lowpoly_stories', 'captions', 'blox-%s.txt' % name).split('\n---\n')]
         for blk in blocks:
             hook, credit = blk.split('\n')

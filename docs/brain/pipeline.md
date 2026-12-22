@@ -10,7 +10,7 @@ All times New York (UTC−5 in winter). Back to [[README]].
 | 01:45 | 06:45 | `studio.yml` × 5 | the heavy pages (`own_runner` in `studio/nightly.yaml`: what.if.town, the.loose.change, nyc, physics, psychedelic.station) each on a runner of their own, beside the plain nightly (2026-12-20) |
 | 06:30 | 11:30 | `render.yml` | a second render for the own-runner pages, which finish after 08:30 |
 | 03:30 | 08:30 | `render.yml` | `ugc render` (first waits, up to an hour, for a studio run that is still going): picks unused library videos per campaign up to `posts_per_day × max_backlog_days` (1), writes `campaigns/<c>/queue.json`; each video's grid cover is picked here (`src/cover.py` → `cover_at_ms`, sent as `thumb_offset`; a campaign's `posting.cover_at_sec` wins) |
-| 04:00, 10:00, 16:00 | 09:00, 15:00, 21:00 | `topup.yml` | books queued posts into the next free slots of each account (Instagram → `outbox/igo-*.json`; Buffer → Buffer's queue) |
+| 04:00, 08:00, 10:00, 16:00 | 09:00, 13:00, 15:00, 21:00 | `topup.yml` | books queued posts into the next free slots of each account (Instagram → `outbox/igo-*.json`; Buffer → Buffer's queue) |
 | (off since 2026-11-27; `gh workflow run carousel.yml` by hand) | | `carousel.yml` | info carousels: reached 3–18 people each, so no longer scheduled |
 | 17:45 20:45 | 22:45 01:45 | `factreel.yml` | fact reels: nostalgia, and psychedelic.station with non-drug specs only; booked ≥ 60 min from the account's other posts |
 | 01:30 | 06:30 | `metrics.yml` | every account's per-post numbers → `campaigns/<c>/posts.json` (Buffer too: the only run that spends Buffer requests; campaigns whose accounts all post directly skip Buffer) |

@@ -449,9 +449,16 @@ function bubble(icon = 'flame') { const d = el('bubble', `<svg viewBox="0 0 232 
 // #  breakthrough: the room flies apart into a chrysanthemum, a tunnel, and a domed neon space with jester-like   #
 // #  entities around him. A full-screen pass does the perception effects; the breakthrough is real geometry.      #
 // ############################################################################################
-const T1 = 1.75, T2 = 4.6, T3 = 7.4, T4 = 9.6, TE = 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
+// 2026-12-21: a plotted trip is filmed in takes (moment_video.takes): each is its own render with its own place, starting
+// in the middle of the thing (SPEC.take: at = its start in the video, inner = its start on this page's clock, on / geo = how
+// strong the perception pass is, t3 = when the room flies apart, cuts = [[seconds, shot]], giant = the place's person looks
+// in over the wall as if the room were a dollhouse, guest = somebody from the place before has come along).
+const TK = SPEC.take || null;
+// a sky for the takes: the flat background colour came out of the grade as plain grey behind every low shot
+const TKSKY = TK && paint(8, 512, (g, w, h) => { const G = g.createLinearGradient(0, 0, 0, h); (TK.calm ? ['#0e1840', '#23407c', '#6a7fb8'] : ['#1a0850', '#8a1f9a', '#ff7a5a']).forEach((c, k) => G.addColorStop(k / 2, c)); g.fillStyle = G; g.fillRect(0, 0, w, h); });
+const T1 = 1.75, T2 = 4.6, T3 = TK ? (TK.t3 || 99) : 7.4, T4 = T3 + (TK ? 1.3 : 2.2), TE = 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
 // 2026-12-19: the plotted trip (moment_video plot_voices) comes down at SPEC.comedown and shows its lines as captions
-const CD = SPEC.comedown || 0, comedown = (t) => CD ? 1 - smooth(CD, CD + 1.8, t) : 1;
+const CD = TK ? 0 : SPEC.comedown || 0, comedown = (t) => CD ? 1 - smooth(CD, CD + 1.8, t) : 1;
 const subEl = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:70px;right:70px;top:1470px;text-align:center;font:600 54px/1.22 Poppins,sans-serif;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.7);opacity:0'; document.getElementById('root').appendChild(d); return d; })();
 function subsAt(t) { const s_ = (SPEC.subs || []).find((x) => t >= x.t0 && t < x.t1 + .25); if (!s_) { subEl.style.opacity = 0; return; }
   const inner = s_.who === 'INNER', who = inner || s_.who === 'OUTER' ? '' : '<span style="color:#ffd84a;font-size:40px;letter-spacing:.08em">' + s_.who + '</span><br>';
@@ -518,8 +525,11 @@ function npc(o, pos, yaw, role) { const n = makeSim(o); n.root.userData.npc = 1;
 if (PLACE === 'funeral') { npc({ shirt: '#222228', jeans: '#2a2a30' }, [-5.6, 0, 1.45], .5, 'mourn'); npc({ shirt: '#1e1e24', jeans: '#26262c', hair: '#2a1a10' }, [-1.4, 0, 1.45], -.4, 'mourn'); npc({ shirt: '#2a2a2e', jeans: '#2a2a30', hair: '#c8c0b0' }, [-1.9, 0, -.3], -.9, 'mourn'); npc({ shirt: '#b8a0c8', jeans: '#6a5a7a', hair: '#eeeeee', skin: '#e8c0a8' }, [-2.45, .62, -1.25], 0, 'gran'); }
 if (PLACE === 'classroom') { npc({ shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, [-3.3, 0, -1.5], 0, 'teacher'); npc({ shirt: '#c84a3a' }, [-5.9, 0, .95], Math.PI, 'kid'); npc({ shirt: '#3a8a5a', hair: '#1a1a1a' }, [-1.6, 0, .95], Math.PI, 'kid'); }
 if (PLACE === 'dinner') { npc({ shirt: '#8a3a4a', hair: '#3a2a1a' }, [-4.8, 0, -.9], Math.PI / 2, 'fam'); npc({ shirt: '#3a5a8a', hair: '#8a8a8a' }, [-1.8, 0, -.9], -Math.PI / 2, 'fam'); npc({ shirt: '#d8a040', hair: '#6a3a1a' }, [-3.3, 0, -1.9], 0, 'fam'); }
+const LOOKED = { funeral: { shirt: '#b8a0c8', jeans: '#6a5a7a', hair: '#eeeeee', skin: '#e8c0a8' }, classroom: { shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, dinner: { shirt: '#8a3a4a', hair: '#3a2a1a' } };
 const DUO = { santa: { shirt: '#c8302a', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'santa' }, elf: { shirt: '#2f8ee6', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'elf' } };   // studio/duo.py
 const sim = makeSim(DUO[SPEC.duo] || { shirt: SPEC.shirt }), gem = crystal(scene, .9), ringG = footRing(), feet = blob(scene, .8, .62, 0, 0, .55, .016); gem.g.visible = false;
+if (TK && TK.guest) npc(LOOKED[TK.guest] || DUO[SPEC.duo] || { shirt: SPEC.shirt }, [-4.75, .55, -.5], .7, 'guest');
+let giant = null; if (TK && TK.giant) { giant = makeSim(LOOKED[PLACE] || DUO[SPEC.duo] || { shirt: SPEC.shirt }); giant.root.scale.setScalar(6.4); }
 const SPOT = PLACE === 'dinner' ? [-3.3, 0, .15] : [-3.3, 0, .35], YAW = .35, BASE = { ...STAND, pos: SPOT, yaw: YAW };
 
 // ---- the breakthrough: chrysanthemum (rings of petals), a tunnel of rings, a dome, crystals, entities
@@ -623,7 +633,7 @@ function act(t) {   // a hand up to his mouth, a long breath in, then he looks u
 const panelUI = needPanel(SPEC.needs), box1 = notice(SPEC.lines, 'flame');
 // ---- edited coverage before the breakthrough: hard cuts between shots (SPEC.shots, one per beat of the story:
 // setup 0-T1, onset T1-TE, the absurd moment from his eyes TE-TE+1.5, his reaction to T3), each with a slow move
-const SHOTS = SPEC.shots || null, TS = [0, T1, TE, TE + 1.5, T3 + 1];
+const SHOTS = TK ? TK.cuts.map((c) => c[1]) : SPEC.shots || null, TS = TK ? [...TK.cuts.map((c) => c[0] + TK.inner), TK.inner + DUR] : [0, T1, TE, TE + 1.5, T3 + 1];
 function focusPt() {
   const who = NPC.find((x) => x.role === 'gran' || x.role === 'teacher') || NPC.filter((x) => x.role === 'fam')[2];
   if (who) return who.n.top(-.35);
@@ -631,7 +641,7 @@ function focusPt() {
   return new THREE.Vector3(SPOT[0], 1, SPOT[2] - 2);
 }
 function shotCam(t, on) {
-  let i = 0; while (i < 3 && t >= TS[i + 1]) i++;
+  let i = 0; while (i < SHOTS.length - 1 && t >= TS[i + 1]) i++;
   const name = SHOTS[i], u = (t - TS[i]) / (TS[i + 1] - TS[i]), sh = [.02 * on * Math.sin(t * 9), .015 * on * Math.cos(t * 7)], Y = YAW / D2R;
   const m = sim.mouth(), hd = sim.top(-.3), fw = m.clone().sub(hd).setY(0).normalize(), rt = new THREE.Vector3(-fw.z, 0, fw.x);
   if (name === 'face' || name === 'over') {   // framed off his actual head: in front of his face, or over his shoulder at the thing
@@ -647,6 +657,15 @@ function shotCam(t, on) {
     camera.position.copy(hd).addScaledVector(fw, .2).addScaledVector(dir, .1); camera.fov = lerp(48, 34, u); camera.updateProjectionMatrix();
     camera.lookAt(f.x + .03 * Math.sin(t * 5), f.y + .03 * Math.cos(t * 4), f.z); camera.rotateZ(.04 * Math.sin(t * 3)); camera.updateMatrixWorld(); return;
   }
+  if (name === 'npc' || name === 'guest' || name === 'giantface') {        // close on the person it is happening to
+    const g = name === 'giantface' ? giant : ((name === 'guest' ? NPC.find((x) => x.role === 'guest') : NPC.find((x) => x.role === 'gran' || x.role === 'teacher') || NPC[0]) || { n: sim }).n, z = name === 'giantface' ? 6.4 : 1, h = g.top(-.2 * z);
+    camera.position.set(h.x + .45 * z, h.y - (name === 'giantface' ? .5 * z : .1), h.z + lerp(1.75, 1.45, u) * z); camera.fov = 42; camera.updateProjectionMatrix(); camera.lookAt(h.x, h.y - .1 * z, h.z); camera.rotateZ(.1 * Math.sin(t * 1.3)); camera.updateMatrixWorld(); return;
+  }
+  if (name === 'giant' || name === 'doll') {                                // him in his room, and the face over the wall
+    if (name === 'giant') { camera.position.set(SPOT[0] + .5 - .3 * u, .55, SPOT[2] + lerp(5.0, 4.4, u)); camera.fov = 58; camera.updateProjectionMatrix(); camera.lookAt(SPOT[0] - .1, 2.75, SPOT[2] - 2); }
+    else { camera.position.set(SPOT[0] - 3.6, 7.4 - .5 * u, SPOT[2] + 6.6); camera.fov = 46; camera.updateProjectionMatrix(); camera.lookAt(SPOT[0], 1.7, SPOT[2] - 1.2); }
+    camera.updateMatrixWorld(); return;
+  }
   const S = { wide: [1.0, Y - 50, 40, 230, 260], low: [1.35, Y - 30, 5, 330, 400], top: [.9, Y - 20, 72, 230, 270],
     dutch: [1.3, Y - 75, 14, 420, 520] }[name] || [1.0, -22, 40, 240, 300];
   gameCam({ target: [SPOT[0] + .05, S[0], SPOT[2]], az: S[1] + 6 * u, pitch: S[2], zoom: lerp(S[3], S[4], u), shake: sh });
@@ -654,7 +673,7 @@ function shotCam(t, on) {
 }
 function update(t) {
   const cdk = comedown(t);   // the plotted trip comes down: the room flies back together, the dome goes
-  const on = smooth(T1, T1 + 1.2, t), geo = smooth(T2 - .4, T2 + 1.0, t), br = smooth(T3, T3 + .9, t) * cdk, sp = smooth(T4 - .4, T4 + .6, t) * cdk;
+  const on = TK ? TK.on : smooth(T1, T1 + 1.2, t), geo = TK ? (TK.geo || 0) * smooth(TK.inner, TK.inner + 2.5, t) + (TK.t3 ? smooth(T3 - .6, T3, t) * .8 : 0) : smooth(T2 - .4, T2 + 1.0, t), br = smooth(T3, T3 + .9, t) * cdk, sp = smooth(T4 - .4, T4 + .6, t) * cdk;
   // the room breathes, then flies apart
   house.forEach((o, k) => { const p0 = o.userData.p0, s0 = o.userData.s0; const b = 1 + .025 * on * Math.sin(t * 2.1 + k * .3) * (1 - br);
     const dir = new THREE.Vector3(p0.x - SPOT[0], .3 + hash2(k, 1, 2), p0.z - SPOT[2]).normalize(), fly = br * br * (12 + 10 * hash2(k, 5, 1));
@@ -662,7 +681,7 @@ function update(t) {
     o.rotation.set(o.userData.r0.x + br * 3 * hash2(k, 2, 3), o.userData.r0.y + br * 4 * hash2(k, 3, 4), o.userData.r0.z); o.visible = br < .98; });
   if (lavaM) { lavaM.color.setHSL((t * .35) % 1, 1, .55); lavaH.scale.setScalar(1.1 + .4 * on * Math.sin(t * 3)); lavaL.color.setHSL((t * .2) % 1, .8, .7); }
   // the absurd moment (TE) and the people
-  const ev = smooth(TE, TE + .8, t);
+  const ev = TK && TK.calm ? 0 : smooth(TE, TE + .8, t);
   if (casketLid) casketLid.rotation.x = -1.9 * ev;
   PROPS.forEach((o, k) => { if (!o.userData.p0x) { o.userData.p0x = o.position.x; o.userData.p0y = o.position.y; o.userData.p0z = o.position.z; } const f = ev * (1 - br); o.position.y = o.userData.p0y + f * (.6 + .3 * Math.sin(t * 2 + k)); o.rotation.set(f * .4 * Math.sin(t + k), f * t * (PLACE === 'dinner' ? 3 : .6), f * .3 * Math.cos(t * 1.3 + k)); if (PLACE === 'dinner') o.scale.setScalar(1 + 1.2 * f); });
   NPC.forEach(({ n, pos, yaw, role, k }) => {
@@ -670,11 +689,13 @@ function update(t) {
     if (role === 'mourn') { P.spine = [.25, 0, idle]; P.head = [.35, 0, 0]; if (ev > 0) P.head = [-.2, -.6 * ev, 0]; }
     if (role === 'gran') { const up = ev; P.pos = [pos[0], pos[1] + up * .2 + smooth(TE + .8, TE + 2.2, t) * 1.2 * (1 - br), pos[2] + up * .35]; P.handR = [-.3, lerp(.96, 1.75, up), .25]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; P.head = [0, .3 * Math.sin(t * 3), 0]; }
     if (role === 'teacher') { P.pos = [pos[0], ev * (1.1 + .15 * Math.sin(t * 2)) * (1 - br), pos[2]]; P.yaw = yaw + ev * (t - TE) * 2.2; P.handL = [lerp(.26, .7, ev), lerp(.96, 1.5, ev), .1]; P.handR = [lerp(-.26, -.7, ev), lerp(.96, 1.5, ev), .1]; }
+    if (role === 'guest') { P.pos = [pos[0], pos[1] + .18 * Math.sin(t * 1.9), pos[2]]; P.handR = [-.3, 1.72 + .08 * Math.sin(t * 9), .25]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; P.head = [0, .25 * Math.sin(t * 2.4), .1]; }
     if (role === 'fam') P.head = [0, ev * (t - TE) * 9, 0];
     if (role === 'kid') P.head = [-.1 * ev, ev * Math.sin(t * 6 + k) * .6, 0];
     if (br > 0) { const d = br * br * (8 + 4 * k); P.pos = [P.pos[0] + (P.pos[0] - SPOT[0]) * d * .3, P.pos[1] + d * .6, P.pos[2] + (P.pos[2] - SPOT[2]) * d * .3]; P.yaw += br * 6; }
     n.pose(P); n.root.rotation.z = role === 'gran' ? Math.PI / 2 * (1 - ev) : 0; n.root.visible = br < .97; n.face(ev > .1 ? (role === 'gran' ? 'curious' : 'panic') : 'calm'); });
-  sim.pose(act(t)); sim.face(t > 1.55 && t < T4 ? 'panic' : t >= T4 ? 'curious' : 'calm');
+  if (giant) { const lean = smooth(TK.inner, TK.inner + 1.1, t); giant.pose({ ...STAND, pos: [SPOT[0] - .4, lerp(-10.2, -6.5, lean) + .06 * Math.sin(t * 1.3), -6.4], yaw: .06 * Math.sin(t * .6), spine: [.32, 0, .03 * Math.sin(t)], chest: [.1, 0, 0], head: [.34, .16 * Math.sin(t * .8), .1 * Math.sin(t * .5)], handL: [.5, 1.25, .5], handR: [-.5, 1.25, .5], elbowL: [1, -.2, -.2], elbowR: [-1, -.2, -.2], curlL: .3, curlR: .3 }); giant.face('curious'); giant.root.visible = br < .5; }
+  sim.pose(TK && TK.calm ? { ...BASE, spine: [.02, 0, .02 * Math.sin(t * 2)], head: [.03, .1 * Math.sin(t * .8), 0], handL: [.26, .96, .14], handR: [-.26, .96, .14], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .7, curlR: .7 } : act(t)); sim.face(TK ? (TK.calm ? 'calm' : t >= T4 ? 'curious' : 'panic') : t > 1.55 && t < T4 ? 'panic' : t >= T4 ? 'curious' : 'calm');
   feet.visible = br < .5; feet.position.set(SPOT[0], .016, SPOT[2]); ringG.set(SPOT[0], SPOT[2], 0, 1, 0);
   // breakthrough geometry, centred on him
   const head = sim.top(-.25), hc = [head.x, head.y, head.z];
@@ -708,10 +729,10 @@ function update(t) {
     w.position.copy(p); w.scale.set(ww, ww / 4, 1); w.material.opacity = smooth(0, .3, a) * (1 - smooth(1.7, 2.2, a)); w.material.rotation = side * .12 * Math.sin(t * 2); });
   crystals.forEach((o, k) => { const u = o.userData, a = u.a + t * .3 * (k % 2 ? 1 : -1); o.position.set(hc[0] + Math.cos(a) * u.d, hc[1] + u.h + .3 * Math.sin(t + k), hc[2] + Math.sin(a) * u.d); o.rotation.set(t * u.s, t * u.s * 1.3, 0); o.scale.setScalar(sp * (1 + .2 * Math.sin(t * 3 + k))); o.visible = sp > .01; });
   ents.forEach((g, k) => { if (g.userData.off) { g.visible = false; return; } const a = k / ents.length * 6.2831853 + t * .45, d = 1.7 + .25 * Math.sin(t * 1.3 + k); g.position.set(hc[0] + Math.cos(a) * d, hc[1] - .2 + .35 * Math.sin(t * 2.2 + k * 1.7), hc[2] + Math.sin(a) * d); g.lookAt(...hc); g.scale.setScalar(smooth(T4 + k * .18, T4 + .5 + k * .18, t) * comedown(t)); g.visible = t > T4 && comedown(t) > .02; g.rotation.z = .25 * Math.sin(t * 3 + k); });
-  scene.background = new THREE.Color().setHSL(.75 + .1 * Math.sin(t), .5 * br, .1 + .12 * (1 - br)); scene.fog.far = lerp(46, 300, br);
+  scene.background = TKSKY || new THREE.Color().setHSL(.75 + .1 * Math.sin(t), .5 * br, .1 + .12 * (1 - br)); scene.fog.far = lerp(46, 300, br);
   hemi.color.setHSL((t * .15) % 1, .4 * on, .8); hemi.intensity = 1.6 + .6 * on;
   // camera: the game view pushing in, then close on him, circling, once the room is gone
-  camera.near = .05; camera.fov = 40 + 14 * on * (1 - br) + 6 * Math.sin(t * 2.1) * on * (1 - br); camera.updateProjectionMatrix();
+  camera.near = .05; camera.far = TK && TK.giant ? 200 : camera.far; camera.fov = 40 + 14 * on * (1 - br) + 6 * Math.sin(t * 2.1) * on * (1 - br); camera.updateProjectionMatrix();
   const CK = { game: { y: [[0, .95], [T1, 1.25]], az: [[0, -22], [T1, -30], [T3, -60]], pitch: [[0, 40], [T1, 28], [T3, 16]], zoom: [[0, 240], [T1, 330], [T3, 520]] },
     low: { y: [[0, 1.15], [T1, 1.4]], az: [[0, -12], [T1, -24], [T3, -48]], pitch: [[0, 10], [T1, 7], [T3, 5]], zoom: [[0, 330], [T1, 400], [T3, 560]] },
     close: { y: [[0, 1.5], [TE, 1.5], [TE + .5, 1.05], [T3, 1.25]], az: [[0, -30], [TE, -34], [TE + .5, -20], [T3, -50]], pitch: [[0, 14], [TE, 16], [TE + .5, 34], [T3, 20]], zoom: [[0, 820], [TE, 900], [TE + .5, 260], [T3, 480]] } }[CAMV] || null;
@@ -722,14 +743,15 @@ function update(t) {
   else { const a = (t - T3) * .5 + 1.0, d = lerp(3.4, 4.6, sp); camera.position.set(hc[0] + Math.sin(a) * d, hc[1] + .3 + .4 * Math.sin(t * .8), hc[2] + Math.cos(a) * d); camera.lookAt(hc[0], hc[1], hc[2]); camera.updateMatrixWorld(); }
   U.uT.value = t; U.uOn.value = on * cdk; U.uGeo.value = geo * (1 - .5 * sp) * cdk; U.uKal.value = (smooth(T3 + .2, T3 + .8, t) * (1 - smooth(T4, T4 + .8, t)) * .9 + sp * .25) * cdk; U.uTun.value = on * (1 - .7 * br) * cdk; U.uFlash.value = .9 * Math.exp(-Math.max(0, t - T3) * 7) * (t >= T3 ? 1 : 0);
 }
-function renderAt(t) {
-  subsAt(t);
+function renderAt(t0) {
+  subsAt(t0 + (TK ? TK.at : 0)); const t = t0 + (TK ? TK.inner : 0);
   update(Math.max(0, t - .14)); renderer.setRenderTarget(rtB); renderer.render(scene, camera);      // a moment ago, for the tracers
   update(t); renderer.setRenderTarget(rtA); renderer.render(scene, camera);
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   renderer.autoClear = false; renderer.render(wordScene, camera); renderer.autoClear = true;
   // interface: the game message and the needs, gone once the trip takes over
   [[.5, .98], [.6, .99], [.7, .03], [.6, .9]].forEach(([a, b], i) => panelUI.set(i, lerp(a, b, smooth(T1 - .5, T2, t)), t));
+  if (TK) { panelUI.p.style.opacity = 0; box1.set(TK.box && t0 < 3.3 ? t0 + .5 : -1); return; }       // no needs panel over the picture; the message is up on frame 0
   panelUI.p.style.opacity = (1 - smooth(T2, T2 + .5, t)).toFixed(2);
   box1.set(t < T2 ? t - .3 : -1);
 }

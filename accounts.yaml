@@ -91,6 +91,7 @@ accounts:
   # quarters unless we tell you"). The 2026-11-26 review turned trials off without asking and a normal reel went out on
   # 11-29; never set trial_reels to false on these two without Dylan's say-so. tests/test_accounts.py enforces it.
   - name: dylancantor23_ig
+    handle: "dylancantor23"
     network: instagram
     provider: instagram
     login: facebook
@@ -105,6 +106,7 @@ accounts:
   # The band's own account. Same app and token as dylancantor23 (one Facebook
   # login manages both Pages), posted to directly. Trial reels only (see dylancantor23_ig).
   - name: close_quarters_ig
+    handle: "close__quarters"
     network: instagram
     provider: instagram
     login: facebook
@@ -120,6 +122,7 @@ accounts:
   # Same app and token as the other two. Regular reels, not trial reels: the
   # account is too small for Instagram to offer trials yet.
   - name: psychedelic_station_ig
+    handle: "psychedelic.station"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -132,6 +135,7 @@ accounts:
     title_strategy: derive
   # nostalgia.hub.vhs (formerly knick.creates): linked to the Facebook Page "Nostalgia Hub VHS".
   - name: nostalgia_ig
+    handle: "nostalgia.hub.vhs"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -148,6 +152,7 @@ accounts:
   # math_time). Linked to the Facebook Page "Math In Time"; same app and
   # token as the others. Regular reels: too new for trial reels.
   - name: math_ig
+    handle: "math.explainers"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -165,6 +170,7 @@ accounts:
   # token as the others once IG_TOKEN is regenerated with that Page ticked.
   # Instagram user id read from Accounts Center on 2026-11-22.
   - name: glitch_ig
+    handle: "glitch.archive.exe"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -182,6 +188,7 @@ accounts:
   # token as the others once IG_TOKEN is regenerated with that Page ticked.
   # Instagram user id read from Accounts Center on 2026-11-22.
   - name: ascii_ig
+    handle: "ascii.terminal.dreams"
     network: instagram
     provider: instagram
     login: facebook
@@ -199,6 +206,7 @@ accounts:
   # Facebook Page "Bounce Lab".
   # Instagram user id read from Accounts Center on 2026-11-22.
   - name: physics_ig
+    handle: "physics.bounce.lab"
     network: instagram
     provider: instagram
     login: facebook
@@ -216,6 +224,7 @@ accounts:
   # Linked to the Facebook Page "Earth Data Live".
   # Instagram user id read from Accounts Center on 2026-11-22.
   - name: earth_ig
+    handle: "earth.data.live"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -233,6 +242,7 @@ accounts:
   # Facebook Page "Retro Vibes Arcade".
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-22.
   - name: retro_ig
+    handle: "retro.vibes.arcade"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -250,6 +260,7 @@ accounts:
   # studio/rocket_lib.py). Linked to the Facebook Page "Rocket League Lit".
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-22.
   - name: rocket_ig
+    handle: "rocket.league.lit"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -267,6 +278,7 @@ accounts:
   # Linked to the Facebook Page "Vintage Media Archive".
   # Instagram user id read from the Graph API Explorer (business_discovery) on 2026-11-23.
   - name: vintage_ig
+    handle: "sonic.dancer"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -284,6 +296,7 @@ accounts:
   # "NYC Daily Aesthetic" that Dylan's Facebook manages, so it rides the same token.
   # Instagram user id read from the Graph API Explorer (business_discovery) on 2026-11-23.
   - name: nyc_ig
+    handle: "nyc.daily.aesthetic"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -301,6 +314,7 @@ accounts:
   # linked to the Facebook Page "Tiny Code & Generative Art".
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-23.
   - name: tinycode_ig
+    handle: "tiny.code.loops"
     network: instagram
     provider: instagram
     login: facebook
@@ -319,6 +333,7 @@ accounts:
   # the Page limit) and gave Dylan full control of.
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-23.
   - name: cinema_ig
+    handle: "ascii.cinema.tty"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -336,6 +351,7 @@ accounts:
   # Artificial Life" (made on Nick's profile, Dylan has full control).
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-23.
   - name: petri_ig
+    handle: "digital.petri.dish"
     network: instagram
     provider: instagram
     login: facebook
@@ -352,6 +368,7 @@ accounts:
   # (made on Nick's profile, Dylan has full control).
   # Instagram user id read from the Graph API Explorer (me/accounts) on 2026-11-23.
   - name: illusions_ig
+    handle: "rotation.illusions"
     network: instagram
     provider: instagram
     login: facebook
@@ -368,6 +385,7 @@ accounts:
   # Meta's Unified login (2026-11-24), with its own token. Instagram user id read from
   # the app dashboard (Use cases > Instagram API > API setup with Unified login).
   - name: races_ig
+    handle: "algorithm.races"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -382,6 +400,7 @@ accounts:
   # @8bit.tests: pixel-art tests you take along with the song (studio/tests8_video.py).
   # No Facebook Page (Unified login, 2026-11-24); its own token.
   - name: tests8_ig
+    handle: "8bit.tests"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -396,6 +415,7 @@ accounts:
   # @moth.ate.my.notes: text-on-gradient reels in the voice of a notes app (renderer to come;
   # no campaign posts to it yet). No Facebook Page (Unified login, 2026-11-24); its own token.
   - name: notes_ig
+    handle: "moth.ate.my.notes"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -410,6 +430,7 @@ accounts:
   # @crying.in.trader.joes: text-on-gradient reels in a girl's voice (studio/text_her_video.py, campaign notes_her).
   # No Facebook Page (Unified login, 2026-11-24); its own token.
   - name: her_ig
+    handle: "crying.in.trader.joes"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -424,6 +445,7 @@ accounts:
   # @grip.tape.thoughts: text-on-gradient reels in a skater guy's voice (studio/text_him_video.py, campaign notes_him).
   # No Facebook Page (Unified login, 2026-11-24); its own token.
   - name: him_ig
+    handle: "grip.tape.thoughts"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -437,6 +459,7 @@ accounts:
 
   # @rubberhose.radio: 1930 cartoons cut on the beat (studio/toon_video.py; footage theme toons). Its own token (IG_TOKEN_7, from connect.closequarters.vip; never expires).
   - name: toon_ig
+    handle: "math.explainer"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -448,6 +471,7 @@ accounts:
 
   # @zoom.into.art: a public-domain painting, then a dive into one detail on the drop (studio/zoom_video.py; studio/art.py). Its own token (IG_TOKEN_8, from connect.closequarters.vip; never expires).
   - name: zoom_ig
+    handle: "zoom.into.art"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -459,6 +483,7 @@ accounts:
 
   # @situationship.notes: situationship text page (studio/text_date_video.py; studio/notes/date.txt). Its own token (IG_TOKEN_9, from connect.closequarters.vip; never expires).
   - name: date_ig
+    handle: "situationship.notes"
     network: instagram
     provider: instagram
     login: facebook
@@ -472,6 +497,7 @@ accounts:
 
   # @what.if.town: "what if" stories in big words over a blocky low-poly town (studio/lowpoly_video.py; Blender). Its own token (IG_TOKEN_11, from connect.closequarters.vip; never expires).
   - name: lowpoly_ig
+    handle: "what.if.town"
     network: instagram
     provider: instagram
     login: facebook
@@ -485,6 +511,7 @@ accounts:
 
   # @dining.hall.philosopher: broke-college-kid text page (studio/text_college_video.py; studio/notes/college.txt). Its own token (IG_TOKEN_10, from connect.closequarters.vip; never expires).
   - name: college_ig
+    handle: "dining.hall.philosopher"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -496,6 +523,7 @@ accounts:
 
   # @eye.trick.lab: stare-at-the-dot illusions (campaign stare_lab, from 2026-11-26). Posts through its Page token (IG_PAGE_TOKENS, from IG_TOKEN's grant).
   - name: eyetrick_ig
+    handle: "eye.trick.lab"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -509,6 +537,7 @@ accounts:
 
   # @fourier.reveal: countries drawn by Fourier circles (campaign circle_atlas, from 2026-11-26). Posts through its Page token (IG_PAGE_TOKENS, from IG_TOKEN's grant).
   - name: fourier_ig
+    handle: "fourier.reveal"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram

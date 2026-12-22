@@ -106,7 +106,7 @@ F = sin(9 * u + t) + sin(8 * v - t)
 F += sin(7 * (u + v) + 2 * t)
 F += sin(11 * hypot(u, v) - 3 * t)
 C = F / 8 + .1 * t
-F = .4 + .4 * (F / 4) ** 2 + .5 * k""",
+F = .5 + .4 * (F / 4) ** 2 + .2 * k""",
     'tunnel': """g = linspace(-1, 1, 1000)
 u, v = meshgrid(g, g)
 r = hypot(u, v) + .01
@@ -212,14 +212,99 @@ x = s * sin(a) ** 3
 y = 13 * cos(a) - 5 * cos(2 * a)
 y = s*(y - 2*cos(3*a) - cos(4*a))/17
 c = i / N / 2 + .9 + .03 * t""",
+    # 2026-12-21 (network review): the winners are dense fields and things that finish; thin lines never win. Three more
+    # worlds and one more process: a dive into the Mandelbrot set, a lace of circles folded into itself, a banded
+    # planet turning, and quarter-circle tiles that turn one by one, corner to corner, into a wall of rings.
+    'mandelbrot': """g = linspace(-1.5, 1.5, 420)
+c = (g + 1j*g[:,None]) * exp(-t/2)
+c += -.7436439 + .1318259j
+z, F = 0 * c, 0 * g
+for _ in range(110):
+    z = where(abs(z)<9, z*z+c, z)
+    F = F + (abs(z) < 9)
+C = F / 24 + .1 * t
+F = (F < 110) * (.8 + .4 * k)""",
+    'lace': """g = linspace(-1.1, 1.1, 900)
+u, v = meshgrid(g, g)
+s = 1
+for _ in range(7):
+    u = (u + 1 + .02 * t) % 2 - 1
+    v = (v + 1) % 2 - 1
+    q = 1.1 / (u*u + v*v + .02)
+    u, v, s = u * q, v * q, s * q
+C = .13 * log(s) + .06 * t
+F = exp(-9*abs(v) / s**.7) + .3*k""",
+    # ... and two that end as something with a name (the scout's note of 2026-12-21: abstract loops stay small, a result people
+    # recognise travels): a night city that goes up block by block, and a sun coming up out of the sea.
+    'city': """g = linspace(0, 1, 960)
+u, v = meshgrid(g, 1 - g)
+b = u * 12 // 1
+h = .2 + .65 * (sin(b*9) * 99 % 1)
+h *= clip(.8+.9*t - b/5, 0, 1)**.4
+w = sin(u*48//1*9+v*32//1*7)*99%1
+q = (u*48%1 > .4) * (v*32%1 > .45)
+q = q * (v < h) * (w > .6 - .3*k)
+F = q + (v >= h) * .6 * (1.1 - v)**2
+F, C = F + .05, .45 + q*(.4 + .1*w)""",
+    # 2026-12-21, second pass (Dylan: "falling short of its references"): two faces. Nothing is recognised faster; both
+    # look at you from frame 0 and their pupils open on the kick.
+    'eye': """g = linspace(-1, 1, 1000)
+u, v = meshgrid(g, g)
+x = u - .2 * sin(1.6 * t)
+r, a = hypot(x, v), arctan2(v, x)
+i = .7 + .4*sin(40*a + 5*sin(9*r))
+F = where(r < .42, 2.6*r*i, .75)
+F = F * (r > .14 + .1*k)
+b = clip(9*abs(t % 3 - 1.5), 0, 1)
+F = F * (abs(v) < .66*b*cos(1.6*u))
+C = where(r < .42, .45 + r/3, .95)""",
+    'cat': """g = linspace(-1.1, 1.1, 1000)
+u, v = meshgrid(g, -g)
+x, y = abs(u), v + .3 + .04*k
+h = hypot(x, 1.2*y) < .6
+h |= (y>.2)*(y+3*abs(x-.32) < .94)
+x, q = x-.24, 1.5+20*(t%3 > 2.8)
+e = hypot(x, q*(y - .07)) < .16
+p = abs(x-.05*sin(t)) < .015+.07*k
+F = where(h, e & ~p, hypot(u,v) < 1)
+C = where(h, .45, .1 + .1*v)""",
+    'sunrise': """g = linspace(-1, 1, 1000)
+u, v = meshgrid(g, -g)
+s = .95 * clip(t / 5, 0, 1)**.7 - .5
+y = abs(v)
+x = u + (v<0)*.05*sin(9/(.1+y)+5*t)
+d = hypot(x, y - s)
+F = 1.1*(d < .4) + .8*exp(-2.5*d)
+F = F * (1 - .4*(v<0)) + .06 + .1*k
+C = .22 * tanh(2 * d) + .1 * y""",
+    'planet': """g = linspace(-1.1, 1.1, 1000)
+u, v = meshgrid(g, g)
+z = sqrt(clip(1 - u*u - v*v, 0, 1))
+a = arctan2(u, z) + .5 * t
+w = v + .05*sin(5*a + 2*sin(9*v+t))
+C = .3 * sin(14*w) + .12*sin(33*w)
+F = clip(.8*z - .6*u - .3*v, .04, 1)
+F = F * (z > 0) * (1.1 + .4 * k)""",
+    'truchet': """g = linspace(0, 8, 1000)
+u, v = meshgrid(g, g)
+n = u // 1 + v // 1
+w = sin(9*(u//1) + 7*(v//1))*99%1<.5
+w = w * clip(1 + n/3 - 1.1*t, 0, 1)
+a = pi/2 * (n % 2 + w)
+h = .5 + .5j
+z = (u%1 + 1j*(v%1) - h)*exp(1j*a)
+d = minimum(abs(z + h), abs(z - h))
+F, C = abs(d-.5) < .15+.05*k, n/20""",
 }
+NOUNS = {'city': 'city', 'sunrise': 'sunrise', 'eye': 'eye', 'cat': 'cat', 'heart': 'heart', 'planet': 'planet', 'sunflower': 'sunflower', 'seeds': 'sunflower', 'tiles': 'maze',
+         'rose': 'rose', 'galaxy': 'galaxy', 'knot': 'knot', 'mandelbrot': 'fractal', 'julia': 'fractal', 'sort': 'rainbow', 'flow': 'storm'}
 PALETTES = {                                    # iq's cosine palettes: colour(h) = a + b * cos(2π(c * h + d))
     'neon': ([.5, .5, .5], [.5, .5, .5], [1, 1, 1], [0, .33, .67]),
     'sunset': ([.5, .5, .5], [.5, .5, .5], [1, .7, .4], [0, .15, .20]),
     'ice': ([.5, .5, .5], [.5, .5, .5], [1, 1, .5], [.8, .9, .3]),
     'acid': ([.5, .5, .5], [.5, .5, .5], [2, 1, 0], [.5, .2, .25]),
 }
-NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where')}
+NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where', 'log')}
 NS['round'] = round
 NS['range'] = range
 
@@ -228,20 +313,25 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
+        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet', 'city', 'eye', 'cat', 'sunrise') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
         self.pal = K.pick('palette', sorted(PALETTES), r)
         self.glow = float(K.pick('glow', [0.6, 1.0, 1.5], r))
         self.trail = float(K.pick('trail', [0.0, 0.55, 0.8], r, weights=[1, 2, 1]))
         self.code = PROGRAMS[self.prog]; self.compiled = compile(self.code, self.prog, 'exec')
-        a = audio.load(self.slug, t0, t1); self.n = n = a['n']
+        # 'wide' (2026-12-21): the picture the full width of the phone on top, the program under it, and `t`, the number that
+        # moves it, large. 'editor' keeps the page's own look; nightly.yaml retires `wide` until Dylan has seen the two together.
+        self.layout = K.pick('layout', ['editor', 'wide'], r, weights=[1, 0]); self.wide = self.layout == 'wide'
+        a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.beats = [f for _b, f in a.get('beats') or []]
         self.kick = audio.hits(a['kicks'], n, 5.0); self.bass = np.convolve(a['bass'], np.ones(3) / 3, 'same')
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — close quarters' % song.get('title', self.slug).lower()
         self.lines = self.code.split('\n'); self.lh = 50 if len(self.lines) <= 8 else 44
         self.ey = 330; eh = self.lh * len(self.lines) + 36                                   # the editor, under the header line at y 290
         self.S = int(min(1000, 1440 - (self.ey + eh) - 24)) // 2 * 2; self.cy = self.ey + eh + 20   # the square, inside the safe area
+        if self.wide: self.S = W; self.cy = 0; self.lh = min(40, 366 // len(self.lines)); self.ey = 1148
         self.prev = np.zeros((self.S, self.S, 3), np.float32)
-        self.f_code = ImageFont.truetype(MONO, 38); self.f_ui = ImageFont.truetype(MONO, 24); self.f_credit = ImageFont.truetype(MONO, 28)
+        self.f_code = ImageFont.truetype(MONO, 38 if not self.wide else int(self.lh * 0.84)); self.f_t = ImageFont.truetype(MONO, 46); self.f_ui = ImageFont.truetype(MONO, 24); self.f_credit = ImageFont.truetype(MONO, 28)
+        self.f_wide = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 39)
         self.f_head = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 36) if os.path.exists(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf')) else self.f_credit
         # typing: two lines a beat from frame 0 (one a beat would take 2-3 bars on the longer programs), each line typed
         # across its half beat, faster when that would take more than 1.5 s; the picture lands on the first kick within a
@@ -254,6 +344,10 @@ class Video:
         done = self.typed_at[-1]; soon = lambda fs: [int(f) for f in fs if done - 2 <= f <= done + min(a['spb'] * FPS, 15)]
         kicks, beats = soon(a['kicks']), soon(f for _b, f in a.get('beats') or [])
         self.land = min(kicks[0] if kicks else beats[0] if beats else int(done), max(0, n - 1))
+        # 'live' (2026-12-21): the picture runs from frame 0 while the program types itself in over the first second. The page
+        # is skipped more than any other winner (57-60% against petri's 33%), and frame 0 was an empty box; the page's
+        # bauhaus clips, which open on the running picture, are skipped 50-55% on three of four posts (a hint).
+        self.start = 0 if self.opener.kind == 'live' else self.land
         self.kick_frames = set(int(f) for f in a['kicks'])
         self._editor = {}
         # the `opener` knob (studio/opener.py), both drawn here: 'none' is the typing as it was; 'peek' shows the finished
@@ -302,7 +396,7 @@ class Video:
         self._editor[key] = np.asarray(im); return self._editor[key]
 
     def canvas(self, i):
-        t = (i - self.land) / FPS; S = self.S
+        t = (i - self.start) / FPS; S = self.S
         ns = dict(NS, t=t, k=float(self.kick[i]), b=float(self.bass[i]), N=60000)
         exec(self.compiled, ns)
         if 'F' in ns:
@@ -325,13 +419,39 @@ class Video:
         img = np.maximum(img, self.prev * self.trail); self.prev = img
         return 255 * (1 - np.exp(-np.clip(img, 0, None) / 160))     # soft tone-map: dense areas glow instead of clipping
 
+    def wide_frame(self, i):
+        """The picture on top at the phone's full width, fading into the page; the program under it, one line lit a beat."""
+        run = i >= self.start; pic = self.canvas(i) if run else np.full((W, W, 3), 12, np.float32); out = np.full((H, W, 3), 8, np.float32); out[:W] = pic
+        far = cv2.resize(cv2.GaussianBlur(cv2.resize(pic[W // 2:][::-1], (54, 27), interpolation=cv2.INTER_AREA), (0, 0), 5), (W, H - W), interpolation=cv2.INTER_CUBIC)
+        fall = np.linspace(1, 0, H - W)[:, None, None] ** 1.5; out[W:] += far * 0.30 * fall; e = np.linspace(0, 1, 70)[:, None, None]; e = e * e * (3 - 2 * e); out[W - 70:W] = out[W - 70:W] * (1 - e) + (8 + far[:1] * 0.30) * e
+        chars = len(self.code) + 1 if i >= self.land else self.typed(i); x0 = 64
+        im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA'); fs = self.f_code; left = chars
+        on = (int(np.searchsorted(self.beats, i, side='right')) - 1) % len(self.lines) if i >= self.land else -1
+        if on >= 0:
+            y = self.ey + on * self.lh; f = max(0.35, 1 - 0.10 * (i - max([b for b in self.beats if b <= i] or [i]))); d.rounded_rectangle((28, y - 1, 900, y + self.lh - 1), 8, fill=(255, 121, 198, int(66 * f))); d.rectangle((28, y - 1, 34, y + self.lh - 1), fill=(255, 121, 198, 255))
+        for j, line in enumerate(self.lines):
+            show = line[:max(0, left)]; left -= len(line) + 1; x = x0; y = self.ey + j * self.lh
+            for tok in __import__('re').findall(r"\d*\.?\d+|[A-Za-z_]+|\s+|.", show):
+                num = tok[:1].isdigit() or tok[:1] == '.' and tok[1:2].isdigit()
+                col = (255, 184, 108) if num else (130, 200, 255) if tok in NS else (255, 121, 198) if tok in ('t', 'k', 'N', 'for', 'in') else (236, 238, 245)
+                if tok == 'k' and self.kick[i] > 0.6 and i >= self.land: d.rounded_rectangle((x - 3, y + 1, x + fs.getlength(tok) + 3, y + self.lh - 3), 5, fill=(255, 121, 198)); col = (18, 20, 26)
+                d.text((x, y), tok, font=fs, fill=col); x += fs.getlength(tok)
+            if show != line:
+                if left <= 0: d.rectangle((x + 2, y + 4, x + 16, y + self.lh - 6), fill=(236, 238, 245))
+                break
+        noun = NOUNS.get(self.prog); d.text((40, 1112), '%d lines of python %s' % (len(self.lines), 'draw this ' + noun if noun else 'draw all of this'), font=self.f_wide, fill=(250, 250, 252), anchor='lm')
+        d.text((1036, 1112), 't = %5.2f' % (max(0, i - self.start) / FPS), font=self.f_t, fill=(255, 121, 198), anchor='rm')
+        d.text((40, 1536), self.credit, font=self.f_ui, fill=(214, 216, 226), anchor='lm')
+        return np.asarray(im)
+
     def frame(self, i):
+        if self.wide: return self.wide_frame(i)
         out = np.full((H, W, 3), 8, np.float32)
         chars = len(self.code) + 1 if i >= self.land else self.typed(i)
         e = self.draw_editor(chars, i in self.kick_frames or self.kick[i] > 0.85); ey = self.ey
         out[ey:ey + e.shape[0], 40:40 + e.shape[1]] = e
         S = self.S; cy = self.cy; x0 = (W - S) // 2
-        if i >= self.land: out[cy:cy + S, x0:x0 + S] = self.canvas(i)
+        if i >= self.start: out[cy:cy + S, x0:x0 + S] = self.canvas(i)
         elif self.opener.kind == 'peek' and i < 6:                                   # the result first: what these lines will draw
             if self._peek is None:
                 keep = self.prev.copy(); self.prev = np.zeros_like(self.prev)
@@ -339,12 +459,12 @@ class Video:
             out[cy:cy + S, x0:x0 + S] = self._peek * (1 - 0.5 * max(0, i - 3) / 3)
         else: out[cy:cy + S, x0:x0 + S] = (14, 15, 20)                               # the empty square the program is about to draw in
         im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        if i < self.land: d.rectangle((x0, cy, x0 + S - 1, cy + S - 1), outline=(40, 44, 56), width=2)
+        if i < self.start: d.rectangle((x0, cy, x0 + S - 1, cy + S - 1), outline=(40, 44, 56), width=2)
         d.text((40, 290), '%d lines of python. this is all of it.' % len(self.lines), font=self.f_head, fill=(235, 236, 242), anchor='lm')
-        run = i >= self.land
+        run = i >= self.start
         d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running' if run else 'typing'), font=self.f_ui,
                fill=((126, 231, 135) if (i // 15) % 2 == 0 else (80, 160, 95)) if run else (200, 205, 215), anchor='lm')
-        d.text((930, 1442), 't = %5.2f   k = %.2f' % (max(0, i - self.land) / FPS, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
+        d.text((930, 1442), 't = %5.2f   k = %.2f' % (max(0, i - self.start) / FPS, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
         d.text((40, 1478), self.credit, font=self.f_credit, fill=(225, 225, 232), anchor='lm')
         return np.asarray(im)
 
@@ -354,13 +474,14 @@ class Video:
             ims = []
             for f in range(max(fs) + 1):
                 if f in fs: ims.append(Image.fromarray(self.frame(f)).resize((360, 640)))
-                elif self.trail and f >= self.land: self.canvas(f)              # keep the trail honest
+                elif self.trail and f >= self.start: self.canvas(f)              # keep the trail honest
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out); print('sheet', out, K.record()['knobs'], 'land', self.land, 'square', self.S); return
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '19'),
+                              '-maxrate', os.environ.get('CQ_MAXRATE', '9M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '18M'),        # the fine fractals ran to 15 Mb/s
                               '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
         for i in range(self.n): p.stdin.write(self.frame(i).tobytes())
         p.stdin.close(); p.wait()
@@ -372,7 +493,7 @@ class Video:
 
 
 Video.frame = _polish.wrap(_opener.wrap(Video.frame), 'tinycode')      # bloom, grain, grade, vignette: studio/polish.py
-_credit.attach(Video, 'tinycode')      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
+_credit.attach(Video, 'tinycode', look=lambda v: dict(top=1522) if v.wide else {})      # the `credit` knob: the song named on screen, small, at the end, both or not (studio/credit.py)
 
 if __name__ == '__main__':
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]

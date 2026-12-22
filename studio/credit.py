@@ -67,10 +67,15 @@ LOOK = {
     'satisfy':  dict(line=True, size=30, cy=1476),
     'sandart':  dict(line=True, size=30, cy=1476),                      # under chladni's note line (y 1418)
     'soapfilm': dict(line=True, size=30, cy=1476),
+    'cane':     dict(line=True, size=30, cy=1476),
+    'hollow':   dict(line=True, size=30, cy=1476),
     'reveal':   dict(line=True, size=30, cy=1470),
     'hue':      dict(line=True, size=28, cy=1480),
     'stare':    dict(line=True, size=28, cy=1482),
     'measure':  dict(line=True, size=28, cy=1470),
+    'defrag':   dict(line=True, size=30, cy=1484),                      # 2026-12-21: the two-line card covered the finished drive, the payoff
+    'brick':    dict(line=True, size=30, cy=1516),                      # and the title behind the wall
+    'harmo':    dict(line=True, size=30, cy=1476),                      # and the finished drawing
     'ebru':     dict(line=True, size=28, cy=1512),                      # under its 'drops N' counter (y 1452)
     'depth':    dict(line=True, size=28, cy=1650),                      # these three keep their credit's place, low (backlog)
     'turing':   dict(line=True, size=28, cy=1650),
@@ -137,7 +142,7 @@ class Credit:
         r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)      # own dice: the other knobs come out as before
         self.mode = K.pick('credit', opts, r, weights=[ODDS[MODES.index(o)] for o in opts])
         self.active = True
-        self.look = dict(DEFAULT, **LOOK.get(style, {}), **(look or {}))
+        self.look = {**DEFAULT, **LOOK.get(style, {}), **(look or {})}
         span = min(int(round(END_S * FPS)), int(0.4 * self.n))
         self.start = self.n - span
         self._card = None

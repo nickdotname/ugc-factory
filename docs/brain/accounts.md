@@ -33,6 +33,12 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 `clubs` is the Clubs app's own campaign: blocked from every Close Quarters account. `knick_creates_*` are
 Nick's older Buffer channels (not Close Quarters).
 
+**2026-12-21 pipeline review**: digital.petri.dish 9 (satisfy 5, sandart, soapfilm, turing, ebru 1 each), rotation.illusions 9
+(illusion 4, depth, angle, ghost, still, lift 1 each), physics.bounce.lab 9 (stopit 4, physics 4, tubes 1): one every 73 minutes,
+the most that spreads evenly with room for a late post. moth.ate.my.notes paused (restricted by Instagram).
+
+**2026-12-21 winners review** ([[reviews/2026-12-21-winners]]): this review changed no page's daily count. Built and paused: `cane` for digital.petri.dish, `hollow` and `spinodd` for rotation.illusions.
+
 **2026-12-17 experiments** ([[reviews/2026-12-17-experiments]]): one more a day of each winning format: ascii.terminal.dreams 9 (cover_ascii 7), digital.petri.dish 10 (satisfy 5), physics.bounce.lab 12 (stopit 3), eye.trick.lab 6 (hue 3), nostalgia.hub.vhs 4 (dream 2) + fact reels.
 
 **2026-12-14 audit** ([[reviews/2026-12-14]]): digital.petri.dish 6 a day (satisfy 4 + turing 1 + ebru 1; ferro and alife off),
@@ -66,7 +72,7 @@ Each campaign's `brand/profile.jpg` is the account picture; the dashboard shows 
 (fetched daily with business_discovery). Bios link to the band.
 
 ## Added 2026-11-25 (own tokens from connect.closequarters.vip, Business login; never expire)
-- @rubberhose.radio: toon_edits (toon), IG_TOKEN_7
+- @math.explainer (was @rubberhose.radio): toon_edits (math 3 a day since 2026-12-19), IG_TOKEN_7
 - @zoom.into.art: museum_zoom (zoom), IG_TOKEN_8
 - @situationship.notes: notes_date (notes_date; + punch_date, the song as the punchline, paused target 2026-12-21), IG_TOKEN_9
 - @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and Paused target since 2026-12-19: `lyricworld` (lyrics built into the blox town; also paused on close__quarters) until Dylan has seen the sample.

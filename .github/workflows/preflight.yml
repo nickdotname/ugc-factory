@@ -33,6 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       campaigns: ${{ steps.list.outputs.campaigns }}
+      touched: ${{ steps.list.outputs.touched }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,6 +42,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
         run: |
+          touched='[]'
           slugs=$(find campaigns -mindepth 1 -maxdepth 1 -type d \
                     -not -name '_*' -exec basename {} \; | sort)
           # A pull request, and the push that merges it, check only the campaigns the change can have touched. Each
@@ -50,9 +52,14 @@ jobs:
           # src/, accounts.yaml or this workflow still checks every campaign; a run started by hand always does.
           if [ "$EVENT" = pull_request ] || [ "$EVENT" = push ]; then
             changed=$(git diff --name-only HEAD^1 HEAD 2>/dev/null) || changed=__all__
+            # A campaign's clip libraries (15 requests each, the bulk of it) are looked at only when its own folder changed: a
+            # change to src/ or accounts.yaml checks every config, and no library is different for it (2026-12-21: 20 red
+            # `config` jobs a run, every one "GitHub rate limit exhausted").
+            touched=$(printf '%s\n' "$changed" | sed -n 's|^campaigns/\([^/]*\)/.*|\1|p' | sort -u | jq -R . | jq -sc 'map(select(. != ""))')
             slugs=$(printf '%s\n' "$changed" | python3 scripts/preflight_scope.py $slugs)
           fi
           echo "found: $slugs"
+          echo "touched=$touched" >> "$GITHUB_OUTPUT"
           echo "campaigns=$(printf '%s\n' $slugs | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
 
   tests:
@@ -137,4 +144,6 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python -m src.cli preflight --campaign "${{ matrix.campaign }}"
+        run: >-
+          python -m src.cli preflight --campaign "${{ matrix.campaign }}"
+          ${{ (github.event_name == 'workflow_dispatch' || contains(fromJson(needs.discover.outputs.touched), matrix.campaign)) && ' ' || '--offline' }}

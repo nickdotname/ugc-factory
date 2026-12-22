@@ -180,6 +180,33 @@ def spec_for(topic, pace, grid, t0, credit='', speech=None):
                 question=T.get('question', ''), steps=list(T.get('steps') or []), look='sims')
 
 
+# 2026-12-21: the second half of most scripts was a row of figures on a purple card (dmt had 10 beats in a row with nobody in
+# them). In the sims look a figure or a pair of meters is now part of a room: huge letters over the wall, or bars that grow
+# out of the floor, with the two of them reacting to it (mind.html: B.sign, B.cols).
+STAGE = (('couch', ('talk', 'think', 'sit')), ('street', ('stand', 'talk', 'walk')), ('kitchen', ('think', 'talk', 'sit')), ('bedroom', ('think', 'sit')))
+REACT = {'wide': ('both', 'both', 'red', 'both', 'blue')}
+
+
+def stage_beats(beats, seed=0):
+    """stat / meters beats -> room beats with a `sign` or `cols`. A figure that follows a room stays in that room (it turned up
+    there); the next one moves on, so the place changes on every cut. Hook, twist, stamp and end cards are left as they are."""
+    out, last, k = [], None, seed
+    for i, b in enumerate(beats):
+        b = dict(b)
+        if b['scene'] in ('stat', 'meters') and not b.get('title'):
+            names = [n for n, _a in STAGE]; prev = out[-1] if out else None
+            if prev and prev['scene'] == 'room' and not prev.get('sign') and not prev.get('cols') and prev.get('place') in names and prev.get('act') not in ('lie', 'jerk', 'wake'): place = prev['place']
+            else: place = [n for n in names if n != last][k % (len(names) - (1 if last in names else 0))]
+            acts = dict(STAGE)[place]
+            b.update(place=place, act=acts[k % len(acts)], who=REACT['wide'][k % len(REACT['wide'])], cam='sign', face='panic' if k % 4 == 3 else 'curious')
+            if b['scene'] == 'stat': b['sign'] = [b.get('big') or '?', b.get('sub') or '']
+            else: b['cols'] = b.get('bars') or []
+            b['scene'] = 'room'; k += 1
+        if b['scene'] == 'room': last = b.get('place')
+        out.append(b)
+    return out
+
+
 def step_states(T, beats):
     """A mystery's progress bar per beat: every beat gets `steps` (one of '?', 'ok', 'hyp' per step, carried forward)
     and `tick` (the step that changed on this beat, or -1)."""
@@ -222,6 +249,7 @@ def main():
         if got: sp, lines = got
         else: K.CHOSEN['voice'] = 'off'                         # never a `voice: on` video without a voice
     sp['look'] = look
+    if look == 'sims' and K.pick('stage', ['cards', 'room'], random.Random(seed * 5 + 9)) == 'room': sp['beats'] = stage_beats(sp['beats'], seed)
     tmp = tempfile.mkdtemp(prefix='mind-')
     sj = os.path.join(tmp, 'mind.json'); sp['out'] = os.path.join(tmp, 'mind.mp4')
     json.dump(sp, open(sj, 'w'), ensure_ascii=False)

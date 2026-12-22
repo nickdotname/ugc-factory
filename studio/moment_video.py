@@ -153,6 +153,25 @@ def plot_voices(sp, tmp):
     return lines, subs
 
 
+SECOND = {'funeral': ('classroom', 'dinner'), 'classroom': ('dinner', 'funeral'), 'dinner': ('classroom', 'funeral'), 'home': ('classroom', 'dinner')}
+
+
+def takes(place, second, total, cd=17.0, rng=None):
+    """A plotted trip in four takes (2026-12-21, after the spirit episodes' acts): the impossible thing is already happening on
+    frame one; the person comes along to another place; the place is a dollhouse and somebody is looking in; and then it is
+    quiet, the same room, nothing wrong, for the line that re-reads the first. -> [spec overrides], back to back, `total` long.
+    Until now the first 3 s were a man standing in a room and 9 s in the middle were abstract shapes (62% skipped)."""
+    r = rng or random.Random(1); f = lambda t: round(t * 30) / 30
+    a, b, c, d = 0.0, f(6.2), f(10.9), f(cd - 0.1)
+    look = r.choice(['low', 'wide']); side = r.choice(['dutch', 'face'])
+    # (no 'pov' shot in the first take: from inside the face it came out as a brown blur)
+    out = [dict(place=place, at=a, end=b, inner=4.3, on=.5, geo=.12, box=1, cuts=[[0, 'npc' if place != 'home' else 'low'], [1.5, look], [3.1, 'face'], [4.6, 'dutch']]),
+           dict(place=second, at=b, end=c, inner=3.3, on=.75, geo=.35, guest=place, cuts=[[0, 'wide'], [1.4, 'guest'], [2.8, side], [3.8, 'npc']]),
+           dict(place=place, at=c, end=d, inner=5.0, on=.6, geo=.2, giant=1, t3=5.0 + (d - c) - 1.5, cuts=[[0, 'giant'], [2.0, 'giantface'], [3.4, 'doll']]),
+           dict(place=place, at=d, end=f(total), inner=1.0, on=0.0, geo=0.0, calm=1, cuts=[[0, 'wide'], [min(2.4, (total - d) / 2), 'face']])]
+    return out
+
+
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 
 
@@ -172,15 +191,42 @@ def main():
         except Exception as exc:
             print('moment: no plot voices (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'; plotted = None
     if talk and not plotted: sp['dur'] = round(max(13.0, min(15.0, t1 - t0)), 2)
-    sj = os.path.join(tmp, 'intro.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
+    snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
+    if snap and talk and sp.get('plot') and not plotted:                                       # a trip's timing without a narrator: ~0.4 s a word
+        placed, sp['dur'] = plan_plot([tuple(x) for x in sp['plot']], lambda k, v, at: .4 * len(sp['plot'][k][2].split()) + .2, 22.5)
+        sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; plotted = ([], sp['subs'])
+    acts = takes(sp['place'], K.pick('second', list(SECOND[sp['place']]), random.Random(seed * 7 + 3)), sp['dur'], rng=random.Random(seed)) if plotted and K.pick('acts', ['one', 'four'], random.Random(seed * 11 + 5)) == 'four' else None
+    sj = os.path.join(tmp, 'intro.json')
+    with open(sj, 'w') as fh: json.dump(sp, fh, ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
     build = os.path.join(HERE, 'animkit', 'skills', *(('sims', 'build_trip.py') if mode == 'trip' else ('ps2', 'build_home.py')))
-    r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
+    if acts:
+        parts = []; snaps = os.path.join(tmp, 'all.snaps'); os.makedirs(snaps, exist_ok=True) if snap else None
+        for i, tk in enumerate(acts):
+            aj, ao = os.path.join(tmp, 'take%d.json' % i), os.path.join(tmp, 'take%d.mp4' % i); n = tk['end'] - tk['at']
+            with open(aj, 'w') as fh: json.dump(dict(sp, take=tk, place=tk['place'], dur=round(n, 4), out=ao, hue0=round(.12 * (i % 3), 2), people='place' if tk['place'] != 'home' else 'jesters', words=[]), fh, ensure_ascii=False)
+            cmd = [sys.executable, build, aj]
+            if snap:
+                ed = [c[0] for c in tk['cuts']] + [n]
+                cmd += ['--snap', ','.join('%.2f' % x for x in ([.05] if i == 0 else []) + [(p + q) / 2 for p, q in zip(ed, ed[1:])] + ([n - .4] if tk.get('t3') else []))]
+            r = subprocess.run(cmd, env=env, capture_output=True, text=True)
+            if snap:
+                sd = aj[:-5] + '.snaps'
+                for fn in sorted(os.listdir(sd)) if os.path.isdir(sd) else []: shutil.copy(os.path.join(sd, fn), os.path.join(snaps, 't%d-%s' % (i, fn)))
+                if not os.path.isdir(sd): print(r.stdout[-800:], r.stderr[-800:])
+            elif not os.path.exists(ao): sys.exit('trip take %d (%s) failed:\n' % (i, tk['place']) + r.stdout[-2000:] + r.stderr[-2000:])
+            parts.append(ao)
+        if snap: print('snaps in', snaps); return
+        with open(os.path.join(tmp, 'parts.txt'), 'w') as fh: fh.write(''.join("file '%s'\n" % p for p in parts))
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, 'parts.txt'), '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', intro], capture_output=True, text=True)
+    else: r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
     if not os.path.exists(intro): sys.exit('moment scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
     if True:
         # one scene. trip: the song muffled (through a wall) until the hit lands at 1.75 s, then in full. memory: the song throughout
-        af = ("lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)'," if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
+        cd = sp.get('comedown') or 17.0
+        if acts: af = "lowpass=f=900:enable='gte(t,%.2f)',volume=0.6:enable='gte(t,%.2f)',afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.6" % (cd - .1, cd - .1, dur(intro) - 0.6)      # the comedown: the song goes back behind the wall
+        else: af = ("lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)'," if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
         song_wav = os.path.join(tmp, 'song.wav')
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % dur(intro), '-i', os.path.join(song_dir, 'master.ogg'), '-af', af, song_wav], capture_output=True, text=True)
         if r.returncode: sys.exit('song clip failed: ' + r.stderr[-800:])
@@ -200,10 +246,14 @@ def main():
                 audio = voice.mix(song_wav, lines, os.path.join(tmp, 'mix.m4a'), stems=voice.stems_of(song_dir), t0=t0)
             except Exception as exc:                      # no voice tonight: the music-only version
                 print('moment: no narration (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
+        if mode == 'trip':                                              # -19 LUFS voiced, -10 unvoiced until 2026-12-21: one loudness now, peaks held
+            import sfx
+            audio = sfx.master(audio, os.path.join(tmp, 'master.m4a'))
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', intro, '-i', audio, '-map', '0:v', '-map', '1:a',
                             '-c:v', 'libx264', '-crf', '20', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
         if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
         rec = K.record(); rec['spec'] = {k: v for k, v in sp.items() if k not in ('out',)}
+        if acts: rec['spec']['takes'] = [x['place'] for x in acts]
         json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + dur(out))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
         shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs']); return
     # the page's own visuals, on the same window of the song

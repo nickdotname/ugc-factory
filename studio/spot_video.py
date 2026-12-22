@@ -7,8 +7,9 @@
 The page's zoom and artplay styles show a painting; this one makes the viewer look at it. The same CC0 museum work
 (studio/art.py's library) hangs twice, one above the other; the lower copy has N small changes made in code (a detail
 mirrored, a patch recoloured, a detail painted out, a patch copied from beside it), each in a busy spot and each
-checked to be visible (mean change over its patch >= MIN_CHANGE). A timer runs while you look; then the changes are
-circled one per beat on both copies, the last on a bar line, and the work's title, artist and museum come up.
+checked to be visible (mean change over its patch >= MIN_CHANGE). A timer runs while you look and ends on a bar line;
+then the work's title, artist and museum come up. The changes are never circled (2026-12-21: puzzle formats do not show
+the answer at the end); they are in the video's record (plan.changes).
 
 Knobs: count (3, 5), frame (gilt, plain), work (the painting; never one the page has shown, like zoom/artplay).
 Exits 3 when every wide work has been shown or the stretch is under 12 s. CQ_ART_NOPULL=1 reads only the works
@@ -30,7 +31,7 @@ W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 FADE = 9; NO_VIDEO = 3
 TOP, BOTTOM, GAP = 372, 1420, 54          # the two copies sit between these
 MIN_CHANGE = 13.0
-BG, INKC, DIM, RING = (24, 22, 20), (246, 240, 228), (170, 160, 146), (255, 64, 64)
+BG, INKC, DIM = (24, 22, 20), (246, 240, 228), (170, 160, 146)
 
 
 def font(name, size):
@@ -125,13 +126,10 @@ class Video:
         self.beats = [(b, f) for b, f in a['beats'] if f >= 0]
         self.kick = audio.hits(a['kicks'], n, decay=7.0) if len(a.get('kicks', [])) else np.zeros(n)
         self.title = song.get('title', self.slug); self.credit = '♪ %s – Close Quarters' % self.title
-        # the timeline: the reveal's last circle on the last bar line that leaves ~3 s for the name
-        downs = [f for b, f in self.beats if b % 4 == 0 and f <= n - 3.0 * FPS]
-        last = downs[-1] if downs else n - 3.0 * FPS
-        bts = [f for b, f in self.beats if f <= last]
-        self.ring_at = [int(round(f)) for f in bts[-self.count:]] if len(bts) >= self.count else [int(last)] * self.count
-        self.hunt_end = self.ring_at[0] - 2
-        self.name_at = int(round(last)) + int(0.4 * FPS)
+        # the timeline: the timer runs out on the last bar line that leaves ~2.2 s for the painting's name
+        downs = [f for b, f in self.beats if b % 4 == 0 and f <= n - 2.2 * FPS]
+        self.hunt_end = int(round(downs[-1] if downs else n - 2.2 * FPS))
+        self.name_at = self.hunt_end + int(0.5 * FPS)
         # the picture: sized so both copies fit between TOP and BOTTOM
         img = cv2.cvtColor(cv2.imread(os.path.join(art.CACHE, self.work['asset']), cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB)
         avail_h = (BOTTOM - TOP - GAP) / 2; ar = img.shape[1] / img.shape[0]
@@ -162,10 +160,9 @@ class Video:
     def text(self, im, i):
         d = ImageDraw.Draw(im, 'RGBA')
         fb = font('Montserrat-ExtraBold.ttf', 58)
-        found = sum(1 for t in self.ring_at if i >= t)
-        line = '%d differences' % self.count if i < self.hunt_end else '%d of %d' % (found, self.count)
+        line = '%d differences' % self.count if i < self.hunt_end else 'time.'
         if i < self.name_at: d.text(((W - d.textlength(line, font=fb)) / 2, 262), line, font=fb, fill=INKC)
-        # the timer: a bar that runs out at the first reveal, ticking on the beats
+        # the timer: a bar that runs out at hunt_end, ticking on the beats
         if i < self.hunt_end:
             u = 1 - i / max(1, self.hunt_end); x0, x1, y = 160, 920, 338
             d.rounded_rectangle((x0, y, x1, y + 12), 6, fill=(70, 64, 58, 255))
@@ -219,21 +216,10 @@ class Video:
     def frame_raw(self, i):
         f = self.base.copy()
         k = float(self.kick[min(i, self.n - 1)])
-        for j, (x, y, s, op) in enumerate(self.changes):
-            t = self.ring_at[j]
-            if i < t: continue
-            u = min(1.0, (i - t) / 6.0)
-            for yy in (self.ya, self.yb):
-                cx, cy = self.x0 + x + s // 2, yy + y + s // 2; r = int(s * 0.72 * (1.25 - 0.25 * u) + 2 * k)
-                ov = f.copy(); cv2.ellipse(ov, (cx * 16, cy * 16), (r * 16, r * 16), -90, 0, 360 * u, RING, 7, cv2.LINE_AA, 4)
-                f = ov
-                if u >= 1:
-                    cv2.circle(f, (cx + r - 4, cy - r + 4), 22, RING, -1, cv2.LINE_AA)
-                    cv2.putText(f, str(j + 1), (cx + r - 12, cy - r + 15), cv2.FONT_HERSHEY_DUPLEX, 0.9, (255, 255, 255), 2, cv2.LINE_AA)
         # while you hunt, a loupe roams the lower copy, a new spot each beat (never parked on a change)
         if i < self.hunt_end - 4:
             f = self.loupe(f, i)
-        # a slow push on the beat while you hunt (the zoom page's grammar), released at the reveal
+        # a slow push on the beat while you hunt (the zoom page's grammar), released when the time is up
         if i < self.hunt_end:
             z = 1 + 0.012 * k
             if z > 1.001:
@@ -254,7 +240,7 @@ class Video:
             ims = [Image.fromarray(self.frame(min(f, self.n - 1))).resize((540, 960), Image.LANCZOS) for f in fs]
             sheet = Image.new('RGB', (540 * len(ims), 960))
             for j, im in enumerate(ims): sheet.paste(im, (540 * j, 0))
-            sheet.save(out); print('sheet', out, K.record()['knobs'], self.n, 'frames, rings at', self.ring_at, self.changes); return
+            sheet.save(out); print('sheet', out, K.record()['knobs'], self.n, 'frames, time up at', self.hunt_end, self.changes); return
         tmp = out[:-4] + '.part.mp4'
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-',
                               '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-crf', os.environ.get('CQ_CRF', '18'),
