@@ -1,5 +1,90 @@
+   skip epilogue-dismissal s09 for timing: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for timing: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for timing: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for timing: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for timing: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for timing: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== pixel_tests: 1 videos (timing)
+ok   recess-rewind_s10_timing_338252.mp4
+::error::nightly target pixel_tests / timing crashed:
 Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 323, in <module>
-    ROLE_LIST = re.compile(r'\A[^\n]+\n\n(?:[^\n]+\n){2,}[^\n]+\Z')
-                ^^
-NameError: name 're' is not defined
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for detail: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for detail: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for detail: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for detail: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for detail: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for detail: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== museum_zoom: 1 videos (detail)
+ok   passage-waiting_s05_detail_347201.mp4
+::error::nightly target museum_zoom / detail crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for hollow: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for hollow: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for hollow: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for hollow: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for hollow: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for hollow: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== illusions: 1 videos (hollow)
+ok   passage-waiting_s04_hollow_99765.mp4
+::error::nightly target illusions / hollow crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for sign_her: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for sign_her: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for sign_her: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for sign_her: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for sign_her: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for sign_her: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== notes_her: 1 videos (sign_her)
+ok   evil-close-quarters_s01_sign_her_861291.mp4
+::error::nightly target notes_her / sign_her crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
+   skip epilogue-dismissal s09 for sign_him: {'vocals': 0.0, 'drums': 0.21, 'bass': 0.24, 'other': 0.66}
+   skip epilogue-dismissal s10 for sign_him: {'vocals': 0.0, 'drums': 0.04, 'bass': 0.0, 'other': 0.55}
+   skip fixation s04 for sign_him: {'vocals': 0.51, 'drums': 0.04, 'bass': 0.03, 'other': 0.34}
+   skip myth-of-sisyphus s01 for sign_him: {'vocals': 0.16, 'drums': 0.11, 'bass': 0.15, 'other': 0.92}
+   skip prologue s01 for sign_him: {'vocals': 0.17, 'drums': 0.02, 'bass': 0.0, 'other': 0.14}
+   skip talk s08 for sign_him: {'vocals': 0.53, 'drums': 0.1, 'bass': 0.09, 'other': 0.82}
+== notes_him: 1 videos (sign_him)
+ok   evil-close-quarters_s05_sign_him_884259.mp4
+::error::nightly target notes_him / sign_him crashed:
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1125, in <module>
+    try: run_target(t)
+         ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/nightly.py", line 1106, in run_target
+    if PROOF: return proven(camp, style, folder, done, rec)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'set' object is not callable
+
