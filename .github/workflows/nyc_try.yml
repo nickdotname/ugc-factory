@@ -1,0 +1,19 @@
+# New York open data for sample videos, on pushes to nyc-try only; results go to anim-try-out (nycdata/).
+name: nyc-try
+on:
+  push:
+    branches: [nyc-try]
+permissions:
+  contents: write
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          python3 -u nyc_pull.py
+          sed -i 's#/o/voice#/o/nycdata#g' publish_try.sh
+          bash publish_try.sh nycdata
