@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 4
       matrix:
         pack: ${{ fromJson(needs.plan.outputs.packs) }}
     steps:
