@@ -11,7 +11,7 @@ on:
         default: "60"
   push:
     branches: [main]
-    paths: ["studio/art.py", "studio/art/queries.json", "studio/detail/works.json", "studio/detail/fetch.py", "studio/coverart.py", ".github/workflows/art.yml"]
+    paths: ["studio/art.py", "studio/art/queries.json", "studio/detail/works.json", "studio/flight/*.json", "studio/detail/fetch.py", "studio/coverart.py", ".github/workflows/art.yml"]
 
 permissions:
   contents: write

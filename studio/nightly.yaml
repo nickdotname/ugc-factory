@@ -355,6 +355,12 @@ targets:
     experiment: true
     per_night: 1
     join: 18
+  - campaign: museum_zoom     # studio/flight_video.py: a painting cut into planes, one unbroken camera path, a bird leading (review 2026-12-21)
+    style: flight
+    paused: true               # until Dylan has seen a sample; one painting so far (Bruegel's Hunters), so at most one a week until there are more
+    experiment: true
+    per_night: 1
+    join: 28
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
     paused: true               # until Dylan has seen a sample; then it takes `zoom`'s slot (style_quota {detail: 1, artplay: 2, spot: 1})
