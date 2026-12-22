@@ -1,0 +1,3 @@
+moment: no plot voices (kokoro is not installed: No module named 'kokoro')
+snaps in /tmp/mo-cntojjow/all.snaps
+seconds: 119
