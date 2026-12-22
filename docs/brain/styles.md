@@ -1048,7 +1048,7 @@ Looked at and left alone: marble (8,192 one-cell marbles), smoke (already has it
 `studio/race3d.py` (clock, step warp, render, mux) + `studio/animkit/skills/arena/arena.html` (three.js, one `mode` each).
 The plan is made in Python and only drawn there: a step on screen is a step that ran. `steps` are the same count for
 every racer on every frame; kicks, snares and downbeats push the pace; the finish is a bar line. No voice (Dylan).
-`--frames 0,150,300` draws a sheet in ~20 s; a full render is ~7 min on a runner (measured: 425 s for 18 s of downhill).
+`--frames 0,150,300` draws a sheet in ~20 s; a full render is ~7 min on a runner (measured: 476 s for 18 s of downhill, 656 s for sinksort; dominoes 1,395 s for 20.7 s, so never more than one a night).
 Needs `bash studio/animkit/setup.sh` (studio.yml does it when one of them is on).
 - **sinksort**: SORT OR SINK. Four sorts, one shuffled list, four slabs over lava; every step lowers all of them alike,
   a finisher is lifted out, and the budget runs out with one still unsorted (its real remaining steps are shown). The
