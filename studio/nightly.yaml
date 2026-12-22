@@ -1142,7 +1142,6 @@ targets:
   - campaign: circle_atlas     # studio/mystery_video.py (2026-12-22): one line drawn by 160 circles; what is it, before it closes
     style: mystery
     paused: true               # until Dylan has seen the sample. When un-pausing: mystery: 1 in campaigns/circle_atlas/config.yaml style_quota, from one of reveal's two (174 median, n = 44)
-    trial: true
     experiment: true
     per_night: 1
     join: 24
