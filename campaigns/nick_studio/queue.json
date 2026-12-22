@@ -95,9 +95,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b2a3f7adaea0103b5244aa6",
           "last_error": null,
           "scheduled_for": "2026-12-23T18:00:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "left gets one part of the song, right gets another. then they trade\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
