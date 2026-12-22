@@ -17,6 +17,7 @@ before an outro card. Ours keeps that page and draws everything again for our so
   hip-hop song is never sold as 52 BPM. Every move lands on the song's own beat grid (studio/mathviz/beat.py).
 * No question to the comments: the last line is "OR BOTH? LISTEN AGAIN." (a rewatch, not a comment ask), and the
   outro is the song credit, not a handle.
+* Since 2026-12-21 the panels take turns (both, A alone, B alone, both): it was one unchanging page for 15 s.
 Knobs: ask (the question), moves (the A dancer's move set), accent (the colour pair)."""
 import json, math, os, random, subprocess, sys
 import numpy as np
@@ -250,16 +251,23 @@ class Run:
         units_a, units_b = b / ua, b / ub
         fa = math.exp(-(units_a % 1) * 6); fb = math.exp(-(units_b % 1) * 4)
         bib_a, bib_b = int(units_a) % 4, int(units_b) % 4       # each panel counts its own four: B's dots move on every other beat, as its label says
-        self.panel(c, 55 * S, 385 * S, 295 * S, 455 * S, self.ca, 'A', self.bpm_a, self.say_a, MOVES[self.moves], units_a, 0.34, bib_a, fa, a, 0.92)
-        self.panel(c, 372 * S, 385 * S, 293 * S, 455 * S, self.cb, 'B', self.bpm_b, self.say_b, B_MOVES, units_b, 0.5, bib_b, fb, a, 0.92)
-        text(c, 'SAME SONG. TWO WAYS TO MOVE.', W / 2, 875 * S, 'jb', 21 * S, WHITE, a, 'c', track=2)
+        turns = [self.nb * k / 4 for k in (1, 2, 3)]            # both, then A's turn, B's turn, both again: something changes every couple of bars
+        na = smooth((b - turns[0]) / 0.6) * (1 - smooth((b - turns[1]) / 0.6)); nb = smooth((b - turns[1]) / 0.6) * (1 - smooth((b - turns[2]) / 0.6)); g = na - nb
+        wa, wb = (294 + 62 * g) * S, (294 - 62 * g) * S         # the one whose turn it is grows, the other steps back
+        self.panel(c, 55 * S, 385 * S, wa, 455 * S, self.ca, 'A', self.bpm_a, self.say_a, MOVES[self.moves], units_a, 0.34, bib_a, fa, a * (1 - 0.72 * nb), 0.92 + (0.07 if g > 0 else 0.14) * g)
+        self.panel(c, 665 * S - wb, 385 * S, wb, 455 * S, self.cb, 'B', self.bpm_b, self.say_b, B_MOVES, units_b, 0.5, bib_b, fb, a * (1 - 0.72 * na), 0.92 - 0.14 * g)
+        text(c, 'SAME SONG. TWO WAYS TO MOVE.', W / 2, 875 * S, 'jb', 21 * S, WHITE, a * (1 - max(na, nb)), 'c', track=2)
+        for k, col, l, say in ((na, self.ca, 'A', self.say_a), (nb, self.cb, 'B', self.say_b)):
+            if k > 0.01: text(c, 'NOW ONLY %s: %s' % (l, say), W / 2, 875 * S, 'jb', 21 * S, col, a * k, 'c', track=2)
         self.ticks(c, b, a)
-        turn = self.nb * 0.6
+        turn = turns[2]
         o = smooth((b - end) / 0.8)
         t1 = 1 - smooth((b - turn) / 0.5); t2 = smooth((b - turn - 0.3) / 0.5) * (1 - smooth((b - end + 0.4) / 0.6))
         if t1 > 0:
             text(c, 'A   /   B', W / 2, 1036 * S, 'bold', 40 * S, WHITE, a * t1, 'c')
-            text(c, 'WATCH BOTH.', W / 2, 1080 * S, 'jb', 20 * S, self.ca, a * t1, 'c', track=2)
+            text(c, 'WATCH BOTH.', W / 2, 1080 * S, 'jb', 20 * S, self.ca, a * t1 * (1 - max(na, nb)), 'c', track=2)
+            for k, col, l in ((na, self.ca, 'A'), (nb, self.cb, 'B')):
+                if k > 0.01: text(c, 'NOD WITH %s.' % l, W / 2, 1080 * S, 'jb', 20 * S, col, a * t1 * k, 'c', track=2)
         if t2 > 0:
             text(c, 'OR BOTH?', W / 2, 1036 * S, 'jb', 28 * S, WHITE, a * t2, 'c', track=2)
             text(c, 'LISTEN AGAIN.', W / 2, 1080 * S, 'jb', 20 * S, self.cb, a * t2, 'c', track=2)

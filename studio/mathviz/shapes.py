@@ -1,7 +1,7 @@
 """Math In Time: "every shape has a wave." Four shapes traced at once, six bars.
 python studio/mathviz/shapes.py out.mp4 [--seed N] [--frames a,b,c]
 
-A dot runs round each shape at a steady speed and its height is drawn out to the right: a circle gives a sine, a
+A dot runs round each shape at a steady speed, all in the same time, and its height is drawn out to the right: a circle gives a sine, a
 polygon a wave with corners. All four go at the same time, the whole page on screen from frame 0 (the scout's
 2026-12-21 note: everything at once is what people replay). Then the four waves slide onto one another: the more
 sides, the closer to the sine. How far each is from it is measured from the wave drawn (its largest gap, as a share
@@ -50,7 +50,7 @@ def frame(i):
     hook(c, ST, k, kick, [('every shape has a wave', 86, ST.fg, 350)], until=99)      # the title stays: the page is whole on frame 0
     if k < JOIN:
         a = 1 - float(ease_out((k - JOIN + 0.5) / 0.5))
-        put(c, 'same speed round each one. how high is the dot?', INTER, 42, ST.muted, 1405, a)
+        put(c, 'one lap each, in the same time. how high is the dot?', INTER, 42, ST.muted, 1405, a)
     e = rise(k, JOIN + 1.4, 0.5)
     for r, (n, o, col) in enumerate(zip(SET, OFF, COLS)):          # how far each is from the sine, measured
         x = 540 + (r - 1.5) * 215

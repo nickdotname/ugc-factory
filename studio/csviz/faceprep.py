@@ -47,7 +47,7 @@ def run(key, box, H=900):
     keep = np.zeros(n, bool); keep[1:] = st[1:, cv2.CC_STAT_AREA] >= 30   # specks (background dots, paint texture) go
     clean = np.where(keep[lab], 0, 255).astype(np.uint8)
     out = os.path.join(here, 'faces', key.replace(':', '_') + '.png'); os.makedirs(os.path.dirname(out), exist_ok=True)
-    cv2.imwrite(out, clean); cv2.imwrite(out[:-4] + '_crop.jpg', crop, [cv2.IMWRITE_JPEG_QUALITY, 70])
+    cv2.imwrite(out, clean)
     print(out, clean.shape, (clean == 0).mean())
 
 

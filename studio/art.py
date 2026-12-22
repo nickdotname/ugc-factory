@@ -15,7 +15,7 @@ library. The queries are in studio/art/queries.json ("met>Bruegel" asks one muse
 What is never taken: nudes, scenes of violence or martyrdom, battles, and caricature (BLOCK, on the title, the
 artist's note and the museum's tags), and any picture that is mostly skin or too small to zoom into.
 """
-import json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import glob, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__)); DIR = os.path.join(HERE, 'art')
 INDEX = os.path.join(DIR, 'index.json'); QUERIES = os.path.join(DIR, 'queries.json'); CACHE = os.path.join(DIR, 'cache')
@@ -343,10 +343,13 @@ def details():
     already in the release is left alone."""
     sys.path.insert(0, os.path.join(HERE, 'detail'))
     import fetch as D
-    with open(os.path.join(HERE, 'detail', 'works.json')) as f: works = json.load(f)['works']
+    with open(os.path.join(HERE, 'detail', 'works.json')) as f: works = [dict(w, asset='detail_%s.jpg' % w['key']) for w in json.load(f)['works']]
+    for p in sorted(glob.glob(os.path.join(HERE, 'flight', '*.json'))):               # and the layered flights' (studio/flight_video.py)
+        with open(p) as f: w = json.load(f)
+        works.append(dict(w, asset='flight_%s.jpg' % w['key']))
     rid, there = release(); work = os.path.join(DIR, 'new'); os.makedirs(work, exist_ok=True); bad = []
     for w in works:
-        name = 'detail_%s.jpg' % w['key']
+        name = w['asset']
         if name in there: continue
         p = D.fetch(w, work)
         if not p: bad.append(w['key']); continue
