@@ -1,4 +1,4 @@
-# The `learn` review's samples. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
+# Sample material for the learning pages. Runs on pushes to learn-try only (never on main); files go to anim-try-out (learn/).
 name: learn-try
 on:
   push:
@@ -6,50 +6,45 @@ on:
 permissions:
   contents: write
 jobs:
-  sample:
+  fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {style: detail, seed: '5', song: talk, win: '40,60', name: detail_ambassadors, knobs: '{"work":"ambassadors"}'}
-          - {style: detail, seed: '6', song: suspended, win: '40,60', name: detail_arnolfini, knobs: '{"work":"arnolfini"}'}
-          - {style: detail, seed: '7', song: notta-problem, win: '40,62', name: detail_proverbs, knobs: '{"work":"proverbs"}'}
-          - {style: math3d, seed: '5', song: talk, win: '40,60', name: math3d_hexcut, knobs: '{"topic":"hexcut","look":"ink"}'}
-          - {style: math3d, seed: '6', song: full-ride, win: '40,60', name: math3d_third, knobs: '{"topic":"third","look":"cream"}'}
-          - {style: math3d, seed: '7', song: fixation, win: '40,60', name: math3d_holes, knobs: '{"topic":"holes","look":"plum"}'}
-          - {style: math3d, seed: '8', song: hair-of-the-dog, win: '40,60', name: math3d_cubes, knobs: '{"topic":"cubes","look":"ink"}'}
-          - {style: math3d, seed: '9', song: suspended, win: '40,60', name: math3d_mobius, knobs: '{"topic":"mobius","look":"plum"}'}
-          - {style: math, seed: '8', song: talk, win: '40,60', name: math_shapes, knobs: '{"topic":"shapes","theme":"midnight"}'}
-          - {style: portrait, seed: '5', song: talk, win: '40,60', name: portrait_vangogh, knobs: '{"work":"aic:80607"}'}
-          - {style: reveal, seed: '5', song: talk, win: '40,60', name: reveal_mid_italy, knobs: '{"length":"mid","country":"Italy","finish":"flood"}'}
-          - {style: feel, seed: '5', song: wont-be-the-same-again, win: '40,56', name: feel_fixed, knobs: '{"accent":"duo"}'}
-          - {style: bassspot, seed: '5', song: hair-of-the-dog, win: '40,56', name: bassspot_fixed, knobs: '{}'}
-          - {style: spot, seed: '5', song: talk, win: '40,60', name: spot_no_answer, knobs: '{}'}
+    timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - name: setup
-        run: |
-          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libcairo2
-          pip install -q -r requirements.txt -r studio/requirements.txt
-          if [ "${{ matrix.style }}" = math3d ]; then sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null; bash studio/animkit/setup.sh; fi
-          if [ "${{ matrix.style }}" = detail ]; then mkdir -p studio/art/cache /tmp/d && python studio/detail/fetch.py /tmp/d $(echo '${{ matrix.name }}' | sed 's/detail_//') && for f in /tmp/d/*.jpg; do cp $f studio/art/cache/detail_$(basename $f); done; fi
-      - name: render
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p out; start=$(date +%s)
-          CQ_KNOBS='${{ matrix.knobs }}' CQ_WINDOW=${{ matrix.win }} HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome) timeout 4800 python studio/${{ matrix.style }}_video.py studio/songs/${{ matrix.song }} ${{ matrix.seed }} out/${{ matrix.name }}.mp4 2>&1 | tail -20
-          echo "render seconds: $(( $(date +%s) - start ))" | tee out/${{ matrix.name }}.time.txt; ls -la out
+      - run: |
+          pip install -q opencv-python-headless numpy; mkdir -p out
+          cat > /tmp/f.py <<'P'
+          import json, os, time, urllib.parse, urllib.request
+          os.environ['OPENCV_IO_MAX_IMAGE_PIXELS'] = str(1 << 34)
+          import cv2, numpy as np
+          UA = {'User-Agent': 'art-library-fetch/1.0 python-urllib'}
+          def op(u):
+              for k in range(6):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=600) as r: return r.read()
+                  except Exception as e: print('retry', u[:90], e, flush=True); time.sleep(10 * (k + 1))
+              raise SystemExit('gave up')
+          def find(words):
+              q = urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrnamespace=6, gsrlimit=15, gsrsearch=words, prop='imageinfo', iiprop='url|size|extmetadata'))
+              ps = (json.loads(op('https://commons.wikimedia.org/w/api.php?' + q)).get('query') or {}).get('pages') or {}
+              return sorted(((p['imageinfo'][0]['width'], p['imageinfo'][0]['height'], p['title'], p['imageinfo'][0]['url'], (p['imageinfo'][0].get('extmetadata') or {}).get('LicenseShortName', {}).get('value')) for p in ps.values() if p.get('imageinfo')), reverse=True)
+          for key, words in (('hunters', 'Bruegel Hunters in the Snow Google Art Project'), ('snowstorm', 'Hiroshige bird Google Art Project'), ('babel', 'Bruegel Tower of Babel Vienna Google Art Project')):
+              for r in find(words): print(key, r[0], r[1], r[4], r[2], flush=True)
+          best = [r for r in find('Pieter Bruegel the Elder Hunters in the Snow Winter Google Art Project') if 1.3 < r[0] / r[1] < 1.48 and 'unter' in r[2]]
+          print('taking', best[0]); d = op(best[0][3]); print(len(d) / 1e6, 'MB')
+          w = best[0][0]; how = cv2.IMREAD_REDUCED_COLOR_2 if w > 24000 else cv2.IMREAD_COLOR
+          im = cv2.imdecode(np.frombuffer(d, np.uint8), how); print(im.shape)
+          s = 12000 / im.shape[1]
+          if s < 1: im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+          cv2.imwrite('out/hunters_src.jpg', im, [1, 90]); json.dump(best[0], open('out/hunters_src.json', 'w')); print(im.shape, os.path.getsize('out/hunters_src.jpg') / 1e6)
+          P
+          python /tmp/f.py
       - name: publish to the anim-try-out branch
         run: |
-          ls out/*.mp4 >/dev/null 2>&1 || exit 1
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for i in 1 2 3 4 5 6 7 8 9 10; do
+          for i in 1 2 3 4 5; do
             rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
-            mkdir -p "$RUNNER_TEMP/o/learn" && cp out/*.mp4 out/*.json out/*.txt "$RUNNER_TEMP/o/learn/" 2>/dev/null; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn samples (${{ matrix.name }})" && git push -q origin anim-try-out) && break
+            mkdir -p "$RUNNER_TEMP/o/learn" && cp out/* "$RUNNER_TEMP/o/learn/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "learn: painting source" && git push -q origin anim-try-out) && break
             sleep $((i * 7))
           done
