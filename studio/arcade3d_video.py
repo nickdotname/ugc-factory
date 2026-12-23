@@ -14,7 +14,7 @@ and joke, and one thing to wait for that lands on a beat:
     python studio/arcade3d_video.py SONG_DIR SEED OUT.mp4 [--frames auto|0.5,3 [--sheet X.png]]      (CQ_WINDOW="t0,t1"; CQ_KNOBS)
 
 The pages are studio/animkit/skills/worlds/<world>.js on the shared console kit.js (vertex light, a real shadow, painted textures;
-no template, nothing downloaded). Time in a world is counted in the song's beats, 32 of them, and the last frame meets the first.
+no template, nothing downloaded). Time in a world is counted in the song's beats, 32 of them; pause and fish end on the picture they began with, the others on their payoff.
 Games, names and characters are ours. Knobs: world (the subject), look (its palette), hook (its line)."""
 import os, random, subprocess, sys, tempfile, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

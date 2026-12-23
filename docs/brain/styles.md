@@ -1083,7 +1083,7 @@ The four knob looks are at 0 in nightly.yaml (`dice:`) until Dylan has seen the 
 | `farm` | farm game, 2001 | 540 px, 15-bit | wheat gold, olive, barn red; low sun | the one that will not grow, pulled up on beat 23 |
 | `fish` | fishing, 1996 | 330 px hard pixels, snapping vertices, affine textures | jade, cream mist, one raincoat | FISH SIZE will not stop counting; then it measures him |
 
-- A world counts in beats of the song (32, so 12-22 s) and its last frame meets its first. `B(q)`, `Q(t)`, `kf`, `pop`, `hop` in the kit do the timing.
+- A world counts in beats of the song (32, so 12-22 s). `pause` and `fish` end on the picture they began with; the others end on their payoff. `B(q)`, `Q(t)`, `kf`, `pop`, `hop` in the kit do the timing.
 - The kit: light worked out per vertex plus one real shadow, painted canvas textures, no template and no download. `person()` (painted moods, two-bone reach, flips), `eyes()` for anything without a face, `Bits` (spray, dust, sparks), `ribbon`, `terrain`, `sky`, `look` (camera), `ui` (each game its own lettering).
 - Knobs: `world` (the subject), `look` (two palettes a world), `hook` (three lines a world). The game's own sounds (`studio/sfx.py`) sit under the song on its beats, so the target has no `audio: instrumental` (that step would lay the stems over them).
 - A new world = `worlds/<name>.js` that sets `ERA`, `light`, `sky` and ends in `run((t, q) => ...)`, plus an entry in `WORLDS`. Pick a genre, lens, light and palette that none of the five has. Look at `--frames auto` first.
