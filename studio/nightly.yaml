@@ -55,8 +55,8 @@ targets:
     experiment: true
     per_night: 1
     join: 22
-  - campaign: retro_arcade     # studio/carts_video.py (2026-12-23, Dylan: "greatly improve ... so they feel like they vary more"): six invented 2D
-    style: carts               # games from six machines (studio/carts/), each its own size, palette, letters and joke, each shown once in 60 days.
+  - campaign: retro_arcade     # studio/carts_video.py (2026-12-23, Dylan: "greatly improve ... so they feel like they vary more"): twelve invented
+    style: carts               # games from twelve machines (studio/carts/), each its own size, palette, letters and joke, each shown once in 60 days.
     paused: true               # until Dylan has seen the samples. Live, it takes a slot from arcade3d (posts a day stay as they are). ~2 min each.
     experiment: true
     per_night: 1

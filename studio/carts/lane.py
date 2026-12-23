@@ -163,7 +163,7 @@ class Game:
         if b < OUT: return None
         u = ease((b - OUT) / 1.1); v = ease((b - OUT - 1.2) / 2); return (lerp(-.1, .5, u) + 3.2 * v, lerp(.1, 1., u))
 
-    def bubble(self, c, s, x, y): w = len(s) * 6 + 8; x = clamp(x, 22 + w / 2, 304 - w / 2); rect(c, x - w / 2 - 1, y - 1, w + 2, 17, INK); rect(c, x - w / 2, y, w, 15, HI); poly(c, [(x - 4, y + 15), (x + 4, y + 15), (x, y + 21)], HI); text(c, s, x, y + 4, INK, 1, 'c')
+    def bubble(self, c, s, x, y): w = len(s) * 12 + 10; x = clamp(x, 22 + w / 2, 304 - w / 2); y -= 10; rect(c, x - w / 2 - 1, y - 1, w + 2, 26, INK); rect(c, x - w / 2, y, w, 24, HI); poly(c, [(x - 6, y + 24), (x + 6, y + 24), (x, y + 33)], HI); text(c, s, x + 1, y + 5, INK, 2, 'c')
 
     def box(self, c, x, y, w, h, col=PANEL, down=False): rect(c, x - 1, y - 1, w + 2, h + 2, INK); rect(c, x, y, w, h, LO if not down else HI); rect(c, x, y, w - 2, h - 2, HI if not down else LO); rect(c, x + 2, y + 2, w - 4, h - 4, col)
 
