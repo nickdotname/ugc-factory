@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (Dylan: "the still ones are also fine to post. We'll just test out the different ones"): `doubling` posts sand and blocks in two takes, `still` (as before #620) and `flying`, half and half by `dice`; one question for the rest rule, posts a day unchanged. Decide at about 6 posts of each ([[learning]]).
 - 2026-12-23 (11:06, Dylan: "Yes yes yes"): **live**: `bandworlds` (@close__quarters, taking turns with breakdown, trials), `drops` (earth.data.live, a `track` slot), `freeze` (rotation.illusions, an `illusion` slot, trials first), `surround` (@sonic.dancer, in the turn), `burst` (physics.bounce.lab, a `physics` slot, trials first), 8bit.tests' three levels (one oddone in three, bars back in). The two fake-outs go out by hand (one script = one film). Posts per day unchanged.
 - 2026-12-23: the knitted film (Subway Maintenance, the real words) is posted by hand on @zoom.into.art for 12-24, 19:30 ET (post_file.yml, branch lyric-oneoffs-2), so `knit` stays `live: false`: the nightly must not make it a second time (47 min).
 - 2026-12-23: `gags` gets the engine `knit` ([[styles]]): Subway Maintenance 54.6-67.9 s, everything knitted, felted and sewn. The words were a bad transcription; restaged to the real ones from Dylan the same day (next date, main show, while you're, out of nothing, dumps) and timed again by CTC on the vocal stem. **Live** on @zoom.into.art (Dylan said yes once the words are right).
