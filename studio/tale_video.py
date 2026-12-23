@@ -99,7 +99,7 @@ def drop_of(song_dir, song, hit, dur):
     y = pcm(os.path.join(song_dir, 'master.ogg')); n = int(.05 * SR); db = 10 * np.log10((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-7); lv = lambda a, b: float(np.mean(db[max(0, int(a / .05)):max(1, int(b / .05))])); best = []
     for i, b in enumerate(song.get('beat_times') or []):
         if b < hit + .05 or b + (dur - hit) > len(y) / SR - .3: continue
-        best.append((lv(b, b + 3) - lv(b - 3, b) + .4 * max(-12, lv(b - hit, b) - np.percentile(db, 60)) + (1 if i % 4 == 0 else 0), b))
+        p = np.percentile(db, 60); best.append((-3 * max(0, p - 5 - lv(b, b + (dur - hit))) - 2 * max(0, p - 11 - lv(b - hit, b)) + lv(b, b + 3) - lv(b - 3, b) + .4 * max(-12, lv(b - hit, b) - p) + (1 if i % 4 == 0 else 0), b))
     return max(best)[1] - hit if best else 0.
 
 

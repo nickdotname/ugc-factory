@@ -112,7 +112,7 @@ class Film:
         dx, dy = 332, 690
         put(lambda p: (p.box(dx - 62, dy - 110, 124, 190, 22)), GRN, .16, 6, .55); put(lambda p: p.box(dx - 30, dy - 146, 60, 40, 8), GRN, .4, 5, .55)
         for i in range(15): a = i * 2.4 + t * (.8 + .1 * (i % 5)); rr = 8 + 32 * ((i * .37) % 1); put(lambda p: p.oval(dx + rr * math.cos(a), dy - 8 + (i % 7 - 3) * 19 + 9 * math.sin(a * 1.3), 27 + 6 * math.sin(t * 3 + i), 21), BLK, .20, 2, .10)
-        if v[2] > 1.4: o = 1 if (t % 2.6) > .16 else .1; put(lambda p: (p.oval(dx - 19, dy - 18, 9, 11 * o), p.oval(dx + 19, dy - 18, 9, 11 * o)), '#000000', .92, 2, .9)
+        if v[2] > 1.4: o = 1 if ((t + 1) % 2.6) > .16 else .1; put(lambda p: (p.oval(dx - 19, dy - 18, 9, 11 * o), p.oval(dx + 19, dy - 18, 9, 11 * o)), '#000000', .92, 2, .9)
         # a summer, in a jar
         sx, sy = 735, 1090; op = ease(ramp(t, self.hit - .1, self.hit + .6)) * (1 - ease(ramp(t, self.b0 - .15, self.b0 + .4)))
         if op < .98: put(lambda p: (p.box(sx - 118, sy - 120, 236, 240, 44)), GRN, .10 * (1 - op), 7, .55 * (1 - op)); put(lambda p: p.box(sx - 92, sy - 158, 184, 42, 10), STL, .5 * (1 - op), 5, .6 * (1 - op))

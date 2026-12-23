@@ -14,7 +14,7 @@ VOICES = {
     'bus': dict(speaker='CHRIS', man='WARREN', kid='SORREL'),
     'hands': dict(dad='DREW'),
     'weather': dict(forecaster='JESSE'),
-    'cave': dict(elder='SAWYER'),
+    'cave': dict(elder='HOLLIS'),
     'xray': dict(officer='ED', man='MATTHEW'),
 }
 PITCH = {('bus', 'kid'): 1.24}                      # there is no child in the cast: a warm voice, played a little faster and higher

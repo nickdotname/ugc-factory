@@ -9,11 +9,16 @@ class Set:
     """A picture built from soft pieces, back to front. tex: the material (a big square multiplier: wool, clay), or None."""
     def __init__(self, bg, tex=None): self.img, self.tex = bg, tex
 
+    def flat(self, p):
+        """A pen's drawing laid on as it is: paint, print."""
+        raw = p.raw(); ys = np.flatnonzero(raw[::4, ::4, 3].max(1)); xs = np.flatnonzero(raw[::4, ::4, 3].max(0))
+        if len(ys): s = (slice(max(0, ys[0] * 4 - 4), ys[-1] * 4 + 8), slice(max(0, xs[0] * 4 - 4), xs[-1] * 4 + 8)); r = raw[s].astype('f4') / 255; self.img[s] = self.img[s] * (1 - r[..., 3:]) + r[..., :3]
+
     def piece(self, draw, color=None, knit=1., at=(0, 0), turn=0., size=1., round_=26, drop=.42, dist=16, shine=0.):
         """draw(pen) makes the shape (any colours; color=None keeps them). knit: how much of the stitch shows; at/turn/size: where the wool's own grid is."""
-        p = Pen(); draw(p); c, a = p.layer(); ys = np.flatnonzero(a[::8, ::8, 0].max(1)); xs = np.flatnonzero(a[::8, ::8, 0].max(0))
+        p = Pen(); draw(p); raw = p.raw(); q8 = raw[::8, ::8, 3]; ys = np.flatnonzero(q8.max(1)); xs = np.flatnonzero(q8.max(0))
         if not len(ys): return
-        m = 72; y0, y1, x0, x1 = max(0, ys[0] * 8 - m), min(H, ys[-1] * 8 + 8 + m), max(0, xs[0] * 8 - m), min(W, xs[-1] * 8 + 8 + m); s = (slice(y0, y1), slice(x0, x1)); c, a = c[s], a[s]; A = a[..., 0]
+        m = 72; y0, y1, x0, x1 = max(0, ys[0] * 8 - m), min(H, ys[-1] * 8 + 8 + m), max(0, xs[0] * 8 - m), min(W, xs[-1] * 8 + 8 + m); s = (slice(y0, y1), slice(x0, x1)); r = raw[s].astype('f4') / 255; c, a = r[..., :3], r[..., 3:]; A = a[..., 0]
         if color is not None: c = np.array(k.rgb(color)[::-1], 'f4') * a
         if knit and self.tex is not None:
             q = math.radians(turn); n = self.tex.shape[0]; ct, st = math.cos(q) / size, math.sin(q) / size; M = np.float32([[ct, st, n / 2 + (x0 - at[0]) * ct + (y0 - at[1]) * st], [-st, ct, n / 2 + (x0 - at[0]) * -st + (y0 - at[1]) * ct]])
