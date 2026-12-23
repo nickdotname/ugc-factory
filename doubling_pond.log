@@ -1,12 +1,11 @@
-knobs: question=pond is not on the menu ['blocks', 'dominoes', 'sand']; drew dominoes
-0 / 548
-60 / 548
-120 / 548
-180 / 548
-240 / 548
-300 / 548
-360 / 548
-420 / 548
-480 / 548
-540 / 548
-done out/doubling_pond.mp4 {'question': 'dominoes', 'look': 'clear', 'side': 'left'}
+0 / 559
+60 / 559
+120 / 559
+180 / 559
+240 / 559
+300 / 559
+360 / 559
+420 / 559
+480 / 559
+540 / 559
+done out/doubling_pond.mp4 {'question': 'pond', 'sky': 'rose', 'lily': 'pink'}
