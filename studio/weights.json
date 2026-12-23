@@ -817,15 +817,7 @@
     "knob:credit": {
      "none": [
       4,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       3.6,
-=======
-      3.61,
->>>>>>> Stashed changes
-=======
-      3.6,
->>>>>>> Stashed changes
       0.569
      ],
      "persistent": [
@@ -1028,11 +1020,7 @@
      ],
      "decades": [
       6,
-<<<<<<< Updated upstream
       5.48,
-=======
-      5.47,
->>>>>>> Stashed changes
       0.495
      ]
     },
@@ -2742,15 +2730,7 @@
      ],
      "under 20s": [
       30,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       17.05,
-=======
-      17.06,
->>>>>>> Stashed changes
-=======
-      17.05,
->>>>>>> Stashed changes
       0.49
      ],
      "20-35s": [
@@ -5410,11 +5390,7 @@
     "length": {
      "under 20s": [
       72,
-<<<<<<< Updated upstream
       40.47,
-=======
-      40.48,
->>>>>>> Stashed changes
       0.534
      ],
      "20-35s": [
@@ -5532,11 +5508,7 @@
      "if you make music you'll get this": [
       1,
       0.4,
-<<<<<<< Updated upstream
       0.468
-=======
-      0.467
->>>>>>> Stashed changes
      ],
      "watch the vocal lane. that's the whole song": [
       1,
@@ -5771,11 +5743,7 @@
      ],
      "anton": [
       25,
-<<<<<<< Updated upstream
       13.24,
-=======
-      13.25,
->>>>>>> Stashed changes
       0.5
      ],
      "montserrat": [
@@ -8757,7 +8725,7 @@
      "fixation/fixation_b1-1": 1.03,
      "evil_close_quarters/s06": 1.02,
      "evil_close_quarters/s09": 1.02,
-     "wont_be_the_same_again/wbtsa_b1-4": 1.05,
+     "wont_be_the_same_again/wbtsa_b1-4": 1.06,
      "wont_be_the_same_again/plaza_b1-0": 1.0,
      "evil_close_quarters/s02": 1.02,
      "fixation/fixation_a1-1": 1.01,
@@ -9044,11 +9012,7 @@
      ],
      "cutout": [
       26,
-<<<<<<< Updated upstream
       16.03,
-=======
-      16.02,
->>>>>>> Stashed changes
       0.496
      ],
      "mv": [
@@ -9903,11 +9867,7 @@
      ],
      "for walking home with your headphones on": [
       4,
-<<<<<<< Updated upstream
       2.53,
-=======
-      2.54,
->>>>>>> Stashed changes
       0.534
      ],
      "pov: you found this on limewire in 2003": [
@@ -13525,11 +13485,7 @@
      ],
      "short": [
       86,
-<<<<<<< Updated upstream
       55.94,
-=======
-      55.93,
->>>>>>> Stashed changes
       0.534
      ],
      "full": [
@@ -13911,15 +13867,7 @@
      ],
      "tunnel": [
       24,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       15.95,
-=======
-      15.96,
->>>>>>> Stashed changes
-=======
-      15.95,
->>>>>>> Stashed changes
       0.441
      ],
      "pour": [
@@ -17126,11 +17074,7 @@
      ],
      "0.6": [
       18,
-<<<<<<< Updated upstream
       12.94,
-=======
-      12.93,
->>>>>>> Stashed changes
       0.505
      ]
     },
@@ -18483,11 +18427,7 @@
     "song": {
      "recess_rewind": [
       8,
-<<<<<<< Updated upstream
       3.64,
-=======
-      3.65,
->>>>>>> Stashed changes
       0.446
      ],
      "prologue": [
@@ -20737,11 +20677,7 @@
      ],
      "ebru": [
       4,
-<<<<<<< Updated upstream
       3.47,
-=======
-      3.46,
->>>>>>> Stashed changes
       0.397
      ],
      "sandart": [
@@ -20756,15 +20692,7 @@
      ],
      "sides": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.7,
-=======
-      1.71,
->>>>>>> Stashed changes
-=======
-      1.7,
->>>>>>> Stashed changes
       0.662
      ]
     },
@@ -21399,11 +21327,7 @@
      ],
      "scooped, swirled or poured: the dish always comes back": [
       9,
-<<<<<<< Updated upstream
       6.97,
-=======
-      6.96,
->>>>>>> Stashed changes
       0.586
      ],
      "calm, then not, then calm again": [
@@ -21644,15 +21568,7 @@
     "knob:egg": {
      "left": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.7,
-=======
-      1.71,
->>>>>>> Stashed changes
-=======
-      1.7,
->>>>>>> Stashed changes
       0.662
      ]
     },
@@ -21671,15 +21587,7 @@
     "knob:game": {
      "parts": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.7,
-=======
-      1.71,
->>>>>>> Stashed changes
-=======
-      1.7,
->>>>>>> Stashed changes
       0.662
      ]
     },
@@ -21858,15 +21766,7 @@
      ],
      "agar": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.7,
-=======
-      1.71,
->>>>>>> Stashed changes
-=======
-      1.7,
->>>>>>> Stashed changes
       0.662
      ],
      "neon": [
@@ -22000,15 +21900,7 @@
     "knob:skin": {
      "dish": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.7,
-=======
-      1.71,
->>>>>>> Stashed changes
-=======
-      1.7,
->>>>>>> Stashed changes
       0.662
      ]
     },
@@ -24045,15 +23937,7 @@
      ],
      "recess_rewind/s06": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.52,
-=======
-      1.51,
->>>>>>> Stashed changes
-=======
-      1.51,
->>>>>>> Stashed changes
       0.456
      ],
      "myth_of_sisyphus/s08": [
@@ -24265,15 +24149,7 @@
      ],
      "20-35s": [
       25,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       17.87,
-=======
-      17.88,
->>>>>>> Stashed changes
-=======
-      17.87,
->>>>>>> Stashed changes
       0.412
      ],
      "under 10s": [
@@ -27890,24 +27766,12 @@
     "knob:cut": {
      "tight": [
       52,
-<<<<<<< Updated upstream
       31.29,
-=======
-      31.28,
->>>>>>> Stashed changes
       0.463
      ],
      "full": [
       27,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       21.08,
-=======
-      21.09,
->>>>>>> Stashed changes
-=======
-      21.08,
->>>>>>> Stashed changes
       0.536
      ],
      "short": [
@@ -28052,11 +27916,7 @@
     "knob:palette": {
      "paper": [
       100,
-<<<<<<< Updated upstream
       65.37,
-=======
-      65.36,
->>>>>>> Stashed changes
       0.502
      ],
      "blueprint": [
@@ -28076,11 +27936,7 @@
      ],
      "marble": [
       15,
-<<<<<<< Updated upstream
       10.91,
-=======
-      10.9,
->>>>>>> Stashed changes
       0.505
      ],
      "aurora": [
@@ -28211,11 +28067,7 @@
      ],
      "flights": [
       59,
-<<<<<<< Updated upstream
       36.03,
-=======
-      36.02,
->>>>>>> Stashed changes
       0.456
      ]
     },
@@ -29962,11 +29814,7 @@
     "knob:endcard": {
      "off": [
       4,
-<<<<<<< Updated upstream
       3.69,
-=======
-      3.7,
->>>>>>> Stashed changes
       0.601
      ],
      "on": [
@@ -29995,22 +29843,14 @@
      ],
      "brackets": [
       9,
-<<<<<<< Updated upstream
       6.33,
-=======
-      6.32,
->>>>>>> Stashed changes
       0.5
      ]
     },
     "knob:label": {
      "none": [
       40,
-<<<<<<< Updated upstream
       22.6,
-=======
-      22.59,
->>>>>>> Stashed changes
       0.508
      ],
      "rec": [
@@ -33029,11 +32869,7 @@
      ],
      "headphones on": [
       1,
-<<<<<<< Updated upstream
       0.4,
-=======
-      0.41,
->>>>>>> Stashed changes
       0.34
      ],
      "no camera. no AI. just this song": [
@@ -33110,15 +32946,7 @@
      ],
      "notta_problem": [
       9,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       5.4,
-=======
-      5.39,
->>>>>>> Stashed changes
-=======
-      5.39,
->>>>>>> Stashed changes
       0.498
      ],
      "recess_rewind": [
@@ -33365,11 +33193,7 @@
      ],
      "passage_waiting/s03-s04": [
       1,
-<<<<<<< Updated upstream
       0.4,
-=======
-      0.41,
->>>>>>> Stashed changes
       0.34
      ],
      "talk/s05": [
@@ -36650,11 +36474,7 @@
     "style": {
      "ascii": [
       85,
-<<<<<<< Updated upstream
       47.03,
-=======
-      47.04,
->>>>>>> Stashed changes
       0.451
      ],
      "cover_ascii": [
@@ -36718,15 +36538,7 @@
      ],
      "wont_be_the_same_again": [
       16,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       11.48,
-=======
-      11.49,
->>>>>>> Stashed changes
-=======
-      11.48,
->>>>>>> Stashed changes
       0.477
      ],
      "silver_and_gold": [
@@ -37018,15 +36830,7 @@
      ],
      "wont_be_the_same_again/s03": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.38,
-=======
-      1.37,
->>>>>>> Stashed changes
-=======
-      1.37,
->>>>>>> Stashed changes
       0.422
      ],
      "evil_close_quarters/s05": [
@@ -39501,11 +39305,7 @@
     "opening line": {
      "without": [
       112,
-<<<<<<< Updated upstream
       77.49,
-=======
-      77.5,
->>>>>>> Stashed changes
       0.513
      ]
     },
@@ -40026,11 +39826,7 @@
      ],
      "20-35s": [
       14,
-<<<<<<< Updated upstream
       8.69,
-=======
-      8.68,
->>>>>>> Stashed changes
       0.457
      ],
      "under 10s": [
@@ -40204,11 +40000,7 @@
      ],
      "none": [
       12,
-<<<<<<< Updated upstream
       9.48,
-=======
-      9.47,
->>>>>>> Stashed changes
       0.479
      ],
      "persistent": [
@@ -40273,11 +40065,7 @@
      ],
      "0.6": [
       14,
-<<<<<<< Updated upstream
       8.29,
-=======
-      8.28,
->>>>>>> Stashed changes
       0.464
      ],
      "1.5": [
@@ -40343,11 +40131,7 @@
      ],
      "fast": [
       37,
-<<<<<<< Updated upstream
       29.26,
-=======
-      29.27,
->>>>>>> Stashed changes
       0.566
      ]
     },
@@ -41669,11 +41453,7 @@
     "style": {
      "liminal": [
       39,
-<<<<<<< Updated upstream
       15.83,
-=======
-      15.82,
->>>>>>> Stashed changes
       0.477
      ],
      "dream": [
@@ -41824,15 +41604,7 @@
      ],
      "notta_problem": [
       10,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       7.46,
-=======
-      7.47,
->>>>>>> Stashed changes
-=======
-      7.46,
->>>>>>> Stashed changes
       0.5
      ]
     },
@@ -41914,11 +41686,7 @@
      ],
      "fixation/s01": [
       1,
-<<<<<<< Updated upstream
       0.41,
-=======
-      0.4,
->>>>>>> Stashed changes
       0.345
      ],
      "passage_waiting/s02": [
@@ -42718,11 +42486,7 @@
      ],
      "hill": [
       3,
-<<<<<<< Updated upstream
       2.32,
-=======
-      2.31,
->>>>>>> Stashed changes
       0.613
      ]
     },
@@ -43842,15 +43606,7 @@
      "prologue/s07": [
       1,
       0.49,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       0.509
-=======
-      0.51
->>>>>>> Stashed changes
-=======
-      0.509
->>>>>>> Stashed changes
      ],
      "talk/s04": [
       1,
@@ -44224,15 +43980,7 @@
      ],
      "Chile": [
       5,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       3.73,
-=======
-      3.74,
->>>>>>> Stashed changes
-=======
-      3.73,
->>>>>>> Stashed changes
       0.487
      ],
      "Australia": [
@@ -46135,15 +45883,7 @@
      "two paintings trade colours": [
       1,
       0.76,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       0.737
-=======
-      0.738
->>>>>>> Stashed changes
-=======
-      0.737
->>>>>>> Stashed changes
      ],
      "which painting is this?": [
       3,
@@ -46287,11 +46027,7 @@
      "notta_problem/s07": [
       1,
       0.47,
-<<<<<<< Updated upstream
       0.763
-=======
-      0.762
->>>>>>> Stashed changes
      ],
      "recess_rewind/s04": [
       1,
@@ -46416,15 +46152,7 @@
      "wont_be_the_same_again/s06": [
       1,
       0.68,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       0.813
-=======
-      0.812
->>>>>>> Stashed changes
-=======
-      0.812
->>>>>>> Stashed changes
      ],
      "notta_problem/s01": [
       1,
@@ -46459,15 +46187,7 @@
      "evil_close_quarters/s02": [
       1,
       0.76,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       0.737
-=======
-      0.738
->>>>>>> Stashed changes
-=======
-      0.737
->>>>>>> Stashed changes
      ],
      "talk/s06": [
       1,
@@ -46603,15 +46323,7 @@
      ],
      "under 10s": [
       25,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       17.03,
-=======
-      17.02,
->>>>>>> Stashed changes
-=======
-      17.02,
->>>>>>> Stashed changes
       0.635
      ]
     },
@@ -46768,15 +46480,7 @@
     "knob:dive": {
      "glide": [
       24,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       14.43,
-=======
-      14.44,
->>>>>>> Stashed changes
-=======
-      14.43,
->>>>>>> Stashed changes
       0.505
      ],
      "snap": [
@@ -46863,15 +46567,7 @@
      ],
      "none": [
       15,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       10.99,
-=======
-      11.0,
->>>>>>> Stashed changes
-=======
-      10.99,
->>>>>>> Stashed changes
       0.49
      ],
      "sweep": [
@@ -46970,11 +46666,7 @@
      "cleveland:144601": [
       1,
       0.47,
-<<<<<<< Updated upstream
       0.763
-=======
-      0.762
->>>>>>> Stashed changes
      ],
      "cleveland:141209": [
       1,
@@ -47099,15 +46791,7 @@
      "nga:1147": [
       1,
       0.68,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       0.813
-=======
-      0.812
->>>>>>> Stashed changes
-=======
-      0.812
->>>>>>> Stashed changes
      ],
      "aic:109780": [
       1,
@@ -47142,15 +46826,7 @@
      "aic:81557": [
       1,
       0.76,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       0.737
-=======
-      0.738
->>>>>>> Stashed changes
-=======
-      0.737
->>>>>>> Stashed changes
      ],
      "nga:1187": [
       1,
@@ -48543,11 +48219,7 @@
      ],
      "silver_and_gold": [
       2,
-<<<<<<< Updated upstream
       1.91,
-=======
-      1.92,
->>>>>>> Stashed changes
       0.45
      ]
     },
@@ -48624,11 +48296,7 @@
      "find B before the drop": [
       2,
       1.91,
-<<<<<<< Updated upstream
       0.263
-=======
-      0.262
->>>>>>> Stashed changes
      ]
     },
     "knob:accent": {
@@ -50269,15 +49937,7 @@
     "style": {
      "rocket": [
       29,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       12.02,
-=======
-      12.01,
->>>>>>> Stashed changes
-=======
-      12.01,
->>>>>>> Stashed changes
       0.497
      ]
     },
@@ -50515,14 +50175,7 @@
      "wont_be_the_same_again/s04": [
       1,
       0.41,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
       0.337
-=======
-      0.338
->>>>>>> Stashed changes
      ],
      "prologue/s03": [
       1,
@@ -50666,14 +50319,7 @@
      "air dribble to the hook": [
       1,
       0.41,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
->>>>>>> Stashed changes
       0.337
-=======
-      0.338
->>>>>>> Stashed changes
      ],
      "the ball knew where it was going": [
       1,
@@ -51221,15 +50867,7 @@
      ],
      "evil_close_quarters": [
       8,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       5.77,
-=======
-      5.78,
->>>>>>> Stashed changes
-=======
-      5.77,
->>>>>>> Stashed changes
       0.399
      ],
      "talk": [
@@ -53392,22 +53030,14 @@
     "style": {
      "notes_her": [
       60,
-<<<<<<< Updated upstream
       34.81,
-=======
-      34.8,
->>>>>>> Stashed changes
       0.494
      ]
     },
     "opening line": {
      "without": [
       60,
-<<<<<<< Updated upstream
       34.81,
-=======
-      34.8,
->>>>>>> Stashed changes
       0.494
      ]
     },
@@ -53895,15 +53525,7 @@
      ],
      "i don't need a man i need someone to hold the bag while i try things on": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.41,
-=======
-      1.42,
->>>>>>> Stashed changes
-=======
-      1.41,
->>>>>>> Stashed changes
       0.828
      ],
      "told myself i'd go to bed early and then learned the entire history of a royal family": [
@@ -54262,15 +53884,7 @@
      ],
      "h003": [
       2,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       1.41,
-=======
-      1.42,
->>>>>>> Stashed changes
-=======
-      1.41,
->>>>>>> Stashed changes
       0.828
      ],
      "h039": [
@@ -58264,11 +57878,7 @@
      ],
      "passage_waiting/s01": [
       1,
-<<<<<<< Updated upstream
       0.61,
-=======
-      0.6,
->>>>>>> Stashed changes
       0.559
      ],
      "notta_problem/s05": [
@@ -58425,15 +58035,7 @@
      ],
      "under 10s": [
       25,
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
       15.32,
-=======
-      15.33,
->>>>>>> Stashed changes
-=======
-      15.32,
->>>>>>> Stashed changes
       0.533
      ],
      "20-35s": [
@@ -58570,11 +58172,7 @@
      ],
      "i'm built different. mostly out of snacks and unfinished projects": [
       1,
-<<<<<<< Updated upstream
       0.61,
-=======
-      0.6,
->>>>>>> Stashed changes
       0.559
      ],
      "she said \"it's me or the board\"": [
@@ -58978,11 +58576,7 @@
      ],
      "m029": [
       1,
-<<<<<<< Updated upstream
       0.61,
-=======
-      0.6,
->>>>>>> Stashed changes
       0.559
      ],
      "m098": [
@@ -60264,11 +59858,7 @@
      ],
      "silver_and_gold": [
       4,
-<<<<<<< Updated upstream
       2.75,
-=======
-      2.76,
->>>>>>> Stashed changes
       0.314
      ],
      "suspended": [
@@ -60906,11 +60496,7 @@
      ],
      "in": [
       7,
-<<<<<<< Updated upstream
       3.46,
-=======
-      3.45,
->>>>>>> Stashed changes
       0.475
      ]
     }

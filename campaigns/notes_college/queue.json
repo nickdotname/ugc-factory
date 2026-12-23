@@ -1,65 +1,12 @@
 {
-  "generated_at": "2026-12-22T17:06:27.417897Z",
+  "generated_at": "2026-12-23T09:33:29.391246Z",
   "items": [
     {
-      "id": "54073787-4258-465e-9873-66e2374bf883",
-      "scheduled_for": "2026-12-22T12:22:00-05:00",
-      "rendered_at": "2026-12-22T17:06:27.417897Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-22/54073787-4258-465e-9873-66e2374bf883.mp4",
-      "caption": "my assignments the second i lie down\n🎧 Fixation – @close__quarters #collegelife #relatable #lyrics",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.587,
-        "anchor_y": 0.601,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c63625d8-7fe6-4d17-8eb2-15e78ed44434",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T17:52:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bcbcbcf8-a938-43e9-9a6b-11c6e2d8f0ce",
-      "scheduled_for": "2026-12-22T17:52:00-05:00",
-      "rendered_at": "2026-12-22T17:06:27.417897Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-22/bcbcbcf8-a938-43e9-9a6b-11c6e2d8f0ce.mp4",
-      "caption": "end of the semester. 4 swipes left, 9 days to go. i'm living like a castaway\n🎧 Hair of the Dog – @close__quarters #collegelife #dormlife #relatable #college",
+      "id": "7dd2e8cf-6e12-48c5-bb57-5a01f9f4ff12",
+      "scheduled_for": "2026-12-23T12:22:00-05:00",
+      "rendered_at": "2026-12-23T09:33:29.391246Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-23/7dd2e8cf-6e12-48c5-bb57-5a01f9f4ff12.mp4",
+      "caption": "people at every house party:\n🎧 Suspended – @close__quarters #college #relatable #studentlife",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -69,40 +16,30 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.672,
-        "anchor_y": 0.536,
+        "anchor_x": 0.579,
+        "anchor_y": 0.344,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Hair of the Dog by @close__quarters, off EDUCATION",
+      "first_comment": "music: Suspended · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8261e9e6-b29a-44ae-b143-38418236a085",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T12:22:00-05:00"
-        }
-      ],
+      "cover_at_ms": 5500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
