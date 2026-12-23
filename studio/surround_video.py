@@ -2,7 +2,7 @@
 """sonic.dancer, style `surround` (2026-12-22): the same song on two speakers, then on up to twenty, all round your head. Wear headphones.
 
     python studio/surround_video.py SONG_DIR SEED OUT.mp4 [--frames 20,150 | auto]     (CQ_WINDOW="t0,t1": where in the song to look first)
-    CQ_KNOBS='{"game": "count", "look": "postcard"}'   forces knobs;  --audio OUT.wav writes the sound alone;  --report prints what was measured
+    CQ_SURROUND_SMALL=1 draws at half size (for measuring);  CQ_KNOBS='{"game": "count", "look": "postcard"}'   forces knobs;  --audio OUT.wav writes the sound alone;  --report prints what was measured
 
 After the mechanic of a reel Dylan sent (vrtonung: one melody, 2 speakers against 20): what changes is where the sound is, and nothing else.
 Ours is one of the duo on a stool (red Santa hat Dylan, blue elf hat Nick) in a small room that is blown apart on the bar line, and the
@@ -215,7 +215,7 @@ class Show:
 
     def frame(self, i):
         import scene as S, actors as A
-        G = self.G = getattr(self, 'G', None) or S.Stage((W, H)); G.begin(); t = i / FPS; k = self.section(t); s = self.sec[k]; m = s['mode']; u = t - s['t0']; beat = float(np.interp(t, self.beats, np.arange(len(self.beats)))); bk = (1 - (beat % 1)); pulse = math.exp(-5 * (beat % 1)); fam = FAMILY[LOOKS[self.look][2]]; f = min(self.n, i); prev = self.sec[k - 1] if k else s; q = float(sm(0, .30, u)) if k else 1.0
+        G = self.G = getattr(self, 'G', None) or S.Stage((W // 2, H // 2) if os.environ.get('CQ_SURROUND_SMALL') else (W, H)); G.begin(); t = i / FPS; k = self.section(t); s = self.sec[k]; m = s['mode']; u = t - s['t0']; beat = float(np.interp(t, self.beats, np.arange(len(self.beats)))); bk = (1 - (beat % 1)); pulse = math.exp(-5 * (beat % 1)); fam = FAMILY[LOOKS[self.look][2]]; f = min(self.n, i); prev = self.sec[k - 1] if k else s; q = float(sm(0, .30, u)) if k else 1.0
         # the world we are in, and the one we are leaving
         w = {a: b * q + self.sky(max(0, k - 1))[a] * (1 - q) for a, b in self.sky(k).items()}; w['kind'] = self.sky(k)['kind']
         inroom = lambda x: x['mode'] == 'two' or x['mode'].startswith('walk') and False
@@ -284,6 +284,7 @@ class Show:
         for q_ in range(7, 0, -1): G.sign(key, im, Ms @ S.T(.020 * q_, -.020 * q_, -.022 * q_), wd, hh, tuple(side * (.35 + .09 * (7 - q_))))
         G.sign(key, im, Ms, wd, hh, tuple(hue * (.95 + .20 * pulse + .8 * math.exp(-u * 4) * (k > 0))))
         img = G.draw(eye, tgt, fov, w, lights, ripples, t, roll=roll, expo=1.05 if not dark else .95, ca=.0015 + .006 * math.exp(-u * 6) * (k > 0), floor=floor)
+        if img.shape[1] != W: img = cv2.resize(img, (W, H))
         return self.letter(img, k, t)
 
     # ------------------------------------------------------------ words on the glass
