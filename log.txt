@@ -1,41 +1,63 @@
-['steal', 'cab', 'couch', 'stickball', 'hydrant', 'train', 'tank', 'laundry', 'rats', 'dutch']
 C Failed to load resource: the server responded with a status of 404 (File not found)
-load 3.1
-0.00 draw 0.02s shot 2.37s
-0.70 draw 0.01s shot 1.24s
-1.80 draw 0.02s shot 1.19s
-1.95 draw 0.02s shot 1.53s
-2.30 draw 0.02s shot 1.71s
-3.00 draw 0.01s shot 1.61s
-3.95 draw 0.01s shot 1.63s
-4.50 draw 0.01s shot 2.16s
-5.95 draw 0.01s shot 1.36s
-6.60 draw 0.01s shot 1.19s
-7.00 draw 0.01s shot 1.14s
-7.90 draw 0.01s shot 1.12s
-8.60 draw 0.01s shot 1.10s
-9.90 draw 0.01s shot 1.64s
-11.90 draw 0.02s shot 1.72s
-12.30 draw 0.01s shot 1.73s
-12.80 draw 0.01s shot 1.59s
-13.90 draw 0.01s shot 1.53s
-15.00 draw 0.01s shot 1.46s
-19.80 draw 0.01s shot 1.24s
+load 4.7
+fastest turn 112 deg/s at 5.30, fastest 33 m/s, first to last 0.03 m
+0.00 draw 0.01s shot 4.01s
+1.13 draw 0.01s shot 2.39s
+2.26 draw 0.02s shot 3.02s
+3.39 draw 0.04s shot 2.40s
+4.52 draw 0.01s shot 2.52s
+5.65 draw 0.02s shot 2.27s
+6.78 draw 0.01s shot 1.94s
+7.91 draw 0.01s shot 2.11s
+9.04 draw 0.01s shot 2.19s
+10.17 draw 0.02s shot 2.80s
+11.30 draw 0.01s shot 2.44s
+12.43 draw 0.02s shot 3.04s
+13.56 draw 0.01s shot 2.57s
+14.69 draw 0.01s shot 2.43s
+15.82 draw 0.02s shot 1.90s
+16.95 draw 0.01s shot 1.74s
+18.08 draw 0.01s shot 2.28s
+19.21 draw 0.01s shot 2.16s
+20.34 draw 0.01s shot 1.94s
+21.47 draw 0.01s shot 1.93s
+22.60 draw 0.01s shot 1.98s
 C Failed to load resource: the server responded with a status of 404 (File not found)
-load 2.9
-0.00 draw 0.02s shot 2.31s
-0.50 draw 0.01s shot 1.37s
-2.10 draw 0.01s shot 1.52s
-4.40 draw 0.01s shot 1.74s
-6.00 draw 0.01s shot 1.49s
-8.40 draw 0.01s shot 1.16s
-10.40 draw 0.01s shot 1.59s
-12.30 draw 0.02s shot 1.84s
-15.00 draw 0.01s shot 1.44s
-17.90 draw 0.01s shot 1.13s
-slice: jackson-heights golden slice steal > rats > awning > inflatable > couch > train > tank > laundry > hydrant > dutch | 22.6 s from 24.96
-done out/talk_golden.mp4 22.6 s
-
-real	14m45.111s
-user	4m33.925s
-sys	0m13.799s
+load 4.4
+fastest turn 141 deg/s at 19.43, fastest 41 m/s, first to last 0.03 m
+0.00 draw 0.02s shot 3.64s
+3.60 draw 0.04s shot 2.55s
+4.90 draw 0.01s shot 2.54s
+5.20 draw 0.01s shot 2.27s
+5.50 draw 0.01s shot 2.32s
+9.00 draw 0.01s shot 1.76s
+9.30 draw 0.01s shot 1.84s
+9.60 draw 0.01s shot 2.36s
+14.90 draw 0.02s shot 2.33s
+15.20 draw 0.01s shot 2.25s
+16.20 draw 0.01s shot 2.76s
+16.50 draw 0.01s shot 2.37s
+18.90 draw 0.01s shot 1.65s
+19.10 draw 0.01s shot 1.73s
+19.30 draw 0.01s shot 1.81s
+19.50 draw 0.01s shot 1.97s
+20.50 draw 0.01s shot 1.88s
+21.80 draw 0.01s shot 2.27s
+C Failed to load resource: the server responded with a status of 404 (File not found)
+load 4.0
+fastest turn 149 deg/s at 19.38, fastest 31 m/s, first to last 0.03 m
+0.00 draw 0.02s shot 3.96s
+4.90 draw 0.03s shot 2.54s
+5.30 draw 0.01s shot 1.97s
+9.00 draw 0.02s shot 2.14s
+9.40 draw 0.02s shot 2.48s
+10.00 draw 0.02s shot 2.75s
+10.40 draw 0.01s shot 2.76s
+10.80 draw 0.01s shot 2.50s
+11.90 draw 0.01s shot 2.76s
+12.80 draw 0.01s shot 2.59s
+14.00 draw 0.01s shot 2.38s
+14.90 draw 0.01s shot 2.23s
+15.30 draw 0.01s shot 2.31s
+18.90 draw 0.01s shot 1.80s
+19.30 draw 0.01s shot 1.84s
