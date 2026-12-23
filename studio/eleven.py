@@ -19,7 +19,9 @@ import cast
 API = 'https://api.elevenlabs.io'
 BRANCH = 'voice-cache'
 LOCAL = os.path.expanduser(os.environ.get('CQ_VOICE_CACHE') or '~/.cache/cq-voices')
-MOODS = {'plain': {}, 'lively': dict(stability=.3), 'steady': dict(stability=.75)}      # on top of the voice's own settings
+# a mood: a direction said before every line (v4 has no speed setting, but it follows one: [quickly] measured +25%), and
+# settings on top of the voice's own
+MOODS = {'plain': ('', {}), 'brisk': ('[quickly] ', {}), 'wry': ('[quickly, deadpan] ', {}), 'close': ('[softly] ', {}), 'lively': ('', dict(stability=.3))}
 
 
 class Unavailable(RuntimeError):
@@ -116,7 +118,12 @@ def guard(page, credits):
 
 # ---- one read -------------------------------------------------------------------------------------------------------------
 def settings(voice, mood='plain'):
-    return dict(dict(stability=voice['stability'], similarity_boost=voice['similarity']), **MOODS[mood])
+    return dict(dict(stability=voice['stability'], similarity_boost=voice['similarity']), **MOODS[mood][1])
+
+
+def script(lines, mood='plain'):
+    """What is sent for one voice's lines: one text, a paragraph a line, the mood's direction before each."""
+    return '\n\n'.join(MOODS[mood][0] + l for l in lines)
 
 
 def key_of(text, voice, mood='plain', model=None):
@@ -222,17 +229,17 @@ def stretch(y, sr, words, tempo):
 def read(text, voice, mood='plain', page='', out_wav=None, sr=48000, model=None):
     """Read `text` in a voice of the casting table -> (wav, seconds, [(word, start, end)]), at the pace the table asks for."""
     import soundfile as sf
-    y, w = raw(text, voice, mood, page, sr, model); y, w = tighten(y, sr, w, voice['cap']); y, w = stretch(y, sr, w, voice['tempo'])
+    y, w = raw(script([text], mood), voice, mood, page, sr, model); y, w = tighten(y, sr, w, voice['cap']); y, w = stretch(y, sr, w, voice['tempo'])
     if not out_wav: fd, out_wav = tempfile.mkstemp(prefix='voice-', suffix='.wav'); os.close(fd)
     sf.write(out_wav, y, sr, subtype='PCM_16')
     return out_wav, round(len(y) / sr, 3), w
 
 
-def read_lines(lines, voice, mood='plain', page='', sr=48000, model=None, join='\n\n'):
+def read_lines(lines, voice, mood='plain', page='', sr=48000, model=None):
     """Several lines by one voice as ONE read (one breath, one colour: short lines read alone drift), then cut apart in the
     silence between them -> [(samples, words)], word times from each piece's own start."""
     import numpy as np
-    y, w = raw(join.join(lines), voice, mood, page, sr, model); y, w = tighten(y, sr, w, voice['cap']); y, w = stretch(y, sr, w, voice['tempo'])
+    y, w = raw(script(lines, mood), voice, mood, page, sr, model); y, w = tighten(y, sr, w, voice['cap']); y, w = stretch(y, sr, w, voice['tempo'])
     counts = [len([x for x in re.sub(r'\[[^\]]*\]', ' ', l).split() if re.search(r'\w', x)]) for l in lines]
     if sum(counts) != len(w): raise Unavailable('the lines cannot be told apart (%d words, %d timed)' % (sum(counts), len(w)))
     out, i, a = [], 0, 0

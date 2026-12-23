@@ -43,7 +43,7 @@ class VoiceUnavailable(RuntimeError):
 _BOOK = {}                                       # (text, the free voice's name) -> (samples, words, the base speed) of a paid read
 
 
-def book(page, lines, mood='plain'):
+def book(page, lines):
     """Ask for a video's whole narration in the page's own ElevenLabs voices before any of it is laid out.
     lines: [(role, text, free voice, base speed)] exactly as speak() will be called for them later. All or nothing: True, and
     speak() then answers these lines from the paid reads (its `speed` relative to the base speed); or False, with one line in
@@ -53,19 +53,19 @@ def book(page, lines, mood='plain'):
     try:
         import eleven, cast
         if not eleven.on(page): return False
-        roles, by, got = cast.PAGES[page]['roles'], {}, {}
+        pg = cast.PAGES[page]; roles, mood, model, by, got = pg['roles'], pg['mood'], pg['model'], {}, {}
         for role, text, free, base in lines:
             if role in roles:
                 ls = by.setdefault(roles[role]['id'], (roles[role], []))[1]
                 if (text, free, base) not in ls: ls.append((text, free, base))
         if not by: return False
-        want = [('\n\n'.join(t for t, _f, _b in ls), v) for v, ls in by.values()]
-        due = sum(eleven.cost(t) for t, v in want if not eleven.held(t, v, mood))
+        want = [(eleven.script([t for t, _f, _b in ls], mood), v) for v, ls in by.values()]
+        due = sum(eleven.cost(t, model) for t, v in want if not eleven.held(t, v, mood, model))
         if due:                                      # the whole video must fit before its first line is bought
             if not eleven._key(): raise eleven.Unavailable('no ELEVENLABS_API_KEY here')
             eleven.guard(page, due)
         for v, ls in by.values():
-            for (text, free, base), (y, w) in zip(ls, eleven.read_lines([t for t, _f, _b in ls], v, mood, page, SR)): got[(text, free)] = (y, w, base)
+            for (text, free, base), (y, w) in zip(ls, eleven.read_lines([t for t, _f, _b in ls], v, mood, page, SR, model)): got[(text, free)] = (y, w, base)
         _BOOK.update(got); return True
     except Exception as exc:
         print('%s: the free voice tonight (%s)' % (page, str(exc)[:200] or type(exc).__name__), flush=True); return False

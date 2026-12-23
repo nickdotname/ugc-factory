@@ -104,7 +104,7 @@ def test_tags_are_not_words_and_silences_are_capped():
 def test_the_casting_table():
     assert not any(p['live'] for p in cast.PAGES.values())                                              # until Dylan has heard them
     for name, p in cast.PAGES.items():
-        assert p['night'] <= cast.NIGHT and p['roles']
+        assert p['night'] <= cast.NIGHT and p['roles'] and p['mood'] in E.MOODS and p['model'] in cast.CREDITS
         for v in p['roles'].values(): assert v['why'] and .9 <= v['tempo'] <= 1.3 and len(v['id']) == 20
     assert len({v['id'] for v in cast.PAGES['show']['roles'].values()}) == 1                             # Dylan: the show has one narrator
     first = [next(iter(p['roles'].values()))['id'] for p in cast.PAGES.values()]; assert len(set(first)) == len(first)      # no two pages sound alike

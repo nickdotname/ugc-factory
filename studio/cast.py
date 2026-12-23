@@ -33,8 +33,12 @@ MATTHEW = V('Matthew George - Soul soothing & Dreamy', '3ASTpjemjUpG9vLSPWvZ', '
 HOLLIS = V('Hollis - Calm British Sleep Storyteller', 'M3N6yvFtYp3v8ssdeGjP', 'soft and close', 1.05, .45)
 SAWYER = V('Sawyer - Midnight Storyteller', '8dEUmyPMdDdK91vboYih', 'gravel baritone; an Infinity voice', 1.05, .45)
 
+SORREL = V('Sorrel - Warm, Natural, Conversational', 'U8IgIt6wJwcg8P18O4tl', 'the aunt and the mother: a warm woman in her forties', 1.1, .3)
+JESSE = V('Jesse - Warm, Grounded Storyteller', 'h2xIjZ55vV0VPubOhQSe', 'the teacher and the father: an easy, ordinary man', 1.1, .3)
+
 PAGES = {
-    'show': dict(account='the.loose.change', live=False, night=1300, roles=dict(narrator=CHRIS)),
-    'blox': dict(account='what.if.town', live=False, night=700, roles=dict(n=DREW, red=DREW, blue=WARREN)),
-    'trip': dict(account='psychedelic.station', live=False, night=700, roles=dict(INNER=MATTHEW, OUTER=MATTHEW)),
+    'show': dict(account='the.loose.change', live=False, night=1300, model='eleven_v4', mood='brisk', roles=dict(narrator=ED)),
+    'blox': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN)),
+    'trip': dict(account='psychedelic.station', live=False, night=700, model='eleven_v4_turbo', mood='plain',
+                 roles=dict(INNER=MATTHEW, OUTER=MATTHEW, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE)),
 }
