@@ -1,0 +1,43 @@
+== him him1
+done out/him1.mp4 {'script': 'him1', 'look': 'gold'} 11.8 s
+
+real	3m54.921s
+user	13m13.045s
+sys	0m6.351s
+== date date1
+done out/date1.mp4 {'script': 'date1', 'look': 'violet'} 12.4 s
+
+real	4m30.587s
+user	16m19.245s
+sys	0m5.397s
+== her her1
+done out/her1.mp4 {'script': 'her1', 'look': 'peach'} 13.6 s
+
+real	5m35.896s
+user	20m6.087s
+sys	0m7.432s
+== college college3
+done out/college3.mp4 {'script': 'college3', 'look': 'dusk'} 11.8 s
+
+real	4m6.567s
+user	14m49.179s
+sys	0m6.722s
+him1 11.8s
+him2 13.8s
+him3 12.8s
+him4 12.3s
+date1 11.8s
+date2 13.8s
+date3 13.8s
+date4 13.8s
+date5 12.8s
+her1 13.8s
+her2 11.8s
+her3 12.3s
+her4 13.8s
+her5 12.3s
+college1 12.3s
+college2 13.8s
+college3 12.3s
+college4 12.8s
+college5 13.8s
