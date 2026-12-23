@@ -211,6 +211,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 # 2026-12-16 (branch more-formats): new formats, paused targets until Dylan has seen the samples.
 VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
 VISUAL['under'] = 'under_video.py'; VISUAL['people'] = 'people_video.py'      # earth.data.live in 3D (2026-12-22): earthquakes at their true depth; where half of a country lives
+VISUAL['insides'] = 'insides_video.py'; WHOLE |= {'insides'}      # retro.vibes.arcade (2026-12-22, paused until Dylan has seen the sample): why the aliens speed up, on a machine of our own with its front open
 VISUAL['corner'] = 'corner_video.py'; VISUAL['claw'] = 'claw_video.py'      # 2026-12-22 (studio/suspense_video.py): will it hit the corner (nostalgia) / will it hold on (retro arcade)
 VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}      # nyc.daily.aesthetic (2026-12-22, paused until Dylan has seen the sample): a whole subway line in 20 seconds, held at one stop with the song
 VISUAL['nycdata'] = 'nycdata_video.py'      # nyc.daily.aesthetic (2026-12-22): the city's own records as towers on a night map, or every subway train
@@ -371,6 +372,13 @@ def punch_moments(style, slug):
 def gags_shown(past):
     """The lyric-gag verses a page has made, as song/verse."""
     return ['%s/%s' % (e.get('song'), (e.get('knobs') or {}).get('verse')) for e in past if e.get('style') == 'gags']
+
+
+def insides_ok(slug, past):
+    """`insides` is Evil Close Quarters only (its tempo is the point), and a story is one film: made once."""
+    if slug != 'evil-close-quarters': return False
+    with open(os.path.join(HERE, 'insides_video.py'), encoding='utf-8') as fh: stories = set(re.findall(r"'(\w+)'", re.search(r"^STORIES = \[(.*?)\]", fh.read(), re.M).group(1)))
+    return bool(stories - {(e.get('knobs') or {}).get('story') for e in past if e.get('style') == 'insides'})
 
 
 def gags_ok(slug, past):
@@ -808,6 +816,7 @@ OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinyc
 OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
 
 
+OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
@@ -1084,6 +1093,7 @@ def run_target(t):
         if style == 'crowd' and slug in NO_CROWD: continue
         gags = _paper.gag_stretch(slug) if style == 'paper' else None
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
+        if style == 'insides' and not insides_ok(slug, rec.get('nightly', [])): continue
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
         if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
