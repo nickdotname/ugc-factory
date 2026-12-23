@@ -35,7 +35,7 @@ def test_words_are_clean():
     assert not re.search(r'comment|tag a|like if|follow|nintendo|playstation|sega|xbox', words.lower())
 
 
-def test_paused_and_no_old_scene_is_booked():
+def test_live_and_no_old_scene_is_booked():
     yaml = pytest.importorskip('yaml')
     t = [x for x in yaml.safe_load(read(REPO, 'studio', 'nightly.yaml'))['targets'] if x['style'] == 'arcade3d']
-    assert len(t) == 1 and t[0]['paused'] is True and t[0]['require'] == ['world'] and 'audio' not in t[0]
+    assert len(t) == 1 and not t[0].get('paused') and t[0]['require'] == ['world'] and 'audio' not in t[0]
