@@ -1,0 +1,32 @@
+# Stills or a finished sample of one `held` night. Runs only on pushes to held-7-try; results go to the branch winners-b-out.
+name: held-7-try
+on:
+  push:
+    branches: [held-7-try]
+    paths: ['.github/workflows/held_7_try.yml', '.github/held_7.txt']
+permissions:
+  contents: write
+concurrency: held-7-try
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt playwright
+          bash studio/animkit/setup.sh
+      - name: render
+        run: |
+          mkdir -p out; read -r mode a b < .github/held_7.txt
+          time timeout 2100 python .github/held_film.py held .github/held_7.json out $a-$b
+          ls -la out
+      - name: publish
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch winners-b-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+          rm -rf o/h7 && mkdir o/h7 && cp -r out/. o/h7/ && cd o && git add -A && git commit -qm "held 7: $(cat ../.github/held_7.txt | cut -c1-60)" && git push -q origin winners-b-out
