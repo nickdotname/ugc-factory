@@ -29,6 +29,6 @@
   {"key": "popup", "live": true, "t0": 77.6, "t1": 92.2, "last": "her", "engine": "popup", "what": "a pop-up book in 3D, lit from inside: a thermostat whose degrees are diplomas, a school of fish, a silly bus, a clock that springs off the wall, a shrine, a father on the phone, a queen, and a jester whose own small book the camera flies into"}
  ],
  "subway-maintenance": [
-  {"key": "knit", "live": true, "t0": 54.55, "t1": 67.9, "last": "bluffing", "engine": "knit", "what": "everything knitted, felted and sewn, one red yarn through it all: a cab that is a bobble hat, a night knitted into the next date, a platter too full, the best plate eaten, the main show, a set struck by coming late, a girl taken home with the home, another fellow under a hen, a speech bubble knitted out of nothing, the dumps, the wool pulled over our eyes"}
+  {"key": "knit", "live": false, "t0": 54.55, "t1": 67.9, "last": "bluffing", "engine": "knit", "what": "everything knitted, felted and sewn, one red yarn through it all: a cab that is a bobble hat, a night knitted into the next date, a platter too full, the best plate eaten, the main show, a set struck by coming late, a girl taken home with the home, another fellow under a hen, a speech bubble knitted out of nothing, the dumps, the wool pulled over our eyes"}
  ]
 }
