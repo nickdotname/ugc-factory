@@ -1,0 +1,28 @@
+# Stills or one render of the bandworlds format for review; only on the band-materials-try branch. Results go to the band-materials-out branch.
+name: band-materials-try
+on:
+  push:
+    branches: [band-materials-try]
+permissions:
+  contents: write
+concurrency:
+  group: band-materials-try
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          nproc; mkdir -p out; bash try_bandworlds.sh 2>&1 | tee out/log.txt
+      - if: always()
+        run: |
+          git init -q o && cd o && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" && (git fetch -q --depth 1 origin band-materials-out && git checkout -q -b band-materials-out FETCH_HEAD || git checkout -q --orphan band-materials-out)
+          cp ../out/* . && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "materials ${{ github.sha }}" && git push -q origin band-materials-out
