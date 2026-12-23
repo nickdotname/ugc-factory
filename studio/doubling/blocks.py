@@ -49,7 +49,7 @@ def turned(lo, hi, ax, sg, th):
 
 
 class Blocks(D.Dominoes):
-    STEPS, AFTER, TAIL_BEATS = 12, 2, 16; LEAD, HALF = .27, .5
+    STEPS, AFTER, TAIL_BEATS = 12, 2, 16; LEAD, HALF = .27, .5; JUMP = .45      # the joints between blocks are drawn soft already
 
     def plan(self, r):
         self.look = L = LOOKS[K.pick('look', sorted(LOOKS), r)]; self.lk = dict(L, dust=mix(L['ground'], (255, 255, 255), .45)); self.turn = K.pick('turn', ['left', 'right'], r); f = self.f = self.step_f; rng = np.random.default_rng(self.seed)
@@ -64,13 +64,14 @@ class Blocks(D.Dominoes):
         t = lambda k: self.at[k - 1]; b = self.beats; e = self.land; n = self.n; last = self.at[-1]
         key = [(-30, 1.6, 0, 1.5, 16.5, 84, 10), (6, 1.6, 0, 1.5, 17, 86, 10), (t(1), 1.2, 0, 1.8, 22, 104, 15), (t(2), 0, 0, 2.2, 36, 116, 28), (t(3), -2, 0, 3.4, 45, 84, 17), (t(4), -1.5, 0, 3, 54, 62, 26), (t(5), 0, 0, 3, 74, 92, 50), (t(6), -1, 0, 6, 74, 122, 13),
                (t(7), -1, -1, 6, 118, 104, 20), (t(8), 0, 0, 7, 150, 68, 36), (t(9), -4, 0, 13, 150, 58, 10), (t(10), 3, 0, 14, 262, 84, 24), (t(11), 0, 6, 14, 300, 118, 42), (e - 2 * b, 0, 6, 24, 268, 104, 11), (e, 0, 6, 28, 256, 98, 7), (e + 1.6 * b, 0, 4, 27, 300, 80, 14),
-               (t(13), 34, 0, 24, 560, 64, 24), (last, 34, 0, 20, 690, 74, 36), (last + 1.0 * b, 14, -40, 16, 470, 87, 24), (n - 2.2 * b, .5, -52, 6, 100, 90, 7), (n - 1.0 * b, 4.0, 0, 1.1, 13.5, 57, 9), (n + 30, 4.0, 0, 1.1, 11.5, 54, 9)]
-        q = np.array(key, float); q[3:-3, 4] *= .80; w = 8.0
-        if self.turn == 'right': q[1:-3, 5] = 180 - q[1:-3, 5]
+               (t(13), 34, 0, 24, 560, 64, 24), (last, 34, 0, 20, 690, 74, 36), (last + 1.0 * b, 14, -40, 16, 470, 87, 24), (n - 2.2 * b, .5, -52, 6, 100, 90, 7), (n - 1.5 * b, 1.0, -5, 2.4, 30, 90, 8), (n - .8 * b, 3.7, 0, 1.1, 13, 62, 9), (n + 30, 3.9, 0, 1.1, 11.5, 58, 9)]
+        q = np.array(key, float); q[3:-4, 4] *= .80; w = 8.0
+        if self.turn == 'right': q[1:-4, 5] = 180 - q[1:-4, 5]
         x = np.arange(-40, n + 40, dtype=float); k = np.exp(-.5 * (np.arange(-40, 41) / w) ** 2); k /= k.sum(); self.cam = np.stack([np.convolve(np.interp(x, q[:, 0], np.log(q[:, c]) if c == 4 else q[:, c]), k, 'valid') for c in range(1, 7)], 1); self.cam[:, 3] = np.exp(self.cam[:, 3])
 
     def eye(self, i):
         x, y, z, dist, az, el = self.cam[i]; look = np.array([x, y, z]); a, e_ = math.radians(az), math.radians(el); e = look + dist * np.array([-math.cos(a) * math.cos(e_), -math.sin(a) * math.cos(e_), math.sin(e_)]); jolt = 0.0
+        if i > self.at[-1] and e[1] > -128: e[0] = min(max(e[0], -4.2), 4.2)                  # down the lane, not through a wall
         for s in 'ab':
             for k, v in enumerate(self.when[s]):
                 if 0 <= i - v < 16: jolt += (.004 + .006 * (k >= 9) + .012 * (s == 'b' and k >= 11)) * math.exp(-(i - v) / 4.5) * math.sin((i - v) * 2.3 + 1)
