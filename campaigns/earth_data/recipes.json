@@ -264,6 +264,14 @@
     "vocals",
     "instrumental"
    ]
+  },
+  "under": {
+   "place": [
+    "tonga",
+    "japan_deep",
+    "andes",
+    "banda"
+   ]
   }
  },
  "nightly": [
@@ -6276,6 +6284,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s02_under_177632.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "under",
+   "seed": 177632,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "place": "andes",
+    "quakes": 6149,
+    "deepest": 627,
+    "t0": 29.278,
+    "t1": 53.878
+   },
+   "knobs": {
+    "place": "andes",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -6649,6 +6690,14 @@
     "vocals",
     "vocals",
     "instrumental"
+   ]
+  },
+  "under": {
+   "place": [
+    "tonga",
+    "japan_deep",
+    "andes",
+    "banda"
    ]
   }
  }
