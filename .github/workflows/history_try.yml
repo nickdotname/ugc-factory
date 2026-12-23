@@ -16,7 +16,7 @@ env:
 jobs:
   ask:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     outputs:
       mode: ${{ steps.a.outputs.mode }}
       story: ${{ steps.a.outputs.story }}
@@ -36,7 +36,7 @@ jobs:
           { echo "mode=$MODE"; echo "story=$STORY"; echo "times=${TIMES:-auto}"; echo "scale=${SCALE:-.4}"; echo "song=$SONG"; } >> "$GITHUB_OUTPUT"
       - name: setup
         run: |
-          bash scripts/apt_install.sh ffmpeg libsndfile1
+          command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }   # apt's mirror cost a run its 15 minutes (2026-12-23)
           pip install -q -r requirements.txt -r studio/requirements.txt
       - name: voice, timing, sound
         env:
@@ -52,7 +52,7 @@ jobs:
     needs: ask
     if: needs.ask.outputs.mode != 'voice'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -79,7 +79,7 @@ jobs:
     needs: [ask, draw]
     if: always() && needs.ask.result == 'success' && needs.draw.result != 'failure'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -93,7 +93,7 @@ jobs:
         run: |
           mkdir -p out; N=${{ needs.ask.outputs.story }}; cp plan/plan.json out/$N-plan.json; cp plan/sound.m4a out/$N-sound.m4a 2>/dev/null || true; cp drawn/*.jpg out/ 2>/dev/null || true
           if ls drawn/part*.mp4 >/dev/null 2>&1; then
-            bash scripts/apt_install.sh ffmpeg; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
+            command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
             CQ_KNOBS="{\"story\":\"$N\"}" python studio/history_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan
             ffmpeg -v error -y -i out/$N.mp4 -vf "fps=2,scale=270:-2,tile=10x6" -frames:v 1 -q:v 4 out/$N-sheet.jpg
           fi
