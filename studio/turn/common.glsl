@@ -17,7 +17,7 @@ vec2 sph(vec3 o,vec3 d,vec4 s){ vec3 c=o-s.xyz; float b=dot(c,d),q=b*b-dot(c,c)+
 // how near a ray passes to a segment: the glow of a trail
 float rayseg(vec3 o,vec3 d,vec3 a,vec3 b,float far){ vec3 u=b-a,w=o-a; float B=dot(d,u),C=dot(u,u),D=dot(d,w),E=dot(u,w),q=C-B*B; float s=q<1e-5?0.:sat((E-B*D)/q); float t=clamp(B*s-D,0.,far); s=sat((E+t*B)/max(C,1e-5)); return length(w+d*t-u*s); }
 // the jumper's hem: straight across, a hand's width under the hips
-float hem(vec3 p){ vec3 u=normalize(uJ[1]-uJ[0]); return max(cone2(p,uJ[10]+u*.05,uJ[13]+u*.05,.106,.106),-dot(p-uJ[0],u)-.055); }
+float hem(vec3 p){ vec3 u=normalize(uJ[1]-uJ[0]); return max(cone2(p,mix(uJ[10],uJ[13],.14)+u*.05,mix(uJ[13],uJ[10],.14)+u*.05,.099,.099),-dot(p-uJ[0],u)-.055); }
 // a person. joints: 0 hips 1 chest 2 neck 3 head 4-6 left shoulder elbow hand 7-9 right 10-12 left hip knee ankle 13-15 right. metres
 float person(vec3 p){
   vec3 c=(uJ[0]+uJ[3])*.5; float far=length(p-c)-1.25; if(far>.4) return far;
@@ -26,7 +26,7 @@ float person(vec3 p){
   float a=min(cone2(p,uJ[4],uJ[5],.054,.045),cone2(p,uJ[5],uJ[6],.045,.034)); a=min(a,min(cone2(p,uJ[7],uJ[8],.054,.045),cone2(p,uJ[8],uJ[9],.045,.034))); t=smin(t,a,.05);
   t+=.0012*sin(p.y*88.+4.*sin(p.x*21.+p.z*17.))+.0035*sin(p.y*24.+p.x*13.+4.*sin(p.x*9.-p.z*12.));                                                      // folds
   t=smin(t,hem(p),.03);
-  float l=min(cone2(p,uJ[10],uJ[11],.086,.060),cone2(p,uJ[11],uJ[12],.060,.047)); l=min(l,min(cone2(p,uJ[13],uJ[14],.086,.060),cone2(p,uJ[14],uJ[15],.060,.047))); t=smin(t,l,.018);
+  float l=min(cone2(p,uJ[10],uJ[11],.077,.060),cone2(p,uJ[11],uJ[12],.060,.047)); l=min(l,min(cone2(p,uJ[13],uJ[14],.077,.060),cone2(p,uJ[14],uJ[15],.060,.047))); t=smin(t,l,.018);
   vec3 f=normalize(vec3(uC,0,uD)+1e-5);                                                          // the way the feet point
   t=min(t,min(cone2(p,uJ[12]+vec3(0,-.035,0),uJ[12]+f*.15+vec3(0,-.055,0),.052,.04),cone2(p,uJ[15]+vec3(0,-.035,0),uJ[15]+f*.15+vec3(0,-.055,0),.052,.04)));
   t=min(t,min(length(p-uJ[6])-.040,length(p-uJ[9])-.040));

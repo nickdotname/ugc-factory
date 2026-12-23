@@ -239,13 +239,25 @@ def main():
     if drop is None: print('skip: no place in %s for it to come in' % song['slug']); sys.exit(3)
     wav = os.path.join(tmp, 'mix.wav'); lv = sound(R, film, song_dir, drop, wav, tmp); print('sound', lv, 'drop at %.2f' % drop, flush=True)
     if '--sound' in a: shutil.copy(wav, out); return
-    n = int(film.dur * FPS); vid = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
-    import time; t0 = time.time()
-    for i in range(n):
-        vid.stdin.write(picture(i / FPS).tobytes())
-        if i % 48 == 0: print('%d/%d %.0f s' % (i, n, time.time() - t0), flush=True)
-    vid.stdin.close()
-    if vid.wait(): sys.exit('encode failed')
+    n = int(film.dur * FPS); enc = ['-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-pix_fmt', 'yuv420p']
+
+    def stretch_of(i0, i1, path):
+        """Pictures i0 to i1, without sound."""
+        import time
+        t0 = time.time(); vid = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', *enc, '-f', 'mp4', path + '.part'], stdin=subprocess.PIPE)
+        for i in range(i0, i1): vid.stdin.write(picture(i / FPS).tobytes())
+        vid.stdin.close()
+        if vid.wait(): sys.exit('encode failed')
+        os.replace(path + '.part', path); print('pictures %d-%d of %d, %.0f s' % (i0, i1, n, time.time() - t0), flush=True)
+    # a long film can be made in pieces, on two processes or on two days: CQ_TURN_PARTS=DIR keeps every 96 pictures there and never makes one twice
+    parts = os.environ.get('CQ_TURN_PARTS') or tmp; os.makedirs(parts, exist_ok=True); ps = [(i, min(i + 96, n), os.path.join(parts, '%s_%04d.mp4' % (sid, i))) for i in range(0, n, 96)]; only = a[a.index('--share') + 1] if '--share' in a else None
+    for j, (i0, i1, p) in enumerate(ps):
+        if (only is None or j % int(only.split('/')[1]) == int(only.split('/')[0])) and not os.path.exists(p): stretch_of(i0, i1, p)
+    if only is not None: return
+    lst = os.path.join(tmp, 'parts.txt')
+    with open(lst, 'w') as f: f.write(''.join("file '%s'\n" % os.path.abspath(p) for _a, _b, p in ps))
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
+    if r.returncode: sys.exit('joining failed: ' + r.stderr[-500:])
     with open(out[:-4] + '.json', 'w') as f: json.dump(dict(K.record(), plan=dict(t0=round(drop - film.D, 3), t1=round(drop + film.tail, 3), script=sid, drop=round(film.D, 3), dur=round(film.dur, 2), voice=R.engine, levels=lv, src=S['src'])), f, ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True); print('done', out, K.record()['knobs'], '%.1f s' % film.dur)
 
