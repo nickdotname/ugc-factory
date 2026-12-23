@@ -31,3 +31,6 @@ downhill:
 vacuum:
   - [robot vacuum, coverage algorithm, algorithms, computer science]
   - [robotics, algorithm race, simulation, coding]
+mazedash:
+  - [maze solving algorithms, pathfinding, algorithms, computer science]
+  - [algorithm race, maze, simulation, coding]
