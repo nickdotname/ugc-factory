@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-22T17:13:04.585493Z",
+  "generated_at": "2026-12-23T09:34:53.518139Z",
   "items": [
     {
-      "id": "e4ae7352-2ba3-4196-b926-ac99afb76cdd",
-      "scheduled_for": "2026-12-22T12:30:00-05:00",
-      "rendered_at": "2026-12-21T09:38:29.910938Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-21/e4ae7352-2ba3-4196-b926-ac99afb76cdd.mp4",
-      "caption": "it starts slow. by the end it switches on every beat\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation",
+      "id": "9f750ee9-cd0f-43b4-88b9-0ecaa36cf3b9",
+      "scheduled_for": "2026-12-23T18:00:00-05:00",
+      "rendered_at": "2026-12-23T09:34:53.518139Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-23/9f750ee9-cd0f-43b4-88b9-0ecaa36cf3b9.mp4",
+      "caption": "this went better in his head\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -16,97 +16,32 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.683,
-        "anchor_y": 0.44,
+        "anchor_x": 0.321,
+        "anchor_y": 0.321,
         "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "talk",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Talk — off EDUCATION by @close__quarters. save the album in bio so it comes back",
+      "first_comment": "🎧 Notta Problem by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b2ae83fe4cc67a486bd92fb",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T18:00:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "it starts slow. by the end it switches on every beat\nTalk – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Talk — Close Quarters · EDUCATION"
+        "instagram": "this went better in his head\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "8518c5e2-3d7e-4392-88de-325466e27b5c",
-      "scheduled_for": "2026-12-22T18:00:00-05:00",
-      "rendered_at": "2026-12-22T09:42:22.690398Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-22/8518c5e2-3d7e-4392-88de-325466e27b5c.mp4",
-      "caption": "one half at a time, then every beat, then a freeze\nMyth of Sisyphus – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation",
-      "title": null,
-      "parts": {
-        "hook": "hook_02.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.332,
-        "anchor_y": 0.303,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this is Myth of Sisyphus, from the album EDUCATION by @close__quarters",
-      "caption_knobs": {},
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b2b8fd997ccd0c07ee2828d",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T18:00:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one half at a time, then every beat, then a freeze\nMyth of Sisyphus – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

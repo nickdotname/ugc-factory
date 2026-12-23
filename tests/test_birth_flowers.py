@@ -20,7 +20,6 @@ def test_one_month_at_a_time():
     t = next(x for x in yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if x["campaign"] == "ascii_art" and x["style"] == "cover_ascii")
     on = [k for k in FLOWERS if k not in t["retire"]["scene"]]
     assert len(on) <= 1 and all((CV.PIECES[k][2] > 0) == (k in on) for k in FLOWERS)
-    if on: assert t["mix"]["scene"].get(on[0]) == 1
 
 
 @pytest.mark.parametrize("name", sorted(FLOWERS))

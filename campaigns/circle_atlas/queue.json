@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-22T17:01:52.877537Z",
+  "generated_at": "2026-12-23T09:35:40.176529Z",
   "items": [
     {
-      "id": "c875448d-200d-42cb-89af-1c3e5fd510ba",
-      "scheduled_for": "2026-12-22T20:12:00-05:00",
-      "rendered_at": "2026-12-22T11:39:00.798180Z",
-      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-22/c875448d-200d-42cb-89af-1c3e5fd510ba.mp4",
-      "caption": "one circle draws a circle. 256 of them draw a border you can find on a map\n🎧 Notta Problem – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
+      "id": "04846fd5-07fb-4d55-a182-cc7d419a86d4",
+      "scheduled_for": "2026-12-23T12:52:00-05:00",
+      "rendered_at": "2026-12-23T09:35:40.176529Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-23/04846fd5-07fb-4d55-a182-cc7d419a86d4.mp4",
+      "caption": "the small circles do the harbours\n🎧 Suspended – @close__quarters #geography #maps #fourier #mathart #countries",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.491,
-        "anchor_y": 0.274,
+        "anchor_x": 0.705,
+        "anchor_y": 0.515,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,30 +28,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 15000,
-      "posts": [
-        {
-          "account": "fourier_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f210433c-8233-47a5-a7d3-0f4def107b9c",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T12:52:00-05:00"
-        }
-      ],
+      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 3000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

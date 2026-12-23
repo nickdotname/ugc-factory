@@ -24233,6 +24233,157 @@
    },
    "lyrics_proven": true,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s02_sides_445122.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "sides",
+   "seed": 445122,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     46.6,
+     72.17
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.3,
+     "bass": 7.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "foamroom",
+    "palette": "violet",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_breakdown_433889.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 433889,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus through a filter, low to high.",
+    "window": [
+     56.16,
+     75.58
+    ],
+    "parts": [
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "stems",
+    "mode": "filter",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      1.77
+     ],
+     [
+      "LOW-PASS",
+      1.77,
+      8.83
+     ],
+     [
+      "HIGH-PASS",
+      8.83,
+      14.1
+     ],
+     [
+      "FULL MIX",
+      14.1,
+      19.4
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ice",
+    "look": "gig",
+    "order": "drums-bass-vocals",
+    "mode": "filter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -24357,7 +24508,10 @@
     "stage",
     "avocado",
     "disco",
-    "harvest"
+    "harvest",
+    "lamp",
+    "rose",
+    "violet"
    ],
    "egg": [
     "right",
@@ -24524,9 +24678,9 @@
     "sprouts"
    ],
    "palette": [
-    "dusk",
-    "neon",
-    "stage"
+    "lamp",
+    "rose",
+    "violet"
    ],
    "egg": [
     "right",
