@@ -1,10 +1,4 @@
 4
-street:PAD.giant@-0.4+CAR.lead@0.6  table:HEART.orbit@1.9+BURGER.front@2.9  sky:BURGER.toss@3.5+TROPHY.giant@4.1  stage:MIC.both@5.3+ROCKET.grow@6.2  hall:BED.ride@7.9  street:TEETH.front@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  planet:BRAIN.wear@13.4+STAR.orbit@14.6
-sheet ../out/lava.png
-street:CAR.lead@0.6  table:HEART.orbit@1.9+BURGER.front@2.6  garden:BURGER.toss@3.5+TROPHY.front@4.1  stage:MIC.both@5.5+ROCKET.grow@6.2  hall:BED.ride@7.9  own:TEETH.giant@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  planet:BRAIN.wear@13.4+STAR.orbit@14.6
-sheet ../out/circuit.png
-street:CAR.lead@0.6  table:HEART.orbit@1.9+BURGER.front@2.6  sea:BURGER.toss@3.5+TROPHY.giant@4.1  stage:MIC.both@5.3+CLOCK.roll@6.9  hall:BED.ride@7.9  garden:TEETH.front@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  own:BRAIN.wear@13.4+STAR.orbit@14.6
-sheet ../out/felt.png
 frame 400 of 456
 frame 450 of 456
 done /home/runner/work/ugc-factory/ugc-factory/out/stitch.mp4 15.2 s
@@ -12,8 +6,8 @@ stitch film 507 s
 frame 400 of 456
 frame 450 of 456
 done /home/runner/work/ugc-factory/ugc-factory/out/sushi.mp4 15.2 s
-sushi film 539 s
+sushi film 531 s
 frame 400 of 456
 frame 450 of 456
 done /home/runner/work/ugc-factory/ugc-factory/out/chalk.mp4 15.2 s
-chalk film 540 s
+chalk film 526 s
