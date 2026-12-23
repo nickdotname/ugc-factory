@@ -10,4 +10,11 @@ for l in open('redo.txt'):
         del d['takes'][k]
         with open(f, 'w', encoding='utf-8') as fh: json.dump(d, fh, ensure_ascii=False)
         packs.append(p) if p not in packs else None
+import glob, re
+for f in sorted(glob.glob(B + 'mind-*.json')):                 # read before numbers were given as words
+    with open(f, encoding='utf-8') as fh: d = json.load(fh)
+    old = [k for k, t in d['takes'].items() if re.search(r'\d', t['text']) and not t.get('aloud') and 'seed' not in t]
+    if old:
+        for k in old: del d['takes'][k]
+        with open(f, 'w', encoding='utf-8') as fh: json.dump(d, fh, ensure_ascii=False)
 print(' '.join(packs))
