@@ -1,6 +1,10 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (05:43, Dylan: "yes yes yes"): **@zoom.into.art is the lyric films' page**: one a day, regular posts, each once, plus one painting game (artplay). seek and detail paused, posts a day 4 -> 2. Hair, manuscript, banknote, neon, bakery, vase, oil and woodblock are live; stained glass waits for his yes. The name stays; he changes the bio and picture.
+- 2026-12-23: `gags` verse **glass** (Myth of Sisyphus 0:56): a cathedral whose stained glass acts out the verse, engine studio/gags_glass.py. `live: false` until Dylan has seen it. [[styles]]
+- 2026-12-23 (05:19, Dylan: "I kinda would rather them be up on an account (not trial reels) but not close quarters and figure out something else to post to close quarters"): the lyric films (`gags`) and `rhymes` leave @close__quarters before any was posted; the page runs the breakdown meanwhile. The films wait for a page of their own, as regular posts.
+- 2026-12-23: `gags` verse **woodblock** (Talk 1:45): a woodblock print that comes alive, engine studio/gags_woodblock.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-23 (05:15): `import nightly` now refuses instead of starting the whole night.
 - 2026-12-23: **dylancantor23, `songcity` live** (Dylan saw Talk as a city: fine to post; [[styles]]), 1 a night as trial reels in `producer`'s place (per_night 0, its quota slot given over); posts a day unchanged: a song's Ableton session as a 3D city, a building a track, a window a hit, its quarters lit as their stems come in. Talk, Hair of the Dog, Prologue and Fixation have what it needs.
 - 2026-12-23 (04:53, Dylan: "these are fine to post but let's not continue to make animated versions of the notes pages and instead prioritize other accounts"): **live**: the bakery verse (Fixation) on @close__quarters. The four finished `ride` videos post once each by hand (post_file.yml); #584 is closed and no more are made: no more animated formats for the four notes pages.
@@ -9,6 +13,7 @@ Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-23 (04:40): retro `claw` failed the night on Notta Problem s06 (the song's counted beats stop at 88 s): the grid now moves back to where beats exist. The birth flower left cover_ascii's fixed mix, or it would come back every night.
 - 2026-12-23: `gags` verse **oil** (Prologue 1:27): living oil paint, some twenty thousand strokes a frame with real relief, engine studio/gags_oil.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (23:58, Dylan: "yes you can post these whenever"): **live**: the neon verse (Prologue) on @close__quarters, posted once.
+- 2026-12-22 (night): `gags` verse **vase** (Suspended 0:50): a Greek vase that comes alive as the camera goes round it, engine studio/gags_vase.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (23:31, Dylan: "yes and yes"): **live**: the banknote verse (Won't Be the Same Again) on @close__quarters and the L train (`held`) on nyc.daily.aesthetic, each posted once.
 - 2026-12-22 (night): **`mazedash`** for algorithm.races (paused, samples made): `race`'s mazes as bodies that run, with lava, a crown and a photo finish. Loops with a headline turn into frame 0 along an edge instead of dissolving (`studio/loopend.py`); tinycode has its picture on frame 0. [[styles]]
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.

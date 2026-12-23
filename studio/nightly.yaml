@@ -126,8 +126,8 @@ targets:
     per_night: 1
     join: 20                # it takes its own 15-25 s of whole bars from where the stretch starts
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/gags_video.py, verses in studio/gags.json): a verse as staged cartoon jokes, one a
-    style: gags               # phrase. Dylan: "this type of content should be on close quarters and I can keep the DAW stuff". Each verse posts once.
-    per_night: 1
+    style: gags               # phrase. Each verse posts once. 0 on this page since 2026-12-23 (Dylan: "I kinda would rather them be up on an
+    per_night: 0              # account (not trial reels) but not close quarters"): the films wait for their own page (studio/gags.json)
     trial: true
     join: 20
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/clones_video.py): the band's dance footage on the breakdown's structure:
@@ -139,7 +139,7 @@ targets:
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/rhymes_video.py): a verse on one page, every rhyme struck in the colour
     style: rhymes             # of its sound, the rhyme scheme left standing at the end. Seven verses, six songs.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
-    per_night: 1
+    per_night: 0              # 2026-12-23: with the lyric films, to their own page
     join: 20
     trial: true
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
@@ -470,6 +470,11 @@ targets:
     experiment: true
     per_night: 1
     join: 18
+  - campaign: museum_zoom     # @zoom.into.art, 2026-12-23 (Dylan: "maybe we should do zoom into art"): the lyric films, a verse of our songs acted out in
+    style: gags               # one hand-made material each (studio/gags.json: oil paint, stained glass, woodblock, a Greek vase, banknote, neon...). One a
+    per_night: 1              # day, each posts once, always a regular post ("not trial reels")
+    trial_share: 0
+    join: 20
   - campaign: museum_zoom     # studio/flight_video.py: a painting cut into planes, one unbroken camera path, a bird leading (review 2026-12-21)
     style: flight
     paused: true               # until Dylan has seen a sample; one painting so far (Bruegel's Hunters), so at most one a week until there are more
@@ -479,11 +484,12 @@ targets:
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
     experiment: true
+    paused: true               # 2026-12-23: the page is the lyric films and one painting game a day; its stock fills a day without a film
     per_night: 1
     join: 18
   - campaign: museum_zoom     # studio/seek_video.py: three things to find in one crowded painting while the camera crosses it once a round
     style: seek
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
+    paused: true   # 2026-12-23: the page is the lyric films and one painting game a day; live 12-22 to 12-23
     experiment: true
     per_night: 1
     join: 24
@@ -1145,7 +1151,7 @@ targets:
     join: 12
   - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
     style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
-    per_night: 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
+    per_night: 1   # 2026-12-23: one game beside the day's lyric film. Was 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
     retire: {play: [puzzle]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
     join: 15
   - campaign: notes_date     # @situationship.notes

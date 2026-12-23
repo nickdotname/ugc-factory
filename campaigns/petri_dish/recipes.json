@@ -102,7 +102,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "endcard": [
     "on",
@@ -124,6 +125,13 @@
    "acts": [
     "one",
     "two"
+   ],
+   "stamp": [
+    "heart",
+    "star",
+    "moon",
+    "flower",
+    "paw"
    ]
   },
   "turing": {
@@ -295,6 +303,47 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "wash": {
+   "floor": [
+    "cross",
+    "fans",
+    "hexes",
+    "star",
+    "waves"
+   ],
+   "colours": [
+    "lisbon",
+    "mint",
+    "plum",
+    "terracotta"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "rink": {
+   "ice": [
+    "day",
+    "mint",
+    "night",
+    "pond",
+    "rose"
+   ],
+   "tracks": [
+    "chaos",
+    "hearts",
+    "loops"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2",
+    "3"
    ]
   }
  },
@@ -7191,6 +7240,401 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_satisfy_782351.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 782351,
+   "window": [
+    52.75,
+    66.27
+   ],
+   "plan": {
+    "material": "cocoa",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "petals",
+    "act2": null,
+    "turn_s": 3.38,
+    "disturb_at": 0.843,
+    "settle": 0.55,
+    "turns": 13.0,
+    "taken": 245086,
+    "poured": 0,
+    "seconds": 43.93,
+    "worst_at": 1.73,
+    "full_at": 40.8,
+    "hold_from": 41.93,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will it be whole again?",
+    "s_per_frame": 0.392
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "long",
+    "material": "cocoa",
+    "disturb": "scoop",
+    "pattern": "petals",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.89,
+    "bass": 0.88,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s01_satisfy_59032.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 59032,
+   "window": [
+    14.29,
+    28.14
+   ],
+   "plan": {
+    "material": "berry",
+    "bar": "comb",
+    "disturb": "poke",
+    "pattern": "star",
+    "act2": 5.758,
+    "turn_s": 6.154,
+    "disturb_at": 1.142,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 0,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.662,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "berry",
+    "disturb": "poke",
+    "pattern": "star",
+    "acts": "two",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.83,
+    "bass": 0.39,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s02_satisfy_603609.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 603609,
+   "window": [
+    53.85,
+    67.62
+   ],
+   "plan": {
+    "material": "mint",
+    "bar": "tines",
+    "disturb": "stamp",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 3.934,
+    "disturb_at": 0.616,
+    "settle": 0.525,
+    "turns": 3.5,
+    "taken": 500605,
+    "poured": 0,
+    "seconds": 13.77,
+    "worst_at": 0.63,
+    "full_at": 10.23,
+    "hold_from": 11.77,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will it be whole again?",
+    "s_per_frame": 0.601,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "mint",
+    "bar": "tines",
+    "disturb": "stamp",
+    "pattern": "rings",
+    "stamp": "paw",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.85,
+    "bass": 0.79,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s03_satisfy_108443.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 108443,
+   "window": [
+    102.19,
+    114.17
+   ],
+   "plan": {
+    "material": "berry",
+    "bar": "tines",
+    "disturb": "stamp",
+    "pattern": "rings",
+    "act2": 5.446,
+    "turn_s": 3.994,
+    "disturb_at": 1.444,
+    "settle": 0.04,
+    "turns": 2.5,
+    "taken": 498591,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.709
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "berry",
+    "bar": "tines",
+    "disturb": "stamp",
+    "pattern": "rings",
+    "stamp": "paw",
+    "acts": "two",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.82,
+    "bass": 0.76,
+    "other": 0.57
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_turing_202865.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "turing",
+   "seed": 202865,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "holes",
+    "palette": "ochre",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "full_ride",
+   "file": "full-ride_s04_sandart_890687.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "sandart",
+   "seed": 890687,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "palette": "rainbow",
+    "pitch": 64.0,
+    "drag": 58,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.339,
+    "done": 12.42,
+    "line": "",
+    "s_per_frame": 0.453,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "rainbow",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s02_sandart_581352.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "sandart",
+   "seed": 581352,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "palette": "pastel",
+    "pitch": 64.0,
+    "drag": 63,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.224,
+    "done": 8.594,
+    "line": "one comb, four strokes, every stripe bent the same way",
+    "s_per_frame": 0.475,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "pastel",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "full_ride",
+   "file": "full-ride_s01_wash_771514.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "wash",
+   "seed": 771514,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.58,
+    "land": 14.27,
+    "rows": 10,
+    "row_s": 1.47,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "cross",
+    "colours": "plum",
+    "line": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "full_ride",
+   "file": "full-ride_s03_rink_397636.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "rink",
+   "seed": 397636,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "t0": 51.26,
+    "land": 14.9,
+    "drive_px": 8613,
+    "px_s": 559,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "day",
+    "tracks": "chaos",
+    "line": "0",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -7243,14 +7687,15 @@
     "poke": 2.0
    },
    "line": {
-    "top": 2.0,
+    "top": 3.0,
     "none": 1.0
    },
    "credit": {
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "progress": {
     "counter": 1.0,
@@ -7434,7 +7879,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "endcard": [
     "on",
@@ -7456,6 +7902,13 @@
    "acts": [
     "one",
     "two"
+   ],
+   "stamp": [
+    "heart",
+    "star",
+    "moon",
+    "flower",
+    "paw"
    ]
   },
   "turing": {
@@ -7627,6 +8080,47 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "wash": {
+   "floor": [
+    "cross",
+    "fans",
+    "hexes",
+    "star",
+    "waves"
+   ],
+   "colours": [
+    "lisbon",
+    "mint",
+    "plum",
+    "terracotta"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
+  },
+  "rink": {
+   "ice": [
+    "day",
+    "mint",
+    "night",
+    "pond",
+    "rose"
+   ],
+   "tracks": [
+    "chaos",
+    "hearts",
+    "loops"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2",
+    "3"
    ]
   }
  }
