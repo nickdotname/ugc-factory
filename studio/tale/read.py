@@ -19,6 +19,7 @@ def main():
     import numpy as np, soundfile as sf, cast, eleven
     from tale import scripts as SC
     jobs = [n for n in (sys.argv[1:] or SC.S) if not fresh(n, SC.S[n])]
+    os.makedirs(os.path.join(HERE, 'reads'), exist_ok=True)
     print('characters:', {n: sum(len(t) for _w, t, _g in SC.S[n]) for n in jobs})
     for n in jobs:
         got, lines = {}, SC.S[n]
