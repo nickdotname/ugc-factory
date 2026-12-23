@@ -297,6 +297,25 @@
     "on",
     "off"
    ]
+  },
+  "unsent_her": {
+   "script": [
+    "her1",
+    "her2",
+    "her3",
+    "her4",
+    "her5"
+   ],
+   "look": [
+    "rainbow",
+    "citrus",
+    "blush",
+    "sorbet"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
   }
  },
  "nightly": [
@@ -2860,6 +2879,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_unsent_her_367172.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "unsent_her",
+   "seed": 367172,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "caption": "be honest. do i text him",
+    "page": "her",
+    "t0": 90.2995,
+    "t1": 102.26616666666666,
+    "hit": 7.192,
+    "trial": true
+   },
+   "knobs": {
+    "script": "her1",
+    "look": "blush",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2933,6 +2988,12 @@
    "scratch": {
     "on": 3.0,
     "off": 1.0
+   }
+  },
+  "unsent_her": {
+   "mode": {
+    "light": 1.0,
+    "dark": 1.0
    }
   }
  },
@@ -3144,6 +3205,25 @@
    "scratch": [
     "on",
     "off"
+   ]
+  },
+  "unsent_her": {
+   "script": [
+    "her1",
+    "her2",
+    "her3",
+    "her4",
+    "her5"
+   ],
+   "look": [
+    "rainbow",
+    "citrus",
+    "blush",
+    "sorbet"
+   ],
+   "mode": [
+    "light",
+    "dark"
    ]
   }
  }
