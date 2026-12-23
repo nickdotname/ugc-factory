@@ -1,10 +1,10 @@
-frame 0 of 438 5 s
-frame 60 of 438 87 s
-frame 120 of 438 156 s
-frame 180 of 438 215 s
-frame 240 of 438 276 s
-frame 300 of 438 339 s
-frame 360 of 438 398 s
-frame 420 of 438 466 s
-done /home/runner/work/ugc-factory/ugc-factory/out/popup.mp4 14.6 s in 498 s
-render 501 s on 4 cores
+frame 0 of 438 4 s
+frame 60 of 438 62 s
+frame 120 of 438 111 s
+frame 180 of 438 152 s
+frame 240 of 438 195 s
+frame 300 of 438 239 s
+frame 360 of 438 281 s
+frame 420 of 438 329 s
+done /home/runner/work/ugc-factory/ugc-factory/out/popup.mp4 14.6 s in 350 s
+render 352 s on 4 cores
