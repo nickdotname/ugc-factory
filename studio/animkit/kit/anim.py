@@ -10,6 +10,7 @@ From the command line:
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -92,10 +93,46 @@ def hyperframes(*args):
                           capture_output=True, text=True, errors='replace')
 
 
+def chrome():
+    return dict(os.environ, HYPERFRAMES_BROWSER_PATH=os.environ.get('HYPERFRAMES_BROWSER_PATH') or shutil.which('google-chrome') or '')
+
+
+def direct(work, out, *args):
+    """shoot.mjs: the page's frames taken by us instead of by HyperFrames (docs/brain/playbooks/direct-capture.md)"""
+    return subprocess.run(['node', str(KIT / 'shoot.mjs'), str(work), str(out), *map(str, args)], env=chrome(), capture_output=True, text=True)
+
+
+def seconds(work):
+    m = re.search(r'data-duration="([\d.]+)"', (Path(work) / 'index.html').read_text(encoding='utf-8'))
+    return float(m.group(1)) if m else 4.0
+
+
+def say(*a):
+    print(*a, flush=True)
+    if os.environ.get('CQ_SHOOT_LOG'):
+        with open(os.environ['CQ_SHOOT_LOG'], 'a') as f: print(*a, file=f)      # the styles' own scripts keep only the end of what is printed here
+
+
+def compare(work, times, theirs):
+    """CQ_SHOOT_CHECK=1 beside --snap / --frames: the same moments through shoot.mjs, how far apart the two pictures are, and
+    what a frame costs. A style may switch (CQ_DIRECT) when every moment is under 2."""
+    from PIL import Image, ImageChops, ImageStat
+    mine = Path(work) / 'direct'; r = direct(work, mine, '--at', ','.join(f'{t:g}' for t in times), '--dur', seconds(work)); say('direct:', (r.stdout + r.stderr).strip()[-300:])
+    for t, a, b in zip(sorted(times), theirs, sorted(mine.glob('frame-*.png'), key=lambda f: float(f.stem.split('-')[2]))):
+        x, y = Image.open(a).convert('RGB').resize((270, 480)), Image.open(b).convert('RGB').resize((270, 480)); say(f'direct: at {t:g} s the pictures differ by {sum(ImageStat.Stat(ImageChops.difference(x, y)).mean) / 3:.2f} of 255')
+        shutil.copy(b, Path(a).with_name(Path(a).stem + '-direct.png'))
+    say('direct:', direct(work, '-', '--time', 40, '--dur', seconds(work)).stdout.strip())
+
+
 def render(work, out):
     out = Path(out)
     if out.exists():
         out.unlink()
+    if os.environ.get('CQ_DIRECT') == '1':
+        r = direct(work, out, '--dur', seconds(work), '--fps', FPS)
+        if out.exists() and r.returncode == 0:
+            return print(r.stdout.strip().splitlines()[-1])
+        print('the direct capture failed, HyperFrames draws it:', r.stderr.strip()[-400:], file=sys.stderr)
     print(f'rendering {out.name} ...', flush=True)
     r = hyperframes('render', work, '-o', out, '--fps', FPS, '-q', 'high', *(['-w', os.environ['CQ_WORKERS']] if os.environ.get('CQ_WORKERS') else []))      # CQ_WORKERS: how many Chromes, when auto is wrong for a page
     if not out.exists():
@@ -110,6 +147,9 @@ def snapshots(work, times, out_dir):
     if not shots:
         sys.exit(f'snapshot failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
     out_dir.mkdir(parents=True, exist_ok=True)
+    if os.environ.get('CQ_SHOOT_CHECK') == '1':
+        compare(work, times, sorted(shots, key=lambda f: int(re.search(r'\d+', f.stem).group())))
+        shots = sorted((work / 'snapshots').glob('frame-*.png'))
     for f in shots:
         shutil.copy(f, out_dir / f.name)
     print(f'wrote {len(shots)} snapshots to {out_dir}')
