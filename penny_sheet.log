@@ -1,0 +1,34 @@
+523 317 [7.200000000000006, 18.66600000000001] {'look': 'dusk'} {'steps': 28, 'every': 1, 'bar': 4, 'question': 'penny', 'a': 100000000, 'b': 134217728}
+0 15.2
+20 2.5
+60 1.7
+110 2.1
+160 2.5
+210 2.3
+250 2.8
+280 2.8
+300 3.5
+312 4.1
+330 6.0
+370 3.5
+410 3.1
+430 3.2
+448 3.5
+460 3.3
+475 3.8
+490 4.0
+520 4.4
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/try/sheet.py", line 9, in <module>
+    f=f if f>=0 else v.n+f; import time; t=time.time(); ims.append(Image.fromarray(v.picture(f))); print(f, round(time.time()-t,1), flush=True)
+                                                                                   ^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/doubling/penny.py", line 138, in picture
+    L = self.lk; o = self.scene(i); s = self.step(i); won = s >= 28; im = Image.fromarray(o); d = ImageDraw.Draw(im); pop = math.exp(-(i - self.at[s - 1]) / 4) if s else 0; dk = mix(L['line'], (0, 0, 0), .55)
+                     ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/doubling/dominoes.py", line 148, in scene
+    e, f, r, u, h = self.eye(i); foc = 1500.0; cx, cy = W / 2, 1010.0; B, C, kd, S, Sc, Cn, Cc = self.solids(i); d = lambda p: np.maximum(np.linalg.norm(p - e, axis=1), 1e-9)
+                    ^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/doubling/penny.py", line 55, in eye
+    x, y, z, dist, az, el = self.cam[i]; look = np.array([x, y, z]); a, e_ = math.radians(az), math.radians(el); e = look + dist * np.array([-math.cos(a) * math.cos(e_), -math.sin(a) * math.cos(e_), math.sin(e_)]); e[2] = max(e[2], .06 * dist if i > self.gone else TABLE + .02); jolt = 0.0
+                            ~~~~~~~~^^^
+IndexError: index 550 is out of bounds for axis 0 with size 523
