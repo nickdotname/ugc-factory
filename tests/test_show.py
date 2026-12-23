@@ -1,0 +1,63 @@
+"""The show (@the.loose.change): what an episode in studio/show/episodes.py has to hold before it is read or drawn."""
+import json, os, re, sys
+
+import pytest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "studio"))
+from show import episodes as EP  # noqa: E402
+
+PAGE = open(os.path.join(ROOT, "studio/animkit/skills/clay/clay.html"), encoding="utf-8").read()
+KEY = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())  # noqa: E731
+
+
+def shots(day):
+    for para in EP.E[day]:
+        if para[0] == "song":
+            for _, x in para[2] if isinstance(para[2], list) else [(0, para[2])]:
+                yield None, x
+        else:
+            yield from para
+
+
+@pytest.mark.parametrize("day", sorted(EP.E))
+def test_an_episode_is_whole(day):
+    votes = [x["vote"] for _, x in shots(day) if "vote" in x]
+    assert votes == ["A", "B", "how"] and len(EP.VOTE[day]) == 2
+    moments = {m["id"]: m["slug"] for m in json.load(open(os.path.join(ROOT, "studio/punchlines.json"), encoding="utf-8"))["moments"]}
+    songs = [para for para in EP.E[day] if para[0] == "song"]
+    assert len(songs) == 1 and all(i in moments for i in songs[0][1])
+    words = sum(len(line.split()) for line, _ in shots(day) if line)
+    assert 180 <= words <= 235, "about a minute of telling"
+
+
+@pytest.mark.parametrize("day", sorted(EP.E))
+def test_every_cue_is_a_word_of_its_line(day):
+    for line, x in shots(day):
+        if line is None:
+            continue
+        said = {KEY(w) for w in line.replace("-", " ").replace("{n}", "{n}").split()}
+        cues = [x["stamp"][2]] if "stamp" in x else []
+        cues += x.get("cues", []) + [c for _, _, c in x.get("dm", [])] + ([x["count"]] if "count" in x else [])
+        for c in cues:
+            if isinstance(c, str):
+                assert KEY(c) in said, (line, c)
+
+
+@pytest.mark.parametrize("day", sorted(EP.E))
+def test_the_page_can_draw_every_shot(day):
+    for _, x in shots(day):
+        if "prop" in x:
+            assert "k === '%s'" % x["prop"].split(":")[0] in PAGE, x["prop"]
+        if "cam" in x:
+            assert re.search(r"\b%s: \[\[" % x["cam"], PAGE), x["cam"]
+        for who, (act, *_) in (x.get("cast") or {}).items():
+            assert who in ("red", "blue", "gary") and "a === '%s'" % act in PAGE, act
+
+
+def test_the_day_opens_on_the_count_it_was_left_at():
+    import show_video as SV
+    SV.DAY = 2
+    assert SV.fill("{m}", 340) == str(EP.WAS[2])
+    SV.DAY = 1
+    assert SV.fill("{m}", 312) == "311"

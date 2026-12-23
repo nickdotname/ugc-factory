@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **the show, day 2** (@the.loose.change, due 12-24 01:00Z): Day 1's comments held one vote, for Gary on the next song, so Gary sings Silver and Gold; only dogs hear the high note. New: twelve clay dogs, his gold microphone, a singing mouth that follows the song's words; the page now says "vote A or B in the comments" (there is no poll on a reel posted by the API). An episode is read and drawn on GitHub now: workflow **show day**. tests/test_show.py. [[styles]]
 - 2026-12-23: **retro.vibes.arcade `jump` is live** (Dylan saw the sample: "looking good"): an original game, every jump 10x higher, out through the sky and back. One a day in one of `arcade3d`'s two slots (its median was 39 views, the page's lowest); posts a day stay 7. Four starting places and three things to find out of bounds, so no two nights look alike. [[styles]]
 - 2026-12-23: `carts` (retro.vibes.arcade, **paused** until Dylan has seen the samples): six invented 2D games, each from another machine with its own size, palette and joke (parallel parking in vector lines, a fitted sheet in one bit, a fridge text adventure, hot sand, one more lane, please hold). [[styles]]
 - 2026-12-23 (Dylan: "the still ones are also fine to post. We'll just test out the different ones"): `doubling` posts sand and blocks in two takes, `still` (as before #620) and `flying`, half and half by `dice`; one question for the rest rule, posts a day unchanged. Decide at about 6 posts of each ([[learning]]).
