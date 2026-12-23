@@ -1,0 +1,32 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ ok trip-casket        942fe4f02c7e narrator n  8  heard 1.00  0.25 s/word  hole 0.06  -15.9 dB  
+ ok trip-casket        3dfeca92f8c4 woman    n  6  heard 1.00  0.26 s/word  hole 0.24  -20.4 dB  
+ ok trip-casket        3e10f5439812 narrator n 24  heard 1.00  0.26 s/word  hole 0.22  -15.2 dB  
+ ok trip-casket        ac2f78eecc49 woman    n  6  heard 1.00  0.26 s/word  hole 0.10  -21.8 dB  
+ ok trip-casket        6afc042264d6 narrator n  4  heard 1.00  0.30 s/word  hole 0.06  -15.6 dB  
+ ok trip-gone          d517203f87d6 narrator n  8  heard 1.00  0.27 s/word  hole 0.08  -16.2 dB  
+ ok trip-gone          d3ff287ecb63 woman    n  6  heard 1.00  0.29 s/word  hole 0.10  -22.4 dB  
+ ok trip-gone          87e6d9de1202 narrator n 22  heard 1.00  0.25 s/word  hole 0.26  -15.2 dB  
+ ok trip-gone          45a5d760718d woman    n  6  heard 1.00  0.22 s/word  hole 0.10  -22.1 dB  
+ ok trip-gone          9c8a4d819392 narrator n  6  heard 1.00  0.19 s/word  hole 0.10  -15.0 dB  
+ ok trip-hymn          2bea2ce019b3 narrator n  8  heard 1.00  0.25 s/word  hole 0.06  -16.1 dB  
+ ok trip-hymn          bf3648d6e9a7 woman    n  6  heard 1.00  0.39 s/word  hole 0.22  -20.3 dB  
+ ok trip-hymn          c4ea1d340ad1 narrator n 25  heard 1.00  0.28 s/word  hole 0.20  -15.0 dB  
+ ok trip-hymn          ef36b1607459 woman    n  5  heard 0.96  0.30 s/word  hole 0.04  -22.4 dB    | that was eleven verses, honey.  | That was 11 versus, honey.
+ ok trip-hymn          1817f58bb9e7 narrator n  6  heard 1.00  0.26 s/word  hole 0.06  -16.7 dB  
+ ok trip-question14    2b182443fed3 narrator n  8  heard 1.00  0.28 s/word  hole 0.04  -15.5 dB  
+ ok trip-question14    4c6c115398a6 elder    n  5  heard 1.00  0.24 s/word  hole 0.06  -22.2 dB  
+BAD trip-question14    aa2b6a939e72 narrator n 24  heard 1.00  0.28 s/word  hole 0.16  -16.2 dB  clipped
+ ok trip-question14    5139a8ff4202 elder    n  3  heard 1.00  0.50 s/word  hole 0.06  -23.4 dB  
+ ok trip-question14    e07d32f1bed8 narrator n  3  heard 1.00  0.37 s/word  hole 0.04  -15.2 dB  
+ ok trip-replay        3f605afb8f82 narrator n  6  heard 1.00  0.26 s/word  hole 0.14  -15.4 dB  
+ ok trip-replay        7ca7e69633d2 woman    n  5  heard 1.00  0.33 s/word  hole 0.04  -21.7 dB  
+ ok trip-replay        05054ddf0da3 narrator n 26  heard 0.98  0.26 s/word  hole 0.28  -15.0 dB    | you asked me that. four times. same lilies. same cough. it restarts when somebody says the word. nobody can say goodbye. how about... see you later?  | You asked me that four times, same lily, same cough. It restarts when somebody says the word, nobody can say goodbye. How about, see you later?
+ ok trip-replay        d231068e5121 woman    n  3  heard 1.00  0.58 s/word  hole 0.46  -19.3 dB  
+ ok trip-replay        41cfba544be9 narrator n  5  heard 1.00  0.32 s/word  hole 0.16  -16.8 dB  
+ ok trip-slides        1a63568cc899 narrator n  8  heard 1.00  0.27 s/word  hole 0.06  -16.4 dB  
+ ok trip-slides        8726e15c55e9 elder    n  3  heard 1.00  0.30 s/word  hole 0.12  -23.6 dB  
+ ok trip-slides        f601b7fb4d0a narrator n 24  heard 1.00  0.29 s/word  hole 0.14  -16.1 dB  
+ ok trip-slides        90faad471174 elder    n  6  heard 1.00  0.33 s/word  hole 0.52  -23.2 dB  
+ ok trip-slides        ad37d61a2b3f narrator n  5  heard 1.00  0.26 s/word  hole 0.10  -16.8 dB  
+1 to look at
