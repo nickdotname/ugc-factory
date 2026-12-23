@@ -1,4 +1,44 @@
-450 / 695
-600 / 695
-done /home/runner/work/ugc-factory/ugc-factory/out/fridge.mp4 {'play': 'fridge'} 23.2 s
-fridge 10.26s
+300 / 529
+450 / 529
+done /home/runner/work/ugc-factory/ugc-factory/out/reply.mp4 {'play': 'reply'} 17.6 s
+reply 18.68s
+450 / 614
+600 / 614
+done /home/runner/work/ugc-factory/ugc-factory/out/heat.mp4 {'play': 'heat'} 20.5 s
+heat 24.02s
+450 / 655
+600 / 655
+done /home/runner/work/ugc-factory/ugc-factory/out/ill.mp4 {'play': 'store'} 21.8 s
+ill 17.86s
+300 / 585
+450 / 585
+done /home/runner/work/ugc-factory/ugc-factory/out/tore.mp4 {'play': 'store'} 19.5 s
+tore 15.90s
+300 / 507
+450 / 507
+done /home/runner/work/ugc-factory/ugc-factory/out/rip.mp4 {'play': 'store'} 16.9 s
+rip 13.93s
+300 / 514
+450 / 514
+done /home/runner/work/ugc-factory/ugc-factory/out/alls.mp4 {'play': 'store'} 17.1 s
+alls 14.47s
+300 / 590
+450 / 590
+done /home/runner/work/ugc-factory/ugc-factory/out/ark.mp4 {'play': 'store'} 19.7 s
+ark 16.52s
+300 / 585
+450 / 585
+done /home/runner/work/ugc-factory/ugc-factory/out/and.mp4 {'play': 'store'} 19.5 s
+and 16.30s
+300 / 507
+450 / 507
+done /home/runner/work/ugc-factory/ugc-factory/out/ane.mp4 {'play': 'store'} 16.9 s
+ane 14.38s
+300 / 514
+450 / 514
+done /home/runner/work/ugc-factory/ugc-factory/out/old.mp4 {'play': 'store'} 17.1 s
+old 14.47s
+450 / 631
+600 / 631
+done /home/runner/work/ugc-factory/ugc-factory/out/ridge.mp4 {'play': 'store'} 21.0 s
+ridge 17.27s
