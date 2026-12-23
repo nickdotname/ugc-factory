@@ -5057,6 +5057,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_bauhaus_900825.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "bauhaus",
+   "seed": 900825,
+   "window": [
+    26.09,
+    34.54
+   ],
+   "plan": {
+    "look": "pack",
+    "palette": "bauhaus",
+    "chars": 126,
+    "lines": 4,
+    "beats": [
+     0.909,
+     20.789
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "pack",
+    "palette": "bauhaus",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.91,
+    "bass": 0.93,
+    "other": 0.19
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
