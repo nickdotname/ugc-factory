@@ -71,7 +71,7 @@ def noises(k, rng, n):
         w = np.clip(1 - np.abs(lf - np.log2(BANDS[b])), 0, 1); w = np.sin(np.pi / 2 * w); w = np.where((b == 0) & (F < 63), np.clip((F - 25) / 30, 0, 1), w); w = np.where((b == 7) & (F > 8000), 1.0, w)
         for s in range(k):
             q = [np.fft.irfft(np.fft.rfft(rng.normal(size=n)) * w, n) for _ in range(3)]; c = ALIKE[b]                       # low notes reach both ears alike
-            for e in (0, 1): x = c * q[2] + math.sqrt(1 - c * c) * q[e]; out[s, e, b] = x / np.sqrt((x ** 2).mean())
+            for e in (0, 1): x = c * q[2] + math.sqrt(1 - c * c) * q[e]; out[s, e, b] = x                 # white noise cut into octaves, so that energy per hertz matches the straight sound's
     return out
 
 

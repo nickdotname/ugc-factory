@@ -25,7 +25,7 @@ def thud(f=95, d=26, noise=.4, seed=5, L=.35):
 
 def feeds(R, y, drums, rng):
     n = len(y); hp = signal.butter(4, 80, 'high', fs=SR, output='sos'); lp = signal.butter(4, 105, 'low', fs=SR, output='sos'); m = y.mean(1); ref = np.sqrt((y ** 2).mean()) + 1e-9; sub = signal.sosfilt(lp, m); mid = signal.sosfilt(signal.butter(2, [90, 420], 'band', fs=SR, output='sos'), np.tanh(sub / ref * 1.6) * ref)      # what the subs do to a small speaker: their own overtones
-    f = dict(L=signal.sosfilt(hp, y[:, 0]), R=signal.sosfilt(hp, y[:, 1]), mono=signal.sosfilt(hp, m), sub=sub * .62 + mid * .30, drums=drums * 1.4)
+    f = dict(L=signal.sosfilt(hp, y[:, 0]), R=signal.sosfilt(hp, y[:, 1]), mono=signal.sosfilt(hp, m), sub=sub * 1.1 + mid * .45, drums=drums * 1.4)
     dur = n / SR; at = [R.at[1] * R.dur + .1, R.at[2] * R.dur + .55 * (R.at[3] - R.at[2]) * R.dur][R.name == 'flats':]
     for k in (0, 1): f['crowd%d' % k] = ref * (1.0 * hear.voices(dur, np.random.default_rng(20 + k)) + 9 * hear.cheer(dur, at, np.random.default_rng(30 + k)))
     return f
