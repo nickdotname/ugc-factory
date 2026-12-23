@@ -105,14 +105,8 @@ def road(s, t, q):
     b = math.floor(cam.at[0] / 2.6)
     for i in range(b - 2, b + 3): tree(s, T(i * 2.6 + .9 * math.sin(i * 5), -.05, -1.55 + .4 * math.sin(i * 3)) @ R(0, 0, .05 * math.sin(t * 5 + i)), 1.5 + .5 * math.sin(i * 7.7), ('#3f6b4c', '#2f6b66', '#5b7a45')[i % 3])
     yarn(s, [(cam.at[0] + e, .03 + .03 * math.sin((cam.at[0] + e) * 2), 1.45 + .22 * math.sin((round(cam.at[0]) + e) * 1.3)) for e in np.arange(-4, 5.1, 1.)], .065)
-    # the moon is a button until it is unpicked; what comes up instead of the sun is the calendar
+    # the moon is a button until it is unpicked; the morning after it is all hearts
     my = 4.05 - 9 * max(0, q - w(8)) ** 2 * 3; s.draw(button(), T(cam.at[0] - 1.25, my, -1.9) @ R(0, 0, q * .6 + 6 * max(0, q - w(8))) @ S(.48), kind=HARD, tint='#efe3c2', glow=.25 * (1 - dawn))
-    sun = back(ramp(q, w(9) - .2, w(9) + .1)); SM = T(cam.at[0] + 1.35, mix(.6, 3.95, sun), -1.75)
-    if sun > 0:
-        CM = SM @ R(0, -.12, .10 * math.sin(q * 11)) @ S(1.12); s.draw(once('page', lambda: pillow([(-.72, -.8), (.72, -.8), (.72, .75), (-.72, .75)], .05, .08)), CM, kind=FELT, tint=CREAM); s.draw(once('pageh', lambda: pillow([(-.75, .42), (.75, .42), (.75, .82), (-.75, .82)], .06, .08)), CM @ T(0, 0, .05), tint=RED)
-        for j in (-1, 1): s.draw(once('ringc', lambda: tube(np.stack([0 * np.linspace(0, 1, 20), .13 * np.cos(np.linspace(0, 6.3, 20)), .13 * np.sin(np.linspace(0, 6.3, 20))], 1), .03, n=9)), CM @ T(j * .38, .84, .06), kind=HARD, tint=GOLD)
-        for i in range(15): s.draw(once('dayb', lambda: ball(.055, sz=.6, n=12, m=8)), CM @ T(-.52 + .26 * (i % 5), .24 - .30 * (i // 5), .07), kind=FELT, tint='#8a97a8', fuzz=())
-        hb = back(ramp(q, w(8), w(8) + .16)); s.draw(once('bigheart', lambda: pillow(heart_(.5), .10, .16)), CM @ T(.0, -.10, .12) @ R(0, 0, .12 * math.sin(q * 16)) @ S(max(.01, hb) * (1 + .12 * math.sin(q * 24))), tint=RED)                     # the next date, ringed with a heart
     sq = shake(q, .72, .16, .5, 5); M = T(x, 0, 0) @ S(1 + sq, 1 - sq, 1); v = 1. if q < .62 else .15 if q < 1.02 else 1.; B = cab(s, M @ S(1.12), q, v); talk = lambda k: ('talk', 'oh', 'smile', 'o')[int(q * 15 + k) % 4]
     if q < 1.02:
         ph = q * 15.5; up_ = abs(math.sin(ph)); run = 1 - ramp(q, .72, .9); st = lambda e: (.42 * math.sin(ph + e) * run + (.2 if e else -.2), .30 * max(0, math.cos(ph + e)) * run, .1)
@@ -278,10 +272,10 @@ def homeward(s, t, q):
 
 def roost(s, t, q):
     """While you're just tryna get laid: 8.28 .. 9.84. You: some other fellow, under a hen. He runs through behind with the girl and the house."""
-    L_ = w(41); push = ease(ramp(t, 8.3, L_ - .05)); pull = back(ramp(t, L_ - .05, L_ + .2)); cam = Cam((-.9 + 1.5 * push, 2.2, 8.3 - 1.7 * push + 1.7 * pull), (0, 2.05 - .1 * push + .1 * pull + shake(t, L_, .12, .4, 7), 0), 38, roll=.05 - .1 * push); wall(s, cam, lambda X, Y: np.where((X % 9 < 1)[:, None], L('#4a2a1c'), np.where(((X // 9) % 2 == 0)[:, None], L('#8a5233'), L('#7a4629'))), g=.16); ground(s, cam, '#d9a85a')
+    L_ = w(41); push = ease(ramp(t, 8.3, L_ - .05)); pull = back(ramp(t, L_ - .05, L_ + .2)); cam = Cam((-.9 + 1.5 * push, 2.2, 8.3 - 1.7 * push + 1.7 * pull), (0, 2.05 - .1 * push + .28 * pull + shake(t, L_, .12, .4, 7), 0), 38, roll=.05 - .1 * push); wall(s, cam, lambda X, Y: np.where((X % 9 < 1)[:, None], L('#4a2a1c'), np.where(((X // 9) % 2 == 0)[:, None], L('#8a5233'), L('#7a4629'))), g=.16); ground(s, cam, '#d9a85a')
     for j in (-1, 1): s.draw(once('post', lambda: lathe([(.02, 0), (.2, .0), (.2, 5.4), (.02, 5.41)], n=20)), T(j * 2.3, 0, -1.2), tint='#5a341c')
     s.draw(once('lampc', lambda: lathe([(.02, .5), (.1, .45), (.42, .1), (.45, 0), (.38, .02), (.02, .3)], n=30)), T(1.55, 4.25, -.4) @ R(0, 0, .15 * math.sin(q * 5)), tint=RED); s.draw(ball(.17), T(1.55, 4.22, -.4), kind=HARD, tint='#ffe9a8', glow=2.)
-    st = ramp(q, 8.4, L_ - .06); up = out(ramp(q, L_ - .06, L_ + .12), 2) - ramp(q, L_ + .25, L_ + .6) ** 2 * .35; tr = .04 * math.sin(q * 70) * st * (1 - ramp(q, L_, L_ + .05)); sq = .26 * st * (1 - ramp(q, L_ - .06, L_)) - .16 * shake(q, L_, 1., .4, 3); y = 1.32 + 1.5 * up
+    st = ramp(q, 8.4, L_ - .06); up = out(ramp(q, L_ - .06, L_ + .12), 2) - ramp(q, L_ + .25, L_ + .6) ** 2 * .35; tr = .04 * math.sin(q * 70) * st * (1 - ramp(q, L_, L_ + .05)); sq = .26 * st * (1 - ramp(q, L_ - .06, L_)) - .16 * shake(q, L_, 1., .4, 3); y = 1.32 + 1.05 * up
     nest = once('nest', lambda: merge([(tint(tube(np.stack([(1.28 + .06 * math.sin(i * 3)) * np.cos(np.linspace(0, 6.4, 50)), .12 + .075 * i + .06 * np.sin(np.linspace(0, 19, 50) + i * 2), (1.05 + .05 * math.cos(i * 2)) * np.sin(np.linspace(0, 6.4, 50))], 1), .10, n=9, ply=3), ('#d9a24a', '#c98a35', '#e8bd6a')[i % 3]), np.eye(4)) for i in range(8)])); G_ = T(.42, 0, 0) @ S(.90); s.draw(nest, G_ @ T(0, 0, .2), kind=YARN, fuzz=(420., .2))
     M = G_ @ T(tr, y, .1) @ S(1.12 * (1 + sq * .7), 1.12 * (1 - sq), 1.12 * (1 + sq * .5)); s.draw(ball(.98, sy=.86, sz=.85, n=52, m=30), M, tint=CREAM); s.draw(once('tail', lambda: merge([(pillow(oval(0, .45, .2, .5), .06, .09), R(0, 0, -.5 - .35 * i)) for i in range(3)])), M @ T(.55, .35, -.3), kind=FELT, tint=RED)
     flap = 1.1 * math.sin(q * 50) * up + .25 * st * math.sin(q * 30)
@@ -303,20 +297,20 @@ def roost(s, t, q):
     if not got and q > 8.4:
         for i in range(4): a = (q * 1.9 + i * .25) % 1; s.draw(once('lheart', lambda: pillow(heart_(.17), .05, .08)), HD @ T((-1 if i % 2 else 1) * (.62 + .3 * a), .2 + .9 * a, .35) @ R(0, 0, .3 * math.sin(q * 9 + i)) @ S(.4 + .9 * math.sin(a * 3.14)), kind=FELT, tint=RED)
     if q > L_ - .05:                                                                                                       # the egg, and on whom
-        f = ramp(q, L_ - .05, hit); ey = mix(1.55, .80, f ** 2); E = HD @ T(0, ey, 0) @ S(.62)
+        f = ramp(q, L_ - .05, hit); ey = mix(1.45, .80, f ** 2); E = HD @ T(0, ey, 0) @ S(.62)
         if not got: s.draw(once('eggw', lambda: ball(.62, sy=1.28, n=40, m=26)), E, kind=FELT, tint='#f7ecd6')
         else:
             dr = out(ramp(q, hit, hit + .3)); s.draw(once('white2', lambda: onto(pillow(np.stack([(.40 + .10 * np.cos(np.linspace(0, 6.283, 90) * 6)) * np.cos(np.linspace(0, 6.283, 90)), (.40 + .10 * np.cos(np.linspace(0, 6.283, 90) * 6)) * np.sin(np.linspace(0, 6.283, 90))], 1), .05, .07), .62, 0, 0, .0)), HD @ T(0, .24, .06) @ S(.8 + .5 * dr, 1., .8 + .5 * dr) @ R(-1.15), kind=FELT, tint='#fffaf0'); s.draw(ball(.21, sy=.75, n=24, m=14), HD @ T(0, .84 - .04 * dr, .22), kind=SATIN, tint='#f0a020', glow=.08)
             for j in (-1, 1): s.draw(once('shell', lambda: lathe([(.02, -.62), (.32, -.55), (.56, -.3), (.62, -.05), (.60, 0)], n=36)), HD @ T(j * (.45 + .75 * dr), .95 + .5 * math.sin(dr * 2.6) - .5 * dr, .15) @ R(0, 0, -j * (.8 + 1.4 * dr)) @ S(.5), kind=FELT, tint='#f7ecd6')
         for i in range(12): v = q - L_; an = i * .5236; s.draw(once('fea', lambda: pillow(oval(0, 0, .06, .19, 20), .02, .04)), G_ @ T(1.9 * math.cos(an) * out(v * 2), 2.0 + 1.4 * math.sin(an) * out(v * 2) - .8 * v, 1.2) @ R(.5 * math.sin(v * 9 + i), .5 * math.cos(v * 7 + i), an + v * 6), kind=FELT, tint=(CREAM, '#f3d9b0')[i % 2])
-    plush(s, 'LAID', T(*cam.at_px(495, 1580, 4.6)) @ cam.face(), q, [L_ - .05 + .035 * i for i in range(4)], 235 * cam.px(4.6), col=(RED, GOLD), seam='#4a2418', drop=1.4)
+    plush(s, 'LAID', T(*cam.at_px(495, 1650, 4.6)) @ cam.face(), q, [L_ - .05 + .035 * i for i in range(4)], 200 * cam.px(4.6), col=(RED, GOLD), seam='#4a2418', drop=1.4)
     cap(s, cam, t, 36, 38, 320, 108); cap(s, cam, t, 38, 41, 450, 104) if t > w(38) - .12 else None; return cam, dict(points=(((1.5, 3.9, .6), (1.3, .75, .3), 3.),), key_col=(1.7, 1.4, 1.05))
 
 
 def nothing(s, t, q):
     """Yeah I'm talking out of nothing: 9.84 .. 11.36. A speech bubble knitted from thin air, by nobody, with nothing in it."""
     o_, z_ = w(45), w(47) + .02; k = ramp(t, 9.84, 11.4); pp = back(ramp(t, z_ - .03, z_ + .2)); cam = Cam((-1.3 + 2.3 * k, 1.9 + .3 * k, 9.2 - 1.3 * ease(ramp(t, 9.84, 10.9)) + .7 * pp), (.05, 2.1 + shake(t, o_, .05) + shake(t, z_, .13), 0), 38, roll=.05 - .1 * k); popd = q >= z_; v = q - z_
-    wall(s, cam, lambda X, Y: np.where((((X + 5 * ((Y // 8) % 2)) % 10 < 2) & (Y % 8 < 2))[:, None], L('#f7e6d4'), np.where(((X + Y) % 2 == 0)[:, None], L('#d9707c'), L('#d26672'))), g=.17); ground(s, cam, '#f0dcc4')
+    wall(s, cam, lambda X, Y: flakes(X, Y, np.where(((X + Y) % 2 == 0)[:, None], L('#d9707c'), L('#d26672')), L('#f2b9b4'), 13), g=.17); ground(s, cam, '#f0dcc4')
     s.draw(once('crate', lambda: pillow([(-.78, 0), (.78, 0), (.78, .62), (-.78, .62)], .35, .12, back=1.)), T(-1.0, .0, .25), tint='#b9783f')
     for i in range(3): s.draw(once('slat', lambda: tube([(-.80, 0, 0), (0, .01, .02), (.80, 0, 0)], .05, n=9, ply=3)), T(-1.0, .12 + .2 * i, .66), kind=YARN, tint='#8a4f28')
     say = 0 if popd else max(0, math.sin(q * 24)); D = T(-1.0, .62, .25) @ R(0, .42 * (1 - ramp(q, z_, z_ + .15)), .05 * math.sin(q * 12)); g_ = math.sin(q * 15); up = back(ramp(q, z_, z_ + .15))
@@ -327,15 +321,15 @@ def nothing(s, t, q):
         e = (BM @ np.array([rim[-1][0] * sz, rim[-1][1] * sz, .2, 1]))[:3]; cl = .35 * math.sin(q * 48)                                       # two needles at it, and nobody holding them
         if q < 10.62: [pin(s, tuple(e), tuple(e + np.array([j * (.75 + .1 * cl), 1.0 - .35 * j * cl, .55])), r=.045, knob=GOLD) for j in (-1, 1)]
         if q < o_ - .05: [s.draw(button(2), BM @ T(-.48 + .48 * i, .02 + .14 * max(0, math.sin(q * 17 - i * 1.1)), .26) @ S(.15 * gr), kind=HARD, tint=INK) for i in range(3)]
-        for wd, x_, at_ in (('OUT', -.36, o_), ('OF', .56, w(46))): plush(s, wd, BM @ T(x_, -.24, .30), q, at_ - .05, .50, col=('#3f6f9a', '#2f6b66'), seam='#5a1f2a', drop=.25, puff=.13)
     else:                                                                                                                  # and it is gone: a rim of yarn that has lost its bubble
         for i in range(8):
             an = i * .7854 + .3; r_ = out(ramp(v, 0, .35)); c = c0 + np.array([math.cos(an) * (1.0 + 1.0 * r_), math.sin(an) * (.6 + .9 * r_) - 2.2 * v * v, .3 + .5 * r_]); s.draw(once(('scrap', i % 3), lambda: tube(np.stack([np.linspace(-.3, .3, 24), .08 * np.sin(np.linspace(0, 9 + i % 3 * 2, 24)), .05 * np.cos(np.linspace(0, 8, 24))], 1), .05, n=9, ply=3)), T(*c) @ R(0, 0, an + 5 * v * (1 if i % 2 else -1)) @ S(1 - .6 * ramp(v, .3, .6)), kind=YARN, tint=RED)
         for i in range(10): an = i * .628; s.draw(ball(.07, n=10, m=7), T(c0[0] + 1.9 * out(v * 2.2) * math.cos(an), c0[1] + 1.3 * out(v * 2.2) * math.sin(an) - 1.5 * v * v, .9), kind=FELT, tint=CREAM, fuzz=(120., .07))
+    for wd, x_, at_ in (('OUT', -.36, o_), ('OF', .54, w(46))): plush(s, wd, BM @ T(x_, -.2, .32), q, at_ - .05, .38, col=('#3f6f9a', '#2f6b66'), seam='#fff4dc' if popd else '#5a1f2a', drop=.25, puff=.13)      # the words hang on where the bubble was
     for i, x in enumerate((.72, 1.72)):                                                                          # the public has heard him before
         j_ = .22 * shake(q, z_, 1., .4, 3); hd = sheep(s, T(x, -.12 + j_ + .05 * math.sin(q * 9 + i * 2), 1.1 - .2 * i) @ R(0, -.5, .06 * math.sin(q * 6 + i)) @ S(.80), q, look=(-.6, .9) if not popd else (-.2, 1.), lid=.0 if popd else .55, mouth=.6 if popd else .1, wool=('#c9b48a', '#8dbcc4')[i], scarf=('#3f7f7a', RED)[i], ears=.5 if popd else -.3)
     cap(s, cam, t, 42, 44, 320, 108); cap(s, cam, t, 44, 45, 450, 118) if t > w(44) - .12 else None
-    plush(s, 'NOTHING', T(*cam.at_px(495, 1560, 4.8)) @ cam.face(), q, [w(47) - .05 + .03 * i for i in range(7)], 160 * cam.px(4.8), col=(CREAM, GOLD), seam='#5a1f2a', drop=.9); return cam, {}
+    plush(s, 'NOTHING', T(*cam.at_px(495, 1560, 4.8)) @ cam.face(), q, [w(47) - .05 + .03 * i for i in range(7)], 134 * cam.px(4.8), col=(CREAM, GOLD), seam='#5a1f2a', drop=.9); return cam, {}
 
 
 def sock(s, M, col, col2): s.draw(once('sock', lambda: tube(bez([(0, .62, 0), (0, .3, 0), (.02, .05, .02), (.2, -.1, .04), (.42, -.12, .05)], 7), .13, n=16)), M, tint=col); s.draw(once('sockc', lambda: tube([(0, .5, 0), (0, .6, 0), (0, .7, 0)], .15, n=16)), M, tint=col2)
@@ -367,7 +361,7 @@ def dump(s, t, q):
         if 0 < v < .8: an = i * 2.4; s.draw(button() if i % 2 else ball(.5, n=12, m=8), T(2.4 * v * math.cos(an), 1.2 + v * (4.5 + 1.5 * math.sin(an)) - 7 * v * v, .8 + 1.8 * v * math.sin(an)) @ R(v * 9, an, v * 7) @ S(.13), kind=HARD if i % 2 else FELT, tint=cols[i % 8])
     if t < w(53) - .1: cap(s, cam, t, 48, 52, 320, 100)
     else: cap(s, cam, t, 53, 56, 320, 108)
-    plush(s, 'DUMPS', T(0, .06, 1.78) @ R(-.1), q, [land - .02 + .03 * i for i in range(5)], .70 - .14 * bl, col=(GOLD, RED), seam='#2b3a44', drop=2.); lens_hat(s, cam, ease(ramp(t, 12.80, 13.02)), t); return cam, light(DAY, NIGHT, .3)
+    plush(s, 'DUMPS', T(0, .06, 1.78) @ R(-.1), q, [land - .02 + .03 * i for i in range(5)], .64 - .12 * bl, col=(GOLD, RED), seam='#2b3a44', drop=2.); lens_hat(s, cam, ease(ramp(t, 12.80, 13.02)), t); return cam, light(DAY, NIGHT, .3)
 
 
 SCENES = (road, feast, dinner, mainshow, stage_, homeward, roost, nothing, dump)
