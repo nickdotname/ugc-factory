@@ -336,7 +336,7 @@ class Video:
         shade = np.clip((620 - np.arange(620, dtype=np.float32)) / 620, 0, 1)[:, None, None] * (.30 if self.cam[i] > SKY else .12); img[:620] = (img[:620] * (1 - shade)).astype(np.uint8)
         done = i >= self.end; m = self.m; big = 'who gets out first?' if not done else NAME[self.lineup[m['rank'][0]]] + ' WINS'
         a = 0 if not done else i - self.end; col = (255, 255, 255) if not done else COL[self.lineup[m['rank'][0]]]
-        sp = self.word(big, 70 if not done else 92, col, 10); pop = 1 + (0.5 * math.exp(-a / 3.0) if done else 0.03 * float(self.kick[i])); self.put(img, cv2.resize(sp, None, fx=pop, fy=pop), W / 2, 320)
+        sp = self.word(big, 70 if not done else 92, col, 10); pop = 1 + (0.5 * math.exp(-a / 3.0) if done else 0.03 * float(self.kick[i])); pop = min(pop, max(1.0, 1050 / sp.shape[1])); self.put(img, cv2.resize(sp, None, fx=pop, fy=pop), W / 2, 320)
         ev = next((e for e in reversed(self.events) if 0 <= i - e[0] < 34), None)
         if done: self.put(img, self.word('by one step', 54, (255, 236, 190), 7), W / 2, 404)
         elif ev: a_ = i - ev[0]; q = 1 + .45 * math.exp(-a_ / 3.0); self.put(img, cv2.resize(self.word(ev[1], 44, COL[ev[2]], 8), None, fx=q, fy=q), W / 2, 402)
