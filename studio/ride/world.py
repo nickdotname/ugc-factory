@@ -146,10 +146,10 @@ class Shop(Place):
     """A supermarket with waxed floors; the words are foil balloons, so what gets hit floats."""
     font, thick, bevel, face, side = 'chango', .34, .075, FOIL, FOIL; inks = ['#ff1f6b', '#f23a2e', '#6a3df0']; grav, bounce = -1.1, .5; bend, speed = 1.0, 7.0; mirror = True; blooms = .25; wide = 5.1; tone = 1.35
     LOOKS = {'peach': dict(uSkyT='#ffd9b8', uSkyH='#ffcdb8', uGnd='#c98f8a', uFogC='#ee967c', sunc='#fff1df', power=.55, sun=(-.35, .85, .45)), 'mint': dict(uSkyT='#cdf2e2', uSkyH='#b5e6d3', uGnd='#7fb0a4', uFogC='#62b89c', sunc='#fffbe9', power=.55, sun=(.35, .85, .45)),
-             'after hours': dict(uSkyT='#241a44', uSkyH='#4a2f6e', uGnd='#2a1f45', uFogC='#3a2760', sunc='#ffc9ea', power=.7, sun=(-.3, .85, .45))}
+             'lilac': dict(uSkyT='#e6d8ff', uSkyH='#f3cdf0', uGnd='#a586c4', uFogC='#c08fdc', sunc='#fff1ff', power=.55, sun=(-.3, .85, .45))}
     env = dict(fog=.012, night=0.0, amb=.44)
     def floor(self):
-        us = np.arange(-20, self.len + 120, 1.0); tile = {'peach': '#ffb3a0', 'mint': '#8fd6bd', 'after hours': '#8d6bd1'}[self.look]; v = [self.strip([-40, -4.5, -2, 0, 2, 4.5, 40], us, tile, TILES)]
+        us = np.arange(-20, self.len + 120, 1.0); tile = {'peach': '#ffb3a0', 'mint': '#8fd6bd', 'lilac': '#c9a2f0'}[self.look]; v = [self.strip([-40, -4.5, -2, 0, 2, 4.5, 40], us, tile, TILES)]
         for s in (-1, 1):
             for x, hh in ((4.55, 2.55), (10.2, 3.2)):
                 a = self.strip([(s * x, 0), (s * x, hh)], us, '#ffffff', SHELF); a[:, 6] = np.repeat(1, len(a)) * 0 + (-a[:, 2]); a[:, 7] = a[:, 1]; n = np.zeros((len(a), 3)); n[:, 0] = -s; a[:, 3:6] = n; v += [a]
@@ -207,7 +207,7 @@ class City(Place):
 class Campus(Place):
     """A snowy hill behind the dorms; the words are waffles."""
     font, thick, bevel, face, side = 'archivo', .26, .035, WAFFLE, MATTE; inks = ['#e0a050']; slope, bend, speed, bounce = .16, 2.3, 7.6, .28; blooms = .40; wide = 4.9; tone = 1.12
-    LOOKS = {'dusk': dict(uSkyT='#39489c', uSkyH='#f5a6b8', uGnd='#5f70b4', uFogC='#b58fc4', sunc='#ffc49a', power=1.0, sun=(-.42, .75, .5)), 'night': dict(uSkyT='#0d1440', uSkyH='#3f55a8', uGnd='#33458f', uFogC='#36489a', sunc='#bccbff', power=.8, sun=(.4, .75, .5)), 'morning': dict(uSkyT='#5ba9ea', uSkyH='#dff1ff', uGnd='#86a6d8', uFogC='#a9cdf0', sunc='#ffe9c4', power=1.05, sun=(.42, .75, .5))}
+    LOOKS = {'dusk': dict(uSkyT='#39489c', uSkyH='#f5a6b8', uGnd='#5f70b4', uFogC='#b58fc4', sunc='#ffc49a', power=.82, sun=(-.42, .75, .5)), 'night': dict(uSkyT='#0d1440', uSkyH='#3f55a8', uGnd='#33458f', uFogC='#36489a', sunc='#bccbff', power=.8, sun=(.4, .75, .5)), 'morning': dict(uSkyT='#4c9be0', uSkyH='#b4d9f4', uGnd='#6f92c8', uFogC='#8fbbe6', sunc='#ffe2b0', power=.72, sun=(.42, .75, .5))}
     env = dict(fog=.010, night=.35, amb=.52)
     def floor(self):
         us = np.arange(-20, self.len + 120, 1.0); xs = [(-60, 2), (-14, 1.6), (-8, 1.1), (-5, .5), (-3.6, .12), (-1.5, 0), (0, -.03), (1.5, 0), (3.6, .12), (5, .5), (8, 1.1), (14, 1.6), (60, 2)]; self.ground = self.g.mesh(self.strip(xs, us, '#f2f5ff', SNOW))

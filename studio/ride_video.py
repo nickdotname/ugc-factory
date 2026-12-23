@@ -68,7 +68,7 @@ class Phrase:
         for j, (c, x, y, ink) in enumerate(self.items):
             a = pop((t - self.born - .018 * j) / .5) if self.born > -5 else 1.0
             if a <= .01: continue
-            w = (ph - x * .05) % 1; hop = .10 * math.exp(-5 * w) * math.sin(min(w * 9, math.pi)); sq = 1 + .05 * math.exp(-6 * w)
+            w = (ph - x * .05) % 1; hop = (.26 if self.hit > 1e8 else .10) * math.exp(-5 * w) * math.sin(min(w * 9, math.pi)); sq = 1 + .05 * math.exp(-6 * w)
             out.append((c, self.base @ T(x, y * a + hop - (1 - min(a, 1)) * .8, 0) @ S(self.z * a, self.z * a * sq, self.z * min(a, 1.05)), ink))
         return out
 
@@ -116,8 +116,8 @@ class Video:
     def build(self):
         if self.g is None: self.g = GL(W, H) if not os.environ.get('CQ_SMALL') else GL(W // 2, H // 2)            # CQ_SMALL: quick stills
         cls = WD.PLACES[PAGE]; p = self.place = cls(self.g, self.uend, self.seed, self.look); self.kick = audio.load(self.slug, self.t0, self.t1); self.words = []; prev = -9
-        for k, (ln, _) in enumerate(self.say): self.words.append(Phrase(self, k, ln, self.u(self.hits[k]) + self.nose(), prev, self.hits[k], self.seed * 13 + k, .85 if PAGE == 'date' else 0)); prev = self.hits[k] - .10
-        self.last = Phrase(self, len(self.say), self.end_lines, self.uend + dict(her=4.6, him=4.6, date=5.7, college=4.4)[PAGE], self.punch - .06, 1e9, 1, dict(her=1.5, him=1.25, date=3.15, college=1.75)[PAGE])
+        for k, (ln, _) in enumerate(self.say): self.words.append(Phrase(self, k, ln, self.u(self.hits[k]) + self.nose(), prev, self.hits[k], self.seed * 13 + k, dict(her=.75, him=.40, date=.85, college=.45)[PAGE])); prev = self.hits[k] - .10
+        self.last = Phrase(self, len(self.say), self.end_lines, self.uend + dict(her=4.6, him=4.6, date=5.7, college=4.4)[PAGE], self.punch - .06, 1e9, 1, dict(her=2.15, him=1.45, date=3.15, college=1.75)[PAGE])
         self.car = self.g.mesh(np.concatenate(WD.car_parts('#ff4d6d', open_=True))) if PAGE == 'date' else None; self.heart = self.g.mesh(WD.heart()); self.things = {n: self.g.mesh(np.concatenate(WD.thing(n))) for n in {q for _, q in self.say if q}}; self.deckm = self.g.mesh(deck()) if PAGE == 'him' else None
         if PAGE == 'college': self.tray = self.g.mesh(np.concatenate(tray()))
         r = np.random.default_rng(self.seed); self.bits = r.uniform(-1, 1, (90, 6))
@@ -133,8 +133,8 @@ class Video:
     def u(self, t):
         """Metres down the road."""
         h = self.hits[0]
-        if t < h: return self.sp * (.45 * t + .275 * t * t / h)                            # off the mark: the first line is close, and big, on frame 0
-        if t <= self.crash: return self.sp * (t - .275 * h)
+        if t < h: return self.sp * (.30 * t + .35 * t * t / h)                            # off the mark: the first line is close, and big, on frame 0
+        if t <= self.crash: return self.sp * (t - .35 * h)
         d = t - self.crash; far = dict(her=.8, him=2.3, date=.7, college=.35)[PAGE]; return self.uend + far * (1 - math.exp(-d * self.sp / far * .9))
     def lift(self, t):
         """Off the ground at the hits: a real jump on every second one, a bump on the others."""
@@ -160,6 +160,7 @@ class Video:
                 a = min((t - h + .02) / .42, 1.0); tgt = places[j % len(places)]; M = V @ T(*tgt)
                 if a < 1: s0 = (self.words[k].base @ T((-1) ** j * 1.0, .9, 0))[:3, 3]; e1 = M[:3, 3]; w = ease(a); q3 = s0 * (1 - w) + e1 * w; q3[1] += 2.0 * 4 * w * (1 - w) * .5; M = T(*q3) @ R('y', a * 7) @ R('x', a * 6.283)
                 elif down and PAGE != 'date': b = self.bits[j]; M = V @ T(tgt[0] + b[0] * d * 1.5, max(tgt[1] + (3.6 + b[1]) * d - 4.9 * d * d, -.1 if PAGE != 'her' else tgt[1]), tgt[2] - (1.5 + b[2]) * min(d, .9)) @ R('x', min(d, .9) * (5 + 3 * b[3]))
+                if q == 'flag' and t > self.punch: scale = max(.01, 1 - (t - self.punch) * 4)            # he's tall: they are gone
                 out.setdefault(self.things[q], []).append((M @ S(scale * (1 + .12 * math.exp(-6 * ((ph) % 1)))), (1, 1, 1), None))
         if PAGE == 'him':
             flip = 0.0
@@ -171,6 +172,8 @@ class Video:
                 body(self.me.pose(P, (0, hy, .02), (.05, hy + .42, -.10), (.10, hy + .80, -.14), ((-.62, hy + .52 + .16 * w + tuck * .35, -.12), (.62, hy + .48 - .16 * w + tuck * .35, -.10)), ((-.30, fy, 0), (.30, fy, 0)), t, look_=-1.05))
             else:
                 b = p.lie(u + .5 + 1.6 * (1 - math.exp(-d * 2)), 1.0 + d * .7) @ T(0, .14 + max(0, 1.1 * math.sin(min(d * 4, math.pi))), 0) @ R('y', d * 3 * math.exp(-d)) @ R('z', min(d * 9, 6.283 * 1)); out.setdefault(self.deckm, []).append((b, (1, 1, 1), None)); wheels(put, b); f = ease(d / .42); P = p.lie(u, x) @ T(0, .15 + 1.0 * math.sin(min(d / .42, 1) * math.pi) * .8 + .02, 0) @ R('x', -math.pi / 2 * f - (1 - f) * 0) @ T(0, -.5 * f, 0); tw = math.sin(t * 7) * .04 * (1 - ease(d / 2)); leg = .34 * ease((d - .9) / .3) * (.5 + .5 * math.sin(ph * math.pi * 2))
+                H0 = P @ T(.03, 1.62, .30)
+                for k in range(5): a = t * 5 + k * 1.257; put('ball', H0 @ T(.36 * math.cos(a), .36 * math.sin(a), .05) @ S(.055 + .02 * math.sin(a * 2)), H_('#ffd84a'), GLOW)                 # seeing stars
                 body(self.me.pose(P, (0, .55, 0), (0, .98, .02), (.03, 1.37, .02 - .06 * f), ((-.62, 1.32 + tw, -.02), (.66, 1.22 - tw, -.02)), ((-.24, -.12, 0), (.30, -.08 + leg * .3, leg)), t, look_=.9, tilt=.1))
                 if 'phone' in self.s['punch']: self.girl(p.at(self.uend + 2.3, -1.75, 0) @ R('y', math.pi + .35), t, body, put)
         elif PAGE == 'her':
@@ -180,7 +183,7 @@ class Video:
         elif PAGE == 'date':
             sk = math.sin(min(max(d, 0) * 5, math.pi)) * .10 if down else 0; C = V @ R('x', -.05 * math.exp(-since * 6) + sk) @ R('z', lean * .35) @ T(0, .03 * abs(math.sin(ph * math.pi)), 0); out.setdefault(self.car, []).append((C, (1, 1, 1), None)); kk = math.sin(ph * math.pi); body(self.me.pose(C, (-.32, .80, .36), (-.32 + .04 * kk, 1.20, .38), (-.32 + .07 * kk, 1.60, .32), ((-.45, 1.16, -.36), (-.18, 1.16, -.36) if not (down and t > self.punch) else (.12, 1.95 + .1 * math.sin(t * 14), .1)), ((-.42, .62, -.45), (-.22, .62, -.45)), t, look_=.12 * kk)); loot([(.34, .92, .30), (.60, .92, .05), (.10, .92, 1.1), (-.40, .92, 1.15), (.52, .92, 1.15), (.34, .92, -.15)], .95)
         else:
-            B = V @ T(0, .06, 0) @ R('z', lean)
+            B = V @ T(0, .17, 0) @ R('z', lean * .7)
             if not down:
                 out.setdefault(self.tray, []).append((B, (1, 1, 1), None)); arm = .5 + .5 * math.sin(ph * math.pi) if up < .3 else 1.0; body(self.me.pose(B, (0, .22, .22), (0, .60, .30 + .10 * math.exp(-since * 5)), (0, .98, .27), ((-.55 - .1 * arm, .72 + .55 * arm, .12), (.55 + .1 * arm, .72 + .55 * arm, .12)), ((-.20, .10 + .2 * min(up, 1), -.58), (.20, .10 + .2 * min(up, 1), -.58)), t)); loot([(-.33, .05, -.20), (.33, .05, .05), (-.34, .05, .22), (.33, .05, .42), (-.30, .28, .45), (.32, .3, -.2)], .85)
             else:
@@ -221,7 +224,7 @@ class Video:
             for k in range(26):                                                       # hearts out of the chimney of the car, so to speak
                 q = b[k]; a = ((t - self.punch) * (.35 + .12 * q[3]) + (q[4] + 1) / 2) % 1; 
                 if a > (t - self.punch) * .6: continue
-                M = p.at(g + 2.6 + q[1] * 1.6, q[0] * 2.6 + .2 * math.sin(t * 3 + k), .6 + 6 * a) @ R('y', t * 2 + k) @ S(.24 * math.sin(math.pi * min(a * 1.2 + .1, 1)) + .02); c = H_(['#ff2f6e', '#ff7aa8', '#ffb02e'][k % 3])
+                M = p.at(g + 2.6 + q[1] * 1.6, q[0] * 2.6 + .2 * math.sin(t * 3 + k), .5 + 3.0 * a) @ R('y', t * 2 + k) @ S(.24 * math.sin(math.pi * min(a * 1.2 + .1, 1)) + .02); c = H_(['#ff2f6e', '#ff7aa8', '#ffb02e'][k % 3])
                 out.setdefault(self.heart, []).append((M, c, None))
         col = dict(college=(1, 1, 1), him=H_('#d8c6b4'), her=H_('#ffd166'), date=None)[PAGE]
         if col and d < 1.5:                                                             # what the crash throws up
@@ -229,6 +232,19 @@ class Video:
                 q = b[k]; vy = 3.4 + 2.6 * q[1]; y = .3 + vy * d * (1.35 if PAGE == 'college' else .8) - 4.9 * d * d
                 if y < 0: continue
                 put('ball', p.at(g + .5 + q[2] * 2.2 * d, q[0] * (1 + 4.2 * d), y) @ S((.15 if PAGE == 'college' else .07) * (1.2 + q[3] * .6) * (1 - d / 1.6)), col if PAGE != 'her' else [H_('#ffd166'), H_('#ff5a5f'), H_('#5ec8a5'), H_('#6aa9ff')][k % 4], SNOW if PAGE == 'college' else 0)
+
+    def rain(self, t, out):
+        """What was said comes down again round whoever said it, letter by letter, until the last frame."""
+        p, d = self.place, t - self.crash
+        if d < .1: return
+        say = [(c, ink) for w in self.words for c, _, _, ink in w.items]; r = random.Random(self.seed + 9); up = p.grav < 0
+        for k in range(30):
+            c, ink = r.choice(say); s = r.choice((-1, 1)); x, u, z = s * r.uniform(2.3, 3.7), self.uend + r.uniform(-1.6, 4.2), r.uniform(.42, .62); t0 = .1 + k * (self.end - self.crash - .3) / 30; a, b, w = r.uniform(-4, 4), r.uniform(-5, 5), r.uniform(0, 6); e = d - t0
+            if e < 0: continue
+            if up: M = p.at(u, x + .25 * math.sin(e * 2 + w), .2 + 2.1 * e) @ R('y', a * .4 * e + w) @ R('z', .3 * math.sin(e * 3 + w))
+            else:
+                h, f = 7.5, math.sqrt(2 * 7.5 / 14); y = h - 7 * e * e if e < f else max(0.0, 3.4 * (e - f) - 7 * (e - f) ** 2); q = min(e, f + .48); M = p.at(u, x + s * .8 * max(0, q - f), y + .10 * (1 - min(e / f, 1)) + p.thick * z * .5) @ R('y', w + a * .2 * q) @ R('x', -math.pi / 2 + b * max(0, f + .48 - e)) @ T(0, -.35 * z, 0)
+            out.setdefault(p.letter(c), []).append((M @ S(z), ink, None))
 
     def debris(self, t, out):
         """Crumbs, sparks, chips or glitter thrown up at every hit."""
@@ -245,7 +261,7 @@ class Video:
         p = self.place; u = self.u(t); d = t - self.crash; back, high = dict(her=(5.2, 3.0), him=(4.9, 2.9), date=(6.3, 3.3), college=(5.0, 2.9))[PAGE]; ph = self.clock.phase(max(t, 0)); a = ease(d / 1.0) if d > 0 else 0.0
         side = 1.15 * math.sin(ph * math.pi / 8 + self.seed * 2.1) * (1 - a); since = self.since(t); k = math.exp(-since * 9) * (1.7 if d >= 0 else 1); sh = k * .11; eye = p.at(u - back, side, high + .45 * math.sin(ph * math.pi / 6) * (1 - a) + sh * math.sin(t * 71))[:3, 3]; at = p.at(u + 4.6, side * .1 + sh * math.cos(t * 83), 1.25 + dict(her=.1, him=.2, date=.2, college=.2)[PAGE])[:3, 3]
         if a > 0:                                                                     # the punch: round to one side and in, still moving on the last frame
-            q = d / max(self.end - self.crash, 1); a0, a1 = dict(her=(-.10, -.36), him=(-.46, -.12), date=(.06, .30), college=(.10, .38))[PAGE]; ang = a0 + (a1 - a0) * ease(q * .9 + .05); r = dict(her=9.6, him=9.2, date=12.6, college=9.6)[PAGE] - .9 * q; M = p.at(self.last.u)
+            q = d / max(self.end - self.crash, 1); a0, a1 = dict(her=(-.10, -.36), him=(-.50, .02), date=(.06, .30), college=(.10, .38))[PAGE]; ang = a0 + (a1 - a0) * ease(q * .9 + .05); r = dict(her=9.6, him=9.2, date=12.6, college=9.6)[PAGE] - 1.5 * q; M = p.at(self.last.u)
             e2 = (M @ [r * math.sin(ang), (3.0 if PAGE == 'date' else 2.2) + 1.0 * (1 - q) + p.slope * r, r * math.cos(ang), 1])[:3]; at2 = (M @ [0, self.last.up + self.last.high - .20 * 2 * r * math.tan(math.radians(31.5)), 0, 1])[:3]; eye = eye * (1 - a) + e2 * a; at = at * (1 - a) + at2 * a      # the words' top edge stands just under the meter
         roll = .045 * math.sin(ph * math.pi / 4 + self.seed) * (1 - a * .6) + k * .02 * math.sin(t * 60); return dict(eye=eye, at=at, fov=math.radians(63 + 3.0 * k + 2 * math.sin(ph * math.pi / 8) * (1 - a)), roll=roll)
 
@@ -259,7 +275,7 @@ class Video:
 
     # ------------------------------------------------------------ a frame
     def frame(self, i):
-        t = i / FPS; p = self.place; u = self.u(t); out = {}; p.visible(u, out); p.live(u, t, 0, out); self.rider(t, out); self.finale(t, out); self.debris(t, out); lamp, col, pw = np.array(p.at(u + 6, 0, 2)[:3, 3]), '#ffffff', 0.0
+        t = i / FPS; p = self.place; u = self.u(t); out = {}; p.visible(u, out); p.live(u, t, 0, out); self.rider(t, out); self.finale(t, out); self.debris(t, out); self.rain(t, out); lamp, col, pw = np.array(p.at(u + 6, 0, 2)[:3, 3]), '#ffffff', 0.0
         for w in self.words + [self.last]:
             if w.born - .1 <= t and (t < w.hit + 1.9):
                 for c, M, ink in w.rows(t): out.setdefault(p.letter(c), []).append((M, ink, None))
