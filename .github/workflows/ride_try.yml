@@ -1,0 +1,31 @@
+# Samples of the notes pages' ride, on pushes to ride-try only; results go to the branch ride-out.
+name: ride-try
+on:
+  push:
+    branches: [ride-try]
+permissions:
+  contents: write
+concurrency: {group: ride-try}
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: draw
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          (sudo timeout 120 apt-get update -qq && sudo timeout 240 apt-get install -y -qq ffmpeg libegl1 libgl1 libgl1-mesa-dri) >/dev/null 2>&1 || echo "apt trouble"
+          pip install -q numpy "opencv-python-headless<4.12" Pillow soundfile librosa moderngl fonttools brotli PyYAML
+          bash ride_jobs.sh 2>&1 | tee out.log
+      - name: keep
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p out; cp out.log out/ || true
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"; O="$RUNNER_TEMP/o"
+          git clone -q --depth 1 --branch ride-out "$U" "$O" || { git init -q -b ride-out "$O"; git -C "$O" remote add origin "$U"; }
+          cp out/* "$O/"; cd "$O"; git add -A; git commit -qm "ride samples $GITHUB_RUN_NUMBER"; git push -q origin ride-out
