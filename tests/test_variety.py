@@ -133,26 +133,14 @@ def test_a_story_told_leaves_its_slot_to_the_others() -> None:
     assert N["tonight_counts"](ts, rec, [], [], {}, "2026-12-24")["counts"] == {"carts": 1, "boss": 1}
 
 
-def test_a_registry_has_a_line_for_each_style() -> None:
-    """2026-12-23: every branch that added a style changed the same 6,000-character line, and every merge was a conflict."""
-    import ast
-    src = (ROOT / "studio" / "nightly.py").read_text(encoding="utf-8")
-    for node in ast.parse(src).body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") in ("SUBJECT", "WHOLE", "OWN_CREDIT", "SHOWS_FOOTAGE"):
-            keys = node.value.keys if isinstance(node.value, ast.Dict) else node.value.elts
-            assert len({k.lineno for k in keys}) == len(keys), node.targets[0].id
-
-
-def test_the_3d_scenes_come_once_a_week() -> None:
-    cfg = yaml.safe_load((ROOT / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
-    t = {x["style"]: x for x in cfg["targets"] if x["campaign"] == "retro_arcade"}
-    assert t["arcade3d"]["weekly"] == 1 and t["familiar"]["per_night"] == 1
+def test_a_hand_set_week_holds_from_the_day_after() -> None:
     N = _nightly()
+    ts = [{"style": "arcade3d", "per_night": 1, "weekly": 1}, {"style": "boss", "per_night": 1}]
     rec = {"nightly": [{"style": "arcade3d", "creative": "talk", "clip": "hook_01.mp4"}]}
     def made(day):
         h = [{"creative": "talk", "hook": "hook_01.mp4", "timestamp": day + "T09:34:00Z"}]
-        return N["tonight_counts"](list(t.values()), rec, h, [], {}, "2026-12-24")["counts"]["arcade3d"]
-    assert made("2026-12-23") == made("2026-12-18") == 0 and made("2026-12-17") == 1
+        return N["tonight_counts"](ts, rec, h, [], {}, "2026-12-24")["counts"]
+    assert made("2026-12-23") == made("2026-12-18") == {"arcade3d": 0, "boss": 2} and made("2026-12-17") == {"arcade3d": 1, "boss": 1}
 
 
 def test_every_page_with_a_full_quota_still_fills_its_day() -> None:

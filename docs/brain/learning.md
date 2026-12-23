@@ -69,7 +69,7 @@ draws `mode` and the new looks with no weights), so each gets posts before the l
 Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by the nightly choice and by booking; `scripts/sameness.py` measures.
 
 1. **A style's week.** A subject (`SUBJECT`) rests seven days, so a style gets as many posts in seven days as it has subjects: two scenes, two posts.
-   `weekly: N` on a target in `studio/nightly.yaml` sets the number by hand (arcade3d: 1). Not held to it: a **winner** (its last ten counted
+   `weekly: N` on a target in `studio/nightly.yaml` sets the number by hand (harmo, holo). Not held to it: a **winner** (its last ten counted
    posts have a median past 800, or twice the rest of its page's and past 300), whose subjects rest three days as before, and a style with fewer than three counted posts.
 2. **Whose slot it becomes.** `spread`: a freed slot goes to the page's style with the most left to show, at most one extra a style; still short, slots go
    back to the styles that gave them up, the least over first; a `weekly:` style again only when nothing else is left. The night's total never drops. Films that are made

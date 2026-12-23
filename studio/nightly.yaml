@@ -17,13 +17,13 @@ first_fill_cap: 16
 # nostalgia (56 min: onenight 28, memorytake 16, memory 12) and algo_races (31 min: three 3D races) move out: about 170 left.
 own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station, nostalgia, algo_races, retro_arcade, earth_data]   # the last two 2026-12-22: claw, under and people
 targets:
-  - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
-    audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
-    style: arcade3d            # MIT templates in studio/animkit (HyperFrames + three.js in Chrome), our own jokes from studio/animkit/specs.py.
-    experiment: true           # live 2026-12-18 (Dylan saw the samples: "these are all great ... make sure it experiments and improves")
-    per_night: 1   # 2026-12-23 Dylan: "they feel like they vary more. Currently they kind of all just feel the same": two scenes had made 12 of the page's last 21 posts. 2 before
-    weekly: 1      # at most one post in seven days (src/variety.py); the days between go to the page's other styles
-    join: 8                    # the scenes are ~7 s; the song plays under them from the window's start
+  - campaign: retro_arcade     # studio/arcade3d_video.py: every video another 3D game of 1995-2006 that never existed (pause, kart, snow, farm, fish),
+    style: arcade3d            # our own worlds on our own console kit (studio/animkit/skills/worlds). 2026-12-23: the car chase and the kitchen fire are gone
+    paused: true               # until Dylan has seen the samples of the worlds
+    require: [world]           # the clips of the two old scenes have no such knob: never booked again
+    experiment: true
+    per_night: 1               # 2026-12-23: one slot to jump. Was 2
+    join: 22                   # 32 beats, 12-22 s
   - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: nycroute            # live 2026-12-18 (Dylan saw the sample). Learnable: place, hook (incl. none)
@@ -71,7 +71,7 @@ targets:
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
     dice: {film: {held: 1, burst: 0}}   # burst (2026-12-21): twelve places on the beat, then one held. 0 until Dylan has seen the sample; then held 0, burst 1
     experiment: true
-    per_night: 1   # 2026-12-23: back, in arcade3d's slot (six lines, three times of day). 0 on 2026-12-22 (its slot to claw), 1 before
+    per_night: 1   # 2026-12-23: back, in one of arcade3d's slots (six lines, three times of day). 0 on 2026-12-22 (its slot to claw), 1 before
     join: 16                   # held 8-16 s of whole bars; under 8 the renderer exits 3
   - campaign: cq_producer   # dylancantor23: stems + playhead + lyrics
     style: producer
