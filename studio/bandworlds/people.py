@@ -18,7 +18,7 @@ WEAR = {'fixation_a1': {SKIN: [(205, 168, 145), (165, 125, 105)], HAIR: [(70, 55
         'a': {SKIN: [(200, 168, 150), (160, 122, 105)], HAIR: [(75, 55, 45), (48, 36, 30)], TOP: [(88, 46, 44), (60, 32, 32)], JACKET: [(38, 36, 36), (62, 60, 60)], LEGS: [(160, 155, 142), (120, 115, 105)]},
         'b': {SKIN: [(205, 170, 145), (165, 125, 100)], HAIR: [(82, 60, 45), (50, 38, 30)], TOP: [(38, 36, 36)], JACKET: [(82, 74, 68), (58, 52, 48)], WOOL: [(212, 200, 172)], LEGS: [(145, 105, 65), (110, 78, 48)]}}
 OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379, 378, 400, 377, 152, 148, 176, 149, 150, 136, 172, 58, 132, 93, 234, 127, 162, 21, 54, 103, 67, 109]
-LINES = dict(brow_l=[70, 63, 105, 66, 107], brow_r=[336, 296, 334, 293, 300], lid_l=[33, 246, 161, 160, 159, 158, 157, 173, 133], lid_r=[362, 398, 384, 385, 386, 387, 388, 466, 263],
+LINES = dict(brow_l=[(70, 46), (63, 53), (105, 52), (66, 65), (107, 55)], brow_r=[(336, 285), (296, 295), (334, 282), (293, 283), (300, 276)], lid_l=[33, 246, 161, 160, 159, 158, 157, 173, 133], lid_r=[362, 398, 384, 385, 386, 387, 388, 466, 263],
              low_l=[33, 7, 163, 144, 145, 153, 154, 155, 133], low_r=[362, 382, 381, 380, 374, 373, 390, 249, 263], nose=[168, 6, 197, 195, 5, 4], wing=[98, 97, 2, 326, 327],
              lip=[61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291], lip2=[61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291], mouth=[78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308], mouth2=[78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308])
 BONES = ['head', 'torso', 'ua_l', 'fa_l', 'ua_r', 'fa_r', 'th_l', 'th_r']
@@ -81,13 +81,14 @@ class People:
         al = al * (1 - (out_ & wall))
         n, lb, st, _ = cv2.connectedComponentsWithStats((al > .4).astype(np.uint8)); keep = np.zeros(n, bool); keep[1:] = (st[1:, 4] == st[1:, 4].max()) | ((st[1:, 4] > 260) & (np.array([near[lb == i].min() for i in range(1, n)]) < .6)) if n > 1 else False
         al = al * cv2.dilate(keep[lb].astype(np.uint8), np.ones((3, 3), np.uint8)); hole = cv2.morphologyEx((al > .5).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
-        al = cv2.GaussianBlur(np.maximum(al, hole * .9), (0, 0), 1.3); al = np.clip((al - .62) / .3, 0, 1)            # a hair inside the edge: the bright wall never shows
+        raw = np.dstack([np.clip(rgb, 0, 255), np.maximum(al, hole) * 255]); al = cv2.GaussianBlur(np.maximum(al, hole * .9), (0, 0), 1.3); al = np.clip((al - .62) / .3, 0, 1)            # a hair inside the edge: the bright wall never shows
         core = np.clip((cv2.GaussianBlur((al > .9).astype(np.float32), (0, 0), 1.6) - .72) / .2, 0, 1); q = cv2.GaussianBlur(core, (0, 0), 3) + 1e-4; fill = cv2.GaussianBlur(rgb * core[..., None], (0, 0), 3) / q[..., None]; ok = np.clip(q * 8, 0, 1)[..., None] * (1 - core[..., None]); img = rgb * (1 - ok) + fill * ok
         # -- what it is
         wear = WEAR.get(cid) or WEAR[c['who']]; soft = cv2.cvtColor(cv2.bilateralFilter(img.astype(np.uint8), 7, 30, 5).astype(np.float32) / 255, cv2.COLOR_RGB2LAB); cost = {}
         for z, cs in wear.items(): cc = cv2.cvtColor(np.array([cs], np.float32) / 255, cv2.COLOR_RGB2LAB)[0]; cost[z] = np.min([((soft - q_) ** 2 * [.55, 1.3, 1.3]).sum(-1) for q_ in cc], 0)
+        hand = np.min([np.hypot(X - q[0], Y - q[1]) for q in (B['fa_l'] @ [0, 1.28, 1], B['fa_r'] @ [0, 1.28, 1])], 0); hd_ = np.minimum(D[3], D[5]); cost[SKIN] = cost[SKIN] + (2500. * np.clip((lab[..., 2] - 25) / 8, 0, 1) if c['who'] == 'b' else 0) * (Y > p[23:25, 1].mean() - S * .1) + 4000. * ((Y > p[23:25, 1].mean() - S * .1) & (hand > S * .27) & (hd_ > .62))
         head, neck = D[0], (Y - t0[1]); big = 4000.; arm = np.minimum(D[3], D[5]); cost[SKIN] = cost[SKIN] + big * ((head > 1.35) & (arm > 1.25) & ((D[2] > 1.1) & (D[4] > 1.1)) & (np.hypot(X - t0[0], Y - t0[1]) > S * .32))
-        cost[HAIR] = cost[HAIR] + big * (head > 1.45); hip = p[23:25, 1].mean(); cost[LEGS] = cost[LEGS] + big * (Y < hip - S * .22) + 900 * (arm < .9); cost[TOP] = cost[TOP] + big * ((Y > hip + S * .28) | (head < .75))
+        cost[HAIR] = cost[HAIR] + big * (head > 1.45); hip = p[23:25, 1].mean(); cost[LEGS] = cost[LEGS] + big * (Y < hip - S * .22) ; cost[TOP] = cost[TOP] + big * ((Y > hip + S * .28) | (head < .75))
         for z in (TOP, JACKET):
             if z in cost: cost[z] = cost[z] + big * ((Y < min(p[11, 1], p[12, 1]) - S * .16) & (arm > 1.2) & (np.minimum(D[2], D[4]) > 1.2))
         if CAP in cost: cost[CAP] = cost[CAP] + big * ((head > 1.6) | (Y > hc[1] + hr * .25)); cost[HAIR] = cost[HAIR] + 160
@@ -101,13 +102,13 @@ class People:
             n, lb, st, _ = cv2.connectedComponentsWithStats(((kind == z) & (al > .4)).astype(np.uint8)); bad |= np.isin(lb, 1 + np.nonzero(st[1:, 4] < (420 if z != HAIR else 160))[0]).astype(np.uint8)
         if bad.any(): _, lb = cv2.distanceTransformWithLabels(cv2.dilate(bad, np.ones((3, 3), np.uint8)), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); z_ = cv2.dilate(bad, np.ones((3, 3), np.uint8)) == 0; lut = np.zeros(lb.max() + 1, np.uint8); lut[lb[z_]] = kind[z_]; kind = lut[lb]
         hr_ = (kind == HAIR) & (al > .5); dark = (hr_ & (lab[..., 0] < 38)).astype(np.float32); q = cv2.GaussianBlur(dark, (0, 0), 5) + 1e-3; hc_ = cv2.GaussianBlur(img * dark[..., None], (0, 0), 5) / q[..., None]
-        k_ = cv2.GaussianBlur((hr_ & (lab[..., 0] >= 44)).astype(np.float32), (0, 0), 1)[..., None] * np.clip(q * 12, 0, 1)[..., None]; img = img * (1 - k_) + hc_ * k_      # light from the wall in the curls
+        k_ = cv2.GaussianBlur((hr_ * np.clip((lab[..., 0] - 40) / 16, 0, 1)).astype(np.float32), (0, 0), 2)[..., None] * np.clip(q * 12, 0, 1)[..., None]; img = img * (1 - k_) + hc_ * k_      # light from the wall in the curls
         D[1] *= 1.12; D[0] *= np.where(np.isin(kind, [HAIR, CAP]), .3, 1); D[3] *= np.where(kind == SKIN, .7, 1); D[5] *= np.where(kind == SKIN, .7, 1); D[6:] *= np.where(kind == LEGS, .4, 2.); bone = D.argmin(0).astype(np.uint8)
         g = lambda z, i=cv2.INTER_CUBIC: cv2.resize(z, (W, H), interpolation=i)
         A = np.clip((cv2.GaussianBlur(g(al), (0, 0), 1.6) - .3) / .4, 0, 1); I = np.clip(g(img), 0, 255) / 255; I = tone(I); K = [cv2.GaussianBlur(cv2.resize((kind == z).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 3) for z in ids]; KK = np.array(ids, np.uint8)[np.argmax(K, 0)]
         sc = np.array([W / w, H / h]); face = F * sc if seen > .5 else None; M = [np.vstack([B[b][0] * sc[0], B[b][1] * sc[1]]) for b in BONES]
         fine = cv2.GaussianBlur(g(fm.astype(np.float32), cv2.INTER_LINEAR), (0, 0), 14); hd = M[0]; hy, hx = np.mgrid[0:H, 0:W].astype(np.float32)
-        return Frame(cid=cid, k=k, img=I.astype(np.float32), a=A.astype(np.float32), kind=KK, bone=g(bone, cv2.INTER_NEAREST), M=M, size=S * 2, face=face, fine=np.maximum(fine, .8 * np.clip(1.5 - np.hypot(hx - hd[0, 2], (hy - hd[1, 2])) / (hr * 2 * .8), 0, 1)), wrist=[p[15] * sc, p[16] * sc], head=np.array([hd[0, 2], hd[1, 2]]), hr=hr * 2, joints=p * sc)
+        return Frame(raw=raw, cid=cid, k=k, img=I.astype(np.float32), a=A.astype(np.float32), kind=KK, bone=g(bone, cv2.INTER_NEAREST), M=M, size=S * 2, face=face, fine=np.maximum(fine, .8 * np.clip(1.5 - np.hypot(hx - hd[0, 2], (hy - hd[1, 2])) / (hr * 2 * .8), 0, 1)), wrist=[p[15] * sc, p[16] * sc], head=np.array([hd[0, 2], hd[1, 2]]), hr=hr * 2, joints=p * sc)
 
 
 def tone(I):
