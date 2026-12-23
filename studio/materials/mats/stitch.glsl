@@ -13,9 +13,9 @@ vec3 col(vec2 px,out float bare){ G g=at(px); bare=0.; vec3 c; vec3 d=dir(px);
   c=paint(g.id,g.ex); if(g.id>=31.&&g.id<32.) { float k=floor(fract(g.id)*10.+.5); c=k<1.?hex(0xffd7a8):k<2.?hex(0xf7a6b8):hex(0xfff1cf); } if(g.id==32.) c=hex(0xd6362b); if(g.id==33.) c=hex(0x7a4522); if(g.id==34.) c=hex(0xffcf3a); if(g.id>=35.&&g.id<36.) c=mix(hex(0x0f6b4a),hex(0x3aa65a),fract(g.id)*2.); if(g.id>=36.) c=g.id<36.1?hex(0xff5b7f):g.id<36.3?hex(0xffc832):hex(0xf2603a);
   if(g.id>=21.&&g.id<22.){ float s=abs(g.L.x); float w=g.L.z; c=s<1.45?mix(hex(0xe9b872),hex(0xd99a52),step(.5,fract(w*.55+.12*sin(g.L.x*3.)))):mix(hex(0x5cb85a),hex(0x3f9a4f),step(.5,fract(w*.4+g.L.x*.3))); if(abs(s-1.45)<.06) c=hex(0xfff0cf); }
   if(g.id==20.||g.id==23.||g.id==27.||(g.id>23.&&g.id<27.)){ // the ball is a clock at ten to seven
-    vec3 q=g.L; if(g.id==20.){ vec3 e=(uCo+d*g.t-uBall.xyz)/uBall.w; float R=length(e.xy); c=hex(0xfff3d6); if(R>.84) c=hex(0xd6362b); float a=atan(e.x,e.y); if(R>.66&&R<.8&&abs(fract(a*12./6.2832+.5)-.5)<.12) c=hex(0x1f2c56); 
+    vec3 q=g.L; if(g.id==20.){ vec3 e=(uCo+d*g.t-uBall.xyz)/uBall.w; float R=length(e.xy); c=hex(0xfff3d6); if(R>.84) c=hex(0xd6362b); float a=atan(e.x,e.y); if(R>.66&&R<.8&&abs(a)>1.4&&abs(fract(a*12./6.2832+.5)-.5)<.12) c=hex(0x1f2c56); 
       float m=radians(300.), h=radians(205.); vec2 md=vec2(sin(m),cos(m)), hd=vec2(sin(h),cos(h)); float x; x=dot(e.xy,md); if(false&&x<.72&&abs(dot(e.xy,vec2(md.y,-md.x)))<.045) c=hex(0x1f2c56); x=dot(e.xy,hd); if(false&&x<.5&&abs(dot(e.xy,vec2(hd.y,-hd.x)))<.06) c=hex(0x1f2c56); } }
-  if(g.id==22.) c=g.ex>.6?hex(0xe5243b):hex(0xfff6de); if(g.id==22.5) c=hex(0x1f2c56);
+  if(g.id==22.) c=g.ex>.6?hex(0xe5243b):hex(0xffc21c); if(g.id==22.5) c=hex(0x1f2c56);
   float l=dot(g.n,LD)*.55+.45; l*=mix(.45,1.,g.sh); if(g.id<22.||g.id>=23.) c*=l>.62?1.12:l>.34?.80:.50; else c*=1.08; return c; }
 void main(){ IR=ivec2(uR); float S=uR.y/1920.; vec2 px=gl_FragCoord.xy; if(maskHide(px/S)) discard; float C=9.*S; vec2 id=floor(px/C), f=fract(px/C)-.5; float br; vec3 c=col((id+.5)*C,br); G g=at((id+.5)*C);
   // aida cloth: a basket weave with a hole at every corner

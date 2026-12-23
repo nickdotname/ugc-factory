@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: `gags` verse **materials** (Myth of Sisyphus 2:07): one run through nine materials in one take, engine studio/gags_materials.py; the materials are a library (`"mat"` on a verse draws a whole film in one). `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.
 - 2026-12-22 (22:15, Dylan on the samples: "a little too still ... but they're def good to post anyway", "Really like the lyric videos that will be a great series"): **live**: sonic.dancer `crowd` (three a day in turn from four styles, posts a day unchanged) and the illuminated-manuscript verse of Evil Close Quarters on @close__quarters. More movement for crowd, and more lyric verses, are being built.
 - 2026-12-22 (night): `gags` verse **manuscript** (Evil Close Quarters 2:33): an illuminated manuscript that comes alive, engine studio/gags_manuscript.py. `live: false` until Dylan has seen it. [[styles]]
