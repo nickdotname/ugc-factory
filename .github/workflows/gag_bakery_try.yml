@@ -24,5 +24,5 @@ jobs:
           /usr/bin/time -v env CQ_GAG_VERSE=bakery python studio/gags_video.py studio/songs/fixation 1 out/bakery.mp4 2>&1 | tee out/log.txt
           test -s out/bakery.mp4
       - run: |
-          cd out && git init -q -b gag-bakery-out && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "bakery render"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gag-bakery-out
+          git clone -q --depth 1 -b gag-bakery-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+          cp out/* o/ && cd o && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "bakery render" && git push -q origin gag-bakery-out
