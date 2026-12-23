@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Chango';src:url(fonts/chango-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#23110f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}#c{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Lyrics as gags (2026-12-22): every phrase is a staged joke and its words are things in it. toon.js draws, <song>.js stages.
+const S = __SPEC__, SCENES = {};
+/*KIT*/
+/*SONG*/
+await Promise.all([document.fonts.load('200px Chango', 'A'), document.fonts.load('600 30px Poppins', 'A')]);
+const cv = document.getElementById('c'); g = cv.getContext('2d', { alpha: false });
+const grain = document.createElement('canvas'); grain.width = 540; grain.height = 540; { const q = grain.getContext('2d'), im = q.createImageData(540, 540); let s = 7; for (let i = 0; i < im.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 214 + 41 * (s / 2147483647); im.data[i] = v; im.data[i + 1] = v - 3; im.data[i + 2] = v - 10; im.data[i + 3] = 255; } q.putImageData(im, 0, 0); }
+const play = SCENES[S.song](S);
+function draw(tl) { T = clamp(tl, 0, S.dur - 1 / 60); tw = Math.floor(T * 12 + 1e-4); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = INK; g.fillRect(0, 0, 1080, 1920); play(T);
+  g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = .55; const ox = Math.floor(hash(tw) * 540), oy = Math.floor(hash(tw + 9) * 540); for (let y = -oy; y < 1920; y += 540) for (let x = -ox; x < 1080; x += 540) g.drawImage(grain, x, y); const v = g.createRadialGradient(540, 960, 760, 540, 960, 1240); v.addColorStop(0, 'rgba(120,60,30,0)'); v.addColorStop(1, 'rgba(90,36,18,.55)'); g.globalAlpha = 1; g.fillStyle = v; g.fillRect(0, 0, 1080, 1920); g.restore();
+  g.font = '600 31px Poppins'; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = 'rgba(35,17,15,.8)'; g.lineWidth = 8; g.strokeText(S.credit, 495, 218); g.fillStyle = '#fff3d9'; g.fillText(S.credit, 495, 218); }
+window.addEventListener('hf-seek', (e) => draw(e.detail.time)); draw(window.__hfThreeTime || 0); window.__draw = draw;
+</script></div></body></html>
