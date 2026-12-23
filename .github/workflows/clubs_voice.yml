@@ -1,0 +1,27 @@
+# Reads the @clubs.create test reels (studio/clubs/read.py) in ElevenLabs, once. Only runs on the clubs-voice branch.
+name: clubs voice
+on:
+  push:
+    branches: [clubs-voice]
+    paths: ["studio/clubs/read.py", ".github/workflows/clubs_voice.yml"]
+permissions:
+  contents: write
+concurrency: clubs-voice
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q numpy soundfile scipy
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python studio/clubs/read.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add studio/clubs/voice && (git diff --cached --quiet || (git commit -qm "clubs: the readings" && git push))
