@@ -56,8 +56,9 @@ sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.sha
 const sunDir = V(...L.dir).normalize();
 const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 20), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { a: { value: new THREE.Color(L.top) }, b: { value: new THREE.Color(L.mid) }, c: { value: new THREE.Color(L.low) }, s: { value: sunDir }, g: { value: new THREE.Color(L.sun) } },
   vertexShader: 'varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
-  fragmentShader: `varying vec3 d; uniform vec3 a,b,c,s,g; void main(){ vec3 n = normalize(d); float h = n.y; vec3 k = mix(c, b, smoothstep(-.02,.2,h)); k = mix(k, a, smoothstep(.12,.75,h)); float q = max(dot(n, normalize(vec3(s.x, s.y*.5, s.z))), 0.); k += g * (pow(q, 8.) * .16 + pow(q, 90.) * .5); gl_FragColor = vec4(k,1.); #include <colorspace_fragment>
- }` })); sky.renderOrder = -1; scene.add(sky);
+  fragmentShader: `varying vec3 d; uniform vec3 a,b,c,s,g; void main(){ vec3 n = normalize(d); float h = n.y; vec3 k = mix(c, b, smoothstep(-.02,.2,h)); k = mix(k, a, smoothstep(.12,.75,h)); float q = max(dot(n, normalize(vec3(s.x, s.y*.5, s.z))), 0.); k += g * (pow(q, 8.) * .16 + pow(q, 90.) * .5); gl_FragColor = vec4(k,1.);
+#include <colorspace_fragment>
+}` })); sky.renderOrder = -1; scene.add(sky);
 
 // ------------------------------------------------------------------------------------------------------------ parts and paint
 const lam = new THREE.MeshLambertMaterial({ vertexColors: true }), basic = new THREE.MeshBasicMaterial({ vertexColors: true });
