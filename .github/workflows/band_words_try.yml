@@ -25,4 +25,4 @@ jobs:
       - if: always()
         run: |
           git init -q o && cd o && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" && (git fetch -q --depth 1 origin band-words-out && git checkout -q -b band-words-out FETCH_HEAD || git checkout -q --orphan band-words-out)
-          git rm -rfq . 2>/dev/null; cp -r ../out/* . && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "bandworlds ${{ github.sha }}" && git push -q origin band-words-out
+          (git rm -rfq . 2>/dev/null || true); cp -r ../out/* . && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "bandworlds ${{ github.sha }}" && git push -q origin band-words-out
