@@ -75,7 +75,7 @@ def bake(o, f0, f1, fn, paths):
 
 def setup(P, seed):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = P['spp']; cy.use_adaptive_sampling = True; cy.adaptive_threshold = P.get('thr', .06); cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
-    if hasattr(cy, 'denoising_quality'): cy.denoising_quality = 'BALANCED'
+    if hasattr(cy, 'denoising_quality'): cy.denoising_quality = 'BALANCED'; cy.denoising_prefilter = 'FAST'
     B = P.get('bounces', 1); cy.max_bounces = B + 1; cy.diffuse_bounces = B; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.transparent_max_bounces = 8; cy.adaptive_min_samples = 3; cy.use_light_tree = P.get('tree', True); cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.seed = seed % 999; cy.use_animated_seed = False; cy.film_transparent_glass = False
     sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = P['w'], P['h'], 100; sc.render.fps = P['fps']; sc.render.film_transparent = True; sc.render.use_motion_blur = P.get('mb', True); sc.render.motion_blur_shutter = .4
     im = sc.render.image_settings; im.file_format = 'PNG'; im.color_mode = 'RGBA'; im.compression = 5; sc.view_settings.view_transform = 'AgX'
@@ -102,6 +102,7 @@ def main(plan, out):
         if t <= bt[0]: return (t - bt[0]) / (bt[1] - bt[0])
         i = max(k for k, b in enumerate(bt) if b <= t); return i + (t - bt[i]) / ((bt[i + 1] - bt[i]) if i + 1 < len(bt) else bt[-1] - bt[-2])
     def beat(t): u = phase(t); return max(0.0, 1 - 2.2 * (u - math.floor(u)))
+    left, begun, spent, drawn = P.get('minutes', 0) * 60, time.time(), 0.0, 0
     for k, seg in enumerate(segs):
         # The last leg is the first world again, D seconds earlier in its own time, so that its last frame is frame 0.
         last = k == len(segs) - 1; back = D if last else 0; nxt = segs[1]['world'] if last else segs[k + 1]['world']; t0, t1 = seg['t0'] - back, segs[0]['t1'] if last else seg['t1']
@@ -149,6 +150,8 @@ def main(plan, out):
                 if box is None: continue
                 cd.clip_start = max(.03 * s, near * a.s * .96); sc.render.use_border = True; sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = box
             cd.dof.focus_distance = 3.4 * s; cd.dof.aperture_fstop = cd.lens * 1e-3 / (2 * .017 * s); sc.frame_set(G(t)); past = (dart.matrix_world.translation - leg.E).dot(leg.dir); dart.hide_render = past > 0 if not deep else dart.matrix_world.translation.y < 0; tic = time.time(); tag = 'abc'[deep]; sc.render.filepath = os.path.join(out, '%05d_%s.png' % (f, tag)); bpy.ops.render.render(write_still=True)
+            if not deep: drawn += 1
+            if left and drawn > 12 and (time.time() - begun) / drawn * len(want) > left and sc.cycles.samples > 2: sc.cycles.samples -= 1; P['spp'] = sc.cycles.samples; begun, drawn, left = time.time(), 0, left - (time.time() - begun); print('built: late, %d samples now' % P['spp'], flush=True)
             c = q.inverted() @ (Vector(spot[0]) + Vector((0, 0, .3)) - p)
             if not deep and -7 < c.z < -.6 and abs(c.x / -c.z) < half * P['w'] / P['h'] * .92 and abs(c.y / -c.z) < half * .75: seen.setdefault('%d %s' % (k, seg['world']), []).append(round(f / fps, 3))
             print('@@done %d %s %.1f' % (f, tag, time.time() - tic), flush=True)

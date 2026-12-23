@@ -39,8 +39,8 @@ def plan(song, seed, r, small=False):
     x = [grid[k + 1] - T * .28 for k in range(n + 1)]; x = [min(beats, key=lambda b: abs(b - v)) for v in x]; x = [(round(v * FPS) + .5) / FPS for v in x]        # ways through, on beats (the first comes sooner), and between two frames
     half = max(beats[1] - beats[0], min(beats, key=lambda b: abs(b - (x[-1] + T * .55)))); dur = round(half * FPS) / FPS; home = dict(world='bedroom', pal=r.randrange(3), seed=seed % 9973, spot=r.randrange(3))
     segs = [dict(home, t0=-(dur - x[n]), t1=x[0])] + [dict(world=w, pal=r.randrange(3), seed=seed % 9973 + 17 * (k + 1), t0=x[k], t1=x[k + 1], spot=r.randrange(3)) for k, w in enumerate(way)] + [dict(home, t0=x[n], t1=dur)]
-    w, h, spp = (360, 640, 8) if small else (int(os.environ.get('CQ_IN_W', 540)), int(os.environ.get('CQ_IN_W', 540)) * 16 // 9, int(os.environ.get('CQ_IN_SPP', 6)))
-    return dict(w=w, h=h, fps=FPS, spp=spp, **json.loads(os.environ.get('CQ_IN_SET') or '{}'), dur=dur, beats=beats[:80], seed=seed % 9973, hunt=hunt, segs=segs, line=line, font=os.path.join(HERE, 'animkit', 'kit', 'fonts', 'none') and _font()), t0
+    w, h, spp = (360, 640, 8) if small else (int(os.environ.get('CQ_IN_W', 540)), int(os.environ.get('CQ_IN_W', 540)) * 16 // 9, int(os.environ.get('CQ_IN_SPP', 4)))
+    return dict(w=w, h=h, fps=FPS, spp=spp, minutes=float(os.environ.get('CQ_IN_MIN', 60)), dur=dur, beats=beats[:80], seed=seed % 9973, hunt=hunt, segs=segs, line=line, font=os.path.join(HERE, 'animkit', 'kit', 'fonts', 'none') and _font()), t0
 
 
 def _font(): return next((p for p in (os.path.join(REPO, 'fonts', 'Fredoka.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)), None)
@@ -62,7 +62,7 @@ class Finish:
     def frame(self, i, d):
         def rd(tag): x = cv2.imread(os.path.join(d, '%05d_%s.png' % (i, tag)), -1); return None if x is None else cv2.cvtColor(x, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
         img = np.zeros((self.P['h'], self.P['w'], 3), np.float32)
-        for x in [y for y in (rd('c'), rd('b'), rd('a')) if y is not None]: img = x[..., :3] * x[..., 3:] + img * (1 - x[..., 3:])       # the farthest world first, each seen through the hole in the one before
+        for x in [y for y in (rd('c'), rd('b'), rd('a')) if y is not None]: al = cv2.GaussianBlur(x[..., 3], (0, 0), .8)[..., None]; img = x[..., :3] * al + img * (1 - al)       # the farthest world first, each seen through the hole in the one before
         img = cv2.resize(img, (W, H), interpolation=cv2.INTER_LANCZOS4); img = np.clip(img, 0, 1); soft = cv2.GaussianBlur(img, (0, 0), 1.4); img = img + .55 * (img - soft); lum = img.mean(-1, keepdims=True); img = np.clip(lum + (img - lum) * 1.18, 0, 1); img = np.clip(img * 1.05 - .014, 0, 1); small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hot = np.clip(small.max(-1, keepdims=True) - .72, 0, 1) * 2.4
         img = img + cv2.resize(cv2.GaussianBlur(small * hot, (0, 0), 14), (W, H)) * .55; img = img * self.vig + self.grain[i % 5]; s, c, al = self.text; img = img * (1 - s); img = img * (1 - al) + c * al; return (np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)
 
@@ -84,10 +84,14 @@ def main():
         v = sys.argv[sys.argv.index('--frames') + 1]; P['frames'] = sorted({min(n - 1, int(x)) for x in v.split(',')}); tic = time.time(); draw(P, tmp, lambda q: print(q[1:], flush=True)); ims = [Image.fromarray(fin.frame(i, tmp)).resize((432, 768), Image.LANCZOS) for i in P['frames']]; c = min(5, len(ims)); sh = Image.new('RGB', (432 * c, 768 * ((len(ims) + c - 1) // c)))
         for k, im in enumerate(ims): sh.paste(im, (432 * (k % c), 768 * (k // c)))
         sh.save(out); shutil.rmtree(tmp); print('sheet', out, K.record()['knobs']); return
+    if os.environ.get('CQ_IN_PART'):                              # "0/2": only that share of the frames, as a silent piece (for a sample drawn in two goes)
+        a, b = (int(x) for x in os.environ['CQ_IN_PART'].split('/')); P['frames'] = list(range(n * a // b, n * (a + 1) // b))
     draw(P, tmp, lambda q: int(q[1]) % 24 == 0 and print(*q[1:], flush=True)); vid = os.path.join(tmp, 'v.mp4')
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', vid], stdin=subprocess.PIPE)
-    for i in range(n): ff.stdin.write(fin.frame(i, tmp).tobytes())
-    ff.stdin.close(); ff.wait(); PT.mux(vid, song_dir, t0, n / FPS, out); seen = json.load(open(os.path.join(tmp, 'seen.json'))); rec = K.record()
+    for i in P.get('frames') or range(n): ff.stdin.write(fin.frame(i, tmp).tobytes())
+    ff.stdin.close(); ff.wait()
+    if P.get('frames'): shutil.copy(vid, out); shutil.copy(os.path.join(tmp, 'seen.json'), out[:-4] + '.json'); shutil.rmtree(tmp); return
+    PT.mux(vid, song_dir, t0, n / FPS, out); seen = json.load(open(os.path.join(tmp, 'seen.json'))); rec = K.record()
     json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + n / FPS, route=[s['world'] for s in P['segs']], seen={k: [v[0], v[-1]] for k, v in seen.items()}, line=P['line'].replace('\n', ' '))), open(out[:-4] + '.json', 'w'), ensure_ascii=False); shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs'], '%.1f s' % (n / FPS), seen and {k: len(v) for k, v in seen.items()})
 
 

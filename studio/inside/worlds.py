@@ -252,7 +252,7 @@ def lunch(W, o):
         c = ['#ff4f7a', '#3fb8e8', '#ffc21f', '#8f5fe0', '#4fc86a', '#ff7a2f'][(k + o['pal']) % 6]; g = W.group((x, y, 0)); W.cyl(.05, z, W.mat('#ffffff', 'plastic'), parent=g, n=14); h = W.group((0, 0, z), (PI / 2, 0, 0), parent=g); W.cyl(R, .24, W.mat(c, 'candy'), (0, 0, -.12), parent=h, bev=.1); W.wire([((.06 + (R - .14) * u / 50) * math.cos(u * .42), (.06 + (R - .14) * u / 50) * math.sin(u * .42), .1) for u in range(51)], .05, W.mat('#ffffff', 'candy'), parent=h); W.move(h, lambda t, k=k: dict(rz=(1.6 if k % 2 else -1.6) * t)); W.sway(g, .05, 4, k)
     W.wire([(.1 + 1.0 * math.cos(a), 13.4, 7.6 + 1.0 * math.sin(a)) for a in [3.5 + 2.4 * j / 12 for j in range(13)]], .27, W.mat('#ffd83a', 'matte'))
     for k in range(46):
-        x, y, z0, v = r.uniform(-3.4, 3.4), r.uniform(1.4, 9.8), r.uniform(0, 7), r.uniform(1.2, 1.9); g = W.group((x, y, z0), scale=r.uniform(.5, .8)); [W.ball(.15, W.mat(['#fff4d8', '#ffe6a8'][j == 4], 'bread'), (.13 * math.cos(j * 1.7), .13 * math.sin(j * 1.7), .1 * (j % 2)), parent=g, sub=2) for j in range(5)]; W.move(g, lambda t, x=x, y=y, z0=z0, v=v, k=k: dict(loc=(x, y, .1 + (z0 - v * t) % 7), rot=(t * 2 + k, t * 1.4, k)))
+        x, y, z0, v = r.uniform(-3.4, 3.4), r.uniform(1.4, 9.8), r.uniform(0, 7), r.uniform(1.2, 1.9); g = W.group((x, y, z0), scale=r.uniform(.5, .8)); [W.ball(.15, W.mat(['#fff4d8', '#ffe6a8'][j == 4], 'bread', glow=.3), (.13 * math.cos(j * 1.7), .13 * math.sin(j * 1.7), .1 * (j % 2)), parent=g, sub=2) for j in range(5)]; W.move(g, lambda t, x=x, y=y, z0=z0, v=v, k=k: dict(loc=(x, y, .1 + (z0 - v * t) % 7), rot=(t * 2 + k, t * 1.4, k)))
     for k in range(3): W.box((1.1, 1.1, .12), W.mat('#e8b45a', 'bread'), (.0 + .06 * k, 11.1, .06 + .125 * k), (0, 0, .12 * k), .04)
     W.area((-5, 0, 9), (0, 7, 0), 5, 900, '#fff0d8'); W.area((5, 9, 7), (0, 6, 0), 4, 420, '#ffd0a0'); W.area((0, 7.5, 4.2), (0, 11, .8), 1.5, 90, '#ffffff')
     return dict(win=3.4, z=2.0, path=[(.35, 2.9, 1.5), (-.35, 5.7, 2.4), (.4, 8.4, 1.6)], exit=(0, 11.1, .4, 0, 1.8), hides=[((-1.0, 4.2, .02), -.5, 1.05), ((1.05, 6.4, .02), -2.4, 1.05), ((-1.2, 10.6, .02), -.7, 1.0)])
@@ -285,7 +285,7 @@ def tank(W, o):
     bb = W.mat('#ffffff', 'glass')
     for k in range(75):
         x, y, s, p = r.choice([1.35, -1.2, r.uniform(-3, 3)]), r.choice([5.1, 7.6, r.uniform(1, 11)]), r.uniform(.04, .15), r.uniform(0, 7); W.move(W.ball(s, bb, (x, y, 0), sub=2), lambda t, x=x, y=y, p=p: dict(loc=(x + .14 * math.sin(t * 5 + p), y + .1 * math.cos(t * 4 + p), .5 + (p + 1.9 * t) % 7)))
-    W.box((1.9, 1.3, .7), W.mat('#c8b8e0', 'card'), (0, 11.1, .2), bev=.12); W.sun(70, 20, 1.6, '#e8fbff', 8); W.area((0, 5, 9), (0, 7, 0), 5, 900, '#d0f8ff'); W.area((-4, 0, 3), (0, 6, 1), 3, 230, '#80d0ff'); W.area((0, 7.6, 4), (0, 11, 1.2), 1.4, 110, '#fff0d8')
+    W.box((1.9, 1.3, .7), W.mat('#c8b8e0', 'card'), (0, 11.1, .2), bev=.12); W.sun(70, 20, 1.0, '#e8fbff', 8); W.area((0, 5, 9), (0, 7, 0), 5, 480, '#d0f8ff'); W.area((-4, 0, 3), (0, 6, 1), 3, 230, '#80d0ff'); W.area((0, 7.6, 4), (0, 11, 1.2), 1.4, 110, '#fff0d8')
     return dict(win=3.4, z=2.2, path=[(-.4, 2.9, 2.0), (.5, 5.7, 2.6), (-.3, 8.4, 2.0)], exit=(0, 11.1, .55, 0, 1.75), hides=[((-1.0, 4.4, .02), -.5, 1.1), ((-1.1, 7.0, .03), -.6, 1.1), ((1.25, 8.3, .04), -2.4, 1.1)])
 
 
@@ -423,7 +423,7 @@ def h_play(W, P):
 def h_bedroom(W, P):
     """The way home: a doll's house with one window lit."""
     z = .78; m = W.mat('#f2dcb8', 'wood'); sq = _rr(1.0, .92, .03); W.flat(_rr(1.36, 1.5, .02), .7, m, (0, .35, .76), holes=[[(x, y + .02) for x, y in sq]], bev=.015); W.flat(sq, .01, P, (0, .02, z), bev=0); a = .72; [W.box((1.08, .95, .09), W.mat('#c23b3b', 'wood'), (sx * .38, .35, 1.84), (0, sx * a, 0), .02) for sx in (-1, 1)]; W.flat([(-.66, 0), (.66, 0), (0, .62)], .68, m, (0, .35, 1.5), bev=.01); W.flat(disc(.14), .02, W.mat('#ffce5a', 'plastic', glow=5), (0, -.0, 1.72), bev=.004)
-    f = W.mat('#ffffff', 'wood'); [W.box((q[2], .08, q[3]), f, (q[0], -.01, z + q[1]), bev=.012) for q in ((-.53, 0, .07, 1.05), (.53, 0, .07, 1.05), (0, .49, 1.13, .07), (0, -.49, 1.2, .08))]; W.box((.2, .2, .5), W.mat('#a5533c', 'card'), (.42, .4, 2.05), bev=.02); [W.box((.24, .04, .96), W.mat('#2f7f79', 'wood'), (sx * .7, -.02, z), (0, 0, sx * .25), .015) for sx in (-1, 1)]; return z, .92
+    f = W.mat('#fff6e6', 'wood'); [W.box((q[2], .08 if q[2] > .5 else .06, q[3]), f, (q[0], -.02 if q[2] > .5 else -.005, z + q[1]), bev=.012) for q in ((-.53, 0, .07, 1.05), (.53, 0, .07, 1.05), (0, .49, 1.13, .07), (0, -.49, 1.2, .08))]; W.box((.2, .2, .5), W.mat('#a5533c', 'card'), (.42, .4, 2.05), bev=.02); [W.box((.24, .04, .96), W.mat('#2f7f79', 'wood'), (sx * .7, -.02, z), (0, 0, sx * .25), .015) for sx in (-1, 1)]; return z, .92
 
 
 WORLDS = dict(bedroom=bedroom, globe=globe, weather=weather, lunch=lunch, tank=tank, book=book, space=space, play=play)

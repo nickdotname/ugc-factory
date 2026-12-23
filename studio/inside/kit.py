@@ -50,8 +50,8 @@ class World:
         elif kind == 'water': n = noise(3.2, 3); bump(n, .35, .1)
         elif kind == 'foil': n = noise(7, 3, .4); bump(n, 1.0, .12)
         elif kind in ('glass', 'clear'):                                                   # a cheap clear shell: see-through with a rim of reflection, no refraction noise
-            out = nt.nodes['Material Output']; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeBsdfGlossy'); mx = nt.nodes.new('ShaderNodeMixShader'); fr = nt.nodes.new('ShaderNodeLayerWeight')
-            tr.inputs[0].default_value = (*[.35 + .65 * x for x in c], 1) if kind == 'clear' else (.97, .99, 1, 1); gl.inputs['Roughness'].default_value = .04; fr.inputs[0].default_value = .22 if kind == 'glass' else .4
+            out = nt.nodes['Material Output']; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeEmission'); mx = nt.nodes.new('ShaderNodeMixShader'); fr = nt.nodes.new('ShaderNodeLayerWeight')
+            tr.inputs[0].default_value = (*[.35 + .65 * x for x in c], 1) if kind == 'clear' else (.97, .99, 1, 1); gl.inputs[0].default_value = (.75, .92, 1, 1) if kind == 'glass' else (*[.4 + .6 * x for x in c], 1); fr.inputs[0].default_value = .22 if kind == 'glass' else .4
             L(fr.outputs['Fresnel'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], out.inputs[0])
         if glow: I['Emission Color'].default_value = (*c, 1); I['Emission Strength'].default_value = glow
         self.mats[key] = m; return m
