@@ -3710,6 +3710,57 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_mazerun_277173.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "mazerun",
+   "seed": 277173,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "lineup": [
+     "bfs",
+     "dfs",
+     "astar",
+     "greedy"
+    ],
+    "order": [
+     "greedy",
+     "astar",
+     "dfs",
+     "bfs"
+    ],
+    "steps": {
+     "bfs": 132,
+     "dfs": 129,
+     "astar": 92,
+     "greedy": 90
+    },
+    "lead_changes": 6,
+    "t0": 0.36,
+    "t1": 18.76
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-astar-greedy",
+    "palette": "candy",
+    "size": "17",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
