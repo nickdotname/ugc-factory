@@ -65,7 +65,8 @@ void look(float *img, float *Z, int W, int Hh, const double *eye, const double *
             float m = cl((rad - w) / foot + .5f), h2 = H(rr, s, 5), w1 = w / rad, l = .84f + .32f * h2 + .34f * (oy * .6f - ox * .6f) / rad * w1 * w1, vein = mx(0, 1 - fabsf(sinf(an * 5.5f)) * w1 * 9 / (1 + foot * 25)); v3 col = mul(mix(P[PAD1], P[PAD2], h2), l); if (h2 > .93f) col = mix(col, V(.55f, .16f, .10f), .5f); col = mix(col, P[PADL], cl(.40f * vein + (w1 > .90f ? .5f : 0) + .8f * expf(-z / 5)));
             pc = col; cover = m; bestk = kk; } }
         c = mul(c, 1 - .5f * shade); }
-      if (tiny > 0) { int rr = jr < 0 ? 0 : jr >= R ? R - 1 : jr, s = floorf(gx0 - .5f * (rr & 1) + .5f); s = s < 0 ? 0 : s >= C ? C - 1 : s; float z = now - born[rr * C + s], m = z > 0 ? .90f * mn(1, z / 4) : 0, h2 = .30f + .5f * H(rr, s, 5) * mx(0, 1.5f - foot) + .16f * sinf(x * .13f + y * .09f) + .10f * sinf(x * .31f - y * .23f); v3 col = mix(mix(P[PAD1], P[PAD2], cl(h2)), P[PADL], z > 0 ? .9f * expf(-z / 5) : 0); pc = mix(pc, col, tiny); cover = cover * (1 - tiny) + m * tiny; }
+      if (tiny > 0) { int rr = jr < 0 ? 0 : jr >= R ? R - 1 : jr, s = floorf(gx0 - .5f * (rr & 1) + .5f); s = s < 0 ? 0 : s >= C ? C - 1 : s; float z = now - born[rr * C + s], m = z > 0 ? .94f * mn(1, z / 4) : 0, h2 = .16f + .5f * H(rr, s, 5) * mx(0, 1.5f - foot) + .16f * sinf(x * .13f + y * .09f) + .10f * sinf(x * .31f - y * .23f); v3 col = mix(mix(P[PAD1], P[PAD2], cl(h2)), P[PADL], z > 0 ? .9f * expf(-z / 5) : 0); pc = mix(pc, col, tiny); cover = cover * (1 - tiny) + m * tiny; }
       c = mix(c, mul(had(pc, P[LIGHT]), 1 + .30f * k1 * k1 * k1), cover); }
-    c = mix(c, P[HOR], 1 - expf(-powf(d / 1500.f, 1.5f))); o[0] = c.x; o[1] = c.y; o[2] = c.z; }
+    float cs = sinf(x * .013f + t * .55f + 1.2f * sinf(y * .011f)) + .7f * sinf(y * .017f - x * .009f + t * .32f) + .35f * sinf(x * .041f + y * .033f + t * .6f); c = mul(c, 1 - .30f * cl((cs - .25f) * 1.5f) * cl(d / 90 - .3f));      // clouds go over
+    c = mix(c, P[HOR], 1 - expf(-powf(d / 3200.f, 1.5f))); o[0] = c.x; o[1] = c.y; o[2] = c.z; }
 }

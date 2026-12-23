@@ -1112,8 +1112,8 @@ targets:
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
-    paused: true               # until Dylan has seen the samples. Two questions are built and a subject rests three nights: build two more
-    experiment: true           # (studio/doubling/questions.py) before it takes a nightly slot, or it renders every other night only
+    paused: true               # until Dylan has seen the samples. Four questions are drawn (sand, blocks, dominoes, pond) and a subject
+    experiment: true           # rests three nights, so one a night never repeats inside the window (studio/doubling/questions.py)
     per_night: 1
     join: 24
   - campaign: museum_zoom     # @zoom.into.art

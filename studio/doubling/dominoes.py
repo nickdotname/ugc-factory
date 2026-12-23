@@ -71,7 +71,7 @@ class Dominoes(Race):
         u = np.clip((i - self.at[0]) / (W0 - self.at[0]), 0, 1); az = 19 + 8 * np.sin(u * 7.5 + 2.6) + 60 * np.clip((u - .72) / .28, 0, 1); el = 13 + 9 * np.sin(u * 9 + .5) - 4 * np.clip((u - .8) / .2, 0, 1)
         d = np.clip((i - W0 - 1.5 * b) / (3 * b), 0, 1); az = az + d * (-150 - az + 180); el = el + d * (9 - el); g = np.clip((i - self.push) / (self.tip[28] - self.push), 0, 1); az = az + (g > 0) * (g * 66 + 20 * np.sin(g * math.pi) - 0); el = el + (g > 0) * (14 * np.sin(g * math.pi) - 1 * g)
         z = np.clip((i - self.tip[28]) / (self.down - self.tip[28] + 3 * b), 0, 1); az = az + z * 26; el = el + 9 * z
-        wide = np.clip((kk - 25.5) / 2.5, 0, 1); far = 2.35 - .25 * np.sin(u * 11) + .20 * wide
+        wide = np.clip((kk - 25.5) / 2.5, 0, 1); far = 2.35 - .25 * np.sin(u * 11) + .20 * wide - .62 * z * (3 - 2 * z) * z
         k = np.exp(-.5 * (np.arange(-pad, pad + 1) / 5.5) ** 2); k /= k.sum(); sm = lambda v, q=k: np.convolve(np.pad(v, pad, 'edge'), q, 'valid')[pad:pad + n]; self.cam = np.stack([sm(kk), sm(az), sm(el), sm(far), sm(wide), sm(z)], 1)
 
     def eye(self, i):
@@ -113,7 +113,8 @@ class Dominoes(Race):
             add(p, ax, (SIDE / 2, SIDE / 2, FLOOR_M / 2 * .985), col, T3.TOWER)
         y = self.hand; at = lambda k, d: (REAR[k] + HT[k] * d[0], y * HT[k] * d[1])                                  # things to measure by, on the far side of the row
         S, Sc, Cn, Cc = [], [], [], []
-        b = f / self.every; u = ease((i - self.land - 2 * b) / (self.push - self.land - 2 * b)) if i > self.land else 0; m = .001; bx, by = (.2 + .7 * min(i, 40) / 40) * m * (1 - u) + (-2.45 * m + .8 * m * min(1, max(0, i - self.push) / 4)) * u, -y * 5.6 * m * (1 - u)      # the ladybird that does it
+        b = f / self.every; u = ease((i - self.land - 2 * b) / (self.push - self.land - 2 * b)) if i > self.land else 0; m = .001; bx, by = (1.3 + .9 * min(i, 40) / 40) * m * (1 - u) + (-2.45 * m + .8 * m * min(1, max(0, i - self.push) / 4)) * u, -y * 4.7 * m * (1 - u)      # the ladybird that does it
+        m *= .82
         for dx, dy, dz, q, c in ((0, 0, 1.1, 1.75, (226, 38, 40)), (1.7, 0, 1.0, .8, (28, 26, 32)), (-.5, .75, 2.05, .62, (28, 26, 32)), (-.5, -.75, 2.05, .62, (28, 26, 32)), (.55, 0, 2.3, .58, (28, 26, 32))): S.append((bx + dx * m, by + dy * m, dz * m + .08 * m * abs(math.sin(i * .9)), q * m)); Sc.append(lin(c))
         x, q = at(2, (-1.1, 1.5)); Cn.append((x, q, 0, .009525, .00152)); Cc.append(lin((206, 122, 78)))
         x, q = at(8, (-.7, 1.25)); Cn.append((x, q, 0, .041, .095)); Cc.append(lin((250, 246, 236))); Cn.append((x, q, .0951, .036, .0004)); Cc.append(lin((92, 52, 34)))

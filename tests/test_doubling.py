@@ -69,3 +69,27 @@ def test_the_win_lands_on_a_bar_line_of_the_song(name):
     for slug in ('full-ride', 'talk', 'prologue'):
         d = os.path.join(REPO, 'studio', 'songs', slug); v = Plan(d, 3, 10, 60); song = json.loads(_rd('studio', 'songs', slug, 'song.json')); b = A.beat_of_time(song, v.t0 + v.at[cls.STEPS - 1] / R.FPS)
         assert abs(b - round(b)) < 1e-3 and round(b) % 4 == 0 and cls.STEPS == Q.QUESTIONS[name]['steps'] and v.n / R.FPS < 34 and v.gap[1] - v.gap[0] < .6, (slug, b, v.n)
+
+
+def test_the_dominoes_are_true_to_size_and_fall_through_nothing():
+    import math
+    D = _mod('dominoes')
+    assert abs(D.HT[28] - 426.1) < .1 and all(abs(b / a - 1.5) < 1e-3 for a, b in zip(D.HT, D.HT[1:])) and D.spell(D.HT[0]) == '5 mm' and D.spell(D.HT[28]) == '426 m'
+    for th in (0.0, .3, .8, 1.3):                                         # however far the next one has tipped, this one comes to rest on its back
+        a = D.lean(12, th); x, z = D.corner(12, a); h = D.HT[13]; bx, bz = D.FRONT[13] - D.THICK * h * math.cos(th), D.THICK * h * math.sin(th)
+        assert abs((x - bx) * math.cos(th) - (z - bz) * math.sin(th)) < 1e-6 * h and 0 < a < 1.5
+    r = 1 - (D.FRONT[28] + D.HT[28] * math.sin(math.asin((D.TX - D.SIDE / 2 - D.FRONT[28]) / D.HT[28]))) / (D.TX - D.SIDE / 2); assert abs(r) < 1e-9      # and the last one reaches the tower
+
+
+@pytest.mark.parametrize('name', ['dominoes', 'pond'])
+def test_the_new_questions_plan_on_every_song_without_drawing(name, monkeypatch):
+    import knobs
+    M = _mod(name); cls = getattr(M, name.capitalize())
+    if name == 'pond': monkeypatch.setattr(M.WT, 'props', lambda petals: None)
+    for slug in ('full-ride', 'talk'):
+        v = cls(os.path.join(REPO, 'studio', 'songs', slug), 3, 10, 60); assert len(v.cam) == v.n > v.land + 60 and v.n / 30 < 32
+        if name == 'pond':
+            for k in range(17):                                           # after each step exactly its number of pads is open, on both sides
+                i = (v.at[k] if k < 16 else v.n) - .6
+                assert [int((v.order[s][0] <= i).sum()) for s in (-1, 1)] == [M.Q_['a'](k), M.Q_['b'](k)]
+        else: assert v.push < v.tip[1] and v.down < v.n - 20 and all(a < b for a, b in zip(v.tip, v.tip[1:]))

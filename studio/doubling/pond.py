@@ -19,7 +19,7 @@ SKIES = {'rose': ([(255, 190, 176), (112, 128, 206), (255, 150, 96), (255, 214, 
                   [(255, 222, 160), (86, 164, 230), (255, 196, 110), (255, 246, 232), (110, 140, 150), (92, 158, 66), (156, 190, 78), (222, 206, 186), (255, 250, 236), (70, 160, 160), (18, 84, 116), (255, 96, 40), (255, 246, 236), (255, 120, 150), (255, 226, 110), (255, 255, 255), (34, 136, 66), (120, 188, 62), (226, 240, 130)]),
          'jade': ([(176, 226, 214), (36, 104, 142), (190, 255, 220), (214, 246, 240), (40, 100, 110), (42, 112, 82), (88, 146, 84), (160, 176, 176), (220, 238, 236), (36, 124, 122), (8, 50, 74), (255, 118, 30), (255, 250, 240), (255, 180, 90), (255, 240, 150), (220, 240, 255), (18, 104, 74), (72, 156, 80), (176, 226, 140)],
                   [(255, 240, 200), (62, 170, 206), (255, 232, 150), (255, 255, 250), (90, 150, 140), (70, 156, 78), (140, 192, 84), (216, 214, 196), (255, 254, 240), (44, 160, 150), (10, 78, 100), (255, 118, 30), (255, 250, 240), (255, 160, 90), (255, 240, 150), (255, 255, 255), (22, 130, 74), (104, 186, 72), (214, 242, 146)])}
-LILY = {'pink': [(1.0, .30, .48), (1.0, .82, .86)], 'white': [(1.0, .96, .92), (1.0, .88, .62)], 'violet': [(.52, .30, 1.0), (.94, .84, 1.0)]}
+LILY = {'pink': [(1.0, .26, .46), (1.0, .64, .76)], 'white': [(1.0, .96, .92), (1.0, .88, .62)], 'violet': [(.52, .30, 1.0), (.94, .84, 1.0)]}
 
 
 def inside(x, y):
@@ -54,7 +54,7 @@ class Pond(Race):
             for q in k: self.lily.append((x[q], y[q], self.land + (3 + 5.0 * rng.random() + .16 * abs(x[q]) + .13 * y[q]) * f / self.every / 13.6, rng.uniform(1.5, 2.6), rng.random() < .5))
         self.lily.append((FIRST[0], FIRST[1], self.land, 2.6, False)); self.lily = np.array(self.lily, np.float64)
         b = f / self.every; key = [(-20, 2.6, 50, 13, 3.4, 68.5), (self.at[1], 1.4, 45, 17.5, 2.6, 69.5), (self.at[3], -5, 30, 30, 1, 71), (self.at[6], 13, 12, 50, 3, 84), (self.at[8], -24, -8, 88, 0, 108), (self.at[10], 36, -30, 140, 2, 130), (self.at[12], -34, -50, 225, 0, 158), (self.at[14], 12, -46, 345, 0, 188), (self.land + 1.6 * b, 0, 2, 480, 0, 196),
-               (self.land + 4.2 * b, 4, 0, 130, 2, 116), (self.land + 6 * b, 9, 40, 11, 9, 88), (self.land + 10 * b, 21, 96, 6.5, 15, 150), (n + 5, 9, 160, 8.5, 6, 226)]
+               (self.land + 4.2 * b, 4, 0, 130, 2, 116), (self.land + 6 * b, 9, 40, 11, 9, 88), (self.land + 10 * b, 22, 104, 6.0, 13, 165), (n + 5, 7, 236, 8.0, 4, 330)]
         t = np.arange(-40, n + 40, dtype=float); k = np.exp(-.5 * (np.arange(-40, 41) / 9.0) ** 2); k /= k.sum(); q = np.array(key); v = [np.interp(t, q[:, 0], np.log(q[:, c]) if c == 3 else q[:, c]) for c in range(1, 6)]; self.cam = np.stack([np.convolve(a, k, 'valid') for a in v], 1); self.cam[:, 2] = np.exp(self.cam[:, 2])
 
     def eye(self, i):
@@ -73,6 +73,10 @@ class Pond(Race):
         L = self.lily; o = np.clip((i - L[:, 2]) / 15.0, 0, 1); m = o > 0
         if m.any(): L, o = L[m], o[m]; d = np.degrees(np.arctan2(e[2], np.hypot(L[:, 0] - e[0], L[:, 1] - e[1]))); k = np.abs(np.array(WT.ELEV)[None] - d[:, None]).argmin(1) * 3 + (o > .35).astype(int) + (o > .72); grow = 1 - np.exp(-4.5 * o) * np.cos(5 * o); put(L[:, 0], L[:, 1], np.zeros(len(L)), L[:, 3] * grow, k.astype(float), np.ones(len(L)), L[:, 4], np.full(len(L), 1.25), .90)
         for x, y, z, leap, fl in frogs: put(np.array([x]), np.array([y]), np.array([z]), np.array([1.9]), np.array([15.0 + leap]), np.ones(1), np.array([fl]), np.array([.75 + .15 * g]), .97)
+        for a, x0, y0, z0, vx, vy, m in ((self.at[8], -150, 40, 62, 74, 34, 9), (self.at[13] - 10, 210, 60, 210, -92, 40, 11), (self.land + 5 * f / self.every, -46, 130, 20, 16, 34, 7)):          # herons, three times across
+            ag = (i - a) / FPS
+            if not -.2 < ag < 4.5: continue
+            k = np.arange(m); wg = (k + 1) // 2 * np.where(k % 2, 1, -1); h = math.hypot(vx, vy); sc = 1.0 + z0 / 60; X = x0 + vx * ag - vx / h * abs(wg) * 5 * sc - vy / h * wg * 4 * sc; Y = y0 + vy * ag - vy / h * abs(wg) * 5 * sc + vx / h * wg * 4 * sc; q = np.array([19, 20, 21, 20])[((i / 3.2 + k * .8).astype(int)) % 4]; put(X, Y, z0 + 1.2 * np.sin(i / 9 + k), np.full(m, 5.5 * sc), q.astype(float), np.ones(m), np.full(m, float(vx < 0)), np.full(m, .95), .5)
         img = np.empty((H, W, 3), np.float32); Z = np.empty((H, W), np.float32); WT.look(img, Z, e, w, r, u, foc, cx, cy, self.born, i + .5, self.x0, self.y0, self.edge, P, sun, np.array(fish), np.array(rings or [(0, 0, 9, 0)]), t)
         S = np.concatenate(S); S = S[np.argsort(-S[:, 2])]; WT.stand(img, Z, S.astype(np.float64), self.tex, P[0].astype(np.float64), P[8].astype(np.float64))
         o = img * 1.18; o = o * (1 + o / 5) / (1 + o * .55); q = cv2.resize(np.maximum(o - .66, 0), (W // 4, H // 4), interpolation=cv2.INTER_AREA); o = o + .6 * cv2.resize(cv2.GaussianBlur(q, (0, 0), 16), (W, H)); return np.clip(np.clip(o, 0, 1) ** (1 / 2.2) * 255 + DITHER, 0, 255).astype(np.uint8)

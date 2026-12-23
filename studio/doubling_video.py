@@ -5,11 +5,11 @@
     python studio/doubling_video.py SONG_DIR SEED SHEET.png --frames 0,60,200
 
 After @gravityplay.lab's "1 ball x2 against 1,000,000" (11.3M and 14M views on a page of 4,283 followers,
-docs/brain/reviews/2026-12-22-niche-winners.md, 1): the mechanic only, no balls and no shafts. Every thing on the table is counted and
+docs/brain/reviews/2026-12-22-niche-winners.md, 1): the mechanic only, no balls and no shafts. Every thing in the picture is counted and
 drawn, both sides at one scale, the eye pulling back as they grow. The winning step lands on a bar line, after three quarters of a
 beat of silence, and the bar is the one, of the next few, where the song's drums come back hardest.
 Questions: studio/doubling/questions.py (eight worked out, `built` ones drawn). A new one is a class on race.Race.
-Knobs: question (the subject), look, turn (blocks), side (dominoes), sky (pond)."""
+Knobs: question (the subject), look, turn (blocks), side (dominoes), sky and lily (pond)."""
 import os, sys, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'doubling')); sys.path.insert(0, HERE)
 import importlib

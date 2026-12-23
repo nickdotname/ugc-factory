@@ -37,7 +37,7 @@ def stand(img, Z, S, tex, P0, tint):
     for q in range(S.shape[0]):
         X, Y, D, s, k, a, fl, li = S[q]
         if s < .8: continue
-        k = int(k); m = 1 - math.exp(-(D / 1500.0) ** 1.5); y0, y1 = int(Y - s), int(Y); st = max(1, int(n / s)); st = min(st, 24)
+        k = int(k); m = 1 - math.exp(-(D / 3200.0) ** 1.5); y0, y1 = int(Y - s), int(Y); st = max(1, int(n / s)); st = min(st, 24)
         for v in range(max(0, y0), min(H, y1 + 1)):
             for u in range(max(0, int(X - s / 2)), min(W, int(X + s / 2) + 1)):
                 if Z[v, u] < D - 1.0 and Z[v, u] > 0: continue
@@ -63,7 +63,7 @@ ELEV = (8, 26, 45, 65, 88)
 
 
 def props(petals, frog=(.34, .62, .10)):
-    """The pictures: a water lily at five heights of the eye and three stages of opening, two frogs, reeds, a tree. -> (count, 224, 224, 4), linear."""
+    """The pictures: a water lily at five heights of the eye and three stages of opening, two frogs, reeds, a tree, a heron in three beats of its wings. -> (count, 224, 224, 4), linear."""
     import sys, cv2
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'coverviz')); import bloom as F
     out = []; Rr, Cc = 49, 84
@@ -94,4 +94,9 @@ def props(petals, frog=(.34, .62, .10)):
     shot(b)
     b = F.Bed(); b.tube(F.curve([(0, -1, 0), (.03, -.6, 0), (-.02, -.1, 0)], 8), .07, (.22, .13, .08))
     for k in range(34): an, h = r.uniform(0, 6.28), r.uniform(-.35, .72); w = .62 * math.sqrt(max(.05, 1 - ((h - .12) / .72) ** 2)); d = math.sqrt(r.random()); b.ball((w * d * math.cos(an), h, w * d * math.sin(an)), r.uniform(.16, .27), np.float32((.16, .40, .10)) * r.uniform(.75, 1.35), .05)
-    shot(b); return np.clip(np.nan_to_num(np.stack(out).astype(np.float32), nan=0.0, posinf=2.0, neginf=0.0), 0, 2.2)
+    shot(b)
+    for up in (.42, .05, -.30):                                                     # a white heron on the wing, seen from behind and above
+        b = F.Bed(); w = np.float32((1.25, 1.25, 1.3)); b.ball((0, 0, 0), .13, w, .3, (.8, 2.6, .8), (0, .62, .78)); b.tube(F.curve([(0, -.16, -.2), (0, -.44, -.5)], 6), .022, (.2, .2, .24)); b.ball((0, .24, .3), .07, w); b.tube(F.curve([(0, .26, .36), (0, .33, .52)], 4), .022, (1.2, .7, .1))
+        for s in (-1, 1): L = F.curve([(0, .04, .05), (s * .42, .10 + up * .55, .10), (s * .95, up, -.10)], 14); P, v = F.strap(L, .20 * np.sqrt(np.linspace(1, .06, 14)), .1, face=(0, 1, -.6)); b.sheet(P, w * (1 - .75 * np.linspace(0, 1, 14)[:, None, None] ** 6), .8)
+        shot(b, eye=6.0)
+    return np.clip(np.nan_to_num(np.stack(out).astype(np.float32), nan=0.0, posinf=2.0, neginf=0.0), 0, 2.2)
