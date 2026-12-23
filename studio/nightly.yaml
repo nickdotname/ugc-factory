@@ -1126,8 +1126,11 @@ targets:
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
-    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"). Two questions so far, so sand and blocks take turns
-    experiment: true           # until pond and dominoes are drawn (studio/doubling/questions.py)
+    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): sand and blocks take turns
+    experiment: true
+    # 2026-12-23: pond and dominoes are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
+    # HELD in studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
+    retire: {question: [pond, dominoes]}
     per_night: 1
     join: 24
   - campaign: museum_zoom     # @zoom.into.art
