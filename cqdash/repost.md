@@ -11,6 +11,6 @@ For each one you want: download the video (the link), post it from @close__quart
 | 3 | earth.data.live | Myth of Sisyphus | 1503 | 9 | 1 | - | track paper · rainbow | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-21/38a3c903-5c14-4b5c-9c7a-4767b6b659c6.mp4) |
 | 4 | tiny.code.loops | Evil Close Quarters | 918 | 4 | 4 | - | tinycode julia | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/c0bbfc69-bafa-439d-9160-975ae0d5962a.mp4) |
 | 5 | tiny.code.loops | Epilogue: Dismissal | 397 | 2 | 8 | - | tinycode voronoi | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/818b174b-4a1e-4135-9b16-5df9aaebaf6e.mp4) |
-| 6 | tiny.code.loops | Epilogue: Dismissal | 147 | 4 | 2 | - | tinycode sunflower | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/a0e5257b-96e7-4146-b227-ba5b79050311.mp4) |
-| 7 | ascii.terminal.dreams | Prologue: Before | 299 | 3 | 3 | - | cover_ascii nighttrain | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/c9ee8964-5b99-43f8-9d45-c00c4cdf647f.mp4) |
+| 6 | ascii.terminal.dreams | Prologue: Before | 318 | 4 | 3 | - | cover_ascii nighttrain | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/c9ee8964-5b99-43f8-9d45-c00c4cdf647f.mp4) |
+| 7 | tiny.code.loops | Epilogue: Dismissal | 147 | 4 | 2 | - | tinycode sunflower | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/a0e5257b-96e7-4146-b227-ba5b79050311.mp4) |
 | 8 | earth.data.live | Won't Be the Same Again | 1381 | 2 | 1 | - | duel big_box · sweep | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-21/e2e02e7b-c59e-4bff-9392-d4b1e193b05b.mp4) |
