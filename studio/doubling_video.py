@@ -9,7 +9,7 @@ docs/brain/reviews/2026-12-22-niche-winners.md, 1): the mechanic only, no balls 
 drawn, both sides at one scale, the eye pulling back as they grow. The winning step lands on a bar line, after three quarters of a
 beat of silence, and the bar is the one, of the next few, where the song's drums come back hardest.
 Questions: studio/doubling/questions.py (eight worked out, `built` ones drawn). A new one is a class on race.Race.
-Knobs: question (the subject), look, turn (blocks)."""
+Knobs: question (the subject), look, turn (blocks), side (dominoes), sky (pond)."""
 import os, sys, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'doubling')); sys.path.insert(0, HERE)
 import importlib
@@ -17,7 +17,7 @@ import knobs as K
 
 from questions import BUILT
 
-DRAWN = {'sand': ('sand', 'Sand'), 'blocks': ('blocks', 'Blocks')}
+DRAWN = {'sand': ('sand', 'Sand'), 'blocks': ('blocks', 'Blocks'), 'dominoes': ('dominoes', 'Dominoes'), 'pond': ('pond', 'Pond')}
 
 if __name__ == '__main__':
     q = K.pick('question', BUILT, random.Random(int(sys.argv[2]) * 7919)); mod, cls = DRAWN[q]
