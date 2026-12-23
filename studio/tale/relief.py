@@ -21,7 +21,7 @@ class Set:
             e = cv2.GaussianBlur(A, (0, 0), 1.6); fz = np.clip((e - .5 + .30 * np.maximum(np.roll(k.noise(12, 2), (y0, x0), (0, 1))[:y1 - y0, :x1 - x0], -.7)) * 2.2 + .5, 0, 1); c = c / np.maximum(a, 1e-3) * np.minimum(fz, np.maximum(A, .0) * 1.0)[..., None]; a = np.minimum(fz, A)[..., None]; A = a[..., 0]
         if round_:                                         # round: the light is up and to the left
             d = 2; hh = cv2.GaussianBlur(cv2.resize(A, None, fx=1 / d, fy=1 / d, interpolation=cv2.INTER_AREA), (0, 0), round_ / d); gx = cv2.Sobel(hh, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(hh, cv2.CV_32F, 0, 1, ksize=3); L = (gx * .55 + gy * .85) * round_ / d * .42; L = cv2.resize(np.clip(L, -.55, .40) + .16 * (hh - .75), (x1 - x0, y1 - y0)); c = c * (1 + L)[..., None] + shine * np.maximum(L, 0)[..., None] * a
-        if drop: sh = cv2.warpAffine(A, np.float32([[1, 0, dist * .5], [0, 1, dist]]), (x1 - x0, y1 - y0)); sh = cv2.resize(cv2.GaussianBlur(sh[::4, ::4], (0, 0), dist * .22), (x1 - x0, y1 - y0))[..., None]; self.img[s] *= 1 - drop * sh
+        if drop: sh = cv2.warpAffine(A, np.float32([[1, 0, dist * .5], [0, 1, dist]]), (x1 - x0, y1 - y0)); sh = cv2.resize(cv2.GaussianBlur(sh[::4, ::4], (0, 0), max(.6, abs(dist) * .22)), (x1 - x0, y1 - y0))[..., None]; self.img[s] *= 1 - drop * sh
         self.img[s] = self.img[s] * (1 - a) + c
 
 

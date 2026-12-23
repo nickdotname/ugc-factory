@@ -10,6 +10,9 @@ medium: the paint leaks, the inks come apart, the film burns, the safety card fo
   guide   oil paintings on a museum wall            aisle   a three-ink print, filmed like wildlife
   cards   a silent film whose title cards talk back  foxes   a flat 1970s counting book
   safety  the line drawings on an aeroplane's card   socks   two sock puppets on a talk show
+  theatre a toy theatre of cut card                 bus     a bus ride in plasticine
+  hands   shadow animals on a bedroom wall          weather a weather board with magnets
+  cave    red earth on a rock wall, by firelight    xray    a suitcase on the airport's screen
 Readings: studio/tale/reads (ElevenLabs, bought once, in the repo; `cards` has none). The song plays all through, ducked under the
 voice, its singer out from the first line to the last, and comes in full where the story's own big moment (`hit`) is.
 
