@@ -37,7 +37,7 @@ NIGHTS = {'L': dict(line='L', col='#7c858c', lit='#e8ecf2', dest='8 Av', stops=L
                     board=[(-99, '1 min'), (1.5, '2 min'), (4.0, '3 min'), (6.0, '5 min')],
                     sing=[('hop', 48.33), ('off', 48.59), ('the', 48.75), ('L', 49.03), ('train', 49.15)]),
           # `soon`: made only when CQ_KNOBS asks for it, until Dylan has seen a sample; then take the two words out and the nightly picks it up (nightly.held_ok)
-          '7': dict(soon=True, line='7', col='#9a38a1', lit='#f0b8f4', dest='Flushing', stops=S7, at='Flushing-Main St', secs=20)}
+          '7': dict(line='7', col='#9a38a1', lit='#f0b8f4', dest='Flushing', stops=S7, at='Flushing-Main St', secs=20)}
 
 
 def timetable(ends, n):

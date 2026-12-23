@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (17:07, Dylan: "I'm stuck, apart from that all perfect. And yes 7 train can go live"): `bandworlds` prints the sung words and cuts the band's own Paris video too (@close__quarters, trials); the first confirmed lines are in studio/lyrics_confirmed.json; the 7 train is live on nyc.daily.aesthetic.
 - 2026-12-23 (16:20): the.loose.change: the three regular pick a side reels Buffer held for 12-23, 24 and 25 taken back (Dylan: "Sure remove and move to trial reels") with the new take-back job (scripts/take_back.py: named posts only).
 - 2026-12-23: Subway Maintenance 1:46 is **"that station is under maintenance"** (Dylan); the transcription had dropped the last word. lines.json has it at 109.26 s (forced alignment 109.30 to 110.76, and the vocal's own attack). The 7 film ends on it: the last stop's gate slams on the word. No other format draws this line. The lines after it ("all that time", "you engraving") sound wrong too and wait for his words.
 - 2026-12-23: **nyc.daily.aesthetic, `held`, the 7 train** (`soon=True`: not live until Dylan has seen it): you are on the 5:29 local, the 5:31 express passes you just before 90 St with the song on board. Two real trips of the timetable; 52 St and 69 St go by closed, as they are through 2027. [[styles]]
