@@ -5,6 +5,9 @@ what-if-town.md section 10):
 2. Two people living with it, one joke each, somewhere else each time.
 3. One kid it goes wrong for, through something he can't help (a hiccup, a yawn, a crush).
 4. Every way of fixing it makes it worse, for more people each time.
+   Some stories are about the music (Dylan, 2026-12-23: "it becomes important to the plot"): there the record is the rule. Pick the
+   moment in the stems first (a stop, an entry, an end), check that it can be heard, and write to it. No lyrics on screen, the
+   title once, as a thing in the story, never as an advert.
 5. The whole town pays. A place nobody would have guessed from line 1.
 6. "Everybody except ...": the one the rule never touched, on screen from the first second.
 7. The last sound is the first picture again.
@@ -79,6 +82,53 @@ STORIES = {
     # ---- written, not staged yet (`draft`): each needs the actions it names in animkit/skills/blox/law_actions.js, a sentence each
     # below, and a caption bank. A draft is never drawn at night.
 
+    # Three more where the record is the rule, each timed to a moment measured in the stems.
+    # Talk, from its first second: there is no bass until 15.1 s, then it arrives (-70 to -30 dB). Until then the renderer thins the whole
+    # mix (a high-pass at 250 Hz), so the listener has not heard bass either. The street is flat card until it lands
+    'bass': dict(song='talk', cue=(15.1,), draft=dict(thin='a street of flat card, everybody thin as paper, sounds like a phone in a cup', wobble='the Mayor on a balcony, his great speech a squeak; people nodding', wind='a dancer in a club, one finger moving politely, a crowd of one-finger dancers',
+                              box='a basement, Red and Blue, a dusty box the size of a fridge with a plug', plug='the plug an inch from the wall; Red shaking his head, Blue nodding', drop='on 15.1: the cone moves; the street goes from card to solid, houses fatten, hats lift, every window hums', mayor='the Mayor again, his voice now shaking tiles off the roof, delighted', granny='Grandma on a washing machine that crosses the road by itself', next='the next town over, flat, ears turning to the hill', knock='a flat hand on a solid door'), beats=[
+        ('n', "In this town, nobody has ever heard *bass*.", [('thin', 1, {})], {}),
+        ('n', "The mayor's speeches are *adorable*.", [('wobble', 1, {})], {}),
+        ('n', "At the club, we dance with one *finger*.", [('wind', 1, {})], {}),
+        ('n', "Then my brother found a *box* in the basement.", [('box', 1, {})], {}),
+        ('n', "It said, do not plug *in*.", [('plug', 1, {})], dict(say='[deadpan] It said, do not plug in.')),
+        ('blue', "I already plugged it *in*.", [('plug', 1, {})], dict(hold=.2)),
+        ('n', "", [('drop', 1, {})], dict(mute=1, hold=2.4)),
+        ('n', "The mayor got *re-elected*.", [('mayor', 1, {})], {}),
+        ('n', "Grandma's washing machine left *town*.", [('granny', 1, {})], {}),
+        ('n', "And the next town over sent a *complaint*.", [('next', 1, {})], {}),
+        ('n', "It said... what *is* that?", [('knock', 1, {})], dict(hush=1)),
+        ('blue', "Bring a *box*.", [('knock', 1, {})], dict(hold=.4)),
+    ]),
+    # Talk: the voice is gone from 98.6 to 102.3 s, digital silence in its stem, and comes back loud. Everybody but the piano stops
+    'freeze': dict(song='talk', cue=(98.6, 102.3), draft=dict(sing='the singer on a roof, a street moving to her mouth, stopping dead when it closes', barber='a barber, scissors open, one half of a haircut', goalie='a goalkeeper in mid air, the ball past him, a seagull nest on his glove', roof='two movers on a roof with a piano on a rope, Blue below tying a shoe', breath='the singer breathing in: 98.6', slip='every person still, the rope running, the piano coming down in real time, Blue\'s eyes the only thing that moves', red='Red across the street, frozen mid step, his eyes going from the piano to the singer', hum='Red\'s mouth: closed, trembling, open', move='102.3: Blue steps left, the piano lands where he was, on the beat', bow='Red singing in the wreckage, the street moving to him, badly', stopred='Red stops to bow; everybody freezes'), beats=[
+        ('n', "In this town, nobody can *move* when the singer stops.", [('sing', 1, {})], {}),
+        ('n', "So never get a haircut near a *chorus*.", [('barber', 1, {})], {}),
+        ('n', "Our goalie has been in the air since *March*.", [('goalie', 1, {})], {}),
+        ('n', "Then two guys lifted a *piano* over my brother.", [('roof', 1, {})], {}),
+        ('n', "And she took a *breath*.", [('breath', 1, {})], dict(hush=1)),
+        ('n', "People stop. Pianos *don't*.", [('slip', 1, {})], dict(gap=.5, say="[deadpan] People stop. Pianos don't.")),
+        ('n', "I couldn't move. But nobody said I couldn't *sing*.", [('red', .6, {}), ('hum', .4, {})], dict(gap=1.9)),
+        ('n', "", [('move', 1, {})], dict(gap=3.7, until=5.4, mute=1)),
+        ('n', "I'm not *good*.", [('bow', 1, {})], dict(say="[deadpan] I'm not good.")),
+        ('blue', "Don't *stop*.", [('bow', 1, {})], {}),
+        ('n', "So now I can never...", [('stopred', 1, {})], dict(hold=.5)),
+    ]),
+    # Hair of the Dog, its last half minute: the voice ends at 119.9 s, everything else at about 121. Red is the quiet after the song
+    'parts': dict(song='hair-of-the-dog', cue=(119.9, 121.0), draft=dict(parts='a kitchen filling up: each person appears on the first note of their stem', mom='Mom, made of light at the edges, there while the voice sings, gone between lines', dad='Dad and the drums, blinking in on the hits', blue='Blue on the sofa, solid as long as the bass is', table='a table laid for five, four people, one empty chair with RED on it', empty='the last note: they go one by one, Mom first; the room is still; Red is in the chair', notes='Red reading notes stuck to the fridge: ATE YOUR CAKE. SORRY. MOM SAYS HI', tail='the record starts again; for its first breath all five are at the table', five='a hand up, a hand up, not quite touching', gone='the chair, empty'), beats=[
+        ('n', "In this town, you only exist while your part is *playing*.", [('parts', 1, {})], {}),
+        ('n', "Mom is the *singer*. She's gone between lines.", [('mom', 1, {})], {}),
+        ('n', "Dad's the drums. He's *exhausting*.", [('dad', 1, {})], {}),
+        ('n', "My brother's the *bass*. He never leaves the couch.", [('blue', 1, {})], {}),
+        ('n', "And there's a chair for *me*.", [('table', 1, {})], {}),
+        ('n', "I'm the *quiet*. After the song.", [('empty', 1, {})], dict(gap=1.2, hush=1)),
+        ('n', "So I've never *met* them.", [('notes', 1, {})], dict(hush=1)),
+        ('n', "They leave me *notes*.", [('notes', 1, {})], dict(hush=1)),
+        ('n', "But if somebody plays it *again*...", [('tail', 1, {})], dict(hush=1)),
+        ('blue', "*Hi*.", [('five', 1, {})], dict(hush=1, hold=.3)),
+    ]),
+
+    # Extras, without the music in the plot
     # the star he has to blow out last is the sun. Loop: the match that lights the dark is the first candle again
     'candles': dict(draft=dict(cake='a birthday table; every candle blown out, a star goes out in the window behind it', blaze='a cake with ninety candles, a fire engine parked beside it, Grandma flat-faced',
                                telescope='an observatory, a chair still spinning, three stars left', sneeze='Blue over a cake with nine candles, the sneeze, nine stars gone one by one', ship='a cargo ship through the cereal aisle, the captain looking at a map',
