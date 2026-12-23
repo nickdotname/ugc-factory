@@ -36,3 +36,14 @@ def test_a_shut_door_takes_the_highs():
     P = scenes.PLACES['queue']; cam = scenes.flight(P['keys'], 22.4)[60:61]
     shut, open_ = (hear.trace(P, cam, np.array([d]), 1, 1500)[0][0, 0].sum((0, 2)) for d in (0., 1.))
     fall = 10 * np.log10(open_ / shut); assert fall[5] > fall[0] + 8
+
+
+def test_every_song_has_room_for_the_flight(monkeypatch):
+    pytest.importorskip('cv2'); pytest.importorskip('librosa'); sf = pytest.importorskip('soundfile')
+    import spots_video as V
+    for d in sorted((REPO / 'studio' / 'songs').iterdir()):
+        if not (d / 'song.json').exists(): continue
+        for t in ('20,45', '400,425'):
+            monkeypatch.setenv('CQ_WINDOW', t); R = V.Run(str(d), 5); assert 19 < R.dur < 26, d.name
+            assert R.t0 >= -.01 and R.t0 + R.dur < sf.info(str(d / 'master.ogg')).duration, d.name
+            assert R.at[1] * R.dur > 3 and all(b > a for a, b in zip(R.at, R.at[1:]))

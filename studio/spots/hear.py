@@ -31,7 +31,8 @@ def song(song_dir, t0, dur):
     off = float(PT.song_of(song_dir).get('stems_start_sec') or 0); Z = {}; f, _, Y = signal.stft(y.T, SR, nperseg=2048, noverlap=1536)
     for s in ('Drums', 'Bass', 'Vocals', 'Other'):
         p = os.path.join(song_dir, 'stems', s + '.ogg'); sr = sf.info(p).samplerate; a = max(0, int((t0 - off) * sr)); x = sf.read(p, start=a, stop=a + int(dur * sr), always_2d=True)[0].mean(1) if a < sf.info(p).frames else np.zeros(1); x = signal.resample_poly(x, SR, sr); x = np.pad(x, (0, max(0, n - len(x))))[:n]; Z[s] = np.abs(signal.stft(x, SR, nperseg=2048, noverlap=1536)[2]) ** 2
-    m = Z['Drums'] / (sum(Z.values()) + 1e-12); hi = f > 9500; m[hi] = m[(f > 6500) & (f < 9500)].mean(0); d = signal.istft(Y * m[None], SR, nperseg=2048, noverlap=1536)[1].T; return y, np.pad(d, ((0, max(0, n - len(d))), (0, 0)))[:n].mean(1)
+    T = sum(Z.values()); m = np.where(T > 1e-9, Z['Drums'] / (T + 1e-12), .3);                      # where a song's stems stop short: a share of everything
+    hi = f > 9500; m[hi] = m[(f > 6500) & (f < 9500)].mean(0); d = signal.istft(Y * m[None], SR, nperseg=2048, noverlap=1536)[1].T; return y, np.pad(d, ((0, max(0, n - len(d))), (0, 0)))[:n].mean(1)
 
 
 def voices(dur, rng, layers=44):

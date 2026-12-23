@@ -83,7 +83,7 @@ export function dyn(x) {
   // ---- the queue, facing the toilet door (toward the lens)
   const who = [ { top: '#e3b23c', legs: '#2b3a55', hair: 'long', hairc: '#2a1712', skin: '#e0a878', act: 'phone' }, { top: '#c8553d', legs: '#1f2430', hair: 'afro', hairc: '#17100e', skin: '#8a5532', act: 'cross' }, { top: '#f1ece0', legs: '#15171c', hair: 'curly', hairc: '#5a3219', skin: '#f2c6a0', act: 'drum', shoes: '#c23a2a' }, { top: '#3f7d6e', legs: '#5b4a3a', hair: 'beanie', hairc: '#d97a2b', skin: '#f6d2b4', act: 'lean' }, { top: '#8b6bb8', legs: '#20202a', hair: 'bun', hairc: '#d8b26a', skin: '#f2c6a0', act: 'look' }, { top: '#2f4d8a', legs: '#c9b58f', hair: 'cap', hairc: '#1f2f55', skin: '#5e3a24', act: 'nod' }];
   const Q = who.map((o, i) => people.add({ ...o, zone: 0, x: [-.92, -1.30, -.78, -1.28, -.95, -1.25][i], z: 31.55 - i * 1.04, yaw: .18 * Math.sin(i * 1.9) + .12, seed: 90 + i, s: 1 + .05 * Math.sin(i * 3.1), ph: R() }));
-  const phone = prop(new THREE.BoxGeometry(.075, .15, .01), { c: '#101014', zone: 0 }); const scr = glow(new THREE.PlaneGeometry(.066, .138), [1.4, 1.9, 2.6]);
+  Q.forEach((p) => x.blob(p.x, 0, p.z, .34)); const phone = prop(new THREE.BoxGeometry(.075, .15, .01), { c: '#101014', zone: 0 }); const scr = glow(new THREE.PlaneGeometry(.066, .138), [1.4, 1.9, 2.6]);
   const stick = [0, 1].map(() => prop(new THREE.CylinderGeometry(.006, .010, .40, 7), { c: '#e9c98f', zone: 0 }));
   // ---- the floor
   const crowd = []; const tops = pal.crowd || ['#e8e2d6', '#c23a4a', '#2f6d8a', '#e3a53c', '#5a3f78', '#2c2c34', '#3d8a6b', '#d6785a'];

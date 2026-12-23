@@ -6,7 +6,7 @@ camera is (2026-12-22).
     python studio/spots_video.py SONG_DIR SEED SHEET.png --frames 0,200,400
     CQ_KNOBS='{"place":"queue"}' forces the place."""
 import functools, hashlib, json, math, os, random, shutil, subprocess, sys, tempfile, time
-import numpy as np, cv2
+import numpy as np, cv2, soundfile
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); sys.path[:0] = [HERE, os.path.join(HERE, 'mathviz'), os.path.join(HERE, 'spots')]
 import knobs as K, pagetake as PT, beat as B
 import scenes, rays
@@ -37,7 +37,7 @@ def light(place, work, quick=False):
 class Run:
     def __init__(self, song_dir, seed):
         r = random.Random(seed * 7919 + 409); self.name = K.pick('place', list(scenes.PLACES), r); self.P = scenes.PLACES[self.name]; self.dir = song_dir; self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed; s = self.song = PT.song_of(song_dir)
-        t = PT.window_start(45.0); spb = 60 / float(s['tempo']); nb = 4 * max(4, round(22.4 / spb / 4)); self.nb = nb; b0 = int(math.ceil(B.beat_of_time(s, t) / 4 - 1e-6) * 4); self.b0 = b0; self.t0 = B.time_of_beat(s, b0); self.dur = B.time_of_beat(s, b0 + nb) - self.t0; self.n = int(round(self.dur * FPS)); self.snap()
+        t = PT.window_start(45.0); spb = 60 / float(s['tempo']); nb = 4 * max(4, round(22.4 / spb / 4)); self.nb = nb; end = soundfile.info(PT.master_of(song_dir)).duration; b0 = max(0, min(int(math.ceil(B.beat_of_time(s, t) / 4 - 1e-6) * 4), math.floor((B.beat_of_time(s, end - .3) - nb) / 4) * 4)); self.b0 = b0; self.t0 = B.time_of_beat(s, b0); self.dur = B.time_of_beat(s, b0 + nb) - self.t0; self.n = int(round(self.dur * FPS)); self.snap()
 
     def snap(self):
         """The moments that must land on a beat: each spot's words and the question go to the nearest downbeat (or half bar)."""
