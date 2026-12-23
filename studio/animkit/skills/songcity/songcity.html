@@ -59,12 +59,12 @@ const B = []; { const rest = S.builds.filter((b) => !b.q).sort((a, b) => b.hits.
   const put = (b, a, r, wid, dep) => B.push(Object.assign({ a, r, wid, dep }, b));
   // the last stretch of the road first (the busiest of the tracks nobody can place), then the quarters: a quarter's own
   // tracks stand on the outside of the bend, where the camera sees their fronts, and a bare inner side is filled up
-  const a9 = ARC + .10, m = Math.min(rest.length, 9), end = rest.splice(0, m); end.forEach((b, k) => { const out = k % 3 !== 2, c = out ? Math.floor(k / 3) * 2 + k % 3 : Math.floor(k / 3), nOut = m - Math.floor(m / 3), nIn = Math.floor(m / 3); put(b, a9 + (c + .5) / (out ? nOut : nIn) * (TAU - ARC - .16), out ? R + 11.2 : R - 10.6, 9, 8.8); });
+  const a9 = ARC + .10, m = Math.min(rest.filter((b) => b.hits.length).length, 9), end = rest.splice(0, m); end.forEach((b, k) => { const out = k % 3 !== 2, c = out ? Math.floor(k / 3) * 2 + k % 3 : Math.floor(k / 3), nOut = m - Math.floor(m / 3), nIn = Math.floor(m / 3); put(b, a9 + (c + .5) / (out ? nOut : nIn) * (TAU - ARC - .16), out ? R + 11.2 : R - 10.6, 9, 8.8); });
   S.stages.forEach((s, i) => { const list = S.builds.filter((b) => b.q === s.q).sort((a, b) => b.hits.length - a.hits.length), a0 = angleOfBar(s.bar) + .05, a1 = angleOfBar(ends[i]) + .05, nOut = Math.min(list.length, Math.max(4, Math.ceil(list.length * .55))), outer = [], inner = []; list.forEach((b, k) => (k < nOut ? outer : inner).push(b));
     for (let k = 1; k < outer.length - 1; k += 2) { const x = outer[k]; outer[k] = outer[outer.length - 1 - (k >> 1)]; outer[outer.length - 1 - (k >> 1)] = x; }      // busy and quiet ones mixed along the street
     while (inner.length < 3 && rest.length) inner.push(rest.shift()); while (outer.length < 4 && rest.length) outer.push(rest.shift());
     for (const [row, out] of [[outer, 1], [inner, 0]]) row.forEach((b, k) => { const rad = out ? R + 11.2 : R - 10.6, room = (a1 - a0) / row.length * (out ? R + 6.5 : R - 15); put(b, a0 + (k + .5) / row.length * (a1 - a0), rad, clamp(room * .86, 4.2, out ? 11.5 : 8.5), out ? 9.5 : 8.5); }); });
-  const back2 = rest.length; for (let k = 0; k < back2; k++) put(rest.shift(), (k + .5) / back2 * TAU, R + 26 + (k % 3) * 3.4, 9.6, 9); }
+  const back2 = rest.length; for (let k = 0; k < back2; k++) put(rest.shift(), back2 > 12 ? (k + .5) / back2 * TAU : .9 + (k + .5) / back2 * (ARC - 1.4), R + 26 + (k % 3) * 3.4, 9.6, 9); }
 const nb = B.length, LAST = Math.max(...B.map((b) => b.total)), POD = 3.0;
 B.forEach((b) => { b.fh = lerp(1.25, 2.95, Math.pow(Math.log(1 + b.total) / Math.log(1 + LAST), 1.7)); b.h = POD + b.fh * NB + .9; b.c = QC(b.q); const hsl = {}; b.c.getHSL(hsl); b.c.setHSL((hsl.h + rr(-.018, .018) + 1) % 1, hsl.s, clamp(hsl.l + rr(-.03, .05), 0, 1));
   const st = S.stages.find((s) => s.q === b.q && b.q); b.on = st ? st.bar : AB; b.pos = P(b.r, b.a); b.rot = Math.atan2(b.pos.x, b.pos.z); b.times = b.hits.map((x) => x[2]).sort((x, y) => x - y); b.str = Object.fromEntries(b.hits.map((x) => [x[2], x[3]])); });
@@ -172,7 +172,7 @@ const wordCache = {}; function wordTex(t) { if (wordCache[t]) return wordCache[t
 const word = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, map: wordTex(' ') })); word.material.color.setScalar(.80); word.renderOrder = 9; scene.add(word);
 
 // ---------------------------------------------------------------- the camera: down out of the sky, a lap of the road, back up to where it began
-const AIR0 = -.62, span = (TAU + AIR0 - ARC), airA = (b) => b < F ? AIR0 + (0 - AIR0) * soft(0, F, b) * .0 + (-AIR0) * Math.pow(b / F, 1.6) : ARC + span * (() => { const u = (b - AB) / (NB - AB); return u * .55 + .45 * (1 - Math.pow(1 - u, 1.6)); })();
+const AIR0 = -.40, span = (TAU + AIR0 - ARC), airA = (b) => b < F ? AIR0 + (0 - AIR0) * soft(0, F, b) * .0 + (-AIR0) * Math.pow(b / F, 1.6) : ARC + span * (() => { const u = (b - AB) / (NB - AB); return u * .55 + .45 * (1 - Math.pow(1 - u, 1.6)); })();
 function cam(b) {
   const drive = b >= F && b < AB, a = drive ? angleOfBar(b) : airA(b); 
   const sway = Math.sin(b * Math.PI * .5) * 1.9 * (drive ? smooth(0, .4, b - F) * smooth(0, .4, AB - b) : 0), hgt = 4.6 + 1.9 * Math.sin((b - F) * Math.PI * .5 - .7) * (drive ? smooth(0, .4, b - F) * smooth(0, .4, AB - b) : 0);
@@ -189,8 +189,8 @@ function renderAt(t) {
   U.uFogD.value = lerp(.0105, .0022, c.up); cars.draw(t, c.a, 1 - c.up);
   gates.forEach((g) => { const d = b - g.b, pass = d >= 0 ? Math.exp(-d * 5) : 0, on = b < F ? .8 : d > -1.6 ? 1 : .35; g.mat.color.copy(g.c).multiplyScalar(on * (.9 + 2.2 * pass)); g.pl.material.color.setScalar(on * (.95 + .8 * pass)); });
   const vo = (b < F || b >= AB) ? S.voice[f] || 0 : 0; beam.material.uniforms.k.value = .15 + 1.25 * vo; ringsM.forEach((m, i) => m.material.color.copy(QC('')).multiplyScalar(vo > i / 6 ? .5 + 1.3 * vo : .10));
-  let wi = -1; WORDS.forEach((x, i) => { if (x[0] <= t + .03) wi = i; }); const wd = wi >= 0 ? WORDS[wi] : null, nx = WORDS[wi + 1], show = wd && c.up > .25 && t - wd[0] < Math.min(1.3, nx ? nx[0] - wd[0] + .03 : 1.3) && t < S.dur - .12; word.visible = !!show;
-  if (show) { const u = back((t - wd[0]) / .14), s = 52 * (.72 + .28 * u) * smooth(.25, .6, c.up); word.material.map = wordTex(wd[1]); word.scale.set(s, s * 300 / 1024, 1); word.position.set(0, 10, 0); }
+  let wi = -1; WORDS.forEach((x, i) => { if (x[0] <= t + .03) wi = i; }); const wd = wi >= 0 ? WORDS[wi] : null, nx = WORDS[wi + 1], show = wd && c.up > .12 && t - wd[0] < Math.min(1.3, nx ? nx[0] - wd[0] + .03 : 1.3) && t < S.dur - .12; word.visible = !!show;
+  if (show) { const u = back((t - wd[0]) / .14), dist = 40, s = 2 * dist * Math.tan(camera.fov * Math.PI / 360) * W / H * .84 * (.72 + .28 * u); word.material.map = wordTex(wd[1]); word.scale.set(s, s * 300 / 1024, 1); camera.updateMatrixWorld(); word.position.set(0, 1.2, -dist).applyMatrix4(camera.matrixWorld); }      // always whole, a little above the middle of the frame
   // words on the glass
   const ask = $('ask'), part = $('part'), sub = $('sub'); ask.style.opacity = b < F + .02 ? 1 : 0; ask.textContent = S.ask.join('\n'); if (S.dur - t < .10) ask.style.opacity = 0;
   const st = S.stages.filter((s) => b >= s.bar), i = st.length - 1, all = b >= AB, at0 = all ? AB : i >= 0 ? st[i].bar : 0, u = (b - at0) * BAR, pop = back(u / .22); part.style.opacity = i >= 0 ? 1 : 0; part.style.transform = `scale(${(.8 + .2 * pop).toFixed(3)})`;

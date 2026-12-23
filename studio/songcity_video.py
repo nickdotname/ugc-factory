@@ -108,7 +108,8 @@ def plan(song_dir, seed, want):
         for beat, v in t['hits']:
             x = beat / 4 - b0
             if not -1e-6 <= x < n - 1e-3: continue
-            fl = int(x + 1e-6); st = min(STEPS - 1, int((x - fl) * STEPS + 0.35)); cells.setdefault((fl, st), (round(max(0.0, x) * bar, 3), round(v, 2)))
+            fl, st = divmod(int(x * STEPS + 0.35), STEPS)      # an attack found a hair before the line belongs to the line
+            if fl < n: cells.setdefault((fl, st), (round(max(0.0, x) * bar, 3), round(v, 2)))
         builds.append(dict(name=t['name'], q=t['q'] if t['q'] in parts else '', role=t['role'], total=len(t['hits']), hits=[[f, s, c[0], c[1]] for (f, s), c in sorted(cells.items())]))
     import beat as audio
     lv = audio.load(os.path.basename(os.path.normpath(song_dir)), t0, t0 + dur); kick = audio.hits(lv['kicks'], lv['n'], 7.0)
