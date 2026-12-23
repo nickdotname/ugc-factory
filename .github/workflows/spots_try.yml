@@ -19,15 +19,18 @@ jobs:
       - name: setup
         run: |
           bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libsndfile1
-          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri mesa-vulkan-drivers >/dev/null; ls /usr/share/vulkan/icd.d
           pip install -q -r requirements.txt -r studio/requirements.txt
           bash studio/animkit/setup.sh
       - name: render
         run: |
           mkdir -p out; export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)
-          read place song seed window _ < SPOTS_TRY
-          time CQ_SPOTS_WORK=/tmp/w CQ_KNOBS="{\"place\":\"$place\"}" CQ_WINDOW=$window timeout 2160 python -W ignore studio/spots_video.py studio/songs/$song $seed out/spots_$place.mp4 </dev/null 2>&1 | tee out/spots_$place.log
-          ls -la out
+          while read -r place song seed window; do
+            [ -n "$place" ] || continue
+            CQ_SPOTS_WORK=/tmp/w_$place CQ_KNOBS="{\"place\":\"$place\"}" CQ_WINDOW=$window timeout 1020 python -W ignore studio/spots_video.py studio/songs/$song $seed out/spots_$place.mp4 </dev/null 2>&1 | tee out/spots_$place.log
+            cp /tmp/w_$place/a.wav out/a_$place.wav || true
+          done < SPOTS_TRY
+          rm -f out/x*; ls -la out
       - name: publish to anim-try-out
         if: always()
         env: {GH_TOKEN: "${{ github.token }}"}
