@@ -1,88 +1,14 @@
-4
-::warning::apt try 1 failed or timed out; trying again
-::warning::apt try 2 failed or timed out; trying again
-::warning::apt try 3 failed or timed out; trying again
-::error::could not install: ffmpeg fonts-liberation libsndfile1
-E: Unable to locate package libegl1
-{"place": "montana", "apart": 180, "km": [1927.1173232286142, 2811.9, 5606.8], "ends": [[46.25, -124.06], [56.935, -92.74], [29.11, -89.265]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
-sheet out/s_montana.png
-10:22:06
-{"place": "africa", "apart": 212, "km": [1670.5, 3129.8, 5223.5], "ends": [[13.077, 14.527], [-6.069, 12.465], [31.444, 30.385]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
-sheet out/s_africa.png
-10:22:50
-{"place": "pennsylvania", "apart": 180, "km": [439.3, 956.6, 3705.7], "ends": [[39.569, -76.098], [46.815, -71.194], [29.11, -89.265]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
-sheet out/s_pennsylvania.png
-10:23:34
+/usr/bin/ffmpeg
+/usr/bin/ffprobe
 {"place": "bohemia", "apart": 216, "km": [813.544099441569, 1134.0704631529295, 2309.0], "ends": [[53.93, 14.28], [53.97, 8.6], [45.248, 29.698]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
 sheet out/s_bohemia.png
-10:24:19
-472 frames
-0 118 1 s rendering p0000.mp4 ...
- able
-
-✗  FFmpeg not found
-
-   FFmpeg is required to encode video.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-✗  FFprobe not found
-
-   FFprobe is required to probe media assets. It ships with FFmpeg but was not found on PATH.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-
-cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
-118 236 1 s rendering p0118.mp4 ...
- able
-
-✗  FFmpeg not found
-
-   FFmpeg is required to encode video.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-✗  FFprobe not found
-
-   FFprobe is required to probe media assets. It ships with FFmpeg but was not found on PATH.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-
-cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
-236 354 1 s rendering p0236.mp4 ...
- able
-
-✗  FFmpeg not found
-
-   FFmpeg is required to encode video.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-✗  FFprobe not found
-
-   FFprobe is required to probe media assets. It ships with FFmpeg but was not found on PATH.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-
-cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
-354 472 1 s rendering p0354.mp4 ...
- able
-
-✗  FFmpeg not found
-
-   FFmpeg is required to encode video.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-✗  FFprobe not found
-
-   FFprobe is required to probe media assets. It ships with FFmpeg but was not found on PATH.
-   sudo apt-get update && sudo apt-get install -y ffmpeg
-
-
-
-cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
-10:24:56
+11:00:15
+{"place": "pennsylvania", "apart": 180, "km": [439.3, 956.6, 3705.7], "ends": [[39.569, -76.098], [46.815, -71.194], [29.11, -89.265]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
+sheet out/s_pennsylvania.png
+11:01:33
+{"place": "africa", "apart": 212, "km": [1670.5, 3129.8, 5223.5], "ends": [[13.077, 14.527], [-6.069, 12.465], [31.444, 30.385]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
+sheet out/s_africa.png
+11:02:50
+{"place": "montana", "apart": 180, "km": [1927.1173232286142, 2811.9, 5606.8], "ends": [[46.25, -124.06], [56.935, -92.74], [29.11, -89.265]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
+sheet out/s_montana.png
+11:04:10
