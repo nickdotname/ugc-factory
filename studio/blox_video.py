@@ -195,7 +195,9 @@ def main():
     speak = None
     if '--frames' not in sys.argv and K.pick('voice', ['on'], r) == 'on':
         try:
-            import voice; voice.warm(VOICES['n']); speak = voice.speak
+            import voice
+            if not voice.book('blox', [(who, clean(text), VOICES[who], SPEED[who]) for who, text, _s, _x in STORIES[story]['beats']]) or any(x[0] not in ('n', 'red', 'blue') for x in STORIES[story]['beats']): voice.warm(VOICES['n'])
+            speak = voice.speak
         except Exception as exc:
             if os.environ.get('CQ_NEED_VOICE'): sys.exit('blox: no voice (%s)' % exc)
             print('blox: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
@@ -225,7 +227,7 @@ def main():
     rr = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '20'),
                          '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if rr.returncode: sys.exit('mux failed: ' + rr.stderr[-800:])
-    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, words=len(sp['words']))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
+    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, words=len(sp['words']), reader=voice.engine() if voices else 'none')), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs'], '%.1f s' % sp['dur'])
 
 

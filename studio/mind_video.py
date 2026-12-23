@@ -146,6 +146,9 @@ def voiced(topic, pace, grid, t0, credit, speak=None):
     """The narrated plan: (spec, [(wav, at)]) read at the slowest speed that keeps the video inside TOTAL[1], or None when
     no speed fits or there is no narrator (the video is then made without a voice and records voice off)."""
     cache = {}
+    if speak is None:
+        import voice
+        voice.book('mind', [('narrator', say_text(b), VOICE, SPEEDS[0]) for b in S.TOPICS[topic]['beats']])
     speak = speak or (lambda beats, sp: narrate(beats, sp, cache))
     for sp_ in SPEEDS:
         try: said = speak(S.TOPICS[topic]['beats'], sp_)
