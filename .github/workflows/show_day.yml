@@ -11,6 +11,7 @@ on:
       n: {description: "@close__quarters' followers that day", required: true}
       step: {description: "read, render, or keep (again put a finished reading on show-days: run)", type: choice, options: [read, render, keep], default: read}
       song: {description: "the song under it (slug)", default: talk}
+      only: {description: "for read: only these paragraphs, from 0, e.g. 5-7-9", default: ""}
       run: {description: "for keep: the id of the run that read it", default: ""}
   push:
     branches: [show-try]
@@ -20,25 +21,26 @@ permissions:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {day: "${{ steps.p.outputs.day }}", n: "${{ steps.p.outputs.n }}", step: "${{ steps.p.outputs.step }}", song: "${{ steps.p.outputs.song }}", run: "${{ steps.p.outputs.run }}"}
+    outputs: {day: "${{ steps.p.outputs.day }}", n: "${{ steps.p.outputs.n }}", step: "${{ steps.p.outputs.step }}", song: "${{ steps.p.outputs.song }}", run: "${{ steps.p.outputs.run }}", only: "${{ steps.p.outputs.only }}"}
     steps:
       - id: p
-        env: {MSG: "${{ github.event.head_commit.message }}", DAY: "${{ inputs.day }}", N: "${{ inputs.n }}", STEP: "${{ inputs.step }}", SONG: "${{ inputs.song }}", RUN: "${{ inputs.run }}"}
+        env: {MSG: "${{ github.event.head_commit.message }}", DAY: "${{ inputs.day }}", N: "${{ inputs.n }}", STEP: "${{ inputs.step }}", SONG: "${{ inputs.song }}", RUN: "${{ inputs.run }}", ONLY: "${{ inputs.only }}"}
         run: |
           if [ -z "$DAY" ]; then
             [[ "$MSG" =~ day\ ([0-9]+)\ n\ ([0-9]+)\ (read|render|keep)(\ ([a-z0-9-]+))? ]] || { echo "nothing asked for"; exit 0; }
             DAY=${BASH_REMATCH[1]}; N=${BASH_REMATCH[2]}; STEP=${BASH_REMATCH[3]}; SONG=${BASH_REMATCH[5]}
             if [ "$STEP" = keep ]; then RUN=$SONG; SONG=; fi
+            if [ "$STEP" = read ]; then ONLY=$SONG; SONG=; fi
           fi
-          [[ "$DAY" =~ ^[0-9]+$ && "$N" =~ ^[0-9]+$ && "${SONG:-talk}" =~ ^[a-z-]+$ && "${RUN:-0}" =~ ^[0-9]+$ ]] || exit 1
-          printf 'day=%s\nn=%s\nstep=%s\nsong=%s\nrun=%s\n' "$DAY" "$N" "$STEP" "${SONG:-talk}" "${RUN:-$GITHUB_RUN_ID}" >> "$GITHUB_OUTPUT"
+          [[ "$DAY" =~ ^[0-9]+$ && "$N" =~ ^[0-9]+$ && "${SONG:-talk}" =~ ^[a-z-]+$ && "${RUN:-0}" =~ ^[0-9]+$ && "$ONLY" =~ ^[0-9-]*$ ]] || exit 1
+          printf 'day=%s\nn=%s\nstep=%s\nsong=%s\nrun=%s\nonly=%s\n' "$DAY" "$N" "$STEP" "${SONG:-talk}" "${RUN:-$GITHUB_RUN_ID}" "$ONLY" >> "$GITHUB_OUTPUT"
   read:
     needs: plan
     if: needs.plan.outputs.step == 'read'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4]}}
-    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}"}
+    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", ONLY: "${{ needs.plan.outputs.only }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
