@@ -1,0 +1,24 @@
+ ok blox-words         e2f2df6059fa narrator n 37  heard 1.00  0.28 s/word  hole 0.32  -15.7 dB  
+ ok blox-words         14a4cd5e5fd0 narrator n 30  heard 1.00  0.24 s/word  hole 0.32  -16.1 dB  
+ ok blox-words         41ca0a3f8d59 blue     n  3  heard 1.00  0.30 s/word  hole 0.04  -22.6 dB  
+ ok blox-words         972aad4a50dd narrator n 28  heard 1.00  0.26 s/word  hole 0.20  -15.7 dB  
+ ok blox-words         6d409e7a1749 blue     n  2  heard 1.00  0.34 s/word  hole 0.04  -23.6 dB  
+ ok blox-words         0227da289206 narrator n  1  heard 1.00  0.64 s/word  hole 0.04  -15.7 dB  
+ ok spirit-behind      bb5a3933322f blue     n  5  heard 1.00  0.44 s/word  hole 0.50  -22.0 dB  
+ ok spirit-behind      a8d5e66bdfd0 narrator n  4  heard 1.00  0.37 s/word  hole 0.16  -16.6 dB  
+ ok spirit-behind      b8b9a0901f08 reed     n  9  heard 1.00  0.36 s/word  hole 0.38  -19.9 dB  
+ ok spirit-behind      a987ad49e296 narrator n  8  heard 1.00  0.25 s/word  hole 0.02  -16.3 dB  
+ ok spirit-behind      55b2bd9c6197 reed     n  2  heard 1.00  0.31 s/word  hole 0.06  -21.1 dB  
+ ok spirit-behind      f026d1abaf8b narrator n  3  heard 1.00  0.30 s/word  hole 0.08  -16.2 dB  
+ ok spirit-behind      399755a19f3b reed     n  5  heard 1.00  0.30 s/word  hole 0.06  -21.2 dB  
+ ok spirit-behind      86aec8cf9ced blue     n  4  heard 1.00  0.24 s/word  hole 0.10  -23.9 dB  
+ ok spirit-behind      05020c7179bd narrator n 22  heard 0.97  0.22 s/word  hole 0.18  -15.7 dB    | Einstein hated this. He once asked a friend if he really believed the moon is only there when you look at it.  | Einstein hated this. He once asked a friend if you really believe the moon is only there when you look at it.
+ ok spirit-behind      93b8fda8bd29 reed     n 21  heard 1.00  0.35 s/word  hole 0.48  -20.4 dB  
+ ok spirit-behind      4468af619d61 blue     n  6  heard 1.00  0.32 s/word  hole 0.22  -23.2 dB  
+ ok spirit-behind      dfd1286ecf3c reed     n  5  heard 1.00  0.21 s/word  hole 0.18  -19.1 dB  
+BAD spirit-behind      da68b95eb139 blue     n  1  heard 0.40  0.43 s/word  hole 0.12  -23.6 dB  words  | Right.  | Great.
+ ok spirit-behind      546104a7d096 narrator n  9  heard 1.00  0.21 s/word  hole 0.04  -16.7 dB  
+ ok spirit-behind      7b027114f412 reed     n  4  heard 1.00  0.27 s/word  hole 0.10  -19.2 dB  
+ ok spirit-behind      4bb94ac9a7d5 narrator n  2  heard 1.00  0.44 s/word  hole 0.06  -17.3 dB  
+ ok spirit-behind      1537a79d46f9 reed     n  4  heard 1.00  0.58 s/word  hole 0.44  -19.0 dB  
+1 to look at
