@@ -1,0 +1,19 @@
+ ok mind-lsd           2c3eb1138f4e narrator n 36  heard 0.99  0.29 s/word  hole 0.22  -15.8 dB  
+ ok mind-lsd           5de6dd48f06c narrator n 35  heard 1.00  0.28 s/word  hole 0.22  -15.0 dB  
+ ok mind-lsd           b7df81c7f658 narrator n 40  heard 0.99  0.27 s/word  hole 0.34  -15.8 dB  
+ ok mind-lsd           da0b944313ed narrator n 41  heard 1.00  0.30 s/word  hole 0.26  -15.6 dB  
+ ok mind-lsd           760d2cabcecb narrator n 21  heard 0.98  0.28 s/word  hole 0.34  -15.3 dB    | It's illegal in most of the world. 10 AM. Drained for the whole day. Next in the series: what psilocybin does.  | It's illegal in most of the world. 10 AM. Drained for the whole day. Next in a series, What Psilocybin Does.
+ ok mind-panic         25873e6a2008 narrator n 39  heard 1.00  0.25 s/word  hole 0.30  -15.3 dB  
+ ok mind-panic         c260e2ddb98b narrator n 39  heard 0.99  0.30 s/word  hole 0.28  -16.3 dB  
+ ok mind-panic         560b8a40ee3e narrator n 41  heard 0.99  0.30 s/word  hole 0.32  -15.7 dB  
+ ok mind-panic         90a79e5495c1 narrator n 26  heard 1.00  0.31 s/word  hole 0.20  -16.7 dB  
+ ok mind-psilocybin    3c349b2e6ac8 narrator n 41  heard 0.99  0.27 s/word  hole 0.32  -16.5 dB  
+ ok mind-psilocybin    8cf2be094193 narrator n 39  heard 0.99  0.29 s/word  hole 0.34  -15.8 dB  
+ ok mind-psilocybin    5ec00e862f15 narrator n 38  heard 1.00  0.30 s/word  hole 0.26  -15.9 dB  
+ ok mind-psilocybin    8d8aa864fe29 narrator n 37  heard 1.00  0.25 s/word  hole 0.40  -15.4 dB  
+ ok mind-schizophrenia fc8326418b3d narrator n 36  heard 1.00  0.26 s/word  hole 0.22  -14.8 dB  
+ ok mind-schizophrenia 9a3d32618aca narrator n 42  heard 1.00  0.30 s/word  hole 0.38  -14.8 dB  
+ ok mind-schizophrenia e6741908a0f7 narrator n 37  heard 0.99  0.27 s/word  hole 0.28  -15.8 dB  
+ ok mind-schizophrenia 795a264e3815 narrator n 34  heard 1.00  0.29 s/word  hole 0.14  -15.0 dB  
+ ok mind-schizophrenia 2ec6b9c06f8d narrator n 24  heard 1.00  0.26 s/word  hole 0.26  -16.7 dB  
+0 to look at
