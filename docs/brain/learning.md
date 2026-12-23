@@ -65,6 +65,7 @@ and `retired` where learn.py has stopped choosing it. Built for the breakdown's 
 or leave it to learn.py's own rule, which already works on every knob. New values start at equal odds (the renderer
 draws `mode` and the new looks with no weights), so each gets posts before the learner leans.
 
+<<<<<<< HEAD
 ## Variety: no page looks the same day after day (2026-12-23)
 Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by the nightly choice and by booking; `scripts/sameness.py` measures.
 
@@ -81,3 +82,13 @@ Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by
 5. **Booking** gives each slot the waiting clip least like the posts on either side of it (`clash`): same subject or same company
    (`cast:` on a target, e.g. the two dolls), then the same colour (`colour` in the recipe, six frames, `studio/look.py`), then the same style. It only
    chooses the order: with nothing else waiting, the clip goes out.
+=======
+## Two takes of one question (2026-12-23)
+math.explainer's `doubling` posts sand and blocks in two takes, knob `take`: `still` (a fixed eye that only pulls back) and `flying` (a
+travelling camera, ants, crowds). Dylan: "We'll just test out the different ones". `dice: {take: {still: 1, flying: 1}}` on the target in
+`studio/nightly.yaml` keeps it an even toss, so the learner scores `knob:take` but cannot lean on it. **Decide at about 6 posts of each**, each a week old or so:
+compare median views, skip rate and watch time (as a share of the video's length: a flying blocks is four beats longer than a still one), sand with sand and blocks with
+blocks, trials with trials. Then drop the loser with `retire: {take: [...]}` and its weight at 0 in `dice`, or take the `dice` line out and let the learner lean. If they
+are level, keep both. Only two of the five questions have takes and the style makes at most one video a night, so 6 of each takes about a month. The sand post
+made on 2026-12-23 (Suspended, `slate`) has no `take` on record: it is a still one. Pond, dominoes and penny have one take and record none.
+>>>>>>> origin/main

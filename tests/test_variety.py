@@ -29,6 +29,7 @@ LOG = StructuredLogger({}, io.StringIO())
 def _nightly():
     pytest.importorskip("numpy")
     from tests.test_nightly import N
+    N["SUBJECT"].update(cli._studio_subjects()[0])          # its loader leaves out the lines that add to the table
     return N
 
 
