@@ -1,0 +1,27 @@
+   narrator 0  heard 0.96  4.08 words/s  pitch [98, 127, 179]  = 6.17  (55 s)  Why is my living room breathing? How's it settle? How's it do not inhale? I held my breath. It held its breath. Now we're both pretending. Okay, on three, we both breathe. One, two, it went on two.
+   narrator 1  heard 1.00  3.69 words/s  pitch [124, 160, 222]  = 6.58  (47 s)  Why is my living room breathing? Houses settle. Houses do not inhale. I held my breath. It held its breath. Now we're both pretending. Okay, on three, we both breathe. One, two, it went on two.
+trip-breathing: 1 paragraphs, 10 s, worst heard 1.00
+   narrator 0  heard 1.00  4.22 words/s  pitch [116, 151, 201]  = 6.29  (15 s)  Who just said here when he called my name?
+   narrator 1  heard 1.00  5.88 words/s  pitch [128, 196, 244]  = 5.56  (12 s)  Who just said here when he called my name?
+trip-attendance: 5 paragraphs, 15 s, worst heard 1.00
+   elder 0  heard 1.00  2.42 words/s  pitch [81, 114, 129]  = 6.47  (18 s)  We know, kid. Eat.
+   elder 1  heard 1.00  2.52 words/s  pitch [85, 108, 161]  = 6.65  (17 s)  We know, kid. Eat.
+   narrator 0  heard 1.00  3.50 words/s  pitch [86, 185, 264]  = 6.84  (12 s)  They've been dizzy since March.
+   narrator 1  heard 1.00  3.62 words/s  pitch [82, 157, 227]  = 6.84  (12 s)  They've been dizzy since March.
+trip-gravy: 7 paragraphs, 16 s, worst heard 1.00
+   narrator 0  heard 0.87  2.73 words/s  pitch [115, 119, 130]  = 5.34  (10 s)  Huh, so I blinked.
+   narrator 1  heard 1.00  2.60 words/s  pitch [169, 222, 263]  = 6.45  (11 s)  So, I blinked.
+trip-seconds: 7 paragraphs, 15 s, worst heard 1.00
+   narrator 0  heard 1.00  2.85 words/s  pitch [0, 0, 0]  = 6.00  (10 s)  Thanks, I think.
+   narrator 1  heard 0.92  2.35 words/s  pitch [139, 142, 145]  = 5.58  (11 s)  Uh, thanks. I think.
+   narrator 2  heard 1.00  2.04 words/s  pitch [193, 208, 246]  = 6.25  (12 s)  Thanks, I think.
+trip-selfmodel: 7 paragraphs, 14 s, worst heard 1.00
+   elder 0  heard 0.98  2.28 words/s  pitch [78, 128, 148]  = 6.51  (19 s)  Amen. You carved tonight, kid.
+   elder 1  heard 0.98  2.12 words/s  pitch [110, 130, 177]  = 6.35  (20 s)  Amen. You carved tonight, kid.
+trip-grace: 7 paragraphs, 15 s, worst heard 0.98
+   blue 0  heard 1.00  2.46 words/s  pitch [90, 134, 138]  = 6.43  (12 s)  Right.
+   blue 1  heard 0.14  2.34 words/s  pitch [81, 103, 139]  = 1.40  (13 s)  Who are you?
+spirit-behind: 17 paragraphs, 39 s, worst heard 1.00
+   narrator 0  heard 1.00  4.76 words/s  pitch [93, 146, 209]  = 6.29  (14 s)  And something's a wake up there that none of us can see.
+   narrator 1  heard 1.00  5.29 words/s  pitch [143, 197, 233]  = 5.70  (15 s)  and somethings a wake up there that none of us can see.
+spirit-thumb: 16 paragraphs, 42 s, worst heard 0.99

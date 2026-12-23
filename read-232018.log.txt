@@ -1,0 +1,55 @@
+   narrator 0  heard 1.00  4.31 words/s  pitch [110, 180, 245]  = 6.51  (14 s)  Nick, where did you go when they put you under?
+   blue 0  heard 1.00  3.50 words/s  pitch [86, 131, 159]  = 6.52  (30 s)  Nowhere. They said, count back from ten. I got to seven. Then it was three hours later.
+   reed 0  heard 1.00  3.03 words/s  pitch [124, 161, 226]  = 6.59  (30 s)  Not asleep. Asleep, you know time went by. That was a cut in the film.
+   narrator 0  heard 1.00  3.79 words/s  pitch [198, 199, 208]  = 6.01  (14 s)  But he came back, so he was somewhere.
+   narrator 1  heard 1.00  4.13 words/s  pitch [106, 169, 233]  = 6.58  (13 s)  But he came back, so he was somewhere.
+   blue 0  heard 1.00  3.07 words/s  pitch [110, 127, 155]  = 6.23  (23 s)  My brain never stopped. The cells were still firing.
+   blue 1  heard 1.00  2.70 words/s  pitch [106, 145, 171]  = 6.18  (24 s)  My brain never stopped. The cells were still firing.
+   reed 0  heard 1.00  3.15 words/s  pitch [134, 171, 212]  = 6.39  (31 s)  Yes. Under anesthesia, the parts keep going. What fades is how well they talk to each other.
+   narrator 0  heard 1.00  3.30 words/s  pitch [107, 128, 162]  = 6.22  (15 s)  So, you're not the parts, you're the conversation.
+   narrator 1  heard 1.00  3.91 words/s  pitch [127, 194, 258]  = 6.61  (14 s)  So you're not the parts, you're the conversation.
+   reed 0  heard 1.00  2.51 words/s  pitch [129, 168, 230]  = 6.34  (23 s)  Then, for three hours, nobody was having it.
+   blue 0  heard 1.00  4.29 words/s  pitch [141, 162, 190]  = 6.30  (14 s)  and who woke up.
+   blue 1  heard 1.00  3.86 words/s  pitch [135, 150, 174]  = 6.26  (15 s)  And who woke up?
+   reed 0  heard 1.00  3.32 words/s  pitch [145, 165, 221]  = 6.27  (23 s)  Somebody with your memories, who was told he was Nick.
+   narrator 0  heard 1.00  3.93 words/s  pitch [101, 125, 216]  = 6.77  (10 s)  That's every morning though.
+   narrator 1  heard 0.86  3.37 words/s  pitch [80, 142, 222]  = 6.02  (11 s)  Not every morning though.
+   reed 0  heard 1.00  2.70 words/s  pitch [140, 177, 234]  = 6.37  (34 s)  Doctors have been switching it off since 1846, how it switches off is still argued about.
+   blue 0  heard 1.00  3.06 words/s  pitch [89, 139, 193]  = 6.66  (24 s)  I wasn't scared. There was nobody there to be scared.
+   narrator 0  heard 1.00  3.57 words/s  pitch [95, 124, 242]  = 6.78  (14 s)  Is that what it is? Being dead?
+   reed 0  heard 1.00  3.30 words/s  pitch [142, 180, 248]  = 6.41  (28 s)  You were gone for billions of years before you were born. Did you mind?
+   blue 0  heard 1.00  1.85 words/s  pitch [113, 144, 168]  = 6.40  (13 s)  No.
+   blue 1  heard 1.00  1.77 words/s  pitch [85, 163, 226]  = 6.84  (14 s)  No.
+   reed 0  heard 1.00  4.26 words/s  pitch [152, 170, 220]  = 5.74  (19 s)  Then what exactly are you afraid of losing?
+   reed 1  heard 1.00  3.93 words/s  pitch [144, 167, 236]  = 6.04  (20 s)  Then what exactly are you afraid of losing?
+spirit-under: 17 paragraphs, 55 s, worst heard 1.00
+   2.9 s a word, 862 s left
+   blue 0  heard 1.00  2.31 words/s  pitch [96, 122, 162]  = 6.03  (24 s)  Spirit, why has nobody out there ever answered?
+   blue 1  heard 1.00  2.48 words/s  pitch [108, 128, 161]  = 5.99  (23 s)  Spirit, why has nobody out there ever answered?
+   blue 2  heard 1.00  2.67 words/s  pitch [103, 121, 174]  = 6.21  (22 s)  Spirit, why has nobody out there ever answered?
+   glass 0  heard 1.00  2.61 words/s  pitch [160, 187, 223]  = 6.19  (28 s)  Enrico Fermi asked it over lunch in 1950. Where is everybody?
+   narrator 0  heard 1.00  3.38 words/s  pitch [84, 127, 223]  = 6.68  (14 s)  Space is big, they're just far away.
+   blue 0  heard 1.00  3.13 words/s  pitch [92, 128, 182]  = 6.60  (35 s)  The galaxy has over a hundred billion stars, and it's ten billion years older than us. Somebody had time.
+   glass 0  heard 1.00  2.48 words/s  pitch [162, 205, 227]  = 6.13  (28 s)  so something stops them. Robin Hanson called it the great filter.
+   narrator 0  heard 1.00  3.59 words/s  pitch [127, 165, 215]  = 6.48  (19 s)  Maybe getting started is the hard part. Maybe life almost never happens.
+   narrator 1  heard 1.00  3.96 words/s  pitch [127, 186, 218]  = 6.42  (18 s)  Maybe getting started is the hard part. Maybe life almost never happens.
+   glass 0  heard 1.00  3.39 words/s  pitch [174, 197, 245]  = 6.10  (30 s)  Then, the filter is behind you, and you are the only ones who ever looked up.
+   blue 0  heard 1.00  3.38 words/s  pitch [116, 139, 198]  = 6.50  (17 s)  And if getting started is easy...
+   glass 0  heard 1.00  4.40 words/s  pitch [175, 211, 249]  = 5.60  (24 s)  then it is in front of you, and nobody has ever got past it.
+   glass 1  heard 1.00  3.76 words/s  pitch [152, 199, 235]  = 6.01  (27 s)  Then, it is in front of you, and nobody has ever got past it.
+   narrator 0  heard 1.00  4.32 words/s  pitch [106, 115, 150]  = 6.04  (15 s)  So, if we find life on Mars, that's bad news.
+   narrator 1  heard 1.00  3.56 words/s  pitch [127, 188, 217]  = 6.47  (17 s)  So if we find life on Mars, that's bad news.
+   glass 0  heard 1.00  3.49 words/s  pitch [165, 180, 214]  = 5.97  (25 s)  Nick Bostrom said it would be the worst headline ever printed.
+   glass 1  heard 1.00  3.44 words/s  pitch [160, 199, 231]  = 6.10  (25 s)  Nick Bostrom said it would be the worst headline ever printed.
+   blue 0  heard 1.00  4.58 words/s  pitch [122, 142, 196]  = 5.84  (17 s)  I used to want them to answer.
+   blue 1  heard 1.00  4.32 words/s  pitch [99, 129, 159]  = 5.97  (17 s)  I used to want them to answer.
+   blue 2  heard 1.00  4.73 words/s  pitch [78, 110, 193]  = 6.12  (16 s)  I used to want them to answer.
+   narrator 0  heard 1.00  3.97 words/s  pitch [106, 152, 210]  = 6.55  (14 s)  Which one do you want, alone or doomed?
+   glass 0  heard 1.00  3.56 words/s  pitch [156, 194, 220]  = 6.02  (31 s)  There is a third one. They are out there, they can hear you, and they are staying quiet.
+   glass 1  heard 1.00  4.48 words/s  pitch [152, 203, 230]  = 5.63  (28 s)  There is a third one. They are out there, they can hear you, and they are staying quiet.
+   blue 0  heard 1.00  4.56 words/s  pitch [111, 132, 156]  = 6.34  (14 s)  Why would they stay quiet?
+   blue 1  heard 1.00  3.89 words/s  pitch [105, 143, 171]  = 6.49  (16 s)  Why would they stay quiet?
+   glass 0  heard 1.00  2.97 words/s  pitch [161, 197, 228]  = 6.35  (16 s)  Lower your voice.
+   glass 1  heard 1.00  2.98 words/s  pitch [66, 189, 235]  = 6.84  (16 s)  Lower your voice.
+spirit-silence: 16 paragraphs, 54 s, worst heard 1.00
+   3.2 s a word, 270 s left
