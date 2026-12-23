@@ -1,6 +1,7 @@
 """The lyric film that stages itself (studio/lyricmat_video.py): only verses Dylan has checked, no pair twice, no stuff two nights running."""
 import json, os, re, sys
 import pytest, yaml
+for _m in ("numpy", "cv2", "soundfile"): pytest.importorskip(_m)
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); ST = os.path.join(REPO, 'studio'); sys.path.insert(0, ST)
 import lyricmat_video as M
 from lyricmat import gags as G, stage as S, verses as V
