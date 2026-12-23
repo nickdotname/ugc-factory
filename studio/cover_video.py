@@ -41,8 +41,8 @@ PIECES = {
     'crossing': ('crossing', False, 9), 'spill': ('spill', False, 7), 'dragon': ('dragon', False, 0),
     # 2026-12-21: the page as a material (after spill, the best of them): a black hole eats it, it burns, and the donut gets eaten
     'horizon': ('horizon', False, 8), 'burn': ('burn', False, 8), 'donut': ('donut', False, 8),
-    # 2026-12-22: one event to wait for, landing on a bar line. Weight 0 until Dylan has seen the samples (nightly.yaml retire too)
-    'cube': ('cube', False, 0), 'glass': ('glass', False, 0), 'launch': ('launch', False, 0),
+    # 2026-12-22: one event to wait for, landing on a bar line. Live since Dylan said yes that evening
+    'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,
@@ -52,9 +52,9 @@ PIECES = {
     'awa': ('brush', False, 0), 'fuji_red': ('brush', False, 2), 'ryogoku': ('brush', False, 0), 'irises': ('brush', False, 1), 'water_lilies': ('brush', False, 1),
     'blue_marble': ('brush', False, 0), 'water_pitcher': ('brush', False, 1),
     # 2026-12-22: the painting sorted by colour puts itself back together, mark by mark, whole on a bar line (unsort.py).
-    # Weight 0 until Dylan has seen the samples.
-    'sorted_great_wave': ('unsort', False, 0), 'sorted_wheat_cypresses': ('unsort', False, 0), 'sorted_scream': ('unsort', False, 0),
-    'sorted_starry_night': ('unsort', False, 0), 'sorted_irises': ('unsort', False, 0), 'sorted_fuji_red': ('unsort', False, 0),
+    # Live since Dylan said yes that evening.
+    'sorted_great_wave': ('unsort', False, 2), 'sorted_wheat_cypresses': ('unsort', False, 2), 'sorted_scream': ('unsort', False, 2),
+    'sorted_starry_night': ('unsort', False, 2), 'sorted_irises': ('unsort', False, 2), 'sorted_fuji_red': ('unsort', False, 2),
     # the band's own material, heavily processed; at most 1 in 4 of the page's posts (nightly.yaml cap)
     'dance': ('dance', True, 1), 'education': ('picture', True, 1), 'paris': ('picture', True, 1),
 }

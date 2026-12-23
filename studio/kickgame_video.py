@@ -217,7 +217,8 @@ class Video:
         self.lights = LIGHTS[self.palette]
         title = song.get('title', self.slug)
         self.credit = '\u266a %s \u2014 %s' % (title, song.get('artist', 'Close Quarters'))
-        self.credit_sp = text_pil(self.credit, 30)
+        import credit as _credit
+        self.credit = _credit.handle(seed, self.credit); self.credit_sp = text_pil(self.credit, 36 if '@' in self.credit else 30)
         rr = random.Random(seed * 31 + 7)
         self.people = self._crowd(rr)
         self.confetti = [(rr.uniform(0, 270), rr.uniform(-60, 0), rr.uniform(0.6, 1.4), rr.choice(self.lights + [WHITE]), rr.uniform(0, 6.28)) for _ in range(70)]

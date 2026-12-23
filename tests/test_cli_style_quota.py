@@ -148,3 +148,18 @@ class TestStyleQuota:
         assert SelectionConfig().style_quota is None
         with pytest.raises(ValueError, match="style_quota"):
             SelectionConfig(style_quota={"cutout": 0})
+
+
+def test_a_quota_longer_than_the_day_takes_turns():
+    """2026-12-22: close__quarters posts once a day and has three styles for it."""
+    from datetime import datetime, timedelta
+    from types import SimpleNamespace as N
+
+    class Fake(N):
+        def model_copy(self, update): return Fake(**{**self.__dict__, **update})
+    day = datetime(2026, 12, 23)
+    c = Fake(posting=N(posts_per_day=1), selection=Fake(style_quota={"a": 1, "b": 1, "c": 1}))
+    firsts = [next(iter(cli._quota_turn(c, day + timedelta(days=k)).selection.style_quota)) for k in range(6)]
+    assert sorted(firsts[:3]) == ["a", "b", "c"] and firsts[:3] == firsts[3:]
+    c = Fake(posting=N(posts_per_day=3), selection=Fake(style_quota={"a": 1, "b": 2}))
+    assert cli._quota_turn(c, day) is c                       # it fits: untouched

@@ -32,7 +32,7 @@ def test_nightly_target_and_whole():
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text())
     t = [x for x in cfg["targets"] if x.get("style") == "reveal"]
     assert len(t) == 1 and t[0]["campaign"] == "circle_atlas"
-    assert t[0]["join"] == 45 and t[0]["per_night"] == 2         # 2026-12-19: join 24 -> 45 (a long video is 30-45 s)
+    assert t[0]["join"] == 45 and t[0]["per_night"] == 1         # 2026-12-19: join 24 -> 45 (a long video is 30-45 s)
     src = (REPO / "studio" / "nightly.py").read_text()
     assert re.search(r"^WHOLE = \{[^\n]*'reveal'", src, re.M)    # never tightened to 6-20 s: the renderer times itself
 
