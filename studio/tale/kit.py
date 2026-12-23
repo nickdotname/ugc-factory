@@ -156,6 +156,16 @@ def paper(seed=1, fibre=.03, blotch=.02):
 
 
 def wrap(s, font, size, wide):
+    """Rows of text, as even as they go: no one word left alone at the end."""
+    a = _wrap(s, font, size, wide); lo = wide
+    while lo > wide * .45 and len(a) > 1:
+        lo -= size * .3; b = _wrap(s, font, size, lo)
+        if len(b) > len(a) or max(width(r, font, size) for r in b) > lo + 1: break
+        a = b
+    return a
+
+
+def _wrap(s, font, size, wide):
     out_, cur = [], ''
     for w in s.split():
         if cur and width(cur + ' ' + w, font, size) > wide: out_.append(cur); cur = w

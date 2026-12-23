@@ -22,10 +22,8 @@ def head(p, fur, inner, cream=CREAM, look=(0, 0), lid=0., mouth=0., ears=0., glo
         x, y = s * 43, -8
         if lid > .93: p.c.new_path(); p.soft([(x - 18, y), (x, y + 9), (x + 18, y)], closed=False).line(SOOT if glow is None else glow, 6); continue
         with p:
-            p.oval(x, y, 20, 21).clip(); p.c.paint_with_alpha(0) if False else None
-            p.ink(glow or '#FBF3DC'); p.c.paint(); p.oval(x + 7 * look[0], y + 7 * look[1], 12, 14).fill(SOOT)
+            p.box(x - 30, y - 24 + 48 * lid, 60, 60).clip(); p.oval(x, y, 20, 21).clip(); p.ink(glow or '#FBF3DC'); p.c.paint(); p.oval(x + 7 * look[0], y + 7 * look[1], 12, 14).fill(SOOT)
             if glow is None: p.oval(x + 7 * look[0] + 4, y + 7 * look[1] - 5, 4).fill('#FBF3DC')
-            if lid > 0: p.box(x - 30, y - 30, 60, 52 * lid + 6).fill(fur)
         if brow: p.soft([(x - 16, y - 32 - 6 * brow + s * 4), (x + 16, y - 32 - 6 * brow - s * 4)], closed=False).line(inner, 6)
 
 
@@ -67,7 +65,7 @@ class Film:
         if count: a = (t - self.p4) * 2.6; look = ((-1, .2), (1, .2), (0, 1), (0, 1), (0, -.2))[min(4, int(a))]
         if t >= self.g[0]: look = (0, -.9)
         blink = 1. if (t % 2.7) < .12 else 0.
-        with p.at(x, 44 + 12 * math.sin(t * 2.1) - 16 * b, 0 if not count else 4 * math.sin(t * 5), .98 if n > 1 else 1.42): head(p, '#D0602C' if not night else '#8E4426', d, cr, look=look, lid=blink, mouth=self.R.level(t) if self.g[0] <= t < self.g[1] else 0, brow=1 if count or t >= self.g[0] else 0, ears=8 * b)
+        with p.at(x, (2 if n > 1 else -48) + 10 * math.sin(t * 2.1) - 16 * b, 0 if not count else 4 * math.sin(t * 5), 1.12 if n > 1 else 1.9): head(p, '#D0602C' if not night else '#8E4426', d, cr, look=look, lid=blink if t > .5 else 0, mouth=self.R.level(t) if self.g[0] <= t < self.g[1] else 0, brow=1 if count or t >= self.g[0] else 0, ears=8 * b)
 
     def blanket_tail(self, p, t):
         """The tail of the fourth fox, in its own size: its pale tip is the blanket."""
@@ -114,8 +112,8 @@ class Film:
         """The sixth."""
         e = ramp(t, self.z3[1] - .5, self.z3[1] - .05); d = ease(ramp(t, self.down - .1, self.down + .9)); shut = ease(ramp(t, self.down + .75, self.down + 1.35))
         p.soft([(-560, 760), (-600, 300), (-470, -100), (-260, -330), (0, -380), (260, -330), (470, -100), (600, 300), (560, 760), (0, 860)]).fill(SOOT)
-        with p:
-            self._stars(p, t, (-560, -350, 560, 800))
+        if t > self.z3[1] - .75:
+            with p: p.soft([(-560, 760), (-600, 300), (-470, -100), (-260, -330), (0, -380), (260, -330), (470, -100), (600, 300), (560, 760), (0, 860)]).clip(); self._stars(p, t, (-560, -350, 560, 800))
         return e, d, shut
 
     def _stars(self, p, t, b):
@@ -187,15 +185,15 @@ class Film:
                         with q.at(x, y, 20 * math.sin(t * 2 + i + j)): 
                             for v in range(4 if n != 2 else 6): 
                                 with q.at(0, 0, v * 360 / (4 if n != 2 else 6)): q.oval(0, -13, 6, 12).fill(c, .55)
-                y0 = 740; push = 1 + .05 * ramp(t % 100, 0, self.z1[0]) + .02 * self.B.pulse(t)
+                y0 = 850; push = 1 + .05 * ramp(t % 100, 0, self.z1[0]) + .02 * self.B.pulse(t)
                 with q.at(540, y0 + 60, 0, 1.06 * push): self.bed(q, t, n)
                 with q.at(540, y0 + 60, 0, 1.06 * push * S1): self.blanket_tail(q, t)
                 p = q
-                if t < self.p4: self.numeral(p, str(n), t + (.3 if n == 1 else 0), (0, self.p2, self.p3)[n - 1], 540, 395, 470, CREAM if n != 2 else OCHRE)
-                else: self.numeral(p, '4?', t, self.R.said(3, 'four') - .1, 540, 395, 430, RUST)
+                if t < self.p4: self.numeral(p, str(n), t + (.3 if n == 1 else 0), (0, self.p2, self.p3)[n - 1], 540, 390, 470, CREAM if n != 2 else OCHRE)
+                else: self.numeral(p, '4?', t, self.R.said(3, 'four') - .1, 540, 390, 430, RUST)
             elif t < self.z2[0]: self.numeral(p, '4', t, self.z1[1] - .05, 300, 330, 340, OCHRE)
             elif t < self.z3[0]: self.numeral(p, '5', t, self.z2[1] - .05, 300, 300, 340, '#A7A94E')
-            elif t < self.down - .3: self.numeral(p, '6', t, self.hit - .05, 880, 1500 - 1230, 300, RUST)
+            elif t < self.down - .3: self.numeral(p, '6', t, self.hit - .05, 112, 300, 210, RUST)
         img = p.bgr().astype('f4')
         # the page: a picture in its margin at first, then the picture is the page
         m = 1 - full
@@ -212,6 +210,6 @@ class Film:
         if not lightpage: img = k.cast_shadow(img, lay, 0, 3, 16, .75, SOOT)
         img = k.over(img, lay)
         # flat ink on uncoated paper: the red plate sits a hair off, the paper shows through
-        j = int(t * 5); img[..., 2] = np.roll(img[..., 2], (1, 2), (0, 1)); img = img * k.paper(3, .045, .03) + .018 * np.roll(k.noise(9, 2), (j * 37 % 97, j * 53 % 89), (0, 1))[..., None]
+        j = int(t * 5); img[..., 2] = np.roll(img[..., 2], (1, 2), (0, 1)); img = img * k.paper(3, .04, .012) + .018 * np.roll(k.noise(9, 2), (j * 37 % 97, j * 53 % 89), (0, 1))[..., None]
         if t > self.dur - .3: img *= 1 - ramp(t, self.dur - .3, self.dur - .05)
         return (np.clip(img, 0, 1) * 255).astype(np.uint8)
