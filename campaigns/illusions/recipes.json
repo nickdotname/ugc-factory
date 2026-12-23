@@ -7816,6 +7816,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_spinodd_917614.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "spinodd",
+   "seed": 917614,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "t0": 56.159,
+    "t1": 62.092,
+    "turns": 2,
+    "toys": 128,
+    "line": "One of these boats\nis turning the wrong way.",
+    "answer": [
+     806,
+     720
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "boat",
+    "water": "night",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
