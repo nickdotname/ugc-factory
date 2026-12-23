@@ -33,7 +33,7 @@ def main(song_dir, seed, out, verse=None):
         if len(ims) > 1: c = min(8, len(ims)); w = 540 if len(ims) < 5 else 360; ims = [cv2.resize(x, (w, w * 16 // 9), interpolation=cv2.INTER_AREA) for x in ims]; ims += [np.zeros_like(ims[0])] * (-len(ims) % c); ims = [np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])]
         cv2.imwrite(X, ims[0]); print('sheet', X); return
     tmp = tempfile.mkdtemp(prefix='woodblock-'); vid = os.path.join(tmp, 'v.mp4')
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', os.environ.get('CQ_PRESET', 'medium'), '-maxrate', '18M', '-bufsize', '36M', '-pix_fmt', 'yuv420p', vid], stdin=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', os.environ.get('CQ_PRESET', 'medium'), '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', vid], stdin=subprocess.PIPE)
     with Pool(jobs, _init, (song_dir,)) as p:
         for i, b in enumerate(p.imap(_bytes, range(n), 2)):
             enc.stdin.write(b)

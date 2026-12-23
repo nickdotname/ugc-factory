@@ -46,8 +46,8 @@ def seal(sh, txt, t, t0, x, y, size, two=None):
             for _c, q, cx in letters(r, s): g.fill([p + [cx, yy] for p in q], 'white', white=False, gr=.25)
         for i in range(12):
             if a < .3: an = i / 12 * TAU + .2; r0, r1 = 1.05 + a * 1.6, 1.25 + a * 2.6; g.line([(cos(an) * w * r0, sin(an) * h * r0 * 1.1), (cos(an) * w * r1, sin(an) * h * r1 * 1.1)], 13 * (1 - a / .3), .4, .3)
-    if a < .34:
-        u = 1 - cl((a + .16) / .16) if a < 0 else out(a, .03, .34); b = g.at(u * 300 * (1 if a >= 0 else -.4), -u * 1500 if a >= 0 else -u * 900, 1 + .5 * u, .5 * u); W_ = w + 14; H_ = h + 14
+    if a < .24:
+        u = 1 - cl((a + .16) / .16) if a < 0 else out(a, .02, .24); b = g.at(u * 300 * (1 if a >= 0 else -.4), -u * 1500 if a >= 0 else -u * 900, 1 + .5 * u, .5 * u); W_ = w + 14; H_ = h + 14
         b.shape([(-W_, -H_), (W_, -H_), (W_, H_), (-W_, H_)], 'gold', 9, bok=('brown', (0, 0), (0, H_)), gr=.95); b.shape([(-W_, H_), (W_, H_), (W_ - 6, H_ + 46), (-W_ + 6, H_ + 46)], 'brown', 7, gr=.9); b.shape(sm([(-60, -30), (60, -30), (74, 30), (-74, 30)]), 'brown', 7)
 def _ring(w, h): return np.array([(-w, -h), (w, -h), (w, h), (-w, h)], np.float32)
 
@@ -69,10 +69,12 @@ def shore(sh, t, p, talk, look, brow, zoom=1., pan=0., shake=0., lid=.1, mid=Non
         for i in range(12): a = t * 2.2 + i * 1.7; e = P[m - 1]; q = 130 + 130 * ((t * 1.7 + i * .37) % 1); g.shape(ell(e[0] + q * cos(a), e[1] + q * sin(a), 7 + 9 * hsh(i, 3), None, 12), 'white', 4)
     return v
 def s1(sh, t):
-    p = .52 + .48 * out(t, -.1, 1.25); v = shore(sh, t, p, talky(t), (.6, -.3 + .2 * sin(t * 5)), .7, 1.0 + .05 * t, 26 * t - 6, hit(t, 1.36, 26)); swell(v(.72), -900, 900, 690, 90, 560, -t * 5, foam=54, w=9)
-    rows(sh, t, [(410, 175, [('TALK', .12, 'white'), ('SO', .38, 'white')]), (620, 250, [('MUCH', .56, 'gold')])])
-    rows(sh, t, [(1010, 120, [('THEY', .76, 'white')]), (1130, 120, [('CALL', .98, 'white'), ('ME', 1.16, 'white')])], 690, 430); seal(sh, 'MR', t, 1.34, 690, 1400 - 20, (215, 215), 'YAP') if t > 1.1 else None
-    trunk(sh, t, 1.72)
+    p = .52 + .48 * out(t, -.1, 1.25); v = shore(sh, t, p, talky(t), (.6, -.3 + .2 * sin(t * 5)), .7, 1.0 + .05 * t, 26 * t - 6, hit(t, 1.28, 26)); swell(v(.72), -900, 900, 690, 90, 560, -t * 5, foam=54, w=9)
+    if t < 1.66: rows(sh, t, [(410, 175, [('TALK', .12, 'white'), ('SO', .38, 'white')]), (620, 250, [('MUCH', .56, 'gold')])])
+    rows(sh, t, [(1010, 120, [('THEY', .76, 'white')]), (1130, 120, [('CALL', .98, 'white'), ('ME', 1.16, 'white')])], 690, 430); seal(sh, 'MR', t, 1.28, 690, 1400 - 20, (215, 215), 'YAP') if t > 1.1 else None
+    trunk(sh, t, 1.9)
+    if t >= 1.66: rows(sh, t, HER)
+HER = [(400, 160, [('TALK', 1.70, 'white'), ('TO', 2.16, 'white')]), (610, 250, [('HER', 2.38, 'red')])]
 def trunk(sh, t, tc, d=1, r=780):
     """a pine near the eye goes by, and it is another picture behind it"""
     a = (t - tc) / .22
@@ -93,7 +95,7 @@ def jaw(g, s, t):
     for i in range(17): j = int((n - 1) * i / 16); c = a[j] + [s * 26, 0]; r = 34 + 16 * hsh(i, 2); g.shape(ell(c[0], c[1], r, None, 18), 'white', 6, gr=.06); g.line(spiral(c[0], c[1], r * .64, 1.5, i - s * t * 5, s, 16), 4.5)
 from woodblock.cast import _quads
 def s2(sh, t):
-    sn = 3.62; o = 1 - ss(t, 2.45, 3.3) * .25 - .75 * (cl((t - sn + .13) / .13) ** 3); z = mix(1.18, .84, ss(t, 2.3, 3.4)) + (.05 * out(t, sn, sn + .1)); k = hit(t, sn, 46, .5)
+    sn = 3.62; o = 1 - ss(t, 2.35, 3.2) * .42 - .58 * (cl((t - sn + .13) / .13) ** 3); z = mix(1.18, .84, ss(t, 2.3, 3.4)) + (.05 * out(t, sn, sn + .1)); k = hit(t, sn, 46, .5)
     v = view(sh, mix(70, 0, ss(t, 2.2, 3.2)), mix(-40, -10, ss(t, 2.2, 3.3)), z, 960, .02 * sin(t * 2), k); sky(sh, 'gold', 'rose', -50, 1000)
     for i in range(3): mist(v(3.), -900 + 270 * i, -1300 + 400 * i - 90 * t, 1100 + 300 * i - 90 * t, 120, t, i + 3, 'white')
     hill(v(2.5), [(-1600, 0), (-1200, -260), (-820, -120), (-500, -420), (-100, -60), (300, -200), (760, -470), (1200, -100), (1600, -160)], 'plum', 'pink', -1600, 1600, 500, 10, tufts=14)
@@ -113,7 +115,7 @@ def s2(sh, t):
     if t > sn:
         g = v(.8)
         for i in range(44): a = hsh(i, 1) * TAU; d = out(t, sn, sn + .7) * (300 + 700 * hsh(i, 2)); g.shape(ell(d * cos(a), -330 + d * sin(a) * 1.3 + 500 * (t - sn) ** 2, 8 + 30 * hsh(i, 3), None, 14), 'white', 5)
-    if t < 2.72: rows(sh, t, [(400, 160, [('TALK', 1.70, 'white'), ('TO', 2.16, 'white')]), (610, 250, [('HER', 2.38, 'red')])])
+    if t < 2.68: rows(sh, t, HER)
     else: rows(sh, t, [(385, 140, [('IT', 2.70, 'white'), ('FEELS', 2.82, 'white')]), (525, 140, [('JUST', 3.08, 'white'), ('LIKE', 3.24, 'white'), ('A', 3.42, 'white')])])
     say(sh, t, [('TRAP', sn + .04, 500, 1330, 330, 'red')], 1.6)
     a = ss(t, 4.0, 4.34)      # foam takes the sheet
@@ -266,8 +268,8 @@ def s6(sh, t):
     if 14.66 <= t < 15.5: stalks(sh, t)
     P = g.at(cx, 0, Z); wk = P.at(0, 0, 1); ph = t * 9
     walker(wk, t, ph, talky(t), (.5, .2 if zz < .1 else 0), arms=((-96, -90 + 20 * sin(ph)), (92, -150)), leg=leg, stalk=st, brow=.4 + st * .5, wind=.6)
-    if zz < .05:      # his umbrella
-        hy = -150 * leg * 1.9; um = P.at(128, hy - 168, 1, .1 + .05 * sin(t * 4)); um.line([(0, 30), (0, -150)], 11, 1, 1); n = 8; top = (0, -300)
+    if zz < .8:      # his umbrella, till the wind has it
+        hy = -150 * leg * 1.9; aw = ss(t, 15.34, 15.62); um = P.at(128 + 420 * aw, hy - 168 - 520 * aw, 1, .1 + .05 * sin(t * 4) + 1.6 * aw); um.line([(0, 30), (0, -150)], 11, 1, 1); n = 8; top = (0, -300)
         rim = [(-250 + 500 * i / n, -120 + 26 * sin(pi * i / n)) for i in range(n + 1)]
         for i in range(n): a, b = rim[i], rim[i + 1]; f = lambda p, k: (p[0] * k ** .7 + top[0] * (1 - k ** .7), p[1] * k ** 1.7 + top[1] * (1 - k ** 1.7)); um.shape(np.array([top] + [f(a, k) for k in (.25, .5, .75, 1)] + [((a[0] + b[0]) / 2, a[1] + 14)] + [f(b, k) for k in (1, .75, .5, .25)], np.float32), 'red' if i % 2 else 'white', 6, gr=.5)
         um.shape(ell(0, -304, 12, None, 12), 'gold', 5)
@@ -343,7 +345,7 @@ def s8(sh, t):
     if roll < 1.2: g = sh.cut(0, 2100 * max(0, roll), 1, 0, .2); g.shape([(-60, -60), (1140, -60), (1140, 2000), (-60, 2000)], 'white', 10); [word(g, "TALKIN'", 260, 9, 1, ('red', 'indigo', 'moss')[i % 3], 540, 300 + 330 * i) for i in range(6)]; g.shape([(-60, -110), (1140, -110), (1140, 0), (-60, 0)], 'straw', 9, bok=('brown', (0, -60), (0, 0)))
 
 
-SCENES = [(0, s1), (1.72, s2), (4.34, s3), (7.9, s4), (10.0, s5), (13.02, s6), (15.72, s7), (17.5, s8)]
+SCENES = [(0, s1), (1.9, s2), (4.34, s3), (7.9, s4), (10.0, s5), (13.02, s6), (15.72, s7), (17.5, s8)]
 def draw(t, credit):
     f = [s for a, s in SCENES if t >= a - 1e-6][-1]; sh = Sheet(t); f(sh, t); g = sh.cut(480, 218, 1, 0, .1); w = width(credit, 32) / 2 + 24
     g.shape(sm([(-w, -34), (0, -36), (w, -34), (w + 12, -10), (w, 14), (0, 16), (-w, 14), (-w - 12, -10)], True, 5), 'white', 4, gr=0); [g.ink([p + [cx, 1] for p in Q]) for _c, Q, cx in letters(credit, 32)]
