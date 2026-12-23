@@ -22,6 +22,8 @@ import argparse, datetime, json, os, random, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import yaml
 
+if 'nightly' in sys.modules: raise ImportError('studio/nightly.py runs the whole night when imported; read it as text, or use tests/test_nightly.py')      # two helpers did it by mistake, 2026-12-23
+
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--only', default=''); ap.add_argument('--count', type=int, default=0); ap.add_argument('--no-ingest', action='store_true')
 ap.add_argument('--set', default='', help='knobs every video of this run must use, e.g. "scene=bridge" or "topic=zeta,target=sun"')
