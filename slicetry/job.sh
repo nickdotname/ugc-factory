@@ -1,5 +1,8 @@
 export HYPERFRAMES_BROWSER_PATH=$(which google-chrome)
-CQ_KNOBS='{"block":"jackson-heights","time":"golden","item":"slice"}' python studio/slice_video.py studio/songs/talk 5 a.json --spec
-python slicetry/snap.py a.json out/a.png 0,0.5,1.0,1.6,2.1,3.2,4.1,4.6,5.95,6.4,7.9,8.8,9.9,10.8,11.9,12.4,13.9,14.6,15.9,16.5,17.8,18.6,19.8,20.4,22.2 432
-CQ_KNOBS='{"block":"east-village","time":"snow","item":"bagel"}' python studio/slice_video.py studio/songs/talk 6 b.json --spec
-python slicetry/snap.py b.json out/b.png 0,1,2.1,4.1,5.95,7.9,10.4,12.4,16,18 432
+CQ_KNOBS='{"block":"astoria","time":"day","item":"pretzel","first":"cab"}' python studio/slice_video.py studio/songs/talk 11 c.json --spec
+python -c "import json;d=json.load(open('c.json'));print(d['gags'])"
+sed -i 's/"gags": \[[^]]*\]/"gags": ["steal","stickball","hydrant","cab","dutch","train","tank","laundry","couch","awning"]/' c.json
+python slicetry/snap.py c.json out/c.png 0,.7,1.8,1.95,2.3,3.0,3.95,4.5,5.95,6.6,7.0,7.9,8.6,9.9,11.9,12.3,12.8,13.9,15,19.8 432
+CQ_KNOBS='{"block":"jackson-heights","time":"golden","item":"slice","hook":"noticed"}' python studio/slice_video.py studio/songs/talk 5 a.json --spec
+python slicetry/snap.py a.json out/a.png 0,0.5,2.1,4.4,6,8.4,10.4,12.3,15,17.9 432
+time CQ_KNOBS='{"block":"jackson-heights","time":"golden","item":"slice","hook":"noticed"}' python studio/slice_video.py studio/songs/talk 5 out/talk_golden.mp4

@@ -37,7 +37,7 @@ TIMES = ['golden', 'day', 'dusk', 'snow']
 ITEMS = {'slice': 'slice', 'bagel': 'bagel', 'pretzel': 'pretzel'}
 STREET = ['cab', 'awning', 'rats', 'stickball', 'couch', 'hydrant', 'inflatable', 'dutch']
 WHAT = {'cab': 'a cab roof', 'awning': 'a deli awning', 'rats': 'five rats', 'stickball': 'a stickball bat', 'couch': 'a sofa on a bike', 'hydrant': 'the hydrant', 'inflatable': 'an inflatable rat', 'dutch': 'double dutch', 'train': 'the el', 'tank': 'a bath in a water tank', 'laundry': 'a washing line'}
-HOOKS = {'noticed': "his {i} got stolen.<br>he hasn't noticed.", 'holding': 'he still thinks<br>he has his {i}.', 'phone': 'new yorker loses his {i},<br>does not look up.', 'watch': 'watch him never<br>notice this.'}
+HOOKS = {'noticed': "his {i} got stolen.<br>he hasn't noticed.", 'holding': 'he still thinks<br>he has his {i}.', 'phone': 'new yorker loses {i}.<br>does not look up.', 'again': 'his {i} is gone.<br>he is still on his phone.'}
 ENDS = {'slice': 'never looked up.', 'bagel': 'never looked up.', 'pretzel': 'never looked up.'}
 HIM = [dict(skin='#d99a6c', top='#d8452e', hat='#ffb52e'), dict(skin='#7a4a2e', top='#2f6fd0', hat='#ff7f50'), dict(skin='#f1c49b', top='#38855c', hat='#e8455a'), dict(skin='#5b3522', top='#f0b02a', hat='#2f6fd0')]
 LEGS = 10
