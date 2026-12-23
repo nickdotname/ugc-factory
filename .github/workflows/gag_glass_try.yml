@@ -1,0 +1,29 @@
+# One sample render of the `glass` gag verse. Runs only on pushes to gag-glass-try; the film goes to gag-glass-out.
+name: gag-glass-try
+on:
+  push:
+    branches: [gag-glass-try]
+permissions:
+  contents: write
+concurrency: {group: gag-glass-try, cancel-in-progress: false}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libcairo2 libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - run: |
+          mkdir -p out; export CQ_GAG_VERSE=glass; nproc | tee out/time.txt
+          s=$(date +%s); python studio/gags_video.py studio/songs/myth-of-sisyphus 1 out/glass.mp4 2>&1 | tail -30 | tee -a out/time.txt; echo "render $(( $(date +%s) - s )) s" | tee -a out/time.txt
+          ls -la out; test -s out/glass.mp4
+      - if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          u="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch gag-glass-out "$u" o || { mkdir o && cd o && git init -q -b gag-glass-out && git remote add origin "$u" && cd ..; }
+          cp out/* o/ && cd o && git add -A && git commit -qm "glass sample ${{ github.sha }}" && git push -q origin gag-glass-out
