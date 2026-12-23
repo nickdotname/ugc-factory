@@ -1,5 +1,6 @@
 """The show (@the.loose.change): what an episode in studio/show/episodes.py has to hold before it is read or drawn."""
 import json, os, re, sys
+from pathlib import Path
 
 import pytest
 
@@ -7,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
 from show import episodes as EP  # noqa: E402
 
-PAGE = open(os.path.join(ROOT, "studio/animkit/skills/clay/clay.html"), encoding="utf-8").read()
+PAGE = Path(ROOT, "studio/animkit/skills/clay/clay.html").read_text(encoding="utf-8")
 KEY = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())  # noqa: E731
 
 
@@ -24,7 +25,7 @@ def shots(day):
 def test_an_episode_is_whole(day):
     votes = [x["vote"] for _, x in shots(day) if "vote" in x]
     assert votes == ["A", "B", "how"] and len(EP.VOTE[day]) == 2
-    moments = {m["id"]: m["slug"] for m in json.load(open(os.path.join(ROOT, "studio/punchlines.json"), encoding="utf-8"))["moments"]}
+    moments = {m["id"]: m["slug"] for m in json.loads(Path(ROOT, "studio/punchlines.json").read_text(encoding="utf-8"))["moments"]}
     songs = [para for para in EP.E[day] if para[0] == "song"]
     assert len(songs) == 1 and all(i in moments for i in songs[0][1])
     words = sum(len(line.split()) for line, _ in shots(day) if line)
@@ -36,7 +37,7 @@ def test_every_cue_is_a_word_of_its_line(day):
     for line, x in shots(day):
         if line is None:
             continue
-        said = {KEY(w) for w in line.replace("-", " ").replace("{n}", "{n}").split()}
+        said = {KEY(w) for w in line.replace("-", " ").split()}
         cues = [x["stamp"][2]] if "stamp" in x else []
         cues += x.get("cues", []) + [c for _, _, c in x.get("dm", [])] + ([x["count"]] if "count" in x else [])
         for c in cues:
@@ -56,6 +57,7 @@ def test_the_page_can_draw_every_shot(day):
 
 
 def test_the_day_opens_on_the_count_it_was_left_at():
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
     import show_video as SV
     SV.DAY = 2
     assert SV.fill("{m}", 340) == str(EP.WAS[2])
