@@ -1,35 +1,5 @@
 [
  {
-  "name": "oil",
-  "song": "full-ride",
-  "seed": 11,
-  "window": "40,68",
-  "knobs": {
-   "dye": "sunday",
-   "scene": "oil"
-  }
- },
- {
-  "name": "fruit",
-  "song": "talk",
-  "seed": 6,
-  "window": "20,48",
-  "knobs": {
-   "season": "summer",
-   "scene": "fruit"
-  }
- },
- {
-  "name": "ink",
-  "song": "myth-of-sisyphus",
-  "seed": 7,
-  "window": "60,88",
-  "knobs": {
-   "ink": "vermilion",
-   "scene": "ink"
-  }
- },
- {
   "name": "kitchen",
   "song": "notta-problem",
   "seed": 5,
@@ -47,16 +17,6 @@
   "knobs": {
    "sand": "apricot",
    "scene": "dunes"
-  }
- },
- {
-  "name": "walk",
-  "song": "recess-rewind",
-  "seed": 8,
-  "window": "40,68",
-  "knobs": {
-   "day": "noon",
-   "scene": "walk"
   }
  }
 ]

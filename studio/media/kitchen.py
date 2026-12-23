@@ -12,6 +12,6 @@ class Kitchen(World):
     def plan(self, r): self.pal = self.v.knob('paper', sorted(self.PALS)); self.side = r.choice((-1, 1))
     def look(self, t):
         P = [lin(x) for x in self.PALS[self.pal]]; L = self.v.land / FPS; d = t - L; b = self.beat(t); bl = self.beat(L); u = max(0, min(1, t / L)); w = ease((d + .10) / .8); s = max(0., b - bl - .5); s = math.floor(s) + ease((s - math.floor(s)) / .8)
-        breath = (.45 + 1.0 * u) * (.62 + .62 * math.sin(b * math.pi / 2)) * (1 - .8 * ease((d + .1) / .5)); a = ease((d - .2) / 3.2); si = self.side
+        breath = (.65 + 1.5 * u) * (.62 + .62 * math.sin(b * math.pi / 2)) * (1 - .8 * ease((d + .1) / .5)); a = ease((d - .2) / 3.2); si = self.side
         ro = (si * (.42 - .30 * u) - .15 * si * a, 1.85 + .10 * math.sin(t * .5) - .22 * a, 4.35 - 1.05 * u - .35 * a); at = (si * .05 * (1 - u), 1.98 + .10 * u - .30 * a, 0)
         return dict(uRo=ro, uAt=at, uF=2.25, uRoll=.03 * math.sin(t * .8), uW=w, uBr=breath, uS=s, uC1=P[0], uC2=P[1], uC3=P[2], uC4=P[3], uC5=P[4], uC6=P[5])

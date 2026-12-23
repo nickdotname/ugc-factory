@@ -55,9 +55,9 @@ class Dunes(World):
         if bad.any(): m[bad, 0] = cv2.blur(np.where(bad, 0, m[..., 0]), (9, 9))[bad]
         self.up = np.ascontiguousarray(m[::-1])
     def step(self, i):
-        t = i / FPS; d = t - self.v.land / FPS; b = self.beat(t); br = .5 - .5 * math.cos(b * math.pi / 2); amp = 1.2 + 2.2 * ease(t / (self.v.land / FPS)) if d < 0 else 1.; turn = ease((d + .06) / 1.5); self.go(turn, br * amp + .5 * (d > -.4 and d < 0)); self.see()
+        t = i / FPS; d = t - self.v.land / FPS; b = self.beat(t); br = .5 - .5 * math.cos(b * math.pi / 2); amp = 1.5 + 3.0 * ease(t / (self.v.land / FPS)) if d < 0 else 2.6; turn = ease((d + .06) / 1.5); self.go(turn, br * amp + .5 * (d > -.4 and d < 0)); self.see()
     def cam(self, t):
-        L = self.v.land / FPS; u = min(1, t / L); d = t - L; a = ease((d + .75) / 1.5); lo = np.array([-2.6 + 1.9 * u, -11.6 + 3.0 * u, 3.1 + .25 * math.sin(t * .6)]); la = np.array([1.0 - .8 * u, 1.5, 1.45]); hi = np.array([-2.0 + .16 * d, -14.4 + .25 * d, 8.6]); ha = np.array([-.35, -.9, .75]); return lo + (hi - lo) * a, la + (ha - la) * a, 1.45 - .02 * a
+        L = self.v.land / FPS; u = min(1, t / L); d = t - L; a = ease((d + .75) / 1.5); lo = np.array([-2.6 + 1.9 * u, -11.6 + 3.0 * u, 3.1 + .25 * math.sin(t * .6)]); la = np.array([1.0 - .8 * u, 1.5, 1.45]); hi = np.array([-2.0 + .16 * d, -14.4 + .25 * d, 8.6]); ha = np.array([-.35, -1.5, .75]); return lo + (hi - lo) * a, la + (ha - la) * a, 1.45 + .50 * a
     def look(self, t):
         ro, at, f = self.cam(t); P = self.PALS[self.pal]; return dict(uMap=self.up, uBox=(-BX, -BY, BX, BY), uRo=tuple(ro), uAt=tuple(at), uF=f, uSkin=lin('#a9623f'), uFeet=(-.75, -6.5, ease((t - self.v.land / FPS - .35) / 1.1), .5 + .5 * math.sin(self.beat(t) * math.pi)), uSand=lin(P[0]), uSky2=lin(P[1]), uSun=(-.66, .34, .46))
     def height(self, x, y):
