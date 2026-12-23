@@ -560,3 +560,6 @@ of every bar. `python studio/beatmap.py subway-maintenance@90` wrote it: first d
 guess.** By the same scan **Notta Problem** (stored 104.72; the drums say 157.00 or its half, 78.5, R .90) and **Silver and Gold** (stored 110.54; 165.04 or
 82.52, R .75) are wrong the same way: not changed yet, which of the two tempos is felt as the beat is the band's call. Epilogue, Recess and Passage fit no steady tempo (R under .35).
 When you index a grid by frames, use the real hop: 5 ms at 22,050 Hz is 110.25 samples, and rounding it to 110 looked like two missing sixteenths by the end of the song.
+
+- **A black block over a whole three.js frame** (2026-12-23, terra/drops.html): one NaN pixel, spread by the bloom. `pow()` of a number a hair under zero is NaN in GLSL: clamp the base, and clamp what goes into the bloom.
+- **`timeout` round a renderer that starts Chrome** (2026-12-23) stops Python only; Chrome and npx go on and hold the job until its own limit. Give the job a short `timeout-minutes` instead.

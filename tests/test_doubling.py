@@ -46,6 +46,33 @@ def test_every_block_is_there():
     for k in range(B.Blocks.STEPS + B.Blocks.AFTER + 1):
         for s in 'ab': d = B.size(s, k); assert d[0] * d[1] * d[2] == Q.QUESTIONS['blocks'][s](k)
     assert B.size('a', 12) == (80, 80, 64) and B.size('b', 12) == (81, 81, 81)
+    import numpy as np
+    for s in 'ab':                                                        # a copy turned over its edge comes down exactly where the next solid needs it, and nothing standing ever moves
+        for k in range(14):
+            (l0, h0), (l1, h1) = B.place(s, k), B.place(s, k + 1); assert (l1 <= l0).all() and (h1 >= h0).all() and tuple(h1 - l1) == B.size(s, k + 1)
+            ax = 'xyz'.index(B.WAY[s][k])
+            if ax < 2:
+                for sg in ([-1, 1] if s == 'b' and ax == 1 else [1] if s == 'b' else [-1 if l1[ax] < l0[ax] else 1]):
+                    c, E = B.turned(l0, h0, ax, sg, 1.0); o = (l0 + h0) / 2; o[ax] += sg * (h0 - l0)[ax]; assert np.allclose(c, o) and np.allclose(abs(E), np.eye(3))
+
+
+@pytest.mark.parametrize('name', ['sand', 'blocks', 'penny'])
+def test_the_eye_flies_and_never_goes_through_anything(name, monkeypatch):
+    np = pytest.importorskip('numpy'); M = _mod(name); cls = getattr(M, name.capitalize())
+    if name == 'sand':
+        class Flat:                                                       # the shape of a heap without its nine million grains
+            def __init__(self, n, seed): self.n = 4
+            def top(self, n): return float(M.G.radius(max(1, n))) * M.G.SLOPE
+        monkeypatch.setattr(M.G, 'Heap', Flat)
+    for slug, seed in (('full-ride', 3), ('talk', 4), ('prologue', 5)):
+        v = cls(os.path.join(REPO, 'studio', 'songs', slug), seed, 10, 60); at = np.array([v.eye(i)[0] for i in range(v.n)]); assert v.n / 30 < 34 and at[:, 2].min() > 0
+        size = v.cam[:, 3]; move = np.linalg.norm(at[15:] - at[:-15], axis=1) / size[15:]; assert (move > .02).mean() > .95, (slug, (move > .02).mean())          # in every half second it has gone somewhere
+        for i in range(0, v.n, 3):
+            if name == 'sand':
+                for j in (0, 1): assert at[i][2] > M.G.SLOPE * (v.foot(j, i) + 3 - np.hypot(at[i][0] - M.X[j], at[i][1])), (slug, i)
+            if name == 'blocks':
+                for s in 'ab':
+                    for c, A, h, _ in v.pieces(s, i): assert not (np.abs(A @ (at[i] - c)) < h + .5).all(), (slug, i)
 
 
 def test_every_grain_is_there_and_lands_once():
