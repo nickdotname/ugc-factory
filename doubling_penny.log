@@ -4,5 +4,7 @@
 180 / 523
 240 / 523
 300 / 523
-[mp4 @ 0x556e527c6980] Unable to re-open out/doubling_penny.part.mp4 output file for shifting data
-[out#0/mp4 @ 0x556e527c6840] Error writing trailer: No such file or directory
+360 / 523
+420 / 523
+480 / 523
+done out/doubling_penny.mp4 {'question': 'penny', 'look': 'noon'}
