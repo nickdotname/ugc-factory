@@ -272,6 +272,19 @@
     "andes",
     "banda"
    ]
+  },
+  "people": {
+   "land": [
+    "australia",
+    "canada",
+    "usa",
+    "brazil",
+    "japan",
+    "uk",
+    "italy",
+    "mexico",
+    "france"
+   ]
   }
  },
  "nightly": [
@@ -6317,6 +6330,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s01_people_353101.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "people",
+   "seed": 353101,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "land": "italy",
+    "squares": 476,
+    "share": 5.647,
+    "t0": 12.087,
+    "t1": 28.087
+   },
+   "knobs": {
+    "land": "italy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -6698,6 +6744,19 @@
     "japan_deep",
     "andes",
     "banda"
+   ]
+  },
+  "people": {
+   "land": [
+    "australia",
+    "canada",
+    "usa",
+    "brazil",
+    "japan",
+    "uk",
+    "italy",
+    "mexico",
+    "france"
    ]
   }
  }
