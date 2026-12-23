@@ -134,10 +134,14 @@ def twice(work, out):
     if not (a.exists() and b.exists()): say('film: one of them made nothing', r.stderr.strip()[-500:]); sys.exit('check')
     n = [int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip().strip(',') or 0) for f in (a, b)]
     say(f'film: {seconds(work):.2f} s, frames {n[0]} and {n[1]}, HyperFrames {t1 - t0:.0f} s, direct {t2 - t1:.0f} s')
+    for f in (a, b): say('film:', f.name, subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=color_range,color_space,color_primaries,color_transfer,bit_rate', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip())
     def frame(f, i):
         q = shots / f'{f.stem}-{i:05d}.png'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-vf', f'select=eq(n\\,{i}),scale=270:480', '-frames:v', '1', str(q)], capture_output=True); return Image.open(q).convert('RGB')
     gap = lambda x, y: sum(ImageStat.Stat(ImageChops.difference(x, y)).mean) / 3
-    for i in [int(min(n) * k / 8) + 1 for k in range(8)]:
+    pick = [int(min(n) * k / 8) + 1 for k in range(8)]; hyperframes('snapshot', work, '--at', ','.join('%g' % (i / FPS) for i in pick[1::3])); still = sorted((Path(work) / 'snapshots').glob('frame-*.png'), key=lambda f: int(re.search(r'\d+', f.stem).group()))
+    for i, f in zip(pick[1::3], still):          # which of the two is the page: HyperFrames' own still says
+        z = Image.open(f).convert('RGB').resize((270, 480), Image.BICUBIC); say(f"film: frame {i} against HyperFrames' still: its film {gap(z, frame(a, i)):.2f}, direct {gap(z, frame(b, i)):.2f}; mean colour", *[[round(c, 1) for c in ImageStat.Stat(q).mean] for q in (z, frame(a, i), frame(b, i))])
+    for i in pick:
         x = frame(a, i); m = [ImageStat.Stat(z).mean for z in (x, frame(b, i))]
         say(f'film: frame {i}: {gap(x, frame(b, i)):.2f} of 255; one frame early {gap(x, frame(b, i - 1)):.2f}, late {gap(x, frame(b, min(i + 1, min(n) - 1))):.2f}; mean colour', *[[round(c, 1) for c in q] for q in m])
     sys.exit('check')
