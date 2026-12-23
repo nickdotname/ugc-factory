@@ -116,6 +116,35 @@
     "where did you hear it best?",
     "which one is your life?"
    ]
+  },
+  "crowd": {
+   "game": [
+    "side",
+    "freeze",
+    "wave",
+    "down"
+   ],
+   "joke": [
+    "hat",
+    "ring",
+    "nap"
+   ],
+   "palette": [
+    "duo",
+    "saffron",
+    "absinthe",
+    "lagoon"
+   ],
+   "venue": [
+    "hills",
+    "roofs",
+    "school",
+    "tents"
+   ],
+   "third": [
+    "sun",
+    "two"
+   ]
   }
  },
  "nightly": [
@@ -1694,6 +1723,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10-s11_crowd_190294.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10-s11",
+   "style": "crowd",
+   "seed": 190294,
+   "window": [
+    205.82,
+    236.81
+   ],
+   "plan": {
+    "t0": 45.788,
+    "t1": 63.566,
+    "game": "freeze",
+    "joke": "nap"
+   },
+   "knobs": {
+    "game": "freeze",
+    "joke": "nap",
+    "palette": "lagoon",
+    "venue": "hills",
+    "third": "two",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.62,
+    "bass": 0.75,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -1757,6 +1822,35 @@
     "where did you hear it best?",
     "which one is your life?"
    ]
+  },
+  "crowd": {
+   "game": [
+    "side",
+    "freeze",
+    "wave",
+    "down"
+   ],
+   "joke": [
+    "hat",
+    "ring",
+    "nap"
+   ],
+   "palette": [
+    "duo",
+    "saffron",
+    "absinthe",
+    "lagoon"
+   ],
+   "venue": [
+    "hills",
+    "roofs",
+    "school",
+    "tents"
+   ],
+   "third": [
+    "sun",
+    "two"
+   ]
   }
  },
  "odds": {
@@ -1792,6 +1886,14 @@
     "spot": 3.0,
     "stand": 1.0,
     "hits": 1.0
+   }
+  },
+  "crowd": {
+   "game": {
+    "side": 3.0,
+    "freeze": 3.0,
+    "wave": 2.0,
+    "down": 2.0
    }
   }
  }
