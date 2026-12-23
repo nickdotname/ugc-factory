@@ -61,7 +61,7 @@ class Film:
         self.R, self.B, self.credit = R, B, credit; L = self.L = R.lines; n = lambda t: B.near(t) if len(B.t) else t
         self.wake = R.said(0, 'card', 1) + .05; self.c1 = L[1]['a'] - .15; self.c2 = L[2]['a'] - .15; self.c3 = L[3]['a'] - .2; self.hit = n(L[3]['b'] + .62); self.fold = n(self.hit + 1.55); self.fly = self.fold + 1.35; self.c4 = L[4]['a'] - .2; self.dur = L[5]['b'] + 1.8
         self.here = [R.said(2, 'here', i) - .06 for i in range(3)]; self.nob = R.said(2, 'nobody') - .1; self.years = R.said(5, 'nineteen') - .1
-        self.caps = R.caps(960, F, 70, 2); self.caps = [(0 if i == 0 else a, b, w, [r.replace('nineteen seventy-four', '1974').replace('nineteen', '') for r in rows]) for i, (a, b, w, rows) in enumerate(self.caps)]; self.caps[-1] = (self.caps[-1][0], self.dur) + self.caps[-1][2:]
+        self.caps = R.caps(960, F, 70, 2); self.caps = [(0 if i == 0 else a, b, w, [r.replace('nineteen seventy-four', '1974').replace(' nineteen', '').replace('nineteen ', '').replace('seventy-four', '1974') for r in rows]) for i, (a, b, w, rows) in enumerate(self.caps)]; self.caps[-1] = (self.caps[-1][0], self.dur) + self.caps[-1][2:]
         self.sfx = [('ding', .0, .8), ('pop', self.wake, 1), ('whoosh', R.said(1, 'masks') - .1, .5), ('pop', R.said(1, 'first') - .1, .7)] + [('beep', x, .7) for x in self.here] + [('clunk', self.hit, 1.6), ('whoosh', self.hit + .05, 1.4), ('page', self.fold, 1.5), ('page', self.fold + .45, 1.5), ('page', self.fold + .9, 1.4), ('whoosh', self.fly, 1.2), ('whoosh', self.fly + 1.0, .9), ('ding', self.c4 + .1, 1), ('page', self.years, .8)]
 
     # ---- the drawings --------------------------------------------------------------------------------------------------
