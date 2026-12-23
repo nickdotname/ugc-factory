@@ -4,5 +4,8 @@
  ],
  "evil-close-quarters": [
   {"key": "manuscript", "live": true, "t0": 153.0, "t1": 171.6, "last": "neutered", "engine": "manuscript", "what": "an illuminated manuscript that comes alive: a hat of four storeys, a post in the Coliseum, a call in six arches, an astrolabe rocket, a cone that is a halo"}
+ ],
+ "suspended": [
+  {"key": "vase", "live": false, "t0": 50.4, "t1": 70.234, "last": "shit", "engine": "vase", "what": "a Greek vase that comes alive as the camera goes round it: a kicked pedestal, a sage surfing on spilled wine, a slam that cracks the pot, a carrot, the right band clicking into place, a god with Dylan in his head, Midas turning it all to gold"}
  ]
 }
