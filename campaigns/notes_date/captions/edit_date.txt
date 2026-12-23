@@ -1,0 +1,19 @@
+# Style edit_date (studio/typed_video.py). The caption opens on the note's first title (src/cli.py TEXT_CARD_STYLES);
+# this is the rest: the song credit and real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #situationship #relatable
+
+---
+🎧 {name} – @close__quarters #talkingstage #relatable
+
+---
+🎧 {name} – @close__quarters #datinghumor #situationship
+
+---
+🎧 {name} – @close__quarters #relatable #mixedsignals
+
+---
+🎧 {name} – @close__quarters #situationship #datinghumor #relatable
+
+---
+🎧 {name} – @close__quarters #talkingstage #relatable #rap
