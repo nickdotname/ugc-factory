@@ -5,11 +5,11 @@
 # presented as facts. Add new blocks at the END so the ids (h001, h002, ...) of the old ones do not move; a retired
 # line leaves its block empty (a blank line between two ---) for the same reason. h046-h070 moved out 2026-11-26.
 ---
-i said "i'm fine" so convincingly that now i have to actually be fine
+
 ---
 
 ---
-i don't need a man i need someone to hold the bag while i try things on
+
 ---
 the way i'll get ready for 2 hours to sit in a car and say "i'm tired"
 ---
@@ -23,21 +23,11 @@ the way i'll get ready for 2 hours to sit in a car and say "i'm tired"
 ---
 
 ---
-i want a love like the one i made up in my head before i fell asleep
----
 
 ---
 
 ---
 
----
-
----
-i'm the friend who says "send me the address" and then calls you from the parking lot anyway
----
-
----
-i'm not a picky eater i just know exactly what i want and it's never on the menu
 ---
 
 ---
@@ -47,7 +37,7 @@ i'm not a picky eater i just know exactly what i want and it's never on the menu
 ---
 
 ---
-i will cancel plans to stay home and then get sad that i'm home
+
 ---
 
 ---
@@ -65,14 +55,22 @@ i will cancel plans to stay home and then get sad that i'm home
 ---
 
 ---
-i need a friend who says "let's go" before i finish the sentence
+
 ---
-my mom calling me by my full name from the other room is still the scariest sound i know
+
+---
+
+---
+
+---
+
+---
+
+---
+
 ---
 i'll be in my bag one minute and in my bed eating cereal for dinner the next
 ---
-"we should hang out soon" is the most beautiful lie two girls can tell each other
----
 
 ---
 
@@ -81,11 +79,13 @@ i'll be in my bag one minute and in my bed eating cereal for dinner the next
 ---
 
 ---
-told myself i'd go to bed early and then learned the entire history of a royal family
+
 ---
 
 ---
-he asked what i'm doing later like i don't have a skincare routine and a show to finish
+
+---
+
 ---
 
 ---
@@ -153,9 +153,9 @@ we went in for one thing. you're holding a plant, i'm holding a candle, neither 
 ---
 
 ---
-"we should hang out soon" is the fifth time we've said it this year. this is me naming a real date
+
 ---
-the group chat has had "wine night?" pinned since march. i'm calling it. friday
+
 ---
 
 ---
@@ -246,3 +246,150 @@ i don't kiss on the first date. anyway he left at 9
 my therapist said "and how did that make you feel" and i said "hot"
 ---
 found a chin hair in the car mirror at a red light and missed the whole green
+---
+you said "wear something casual" and you're in heels. i'm in my dad's 5k shirt
+---
+we are not splitting fries. you said that last time and i watched you
+---
+you've had your coat on for 40 minutes. are we leaving or not
+---
+i know you're mad because you used a period
+---
+you told me not to text him while you were texting him
+---
+we went to pee together and came back with a plan
+---
+you cried, i cried, the waiter came over to ask about dessert. we got the dessert
+---
+peed with the door open mid sentence and you didn't even blink. we're married
+---
+if i die, clear my phone. not the photos. the searches
+---
+my search history this week: "can you pull a muscle kissing"
+---
+got a uti from a man with a podcast
+---
+the gyno asked if there's any chance i'm pregnant and i laughed so hard she put her pen down
+---
+"scoot down." i scooted. "little more." we did this six times
+---
+my pap smear is the most action i've had since october and she called me sweetie
+---
+a tampon rolled out of my bag to his feet. he picked it up and said "i think this is your chapstick"
+---
+my bra's been off since 4 and someone just knocked
+---
+took my bra off through my sleeve at a red light. the bus saw
+---
+one boob is having a better day than the other
+---
+shaved one leg and got tired. if he's on my left we're fine
+---
+it's laundry day so i'm in bikini bottoms. it's december. i'm at work
+---
+my good underwear and my period keep finding each other
+---
+cramps so bad i'm on the bathroom floor. somebody signed the bottom of this sink
+---
+bled through my jeans at brunch and four women stood up like it was a drill
+---
+googled my symptoms. it's either stress or i'm a horse
+---
+on the phone with my mom for an hour. she told me who died. i didn't know any of them
+---
+my mom had a dream about me and won't say what happened in it
+---
+told my mom about a guy once in 2022 and she still asks how he is
+---
+my sister borrowed my top, looked better in it, and told someone it was hers
+---
+he said "you look tired" and that was 45 minutes of makeup
+---
+he liked her bikini pic from 2019. i only know because i was down there too
+---
+he has one fork. i ate with it while he watched
+---
+his sheets came in the bag with the comforter. in 2017
+---
+there's no trash can in his bathroom. i carried it home in my purse like evidence
+---
+i think his shampoo is also for his car
+---
+he fell asleep with his hand on my boob like he was saving his page
+---
+he said "i'm close" and he meant the uber
+---
+said left. he went right. said my left
+---
+he asked what i'm into and i said "being asleep by ten"
+---
+horny at 2pm on a wednesday in a meeting about fonts
+---
+the hot guy at my gym asked if i was using this and i said "no, you" and went home
+---
+a hot dad smiled at me in the cereal aisle. he had a wedding ring and the good granola
+---
+i've had a crush on my pharmacist for two years. he knows everything that's wrong with me
+---
+the stamp from the bar won't wash off and my grandma's funeral is at 11
+---
+drunk me ordered a lamp. it came today. it's beautiful. she has taste
+---
+drunk me put the pizza back in the box, the box in the oven and herself in the bath
+---
+woke up with a stranger's jacket, one of my shoes and a whole roast chicken. so i'm up a chicken
+---
+hungover on the train across from a baby and we keep looking at each other like we know
+---
+my card declined on a coffee and the girl behind me went "oh i got her". i'm naming a kid after that voice
+---
+went in for toothpaste. $86. no toothpaste
+---
+returned a dress i wore three times. the lady smelled it. we looked at each other
+---
+started crying with the clay mask on. it's cracking. i look like a vase
+---
+my fake tan came off on him. there's a whole handprint. he has work
+---
+lost a press on in his bed. he's gonna find it in march and think it's a bug
+---
+my hair looked so good today and the only person i talked to was a dentist
+---
+tiny dress, 19 degrees, can't feel my legs. two people said i look good. worth it
+---
+you broke up with him sunday and you're wearing his hoodie. i can see the strings
+---
+you zoomed in on her for so long you liked it. it's over. we're moving
+---
+seven voice notes from you and the first one just says "ok so". i'm getting in bed for this
+---
+things in my purse at 3am:
+
+1. one heel
+2. a lime
+3. somebody's vape
+4. a business card. "rick"
+5. not my keys
+---
+how i know you're drunk:
+
+1. you're british
+2. you love me
+3. you love the bartender
+4. you're barefoot
+5. "i'm not even drunk"
+---
+my body this week:
+
+mon: hot
+tue: hot
+wed: has my face always been this big
+thu: don't look at me
+fri: oh. period
+---
+men i've loved for one stop on the train:
+
+1. book
+2. forearms
+3. gave a lady his seat
+4. the lady was his wife

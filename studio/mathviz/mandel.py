@@ -88,8 +88,10 @@ def mag(k): return 2.0 ** (OCT * float(np.clip((k - ZOOM) / (DEEP - ZOOM), 0, 1)
 def frame(i):
     k, kick, c = begin(CL, BG, i)
     show = shown(k)
-    m = mag(k) if k >= ZOOM else 1.0
-    blit(c, view(m), X0, Y0, 0.55 + 0.45 * show if k < TITLE + 0.8 else 1.0)
+    # The title asks what happens when you zoom in, so the picture leans in under it from the first frame and is back at 1x when the
+    # first point is tried (2026-12-22: it sat still and dimmed for the first 2.4 s of the video, the seconds people leave in).
+    m = mag(k) if k >= ZOOM else 1.0 + 1.4 * math.sin(math.pi * k / GO) ** 2 if k < GO else 1.0
+    blit(c, view(m), X0, Y0, 1.0)
     poly(c, [(X0, Y0), (X0 + BOX, Y0), (X0 + BOX, Y0 + BOX), (X0, Y0 + BOX)], mix(ST.bg, ST.fg, 0.5), 3, closed=True)
     for a, b, orb, col, cc in ((GO, OUT, ORB_IN[:40], ST.fg, C_IN), (OUT, ZOOM, ORB_OUT, ST.c, C_OUT)):
         if a <= k < b:
