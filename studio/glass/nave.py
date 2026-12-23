@@ -175,19 +175,20 @@ class Nave:
         for n, v in u.items():
             if n in p: p[n].value = v if not isinstance(v, np.ndarray) else tuple(float(x) for x in v.ravel(order='F'))
 
-    def render(s, t, cam, slotmap, meshes, sky, cand=1., airk=.16, exp=.62, bloom=.34, extra=None):
-        """slotmap: {slot: layer}; meshes: {slot: (vertices p3 n3 uv2 a2, layer its light goes to)}; every other slot is a plain pane of its layer."""
-        c, M = s.ctx, s.M; VM, eye, R, f = s.view(cam); sm = [slotmap.get(i - 4, 0) for i in range(16)]; s.tex.build_mipmaps(); s.tex.use(0); s.noise.use(1); s.light.use(2)
+    def render(s, t, cam, slotmap, meshes, sky, cand=1., airk=.16, exp=.62, bloom=.34, extra=None, again=False):
+        """slotmap: {slot: layer}; meshes: {slot: (vertices p3 n3 uv2 a2, layer its light goes to)}; every other slot is a plain pane of its layer.
+        again: the same moment from another camera (motion blur): the glass and its light are already there."""
+        c, M = s.ctx, s.M; VM, eye, R, f = s.view(cam); sm = [slotmap.get(i - 4, 0) for i in range(16)]; again or s.tex.build_mipmaps(); s.tex.use(0); s.noise.use(1); s.light.use(2)
         for k in s.ps: s._set(k, uTex=0, uNoise=1, uLight=2, uT=float(t), uCand=float(cand * (1 + .05 * math.sin(t * 17) + .04 * math.sin(t * 29.3))), uSky=tuple(sky), uEye=eye, uM=VM)
         for k in ('stone', 'air', 'spr'): s.ps[k]['uSlot'].value = sm
         vb = {}
         for k, (v, _l) in meshes.items(): b = c.buffer(np.ascontiguousarray(v, 'f4').tobytes()); vb[k] = b
         fmt = ('3f 3f 2f 2f', 'p', 'n', 'uv', 'a'); done = set(); c.disable(M.DEPTH_TEST | M.CULL_FACE | M.BLEND)
         for k, (v, l) in meshes.items():                             # what each window lets through
-            if l in done: continue
+            if again or l in done: continue
             done.add(l); s.lf.use(); s.lf.clear(0., 0., 0., 1.); x = k * PITCH; O = np.array([[2., 0, 0, -2 * x], [0, -2 / 1.5, 0, 1.], [0, 0, -.1, 0], [0, 0, 0, 1]]); s._set('light', uM=O); bb = c.buffer(_fan(OPEN[s.slots[k]], k, -1).astype('f4').tobytes()); c.vertex_array(s.ps['light'], [(bb, *fmt)]).render(M.TRIANGLES); c.vertex_array(s.ps['light'], [(vb[k], *fmt)]).render(M.TRIANGLES); bb.release()
             s.light.write(s.lf.read(components=4, dtype='f2'), viewport=(0, 0, l, LW, LH, 1))
-        s.light.build_mipmaps(); s.light.use(2)
+        again or s.light.build_mipmaps(); s.light.use(2)
         c.enable(M.DEPTH_TEST); s.ms.use(); s.ms.clear(*[x * .9 for x in sky], 1.); s.stone.render(M.TRIANGLES)
         for k in meshes: v = _fan(OPEN[s.slots[k]], k, -1); v[:, 2] = -.012; bb = c.buffer(v.astype('f4').tobytes()); c.vertex_array(s.ps['glass'], [(bb, *fmt)]).render(M.TRIANGLES); bb.release()
         for k in meshes: c.vertex_array(s.ps['glass'], [(vb[k], *fmt)]).render(M.TRIANGLES)

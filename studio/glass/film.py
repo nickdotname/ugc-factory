@@ -106,7 +106,7 @@ def slice_(g, a, da, i, t, r0=120, r1=440):
 
 # ---------- 4  a solo, down a pint
 def s_pint(g, t):
-    s0, p = at('SOLO'), at('PINT'); fr = clamp((t - s0) / (p - s0 + .1)); lv = 1 - .93 * ss(0, 1, fr); go = clamp((t - s0 + .1) / .1)
+    s0, p = at('SOLO'), at('PINT'); fr = clamp((t - s0) / (p - s0 + .1)); lv = 1 - .95 * fr; go = clamp((t - s0 + .1) / .1)
     rays(g, 500, 760, 18, t * .9, PLUM, VIOLET); border(g, 'arch', (GOLD, TURQ, GOLD, RUBY))
     for i in range(9):                                              # what he plays
         u = (t * 1.5 + i / 9) % 1; a = -2.6 + i * .27; X, Y = 460 + (180 + 560 * u) * math.cos(a), 900 + (180 + 640 * u) * math.sin(a)
@@ -128,7 +128,7 @@ def s_pint(g, t):
         g.pane(smooth([(hw(-200), -210), (hw(-200) + 130, -190), (hw(0) + 130, 90), (hw(0), 120), (hw(0), 70), (hw(0) + 74, 50), (hw(-100) + 70, -140), (hw(-200), -156)], 5), (196, 226, 232), 80, 11, 9, .1)
         for i in range(5): g.lead([(-34 + i * 17, -330), (-34 + i * 17 + (5 * math.sin(t * 60 + i * 2) if go else 0), 0), (-34 + i * 17, 300)], 5)
     st = 70 * math.sin(t * 26) * go; C.arm(g, (150, 940), (90, 1180), (330, 1060 + st), 70, 62, .9); C.arm(g, (690, 930), (850, 960), (800, 860 + 40 * math.sin(t * 9) * go), 20, 60, .9)
-    g.line([w('AND'), w('THEN')], 500, 330, 118, CREAM, out=at('DOWN') + .05); g.word('SOLO', 500, 1390, fit('SOLO', 600), s0, GOLD, wave=12, out=at('A') - .02); g.word('PINT', 500, 1390, fit('PINT', 640), p, CREAM)
+    g.line([w('AND'), w('THEN')], 500, 330, 118, CREAM, out=at('DOWN') - .14); g.word('SOLO', 500, 1390, fit('SOLO', 600), s0, GOLD, wave=12, out=at('A') - .02); g.word('PINT', 500, 1390, fit('PINT', 640), p, CREAM)
     g.line([w('DOWN'), w('A')], 500, 336, 150, CREAM)
 
 # ---------- 5  not dealing
@@ -247,7 +247,7 @@ def s_fish(g, t):
 
 # ---------- 11, 12  wasabi; forget the spice
 def s_wasabi(g, t):
-    wa, fo, sp = at('WASABI'), at('FORGET'), at('SPICE'); hot = ss(wa + .28, fo + .1, t); gr = clamp((t - wa - .02) / .26); fl = clamp((t - sp + .08) / .16)
+    wa, fo, sp = at('WASABI'), at('FORGET'), at('SPICE'); hot = ss(wa + .40, fo + .12, t); gr = clamp((t - wa - .02) / .26); fl = clamp((t - sp + .08) / .16)
     rays(g, 500, 740, 16, t * (.8 + 1.5 * hot), mix((60, 150, 60), RUBY, hot), mix((130, 190, 50), ORANGE, hot)); border(g, 'arch', (EMER, GOLD, RUBY, GOLD)); sh = 16 * hot * math.sin(t * 70)
     if hot > .2:                                                    # steam
         for s in (-1, 1):
@@ -259,7 +259,7 @@ def s_wasabi(g, t):
         g.pane(smooth([(X - 100, Y + 40), (X - 70, Y - 50), (X, Y - 92), (X + 74, Y - 40), (X + 96, Y + 44), (X, Y + 74)], 6), LIME, 56, 11, 5)
     if fl > 0:                                                      # out it comes
         for i in range(26):
-            a = math.pi * (.5 + (h1(i, 1) - .5) * 1.7); r = 1150 * back(fl, .6) * (.45 + .55 * h1(i, 2)); X, Y = 500 + sh, 830; q = .13 + .1 * h1(i, 3); wv = .16 * math.sin(t * 40 + i); g.pane(smooth([(X + 30 * math.cos(a), Y + 30 * math.sin(a)), (X + r * .5 * math.cos(a - q), Y + r * .5 * math.sin(a - q)), (X + r * math.cos(a + wv), Y + r * math.sin(a + wv)), (X + r * .5 * math.cos(a + q), Y + r * .5 * math.sin(a + q))], 6), (RUBY, ORANGE, AMBER, GOLD, CREAM)[int(5 * (i / 26))], 110, 10, i)
+            a = math.pi * (.5 + (h1(i, 1) - .5) * 1.7); r = 1150 * back(fl, .6) * (.45 + .55 * h1(i, 2)); X, Y = 500 + sh, 830; q = .13 + .1 * h1(i, 3); wv = .16 * math.sin(t * 40 + i); g.pane(smooth([(X + 30 * math.cos(a), Y + 30 * math.sin(a)), (X + r * .5 * math.cos(a - q), Y + r * .5 * math.sin(a - q)), (X + r * math.cos(a + wv), Y + r * math.sin(a + wv)), (X + r * .5 * math.cos(a + q), Y + r * .5 * math.sin(a + q))], 6), (RUBY, ORANGE, AMBER, GOLD, ORANGE)[int(5 * (i / 26))], 110, 10, i)
     g.line([w('EATING', 2)], 500, 330, 124, CREAM, out=fo - .12); g.word('WASABI', 500, 1340, fit('WASABI', 850), wa, LIME, out=fo - .1); g.word('FORGET', 500, 350, 170, fo, CREAM, out=sp - .16); g.word('THE', 500, 1340, 190, TH[3], CREAM, out=sp - .1); g.word('SPICE', 500, 1300, fit('SPICE', 800), sp, CREAM)
 
 
@@ -364,7 +364,7 @@ class Film:
             if len(v) == 1: meshes[slot] = s.fan[slot](l), l; sm[slot] = l
             elif t >= w0 + d and how in ('flip', 'fall', 'burst') and not (how == 'fall' and t < w0 + .5): meshes[slot] = s.fan[slot](v[1][4]), v[1][4]; sm[slot] = v[1][4]
             else: meshes[slot] = np.concatenate([change(OPENINGS[slot], how, slot, l, v[1][4], t - w0, d), N.oculus(slot, 0)]), ll; sm[slot] = ll; ll -= 1
-        ex = runners(t); p0, p1 = cam(t - .3 / fps), cam(t + .3 / fps); mv = abs(p1[0] - p0[0]) * 1.6 + abs(p1[2] - p0[2]) * .7; n = 1 if mv < .02 else 4 if mv < .06 else 8; im = 0.
+        ex = runners(t); p0, p1 = cam(t - .3 / fps), cam(t + .3 / fps); mv = abs(p1[0] - p0[0]) * 1.6 + abs(p1[2] - p0[2]) * .7; n = 1 if mv < .02 else 4 if mv < .06 else 7; im = 0.
         for j in range(n):
-            c = (cam(t) if n == 1 else p0 + (p1 - p0) * (j + .5) / n) + shake(t); im = im + s.n.render(t, (*c, N.F), sm, meshes, sky(t), extra=ex, exp=.62 + .22 * clamp((c[2] - 2.) / 1.), airk=.16 + .34 * clamp((c[2] - 1.9) / 1.2)).astype(np.float32)
+            c = (cam(t) if n == 1 else p0 + (p1 - p0) * (j + .5) / n) + shake(t); im = im + s.n.render(t, (*c, N.F), sm, meshes, sky(t), extra=ex, again=j > 0, exp=.62 + .22 * clamp((c[2] - 2.) / 1.), airk=.16 + .34 * clamp((c[2] - 1.9) / 1.2)).astype(np.float32)
         return np.clip(im / n + .5 * (n > 1), 0, 255).astype(np.uint8)
