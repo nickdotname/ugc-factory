@@ -392,7 +392,7 @@ const shots = SPEC.shots || [], elW = document.getElementById('word'), elH = doc
 function renderAt(t) { NOW = t; let k = shots.findIndex((s) => t < s.t1); if (k < 0) k = shots.length - 1; const sh = shots[k], s = Math.max(0, t - sh.t0), d = sh.t1 - sh.t0;
   for (const n in cast) { cast[n].root.visible = false; if (cast[n].sticks) cast[n].sticks.forEach((s) => { s.visible = false; }); } tagOn = []; for (const p of POOLS) { p.i = 0; p.forEach((m) => { m.visible = false; }); }
   const said = (SPEC.words || []).find((x) => x.c && t >= x.t0 - .02 && t < x.t1); SAID = said ? said.c : null;
-  FLAT = SPEC.thin ? Math.max(.07, full(t)) : 1; if (SPEC.thin) { const k = clamp(full(t), 0, 1.15); document.getElementById('c').style.filter = `saturate(${(.3 + .98 * k).toFixed(3)}) contrast(${(.86 + .22 * k).toFixed(3)}) brightness(${(1.1 - .1 * k).toFixed(3)})`; }
+  FLAT = SPEC.thin ? Math.max(.07, full(t)) : 1; if (SPEC.thin) { const k = clamp(full(t), 0, 1.15); document.getElementById('c').style.filter = `saturate(${(.3 + .98 * k).toFixed(3)}) contrast(${(.97 + .11 * k).toFixed(3)}) brightness(${(1.02 - .02 * k).toFixed(3)})`; }
   DO[sh.do](sh, s, clamp(s / d, 0, 1), d, t);
   dome.position.y = stars.position.y = camera.position.y; bokeh.uniforms.focus.value = CAM.f; bokeh.uniforms.aperture.value = CAM.ap; comp.render();
   const ws = SPEC.words || [], w = ws.find((x) => t >= x.t0 && t < x.t1);

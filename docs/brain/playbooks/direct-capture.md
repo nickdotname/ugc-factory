@@ -15,7 +15,7 @@ GSAP timeline in `window.__timelines`. Not a page that plays, counts frames, or 
 1. **Compare first.** Push to `townlaw-try` with the message `check <style>` (or run the style's own stills with `CQ_SHOOT_CHECK=1`). Each
    moment is taken by both tools; the log says how far apart the pictures are (0 to 255) and what a frame costs. Look at the sheet
    too: `frame-*.png` is HyperFrames, `*-direct.png` is ours.
-2. Under 2 everywhere, and the sheet looks the same: set `CQ_DIRECT=1` for the style. `anim.render` then uses shoot.mjs, and goes back to
+2. About 2 or less everywhere, and the sheet looks the same: set `CQ_DIRECT=1` for the style. `anim.render` then uses shoot.mjs, and goes back to
    HyperFrames by itself when the capture fails.
 3. Render one whole film and look at it before it goes into the night.
 
@@ -43,7 +43,7 @@ gain is only known once `check` has run for the style: a page whose own drawing 
 
 | style | page | minutes that night | videos | minutes each | pictures differ (of 255) | a frame, one page | 30 s of film | verdict |
 |---|---|---|---|---|---|---|---|---|
-| spirit | psy_station | 95.5 | 2 | 47.7 | 0.7 to 2.1 | 185 ms | ~3 min | same |
+| spirit | psy_station | 95.5 | 2 | 47.7 | 0.7 to 2.1 | 185 ms | ~3 min | by the numbers; its sheet was not kept, look first |
 | tripintro | psy_station | 85.1 | 4 | 21.3 | not checked | | | its own check first; it has no stills flag. Same kit as triptake |
 | blox | lowpoly_stories | 62.3 | 2 | 31.2 | 0.7 to 0.8 | 570 ms | ~9 min | same |
 | held | nyc_daily | 38.3 | 1 | 38.3 | 6.0 to 9.5 | 585 ms | ~9 min | **no**: do not switch |
