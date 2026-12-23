@@ -1448,11 +1448,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -1724,11 +1720,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2000,11 +1992,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2276,11 +2264,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2552,11 +2536,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2828,11 +2808,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -3104,11 +3080,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -3380,11 +3352,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -3656,11 +3624,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -3932,11 +3896,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -4208,11 +4168,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -4484,11 +4440,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -6198,11 +6150,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
-<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
-=======
-- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
->>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
