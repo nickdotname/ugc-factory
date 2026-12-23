@@ -16,8 +16,8 @@ ascii.terminal.dreams (nighttrain retired), and #597 / #608 changed zoom.into.ar
 
 ## Looked at and left alone
 
-- **earth.data.live track** 8.51x (1,719, n=7, 7 of 7 past 800): per_night 3 after its 12-22 cut for `under`; one change a
-  page a day, and duel's slot was the one taken. Next in line on that page.
+- **earth.data.live track** 8.51x (1,719, n=7, 7 of 7 past 800): #622 (Dylan's yes, merged while this PR was open) moved one of
+  its slots to the new `drops`, so it is 2 a night; one change a page a day, and duel's slot was the one taken. Next in line on that page.
 - **physics.bounce.lab stopit** (trial lane) 8.07x (1,283, n=8, 8 of 8 past 800): already 4 of the page's posts. Held, as on 12-22.
 - **zoom.into.art artplay** 1.67x (n=16) / `zoom` 1.39x: the page became the lyric films' page this morning (#597). Untouched.
 - **ascii.terminal.dreams cover_ascii** 2.12x (n=31) / `ascii` losing 0.47x: Dylan's half-volume test until 12-28; `ascii` already off.
