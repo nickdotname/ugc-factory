@@ -2209,6 +2209,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s03-s04_reveal_996089.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "reveal",
+   "seed": 996089,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "North Dakota",
+    "palette": "chalk",
+    "ask": "early",
+    "finish": "flood",
+    "length": "short",
+    "opener": "typed",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
@@ -2396,7 +2431,9 @@
    ],
    "credit": [
     "persistent",
-    "both"
+    "end",
+    "both",
+    "none"
    ],
    "audio": [
     "vocals",
@@ -2645,7 +2682,9 @@
    },
    "credit": {
     "persistent": 2.0,
-    "both": 2.0
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    },
    "length": {
     "long": 2.0,
