@@ -79,12 +79,136 @@ NEEDS_PROJECT = {'physics', 'songcity'}
 # Styles whose renderer cuts from a footage library and skips what the account has shown (studio/used.py, CQ_USED):
 # rendered one at a time, so each sees what the night's earlier videos took.
 # nycfeel (2026-12-17) reads the page's record (neighbourhood, event) through CQ_USED: rendered one at a time, the night's two see each other
-SHOWS_FOOTAGE = {'nyclight', 'unmosh', 'touch', 'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'bandworlds', 'mv', 'spot', 'years', 'nycfeel', 'detail', 'flight'}   # styles whose hits come from the song's Ableton project (project_hits.json)
+SHOWS_FOOTAGE = {      # one style a line, in order: two branches that each add one no longer meet on the same line
+    'artplay',
+    'bandworlds',
+    'cinema',
+    'detail',
+    'flight',
+    'glitch',
+    'lofi',
+    'mv',
+    'nyc',
+    'nycfeel',
+    'nyclight',
+    'retro',
+    'rocket',
+    'spot',
+    'toon',
+    'touch',
+    'unmosh',
+    'years',
+    'zoom',
+}   # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 NO_SURROUND = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind'}      # the drums and the bass never play through a stretch long enough (studio/surround_video.py exits 3)
 NO_CROWD = {'epilogue-dismissal', 'passage-waiting', 'recess-rewind', 'notta-problem', 'subway-maintenance'}      # no 48-beat stretch any of the crowd games fits (studio/crowd_video.py exits 3)
 STORY = {'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'drops', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'touch', 'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit', 'cane', 'hollow', 'spinodd', 'boss', 'onenight', 'flight'}   # styles choreographed to a fixed number of beats: never cut shorter
+WHOLE = {      # one style a line, in order: two branches that each add one no longer meet on the same line
+    'angle',
+    'arcade3d',
+    'arcadetake',
+    'bandtake',
+    'bassspot',
+    'blox',
+    'boss',
+    'breakdown',
+    'brick',
+    'bytes',
+    'cane',
+    'claw',
+    'corner',
+    'crowd',
+    'cs',
+    'defrag',
+    'depth',
+    'detail',
+    'dominoes',
+    'downhill',
+    'drain',
+    'drops',
+    'duel',
+    'ebru',
+    'edit_college',
+    'edit_date',
+    'edit_her',
+    'edit_him',
+    'escalate',
+    'familiar',
+    'feel',
+    'fight',
+    'fits',
+    'flight',
+    'ghost',
+    'harmo',
+    'hollow',
+    'holo',
+    'hose',
+    'hue',
+    'kickgame',
+    'lift',
+    'listen',
+    'lyricworld',
+    'marblerace',
+    'math',
+    'math3d',
+    'mazerun',
+    'measure',
+    'memory',
+    'memorytake',
+    'mind',
+    'morph',
+    'nycdata',
+    'nycfeel',
+    'nyclight',
+    'nycroute',
+    'oddone',
+    'onenight',
+    'onetake',
+    'paper',
+    'penletter',
+    'pentip',
+    'people',
+    'places',
+    'planet',
+    'portrait',
+    'postcard',
+    'race',
+    'race2',
+    'receipt',
+    'reveal',
+    'sandart',
+    'seek',
+    'sign_college',
+    'sign_date',
+    'sign_her',
+    'sign_him',
+    'sinksort',
+    'skit',
+    'slice',
+    'soapfilm',
+    'spinodd',
+    'spirit',
+    'spot',
+    'stare',
+    'still',
+    'surround',
+    'tests8',
+    'timing',
+    'touch',
+    'track',
+    'tripintro',
+    'triptake',
+    'tubes',
+    'turing',
+    'under',
+    'unmosh',
+    'unsent_college',
+    'unsent_date',
+    'unsent_her',
+    'unsent_him',
+    'years',
+}   # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -196,6 +320,8 @@ VISUAL['burst'] = 'burst_video.py'   # physics.bounce.lab (2026-12-23, paused ta
 WHOLE |= {'doubling'}
 VISUAL['turn'] = 'turn_video.py'   # psychedelic.station, math.explainer (2026-12-23, paused targets until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in (studio/turn/scripts.py)
 WHOLE |= {'turn'}
+VISUAL['tale'] = 'tale_video.py'   # psychedelic.station (2026-12-23, paused target until Dylan has seen the samples): short voiced stories, each in its own medium and cast (studio/tale/scripts.py)
+WHOLE |= {'tale'}
 WHOLE |= {'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks'}      # planned in whole beats to a bar line (studio/onewait.py): never cut
 VISUAL['oddone'] = 'oddone_video.py'  # 8bit.tests (2026-12-15): a grid moving on the beat, one cell breaks the rule, the answer is boxed at the end (no target until Dylan has seen the sample)
 VISUAL['hue'] = 'hue_video.py'        # colour.lies (planned): one colour that looks like two; an eyedropper reads both hex codes off the frame
@@ -220,6 +346,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
 VISUAL['under'] = 'under_video.py'; VISUAL['people'] = 'people_video.py'      # earth.data.live in 3D (2026-12-22): earthquakes at their true depth; where half of a country lives
 VISUAL['insides'] = 'insides_video.py'; WHOLE |= {'insides'}      # retro.vibes.arcade (2026-12-22, paused until Dylan has seen the sample): why the aliens speed up, on a machine of our own with its front open
+VISUAL['jump'] = 'jump_video.py'     # retro.vibes.arcade, 2026-12-23: an original game where every jump is ten times as high as the last (animkit/skills/jump)
 VISUAL['corner'] = 'corner_video.py'; VISUAL['claw'] = 'claw_video.py'      # 2026-12-22 (studio/suspense_video.py): will it hit the corner (nostalgia) / will it hold on (retro arcade)
 VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}      # nyc.daily.aesthetic (2026-12-22, paused until Dylan has seen the sample): a whole subway line in 20 seconds, held at one stop with the song
 VISUAL['nycdata'] = 'nycdata_video.py'      # nyc.daily.aesthetic (2026-12-22): the city's own records as towers on a night map, or every subway train
@@ -238,6 +365,7 @@ VISUAL['tubes'] = 'tubes_video.py'   # physics.bounce.lab (2026-12-19): the marb
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['mazedash'] = 'mazedash_video.py'  # algorithm.races (live 2026-12-23): four rules run up one maze ahead of the lava
 WHOLE |= {'mazedash'}
+VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}      # retro.vibes.arcade (2026-12-23, paused target until Dylan has seen the samples): six invented 2D games, each from another machine (studio/carts/)
 VISUAL['fight'] = 'fight_video.py'  # algorithm.races (2026-12-20, paused target until Dylan has seen the samples): algorithms fight for one arena (studio/fight_sim.py)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
@@ -320,9 +448,142 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'drops': 'place', 'paper': 'gags', 'seek': 'set', 'unsent_her': 'script', 'unsent_him': 'script', 'unsent_date': 'script', 'unsent_college': 'script', 'edit_her': 'script', 'edit_him': 'script', 'edit_date': 'script', 'edit_college': 'script', 'bytes': 'photo', 'under': 'place', 'people': 'land', 'corner': 'room', 'claw': 'prize', 'nycdata': 'topic', 'slice': 'block', 'penletter': 'letter', 'bytes': 'photo', 'places': 'order', 'crowd': 'game', 'surround': 'game', 'drain': 'route', 'sign_her': 'sign', 'sign_him': 'sign', 'sign_date': 'sign', 'sign_college': 'sign', 'nyclight': 'closer', 'unmosh': 'line', 'sinksort': 'lineup', 'downhill': 'first', 'dominoes': 'palette', 'fits': 'host', 'timing': 'test', 'marblerace': 'palette', 'mazerun': 'lineup', 'duel': 'pair', 'track': 'subject', 'flight': 'work', 'onenight': 'choice', 'boss': 'boss', 'cane': 'roll', 'spinodd': 'thing', 'hollow': 'paint', 'skit': 'moment', 'bandtake': 'open', 'receipt': 'moment', 'detail': 'work', 'math3d': 'topic', 'pentip': 'work', 'portrait': 'work', 'touch': 'clip', 'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
-           'retro': 'theme', 'cursor': 'world', 'fluid': 'vessel', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
+SUBJECT = {      # one style a line, in order: two branches that each add one no longer meet on the same line
+    'alife': 'start',
+    'angle': 'orient',
+    'arcade3d': 'skill',
+    'arcadetake': 'open',
+    'artplay': 'play',
+    'ascii': 'scene',
+    'band': 'wall',
+    'bandtake': 'open',
+    'bassspot': 'room',
+    'bauhaus': 'look',
+    'blox': 'story',
+    'boss': 'boss',
+    'breakdown': 'ask',
+    'bytes': 'photo',
+    'cane': 'roll',
+    'claw': 'prize',
+    'collage': 'palette',
+    'corner': 'room',
+    'cover': 'scene',
+    'cover_ascii': 'scene',
+    'cover_band': 'scene',
+    'crowd': 'game',
+    'cs': 'topic',
+    'cursor': 'world',
+    'depth': 'shape',
+    'detail': 'work',
+    'dominoes': 'palette',
+    'downhill': 'first',
+    'drain': 'route',
+    'dream': 'scene',
+    'drops': 'place',
+    'duel': 'pair',
+    'ebru': 'pattern',
+    'edit_college': 'script',
+    'edit_date': 'script',
+    'edit_her': 'script',
+    'edit_him': 'script',
+    'escalate': 'story',
+    'familiar': 'line',
+    'feel': 'ask',
+    'fight': 'lineup',
+    'fits': 'host',
+    'flight': 'work',
+    'fluid': 'vessel',
+    'ghost': 'script',
+    'growth': 'look',
+    'harmo': 'ratio',
+    'hollow': 'paint',
+    'holo': 'figure',
+    'hose': 'stage',
+    'hue': 'kind',
+    'illusion': 'shape',
+    'kickgame': 'device',
+    'lift': 'palette',
+    'liminal': 'place',
+    'listen': 'first',
+    'lofi': 'theme',
+    'lowpoly': 'story',
+    'lyricworld': 'open',
+    'marble': 'animal',
+    'marblerace': 'palette',
+    'math': 'topic',
+    'math3d': 'topic',
+    'mazerun': 'lineup',
+    'measure': 'kind',
+    'memory': 'script',
+    'memorytake': 'open',
+    'mind': 'topic',
+    'morph': 'country',
+    'notes': 'line',
+    'notes_college': 'line',
+    'notes_date': 'line',
+    'notes_her': 'line',
+    'notes_him': 'line',
+    'nycdata': 'topic',
+    'nycfeel': 'format',
+    'nyclight': 'closer',
+    'nycroute': 'place',
+    'oddone': 'kind',
+    'onenight': 'choice',
+    'onetake': 'open',
+    'paper': 'gags',
+    'penletter': 'letter',
+    'pentip': 'work',
+    'people': 'land',
+    'physics': 'scene',
+    'places': 'order',
+    'planet': 'world',
+    'portrait': 'work',
+    'postcard': 'lead',
+    'psy': 'field',
+    'race': 'topic',
+    'race2': 'topic',
+    'receipt': 'moment',
+    'retro': 'theme',
+    'reveal': 'country',
+    'sandart': 'scene',
+    'scene': 'place',
+    'seek': 'set',
+    'sides': 'script',
+    'sign_college': 'sign',
+    'sign_date': 'sign',
+    'sign_her': 'sign',
+    'sign_him': 'sign',
+    'sinksort': 'lineup',
+    'skit': 'moment',
+    'slice': 'block',
+    'smoke': 'palette',
+    'spinodd': 'thing',
+    'spirit': 'script',
+    'spot': 'work',
+    'stare': 'scene',
+    'still': 'cast',
+    'stopit': 'thing',
+    'strings': 'palette',
+    'surround': 'game',
+    'tests8': 'test',
+    'timing': 'test',
+    'tinycode': 'program',
+    'touch': 'clip',
+    'track': 'subject',
+    'tripintro': 'message',
+    'triptake': 'open',
+    'tubes': 'palette',
+    'turing': 'pattern',
+    'type': 'layout',
+    'under': 'place',
+    'unmosh': 'line',
+    'unsent_college': 'script',
+    'unsent_date': 'script',
+    'unsent_her': 'script',
+    'unsent_him': 'script',
+    'vintage': 'tint',
+    'zoom': 'work',
+}
 SUBJECT.update(spots='place', wash='floor', rink='ice', turbine='scene', vacuum='room', smash='palette', mystery='thing', blocks='palette')      # 2026-12-22, the one-thing-to-wait-for formats
 SUBJECT.update(doubling='question')
 SUBJECT['brick'] = 'palette'      # 2026-12-23: three green brick games in twelve days; the palette is what tells two of them apart
@@ -403,10 +664,14 @@ def tonight_counts(targets, rec, history, posts, learned, today):
     for t in act:
         st = t['style']
         if names.count(st) > 1: continue
+        ready = None                                         # how many it can still make: a film made once, or subjects kept off the page for weeks (REPEAT_DAYS)
+        if st in REPEAT_DAYS: ready = len(set(live.get(st, ('', ()))[1]) - set(shown_within(rec.get('nightly', []), st, SUBJECT[st], today, REPEAT_DAYS[st]))) if live.get(st, ('', ()))[1] else None
+        if st == 'insides': ready = int(insides_ok('evil-close-quarters', rec.get('nightly', [])))
+        if st == 'held': ready = int(held_ok('subway-maintenance', rec.get('nightly', [])))
         free = st in wins or len(views.get(st, [])) < _variety.COUNTED
         rows[st] = _variety.Style(base=int(t.get('per_night') or 0), seen=seen.get(st, 0), allowed=_variety.allowance(len(live.get(st, ('', ()))[1]), t.get('weekly'), free),
                                   subjects=None if st in wins else len(live.get(st, ('', ()))[1]),      # a new format keeps its slots, but takes others' only as far as it has something new to show
-                                  hard=t.get('weekly') is not None, extra=st not in NO_REFILL and st not in ONCE)
+                                  hard=t.get('weekly') is not None, extra=st not in NO_REFILL and st not in ONCE and st not in REPEAT_DAYS, stock=ready)
     return dict(counts=_variety.spread(rows), allowed={k: v.allowed for k, v in rows.items()}, subjects={k: v.subjects for k, v in rows.items()}, extra=sorted(k for k, v in rows.items() if v.extra and v.base), winners=sorted(wins))
 
 
@@ -520,7 +785,7 @@ def punch_moment(style, slug, past, learned, r):
 # 2026-12-19, fourier.reveal: "never repeat a subject within 60 days" (the 12-18 audit: reused subjects fell from 1,346
 # views to 133). REPEAT_NIGHTS is a count of videos; these styles also keep every subject of the last N days out, and
 # when none is left the video is skipped (freshen alone would bring back the one shown longest ago).
-REPEAT_DAYS = {'reveal': 60, 'turn': 60}
+REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'carts': 60, 'tale': 45}
 
 
 def shown_within(entries, style, sub, today, days):
@@ -911,7 +1176,105 @@ def instrumental(out, song_dir):
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
 # 2026-12-21: illusion, measure and satisfy too. The band crossed the turning shape, the measured answer or the healed dish for
 # the whole last act (a third of a 5.9 s walker), and it broke their seamless loops; all three already name the song at the foot.
-OWN_CREDIT = {'drops', 'spots', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'duel', 'track', 'race', 'race2', 'tests8', 'oddone', 'flight', 'defrag', 'brick', 'harmo', 'onenight', 'boss', 'touch', 'illusion', 'measure', 'satisfy', 'cane', 'hollow', 'spinodd', 'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue', 'artplay', 'math', 'spot', 'zoom', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
+OWN_CREDIT = {      # one style a line, in order: two branches that each add one no longer meet on the same line
+    'artplay',
+    'bandtake',
+    'bassspot',
+    'blox',
+    'boss',
+    'breakdown',
+    'brick',
+    'bytes',
+    'cane',
+    'claw',
+    'corner',
+    'crowd',
+    'cs',
+    'cutout',
+    'defrag',
+    'detail',
+    'dominoes',
+    'downhill',
+    'drain',
+    'drops',
+    'duel',
+    'edit_college',
+    'edit_date',
+    'edit_her',
+    'edit_him',
+    'feel',
+    'fight',
+    'fits',
+    'flight',
+    'harmo',
+    'hollow',
+    'holo',
+    'hue',
+    'illusion',
+    'kickgame',
+    'lowpoly',
+    'lyric',
+    'lyricworld',
+    'marblerace',
+    'math',
+    'math3d',
+    'mazerun',
+    'measure',
+    'memory',
+    'memorytake',
+    'mind',
+    'mv',
+    'notes',
+    'notes_college',
+    'notes_date',
+    'notes_her',
+    'notes_him',
+    'nycdata',
+    'nyclight',
+    'oddone',
+    'onenight',
+    'onetake',
+    'paper',
+    'penletter',
+    'pentip',
+    'people',
+    'places',
+    'portrait',
+    'punch_college',
+    'punch_date',
+    'punch_her',
+    'punch_him',
+    'race',
+    'race2',
+    'receipt',
+    'satisfy',
+    'seek',
+    'sign_college',
+    'sign_date',
+    'sign_her',
+    'sign_him',
+    'sinksort',
+    'skit',
+    'slice',
+    'spinodd',
+    'spirit',
+    'spot',
+    'spots',
+    'stare',
+    'surround',
+    'tests8',
+    'timing',
+    'touch',
+    'track',
+    'type',
+    'under',
+    'unmosh',
+    'unsent_college',
+    'unsent_date',
+    'unsent_her',
+    'unsent_him',
+    'zoom',
+}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
 
 
 # 2026-12-22, read off the published videos: the band also sat on stopit's red outline (the thing you pause on), the full vessel of the
@@ -919,6 +1282,7 @@ OWN_CREDIT = {'drops', 'spots', 'paper', 'seek', 'unsent_her', 'unsent_him', 'un
 # `credit` knob, studio/credit.py), and the caption and first comment always do.
 OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost', 'glitch', 'sides'}      # glitch and sides 2026-12-22: over the melt, and over "did the dog stop?", the question the whole game ends on
 OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
+WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
@@ -928,7 +1292,9 @@ WHOLE |= {'bandworlds'}; OWN_CREDIT |= {'bandworlds'}; SUBJECT.update(bandworlds
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
+OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
+OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
 
