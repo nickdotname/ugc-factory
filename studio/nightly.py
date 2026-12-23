@@ -432,11 +432,7 @@ def punch_moment(style, slug, past, learned, r):
 # 2026-12-19, fourier.reveal: "never repeat a subject within 60 days" (the 12-18 audit: reused subjects fell from 1,346
 # views to 133). REPEAT_NIGHTS is a count of videos; these styles also keep every subject of the last N days out, and
 # when none is left the video is skipped (freshen alone would bring back the one shown longest ago).
-<<<<<<< HEAD
-REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'tale': 45}
-=======
-REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'carts': 60}
->>>>>>> origin/main
+REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'carts': 60, 'tale': 45}
 
 
 def shown_within(entries, style, sub, today, days):

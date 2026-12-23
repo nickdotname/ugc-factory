@@ -1343,7 +1343,6 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - A script belongs to a page (`dice: {script: ...}`), and is one video: `REPEAT_DAYS` keeps it off for 60 days. The other six scripts are written, not drawn; none is for the notes pages.
 - To add one: the fact and its source first, read it out loud, then a film module with `shots`, `sfx`, `frame(t)`. Look at `--frames auto` before a full render; `--sound` writes only the mix.
 
-<<<<<<< HEAD
 ## tale: stories that each have their own world (2026-12-23, paused on psychedelic.station)
 `studio/tale_video.py`; words, casts and silences `studio/tale/scripts.py`; one module a story (`studio/tale/<story>.py`), the drawing table `studio/tale/kit.py` (cairo shapes, numpy / OpenCV media: no browser, no Blender); readings `studio/tale/reads`. Why: Dylan, 12-23, "they kind of all just feel the same": the old trips share dolls, room, popup and rainbow phase.
 
@@ -1361,7 +1360,7 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Rate**: a pose is held (12-16 a second), so a film is 330-450 pictures.
 - **Voices**: ElevenLabs v4, one cast a story, bought ONCE on a runner by `studio/tale/read.py` and kept in the repo; nothing is bought at night. `--free` reads with Kokoro what the day's limit stops (`engine` in the json says which); a later run without `--free` replaces only those.
 - **New story**: lines in `scripts.py`, a module with `Film(R, beats, credit, seed)` (`rate`, `dur`, `hit`, `sfx`, `draw(t)`), `captions/tale-<story>.txt`, a new medium AND a new palette. `CQ_KNOBS='{"story":"aisle"}' python studio/tale_video.py studio/songs/talk 5 /tmp/s.png --frames auto`.
-=======
+
 ## carts: six games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
 `studio/carts_video.py`, one file a game in `studio/carts/` on the shared `kit.py` (the song's beats as a clock, pixels, letters, little people, chip sounds). Why: 12 of the page's last 21 posts were the same two scenes, nearly all purple or brown. Here every video is another machine: size, palette, letters, HUD, camera and joke.
 | `play` | machine | palette | what happens |
@@ -1376,4 +1375,3 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - `park` and `hold` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
 - `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so six nights use them up: **a new game is a new file**, its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
 - Words sit in x 60-930, y 250-1500; the sound is the song with the game's bleeps ~15 dB under it.
->>>>>>> origin/main
