@@ -1,0 +1,10 @@
+ ok mind-lucid         905f7f6292b1 narrator n 40  heard 0.99  0.25 s/word  hole 0.18  -15.8 dB  
+ ok mind-lucid         7ab4294de777 narrator n 40  heard 1.00  0.28 s/word  hole 0.38  -15.8 dB  
+ ok mind-lucid         620521a78bde narrator n 39  heard 0.96  0.28 s/word  hole 0.16  -14.7 dB    | Your eyes still move in rem sleep. In 2021, dreamers answered maths questions. Moving in a dream takes longer. A 40 hertz current made some dreamers lucid. 4:05 AM. You wake up. You write it down before it fades.  | Your eyes still move in REM sleep. In 2021, dreamers answered math's questions. Moving in a dream takes longer. A 40 hertz current made some dreamers lucid. 4,005 AM. You wake up, you write it down before it fades.
+ ok mind-lucid         97931f3d9628 narrator n 31  heard 0.99  0.26 s/word  hole 0.26  -16.4 dB  
+ ok mind-sleepdep      05cc9ac458be narrator n 42  heard 1.00  0.27 s/word  hole 0.34  -15.2 dB  
+ ok mind-sleepdep      0a61f2f544ac narrator n 42  heard 0.99  0.30 s/word  hole 0.22  -15.6 dB  
+ ok mind-sleepdep      991997e706b9 narrator n 42  heard 0.99  0.30 s/word  hole 0.32  -15.6 dB  
+ ok mind-sleepdep      d6e0438a58d7 narrator n 42  heard 0.99  0.30 s/word  hole 0.22  -15.9 dB  
+ ok mind-sleepdep      4b87dd6489ed narrator n  9  heard 1.00  0.27 s/word  hole 0.30  -15.6 dB  
+0 to look at
