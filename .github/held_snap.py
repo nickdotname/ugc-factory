@@ -1,0 +1,22 @@
+# dev: snap frames of a prepared page straight in Chrome. usage: snap.py skill spec.json outdir f,f,f
+import sys,os,json,threading,http.server,functools,time
+from pathlib import Path
+sys.path.insert(0,'studio/animkit/kit'); import anim
+skill,sj,out,fr=sys.argv[1:5]; sp=json.load(open(sj)); w=Path('/tmp/snapw_'+skill)
+anim.prepare(f'studio/animkit/skills/{skill}/{skill}.html',sp,sp['dur'],w,three=True)
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a): pass
+s=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory=str(w))); threading.Thread(target=s.serve_forever,daemon=True).start()
+from playwright.sync_api import sync_playwright
+os.makedirs(out,exist_ok=True)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--disable-background-networking','--no-first-run','--disable-component-update','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
+    pg=b.new_page(viewport={'width':1080,'height':1920}); pg.on('console',lambda m:print('JS','\n'.join([l for l in m.text.split('\n') if 'ERROR' in l or l.strip().startswith('>') or 'Error' in l][:8])[:900] or m.text[:200]) if m.type=='error' else (print('LOG',m.text) if m.type=='log' else None)); pg.on('pageerror',lambda e:print('ERR',str(e)[:1500]))
+    t=time.time(); pg.goto(f'http://127.0.0.1:{s.server_address[1]}/index.html'); 
+    while not pg.evaluate('!!window.__draw'):
+        time.sleep(.3)
+        if time.time()-t>200: print('no draw'); b.close(); sys.exit(1)
+    print('ready %.1f'%(time.time()-t))
+    for f in fr.split(','):
+        t=time.time(); pg.evaluate(f'window.__draw({int(f)}/30)'); pg.screenshot(path=f'{out}/{int(f):04d}.png',timeout=500000); print(f,'%.1f s'%(time.time()-t))
+    b.close()

@@ -1,0 +1,34 @@
+# Stills or a finished sample of one `held` night. Runs only on pushes to held-7-try; results go to the branch winners-b-out.
+name: held-7-try
+on:
+  push:
+    branches: [held-7-try]
+    paths: ['.github/workflows/held_7_try.yml', '.github/held_7.txt']
+permissions:
+  contents: write
+concurrency: held-7-try
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt playwright
+          bash studio/animkit/setup.sh
+      - name: render
+        env: {CQ_KNOBS: '{"night":"7"}'}
+        run: |
+          mkdir -p out/s; read -r mode frames < .github/held_7.txt
+          if [ "$mode" = film ]; then time timeout 3300 python studio/held_video.py studio/songs/subway-maintenance 1 out/held_7.mp4
+          else python studio/held_video.py studio/songs/subway-maintenance 1 /tmp/h.json --spec; python .github/held_snap.py held /tmp/h.json out/s $frames; cd out/s; for f in *.png; do ffmpeg -v error -y -i $f -q:v 3 ${f%.png}.jpg; rm $f; done; fi
+          ls -laR "$GITHUB_WORKSPACE/out"
+      - name: publish
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone -q --depth 1 --branch winners-b-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+          rm -rf o/h7 && mkdir o/h7 && cp -r out/. o/h7/ && cd o && git add -A && git commit -qm "held 7: $(cat ../.github/held_7.txt | cut -c1-60)" && git push -q origin winners-b-out
