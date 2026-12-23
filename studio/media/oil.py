@@ -23,7 +23,7 @@ class Oil(World):
             for _ in range(n): x, y, s = g.uniform(-1.1, 1.1), g.uniform(-1.9, 1.9), g.uniform(a, b); f = np.maximum(f, 1 / (1 + np.exp(np.clip((np.hypot(self.px - x, (self.py - y) * g.uniform(.8, 1.2)) - s) * 40, -40, 40))))
             return f
         self.a, self.c = blobs(13, .10, .42), blobs(11, .12, .48); self.c *= 1 - .8 * self.a; self.h = cv2.GaussianBlur(g.random((GH, GW)).astype(np.float32), (0, 0), 14); self.h = (self.h - self.h.mean()) / self.h.std() * .22 + .5
-        self.eye = 0.; self.lookat = np.zeros(2); self.blinks = [self.v.land + int(x * (self.v.B[1] - self.v.B[0])) for x in (3, 5.0, 8)]
+        self.eye = 0.; self.open = 1.; self.lookat = np.zeros(2); self.blinks = [self.v.land + int(x * (self.v.B[1] - self.v.B[0])) for x in (3, 5.0, 8)]
     def ch(self, c, other, u, v, force, dt):
         """One step: advected, unmixing, repelled by the other oil, pulled towards the eye if there is one."""
         mu = 4 * c * (c - .5) * (c - 1) * 2.2 + 1.3 * other * c; x = F.rfft2(c, workers=2); m = F.rfft2(mu, workers=2); M, eps = 1.6, 1.9
@@ -37,6 +37,7 @@ class Oil(World):
         q = max(0., b - self.beat(self.v.land / FPS)); looks = [(0, .0), (.24, .04), (.24, .04), (-.25, -.03), (-.25, -.03), (0, .10), (0, 0), (.0, .0), (.16, -.08), (0, 0), (0, 0), (0, 0)]; j = min(int(q), len(looks) - 1)
         self.lookat += (np.array(looks[j]) - self.lookat) * .34; lid = 1.0
         for z in self.blinks: lid = min(lid, 1 - ease(1 - abs(i - z) / 5.)); 
+        self.open = ease((lid - .35) / .5)
         X, Y = self.px - self.lookat[0], self.py - self.lookat[1]; R = np.hypot(X, Y); S = lambda e, w=.03: 1 / (1 + np.exp(np.clip(e / w, -40, 40)))
         # the eye, y up: the lids are two arcs, the moss is everything outside them
         w = np.clip(1 - (self.px / .93) ** 2, 0, 1); up, dn = .60 * w ** .75 * lid - .05 * (1 - lid), -.46 * w ** .85 * lid - .05 * (1 - lid); inside = np.minimum(S(self.py - up), S(dn - self.py)); pup = .15 + .055 * p + .03 * math.sin(t)
@@ -49,7 +50,7 @@ class Oil(World):
             u = np.gradient(psi, axis=0); v = -np.gradient(psi, axis=1)
             fx = self.last[0] if hasattr(self, 'last') else None
             if fx is not None: u, v = u + fx, v + self.last[1]
-            self.a, m1 = self.ch(self.a, self.c, u, v, hold * .20 * (ta - self.a), dt); self.c, m2 = self.ch(self.c, self.a, u, v, hold * (.20 + .5 * (lid < .98)) * (tc - self.c), dt)
+            self.a, m1 = self.ch(self.a, self.c, u, v, hold * (.20 + .5 * (lid < .98)) * (ta - self.a), dt); self.c, m2 = self.ch(self.c, self.a, u, v, hold * (.20 + .5 * (lid < .98)) * (tc - self.c), dt)
             # Darcy: velocity = the divergence-free part of the surface tension's pull
             gx = m1 * np.gradient(self.a, axis=1) + m2 * np.gradient(self.c, axis=1); gy = m1 * np.gradient(self.a, axis=0) + m2 * np.gradient(self.c, axis=0); a, b_ = F.rfft2(gx), F.rfft2(gy); dv = (self.kx * a + self.ky * b_) * self.ik2
             s = np.exp(-self.k2 * 3); self.last = [np.clip(F.irfft2((q_ - k_ * dv) * s, (GH, GW)).astype(np.float32) * 46, -3, 3) for q_, k_ in ((a, self.kx), (b_, self.ky))]
@@ -57,4 +58,4 @@ class Oil(World):
         self.tex()
     def tex(self): self.up = dict(uA=self.a.astype(np.float32), uC=self.c.astype(np.float32), uH=self.h)
     def look(self, t):
-        P = self.PALS[self.pal]; return dict(self.up, uCell=(1 / GW, 1 / GH), uP1=lin(P[0]), uP2=lin(P[1]), uP3=lin(P[2]), uP4=lin(P[3]), uEye=float(self.eye), uLook=tuple(self.lookat), uRo=(0, 0, 0), uAt=(0, 0, 1), uF=1.)
+        P = self.PALS[self.pal]; return dict(self.up, uCell=(1 / GW, 1 / GH), uP1=lin(P[0]), uP2=lin(P[1]), uP3=lin(P[2]), uP4=lin(P[3]), uEye=float(self.eye * self.open), uLook=tuple(self.lookat), uRo=(0, 0, 0), uAt=(0, 0, 1), uF=1.)

@@ -1,46 +1,62 @@
 [
  {
   "name": "oil",
+  "song": "full-ride",
+  "seed": 11,
+  "window": "40,68",
+  "knobs": {
+   "dye": "sunday",
+   "scene": "oil"
+  }
+ },
+ {
+  "name": "fruit",
   "song": "talk",
   "seed": 6,
   "window": "20,48",
   "knobs": {
-   "scene": "oil"
-  },
-  "frames": "0,70,150,200,224,236,254,281,300,330,365,395",
-  "draft": 0.5
+   "season": "summer",
+   "scene": "fruit"
+  }
  },
  {
   "name": "ink",
-  "song": "talk",
-  "seed": 6,
-  "window": "20,48",
+  "song": "myth-of-sisyphus",
+  "seed": 7,
+  "window": "60,88",
   "knobs": {
+   "ink": "vermilion",
    "scene": "ink"
-  },
-  "frames": "0,70,150,200,224,236,254,281,300,330,365,395",
-  "draft": 0.5
+  }
+ },
+ {
+  "name": "kitchen",
+  "song": "notta-problem",
+  "seed": 5,
+  "window": "40,68",
+  "knobs": {
+   "paper": "harvest",
+   "scene": "kitchen"
+  }
  },
  {
   "name": "dunes",
-  "song": "talk",
-  "seed": 6,
-  "window": "20,48",
+  "song": "suspended",
+  "seed": 3,
+  "window": "40,68",
   "knobs": {
+   "sand": "apricot",
    "scene": "dunes"
-  },
-  "frames": "0,70,150,200,224,236,254,281,300,330,365,395",
-  "draft": 0.5
+  }
  },
  {
   "name": "walk",
-  "song": "talk",
-  "seed": 6,
-  "window": "20,48",
+  "song": "recess-rewind",
+  "seed": 8,
+  "window": "40,68",
   "knobs": {
+   "day": "noon",
    "scene": "walk"
-  },
-  "frames": "0,70,150,200,224,236,254,281,300,330,365,395",
-  "draft": 0.5
+  }
  }
 ]
