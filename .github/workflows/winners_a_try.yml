@@ -22,11 +22,11 @@ jobs:
       - name: render every line of winners_a_try.txt (name | renderer | song | seed | window | knobs), two at a time
         run: |
           mkdir -p out
-          grep -v '^#' winners_a_try.txt | grep . | while IFS='|' read -r name script song seed window knobs; do
+          while IFS='|' read -r name script song seed window knobs; do
             while [ "$(jobs -rp | wc -l)" -ge 2 ]; do wait -n || true; done
             ( CQ_KNOBS="$knobs" CQ_WINDOW="$window" CQ_PRESET=medium timeout 4000 python "studio/$script" "studio/songs/$song" "$seed" "out/$name.mp4" > "out/$name.log" 2>&1 || echo "failed $name"; tail -3 "out/$name.log" ) &
-          done
-          wait; ls -la out
+          done < <(grep -v '^#' winners_a_try.txt | grep .)
+          wait; rm -f out/*.part.mp4; ls -la out
       - name: publish to winners-a-out
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
