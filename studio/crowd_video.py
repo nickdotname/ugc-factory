@@ -80,7 +80,7 @@ class Show:
         k = SND.pick(song_dir, self.song, t0, NB, need, DROP) if len(bt) > NB + 2 else None
         if k is None: print('not rendered: nowhere in this song do the drums and the bass play for a whole game'); sys.exit(3)
         self.t0 = bt[k]; self.bt = np.array(bt[k:k + NB + 1]) - bt[k]; self.dur = float(self.bt[-1]); self.n = int(round(self.dur * FPS)); self.spb = self.dur / NB; self.song_dir = song_dir
-        self.L = S.lib(); self.L.init(seed % 9973); self.aimed = None; self.plate = venue(self.venue, seed); self.cam = S.Cam(); self.masks = {}; self.level(song_dir); getattr(self, 'plan_' + self.game)(); self.people(seed); self.title_masks(); c, h = self.c, self.h; p = lambda i: (float(c.x[i]), float(c.z[i])); at = dict(red=p(h['red']), blue=p(h['blue'])); at.update(dict(one=p(self.movers[0]), two=p(self.movers[1])) if self.game == 'freeze' else {}); at.update(dict(stuck=p(h['stuck'])) if 'stuck' in h else {}); self.film = SH.Director(SH.shots(self.game, at)); self.hidden = {}
+        self.L = S.lib(); self.L.init(seed % 9973); self.aimed = None; self.plate = venue(self.venue, seed); self.cam = S.Cam(); self.masks = {}; self.level(song_dir); getattr(self, 'plan_' + self.game)(); self.people(seed); self.title_masks(); c, h = self.c, self.h; p = lambda i: (float(c.x[i]), float(c.z[i])); at = dict(red=p(h['red']), blue=p(h['blue'])); at.update(dict(one=p(self.movers[0]), two=p(self.movers[1]), pair=self.third == 'two') if self.game == 'freeze' else {}); at.update(dict(stuck=p(h['stuck'])) if 'stuck' in h else {}); self.film = SH.Director(SH.shots(self.game, at)); self.hidden = {}
 
     time = lambda s, b: float(np.interp(b, np.arange(NB + 1), s.bt))
     beat = lambda s, t: float(np.interp(t, s.bt, np.arange(NB + 1)))
@@ -225,8 +225,8 @@ class Show:
         pose = c.dance(ph)
         u = (ph + c.off) % 1; on = np.array([next((1. for a, z, w, _r in self.lit if a <= b < z and w in ('B', s)), 0.) for s in 'LR'])[self.side] if g == 'side' else np.full(n, 0. if any(a <= b < z for a, z in self.quiet) else 1.)
         J = on * (.13 + .24 * c.high) * c.hop * np.maximum(0, 4 * u * (1 - u) - .1) * (1 if g != 'down' else 1 - self.depth(b)); self.ph = ph
-        tr = np.sin(ph * math.pi / 2 + c.sec * 1.3) * np.where(c.sec % 3 == 0, .34, .16) * self.pack; self.x_ += tr                       # sections go left and right together
-        k = np.floor(ph + c.off).astype(int) + c.start; sp = np.where((k // 8) % 2 == 0, c.m1, c.m2) == PP.NAMES.index('spin'); self.yaw_ += sp * (k % 2) * 2 * math.pi * PP.ease(u, .8)
+        home = float(sm(NB - 1, NB, b)); tr = (np.sin(ph * math.pi / 2 + c.sec * 1.3) * (1 - home) + np.sin((b - NB) * math.pi / 2 + c.sec * 1.3) * home) * np.where(c.sec % 3 == 0, .34, .16) * self.pack; self.x_ += tr                       # sections go left and right together
+        k = np.floor(ph + c.off).astype(int) + c.start; sp = np.where((k // 8) % 2 == 0, c.m1, c.m2) == PP.NAMES.index('spin'); self.yaw_ += sp * (k % 2) * 2 * math.pi * PP.ease(u, .8) * (b < NB - 1)
         if g == 'wave':
             x, amp = self.crest(b); idle = PP.KEYS[PP.NAMES.index('cool')][np.floor(ph).astype(int) % 8]; idle = pose * .45 + idle * .55; e = np.zeros(n)
             if x is not None: v = c.x / (.34 + .083 * c.z); e = np.exp(-((v - x) / .95) ** 2) * amp; front = (b >= 27.6) & (v > -.95 + 0 * v); e = np.where((b >= 24) & (b < DROP) & (v > -.95), e * .0, e)
@@ -319,7 +319,7 @@ class Show:
         if quiet: dr = ba = vo = ot = 0.
         elif g == 'side' and not drop and b >= 4: dr, ba, vo, ot = dr * (la > .5), ba * (lb > .5), 0., 0.
         v, shot, drag = self.film.view(b); word = next((w for w in self.words if w[0] <= b < w[1]), None); hit = math.exp(-7 * (b - word[0])) * (word[0] > 0 and b - word[0] > .16) if word else 0.; shake = 9 * hit + (16 * math.exp(-1.6 * (b - first)) if drop else 0)
-        cam.set(v[0] + .05 * math.sin(b * 1.9) * (b > .5), v[1] * (1 - .035 * pulse * (not quiet)), v[2] + .10 * pulse, v[3], v[4] + .010 * math.sin(b * math.pi) * (not quiet), 1130 * v[5] * (1 + .030 * pulse * (1.6 if drop else 1)), shake * math.sin(t * 71)); L.aim(540, 792, cam.f / 1130, cam.roll, *cam.far(540, 905))
+        cam.set(v[0] + .05 * math.sin(b * math.pi / 3), v[1] * (1 - .035 * pulse * (not quiet)), v[2] + .10 * pulse, v[3], v[4] + .010 * math.sin(b * math.pi) * (not quiet), 1130 * v[5] * (1 + .030 * pulse * (1.6 if drop else 1)), shake * math.sin(t * 71)); L.aim(540, 792, cam.f / 1130, cam.roll, *cam.far(540, 905))
         R = 296 * (1 + .075 * ba + .02 * pulse); full = lambda q: self.clock(q, 'L') + self.clock(q, 'R') if g == 'side' else self.clock(q); act = full(b) / full(NB); self.act = act      # 0..1 over the video, stopping when they stop: everything that turns comes home for the loop
         dim = lambda h: min(1., .17 / float(h @ v3(.3, .55, .15))); dL, dR = dim(hL), dim(hR)      # a bright yellow or green would bleach the ground and the haze
         L.sky(S.a32([sx, sy, R, *self.s0, *self.s1, *hL, *hR, la, lb, act * math.pi * 2, .10 + .22 * dr, 60, act * math.pi * 2, .55 + .5 * ot, k * 1.1 if not quiet else 0., 909, sx if g == 'freeze' else 540, dL, dR, act * 2 * math.pi * 9]))
@@ -343,22 +343,25 @@ class Show:
         if drag > 6: L.smear(int(min(120, drag * .55)))
         if drop: self.confetti(b, hL, hR)
         self.answer(b, joints, *cam.far(sx, sy), R * cam.f / 1130)
-        if g == 'wave' and b < NB - .5: self.you(b)
+        if g == 'wave' and (b < 33.9 or 36 <= b < 40): self.you(b)
         self.over(b, la, lb, hL, hR, eL, eR, vo, pulse); c.x, c.yaw, c.z = x0, yw, z0
         out = np.empty((H, W, 3), np.uint8); fl = .35 * math.exp(-5 * max(0, b - DROP)) * (b >= DROP) * (g != 'freeze'); L.finish(out, 1.28 + fl, .50, i); return out
 
     def out_of_the_way(self, shot, x, z):
         """Who would stand between the camera and what this shot is for: they are left out of it from its first frame to its last."""
+        last = len(self.film.t) - 1
+        if shot in (0, last) and last not in self.hidden and not getattr(self, 'pair_', 0): self.pair_ = 1; self.out_of_the_way(0, x, z); self.out_of_the_way(last, x, z)
         if shot not in self.hidden:
             _a, _z, p, q, _how, see, _over = self.film.t[shot]; h = np.zeros(self.c.n, bool)
             if see:
                 for v in (np.array(p) * (1 - u) + np.array(q) * u for u in (0, .5, 1)):
                     if v[1] > 5.5: continue
-                    dx, dz = see[0] - v[0], see[1] - v[2]; n = math.hypot(dx, dz); u = ((x - v[0]) * dx + (z - v[2]) * dz) / n; w = np.abs((x - v[0]) * dz - (z - v[2]) * dx) / n; h |= (u > -.3) & (u < min(n - .45, 6.5 if len(see) == 2 else 9.)) & (w < .26 + (.075 if len(see) == 2 else .27) * np.maximum(0, u))
+                    dx, dz = see[0] - v[0], see[1] - v[2]; n = math.hypot(dx, dz); u = ((x - v[0]) * dx + (z - v[2]) * dz) / n; w = np.abs((x - v[0]) * dz - (z - v[2]) * dx) / n; h |= (u > -.3) & (u < min(n - .45, 6.5 if len(see) == 2 else 9.)) & (w < (.46 if _how == 'push' else .26) + (.075 if len(see) == 2 else .27) * np.maximum(0, u))
             h &= self.pack; self.hidden[shot] = h
+            if shot == last: self.hidden[shot] = self.hidden[0] = h | self.hidden[0]      # the last picture is the first one: the same people are in it
         h = self.hidden[shot].copy(); see = self.film.t[shot][5]
         if see and self.game != 'side':                                       # whoever is passing by, only while they are in the way
-            i = np.array(self.conga + self.surf); D = self.cam.depth(self.x_[i], self.z_[i]); X = self.cam(np.stack([self.x_[i], D * 0 + 1.2, self.z_[i]], 1))[0]; tx = self.cam(v3(see[0], 1.2, see[1]))[0]; far = self.cam.depth(see[0], see[1]); h[i] = (D < far - .5) & (np.abs(X - tx) < 230) & (D < 4.2)
+            i = np.array(self.conga + self.surf); D = self.cam.depth(self.x_[i], self.z_[i]); X = self.cam(np.stack([self.x_[i], D * 0 + 1.2, self.z_[i]], 1))[0]; tx = self.cam(v3(see[0], 1.2, see[1]))[0]; far = self.cam.depth(see[0], see[1]); push = self.film.t[shot][4] == 'push'; h[i] = (D < far - .5) & (np.abs(X - tx) < (520 if push else 230)) & (D < (9 if push else 4.2))
         for i, j in self.riders: h[j] = h[i]
         return h
 
@@ -415,7 +418,7 @@ class Show:
         t = self.time(b) - self.time(first); q = []; tint = col / (col.max() + .2) * .5 + .28
         if 0 <= t < 2.4:
             for j, x in enumerate((-3.9, -2.3, 2.3, 3.9)):
-                for k in range(16):
+                for k in range(30):
                     a = t - k * .045
                     if a <= 0: continue
                     up = 1 - math.exp(-2.6 * a); p = v3(x * (1 + .10 * up) + .16 * up * math.sin(k * 2.1 + x), 5.4 * up * (1 - .02 * k), 12.5); X, Y, s = self.cam(p); q.append([X, Y, s * (.24 + .42 * a), *tint, .42 * max(0, 1 - a / 1.7)])
