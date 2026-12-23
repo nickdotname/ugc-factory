@@ -4,4 +4,4 @@
 270 / 404
 360 / 404
 done out/walk.mp4 {'scene': 'walk', 'day': 'noon'}
-walk exit 0 601 s 4 cpus
+walk exit 0 685 s 4 cpus
