@@ -57,7 +57,7 @@ def city(w, h, r):
 
 
 class Ink(World):
-    SAY = ('three drops of ink\nin a glass of milk', 'it was all\nin there'); INK = ('#1b1512', '#fffaf0')
+    SAY = ('a few drops of ink\nin a glass of milk', 'it was all\nin there'); INK = ('#1b1512', '#fffaf0')
     PALS = {'vermilion': ('#17130f', '#e2340f', '#f6efe0'), 'leaf': ('#0f2a20', '#ef7d12', '#f4f1df'), 'tea': ('#33180a', '#c9280f', '#f5ead6')}
     def plan(self, r):
         import random
@@ -84,7 +84,7 @@ class Ink(World):
                 for _ in range(16): self.f.force(self.a + self.b, .09, .004, _ / FPS); self.dab(self.a, .44, .10, .035, 1.3); self.f.v[int(.05 * GH):int(.14 * GH), int(.40 * GW):int(.48 * GW)] += .6; self.a, self.b = self.f.move([self.a, self.b])
             self.f.force(self.a + self.b, .075, .0045 + .004 * k, t); self.a, self.b = self.f.move([self.a, self.b])
         if i >= self.off:
-            if self.g2 is None: self.g2 = Fluid(self.v.seed + 33, self.w, self.h); self.p, self.r = self.body * 1.0, self.disc * 1.0; self.p2 = self.win * .9
+            if self.g2 is None: self.g2 = Fluid(self.v.seed + 33, self.w, self.h); self.p, self.r, self.p2 = (x * 1.0 for x in getattr(self, 'kept', (self.body, self.disc, self.win)))
             u = (i - self.off) / 30; self.g2.force(self.p + self.r, .11 * ease(u), .008 * ease(u) + .004 * k, t); self.p, self.r, self.p2 = self.g2.move([self.p, self.r, self.p2])
     def play(self, k): return [cv2.imdecode(x, 0).astype(np.float32) / 85 for x in self.back[min(max(k, 0), len(self.back) - 1)]]
     def picture(self, i):
@@ -95,6 +95,11 @@ class Ink(World):
         else:
             a, b = self.a, self.b; l = 0.
             if i >= self.meet: m = ease((i - self.meet) / 26); x, y = self.play(self.stand - i); a = a * (1 - ease((i - self.meet - 4) / 22)) + x * m; b = b * (1 - ease((i - self.meet - 4) / 22)) + y * m
+        if self.v.land - 2 <= i < self.off:                       # liquid still: it sways on the beat, tallest most, and lies mirrored in the milk under it
+            y0 = 1412 / H * self.h; d = (i - self.v.land) / FPS; bt = self.beat(t); am = 15 * self.w / W * ease((d + .07) / .5); yy = np.arange(self.h, dtype=np.float32)[:, None]; xx = np.arange(self.w, dtype=np.float32)[None]; tall = np.clip((y0 - yy) / (.45 * self.h), 0, 1.3)
+            sway = am * tall ** 1.3 * (np.sin(bt * math.pi + xx / self.w * 5) + .5 * np.sin(bt * math.pi / 2 + xx / self.w * 11)); hop = am * .9 * self.pulse(t, 4) * tall * np.sin(xx / self.w * 19 + bt * math.pi); below = yy > y0; z = yy - y0; rp = am * (.35 + z / (.10 * self.h)) * np.sin(z / (.012 * self.h) - t * 7) * .9
+            MX = np.where(below, xx + rp, xx + sway).astype(np.float32); MY = np.where(below, y0 - z * 1.35, yy + hop).astype(np.float32); f = np.where(below, .52 * ease((d + .07) / .8) * np.clip(1 - z / (.27 * self.h), 0, 1), 1.).astype(np.float32)
+            a, b, l = (cv2.remap(np.asarray(k, np.float32), MX, MY, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT) * f for k in (a, b, l)); self.kept = (a, b, l)
         w = self.w; q = w / 540; sm = cv2.resize(a + b, (w // 4, self.h // 4), interpolation=cv2.INTER_AREA); up = lambda x: cv2.resize(x, (w, self.h), interpolation=cv2.INTER_CUBIC)
         # milk: light goes in and comes out a little way off, so ink shades the milk around it, and shows its thickness as light and dark sides
         soft = up(cv2.GaussianBlur(sm, (0, 0), 4 * q)); wide = up(cv2.GaussianBlur(np.roll(sm, (int(5 * q), int(3 * q)), (0, 1)), (0, 0), 11 * q)); d = cv2.GaussianBlur(a + b, (0, 0), 1.6 * q); gx = cv2.Sobel(d, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(d, cv2.CV_32F, 0, 1, ksize=3); side = np.clip(-(gx * -.5 + gy * -.8) * .30 * q, -.35, .35)
