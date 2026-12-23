@@ -187,6 +187,7 @@ VISUAL['smash'] = 'smash_video.py'   # physics.bounce.lab (2026-12-22, paused ta
 VISUAL['mystery'] = 'mystery_video.py'   # fourier.reveal (2026-12-22, paused target until Dylan has seen the sample): one line drawn by 160 circles; what is it, before it closes
 VISUAL['blocks'] = 'blocks_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the sample): two blocks and a wall count out pi, 3, 31, 314, ...
 VISUAL['doubling'] = 'doubling_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the samples): +50,000 or x2, 100 blocks x2 or one x3: the hopeless side wins on a bar line
+VISUAL['burst'] = 'burst_video.py'   # physics.bounce.lab (2026-12-23, paused target until Dylan has seen the sample): twice the balls every time into one tank of glass, until it bursts on the drop
 WHOLE |= {'doubling'}
 WHOLE |= {'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks'}      # planned in whole beats to a bar line (studio/onewait.py): never cut
 VISUAL['oddone'] = 'oddone_video.py'  # 8bit.tests (2026-12-15): a grid moving on the beat, one cell breaks the rule, the answer is boxed at the end (no target until Dylan has seen the sample)
@@ -810,6 +811,7 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held'}; SUBJECT.update(held='night')     
 
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
+WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
 

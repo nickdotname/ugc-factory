@@ -725,6 +725,13 @@ targets:
     trial: true                # 2026-12-15: trial lane, like marble
     per_night: 0               # 2026-12-21 Muse builder: 114-143 views (n=5, 2.4-2.9 s watch, the page's shortest): retired early, before the holidays end. 1 from 2026-12-13
     join: 30
+  - campaign: physics_sims     # studio/burst_video.py (2026-12-23): twice the balls every time into one tank of glass, until it bursts on the drop
+    style: burst
+    paused: true               # until Dylan has seen the sample. When un-pausing: burst: 1 in campaigns/physics_sims/config.yaml style_quota, from dominoes' or physics' 2
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: physics_sims     # studio/smash_video.py (2026-12-22): a ball breaks one glass floor on every hit, down to a gold one
     style: smash
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
