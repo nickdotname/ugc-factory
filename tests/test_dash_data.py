@@ -246,3 +246,28 @@ def test_posts_waiting_in_buffer_are_shown(dash) -> None:
     assert rows["buf-1"]["status"] == "scheduled" and rows["buf-1"]["song"] == "Talk"
     assert rows["buf-1"]["due"] == "2099-01-01T15:00:00Z" and rows["buf-1"]["via"] == "buffer"
     assert rows["q-it-2-nickdotname_ig"]["status"] == "pending", "rendered and waiting for room is shown too"
+
+
+def test_the_newest_read_wins_when_two_campaigns_cache_one_post(dash) -> None:
+    """fourier.reveal posts for circle_atlas but the paused fourier_reveal still reads it once a day: its older copy,
+    loaded later by name, used to hide the live campaign's fresh numbers (2026-12-23)."""
+    mod, root = dash
+    outbox(root, "igo-d", status="published", published_at="2026-12-22T15:00:00Z",
+           scheduled_for="2026-12-22T15:00:00Z")
+
+    def cache(camp: str, read: str, metrics: dict) -> None:
+        d = root / "campaigns" / camp
+        d.mkdir(parents=True, exist_ok=True)
+        if not (d / "config.yaml").exists():
+            (d / "config.yaml").write_text("creatives: []\n")
+        (d / "posts.json").write_text(json.dumps({"posts": {"igo-d": {
+            "post_id": "igo-d", "service": "instagram", "sent_at": "2026-12-22T15:00:00Z", "account": "nyc_ig",
+            "fetched_at": read,
+            "metrics": [{"type": k, "name": k, "value": v, "unit": "count"} for k, v in metrics.items()]}}}))
+
+    cache("a_live", "2026-12-23T18:00:00Z", {"views": 500.0, "reach": 400.0})
+    cache("z_paused", "2026-12-23T07:00:00Z", {"views": 120.0, "reach": 90.0, "skipRate": 40.0})
+    (row,) = build(mod, root)["posts"]
+    assert row["mt"] == "2026-12-23T18:00:00Z"
+    assert row["m"]["views"] == 500.0 and row["m"]["reach"] == 400.0
+    assert row["m"]["skip"] == 40.0          # a figure only the older copy has still shows
