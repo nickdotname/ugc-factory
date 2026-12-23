@@ -1,6 +1,4 @@
-# one film a run, two processes, pieces kept on turn-out
-export CQ_TURN_PARTS=out/p1 CQ_KNOBS='{"script":"slinky"}'; S="python studio/turn_video.py studio/songs/evil-close-quarters 1"
-$S out/slinky_c.png --frames 20.0,29.4,30.4,32.8
-CQ_KNOBS='{"script":"sun"}' python studio/turn_video.py studio/songs/myth-of-sisyphus 1 out/sun_c.png --frames 28.5,34.4,35.6,36.3
-$S out/slinky.mp4 --share 0/2 & $S out/slinky.mp4 --share 1/2 & wait
-$S out/slinky.mp4
+# both films, two processes, pieces kept on turn-out so that a run that is cut off is carried on by the next
+export CQ_TURN_PARTS=out/p2; mk() { export CQ_KNOBS="{\"script\":\"$1\"}"; S="python studio/turn_video.py studio/songs/$2 1"; $S out/$1_c.png --frames $3; $S out/$1.mp4 --share 0/2 & $S out/$1.mp4 --share 1/2 & wait; $S out/$1.mp4; }
+mk sun myth-of-sisyphus 24.0,32.6,34.4,35.7
+mk slinky evil-close-quarters 20.0,27.8,29.4,33.0

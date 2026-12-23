@@ -239,7 +239,7 @@ def main():
     if drop is None: print('skip: no place in %s for it to come in' % song['slug']); sys.exit(3)
     wav = os.path.join(tmp, 'mix.wav'); lv = sound(R, film, song_dir, drop, wav, tmp); print('sound', lv, 'drop at %.2f' % drop, flush=True)
     if '--sound' in a: shutil.copy(wav, out); return
-    n = int(film.dur * FPS); enc = ['-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '19'), '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-pix_fmt', 'yuv420p']
+    n = int(film.dur * FPS); enc = ['-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '20'), '-maxrate', os.environ.get('CQ_MAXRATE', '10M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '20M'), '-preset', os.environ.get('CQ_PRESET', 'veryfast'), '-pix_fmt', 'yuv420p']
 
     def stretch_of(i0, i1, path):
         """Pictures i0 to i1, without sound."""

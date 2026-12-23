@@ -20,8 +20,8 @@ jobs:
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
       - name: make
         run: |
-          mkdir -p out/p1; git clone -q --depth 1 --branch turn-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prev && cp -n prev/p1/*.mp4 out/p1/ 2>/dev/null || true
-          timeout 1860 bash studio/turn/try.sh 2>&1 | tee out/log.txt; rm -f out/p1/*.part
+          mkdir -p out/p2; git clone -q --depth 1 --branch turn-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" prev && cp -n prev/p2/*.mp4 out/p2/ 2>/dev/null || true
+          timeout 1860 bash studio/turn/try.sh 2>&1 | tee out/log.txt; rm -f out/p2/*.part
       - name: publish to turn-out
         if: always()
         run: |
