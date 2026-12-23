@@ -181,6 +181,8 @@ VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused tar
 VISUAL['smash'] = 'smash_video.py'   # physics.bounce.lab (2026-12-22, paused target until Dylan has seen the sample): a ball breaks one glass floor on every hit, down to a gold one
 VISUAL['mystery'] = 'mystery_video.py'   # fourier.reveal (2026-12-22, paused target until Dylan has seen the sample): one line drawn by 160 circles; what is it, before it closes
 VISUAL['blocks'] = 'blocks_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the sample): two blocks and a wall count out pi, 3, 31, 314, ...
+VISUAL['doubling'] = 'doubling_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the samples): +50,000 or x2, 100 blocks x2 or one x3: the hopeless side wins on a bar line
+WHOLE |= {'doubling'}
 WHOLE |= {'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks'}      # planned in whole beats to a bar line (studio/onewait.py): never cut
 VISUAL['oddone'] = 'oddone_video.py'  # 8bit.tests (2026-12-15): a grid moving on the beat, one cell breaks the rule, the answer is boxed at the end (no target until Dylan has seen the sample)
 VISUAL['hue'] = 'hue_video.py'        # colour.lies (planned): one colour that looks like two; an eyedropper reads both hex codes off the frame
@@ -300,6 +302,7 @@ SUBJECT = {'seek': 'set', 'unsent_her': 'script', 'unsent_him': 'script', 'unsen
            'retro': 'theme', 'cursor': 'world', 'fluid': 'vessel', 'growth': 'look',
            'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
 SUBJECT.update(wash='floor', rink='ice', turbine='scene', vacuum='room', smash='palette', mystery='thing', blocks='palette')      # 2026-12-22, the one-thing-to-wait-for formats
+SUBJECT.update(doubling='question')
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
