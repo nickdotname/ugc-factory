@@ -215,7 +215,8 @@ def test_deep_scripts_are_drawn_four_to_one():
     for k in ('mathgod', 'valve', 'precision', 'coldgod', 'prophet'): assert S.SCRIPTS[k]['depth'] == 'deep'
     for k in ('ficus', 'gary', 'groupchat', 'moon', 'hats', 'first', 'socks', 'nice', 'time', 'soup'): assert S.SCRIPTS[k]['depth'] == 'light'
     keys = sorted(S.SCRIPTS); w = S.weights(keys)
-    assert all(x == S.DEPTH_WEIGHT[S.SCRIPTS[k]['depth']] for k, x in zip(keys, w))
+    assert all(x == (0 if k in S.CUT else S.DEPTH_WEIGHT[S.SCRIPTS[k]['depth']]) for k, x in zip(keys, w))
+    assert set(S.CUT) < set(S.SCRIPTS) and sum(x > 0 for x in w) >= 16
     src = _rd('studio', 'spirit_video.py')
     assert "K.pick('script', sorted(S.SCRIPTS), rng, weights=S.weights())" in src
     import random
@@ -237,12 +238,12 @@ def test_nightly_offers_every_script_with_its_depth():
         if name in want: exec(compile(ast.Module([node], []), 'nightly.py', 'exec'), ns)
     S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py')
     menu, odds = ns['spirit_menu']({'script': ['ficus', 'gary'], 'being': ['face', 'moon']}, {'being': {'face': 1.0}})
-    assert menu['script'] == sorted(k for k in S.SCRIPTS if S.SCRIPTS[k]['depth'] != 'light') and menu['being'] == ['face', 'moon'] and odds['being'] == {'face': 1.0}
-    assert odds['script']['replay'] == 5.0 and 'ficus' not in odds['script']
+    assert menu['script'] == sorted(k for k in S.SCRIPTS if S.SCRIPTS[k]['depth'] != 'light' and k not in S.CUT) and menu['being'] == ['face', 'moon'] and odds['being'] == {'face': 1.0}
+    assert odds['script']['under'] == 5.0 and 'replay' not in odds['script'] and 'ficus' not in odds['script']
     assert "if style == 'spirit': menu, odds = spirit_menu(menu, odds)" in src and 'first=not tonight, odds=odds)' in src
-    got = [ns['freshen']('spirit', menu, {}, ['mathgod'], {}, random.Random(s), odds=odds)['script'] for s in range(400)]
+    got = [ns['freshen']('spirit', menu, {}, ['under'], {}, random.Random(s), odds=odds)['script'] for s in range(400)]
     deep = sum(S.SCRIPTS[k]['depth'] != 'light' for k in got) / len(got)
-    assert deep > 0.95 and 'mathgod' not in got
+    assert deep > 0.95 and 'under' not in got
 
 
 def test_holo_and_triptake_open_on_a_question():
@@ -291,3 +292,10 @@ def test_acts_events_and_drawings():
                 for c in names: assert "nm === '%s'" % c in h or c in ('spirit',), c
         assert os.path.exists(os.path.join(REPO, 'campaigns', 'psy_station', 'captions', 'spirit-%s.txt' % key)), key
     assert all("'%s':" % p in film for p in S.ALL_PLACES)
+
+
+def test_the_rabbit_hole_closes_on_itself():
+    """2026-12-22: a voice yells jump, and it turns out to be theirs; the last line is the first line, so the video loops."""
+    S = _load('spirit_scripts', 'studio', 'spirit', 'scripts.py'); r = S.SCRIPTS['rabbit']; t = [x for _w, x, _m in r['lines']]
+    assert t[0] == t[-1] and 'jump!' in t[1] and t[15].endswith("don't jump!") and 'last word' in t[16]
+    assert r['acts'][0][1] == r['acts'][-1][1] == 'hole' and r['events'] == [(12, 16, 'past')]
