@@ -7,6 +7,7 @@ import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 FILE = 'dance.py'
 TITLE, ARTIST, YEAR = 'EDUCATION', 'Close Quarters', '2026'
+WASH = 0                          # the band stays letters on black (faces: studio/facecheck.py)
 PALETTE = dict(accent=(140, 96, 255), hud=(190, 180, 220))
 BLUR = (6.0, 10.0)
 

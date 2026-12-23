@@ -12,6 +12,7 @@ Every picture is drawn in code. A video is one illusion:
   jastrow     two identical curved tiles, one above the other                "which shape is bigger?"
   cafewall    rows of black and white tiles, every other row shifted         "are the grey lines straight?"
   hering      two parallel red lines over a fan of rays                      "are the red lines straight?"
+  shadow      a dark square in the light, a light square in a shadow      "is A darker than B?"   (held, 2026-12-22)
   grey        two squares of the same grey on a dark-to-light ground         "which square is darker?"
 The question holds for a few seconds (a bar fills under it), then on the beat the surroundings fade, the pieces slide
 together and a ruler measures them: the numbers shown are read off the drawing itself (lengths in pixels of this
@@ -276,8 +277,45 @@ class Grey:
     def answer(s): return 'the same grey.'
 
 
+class Shadow:
+    """A board of light and dark squares with something standing on it: a dark square in the light and a light square in the
+    shadow are painted the very same grey (after E. H. Adelson's checker-shadow illusion, 1995; our own board, object and colours).
+    The paint is exact: light 200, dark 122, and the shadow takes 39% (200 x 0.61 = 122). The two squares are drawn flat, last,
+    in that one grey, and the number under them is read back off the frame."""
+    LIT, DARK, IN = 200, 122, .61
+    U, V = np.array((86.0, 52.0)), np.array((-86.0, 52.0)); O = np.array((540.0, 640.0))         # one square along the board's two sides, on the screen
+    def __init__(s, r, flip, pal):
+        s.pal = pal; s.n = 6; s.a, s.b = (1, 2), (3, 3); s.tint = r.choice([(214, 92, 60), (60, 150, 126), (92, 104, 200)])
+        S = 2; h = 1920 * S; w = 1080 * S; P = lambda q: np.round(np.asarray(q) * S * 16).astype(np.int32); g = np.zeros((h, w), np.float32); m = np.zeros((h, w), np.uint8)
+        for i in range(s.n):
+            for j in range(s.n): cv2.fillConvexPoly(g, P(s.quad(i, j)), s.LIT if (i + j) % 2 == 0 else s.DARK, cv2.LINE_AA, 4); cv2.fillConvexPoly(m, P(s.quad(i, j, .004)), 255, cv2.LINE_AA, 4)
+        sh = np.zeros((h, w), np.uint8); base = s.at(4.7, 1.3); L = s.at(1.9, 6.4) - base; n = np.array((-L[1], L[0])) / np.hypot(*L) * 96                                   # the shadow: a band from the foot of the thing across the board
+        cv2.fillConvexPoly(sh, P([base + n * .95, base - n * .95, base + L - n * 1.12, base + L + n * 1.12]), 255, cv2.LINE_AA, 4); cv2.ellipse(sh, tuple(int(v * S) for v in base), (94 * S, 42 * S), 0, 0, 360, 255, -1)
+        sh = cv2.GaussianBlur(sh.astype(np.float32) / 255, (0, 0), 8 * S); g *= 1 - (1 - s.IN) * sh; e = np.array((0, 46.0)); img = np.zeros((h, w, 3), np.float32); img[:] = g[..., None]; al = m.astype(np.float32) / 255
+        n6 = s.n
+        for p, q, v in ((s.at(0, n6), s.at(n6, n6), 92), (s.at(n6, n6), s.at(n6, 0), 66)): cv2.fillConvexPoly(img, P([p, q, q + e, p + e]), (v, v, v + 4), cv2.LINE_AA, 4); cv2.fillConvexPoly(al, P([p, q, q + e, p + e]), 1.0, cv2.LINE_AA, 4)
+        x, y = base; R, hh = 92, 330; X = np.arange(w, dtype=np.float32)[None] / S; u = np.clip((X - x) / R, -1, 1); lam = np.clip(.62 - .5 * u - .25 * (np.abs(u) > .93), .16, 1.1) + .10 * np.exp(-((u + .45) / .16) ** 2)     # the thing: a plain can, lit from the right, like the shadow says
+        cy = np.zeros((h, w), np.uint8); cv2.rectangle(cy, (int((x - R) * S), int((y - hh) * S)), (int((x + R) * S), int(y * S)), 255, -1); cv2.ellipse(cy, (int(x * S), int(y * S)), (R * S, 40 * S), 0, 0, 360, 255, -1)
+        c = np.array(s.tint, np.float32); lam = np.clip(1.24 - lam, .2, 1.15); col = c * lam[..., None]; k = cy > 0; img = np.where(k[..., None], np.broadcast_to(col, img.shape), img); al[k] = 1
+        top = np.zeros((h, w), np.uint8); cv2.ellipse(top, (int(x * S), int((y - hh) * S)), (R * S, 40 * S), 0, 0, 360, 255, -1, cv2.LINE_AA); k = top > 0; img[k] = c * 1.12; al[k] = 1
+        s.board = cv2.resize(np.clip(img, 0, 255), (1080, 1920), interpolation=cv2.INTER_AREA); s.al = cv2.resize(al, (1080, 1920), interpolation=cv2.INTER_AREA)[..., None]
+    def at(s, i, j): return s.O + s.U * i + s.V * j
+    def quad(s, i, j, d=0.0): return np.array([s.at(i - d, j - d), s.at(i + 1 + d, j - d), s.at(i + 1 + d, j + 1 + d), s.at(i - d, j + 1 + d)])
+    def draw(s, img, ctx, slide, meas, base):
+        if ctx > 0: a = s.al * ctx; img[:] = np.clip(img * (1 - a) + s.board * a, 0, 255).astype(np.uint8)
+        qa, qb = s.quad(*s.a), s.quad(*s.b); go = (qa.mean(0) + s.U - qb.mean(0)) * slide; qb = qb + go; g = s.DARK; labs = []
+        for q in (qa, qb): cv2.fillConvexPoly(img, np.round(q * 16).astype(np.int32), (g, g, g), cv2.LINE_AA, 4)
+        for q, t in ((qa, 'A'), (qb, 'B')): cx, cy = q.mean(0); labs.append((t, cx, cy))
+        if meas > .99:
+            va, vb = (int(img[int(q[:, 1].mean()) - 22, int(q[:, 0].mean()) - 30][0]) for q in (qa, qb)); cx = (qa.mean(0) + qb.mean(0)) / 2; labs += [('A = rgb %d      B = rgb %d' % (va, vb), 540, cx[1] + 170)]
+        return labs
+    def answer(s): return 'the same grey.'
+
+
+ASK['shadow'] = 'is A darker than B?'
 KINDS = {'mullerlyer': MullerLyer, 'ebbinghaus': Ebbinghaus, 'ponzo': Ponzo, 'jastrow': Jastrow, 'cafewall': CafeWall,
          'hering': Hering, 'grey': Grey}
+HELD = {'shadow': Shadow}                    # 2026-12-22: waits for Dylan's yes (menu weight 0, and retired in nightly.yaml); CQ_KNOBS='{"kind":"shadow"}' draws it
 
 
 class Video:
@@ -285,7 +323,7 @@ class Video:
         self.slug = os.path.basename(os.path.normpath(song_dir))
         t1 = min(t1, t0 + MAX_LEN)
         r = random.Random(seed)
-        self.kind = K.pick('kind', sorted(KINDS), r)
+        self.kind = K.pick('kind', sorted(KINDS) + sorted(HELD), r, weights=[1] * len(KINDS) + [0] * len(HELD))
         self.pal_name = K.pick('palette', ['paper', 'chalk', 'chalk', 'blueprint'], r)
         flip = K.flag('flip', 0.5, r)
         pal = PALETTES[self.pal_name]; self.pal = pal
@@ -315,7 +353,7 @@ class Video:
         end = B[j + u] + int(2.0 * FPS) + 9
         self.n = n = min(n, end)
         self.t0, self.t1 = t0, t0 + n / FPS
-        self.ill = KINDS[self.kind](r, flip, pal)
+        self.ill = dict(KINDS, **HELD)[self.kind](r, flip, pal)
         self.f_ask = font('Fraunces.ttf', 70); self.f_lab = font('DejaVuSansMono-Bold.ttf', 34)
         self.f_credit = font('DejaVuSansMono-Bold.ttf', 26)
         self._first = None
@@ -344,8 +382,8 @@ class Video:
                 d.rounded_rectangle((x0, y - 5, x1, y + 5), 5, fill=tuple(int(c * 0.3 + b * 0.7) for c, b in zip(txt, self.pal['bg'])))
                 d.rounded_rectangle((x0, y - 5 - 2 * k, x0 + (x1 - x0) * u, y + 5 + 2 * k), 5, fill=self.pal['acc'])
         for t, x, y in labs:
-            d.text((x, y), t, font=self.f_lab, fill=(245, 245, 245) if self.kind == 'grey' else self.pal['rule'] if self.kind not in ('cafewall', 'hering') else txt, anchor='mm',
-                   stroke_width=3, stroke_fill=self.pal['bg'] if self.kind != 'grey' else (40, 40, 40))
+            d.text((x, y), t, font=self.f_lab, fill=(245, 245, 245) if self.kind in ('grey', 'shadow') else self.pal['rule'] if self.kind not in ('cafewall', 'hering') else txt, anchor='mm',
+                   stroke_width=3, stroke_fill=self.pal['bg'] if self.kind not in ('grey', 'shadow') else (40, 40, 40))
         d.text((W / 2, 1470), self.credit, font=self.f_credit, fill=tuple(int(c * 0.65 + b * 0.35) for c, b in zip(txt, self.pal['bg'])), anchor='mm')   # inside Instagram's safe area
         return np.asarray(im)
 

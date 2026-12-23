@@ -20,3 +20,59 @@ one arena, one cell each per tick, no take-backs
 ---
 once a cell is taken, it stays taken
 🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+pick your colour before it starts
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+you'll know who's losing by halfway
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+the one in the lead early isn't always the one at the end
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+your favourite is about to get boxed in
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+no luck in here. just habits
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+they can't see the whole board. you can
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+it's a land grab with manners
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+the corner is a bad place to have a plan
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+watch who runs out of room first
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+they all started with one square
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+you can see the mistake before it can
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+same board, same clock, different brain
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+greedy works until it doesn't
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
+
+---
+the gaps are what decide it
+🎧 {name} – @close__quarters #algorithms #computerscience #coding #programming #simulation
