@@ -18,8 +18,8 @@ import knobs as K
 import blox_video as BV
 import townlaw_stories as L
 
-VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric', 'crowd': 'am_onyx'}
-SPEED = {'n': 1.2, 'red': 1.1, 'blue': 1.08, 'crowd': 1.0}
+VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric', 'crowd': 'am_onyx', 'kid': 'am_liam'}
+SPEED = {'n': 1.2, 'red': 1.1, 'blue': 1.08, 'crowd': 1.0, 'kid': 1.05}
 LEAD = .25                                          # the first song beat: frame 0 is in the air, the first landing is on it
 GAP = .07
 
@@ -48,7 +48,7 @@ def build(story, tmp, speak, per):
         for i, w in enumerate(ws):
             e = ws[i + 1][1] if i + 1 < len(ws) else max(w[2], min(d, last) + .05) + (.25 if x.get('big') else 0)
             words.append(dict(t0=round(t + w[1], 3), t1=round(t + e, 3), w=(src[i] if len(src) == len(ws) else w[0]).upper().strip('.,'), k=int(re.sub(r"[^a-z0-9']", '', w[0].lower()) in keys), c='' if who == 'n' else who,
-                              stop=int((src[i] if len(src) == len(ws) else w[0])[-1:] in '.,?!:'), **({'big': 1} if x.get('big') else {})))
+                              stop=int((src[i] if len(src) == len(ws) else w[0])[-1:] in '.,?!:'), **({'big': 1} if x.get('big') else {}), **({'all': k} if x.get('whole') else {})))
         end = t + last + GAP + x.get('hold', 0); a = t
         if not shs: shots[-1].update(t1=end, hic=round(t - shots[-1]['t0'], 3))                    # the shot before goes on through this beat
         for do, share, data in shs:
@@ -65,7 +65,10 @@ def build(story, tmp, speak, per):
             for i in range(n): hud.insert(i, dict(t0=0 if i == 0 else round(s['hops'][i - 1] + .06, 3), t1=round(s['hops'][i] + .06, 3) if i < n - 1 else s['t1'], a=L.J(i + 1)[0][0], b=L.J(i + 1)[0][1], **({'still': 1} if i == 0 else {})))
             sounds += [('boing', max(0, h - .4), .25 + .1 * i) for i, h in enumerate(s['hops'])] + [('thud', h, .2 + .12 * i) for i, h in enumerate(s['hops'])]
         s['t0'], s['t1'] = round(s['t0'], 3), round(s['t1'], 3)
-    return dict(shots=shots, words=BV.phrases(words), hud=hud, dur=round(t, 2)), voices, sounds, hush
+    words = BV.phrases(words)                       # up to three words at a time, except a line that has to be read in one
+    for w in words:
+        if 'all' in w: w['g'] = 'line%d' % w.pop('all')
+    return dict(shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
 
 
 def crowd_of(wav, tmp):
