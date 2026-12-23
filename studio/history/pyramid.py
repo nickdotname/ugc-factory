@@ -90,10 +90,15 @@ class Stuck(Egypt):
     """The block, and four people it does not care about."""
     slide = False
     def build(s):
-        s.day(fill=200); g = Geo(); steps(g, 2, 22, 18, 12, 1.25, top=9); [palm(g, *q) for q in ((-5.4, 7, 5.4, .4), (5.6, 9, 5.0, -.3))]; g.obj('far'); b = block(2.6, 2.1, 2.1, '#e6cf9c'); b.merge(sledge(3.3, 1.7), T(0, 0, -.32)); s.b_ = b.obj('block'); s.w = [worker('brown', stripe='#c8402a', bearded=True), worker('dark', stripe='#17808a', hair=True), worker('tan', stripe='#f0c060')]; s.ropes(2); s.dust = Dust(14, '#f0d6a0', .22); s.bird = Geo().add((ball(1, 16, 10)[0] * [.16, .24, .15], ball(1, 16, 10)[1]), 'vinyl', '#f6f1e2').add(ball(.11, 14, 10), 'vinyl', '#f6f1e2', T(0, -.22, .15)).add(tube([[0, -.31, .14], [0, -.52, .10]], [.03, .008], 6), 'vinyl', '#e08a2a').obj('bird')
+        s.day(fill=200); g = Geo(); steps(g, 2, 22, 18, 12, 1.25, top=9); [palm(g, *q) for q in ((-5.4, 7, 5.4, .4), (5.6, 9, 5.0, -.3))]; g.obj('far'); b = block(2.6, 2.1, 2.1, '#e6cf9c'); b.merge(sledge(3.3, 1.7), T(0, 0, -.32)); s.b_ = b.obj('block'); s.w = [worker('brown', stripe='#c8402a', bearded=True), worker('dark', stripe='#17808a', hair=True), worker('tan', stripe='#f0c060')]; s.ropes(2); rr = np.random.default_rng(4); ks = crew(); s.push = [([put(m) for m in ks[i % 5]], -1.95 - .62 * (i // 3) + rr.normal(0, .06), .1 + .85 * (i % 3) + rr.normal(0, .06), (0, 1, 1, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4)[i], rr.uniform(0, 1)) for i in range(18)]; s.dust = Dust(14, '#d9a860', .14); s.bird = Geo().add((ball(1, 16, 10)[0] * [.16, .24, .15], ball(1, 16, 10)[1]), 'vinyl', '#f6f1e2').add(ball(.11, 14, 10), 'vinyl', '#f6f1e2', T(0, -.22, .15)).add(tube([[0, -.31, .14], [0, -.52, .10]], [.03, .008], 6), 'vinyl', '#e08a2a').obj('bird')
     def frame(s, t, u):
-        g = .5 + .5 * math.sin(s.t * 11); at(s.b_, T(.15 + .012 * math.sin(s.t * 40), .9, .32)); at(s.bird, T(.45, .5, 2.62 + .05 * abs(math.sin(s.t * 9))) @ R('z', .6 * math.sin(s.t * 2.2)))
-        s.w[0].pose(-1.35, -.15, yaw=1.25, lean=-.50, squash=1 - .03 * g, L=(-.2, -.66, 1.0), R_=(.2, -.66, 1.05), lid=.12, slant=.4, brow=-.4, tilt_b=1, mouth=(.35 + .15 * g, 1, -.8), hr=.05 * g, step=.1 + .02 * g); s.w[1].pose(-1.05, -1.35, -.02, yaw=.5, lean=.30, tilt=.12, L=(-.45, -.5, .50), R_=(.30, -.55, .55), lid=.42, brow=-.1, tilt_b=-.9, mouth=(.55 + .3 * math.sin(s.t * 8), .3, -.2), hp=.2, look=(.1, -.2)); s.w[2].pose(1.40, -.75, yaw=-.35, tilt=-.08, L=(-.25, -.45, 1.12), R_=(.42, -.38, .62), hl='point', lid=.62 * s.blink(.4), brow=mix(.1, .9, ease(u * 2)), tilt_b=.3, mouth=(0, .4, -.6), look=(-.4, .2), hr=-.15); [r.set((0, 0, 0), (.1, 0, 0), .0) for r in s.rp]; s.cam((.5 - .4 * u, -5.1 + .4 * u, 1.35), (.05, 0, 1.75), 26, focus=(-.5, -1, 1.5), f=2.8)
+        g = .5 + .5 * math.sin(s.t * 11); at(s.b_, T(.35 + .012 * math.sin(s.t * 40), .9, .32)); at(s.bird, T(.75, .5, 2.62 + .05 * abs(math.sin(s.t * 9))) @ R('z', .6 * math.sin(s.t * 2.2)))
+        n = (s.t - s.a) / s.per                      # one more row of helpers every beat; the block has not noticed
+        for o, x, y, k, ph in s.push:
+            q = n - k * .95; on = q > 0; e = back(min(1, q / .45)) if on else 0; h = .045 * math.sin(s.t * 17 + ph * 9)
+            for m in o: m.hide_render = not on
+            W = T(mix(x - 3.2, x, min(1, e)) + h, y, .10 * abs(math.sin(s.t * 11 + ph * 6)) * (q < .5)) @ R('z', 1.45) @ R('x', .42 + h); at(o[0], W); [at(o[1 + i], W @ T(sd * .36, 0, .93) @ R('y', sd * .10) @ R('x', 1.45)) for i, sd in enumerate((-1, 1))]
+        s.w[0].pose(-9.35, -.15, yaw=1.25, lean=-.50, squash=1 - .03 * g, L=(-.2, -.66, 1.0), R_=(.2, -.66, 1.05), lid=.12, slant=.4, brow=-.4, tilt_b=1, mouth=(.35 + .15 * g, 1, -.8), hr=.05 * g, step=.1 + .02 * g); s.w[1].pose(.40, -1.75, -.02, yaw=.12, lean=.30, tilt=.12, L=(-.45, -.5, .50), R_=(.30, -.55, .55), lid=.42, brow=-.1, tilt_b=-.9, mouth=(.55 + .3 * math.sin(s.t * 8), .3, -.2), hp=.2, look=(.1, -.2)); s.w[2].pose(1.55, -1.0, yaw=-.35, tilt=-.08, L=(-.25, -.45, 1.12), R_=(.42, -.38, .62), hl='point', lid=.62 * s.blink(.4), brow=mix(.1, .9, ease(u * 2)), tilt_b=.3, mouth=(0, .4, -.6), look=(-.4, .2), hr=-.15); [r.set((0, 0, 0), (.1, 0, 0), .0) for r in s.rp]; s.cam((.7 - .9 * ease(u), -5.4 - 1.5 * ease(u), 1.35 + .5 * u), (.35 - .9 * ease(u), 0, 1.85), 25, focus=(-.2, -.9, 1.5), f=4.0)
 
 
 class Drummer(Egypt):
@@ -133,6 +138,11 @@ class Wet(Egypt):
         e = ease(u); s.cam((-.35 + .5 * e, -5.4 + .3 * e, 1.45), (.05, 0, 2.15), 25, focus=(0, -1.6, 1.5), f=3.2, shake=.7 * k + 1.0 * k * up)
 
 
+class Louder(Wet):
+    """The knob, all the way."""
+    def frame(s, t, u): Wet.frame(s, t, u); e = ease(u); s.cam((1.75 - .5 * e, -4.35 + .35 * e, 1.75), (1.12, 0, 1.95), 27, focus=(1.2, -1.2, 1.8), f=2.8, roll=-.05 + .08 * e, shake=2.0 * s.k)
+
+
 class Names(Egypt):
     """The Drunkards of Menkaure: bread, beer jars, and a painted cup on their block."""
     def build(s):
@@ -170,9 +180,9 @@ class Stop(Egypt):
 class Today(Egypt):
     """The same pyramid, four and a half thousand years later: worn, quiet, flat on top."""
     def build(s):
-        bpy.context.scene.view_settings.exposure = .1; sky(NOON, 1.0, light=.6); lamp('SUN', (-6, -4, 5), (0, 0, 0), '#fff2d6', 4.8, .03); ground('#e3bf82', flat=30); g = Geo(); s.top = steps(g, 0, 16, 22, 15, 1.02, top=1, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); steps(g, 15, 42, 18, 12, 1.2, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); g.obj('old'); s.w = [worker('tan', head=[hair_cap('#3a2010', 'curls')]), worker('dark', woman=True)]; s.arrow = Dyn(lambda q: [(tube(np.stack([1.9 + 1.6 * np.cos(np.linspace(.2, 1.55, 16) ) * q, 11 + 0 * np.linspace(0, 1, 16), s.top + 2.9 + 1.2 * np.sin(np.linspace(.2, 1.55, 16)) - 1.7 * np.linspace(0, 1, 16)], 1), np.linspace(.05, .16, 16), 8), 'glow:arrow:1.6', '#ff5a3a')], 1.0); s.gh = Geo().add((np.array([[-.75, -.75, 0], [.75, -.75, 0], [.75, .75, 0], [-.75, .75, 0], [0, 0, 1.05]], float), np.array([[0, 1, 4, 4], [1, 2, 4, 4], [2, 3, 4, 4], [3, 0, 4, 4]])), 'puff:ghost', '#ffd98a').obj('ghost'); a = s.gh.data.attributes.new('fade', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', np.ones(15, 'f4')); at(s.gh, T(0, 16, s.top)); s.arrow.o.hide_render = True
+        bpy.context.scene.view_settings.exposure = .1; sky(NOON, 1.0, light=.6); lamp('SUN', (-6, -4, 5), (0, 0, 0), '#fff2d6', 4.8, .03); ground('#e3bf82', flat=30); g = Geo(); s.top = steps(g, 0, 16, 22, 15, 1.02, top=1, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); steps(g, 15, 42, 18, 12, 1.2, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); g.obj('old'); s.w = [worker('tan', head=[hair_cap('#3a2010', 'curls')]), worker('dark', woman=True)]; s.arrow = Dyn(lambda q: [(tube(np.stack([1.9 + 1.6 * np.cos(np.linspace(.2, 1.55, 16) ) * q, 11 + 0 * np.linspace(0, 1, 16), s.top + 2.9 + 1.2 * np.sin(np.linspace(.2, 1.55, 16)) - 1.7 * np.linspace(0, 1, 16)], 1), np.linspace(.05, .16, 16), 8), 'glow:arrow:1.6', '#ff5a3a')], 1.0); gg = Geo(); c4 = [(-.9, -.9, 0), (.9, -.9, 0), (.9, .9, 0), (-.9, .9, 0)]; [gg.add(tube(np.array(a_) + (np.array(b_) - np.array(a_)) * np.linspace(k_ / 6, k_ / 6 + .1, 3)[:, None], .075, 8), 'glow:ghost:3', '#ffd23a') for a_, b_ in [(c4[i_], c4[(i_ + 1) % 4]) for i_ in range(4)] + [(c4[i_], (0, 0, 1.5)) for i_ in range(4)] for k_ in range(6)]; s.gh = gg.obj('ghost'); at(s.gh, T(0, 16, s.top + .1)); s.arrow.o.hide_render = True
     def frame(s, t, u):
-        q = ease((s.t - s.said('TOP', .8)) / .2); level('puff:ghost', .9 * q * (.6 + .4 * math.sin(s.t * 6))); s.w[0].pose(-1.0, -2.6, yaw=2.5, hp=-.22, L=(-.45, -.25, .6), R_=(.5, -.5, 1.35), hr_='point', lid=.8, brow=.6); s.w[1].pose(.35, -2.2, yaw=-2.6, hp=-.2, L=(-.4, -.4, 1.1), R_=(.4, -.3, .6), lid=.8); e = ease(u); s.cam((.2, -8.2 + .6 * e, 1.5 + .4 * e), (0, 0, 3.6 + .9 * e), mix(26, 34, e), focus=(0, 10, 8), f=5.6)
+        q = ease((s.t - s.said('TOP', .8)) / .2); s.gh.hide_render = q < .1 or (s.t * 2.2) % 1 > .72; at(s.gh, T(0, 16, s.top + .1) @ S(max(.01, 1.5 * back(q)))); s.w[0].pose(-1.0, -2.6, yaw=2.5, hp=-.22, L=(-.45, -.25, .6), R_=(.5, -.5, 1.35), hr_='point', lid=.8, brow=.6); s.w[1].pose(.35, -2.2, yaw=-2.6, hp=-.2, L=(-.4, -.4, 1.1), R_=(.4, -.3, .6), lid=.8); e = ease(u); s.cam((.2, -8.2 + .6 * e, 1.5 + .4 * e), (0, 0, 3.6 + .9 * e), mix(26, 34, e), focus=(0, 10, 8), f=5.6)
 
 
 class Again(Hook):
@@ -180,4 +190,4 @@ class Again(Hook):
     def frame(s, t, u): Hook.frame(s, t, u)
 
 
-SHOTS = dict(hook=[(Hook, 1)], stuck=[(Stuck, 1)], drummer=[(Drummer, lambda p, b: p['drop']), (Slide, 1)], wet=[(Wet, 1)], names=[(Names, 1)], rise=[(Rise, 1)], stop=[(Stop, 1)], today=[(Today, 1)], again=[(Again, 1)])
+SHOTS = dict(hook=[(Hook, 1)], stuck=[(Stuck, 1)], drummer=[(Drummer, lambda p, b: p['drop']), (Slide, 1)], wet=[(Wet, lambda p, b: round((cues.said(p, 'wet', 'TURN', 2.4) - .2) / (p['per'] / 2)) * p['per'] / 2), (Louder, 1)], names=[(Names, 1)], rise=[(Rise, 1)], stop=[(Stop, 1)], today=[(Today, 1)], again=[(Again, 1)])

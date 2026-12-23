@@ -79,7 +79,7 @@ class Belly(Shot):
         s.cap.pose(0, 4.3, .5, yaw=0, squash=1 - .06 * n, hr=.12 * math.sin(s.beat * math.pi), L=(-.45, -.35, .85), R_=(.45, -.35, .85), lid=.65 * s.blink(.5), mouth=(.1, .7, .6), brow=.3, t=s.t)
         pl = .10 * math.sin(s.beat * TAU); s.dy.pose(-.62, 1.35, .5, yaw=.25, tilt=.09 * math.sin(s.beat * math.pi), squash=1 - .06 * n, hp=.12 * n, hr=.14 * math.sin(s.beat * math.pi), L=(-.12 + pl * .3, -.60, .62 + pl), R_=(.62, -.56, 1.06), hl='fist', hr_='fist', look=(.3, .1), lid=.62 * s.blink(.2), low=.5, brow=.5, mouth=(.35 + .35 * n, .9, 1.0), roll=(0, 0))
         at(s.drum, T(.66, .95, .5) @ S(.58)); a = s.beat * TAU; s.ni.pose(.70, 1.72, .62, yaw=-.12, squash=1 - .05 * n, hp=.10 + .14 * n, hr=-.10 * math.sin(s.beat * math.pi), L=(-.42, -.52, .98 + .24 * max(0, math.sin(a))), R_=(.42, -.52, .98 + .24 * max(0, -math.sin(a))), hl='fist', hr_='fist', look=(-.2, -.2), lid=.7 * s.blink(.7), low=.4, brow=.6 * n, tilt_b=.5, mouth=(.15 + .3 * n, .7, .9))
-        s.dust.frame([(q[0] * 2, 1.5 + q[1] * 2.5, 2.6 + q[2] * 1.3 - .3 * ((s.beat * .5 + q[3]) % 1), .05) for q in s.r]); e = ease(u); s.cam((.35 - .7 * e, -4.25 + .7 * e, 1.75), (.02, 1.5, 1.95), 24, focus=(0, .6, 1.8), f=2.8, roll=.05 * math.sin(s.beat * math.pi / 2), shake=1.2 * k)
+        s.dust.frame([(q[0] * 2, 1.5 + q[1] * 2.5, 2.6 + q[2] * 1.3 - .3 * ((s.beat * .5 + q[3]) % 1), .05) for q in s.r]); e = ease(u); s.cam((.25 - .4 * e, -4.5 + 2.9 * e, 1.75 + .1 * e), (.02, 2.6, 1.95 - .05 * e), 24, focus=(0, .9, 1.8), f=3.2, roll=.05 * math.sin(s.beat * math.pi / 2), shake=1.2 * k)
 
 
 class Wall(Shot):
@@ -88,7 +88,7 @@ class Wall(Shot):
         sky(DUSK, 1.0, light=.65); lamp('SUN', (5, 4.5, 4.2), (0, 0, 1), '#ffb36a', 5.0, .03); lamp('AREA', (-4, -7, 6), (0, 1, 3), '#ffd9b0', 700, 5); lamp('AREA', (6, -3, 3), (0, 2, 2), '#5fc0d8', 260, 3); ground(); g = Geo(); s.gap = lambda x, z: abs(x) < 3.1 - .10 * abs(z - 4) and z > 0; s.out = wall(g, -13, 13, 7.4, y=8.0, hole=lambda x, z: abs(x) < 3.2, cols=STONE); tower(g, -5.4, 8.2, 1.6, 9.2, band=RUST, roof=RUST); tower(g, 5.4, 8.2, 1.6, 9.2, band=RUST, roof=RUST); house(g, -6.6, 1.5, 3, 4, 3.6, yaw=1.2); house(g, 7.0, 1.0, 3, 4, 3.4, yaw=-1.2); g.obj('city'); r = np.random.default_rng(8); s.bl = []
         w = s.said('KNOCK', 1.2); bs = [b for b in cues.beats_in(s.p, s.b) if b >= w - .1] or [w]; s.bs = bs
         for (c, sz, col) in s.out:
-            if abs(c[0]) < 1.45 and c[2] < 3.1: continue                                                       # the gate itself: too small
+            if abs(c[0]) < 1.55 and c[2] < 4.4: continue                                                       # the gate itself: too small
             o = Geo().add(rbox(*sz, .06), 'stone', col, jitter=.1).obj('block'); k = min(len(bs) - 1, int((7.6 - c[2]) / 7.6 * min(3, len(bs)) * r.uniform(.75, 1.15))); s.bl.append((o, np.array(c), bs[k] + r.uniform(0, .05), np.array([c[0] * 1.0 + r.normal(0, 1.2), -r.uniform(2.0, 6.5), r.uniform(1.5, 6.0)]), r.uniform(-5, 5, 3), sz))
         s.h = Horse(); s.cr = Crowd(trojans(), box_spots(56, -6.0, 6.0, -1.6, 4.2, seed=6, avoid=((-1.5, 1.5, -3, 5),)), face=(0, 8)); s.dust = Dust(40, '#e6c292', .30); s.dr = r.uniform(-1, 1, (40, 4)); s.fires = Fires([(-3.9, 5.6, 0), (3.9, 5.6, 0)], light=120)
         s.man = trojan('deep', '#170d09', OCHRE, 'curls', bearded=True); hm = Geo(); hm.add(tube([[0, 0, -.35], [0, 0, 1.0]], .04, 10), 'wood', '#a9682f'); hm.add(rbox(.62, .34, .34, .06), 'iron', '#8a8f98', T(0, 0, 1.05)); s.man.hold('R', hm, R('x', .4)); s.gal = trojan('olive', '#3a1c10', '#8e2f3a', 'braid', woman=True)
@@ -101,6 +101,21 @@ class Wall(Shot):
         s.cr.frame(s.beat, 1.0, up=1.0); s.fires.frame(s.t, .3 + .7 * k); q = s.t - w; s.dust.frame([(d[0] * (2.4 + q * 1.6), 7.2 - max(0, q) * 1.6 + d[1], 1.2 + 1.2 * d[2] + q * .8, (.7 + .5 * abs(d[3])) * ease(q / .15) * max(0, 1 - q / 1.9)) for d in s.dr] if 0 < q < 1.9 else [])
         sw = s.nod(1, .0); n = s.nod(); s.man.pose(-.98, -2.9, yaw=.35, tilt=.12 * math.sin(s.beat * math.pi), squash=1 - .06 * n, hy=.1, hr=.1 * math.sin(s.beat * math.pi), L=(-.65, -.1, 1.25 + .1 * n), R_=(.62, -.25, 1.18 - .30 * sw), hr_='fist', lid=.85 * s.blink(.4), low=.45, brow=.8, mouth=(.55 + .35 * n, .9, 1.0), look=(.2, .1)); s.gal.pose(1.05, -2.6, yaw=-.35, tilt=-.12 * math.sin(s.beat * math.pi), squash=1 - .06 * n, hr=-.15 * math.sin(s.beat * math.pi), L=(-.62, -.15, 1.3 + .08 * n), R_=(.62, -.15, 1.3 + .08 * n), lid=.55 * s.blink(.8), low=.7, brow=.5, mouth=(.65, .9, 1.0))
         e = ease(u); s.cam((.35 - .6 * e, -6.4 - .4 * e, 1.25 + .3 * e), (0, 2, 2.95 + .15 * e), 26, focus=(0, -2.6, 1.6), f=3.2, shake=.4 * k + 3.0 * hit)
+
+
+class Jam(Wall):
+    """It stuck at the gate four times (Virgil counts them): a bump a beat, and the whole wall feels it."""
+    def build(s):
+        super().build(); s.rope = [Dyn(lambda a, b: [(tube(np.linspace(0, 1, 9)[:, None] * (np.array(b) - np.array(a)) + np.array(a) - np.array([0, 0, 1]) * (np.sin(np.linspace(0, math.pi, 9)) * .12)[:, None], .05, 6), 'hair', '#d9b06a')], (0, 0, 0), (1, 0, 0)) for _ in range(2)]; s.star = Dust(18, '#e6c292', .22)
+        for q in s.cr.p:
+            if abs(q['x']) < 2.6 and q['y'] > -9: q['x'] += 3.4 * (1 if q['x'] > 0 else -1)
+    def frame(s, t, u):
+        k = s.k; b = s.beat % 1; go = ease(b / .16) if b < .16 else 1 - ease((b - .16) / .8); hit = math.exp(-abs(b - .16) / .10); y = 12.75 - 1.05 * go; n = s.nod(); s.h.frame(T(0, y, .05 * hit) @ R('z', math.pi / 2) @ R('y', .035 * go) @ S(.92), k, roll=-1.3 * go, eyes=.15 + .3 * k)
+        for o, c, bb, v, sp, sz in s.bl: w = math.exp(-abs(c[0]) * .5) * hit; at(o, T(*c) @ T(.02 * math.sin(c[2] * 9 + c[0]) * w, -.10 * w, .02 * w) @ R('z', .05 * w * math.sin(c[0] * 7 + c[2] * 3)))
+        s.cr.frame(s.beat, 1.0, up=1.0); s.fires.frame(s.t, .3 + .7 * k); s.star.frame([(-1.7 + .2 * i, 7.3 - .4 * b, 4.5 - 2.4 * b * b - .1 * (i % 3), .20 * (1 - b)) for i in range(18)]); s.dust.frame([])
+        lean = .34 * (1 - go) + .05; s.man.pose(-1.15, 2.7, .05 * n, yaw=.25, lean=lean * .8, L=(-.35, .10, 1.05), R_=(.30, .10, 1.05), hl='fist', hr_='fist', hr=.08 * math.sin(s.beat * math.pi), lid=mix(.7, .15, 1 - go), slant=.3 * (1 - go), low=.4, brow=.3, mouth=(.45 + .4 * go, .95, .8)); s.gal.pose(1.15, 2.7, .05 * n, yaw=-.25, lean=lean * .8, L=(-.30, .10, 1.05), R_=(.35, .10, 1.05), hl='fist', hr_='fist', hr=-.08 * math.sin(s.beat * math.pi), lid=mix(.7, .2, 1 - go), low=.5, brow=.5, mouth=(.5 + .4 * go, .95, .9))
+        for i, q in enumerate(s.rope): sd = (-1, 1)[i]; q.set((sd * .95, 2.75, 1.02), (sd * .55, y - 3.0, 2.2))
+        e = ease(u); s.cam((.5 - .7 * e, -2.1 + .5 * e, 1.5), (0, 4, 2.55), 25, focus=(0, 2.6, 1.7), f=4.0, shake=.3 * k + 2.4 * hit)
 
 
 class Cassandra(Shot):
@@ -232,4 +247,4 @@ Bigger.frame = _loom
 
 
 half = lambda name, word, d=-.05: (lambda p, b: round((cues.said(p, name, word, (b['t1'] - b['t0']) / 2) + d) / (p['per'] / 2)) * p['per'] / 2)
-SHOTS = dict(gate=[(Hook, 1)], knock=[(Knock, 1)], belly=[(Belly, 1)], wall=[(Wall, 1)], cassandra=[(Cassandra, 1)], midnight=[(Midnight, 1)], jump=[(Jump, 1)], song=[(Yell, .62), (Relent, 1)], party=[(Party, half('party', 'HELEN', -.1)), (Band, 1)], morning=[(Morning, half('morning', 'BIGGER', -.05)), (Bigger, 1)])
+SHOTS = dict(gate=[(Hook, 1)], knock=[(Knock, 1)], belly=[(Belly, 1)], wall=[(Jam, half('wall', 'THEY', -.05)), (Wall, 1)], cassandra=[(Cassandra, 1)], midnight=[(Midnight, 1)], jump=[(Jump, 1)], song=[(Yell, .62), (Relent, 1)], party=[(Party, half('party', 'HELEN', -.1)), (Band, 1)], morning=[(Morning, half('morning', 'BIGGER', -.05)), (Bigger, 1)])

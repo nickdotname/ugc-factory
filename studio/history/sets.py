@@ -113,8 +113,8 @@ class Horse:
         for sd in (-1, 1): g.add(rbox(6.4, .26, .42, .06), 'wood', dark, T(0, sd * 1.72, .72))
         for sd in (-1, 1): g.add(tube(smooth([(-3.2, sd * .7, .72), (-4.6, sd * .75, .35), (-6.4, sd * .5, .12)], 6), .09, 8), 'hair', rope)
         s.g = g; s.body = g.obj('horse'); s.wheels = [(put(m), x, sd) for m in [record(.80, label, .13).mesh('wheel')] for x in (-2.2, 2.2) for sd in (-1, 1)]; s.sp = Speakers()
-        for M, q in [(T(-.95, sd * 2.02, 4.80) @ R('x', -sd * math.pi / 2), 1.08) for sd in sides] + [(T(1.30, sd * 2.0, 4.84) @ R('x', -sd * math.pi / 2), .76) for sd in sides] + [(T(-3.14, 0, 4.42) @ R('y', -math.pi / 2), 1.16)]:
-            s.sp.add(M, q); b = Geo(); b.add(lathe(smooth([(q * .7, -1.1), (q * 1.10, -1.0), (q * 1.14, -.5), (q * 1.12, -.02)], 4), 48), 'wood', dark); t = np.linspace(0, TAU, 60); b.add(tube(np.stack([q * 1.16 * np.cos(t), q * 1.16 * np.sin(t), -.02 + 0 * t], 1), .045, 8, cap=False), 'glow:ring:3', '#ffa63a'); s.box = getattr(s, 'box', []) + [(b.obj('box'), M)]
+        for M, q in [(T(-.95, sd * 2.30, 4.80) @ R('x', -sd * math.pi / 2), 1.08) for sd in sides] + [(T(1.30, sd * 2.20, 4.84) @ R('x', -sd * math.pi / 2), .76) for sd in sides] + [(T(-3.14, 0, 4.42) @ R('y', -math.pi / 2), 1.16)]:
+            s.sp.add(M, q); b = Geo(); b.add(lathe(smooth([(q * .7, -1.4), (q * 1.10, -1.25), (q * 1.14, -.5), (q * 1.12, -.02)], 4), 48), 'wood', dark); t = np.linspace(0, TAU, 60); b.add(tube(np.stack([q * 1.16 * np.cos(t), q * 1.16 * np.sin(t), -.02 + 0 * t], 1), .045, 8, cap=False), 'glow:ring:3', '#ffa63a'); s.box = getattr(s, 'box', []) + [(b.obj('box'), M)]
         s.H = H
         e = Geo().add(ball(.155, 18, 12), 'glow:eyes', '#ffb53a'); s.eyes = [(put(m), H @ T(-.42, sd * .54, .20)) for m in [e.mesh('heye')] for sd in (-1, 1)]
         d = Geo(); planks(d, (-1.25, 0, 0), (1.25, 0, 0), .33, 3, .13, (0, 1, 0), wood); d.add(rbox(.14, 1.0, .20, .03), 'bronze', trim, T(-.8, 0, -.02)); d.add(rbox(.14, 1.0, .20, .03), 'bronze', trim, T(.8, 0, -.02)); s.door = d.obj('door')

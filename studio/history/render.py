@@ -5,7 +5,7 @@ import bpy
 
 
 def setup():
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; r = s.render; k = float(os.environ.get('CQ_HISTORY_SCALE') or .5)
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; r = s.render; k = float(os.environ.get('CQ_HISTORY_SCALE') or .6)
     r.engine = 'CYCLES'; r.resolution_x = int(round(1080 * k / 2)) * 2; r.resolution_y = int(round(1920 * k / 2)) * 2; r.resolution_percentage = 100; r.use_persistent_data = True; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 15
     c = s.cycles; c.samples = int(os.environ.get('CQ_HISTORY_SPP') or 6); c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.adaptive_min_samples = 4; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.denoising_prefilter = 'FAST'
     c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1;                 # half the time of 4/2/2; the sky's own light fills what the lost bounce gave

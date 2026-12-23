@@ -27,6 +27,7 @@ def sounds_troy(plan):
     out += [('knock', t, .95) for t in beats_in(plan, s('knock'))]
     out += [('tick', t, .25) for t in beats_in(plan, s('belly'))]
     w = said(plan, 'wall', 'KNOCK', 1.8); out += [('crash', t, .8) for t in beats_in(plan, s('wall')) if t >= w - .1] + [('boom', w, .7)]
+    out += [('thud', t + .08, .7) for t in beats_in(plan, s('wall')) if t < w - .3]
     m = s('midnight'); out += [('click', m['t1'] - .62, .9), ('creak', m['t1'] - .55, .6)]
     out += [('boom', plan['drop'], 1.0), ('crash', plan['drop'], .55), ('whoosh', plan['drop'] - .25, .5)]
     j = s('jump'); out += [('thud', t, .5) for t in beats_in(plan, j)[1:]]

@@ -198,7 +198,7 @@ def _make(name):
     elif kind == 'hair': L(times(col, remap(noise(scaled(9, 9, 2), 6), .3, .7, .7, 1.25)), b.inputs['Base Color']); put_('Roughness', .5); put_('Sheen Weight', .3); bump(noise(scaled(14, 14, 1.5), 5), .45, .015)
     elif kind == 'leather': L(times(col, remap(noise(raw, 9, 5), .3, .7, .7, 1.2)), b.inputs['Base Color']); put_('Roughness', .52); bump(noise(raw, 34, 2), .35, .006)
     elif kind in ('bronze', 'iron', 'gold'):
-        geo = N('NewGeometry'); wear = remap(geo.outputs['Pointiness'], .5, .56, 1.0, 1.45); dirt = remap(noise(raw, 7, 4, .65), .35, .62, .55, 1.0); L(times(col, math_('MULTIPLY', wear, dirt)), b.inputs['Base Color']); put_('Metallic', 1.0)
+        geo = N('NewGeometry'); wear = remap(geo.outputs['Pointiness'], .5, .56, 1.0, 1.45); dirt = remap(noise(raw, 7, 4, .65), .35, .62, .76, 1.0); L(times(col, math_('MULTIPLY', wear, dirt)), b.inputs['Base Color']); put_('Metallic', 1.0)
         L(remap(noise(raw, 14, 2), .3, .7, .22 if kind != 'iron' else .35, .46), b.inputs['Roughness']); bump(noise(raw, 26, 2), .12, .006)
     elif kind == 'wood':
         g = noise(scaled(.55, 7, 7), 2.4, 4, .62); fine = noise(scaled(1.5, 40, 40), 2, 1); L(times(col, math_('MULTIPLY', remap(g, .3, .7, .5, 1.3), remap(fine, .3, .7, .82, 1.12))), b.inputs['Base Color']); put_('Roughness', .62); put_('Coat Weight', .08); bump(math_('ADD', g, math_('MULTIPLY', fine, .4)), .5, .02)

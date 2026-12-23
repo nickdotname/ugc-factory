@@ -6,7 +6,7 @@
     python studio/history_video.py SONG_DIR SEED X --draw DIR PART PARTS         that part of the frames -> DIR/f/00000.jpg
     python studio/history_video.py SONG_DIR SEED OUT.mp4 --join DIR              frames + sound -> the film
     python studio/history_video.py SONG_DIR SEED SHEET.jpg --frames 1.0,4.2      stills (no voice needed), or --frames auto
-    CQ_KNOBS='{"story":"troy"}' forces the story. CQ_HISTORY_SCALE (.5 = 540 x 960), CQ_HISTORY_SPP.
+    CQ_KNOBS='{"story":"troy"}' forces the story. CQ_HISTORY_SCALE (.6 = 648 x 1152), CQ_HISTORY_SPP.
 
 Why: Dylan, 2026-12-23, on a reel of toy history with house music: "what if town could post some stuff like this too", and
 that some of the page's stories be "very focused on the music ... like it becomes important to the plot". So the song is IN the
@@ -19,7 +19,7 @@ import knobs as K
 import history_stories as H
 
 W, HT, FPS, SR = 1080, 1920, 30, 48000
-SCALE = float(os.environ.get('CQ_HISTORY_SCALE') or .5)
+SCALE = float(os.environ.get('CQ_HISTORY_SCALE') or .6)
 FREE = 'am_puck'                                 # Kokoro, when the paid voice does not come
 DROPS = {'talk': 17.09, 'wont-be-the-same-again': 27.64, 'fixation': 60.06, 'myth-of-sisyphus': 40.04, 'prologue': 69.28}                          # the downbeat where the song comes in, measured in its stems (drums and bass +10 dB, nobody sings for 6 s after it)
 QUIET_UNTIL = {'talk': 1.35}                     # the first note
@@ -55,7 +55,7 @@ def lay_out(story, per, read):
 
 # ---- the song as the horse's own sound -----------------------------------------------------------------------------------------
 # each bed: (drums+bass gain, their low-pass in Hz, the rest's gain, its low-pass, does the kick move things)
-BEDS = {'drop': (1.0, 0, 1.0, 0, 1.0), 'knock': (0, 0, .62, 2600, 0), 'wood': (.95, 260, .40, 900, .55), 'near': (.95, 950, .55, 2400, .85), 'loud': (1.0, 6500, .95, 9000, 1.0), 'hush': (0, 0, .30, 700, 0), 'far': (.42, 300, .22, 1200, .35), 'quiet': (0, 0, .5, 2000, 0), 'stop': (0, 0, 0, 0, 0)}
+BEDS = {'drop': (1.0, 0, 1.0, 0, 1.0), 'knock': (0, 0, 1.3, 2600, 0), 'wood': (.95, 260, .40, 900, .55), 'near': (.95, 950, .55, 2400, .85), 'loud': (1.0, 6500, .95, 9000, 1.0), 'hush': (0, 0, 1.0, 900, 0), 'far': (.42, 300, .22, 1200, .35), 'quiet': (0, 0, 1.4, 2600, 0), 'stop': (0, 0, 0, 0, 0)}
 
 
 def low(y, hz):
@@ -149,7 +149,7 @@ def groups(words):
         best = None
         for m in range(1 << max(0, len(c) - 1)):         # every way to cut the clause; the cheapest wins
             cuts = [0] + [k + 1 for k in range(len(c) - 1) if m >> k & 1] + [len(c)]; ps = [c[a:b] for a, b in zip(cuts, cuts[1:])]; cost = 0.0
-            for q in ps: n = len(' '.join(x['w'] for x in q)); cost += 1.0 + 9 * max(0, n - 17) + 6 * max(0, len(q) - 4) + (8 if all(pure(x) in WEAK for x in q) else 0) + (.7 if pure(q[-1]) in WEAK and q is not ps[-1] else 0) + (.7 if n < 7 and len(c) > 1 else 0) + .05 * abs(n - 12)
+            for q in ps: n = len(' '.join(x['w'] for x in q)); cost += 1.0 + 9 * max(0, n - 17) + 6 * max(0, len(q) - 4) + (8 if all(pure(x) in WEAK for x in q) else 0) + (1.1 if pure(q[-1]) in WEAK and q is not ps[-1] else 0) + (.7 if n < 7 and len(c) > 1 else 0) + .05 * abs(n - 12)
             if best is None or cost < best[0]: best = (cost, ps)
         for q in best[1]: out.append(dict(t=' '.join(x['w'] for x in q).upper().replace('…', '').rstrip('.,:'), t0=q[0]['t0'], t1=q[-1]['t1'], b=q[0]['b'], big=any(len(x['w'].strip('".,?!:…')) > 1 and x['w'].strip('".,?!:…').isupper() for x in q)))
     for a, b in zip(out, out[1:]): a['t1'] = b['t0'] if b['t0'] - a['t1'] < .45 else a['t1'] + .2
