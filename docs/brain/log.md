@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: `gags` verse **popup** (Full Ride 1:17): a pop-up book in 3D, a school that unfolds into a royal court, engine studio/gags_popup.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-23 (05:15): `import nightly` now refuses instead of starting the whole night.
 - 2026-12-23 (04:53, Dylan: "these are fine to post but let's not continue to make animated versions of the notes pages and instead prioritize other accounts"): **live**: the bakery verse (Fixation) on @close__quarters. The four finished `ride` videos post once each by hand (post_file.yml); #584 is closed and no more are made: no more animated formats for the four notes pages.
 - 2026-12-22 (night): `gags` verse **bakery** (Fixation 1:20): everyone and every word is dough, crust, icing or jam, engine studio/gags_bakery.py, a small 3D renderer on the CPU. `live: false` until Dylan has seen it. [[styles]]

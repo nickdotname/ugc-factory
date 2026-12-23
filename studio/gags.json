@@ -13,5 +13,8 @@
  ],
  "fixation": [
   {"key": "bakery", "live": true, "t0": 80.58, "t1": 92.40, "last": "dead", "engine": "bakery", "what": "a bakery in 3D: his heart is a loaf the baker tears, a snow globe of flour, the oven's teeth spell FEAR, KNUC KLES knead NEED into KNEAD into BREAD into HEAD, a pastry funeral, burnt DEAD"}
+ ],
+ "full-ride": [
+  {"key": "popup", "live": false, "t0": 77.6, "t1": 92.2, "last": "her", "engine": "popup", "what": "a pop-up book in 3D, lit from inside: a thermostat whose degrees are diplomas, a school of fish, a silly bus, a clock that springs off the wall, a shrine, a father on the phone, a queen, and a jester whose own small book the camera flies into"}
  ]
 }
