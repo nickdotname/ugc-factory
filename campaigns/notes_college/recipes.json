@@ -313,6 +313,20 @@
     "light",
     "dark"
    ]
+  },
+  "edit_college": {
+   "script": [
+    "college1",
+    "college2",
+    "college3",
+    "college4"
+   ],
+   "look": [
+    "mint",
+    "sky",
+    "tangerine",
+    "lilac"
+   ]
   }
  },
  "nightly": [
@@ -2445,6 +2459,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_edit_college_813752.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "edit_college",
+   "seed": 813752,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "caption": "roommate agreement",
+    "page": "college",
+    "t0": 150.5917,
+    "t1": 167.82503333333335,
+    "hit": 13.065
+   },
+   "knobs": {
+    "script": "college2",
+    "look": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2764,6 +2812,20 @@
    "mode": [
     "light",
     "dark"
+   ]
+  },
+  "edit_college": {
+   "script": [
+    "college1",
+    "college2",
+    "college3",
+    "college4"
+   ],
+   "look": [
+    "mint",
+    "sky",
+    "tangerine",
+    "lilac"
    ]
   }
  }
