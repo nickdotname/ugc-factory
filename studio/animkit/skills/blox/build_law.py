@@ -24,4 +24,7 @@ if __name__ == '__main__':
     if len(sys.argv) < 2: sys.exit('usage: build_law.py <spec.json> [--snap 1.5,3.2]')
     built = Path(sys.argv[1]).resolve().with_suffix('.page.html')
     built.write_text(page(), encoding='utf-8')
+    if '--folder' in sys.argv:                       # only the page and its files, for shoot.mjs
+        spec = anim.load_spec(Path(sys.argv[1]).resolve(), DEFAULTS); work = Path(sys.argv[1]).resolve().parent / '.work' / 'law'
+        anim.check_setup(True); anim.prepare(built, spec, float(spec.get('dur', 2.0)), work, True); sys.exit(print(work))
     anim.build(built, DEFAULTS, duration=lambda s: float(s.get('dur', 2.0)), three=True)
