@@ -37,7 +37,7 @@ def plan(song, seed, r, small=False):
     if os.environ.get('CQ_INSIDE'): way = os.environ['CQ_INSIDE'].split(',')
     n = len(way); hunt = K.pick('hunt', list(HUNT), r); kind = K.pick('words', ['hunt', 'hunt', 'home'], r); line = r.choice(LINES[kind]).format(x=HUNT[hunt])
     x = [grid[k + 1] - T * .28 for k in range(n + 1)]; x = [min(beats, key=lambda b: abs(b - v)) for v in x]                    # ways through, on beats; the first comes sooner
-    half = max(beats[1] - beats[0], min(beats, key=lambda b: abs(b - (x[-1] + T * .55)))); dur = half; home = dict(world='bedroom', pal=r.randrange(3), seed=seed % 9973, spot=r.randrange(3))
+    half = max(beats[1] - beats[0], min(beats, key=lambda b: abs(b - (x[-1] + T * .55)))); dur = round(half * FPS) / FPS; home = dict(world='bedroom', pal=r.randrange(3), seed=seed % 9973, spot=r.randrange(3))
     segs = [dict(home, t0=-(dur - x[n]), t1=x[0])] + [dict(world=w, pal=r.randrange(3), seed=seed % 9973 + 17 * (k + 1), t0=x[k], t1=x[k + 1], spot=r.randrange(3)) for k, w in enumerate(way)] + [dict(home, t0=x[n], t1=dur)]
     w, h, spp = (360, 640, 12) if small else (int(os.environ.get('CQ_IN_W', 720)), int(os.environ.get('CQ_IN_W', 720)) * 16 // 9, int(os.environ.get('CQ_IN_SPP', 20)))
     return dict(w=w, h=h, fps=FPS, spp=spp, dur=dur, beats=beats[:80], seed=seed % 9973, hunt=hunt, segs=segs, line=line, font=os.path.join(HERE, 'animkit', 'kit', 'fonts', 'none') and _font()), t0
@@ -61,8 +61,8 @@ class Finish:
 
     def frame(self, i, d):
         def rd(tag): x = cv2.imread(os.path.join(d, '%05d_%s.png' % (i, tag)), -1); return None if x is None else cv2.cvtColor(x, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
-        a, b = rd('a'), rd('b'); img = a[..., :3]
-        if b is not None: img = img * a[..., 3:] + (b[..., :3] * b[..., 3:]) * (1 - a[..., 3:])
+        img = np.zeros((self.P['h'], self.P['w'], 3), np.float32)
+        for x in [y for y in (rd('c'), rd('b'), rd('a')) if y is not None]: img = x[..., :3] * x[..., 3:] + img * (1 - x[..., 3:])       # the farthest world first, each seen through the hole in the one before
         img = cv2.resize(img, (W, H), interpolation=cv2.INTER_LANCZOS4); img = np.clip(img, 0, 1); soft = cv2.GaussianBlur(img, (0, 0), 1.4); img = img + .55 * (img - soft); small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hot = np.clip(small.max(-1, keepdims=True) - .72, 0, 1) * 2.4
         img = img + cv2.resize(cv2.GaussianBlur(small * hot, (0, 0), 14), (W, H)) * .55; img = img * self.vig + self.grain[i % 5]; s, c, al = self.text; img = img * (1 - s); img = img * (1 - al) + c * al; return (np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)
 

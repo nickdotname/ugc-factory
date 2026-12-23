@@ -47,7 +47,7 @@ class Leg:
     def cam(self, t):
         p, v = self.ev(t); a = min(1, (t - self.t0) / .7); b = min(1, (self.t1 - t) / .5); tgt = self.E + self.dir * 2.0 / self.s
         f = v.normalized().lerp((tgt - p).normalized(), .62 * smooth(a)).normalized(); e = .12; v1, v2 = self.ev(t - e)[1], self.ev(t + e)[1]
-        turn = (v1.normalized().cross(v2.normalized())).z / (2 * e); roll = max(-.42, min(.42, turn * .30)) * smooth(a) * smooth(b)
+        turn = (v1.normalized().cross(v2.normalized())).z / (2 * e); roll = max(-.3, min(.3, turn * .20)) * smooth(a) * smooth(b)
         right = f.cross(Vector((0, 0, 1))).normalized(); up = right.cross(f); q = Matrix((right, up, -f)).transposed().to_quaternion(); return p, q @ Quaternion((0, 0, 1), -roll), roll
 
 
@@ -84,54 +84,74 @@ def setup(P, seed):
     sc.view_settings.exposure = P.get('exposure', .35); sc.world = bpy.data.worlds.new('w'); cd = bpy.data.cameras.new('cam'); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_end = 300; cd.dof.use_dof = not os.environ.get('NODOF'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'; return sc, cam, cd
 
 
+def window_box(leg, p, q, half, w, h):
+    """Where the leg's far window is on screen from this camera: (x0, x1, y0, y1) in 0..1, and how near its nearest corner is. None when it is off screen."""
+    xs, ys, zs = [], [], []; R = Matrix.Rotation(-leg.yaw, 4, 'Z'); a = leg.size * .64
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            c = q.inverted() @ (leg.E + R @ Vector((sx * a, 0, sz * a)) - p); zs.append(-c.z)
+            if -c.z < .02: return (0, 1, 0, 1), min(zs)
+            xs.append(.5 + c.x / -c.z / (2 * half * w / h)); ys.append(.5 + c.y / -c.z / (2 * half))
+    b = (max(0, min(xs) - .02), min(1, max(xs) + .02), max(0, min(ys) - .02), min(1, max(ys) + .02))
+    return (None if b[1] - b[0] < .004 or b[3] - b[2] < .004 else b), min(zs)
+
+
 def main(plan, out):
-    P = json.load(open(plan)); fps = P['fps']; segs = P['segs']; n = int(round(P['dur'] * fps)); want = P.get('frames') or list(range(n)); bt = P['beats']; seen = {}; prev = None; D = P['dur']
+    P = json.load(open(plan)); fps = P['fps']; segs = P['segs']; D = P['dur']; n = int(round(D * fps)); want = P.get('frames') or list(range(n)); bt = P['beats']; seen = {}; legs = []
     def phase(t):
         if t <= bt[0]: return (t - bt[0]) / (bt[1] - bt[0])
         i = max(k for k, b in enumerate(bt) if b <= t); return i + (t - bt[i]) / ((bt[i + 1] - bt[i]) if i + 1 < len(bt) else bt[-1] - bt[-2])
     def beat(t): u = phase(t); return max(0.0, 1 - 2.2 * (u - math.floor(u)))
     for k, seg in enumerate(segs):
-        nxt = segs[k + 1]['world'] if k + 1 < len(segs) else segs[1]['world']; last = k == len(segs) - 1; back = D if last else 0      # the last leg is the first world again, D seconds earlier in its own time
-        t0 = seg['t0'] - back; t1 = segs[0]['t1'] if last else seg['t1']; lead = [f for f in want if not k == 0 and seg['t0'] - .85 <= f / fps < seg['t0']]; own = [f for f in want if seg['t0'] <= f / fps < seg['t1']]
-        sc, cam, cd = setup(P, P['seed'] + (0 if last else k)); W = kit.World(segs[0]['seed'] if last else seg['seed']); W.phase, W.beat = phase, beat; tic = time.time()
+        # The last leg is the first world again, D seconds earlier in its own time, so that its last frame is frame 0.
+        last = k == len(segs) - 1; back = D if last else 0; nxt = segs[1]['world'] if last else segs[k + 1]['world']; t0, t1 = seg['t0'] - back, segs[0]['t1'] if last else seg['t1']
+        jobs = [(f, f / fps - back, 0) for f in want if seg['t0'] <= f / fps < seg['t1']]
+        if k: jobs += [(f, f / fps - back, 1) for f in want if segs[k - 1]['t0'] <= f / fps < seg['t0']]                       # seen through the window from the world before
+        if k == 1: jobs += [(f, f / fps - D, 1) for f in want if f / fps >= segs[-1]['t0']]                                       # and from the bedroom at the very end
+        if k > 1: jobs += [(f, f / fps - back, 2) for f in want if seg['t0'] > segs[k - 1]['t0'] > f / fps >= segs[k - 1]['t0'] - 1.0]      # a window in a window, in the last second
+        sc, cam, cd = setup(P, P['seed'] + (0 if last else k)); W = kit.World(seg['seed']); W.phase, W.beat = phase, beat; tic = time.time()
         info = worlds.WORLDS[seg['world']](W, dict(pal=seg['pal'], font=P['font'], near=lambda t: leg.ev(t)[0].y)); g = W.group(); st = len(W.col.objects); hz, _ = worlds.HOSTS[nxt](W, W.portal_mat()); info['host_z'] = hz
-        leg = Leg(dict(seg, t0=t0, t1=t1), nxt, info, P); g.location = leg.foot; g.rotation_euler = (0, 0, -leg.yaw); g.scale = (leg.size,) * 3
+        leg = Leg(dict(seg, t0=t0, t1=t1), nxt, info, P); legs.append((leg, back)); g.location = leg.foot; g.rotation_euler = (0, 0, -leg.yaw); g.scale = (leg.size,) * 3
         for o in list(W.col.objects)[st:]:
             if o.parent is None: o.parent = g
-        spot = info['hides'][seg['spot'] % len(info['hides'])]; hid = worlds.hide(W, P['hunt'], spot[0], spot[1], spot[2] * 1.25); dart = paper_plane(W)
+        spot = info['hides'][seg['spot'] % len(info['hides'])]; worlds.hide(W, P['hunt'], spot[0], spot[1], spot[2] * 1.25); dart = paper_plane(W)
+        def own(L, t): p, q, r = L.cam(t); return p, q, r, L.scale(t)
         def pose(t):
-            """Camera in this world's space (t in this leg's time), with how small things are there."""
-            if t >= leg.t0 or prev is None: p, q, r = leg.cam(t); return p, q, r, leg.scale(t)
-            a = prev[0]; ta = t - leg.t0 + a.t1; p, q, r = a.cam(ta); return a.toB @ p, (Matrix.Rotation(a.yaw, 4, 'Z').to_quaternion() @ q), r, a.scale(ta) * a.s
-        fr = sorted(lead + own)
-        if fr:
-            F = lambda f: f / fps - back; f0, f1 = fr[0] - 1, fr[-1] + 1
-            def camrow(f): p, q, r, s = pose(F(f)); return [*p, *q]
+            """The camera in this world's space at this world's time, wherever it is: in here, or still one or two worlds back."""
+            j, tt = len(legs) - 1, t
+            while j > 0 and tt < legs[j][0].t0 - 1e-6: tt += legs[j][1]; j -= 1
+            p, q, r, s = own(legs[j][0], tt)
+            for a, _ in legs[j:-1]: p, q, s = a.toB @ p, Matrix.Rotation(a.yaw, 4, 'Z').to_quaternion() @ q, s * a.s
+            return p, q, r, s
+        jobs.sort(key=lambda x: x[1])
+        if jobs:
+            G = lambda t: int(round(t * fps)); g0, g1 = G(jobs[0][1]) - 1, G(jobs[-1][1]) + 1
+            def camrow(f): p, q, r, s = pose(f / fps); return [*p, *q]
             def dartrow(f):
-                t = F(f); p, q, r, s = pose(t); u = phase(t); T = min(abs(t - x) for x in ([leg.t1, leg.t0] if k else [leg.t1])); fl = smooth(1 - T / .42); sg = 1 if t < leg.t1 - .6 else 1
-                off = Vector((.20 * math.sin(u * PI_ / 4) + .55 * r, -.40 + .06 * math.sin(u * PI_ / 2), -LEAD)) * s; spin = TAU_ * smooth((t - leg.t1 + .55) / .5) if t < leg.t1 else 0
-                dq = Quaternion((1, 0, 0), -PI_ / 2) @ Quaternion((1, 0, 0), .16 + .05 * math.sin(u * PI_)) @ Quaternion((0, 0, 1), -.35 * r - .12 * math.sin(u * PI_ / 4)) @ Quaternion((0, 1, 0), 1.3 * r + .22 * math.sin(u * PI_ / 2) + spin)
-                return [*(p + q @ off), *(q @ dq), s * .72, s * .72, s * .72]
-            bake(cam, f0, f1, camrow, [('location', 3), ('rotation_quaternion', 4)]); bake(dart, f0, f1, dartrow, [('location', 3), ('rotation_quaternion', 4), ('scale', 3)])
-            by = {}
+                t = f / fps; p, q, r, s = pose(t); u = phase(t); c = min((leg.t1, leg.t0), key=lambda x: abs(t - x)); spin = TAU_ * smooth((t - c + .5) / 1.0) * (1 if int(c * 7) % 2 else -1)
+                off = Vector((.24 * math.sin(u * PI_ / 4) + .5 * r, -.50 + .07 * math.sin(u * PI_ / 2), -LEAD)) * s
+                dq = Quaternion((1, 0, 0), -PI_ / 2) @ Quaternion((1, 0, 0), .20 + .06 * math.sin(u * PI_)) @ Quaternion((0, 0, 1), -.35 * r - .14 * math.cos(u * PI_ / 4)) @ Quaternion((0, 1, 0), 1.3 * r + .28 * math.cos(u * PI_ / 4) + spin); z = s * .55
+                return [*(p + q @ off), *(q @ dq), z, z, z]
+            bake(cam, g0, g1, camrow, [('location', 3), ('rotation_quaternion', 4)]); bake(dart, g0, g1, dartrow, [('location', 3), ('rotation_quaternion', 4), ('scale', 3)]); by = {}
             for o, fn, l, r, s in W.moves: by.setdefault(o.name, (o, l, r, s, []))[4].append(fn)
             for o, l, r, s, fns in by.values():
                 def row(f):
-                    t = F(f); L, R, S = list(l), list(r), list(s)
+                    t = f / fps; L, R, S = list(l), list(r), list(s)
                     for fn in fns:
                         d = fn(t); L = list(d.get('loc', L)); R = list(d.get('rot', R)); L[0] += d.get('dx', 0); L[1] += d.get('dy', 0); L[2] += d.get('dz', 0); R[0] += d.get('rx', 0); R[1] += d.get('ry', 0); R[2] += d.get('rz', 0); q = d.get('sq', 1); S = [S[0] / math.sqrt(q), S[1] / math.sqrt(q), S[2] * q]
                     return [*L, *R, *S]
-                bake(o, f0, f1, row, [('location', 3), ('rotation_euler', 3), ('scale', 3)])
+                bake(o, g0, g1, row, [('location', 3), ('rotation_euler', 3), ('scale', 3)])
         print('built %s in %.1f s, %d things' % (seg['world'], time.time() - tic, len(W.col.objects)), flush=True)
-        for f in fr:
-            t = f / fps - back; p, q, r, s = pose(t); kick = max(0.0, 1 - min(abs(t - leg.t1), abs(t - leg.t0) if k else 9) / .45); fov = math.radians(FOV + 13 * smooth(kick)); cd.lens = 12 / math.tan(fov / 2)
-            for path, v in (('lens', cd.lens),): pass
-            cd.clip_start = max(.02 * s, abs(p.y) * 1.0) if f in lead else .03 * s; cd.dof.focus_distance = 4.6 * s; cd.dof.aperture_fstop = cd.lens * 1e-3 / (2 * .032 * s); sc.frame_set(f); tic = time.time(); tag = 'b' if f in lead else 'a'
-            sc.render.filepath = os.path.join(out, '%05d_%s.png' % (f, tag)); bpy.ops.render.render(write_still=True)
-            c = q.inverted() @ (Vector(spot[0]) + Vector((0, 0, .3)) - p); h = math.tan(fov / 2)
-            if c.z < -.4 and tag == 'a' and abs(c.x / -c.z) < h * P['w'] / P['h'] * .92 and abs(c.y / -c.z) < h * .8: seen.setdefault('%d %s' % (k, seg['world']), []).append(round(f / fps, 3))
+        for f, t, deep in jobs:
+            p, q, r, s = pose(t); edge = min(abs(f / fps - x['t1']) for x in segs[:-1]); fov = math.radians(FOV + 13 * smooth(1 - edge / .45)); half = math.tan(fov / 2); cd.lens = 12 / half; cd.clip_start = .03 * s; sc.render.use_border = False
+            if deep:                                                                                       # only the part of the picture the window covers, and nothing nearer than its glass
+                a, off = legs[-2]; ap, aq = (lambda M: (M @ p, Matrix.Rotation(-a.yaw, 4, 'Z').to_quaternion() @ q))(a.toB.inverted()); box, near = window_box(a, ap, aq, half, P['w'], P['h'])
+                if box is None: continue
+                cd.clip_start = max(.03 * s, near * a.s * .96); sc.render.use_border = True; sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = box
+            cd.dof.focus_distance = 3.4 * s; cd.dof.aperture_fstop = cd.lens * 1e-3 / (2 * .017 * s); sc.frame_set(G(t)); tic = time.time(); tag = 'abc'[deep]; sc.render.filepath = os.path.join(out, '%05d_%s.png' % (f, tag)); bpy.ops.render.render(write_still=True)
+            c = q.inverted() @ (Vector(spot[0]) + Vector((0, 0, .3)) - p)
+            if not deep and -7 < c.z < -.6 and abs(c.x / -c.z) < half * P['w'] / P['h'] * .92 and abs(c.y / -c.z) < half * .75: seen.setdefault('%d %s' % (k, seg['world']), []).append(round(f / fps, 3))
             print('@@done %d %s %.1f' % (f, tag, time.time() - tic), flush=True)
-        prev = (leg,)
         json.dump(seen, open(os.path.join(out, 'seen.json'), 'w'))
 
 
