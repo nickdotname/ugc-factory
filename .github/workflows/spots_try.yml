@@ -1,0 +1,42 @@
+# Samples of sonic.dancer's `spots` (studio/spots_video.py) for review. Runs only on pushes to spots-try that touch SPOTS_TRY; the videos go to
+# the anim-try-out branch (spots/). One job, one video after another.
+name: spots-try
+on:
+  push:
+    branches: [spots-try]
+    paths: [SPOTS_TRY]
+permissions:
+  contents: write
+concurrency: {group: spots-try}
+jobs:
+  spots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+      - name: render
+        run: |
+          nproc; mkdir -p out
+          while read place song seed window; do
+            [ -n "$place" ] || continue
+            CQ_KNOBS="{\"place\":\"$place\"}" CQ_WINDOW=$window timeout 2100 python -W ignore studio/spots_video.py studio/songs/$song $seed out/spots_$place.mp4 2>&1 | tee out/spots_$place.log | tail -12
+          done < SPOTS_TRY
+          ls -la out
+      - name: publish to anim-try-out
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --filter=blob:none --sparse --branch anim-try-out "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$RUNNER_TEMP/o" && (cd "$RUNNER_TEMP/o" && git sparse-checkout set spots)
+            mkdir -p "$RUNNER_TEMP/o/spots" && cp out/* "$RUNNER_TEMP/o/spots/"; (cd "$RUNNER_TEMP/o" && git add spots && git commit -qm "spots samples" && git push -q origin anim-try-out) && exit 0
+            sleep $((RANDOM % 20 + i * 4))
+          done; exit 1
