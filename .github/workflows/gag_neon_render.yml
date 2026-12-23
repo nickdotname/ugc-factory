@@ -1,0 +1,34 @@
+# One film, one job: draws the neon verse on the branch gag-neon-render and leaves it on gag-neon-out. Not for main.
+name: gag-neon-render
+on:
+  push:
+    branches: [gag-neon-render]
+concurrency: {group: gag-neon-render, cancel-in-progress: true}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: render
+        run: |
+          mkdir -p out; nproc; free -g | head -2; S=$(date +%s)
+          CQ_GAG_VERSE=neon timeout 1900 python studio/gags_video.py studio/songs/prologue 1 out/neon.mp4 2>&1 | tail -20
+          echo "render seconds $(( $(date +%s) - S ))" | tee out/time.txt; ls -la out
+      - name: publish to gag-neon-out
+        run: |
+          [ -s out/neon.mp4 ] || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch gag-neon-out "$U" o || { mkdir -p o && cd o && git init -q && git checkout -q -b gag-neon-out && git remote add origin "$U" && cd ..; }
+          cp out/* o/ && cd o && git add -A && git commit -qm "neon film" && git push -q origin gag-neon-out
