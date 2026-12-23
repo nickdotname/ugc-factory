@@ -357,7 +357,6 @@ targets:
   - campaign: psy_station     # studio/spirit_video.py (2026-12-20): the duo on their couch talk with a huge spirit face that has
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
                                 # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
-    retire: {being: [stone]}    # 2026-12-22: its eyes slide to the frame's edges in the close-ups (seen on a full render); back when that is fixed
     per_night: 2   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
     join: 95
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
@@ -521,10 +520,16 @@ targets:
     style: places
     # live 2026-12-22 (Dylan: "we can merge these all"): one of feel's two slots
     experiment: true
+    paused: true               # 2026-12-23: its slot to spots; what is booked still posts
     per_night: 1
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: crowd games (studio/crowd_video.py, 2026-12-22): pick a side, freeze, catch the wave, get low
     style: crowd             # live 2026-12-22 (Dylan: "def good to post"); more movement is being built
+    experiment: true
+    per_night: 1
+    join: 32
+  - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
+    style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true
     per_night: 1
     join: 32
@@ -1143,6 +1148,20 @@ targets:
     # studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
     per_night: 1
     join: 24
+  - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
+    style: turn               # way back when the song comes in (docs/brain/reviews/2026-12-23-fakeout.md). Paused until Dylan has seen the sample.
+    paused: true              # Script `sun`. One script is ONE video (nightly keeps a script off the page for 60 days): draw more before it runs
+    experiment: true          # nightly. ~10-20 min on a runner, no browser and no speech model (the reading is in studio/turn/reads).
+    per_night: 1
+    join: 45
+    dice: {script: {sun: 1}}
+  - campaign: toon_edits      # the same on math.explainer: script `slinky`
+    style: turn
+    paused: true              # until Dylan has seen the sample
+    experiment: true
+    per_night: 1
+    join: 45
+    dice: {script: {slinky: 1}}
   - campaign: museum_zoom     # @zoom.into.art
     style: zoom
     per_night: 0               # 2 until 2026-12-08: the games below take two of the page's three posts a day

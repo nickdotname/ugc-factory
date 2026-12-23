@@ -15,9 +15,10 @@ LATER = {'ascii', 'illusion', 'stare', 'hue', 'measure', 'lowpoly', 'town'}   # 
 ASKED = {'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'clones', 'rhymes', 'penletter', 'bytes', 'places', 'crowd', 'drain', 'pentip', 'boss', 'onenight', 'skit', 'receipt', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'flight', 'cane', 'hollow', 'spinodd', 'detail', 'math3d', 'portrait', 'touch', 'kickgame', 'memory', 'postcard', 'angle', 'depth', 'turing', 'ebru', 'marble', 'smoke', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'sides', 'strings', 'bauhaus', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'race2', 'fight', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot',
          'arcadetake', 'triptake', 'memorytake', 'onetake', 'blox', 'holo', 'mind', 'spirit', 'math', 'tubes', 'punch_her', 'punch_him', 'punch_date', 'punch_college'}         # their question is on frame 0 and the picture is choreographed to the beats: nothing to open with
 ASKED |= {'gags', 'clones', 'rhymes', 'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks', 'doubling'}      # 2026-12-22: moving on frame 0, one line, a bar line to wait for
-ASKED |= {'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
 ASKED |= {'insides'}      # 2026-12-22: the machine is running on frame 0
-NATIVE = {'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
+ASKED |= {'spots', 'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
+ASKED |= {'turn'}      # 2026-12-23: a fact told from frame 0
+NATIVE = {'peek', 'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
 
 
 def fresh(monkeypatch, forced=''):
