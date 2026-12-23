@@ -5,7 +5,7 @@ def log(s): print('%5.0f s  %s' % (time.time() - T0, s), flush=True); open('out/
 import librosa
 def f0(y, sr): y = librosa.resample(y, orig_sr=sr, target_sr=16000); f, v, _ = librosa.pyin(y, fmin=65, fmax=380, sr=16000); f = f[np.isfinite(f)]; return [int(np.percentile(f, p)) for p in (10, 50, 90)]
 def tidy(y, sr): k = np.nonzero(np.abs(y) > .012)[0]; return y[max(0, k[0] - int(.03 * sr)):k[-1] + int(.12 * sr)]
-NUM = {'1000': 'one thousand', '1,000': 'one thousand', '30': 'thirty', '15': 'fifteen', '110': 'one hundred and ten', '311': 'three hundred and eleven', '312': 'three hundred and twelve', '$11': 'eleven dollars', '$50': 'fifty dollars', '-$50': 'negative fifty dollars', '40': 'forty', '20': 'twenty', '29': 'twenty nine', '$50.25': 'fifty dollars and twenty five cents', '-$50.25': 'negative fifty dollars and twenty five cents', '2': 'two', '10': 'ten', '6': 'six'}
+NUM = {'1000': 'one thousand', '1,000': 'one thousand', '30': 'thirty', '15': 'fifteen', '110': 'one hundred and ten', '311': 'three hundred and eleven', '312': 'three hundred and twelve', '$11': 'eleven dollars', '$50': 'fifty dollars', '-$50': 'negative fifty dollars', '40': 'forty', '29': 'twenty nine', '12': 'twelve', '$600': 'six hundred dollars', '$650': 'six hundred and fifty dollars', '-$650': 'negative six hundred and fifty dollars', '1': 'one', '2': 'two', '10': 'ten', '6': 'six'}
 norm = lambda s: ''.join(c for c in ' '.join(NUM.get(w.strip('.,?!'), w) for w in s.lower().split()) if c.isalpha())
 try:
     L = json.load(open(os.environ.get('SCRIPT', 'day1.json')))
