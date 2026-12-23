@@ -68,3 +68,16 @@ def test_the_guessing_plays_never_name_the_painting():
     assert "guess = self.play in ('reveal', 'puzzle')" in src and "if i >= self.name_at and not guess:" in src
     for f in ("artplay", "artplay-reveal", "artplay-puzzle"):
         assert "name is at the end" not in (REPO / "campaigns" / "museum_zoom" / "captions" / (f + ".txt")).read_text(encoding="utf-8")
+
+
+def test_the_picture_fills_the_phone_and_is_a_painting():
+    """2026-12-22: it hung in a small frame on a flat wall, and a bronze Buddha went out as "the same painting"."""
+    np = pytest.importorskip("numpy"); pytest.importorskip("cv2"); pytest.importorskip("librosa")
+    sys.path.insert(0, str(STUDIO)); sys.path.insert(0, str(STUDIO / "mathviz"))
+    import artplay_video as A
+    pic = np.full((600, 500, 3), 90, np.uint8); pic[200:300, 380:440] = np.random.default_rng(1).integers(0, 255, (100, 60, 3), dtype=np.uint8)
+    out = A.cover(pic, A.W, A.H); assert out.shape == (A.H, A.W, 3) and out.std() > 5          # the crop keeps the busy part, right of the middle
+    assert A.is_painting({"kind": "oil on canvas"}) and A.is_painting({"kind": "painting"})
+    assert not A.is_painting({"kind": "bronze"}) and not A.is_painting({"kind": None})
+    a, b = np.zeros((90, 60, 3), np.uint8), np.full((90, 60, 3), 200, np.uint8)
+    assert A.Video.wipe(a, b, 0) is a and A.Video.wipe(a, b, 1) is b and 0 < A.Video.wipe(a, b, .5).mean() < 200
