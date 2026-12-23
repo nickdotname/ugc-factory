@@ -3452,6 +3452,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01-s02_onenight_997623.mp4",
+   "song": "notta-problem",
+   "section": "s01-s02",
+   "style": "onenight",
+   "seed": 997623,
+   "window": [
+    25.72,
+    67.67
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 67.67,
+    "trial": true
+   },
+   "knobs": {
+    "choice": "hour",
+    "duo": "santa",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.5,
+    "bass": 0.21,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "menu": {
