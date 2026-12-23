@@ -408,3 +408,7 @@ On branch drops-out
 Your branch is up to date with 'origin/drops-out'.
 
 nothing to commit, working tree clean
+On branch drops-out
+Your branch is up to date with 'origin/drops-out'.
+
+nothing to commit, working tree clean
