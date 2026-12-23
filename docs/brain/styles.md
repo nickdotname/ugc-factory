@@ -732,6 +732,15 @@ size. "FIND IT BEFORE IT LOOPS".
 - After screenshots Dylan sent (@looppuzzle, @mglitchlab). Those add "comment the square"; **ours has no such line**
   (CLAUDE.md: no engagement bait). Changing that is the operators' call, not a renderer tweak.
 - Knobs: `kind` (the subject), `field` (wave, swirl, rows, scatter: the starting angles), `palette`.
+- **`level`** (2026-12-23, Dylan: "everyone's saying 8bit tests off the beat is too easy haha"; `three` at 0 in nightly.yaml `dice:` until he
+  has seen the samples). `one` is every look as it was, frame for frame. `three` puts LEVEL 1, 2, 3 in one video, for every kind: 80, 99, 130
+  cells (people 80, 90, 100), changing on bar lines, the odd one more than 90 of the 360 canvas pixels from where it was. From level 2
+  each cell moves on its own beats of the bar, so nothing stands still; level 3 adds each kind's distraction (bars: changing
+  heights and colours; dials: quicker, shorter turns and changing colours; moonwalk: two speeds; nod: swaying and hopping).
+  - `bars`: half a beat, a quarter beat, then 3 frames (100 ms) late. People need about 33 ms to tell one element is out of step in
+    a crowd that keeps changing (Guttman, Gilroy and Blake 2006, PMC1866300), one frame here; three frames is three times that. Not tried
+    on real viewers yet: the numbers decide. The others hang at the top for different times, so a paused frame does not show it.
+  - To turn it on: `level: {one: 2, three: 1}` and `bars: 1`; bars then always come with levels, since one late bar alone is the easy one.
 - Captions: `campaigns/pixel_tests/captions/oddone.txt` (a style bank beats the campaign's `captions.txt`, which the tests keep).
 
 ## kickgame (8bit.tests; 2026-12-20, target paused until Dylan has seen the samples)
