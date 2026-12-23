@@ -374,7 +374,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: track
     experiment: true
-    per_night: 3   # 2026-12-22: one slot to under. Was 4   : 2026-12-21 experiments: winning 8.78x (1,764 vs 201, n=5; all six posts 12-18..12-20 1,644-3,414): +1, posts_per_day 8 -> 9. 3 from 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
+    per_night: 2   # 2026-12-22: one slot to under. Was 4   : 2026-12-21 experiments: winning 8.78x (1,764 vs 201, n=5; all six posts 12-18..12-20 1,644-3,414): +1, posts_per_day 8 -> 9. 3 from 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
     join: 20
   - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -718,8 +718,8 @@ targets:
     # (the same-subject hold counted the page's other styles; fixed per style in src/cli.py the same day). Marble, smoke
     # and strings retired the same day (never over 233); two of their three slots come here: rings 4, circle 1.
     # 2026-12-21 review: circle 187 median (n=13, 2 over 600) leaves too; its slot goes back to the pour (fluid, below).
-    mix: {scene: {rings: 2}}
-    per_night: 2   # 2026-12-21: 5 -> 4 (rings only). 3 -> 5 the same morning (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
+    mix: {scene: {rings: 1}}
+    per_night: 1   # 2026-12-21: 5 -> 4 (rings only). 3 -> 5 the same morning (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
