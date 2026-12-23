@@ -11,6 +11,7 @@ static inline float cl(float x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
 static inline float mx(float a, float b) { return a > b ? a : b; }
 static inline float mn(float a, float b) { return a < b ? a : b; }
 static inline float H(int i, int j, int k) { unsigned h = (unsigned)i * 374761393u + (unsigned)j * 668265263u + (unsigned)k * 2246822519u; h = (h ^ (h >> 13)) * 1274126177u; h ^= h >> 16; return (h & 0xffffff) / 16777216.f; }
+static inline float soft(float x, float y, int k) { int i = floorf(x), j = floorf(y); float a = x - i, b = y - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); return (H(i, j, k) * (1 - a) + H(i + 1, j, k) * a) * (1 - b) + (H(i, j + 1, k) * (1 - a) + H(i + 1, j + 1, k) * a) * b; }
 static inline void wave(float x, float y, float t, float *a, float *b) {
   *a = cosf(x * .31f + y * .17f + t * 1.1f) * .31f + cosf(x * .83f - y * .54f + t * 1.7f) * .5f + cosf(-x * 1.7f + y * 1.9f + t * 2.3f) * .55f;
   *b = cosf(y * .37f - x * .11f + t * .9f) * .37f + cosf(y * .92f + x * .61f - t * 1.4f) * .5f + cosf(y * 2.1f + x * 1.3f + t * 2.6f) * .55f; }
@@ -35,7 +36,7 @@ void look(float *img, float *Z, int W, int Hh, const double *eye, const double *
     float gx0 = x - x0, gy0 = y - y0, e = -9; int i = floorf(gx0), j = floorf(gy0);
     if (i >= 0 && i < ew - 1 && j >= 0 && j < eh - 1) { float fx = gx0 - i, fy = gy0 - j; const float *E = edge + j * ew + i; e = (E[0] * (1 - fx) + E[1] * fx) * (1 - fy) + (E[ew] * (1 - fx) + E[ew + 1] * fx) * fy; }
     if (e <= 0) {                                         // the bank: grass and what flowers in it, a path between, a rim of stones
-      float far = cl((.9f - foot) / .7f), n = .5f + .25f * sinf(x * .21f + 1.7f * sinf(y * .13f)) + .25f * sinf(y * .37f + x * .11f); c = mix(P[GRASS1], P[GRASS2], n);
+      float far = cl((.9f - foot) / .7f), n = .50f * soft(x * .021f + y * .008f, y * .023f, 31) + .30f * soft(x * .071f, y * .063f - x * .02f, 32) + .20f * soft(x * .23f, y * .19f, 33); n = cl(.5f + (n - .5f) * 1.9f); c = mix(P[GRASS1], P[GRASS2], n);
       float bl = H(floorf(x * 7 + sinf(y * 3)), floorf(y * 3.1f), 1), b2 = H(floorf(x * 15), floorf(y * 6 + x), 11); c = mul(c, 1 + far * (.40f * bl + .22f * b2 - .31f));
       if (far > 0 && fabsf(x) > 2.9f) { int gx = floorf(x / 1.7f), gy = floorf(y / 1.7f); float w = H(gx, gy, 5); if (w > .62f) { float rx = x - (gx + .3f + .4f * H(gx, gy, 6)) * 1.7f, ry = y - (gy + .3f + .4f * H(gx, gy, 7)) * 1.7f, s = hypotf(rx, ry), an = atan2f(ry, rx), pe = .15f + .07f * cosf(an * 5); if (s < pe) c = mix(c, mul(P[s > .055f ? FL1 + (int)(w * 97) % 3 : FL2], s > .055f ? 1 : 1.2f), far); else if (s < pe + .12f) c = mul(c, 1 - .3f * far); } }
       if (fabsf(x) < 2.9f && y > -80) { int gy = floorf(y / 2.7f); float rx = (x - .35f * sinf(gy * 2.1f)) / 1.75f, ry = (y - (gy + .5f) * 2.7f) / 1.12f, s = rx * rx * rx * rx + ry * ry * ry * ry;
@@ -65,7 +66,8 @@ void look(float *img, float *Z, int W, int Hh, const double *eye, const double *
             float m = cl((rad - w) / foot + .5f), h2 = H(rr, s, 5), w1 = w / rad, l = .84f + .32f * h2 + .34f * (oy * .6f - ox * .6f) / rad * w1 * w1, vein = mx(0, 1 - fabsf(sinf(an * 5.5f)) * w1 * 9 / (1 + foot * 25)); v3 col = mul(mix(P[PAD1], P[PAD2], h2), l); if (h2 > .93f) col = mix(col, V(.55f, .16f, .10f), .5f); col = mix(col, P[PADL], cl(.40f * vein + (w1 > .90f ? .5f : 0) + .8f * expf(-z / 5)));
             pc = col; cover = m; bestk = kk; } }
         c = mul(c, 1 - .5f * shade); }
-      if (tiny > 0) { int rr = jr < 0 ? 0 : jr >= R ? R - 1 : jr, s = floorf(gx0 - .5f * (rr & 1) + .5f); s = s < 0 ? 0 : s >= C ? C - 1 : s; float z = now - born[rr * C + s], m = z > 0 ? .90f * mn(1, z / 4) : 0, h2 = .30f + .5f * H(rr, s, 5) * mx(0, 1.5f - foot) + .16f * sinf(x * .13f + y * .09f) + .10f * sinf(x * .31f - y * .23f); v3 col = mix(mix(P[PAD1], P[PAD2], cl(h2)), P[PADL], z > 0 ? .9f * expf(-z / 5) : 0); pc = mix(pc, col, tiny); cover = cover * (1 - tiny) + m * tiny; }
+      if (tiny > 0) { int rr = jr < 0 ? 0 : jr >= R ? R - 1 : jr, s = floorf(gx0 - .5f * (rr & 1) + .5f); s = s < 0 ? 0 : s >= C ? C - 1 : s; float z = now - born[rr * C + s], m = z > 0 ? .94f * mn(1, z / 4) : 0, h2 = .16f + .5f * H(rr, s, 5) * mx(0, 1.5f - foot) + .16f * sinf(x * .13f + y * .09f) + .10f * sinf(x * .31f - y * .23f); v3 col = mix(mix(P[PAD1], P[PAD2], cl(h2)), P[PADL], z > 0 ? .9f * expf(-z / 5) : 0); pc = mix(pc, col, tiny); cover = cover * (1 - tiny) + m * tiny; }
       c = mix(c, mul(had(pc, P[LIGHT]), 1 + .30f * k1 * k1 * k1), cover); }
-    c = mix(c, P[HOR], 1 - expf(-powf(d / 1500.f, 1.5f))); o[0] = c.x; o[1] = c.y; o[2] = c.z; }
+    float cs = sinf(x * .013f + t * .55f + 1.2f * sinf(y * .011f)) + .7f * sinf(y * .017f - x * .009f + t * .32f) + .35f * sinf(x * .041f + y * .033f + t * .6f); c = mul(c, 1 - .30f * cl((cs - .25f) * 1.5f) * cl(d / 90 - .3f));      // clouds go over
+    c = mix(c, P[HOR], 1 - expf(-powf(d / 3200.f, 1.5f))); o[0] = c.x; o[1] = c.y; o[2] = c.z; }
 }
