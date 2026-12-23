@@ -6,7 +6,7 @@ eye with a principal point of its own, once a pixel, then four times wherever an
 import math
 import numpy as np, numba as nb
 
-PLAIN, DOMINO, TOWER, COINS, CASH, WOOD, WALL = 0, 1, 2, 3, 4, 5, 6      # (a domino's kind is 100 + its number)
+PLAIN, DOMINO, TOWER, COINS, CASH, WOOD, WALL, CUBES = 0, 1, 2, 3, 4, 5, 6, 7      # (CUBES 7: made of twos, 8: of threes; a domino's kind is 100 + its number)
 COIN, COIN_H = .01905, .00152                    # a cent: 19.05 mm across, 1.52 mm thick (US Mint, coin specifications)
 
 
@@ -206,6 +206,18 @@ def _seen(ox, oy, oz, dx, dy, dz, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, 
                 if .22 < a_ < .78 and .28 < b_ < .80:
                     if .27 < a_ < .73 and .33 < b_ < .75 and abs(a_ - .5) > .02: c0, c1, c2 = .10, .17, .24; shine = 1.0
                     else: c0 = c1 = c2 = .95
+            elif Bk[who] == CUBES or Bk[who] == CUBES + 1:                           # blocks 1 long: each its own tone and joints, and the seams of the copies it was made from
+                f_ = t * px / max(.08, abs(dx * nx + dy * ny + dz * nz)); m_ = 2 if Bk[who] == CUBES else 3; g_ = 1.0; hs = 0.0; near = min(1.0, max(0.0, .30 / f_ - .55))
+                for k in range(3):
+                    if k == face: continue
+                    q = (L0 + 1) * B[who, 12] if k == 0 else (L1 + 1) * B[who, 13] if k == 1 else (L2 + 1) * B[who, 14]; w = 2 * B[who, 12 + k]; e = abs(q - math.floor(q + .5)); g_ *= 1 - .50 * near * min(1.0, max(0.0, 1.25 - (e - .018) / (.8 * f_)))
+                    hs = hs * 7.13 + (math.floor(q) % (10 if m_ == 2 else 9)) * 12.9898 + 3.1; b = w
+                    for _ in range(3):
+                        b /= m_
+                        if b < 2.5 or b < 9 * f_: break
+                        e = abs(q / b - math.floor(q / b + .5)) * b; g_ *= 1 - .26 * max(0.0, 1 - e / (1.1 * f_ + .03))
+                    if near > 0 and k == 2: e = q - math.floor(q); g_ *= 1 + near * (.10 if e > .90 else -.05 if e < .10 else 0.0)
+                h_ = math.sin(hs + face * 5.3) * 43758.5453; h_ -= math.floor(h_); g_ *= 1 + .26 * (h_ - .5) * min(1.0, max(0.0, .5 / f_)); c0 *= g_; c1 *= g_; c2 *= g_; shine = .22
             elif Bk[who] == TOWER and face != 2:                                    # five floors of glass
                 u = (L1 if face == 0 else L0) * 7; v = (L2 * .5 + .5) * 5; fu, fv = u - math.floor(u), v - math.floor(v); far = min(1.0, max(0.0, (3.0 / (t * px) - 1.2) / 4))
                 pane = (.12 < fu < .88 and .22 < fv < .86); rn = math.sin(math.floor(u) * 91.7 + math.floor(v) * 47.3 + who * 13.1) * 43758.5; rn -= math.floor(rn)
