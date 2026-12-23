@@ -235,7 +235,7 @@ def stage(samples=8, scale=100, threads=0):
     s = bpy.context.scene
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
     s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = samples; c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'
-    for k, v in dict(denoising_quality='FAST', denoising_prefilter='FAST', denoising_input_passes='RGB_ALBEDO_NORMAL', max_bounces=1, diffuse_bounces=1, glossy_bounces=0, transmission_bounces=0, use_light_tree=False, use_adaptive_sampling=False, seed=1).items():
+    for k, v in dict(denoising_quality='FAST', denoising_prefilter='FAST', denoising_input_passes='RGB_ALBEDO_NORMAL', max_bounces=0, diffuse_bounces=0, glossy_bounces=0, transmission_bounces=0, use_light_tree=False, use_adaptive_sampling=False, seed=1).items():
         try: setattr(c, k, v)
         except Exception as e: print('cycles', k, e)
     r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage = W, H, scale; r.use_persistent_data = True; r.image_settings.file_format = 'JPEG'; r.image_settings.quality = 96
