@@ -1,0 +1,23 @@
+ ok mind-anesthesia    62f1d8593e52 narrator n 39  heard 0.99  0.31 s/word  hole 0.16  -16.0 dB  
+ ok mind-anesthesia    f3f56aa87e7e narrator n 42  heard 1.00  0.27 s/word  hole 0.16  -14.8 dB  
+ ok mind-anesthesia    20868d512c5e narrator n 41  heard 0.99  0.30 s/word  hole 0.30  -15.4 dB  
+ ok mind-anesthesia    d1f9ecb345d2 narrator n 14  heard 0.97  0.31 s/word  hole 0.12  -15.8 dB    | Since 1846: surgery without feeling it. Next in the series: a panic attack, explained.  | Since 1846, surgery without feeling it, next in a series, a panic attack, explained.
+ ok mind-dejavu        b988c06736d3 narrator n 38  heard 0.99  0.29 s/word  hole 0.28  -15.3 dB  
+ ok mind-dejavu        29a6609b3548 narrator n 37  heard 0.97  0.26 s/word  hole 0.36  -15.9 dB    | I know this vs I remember this. Déjà vu: knowing with no memory behind it. Surgeons can trigger it with a tiny current. In some epilepsy it's the warning sign. So why did this street feel known?  | I know this versus I remember this. Deja vu, knowing with no memory behind it, surgeons can trigger it with a tiny current. In some epilepsy, it's the warning sign. So why did the street feel known?
+ ok mind-dejavu        918cc68cee19 narrator n 41  heard 1.00  0.28 s/word  hole 0.38  -15.7 dB  
+ ok mind-dejavu        74cc5e453098 narrator n 35  heard 1.00  0.27 s/word  hole 0.20  -14.9 dB  
+ ok mind-flow          fe1560217bce narrator n 41  heard 1.00  0.28 s/word  hole 0.34  -15.6 dB  
+ ok mind-flow          9094c62571d2 narrator n 34  heard 0.99  0.31 s/word  hole 0.26  -15.8 dB  
+ ok mind-flow          8403c7ea0320 narrator n 38  heard 0.97  0.29 s/word  hole 0.32  -15.1 dB    | In a lab flow task, the fear centre calmed. One theory: the planner takes a break. You stop noticing the room. 1:30 AM. Your friend walks in. It's 1:30? Felt like 20 minutes. Then a notification. Flow breaks.  | and a lab flow task with the fear center calmed. One theory, the planner takes a break. You stop noticing the room, 1.30 a.m. Your friend walks in, it's 1.30, felt like 20 minutes. Then a notification, flow breaks.
+ ok mind-flow          a7c300308428 narrator n 32  heard 0.98  0.26 s/word  hole 0.22  -16.1 dB    | You can't force flow, but you can set it up. Clear goal, fast feedback, just a bit too hard. 2 AM. The beat is done. Next in the series: what anaesthesia does.  | You can't force flow, but you can set it up. Clear goal, fast speed back, just a bit too hard. 2 a.m., the beat is done. Next in the series, What Anesthesia Does.
+ ok mind-paralysis     a73a9aa13446 narrator n 40  heard 0.99  0.26 s/word  hole 0.36  -16.0 dB  
+ ok mind-paralysis     e659bde33db8 narrator n 38  heard 1.00  0.26 s/word  hole 0.16  -16.0 dB  
+ ok mind-paralysis     b4fcf0cd7e58 narrator n 39  heard 1.00  0.26 s/word  hole 0.36  -16.0 dB  
+ ok mind-paralysis     bb46a312b433 narrator n 38  heard 1.00  0.29 s/word  hole 0.18  -15.4 dB  
+ ok mind-paralysis     d02826f89be3 narrator n  8  heard 0.96  0.25 s/word  hole 0.10  -15.5 dB    | Next in the series: what déjà vu is.  | Next in the series, what deja vu is.
+ ok mind-sleepdep      05cc9ac458be narrator n 42  heard 1.00  0.31 s/word  hole 0.30  -16.1 dB  
+ ok mind-sleepdep      0a61f2f544ac narrator n 42  heard 0.99  0.29 s/word  hole 0.26  -15.4 dB  
+ ok mind-sleepdep      991997e706b9 narrator n 42  heard 0.99  0.31 s/word  hole 0.36  -15.7 dB  
+ ok mind-sleepdep      d6e0438a58d7 narrator n 42  heard 1.00  0.30 s/word  hole 0.22  -15.8 dB  
+ ok mind-sleepdep      4b87dd6489ed narrator n  9  heard 1.00  0.27 s/word  hole 0.30  -15.5 dB  
+0 to look at
