@@ -54,14 +54,14 @@ jobs:
             studio/requirements.txt
 
       - name: Install ffmpeg and fonts
-        run: |
-          # espeak-ng: the fallback G2P of Kokoro, the narrator (studio/voice.py)
-          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng
+        # espeak-ng: the fallback G2P of Kokoro, the narrator (studio/voice.py). EGL + Mesa: studio/gl.py draws real shaders
+        # off-screen (llvmpipe, no GPU) and bpy's Workbench needs them too.
+        uses: ./.github/actions/apt
+        with:
+          packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri
 
       - name: Install dependencies
         run: |
-          # EGL + Mesa: studio/gl.py draws real shaders off-screen (llvmpipe, no GPU) and bpy's Workbench needs them too.
-          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
           pip install -q -r requirements.txt -r studio/requirements.txt
 
       # U²-Netp (studio/salient.py, ascii.cinema.tty's subject masks): 4.6 MB from rembg's GitHub release, kept between runs

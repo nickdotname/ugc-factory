@@ -165,10 +165,4 @@ jobs:
           git config user.name  "ugc-factory"
           git config user.email "ugc-factory@users.noreply.github.com"
           git commit -q -m "ingest: clear inbox for $CAMPAIGN/$CREATIVE [skip ci]"
-          for attempt in 1 2 3 4 5 6; do
-            git push -q && exit 0
-            git pull -q --rebase
-            sleep $(( (RANDOM % 6) + 2 ))
-          done
-          echo "::error::Could not remove the ingested files from the repo."
-          exit 1
+          bash scripts/push_retry.sh
