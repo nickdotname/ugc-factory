@@ -62,7 +62,7 @@ accounts:
   names: [zoom_ig]
 
 posting:
-  posts_per_day: 4 # 2026-12-22: spot off (median 41, n=7). Before: 2026-12-22 experiments: + 1 artplay (winning 1.72x, n=10). 2026-12-16: + 1 spot (spot the difference; Dylan saw the sample).            # 2 until 2026-12-08: one dive (zoom) and two games (artplay) a day; selection.style_quota
+  posts_per_day: 2 # 2026-12-23 (Dylan): one lyric film, one painting game. Was 4. 2026-12-22: spot off (median 41, n=7). Before: 2026-12-22 experiments: + 1 artplay (winning 1.72x, n=10). 2026-12-16: + 1 spot (spot the difference; Dylan saw the sample).            # 2 until 2026-12-08: one dive (zoom) and two games (artplay) a day; selection.style_quota
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10
@@ -168,7 +168,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
-  style_quota: {artplay: 2, seek: 1, detail: 1}   # 2026-12-22 new formats live (Dylan). 2026-12-08; spot 2026-12-16
+  style_quota: {gags: 1, artplay: 1}   # 2026-12-23: the lyric films moved here.   # 2026-12-22 new formats live (Dylan). 2026-12-08; spot 2026-12-16
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
