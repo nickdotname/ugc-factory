@@ -14,7 +14,7 @@ lay = lambda st: V.lay_out(st, PER, lambda i, t: V.guess(t))
 def test_a_story_is_whole(st):
     s = H.STORIES[st]; assert s['title'].startswith('What if') and s['true'] and len(s['beats']) >= 8 and s['song'] in V.DROPS
     assert os.path.isdir(os.path.join(REPO, 'studio', 'songs', s['song'])); assert all(b[2]['bed'] in V.BEDS for b in s['beats'])
-    assert sum(bool(b[2].get('drop') or b[2].get('dropword')) for b in s['beats']) == 1; assert 18 <= lay(st)['dur'] <= 34
+    assert sum(bool(b[2].get('drop') or b[2].get('dropword')) for b in s['beats']) == 1; assert 18 <= lay(st)["dur"] <= 38
 
 
 @pytest.mark.parametrize('st', sorted(H.STORIES))

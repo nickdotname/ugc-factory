@@ -18,29 +18,6 @@ def doors(g, x, y, w=3.8, h=5.4):
         t = np.linspace(0, TAU, 30); g.add(tube(np.stack([x + sd * .32 + .17 * np.cos(t), y - .38 + 0 * t, 2.15 + .17 * np.sin(t)], 1), .035, 8, cap=False), 'gold', GOLD)
 
 
-class Hook(Shot):
-    """Outside the gate at dusk: the horse thumps, the captain tells you."""
-    big = 1.0; talker = True
-    def build(s):
-        s.light(); ground(); g = Geo(); troy_front(g); g.obj('city'); s.h = Horse(); s.fires = Fires([(-3.0, 2.0, 0), (3.6, .2, 0)], light=140)
-        s.beams = Beams([(-4.4, 12, 9), (4.6, 12, 9)], ['#ffcf8a', '#7fe0e8'], 30, 2.6)
-        if s.talker: s.cap = captain(); s.cr = Crowd(greeks(), box_spots(64, -6.5, 7.5, -1.2, 7.8, seed=4, avoid=((-2.8, 5.8, 2.2, 7.2), (-3.4, -2.6, 1.4, 2.6), (3.2, 4.0, -.4, .8))), face=(1.2, 4.4))
-        else: s.cr = None
-        pr = Geo(); crate(pr, 1.55, -3.0, .35); amphora(pr, 2.35, -2.3, 1.9); amphora(pr, -2.5, -2.4, 1.7, '#17808a', '#f3e6c8'); pr.obj('props')
-        s.dust = Dust(26, '#e0b27c', .16)
-    def light(s): sky(DUSK, 1.0, light=.75); lamp('SUN', (-6, -3.2, 4), (0, 0, 1.5), '#ffbf78', 4.6, .03); lamp('AREA', (6, -6, 5), (0, 0, 3), '#5fc0d8', 520, 5)
-    def horse(s): return T(1.35, 4.5, 0) @ R('z', .55)
-    def frame(s, t, u):
-        k = s.k; s.h.frame(s.horse() @ S(s.big, s.big, s.big * (1 + .012 * k)), k, eyes=.10 + .35 * k); s.fires.frame(s.t, .25 + .75 * k); s.beams.frame(s.beat, k, .30, .22)
-        if s.cr: s.cr.frame(s.beat, 1.0, up=.9)
-        ph = (s.beat % 1); s.dust.frame([(1.3 + 3.6 * math.cos(a) * (1 + ph * .5), 4.4 + 2.6 * math.sin(a) * (1 + ph * .5), .15 + ph * .35, (.35 + ph * .6) * max(0, 1 - ph)) for a in np.linspace(0, TAU, 26, endpoint=False)])
-        if s.talker:
-            w = s.said('SPEAKER', 1.3); q = back((s.t - w + .12) / .22) if s.t > w - .12 else 0; o = ease(t / .5)
-            L = np.array([-.55, -.30, .60]); L = mix(L, np.array([-.72, -.05, 1.28]), q); Rr = mix(np.array([.50, -.40, .85]), np.array([.72, .05, 1.36]), q); mo = s.talk(.75, .55); mo = (max(mo[0], .9 * q * (s.t < w + .5)), mo[1], .8)
-            s.cap.pose(-.74, -3.75, z=.05 * s.nod(), yaw=.16 - .12 * q, tilt=.05 * math.sin(s.beat * math.pi) - .05 * q, lean=-.06 * q, squash=1 - .05 * s.nod() + .05 * q, hy=mix(.35 * (1 - o), 0, q), hp=-.05 - .10 * q, hr=.06 * math.sin(s.beat * math.pi), L=L, R_=Rr, hl='open', hr_='open' if q > .1 else 'point', look=(.5 * (1 - o), .1), lid=mix(.72, .98, q) * s.blink(.3), low=.25, brow=mix(.35, 1.1, q) + .3 * mo[0], mouth=mo, t=s.t, blow=.35 + .25 * k)
-        e = ease(u); s.cam((.42 - .45 * e, -7.75 + .45 * e, 1.12 + .10 * e), (.02, 0, 2.95 + .1 * e), 27, focus=(-.8, -4.2, 1.5) if s.talker else (.6, 1, 2), f=2.6, shake=.5 * k)
-
-
 class Knock(Shot):
     """Ten years at a shut door: a knock a beat, and his beard keeps the time."""
     def build(s):
@@ -234,17 +211,27 @@ class Morning(Shot):
         s.cam((.35, -6.0 + .4 * u, 1.35), (.05, 0, 2.0), 27, focus=(-.35, -2.1, 1.5), f=2.4, shake=2.2 * hit)
 
 
-class Bigger(Hook):
-    """The first picture again, with more horse in it."""
-    big = 1.75; talker = False
-    def light(s): sky(DUSK, 1.0, light=.75); lamp('SUN', (-6, -3.2, 4), (0, 0, 1.5), '#ffbf78', 4.6, .03); lamp('AREA', (6, -6, 5), (0, 0, 3), '#5fc0d8', 520, 5)
-    def horse(s): return T(2.6, 6.2 + 1.2 * (1 - ease(s.u * 1.6)), 0) @ R('z', .55)
+class Hook(Night):
+    """The payoff first: both armies, one party, the horse as big as the city. The captain asks you the question."""
+    last = False
+    def build(s):
+        s.city(); lamp('AREA', (-3.4, -8.6, 4.4), (-.7, -3.7, 1.4), '#ffd8b0', 430, 2.6); s.rim = lamp('AREA', (3.6, -1.4, 3.6), (-.7, -3.7, 1.7), '#5fe0ee', 420, 1.8); lamp('SUN', (-4, -5, 7), (0, 0, 0), '#8fc8f0', 1.1, .05); lamp('AREA', (0, -3, 9), (0, 5, 3), '#ffc890', 1500, 6); s.h = Horse(); s.cap = captain(); s.sp = Speakers(); g = Geo()
+        for sd, x in ((-1, -5.0), (1, 6.3)):
+            for j in range(2): g.add(rbox(2.5, 1.5, 2.1, .10), 'wood', '#8a5428', T(x, 6.2, 1.05 + 2.12 * j)); M = T(x, 5.02, 1.05 + 2.12 * j) @ R('x', math.pi / 2); s.sp.add(M, .82); housing(g, M, .82)
+        g.obj('stacks'); s.cr = Crowd(trojans() + greeks(), box_spots(120, -6.8, 7.2, -1.9, 5.4, seed=14, gap=.92, avoid=((-6.4, -3.6, 3.9, 7), (4.9, 7.7, 3.9, 7), (-5.6, -4.4, 1.2, 2.4), (4.4, 5.6, 1.2, 2.4))), face=(0, -40)); s.beams = Beams([(-6.5, 11, 3), (-2.6, 12, .5), (2.6, 12, .5), (6.8, 11, 3)], ['#ffb45a', '#5fe0ee', '#ff7a4a'], 36, 2.8); s.conf = Confetti(620, ((-6, 6), (-5, 9), (0, 13)), size=.075); s.bd = [(dylan(), -.6), (nick(), .9)]
+    def frame(s, t, u):
+        k = s.k; n = s.nod(); w = s.said('BIGGER' if s.last else 'SPEAKER', 1.3); on = 1.0 if s.last or s.t > w - .06 else .35; sw = math.sin(s.beat * math.pi); HM = T(1.7, 7.6, 0) @ R('z', .42) @ S(1.42) @ S(1, 1, 1 + .012 * k); s.h.frame(HM, k, eyes=.4 * on + .5 * k); s.sp.frame(k); s.beams.frame(s.beat, k, 1.25 * on, .5); s.fires.frame(s.t, .3 + .7 * k); s.cr.frame(s.beat, .7 + .5 * on, up=.6 + .4 * on); s.conf.o.hide_render = on < 1; s.conf.frame(s.t); s.rim.data.energy = 200 + 480 * k * on
+        for p, x in s.bd: W = HM @ T(x * 1.7 - .3, -.9, 6.35); p.pose(W[0, 3], W[1, 3], W[2, 3] + .10 * n, yaw=.1, scale=1.55, tilt=.12 * sw, squash=1 - .06 * n, L=(-.62, -.1, 1.30), R_=(.62, -.1, 1.30), mouth=(.7, .95, 1), brow=.8, low=.5, lid=.7)
+        q = back((s.t - w + .12) / .22) if s.t > w - .12 else 0; o = ease(t / .5); out = ease((s.z - s.t) / .45) if s.last else 1; q *= out; o = o if not s.last else max(o, .0) * out
+        dance = 1.0 if s.last and s.t > w + .9 else 0; L = mix(np.array([-.55, -.30, .60]), np.array([-.72, -.05, 1.24 + .10 * n]), q); Rr = mix(np.array([.50, -.40, .85]), np.array([.72, .05, 1.30 + .10 * n]), q); mo = s.talk(.75, .55); mo = (max(mo[0], .9 * q * (s.t < w + .5), .45 * dance * out * (.5 + .5 * n)), mo[1], .8)
+        s.cap.pose(-.78, -3.75, z=(.05 + .10 * dance * out) * n, yaw=.16 - .12 * q, tilt=(.05 + .10 * dance * out) * sw - .05 * q, lean=-.06 * q, squash=1 - .05 * n + .05 * q, hy=mix(.35 * (1 - o), 0, q), hp=-.05 - .10 * q, hr=(.06 + .08 * dance * out) * sw, L=L, R_=Rr, hr_='open' if q > .1 else 'point', look=(.5 * (1 - o), .1), lid=mix(.72, .98 - .3 * dance, q) * s.blink(.3), low=.25 + .3 * dance * out, brow=mix(.35, 1.1, q) + .3 * mo[0], mouth=mo, t=s.t, blow=.35 + .25 * k)
+        e = ease(1 - u) if s.last else ease(u); s.cam((.55 - .5 * e, -7.9 + .45 * e, 1.18 + .08 * e), (.02, 0, 2.85 + .1 * e), 25, focus=(-.8, -4.2, 1.5), f=2.8, shake=.7 * k * on)
 
 
-def _loom(s, t, u):
-    Hook.frame(s, t, u); e = ease(u * 1.15); s.cam((.1, -7.6, 1.05), (.35 - .2 * e, 0, 2.6 + 3.0 * e), 26, focus=(1, 3, 5), f=4.0, shake=1.6 * s.k)
-Bigger.frame = _loom
+class Again(Hook):
+    """The first picture again (its last frame is the first one), the song's card over it."""
+    last = True
 
 
 half = lambda name, word, d=-.05: (lambda p, b: round((cues.said(p, name, word, (b['t1'] - b['t0']) / 2) + d) / (p['per'] / 2)) * p['per'] / 2)
-SHOTS = dict(gate=[(Hook, 1)], knock=[(Knock, 1)], belly=[(Belly, 1)], wall=[(Jam, half('wall', 'THEY', -.05)), (Wall, 1)], cassandra=[(Cassandra, 1)], midnight=[(Midnight, 1)], jump=[(Jump, 1)], song=[(Yell, .62), (Relent, 1)], party=[(Party, half('party', 'HELEN', -.1)), (Band, 1)], morning=[(Morning, half('morning', 'BIGGER', -.05)), (Bigger, 1)])
+SHOTS = dict(gate=[(Hook, 1)], knock=[(Knock, 1)], belly=[(Belly, 1)], wall=[(Jam, half('wall', 'THEY', -.05)), (Wall, 1)], cassandra=[(Cassandra, 1)], midnight=[(Midnight, 1)], jump=[(Jump, 1)], song=[(Yell, .62), (Relent, 1)], party=[(Party, half('party', 'HELEN', -.1)), (Band, 1)], morning=[(Morning, 1)], again=[(Again, 1)])

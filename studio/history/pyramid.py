@@ -74,16 +74,30 @@ class Egypt(Shot):
     def ropes(s, n): s.rp = [Dyn(lambda a, b, sag: [(tube(np.linspace(0, 1, 9)[:, None] * (np.array(b) - np.array(a)) + np.array(a) - np.array([0, 0, 1]) * (np.sin(np.linspace(0, math.pi, 9)) * sag)[:, None], .045, 6), 'hair', '#caa25c')], (0, 0, 0), (1, 0, 0), .1) for _ in range(n)]
 
 
+def war_drum(r=1.0, col='#c8402a'):
+    """The biggest drum in Egypt, its skin to the camera: (shell, skin)."""
+    g = Geo(); M = R('x', math.pi / 2); g.add(lathe(smooth([(r * .86, -.75), (r * 1.02, -.6), (r * 1.10, -.1), (r * 1.02, .22), (r * .95, .27)], 5), 48), 'wood', '#8a4a26', M)
+    for z in (-.55, .20): t = np.linspace(0, TAU, 50); g.add(tube(np.stack([r * 1.05 * np.cos(t), r * 1.05 * np.sin(t), z + 0 * t], 1), .07, 8, cap=False), 'gold', GOLD, M)
+    for a in np.linspace(0, TAU, 14, endpoint=False): g.add(tube([[r * 1.09 * math.cos(a), r * 1.09 * math.sin(a), .16], [r * 1.12 * math.cos(a + .22), r * 1.12 * math.sin(a + .22), -.5]], .03, 6), 'hair', '#e6cf9c', M)
+    k = Geo(); k.add(lathe([(0, .27), (r * .97, .27)], 44), 'leather', '#f0e0bc', M); t = np.linspace(0, TAU, 44); k.add(tube(np.stack([r * .66 * np.cos(t), r * .66 * np.sin(t), .28 + 0 * t], 1), .05, 6, flat=.3, cap=False), 'cloth', col, M)
+    for a in np.linspace(0, TAU, 8, endpoint=False): k.add(tube([[r * .30 * math.cos(a), r * .30 * math.sin(a), .285], [r * .52 * math.cos(a), r * .52 * math.sin(a), .285]], [.10, .02], 6, flat=.3), 'cloth', '#17808a', M)
+    return g, k
+
+
 class Hook(Egypt):
-    """A half-built pyramid that jumps a course at a time; the forewoman with the drum tells you."""
-    done = 7; talk_ = True
+    """The payoff first: the whole pyramid, a course a kick, the band on a block that slides, everybody dancing."""
+    last = False
     def build(s):
-        s.day(); g = Geo(); s.top = steps(g, 0, 15, 20, 12, 1.25, top=12 - s.done); steps(g, -17, 34, 16, 11, 1.3); [palm(g, x, y, h, l) for x, y, h, l in ((-6.6, 3.5, 5.2, .4), (6.9, 4.8, 6.0, -.4), (8.2, 7, 4.6, .3))]; crate(g, 1.75, -3.1, .3); amphora(g, 2.4, -2.1, 1.7, '#c8402a'); amphora(g, -2.6, -2.3, 1.5, '#17808a', '#f3e6c8'); g.obj('giza'); s.cr = Crowd(crew(), box_spots(56, -6.8, 6.8, -.6, 4.6, seed=3), face=(0, 14)); r = np.random.default_rng(2); s.fly = [(block(1.5, 1.4, 1.2, LIME[i % 4]).obj('fly'), r.uniform(-7, 7), r.uniform(3.6, 5.2), i) for i in range(10)]; s.sp = Speakers(); st = Geo(); [(s.sp.add(T(sd * 3.6, 4.82, 1.35) @ R('x', math.pi / 2), 1.05), housing(st, T(sd * 3.6, 4.82, 1.35) @ R('x', math.pi / 2), 1.05)) for sd in (-1, 1)]; [st.add(rbox(2.7, 1.6, 2.7, .10), 'stone', LIME[1], T(sd * 3.6, 6.15, 1.35)) for sd in (-1, 1)]; st.obj('stacks'); s.w = worker('deep', stripe='#17808a', band='#17808a', head=[headcloth('#f4ecd8', '#17808a'), headphones(GOLD)]); s.dust = Dust(20, '#f0d6a0', .12)
+        s.day(EVE, '#ffd09a', 3.6, (-5, -5, 4.6)); lamp('AREA', (-3.2, -8.4, 4.2), (-.7, -3.7, 1.4), '#ffe2c0', 260, 2.4); g = Geo(); s.top = steps(g, -.4, 16, 23, 13, 1.42, top=2, sz=1.7); [palm(g, x, y, h, l) for x, y, h, l in ((-7.4, 5.5, 5.6, .4), (8.0, 6.8, 6.0, -.4))]; g.obj('giza'); b = block(4.4, 2.0, 2.3, '#d9b87c', 'bars'); b.merge(sledge(5.0, 1.6), T(0, 0, -.32)); s.b_ = b.obj('block'); s.dy, s.ni = dylan(), nick(); s.drum = drumkit('#c8402a').obj('drum'); st = Geo().add(tube([[0, 0, -.1], [0, 0, .62]], .026, 8), 'wood', '#e0b070'); st.add(ball(.06, 10, 8), 'cloth', '#f4ecd8', T(0, 0, .63)); s.ni.hold('L', st, R('x', .5)); s.ni.hold('R', st, R('x', .5)); s.dy.wear(lyre('#c8402a'), 'body', T(-.05, -.46, .66) @ R('y', 1.02) @ T(0, 0, -.12) @ S(.78))
+        s.cr = Crowd(crew(), box_spots(84, -6.8, 7.2, -1.9, 5.2, seed=3, avoid=((-2.2, 5.2, .2, 3.6),)), face=(0, -40)); s.fly = [(block(1.2, 1.2, 1.15, LIME[i % 4]).obj('fly'), (-1) ** i * (5 + .8 * i), i) for i in range(12)]; s.w = worker('deep', stripe='#17808a', band='#17808a', head=[headcloth('#f4ecd8', '#17808a')]); s.beams = Beams([(-7.6, 9, .3), (8.4, 9, .3)], ['#ffe2a0', '#7fe6ee'], 34, 2.6); s.conf = Confetti(520, ((-6, 6), (-5, 9), (0, 13)), ('#f0c060', '#17808a', '#c8402a', '#f3e6c8'), size=.075); s.dust = Dust(24, '#e0b878', .13)
     def frame(s, t, u):
-        k = s.k; s.cr.frame(s.beat, 1.1); s.sp.frame(k); q = s.beat % 1; n = int(s.beat)
-        for o, x, y, i in s.fly: on = i % 2 == n % 2; z = s.top + .02; e = ease(q * 1.15); at(o, T(mix(x * 1.05, (i - 4.5) * .95, e), mix(y, 15 - 3.6, e), mix(.1, z, e) + 3.2 * math.sin(math.pi * e)) @ R('z', e * 1.57) if on else T((i - 4.5) * .95, 15 - 3.6, z + .10 * k))
-        s.dust.frame([((i - 9.5) * .5, 11.0, s.top + .2, .5 * (1 - q)) for i in range(20)])
-        w = s.said('BEAT', 1.6); q2 = back((s.t - w + .12) / .22) if s.t > w - .12 else 0; mo = s.talk(.8, .7); s.w.pose(-.70, -3.75, .06 * s.nod(), yaw=.14 - .1 * q2, tilt=.07 * math.sin(s.beat * math.pi), squash=1 - .06 * s.nod() + .05 * q2, hy=.05, hp=-.05 - .1 * q2, hr=.08 * math.sin(s.beat * math.pi), L=mix(np.array([-.55, -.35, .72]), np.array([-.70, -.05, 1.3]), q2), R_=mix(np.array([.58, -.35, 1.0 + .1 * s.nod()]), np.array([.70, .05, 1.36]), q2), hr_='open', look=(.25, .1), lid=mix(.78, 1, q2) * s.blink(.35), low=.35, brow=.45 + .6 * q2 + .2 * mo[0], mouth=(max(mo[0], .9 * q2 * (s.t < w + .5)), mo[1], .9)); e = ease(u); s.cam((.40 - .4 * e, -7.75 + .45 * e, 1.15), (.0, 0, 2.85), 27, focus=(-.7, -4.2, 1.5), f=2.8, shake=.5 * k)
+        k = s.k; n = s.nod(); hit = s.b['hit']; on = 1.0 if s.t > hit - .06 else (.45 if not s.last else .15); sw = math.sin(s.beat * math.pi); a = s.beat * TAU; q = s.beat % 1; m = int(s.beat); s.cr.frame(s.beat, .7 + .5 * on, up=.5 + .5 * on); s.beams.frame(s.beat, k, .8 * on, .4); s.conf.o.hide_render = on < 1; s.conf.frame(s.t)
+        for o, x, i in s.fly:                         # four new blocks on every kick, up and over onto the top course
+            up = (m - i // 4) % 3; e = ease(min(1, (q + up) / 1.1)) if up < 2 else 0; slot = (i % 4 - 1.5) * 1.25; at(o, T(mix(x, slot - .4, e), mix(7.5, 13.9, e), mix(.1, s.top, e) + 3.6 * math.sin(math.pi * e)) @ R('z', e * 3.14) if up < 2 else T(slot - .4, 13.9, s.top + .08 * k))
+        x = 1.5 + .22 * math.sin(s.beat * math.pi / 2) ; at(s.b_, T(x, 1.9, .32 + .05 * n) @ R('y', .02 * sw)); z = 2.62 + .05 * n; at(s.drum, T(x + .95, 1.65, z) @ S(.72))
+        s.ni.pose(x + .95, 2.3, z + .40, scale=1.12, squash=1 - .06 * n, hr=.12 * sw, L=(-.52, -.46, 1.0 + .3 * max(0, math.sin(a))), R_=(.52, -.46, 1.0 + .3 * max(0, -math.sin(a))), hl='fist', hr_='fist', lid=.7, low=.5, brow=.8, mouth=(.6 + .3 * n, .9, 1)); s.dy.pose(x - 1.05, 1.5, z + .10 * n, scale=1.12, yaw=.1, tilt=-.10 * sw, squash=1 - .06 * n, hr=.15 * sw, L=(-.12 + .04 * math.sin(a), -.60, .62 + .1 * math.sin(a)), R_=(.62, -.56, 1.06), hl='fist', hr_='fist', lid=.62, low=.6, brow=.6, mouth=(.55 + .3 * n, .95, 1))
+        s.dust.frame([((i - 11.5) * .25 - .4, 13.2, s.top + .1, .45 * (1 - q)) for i in range(24)]); w = s.said('TOP' if s.last else 'BEAT', 1.6); q2 = back((s.t - w + .12) / .22) if s.t > w - .12 else 0; out = ease((s.z - s.t) / .45) if s.last else 1; q2 *= out; dance = 1.0 if s.last and s.t > w + .7 else 0; mo = s.talk(.8, .7)
+        s.w.pose(-.78, -3.75, (.06 + .10 * dance * out) * n, yaw=.14 - .1 * q2, tilt=(.07 + .08 * dance * out) * sw, squash=1 - .06 * n + .05 * q2, hy=.05, hp=-.05 - .1 * q2, hr=(.08 + .08 * dance * out) * sw, L=mix(np.array([-.55, -.35, .72]), np.array([-.70, -.05, 1.24 + .1 * n]), q2), R_=mix(np.array([.58, -.35, 1.0 + .1 * n]), np.array([.70, .05, 1.30 + .1 * n]), q2), look=(.25, .1), lid=mix(.78, 1 - .3 * dance, q2) * s.blink(.35), low=.35, brow=.45 + .6 * q2 + .2 * mo[0], mouth=(max(mo[0], .9 * q2 * (s.t < w + .5), .5 * dance * out * (.5 + .5 * n)), mo[1], .9)); e = ease(1 - u) if s.last else ease(u); s.cam((.50 - .45 * e, -7.9 + .45 * e, 1.18), (.0, 0, 2.75), 25, focus=(-.7, -4.2, 1.5), f=3.0, shake=.6 * k * on)
 
 
 class Stuck(Egypt):
@@ -126,21 +140,21 @@ class Slide(Egypt):
 
 
 class Wet(Egypt):
-    """A line of blocks up the ramp, one step a kick; a jar of water in front; the loudspeaker turned up."""
+    """A line of blocks up the ramp, one step a kick; a jar of water in front; the biggest drum in Egypt."""
     def build(s):
-        s.day(EVE, '#ffcf98', 5.0, (5, -4, 4.6)); g = Geo(); steps(g, -3, 21, 24, 13, 1.25, top=5); g.obj('far'); v = np.array([[-20, 1.2, 0], [20, 1.2, 7.2], [20, 4.6, 7.2], [-20, 4.6, 0], [20, 1.2, 0], [20, 4.6, 0]], float); rp = Geo().add((v, np.array([[0, 1, 2, 3], [0, 4, 1, 1], [3, 2, 5, 5]])), 'sand', '#d2a564'); rp.obj('ramp'); s.sl = math.atan2(7.2, 40); wet = Geo().add(rbox(9, 1.5, .02, .009), 'gloss', '#8a5f30'); at(wet.obj('wet'), T(-1.2, 2.2, 3.40) @ R('y', -s.sl)); b = block(1.6, 1.5, 1.3); b.merge(sledge(2.2, 1.2), T(0, 0, -.32)); m = b.mesh('b'); s.bl = [put(m) for _ in range(7)]; s.cr = Crowd(crew(), [(0, 0, 0)] * 12); s.w = [worker('brown', stripe='#17808a'), worker('olive', woman=True)]; j = Geo(); amphora(j, 0, 0, .9, '#17808a', '#f3e6c8'); s.w[0].hold('R', j, T(0, 0, .55) @ R('x', 2.2)); s.drops = [Geo().add(ball(.05, 8, 6), 'gloss', '#9fe0ea').obj('drop')] ; m = s.drops[0].data; s.drops += [put(m) for _ in range(45)]; g = Geo(); g.add(rbox(1.9, 1.3, 1.9, .10), 'wood', '#8a5428', T(1.25, -.9, .95)); g.add(lathe(smooth([(.0, .22), (.20, .20), (.26, .10), (.26, 0)], 4), 24), 'gold', GOLD, T(1.25, -1.0, 1.9)); CM = T(1.25, -1.92, .92) @ R('x', math.pi / 2); housing(g, CM, .78); g.obj('amp'); s.sp = Speakers().add(CM, .78); s.knob = Geo().add(lathe(smooth([(0, .16), (.24, .15), (.28, 0)], 4), 28), 'bronze', BRONZE).add(rbox(.05, .22, .03, .01), 'vinyl', '#c8402a', T(0, .13, .165)).obj('knob')
+        s.day(EVE, '#ffcf98', 5.0, (5, -4, 4.6)); g = Geo(); steps(g, -3, 21, 24, 13, 1.25, top=5); g.obj('far'); v = np.array([[-20, 1.2, 0], [20, 1.2, 7.2], [20, 4.6, 7.2], [-20, 4.6, 0], [20, 1.2, 0], [20, 4.6, 0]], float); rp = Geo().add((v, np.array([[0, 1, 2, 3], [0, 4, 1, 1], [3, 2, 5, 5]])), 'sand', '#d2a564'); rp.obj('ramp'); s.sl = math.atan2(7.2, 40); wet = Geo().add(rbox(9, 1.5, .02, .009), 'gloss', '#8a5f30'); at(wet.obj('wet'), T(-1.2, 2.2, 3.40) @ R('y', -s.sl)); b = block(1.6, 1.5, 1.3); b.merge(sledge(2.2, 1.2), T(0, 0, -.32)); m = b.mesh('b'); s.bl = [put(m) for _ in range(7)]; s.cr = Crowd(crew(), [(0, 0, 0)] * 12); s.w = [worker('brown', stripe='#17808a'), worker('olive', woman=True)]; j = Geo(); amphora(j, 0, 0, .9, '#17808a', '#f3e6c8'); s.w[0].hold('R', j, T(0, 0, .55) @ R('x', 2.2)); s.drops = [Geo().add(ball(.05, 8, 6), 'gloss', '#9fe0ea').obj('drop')] ; m = s.drops[0].data; s.drops += [put(m) for _ in range(45)]; dg, dk = war_drum(.98); s.DM = T(1.30, -1.35, 1.12); at(dg.obj('shell'), s.DM); s.skin = dk.obj('skin'); ml = Geo().add(tube([[0, 0, -.15], [0, 0, .75]], .035, 8), 'wood', '#a9682f'); ml.add(ball(.14, 14, 10), 'cloth', '#c8402a', T(0, 0, .80)); s.w[1].hold('L', ml, R('x', .8)); s.w[1].hold('R', ml, R('x', .8))
     def frame(s, t, u):
         k = s.k; n = s.nod(); st = math.floor(s.beat) + ease((s.beat % 1) / .4)
         for i, o in enumerate(s.bl): x = -9 + ((i * 2.9 + st * .8) % 20.3); at(o, T(x, 2.9, 3.6 + x * .18 + .32) @ R('y', -s.sl))
         for i, q in enumerate(s.cr.p): x = -9 + (((i // 2) * 2.9 * 1.0 + 1.35 + st * .8) % 20.3); q['x'], q['y'], q['z'], q['yaw'] = x, 2.5 + .8 * (i % 2), 3.6 + x * .18, 1.2; q['kind'] = 1
-        s.cr.frame(s.beat, .7, up=.5); w = s.said('UP', 1.6); up = ease((s.t - w + .1) / .25); s.w[0].pose(-.95, -1.5, .06 * n, yaw=.55, tilt=.14, squash=1 - .06 * n, L=(-.55, -.3, .7), R_=(.60, -.42, 1.12), hr_='fist', lid=.7 * s.blink(.2), low=.4, brow=.5, mouth=(.4 + .3 * n, .9, 1), look=(.3, -.2)); s.w[1].pose(1.15, -.10, .62, yaw=-.15, tilt=.08 * math.sin(s.beat * math.pi), squash=1 - .05 * n, hr=.10 * math.sin(s.beat * math.pi), L=(-.55, -.2, mix(.8, 1.35, up)), R_=(.10, -.62, 1.10), hr_='fist', lid=mix(.6, .9, up), low=.5, brow=mix(.2, 1, up), mouth=(.2 + .7 * up, .9, 1)); at(s.knob, T(1.25, -1.0, 2.08) @ R('z', 2.2 - 4.4 * up)); s.sp.frame(min(1.2, k * (1 + .6 * up)))
+        s.cr.frame(s.beat, .7, up=.5); w = s.said('HARDER', 1.6); up = ease((s.t - w + .1) / .25); s.w[0].pose(-.95, -1.5, .06 * n, yaw=.55, tilt=.14, squash=1 - .06 * n, L=(-.55, -.3, .7), R_=(.60, -.42, 1.12), hr_='fist', lid=.7 * s.blink(.2), low=.4, brow=.5, mouth=(.4 + .3 * n, .9, 1), look=(.3, -.2)); a = s.beat * TAU; big = 1 + .5 * up; s.w[1].pose(1.30, -.55, .95 + .10 * n * big, yaw=-.05, tilt=.10 * big * math.sin(s.beat * math.pi), lean=-.12 * n, squash=1 - .06 * n, hr=.12 * math.sin(s.beat * math.pi), L=(-.58, -.42, 1.02 + .30 * big * max(0, math.sin(a))), R_=(.58, -.42, 1.02 + .30 * big * max(0, -math.sin(a))), hl='fist', hr_='fist', lid=mix(.62, .85, up), slant=.3 * up, low=.5, brow=mix(.3, 1, up), mouth=(.3 + .3 * n + .3 * up, .95, 1)); at(s.skin, s.DM @ T(0, -.10 * k * big, 0) @ S(1 + .02 * k, 1, 1 + .02 * k))
         for i, o in enumerate(s.drops): q = (s.t * 1.9 + i / 46) % 1; a = i * 2.4; at(o, T(-.10 + .75 * q + .10 * math.cos(a), -2.0 + .12 * math.sin(a), 1.35 - 1.6 * q * q + .15 * q) @ S(1 - .4 * q))
         e = ease(u); s.cam((-.35 + .5 * e, -5.4 + .3 * e, 1.45), (.05, 0, 2.15), 25, focus=(0, -1.6, 1.5), f=3.2, shake=.7 * k + 1.0 * k * up)
 
 
 class Louder(Wet):
-    """The knob, all the way."""
-    def frame(s, t, u): Wet.frame(s, t, u); e = ease(u); s.cam((1.75 - .5 * e, -4.35 + .35 * e, 1.75), (1.12, 0, 1.95), 27, focus=(1.2, -1.2, 1.8), f=2.8, roll=-.05 + .08 * e, shake=2.0 * s.k)
+    """The drum, all the way."""
+    def frame(s, t, u): Wet.frame(s, t, u); e = ease(u); s.cam((1.65 - .5 * e, -5.1 + .5 * e, 1.7), (1.22, 0, 2.05), 27, focus=(1.3, -1.6, 1.8), f=2.8, roll=-.05 + .08 * e, shake=2.2 * s.k)
 
 
 class Names(Egypt):
@@ -186,8 +200,8 @@ class Today(Egypt):
 
 
 class Again(Hook):
-    """The first picture again: hand up for the count."""
-    def frame(s, t, u): Hook.frame(s, t, u)
+    """The first picture again, the song's card over it."""
+    last = True
 
 
-SHOTS = dict(hook=[(Hook, 1)], stuck=[(Stuck, 1)], drummer=[(Drummer, lambda p, b: p['drop']), (Slide, 1)], wet=[(Wet, lambda p, b: round((cues.said(p, 'wet', 'TURN', 2.4) - .2) / (p['per'] / 2)) * p['per'] / 2), (Louder, 1)], names=[(Names, 1)], rise=[(Rise, 1)], stop=[(Stop, 1)], today=[(Today, 1)], again=[(Again, 1)])
+SHOTS = dict(hook=[(Hook, 1)], stuck=[(Stuck, 1)], drummer=[(Drummer, lambda p, b: p['drop']), (Slide, 1)], wet=[(Wet, lambda p, b: round((cues.said(p, 'wet', 'HARDER', 2.6) - .2) / (p['per'] / 2)) * p['per'] / 2), (Louder, 1)], names=[(Names, 1)], rise=[(Rise, 1)], stop=[(Stop, 1)], today=[(Today, 1)], again=[(Again, 1)])
