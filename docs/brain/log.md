@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: the stained-glass film's package was called studio/glass and hid studio/coverviz/glass.py, so the ascii `glass` scene could not render; the package is studio/stained now, and a test forbids such a clash. town-check pins torch 2.6.0 like studio.yml.
 - 2026-12-23: `freeze` (rotation.illusions, **paused** until Dylan has seen the sample): colours that seem to stop changing when the balls turn (motion silencing), proved on the drop by turning the camera with them. On the sphere engine of `burst`. [[styles]]
 - 2026-12-23: `burst` (physics.bounce.lab, **paused** until Dylan has seen the sample): twice the balls every time into a glass tank, real contact physics, the pane breaks on the song's drop. New shared engine `studio/spheres/` (thousands of simulated balls and an exact sphere renderer in C) and `drop.py` (finds the bar line where the song lifts most). [[styles]]
 - 2026-12-23 (Dylan: "looking good"): **live**: `mazedash` on algorithm.races, one a day in `race`'s slot (350 median since 12-08), posts a day still 8. A different rule wins each night: `winner` is its subject. [[styles]]
