@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **nyc.daily.aesthetic, `held`, the 7 train** (`soon=True`: not live until Dylan has seen it): you are on the 5:29 local, the 5:31 express passes you just before 90 St with the song on board. Two real trips of the timetable; 52 St and 69 St go by closed, as they are through 2027. [[styles]]
 - 2026-12-23 (05:43, Dylan: "yes yes yes"): **@zoom.into.art is the lyric films' page**: one a day, regular posts, each once, plus one painting game (artplay). seek and detail paused, posts a day 4 -> 2. Hair, manuscript, banknote, neon, bakery, vase, oil and woodblock are live; stained glass waits for his yes. The name stays; he changes the bio and picture.
 - 2026-12-23: `gags` verse **glass** (Myth of Sisyphus 0:56): a cathedral whose stained glass acts out the verse, engine studio/gags_glass.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-23 (05:19, Dylan: "I kinda would rather them be up on an account (not trial reels) but not close quarters and figure out something else to post to close quarters"): the lyric films (`gags`) and `rhymes` leave @close__quarters before any was posted; the page runs the breakdown meanwhile. The films wait for a page of their own, as regular posts.

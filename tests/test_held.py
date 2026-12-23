@@ -29,8 +29,33 @@ def test_the_clock_and_the_hold(ride):
 def test_wired_and_live():
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}" in src and "OWN_SOUND |= {'held'}" in src
-    assert re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", (REPO / "studio" / "held_video.py").read_text(encoding="utf-8"), re.M) == list(H.NIGHTS)
+    assert re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", (REPO / "studio" / "held_video.py").read_text(encoding="utf-8"), re.M) == [k for k, v in H.NIGHTS.items() if not v.get('soon')]      # one marked soon is never made by the nightly
     t = [x for x in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if x["style"] == "held"]
     assert len(t) == 1 and t[0]["campaign"] == "nyc_daily" and not t[0].get("paused")
     cap = (REPO / "campaigns" / "nyc_daily" / "captions" / "held.txt").read_text(encoding="utf-8")
     assert len([b for b in cap.split('---') if b.strip()]) >= 4 and not re.search(r"comment|tag a|like if|follow|share", cap.lower())
+
+
+@pytest.fixture(scope="module")
+def seven(): return H.Pass(1)
+
+
+def test_the_7_is_the_7(seven):
+    """Two real trips: the 5:29 local and the 5:31 express, which passes it just before 90 St and is home first."""
+    n = [s[0] for s in H.S7]; assert len(n) == 20 and not {'52 St', '69 St'} & set(n) and [k for k, _ in seven.SKIP] == ['52 St', '69 St'] and n[10:13] == ['46 St-Bliss St', '61 St-Woodside', '74 St-Broadway']
+    assert seven.tl[-1] == 41.5 and seven.te[-1] == 37 and seven.lead == 2.5
+    m = np.arange(3, 37, .01); gap = np.interp(m - 2, seven.te, seven.ke) - np.interp(m, seven.tl, seven.kl); at = np.interp(m[np.argmax(gap > 0)], seven.tl, range(20)); assert n.index('82 St-Jackson Hts') < at < n.index('90 St-Elmhurst Av')
+    assert abs((seven.te[-1] + 2) * seven.per * H.BEAT - 20) < 1e-9 and abs(seven.HOME * H.BEAT - 21.33) < .01
+
+
+def test_the_7_on_screen(seven):
+    F = seven.spec['F']; names = [f['name'] for f in F]; assert [k for k in ('52 St', '61 St \u2013 Woodside', '69 St') if k in names] == ['52 St', '61 St \u2013 Woodside', '69 St']
+    i = names.index('52 St'); assert '46 St \u2013 Bliss St' not in names[i:] and '61 St \u2013 Woodside' not in names[names.index('69 St'):]      # a name never comes back
+    assert 'at2' not in F[0] and any(f['sing'] and f['sing'][-1][1] for f in F)                   # "under" is sung to the end
+    assert not any(f['sing'] and f['say'] for f in F) and F[-1]['strike'] == '21.3'
+
+
+def test_the_7_has_its_own_captions():
+    from src.cli import BANK_KNOBS
+    c = (REPO / "campaigns" / "nyc_daily" / "captions" / "held-7.txt").read_text(encoding="utf-8")
+    assert "night" in BANK_KNOBS and len([b for b in c.split('---') if b.strip()]) >= 4 and 'ltrain' not in c and not re.search(r"comment|tag a|like if|follow|share", c.lower())
