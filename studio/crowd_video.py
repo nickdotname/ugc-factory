@@ -270,7 +270,7 @@ class Show:
         L.crowd(pl, S.a32(rows), len(rows), 540.)
         bm = []; swing = act * 2 * math.pi
         for q in range(4):
-            for sd, co, lv in ((-1, hL, la), (1, hR, lb)): th = sd * (-.16 + .11 * q + .10 * math.sin(swing * 6 + q * 1.7)); bm.append([540 + sd * (70 + q * 185), -80, math.sin(th), math.cos(th), .085, *(co * lv * (.15 + .07 * pulse))])
+            for sd, co, lv in ((-1, hL, la), (1, hR, lb)): th = sd * ((-.03 if g == 'side' else -.16) + .11 * q + (.03 if g == 'side' else .10) * math.sin(swing * 6 + q * 1.7)); bm.append([540 + sd * (70 + q * 185), -80, math.sin(th), math.cos(th), .085, *(co * lv * (.15 + .07 * pulse))])
         L.air(S.a32(bm), len(bm), 1.4 * math.cos(swing) + 5, 1.4 * math.sin(swing) + 5, 1.0)
         if drop: self.confetti(b, hL, hR)
         self.answer(b, joints, sx, sy, R)
