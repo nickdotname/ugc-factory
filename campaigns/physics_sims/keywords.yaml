@@ -29,3 +29,6 @@ marblerace:
 dominoes:
   - [dominoes, domino run, physics simulation, satisfying]
   - [domino chain reaction, simulation, oddly satisfying, countdown]
+smash:
+  - [physics simulation, glass breaking simulation, satisfying, countdown]
+  - [breaking glass, oddly satisfying, music visualizer, simulation]

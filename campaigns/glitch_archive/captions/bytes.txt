@@ -1,0 +1,18 @@
+a picture is a file. change one byte and see
+every address on screen is the real one
+🎧 {name} – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding
+
+---
+this is what one wrong byte does
+no effects: a JPEG, changed and opened again
+🎧 {name} – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding
+
+---
+the picture is fine. the file is not
+all of it put back at the end
+🎧 {name} – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding
+
+---
+real data corruption, one byte a beat
+the numbers are the actual bytes
+🎧 {name} – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding

@@ -16,3 +16,23 @@ the town drifts by, the lamp keeps the car warm, about fifty lines of numpy
 a warm window on a cold night, in ASCII
 a town going by, snow on the glass, a cat on the sill
 🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+if you can read it, you're standing too close
+a winter town slides past the glass; the cat dozes, the tea steams
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+step back and it's a scene. step in and it's spelling
+a winter town slides past the glass; the cat dozes, the tea steams
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+a drawing with no lines in it
+a winter town slides past the glass; the cat dozes, the tea steams
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+the code runs top to bottom, the same way you read
+a winter town slides past the glass; the cat dozes, the tea steams
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
