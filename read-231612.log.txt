@@ -1,0 +1,77 @@
+   narrator 0  heard 1.00  5.23 words/s  pitch [111, 151, 200]  = 5.83  (27 s)  Why is my plate full every time I blink?
+   narrator 1  heard 1.00  4.57 words/s  pitch [91, 102, 173]  = 6.21  (15 s)  Why is my plate full every time I blink?
+   woman 0  heard 1.00  2.08 words/s  pitch [153, 169, 312]  = 6.72  (16 s)  More potatoes?
+   woman 1  heard 1.00  1.88 words/s  pitch [182, 210, 302]  = 6.51  (16 s)  More potatoes?
+   narrator 0  heard 1.00  4.25 words/s  pitch [86, 148, 193]  = 6.54  (23 s)  I just finished. Okay, I eat. I blink. They come back. I have been eating since Tuesday.
+   narrator 1  heard 0.96  3.67 words/s  pitch [93, 134, 219]  = 6.59  (25 s)  I just finished, okay, I eat, I blink, I come back. I have been eating since Tuesday.
+   narrator 2  heard 0.96  4.01 words/s  pitch [104, 147, 200]  = 6.27  (25 s)  I just finished. Okay. I eat. I blink. I come back. I have been eating since Tuesday.
+   narrator 3  heard 1.00  3.90 words/s  pitch [90, 159, 245]  = 6.74  (24 s)  I just finished. Okay. I eat. I blink. They come back. I have been eating since Tuesday.
+   woman 0  heard 1.00  3.43 words/s  pitch [162, 210, 238]  = 6.39  (16 s)  You barely touched it.
+   woman 1  heard 1.00  3.07 words/s  pitch [206, 218, 255]  = 6.22  (16 s)  You barely touched it.
+   narrator 0  heard 1.00  3.59 words/s  pitch [73, 152, 200]  = 6.84  (12 s)  I touched it 9 times.
+   narrator 1  heard 1.00  2.83 words/s  pitch [109, 155, 216]  = 6.69  (14 s)  I touched it 9 times.
+   elder 0  heard 1.00  3.50 words/s  pitch [83, 120, 172]  = 6.44  (20 s)  When it runs out, you go home.
+   elder 1  heard 1.00  3.38 words/s  pitch [78, 119, 148]  = 6.41  (21 s)  When it runs out, you go home.
+   narrator 0  heard 1.00  2.13 words/s  pitch [211, 236, 248]  = 6.16  (12 s)  So, I blinked.
+   narrator 1  heard 1.00  5.26 words/s  pitch [0, 0, 0]  = 6.00  (10 s)  So I blinked.
+   narrator 2  heard 1.00  2.47 words/s  pitch [0, 0, 0]  = 6.00  (12 s)  So, I blinked.
+   narrator 3  heard 1.00  2.33 words/s  pitch [201, 233, 300]  = 6.40  (12 s)  So I blinked.
+trip-seconds: 7 paragraphs, 15 s, worst heard 1.00
+   7.0 s a word, 1466 s left
+   narrator 0  heard 1.00  4.13 words/s  pitch [102, 151, 206]  = 6.49  (14 s)  Why does mom answer before I ask?
+   narrator 1  heard 1.00  3.93 words/s  pitch [152, 162, 206]  = 6.19  (14 s)  Why does mom answer before I ask?
+   woman 0  heard 1.00  3.13 words/s  pitch [154, 215, 290]  = 6.50  (21 s)  No. You can't take the car tonight.
+   woman 1  heard 1.00  2.82 words/s  pitch [184, 237, 398]  = 6.49  (22 s)  No. You can't take the car tonight.
+   narrator 0  heard 1.00  3.67 words/s  pitch [131, 181, 222]  = 6.52  (22 s)  Can I take the... Oh, she's one question ahead. Okay. Ask her about Saturday.
+   narrator 1  heard 1.00  3.28 words/s  pitch [109, 161, 218]  = 6.49  (24 s)  Can I take the, oh, she's one question ahead. Okay, ask her about Saturday.
+   woman 0  heard 1.00  2.54 words/s  pitch [146, 192, 221]  = 6.42  (18 s)  Yes, you marry her.
+   woman 1  heard 1.00  2.52 words/s  pitch [155, 189, 221]  = 6.36  (18 s)  Yes. You marry her.
+   narrator 0  heard 1.00  3.14 words/s  pitch [108, 122, 231]  = 6.77  (10 s)  Marry who?
+   narrator 1  heard 1.00  3.11 words/s  pitch [93, 98, 170]  = 6.61  (9 s)  Marry who?
+   elder 0  heard 1.00  3.42 words/s  pitch [106, 111, 127]  = 6.18  (16 s)  Stay in tonight, kid.
+   elder 1  heard 1.00  3.10 words/s  pitch [100, 131, 142]  = 6.35  (18 s)  Stay in tonight kid
+   narrator 0  heard 1.00  4.80 words/s  pitch [150, 205, 211]  = 6.34  (12 s)  What happens in the car?
+   narrator 1  heard 1.00  4.34 words/s  pitch [140, 175, 213]  = 6.42  (12 s)  What happens in the car?
+trip-prediction: 7 paragraphs, 14 s, worst heard 1.00
+   6.3 s a word, 1229 s left
+   narrator 0  heard 1.00  5.35 words/s  pitch [96, 99, 239]  = 6.02  (12 s)  Who is that guy in my spot?
+   narrator 1  heard 0.93  4.66 words/s  pitch [91, 143, 289]  = 5.92  (13 s)  Who was that guy in my spot?
+   narrator 2  heard 1.00  5.30 words/s  pitch [86, 121, 248]  = 6.04  (12 s)  Who is that guy in my spot?
+   narrator 3  heard 1.00  4.31 words/s  pitch [97, 161, 226]  = 6.54  (14 s)  Who is that guy in my spot?
+   woman 0  heard 1.00  3.35 words/s  pitch [151, 210, 252]  = 6.49  (19 s)  Eat up, honey. Both of you.
+   woman 1  heard 1.00  3.24 words/s  pitch [165, 224, 366]  = 6.73  (19 s)  Eat up, honey. Both of you.
+   narrator 0  heard 1.00  3.99 words/s  pitch [140, 180, 200]  = 6.22  (23 s)  Both of who? He's eating my potatoes. He has my laugh. He's better at it.
+   narrator 1  heard 1.00  4.77 words/s  pitch [133, 197, 227]  = 6.01  (20 s)  Both of who, he's eating my potatoes, he has my laugh, he's better at it.
+   woman 0  heard 1.00  3.67 words/s  pitch [157, 197, 208]  = 6.28  (18 s)  You've been so happy lately.
+   woman 1  heard 1.00  3.39 words/s  pitch [144, 207, 244]  = 6.53  (18 s)  You've been so happy lately.
+   narrator 0  heard 1.00  2.61 words/s  pitch [0, 0, 0]  = 6.00  (12 s)  Thanks, I think.
+   narrator 1  heard 1.00  2.65 words/s  pitch [206, 220, 221]  = 6.07  (11 s)  Thanks, I think.
+   narrator 2  heard 1.00  1.49 words/s  pitch [221, 272, 285]  = 6.26  (16 s)  Thanks, I think.
+   elder 0  heard 1.00  3.68 words/s  pitch [77, 95, 117]  = 6.42  (17 s)  Proud of you, kid.
+   elder 1  heard 1.00  4.79 words/s  pitch [90, 96, 119]  = 6.28  (16 s)  Proud of you, kid.
+   narrator 0  heard 1.00  4.52 words/s  pitch [84, 173, 204]  = 6.84  (11 s)  He wasn't looking at me.
+   narrator 1  heard 1.00  4.20 words/s  pitch [108, 207, 230]  = 6.76  (13 s)  He wasn't looking at me!
+trip-selfmodel: 7 paragraphs, 15 s, worst heard 1.00
+   6.2 s a word, 956 s left
+   narrator 0  heard 0.99  4.62 words/s  pitch [94, 122, 201]  = 6.25  (46 s)  Who is that guy on my couch? He can't hear me. I'd been yelling since Monday. I moved one lamp. Okay, I moved everything. He turned up the TV. I'm not the one who lives here. Fine, he can stay until spring.
+   narrator 1  heard 1.00  4.93 words/s  pitch [110, 163, 215]  = 6.06  (46 s)  Who is that guy on my couch? He can't hear me. I've been yelling since Monday. I moved one lamp. Okay, I moved everything. He turned up the TV. I'm not the one who lives here. Fine, he can stay until spring.
+trip-haunted: 1 paragraphs, 9 s, worst heard 0.99
+   5.3 s a word, 863 s left
+   narrator 0  heard 0.94  4.38 words/s  pitch [99, 156, 192]  = 5.96  (42 s)  Why did my lava lamp just say my name? It said it slowly. Like it was reading it. It's been awake since 1971, it only wants one thing, nobody ever turns it off.
+   narrator 1  heard 0.92  4.33 words/s  pitch [110, 165, 217]  = 5.90  (42 s)  Why did my lava lamp just say my name? It said it slowly. Like it was reading it. It's been awake since 1971 and only wants one thing. Nobody ever turns it off.
+   narrator 2  heard 0.94  4.36 words/s  pitch [108, 151, 204]  = 5.95  (42 s)  Why did my lava lamp just say my name? It said it slowly, like it was reading it. It's been awake since 1971. It only wants one thing. Nobody ever turns it off.
+   narrator 3  heard 0.94  4.43 words/s  pitch [138, 180, 229]  = 5.78  (41 s)  Why did my lava lamp just say my name? It said it slowly. Like it was reading it. It's been awake since 1971, it only wants one thing. Nobody ever turns it off.
+   narrator 0  heard 1.00  3.94 words/s  pitch [91, 121, 220]  = 6.72  (18 s)  I turned it off. It said finally. So did the fridge.
+   narrator 1  heard 1.00  3.98 words/s  pitch [105, 137, 235]  = 6.67  (19 s)  I turned it off. It said, finally, so did the fridge.
+trip-lamp: 2 paragraphs, 11 s, worst heard 0.94
+   5.1 s a word, 657 s left
+   narrator 0  heard 1.00  4.46 words/s  pitch [121, 152, 211]  = 6.18  (43 s)  What did I come into this room for? I had it in the hallway. It was important. The walls are gone, the planet is gone. Okay, retrace your steps. It was before the stars. It was warm.
+   narrator 1  heard 1.00  4.49 words/s  pitch [110, 170, 244]  = 6.39  (42 s)  What did it come into this room for? I had it in the hallway, it was important. The walls are gone, the planet is gone. Okay, retrace your steps. It was before the stars, it was warm.
+   narrator 0  heard 1.00  3.93 words/s  pitch [102, 146, 216]  = 6.64  (14 s)  The oven. I left the oven on.
+   narrator 1  heard 1.00  4.68 words/s  pitch [110, 135, 227]  = 6.24  (12 s)  The oven. I left the oven on.
+trip-oven: 2 paragraphs, 11 s, worst heard 1.00
+   4.7 s a word, 544 s left
+   narrator 0  heard 1.00  4.16 words/s  pitch [91, 140, 242]  = 6.61  (48 s)  How long have I been standing here? I sat down for a second, then I stood up for a second, there goes the couch, there goes the street. Long second, everyone I know is very, very old. The pizza's still hot.
+   narrator 1  heard 1.00  4.41 words/s  pitch [90, 171, 237]  = 6.48  (47 s)  How long have I been standing here? I sat down for a second, then I stood up for a second. There goes the couch, there goes the street. Long second, everyone I know is very, very old. The pizza's still hot.
+trip-second: 1 paragraphs, 10 s, worst heard 1.00
+   4.4 s a word, 448 s left
