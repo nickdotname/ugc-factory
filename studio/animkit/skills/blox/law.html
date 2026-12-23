@@ -336,11 +336,11 @@ function renderAt(t) { NOW = t; let k = shots.findIndex((s) => t < s.t1); if (k 
   elW.style.fontSize = w && w.big ? '190px' : '';
   const h = (SPEC.hud || []).find((x) => t >= x.t0 && t < x.t1); if (h) { const a = t - h.t0; elH.innerHTML = `<small>${h.a}</small>${h.b}`; elH.style.fontSize = h.b.length > 10 ? '112px' : ''; elH.style.transform = `scale(${(h.still ? 1 : 1 + (h.b.length > 10 ? .12 : .35) * Math.max(0, 1 - a / .14)).toFixed(3)})`; } else elH.innerHTML = ''; drawTags(!!h);
   document.getElementById('credit').textContent = SPEC.credit && t > (SPEC.dur || 30) - 3 ? SPEC.credit : ''; }
-// SPEC.bench: [seconds]: how many milliseconds the frame and each part of it take, written on the picture (CQ_BENCH)
+// SPEC.bench: [seconds]: how many milliseconds the frame and each part of it take (bench.mjs)
 function bench() { const gl = renderer.getContext(), px = new Uint8Array(4), sync = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px), clock = () => new Date().getTime(), go = (f) => { f(); sync(); const a = clock(); f(); f(); sync(); return Math.round((clock() - a) / 2); }, out = [];
   for (const t of SPEC.bench) for (const slow of [true, false]) { half(!slow); bokeh.enabled = slow; renderAt(t); const row = [slow ? 'before' : 'now', t, 'all', go(() => comp.render()), 'js+all', go(() => renderAt(t)), 'scene', go(() => renderer.render(scene, camera))]; renderer.shadowMap.autoUpdate = false; row.push('noshadow', go(() => renderer.render(scene, camera))); renderer.shadowMap.autoUpdate = true; for (const [n, q] of [['ao', ao], ['bloom', bloom]]) { q.enabled = false; row.push('without ' + n, go(() => comp.render())); q.enabled = true; } out.push(row.join(' ')); }
-  elW.style.cssText = 'font:600 30px/1.4 monospace;top:300px;color:#fff;-webkit-text-stroke:0;background:#000;text-align:left;text-shadow:none'; elW.innerHTML = out.join('<br><br>'); }
-let benched = false; window.addEventListener('hf-seek', (e) => { if (!SPEC.bench) renderAt(e.detail.time); else if (!benched) { benched = true; bench(); } }); renderAt(window.__hfThreeTime || 0);
+  return out; }
+if (SPEC.bench) window.lawBench = bench; window.addEventListener('hf-seek', (e) => renderAt(e.detail.time)); renderAt(window.__hfThreeTime || 0);
 Promise.all([document.fonts.load('800 80px Montserrat'), document.fonts.load('600 40px Poppins')]).then(() => { REDRAW.forEach((f) => f()); renderAt(window.__hfThreeTime || 0); });
 </script>
 </div>

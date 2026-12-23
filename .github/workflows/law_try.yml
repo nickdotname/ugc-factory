@@ -46,8 +46,7 @@ jobs:
             pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
           fi
           if [ "$MODE" = bench ]; then
-            CQ_BENCH="$TIMES" timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames 0 | tee log.txt; nproc
-            D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); convert "$(ls "$D"/frame-*.png | head -1)" -crop 1080x1000+0+280 out/bench.png
+            CQ_BENCH="$TIMES" timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames 0 | tee out/bench.txt
           elif [ "$MODE" = stills ]; then
             [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
             CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
