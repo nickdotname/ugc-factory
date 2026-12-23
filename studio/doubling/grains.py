@@ -3,7 +3,7 @@ stands at, and every grain that has landed has its own place in it.
 
 A heap of n grains is a cone of n grains' volume, whatever n is, so a Heap gives each grain a place once and sorts the
 places from the inside out: the first n of them ARE the heap of n. Only the outer layers are drawn (the rest are there,
-under them). The eye is orthographic: two heaps side by side are at the same scale wherever they stand.
+under them). The eye is a real one and flies round them (sand.py): both heaps stand on one table, at one scale.
 Lengths are in grains (one grain is 1 across)."""
 import math
 import numpy as np, numba as nb
@@ -34,9 +34,7 @@ class Heap:
 
     def skin(self, n, deep=4.5):
         """The outer layers of the heap when n grains lie in it: their numbers."""
-        if n <= 0: return np.zeros(0, np.int64)
-        a = int(np.searchsorted(self.s[:n], self.s[n - 1] - deep)); k = np.arange(a, n); p = self.p[a:n]
-        return k[(p[:, 1] < 2) | (p[:, 2] < 0) | (p[:, 2] / SLOPE + np.abs(p[:, 0]) > self.s[n - 1] - 5)]      # the far slope is behind the hill
+        return np.arange(int(np.searchsorted(self.s[:n], self.s[n - 1] - deep)), n) if n > 0 else np.zeros(0, np.int64)
 
     def top(self, n): return float(self.s[max(0, n - 1)]) * SLOPE
 
@@ -76,72 +74,91 @@ class Pour:
             fat = max(.0, math.sqrt(m / (self.thick * v * self.last[k]) / math.pi)); fat = 0 if m == 1 else max(fat, .8)
             p = h.p[q]; s = h.s[q]; w = h.rnd[q]; r0 = fat * np.sqrt(-np.log(1 - .97 * w[:, 0])) * .8 * (1 + .25 * np.minimum(1, np.maximum(0, -dt) * v / sky)); a0 = 6.2832 * w[:, 1]; x0, y0 = r0 * np.cos(a0), r0 * np.sin(a0)
             hit = np.maximum(.5, SLOPE * (s - r0)); u = np.clip(dt / (drift * (.35 + .65 * w[:, 2])), 0, 1); e = 1 - (1 - u) ** 2
-            x = x0 + (p[:, 0] - x0) * e; y = y0 + (p[:, 1] - y0) * e; z = np.where(dt < 0, hit - dt * v, np.maximum(p[:, 2], SLOPE * (s - np.hypot(x, y)) + .3))
+            x = x0 + (p[:, 0] - x0) * e; y = y0 + (p[:, 1] - y0) * e; hop = np.where(w[:, 1] * 7 % 1 < .14, 1.0, 0.0) * (.8 + .12 * np.hypot(p[:, 0] - x0, p[:, 1] - y0) * (.3 + w[:, 0])) * 4 * u * (1 - u)      # one in seven bounces down
+            z = np.where(dt < 0, hit - dt * v, np.maximum(p[:, 2], SLOPE * (s - np.hypot(x, y)) + .3) + hop)
             z = np.where(u >= 1, p[:, 2], z); out.append(np.stack([x, y, z], 1)); ids.append(q)
         return np.concatenate(out).astype(np.float32), np.concatenate(ids)
 
 
 @nb.njit(cache=False, fastmath=True)
-def shade_map(P, M, k, half):
-    """The sun's own view: for each of its cells, how near the nearest grain is."""
-    n = M.shape[0]; M[:] = -1e9; sx, sy, sz = SX, SY, SZ
+def shade_map(P, S, M, k, half, o):
+    """The sun's own view, twice: M[0] close round the point o[0], M[1] of the whole table. For each cell, how near the nearest grain is."""
+    n = M.shape[1]; M[:] = -1e9; sx, sy, sz = SX, SY, SZ
     h = math.hypot(sx, sy); ax, ay = -sy / h, sx / h; bx, by, bz = -sz * sx / h, -sz * sy / h, h
-    for i in range(P.shape[0]):
-        x, y, z = P[i, 0], P[i, 1], P[i, 2]; u = (x * ax + y * ay + half) * k; v = (x * bx + y * by + z * bz + half) * k; d = x * sx + y * sy + z * sz
-        r = .5 * k; a0 = max(0, int(u - r)); a1 = min(n - 1, int(u + r)); b0 = max(0, int(v - r)); b1 = min(n - 1, int(v + r))
-        for b in range(b0, b1 + 1):
-            for a in range(a0, a1 + 1):
-                if d > M[b, a]: M[b, a] = d
+    for j in range(2):
+        for i in range(P.shape[0]):
+            x, y, z = P[i, 0] - o[j, 0], P[i, 1] - o[j, 1], P[i, 2]; u = (x * ax + y * ay + half[j]) * k[j]; v = (x * bx + y * by + z * bz + half[j]) * k[j]
+            r = .5 * S[i] * k[j]
+            if u < -r or v < -r or u > n + r or v > n + r: continue
+            d = x * sx + y * sy + z * sz; a0 = max(0, int(u - r)); a1 = min(n - 1, int(u + r)); b0 = max(0, int(v - r)); b1 = min(n - 1, int(v + r))
+            for b in range(b0, b1 + 1):
+                for a in range(a0, a1 + 1):
+                    if r > 2 and (a - u) ** 2 + (b - v) ** 2 > r * r: continue
+                    if d > M[j, b, a]: M[j, b, a] = d
 
 
 @nb.njit(cache=False, fastmath=True)
-def in_sun(x, y, z, M, k, half, bias):
-    n = M.shape[0]; sx, sy, sz = SX, SY, SZ
+def in_sun(x, y, z, M, k, half, o, bias):
+    n = M.shape[1]; sx, sy, sz = SX, SY, SZ
     h = math.hypot(sx, sy); ax, ay = -sy / h, sx / h; bx, by, bz = -sz * sx / h, -sz * sy / h, h
-    u = (x * ax + y * ay + half) * k; v = (x * bx + y * by + z * bz + half) * k; d = x * sx + y * sy + z * sz + bias; s = 0.0
-    for b in (-1, 0, 1):
-        for a in (-1, 0, 1):
-            i, j = int(v + b * .8), int(u + a * .8)
-            if i < 0 or j < 0 or i >= n or j >= n or M[i, j] < d: s += 1
-    return s / 9
+    for m in range(2):
+        p, q = x - o[m, 0], y - o[m, 1]; u = (p * ax + q * ay + half[m]) * k[m]; v = (p * bx + q * by + z * bz + half[m]) * k[m]
+        if m == 0 and (u < 3 or v < 3 or u > n - 4 or v > n - 4): continue
+        d = p * sx + q * sy + z * sz + bias + .6 / k[m]; s = 0.0
+        for b in (-1, 0, 1):
+            for a in (-1, 0, 1):
+                i, j = int(v + b * .8), int(u + a * .8)
+                if i < 0 or j < 0 or i >= n or j >= n or M[m, i, j] < d: s += 1
+        return s / 9
+    return 1.0
 
 
 @nb.njit(cache=False, fastmath=True)
-def splat(img, Z, P, C, r, cx, cy, zoom, ce, se, M, k, half, glow):
-    """Every grain a lit ball. P: places, C: its colour, r: its radius in px; Z: the depth so far."""
-    H, W = Z.shape; sx, sy, sz = SX, SY, SZ
-    # the sun seen from the eye: right, up, toward
-    lx = sx; ly = sz * ce + sy * se; lz = -sy * ce + sz * se
+def splat(img, Z, P, C, S, e, f, r, u, foc, cx, cy, M, k, half, o, small):
+    """Every grain a lit ball. P: places, C: its colour, S: its size (a grain is 1); e, f, r, u: the eye, and its ahead, right and up;
+    small: no ball is drawn with a smaller radius than this many px; Z: the depth so far."""
+    H, W = Z.shape; lx = SX * r[0] + SY * r[1] + SZ * r[2]; ly = SX * u[0] + SY * u[1] + SZ * u[2]; lz = -(SX * f[0] + SY * f[1] + SZ * f[2])
     hx, hy, hz = lx, ly, lz + 1; q = math.sqrt(hx * hx + hy * hy + hz * hz); hx /= q; hy /= q; hz /= q
     for i in range(P.shape[0]):
-        x, y, z = P[i, 0], P[i, 1], P[i, 2]; X = cx + x * zoom; Y = cy - (z * ce + y * se) * zoom; D = y * ce - z * se
-        if X < -r or Y < -r or X > W + r or Y > H + r: continue
-        a0, a1 = max(0, int(X - r)), min(W - 1, int(X + r) + 1); b0, b1 = max(0, int(Y - r)), min(H - 1, int(Y + r) + 1); sun = -1.0
+        x, y, z = P[i, 0], P[i, 1], P[i, 2]; dx, dy, dz = x - e[0], y - e[1], z - e[2]; D = dx * f[0] + dy * f[1] + dz * f[2]
+        if D < 3: continue
+        X = cx + (dx * r[0] + dy * r[1] + dz * r[2]) / D * foc; Y = cy - (dx * u[0] + dy * u[1] + dz * u[2]) / D * foc; R = max(small, .58 * S[i] * foc / D)
+        if X < -R or Y < -R or X > W + R or Y > H + R: continue
+        a0, a1 = max(0, int(X - R)), min(W - 1, int(X + R) + 1); b0, b1 = max(0, int(Y - R)), min(H - 1, int(Y + R) + 1); sun = -1.0
         for b in range(b0, b1 + 1):
-            ny = (Y - b) / r
+            ny = (Y - b) / R
             for a in range(a0, a1 + 1):
-                nx = (a - X) / r; w = 1 - nx * nx - ny * ny
+                nx = (a - X) / R; w = 1 - nx * nx - ny * ny
                 if w <= 0: continue
-                nz = math.sqrt(w); d = D - .5 * nz
+                nz = math.sqrt(w); d = D - .5 * S[i] * nz
                 if d >= Z[b, a]: continue
-                if sun < 0: sun = in_sun(x, y, z, M, k, half, .8)
-                Z[b, a] = d; dif = max(0.0, nx * lx + ny * ly + nz * lz); up = .5 + .5 * (ny * ce + nz * se); sp = max(0.0, nx * hx + ny * hy + nz * hz) ** 28
-                g = glow + .16 + .30 * up * (.5 + .5 * nz) + (1.25 * dif) * sun; s = .5 * sp * (.15 + .85 * sun)
+                if sun < 0: sun = in_sun(x, y, z, M, k, half, o, .5 * S[i] + .3)
+                Z[b, a] = d; dif = max(0.0, nx * lx + ny * ly + nz * lz); up = .5 + .5 * (nx * r[2] + ny * u[2] - nz * f[2]); sp = max(0.0, nx * hx + ny * hy + nz * hz) ** 28
+                g = .16 + .30 * up * (.5 + .5 * nz) + (1.25 * dif) * sun; s = .5 * sp * (.15 + .85 * sun)
                 img[b, a, 0] = C[i, 0] * g + s; img[b, a, 1] = C[i, 1] * g + s; img[b, a, 2] = C[i, 2] * g + s
 
 
 @nb.njit(cache=False, fastmath=True)
-def floor_(img, Z, base, line, cx, cy, zoom, ce, se, M, k, half, cell, faint):
-    """The table: its own colour, a grid of `cell` grains, and the heaps' shadows."""
+def floor_(img, Z, base, line, wall, e, f, r, u, foc, cx, cy, M, k, half, o, far, feet):
+    """The table, ruled in squares of 10 and 100 grains, the heaps' shadows on it, the dark under each heap (feet: x, y, radius), and the
+    room it runs away into (wall), `far` grains off."""
     H, W = Z.shape
     for b in range(H):
-        y = (cy - b) / zoom / se
         for a in range(W):
-            x = (a - cx) / zoom; s = in_sun(x, y, 0.0, M, k, half, .4); g = .55 + .45 * s
-            t = 0.0
+            p, q = (a + .5 - cx) / foc, (cy - b - .5) / foc; dx, dy, dz = f[0] + p * r[0] + q * u[0], f[1] + p * r[1] + q * u[1], f[2] + p * r[2] + q * u[2]; h = min(1.0, max(0.0, dz * 1.1)); Z[b, a] = 1e9
+            if dz > -1e-4:
+                for c in range(3): img[b, a, c] = wall[c] * (1 - .30 * h)
+                continue
+            D = -e[2] / dz; x, y = e[0] + D * dx, e[1] + D * dy; foot = D / foc; ft = foot * math.sqrt(1 + (dx * dx + dy * dy) / (dz * dz)); s = in_sun(x, y, 0.0, M, k, half, o, .4); g = .55 + .45 * s; t = 0.0
             for big in range(2):
-                c = cell * 10.0 if big else cell * 1.0; f = 1.0 if big else faint * 1.0
-                u = abs(x / c - math.floor(x / c + .5)) * c * zoom; v = abs(y / c - math.floor(y / c + .5)) * c * zoom * se; t = max(t, f * max(0.0, 1.6 - u), f * max(0.0, 1.6 - v))
-            t = min(t, 1.0) * .5; vig = 1 - .22 * (((a - W / 2) / W) ** 2 + ((b - H * .55) / H) ** 2) * 2
-            for c in range(3): img[b, a, c] = (base[c] * (1 - t) + line[c] * t) * g * vig
-            Z[b, a] = y * ce
+                c = 100.0 if big else 10.0; w = min(1.0, max(0.0, c / ft / 5 - 1))
+                if w <= 0: continue
+                v1, v2 = abs(x / c - math.floor(x / c + .5)) * c, abs(y / c - math.floor(y / c + .5)) * c; hw = .010 * c; t = max(t, w * max(0.0, 1 - max(0.0, min(v1, v2) - hw) / ft) * min(1.0, hw / ft + .5))
+            t *= .5
+            for i in range(feet.shape[0]):
+                d = math.hypot(x - feet[i, 0], y - feet[i, 1]) - feet[i, 2]
+                if d < 0: g *= .3
+                elif d < 12: g *= 1 - .35 * math.exp(-d / 3)
+            m = 1 - math.exp(-(D / far) ** 2)
+            for c in range(3): v = (base[c] * (1 - t) + line[c] * t) * g; img[b, a, c] = v + (wall[c] - v) * m
+            Z[b, a] = D

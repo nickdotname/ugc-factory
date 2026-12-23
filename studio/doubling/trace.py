@@ -6,8 +6,19 @@ eye with a principal point of its own, once a pixel, then four times wherever an
 import math
 import numpy as np, numba as nb
 
-PLAIN, DOMINO, TOWER, COINS, CASH, WOOD, WALL = 0, 1, 2, 3, 4, 5, 6      # (a domino's kind is 100 + its number)
+PLAIN, DOMINO, TOWER, COINS, CASH, WOOD, WALL, CUBES = 0, 1, 2, 3, 4, 5, 6, 7      # (CUBES 7: made of twos, 8: of threes; a domino's kind is 100 + its number)
 COIN, COIN_H = .01905, .00152                    # a cent: 19.05 mm across, 1.52 mm thick (US Mint, coin specifications)
+
+
+def bundle(A, col, m=8):
+    """BALL or CAN rows and their colours, every m of them behind a row that is a ball round them all (last column: how many), so a ray
+    that misses that ball skips them. The rows keep their order: neighbours should come one after the other."""
+    out, cc = [], []; can = A.shape[1] == 5
+    for k in range(0, len(A), m):
+        g = A[k:k + m]; c = g[:, :3].copy(); r = g[:, 3].copy()
+        if can: c[:, 2] += g[:, 4] / 2; r = np.hypot(r, g[:, 4] / 2)
+        o = (c.min(0) + c.max(0)) / 2; R = float((np.linalg.norm(c - o, axis=1) + r).max()) * 1.0001; out.append(np.r_[o, R, [0.0] * can, len(g)]); cc.append(np.zeros(3)); out += [np.r_[v, 0.0] for v in g]; cc += list(col[k:k + m])
+    return (np.array(out), np.array(cc, float)) if out else (np.zeros((0, A.shape[1] + 1)), np.zeros((0, 3)))
 
 
 @nb.njit(cache=False, fastmath=True, inline='always')
@@ -53,14 +64,24 @@ def _hit(ox, oy, oz, dx, dy, dz, B, Bk, S, C, city, cell, cx0, cy0, eps, near, p
         if eps < t < best:
             best, what, who, face = t, 1, i, f
             if near: return best, what, who, face
-    for i in range(S.shape[0]):
-        px, py, pz = ox - S[i, 0], oy - S[i, 1], oz - S[i, 2]; b = px * dx + py * dy + pz * dz; q = b * b - (px * px + py * py + pz * pz) + S[i, 3] ** 2
+    i = -1
+    while i + 1 < S.shape[0]:
+        i += 1; px, py, pz = ox - S[i, 0], oy - S[i, 1], oz - S[i, 2]; b = px * dx + py * dy + pz * dz; q = b * b - (px * px + py * py + pz * pz) + S[i, 3] ** 2
+        if S[i, 4] > 0:                                                       # a bundle(): missed, so are all in it
+            if q <= 0: i += int(S[i, 4])
+            continue
         if q > 0:
             t = -b - math.sqrt(q)
             if eps < t < best:
                 best, what, who, face = t, 2, i, 0
                 if near: return best, what, who, face
-    for i in range(C.shape[0]):
+    i = -1
+    while i + 1 < C.shape[0]:
+        i += 1
+        if C[i, 5] > 0:
+            px, py, pz = ox - C[i, 0], oy - C[i, 1], oz - C[i, 2]; b = px * dx + py * dy + pz * dz
+            if b * b - (px * px + py * py + pz * pz) + C[i, 3] ** 2 <= 0: i += int(C[i, 5])
+            continue
         px, py = ox - C[i, 0], oy - C[i, 1]; a = dx * dx + dy * dy + 1e-18; b = px * dx + py * dy; q = b * b - a * (px * px + py * py - C[i, 3] ** 2)
         if q <= 0: continue
         t = (-b - math.sqrt(q)) / a; z = oz + t * dz; f = 0
@@ -206,6 +227,18 @@ def _seen(ox, oy, oz, dx, dy, dz, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, 
                 if .22 < a_ < .78 and .28 < b_ < .80:
                     if .27 < a_ < .73 and .33 < b_ < .75 and abs(a_ - .5) > .02: c0, c1, c2 = .10, .17, .24; shine = 1.0
                     else: c0 = c1 = c2 = .95
+            elif Bk[who] == CUBES or Bk[who] == CUBES + 1:                           # blocks 1 long: each its own tone and joints, and the seams of the copies it was made from
+                f_ = t * px / max(.08, abs(dx * nx + dy * ny + dz * nz)); m_ = 2 if Bk[who] == CUBES else 3; g_ = 1.0; hs = 0.0; near = min(1.0, max(0.0, .30 / f_ - .55))
+                for k in range(3):
+                    if k == face: continue
+                    q = (L0 + 1) * B[who, 12] if k == 0 else (L1 + 1) * B[who, 13] if k == 1 else (L2 + 1) * B[who, 14]; w = 2 * B[who, 12 + k]; e = abs(q - math.floor(q + .5)); g_ *= 1 - .50 * near * min(1.0, max(0.0, 1.25 - (e - .018) / (.8 * f_)))
+                    hs = hs * 7.13 + (math.floor(q) % (10 if m_ == 2 else 9)) * 12.9898 + 3.1; b = w
+                    for _ in range(3):
+                        b /= m_
+                        if b < 2.5 or b < 9 * f_: break
+                        e = abs(q / b - math.floor(q / b + .5)) * b; g_ *= 1 - .26 * max(0.0, 1 - e / (1.1 * f_ + .03))
+                    if near > 0 and k == 2: e = q - math.floor(q); g_ *= 1 + near * (.10 if e > .90 else -.05 if e < .10 else 0.0)
+                h_ = math.sin(hs + face * 5.3) * 43758.5453; h_ -= math.floor(h_); g_ *= 1 + .26 * (h_ - .5) * min(1.0, max(0.0, .5 / f_)); c0 *= g_; c1 *= g_; c2 *= g_; shine = .22
             elif Bk[who] == TOWER and face != 2:                                    # five floors of glass
                 u = (L1 if face == 0 else L0) * 7; v = (L2 * .5 + .5) * 5; fu, fv = u - math.floor(u), v - math.floor(v); far = min(1.0, max(0.0, (3.0 / (t * px) - 1.2) / 4))
                 pane = (.12 < fu < .88 and .22 < fv < .86); rn = math.sin(math.floor(u) * 91.7 + math.floor(v) * 47.3 + who * 13.1) * 43758.5; rn -= math.floor(rn)
@@ -246,7 +279,8 @@ def _seen(ox, oy, oz, dx, dy, dz, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, 
 
 
 @nb.njit(cache=False, fastmath=True, parallel=True)
-def shoot(img, Z, tags, eye, fwd, right, up, focal, cx, cy, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, cy0, sun, SKY, G, time, unit):
+def shoot(img, Z, tags, eye, fwd, right, up, focal, cx, cy, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, cy0, sun, SKY, G, time, unit, step=.10):
+    """step: how big a jump in colour, inside one face, is looked at four times (an edge always is)."""
     H, W = Z.shape; px = 1.0 / focal
     for v in nb.prange(H):
         for u in range(W):
@@ -257,7 +291,7 @@ def shoot(img, Z, tags, eye, fwd, right, up, focal, cx, cy, B, Bc, Bk, S, Sc, C,
         for u in range(1, W - 1):
             e = False
             for p, q in ((0, 1), (1, 0), (0, -1), (-1, 0)):
-                if tags[v + p, u + q] != tags[v, u] or abs(img[v + p, u + q, 0] - img[v, u, 0]) + abs(img[v + p, u + q, 1] - img[v, u, 1]) + abs(img[v + p, u + q, 2] - img[v, u, 2]) > .10: e = True; break
+                if tags[v + p, u + q] != tags[v, u] or abs(img[v + p, u + q, 0] - img[v, u, 0]) + abs(img[v + p, u + q, 1] - img[v, u, 1]) + abs(img[v + p, u + q, 2] - img[v, u, 2]) > step: e = True; break
             if not e: continue
             r = g = b_ = 0.0
             for p, q in ((-.125, -.375), (.375, -.125), (.125, .375), (-.375, .125)):
