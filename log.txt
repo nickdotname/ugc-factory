@@ -1,0 +1,7 @@
+characters: {'guide': 372, 'aisle': 357, 'foxes': 297, 'safety': 358, 'socks': 287}
+eleven: Hollis read 267 characters for 107 credits
+eleven: Sorrel read 115 characters for 46 credits
+[out#0/ogg @ 0x5582b44a1d00] Error opening output /home/runner/work/ugc-factory/ugc-factory/studio/tale/reads/guide.ogg: No such file or directory
+Error opening output file /home/runner/work/ugc-factory/ugc-factory/studio/tale/reads/guide.ogg.
+Error opening output files: No such file or directory
+ffmpeg
