@@ -158,7 +158,7 @@ class TestQuotaIsACap:
     def test_cq_band_bookings_follow_the_quota(self) -> None:
         config = cli.load_campaign(cli.CAMPAIGNS_DIR, "cq_band")
         quota = config.selection.style_quota or {}
-        assert sum(quota.values()) == config.posting.posts_per_day   # the quota is the whole day
+        assert sum(quota.values()) >= config.posting.posts_per_day   # the quota is the whole day; longer, its styles take turns (cli._quota_turn, 2026-12-22)
         assert "band" not in quota
 
 

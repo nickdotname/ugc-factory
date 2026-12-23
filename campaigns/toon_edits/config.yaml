@@ -160,7 +160,7 @@ funnel:
 
 selection:
   quota_only: true                # 2026-12-18: nothing but the new 3D math explainers (the cartoon and hose stock is never booked again)
-  style_quota: {math: 2, math3d: 1}         # 2026-12-19: 3 with posts_per_day (19 live topics: no topic twice in 3 nights). 2026-12-18: the 2D math explainers until the 3D ones (math3d) render nightly; then {math3d: 3}
+  style_quota: {math: 1, blocks: 1, math3d: 1}   # 2026-12-22 new formats live (Dylan). 2026-12-19: 3 with posts_per_day (19 live topics: no topic twice in 3 nights). 2026-12-18: the 2D math explainers until the 3D ones (math3d) render nightly; then {math3d: 3}
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

@@ -165,7 +165,7 @@ funnel:
 selection:
   # 2026-12-06: satisfy 4 (groove 3 of them, studio/nightly.yaml mix) and alife 1 a day; a style gets its slots and no more.
   # 2026-12-14: alife (median ~190 over 22 posts against satisfy's 2,300+) gives its slot up; turing and ebru take one each on trial.
-  style_quota: {sandart: 2, satisfy: 5, turing: 1, ebru: 1}   # 2026-12-22 Muse builder: soapfilm (294, n=3) off, its slot to sandart (2,251)
+  style_quota: {sandart: 2, satisfy: 4, turing: 1, wash: 1, rink: 1}   # 2026-12-22 new formats live (Dylan). 2026-12-22 Muse builder: soapfilm (294, n=3) off, its slot to sandart (2,251)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

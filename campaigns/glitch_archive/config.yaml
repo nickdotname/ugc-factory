@@ -165,7 +165,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {touch: 1}    # 2026-12-21: one touch a day while there are clips; the rest as before
+  style_quota: {touch: 1, bytes: 1}   # 2026-12-22 new formats live (Dylan). 2026-12-21: one touch a day while there are clips; the rest as before
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
