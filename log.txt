@@ -1,39 +1,41 @@
+['steal', 'cab', 'couch', 'stickball', 'hydrant', 'train', 'tank', 'laundry', 'rats', 'dutch']
 C Failed to load resource: the server responded with a status of 404 (File not found)
-load 4.2
-0.00 draw 0.02s shot 3.45s
-0.50 draw 0.01s shot 2.06s
-1.00 draw 0.01s shot 2.06s
-1.60 draw 0.02s shot 2.02s
-2.10 draw 0.01s shot 2.17s
-3.20 draw 0.02s shot 2.43s
-4.10 draw 0.01s shot 2.24s
-4.60 draw 0.01s shot 2.35s
-5.95 draw 0.01s shot 2.22s
-6.40 draw 0.01s shot 2.17s
-7.90 draw 0.01s shot 1.65s
-8.80 draw 0.01s shot 1.60s
-9.90 draw 0.02s shot 2.25s
-10.80 draw 0.02s shot 2.17s
-11.90 draw 0.01s shot 2.45s
-12.40 draw 0.01s shot 2.49s
-13.90 draw 0.01s shot 2.28s
-14.60 draw 0.01s shot 2.05s
-15.90 draw 0.01s shot 1.89s
-16.50 draw 0.01s shot 1.90s
-17.80 draw 0.01s shot 1.49s
-18.60 draw 0.01s shot 1.40s
-19.80 draw 0.01s shot 1.67s
-20.40 draw 0.01s shot 1.68s
-22.20 draw 0.01s shot 1.72s
+load 3.1
+0.00 draw 0.02s shot 2.37s
+0.70 draw 0.01s shot 1.24s
+1.80 draw 0.02s shot 1.19s
+1.95 draw 0.02s shot 1.53s
+2.30 draw 0.02s shot 1.71s
+3.00 draw 0.01s shot 1.61s
+3.95 draw 0.01s shot 1.63s
+4.50 draw 0.01s shot 2.16s
+5.95 draw 0.01s shot 1.36s
+6.60 draw 0.01s shot 1.19s
+7.00 draw 0.01s shot 1.14s
+7.90 draw 0.01s shot 1.12s
+8.60 draw 0.01s shot 1.10s
+9.90 draw 0.01s shot 1.64s
+11.90 draw 0.02s shot 1.72s
+12.30 draw 0.01s shot 1.73s
+12.80 draw 0.01s shot 1.59s
+13.90 draw 0.01s shot 1.53s
+15.00 draw 0.01s shot 1.46s
+19.80 draw 0.01s shot 1.24s
 C Failed to load resource: the server responded with a status of 404 (File not found)
-load 3.7
-0.00 draw 0.02s shot 3.25s
-1.00 draw 0.01s shot 1.69s
-2.10 draw 0.01s shot 1.47s
-4.10 draw 0.02s shot 1.90s
-5.95 draw 0.02s shot 1.69s
-7.90 draw 0.01s shot 1.74s
-10.40 draw 0.02s shot 2.25s
-12.40 draw 0.01s shot 2.40s
-16.00 draw 0.01s shot 2.08s
-18.00 draw 0.01s shot 1.58s
+load 2.9
+0.00 draw 0.02s shot 2.31s
+0.50 draw 0.01s shot 1.37s
+2.10 draw 0.01s shot 1.52s
+4.40 draw 0.01s shot 1.74s
+6.00 draw 0.01s shot 1.49s
+8.40 draw 0.01s shot 1.16s
+10.40 draw 0.01s shot 1.59s
+12.30 draw 0.02s shot 1.84s
+15.00 draw 0.01s shot 1.44s
+17.90 draw 0.01s shot 1.13s
+slice: jackson-heights golden slice steal > rats > awning > inflatable > couch > train > tank > laundry > hydrant > dutch | 22.6 s from 24.96
+done out/talk_golden.mp4 22.6 s
+
+real	14m45.111s
+user	4m33.925s
+sys	0m13.799s
