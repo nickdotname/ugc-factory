@@ -50,6 +50,9 @@ PAGES = {
                  trial=dict(INNER=HOLLIS, OUTER=HOLLIS, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE)),
     # the fake-out films (studio/turn/scripts.py), one narrator over psychedelic.station and math.explainer; about 450 characters a film, each bought once
     'turn': dict(account='psychedelic.station', live=False, night=300, model='eleven_v4_turbo', mood='plain', roles=dict(narrator=MATTHEW)),
+    # "What if <a moment of history> ran on our song?" (studio/history_stories.py): about 480 characters a film, each bought once.
+    # An excited voice, and not the one of the page's stories (Drew)
+    'history': dict(account='what.if.town', live=False, night=500, model='eleven_v4_turbo', mood='brisk', roles=dict(n=LAWRENCE)),
     # the same page's narrator, so the same voice; switch it on together with `trip`
     'mind': dict(account='psychedelic.station', live=False, night=400, model='eleven_v4_turbo', mood='plain', roles=dict(narrator=MATTHEW), trial=dict(narrator=HOLLIS)),
 }

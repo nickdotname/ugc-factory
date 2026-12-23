@@ -80,12 +80,22 @@ def sound(name):
         for k, f in enumerate((523, 659, 784, 1047)): c = _tone([(f, 1)], s(.4), .16, shape='sq'); a = s(.1 * k); y[a:a + len(c)] += c
     elif name == 'error': y = np.concatenate([_tone([(196, 1)], s(.14), .3, shape='sq'), np.zeros(s(.05)), _tone([(147, 1)], s(.3), .16, shape='sq')])
     elif name == 'static': y = _noise(s(.5)) * np.minimum(1, np.arange(s(.5))[::-1] / s(.15)) * .5
+    elif name == 'knock':                                       # knuckles, or a spear's end, on a thick door
+        y = _glide(230, 120, s(.35), .05) + .7 * _tone([(410, .5), (640, .3), (1010, .15)], s(.35), .035) + .4 * _low(_noise(s(.35)), 5) * 2 * _env(s(.35), .0005, .012)
+    elif name == 'creak':
+        n = s(.6); t = np.arange(n) / SR; y = np.sign(np.sin(2 * np.pi * np.cumsum(38 + 60 * (t / .6) ** 2) / SR)) * np.minimum(1, np.minimum(t / .05, (.6 - t) / .1)); y = y - _low(y, 30); y = _low(y, 5)
+    elif name == 'clang': y = sum(_tone([(f, g)], s(.9), d) for f, g, d in ((1130, .5, .30), (1710, .35, .22), (2960, .25, .15), (4410, .15, .08))) + .3 * _noise(s(.9)) * _env(s(.9), .0005, .01)
+    elif name == 'cheer':                                       # a square full of people: many held vowels, each with its own pitch and start
+        n = s(2.2); t = np.arange(n) / SR; r = np.random.default_rng(5); y = np.zeros(n)
+        for _ in range(60):
+            f = r.uniform(170, 420) * (1 + .10 * np.sin(np.pi * np.minimum(1, t / r.uniform(.5, 1.4))) + .008 * np.sin(2 * np.pi * r.uniform(4, 7) * t)); p = 2 * np.pi * np.cumsum(f) / SR + r.uniform(0, 6); v = sum(np.sin(k * p) * g for k, g in ((1, .5), (2, .7), (3, .55), (4, .3), (6, .12))); y += v * np.clip((t - r.uniform(0, .14)) / .08, 0, 1) * np.exp(-np.maximum(0, t - r.uniform(.6, 1.3)) / .35)
+        y = y / 60 + .10 * _low(_noise(n), 3) * np.minimum(1, t / .1) * np.exp(-t / .8)
     else: raise KeyError('no sound called %r' % name)
     p = float(np.abs(y).max()) or 1.0
     return y / p
 
 
-NAMES = ('thud', 'boom', 'crash', 'whoosh', 'pop', 'click', 'tick', 'ding', 'bell', 'siren', 'crack', 'rain', 'bark', 'wind', 'chime', 'blip', 'select', 'hit', 'win', 'error', 'static')
+NAMES = ('thud', 'boom', 'crash', 'whoosh', 'pop', 'click', 'tick', 'ding', 'bell', 'siren', 'crack', 'rain', 'bark', 'wind', 'chime', 'blip', 'select', 'hit', 'win', 'error', 'static', 'knock', 'creak', 'clang', 'cheer')
 
 
 def track(events, dur, out_wav):
