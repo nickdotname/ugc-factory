@@ -30,15 +30,29 @@ def ring(a, f=30, d=8): return 0. if a <= 0 else math.exp(-d * a) * math.sin(f *
 def rnd(i): return (math.sin(i * 127.1 + 3.7) * 43758.5453) % 1
 
 
+CREDIT = 240                                                        # nothing lettered goes above this line: the credit is there (gags_bakery.py)
+_CAM = [None]
+def top_of(M): return min(_CAM[0].to_px((M @ np.array([x, y, .2, 1]))[:3])[1] for x in (-.5, .5) for y in (-.09, 1.09))
+def letter(st, ch, M, look, char=0.):
+    """A letter kept under the credit: one that is thrown or dropped from higher up is held down to the line."""
+    cam = _CAM[0]; over = CREDIT - top_of(M)
+    if over > 0: M = T(*(-cam.u * over * cam.px(float((M[:3, 3] - cam.eye) @ cam.f)))) @ M
+    C.letter(st, ch, M, look, char)
+def lying(st, ch, M, look):
+    """One on the table: it folds away as the table carries it up to the credit."""
+    k = sm(-6, 70, top_of(M) - CREDIT)
+    if k > .02: C.letter(st, ch, M @ S(k, k, k), look)
+
+
 # ---- words -------------------------------------------------------------------------------------------------------------------------
-def put(st, cam, words, y, h, t, look='icing', depth=5.5, cx=495, out=None, maxw=850, wob=1., gap=.05, char=0., deal=.03, fx='drop'):
+def put(st, cam, words, y, h, t, look='icing', depth=5.5, cx=495, out=None, maxw=850, wob=1., gap=.05, char=0., deal=.03, fx='drop', kick=1.):
     """A line of [(word, when it is sung)] with its feet at y px, h px tall. Each letter drops, lands on its moment and squashes. out: when it is knocked off."""
     text = ' '.join(a for a, _b in words); L, tot = C.spell(text, gap); h = min(h, maxw / tot); k = cam.px(depth) * h; F = cam.face(); i = 0; j = 0
     for c, x in L:
         if c == ' ': j += 1; i = 0; continue
         a = t - words[j][1] - i * deal; i += 1
         if a < -.07: continue
-        o = 0 if out is None else max(0., t - out - .012 * abs(x) * 0); q = rnd(x * 9 + y)
+        o = 0 if out is None else max(0., t - out) * kick; q = rnd(x * 9 + y)
         if o > .8: continue
         p = cam.at_px(cx + x * h, y, depth); e = min(0., a) / .07; hit = ring(a, 27, 9); sy, sx = 1 - .34 * hit, 1 + .22 * hit
         if fx == 'drop': p = p + cam.u * k * .95 * e * e
@@ -46,7 +60,7 @@ def put(st, cam, words, y, h, t, look='icing', depth=5.5, cx=495, out=None, maxw
         ro = wob * (.035 * math.sin(t * 3.1 + x * 2) + .10 * hit * (1 if q > .5 else -1)); p = p + cam.u * k * .03 * wob * math.sin(t * 4 + x * 1.7)
         M = T(*p) @ F @ T(0, 0, 0)
         if o > 0: M = T(*(p + (cam.r * (x * .5 + (q - .5) * 3) * 1.6 + cam.u * (2.2 + 2 * q)) * o * k / .35 * .9 - cam.u * 11 * o * o + (-cam.f) * 1.5 * o)) @ F @ R((q - .5) * 9 * o, (q - .3) * 9 * o, (q - .5) * 14 * o)
-        C.letter(st, c, M @ R(-.05, .0, ro) @ S(k * sx, k * sy, k), look, char)
+        letter(st, c, M @ R(-.05, .0, ro) @ S(k * sx, k * sy, k), look, char)
 
 
 def crumbs(st, p, t, n=22, v=2.6, seed=0, col='#ffffff', bake=.35, size=.05, g=7., spread=1., floor=None):
@@ -77,8 +91,8 @@ def path(keys, t):
         i = next(i for i in range(len(keys) - 1) if t < keys[i + 1][0]); a, b = keys[i], keys[i + 1]; u = (t - a[0]) / (b[0] - a[0]); u = u * u * (3 - 2 * u); k = [t] + [mixv(a[j], b[j], u) if j < 3 else a[j] * (1 - u) + b[j] * u for j in range(1, 5)]
     return k
 def film(k, t, shakes=()):
-    e, a = np.array(k[1], float), np.array(k[2], float); s = sum(p * math.exp(-11 * (t - q)) * math.sin(62 * (t - q)) for q, p in shakes if t > q); d = np.array([math.sin(t * 1.9) * .05, math.sin(t * 2.7 + 1) * .035, 0])
-    return Cam(e + d + (s * .3, s, 0), a + d * .4 + (0, s * .8, 0), k[3], k[4] + s * .08)
+    e, a = np.array(k[1], float), np.array(k[2], float); s = sum(p * math.exp(-11 * (t - q)) * math.sin(62 * (t - q)) for q, p in shakes if t > q); q = 2 * math.pi * t / (T1 - T0); d = np.array([math.sin(q * 4) * .05, math.sin(q * 5 + 1) * .035, 0])        # whole turns: the end meets the start
+    _CAM[0] = Cam(e + d + (s * .3, s, 0), a + d * .4 + (0, s * .8, 0), k[3], k[4] + s * .08); return _CAM[0]
 def lag(ks, t, r, f=.94):
     """The camera the words hang on: mostly the real one, a little behind, so they slide against the room."""
     a, b = path(ks, t), path(ks, r); return Cam(mixv(b[1], a[1], f), mixv(b[2], a[2], f), b[3] * (1 - f) + a[3] * f, a[4] * .6)
@@ -162,7 +176,7 @@ def words12(st, t, ks):
             b = a - i * .045
             if b < -.07 or o > .7: continue
             r = i > 3; e = min(0., b) / .07; hit = ring(b, 27, 9); st_ = .22 * sm(0, at('piece') - at('tearing'), a) * (1 - s); p = c.at_px(495 + x * hh * (1 - .08 * s) + (52 if r else -42) * s, 520 + (26 if r else -8) * s, 5.4) + c.u * k * 1.5 * e * e + (c.r * (9 * o if r else -2.5 * o) + c.u * (1.5 * o - 9 * o * o))
-            C.letter(st, ch, T(*p) @ F @ R(0, 0, (-.20 if r else .11) * s + .04 * math.sin(t * 34 + i) * (a > 0) * (1 - s) + (-6 * o if r else 4 * o)) @ S(k * (1 + st_ * (i in (3, 4)) + .2 * hit), k * (1 - .3 * hit), k), 'crust')
+            letter(st, ch, T(*p) @ F @ R(0, 0, (-.20 if r else .11) * s + .04 * math.sin(t * 34 + i) * (a > 0) * (1 - s) + (-6 * o if r else 4 * o)) @ S(k * (1 + st_ * (i in (3, 4)) + .2 * hit), k * (1 - .3 * hit), k), 'crust')
         if 0 < t - at('piece') < .3: q = c.at_px(520, 470, 5.3); crumbs(st, q, t - at('piece'), 16, 1.8, 40, size=.035)
         put(st, c, [('A', at('a')), ('PIECE', at('piece')), ('OF', at('of')), ('MY', at('my'))], 645, 78, t, depth=5.5, out=out)
         return
@@ -175,6 +189,7 @@ def shot12(st, t):
     ks = K1(); k = path(ks, t); cam = film(k, t, [(at('heart') + .16, .16), (at('shit'), .12)]); tp = on2(t); x = cam.at[0]
     if x < 6.2: day(st, t, tp, cam)
     if x > 3.0: souvenir(st, t, tp, cam)
+    if t < 1.2: dead(st, t + T1 - T0)
     carry(st, t, tp); words12(st, t, ks); f = white(st, cam, t, at('i') + .02, .14, .2); lt = dict(blur=(float(np.linalg.norm(cam.at - cam.eye)), 1.1, 46., 12.), fade_k=f)
     if x > 6: lt.update(sky=(.58, .60, .58), gnd=(.30, .24, .18))
     return cam, lt, dict(area=((x, 1.4, 0), 4.6))
@@ -193,7 +208,7 @@ def shot3(st, t):
     L, tot = C.spell('FEAR', .02); k = 2.25 / tot / 1.12             # FEAR: the teeth
     for i, (ch, x) in enumerate(L):
         a = t - f - i * .03; q = 1.0 if a > 0 else 0.; y = 2.62 - .90 * k * 1.12 * spring(a + .05, 25, 9) if a > -.05 else 9
-        if y < 9: bite = .9 * sm(chomp - .14, chomp, t); C.letter(st, ch, B @ T(x * k * 1.12, y - bite - .0, .34) @ R(-.08, 0, .05 * math.sin(tp * 40 + i * 2)) @ S(k * 1.12, k * 1.12 * (1 + .12 * ring(a)), k), 'icing')
+        if y < 9: bite = .9 * sm(chomp - .14, chomp, t); letter(st, ch, B @ T(x * k * 1.12, y - bite - .0, .34) @ R(-.08, 0, .05 * math.sin(tp * 40 + i * 2)) @ S(k * 1.12, k * 1.12 * (1 + .12 * ring(a)), k), 'icing')
     low = -.35 + .55 * sm(chomp - .14, chomp, t)
     for i in range(6): st.draw(C._C.setdefault('fang', O.mesh([O.rod((0, 0, 0), (0, .34, 0), .13, .025, col=C.CREAM, gloss=.5)], .025)), B @ T((i - 2.5) * .40, .5 + low + .06 * math.sin(i * 2), .42))
     a = t - at('i'); jerk = [at('should') + .02, at('not'), f + .02, i2 + .02]; drag = sum(sm(q, q + .13, t) for q in jerk) / 4; z = 3.5 - 2.75 * drag; X = .06 + .34 * math.sin(tp * 8) * (1 - .6 * drag); u = np.linspace(0, 1, 26); wv = np.sin(u * 9 - tp * 14) * .09 * (1 - u); p = np.stack([u * X + wv, .62 + .25 * np.sin(u * 3.1) - .28 * u + 0 * u, -.6 + (z + .6) * u], 1)      # a tongue of jam round his middle
@@ -218,7 +233,7 @@ def flat(st, words, z, h, t, look='icing', cx=-.1, deal=.03, tip=0., maxw=2.45, 
         if c == ' ': j += 1; i = 0; continue
         a = t - words[j][1] - i * deal; i += 1
         if a < -.07: continue
-        e = min(0., a) / .07; hit = ring(a, 27, 9); C.letter(st, c, T(cx + x * h, .12 + 1.6 * e * e, z) @ R(-math.pi / 2 + tip, 0, .05 * math.sin(x * 7 + z) + .1 * hit) @ T(0, 0, .02) @ S(h * (1 + .2 * hit), h * (1 - .3 * hit), h), look)
+        e = min(0., a) / .07; hit = ring(a, 27, 9); lying(st, c, T(cx + x * h, .12 + 1.6 * e * e, z) @ R(-math.pi / 2 + tip, 0, .05 * math.sin(x * 7 + z) + .1 * hit) @ T(0, 0, .02) @ S(h * (1 + .2 * hit), h * (1 - .3 * hit), h), look)
 
 
 POUND = lambda: [(at('knead'), 1, 1), (at('it4') + .02, 1, 0), (at('like') + .06, 0, 1), (at('making'), 1, 0), (at('making') + .16, 0, 1), (at('some'), 1, 1)]
@@ -235,7 +250,7 @@ def shot456(st, t):
         for s in (-1, 1): C.fist(st, C_ @ T(s * 1.42, .16, .06) @ R(-.95, 0, 0) @ S(.8), left=s > 0)
     kd0 = at('knead'); flat(st, [('IT', at('it2') + .06), ('BECOME', at('become'))], -.62, .42, t); a = t - cl; L, tot = C.spell('CLEAR', .05); h = 2.5 / tot
     if t > cl - .07 and t < at('with') + .3:
-        for i, (c, x) in enumerate(L): b = a - i * .03; hit = ring(b + .03, 24, 7); C.letter(st, c, T(-.1 + x * h, .10, 1.02) @ R(-math.pi / 2, 0, .05 * hit) @ S(h * (1 + .15 * hit), h * (1 - .2 * hit), h * max(.05, spring(b + .07, 22, 8))), 'clear')
+        for i, (c, x) in enumerate(L): b = a - i * .03; hit = ring(b + .03, 24, 7); lying(st, c, T(-.1 + x * h, .10, 1.02) @ R(-math.pi / 2, 0, .05 * hit) @ S(h * (1 + .15 * hit), h * (1 - .2 * hit), h * max(.05, spring(b + .07, 22, 8))), 'clear')
     if t < kd0: flat(st, [('THAT', at('that2')), ('YOU', at('you'))], 2.02, .44, t)
     if t < kd0: flat(st, [('NO', at('no')), ('LONGER', at('longer'))], 2.80, .46, t)
     # NEED, then KNEAD, then BREAD: the same five lumps
@@ -250,7 +265,7 @@ def shot456(st, t):
             if K and i == 0: b = t - kd; e = min(0., b) / .09; hit = ring(b, 27, 9); xx = x * h
             if b < -.09: continue
             pr = press * (1 if not K else (.8 + .2 * math.sin(i * 2 + tp * 9))); sy, sx = (1 - .70 * pr) * (1 - .3 * hit), 1 + .16 * pr + .1 * hit; k = h4 + (h - h4) * mv if K else h4; ang = -math.pi / 2 * (1 - stand) - .06
-            C.letter(st, c, T(-.10 + xx, y + 1.9 * e * e + .12 * (1 - stand), ZN + .36 * (1 - stand)) @ R(ang, 0, .05 * math.sin(i * 3 + tp * 5) * (1 - pr)) @ S(k * sx, k * sy, k * (1 + .5 * pr)), 'jam' if (K and i == 0) else 'dough')
+            letter(st, c, T(-.10 + xx, y + 1.9 * e * e + .12 * (1 - stand), ZN + .36 * (1 - stand)) @ R(ang, 0, .05 * math.sin(i * 3 + tp * 5) * (1 - pr)) @ S(k * sx, k * sy, k * (1 + .5 * pr)), 'jam' if (K and i == 0) else 'dough')
         if n < t < at('with') + .2: flat(st, [('IT', at('it3'))], ZN + 1.0, .42, t, cx=.45, tip=.8 * stand)
         for tm, a, b in P: poof(st, (0, .1, ZN - 1.2), t - tm, 1.1, 8, tm * 7, .42, .4, (1.3, .35, .7)); crumbs(st, (0, .2, ZN + .2), t - tm, 12, 2.4, tm * 5, '#f6e3bd', 0, .04)
     if t >= bd - .06:                                               # BREAD ... HEAD
@@ -261,9 +276,9 @@ def shot456(st, t):
             else:
                 k = h
                 if knock > 0: xx -= 4.6 * knock * (1.2 - .3 * i); y += 1.6 * knock - 7 * knock ** 2; ro += 11 * knock; z += 2 * knock
-            C.letter(st, c, T(-.10 + xx, y - .04 * abs(xx) * go, z) @ R(-.05, 0, ro) @ S(k * (1 + .25 * (1 - sc)), k * sc, k), 'crust', char=.10 * math.sin(i * 5))
+            letter(st, c, T(-.10 + xx, y - .04 * abs(xx) * go, z) @ R(-.05, 0, ro) @ S(k * (1 + .25 * (1 - sc)), k * sc, k), 'crust', char=.10 * math.sin(i * 5))
         b = t - hd
-        if b > -.09: e = min(0., b) / .09; C.letter(st, 'H', T(-.10 + LH[0][1] * H4 + 3.0 * e, yb + .5 * e * e, ZN - .25) @ R(-.05, 0, -.5 * e + .15 * ring(b)) @ S(H4 * (1 - .15 * ring(b)), H4, H4), 'jam')
+        if b > -.09: e = min(0., b) / .09; letter(st, 'H', T(-.10 + LH[0][1] * H4 + 3.0 * e, yb + .5 * e * e, ZN - .25) @ R(-.05, 0, -.5 * e + .15 * ring(b)) @ S(H4 * (1 - .15 * ring(b)), H4, H4), 'jam')
         if t < bd + .7: steam(st, (0, .7, ZN), t, 8, 1.2, .32)
         poof(st, (0, .2, ZN + .2), t - bd, 1.1, 8, 3, .6, .5); crumbs(st, (-.9, top + .3, ZN), knock, 18, 2.6, 60)
     if t > at('got') - .12:                                         # he comes up under it, and his head proves
@@ -288,6 +303,10 @@ def shot456(st, t):
 
 # ---- 7: the wake ---------------------------------------------------------------------------------------------------------------------
 def K7(): m, d = at('mourning'), at('dead'); f = K1()[0]; return [(at('im') - .1, (.55, 2.6, 4.6), (.1, 2.25, -.5), 34, -.06), (m + .28, (-.75, 2.9, 7.6), (.12, 1.95, 0), 34, .03), (at('hard'), (.35, 2.3, 8.3), (.12, 1.92, 0), 34, 0.), (at('like2'), (.75, 2.2, 7.6), (.12, 1.9, 0), 34, -.025), (d, (.1, 2.1, 7.2), (.12, 1.88, 0), 34, .02), (T1 - T0, f[1], f[2], 34, 0.)]
+def dead(st, t):
+    """DEAD, the last word: it lands at the end and lies there over the loop's first frames, until the hand comes for the heart. t may run past the end."""
+    d, end = at('dead'), T1 - T0; c = lag(K7(), min(t, end), d + .1, .9); put(st, c, [('DEAD', d)], 1330, 290, t, 'burnt', depth=5.4, deal=.0, wob=.2, out=end + .34)
+    q = c.at_px(495, 1330, 6.1); crumbs(st, q, t - d, 26, 2.6, 90, bake=1., size=.05); poof(st, c.at_px(495, 1330, 6.0), t - d, 1.1, 8, 8, .22, .3)
 def shot7(st, t):
     ks = K7(); d = at('dead'); hd = at('hard'); cam = film(path(ks, t), t, [(hd, .16), (d, .15)]); end = T1 - T0; tp = on2(t); C.kitchen(st, t % 100); back = sm(d + .10, end - .02, t); hop = .22 * math.sin(min(1., max(0., (t - hd) / .26)) * math.pi) + .16 * math.sin(min(1., max(0., (t - d) / .22)) * math.pi); sob = math.sin(tp * 17)
     # the heart in its tin; at the end the tin falls away and it stands up whole
@@ -310,8 +329,8 @@ def shot7(st, t):
     c = lag(ks, t, at('hard'), .8); o1, o2 = at('that3') + .0, d - .06
     put(st, c, [("I'M", at('im'))], 350, 96, t, depth=5.9, out=o1); put(st, c, [('MOURNING', at('mourning'))], 495, 150, t, 'icing', depth=5.8, out=o1, deal=.03, wob=1.6); put(st, c, [('SO', at('so'))], 612, 96, t, depth=5.7, out=o1, cx=215); put(st, c, [('HARD', hd)], 690, 185, t, 'stale', depth=5.4, out=o1, wob=.1, deal=.0, cx=600, maxw=560)
     if t > hd: q = c.at_px(600, 690, 6.2); crumbs(st, q, t - hd, 22, 2.0, 80, bake=.6, size=.045); poof(st, c.at_px(600, 690, 6.3), t - hd, .9, 8, 6, .4, .4)
-    if t > at('that3') - .1: c = lag(ks, t, at('feels'), .85); put(st, c, [('THAT', at('that3')), ('IT', at('it5')), ('FEELS', at('feels'))], 365, 104, t, depth=5.7, out=d + .12); put(st, c, [('LIKE', at('like2')), ("YOU'RE", at('youre2'))], 490, 116, t, depth=5.6, out=d + .12)
-    if t > d - .09: c = lag(ks, t, d + .1, .9); put(st, c, [('DEAD', d)], 1330, 290, t, 'burnt', depth=5.4, deal=.0, wob=.2); q = c.at_px(495, 1330, 6.1); crumbs(st, q, t - d, 26, 2.6, 90, bake=1., size=.05); poof(st, c.at_px(495, 1330, 6.0), t - d, 1.1, 8, 8, .22, .3)
+    if t > at('that3') - .1: c = lag(ks, t, at('feels'), .85); put(st, c, [('THAT', at('that3')), ('IT', at('it5')), ('FEELS', at('feels'))], 365, 104, t, depth=5.7, out=d + .02, kick=2.3); put(st, c, [('LIKE', at('like2')), ("YOU'RE", at('youre2'))], 490, 116, t, depth=5.6, out=d + .02, kick=2.3)
+    if t > d - .09: dead(st, t)
     if hv > 0: grab = np.array([.84, 1.03, .58]) + np.array([1.0, .75, .4]) + np.array([2.2, .6, 0]) * (1 - sm(d + .1, end, t)); C.hand(st, T(*(grab + (.22, .16, .12))) @ aim((-.78, -.42, -.08), (-.1, -.2, -1)) @ S(1.02), .30, .16, .4, left=True)
     n = 1 - back; mx = lambda a, b: tuple(mixv(b, a, n)); W = O.WARM; f = white(st, cam, t, at('im') + .0, .08, .22)
     return cam, dict(key_col=mx((.50, .60, 1.25), W['key_col']), sky=mx((.20, .23, .46), W['sky']), gnd=mx((.13, .08, .13), W['gnd']), rim_col=mx((.5, .5, 1.0), W['rim_col']), points=[((-.32, .72, 1.4), (1., .55, .18), 1.0 * n), ((.36, .72, 1.4), (1., .55, .18), 1.0 * n), ((0, 3.6, -1.2), (1., .6, .3), .7 * n)], vig=.55 + .4 * n, exp=1. + .12 * n, blur=(None, 1.1 + .0, 46., 12.), fade_k=f), dict(area=((0, 1.4, 0), 4.6))
