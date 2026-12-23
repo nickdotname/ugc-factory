@@ -105,7 +105,7 @@ def ground(name, R, cols, work):
         z = cv2.imread(P('%d.jp2' % j), cv2.IMREAD_UNCHANGED)
         if z is None: print('not rendered: no ground for', name); raise SystemExit(3)
         Z.append(z.astype(np.float32) - E.OFF)
-    world = planet(); pics = [None] * 4; lakes_ = [None] * 4; edge = lambda n: np.clip((1 - np.abs(np.linspace(-1, 1, n))) / .10, 0, 1)
+    world = planet(); pics = [None] * 4; lakes_ = [None] * 4; dry = [None] * 4; edge = lambda n: np.clip((1 - np.abs(np.linspace(-1, 1, n))) / .10, 0, 1)
     def outer(j, n):
         g = ((np.arange(n) + .5) / n * 2 - 1) * L[j][2]; X, Y = np.meshgrid(g, -g); la, lo = inverse(X, Y, L[j][0], L[j][1]); x, y = forward(la, lo, *L[j + 1][:2]); h = L[j + 1][2]; return (x / h + 1) / 2, (1 - y / h) / 2
     for j in (3, 2, 1, 0):                                                          # from the outside in: the edge of a square runs into the one round it
@@ -114,7 +114,7 @@ def ground(name, R, cols, work):
         k = 900 if j else n; s = cv2.resize(Z[j], (k, k), interpolation=cv2.INTER_AREA); sun, amb = E.bake(np.maximum(s, 0) + np.minimum(s, 0) * .35, 2 * L[j][2] / k, BAKE[j], az=318, alt=30, sky=8); T = 2048
         p = cv2.imread(P('%d.webp' % j))[..., ::-1].astype(np.float32) / 255; p = cv2.resize(p, (T, T), interpolation=cv2.INTER_AREA) ** 2.2; g = p @ np.float32([.3, .59, .11]); p = np.clip(g[..., None] + (p - g[..., None]) * 1.18, 0, 1); p = .62 * (1 - np.exp(-p * 2.7)) + .010      # lifted, with the snow held back
         z = cv2.resize(Z[j], (T, T), interpolation=cv2.INTER_CUBIC); land = np.clip((z - (-6 if j > 1 else -400)) / 6, 0, 1)[..., None]; land = cv2.GaussianBlur(land, (0, 0), .8)
-        px = lambda la, lo: tuple((v / L[j][2] * s_ + 1) / 2 * T - .5 for v, s_ in zip(forward(la, lo, *L[j][:2]), (1, -1))); lake = lakes(px, (T, T)); lakes_[j] = lake; land = (land * (1 - lake))[..., None]
+        px = lambda la, lo: tuple((v / L[j][2] * s_ + 1) / 2 * T - .5 for v, s_ in zip(forward(la, lo, *L[j][:2]), (1, -1))); lake = lakes(px, (T, T)); lakes_[j] = lake; land = (land * (1 - lake))[..., None]; dry[j] = land[..., 0]
         water = E.ramp(np.where(lake > 0, np.minimum(z, -600), z), WATER); p = p * land + water * (1 - land); sun, amb = (cv2.resize(q.astype(np.float32), (T, T), interpolation=cv2.INTER_CUBIC) for q in (sun, amb))
         c = p * (np.clip(sun, 0, 1.6)[..., None] * np.float32([1.16, .96, .72]) + np.clip(amb, 0, 1)[..., None] * np.float32([.22, .33, .55])); c = shoulder(c)
         if j < 3: u, v = outer(j, T); e = np.minimum.outer(edge(T), edge(T)); e = (e * e * (3 - 2 * e))[..., None]; c = c * e + bil(pics[j + 1], u, v) * (1 - e)
@@ -127,7 +127,7 @@ def ground(name, R, cols, work):
         if j:
             li = cv2.imread(P('%d_light.webp' % j), 0).astype(np.float32) / 255; who = cv2.imread(P('%d_which.png' % j), 0); wn = cv2.imread(P('%d_when.png' % j), 0); T = li.shape[0]; col = np.float32([[.10, .20, .30]] + [[v ** 2.2 for v in rgb(c)] for c in cols]); li = np.clip(li - .05, 0, 1) ** 1.25 * (1 - cv2.resize(lakes_[j], (T, T), interpolation=cv2.INTER_AREA))      # HydroRIVERS runs its lines on through the lakes
             up = lambda a, k: cv2.resize(a, (T, T), interpolation=k); glow = np.clip(col[up(who, cv2.INTER_NEAREST)] * li[..., None] * 1.25, 0, 1); files['r%d.jpg' % j] = W('r%d.jpg' % j); E.write_rgb(files['r%d.jpg' % j], glow ** (1 / 2.2), 92)
-            tint = np.stack([(who == k).astype(np.float32) for k in (1, 2, 3)], -1); tint = cv2.GaussianBlur(cv2.resize(tint, (1024, 1024), interpolation=cv2.INTER_LINEAR), (0, 0), 1.6); files['t%d.png' % j] = W('t%d.png' % j); cv2.imwrite(files['t%d.png' % j], (tint[..., ::-1] * 255).astype(np.uint8))
+            tint = np.stack([(who == k).astype(np.float32) for k in (1, 2, 3)], -1); tint = cv2.GaussianBlur(cv2.resize(tint, (1024, 1024), interpolation=cv2.INTER_LINEAR), (0, 0), 1.6) * cv2.resize(dry[j], (1024, 1024), interpolation=cv2.INTER_AREA)[..., None]; files['t%d.png' % j] = W('t%d.png' % j); cv2.imwrite(files['t%d.png' % j], (tint[..., ::-1] * 255).astype(np.uint8))
             files['w%d.png' % j] = W('w%d.png' % j); cv2.imwrite(files['w%d.png' % j], cv2.GaussianBlur(cv2.resize(wn, (1024, 1024), interpolation=cv2.INTER_LINEAR), (0, 0), 1.2))
         out.append(dict(half=h, cut=j > 0))
     files['globe.jpg'] = W('globe.jpg'); E.write_rgb(files['globe.jpg'], world ** (1 / 2.2), 90)
