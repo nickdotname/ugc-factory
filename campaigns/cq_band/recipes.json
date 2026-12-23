@@ -22066,6 +22066,42 @@
     ]
    ],
    "clip": "hook_49.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_gags_508748.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "gags",
+   "seed": 508748,
+   "window": [
+    39.74,
+    53.5
+   ],
+   "plan": {
+    "t0": 39.74,
+    "t1": 53.5,
+    "route": [
+     "hair"
+    ],
+    "stunts": [],
+    "what": "gags",
+    "trial": true
+   },
+   "knobs": {
+    "verse": "hair",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22328,6 +22364,11 @@
    ],
    "game": [
     "parts"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "hair"
    ]
   }
  },
@@ -22673,6 +22714,11 @@
    ],
    "game": [
     "parts"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "hair"
    ]
   }
  }
