@@ -898,6 +898,19 @@
     "jatte",
     "proverbs"
    ]
+  },
+  "seek": {
+   "set": [
+    "proverbs1",
+    "proverbs2",
+    "proverbs3",
+    "proverbs4",
+    "proverbs5",
+    "proverbs6",
+    "proverbs7",
+    "proverbs8",
+    "proverbs9"
+   ]
   }
  },
  "nightly": [
@@ -3937,6 +3950,36 @@
     "detail:arnolfini"
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_seek_140361.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "seek",
+   "seed": 140361,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": null,
+   "knobs": {
+    "set": "proverbs2",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "detail:proverbs"
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -4855,6 +4898,19 @@
     "pearl",
     "jatte",
     "proverbs"
+   ]
+  },
+  "seek": {
+   "set": [
+    "proverbs1",
+    "proverbs2",
+    "proverbs3",
+    "proverbs4",
+    "proverbs5",
+    "proverbs6",
+    "proverbs7",
+    "proverbs8",
+    "proverbs9"
    ]
   }
  }
