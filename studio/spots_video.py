@@ -66,19 +66,23 @@ class Run:
                     frames=fr, kicks=self.kicks, scale=sc, sub=int(os.environ.get('CQ_SUB', 3)), **{k: P[k] for k in ('groups', 'doorz', 'doorg', 'fogk', 'fogz', 'lampgain', 'bloom', 'people', 'near', 'palette', 'shine', 'sky', 'block') if k in P})
 
 
+def shoot(tmp, frames, png):
+    """The page's frames through the machine's Chrome (animkit/skills/spots/shoot.mjs); their paths in order."""
+    rr = subprocess.run(['node', os.path.join(KIT, 'shoot.mjs'), tmp, frames, '1' if png else '0'], env=PT.chrome_env(), stdin=subprocess.DEVNULL); fs = sorted(os.path.join(tmp, 'shots', x) for x in os.listdir(tmp + '/shots'))
+    if rr.returncode or not fs: sys.exit('spots: the picture failed')
+    return fs
+
+
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); R = Run(song_dir, seed); keep = os.environ.get('CQ_SPOTS_WORK'); tmp = keep or tempfile.mkdtemp(prefix='spots-'); os.makedirs(tmp, exist_ok=True); t0 = time.time()
     if '--sound' in sys.argv: sound(R, out); return
-    f, sc = light(R.P, tmp, bool(os.environ.get('CQ_QUICK'))); sj = tmp + '/v.json'; sp = dict(spec=R.spec(sc), files=f, dur=R.n / FPS, out=tmp + '/v.mp4')
-    with open(sj, 'w') as h: json.dump(sp, h)
-    if '--spec' in sys.argv: shutil.copy(sj, tmp + '/spec.json'); print('spec', tmp + '/spec.json'); return
-    env = PT.chrome_env(); build = [sys.executable, os.path.join(KIT, 'build_spots.py'), sj]
+    f, sc = light(R.P, tmp, bool(os.environ.get('CQ_QUICK'))); kit = os.path.join(HERE, 'animkit', 'kit'); f['spec.json'] = tmp + '/spec.json'
+    with open(tmp + '/spec.json', 'w') as h: json.dump(R.spec(sc), h)
+    with open(tmp + '/v.json', 'w') as h: json.dump(dict(files=f, n=R.n, kit=kit, page=os.path.join(KIT, 'spots.html')), h)
     if '--frames' in sys.argv:
-        fr = [int(x) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]; rr = subprocess.run(build + ['--snap', ','.join('%.4f' % (min(x, R.n - 1) / FPS) for x in fr)], env=env, capture_output=True, text=True); d = tmp + '/v.snaps'; assert os.path.isdir(d), rr.stdout[-1500:] + rr.stderr[-1500:]
-        fs = sorted((float(x.split('-at-')[-1][:-5].rstrip('s')) if '-at-' in x else i, x) for i, x in enumerate(sorted(os.listdir(d)))); ims = [cv2.resize(cv2.imread(os.path.join(d, x)), (540, 960), interpolation=cv2.INTER_AREA) for _, x in fs]; w = min(8, len(ims)); ims += [ims[0] * 0] * (-len(ims) % w); cv2.imwrite(out, np.vstack([np.hstack(ims[i:i + w]) for i in range(0, len(ims), w)])); print('sheet', out, '%.1f s' % R.dur, K.record()['knobs']); keep or shutil.rmtree(tmp, ignore_errors=True); return
-    wav = tmp + '/a.wav'; m = sound(R, wav); t1 = time.time(); rr = subprocess.run(build, env=env, capture_output=True, text=True)
-    if not os.path.exists(sp['out']): sys.exit('spots: the picture failed\n' + rr.stdout[-2500:] + rr.stderr[-2500:])
-    print('picture: %.0f s' % (time.time() - t1)); q = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', sp['out'], '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-preset', 'medium', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-t', '%.4f' % (R.n / FPS), '-movflags', '+faststart', out], capture_output=True, text=True); assert q.returncode == 0, q.stderr[-800:]
+        fr = sys.argv[sys.argv.index('--frames') + 1]; fr = [min(R.n - 1, int(float(x[:-1]) * R.n) if x.endswith('u') else int(x)) for x in fr.split(',')]; fs = shoot(tmp, ','.join(map(str, fr)), True); ims = [cv2.resize(cv2.imread(x), (540, 960), interpolation=cv2.INTER_AREA) for x in fs]; w = min(int(os.environ.get('CQ_COLS', 8)), len(ims)); ims += [ims[0] * 0] * (-len(ims) % w); cv2.imwrite(out, np.vstack([np.hstack(ims[i:i + w]) for i in range(0, len(ims), w)])); print('sheet', out, '%.1f s' % R.dur, K.record()['knobs']); keep or shutil.rmtree(tmp, ignore_errors=True); return
+    wav = tmp + '/a.wav'; m = sound(R, wav); t1 = time.time(); n = len(shoot(tmp, 'all', False)); assert n == R.n, 'spots: %d of %d frames' % (n, R.n); print('picture: %.0f s' % (time.time() - t1))
+    q = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp + '/shots/%05d.jpg', '-i', wav, '-map', '0:v', '-map', '1:a', '-vf', 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-preset', 'medium', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '256k', '-t', '%.4f' % (R.n / FPS), '-movflags', '+faststart', out], capture_output=True, text=True); assert q.returncode == 0, q.stderr[-800:]
     with open(out[:-4] + '.json', 'w') as h: json.dump(dict(K.record(), plan=dict(t0=round(R.t0, 3), t1=round(R.t0 + R.dur, 3), place=R.name, spots=[round(float(x), 3) for x in R.at], sound=m)), h)
     keep or shutil.rmtree(tmp, ignore_errors=True); print('done', out, K.record()['knobs'], '%.1f s, made in %.0f s' % (R.dur, time.time() - t0))
 
