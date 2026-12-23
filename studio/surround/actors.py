@@ -53,7 +53,7 @@ CAB = {'kick': (.92, .92, .60, [(0, .36)]), 'snare': (.58, .80, .44, [(-.14, .20
 def speaker(G, p, aim, kind, col, lev, hit, scale=1.0, turn=0.0, stand=None, legs=None, base=0.0):
     """A cabinet at p, its front towards `aim`, its cones pushed out by what it plays. stand: 0..1, a pole to the floor (y = base); legs: a walk's phase."""
     w, h, d, dr = CAB[kind]; p = np.asarray(p, float); F = T(p) @ face(np.asarray(aim, float) - p) @ Rz(turn) @ Sc(scale * (1 + .07 * hit)); dark = tuple(v * .16 + .006 for v in col)
-    G.add('box', F @ Sc(w, h, d), col, rough=.38, rim=.8, emit=.05 + .30 * hit); G.add('slab', F @ T(0, 0, d / 2) @ Sc(w * .90, h * .92, .035), dark, rough=.3)
+    G.add('box', F @ Sc(w, h, d), col, rough=.38, rim=.8, emit=.05 + .10 * hit); G.add('slab', F @ T(0, 0, d / 2) @ Sc(w * .90, h * .92, .035), dark, rough=.3)
     for y, r in dr:
         push = (.10 + .16 * lev) * r; C = F @ T(0, y, d / 2 + .02) @ Rx(math.pi / 2)
         G.add('ring', F @ T(0, y, d / 2 + .02) @ Sc(r * 1.05), col, emit=.25 + 3.2 * hit + .7 * lev); G.add('cone', C @ T(0, push * .9, 0) @ Sc(r * .97, r * .8, r * .97), tuple(.05 + .5 * v for v in col), rough=.6); G.add('ball', C @ T(0, push - r * .16, 0) @ Sc(r * .30, r * .20, r * .30), (.92, .88, .80), rough=.2, emit=.05 + .9 * lev)

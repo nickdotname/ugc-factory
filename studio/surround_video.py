@@ -100,6 +100,7 @@ class Show:
                 elif mode == 'orbit':
                     n = (s['b1'] - s['b0']) * 4; last = sm(n - 8, n - 4, b); wup = np.minimum(b, 4) ** 2 / 8 + np.maximum(0, b - 4); a1 = PLACE[p][0] + SPIN[kd] * wup / 4 * (1 - 0 * last); e1 = PLACE[p][1] * (1 - .5 * last) + 14 * np.sin(b * math.pi / 2 + PLACE[p][0] * .05) * sm(0, 4, b) * (kd not in ('voice', 'kick', 'bass')); g = 1
                     if p == self.star1: a1 = 0 + SPIN['voice'] * wup / 4; e1 = np.full(len(u), 2.)
+                    a1 = a1 + 360 * sm(n - 4.5, n - .3, b)                                # the last bar: everybody the same way at once
                 if len(u): d0 = a1[0]; pa += 360 * round((d0 - pa) / 360); az[i] = pa + (a1 - pa) * fly; el[i] = np.clip(pe + (e1 - pe) * fly, -40, 88); gt[i] = g; pa, pe = float(az[i][-1]), float(el[i][-1])
             self.az[p], self.el[p], self.gate[p] = az, el, gt
         for s in self.sec: i = (tt >= s['t0'] - 1e-9) & (tt < s['t1'] if s is not self.sec[-1] else True); self.g2[i] = s['mode'] == 'two'; self.g2x[i] = {'walk': 1, 'walk2': 2}.get(s['mode'], 0)
@@ -182,7 +183,7 @@ class Show:
             if m == 'few': return 'every part gets|its own speaker'
             if m == 'all': return 'some of them|are behind you' if u < 1.6 else ('now follow the hats' if any(p.startswith('hats') for p in self.P) else 'and they swap places')
             if u < 1.1: return 'and now they move'
-            if u < 2.6: return 'the singer is being|carried round you' if self.sings else 'one of them is being|carried round you'
+            if u < 2.8: return 'the singer is being|carried round you' if self.sings else 'one of them is being|carried round you'
             return ['this was one song,|the whole time', 'still the same song'][self.say]
         if self.game == 'circle':
             if first: return 'headphones on.|someone is about to get up'
