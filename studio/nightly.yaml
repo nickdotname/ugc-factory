@@ -1085,11 +1085,10 @@ targets:
     # 16 of 25 against 5 of 27, Fisher p = 0.002). Inside paths the maze that starts at once wins: opener none 7 of 7, punch 4 of 7,
     # typed 1 of 4 (none against the rest p = 0.03).
     dice: {opener: {none: 3, punch: 1}}
-    per_night: 1   # 2026-12-22: one slot to vacuum (race 414 median, race2 1,614). Was 2               : 5 until 2026-11-26
+    per_night: 0   # 2026-12-23: its slot to mazedash (350 median since 12-08, n=26, the page's weakest style with a slot and a record). 1 from 2026-12-22: one slot to vacuum (race 414 median, race2 1,614). Was 2               : 5 until 2026-11-26
     join: 30
   - campaign: algo_races     # studio/mazedash_video.py (2026-12-22): four rules RUN up one tall maze, one step apart at the line, the lava behind them
-    style: mazedash            # Paused until Dylan has seen the samples; then it takes `race`'s slot (race: per_night 0, style_quota mazedash 1).
-    paused: true               # posts_per_day stays as it is.
+    style: mazedash            # live 2026-12-23 (Dylan saw the sample: "looking good"), in `race`'s slot; the winner is another rule each night
     experiment: true
     per_night: 1
     join: 22

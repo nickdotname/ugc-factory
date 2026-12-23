@@ -226,7 +226,7 @@ NEEDS_WORDS = {'lyricworld', 'bandtake'}   # a picture style made of the lyrics:
 VISUAL['onetake'] = 'onetake_video.py'   # close__quarters (trial reels) + the.loose.change (2026-12-19, paused until Dylan has seen the sample): one camera move through a chain of 3D worlds, a stunt on every downbeat, the duo performing in each (three.js, studio/animkit/skills/blox/onetake.html)
 VISUAL['tubes'] = 'tubes_video.py'   # physics.bounce.lab (2026-12-19): the marble plays the song's melody on lit tubes (after @marblemusic4d)
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
-VISUAL['mazedash'] = 'mazedash_video.py'  # algorithm.races (2026-12-22, paused target until Dylan has seen the samples): four rules run up one maze ahead of the lava
+VISUAL['mazedash'] = 'mazedash_video.py'  # algorithm.races (live 2026-12-23): four rules run up one maze ahead of the lava
 WHOLE |= {'mazedash'}
 VISUAL['fight'] = 'fight_video.py'  # algorithm.races (2026-12-20, paused target until Dylan has seen the samples): algorithms fight for one arena (studio/fight_sim.py)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
@@ -819,7 +819,7 @@ OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinyc
 OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
 
 
-OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'lineup'
+OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master

@@ -40,17 +40,26 @@ def test_depth_first_and_greedy_never_enter_a_room_twice_except_to_back_out():
             else: seen.add(p); stack.append(p)
 
 
-def test_the_race_kept_is_one_step_apart_and_the_lava_never_touches_the_first_two():
-    line = ['left', 'right', 'greedy', 'dfs']; m = M.choose(line, 7, 58, tries=3000); assert m
-    a, b = m['rank'][:2]; assert m['ends'][b] - m['ends'][a] == 1 and m['ends'][a] == m['n'] and m['dead'] and not {a, b} & set(m['dead'])
+@pytest.mark.parametrize('winner', ['right', 'greedy'])
+def test_the_race_kept_has_the_winner_asked_for_one_step_ahead_and_the_lava_never_touches_the_first_two(winner):
+    line = ['left', 'right', 'greedy', 'dfs']; m = M.choose(line, 7, 58, winner, tries=1500); assert m
+    a, b = m['rank'][:2]; assert line[a] == winner; assert m['ends'][b] - m['ends'][a] == 1 and m['ends'][a] == m['n'] and m['dead'] and not {a, b} & set(m['dead'])
     assert (np.diff(m['lava']) >= -1e-9).all()
     for j in (a, b): assert all(m['ways'][j][min(i, len(m['ways'][j]) - 1)][0] - .35 >= m['lava'][i] for i in range(m['n'] + 1))
     for j, w in enumerate(m['ways']): ok(m['open'], w, m['rows'])
 
 
-def test_it_waits_for_dylan_and_has_its_words():
+def test_every_rule_can_win_and_the_winner_is_what_changes_each_night():
+    assert all(any(k in l.split('-') for l in M.LINEUPS) for k in M.NAME)
+    with open(os.path.join(REPO, 'studio', 'nightly.py'), encoding='utf-8') as fh: assert "SUBJECT['mazedash'] = 'winner'" in fh.read()
+    with open(os.path.join(REPO, 'studio', 'mazedash_video.py'), encoding='utf-8') as fh: assert "K.pick('winner'" in fh.read()
+
+
+def test_it_is_live_in_races_slot_and_has_its_words():
     with open(os.path.join(REPO, 'studio', 'nightly.yaml'), encoding='utf-8') as fh: t = [t for t in yaml.safe_load(fh)['targets'] if t['style'] == 'mazedash']
-    assert len(t) == 1 and t[0]['campaign'] == 'algo_races' and t[0]['per_night'] == 1
+    assert len(t) == 1 and t[0]['campaign'] == 'algo_races' and t[0]['per_night'] == 1 and not t[0].get('paused')
+    with open(os.path.join(REPO, 'campaigns', 'algo_races', 'config.yaml'), encoding='utf-8') as fh: c = yaml.safe_load(fh)
+    q = c['selection']['style_quota']; assert q['mazedash'] == 1 and 'race' not in q and sum(q.values()) == c['posting']['posts_per_day'] == 8
     with open(os.path.join(REPO, 'campaigns', 'algo_races', 'captions', 'mazedash.txt'), encoding='utf-8') as fh: blocks = [b for b in fh.read().split('\n---\n') if b.strip()]
     assert len(blocks) >= 6 and all('{name}' in b and '@close__quarters' in b for b in blocks)
     assert not re.search(r'\b(comment|tag a|like if|follow for)\b', ' '.join(blocks), re.I)

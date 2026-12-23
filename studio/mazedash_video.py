@@ -3,14 +3,14 @@
 
     python studio/mazedash_video.py SONG_DIR SEED OUT.mp4                 (CQ_WINDOW="t0,t1": t0 picks the start bar)
     python studio/mazedash_video.py SONG_DIR SEED SHEET.png --frames 0,60,200,-40
-    CQ_KNOBS='{"lineup":"left-right-greedy-coin","palette":"jungle"}' forces knobs.
+    CQ_KNOBS='{"winner":"coin","palette":"jungle"}' forces knobs.
 
 Why (2026-12-22): `race`'s mazes are the page's subject, drawn as three grey strips with a page of numbers at the end. Here the algorithms are
 bodies: each one RUNS, a room a step, all at the same speed, up one maze that is taller than the phone, and the camera climbs with whoever is
 highest. The lava follows. Dead ends cost what they cost; the crown changes heads; the slow ones go under; the last two cross one step apart.
 
 What is real: every step is the rule named over the runner (walk() below runs them) in the maze on screen, and nothing helps or slows anybody.
-What is chosen: the maze and how fast the lava climbs. Of the mazes tried, one is kept where the first two get out exactly one step apart, the
+What is chosen: who wins (knob `winner`, another one each night), the maze and how fast the lava climbs. Of the mazes tried, one is kept where the first two get out exactly one step apart, the
 crown changes hands late, and the lava, which is never let touch those two, catches one or two of the others.
 
   left / right   one hand on the wall, always (the wall follower)
@@ -19,7 +19,7 @@ crown changes hands late, and the lava, which is never let touch those two, catc
   coin           a random way at every fork, and no memory (a random walk that only turns round at a dead end)
 
 Frame 0 is the race already running; the finish lands on a bar line; the last frames turn into frame 0. No voice.
-Knobs: lineup (the subject), palette.
+Knobs: winner (the subject: never one the page showed in its last three; the line-up is drawn from those it runs in), palette.
 """
 import json, math, os, random, subprocess, sys, time
 import cv2
@@ -105,16 +105,17 @@ def lead(hs, n):
     return out
 
 
-def choose(lineup, seed, steps, seconds=150.0, tries=15000):
-    """The maze (see the top of the file). steps: about how many the winner should need."""
-    r = random.Random(seed); want = r.randrange(len(lineup)); best = None; t0 = time.time()
+def choose(lineup, seed, steps, winner, seconds=150.0, tries=15000):
+    """The maze (see the top of the file). steps: about how many the winner should need. Only mazes that `winner` really wins count; when `tries`
+    mazes hold fewer than five of those it goes on looking (a rule that seldom wins, the coin most of all), up to ten times as long."""
+    r = random.Random(seed); want = lineup.index(winner); best = None; t0 = time.time(); found = 0
     starts = [(0, c) for c in r.sample(range(COLS), len(lineup))]
-    for _ in range(tries):
-        if time.time() - t0 > seconds and best: break
+    for q_ in range(tries * 10):
+        if q_ >= tries and found >= 5 or time.time() - t0 > seconds and best: break
         rows = r.randint(20, 27); s = r.randrange(1 << 30); o = carve(rows, s)
         ways = [walk(o, rows, k, st, s + j, int(steps * 1.25)) for j, (k, st) in enumerate(zip(lineup, starts))]
         ends = [len(w) - 1 if w[-1][0] == rows else 10 ** 6 for w in ways]; rank = sorted(range(len(lineup)), key=lambda j: ends[j]); n = ends[rank[0]]
-        if ends[rank[1]] - n != 1 or not 0.82 * steps <= n <= 1.12 * steps: continue
+        if rank[0] != want or ends[rank[1]] - n != 1 or not 0.82 * steps <= n <= 1.12 * steps: continue
         hs = [[w[min(i, len(w) - 1)][0] for i in range(n + 1)] for w in ways]; crown = lead(hs, n)
         swaps = [i for i in range(1, n + 1) if crown[i] != crown[i - 1]]
         rest = rank[2:]; got = None
@@ -126,8 +127,9 @@ def choose(lineup, seed, steps, seconds=150.0, tries=15000):
             if hit is not None: dead[j] = hit
         if dead: got = (lv, dead)
         if got is None: continue
+        found += 1
         lv, dead = got; far = float(np.mean([max(0.0, max(h[i] for h in hs) - lv[i] - 6.0) for i in range(n // 5, n + 1)])); when = sorted(dead.values())
-        score = min(len(swaps), 7) * 0.5 + sum(1 for i in swaps if i > 0.7 * n) * 1.0 + (rank[0] == want) * 1.6 + (crown[int(n * 0.85)] != rank[0]) * 3 + len(dead) * 0.6 - 1.8 * far - 12 * max(0.0, 0.38 - when[0] / n) \
+        score = min(len(swaps), 7) * 0.5 + sum(1 for i in swaps if i > 0.7 * n) * 1.0 + (crown[int(n * 0.85)] != rank[0]) * 3 + len(dead) * 0.6 - 1.8 * far - 12 * max(0.0, 0.38 - when[0] / n) \
             + (abs(ways[rank[0]][n][1] - ways[rank[1]][n][1]) > 0) * 3      # side by side at the line, not one behind the other
         if best is None or score > best[0]: best = (score, dict(rows=rows, open=o, ways=ways, n=n, rank=rank, ends=ends, crown=crown, swaps=swaps, lava=lv, dead=dead))
     return best and best[1]
@@ -138,10 +140,10 @@ class Video:
     def __init__(self, song_dir, seed, t0):
         import race3d
         r = random.Random(seed * 7919 + 31); self.seed = seed; self.song_dir = song_dir
-        self.lineup = K.pick('lineup', LINEUPS, r).split('-'); self.pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
+        self.winner = K.pick('winner', sorted(NAME), r); self.lineup = r.choice([l for l in LINEUPS if self.winner in l.split('-')]).split('-'); self.pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
         c = self.c = race3d.Clock(song_dir, t0, seconds=17.0, intro=0, hold_s=2.6); self.n, self.end = c.n, c.end; self.kick, self.snare = c.kick, c.snare
         self.credit = c.credit
-        secs = self.end / FPS; m = self.m = choose(self.lineup, seed, steps=int(secs * 4.3))
+        secs = self.end / FPS; m = self.m = choose(self.lineup, seed, steps=int(secs * 4.3), winner=self.winner)
         if not m: print('not rendered: no maze with a close finish'); sys.exit(3)
         b = c.bpos; w = 1 + 0.55 * self.kick + 0.35 * self.snare; w *= 0.75 + 0.25 * np.clip(b / 4, 0, 1)
         q = np.clip((b - (c.land - 2.5)) / 2.5, 0, 1); w *= 1 - 0.76 * q * q * (3 - 2 * q); w[self.end + 1:] = 0; w[0] = 0
@@ -376,7 +378,7 @@ class Video:
 
     def record(self):
         m = self.m; nm = lambda js: [self.lineup[j] for j in js]
-        return dict(K.record(), own_credit=True, plan=dict(t0=round(self.c.ts, 3), t1=round(self.c.te, 3), land=self.end, rows=m['rows'], steps={self.lineup[j]: (e if e < 10 ** 6 else None) for j, e in enumerate(m['ends'])},
+        return dict(K.record(), own_credit=True, plan=dict(lineup=self.lineup, t0=round(self.c.ts, 3), t1=round(self.c.te, 3), land=self.end, rows=m['rows'], steps={self.lineup[j]: (e if e < 10 ** 6 else None) for j, e in enumerate(m['ends'])},
                     order=nm(m['rank'][:2]), caught=nm(sorted(m['dead'], key=m['dead'].get)), lead_changes=sum(1 for e in self.events if 'lead' in e[1])))
 
     def render(self, out):
