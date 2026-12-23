@@ -840,6 +840,12 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: nyc_daily     # studio/slice_video.py (2026-12-22): one take round a New York block after a stolen slice, a hand-over every two seconds;
+    style: slice            # he never looks up from his phone. Paused until Dylan has seen the samples; then it can take the postcard's slot
+    paused: true            # (config.yaml selection.style_quota {nycdata: 1, slice: 1}, postcard per_night 0). ~15 min on a runner
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: nyc_daily     # nyc.daily.aesthetic from 2026-12-17: postcard moments (studio/postcard_render.py; Blender: studio/planet/moments.py,
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: postcard         # hero.py, act.py): the 7 at sunset, bodega coffee, a busker, dominoes, rooftop fireworks... cut on beats under
