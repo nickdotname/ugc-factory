@@ -1,0 +1,27 @@
+fixation bars [73.11, 75.11, 77.11, 79.11, 81.11, 83.11, 85.11, 87.11, 89.11] ['clay', 'glass', 'wood', 'thread', 'paper', 'real', 'neon', 'oil'] [('fixation_a1', 0.0), ('fixation_b1', 24.0)] {'opens': 'clay', 'pal': '0', 'walk': 'sway', 'drop': 'late'}
+sheet out/fix.png
+
+real	3m46.069s
+user	3m58.890s
+sys	0m11.607s
+fixation bars [73.11, 75.11, 77.11, 79.11, 81.11, 83.11, 85.11, 87.11, 89.11] ['clay', 'glass', 'wood', 'thread', 'paper', 'real', 'neon', 'oil'] [('fixation_a1', 0.0), ('fixation_b1', 24.0)] {'opens': 'clay', 'pal': '0', 'walk': 'sway', 'drop': 'late'}
+bar 2 wood
+bar 0 clay
+bar 1 glass
+bar 3 thread
+bar 5 real
+bar 6 neon
+bar 4 paper
+bar 7 oil
+done out/fix.mp4
+
+real	8m45.969s
+user	30m18.490s
+sys	0m27.333s
+total 38132
+drwxr-xr-x  2 runner runner     4096 Dec 23 11:33 .
+drwxr-xr-x 21 runner runner     4096 Dec 23 11:20 ..
+-rw-r--r--  1 runner runner      607 Dec 23 11:33 fix.json
+-rw-r--r--  1 runner runner 24580363 Dec 23 11:33 fix.mp4
+-rw-r--r--  1 runner runner 14444601 Dec 23 11:24 fix.png
+-rw-r--r--  1 runner runner      725 Dec 23 11:33 log.txt
