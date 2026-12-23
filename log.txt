@@ -1,13 +1,4 @@
 /usr/bin/ffmpeg
 /usr/bin/ffprobe
-loaded 2.48600256
-20 {"draw":44,"full":2213,"tri":639952,"nobloom":2603,"plain":2307,"empty":589}
-70 {"draw":63,"full":3255,"tri":720750,"nobloom":2958,"plain":2183,"empty":374}
-120 {"draw":1,"full":2854,"tri":695134,"nobloom":2747,"plain":2479,"empty":339}
-160 {"draw":74,"full":2670,"tri":842414,"nobloom":2668,"plain":2509,"empty":340}
-200 {"draw":2,"full":2142,"tri":796640,"nobloom":2032,"plain":1731,"empty":339}
-300 {"draw":24,"full":1492,"tri":695488,"nobloom":1376,"plain":1102,"empty":344}
-440 {"draw":3,"full":1097,"tri":576208,"nobloom":984,"plain":708,"empty":349}
-14:41:13
-done out/drops_alps.mp4 {'place': 'alps'}
-15:00:10
+done out/drops_montana.mp4 {'place': 'montana'}
+15:48:55
