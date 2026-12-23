@@ -18,5 +18,5 @@ with sync_playwright() as p:
         if time.time()-t>200: print('no draw'); b.close(); sys.exit(1)
     print('ready %.1f'%(time.time()-t))
     for f in fr.split(','):
-        t=time.time(); pg.evaluate(f'window.__draw({int(f)}/30)'); pg.screenshot(path=f'{out}/{int(f):04d}.png',timeout=500000); print(f,'%.1f s'%(time.time()-t))
+        t=time.time(); pg.evaluate(f'window.__draw({int(f)}/30)'); d=pg.evaluate("(()=>{const a=document.createElement('canvas');a.width=1080;a.height=1920;const g=a.getContext('2d');g.drawImage(document.getElementById('c'),0,0);g.drawImage(document.getElementById('hud'),0,0);return a.toDataURL('image/png')})()"); open(f'{out}/{int(f):04d}.png','wb').write(__import__('base64').b64decode(d.split(',')[1])); print(f,'%.1f s'%(time.time()-t))
     b.close()
