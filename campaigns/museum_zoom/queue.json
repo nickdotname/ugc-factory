@@ -40,9 +40,9 @@
         {
           "account": "zoom_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-1b69dbb8-54cf-4f6c-86a5-2fc551916289",
           "last_error": null,
           "scheduled_for": "2026-12-24T12:12:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "how fast did you get it?\n🎧 Myth of Sisyphus – @close__quarters #arthistory #museum #artgame #paintings #publicdomain\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
