@@ -25,9 +25,10 @@ def shots(game, at):
                 (28, 32, (0, 2.9, 3.6, 0, 0, 1.), (0, 1.9, 6.7, 0, .02, 1.12), 'cut', CENTRE, 0)] + finale(r)
     if game == 'freeze':
         one, two = at['one'], at['two']; F2 = (-.9, 4.0, 2.2, .08, .05, 1.)
+        G1, G2 = ((-.9, 4.3, .2, .05, .05, 1.), (.7, 3.7, 1.4, -.04, -.04, 1.)) if at.get('pair') else ((-.7, 1.75, 3.4, .04, .06, 1.), (.7, 1.95, 4.8, -.04, -.04, 1.))      # two people to find need the wide view; the sun is best from under everybody's feet
         return [(0, 4, HOME, (0, 4.8, .2, 0, -.02, 1.), 'go', CENTRE, 0), (4, 8, (-.4, 2.4, 3.2, .04, .04, 1.), (.5, 2.3, 4.6, -.04, -.04, 1.06), 'whipL', CENTRE, 1), (8, 12, (1.1, 4.7, .8, -.10, -.03, 1.), F2, 'cut', one, 0), (12, 14, F2, near(one, 3.0, 2.0, .80), 'push', one, 0),
                 (14, 18, (2.0, 1.9, 4.9, -.13, .07, 1.), (-1.6, 2.6, 3.6, .10, -.06, 1.), 'whipR', CENTRE, 0), (18, 22, (-2.0, 7.4, -1., .13, .05, 1.), (1.4, 5.6, 2.0, -.08, -.05, 1.), 'cut', two, 0), (22, 24, (1.4, 5.6, 2.0, -.08, -.05, 1.), near(two, 3.4, 2.1, .84), 'push', two, 0),
-                (24, 28, (-3.0, 2.3, 3.6, .14, -.06, 1.), (1.6, 2.2, 4.2, -.10, .05, 1.05), 'whipL', None, 0), (28, 33, (-.7, 1.75, 3.4, .04, .06, 1.), (.7, 1.95, 4.8, -.04, -.04, 1.), 'cut', (0, 14., 1), 0), (33, 36, (.7, 1.95, 4.8, -.04, -.04, 1.), (0, 8.2, .2, 0, 0, 1.), 'push', None, 0)] + [(36, 38) + s[2:] if s[0] == 32 else (38, 40) + s[2:] if s[0] == 36 else s for s in finale(r)]
+                (24, 28, (-3.0, 2.3, 3.6, .14, -.06, 1.), (1.6, 2.2, 4.2, -.10, .05, 1.05), 'whipL', None, 0), (28, 33, G1, G2, 'cut', None if at.get('pair') else (0, 14., 1), 0), (33, 36, G2, (0, 8.2, .2, 0, 0, 1.), 'push', None, 0)] + [(36, 38) + s[2:] if s[0] == 32 else (38, 40) + s[2:] if s[0] == 36 else s for s in finale(r)]
     if game == 'wave':
         a, z = (-2.4, 4.6, .8, .12, .05, 1.), (2.2, 3.5, 2.4, -.11, -.05, 1.)
         return [(0, 4, HOME, (0, 4.8, .4, 0, -.02, 1.), 'go', CENTRE, 0), (4, 8, a, z, 'cut', None, 0), (8, 12, z, a, 'go', None, 0), (12, 16, (1.6, 2.2, 5.2, -.10, .07, 1.), (-1.2, 2.3, 6.4, .08, -.07, 1.), 'whipR', CENTRE, 0), (16, 20, (-.5, 2.5, 3.8, .04, -.04, 1.), (.5, 2.3, 5.0, -.04, .05, 1.05), 'whipL', CENTRE, 1),
@@ -49,7 +50,7 @@ class Director:
         """-> the view, the shot's number, how many pixels a whip drags the picture."""
         k = self.at(b); a, z, p, q, how, _see, _over = self.t[k]; u = (b - a) / (z - a); p, q = np.array(p, float), np.array(q, float); e = 1 - (1 - min(1, u * (z - a) / .8)) ** 3 if how == 'push' else .35 * u + .65 * SM(u); v = p + (q - p) * e; drag = 0.
         def throw(s, side): v[3] += side * .75 * s ** 2; return abs(side) * 230 * s * (1130 / 1130)
-        if how.startswith('whip') and b - a < .42: drag += throw(1 - (b - a) / .42, -1 if how[-1] == 'R' else 1)
+        if how.startswith('whip') and b - a < .32: drag += throw(1 - (b - a) / .32, -1 if how[-1] == 'R' else 1)
         nx = self.t[(k + 1) % len(self.t)]
         if nx[4].startswith('whip') and z - b < .20: drag += throw(1 - (z - b) / .20, 1 if nx[4][-1] == 'R' else -1)
         return v, k, drag
