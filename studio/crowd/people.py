@@ -35,7 +35,15 @@ MOVES = {      # each: the pose it lands in on beat 0, 1, 2, ... of its cycle
     'robot': two(P(0, .02, .3, 0, L=(.30, .22, .06), R=(.30, -.26, .06)), P(0, .06, .3, .10, hx=.05, L=(.30, -.26, .06), R=(.30, -.26, .06))),
     'lasso': [P(-.05, .04, .1, -.04, R=(.20, .46, .12), L=HIP), P(.02, .09, -.1, .03, R=(.02, .48, .22), L=HIP), P(.05, .04, -.1, .04, R=(-.14, .48, .05), L=HIP), P(-.02, .09, .1, -.02, R=(.04, .50, -.10), L=HIP)],
     'shimmy': two(P(-.07, .10, .45, -.10, lf=.10, L=(.26, -.14, .20), R=(.26, -.14, .20)), P(.07, .04, -.45, .10, lf=-.05, L=(.30, .02, .16), R=(.30, .02, .16))),
+    'jack': [P(0, .0, L=(.30, .44, .04), R=(.30, .44, .04), l=(.26, 0, 0), r=(.26, 0, 0)), P(0, .12, L=(.05, -.46, .10), R=(.05, -.46, .10))] * 2,
+    'kick': two(P(-.10, .02, .2, -.16, lf=-.16, L=(.34, .18, .10), R=(.30, -.10, .30), r=(-.04, .62, .52)), P(0, .15, L=(.18, .06, .24), R=(.18, .06, .24))),
+    'bang': [P(0, .16, lf=.62, hn=-.10, L=(.10, -.34, .34), R=(.10, -.34, .34), l=(.12, 0, .1), r=(.12, 0, -.1)), P(0, .02, lf=-.12, hn=.05, L=(.20, .20, .20), R=(.20, .20, .20), l=(.12, 0, .1), r=(.12, 0, -.1))] * 2,
+    'slide': two(P(-.34, .10, .3, -.20, L=(.38, .20, .05), R=(.10, .40, .15), r=(.34, 0, 0)), P(-.10, .02, 0, 0, L=(.12, -.10, .34), R=(.12, -.10, .34))),
+    'spin': [P(0, .06, .3, L=(.42, .05, .05), R=(.42, .05, .05)), P(0, .02, -.2, L=(.05, .50, .05), R=(.05, .50, .05))] * 2,
 }
+AIR = [P(0, .02, L=(.34, .40, .05), R=(.34, .40, .05), l=(.42, .22, 0), r=(.42, .22, 0)), P(0, .10, lf=.1, L=(.28, .34, .1), R=(.28, .34, .1), l=(.04, .46, .22), r=(.04, .46, .22)), P(0, .02, .3, .12, L=(.05, .52, .05), R=(.36, -.16, .10), l=(.10, .50, .40), r=(.16, .06, -.34)),
+       P(0, .04, lf=.45, L=(.10, .30, .42), R=(.10, .30, .42), l=(.02, .30, -.52), r=(.06, .34, -.50)), P(0, .0, -.5, -.18, L=(.40, .22, .0), R=(.05, .52, .10), l=(.62, .30, .10), r=(.10, .10, -.10)), P(0, .08, .4, L=(-.10, -.12, .34), R=(.34, -.02, .16), l=(.30, .12, .30), r=(.22, .40, -.30))]      # hanging in the air: star, tuck, hurdle, dive, kick, guitar
+LIE = P(0, .70, lx=5.0, hx=.05, L=(.10, .20, .30), R=(.45, .05, .05), l=(.62, .02, .05), r=(-.80, .03, .12)); RIDE = P(0, .0, L=(.12, .46, .08), R=(.12, .46, .08), l=(.0, .34, .28), r=(.0, .34, .28))
 NAMES = list(MOVES); KEYS = np.stack([np.stack([MOVES[n][k % len(MOVES[n])] for k in range(8)]) for n in NAMES])
 JUMP = [P(0, .0, hn=.03, L=(.09, .51, .05), R=(.09, .51, .05)), P(0, .0, lx=.05, L=(.14, .46, .10), R=(.03, .53, .05)), P(0, .0, hn=.03, L=(.09, .51, .05), R=(.09, .51, .05)), P(0, .0, lx=-.05, L=(.03, .53, .05), R=(.14, .46, .10))]
 STAND = P(0, .02)
@@ -46,11 +54,11 @@ def ease(u, d=.42):
 
 
 class Crowd:
-    def __init__(self, rng, aisle=.62, z0=3.55, z1=30.0, keep=()):
+    def __init__(self, rng, aisle=.62, z0=3.55, z1=30.0, keep=(), cut=None):
         """keep: [(x, z, radius)] places left free for somebody with a part to play."""
         xs, zs, row = [], [], []; z = z0; k = 0
         while z < z1:
-            half = .50 * z + 1.0; gap = .74 + .004 * z; x = aisle + .26 + (.36 if k % 2 else 0) * (aisle < .3) + rng.uniform(0, .12); side = []
+            half = min(.58 * z + 2.6, 15.); gap = .74 + .004 * z; x = aisle + .26 + (.36 if k % 2 else 0) * (aisle < .3) + rng.uniform(0, .12); side = []
             while x < half: side.append(x); x += gap * rng.uniform(.88, 1.16)
             other = aisle + .26 + rng.uniform(0, .12) if aisle > .3 else side[0] - gap
             while other < half: side.append(-other); other += gap * rng.uniform(.88, 1.16)
@@ -58,6 +66,7 @@ class Crowd:
             z += .80 + .024 * z; k += 1
         x, z, row = map(np.array, (xs, zs, row)); ok = np.ones(len(x), bool)
         for a, b, r in keep: ok &= (x - a) ** 2 + ((z - b) * .8) ** 2 > r * r
+        if cut: ok &= (z < cut[0]) | (z > cut[1])      # a corridor for the conga line
         self.x, self.z, self.row = x[ok], z[ok], row[ok]; self.rows = k; n = self.n = len(self.x); R = rng
         self.h = R.normal(1, .055, n).clip(.86, 1.12); self.w = R.normal(1, .10, n).clip(.80, 1.30); self.yaw = R.normal(0, .30, n) - np.arctan2(self.x, self.z + 6) * .5
         skin = np.array([(.86, .56, .40), (.74, .45, .30), (.55, .31, .19), (.36, .19, .11), (.22, .11, .07), (.92, .66, .52)]); self.skin = skin[R.integers(0, 6, n)]
@@ -67,7 +76,8 @@ class Crowd:
         self.hair = R.choice(8, n, p=[.24, .15, .17, .11, .09, .10, .08, .06])      # short, afro, long, bun, ponytail, cap, beanie, bald
         self.wear = R.choice(4, n, p=[.46, .20, .18, .16])                            # tee, long sleeves, dress, open jacket
         self.shade = R.random(n) < .10; self.hat = np.zeros(n, int)                    # sunglasses; 1 Santa, 2 elf
-        self.m1 = R.integers(0, len(NAMES), n); self.m2 = R.integers(0, len(NAMES), n); self.amp = R.uniform(.82, 1.14, n); self.off = R.uniform(-.05, .03, n); self.start = R.integers(0, 4, n) * 2; self.d = R.uniform(.34, .50, n); self.hop = R.uniform(.7, 1.25, n); self.breath = R.uniform(0, 6.28, n)
+        sec = (np.floor(self.x / 3.6).astype(int) * 7 + np.floor(self.z / 5).astype(int) * 3) % 16; self.sec = sec; A_ = R.integers(0, len(NAMES), 16); B_ = R.integers(0, len(NAMES), 16); solo = R.random(n) < .4; self.m1 = np.where(solo, R.integers(0, len(NAMES), n), A_[sec]); self.m2 = np.where(solo, R.integers(0, len(NAMES), n), B_[sec])      # sections with a routine of their own, and people who never learned it
+        self.high = R.random(n) < .3; self.air = R.integers(0, len(AIR), n); self.amp = R.uniform(.82, 1.14, n); self.off = R.uniform(-.05, .03, n); self.start = R.integers(0, 4, n) * 2; self.d = R.uniform(.34, .50, n); self.hop = R.uniform(.7, 1.25, n); self.breath = R.uniform(0, 6.28, n)
 
     def nearest(self, x, z): return int(np.argmin((self.x - x) ** 2 + (self.z - z) ** 2))
 
@@ -80,10 +90,9 @@ class Crowd:
     def jumping(self, phi, who=None):
         i = np.arange(self.n) if who is None else np.asarray(who); f = np.asarray(phi, float) + self.off[i]; k = np.floor(f).astype(int); u = f - k; J = np.stack(JUMP); k = k + self.start[i] // 2
         e = ease(u, .5)[:, None]; p = J[(k - 1) % 4] * (1 - e) + J[k % 4] * e; p[:, 1] += .16 * np.exp(-u * 9) + .10 * np.exp(-(1 - u) * 9)
-        a = 4 * u * (1 - u); p[:, 14] += .10 * a; p[:, 17] += .10 * a; p[:, 15] -= .10 * a; p[:, 18] -= .10 * a; return p, .30 * self.hop[i] * np.maximum(0, a - .12) / .88
+        a = 4 * u * (1 - u); q = self.high[i] * a; air = np.stack(AIR)[self.air[i]]; p = p * (1 - q[:, None]) + air * q[:, None]; p[:, 14] += .12 * a; p[:, 17] += .12 * a; p[:, 15] -= .12 * a; p[:, 18] -= .12 * a; return p, (.38 + .30 * self.high[i]) * self.hop[i] * np.maximum(0, a - .10) / .90
 
 
-ORDER = 13
 def limbs(c, pose, jump, x=None, z=None, yaw=None, ground=None):
     """Joints in the world (x right, y up, z away) for poses (n, 19)."""
     x = c.x if x is None else x; z = c.z if z is None else z; yaw = c.yaw if yaw is None else yaw; n = len(x); s = c.h; cs, sn = np.cos(yaw), np.sin(yaw); g = 0 if ground is None else ground; O = np.zeros(n)

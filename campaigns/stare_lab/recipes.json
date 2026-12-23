@@ -36,7 +36,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -100,7 +101,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -135,7 +137,8 @@
     "hering",
     "jastrow",
     "mullerlyer",
-    "ponzo"
+    "ponzo",
+    "shadow"
    ],
    "palette": [
     "paper",
@@ -3799,6 +3802,212 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s06-s07_stare_691358.mp4",
+   "song": "prologue",
+   "section": "s06-s07",
+   "style": "stare",
+   "seed": 691358,
+   "window": [
+    126.2,
+    168.33
+   ],
+   "plan": {
+    "t0": 126.2,
+    "t1": 139.233,
+    "switch": 8.53
+   },
+   "knobs": {
+    "kind": "spiral",
+    "scene": "balloons",
+    "spin": "in",
+    "length": "short",
+    "credit": "persistent",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.65,
+    "bass": 0.61,
+    "other": 0.25
+   },
+   "lyrics_proven": false,
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04-s06_stare_250084.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04-s06",
+   "style": "stare",
+   "seed": 250084,
+   "window": [
+    52.98,
+    105.89
+   ],
+   "plan": {
+    "t0": 52.98,
+    "t1": 66.347,
+    "switch": 8.87
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "fruit",
+    "length": "short",
+    "credit": "persistent",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.55,
+    "bass": 0.66,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_hue_386145.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "hue",
+   "seed": 386145,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "rc_grey",
+    "page": "light",
+    "flip": "true",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s09_hue_161593.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "hue",
+   "seed": 161593,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "crimson",
+    "page": "dark",
+    "flip": "true",
+    "voice": "off",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_measure_211282.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "measure",
+   "seed": 211282,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "jastrow",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s04_measure_694067.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "measure",
+   "seed": 694067,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ponzo",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -3821,7 +4030,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "stripe": {
     "12": 3.0,
@@ -3843,7 +4053,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "length": {
     "long": 1.0,
@@ -3872,6 +4083,21 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "kind": {
+    "cafewall": 1.0,
+    "ebbinghaus": 1.0,
+    "grey": 1.0,
+    "hering": 1.0,
+    "jastrow": 1.0,
+    "mullerlyer": 1.0,
+    "ponzo": 1.0,
+    "shadow": 0.0
+   },
+   "palette": {
+    "paper": 1.0,
+    "chalk": 3.0,
+    "blueprint": 1.0
    }
   }
  },
@@ -3911,7 +4137,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "instrumental"
@@ -3932,14 +4159,9 @@
     "munker"
    ],
    "set": [
-    "gm_white",
-    "ob_yellow",
-    "om_teal",
-    "rb_violet",
-    "rc_pink",
-    "rg_gold",
-    "yb_green",
-    "yb_red"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",
@@ -3958,7 +4180,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -3993,7 +4216,8 @@
     "hering",
     "jastrow",
     "mullerlyer",
-    "ponzo"
+    "ponzo",
+    "shadow"
    ],
    "palette": [
     "paper",

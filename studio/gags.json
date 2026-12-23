@@ -2,10 +2,27 @@
  "hair-of-the-dog": [
   {"key": "hair", "live": true, "t0": 39.74, "t1": 53.5, "last": "horsie", "what": "a rubber-hose cartoon of Dylan: his hair is the dog, a wrestled worm, 2030 glasses, a dande-lion, a wisdom tooth"}
  ],
- "myth-of-sisyphus": [
-  {"key": "materials", "live": false, "t0": 127.18, "t1": 144.82, "last": "my", "engine": "materials", "what": "Dylan and Nick run from a grinning boulder in one take while every bar turns the world into another stuff: vinyl toys, cross-stitch, sushi, chalk, lava, an X-ray, balloons, a circuit board, felt, then all of them at once; he trips into 'I start again'"}
+ "wont-be-the-same-again": [
+  {"key": "banknote", "live": true, "t0": 110.93, "t1": 123.01, "last": "hit", "engine": "banknote", "what": "a banknote engraving that comes alive (a Quarter Note): symbols on reels, LISTEN in one ear and out of the other, a light doing time, Newton and a flamingo called Floyd, square wheels, the press, dinner"}
  ],
  "evil-close-quarters": [
   {"key": "manuscript", "live": true, "t0": 153.0, "t1": 171.6, "last": "neutered", "engine": "manuscript", "what": "an illuminated manuscript that comes alive: a hat of four storeys, a post in the Coliseum, a call in six arches, an astrolabe rocket, a cone that is a halo"}
+ ],
+ "prologue": [
+  {"key": "neon", "live": true, "t0": 148.87, "t1": 161.97, "last": "Shirley", "engine": "neon", "what": "a night drive past 1950s neon signs: hands go for a mic, hair on end, a bed made of LYING, three balloons and a thunderbolt, an extra slice, a stomach that growls, an eight ball that comes up as the morning, a temple in a cherry drink"},
+  {"key": "oil", "live": true, "t0": 87.0, "t1": 104.8, "last": "spark", "engine": "oil", "what": "living oil paint, four worlds painted over one another: the low sun wears the smile and his shadow gets up to hug him, a red telephone in a tunnel of blue, a street that is sheet music and turns up into the sky while the houses fall asleep, sparks he falls for with hearts in his eyes, the last one opening as the sun of frame 1"}
+ ],
+ "fixation": [
+  {"key": "bakery", "live": true, "t0": 80.58, "t1": 92.4, "last": "dead", "engine": "bakery", "what": "a bakery in 3D: his heart is a loaf the baker tears, a snow globe of flour, the oven's teeth spell FEAR, KNUC KLES knead NEED into KNEAD into BREAD into HEAD, a pastry funeral, burnt DEAD"}
+ ],
+ "talk": [
+  {"key": "woodblock", "live": true, "t0": 104.95, "t1": 124.63, "last": "GAF", "engine": "woodblock", "what": "a woodblock print that comes alive: his talk is the sea and a seal names him Mr Yap, waves with teeth and a hinge, a mountain that is a puppy printed one colour at a time and again for each season, a bridge of dogs, a block of LOVE, a walk on stalks with herons, a tongue that is the scroll, a fan of options thrown in the sea"}
+ ],
+ "myth-of-sisyphus": [
+  {"key": "glass", "live": false, "t0": 55.9, "t1": 74.5, "last": "spice", "engine": "glass", "what": "the stained glass of a dark cathedral, come alive: he is not all right so his right half falls out, a boulder takes the day down with it, the last eighth of a pizza is an eighth note, a solo on a pint, a dealer who will not, snake eyes, a rain of cookies, mice in every window, the rice gets the boot, wasabi"},
+  {"key": "materials", "live": false, "t0": 127.18, "t1": 144.82, "last": "my", "engine": "materials", "what": "Dylan and Nick run from a grinning boulder in one take while every bar turns the world into another stuff: vinyl toys, cross-stitch, sushi, chalk, lava, an X-ray, balloons, a circuit board, felt, then all of them at once; he trips into 'I start again'"}
+ ],
+ "suspended": [
+  {"key": "vase", "live": true, "t0": 50.4, "t1": 70.234, "last": "shit", "engine": "vase", "what": "a Greek vase that comes alive as the camera goes round it: a kicked pedestal, a sage surfing on spilled wine, a slam that cracks the pot, a carrot, the right band clicking into place, a god with Dylan in his head, Midas turning it all to gold"}
  ]
 }

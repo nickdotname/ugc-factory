@@ -22,6 +22,8 @@ import argparse, datetime, json, os, random, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import yaml
 
+if 'nightly' in sys.modules: raise ImportError('studio/nightly.py runs the whole night when imported; read it as text, or use tests/test_nightly.py')      # two helpers did it by mistake, 2026-12-23
+
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--only', default=''); ap.add_argument('--count', type=int, default=0); ap.add_argument('--no-ingest', action='store_true')
 ap.add_argument('--set', default='', help='knobs every video of this run must use, e.g. "scene=bridge" or "topic=zeta,target=sun"')
@@ -73,7 +75,7 @@ LYRIC['lofi'] = 'lofi_video.py'      # the band's own dance footage, cut out, in
 LYRIC['cursor'] = 'cursor_video.py'  # the band rebuilt out of mouse cursors in a 3D Windows 98 world (any song: the dance clips loop where it has none)
 LYRIC['mv'] = 'mv_video.py'          # the band's own posted music video, a stretch of it upright with the words (studio/mv/index.json says where its picture is usable)
 LYRIC['cutout'] = 'cutout_video.py'  # the same dance footage, full screen and thrown around on the beat (dev_lemons-style), now and then trippy
-NEEDS_PROJECT = {'physics'}
+NEEDS_PROJECT = {'physics', 'songcity'}
 # Styles whose renderer cuts from a footage library and skips what the account has shown (studio/used.py, CQ_USED):
 # rendered one at a time, so each sees what the night's earlier videos took.
 # nycfeel (2026-12-17) reads the page's record (neighbourhood, event) through CQ_USED: rendered one at a time, the night's two see each other
@@ -164,6 +166,7 @@ VISUAL['turing'] = 'turing_video.py'  # two.chemicals (planned): Turing patterns
 VISUAL['angle'] = 'angle_video.py'    # one.angle.only (planned): impossible objects built in 3D, turned on the beat to show the gap
 VISUAL['planet'] = 'planet_video.py'  # what.if.town (live since 2026-12-15, 1 a night): choose a planet, then one tiny world and its creatures up close
 VISUAL['sides'] = 'sides_video.py'    # no target yet (rebuilt 2026-12-16; each page's sample goes to Dylan first): pick a side, a game played with the song, one skin a page (studio/sideskins/)
+VISUAL['songcity'] = 'songcity_video.py'   # dylancantor23 (2026-12-22, live 12-23): the song's session as a city, a building a track, a window a hit
 VISUAL['clones'] = 'clones_video.py'   # close__quarters (2026-12-22, paused until Dylan has seen the sample): the band's dance footage, every part of the song gets its own copy, then a crowd of them
 VISUAL['rhymes'] = 'rhymes_video.py'   # close__quarters (2026-12-22, paused likewise): a verse of ours on one page, every rhyme struck in the colour of its sound
 VISUAL['breakdown'] = 'breakdown_video.py'   # close__quarters (2026-12-15, Dylan: "this one looks very good"): the song taken apart, each part heard alone (full-quality stems separated per video, studio/hifi.py)
@@ -209,6 +212,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
 VISUAL['under'] = 'under_video.py'; VISUAL['people'] = 'people_video.py'      # earth.data.live in 3D (2026-12-22): earthquakes at their true depth; where half of a country lives
 VISUAL['corner'] = 'corner_video.py'; VISUAL['claw'] = 'claw_video.py'      # 2026-12-22 (studio/suspense_video.py): will it hit the corner (nostalgia) / will it hold on (retro arcade)
+VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}      # nyc.daily.aesthetic (2026-12-22, paused until Dylan has seen the sample): a whole subway line in 20 seconds, held at one stop with the song
 VISUAL['nycdata'] = 'nycdata_video.py'      # nyc.daily.aesthetic (2026-12-22): the city's own records as towers on a night map, or every subway train
 VISUAL['places'] = 'places_video.py'      # sonic.dancer (2026-12-22): the same song from a phone, a car outside, next door, a club bathroom, earbuds, under water, the studio
 VISUAL['crowd'] = 'crowd_video.py'        # sonic.dancer (2026-12-22): four games for your body on one crowd (pick a side, freeze, catch the wave, get low), each with a running joke
@@ -373,6 +377,13 @@ def gags_ok(slug, past):
     """A song with a live verse in studio/gags.json that the page has not shown: a verse is staged by hand and is one film."""
     with open(os.path.join(HERE, 'gags.json'), encoding='utf-8') as fh: vs = json.load(fh).get(slug) or []
     return any(v.get('live') and '%s/%s' % (slug, v['key']) not in gags_shown(past) for v in vs)
+
+
+def held_ok(slug, past):
+    """`held` is Subway Maintenance only, and each night in held_video.NIGHTS is one film: nothing once every one has been made."""
+    if slug != 'subway-maintenance': return False
+    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: nights = set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
+    return bool(nights - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
 
 
 def penletter_ok(slug, past):
@@ -609,6 +620,11 @@ def band_ok(style, sd):
     finally: sys.argv = keep
 
 
+def songcity_ok(sd):
+    import songcity_video
+    return bool(songcity_video.choose(sd, 40.0))
+
+
 def breakdown_ok(sd):
     """The breakdown's own test of a song (studio/breakdown_video.py `usable`), asked before the song is offered: the
     renderer exits 3 on a song it cannot take apart and the night's one breakdown is then lost (2026-12-16)."""
@@ -789,9 +805,11 @@ OWN_CREDIT = {'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsen
 # pour, the last combed pattern of a sand dish and the finished picture of tinycode. All of these can name the song themselves (the
 # `credit` knob, studio/credit.py), and the caption and first comment always do.
 OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost', 'glitch', 'sides'}      # glitch and sides 2026-12-22: over the melt, and over "did the dog stop?", the question the whole game ends on
+OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
 
 
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
+WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
 
@@ -1007,18 +1025,26 @@ def push_recipes(camp, style, run=None, tries=4):
     their style's reserved slot stayed empty and they got the page's general caption. It also keeps what was made when a
     run is cancelled. Never stops the night: a push that fails is left for the next one, and for the job's last step."""
     if os.environ.get('CQ_PUSH_RECIPES') != '1': return False
-    who = ['-c', 'user.name=ugc-factory', '-c', 'user.email=ugc-factory@users.noreply.github.com']
-    def git(*args, timeout=90):
-        try: return (run or subprocess.run)(['git', *who, *args], cwd=REPO, capture_output=True, text=True, timeout=timeout).returncode == 0
-        except subprocess.TimeoutExpired: return False
+    # The commit is built beside the checkout (its own index, main's tree with this one file changed) and never touches the working tree:
+    # a `rebase --autostash` here left conflict markers in studio/weights.json, which was then committed, and every later push of the run
+    # failed (2026-12-23). The run's own HEAD stays where it was; the job's last step brings the rest.
     path = 'campaigns/%s/recipes.json' % camp
-    git('add', '--', path)
-    if not git('diff', '--cached', '--quiet', '--', path): git('commit', '-q', '-m', 'studio: %s %s [skip ci]' % (camp, style), '--', path)
+    idx = os.path.join(__import__('tempfile').gettempdir(), 'cq_push_%s_%d.index' % (camp, os.getpid()))
+    env = dict(os.environ, GIT_INDEX_FILE=idx, GIT_AUTHOR_NAME='ugc-factory', GIT_COMMITTER_NAME='ugc-factory',
+               GIT_AUTHOR_EMAIL='ugc-factory@users.noreply.github.com', GIT_COMMITTER_EMAIL='ugc-factory@users.noreply.github.com')
+    def git(*args, timeout=90):
+        try: r = (run or subprocess.run)(['git', *args], cwd=REPO, capture_output=True, text=True, timeout=timeout, env=env)
+        except subprocess.TimeoutExpired: return None
+        return (r.stdout or '').strip() or 'ok' if r.returncode == 0 else None
+    with open(os.path.join(REPO, path), encoding='utf-8') as f: json.load(f)          # never push a broken file
     for k in range(tries):
         # the branch by name, no tags: a bare fetch on the job's shallow checkout takes minutes (docs/brain/traps.md 2026-12-20)
-        if git('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main'):
-            if not git('rebase', '-q', '--autostash', '-X', 'theirs', 'refs/remotes/origin/main'): git('rebase', '--abort')
-            elif git('push', '-q', 'origin', 'HEAD:refs/heads/main'): return True
+        if git('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main') and git('read-tree', 'refs/remotes/origin/main'):
+            blob = git('hash-object', '-w', '--', path)
+            tree = blob and git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (blob, path)) and git('write-tree')
+            if tree and tree == git('rev-parse', 'refs/remotes/origin/main^{tree}'): return True          # main has it already
+            new = tree and git('commit-tree', tree, '-p', 'refs/remotes/origin/main', '-m', 'studio: %s %s [skip ci]' % (camp, style))
+            if new and git('push', '-q', 'origin', '%s:refs/heads/main' % new): return True
         if k < tries - 1: __import__('time').sleep(3 * (k + 1))
     print('::warning::%s recipes not pushed yet; the next push takes them along' % camp, flush=True)
     return False
@@ -1060,8 +1086,10 @@ def run_target(t):
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
+        if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
         if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
         if style in ('clones', 'rhymes') and not band_ok(style, sd): print('   skip %s for %s: nothing of it can be cut' % (slug, style)); continue
+        if style == 'songcity' and not songcity_ok(sd): print('   skip %s for songcity: no stretch where its parts play one after another' % slug); continue
         if style == 'breakdown' and not breakdown_ok(sd): print('   skip %s for breakdown: no stretch where the drums and the bass both play alone' % slug); continue
         lv = levels(sd)
         sure = stretches(song, t.get('join', 0), sync=_sync.sections_ok(sd)); every = dict(sure)     # lyrics only where they measure as in sync

@@ -139,7 +139,69 @@
     "d135",
     "d136",
     "d137",
-    "d138"
+    "d138",
+    "d139",
+    "d140",
+    "d141",
+    "d142",
+    "d143",
+    "d144",
+    "d145",
+    "d146",
+    "d147",
+    "d148",
+    "d149",
+    "d150",
+    "d151",
+    "d152",
+    "d153",
+    "d154",
+    "d155",
+    "d156",
+    "d157",
+    "d158",
+    "d159",
+    "d160",
+    "d161",
+    "d162",
+    "d163",
+    "d164",
+    "d165",
+    "d166",
+    "d167",
+    "d168",
+    "d169",
+    "d170",
+    "d171",
+    "d172",
+    "d173",
+    "d174",
+    "d175",
+    "d176",
+    "d177",
+    "d178",
+    "d179",
+    "d180",
+    "d181",
+    "d182",
+    "d183",
+    "d184",
+    "d185",
+    "d186",
+    "d187",
+    "d188",
+    "d189",
+    "d190",
+    "d191",
+    "d192",
+    "d193",
+    "d194",
+    "d195",
+    "d196",
+    "d197",
+    "d198",
+    "d199",
+    "d200"
    ],
    "look": [
     "dusk",
@@ -187,10 +249,14 @@
   },
   "punch_date": {
    "moment": [
-    "talk.2"
+    "talk.2",
+    "myth-of-sisyphus.2",
+    "myth-of-sisyphus.3",
+    "myth-of-sisyphus.4"
    ],
    "setup": [
-    "talk.2#1"
+    "talk.2#1",
+    "myth-of-sisyphus.2#1"
    ],
    "kind": [
     "pov",
@@ -221,6 +287,39 @@
     "lyric",
     "none",
     "punch"
+   ]
+  },
+  "unsent_date": {
+   "script": [
+    "date1",
+    "date2",
+    "date3",
+    "date4",
+    "date5"
+   ],
+   "look": [
+    "sunset",
+    "flamingo",
+    "ember",
+    "mauve"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
+  },
+  "edit_date": {
+   "script": [
+    "date1",
+    "date2",
+    "date3",
+    "date4"
+   ],
+   "look": [
+    "sunset",
+    "flamingo",
+    "ember",
+    "mauve"
    ]
   }
  },
@@ -906,42 +1005,171 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_notes_date_324502.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "notes_date",
+   "seed": 324502,
+   "window": [
+    68.27,
+    77.04
+   ],
+   "plan": {
+    "caption": "my uber driver said \"this address again\" and turned on sad music",
+    "kind": "song",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d134",
+    "kind": "song",
+    "look": "mauve",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "duo": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.7,
+    "bass": 0.72,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_punch_date_325042.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "punch_date",
+   "seed": 325042,
+   "window": [
+    45.854,
+    51.35
+   ],
+   "plan": {
+    "caption": "it ended before it had a name",
+    "kind": "statement",
+    "t0": 45.854,
+    "t1": 51.35,
+    "cue": 2.38,
+    "hit": 48.234,
+    "moment": "myth-of-sisyphus.2",
+    "line": "And that's okay",
+    "explicit": false,
+    "page": "date"
+   },
+   "knobs": {
+    "moment": "myth-of-sisyphus.2",
+    "setup": "myth-of-sisyphus.2#1",
+    "kind": "statement",
+    "look": "mauve",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "react": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.51,
+    "drums": 0.5,
+    "bass": 0.49,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_unsent_date_730283.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "unsent_date",
+   "seed": 730283,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "caption": "hey stranger",
+    "page": "date",
+    "t0": 128.1203,
+    "t1": 139.98696666666666,
+    "hit": 6.762
+   },
+   "knobs": {
+    "script": "date1",
+    "look": "sunset",
+    "mode": "dark",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_edit_date_187635.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "edit_date",
+   "seed": 187635,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "caption": "why we broke up",
+    "page": "date",
+    "t0": 150.5917,
+    "t1": 167.82503333333335,
+    "hit": 13.065,
+    "trial": true
+   },
+   "knobs": {
+    "script": "date3",
+    "look": "flamingo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
   "notes_date": {
    "line": [
-    "d001",
-    "d002",
-    "d003",
-    "d005",
-    "d008",
-    "d009",
-    "d010",
-    "d011",
-    "d012",
-    "d015",
-    "d026",
-    "d027",
     "d028",
-    "d031",
-    "d032",
-    "d034",
-    "d036",
-    "d043",
-    "d044",
-    "d055",
-    "d063",
-    "d064",
     "d066",
-    "d067",
     "d071",
     "d072",
     "d073",
     "d074",
     "d075",
     "d076",
-    "d077",
     "d078",
     "d079",
     "d080",
@@ -976,7 +1204,6 @@
     "d109",
     "d110",
     "d111",
-    "d112",
     "d113",
     "d114",
     "d115",
@@ -1002,7 +1229,69 @@
     "d135",
     "d136",
     "d137",
-    "d138"
+    "d138",
+    "d139",
+    "d140",
+    "d141",
+    "d142",
+    "d143",
+    "d144",
+    "d145",
+    "d146",
+    "d147",
+    "d148",
+    "d149",
+    "d150",
+    "d151",
+    "d152",
+    "d153",
+    "d154",
+    "d155",
+    "d156",
+    "d157",
+    "d158",
+    "d159",
+    "d160",
+    "d161",
+    "d162",
+    "d163",
+    "d164",
+    "d165",
+    "d166",
+    "d167",
+    "d168",
+    "d169",
+    "d170",
+    "d171",
+    "d172",
+    "d173",
+    "d174",
+    "d175",
+    "d176",
+    "d177",
+    "d178",
+    "d179",
+    "d180",
+    "d181",
+    "d182",
+    "d183",
+    "d184",
+    "d185",
+    "d186",
+    "d187",
+    "d188",
+    "d189",
+    "d190",
+    "d191",
+    "d192",
+    "d193",
+    "d194",
+    "d195",
+    "d196",
+    "d197",
+    "d198",
+    "d199",
+    "d200"
    ],
    "kind": [
     "song",
@@ -1047,10 +1336,12 @@
   },
   "punch_date": {
    "moment": [
-    "talk.2"
+    "myth-of-sisyphus.2",
+    "myth-of-sisyphus.3",
+    "myth-of-sisyphus.4"
    ],
    "setup": [
-    "talk.2#1"
+    "myth-of-sisyphus.2#1"
    ],
    "kind": [
     "pov",
@@ -1081,6 +1372,39 @@
     "lyric",
     "none",
     "punch"
+   ]
+  },
+  "unsent_date": {
+   "script": [
+    "date1",
+    "date2",
+    "date3",
+    "date4",
+    "date5"
+   ],
+   "look": [
+    "sunset",
+    "flamingo",
+    "ember",
+    "mauve"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
+  },
+  "edit_date": {
+   "script": [
+    "date1",
+    "date2",
+    "date3",
+    "date4"
+   ],
+   "look": [
+    "sunset",
+    "flamingo",
+    "ember",
+    "mauve"
    ]
   }
  },
@@ -1139,6 +1463,12 @@
     "lyric": 1.0,
     "none": 1.0,
     "punch": 2.0
+   }
+  },
+  "unsent_date": {
+   "mode": {
+    "light": 1.0,
+    "dark": 1.0
    }
   }
  }
