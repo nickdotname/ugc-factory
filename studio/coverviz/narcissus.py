@@ -27,7 +27,8 @@ def setup(s):
     global S, G, room
     S, G = s, Scene(s, plant, 'NARCISSUS')
     d = np.hypot(G.x, (G.y - .3) * 1.1)     # a winter night
-    room = np.float32([.025, .055, .19]) * np.exp(-1.3 * d ** 2)[..., None]
+    glow = np.exp(-1.3 * d ** 2)[..., None]
+    room = np.float32([.025, .055, .19]) * glow
     room += np.float32([.012, .010, .040])
 
 
@@ -104,7 +105,8 @@ def draw(i):
                          if q['kind'] == 'petal']
                 rings = [G.opened(t, i, 1.6) for t in beats]
                 o = ease(np.mean(rings) * 1.6)     # it turns to you
-                look = unit(look * o + (1 - o) * np.float32([.2, 1, -.5]))
+                up = np.float32([.2, 1, -.5])
+                look = unit(look * o + up * (1 - o))
                 at = at - (0, .12 * (1 - o), 0)
             else:
                 rings = [G.opened(p['beat'] + k * .22, i)
@@ -120,7 +122,7 @@ def draw(i):
                 G.opened(G.full, i, 2)
             blossom(bed, at, look, size, rings, max(crown, 0))
             dew.append(at + look * .1 + (size * .55, size * .3, 0))
-    img = room * (1 + .5 * S.pulse[i])
+    img = room * (1 + .12 * S.pulse[i])
     return G.letters(i, bed, img, snow=.8, dew=dew, heart=(0, .3))
 
 

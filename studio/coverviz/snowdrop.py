@@ -27,7 +27,8 @@ def setup(s):
     global S, G, room
     S, G = s, Scene(s, plant, 'SNOWDROP')
     d = np.hypot(G.x + .1, (G.y - .1) * 1.1)     # first light, cold
-    room = np.float32([.04, .10, .20]) * np.exp(-1.2 * d ** 2)[..., None]
+    glow = np.exp(-1.2 * d ** 2)[..., None]
+    room = np.float32([.04, .10, .20]) * glow
     low = np.exp(-(G.y + .75) ** 2 / .10)[..., None]
     room += np.float32([.16, .06, .12]) * low + (.008, .012, .030)
 
@@ -81,7 +82,8 @@ def draw(i):
             lift = np.float32([G.wind(i, x), 0, 0])
             tall = -1.05 + (.62 + 1.20 * size) * rise
             head = np.float32([x, tall, 0]) + lift
-            L = curve([(x * .8, -1.1, .05), (x * .9, -.7, .04), head], 40)
+            L = curve([(x * .8, -1.1, .05), (x * .9, -.7, .04),
+                       head], 40)
             bed.tube(L, .017 * (.6 + size), GREEN, word=1)
             over = np.sign(tilt) * nod * .34
             hang = head + np.float32([over, .02 * size, -.10])
@@ -94,7 +96,8 @@ def draw(i):
             if k:
                 o = [G.opened(q['beat'], i, 2) for q in k]
             else:
-                o = [G.opened(p['beat'] + 7 + j, i, 3) for j in range(3)]
+                o = [G.opened(p['beat'] + 7 + j, i, 3)
+                     for j in range(3)]
             if x == LOOSE[0] and b > G.first + 29:
                 o[1] = -1
             tip = bell(bed, hang, size, .14 * np.sign(tilt), o, max(o))
@@ -111,7 +114,7 @@ def draw(i):
     Y -= .10 * np.exp(-((X + .1) ** 2 + (Z - .05) ** 2) / .06)
     P = np.stack([X, Y + .05 * Z, Z], -1).astype(np.float32)
     bed.sheet(P[::-1], SNOW, 0, .1)
-    img = room * (1 + .5 * S.pulse[i])
+    img = room * (1 + .12 * S.pulse[i])
     return G.letters(i, bed, img, snow=1, dew=dew, heart=(.05, .1),
                      sky=(.80, .92, 1.35), back=1.3)
 

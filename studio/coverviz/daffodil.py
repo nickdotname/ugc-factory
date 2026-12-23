@@ -28,13 +28,14 @@ def setup(s):
     global S, G, room
     S, G = s, Scene(s, plant, 'DAFFODIL')
     d = np.hypot(G.x - .1, (G.y - .2) * 1.1)     # a March morning
-    room = np.float32([.015, .075, .11]) * np.exp(-1.1 * d ** 2)[..., None]
+    glow = np.exp(-1.1 * d ** 2)[..., None]
+    room = np.float32([.015, .075, .11]) * glow
     low = np.exp(-(G.y + 1.05) ** 2 / .16)[..., None]
     room += np.float32([.01, .06, .02]) * low + (.008, .020, .026)
 
 
 def daffodil(bed, at, look, size, six, horn):
-    for k in range(6):                     # three behind, three in front
+    for k in range(6):                  # three behind, three before
         o = six[k]
         if o < 0:                          # this one has fallen
             continue
@@ -90,23 +91,26 @@ def draw(i):
                 six = [G.opened(q['beat'], i, 1.6) for q in G.p.parts
                        if q['kind'] == 'petal']
             else:
-                six = [G.opened(p['beat'] + k * .25, i) for k in range(6)]
+                six = [G.opened(p['beat'] + k * .25, i)
+                       for k in range(6)]
             if x == LOOSE[0] and b > G.first + 29:
                 six[2] = -1
-            o = ease(np.mean(six[3:]) * 1.7)     # it nods, then looks at you
+            # it nods, then looks at you
+            o = ease(np.mean(six[3:]) * 1.7)
             look = unit(np.float32([to * (.3 + .7 * o), 1.1 - 1.12 * o,
                                     -.25 - .75 * o]))
             neck = np.float32([x, y, .12]) + wind
             at = neck + look * .17 * size - (0, .06 * o * size, 0)
-            L = curve([(x * .55, -1.2, .1), (x * .9, -.4, .12), neck], 46)
+            L = curve([(x * .55, -1.2, .1), (x * .9, -.4, .12),
+                       neck], 46)
             bed.tube(L, .032 * (.5 + size), GREEN * 1.15,
                      word=float('one' in p['kw']))
-            bed.tube(curve([neck, neck + (0, .05 * size, -.02), at], 10),
-                     .02, GREEN * 1.2)
+            bend = neck + (0, .05 * size, -.02)
+            bed.tube(curve([neck, bend, at], 10), .02, GREEN * 1.2)
             bed.ball(at - look * .04, .06 * size, GREEN, axis=look)
             P, u, v = petal(neck - (0, .04, 0), (.2, 1, .3), 2.2,
                             .40 * size, .07 * size, .15, .9, .8, .8)
-            bed.sheet(P, PAPER, .9)          # the sheath it broke out of
+            bed.sheet(P, PAPER, .9)     # the sheath it broke out of
             horn = G.opened(G.full, i, 2) if 'one' in p['kw'] \
                 else max(0, min(six[3:]))
             daffodil(bed, at, look, size, six, horn)
@@ -115,7 +119,7 @@ def draw(i):
             at, look, turn = falling(LOOSE, b - p['beat'], 1)
             P, u, v = petal(at, look, turn, .30, .10, 1.2, .5, .4, .5)
             bed.sheet(P, LEMON, .8)
-    img = room * (1 + .5 * S.pulse[i])
+    img = room * (1 + .12 * S.pulse[i])
     return G.letters(i, bed, img, dew=dew, heart=(.08, .25),
                      warm=(1.15, 1.02, .80), back=1.0,
                      sky=(.62, .56, .40), exposure=1.35)
