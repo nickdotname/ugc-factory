@@ -1,0 +1,29 @@
+name: surround-try
+on:
+  push:
+    branches: [surround-try]
+permissions:
+  contents: write
+concurrency: {group: surround-try}
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/cache@v4
+        with: {path: ~/.sep-models, key: sep-htdemucs_ft-v1}
+      - name: draw
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          (sudo timeout 90 apt-get update -qq && sudo timeout 200 apt-get install -y -qq ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri) >/dev/null 2>&1 || echo "apt is down"
+          pip install -q -r studio/requirements.txt
+          if grep -q hifi surround_try.sh; then
+            python -m venv $HOME/.sep; $HOME/.sep/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; $HOME/.sep/bin/pip install -q "audio-separator[cpu]"
+            export CQ_SEPARATOR=$HOME/.sep/bin/audio-separator CQ_SEP_MODELS=$HOME/.sep-models; mkdir -p $CQ_SEP_MODELS
+          fi
+          mkdir -p /tmp/o; O=/tmp/o bash surround_try.sh > /tmp/o/log.txt 2>&1 || true; tail -40 /tmp/o/log.txt
+          cd /tmp; rm -rf w; git clone -q --depth 1 -b surround-out https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }} w || { mkdir w; cd w; git init -q -b surround-out; git remote add origin https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}; cd ..; }
+          cd w; git rm -rq . 2>/dev/null || true; cp /tmp/o/* .; git add -A; git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "surround try ${{ github.run_id }}"; git push -q origin surround-out
