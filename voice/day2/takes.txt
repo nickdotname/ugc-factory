@@ -1,75 +1,17 @@
-   32 s  ready
-  110 s  0.0  heard 1.00  3.24 words/s  pitch [99, 151, 237]  = 6.61   This is close quarters. They have 29 days to hit a thousand followers, or Gary turns their practice room into a pickleball court.
-  166 s  0.1  heard 1.00  3.49 words/s  pitch [124, 201, 252]  = 6.61   This is close quarters. They have 29 days to hit a thousand followers, or Gary turns their practice room into a pickleball court.
-  223 s  0.2  heard 0.96  3.41 words/s  pitch [103, 133, 234]  = 6.46   This is close quarters. They have 29 days to hit 1 ,000 followers or Gary turns their practice room into a pickleball court.
-  276 s  0.3  heard 1.00  3.73 words/s  pitch [108, 199, 238]  = 6.78   This is close quarters. They have 29 days to hit a thousand followers, or Gary turns their practice room into a pickleball court.
-  307 s  5.0  heard 0.93  4.78 words/s  pitch [89, 133, 218]  = 5.88   It turns out Gary is incredible. Then he goes with a high note.
-  341 s  5.1  heard 1.00  3.78 words/s  pitch [85, 167, 281]  = 6.80   It turns out Gary is incredible. Then he goes for the high note.
-  375 s  5.2  heard 1.00  3.86 words/s  pitch [140, 171, 229]  = 6.42   It turns out Gary is incredible. Then he goes for the high note.
-  407 s  5.3  heard 1.00  4.18 words/s  pitch [106, 195, 237]  = 6.57   It turns out Gary is incredible. Then he goes for the high note.
-  436 s  10.0  heard 1.00  3.87 words/s  pitch [89, 185, 211]  = 6.75   That night he texts them, best day of my life.
-  466 s  10.1  heard 0.99  3.53 words/s  pitch [110, 173, 271]  = 6.67   That night, he text them. Best day of my life.
-  497 s  10.2  heard 0.99  3.42 words/s  pitch [195, 212, 333]  = 6.31   That night he text them, Best day of my life.
-  526 s  10.3  heard 1.00  3.79 words/s  pitch [78, 218, 272]  = 6.79   That night, he texts them, best day of my life.
-   44 s  ready
-   84 s  1.0  heard 1.00  3.22 words/s  pitch [92, 124, 208]  = 6.59   Yesterday, you voted, and the votes are in. There was one, so in a landslide, Gary is on the next song.
-  112 s  1.1  heard 1.00  3.52 words/s  pitch [114, 171, 223]  = 6.59   Yesterday, you voted. And the votes are in. There was one. So in a landslide, Gary is on the next song.
-  138 s  1.2  heard 1.00  4.14 words/s  pitch [108, 158, 229]  = 6.54   Yesterday you voted, and the votes are in. There was one. So, in a landslide, Gary is on the next song.
-  162 s  1.3  heard 0.99  4.59 words/s  pitch [106, 202, 269]  = 6.36   Yesterday you voted, and the votes are in, there was one. So in a landslide, Gary's on the next song.
-  173 s  ]; return [int(np.percentile(f, p)) for p in (10, 50, 90)]
-                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/show/read.py", line 6, in <listcomp>
-    def f0(y, sr): y = librosa.resample(y, orig_sr=sr, target_sr=16000); f, v, _ = librosa.pyin(y, fmin=65, fmax=380, sr=16000); f = f[np.isfinite(f)]; return [int(np.percentile(f, p)) for p in (10, 50, 90)]
-                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4283, in percentile
-    return _quantile_unchecked(
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4555, in _quantile_unchecked
-    return _ureduce(a,
-           ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/function_base.py", line 3823, in _ureduce
-    r = func(a, **kwargs)
-        ^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4722, in _quantile_ureduce_func
-    result = _quantile(arr,
-             ^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/numpy/lib/function_base.py", line 4831, in _quantile
-    slices_having_nans = np.isnan(arr[-1, ...])
-                                  ~~~^^^^^^^^^
-IndexError: index -1 is out of bounds for axis 0 with size 0
-
    36 s  ready
-   63 s  2.0  heard 1.00  4.29 words/s  pitch [116, 151, 212]  = 6.31   Gary says he does not sing. He says it into his own microphone.
-   81 s  2.1  heard 1.00  4.29 words/s  pitch [166, 197, 228]  = 6.03   Gary says he does not sing. He says it into his own microphone.
-   99 s  2.2  heard 1.00  4.19 words/s  pitch [83, 161, 244]  = 6.60   Gary says he does not sing, he says it into his own microphone.
-  117 s  2.3  heard 1.00  4.18 words/s  pitch [112, 168, 222]  = 6.45   Gary says he does not sing, he says it into his own microphone.
-  135 s  7.0  heard 1.00  2.66 words/s  pitch [89, 178, 206]  = 6.32   Nobody except dogs, every dog in the neighborhood.
-  152 s  7.1  heard 1.00  2.89 words/s  pitch [106, 183, 207]  = 6.27   Nobody except dogs, every dog in the neighborhood.
-  168 s  7.2  heard 1.00  2.85 words/s  pitch [126, 191, 280]  = 6.38   Nobody except dogs, every dog in the neighborhood.
-  185 s  7.3  heard 1.00  3.00 words/s  pitch [104, 194, 247]  = 6.49   Nobody except dogs, every dog in the neighborhood.
-  218 s  12.0  heard 1.00  3.44 words/s  pitch [99, 151, 239]  = 6.71   So that's day two. Still 312 followers, negative $650, and 12 new fans who are all dogs.
-  248 s  12.1  heard 1.00  3.85 words/s  pitch [108, 140, 219]  = 6.64   So that's day 2, still 312 followers, negative $650, and 12 new fans who are all dogs.
-  280 s  12.2  heard 1.00  3.51 words/s  pitch [108, 181, 219]  = 6.62   So that's day 2, still 312 followers, negative $650, and 12 new fans who are all dogs.
-  314 s  12.3  heard 1.00  3.50 words/s  pitch [110, 189, 242]  = 6.70   So that's day two, still 312 followers, negative $650, and 12 new fans who are all dogs.
+   70 s  5.0  heard 1.00  3.40 words/s  pitch [105, 173, 218]  = 6.59   It turns out, Gary is incredible. Then he goes for the high note. Nobody can hear it.
+   90 s  5.1  heard 0.95  4.55 words/s  pitch [131, 171, 225]  = 4.80   It turns out Gary is incredible. Then he goes with a high note. Nobody can hear it.
+  112 s  5.2  heard 1.00  3.76 words/s  pitch [110, 159, 194]  = 6.54   It turns out Gary is incredible. Then he goes for the high note. Nobody can hear it.
+  132 s  5.3  heard 1.00  4.19 words/s  pitch [149, 193, 245]  = 6.26   It turns out Gary is incredible. Then he goes for the high note. Nobody can hear it.
+   34 s  ready
+   79 s  7.0  heard 1.00  3.54 words/s  pitch [82, 106, 238]  = 6.76   12 dogs, one practice room, and they love him.
+  109 s  7.1  heard 1.00  3.25 words/s  pitch [87, 187, 232]  = 6.61   12 dogs, one practice room, and they love him.
+  142 s  7.2  heard 1.00  2.81 words/s  pitch [86, 128, 198]  = 6.39   12 dogs, one practice room, and they love him.
+  170 s  7.3  heard 0.94  3.53 words/s  pitch [89, 203, 250]  = 5.36   Glove dogs, one practice room, and they love him.
    43 s  ready
-   90 s  3.0  heard 0.99  3.71 words/s  pitch [92, 159, 218]  = 6.79   They have negative $50, so the recording boot is Nick holding a blanket.
-  123 s  3.1  heard 1.00  3.93 words/s  pitch [114, 162, 218]  = 6.54   They have negative $50, so the recording booth is Nick holding a blanket.
-  160 s  3.2  heard 1.00  3.23 words/s  pitch [98, 155, 228]  = 6.60   They have negative $50, so the recording booth is Nick holding a blanket.
-  189 s  3.3  heard 0.99  4.32 words/s  pitch [110, 152, 227]  = 6.38   They have negative $50, so the recording boot is Nick holding a blanket.
-  218 s  8.0  heard 1.00  3.04 words/s  pitch [112, 189, 235]  = 6.42   12 dogs, one practice room, and they love him.
-  245 s  8.1  heard 1.00  3.07 words/s  pitch [144, 160, 218]  = 6.10   12 dogs, one practice room, and they love him.
-  272 s  8.2  heard 0.95  3.30 words/s  pitch [93, 127, 246]  = 6.32   Well, dogs, one practice room, and they love him.
-  297 s  8.3  heard 0.95  3.63 words/s  pitch [108, 171, 255]  = 6.49   Well, dogs, one practice room, and they love him.
-  356 s  13.0  heard 1.00  3.95 words/s  pitch [98, 144, 202]  = 6.61   Tomorrow they get one move. A. Start a choir with 12 dogs. Or B. Play Gary at Pickleball. Winner keeps the room. You decide. Last time it only took one vote.
-  411 s  13.1  heard 1.00  4.32 words/s  pitch [94, 147, 229]  = 6.53   Tomorrow, they get one move. A, start a choir with 12 dogs. Or B, play Gary at Pickleball. Winner keeps the room. You decide. Last time, it only took one vote.
-  471 s  13.2  heard 0.98  3.95 words/s  pitch [102, 130, 181]  = 6.31   Tomorrow, they get one move. A, start a choir with 12 dogs, or B, play Garriott Pickleball. Winner keeps the room, you decide. Last time, it only took one vote.
-  524 s  13.3  heard 1.00  4.48 words/s  pitch [147, 198, 256]  = 6.17   Tomorrow, they get one move. A. Start a choir with 12 dogs. Or B. Play Gary at Pickleball. Winner keeps the room. You decide. Last time, it only took one vote.
-   41 s  ready
-   77 s  4.0  heard 1.00  2.57 words/s  pitch [126, 201, 229]  = 6.04   Dylan hits record, and Gary sings.
-  100 s  4.1  heard 1.00  2.75 words/s  pitch [131, 213, 253]  = 6.19   Dylan hits record, and Gary sings.
-  123 s  4.2  heard 0.87  2.60 words/s  pitch [137, 207, 267]  = 5.36   Dylan Head's record, and Gary Zings.
-  145 s  4.3  heard 1.00  2.85 words/s  pitch [152, 202, 240]  = 6.04   Dylan hits record, and Gary sings.
-  192 s  9.0  heard 0.98  3.69 words/s  pitch [110, 195, 232]  = 6.61   But the building has a rule, no dogs, $50 each. It's Gary's rule, and Gary can't find Gary, so he finds them.
-  240 s  9.1  heard 0.98  3.54 words/s  pitch [117, 174, 238]  = 6.50   But the building has a rule. No dogs. $50 each. It's Gary's rule. And Gary can't find Gary, so he finds them.
-  291 s  9.2  heard 0.98  3.50 words/s  pitch [92, 168, 228]  = 6.61   But the building has a rule. No dogs, $50 each. It's Gary's rule. And Gary can't find Gary, so he finds them.
-  332 s  9.3  heard 0.98  4.37 words/s  pitch [109, 133, 180]  = 6.04   but the building has a rule. No dogs, $50 each. It's Gary's rule. And Gary can't find Gary, so he finds them.
+   78 s  9.0  heard 1.00  3.29 words/s  pitch [93, 156, 229]  = 6.64   That night he texts them, best day of my life. So they can keep the room? No.
+  100 s  9.1  heard 1.00  3.92 words/s  pitch [110, 190, 226]  = 6.62   That night he texts them, best day of my life, so they can keep the room? No.
+  121 s  9.2  heard 0.98  4.33 words/s  pitch [103, 178, 239]  = 6.42   at night he texts them. Best day of my life. So, they can keep the room? No.
+  146 s  9.3  heard 1.00  3.50 words/s  pitch [105, 174, 224]  = 6.67   That night, he texts them, best day of my life, so they can keep the room? No.
+   50 s  ready
+   45 s  ready
