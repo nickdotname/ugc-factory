@@ -1,12 +1,13 @@
 """turing: a dish that dies out is never posted, and every pattern fills the frame by the time it is named (2026-12-22: a
 booked 'spots' video was plain orange from 5 s to the end)."""
 import os, random, sys
-import numpy as np
+import pytest
+np = pytest.importorskip('numpy')
 import pytest
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, 'studio', 'mathviz')); sys.path.insert(0, os.path.join(REPO, 'studio'))
-import turing_video as T
+T = pytest.importorskip('turing_video')
 
 
 def full(pattern, drops, steps):

@@ -507,8 +507,7 @@ targets:
     per_night: 1
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: crowd games (studio/crowd_video.py, 2026-12-22): pick a side, freeze, catch the wave, get low
-    style: crowd
-    paused: true             # until Dylan has seen the samples; then it takes one of feel's / bassspot's slots
+    style: crowd             # live 2026-12-22 (Dylan: "def good to post"); more movement is being built
     experiment: true
     per_night: 1
     join: 32

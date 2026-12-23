@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22 (22:15, Dylan on the samples: "a little too still ... but they're def good to post anyway", "Really like the lyric videos that will be a great series"): **live**: sonic.dancer `crowd` (three a day in turn from four styles, posts a day unchanged) and the illuminated-manuscript verse of Evil Close Quarters on @close__quarters. More movement for crowd, and more lyric verses, are being built.
 - 2026-12-22 (night): `gags` verse **manuscript** (Evil Close Quarters 2:33): an illuminated manuscript that comes alive, engine studio/gags_manuscript.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (22:00, Dylan: "Let's trial reel the runner ups at first"): what.if.town blox and psychedelic.station tripintro / mind read about half their videos in the runner-up ElevenLabs voices (Lawrence; Hollis), knob `reader`, always as trial reels; the rest keep the free voice. The picks (Drew, Matthew George) stay off until the numbers are in. The show cannot do trials (Buffer).
 - 2026-12-22: **what is winning in the weakest pages' niches** ([[reviews/2026-12-22-niche-winners]]): eleven formats ranked, nothing built. First: a race the doubling side wins on the last step (math.explainer), birth flowers in letters, the L train that gets held.
