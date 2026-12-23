@@ -1,142 +1,39 @@
-C THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
-
-Material Name: 
-Material Type: ShaderMaterial
-
-Program Info Log: Fragment shader is not compiled.
-
-FRAGMENT
-
-ERROR: 0:72: '#' : invalid character
-ERROR: 0:72: 'include' : undeclared identifier
-ERROR: 0:72: 'colorspace_fragment' : undeclared identifier
-ERROR: 0:73: '}' : syntax error
-
-  67: float luminance( const in vec3 rgb ) {
-  68: 	const vec3 weights = vec3( 0.2126, 0.7152, 0.0722 );
-  69: 	return dot( weights, rgb );
-  70: }
-  71: 
-> 72: varying vec3 d; uniform vec3 a,b,c,s,g; void main(){ vec3 n = normalize(d); float h = n.y; vec
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
 C Failed to load resource: the server responded with a status of 404 (File not found)
-load 4.1
-C WebGL: INVALID_OPERATION: useProgram: program not valid
+load 4.2
 0.00 draw 0.02s shot 3.45s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-0.50 draw 0.01s shot 1.81s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-1.00 draw 0.01s shot 2.00s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-1.60 draw 0.02s shot 1.91s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-2.10 draw 0.01s shot 2.03s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-3.20 draw 0.02s shot 2.30s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-4.10 draw 0.01s shot 2.46s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-4.60 draw 0.01s shot 2.23s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-5.95 draw 0.01s shot 1.94s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-6.40 draw 0.01s shot 1.96s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
+0.50 draw 0.01s shot 2.06s
+1.00 draw 0.01s shot 2.06s
+1.60 draw 0.02s shot 2.02s
+2.10 draw 0.01s shot 2.17s
+3.20 draw 0.02s shot 2.43s
+4.10 draw 0.01s shot 2.24s
+4.60 draw 0.01s shot 2.35s
+5.95 draw 0.01s shot 2.22s
+6.40 draw 0.01s shot 2.17s
 7.90 draw 0.01s shot 1.65s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-8.80 draw 0.01s shot 1.62s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-9.90 draw 0.02s shot 2.27s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-10.80 draw 0.01s shot 2.12s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-11.90 draw 0.01s shot 2.49s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-12.40 draw 0.01s shot 2.47s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-13.90 draw 0.01s shot 2.10s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-14.60 draw 0.01s shot 1.98s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-15.90 draw 0.01s shot 1.78s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-16.50 draw 0.01s shot 1.81s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-17.80 draw 0.01s shot 1.38s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-18.60 draw 0.01s shot 1.33s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-19.80 draw 0.01s shot 1.59s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-20.40 draw 0.01s shot 1.61s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-22.20 draw 0.01s shot 1.61s
-C THREE.WebGLProgram: Shader Error 0 - VALIDATE_STATUS false
-
-Material Name: 
-Material Type: ShaderMaterial
-
-Program Info Log: Fragment shader is not compiled.
-
-FRAGMENT
-
-ERROR: 0:72: '#' : invalid character
-ERROR: 0:72: 'include' : undeclared identifier
-ERROR: 0:72: 'colorspace_fragment' : undeclared identifier
-ERROR: 0:73: '}' : syntax error
-
-  67: float luminance( const in vec3 rgb ) {
-  68: 	const vec3 weights = vec3( 0.2126, 0.7152, 0.0722 );
-  69: 	return dot( weights, rgb );
-  70: }
-  71: 
-> 72: varying vec3 d; uniform vec3 a,b,c,s,g; void main(){ vec3 n = normalize(d); float h = n.y; vec
-C WebGL: INVALID_OPERATION: useProgram: program not valid
+8.80 draw 0.01s shot 1.60s
+9.90 draw 0.02s shot 2.25s
+10.80 draw 0.02s shot 2.17s
+11.90 draw 0.01s shot 2.45s
+12.40 draw 0.01s shot 2.49s
+13.90 draw 0.01s shot 2.28s
+14.60 draw 0.01s shot 2.05s
+15.90 draw 0.01s shot 1.89s
+16.50 draw 0.01s shot 1.90s
+17.80 draw 0.01s shot 1.49s
+18.60 draw 0.01s shot 1.40s
+19.80 draw 0.01s shot 1.67s
+20.40 draw 0.01s shot 1.68s
+22.20 draw 0.01s shot 1.72s
 C Failed to load resource: the server responded with a status of 404 (File not found)
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-load 3.6
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-0.00 draw 0.02s shot 3.09s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-1.00 draw 0.01s shot 1.62s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-2.10 draw 0.01s shot 1.41s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-4.10 draw 0.02s shot 1.88s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-5.95 draw 0.01s shot 1.62s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-7.90 draw 0.01s shot 1.65s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-10.40 draw 0.02s shot 2.11s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-12.40 draw 0.01s shot 2.34s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-16.00 draw 0.01s shot 1.99s
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-C WebGL: INVALID_OPERATION: useProgram: program not valid
-18.00 draw 0.01s shot 1.47s
+load 3.7
+0.00 draw 0.02s shot 3.25s
+1.00 draw 0.01s shot 1.69s
+2.10 draw 0.01s shot 1.47s
+4.10 draw 0.02s shot 1.90s
+5.95 draw 0.02s shot 1.69s
+7.90 draw 0.01s shot 1.74s
+10.40 draw 0.02s shot 2.25s
+12.40 draw 0.01s shot 2.40s
+16.00 draw 0.01s shot 2.08s
+18.00 draw 0.01s shot 1.58s
