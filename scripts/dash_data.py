@@ -50,6 +50,8 @@ WHAT.update(gags=['verse'], clones=['ask', 'palette'], rhymes=['verse', 'look'])
 WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_video.py
 WHAT.update(turn=['script'])   # 2026-12-23, studio/turn_video.py
 WHAT.update(doubling=['question', 'look'])   # 2026-12-22, studio/doubling_video.py
+WHAT.update(freeze=['form', 'change', 'palette'])   # 2026-12-23, studio/freeze_video.py
+WHAT.update(burst=['balls', 'palette', 'run'])   # 2026-12-23, studio/burst_video.py
 WHAT.update(insides=['story'])      # 2026-12-22, studio/insides_video.py
 WHAT.update(wash=['floor', 'colours'], rink=['ice', 'tracks'], turbine=['scene', 'rotor'], vacuum=['room', 'order'], smash=['palette', 'hits'], mystery=['thing', 'palette'], blocks=['palette', 'wall'])   # 2026-12-22, studio/onewait.py
 

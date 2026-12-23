@@ -1,6 +1,8 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: `freeze` (rotation.illusions, **paused** until Dylan has seen the sample): colours that seem to stop changing when the balls turn (motion silencing), proved on the drop by turning the camera with them. On the sphere engine of `burst`. [[styles]]
+- 2026-12-23: `burst` (physics.bounce.lab, **paused** until Dylan has seen the sample): twice the balls every time into a glass tank, real contact physics, the pane breaks on the song's drop. New shared engine `studio/spheres/` (thousands of simulated balls and an exact sphere renderer in C) and `drop.py` (finds the bar line where the song lifts most). [[styles]]
 - 2026-12-23 (Dylan: "looking good"): **live**: `mazedash` on algorithm.races, one a day in `race`'s slot (350 median since 12-08), posts a day still 8. A different rule wins each night: `winner` is its subject. [[styles]]
 - 2026-12-23: **the fake-out, `turn`** (paused on psychedelic.station and math.explainer until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in; ray-marched in GLSL, one unbroken camera move, eight scripts, two drawn. Research: [[reviews/2026-12-23-fakeout]]. [[styles]]
 - 2026-12-23: **the story pages' plots**: all 20 trips rewritten (the first line asks about the impossible thing already in the picture, trip.html stages each plot by name and cuts by its lines), `rabbit` is a loop with a turn, 26 spirit seminars out of the draw (`CUT`), blox `words` / `cloud` new endings, `chalk` / `bro` / `no` / `hello` / `dream` restaged. ElevenLabs first, then the Chatterbox bank, then Kokoro. [[styles]]
