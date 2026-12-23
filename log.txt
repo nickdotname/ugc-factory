@@ -1,31 +1,17 @@
-sun 42.3 s, D 35.3 [(0.1, 'If you were light, born in the middle of the Sun,'), (2.6, "you'd need a hundred and seventy thousand years to get out."), (6.0, "You'd hit something every millimeter."), (8.5, "Then one day, you're out. And it's ninety-three million miles in eight minutes."), (12.7, 'Past Mercury. Past Venus. Down through one cloud, onto one street,'), (17.1, 'and into the back of a curtain.'), (20.2, "It's your curtain."), (21.9, "It's been shut since Tuesday. You told your sister you had a cold."), (27.4, "That one's wasted. It's fine."), (29.8, "Tomorrow's set off a hundred and seventy thousand years ago."), (33.6, 'It gets here at seven.')]
 sound {'voice': -15.0, 'song': -12.3, 'quiet': -42.9} drop at 40.28
 sound {'voice': -15.0, 'song': -12.3, 'quiet': -42.9} drop at 40.28
-pictures 96-192 of 1015, 35 s
-pictures 0-96 of 1015, 35 s
-pictures 192-288 of 1015, 35 s
-pictures 288-384 of 1015, 65 s
-pictures 384-480 of 1015, 104 s
-pictures 480-576 of 1015, 106 s
-pictures 576-672 of 1015, 112 s
-pictures 672-768 of 1015, 117 s
-pictures 768-864 of 1015, 179 s
-pictures 960-1015 of 1015, 35 s
-pictures 864-960 of 1015, 219 s
+pictures 0-96 of 1015, 38 s
+pictures 96-192 of 1015, 40 s
+pictures 192-288 of 1015, 32 s
+pictures 288-384 of 1015, 66 s
+pictures 384-480 of 1015, 77 s
 sound {'voice': -15.0, 'song': -12.3, 'quiet': -42.9} drop at 40.28
 done /home/runner/work/ugc-factory/ugc-factory/out/sun.mp4 {'script': 'sun', 'voice': 'on'} 42.3 s
-slinky 36.3 s, D 29.3 [(0.1, "If you hang a slinky up, and let go of the top, the bottom doesn't fall."), (4.0, 'It stays in the air. Nothing is holding it.'), (7.0, "It just hasn't heard yet. The news has to come down one ring at a time."), (11.8, 'You were fine at the airport.'), (13.9, 'You were fine in the car.'), (15.8, "Then it's a Thursday, you're in the cereal aisle,"), (18.5, 'and it gets there.'), (21.6, 'Somebody did the math on it, though.'), (23.6, 'Average out the whole slinky, and it was moving from the second you let go.'), (28.1, 'So were you.')]
 sound {'voice': -15.0, 'song': -12.2, 'quiet': -42.3} drop at 11.71
 sound {'voice': -15.0, 'song': -12.2, 'quiet': -42.3} drop at 11.71
-pictures 0-96 of 871, 79 s
-pictures 96-192 of 871, 80 s
-pictures 288-384 of 871, 54 s
-pictures 192-288 of 871, 73 s
-pictures 480-576 of 871, 133 s
+pictures 480-576 of 871, 142 s
 pictures 384-480 of 871, 148 s
-pictures 576-672 of 871, 155 s
-pictures 672-768 of 871, 254 s
-pictures 864-871 of 871, 5 s
-pictures 768-864 of 871, 171 s
+pictures 576-672 of 871, 154 s
+pictures 672-768 of 871, 209 s
 sound {'voice': -15.0, 'song': -12.2, 'quiet': -42.3} drop at 11.71
 done /home/runner/work/ugc-factory/ugc-factory/out/slinky.mp4 {'script': 'slinky', 'voice': 'on'} 36.3 s
