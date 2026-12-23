@@ -61,11 +61,11 @@ class Film:
     def __init__(self, R):
         w = R.word; self.R = R; self.out = w(3, 'out'); self.merc = w(4, 'Mercury') + .22; self.ven = w(4, 'Venus') + .22; self.down = w(4, 'Down'); self.hit = w(5, 'curtain') + .12
         self.D = R.D; self.dur = self.D + self.tail; self.gone = self.D + 2.7
-        self.o = orbs(); hops = max(10, int((self.out + 2) * 3.4)); self.path = bounce(self.o, hops)
+        self.o = orbs(); hops = max(10, int((self.out + 2) * 2.3)); self.path = bounce(self.o, hops)
         # slow at first (you see one hop), then faster and faster
-        k = len(self.path) - 1; u = np.linspace(0, 1, k + 1); self.when = (self.out + .25) * (1 - (1 - u) ** 1.55); L = 0
+        k = len(self.path) - 1; u = np.linspace(0, 1, k + 1); self.when = (self.out + .25) * (1 - (1 - u) ** 1.8); L = 0
         ts = np.arange(0, self.out + .5, 1 / 60); pos = np.array([[np.interp(t, self.when, self.path[:, j]) for j in range(3)] for t in ts]); s = pos.copy()
-        for a in (.045, .045):                                    # the camera's own lag, both ways so it does not trail behind for good
+        for a in (.03, .03):                                    # the camera's own lag, both ways so it does not trail behind for good
             for i in range(1, len(s)): s[i] = s[i - 1] + (s[i] - s[i - 1]) * a
             for i in range(len(s) - 2, -1, -1): s[i] = s[i + 1] + (s[i] - s[i + 1]) * a
         self.ts, self.soft = ts, s
@@ -90,7 +90,7 @@ class Film:
             if self.when[i] < t: tr.append(self.path[i])
             if len(tr) > 7: break
         near = min(abs(t - x) for x in self.when); fl = 1 + 1.3 * np.exp(-near * 16)
-        return 'sun_core', dict(uCam=cam, uTgt=c * .35 + p * .65, uFov=1.25, uRoll=.10 * np.sin(t * .4), uT=t, uA=smooth(self.out - .55, self.out, t) if t > .5 else .12 * (1 - smooth(0, .12, t)), uBead=(*p, .85 * fl), trail=tr), dict(focus=np.linalg.norm(cam - p), dof=1.0, gain=1.0)
+        return 'sun_core', dict(uCam=cam, uTgt=c * .55 + p * .45, uFov=1.25, uRoll=.10 * np.sin(t * .4), uT=t, uA=smooth(self.out - .55, self.out, t) if t > .5 else .12 * (1 - smooth(0, .12, t)), uBead=(*p, .85 * fl), trail=tr), dict(focus=np.linalg.norm(cam - p), dof=1.0, gain=1.0)
 
     def space(self, t):
         z = keys(t, [(self.out, -6), (self.merc, 31.5), (self.ven, 72.5), (self.down, 121.4)])[0]; u = (t - self.out) / (self.down - self.out)
@@ -100,7 +100,7 @@ class Film:
 
     def street(self, t):
         T0, T1 = self.down, self.hit; f = lambda s: T0 + (T1 - T0) * s
-        P = [(f(0), (-13, 74, -92)), (f(.30), (-10, 47, -66)), (f(.52), (-6.5, 21, -42)), (f(.74), (-2.0, 6.8, -17)), (f(.90), (-.25, 4.6, -5)), (f(1.0), (.02, 4.42, -.75))]
+        P = [(f(0), (-13, 74, -92)), (f(.30), (-10, 47, -66)), (f(.50), (-6.5, 21, -42)), (f(.66), (-3.4, 16.0, -27)), (f(.79), (-1.6, 14.0, -14.5)), (f(.91), (-.25, 6.4, -5)), (f(1.0), (.02, 4.42, -.75))]
         Q = [(f(0), (2, 20, 10)), (f(.45), (3, 1, 6)), (f(.75), (.6, 4.2, 2)), (f(1), (0, 4.38, 2))]
         cam = keys(t, P); bt = min(t + .17, T1); bd = keys(bt, P[:-1] + [(T1, (.05, 4.38, .02))]); lead = V(0, -.5, 3) * (1 - smooth(.8, 1, (t - T0) / (T1 - T0))); bd = bd + lead
         tr = [bd] + [keys(max(bt - k * .03, T0), P[:-1] + [(T1, (.05, 4.38, .02))]) + lead for k in range(1, 6)]

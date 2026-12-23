@@ -55,3 +55,13 @@ def test_the_light_goes_straight_from_one_particle_to_the_next():
 
 def test_the_seconds_in_the_light_script():
     assert abs(149597870.7 / 299792.458 / 60 - 8.32) < .01 and abs(149597870.7 / 1.609344 / 1e6 - 92.96) < .01
+
+
+def test_the_camera_goes_over_the_houses_not_through_them():
+    pytest.importorskip('scipy'); import json as J; from turn import sun as Z
+    d = J.loads(_rd('studio', 'turn', 'reads', 'sun.json')); t, L = .1, []
+    for l, s in zip(d['lines'], SC.S['sun']['lines']): L.append((t, t + l['dur'], [(a, b + t, c + t) for a, b, c in l['words']])); t += l['dur'] + s[3]
+    class R: line = staticmethod(lambda i: L[i][:2]); word = staticmethod(lambda i, x: next(b for a, b, _c in L[i][2] if a.lower().strip('.,') == x.lower())); D = t
+    f = Z.Film(R); q = f.down
+    while q < f.hit:
+        x, y, z = f.street(q)[1]['uCam']; assert not (-27 < z < -15.4 and y < 13.4), (q, y, z); q += 1 / 48          # the row in front is 11.4 m high, its chimneys 12.9

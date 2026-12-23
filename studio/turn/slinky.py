@@ -59,7 +59,7 @@ class Film:
              (T.ais + 1.6, (-.10, .70, -.4)), (T.hit, (-.16, .82, -.8)), (T.up0 - .5, (-.12, .74, -.8)), (T.up1 + .2, (.02, .84, -.2)), (T.go2, (.0, .84, 0)), (T.end2, (-.04, .66, -.4)), (D - .1, (-.05, .95, -.8))]
         cam, tgt = keys(t, P), keys(t, Q); foc = np.linalg.norm(cam - V(0, np.clip(tgt[1], yb, blk + .1), 0))
         a, c, m = smooth(T.air - .2, T.air + .3, t), smooth(T.car - .15, T.car + .25, t), smooth(T.ais, T.ais + .4, t); M = V(1 - a, a * (1 - c), c * (1 - m), m)
-        lit = 1.2 + 26 * smooth(T.ais + .1, T.ais + 1.9, t) ** 1.4; fl = 1. if t < T.hit else (.25 if (np.sin(t * 9.7) + np.sin(t * 23.1)) > .75 else 1.)
+        lit = 1.2 + 26 * smooth(T.ais + .1, T.ais + 1.9, t) ** 1.4; fl = .3 if .7 < t - T.hit < .79 or 1.5 < t - T.hit < 1.62 else 1.          # one tube stutters twice, no more
         # the cart rolls off by itself in the quiet; the person stands at the shelf with a box they came for
         ck = keys(t, [(T.hit, (.42, 0, -1.55)), (T.up0, (.36, 0, -1.02)), (T.go2, (.33, 0, -.98)), (D - 1.0, (.33, 0, -.98))]); pz = -1.75
         look = .25 * smooth(T.hit + .3, T.hit + 1.1, t); ps = B.pose((-.62, .92, pz), -np.pi * .5 + 1.0 * look, .04 + .10 * look, [(-.60, .08, pz + .1), (-.64, .08, pz - .1)], [(-.98, 1.22, pz + .12), None], .15 + .4 * look, twist=0)
