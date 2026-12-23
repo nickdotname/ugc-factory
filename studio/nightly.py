@@ -969,7 +969,7 @@ def prove_clip(camp, style, folder, done, rec):
 
 
 REFILL = 2            # other stretches tried when a renderer refuses the one it was given (exit SKIP)
-NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
+NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags', 'paper'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
 
 
 def spares(cands, picked, refused):
@@ -1051,7 +1051,7 @@ def run_target(t):
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         gags = _paper.gag_stretch(slug) if style == 'paper' else None
-        if style == 'paper' and not gags: continue                          # its gags are written per song, for one stretch of it
+        if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
         if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
@@ -1246,7 +1246,7 @@ def run_target(t):
             rec.setdefault('offers', {}).setdefault(style, {})[name] = list(opts)
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
-        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
+        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
         rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if PROOF: return prove_clip(camp, style, folder, done, rec)
     if not a.no_ingest:
