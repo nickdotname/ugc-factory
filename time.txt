@@ -1,0 +1,9 @@
+4
+frame 0 of 595
+frame 100 of 595
+frame 200 of 595
+frame 300 of 595
+frame 400 of 595
+frame 500 of 595
+done /home/runner/work/ugc-factory/ugc-factory/out/vase.mp4 19.8 s
+render 587 s
