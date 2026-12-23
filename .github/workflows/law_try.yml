@@ -1,0 +1,70 @@
+# Stills or a finished sample of what.if.town's town-law stories (studio/townlaw_video.py), for review. Runs only on pushes to the
+# whatif-law-try branch; the commit message says what: "stills hiccups 0,1.4,2.9" or "video hiccups" ("sound" = no picture; "free" after the story = the free voice, for
+# a day whose ElevenLabs limit is spent: the limit is never worked round). Results: branch law-out.
+name: law-try
+on:
+  push:
+    branches: [whatif-law-try]
+permissions:
+  contents: write
+concurrency:
+  group: law-try
+  cancel-in-progress: false
+jobs:
+  law:
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    env:
+      ASK: ${{ github.event.head_commit.message }}
+      GITHUB_TOKEN: ${{ github.token }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 imagemagick
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+      - name: make
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          CQ_ELEVEN_PAGES: townlaw
+          CQ_NEED_VOICE: "1"
+          CQ_NEED_ELEVEN: "1"
+          CQ_WINDOW: "40,75"
+        run: |
+          read -r MODE STORY TIMES REST <<< "$(printf '%s' "$ASK" | head -1)"; mkdir -p out
+          [[ "$STORY" =~ ^[a-z]+$ ]] || exit 1
+          export CQ_KNOBS="{\"story\":\"$STORY\"}"
+          SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
+          if [ "$TIMES" = free ]; then
+            export CQ_ELEVEN_PAGES= CQ_NEED_ELEVEN=
+            sudo apt-get install -y -qq espeak-ng >/dev/null; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
+            pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+          fi
+          if [ "$MODE" = stills ]; then
+            [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
+            CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
+            D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); ls "$D" | head -60
+            montage $(ls "$D"/frame-*.png | sort -V) -resize 400x -tile 6x -geometry +4+4 -quality 88 "out/$STORY-stills.jpg"
+          elif [ "$MODE" = sound ]; then
+            timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY-sound.m4a" --sound 2>&1 | tail -20
+          else
+            [ "$MODE" = preview ] && export CQ_BLOX_SCALE=.35
+            timeout 6000 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY.mp4" 2>&1 | tail -30
+            ffmpeg -v error -y -i "out/$STORY.mp4" -vf "fps=2,scale=270:-2,tile=12x7" -frames:v 1 -q:v 4 "out/$STORY-sheet.jpg"
+          fi
+          ls -la out
+      - name: publish to law-out
+        run: |
+          ls out/* >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch law-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b law-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
+            cp out/* "$RUNNER_TEMP/o/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "law samples" && git push -q origin law-out) && break
+            sleep $((i * 5))
+          done

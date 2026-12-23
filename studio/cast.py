@@ -40,11 +40,13 @@ JESSE = V('Jesse - Warm, Grounded Storyteller', 'h2xIjZ55vV0VPubOhQSe', 'the tea
 
 # `trial` (2026-12-22, Dylan: "Let's trial reel the runner ups at first"): while a page is not live, about half its videos are read by
 # these runner-up voices and go out as trial reels (knob `reader`, nightly.yaml `trial: {reader: [eleven]}`); the rest keep the free
-# voice, so the two are compared on the same page. The show has none: the.loose.change posts through Buffer, which has no trial reels.
+# voice, so the two are compared on the same page. The show has none: it is always a regular reel.
 PAGES = {
     'show': dict(account='the.loose.change', live=False, night=2000, model='eleven_v4', mood='brisk', roles=dict(narrator=ED)),
     'blox': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN),
                  trial=dict(n=LAWRENCE, red=LAWRENCE, blue=WARREN)),
+    # the same page and the same people as `blox`; `crowd` is one shout, layered into many by the renderer
+    'townlaw': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN, crowd=WARREN)),
     'trip': dict(account='psychedelic.station', live=False, night=500, model='eleven_v4_turbo', mood='plain',
                  roles=dict(INNER=MATTHEW, OUTER=MATTHEW, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE),
                  trial=dict(INNER=HOLLIS, OUTER=HOLLIS, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE)),
