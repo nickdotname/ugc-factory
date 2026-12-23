@@ -37,7 +37,7 @@ def stand(img, Z, S, tex, P0, tint):
     for q in range(S.shape[0]):
         X, Y, D, s, k, a, fl, li = S[q]
         if s < .8: continue
-        k = int(k); m = 1 - math.exp(-(D / 620.0) ** 1.5); y0, y1 = int(Y - s), int(Y); st = max(1, int(n / s)); st = min(st, 24)
+        k = int(k); m = 1 - math.exp(-(D / 1500.0) ** 1.5); y0, y1 = int(Y - s), int(Y); st = max(1, int(n / s)); st = min(st, 24)
         for v in range(max(0, y0), min(H, y1 + 1)):
             for u in range(max(0, int(X - s / 2)), min(W, int(X + s / 2) + 1)):
                 if Z[v, u] < D - 1.0 and Z[v, u] > 0: continue
@@ -94,4 +94,4 @@ def props(petals, frog=(.34, .62, .10)):
     shot(b)
     b = F.Bed(); b.tube(F.curve([(0, -1, 0), (.03, -.6, 0), (-.02, -.1, 0)], 8), .07, (.22, .13, .08))
     for k in range(34): an, h = r.uniform(0, 6.28), r.uniform(-.35, .72); w = .62 * math.sqrt(max(.05, 1 - ((h - .12) / .72) ** 2)); d = math.sqrt(r.random()); b.ball((w * d * math.cos(an), h, w * d * math.sin(an)), r.uniform(.16, .27), np.float32((.16, .40, .10)) * r.uniform(.75, 1.35), .05)
-    shot(b); return np.stack(out).astype(np.float32)
+    shot(b); return np.clip(np.nan_to_num(np.stack(out).astype(np.float32), nan=0.0, posinf=2.0, neginf=0.0), 0, 2.2)
