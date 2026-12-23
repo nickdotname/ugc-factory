@@ -48,43 +48,59 @@ def bass(path, t0, t1):
     x, sr = sf.read(path, start=int(t0 * 44100), stop=int(t1 * 44100), always_2d=True); x = x.mean(1); n = max(1, sr // 150); c = np.cumsum(np.insert(x, 0, 0)); return (c[n:] - c[:-n]) / n, sr
 
 
+def length(bar): return int(np.clip(2 * round(14.5 / bar / 2), 6, 8))      # bars in a video: an even number, 12-16 s
+
+
+def usable(song_dir):
+    """Whether there is a long enough take of one of them to this song, with its joints found (track.py)."""
+    slug = os.path.basename(os.path.normpath(song_dir)); bars, bar = bars_of(json.load(open(os.path.join(song_dir, 'song.json'))))
+    return bool(bar) and any(sum(c['offset'] < b < c['offset'] + c['frames'] / c['fps'] - .1 for b in bars) > length(bar) and not c.get('outdoors') and os.path.exists(os.path.join(P.HERE, 'track', c['id'] + '.npz')) for c in LIB.clips_for(slug))
+
+
+def measures(cid):
+    """Running sums over a clip's frames: face not seen, arm out on the left, on the right, both hands folded low."""
+    d = np.load(os.path.join(P.HERE, 'track', cid + '.npz')); p = d['pose'].astype(float) / [8, 8, 100]; hip = p[:, 23:25, :2].mean(1); sz = np.linalg.norm(p[:, 11:13, :2].mean(1) - hip, axis=1) + 1; low = (np.linalg.norm(p[:, 15:17, :2] - hip[:, None] - [0, 20], axis=2) < .42 * sz[:, None]).all(1)
+    return np.vstack([np.zeros(4), np.cumsum(np.stack([d['seen'] <= 50, d['side'][:, 0] > 14, d['side'][:, 1] > 14, low], 1).astype(float), 0)])
+
+
 class Video:
     def __init__(s, song_dir, seed, t0):
         s.dir, s.seed, s.slug = song_dir, seed, os.path.basename(os.path.normpath(song_dir)); s.song = json.load(open(os.path.join(song_dir, 'song.json'))); r = random.Random(seed); s.master = os.path.join(song_dir, 'master.ogg')
         opens = K.pick('opens', MATS, r); s.pal = int(K.pick('pal', [0, 1, 2], r)); s.walk = K.pick('walk', ['sway', 'orbit', 'push'], r); s.drop = K.pick('drop', ['late', 'middle'], r)
         got = s.find(t0, r)
         if not got: print('not rendered: no stretch of %s with enough footage' % s.slug); sys.exit(3)
-        s.cast, s.bars, s.n, s.real = got; s.t0, s.t1 = s.bars[0], s.bars[-1]; s.N = int(round((s.t1 - s.t0) * FPS)); s.cut = [int(round((b - s.t0) * FPS)) for b in s.bars]; s.bar = (s.t1 - s.t0) / s.n
+        s.cast, s.bars, s.n, s.real, s.left, s.front = got; s.t0, s.t1 = s.bars[0], s.bars[-1]; s.N = int(round((s.t1 - s.t0) * FPS)); s.cut = [int(round((b - s.t0) * FPS)) for b in s.bars]; s.bar = (s.t1 - s.t0) / s.n
         rest = [m for m in MATS if m != opens]; r.shuffle(rest)                          # light and dark places take turns as far as they can
         dark = {'glass', 'thread', 'neon'}; seq = [opens]
         while rest: seq.append(rest.pop(next((i for i, m in enumerate(rest) if (m in dark) != (seq[-1] in dark)), 0)))
         seq = (seq * 2)[:s.n - 1]; s.mats = seq[:s.real] + ['real'] + seq[s.real:]; s.people = P.People(); s.sets, s.done = {}, {}; s.layout()
 
     def find(s, t0, r):
+        """The stretch: whole bars inside one take where the faces are seen and no arm is cut off in the middle of the picture (an arm that
+        leaves the phone's picture must do it at the edge of ours, or behind the other one), near the asked-for time, fresh for this account.
+        Then the other one: his own take, whole bars away. Returns the cast [(clip, seconds away)], the bars, how many, which is real, who stands left, who in front."""
         clips = [c for c in LIB.clips_for(s.slug) if not c.get('outdoors') and os.path.exists(os.path.join(P.HERE, 'track', c['id'] + '.npz'))]; bars, bar = bars_of(s.song)
         if not clips or not bar: return None
-        n = int(np.clip(2 * round(14.5 / bar / 2), 6, 8)); U = used.load(); best = None; tr = P.People(); end = lambda c: c['offset'] + (c['frames'] - 1) / c['fps']
+        U = used.load(); n = length(bar); end = lambda c: c['offset'] + (c['frames'] - 1) / c['fps']; M = {c['id']: measures(c['id']) for c in clips}; found = []
+        def mean(c, a, b): z = M[c['id']]; k0, k1 = int((a - c['offset']) * c['fps']), int((b - c['offset']) * c['fps']); return (z[k1] - z[k0]) / (k1 - k0)      # unseen face, cut on the left, cut on the right, hands folded low
         for c in clips:
             for i in range(len(bars) - n):
                 a, b = bars[i], bars[i + n]
                 if a < c['offset'] + .02 or b > end(c) - .05: continue
-                k0 = int((a - c['offset']) * c['fps']); k1 = int((b - c['offset']) * c['fps']); seen = float(np.mean(tr.track(c['id'])[2][k0:k1] > .5)); first = float(np.mean(tr.track(c['id'])[2][k0:k0 + 10] > .5))
-                cost = abs(a - t0) / 30 + 3 * (1 - seen) + 2 * (1 - first) + 1.5 * used.overlap(U, c['id'], a, b) / (b - a) if U else abs(a - t0) / 30 + 3 * (1 - seen) + 2 * (1 - first)
-                if best is None or cost < best[0]: best = (cost, c, i)
-        if not best: return None
-        _, c, i = best; B = bars[i:i + n + 1]; cast = [(c, 0.)]; other = [d for d in clips if d['who'] != c['who']]; pick = None
-        for d in other:                                                                    # the other one: his own take, whole bars away
-            for m in range(-80, 81):
-                sh = m * bar; a, b = B[0] + sh, B[-1] + sh
-                if a < d['offset'] + .02 or b > end(d) - .05: continue
-                k0 = int((a - d['offset']) * d['fps']); k1 = int((b - d['offset']) * d['fps']); seen = float(np.mean(tr.track(d['id'])[2][k0:k1] > .5)); side = s.edges(d, k0, k1); cost = 2 * (1 - seen) + side + .02 * abs(m) + .3 * r.random()
-                if pick is None or cost < pick[0]: pick = (cost, d, sh)
-        if pick: cast.append((pick[1], pick[2]))
-        x, sr = bass(s.master, B[0], B[-1]); lv = [10 * math.log10(float(np.mean(x[int((p - B[0]) * sr):int((q - B[0]) * sr)] ** 2)) + 1e-9) for p, q in zip(B, B[1:])]; at = range(n - 3, n - 1) if s.drop == 'late' else range(n // 2 - 1, n // 2 + 1); real = max(at, key=lambda j: lv[j] - lv[j - 1]); return cast, B, n, real
-
-    def edges(s, c, k0, k1):
-        """How much of the time an arm leaves the phone's picture (by the wrists: beyond its sides)."""
-        p = P.People().track(c['id'])[0][k0:k1, 13:17, 0]; return float(np.mean((p.min(1) < 8) | (p.max(1) > 532)))
+                m = mean(c, a, b); f = mean(c, a, a + 1.); own = abs(a - t0) / 60 + 3 * m[0] + 1.5 * f[0] + 1.5 * m[3] + (1.5 * used.overlap(U, c['id'], a, b) / (b - a) if U else 0); best = None
+                for d in clips:
+                    if d['who'] == c['who']: continue
+                    for q in range(-80, 81):
+                        sh = q * bar; p0, p1 = a + sh, b + sh
+                        if p0 < d['offset'] + .02 or p1 > end(d) - .05: continue
+                        o = mean(d, p0, p1); g = mean(d, p0, p0 + 1.); base = 2.5 * o[0] + g[0] + 1.5 * o[3] + .005 * abs(q) + .25 * r.random()
+                        for left in (0, 1):
+                            for front in (0, 1): z = [m, o]; inner = lambda w: z[w][2 if w == left else 1]; k = base + 3 * inner(front) + .6 * inner(1 - front); best = min(best or (1e9,), (k, d['id'], sh, left, front))
+                found.append((own + (best[0] if best else 0), c['id'], i, best))
+        if not found: return None
+        _, cid, i, o = min(found, key=lambda f: f[0]); by = {c['id']: c for c in clips}; B = bars[i:i + n + 1]; cast = [(by[cid], 0.)] + ([(by[o[1]], o[2])] if o else [])
+        x, sr = bass(s.master, B[0], B[-1]); lv = [10 * math.log10(float(np.mean(x[int((p - B[0]) * sr):int((q - B[0]) * sr)] ** 2)) + 1e-9) for p, q in zip(B, B[1:])]; at = range(n - 3, n - 1) if s.drop == 'late' else range(n // 2 - 1, n // 2 + 1); real = max(at, key=lambda j: lv[j] - lv[j - 1])
+        return cast, B, n, real, (o[3] if o else 0), (o[4] if o else 0)
 
     def when(s, c, sh, t): return int(np.clip(math.floor((t + sh - c['offset']) * c['fps'] + 1e-6) + 1, 1, c['frames']))
 
@@ -92,14 +108,13 @@ class Video:
         """Where each stands and how big: from the size of their chests, so both are the same height as they are in life."""
         s.pos = []; two = len(s.cast) > 1; mid = []
         for c, sh in s.cast:
-            p = s.people.track(c['id'])[0]; a, b = s.when(c, sh, s.t0), s.when(c, sh, s.t1); q = p[a - 1:b] * [2, 2, 1]; sz = float(np.median(np.linalg.norm((q[:, 11, :2] + q[:, 12, :2] - q[:, 23, :2] - q[:, 24, :2]) / 2, axis=1))); mid.append((q, sz, float(np.median(q[:, 11:13, 0])), float(np.median(q[:, 0, 1])), float(np.mean(q[:, 13:17, 0].min(1) < 16)), float(np.mean(q[:, 13:17, 0].max(1) > 1064))))
-        left = 0
-        if two: left = 0 if mid[0][5] + mid[1][4] <= mid[1][5] + mid[0][4] else 1            # whoever's arm leaves his picture on the left stands on the left
+            p = s.people.track(c['id'])[0]; a, b = s.when(c, sh, s.t0), s.when(c, sh, s.t1); q = p[a - 1:b] * [2, 2, 1]; sz = float(np.median(np.linalg.norm((q[:, 11, :2] + q[:, 12, :2] - q[:, 23, :2] - q[:, 24, :2]) / 2, axis=1))); mid.append((q, sz, float(np.median(q[:, 11:13, 0])), float(np.median(q[:, 0, 1]))))
+        left = s.left
         for i, (q, sz, x, y, *_ ) in enumerate(mid):
-            k = (610 if two else 660) / sz * (1.04 if i == 0 else .95); k = float(np.clip(k, .72, 1.45)); X = (320 if i == left else 772) if two else 540; Y = (600 if i == 0 else 560) if two else 600; dy = Y - y * k
+            k = (610 if two else 660) / sz * (1.10 if i == s.front else .92); k = float(np.clip(k, .72, 1.45)); X = {(1, 1): 392, (1, 0): 688, (0, 1): 268, (0, 0): 812}[(int(i == s.front), int(i == left))] if two else 540      # the one in front stands nearer the middle, so an arm that leaves his picture leaves ours too
+            Y = (640 if i == s.front else 545) if two else 600; dy = Y - y * k
             if dy + H * k < H + 110: dy = H + 110 - H * k
             s.pos.append(np.array([[k, 0, X - x * k], [0, k, dy]]))
-        s.left = left
 
     def painted(s, mat, i, k):
         c, sh = s.cast[i]; key = (mat, i, k)
@@ -113,14 +128,12 @@ class Video:
         return s.done[key]
 
     def filmed(s, i, t):
-        """The footage itself, its missing in-betweens found by optical flow: ten pictures a second become thirty."""
-        c, sh = s.cast[i]; x = (t + sh - c['offset']) * c['fps']; k = int(math.floor(x + 1e-6)) + 1; u = x - (k - 1); key = ('flow', i, k)
+        """The footage itself, as it is: ten pictures a second (in-betweens made by optical flow tore the arms). Only the exposure is lifted."""
+        c, sh = s.cast[i]; k = s.when(c, sh, t); key = ('film', i, k)
         if key not in s.done:
             if len(s.done) > 14: s.done.pop(next(iter(s.done)))
-            def one(k):
-                f = s.people.get(c['id'], k); g = cv2.resize(np.dstack([f.img * f.a[..., None], f.a]), (W // 2, H // 2), interpolation=cv2.INTER_AREA); return f, g
-            (f0, a), (f1, b) = one(k), one(min(k + 1, c['frames'])); ga, gb = [np.clip((z[..., :3].mean(-1) + .8 * (1 - z[..., 3])) * 255, 0, 255).astype(np.uint8) for z in (a, b)]; D = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); s.done[key] = (np.dstack([f0.img * f0.a[..., None], f0.a]), np.dstack([f1.img * f1.a[..., None], f1.a]), cv2.resize(D.calc(ga, gb, None), (W, H)) * 2, cv2.resize(D.calc(gb, ga, None), (W, H)) * 2)
-        a, b, F, R = s.done[key]; u = float(np.clip(u, 0, 1)); yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); A = cv2.remap(a, xx - F[..., 0] * u, yy - F[..., 1] * u, cv2.INTER_LINEAR); B = cv2.remap(b, xx - R[..., 0] * (1 - u), yy - R[..., 1] * (1 - u), cv2.INTER_LINEAR); m = A * (1 - u) + B * u; al = np.clip(m[..., 3], 0, 1); im = m[..., :3] / np.maximum(al, .02)[..., None]; im = im + .5 * (im - S.blur(im, 2.2)); return fade(Q.Piece(Q.shadowed((np.clip(im, 0, 1), al), 46), (0, 0), 1.).pic)
+            z = cv2.resize(s.people.get(c['id'], k).raw, (W, H), interpolation=cv2.INTER_CUBIC); a = np.clip(S.blur(z[..., 3] / 255, 2.2) * 1.7 - .66, 0, 1); im = P.tone(np.clip(z[..., :3] / 255, 0, 1)); im = np.clip(im + .45 * (im - S.blur(im, 2.4)), 0, 1); s.done[key] = fade(Q.Piece(Q.shadowed((im, a), 46), (0, 0), 1.).pic)
+        return s.done[key]
 
     def cam(s, t):
         """One path through the whole video, whole turns of it in its length, so the end meets the start."""
@@ -139,7 +152,7 @@ class Video:
     def picture(s, mat, t, src=None):
         """The world `mat` at t seconds; src: the footage's own time where it is not t (the first bar seen from the last)."""
         t_ = t if src is None else src; cm = s.cam(t); real = mat == 'real'; q = t_ if real else math.floor(t_ * 15 + 1e-6) / 15; who = []
-        for i in reversed(range(len(s.cast))):
+        for i in sorted(range(len(s.cast)), key=lambda i: i == s.front):
             c, sh = s.cast[i]; pic, add = (s.filmed(i, s.t0 + t_), None) if real else s.painted(mat, i, s.when(c, sh, s.t0 + t_)); who.append((pic, s.pos[i], add))
         f = G.look(s.set_of(mat), who, q, q / s.bar * 4, cm)
         if mat in ('neon', 'glass'): g = cv2.resize(f, (W // 4, H // 4), interpolation=cv2.INTER_AREA).astype(np.float32); g = S.blur(np.clip(g - 110, 0, None), 9) * (.55 if mat == 'neon' else .42); f = cv2.add(f, cv2.resize(np.clip(g, 0, 255).astype(np.uint8), (W, H)))

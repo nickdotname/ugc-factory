@@ -169,6 +169,7 @@ VISUAL['sides'] = 'sides_video.py'    # no target yet (rebuilt 2026-12-16; each 
 VISUAL['songcity'] = 'songcity_video.py'   # dylancantor23 (2026-12-22, live 12-23): the song's session as a city, a building a track, a window a hit
 VISUAL['clones'] = 'clones_video.py'   # close__quarters (2026-12-22, paused until Dylan has seen the sample): the band's dance footage, every part of the song gets its own copy, then a crowd of them
 VISUAL['rhymes'] = 'rhymes_video.py'   # close__quarters (2026-12-22, paused likewise): a verse of ours on one page, every rhyme struck in the colour of its sound
+VISUAL['bandworlds'] = 'bandworlds_video.py'   # close__quarters (2026-12-23, paused until Dylan has seen the samples): the band dancing in one take, the world remade in another material on every bar, the real footage on the drop
 VISUAL['breakdown'] = 'breakdown_video.py'   # close__quarters (2026-12-15, Dylan: "this one looks very good"): the song taken apart, each part heard alone (full-quality stems separated per video, studio/hifi.py)
 VISUAL['escalate'] = 'escalate_video.py'  # what.if.town (+ `set: band` for close__quarters), 2026-12-16, no target until Dylan has seen the samples: a number that climbs, a street that reacts more each bar (Blender, studio/planet/escalate.py)
 VISUAL['postcard'] = 'postcard_render.py'   # nyc.daily.aesthetic's only style from 2026-12-17: moving postcard moments (studio/planet/moments.py) cut on beats
@@ -272,7 +273,7 @@ def lofi_cover(slug, win):
     ts = [win[0] + k * 0.5 for k in range(int((win[1] - win[0]) / 0.5) + 1)]
     return sum(any(a <= t <= b for a, b in runs) for t in ts) / max(1, len(ts))
 
-FOOTAGE = {'lofi', 'cutout', 'scene', 'clones'}   # styles built on the band's own dance footage (studio/lofi/index.json)
+FOOTAGE = {'lofi', 'cutout', 'scene', 'clones', 'bandworlds'}   # styles built on the band's own dance footage (studio/lofi/index.json)
 try: TRIAL_CLIPS = {c['id'] for c in json.load(open(os.path.join(HERE, 'lofi', 'index.json')))['clips'] if c.get('trial')}
 except (OSError, ValueError, KeyError): TRIAL_CLIPS = set()
 TRIAL_FIRST = 3                         # videos made from each trial clip's stretch before it waits its turn (two clips of one take: six in all)
@@ -614,6 +615,8 @@ def band_ok(style, sd):
         sys.argv = [keep[0], sd, '1']                        # lofi_video reads the song folder from argv when it is imported: only `find` is used here
         if style == 'rhymes':
             import rhymes_video; return bool(rhymes_video.verses_of(os.path.basename(os.path.normpath(sd))))
+        if style == 'bandworlds':
+            import bandworlds_video; return bandworlds_video.usable(sd)
         import clones_video; return clones_video.usable(sd)
     except Exception as e:
         print('   %s check failed (%s): offering the song anyway' % (style, e)); return True
@@ -809,6 +812,7 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held'}; SUBJECT.update(held='night')     
 
 
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
+WHOLE |= {'bandworlds'}; OWN_CREDIT |= {'bandworlds'}; SUBJECT.update(bandworlds='opens')      # 2026-12-23, close__quarters: whole bars, its last one turns back into frame 0
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
@@ -1088,7 +1092,7 @@ def run_target(t):
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
         if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
         if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
-        if style in ('clones', 'rhymes') and not band_ok(style, sd): print('   skip %s for %s: nothing of it can be cut' % (slug, style)); continue
+        if style in ('clones', 'rhymes', 'bandworlds') and not band_ok(style, sd): print('   skip %s for %s: nothing of it can be cut' % (slug, style)); continue
         if style == 'songcity' and not songcity_ok(sd): print('   skip %s for songcity: no stretch where its parts play one after another' % slug); continue
         if style == 'breakdown' and not breakdown_ok(sd): print('   skip %s for breakdown: no stretch where the drums and the bass both play alone' % slug); continue
         lv = levels(sd)

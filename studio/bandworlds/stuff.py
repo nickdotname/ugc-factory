@@ -13,6 +13,9 @@ def smooth_line(p, n=6):
     return np.vstack([(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)).reshape(-1, 2), p[-1:]])
 
 
+def line_of(F, ix): return np.array([F[list(i)].mean(0) if isinstance(i, tuple) else F[i] for i in ix])
+
+
 def face_ink(f, k=1., what=None):
     """The lines of the face as a mask, thick in the middle, from the landmarks: brows, eyes, nose, mouth."""
     h, w = f.a.shape; m = np.zeros((h * 1, w * 1), np.uint8)
@@ -22,7 +25,7 @@ def face_ink(f, k=1., what=None):
         if what and n not in what: continue
         W_ = FACE_W[n] * u
         if W_ <= 0: continue
-        p = smooth_line(F[ix]); t = np.linspace(0, 1, len(p)); th = W_ * (.45 + .55 * np.sin(math.pi * t) ** .6)
+        p = smooth_line(line_of(F, ix)); t = np.linspace(0, 1, len(p)); th = W_ * (.45 + .55 * np.sin(math.pi * t) ** .6)
         for a, b, z in zip(p, p[1:], th): cv2.line(m, tuple(int(v * 16) for v in a), tuple(int(v * 16) for v in b), 255, max(1, int(round(z * 2.0))), cv2.LINE_AA, 4)
     for up, lo in (('lid_l', 'low_l'), ('lid_r', 'low_r')):                    # the irises, only as open as the eye is
         if what and 'iris' not in what: continue
@@ -83,7 +86,7 @@ def oil(f, sat=1.45, warm=(1.06, 1., .93), light=(-.55, -.75, .55), big=1., fiel
         r = P[:, 4:8]; c = look(f, P[:, 0], P[:, 1], im); c = rich(c, sat) * warm; c = c * (1 + .22 * (r[:, 2:3] - .5)) + (r[:, [0, 1, 3]] - .5) * .055; g = c.mean(-1, keepdims=True); c = np.clip((c - .42) * 1.16 + .44, .015, 1); c[:, 2] += .05 * (g[:, 0] < .25); c[:, 0] += .03 * (g[:, 0] > .6)
         a = (flow(f, P) if field is None else look(f, P[:, 0], P[:, 1], field)) + (r[:, 0] - .5) * (.5 if salt else .8); q = P[:, 3] * big * (1.25 if face else 1); fc = look(f, P[:, 0], P[:, 1], f.fine)
         S = np.column_stack([P[:, 0], P[:, 1], a, hl * q * (.8 + .4 * r[:, 3]), hw * q * (.8 + .4 * r[:, 1]), r[:, 2], (r[:, 1] - .5) * .5 * (1 - .7 * fc)]).astype(np.float32); o = np.argsort(r[:, 3]); strokes(rgb, H, cov, S[o], c[o].astype(np.float32), reg, np.where(fc[o] > .5, look(f, P[o, 0], P[o, 1], reg), -1).astype(np.int32), 0)
-    if face: ink = face_ink(f, .62) * .5; rgb = rgb * (1 - ink[..., None]) + np.array([.16, .07, .08]) * ink[..., None]
+    if face: k = (.55 * f.fine)[..., None]; q = np.clip((rich(blur(src, 1.1), 1.25) - .42) * 1.12 + .44, 0, 1) * warm; rgb = rgb * (1 - k) + q * k; H *= 1 - .45 * f.fine; ink = face_ink(f, .62) * .35; rgb = rgb * (1 - ink[..., None]) + np.array([.16, .07, .08]) * ink[..., None]
     d, s = lamp(blur(H, .7), light, 1.15); k = .52 + .75 * d; out = rgb * k[..., None] + .34 * (s ** 26)[..., None] * [1, .96, .86]
     A = np.clip(np.maximum(cov * ss(.0, .06, blur(f.a, 5)) * (blur(f.a, 5) > .2), f.a * .98), 0, 1); return np.clip(out, 0, 1), blur(A.astype(np.float32), .8)
 
@@ -105,7 +108,7 @@ def thread(f, sat=1.4, light=(-.6, -.6, .5), k=.45, gap=(8.5, 5.2), field=None, 
         if f.face is not None:
             for n, ix in LINES.items():
                 if FACE_W[n] < .25: continue
-                p = smooth_line(f.face[ix], 5); L += [(*((a + b) / 2), math.atan2(*(b - a)[::-1]), np.linalg.norm(b - a) * .5 + 2.2, 2.3 * u ** .5 * (.35 + .65 * FACE_W[n]), i * .37 % 1, 0) for i, (a, b) in enumerate(zip(p, p[1:]))]
+                p = smooth_line(line_of(f.face, ix), 5); L += [(*((a + b) / 2), math.atan2(*(b - a)[::-1]), np.linalg.norm(b - a) * .5 + 2.2, 2.3 * u ** .5 * (.35 + .65 * FACE_W[n]), i * .37 % 1, 0) for i, (a, b) in enumerate(zip(p, p[1:]))]
         if L: L = np.array(L, np.float32); strokes(rgb, H, cov, L, np.tile(np.array([[.17, .09, .10]], np.float32), (len(L), 1)), reg, np.full(len(L), -1, np.int32), 1)
         i = face_ink(f, .8, ['iris', 'mouth']); rgb = rgb * (1 - i[..., None]) + np.array([.12, .07, .08]) * i[..., None]
     d, s = lamp(H, light, .75); out = rgb * (.42 + .86 * d)[..., None] + (.20 * s ** 14)[..., None] * (rgb * .6 + .4); A = blur(np.maximum(cov, f.a), .7)
@@ -137,7 +140,7 @@ def clay(f, sat=1.5, light=(-.55, -.7, .6), puff=30, lift=1.):
     c = cv2.resize(small, (w, h), interpolation=cv2.INTER_CUBIC); c = rich(c, sat, 1.12); m = f.a > .5; H = np.zeros((h, w), np.float32)
     for z in np.unique(f.kind[m]):
         g = blur(((f.kind == z) & m).astype(np.float32), 3); H = np.maximum(H, pillow(g > .5, puff if z != SKIN or not face else puff * 1.1) * lift)
-    H = blur(H, 4); lum = src.mean(-1); rel = (blur(lum, 2.2) - blur(lum, 20)); H = H + rel * (56 if face else 16) * (1 + .5 * f.fine)
+    H = blur(H, 4); lum = src.mean(-1); rel = (blur(lum, 2.2) - blur(lum, 20)); H = H + rel * (56 if face else 16) * (1 - .35 * f.fine)
     if face:                                                                       # flat colour a lump at a time: the light is all from the modelling
         for z, k in ((SKIN, .55), (HAIR, .5), (CAP, .7), (TOP, .75), (JACKET, .7), (LEGS, .7), (WOOL, .7)):
             t = (f.kind == z) & m
@@ -160,34 +163,40 @@ def clay(f, sat=1.5, light=(-.55, -.7, .6), puff=30, lift=1.):
 
 # ---------------------------------------------------------------- cut paper
 def paper(f, sat=1.55, steps=4, light=1., pal=None):
-    h, w = f.a.shape; face = len(f.M) > 1; src = rich(filled(f), sat, 1.0 if face else 1.05); lum = blur(src.mean(-1), 6.) * (1 - f.fine) + blur(src.mean(-1), 3.6) * f.fine; out = np.zeros((h, w, 3), np.float32); m = f.a > .5; grain = .955 + .06 * noise(h, w, 2.2, 21) + .035 * noise(h, w, 5, 22, 3)
+    h, w = f.a.shape; face = len(f.M) > 1; src = rich(filled(f), sat, 1.0 if face else 1.05); lum = blur(src.mean(-1), 6.) * (1 - f.fine) + blur(src.mean(-1), 4.6) * f.fine; out = np.zeros((h, w, 3), np.float32); m = f.a > .5; grain = .955 + .06 * noise(h, w, 2.2, 21) + .035 * noise(h, w, 5, 22, 3)
     kinds = [z for z in (LEGS, TOP, WOOL, JACKET, HAIR, SKIN, CAP) if ((f.kind == z) & m).sum() > 60] if face else [z for z in np.unique(f.kind[m])]; done = np.zeros((h, w), np.float32)
     def sheet(mask, col, sh, off):
         nonlocal out, done
         a = np.clip((mask - .5) * 3.2 + .5, 0, 1); s = cv2.warpAffine(blur(a, sh), np.float32([[1, 0, off], [0, 1, off * 1.3]]), (w, h)); out = out * (1 - .55 * light * (s * (1 - a) * np.clip(done * 1.2, 0, 1))[..., None]); e = np.clip(a - cv2.warpAffine(a, np.float32([[1, 0, 2.0], [0, 1, 2.6]]), (w, h)), 0, 1); t = col * grain[..., None] + .05 * e[..., None]; out = out * (1 - a[..., None]) + t * a[..., None]; done = np.maximum(done, a)
     for z in kinds:
-        k = ((f.kind == z) & m).astype(np.float32); body = blur(k, 3.0); t = k > 0; v = lum[t]; C = src[t]; n = steps; qs = np.quantile(v, np.linspace(.04, .96, n + 1)); base = C[v <= qs[1]].mean(0); sheet(body, np.clip((base * .55 + C.mean(0) * .45 if face and z == SKIN else base) * .92, 0, 1), 7, 7)
+        k = ((f.kind == z) & m).astype(np.float32); body = blur(k, 3.0); t = k > 0; v = lum[t]; C = src[t]; n = steps - (face and z == SKIN); qs = np.quantile(v, np.linspace(.04, .96, n + 1)); base = C[v <= qs[1]].mean(0); sheet(body, np.clip((base * .55 + C.mean(0) * .45 if face and z == SKIN else base) * .92, 0, 1), 7, 7)
         for j in range(1, n):
             if qs[j + 1] - qs[0] < (.05 if face else .012): continue
             sel = v >= qs[j]; col = C[sel].mean(0) if sel.any() else base; wd = max(.012, (qs[-1] - qs[0]) * .10); lv = ss(qs[j] - wd, qs[j] + wd, lum) * ss(.35, .75, body); lv = blur(lv.astype(np.float32), 2.6 if not face or z != SKIN else 1.7); sheet(lv, np.clip((col * .62 + C.mean(0) * .38 if face and z == SKIN else col) * (1 + .05 * j), 0, 1), 4.2, 2.2)
-    if face: i = blur(face_ink(f, 1.0), .8); sheet(np.clip(i * 1.25, 0, 1), np.array([.26, .13, .13]), 2, 1.5)
+    if face: k = (.5 * f.fine * (f.kind == SKIN))[..., None]; out = out * (1 - k) + np.clip(blur(src, 1.3) * 1.04, 0, 1) * grain[..., None] * k; i = blur(face_ink(f, .85), .8) * .8; sheet(np.clip(i * 1.25, 0, 1), np.array([.26, .13, .13]), 2, 1.5)
     A = np.clip((blur(f.a, 3) - .5) * 3.2 + .5, 0, 1); return np.clip(out, 0, 1), A.astype(np.float32)
 
 
 # ---------------------------------------------------------------- neon
+def hips(f, z):
+    """No tube round a hand that hangs in front of the trousers: 0 there, 1 elsewhere."""
+    if z not in (SKIN, LEGS): return 1.
+    h, w = f.a.shape; c = f.joints[23:25].mean(0); Y, X = np.mgrid[0:h, 0:w].astype(np.float32); in_ = blur(f.a, 14) > .93; return 1 - in_ * ss(.85, .7, np.hypot(X - c[0], Y - c[1] - .1 * f.size) / f.size)
+
+
 TUBE = {SKIN: (1., .55, .30), HAIR: (1., .22, .62), CAP: (.25, .55, 1.), TOP: (.20, .95, 1.), JACKET: (.62, .35, 1.), WOOL: (1., .86, .45), LEGS: (.35, 1., .55)}
 def neon(f, tube=TUBE, wide=4.2, body=.46, cols=None):
     """Glass tubes along the figure's own lines, and the figure dimly lit by them. Its light is what the third thing back is for."""
     h, w = f.a.shape; face = len(f.M) > 1; m = f.a > .5; col = np.zeros((h, w, 3), np.float32); core = np.zeros((h, w), np.float32); glow = np.zeros((h, w, 3), np.float32); lum = blur(filled(f).mean(-1), 1.5); lum = np.clip((lum - .10) * 1.5, 0, 1); lum = lum ** 1.5 + .25 * np.clip(blur(f.img.mean(-1), 1.2) - blur(f.img.mean(-1), 16), -.3, .3) * 3; lum = np.clip(lum, .01, 1)
     for z in np.unique(f.kind[m]):
-        g = blur(((f.kind == z) & m).astype(np.float32), 5) - .5; e = np.abs(g) / (np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0, scale=.125), cv2.Sobel(g, cv2.CV_32F, 0, 1, scale=.125)) + .004); inside = g > -.35; t = ss(wide + 1, wide - 1, np.abs(e - wide * 1.5)) * (g > 0) * inside; c = np.array(cols[z] if cols else tube.get(z, (1, .4, .5)), np.float32); core = np.maximum(core, t); t = t * (1 - .8 * blur((f.fine > .45).astype(np.float32), 6) * (blur(f.a, 14) > .93)) if face else t; glow += t[..., None] * c; col += blur((g > 0).astype(np.float32), 2)[..., None] * c
+        g = blur(((f.kind == z) & m).astype(np.float32), 5) - .5; e = np.abs(g) / (np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0, scale=.125), cv2.Sobel(g, cv2.CV_32F, 0, 1, scale=.125)) + .004); inside = g > -.35; t = ss(wide + 1, wide - 1, np.abs(e - wide * 1.5)) * (g > 0) * inside; c = np.array(cols[z] if cols else tube.get(z, (1, .4, .5)), np.float32); core = np.maximum(core, t); t = t * (1 - .8 * blur((f.fine > .45).astype(np.float32), 6) * (blur(f.a, 14) > .93)) if face else t; t = t * hips(f, z) if face else t; glow += t[..., None] * c; col += blur((g > 0).astype(np.float32), 2)[..., None] * c
     if face:
         i = face_ink(f, .9); q = folds(f, 2.6, 26, .6) * .55 * (1 - i); hc = np.array(tube[HAIR], np.float32); glow += (q * (f.kind == HAIR))[..., None] * hc; core = np.maximum(core, q * (f.kind == HAIR) * .5)
     glow = np.clip(glow, 0, 1); halo = np.zeros((h, w, 3), np.float32); small = cv2.resize(glow, (w // 4, h // 4), interpolation=cv2.INTER_AREA)
     for s, k in ((2.5, 1.0), (8, 1.5), (26, 1.7)): halo += cv2.resize(blur(small, s), (w, h)) * k
     for z in np.unique(f.kind[m]) if face else ():                                # every cloth as bright as the next: black leather reads too
         t = (f.kind == z) & m; k = blur(t.astype(np.float32), 2); lum = lum * (1 - k) + np.clip(lum * (.30 / max(.04, float(np.median(lum[t])))), 0, 1) * k
-    hue = col / np.maximum(col.max(-1, keepdims=True), .5); dim = lum[..., None] * (hue * .7 + np.array([.22, .16, .34])) * f.a[..., None]
+    hue = col / np.maximum(col.max(-1, keepdims=True), .5); sk = blur((f.kind == SKIN).astype(np.float32), 3)[..., None] * face; hue = hue * (1 - .5 * sk) + np.array([1., .70, .56]) * .5 * sk; dim = lum[..., None] * (hue * .7 + np.array([.22, .16, .34])) * f.a[..., None]
     if face:                                                                      # two signs, one each side, wrap round them
         hh = blur(pillow(f.a, 90), 8) + (blur(f.img.mean(-1), 2) - blur(f.img.mean(-1), 18)) * 40; l, _ = lamp(hh, (-1, -.35, .15), .9); q, _ = lamp(hh, (1, -.2, .15), .9); base = .35 + 1.5 * lum[..., None]; dim = dim * 1.15 + base * f.a[..., None] * (np.clip(l - .2, 0, 1)[..., None] ** 1.4 * np.array(tube[HAIR]) * .55 + np.clip(q - .2, 0, 1)[..., None] ** 1.4 * np.array(tube[TOP]) * .50)
         k = 1.35 * blur((f.kind == SKIN).astype(np.float32), 3)[..., None]; dim = dim * (1 + .55 * k) * (1 - .82 * i[..., None])
