@@ -6,6 +6,7 @@ import numpy as np
 from .rig import clamp, ss, bump, key, rx, ry, rz
 T0, BAR, N = 127.18, 1.7644, 10
 DUR = BAR * N; T1 = T0 + DUR; BEAT = BAR / 4; SPEED = 56.46 / DUR        # 56.46 = once round the record in one loop
+FAST = 1.4                                                               # the other worlds go by faster
 ORDER = ['vinyl', 'stitch', 'sushi', 'chalk', 'lava', 'xray', 'balloon', 'circuit', 'felt']
 GLOW = dict(lava=1., xray=.5, circuit=1., balloon=0., chalk=0.)
 WORDS_AT, WORDS_Y = 3.6, 262
@@ -48,33 +49,33 @@ def text_of():
 NW = 82
 
 D2 = math.radians
-#            t in bars: yaw pitch dist  ty   roll  fl    tx
-CAM = [(0.00, (22, 6, 5.2, 1.75, 0, 2.2, 0)), (.55, (6, 3, 4.9, 1.7, -3, 2.2, 0)), (.95, (-14, 10, 5.3, 1.75, 2, 2.2, 0)),
-       (1.35, (-30, 24, 5.7, 1.75, 5, 2.2, 0)), (1.95, (10, 20, 5.2, 1.7, -4, 2.2, 0)), (2.3, (36, 5, 5.0, 1.6, 3, 2.1, 0)), (2.9, (14, 12, 5.4, 1.75, -2, 2.2, 0)),
-       (3.35, (-24, -3, 5.4, 1.95, -5, 2.1, 0)), (3.9, (4, 1, 5.0, 1.95, 4, 2.0, 0)), (4.3, (26, 13, 5.5, 1.75, -4, 2.2, 0)), (4.9, (-8, 7, 4.8, 1.7, 5, 2.2, 0)),
-       (5.3, (-58, 4, 5.4, 1.75, 0, 2.2, -.1)), (5.9, (-44, 4, 5.0, 1.7, 3, 2.2, 0)), (6.35, (-6, 8, 5.2, 1.75, -4, 2.2, 0)), (6.9, (22, 14, 5.4, 1.75, 4, 2.2, 0)),
-       (7.35, (34, 33, 5.7, 1.7, 7, 2.2, 0)), (7.9, (-8, 26, 5.3, 1.7, -4, 2.2, 0)), (8.3, (-16, 6, 4.6, 1.65, 2, 2.2, 0)), (8.75, (8, 10, 5.4, 1.9, -3, 2.2, 0)),
-       (9.2, (14, 6, 5.0, 1.75, 0, 2.2, 0)), (9.7, (-6, 4, 5.0, 1.7, -2, 2.2, 0)), (10.0, (22, 6, 5.2, 1.75, 0, 2.2, 0))]
+#            t in bars: yaw pitch dist  ty   roll  fl  tz (how far behind the runners it aims)
+CAM = [(0.00, (22, 6, 5.2, 1.75, 0, 2.2, 0)), (.50, (4, 1, 4.4, 1.8, -4, 2.2, 0)), (.95, (-16, 12, 5.4, 1.75, 3, 2.2, 0)),
+       (1.40, (-34, 32, 6.0, 1.6, 9, 2.2, 0)), (1.95, (12, 22, 5.2, 1.7, -5, 2.2, 0)), (2.35, (44, 2, 4.3, 1.75, 5, 2.1, 0)), (2.9, (12, 14, 5.6, 1.75, -4, 2.2, 0)),
+       (3.40, (-24, -5, 6.0, 2.15, -7, 2.1, 0)), (3.9, (6, 0, 4.6, 1.95, 5, 2.1, 0)), (4.25, (18, 5, 3.7, 2.1, -5, 2.2, 0)), (4.6, (-14, 14, 5.6, 1.8, 5, 2.2, 0)), (4.95, (-40, 8, 5.4, 1.75, 2, 2.2, 0)),
+       (5.35, (-66, 4, 5.6, 1.85, -3, 2.2, -.35)), (5.85, (-62, 3, 5.3, 1.8, 3, 2.2, -.2)), (6.35, (-8, 8, 5.0, 1.8, -6, 2.2, 0)), (6.9, (30, 20, 6.1, 1.7, 6, 2.2, 0)),
+       (7.40, (46, 42, 6.2, 1.5, 14, 2.2, 0)), (7.95, (-10, 20, 5.0, 1.75, -5, 2.2, 0)), (8.3, (-20, 3, 3.9, 1.95, 3, 2.2, 0)), (8.75, (10, 10, 6.0, 2.0, -4, 2.2, 0)),
+       (9.2, (20, 4, 4.8, 1.8, 3, 2.2, 0)), (9.6, (-12, 8, 5.3, 1.75, -4, 2.2, 0)), (10.0, (22, 6, 5.2, 1.75, 0, 2.2, 0))]
 
 def camera(t):
     """One unbroken path (a smooth curve through the keys), a nudge in on every beat."""
     b = t / BAR; K = CAM; i = next((i for i in range(len(K) - 1) if b < K[i + 1][0]), len(K) - 2); n = len(K); per = [(K[-2][0] - 10, K[-2][1])] + K + [(K[1][0] + 10, K[1][1])]
     (x0, p0), (x1, p1), (x2, p2), (x3, p3) = [(x, np.array(p, float)) for x, p in per[i:i + 4]]; h = x2 - x1; u = (b - x1) / h; m1 = (p2 - p0) / (x2 - x0) * h; m2 = (p3 - p1) / (x3 - x1) * h
-    v = (2 * u ** 3 - 3 * u * u + 1) * p1 + (u ** 3 - 2 * u * u + u) * m1 + (-2 * u ** 3 + 3 * u * u) * p2 + (u ** 3 - u * u) * m2; yaw, pit, dist, ty, roll, fl, tx = v
-    return D2(yaw), D2(pit), dist * (1 - .022 * beat(t)), ty, D2(roll), fl, tx
+    v = (2 * u ** 3 - 3 * u * u + 1) * p1 + (u ** 3 - 2 * u * u + u) * m1 + (-2 * u ** 3 + 3 * u * u) * p2 + (u ** 3 - u * u) * m2; yaw, pit, dist, ty, roll, fl, tz = v
+    return D2(yaw), D2(pit), dist * (1 - .022 * beat(t)), ty, D2(roll), fl, tz
 
 def ball(t):
     b = t / BAR; hop = abs(math.sin(math.pi * t / BEAT / 2)) * .22; near = .55 * math.sin(b * math.pi * 2 / 2.5) ; z = -3.1 + near * .6; y = 1.62 + hop; x = .5 * math.sin(b * math.pi * 2 / 5)
     o = ss(15.0, 15.38, t) * (1 - ss(15.42, 15.85, t)); y += 2.0 * o; z += 1.9 * o                                   # heads up
-    look = (.7 * math.sin(t * 1.3), -.55 + .25 * math.sin(t * 2.1)); g = bump(t, 6.05 * BAR, 7.0 * BAR); look = tuple(np.array(look) * (1 - g) + np.array((0, -.1)) * g)
+    look = (.7 * math.sin(t * 1.0683), -.55 + .25 * math.sin(t * 2.1366)); g = bump(t, 6.05 * BAR, 7.0 * BAR); look = tuple(np.array(look) * (1 - g) + np.array((0, -.1)) * g)
     return dict(at=(x, y, z, 1.62), roll=(SPEED * t) / 1.62 - (56.46 / 1.62 - round(56.46 / 1.62 / 2 / math.pi) * 2 * math.pi) * t / DUR, face=ry(.18 * math.sin(t * 1.424)) @ rz(.10 * math.sin(math.pi * t / BEAT)) @ rx(.12), eyes=(*look, 1. - 1.7 * g, .9 * g))
 
 def cast(t):
     ph = t / (2 * BEAT); b = t / BAR; D, Nk = {}, {}
     sw = ss(1.45, 2.0, b) - ss(7.25, 7.75, b); xs = .60 - .17 * bump(b, 8.05, 8.95, .18); cr = 4 * sw * (1 - sw); xd, xn = -xs + 2 * xs * sw, xs - 2 * xs * sw
     dirn = 1 if b < 5 else -1; D.update(run=(ph, xd, .1 + .45 * cr), yaw=.75 * cr * dirn + .1); Nk.update(run=(ph + .5, xn, -.05 - .5 * cr), yaw=-.75 * cr * dirn - .1)
-    hr = [0, .9, 0, -.9]; bl = 1.2 * (max(0, math.cos(t * 2.7 + 1)) ** 60); bn = 1.2 * (max(0, math.cos(t * 2.2 + 2.4)) ** 60)
-    D.update(eyes=(.6 * math.sin(t * 1.9), .1, .12 + bl, 0), mouth=(.45 + .3 * beat(t), .7, .6, .1)); Nk.update(eyes=(-.7 * math.cos(t * 1.6), .0, .16 + bn, 0), mouth=(.25 + .45 * beat(t + BEAT / 2), .5, .3, .4))
+    hr = [0, .9, 0, -.9]; bl = 1.2 * (max(0, math.cos(t * 2.8488 + 1)) ** 60); bn = 1.2 * (max(0, math.cos(t * 2.1366 + 2.4)) ** 60)
+    D.update(eyes=(.6 * math.sin(t * 1.7805), .1, .12 + bl, 0), mouth=(.45 + .3 * beat(t), .7, .6, .1)); Nk.update(eyes=(-.7 * math.cos(t * 1.4245), .0, .16 + bn, 0), mouth=(.25 + .45 * beat(t + BEAT / 2), .5, .3, .4))
     def arms(a, w, L, Rr, pl=(-1, -.2, -.3), pr=(1, -.2, -.3)): a['arms'] = ((w, L, pl) if L is not None else None, (w, Rr, pr) if Rr is not None else None)
     wv = math.sin(t * 2 * math.pi / BEAT)
     c = bump(b, 1.72, 2.12)                                                                                          # crossed: the eyes, the heads, the paths
