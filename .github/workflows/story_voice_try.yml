@@ -17,6 +17,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - uses: actions/cache@v4
-        with: {path: ~/.narrator-hf, key: narrator-read-v1}
+        with: {path: "~/.narrator-hf\n~/.narrator", key: narrator-read-v2}
       - env: {GH_TOKEN: '${{ github.token }}'}
         run: bash try.sh

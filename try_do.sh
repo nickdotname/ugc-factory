@@ -1,5 +1,5 @@
 export HF_HOME=$HOME/.narrator-hf; B=studio/voices/bank; mkdir -p ../o/bank
-( python -m venv ~/.narrator && ~/.narrator/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && ~/.narrator/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile pyyaml pillow chatterbox-tts librosa faster-whisper ) || echo "narrator pip trouble"
+[ -x ~/.narrator/bin/python ] && ~/.narrator/bin/python -c 'import chatterbox, faster_whisper, soundfile, yaml' 2>/dev/null || ( python -m venv ~/.narrator && ~/.narrator/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && ~/.narrator/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile pyyaml pillow chatterbox-tts librosa faster-whisper ) || echo "narrator pip trouble"
 cp ../o/bank/*.json ../o/bank/*.ogg $B/ 2>/dev/null          # what earlier runs read
 mkdir -p new; N=$(date +%d%H%M); left=$((31*60 - SECONDS)); echo "reading for $left s"
 timeout $((left + 240)) ~/.narrator/bin/python -u studio/narrator.py --read-all new $left > read.log 2>&1; tail -5 read.log
