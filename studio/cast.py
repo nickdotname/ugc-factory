@@ -16,7 +16,7 @@ CREDITS = {'eleven_v4': .55, 'eleven_v3': 1.0, 'eleven_multilingual_v2': 1.0, 'e
 
 # ---- the allowance (credits; the plan gives 40,000 a month, reset about the 22nd) ---------------------------------
 MONTH = 39000        # never past this on the account's own counter, whatever the plan's limit is
-NIGHT = 2400         # never past this in one UTC day, all pages together
+NIGHT = 3200         # never past this in one UTC day, all pages together
 SHOW_DAY = 620       # kept back for every day left until the reset: the show comes first, the other pages spend what is over
 # What it costs (credits charged, 2026-12-22): an episode of the show ~510 in eleven_v4; a blox story ~135, a trip ~55, a mind
 # ~170 in turbo, and those three come from finite script banks that are paid for once: a repeat is free.
@@ -39,7 +39,7 @@ SORREL = V('Sorrel - Warm, Natural, Conversational', 'U8IgIt6wJwcg8P18O4tl', 'th
 JESSE = V('Jesse - Warm, Grounded Storyteller', 'h2xIjZ55vV0VPubOhQSe', 'the teacher and the father: an easy, ordinary man', 1.1, .3)
 
 PAGES = {
-    'show': dict(account='the.loose.change', live=False, night=1300, model='eleven_v4', mood='brisk', roles=dict(narrator=ED)),
+    'show': dict(account='the.loose.change', live=False, night=2000, model='eleven_v4', mood='brisk', roles=dict(narrator=ED)),
     'blox': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN)),
     'trip': dict(account='psychedelic.station', live=False, night=500, model='eleven_v4_turbo', mood='plain',
                  roles=dict(INNER=MATTHEW, OUTER=MATTHEW, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE)),

@@ -42,7 +42,7 @@ and 0.27: the guard estimates with those).
 | spirit (not cast) | ~820 a script, 45 scripts, words change with the being | ~165 | 2 a night: ~9,900 |
 
 A story that comes round again is free. A rewritten story is bought again: rewrite first, switch on after.
-**Limits:** 39,000 a month on the account's own counter, 2,400 a UTC day over all pages, a limit for each page, and 620 a day
+**Limits:** 39,000 a month on the account's own counter, 3,200 a UTC day over all pages (a usual night is ~1,150), a limit for each page, and 620 a day
 until the reset kept back for the show. Parallel jobs are checked one read at a time, so two at the same instant can pass a
 night's limit by one read at most.
 
