@@ -68,7 +68,7 @@ class Stage:
             while len(rows) > 3:
                 j = min(range(len(rows) - 1), key=lambda j: sum(len(x[0]) for x in rows[j]['w'] + rows[j + 1]['w'])); rows[j:j + 2] = [dict(h=max(rows[j]['h'], rows[j + 1]['h']) * .8, w=rows[j]['w'] + rows[j + 1]['w'])]
             fx = {i: (Gg.find(W[i][0]) or {}).get('fx') for i in key}
-            nxt = W[groups[g + 1][0]][1] - .10 if g + 1 < len(groups) else s.DUR - .16
+            nxt = W[groups[g + 1][0]][1] - .16 if g + 1 < len(groups) else s.DUR - .16
             out.append(dict(rows=rows, out=min(nxt, W[idx[-1]][1] + 1.5), fx=fx, way=ways[(way0 + g) % 4]))
         return out
     def cards(s, _w): return s.cards_
@@ -90,8 +90,8 @@ class Stage:
             has = lambda: [x for x in todo if x[2].get('m')]
             if not has() or has()[0][0] - sh.t0 > .85 or (len(has()) == 1 and sh.t1 - has()[0][0] > 1.45):     # nothing sung has a picture here for a while: a stock beat
                 e = gen.pop(0); gen.append(e); q = has(); t = sh.t0 + .12 if not q or q[0][0] - sh.t0 > .85 else q[0][0] + .85; todo.append((t, None, e)); todo.sort(key=lambda x: x[0])
-            if sh.i == 0 and todo[0][0] > .06:                              # frame 0 is the cover: something big is behind them already
-                e = next(e for e in gen if e['m'][0] in ('giant', 'orbit') and e['k'] not in [x[2]['k'] for x in todo]); gen.remove(e); gen.append(e); todo = [(-.4, None, e)] + [x for x in todo if x[1]]
+            if sh.i == 0 and (not has() or has()[0][0] > .06):                              # frame 0 is the cover: something big is behind them already
+                e = next(e for e in gen if e['m'][0] == 'giant' and e['k'] not in [x[2]['k'] for x in todo]); gen.remove(e); gen.append(e); todo = [(-.4, None, e)] + [x for x in todo if x[1]]
             slots = 4; zones = {}; riding = False
             for t, w, e in todo:
                 used[id(e)] = used.get(id(e), 0) + 1; s.story.append((round(t, 2), w, e['k'] or e['a']))
@@ -168,7 +168,7 @@ class Stage:
                 a = l - p['t']
                 if a > 0 and p['m'] in ('giant', 'hammer', 'front', 'roll'): q += (.13 if p['m'] in ('giant', 'hammer') else .05) * math.exp(-a * 7) * math.sin(a * 55)
             if sh.cam == 'shake': q += .035 * s.beat(t) * math.sin(t * 60)
-        lift = s.mix(t, lambda sh, l: s.lift(sh, l)); lift += .75 * max(0., max(a.get('jump', 0) for a in s.cast(t)) - lift); return math.radians(yaw), math.radians(max(pit, -10)), max(3.7, dist) * (1 - .025 * s.beat(t)), ty + q + .62 * lift, math.radians(roll + 12 * q), fl, tz
+        lift = s.mix(t, lambda sh, l: s.lift(sh, l)); lift += .55 * max(0., max(a.get('jump', 0) for a in s.cast(t)) - lift); return math.radians(yaw), math.radians(max(pit, -10)), max(3.7, dist) * (1 - .025 * s.beat(t)), ty + q + .85 * lift, math.radians(roll + 12 * q), fl, tz
     def ball(s, t):
         o = s.mix(t, lambda sh, l: 1. if sh.ball else 0.); hop = abs(math.sin(math.pi * (t - s.beat0) / s.BEAT)) * .2
         return dict(at=(.4 * math.sin(t * 1.3), 1.62 + hop + 0 * o, -3.0 + .3 * math.sin(t * 2), 1.62), roll=s.SPEED * t / 1.62, face=ry(.18 * math.sin(t * 1.4)) @ rz(.1 * math.sin(math.pi * t / s.BEAT)) @ rx(.12), eyes=(.7 * math.sin(t), -.55, 1., 0.))
