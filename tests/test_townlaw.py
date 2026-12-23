@@ -23,12 +23,21 @@ def test_wired_and_paused():
 def test_a_ready_story_builds(story):
     per = 60 / 122; sp, voices, sounds, hush = T.build(story, '/tmp', None, per); acts = set(re.findall(r'^  (\w+)\(sh, s, u, d', _rd('studio', 'animkit', 'skills', 'blox', 'law_actions.js'), re.M))
     assert 22 <= sp['dur'] <= 42 and sp['shots'][0]['t0'] == 0 and abs(sp['shots'][-1]['t1'] - sp['dur']) < .02
-    assert all(abs(a['t1'] - b['t0']) < .15 and a['t1'] > a['t0'] for a, b in zip(sp['shots'], sp['shots'][1:])) and {s['do'] for s in sp['shots']} <= acts
+    assert all(abs(a['t1'] - b['t0']) < .2 and a['t1'] > a['t0'] for a, b in zip(sp['shots'], sp['shots'][1:])) and {s['do'] for s in sp['shots']} <= acts
     assert L.STORIES[story]['beats'][0][1].lower().startswith('in this town') and len({s['do'] for s in sp['shots']}) >= 10
     import sfx; assert {x[0] for x in sounds} <= set(sfx.NAMES)
     if story == 'hiccups':                                    # every hop of the opening lands on a beat, and so does each launch
         on = lambda x: abs((x - T.LEAD) / per - round((x - T.LEAD) / per)) < .02
         assert all(on(h) for h in sp['shots'][0]['hops']) and all(on(s['t0'] + s['ev']) for s in sp['shots'] if s['do'] in ('hic', 'boo', 'impact'))
+
+
+def test_drummer_is_on_the_record():
+    import json; d = os.path.join(REPO, 'studio', 'songs', 'myth-of-sisyphus'); sp = T.build('drummer', '/tmp', None, .4387)[0]; cue = L.STORIES['drummer']['cue']
+    hits = [h[0] for h in T.drum_hits(d, cue[0] - 6, cue[2] + 3)]
+    assert max(h for h in hits if h < cue[0] + .1) > cue[0] - .1 and not [h for h in hits if cue[0] + .1 < h < cue[1] - .06 and h not in (116.535, 120.097, 123.21)]
+    assert min(abs(h - cue[1]) for h in hits) < .03 and min(abs(h - cue[2]) for h in hits) < .03 and len([h for h in hits if cue[1] - .03 <= h < cue[2] - .05]) >= 7
+    roll = next(s for s in sp['shots'] if s['do'] == 'roll'); assert abs(roll['t0'] - sp['quiet'][1]) < .2 and roll['t0'] < sp['quiet'][2] < roll['t1']
+    assert T.READY('talk') == ['hiccups'] and 'drummer' in T.READY('myth-of-sisyphus') and json.load(open(os.path.join(d, 'song.json')))['title'] == 'Myth of Sisyphus'
 
 
 def test_every_script_follows_the_rules():

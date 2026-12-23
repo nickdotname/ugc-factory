@@ -24,7 +24,22 @@ LEAD = .25                                          # the first song beat: frame
 GAP = .07
 
 
-def READY(): return sorted(k for k, v in L.STORIES.items() if not v.get('draft'))
+def READY(slug=None):
+    """The stories a song may carry: one that is made of a track (`song`) is told with that track only."""
+    return sorted(k for k, v in L.STORIES.items() if not v.get('draft') and (slug is None or v.get('song', slug) == slug))
+
+
+def drum_hits(song_dir, a, b):
+    """[(song time, 'k' | 's', how hard 0..1)] of the drum stem between a and b: what the picture is animated from."""
+    import numpy as np
+    out = []
+    for kind, af, need in (('k', 'lowpass=f=110', .45), ('s', 'highpass=f=1500', .35)):
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(song_dir, 'stems', 'Drums.ogg'), '-af', af, '-ac', '1', '-ar', '22050', '-f', 'f32le', '-'], capture_output=True, check=True)
+        y = np.frombuffer(r.stdout, 'float32'); h = 220; n = len(y) // h; e = np.sqrt((y[:n * h].reshape(-1, h) ** 2).mean(1)); e = e / max(1e-6, np.percentile(e, 97)); last = -1
+        for i in range(max(4, int(a * 22050 / h)), min(n - 3, int(b * 22050 / h))):
+            t = i * h / 22050
+            if e[i:i + 3].max() - e[i - 4:i].min() > need and e[i] - e[i - 1] > .12 and t - last > .13: out.append((round(t, 3), kind, round(float(min(1, e[i:i + 4].max() / 1.2)), 2))); last = t
+    return sorted(out)
 
 
 def said(b): return b[3].get('say') or BV.clean(b[1])
@@ -32,16 +47,22 @@ def said(b): return b[3].get('say') or BV.clean(b[1])
 
 def build(story, tmp, speak, per):
     """-> (spec for law.html, [(wav, offset, seconds)], [(sound, at, gain)], [(quiet from, to)]). per: seconds a song beat."""
-    beats = L.STORIES[story]['beats']; t = .1; shots, words, voices, hud, sounds, hush = [], [], [], [], [], []
+    beats, cue, stop = L.STORIES[story]['beats'], L.STORIES[story].get('cue'), None; t = .1; shots, words, voices, hud, sounds, hush = [], [], [], [], [], []
     for k, b in enumerate(beats):
         who, text, shs, x = b
-        if speak: wav, d, ws = speak(said(b), voice=VOICES[who], speed=SPEED[who], out_wav=os.path.join(tmp, 'b%02d.wav' % k))
+        if x.get('mute'): d, ws = 0.0, []
+        elif speak: wav, d, ws = speak(said(b), voice=VOICES[who], speed=SPEED[who], out_wav=os.path.join(tmp, 'b%02d.wav' % k))
         else: d, ws = BV.estimate(BV.clean(text), 'n')
         t += x.get('pause', 0)
         if 'on' in x:                               # the thing that happens in this beat lands on the song's beat
             n = -(-(t + x['on'] - LEAD) // per); t = LEAD + n * per - x['on']
             if shots: shots[-1]['t1'] = t
-        if speak: voices.append((wav, t, d, who))
+        cut = t
+        if 'gap' in x:                              # so many seconds after the record's drums stopped; the first of these is where they stop
+            if stop is None: stop = t
+            v = max(t, stop + x['gap']); cut = t if t == stop else max(t, v - .12); t = v
+            if shots: shots[-1]['t1'] = cut
+        if speak and ws: voices.append((wav, t, d, who))
         last = ws[-1][2] if ws else d
         at = lambda v: t + (last + v[1] if isinstance(v, tuple) else v)
         keys, src = BV.keywords(text), BV.clean(text).split()
@@ -49,10 +70,10 @@ def build(story, tmp, speak, per):
             e = ws[i + 1][1] if i + 1 < len(ws) else max(w[2], min(d, last) + .05) + (.25 if x.get('big') else 0)
             words.append(dict(t0=round(t + w[1], 3), t1=round(t + e, 3), w=(src[i] if len(src) == len(ws) else w[0]).upper().strip('.,'), k=int(re.sub(r"[^a-z0-9']", '', w[0].lower()) in keys), c='' if who == 'n' else who,
                               stop=int((src[i] if len(src) == len(ws) else w[0])[-1:] in '.,?!:'), **({'big': 1} if x.get('big') else {}), **({'all': k} if x.get('whole') else {})))
-        end = t + last + GAP + x.get('hold', 0); a = t
+        end = t + last + GAP + x.get('hold', 0); end = max(end, stop + x['until']) if 'until' in x else end; a = z0 = cut
         if not shs: shots[-1].update(t1=end, hic=round(t - shots[-1]['t0'], 3))                    # the shot before goes on through this beat
         for do, share, data in shs:
-            z = a + (end - t) * share; q = {n: (round(at(v) - a, 3) if n in ('ev', 'hic') else v) for n, v in data.items()}
+            z = a + (end - z0) * share; q = {n: (round(at(v) - a, 3) if n in ('ev', 'hic') else v) for n, v in data.items()}
             shots.append(dict(q, do=do, t0=a, t1=z)); a = z
         if 'hud' in x: (small, big), v = x['hud']; hud.append(dict(t0=round(at(v), 3), t1=end, a=small, b=big))
         sounds += [(s[0], round(max(0, at(s[1])), 3)) + tuple(s[2:]) for s in x.get('sfx') or []]
@@ -68,7 +89,11 @@ def build(story, tmp, speak, per):
     words = BV.phrases(words)                       # up to three words at a time, except a line that has to be read in one
     for w in words:
         if 'all' in w: w['g'] = 'line%d' % w.pop('all')
-    return dict(shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
+    if cue:                                         # the window of the song follows from the story: its stop is the record's stop
+        sp = dict(quiet=[round(stop + c - cue[0], 3) for c in cue], song_t0=round(cue[0] - stop, 3)); left = int(cue[1] - cue[0])
+        hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
+    else: sp = {}
+    return dict(sp, shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
 
 
 def crowd_of(wav, tmp):
@@ -85,12 +110,14 @@ def main():
     song = json.load(open(os.path.join(song_dir, 'song.json'))); per = 60 / float(song['tempo'])
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0
     off = float(song.get('offset_sec') or 0) - LEAD; t0 = max(0.0, off + round((t0 - off) / per) * per)      # a beat of the song falls on LEAD
-    story = K.pick('story', READY(), random.Random(seed * 7919 + 77)); tmp = tempfile.mkdtemp(prefix='townlaw-')
+    slug = os.path.basename(os.path.normpath(song_dir)); story = K.pick('story', READY(slug), random.Random(seed * 7919 + 77)); st = L.STORIES[story]
+    if st.get('song', slug) != slug: sys.exit('townlaw: %s is told with %s only' % (story, st['song']))
+    tmp = tempfile.mkdtemp(prefix='townlaw-')
     speak, still = None, '--frames' in sys.argv
     if not still and K.pick('voice', ['on'], random.Random(1)) == 'on':
         try:
             import voice
-            if not voice.book('townlaw', [(b[0], said(b), VOICES[b[0]], SPEED[b[0]]) for b in L.STORIES[story]['beats']]):
+            if not voice.book('townlaw', [(b[0], said(b), VOICES[b[0]], SPEED[b[0]]) for b in st['beats'] if not b[3].get('mute')]):
                 if os.environ.get('CQ_NEED_ELEVEN'): sys.exit('townlaw: the paid voice did not come')
                 voice.warm(VOICES['n'])
             speak = voice.speak if voice.engine() == 'eleven' else (lambda x, **k: voice.speak(re.sub(r'\[[^\]]*\]\s*', '', x), **k))
@@ -98,6 +125,7 @@ def main():
             if os.environ.get('CQ_NEED_VOICE'): sys.exit('townlaw: no voice (%s)' % exc)
             print('townlaw: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
     sp, voices, sounds, hush = build(story, tmp, speak, per)
+    if 'song_t0' in sp: t0 = sp.pop('song_t0'); sp['drums'] = [(round(t - t0, 3), k, v) for t, k, v in drum_hits(song_dir, t0 - 1, t0 + sp['dur'] + .5)]
     sp.update(seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or .75), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
@@ -117,7 +145,7 @@ def main():
     if voices:
         import voice
         vs = [(crowd_of(v[0], tmp) if v[3] == 'crowd' else v[0], v[1], v[2]) for v in voices]
-        audio = voice.mix(wav, vs, os.path.join(tmp, 'mix.m4a'), duck_db=-13.0, stems=voice.stems_of(song_dir), t0=t0)
+        audio = voice.mix(wav, vs, os.path.join(tmp, 'mix.m4a'), duck_db=st.get('duck', -13.0), stems=voice.stems_of(song_dir), t0=t0)
     audio = sfx.lay(audio, sfx.track(sounds, sp['dur'], os.path.join(tmp, 'sfx.wav')), os.path.join(tmp, 'laid.wav'), db=-9)
     audio = sfx.master(audio, os.path.join(tmp, 'master.m4a'))
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-preset', 'medium', '-pix_fmt', 'yuv420p',

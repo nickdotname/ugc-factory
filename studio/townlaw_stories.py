@@ -31,6 +31,27 @@ def HIC(**k): return dict(dict(say='Hic!', big=1, on=.26), **k)
 
 
 STORIES = {
+    # The song is the rule. Myth of Sisyphus: the drums stop at 113.12 s (about 30 dB down), a roll of eight comes back at 126.04 and the
+    # whole kit lands at 127.17. `song` ties a story to its track, `cue` says where those three moments are, `gap` starts a beat
+    # that many seconds after the last hit (before that the beats run up to it, and the window of the song follows from them)
+    'drummer': dict(song='myth-of-sisyphus', cue=(113.12, 126.04, 127.17), duck=-9.0, beats=[
+        ('n', "In this town, the ground only exists while my brother plays the *drums*.", [('build', 1, {})], {}),
+        ('n', "So he's never had a day *off*.", [('party', 1, {})], {}),
+        ('n', "He drummed through *school*.", [('lesson', 1, {})], {}),
+        ('n', "He drummed through the *dentist*.", [('dentist', 1, {})], {}),
+        ('n', "He hasn't slept since he was *six*.", [('awake', 1, {})], {}),
+        ('n', "So I wrote him a song with a *quiet part*.", [('sheet', 1, {})], dict(hold=.25)),
+        ('n', "I didn't tell *anyone*.", [('secret', 1, {})], dict(say="[deadpan] I didn't tell anyone.", hold=.3)),
+        ('n', "Twelve *seconds*.", [('gone', 1, {})], dict(gap=1.55, say='[deadpan] Twelve seconds.', sfx=[('whoosh', -.2, .5)])),
+        ('n', "Everybody screamed for about *three*.", [('fall', .5, {}), ('fall', .5, dict(calm=1))], dict(gap=3.3)),
+        ('n', "But Blue was finally *asleep*.", [('asleep', 1, {})], dict(gap=6.3)),
+        ('n', "And then he wouldn't wake *up*.", [('wake', 1, {})], dict(gap=9.3)),
+        ('red', "Blue! *Blue*!", [('wake', 1, {})], dict(gap=11.35, until=12.86)),
+        ('n', "", [('roll', 1, {})], dict(gap=12.86, until=15.0, mute=1)),
+        ('n', "Now he plays it in his *sleep*.", [('sleeping', 1, {})], dict(hold=.5)),
+        ('blue', "...*Again*?", [('again', 1, dict(ev=9))], dict(hold=.25)),
+        ('crowd', "NO!", [('again', 1, dict(ev=0))], dict(big=1, hold=.35)),
+    ]),
     # 2^31 feet is 406,720 miles: jump 32 is the first that gets past the Moon (238,900 miles away on average). Jump 17 is
     # 65,536 feet: an airliner is at about 35,000
     'hiccups': dict(beats=[

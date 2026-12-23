@@ -38,14 +38,15 @@ jobs:
           read -r MODE STORY TIMES REST <<< "$(printf '%s' "$ASK" | head -1)"; mkdir -p out
           [[ "$STORY" =~ ^[a-z]+$ ]] || exit 1
           export CQ_KNOBS="{\"story\":\"$STORY\"}"
+          SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
           if [ "$MODE" = stills ]; then
             [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
-            CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py studio/songs/talk 1 X --frames "$TIMES" | tee log.txt
+            CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
             D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); ls "$D" | head -60
             montage $(ls "$D"/frame-*.png | sort -V) -resize 400x -tile 6x -geometry +4+4 -quality 88 "out/$STORY-stills.jpg"
           else
             [ "$MODE" = preview ] && export CQ_BLOX_SCALE=.35
-            timeout 6000 python studio/townlaw_video.py studio/songs/talk 1 "out/$STORY.mp4" 2>&1 | tail -30
+            timeout 6000 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY.mp4" 2>&1 | tail -30
             ffmpeg -v error -y -i "out/$STORY.mp4" -vf "fps=2,scale=270:-2,tile=12x7" -frames:v 1 -q:v 4 "out/$STORY-sheet.jpg"
           fi
           ls -la out
