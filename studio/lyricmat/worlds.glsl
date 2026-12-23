@@ -7,7 +7,7 @@ void gworld(vec3 p,inout vec3 r){ vec3 w=p+vec3(0,0,uS); G(p.y,21.); float s=sig
   float hh=2.2+3.4*k; vec3 q=vec3(abs(p.x)-3.75-.5*h1(i*3.+s),p.y-hh*.5,f); float d=box(q,vec3(1.05,hh*.5,1.08),.04); float n=floor(k*5.); float id=n<1.?8.:n<2.?28.:n<3.?7.:n<4.?29.:15.;
   if(d<.2){ vec2 u=abs(q.x)>1.0?vec2(q.z,p.y):vec2(q.x,p.y); vec2 g=fract(vec2(u.x/.62+.5,u.y/.72))-.5; vec2 e=floor(vec2(u.x/.62+.5,u.y/.72)); if(abs(g.x)<.27&&abs(g.y)<.30&&e.y<floor(hh/.72)&&abs(u.x)<.92&&p.y>.72) id=h2(e+i*7.+s)>.38?6.:17.; if(p.y<.62&&abs(u.x)<.24) id=4.; } G(d,id);
   G(box(q-vec3(0,hh*.5+.05,0),vec3(1.13,.07,1.14),.03),5.); if(k>.5){ vec3 t=q-vec3(.1,hh*.5+.62,.2); G(cyl(t,.36,.34,.04),4.); G(cone(t,vec3(0,.34,0),vec3(0,.72,0),.38,.03),17.); }
-  { float g=5., e=floor(w.z/g); vec3 h=vec3(abs(p.x)-1.98,p.y,w.z-(e+.5)*g); G(cap(h,vec3(0),vec3(0,2.7,0),.055),17.); G(cap(h,vec3(0,2.7,0),vec3(-.42,2.85,0),.05),17.); G(length(h-vec3(-.46,2.72,0))-.17,6.); } }
+  { float g=5., e=floor(w.z/g); vec3 h=vec3(abs(p.x)-2.35,p.y,w.z-(e+.5)*g); G(cap(h,vec3(0),vec3(0,2.7,0),.055),17.); G(cap(h,vec3(0,2.7,0),vec3(-.42,2.85,0),.05),17.); G(length(h-vec3(-.46,2.72,0))-.17,6.); } }
 #elif WORLD==2
 // the sea: they ride a raft, islands and fins go by
 float wav(vec2 w){ return .15*sin(w.y*1.25+.5*sin(w.x*.8))+.085*sin(w.y*2.7+w.x*1.6)+.05*sin(w.x*3.1-w.y*1.2+uT*2.5); }

@@ -115,6 +115,7 @@ PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
                                'motion': [0, 3, 0.6]}}}   # 2026-12-13 trial: a shape hidden in the noise, seen only in motion
 sys.path.insert(0, HERE); import hook as _hook
 import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
+import lyricmat_video as _lyricmat    # which songs have a verse Dylan has checked and a stuff it has not been seen in
 import paper_video as _paper            # which songs have paper gags written, and for which stretch (no Blender needed to ask)
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
 import math_topics as _mt          # the math style's topics as plain data: the fresh-subject rule sees a topic the night it is added
@@ -221,6 +222,7 @@ VISUAL['spots'] = 'spots_video.py'; WHOLE |= {'spots'}      # sonic.dancer (2026
 VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
 VISUAL['blox'] = 'blox_video.py'    # what.if.town, rebuilt (2026-12-19): an 'in this town' story in a Roblox-like world (three.js, studio/animkit/skills/blox), voiced by Kokoro
 VISUAL['lyricworld'] = 'lyricworld_video.py'   # what.if.town / the band page (2026-12-19, paused target until Dylan has seen the sample): the song's lyrics built into the blox town, a new staging every line (studio/animkit/skills/blox/lyrics.html)
+VISUAL['lyricmat'] = 'lyricmat_video.py'   # zoom.into.art (2026-12-23): a lyric film that stages itself in one of nine stuffs, on days without a hand-made one (`stands_in_for: gags`)
 VISUAL['paper'] = 'paper_video.py'    # psychedelic.station (2026-12-22, paused target until Dylan has seen the sample): lyric gags in cut paper, Blender; only songs with a script in studio/paper/songs/
 NEEDS_WORDS = {'lyricworld', 'bandtake'}   # a picture style made of the lyrics: only stretches whose timing is proven (its renderer exits 3 on any other)
 VISUAL['onetake'] = 'onetake_video.py'   # close__quarters (trial reels) + the.loose.change (2026-12-19, paused until Dylan has seen the sample): one camera move through a chain of 3D worlds, a stunt on every downbeat, the duo performing in each (three.js, studio/animkit/skills/blox/onetake.html)
@@ -386,6 +388,11 @@ def gags_ok(slug, past):
     """A song with a live verse in studio/gags.json that the page has not shown: a verse is staged by hand and is one film."""
     with open(os.path.join(HERE, 'gags.json'), encoding='utf-8') as fh: vs = json.load(fh).get(slug) or []
     return any(v.get('live') and '%s/%s' % (slug, v['key']) not in gags_shown(past) for v in vs)
+
+
+def lyricmat_shown(past):
+    """What the self-staging lyric films of a page were made of, in order."""
+    return [{k: (e.get('knobs') or {}).get(k) for k in ('verse', 'mat')} for e in past if e.get('style') == 'lyricmat']
 
 
 def held_ok(slug, past):
@@ -818,7 +825,7 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='nig
 
 
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
-WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
+WHOLE |= {'clones', 'rhymes', 'gags', 'lyricmat'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags', 'lyricmat'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
@@ -1002,7 +1009,7 @@ def prove_clip(camp, style, folder, done, rec):
 
 
 REFILL = 2            # other stretches tried when a renderer refuses the one it was given (exit SKIP)
-NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags', 'paper'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
+NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags', 'paper', 'lyricmat'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
 
 
 def spares(cands, picked, refused):
@@ -1083,6 +1090,8 @@ def run_target(t):
     made = [v for c in rec.get('clips', {}).values() if isinstance(c, dict) for v in c.values() if isinstance(v, dict) and 'seed' in v] + rec.get('nightly', [])
     seeds = {m['seed'] for m in made}; uses = {}
     for m in made: uses[(m.get('song'), m.get('section'))] = uses.get((m.get('song'), m.get('section')), 0) + 1
+    if t.get('stands_in_for') == 'gags' and any(gags_ok(s, rec.get('nightly', [])) for s in os.listdir(os.path.join(HERE, 'songs')) if s.replace('-', '_') in creatives):
+        print('skip', camp, style, '(a hand-made film is left for tomorrow)'); return
     cands = []; LV = {}; HOOK = {}
     for slug in sorted(os.listdir(os.path.join(HERE, 'songs'))):
         sd = os.path.join(HERE, 'songs', slug); cr = slug.replace('-', '_')
@@ -1096,6 +1105,7 @@ def run_target(t):
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
         if style == 'insides' and not insides_ok(slug, rec.get('nightly', [])): continue
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue
+        if style == 'lyricmat' and not _lyricmat.choose(slug, 0, lyricmat_shown(rec.get('nightly', []))): continue
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
         if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
         if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
@@ -1175,6 +1185,7 @@ def run_target(t):
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=odds)
         extra = dict(extra, CQ_USED=used_path)
         if style == 'gags': extra = dict(extra, CQ_GAG_SHOWN=json.dumps(gags_shown(rec.get('nightly', []))))
+        if style == 'lyricmat': extra = dict(extra, CQ_LYRICMAT_SHOWN=json.dumps(lyricmat_shown(rec.get('nightly', []))))
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
         extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
         sub = SUBJECT.get(style)
@@ -1291,7 +1302,7 @@ def run_target(t):
             rec.setdefault('offers', {}).setdefault(style, {})[name] = list(opts)
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
-        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
+        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper', 'lyricmat')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
         rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if PROOF: return prove_clip(camp, style, folder, done, rec)
     if not a.no_ingest:
