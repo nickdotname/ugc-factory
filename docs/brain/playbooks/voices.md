@@ -65,4 +65,4 @@ and the ledger. Never delete it.
 video is always a trial reel (`trial: {reader: [eleven]}` in `studio/nightly.yaml`). A read that fails is recorded as `free`.
 Compare them with the page's free-voice **trials** (about 30% of its other videos), not with its regular posts: a trial starts from strangers.
 To finish: move the winner into `roles`, set `live=True`, drop `trial=` and the `trial:` line.
-The show cannot do this: the.loose.change posts through Buffer, which has no trial reels.
+The show does not do this: it is always a regular reel (the.loose.change can send trials through Buffer since 2026-12-23, [[learning]], but only its other videos do).

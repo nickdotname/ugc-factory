@@ -649,20 +649,24 @@ targets:
     join: 15
   - campaign: nick_studio   # 2026-12-16 (Dylan): the 3D pick a side here too (nightly.py sides_skins: sprouts, garage, rooftop)
     style: sides
-    per_night: 0               # 2026-12-23 (Dylan): only the show on this page's grid while it runs; the rest comes back as trial reels
+    per_night: 1
+    trial: true                # 2026-12-23 (Dylan): only the show on this page's grid while it runs, so every other video is a trial reel
     join: 20
   - campaign: nick_studio   # 2026-12-21: the till receipt (studio/receipt_video.py): the song as the punchline in a look only this page has.
     style: receipt          # Paused until Dylan has seen the samples. When it goes live, `sides` above goes to per_night 0: all three band
-    paused: true            # pages carry sides, and this page is meant to look like neither of the others. posts_per_day stays 2.
+    paused: true            # pages carry sides, and this page is meant to look like neither of the others. posts_per_day stays 1.
     per_night: 1
+    trial: true                # as every video here but the show
     join: 12
   - campaign: nick_studio   # 2026-12-21: a cartoon skit of the hat duo (studio/skit_video.py), after the reels that travel for bands: a problem
     style: skit             # on frame 0, a reaction by 2 s, the sung line as the answer. Paused until Dylan has seen the sample.
-    per_night: 0               # 2026-12-23 (Dylan): only the show on this page's grid while it runs; the rest comes back as trial reels
+    per_night: 1
+    trial: true                # 2026-12-23 (Dylan): only the show on this page's grid while it runs, so every other video is a trial reel
     join: 12
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
     per_night: 0               # 4 until 2026-11-25: type videos median ~20; one a day while the account is checked
+    trial: true                # as every video here but the show
     join: 40
     first_fill: 8
   - campaign: fourier_reveal     # @fourier.reveal: replaced 2026-11-26 by circle_atlas (its own format, not math_time's)

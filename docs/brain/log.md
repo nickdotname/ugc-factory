@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (Dylan: "Sure but still trial"): the.loose.change: pick a side and the skit are back, **as trial reels through Buffer** (its API has them now; our notes said it could not). The show stays a regular reel. A refused trial is not posted, and nothing is booked within two hours of the show's 8 pm (the daily slot moves from 18:00 to 17:30). [[learning]]
 - 2026-12-23 (14:56, Dylan: "Sure but still trial"): the.loose.change: while the 30-day show runs, only the show is on the page; pick a side and the skit stop (per_night 0) until they can go out as trial reels through Buffer (its API has trialReelGraduationStrategy now).
 - 2026-12-23: **zoom.into.art gets a lyric film that stages itself** (`lyricmat`, paused): it takes the film slot when no hand-made film is left; only verses whose words Dylan has checked. New in the engine: `selection.stand_in`, `stands_in_for` on a target. [[styles]]
 - 2026-12-23: **retro.vibes.arcade `jump` is live** (Dylan saw the sample: "looking good"): an original game, every jump 10x higher, out through the sky and back. One a day in one of `arcade3d`'s two slots (its median was 39 views, the page's lowest); posts a day stay 7. Four starting places and three things to find out of bounds, so no two nights look alike. [[styles]]

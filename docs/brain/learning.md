@@ -55,6 +55,15 @@ place, take it off the `trial` list. Instagram offers trial reels account by acc
 a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item); the two band accounts post
 trials only and never fall back.
 
+**Through Buffer (@the.loose.change, 2026-12-23).** While the daily show runs, only the show is on that page's grid: every
+nick_studio target has `trial: true`, and `trial_lane: true` on `nickdotname_ig` sends them as trials with Buffer's
+`trialReelGraduationStrategy: manual` (`automatic` would let Instagram put a good one on the grid). Nothing falls back:
+if Buffer refuses it, or keeps it without the trial setting, the post is not made; if Instagram refuses it at its slot
+(the page lost trial reels; Instagram asks a professional account for about 200 followers), Buffer leaves it in `error`. To look: run the **diagnose**
+workflow with campaign `nick_studio` (read-only): a trial reads `TRIAL (manual)`, a refusal shows Instagram's words, and the last
+line says whether Buffer's schema still has what we send. history.json keeps the ids in `trial_post_ids`, for the learner and
+the dashboard. `posting.keep_clear_at` keeps these posts more than two hours from the show's 20:00.
+
 ## Knobs inside an experiment (2026-12-16)
 The experiment board compares styles; a style marked `experiment: true` in `studio/nightly.yaml` also gets a table of its
 own knobs (`learn.py knob_table`, the second table in `studio/EXPERIMENTS.md`, keys `style/knob=value/lane` in

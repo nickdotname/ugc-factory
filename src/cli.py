@@ -2001,7 +2001,8 @@ def _free_slots(
         )
     except Exception:  # noqa: BLE001 - without a grid the hold is measured from now, as before
         return []
-    return [s for s in grid if s.replace(second=0, microsecond=0) not in taken][:count]
+    return [s for s in grid if s.replace(second=0, microsecond=0) not in taken
+            and config.posting.is_clear(s.astimezone(config.zone))][:count]
 
 
 def _subject_style(subj: str | None) -> str:
@@ -2195,6 +2196,8 @@ def _open_slots(
     ):
         if cycle(slot) > last_day:
             break
+        if not config.posting.is_clear(slot.astimezone(config.zone)):
+            continue
         if (not shared and per_day[cycle(slot)] >= _ramped(a_day, used_to, cycle(slot))) or any(abs(slot - t) < _SLOT_GAP for t in taken):
             continue
         out.append(slot)
@@ -2397,6 +2400,8 @@ def _push_to_account(
     gap = timedelta(minutes=60)
 
     def near(when: datetime) -> bool:
+        if not config.posting.is_clear(when.astimezone(config.zone)):
+            return True                                    # posting.keep_clear_at: another post's time
         return any(abs(when - t) < gap for t in taken)
 
     fresh = [
@@ -2510,8 +2515,7 @@ def _push_to_account(
         # Trial when the account always posts trials, or when this video is marked trial (the trial lane, or footage
         # marked trial) on an account Instagram has given trial reels to (accounts.yaml trial_lane).
         trial = account.trial_reels or (
-            account.provider is Provider.INSTAGRAM
-            and account.trial_lane
+            account.trial_lane
             and item.parts.get("hook") in trial_clips.get(item.creative, ())
         )
         try:
@@ -2531,7 +2535,10 @@ def _push_to_account(
                 post_type=account.post_type,
                 trial=trial,
                 trial_graduation=account.trial_graduation.value if trial else None,
-                trial_optional=bool(trial and not account.trial_reels),
+                # Only the direct publisher can post a refused trial the ordinary way; through Buffer it stays unposted.
+                trial_optional=bool(
+                    trial and not account.trial_reels and account.provider is Provider.INSTAGRAM
+                ),
                 cover_at_ms=_cover_ms(config, item, variant),
             )
             try:
@@ -2577,6 +2584,8 @@ def _push_to_account(
                 p.buffer_post_id for p in item.posts
                 if p.account != account.name
             ),
+            # A direct post's outbox file says whether it went out as a trial; a Buffer post has only this.
+            trial=trial and account.provider is Provider.BUFFER,
         )
         save_queue(queue_path, queue)
         vcs.commit(
@@ -3971,8 +3980,13 @@ def cmd_diagnose(args: argparse.Namespace, env: dict[str, str]) -> int:
     # fan-out the campaign's own channel is one of several, and the one that
     # has quietly stopped publishing is rarely the one anybody looks at.
     sources: list[tuple[str, str, str | None, str, str]] = []
+    trials: set[str] = set()                # Buffer accounts that send trial reels
     if config.posting.fan_out:
         registry = load_accounts(REPO_ROOT / ACCOUNTS_FILE)
+        trials = {
+            a.name for a in registry.live
+            if a.provider is Provider.BUFFER and (a.trial_lane or a.trial_reels)
+        }
         for account in accounts_for(registry, config.accounts):
             sources.append((
                 account.name, account.api_key_secret, account.organization_id,
@@ -4003,6 +4017,10 @@ def cmd_diagnose(args: argparse.Namespace, env: dict[str, str]) -> int:
             exit_code = 1
             continue
         _print_diagnosis(name, network, posts)
+        if name in trials:
+            missing = publishers[slot].trial_schema_problems()
+            print("  trial reels: " + ("; ".join(missing) if missing else "Buffer's schema has what we send"))
+            exit_code = 1 if missing else exit_code
     spent = sum(p.request_count for p in publishers.values())
     # Diagnose is run by hand and rarely, but its requests come out of the same
     # allowance; a tally that only counts scheduled jobs drifts low over time.
@@ -4030,7 +4048,8 @@ def _print_diagnosis(name: str, network: str, posts: list[dict[str, Any]]) -> No
         due = str(post.get("dueAt") or "")[:16].replace("T", " ")
         sent = str(post.get("sentAt") or "")[:16].replace("T", " ")
         print(f"  {due}  {str(post.get('status')):<10} "
-              f"sent={sent or '-':<16} {post.get('schedulingType')}")
+              f"sent={sent or '-':<16} {post.get('schedulingType')}"
+              + (f" TRIAL ({trial})" if (trial := (post.get("metadata") or {}).get("trialReelGraduationStrategy")) else ""))
         err = post.get("error") or {}
         if err.get("message"):
             print(f"      ERROR: {err['message']}")
