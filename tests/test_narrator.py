@@ -92,3 +92,5 @@ def test_numbers_are_given_to_the_reader_as_words():
     assert N.spelled('3 PM. 1846: 9:30'.split()) == N.spelled('3pm eighteen forty-six nine thirty'.split()) != N.spelled('3 PM 1846 9,030'.split())
     w = N.fit('At 9:30 he woke.', [('At', 0, .2), ('nine', .2, .5), ('thirty', .5, .9), ('he', 1.0, 1.1), ('woke', 1.1, 1.5)])
     assert w[1] == ('9:30', .2, .9) and N.key('n', '9:30') == N.key('n', '*9:30*') != N.key('n', a('9:30'))
+    assert N.alike('9:30. A friend.', '930! A friend.') == N.alike('At 3:40 AM', 'at 3.40am') == N.alike('400 people in 1846', '400 people in 1846') == 1
+    assert N.alike('9:30. A friend.', '9,030. A friend.') < .95
