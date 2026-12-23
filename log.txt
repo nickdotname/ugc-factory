@@ -1,9 +1,18 @@
 4
-               total        used        free      shared  buff/cache   available
-Mem:           15982        1667        9115          44        5588       14314
+workers auto ['17.7', '30.1'] 0.52 s a frame ['   30fps · high · auto workers (4 cores detected)', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture']
+workers 1 ['8.9', '28.8'] 0.83 s a frame ['   30fps · high · 1 workers', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture']
+workers 2 ['10.3', '29.6'] 0.81 s a frame ['   30fps · high · 2 workers', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/30 (2 workers)', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/30 (2 workers)']
+workers 4 ['12.4', '34.7'] 0.93 s a frame ['   30fps · high · 4 workers', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Starting frame capture', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/30 (4 workers)', '  ██████░░░░░░░░░░░░░░░░░░░  25%  Capturing frame 0/30 (4 workers)']
+using 1
+slice: fordham dusk bagel steal > cab > inflatable > dutch > hydrant > train > tank > laundry > couch > awning | 22.0 s from 24.12
+done out/bronx_dusk_bagel.mp4 22.0 s
+
+real	10m3.837s
+user	3m51.581s
+sys	0m10.226s
 slice: jackson-heights golden slice steal > rats > awning > inflatable > couch > train > tank > laundry > hydrant > dutch | 22.1 s from 24.96
 done out/queens_golden_slice.mp4 22.1 s
 
-real	19m23.492s
-user	7m15.552s
-sys	0m14.703s
+real	9m42.574s
+user	3m59.779s
+sys	0m7.680s
