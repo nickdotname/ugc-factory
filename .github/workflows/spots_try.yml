@@ -11,7 +11,7 @@ concurrency: {group: spots-try}
 jobs:
   spots:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,14 +22,12 @@ jobs:
           sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
           pip install -q -r requirements.txt -r studio/requirements.txt
           bash studio/animkit/setup.sh
-      - name: render
+      - name: timings
         run: |
-          nproc; mkdir -p out
-          while read place song seed window; do
-            [ -n "$place" ] || continue
-            CQ_KNOBS="{\"place\":\"$place\"}" CQ_WINDOW=$window timeout 2100 python -W ignore studio/spots_video.py studio/songs/$song $seed out/spots_$place.mp4 2>&1 | tee out/spots_$place.log | tail -12
-          done < SPOTS_TRY
-          ls -la out
+          export CH=$(command -v google-chrome) HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome); mkdir -p out; lscpu | grep -E "Model name|^CPU\(s"; free -g | head -2
+          for p in "queue talk 20,45" "flats wont-be-the-same-again 100,125"; do set -- $p; export CQ_KNOBS="{\"place\":\"$1\"}" CQ_WINDOW=$3 CQ_SPOTS_WORK=/tmp/w_$1
+            time python -W ignore studio/spots_video.py studio/songs/$2 5 out/a_$1.wav --sound; time python -W ignore studio/spots_video.py studio/songs/$2 5 out/x.mp4 --spec
+            for s in 1 4; do echo "SUB $s"; timeout 200 node prof.mjs /tmp/w_$1 /tmp/x 0,0.4,0.82 $s 2>&1 | grep render; done; done 2>&1 | tee out/timings.log
       - name: publish to anim-try-out
         if: always()
         env: {GH_TOKEN: "${{ github.token }}"}
