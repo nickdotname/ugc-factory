@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-22 (night): `gags` verse **manuscript** (Evil Close Quarters 2:33): an illuminated manuscript that comes alive, engine studio/gags_manuscript.py. `live: false` until Dylan has seen it. [[styles]]
+- 2026-12-22 (22:00, Dylan: "Let's trial reel the runner ups at first"): what.if.town blox and psychedelic.station tripintro / mind read about half their videos in the runner-up ElevenLabs voices (Lawrence; Hollis), knob `reader`, always as trial reels; the rest keep the free voice. The picks (Drew, Matthew George) stay off until the numbers are in. The show cannot do trials (Buffer).
 - 2026-12-22: **what is winning in the weakest pages' niches** ([[reviews/2026-12-22-niche-winners]]): eleven formats ranked, nothing built. First: a race the doubling side wins on the last step (math.explainer), birth flowers in letters, the L train that gets held.
 - 2026-12-22: **psychedelic.station, `paper`** (paused until Dylan has seen the sample): lyric gags in cut paper, real card in Blender, stop motion on 12 poses a second; first song Won't Be the Same Again. [[styles]]
 - 2026-12-22 (night): **ElevenLabs voices, built and off** ([[voices]]): one casting table (studio/cast.py), every reading bought once and kept on the branch `voice-cache`, limits a month / a night / a page with the show's share kept back, the free voice for the whole video on any trouble. Show, blox, tripintro and mind are wired; `live=False` until Dylan has heard the samples.
