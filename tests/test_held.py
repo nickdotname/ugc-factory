@@ -64,6 +64,14 @@ def test_the_station_is_under_maintenance(seven):
     assert not any('gate' in f for f in F if f['b'] < seven.HOME + 4) and F[-1]['pig'][0] > F[0]['x'] and F[-1]['say'] == ['the pigeon', 'took the express']
 
 
+def test_the_night_only_offers_live_films_not_made_yet():
+    """Run, not read: a merge once dropped the function held_ok calls, and only the nightly would have noticed."""
+    from tests.test_nightly import N
+    live = [k for k, v in H.NIGHTS.items() if not v.get('soon')]; past = [dict(style='held', knobs=dict(night=k)) for k in live]
+    assert N['held_nights']() == set(live) and N['held_ok']('subway-maintenance', []) and not N['held_ok']('subway-maintenance', past) and not N['held_ok']('talk', [])
+    assert N['style_menu']({}, 'held')[0]['night'] == sorted(live) and N['style_menu'](dict(nightly=past), 'held')[0]['night'] == []
+
+
 def test_the_7_has_its_own_captions():
     from src.cli import BANK_KNOBS
     c = (REPO / "campaigns" / "nyc_daily" / "captions" / "held-7.txt").read_text(encoding="utf-8")

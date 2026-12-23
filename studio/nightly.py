@@ -510,6 +510,11 @@ def lyricmat_shown(past):
     return [{k: (e.get('knobs') or {}).get(k) for k in ('verse', 'mat')} for e in past if e.get('style') == 'lyricmat']
 
 
+def held_nights():
+    """The nights of held_video.NIGHTS that are live (one marked `soon=True` waits until Dylan has seen a sample)."""
+    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: return set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
+
+
 def held_ok(slug, past):
     """`held` is Subway Maintenance only, and each night in held_video.NIGHTS is one film: nothing once every one has been made."""
     return slug == 'subway-maintenance' and bool(held_nights() - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
