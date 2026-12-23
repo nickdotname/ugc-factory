@@ -3858,6 +3858,106 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_fight_686080.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "fight",
+   "seed": 686080,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.8135,
+    "t1": 58.5668,
+    "beats": 45,
+    "land": 40,
+    "rounds": 11516,
+    "lineup": [
+     "voronoi",
+     "wall",
+     "open",
+     "levy"
+    ],
+    "winner": "wall",
+    "shares": {
+     "voronoi": 0.1036,
+     "wall": 0.3447,
+     "open": 0.2131,
+     "levy": 0.3379
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "voronoi-wall-open-levy",
+    "shape": "circle",
+    "start": "cross",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s06_fight_227394.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "fight",
+   "seed": 227394,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "t0": 109.2784,
+    "t1": 126.5861,
+    "beats": 45,
+    "land": 40,
+    "rounds": 8634,
+    "lineup": [
+     "wall",
+     "levy",
+     "bfs",
+     "dfs"
+    ],
+    "winner": "levy",
+    "shares": {
+     "wall": 0.2672,
+     "levy": 0.3235,
+     "bfs": 0.0914,
+     "dfs": 0.2214
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "wall-levy-bfs-dfs",
+    "shape": "rocks",
+    "start": "corners",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
