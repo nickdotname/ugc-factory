@@ -1,0 +1,57 @@
+   narrator 0  heard 0.97  3.80 words/s  pitch [107, 154, 219]  = 6.48  (74 s)  In this town, you're born with 10 ,000 words, then you're silent, forever. Our neighbor ran out at 19, he has waved at his kids ever since. My brother Blue spent his on bedtime stories. For me,
+   narrator 1  heard 0.95  4.06 words/s  pitch [117, 154, 206]  = 6.08  (57 s)  In his town, you're born with 10 ,000 words. Then, you're silent, forever. Our neighbor ran out at 19. He has waited his kids ever since. My brother Blue spent his on bedtime stories, for me.
+   narrator 2  heard 0.97  3.60 words/s  pitch [100, 142, 213]  = 6.52  (65 s)  In this town, you're born with 10 ,000 words. Then, you're silent. Forever. Our neighbor ran out at 19. He has waved at his kids ever since. My brother Blue spent his on bedtime stories. For me,
+   narrator 3  heard 0.95  4.04 words/s  pitch [112, 145, 210]  = 6.16  (58 s)  In his town, you're born with 10 ,000 words. Then you're silent, forever. Our neighbor ran out at 19. He has waited his kids ever since. My brother Blue spent his on bedtime stories. For me.
+   narrator 0  heard 1.00  4.18 words/s  pitch [99, 138, 241]  = 6.60  (46 s)  Every night I asked for one more, he always said yes. By high school he had 40 left, so I stopped asking him things. Yesterday I fell off the roof.
+   blue 0  heard 1.00  3.53 words/s  pitch [136, 146, 167]  = 6.21  (18 s)  Are you okay?
+   blue 1  heard 1.00  3.31 words/s  pitch [130, 172, 184]  = 6.35  (20 s)  Are you okay?
+   narrator 0  heard 0.95  3.66 words/s  pitch [110, 156, 188]  = 6.23  (48 s)  Three words. Gone. On me. Stop. Save them. Last night, he couldn't sleep, so I told him a story. I used 4 ,000 words. There was a dragon.
+   narrator 1  heard 0.95  4.60 words/s  pitch [94, 133, 199]  = 6.02  (39 s)  Three words. Gone. On me. Stop. Save them. Last night, he couldn't sleep, so I told him a story. I used 4 ,000 words. There was a dragon.
+   narrator 2  heard 0.95  3.88 words/s  pitch [97, 157, 233]  = 6.46  (46 s)  Three words. Gone. On me. Stop. Save them. Last night, he couldn't sleep. So I told him a story. I used 4 ,000 words. There was a dragon.
+   narrator 3  heard 0.95  3.69 words/s  pitch [143, 191, 232]  = 6.20  (47 s)  Three words. Gone. On me. Stop. Save them. Last night, he couldn't sleep, so I told him a story. I used 4 ,000 words. There was a dragon.
+   blue 0  heard 1.00  2.94 words/s  pitch [117, 129, 169]  = 6.37  (17 s)  One more?
+   blue 1  heard 1.00  2.76 words/s  pitch [144, 150, 164]  = 6.13  (16 s)  One more?
+   narrator 0  heard 1.00  1.57 words/s  pitch [324, 325, 332]  = 6.02  (11 s)  Yes!
+   narrator 1  heard 0.12  1.69 words/s  pitch [102, 122, 141]  = 1.03  (11 s)  I'll be able to eat.
+   narrator 2  heard 1.00  2.82 words/s  pitch [0, 0, 0]  = 6.00  (10 s)  Yes.
+   narrator 3  heard 0.10  1.32 words/s  pitch [278, 290, 329]  = 0.77  (11 s)  Oh, hang on, we took one!
+   narrator 4  heard 0.60  1.09 words/s  pitch [81, 161, 193]  = 4.44  (13 s)  Yes, huáng!
+   narrator 5  heard 0.00  1.43 words/s  pitch [110, 121, 279]  = 0.84  (11 s)  Huh?
+blox-words: 6 paragraphs, 28 s, worst heard 0.95
+   6.2 s a word, 1164 s left
+   blue 0  heard 1.00  2.30 words/s  pitch [78, 151, 169]  = 6.78  (24 s)  Dylan, do not turn around.
+   blue 1  heard 1.00  2.98 words/s  pitch [89, 140, 172]  = 6.67  (22 s)  Dylan, do not turn around.
+   narrator 0  heard 1.00  2.69 words/s  pitch [104, 164, 230]  = 6.80  (15 s)  Why? What's behind me?
+   narrator 1  heard 1.00  2.70 words/s  pitch [0, 0, 0]  = 6.00  (15 s)  Why? What's behind me?
+   reed 0  heard 1.00  2.79 words/s  pitch [142, 175, 206]  = 6.27  (30 s)  Good question. What is behind you when nobody's looking?
+   narrator 0  heard 1.00  5.01 words/s  pitch [88, 98, 128]  = 5.72  (16 s)  The same thing as when I am looking.
+   narrator 1  heard 1.00  5.77 words/s  pitch [81, 160, 191]  = 5.80  (15 s)  The same thing as when I am looking.
+   narrator 2  heard 1.00  3.92 words/s  pitch [101, 151, 241]  = 6.73  (19 s)  The same thing as when I am looking.
+   reed 0  heard 1.00  3.26 words/s  pitch [0, 0, 0]  = 6.00  (18 s)  You're sure?
+   reed 1  heard 0.74  3.42 words/s  pitch [346, 359, 373]  = 4.50  (18 s)  Are you sure?
+   narrator 0  heard 0.70  3.12 words/s  pitch [153, 218, 233]  = 4.60  (13 s)  Nick Kenchak.
+   narrator 1  heard 1.00  3.28 words/s  pitch [0, 0, 0]  = 6.00  (13 s)  Nick can check.
+   narrator 2  heard 1.00  3.34 words/s  pitch [155, 257, 270]  = 6.56  (13 s)  Nick can check.
+   reed 0  heard 1.00  3.30 words/s  pitch [147, 162, 245]  = 6.52  (22 s)  And who's checking behind Nick?
+   reed 1  heard 1.00  3.32 words/s  pitch [156, 181, 261]  = 6.52  (23 s)  And who's checking behind Nick?
+   blue 0  heard 1.00  4.24 words/s  pitch [87, 106, 175]  = 6.71  (18 s)  I don't love that.
+   blue 1  heard 1.00  4.13 words/s  pitch [113, 146, 187]  = 6.51  (20 s)  I don't love that.
+   narrator 0  heard 1.00  4.69 words/s  pitch [102, 137, 210]  = 6.23  (32 s)  Einstein hated this. He once asked a friend if he really believed the moon is only there when you look at it.
+   narrator 1  heard 1.00  4.52 words/s  pitch [105, 158, 244]  = 6.43  (32 s)  Einstein hated this. He once asked a friend if he really believed the moon is only there when you look at it.
+   reed 0  heard 1.00  2.88 words/s  pitch [143, 183, 245]  = 6.49  (52 s)  For very small things, the experiments keep giving a strange answer. Before you measure, there may be no fact to find.
+   blue 0  heard 0.81  3.33 words/s  pitch [87, 138, 163]  = 5.48  (22 s)  That's Adams. I'm not an Adam.
+   blue 1  heard 1.00  3.11 words/s  pitch [77, 127, 159]  = 6.64  (24 s)  That's atoms. I'm not an atom.
+   reed 0  heard 1.00  4.04 words/s  pitch [152, 171, 226]  = 6.40  (20 s)  What are you made of?
+   reed 1  heard 1.00  4.83 words/s  pitch [155, 174, 231]  = 6.40  (20 s)  What are you made of?
+   blue 0  heard 1.00  2.30 words/s  pitch [78, 136, 141]  = 6.60  (15 s)  Right.
+   blue 1  heard 0.77  1.26 words/s  pitch [86, 118, 294]  = 5.46  (17 s)  You right.
+   narrator 0  heard 1.00  4.72 words/s  pitch [95, 122, 211]  = 6.30  (17 s)  So is the world there when I'm not looking?
+   narrator 1  heard 1.00  5.02 words/s  pitch [101, 172, 244]  = 6.18  (17 s)  So is the world there when I'm not looking?
+   reed 0  heard 1.00  3.04 words/s  pitch [136, 178, 218]  = 6.48  (22 s)  Turn around and check.
+   reed 1  heard 1.00  3.74 words/s  pitch [130, 162, 254]  = 6.68  (21 s)  Turn around and check.
+   narrator 0  heard 1.00  2.28 words/s  pitch [88, 128, 198]  = 6.82  (13 s)  That's looking.
+   narrator 1  heard 1.00  2.52 words/s  pitch [115, 116, 122]  = 6.06  (13 s)  That's looking.
+   reed 0  heard 1.00  1.84 words/s  pitch [133, 158, 191]  = 6.37  (26 s)  Yes, that's the problem
+   reed 1  heard 1.00  1.71 words/s  pitch [132, 175, 197]  = 6.40  (26 s)  Yes, that's the problem
+spirit-behind: 17 paragraphs, 39 s, worst heard 1.00
+   6.3 s a word, 444 s left
