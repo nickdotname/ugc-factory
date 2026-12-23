@@ -43,7 +43,7 @@ def plan(song, seed, r, small=False):
     return dict(w=w, h=h, fps=FPS, spp=spp, minutes=float(os.environ.get('CQ_IN_MIN', 60)), dur=dur, beats=beats[:80], seed=seed % 9973, hunt=hunt, segs=segs, line=line, font=os.path.join(HERE, 'animkit', 'kit', 'fonts', 'none') and _font()), t0
 
 
-def _font(): return next((p for p in (os.path.join(REPO, 'fonts', 'Fredoka.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)), None)
+def _font(): return next((p for p in (os.path.join(REPO, 'fonts', 'Inter-Bold.otf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') if os.path.exists(p)), None)
 
 
 class Finish:
@@ -56,13 +56,20 @@ class Finish:
     def words(self, line, title):
         f = os.path.join(REPO, 'fonts', 'Fraunces.ttf'); f = f if os.path.exists(f) else _font(); im = Image.new('RGBA', (W, H)); sh = Image.new('L', (W, H)); d, s = ImageDraw.Draw(im), ImageDraw.Draw(sh); F = ImageFont.truetype(f, 82)
         for k, row in enumerate(line.split('\n')): p = (W / 2, 300 + 94 * k); s.text(p, row, font=F, fill=255, anchor='mm', stroke_width=12); d.text(p, row, font=F, fill=(255, 251, 240, 255), anchor='mm')
-        F = ImageFont.truetype(_font(), 30); s.text((96, 1480), '♪ ' + title, font=F, fill=230, anchor='ls', stroke_width=5); d.text((96, 1480), '♪ ' + title, font=F, fill=(255, 251, 240, 235), anchor='ls')
+        for x, c, F in ((96, '♪', ImageFont.truetype(os.path.join(REPO, 'fonts', 'LiberationSans-Regular.ttf'), 34)), (122, title, ImageFont.truetype(_font(), 30))): s.text((x, 1480), c, font=F, fill=230, anchor='ls', stroke_width=5); d.text((x, 1480), c, font=F, fill=(255, 251, 240, 235), anchor='ls')       # Inter has no note sign
         a = np.asarray(im, np.float32) / 255; return cv2.GaussianBlur(np.asarray(sh, np.float32) / 255, (0, 0), 11)[..., None] * .62, a[..., :3], a[..., 3:]
 
+    def over(self, x, img):
+        """Lays a world over the one behind it. A few samples leave the edge of the hole speckled: the edge is smoothed, and its colour is taken from the solid side."""
+        raw = x[..., 3]
+        if raw.min() > .99: return x[..., :3]
+        al = cv2.GaussianBlur(cv2.medianBlur((raw * 255).astype(np.uint8), 5).astype(np.float32) / 255, (0, 0), 1.0)[..., None]; g = cv2.GaussianBlur(np.dstack([x[..., :3] * raw[..., None], raw]), (0, 0), 2.2)
+        rgb = np.where(raw[..., None] > .97, x[..., :3], g[..., :3] / (g[..., 3:] + 1e-4)); return rgb * al + img * (1 - al)
+
     def frame(self, i, d):
-        def rd(tag): x = cv2.imread(os.path.join(d, '%05d_%s.png' % (i, tag)), -1); return None if x is None else cv2.cvtColor(x, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
+        def rd(tag): p = os.path.join(d, '%05d_%s.png' % (i, tag)); x = cv2.imread(p, -1) if os.path.exists(p) else None; return None if x is None else cv2.cvtColor(x, cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
         img = np.zeros((self.P['h'], self.P['w'], 3), np.float32)
-        for x in [y for y in (rd('c'), rd('b'), rd('a')) if y is not None]: al = cv2.GaussianBlur(x[..., 3], (0, 0), .8)[..., None]; img = x[..., :3] * al + img * (1 - al)       # the farthest world first, each seen through the hole in the one before
+        for x in [y for y in (rd('c'), rd('b'), rd('a')) if y is not None]: img = self.over(x, img)       # the farthest world first, each seen through the hole in the one before
         img = cv2.resize(img, (W, H), interpolation=cv2.INTER_LANCZOS4); img = np.clip(img, 0, 1); soft = cv2.GaussianBlur(img, (0, 0), 1.4); img = img + .55 * (img - soft); lum = img.mean(-1, keepdims=True); img = np.clip(lum + (img - lum) * 1.18, 0, 1); img = np.clip(img * 1.05 - .014, 0, 1); small = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA); hot = np.clip(small.max(-1, keepdims=True) - .72, 0, 1) * 2.4
         img = img + cv2.resize(cv2.GaussianBlur(small * hot, (0, 0), 14), (W, H)) * .55; img = img * self.vig + self.grain[i % 5]; s, c, al = self.text; img = img * (1 - s); img = img * (1 - al) + c * al; return (np.clip(img, 0, 1) * 255 + .5).astype(np.uint8)
 

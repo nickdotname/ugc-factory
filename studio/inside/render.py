@@ -52,11 +52,11 @@ class Leg:
 
 
 def paper_plane(W):
-    """A dart folded from a lined page."""
+    """A dart folded from an orange page with cream lines: white was lost over the snow and the pale floors."""
     import bmesh
     N, K, L, R, Lt, Rt = (0, .6, .0), (0, -.45, -.2), (-.035, -.45, 0), (.035, -.45, 0), (-.42, -.45, .09), (.42, -.45, .09)
-    m = W.mat('#fffdf4', 'paper', glow=.22); nt = m.node_tree; b = nt.nodes['Principled BSDF']; tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); mt = nt.nodes.new('ShaderNodeMath'); mt.operation = 'PINGPONG'; mt.inputs[1].default_value = .042; lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = .006
-    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (.93, .92, .86, 1); mx.inputs[7].default_value = (.10, .28, .75, 1); L_ = nt.links.new; L_(tc.outputs['Object'], sp.inputs[0]); L_(sp.outputs['Y'], mt.inputs[0]); L_(mt.outputs[0], lt.inputs[0]); L_(lt.outputs[0], mx.inputs[0])
+    m = W.mat('#ff6420', 'paper', glow=.22); nt = m.node_tree; b = nt.nodes['Principled BSDF']; tc = nt.nodes.new('ShaderNodeTexCoord'); sp = nt.nodes.new('ShaderNodeSeparateXYZ'); mt = nt.nodes.new('ShaderNodeMath'); mt.operation = 'PINGPONG'; mt.inputs[1].default_value = .042; lt = nt.nodes.new('ShaderNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = .006
+    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (1, .13, .015, 1); mx.inputs[7].default_value = (1, .80, .52, 1); L_ = nt.links.new; L_(tc.outputs['Object'], sp.inputs[0]); L_(sp.outputs['Y'], mt.inputs[0]); L_(mt.outputs[0], lt.inputs[0]); L_(lt.outputs[0], mx.inputs[0])
     for l in list(b.inputs['Base Color'].links): nt.links.remove(l)
     L_(mx.outputs[2], b.inputs['Base Color']); L_(mx.outputs[2], b.inputs['Emission Color']); me = bpy.data.meshes.new('dart'); me.from_pydata([N, K, L, R, Lt, Rt], [], [(0, 4, 2), (0, 3, 5), (0, 2, 1), (0, 1, 3)]); o = W.put(me, m, name='dart'); o.rotation_mode = 'QUATERNION'; sd = o.modifiers.new('s', 'SOLIDIFY'); sd.thickness = .012; return o
 
@@ -103,13 +103,15 @@ def main(plan, out):
         i = max(k for k, b in enumerate(bt) if b <= t); return i + (t - bt[i]) / ((bt[i + 1] - bt[i]) if i + 1 < len(bt) else bt[-1] - bt[-2])
     def beat(t): u = phase(t); return max(0.0, 1 - 2.2 * (u - math.floor(u)))
     left, begun, spent, drawn = P.get('minutes', 0) * 60, time.time(), 0.0, 0
-    for k, seg in enumerate(segs):
+    for k, seg in list(enumerate(segs)) + [(len(segs), segs[1])]:
         # The last leg is the first world again, D seconds earlier in its own time, so that its last frame is frame 0.
-        last = k == len(segs) - 1; back = D if last else 0; nxt = segs[1]['world'] if last else segs[k + 1]['world']; t0, t1 = seg['t0'] - back, segs[0]['t1'] if last else seg['t1']
+        last = k == len(segs) - 1; again = k == len(segs); back = D if last else 0; nxt = segs[1 if last else 2 if again else k + 1]['world']; t0, t1 = seg['t0'] - back, segs[0]['t1'] if last else seg['t1']
         jobs = [(f, f / fps - back, 0) for f in want if seg['t0'] <= f / fps < seg['t1']]
-        if k: jobs += [(f, f / fps - back, 1) for f in want if segs[k - 1]['t0'] <= f / fps < seg['t0']]                       # seen through the window from the world before
+        if again: jobs = [(f, f / fps - D, 2) for f in want if segs[-1]['t0'] - 2.6 <= f / fps < segs[-1]['t0']]             # the first toy once more: it stands in the bedroom that is seen through the last window
+        elif k: jobs += [(f, f / fps - back, 1) for f in want if segs[k - 1]['t0'] <= f / fps < seg['t0']]                       # seen through the window from the world before
         if k == 1: jobs += [(f, f / fps - D, 1) for f in want if f / fps >= segs[-1]['t0']]                                       # and from the bedroom at the very end
-        if k > 1: jobs += [(f, f / fps - back, 2) for f in want if seg['t0'] > segs[k - 1]['t0'] > f / fps >= segs[k - 1]["t0"] - 2.6]      # a window in a window, in the last second or two
+        if 1 < k < len(segs): jobs += [(f, f / fps - back, 2) for f in want if seg['t0'] > segs[k - 1]['t0'] > f / fps >= segs[k - 1]["t0"] - 2.6]      # a window in a window, in the last second or two
+        if again and not jobs: break
         sc, cam, cd = setup(P, P['seed'] + (0 if last else k)); W = kit.World(seg['seed']); W.phase, W.beat = phase, beat; tic = time.time()
         info = worlds.WORLDS[seg['world']](W, dict(pal=seg['pal'], font=P['font'], near=lambda t: leg.ev(t)[0].y)); g = W.group(); st = len(W.col.objects); hz, _ = worlds.HOSTS[nxt](W, W.portal_mat()); info['host_z'] = hz
         leg = Leg(dict(seg, t0=t0, t1=t1), nxt, info, P); legs.append((leg, back)); g.location = leg.foot; g.rotation_euler = (0, 0, -leg.yaw); g.scale = (leg.size,) * 3
@@ -149,7 +151,7 @@ def main(plan, out):
                 a, off = legs[-2]; ap, aq = (lambda M: (M @ p, Matrix.Rotation(-a.yaw, 4, 'Z').to_quaternion() @ q))(a.toB.inverted()); box, near = window_box(a, ap, aq, half, P['w'], P['h'])
                 if box is None: continue
                 cd.clip_start = max(.03 * s, near * a.s * .96); sc.render.use_border = True; sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = box
-            cd.dof.focus_distance = 3.4 * s; cd.dof.aperture_fstop = cd.lens * 1e-3 / (2 * .017 * s); sc.frame_set(G(t)); past = (dart.matrix_world.translation - leg.E).dot(leg.dir); dart.hide_render = past > 0 if not deep else dart.matrix_world.translation.y < 0; tic = time.time(); tag = 'abc'[deep]; sc.render.filepath = os.path.join(out, '%05d_%s.png' % (f, tag)); bpy.ops.render.render(write_still=True)
+            cd.dof.focus_distance = 2.3 * s; cd.dof.aperture_fstop = cd.lens * 1e-3 / (2 * .012 * s); sc.frame_set(G(t)); past = (dart.matrix_world.translation - leg.E).dot(leg.dir); dart.hide_render = past > 0 if not deep else dart.matrix_world.translation.y < 0; tic = time.time(); tag = 'abc'[deep]; sc.render.filepath = os.path.join(out, '%05d_%s.png' % (f, tag)); bpy.ops.render.render(write_still=True)
             if not deep: drawn += 1
             if left and drawn > 12 and (time.time() - begun) / drawn * len(want) > left and sc.cycles.samples > 2: sc.cycles.samples -= 1; P['spp'] = sc.cycles.samples; begun, drawn, left = time.time(), 0, left - (time.time() - begun); print('built: late, %d samples now' % P['spp'], flush=True)
             c = q.inverted() @ (Vector(spot[0]) + Vector((0, 0, .3)) - p)

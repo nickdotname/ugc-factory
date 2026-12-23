@@ -166,7 +166,7 @@ def globe(W, o):
     fl = W.mat('#ffffff', 'matte', glow=.7)
     for k in range(230):
         x, y, z0, v, p = r.uniform(-4, 4), r.uniform(1.2, 9.6), r.uniform(0, 7), r.uniform(.7, 1.3), r.uniform(0, 6); W.move(W.ball(r.uniform(.018, .04), fl, (x, y, z0), sub=1), lambda t, x=x, y=y, z0=z0, v=v, p=p: dict(loc=(x + .3 * math.sin(p + t * 1.3), y + .2 * math.cos(p + t), (z0 - v * t) % 7)))
-    fairy(W, (-2.2, 4.4, 2.6), (2.3, 4.8, 2.8), 9, .5, ['#ff5a4a', '#ffd25a', '#5ad08a', '#5aa8ff']); fairy(W, (-2.4, 8.0, 3.0), (2.7, 8.4, 3.0), 10, .5, ['#ff5a4a', '#ffd25a', '#5ad08a', '#5aa8ff'])
+    fairy(W, (-2.2, 4.4, 3.9), (2.3, 4.8, 4.1), 9, .4, ['#ff5a4a', '#ffd25a', '#5ad08a', '#5aa8ff']); fairy(W, (-2.4, 8.0, 3.5), (2.7, 8.4, 3.5), 10, .5, ['#ff5a4a', '#ffd25a', '#5ad08a', '#5aa8ff'])
     W.sun(24, -38, 1.5, '#ffb0a0' if o['pal'] != 1 else '#bcd4ff', 6); W.area((-4, 0, 9), (0, 7, 0), 6, 420, '#9fb0ff'); W.area((0, 9.0, 3.6), (0, 11.4, .8), 1.2, 60, '#ffd9a0')
     return dict(win=3.4, z=2.0, path=[(.55, 2.9, 1.75), (-.45, 5.7, 2.5), (.35, 8.4, 1.75)], exit=(0, 11.0, hill(0, 11.0) - .02, 0, 1.9), hides=[((1.15, 5.9, hill(1.15, 5.9) - .02), -2.4, 1.05), ((-1.15, 8.6, hill(-1.1, 8.6)), -.7, 1.05), ((1.2, 9.6, hill(1.2, 9.6)), -2.2, 1.0)])
 
