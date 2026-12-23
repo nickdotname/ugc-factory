@@ -18,7 +18,7 @@ def test_dream_and_defrag_are_off():
     (old,) = [x for x in plan["targets"] if x["campaign"] == "nostalgia" and x["style"] == "liminal"]
     assert old["per_night"] == 0                                             # the old tapes stay unbooked now auto_fill is on again
     cfg = yaml.safe_load((REPO / "campaigns" / "nostalgia" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["auto_fill"] is True and cfg["posting"]["posts_per_day"] == 4      # memory 2 + memorytake 1 + onenight 1 (2026-12-22; was 6 with defrag 2)
+    assert cfg["selection"]["auto_fill"] is True and cfg["posting"]["posts_per_day"] == 5      # 2026-12-23 experiments: memory 3. Was 4: memory 2 + memorytake 1 + onenight 1 (2026-12-22; was 6 with defrag 2)
     src = (STUDIO / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['dream'] = 'dream_video.py'" in src and "'dream': 'scene'" in src
 
