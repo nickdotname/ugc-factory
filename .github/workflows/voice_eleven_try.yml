@@ -1,0 +1,14 @@
+name: voice-eleven-try
+on:
+  push:
+    branches: [voice-eleven-try]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env: {ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tryv/look.py
