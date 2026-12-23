@@ -12,7 +12,7 @@ LETTERS = sorted(p for p in (STUDIO / "penletter" / "letters").glob("*.py") if p
 def test_wired_and_paused():
     yaml = pytest.importorskip("yaml")
     ts = [t for t in yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if t.get("style") == "penletter"]
-    assert [t["campaign"] for t in ts] == ["notes_her"] and all(t["paused"] is True for t in ts)
+    assert [t["campaign"] for t in ts] == ["notes_her"] and not any(t["paused"] for t in ts)
     n = (STUDIO / "nightly.py").read_text(encoding="utf-8")
     for name in ("WHOLE", "OWN_SOUND", "OWN_CREDIT", "SUBJECT"):
         assert "'penletter'" in re.search(r"^%s = \{[^\n]*" % name, n, re.M).group(0), name

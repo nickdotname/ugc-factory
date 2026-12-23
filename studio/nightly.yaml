@@ -1179,7 +1179,7 @@ targets:
   # penletter_ok), so this only makes something when a song has a new letter in studio/penletter/letters/.
   - campaign: notes_her
     style: penletter
-    paused: true               # until Dylan has seen the sample
+    paused: false              # live 2026-12-22: Dylan saw it and said yes. One letter so far, so one post
     trial: true
     experiment: true
     per_night: 1
