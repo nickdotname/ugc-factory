@@ -1,0 +1,25 @@
+# earth.data.live `drops`: builds the ground (what=data) or renders samples, on pushes to drops-try only; results go to the branch drops-out.
+name: drops-try
+on:
+  push:
+    branches: [drops-try]
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: make
+        run: |
+          mkdir -p out && bash drops_try.sh 2>&1 | tee out/log.txt
+      - name: publish
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          rm -rf o; git clone -q --depth 1 --branch drops-out "$U" o || { mkdir o; (cd o && git init -q -b drops-out && git remote add origin "$U"); }
+          cp -r out/* o/ && cd o && git add -A && git commit -qm "drops ${{ github.sha }}" && git push -q origin drops-out
