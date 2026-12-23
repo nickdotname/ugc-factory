@@ -178,7 +178,7 @@ NPC_VOICE = {'AUNT': 'af_sarah', 'TEACHER': 'bm_george', 'MOM': 'af_nicole', 'DA
 TRIP_TALK = {
     'home': [('am_onyx', .72, "we have always been breathing."), ('am_onyx', .72, 'the couch remembers you.'), ('af_bella', .8, 'you left the stove on in nineteen ninety eight.'),
              ('am_onyx', .7, 'turn it up. we like this part.'), ('af_bella', .82, 'the lava lamp is your mother now.')],
-    'funeral': [('af_sarah', .84, "sweetie, you look so tall."), ('af_sarah', .84, "eat something. you're skin and bones."), ('af_sarah', .82, "don't tell your mother i'm up."),
+    'funeral': [('af_sarah', .84, "sweetie, you look so tall."), ('af_sarah', .84, "eat something. there's soup."), ('af_sarah', .82, "don't tell your mother i'm up."),
                 ('af_sarah', .8, 'is that the music you kids listen to? i love it.'), ('af_sarah', .84, "i'm not dead, i'm just resting my eyes.")],
     'classroom': [('bm_george', .8, 'show. your. work.'), ('bm_george', .78, 'pencils down. forever.'), ('bm_george', .8, 'x equals... you.'),
                   ('bm_george', .78, 'this will be on the test of your life.'), ('bf_emma', .84, 'can i copy your answers? all of them? forever?')],
