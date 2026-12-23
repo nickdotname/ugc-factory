@@ -11,3 +11,23 @@ the board over the platform says how many bars are left
 a train coming in, drawn in 7,200 letters, in ASCII
 every line on the platform runs to one point; about a hundred lines of numpy
 🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+your eyes turn the letters into a picture. the code never does
+riders step off and on, one a beat; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+black screen, one font, no pictures
+riders step off and on, one a beat; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+this is what your notes would look like if they could dance
+riders step off and on, one a beat; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+look at one letter. now look at all of them
+riders step off and on, one a beat; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

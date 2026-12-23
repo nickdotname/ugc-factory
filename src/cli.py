@@ -30,7 +30,7 @@ import sys
 import uuid
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable, Collection, Mapping, Sequence
+from typing import Any, Callable, Collection, Container, Mapping, Sequence
 
 from src.keys import read_env
 from src.accounts import (
@@ -779,6 +779,15 @@ def _render(
         lineup_waiting=waiting, auto_fill=config.selection.auto_fill,
         posts_per_day=config.posting.posts_per_day,
     )
+    # A style's first video does not wait behind a full backlog (_debut_styles).
+    debuts: list[str] = []
+    if config.selection.auto_fill and not args.count:
+        debuts = _debuts_to_make(config, full_history, carried, {
+            name: res.library.hooks for name, res in resources.items()
+        })
+        if len(debuts) > count:
+            log.info("debut_styles", styles=debuts, instead_of=count)
+            count = len(debuts)
     total_weight = sum(c.weight for c in config.creatives)
     if getattr(args, "plan", False):
         # Everything above is read-only: every library is cached, the queue
@@ -941,7 +950,7 @@ def _render(
         # selector fills what is left against pools that already hold them.
         if config.selection.style_quota:
             picks, pools = _quota_picks(
-                config, selector, pools, weights, count, _clip_styles(config), today, log,
+                _debuts_first(config, debuts, one_each=count == len(debuts)), selector, pools, weights, count, _clip_styles(config), today, log,
                 performance=performance, visual_pools=_visual_pools(config, resources),
             )
         # The quota is a cap as well as a reservation: a style it names gets its slots and no more, so the rest of
@@ -1803,7 +1812,7 @@ def _topup_fanout(
         own = sum(1 for pid, _ in state.scheduled if pid in own_post_ids)
         if share is not None:
             need = min(need, max(0, share - own))
-        ready = claimable_for(queue, account.name)
+        ready = _debut_items_first(claimable_for(queue, account.name), config, load_history(history_path))
         # never the same subject twice on one account within REPEAT_NIGHTS days (_without_repeats)
         # the hold is measured from the slot each clip will go out at, not from now (_match_slots)
         booked_for: dict[str, datetime] = {}
@@ -3169,6 +3178,10 @@ def _cover_ms(config: CampaignConfig, item: QueueItem, variant: Variant | None) 
     """Where the post's grid cover is (Instagram's ``thumb_offset``, ms): the campaign's fixed ``posting.cover_at_sec``
     when it has one (a format whose question is its first second, or whose frame 0 is drawn as the cover); else the
     frame render picked for this account's version, else for the video (src/cover.py); else None, frame 0."""
+    if config.posting.cover_styles:
+        style = _clip_styles(config).get(item.creative, {}).get(item.parts.get("hook", ""), "")
+        if style in config.posting.cover_styles:
+            return int(config.posting.cover_styles[style] * 1000)
     if config.posting.cover_at_sec is not None:
         return int(config.posting.cover_at_sec * 1000)
     if variant is not None and variant.cover_at_ms is not None:
@@ -3216,7 +3229,7 @@ def _trial_lanes(campaign: str) -> dict[str, Any]:
 # 2026-12-19: `progress` first (satisfy-counter.txt: lines about the counter are only true of a video that has one; it beats
 # the scene's bank) and `kind` last (illusion-walker.txt). A value with no captions/<style>-<value>.txt changes nothing.
 # field: psy-mandala / psy-pour (2026-12-02); length: reveal-long (2026-12-19: its lines promise what only the long video shows)
-BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot")   # script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
+BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play")   # play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:
@@ -3452,6 +3465,67 @@ def _style_boost(config: CampaignConfig) -> dict[str, dict[str, float]] | None:
             if d and d >= since:
                 out.setdefault(name, {})[clip] = out.get(name, {}).get(clip, 1.0) * RECENT_FACTOR
     return out or None
+
+
+#: How many styles may start on one page in one render on top of a full backlog.
+MAX_DEBUTS = 2
+
+
+def _debut_styles(config: CampaignConfig, history: History, waiting: Container[str] = ()) -> list[str]:
+    """Styles in the page's quota that it has never posted; ``waiting`` are items rendered and not booked yet.
+
+    A new style used to queue behind everything rendered before it: rotation.illusions had 12 clips carried over for 9
+    slots a day, so render made nothing and `hollow` and `spinodd` sat in the library (2026-12-22), and once rendered
+    they would have stood last in line at top-up. What a new format does is worth knowing a day sooner. A style whose
+    target in studio/nightly.yaml is paused (waiting for the owner's eye) is never hurried.
+    """
+    live = {str(t.get("style")) for t in _nightly_targets(config.slug) if not t.get("paused")}
+    styles = _clip_styles(config)
+    shown = {
+        styles.get(e.creative, {}).get(hook)
+        for e in history.entries if e.item_id not in waiting for hook in entry_hooks(e)
+    }
+    return [s for s, n in (config.selection.style_quota or {}).items() if n > 0 and s in live and s not in shown]
+
+
+def _debuts_to_make(
+    config: CampaignConfig, history: History, carried: Sequence[QueueItem], hooks: Mapping[str, Sequence[str]],
+) -> list[str]:
+    """The debut styles with a clip in the library and none rendered yet, at most MAX_DEBUTS."""
+    if not config.selection.style_quota:
+        return []
+    styles, retired = _clip_styles(config), _retired_clips(config)
+    stock = {
+        styles.get(name, {}).get(hook)
+        for name, clips in hooks.items() for hook in clips if hook not in retired.get(name, {})
+    }
+    return [s for s in _debut_styles(config, history) if s in stock][:MAX_DEBUTS]
+
+
+def _debuts_first(config: CampaignConfig, debuts: Sequence[str], *, one_each: bool = False) -> CampaignConfig:
+    """The config with its quota filled from the debut styles before the rest (``one_each``: a clip apiece, when the
+    debuts are all there is room for)."""
+    quota = config.selection.style_quota
+    if not debuts or not quota:
+        return config
+    order = {s: 1 if one_each else quota[s] for s in debuts}
+    order.update({s: n for s, n in quota.items() if s not in order})
+    return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": order})})
+
+
+def _debut_items_first(ready: Sequence[QueueItem], config: CampaignConfig, history: History) -> list[QueueItem]:
+    """The booking order with one clip of each debut style at the front; everything else as it was."""
+    left = set(_debut_styles(config, history, {i.id for i in ready}))
+    if not left:
+        return list(ready)
+    styles = _clip_styles(config)
+    first: list[QueueItem] = []
+    for item in ready:
+        style = styles.get(item.creative, {}).get(item.parts.get("hook", ""))
+        if style in left:
+            left.discard(style)
+            first.append(item)
+    return [*first, *(i for i in ready if i not in first)]
 
 
 def _quota_picks(
