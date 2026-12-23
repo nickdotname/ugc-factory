@@ -14,10 +14,14 @@ a WHOLE story (a narrator never changes halfway) and still reads every other voi
   is kept in the repo: `studio/voices/bank/<pack>.ogg` (opus, ~6 KB a second) + `.json` (every paragraph's words with times, which take, how well it was
   heard). Packs: `blox-<story>`, `spirit-<script>`, `trip-<plot>`, `mind-<topic>`. A night costs nothing extra. The key is the voice + the exact text: **change one word
   and that paragraph is unread again.**
-- **A new or changed script:** `python studio/narrator.py --packs` lists what is unread. Read it on a runner (the
-  `story-voice-try` branch: put the pack names in `try_packs.txt`, push; results land in `anim-try-out/storyvoice/`), copy .ogg and .json
-  into `studio/voices/bank/`. **Two runners at most, one run at a time** (`max-parallel: 2`): on 2026-12-22 six of them made live posts late. Not done in time? With 1 to 12 unread scripts, `studio.yml` (what.if.town's and psychedelic.station's own runs only) installs Chatterbox in its own virtualenv and reads it live, at most
-  `CQ_NARRATOR_SECONDS` (1,500) a render; past that, Kokoro.
+- **A new or changed script:** `python studio/narrator.py --packs` lists what is unread. Read it on a runner: branch `story-voice-try`, whose `try_do.sh` runs
+  `narrator.py --read-all new SECONDS` (every unread pack, trips first, only what fits in the time) and keeps what earlier runs read in `story-voice-out/bank/`; push again
+  until nothing is missing, then copy `bank/*` into `studio/voices/bank/`. **One run at a time**, 40 minutes, not between 05:30 and 10:00 UTC: on 2026-12-22 six runners made
+  live posts late. ~4-6 s of runner per word. Not done in time? With 1 to 12 unread scripts `studio.yml` (what.if.town's and psychedelic.station's own runs only) installs Chatterbox
+  and reads live, at most `CQ_NARRATOR_SECONDS` (1,500) a render; with more than 12, or past that, Kokoro.
+- **Listen again before it goes in the bank:** `narrator.py --check DIR` transcribes the finished files with a bigger recogniser (medium.en) than the one that chose the take, and
+  measures seconds a word, the longest hole and the level. `BAD` = look at the two texts; numbers and spellings (11 / eleven) are not mistakes. To read one paragraph again, delete its
+  entry from the pack's .json and set `CQ_NARRATOR_SEED=1000` (other takes of the same words).
 - **What makes it sound told:** one voice's lines in a row are one paragraph, one breath (max 42 words); 2 to 4 takes (6 for a line of 1-3 words); the take kept is
   the one a recogniser (faster-whisper small.en) hears right, near the voice's pace (narrator 3.7 words/s, spirits ~2.8), with the widest pitch swing. ~5-7 s of
   work per second of speech per take on a runner.
