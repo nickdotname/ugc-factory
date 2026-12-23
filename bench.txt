@@ -1,0 +1,5 @@
+ANGLE (Mesa, llvmpipe (LLVM 22.1.2 256 bits), OpenGL ES 3.2)
+before 14.5 all 521 js+all 478 scene 179 noshadow 174 without ao 285 without bloom 452
+now 14.5 all 201 js+all 204 scene 179 noshadow 174 without ao 141 without bloom 194
+before 28.5 all 382 js+all 380 scene 233 noshadow 228 without ao 268 without bloom 352
+now 28.5 all 166 js+all 165 scene 235 noshadow 229 without ao 118 without bloom 148
