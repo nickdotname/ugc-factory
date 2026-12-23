@@ -95,7 +95,9 @@ def build(story, tmp, speak, per):
         sp = dict(quiet=[round(stop + c - cue[0], 3) for c in cue], song_t0=round(cue[0] - stop, 3)); left = int(cue[1] - cue[0]) if len(cue) > 1 else 0
         if L.STORIES[story].get('count', True): hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
     else: sp = {}
-    if again is not None: sp['again'] = again
+    if again is not None:
+        sp['again'] = again; q = sp['quiet'][0] + .75      # the record is over: a kitchen clock, so that the quiet is a room and not a broken file
+        while q < again - .3: sounds.append(('tick', round(q, 3), .22)); q += 1.0
     return dict(sp, shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
 
 
