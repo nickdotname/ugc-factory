@@ -854,6 +854,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: nyc_daily     # studio/slice_video.py (2026-12-22): one take round a New York block after a stolen slice, a hand-over every two seconds;
+    style: slice            # he never looks up from his phone. Live 2026-12-23: Dylan saw the Jackson Heights sample, "looking good". It has the
+    paused: false           # postcards' slot (config.yaml style_quota). The block (SUBJECT) is never the same two nights running. ~10 min on a runner.
+    songs: {subway_maintenance: 0.1}      # its song.json has the wrong beat grid (docs/brain/traps.md) and `held` tells it on this page
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: nyc_daily     # nyc.daily.aesthetic from 2026-12-17: postcard moments (studio/postcard_render.py; Blender: studio/planet/moments.py,
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: postcard         # hero.py, act.py): the 7 at sunset, bodega coffee, a busker, dominoes, rooftop fireworks... cut on beats under
@@ -862,7 +869,7 @@ targets:
     # cameras, hours and outfits). ~35-40 min a video on a runner: 3 a night would pass 90 min, so still 2.
     require: [format]
     experiment: true
-    per_night: 1   # 2026-12-22: one slot to nycdata. Was 2
+    per_night: 0   # 2026-12-23: retired for `slice`: the page's weakest live style (median 8.5 views over its last 6 counted posts). 1 from 2026-12-22, before that 2
     join: 20
   - campaign: nyc_daily     # retired for nycfeel (above) 2026-12-16: New York clips as memes and animated facts (studio/nyc_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
