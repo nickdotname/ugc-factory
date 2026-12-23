@@ -63,7 +63,7 @@ class Game:
         for x, y, col in self.dots: p = .86 + (y - 248) / 232. * .55; X = (x - cx * p) % 420 - 40; rect(c, X, y, 2 + (y > 380), 1 + (y > 400), col)
         sx = SEA - cx
         if sx < W + 60: self.sea(c, sx, b)
-        self.people(c, cx, b); self.hero(c, cx, b, hot); self.front(c, cx, b); self.words(c, cx, b, hot); return c
+        self.said = None; self.people(c, cx, b); self.hero(c, cx, b, hot); self.said and self.say(c, *self.said, 2); self.front(c, cx, b); self.words(c, cx, b, hot); return c
 
     def town(self, c, cx, b):
         shore = SEA - cx + 18                                          # past it there is only water, to the horizon
@@ -148,7 +148,7 @@ class Game:
                 op = 1 - ease((b - 17.4) / .5); X = x + 30
                 if op > .1: ell(c, x, GY + 1, 34 * op, 7 * op, (196, 142, 96))
                 self.brolly(c, X, GY + 2, 78, TEAL, WHITE, open_=op, r=46); self.owner(c, X + 14, GY + 4, 4.6, k, b, False, face=-1)
-            if say and hit is not None and hit < 1.6 and kind != 'shade': self.say(c, say, x + 14, GY - 74 - 6 * hit)
+            if say and hit is not None and hit < 1.05 and kind != 'shade': self.said = (say, x - 24, GY - 142 - 5 * hit)
         s = SHADE_X + 330 - cx
         if -80 < s < W + 80: rect(c, s - 2, GY - 52, 5, 54, INK); rect(c, s - 1, GY - 52, 3, 54, (176, 116, 74)); rect(c, s - 34, GY - 82, 68, 32, INK); rect(c, s - 32, GY - 80, 64, 28, WHITE); text(c, 'SEA', s - 26, GY - 73, NAVY, 2); poly(c, [(s + 14, GY - 73), (s + 26, GY - 66), (s + 14, GY - 59)], CORAL)
 
