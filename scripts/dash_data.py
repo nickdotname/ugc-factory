@@ -299,11 +299,17 @@ def main(out):
         for pid, p in (load(os.path.join(cdir, 'posts.json'), {}).get('posts') or {}).items():
             r = row(pid); r['account'] = r['account'] or p.get('account'); r['campaign'] = r['campaign'] or camp
             r['posted'] = r['posted'] or iso(p.get('sent_at')); r['status'] = 'published'
-            r['mt'] = iso(p.get('fetched_at')) or r['mt']                      # when these numbers were read
+            # One post can sit in several campaigns' caches: an account handed from a paused campaign to a live one
+            # (fourier.reveal: fourier_reveal -> circle_atlas) is still read once a day for the paused one, and that
+            # older copy, loaded later in name order, hid the live campaign's 3-hourly numbers (2026-12-23). The
+            # newest read wins; an older copy only fills a figure the newer one lacks.
+            read = iso(p.get('fetched_at'))
+            newer = not r['mt'] or bool(read and read >= r['mt'])
+            if newer: r['mt'] = read or r['mt']                                   # when these numbers were read
             if r['via'] == 'buffer': r['via'] = 'buffer-confirmed'               # Buffer says it went out
             for m in p.get('metrics') or []:
                 k = METRICS.get(m.get('type'))
-                if k and m.get('value') is not None: r['m'][k] = round(float(m['value']), 2)
+                if k and m.get('value') is not None and (newer or k not in r['m']): r['m'][k] = round(float(m['value']), 2)
 
     for f in glob.glob(os.path.join(ROOT, 'outbox', 'igo-*.json')):
         d = load(f, {})
