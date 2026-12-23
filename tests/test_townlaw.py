@@ -23,7 +23,7 @@ def test_wired_and_paused():
 @pytest.mark.parametrize('story', T.READY())
 def test_a_ready_story_builds(story):
     per = 60 / 122; sp, voices, sounds, hush = T.build(story, '/tmp', None, per); acts = set(re.findall(r'^  (\w+)\(sh, s, u, d', _rd('studio', 'animkit', 'skills', 'blox', 'law_actions.js'), re.M))
-    assert 22 <= sp['dur'] <= 42 and sp['shots'][0]['t0'] == 0 and abs(sp['shots'][-1]['t1'] - sp['dur']) < .02
+    assert 18 <= sp['dur'] <= 42 and sp['shots'][0]['t0'] == 0 and abs(sp['shots'][-1]['t1'] - sp['dur']) < .02
     assert all(abs(a['t1'] - b['t0']) < .2 and a['t1'] > a['t0'] for a, b in zip(sp['shots'], sp['shots'][1:])) and {s['do'] for s in sp['shots']} <= acts
     assert L.STORIES[story]['beats'][0][1].lower().startswith('in this town') and len({s['do'] for s in sp['shots']}) >= 10
     import sfx; assert {x[0] for x in sounds} <= set(sfx.NAMES)

@@ -90,7 +90,7 @@ def build(story, tmp, speak, per):
     for w in words:
         if 'all' in w: w['g'] = 'line%d' % w.pop('all')
     if cue:                                         # the window of the song follows from the story: its stop is the record's stop
-        sp = dict(quiet=[round(stop + c - cue[0], 3) for c in cue], song_t0=round(cue[0] - stop, 3)); left = int(cue[1] - cue[0])
+        sp = dict(quiet=[round(stop + c - cue[0], 3) for c in cue], song_t0=round(cue[0] - stop, 3)); left = int(cue[1] - cue[0]) if len(cue) > 1 else 0
         if L.STORIES[story].get('count', True): hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
     else: sp = {}
     return dict(sp, shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
@@ -106,6 +106,13 @@ def sung(song_dir, a, b):
         if out and i * dt - out[-1][1] < .16: out[-1][1] = i * dt
         else: out.append([i * dt, i * dt])
     return [(round(p, 3), round(q, 3)) for p, q in out if q - p > .06]
+
+
+def loudness_of(song_dir, stem, a, dur, fps=30):
+    """A stem's level at every frame, 0..1: what the town shakes with."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.3f' % max(0, a), '-t', '%.3f' % (dur + .5), '-i', os.path.join(song_dir, 'stems', stem + '.ogg'), '-ac', '1', '-ar', '12000', '-f', 'f32le', '-'], capture_output=True, check=True)
+    y = np.frombuffer(r.stdout, 'float32'); h = 12000 // fps; e = np.sqrt((y[:len(y) // h * h].reshape(-1, h) ** 2).mean(1)); return [round(float(v), 2) for v in np.clip(e / max(1e-6, np.percentile(e, 96)), 0, 1)]
 
 
 def crowd_of(wav, tmp):
@@ -141,6 +148,7 @@ def main():
             print('townlaw: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
     sp, voices, sounds, hush = build(story, tmp, speak, per)
     if 'song_t0' in sp and st.get('sung'): end = sp['dur'] - st.get('end_mute', 0); sp['sung'] = [(round(p - sp['song_t0'], 3), round(min(q - sp['song_t0'], end), 3)) for p, q in sung(song_dir, sp['song_t0'] - 1, sp['song_t0'] + sp['dur'] + 1) if p - sp['song_t0'] < end]
+    if 'song_t0' in sp and st.get('thin'): sp.update(thin=1, bass=loudness_of(song_dir, 'Bass', sp['song_t0'], sp['dur']))
     if 'song_t0' in sp: t0 = sp.pop('song_t0'); sp['drums'] = [(round(t - t0, 3), k, v) for t, k, v in drum_hits(song_dir, t0 - 1, t0 + sp['dur'] + .5)]
     sp.update(seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or 1), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
     if os.environ.get('CQ_BENCH'): sp['bench'] = [float(x) for x in os.environ['CQ_BENCH'].split(',')]
@@ -163,7 +171,7 @@ def main():
         if r.returncode or not os.path.exists(vid): sys.exit('townlaw scene failed:\n' + r.stderr[-2500:])
     import sfx
     wav = os.path.join(tmp, 'song.wav'); quiet = ''.join(",volume='if(between(t,%.2f,%.2f),.45,1)':eval=frame" % q for q in hush)
-    if 'quiet' in sp: quiet += ",volume='if(between(t,%.3f,%.3f),.62,1)':eval=frame" % (sp['quiet'][0] + .12, sp['quiet'][1] - .02)      # 4 dB under while the drums are away, so that their coming back is a landing
+    if len(sp.get('quiet') or []) > 1: quiet += ",volume='if(between(t,%.3f,%.3f),.62,1)':eval=frame" % (sp['quiet'][0] + .12, sp['quiet'][1] - .02)      # 4 dB under while the drums are away, so that their coming back is a landing
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % sp['dur'], '-i', os.path.join(song_dir, 'master.ogg'), '-af', 'afade=t=in:d=0.03' + quiet, wav], check=True)
     audio = wav
     if voices:
@@ -171,6 +179,9 @@ def main():
         vs = [(crowd_of(v[0], tmp) if v[3] == 'crowd' else v[0], v[1], v[2]) for v in voices]
         audio = voice.mix(wav, vs, os.path.join(tmp, 'mix.m4a'), duck_db=st.get('duck', -13.0), stems=voice.stems_of(song_dir), t0=t0, mute=[(sp['dur'] - st['end_mute'], sp['dur'] + 1)] if st.get('end_mute') else None)
     audio = sfx.lay(audio, sfx.track(sounds, sp['dur'], os.path.join(tmp, 'sfx.wav')), os.path.join(tmp, 'laid.wav'), db=-9)
+    if st.get('thin'):                              # nobody has heard bass yet, and nor has the listener
+        cut = "highpass=f=%d:p=2:enable='lt(t,%.3f)'" % (st['thin'], sp['quiet'][0]); o = os.path.join(tmp, 'thin.wav')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', audio, '-af', cut + ',' + cut, o], check=True); audio = o
     audio = sfx.master(audio, os.path.join(tmp, 'master.m4a'))
     if sound:
         shutil.copy(audio, out); json.dump(dict(sp, sounds=sounds), open(out[:-4] + '.json', 'w'), ensure_ascii=False); shutil.rmtree(tmp, ignore_errors=True); return print('done', out)

@@ -83,22 +83,21 @@ STORIES = {
     # below, and a caption bank. A draft is never drawn at night.
 
     # Three more where the record is the rule, each timed to a moment measured in the stems.
-    # Talk, from its first second: there is no bass until 15.1 s, then it arrives (-70 to -30 dB). Until then the renderer thins the whole
-    # mix (a high-pass at 250 Hz), so the listener has not heard bass either. The street is flat card until it lands
-    'bass': dict(song='talk', cue=(15.1,), draft=dict(thin='a street of flat card, everybody thin as paper, sounds like a phone in a cup', wobble='the Mayor on a balcony, his great speech a squeak; people nodding', wind='a dancer in a club, one finger moving politely, a crowd of one-finger dancers',
-                              box='a basement, Red and Blue, a dusty box the size of a fridge with a plug', plug='the plug an inch from the wall; Red shaking his head, Blue nodding', drop='on 15.1: the cone moves; the street goes from card to solid, houses fatten, hats lift, every window hums', mayor='the Mayor again, his voice now shaking tiles off the roof, delighted', granny='Grandma on a washing machine that crosses the road by itself', next='the next town over, flat, ears turning to the hill', knock='a flat hand on a solid door'), beats=[
-        ('n', "In this town, nobody has ever heard *bass*.", [('thin', 1, {})], {}),
-        ('n', "The mayor's speeches are *adorable*.", [('wobble', 1, {})], {}),
-        ('n', "At the club, we dance with one *finger*.", [('wind', 1, {})], {}),
-        ('n', "Then my brother found a *box* in the basement.", [('box', 1, {})], {}),
-        ('n', "It said, do not plug *in*.", [('plug', 1, {})], dict(say='[deadpan] It said, do not plug in.')),
-        ('blue', "I already plugged it *in*.", [('plug', 1, {})], dict(hold=.2)),
-        ('n', "", [('drop', 1, {})], dict(mute=1, hold=2.4)),
-        ('n', "The mayor got *re-elected*.", [('mayor', 1, {})], {}),
-        ('n', "Grandma's washing machine left *town*.", [('granny', 1, {})], {}),
-        ('n', "And the next town over sent a *complaint*.", [('next', 1, {})], {}),
-        ('n', "It said... what *is* that?", [('knock', 1, {})], dict(hush=1)),
-        ('blue', "Bring a *box*.", [('knock', 1, {})], dict(hold=.4)),
+    # Talk, from its first second: there is no bass until 15.08 s, then it arrives (-65 to -30 dB). Until then the whole mix is thinned
+    # (`thin`: a high-pass at 320 Hz over the song, the voices and the effects), so the listener has not heard bass either, the colours are
+    # washed out and everybody is flat as card. The last line is the first with one word changed: every mixer's oldest complaint
+    'bass': dict(song='talk', cue=(15.08,), thin=320, count=False, duck=-9.0, beats=[
+        ('n', "In this town, nobody has ever heard *bass*.", [('card', 1, {})], {}),
+        ('n', "The mayor's speeches are *adorable*.", [('mayor', 1, {})], dict(sfx=[('blip', .5, .5), ('blip', .8, .4), ('blip', 1.2, .5)])),
+        ('n', "At the club, we dance with one *finger*.", [('club', 1, {})], {}),
+        ('n', "Then my brother found a *box* in the basement.", [('cellar', 1, {})], {}),
+        ('n', "It said, do not plug it *in*.", [('label', 1, {})], dict(say='[deadpan] It said, do not plug it in.')),
+        ('blue', "I already plugged it *in*.", [('plug', 1, {})], dict(hold=.3)),
+        ('n', "", [('drop', 1, {})], dict(gap=0, until=2.5, mute=1, sfx=[('boom', 0, 1.2), ('crash', .05, .4)])),
+        ('n', "The mayor got *re-elected*.", [('mayor', 1, dict(loud=1))], {}),
+        ('n', "Grandma's washing machine left *town*.", [('washer', 1, {})], {}),
+        ('n', "And nobody has heard the *singer* since.", [('unheard', 1, {})], dict(hold=.15)),
+        ('blue', "What?", [('what', 1, {})], dict(big=1, hold=.45)),
     ]),
     # Talk: the singer stops at 96.65 s (only an echo after it) and comes back at 102.38. The crowd lives on the clock of the vocal stem,
     # so it also stops in every breath between two phrases. `sung`: SPEC.sung, and the singer is not muted under the narrator;
