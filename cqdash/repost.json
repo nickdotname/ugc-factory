@@ -3,27 +3,27 @@
  "posts": [
   {
    "handle": "digital.petri.dish",
-   "song": "Myth of Sisyphus",
-   "style": "satisfy",
-   "what": "groove · scoop · sand",
-   "posted": "2026-12-22T22:32:34.639235Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4",
-   "score": 260.1,
-   "views": 24805,
-   "shares": 0,
-   "saves": 3
-  },
-  {
-   "handle": "digital.petri.dish",
    "song": "Notta Problem",
    "style": "satisfy",
    "what": "groove · scoop · sand",
    "posted": "2026-12-22T20:51:33.317179Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/eec92f16-5d84-4b09-8bb3-74fc2ed70eef.mp4",
-   "score": 206.1,
-   "views": 20608,
+   "score": 411.4,
+   "views": 38736,
+   "shares": 1,
+   "saves": 4
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Myth of Sisyphus",
+   "style": "satisfy",
+   "what": "groove · scoop · sand",
+   "posted": "2026-12-22T22:32:34.639235Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4",
+   "score": 262.9,
+   "views": 25093,
    "shares": 0,
-   "saves": 0
+   "saves": 3
   },
   {
    "handle": "earth.data.live",
@@ -44,10 +44,10 @@
    "what": "voronoi",
    "posted": "2026-12-22T19:12:33.468410Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/818b174b-4a1e-4135-9b16-5df9aaebaf6e.mp4",
-   "score": 70.1,
-   "views": 608,
-   "shares": 4,
-   "saves": 8
+   "score": 88.5,
+   "views": 849,
+   "shares": 5,
+   "saves": 10
   },
   {
    "handle": "tiny.code.loops",
@@ -56,34 +56,20 @@
    "what": "julia",
    "posted": "2026-12-22T20:26:31.193718Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/c0bbfc69-bafa-439d-9160-975ae0d5962a.mp4",
-   "score": 63.0,
-   "views": 1099,
+   "score": 76.4,
+   "views": 1238,
    "shares": 4,
-   "saves": 5
+   "saves": 8
   },
   {
-   "handle": "ascii.terminal.dreams",
-   "song": "Prologue: Before",
-   "style": "cover_ascii",
-   "what": "nighttrain",
-   "posted": "2026-12-22T17:51:31.441632Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/c9ee8964-5b99-43f8-9d45-c00c4cdf647f.mp4",
-   "score": 51.3,
-   "views": 327,
-   "shares": 4,
-   "saves": 4
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Epilogue: Dismissal",
-   "style": "tinycode",
-   "what": "sunflower",
-   "posted": "2026-12-22T21:37:16.157573Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/a0e5257b-96e7-4146-b227-ba5b79050311.mp4",
-   "score": 41.5,
-   "views": 147,
-   "shares": 4,
-   "saves": 2
+   "handle": "8bit.tests",
+   "song": "Recess (Rewind)",
+   "style": "oddone",
+   "what": "bars · scatter",
+   "posted": "2026-12-22T19:13:53.630224Z",
+   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/1e60ad52-d7f9-4063-b7fb-aa3c7f48474a.mp4",
+   "score": 61.7,
+   "views": 6170
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -92,10 +78,22 @@
    "what": "rally",
    "posted": "2026-12-23T02:41:34.892641Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/a02c7ab7-e7f6-42ff-98a9-d450c97fd047.mp4",
-   "score": 38.5,
-   "views": 655,
-   "shares": 3,
-   "saves": 2
+   "score": 57.9,
+   "views": 986,
+   "shares": 4,
+   "saves": 4
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Prologue: Before",
+   "style": "cover_ascii",
+   "what": "nighttrain",
+   "posted": "2026-12-22T17:51:31.441632Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/c9ee8964-5b99-43f8-9d45-c00c4cdf647f.mp4",
+   "score": 55.9,
+   "views": 391,
+   "shares": 4,
+   "saves": 5
   }
  ]
 }

@@ -20,11 +20,16 @@ jobs:
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
           pip install -q -r requirements.txt -r studio/requirements.txt playwright
           bash studio/animkit/setup.sh
-      - name: render
-        timeout-minutes: 36
+      - name: align
+        if: hashFiles('.github/held_align.py') != ''
         run: |
-          mkdir -p out; read -r mode a b < .github/held_7.txt
-          for r in 195-396 396-594 594-792 0-195; do timeout 1000 python .github/held_film.py held .github/held_7.json out $r || true; done
+          mkdir -p out; pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu; pip install -q "transformers<5"
+          python .github/held_align.py out/align.json
+      - name: render
+        timeout-minutes: 34
+        run: |
+          mkdir -p out; read -r mode parts < .github/held_7.txt
+          for r in $parts; do [ $r = none ] || timeout 1900 python .github/held_film.py held .github/held_7.json out $r || true; done
           ls -la out
       - name: publish
         if: always()

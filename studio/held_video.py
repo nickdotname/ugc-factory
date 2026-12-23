@@ -140,9 +140,15 @@ def evening(col, n, start):
 class Pass(Ride):
     """The 7: the 5:29 local, and the 5:31 express that goes by and takes the song with it. Two real trains (evening()): the express leaves two minutes after,
     catches the local just before 90 St and is in Flushing two and a half minutes before it. On the clock the express makes the 20 seconds; you do not."""
-    LOCAL, EXPRESS = 1049.5, 1051.5; PASS, CLEAR = 21.0, 25.3; HOME = 32.0; TAIL = 7.6      # beats: its nose at our last car, its last car off our nose, our last stop, the end
+    LOCAL, EXPRESS = 1049.5, 1051.5; PASS, CLEAR = 21.0, 25.3; HOME = 32.0; TAIL = 11.6      # beats: its nose at our last car, its last car off our nose, our last stop, the end
     SKIP = (('52 St', 10.5), ('69 St', 11.5))                                                  # between which stops (index) the two closed ones go by
-    DROP, RESUME = 84.119, 106.119                                                             # the song's bass drop under the pass; "that station is under"
+    DROP, RESUME = 84.119, 106.119                                                             # the song's bass drop under the pass; "that station is under maintenance" (Dylan, 2026-12-23)
+    SLAM = 39.0                                                                                # the gate shuts, and the song with it, on the last s of "maintenance" (110.79 s in the song)
+
+    SING = [('that', 106.43), ('station', 106.60), ('is', 107.76), ('under', 108.11), ('maintenance', 109.20)]
+    JOLT = [(36.67, .0), (36.95, .30), (38.0, .30), (38.25, .62), (38.75, .62), (39.0, 1.0)]                # main, te, nance: how far down the gate is
+
+    def gate(self, b): return float(np.interp(b, *zip(*self.JOLT))) - (.05 * abs(math.sin((b - self.SLAM) * 9)) * math.exp(-(b - self.SLAM) * 5) if b > self.SLAM else 0)
 
     def __init__(self, seed):
         self.r = random.Random(seed * 6007 + 11); self.night = '7'; G = self.G = NIGHTS['7']; self.seed = seed; st = G['stops']
@@ -166,27 +172,29 @@ class Pass(Ride):
         bed = [[rv[0] - 1.5, 0], [rv[0], -2.6], [rv[0] + 12, -10.3], [rv[1] - 12, -10.5], [rv[1], -2.6], [rv[1] + 1.5, 0]]
         key = lambda Q, x: Q[0][1] if x <= Q[0][0] else next((p[1] + (q[1] - p[1]) * (lambda u: u * u * (3 - 2 * u))((x - p[0]) / (q[0] - p[0])) for p, q in zip(Q, Q[1:]) if x < q[0]), Q[-1][1])
         el = (sx[5] + 6, sx[19] - 26); F = []; ys = np.array([key(rail, float(self.fx(i / FPS)) - 8) for i in range(-20, self.n + 20)]); k = np.hanning(29); ys = np.convolve(np.pad(ys, 14, 'edge'), k / k.sum(), 'valid')[20:]; sway = vel = 0.0; pv = self.fv(0); h = lambda m: '%d:%02d' % (int(m) // 60 % 12, int(m) % 60)
-        import beat as audio; audio.FPS = FPS; a = audio.load(SLUG, self.t0, self.t0 + 27 * BEAT); kk = audio.hits(a['kicks'], a['n'], 7.0) if len(a.get('kicks', [])) else np.zeros(a['n']); el2 = self.LOCAL - self.EXPRESS; sing = [('that', 106.43), ('station', 106.77), ('is', 107.85), ('under', 108.19)]
+        import beat as audio; audio.FPS = FPS; a = audio.load(SLUG, self.t0, self.t0 + 27 * BEAT); kk = audio.hits(a['kicks'], a['n'], 7.0) if len(a.get('kicks', [])) else np.zeros(a['n']); el2 = self.LOCAL - self.EXPRESS; sing = self.SING
         for i in range(self.n):
             t = i / FPS; b = t / BEAT; x = float(self.fx(t)); v = float(self.fv(t)); acc = v - pv; pv = v; gap = self.ahead(b); near = math.exp(-(max(0, abs(gap) - 60) / 40) ** 2); buff = near * .5 * math.sin(t * 9); vel += -sway * .16 - vel * .16 - acc * .10 - buff * .25; sway += vel
             ri = sm(rv[0] - 34, rv[0] + 26, x) * (1 - sm(rv[1] - 22, rv[1] + 26, x)); out = sm(bt[6] - .6, bt[6] + 1.5, b) * (1 - sm(18.4, 20.8, b)); pas = sm(18.6, 21, b) * (1 - sm(25.2, 27.0, b)); lone = sm(26, 28.2, b) * (1 - sm(29.6, 31.6, b)); en = sm(31, 33.5, b)
-            w = 31 + 5 * (1 - sm(0, 3, b)) + 27 * ri + 12 * out - 6.5 * pas + 14 * lone - 6 * en; D = w / (2 * math.tan(math.radians(15)) * 1080 / 1920); ox = -.24 * w + 7 * pas * sm(21, 24.5, b) + 3 * en - 4 * out; pig_ = sm(35.0, 40.4, b); w -= 9 * pig_; ox += (3.2 - ox) * pig_; D = w / (2 * math.tan(math.radians(15)) * 1080 / 1920); ax = D * (.19 + .16 * out * math.sin((b - bt[6]) * .45) - .10 * pas); ly = ys[i] + 1.7 + .155 * w + 5.5 * ri + 3.0 * out + 1.2 * lone; shake = near * .10; cam = [x + ox + ax + shake * math.sin(t * 47), ly + D * (.075 + .012 * ri + .045 * pas) + shake * math.sin(t * 61 + 1), D - 2.5, x + ox, ly + shake * .6 * math.sin(t * 53), -2.5, 30]
+            w = 31 + 5 * (1 - sm(0, 3, b)) + 27 * ri + 12 * out - 6.5 * pas + 14 * lone - 6 * en; D = w / (2 * math.tan(math.radians(15)) * 1080 / 1920); ox = -.24 * w + 7 * pas * sm(21, 24.5, b) + 3 * en - 4 * out; pig_ = sm(35.0, 44.2, b); w -= 8 * pig_; shut = b - self.SLAM; slam = math.exp(-5 * shut) * .22 if shut >= 0 else 0; ox += (3.2 - ox) * pig_; D = w / (2 * math.tan(math.radians(15)) * 1080 / 1920); ax = D * (.19 + .16 * out * math.sin((b - bt[6]) * .45) - .10 * pas); ly = ys[i] + 1.7 + .155 * w + 5.5 * ri + 3.0 * out + 1.2 * lone; shake = near * .10 + slam; cam = [x + ox + ax + shake * math.sin(t * 47), ly + D * (.075 + .012 * ri + .045 * pas) + shake * math.sin(t * 61 + 1), D - 2.5, x + ox, ly + shake * .6 * math.sin(t * 53), -2.5, 30]
             j = max(q for q in range(len(bt)) if bt[q] <= b + 1e-6); at = j + (min(1, max(0, (x - sx[j]) / (sx[j + 1] - sx[j]))) if j + 1 < len(sx) else 0); m = b / self.per; mk = float(np.interp(m + el2, self.te, self.ke)); at2 = float(np.interp(mk, self.kl, range(len(st)))); inr = rv[0] < x < sx[4] - 4
             if 19 < b < 27.5: at2 = at + float(np.interp(b, [19, 20.5, 23, 25.3, 27.5], [-.9, -.55, 0, .75, at2 - at if b >= 27.4 else 1.4]))
             skip = next((n for n, q in self.SKIP if q - (.2 if q < 11 else .12) < at < q + .5), None)
-            say = next(((s, min(1, (b - p) * 5, (q - b) * 5)) for p, q, s in ((.5, 5.0, ['you: the %s local' % h(self.LOCAL)]), (11.4, 16.6, ['behind you:', 'the %s express' % h(self.EXPRESS)]), (27.0, 30.6, ['it took the song', 'with it']), (35.9, 40, ['the pigeon', 'took the express'])) if p <= b < q), (None, 0)); gone = sm(25.6, 27.4, b) * (1 - sm(31.8, 32.1, b))
-            d = dict(x=round(x, 3), v=round(v / 31, 3), b=round(b, 3), cam=[round(float(c), 3) for c in cam], clock=round(G['secs'] - min(t, self.arrive * BEAT), 2), tick=round(math.exp(-7 * (b % 1)) if b > 25.5 and b < 32 else 0, 3), at=round(at, 3), at2=round(at2, 3), name='under the East River' if inr else skip or st[j][0].replace('-', ' \u2013 '), skip=1 if skip else 0, kick=round(float(kk[i]), 3) if i < len(kk) and b < 26 else 0, hold=round(.62 * gone, 3), lamp=round(1 - .12 * gone, 3), sway=round(max(-1.8, min(1.8, sway * .10)), 3), sing=None, say=say[0], sa=round(say[1], 2), board=' ')
+            say = next(((s, min(1, (b - p) * 5, (q - b) * 5)) for p, q, s in ((.5, 5.0, ['you: the %s local' % h(self.LOCAL)]), (11.4, 16.6, ['behind you:', 'the %s express' % h(self.EXPRESS)]), (27.0, 30.6, ['it took the song', 'with it']), (40.0, 50, ['the pigeon', 'took the express'])) if p <= b < q), (None, 0)); gone = sm(25.6, 27.4, b) * (1 - sm(31.8, 32.1, b))
+            d = dict(x=round(x, 3), v=round(v / 31, 3), b=round(b, 3), cam=[round(float(c), 3) for c in cam], clock=round(G['secs'] - min(t, self.arrive * BEAT), 2), tick=round(math.exp(-7 * (b % 1)) if b > 25.5 and b < 32 else 0, 3), at=round(at, 3), at2=round(at2, 3), name='under the East River' if inr else skip or st[j][0].replace('-', ' \u2013 '), skip=1 if skip else 0, kick=round(float(kk[i]), 3) if i < len(kk) and b < 26 else 0, hold=round(max(.62 * gone, .55 * sm(self.SLAM, self.SLAM + .25, b)), 3), lamp=round(1 - .12 * gone - .42 * sm(self.SLAM + .1, self.SLAM + .4, b), 3), sway=round(max(-1.8, min(1.8, sway * .10)), 3), sing=None, say=say[0], sa=round(say[1], 2), board=' ')
             if m + el2 < 0: d.pop('at2')                                                       # the express has not left yet
-            d['rush'] = round(max(sm(9.55, 10.1, b) * (1 - sm(11.2, 12.2, b)), sm(28.9, 29.5, b) * (1 - sm(30.6, 31.2, b))), 3)          # up out of the tunnel and down into it: near windows would strobe
+            d['rush'] = round(max(.38 * sm(1, 2, b) * (1 - sm(31, 32, b)), .62 * sm(19.4, 20.4, b) * (1 - sm(25.5, 27, b)), sm(9.55, 10.1, b) * (1 - sm(11.2, 12.2, b)), sm(28.9, 29.5, b) * (1 - sm(30.6, 31.2, b))), 3)          # up out of the tunnel and down into it: near windows would strobe
             if b > 16: d['ex'] = [round(x + gap, 3), round(math.exp(-4 * (b % 1)), 3)]
             if 16 < b < 30: d['pig'] = [round(x + gap - 13.5, 3), 0, -.25 + .12 * math.sin(t * 3), 1]
-            elif b >= 30: d['pig'] = [round(sx[-1] + 3.6 + .5 * abs(math.sin(math.pi * b / 2)) * (b > self.HOME), 3), round(b * 2, 3) if b > self.HOME else 0, round(.35 + .5 * math.cos(math.pi * b) * (b > self.HOME), 3)]          # it dances
+            elif b >= self.SLAM + 1.2: q = min(b - self.SLAM - 1.2, 1.9); d['pig'] = [round(sx[-1] + 3.6 + 1.15 * q, 3), round(q * 2, 3), round(-1.0 * sm(1.9, 2.3, b - self.SLAM - 1.2), 3)]          # it walks along the shut gate, stops and looks at you
+            elif b >= 30: d['pig'] = [round(sx[-1] + 3.6 + .5 * abs(math.sin(math.pi * b / 2)) * (b > self.HOME) * (1 - sm(self.SLAM - .2, self.SLAM + 1.1, b)), 3), round(b * 2, 3) if b > self.HOME else 0, round((.35 + .5 * math.cos(math.pi * b) * (b > self.HOME)) * (1 - sm(self.SLAM, self.SLAM + 1.1, b)), 3)]          # it dances
             ts = self.RESUME + (b - self.HOME) * BEAT
-            if b >= self.HOME and ts >= sing[0][1] - .03 and b < 35.85: d['sing'] = [[w_, (2 if ts < sing[min(q + 1, 3)][1] or q == 3 else 1) if ts >= a_ - .03 else 0] for q, (w_, a_) in enumerate(sing)]
+            if b >= self.HOME and ts >= sing[0][1] - .03 and b < self.SLAM + .85: d['sing'] = [[w_, (2 if q == 4 or ts < sing[q + 1][1] else 1) if ts >= a_ - .03 else 0, int(q == 4)] for q, (w_, a_) in enumerate(sing)]
+            if b >= self.JOLT[0][0]: d['gate'] = round(self.gate(b), 4)
             if b >= self.arrive: d['strike'] = '%.1f' % (self.arrive * BEAT); d['sk'] = round(sm(self.arrive + .3, self.arrive + 1.0, b), 3); d['end'] = 1
             F.append(d)
         self.spec = dict(n=self.n, seed=self.seed, F=F, line='7', col=G['col'], lit=G['lit'], dest=G['dest'], bdest='last stop', at=G['at'], secs='20', title=['the whole 7 train', 'in 20 seconds'], stations=[dict(name=s[0], k=s[1], x=round(q, 2), cx=round(q + (1.0 if s[0] == G['at'] else -4 if i_ else 1), 2), hw=12.5 if s[0] == G['at'] else 8.5) for i_, (s, q) in enumerate(zip(st, sx))], span=[round(sx[0] - 60, 1), round(sx[-1] + 40, 1)], el=[round(q, 1) for q in el],
-                         zones=[[round(sx[6] + 50, 1), 2], [round(sx[18] - 10, 1), 0], [1e9, 1]], snow=1, calm=1, skips=[[n, q, round(sx[int(q)] + (sx[int(q) + 1] - sx[int(q)]) * .5 - 4, 2)] for n, q in self.SKIP], sky=['.40, .20, .30', '.115, .085, .235', '.012, .026, .095'], rail=rail, bed=bed, river=[round(q, 1) for q in rv], water=-2.4, half=8.0, cars=4, bridge=dict(z=-520, half=92, kind='cantilever'), moon=[9.0, 9.0], board0='', fishT=round(6.7 * BEAT, 2),
+                         zones=[[round(sx[6] + 50, 1), 2], [round(sx[18] - 10, 1), 0], [1e9, 1]], snow=1, calm=1, gate=dict(x=round(sx[-1] + 1.0, 2), sx=14.6), skips=[[n, q, round(sx[int(q)] + (sx[int(q) + 1] - sx[int(q)]) * .5 - 4, 2)] for n, q in self.SKIP], sky=['.40, .20, .30', '.115, .085, .235', '.012, .026, .095'], rail=rail, bed=bed, river=[round(q, 1) for q in rv], water=-2.4, half=8.0, cars=4, bridge=dict(z=-520, half=92, kind='cantilever'), moon=[9.0, 9.0], board0='', fishT=round(6.7 * BEAT, 2),
                          **{'pass': dict(z=4.2, cars=4, deck=[round(sx[7] + 6, 1), round(el[1], 1)])}, credit=['Subway Maintenance \u2013 Close Quarters'], eggs=[dict(k='metro', x=sx[2] + 9, y=-17.5), dict(k='bones', x=sx[13] + 4, y=-8.0), dict(k='chest', x=(rv[0] + rv[1]) / 2 - 8, y=-21.5)])
 
     # ---- the song rides on the express: full until it is past, then further and further down the track, then back at the last stop
@@ -197,7 +205,7 @@ class Pass(Ride):
         a = y[S(self.t0):S(self.t0 + self.HOME * BEAT)].copy(); f = S(.02); a[:f] *= np.linspace(0, 1, f)[:, None]; ref = float(np.sqrt(np.mean(a ** 2))); bb = np.arange(len(a)) / SR / BEAT; g = np.array([self.ahead(q) for q in bb[::256]]); g = np.interp(np.arange(len(a)), np.arange(len(g)) * 256, g)
         far = np.interp(g, [76, 110, 180, 420], [0, 1, 2, 3]); far[bb < self.PASS] = 0; lay = [a] + [sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), a, axis=0) * k for lo, hi, k in ((60, 2600, .62), (120, 1100, .34), (220, 750, .20))]
         mix = sum(l * np.clip(1 - np.abs(far - q), 0, 1)[:, None] for q, l in enumerate(lay)); pan = np.interp(bb, [19.5, 21, 23.2, 25.3, 27], [0, -.45, 0, .5, .75]); mono = mix.mean(1, keepdims=True); wd = np.abs(pan)[:, None]; mix = mix * (1 - wd * .6) + mono * wd * .6; mix[:, 0] *= 1 - np.maximum(0, pan) * .75; mix[:, 1] *= 1 + np.minimum(0, pan) * .75
-        out[:len(mix)] += mix; p = S(self.HOME * BEAT); c = y[S(self.RESUME):S(self.RESUME) + N - p].copy(); f = S(.004); c[:f] *= np.linspace(0, 1, f)[:, None]; out[p:p + len(c)] += c
+        out[:len(mix)] += mix; p = S(self.HOME * BEAT); c = y[S(self.RESUME):S(self.RESUME + (self.SLAM - self.HOME) * BEAT)].copy(); f = S(.004); c[:f] *= np.linspace(0, 1, f)[:, None]; f = S(.012); c[-f:] *= np.linspace(1, 0, f)[:, None]; out[p:p + len(c)] += c
         fx = np.zeros((N, 2), np.float32); tt = lambda d: np.arange(S(d)) / SR
         def put(t, s, k, l=1.0, r=1.0): i = max(0, S(t)); n = min(len(s), N - i); fx[i:i + n, 0] += (s[:n] * k * l).astype(np.float32); fx[i:i + n, 1] += (s[:n] * k * r).astype(np.float32)
         def noise(d, lo, hi): n = S(d); X = np.fft.rfft(rng.standard_normal(n)); fr = np.fft.rfftfreq(n, 1 / SR); X *= np.exp(-(np.maximum(0, lo - fr) / (lo * .3)) ** 2) * np.exp(-(np.maximum(0, fr - hi) / (hi * .3)) ** 2); s = np.fft.irfft(X, n); return s / np.abs(s).max()
@@ -210,6 +218,16 @@ class Pass(Ride):
             for o in (0, .19): put((b + o) * BEAT, (np.sin(2 * np.pi * 170 * c_) + .7 * noise(.05, 700, 3500)) * np.exp(-c_ * 75), ref * 1.35 * k)                                                                 # the joints in the rail, in time
             b += 1.0 if b < 30 else 1.25
         s = tt(.6); put((self.HOME - .95) * BEAT, (np.sin(2 * np.pi * (1850 - 420 * s) * s) + .5 * np.sin(2 * np.pi * (2790 - 600 * s) * s)) * np.sin(np.pi * s / .6) ** 2, ref * .14)
+        # the gate: a rattle for each syllable, the slam, the hum of the shut station, and the pigeon
+        for (b0, h0), (b1, h1_) in zip(self.JOLT, self.JOLT[1:]):
+            if h1_ > h0:
+                d = (b1 - b0) * BEAT; q = tt(d); put(b0 * BEAT, noise(d, 900, 6500) * (.55 + .45 * np.sign(np.sin(2 * np.pi * 38 * q))) * np.minimum(1, q / .01), ref * .55); k_ = tt(.12); put(b1 * BEAT, np.sin(2 * np.pi * 140 * k_) * np.exp(-k_ * 34), ref * .7)
+        T_ = self.SLAM * BEAT; q = tt(1.6); put(T_, sum(k * np.sin(2 * np.pi * f_ * q + f_) * np.exp(-q * r_) for f_, k, r_ in ((187, .9, 5), (311, .7, 6), (523, .5, 7), (887, .4, 9), (1433, .25, 12))) * .5, ref * 1.5); q = tt(.5); put(T_, noise(.5, 300, 7500) * np.exp(-q * 13), ref * 2.0); q = tt(.3); put(T_, np.sin(2 * np.pi * 62 * q + 7 * np.exp(-q * 30)) * np.exp(-q * 13), ref * 2.4)
+        d = self.dur - T_; q = tt(d); put(T_, sum(k * np.sin(2 * np.pi * f_ * q) for f_, k in ((60, .5), (120, .8), (240, .5), (360, .25))) * np.minimum(1, q / .4), ref * .16)
+        ph = [f_.get('pig', [0, 0, 1])[1] if i / FPS > T_ + .5 else 0 for i, f_ in enumerate(self.spec['F'])]
+        for i in range(1, len(ph)):
+            if ph[i] and int(ph[i] * 2) != int(ph[i - 1] * 2): c_ = tt(.012); put(i / FPS, noise(.012, 1800, 6000) * np.exp(-c_ * 330), ref * .6)
+        for b_, f0 in ((self.SLAM + 3.3, 330), (self.SLAM + 3.6, 300)): c_ = tt(.17); put(b_ * BEAT, np.sin(2 * np.pi * (f0 + 26 * np.sin(2 * np.pi * 23 * c_)) * c_ + .4 * np.sin(2 * np.pi * 2 * f0 * c_)) * np.sin(np.pi * c_ / .17) ** 1.5, ref * .6)
         out += fx; e = S(.7); out[-e:] *= np.linspace(1, 0, e)[:, None] ** 1.5; pk = np.abs(out).max(); out = out * min(1, .97 / pk); sf.write(wav, out, SR); return ref
 
 

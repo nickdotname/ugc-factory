@@ -1066,6 +1066,11 @@
 "followers": 49,
 "follows": 23,
 "media": 51
+},
+"2026-12-23": {
+"followers": 53,
+"follows": 23,
+"media": 53
 }
 },
 "glitch_ig": {
@@ -1290,6 +1295,11 @@
 "followers": 144,
 "follows": 52,
 "media": 61
+},
+"2026-12-23": {
+"followers": 151,
+"follows": 52,
+"media": 63
 }
 },
 "him_ig": {
@@ -1402,6 +1412,11 @@
 "followers": 63,
 "follows": 53,
 "media": 65
+},
+"2026-12-23": {
+"followers": 69,
+"follows": 53,
+"media": 67
 }
 },
 "illusions_ig": {
@@ -1514,6 +1529,11 @@
 "followers": 301,
 "follows": 256,
 "media": 139
+},
+"2026-12-23": {
+"followers": 299,
+"follows": 256,
+"media": 140
 }
 },
 "lowpoly_ig": {
@@ -1992,6 +2012,11 @@
 "followers": 89,
 "follows": 50,
 "media": 65
+},
+"2026-12-23": {
+"followers": 91,
+"follows": 50,
+"media": 65
 }
 },
 "nyc_ig": {
@@ -2109,6 +2134,11 @@
 "followers": 23,
 "follows": 9,
 "media": 55
+},
+"2026-12-23": {
+"followers": 23,
+"follows": 9,
+"media": 58
 }
 },
 "petri_ig": {
@@ -2587,6 +2617,11 @@
 "followers": 62,
 "follows": 50,
 "media": 73
+},
+"2026-12-23": {
+"followers": 65,
+"follows": 50,
+"media": 77
 }
 },
 "retro_ig": {
@@ -2943,6 +2978,11 @@
 "followers": 229,
 "follows": 117,
 "media": 78
+},
+"2026-12-23": {
+"followers": 240,
+"follows": 117,
+"media": 79
 }
 },
 "tinycode_ig": {
@@ -3304,6 +3344,11 @@
 "followers": 180,
 "follows": 81,
 "media": 7
+},
+"2026-12-23": {
+"followers": 182,
+"follows": 81,
+"media": 10
 }
 },
 "zoom_ig": {
@@ -3429,5 +3474,5 @@
 }
 }
 },
-"updated": "2026-12-23T03:41:09.862953Z"
+"updated": "2026-12-23T19:36:40.874114Z"
 }
