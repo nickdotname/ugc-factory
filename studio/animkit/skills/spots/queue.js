@@ -139,9 +139,9 @@ export function dyn(x) {
       let g = .55 + .7 * level; for (const [k0, s0] of f.kicks) { const d = r - (t - k0) * 7.5; g += s0 * 2.6 * Math.exp(-d * d * 1.6) * Math.exp(-(t - k0) * .8); } const cc = mix(col.inner, col.outer, Math.min(1, r / 5.2)); piece.instanceColor.setXYZ(i, ...cc.map((v) => (v + .06) * g * 3.0)); }); piece.instanceMatrix.needsUpdate = wire.instanceMatrix.needsUpdate = piece.instanceColor.needsUpdate = true;
     halo.set([0, 7.9, 8], PC.map((v) => v * .10 * pc));
     // beams: the bridge sweeps, the back row opens like a hand on the downbeat
-    const bar = beat / 4; heads.forEach(({ b, x: X, i }) => { const s = Math.sin(bar * Math.PI + i * .55), o = Math.sin(bar * Math.PI * .5 + i); b.set([X, 9.6, -1.6], [X * .06 + .45 * s, -.42 + .30 * o, 1], col.beam.map((v) => v * (.08 + .20 * snare + .08 * level) * drop)); b.visible = cam.position.z < 25 || op > .1; });
-    backs.forEach(({ b, x: X, i }) => { const w = (i - 2.5) / 2.5, o = .5 + .5 * Math.sin(bar * Math.PI * .5); b.set([X, 1.7, -12.4], [w * (.25 + .5 * o), .30 + .24 * Math.sin(bar * Math.PI + i), 1], C.map((v) => v * (.07 + .20 * kick + .08 * level) * drop)); b.visible = cam.position.z < 25 || op > .1; });
-    spot.set([.9, 11.6, -8.2], [-.9, -9.35, -1.52], [.085, .08, .07]); spot.visible = cam.position.z < 25;
+    const bar = beat / 4; heads.forEach(({ b, x: X, i }) => { const s = Math.sin(bar * Math.PI + i * .55), o = Math.sin(bar * Math.PI * .5 + i); b.set([X, 9.6, -1.6], [X * .06 + .45 * s, -.42 + .30 * o, 1], col.beam.map((v) => v * (.08 + .20 * snare + .08 * level) * drop)); b.visible = cam.position.z < 23.7 || op > .01; });
+    backs.forEach(({ b, x: X, i }) => { const w = (i - 2.5) / 2.5, o = .5 + .5 * Math.sin(bar * Math.PI * .5); b.set([X, 1.7, -12.4], [w * (.25 + .5 * o), .30 + .24 * Math.sin(bar * Math.PI + i), 1], C.map((v) => v * (.07 + .20 * kick + .08 * level) * drop)); b.visible = cam.position.z < 23.7 || op > .01; });
+    spot.set([.9, 11.6, -8.2], [-.9, -9.35, -1.52], [.085, .08, .07]); spot.visible = cam.position.z < 23.7 || op > .01; piece.visible = wire.visible = halo.visible = spot.visible;
     cym.forEach((m) => { const n = m.name; const s = n[0] === 'h' ? f.hat * .10 : n === 'ride' ? .05 * f.hat : f.crash * .42; m.rotation.set((n[0] === 'c' ? .22 : .06) + s * Math.sin(t * 24), 0, s * .6 * Math.cos(t * 21)); if (n === 'hat2') m.position.y = RY + .895 + .012 * (1 - f.hat); });
   };
 }
