@@ -35,7 +35,7 @@ W, H, FPS = 1080, 1920, 30
 COLS, R = 6, 178                              # rooms across, px a room: a runner is a tenth of the phone wide
 MX = (W - COLS * R) // 2
 WALL, LIFT = 26, 34                           # a wall's thickness and how far it stands up
-AIM = 930                                     # where on the phone the highest runner is held: under the standings, over the lava
+AIM = 985                                     # where on the phone the highest runner is held: under the standings, over the lava
 SKY, DEEP = 1300, 1500                        # px drawn above the finish line and below the first row
 NAME = {'left': 'LEFT HAND', 'right': 'RIGHT HAND', 'greedy': 'GREEDY', 'dfs': 'DEPTH FIRST', 'coin': 'COIN FLIP'}
 LINEUPS = ['left-right-greedy-dfs', 'left-right-greedy-coin', 'left-greedy-dfs-coin', 'right-greedy-dfs-coin', 'left-right-dfs-coin']
@@ -316,7 +316,8 @@ class Video:
             tx, ty = min(max(x, 120), W - 120), y - 106
             while any(abs(tx - a_) < 200 and abs(ty - b_) < 34 for a_, b_ in used): ty -= 36                  # two in one corridor: their names one over the other
             used.append((tx, ty)); self.put(img, self.word(NAME[self.lineup[j]], 30, COL[self.lineup[j]], 6), tx, ty)
-            if hit is not None and hit == last and i < self.end: last = -2; a = (i - hit) / 15.0; self.put(img, self.word('DEAD END', 44, (255, 255, 255), 8), min(max(x, 160), W - 160), y + 96 + 14 * a, min(1, 3 - 3 * a))
+            if hit is not None and hit == last and i < self.end and not any(abs(x - x_) < 190 and 0 < y_ - y < 230 for _j, x_, y_, _h in tags):       # not over somebody else's name
+                last = -2; a = (i - hit) / 15.0; self.put(img, self.word('DEAD END', 44, (255, 255, 255), 8), min(max(x, 160), W - 160), y + 96 + 14 * a, min(1, 3 - 3 * a))
         lead_ = [t for t in tags if t[0] == (self.crown[i] if i < self.end else self.m['rank'][0])]
         if lead_:
             j, x, y, _ = lead_[0]; f = i
@@ -327,7 +328,7 @@ class Video:
             a_, b_ = (self.pos[q, min(i, self.end)] for q in self.m['rank'][:2]); fx, fy = W / 2, H / 2
             if i > self.end - 40:                                                               # closing in on the two of them, both kept in the picture
                 l_, r_ = sorted((a_[0], b_[0])); z = min(z, max(1.0, 860 / max(r_ - l_, 1))); g_ = max(z - 1, 1e-3); lo, hi = (r_ * z - 970) / g_, (l_ * z - 110) / g_
-                fx, fy = (min(max((l_ + r_) / 2, lo), hi) if lo <= hi else (l_ + r_) / 2), a_[1] - y0
+                fx, fy = (min(max((l_ + r_) / 2, lo), hi) if lo <= hi else (l_ + r_) / 2), a_[1] - y0; fx = min(max(fx, 0), W)      # never past the edge: it smeared the outer column
             img = cv2.warpAffine(img, np.float32([[z, 0, fx * (1 - z)], [0, z, fy * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         return img
 
