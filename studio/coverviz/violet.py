@@ -32,7 +32,8 @@ def setup(s):
     global S, G, room
     S, G = s, Scene(s, plant, 'VIOLET')
     d = np.hypot(G.x, (G.y - .2) * 1.1)     # the end of winter, dusk
-    room = np.float32([.07, .12, .06]) * np.exp(-1.4 * d ** 2)[..., None]
+    glow = np.exp(-1.4 * d ** 2)[..., None]
+    room = np.float32([.07, .12, .06]) * glow
     room += np.float32([.008, .018, .022])
 
 
@@ -52,7 +53,8 @@ def face(bed, at, look, size, five):
         tint = DEEP * (1 - edge) + PALE * edge
         # dark lines run down to the throat, most on the lowest one
         line = np.cos((6 if low else 5) * np.pi * v * (1 - .3 * u))
-        line = np.clip(line * 3 - 1.2, 0, 1) * np.clip(2 - 2.4 * u, 0, 1)
+        line = np.clip(line * 3 - 1.2, 0, 1)
+        line = line * np.clip(2 - 2.4 * u, 0, 1)
         line = (line * (1 if low else .6))[..., None]
         throat = np.clip(1.5 - u * (3.4 if low else 5), 0, 1)[..., None]
         tint = tint * (1 - throat) + WHITE * throat
@@ -70,9 +72,11 @@ def draw(i):
         g, kind, a = G.grown(p, i, 3), p['kind'], p['a']
         if kind == 'leaf':
             x, y, size = a
-            top = np.float32([x, y - .5 * (1 - g), .25 - .3 * (y < -.6)])
+            deep = .25 - .3 * (y < -.6)
+            top = np.float32([x, y - .5 * (1 - g), deep])
             top[0] += G.wind(i, x) * .5
-            L = curve([(x * .3, -1.2, .2), (x * .8, y - .3, .3), top], 20)
+            L = curve([(x * .3, -1.2, .2), (x * .8, y - .3, .3),
+                       top], 20)
             bed.tube(L, .016, GREEN * .9)
             up = (x * .9, -.35, -.6)
             P, u, t = heart(top, up, (x * .3, .75, -.6),
@@ -88,7 +92,8 @@ def draw(i):
             at = np.float32([x + G.wind(i, x) * 1.3, y, -.25])
             hook = at + (.02, .30 * size + .10, .30)
             L = curve([(x * .3, -1.2, .15), (x * .7, y - .55, .16),
-                       hook + (0, -.12, .05), hook, at + (0, .03, .06)], 60)
+                       hook + (0, -.12, .05), hook,
+                       at + (0, .03, .06)], 60)
             bed.tube(L[:46], .017, GREEN * 1.1, word=float(y > .2))
             bed.tube(L[45:], .015, GREEN * 1.1 + DEEP * .15)
             if kind == 'bud':
@@ -101,18 +106,21 @@ def draw(i):
                         for k in range(5)]
             if x == LOOSE[0] and b > G.first + 29:
                 five[1] = -1
-            o = ease(np.mean(five) * 1.6)  # a bud hangs; then it looks up
-            look = np.float32([-.15 - x * .1, -.95 + .90 * o, -.35 - .65 * o])
+            # a bud hangs; then it looks up
+            o = ease(np.mean(five) * 1.6)
+            look = np.float32([-.15 - x * .1, -.95 + .90 * o,
+                               -.35 - .65 * o])
             face(bed, at, unit(look), size * (.7 + .3 * grow), five)
             for k in range(3):               # the green it hangs from
-                P, u, v = petal(at + (0, .02, .05), look, 1.57 + 2 * (k - 1),
-                                .20 * size, .07 * size, .9, .2, .4, .9)
+                P, u, v = petal(at + (0, .02, .05), look,
+                                1.57 + 2 * (k - 1), .20 * size,
+                                .07 * size, .9, .2, .4, .9)
                 bed.sheet(P, GREEN, .3)
         if kind == 'fall' and b > p['beat']:
             at, look, turn = falling(LOOSE, b - p['beat'], 1)
             P, u, v = petal(at, look, turn, .22, .09, 1.2, .5, .4, 0)
             bed.sheet(P, DEEP + (PALE - DEEP) * u[..., None], .8)
-    img = room * (1 + .5 * S.pulse[i])
+    img = room * (1 + .12 * S.pulse[i])
     return G.letters(i, bed, img, dew=dew, heart=(0, .25),
                      warm=(1.05, .92, .78), back=1.0)
 
