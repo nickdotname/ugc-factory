@@ -41,7 +41,8 @@ class Mat:
 
 class Words:
     """The words as a distance field on a card that hangs in the scene, laid out by hand in rows: [(word index, size, big), ...]."""
-    PW, PH = 900, 560
+    PW, PH, PX, PY = 900, 560, 90, 70                                  # the card, and the room round it a word may bounce into
+    CW, CH = PW + 2 * PX, PH + 2 * PY
     def __init__(s, cards, times):
         from PIL import Image, ImageDraw, ImageFont
         s.cards = []
@@ -62,16 +63,16 @@ class Words:
             s.cards.append(dict(P=P, t0=min(times[p['i']] for p in P), out=c['out']))
         s.times = times
     def field(s, t, beat):
-        m = np.zeros((s.PH, s.PW), np.uint8); g = np.zeros((s.PH, s.PW), np.uint8); any_ = False
+        m = np.zeros((s.CH, s.CW), np.uint8); g = np.zeros((s.CH, s.CW), np.uint8); any_ = False
         for c in s.cards:
-            if not (c['t0'] - .06 <= t < c['out'] + .16): continue
+            if not (c['t0'] - .06 <= t < c['out'] + .12): continue
             for n, p in enumerate(c['P']):
                 a = t - s.times[p['i']] + .05
                 if a <= 0: continue
-                e = max(0., t - c['out']); q = min(1, a / .11); k = p['k'] * (1 + .34 * (1 - q) ** 2 + .13 * math.sin(max(0, a - .09) * 26) * math.exp(-max(0, a - .09) * 11)); y = p['cy'] - 90 * (1 - q) ** 2 + 6 * math.sin(t * 14.24 + n) * (1 - .4 * p['big']); x = p['x']; r = 9 * (1 - q) * (-1) ** n + 1.6 * math.sin(t * 7.12 + n * 1.7)
+                e = max(0., t - c['out']); q = min(1, a / .11); k = p['k'] * (1 + .34 * (1 - q) ** 2 + .13 * math.sin(max(0, a - .09) * 26) * math.exp(-max(0, a - .09) * 11)); y = p['cy'] + 80 * (1 - q) ** 2 + 6 * math.sin(t * 14.24 + n) * (1 - .4 * p['big']); x = p['x']; r = 9 * (1 - q) * (-1) ** n + 1.6 * math.sin(t * 7.12 + n * 1.7)
                 k *= 1 + .05 * beat * p['big']
-                if e: w = e / .16; y -= 700 * w * w; r += 60 * w * (-1) ** n; k *= 1 - .3 * w
-                h, w_ = p['im'].shape; M = cv2.getRotationMatrix2D((w_ / 2, h / 2), r, k); M[0, 2] += x - w_ / 2; M[1, 2] += y - h / 2; wa = cv2.warpAffine(p['im'], M, (s.PW, s.PH), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR); np.maximum(m, wa, out=m); g[wa > 40] = 255 if p['big'] else 90; any_ = True
+                if e: w = e / .12; r += 40 * w * (-1) ** n; k *= max(.02, 1 - w * w)          # they come up from below and shrink away on the spot: the credit above stays clear
+                h, w_ = p['im'].shape; k = min(k, (s.CW - 120) / (w_ - 40)); x = min(max(x, 60 - s.PX + (w_ - 40) * k / 2), s.CW - s.PX - 60 - (w_ - 40) * k / 2); x += s.PX; y += s.PY; M = cv2.getRotationMatrix2D((w_ / 2, h / 2), r, k); M[0, 2] += x - w_ / 2; M[1, 2] += y - h / 2; wa = cv2.warpAffine(p['im'], M, (s.CW, s.CH), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR); np.maximum(m, wa, out=m); g[wa > 40] = 255 if p['big'] else 90; any_ = True
         if not any_: return None
         b = (m > 127).astype(np.uint8); fr = m.astype(np.float32) / 255 - .5; d = cv2.distanceTransform(1 - b, cv2.DIST_L2, 5) - cv2.distanceTransform(b, cv2.DIST_L2, 5); d = np.where(np.abs(d) <= 1.01, -fr, d - np.sign(d) * .5); d = cv2.GaussianBlur(d, (0, 0), 1.1); g = cv2.dilate(g, np.ones((25, 25), np.uint8))
         return np.stack([d, g / 255.], -1).astype('f4')
@@ -79,7 +80,7 @@ class Words:
 class Film:
     def __init__(s, stage, words, ss=1., only=None):
         s.m = stage; s.ss = ss; s.mats = {}; s.words = Words(stage.cards(words), [w[1] for w in words]); s.only = only
-        c = gl.context(); s.txt = c.texture((Words.PW, Words.PH), 2, dtype='f4'); s.txt.filter = (9729, 9729); s.txt.repeat_x = s.txt.repeat_y = False
+        c = gl.context(); s.txt = c.texture((Words.CW, Words.CH), 2, dtype='f4'); s.txt.filter = (9729, 9729); s.txt.repeat_x = s.txt.repeat_y = False
         s.comp = Pass(_read('comp.glsl').replace('//MASK', _read('seam.glsl')), int(W * ss), int(H * ss)); s.comp.tex[0].filter = (9729, 9729); s.fx = Pass(_read('fxaa.glsl'), int(W * ss), int(H * ss)); s.blank = c.texture((4, 4), 4, dtype='f2')
     def mat(s, n):
         if n not in s.mats: s.mats[n] = Mat(n, s.ss)
@@ -89,7 +90,7 @@ class Film:
         for a in m.cast(t):
             j, h, tr, f = R.runner(*a['run'], a); J.append(j); HD.append(h); TR.append(tr); FD.append(f); EY.append(a.get('eyes', (0, 0, 0, 0))); MO.append(a.get('mouth', (.4, .6, 0, 0)))
         yaw, pit, dist, ty, roll, fl, tz = m.camera(t); B = R.ry(yaw) @ R.rx(-pit); f = B @ np.array([0, 0, -1.]); r = B @ np.array([1., 0, 0]); up = B @ np.array([0, 1., 0]); tgt = np.array([0, ty, tz]); co = tgt - f * dist; c, q = math.cos(roll), math.sin(roll); r, up = r * c + up * q, up * c - r * q
-        ball = m.ball(t); beat = m.beat(t); w = s.words.field(t, beat); D = min(m.WORDS_AT, dist - 1.15); k = D / fl * 2 / H; hw, hh = Words.PW / 2 * k, Words.PH / 2 * k; sw = .13 * math.sin(t * 1.78), .10 * math.sin(t * 2.67 + 1); n = -f + r * sw[0] + up * (sw[1] + .12); n /= np.linalg.norm(n); wr = np.cross(up, n); wr /= np.linalg.norm(wr); wu = np.cross(n, wr); cy = (H / 2 - (m.WORDS_Y + Words.PH / 2)) * k; tc = co + f * D + r * (495 - W / 2) * k + up * cy
+        ball = m.ball(t); beat = m.beat(t); w = s.words.field(t, beat); D = min(m.WORDS_AT, dist - 1.15); k = D / fl * 2 / H; hw, hh = Words.CW / 2 * k, Words.CH / 2 * k; sw = .13 * math.sin(t * 1.78), .10 * math.sin(t * 2.67 + 1); n = -f + r * sw[0] + up * (sw[1] + .12); n /= np.linalg.norm(n); wr = np.cross(up, n); wr /= np.linalg.norm(wr); wu = np.cross(n, wr); cy = (H / 2 - (m.WORDS_Y + Words.PH / 2)) * k; tc = co + f * D + r * (495 - W / 2) * k + up * cy
         if w is not None: w[:, :, 0] *= k; s.txt.write(np.ascontiguousarray(w[::-1]).tobytes())
         cf = np.stack
         u = dict(uT=t, uS=m.SPEED * t, uBeat=beat, uCo=co, uCr=r, uCu=up, uCf=f, uFl=fl, J=np.concatenate(J), HD=cf([h.T for h in HD]), TR=cf([h.T for h in TR]), FD=np.concatenate(FD), EY=np.array(EY), MO=np.array(MO), uBall=np.array(ball['at']), uRoll=ball['roll'], uBF=ball['face'].T, uBE=np.array(ball['eyes']), uCurl=R.curls(t), uTc=tc, uTr=wr, uTu=wu, uTn=n, uTs=(hw, hh), uTd=.075 if w is not None else 0., uConeOn=1.)

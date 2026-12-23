@@ -18,7 +18,7 @@ vec2 hair(vec2 p,float w,float px){ vec2 i=floor(p), f=p-i, r=vec2(0); w=max(w,p
 void main(){ IR=ivec2(uR); float S=uR.y/1920.; vec2 px=gl_FragCoord.xy; if(maskHide(px/S)) discard; vec2 q=px/S; vec3 d=dir(px); G g=at(px); vec3 o=wool(g,d); float id=g.id;
   vec2 T=id<.5?vec2(atan(d.x,-d.z),d.y)*3.:id>=21.&&id<22.?g.L.xz*1.3:id==22.||id==22.5?g.L.xy*1.6:id==20.?vec2(atan(g.L.x,g.L.z)*1.3,g.L.y*1.6)*1.3:abs(g.L.z)<.12&&id<20.?g.L.xy+g.L.z:g.L.xy; T*=1.25;
   // the mat of wool: lumps, then long fibres over them, light and dark
-  float lump=fb(T*9.+3.); o*=.80+.36*lump; bool bead=id==3.2||id==24.||id==3.5||id==23.5; float k=bead?0.:id<.5?.6:1.; float fw=min(length(fwidth(T)),.02);
+  float lump=fb(T*9.+3.); o*=.80+.36*lump; bool bead=id==3.2||id==24.||id==3.5||id==23.5; bool skin=id<2.&&id>.5||id==9.||id>=11.&&id<11.9||id==12.5; float k=bead?0.:id<.5?.6:skin?.42:id==3.?.5:1.; float fw=min(length(fwidth(T)),.02);
   for(int i=0;i<5;i++){ float sc=(i<2?10.:i<4?17.:27.); vec2 e=hair(rot(float(i)*1.3)*T*sc+float(i)*13.7,.050,fw*sc); vec3 tone2=o*mix(.50,1.50,e.y)+.05*step(.55,e.y); o=mix(o,tone2,e.x*k*.80); }
   // stray hairs leave the edge of whatever is nearer
   float far=99.; G z=g; for(int i=0;i<8;i++){ float a=float(i)*.7854+.3, R=(i%2==0?6.:14.)*S; G e=at(px+R*vec2(cos(a),sin(a))); if(e.t<g.t-.10&&e.t<far&&e.id>.5){ far=e.t; z=e; } }

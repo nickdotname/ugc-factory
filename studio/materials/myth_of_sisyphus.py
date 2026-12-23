@@ -30,7 +30,7 @@ def cards(w):
     at = lambda i: w[i][1]
     S = [  # rows of (height, words); the card leaves when the next one starts
         [(150, 'I', 'START'), (190, 'AGAIN,')], [(92, "where", "I'm"), (150, 'STARTING'), (190, 'OFF,')],
-        [(92, "It's", 'like'), (230, '6:50')], [(92, 'and', "I'm", 'already'), (190, 'CROSSED,')],
+        [(122, "It's", 'like'), (230, '6:50')], [(120, 'and', "I'm", 'already'), (190, 'CROSSED,')],
         [(92, 'Need', 'a'), (150, 'TWO', 'PIECER')], [(92, 'and', 'a'), (170, 'MOLOTOV,')],
         [(92, 'Get', 'to'), (230, 'NOON,')], [(84, 'tweaking', "'bout", 'some'), (150, 'GOLLY'), (150, 'GOSH,')],
         [(92, 'And', 'the'), (150, 'ROOM'), (170, 'HEAT')], [(92, 'is', '#$@!ing'), (150, 'HELLISH'), (190, 'HOT,')],
