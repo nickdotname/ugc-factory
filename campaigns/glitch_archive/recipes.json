@@ -122,6 +122,18 @@
     "14",
     "18"
    ]
+  },
+  "bytes": {
+   "photo": [
+    "blue_marble",
+    "earthrise",
+    "great_wave",
+    "irises",
+    "scream",
+    "wheat_cypresses",
+    "starry_night",
+    "water_lilies"
+   ]
   }
  },
  "nightly": [
@@ -3030,6 +3042,147 @@
     "touch:door"
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_touch_709344.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "touch",
+   "seed": 709344,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "t0": 103.314,
+    "t1": 122.814
+   },
+   "knobs": {
+    "clip": "chalk",
+    "storm": "18",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "touch:chalk"
+   ],
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_bytes_632977.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "bytes",
+   "seed": 632977,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "t0": 119.86,
+    "t1": 133.2,
+    "photo": "scream",
+    "title": "The Scream",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 398764,
+    "edits": [
+     [
+      207888,
+      217,
+      110
+     ],
+     [
+      295670,
+      36,
+      142
+     ],
+     [
+      157250,
+      68,
+      40
+     ],
+     [
+      248153,
+      31,
+      23
+     ],
+     [
+      134651,
+      2,
+      82
+     ],
+     [
+      209770,
+      170,
+      36
+     ],
+     [
+      93466,
+      128,
+      183
+     ],
+     [
+      181636,
+      94,
+      138
+     ],
+     [
+      257380,
+      119,
+      13
+     ],
+     [
+      71257,
+      190,
+      179
+     ],
+     [
+      143408,
+      11,
+      230
+     ],
+     [
+      36570,
+      84,
+      39
+     ],
+     [
+      114130,
+      176,
+      95
+     ],
+     [
+      199163,
+      72,
+      154
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "scream",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -3078,6 +3231,18 @@
    "storm": {
     "14": 1.0,
     "18": 2.0
+   }
+  },
+  "bytes": {
+   "photo": {
+    "blue_marble": 4.0,
+    "earthrise": 0.0,
+    "great_wave": 5.0,
+    "irises": 3.0,
+    "scream": 4.0,
+    "wheat_cypresses": 3.0,
+    "starry_night": 3.0,
+    "water_lilies": 2.0
    }
   }
  },
@@ -3189,12 +3354,23 @@
   },
   "touch": {
    "clip": [
-    "door",
     "chalk"
    ],
    "storm": [
     "14",
     "18"
+   ]
+  },
+  "bytes": {
+   "photo": [
+    "blue_marble",
+    "earthrise",
+    "great_wave",
+    "irises",
+    "scream",
+    "wheat_cypresses",
+    "starry_night",
+    "water_lilies"
    ]
   }
  }

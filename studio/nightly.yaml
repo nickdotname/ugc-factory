@@ -65,7 +65,7 @@ targets:
     # 2026-12-21: `look: zoom` (every part alone in turn, its track opening over the screen, the full song only at the end)
     # waits for Dylan's eye: today's look only until then.
     mix: {pictures: {'0.0': 1}, look: {tracks: 1}}
-    per_night: 1               # 2026-12-06 review: dylancantor23 median 38 (trial reels); ~1 automated a day, Dylan adds filmed posts. 3 until 12-06, 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
+    per_night: 0               # 0 since 2026-12-23: its slot is songcity's (112 views, 69% skipped). Was 1: 2026-12-06 review: dylancantor23 median 38 (trial reels); ~1 automated a day, Dylan adds filmed posts. 3 until 12-06, 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
     join: 14                # glue neighbouring sections into videos up to this many seconds (45 until 2026-11-29)
   # close__quarters, 2026-11-24: the band's own dance footage is what has worked (two hand-posted dance videos: 169 and
   # 346 views, 5-6 s watched, 21 shares on one) and the desktop lyric videos have not (median 76 views, 2.9 s, n=27).
@@ -126,8 +126,8 @@ targets:
     per_night: 1
     join: 20                # it takes its own 15-25 s of whole bars from where the stretch starts
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/gags_video.py, verses in studio/gags.json): a verse as staged cartoon jokes, one a
-    style: gags               # phrase. Dylan: "this type of content should be on close quarters and I can keep the DAW stuff". Each verse posts once.
-    per_night: 1
+    style: gags               # phrase. Each verse posts once. 0 on this page since 2026-12-23 (Dylan: "I kinda would rather them be up on an
+    per_night: 0              # account (not trial reels) but not close quarters"): the films wait for their own page (studio/gags.json)
     trial: true
     join: 20
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/clones_video.py): the band's dance footage on the breakdown's structure:
@@ -139,7 +139,7 @@ targets:
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/rhymes_video.py): a verse on one page, every rhyme struck in the colour
     style: rhymes             # of its sound, the rhyme scheme left standing at the end. Seven verses, six songs.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
-    per_night: 1
+    per_night: 0              # 2026-12-23: with the lyric films, to their own page
     join: 20
     trial: true
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
@@ -270,6 +270,12 @@ targets:
     # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
     # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
     per_night: 0
+    join: 20
+    trial: true
+  - campaign: cq_producer   # dylancantor23, 2026-12-22 (studio/songcity_video.py): the song's Ableton session as a city: a building a track,
+    style: songcity           # a window a hit, its quarters lit as their parts come in, one lap, loops. Songs with project_hits.json only.
+    paused: false             # live 2026-12-23: Dylan saw Talk as a city and said it is fine to post. It has `producer`'s slot
+    per_night: 1              # one: ~11 minutes on a runner, the stems separated first
     join: 20
     trial: true
   - campaign: cq_producer   # dylancantor23, 2026-12-16 (review of the trial reels): the breakdown here too. The page's producer
@@ -1120,8 +1126,11 @@ targets:
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
-    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"). Two questions so far, so sand and blocks take turns
-    experiment: true           # until pond and dominoes are drawn (studio/doubling/questions.py)
+    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): sand and blocks take turns
+    experiment: true
+    # 2026-12-23: pond and dominoes are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
+    # HELD in studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
+    retire: {question: [pond, dominoes]}
     per_night: 1
     join: 24
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the

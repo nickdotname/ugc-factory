@@ -7,7 +7,7 @@ the viewer, a quiet moment, and the opening fact again as the way back. Research
 
 House rules for a new one: the fact is true and has its source here. The turn is a scene with an object in it (a curtain, a cereal
 aisle, a stapler), never a feeling named. No line that would look right on a poster, no advice, no "you've got this". Nothing about
-harming oneself. No asks. Half of them should be a bit funny. Read it out loud: if a friend would not say it, cut it."""
+harming oneself. No asks. Half of them should be a bit funny. None for the four notes pages (Dylan, 2026-12-23). Read it out loud: if a friend would not say it, cut it."""
 
 S = {
     'sun': dict(page='psy_station', look='sun', tint='amber', voice='am_michael',
@@ -93,31 +93,6 @@ S = {
                ('turn', "It's the size of a grain of rice. It says hey.", 1.0, 1.4),
                ('back', 'Blue writes back in four seconds. Finally. I still have your toaster.', 1.05, .4),
                ('back', 'Twenty-eight to go.', 1.0, .25)]),
-    # the notes pages: silent, typed on the page's own card, so `lines` are the rows of a note and nobody reads them out
-    'crab': dict(page='notes_her', look=None, tint='pink', voice=None,
-        fact='hermit crabs wait beside a shell that is too big, queue from largest to smallest, and all swap within seconds of the biggest one moving',
-        src=[('Rotjan, Chabot & Lewis 2010, Behavioral Ecology 21:639', 'https://now.tufts.edu/2010/04/26/social-networking-helps-hermit-crabs-find-homes')],
-        lines=[('fact', "when a hermit crab finds a shell that's too big it waits next to it", 1, 0), ('fact', 'more crabs show up. they line up biggest to smallest', 1, 0),
-               ('fact', 'then the biggest one moves in and they all move, in seconds', 1, 0), ('turn', "my lease is up in august and i've asked nine people", 1, 1.2),
-               ('back', 'so somewhere there is a girl looking at a bigger apartment', 1, 0), ('back', 'and i am standing right behind her', 1, 0)]),
-    'concrete': dict(page='notes_him', look=None, tint='grey', voice=None,
-        fact='concrete left outdoors went on gaining strength over decades in the Wisconsin century tests (pieces kept dry indoors lost some)',
-        src=[('University of Wisconsin 100-year study', 'https://engineering.wisc.edu/news/century-in-the-making-tests-conclude-long-running-concrete-experiments')],
-        lines=[('fact', 'concrete left outside keeps getting stronger for decades', 1, 0), ('fact', 'so the driveway i ate it on in 2014 is better at it now', 1, 0),
-               ('turn', 'meanwhile i have a knee that knows when it is going to rain', 1, 1.2), ('back', 'went back saturday. same driveway', 1, 0),
-               ('back', 'it had twelve years to train', 1, 0), ('back', 'landed it', 1, 0)]),
-    'octopus': dict(page='notes_date', look=None, tint='violet', voice=None,
-        fact="an octopus has three hearts; they stop for a few moments when it swims, and it generally prefers to crawl",
-        src=[('Live Science, how many hearts does an octopus have', 'https://www.livescience.com/how-many-hearts-does-an-octopus-have')],
-        lines=[('fact', 'an octopus has three hearts and they stop for a second when it swims', 1, 0), ('fact', 'so mostly it walks', 1, 0),
-               ('turn', "he said he'd call when he landed. he has now landed in four cities", 1, 1.2),
-               ('back', 'anyway i walked home', 1, 0), ('back', 'all my hearts are fine', 1, 0), ('back', 'i have one', 1, 0)]),
-    'pitch': dict(page='notes_college', look=None, tint='tar', voice=None,
-        fact='the Queensland pitch drop has dripped nine times since 1938; John Mainstone looked after it for five decades, stepped out for a drink in 1988 and never saw one fall',
-        src=[('Pitch drop experiment', 'https://en.wikipedia.org/wiki/Pitch_drop_experiment'), ('Nature news blog, 2013', 'https://blogs.nature.com/blog/pitch-drop-custodian-dies-without-witnessing-a-drop-fall/')],
-        lines=[('fact', 'there is a funnel of tar in australia that drips about once every ten years', 1, 0), ('fact', 'a man looked after it for fifty years. he missed one because he went to get a drink', 1, 0),
-               ('turn', "i've had this essay open since the 4th", 1, 0), ('turn', "it's one sentence. the sentence is my name", 1, 1.2),
-               ('back', 'but it has dripped nine times. nobody saw and it still dripped', 1, 0), ('back', 'so i am going to get a drink', 1, 0)]),
 }
 DRAWN = [k for k, s in S.items() if s['look']]
 
