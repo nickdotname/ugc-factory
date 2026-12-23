@@ -91,7 +91,7 @@ E[2] = [
      ("So, they can keep the room?", dict(cam='two', cast=DUO('hopeful', 'hopeful'), set='coral', hold=.1)),
      ("No.", dict(dm=_T2 + [('l', 'best day of my life', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 0)], hold=.35))],
     [("So that's day two.", dict(cam='two', cast=DUO('slump', 'slump'))),
-     ("Still {n} followers. Negative six hundred and fifty dollars. And twelve new fans,", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$650;MONEY;#e8503a|12;NEW FANS;#5fae52', cues=['still', 'negative', 'new'])),
+     ("Still {n} followers. Negative six hundred and fifty dollars. And twelve new fans,", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$650;MONEY;#e8503a|12;NEW FANS;#5fae52', cues=['still', 'negative', 'twelve#2'])),
      ("who are all dogs.", dict(cam='dogs', prop='dogs:', set='sea', hold=.45))],
     [("Tomorrow, they get one move.", dict(cam='two', cast=DUO('talk', 'arms'))),
      ("A, start a choir with twelve dogs.", dict(cam='choirV', prop='choir:', vote='A')),

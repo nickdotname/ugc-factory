@@ -44,9 +44,10 @@ def test_every_cue_is_a_word_of_its_line(day):
         cues += x.get("cues", []) + [c for _, _, c in x.get("dm", [])] + ([x["count"]] if "count" in x else [])
         for c in cues:
             if isinstance(c, str):
-                assert KEY(c) in said, (line, c)
+                word, _, nth = c.partition("#")
+                assert KEY(word) in said, (line, c)
                 spoken = [KEY(w) for w in SAY(line).replace("-", " ").split()]
-                assert c == "{n}" or spoken.count(KEY(c)) == 1, ("said twice: the first one would set it off", line, c)
+                assert c == "{n}" or spoken.count(KEY(word)) == int(nth or 1), ("said twice: word#2 is the second time", line, c)
 
 
 @pytest.mark.parametrize("day", sorted(EP.E))
