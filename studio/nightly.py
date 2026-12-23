@@ -205,6 +205,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
 VISUAL['under'] = 'under_video.py'; VISUAL['people'] = 'people_video.py'      # earth.data.live in 3D (2026-12-22): earthquakes at their true depth; where half of a country lives
 VISUAL['corner'] = 'corner_video.py'; VISUAL['claw'] = 'claw_video.py'      # 2026-12-22 (studio/suspense_video.py): will it hit the corner (nostalgia) / will it hold on (retro arcade)
+VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}      # nyc.daily.aesthetic (2026-12-22, paused until Dylan has seen the sample): a whole subway line in 20 seconds, held at one stop with the song
 VISUAL['nycdata'] = 'nycdata_video.py'      # nyc.daily.aesthetic (2026-12-22): the city's own records as towers on a night map, or every subway train
 VISUAL['places'] = 'places_video.py'      # sonic.dancer (2026-12-22): the same song from a phone, a car outside, next door, a club bathroom, earbuds, under water, the studio
 VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
@@ -366,6 +367,13 @@ def gags_ok(slug, past):
     """A song with a live verse in studio/gags.json that the page has not shown: a verse is staged by hand and is one film."""
     with open(os.path.join(HERE, 'gags.json'), encoding='utf-8') as fh: vs = json.load(fh).get(slug) or []
     return any(v.get('live') and '%s/%s' % (slug, v['key']) not in gags_shown(past) for v in vs)
+
+
+def held_ok(slug, past):
+    """`held` is Subway Maintenance only, and each night in held_video.NIGHTS is one film: nothing once every one has been made."""
+    if slug != 'subway-maintenance': return False
+    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: nights = set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
+    return bool(nights - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
 
 
 def penletter_ok(slug, past):
@@ -781,6 +789,7 @@ OWN_CREDIT = {'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college
 # 2026-12-22, read off the published videos: the band also sat on stopit's red outline (the thing you pause on), the full vessel of the
 # pour, the last combed pattern of a sand dish and the finished picture of tinycode. All of these can name the song themselves (the
 # `credit` knob, studio/credit.py), and the caption and first comment always do.
+OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
 OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost'}
 
 
@@ -1050,6 +1059,7 @@ def run_target(t):
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
+        if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
         if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
         if style in ('clones', 'rhymes') and not band_ok(style, sd): print('   skip %s for %s: nothing of it can be cut' % (slug, style)); continue
         if style == 'breakdown' and not breakdown_ok(sd): print('   skip %s for breakdown: no stretch where the drums and the bass both play alone' % slug); continue
