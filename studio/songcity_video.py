@@ -62,33 +62,38 @@ def shape(spb):
     bar = 4 * spb; last = max(3, min(5, int(round(20.0 / bar)) - 7)); return [1, 2, 2, 2, last]
 
 
-def choose(song_dir, want):
+def choose(song_dir, want, rng=None):
     """The first bar (of the project) for the video: near nightly's stretch, where every part named on screen really
     plays (its stem is up, breakdown_video.playing) and its quarter has hits to show."""
     import breakdown_video as B, soundfile as sf
     P, trs = tracks(song_dir); spb = 60.0 / P['tempo']; a, off = P.get('scale', 1.0), P['offset_sec']; bar = 4 * spb * a
     s0 = float(_json(os.path.join(song_dir, 'song.json')).get('stems_start_sec') or 0); lv = B.levels(song_dir)
-    dur = sf.info(os.path.join(song_dir, 'master.ogg')).duration; sh = shape(spb); n = sum(sh); best = None
-    count = lambda q, b0, b1: sum(1 for t in trs if t['q'] == q for h in t['hits'] if b0 * 4 <= h[0] < b1 * 4)
+    dur = sf.info(os.path.join(song_dir, 'master.ogg')).duration; sh = shape(spb); n = sum(sh); found = []
+    def shown(q, b0, b1):                                        # the quarter's tracks with two hits or more in its own bars, and all its hits there
+        c = [sum(1 for h in t['hits'] if b0 * 4 <= h[0] < b1 * 4) for t in trs if t['q'] == q]; return sum(1 for x in c if x >= 2), sum(c)
     for b in range(int(math.ceil(-off / bar)), int((dur - off) / bar) - n):
         T = lambda k: off + (b + k) * bar
         if T(0) < 0 or T(n) > dur - 0.4: continue
-        parts = []; k = sh[0]
+        parts = []; k = sh[0]; full = 0
         for q, m in zip(('DRUMS', 'BASS', 'MELODY'), sh[1:4]):
-            if B.playing(lv, STEM[q], T(k), T(k + m), s0) and count(q, b + k, b + k + m) >= 3: parts.append(q)
+            if B.playing(lv, STEM[q], T(k), T(k + m), s0):
+                on, hits = shown(q, b + k, b + k + m)
+                if on >= 2 and hits >= 4 * m: parts.append(q); full += min(on, 6)
             k += m
         if 'DRUMS' not in parts or len(parts) < 2 or not B.playing(lv, 'Drums', T(0), T(n), s0): continue
         lit = sum(1 for t in trs if any(b * 4 <= h[0] < (b + n) * 4 for h in t['hits']))
-        score = 3.0 * len(parts) + 6.0 * lit / len(trs) - abs(T(0) - want) / 25.0 + (1.5 if B.playing(lv, 'Vocals', T(7), T(n), s0) else 0)
-        if best is None or score > best[0]: best = (score, b, parts)
-    return best and best[1:]
+        score = 3.0 * len(parts) + 0.35 * full + 6.0 * lit / len(trs) - abs(T(0) - want) / 25.0 + (1.5 if B.playing(lv, 'Vocals', T(7), T(n), s0) else 0)
+        found.append((score, b, parts))
+    if not found: return None
+    top = max(f[0] for f in found); good = [f for f in found if f[0] >= top - 1.2]      # the good stretches of a song: the seed takes one, so a song's second video is another stretch
+    return (rng.choice(good) if rng else max(good, key=lambda f: f[0]))[1:]
 
 
 def plan(song_dir, seed, want):
     r = random.Random(seed * 7919 + 211); song = _json(os.path.join(song_dir, 'song.json'))
     sky = K.pick('sky', SKIES, r); lap = K.pick('lap', ['left', 'right'], r); ask = K.pick('ask', list(ASKS), r)
     if not os.path.exists(os.path.join(song_dir, 'project_hits.json')): return None
-    got = choose(song_dir, want)
+    got = choose(song_dir, want, r)
     if not got: return None
     b0, parts = got; P, trs = tracks(song_dir); spb = 60.0 / P['tempo']; a, off = P.get('scale', 1.0), P['offset_sec']; bar = 4 * spb * a
     full, d, bs, sy, last = shape(spb); lens = dict(DRUMS=d, BASS=bs, MELODY=sy)

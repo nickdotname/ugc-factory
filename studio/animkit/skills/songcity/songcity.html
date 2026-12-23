@@ -36,7 +36,7 @@ const back = (t) => { t = clamp(t, 0, 1); return 1 + 2.7 * Math.pow(t - 1, 3) + 
 
 const SKY = {
   night: { top: 0x070a24, mid: 0x2a1c5e, low: 0xb0407e, fog: 0x3a2160, wall: 0x232a52, rim: 0x8a6cff, ground: 0x0b0d20, sun: 0xf4ecff, sy: .52, sr: .055, stars: 1, snow: 0, q: { DRUMS: 0xff5a2c, BASS: 0x1fc8ff, MELODY: 0xff4fc4, '': 0xffd27a } },
-  gold: { top: 0x274a86, mid: 0xd9776a, low: 0xffc06a, fog: 0xc9705c, wall: 0x54395c, rim: 0xffb36b, ground: 0x2a1c30, sun: 0xfff0c0, sy: .13, sr: .11, stars: .15, snow: 0, q: { DRUMS: 0xff4a3a, BASS: 0x2fe0e8, MELODY: 0xc77bff, '': 0xffe39a } },
+  gold: { top: 0x274a86, mid: 0xd9776a, low: 0xffc06a, fog: 0xb0608c, wall: 0x3f3568, rim: 0xffb36b, ground: 0x1c1430, sun: 0xfff0c0, sy: .13, sr: .11, stars: .15, snow: 0, q: { DRUMS: 0xff4a3a, BASS: 0x2fe0e8, MELODY: 0xc77bff, '': 0xffe39a } },
   snow: { top: 0x0b2350, mid: 0x2f68a8, low: 0xa9d6ee, fog: 0x4f86b6, wall: 0x2c4a74, rim: 0xcdeeff, ground: 0x9fc3e0, sun: 0xffffff, sy: .4, sr: .045, stars: .5, snow: 1, q: { DRUMS: 0xff6a3c, BASS: 0x38f0c0, MELODY: 0xff6fae, '': 0xffd98c } },
 }[S.sky] || {};
 const C = (h) => new THREE.Color(h), QC = (q) => C(SKY.q[q] || SKY.q['']);
@@ -92,7 +92,7 @@ function facades(mirror) {
           if (u > 0. && u < 16. && v > 0. && v < NB) {
             vec2 id2 = floor(vec2(u, v)), g = fract(vec2(u, v)); vec4 d = texture2D(uHits, vec2((id2.x + .5) / 16., (id * NB + id2.y + .5) / ROWS));
             float pane = box(g, vec2(.10, .20), vec2(.90, .86), fw * .6 + .01); float line = 1. - smoothstep(.0, .06 + fw.y, abs(g.y - .04)); c = mix(c, wall * .62, line * .8);
-            if (d.x >= 0.) { float dt = uT - d.x, was = step(0., dt), full = 1. - step(FULL, uB), lit = max(was, full) * live, fl = was * exp(-dt * 6.5) * live; vec3 warm = mix(vCol, vec3(1.), .16);
+            if (d.x >= 0.) { float dt = uT - d.x, was = step(0., dt), full = 1. - step(FULL, uB), lit = max(was, full) * live, fl = was * exp(-max(dt, 0.) * 6.5) * live; vec3 warm = mix(vCol, vec3(1.), .16);
               c = mix(c, uWall * .34 + vCol * (.05 + .20 * live), pane); c += pane * warm * (lit * (.55 + .30 * d.y) + fl * (1.7 + 2.0 * d.y) + live * vHot * .32); c += (1. - pane) * vCol * fl * .30; }
             else c = mix(c, wall * .80, pane * .55);
             float now = step(FULL, uB) * live * (1. - smoothstep(.0, .5, abs(v - floor(uB) - .5) - .42)); c += vCol * (now * (.10 + .35 * vHot) + live * vHot * .10);
@@ -102,7 +102,13 @@ function facades(mirror) {
           float crown = smoothstep(H - .75, H - .65, y) * (1. - smoothstep(H - .30, H - .2, y)); c += vCol * crown * live * (.55 + 2.2 * vHot);
           c += uRim * .10 * pow(clamp(1. - abs(dot(normalize(cameraPosition - vW), n)), 0., 1.), 3.); c += vCol * edge * 1.6;
           c *= mix(.72, 1., smoothstep(0., 5., y)); if (uSnow > .5) c = mix(c, vec3(.75, .88, 1.) * .8, smoothstep(H - .22, H - .1, y));
-        } else { c = uWall * .42 + vCol * .10 * live * (1. + 3. * vHot); vec2 q = abs(vP.xz) - vSize.xz * .5 + .3; float e = 1. - smoothstep(.0, .14, abs(max(q.x, q.y))); c += vCol * e * live * (.8 + 1.5 * vHot); if (uSnow > .5) c = mix(c, vec3(.70, .85, 1.) * .62, .8); }
+        } else {
+          // the roof: sixteen pads, the bar that is playing now, four to a beat; a pad flashes when its hit is heard
+          c = uWall * .34 + vCol * .07 * live * (1. + 4. * vHot); if (uSnow > .5) c = mix(c, vec3(.62, .78, .95) * .60, .75);
+          vec2 q = abs(vP.xz) - vSize.xz * .5 + .28; float e = 1. - smoothstep(.0, .16, abs(max(q.x, q.y))); c += vCol * e * live * (.9 + 1.6 * vHot);
+          vec2 g = (vP.xz / (vSize.xz - 1.7) + .5) * 4., fw = fwidth(g) + .01; if (vN.y > .5 && g.x > 0. && g.x < 4. && g.y > 0. && g.y < 4.) {
+            vec2 k = floor(g); float st = k.y * 4. + k.x, fl = min(floor(uB), NB - 1.); vec4 d = texture2D(uHits, vec2((st + .5) / 16., (id * NB + fl + .5) / ROWS)); float pad = box(fract(g), vec2(.09), vec2(.91), fw);
+            c = mix(c, uWall * .16, pad * .8); if (d.x >= 0.) { float dt = uT - d.x, was = step(0., dt); c += pad * mix(vCol, vec3(1.), .22 * was) * live * (.16 + was * (.42 + 2.3 * exp(-max(dt, 0.) * 7.) * (.5 + .5 * d.y))); } } }
         c = fogged(c, max(vD, 0.), vW.y); if (uM > .5) c *= .62 * exp(vW.y * .05); gl_FragColor = vec4(clamp(c, 0., 6.), 1.); }` });
   const m = new THREE.InstancedMesh(geo, mat, nb); m.frustumCulled = false; scene.add(m); const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = V(0, 1, 0), K = V(1, 1, 1), p = V(0, 0, 0);
   return (hot, jump) => { B.forEach((b, i) => { Q.setFromAxisAngle(Y, b.rot); const j = 1 + .055 * jump[i]; K.set(b.wid * (1 - .018 * jump[i]), b.h * j * (mirror ? -1 : 1), b.dep * (1 - .018 * jump[i])); M4.compose(p.set(b.pos.x, 0, b.pos.z), Q, K); m.setMatrixAt(i, M4); aHot.array[i] = hot[i]; }); m.instanceMatrix.needsUpdate = true; aHot.needsUpdate = true; };
@@ -114,10 +120,10 @@ const draw1 = facades(false), draw2 = facades(true);
   vertexShader: 'varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z = gl_Position.w * .9999; }',
   fragmentShader: `uniform vec3 a, b, c, s, sd; uniform float sr, st, uKick, uT; varying vec3 d; float h3(vec3 p){ return fract(sin(dot(p, vec3(12.9, 78.2, 37.7))) * 43758.5); }
     float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); float A = h3(vec3(i, 1.)), B = h3(vec3(i + vec2(1, 0), 1.)), C2 = h3(vec3(i + vec2(0, 1), 1.)), D = h3(vec3(i + 1., 1.)); return mix(mix(A, B, f.x), mix(C2, D, f.x), f.y); }
-    void main(){ vec3 e = normalize(d); float y = max(e.y, 0.); vec3 k = mix(c, b, smoothstep(0., .22, y)); k = mix(k, a, smoothstep(.14, .72, y)); k *= .74 + .10 * uKick * exp(-y * 5.);
+    void main(){ vec3 e = normalize(d); float under = step(e.y, 0.); e.y = abs(e.y); float y = e.y; vec3 k = mix(c, b, smoothstep(0., .22, y)); k = mix(k, a, smoothstep(.14, .72, y)); k *= .74 + .10 * uKick * exp(-y * 5.);
       vec2 q = e.xz / (y + .16); float cl = n2(q * 1.3 + uT * .03) * .55 + n2(q * 3.1 - uT * .02) * .3 + n2(q * 7.) * .15; k = mix(k, mix(c, s, .25) * .95, smoothstep(.52, .86, cl) * .42 * smoothstep(.03, .2, y));
       float m = distance(e, sd); k += s * (1. - smoothstep(sr, sr + .006, m)) * 1.15 + s * .30 * exp(-m * 6.); vec3 g = floor(e * 150.); float r = h3(g); k += vec3(1.) * st * step(.9965, r) * smoothstep(.1, .35, y) * (.4 + .6 * h3(g + 3.)) * (1. - smoothstep(.2, .7, length(fract(e * 150.) - .5)));
-      gl_FragColor = vec4(k, 1.); }` }))); }
+      gl_FragColor = vec4(k * mix(1., .34, under), 1.); }` }))); }
 const quarters = [0, 1, 2].map((i) => S.stages[i] ? { a0: angleOfBar(S.stages[i].bar), a1: angleOfBar(S.stages[i + 1] ? S.stages[i + 1].bar : AB), c: QC(S.stages[i].q), on: S.stages[i].bar } : { a0: 9, a1: 9, c: C(0), on: 99 });
 { const g = new THREE.PlaneGeometry(700, 700); g.rotateX(-Math.PI / 2); scene.add(new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, uniforms: Object.assign({ base: { value: C(SKY.ground) }, qa: { value: quarters.map((q) => new THREE.Vector4(q.a0, q.a1, q.on, 0)) }, qc: { value: quarters.map((q) => V(q.c.r, q.c.g, q.c.b)) }, rest: { value: QC('') }, uSnow: { value: SKY.snow } }, U),
   vertexShader: 'varying vec3 w; varying float vD; void main(){ w = position; vec4 m = modelViewMatrix * vec4(position, 1.); vD = -m.z; gl_Position = projectionMatrix * m; }',
@@ -162,31 +168,32 @@ const mastC = C(0xffffff), mast = new THREE.Mesh(new THREE.CylinderGeometry(.25,
 const ringsM = [0, 1, 2, 3, 4, 5].map((i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(2.3 - i * .28, .13, 6, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); m.rotation.x = Math.PI / 2; m.position.y = 6 + i * 5; scene.add(m); return m; });
 const beamG = new THREE.CylinderGeometry(7, .5, 90, 24, 1, true), beam = new THREE.Mesh(beamG, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { k: { value: 0 }, c: { value: QC('') } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform float k; uniform vec3 c; varying vec2 u; void main(){ gl_FragColor = vec4(c * k * pow(clamp(1. - u.y, 0., 1.), 1.6) * .34, 1.); }' })); beam.position.y = 34 + 45; scene.add(beam);
 const wordCache = {}; function wordTex(t) { if (wordCache[t]) return wordCache[t]; const c = document.createElement('canvas'); c.width = 1024; c.height = 300; const g = c.getContext('2d'); let s = 230; g.font = `800 ${s}px Montserrat`; const mw = g.measureText(t).width; if (mw > 940) { s *= 940 / mw; g.font = `800 ${s}px Montserrat`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = s * .13; g.strokeStyle = 'rgba(8,6,26,.92)'; g.strokeText(t, 512, 150); g.fillStyle = '#fff'; g.fillText(t, 512, 150); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; return wordCache[t] = x; }
-const word = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, map: wordTex(' ') })); word.material.color.setScalar(.86); word.renderOrder = 9; scene.add(word);
+const word = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, map: wordTex(' ') })); word.material.color.setScalar(.72); word.renderOrder = 9; scene.add(word);
 
 // ---------------------------------------------------------------- the camera: down out of the sky, a lap of the road, back up to where it began
 const AIR0 = -.62, span = (TAU + AIR0 - ARC), airA = (b) => b < F ? AIR0 + (0 - AIR0) * soft(0, F, b) * .0 + (-AIR0) * Math.pow(b / F, 1.6) : ARC + span * (() => { const u = (b - AB) / (NB - AB); return u * .55 + .45 * (1 - Math.pow(1 - u, 1.6)); })();
 function cam(b) {
-  const drive = b >= F && b < AB, a = drive ? angleOfBar(b) : airA(b); const up = b < F ? 1 - soft(0, F * .96, b) : soft(AB + .25, AB + 1.75, b);
+  const drive = b >= F && b < AB, a = drive ? angleOfBar(b) : airA(b); 
   const sway = Math.sin(b * Math.PI * .5) * 1.9 * (drive ? smooth(0, .4, b - F) * smooth(0, .4, AB - b) : 0), hgt = 4.6 + 1.9 * Math.sin((b - F) * Math.PI * .5 - .7) * (drive ? smooth(0, .4, b - F) * smooth(0, .4, AB - b) : 0);
   const near = P(R + sway, a, hgt), ahead = .43, look0 = P(R + sway * .2 - 1.2, a + ahead, hgt + 3.1);
-  const wide = b < F ? 0 : smooth(AB + 1, NB, b), air = P(73, a, 64), look1 = V(0, 8, 0); const p = near.clone().lerp(air, up), l = look0.clone().lerp(look1, soft(0, 1, clamp(up * 1.35, 0, 1)));
-  const bank = drive ? -.055 * DIR - .05 * DIR * Math.cos(b * Math.PI * .5) : -.05 * DIR * (1 - up); return { p, l, bank, up, a, fov: lerp(74, 58, up) };
+  const k = b < F ? 1 - soft(0, F * .62, b) : soft(AB + .95, AB + 2.35, b), hi = b < F ? 1 - soft(.08 * F, F * .97, b) : soft(AB + .2, AB + 1.9, b), rad = lerp(R + sway, 62, k), p = P(rad, a, lerp(hgt, 94, hi));
+  const l = look0.clone().lerp(V(0, 4, 0), soft(0, 1, clamp(hi * 1.2, 0, 1)));
+  const bank = drive ? -.055 * DIR - .05 * DIR * Math.cos(b * Math.PI * .5) : -.05 * DIR * (1 - hi); return { p, l, bank, up: hi, a, fov: lerp(74, 63, hi) };
 }
 const WORDS = S.words || [], TIPS = ['every window is a hit', 'every floor is a bar', 'the signs are the real track names'];
 function renderAt(t) {
   t = clamp(t, 0, S.dur - 1e-3); const f = clamp(Math.round(t * 30), 0, N - 1), b = t / BAR, k = S.kick[f] || 0; U.uT.value = t; U.uB.value = b; const heardKick = (b < F || b >= S.stages[0].bar) ? k : 0; U.uKick.value = heardKick;
   const hot = [], jump = []; B.forEach((x) => { const live = b < F || b >= x.on; let last = -1; for (const q of x.times) { if (q <= t + .004) last = q; else break; } const e = live && last >= 0 ? Math.exp(-(t - last) * 9) * (.45 + .55 * (x.str[last] || 0)) : 0; hot.push(e); jump.push((/kick|snare|drums|bass/.test(x.role) ? 1 : .5) * e); x.sign.material.color.setScalar(live ? .82 + .5 * e : .34); }); draw1(hot, jump); draw2(hot, jump); shafts(hot);
   const c = cam(b), sh = heardKick * .1 * (1 - c.up); camera.position.copy(c.p); camera.position.y += sh; camera.fov = c.fov - 2.2 * heardKick * (1 - c.up) - .8 * heardKick; camera.up.set(0, 1, 0); camera.lookAt(c.l); camera.rotateZ(c.bank); camera.updateProjectionMatrix(); if (flakes) flakes.material.uniforms.cp.value.copy(camera.position);
-  U.uFogD.value = lerp(.0105, .0042, c.up); cars.draw(t, c.a, 1 - c.up);
+  U.uFogD.value = lerp(.0105, .0022, c.up); cars.draw(t, c.a, 1 - c.up);
   gates.forEach((g) => { const d = b - g.b, pass = d >= 0 ? Math.exp(-d * 5) : 0, on = b < F ? .8 : d > -1.6 ? 1 : .35; g.mat.color.copy(g.c).multiplyScalar(on * (.9 + 2.2 * pass)); g.pl.material.color.setScalar(on * (.95 + .8 * pass)); });
   const vo = (b < F || b >= AB) ? S.voice[f] || 0 : 0; beam.material.uniforms.k.value = .15 + 1.25 * vo; ringsM.forEach((m, i) => m.material.color.copy(QC('')).multiplyScalar(vo > i / 6 ? .5 + 1.3 * vo : .10));
   let wi = -1; WORDS.forEach((x, i) => { if (x[0] <= t + .03) wi = i; }); const wd = wi >= 0 ? WORDS[wi] : null, nx = WORDS[wi + 1], show = wd && c.up > .25 && t - wd[0] < Math.min(1.3, nx ? nx[0] - wd[0] + .03 : 1.3) && t < S.dur - .12; word.visible = !!show;
-  if (show) { const u = back((t - wd[0]) / .14), s = 40 * (.72 + .28 * u) * smooth(.25, .6, c.up); word.material.map = wordTex(wd[1]); word.scale.set(s, s * 300 / 1024, 1); word.position.set(0, 13, 0); }
+  if (show) { const u = back((t - wd[0]) / .14), s = 52 * (.72 + .28 * u) * smooth(.25, .6, c.up); word.material.map = wordTex(wd[1]); word.scale.set(s, s * 300 / 1024, 1); word.position.set(0, 10, 0); }
   // words on the glass
   const ask = $('ask'), part = $('part'), sub = $('sub'); ask.style.opacity = b < F + .02 ? 1 : 0; ask.textContent = S.ask.join('\n'); if (S.dur - t < .10) ask.style.opacity = 0;
   const st = S.stages.filter((s) => b >= s.bar), i = st.length - 1, all = b >= AB, at0 = all ? AB : i >= 0 ? st[i].bar : 0, u = (b - at0) * BAR, pop = back(u / .22); part.style.opacity = i >= 0 ? 1 : 0; part.style.transform = `scale(${(.8 + .2 * pop).toFixed(3)})`;
-  if (all) { part.textContent = `ALL ${S.tracks} TRACKS`; part.style.color = '#fff'; sub.textContent = `${S.played.toLocaleString('en-US')} hits in ${NB} bars`; } else if (i >= 0) { part.textContent = (i ? '+ ' : '') + st[i].q; part.style.color = hex(QC(st[i].q).lerp(C(0xffffff), .22)); sub.textContent = TIPS[i]; } sub.style.opacity = i >= 0 ? 1 : 0;
+  if (all) { part.textContent = `ALL ${S.tracks} TRACKS`; part.style.color = '#fff'; sub.textContent = `${S.played.toLocaleString('en-US')} hits in ${NB} bars`; } else if (i >= 0) { part.textContent = (i ? '+ ' : '') + st[i].q; part.style.color = hex(QC(st[i].q).lerp(C(0xffffff), .22)); sub.textContent = TIPS[clamp(Math.floor((b - F) / (AB - F) * 3), 0, 2)]; } sub.style.opacity = i >= 0 ? 1 : 0;
   composer.render();
 }
 $('credit').textContent = S.credit;
