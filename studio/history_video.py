@@ -48,6 +48,7 @@ def lay_out(story, per, read):
         for k, w in enumerate(ws): words.append(dict(w=src[k] if len(src) == len(ws) else w[0], t0=round(at + w[1], 3), t1=round(at + w[2], 3), b=i))
         if x.get('dropword'): drop = min((w['t0'] for w in words if w['b'] == i and x['dropword'] in w['w'].upper()), default=a); drop = round(drop / per) * per
         t = at + (ws[-1][2] if ws else d) + .10 + x.get('hold', 0); beats.append(dict(shot=shot, bed=x.get('bed', 'drop'), t0=round(a, 4), say=round(at, 3), text=clean(text)))
+        if x.get('before'): beats[-1]['before'] = x['before']
     dur = math.ceil(round(t / half, 3)) * half; beats[-1]['t1'] = round(dur, 4); return dict(story=story, per=per, drop=round(drop or 0, 4), dur=round(dur, 4), beats=beats, words=words, voices=voices)
 
 
@@ -76,7 +77,9 @@ def bed(plan, song_dir):
     slug = os.path.basename(os.path.normpath(song_dir)); per, D = plan['per'], plan['drop']; at = DROPS[slug]; first = QUIET_UNTIL[slug]; N = int(plan['dur'] * SR) + SR; db, ot = stem(song_dir, ['Drums', 'Bass']), stem(song_dir, ['Other']); dr = stem(song_dir, ['Drums'])
     phrase = 16 * per; out = np.zeros((N, 2)); kick, mid = np.zeros(int(plan['dur'] * FPS) + 2), np.zeros(int(plan['dur'] * FPS) + 2); cut = lambda y, s, n: np.pad(y[max(0, s):max(0, s) + n], ((max(0, -s), 0), (0, 0)))[:n]
     dl = np.abs(low(dr[int(at * SR) - SR:int((at + 40) * SR)], 130)).max(1); top = np.percentile(dl, 99.3)
-    for b in plan['beats']:
+    parts = []
+    for b in plan['beats']: parts += [dict(bed=b['before'], t0=b['t0'], t1=D), dict(bed=b['bed'], t0=D, t1=b['t1'])] if b.get('before') else [b]
+    for b in parts:
         gd, ld, go, lo, k = BEDS[b['bed']]; a, z = int(b['t0'] * SR), int(b['t1'] * SR); n = z - a + int(.03 * SR); rel = b['t0'] - D; groove = at + (rel % phrase if rel < 0 else rel); real = at + rel if at + rel >= first else first + (rel % phrase); src = groove if b['bed'] in ('drop', 'loud', 'far') else real; y = np.zeros((n, 2))
         if gd: q = cut(db, int(groove * SR) - SR // 10, n + SR // 10); q = np.pad(q, ((0, n + SR // 10 - len(q)), (0, 0))); y += gd * (low(q, ld) if ld else q)[SR // 10:]
         if go: q = cut(ot, int(src * SR) - SR // 10, n + SR // 10); q = np.pad(q, ((0, n + SR // 10 - len(q)), (0, 0))); y += go * (low(q, lo) if lo else q)[SR // 10:]

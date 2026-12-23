@@ -196,14 +196,14 @@ def _make(name):
             q = N('TexWave', Scale=1.0, _wave_type='BANDS', _bands_direction='X'); mp = N('Mapping'); mp.inputs['Scale'].default_value = (26, 26, 26); mp.inputs['Rotation'].default_value = (0, 0 if ax[0] else math.pi / 2, .4 * ax[2]); L(loc.outputs['Vector'], mp.inputs['Vector']); L(mp.outputs[0], q.inputs['Vector']); w.append(q.outputs['Fac'])
         h = math_('MAXIMUM', *w); L(times(col, math_('MULTIPLY', remap(h, 0, 1, .74, 1.1), remap(noise(raw, 4), .3, .7, .88, 1.1))), b.inputs['Base Color']); put_('Roughness', .92); put_('Sheen Weight', .45); put_('Sheen Roughness', .4); bump(h, .5, .008)
     elif kind == 'hair': L(times(col, remap(noise(scaled(9, 9, 2), 6), .3, .7, .7, 1.25)), b.inputs['Base Color']); put_('Roughness', .5); put_('Sheen Weight', .3); bump(noise(scaled(14, 14, 1.5), 5), .45, .015)
-    elif kind == 'leather': L(times(col, remap(noise(raw, 9, 5), .3, .7, .7, 1.2)), b.inputs['Base Color']); put_('Roughness', .52); bump(noise(raw, 34, 4), .35, .006)
+    elif kind == 'leather': L(times(col, remap(noise(raw, 9, 5), .3, .7, .7, 1.2)), b.inputs['Base Color']); put_('Roughness', .52); bump(noise(raw, 34, 2), .35, .006)
     elif kind in ('bronze', 'iron', 'gold'):
-        geo = N('NewGeometry'); wear = remap(geo.outputs['Pointiness'], .5, .56, 1.0, 1.45); dirt = remap(noise(raw, 7, 6, .65), .35, .62, .55, 1.0); L(times(col, math_('MULTIPLY', wear, dirt)), b.inputs['Base Color']); put_('Metallic', 1.0)
-        L(remap(noise(raw, 14, 5), .3, .7, .22 if kind != 'iron' else .35, .46), b.inputs['Roughness']); bump(noise(raw, 26, 5), .12, .006)
+        geo = N('NewGeometry'); wear = remap(geo.outputs['Pointiness'], .5, .56, 1.0, 1.45); dirt = remap(noise(raw, 7, 4, .65), .35, .62, .55, 1.0); L(times(col, math_('MULTIPLY', wear, dirt)), b.inputs['Base Color']); put_('Metallic', 1.0)
+        L(remap(noise(raw, 14, 2), .3, .7, .22 if kind != 'iron' else .35, .46), b.inputs['Roughness']); bump(noise(raw, 26, 2), .12, .006)
     elif kind == 'wood':
-        g = noise(scaled(.55, 7, 7), 2.4, 7, .62); fine = noise(scaled(1.5, 40, 40), 2, 3); L(times(col, math_('MULTIPLY', remap(g, .3, .7, .5, 1.3), remap(fine, .3, .7, .82, 1.12))), b.inputs['Base Color']); put_('Roughness', .62); put_('Coat Weight', .08); bump(math_('ADD', g, math_('MULTIPLY', fine, .4)), .5, .02)
-    elif kind == 'stone': g = noise(raw, 2.6, 8, .62); L(times(col, remap(g, .3, .7, .72, 1.18)), b.inputs['Base Color']); put_('Roughness', .9); bump(math_('ADD', g, math_('MULTIPLY', noise(raw, 14, 5), .5)), .55, .05)
-    elif kind == 'sand': g = noise(raw, .7, 8, .62); L(times(col, remap(g, .3, .7, .78, 1.15)), b.inputs['Base Color']); put_('Roughness', .95); bump(math_('ADD', noise(raw, 3, 8, .6), math_('MULTIPLY', noise(raw, 40, 3), .25)), .5, .08)
+        g = noise(scaled(.55, 7, 7), 2.4, 4, .62); fine = noise(scaled(1.5, 40, 40), 2, 1); L(times(col, math_('MULTIPLY', remap(g, .3, .7, .5, 1.3), remap(fine, .3, .7, .82, 1.12))), b.inputs['Base Color']); put_('Roughness', .62); put_('Coat Weight', .08); bump(math_('ADD', g, math_('MULTIPLY', fine, .4)), .5, .02)
+    elif kind == 'stone': g = noise(raw, 2.6, 4, .62); L(times(col, remap(g, .3, .7, .72, 1.18)), b.inputs['Base Color']); put_('Roughness', .9); bump(math_('ADD', g, math_('MULTIPLY', noise(raw, 14, 2), .5)), .55, .05)
+    elif kind == 'sand': g = noise(raw, .7, 4, .62); L(times(col, remap(g, .3, .7, .78, 1.15)), b.inputs['Base Color']); put_('Roughness', .95); bump(math_('ADD', noise(raw, 3, 4, .6), math_('MULTIPLY', noise(raw, 40, 1), .25)), .5, .08)
     elif kind == 'water': L(col, b.inputs['Base Color']); put_('Roughness', .16); bump(noise(scaled(1, 2.5, 1), 1.3, 5), .5, .12)
     elif kind == 'eye':                              # the object's own -Y is the way it looks
         tc = N('TexCoord'); sep = N('SeparateXYZ'); nz = N('VectorMath', _operation='NORMALIZE'); L(tc.outputs['Object'], nz.inputs[0]); L(nz.outputs[0], sep.inputs[0]); rampn = N('ValToRGB'); el = rampn.color_ramp.elements
@@ -215,7 +215,8 @@ def _make(name):
         e = N('Emission', Strength=float(name.split(':')[2]) if name.count(':') > 1 else 4.0)
         if 'flame' in name or 'torch' in name:       # hotter where you look into it, red at its edge
             lw = N('LayerWeight', Blend=.45); rp = N('ValToRGB'); el = rp.color_ramp.elements; el[0].color = (1, .62, .14, 1); el[1].color = (.75, .05, .01, 1); el[1].position = .8; L(lw.outputs['Facing'], rp.inputs['Fac']); L(rp.outputs['Color'], e.inputs['Color'])
-        else: L(col, e.inputs['Color']); L(e.outputs[0], nt.nodes['Material Output'].inputs['Surface']); LEVEL[name] = e.inputs['Strength']
+        else: L(col, e.inputs['Color'])
+        L(e.outputs[0], nt.nodes['Material Output'].inputs['Surface']); LEVEL[name] = e.inputs['Strength']
     elif kind in ('beam', 'puff'):                   # light you can see through: brighter where you look along more of it, fading with length (loc.z 0..1 is set by beam())
         e = N('Emission', Strength=1.0); L(col, e.inputs['Color']); tr = N('BsdfTransparent'); lw = N('LayerWeight', Blend=.5); face = math_('POWER', math_('SUBTRACT', 1.0, lw.outputs['Facing']), 2.2 if kind == 'beam' else 1.6)
         sep = N('SeparateXYZ'); uv = N('Attribute', _attribute_name='fade'); L(uv.outputs['Vector'], sep.inputs[0]); f = math_('MULTIPLY', face, sep.outputs['X']); lv = N('Value'); lv.outputs[0].default_value = .5; LEVEL[name] = lv.outputs[0]

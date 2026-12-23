@@ -3,7 +3,7 @@ from stage import *
 
 NOON = [(-1, '#d9a860'), (-.02, '#fff3d0'), (.10, '#bfe6e0'), (.35, '#58b9c4'), (1, '#1f7f9c')]
 EVE = [(-1, '#c98a4a'), (-.02, '#ffd98f'), (.12, '#ffb35e'), (.32, '#ee7f6a'), (.65, '#6a9aa8'), (1, '#2b6f8c')]
-LIME = ('#e6cf9c', '#dcc18a', '#efdcae', '#d2b57c')
+LIME = ('#d9b87c', '#cda868', '#e3c88f', '#c19a5c')
 
 
 def worker_body(skin, white='#f4ecd8', band='#c8402a', collar=('#17808a', '#f0c060', '#c8402a')):
@@ -16,7 +16,7 @@ def worker_body(skin, white='#f4ecd8', band='#c8402a', collar=('#17808a', '#f0c0
 
 def headcloth(col='#f4ecd8', stripe='#17808a'):
     """A plain work headcloth knotted behind."""
-    g = Geo(); v, f = ball(1, 48, 16, -.05, 1); q = v * [HA[0] * 1.06, HA[1] * 1.08, HA[2] * 1.12]; q[:, 2] = np.where(q[:, 1] < -.02, np.maximum(q[:, 2], .33), q[:, 2] - .10); g.add((q, f), 'cloth', col); t = np.linspace(0, TAU, 50); g.add(tube(np.stack([.60 * np.cos(t), .555 * np.sin(t), .315 - .10 * np.clip(np.sin(t), 0, 1)], 1), .045, 10, cap=False), 'cloth', stripe); g.add(ball(.09, 14, 10), 'cloth', stripe, T(0, .60, .20)); [g.add(tube(smooth([(sd * .04, .62, .20), (sd * .16, .74, .02), (sd * .20, .70, -.22)], 5), [.05] * 10 + [.03], 8, flat=.4), 'cloth', stripe) for sd in (-1, 1)]; return g
+    g = Geo(); v, f = ball(1, 48, 16, -.05, 1); q = v * [HA[0] * 1.06, HA[1] * 1.08, HA[2] * 1.12]; q[:, 2] = np.where(q[:, 1] < -.02, np.maximum(q[:, 2], .33), np.maximum(q[:, 2], .20 - .22 * np.clip(q[:, 1], 0, 1))); g.add((q, f), 'cloth', col); t = np.linspace(0, TAU, 50); g.add(tube(np.stack([.60 * np.cos(t), .555 * np.sin(t), .315 - .10 * np.clip(np.sin(t), 0, 1)], 1), .045, 10, cap=False), 'cloth', stripe); g.add(ball(.09, 14, 10), 'cloth', stripe, T(0, .60, .20)); [g.add(tube(smooth([(sd * .04, .62, .20), (sd * .16, .74, .02), (sd * .20, .70, -.22)], 5), [.05] * 10 + [.03], 8, flat=.4), 'cloth', stripe) for sd in (-1, 1)]; return g
 
 
 def shaved(col='#1d120c'): v, f = ball(1, 40, 14, .15, 1); return Geo().add((v * [HA[0] * 1.012, HA[1] * 1.015, HA[2] * 1.02] + [0, .02, .0], f), 'hair', col)
@@ -70,7 +70,7 @@ def palm(g, x, y, h=5.0, lean=.3):
 
 
 class Egypt(Shot):
-    def day(s, stops=NOON, sun='#fff0cc', e=4.6, at_=(-5, -5, 6), fill=300): sky(stops, 1.0, light=.75); lamp('SUN', at_, (0, 0, 0), sun, e, .03); lamp('AREA', (5, -6, 4), (0, 0, 2), '#6fd0e0', fill, 5); lamp('AREA', (-3, -6, 4), (0, -1, 1.5), '#ffe6c0', 260, 3); ground('#e0b878', flat=9)
+    def day(s, stops=NOON, sun='#ffe2b0', e=3.4, at_=(-5, -5, 6), fill=300): bpy.context.scene.view_settings.exposure = .15; sky(stops, 1.0, light=.55); lamp('SUN', at_, (0, 0, 0), sun, e, .03); lamp('AREA', (5, -6, 4), (0, 0, 2), '#6fd0e0', fill, 5); lamp('AREA', (-3, -6, 4), (0, -1, 1.5), '#ffe6c0', 260, 3); ground('#d3a45e', flat=9)
     def ropes(s, n): s.rp = [Dyn(lambda a, b, sag: [(tube(np.linspace(0, 1, 9)[:, None] * (np.array(b) - np.array(a)) + np.array(a) - np.array([0, 0, 1]) * (np.sin(np.linspace(0, math.pi, 9)) * sag)[:, None], .045, 6), 'hair', '#caa25c')], (0, 0, 0), (1, 0, 0), .1) for _ in range(n)]
 
 
@@ -134,7 +134,7 @@ class Names(Egypt):
 class Rise(Egypt):
     """Two million blocks: a course a beat, the sun going round behind it."""
     def build(s):
-        sky(EVE, 1.0, light=.75); s.sun = lamp('SUN', (-6, -5, 4), (0, 0, 0), '#ffd8a0', 5.0, .03); lamp('AREA', (0, -9, 10), (0, 10, 4), '#ffe6c0', 1800, 8); ground('#e0b878', flat=30); s.crs = []
+        bpy.context.scene.view_settings.exposure = .15; sky(EVE, 1.0, light=.55); s.sun = lamp('SUN', (-6, -5, 4), (0, 0, 0), '#ffd8a0', 5.0, .03); lamp('AREA', (0, -9, 10), (0, 10, 4), '#ffe6c0', 1100, 8); ground('#d3a45e', flat=30); s.crs = []
         for k in range(12):
             g = Geo(); w = 21 * (1 - k / 12); m = max(1, round(w / 1.45)); q = w / m; r = np.random.default_rng(k)
             for i in range(m): g.add(rbox(q * .985, 1.2, 1.23, .06), 'stone', LIME[r.integers(4)], T(-w / 2 + q * (i + .5), -w / 2 + .6, .62), jitter=.1); [g.add(rbox(1.2, q * .985, 1.23, .06), 'stone', LIME[r.integers(4)], T(sd * (w / 2 - .6), -w / 2 + q * (i + .5), .62), jitter=.1) for sd in (-1, 1)]
@@ -151,14 +151,14 @@ class Stop(Egypt):
     def build(s):
         s.day(EVE, '#ffc890', 4.6, (-5, -4, 4.4)); g = Geo(); steps(g, 0, 1.6, 9, 5, 1.0, top=0, z0=-4.0); [g.add(rbox(1.42, 1.4, 1.0, .06), 'stone', LIME[(i + j) % 4], T(-2.13 + 1.42 * i, .2 + 1.42 * j, .5), jitter=.1) for i in range(4) for j in range(2)]; steps(g, -16, 40, 18, 12, 1.3, z0=-9); g.obj('top'); [(setattr(o, 'location', (0, 0, -9))) for o in bpy.data.objects if o.name.startswith('ground')]; c = Geo(); v = np.array([[-.8, -.8, 0], [.8, -.8, 0], [.8, .8, 0], [-.8, .8, 0], [0, 0, 1.25]], float); c.add((v, np.array([[0, 1, 4, 4], [1, 2, 4, 4], [2, 3, 4, 4], [3, 0, 4, 4], [3, 2, 1, 0]])), 'gold', '#f6d27a'); s.cap_ = c.obj('capstone'); s.w = [worker('brown', stripe='#17808a', bearded=True), worker('dark', stripe='#c8402a', hair=True)]; s.dy = dylan(); s.ropes(4)
     def frame(s, t, u):
-        f = ease(t / .18); drop = s.said('ONE', 1.3); sw = .05 * math.sin(s.t * 2.4); at(s.cap_, T(sw * 2, .9, 3.05) @ R('y', sw)); [r.set((sw * 2 + x * .7, .9, 3.2), (x * .5, .9, 9), .0) for r, x in zip(s.rp, (-1, 1, -.5, .5))]
-        s.w[0].pose(-1.0, -.25, 1.0, yaw=.2, hp=mix(0, -.22, ease((t - .5) / .4)), L=(-.62, -.1, mix(1.32, 1.10, f)), R_=(.62, -.1, mix(1.32, 1.10, f)), lid=.95 * s.blink(.5), brow=.9, tilt_b=-.6, mouth=(.12, .3, -.5), look=(.35 * math.sin(t * 5) * (t > .4), .5 * (t > .5))); s.w[1].pose(1.05, -.2, 1.0, yaw=-.2, L=(-.45, -.35, .6), R_=(.45, -.35, .6), lid=.6 * s.blink(.1), brow=.2, tilt_b=-.8, mouth=(0, .4, -.7), look=(-.6, 0), hy=.5 * ease((t - .7) / .3)); s.dy.pose(0, -.75, 1.0, squash=1, L=(-.45, -.3, .55), R_=(.55, -.42, mix(1.0, 1.15, f)), hr_='open', lid=.8 * s.blink(.8), brow=.8, tilt_b=-1, mouth=(.0, .35, -.8), look=(.5 * math.sin(t * 3), 0), hr=.08); s.cam((0, -5.4 + .5 * u, 2.3), (0, 0, 2.75), 25, focus=(0, -1.0, 2.5), f=2.8)
+        f = ease(t / .18); drop = s.said('ONE', 1.3); sw = .05 * math.sin(s.t * 2.4); at(s.cap_, T(sw * 2, .2, 3.75) @ R('y', sw)); [r.set((sw * 2 + x * .7, .2, 3.8), (x * .5, .2, 10), .0) for r, x in zip(s.rp, (-1, 1, -.5, .5))]
+        s.w[0].pose(-1.0, -.25, 1.0, yaw=.2, hp=mix(0, -.22, ease((t - .5) / .4)), L=(-.62, -.1, mix(1.32, 1.10, f)), R_=(.62, -.1, mix(1.32, 1.10, f)), lid=.95 * s.blink(.5), brow=.9, tilt_b=-.6, mouth=(.12, .3, -.5), look=(.35 * math.sin(t * 5) * (t > .4), .5 * (t > .5))); s.w[1].pose(1.05, -.2, 1.0, yaw=-.2, L=(-.45, -.35, .6), R_=(.45, -.35, .6), lid=.6 * s.blink(.1), brow=.2, tilt_b=-.8, mouth=(0, .4, -.7), look=(-.6, 0), hy=.5 * ease((t - .7) / .3)); s.dy.pose(0, -.75, 1.0, squash=1, L=(-.45, -.3, .55), R_=(.55, -.42, mix(1.0, 1.15, f)), hr_='open', lid=.8 * s.blink(.8), brow=.8, tilt_b=-1, mouth=(.0, .35, -.8), look=(.5 * math.sin(t * 3), 0), hr=.08); s.cam((0, -5.6 + .5 * u, 2.5), (0, 0, 3.3), 25, focus=(0, -1.0, 2.5), f=2.8)
 
 
 class Today(Egypt):
     """The same pyramid, four and a half thousand years later: worn, quiet, flat on top."""
     def build(s):
-        sky(NOON, 1.0, light=.8); lamp('SUN', (-6, -4, 5), (0, 0, 0), '#fff2d6', 4.8, .03); ground('#e3bf82', flat=30); g = Geo(); s.top = steps(g, 0, 16, 22, 15, 1.02, top=1, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); steps(g, 15, 42, 18, 12, 1.2, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); g.obj('old'); s.w = [worker('tan', head=[hair_cap('#3a2010', 'curls')]), worker('dark', woman=True)]; s.arrow = Dyn(lambda q: [(tube(np.stack([1.9 + 1.6 * np.cos(np.linspace(.2, 1.55, 16) ) * q, 11 + 0 * np.linspace(0, 1, 16), s.top + 2.9 + 1.2 * np.sin(np.linspace(.2, 1.55, 16)) - 1.7 * np.linspace(0, 1, 16)], 1), np.linspace(.05, .16, 16), 8), 'glow:arrow:1.6', '#ff5a3a')], 1.0); s.gh = Geo().add((np.array([[-.75, -.75, 0], [.75, -.75, 0], [.75, .75, 0], [-.75, .75, 0], [0, 0, 1.05]], float), np.array([[0, 1, 4, 4], [1, 2, 4, 4], [2, 3, 4, 4], [3, 0, 4, 4]])), 'puff:ghost', '#ffd98a').obj('ghost'); a = s.gh.data.attributes.new('fade', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', np.ones(15, 'f4')); at(s.gh, T(0, 16, s.top)); s.arrow.o.hide_render = True
+        bpy.context.scene.view_settings.exposure = .1; sky(NOON, 1.0, light=.6); lamp('SUN', (-6, -4, 5), (0, 0, 0), '#fff2d6', 4.8, .03); ground('#e3bf82', flat=30); g = Geo(); s.top = steps(g, 0, 16, 22, 15, 1.02, top=1, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); steps(g, 15, 42, 18, 12, 1.2, cols=('#cdb07c', '#c2a470', '#d6bc8a', '#b89a66')); g.obj('old'); s.w = [worker('tan', head=[hair_cap('#3a2010', 'curls')]), worker('dark', woman=True)]; s.arrow = Dyn(lambda q: [(tube(np.stack([1.9 + 1.6 * np.cos(np.linspace(.2, 1.55, 16) ) * q, 11 + 0 * np.linspace(0, 1, 16), s.top + 2.9 + 1.2 * np.sin(np.linspace(.2, 1.55, 16)) - 1.7 * np.linspace(0, 1, 16)], 1), np.linspace(.05, .16, 16), 8), 'glow:arrow:1.6', '#ff5a3a')], 1.0); s.gh = Geo().add((np.array([[-.75, -.75, 0], [.75, -.75, 0], [.75, .75, 0], [-.75, .75, 0], [0, 0, 1.05]], float), np.array([[0, 1, 4, 4], [1, 2, 4, 4], [2, 3, 4, 4], [3, 0, 4, 4]])), 'puff:ghost', '#ffd98a').obj('ghost'); a = s.gh.data.attributes.new('fade', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', np.ones(15, 'f4')); at(s.gh, T(0, 16, s.top)); s.arrow.o.hide_render = True
     def frame(s, t, u):
         q = ease((s.t - s.said('TOP', .8)) / .2); level('puff:ghost', .9 * q * (.6 + .4 * math.sin(s.t * 6))); s.w[0].pose(-1.0, -2.6, yaw=2.5, hp=-.22, L=(-.45, -.25, .6), R_=(.5, -.5, 1.35), hr_='point', lid=.8, brow=.6); s.w[1].pose(.35, -2.2, yaw=-2.6, hp=-.2, L=(-.4, -.4, 1.1), R_=(.4, -.3, .6), lid=.8); e = ease(u); s.cam((.2, -8.2 + .6 * e, 1.5 + .4 * e), (0, 0, 3.6 + .9 * e), mix(26, 34, e), focus=(0, 10, 8), f=5.6)
 

@@ -31,15 +31,17 @@ STORIES = {
         beats=[
             ('hook', '[excited] What if the pyramids were built on the BEAT?!', dict(bed='drop', hold=.1)),
             ('stuck', 'One block, two and a half tons. Nobody can move it.', dict(bed='quiet')),
-            ('drummer', 'Then the drummer shows up... and it SLIDES!', dict(bed='drop', dropword='SLIDES')),
+            ('drummer', 'Then the drummer shows up... and it SLIDES!', dict(bed='drop', before='quiet', dropword='SLIDES')),
             ('wet', 'One kick, one block! They wet the sand. They turn it UP!', dict(bed='drop')),
             ('names', "This crew's called the DRUNKARDS. That's REAL!", dict(bed='drop')),
-            ('rise', 'Two million blocks! Twenty years! ONE song!', dict(bed='drop')),
+            ('rise', 'Two million blocks! Twenty-odd years! ONE song!', dict(bed='drop')),
             ('stop', '[deadpan] Then the song stops. One block early.', dict(bed='stop', pause=.3)),
             ('today', 'Go look. The top is STILL missing.', dict(bed='quiet')),
             ('again', '[excited] So... from the TOP!', dict(bed='quiet', hold=.3)),
         ],
-        true=[]),
+        true=["The gang called the Drunkards of Menkaure left its name on the third pyramid's stones: Discover Magazine on the workers' graffiti",
+              'About 2.3 million blocks, near 2.5 tons on average, 20 (Herodotus) to 27 years; the capstone was already gone in antiquity: Wikipedia, Great Pyramid of Giza',
+              'Wet sand halves the pull on a sledge: JSTOR Daily on the 2014 Amsterdam study']),
 }
 
 
