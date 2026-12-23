@@ -26,11 +26,11 @@ def test_the_clock_and_the_hold(ride):
     assert [f['strike'] for f in F if 'strike' in f][0] == '28.7'
 
 
-def test_wired_and_paused():
+def test_wired_and_live():
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}" in src and "OWN_SOUND |= {'held'}" in src
     assert re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", (REPO / "studio" / "held_video.py").read_text(encoding="utf-8"), re.M) == list(H.NIGHTS)
     t = [x for x in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if x["style"] == "held"]
-    assert len(t) == 1 and t[0]["campaign"] == "nyc_daily" and t[0]["paused"]
+    assert len(t) == 1 and t[0]["campaign"] == "nyc_daily" and not t[0].get("paused")
     cap = (REPO / "campaigns" / "nyc_daily" / "captions" / "held.txt").read_text(encoding="utf-8")
     assert len([b for b in cap.split('---') if b.strip()]) >= 4 and not re.search(r"comment|tag a|like if|follow|share", cap.lower())
