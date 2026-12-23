@@ -55,7 +55,15 @@ def local(R, ref):
     return out[:n]
 
 
+def small(x, floor=-6.0):
+    """For small speakers: where walls have left only bass, the bass's own overtones (330-1000 Hz) are brought up until that band is no
+    more than `floor` dB under what it is where the song is loudest. Still no words and no highs, but a phone has something to play."""
+    band = signal.butter(2, [330, 1000], 'band', fs=SR, output='sos'); low = signal.sosfilt(signal.butter(2, 170, 'low', fs=SR, output='sos'), x, axis=0); k = np.sqrt((low ** 2).mean()) + 1e-9
+    h = signal.sosfilt(band, np.tanh(low / k * 3 + .5) - np.tanh(.5), axis=0); w = int(.5 * SR); e = lambda v: np.sqrt(np.convolve(np.pad((v ** 2).mean(1), w // 2, 'edge'), np.ones(w) / w, 'valid')[:len(v)] + 1e-14); have = e(signal.sosfilt(band, x, axis=0)); want = np.percentile(have, 92) * 10 ** (floor / 20)
+    g = np.sqrt(np.maximum(0, want ** 2 - have ** 2)) / np.maximum(e(h), np.percentile(e(h), 60) * .3); return x + h * np.convolve(np.pad(g, w // 2, 'edge'), np.ones(w) / w, 'valid')[:len(x), None]
+
+
 def render(R):
     y, drums = hear.song(R.dir, R.t0, len(R.cam) / 30); ref = np.sqrt((y ** 2).mean()); f = feeds(R, y, drums, None); out, tr = hear.through(R.P, R.ear, R.door, f, step=8, rays_n=R.rays); music = sum(v for k, v in out.items() if k[:5] != 'crowd'); crowd = sum([v for k, v in out.items() if k[:5] == 'crowd'] or [music * 0]); g, true, want = hear.squeeze(music, y)
-    n = len(music); mix = music * g[:, None]; loud = np.sqrt((mix ** 2).mean()); mix = mix / loud * ref + np.tanh(crowd * g[:, None] / loud * ref / (ref * 3)) * ref * 3 + local(R, ref)[:n]
+    n = len(music); mix = music * g[:, None]; loud = np.sqrt((mix ** 2).mean()); mix = small(mix) / loud * ref + np.tanh(crowd * g[:, None] / loud * ref / (ref * 3)) * ref * 3 + local(R, ref)[:n]
     N = int(R.dur * SR); mix = mix[:N]; k = int(.012 * SR); os.environ.get('CQ_PARTS') and np.savez(os.environ['CQ_PARTS'], music=music * g[:, None] / loud * ref, crowd=crowd * g[:, None] / loud * ref, local=local(R, ref)[:n], dry=y[:n]); mix[:k] *= np.linspace(0, 1, k)[:, None]; mix[-k:] *= np.linspace(1, 0, k)[:, None]; z, L, P = hear.finish(mix); return z, dict(lufs=L, peak=P, true_level_db=[round(float(true[int(u * (len(true) - 1))]), 1) for u in np.linspace(0, 1, 23)], heard_level_db=[round(float(want[int(u * (len(want) - 1))]), 1) for u in np.linspace(0, 1, 23)]), tr
