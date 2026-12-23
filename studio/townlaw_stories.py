@@ -27,7 +27,7 @@ def J(n, at=0.0): return (('JUMP %d' % n, feet(n)), at)
 def E(x=0.0): return ('end', x)                     # x seconds after the last word of the beat, where a plain number counts from its start
 
 
-def HIC(**k): return dict(dict(say='Hic!', big=1, on=.12), **k)
+def HIC(**k): return dict(dict(say='Hic!', big=1, on=.26), **k)
 
 
 STORIES = {
@@ -38,9 +38,9 @@ STORIES = {
         ('n', "So my mom quit at *nine*.", [('mom', 1, {})], {}),
         ('n', "Our basketball team has never *scored*.", [('gym', 1, {})], dict(sfx=[('tick', .5), ('tick', 1.0), ('tick', 1.5)])),
         ('n', "I was on nine too. Then I got the *hiccups*.", [('bed', 1, dict(ev=E(-.4)))], dict(sfx=[('pop', E(-.4), .9)])),
-        ('red', "Hic!", [('hic', .46, {'in': 'bedroom', 'ev': .12}), ('roof', .54, {})], HIC(hold=1.0, hud=J(10, .12), sfx=[('hic', 0), ('boing', .1), ('crash', .34), ('whoosh', .7)])),
+        ('red', "Hic!", [('hic', .46, {'in': 'bedroom', 'ev': .26}), ('roof', .54, {})], HIC(hold=1.0, hud=J(10, .26), sfx=[('hic', 0), ('boing', .26), ('crash', .46), ('whoosh', .8)])),
         ('n', "The doctor told me to hold my *breath*.", [('breath', 1, {})], {}),
-        ('red', "Hic!", [('hic', 1, {'in': 'doctor', 'ev': .12})], HIC(hold=.85, hud=J(11, .12), sfx=[('hic', 0), ('boing', .1), ('crash', .34), ('thud', .95)])),
+        ('red', "Hic!", [('hic', 1, {'in': 'doctor', 'ev': .26})], HIC(hold=.85, hud=J(11, .26), sfx=[('hic', 0), ('boing', .26), ('crash', .46), ('thud', 1.0)])),
         ('n', "So the whole town tried to *scare* it out of me.", [('sneak', 1, {})], {}),
         ('crowd', "BOO!", [('boo', 1, dict(ev=.2))], dict(big=1, on=.2, hold=.4, hud=J(12, .2), sfx=[('boing', .2), ('whoosh', .3)])),
         ('n', "That is *also* a jump.", [('deadpan', 1, {})], dict(say='[deadpan] That is also a jump.')),
@@ -52,6 +52,6 @@ STORIES = {
         ('n', "Everybody, except *Blue*.", [('alone', 1, {})], dict(pause=.1, hush=1)),
         ('n', "He's never jumped in his *life*.", [('gaze', 1, {})], dict(hush=1)),
         ('blue', "Wait for *me*!", [('first', 1, dict(ev=E(.02)))], dict(hold=1.0, hud=J(1, E(.02)), sfx=[('boing', E(.02), .5), ('thud', E(.46), .4)])),
-        ('blue', "Hic!", [], HIC(hold=.12, hud=J(2, .12), sfx=[('hic', 0), ('boing', .12, .7)])),       # no shot of its own: `first` goes on (sh.hic), and the cut is the opening
+        ('blue', "Hic!", [], HIC(hold=.3, hud=J(2, .26), sfx=[('hic', 0), ('boing', .26, .7)])),       # no shot of its own: `first` goes on (sh.hic), and the cut is the opening
     ]),
 }
