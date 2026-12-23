@@ -1,6 +1,6 @@
-hifi: talk 72.6-94.3 s separated, -21.6 dB left over
+hifi: talk 72.6-94.3 s separated, -21.7 dB left over
 done /home/runner/work/ugc-factory/ugc-factory/out/songcity_talk_night.mp4 {'sky': 'night', 'lap': 'left', 'ask': 'track'} 19.7 s
-songcity_talk_night seconds 666
-hifi: prologue 143.0-166.8 s separated, -22.5 dB left over
-done /home/runner/work/ugc-factory/ugc-factory/out/songcity_prologue_snow.mp4 {'sky': 'snow', 'lap': 'right', 'ask': 'wait'} 21.8 s
-songcity_prologue_snow seconds 693
+songcity_talk_night seconds 649
+hifi: hair-of-the-dog 62.5-84.8 s separated, -21.1 dB left over
+done /home/runner/work/ugc-factory/ugc-factory/out/songcity_hair_gold.mp4 {'sky': 'gold', 'lap': 'right', 'ask': 'song'} 20.3 s
+songcity_hair_gold seconds 632
