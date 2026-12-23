@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **doubling, more movement** (Dylan: "a little too still and not enough happening"): the live sand and blocks get a camera that flies from the first grain or block and back to it, and things that live there (ants, hopping pegs, balloons, dust); a new question, **penny**, held with pond and dominoes until Dylan has seen it. [[styles]]
 - 2026-12-23 (05:19, Dylan: "I kinda would rather them be up on an account (not trial reels) but not close quarters and figure out something else to post to close quarters"): the lyric films (`gags`) and `rhymes` leave @close__quarters before any was posted; the page runs the breakdown meanwhile. The films wait for a page of their own, as regular posts.
 - 2026-12-23 (05:15): `import nightly` now refuses instead of starting the whole night.
 - 2026-12-23: **dylancantor23, `songcity` live** (Dylan saw Talk as a city: fine to post; [[styles]]), 1 a night as trial reels in `producer`'s place (per_night 0, its quota slot given over); posts a day unchanged: a song's Ableton session as a 3D city, a building a track, a window a hit, its quarters lit as their stems come in. Talk, Hair of the Dog, Prologue and Fixation have what it needs.
