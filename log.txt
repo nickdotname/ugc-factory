@@ -2,3 +2,5 @@
 /usr/bin/ffprobe
 done out/drops_montana.mp4 {'place': 'montana'}
 15:48:55
+done out/drops_bohemia.mp4 {'place': 'bohemia'}
+16:02:31
