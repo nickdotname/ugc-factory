@@ -19,6 +19,6 @@ float seamF(vec2 p){
 int bandOf(vec2 p,out float f){ float y=bandY(p); f=fract(y); int k=int(floor(y)); int n=uN; return ((k*4)%n+n)%n; }
 float openF(vec2 p){ float e=1.-clamp(uP*1.755/.32,0.,1.); return e; }
 int ownerOf(vec2 p){ if(uN==1) return 0; if(uKind<9) return seamF(p)>0.?1:0; float f; int k=bandOf(p,f);
-  float a=clamp(uP/.16,0.,1.), z=clamp((uP-.86)/.14,0.,1.); float side=mod(floor(bandY(p)),2.)<1.?p.x:1080.-p.x; if(side>a*a*(3.-2.*a)*1100.) return uN-1; if(length(p-uA0)<z*z*1800.) return 0; return k; }
+  float a=clamp(uP/.16,0.,1.), z=clamp((uP-.80)/.17,0.,1.); float side=mod(floor(bandY(p)),2.)<1.?p.x:1080.-p.x; if(side>a*a*(3.-2.*a)*1100.) return uN-1; if(length(p-uA0)<z*z*1800.) return 0; return k; }
 bool maskHide(vec2 p){ if(uN==1) return false; if(uKind<9){ float f=seamF(p); return uMine==0?f>14.:f<-14.; }
   if(ownerOf(p)==uMine) return false; return ownerOf(p+vec2(0,14))!=uMine&&ownerOf(p-vec2(0,14))!=uMine; }

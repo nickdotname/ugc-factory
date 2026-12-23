@@ -19,7 +19,7 @@ vec3 col(vec2 px,out float bare){ G g=at(px); bare=0.; vec3 c; vec3 d=dir(px);
   float l=dot(g.n,LD)*.55+.45; l*=mix(.45,1.,g.sh); if(g.id<22.||g.id>=23.) c*=l>.62?1.12:l>.34?.80:.50; else c*=1.08; return c; }
 void main(){ IR=ivec2(uR); float S=uR.y/1920.; vec2 px=gl_FragCoord.xy; if(maskHide(px/S)) discard; float C=9.*S; vec2 id=floor(px/C), f=fract(px/C)-.5; float br; vec3 c=col((id+.5)*C,br); G g=at((id+.5)*C);
   // aida cloth: a basket weave with a hole at every corner
-  vec2 w=px/C*4.; float wv=.5+.5*sin(w.x*3.1416)*sin(w.y*3.1416)*.6; vec3 cl=hex(0x20a39e)*(.62+.35*wv)*(.92+.12*h2(floor(w))); if(g.id>.5) cl=mix(cl,c*.35,.55); vec2 hc=abs(f); float hole=smoothstep(.30,.10,length(.5-hc)); cl*=1.-.72*hole; vec3 o=cl;
+  vec2 w=px/C*4.; float wv=.5+.5*sin(w.x*3.1416)*sin(w.y*3.1416)*.6; vec3 cl=hex(0x20a39e)*(.62+.35*wv)*(.92+.12*h2(floor(w))); if(br<.5) cl=c*.42*(.7+.3*wv); vec2 hc=abs(f); float hole=smoothstep(.30,.10,length(.5-hc)); cl*=1.-.72*hole; vec3 o=cl;
   if(br<.5){ // two strands across each other, the later one on top; both catch the light along their length
     float J=(h2(id)-.5)*.10; vec2 a=vec2(f.x+f.y,f.x-f.y)*.7071+J*.5; float ht=.175, L=.66; float lay=h2(id+3.); c*=.90+.22*lay;
     float s1=abs(a.y)/ht, s2=abs(a.x)/ht; o*=1.-.55*max(smoothstep(1.7,.9,s1),smoothstep(1.7,.9,s2));
@@ -28,4 +28,4 @@ void main(){ IR=ivec2(uR); float S=uR.y/1920.; vec2 px=gl_FragCoord.xy; if(maskH
     // back stitch: a dark thread where one part ends
     float e=0.; vec2 q=(id+.5)*C; G r=at(q+vec2(C,0)), u=at(q+vec2(0,C)); vec2 z=f; if(g.id<30.||r.id<30.){ if(floor(r.id)!=floor(g.id)&&!(r.id>=3.&&r.id<4.&&g.id>=3.&&g.id<4.)) e=max(e,smoothstep(.15,.07,abs(.5-f.x))); if(floor(u.id)!=floor(g.id)&&!(u.id>=3.&&u.id<4.&&g.id>=3.&&g.id<4.)) e=max(e,smoothstep(.15,.07,abs(.5-f.y))); G lft=at(q-vec2(C,0)), dn=at(q-vec2(0,C)); if(floor(lft.id)!=floor(g.id)&&!(lft.id>=3.&&lft.id<4.&&g.id>=3.&&g.id<4.)) e=max(e,smoothstep(.15,.07,abs(.5+f.x))); if(floor(dn.id)!=floor(g.id)&&!(dn.id>=3.&&dn.id<4.&&g.id>=3.&&g.id<4.)) e=max(e,smoothstep(.15,.07,abs(.5+f.y))); }
     o=mix(o,hex(0x221a2c),e*.88); }
-  vec2 q=px/uR; float sag=n2(q*vec2(5.,7.)); o*=.94+.14*sag; oC=vec4(tone(o*1.25),0); }
+  vec2 q=px/uR; float sag=n2(q*vec2(5.,7.)); o*=.94+.14*sag; oC=vec4(tone(o*1.55),0); }

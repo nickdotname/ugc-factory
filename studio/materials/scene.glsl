@@ -42,7 +42,7 @@ void chr(vec3 p,int c,inout vec3 r){
     vec3 w=q-vec3(0,.215,.015); float g=.022*sin(q.x*46.)*sin(q.y*46.+1.)*sin(q.z*46.+2.);
     float co=tor(w*vec3(1,1.,1.06),.165,.088); co=smin(co,min(cap(q,vec3(-.13,.17,.15),vec3(-.105,-.16,.215),.056),cap(q,vec3(.13,.17,.15),vec3(.105,-.16,.215),.056)),.05); U(r,co-g,5.,P+1.);
     float hem=tor((p-J[o])*TR[c]-vec3(0,.02,0),.2,.05); U(r,hem-g*.7,5.,P+1.);
-  } else { vec3 w=q-vec3(0,.2,.01); float co=tor(w,.135,.05); co=min(co,box(q-vec3(-.09,.15,.185),vec3(.07,.035,.02),.015)); co=min(co,box(q-vec3(.09,.15,.185),vec3(.07,.035,.02),.015)); U(r,co,15.,P+1.);
+  } else { vec3 w=q-vec3(0,.2,.01); float co=tor(w,.135,.05); vec3 k=vec3(abs(q.x)-.075,q.y-.150,q.z-.175); k.xy=rot(-.75)*k.xy; k.yz=rot(.35)*k.yz; co=min(co,box(k,vec3(.035,.085,.020),.018)); U(r,co,15.,P+1.);
     U(r,box(q-vec3(0,.04,.208),vec3(.026,.1,.02),.012),15.,P+1.); }
   // arms, hands
   for(int s=0;s<2;s++){ vec3 h=J[o+3+s*3], k=J[o+4+s*3], f=J[o+5+s*3]; float pr=P+10.+float(s)*2.;
@@ -75,7 +75,8 @@ void ball(vec3 p,inout vec3 r){ vec3 q=p-uBall.xyz; float R=uBall.w, d=length(q)
 void words(vec3 p,inout vec3 r){ if(uTd<=0.) return; vec3 q=p-uTc; q=vec3(dot(q,uTr),dot(q,uTu),dot(q,uTn)); vec3 a=abs(q)-vec3(uTs,uTd); float b=length(max(a,0.)); if(b>.06){ if(b<r.x) r=vec3(b,0,0); return; }
   vec2 k=clamp(q.xy/uTs,-1.,1.)*.5+.5; float s=texture(uTxt,k).r; vec2 w=vec2(s+.022,abs(q.z)-uTd+.022); float d=min(max(w.x,w.y),0.)+length(max(w,0.))-.022; U(r,d*.92,22.,60.); }
 //WORLD
-vec3 map(vec3 p){ vec3 r=vec3(60.,0,0); chr(p,0,r); chr(p,1,r); ball(p,r); words(p,r); world(p,r); return r; }
+bool noW=false;                                                  // the words throw no shadow: it only muddies the faces
+vec3 map(vec3 p){ vec3 r=vec3(60.,0,0); chr(p,0,r); chr(p,1,r); ball(p,r); if(!noW) words(p,r); world(p,r); return r; }
 float mapd(vec3 p){ return map(p).x; }
 vec3 nrm(vec3 p,float t){ float e=.0012+.0006*t; vec2 k=vec2(1,-1); return normalize(k.xyy*mapd(p+k.xyy*e)+k.yyx*mapd(p+k.yyx*e)+k.yxy*mapd(p+k.yxy*e)+k.xxx*mapd(p+k.xxx*e)); }
 vec3 limb(vec3 p,vec3 a,vec3 b){ vec3 y=normalize(b-a), x=normalize(cross(y,abs(y.x)>.8?vec3(0,0,1):vec3(1,0,0))), z=cross(x,y), q=p-a; return vec3(dot(q,x),dot(q,y),dot(q,z)); }
@@ -96,7 +97,7 @@ void main(){
   bool hit=false; for(int i=0;i<MAXI;i++){ h=map(ro+rd*t); if(h.x<px*t*.7){ hit=true; break; } if(t>FAR) break; t+=h.x*STEP; }
   if(!hit&&t<FAR&&h.x<.02) hit=true;
 #ifdef XMAIN
-  xmain(ro,rd,max(.4,t-.05)); return;
+  xmain(ro,rd,.6); return;
 #endif
   if(!hit){ oN=vec4(-rd,FAR+1.); oL=vec4(rd,0); oS=vec4(1,1,1,0); return; }
   { float id0=h.y; for(int i=0;i<2;i++){ vec3 q=map(ro+rd*t); if(q.x<.03){ t+=q.x*.9; h=q; } } }
@@ -114,7 +115,7 @@ void main(){
   else L=LOCAL(p,h);
   float sh=1., ao=1.;
 #ifdef SHADOW
-  { float q=.03; for(int i=0;i<14;i++){ float d=mapd(p+n*.012+LD*q); sh=min(sh,9.*d/q); q+=clamp(d,.05,.35); if(sh<.01||q>4.5) break; } sh=clamp(sh,0.,1.); sh=sh*sh*(3.-2.*sh); }
+  noW=id<22.||id>=23.; { float q=.03; for(int i=0;i<16;i++){ float d=mapd(p+n*.012+LD*q); sh=min(sh,9.*d/q); q+=clamp(d*.9,.035,.32); if(sh<.01||q>4.5) break; } sh=clamp(sh,0.,1.); sh=sh*sh*(3.-2.*sh); }
 #endif
 #ifdef AO
   { float a=0., k=1.; for(int i=1;i<4;i++){ float d=.09*float(i); a+=k*(d-mapd(p+n*d)); k*=.6; } ao=clamp(1.-2.4*a,0.,1.); }

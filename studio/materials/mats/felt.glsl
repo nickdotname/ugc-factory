@@ -13,7 +13,14 @@ vec3 wool(G g,vec3 d){ float id=g.id; vec3 bg=mix(hex(0xf7c9a6),hex(0x7fb7c9),sa
   if(id>=21.&&id<22.){ b=mix(hex(0x8fae5d),hex(0xa9c274),n2(g.L.xz*1.3)); if(abs(g.L.x)<1.45+.1*sin(g.L.z*1.5)) b=mix(hex(0xe6c79a),hex(0xd9b382),n2(g.L.xz*2.)); }
   if(id==31.) b=hex(0x8a5a38); if(id>=32.&&id<33.){ float k=fract(id); b=k<.15?hex(0x4f8f5a):k<.35?hex(0x7da84a):hex(0xe08a3c); } if(id==33.||id==35.) b=hex(0xfff3e2); if(id==34.){ float k; vec4 v=vorv(g.L*2.2,k); b=length(v.xyz)<.33?hex(0xfff3e2):hex(0xd2433a); }
   float nl=sat(dot(g.n,LD)*.6+.4); vec3 li=vec3(1.,.92,.80)*1.75*nl*mix(.35,1.,g.sh)+mix(vec3(.55,.42,.36),vec3(.62,.70,.82),g.n.y*.5+.5)*.70*mix(.45,1.,g.ao); float rim=pow(1.-sat(dot(g.n,-d)),2.2); vec3 c=b*li+(b*.55+.18)*rim*.55*g.ao; return mix(c,bg,smoothstep(8.,22.,g.t)); }
-void main(){ IR=ivec2(uR); float S=uR.y/1920.; vec2 px=gl_FragCoord.xy; if(maskHide(px/S)) discard; vec2 q=px/S; G g0=at(px); vec3 o=vec3(0); float wt=0.; vec2 st=vec2(floor(uT*12.)*.0);
-  // loose fibres: every pixel is mixed from places a few hairs away, along threads that curl; the edges go soft and hairy
-  for(int i=0;i<5;i++){ float s=float(i)*7.3; vec2 a=q*(.045+.012*float(i))+s; float an=n2(a)*9.+float(i)*1.25; vec2 u=vec2(cos(an),sin(an)); float th=n2(vec2(dot(q,vec2(-u.y,u.x))*.42,dot(q,u)*.05)+s); float len=(3.+20.*pow(th,3.5)); vec2 e=px+u*len*S*(mod(float(i),2.)<1.?1.:-1.); G g=at(e); vec3 c=wool(g,dir(px)); float k=.35+1.4*th*th; float near=g.t<g0.t-.05?1.9:1.; c*=.72+.62*th; o+=c*k*near; wt+=k*near; }
-  o/=wt; float h=n3(g0.L*(g0.id>=21.&&g0.id<22.?14.:46.)); float hr=n2(vec2(q.x*.5+q.y*.22,q.y*.09-q.x*.05)); o*=.80+.26*h+.18*hr; oC=vec4(tone(o*1.12),0); }
+// a thread wherever a slow noise crosses a level: thin, curling, never straight
+float hairs(vec2 p,float n,float w){ float v=n2(p)*n; float d=abs(fract(v)-.5)/max(fwidth(v),1e-4); return smoothstep(w,w*.35,d); }
+void main(){ IR=ivec2(uR); float S=uR.y/1920.; vec2 px=gl_FragCoord.xy; if(maskHide(px/S)) discard; vec2 q=px/S; vec3 d=dir(px); G g=at(px); vec3 o=wool(g,d); float id=g.id;
+  vec2 T=id<.5?vec2(atan(d.x,-d.z),d.y)*3.:id>=21.&&id<22.?g.L.xz*.8:id==22.||id==22.5?g.L.xy*1.6:id==20.?vec2(atan(g.L.x,g.L.z)*1.3,g.L.y*1.6)*1.3:abs(g.L.z)<.12&&id<20.?g.L.xy+g.L.z:g.L.xy; T*=1.25;
+  // the mat of wool: lumps, then long fibres over them, light and dark
+  float lump=fb(T*9.+3.); o*=.78+.42*lump; bool bead=id==3.2||id==24.||id==3.5||id==23.5; float k=bead?.0:id<.5?.35:1.;
+  o*=1.-.34*k*hairs(T*7.+vec2(3.,9.),9.,1.3); o*=1.-.24*k*hairs(T.yx*11.+vec2(31.,2.),8.,1.2); vec3 up=o*1.25+.045; o=mix(o,up*1.12,.62*k*hairs(T*8.+vec2(17.,5.),9.,1.25)); o=mix(o,up*1.05,.5*k*hairs(T.yx*13.+vec2(7.,40.),8.,1.1)); o=mix(o,up*.95,.45*k*hairs(T*18.+vec2(1.,70.),6.,1.1));
+  // stray hairs leave the edge of whatever is nearer
+  float far=99.; G z=g; for(int i=0;i<8;i++){ float a=float(i)*.7854+.3, R=(i%2==0?6.:14.)*S; G e=at(px+R*vec2(cos(a),sin(a))); if(e.t<g.t-.10&&e.t<far&&e.id>.5){ far=e.t; z=e; } }
+  if(far<90.){ bool n6=false; for(int i=0;i<4;i++){ float a=float(i)*1.5708; if(at(px+5.*S*vec2(cos(a),sin(a))).t<g.t-.10) n6=true; } float h=max(hairs(q*.030,9.,1.15),max(hairs(q*.041+9.,8.,1.1),hairs(q.yx*.055+40.,7.,1.0))); if(n6) h=max(h,.35+.65*hairs(q*.09+5.,5.,1.4)); o=mix(o,wool(z,d)*1.12+.02,h*(n6?.95:.75)); }
+  oC=vec4(tone(o*1.18),0); }

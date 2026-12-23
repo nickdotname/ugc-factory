@@ -15,7 +15,7 @@ void main(){ IR=ivec2(uR); float S=uR.y/1920.; vec2 px=gl_FragCoord.xy; if(maskH
   vec3 k=vec3(1); float fill=0., ang=.8, dens=1.; float l=sat(dot(g.n,LD)*.6+.4)*mix(.45,1.,g.sh); vec3 d=dir(px);
   if(g.id<.5){ // sky: a big sun behind the ball and rays drawn long
     vec2 v=q-uA2; float a=atan(v.y,v.x), R=length(v); float ry=abs(fract(a*14./6.2832+uT*.12)-.5); fill=smoothstep(.17,.13,ry)*smoothstep(420.,520.,R)*smoothstep(1500.,700.,R)*.75; k=vec3(1.,.80,.30); ang=a; vec2 u=vec2(cos(a),sin(a)); dens=.8+.2*sin(dot(v,vec2(-u.y,u.x))*.9); }
-  else { float id=g.id; k=paint(id,g.ex); k=pow(k,vec3(.45)); k=mix(k,vec3(1.),.16); fill=.42+.56*l;
+  else { float id=g.id; k=paint(id,g.ex); k=pow(k,vec3(.45)); k=mix(k,vec3(1.),.16); fill=.42+.56*l; bool sk=id<1.7||id==9.||id==11.||id==11.5||id==12.5; if(sk) fill=max(fill,.76);
     if(id==2.) { k=vec3(.80,.52,.33); ang=2.3; fill*=.92; } if(id==12.) k=vec3(.80,.57,.36); if(id==17.) k=vec3(.45,.55,.85); if(id==7.) k=vec3(.42,.66,1.); if(id==4.) { k=vec3(.90,.58,.32); ang=2.2; } if(id==14.||id==15.) k=vec3(.66,.86,.42); if(id==5.||id==3.||id==16.||id==18.) k=vec3(1.); if(id<1.2) k=vec3(1.,.80,.64); if(id==11.) k=vec3(1.,.85,.75); if(id==8.&&g.ex<.5) k=vec3(1.,.42,.36);
     if(id==3.2||id==24.||id==13.||id==25.){ fill=0.; } if(id==27.) k=vec3(.95,.45,.25);
     if(id==20.){ k=vec3(1.,.82,.26); fill=.5+.4*l; ang=atan(q.y-uA2.y,q.x-uA2.x)+1.57; } if(id==22.){ k=g.ex>.6?vec3(1.,.88,.35):vec3(1.); fill=.96; ang=.5; } if(id==22.5){ k=vec3(1.,.45,.35); fill=.62; ang=2.2; }

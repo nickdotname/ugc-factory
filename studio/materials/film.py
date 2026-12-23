@@ -68,7 +68,7 @@ class Words:
             for n, p in enumerate(c['P']):
                 a = t - s.times[p['i']] + .05
                 if a <= 0: continue
-                e = max(0., t - c['out']); q = min(1, a / .11); k = p['k'] * (1 + .75 * (1 - q) ** 2 + .13 * math.sin(max(0, a - .09) * 26) * math.exp(-max(0, a - .09) * 11)); y = p['cy'] - 130 * (1 - q) ** 2 + 6 * math.sin(t * 14.24 + n) * (1 - .4 * p['big']); x = p['x']; r = 9 * (1 - q) * (-1) ** n + 1.6 * math.sin(t * 7.12 + n * 1.7)
+                e = max(0., t - c['out']); q = min(1, a / .11); k = p['k'] * (1 + .34 * (1 - q) ** 2 + .13 * math.sin(max(0, a - .09) * 26) * math.exp(-max(0, a - .09) * 11)); y = p['cy'] - 90 * (1 - q) ** 2 + 6 * math.sin(t * 14.24 + n) * (1 - .4 * p['big']); x = p['x']; r = 9 * (1 - q) * (-1) ** n + 1.6 * math.sin(t * 7.12 + n * 1.7)
                 k *= 1 + .05 * beat * p['big']
                 if e: w = e / .16; y -= 700 * w * w; r += 60 * w * (-1) ** n; k *= 1 - .3 * w
                 h, w_ = p['im'].shape; M = cv2.getRotationMatrix2D((w_ / 2, h / 2), r, k); M[0, 2] += x - w_ / 2; M[1, 2] += y - h / 2; wa = cv2.warpAffine(p['im'], M, (s.PW, s.PH), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR); np.maximum(m, wa, out=m); g[wa > 40] = 255 if p['big'] else 90; any_ = True
@@ -80,7 +80,7 @@ class Film:
     def __init__(s, stage, words, ss=1., only=None):
         s.m = stage; s.ss = ss; s.mats = {}; s.words = Words(stage.cards(words), [w[1] for w in words]); s.only = only
         c = gl.context(); s.txt = c.texture((Words.PW, Words.PH), 2, dtype='f4'); s.txt.filter = (9729, 9729); s.txt.repeat_x = s.txt.repeat_y = False
-        s.comp = Pass(_read('comp.glsl').replace('//MASK', _read('seam.glsl')), int(W * ss), int(H * ss)); s.blank = c.texture((4, 4), 4, dtype='f2')
+        s.comp = Pass(_read('comp.glsl').replace('//MASK', _read('seam.glsl')), int(W * ss), int(H * ss)); s.comp.tex[0].filter = (9729, 9729); s.fx = Pass(_read('fxaa.glsl'), int(W * ss), int(H * ss)); s.blank = c.texture((4, 4), 4, dtype='f2')
     def mat(s, n):
         if n not in s.mats: s.mats[n] = Mat(n, s.ss)
         return s.mats[n]
@@ -103,7 +103,7 @@ class Film:
         for i, n in enumerate(seam['mats']): L.append(s.mat(n).draw(dict(u, uMine=i), tex))
         u['uR'] = (s.comp.w, s.comp.h); u['uGlow'] = [s.m.GLOW.get(n, 0.) for n in seam['mats']] + [0.] * (10 - len(seam['mats'])) if 'uGlow' in s.comp.prog else None
         if u['uGlow'] is None: u.pop('uGlow')
-        s.comp(u, {'uL%d' % i: (L[i] if i < len(L) else s.blank) for i in range(10)}); a = s.comp.read(); g = a[:, :, 3]; im = a[:, :, :3]
+        s.comp(u, {'uL%d' % i: (L[i] if i < len(L) else s.blank) for i in range(10)}); a = s.fx(dict(uR=(s.comp.w, s.comp.h)), dict(uI=s.comp.tex[0])) and s.fx.read(); g = a[:, :, 3]; im = a[:, :, :3]
         if g.max() > .01:                                                       # light spills from what glows
             q = cv2.resize(im * g[..., None], (W // 4, H // 4), interpolation=cv2.INTER_AREA); q = cv2.GaussianBlur(q, (0, 0), 5) * .55 + cv2.GaussianBlur(q, (0, 0), 22) * .6; im = im + cv2.resize(q, (im.shape[1], im.shape[0]))
         im = np.clip(im, 0, 1) if im.max() > 1 else im
