@@ -137,7 +137,8 @@
     "hering",
     "jastrow",
     "mullerlyer",
-    "ponzo"
+    "ponzo",
+    "shadow"
    ],
    "palette": [
     "paper",
@@ -3941,6 +3942,72 @@
    },
    "lyrics_proven": true,
    "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_measure_211282.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "measure",
+   "seed": 211282,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "jastrow",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s04_measure_694067.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "measure",
+   "seed": 694067,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ponzo",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
@@ -4016,6 +4083,21 @@
     "end": 2.0,
     "both": 2.0,
     "none": 1.0
+   },
+   "kind": {
+    "cafewall": 1.0,
+    "ebbinghaus": 1.0,
+    "grey": 1.0,
+    "hering": 1.0,
+    "jastrow": 1.0,
+    "mullerlyer": 1.0,
+    "ponzo": 1.0,
+    "shadow": 0.0
+   },
+   "palette": {
+    "paper": 1.0,
+    "chalk": 3.0,
+    "blueprint": 1.0
    }
   }
  },
@@ -4134,7 +4216,8 @@
     "hering",
     "jastrow",
     "mullerlyer",
-    "ponzo"
+    "ponzo",
+    "shadow"
    ],
    "palette": [
     "paper",
