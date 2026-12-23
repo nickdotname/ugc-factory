@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e841a1f6-5697-4707-beba-f557c2089a21",
           "last_error": null,
           "scheduled_for": "2026-12-24T19:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "nothing here lights up at random. it is all the song\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
