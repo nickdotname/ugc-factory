@@ -181,7 +181,68 @@
     "m176",
     "m177",
     "m178",
-    "m179"
+    "m179",
+    "m180",
+    "m181",
+    "m182",
+    "m183",
+    "m184",
+    "m185",
+    "m186",
+    "m187",
+    "m188",
+    "m189",
+    "m190",
+    "m191",
+    "m192",
+    "m193",
+    "m194",
+    "m195",
+    "m196",
+    "m197",
+    "m198",
+    "m199",
+    "m200",
+    "m201",
+    "m202",
+    "m203",
+    "m204",
+    "m205",
+    "m206",
+    "m207",
+    "m208",
+    "m209",
+    "m210",
+    "m211",
+    "m212",
+    "m213",
+    "m214",
+    "m215",
+    "m216",
+    "m217",
+    "m218",
+    "m219",
+    "m220",
+    "m221",
+    "m222",
+    "m223",
+    "m224",
+    "m225",
+    "m226",
+    "m227",
+    "m228",
+    "m229",
+    "m230",
+    "m231",
+    "m232",
+    "m233",
+    "m234",
+    "m235",
+    "m236",
+    "m237",
+    "m238",
+    "m239",
+    "m240"
    ],
    "look": [
     "citrus",
@@ -239,11 +300,16 @@
     "evil-close-quarters.1",
     "evil-close-quarters.2",
     "evil-close-quarters.3",
-    "evil-close-quarters.4"
+    "evil-close-quarters.4",
+    "fixation.1",
+    "fixation.2",
+    "fixation.3"
    ],
    "setup": [
     "evil-close-quarters.2#1",
-    "evil-close-quarters.2#2"
+    "evil-close-quarters.2#2",
+    "fixation.3#1",
+    "fixation.3#2"
    ],
    "kind": [
     "pov",
@@ -275,6 +341,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_him": {
@@ -298,6 +370,39 @@
     "white",
     "yellow",
     "pink"
+   ]
+  },
+  "unsent_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4",
+    "him5"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
+  },
+  "edit_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
    ]
   }
  },
@@ -2706,26 +2811,201 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_notes_him_59983.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "notes_him",
+   "seed": 59983,
+   "window": [
+    47.03,
+    65.14
+   ],
+   "plan": {
+    "caption": "the boys, by how they say i love you:",
+    "kind": "list",
+    "trial": true
+   },
+   "knobs": {
+    "line": "m122",
+    "kind": "list",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "duo": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.89,
+    "drums": 0.49,
+    "bass": 0.28,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s01_punch_him_642712.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "punch_him",
+   "seed": 642712,
+   "window": [
+    165.477,
+    171.19
+   ],
+   "plan": {
+    "caption": "she asked why i never text back",
+    "kind": "statement",
+    "t0": 165.477,
+    "t1": 171.19,
+    "cue": 2.38,
+    "hit": 167.857,
+    "moment": "fixation.3",
+    "line": "Too busy, too focused on rapping",
+    "explicit": true,
+    "page": "him",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "fixation.3",
+    "setup": "fixation.3#1",
+    "kind": "statement",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "paper": "lime",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_sign_him_516046.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "sign_him",
+   "seed": 516046,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "caption": "doctor said six weeks",
+    "sting": "he didn't say which six",
+    "scene": "deck",
+    "page": "him",
+    "t0": 50.8168,
+    "t1": 56.9707,
+    "hit": 2.3,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "him3",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s09_unsent_him_834366.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "unsent_him",
+   "seed": 834366,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "caption": "how's the wrist",
+    "page": "him",
+    "t0": 191.4593,
+    "t1": 204.5593,
+    "hit": 7.636
+   },
+   "knobs": {
+    "script": "him3",
+    "look": "meadow",
+    "mode": "dark",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s03_edit_him_511726.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "edit_him",
+   "seed": 511726,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "caption": "meal prep sunday",
+    "page": "him",
+    "t0": 103.1158,
+    "t1": 119.14913333333332,
+    "hit": 13.007
+   },
+   "knobs": {
+    "script": "him4",
+    "look": "lagoon",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
   "notes_him": {
    "line": [
-    "m015",
-    "m022",
-    "m024",
-    "m025",
-    "m038",
-    "m042",
-    "m049",
-    "m050",
-    "m058",
-    "m060",
-    "m063",
-    "m075",
-    "m083",
-    "m097",
-    "m100",
     "m117",
     "m118",
     "m119",
@@ -2770,7 +3050,6 @@
     "m158",
     "m159",
     "m160",
-    "m161",
     "m162",
     "m163",
     "m164",
@@ -2788,7 +3067,68 @@
     "m176",
     "m177",
     "m178",
-    "m179"
+    "m179",
+    "m180",
+    "m181",
+    "m182",
+    "m183",
+    "m184",
+    "m185",
+    "m186",
+    "m187",
+    "m188",
+    "m189",
+    "m190",
+    "m191",
+    "m192",
+    "m193",
+    "m194",
+    "m195",
+    "m196",
+    "m197",
+    "m198",
+    "m199",
+    "m200",
+    "m201",
+    "m202",
+    "m203",
+    "m204",
+    "m205",
+    "m206",
+    "m207",
+    "m208",
+    "m209",
+    "m210",
+    "m211",
+    "m212",
+    "m213",
+    "m214",
+    "m215",
+    "m216",
+    "m217",
+    "m218",
+    "m219",
+    "m220",
+    "m221",
+    "m222",
+    "m223",
+    "m224",
+    "m225",
+    "m226",
+    "m227",
+    "m228",
+    "m229",
+    "m230",
+    "m231",
+    "m232",
+    "m233",
+    "m234",
+    "m235",
+    "m236",
+    "m237",
+    "m238",
+    "m239",
+    "m240"
    ],
    "kind": [
     "song",
@@ -2838,14 +3178,13 @@
   },
   "punch_him": {
    "moment": [
-    "evil-close-quarters.1",
-    "evil-close-quarters.2",
-    "evil-close-quarters.3",
-    "evil-close-quarters.4"
+    "fixation.1",
+    "fixation.2",
+    "fixation.3"
    ],
    "setup": [
-    "evil-close-quarters.2#1",
-    "evil-close-quarters.2#2"
+    "fixation.3#1",
+    "fixation.3#2"
    ],
    "kind": [
     "pov",
@@ -2877,6 +3216,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_him": {
@@ -2900,6 +3245,39 @@
     "white",
     "yellow",
     "pink"
+   ]
+  },
+  "unsent_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4",
+    "him5"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
+  },
+  "edit_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
    ]
   }
  },
@@ -2964,6 +3342,12 @@
     "lyric": 1.0,
     "none": 1.0,
     "punch": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   },
   "sign_him": {
@@ -2971,6 +3355,12 @@
     "white": 3.0,
     "yellow": 2.0,
     "pink": 1.0
+   }
+  },
+  "unsent_him": {
+   "mode": {
+    "light": 1.0,
+    "dark": 1.0
    }
   }
  }

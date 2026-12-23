@@ -62,7 +62,7 @@ def test_the_physics_stories_do_their_sums():
 
 def test_nobody_is_weighed():
     """2026-12-23: `complain` counted "MY WEIGHT (POUNDS)" down to 0 while everybody smiled. No story puts a body's weight on screen or in the script."""
-    b = _mod(); rx = re.compile(r"\b(my|his|her|your|our|blue's) weight\b|\bI weigh|\bpounds\b|\blbs?\b|skinny|skin and bones|\bdiet|calorie", re.I)
+    b = _mod(); rx = re.compile(r"\b(my|his|her|your|our|blue's) weight\b|\bweighs?\b[^.]*\b(you|me|him|her|I|we)\b|\b(I|you|he|she|we|they)( all)? weigh|too light|\bpounds\b|\blbs?\b|skinny|skin and bones|\bdiet|calorie", re.I)
     for k, s in b.STORIES.items():
         for t in [s.get('counter') or ''] + [x[1].replace('*', '') for x in s['beats']] + [q.get('card') or '' for x in s['beats'] for q in x[2]]: assert not rx.search(t), (k, t)
     assert not rx.search(_rd('studio', 'animkit', 'specs.py')) and not rx.search(_rd('studio', 'spirit', 'scripts.py'))

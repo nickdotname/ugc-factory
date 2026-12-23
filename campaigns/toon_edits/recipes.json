@@ -207,6 +207,11 @@
     "pi",
     "half",
     "third"
+   ],
+   "centre": [
+    "1",
+    "41",
+    "17"
    ]
   },
   "math3d": {
@@ -223,7 +228,32 @@
    ],
    "look": [
     "ink",
-    "plum"
+    "plum",
+    "cream"
+   ]
+  },
+  "blocks": {
+   "palette": [
+    "chalk",
+    "forest",
+    "ink",
+    "paper"
+   ],
+   "wall": [
+    "left",
+    "right"
+   ]
+  },
+  "doubling": {
+   "question": [
+    "blocks",
+    "sand"
+   ],
+   "look": [
+    "dusk",
+    "mint",
+    "paper",
+    "slate"
    ]
   }
  },
@@ -6444,6 +6474,145 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s08_math3d_937460.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "math3d",
+   "seed": 937460,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 169.641,
+    "t1": 183.751
+   },
+   "knobs": {
+    "topic": "mobius",
+    "look": "cream",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s05_math_31901.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "math",
+   "seed": 31901,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "ulam",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "tag",
+    "centre": "41",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s02_blocks_962053.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "blocks",
+   "seed": 962053,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 27.04,
+    "land": 16.07,
+    "clicks": [
+     3,
+     31,
+     314,
+     3141
+    ]
+   },
+   "knobs": {
+    "palette": "forest",
+    "wall": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s01_doubling_79524.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "doubling",
+   "seed": 79524,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "t0": 11.4461,
+    "land": 14.77,
+    "steps": 20,
+    "every": 2,
+    "bar": 7,
+    "question": "sand",
+    "a": 1000000,
+    "b": 1048576
+   },
+   "knobs": {
+    "question": "sand",
+    "look": "slate",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -6531,11 +6700,17 @@
     "pi": 3.0,
     "half": 1.0,
     "third": 1.0
+   },
+   "centre": {
+    "1": 2.0,
+    "41": 2.0,
+    "17": 1.0
    }
   },
   "math3d": {
    "look": {
     "ink": 3.0,
+    "cream": 2.0,
     "plum": 2.0
    }
   }
@@ -6748,6 +6923,11 @@
     "pi",
     "half",
     "third"
+   ],
+   "centre": [
+    "1",
+    "41",
+    "17"
    ]
   },
   "math3d": {
@@ -6764,7 +6944,32 @@
    ],
    "look": [
     "ink",
+    "cream",
     "plum"
+   ]
+  },
+  "blocks": {
+   "palette": [
+    "chalk",
+    "forest",
+    "ink",
+    "paper"
+   ],
+   "wall": [
+    "left",
+    "right"
+   ]
+  },
+  "doubling": {
+   "question": [
+    "blocks",
+    "sand"
+   ],
+   "look": [
+    "dusk",
+    "mint",
+    "paper",
+    "slate"
    ]
   }
  }
