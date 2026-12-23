@@ -49,6 +49,12 @@ targets:
     experiment: true
     per_night: 1
     join: 22
+  - campaign: retro_arcade     # studio/carts_video.py (2026-12-23, Dylan: "greatly improve ... so they feel like they vary more"): six invented 2D
+    style: carts               # games from six machines (studio/carts/), each its own size, palette, letters and joke, each shown once in 60 days.
+    paused: true               # until Dylan has seen the samples. Live, it takes a slot from arcade3d (posts a day stay as they are). ~2 min each.
+    experiment: true
+    per_night: 1
+    join: 22                   # it plays its own 40-44 beats from where the stretch starts
   - campaign: retro_arcade     # studio/insides_video.py (2026-12-22): why the aliens speed up: a machine that moves one alien per screen, run for real; the march meets the song at 22 left
     style: insides             # live 2026-12-23 (Dylan: yes). Evil Close Quarters only; one film a story of insides_video.STORIES, each made once (nightly.insides_ok).
     experiment: true
