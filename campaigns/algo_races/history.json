@@ -3209,6 +3209,300 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "ce4c60de-1cf2-43cb-b493-457630b4c50e",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same robot, same room, a different idea of cleaning\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.37,
+        "anchor_y": 0.63,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-e608b677-2230-4201-b1f4-ccd8d7b5bd14",
+      "post_ids": {
+        "races_ig": "igo-e608b677-2230-4201-b1f4-ccd8d7b5bd14"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "edffe84f-3204-4310-ade7-bb8fb9af7078",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same speed. different strategies. who ends up with the most?\n🎧 Passage (Waiting) – @close__quarters #algorithms #computerscience #coding #programming #simulation",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.589,
+        "anchor_y": 0.603,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-57d70dcc-d7fc-47a5-822e-24694057b4de",
+      "post_ids": {
+        "races_ig": "igo-57d70dcc-d7fc-47a5-822e-24694057b4de"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "51cc3020-d050-425c-a137-5e1d9d6395b9",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nobody is faster here. the plan is the only difference\n🎧 Suspended – @close__quarters #algorithms #computerscience #coding #programming #simulation",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.477,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-d9de5a22-3297-4f30-82b4-84ee4ea23da3",
+      "post_ids": {
+        "races_ig": "igo-d9de5a22-3297-4f30-82b4-84ee4ea23da3"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "66cf7683843a4c492081b59a5806d277322268a5d644c8f3fdf4924aadb4b99b",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "ebd5677a-e02e-4102-a921-c2011b579784",
+      "hook": "hook_07.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same maze for all four, turned a quarter each time\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #maze #programming",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.295,
+        "anchor_y": 0.636,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-3168879d-52dc-48ae-85bd-87a7e8dbb227",
+      "post_ids": {
+        "races_ig": "igo-3168879d-52dc-48ae-85bd-87a7e8dbb227"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "e5497dc6-b026-49ae-ba7e-66a4ad0ee80d",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "three get out. pick them before it starts\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #simulation #programming",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.668,
+        "anchor_y": 0.334,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-8fe71acf-9ff2-48a9-8ac4-a556f6c04d4c",
+      "post_ids": {
+        "races_ig": "igo-8fe71acf-9ff2-48a9-8ac4-a556f6c04d4c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "c2beffffc884921a061efd7492193746f070ac5dba46671500c27b77bbb67181",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "38e248a8-24a4-40cc-9612-77ee86dc94b3",
+      "hook": "hook_05.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "straight downhill is not always the way down\n🎧 Passage (Waiting) – @close__quarters #algorithms #machinelearning #coding #simulation #computerscience",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.411,
+        "anchor_y": 0.464,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-0595ae4b-538c-479e-9b8e-fe4d60ab1861",
+      "post_ids": {
+        "races_ig": "igo-0595ae4b-538c-479e-9b8e-fe4d60ab1861"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "9cb677ec-fa67-4879-a933-443d75492e15",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every step is a real calculation\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.689,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-6b29d642-6dc9-4811-a359-6c2c54e37067",
+      "post_ids": {
+        "races_ig": "igo-6b29d642-6dc9-4811-a359-6c2c54e37067"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-23T09:33:34.720606Z",
+      "item_id": "7206471a-41b1-4783-a6d3-f890d28cd94e",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "your pick is losing. it's early\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.74,
+        "anchor_y": 0.266,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }

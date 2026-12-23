@@ -2527,6 +2527,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-23T09:33:33.321643Z",
+      "item_id": "cd9b4488-9e7a-4553-8a34-a3f1e8f3cb73",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nobody on the train looked up\n🎧 Subway Maintenance – @close__quarters #newyorkcity #nyclife #ltrain #brooklyn",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.268,
+        "anchor_y": 0.348,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-760d4124-b31d-4156-98eb-7c3acb374d66",
+      "post_ids": {
+        "nyc_ig": "igo-760d4124-b31d-4156-98eb-7c3acb374d66"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-23T09:33:33.321643Z",
+      "item_id": "cc5afd05-96de-439d-8c86-46d46394f025",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "find your neighborhood\n🎧 Fixation – @close__quarters #nyc #newyork #dataviz #nycfacts",
+      "title": null,
+      "creative": "fixation",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.321,
+        "anchor_y": 0.493,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-2c9d6140-3906-47bd-8d18-3987dd3a4ba8",
+      "post_ids": {
+        "nyc_ig": "igo-2c9d6140-3906-47bd-8d18-3987dd3a4ba8"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

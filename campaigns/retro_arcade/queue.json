@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-22T17:07:34.445042Z",
+  "generated_at": "2026-12-23T12:09:22.227535Z",
   "items": [
     {
-      "id": "c0da10ea-9a05-4e27-b23d-a93575046cf5",
-      "scheduled_for": "2026-12-22T15:58:34.285714-05:00",
-      "rendered_at": "2026-12-22T11:34:04.996253Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-22/c0da10ea-9a05-4e27-b23d-a93575046cf5.mp4",
-      "caption": "this song on every retro device\n🎧 Notta Problem – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette",
+      "id": "db781c30-570b-4797-b63f-3198eea6c61d",
+      "scheduled_for": "2026-12-23T12:50:00-05:00",
+      "rendered_at": "2026-12-23T09:34:24.423318Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-23/db781c30-570b-4797-b63f-3198eea6c61d.mp4",
+      "caption": "it has a second phase. of course it has a second phase\n🎧 Notta Problem – @close__quarters #ps2 #retrogaming #lowpoly #bossfight",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.734,
-        "anchor_y": 0.585,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.55,
+        "anchor_y": 0.432,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -33,18 +33,18 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 3500,
+      "cover_at_ms": 8000,
       "posts": [
         {
           "account": "retro_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-c7d66114-4ab8-4ef9-9607-541d2e245e6c",
+          "buffer_post_id": "igo-8039c6da-330e-4443-946f-d8509b493012",
           "last_error": null,
-          "scheduled_for": "2026-12-24T12:50:00-05:00"
+          "scheduled_for": "2026-12-24T17:32:51.428571-05:00"
         }
       ],
       "captions": {},
@@ -55,11 +55,11 @@
       "last_error": null
     },
     {
-      "id": "cc2c7cef-04f7-40b9-926b-c2bfe2c36d41",
-      "scheduled_for": "2026-12-22T17:32:51.428571-05:00",
-      "rendered_at": "2026-12-22T11:34:04.996253Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-22/cc2c7cef-04f7-40b9-926b-c2bfe2c36d41.mp4",
-      "caption": "some evenings never really ended\n🎧 Notta Problem – @close__quarters #ps2aesthetic #nostalgia #dusk #retro",
+      "id": "c89747ed-48b8-4681-8ea0-7684b86468bd",
+      "scheduled_for": "2026-12-23T14:24:17.142857-05:00",
+      "rendered_at": "2026-12-23T09:34:24.423318Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-23/c89747ed-48b8-4681-8ea0-7684b86468bd.mp4",
+      "caption": "every level we never finished\n🎧 Fixation – @close__quarters #ps2aesthetic #ps2 #nostalgia #oneshot",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -69,88 +69,35 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.475,
-        "anchor_y": 0.742,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.732,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "retro_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style familiar is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "1f6b7fc9-7f7a-4c63-8bdd-1342320bf8c6",
-      "scheduled_for": "2026-12-22T19:07:08.571428-05:00",
-      "rendered_at": "2026-12-22T11:34:04.996253Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-22/1f6b7fc9-7f7a-4c63-8bdd-1342320bf8c6.mp4",
-      "caption": "the skill bar never went up\n🎧 Full Ride – @close__quarters #retrogaming #nostalgia #ps2aesthetic #gaming",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.483,
-        "anchor_y": 0.732,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "full_ride",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Full Ride, by @close__quarters. album: EDUCATION",
+      "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 4000,
+      "cover_at_ms": 14000,
       "posts": [
         {
           "account": "retro_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-5effc109-c3ea-4eab-be5e-4d8cd04cfb5a",
+          "buffer_post_id": "igo-f02a414f-18ee-4ecf-baed-a75928141eef",
           "last_error": null,
-          "scheduled_for": "2026-12-24T14:24:17.142857-05:00"
+          "scheduled_for": "2026-12-24T19:07:08.571428-05:00"
         }
       ],
       "captions": {},
@@ -161,23 +108,182 @@
       "last_error": null
     },
     {
-      "id": "9b4fbe16-803e-43e0-a6ac-996fa2b6936b",
-      "scheduled_for": "2026-12-22T20:41:25.714285-05:00",
-      "rendered_at": "2026-12-22T11:34:04.996253Z",
-      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-22/9b4fbe16-803e-43e0-a6ac-996fa2b6936b.mp4",
-      "caption": "the getaway car was a 1987 sedan\n🎧 Notta Problem – @close__quarters #retrogaming #nostalgia #ps2aesthetic #gaming",
+      "id": "73244c9b-42ee-4671-ad6a-e8a159a790de",
+      "scheduled_for": "2026-12-23T15:58:34.285714-05:00",
+      "rendered_at": "2026-12-23T09:34:24.423318Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-23/73244c9b-42ee-4671-ad6a-e8a159a790de.mp4",
+      "caption": "stage 1. the song is behind the wall\n🎧 Notta Problem – @close__quarters #ps2aesthetic #ps2 #retrogaming #liminalspaces #y2k",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.699,
-        "anchor_y": 0.548,
+        "anchor_x": 0.297,
+        "anchor_y": 0.401,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 2500,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1e8fa7e9-a3f5-497a-9c5a-2924dcf7a845",
+      "scheduled_for": "2026-12-23T17:32:51.428571-05:00",
+      "rendered_at": "2026-12-23T09:34:24.423318Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-23/1e8fa7e9-a3f5-497a-9c5a-2924dcf7a845.mp4",
+      "caption": "you waited for the good part with your finger on the button\n🎧 Recess (Rewind) – @close__quarters #ps2aesthetic #ps2 #retro #vinyl #cassette",
+      "title": null,
+      "parts": {
+        "hook": "hook_01.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.419,
         "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 4500,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5dc82871-d513-4b89-b497-37111cdf5259",
+      "scheduled_for": "2026-12-23T19:07:08.571428-05:00",
+      "rendered_at": "2026-12-23T09:34:24.423318Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-23/5dc82871-d513-4b89-b497-37111cdf5259.mp4",
+      "caption": "grandma's last job before retirement\n🎧 Myth of Sisyphus – @close__quarters #ps2 #y2k #retro #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.352,
+        "anchor_y": 0.577,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 4000,
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "692d03b5-89ba-4f24-969b-47803c574f52",
+      "scheduled_for": "2026-12-23T20:41:25.714285-05:00",
+      "rendered_at": "2026-12-23T09:34:24.423318Z",
+      "video_url": "https://factory.nickbenak.com/v/render-retro_arcade-2026-12-23/692d03b5-89ba-4f24-969b-47803c574f52.mp4",
+      "caption": "peak 2003 gaming\n🎧 Notta Problem – @close__quarters #ps2 #y2k #retro #2000s",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.634,
+        "anchor_y": 0.525,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -199,16 +305,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "pushed",
+          "status": "pending",
           "attempts": 0,
-          "buffer_post_id": "igo-227ff65c-74ef-4bd4-aa08-44aa66a699b9",
+          "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": "2026-12-24T15:58:34.285714-05:00"
+          "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

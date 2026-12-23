@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-22T17:06:52.171675Z",
+  "generated_at": "2026-12-23T12:09:29.694881Z",
   "items": [
-    {
-      "id": "3707d30d-d706-405c-98b2-3118eff310fb",
-      "scheduled_for": "2026-12-20T18:43:08.571428-05:00",
-      "rendered_at": "2026-12-20T20:24:16.344563Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-20/3707d30d-d706-405c-98b2-3118eff310fb.mp4",
-      "caption": "how computers actually decide things\n[pathfinding] [maze solving] [a star search] [breadth first search] [depth first search]\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.356,
-        "anchor_y": 0.748,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-85b8ef65-5b48-4e35-80dd-acdc147d3a74",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T12:26:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "e2820551-7a85-4408-a006-89836ccef2e0",
       "scheduled_for": "2026-12-20T20:17:25.714285-05:00",
@@ -313,6 +258,446 @@
         "kw": "line"
       },
       "cover_at_ms": 4500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ce4c60de-1cf2-43cb-b493-457630b4c50e",
+      "scheduled_for": "2026-12-23T12:26:00-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/ce4c60de-1cf2-43cb-b493-457630b4c50e.mp4",
+      "caption": "same robot, same room, a different idea of cleaning\n[robotics] [algorithm race] [simulation] [coding]\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.37,
+        "anchor_y": 0.63,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-e608b677-2230-4201-b1f4-ccd8d7b5bd14",
+          "last_error": null,
+          "scheduled_for": "2026-12-23T17:56:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "edffe84f-3204-4310-ade7-bb8fb9af7078",
+      "scheduled_for": "2026-12-23T13:48:30-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/edffe84f-3204-4310-ade7-bb8fb9af7078.mp4",
+      "caption": "same speed. different strategies. who ends up with the most?\nalgorithm visualization · territory simulation · computer science · algorithms\n🎧 Passage (Waiting) – @close__quarters #algorithms #computerscience #coding #programming #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.589,
+        "anchor_y": 0.603,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 11000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-57d70dcc-d7fc-47a5-822e-24694057b4de",
+          "last_error": null,
+          "scheduled_for": "2026-12-23T19:18:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "51cc3020-d050-425c-a137-5e1d9d6395b9",
+      "scheduled_for": "2026-12-23T15:11:00-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/51cc3020-d050-425c-a137-5e1d9d6395b9.mp4",
+      "caption": "nobody is faster here. the plan is the only difference\n[algorithm visualization] [territory simulation] [computer science] [algorithms]\n🎧 Suspended – @close__quarters #algorithms #computerscience #coding #programming #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.477,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Suspended, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-d9de5a22-3297-4f30-82b4-84ee4ea23da3",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T13:48:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ebd5677a-e02e-4102-a921-c2011b579784",
+      "scheduled_for": "2026-12-23T16:33:30-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/ebd5677a-e02e-4102-a921-c2011b579784.mp4",
+      "caption": "same maze for all four, turned a quarter each time\nmaze solving · pathfinding · algorithms · computer science\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #maze #programming",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.295,
+        "anchor_y": 0.636,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 11000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-3168879d-52dc-48ae-85bd-87a7e8dbb227",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T15:11:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e5497dc6-b026-49ae-ba7e-66a4ad0ee80d",
+      "scheduled_for": "2026-12-23T17:56:00-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/e5497dc6-b026-49ae-ba7e-66a4ad0ee80d.mp4",
+      "caption": "three get out. pick them before it starts\nsorting algorithms · sorting algorithm visualization · 3d animation · computer science\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #computerscience #coding #simulation #programming",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.668,
+        "anchor_y": 0.334,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 11000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-8fe71acf-9ff2-48a9-8ac4-a556f6c04d4c",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T16:33:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "38e248a8-24a4-40cc-9612-77ee86dc94b3",
+      "scheduled_for": "2026-12-23T19:18:30-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/38e248a8-24a4-40cc-9612-77ee86dc94b3.mp4",
+      "caption": "straight downhill is not always the way down\n🎧 Passage (Waiting) – @close__quarters #algorithms #machinelearning #coding #simulation #computerscience",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.411,
+        "anchor_y": 0.464,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-0595ae4b-538c-479e-9b8e-fe4d60ab1861",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T17:56:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9cb677ec-fa67-4879-a933-443d75492e15",
+      "scheduled_for": "2026-12-23T20:41:00-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/9cb677ec-fa67-4879-a933-443d75492e15.mp4",
+      "caption": "every step is a real calculation\n🎧 Epilogue: Dismissal – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.689,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6000,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-6b29d642-6dc9-4811-a359-6c2c54e37067",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T19:18:30-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7206471a-41b1-4783-a6d3-f890d28cd94e",
+      "scheduled_for": "2026-12-23T22:03:30-05:00",
+      "rendered_at": "2026-12-23T09:33:34.720606Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/7206471a-41b1-4783-a6d3-f890d28cd94e.mp4",
+      "caption": "your pick is losing. it's early\nmaze algorithm · pathfinding visualization · computer science · algorithms\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.74,
+        "anchor_y": 0.266,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 11500,
       "posts": [
         {
           "account": "races_ig",

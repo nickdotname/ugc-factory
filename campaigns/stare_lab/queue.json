@@ -1,63 +1,6 @@
 {
-  "generated_at": "2026-12-22T17:02:10.779784Z",
+  "generated_at": "2026-12-23T12:10:30.432762Z",
   "items": [
-    {
-      "id": "455c76e1-0843-431a-b850-001156fcf07e",
-      "scheduled_for": "2026-12-13T18:07:00-05:00",
-      "rendered_at": "2026-12-13T08:33:44.071301Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-13/455c76e1-0843-431a-b850-001156fcf07e.mp4",
-      "caption": "one pixel from each side. same hex code\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.63,
-        "anchor_y": 0.67,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c7f7e1ff-4071-41d9-8985-3f68d6ebd9da",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T18:07:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one pixel from each side. same hex code\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Prologue: Before"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "d68726ef-1694-49fd-af15-b27b64c9b71a",
       "scheduled_for": "2026-12-18T16:17:00-05:00",
@@ -116,63 +59,6 @@
       "last_error": null
     },
     {
-      "id": "c5d07662-c997-4a90-973c-e1b045055b12",
-      "scheduled_for": "2026-12-18T19:57:00-05:00",
-      "rendered_at": "2026-12-18T13:00:24.732328Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-18/c5d07662-c997-4a90-973c-e1b045055b12.mp4",
-      "caption": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.407,
-        "anchor_y": 0.46,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Myth of Sisyphus by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bc2cb722-3820-4fc6-adaf-4fde7aa74f76",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T14:27:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Myth of Sisyphus: link in bio"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "d206859e-6221-4825-8bd7-352606f4f382",
       "scheduled_for": "2026-12-20T18:07:00-05:00",
       "rendered_at": "2026-12-20T20:28:25.004848Z",
@@ -223,61 +109,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2fb40c2c-73d5-488d-b7cd-76686015099d",
-      "scheduled_for": "2026-12-21T18:07:00-05:00",
-      "rendered_at": "2026-12-21T11:35:24.586437Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/2fb40c2c-73d5-488d-b7cd-76686015099d.mp4",
-      "caption": "the colour around a thing changes the colour you see. not the colour it is\n🎧 Passage (Waiting) – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.319,
-        "anchor_y": 0.401,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Passage (Waiting) by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: hue set=cobalt is retired in studio/nightly.yaml",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -503,61 +334,6 @@
       "last_error": null
     },
     {
-      "id": "eaa032b0-edc3-4ba5-9bdf-31ad82df17db",
-      "scheduled_for": "2026-12-22T16:17:00-05:00",
-      "rendered_at": "2026-12-21T12:48:57.860374Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-21/eaa032b0-edc3-4ba5-9bdf-31ad82df17db.mp4",
-      "caption": "nothing in the dots moves. only what's around them\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
-      "title": null,
-      "parts": {
-        "hook": "hook_29.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.47,
-        "anchor_y": 0.701,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e637b8af-67af-465d-80d7-ad73332a337a",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T16:17:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "d8064ac9-f162-4f5d-9e1e-cec005ef5121",
       "scheduled_for": "2026-12-22T18:07:00-05:00",
       "rendered_at": "2026-12-21T12:48:57.860374Z",
@@ -608,61 +384,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9c00a65a-e689-4df7-be3a-33464c1579b5",
-      "scheduled_for": "2026-12-22T19:57:00-05:00",
-      "rendered_at": "2026-12-22T09:42:03.013714Z",
-      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-22/9c00a65a-e689-4df7-be3a-33464c1579b5.mp4",
-      "caption": "the surroundings do the lying. take them away and the two pieces match\n[ponzo illusion] [size illusion] [optical illusion] [perception]\n🎧 Prologue: Before – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
-      "title": null,
-      "parts": {
-        "hook": "hook_28.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.542,
-        "anchor_y": 0.675,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Prologue: Before · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "eyetrick_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a5c0dc4d-c89f-43eb-be6b-f25d8bf5fbc3",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T12:37:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -935,6 +656,96 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "acb07fef-7272-49c4-a9a3-baa760473164",
+      "scheduled_for": "2026-12-23T19:57:00-05:00",
+      "rendered_at": "2026-12-23T12:02:22.203617Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-23/acb07fef-7272-49c4-a9a3-baa760473164.mp4",
+      "caption": "one dot and a countdown. the last seconds are the point\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_31.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.436,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "919ad6b7-6f07-4867-9d5a-b5202a08358a",
+      "scheduled_for": "2026-12-23T21:47:00-05:00",
+      "rendered_at": "2026-12-23T12:02:22.203617Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-23/919ad6b7-6f07-4867-9d5a-b5202a08358a.mp4",
+      "caption": "cover the stripes with your thumb and try again\n[confetti illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_32.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.658,
+        "anchor_y": 0.428,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",

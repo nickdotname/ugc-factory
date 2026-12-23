@@ -1,77 +1,24 @@
 {
-  "generated_at": "2026-12-22T20:09:35.771332Z",
+  "generated_at": "2026-12-23T12:09:13.519711Z",
   "items": [
     {
-      "id": "b754e749-8d16-4a46-b624-306fd019a80e",
-      "scheduled_for": "2026-12-22T12:58:00-05:00",
-      "rendered_at": "2026-12-22T17:28:21.739160Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-22/b754e749-8d16-4a46-b624-306fd019a80e.mp4",
-      "caption": "aisle 9, frozen foods\n🎧 Suspended – @close__quarters #relatable #girlythings #mood",
+      "id": "59e0a8ad-510e-4d4d-bdf7-b2c1fc05ed48",
+      "scheduled_for": "2026-12-23T12:58:00-05:00",
+      "rendered_at": "2026-12-23T09:33:31.666871Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-23/59e0a8ad-510e-4d4d-bdf7-b2c1fc05ed48.mp4",
+      "caption": "five things i told my hairdresser:\n🎧 Evil Close Quarters – @close__quarters #relatable #girlhumor #overthinking #mood",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_10.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.446,
-        "anchor_y": 0.366,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Suspended by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "her_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-f333ff76-abdb-433d-a793-568a163db0bb",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T18:58:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bb0f80bb-105a-47f5-85eb-40fe9631821b",
-      "scheduled_for": "2026-12-22T18:58:00-05:00",
-      "rendered_at": "2026-12-22T17:28:21.739160Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-22/bb0f80bb-105a-47f5-85eb-40fe9631821b.mp4",
-      "caption": "pov: you worked a double and still went out\n🎧 Evil Close Quarters – @close__quarters #relatable #lyrics #girlythings #mood",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.258,
-        "anchor_y": 0.517,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.287,
+        "anchor_y": 0.389,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -86,23 +33,182 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [
+        {
+          "account": "her_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fd742051-f930-48a8-a19a-a0756904ed9d",
+      "scheduled_for": "2026-12-23T18:58:00-05:00",
+      "rendered_at": "2026-12-23T09:33:31.666871Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-23/fd742051-f930-48a8-a19a-a0756904ed9d.mp4",
+      "caption": "🎧 Prologue: Before – @close__quarters #relatable #girlhumor #overthinking #mood",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.67,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4000,
       "posts": [
         {
           "account": "her_ig",
           "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2df9d003-4ad4-44bf-a74a-02af2b708071",
+      "scheduled_for": "2026-12-24T12:58:00-05:00",
+      "rendered_at": "2026-12-23T12:03:32.802690Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-23/2df9d003-4ad4-44bf-a74a-02af2b708071.mp4",
+      "caption": "be honest. do i text him\n🎧 Epilogue: Dismissal – @close__quarters #relatable #girlhumor #thoughts",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.258,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Epilogue: Dismissal. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 7000,
+      "posts": [
+        {
+          "account": "her_ig",
+          "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-82751257-6a7a-4e41-8cf6-0cf5895947f9",
+          "buffer_post_id": "igo-dbeac6fe-f2d9-42d6-a945-08a4036da45e",
           "last_error": null,
-          "scheduled_for": "2026-12-24T12:58:00-05:00"
+          "scheduled_for": "2026-12-24T18:58:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
       "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e3b81159-03b8-4004-a873-a4e2bf533f27",
+      "scheduled_for": "2026-12-24T18:58:00-05:00",
+      "rendered_at": "2026-12-23T12:03:32.802690Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_her-2026-12-23/e3b81159-03b8-4004-a873-a4e2bf533f27.mp4",
+      "caption": "dear you, draft nine\n🎧 Myth of Sisyphus – @close__quarters #unsentletters #relatable #lyrics",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.395,
+        "anchor_y": 0.27,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "her_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
