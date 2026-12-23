@@ -21,11 +21,13 @@ jobs:
           pip install -q -r requirements.txt -r studio/requirements.txt playwright
           bash studio/animkit/setup.sh
       - name: render
+        timeout-minutes: 36
         run: |
           mkdir -p out; read -r mode a b < .github/held_7.txt
-          for r in "$a-$(( (a+b)/2 ))" "$(( (a+b)/2 ))-$b"; do timeout 1500 python .github/held_film.py held .github/held_7.json out $r; done
+          for r in 195-396 396-594 594-792 0-195; do timeout 1000 python .github/held_film.py held .github/held_7.json out $r || true; done
           ls -la out
       - name: publish
+        if: always()
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git clone -q --depth 1 --branch winners-b-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
