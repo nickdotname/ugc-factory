@@ -1,26 +1,20 @@
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/modules/rnn.py:123: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  warnings.warn(
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Collecting en-core-web-sm==3.8.0
+  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 65.0 MB/s  0:00:00
+Installing collected packages: en-core-web-sm
+Successfully installed en-core-web-sm-3.8.0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
 characters: {'guide': 372, 'aisle': 357, 'foxes': 297, 'safety': 358, 'socks': 287}
 guide 23.1 s
-eleven: Sawyer read 369 characters for 148 credits
 aisle 22.4 s
-eleven: Matthew George read 313 characters for 125 credits
 foxes 18.6 s
-Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/tale/read.py", line 38, in <module>
-    if __name__ == '__main__': main()
-                               ^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/tale/read.py", line 28, in main
-    for k, r in zip(ks, eleven.read_lines([lines[i][1] for i in ks], getattr(cast, v), SC.MOOD[n], 'tale', SR, MODEL)): got[k] = r
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 245, in read_lines
-    y, w = raw(script(lines, mood), voice, mood, page, sr, model); y, w = tighten(y, sr, w, voice['cap']); y, w = stretch(y, sr, w, voice['tempo'])
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 201, in raw
-    rec = held(text, voice, mood, model) or buy(text, voice, mood, page, model)
-                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 166, in buy
-    try: guard(page, n)
-         ^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 117, in guard
-    if s.spent(today()) + credits > cast.NIGHT: raise Unavailable('tonight\'s limit is reached')
-                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-eleven.Unavailable: tonight's limit is reached
+safety: tonight's limit is reached
+[38;5;2m✔ Download and installation successful[0m
+You can now load the package via spacy.load('en_core_web_sm')
+safety 22.5 s
+socks: tonight's limit is reached
+socks 19.3 s
