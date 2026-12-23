@@ -9806,6 +9806,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_holo_578170.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "holo",
+   "seed": 578170,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "t0": 43.066,
+    "t1": 65.352,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "solar",
+    "pace": "twobar",
+    "open": "rainbow",
+    "q": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
