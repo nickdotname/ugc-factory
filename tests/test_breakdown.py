@@ -171,9 +171,9 @@ def test_the_band_page_makes_one_a_night_and_it_is_never_cut(BV):
     from src.platforms import Service
     cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
     (t,) = [t for t in cfg['targets'] if t['campaign'] == 'cq_band' and t['style'] == 'breakdown']
-    assert t['per_night'] == 1 and t.get('paused')        # 2026-12-18: close__quarters to one post a day, the cutout (Muse audit, Dylan approved)
+    assert t['per_night'] == 1 and not t.get('paused')    # 2026-12-23: takes turns with bandworlds for the page's one post a day
     conf = yaml.safe_load((REPO / "campaigns" / "cq_band" / "config.yaml").read_text(encoding="utf-8"))
-    assert conf['selection']['style_quota'].get('breakdown', 0) == 0 and conf['posting']['posts_per_day'] == sum(conf['selection']['style_quota'].values())
+    assert conf['selection']['style_quota']['breakdown'] == 1 and conf['posting']['posts_per_day'] == 1
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8")
     assert "'breakdown'" in re.search(r"^WHOLE = \{([^}]*)\}", src, re.M).group(1) and "VISUAL['breakdown'] = 'breakdown_video.py'" in src
     path = REPO / "campaigns" / "cq_band" / "captions" / "breakdown.txt"
