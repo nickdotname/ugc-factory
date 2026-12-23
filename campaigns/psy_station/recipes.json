@@ -9458,6 +9458,134 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_tripintro_356895.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 356895,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 48.22,
+    "trial": true
+   },
+   "knobs": {
+    "place": "dinner",
+    "plot": "selfmodel",
+    "message": "Social -50 / pass the potatoes",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "low",
+    "entities": "place",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01_tripintro_394191.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 394191,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 23.4,
+    "t1": 45.9
+   },
+   "knobs": {
+    "place": "dinner",
+    "plot": "gravy",
+    "message": "Family dinner / the roast is staring",
+    "wallpaper": "sky",
+    "flavor": "tunnel",
+    "angle": "close",
+    "entities": "place",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "free",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_tripintro_197462.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "tripintro",
+   "seed": 197462,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 77.14,
+    "t1": 99.64,
+    "trial": true
+   },
+   "knobs": {
+    "place": "classroom",
+    "plot": "program",
+    "message": "Focus -100 / the board is breathing",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "game",
+    "entities": "jesters",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -9701,7 +9829,10 @@
     "Respect -100 / vibes +100",
     "You take a huge hit / before the math test",
     "Focus -100 / the board is breathing",
-    "Pop quiz: NOW / reality: optional"
+    "Pop quiz: NOW / reality: optional",
+    "You take a huge hit / family dinner in 5 min",
+    "Social -50 / pass the potatoes",
+    "Family dinner / the roast is staring"
    ],
    "wallpaper": [
     "teal",
@@ -9755,11 +9886,20 @@
     "program",
     "number",
     "something",
-    "second"
+    "second",
+    "gravy",
+    "grace",
+    "seconds",
+    "prediction",
+    "selfmodel"
    ],
    "acts": [
     "one",
     "four"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "triptake": {
@@ -10385,16 +10525,9 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / off to the DMT realm",
-    "Fun +1000 / reality: loading...",
-    "Third eye: OPEN / please do not disturb",
-    "You close your eyes / and the room melts",
-    "You hear colours / Fun: maxed out",
-    "Reality -50 / vibes +500",
-    "The walls breathe / just a little",
-    "Leaving the body / back in 3 minutes",
-    "Mind: expanding / please wait...",
-    "Ego: deleted / vibes: immaculate"
+    "You take a huge hit / before the math test",
+    "Focus -100 / the board is breathing",
+    "Pop quiz: NOW / reality: optional"
    ],
    "wallpaper": [
     "teal",
@@ -10434,15 +10567,19 @@
     "jesters"
    ],
    "plot": [
-    "breathing",
-    "doorbell",
-    "mirror",
-    "something",
-    "second"
+    "question14",
+    "slides",
+    "attendance",
+    "program",
+    "number"
    ],
    "acts": [
     "one",
     "four"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "triptake": {
