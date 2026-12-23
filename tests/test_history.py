@@ -1,5 +1,5 @@
 """studio/history_video.py (what.if.town, 2026-12-23): what if a moment of history ran on our song."""
-import os, re, sys
+import os, pathlib, re, sys
 import pytest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(REPO, 'studio')); sys.path.insert(0, os.path.join(REPO, 'studio', 'history'))
@@ -33,15 +33,16 @@ def test_captions_say_something(st):
 def test_every_staged_story_has_its_shots_and_sounds():
     import cues, sfx
     for st in H.ready():
-        src = open(os.path.join(REPO, 'studio', 'history', st + '.py')).read(); table = src[src.rindex('SHOTS ='):]; p = lay(st); assert all(re.search(r'\b%s=\[' % b['shot'], table) for b in p['beats']); ev = cues.sounds(p); assert ev and all(e[0] in sfx.NAMES and -.5 < e[1] < p['dur'] for e in ev)
+        src = pathlib.Path(REPO, 'studio', 'history', st + '.py').read_text(); table = src[src.rindex('SHOTS ='):]; p = lay(st); assert all(re.search(r'\b%s=\[' % b['shot'], table) for b in p['beats']); ev = cues.sounds(p); assert ev and all(e[0] in sfx.NAMES and -.5 < e[1] < p['dur'] for e in ev)
     assert set(H.ready()) == {'troy', 'pyramid'}
 
 
 def test_new_sounds_play():
+    pytest.importorskip('numpy')
     import sfx
     for n in ('knock', 'creak', 'clang', 'cheer'): y = sfx.sound(n); assert abs(abs(y).max() - 1) < 1e-6
 
 
 def test_paused_and_never_nightly():
-    yaml = pytest.importorskip('yaml'); t = [x for x in yaml.safe_load(open(os.path.join(REPO, 'studio', 'nightly.yaml')))['targets'] if x['style'] == 'history']; assert len(t) == 1 and t[0]['paused'] and t[0]['per_night'] == 0
+    yaml = pytest.importorskip('yaml'); t = [x for x in yaml.safe_load(pathlib.Path(REPO, 'studio', 'nightly.yaml').read_text())['targets'] if x['style'] == 'history']; assert len(t) == 1 and t[0]['paused'] and t[0]['per_night'] == 0
     import cast; assert cast.PAGES['history']['live'] is False
