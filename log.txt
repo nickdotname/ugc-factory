@@ -1,7 +1,26 @@
 characters: {'guide': 372, 'aisle': 357, 'foxes': 297, 'safety': 358, 'socks': 287}
-eleven: Hollis read 267 characters for 107 credits
-eleven: Sorrel read 115 characters for 46 credits
-[out#0/ogg @ 0x5582b44a1d00] Error opening output /home/runner/work/ugc-factory/ugc-factory/studio/tale/reads/guide.ogg: No such file or directory
-Error opening output file /home/runner/work/ugc-factory/ugc-factory/studio/tale/reads/guide.ogg.
-Error opening output files: No such file or directory
-ffmpeg
+guide 23.1 s
+eleven: Sawyer read 369 characters for 148 credits
+aisle 22.4 s
+eleven: Matthew George read 313 characters for 125 credits
+foxes 18.6 s
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/tale/read.py", line 38, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/tale/read.py", line 28, in main
+    for k, r in zip(ks, eleven.read_lines([lines[i][1] for i in ks], getattr(cast, v), SC.MOOD[n], 'tale', SR, MODEL)): got[k] = r
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 245, in read_lines
+    y, w = raw(script(lines, mood), voice, mood, page, sr, model); y, w = tighten(y, sr, w, voice['cap']); y, w = stretch(y, sr, w, voice['tempo'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 201, in raw
+    rec = held(text, voice, mood, model) or buy(text, voice, mood, page, model)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 166, in buy
+    try: guard(page, n)
+         ^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/eleven.py", line 117, in guard
+    if s.spent(today()) + credits > cast.NIGHT: raise Unavailable('tonight\'s limit is reached')
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+eleven.Unavailable: tonight's limit is reached
