@@ -1342,3 +1342,21 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Voice**: Kokoro, read once by `studio/turn_read.py` where huggingface.co can be reached, kept in the repo; change a line and it must be read again (exit 3 until then). `voice.book('turn', ...)` asks for the paid voice first (cast.py, off).
 - A script belongs to a page (`dice: {script: ...}`), and is one video: `REPEAT_DAYS` keeps it off for 60 days. The other six scripts are written, not drawn; none is for the notes pages.
 - To add one: the fact and its source first, read it out loud, then a film module with `shots`, `sfx`, `frame(t)`. Look at `--frames auto` before a full render; `--sound` writes only the mix.
+
+## tale: stories that each have their own world (2026-12-23, paused on psychedelic.station)
+`studio/tale_video.py`; words, casts and silences `studio/tale/scripts.py`; one module a story (`studio/tale/<story>.py`), the drawing table `studio/tale/kit.py` (cairo shapes, numpy / OpenCV media: no browser, no Blender); readings `studio/tale/reads`. Why: Dylan, 12-23, "they kind of all just feel the same": the old trips share dolls, room, popup and rainbow phase.
+
+| story | medium and palette | how it gets strange | last line |
+|---|---|---|---|
+| guide | oil paintings (real strokes, `Oil`) on a white museum wall; bottle green, vermilion | the sea leaks out of its frame, then the room is paint | "Goodnight, fourteen." |
+| aisle | three-ink print, halftone, plates off register; coral, green, yellow | the plates come apart and each is a man | "None of them got the milk." |
+| cards | black-and-white silent film, crooked sets, no voice | he takes NOT out of a title card; the film slips and burns | (he puts it before THE END) |
+| foxes | flat 1970s counting book; ochre, rust, olive | one zoom out: blanket, hill and night are foxes | "And the night lay down." |
+| safety | an aeroplane's safety card; charcoal, orange, grey | the card folds itself into a plane | "We have been landing shortly since 1974." |
+| socks | knitted puppets, tomato curtain, mustard desk | the camera goes down the arm | "We'll be right ba-" |
+
+- **Shape**: something ordinary said flatly, one impossible thing, a last line that lands on the picture. 18-36 s. Never the rainbow tunnel: the strange part is made of the medium.
+- **Song**: `drop_of` starts the song so that its biggest rise in level falls on the story's `hit`; ducked 13 dB under the voice, the singer out from the first line to the last (stems).
+- **Rate**: a pose is held (12-16 a second), so a film is 330-450 pictures.
+- **Voices**: ElevenLabs v4, one cast a story, bought ONCE on a runner by `studio/tale/read.py` and kept in the repo; nothing is bought at night. `--free` reads with Kokoro what the day's limit stops (`engine` in the json says which); a later run without `--free` replaces only those.
+- **New story**: lines in `scripts.py`, a module with `Film(R, beats, credit, seed)` (`rate`, `dur`, `hit`, `sfx`, `draw(t)`), `captions/tale-<story>.txt`, a new medium AND a new palette. `CQ_KNOBS='{"story":"aisle"}' python studio/tale_video.py studio/songs/talk 5 /tmp/s.png --frames auto`.

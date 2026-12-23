@@ -140,7 +140,7 @@ class Film:
         if t >= self.cut_voice: mc = 0
         bl = lambda o, q=2.7: 1. if (t + o) % q < .14 and t > .4 else 0.; S = None; wv = lambda a, sp, o=0: a * math.sin(t * sp + o)
         if shot == 'two':
-            gone = t >= self.up; sg = ease(clamp((t - self.drop) / .28)) if gone else 0; sgd = 1. if gone and t > self.drop + .12 else 0.; sgd = ease(clamp((t - self.drop - .12) / .28)) if gone else 0; z = 1 + .035 * u; S = Set(curtain(t, 0, 0, z)); y = 1230
+            gone = t >= self.up; sg = ease(clamp((t - self.drop) / .28)) if gone else 0; sgd = 1. if gone and t > self.drop + .12 else 0.; sgd = ease(clamp((t - self.drop - .12) / .28)) if gone else 0; z = 1 + .02 * u; S = Set(curtain(t, 0, 0, z)); y = 1230
             self.backdrop(S, t, b)
             lookc = ((.6, 0) if u < 1.6 and not gone else (0, 0)) if not gone else (0, 0); CARL.draw(S, 212, y + 60, 1.12 * z, t, mc, lookc, wv(3, 2.3) - 4 * mc - 5 * b * (1 - sg), sag=sg, lid=max(bl(0), .55 * sg)); DENNIS.draw(S, 872, y + 60, 1.08 * z, t + 1, md, (-.9, .2) if not gone else (0, .4), wv(3, 1.9, 1) + 4 * b * (1 - sgd), sag=sgd, lid=max(bl(1.1), .55 * sgd), worry=1)
             self.desk(S, y, 1.0); self.mug(S, 450, y - 22, 1, TEAL); self.mug(S, 612, y - 22, 1, CREAM)
@@ -164,7 +164,7 @@ class Film:
         img = S.img; yy, xx = np.mgrid[0:H:8, 0:W:8].astype('f4'); v = 1.10 - .50 * (((xx - 540) / 760) ** 2 + ((yy - 830) / 1200) ** 2); img = img * cv2.resize(np.clip(v, .3, 1.1), (W, H))[..., None]
         p = Pen(); cap = next((c for c in self.caps if c[0] <= t < c[1]), None)
         if cap:
-            for i, s in enumerate(cap[3]): p.letters(s, 540, 1530 + i * 96 - (len(cap[3]) - 1) * 46, 86, F); p.line('#2A130C', 17, keep=True); p.fill(CREAM if cap[2] == 'host' else '#FFD25E')
+            for i, s in enumerate(cap[3]): p.letters(s, 540, (1580 if len(cap[3]) > 2 else 1530) + i * 96 - (len(cap[3]) - 1) * 46, 86, F); p.line('#2A130C', 17, keep=True); p.fill(CREAM if cap[2] == 'host' else '#FFD25E')
         p.text(self.credit, 540, 1735, 32, SMALL, CREAM, a=.8); img = k.cast_shadow(img, p.layer(), 0, 5, 12, .5); img = k.over(img, p.layer())
         i = int(t * self.rate); return (np.clip(img + .012 * np.roll(k.noise(9, 1.5), (i * 37 % 97, i * 53 % 89), (0, 1))[..., None], 0, 1) * 255).astype(np.uint8)
 
