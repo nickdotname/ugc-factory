@@ -147,6 +147,12 @@ targets:
     per_night: 0              # 2026-12-23: with the lyric films, to their own page
     join: 20
     trial: true
+  - campaign: cq_band       # close__quarters, 2026-12-23 (studio/bandworlds_video.py): the two of them dancing in one take, they and the place
+    style: bandworlds         # turned into oil paint, glass, thread, clay, paper, neon, a woodblock print, one a bar; the real footage on the drop.
+    paused: true              # until Dylan has seen the samples. ~7 min of a runner each. Trial reels only.
+    per_night: 1
+    join: 20
+    trial: true
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
     style: breakdown          # crowd: full mix, drums alone, bass alone, the voice alone, everything back; each part really heard alone
     # (full-quality stems separated for the video's own stretch, studio/hifi.py: the studio job installs the separator in
