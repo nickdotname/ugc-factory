@@ -1,44 +1,115 @@
-wont-be-the-same-again bars [73.73, 75.47, 76.1, 76.73, 78.87, 81.47, 82.3, 84.01, 85.73] ['oil', 'glass', 'clay', 'real', 'neon', 'wood', 'thread', 'paper'] [('bf_arc_b_a', 0.0), ('bf_arc_b_b', 0.0)] {'take': 'film', 'opens': 'oil', 'pal': '0', 'walk': 'sway', 'drop': 'middle', 'words': 'sung'} ['arc de triumph?', 'Close', 'Quarters', 'ITL in esplanade', 'de la defense,', 'We run', 'it up in', 'Bastille its', 'the cycle tour de', 'France, I stuck', 'awake at night,', "can't even listen", 'to my thoughts', 'anymore.']
-bar 2 clay
-bar 1 glass
-bar 3 real
-bar 5 wood
+[0;93m2026-12-23 20:34:52.941541524 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+arc_b 26 [('a', np.float64(2.6531), True), ('b', np.float64(3.6749), True)]
+pla_a 9 [('a', np.float64(3.1496), False), ('b', np.float64(3.0252), False)]
+pla_b 9 [('b', np.float64(2.1739), True), ('a', np.float64(2.1583), True)]
+pla_c 32 [('a', np.float64(3.3771), False), ('b', np.float64(3.005), False)]
+bas_b 39 [('a', np.float64(2.6463), True), ('b', np.float64(4.4635), True)]
+pla_d 12 [('b', np.float64(1.5988), True), ('a', np.float64(1.7869), True)]
+pla_e 51 [('a', np.float64(2.8662), False), ('b', np.float64(2.6296), False)]
+pla_f 9 [('b', np.float64(1.2652), True), ('a', np.float64(2.0214), True)]
+pla_g 9 [('a', np.float64(3.1579), False), ('b', np.float64(3.0), False)]
+pla_h 32 [('b', np.float64(1.4964), True), ('a', np.float64(1.4188), True)]
+pla_i 19 [('a', np.float64(3.0025), False), ('b', np.float64(2.488), False)]
+pla_j 31 [('b', np.float64(1.6587), True), ('a', np.float64(2.0493), True)]
+pla_k 9 [('a', np.float64(2.9801), False), ('b', np.float64(2.8611), False)]
+pla_l 9 [('b', np.float64(2.0574), True), ('a', np.float64(1.8456), True)]
+pla_m 9 [('a', np.float64(2.9777), False), ('b', np.float64(2.8436), False)]
+pla_n 22 [('b', np.float64(1.4198), True), ('a', np.float64(1.8692), True)]
+pla_o 10 [('a', np.float64(2.9268), False), ('b', np.float64(2.7778), False)]
+pla_p 19 [('b', np.float64(1.5902), True), ('a', np.float64(1.7435), True)]
+pla_q 22 [('a', np.float64(2.9221), False), ('b', np.float64(2.7692), False)]
+plate arc 17 never seen empty: 2.9%
+plate pla 232 never seen empty: 0.0%
+plate bas 20 never seen empty: 0.5%
+
+real	11m2.312s
+user	19m5.968s
+sys	1m30.285s
+bf_arc_b_a 26 face seen in 100%
+bf_arc_b_b 26 face seen in 57%
+bf_pla_a_a 9 face seen in 100%
+bf_pla_a_b 9 face seen in 0%
+bf_pla_b_b 9 face seen in 22%
+bf_pla_b_a 9 face seen in 100%
+bf_pla_c_a 32 face seen in 93%
+bf_pla_c_b 32 face seen in 0%
+bf_bas_b_a 39 face seen in 0%
+bf_bas_b_b 39 face seen in 0%
+bf_pla_d_b 12 face seen in 100%
+bf_pla_d_a 12 face seen in 83%
+bf_pla_e_a 51 face seen in 90%
+bf_pla_e_b 51 face seen in 80%
+bf_pla_f_b 9 face seen in 77%
+bf_pla_f_a 9 face seen in 11%
+bf_pla_g_a 9 face seen in 0%
+bf_pla_g_b 9 face seen in 100%
+bf_pla_h_b 32 face seen in 96%
+bf_pla_h_a 32 face seen in 100%
+bf_pla_i_a 19 face seen in 100%
+bf_pla_i_b 19 face seen in 100%
+bf_pla_j_b 31 face seen in 100%
+bf_pla_j_a 31 face seen in 100%
+bf_pla_k_a 9 face seen in 100%
+bf_pla_k_b 9 face seen in 100%
+bf_pla_l_b 9 face seen in 100%
+bf_pla_l_a 9 face seen in 100%
+bf_pla_m_a 9 face seen in 55%
+bf_pla_m_b 9 face seen in 100%
+bf_pla_n_b 22 face seen in 100%
+bf_pla_n_a 22 face seen in 50%
+bf_pla_o_a 10 face seen in 100%
+bf_pla_o_b 10 face seen in 100%
+bf_pla_p_b 19 face seen in 100%
+bf_pla_p_a 19 face seen in 68%
+bf_pla_q_a 22 face seen in 100%
+bf_pla_q_b 22 face seen in 63%
+
+real	0m12.964s
+user	0m16.793s
+sys	0m0.737s
+wont-be-the-same-again bars [75.47, 76.1, 76.73, 78.87, 81.47, 82.3, 84.01, 85.73, 86.37, 87.0, 89.19] ['oil', 'glass', 'clay', 'neon', 'wood', 'real', 'thread', 'paper', 'oil', 'neon'] [('bf_pla_a_a', 0.0), ('bf_pla_a_b', 0.0)] {'take': 'film', 'opens': 'oil', 'pal': '0', 'walk': 'sway', 'drop': 'middle', 'words': 'sung'} ['Quarters', 'ITL in esplanade', 'de la defense,', 'We run', 'it up in', 'Bastille its', 'the cycle tour de', 'France, I stuck', 'awake at night,', "can't even listen", 'to my thoughts', 'anymore.', "Fuck I'm crying,", 'cause we could', 'have been', 'so much more.']
 bar 0 oil
-bar 6 thread
-bar 4 neon
+bar 1 glass
+bar 4 wood
+bar 5 real
+bar 2 clay
+bar 3 neon
 bar 7 paper
+bar 6 thread
+bar 8 oil
+bar 9 neon
 done out/paris.mp4
 
-real	8m21.305s
-user	24m25.225s
-sys	0m24.187s
-wont-be-the-same-again bars [140.6, 142.31, 144.0, 144.67, 145.27, 145.93, 148.07, 148.93, 150.83, 151.53, 152.17, 153.43, 154.32] ['clay', 'glass', 'paper', 'neon', 'wood', 'thread', 'oil', 'clay', 'neon', 'paper', 'real', 'glass'] [('bf_arc_a_a', 0.0), ('bf_arc_a_b', 0.0)] {'take': 'film', 'opens': 'clay', 'pal': '2', 'walk': 'sway', 'drop': 'late', 'words': 'sung'} ['that this trip will', 'do some healing,', 'yeah its a brand', 'new night theres', 'hearts out', 'for the stealing,', "let's get leaving,", 'we on top there', "ain't no ceiling,", 'Aye get your ass', "up, ain't no more", 'time to be down', 'in a rut, down,', "ain't no rush,", 'you pull']
-bar 3 neon
-bar 2 paper
-bar 0 clay
-bar 4 wood
+real	7m48.098s
+user	22m28.337s
+sys	0m27.586s
+wont-be-the-same-again bars [85.73, 86.37, 87.0, 89.17, 90.47, 92.6, 93.23, 93.87, 94.5, 96.0, 96.67, 97.97, 99.45] ['wood', 'glass', 'clay', 'neon', 'paper', 'thread', 'oil', 'wood', 'glass', 'clay', 'real', 'neon'] [('bf_pla_f_b', 0.0), ('bf_pla_f_a', 0.0)] {'take': 'film', 'opens': 'wood', 'pal': '2', 'walk': 'orbit', 'drop': 'late', 'words': 'sung'} ["I'm crying,", 'cause we could', 'have been', 'so much more.', 'Baby girl you threw', 'it away and', "you'll be regretting", 'that for your life,', "I don't care,", "I don't give", 'a fuck,', "I don't care", 'its just', "Every night I'm", 'sitting here trying', 'not to get', 'another beer,', 'All this shit']
+bar 0 wood
 bar 1 glass
-bar 6 oil
-bar 8 neon
+bar 3 neon
 bar 5 thread
-bar 7 clay
+bar 2 clay
+bar 7 wood
+bar 6 oil
 bar 10 real
-bar 9 paper
-bar 11 glass
-done out/paris2.mp4
+bar 9 clay
+bar 8 glass
+bar 4 paper
+bar 11 neon
+done out/plaza.mp4
 
-real	8m23.646s
-user	31m8.271s
-sys	0m37.676s
-fixation bars [97.11, 99.11, 101.11, 103.11, 105.11, 107.11, 109.11] ['thread', 'wood', 'neon', 'real', 'clay', 'glass'] [('fixation_b1', 0.0), ('fixation_a1', -24.0)] {'take': 'dance', 'opens': 'thread', 'pal': '0', 'walk': 'push', 'drop': 'middle', 'words': 'sung'} ["me when I'm sleeping,", 'talking to me', 'on my shoulder', 'like damn', 'its a demon', "Fillin' the void", 'like a heathen', "don't even know", 'whats the reason', 'Stuck in my own', "head like it's treason,", "still thinkin'", 'bout stress while', "I'm breathing", "Can't go outside", 'it be']
+real	7m28.877s
+user	24m12.828s
+sys	0m31.225s
+fixation bars [97.11, 99.11, 101.11, 103.11, 105.11, 107.11, 109.11] ['thread', 'glass', 'neon', 'real', 'clay', 'wood'] [('fixation_b1', 0.0), ('fixation_a1', -24.0)] {'take': 'dance', 'opens': 'thread', 'pal': '0', 'walk': 'push', 'drop': 'middle', 'words': 'sung'} ["me when I'm sleeping,", 'talking to me', 'on my shoulder', 'like damn', 'its a demon', "Fillin' the void", 'like a heathen', "don't even know", 'whats the reason', 'Stuck in my own', "head like it's treason,", "still thinkin'", 'bout stress while', "I'm breathing", "Can't go outside"]
 bar 3 real
-bar 1 wood
 bar 0 thread
+bar 1 glass
 bar 2 neon
 bar 4 clay
-bar 5 glass
+bar 5 wood
 done out/dance.mp4
 
-real	5m32.497s
-user	15m48.702s
-sys	0m17.883s
+real	4m1.309s
+user	12m26.931s
+sys	0m18.936s
