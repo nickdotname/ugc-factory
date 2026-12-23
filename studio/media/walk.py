@@ -8,7 +8,7 @@ from .base import *
 
 class Walk(World):
     SHADER = 'walk.glsl'; SAY = ('don\'t trust\nanything on\nthis street', 'they\'re leaving\nwithout you'); INK = ('#ffffff', '#0e4a52')
-    PALS = {'noon': ('#4fbfd0', '#4f9a34'), 'mint': ('#6fd0b4', '#7aa832'), 'butter': ('#f2c14e', '#6f9a36')}
+    PALS = {'noon': ('#4fbfd0', '#4f9a34'), 'mint': ('#6fd0b4', '#7aa832'), 'blush': ('#f6a68c', '#5f9a3a')}
     def plan(self, r): self.pal = self.v.knob('day', sorted(self.PALS)); self.side = r.choice((-1, 1)); self.z0 = r.uniform(0, 40)
     def look(self, t):
         L = self.v.land / FPS; b, bl = self.beat(t), self.beat(L); d = max(0., b - bl); P = self.PALS[self.pal]; st = math.floor(b / 2) + ease((b / 2 - math.floor(b / 2)) * 1.0) * 1.0 if b < bl else bl / 2 + d * .5

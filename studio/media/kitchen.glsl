@@ -17,19 +17,19 @@ vec2 flower(vec3 p, float w, float s, float id){
 vec4 cellof(vec2 p, out float id){ float j = floor(p.y / CH); float dir = mod(j, 2.) < .5 ? 1. : -1.; float x = p.x - dir * uS * CW * .5 + mod(j, 2.) * CW * .5; float i = floor(x / CW); id = h2(vec2(i, j) + uSeed); return vec4(x - (i + .5) * CW, p.y - (j + .5) * CH, dir, id); }
 float gId = 0.; 
 vec2 U(vec2 a, vec2 b){ return a.x < b.x ? a : b; }
-vec2 map(vec3 p){
+vec2 map(vec3 p){ gFar = false;
   float s = swell(p.xy); float dw = (p.z - s) * .8; vec2 d = vec2(dw, 10.);
   if (dw < .24 && p.y > 1.02) { float id; vec4 c = cellof(warp(p.xy), id); float w = sat(uW * 1.6 - .6 * id); if (w > .02) { vec3 q = vec3(c.x * c.z, c.y - .05, p.z - s - .02 * w); vec2 f = flower(q, w, uS + id * .0, id); if (f.x < d.x) { d = f; gId = id; } } }
   // cupboards, a worktop, the wall of tiles is left out: all paper
   float cb = box(p - vec3(0, .40, .30), vec3(6, .56, .34), .01); if (cb < .1) { vec2 g = vec2(mod(p.x + .31, .62) - .31, p.y - .43); float pan = max(abs(g.x) - .27, abs(g.y) - .40); cb += .016 * (1. - smoothstep(0., .012, pan)) - .016; cb = min(cb, length(vec3(mod(p.x + .31, .62) - .31 - .20, p.y - .72, p.z - .665)) - .026); }
   d = U(d, vec2(cb * .8, 11.)); d = U(d, vec2(box(p - vec3(0, .985, .33), vec3(6, .035, .40), .018), 12.)); d = U(d, vec2(p.y + .16, 13.));
-  vec3 k = p - vec3(-.62, 1.02, .34); float kick = uK; k.y -= .03 * kick; k.xy *= rot(.06 * kick); float ke = 9.; if (length(k - vec3(0, .15, 0)) < .5) { ke = max(ell(k - vec3(0, .13, 0), vec3(.20, .16, .20)), -k.y); ke = smin(ke, cap(k, vec3(.15, .14, 0), vec3(.29, .27, 0), .022), .04); ke = min(ke, length(k - vec3(0, .305, 0)) - .026); vec3 h = k - vec3(0, .23, 0); float ha = length(vec2(length(h.xy) - .165, h.z)) - .013; ke = min(ke, max(ha, -h.y)); } else ke = length(k - vec3(0, .15, 0)) - .42; d = U(d, vec2(ke, 14.));
+  vec3 k = p - vec3(-.62, 1.02, .34); float kick = uK; k.y -= .03 * kick; k.xy *= rot(.06 * kick); float ke = 9.; if (length(k - vec3(0, .15, 0)) < .5) { ke = max(ell(k - vec3(0, .13, 0), vec3(.20, .16, .20)), -k.y); ke = smin(ke, cap(k, vec3(.15, .14, 0), vec3(.29, .27, 0), .022), .04); ke = min(ke, length(k - vec3(0, .305, 0)) - .026); vec3 h = k - vec3(0, .23, 0); float ha = length(vec2(length(h.xy) - .165, h.z)) - .013; ke = min(ke, max(ha, -h.y)); } else { ke = length(k - vec3(0, .15, 0)) - .42; gFar = ke < d.x; } d = U(d, vec2(ke, 14.));
   vec3 b = p - vec3(.66, 1.02, .33); float bo = max(abs(length(b - vec3(0, .20, 0)) - .20) - .008, b.y - .13); d = U(d, vec2(max(bo, -b.y - .0), 15.)); float fr = 9.; for (int i = 0; i < 4; i++) { float a = float(i) * 1.57 + .5; fr = min(fr, length(b - vec3(cos(a) * .085, .13 + (i == 3 ? .05 : 0.), sin(a) * .085)) - .078); } d = U(d, vec2(fr, 16.));
   vec3 l = p - vec3(.10, 3.62, .95); l.xy *= rot(.05 * sin(uT * 1.3)); float la = max(abs(length(l * vec3(1, 1.15, 1)) - .33) - .008, -l.y - .02); la = min(la, cap(l, vec3(0, .28, 0), vec3(0, 3, 0), .008)); d = U(d, vec2(la * .85, 17.)); d = U(d, vec2(length(l - vec3(0, .07, 0)) - .085, 18.));
   if (uW > .3) { float g = smoothstep(.3, 1., uW), id = floor((p.x - uS * .21) / .42); vec3 q = vec3(mod(p.x - uS * .21, .42) - .21, p.y - 1.02 - .345 * g, p.z - .60); if (abs(q.z) < .2 && q.y > -.5) { q.xz *= rot(-.5); vec2 f = flower(q, g, uS + id, h1(id + 3.)); if (f.x < d.x) { d = f; gId = h1(id + 3.); } } }
   return d; }
 vec3 nor(vec3 p){ vec2 e = vec2(.0012, -.0012); return normalize(e.xyy * map(p + e.xyy).x + e.yyx * map(p + e.yyx).x + e.yxy * map(p + e.yxy).x + e.xxx * map(p + e.xxx).x); }
-float shade(vec3 p, vec3 l){ float r = 1., t = .015; for (int i = 0; i < 26; i++) { float h = map(p + l * t).x; r = min(r, 9. * h / t); t += clamp(h, .012, .22); if (r < .01 || t > 2.6) break; } r = sat(r); return r * r * (3. - 2. * r); }
+float shade(vec3 p, vec3 l){ float r = 1., t = .015; for (int i = 0; i < 26; i++) { float h = map(p + l * t).x; if (!gFar) r = min(r, 9. * h / t); t += clamp(h, .012, .22); if (r < .01 || t > 2.6) break; } r = sat(r); return r * r * (3. - 2. * r); }
 void main(){
   vec3 ro = uRo, rd = ray(px()); float t = 1.2, m = 0.; for (int i = 0; i < 110; i++) { vec2 h = map(ro + rd * t); m = h.y; if (h.x < .0007 * t) break; t += h.x; if (t > 14.) break; }
   vec3 p = ro + rd * t; vec2 mm = map(p); m = mm.y; float id = gId; vec3 n = nor(p), a = vec3(.8); float gl = 0.;

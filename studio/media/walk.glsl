@@ -15,15 +15,15 @@ float roll(float z){ return uRoll2 * smoothstep(5., 22., z) * .75 * (sin(z * .30
 vec2 map(vec3 p){
   float zz = p.z - uRo.z; float gy = .05 * sin(p.z * .35) * sin(p.x * .5) + roll(zz) + smoothstep(1.35, 1.65, abs(p.x)) * .07; vec2 d = vec2((p.y - gy) * .8, 1.);
   float sd = p.x < 0. ? 0. : 1.; float z = p.z - uRun - sd * SP * .5; float i = floor(z / SP + .5); float hop = uHop * (h1(i * 7. + sd) * .35 + .85);
-  float zo = i * SP + uRun + sd * SP * .5 - uRo.z; vec3 q = vec3(abs(p.x) - 2.1, p.y - .06 - hop - roll(zo), z - i * SP); float bd = length(q.xz) - 1.5; if (bd > .35) d.x = min(d.x, bd); else {
+  float zo = i * SP + uRun + sd * SP * .5 - uRo.z; vec3 q = vec3(abs(p.x) - 2.1, p.y - .06 - hop - roll(zo), z - i * SP); float bd = length(q.xz) - 1.5; gFar = false; if (bd > .35) { if (bd < d.x) { d.x = bd; gFar = true; } } else {
     float dist = i * SP + uRun + sd * SP * .5 - uRo.z; float st = uStage + i * .0 - .05 * dist; float s0 = floor(st), m = smoothstep(.30, .95, st - s0); float k0 = type(i + s0 + sd * 3.), k1 = type(i + s0 + 1. + sd * 3.);
     float sq = 1. + .16 * sin(m * PI) ; vec3 qq = q; float tw = sin(m * PI) * 1.2 * (q.y - 1.); qq.xz *= rot(tw + (uHop > 0. ? 0. : .0)); qq.y /= sq; float a = thing(qq, k0), b = m > .001 ? thing(qq, k1) : a; float t = mix(a, b, m) * .78; t -= .10 * sin(m * PI) * .5; if (t < d.x) { d = vec2(t, 2.); gK = k0; gT = k1; gM = m; gP = qq; } }
   // houses, breathing on the beat
-  float hs = 5.2; float hz = mod(p.z + hs * .5, hs) - hs * .5, hi = floor((p.z + hs * .5) / hs) + sd * 31.; float hh = 2.0 + 1.1 * h1(hi); vec3 h = vec3(abs(p.x) - 7.4, p.y - roll(zz), hz); float w = box(h - vec3(0, hh * .5, 0), vec3(1.6, hh * .5 + .05 * uK, 2.0), .04); float ro = max(dot(vec2(abs(h.z), h.y - hh - 1.55), normalize(vec2(.72, 1.))) , hh - .02 - h.y); ro = max(ro, abs(h.x) - 1.8); float ho = min(w, ro * .9); if (ho < d.x) d = vec2(ho, ro * .9 < w ? 4. : 3.);
-  float he = box(vec3(abs(p.x) - 4.3, p.y - .35 - roll(zz), mod(p.z, 1.) - .5), vec3(.28, .42, .6), .14) - .05 * n3(p * 6.); d = he < d.x ? vec2(he * .8, 5.) : d;
+  float hs = 5.2; float hz = mod(p.z + hs * .5, hs) - hs * .5, hi = floor((p.z + hs * .5) / hs) + sd * 31.; float hh = 2.0 + 1.1 * h1(hi); vec3 h = vec3(abs(p.x) - 7.4, p.y - roll(zz), hz); float w = box(h - vec3(0, hh * .5, 0), vec3(1.6, hh * .5 + .05 * uK, 2.0), .04); float ro = max(dot(vec2(abs(h.z), h.y - hh - 1.55), normalize(vec2(.72, 1.))) , hh - .02 - h.y); ro = max(ro, abs(h.x) - 1.8); float ho = min(w, ro * .9); if (ho < d.x) gFar = false; if (ho < d.x) d = vec2(ho, ro * .9 < w ? 4. : 3.);
+  float he = box(vec3(abs(p.x) - 4.3, p.y - .35 - roll(zz), mod(p.z, 1.) - .5), vec3(.28, .42, .6), .14) - .05 * n3(p * 6.); if (he < d.x) { d = vec2(he * .8, 5.); gFar = false; }
   return d; }
 vec3 nor(vec3 p){ vec2 e = vec2(.002, -.002); return normalize(e.xyy * map(p + e.xyy).x + e.yyx * map(p + e.yyx).x + e.yxy * map(p + e.yxy).x + e.xxx * map(p + e.xxx).x); }
-float shade(vec3 p, vec3 l){ float r = 1., t = .05; for (int i = 0; i < 30; i++) { float h = map(p + l * t).x; r = min(r, 9. * h / t); t += clamp(h * .8, .04, .5); if (r < .01 || t > 11.) break; } return sat(r); }
+float shade(vec3 p, vec3 l){ float r = 1., t = .05; for (int i = 0; i < 30; i++) { float h = map(p + l * t).x; if (!gFar) r = min(r, 9. * h / t); t += clamp(h * .8, .04, .5); if (r < .01 || t > 11.) break; } return sat(r); }
 vec3 paint(float k, vec3 p, vec3 n){
   if (k < .5) return p.y > 2.08 ? rgb(0xfff6cf) * 1.25 : rgb(0x1f6f6a);
   if (k < 1.5) return p.y < 1.25 ? rgb(0x8a5a34) : mix(rgb(0x3f9a3a), rgb(0x8ccf3f), n3(p * 7.));

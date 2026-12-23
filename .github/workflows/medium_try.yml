@@ -31,7 +31,7 @@ jobs:
       - name: setup
         run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
-          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
       - name: make
         env: {JOB: "${{ toJson(matrix.job) }}"}
         run: |

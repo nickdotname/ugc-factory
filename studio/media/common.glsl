@@ -2,6 +2,7 @@ in vec2 uv; out vec4 o;
 uniform vec2 uR, uJit; uniform float uT, uB, uK, uD, uSeed;      // seconds, beats, kick 0..1, seconds since the drop (negative before)
 uniform vec3 uRo, uAt; uniform float uF, uRoll;
 #define PI 3.14159265
+bool gFar = false;            // map's answer came from a bounding ball, not from the thing in it: no half shadow is read off it
 float h1(float n){ return fract(sin(n * 127.1) * 43758.5453); }
 float h2(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec2 h22(vec2 p){ return vec2(h2(p), h2(p + 71.7)); }
