@@ -1,0 +1,23 @@
+// Draws a prepared page folder (build_law.py --folder) straight to a film: a seek, a screenshot, a pipe into ffmpeg.
+//   node shoot.mjs <folder> out.mp4 --dur 35.5 [--fps 30] [--pages 2]      the film
+//   node shoot.mjs <folder> outdir --at 0,1.4,2.9                          stills
+//   node shoot.mjs <folder> - --bench                                       what a frame costs, pass by pass (SPEC.bench)
+// Why (2026-12-23): HyperFrames took 4.1 s a frame for these pages; the page itself draws one in 0.2-0.4 s. The page is a pure
+// function of the time it is told ('hf-seek'), so nothing of the tool is needed here.
+import { createRequire } from 'node:module'; import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { spawn } from 'node:child_process'; import { once } from 'node:events';
+const { chromium } = createRequire(new URL('../../kit/package.json', import.meta.url))('playwright-core');
+const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i < 0 ? d : process.argv[i + 1]; }, dir = path.resolve(process.argv[2]), out = process.argv[3];
+const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(dir, path.normalize(u === '/' ? '/index.html' : u)); fs.readFile(f, (e, b) => { r.writeHead(e ? 404 : 200, { 'Content-Type': TYPE[path.extname(f)] || 'application/octet-stream' }); r.end(b); }); }); srv.listen(0, '127.0.0.1'); await once(srv, 'listening');
+const url = `http://127.0.0.1:${srv.address().port}/`, exe = process.env.HYPERFRAMES_BROWSER_PATH || ['/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser'].find((p) => fs.existsSync(p));
+const open = async () => { const b = await chromium.launch({ executablePath: exe, args: ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', '--no-sandbox', '--hide-scrollbars', '--force-color-profile=srgb'] });
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 }); p.setDefaultTimeout(600000); const bad = []; p.on('pageerror', (e) => bad.push(e.message)); await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 600000 });
+  await p.waitForFunction(() => window.lawReady).catch((e) => { throw new Error('the page never got ready: ' + (bad.join('; ') || e.message)); }); const cdp = await p.context().newCDPSession(p);
+  return { b, p, bad, shot: async (t, format = 'jpeg') => { await p.evaluate((x) => new Promise((ok) => { window.dispatchEvent(new CustomEvent('hf-seek', { detail: { time: x } })); requestAnimationFrame(() => requestAnimationFrame(ok)); }), t); if (bad.length) throw new Error('page error: ' + bad[0]); const r = await cdp.send('Page.captureScreenshot', { format, ...(format === 'jpeg' ? { quality: 97 } : {}), optimizeForSpeed: true }); return Buffer.from(r.data, 'base64'); } }; };
+if (process.argv.includes('--bench')) { const o = await open(); console.log((await o.p.evaluate(() => window.lawBench())).join('\n')); await o.b.close(); }
+else if (arg('at')) { const o = await open(); fs.mkdirSync(out, { recursive: true }); let i = 0; for (const t of arg('at').split(',').map(Number)) fs.writeFileSync(path.join(out, `frame-${String(i++).padStart(3, '0')}-${t}.png`), await o.shot(t, 'png')); await o.b.close(); console.log('stills', i); }
+else { const fps = +arg('fps', 30), n = Math.round(+arg('dur') * fps), pages = await Promise.all(Array.from({ length: +arg('pages', 2) }, open)), t0 = Date.now();
+  const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '12', '-pix_fmt', 'yuv420p', out], { stdio: ['pipe', 'inherit', 'inherit'] }), done = new Map(); let next = 0, write = 0;
+  const flush = async () => { while (done.has(write)) { const b = done.get(write); done.delete(write++); if (!ff.stdin.write(b)) await once(ff.stdin, 'drain'); if (write % 150 === 0) console.log(`${write}/${n} frames, ${((Date.now() - t0) / write).toFixed(0)} ms each`); } }; let line = Promise.resolve();
+  await Promise.all(pages.map(async (o) => { while (next < n) { const i = next++; const b = await o.shot(i / fps); done.set(i, b); line = line.then(flush); while (done.size > 60) await new Promise((r) => setTimeout(r, 50)); } })); await line; ff.stdin.end(); const [code] = await once(ff, 'close'); await Promise.all(pages.map((o) => o.b.close())); console.log(`rendered ${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)} s`); if (code) process.exit(code); }
+srv.close();

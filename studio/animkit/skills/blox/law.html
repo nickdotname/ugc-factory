@@ -315,7 +315,7 @@ const jolt = (s, k = .5, d = 6) => s < 0 ? 0 : k * Math.exp(-s * d);
 /*__ACTIONS__*/
 
 // ---- post
-const comp = new EffectComposer(renderer); comp.setSize(W, H); comp.addPass(new RenderPass(scene, camera));
+const comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: SPEC.slow ? 0 : 4 }));       // 4 samples an edge: the composer's own target has none comp.setSize(W, H); comp.addPass(new RenderPass(scene, camera));
 const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .85; ao.updateGtaoMaterial({ radius: .8, distanceExponent: 1.6, thickness: 1.2, scale: 1.1, samples: 8 }); comp.addPass(ao);
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .22, .5, .95); comp.addPass(bloom);
 // Software GL pays per pixel (73 min for the first film): occlusion and glow are soft, so they are worked out at half size, and the
@@ -336,12 +336,12 @@ function renderAt(t) { NOW = t; let k = shots.findIndex((s) => t < s.t1); if (k 
   elW.style.fontSize = w && w.big ? '190px' : '';
   const h = (SPEC.hud || []).find((x) => t >= x.t0 && t < x.t1); if (h) { const a = t - h.t0; elH.innerHTML = `<small>${h.a}</small>${h.b}`; elH.style.fontSize = h.b.length > 10 ? '112px' : ''; elH.style.transform = `scale(${(h.still ? 1 : 1 + (h.b.length > 10 ? .12 : .35) * Math.max(0, 1 - a / .14)).toFixed(3)})`; } else elH.innerHTML = ''; drawTags(!!h);
   document.getElementById('credit').textContent = SPEC.credit && t > (SPEC.dur || 30) - 3 ? SPEC.credit : ''; }
-// SPEC.bench: [seconds]: how many milliseconds the frame and each part of it take (bench.mjs)
+// SPEC.bench: [seconds]: how many milliseconds the frame and each part of it take (shoot.mjs --bench)
 function bench() { const gl = renderer.getContext(), px = new Uint8Array(4), sync = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px), clock = () => new Date().getTime(), go = (f) => { f(); sync(); const a = clock(); f(); f(); sync(); return Math.round((clock() - a) / 2); }, out = [];
   for (const t of SPEC.bench) for (const slow of [true, false]) { half(!slow); bokeh.enabled = slow; renderAt(t); const row = [slow ? 'before' : 'now', t, 'all', go(() => comp.render()), 'js+all', go(() => renderAt(t)), 'scene', go(() => renderer.render(scene, camera))]; renderer.shadowMap.autoUpdate = false; row.push('noshadow', go(() => renderer.render(scene, camera))); renderer.shadowMap.autoUpdate = true; for (const [n, q] of [['ao', ao], ['bloom', bloom]]) { q.enabled = false; row.push('without ' + n, go(() => comp.render())); q.enabled = true; } out.push(row.join(' ')); }
   return out; }
 if (SPEC.bench) window.lawBench = bench; window.addEventListener('hf-seek', (e) => renderAt(e.detail.time)); renderAt(window.__hfThreeTime || 0);
-Promise.all([document.fonts.load('800 80px Montserrat'), document.fonts.load('600 40px Poppins')]).then(() => { REDRAW.forEach((f) => f()); renderAt(window.__hfThreeTime || 0); });
+Promise.all([document.fonts.load('800 80px Montserrat'), document.fonts.load('600 40px Poppins')]).then(() => { REDRAW.forEach((f) => f()); renderAt(window.__hfThreeTime || 0); window.lawReady = true; });
 </script>
 </div>
 </body></html>

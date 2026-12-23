@@ -126,23 +126,25 @@ def main():
             print('townlaw: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
     sp, voices, sounds, hush = build(story, tmp, speak, per)
     if 'song_t0' in sp: t0 = sp.pop('song_t0'); sp['drums'] = [(round(t - t0, 3), k, v) for t, k, v in drum_hits(song_dir, t0 - 1, t0 + sp['dur'] + .5)]
-    sp.update(seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or .75), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
+    sp.update(seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or 1), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
     if os.environ.get('CQ_BENCH'): sp['bench'] = [float(x) for x in os.environ['CQ_BENCH'].split(',')]
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
-    builder = os.path.join(HERE, 'animkit', 'skills', 'blox', 'build_law.py')
-    if sp.get('bench'):                              # CQ_BENCH=14.5,28.5: what a frame costs, pass by pass
-        subprocess.run([sys.executable, builder, sj, '--snap', '0'], env=env, capture_output=True)
-        return subprocess.run(['node', os.path.join(os.path.dirname(builder), 'bench.mjs'), os.path.join(tmp, '.work', 'v')], env=env)
+    blox = os.path.join(HERE, 'animkit', 'skills', 'blox'); shoot = os.path.join(blox, 'shoot.mjs'); sound = '--sound' in sys.argv      # --sound: the voices, the song and the effects, no picture: is it on the record?
+    if not sound:
+        r = subprocess.run([sys.executable, os.path.join(blox, 'build_law.py'), sj, '--folder'], env=env, capture_output=True, text=True)
+        if r.returncode: sys.exit('townlaw page failed:\n' + r.stdout[-1500:] + r.stderr[-1500:])
+        page = r.stdout.strip().splitlines()[-1]
+    if sp.get('bench'): return subprocess.run(['node', shoot, page, '-', '--bench'], env=env)                        # CQ_BENCH=14.5,28.5: what a frame costs, pass by pass
     if still:
         ts = sys.argv[sys.argv.index('--frames') + 1]
         if ts == 'auto': ts = ','.join('%.2f' % (x['t0'] + (x['t1'] - x['t0']) * .62) for x in sp['shots'])
-        r = subprocess.run([sys.executable, builder, sj, '--snap', ts], env=env, capture_output=True, text=True)
+        r = subprocess.run(['node', shoot, page, sj[:-5] + '.snaps', '--at', ts], env=env, capture_output=True, text=True)
         print(r.stdout[-900:], r.stderr[-1500:]); print('snaps in', sj[:-5] + '.snaps', 'dur', sp['dur'], [(s['do'], s['t0'], s['t1']) for s in sp['shots']]); return
-    sound = '--sound' in sys.argv                    # the voices, the song and the effects, no picture: is it on the record?
-    r = None if sound else subprocess.run([sys.executable, builder, sj], env=env, capture_output=True, text=True)
-    if not sound and not os.path.exists(vid): sys.exit('townlaw scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
+    if not sound:
+        r = subprocess.run(['node', shoot, page, vid, '--dur', '%.3f' % sp['dur'], '--pages', os.environ.get('CQ_PAGES', '2')], env=env, stderr=subprocess.PIPE, text=True)
+        if r.returncode or not os.path.exists(vid): sys.exit('townlaw scene failed:\n' + r.stderr[-2500:])
     import sfx
     wav = os.path.join(tmp, 'song.wav'); quiet = ''.join(",volume='if(between(t,%.2f,%.2f),.45,1)':eval=frame" % q for q in hush)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % sp['dur'], '-i', os.path.join(song_dir, 'master.ogg'), '-af', 'afade=t=in:d=0.03' + quiet, wav], check=True)
