@@ -44,7 +44,11 @@
    "kind": [
     "arrows",
     "clocks",
-    "bars"
+    "bars",
+    "records",
+    "spin",
+    "moonwalk",
+    "nod"
    ],
    "field": [
     "wave",
@@ -62,7 +66,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "endcard": [
     "on",
@@ -138,6 +143,27 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
+   ]
+  },
+  "timing": {
+   "test": [
+    "blackout",
+    "band",
+    "catch"
+   ],
+   "palette": [
+    "aurora",
+    "crystal",
+    "night"
+   ],
+   "crowd": [
+    "round",
+    "robots",
+    "critters"
    ]
   }
  },
@@ -3293,6 +3319,312 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s04_timing_850493.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "timing",
+   "seed": 850493,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "caption": "who stops playing",
+    "source": "stems",
+    "hits": [],
+    "final": 560,
+    "traps": [],
+    "levels": [
+     1.967,
+     7.869,
+     13.77
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "band",
+    "palette": "crystal",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s07_tests8_387313.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "tests8",
+   "seed": 387313,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "tap",
+    "world": "forest",
+    "crt": "false",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s04_tests8_281969.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "tests8",
+   "seed": 281969,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "cave",
+    "crt": "false",
+    "opener": "hit",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s03_tests8_652662.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "tests8",
+   "seed": 652662,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "memory",
+    "world": "cave",
+    "crt": "true",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01_oddone_960216.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "oddone",
+   "seed": 960216,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "G3"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "rows",
+    "palette": "forest",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s03_oddone_691488.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 691488,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "caption": "everyone nods yes one says no",
+    "answer": "G8"
+   },
+   "knobs": {
+    "kind": "nod",
+    "field": "swirl",
+    "palette": "arcade",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s08_oddone_396550.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "oddone",
+   "seed": 396550,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "caption": "one dylan turns the wrong way",
+    "answer": "G6"
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "wave",
+    "palette": "neon",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s06_kickgame_545575.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "kickgame",
+   "seed": 545575,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "project",
+    "hits": [
+     15,
+     74,
+     88,
+     103,
+     118,
+     133,
+     147,
+     162,
+     177,
+     192,
+     206,
+     221,
+     236,
+     251,
+     265,
+     280,
+     295,
+     310,
+     324,
+     339,
+     354
+    ],
+    "final": 369,
+    "traps": [
+     214,
+     243,
+     273,
+     302,
+     332,
+     361
+    ],
+    "levels": [
+     0.0,
+     2.351,
+     6.285
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "needle",
+    "crowd": "round",
+    "speed": "rush",
+    "palette": "crystal",
+    "duo": "santa",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3319,7 +3651,17 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
+   },
+   "kind": {
+    "arrows": 2.0,
+    "clocks": 2.0,
+    "bars": 0.0,
+    "records": 2.0,
+    "spin": 2.0,
+    "moonwalk": 1.0,
+    "nod": 1.0
    }
   },
   "sides": {
@@ -3373,7 +3715,11 @@
    "kind": [
     "arrows",
     "clocks",
-    "bars"
+    "bars",
+    "records",
+    "spin",
+    "moonwalk",
+    "nod"
    ],
    "field": [
     "wave",
@@ -3391,7 +3737,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "endcard": [
     "on",
@@ -3467,6 +3814,27 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
+   ]
+  },
+  "timing": {
+   "test": [
+    "blackout",
+    "band",
+    "catch"
+   ],
+   "palette": [
+    "aurora",
+    "crystal",
+    "night"
+   ],
+   "crowd": [
+    "round",
+    "robots",
+    "critters"
    ]
   }
  }

@@ -159,7 +159,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -233,7 +234,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -256,6 +258,39 @@
    "inks": [
     "cool",
     "pop"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
+  },
+  "under": {
+   "place": [
+    "tonga",
+    "japan_deep",
+    "andes",
+    "banda"
+   ]
+  },
+  "people": {
+   "land": [
+    "australia",
+    "canada",
+    "usa",
+    "brazil",
+    "japan",
+    "uk",
+    "italy",
+    "mexico",
+    "france"
+   ]
+  },
+  "drain": {
+   "route": [
+    "pacific",
+    "atlantic"
    ],
    "audio": [
     "vocals",
@@ -6148,6 +6183,375 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_track_727081.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "track",
+   "seed": 727081,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "caption": "this satellite photographs all of Earth",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 22 Dec 2026, 13:00 UTC",
+    "facts": {
+     "n": "81.8\u00b0",
+     "s": "81.8\u00b0",
+     "n2": "81.8\u00b0"
+    },
+    "lon0": 109.33,
+    "lap_frames": 16.28,
+    "seconds": 10.17
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "landsat",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_track_698062.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "track",
+   "seed": 698062,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "caption": "both space stations, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 22 Dec 2026, 13:00 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "41.4\u00b0"
+    },
+    "lon0": -19.3,
+    "lap_frames": 15.09,
+    "seconds": 9.77,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "stations",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_track_421855.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "track",
+   "seed": 421855,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "caption": "where Tiangong goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 22 Dec 2026, 13:00 UTC",
+    "facts": {
+     "n": "41.4\u00b0",
+     "s": "41.4\u00b0",
+     "n2": "41.4\u00b0"
+    },
+    "lon0": -172.43,
+    "lap_frames": 25.35,
+    "seconds": 15.07
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "tiangong",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s02_under_177632.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "under",
+   "seed": 177632,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "place": "andes",
+    "quakes": 6149,
+    "deepest": 627,
+    "t0": 29.278,
+    "t1": 53.878
+   },
+   "knobs": {
+    "place": "andes",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s01_people_353101.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "people",
+   "seed": 353101,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "land": "italy",
+    "squares": 476,
+    "share": 5.647,
+    "t0": 12.087,
+    "t1": 28.087
+   },
+   "knobs": {
+    "land": "italy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_drain_502729.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "drain",
+   "seed": 502729,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "route": "pacific",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 26.973,
+    "t1": 54.007
+   },
+   "knobs": {
+    "route": "pacific",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s05_fits_384476.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "fits",
+   "seed": 384476,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "t0": 93.8938,
+    "t1": 116.5861,
+    "host": "usa",
+    "pieces": [
+     "Mexico",
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Germany",
+     "Poland",
+     "United Kingdom"
+    ],
+    "landings": [
+     92,
+     185,
+     277,
+     369,
+     462,
+     508,
+     554,
+     600
+    ]
+   },
+   "knobs": {
+    "host": "usa",
+    "inks": "cool",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_duel_739345.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "duel",
+   "seed": 739345,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "pair": "car_parts",
+    "mode": "duel",
+    "reveal": 529,
+    "winner": "oreilly",
+    "tally": [
+     19,
+     31
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "car_parts",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_duel_29053.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "duel",
+   "seed": 29053,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "pair": "wings",
+    "mode": "duel",
+    "reveal": 400,
+    "winner": "wingstop",
+    "tally": [
+     34,
+     16
+    ],
+    "seconds": 17.53,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "wings",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -6218,7 +6622,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "subject": {
     "iss": 2.0,
@@ -6236,7 +6641,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "pair": {
     "big_box": 3.0,
@@ -6417,7 +6823,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -6490,7 +6897,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -6513,6 +6921,39 @@
    "inks": [
     "cool",
     "pop"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
+  },
+  "under": {
+   "place": [
+    "tonga",
+    "japan_deep",
+    "andes",
+    "banda"
+   ]
+  },
+  "people": {
+   "land": [
+    "australia",
+    "canada",
+    "usa",
+    "brazil",
+    "japan",
+    "uk",
+    "italy",
+    "mexico",
+    "france"
+   ]
+  },
+  "drain": {
+   "route": [
+    "pacific",
+    "atlantic"
    ],
    "audio": [
     "vocals",

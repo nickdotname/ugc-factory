@@ -65,7 +65,7 @@ targets:
     # 2026-12-21: `look: zoom` (every part alone in turn, its track opening over the screen, the full song only at the end)
     # waits for Dylan's eye: today's look only until then.
     mix: {pictures: {'0.0': 1}, look: {tracks: 1}}
-    per_night: 1               # 2026-12-06 review: dylancantor23 median 38 (trial reels); ~1 automated a day, Dylan adds filmed posts. 3 until 12-06, 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
+    per_night: 0               # 0 since 2026-12-23: its slot is songcity's (112 views, 69% skipped). Was 1: 2026-12-06 review: dylancantor23 median 38 (trial reels); ~1 automated a day, Dylan adds filmed posts. 3 until 12-06, 8 until 2026-11-25: 8 a day from 3 visuals, median ~40; extra posts split the same audience
     join: 14                # glue neighbouring sections into videos up to this many seconds (45 until 2026-11-29)
   # close__quarters, 2026-11-24: the band's own dance footage is what has worked (two hand-posted dance videos: 169 and
   # 346 views, 5-6 s watched, 21 shares on one) and the desktop lyric videos have not (median 76 views, 2.9 s, n=27).
@@ -126,8 +126,8 @@ targets:
     per_night: 1
     join: 20                # it takes its own 15-25 s of whole bars from where the stretch starts
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/gags_video.py, verses in studio/gags.json): a verse as staged cartoon jokes, one a
-    style: gags               # phrase. Dylan: "this type of content should be on close quarters and I can keep the DAW stuff". Each verse posts once.
-    per_night: 1
+    style: gags               # phrase. Each verse posts once. 0 on this page since 2026-12-23 (Dylan: "I kinda would rather them be up on an
+    per_night: 0              # account (not trial reels) but not close quarters"): the films wait for their own page (studio/gags.json)
     trial: true
     join: 20
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/clones_video.py): the band's dance footage on the breakdown's structure:
@@ -139,7 +139,7 @@ targets:
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/rhymes_video.py): a verse on one page, every rhyme struck in the colour
     style: rhymes             # of its sound, the rhyme scheme left standing at the end. Seven verses, six songs.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
-    per_night: 1
+    per_night: 0              # 2026-12-23: with the lyric films, to their own page
     join: 20
     trial: true
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
@@ -270,6 +270,12 @@ targets:
     # 2026-12-18 (Dylan: "tell the network to relax w those"): pick a side stays on the band pages only. Paused kept the
     # stock booking (cli._retired_clips: a paused target keeps its clips), 6 still queued on 12-19; per_night 0 retires it.
     per_night: 0
+    join: 20
+    trial: true
+  - campaign: cq_producer   # dylancantor23, 2026-12-22 (studio/songcity_video.py): the song's Ableton session as a city: a building a track,
+    style: songcity           # a window a hit, its quarters lit as their parts come in, one lap, loops. Songs with project_hits.json only.
+    paused: false             # live 2026-12-23: Dylan saw Talk as a city and said it is fine to post. It has `producer`'s slot
+    per_night: 1              # one: ~11 minutes on a runner, the stems separated first
     join: 20
     trial: true
   - campaign: cq_producer   # dylancantor23, 2026-12-16 (review of the trial reels): the breakdown here too. The page's producer
@@ -464,6 +470,11 @@ targets:
     experiment: true
     per_night: 1
     join: 18
+  - campaign: museum_zoom     # @zoom.into.art, 2026-12-23 (Dylan: "maybe we should do zoom into art"): the lyric films, a verse of our songs acted out in
+    style: gags               # one hand-made material each (studio/gags.json: oil paint, stained glass, woodblock, a Greek vase, banknote, neon...). One a
+    per_night: 1              # day, each posts once, always a regular post ("not trial reels")
+    trial_share: 0
+    join: 20
   - campaign: museum_zoom     # studio/flight_video.py: a painting cut into planes, one unbroken camera path, a bird leading (review 2026-12-21)
     style: flight
     paused: true               # until Dylan has seen a sample; one painting so far (Bruegel's Hunters), so at most one a week until there are more
@@ -473,11 +484,12 @@ targets:
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
     experiment: true
+    paused: true               # 2026-12-23: the page is the lyric films and one painting game a day; its stock fills a day without a film
     per_night: 1
     join: 18
   - campaign: museum_zoom     # studio/seek_video.py: three things to find in one crowded painting while the camera crosses it once a round
     style: seek
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
+    paused: true   # 2026-12-23: the page is the lyric films and one painting game a day; live 12-22 to 12-23
     experiment: true
     per_night: 1
     join: 24
@@ -748,9 +760,10 @@ targets:
     # wait for Dylan's yes: take them out of `retire` here and give them a weight (8) in studio/cover_video.py PIECES.
     mix: {scene: {'nighttrain|rally|crossing': 2}}
     trial: {scene: [nighttrain, rally, crossing]}
-    # 2026-12-22: birth flowers (studio/coverviz/bloom.py), one a month, wait for Dylan's yes. To switch a month on: take its flower out of
+    # 2026-12-22: birth flowers (studio/coverviz/bloom.py), one a month, live 2026-12-22. To switch a month on: take its flower out of
     # `retire` here and give it a weight in studio/cover_video.py PIECES in the two weeks before the month begins, and put it back after.
-    retire: {scene: [record, earthrise, dragon, narcissus, snowdrop, violet, daffodil]}
+    # narcissus is on for December (Dylan 2026-12-22: "They're good to be posted"); on 12-31 it goes back in and snowdrop comes out.
+    retire: {scene: [record, earthrise, dragon, snowdrop, violet, daffodil]}
     per_night: 10              # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -811,9 +824,14 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: nyc_daily     # studio/held_video.py (2026-12-22): the whole L train in 20 seconds as a model cut open; at Bedford Av it is held and the song stops with it
+    style: held             # live 2026-12-22 (Dylan: yes). Subway Maintenance only; one film a night of held_video.NIGHTS, each made once (nightly.held_ok).
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: nyc_daily     # studio/slice_video.py (2026-12-22): one take round a New York block after a stolen slice, a hand-over every two seconds;
-    style: slice            # he never looks up from his phone. Paused until Dylan has seen the samples; then it takes the postcard's slot
-    paused: true            # (config.yaml selection.style_quota {nycdata: 1, slice: 1}, postcard per_night 0). ~15 min on a runner
+    style: slice            # he never looks up from his phone. Paused until Dylan has seen the samples; then it can take the postcard's slot
+    paused: true            # (config.yaml selection.style_quota {held: 1, nycdata: 1, slice: 1}, postcard per_night 0). ~15 min on a runner
     experiment: true
     per_night: 1
     join: 24
@@ -881,7 +899,9 @@ targets:
     # 2026-12-22: blue_marble 117 median, best 127 (n=3); awa (an empty sea with the print's paper edge showing, 167, n=1) and
     # ryogoku (a dark sheet with one thin line, never posted) off. The sorted_ pieces (studio/coverviz/unsort.py: the painting
     # sorted by colour puts itself back together) wait for Dylan's yes: take them out here and give them a weight in PIECES.
-    retire: {scene: [blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil]}
+    # 2026-12-22 (docs/brain/reviews/2026-12-22-format-grades.md): the paintings that only breathe go (125 at the median, 9 posts since 12-08,
+    # 74% skipped); the same eight are live as sorted_, where the painting puts itself back together. Same page, same two a night.
+    retire: {scene: [starry_night, great_wave, wheat_cypresses, scream, fuji_red, irises, water_lilies, water_pitcher, blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil]}
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
@@ -1118,8 +1138,11 @@ targets:
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
-    paused: true               # until Dylan has seen the samples. Two questions are built and a subject rests three nights: build two more
-    experiment: true           # (studio/doubling/questions.py) before it takes a nightly slot, or it renders every other night only
+    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): sand and blocks take turns
+    experiment: true
+    # 2026-12-23: pond and dominoes are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
+    # HELD in studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
+    retire: {question: [pond, dominoes]}
     per_night: 1
     join: 24
   - campaign: museum_zoom     # @zoom.into.art
@@ -1128,7 +1151,7 @@ targets:
     join: 12
   - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
     style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
-    per_night: 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
+    per_night: 1   # 2026-12-23: one game beside the day's lyric film. Was 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
     retire: {play: [puzzle]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
     join: 15
   - campaign: notes_date     # @situationship.notes
