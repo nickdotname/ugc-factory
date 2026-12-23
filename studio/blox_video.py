@@ -200,13 +200,18 @@ def main():
     tmp = tempfile.mkdtemp(prefix='blox-')
     speak = tell = None
     if '--frames' not in sys.argv and K.pick('voice', ['on'], r) == 'on':
-        import voice
+        # who reads: ElevenLabs for the whole story (voice.book: its casting table and limits decide), else the storyteller's bank, else Kokoro
         try:
-            if os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('off')
-            takes = voice.perform('blox-' + story, lines_of(story), tmp); tell = lambda *_a: takes
-        except voice.VoiceUnavailable as exc: print('blox: the storyteller is not here (%s): Kokoro reads it' % exc, file=sys.stderr)
-        try:
-            if not tell: voice.warm(VOICES['n']); speak = voice.speak
+            import voice
+            paid = voice.book('blox', [(who, clean(text), VOICES[who], SPEED[who]) for who, text, _s, _x in STORIES[story]['beats']])
+            if not paid:
+                try:
+                    if os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('off')
+                    takes = voice.perform('blox-' + story, lines_of(story), tmp); tell = lambda *_a: takes
+                except voice.VoiceUnavailable as exc: print('blox: the storyteller is not here (%s): Kokoro reads it' % exc, file=sys.stderr)
+            if not tell:
+                if not paid or any(x[0] not in ('n', 'red', 'blue') for x in STORIES[story]['beats']): voice.warm(VOICES['n'])
+                speak = voice.speak
         except Exception as exc:
             if os.environ.get('CQ_NEED_VOICE'): sys.exit('blox: no voice (%s)' % exc)
             print('blox: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
@@ -236,7 +241,7 @@ def main():
     rr = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '20'),
                          '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if rr.returncode: sys.exit('mux failed: ' + rr.stderr[-800:])
-    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, narrator='chatterbox' if tell else 'kokoro' if speak else 'none', words=len(sp['words']))), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
+    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, words=len(sp['words']), reader=voice.engine() if voices else 'none', narrator='chatterbox' if tell else voice.engine().replace('free', 'kokoro') if speak else 'none')), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs'], '%.1f s' % sp['dur'])
 
 

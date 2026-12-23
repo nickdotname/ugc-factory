@@ -125,9 +125,14 @@ targets:
     paused: true            # until Dylan has seen the sample; the page stays at one post a day (trial reels). ~20-25 min of render each.
     per_night: 1
     join: 20                # it takes its own 15-25 s of whole bars from where the stretch starts
+  - campaign: cq_band       # close__quarters, 2026-12-22 (studio/gags_video.py, verses in studio/gags.json): a verse as staged cartoon jokes, one a
+    style: gags               # phrase. Dylan: "this type of content should be on close quarters and I can keep the DAW stuff". Each verse posts once.
+    per_night: 1
+    trial: true
+    join: 20
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/clones_video.py): the band's dance footage on the breakdown's structure:
     style: clones             # one of them per part of the song, shadows until their part is heard, a crowd of them when it is all back.
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
+    paused: true              # 2026-12-22 evening, Dylan: "one of the weakest formats". Off the day it went on
     per_night: 1
     join: 20
     trial: true
