@@ -774,12 +774,14 @@ targets:
     # 2026-12-22 (posts of the last weeks, views): record 162 median, best 176 (n=4), earthrise 187, best 517 (n=4), dragon 218,
     # best 420 (n=4): retired. lighthouse left the trial lane (651 median, best 1,251, n=4). cube, glass and launch are new and
     # wait for Dylan's yes: take them out of `retire` here and give them a weight (8) in studio/cover_video.py PIECES.
-    mix: {scene: {'nighttrain|rally|crossing': 2}}
-    trial: {scene: [nighttrain, rally, crossing]}
+    # 2026-12-23 Muse builder: nighttrain out of the lane and retired (141 / 458 / 343 since its rebuild, n=3, skipped 74-79%);
+    # rally (663 / 328 / 822) and crossing (339 / 762) keep the two trial slots.
+    mix: {scene: {'rally|crossing': 2}}
+    trial: {scene: [rally, crossing]}
     # 2026-12-22: birth flowers (studio/coverviz/bloom.py), one a month, live 2026-12-22. To switch a month on: take its flower out of
     # `retire` here and give it a weight in studio/cover_video.py PIECES in the two weeks before the month begins, and put it back after.
     # narcissus is on for December (Dylan 2026-12-22: "They're good to be posted"); on 12-31 it goes back in and snowdrop comes out.
-    retire: {scene: [record, earthrise, dragon, snowdrop, violet, daffodil]}
+    retire: {scene: [record, earthrise, dragon, nighttrain, snowdrop, violet, daffodil]}
     per_night: 10              # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -930,7 +932,12 @@ targets:
     # in campaigns/petri_dish/config.yaml: satisfy 4, alife 1).
     # 2026-12-21 network review: every breakout is groove, so its new comb patterns (petals, star) get one slot each a night; the
     # new tools (stamp, poke), layered sands (lava, berry, cocoa, lagoon) and `acts` reach the learner from the first render.
-    mix: {scene: {groove: 4}, pattern: {petals: 1, star: 1, rings: 2}}
+    # 2026-12-23 Muse builder: material decides the breakouts. Sand on scoop: 28,648 / 26,885 / 24,939 / 11,639 / 4,387 (swirl
+    # 11,597), median ~11,600 (n=6); pink ~4,000 (n=10, four over 11,000); foam ~2,270 (n=11, none over 6,500). The learner's
+    # scores barely split them (sand 0.63, foam 0.58 in weights.json), so foam kept 4 of the last 6. Two a night are sand
+    # scooped on the classic rings (the cell every breakout came from), one is pink; the fourth is the learner's (new
+    # patterns, layered sands, stamp/poke). Index-wise: video 0-1 sand/scoop/rings, 2 pink/petals, 3 free/star.
+    mix: {scene: {groove: 4}, pattern: {rings: 2, petals: 1, star: 1}, material: {sand: 2, pink: 1}, disturb: {scoop: 2}}
     # 2026-12-14 audit (21 days): every groove cell 2,259-12,603 median (scoop/sand 12,603, n=2), sisyphus 2,181-2,265,
     # ferro 450 (n=3, 58% skipped): ferro is off, so the fourth slot is groove or sisyphus.
     # black: 2026-12-21, n=12: median 2,314, 1 over 3,300, against sand's 8 of 10 (median 8,415): too dark on a phone
@@ -1112,14 +1119,14 @@ targets:
     # floor). Two of three a night are those; beat (116), cups (133) and code leave.
     mix: {test: {'pause|tap': 2}}
     # 2026-12-21: memory, count and pause no longer tell the answer at the end (Dylan's rule for puzzles); shorter by it.
-    per_night: 3               # 5 until 2026-11-26
+    per_night: 2               # 2026-12-23 Muse builder: 3 -> 2, its slot to oddone (tests8 ~1,250 median on its last 10, 331 / 680 among them; oddone 2,375 with 91k / 40k / 24k tails). 5 until 2026-11-26
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
     dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 0}, level: {one: 1, three: 0}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
     # 2026-12-23 (Dylan: "everyone's saying 8bit tests off the beat is too easy"): level three = LEVEL 1, 2, 3 in one video. 0 until he
     # has seen the samples. To turn it on: `level: {one: 2, three: 1}` and `bars: 1` (bars then always come with the levels).
-    per_night: 3            # "comment the square" line (no engagement bait). He saw the sample.
+    per_night: 4            # "comment the square" line (no engagement bait). He saw the sample. 2026-12-23 Muse builder: 3 -> 4 (tests8's slot)
     # 2026-12-22 Muse builder: 2 -> 3. 8bit.tests' per-post views are readable now: oddone 2,282 median (n=11, none under 405) with
     # 88,282 / 40,274 / 20,066 / 14,793, the page's four biggest; tests8 1,287 on its last 10. posts_per_day 7 -> 8.
     join: 16
