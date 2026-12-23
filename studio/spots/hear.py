@@ -3,9 +3,9 @@ points a second along the camera's way tracer.c sends rays through the place (it
 absorption and transmission) and says how much of each loudspeaker arrives, when, in which octave and at which ear. That
 becomes an impulse response a side, the song goes through each, and the results are blended as the camera moves: nothing is a preset.
 
-Three liberties, all here: the time the sound needs to cross the room is taken out (or the picture would be off the beat);
+Four liberties: the time the sound needs to cross the room is taken out (or the picture would be off the beat);
 the difference in loudness between far and near is squeezed (SQUEEZE), or the far end is silent on a phone; the tail is noise
-shaped by the rays' energy, not single echoes."""
+shaped by the rays' energy, not single echoes; the bass gets its own overtones where only bass is left (mix.small), for phones."""
 import math, os, subprocess
 import numpy as np, soundfile as sf
 from scipy import signal
