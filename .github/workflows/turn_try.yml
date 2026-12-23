@@ -16,14 +16,11 @@ jobs:
         with: {python-version: "3.11"}
       - name: setup
         run: |
-          bash scripts/apt_install.sh ffmpeg libsndfile1 espeak-ng
-          pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu
-          pip install -q "kokoro>=0.9" soundfile
-          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
-      - name: read
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+      - name: make
         run: |
-          mkdir -p out
-          for v in am_michael af_heart am_fenrir; do python studio/turn_read.py --voice $v --out out/$v; done
+          mkdir -p out; bash studio/turn/try.sh 2>&1 | tee out/log.txt
       - name: publish to turn-out
         if: always()
         run: |
