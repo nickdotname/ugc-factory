@@ -43,6 +43,14 @@ class VoiceUnavailable(RuntimeError):
 _BOOK = {}                                       # (text, the free voice's name) -> (samples, words, the base speed) of a paid read
 
 
+def trial_roles(page, lines):
+    """The runner-up voices (cast.py `trial`) when this video draws them (knob `reader`: free | eleven), else None."""
+    import cast, knobs, random, sys
+    pg = cast.PAGES.get(page) or {}
+    if not pg.get('trial'): return None
+    return pg['trial'] if knobs.pick('reader', ['free', 'eleven'], random.Random(repr((page, lines, sys.argv[1:3])))) == 'eleven' else None
+
+
 def book(page, lines):
     """Ask for a video's whole narration in the page's own ElevenLabs voices before any of it is laid out.
     lines: [(role, text, free voice, base speed)] exactly as speak() will be called for them later. All or nothing: True, and
@@ -52,8 +60,9 @@ def book(page, lines):
     _BOOK.clear()
     try:
         import eleven, cast
-        if not eleven.on(page): return False
-        pg = cast.PAGES[page]; roles, mood, model, by, got = pg['roles'], pg['mood'], pg['model'], {}, {}
+        roles = cast.PAGES[page]['roles'] if eleven.on(page) else trial_roles(page, lines)
+        if not roles: return False
+        pg = cast.PAGES[page]; mood, model, by, got = pg['mood'], pg['model'], {}, {}
         for role, text, free, base in lines:
             if role in roles:
                 ls = by.setdefault(roles[role]['id'], (roles[role], []))[1]
@@ -68,6 +77,8 @@ def book(page, lines):
             for (text, free, base), (y, w) in zip(ls, eleven.read_lines([t for t, _f, _b in ls], v, mood, page, SR, model)): got[(text, free)] = (y, w, base)
         _BOOK.update(got); return True
     except Exception as exc:
+        import knobs
+        if 'reader' in knobs.CHOSEN: knobs.CHOSEN['reader'] = 'free'        # what was heard, so the posts are scored for it
         print('%s: the free voice tonight (%s)' % (page, str(exc)[:200] or type(exc).__name__), flush=True); return False
 
 

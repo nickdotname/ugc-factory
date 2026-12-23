@@ -97,6 +97,7 @@ MODE_ODDS = [1, 0, 2]                                     # full 2 : 1 since 202
 FULL_CLEAN = 21                                            # frames of plain picture before a `full` video starts to melt (0.7 s)
 TRANSITION = 15                                            # frames a cut melts for in mode `transition` (0.5 s)
 MIN_SHOT, FIRST_SHOT = 60, 90                              # frames: no shot under 2 s, the first at least 3 s
+LIFT_TO = 104                                              # the average level (of 255) a dark picture is lifted towards
 TITLE_FRAMES = 60                                          # the opener's name is up for the first 2 s
 # What each clip is, said the way a person would (the index's titles are file names). First match wins; a space clip
 # matching none is named from its title.
@@ -114,7 +115,7 @@ SKIP_TITLE = re.compile(r'space station live|space to ground|space zinnias|asked
                         r'beef rings the bell|coach for cinderella|achievement usa|roll-oh|wood chopping|radio transmitter|'
                         r'inauguration|dedication|highway 101 opening|cargo ship backup|earth at night seen from space|'
                         r'marine snow|nexans|shortest escalators|your fire department|aurora 7|earth from outer space|sounding rocket|'
-                        r'arctic sea ice|icesat|moon phase and libration|remembers apollo|ksc-07', re.I)     # 2026-12-21: charts, dates and captions burned into the picture (three of the last four posts opened on one), and a server room
+                        r'arctic sea ice|icesat|moon phase and libration|remembers apollo|ksc-07|olympics on the|final space shuttle|apollo 11 prod', re.I)     # 2026-12-21: charts, dates and captions burned into the picture (three of the last four posts opened on one), and a server room. 2026-12-22: the three films that are astronauts in close-up (no real people on these pages)
 SKIP_ASSET = {'78c9f9f1aa71d547.mp4', 'b746123e96794085.mp4',      # Artemis II: the crew with their names on screen
               '1720051a1fa6d2a8.mp4'}                              # NASA Earth from Orbit 2012: ozone map with dates
 QW, QH = W // 4, H // 4                                            # motion is measured at quarter size
@@ -361,6 +362,9 @@ class Plan:
         if not best:
             if USED: raise NothingUnseen('nothing unseen on this account can open the video')
             sys.exit('no clip can open the video')
+        # 2026-12-22: movement times contrast alone opened on the liveliest shot, which was often smoke in the dark (a Saturn V's engine
+        # bay). The first frame is what stops a thumb: the dozen liveliest are read and ranked again by how that frame looks.
+        best = sorted(((h[0] ** 0.5 * self.readable(h[1], h[2]),) + h[1:] for h in best[:12]), key=lambda h: -h[0])
         _, first, off0 = rng.choice(best[:3])
         self.plan = [(0, first, off0, rng.uniform(1.0, 1.1), rng.uniform(-0.2, 0.2))]; used = {first['asset']}; last = film(first)
         for k, (c, L) in enumerate(segs[1:], 1):
@@ -374,6 +378,16 @@ class Plan:
             if off is None: e, off = first, off0                         # the opener again: this video's own footage, not an old one
             self.plan.append((c, e, off, rng.uniform(1.0, 1.1), rng.uniform(-0.2, 0.2))); used.add(e['asset']); last = film(e)
         self.lead = lead; self.lead_frames = None
+
+    def readable(self, e, off):
+        """0..1: how well a clip's opening reads on a phone, as it will be cropped: bright enough, contrast in it, colour."""
+        out = []
+        for j in (0, 20):
+            f = cv2.resize(self._read(e, off + j, 1, 1.05, 0.0)[0], (90, 160), interpolation=cv2.INTER_AREA)
+            g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255; sat = float(cv2.cvtColor(f, cv2.COLOR_BGR2HSV)[..., 1].mean()) / 255
+            m = float(g.mean()); light = min(1.0, max(0.0, (m - 0.08) / 0.27)) * min(1.0, max(0.2, (0.95 - m) / 0.25))
+            out.append(light * min(1.0, float(g.std()) / 0.22) * (0.55 + 0.45 * min(1.0, sat / 0.4)))
+        return min(out)
 
     def segment(self, i):
         k = max(j for j, p in enumerate(self.plan) if p[0] <= i); return k, self.plan[k]
@@ -746,6 +760,10 @@ class Video:
             img = cv2.resize(small, (W, H), interpolation=cv2.INTER_NEAREST).astype(np.float32)
         if self.mode_kind == 'full' and i >= self.melt_from:                 # a codec's errors pile up as colour: push it the same way
             grey = img.mean(-1, keepdims=True); img = grey + (img - grey) * 1.2
+        if not self.block:                                                 # a dark stretch is lifted, slowly, so no melt ends as a black screen (the band's own look is left alone)
+            m = float(cv2.resize(np.clip(img, 0, 255).astype(np.uint8), (54, 96), interpolation=cv2.INTER_AREA).mean())
+            want = min(1.9, max(1.0, LIFT_TO / max(m, 1.0))); self.lift = want if getattr(self, 'lift', None) is None else self.lift + 0.08 * (want - self.lift)
+            if self.lift > 1.01: img = 255 * (np.clip(img, 0, 255) / 255) ** (1 / self.lift ** 0.9)
         img = img * (1 + 0.12 * self.kick[i])                              # a little lift on the kick
         g = np.random.default_rng(i).normal(0, 6, (H // 4, W // 4)).astype(np.float32)
         img = img + cv2.resize(g, (W, H), interpolation=cv2.INTER_NEAREST)[..., None]   # grain

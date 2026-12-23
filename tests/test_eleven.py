@@ -77,7 +77,7 @@ def test_any_trouble_is_the_free_voice_for_the_whole_video(world, monkeypatch, c
     if trouble == 'page': monkeypatch.setitem(cast.PAGES['blox'], 'night', 10)
     if trouble == 'reserve': world.used = cast.MONTH - cast.SHOW_DAY * 10
     if trouble == 'no ledger': monkeypatch.delenv('GITHUB_TOKEN'); monkeypatch.delenv('GH_TOKEN', raising=False)
-    if trouble == 'off': monkeypatch.setenv('CQ_ELEVEN_PAGES', ''); monkeypatch.setitem(cast.PAGES['blox'], 'live', False)
+    if trouble == 'off': monkeypatch.setenv('CQ_ELEVEN_PAGES', ''); monkeypatch.setitem(cast.PAGES['blox'], 'live', False); monkeypatch.setitem(cast.PAGES['blox'], 'trial', None)
     assert V.book('blox', LINES) is False and V.engine() == 'free' and not world.reads
     out = capsys.readouterr(); assert KEY not in out.out + out.err
 
@@ -111,3 +111,16 @@ def test_the_casting_table():
     first = {(p['account'], next(iter(p['roles'].values()))['id']) for p in cast.PAGES.values()}
     assert len(first) == len({a for a, _ in first}) == len({i for _, i in first})                        # one narrator a page, no two pages alike
     assert cast.SHOW_DAY * 31 < cast.MONTH
+
+
+def test_runner_ups_are_drawn_for_trials_and_scored_for_what_was_heard(monkeypatch):
+    """2026-12-22 (Dylan): the runner-up voices go out as trial reels first; the show has no trial lane."""
+    import knobs as K
+    lines = [('n', 'one day every door opened', 'af_heart', 1.0)]
+    assert V.trial_roles('show', lines) is None and set(p for p in cast.PAGES if cast.PAGES[p].get('trial')) == {'blox', 'trip', 'mind'}
+    for want in ('free', 'eleven'):
+        monkeypatch.setattr(K, 'FORCED', {'reader': want}); monkeypatch.setattr(K, 'CHOSEN', {}); monkeypatch.setattr(K, 'MENU', {})
+        r = V.trial_roles('blox', lines); assert (r is None) == (want == 'free') and K.CHOSEN['reader'] == want and K.MENU['reader'] == ['free', 'eleven']
+    assert r['n'] is cast.LAWRENCE and r['n']['id'] != cast.PAGES['blox']['roles']['n']['id']
+    monkeypatch.delenv('ELEVENLABS_API_KEY', raising=False); monkeypatch.delenv('CQ_ELEVEN_PAGES', raising=False); monkeypatch.setattr(E, 'held', lambda *a, **k: False)
+    assert V.book('blox', lines) is False and K.CHOSEN['reader'] == 'free'
