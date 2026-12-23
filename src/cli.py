@@ -3178,6 +3178,10 @@ def _cover_ms(config: CampaignConfig, item: QueueItem, variant: Variant | None) 
     """Where the post's grid cover is (Instagram's ``thumb_offset``, ms): the campaign's fixed ``posting.cover_at_sec``
     when it has one (a format whose question is its first second, or whose frame 0 is drawn as the cover); else the
     frame render picked for this account's version, else for the video (src/cover.py); else None, frame 0."""
+    if config.posting.cover_styles:
+        style = _clip_styles(config).get(item.creative, {}).get(item.parts.get("hook", ""), "")
+        if style in config.posting.cover_styles:
+            return int(config.posting.cover_styles[style] * 1000)
     if config.posting.cover_at_sec is not None:
         return int(config.posting.cover_at_sec * 1000)
     if variant is not None and variant.cover_at_ms is not None:
@@ -3225,7 +3229,7 @@ def _trial_lanes(campaign: str) -> dict[str, Any]:
 # 2026-12-19: `progress` first (satisfy-counter.txt: lines about the counter are only true of a video that has one; it beats
 # the scene's bank) and `kind` last (illusion-walker.txt). A value with no captions/<style>-<value>.txt changes nothing.
 # field: psy-mandala / psy-pour (2026-12-02); length: reveal-long (2026-12-19: its lines promise what only the long video shows)
-BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot")   # script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
+BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play")   # play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:

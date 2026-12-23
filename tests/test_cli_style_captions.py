@@ -64,7 +64,7 @@ def test_physics_sims_banks_are_honest_and_apart() -> None:
         name: load_bank(path.read_text(encoding="utf-8"), Service.INSTAGRAM, source=str(path))
         for name, path in paths.items()
     }
-    assert len(banks["fluid"]) == 12 and len(banks["stopit"]) == 18      # stopit +6 lines 2026-12-18 (Muse: never repeat a line)
+    assert len(banks["fluid"]) == 12 and len(banks["stopit"]) == 34      # stopit +6 lines 2026-12-18 (Muse: never repeat a line); +16 2026-12-22
     for name, bank in banks.items():
         for d in bank:
             assert "{name} – @close__quarters" in d.body, (name, d.body)
