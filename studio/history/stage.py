@@ -19,7 +19,7 @@ class Shot:
     def talk(s, wide=.7, smile=.6): return (min(1, s.m * 1.05) * .85, wide * (1 - .3 * math.sin(s.t * 13) ** 2), smile)
 
 
-SK = dict(olive='#c98d62', deep='#8a5535', fair='#dba987', tan='#b97a50', brown='#9c6240', dark='#6b4028')
+SK = dict(olive='#c98d62', deep='#8a5535', fair='#cf9a76', tan='#b97a50', brown='#9c6240', dark='#6b4028')
 BRONZE, GOLD, TEAL, CREAM, RUST, OCHRE = '#c98b3e', '#f0c060', '#17808a', '#eadfc6', '#b3402a', '#d99a35'
 
 

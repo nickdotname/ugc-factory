@@ -48,6 +48,7 @@ def lay_out(story, per, read):
         for k, w in enumerate(ws): words.append(dict(w=src[k] if len(src) == len(ws) else w[0], t0=round(at + w[1], 3), t1=round(at + w[2], 3), b=i))
         if x.get('dropword'): drop = min((w['t0'] for w in words if w['b'] == i and x['dropword'] in w['w'].upper()), default=a); drop = round(drop / per) * per
         t = at + (ws[-1][2] if ws else d) + .10 + x.get('hold', 0); beats.append(dict(shot=shot, bed=x.get('bed', 'drop'), t0=round(a, 4), say=round(at, 3), text=clean(text)))
+        if x.get('cap'): beats[-1]['cap'] = x['cap']          # where this shot's words stand (never on a mouth or a hand)
         if x.get('before'): beats[-1]['before'] = x['before']
     dur = math.ceil(round(t / half, 3)) * half; beats[-1]['t1'] = round(dur, 4); return dict(story=story, per=per, drop=round(drop or 0, 4), dur=round(dur, 4), beats=beats, words=words, voices=voices)
 
@@ -133,17 +134,26 @@ def font(px):
     return ImageFont.truetype(os.path.join(REPO, 'fonts', 'TitanOne-Regular.ttf'), px)
 
 
+WEAK = {'a', 'an', 'the', 'and', 'or', 'of', 'to', 'in', 'on', 'it', 'is', 'was', 'were', 'so', 'but', 'their', 'own', 'this', "that's", 'if', 'they', 'with', "she's", 'for', 'as', 'then', 'opens', 'can', 'out', 'up'}
+
+
 def groups(words):
-    """One or two spoken words at a time; a long word, a shouted word and the end of a sentence stand alone."""
-    out = []
+    """The spoken words a phrase at a time: whole clauses cut into pieces of up to four short words and 17 letters; a small word
+    never stands alone (Dylan's page is read in half a second a card: "OWN" or "THE" says nothing)."""
+    pure = lambda w: re.sub(r"[^a-z']", '', w['w'].lower()); clauses = [[]]
     for w in words:
-        t = w['w'].strip('".,…').upper(); big = w['w'].strip('".,?!:…').isupper() and len(w['w'].strip('".,?!:…')) > 1; g = out[-1] if out else None
-        if g and g['t'] == 'A': g['t'] += ' ' + t; g['t1'] = w['t1']; g['big'] = big
-        elif g and g['b'] == w['b'] and not g['stop'] and not big and not g['big'] and len(g['t']) + len(t) < 11 and g['n'] < 2 and w['t0'] - g['t1'] < .35: g['t'] += ' ' + t; g['t1'] = w['t1']; g['n'] += 1
-        else: out.append(dict(t=t, t0=w['t0'], t1=w['t1'], b=w['b'], big=big, n=1, stop=False))
-        out[-1]['stop'] = w['w'][-1] in '.,?!:…'
+        if clauses[-1] and (clauses[-1][-1]['b'] != w['b'] or clauses[-1][-1]['w'][-1] in '.,?!:'): clauses.append([])
+        clauses[-1].append(w)
+    out = []
+    for c in clauses:
+        best = None
+        for m in range(1 << max(0, len(c) - 1)):         # every way to cut the clause; the cheapest wins
+            cuts = [0] + [k + 1 for k in range(len(c) - 1) if m >> k & 1] + [len(c)]; ps = [c[a:b] for a, b in zip(cuts, cuts[1:])]; cost = 0.0
+            for q in ps: n = len(' '.join(x['w'] for x in q)); cost += 1.0 + 9 * max(0, n - 17) + 6 * max(0, len(q) - 4) + (8 if all(pure(x) in WEAK for x in q) else 0) + (.7 if pure(q[-1]) in WEAK and q is not ps[-1] else 0) + (.7 if n < 7 and len(c) > 1 else 0) + .05 * abs(n - 12)
+            if best is None or cost < best[0]: best = (cost, ps)
+        for q in best[1]: out.append(dict(t=' '.join(x['w'] for x in q).upper().replace('…', '').rstrip('.,:'), t0=q[0]['t0'], t1=q[-1]['t1'], b=q[0]['b'], big=any(len(x['w'].strip('".,?!:…')) > 1 and x['w'].strip('".,?!:…').isupper() for x in q)))
     for a, b in zip(out, out[1:]): a['t1'] = b['t0'] if b['t0'] - a['t1'] < .45 else a['t1'] + .2
-    if out: out[-1]['t1'] += .25
+    if out: out[-1]['t1'] += .25; out[0]['t0'] = 0.0          # frame 0 is the cover: it has words
     return out
 
 
@@ -151,7 +161,7 @@ def word_card(text, big):
     """Cream letters with a thick dark edge standing on a coloured block shadow. -> RGBA"""
     import numpy as np
     from PIL import Image, ImageDraw
-    px = 150 if big else 122
+    px = 138 if big else 118
     while True:
         f = font(px); x0, y0, x1, y1 = f.getbbox(text)
         if x1 - x0 < 900 or px < 60: break
@@ -173,16 +183,16 @@ def finish(raw, i, plan, cards):
     l = x.mean(2, keepdims=True); x = np.clip(l + (x - l) * 1.16, 0, 255); x = x - 9 * np.sin(x / 255 * 2 * np.pi)
     yy, xx = np.mgrid[-1:1:HT * 1j, -1:1:W * 1j]; x *= (1 - .30 * np.clip(xx ** 2 * .55 + yy ** 2 * .6 - .25, 0, 1))[..., None]; r = np.random.default_rng(i); x += cv2.resize(r.normal(0, 3.2, (HT // 2, W // 2)).astype('f4'), (W, HT))[..., None]; t = i / FPS
     for g_, c in cards['words']:
-        if g_['t0'] - .02 <= t < g_['t1']: k = min(1, (t - g_['t0'] + .04) / .13); s = .72 + .28 * (1 + 2.6 * (k - 1) ** 3 + 1.6 * (k - 1) ** 2); x = paste(x, c, W / 2, cards['y'], s * (1 + .05 * plan['kick'][min(i, plan['n'] - 1)]), g_['r'])
-    return np.clip(paste(x, cards['credit'], W / 2, 1478), 0, 255).astype('u1')
+        if g_['t0'] - .02 <= t < g_['t1']: k = min(1, (t - g_['t0'] + .04) / .13); s = .72 + .28 * (1 + 2.6 * (k - 1) ** 3 + 1.6 * (k - 1) ** 2); x = paste(x, c, W / 2, cards['y'].get(g_['b'], 1415), s * (1 + .05 * plan['kick'][min(i, plan['n'] - 1)]), g_['r'])
+    return np.clip(paste(x, cards['credit'], W / 2, 276), 0, 255).astype('u1')
 
 
 def cards_of(plan):
     import numpy as np
     from PIL import Image, ImageDraw, ImageFont
-    f = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 28); im = Image.new('RGBA', (900, 60)); d = ImageDraw.Draw(im); d.text((450, 30), '♪ ' + plan['credit'] if False else plan['credit'], font=f, anchor='mm', fill=(255, 246, 226, 225), stroke_width=3, stroke_fill=(30, 14, 8, 200)); r = random.Random(4); gs = groups(plan['words'])
+    f = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 28); im = Image.new('RGBA', (900, 60)); d = ImageDraw.Draw(im); d.text((450, 30), plan['credit'], font=f, anchor='mm', fill=(255, 246, 226, 225), stroke_width=3, stroke_fill=(30, 14, 8, 200)); r = random.Random(4); gs = groups(plan['words'])
     for g in gs: g['r'] = r.uniform(-3, 3)
-    return dict(words=[(g, word_card(g['t'], g['big'])) for g in gs], credit=np.array(im), y=1330)
+    return dict(words=[(g, word_card(g['t'], g['big'])) for g in gs], credit=np.array(im), y={i: b['cap'] for i, b in enumerate(plan['beats']) if b.get('cap')})
 
 
 def encode(d, frames, out, plan):

@@ -58,6 +58,11 @@ class Speakers:
         for a, b, M, r in s.p: W = root @ M; at(a, W); at(b, W @ T(0, 0, r * .16 * k) @ S(1, 1, 1 - .35 * k))
 
 
+def housing(g, M, r, col='#6b3f1c'):
+    """The round wooden collar a cone sits in when it is mounted on a flat box (without it the cone sinks into the box)."""
+    return g.add(lathe(smooth([(r * 1.16, -.62 * r), (r * 1.18, -.3 * r), (r * 1.13, -.02)], 4), 44), 'wood', col, M).add(lathe([(0, -.42 * r), (r * 1.1, -.42 * r)], 30), 'dark', '#0c0806', M)
+
+
 def record(r=1.0, label='#17808a', th=.09, mat='gloss'):
     """A vinyl record as a wheel, its axis +Z."""
     g = Geo(); p = [(0, th), (r * .33, th)]

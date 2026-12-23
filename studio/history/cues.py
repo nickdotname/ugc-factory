@@ -34,3 +34,13 @@ def sounds_troy(plan):
     out += [('clang', said(plan, 'song', 'YELLS', .3), .4)]
     k = said(plan, 'morning', 'KNOCK', .9); out += [('knock', k, 1.0), ('knock', k + plan['per'] / 2, 1.0), ('boom', plan['dur'] - .55, .5)]
     return out
+
+
+def sounds_pyramid(plan):
+    s = lambda n: shot(plan, n); out = [('thud', t, .45) for t in beats_in(plan, s('hook'))]
+    b = s('stuck'); out += [('creak', b['t0'] + .1, .5), ('creak', b['t0'] + 1.1, .4)]
+    d = plan['drop']; out += [('tick', d - plan['per'], .6), ('tick', d - plan['per'] / 2, .6), ('boom', d, 1.0), ('crash', d, .45), ('cheer', d + .05, .7)]
+    out += [('thud', t, .5) for n in ('wet', 'rise') for t in beats_in(plan, s(n))] + [('clang', t, .35) for t in beats_in(plan, s('names'), every=2)]
+    out += [('cheer', s('rise')['t0'], .7)]
+    z = s('stop'); out += [('crack', z['t0'], .8), ('creak', z['t0'] + .5, .5), ('creak', z['t0'] + 1.6, .35)]
+    out += [('ding', said(plan, 'today', 'TOP', .8), .5), ('whoosh', plan['dur'] - .4, .5)]; return out
