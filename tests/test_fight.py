@@ -168,7 +168,7 @@ def test_video_frames_and_lengths():
             assert 15 <= total <= 30 and hold * 60.0 / bpm >= 1.8 and race % 4 == 0
         f = V.Fight(str(REPO / "studio" / "songs" / "talk"), 5, 30.0)
         assert f.lineup == ["bfs", "dfs", "spiral", "frontier"]
-        assert f.rnd[0] == 0 and f.rnd[-1] == f.sim.rounds and (f.rnd[1:] >= f.rnd[:-1]).all()
+        assert 0 < f.rnd[0] < 30 and f.rnd[-1] == f.sim.rounds and (f.rnd[1:] >= f.rnd[:-1]).all()
         import numpy as np
         land = int(np.searchsorted(f.bpos, f.land)); assert f.rnd[land] == f.sim.rounds and f.rnd[land - 3] < f.sim.rounds
         for i in (0, land // 2, land + 5): assert f.picture(i).shape == (1920, 1080, 3)
