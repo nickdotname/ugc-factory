@@ -1,20 +1,21 @@
-first                        cpu 23.2 wall 6.0
-again                        cpu 23.0 wall 5.9
-next frame                   cpu 23.6 wall 6.0
-no denoise                   cpu 18.1 wall 4.6
-1 spp no denoise             cpu 19.1 wall 4.8
-1spp BALANCED                cpu 7.7 wall 2.0
-1spp FAST                    cpu 7.7 wall 2.0
-1spp prefilter fast          cpu 7.9 wall 2.0
-1spp prefilter none          cpu 7.7 wall 2.0
-6 prefnone nomb              cpu 19.1 wall 4.9
-same                         cpu 19.1 wall 4.8
-nodof                        cpu 18.8 wall 4.7
-jump: jump | 21.7 s from 40.70
-wrote 17 snapshots to /tmp/jump-rg26kk0g/v.snaps
- 
-sheet out/j1.png
-jump: jump | 21.7 s from 40.70
-wrote 17 snapshots to /tmp/jump-soglrdyg/v.snaps
- 
-sheet out/j2.png
+inside: bedroom@0.00 > globe@1.98 > weather@4.94 > lunch@7.90 > space@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
+built bedroom in 0.1 s, 244 things
+0 a 7.1
+24 a 6.6
+built globe in 0.2 s, 924 things
+0 b 0.7
+24 b 1.8
+48 a 5.2
+72 a 5.3
+96 a 6.4
+built weather in 0.2 s, 224 things
+0 c 0.2
+24 c 0.3
+48 b 0.4
+72 b 1.1
+96 b 3.9
+120 a 6.5
+144 a 7.4
+168 a 7.3
+built lunch in 0.2 s, 1198 things
+72 c 0.3
