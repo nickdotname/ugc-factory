@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T09:35:42.916123Z",
+  "generated_at": "2026-12-23T12:02:22.203617Z",
   "items": [
     {
       "id": "d68726ef-1694-49fd-af15-b27b64c9b71a",
@@ -656,6 +656,96 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "acb07fef-7272-49c4-a9a3-baa760473164",
+      "scheduled_for": "2026-12-23T19:57:00-05:00",
+      "rendered_at": "2026-12-23T12:02:22.203617Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-23/acb07fef-7272-49c4-a9a3-baa760473164.mp4",
+      "caption": "one dot and a countdown. the last seconds are the point\n[negative afterimage] [color afterimage] [afterimage illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_31.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.436,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "919ad6b7-6f07-4867-9d5a-b5202a08358a",
+      "scheduled_for": "2026-12-23T21:47:00-05:00",
+      "rendered_at": "2026-12-23T12:02:22.203617Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-23/919ad6b7-6f07-4867-9d5a-b5202a08358a.mp4",
+      "caption": "cover the stripes with your thumb and try again\n[confetti illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_32.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.658,
+        "anchor_y": 0.428,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
