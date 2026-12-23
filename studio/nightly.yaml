@@ -1060,6 +1060,13 @@ targets:
     experiment: true
     per_night: 1
     join: 16
+  - campaign: illusions     # studio/freeze_video.py (2026-12-23): hundreds of balls that never stop changing colour and seem to stop when they turn; on the drop the camera turns with them
+    style: freeze
+    paused: true               # until Dylan has seen the sample. When un-pausing: freeze: 1 in campaigns/illusions/config.yaml style_quota, from the weakest slot (illusion's 4)
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
   - campaign: illusions     # studio/turbine_video.py (2026-12-22): a wind turbine in silhouette: facing you, or facing away
     style: turbine
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
