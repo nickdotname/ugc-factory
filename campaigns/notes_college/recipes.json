@@ -249,10 +249,13 @@
    "moment": [
     "fixation.1",
     "fixation.2",
-    "fixation.3"
+    "fixation.3",
+    "suspended.1",
+    "suspended.4"
    ],
    "setup": [
-    "fixation.1#1"
+    "fixation.1#1",
+    "suspended.1#1"
    ],
    "kind": [
     "pov",
@@ -2342,6 +2345,52 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s01_punch_college_611555.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "punch_college",
+   "seed": 611555,
+   "window": [
+    25.2,
+    30.73
+   ],
+   "plan": {
+    "caption": "party guy: had the best time me:",
+    "kind": "reply",
+    "t0": 25.2,
+    "t1": 30.73,
+    "cue": 2.38,
+    "hit": 27.58,
+    "moment": "suspended.1",
+    "line": "Text sent, can you remind me your name?",
+    "explicit": false,
+    "page": "college"
+   },
+   "knobs": {
+    "moment": "suspended.1",
+    "setup": "suspended.1#1",
+    "kind": "reply",
+    "look": "sky",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "paper": "black",
+    "react": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.83,
+    "bass": 0.41,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2594,12 +2643,11 @@
   },
   "punch_college": {
    "moment": [
-    "fixation.1",
-    "fixation.2",
-    "fixation.3"
+    "suspended.1",
+    "suspended.4"
    ],
    "setup": [
-    "fixation.1#1"
+    "suspended.1#1"
    ],
    "kind": [
     "pov",
