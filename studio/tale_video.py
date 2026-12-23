@@ -10,6 +10,9 @@ medium: the paint leaks, the inks come apart, the film burns, the safety card fo
   guide   oil paintings on a museum wall            aisle   a three-ink print, filmed like wildlife
   cards   a silent film whose title cards talk back  foxes   a flat 1970s counting book
   safety  the line drawings on an aeroplane's card   socks   two sock puppets on a talk show
+  theatre a toy theatre of cut card                 bus     a bus ride in plasticine
+  hands   shadow animals on a bedroom wall          weather a weather board with magnets
+  cave    red earth on a rock wall, by firelight    xray    a suitcase on the airport's screen
 Readings: studio/tale/reads (ElevenLabs, bought once, in the repo; `cards` has none). The song plays all through, ducked under the
 voice, its singer out from the first line to the last, and comes in full where the story's own big moment (`hit`) is.
 
@@ -39,8 +42,10 @@ class Reading:
         if [(l['who'], l['text']) for l in kept['lines']] != [(w, x) for w, x, _g in script]: print('skip: the kept reading of %s is not of these words (studio/tale/read.py)' % name); sys.exit(3)
         full = pcm(p + '.ogg'); t = lead
         for l, (who, text, gap) in zip(kept['lines'], script):
-            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; tx = [x for x in text.split() if re.search(r'\w', x)]; ws = [(w, a + t, b + t) for w, (_w, a, b) in zip(tx, l['words'])]; self.clips.append((t, y))
-            self.lines.append(dict(who=who, text=text, a=t, b=t + l['dur'], words=ws)); t += l['dur'] + gap
+            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; tx = [x for x in text.split() if re.search(r'\w', x)]; k = SC.PITCH.get((name, who), 1.)
+            if k != 1: y = np.interp(np.arange(0, len(y) - 1, k), np.arange(len(y)), y).astype('f4')
+            d = l['dur'] / k; ws = [(w, a / k + t, b / k + t) for w, (_w, a, b) in zip(tx, l['words'])]; self.clips.append((t, y))
+            self.lines.append(dict(who=who, text=text, a=t, b=t + d, words=ws)); t += d + gap
         self.end = t; n = int(t * 100) + 200; e = np.zeros(n)
         for a, y in self.clips:
             q = SR // 100; k = np.sqrt((y[:len(y) // q * q].reshape(-1, q) ** 2).mean(1)); i = int(a * 100); e[i:i + len(k)] = k / (np.percentile(k, 95) + 1e-6)
