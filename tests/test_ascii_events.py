@@ -61,12 +61,12 @@ def test_the_bytes_on_screen_are_the_bytes_that_changed():
     assert "education" not in B.PHOTOS
 
 
-def test_new_looks_wait_for_dylan():
+def test_new_looks_are_live():
     ts = yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))["targets"]
     t = lambda c, s: next(x for x in ts if x["campaign"] == c and x["style"] == s)
-    assert t("glitch_archive", "bytes")["paused"] is True
+    assert t("glitch_archive", "bytes")["paused"] is False
     import cover_video as CV
     for k in ("cube", "glass", "launch"):
-        assert CV.PIECES[k][2] == 0 and k in t("ascii_art", "cover_ascii")["retire"]["scene"]
+        assert CV.PIECES[k][2] > 0 and k not in t("ascii_art", "cover_ascii")["retire"]["scene"]
     new = [k for k in CV.PIECES if k.startswith("sorted_")]
-    assert len(new) == 6 and all(CV.PIECES[k][2] == 0 and k in t("ascii_cinema", "cover")["retire"]["scene"] for k in new)
+    assert len(new) == 6 and all(CV.PIECES[k][2] > 0 and k not in t("ascii_cinema", "cover")["retire"]["scene"] for k in new)
