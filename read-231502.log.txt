@@ -1,0 +1,80 @@
+   narrator 0  heard 1.00  3.94 words/s  pitch [83, 119, 235]  = 6.72  (31 s)  What does grandma want at her own funeral?
+   narrator 1  heard 1.00  3.79 words/s  pitch [110, 195, 227]  = 6.68  (20 s)  What does grandma want at her own funeral?
+   woman 0  heard 1.00  4.02 words/s  pitch [147, 173, 204]  = 6.02  (22 s)  Go on, say goodbye to her.
+   woman 1  heard 1.00  3.81 words/s  pitch [145, 219, 249]  = 6.34  (22 s)  Go on, say goodbye to her.
+   narrator 0  heard 1.00  4.26 words/s  pitch [95, 129, 186]  = 6.40  (36 s)  Bye. I mean, goodbye. She's whispering. She wants to switch places. Just for a minute. One minute. What could go wrong? One minute, Grandma.
+   narrator 1  heard 1.00  3.85 words/s  pitch [95, 143, 210]  = 6.73  (40 s)  Bye. I mean, goodbye. She's whispering. She wants to switch places. Just for a minute. One minute. What could go wrong? One minute, Grandma.
+   woman 0  heard 1.00  2.67 words/s  pitch [153, 178, 198]  = 5.89  (24 s)  You look so much like her.
+   woman 1  heard 1.00  4.35 words/s  pitch [154, 190, 230]  = 5.93  (21 s)  You look so much like her!
+   woman 2  heard 1.00  3.86 words/s  pitch [141, 182, 227]  = 6.25  (21 s)  You look so much like her.
+   narrator 0  heard 1.00  3.24 words/s  pitch [98, 170, 224]  = 6.83  (15 s)  One more minute, sweetheart.
+   narrator 1  heard 1.00  3.35 words/s  pitch [99, 153, 242]  = 6.84  (14 s)  One more minute, sweetheart.
+trip-casket: 5 paragraphs, 14 s, worst heard 1.00
+   5.7 s a word, 1383 s left
+   narrator 0  heard 1.00  4.04 words/s  pitch [107, 134, 248]  = 6.67  (18 s)  Why is Grandma singing at her own funeral?
+   narrator 1  heard 1.00  4.22 words/s  pitch [119, 211, 276]  = 6.58  (18 s)  Why is grandma singing at her own funeral?
+   woman 0  heard 1.00  2.36 words/s  pitch [155, 186, 217]  = 5.82  (26 s)  Louder, dear. She loved your voice.
+   woman 1  heard 1.00  2.53 words/s  pitch [142, 175, 338]  = 6.41  (26 s)  Louder, dear, she loved your voice.
+   narrator 0  heard 0.98  3.84 words/s  pitch [107, 176, 238]  = 6.62  (43 s)  She's louder than me. She's taking a high part. Every high note lifts her. If we stop singing, she comes down. One more verse, everybody!
+   narrator 1  heard 1.00  3.53 words/s  pitch [109, 177, 250]  = 6.75  (46 s)  She's louder than me. She's taking the high part. Every high note lifts her. If we stop singing, she comes down. One more verse, everybody!
+   woman 0  heard 0.96  3.73 words/s  pitch [155, 173, 199]  = 6.00  (21 s)  That was 11 versus honey
+   woman 1  heard 1.00  3.34 words/s  pitch [146, 166, 197]  = 6.30  (21 s)  That was 11 verses, honey.
+   narrator 0  heard 1.00  3.88 words/s  pitch [110, 131, 307]  = 6.75  (16 s)  She's still holding the last note.
+   narrator 1  heard 1.00  4.82 words/s  pitch [130, 151, 185]  = 5.80  (15 s)  She's still holding the last note.
+trip-hymn: 5 paragraphs, 16 s, worst heard 1.00
+   5.4 s a word, 1129 s left
+   narrator 0  heard 1.00  4.24 words/s  pitch [133, 176, 230]  = 6.29  (15 s)  Why does grandma keep sitting up?
+   narrator 1  heard 1.00  3.81 words/s  pitch [140, 187, 258]  = 6.56  (16 s)  Why does grandma keep sitting up?
+   woman 0  heard 1.00  3.16 words/s  pitch [180, 216, 224]  = 6.22  (23 s)  You remember Uncle Ray, sweetheart?
+   woman 1  heard 1.00  3.00 words/s  pitch [178, 223, 300]  = 6.53  (23 s)  You remember Uncle Ray, sweetheart?
+   narrator 0  heard 1.00  3.78 words/s  pitch [88, 162, 204]  = 6.80  (43 s)  You asked me that, four times, same lilies, same cough. It restarts when somebody says the word, nobody can say goodbye. How about, see you later.
+   narrator 1  heard 1.00  3.69 words/s  pitch [102, 161, 215]  = 6.75  (43 s)  You asked me that. Four times, same lilies, same cough. It restarts when somebody says the word. Nobody can say goodbye. How about, see you later?
+   woman 0  heard 1.00  2.28 words/s  pitch [186, 235, 283]  = 6.42  (21 s)  Well, goodbye honey.
+   woman 1  heard 1.00  1.72 words/s  pitch [210, 284, 398]  = 6.65  (23 s)  Well, goodbye, honey.
+   narrator 0  heard 1.00  3.12 words/s  pitch [84, 108, 206]  = 6.84  (16 s)  Oh no, here comes Grandma.
+   narrator 1  heard 1.00  2.29 words/s  pitch [101, 118, 255]  = 6.84  (18 s)  Oh no, here comes Grandma!
+trip-replay: 5 paragraphs, 15 s, worst heard 1.00
+   5.4 s a word, 884 s left
+   narrator 0  heard 1.00  3.70 words/s  pitch [80, 113, 162]  = 6.71  (18 s)  Why is Grandma waving my drawing at me?
+   narrator 1  heard 1.00  3.69 words/s  pitch [99, 188, 230]  = 6.83  (18 s)  Why is grandma waving my drawing at me?
+   woman 0  heard 1.00  5.51 words/s  pitch [138, 194, 225]  = 5.44  (19 s)  She kept every one of them.
+   woman 1  heard 1.00  3.47 words/s  pitch [143, 195, 242]  = 6.49  (22 s)  She kept every one of them.
+   narrator 0  heard 1.00  4.34 words/s  pitch [86, 166, 210]  = 6.52  (34 s)  Even the horse? It's the horse. She's pointing at it. She wants to know. It was never a horse. It's you, Grandma.
+   narrator 1  heard 1.00  4.04 words/s  pitch [112, 189, 226]  = 6.54  (37 s)  Even the horse? It's the horse! She's pointing at it. She wants to know. It was never a horse. It's you, Grandma!
+   woman 0  heard 1.00  4.25 words/s  pitch [165, 201, 218]  = 5.86  (22 s)  We never knew what that was.
+   woman 1  heard 1.00  5.30 words/s  pitch [155, 207, 263]  = 5.58  (20 s)  We never knew what that was.
+   woman 2  heard 0.94  2.18 words/s  pitch [153, 216, 356]  = 5.85  (29 s)  We never knew what that was. I am!
+   woman 3  heard 1.00  4.53 words/s  pitch [161, 168, 398]  = 6.28  (22 s)  We never knew what that was.
+   narrator 0  heard 1.00  5.26 words/s  pitch [154, 187, 212]  = 5.54  (14 s)  She wanted me to say it.
+   narrator 1  heard 1.00  5.96 words/s  pitch [92, 109, 118]  = 5.12  (14 s)  She wanted me to say it.
+   narrator 2  heard 1.00  5.66 words/s  pitch [0, 0, 0]  = 5.02  (14 s)  She wanted me to say it.
+   narrator 3  heard 0.97  6.19 words/s  pitch [127, 178, 204]  = 5.06  (13 s)  He wanted me to say it.
+trip-gone: 5 paragraphs, 13 s, worst heard 1.00
+   5.6 s a word, 580 s left
+   narrator 0  heard 1.00  3.53 words/s  pitch [113, 151, 276]  = 6.75  (19 s)  Why is the teacher floating during my exam?
+   narrator 1  heard 1.00  3.88 words/s  pitch [108, 172, 227]  = 6.66  (18 s)  Why is the teacher floating during my exam?
+   elder 0  heard 1.00  4.15 words/s  pitch [80, 125, 152]  = 6.65  (21 s)  Eyes on your own paper.
+   elder 1  heard 1.00  3.07 words/s  pitch [80, 110, 131]  = 6.50  (23 s)  eyes on your own paper.
+   narrator 0  heard 1.00  3.42 words/s  pitch [99, 127, 162]  = 6.36  (44 s)  They are. They super are. Question 14. Is the teacher floating? Yes or no? Yes, I'm crazy. No, I'm lying. Can I skip one?
+   narrator 1  heard 1.00  3.63 words/s  pitch [94, 136, 224]  = 6.81  (40 s)  They are. They super are. Question 14. Is the teacher floating? Yes or no? Yes, I'm crazy. No, I'm lying. Can I skip one?
+   elder 0  heard 1.00  2.02 words/s  pitch [78, 103, 156]  = 6.70  (20 s)  Nobody skips 14.
+   elder 1  heard 1.00  1.82 words/s  pitch [103, 125, 147]  = 6.36  (24 s)  Nobody skips 14.
+   narrator 0  heard 1.00  2.71 words/s  pitch [99, 164, 228]  = 6.84  (14 s)  Everybody wrote yes.
+   narrator 1  heard 0.94  2.19 words/s  pitch [123, 149, 215]  = 6.23  (14 s)  Uh, everybody wrote yes.
+trip-question14: 5 paragraphs, 14 s, worst heard 1.00
+   5.6 s a word, 335 s left
+   narrator 0  heard 1.00  4.19 words/s  pitch [98, 123, 225]  = 6.60  (18 s)  Who wrote the last slide of my presentation?
+   narrator 1  heard 1.00  3.76 words/s  pitch [88, 141, 199]  = 6.79  (18 s)  Who wrote the last slide of my presentation?
+   elder 0  heard 1.00  3.29 words/s  pitch [77, 106, 132]  = 6.54  (19 s)  whenever you're ready.
+   elder 1  heard 1.00  3.20 words/s  pitch [77, 109, 122]  = 6.46  (19 s)  whenever you're ready.
+   narrator 0  heard 1.00  2.80 words/s  pitch [109, 158, 218]  = 6.25  (55 s)  Born ready. So ready. Slide 1 says he's about to float. Slide 2 says don't tell him. Whatever it says next happens. Any questions?
+   narrator 1  heard 0.97  3.66 words/s  pitch [113, 142, 220]  = 6.45  (43 s)  But when ready, so ready. Slide 1 says he's about to float. Slide 2 says don't tell him. Whatever it says next happens. Any questions?
+   narrator 2  heard 1.00  3.47 words/s  pitch [103, 150, 222]  = 6.66  (45 s)  Born ready. So ready. Slide 1 says he's about to float. Slide 2 says don't tell him. Whatever it says next happens. Any questions?
+   elder 0  heard 1.00  2.99 words/s  pitch [93, 110, 398]  = 6.79  (25 s)  1. What's on the last slide?
+   elder 1  heard 1.00  2.96 words/s  pitch [76, 113, 156]  = 6.69  (24 s)  One, what's on the last slide?
+   narrator 0  heard 1.00  3.90 words/s  pitch [398, 398, 398]  = 6.00  (14 s)  It says he'll ask that.
+   narrator 1  heard 0.85  5.03 words/s  pitch [91, 156, 164]  = 5.69  (12 s)  It says he lost that.
+   narrator 2  heard 0.71  3.68 words/s  pitch [0, 0, 0]  = 4.24  (14 s)  Except he'll ask that.
+   narrator 3  heard 0.85  4.61 words/s  pitch [104, 127, 217]  = 5.83  (13 s)  It says he'll ask bad.
+trip-slides: 5 paragraphs, 14 s, worst heard 1.00
+   5.9 s a word, 10 s left
