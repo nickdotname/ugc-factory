@@ -15,7 +15,8 @@ def test_wired_and_paused():
     yaml = pytest.importorskip('yaml'); t = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'townlaw']
     assert len(t) == 1 and t[0]['paused'] is True and t[0]['campaign'] == 'lowpoly_stories'
     assert 'townlaw' not in yaml.safe_load(_rd('campaigns', 'lowpoly_stories', 'config.yaml'))['selection']['style_quota']
-    for blk in _rd('campaigns', 'lowpoly_stories', 'captions', 'townlaw.txt').split('\n---\n'):
+    for bank in ['townlaw'] + ['townlaw-' + k for k in T.READY()]: blocks = _rd('campaigns', 'lowpoly_stories', 'captions', bank + '.txt').split('\n---\n'); assert len(blocks) >= 4
+    for blk in [b for bank in ['townlaw'] + ['townlaw-' + k for k in T.READY()] for b in _rd('campaigns', 'lowpoly_stories', 'captions', bank + '.txt').split('\n---\n')]:
         hook, credit = blk.strip().split('\n'); assert '{name}' in credit and not re.search(r'comment|tag a|follow|like if|share this', hook, re.I)
 
 

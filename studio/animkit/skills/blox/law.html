@@ -31,6 +31,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 // hud [{t0, t1, a, b}]; credit. A new story is data plus the few actions it lacks: an action shows a place(), puts people
 // with put(), aims cam(), and adds puffs(), debris(), ring(), streaks(). Everything is a function of the time only.
 /*__BLOX_KIT__*/
+import { Pass, FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
 // ---- small tools
 const hsh = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 3.3) * 43758.5453; return s - Math.floor(s); };
@@ -166,6 +167,7 @@ const starsG = new THREE.BufferGeometry(); { const p = []; for (let i = 0; i < 9
 const stars = new THREE.Points(starsG, new THREE.PointsMaterial({ color: 0xffffff, size: 3.2 * SC, sizeAttenuation: false, fog: false, transparent: true, opacity: .9 })); stars.frustumCulled = false; scene.add(stars);
 const sun = new THREE.DirectionalLight(0xffffff, 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; sun.shadow.normalBias = .04; sun.shadow.camera.near = 1; sun.shadow.camera.far = 220; scene.add(sun, sun.target);
 const hemi = new THREE.HemisphereLight(0xffffff, 0x888888, 1); scene.add(hemi);
+if (!SPEC.slow) { renderer.shadowMap.type = THREE.PCFShadowMap; sun.shadow.mapSize.set(1536, 1536); }
 scene.fog = new THREE.Fog(0xffffff, 60, 300);
 
 // ---- places. Each is a group far from the others; place(name, light, focus, reach) shows one
@@ -314,12 +316,20 @@ const jolt = (s, k = .5, d = 6) => s < 0 ? 0 : k * Math.exp(-s * d);
 /*__ACTIONS__*/
 
 // ---- post
-const comp = new EffectComposer(renderer); comp.setSize(W, H); comp.addPass(new RenderPass(scene, camera));
+const comp = new EffectComposer(renderer); comp.setSize(W, H);
+// the scene is drawn into a target of its own with 4 samples an edge and copied in: a multisampled target in the chain loses its picture
+// when it is resolved, and the occlusion pass, which blends over it, turned every frame black
+const MS = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: SPEC.slow ? 0 : 4 }), CP = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: MS.texture } }, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform sampler2D t; varying vec2 v; void main() { gl_FragColor = texture2D(t, v); }', depthTest: false, depthWrite: false }));
+class ScenePass extends Pass { constructor() { super(); this.needsSwap = false; } render(r, write, read) { r.setRenderTarget(MS); r.clear(); r.render(scene, camera); r.setRenderTarget(this.renderToScreen ? null : read); CP.render(r); } }
+comp.addPass(new ScenePass());
 const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .85; ao.updateGtaoMaterial({ radius: .8, distanceExponent: 1.6, thickness: 1.2, scale: 1.1, samples: 8 }); comp.addPass(ao);
-comp.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .22, .5, .95));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .22, .5, .95); comp.addPass(bloom);
+// Software GL pays per pixel (73 min for the first film): occlusion and glow are soft, so they are worked out at half size, and the
+// depth-of-field pass, which draws the whole scene again for a blur hardly seen at these apertures, is only there when asked for
+const half = (on) => { const k = on ? .5 : 1, w = Math.round(W * k), h = Math.round(H * k); ao.setSize(w, h); bloom.setSize(w, h); }; half(!SPEC.slow);
 const NOAO = [...LINE, ...RING, dome]; scene.traverse((o) => { if (o.isSprite || (o.material && o.material.isMeshBasicMaterial && o.material.transparent && !o.material.map) || o.userData.noao) NOAO.push(o); });
 for (const [a, b] of [['overrideVisibility', 'restoreVisibility'], ['_overrideVisibility', '_restoreVisibility']]) if (ao[a]) { const A = ao[a].bind(ao), B = ao[b].bind(ao); let was = []; ao[a] = () => { A(); was = NOAO.map((o) => o.visible); NOAO.forEach((o) => { o.visible = false; }); }; ao[b] = () => { NOAO.forEach((o, i) => { o.visible = was[i]; }); B(); }; }
-const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur: .005 }); comp.addPass(bokeh); comp.addPass(new OutputPass());
+const bokeh = new BokehPass(scene, camera, { focus: 10, aperture: .0008, maxblur: .005 }); comp.addPass(bokeh); bokeh.enabled = !!SPEC.slow; comp.addPass(new OutputPass());
 
 const shots = SPEC.shots || [], elW = document.getElementById('word'), elH = document.getElementById('hud');
 function renderAt(t) { NOW = t; let k = shots.findIndex((s) => t < s.t1); if (k < 0) k = shots.length - 1; const sh = shots[k], s = Math.max(0, t - sh.t0), d = sh.t1 - sh.t0;
@@ -332,8 +342,12 @@ function renderAt(t) { NOW = t; let k = shots.findIndex((s) => t < s.t1); if (k 
   elW.style.fontSize = w && w.big ? '190px' : '';
   const h = (SPEC.hud || []).find((x) => t >= x.t0 && t < x.t1); if (h) { const a = t - h.t0; elH.innerHTML = `<small>${h.a}</small>${h.b}`; elH.style.fontSize = h.b.length > 10 ? '112px' : ''; elH.style.transform = `scale(${(h.still ? 1 : 1 + (h.b.length > 10 ? .12 : .35) * Math.max(0, 1 - a / .14)).toFixed(3)})`; } else elH.innerHTML = ''; drawTags(!!h);
   document.getElementById('credit').textContent = SPEC.credit && t > (SPEC.dur || 30) - 3 ? SPEC.credit : ''; }
-window.addEventListener('hf-seek', (e) => renderAt(e.detail.time)); renderAt(window.__hfThreeTime || 0);
-Promise.all([document.fonts.load('800 80px Montserrat'), document.fonts.load('600 40px Poppins')]).then(() => { REDRAW.forEach((f) => f()); renderAt(window.__hfThreeTime || 0); });
+// SPEC.bench: [seconds]: how many milliseconds the frame and each part of it take (shoot.mjs --bench)
+function bench() { const gl = renderer.getContext(), px = new Uint8Array(4), sync = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px), clock = () => new Date().getTime(), go = (f) => { f(); sync(); const a = clock(); f(); f(); sync(); return Math.round((clock() - a) / 2); }, out = [];
+  for (const t of SPEC.bench) for (const slow of [true, false]) { half(!slow); bokeh.enabled = slow; renderAt(t); const row = [slow ? 'before' : 'now', t, 'all', go(() => comp.render()), 'js+all', go(() => renderAt(t)), 'scene', go(() => renderer.render(scene, camera))]; renderer.shadowMap.autoUpdate = false; row.push('noshadow', go(() => renderer.render(scene, camera))); renderer.shadowMap.autoUpdate = true; for (const [n, q] of [['ao', ao], ['bloom', bloom]]) { q.enabled = false; row.push('without ' + n, go(() => comp.render())); q.enabled = true; } out.push(row.join(' ')); }
+  return out; }
+if (SPEC.bench) window.lawBench = bench; window.addEventListener('hf-seek', (e) => renderAt(e.detail.time)); renderAt(window.__hfThreeTime || 0);
+Promise.all([document.fonts.load('800 80px Montserrat'), document.fonts.load('600 40px Poppins')]).then(() => { REDRAW.forEach((f) => f()); renderAt(window.__hfThreeTime || 0); window.lawReady = true; });
 </script>
 </div>
 </body></html>
