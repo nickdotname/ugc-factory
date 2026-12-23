@@ -1,17 +1,17 @@
 fixation bars [73.11, 75.11, 77.11, 79.11, 81.11, 83.11, 85.11, 87.11, 89.11] ['clay', 'thread', 'oil', 'neon', 'paper', 'real', 'glass', 'wood'] [('fixation_a1', 0.0), ('fixation_b1', 24.0)] {'opens': 'clay', 'pal': '0', 'walk': 'sway', 'drop': 'late'}
 bar 0 clay
 bar 1 thread
-bar 2 oil
 bar 3 neon
+bar 2 oil
 bar 5 real
 bar 6 glass
-bar 7 wood
 bar 4 paper
+bar 7 wood
 done out/fix.mp4
 
-real	7m25.298s
-user	25m45.117s
-sys	0m39.767s
+real	6m1.709s
+user	20m50.989s
+sys	0m27.201s
 wont-be-the-same-again bars [116.78, 118.49, 120.21, 121.92, 123.64, 125.35, 127.07, 128.78, 130.49] ['oil', 'thread', 'paper', 'real', 'glass', 'clay', 'neon', 'wood'] [('wbtsa_b1', 0.0), ('wbtsa_a2', 30.86)] {'opens': 'oil', 'pal': '1', 'walk': 'orbit', 'drop': 'middle'}
 bar 3 real
 bar 0 oil
@@ -23,6 +23,6 @@ bar 6 neon
 bar 7 wood
 done out/wbtsa.mp4
 
-real	6m58.683s
-user	23m14.786s
-sys	0m35.796s
+real	5m29.134s
+user	18m41.188s
+sys	0m25.782s
