@@ -316,6 +316,20 @@
     "light",
     "dark"
    ]
+  },
+  "edit_her": {
+   "script": [
+    "her1",
+    "her2",
+    "her3",
+    "her4"
+   ],
+   "look": [
+    "rainbow",
+    "citrus",
+    "blush",
+    "sorbet"
+   ]
   }
  },
  "nightly": [
@@ -2915,6 +2929,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_edit_her_811895.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "edit_her",
+   "seed": 811895,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "caption": "new year, new me",
+    "page": "her",
+    "t0": 17.8839,
+    "t1": 33.65056666666667,
+    "hit": 11.417
+   },
+   "knobs": {
+    "script": "her3",
+    "look": "rainbow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3224,6 +3272,20 @@
    "mode": [
     "light",
     "dark"
+   ]
+  },
+  "edit_her": {
+   "script": [
+    "her1",
+    "her2",
+    "her3",
+    "her4"
+   ],
+   "look": [
+    "rainbow",
+    "citrus",
+    "blush",
+    "sorbet"
    ]
   }
  }
