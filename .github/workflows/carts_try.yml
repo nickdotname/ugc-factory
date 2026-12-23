@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p out
           while read p s t; do
-            /usr/bin/time -f "$p %es" env CQ_KNOBS="{\"play\":\"$p\"}" CQ_WINDOW=$t,$((t+22)) timeout 900 python studio/carts_video.py studio/songs/$s 5 out/$p.mp4 2>&1 | tail -4 | tee -a out/log.txt
+            /usr/bin/time -f "$p %es" env CQ_KNOBS="{\"play\":\"$p\"}" CQ_WINDOW=$t,$((t+22)) timeout 900 python studio/carts_video.py studio/songs/$s 5 out/$p.mp4 2>&1 </dev/null | tail -4 | tee -a out/log.txt
           done <<'L'
           reply myth-of-sisyphus 55
           heat subway-maintenance 43
