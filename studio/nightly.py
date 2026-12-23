@@ -1016,18 +1016,26 @@ def push_recipes(camp, style, run=None, tries=4):
     their style's reserved slot stayed empty and they got the page's general caption. It also keeps what was made when a
     run is cancelled. Never stops the night: a push that fails is left for the next one, and for the job's last step."""
     if os.environ.get('CQ_PUSH_RECIPES') != '1': return False
-    who = ['-c', 'user.name=ugc-factory', '-c', 'user.email=ugc-factory@users.noreply.github.com']
-    def git(*args, timeout=90):
-        try: return (run or subprocess.run)(['git', *who, *args], cwd=REPO, capture_output=True, text=True, timeout=timeout).returncode == 0
-        except subprocess.TimeoutExpired: return False
+    # The commit is built beside the checkout (its own index, main's tree with this one file changed) and never touches the working tree:
+    # a `rebase --autostash` here left conflict markers in studio/weights.json, which was then committed, and every later push of the run
+    # failed (2026-12-23). The run's own HEAD stays where it was; the job's last step brings the rest.
     path = 'campaigns/%s/recipes.json' % camp
-    git('add', '--', path)
-    if not git('diff', '--cached', '--quiet', '--', path): git('commit', '-q', '-m', 'studio: %s %s [skip ci]' % (camp, style), '--', path)
+    idx = os.path.join(__import__('tempfile').gettempdir(), 'cq_push_%s_%d.index' % (camp, os.getpid()))
+    env = dict(os.environ, GIT_INDEX_FILE=idx, GIT_AUTHOR_NAME='ugc-factory', GIT_COMMITTER_NAME='ugc-factory',
+               GIT_AUTHOR_EMAIL='ugc-factory@users.noreply.github.com', GIT_COMMITTER_EMAIL='ugc-factory@users.noreply.github.com')
+    def git(*args, timeout=90):
+        try: r = (run or subprocess.run)(['git', *args], cwd=REPO, capture_output=True, text=True, timeout=timeout, env=env)
+        except subprocess.TimeoutExpired: return None
+        return (r.stdout or '').strip() or 'ok' if r.returncode == 0 else None
+    with open(os.path.join(REPO, path), encoding='utf-8') as f: json.load(f)          # never push a broken file
     for k in range(tries):
         # the branch by name, no tags: a bare fetch on the job's shallow checkout takes minutes (docs/brain/traps.md 2026-12-20)
-        if git('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main'):
-            if not git('rebase', '-q', '--autostash', '-X', 'theirs', 'refs/remotes/origin/main'): git('rebase', '--abort')
-            elif git('push', '-q', 'origin', 'HEAD:refs/heads/main'): return True
+        if git('fetch', '-q', '--no-tags', 'origin', '+refs/heads/main:refs/remotes/origin/main') and git('read-tree', 'refs/remotes/origin/main'):
+            blob = git('hash-object', '-w', '--', path)
+            tree = blob and git('update-index', '--add', '--cacheinfo', '100644,%s,%s' % (blob, path)) and git('write-tree')
+            if tree and tree == git('rev-parse', 'refs/remotes/origin/main^{tree}'): return True          # main has it already
+            new = tree and git('commit-tree', tree, '-p', 'refs/remotes/origin/main', '-m', 'studio: %s %s [skip ci]' % (camp, style))
+            if new and git('push', '-q', 'origin', '%s:refs/heads/main' % new): return True
         if k < tries - 1: __import__('time').sleep(3 * (k + 1))
     print('::warning::%s recipes not pushed yet; the next push takes them along' % camp, flush=True)
     return False

@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (04:45): the per-style recipe push left conflict markers in `studio/weights.json` (autostash) and most of the night's pushes then failed, so the 08:30 render saw no style for them. It now builds its commit beside the checkout, and a stats file that is not valid JSON is never committed.
 - 2026-12-23 (04:40): retro `claw` failed the night on Notta Problem s06 (the song's counted beats stop at 88 s): the grid now moves back to where beats exist. The birth flower left cover_ascii's fixed mix, or it would come back every night.
 - 2026-12-22 (23:58, Dylan: "yes you can post these whenever"): **live**: the neon verse (Prologue) on @close__quarters, posted once.
 - 2026-12-22 (23:31, Dylan: "yes and yes"): **live**: the banknote verse (Won't Be the Same Again) on @close__quarters and the L train (`held`) on nyc.daily.aesthetic, each posted once.
