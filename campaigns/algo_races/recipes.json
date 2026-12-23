@@ -3761,6 +3761,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_sinksort_495088.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "sinksort",
+   "seed": 495088,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "lineup": [
+     "bubble",
+     "insertion",
+     "heap",
+     "selection"
+    ],
+    "order": [
+     "heap",
+     "insertion",
+     "selection",
+     "bubble"
+    ],
+    "steps": {
+     "bubble": 352,
+     "insertion": 285,
+     "heap": 230,
+     "selection": 295
+    },
+    "budget": 300,
+    "lead_changes": 6,
+    "t0": 54.712,
+    "t1": 73.645,
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "bubble-insertion-heap-selection",
+    "palette": "candy",
+    "bars": "24",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
