@@ -58,8 +58,7 @@ def test_every_block_is_there():
 
 @pytest.mark.parametrize('name', ['sand', 'blocks', 'penny'])
 def test_the_eye_flies_and_never_goes_through_anything(name, monkeypatch):
-    import numpy as np
-    M = _mod(name); cls = getattr(M, name.capitalize())
+    np = pytest.importorskip('numpy'); M = _mod(name); cls = getattr(M, name.capitalize())
     if name == 'sand':
         class Flat:                                                       # the shape of a heap without its nine million grains
             def __init__(self, n, seed): self.n = 4
