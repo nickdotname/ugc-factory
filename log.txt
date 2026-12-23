@@ -1,0 +1,24 @@
++ CQ_WINDOW=20,45
++ CQ_KNOBS='{"palette":"candy","count":4096,"run":"pillars","balls":"gumballs"}'
++ python -W ignore studio/burst_video.py studio/songs/fixation 5 out/burst_fixation.mp4
+0 / 351
+90 / 351
+180 / 351
+270 / 351
+done out/burst_fixation.mp4 {'balls': 'gumballs', 'palette': 'candy', 'run': 'pillars', 'count': '4096', 'side': '-1', 'line': 'it doubles every time.\nhow many can the glass hold?'}
+
+real	12m36.762s
+user	46m9.591s
+sys	0m8.205s
++ CQ_WINDOW=20,45
++ CQ_KNOBS='{"palette":"lagoon","count":8192,"run":"steps","balls":"baubles"}'
++ python -W ignore studio/burst_video.py studio/songs/talk 8 out/burst_talk.mp4
+0 / 348
+90 / 348
+180 / 348
+270 / 348
+done out/burst_talk.mp4 {'balls': 'baubles', 'palette': 'lagoon', 'run': 'steps', 'count': '8192', 'side': '-1', 'line': 'twice as many, every time.\nwhen does the glass break?'}
+
+real	10m36.479s
+user	39m19.808s
+sys	0m8.803s
