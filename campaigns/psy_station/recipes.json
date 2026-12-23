@@ -9732,6 +9732,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05-s07_spirit_101438.mp4",
+   "song": "notta-problem",
+   "section": "s05-s07",
+   "style": "spirit",
+   "seed": 101438,
+   "window": [
+    101.28,
+    162.11
+   ],
+   "plan": {
+    "t0": 101.28,
+    "t1": 166.83,
+    "script": "mathgod",
+    "trial": true
+   },
+   "knobs": {
+    "script": "mathgod",
+    "being": "frog",
+    "place": "beach",
+    "spirit": "teal",
+    "spiritvoice": "daniel",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.76,
+    "bass": 0.51,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01-s04_spirit_632805.mp4",
+   "song": "talk",
+   "section": "s01-s04",
+   "style": "spirit",
+   "seed": 632805,
+   "window": [
+    23.4,
+    94.91
+   ],
+   "plan": {
+    "t0": 23.4,
+    "t1": 85.66,
+    "script": "laststar",
+    "trial": true
+   },
+   "knobs": {
+    "script": "laststar",
+    "being": "frog",
+    "place": "desert",
+    "spirit": "teal",
+    "spiritvoice": "daniel",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.87,
+    "bass": 0.75,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10208,13 +10282,16 @@
     "violet",
     "moss",
     "amber",
-    "cyan"
+    "cyan",
+    "lime"
    ],
    "spiritvoice": [
     "emma",
     "fable",
     "lewis",
-    "onyx"
+    "onyx",
+    "daniel",
+    "echo"
    ],
    "paper": [
     "teal",
@@ -10462,12 +10539,12 @@
    },
    "place": {
     "room": 1.0,
-    "forest": 1.0,
-    "desert": 6.0,
-    "rooftop": 4.0,
-    "lake": 3.0,
-    "cave": 0.5,
-    "beach": 4.0
+    "forest": 2.0,
+    "desert": 0.3,
+    "rooftop": 0.7,
+    "lake": 7.0,
+    "cave": 1.0,
+    "beach": 1.0
    }
   }
  },
@@ -10887,13 +10964,12 @@
     "valve"
    ],
    "spirit": [
-    "amber",
-    "violet",
-    "cyan"
+    "lime",
+    "teal"
    ],
    "spiritvoice": [
-    "onyx",
-    "lewis"
+    "daniel",
+    "echo"
    ],
    "paper": [
     "teal",
