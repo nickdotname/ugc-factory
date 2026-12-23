@@ -22,8 +22,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_earth3d import ETOPO, OFF, forward, get, inverse
 
 #         lat, lon of the known divide, HydroRIVERS regions
-PLACES = {'alps': (46.4135, 9.6635, ['eu']), 'montana': (48.5731, -113.5167, ['na', 'ar']), 'icefield': (52.1869, -117.3169, ['na', 'ar']),
-          'bohemia': (50.1575, 16.7908, ['eu']), 'africa': (9.14, 23.46861, ['af']), 'pennsylvania': (41.8467, -77.8372, ['na', 'ar']), 'wyoming': (43.3936, -109.7858, ['na'])}
+PLACES = {'alps': (46.4135, 9.6635, ['eu']), 'montana': (48.5731, -113.5167, ['na', 'ar']),
+          'bohemia': (50.1575, 16.7908, ['eu']), 'africa': (9.14, 23.46861, ['af']), 'pennsylvania': (41.8467, -77.8372, ['na', 'ar'])}
 HALF = (20, 100, 500); HN, PN, RN, WN = 1200, 2048, 2048, 768
 GLO = 'https://copernicus-dem-%dm.s3.amazonaws.com/%s/%s.tif'
 S2 = 'https://tiles.maps.eox.at/wms?service=WMS&version=1.1.1&request=GetMap&layers=s2cloudless&styles=&srs=EPSG:4326&format=image/jpeg&width=%d&height=%d&bbox=%.6f,%.6f,%.6f,%.6f'
@@ -70,12 +70,20 @@ def dem(A, B, res, px):
 
 def picture(A, B, n=4096):
     a0, a1, b0, b1 = A.min(), A.max(), B.min(), B.max(); pad = (a1 - a0) * .01; a0, a1, b0, b1 = max(-90, a0 - pad), min(90, a1 + pad), b0 - pad, b1 + pad
-    raw = get(S2 % (n, n, b0, a0, b1, a1)); im = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
+    t = time.time(); raw = get(S2 % (n, n, b0, a0, b1, a1)); print('  picture', round(time.time() - t), 's', flush=True); im = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
     if im is None: raise SystemExit('no picture: %r' % raw[:300])
     return cv2.remap(im, ((B - b0) / (b1 - b0) * n - .5).astype(np.float32), ((a1 - A) / (a1 - a0) * n - .5).astype(np.float32), cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
 
 
+KEPT = {}
+
+
 def rivers(dl, regions):
+    if tuple(regions) in KEPT: return KEPT[tuple(regions)]
+    KEPT.clear(); KEPT[tuple(regions)] = r = read_rivers(dl, regions); return r
+
+
+def read_rivers(dl, regions):
     import pyogrio, shapely
     out = []
     for r in regions:
@@ -112,7 +120,7 @@ def smooth(p, sg):
 
 
 def build(name, dl, out, Z, towns):
-    lat, lon, regions = PLACES[name]; print('==', name, flush=True); C, XY, AT = rivers(dl, regions); row = {int(i): k for k, i in enumerate(C['HYRIV_ID'])}; main = C['MAIN_RIV']
+    lat, lon, regions = PLACES[name]; t_ = time.time(); print('==', name, time.strftime('%H:%M:%S'), flush=True); C, XY, AT = rivers(dl, regions); row = {int(i): k for k, i in enumerate(C['HYRIV_ID'])}; main = C['MAIN_RIV']
     # ---- the summit: which way does the water go
     n = 1600; half = 24.0; A, B = lattice(n, half, lat, lon); z = dem(A, B, 30, 3600); px = 2 * half / n
     near = np.nonzero((np.abs(XY[:, 1] - lat) < .4) & (np.abs(XY[:, 0] - lon) < .4 / math.cos(math.radians(lat))))[0]; near = np.unique(np.searchsorted(AT, near, 'right') - 1); seeds = {}; reach_at = {}
