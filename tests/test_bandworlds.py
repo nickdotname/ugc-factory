@@ -60,10 +60,11 @@ def test_handfuls_are_short_and_keep_every_word_in_order(L):
 
 def test_the_film_keeps_the_videos_own_cuts(B, monkeypatch):
     monkeypatch.setitem(B.K.FORCED, 'take', 'film'); monkeypatch.setattr(B.K, 'DICE', {}); clips = {c['id']: c for c in B.P.film()['clips']}
-    for seed, t in ((5, 74), (7, 141)):
+    for seed, t in ((5, 74), (7, 86)):
         v = B.video(os.path.join(SONGS, 'wont-be-the-same-again'), seed, t); assert isinstance(v, B.Film) and v.mats.count('real') == 1 and 11 < v.t1 - v.t0 < 14
         for a, b, c in zip(v.mats, v.mats[1:], v.scene[1:]): assert a != b
         for c in v.scene:
+            assert v.mats[v.scene.index(c)] != 'clay' or c['shot']['place'] == 'pla'
             assert c['shot']['id'] not in B.INSTEAD and (c['shot']['place'] != 'bas' or v.mats[v.scene.index(c)] in ('neon', 'real'))
             for d, sh in c['cast']: assert d['id'] in clips and c['a'] + sh >= d['offset'] - .06
 

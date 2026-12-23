@@ -60,7 +60,8 @@ def cards(W, t1, most=4, wide=17):
             if best[i] + c < best[j]: best[j], frm[j] = best[i] + c, i
     cut = []; j = n
     while j: cut.append((frm[j], j)); j = frm[j]
-    cut = cut[::-1]; return [(W[i][1], min(W[j][1] if j < n else t1, W[j - 1][1] + 1.3, t1), [[w, t] if ok else [w, W[i][1]] for w, t, ok in W[i:j]]) for i, j in cut]
+    cut = cut[::-1]; cut = cut[:-1] if len(cut) > 1 and W[cut[-1][0]][1] > t1 - .6 else cut      # no handful that is gone before it is read
+    return [(W[i][1], min(W[j][1] if j < n else t1, W[j - 1][1] + 1.3, t1), [[w, t] if ok else [w, W[i][1]] for w, t, ok in W[i:j]]) for i, j in cut]
 
 
 if __name__ == '__main__':
