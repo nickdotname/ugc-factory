@@ -1,5 +1,4 @@
 V="python -W ignore studio/bandworlds_video.py"
-export CQ_KNOBS='{"opens":"clay","pal":"0","walk":"sway","drop":"late"}'
-time CQ_WINDOW=72,88 $V studio/songs/fixation 5 out/fix.png --frames 0,30,64,68,90,124,128,150,184,188,210,244,248,270,304,308,330,362,366,372,390,424,430,475
-time CQ_WINDOW=72,88 $V studio/songs/fixation 5 out/fix.mp4
+time CQ_KNOBS='{"opens":"clay","pal":"0","walk":"sway","drop":"late"}' CQ_WINDOW=72,88 $V studio/songs/fixation 5 out/fix.mp4
+time CQ_KNOBS='{"opens":"oil","pal":"1","walk":"orbit","drop":"middle"}' CQ_WINDOW=120,135 $V studio/songs/wont-be-the-same-again 11 out/wbtsa.mp4
 ls -la out
