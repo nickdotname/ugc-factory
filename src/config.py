@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import re
 import zoneinfo
+from datetime import datetime
 from enum import Enum
 from pathlib import Path
 from typing import Any, ClassVar, Literal
@@ -199,6 +200,12 @@ class PostingConfig(StrictModel):
     #: Two days leaves room for a missed render without starving the queue,
     #: and converges on the channel's real publish rate within a week.
     max_backlog_days: int = Field(default=2, ge=1, le=14)
+    #: A time of day ("20:00", the campaign's own timezone) that belongs to
+    #: another post on the account, one this campaign does not book (the daily
+    #: show). No slot is booked within ``keep_clear_min`` minutes of it, before
+    #: or after; a hand-timed lineup post still goes where it was put.
+    keep_clear_at: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    keep_clear_min: int = Field(default=120, ge=1, le=600)
     dry_run: bool = False
     #: Stop this campaign without parking its folder: render and top-up exit
     #: cleanly having done nothing. Unlike ``dry_run`` nothing is rendered or
@@ -216,6 +223,14 @@ class PostingConfig(StrictModel):
     #: same video out to every channel, and each channel would publish it
     #: once per campaign.
     fan_out: bool = False
+
+    def is_clear(self, local: datetime) -> bool:
+        """Whether a slot (already in the campaign's timezone) leaves ``keep_clear_at`` alone."""
+        if self.keep_clear_at is None:
+            return True
+        hour, minute = self.keep_clear_at.split(":")
+        apart = abs(local.hour * 60 + local.minute - int(hour) * 60 - int(minute))
+        return min(apart, 1440 - apart) > self.keep_clear_min
 
     @property
     def window_hours(self) -> int:
