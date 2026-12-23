@@ -19,7 +19,7 @@ jobs:
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
           pip install -q -r requirements.txt -r studio/requirements.txt
       - name: draw
-        run: mkdir -p out && (timeout 2100 bash try.sh 2>&1 | tee out/log.txt || true)
+        run: mkdir -p out && (timeout 2220 bash try.sh 2>&1 | tee out/log.txt || true)
       - name: publish
         if: always()
         run: |
