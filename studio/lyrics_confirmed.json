@@ -1,5 +1,5 @@
 {
- "note": "Lines the band has read and confirmed, per song. studio/lines.json files are machine transcriptions with mistakes: a style that prints words asks studio/lyrics.py, which only hands out what is in here. from/to: song seconds the text covers; text: the words as they should be printed (every word kept once, in order); by, on: who confirmed it and when.",
+ "note": "Lines the band has read and confirmed, per song. studio/lines.json files are machine transcriptions with mistakes: a style that prints words asks studio/lyrics.py, which only hands out what is in here. from/to: song seconds the text covers; text: the words as they should be printed (every word kept once, in order; a line break starts a new handful on screen, as a comma or full stop does); by, on: who confirmed it and when.",
  "songs": {
   "wont-be-the-same-again": [
    {
@@ -12,7 +12,7 @@
    {
     "from": 86.65,
     "to": 98.8,
-    "text": "I'm crying, cause we could have been so much more. Baby girl you threw it away and you'll be regretting that for your life, I don't care, I don't give a fuck, I don't care, it's just every night I'm sitting here trying not to get another beer",
+    "text": "I'm crying, cause we could have been so much more. Baby girl you threw it away and you'll be regretting that for your life, I don't care, I don't give a fuck, I don't care, it's just\nevery night I'm sitting here trying not to get another beer",
     "by": "Dylan",
     "on": "2026-12-23"
    }

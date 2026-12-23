@@ -149,8 +149,30 @@ class Video:
         """The words on screen at song time t, made of `mat`."""
         i = next((i for i, c in enumerate(s.cards) if c[0] - .07 <= t < c[1]), None)
         if i is None: return []
-        if (i, mat) not in s.sheets: s.sheets[i, mat] = D.Sheet(s.cards[i], mat, s.pal if mat != 'real' else int(getattr(s, 'place', '') in ('arc', 'bas')), s.box)
+        if (i, mat) not in s.sheets: s.sheets[i, mat] = D.Sheet(s.cards[i], mat, s.pal if mat != 'real' else int(getattr(s, 'place', '') in ('arc', 'bas')), s.room(i))
         return s.sheets[i, mat].put(t, beat, s.ink)
+
+    def over_pieces(s, f, t, since):
+        """What is sung while the last world flies apart stays in front of its pieces."""
+        w = s.said_at('real', s.t0 + t, t / s.bar * 4) if since < .62 else []; return G.front(f, w, s.cam(t)) if w else f
+
+    def room(s, i):
+        """The box handful i hangs in: down to the hair of whoever gets highest while it is up, so that no letter is behind a head."""
+        if not hasattr(s, 'rooms'): s.rooms = {}
+        if i not in s.rooms:
+            here = getattr(s, 'now', None); y = 1e9
+            for T in np.arange(s.cards[i][0], s.cards[i][1], .1):
+                t = float(np.clip(T - s.t0, 0, (s.N - 1) / FPS)); s.to(t); cm = s.cam(t); A, B = [np.vstack([G.place((W / 2, H / 2), (W, H), d, cm), [0, 0, 1]]) for d in (1., .55)]
+                for n, (c, sh) in enumerate(s.cast):
+                    k = s.when(c, sh, s.t0 + t); f = P.frame(c['id'], k); p, fc, seen = s.people.track(c['id'])
+                    if f is None: continue
+                    a = np.asarray(f.getchannel('A')); h, w = a.shape; x = float(p[k - 1, :11, 0].mean()); r = .75 * float(np.median(np.linalg.norm(fc[:, 10] - fc[:, 152], axis=1))); col = a[:int(p[k - 1, 0, 1]) + 1, max(0, int(x - r)):int(x + r) + 1]; on = np.nonzero((col > 128).sum(1) > 3)[0]
+                    if len(on): y = min(y, (np.linalg.inv(B) @ A @ np.vstack([s.at(n, t), [0, 0, 1]]) @ [x * W / w, on[0] * H / h, 1])[1])
+            if here is not None: s.to(here)
+            s.rooms[i] = (s.box[0], s.box[1], s.box[2], int(np.clip(y - 14, s.box[1] + 150, s.box[3] + 40)))
+        return s.rooms[i]
+
+    def to(s, t): s.now = t                                                          # (the film also has to turn to its shot of that moment)
 
     def nearest(s, j):
         """Who is drawn in front in bar j: as planned, unless his arm is cut off on the side where the other stands; then it goes behind him."""
@@ -237,7 +259,7 @@ class Video:
             old = s.mats[j - 1]
             if mat == 'real':
                 if getattr(s, '_b', (0,))[0] != j: s._b = (j, T.Break(s.picture(old, s.cut[j] / FPS, j=j - 1), s.spot(s.cut[j] / FPS), s.seed))
-                out = s._b[1].draw(s.picture('real', t, j=j), since + .035)
+                out = s.over_pieces(s._b[1].draw(s.picture('real', t, j=j), since + .035), t, since)
             else:
                 if getattr(s, '_o', (0,))[0] != j: s._o = (j, T.order(mat, s.spot(s.cut[j] / FPS, j % len(s.cast)), s.seed + j))
                 new = s.picture(mat, t, j=j); out = T.turn(mat, s.picture(old, t, j=j - 1), new, s._o[1], (since + .034) / L, s.cover(mat, t))
@@ -320,6 +342,8 @@ class Film(Video):
             c['pos'], c['off'] = s.pos, s.off
         s.use(0)
 
+    def to(s, t): s.now = t; s.use(next((k for k in range(s.n) if t * FPS < s.cut[k + 1]), s.n - 1))
+
     def use(s, j): c = s.scene[j]; s.cast, s.pos, s.off, s.place = c['cast'], c['pos'], c['off'], c['shot']['place']
 
     def nearest(s, j):
@@ -333,14 +357,17 @@ class Film(Video):
             s.sets[key] = calm(Pl.build(mat, s.place, random.Random(s.seed * 7 + (MATS.index(mat) if mat in MATS else 1)), s.pal))
         return s.sets[key]
 
-    def picture(s, mat, t, src=None, j=0): s.use(j); return super().picture(mat, t, src, j)
+    def picture(s, mat, t, src=None, j=0):
+        for i, c in enumerate(s.cards):                                                   # measured before the shot is set: it looks at other shots
+            if c[0] - .07 <= s.t0 + t < c[1]: s.room(i)
+        s.use(j); return super().picture(mat, t, src, j)
 
     def frame(s, i):
         j = next(k for k in range(s.n) if i < s.cut[k + 1]); t = i / FPS; mat = s.mats[j]; since = t - s.cut[j] / FPS; same = j and s.scene[j]['shot'] is s.scene[j - 1]['shot']; L = T.LONG if same else .24
         if j and since < (L if mat != 'real' else .8) - 1e-6:
             if mat == 'real':
                 if getattr(s, '_b', (0,))[0] != j: old = s.picture(s.mats[j - 1], s.cut[j] / FPS, j=j - 1); s._b = (j, T.Break(old, np.array([W / 2, 1000.]), s.seed))
-                return s.sign(s._b[1].draw(s.picture('real', t, j=j), since + .035))
+                return s.sign(s.over_pieces(s._b[1].draw(s.picture('real', t, j=j), since + .035), t, since))
             old = s.picture(s.mats[j - 1], t, j=j - 1); new = s.picture(mat, t, j=j); s.use(j)
             if getattr(s, '_o', (0,))[0] != j: s._o = (j, T.order(mat, s.spot(s.cut[j] / FPS, j % 2), s.seed + j))
             return s.sign(T.turn(mat, old, new, s._o[1], (since + .034) / L, s.cover(mat, t)))
