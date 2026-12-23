@@ -226,7 +226,7 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
         "koi": (("ascii-goldfish",), ("koi", "fish")),
         "galaxy": (("ascii-galaxy",), ("galaxy",)),
         "aurora": (("ascii-aurora",), ("aurora",)),
-        "flowers": (("ascii-daisies",), ("flower", "dais")),
+        "flowers": (("cover_ascii-narcissus", "cover_ascii-snowdrop", "cover_ascii-violet", "cover_ascii-daffodil", "ascii-daisies",), ("flower", "dais")),
         "raymarch": (("ascii-planet", "ascii-boulder", "ascii-jelly"), ("raymarch", "3d")),
     },
     "algo_races": {
