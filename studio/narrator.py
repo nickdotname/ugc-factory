@@ -12,6 +12,8 @@ bank yet is read live when Chatterbox is installed (CQ_NARRATOR = its own virtua
     python studio/narrator.py --packs                      every pack and how many of its paragraphs are not in the bank
     python studio/narrator.py --missing                    the packs that need reading (what a runner should do)
     CQ_NARRATOR's python: narrator.py --read PACK OUTDIR    reads what is missing; writes OUTDIR/PACK.ogg + .json (copy to the bank)
+    CQ_NARRATOR's python: narrator.py --read-all OUTDIR SECONDS  every unread pack, until the time is up
+    CQ_NARRATOR's python: narrator.py --check DIR [PACK...]      listens to the finished files again: words, pace, holes, level
     CQ_NARRATOR's python: narrator.py --jobs JOBS.json      voice.perform's live path
 
 VOICES. The narrator is Chatterbox's own stock voice. Everybody else is INVENTED: a reference clip in studio/voices/ref made by
@@ -40,6 +42,7 @@ REFS = {'blue': ('am_eric,am_michael', 1.0, -.6), 'kid': ('am_puck,af_sky,am_lia
 REF_TEXT = ("Oh, you noticed! Good. Nobody ever looks up, do they? I have been standing here the whole time, waiting for one of you to ask me the obvious question. "
             "So go on. Ask me. What is the worst thing that could happen?")
 BREATH = 42                                         # words: the longest paragraph read in one go (past ~50 Chatterbox starts to wander)
+SEED = int(os.environ.get('CQ_NARRATOR_SEED') or 0)      # another number = other takes of the same words (a reading that --check turned down)
 TAKES, GOOD = 4, .97                                # up to this many takes; a take heard this well, brisk and alive ends the search after two
 
 
@@ -179,7 +182,7 @@ def read(who, text, deadline=None, log=print):
     m, asr = models(); v = VOICES[who]; text = clean(text); n = len(text.split()); best = None; conds(m, who); t0 = time.time(); one = 0
     for k in range(TAKES + (2 if n <= 3 else 0)):
         if best and deadline and time.time() + one > deadline: break
-        torch.manual_seed(7 + 100 * k + int(key(who, text)[:4], 16)); t1 = time.time()
+        torch.manual_seed(7 + SEED + 100 * k + int(key(who, text)[:4], 16)); t1 = time.time()
         y = np.asarray(m.generate(text, exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
         import librosa
         heard = [(x.word.strip(), float(x.start), float(x.end)) for s in asr.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), word_timestamps=True, language='en', condition_on_previous_text=False)[0] for x in s.words]
@@ -213,6 +216,46 @@ def read_pack(pack, out, lines=None):
     print('%s: %d paragraphs, %.0f s, worst heard %.2f' % (pack, len(takes), at, min(t['heard'] for t in takes.values())), flush=True)
 
 
+ORDER = ('trip-', 'blox-', 'spirit-', 'mind-')
+
+
+def read_all(out, seconds):
+    """Every unread pack, the short ones people see most first, until the time is up (a pack is only begun if it should fit)."""
+    end = time.time() + seconds; every = packs(); per = 3.5; spent = words = 0
+    todo = sorted((p for p, ls in every.items() if missing(p, ls)), key=lambda p: [p.startswith(o) for o in ORDER].index(True))
+    models()
+    for p in todo:
+        n = sum(len(clean(every[p][k][1]).split()) for _w, ks in missing(p, every[p]) for k in ks)
+        if time.time() + n * per > end: continue
+        t = time.time(); read_pack(p, out, every[p]); spent += time.time() - t; words += n; per = max(2.0, 1.15 * spent / words)
+        print('   %.1f s a word, %d s left' % (spent / words, end - time.time()), flush=True)
+
+
+def silences(y, sr, floor=.006, win=.02):
+    """The longest stretch below `floor` inside a take, in seconds."""
+    import numpy as np
+    w = int(win * sr); q = np.array([np.sqrt(np.mean(y[i:i + w] ** 2)) for i in range(0, len(y) - w, w)]) < floor; best = run = 0
+    for x in q: run = run + 1 if x else 0; best = max(best, run)
+    return best * win
+
+
+def check(folder, names=(), model='medium.en'):
+    """Listen again, to the finished files, with a bigger recogniser than the one that chose the take: what it hears, seconds a word, the
+    longest hole, the level. One line a paragraph; BAD in front of what needs reading again (CQ_NARRATOR_SEED) or an ear."""
+    import numpy as np, librosa
+    from faster_whisper import WhisperModel
+    asr = WhisperModel(model, compute_type='int8'); bad = 0
+    for pack in names or sorted(f[:-5] for f in os.listdir(folder) if f.endswith('.json')):
+        for q, t in load(pack, folder)['takes'].items():
+            raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(folder, pack + '.ogg'), '-ss', '%.3f' % t['at'], '-t', '%.3f' % t['dur'], '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+            y = np.frombuffer(raw, 'float32'); said = ' '.join(x.text.strip() for x in asr.transcribe(y, language='en', condition_on_previous_text=False)[0]); n = len(t['text'].split())
+            ok = difflib.SequenceMatcher(None, spelled(t['text'].split()), spelled(said.split()), autojunk=False).ratio(); spw = len(y) / 16000 / n; hole = silences(y, 16000)
+            loud = y[np.abs(y) > .01]; db = 20 * np.log10(np.sqrt(np.mean(loud ** 2)) + 1e-9) if len(loud) else -99; peak = float(np.abs(y).max()) if len(y) else 0
+            why = [w for w, c in (('words', ok < (.93 if n > 5 else .8)), ('slow', spw > (.5 if n > 8 else .5 + 1.2 / n)), ('fast', n > 5 and spw < .17), ('hole', hole > 1.0), ('quiet', db < -30), ('loud', db > -9), ('clipped', peak > .999)) if c]; bad += bool(why)
+            print('%s %-18s %s %-8s n %2d  heard %.2f  %.2f s/word  hole %.2f  %5.1f dB  %s%s' % ('BAD' if why else ' ok', pack, q, t['who'], n, ok, spw, hole, db, ','.join(why), ('  | ' + t['text'] + '  | ' + said) if ok < .985 else ''), flush=True)
+    print('%d to look at' % bad)
+
+
 def jobs(path):
     """voice.perform's live path: [{who, text, wav}] with `deadline` (seconds from now) -> each wav, and words + notes in wav.json."""
     import soundfile as sf
@@ -239,6 +282,8 @@ if __name__ == '__main__':
     if a[0] == '--refs': make_refs(*a[1:])
     elif a[0] == '--jobs': jobs(a[1])
     elif a[0] == '--read': read_pack(a[1], a[2])
+    elif a[0] == '--read-all': read_all(a[1], float(a[2]))
+    elif a[0] == '--check': check(a[1], a[2:])
     else:
         for p, ls in packs().items():
             n = len(missing(p, ls))
