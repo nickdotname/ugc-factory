@@ -10,11 +10,14 @@ studio/animkit/skills/jump/jump.html (three.js, 540 x 960 with a console's 15-bi
 world at its true size, so the zoom out is real; the heights are true (sources in the page's header). Every landing is on a
 beat, the big ones on bar lines. Why: invented games people half believe in are what game pages went viral with in late 2025
 (Bird Game 3: millions of views, https://vc.ru/social/2643291), and "where does this end" is a reason to stay.
-Knobs: hero (frog, chicken, penguin, pig), light (day, dusk, morning), line."""
+Knobs: hero (frog, chicken, penguin, pig), light (day, dusk, morning), start (garden, beach, market, farm), beyond (the
+other levels, a gumball machine, a giant of the same animal who is playing), line."""
 import os, random, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import knobs as K, pagetake as PT
 BUILD = os.path.join(HERE, 'animkit', 'skills', 'jump', 'build_jump.py')
+STARTS = ['garden', 'beach', 'market', 'farm']                 # each has its own 1 m and 10 m landing (START in jump.html)
+BEYOND = ['levels', 'gumballs', 'giant']                     # what is on the other side of the sky
 LINES = ['every jump is\n10x higher', 'one button.\n10x higher every time', 'jump 8 breaks the game', 'how high does\nthis game go?']
 
 
@@ -29,8 +32,8 @@ def plan(song, t0):
 
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); r = random.Random(seed * 7919 + 1010); song = PT.song_of(song_dir); a, sp = plan(song, PT.window_start())
-    hero = K.pick('hero', ['frog', 'chicken', 'penguin', 'pig'], r); sp.update(hero=hero, light=K.pick('light', ['day', 'dusk', 'morning'], r), line=K.pick('line', LINES, r), title=song['title'], seed=seed % 89 + 1)
-    p = dict(scenes=[dict(name='jump', t0=0, t1=sp['dur'])], start=a, dur=sp['dur'], beats=sp['beats']); PT.run_html('jump', BUILD, sp, p, song_dir, out, dict(what='%s: %s' % (hero, sp['line'].replace('\n', ' '))))
+    hero = K.pick('hero', ['frog', 'chicken', 'penguin', 'pig'], r); sp.update(hero=hero, light=K.pick('light', ['day', 'dusk', 'morning'], r), start=K.pick('start', STARTS, r), beyond=K.pick('beyond', BEYOND, r), line=K.pick('line', LINES, r), title=song['title'], seed=seed % 89 + 1)
+    p = dict(scenes=[dict(name='jump', t0=0, t1=sp['dur'])], start=a, dur=sp['dur'], beats=sp['beats']); PT.run_html('jump', BUILD, sp, p, song_dir, out, dict(what='%s, %s, %s: %s' % (hero, sp['start'], sp['beyond'], sp['line'].replace('\n', ' '))))
 
 
 if __name__ == '__main__': main()

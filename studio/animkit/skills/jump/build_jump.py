@@ -6,4 +6,4 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / 'kit'))
 if __name__ == '__main__':
     import anim
-    anim.build(HERE / 'jump.html', {'dur': 18.0, 'beats': [], 'jumps': [], 'pop': 14.0, 'fall': 16.0, 'land': 17.5, 'hero': 'frog', 'light': 'day', 'isle': 'suburb', 'line': '', 'title': '', 'seed': 1}, duration=lambda s: float(s['dur']), three=True)
+    anim.build(HERE / 'jump.html', {'dur': 18.0, 'beats': [], 'jumps': [], 'pop': 14.0, 'fall': 16.0, 'land': 17.5, 'hero': 'frog', 'light': 'day', 'start': 'garden', 'beyond': 'levels', 'line': '', 'title': '', 'seed': 1}, duration=lambda s: float(s['dur']), three=True)
