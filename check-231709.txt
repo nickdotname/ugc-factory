@@ -1,0 +1,17 @@
+ ok spirit-thumb       4193f7a2b0c1 narrator n  8  heard 1.00  0.27 s/word  hole 0.32  -16.1 dB  
+ ok spirit-thumb       a4cf1e034a87 blue     n  8  heard 1.00  0.22 s/word  hole 0.10  -23.7 dB  
+ ok spirit-thumb       e03f554ca0cc deep     n  4  heard 1.00  0.47 s/word  hole 0.28  -24.7 dB  
+ ok spirit-thumb       0c5512f3969c narrator n  6  heard 1.00  0.20 s/word  hole 0.06  -16.8 dB  
+ ok spirit-thumb       a2c1f08cd0ad deep     n 19  heard 1.00  0.30 s/word  hole 0.64  -23.0 dB  
+ ok spirit-thumb       f356edba934d blue     n  6  heard 1.00  0.31 s/word  hole 0.24  -21.9 dB  
+ ok spirit-thumb       c842a21f9688 deep     n 15  heard 0.99  0.33 s/word  hole 0.36  -23.5 dB  
+ ok spirit-thumb       b5d600fd3e10 narrator n 10  heard 1.00  0.27 s/word  hole 0.18  -15.7 dB  
+ ok spirit-thumb       aeefe8bf945c deep     n  6  heard 1.00  0.25 s/word  hole 0.06  -24.3 dB  
+ ok spirit-thumb       22ae74b18546 blue     n 10  heard 1.00  0.28 s/word  hole 0.38  -23.0 dB  
+ ok spirit-thumb       61642917c343 deep     n 11  heard 1.00  0.40 s/word  hole 0.44  -23.7 dB  
+ ok spirit-thumb       bfcf61424972 narrator n 11  heard 0.94  0.23 s/word  hole 0.06  -15.6 dB    | And something's awake up there that none of us can see.  | and some things will wake up there that none of us can see.
+ ok spirit-thumb       fe47cd1e433d deep     n  3  heard 1.00  0.29 s/word  hole 0.10  -25.0 dB  
+ ok spirit-thumb       6a3663c2d398 blue     n  4  heard 1.00  0.38 s/word  hole 0.30  -23.4 dB  
+ ok spirit-thumb       bee1e9968502 narrator n  6  heard 1.00  0.22 s/word  hole 0.08  -16.3 dB  
+ ok spirit-thumb       e9a96d3efa14 deep     n  2  heard 1.00  0.48 s/word  hole 0.14  -24.7 dB  
+0 to look at
