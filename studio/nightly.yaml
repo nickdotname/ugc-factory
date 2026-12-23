@@ -842,7 +842,7 @@ targets:
     join: 24
   - campaign: nyc_daily     # studio/slice_video.py (2026-12-22): one take round a New York block after a stolen slice, a hand-over every two seconds;
     style: slice            # he never looks up from his phone. Paused until Dylan has seen the samples; then it can take the postcard's slot
-    paused: true            # (config.yaml selection.style_quota {nycdata: 1, slice: 1}, postcard per_night 0). ~15 min on a runner
+    paused: true            # (config.yaml selection.style_quota {held: 1, nycdata: 1, slice: 1}, postcard per_night 0). ~15 min on a runner
     experiment: true
     per_night: 1
     join: 24
