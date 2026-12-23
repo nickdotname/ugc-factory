@@ -8278,6 +8278,76 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s04_physics_799126.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "physics",
+   "seed": 799126,
+   "window": [
+    91.55,
+    102.46
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "sunset",
+    "trail": "long",
+    "hook": "ask",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.58,
+    "bass": 0.73,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s04_physics_166556.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "physics",
+   "seed": 166556,
+   "window": [
+    77.99,
+    85.86
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "song",
+    "duo": "santa",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
