@@ -173,6 +173,10 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
    ]
   },
   "cs": {
@@ -3670,6 +3674,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_race2_458821.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "race2",
+   "seed": 458821,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "mono",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "tag",
+    "credit": "tag",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -3938,6 +3978,10 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
    ]
   },
   "cs": {
