@@ -77,3 +77,9 @@ def test_the_paid_voice_first_then_the_bank_then_kokoro(tmp_path, monkeypatch, p
     assert said[0][0] == 'trip' and sp['narrator'] == ('eleven' if paid else 'chatterbox')
     assert (asked == []) == paid and bool(spoken) == paid
     assert not spoken or set(spoken) <= set(said[0][1])                       # the free voice ids speak() is asked for are the ones that were booked
+
+
+def test_a_hole_in_a_reading_is_measured():
+    np = pytest.importorskip('numpy'); sr = 16000
+    tone = .2 * np.sin(np.arange(sr) * .1); y = np.concatenate([tone, np.zeros(int(1.3 * sr)), tone])
+    assert abs(N.silences(y, sr) - 1.3) < .05 and N.silences(tone, sr) < .05
