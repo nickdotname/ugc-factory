@@ -32,7 +32,9 @@ def heard(song_dir):
 
 def right(entry, H):
     """The confirmed words of one entry on the times of the heard ones: [[word, start, sure]]."""
-    old = [h for h in H if entry['from'] - .15 <= h[1] < entry['to']]; new = entry['text'].split(); out = [[w, None, True] for w in new]
+    old = [h for h in H if entry['from'] - .15 <= h[1] < entry['to']]; new = entry['text'].split(); starts = set(); n = 0
+    for l in entry['text'].split('\n'): starts.add(n); n += len(l.split())            # a line break in the text is a new line on screen too
+    out = [[w, None, True] for w in new]
     for a, b, n in difflib.SequenceMatcher(None, [norm(h[0]) for h in old], [norm(w) for w in new], autojunk=False).get_matching_blocks():
         for i in range(n): out[b + i][1:] = old[a + i][1:]
     i = 0
@@ -46,30 +48,30 @@ def right(entry, H):
             a = mid[0] if mid else lo + .2 if lo is not None else entry['from']; b = hi if hi is not None else entry['to']; size = [max(2, len(w)) for w in new[i:j]]; ts = [a + (b - a) * sum(size[:k]) / sum(size) for k in range(j - i)]
         for k in range(j - i): out[i + k][1:] = [round(ts[k], 3), len(mid) == j - i]
         i = j
-    return out
+    return [w + [k in starts or new[k - 1][-1] in ',.?!'] for k, w in enumerate(out)]
 
 
 def words(song_dir, t0, t1, draft=False, path=FILE):
-    """The words that may be printed between t0 and t1, in order, [[word, start, sure]]."""
+    """The words that may be printed between t0 and t1, in order, [[word, start, sure, begins a phrase]]."""
     slug = os.path.basename(os.path.normpath(song_dir)); H = heard(song_dir); C = confirmed(slug, path); out = [w for e in C for w in right(e, H)]
-    if draft: out += [h for h in H if not any(e['from'] - .15 <= h[1] < e['to'] for e in C)]
+    if draft: out += [h + [h[0][0].isupper() and norm(h[0]) not in ('i', 'im', 'ive')] for h in H if not any(e['from'] - .15 <= h[1] < e['to'] for e in C)]
     return sorted([w for w in out if t0 - .05 <= w[1] < t1 - .3], key=lambda w: w[1])
 
 
-def cards(W, t1, most=4, wide=17):
-    """The words in handfuls that are read at a glance: [(start, end, [[word, start], ...])]. Broken where a phrase breaks, never after a
-    small word if it can be helped; a handful stays until the next one, at most 1.3 s after its last word."""
+def cards(W, t1, most=5, wide=19):
+    """The words in handfuls that are read at a glance: [(start, end, [[word, start], ...])]. Never over the end of a phrase or a
+    line (`France, | I'm stuck`), nor after a small word if it can be helped; a handful stays until the next one, at most 1.3 s after its last word."""
     n = len(W); best = [0.] + [1e9] * n; frm = [0] * (n + 1)
     for j in range(1, n + 1):
         for i in range(max(0, j - most), j):
-            ws = [w[0] for w in W[i:j]]; size = len(' '.join(ws)); gap = max([b[1] - a[1] for a, b in zip(W[i:j], W[i + 1:j])] or [0]); inner = sum(1 for w in ws[:-1] if w[-1] in ',.?!') + sum(1 for w in ws[1:] if w[0].isupper() and norm(w) not in ('i', 'im', 'ive'))
-            out_ = 0 if ws[-1][-1] in ',.?!' or j == n or (W[j][0][0].isupper() and norm(W[j][0]) not in ('i', 'im')) else 1 + 1.4 * (ws[-1].lower() in WEAK); dur = (W[j][1] if j < n else W[j - 1][1] + .6) - W[i][1]
-            c = 1. + (max(0, size - wide) * .5) + 3 * (gap > .6) * gap + 2.5 * inner + out_ + 1.2 * (len(ws) == 1 and size < 7) + 3 * max(0, .5 - dur) / .5
+            ws = [w[0] for w in W[i:j]]; size = len(' '.join(ws)); gap = max([b[1] - a[1] for a, b in zip(W[i:j], W[i + 1:j])] or [0]); inner = sum(w[3] for w in W[i + 1:j])
+            out_ = 0 if j == n or W[j][3] else 1 + 1.4 * (ws[-1].lower() in WEAK); dur = (W[j][1] if j < n else W[j - 1][1] + .6) - W[i][1]
+            c = 1. + (max(0, size - wide) * .5) + 3 * (gap > .6) * gap + 40 * inner + out_ + .2 * (len(ws) == 5) + 1.2 * (len(ws) == 1 and size < 7) + 6 * max(0, .55 - dur) / .55
             if best[i] + c < best[j]: best[j], frm[j] = best[i] + c, i
     cut = []; j = n
     while j: cut.append((frm[j], j)); j = frm[j]
     cut = cut[::-1]; cut = cut[:-1] if len(cut) > 1 and W[cut[-1][0]][1] > t1 - .6 else cut      # no handful that is gone before it is read
-    return [(W[i][1], min(W[j][1] if j < n else t1, W[j - 1][1] + 1.3, t1), [[w, t] if ok else [w, W[i][1]] for w, t, ok in W[i:j]]) for i, j in cut]
+    return [(W[i][1], min(W[j][1] if j < n else t1, W[j - 1][1] + 1.3, t1), [[w, t] if ok else [w, W[i][1]] for w, t, ok, _ in W[i:j]]) for i, j in cut]
 
 
 if __name__ == '__main__':

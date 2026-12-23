@@ -55,7 +55,7 @@ def test_a_misheard_or_missing_word_gets_its_place_between_its_neighbours(L):
 
 def test_handfuls_are_short_and_keep_every_word_in_order(L):
     W = L.words(os.path.join(SONGS, 'wont-be-the-same-again'), 140, 154, draft=True); C = L.cards(W, 154)
-    assert [w for c in C for w, _ in c[2]] == [w[0] for w in W] and all(len(c[2]) <= 4 for c in C) and all(a[1] <= b[0] + 1e-6 for a, b in zip(C, C[1:]))
+    assert [w for c in C for w, _ in c[2]] == [w[0] for w in W] and all(len(c[2]) <= 5 for c in C) and all(a[1] <= b[0] + 1e-6 for a, b in zip(C, C[1:]))
 
 
 def test_the_film_keeps_the_videos_own_cuts(B, monkeypatch):
@@ -94,3 +94,15 @@ def test_every_confirmed_handful_can_be_read():
         for e in entries:
             cards = L.cards(L.words(os.path.join(st, 'songs', slug), e['from'], e['to'] + .3), e['to'])
             assert cards and all(b - a > .2 for a, b, _ in cards), (slug, [c for c in cards if c[1] - c[0] <= .2])
+
+
+def test_a_handful_never_runs_over_a_phrase_or_a_line(L):
+    """Dylan, 2026-12-23: "France, | I'm stuck": a new line starts a new handful, and place names are not torn apart."""
+    d = os.path.join(SONGS, 'wont-be-the-same-again'); C = [' '.join(w for w, _ in c[2]) for a, b in ((73.73, 85.73), (85.73, 99.45)) for c in L.cards(L.words(d, a, b), b)]
+    assert 'Tour de France,' in C and 'Close Quarters' in C and any(c.startswith("I'm stuck") for c in C) and "it's just" in C
+    assert not any(w[-1] in ',.?!' for c in C for w in c.split()[:-1])
+
+
+def test_a_word_said_twice_is_printed_twice_and_none_is_lost(L):
+    for slug, es in json.load(open(L.FILE, encoding='utf-8'))['songs'].items():
+        for e in es: assert [w[0] for w in L.right(e, L.heard(os.path.join(SONGS, slug)))] == e['text'].split()
