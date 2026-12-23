@@ -1,34 +1,35 @@
+hifi: full-ride 39.2-65.6 s separated, -18.6 dB left over
 {
- "split left over dB": -21.2,
+ "split left over dB": -17.3,
  "loudness against the song, by section dB": [
   [
    "two",
-   -3.02
+   -3.09
   ],
   [
    "few",
-   -3.07
+   -3.2
   ],
   [
    "two",
-   -3.01
+   -3.09
   ],
   [
    "all",
-   -3.06
+   -3.12
   ],
   [
    "two",
-   -3.01
+   -3.09
   ],
   [
    "orbit",
-   -3.05
+   -3.12
   ]
  ],
  "LUFS, peak": [
-  -11.5,
-  -1.5
+  -11.6,
+  -1.6
  ],
  "speakers": [
   [
@@ -58,26 +59,52 @@
  ],
  "folded to mono, dB lost: ours, the master": {
   "60-150": [
-   -0.1,
+   -0.4,
    -0.0
   ],
   "150-400": [
-   -0.7,
+   -1.5,
    -0.1
   ],
   "400-1500": [
-   -1.7,
+   -3.3,
    -0.7
   ],
   "1500-6000": [
-   -1.6,
+   -2.0,
    -0.3
   ],
   "6000-14000": [
-   -2.2,
+   -2.4,
    -0.1
   ]
  },
+ "how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)": [
+  [
+   "two",
+   0.5
+  ],
+  [
+   "few",
+   6.5
+  ],
+  [
+   "two",
+   0.3
+  ],
+  [
+   "all",
+   4.2
+  ],
+  [
+   "two",
+   0.6
+  ],
+  [
+   "orbit",
+   4.4
+  ]
+ ],
  "left-right correlation": [
   [
    "two",
@@ -85,7 +112,7 @@
   ],
   [
    "few",
-   0.69
+   0.37
   ],
   [
    "two",
@@ -93,7 +120,7 @@
   ],
   [
    "all",
-   0.77
+   0.33
   ],
   [
    "two",
@@ -101,33 +128,38 @@
   ],
   [
    "orbit",
-   0.66
+   0.47
   ]
  ]
 }
-sheet /tmp/o/count.png 24.5 s {'t0': 40.177, 't1': 64.637, 'speakers': 20, 'source': 'masks', 'notes': 'heard', 'sections': [('two', 0.0, 2), ('few', 3.057, 9), ('two', 6.115, 2), ('all', 7.644, 20), ('two', 12.23, 2), ('orbit', 13.759, 20)]} {'game': 'count', 'look': 'postcard', 'duo': 'santa'}
+done /tmp/o/count.mp4 {'game': 'count', 'look': 'postcard', 'duo': 'santa'} 24.5 s
+
+real	14m18.476s
+user	47m4.975s
+sys	0m37.563s
+hifi: talk 39.7-69.2 s separated, -22.5 dB left over
 {
- "split left over dB": -20.8,
+ "split left over dB": -13.8,
  "loudness against the song, by section dB": [
   [
    "two",
-   -2.93
+   -3.29
   ],
   [
    "walk",
-   -2.94
+   -3.29
   ],
   [
    "walk2",
-   -2.93
+   -3.29
   ],
   [
    "two",
-   -2.94
+   -3.29
   ],
   [
    "orbit",
-   -2.95
+   -3.37
   ]
  ],
  "LUFS, peak": [
@@ -145,7 +177,7 @@ sheet /tmp/o/count.png 24.5 s {'t0': 40.177, 't1': 64.637, 'speakers': 20, 'sour
   ],
   [
    "walk2",
-   7
+   6
   ],
   [
    "two",
@@ -153,7 +185,7 @@ sheet /tmp/o/count.png 24.5 s {'t0': 40.177, 't1': 64.637, 'speakers': 20, 'sour
   ],
   [
    "orbit",
-   20
+   19
   ]
  ],
  "folded to mono, dB lost: ours, the master": {
@@ -162,263 +194,15 @@ sheet /tmp/o/count.png 24.5 s {'t0': 40.177, 't1': 64.637, 'speakers': 20, 'sour
    -0.0
   ],
   "150-400": [
-   -0.4,
-   -0.1
-  ],
-  "400-1500": [
-   -2.8,
-   -0.7
-  ],
-  "1500-6000": [
-   -2.0,
-   -0.3
-  ],
-  "6000-14000": [
-   -2.2,
-   -0.1
-  ]
- },
- "left-right correlation": [
-  [
-   "two",
-   0.95
-  ],
-  [
-   "walk",
-   0.83
-  ],
-  [
-   "walk2",
-   0.79
-  ],
-  [
-   "two",
-   0.94
-  ],
-  [
-   "orbit",
-   0.63
-  ]
- ]
-}
-sheet /tmp/o/circle.png 26.0 s {'t0': 40.177, 't1': 66.166, 'speakers': 20, 'source': 'masks', 'notes': 'heard', 'sections': [('two', 0.0, 2), ('walk', 3.057, 3), ('walk2', 9.173, 7), ('two', 13.759, 2), ('orbit', 15.288, 20)]} {'game': 'circle', 'look': 'roadtrip', 'duo': 'elf'}
-{
- "split left over dB": -26.8,
- "loudness against the song, by section dB": [
-  [
-   "two",
-   -0.16
-  ],
-  [
-   "dark",
-   -5.58
-  ],
-  [
-   "there",
-   -0.48
-  ],
-  [
-   "dark",
-   -4.19
-  ],
-  [
-   "there",
-   -0.15
-  ],
-  [
-   "dark",
-   -4.9
-  ],
-  [
-   "there",
-   -0.22
-  ],
-  [
-   "all",
-   -0.17
-  ],
-  [
-   "dark",
-   -4.32
-  ]
- ],
- "LUFS, peak": [
-  -11.9,
-  -1.5
- ],
- "speakers": [
-  [
-   "two",
-   2
-  ],
-  [
-   "dark",
-   20
-  ],
-  [
-   "there",
-   20
-  ],
-  [
-   "dark",
-   20
-  ],
-  [
-   "there",
-   20
-  ],
-  [
-   "dark",
-   20
-  ],
-  [
-   "there",
-   20
-  ],
-  [
-   "all",
-   20
-  ],
-  [
-   "dark",
-   20
-  ]
- ],
- "folded to mono, dB lost: ours, the master": {
-  "60-150": [
-   -0.2,
-   -0.1
-  ],
-  "150-400": [
-   -1.0,
-   -0.3
-  ],
-  "400-1500": [
-   -2.4,
-   -0.5
-  ],
-  "1500-6000": [
-   -2.2,
-   -0.3
-  ],
-  "6000-14000": [
-   -2.6,
-   -0.1
-  ]
- },
- "left-right correlation": [
-  [
-   "two",
-   0.94
-  ],
-  [
-   "dark",
-   0.55
-  ],
-  [
-   "there",
-   0.84
-  ],
-  [
-   "dark",
-   0.15
-  ],
-  [
-   "there",
-   0.88
-  ],
-  [
-   "dark",
-   0.65
-  ],
-  [
-   "there",
-   0.84
-  ],
-  [
-   "all",
-   0.88
-  ],
-  [
-   "dark",
-   -0.22
-  ]
- ]
-}
-sheet /tmp/o/point.png 23.7 s {'t0': 40.495, 't1': 64.156, 'speakers': 20, 'source': 'masks', 'notes': 'heard', 'sections': [('two', 0.0, 2), ('dark', 1.69, 20), ('there', 5.07, 20), ('dark', 6.761, 20), ('there', 10.141, 20), ('dark', 11.831, 20), ('there', 15.211, 20), ('all', 16.901, 20), ('dark', 20.282, 20)]} {'game': 'point', 'look': 'nightswim', 'duo': 'santa'}
-{
- "split left over dB": -19.3,
- "loudness against the song, by section dB": [
-  [
-   "two",
-   -3.2
-  ],
-  [
-   "few",
-   -3.26
-  ],
-  [
-   "two",
-   -3.24
-  ],
-  [
-   "all",
-   -3.25
-  ],
-  [
-   "two",
-   -3.23
-  ],
-  [
-   "orbit",
-   -3.27
-  ]
- ],
- "LUFS, peak": [
-  -11.5,
-  -1.6
- ],
- "speakers": [
-  [
-   "two",
-   2
-  ],
-  [
-   "few",
-   9
-  ],
-  [
-   "two",
-   2
-  ],
-  [
-   "all",
-   20
-  ],
-  [
-   "two",
-   2
-  ],
-  [
-   "orbit",
-   20
-  ]
- ],
- "folded to mono, dB lost: ours, the master": {
-  "60-150": [
-   -0.1,
-   -0.0
-  ],
-  "150-400": [
-   -0.8,
+   -0.9,
    -1.5
   ],
   "400-1500": [
-   -1.9,
+   -2.7,
    -0.8
   ],
   "1500-6000": [
-   -1.7,
+   -1.6,
    -0.5
   ],
   "6000-14000": [
@@ -426,36 +210,53 @@ sheet /tmp/o/point.png 23.7 s {'t0': 40.495, 't1': 64.156, 'speakers': 20, 'sour
    -0.2
   ]
  },
- "left-right correlation": [
+ "how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)": [
   [
    "two",
-   0.85
+   0.8
   ],
   [
-   "few",
-   0.76
+   "walk",
+   0.7
   ],
   [
-   "two",
-   0.87
-  ],
-  [
-   "all",
-   0.82
+   "walk2",
+   1.1
   ],
   [
    "two",
-   0.85
+   1.2
   ],
   [
    "orbit",
-   0.54
+   3.7
+  ]
+ ],
+ "left-right correlation": [
+  [
+   "two",
+   0.89
+  ],
+  [
+   "walk",
+   0.86
+  ],
+  [
+   "walk2",
+   0.84
+  ],
+  [
+   "two",
+   0.89
+  ],
+  [
+   "orbit",
+   0.19
   ]
  ]
 }
-sheet /tmp/o/talk.png 27.5 s {'t0': 40.696, 't1': 68.237, 'speakers': 20, 'source': 'masks', 'notes': 'heard', 'sections': [('two', 0.0, 2), ('few', 3.934, 9), ('two', 7.869, 2), ('all', 9.836, 20), ('two', 15.738, 2), ('orbit', 17.705, 20)]} {'game': 'count', 'look': 'sleepless', 'duo': 'elf'}
-done /tmp/o/count.mp4 {'game': 'count', 'look': 'postcard', 'duo': 'santa'} 24.5 s
+done /tmp/o/circle.mp4 {'game': 'circle', 'look': 'roadtrip', 'duo': 'elf'} 27.5 s
 
-real	9m32.422s
-user	35m20.675s
-sys	0m4.679s
+real	13m34.348s
+user	44m7.296s
+sys	0m47.139s
