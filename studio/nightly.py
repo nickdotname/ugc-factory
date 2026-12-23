@@ -245,7 +245,7 @@ VISUAL['tubes'] = 'tubes_video.py'   # physics.bounce.lab (2026-12-19): the marb
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['mazedash'] = 'mazedash_video.py'  # algorithm.races (live 2026-12-23): four rules run up one maze ahead of the lava
 WHOLE |= {'mazedash'}
-VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}      # retro.vibes.arcade (2026-12-23, paused target until Dylan has seen the samples): six invented 2D games, each from another machine (studio/carts/)
+VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}      # retro.vibes.arcade (2026-12-23, paused target until Dylan has seen the samples): twelve invented games, each from another machine (studio/carts/)
 VISUAL['fight'] = 'fight_video.py'  # algorithm.races (2026-12-20, paused target until Dylan has seen the samples): algorithms fight for one arena (studio/fight_sim.py)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
