@@ -7,7 +7,7 @@ All times New York (UTC−5 in winter). Back to [[README]].
 | every 5 min | */5 | `publish.yml` | sends due Instagram posts from `outbox/`, posts first comments, answers "what song is this?" comments, and with `OPENAI_API_KEY` some other comments with a short model reply, once a quarter hour (`studio/replies.py`, state in `replies/state.json`), refreshes `cqdash/data.json`, starts the jobs below on the minutes listed |
 | 00:52 | 05:52 | `earthdata.yml` | satellites, flights, earthquakes for [[styles#earth]] |
 | 01:45 | 06:45 | `studio.yml` | `studio/nightly.py`: new videos for every target in `studio/nightly.yaml` → each song's clip library (GitHub release `assets-<campaign>-<song>`). On runs with a `notes*` target it also installs node 22 and `remotion/` (npm and the Chrome Headless Shell cached) for the text pages' `engine: remotion` half ([[remotion]]); if that fails the pages are drawn with PIL |
-| 01:45 | 06:45 | `studio.yml` × 5 | the heavy pages (`own_runner` in `studio/nightly.yaml`: what.if.town, the.loose.change, nyc, physics, psychedelic.station) each on a runner of their own, beside the plain nightly (2026-12-20) |
+| 01:45 | 06:45 | `studio.yml` × 7 | the heavy pages (`own_runner` in `studio/nightly.yaml`: what.if.town, the.loose.change, nyc, physics, psychedelic.station, nostalgia, algorithm.races) each on a runner of their own, beside the plain nightly (2026-12-20) |
 | 06:30 | 11:30 | `render.yml` | a second render for the own-runner pages, which finish after 08:30 |
 | 03:30 | 08:30 | `render.yml` | `ugc render` (first waits, up to an hour, for a studio run that is still going): picks unused library videos per campaign up to `posts_per_day × max_backlog_days` (1), writes `campaigns/<c>/queue.json`; each video's grid cover is picked here (`src/cover.py` → `cover_at_ms`, sent as `thumb_offset`; a campaign's `posting.cover_at_sec` wins) |
 | 04:00, 08:00, 10:00, 16:00 | 09:00, 13:00, 15:00, 21:00 | `topup.yml` | books queued posts into the next free slots of each account (Instagram → `outbox/igo-*.json`; Buffer → Buffer's queue) |
@@ -64,6 +64,10 @@ moving render to 08:30 UTC, after studio).
 - A library clip whose recipe hits a `retire:` in `studio/nightly.yaml`, or whose style is dropped there (`per_night: 0`
   everywhere, or no target), is never picked by render and is cancelled by topup if already queued (`_retired_clips`).
   Already-booked `outbox/` posts are not touched: cancel those one by one.
+- nightly: a renderer that refuses its stretch (exit 3) gets up to two others (`refill`, 2026-12-22), other songs first; not the
+  punch lines or postcard, whose picture is planned for the one stretch. The log says `instead: <file>`.
+- nightly pushes a campaign's `recipes.json` as soon as its clips are in the library (`push_recipes`, 2026-12-22), so a render that
+  starts before the night is over knows each clip's style.
 - nightly: one target crashing no longer stops the targets after it (`run_target`); footage styles (`SHOWS_FOOTAGE`)
   render one video at a time so each sees what the night's earlier videos showed; `mix:` on a target fixes the first
   videos' value of a knob (earth `scene`, illusions `kind`).

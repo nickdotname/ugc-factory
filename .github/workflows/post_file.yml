@@ -42,4 +42,4 @@ jobs:
           git add outbox studio/show
           git diff --cached --quiet && exit 0
           git commit -q -m "post-file held [skip ci]"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          bash scripts/push_retry.sh   # goes red when the commit never lands
