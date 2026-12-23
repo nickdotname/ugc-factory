@@ -950,7 +950,7 @@ def _render(
         # selector fills what is left against pools that already hold them.
         if config.selection.style_quota:
             picks, pools = _quota_picks(
-                _debuts_first(config, debuts, one_each=count == len(debuts)), selector, pools, weights, count, _clip_styles(config), today, log,
+                _debuts_first(_quota_turn(config, today), debuts, one_each=count == len(debuts)), selector, pools, weights, count, _clip_styles(config), today, log,
                 performance=performance, visual_pools=_visual_pools(config, resources),
             )
         # The quota is a cap as well as a reservation: a style it names gets its slots and no more, so the rest of
@@ -3500,6 +3500,17 @@ def _debuts_to_make(
         for name, clips in hooks.items() for hook in clips if hook not in retired.get(name, {})
     }
     return [s for s in _debut_styles(config, history) if s in stock][:MAX_DEBUTS]
+
+
+def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:
+    """A quota for more slots than the page has in a day takes turns: the list starts one style later every day, so
+    close__quarters' single slot goes breakdown, clones, rhymes, breakdown (2026-12-22). A quota that fits is untouched."""
+    quota = config.selection.style_quota
+    if not quota or sum(quota.values()) <= config.posting.posts_per_day:
+        return config
+    items = list(quota.items())
+    k = today.toordinal() % len(items)
+    return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": dict(items[k:] + items[:k])})})
 
 
 def _debuts_first(config: CampaignConfig, debuts: Sequence[str], *, one_each: bool = False) -> CampaignConfig:
