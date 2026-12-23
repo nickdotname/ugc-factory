@@ -1,21 +1,9 @@
-C Failed to load resource: the server responded with a status of 404 (File not found)
-load 5.4
-fastest turn 176 deg/s at 15.22, fastest 30 m/s, first to last 0.03 m
-1.00 draw 2.99s shot 3.65s
-5.00 draw 1.70s shot 2.42s
-8.00 draw 1.26s shot 1.79s
-9.40 draw 1.91s shot 2.44s
-12.40 draw 2.64s shot 3.39s
-15.10 draw 1.94s shot 2.56s
-19.20 draw 1.42s shot 2.10s
-399 calls, 229k triangles in the last pass
+4
+               total        used        free      shared  buff/cache   available
+Mem:           15982        1667        9115          44        5588       14314
 slice: jackson-heights golden slice steal > rats > awning > inflatable > couch > train > tank > laundry > hydrant > dutch | 22.1 s from 24.96
+done out/queens_golden_slice.mp4 22.1 s
 
-real	18m0.016s
-user	0m0.400s
-sys	0m0.025s
-slice: fordham dusk bagel steal > cab > inflatable > dutch > hydrant > train > tank > laundry > couch > awning | 22.0 s from 24.12
-
-real	18m0.024s
-user	0m0.406s
-sys	0m0.029s
+real	19m23.492s
+user	7m15.552s
+sys	0m14.703s
