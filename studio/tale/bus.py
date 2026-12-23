@@ -66,17 +66,21 @@ class Film:
             p.fill(CREAM)
         self.lump(S, words, CREAM, x, y, th=6 * s, dist=5, tex=.6)
 
-    def land(self, S, t, sp, y=1180, hills=True):
-        for i in range(4): x = (i * 420 - t * sp * .12) % 1680 - 300; yy = 250 + 90 * (i % 2); self.lump(S, lambda p: (p.oval(x, yy, 96, 54), p.oval(x + 84, yy + 14, 74, 42), p.oval(x - 80, yy + 16, 66, 38), p.fill(CREAM)), CREAM, x, yy, th=26, drop=.22, dist=16)
+    def land(self, S, t, sp, y=1180, up=0.):
+        for i in range(4): x = (i * 420 - t * sp * .12) % 1680 - 300; yy = 250 + 90 * (i % 2) + 700 * up; self.lump(S, lambda p: (p.oval(x, yy, 96, 54), p.oval(x + 84, yy + 14, 74, 42), p.oval(x - 80, yy + 16, 66, 38), p.fill(CREAM)), CREAM, x, yy, th=26, drop=.22, dist=16)
         for j, (c, yy, a, q) in enumerate(((HILL, y - 330, 110, .3), (HILL2, y - 170, 80, .55))):
             pts = [(x, yy + a * math.sin((x + t * sp * q) * .0062 + j * 2) + a * .4 * math.sin((x + t * sp * q) * .013)) for x in range(-120, 1260, 90)]; self.lump(S, lambda p: p.soft(pts + [(1300, 2100), (-160, 2100)], k=.9).fill(c), c, -t * sp * q, yy, th=40, dist=20)
             for i in range(5): x = (i * 330 + j * 140 - t * sp * q) % 1650 - 240; yy2 = yy + a * math.sin((x + t * sp * q) * .0062 + j * 2) + a * .4 * math.sin((x + t * sp * q) * .013) + 14; self.lump(S, lambda p: p.box(x - 9, yy2 - 74, 18, 84, 8).fill('#8C5A44'), '#8C5A44', x, yy2, th=7, dist=6); self.lump(S, lambda p: p.oval(x, yy2 - 110, 46, 56).fill(TEAL), TEAL, x, yy2, th=24, dist=10)
         self.lump(S, lambda p: p.box(-60, y, W + 120, 900).fill(ROAD), ROAD, -t * sp, y, th=26, dist=0, drop=.2)
         for i in range(6): x = (i * 260 - t * sp) % 1560 - 200; self.lump(S, lambda p: p.box(x, y + 90, 130, 26, 13).fill(CREAM), CREAM, x, y, th=9, dist=5)
 
-    def inside(self, S, t, sp, win=None):
+    def inside(self, S, t, sp, win=0.):
         """Two seats and a window with the world going by."""
-        cv = S.img; self.land(S, t, sp, 1060) if win is None else win(); mk = Pen(); mk.box(-60, -60, W + 120, H + 120); mk.box(110, 250, 860, 560, 120); mk.c.set_fill_rule(1); mk.fill(BUS)
+        if win > 0:                                        # the road leaves the ground and nobody says so
+            S.img[:] = S.img * (1 - win) + np.array(k.rgb(SPACE)[::-1], 'f4') * win; r = np.random.RandomState(6)
+            for i in range(26): x, y, w = (r.uniform(90, 1100) - t * 40) % 1010 + 70, r.uniform(260, 800), r.uniform(4, 10) * win; self.lump(S, lambda p: p.oval(x, y, w).fill(CREAM), CREAM, x, y, th=4, drop=.2, dist=3)
+            x = 1500 - 620 * win; self.lump(S, lambda p: p.oval(x, 430, 78).fill(HILL), HILL, x, 430, th=36, dist=10); self.lump(S, lambda p: p.oval(x, 430, 132, 28, -18).line(CREAM, 14), CREAM, x, 430, th=6, dist=5)
+        if win < .99: self.land(S, t, sp, 1060 + 800 * win, win)
         def wall(p): p.box(-60, -60, W + 120, H + 120); p.box(110, 250, 860, 560, 120); p.c.set_fill_rule(1); p.fill(BUS)
         self.lump(S, wall, BUS, 0, 0, th=34, drop=.45, dist=24); self.lump(S, lambda p: (p.box(110, 250, 860, 560, 120), p.line(CREAM, 26)), CREAM, 0, 0, th=11, dist=8); self.lump(S, lambda p: p.box(-40, 120, W + 80, 34, 17).fill('#C9CFCB'), '#C9CFCB', 0, 0, th=12, dist=18)
         for x in (240, 540, 840): a = 8 * math.sin(t * 3 + x); self.lump(S, lambda p: (p.poly([(x, 140), (x + a, 206)], False), p.line(DARK, 13)), DARK, x, 0, th=5, dist=6); self.lump(S, lambda p: (p.oval(x + a * 1.4, 246, 36, 36), p.line(RED, 16)), RED, x, 0, th=7, dist=8)
@@ -97,12 +101,12 @@ class Film:
             dr = 0 if u < .7 else min(90, 260 * (u - .7) ** 2); self.lump(S, lambda p: p.oval(850, 1000 - 26 + dr * 0, 20).fill(RED), RED, 850, 980, th=10, dist=6)
             self.lump(S, lambda p: p.box(-40, 1330, W + 80, 700, 40).fill(BUS), BUS, 0, 0, th=36, drop=.5, dist=-14)
         elif shot in ('seat', 'two'):
-            two = shot == 'two'; sk = ease(ramp(u, .1, .6)) if not two else 0; self.inside(S, t, 460 if two else 60); jg = 7 * abs(math.sin(t * 5)) if two else 0
+            two = shot == 'two'; sk = ease(ramp(u, .1, .6)) if not two else 0; sp_ = ease(ramp(t, L[7]['a'] - .1, L[8]['a'] - .1)) if two else 0.; self.inside(S, t, 460 if two else 60, sp_); jg = 7 * abs(math.sin(t * 5)) if two else 0
             self.lump(S, lambda p: p.box(60, 900, 960, 900, 90).fill(TEAL), TEAL, 0, 0, th=46, dist=26); self.lump(S, lambda p: p.box(530, 900, 20, 900, 10).fill('#3B867C'), '#3B867C', 0, 0, th=8, drop=.2, dist=4)
             mx = 540 if not two else 330; s = 1.38 if not two else 1.12; my = (780 if not two else 800) + 150 * sk - jg; self.body(S, mx, my + 150 * s, s, '#5B7A88')
             lk = (-.8 * math.cos(t * 5), 0) if not two and u < .5 else (.0, .75) if not two else (.95, .15) if self.R.now(t) in (4, 5, 6, 7) or t > L[4]['a'] else (.6, 0); self.head(S, mx, my, s, t, lk, md, bl(0), 40, sk)
             if two:
-                sit = back(ramp(u, .15, .6), 1.4); ky = 960 + 700 * (1 - sit) - 9 * abs(math.sin(t * 5 + 1)); look = (-.9, -.35) if t < L[7]['b'] + .15 else (0, .1) if t < L[8]['a'] else (0, -.3); wow = t > L[8]['a'] - .1; self.body(S, 770, ky + 118, .80, RED); self.head(S, 770, ky, .84 * (1 + .04 * wow), t + 1.2, look, kd, bl(1.3) if not wow else 0, 7, smile=1 if t > L[4]['b'] else 0, tilt=-5 + 4 * math.sin(t * 2))
+                sit = back(ramp(u, .15, .6), 1.4); ky = 960 + 700 * (1 - sit) - 9 * abs(math.sin(t * 5 + 1)); look = (-.9, -.35) if t < L[7]['b'] + .15 else (-.5, -.8); wow = t > L[8]['a'] - .1; self.body(S, 770, ky + 118, .80, RED); self.head(S, 770, ky, .84 * (1 + .04 * wow), t + 1.2, look, kd, bl(1.3) if not wow else 0, 7, smile=1 if t > L[4]['b'] else 0, tilt=-5 + 4 * math.sin(t * 2))
         elif shot == 'loop':                               # it does stop everywhere
             z = 1.0; self.land(S, t, 1500, 1500); pth = lambda q: (540 + 400 * math.sin(q * 2 * math.pi) * (1 - .15 * math.cos(q * 4 * math.pi)), 880 + 430 * math.sin(q * 4 * math.pi) * .78 + 60 * math.cos(q * 2 * math.pi)); rd = [pth(i / 60) for i in range(60)]
             self.lump(S, lambda p: (p.soft(rd), p.line(ROAD, 150)), ROAD, 0, 0, th=34, dist=22); self.lump(S, lambda p: (p.soft(rd), p.c.set_dash([46, 40]), p.line(CREAM, 12), p.c.set_dash([])), CREAM, 0, 0, th=5, dist=3)

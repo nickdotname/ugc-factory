@@ -38,7 +38,7 @@ class Film:
     def paint(self, S, d):
         p = Pen()
         with p: self.T(p); d(p)
-        S.img = k.over(S.img, p.layer())
+        S.flat(p)
 
     # ---- the players -----------------------------------------------------------------------------------------------------
     def prince(self, S, x, y, t, m=0., look=(0, 0), tilt=0., arm=0., s=1., lid=0., scared=0.):
