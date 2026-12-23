@@ -7409,6 +7409,37 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_turing_202865.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "turing",
+   "seed": 202865,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "holes",
+    "palette": "ochre",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
