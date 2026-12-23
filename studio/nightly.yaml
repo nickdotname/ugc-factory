@@ -100,7 +100,9 @@ targets:
     join: 20
   - campaign: cq_band       # close__quarters: the band's dance footage cut out full screen and thrown around on the beat (studio/cutout_video.py)
     style: cutout
-    per_night: 1   # 2026-12-18 Muse audit (Dylan: "go for it"): one post a day, the dance cutout (21 shares; people send performances, not interfaces)
+    # 2026-12-22: 0, its slot to the breakdown below. 26 posts: median 108 views, 72% skipped at the start, 3.0 s watched;
+    # breakdown and sides on the two band pages (n=4): 33-48% skipped, 7-10 s, one of them 1,197 views. keep_stock fills a short day.
+    per_night: 0   # 2026-12-18 Muse audit (Dylan: "go for it"): one post a day, the dance cutout (21 shares; people send performances, not interfaces)
     keep_stock: true
     join: 20
   - campaign: cq_band       # close__quarters: the band's own posted music video, a stretch of it upright with the words (studio/mv_video.py), as trial reels
@@ -134,7 +136,7 @@ targets:
     # in the page's panel like the line art (`look: gig`; it was `sprouts`, full frame under big condensed type) and the
     # captions are rewritten. Clips made as `sprouts` carry the old type: retired, and the one booked was cancelled.
     per_night: 1
-    paused: true   # 2026-12-18 Muse audit: close__quarters to one post a day (the cutout); paused keeps its stock
+    # live again 2026-12-22 (it was paused with the rest when the page went to one post a day on 12-18): it takes the cutout's slot
     retire: {look: [sprouts]}
     join: 20                  # only where the renderer starts looking: it cuts its own 17-26 s of whole bars (its reference runs 27 s and is watched for 24)
     # 2026-12-16 (Dylan: "all of these Mackey styled posts need to be varying and experiment as well"): six more takes on
