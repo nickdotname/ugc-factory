@@ -2,10 +2,10 @@
 import numpy as np
 
 VS = '''#version 330
-in vec3 p; in vec3 n; in vec2 t; in float k; uniform mat4 uM, uVP; uniform float uU; out vec3 P; out vec3 N; out vec2 uv; out vec3 loc; flat out float kind;
-void main(){ vec4 w = uM*vec4(p,1.); P = w.xyz; N = mat3(uM)*n/uU; uv = t; loc = p; kind = k; gl_Position = uVP*w; }'''
+in vec3 p; in vec3 n; in vec2 t; in float k; uniform mat4 uM, uVP; uniform float uU; out vec3 P; out vec3 N; out vec2 uv; out vec3 loc; flat out float kind; uniform vec4 uC0, uC1;
+void main(){ vec4 w = uM*vec4(p,1.); gl_ClipDistance[0]=dot(uC0,w); gl_ClipDistance[1]=dot(uC1,w); P = w.xyz; N = mat3(uM)*n/uU; uv = t; loc = p; kind = k; gl_Position = uVP*w; }'''
 VD = '''#version 330
-in vec3 p; uniform mat4 uM, uVP; void main(){ gl_Position = uVP*uM*vec4(p,1.); }'''
+in vec3 p; uniform mat4 uM, uVP; uniform vec4 uC0, uC1; void main(){ vec4 w = uM*vec4(p,1.); gl_ClipDistance[0]=dot(uC0,w); gl_ClipDistance[1]=dot(uC1,w); gl_Position = uVP*w; }'''
 FD = '''#version 330
 void main(){}'''
 NL = 6
@@ -118,6 +118,9 @@ class Room:
             if isinstance(v, np.ndarray): p[k].write(v.astype('f4').tobytes())
             else: p[k].value = v
 
+    def _mat(self, p, M, o):
+        a, b = o.get('clip', (None, None)); self._set(p, 'uM', M.T); self._set(p, 'uC0', (0., 0., 0., 1.) if a is None else tuple(map(float, a))); self._set(p, 'uC1', (0., 0., 0., 1.) if b is None else tuple(map(float, b)))
+
     def card(self, cd):
         if cd.gl is None:
             c = self.c; h, w = cd.tex.shape[:2]; t = c.texture((w, h), 4, np.ascontiguousarray(cd.tex[::-1]).tobytes(), alignment=1); t.build_mipmaps(); t.filter = (self.mgl.LINEAR_MIPMAP_LINEAR, self.mgl.LINEAR); t.anisotropy = 4.; t.repeat_x = t.repeat_y = False
@@ -125,6 +128,7 @@ class Room:
         return cd.gl
 
     def _pass(self, k, dst, tex, **u):
+        self.c.disable_direct(0x3000); self.c.disable_direct(0x3001)
         self.fb[id(dst)].use(); p = self.pp[k]
         for i, (n, t) in enumerate(tex.items()): t.use(i); self._set(p, n, i)
         for n, v in u.items(): self._set(p, n, v)
@@ -132,7 +136,7 @@ class Room:
 
     def draw(self, items, lamps, cam, prev=None, seed=0):
         """items: [(Card, 4x4, dict)]; lamps: [dict(p, d, c, r, size, fov)]; cam: dict(eye, at, fov, up, focus, ap, unit, exp, amb, up_amb)."""
-        c, mgl = self.c, self.mgl; W, H = self.W, self.H; c.enable(mgl.DEPTH_TEST); c.disable(mgl.CULL_FACE); c.disable(mgl.BLEND)
+        c, mgl = self.c, self.mgl; W, H = self.W, self.H; c.enable(mgl.DEPTH_TEST); c.disable(mgl.CULL_FACE); c.disable(mgl.BLEND); c.enable_direct(0x3000); c.enable_direct(0x3001)
         U = cam.get('unit', 1.); ty = np.tan(np.radians(cam['fov']) / 2); tx = ty * W / H; n, f = .03 * U, 60. * U
         View = look(cam['eye'], cam['at'], cam.get('up', (0, 0, 1))); VP = persp(tx, ty, n, f) @ View
         its = []
@@ -143,19 +147,19 @@ class Room:
             m = persp(t, t, ln, lf) @ look(l['p'], np.asarray(l['p']) + d, (0, 1, .01) if abs(d[2]) > .9 else (0, 0, 1)); LM.append(m); fb = self.sh[i][1]; fb.use(); fb.clear(depth=1.); self._set(self.dep, 'uVP', m.T)
             for g, M, o, s in its:
                 if o.get('noshadow'): continue
-                self._set(self.dep, 'uM', M.T); g[2].render(mgl.TRIANGLES)
+                self._mat(self.dep, M, o); g[2].render(mgl.TRIANGLES)
         for fb in (self.f_z, self.ms):
             fb.use(); fb.clear(depth=1.) if fb is self.f_z else fb.clear(*cam.get('bg', (.004, .004, .007)), 1., depth=1.); self._set(self.dep, 'uVP', VP.T)
-            for g, M, o, s in its: self._set(self.dep, 'uM', M.T); g[2].render(mgl.TRIANGLES)
+            for g, M, o, s in its: self._mat(self.dep, M, o); g[2].render(mgl.TRIANGLES)
         c.disable(mgl.DEPTH_TEST); self._pass('ao', self.a1, dict(uD=self.zt), uZ=(n, f), uTan=(tx, ty), uR=.34 * U); self._pass('bl', self.a2, dict(uX=self.a1), uD=(1.3 / (W // 2), 0.)); self._pass('bl', self.a1, dict(uX=self.a2), uD=(0., 1.3 / (H // 2))); c.enable(mgl.DEPTH_TEST)
-        self.ms.use(); c.depth_func = '<='; P = self.main
+        c.enable_direct(0x3000); c.enable_direct(0x3001); self.ms.use(); c.depth_func = '<='; P = self.main
         for i in range(NL): self.sh[i][0].use(i)
         self.a1.use(7); self.fib.use(8); z = lambda k, w: np.array([l[k] for l in lamps] + [np.zeros(w)] * (NL - len(lamps)), 'f4')
         self._set(P, 'uVP', VP.T); self._set(P, 'uEye', tuple(cam['eye'])); self._set(P, 'uRes', (W, H)); self._set(P, 'uN', len(lamps)); self._set(P, 'uAmb', tuple(cam.get('amb', (.05, .06, .10)))); self._set(P, 'uAmbUp', tuple(cam.get('up_amb', (.06, .04, .03))))
         self._set(P, 'uLM', np.array([m.T for m in LM] + [np.eye(4)] * (NL - len(LM)))); self._set(P, 'uLP', z('p', 3)); self._set(P, 'uLD', z('d', 3)); self._set(P, 'uLC', z('c', 3)); self._set(P, 'uLZ', z('z', 2))
         self._set(P, 'uLQ', np.array([(l['r'], l['size'], np.tan(np.radians(l['fov']) / 2), np.cos(np.radians(min(l['fov'] / 2 * l.get('edge', 1.), 88)))) for l in lamps] + [(1, 1, 1, 1)] * (NL - len(lamps)), 'f4'))
         for g, M, o, s in its:
-            g[0].use(6); self._set(P, 'uM', M.T); self._set(P, 'uU', s); self._set(P, 'uPly', float(o.get('ply', 0.))); self._set(P, 'uEmis', float(o.get('emis', 0.))); self._set(P, 'uTrans', float(o.get('trans', .42))); self._set(P, 'uGloss', float(o.get('gloss', 1.))); self._set(P, 'uTint', tuple(o.get('tint', (1., 1., 1.)))); g[1].render(mgl.TRIANGLES)
+            g[0].use(6); self._mat(P, M, o); self._set(P, 'uU', s); self._set(P, 'uPly', float(o.get('ply', 0.))); self._set(P, 'uEmis', float(o.get('emis', 0.))); self._set(P, 'uTrans', float(o.get('trans', .42))); self._set(P, 'uGloss', float(o.get('gloss', 1.))); self._set(P, 'uTint', tuple(o.get('tint', (1., 1., 1.)))); g[1].render(mgl.TRIANGLES)
         c.depth_func = '<'; c.copy_framebuffer(self.f_hdr, self.ms); c.disable(mgl.DEPTH_TEST)
         C2W = np.linalg.inv(View); pv = prev if prev is not None else VP
         self._pass('mb', self.p1, dict(uX=self.hdr, uD=self.zt), uZ=(n, f), uTan=(tx, ty), uC2P=(pv @ C2W).T, uF=float(cam['focus']), uAp=float(cam.get('ap', .02) * U), uSh=.5)

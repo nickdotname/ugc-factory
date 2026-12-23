@@ -166,7 +166,7 @@ def Cc(t):
     s = Set(t, TURN[1], TURN[2]); sp = s.sp; o = s.out; s.corners('C'); s.tab(6.5); s.wall(1.15, halves('c_wall', Z.c_wall)); D = sp.at(0, 1.15, 'R')
     s.sign("AIN'T NO", .20, 'cream', 1.15, 1.68, 6.30, x=-.12, n=.08); s.sign('TIME', .34, 'gold', 1.15, 1.30, 6.57, x=.12, n=.14); s.sign('TO TEACH A', .16, 'cream', 1.15, 1.05, 6.81, x=.14, n=.08)
     s.sign('LESSON', .30, 'red', 1.15, .66, 7.31, x=.18, n=.22, axis='x', a=95.)
-    pop = spring(t, 6.55, 2.1, .13); cz = .05 + .85 * pop; nod = 10 * math.sin(t * 8) * pop                        # the clock leaves the wall on a paper spring
+    pop = spring(t, 6.55, 2.1, .26); cz = .05 + .85 * pop; nod = 10 * math.sin(t * 8) * pop                        # the clock leaves the wall on a paper spring
     for k in range(9): f = (k + .5) / 9; s.add(K('concertina', Z.concertina), D @ T((.62 * pop * f * f), 2.32 - .04 * math.sin(f * 3.1) * pop, cz * f) @ R('x', 38 * (-1) ** k * (1 - .4 * pop)) @ S(1.3), tint=(1, 1, 1))
     CM = D @ T(.62 * pop, 2.30 + .02 * pop, cz + .05) @ R('z', nod) @ R('y', -10 * pop); s.add(K('clock', Z.clock, th=.06), CM)
     f1, f2 = -(t - 6) * 900 if t < 7.3 else -1170 - 60 * math.sin(t * 9) * math.exp(-(t - 7.3)), -(t - 6) * 160; s.add(K('h1', lambda: Z.hand(.33, .014)), CM @ T(0, 0, .055) @ R('z', f1)); s.add(K('h2', lambda: Z.hand(.22, .02)), CM @ T(0, 0, .075) @ R('z', f2))
@@ -242,7 +242,7 @@ def F(t):
         for k in range(5):
             if hd > .05: s.add(K('concertina', Z.concertina), jm @ T(0, .66, .42 * hd * (k + .5) / 5) @ R('x', 40 * (-1) ** k) @ S(.8))
     s.flap('PLAY ME', .235, 'gold', 0, -1.20, 12.62, 13.02, z=.10); s.flap('AS THE', .15, 'cream', 0, -1.12, 13.10, 13.72, z=.40); s.flap('JESTER', .30, 'gold', 0, -1.22, 13.38, 13.72, z=.10)
-    s.sign('TRYNA', .17, 'cream', -1.20, 1.72, 13.76, n=.0, axis='x', a=95.); s.sign('IMPRESS', .185, 'gold', -1.20, 1.44, 14.00, n=.03, axis='x', a=95.)
+    s.sign('TRYNA', .17, 'cream', -1.20, 1.72, 13.76, n=.0, axis='x', a=95.); s.sign('IMPRESS', .175, 'gold', -1.20, 1.44, 13.98, x=.06, n=.03, axis='x', a=95.)
     js = spring(t, 13.74, 2.2, .3)
     if js > .02:                                                          # the jester comes up through the floor with a book
         J = s.up(0, -.98, 0, 1.) @ T(0, -1.7 * (1 - js), 0); figure(o, J, 'jester', 'glad', 'jester', 54, 54, 'open', 'open', 7 * math.sin(t * 8), .72, 'jester2')
@@ -257,7 +257,7 @@ def tiny_items(t):
     s = A(t - DUR); q = tiny(Spread())
     if op < 1:                                                            # it opens: the same fold, a smaller book
         Set_ = Set(t - DUR, None, None); s = _A_opening(t - DUR, op)
-    return [(c, q @ M, o) for c, M, o in s.out + base(180 * op)]
+    return moved(pressed(s) + base(180 * op), q)
 
 
 def _A_opening(t, op):
@@ -266,6 +266,21 @@ def _A_opening(t, op):
     Set.__init__ = ini
     try: return A(t)
     finally: Set.__init__ = old
+
+
+def pressed(s):
+    """In a nearly shut spread the raised layers are pressed together, and what stands proud of its panel stops at the page: nothing comes through it."""
+    f = ease(s.sp.th, 0, 62); m = np.cross(s.sp.b, [0, 1, 0]); q = np.eye(4); q[:3, :3] -= (1 - max(f, .02)) * np.outer(m, m); pl = [np.append(p[:3, 2], .02) for p in (s.sp.PL, s.sp.PR)]
+    return [(c, q @ M, dict(o, clip=pl)) for c, M, o in s.out]
+
+
+def moved(items, q):
+    """The same things seen from another book: q takes this book's space to that one's."""
+    qi = np.linalg.inv(q).T; out = []
+    for c, M, o in items:
+        if 'clip' in o: o = dict(o, clip=[qi @ p for p in o['clip']])
+        out.append((c, q @ M, o))
+    return out
 
 
 def base(th=180., nl=3, nr=3):
@@ -306,12 +321,12 @@ def light(l, k, M=None, u=1.):
 
 
 # ---------------------------------------------------------------- camera: (t, eye, at)
-CA = [(0, (.0, -4.05, 3.05), (0, .05, 1.02)), (.45, (1.0, -3.5, 1.15), (.0, -.2, 1.10)), (.95, (-.35, -3.7, .62), (0, -.2, 1.12)), (1.5, (-1.05, -3.15, 1.15), (.05, .2, 1.32)), (2.05, (.0, -3.5, 1.65), (0, .1, 1.32)), (2.65, (1.0, -3.7, 1.0), (0, -.1, 1.22)), (3.24, (.1, -4.4, 1.6), (0, -.1, 1.12)),
-      (3.66, (1.0, -3.2, .42), (-.05, .2, 1.18)), (4.15, (-.35, -3.6, .85), (0, .0, 1.12)), (4.7, (-1.1, -3.75, .50), (-.05, -.6, .92)), (5.25, (-.1, -4.0, .55), (-.05, -.9, .85)), (5.85, (.95, -4.0, .90), (.05, -.8, .86)),
-      (6.27, (.1, -4.6, 1.8), (0, 0, 1.2)), (6.62, (-.95, -3.5, .95), (.08, .3, 1.40)), (7.25, (.75, -3.35, 1.35), (.05, .3, 1.28)), (7.8, (.35, -3.9, 1.15), (.05, -.1, .98)), (8.16, (-.2, -4.4, 1.6), (0, -.1, 1.05)),
-      (8.58, (-1.05, -3.9, .60), (0, -.2, 1.10)), (9.06, (.65, -4.0, 1.05), (0, -.2, 1.08)), (9.46, (.95, -3.9, .70), (0, -.2, 1.15)), (9.98, (-.75, -3.9, .60), (0, -.3, 1.22)), (10.6, (.45, -4.35, 1.05), (0, -.2, 1.18)),
+CA = [(0, (.0, -4.05, 3.05), (0, .05, 1.02)), (.45, (1.0, -3.5, 1.15), (.0, -.2, 1.10)), (.95, (-.35, -3.7, .62), (0, -.2, 1.12)), (1.45, (-.72, -1.75, 1.02), (.10, .3, 1.62)), (2.0, (.1, -3.3, 1.65), (0, .1, 1.32)), (2.65, (1.0, -3.7, 1.0), (0, -.1, 1.22)), (3.24, (.1, -4.4, 1.6), (0, -.1, 1.12)),
+      (3.64, (1.10, -2.75, .40), (.20, .2, 1.30)), (4.02, (-.1, -3.6, .70), (0, .0, 1.12)), (4.3, (-.35, -3.6, .85), (0, .0, 1.12)), (4.7, (-1.1, -3.75, .50), (-.05, -.6, .92)), (5.25, (-.1, -4.0, .55), (-.05, -.9, .85)), (5.85, (.95, -4.0, .90), (.05, -.8, .86)),
+      (6.27, (.1, -4.6, 1.8), (0, 0, 1.2)), (6.66, (-.62, -2.15, .98), (-.03, .6, 1.66)), (7.25, (.70, -2.9, 1.25), (.10, .4, 1.36)), (7.8, (.35, -3.9, 1.15), (.05, -.1, .98)), (8.16, (-.2, -4.4, 1.6), (0, -.1, 1.05)),
+      (8.58, (-1.05, -3.9, .60), (0, -.2, 1.10)), (9.06, (.65, -4.0, 1.05), (0, -.2, 1.08)), (9.46, (.95, -3.9, .70), (0, -.2, 1.15)), (9.75, (.35, -4.0, .75), (0, -.2, 1.15)), (10.06, (-.60, -2.45, .62), (0, -.3, 1.58)), (10.32, (-.45, -3.9, .75), (0, -.3, 1.20)), (10.6, (.45, -4.35, 1.05), (0, -.2, 1.18)),
       (11.05, (.95, -4.1, .85), (0, -.1, 1.22)), (11.5, (-.65, -4.2, .60), (0, -.1, 1.28)), (12.2, (.85, -4.1, 1.20), (0, -.4, 1.16)), (12.85, (-.85, -4.1, 1.05), (0, -.6, .98)), (13.45, (.55, -4.0, .90), (0, -.8, .95)), (13.95, (.1, -4.2, 1.35), (0, -.7, 1.08))]
-KA = [(a, np.array((c[0], c[1] if 6.5 < a < 8.2 else min(c[1], -.5), c[2])) - (-.07, 0, .36)) for a, b, c in CA]; KE = [(a, np.array(c) + (np.array(b) - c) * 1.12 - (-.07, 0, .10)) for a, b, c in CA]; FOV = 50.
+KA = [(a, np.array((c[0], c[1] if 6.5 < a < 8.2 or a == 1.45 else min(c[1], -.5), c[2])) - (-.07, 0, .36)) for a, b, c in CA]; KE = [(a, np.array(c) + (np.array(b) - c) * 1.12 - (-.07, 0, .10)) for a, b, c in CA]; FOV = 50.
 
 
 def camera(t):
@@ -340,15 +355,15 @@ def world(t):
     for i in show:
         k, fn = SP[i]; s = fn(t); op = s.open
         items += floors(k, s.sp)
-        if s.vis: items += s.out
+        if s.vis: items += pressed(s)
         g = op ** 1.5 * (1 + .05 * math.sin(t * 23 + i) * math.sin(t * 7.1))
         for l in LAMPS[k]:
             if g > .03: lamps.append(light(l, g)); items.append((bulb(), T(*l['p']) @ S(.030), dict(emis=5. * g, noshadow=True, trans=0.)))
     items += base()
     if t < .9:                                                           # the first second still has the big court around the small book
-        q = np.linalg.inv(tiny(Spread())); dim = 1 - ease(t, .25, .9); big = F(DUR + t); lamps += [light(l, dim, q, 1 / BOOK) for l in [KEY] + LAMPS['F']]; items += [(c, q @ M, o) for c, M, o in big.out + floors('F', big.sp) + base()]
-        items += [(bulb(), q @ T(*l['p']) @ S(.03), dict(emis=5. * dim, noshadow=True, trans=0.)) for l in LAMPS['F']]; items.append((K('table', Z.table, th=.05, margin=0), q @ T(0, 0, -.245), dict(tint=(2.2, 2.2, 2.2), emis=.10))); items += fairy(1 if t < .3 else dim, q)
-    if t >= .9: items.append((K('table', Z.table, th=.05, margin=0), T(0, 0, -.245), dict(tint=(2.2, 2.2, 2.2), emis=.10))); items += fairy(ease(t, .9, 1.5))
+        q = np.linalg.inv(tiny(Spread())); dim = 1 - ease(t, .25, .9); big = F(DUR + t); lamps += [light(l, dim, q, 1 / BOOK) for l in [KEY] + LAMPS['F']]; items += moved(pressed(big) + floors('F', big.sp) + base(), q)
+        items += [(bulb(), q @ T(*l['p']) @ S(.03), dict(emis=5. * dim, noshadow=True, trans=0.)) for l in LAMPS['F']]; items.append((K('table', Z.table, th=.05, margin=0), q @ T(0, 0, -.245), dict(tint=(2.2, 2.2, 2.2), emis=.30))); items += fairy(1 if t < .3 else dim, q)
+    if t >= .9: items.append((K('table', Z.table, th=.05, margin=0), T(0, 0, -.245), dict(tint=(2.2, 2.2, 2.2), emis=.30))); items += fairy(ease(t, .9, 1.5))
     ti = tiny_items(t) if t > 13.86 else []
     if ti:
         q = tiny(Spread()); op = io(t, 13.86, 14.36); items += ti + [(c, q @ M, o) for c, M, o in floors('A', Spread(90 + 90 * op, 90 - 90 * op))]
