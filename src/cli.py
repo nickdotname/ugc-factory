@@ -3624,6 +3624,8 @@ def _varied_quota(
     for name, (library, hist) in pools.items():
         posted = {h for e in hist.entries for h in entry_hooks(e)}
         stock.update(styles.get(name, {}).get(h, "") for h in library.hooks if h not in posted)
+    for style, spare in (config.selection.stand_in or {}).items():      # what may fill its slot counts as its stock (_quota_picks)
+        stock[style] += stock[spare]
     waiting = Counter(styles.get(i.creative, {}).get(i.parts.get("hook", ""), "") for i in carried)
     share = {str(t.get("style")): int(t.get("per_night") or 0) for t in _nightly_targets(config.slug) if not t.get("paused")}
     base = {**{s: n for s, n in share.items() if n > 0}, **quota}
@@ -3758,7 +3760,10 @@ def _quota_picks(
         if wanted <= 0:                      # a style that sits today out (_varied_quota)
             continue
         got: list[tuple[str, Any]] = []
-        for unused_only, rested in ((True, True), (True, False), (False, False)):      # a subject that has rested first
+        spare = (config.selection.stand_in or {}).get(style)              # nothing new of it left: a new one of its stand-in
+        for source, unused_only, rested in (                              # and of either, a subject that has rested first
+            (style, True, True), (style, True, False), *(((spare, True, True), (spare, True, False)) if spare else ((style, False, False),)),
+        ):
             need = wanted - len(got)
             if need <= 0:
                 break
@@ -3767,7 +3772,7 @@ def _quota_picks(
                 posted = {h for e in history.entries for h in entry_hooks(e)}
                 hooks = tuple(
                     h for h in library.hooks
-                    if styles.get(name, {}).get(h) == style and (not unused_only or h not in posted)
+                    if styles.get(name, {}).get(h) == source and (not unused_only or h not in posted)
                 )
                 if hooks:
                     sub[name] = (replace(library, hooks=hooks), history)
@@ -3854,7 +3859,7 @@ def _beyond_quota(
     """The pools the ordinary selector fills the rest of a night from once the quota has had its slots: every clip
     of a quota style taken out, so a style gets its quota and no more."""
     styles = _clip_styles(config)
-    quota = set(config.selection.style_quota or {})
+    quota = set(config.selection.style_quota or {}) | set((config.selection.stand_in or {}).values())
     return _without_retired(pools, {
         name: {clip: "quota style" for clip, st in styles.get(name, {}).items() if st in quota}
         for name in pools
