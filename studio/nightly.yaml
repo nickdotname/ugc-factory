@@ -49,6 +49,12 @@ targets:
     experiment: true
     per_night: 1
     join: 22
+  - campaign: retro_arcade     # studio/insides_video.py (2026-12-22): why the aliens speed up: a machine that moves one alien per screen, run for real; the march meets the song at 22 left
+    style: insides             # Paused until Dylan has seen the sample. Evil Close Quarters only; one film a story of insides_video.STORIES, each made once (nightly.insides_ok).
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
