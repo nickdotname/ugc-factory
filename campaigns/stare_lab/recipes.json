@@ -101,7 +101,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -3871,6 +3872,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_hue_386145.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "hue",
+   "seed": 386145,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "confetti",
+    "set": "rc_grey",
+    "page": "light",
+    "flip": "true",
+    "stripe": "14",
+    "voice": "off",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s09_hue_161593.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "hue",
+   "seed": 161593,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "bezold",
+    "set": "crimson",
+    "page": "dark",
+    "flip": "true",
+    "voice": "off",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_31.mp4"
   }
  ],
  "odds": {
@@ -3893,7 +3963,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "stripe": {
     "12": 3.0,
@@ -4006,14 +4077,9 @@
     "munker"
    ],
    "set": [
-    "gm_white",
-    "ob_yellow",
-    "om_teal",
-    "rb_violet",
-    "rc_pink",
-    "rg_gold",
-    "yb_green",
-    "yb_red"
+    "cobalt",
+    "crimson",
+    "emerald"
    ],
    "page": [
     "dark",
@@ -4032,7 +4098,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
