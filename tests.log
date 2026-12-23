@@ -1,0 +1,289 @@
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+.......................................FF.......................F....... [  8%]
+.Fsss................................................................... [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 23%]
+.................................................................F...... [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+......s.........................................s.....s................. [ 38%]
+...............................................................F........ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+.............s.......................................................... [ 46%]
+.....F.................................................................. [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 55%]
+....................................................F................... [ 57%]
+.s...................................................................... [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+..............................................s......................... [ 83%]
+........F............................................................... [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+............................s..............................              [100%]
+=================================== FAILURES ===================================
+___________ test_the_block_is_justified_whole_and_inside_the_column ____________
+
+TV = <module 'text_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/text_video.py'>
+
+    def test_the_block_is_justified_whole_and_inside_the_column(TV):
+        import numpy as np
+        for seed, paper in ((3, 'white'), (10, 'black'), (17, 'tint'), (24, 'white'), (31, 'tint')):
+>           v = make(TV, seed, set='block', paper=paper); card = v.draw_card().astype(int); x0, y0, col, hgt, rows = v.block_box
+E           AttributeError: 'Video' object has no attribute 'block_box'
+
+tests/test_block_type.py:28: AttributeError
+----------------------------- Captured stderr call -----------------------------
+knobs: look=pack is not on the menu ['berry', 'dusk', 'orchid', 'peach']; drew dusk
+__________ test_block_is_off_until_seen_and_its_font_is_ours_to_ship ___________
+
+TV = <module 'text_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/text_video.py'>
+
+    def test_block_is_off_until_seen_and_its_font_is_ours_to_ship(TV):
+>       assert all(make(TV, seed).set == 'card' for seed in range(1, 25))
+E       assert False
+E        +  where False = all(<generator object test_block_is_off_until_seen_and_its_font_is_ours_to_ship.<locals>.<genexpr> at 0x7f3ca2cd8d60>)
+
+tests/test_block_type.py:43: AssertionError
+___________ test_the_band_page_makes_one_a_night_and_it_is_never_cut ___________
+
+BV = <module 'breakdown_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/breakdown_video.py'>
+
+    def test_the_band_page_makes_one_a_night_and_it_is_never_cut(BV):
+        import yaml
+        from src.descriptions import load_bank
+        from src.platforms import Service
+        cfg = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))
+        (t,) = [t for t in cfg['targets'] if t['campaign'] == 'cq_band' and t['style'] == 'breakdown']
+>       assert t['per_night'] == 1 and t.get('paused')        # 2026-12-18: close__quarters to one post a day, the cutout (Muse audit, Dylan approved)
+E       AssertionError: assert (1 == 1 and None)
+E        +  where None = <built-in method get of dict object at 0x7f3ca2fdb440>('paused')
+E        +    where <built-in method get of dict object at 0x7f3ca2fdb440> = {'campaign': 'cq_band', 'experiment': True, 'join': 20, 'per_night': 1, ...}.get
+
+tests/test_breakdown.py:174: AssertionError
+__________________________ test_frames_loop_and_words __________________________
+
+BV = <module 'brick_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/brick_video.py'>
+
+    def test_frames_loop_and_words(BV):
+        import numpy as np
+        v = make(BV, palette='arcade')
+        assert 8 * BV.FPS <= v.n <= 16.5 * BV.FPS
+        f0 = v.frame(0); assert f0.shape == (BV.H, BV.W, 3)
+        assert np.abs(v.frame(v.n - 1).astype(int) - f0.astype(int)).mean() < 6
+        s = v.small(0); rows = np.nonzero((np.abs(s.astype(int) - np.array(v.P['bg'])).sum(2) > 30).any(1))[0]
+>       assert rows.min() * BV.UP >= 250 and (rows.max() + 1) * BV.UP <= 1500                # everything inside Instagram's safe area
+E       AssertionError: assert ((np.int64(54) * 4) >= 250)
+E        +  where np.int64(54) = <built-in method min of numpy.ndarray object at 0x7f3ca2cc3090>()
+E        +    where <built-in method min of numpy.ndarray object at 0x7f3ca2cc3090> = array([ 54,  55,  56,  57,  58,  59,  60,  61,  62,  63,  64,  65,  66,\n        67,  72,  73,  74,  75,  76,  77,  78,...351, 352, 353, 354,\n       355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367,\n       368, 369, 370, 371]).min
+E        +  and   4 = <module 'brick_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/brick_video.py'>.UP
+
+tests/test_brick.py:44: AssertionError
+__ test_keyword_lines_never_name_a_subject_the_video_does_not_have[ascii_art] __
+
+slug = 'ascii_art'
+
+    @pytest.mark.parametrize("slug", sorted(SUBJECTS))
+    def test_keyword_lines_never_name_a_subject_the_video_does_not_have(slug: str) -> None:
+        bank = load_keywords(CAMPAIGNS / slug)
+        subjects = SUBJECTS[slug]
+        for key in subjects.values():
+            for k in key[0]:
+                if not k.endswith(("-grey", "-necker", "-walker", "-square")) and "-" in k:
+                    assert k in bank or k.split("-")[0] in bank, (slug, k)
+        for key, lines in bank.items():
+            allowed = {w for keys, words in subjects.values() if key in keys for w in words}
+            for terms in lines:
+                text = " ".join(terms)
+                for name, (keys, words) in subjects.items():
+                    if key in keys:
+                        continue
+                    for word in words:
+                        if word in allowed:
+                            continue
+>                       assert not re.search(rf"(?<![a-z]){re.escape(word)}", text), (slug, key, terms, name, word)
+E                       AssertionError: ('ascii_art', 'cover_ascii-narcissus', ('ascii art', 'narcissus', 'december birth flower', 'creative coding'), 'letters', 'ascii')
+E                       assert not <re.Match object; span=(0, 5), match='ascii'>
+E                        +  where <re.Match object; span=(0, 5), match='ascii'> = <function search at 0x7f3ceaa7e3e0>('(?<![a-z])ascii', 'ascii art narcissus december birth flower creative coding')
+E                        +    where <function search at 0x7f3ceaa7e3e0> = re.search
+
+tests/test_caption_keywords.py:335: AssertionError
+________________ test_pendulums_swing_on_the_beat_and_run_down _________________
+
+HV = <module 'harmo_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/harmo_video.py'>
+
+    def test_pendulums_swing_on_the_beat_and_run_down(HV):
+        import numpy as np, math
+        for ratio in HV.RATIOS:
+            v = make(HV, ratio=ratio)
+            assert abs(v.f[0] - 2 * math.pi * HV.SWINGS / v.spb) < 1e-9                       # the main swing is tied to the beat
+            assert abs(v.f[3] / v.f[0] - HV.RATIOS[ratio]) < 0.06 * HV.RATIOS[ratio]           # the ratio on screen, detuned a little so it turns
+            x0, y0 = v.pen(np.linspace(0, v.spb * 2, 200)); x1, y1 = v.pen(np.linspace(v.t_end + v.lead - v.spb * 2, v.t_end + v.lead, 200))
+            r0 = np.hypot(x0 - HV.CX, y0 - HV.CY).max(); r1 = np.hypot(x1 - HV.CX, y1 - HV.CY).max()
+            assert r1 < 0.2 * r0                                                                 # it comes to rest near the middle
+>           assert r0 <= HV.R * 1.01
+E           AssertionError: assert np.float64(550.9142582373549) <= (500 * 1.01)
+E            +  where 500 = <module 'harmo_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/harmo_video.py'>.R
+
+tests/test_harmo.py:32: AssertionError
+_________ test_the_page_makes_and_books_two_a_night_beside_the_3d_one __________
+
+    def test_the_page_makes_and_books_two_a_night_beside_the_3d_one():
+        import yaml
+        with open(os.path.join(STUDIO, 'nightly.yaml'), encoding='utf-8') as fh:
+            t = next(x for x in yaml.safe_load(fh)['targets'] if x.get('campaign') == 'toon_edits' and x.get('style') == 'math')
+        with open(os.path.join(REPO, 'campaigns', 'toon_edits', 'config.yaml'), encoding='utf-8') as fh:
+            cfg = yaml.safe_load(fh)
+>       assert t['per_night'] == cfg['selection']['style_quota']['math'] == 2 and cfg['selection']['style_quota']['math3d'] == 1 and cfg['posting']['posts_per_day'] == 3
+E       assert (1 == 2)
+
+tests/test_math_topics.py:109: AssertionError
+_____________________________ test_the_loop_closes _____________________________
+
+    def test_the_loop_closes():
+        """The last frame's sheet is the first frame's: same marks, and the pen already on its way in."""
+        np = pytest.importorskip("numpy"); pytest.importorskip("cv2")
+        import shutil
+        if not shutil.which("gcc"): pytest.skip("no compiler")
+        sys.path.insert(0, str(STUDIO / "penletter"))
+        import importlib, ink
+>       L = importlib.import_module("letters.myth_of_sisyphus"); f = ink.Film(L); n = round(L.dur * ink.FPS); a, b = f.frame(0).astype(int), f.frame(n - 1).astype(int)
+
+tests/test_penletter.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+<frozen importlib._bootstrap>:1204: in _gcd_import
+    ???
+<frozen importlib._bootstrap>:1176: in _find_and_load
+    ???
+<frozen importlib._bootstrap>:1147: in _find_and_load_unlocked
+    ???
+<frozen importlib._bootstrap>:690: in _load_unlocked
+    ???
+<frozen importlib._bootstrap_external>:940: in exec_module
+    ???
+<frozen importlib._bootstrap>:241: in _call_with_frames_removed
+    ???
+studio/penletter/letters/myth_of_sisyphus.py:7: in <module>
+    import fold as FO
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    """The sheet folds itself into a paper plane and leaves (the last second of a letter): real folds, each flap turned about its
+    crease in 3-D, the back of the paper showing once it has gone over."""
+    import numpy as np, cv2, math
+>   from ink import W, H, mat, clamp, ease, out, lerp, back
+E   ImportError: cannot import name 'W' from 'ink' (/home/runner/work/ugc-factory/ugc-factory/studio/coverviz/ink.py)
+
+studio/penletter/fold.py:4: ImportError
+______ TestCaptionHook.test_render_opens_a_text_cards_caption_on_its_line ______
+
+self = <tests.test_text_cards.TestCaptionHook object at 0x7f3cc523fa90>
+campaign = PosixPath('/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/campaigns/e2e')
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0')
+
+    @needs_ffmpeg
+    def test_render_opens_a_text_cards_caption_on_its_line(self, campaign: Path, tmp_path: Path) -> None:  # noqa: F811
+        (campaign / "recipes.json").write_text(json.dumps({"nightly": [
+            {"creative": DEFAULT_CREATIVE, "clip": "hook_00.mp4", "style": "notes", "plan": {"caption": "i'm in my healing era"}},
+            {"creative": DEFAULT_CREATIVE, "clip": "hook_01.mp4", "style": "notes", "plan": {"caption": "no further questions"}},
+        ]}), encoding="utf-8")
+        assert cli.cmd_render(render_args(), {}) == 0
+        by_hook = {i.parts["hook"]: i.caption for i in load_queue(campaign / "queue.json").items}
+        assert by_hook["hook_00.mp4"].startswith("i'm in my healing era\ncaption number")
+        assert by_hook["hook_01.mp4"].startswith("no further questions\ncaption number")
+>       assert by_hook["hook_02.mp4"].startswith("caption number")
+E       KeyError: 'hook_02.mp4'
+
+tests/test_text_cards.py:143: KeyError
+----------------------------- Captured stdout call -----------------------------
+{"ts": "2026-12-23T03:19:54.346758Z", "level": "warning", "event": "music_licenses_file_missing", "command": "render", "campaign": "e2e", "path": "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/campaigns/e2e/creatives/default/LICENSES.md", "tracks": ["music_00.mp3"]}
+{"ts": "2026-12-23T03:19:54.346816Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/music_00.mp3"]}
+{"ts": "2026-12-23T03:19:54.386211Z", "level": "info", "event": "combinatorial_ceiling", "command": "render", "campaign": "e2e", "creative": "default", "hooks": 3, "bodies": 3, "music": 1, "captions": 8, "bodies_per_video": 1, "total_combinations": 72, "distinct_visuals": 9, "used_combinations": 0}
+{"ts": "2026-12-23T03:19:54.386283Z", "level": "warning", "event": "notify_no_webhook", "command": "render", "campaign": "e2e", "for_event": "license_missing"}
+{"ts": "2026-12-23T03:19:54.386415Z", "level": "info", "event": "render_demand", "command": "render", "campaign": "e2e", "carried": 0, "expired": 0, "target": 3, "rendering": 3, "lineup": 0, "lineup_waiting": 0, "auto_fill": true, "posts_per_day": 3}
+{"ts": "2026-12-23T03:19:54.500868Z", "level": "info", "event": "render_start", "command": "render", "campaign": "e2e", "item_id": "5edeefd5-8f23-4896-8a58-3b1bfa374c2f", "hook": "hook_01.mp4", "bodies": ["body_00.mp4"], "music": "music_00.mp3", "music_offset_sec": 0.0}
+{"ts": "2026-12-23T03:19:54.501060Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/hook_01.mp4"]}
+{"ts": "2026-12-23T03:19:54.547874Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "normalize", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/hook_01.mp4", "-map", "0:v:0", "-map", "0:a", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "32", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-shortest", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5edeefd5-8f23-4896-8a58-3b1bfa374c2f/norm-000.mp4"]}
+{"ts": "2026-12-23T03:19:55.032350Z", "level": "debug", "event": "normalized", "command": "render", "campaign": "e2e", "item_id": "5edeefd5-8f23-4896-8a58-3b1bfa374c2f", "source": "hook_01.mp4", "temp": "norm-000.mp4"}
+{"ts": "2026-12-23T03:19:55.032457Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/body_00.mp4"]}
+{"ts": "2026-12-23T03:19:55.076700Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "normalize", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/body_00.mp4", "-map", "0:v:0", "-map", "0:a", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "32", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-shortest", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5edeefd5-8f23-4896-8a58-3b1bfa374c2f/norm-001.mp4"]}
+{"ts": "2026-12-23T03:19:55.483386Z", "level": "debug", "event": "normalized", "command": "render", "campaign": "e2e", "item_id": "5edeefd5-8f23-4896-8a58-3b1bfa374c2f", "source": "body_00.mp4", "temp": "norm-001.mp4"}
+{"ts": "2026-12-23T03:19:55.483739Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5edeefd5-8f23-4896-8a58-3b1bfa374c2f/norm-000.mp4"]}
+{"ts": "2026-12-23T03:19:55.530295Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5edeefd5-8f23-4896-8a58-3b1bfa374c2f/norm-001.mp4"]}
+{"ts": "2026-12-23T03:19:55.577146Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "concat_mix", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-f", "concat", "-safe", "0", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5edeefd5-8f23-4896-8a58-3b1bfa374c2f/concat.txt", "-stream_loop", "-1", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/music_00.mp3", "-filter_complex", "[1:a]volume=0.1,atrim=0.000:7.000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.500,afade=t=out:st=5.500:d=1.5[music];[0:a]volume=1.0[clips];[clips][music]amix=inputs=2:duration=first:normalize=0[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-movflags", "+faststart", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/5edeefd5-8f23-4896-8a58-3b1bfa374c2f.mp4"]}
+{"ts": "2026-12-23T03:19:55.799439Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/5edeefd5-8f23-4896-8a58-3b1bfa374c2f.mp4"]}
+{"ts": "2026-12-23T03:19:55.849624Z", "level": "info", "event": "render_ok", "command": "render", "campaign": "e2e", "item_id": "5edeefd5-8f23-4896-8a58-3b1bfa374c2f", "duration_sec": 7.02, "size_mb": 0.35, "dimensions": "1080x1920"}
+{"ts": "2026-12-23T03:19:56.072506Z", "level": "info", "event": "item_rendered", "command": "render", "campaign": "e2e", "item_id": "5edeefd5-8f23-4896-8a58-3b1bfa374c2f", "creative": "default", "lineup_id": null, "versions": 1}
+{"ts": "2026-12-23T03:19:56.072675Z", "level": "info", "event": "render_start", "command": "render", "campaign": "e2e", "item_id": "5b24173b-5c4d-456b-a642-e62d688b647f", "hook": "hook_01.mp4", "bodies": ["body_01.mp4"], "music": "music_00.mp3", "music_offset_sec": 0.0}
+{"ts": "2026-12-23T03:19:56.072862Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/hook_01.mp4"]}
+{"ts": "2026-12-23T03:19:56.118736Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "normalize", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/hook_01.mp4", "-map", "0:v:0", "-map", "0:a", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "32", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-shortest", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5b24173b-5c4d-456b-a642-e62d688b647f/norm-000.mp4"]}
+{"ts": "2026-12-23T03:19:56.600867Z", "level": "debug", "event": "normalized", "command": "render", "campaign": "e2e", "item_id": "5b24173b-5c4d-456b-a642-e62d688b647f", "source": "hook_01.mp4", "temp": "norm-000.mp4"}
+{"ts": "2026-12-23T03:19:56.600974Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/body_01.mp4"]}
+{"ts": "2026-12-23T03:19:56.644085Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "normalize", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/body_01.mp4", "-map", "0:v:0", "-map", "0:a", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "32", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-shortest", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5b24173b-5c4d-456b-a642-e62d688b647f/norm-001.mp4"]}
+{"ts": "2026-12-23T03:19:57.055764Z", "level": "debug", "event": "normalized", "command": "render", "campaign": "e2e", "item_id": "5b24173b-5c4d-456b-a642-e62d688b647f", "source": "body_01.mp4", "temp": "norm-001.mp4"}
+{"ts": "2026-12-23T03:19:57.056106Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5b24173b-5c4d-456b-a642-e62d688b647f/norm-000.mp4"]}
+{"ts": "2026-12-23T03:19:57.102168Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5b24173b-5c4d-456b-a642-e62d688b647f/norm-001.mp4"]}
+{"ts": "2026-12-23T03:19:57.148249Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "concat_mix", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-f", "concat", "-safe", "0", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-5b24173b-5c4d-456b-a642-e62d688b647f/concat.txt", "-stream_loop", "-1", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/music_00.mp3", "-filter_complex", "[1:a]volume=0.1,atrim=0.000:7.000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.500,afade=t=out:st=5.500:d=1.5[music];[0:a]volume=1.0[clips];[clips][music]amix=inputs=2:duration=first:normalize=0[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-movflags", "+faststart", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/5b24173b-5c4d-456b-a642-e62d688b647f.mp4"]}
+{"ts": "2026-12-23T03:19:57.371295Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/5b24173b-5c4d-456b-a642-e62d688b647f.mp4"]}
+{"ts": "2026-12-23T03:19:57.416902Z", "level": "info", "event": "render_ok", "command": "render", "campaign": "e2e", "item_id": "5b24173b-5c4d-456b-a642-e62d688b647f", "duration_sec": 7.02, "size_mb": 0.35, "dimensions": "1080x1920"}
+{"ts": "2026-12-23T03:19:57.639678Z", "level": "info", "event": "item_rendered", "command": "render", "campaign": "e2e", "item_id": "5b24173b-5c4d-456b-a642-e62d688b647f", "creative": "default", "lineup_id": null, "versions": 1}
+{"ts": "2026-12-23T03:19:57.639862Z", "level": "info", "event": "render_start", "command": "render", "campaign": "e2e", "item_id": "e9e07e62-aad0-4629-b2eb-c0e4eba7ebac", "hook": "hook_00.mp4", "bodies": ["body_02.mp4"], "music": "music_00.mp3", "music_offset_sec": 0.0}
+{"ts": "2026-12-23T03:19:57.640065Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/hook_00.mp4"]}
+{"ts": "2026-12-23T03:19:57.686317Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "normalize", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/hook_00.mp4", "-map", "0:v:0", "-map", "0:a", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "32", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-shortest", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-e9e07e62-aad0-4629-b2eb-c0e4eba7ebac/norm-000.mp4"]}
+{"ts": "2026-12-23T03:19:58.163712Z", "level": "debug", "event": "normalized", "command": "render", "campaign": "e2e", "item_id": "e9e07e62-aad0-4629-b2eb-c0e4eba7ebac", "source": "hook_00.mp4", "temp": "norm-000.mp4"}
+{"ts": "2026-12-23T03:19:58.163815Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/body_02.mp4"]}
+{"ts": "2026-12-23T03:19:58.207714Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "normalize", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/body_02.mp4", "-map", "0:v:0", "-map", "0:a", "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "32", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-shortest", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-e9e07e62-aad0-4629-b2eb-c0e4eba7ebac/norm-001.mp4"]}
+{"ts": "2026-12-23T03:19:58.614345Z", "level": "debug", "event": "normalized", "command": "render", "campaign": "e2e", "item_id": "e9e07e62-aad0-4629-b2eb-c0e4eba7ebac", "source": "body_02.mp4", "temp": "norm-001.mp4"}
+{"ts": "2026-12-23T03:19:58.614687Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-e9e07e62-aad0-4629-b2eb-c0e4eba7ebac/norm-000.mp4"]}
+{"ts": "2026-12-23T03:19:58.660741Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-e9e07e62-aad0-4629-b2eb-c0e4eba7ebac/norm-001.mp4"]}
+{"ts": "2026-12-23T03:19:58.706044Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "concat_mix", "argv": ["ffmpeg", "-y", "-nostdin", "-fflags", "+bitexact", "-f", "concat", "-safe", "0", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/.work-e9e07e62-aad0-4629-b2eb-c0e4eba7ebac/concat.txt", "-stream_loop", "-1", "-i", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/assets/default/music_00.mp3", "-filter_complex", "[1:a]volume=0.1,atrim=0.000:7.000,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.500,afade=t=out:st=5.500:d=1.5[music];[0:a]volume=1.0[clips];[clips][music]amix=inputs=2:duration=first:normalize=0[aout]", "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-ar", "48000", "-ac", "2", "-map_metadata", "-1", "-movflags", "+faststart", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/e9e07e62-aad0-4629-b2eb-c0e4eba7ebac.mp4"]}
+{"ts": "2026-12-23T03:19:58.929317Z", "level": "debug", "event": "subprocess_start", "command": "render", "campaign": "e2e", "stage": "probe", "argv": ["ffprobe", "-v", "error", "-print_format", "json", "-show_format", "-show_streams", "/tmp/pytest-of-runner/pytest-0/test_render_opens_a_text_cards0/work/e2e/out/e9e07e62-aad0-4629-b2eb-c0e4eba7ebac.mp4"]}
+{"ts": "2026-12-23T03:19:58.974770Z", "level": "info", "event": "render_ok", "command": "render", "campaign": "e2e", "item_id": "e9e07e62-aad0-4629-b2eb-c0e4eba7ebac", "duration_sec": 7.02, "size_mb": 0.35, "dimensions": "1080x1920"}
+{"ts": "2026-12-23T03:19:59.194419Z", "level": "info", "event": "item_rendered", "command": "render", "campaign": "e2e", "item_id": "e9e07e62-aad0-4629-b2eb-c0e4eba7ebac", "creative": "default", "lineup_id": null, "versions": 1}
+{"ts": "2026-12-23T03:19:59.197049Z", "level": "info", "event": "render_complete", "command": "render", "campaign": "e2e", "items": 3, "tag": "render-e2e-2026-12-23"}
+{"ts": "2026-12-23T03:19:59.197105Z", "level": "info", "event": "creative_runway", "command": "render", "campaign": "e2e", "creative": "default", "runway_days": 24.0, "ceiling": 72, "distinct_visuals": 9}
+=========================== short test summary info ============================
+FAILED tests/test_block_type.py::test_the_block_is_justified_whole_and_inside_the_column - AttributeError: 'Video' object has no attribute 'block_box'
+FAILED tests/test_block_type.py::test_block_is_off_until_seen_and_its_font_is_ours_to_ship - assert False
+ +  where False = all(<generator object test_block_is_off_until_seen_and_its_font_is_ours_to_ship.<locals>.<genexpr> at 0x7f3ca2cd8d60>)
+FAILED tests/test_breakdown.py::test_the_band_page_makes_one_a_night_and_it_is_never_cut - AssertionError: assert (1 == 1 and None)
+ +  where None = <built-in method get of dict object at 0x7f3ca2fdb440>('paused')
+ +    where <built-in method get of dict object at 0x7f3ca2fdb440> = {'campaign': 'cq_band', 'experiment': True, 'join': 20, 'per_night': 1, ...}.get
+FAILED tests/test_brick.py::test_frames_loop_and_words - AssertionError: assert ((np.int64(54) * 4) >= 250)
+ +  where np.int64(54) = <built-in method min of numpy.ndarray object at 0x7f3ca2cc3090>()
+ +    where <built-in method min of numpy.ndarray object at 0x7f3ca2cc3090> = array([ 54,  55,  56,  57,  58,  59,  60,  61,  62,  63,  64,  65,  66,\n        67,  72,  73,  74,  75,  76,  77,  78,...351, 352, 353, 354,\n       355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367,\n       368, 369, 370, 371]).min
+ +  and   4 = <module 'brick_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/brick_video.py'>.UP
+FAILED tests/test_caption_keywords.py::test_keyword_lines_never_name_a_subject_the_video_does_not_have[ascii_art] - AssertionError: ('ascii_art', 'cover_ascii-narcissus', ('ascii art', 'narcissus', 'december birth flower', 'creative coding'), 'letters', 'ascii')
+assert not <re.Match object; span=(0, 5), match='ascii'>
+ +  where <re.Match object; span=(0, 5), match='ascii'> = <function search at 0x7f3ceaa7e3e0>('(?<![a-z])ascii', 'ascii art narcissus december birth flower creative coding')
+ +    where <function search at 0x7f3ceaa7e3e0> = re.search
+FAILED tests/test_harmo.py::test_pendulums_swing_on_the_beat_and_run_down - AssertionError: assert np.float64(550.9142582373549) <= (500 * 1.01)
+ +  where 500 = <module 'harmo_video' from '/home/runner/work/ugc-factory/ugc-factory/studio/harmo_video.py'>.R
+FAILED tests/test_math_topics.py::test_the_page_makes_and_books_two_a_night_beside_the_3d_one - assert (1 == 2)
+FAILED tests/test_penletter.py::test_the_loop_closes - ImportError: cannot import name 'W' from 'ink' (/home/runner/work/ugc-factory/ugc-factory/studio/coverviz/ink.py)
+FAILED tests/test_text_cards.py::TestCaptionHook::test_render_opens_a_text_cards_caption_on_its_line - KeyError: 'hook_02.mp4'
