@@ -116,6 +116,8 @@ def pedestal(p, t, X=0.):
 
 def drink(p, t):
     s = S; p.P = BF; x = tip(t); d = t - s[14]; wob = lambda q: 560 + 34 * math.sin(q / 95. - t * 7) * ease(COUCH + 60, COUCH + 260, q) * ease(0, 160, x - q)
+    for i in range(9):                                              # everybody underneath would like some
+        q = COUCH + 250 + 125 * i; h = abs(math.sin(t * 8.2 + i * 1.7)); k = clamp(1.3 - abs(q - x) / 500); p.man(q, 880, 215, 1 if q < x else -1, up=70 * h * k, lean=5, arms=((158 + 12 * h, 176), (-150 + 60 * (1 - k), -172)), legs=((20 * h, -26 * h), (-20 * h, -40 * h)), wear=('tunic', 'robe', 'armor')[i % 3], hair=('plain', 'lady', 'helmet')[i % 3], cloth=(RED, BLACK)[i % 2], hd=dict(mouth=1.5, look=(.5, -1), brow=1, beard=1.0 * (i % 3 == 0)))
     # the couch and the one who owns the arm
     p.rect(COUCH - 330, 700, 420, 40, RED); p.poly([(COUCH - 340, 740), (COUCH + 110, 740), (COUCH + 110, 768), (COUCH - 340, 768)], BLACK); [p.poly([(COUCH + a - 14, 768), (COUCH + a + 14, 768), (COUCH + a + 9, 880), (COUCH + a - 9, 880)], BLACK) for a in (-310, 80)]
     for i in range(8): p.dot(COUCH - 312 + 54 * i, 720, 10, SLIP)
@@ -140,6 +142,8 @@ def sensible(p, t):
     s = S; d = t - s[14]; fr = front(t); p.P = BF if d < .1 else RF
     crest = lambda q: 775 - 30 * math.sin(q / 90. - t * 9) - 84 * math.exp(-((q - fr + 130) / 170.) ** 2)
     ride = ease(.12, .40, d); sx = SAGE + 20 + (fr - 170 - SAGE - 20) * ease(.25, .55, d) if d > 0 else SAGE + 20; sy = lerp(880, crest(sx) - 24, ride); ti = -12 * ride + 6 * math.sin(t * 8) * ride
+    for i in range(3):                                              # his pupils draw their own conclusions
+        q = SAGE + 270 + 150 * i + 420 * max(0, d - .05) ** 1.3; a = math.sin(t * 19 + i * 2) * (d > 0); P0 = p.P; p.P = BF if q > fr else RF; p.man(q, 880, 290, -1 if d < 0 else 1, lean=22 * (d > 0), legs=((52 * a, 52 * a - 30), (-52 * a, -52 * a - 30)) if d > 0 else ((6, 0), (-6, -8)), arms=((30, 150), (-20, 20)) if d < 0 else ((150, 170), (120, 160)), cloth=(RED, BLACK, RED)[i], hd=dict(mouth=2.2 * (d > 0), look=(0, -.6))) if q < 3330 else None; p.P = P0
     if d > 0 and fr < 5300:                                          # wine-dark sea
         xs = [CUP - 340 + i * 34 for i in range(int((fr - 60 - CUP + 340) / 34) + 1)]; top = [(q, crest(q)) for q in xs]; c = [(fr - 30, crest(fr - 60) + 6), (fr + 40, crest(fr - 60) + 40), (fr + 26, crest(fr - 60) + 96), (fr - 22, crest(fr - 60) + 84), (fr - 6, 800), (fr + 40, 880)]
         p.curve([(CUP - 340, 884)] + top + c + [(fr, 884)], WINE, SLIP, 7, True)
@@ -153,7 +157,7 @@ def sensible(p, t):
         with p.at(sx, sy + 16, ti): p.curve([(-120 - 250 * k, 0), (-100 - 200 * k, -20 - 48 * k), (100 + 200 * k, -20 - 48 * k), (130 + 270 * k, -44 * k), (100 + 200 * k, 20 + 48 * k), (-100 - 200 * k, 20 + 48 * k)], SLIP, BLACK, 6, True); p.word('SENSIBLE', 0, 0, 92, RED, 9 if t > s[16] - .03 else 0, 610, thick=.11)
     a = math.sin(t * 14); r = math.radians(ti); ky = 64 * ease(s[16] - .1, s[16] + .03, t)
     p.man(sx + math.sin(r) * 50, sy - ky, 520 - 150 * ride, -1 if d < .3 else 1, lean=(6 if d < .1 else -14 + 8 * a), hair='old', wear='robe', cloth=SLIP if p.P is RF else RED, arms=((100 + 24 * a, 165 + 12 * a), (-30, 40)) if d < .1 else ((118 + 26 * a, 150), (-118 + 26 * a, -150)), hands=('point' if d < .1 else None, None), hd=dict(beard=9.8, mouth=2.2 * abs(math.sin(t * 15)) if d < .1 else 2.4, brow=-.6 if d < .1 else 1.6, look=(.6, 0)))
-    if d > 0: p.big('#$@!', max(CUP + 330, min(sx - 40, SAGE + 260)), 180, 210, d, 640, RED if p.P is BF else CLAY, each=lambda i, n: (0, 14 * math.sin(t * 16 + i * 2), 9 * math.sin(t * 13 + i * 2), 1)) if t < s[15] + .02 else p.word('BEING', sx - 20, 88, 100, SLIP, t - s[15])
+    if d > 0: p.big('#$@!', max(CUP + 330, min(sx - 40, SAGE + 260)), 180, 210, d, 640, RED if p.P is BF else SLIP, each=lambda i, n: (0, 14 * math.sin(t * 16 + i * 2), 9 * math.sin(t * 13 + i * 2), 1)) if t < s[15] + .02 else p.word('BEING', sx - 20, 88, 100, SLIP, t - s[15])
 
 
 def slam(p, t):
@@ -191,7 +195,7 @@ def fried(p, t):
         p.curve([(q - w, 884), (q - w * .9, 884 - hh * .4), (q + sw, 884 - hh), (q + w * .8, 884 - hh * .45), (q + w, 884)], RED, CLAY, 5, True); p.curve([(q - w * .4, 884), (q + sw * .5, 884 - hh * .55), (q + w * .4, 884)], CLAY, None, 0, True)
     body = lambda: dylan(p, 0, 0, 470, 1, lean=-10, legs=((82, 60), (70, 88)), arms=((120 + 30 * math.sin(t * 19), 160), (-110 - 30 * math.sin(t * 17), -150)), hd=dict(mouth=2.2, brow=1.5, look=(math.cos(t * 9) * .6, math.sin(t * 9)), rot=10 * math.sin(t * 16)))
     if toss < 1:
-        with p.at(X - 40 + 14 * math.sin(t * 31) * (toss <= 0), py - 34 + 300 * fl, 720 * toss - 0, 1 - .15 * toss if toss < .55 else .85): (body() if toss < .55 else carrot(p, 0, 40, 200, 0, t, 0))
+        with p.at(X - 40 + 14 * math.sin(t * 31) * (toss <= 0), py - 34 + 360 * fl, 720 * toss - 0, 1 - .15 * toss if toss < .55 else .85): (body() if toss < .55 else carrot(p, 0, 40, 200, 0, t, 0))
     else:
         carrot(p, X - 20, py - 92 - 60 * abs(ring(d, 16, 5)), 200, 9 * math.sin(t * 9), t, d)
         for i, qx in enumerate((-215, 205)):                       # the others in the pan say hello
@@ -248,7 +252,7 @@ def city(p, t):
         q = X - 480 + 120 * i; hh = (300 + 230 * h01(i * 7 + 2)) * pop(d + .12 - .02 * i, 16, 8); w = 104; y = 884 - hh; p.poly([(q - w / 2, 886), (q - w / 2, y), (q + w / 2, y), (q + w / 2, 886)], CLAY if i % 2 else (168, 76, 34), BLACK, 5, wob=.4); p.poly([(q - w * .6, y), (q, y - 46), (q + w * .6, y)], CLAY, BLACK, 5)
         for a in range(3):
             for b in range(int(max(0, hh) / 48)): p.rect(q - 36 + 27 * a, y + 18 + 48 * b, 16, 26, SLIP if h01(i * 31 + a * 7 + b * 3 + int(t * 3 + h01(b + a)) * 5) > .45 else BLACK)
-    if t < s[37] + .25: p.big('NYC', X, 330 + 520 * inn(s[37], s[37] + .25, t) + 420 * (1 - pop(d, 15, 9)), 350, 9 if d > -.05 else 0, 720, SLIP, stag=0, each=lambda i, n: (0, -26 * abs(math.sin(d * 9 + i)), 0, 1))
+    if t < s[37] + .08: p.big('NYC', X, 330 + 620 * inn(s[37] - .16, s[37] + .08, t) + 420 * (1 - pop(d, 15, 9)), 350, 9 if d > -.05 else 0, 720, SLIP, stag=0, each=lambda i, n: (0, -26 * abs(math.sin(d * 9 + i)), 0, 1))
     u = t - s[37]
     if u > -.05:                                                    # the lady who cannot say it
         k = pop(u + .05, 15, 8); m = clamp(e / .15); a = math.sin(t * 23)
@@ -280,7 +284,7 @@ def thinking(p, t):
     p.curve([(Z - 300, 890), (Z - 250, 790), (Z - 90, 740), (Z + 60, 745), (Z + 210, 800), (Z + 270, 890)], RED, BLACK, 6, True); [p.line([(Z - 230 + 70 * i, 800), (Z - 260 + 90 * i, 884)], CLAY, 5) for i in range(7)]
     with p.at(Z - 20, 770, 0, 1 + .10 * ring(d, 26, 8), 1 - .16 * ring(d, 26, 8)): p.head(0, 0, 350, hair='old', look=(.2, -1.2 if d > 0 else math.sin(t * 4) * .4), mouth=1.4 * jaw, brow=1.8 if d > 0 else -.4 + .5 * math.sin(t * 5), beard=1.9 if t < s[44] - .02 else .7, rot=2 * math.sin(t * 6))
     if d > 0: p.line([(Z - 130, 508), (Z - 96, 478), (Z - 70, 516), (Z - 36, 470), (Z - 8, 512), (Z + 24, 474), (Z + 52, 500)], CLAY, 9); [p.poly([(Z - 40 + v * d * 900 + a, 420 - (900 - 560 * v * v) * d + 1700 * d * d + b) for a, b in ((-18, 10), (4, -16), (20, 12))], SLIP, BLACK, 3) for v in (-.9, -.45, .1, .5, .9)] if d < .8 else None; puff(p, Z - 30, top, d, 210, 13)
-    p.big('INEVITABLY', X + 10, 150, 150, t - s[39], 800, SLIP, stag=.075, each=lambda i, n: (0, 16 * math.sin(t * 9 - i * .8), 7 * math.sin(t * 9 - i * .8), 1)) if t < s[40] + .3 else None
+    p.big('INEVITABLY', X + 10, 150, 150, t - s[39], 800, SLIP, stag=.075, each=lambda i, n: (0, 16 * math.sin(t * 9 - i * .8), 7 * math.sin(t * 9 - i * .8), 1)) if t < s[40] + .10 else None
     if t < s[44] - .03: p.word("YOU'RE THINKIN' OF" if t > s[42] else "YOU'RE THINKIN'" if t > s[41] else "YOU'RE", Z - 10, 78, 66, None, 9 if t > s[41] else t - s[40], 720 if t > s[42] else None, stag=.0); p.big('ME', Z - 262, 262, 215, t - s[43], 300, RED, each=lambda i, n: (0, 12 * math.sin(t * 14 + i * 2), 0, 1))
 
 
