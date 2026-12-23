@@ -59,7 +59,7 @@ def test_it_is_live_in_races_slot_and_has_its_words():
     with open(os.path.join(REPO, 'studio', 'nightly.yaml'), encoding='utf-8') as fh: t = [t for t in yaml.safe_load(fh)['targets'] if t['style'] == 'mazedash']
     assert len(t) == 1 and t[0]['campaign'] == 'algo_races' and t[0]['per_night'] == 1 and not t[0].get('paused')
     with open(os.path.join(REPO, 'campaigns', 'algo_races', 'config.yaml'), encoding='utf-8') as fh: c = yaml.safe_load(fh)
-    q = c['selection']['style_quota']; assert q['mazedash'] == 1 and 'race' not in q and sum(q.values()) == c['posting']['posts_per_day'] == 8
+    q = c['selection']['style_quota']; assert q['mazedash'] == 1 and 'race' not in q and sum(q.values()) == c['posting']['posts_per_day'] == 9  # 2026-12-23 experiments: race2 2
     with open(os.path.join(REPO, 'campaigns', 'algo_races', 'captions', 'mazedash.txt'), encoding='utf-8') as fh: blocks = [b for b in fh.read().split('\n---\n') if b.strip()]
     assert len(blocks) >= 6 and all('{name}' in b and '@close__quarters' in b for b in blocks)
     assert not re.search(r'\b(comment|tag a|like if|follow for)\b', ' '.join(blocks), re.I)
