@@ -3634,6 +3634,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_sides_91109.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "sides",
+   "seed": 91109,
+   "window": [
+    76.11,
+    89.14
+   ],
+   "plan": {
+    "caption": "Silver and Gold: pick a side.",
+    "window": [
+     70.97,
+     99.33
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      64
+     ],
+     [
+      "left",
+      64,
+      196
+     ],
+     [
+      "right",
+      196,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      458
+     ],
+     [
+      "swap1",
+      458,
+      523
+     ],
+     [
+      "count",
+      523,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "stems",
+    "lift_db": {
+     "drums": 10.0,
+     "bass": -0.3
+    }
+   },
+   "knobs": {
+    "skin": "garage",
+    "palette": "mint",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.7,
+    "bass": 0.82,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -3945,10 +4029,9 @@
     "sprouts"
    ],
    "palette": [
-    "candy",
-    "ember",
-    "royal",
-    "siren"
+    "dusk",
+    "mint",
+    "sodium"
    ],
    "egg": [
     "right",
