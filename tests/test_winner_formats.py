@@ -62,3 +62,15 @@ def test_end_card_leaves_short_loops_and_these_pages_alone():
     src = _rd('studio', 'nightly.py'); own = src[src.index('OWN_CREDIT = {'):].split('}')[0]
     for style in ('illusion', 'measure', 'satisfy', 'cane', 'hollow', 'spinodd'): assert "'%s'" % style in own
     assert 'd >= END_CARD_MIN' in src
+
+
+def test_a_target_can_lean_one_style_to_its_songs_and_the_answers_stay_uncovered():
+    import re
+    ts = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t.get('songs')]
+    assert {t['style'] for t in ts} >= {'stare', 'hue'}
+    for t in ts:
+        have = {c['name'] for c in yaml.safe_load(_rd('campaigns', t['campaign'], 'config.yaml'))['creatives']}
+        assert set(t['songs']) <= have and all(float(w) > 0 for w in t['songs'].values())
+    src = _rd('studio', 'nightly.py'); assert "(t.get('songs') or {})" in src
+    more = re.search(r'OWN_CREDIT \|= \{([^}]*)\}', src).group(1)
+    for style in ('stopit', 'fluid', 'sandart', 'tinycode', 'physics'): assert "'%s'" % style in more

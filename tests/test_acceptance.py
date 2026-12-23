@@ -377,7 +377,8 @@ class TestShippedWorkflows:
     def test_render_commits_nightly_to_keep_cron_alive(self) -> None:
         """SPEC §12 — GitHub disables cron after 60 days with no commits."""
         text = self._wf("render.yml")
-        assert "git commit" in text and "git push" in text
+        assert "git commit" in text and "bash scripts/push_retry.sh" in text
+        assert "git push" in (REPO_ROOT / "scripts" / "push_retry.sh").read_text(encoding="utf-8")
 
     def test_campaign_matrices_are_discovered_not_hardcoded(self) -> None:
         """A hardcoded matrix means a new campaign silently never runs.
@@ -389,7 +390,14 @@ class TestShippedWorkflows:
         """
         import yaml
 
-        for name in ("render.yml", "topup.yml", "preflight.yml", "cleanup.yml",
+        # preflight goes through the discovered campaigns in one job instead of a matrix (2026-12-22)
+        config = yaml.safe_load(self._wf("preflight.yml"))["jobs"]["config"]
+        assert config["needs"] == "discover" and any(
+            "needs.discover.outputs.campaigns" in str((step.get("env") or {}).get("CAMPAIGNS"))
+            for step in config["steps"]
+        )
+
+        for name in ("render.yml", "topup.yml", "cleanup.yml",
                      "metrics.yml", "diagnose.yml"):
             doc = yaml.safe_load(self._wf(name))
             jobs = doc["jobs"]
