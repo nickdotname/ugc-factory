@@ -1,0 +1,52 @@
+# Samples of the medium style (studio/medium_video.py) for review. Runs only on pushes to psy-media-try; results go to the branch medium-out.
+# studio/media/try.json: a list of {name, song, seed, window, knobs, frames (a sheet) or none (the video), draft}.
+name: medium-try
+on:
+  push:
+    branches: [psy-media-try]
+permissions:
+  contents: write
+concurrency: medium-try
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.l.outputs.jobs }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio/media, fetch-depth: 1}
+      - id: l
+        run: echo "jobs=$(python3 -c 'import json;print(json.dumps(json.load(open("studio/media/try.json"))))')" >> "$GITHUB_OUTPUT"
+  make:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: {job: "${{ fromJson(needs.list.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
+      - name: make
+        env: {JOB: "${{ toJson(matrix.job) }}"}
+        run: |
+          mkdir -p out; python - <<'P' 2>&1 | tee out/log.txt
+          import json, os, subprocess, sys, time
+          j = json.loads(os.environ['JOB']); e = dict(os.environ, CQ_WINDOW=j['window'], CQ_KNOBS=json.dumps(j['knobs']), CQ_DRAFT=str(j.get('draft', 1))); a = time.time()
+          o = 'out/%s.%s' % (j['name'], 'png' if j.get('frames') else 'mp4'); c = [sys.executable, '-u', 'studio/medium_video.py', 'studio/songs/' + j['song'], str(j['seed']), o] + (['--frames', j['frames']] if j.get('frames') else [])
+          r = subprocess.run(c, env=e).returncode; print(j['name'], 'exit', r, round(time.time() - a), 's', os.cpu_count(), 'cpus')
+          P
+          mv out/log.txt "out/${{ matrix.job.name }}.txt"
+      - name: publish to medium-out
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for k in 1 2 3 4 5 6; do rm -rf "$RUNNER_TEMP/o"
+            git clone -q --depth 1 --branch medium-out "$url" "$RUNNER_TEMP/o" || { mkdir "$RUNNER_TEMP/o"; git -C "$RUNNER_TEMP/o" init -q -b medium-out; git -C "$RUNNER_TEMP/o" remote add origin "$url"; }
+            cp -r out/. "$RUNNER_TEMP/o/"; git -C "$RUNNER_TEMP/o" add -A; git -C "$RUNNER_TEMP/o" commit -qm "medium samples"; git -C "$RUNNER_TEMP/o" push -q origin medium-out && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1

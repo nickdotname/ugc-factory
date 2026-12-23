@@ -11,9 +11,9 @@ def _rd(*p):
     with open(os.path.join(REPO, *p), encoding='utf-8') as f: return f.read()
 
 
-def test_wired_paused_and_captioned():
+def test_wired_live_and_captioned():
     n = _rd('studio', 'nightly.py'); assert "VISUAL['tale'] = 'tale_video.py'" in n and "tale='story'" in n and "'tale': 45" in n
-    mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'tale']; assert [t['campaign'] for t in mine] == ['psy_station'] and mine[0]['paused'] is True
+    mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'tale']; assert [t['campaign'] for t in mine] == ['psy_station'] and not mine[0].get('paused')
     for name in ['tale'] + ['tale-' + s for s in SC.NAMES]:
         blocks = _rd('campaigns', 'psy_station', 'captions', name + '.txt').strip().split('\n---\n'); assert len(blocks) >= 4
         for b in blocks: hook, credit = b.strip().split('\n'); assert credit.startswith('\U0001f3a7 {name} \u2013 @close__quarters #')
