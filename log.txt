@@ -1,35 +1,47 @@
-hifi: full-ride 39.2-65.6 s separated, -18.4 dB left over
+hifi: hair-of-the-dog 39.5-65.2 s separated, -24.1 dB left over
 {
- "split left over dB": -17.3,
+ "split left over dB": -16.7,
  "loudness against the song, by section dB": [
   [
    "two",
-   -3.11
+   -0.52
   ],
   [
-   "few",
-   -3.12
+   "dark",
+   -4.52
   ],
   [
-   "two",
-   -3.11
+   "there",
+   -0.55
+  ],
+  [
+   "dark",
+   -4.52
+  ],
+  [
+   "there",
+   -0.52
+  ],
+  [
+   "dark",
+   -4.52
+  ],
+  [
+   "there",
+   -0.51
   ],
   [
    "all",
-   -3.11
+   -0.57
   ],
   [
-   "two",
-   -3.1
-  ],
-  [
-   "orbit",
-   -3.11
+   "dark",
+   -4.52
   ]
  ],
  "LUFS, peak": [
-  -11.6,
-  -1.6
+  -12.0,
+  -1.5
  ],
  "speakers": [
   [
@@ -37,238 +49,145 @@ hifi: full-ride 39.2-65.6 s separated, -18.4 dB left over
    2
   ],
   [
-   "few",
-   9
+   "dark",
+   20
   ],
   [
-   "two",
-   2
+   "there",
+   20
+  ],
+  [
+   "dark",
+   20
+  ],
+  [
+   "there",
+   20
+  ],
+  [
+   "dark",
+   20
+  ],
+  [
+   "there",
+   20
   ],
   [
    "all",
    20
   ],
   [
-   "two",
-   2
-  ],
-  [
-   "orbit",
+   "dark",
    20
   ]
  ],
  "folded to mono, dB lost: ours, the master": {
   "60-150": [
-   -0.4,
-   -0.0
-  ],
-  "150-400": [
-   -1.3,
+   -0.3,
    -0.1
   ],
+  "150-400": [
+   -1.7,
+   -0.3
+  ],
   "400-1500": [
-   -3.6,
-   -0.7
+   -4.2,
+   -0.5
   ],
   "1500-6000": [
-   -2.2,
+   -2.5,
    -0.3
   ],
   "6000-14000": [
-   -2.4,
+   -2.6,
    -0.1
   ]
  },
  "how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)": [
   [
    "two",
-   0.5
+   0.4
   ],
   [
-   "few",
+   "dark",
+   7.9
+  ],
+  [
+   "there",
+   5.2
+  ],
+  [
+   "dark",
+   4.3
+  ],
+  [
+   "there",
+   5.9
+  ],
+  [
+   "dark",
+   7.0
+  ],
+  [
+   "there",
+   6.3
+  ],
+  [
+   "all",
    5.6
   ],
   [
-   "two",
-   0.3
-  ],
-  [
-   "all",
-   4.6
-  ],
-  [
-   "two",
-   0.6
-  ],
-  [
-   "orbit",
-   3.9
+   "dark",
+   13.5
   ]
  ],
  "left-right correlation": [
   [
    "two",
-   0.9
+   0.94
   ],
   [
-   "few",
-   0.35
+   "dark",
+   0.7
   ],
   [
-   "two",
-   0.84
+   "there",
+   0.47
+  ],
+  [
+   "dark",
+   0.95
+  ],
+  [
+   "there",
+   0.57
+  ],
+  [
+   "dark",
+   0.75
+  ],
+  [
+   "there",
+   0.42
   ],
   [
    "all",
-   0.26
+   0.44
   ],
   [
-   "two",
-   0.87
-  ],
-  [
-   "orbit",
-   0.51
+   "dark",
+   0.86
   ]
  ]
 }
-done /tmp/o/count.mp4 {'game': 'count', 'look': 'postcard', 'duo': 'santa'} 24.5 s
+done /tmp/o/point.mp4 {'game': 'point', 'look': 'nightswim', 'duo': 'santa'} 23.7 s
 
-real	12m48.382s
-user	42m13.773s
-sys	0m39.846s
-frames 733 mean luma 132, first 98
-mean change/frame 10.75; still frames(<.3): 0; quietest second 2.73
-largest share of the picture over 3 flashes in any second: 19.4% (limit 25%)
-whole picture: flashes 4.0
-worst seconds [(np.float64(19.4), 22.666666666666668, [15.0, 5.0]), (np.float64(19.4), 22.5, [15.0, 6.0]), (np.float64(18.1), 22.833333333333332, [13.0, 5.0]), (np.float64(17.4), 22.333333333333332, [15.0, 5.0]), (np.float64(16.0), 22.166666666666668, [15.0, 6.0]), (np.float64(16.0), 21.333333333333332, [15.0, 8.0]), (np.float64(16.0), 21.166666666666668, [14.0, 8.0]), (np.float64(14.2), 21.666666666666668, [15.0, 8.0])]
-share by window [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(1.7), np.float64(4.5), np.float64(2.1), np.float64(3.1), np.float64(1.0), np.float64(1.7), np.float64(1.7), np.float64(0.7), np.float64(0.0), np.float64(2.1), np.float64(1.7), np.float64(2.1), np.float64(3.8), np.float64(8.7), np.float64(8.0), np.float64(9.0), np.float64(7.6), np.float64(6.6), np.float64(11.5), np.float64(0.7), np.float64(0.0), np.float64(0.3), np.float64(3.5), np.float64(5.2), np.float64(2.4), np.float64(3.8), np.float64(8.0), np.float64(11.5), np.float64(4.9), np.float64(2.4), np.float64(2.8), np.float64(1.4), np.float64(0.3), np.float64(0.3), np.float64(2.8), np.float64(1.4), np.float64(3.1), np.float64(12.2), np.float64(14.2), np.float64(12.8), np.float64(19.4), np.float64(13.2)]
-hifi: talk 39.7-69.2 s separated, -22.6 dB left over
-{
- "split left over dB": -13.8,
- "loudness against the song, by section dB": [
-  [
-   "two",
-   -3.41
-  ],
-  [
-   "walk",
-   -3.4
-  ],
-  [
-   "walk2",
-   -3.4
-  ],
-  [
-   "two",
-   -3.4
-  ],
-  [
-   "orbit",
-   -3.41
-  ]
- ],
- "LUFS, peak": [
-  -11.5,
-  -1.6
- ],
- "speakers": [
-  [
-   "two",
-   2
-  ],
-  [
-   "walk",
-   3
-  ],
-  [
-   "walk2",
-   6
-  ],
-  [
-   "two",
-   2
-  ],
-  [
-   "orbit",
-   19
-  ]
- ],
- "folded to mono, dB lost: ours, the master": {
-  "60-150": [
-   -0.2,
-   -0.0
-  ],
-  "150-400": [
-   -1.0,
-   -1.5
-  ],
-  "400-1500": [
-   -3.3,
-   -0.8
-  ],
-  "1500-6000": [
-   -2.0,
-   -0.5
-  ],
-  "6000-14000": [
-   -2.4,
-   -0.2
-  ]
- },
- "how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)": [
-  [
-   "two",
-   0.8
-  ],
-  [
-   "walk",
-   1.9
-  ],
-  [
-   "walk2",
-   3.3
-  ],
-  [
-   "two",
-   1.2
-  ],
-  [
-   "orbit",
-   5.2
-  ]
- ],
- "left-right correlation": [
-  [
-   "two",
-   0.89
-  ],
-  [
-   "walk",
-   0.63
-  ],
-  [
-   "walk2",
-   0.48
-  ],
-  [
-   "two",
-   0.89
-  ],
-  [
-   "orbit",
-   0.26
-  ]
- ]
-}
-done /tmp/o/circle.mp4 {'game': 'circle', 'look': 'roadtrip', 'duo': 'elf'} 27.5 s
-
-real	12m4.489s
-user	39m47.730s
-sys	0m44.484s
-frames 826 mean luma 133, first 93
-mean change/frame 7.99; still frames(<.3): 0; quietest second 2.72
-largest share of the picture over 3 flashes in any second: 16.0% (limit 25%)
-whole picture: flashes 3.0
-worst seconds [(np.float64(16.0), 24.666666666666668, [17.0, 6.0]), (np.float64(16.0), 24.5, [16.0, 6.0]), (np.float64(12.8), 25.166666666666668, [15.0, 6.0]), (np.float64(12.5), 25.0, [15.0, 5.0]), (np.float64(12.5), 24.333333333333332, [16.0, 6.0]), (np.float64(12.2), 20.5, [15.0, 5.0]), (np.float64(11.5), 20.333333333333332, [14.0, 5.0]), (np.float64(11.1), 25.333333333333332, [14.0, 6.0])]
-share by window [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.3), np.float64(0.0), np.float64(0.7), np.float64(0.3), np.float64(0.3), np.float64(0.0), np.float64(0.0), np.float64(1.0), np.float64(1.0), np.float64(0.0), np.float64(0.3), np.float64(0.0), np.float64(1.4), np.float64(1.0), np.float64(0.3), np.float64(0.0), np.float64(0.0), np.float64(1.4), np.float64(1.7), np.float64(4.5), np.float64(2.4), np.float64(2.1), np.float64(0.3), np.float64(1.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(4.5), np.float64(4.9), np.float64(5.2), np.float64(6.6), np.float64(3.8), np.float64(7.3), np.float64(12.2), np.float64(6.9), np.float64(3.1), np.float64(0.7), np.float64(0.7), np.float64(2.8), np.float64(6.6), np.float64(5.6), np.float64(16.0), np.float64(12.5), np.float64(10.8), np.float64(2.8), np.float64(2.8)]
+real	11m14.610s
+user	35m59.274s
+sys	0m38.399s
+frames 709 mean luma 67, first 94
+mean change/frame 9.69; still frames(<.3): 0; quietest second 4.24
+largest share of the picture over 3 flashes in any second: 13.9% (limit 25%)
+whole picture: flashes 3.5
+worst seconds [(np.float64(13.9), 19.333333333333332, [14.0, 6.0]), (np.float64(13.9), 19.166666666666668, [13.0, 6.0]), (np.float64(13.9), 18.833333333333332, [12.0, 7.0]), (np.float64(13.2), 19.5, [13.0, 5.0]), (np.float64(12.5), 19.0, [13.0, 6.0]), (np.float64(11.8), 5.166666666666667, [14.0, 5.0]), (np.float64(10.1), 18.666666666666668, [10.0, 7.0]), (np.float64(10.1), 16.666666666666668, [15.0, 6.0])]
+share by window [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.3), np.float64(9.7), np.float64(6.6), np.float64(2.4), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(2.4), np.float64(4.5), np.float64(6.2), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(5.2), np.float64(5.2), np.float64(5.2), np.float64(8.0), np.float64(7.3), np.float64(2.1), np.float64(5.6), np.float64(7.6), np.float64(12.5), np.float64(13.2), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
