@@ -1096,6 +1096,8 @@ explanation.
   normal person turns it over, the last line changes what the first one meant. trip.html stages the plot by name (`PLOT`): the drawing in her hand (gone), a second him at
   the desk or the table (attendance, selfmodel), heads that spin faster after the lie (gravy), a tenant on the couch (haunted). The cut follows the lines: whoever
   speaks is on screen (`talk`), nobody else looks up. `after`: still / calm. All eight lines must fit (tests/test_trip_plot.py): a line left out breaks the chain.
+  **A last shot has the room in it** (2026-12-23): `pews` (from the back, everybody in frame, a dusk sky over the walls) ends eulogy, hymn, replay, question14 and program,
+  which ended on one body against an empty sky; the man on the couch (haunted) is seen with the living room behind him. No story counts or names a body's weight (tests/test_blox.py).
 - **spirit `CUT`** (scripts.py): 26 scripts are out of the draw, seminars where nothing happens to anybody; delete a name to offer it again. `rabbit` is a plot now
   (The Last Word): event `past` (the hole, and the two of them ten minutes ago), drawing `climb`, and the last line is the first, so it loops.
 - **blox**, restaged 2026-12-22: `words` and `cloud` ended on a moral and now end on a line that turns the start round; `chalk`, `bro`, `no`, `hello` show the rule on frame 0.
