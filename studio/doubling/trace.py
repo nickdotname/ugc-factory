@@ -59,8 +59,10 @@ def _hit(ox, oy, oz, dx, dy, dz, B, Bk, S, C, city, cell, cx0, cy0, eps, near, p
     """(how far, what: 0 nothing, 1 box, 2 ball, 3 can, 4 flats; which; face). near: any hit will do (a shadow)."""
     best, what, who, face = 1e18, 0, 0, 0
     for i in range(B.shape[0]):
+        px_, py, pz = ox - B[i, 0], oy - B[i, 1], oz - B[i, 2]; b = px_ * dx + py * dy + pz * dz
+        if (px_ - b * dx) ** 2 + (py - b * dy) ** 2 + (pz - b * dz) ** 2 > 1.001 * (B[i, 12] ** 2 + B[i, 13] ** 2 + B[i, 14] ** 2): continue      # it misses the ball round the box
         t, f = _box(B, i, ox, oy, oz, dx, dy, dz)
-        if Bk[i] == COINS and eps < t < best and (0 < px * t < COIN / 2.2 or px == 0 and B[i, 12] < .16): t, f = _coins(B, i, ox, oy, oz, dx, dy, dz, t, f)      # near enough to see between the columns
+        if Bk[i] == COINS and eps < t < best and (0 < px * t < COIN / 2.2 * abs(dx * B[i, 3 + 3 * f] + dy * B[i, 4 + 3 * f] + dz * B[i, 5 + 3 * f]) or px == 0 and B[i, 12] < .16): t, f = _coins(B, i, ox, oy, oz, dx, dy, dz, t, f)      # near enough to see between the columns
         if eps < t < best:
             best, what, who, face = t, 1, i, f
             if near: return best, what, who, face
@@ -185,9 +187,9 @@ def _seen(ox, oy, oz, dx, dy, dz, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, 
                 else:
                     e = min(1 - abs(L0 if face else L1), 1 - abs(L2 if face == 1 else L1 if face == 2 else L2)); c0 *= .92; c1 *= .92; c2 *= .92
             elif Bk[who] == COINS:                                                  # copper: every coin its own tone, its rim, the gap under it
-                x0, y0, z0 = B[who, 0] - B[who, 12], B[who, 1] - B[who, 13], B[who, 2] - B[who, 14]; f_ = t * px; near = min(1.0, max(0.0, COIN / 3.2 / f_ - 1)) if face != 3 else 1.0; p_, q_, k_ = math.floor((x - x0) / COIN), math.floor((y - y0) / COIN), math.floor((z - z0) / COIN_H)
+                x0, y0, z0 = B[who, 0] - B[who, 12], B[who, 1] - B[who, 13], B[who, 2] - B[who, 14]; f_ = t * px; g0 = f_ / max(.05, abs(dx * nx + dy * ny + dz * nz)) if face != 3 else f_; near = min(1.0, max(0.0, COIN / 3.2 / g0 - 1)) if face != 3 else 1.0; p_, q_, k_ = math.floor((x - x0) / COIN), math.floor((y - y0) / COIN), math.floor((z - z0) / COIN_H)
                 if face == 2: k_ = 99.0
-                h_ = math.sin(p_ * 12.9898 + q_ * 78.233 + k_ * 37.719) * 43758.5453; h_ -= math.floor(h_); w_ = min(1.0, COIN_H * 1.4 / f_) if face != 2 else min(1.0, COIN / f_ / 2); g_ = 1 + .55 * w_ * (h_ - .62); old = w_ * (1.0 if h_ > .82 else 0.0)
+                h_ = math.sin(p_ * 12.9898 + q_ * 78.233 + k_ * 37.719) * 43758.5453; h_ -= math.floor(h_); w_ = min(1.0, COIN_H * 1.4 / f_) * min(1.0, COIN / g0 / 2) if face != 2 else min(1.0, COIN / g0 / 2); g_ = 1 + .55 * w_ * (h_ - .62); old = w_ * (1.0 if h_ > .82 else 0.0)
                 e_ = math.sin(math.floor((x + 1.1 * y) / .152) * 7.1 + math.floor(z / .152) * 23.7) * 9341.7; e_ -= math.floor(e_); g_ *= 1 + .16 * (e_ - .5)
                 if face == 3:
                     gx, gy = x - x0 - (p_ + .5) * COIN, y - y0 - (q_ + .5) * COIN; nx, ny, nz = gx / (COIN / 2), gy / (COIN / 2), 0.0; q = 1 / math.sqrt(nx * nx + ny * ny + 1e-12); nx *= q; ny *= q
