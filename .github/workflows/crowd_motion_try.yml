@@ -1,0 +1,33 @@
+# Samples of the crowd games, on pushes to crowd-motion-try only; results are added to branch crowd-motion-out.
+name: crowd-motion-try
+on:
+  push:
+    branches: [crowd-motion-try]
+permissions:
+  contents: write
+concurrency: {group: crowd-motion-try, cancel-in-progress: false}
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/.sep-models, key: sep-htdemucs_ft-v1}
+      - name: install
+        run: |
+          (sudo timeout 90 apt-get update -qq && sudo timeout 150 apt-get install -y -qq ffmpeg libcairo2) >/dev/null
+          pip install -q -r studio/requirements.txt
+          python -m venv "$HOME/.sep"; "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"; mkdir -p "$HOME/.sep-models"
+      - name: draw
+        run: |
+          export CQ_SEPARATOR=$HOME/.sep/bin/audio-separator CQ_SEP_MODELS=$HOME/.sep-models; mkdir -p out; bash sonic_try.sh 2>&1 | tee out/log.txt
+      - name: publish
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          U="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"; O="$RUNNER_TEMP/o"
+          git clone -q --depth 1 --branch crowd-motion-out "$U" "$O" || { git init -q -b crowd-motion-out "$O"; git -C "$O" remote add origin "$U"; }
+          cp out/* "$O/"; cd "$O"; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "crowd games samples" && git push -q origin crowd-motion-out
