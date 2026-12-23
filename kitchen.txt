@@ -4,4 +4,4 @@
 270 / 443
 360 / 443
 done out/kitchen.mp4 {'scene': 'kitchen', 'paper': 'harvest'}
-kitchen exit 0 491 s 4 cpus
+kitchen exit 0 451 s 4 cpus
