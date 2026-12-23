@@ -1,0 +1,28 @@
+# One render of the bakery verse for review; only on the gag-bakery-try branch. The film goes to the gag-bakery-out branch.
+name: gag-bakery-try
+on:
+  push:
+    branches: [gag-bakery-try]
+permissions:
+  contents: write
+concurrency:
+  group: gag-bakery-try
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - run: |
+          nproc; free -m; mkdir -p out
+          /usr/bin/time -v env CQ_GAG_VERSE=bakery python studio/gags_video.py studio/songs/fixation 1 out/bakery.mp4 2>&1 | tee out/log.txt
+          test -s out/bakery.mp4
+      - run: |
+          cd out && git init -q -b gag-bakery-out && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "bakery render"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gag-bakery-out
