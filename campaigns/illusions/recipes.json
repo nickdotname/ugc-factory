@@ -7779,6 +7779,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_hollow_665883.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "hollow",
+   "seed": 665883,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "t0": 29.536,
+    "t1": 46.902,
+    "turns": 4,
+    "turn_s": 4.342,
+    "s_per_frame": 1.0,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "porcelain",
+    "way": "left",
+    "ask": "watch",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
