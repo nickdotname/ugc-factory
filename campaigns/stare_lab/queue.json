@@ -156,9 +156,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bc2cb722-3820-4fc6-adaf-4fde7aa74f76",
           "last_error": null,
           "scheduled_for": "2026-12-24T14:27:00-05:00"
         }
@@ -167,7 +167,7 @@
         "instagram": "knowing it's the same colour doesn't switch it off\n🎧 Myth of Sisyphus – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nstream Myth of Sisyphus: link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
