@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **zoom.into.art gets a lyric film that stages itself** (`lyricmat`, paused): it takes the film slot when no hand-made film is left; only verses whose words Dylan has checked. New in the engine: `selection.stand_in`, `stands_in_for` on a target. [[styles]]
 - 2026-12-23 (06:50, Dylan gave the real words): Subway Maintenance 54.7-69.9 s corrected in lines.json ("next date", "main show", "while you're just tryna get laid", "talking out of nothing", "dumps while I'm", "head so good she cause a") and in punchlines.json. **Every lines.json is a machine transcription until the band has read it**: ask before a line is built into a film.
 - 2026-12-23 (06:25, Dylan: "Yes all do this is good"): **live**: the many-materials film (Myth of Sisyphus) on @zoom.into.art, posted once; `spots` (one song from three places) on sonic.dancer in the slot of `places`. A nightly lyric format from the same materials (`lyricmat`) is being built.
 - 2026-12-23 (06:12, Dylan: "Yes all great! Keep it going"): **live**: dominoes and pond (math.explainer `doubling`, four questions in turn) and the aliens (`insides`, retro.vibes.arcade, posted once; the page's eight styles take turns for its seven posts).

@@ -149,7 +149,7 @@ class Stage:
             elif c == 'spin': a[0], b[0] = sg * Y * 1.15, -sg * Y * 1.15; b[4] = sg * 10
             elif c == 'dutch': a[4], b[4] = -13 * sg, 13 * sg
             elif c == 'chase': a[2], b[2] = 6.6, 4.4
-            if s.camera_name == 'crane' and c == 'swing': a[1], b[1] = (30, 2) if sh.i % 2 else (0, 30)
+            if s.camera_name == 'crane' and c == 'swing': a[1], b[1] = (28, 2) if sh.i % 2 else (0, 28)
             if sh.wname == 'stage': a[1], b[1] = clamp(a[1], 0, 26), clamp(b[1], 0, 26)
             if sh.wname == 'hall': a[1], b[1] = clamp(a[1], 0, 14), clamp(b[1], 0, 14); a[2], b[2] = min(a[2], 5.4), min(b[2], 5.2)
             if any(ZONE[p['m']] in ('front', 'hand') for p in sh.props): a[2], b[2] = max(a[2], 4.9), max(b[2], 4.9)
@@ -160,6 +160,7 @@ class Stage:
         K = s.K; D = s.DUR; per = [(K[-2][0] - D, K[-2][1]), (K[-1][0] - D, K[-1][1])] + K + [(K[0][0] + D, K[0][1]), (K[1][0] + D, K[1][1])]; i = next(i for i in range(1, len(per) - 2) if t < per[i + 1][0])
         (x0, p0), (x1, p1), (x2, p2), (x3, p3) = per[i - 1:i + 3]; h = x2 - x1; u = (t - x1) / h; m1 = (p2 - p0) / (x2 - x0) * h; m2 = (p3 - p1) / (x3 - x1) * h
         yaw, pit, dist, ty, roll, fl, tz = (2 * u ** 3 - 3 * u * u + 1) * p1 + (u ** 3 - 2 * u * u + u) * m1 + (-2 * u ** 3 + 3 * u * u) * p2 + (u ** 3 - u * u) * m2
+        m = lambda x: min(YAW[s.shots[k].wname] for k in {s.at((x + o) % s.DUR)[0] for o in (-.4, 0, .4)}); lim = 1.12 * sum(m(t + o) for o in (-.4, -.2, 0, .2, .4)) / 5; yaw = lim * math.tanh(yaw / lim)      # never into a wall, not even on the way over from a wider place
         if s.camera_name == 'handheld': yaw += 2.2 * math.sin(t * 5.1) + 1.3 * math.sin(t * 8.7); pit += 1.4 * math.sin(t * 6.3); roll += 1.6 * math.sin(t * 4.3)
         q = 0.
         for i in [s.at(t)[0]]:
