@@ -1202,6 +1202,12 @@ targets:
     # studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
     per_night: 1
     join: 24
+  - campaign: psy_station     # studio/medium_video.py (2026-12-23, Dylan: the page's videos "all just feel the same"): every video a trip in another
+    style: medium             # physical medium and palette, no figures: oil light show, a dive through fruit, ink city, 1970s kitchen, blanket desert,
+    paused: true              # morphing street. Paused until Dylan has seen the samples. When it goes live it takes a slot of the doll stories: posts a day stay.
+    experiment: true
+    per_night: 1
+    join: 26                  # it picks the bar line where the song lifts most and starts about 9 s before it
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
     style: turn               # way back when the song comes in (docs/brain/reviews/2026-12-23-fakeout.md). Paused until Dylan has seen the sample.
     paused: true              # Script `sun`. One script is ONE video (nightly keeps a script off the page for 60 days): draw more before it runs

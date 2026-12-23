@@ -2,9 +2,9 @@
 """Every video a trip in another physical medium (@psychedelic.station, style `medium`): no figures in a room, no tunnel, no black and purple.
 
     python studio/medium_video.py SONG_DIR SEED OUT.mp4        (CQ_WINDOW="t0,t1")
-    CQ_KNOBS='{"medium":"oil"}' python studio/medium_video.py SONG_DIR SEED SHEET.png --frames 0,120,260     (CQ_DRAFT=.5: half size, quick)
+    CQ_KNOBS='{"scene":"oil"}' python studio/medium_video.py SONG_DIR SEED SHEET.png --frames 0,120,260     (CQ_DRAFT=.5: half size, quick)
 
-Knob `medium` (the subject; studio/media/<medium>.py says what is real in it and what is chosen):
+Knob `scene` (the subject; studio/media/<scene>.py says what is real in it and what is chosen):
   oil      a 1967 liquid light show, orange, moss and cream; the oils pull together into an eye
   fruit    into an orange's pore, where it is winter; into that apple, where it is spring; and all the way back out
   ink      ink in milk that gathers into a city, and lets go
@@ -30,7 +30,7 @@ class Video(Drop):
     def knob(self, name, options, weights=None): return K.pick(name, options, self.rng, weights)
 
     def plan(self, r):
-        self.rng = r; self.medium = K.pick('medium', sorted(MEDIA), r); self.make(); self.facts = dict(medium=self.medium); self.plates = {}
+        self.rng = r; self.medium = K.pick('scene', sorted(MEDIA), r); self.make(); self.facts = dict(scene=self.medium); self.plates = {}
 
     def make(self):
         st = self.rng.getstate(); self.world = getattr(importlib.import_module('media.' + self.medium), MEDIA[self.medium])(self); self.rng.setstate(st)

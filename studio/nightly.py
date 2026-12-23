@@ -191,6 +191,7 @@ VISUAL['blocks'] = 'blocks_video.py'   # math.explainer (2026-12-22, paused targ
 VISUAL['doubling'] = 'doubling_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the samples): +50,000 or x2, 100 blocks x2 or one x3: the hopeless side wins on a bar line
 VISUAL['freeze'] = 'freeze_video.py'   # rotation.illusions (2026-12-23, paused target until Dylan has seen the sample): hundreds of balls that never stop changing colour and seem to stop when they turn; on the drop the camera turns with them
 VISUAL['burst'] = 'burst_video.py'   # physics.bounce.lab (2026-12-23, paused target until Dylan has seen the sample): twice the balls every time into one tank of glass, until it bursts on the drop
+VISUAL['medium'] = 'medium_video.py'   # psychedelic.station (2026-12-23, paused target until Dylan has seen the samples): every video a trip in another physical medium (studio/media/)
 WHOLE |= {'doubling'}
 VISUAL['turn'] = 'turn_video.py'   # psychedelic.station, math.explainer (2026-12-23, paused targets until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in (studio/turn/scripts.py)
 WHOLE |= {'turn'}
@@ -837,6 +838,7 @@ WHOLE |= {'bandworlds'}; OWN_CREDIT |= {'bandworlds'}; SUBJECT.update(bandworlds
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
+WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
