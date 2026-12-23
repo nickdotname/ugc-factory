@@ -21,7 +21,7 @@ import history_stories as H
 W, HT, FPS, SR = 1080, 1920, 30, 48000
 SCALE = float(os.environ.get('CQ_HISTORY_SCALE') or .5)
 FREE = 'am_puck'                                 # Kokoro, when the paid voice does not come
-DROPS = {'talk': 17.09}                          # the downbeat where the song comes in, measured in its stems (drums and bass +10 dB, nobody sings for 6 s after it)
+DROPS = {'talk': 17.09, 'wont-be-the-same-again': 27.64, 'fixation': 60.06, 'myth-of-sisyphus': 40.04, 'prologue': 69.28}                          # the downbeat where the song comes in, measured in its stems (drums and bass +10 dB, nobody sings for 6 s after it)
 QUIET_UNTIL = {'talk': 1.35}                     # the first note
 
 
@@ -75,7 +75,7 @@ def bed(plan, song_dir):
     """The song under the film, bar for bar on the film's beat, each place with its own wall between us and the speaker.
     -> (stereo samples, the kick 0-1 a frame, the rest's level 0-1 a frame)"""
     import numpy as np
-    slug = os.path.basename(os.path.normpath(song_dir)); per, D = plan['per'], plan['drop']; at = DROPS[slug]; first = QUIET_UNTIL[slug]; N = int(plan['dur'] * SR) + SR; db, ot = stem(song_dir, ['Drums', 'Bass']), stem(song_dir, ['Other']); dr = stem(song_dir, ['Drums'])
+    slug = os.path.basename(os.path.normpath(song_dir)); per, D = plan['per'], plan['drop']; at = DROPS[slug]; first = QUIET_UNTIL.get(slug, 0.0); N = int(plan['dur'] * SR) + SR; db, ot = stem(song_dir, ['Drums', 'Bass']), stem(song_dir, ['Other']); dr = stem(song_dir, ['Drums'])
     phrase = 16 * per; out = np.zeros((N, 2)); kick, mid = np.zeros(int(plan['dur'] * FPS) + 2), np.zeros(int(plan['dur'] * FPS) + 2); cut = lambda y, s, n: np.pad(y[max(0, s):max(0, s) + n], ((max(0, -s), 0), (0, 0)))[:n]
     dl = np.abs(low(dr[int(at * SR) - SR:int((at + 40) * SR)], 130)).max(1); top = np.percentile(dl, 99.3)
     parts = []

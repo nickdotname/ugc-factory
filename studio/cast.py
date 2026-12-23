@@ -45,6 +45,8 @@ PAGES = {
     'show': dict(account='the.loose.change', live=False, night=2000, model='eleven_v4', mood='brisk', roles=dict(narrator=ED)),
     'blox': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN),
                  trial=dict(n=LAWRENCE, red=LAWRENCE, blue=WARREN)),
+    # the same page and the same people as `blox`; `crowd` is one shout, layered into many by the renderer
+    'townlaw': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN, crowd=WARREN)),
     'trip': dict(account='psychedelic.station', live=False, night=500, model='eleven_v4_turbo', mood='plain',
                  roles=dict(INNER=MATTHEW, OUTER=MATTHEW, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE),
                  trial=dict(INNER=HOLLIS, OUTER=HOLLIS, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE)),
@@ -53,6 +55,9 @@ PAGES = {
     # "What if <a moment of history> ran on our song?" (studio/history_stories.py): about 480 characters a film, each bought once.
     # An excited voice, and not the one of the page's stories (Drew)
     'history': dict(account='what.if.town', live=False, night=500, model='eleven_v4_turbo', mood='brisk', roles=dict(n=LAWRENCE)),
+    # the stories that each have their own world (studio/tale/scripts.py VOICES has the casts): read once by studio/tale/read.py, kept in the repo, nothing is bought at night
+    'tale': dict(account='psychedelic.station', live=False, night=1200, model='eleven_v4', mood='plain',
+                 roles=dict(narrator=MATTHEW, guide=HOLLIS, woman=SORREL, ranger=SAWYER, crew=CHRIS, host=ED, dennis=WARREN)),
     # the same page's narrator, so the same voice; switch it on together with `trip`
     'mind': dict(account='psychedelic.station', live=False, night=400, model='eleven_v4_turbo', mood='plain', roles=dict(narrator=MATTHEW), trial=dict(narrator=HOLLIS)),
 }
