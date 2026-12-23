@@ -55,9 +55,9 @@ def main():
     mod = importlib.import_module('paper.songs.' + slug.replace('-', '_')); song = json.load(open(os.path.join(song_dir, 'song.json')))
     K.pick('gags', [slug], random.Random(seed)); tm = times_of(song_dir, mod); beats = [b - mod.T0 for b in song['beat_times'] if mod.T0 - .5 <= b <= mod.T0 + mod.DUR]
     scale = int(os.environ.get('CQ_PAPER_SCALE', 100)); kit.stage(int(os.environ.get('CQ_PAPER_SPP', 8)), scale); scenes = mod.build(tm, beats)
-    cr = kit.group(None); cr.rest['z'] = 1000; L, w = kit.glyphs(song['title'].lower() + '  @close__quarters', 22, font=kit.SMALL)
-    kit.sheet(cr, kit.rect(w + 38, 45), 'cream', curl=0, cut='torn', edge=5, th=3); [kit.sheet(cr, l, 'plum', z=4, curl=0, th=1, cut='clean') for _, l in L]
-    k = 2 / 3; cr.at(540 + (495 - 540) * k, 960 + (1477 - 960) * k, r=-.6, s_=k)            # 1000 px up toward the lens and 2/3 the size: the same place on screen, over everything
+    cr = kit.group(None); cr.rest['z'] = 1000; L, w = kit.glyphs(song['title'].lower() + '  @close__quarters', 17, font=kit.SMALL)
+    kit.sheet(cr, kit.rect(w + 32, 37), 'cream', curl=0, cut='torn', edge=5, th=3); [kit.sheet(cr, l, 'plum', z=4, curl=0, th=1, cut='clean') for _, l in L]
+    k = 2 / 3; cr.at(540 + (495 - 540) * k, 960 + (222 - 960) * k, r=-.6, s_=k)            # 1000 px up toward the lens and 2/3 the size: the same place on screen, over everything
     for n in cr.kids + [q for c in cr.kids for q in c.kids]: n.o.visible_shadow = False
     N = int(round(mod.DUR * FPS)); tmp = os.environ.get('CQ_PAPER_CACHE') or tempfile.mkdtemp(prefix='paper-'); os.makedirs(tmp, exist_ok=True); s = kit.bpy.context.scene
 

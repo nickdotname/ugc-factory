@@ -13,7 +13,7 @@ def lid(rx, ry, f):
 
 MOUTH = dict(sad=0, smile=0, o=0, grit=0, flat=0, sick=0, yell=0, puff=0)
 def mouths(g, skin):
-    m = {k: group(g, 0, -58, 12) for k in MOUTH}
+    m = {k: group(g, 0, -40 if k in ('sad', 'flat', 'puff', 'sick') else -34, 12) for k in MOUTH}
     sheet(m['sad'], smooth([(-52, 22), (-30, -4), (0, -14), (30, -4), (52, 22), (40, 26), (24, 8), (0, 0), (-24, 8), (-40, 26)]), 'plum', curl=0)
     sheet(m['smile'], smooth([(-70, -22), (0, -12), (70, -22), (52, 24), (0, 44), (-52, 24)]), 'plum', curl=0); sheet(m['smile'], smooth([(-56, -14), (0, -5), (56, -14), (50, 4), (0, 12), (-50, 4)]), 'cream', z=6, curl=0); sheet(m['smile'], ell(28, 13, 0, 28), 'verm', z=6, curl=0)
     sheet(m['o'], ell(27, 34), 'plum', curl=0); sheet(m['o'], ell(17, 11, 0, 18), 'verm', z=6, curl=0)
@@ -54,6 +54,8 @@ class Chump:
         s.brows = [sheet(h, smooth([(-46, 4), (0, -14), (46, 2), (42, 18), (0, 6), (-42, 20)], 5), 'plum', k * 56, -276, 22, curl=0) for k in (-1, 1)]
         s.nose = sticker(h, smooth([(-14, -46), (14, -46), (24, 0), (36, 28), (22, 52), (0, 58), (-22, 52), (-36, 28), (-24, 0)], 5), 'verm', 0, -136, 28, edge=5)
         s.mouth = mouths(h, skin)
+        s.tache = group(h, 0, -84, 26)                       # two halves on one pin: it droops, lifts and flaps with the mouth
+        s.wing = [sticker(s.tache, smooth([(k * x, y) for x, y in ((-4, -20), (30, -26), (66, -12), (92, 22), (104, 62), (86, 70), (62, 40), (34, 20), (-4, 14))], 5), 'plum', edge=5, back='cream') for k in (-1, 1)]
         s.fringe = group(h, 0, -300, 30); sheet(s.fringe, smooth([(-140, 62), (-128, -6), (-74, -52), (0, -66), (74, -52), (128, -6), (140, 62), (116, 66), (94, 30), (62, 48), (36, 22), (8, 42), (-20, 20), (-50, 46), (-82, 28), (-112, 66)], 6), 'plum', curl=0, step=7)
         s.face_is()
     def arm(s, g, k):
@@ -67,12 +69,14 @@ class Chump:
         u, l, h, k = s.arms[i]; sx, sy = k * 116, 62; dx, dy = x - sx, y - sy; A, B = 150, 150; d = clamp(math.hypot(dx, dy), 30, A + B - 1); a = math.atan2(dx, dy); c = math.acos(clamp((A * A + d * d - B * B) / (2 * A * d), -1, 1)); b = bend if bend is not None else k
         up = a + b * c; ex, ey = sx + A * math.sin(up), sy + A * math.cos(up); tx, ty = sx + d * math.sin(a), sy + d * math.cos(a); lo = math.atan2(tx - ex, ty - ey)
         u.at(r=-math.degrees(up), z=z, show=show); l.at(r=-math.degrees(lo - up)); h.at(r=hand)
-    def face_is(s, mouth='sad', look=(0, 0), lids=.32, brow=0, eyes='dot', lift=0, tilt=0, nod=0, puff=1, wide=1, spin=0, lid2=None):
+    def face_is(s, mouth='sad', look=(0, 0), lids=.32, brow=0, eyes='dot', lift=0, tilt=0, nod=0, puff=1, wide=1, spin=0, lid2=None, flap=0):
         s.head.at(r=tilt, dy=nod)
         for k, m in s.mouth.items(): m.at(show=k == mouth)
         for i, (e, p, sw, hh, L) in enumerate(s.eyes):
             e.at(s_=wide); p.at(dx=look[0] * 20, dy=look[1] * 24, show=eyes == 'dot'); sw.at(r=spin * (1 if i else -1), show=eyes == 'swirl'); hh.at(show=eyes == 'heart', s_=1 + .1 * math.sin(math.radians(spin))); f = lids if i == 0 or lid2 is None else lid2
             for q, n in L.items(): n.at(show=f == q)
+        w = dict(smile=-24, yell=-10, o=-6, grit=4, puff=-14, flat=6, sick=12, sad=14)[mouth]
+        for i, q in enumerate(s.wing): q.at(r=(w + flap) * (1 if i else -1))
         for i, b in enumerate(s.brows): b.at(r=brow * (-1 if i else 1), dy=-lift)
         for i, c in enumerate(s.cheeks): c.at(s_=puff, dx=(puff - 1) * (22 if i else -22), dz=(puff - 1) * 14)
     def breathe(s, t, beat=0):

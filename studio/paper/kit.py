@@ -193,14 +193,14 @@ class Word:
             else: nx = cx
             placed.append((shift(shift(l, -cx, -cy), 0, 0, 1, math.radians(rr)), nx, cy + dy))
         if back: s.b = sheet(s.g, grow(join(*[shift(l, a, b) for l, a, b in placed]), edge, solid=True), back, th=6, curl=0); s.b.boil = .4
-        for l, a, b in placed: n = sheet(s.g, l, col, a, b, 10, th=6, curl=0, step=max(5, size / 16)); s.L.append(n)
+        for i, (l, a, b) in enumerate(placed): n = sheet(s.g, l, col, a, b, 10 + 3 * (i % 2), th=6, curl=0, step=max(5, size / 16)); s.L.append(n)
         s.g.boil = .8
     def pose(s, t, **k):
         g = s.g; d = (t - s.tw) * TPS + .5;              # it lands on the pose nearest the sung word
         show = d >= (-1 if s.way in ('drop', 'slam') else 0); q = dict(k); n = int(math.floor(d))
         if s.out is not None and t >= s.out - .5 / TPS: show = False
         if s.way == 'drop':
-            if n < 0: q.update(dz=q.get('dz', 0) + 280, dr=q.get('dr', 0) - 7, dy=q.get('dy', 0) - 40)
+            if n < 0: q.update(dz=q.get('dz', 0) + 170, dr=q.get('dr', 0) - 7, dy=q.get('dy', 0) + 14)
             elif n == 0: q.update(sx=1.10, sy=.86, dy=q.get('dy', 0) + s.size * .06)
             elif n == 1: q.update(sx=.96, sy=1.06, dy=q.get('dy', 0) - s.size * .03)
         elif s.way == 'slam':
