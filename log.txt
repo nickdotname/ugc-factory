@@ -1,0 +1,66 @@
+Python 3.11.18
+ls: cannot access 'studio/lofi/cache': No such file or directory
+ls: cannot access 'studio/lofi/inbox': No such file or directory
+wont-be-the-same-again bars [73.73, 75.47, 76.1, 76.73, 78.87, 81.47, 82.3, 84.01, 85.73] ['oil', 'glass', 'clay', 'real', 'neon', 'wood', 'thread', 'paper'] [('bf_arc_b_a', 0.0), ('bf_arc_b_b', 0.0)] {'take': 'film', 'opens': 'oil', 'pal': '0', 'walk': 'sway', 'drop': 'middle', 'words': 'sung'} ['arc de triomphe?', 'Close Quarters', 'ITL in Esplanade', 'de la Defense,', 'we run', 'it up in Bastille,', "it's the cycle", 'Tour de France,', "I'm stuck awake", 'at night,', "can't even listen", 'to my thoughts anymore']
+bar 1 glass
+bar 2 clay
+bar 3 real
+bar 5 wood
+bar 0 oil
+bar 6 thread
+bar 4 neon
+bar 7 paper
+done out/paris.mp4
+
+real	11m14.799s
+user	32m49.301s
+sys	0m32.709s
+wont-be-the-same-again bars [85.73, 86.37, 87.0, 89.17, 90.47, 92.6, 93.23, 93.87, 94.5, 96.0, 96.67, 97.97, 99.45] ['glass', 'paper', 'thread', 'wood', 'neon', 'clay', 'oil', 'glass', 'paper', 'thread', 'real', 'wood'] [('bf_pla_b_b', -9.63), ('bf_pla_b_a', -9.63)] {'take': 'film', 'opens': 'glass', 'pal': '2', 'walk': 'orbit', 'drop': 'late', 'words': 'sung'} ["I'm crying,", 'cause we could have', 'been so much more.', 'Baby girl you threw', "it away and you'll", 'be regretting', 'that for your life,', "I don't care,", "I don't give a fuck,", "I don't care,", "it's just", 'every night', "I'm sitting here", 'trying not to get', 'another beer']
+bar 0 glass
+bar 3 wood
+bar 1 paper
+bar 5 clay
+bar 2 thread
+bar 6 oil
+bar 7 glass
+bar 4 neon
+bar 9 thread
+bar 10 real
+bar 11 wood
+bar 8 paper
+done out/plaza.mp4
+
+real	11m46.079s
+user	40m13.037s
+sys	0m40.742s
+fixation bars [97.11, 99.11, 101.11, 103.11, 105.11, 107.11, 109.11] ['glass', 'wood', 'neon', 'real', 'clay', 'thread'] [('fixation_b1', 0.0), ('fixation_a1', -24.0)] {'take': 'dance', 'opens': 'glass', 'pal': '0', 'walk': 'push', 'drop': 'middle', 'words': 'sung'} ["me when I'm sleeping,", 'talking to me', 'on my shoulder like', "damn it's a demon.", "Fillin' the void", 'like a heathen,', "don't even know", "what's the reason.", 'Stuck in my own head', "like it's treason,", "still thinkin'", 'bout stress while', "I'm breathing.", "Can't go outside,"]
+bar 3 real
+bar 0 glass
+bar 1 wood
+bar 2 neon
+bar 4 clay
+bar 5 thread
+done out/dance.mp4
+
+real	7m15.317s
+user	20m57.449s
+sys	0m25.054s
+== dice only
+'take': 'film' 'words': 'sung' Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+
+'take': 'dance' 'words': 'sung' Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+
+'take': 'dance' 'words': 'sung' Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+
+'take': 'film' 'words': 'sung' Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+
+'take': 'film' 'words': 'sung' Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+
+'take': 'dance' 'words': 'sung' Exception ignored in: <_io.TextIOWrapper name='<stdout>' mode='w' encoding='utf-8'>
+BrokenPipeError: [Errno 32] Broken pipe
+
