@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **nostalgia.hub.vhs `inside`** (paused until Dylan has seen the sample): a paper plane through worlds inside toys, no cuts, ends where it starts; modelled and lit in Blender (studio/inside/). [[styles]]
 - 2026-12-23: **the fake-out, `turn`** (paused on psychedelic.station and math.explainer until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in; ray-marched in GLSL, one unbroken camera move, eight scripts, two drawn. Research: [[reviews/2026-12-23-fakeout]]. [[styles]]
 - 2026-12-23: **the story pages' plots**: all 20 trips rewritten (the first line asks about the impossible thing already in the picture, trip.html stages each plot by name and cuts by its lines), `rabbit` is a loop with a turn, 26 spirit seminars out of the draw (`CUT`), blox `words` / `cloud` new endings, `chalk` / `bro` / `no` / `hello` / `dream` restaged. ElevenLabs first, then the Chatterbox bank, then Kokoro. [[styles]]
 - 2026-12-22: **what.if.town and psychedelic.station, voice + writing + picture**: Chatterbox storytellers read every script once into `studio/voices/bank` (Kokoro is the fallback), 12 new blox stories and `lies` rewritten, 8 new spirit scripts, blox faces / street / golden light, the stone spirit's eyes fixed. [[narration]], [[styles]]
