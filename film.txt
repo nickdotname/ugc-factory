@@ -1,0 +1,9 @@
+film: 10.80 s, frames 324 and 324, HyperFrames 327 s, direct 81 s
+film: frame 1: 5.16 of 255; one frame early 5.18, late 5.41; mean colour [25.1, 60.5, 68.7] [29.2, 64.8, 74.1]
+film: frame 41: 5.08 of 255; one frame early 9.57, late 9.99; mean colour [27.3, 61.1, 70.2] [31.5, 65.3, 75.3]
+film: frame 82: 5.31 of 255; one frame early 5.96, late 5.85; mean colour [27.1, 59.9, 67.7] [31.6, 64.1, 72.8]
+film: frame 122: 4.27 of 255; one frame early 4.42, late 4.74; mean colour [27.4, 35.8, 56.6] [31.8, 39.7, 61.0]
+film: frame 163: 4.34 of 255; one frame early 4.31, late 45.47; mean colour [29.2, 37.9, 60.0] [33.7, 41.9, 64.5]
+film: frame 203: 3.16 of 255; one frame early 3.42, late 3.88; mean colour [24.6, 15.1, 21.1] [27.4, 18.4, 24.5]
+film: frame 244: 3.09 of 255; one frame early 3.42, late 2.85; mean colour [25.1, 15.6, 21.6] [27.9, 18.8, 24.8]
+film: frame 284: 4.15 of 255; one frame early 4.15, late 5.01; mean colour [68.4, 37.6, 25.9] [72.7, 41.3, 30.3]
