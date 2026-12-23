@@ -642,7 +642,7 @@ const panelUI = needPanel(SPEC.needs), box1 = notice(SPEC.lines, 'flame');
 // A plotted trip is cut by its lines: the room; the thing as it happens; his face; then whoever speaks, and what the last line is about
 const CUTS = !PLOT ? null : (() => { const out = [[0, (SPEC.shots || [])[0] === 'low' ? 'low' : 'wide'], [TE - .15, 'thing'], [2.55, 'face']], subs = SPEC.subs, end = subs[subs.length - 1]; let n = 0;
   for (const s of subs) { if (s.t0 < 3 || (s.t0 > T3 && s.t0 < CD0)) continue; const by = NPC.findIndex((x) => x.says === s.who);
-    out.push([s === subs.find((x) => x.t0 >= CD0) ? CD0 : s.t0 - .1, by >= 0 ? 'talk' + by : s === end ? (SPEC.after === 'still' || PLOT === 'replay' || PLOT === 'selfmodel' ? 'over' : PLOT === 'haunted' ? 'thing' : 'face') : s.who === 'OUTER' ? 'face' : PLACE === 'home' && !/lamp|haunted/.test(PLOT) ? ['low', 'dutch'][n++ % 2] : ['pov', 'dutch'][n++ % 2]]); }
+    out.push([s === subs.find((x) => x.t0 >= CD0) ? CD0 : s.t0 - .1, by >= 0 ? 'talk' + by : s === end ? (PLOT === 'grace' ? 'low' : SPEC.after === 'still' || PLOT === 'replay' || PLOT === 'selfmodel' ? 'over' : PLOT === 'haunted' ? 'thing' : 'face') : s.who === 'OUTER' ? 'face' : PLACE !== 'home' ? ['pov', 'dutch'][n++ % 2] : /lamp|haunted/.test(PLOT) ? ['thing', 'dutch'][n++ % 2] : ['low', 'dutch'][n++ % 2]]); }
   return out; })();
 const SHOTS = TK ? TK.cuts.map((c) => c[1]) : CUTS ? CUTS.map((c) => c[1]) : SPEC.shots || null, TS = TK ? [...TK.cuts.map((c) => c[0] + TK.inner), TK.inner + DUR] : CUTS ? [...CUTS.map((c) => c[0]), DUR] : [0, T1, TE, TE + 1.5, T3 + 1];
 function focusPt() {

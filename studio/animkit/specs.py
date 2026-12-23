@@ -110,7 +110,7 @@ TRIP_PLOTS = {
             (17.4, 'TEACHER', 'sit down. both of you.'), (19.8, 'INNER', 'we sat down.')]),
         dict(name='program', npc=('TEACHER', 'bm_george'), after='still', beats=[
             (0.4, 'INNER', "why does the teacher know what i'm thinking?"), (3.6, 'TEACHER', 'i know what all of you are thinking.'),
-            (5.0, 'OUTER', 'no you... okay.'), (6.8, 'INNER', 'think of a wall. he looked at me and said: nice wall.'),
+            (5.0, 'OUTER', 'no you... okay.'), (6.8, 'INNER', 'think of a wall. he looked at me: nice wall.'),
             (12.2, 'INNER', 'do not think about who i like.'), (13.9, 'OUTER', 'did everybody hear that?'),
             (17.4, 'TEACHER', 'the whole class did. she says maybe.'), (19.8, 'INNER', 'i never asked her.')]),
         dict(name='number', npc=('TEACHER', 'bm_george'), after='calm', beats=[
