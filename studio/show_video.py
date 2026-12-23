@@ -103,7 +103,7 @@ def main():
         for k, ((_l, x), W) in enumerate(zip(para, T)):              # the reading stays whole; it is only opened up where a line asks for a silence
             a = 0.0 if k == 0 else (T[k - 1][-1][2] + W[0][1]) / 2; b = len(y) / sr if k == len(T) - 1 else (W[-1][2] + T[k + 1][0][1]) / 2; f = os.path.join(tmp, '%d_%d.wav' % (pi, k)); piece = y[int(a * sr):int(b * sr)].copy(); q = int(.006 * sr); piece[:q] *= np.linspace(0, 1, q); piece[-q:] *= np.linspace(1, 0, q); sf.write(f, piece, sr)
             d = len(piece) / sr; end = t + d + x.get('hold', 0) + (.16 if k == len(T) - 1 else 0); at = [(w, round(t + p - a, 3), round(t + r - a, 3)) for w, p, r in W]; wavs.append((f, t, d)); lines.append(dict(who='nar', t0=round(t, 3), t1=round(t + d, 3), env=[], phrases=phrase_rows(at, end)))
-            when = lambda c: at[0][1] if c == 0 else t + c if not isinstance(c, str) else next((q[1] for q in at if KEY(q[0]) == KEY(say(c, n).split()[0])), t)
+            when = lambda c: at[0][1] if c == 0 else t + c if not isinstance(c, str) else ([q[1] for q in at if KEY(q[0]) == KEY(say(c.split('#')[0], n).split()[0])][int((c + '#1').split('#')[1]) - 1:] or [t])[0]      # 'twelve#2': the second time it is said
             s = shot(x, t, end, n); s['cues'] = [round(when(c), 3) for c in x.get('cues', [])]
             if 'dm' in x: s['dm'] = [dict(by=by, text=txt, t0=round(when(c) - .06, 3), dots=txt == '...') for by, txt, c in x['dm']]
             shots.append(s)
