@@ -224,6 +224,8 @@ jobs:
         run: |
           git config user.name  "ugc-factory"
           git config user.email "ugc-factory@users.noreply.github.com"
+          # a stats file that is not valid JSON (conflict markers, 2026-12-23) stays out: the last good one is put back
+          for f in studio/weights.json studio/clicks.json studio/experiments.json; do [ ! -f "$f" ] || python -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || git checkout -q HEAD -- "$f" || rm -f "$f"; done
           git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md studio/clicks.json studio/EXPERIMENTS.md studio/experiments.json 2>/dev/null || git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md
           # no early exit: a commit nightly.py made and could not push goes out here too
           git diff --cached --quiet || git commit -q -m "studio: new videos [skip ci]"

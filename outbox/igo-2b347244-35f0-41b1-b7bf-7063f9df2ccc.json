@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Subway Maintenance \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "creative coding, small enough to read\ncreative coding \u00b7 python \u00b7 tiny code \u00b7 generative art\n\ud83c\udfa7 Subway Maintenance \u2013 @close__quarters #creativecoding #mathart #algorithmicart #python",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 1500,
+  "created_at": "2026-12-23T09:17:52.429557+00:00",
+  "first_comment": "\ud83c\udfa7 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
+  "id": "igo-2b347244-35f0-41b1-b7bf-7063f9df2ccc",
+  "scheduled_for": "2026-12-24T20:15:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/fd520ff9-7de4-4939-9171-f1ebf9c243a1.mp4",
+  "video_volume": null
+}
