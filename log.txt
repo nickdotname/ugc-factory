@@ -1,3 +1,6 @@
-sheet /home/runner/work/ugc-factory/ugc-factory/out/talk.jpg [('DRUMS', 1, 8), ('BASS', 3, 12), ('MELODY', 5, 4)] 7 10 19.67 s t0 73.64
-sheet /home/runner/work/ugc-factory/ugc-factory/out/hair.jpg [('DRUMS', 1, 10), ('MELODY', 4, 10)] 7 12 20.28 s t0 63.53
-sheet /home/runner/work/ugc-factory/ugc-factory/out/prol.jpg [('DRUMS', 1, 9), ('BASS', 4, 5)] 7 10 21.82 s t0 144.00
+hifi: talk 72.6-94.3 s separated, -21.6 dB left over
+done /home/runner/work/ugc-factory/ugc-factory/out/songcity_talk_night.mp4 {'sky': 'night', 'lap': 'left', 'ask': 'track'} 19.7 s
+songcity_talk_night seconds 666
+hifi: prologue 143.0-166.8 s separated, -22.5 dB left over
+done /home/runner/work/ugc-factory/ugc-factory/out/songcity_prologue_snow.mp4 {'sky': 'snow', 'lap': 'right', 'ask': 'wait'} 21.8 s
+songcity_prologue_snow seconds 693

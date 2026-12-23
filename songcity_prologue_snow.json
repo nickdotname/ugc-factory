@@ -1,0 +1,1 @@
+{"knobs": {"sky": "snow", "lap": "right", "ask": "wait"}, "menu": {"sky": ["night", "gold", "snow"], "lap": ["left", "right"], "ask": ["track", "song", "wait"]}, "weights": {}, "plan": {"t0": 144.003, "t1": 165.822, "tracks": 38, "stages": [{"q": "DRUMS", "bar": 1, "n": 9}, {"q": "BASS", "bar": 4, "n": 5}], "allbar": 7, "bar": 2.18183, "hifi": true}}
