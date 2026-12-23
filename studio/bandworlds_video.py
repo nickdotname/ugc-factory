@@ -117,8 +117,9 @@ class Video:
     def silent(s, a, b):
         """What a stretch costs when words are wanted: the share of its bars in which none may be printed."""
         if s.said == 'none': return 0.
-        if not hasattr(s, '_w'): s._w = np.array([w[1] for w in lyrics.words(s.dir, 0, 1e4, DRAFT)])
-        return 4. * float(np.mean([not ((s._w >= t) & (s._w < t + 2)).any() for t in np.arange(a, b - 1, 1.)]))
+        if not hasattr(s, '_w'): W_ = lyrics.words(s.dir, 0, 1e4, DRAFT); s._w = np.array([w[1] for w in W_]); s._new = [True] + [p[0][-1] in ',.?!' or w[0][0].isupper() or w[1] - p[1] > .8 for p, w in zip(W_, W_[1:])]
+        i = int(np.searchsorted(s._w, a - .05)); mid = .5 * (i < len(s._w) and not s._new[i])                 # better to come in at the start of a phrase
+        return mid + 4. * float(np.mean([not ((s._w >= t) & (s._w < t + 2)).any() for t in np.arange(a, b - 1, 1.)]))
 
     def write(s):
         """The words of this stretch in handfuls, and the box above their heads they hang in."""

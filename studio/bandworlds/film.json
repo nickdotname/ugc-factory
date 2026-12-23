@@ -1,0 +1,801 @@
+{
+"song": "wont-be-the-same-again",
+"video": "montage",
+"fps": 15,
+"shots": [
+{
+"id": "arc_a",
+"place": "arc",
+"t0": 140.6,
+"t1": 144.0,
+"who": [
+{
+"clip": "bf_arc_a_a",
+"who": "a",
+"s": 1.5722,
+"x": -785.53,
+"y": -171.97,
+"cut": true
+},
+{
+"clip": "bf_arc_a_b",
+"who": "b",
+"s": 2.3799,
+"x": -2064.65,
+"y": -753.5,
+"cut": true
+}
+]
+},
+{
+"id": "gra_a",
+"place": "gra",
+"t0": 144.0,
+"t1": 144.67,
+"who": [
+{
+"clip": "bf_gra_a_b",
+"who": "b",
+"s": 3.7209,
+"x": -1940.7,
+"y": -1692.56,
+"cut": false
+},
+{
+"clip": "bf_gra_a_a",
+"who": "a",
+"s": 3.9024,
+"x": -3042.68,
+"y": -1849.76,
+"cut": true
+}
+]
+},
+{
+"id": "gra_b",
+"place": "gra",
+"t0": 144.67,
+"t1": 145.27,
+"who": [
+{
+"clip": "bf_gra_b_b",
+"who": "b",
+"s": 3.0409,
+"x": -1169.88,
+"y": -1229.47,
+"cut": true
+},
+{
+"clip": "bf_gra_b_a",
+"who": "a",
+"s": 3.3821,
+"x": -2279.69,
+"y": -1475.12,
+"cut": true
+}
+]
+},
+{
+"id": "gra_c",
+"place": "gra",
+"t0": 145.27,
+"t1": 145.93,
+"who": [
+{
+"clip": "bf_gra_c_a",
+"who": "a",
+"s": 4.2276,
+"x": -2598.46,
+"y": -2079.59,
+"cut": false
+},
+{
+"clip": "bf_gra_c_b",
+"who": "b",
+"s": 4.3064,
+"x": -3365.16,
+"y": -2140.62,
+"cut": true
+}
+]
+},
+{
+"id": "gra_d",
+"place": "gra",
+"t0": 145.93,
+"t1": 148.07,
+"who": [
+{
+"clip": "bf_gra_d_b",
+"who": "b",
+"s": 3.0678,
+"x": -1207.17,
+"y": -1248.85,
+"cut": true
+},
+{
+"clip": "bf_gra_d_a",
+"who": "a",
+"s": 2.4074,
+"x": -1395.32,
+"y": -773.33,
+"cut": true
+}
+]
+},
+{
+"id": "gra_e",
+"place": "gra",
+"t0": 148.07,
+"t1": 148.93,
+"who": [
+{
+"clip": "bf_gra_e_a",
+"who": "a",
+"s": 4.7556,
+"x": -3000.67,
+"y": -2463.83,
+"cut": false
+},
+{
+"clip": "bf_gra_e_b",
+"who": "b",
+"s": 4.8941,
+"x": -3846.56,
+"y": -2563.76,
+"cut": true
+}
+]
+},
+{
+"id": "gra_f",
+"place": "gra",
+"t0": 148.93,
+"t1": 150.83,
+"who": [
+{
+"clip": "bf_gra_f_b",
+"who": "b",
+"s": 3.3387,
+"x": -1229.49,
+"y": -1443.85,
+"cut": true
+},
+{
+"clip": "bf_gra_f_a",
+"who": "a",
+"s": 2.9213,
+"x": -1844.33,
+"y": -1143.37,
+"cut": true
+}
+]
+},
+{
+"id": "bas_a",
+"place": "bas",
+"t0": 150.83,
+"t1": 151.53,
+"who": [
+{
+"clip": "bf_bas_a_a",
+"who": "a",
+"s": 5.1429,
+"x": -2948.79,
+"y": -2742.86,
+"cut": true
+},
+{
+"clip": "bf_bas_a_b",
+"who": "b",
+"s": 5.1136,
+"x": -3686.68,
+"y": -2721.82,
+"cut": true
+}
+]
+},
+{
+"id": "arc_c",
+"place": "arc",
+"t0": 151.53,
+"t1": 152.17,
+"who": [
+{
+"clip": "bf_arc_c_a",
+"who": "a",
+"s": 1.9494,
+"x": -1082.63,
+"y": -443.56,
+"cut": true
+},
+{
+"clip": "bf_arc_c_b",
+"who": "b",
+"s": 2.0175,
+"x": -1772.93,
+"y": -492.57,
+"cut": true
+}
+]
+},
+{
+"id": "gra_g",
+"place": "gra",
+"t0": 152.17,
+"t1": 153.43,
+"who": [
+{
+"clip": "bf_gra_g_b",
+"who": "b",
+"s": 3.0633,
+"x": -1135.68,
+"y": -1245.6,
+"cut": true
+},
+{
+"clip": "bf_gra_g_a",
+"who": "a",
+"s": 2.4791,
+"x": -1513.43,
+"y": -824.98,
+"cut": true
+}
+]
+},
+{
+"id": "gra_h",
+"place": "gra",
+"t0": 153.43,
+"t1": 154.97,
+"who": [
+{
+"clip": "bf_gra_h_a",
+"who": "a",
+"s": 4.6753,
+"x": -2738.57,
+"y": -2406.23,
+"cut": true
+},
+{
+"clip": "bf_gra_h_b",
+"who": "b",
+"s": 4.8913,
+"x": -3867.43,
+"y": -2561.74,
+"cut": true
+}
+]
+},
+{
+"id": "arc_b",
+"place": "arc",
+"t0": 73.73,
+"t1": 75.47,
+"who": [
+{
+"clip": "bf_arc_b_a",
+"who": "a",
+"s": 2.2511,
+"x": -1086.84,
+"y": -660.78,
+"cut": true
+},
+{
+"clip": "bf_arc_b_b",
+"who": "b",
+"s": 3.7011,
+"x": -2966.58,
+"y": -1704.77,
+"cut": true
+}
+]
+},
+{
+"id": "pla_a",
+"place": "pla",
+"t0": 75.47,
+"t1": 76.1,
+"who": [
+{
+"clip": "bf_pla_a_a",
+"who": "a",
+"s": 3.1579,
+"x": -1587.24,
+"y": -983.16,
+"cut": false
+},
+{
+"clip": "bf_pla_a_b",
+"who": "b",
+"s": 3.0329,
+"x": -2085.77,
+"y": -936.58,
+"cut": false
+}
+]
+},
+{
+"id": "pla_b",
+"place": "pla",
+"t0": 76.1,
+"t1": 76.73,
+"who": [
+{
+"clip": "bf_pla_b_b",
+"who": "b",
+"s": 2.2086,
+"x": -823.25,
+"y": -630.18,
+"cut": true
+},
+{
+"clip": "bf_pla_b_a",
+"who": "a",
+"s": 2.1596,
+"x": -1469.53,
+"y": -594.89,
+"cut": true
+}
+]
+},
+{
+"id": "pla_c",
+"place": "pla",
+"t0": 76.73,
+"t1": 78.87,
+"who": [
+{
+"clip": "bf_pla_c_a",
+"who": "a",
+"s": 3.3676,
+"x": -1693.75,
+"y": -1058.69,
+"cut": false
+},
+{
+"clip": "bf_pla_c_b",
+"who": "b",
+"s": 2.9925,
+"x": -2043.59,
+"y": -919.85,
+"cut": false
+}
+]
+},
+{
+"id": "bas_b",
+"place": "bas",
+"t0": 78.87,
+"t1": 81.47,
+"who": [
+{
+"clip": "bf_bas_b_a",
+"who": "a",
+"s": 2.6329,
+"x": -1093.85,
+"y": -935.7,
+"cut": true
+},
+{
+"clip": "bf_bas_b_b",
+"who": "b",
+"s": 4.454,
+"x": -2925.16,
+"y": -2246.85,
+"cut": true
+}
+]
+},
+{
+"id": "pla_d",
+"place": "pla",
+"t0": 81.47,
+"t1": 82.3,
+"who": [
+{
+"clip": "bf_pla_d_b",
+"who": "b",
+"s": 1.5963,
+"x": -542.33,
+"y": -189.35,
+"cut": true
+},
+{
+"clip": "bf_pla_d_a",
+"who": "a",
+"s": 1.7839,
+"x": -1228.46,
+"y": -324.39,
+"cut": true
+}
+]
+},
+{
+"id": "pla_e",
+"place": "pla",
+"t0": 82.3,
+"t1": 85.7,
+"who": [
+{
+"clip": "bf_pla_e_a",
+"who": "a",
+"s": 2.8571,
+"x": -1385.36,
+"y": -797.14,
+"cut": false
+},
+{
+"clip": "bf_pla_e_b",
+"who": "b",
+"s": 2.623,
+"x": -1761.15,
+"y": -725.57,
+"cut": false
+}
+]
+}
+],
+"clips": [
+{
+"id": "bf_arc_a_a",
+"song": "wont-be-the-same-again",
+"offset": 140.6,
+"frames": 51,
+"fps": 15,
+"who": "a",
+"place": "arc",
+"film": true
+},
+{
+"id": "bf_arc_a_b",
+"song": "wont-be-the-same-again",
+"offset": 140.6,
+"frames": 51,
+"fps": 15,
+"who": "b",
+"place": "arc",
+"film": true
+},
+{
+"id": "bf_gra_a_b",
+"song": "wont-be-the-same-again",
+"offset": 144.0,
+"frames": 10,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_a_a",
+"song": "wont-be-the-same-again",
+"offset": 144.0,
+"frames": 10,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_b_b",
+"song": "wont-be-the-same-again",
+"offset": 144.67,
+"frames": 9,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_b_a",
+"song": "wont-be-the-same-again",
+"offset": 144.67,
+"frames": 9,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_c_a",
+"song": "wont-be-the-same-again",
+"offset": 145.27,
+"frames": 9,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_c_b",
+"song": "wont-be-the-same-again",
+"offset": 145.27,
+"frames": 9,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_d_b",
+"song": "wont-be-the-same-again",
+"offset": 145.93,
+"frames": 32,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_d_a",
+"song": "wont-be-the-same-again",
+"offset": 145.93,
+"frames": 32,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_e_a",
+"song": "wont-be-the-same-again",
+"offset": 148.07,
+"frames": 12,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_e_b",
+"song": "wont-be-the-same-again",
+"offset": 148.07,
+"frames": 12,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_f_b",
+"song": "wont-be-the-same-again",
+"offset": 148.93,
+"frames": 28,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_f_a",
+"song": "wont-be-the-same-again",
+"offset": 148.93,
+"frames": 28,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_bas_a_a",
+"song": "wont-be-the-same-again",
+"offset": 150.83,
+"frames": 10,
+"fps": 15,
+"who": "a",
+"place": "bas",
+"film": true
+},
+{
+"id": "bf_bas_a_b",
+"song": "wont-be-the-same-again",
+"offset": 150.83,
+"frames": 10,
+"fps": 15,
+"who": "b",
+"place": "bas",
+"film": true
+},
+{
+"id": "bf_arc_c_a",
+"song": "wont-be-the-same-again",
+"offset": 151.53,
+"frames": 9,
+"fps": 15,
+"who": "a",
+"place": "arc",
+"film": true
+},
+{
+"id": "bf_arc_c_b",
+"song": "wont-be-the-same-again",
+"offset": 151.53,
+"frames": 9,
+"fps": 15,
+"who": "b",
+"place": "arc",
+"film": true
+},
+{
+"id": "bf_gra_g_b",
+"song": "wont-be-the-same-again",
+"offset": 152.17,
+"frames": 18,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_g_a",
+"song": "wont-be-the-same-again",
+"offset": 152.17,
+"frames": 18,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_h_a",
+"song": "wont-be-the-same-again",
+"offset": 153.43,
+"frames": 23,
+"fps": 15,
+"who": "a",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_gra_h_b",
+"song": "wont-be-the-same-again",
+"offset": 153.43,
+"frames": 23,
+"fps": 15,
+"who": "b",
+"place": "gra",
+"film": true
+},
+{
+"id": "bf_arc_b_a",
+"song": "wont-be-the-same-again",
+"offset": 73.73,
+"frames": 26,
+"fps": 15,
+"who": "a",
+"place": "arc",
+"film": true
+},
+{
+"id": "bf_arc_b_b",
+"song": "wont-be-the-same-again",
+"offset": 73.73,
+"frames": 26,
+"fps": 15,
+"who": "b",
+"place": "arc",
+"film": true
+},
+{
+"id": "bf_pla_a_a",
+"song": "wont-be-the-same-again",
+"offset": 75.47,
+"frames": 9,
+"fps": 15,
+"who": "a",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_a_b",
+"song": "wont-be-the-same-again",
+"offset": 75.47,
+"frames": 9,
+"fps": 15,
+"who": "b",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_b_b",
+"song": "wont-be-the-same-again",
+"offset": 76.1,
+"frames": 9,
+"fps": 15,
+"who": "b",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_b_a",
+"song": "wont-be-the-same-again",
+"offset": 76.1,
+"frames": 9,
+"fps": 15,
+"who": "a",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_c_a",
+"song": "wont-be-the-same-again",
+"offset": 76.73,
+"frames": 32,
+"fps": 15,
+"who": "a",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_c_b",
+"song": "wont-be-the-same-again",
+"offset": 76.73,
+"frames": 32,
+"fps": 15,
+"who": "b",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_bas_b_a",
+"song": "wont-be-the-same-again",
+"offset": 78.87,
+"frames": 39,
+"fps": 15,
+"who": "a",
+"place": "bas",
+"film": true
+},
+{
+"id": "bf_bas_b_b",
+"song": "wont-be-the-same-again",
+"offset": 78.87,
+"frames": 39,
+"fps": 15,
+"who": "b",
+"place": "bas",
+"film": true
+},
+{
+"id": "bf_pla_d_b",
+"song": "wont-be-the-same-again",
+"offset": 81.47,
+"frames": 12,
+"fps": 15,
+"who": "b",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_d_a",
+"song": "wont-be-the-same-again",
+"offset": 81.47,
+"frames": 12,
+"fps": 15,
+"who": "a",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_e_a",
+"song": "wont-be-the-same-again",
+"offset": 82.3,
+"frames": 51,
+"fps": 15,
+"who": "a",
+"place": "pla",
+"film": true
+},
+{
+"id": "bf_pla_e_b",
+"song": "wont-be-the-same-again",
+"offset": 82.3,
+"frames": 51,
+"fps": 15,
+"who": "b",
+"place": "pla",
+"film": true
+}
+]
+}

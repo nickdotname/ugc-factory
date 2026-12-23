@@ -19,7 +19,7 @@ _P = {}
 def plate(place):
     if place not in _P:
         if not os.path.isdir(os.path.join(L.CACHE, 'bandfilm')): _f('bf_', 0)
-        a = cv2.cvtColor(cv2.imread(os.path.join(L.CACHE, 'bandfilm', 'plate_%s.png' % place)), cv2.COLOR_BGR2RGB); _P[place] = a, sky(a, place), regions(a)
+        a = cv2.cvtColor(cv2.imread(os.path.join(L.CACHE, 'bandfilm', 'plate_%s.webp' % place)), cv2.COLOR_BGR2RGB); _P[place] = a, sky(a, place), regions(a)
     return _P[place]
 
 
