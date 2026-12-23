@@ -90,13 +90,13 @@ class Sheet:
             if key not in store:
                 if len(store) > 40: store.pop(next(iter(store)))
                 o, base = make(s.mat, w['txt'], w['size'], w['strong'], s.pal, len(w['txt'])); store[key] = Q.Piece(o, (0, 0), 1.), base, reach(s.mat, o[1].shape, len(w['txt']))
-            p, base, R = store[key]; q = min(1., a / .17); e = 1 - q; k, r, dy, sy = 1., w['lean'], 0., 1.; pic, add = p.pic, p.add; leave = np.clip((s.t1 - t) / .07, 0, 1)
+            p, base, R = store[key]; left = s.t1 - w['t']; q = min(1., a / min(.17, max(.05, .35 * left))); e = 1 - q; k, r, dy, sy = 1., w['lean'], 0., 1.; pic, add = p.pic, p.add; leave = np.clip((s.t1 - t) / .07, 0, 1)
             if s.mat in ('thread', 'oil', 'real') and q < 1: pic = pic.copy(); pic[..., 3] = (pic[..., 3] * np.clip((q * 1.25 - R) * 14, 0, 1)).astype(np.uint8)          # sewn, brushed, painted from left to right
             elif s.mat == 'glass' and q < 1: pic = pic.copy(); g = np.clip((q * 1.3 - R) * 30, 0, 1); pic[..., 3] = (pic[..., 3] * g).astype(np.uint8); pic[..., :3] = np.clip(pic[..., :3] * (1 + .9 * np.clip(1 - (q * 1.3 - R) * 4, 0, 1))[..., None], 0, 255).astype(np.uint8)
             elif s.mat == 'paper': k, r, dy = 1 + .55 * e * e, r + .25 * e * (-1) ** w['i'], -70 * e * e
             elif s.mat == 'clay': z = math.exp(-a * 11) * math.cos(a * 24); sy, k = 1 - .38 * z, 1 + .16 * z
             elif s.mat == 'wood': k = 1 + .16 * e * e
-            elif s.mat == 'neon' and a < .10: pic = (pic * np.array([.40, .40, .40, 1.])).astype(np.uint8); add = None if a < .05 else add      # one blink, then lit
+            elif s.mat == 'neon' and a < .10 and left > .4: pic = (pic * np.array([.40, .40, .40, 1.])).astype(np.uint8); add = None if a < .05 else add      # one blink, then lit
             pump = math.exp(-(beat % 1) * 5); k *= 1 + .022 * pump * (1.6 if w['strong'] else 1); r += .008 * math.sin(beat * math.pi / 2 + w['i']); k *= .9 + .1 * leave
             if leave < 1: pic = pic.copy(); pic[..., 3] = (pic[..., 3] * leave).astype(np.uint8); add = None if leave < .6 else add
             h, wd = pic.shape[:2]; c, z = math.cos(r) * k, math.sin(r) * k; M = np.array([[c, -z * sy, 0], [z, c * sy, 0]]); M[:, 2] = np.array([w['x'], w['y'] + dy - w['size'] * .36]) - M[:, :2] @ np.array([wd / 2, base - w['size'] * .36]); out.append((pic, M, add))

@@ -9,6 +9,7 @@ is set between its neighbours. Nothing outside a confirmed stretch is ever retur
 import difflib, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); FILE = os.path.join(HERE, 'lyrics_confirmed.json')
 WEAK = set("a an the to of in on at my your his her its our and or but so i i'm im you we they he she it it's that this for with is be was are am from like ain't no not can't don't as if all just".split())
+ENDS = set('me it that this you them him so not'.split())                       # small words a handful may end on
 norm = lambda w: re.sub(r"[^a-z0-9]", '', w.lower())
 
 
@@ -65,8 +66,8 @@ def cards(W, t1, most=5, wide=19):
     for j in range(1, n + 1):
         for i in range(max(0, j - most), j):
             ws = [w[0] for w in W[i:j]]; size = len(' '.join(ws)); gap = max([b[1] - a[1] for a, b in zip(W[i:j], W[i + 1:j])] or [0]); inner = sum(w[3] for w in W[i + 1:j])
-            out_ = 0 if j == n or W[j][3] else 1 + 1.4 * (ws[-1].lower() in WEAK); dur = (W[j][1] if j < n else W[j - 1][1] + .6) - W[i][1]
-            c = 1. + (max(0, size - wide) * .5) + 3 * (gap > .6) * gap + 40 * inner + out_ + .2 * (len(ws) == 5) + 1.2 * (len(ws) == 1 and size < 7) + 6 * max(0, .55 - dur) / .55
+            out_ = 0 if j == n or W[j][3] else 1 + 2.4 * (ws[-1].lower() in WEAK - ENDS); late = (W[j][1] if j < n else t1) - W[j - 1][1]; dur = (W[j][1] if j < n else W[j - 1][1] + .6) - W[i][1]
+            c = 1. + (max(0, size - wide) * .5) + 3 * (gap > .6) * gap + 40 * inner + out_ + .2 * (len(ws) == 5) + 1.2 * (len(ws) == 1 and size < 7) + 6 * max(0, .55 - dur) / .55 + 1.5 * max(0, .24 - late) / .24
             if best[i] + c < best[j]: best[j], frm[j] = best[i] + c, i
     cut = []; j = n
     while j: cut.append((frm[j], j)); j = frm[j]
