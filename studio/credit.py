@@ -93,7 +93,10 @@ LOOK = {
     'ascii':    dict(face='mono', line=True, size=28, top=256),         # pixel worlds and letter scenes: the sky / the label's row
     'stopit':   dict(line=False, y=1430),                                # the two-line card, in the empty road
 }
-TAGGED = {'satisfy': dict(size=40, cy=1476), 'oddone': dict(size=34, cy=452, whole=True)}      # the pages with the audience
+TAGGED = {'satisfy': dict(size=40, cy=1476), 'oddone': dict(size=34, cy=452, whole=True),
+          # 2026-12-22: each in the place and the type its own credit already has, only bigger, and naming the band's page
+          'illusion': dict(size=38), 'hue': dict(size=34), 'stare': dict(size=36), 'track': dict(size=34), 'duel': dict(size=34), 'tinycode': dict(size=30)}      # the pages with the audience
+HANDLE = '@close__quarters'
 CARDLESS = ('type', 'math', 'race', 'tests8')   # inline credit and a full page of type: no card, no knob
 DEFAULT = dict(face='head', line=True, size=30, cy=1470)
 FACES = {'head': ('Montserrat-ExtraBold.ttf', 44, 'Figtree.ttf', 30), 'mono': ('DejaVuSansMono-Bold.ttf', 40, 'DejaVuSansMono-Bold.ttf', 28)}
@@ -116,6 +119,14 @@ def _font(name, size):
 def menu(style):
     """The credit options a style offers, or [] for the text pages."""
     return [] if style in TEXT_STYLES else list(MODES) + (['tag'] if style in TAGGED else [])
+
+
+def handle(seed, line):
+    """For a renderer that draws its own credit inline ('♪ Song — Close Quarters') all the way through: in half of the videos
+    (knob `credit`: persistent | tag, on its own dice) the band is named by its page, '♪ Song — @close__quarters'."""
+    import knobs as K
+    r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)
+    return line.replace('Close Quarters', HANDLE) if K.pick('credit', ['persistent', 'tag'], r) == 'tag' else line
 
 
 def song_of(song_dir):
@@ -149,7 +160,7 @@ class Credit:
         span = min(int(round(END_S * FPS)), int(0.4 * self.n))
         self.start = self.n - span
         self._card = None
-        if self.mode == 'tag': self.look = {**self.look, **TAGGED[style], 'line': True}; self.artist = '@close__quarters'; self.start = 0 if self.look.get('whole') else min(int(4 * FPS), self.n // 4)
+        if self.mode == 'tag': self.look = {**self.look, **TAGGED[style], 'line': True}; self.artist = HANDLE; self.start = 0 if self.look.get('whole') else min(int(4 * FPS), self.n // 4)
 
     # -- when -----------------------------------------------------------------------------------------------------
     def card_on(self, i):

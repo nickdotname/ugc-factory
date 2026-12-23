@@ -17,7 +17,7 @@ ST = Style(SEED)
 SHORT = short(); Q = lambda long, brief: brief if SHORT else long      # a cue in beats: the 44-beat value, the 24-beat value
 CL = Clock(SLUG, B0, Q(44, 24), loop=SHORT)
 TITLE, CD, RES = Q(4.0, 2.4), Q(4, 3), Q(34, 18)       # the title fades; 3-2-1-go, one a beat; the lanes fade and the podium comes up
-CREDIT = credit(SLUG)
+CREDIT = credit(SLUG, SEED)
 R = random.Random(SEED * 31 + 7)
 BG = background(ST); FONT = FONTS[ST.font]
 def mix(c1, c2, t): return tuple(int(a * (1 - t) + b * t) for a, b in zip(c1, c2))

@@ -44,9 +44,12 @@ def beats(default=44):
 
 def short(): return beats() == 24
 
-def credit(slug):
+def credit(slug, seed=None):
+    """The song line. With a seed (the races), half of the videos name the band by its page (studio/credit.py `handle`)."""
     s = _load(os.path.join(audio.SONGS, slug, 'song.json'))
-    return '\u266a %s \u2014 %s' % (s.get('title', slug), s.get('artist', 'Close Quarters'))
+    line = '\u266a %s \u2014 %s' % (s.get('title', slug), s.get('artist', 'Close Quarters'))
+    if seed is None: return line
+    import credit as _credit; return _credit.handle(seed, line)
 
 def seconds(clock): return int(round(clock.beats * clock.spb))
 
@@ -292,7 +295,7 @@ CREDIT_AT = (40, 268)   # top left, just inside Instagram's safe area (y 250-150
 def overlay_fixed(f, st, k, beats, credit):
     """What stays still while the camera moves: the progress bar and the song credit."""
     f[0:8] = np.array(st.grid, np.float32); f[0:8, :int(W * min(1, k / beats))] = np.array(st.a, np.float32)
-    sp = text(credit, F(DEJAVU, 28), st.muted); paste(f, sp, CREDIT_AT[0] + sp.shape[1] / (2 * SS), CREDIT_AT[1])
+    tag = '@' in credit; sp = text(credit, F(DEJAVU, 32 if tag else 28), st.fg if tag else st.muted); paste(f, sp, CREDIT_AT[0] + sp.shape[1] / (2 * SS), CREDIT_AT[1])
     return np.clip(f, 0, 255).astype(np.uint8)
 
 LOOP_TAIL = 9   # frames: a looping scene's last 9 frames fade into frame 0 (as illusion, reveal and retro do), so the replay has no seam
