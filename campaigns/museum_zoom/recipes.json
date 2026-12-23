@@ -3905,6 +3905,38 @@
     "cleveland:111656"
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_detail_967375.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "detail",
+   "seed": 967375,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "work": "arnolfini",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "detail:arnolfini"
+   ],
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
