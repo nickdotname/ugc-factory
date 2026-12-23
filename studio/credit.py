@@ -19,6 +19,8 @@ numbers decide between the four ways of showing the credit:
     end          no small line; a card fades in for the last END_S seconds: '♪ Song Title' / 'Close Quarters'
     both         the small line, which gives way to the card for the last END_S seconds
     none         nothing on screen (the caption and first comment still name the song)
+    tag          (TAGGED styles, 2026-12-22, Dylan: send the winners' viewers to the band) '♪ Song · @close__quarters', bigger, up from
+                 the song's second bar to the end; the whole video where it loops without a fade
 
 The card is a credit, never an ask (no "listen now", no "link in bio"), in the song's real title case so it can be
 typed into a search box, set inside Instagram's safe area (x 60-930, y 250-1500), on a dark translucent plate so it
@@ -91,6 +93,10 @@ LOOK = {
     'ascii':    dict(face='mono', line=True, size=28, top=256),         # pixel worlds and letter scenes: the sky / the label's row
     'stopit':   dict(line=False, y=1430),                                # the two-line card, in the empty road
 }
+TAGGED = {'satisfy': dict(size=40, cy=1476), 'oddone': dict(size=34, cy=452, whole=True),
+          # 2026-12-22: each in the place and the type its own credit already has, only bigger, and naming the band's page
+          'illusion': dict(size=38), 'hue': dict(size=34), 'stare': dict(size=36), 'track': dict(size=34), 'duel': dict(size=34), 'tinycode': dict(size=30)}      # the pages with the audience
+HANDLE = '@close__quarters'
 CARDLESS = ('type', 'math', 'race', 'tests8')   # inline credit and a full page of type: no card, no knob
 DEFAULT = dict(face='head', line=True, size=30, cy=1470)
 FACES = {'head': ('Montserrat-ExtraBold.ttf', 44, 'Figtree.ttf', 30), 'mono': ('DejaVuSansMono-Bold.ttf', 40, 'DejaVuSansMono-Bold.ttf', 28)}
@@ -112,7 +118,15 @@ def _font(name, size):
 
 def menu(style):
     """The credit options a style offers, or [] for the text pages."""
-    return [] if style in TEXT_STYLES else list(MODES)
+    return [] if style in TEXT_STYLES else list(MODES) + (['tag'] if style in TAGGED else [])
+
+
+def handle(seed, line):
+    """For a renderer that draws its own credit inline ('♪ Song — Close Quarters') all the way through: in half of the videos
+    (knob `credit`: persistent | tag, on its own dice) the band is named by its page, '♪ Song — @close__quarters'."""
+    import knobs as K
+    r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)
+    return line.replace('Close Quarters', HANDLE) if K.pick('credit', ['persistent', 'tag'], r) == 'tag' else line
 
 
 def song_of(song_dir):
@@ -140,26 +154,29 @@ class Credit:
             self.mode = 'persistent'; self.active = False; return
         import knobs as K
         r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)      # own dice: the other knobs come out as before
-        self.mode = K.pick('credit', opts, r, weights=[ODDS[MODES.index(o)] for o in opts])
+        self.mode = K.pick('credit', opts, r, weights=[7 if o == 'tag' else ODDS[MODES.index(o)] for o in opts])      # half of a tagged page's videos: the other half is what it is compared to
         self.active = True
         self.look = {**DEFAULT, **LOOK.get(style, {}), **(look or {})}
         span = min(int(round(END_S * FPS)), int(0.4 * self.n))
         self.start = self.n - span
         self._card = None
+        if self.mode == 'tag': self.look = {**self.look, **TAGGED[style], 'line': True}; self.artist = HANDLE; self.start = 0 if self.look.get('whole') else min(int(4 * FPS), self.n // 4)
 
     # -- when -----------------------------------------------------------------------------------------------------
     def card_on(self, i):
-        return self.active and self.mode in ('end', 'both') and i >= self.start
+        return self.active and self.mode in ('end', 'both', 'tag') and i >= self.start
 
     def small(self, i):
         """Should the style's own small credit be drawn on frame i?"""
         if not self.active: return True
         if self.mode == 'none' or self.mode == 'end': return False
+        if self.mode == 'tag': return i < self.start + FADE_IN // 2
         if self.mode == 'both' and i >= self.start + FADE_IN // 2: return False   # the card takes its place once it is half in
         return True
 
     def alpha(self, i):
         if not self.card_on(i): return 0.0
+        if self.mode == 'tag' and self.look.get('whole'): return 1.0
         a = min(1.0, (i - self.start + 1) / FADE_IN)
         a = min(a, (self.n - i) / (FADE_OUT + 1))                         # gone by the last frame: a loop meets frame 0 clean
         return max(0.0, min(1.0, a))

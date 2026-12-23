@@ -83,7 +83,7 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
+          if grep -qE "style: (under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
 
@@ -124,7 +124,7 @@ jobs:
         id: separator
         continue-on-error: true
         run: |
-          if grep -qE "style: (breakdown|sides)" studio/nightly.yaml; then
+          if grep -qE "style: (breakdown|sides|clones)" studio/nightly.yaml; then
             python -m venv "$HOME/.sep"
             "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"

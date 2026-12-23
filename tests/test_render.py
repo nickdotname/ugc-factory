@@ -7,6 +7,7 @@ concat-corruption failures they cover are silent when they happen in production.
 
 from __future__ import annotations
 
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -206,6 +207,33 @@ class TestOutputValidation:
         r = FfmpegRenderer(tiny_cap, logger)
         with pytest.raises(ValidationError, match="over the"):
             r.render(request_for(tmp_path, clips, "portrait", ["square"]))
+
+    def test_a_file_just_over_the_cap_is_encoded_again_to_fit(
+        self, config: CampaignConfig, logger: StructuredLogger, tmp_path: Path,
+    ) -> None:
+        """2026-12-22: a finished 80 s story was refused five times for 1 MB."""
+        noisy = tmp_path / "noisy.mp4"
+        subprocess.run(
+            ["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=540x960:r=30:d=6,noise=alls=60:allf=t,scale=1080:1920",
+             "-f", "lavfi", "-i", "sine=d=6", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(noisy)],
+            check=True,
+        )
+        def capped(mb: float) -> CampaignConfig:
+            return config.model_copy(update={
+                "video": config.video.model_copy(update={"max_file_mb": mb}),
+                "composition": config.composition.model_copy(update={"bodies_per_video": 0}),
+            })
+        def request(name: str) -> RenderRequest:
+            return RenderRequest(item_id=name, hook_path=noisy, body_paths=(), music_path=None, output_path=tmp_path / f"{name}.mp4")
+        free = FfmpegRenderer(capped(100), logger).render(request("free")).probe
+        assert free.size_bytes > 4_500_000
+        fitted = FfmpegRenderer(capped(4.5), logger).render(request("fitted")).probe
+        assert 3_000_000 < fitted.size_bytes <= 4_500_000 and fitted.has_audio
+        assert abs(fitted.duration_sec - free.duration_sec) < 0.1 and (fitted.width, fitted.height) == (1080, 1920)
+        assert not list(tmp_path.glob("*-fit*"))
+        # Too small to look right: refused, as before.
+        with pytest.raises(ValidationError, match="over the"):
+            FfmpegRenderer(capped(2), logger).render(request("tiny"))
 
     def test_validation_message_lists_every_problem(
         self, config: CampaignConfig, logger: StructuredLogger,

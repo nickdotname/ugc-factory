@@ -11,3 +11,23 @@ the heap at the bottom is the source, in the order it fell
 what a bouncing ball does to 5,000 letters, in ASCII
 it reaches a wall on every other beat; the code is underneath, for now
 🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+hold your phone further away and it gets sharper
+every letter it touches falls and piles up; the page is the program that draws it
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+your terminal could do this
+every letter it touches falls and piles up; the page is the program that draws it
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+there is no picture file anywhere in this
+every letter it touches falls and piles up; the page is the program that draws it
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+made out of the same stuff as this caption
+every letter it touches falls and piles up; the page is the program that draws it
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

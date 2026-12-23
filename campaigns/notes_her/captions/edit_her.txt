@@ -1,0 +1,19 @@
+# Style edit_her (studio/typed_video.py). The caption opens on the note's first title (src/cli.py TEXT_CARD_STYLES);
+# this is the rest: the song credit and real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #relatable #girlhumor
+
+---
+🎧 {name} – @close__quarters #relatable #girlythings #mood
+
+---
+🎧 {name} – @close__quarters #girlhumor #relatable #overthinking
+
+---
+🎧 {name} – @close__quarters #relatable #latenightthoughts
+
+---
+🎧 {name} – @close__quarters #girlythings #mood
+
+---
+🎧 {name} – @close__quarters #relatable #girlhumor #thoughts

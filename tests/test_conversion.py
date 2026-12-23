@@ -38,7 +38,20 @@ def test_text_pages_have_no_credit_knob():
         assert credit.menu(s) == []
         c = credit.Credit(s, 1, 200, SONG)
         assert not c.active and c.small(0) and not c.card_on(199)
-    assert credit.menu('tinycode') == ['persistent', 'end', 'both', 'none']
+    assert credit.menu('fluid') == ['persistent', 'end', 'both', 'none']
+    assert credit.menu('tinycode') == ['persistent', 'end', 'both', 'none', 'tag']
+
+
+def test_the_tag_names_the_bands_page_in_about_half_of_a_tagged_style(forced):
+    forced()
+    for s in credit.TAGGED:
+        got = [credit.Credit(s, k, 300, SONG).mode for k in range(300)]
+        assert 0.4 < got.count('tag') / 300 < 0.6, s
+    line = '\u266a Talk \u2014 Close Quarters'; got = [credit.handle(k, line) for k in range(300)]
+    assert set(got) == {line, '\u266a Talk \u2014 @close__quarters'} and 0.4 < sum('@' in g for g in got) / 300 < 0.6
+    forced(credit='tag'); c = credit.Credit('hue', 5, 300, SONG)
+    assert c.artist == '@close__quarters' and c.card_on(299) and not c.card_on(0)
+    im, (x, _y) = c.card(); assert x >= 60 and x + im.width <= 1020
 
 
 def test_modes(forced):
@@ -130,7 +143,8 @@ def test_engines_and_psy_are_wired():
     for p in ('psy_video.py', 'asciiviz/engine.py', 'pixelviz/engine.py'):
         assert 'import credit' in open(os.path.join(STUDIO, p)).read()
     for p in ('text_video.py', 'type_video.py', 'mathviz/kit.py'):     # the text cards (no extra); type and the math
-        assert 'import credit' not in open(os.path.join(STUDIO, p)).read()   # engine draw their credit inline, pages full of type
+        src = open(os.path.join(STUDIO, p)).read()                     # engine draw their credit inline, pages full of type: no card, only (the races) the band's page in the line
+        assert '_credit.attach' not in src and '_credit.Credit(' not in src
 
 
 def test_cardless_styles_never_get_a_card(forced):

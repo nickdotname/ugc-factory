@@ -11,3 +11,23 @@ every dot is a character; the signal on the wet road turns on the bar
 umbrellas from above in ASCII, one character at a time
 a ripple opens under every step; about a hundred lines of numpy
 🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+you are looking at a keyboard
+the umbrellas have three bars, the cab has the fourth; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+somewhere in here is the letter your name starts with
+the umbrellas have three bars, the cab has the fourth; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+it only looks shaded because some letters are fatter than others
+the umbrellas have three bars, the cab has the fourth; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+light and shadow, spelled out
+the umbrellas have three bars, the cab has the fourth; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

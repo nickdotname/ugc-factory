@@ -19,7 +19,7 @@ ST = Style(SEED)
 SHORT = short(); Q = lambda long, brief: brief if SHORT else long
 CL = Clock(SLUG, B0, Q(44, 24), loop=SHORT)
 TITLE, CD, RACE0, RACE1, OVER = Q(4.0, 2.4), Q(4, 3), Q(8.0, 6.0), Q(28.0, 16.0), Q(31.0, 17.0)
-CREDIT = credit(SLUG)
+CREDIT = credit(SLUG, SEED)
 BG = background(ST); FONT = FONTS[ST.font]
 def mix(c1, c2, t): return tuple(int(a * (1 - t) + b * t) for a, b in zip(c1, c2))
 N, COLS, ROWS = 400, 40, 10
