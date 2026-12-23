@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T09:34:24.423318Z",
+  "generated_at": "2026-12-23T12:09:22.227535Z",
   "items": [
     {
       "id": "db781c30-570b-4797-b63f-3198eea6c61d",
@@ -36,10 +36,20 @@
       "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-8039c6da-330e-4443-946f-d8509b493012",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T17:32:51.428571-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,10 +89,20 @@
       "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 14000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-f02a414f-18ee-4ecf-baed-a75928141eef",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T19:07:08.571428-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -122,7 +142,17 @@
       "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -165,7 +195,17 @@
       "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -208,7 +248,17 @@
       "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -251,7 +301,17 @@
       "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "retro_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

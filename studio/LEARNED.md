@@ -28,9 +28,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
-- talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -392,9 +392,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
-- talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -756,9 +756,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
-- talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -931,9 +931,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
+<<<<<<< Updated upstream
 - talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
+- wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -1173,7 +1179,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 19:00: weight 1.15 — 8 posts, 73 views, 5.0s watched, 2 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 12:00: weight 1.12 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+=======
+- 12:00: weight 1.11 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 13:00: weight 1.04 — 6 posts, 84 views, 4.0s watched, 0 shares+saves per 1,000 views
 - 21:00: weight 1.02 — 6 posts, 103 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 1.01 — 3 posts, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
@@ -1448,7 +1458,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -1562,8 +1580,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -1720,7 +1743,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -1834,8 +1865,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -1992,7 +2028,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2106,8 +2150,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -2264,7 +2313,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2378,8 +2435,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -2536,7 +2598,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2650,8 +2720,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -2808,7 +2883,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -2922,8 +3005,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -3080,7 +3168,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -3194,8 +3290,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -3352,7 +3453,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -3466,8 +3575,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -3624,7 +3738,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -3738,8 +3860,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -3896,7 +4023,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -4010,8 +4145,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -4168,7 +4308,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -4282,8 +4430,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -4440,7 +4593,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -4554,8 +4715,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -5324,7 +5490,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 19:00: weight 1.15 — 8 posts, 73 views, 5.0s watched, 2 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 12:00: weight 1.12 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+=======
+- 12:00: weight 1.11 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 13:00: weight 1.04 — 6 posts, 84 views, 4.0s watched, 0 shares+saves per 1,000 views
 - 21:00: weight 1.02 — 6 posts, 103 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 1.01 — 3 posts, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
@@ -5635,9 +5805,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -6150,7 +6326,15 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **section**
 - fixation/s03: weight 1.08 — 3 posts, 119 views, 3.8s watched, 20 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+<<<<<<< Updated upstream
 - wont_be_the_same_again/wbtsa_b1-4: weight 1.06 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
+=======
+- wont_be_the_same_again/wbtsa_b1-4: weight 1.05 — 2 posts, 133 views, 3.8s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - wont_be_the_same_again/wbtsa_b1-1: weight 1.05 — 2 posts, 91 views, 4.0s watched, 16 shares+saves per 1,000 views
 - fixation/fixation_a1-2: weight 1.05 — 2 posts, 131 views, 3.7s watched, 4 shares+saves per 1,000 views
 - notta_problem/notta_a1-2: weight 1.04 — 4 posts, 87 views, 3.1s watched, 13 shares+saves per 1,000 views
@@ -6264,8 +6448,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **knob:outline**
 - 0: weight 1.02 — 11 posts, 119 views, 3.0s watched, 4 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
 - 14: weight 0.98 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+=======
+- 14: weight 0.99 — 6 posts, 106 views, 3.2s watched, 10 shares+saves per 1,000 views
+- 8: weight 0.98 — 9 posts, 82 views, 3.0s watched, 4 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:pace**
 - 2: weight 1.04 — 13 posts, 112 views, 3.1s watched, 5 shares+saves per 1,000 views
@@ -6389,11 +6578,18 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s04: weight 1.09 — 1 post, 1522 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s06: weight 1.08 — 1 post, 90204 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.08 — 1 post, 1992 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - subway_maintenance/s02: weight 1.08 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+>>>>>>> Stashed changes
 - prologue/s07: weight 1.08 — 1 post, 1539 views, 0.0s watched, 0 shares+saves per 1,000 views
 - passage_waiting/s06: weight 1.08 — 1 post, 1550 views, 0.0s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s05: weight 1.08 — 1 post, 23340 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 20184 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- subway_maintenance/s02: weight 1.07 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 20s: weight 1.09 — 37 posts, 412 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -7040,7 +7236,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 **hour posted** (shown, not learned: the publisher sets this)
 - 16:00: weight 1.10 — 5 posts, 1273 views, 4.3s watched, 12 shares+saves per 1,000 views
 - 18:00: weight 1.07 — 7 posts, 814 views, 4.0s watched, 26 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 22:00: weight 1.05 — 5 posts, 522 views, 3.7s watched, 14 shares+saves per 1,000 views
+=======
+- 22:00: weight 1.04 — 5 posts, 522 views, 3.7s watched, 14 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 21:00: weight 1.04 — 16 posts, 371 views, 4.1s watched, 11 shares+saves per 1,000 views
 - 14:00: weight 1.04 — 6 posts, 541 views, 3.6s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.03 — 6 posts, 787 views, 4.3s watched, 8 shares+saves per 1,000 views
@@ -7297,7 +7497,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -7370,7 +7574,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -7565,7 +7773,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 19:00: weight 1.15 — 8 posts, 73 views, 5.0s watched, 2 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 12:00: weight 1.12 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+=======
+- 12:00: weight 1.11 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 13:00: weight 1.04 — 6 posts, 84 views, 4.0s watched, 0 shares+saves per 1,000 views
 - 21:00: weight 1.02 — 6 posts, 103 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 1.01 — 3 posts, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
@@ -8297,7 +8509,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -8370,7 +8586,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -10832,8 +11052,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **caption**
 - the circles never see the map. they only know how fast to spin: weight 1.04 — 5 posts, 175 views, 6.1s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the same math that compresses your music, drawing a map: weight 1.03 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
 - Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+=======
+- Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+- the same math that compresses your music, drawing a map: weight 1.02 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - the real border, traced by nothing but spinning circles: weight 1.01 — 10 posts, 175 views, 5.9s watched, 0 shares+saves per 1,000 views
 - one pen, one set of circles, every coastline: weight 1.00 — 1 post, 162 views, 7.6s watched, 0 shares+saves per 1,000 views
 - starts with one circle. the count doubles every few seconds, up to 256: weight 0.99 — 2 posts, 953 views, 12.4s watched, 0 shares+saves per 1,000 views
@@ -12666,11 +12891,18 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s04: weight 1.09 — 1 post, 1522 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s06: weight 1.08 — 1 post, 90204 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.08 — 1 post, 1992 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - subway_maintenance/s02: weight 1.08 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+>>>>>>> Stashed changes
 - prologue/s07: weight 1.08 — 1 post, 1539 views, 0.0s watched, 0 shares+saves per 1,000 views
 - passage_waiting/s06: weight 1.08 — 1 post, 1550 views, 0.0s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s05: weight 1.08 — 1 post, 23340 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 20184 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- subway_maintenance/s02: weight 1.07 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 20s: weight 1.09 — 37 posts, 412 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -13340,8 +13572,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **caption**
 - the circles never see the map. they only know how fast to spin: weight 1.04 — 5 posts, 175 views, 6.1s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the same math that compresses your music, drawing a map: weight 1.03 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
 - Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+=======
+- Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+- the same math that compresses your music, drawing a map: weight 1.02 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - the real border, traced by nothing but spinning circles: weight 1.01 — 10 posts, 175 views, 5.9s watched, 0 shares+saves per 1,000 views
 - one pen, one set of circles, every coastline: weight 1.00 — 1 post, 162 views, 7.6s watched, 0 shares+saves per 1,000 views
 - starts with one circle. the count doubles every few seconds, up to 256: weight 0.99 — 2 posts, 953 views, 12.4s watched, 0 shares+saves per 1,000 views
@@ -13454,8 +13691,13 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **caption**
 - the circles never see the map. they only know how fast to spin: weight 1.04 — 5 posts, 175 views, 6.1s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the same math that compresses your music, drawing a map: weight 1.03 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
 - Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+=======
+- Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+- the same math that compresses your music, drawing a map: weight 1.02 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - the real border, traced by nothing but spinning circles: weight 1.01 — 10 posts, 175 views, 5.9s watched, 0 shares+saves per 1,000 views
 - one pen, one set of circles, every coastline: weight 1.00 — 1 post, 162 views, 7.6s watched, 0 shares+saves per 1,000 views
 - starts with one circle. the count doubles every few seconds, up to 256: weight 0.99 — 2 posts, 953 views, 12.4s watched, 0 shares+saves per 1,000 views
@@ -13734,7 +13976,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - punch: weight 0.98 — 17 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:play**
+<<<<<<< Updated upstream
 - swap: weight 1.12 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+- swap: weight 1.11 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - reveal: weight 1.09 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
 - restyle: weight 0.98 — 4 posts, 143 views, 0.0s watched, 0 shares+saves per 1,000 views
 - puzzle: weight 0.93 — 4 posts, 64 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -13889,7 +14135,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - punch: weight 0.98 — 17 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:play**
+<<<<<<< Updated upstream
 - swap: weight 1.12 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+- swap: weight 1.11 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - reveal: weight 1.09 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
 - restyle: weight 0.98 — 4 posts, 143 views, 0.0s watched, 0 shares+saves per 1,000 views
 - puzzle: weight 0.93 — 4 posts, 64 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -14044,7 +14294,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - punch: weight 0.98 — 17 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:play**
+<<<<<<< Updated upstream
 - swap: weight 1.12 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+- swap: weight 1.11 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - reveal: weight 1.09 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
 - restyle: weight 0.98 — 4 posts, 143 views, 0.0s watched, 0 shares+saves per 1,000 views
 - puzzle: weight 0.93 — 4 posts, 64 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -14199,7 +14453,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - punch: weight 0.98 — 17 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:play**
+<<<<<<< Updated upstream
 - swap: weight 1.12 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+- swap: weight 1.11 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - reveal: weight 1.09 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
 - restyle: weight 0.98 — 4 posts, 143 views, 0.0s watched, 0 shares+saves per 1,000 views
 - puzzle: weight 0.93 — 4 posts, 64 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -14700,9 +14958,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
-- talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -14875,9 +15133,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
-- talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -15050,9 +15308,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
-- talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -15292,7 +15550,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 19:00: weight 1.15 — 8 posts, 73 views, 5.0s watched, 2 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 12:00: weight 1.12 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+=======
+- 12:00: weight 1.11 — 3 posts, 159 views, 5.4s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 13:00: weight 1.04 — 6 posts, 84 views, 4.0s watched, 0 shares+saves per 1,000 views
 - 21:00: weight 1.02 — 6 posts, 103 views, 4.2s watched, 0 shares+saves per 1,000 views
 - 20:00: weight 1.01 — 3 posts, 112 views, 3.5s watched, 0 shares+saves per 1,000 views
@@ -15702,7 +15964,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -15775,7 +16041,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -15883,7 +16153,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -15956,7 +16230,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -16064,7 +16342,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -16137,7 +16419,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -16245,7 +16531,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -16318,7 +16608,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -16426,7 +16720,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -16499,7 +16797,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -16607,7 +16909,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 67 posts counted (3 more are too new). Typical post: 44 views, 2.5 seconds watched.
 
 **style**
+<<<<<<< Updated upstream
 - sides: weight 1.08 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+=======
+- sides: weight 1.07 — 3 posts, 52 views, 6.5s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - memorytake: weight 1.03 — 1 post, 162 views, 6.7s watched, 0 shares+saves per 1,000 views
 - memory: weight 1.03 — 5 posts, 143 views, 4.9s watched, 2 shares+saves per 1,000 views
 - dream: weight 1.00 — 12 posts, 47 views, 2.2s watched, 0 shares+saves per 1,000 views
@@ -16680,7 +16986,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - the most satisfying thing an old pc ever did: weight 1.03 — 1 post, 190 views, 6.2s watched, 0 shares+saves per 1,000 views
 - the fan was the only sound in the house: weight 1.03 — 1 post, 156 views, 4.9s watched, 0 shares+saves per 1,000 views
 - the family computer, after dinner, 2003: weight 1.03 — 2 posts, 106 views, 6.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the door was not here yesterday: weight 1.03 — 1 post, 138 views, 3.3s watched, 0 shares+saves per 1,000 views
+=======
+- recorded over somebody's birthday party: weight 1.03 — 1 post, 238 views, 3.8s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **knob:audio**
 - vocals: weight 1.01 — 10 posts, 74 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -16823,7 +17133,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 18:00: weight 1.03 — 19 posts, 16 views, 4.0s watched, 6 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 17:00: weight 1.02 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+=======
+- 17:00: weight 1.01 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 19:00: weight 1.00 — 3 posts, 28 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 15:00: weight 1.00 — 4 posts, 55 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 11:00: weight 0.99 — 4 posts, 33 views, 3.0s watched, 0 shares+saves per 1,000 views
@@ -16897,6 +17211,10 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - grain: weight 1.02 — 7 posts, 43 views, 2.9s watched, 2 shares+saves per 1,000 views
 - halftone: weight 1.00 — 3 posts, 25 views, 3.1s watched, 0 shares+saves per 1,000 views
 - clean: weight 0.99 — 4 posts, 29 views, 2.3s watched, 10 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- riso: weight 0.97 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - none: weight 0.97 — 6 posts, 33 views, 2.4s watched, 0 shares+saves per 1,000 views
 - riso: weight 0.96 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
 
@@ -16940,7 +17258,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 18:00: weight 1.03 — 19 posts, 16 views, 4.0s watched, 6 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 17:00: weight 1.02 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+=======
+- 17:00: weight 1.01 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 19:00: weight 1.00 — 3 posts, 28 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 15:00: weight 1.00 — 4 posts, 55 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 11:00: weight 0.99 — 4 posts, 33 views, 3.0s watched, 0 shares+saves per 1,000 views
@@ -17014,6 +17336,10 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - grain: weight 1.02 — 7 posts, 43 views, 2.9s watched, 2 shares+saves per 1,000 views
 - halftone: weight 1.00 — 3 posts, 25 views, 3.1s watched, 0 shares+saves per 1,000 views
 - clean: weight 0.99 — 4 posts, 29 views, 2.3s watched, 10 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- riso: weight 0.97 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - none: weight 0.97 — 6 posts, 33 views, 2.4s watched, 0 shares+saves per 1,000 views
 - riso: weight 0.96 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
 
@@ -17057,7 +17383,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 18:00: weight 1.03 — 19 posts, 16 views, 4.0s watched, 6 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 17:00: weight 1.02 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+=======
+- 17:00: weight 1.01 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 19:00: weight 1.00 — 3 posts, 28 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 15:00: weight 1.00 — 4 posts, 55 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 11:00: weight 0.99 — 4 posts, 33 views, 3.0s watched, 0 shares+saves per 1,000 views
@@ -17131,6 +17461,10 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - grain: weight 1.02 — 7 posts, 43 views, 2.9s watched, 2 shares+saves per 1,000 views
 - halftone: weight 1.00 — 3 posts, 25 views, 3.1s watched, 0 shares+saves per 1,000 views
 - clean: weight 0.99 — 4 posts, 29 views, 2.3s watched, 10 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- riso: weight 0.97 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - none: weight 0.97 — 6 posts, 33 views, 2.4s watched, 0 shares+saves per 1,000 views
 - riso: weight 0.96 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
 
@@ -17174,7 +17508,11 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 
 **hour posted** (shown, not learned: the publisher sets this)
 - 18:00: weight 1.03 — 19 posts, 16 views, 4.0s watched, 6 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 17:00: weight 1.02 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+=======
+- 17:00: weight 1.01 — 5 posts, 119 views, 2.5s watched, 2 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 19:00: weight 1.00 — 3 posts, 28 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 15:00: weight 1.00 — 4 posts, 55 views, 2.4s watched, 0 shares+saves per 1,000 views
 - 11:00: weight 0.99 — 4 posts, 33 views, 3.0s watched, 0 shares+saves per 1,000 views
@@ -17248,6 +17586,10 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - grain: weight 1.02 — 7 posts, 43 views, 2.9s watched, 2 shares+saves per 1,000 views
 - halftone: weight 1.00 — 3 posts, 25 views, 3.1s watched, 0 shares+saves per 1,000 views
 - clean: weight 0.99 — 4 posts, 29 views, 2.3s watched, 10 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- riso: weight 0.97 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - none: weight 0.97 — 6 posts, 33 views, 2.4s watched, 0 shares+saves per 1,000 views
 - riso: weight 0.96 — 8 posts, 13 views, 2.7s watched, 7 shares+saves per 1,000 views
 
@@ -19505,7 +19847,11 @@ No posts with numbers yet.
 **hour posted** (shown, not learned: the publisher sets this)
 - 16:00: weight 1.10 — 5 posts, 1273 views, 4.3s watched, 12 shares+saves per 1,000 views
 - 18:00: weight 1.07 — 7 posts, 814 views, 4.0s watched, 26 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 22:00: weight 1.05 — 5 posts, 522 views, 3.7s watched, 14 shares+saves per 1,000 views
+=======
+- 22:00: weight 1.04 — 5 posts, 522 views, 3.7s watched, 14 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 21:00: weight 1.04 — 16 posts, 371 views, 4.1s watched, 11 shares+saves per 1,000 views
 - 14:00: weight 1.04 — 6 posts, 541 views, 3.6s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.03 — 6 posts, 787 views, 4.3s watched, 8 shares+saves per 1,000 views
@@ -19664,7 +20010,11 @@ No posts with numbers yet.
 **hour posted** (shown, not learned: the publisher sets this)
 - 16:00: weight 1.10 — 5 posts, 1273 views, 4.3s watched, 12 shares+saves per 1,000 views
 - 18:00: weight 1.07 — 7 posts, 814 views, 4.0s watched, 26 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - 22:00: weight 1.05 — 5 posts, 522 views, 3.7s watched, 14 shares+saves per 1,000 views
+=======
+- 22:00: weight 1.04 — 5 posts, 522 views, 3.7s watched, 14 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - 21:00: weight 1.04 — 16 posts, 371 views, 4.1s watched, 11 shares+saves per 1,000 views
 - 14:00: weight 1.04 — 6 posts, 541 views, 3.6s watched, 7 shares+saves per 1,000 views
 - 20:00: weight 1.03 — 6 posts, 787 views, 4.3s watched, 8 shares+saves per 1,000 views
@@ -19954,9 +20304,9 @@ No posts with numbers yet.
 - evil_close_quarters: weight 0.98 — 9 posts, 111 views, 4.2s watched, 1 shares+saves per 1,000 views
 
 **section**
-- talk/s05: weight 1.05 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.04 — 1 post, 135 views, 7.3s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s04: weight 1.04 — 1 post, 146 views, 7.2s watched, 0 shares+saves per 1,000 views
+- talk/s05: weight 1.04 — 1 post, 147 views, 6.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s01: weight 1.03 — 1 post, 165 views, 6.3s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.03 — 1 post, 99 views, 5.1s watched, 30 shares+saves per 1,000 views
 - prologue/s10: weight 1.03 — 1 post, 150 views, 4.2s watched, 7 shares+saves per 1,000 views
@@ -23225,9 +23575,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -23430,9 +23786,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -23635,9 +23997,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -23840,9 +24208,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -24045,9 +24419,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -24250,9 +24630,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -24455,9 +24841,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -24660,9 +25052,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -24865,9 +25263,15 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 2742 views, 8.5s watched, 1 shares+saves per 1,000 views
 - full_ride/s01: weight 1.04 — 2 posts, 2459 views, 7.6s watched, 0 shares+saves per 1,000 views
 - evil_close_quarters/s10: weight 1.04 — 3 posts, 2058 views, 9.5s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - talk/s07: weight 1.03 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
 - recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
 - recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+=======
+- recess_rewind/s05: weight 1.03 — 1 post, 1837 views, 12.0s watched, 1 shares+saves per 1,000 views
+- recess_rewind/s02: weight 1.03 — 2 posts, 3763 views, 11.7s watched, 1 shares+saves per 1,000 views
+- talk/s07: weight 1.02 — 2 posts, 2139 views, 13.9s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 10s: weight 1.08 — 62 posts, 1866 views, 8.2s watched, 0 shares+saves per 1,000 views
@@ -25425,11 +25829,18 @@ No posts with numbers yet.
 - prologue/s04: weight 1.09 — 1 post, 1522 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s06: weight 1.08 — 1 post, 90204 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.08 — 1 post, 1992 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - subway_maintenance/s02: weight 1.08 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+>>>>>>> Stashed changes
 - prologue/s07: weight 1.08 — 1 post, 1539 views, 0.0s watched, 0 shares+saves per 1,000 views
 - passage_waiting/s06: weight 1.08 — 1 post, 1550 views, 0.0s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s05: weight 1.08 — 1 post, 23340 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 20184 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- subway_maintenance/s02: weight 1.07 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 20s: weight 1.09 — 37 posts, 412 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -25564,11 +25975,18 @@ No posts with numbers yet.
 - prologue/s04: weight 1.09 — 1 post, 1522 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s06: weight 1.08 — 1 post, 90204 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.08 — 1 post, 1992 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - subway_maintenance/s02: weight 1.08 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+>>>>>>> Stashed changes
 - prologue/s07: weight 1.08 — 1 post, 1539 views, 0.0s watched, 0 shares+saves per 1,000 views
 - passage_waiting/s06: weight 1.08 — 1 post, 1550 views, 0.0s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s05: weight 1.08 — 1 post, 23340 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 20184 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- subway_maintenance/s02: weight 1.07 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 20s: weight 1.09 — 37 posts, 412 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -25703,11 +26121,18 @@ No posts with numbers yet.
 - prologue/s04: weight 1.09 — 1 post, 1522 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s06: weight 1.08 — 1 post, 90204 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.08 — 1 post, 1992 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - subway_maintenance/s02: weight 1.08 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+>>>>>>> Stashed changes
 - prologue/s07: weight 1.08 — 1 post, 1539 views, 0.0s watched, 0 shares+saves per 1,000 views
 - passage_waiting/s06: weight 1.08 — 1 post, 1550 views, 0.0s watched, 0 shares+saves per 1,000 views
 - epilogue_dismissal/s05: weight 1.08 — 1 post, 23340 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s04: weight 1.07 — 1 post, 20184 views, 0.0s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
+=======
+- subway_maintenance/s02: weight 1.07 — 1 post, 1640 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 
 **length**
 - under 20s: weight 1.09 — 37 posts, 412 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -25890,8 +26315,13 @@ No posts with numbers yet.
 - song: weight 0.88 — 6 posts, 129 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:line**
+<<<<<<< Updated upstream
 - n044: weight 1.08 — 2 posts, 737 views, 0.0s watched, 0 shares+saves per 1,000 views
 - n005: weight 1.08 — 1 post, 213 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+- n005: weight 1.08 — 1 post, 213 views, 0.0s watched, 0 shares+saves per 1,000 views
+- n044: weight 1.07 — 2 posts, 737 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - n089: weight 1.06 — 1 post, 175 views, 0.0s watched, 0 shares+saves per 1,000 views
 - n083: weight 1.06 — 1 post, 188 views, 0.0s watched, 0 shares+saves per 1,000 views
 - n075: weight 1.05 — 1 post, 1331 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -26405,7 +26835,11 @@ No posts with numbers yet.
 - punch: weight 0.98 — 17 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:play**
+<<<<<<< Updated upstream
 - swap: weight 1.12 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+- swap: weight 1.11 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - reveal: weight 1.09 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
 - restyle: weight 0.98 — 4 posts, 143 views, 0.0s watched, 0 shares+saves per 1,000 views
 - puzzle: weight 0.93 — 4 posts, 64 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -26560,7 +26994,11 @@ No posts with numbers yet.
 - punch: weight 0.98 — 17 posts, 131 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:play**
+<<<<<<< Updated upstream
 - swap: weight 1.12 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+=======
+- swap: weight 1.11 — 4 posts, 161 views, 0.0s watched, 0 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - reveal: weight 1.09 — 4 posts, 152 views, 0.0s watched, 0 shares+saves per 1,000 views
 - restyle: weight 0.98 — 4 posts, 143 views, 0.0s watched, 0 shares+saves per 1,000 views
 - puzzle: weight 0.93 — 4 posts, 64 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -29153,8 +29591,13 @@ No posts with numbers yet.
 
 **caption**
 - the circles never see the map. they only know how fast to spin: weight 1.04 — 5 posts, 175 views, 6.1s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the same math that compresses your music, drawing a map: weight 1.03 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
 - Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+=======
+- Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+- the same math that compresses your music, drawing a map: weight 1.02 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - the real border, traced by nothing but spinning circles: weight 1.01 — 10 posts, 175 views, 5.9s watched, 0 shares+saves per 1,000 views
 - one pen, one set of circles, every coastline: weight 1.00 — 1 post, 162 views, 7.6s watched, 0 shares+saves per 1,000 views
 - starts with one circle. the count doubles every few seconds, up to 256: weight 0.99 — 2 posts, 953 views, 12.4s watched, 0 shares+saves per 1,000 views
@@ -29267,8 +29710,13 @@ No posts with numbers yet.
 
 **caption**
 - the circles never see the map. they only know how fast to spin: weight 1.04 — 5 posts, 175 views, 6.1s watched, 0 shares+saves per 1,000 views
+<<<<<<< Updated upstream
 - the same math that compresses your music, drawing a map: weight 1.03 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
 - Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+=======
+- Fourier said any closed shape is a sum of circles. here is a country t: weight 1.03 — 9 posts, 174 views, 5.9s watched, 1 shares+saves per 1,000 views
+- the same math that compresses your music, drawing a map: weight 1.02 — 5 posts, 186 views, 7.2s watched, 1 shares+saves per 1,000 views
+>>>>>>> Stashed changes
 - the real border, traced by nothing but spinning circles: weight 1.01 — 10 posts, 175 views, 5.9s watched, 0 shares+saves per 1,000 views
 - one pen, one set of circles, every coastline: weight 1.00 — 1 post, 162 views, 7.6s watched, 0 shares+saves per 1,000 views
 - starts with one circle. the count doubles every few seconds, up to 256: weight 0.99 — 2 posts, 953 views, 12.4s watched, 0 shares+saves per 1,000 views

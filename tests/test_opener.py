@@ -18,6 +18,8 @@ ASKED |= {'gags', 'clones', 'rhymes', 'wash', 'rink', 'turbine', 'vacuum', 'smas
 ASKED |= {'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
 ASKED |= {'freeze'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'burst'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
+ASKED |= {'insides'}      # 2026-12-22: the machine is running on frame 0
+ASKED |= {'spots', 'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
 NATIVE = {'peek', 'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
 
 

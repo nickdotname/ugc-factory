@@ -49,6 +49,11 @@ targets:
     experiment: true
     per_night: 1
     join: 22
+  - campaign: retro_arcade     # studio/insides_video.py (2026-12-22): why the aliens speed up: a machine that moves one alien per screen, run for real; the march meets the song at 22 left
+    style: insides             # live 2026-12-23 (Dylan: yes). Evil Close Quarters only; one film a story of insides_video.STORIES, each made once (nightly.insides_ok).
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
@@ -516,10 +521,16 @@ targets:
     style: places
     # live 2026-12-22 (Dylan: "we can merge these all"): one of feel's two slots
     experiment: true
+    paused: true               # 2026-12-23: its slot to spots; what is booked still posts
     per_night: 1
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: crowd games (studio/crowd_video.py, 2026-12-22): pick a side, freeze, catch the wave, get low
     style: crowd             # live 2026-12-22 (Dylan: "def good to post"); more movement is being built
+    experiment: true
+    per_night: 1
+    join: 32
+  - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
+    style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true
     per_night: 1
     join: 32
@@ -1146,11 +1157,10 @@ targets:
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
-    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): sand and blocks take turns
+    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): four questions take turns
     experiment: true
-    # 2026-12-23: pond and dominoes are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
-    # HELD in studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
-    retire: {question: [pond, dominoes]}
+    # 2026-12-23: pond and dominoes on (Dylan: "Yes all great!"). A question waits for his yes in `retire` here and HELD in
+    # studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
     per_night: 1
     join: 24
   - campaign: museum_zoom     # @zoom.into.art
