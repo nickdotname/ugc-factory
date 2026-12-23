@@ -12,7 +12,7 @@ def lib():
     src = os.path.join(HERE, 'draw.c'); so = os.path.join(os.environ.get('TMPDIR', '/tmp'), 'cq-crowd-%d.so' % int(os.path.getmtime(src) * 10))
     if not os.path.exists(so): part = so + '.%d' % os.getpid(); subprocess.run(['cc', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-shared', '-fPIC', '-o', part, src, '-lm'], check=True); os.replace(part, so)
     L = ctypes.CDLL(so); f, i = ctypes.c_float, ctypes.c_int
-    for name, args in dict(init=[ctypes.c_uint], aim=[f, f], sky=[F32], plate=[U8, F32], crowd=[F32, F32, i, f], caps_over=[F32, i], air=[F32, i, f, f, f], mask=[U8, i, i] + [f] * 7 + [i], spot=[f] * 4, finish=[U8, f, f, i]).items():
+    for name, args in dict(init=[ctypes.c_uint], aim=[f] * 6, sky=[F32], plate=[U8, F32], crowd=[F32, F32, i, f], caps_over=[F32, i], air=[F32, i, f, f, f], mask=[U8, i, i] + [f] * 7 + [i, f, f, f], puffs=[F32, i], smear=[i], spot=[f] * 4, finish=[U8, f, f, i]).items():
         fn = getattr(L, name); fn.argtypes = args; fn.restype = None
     return L
 
@@ -21,8 +21,16 @@ a32 = lambda v: np.ascontiguousarray(np.asarray(v, np.float32))
 
 
 class Cam:
-    def __init__(self, f=1130, h=4.55, hor=905): self.f, self.h, self.hor, self.x = f, h, hor, 0.0
-    def __call__(self, p): z = np.maximum(p[..., 2], .5); s = self.f / z; return W / 2 + (p[..., 0] - self.x) * s, self.hor + (self.h - p[..., 1]) * s, s
+    """Where we stand: x, h (height), z in metres, yaw and roll in radians, f in pixels. dy moves the whole view down the page."""
+    def __init__(self): self.set(0, 4.55, 0)
+    def set(self, x, h, z, yaw=0., roll=0., f=1130., dy=0.):
+        self.x, self.h, self.z, self.yaw, self.roll, self.f = x, h, z, yaw, roll, f; self.hor = 905 + 113 * (f / 1130 - 1) + dy; self.co, self.si = math.cos(yaw), math.sin(yaw); self.cr, self.sr = math.cos(roll), math.sin(roll)
+    def turn(self, X, Y): ex, ey = X - 540, Y - 900; return 540 + ex * self.cr - ey * self.sr, 900 + ex * self.sr + ey * self.cr
+    def depth(self, x, z): return (x - self.x) * self.si + (z - self.z) * self.co
+    def __call__(self, p): dx, dz = p[..., 0] - self.x, p[..., 2] - self.z; d = np.maximum(dx * self.si + dz * self.co, .25); s = self.f / d; X, Y = self.turn(540 + (dx * self.co - dz * self.si) * s, self.hor + (self.h - p[..., 1]) * s); return X, Y, s
+    def far(self, X, Y):
+        """A point of the far picture (drawn for a camera at rest) on the page."""
+        q = self.f / 1130; return self.turn(540 - self.f * math.tan(self.yaw) + (X - 540) * q, self.hor + (Y - 905) * q)
 
 
 def capsules(c, J, WL, loc, cam, fill, rim, sun):
@@ -33,7 +41,7 @@ def capsules(c, J, WL, loc, cam, fill, rim, sun):
         q[:, 15] = sh0; q[:, 16] = sh1; mx, my = (xa + xb) / 2 - sun[0], (ya + yb) / 2 - sun[1]; d = np.hypot(mx, my) + 60; q[:, 17], q[:, 18] = -mx / d, -my / d - .18; 
         if on is not None: q[~on, 0:6] = [-9999, -9999, 0, -9999, -9999, 0]
         if flat is not None: q[:, 19] = 1
-        out.append(q); dep.append((a[:, 2] + b[:, 2]) / 2 - bias)
+        out.append(q); dep.append(cam.f / 2 * (1 / sa + 1 / sb) - bias)
     hk = 1.26      # heads a quarter bigger than life: they read as people at forty pixels
     at = lambda base, a, u, f: WL(base[:, 0] + a, base[:, 1] + u, base[:, 2] + f)
     ah = lambda a, u, f: WL(hd[:, 0] + a * hk, hd[:, 1] + u * hk, hd[:, 2] + f * hk); addh = lambda p, ra, q, rb, *r, **k: add(p, ra * hk, q, rb * hk, *r, **k)
@@ -69,12 +77,13 @@ def capsules(c, J, WL, loc, cam, fill, rim, sun):
     return np.stack(out, 1), np.stack(dep, 1)
 
 
-def pile(c, caps, dep, extra=()):
-    """Everybody's capsules in one list, far row first and far limb first; extra: [(row, depth of its owner, capsules (k, 20))]. -> caps, [first, count] per row (row = rows - 1 .. 0)"""
-    n, K = caps.shape[:2]; o = np.argsort(-dep, 1); caps = np.take_along_axis(caps, o[..., None], 1); order = np.argsort(-c.z, kind='stable'); parts = []; spans = []
-    for r in range(c.rows - 1, -1, -1):
-        rows = [(c.z[i], caps[i][caps[i][:, 0] > -9000]) for i in order if c.row[i] == r] + [(z, q) for rr, z, q in extra if rr == r]; rows.sort(key=lambda v: -v[0]); a = sum(len(p) for p in parts); parts += [q for _z, q in rows]; spans.append((a, sum(len(p) for p in parts) - a))
-    return a32(np.concatenate(parts)), spans
+def pile(depth, caps, dep, extra=(), bins=22):
+    """Everybody's capsules in one list, the farthest person first and each one's farthest limb first; extra: [(depth, capsules (k, 20))].
+    -> the list, and [(first, count, how far)] for the layers of haze between them."""
+    n, K = caps.shape[:2]; on = (caps[..., 0] > -9000) & (depth[:, None] > .62); D = np.broadcast_to(depth[:, None], (n, K))[on]; q = caps[on]; l = dep[on]
+    if len(extra): D = np.concatenate([D] + [np.full(len(e), d) if np.isscalar(d) else d for d, e in extra]); q = np.concatenate([q] + [e for _d, e in extra]); l = np.concatenate([l] + [-np.arange(len(e)) * 1e-3 for _d, e in extra])
+    o = np.lexsort((-l, -D)); D = D[o]; q = q[o]; e = np.geomspace(max(D[0], 2.) + .01, max(D[-1], .6), bins + 1) if len(D) else []; at = np.searchsorted(-D, -np.asarray(e)); at[0], at[-1] = 0, len(D)
+    return a32(q), [(int(at[k]), int(at[k + 1] - at[k]), math.sqrt(e[k] * e[k + 1])) for k in range(bins)]
 
 
 # ---------------------------------------------------------------- letters bent into shapes

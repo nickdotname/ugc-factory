@@ -5003,8 +5003,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-6aa84c05-89c7-423b-86df-e27bf171305f",
+      "post_ids": {
+        "petri_ig": "igo-6aa84c05-89c7-423b-86df-e27bf171305f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5038,8 +5040,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-acf7deea-0f56-4657-8c6e-0a5f1a58a4ae",
+      "post_ids": {
+        "petri_ig": "igo-acf7deea-0f56-4657-8c6e-0a5f1a58a4ae"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5073,8 +5077,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3a4b1104-0699-4da7-9732-960cbab1cedb",
+      "post_ids": {
+        "petri_ig": "igo-3a4b1104-0699-4da7-9732-960cbab1cedb"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5108,8 +5114,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-19b8cc48-ed10-46ff-838e-71ece69ff549",
+      "post_ids": {
+        "petri_ig": "igo-19b8cc48-ed10-46ff-838e-71ece69ff549"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5143,8 +5151,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-32e6746c-0f3c-4f4a-9359-cb13c4207a62",
+      "post_ids": {
+        "petri_ig": "igo-32e6746c-0f3c-4f4a-9359-cb13c4207a62"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5178,8 +5188,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9f9a4886-3367-4562-84d2-f4edc05ba12c",
+      "post_ids": {
+        "petri_ig": "igo-9f9a4886-3367-4562-84d2-f4edc05ba12c"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5213,8 +5225,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b869ecca-dd38-4034-be25-4c53cafb87e8",
+      "post_ids": {
+        "petri_ig": "igo-b869ecca-dd38-4034-be25-4c53cafb87e8"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -5281,14 +5295,189 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3095f34c-bac1-4f45-8119-3538a7fcd522",
+      "post_ids": {
+        "petri_ig": "igo-3095f34c-bac1-4f45-8119-3538a7fcd522"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-23T09:33:45.190566Z",
+      "item_id": "66779c60-5d1c-4ac6-bc1e-e203d4cf9d84",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "put right layer by layer, counted as it goes\n🎧 Hair of the Dog – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.389,
+        "anchor_y": 0.287,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-23T09:33:45.190566Z",
+      "item_id": "acc6f71c-437a-4ddc-8896-45c38b88db63",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the bar does not skip ahead. neither does the number\n🎧 Prologue: Before – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.379,
+        "anchor_y": 0.385,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "88be32c79949dd3aa1dcfdcee4a5a4e4c6ff1c2537914c3f4d86b5b3895368ee",
+      "timestamp": "2026-12-23T09:33:45.190566Z",
+      "item_id": "ddbd175d-8ade-4959-990c-ba25ff510744",
+      "hook": "hook_04.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it stops turning once there is nothing left to fix\n🎧 Fixation – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "fixation",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.254,
+        "anchor_y": 0.552,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-23T09:33:45.190566Z",
+      "item_id": "cd443f45-fd8c-4548-ad66-f0854263dbf5",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "nothing gets wiped away. it just gets put back\n🎧 Suspended – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.554,
+        "anchor_y": 0.426,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-23T09:33:45.190566Z",
+      "item_id": "99363e7c-a31d-4eae-a27b-02803adf1d53",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "change the feed or kill rate by a few thousandths and you get a different pattern\n🎧 Silver and Gold – @close__quarters #turingpattern #reactiondiffusion #generativeart #simulation #mathart",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.693,
+        "anchor_y": 0.391,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
