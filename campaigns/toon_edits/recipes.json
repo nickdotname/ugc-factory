@@ -207,6 +207,11 @@
     "pi",
     "half",
     "third"
+   ],
+   "centre": [
+    "1",
+    "41",
+    "17"
    ]
   },
   "math3d": {
@@ -6476,6 +6481,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s05_math_31901.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "math",
+   "seed": 31901,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "ulam",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.0",
+    "glow": "0.6",
+    "chip": "tag",
+    "centre": "41",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -6563,6 +6602,11 @@
     "pi": 3.0,
     "half": 1.0,
     "third": 1.0
+   },
+   "centre": {
+    "1": 2.0,
+    "41": 2.0,
+    "17": 1.0
    }
   },
   "math3d": {
@@ -6781,6 +6825,11 @@
     "pi",
     "half",
     "third"
+   ],
+   "centre": [
+    "1",
+    "41",
+    "17"
    ]
   },
   "math3d": {
