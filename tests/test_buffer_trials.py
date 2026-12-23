@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import io
 import json
-import runpy
+import os
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
@@ -206,21 +206,30 @@ def test_history_grows_no_field_where_there_are_no_trials() -> None:
 
 # ---- the show
 
-def test_the_show_stays_a_regular_reel(tmp_path, monkeypatch, capsys) -> None:
-    """studio/post_file.py as post_file.yml runs it for an episode, with nothing leaving the machine."""
-    sent: list[PublishRequest] = []
-    monkeypatch.setattr(BufferPublisher, "create_post", lambda self, r: sent.append(r) or PublishedPost(post_id="show-1", scheduled_for=r.scheduled_for))
-    monkeypatch.setattr(subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 0))
-    monkeypatch.setenv("BUFFER_API_KEY", "k")
-    video = tmp_path / "day.mp4"
+def test_the_show_stays_a_regular_reel(tmp_path) -> None:
+    """studio/post_file.py as post_file.yml runs it for an episode, with nothing leaving the machine: the release upload
+    and Buffer are stood in for, and what Buffer would have been sent is written down."""
+    video, out = tmp_path / "day.mp4", tmp_path / "sent.json"
     video.write_bytes(b"x")
-    monkeypatch.setattr(sys, "argv", ["post_file.py", "--campaign", "nick_studio", "--video", str(video), "--song", "talk",
-                                      "--caption", "Day 2", "--at", "2099-12-24T20:00:00-05:00"])
-    with pytest.raises(SystemExit) as done:
-        runpy.run_path(str(REPO / "studio" / "post_file.py"), run_name="__main__")
-    assert not done.value.code
-    assert len(sent) == 1 and sent[0].trial is False and sent[0].share_to_feed is True
+    stand_in = tmp_path / "run_show.py"
+    stand_in.write_text(f"""
+import json, runpy, subprocess, sys
+sys.path.insert(0, {str(REPO)!r})
+from src.publishers import buffer
+from src.publishers.base import PublishedPost
+def create(self, r):
+    open({str(out)!r}, "w").write(r.model_dump_json())
+    return PublishedPost(post_id="show-1", scheduled_for=r.scheduled_for)
+buffer.BufferPublisher.create_post = create
+subprocess.run = lambda *a, **k: subprocess.CompletedProcess(a, 0)
+sys.argv = ["post_file.py", "--campaign", "nick_studio", "--video", {str(video)!r}, "--song", "talk", "--caption", "Day 2",
+            "--at", "2099-12-24T20:00:00-05:00"]
+runpy.run_path({str(REPO / "studio" / "post_file.py")!r}, run_name="__main__")
+""")
+    done = subprocess.run([sys.executable, str(stand_in)], capture_output=True, text=True, env={**os.environ, "BUFFER_API_KEY": "k"})
+    assert done.returncode == 0, done.stderr
+    request = PublishRequest.model_validate_json(out.read_text())
+    assert request.trial is False and request.share_to_feed is True
     s = Buffer()
-    monkeypatch.undo()
-    publisher(s).create_post(sent[0])
+    publisher(s).create_post(request)
     assert s.created[0]["metadata"]["instagram"] == {"type": "reel", "shouldShareToFeed": True}

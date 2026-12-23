@@ -4,6 +4,7 @@ who is a sock, with an arm in it."""
 import math, cv2, numpy as np
 from . import kit as k
 from .kit import Pen, W, H, clamp, ease, lerp, ramp, back, out
+from .relief import Set
 
 F, SMALL = 'TitanOne-Regular.ttf', 'Poppins-Bold.ttf'
 TOMATO, MUST, CREAM, OAT, GREYW, FOREST, RUST, DARK, TEAL = '#C93A24', '#D99A2B', '#F2E3C4', '#D8C09A', '#8E8C86', '#3F6B45', '#A8452A', '#2A1D18', '#2E6E68'
@@ -17,26 +18,6 @@ def knit_tile(n=2600, cw=26, ch=20):
 
 
 KNIT = None
-
-
-class Set:
-    """A picture built from soft pieces, back to front."""
-    def __init__(self, bg): self.img = bg
-
-    def piece(self, draw, color=None, knit=1., at=(0, 0), turn=0., size=1., round_=26, drop=.42, dist=16, shine=0.):
-        """draw(pen) makes the shape (any colours; color=None keeps them). knit: how much of the stitch shows; at/turn/size: where the wool's own grid is."""
-        p = Pen(); draw(p); c, a = p.layer(); ys = np.flatnonzero(a[::8, ::8, 0].max(1)); xs = np.flatnonzero(a[::8, ::8, 0].max(0))
-        if not len(ys): return
-        m = 72; y0, y1, x0, x1 = max(0, ys[0] * 8 - m), min(H, ys[-1] * 8 + 8 + m), max(0, xs[0] * 8 - m), min(W, xs[-1] * 8 + 8 + m); s = (slice(y0, y1), slice(x0, x1)); c, a = c[s], a[s]; A = a[..., 0]
-        if color is not None: c = np.array(k.rgb(color)[::-1], 'f4') * a
-        if knit:
-            q = math.radians(turn); n = KNIT.shape[0]; ct, st = math.cos(q) / size, math.sin(q) / size; M = np.float32([[ct, st, n / 2 + (x0 - at[0]) * ct + (y0 - at[1]) * st], [-st, ct, n / 2 + (x0 - at[0]) * -st + (y0 - at[1]) * ct]])
-            w = cv2.warpAffine(KNIT, M, (x1 - x0, y1 - y0), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_WRAP); c = c * (1 + knit * (w - 1))[..., None]
-            e = cv2.GaussianBlur(A, (0, 0), 1.6); fz = np.clip((e - .5 + .30 * np.maximum(np.roll(k.noise(12, 2), (y0, x0), (0, 1))[:y1 - y0, :x1 - x0], -.7)) * 2.2 + .5, 0, 1); c = c / np.maximum(a, 1e-3) * np.minimum(fz, np.maximum(A, .0) * 1.0)[..., None]; a = np.minimum(fz, A)[..., None]; A = a[..., 0]
-        if round_:                                         # round: the light is up and to the left
-            d = 2; hh = cv2.GaussianBlur(cv2.resize(A, None, fx=1 / d, fy=1 / d, interpolation=cv2.INTER_AREA), (0, 0), round_ / d); gx = cv2.Sobel(hh, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(hh, cv2.CV_32F, 0, 1, ksize=3); L = (gx * .55 + gy * .85) * round_ / d * .42; L = cv2.resize(np.clip(L, -.55, .40) + .16 * (hh - .75), (x1 - x0, y1 - y0)); c = c * (1 + L)[..., None] + shine * np.maximum(L, 0)[..., None] * a
-        if drop: sh = cv2.warpAffine(A, np.float32([[1, 0, dist * .5], [0, 1, dist]]), (x1 - x0, y1 - y0)); sh = cv2.resize(cv2.GaussianBlur(sh[::4, ::4], (0, 0), dist * .22), (x1 - x0, y1 - y0))[..., None]; self.img[s] *= 1 - drop * sh
-        self.img[s] = self.img[s] * (1 - a) + c
 
 
 def curtain(t, dx=0., dy=0., z=1.):
@@ -140,19 +121,19 @@ class Film:
         if t >= self.cut_voice: mc = 0
         bl = lambda o, q=2.7: 1. if (t + o) % q < .14 and t > .4 else 0.; S = None; wv = lambda a, sp, o=0: a * math.sin(t * sp + o)
         if shot == 'two':
-            gone = t >= self.up; sg = ease(clamp((t - self.drop) / .28)) if gone else 0; sgd = 1. if gone and t > self.drop + .12 else 0.; sgd = ease(clamp((t - self.drop - .12) / .28)) if gone else 0; z = 1 + .02 * u; S = Set(curtain(t, 0, 0, z)); y = 1230
+            gone = t >= self.up; sg = ease(clamp((t - self.drop) / .28)) if gone else 0; sgd = 1. if gone and t > self.drop + .12 else 0.; sgd = ease(clamp((t - self.drop - .12) / .28)) if gone else 0; z = 1 + .02 * u; S = Set(curtain(t, 0, 0, z), KNIT); y = 1230
             self.backdrop(S, t, b)
             lookc = ((.6, 0) if u < 1.6 and not gone else (0, 0)) if not gone else (0, 0); CARL.draw(S, 212, y + 60, 1.12 * z, t, mc, lookc, wv(3, 2.3) - 4 * mc - 5 * b * (1 - sg), sag=sg, lid=max(bl(0), .55 * sg)); DENNIS.draw(S, 872, y + 60, 1.08 * z, t + 1, md, (-.9, .2) if not gone else (0, .4), wv(3, 1.9, 1) + 4 * b * (1 - sgd), sag=sgd, lid=max(bl(1.1), .55 * sgd), worry=1)
             self.desk(S, y, 1.0); self.mug(S, 450, y - 22, 1, TEAL); self.mug(S, 612, y - 22, 1, CREAM)
         elif shot in 'cd':
-            z = 1.62 + .05 * u; S = Set(curtain(t, -240 if shot == 'c' else 300, 0, 1.6)); y = 1310
+            z = 1.62 + .05 * u; S = Set(curtain(t, -240 if shot == 'c' else 300, 0, 1.6), KNIT); y = 1310
             if shot == 'c': CARL.draw(S, 400, y + 60, z, t, mc, (.7 + .2 * math.sin(t), 0), wv(3, 2.3) - 5 * mc, lid=max(bl(0), .28 if t < self.L[3]['a'] else 0)); self.desk(S, y, 1.5, 700, False); self.mug(S, 850, y - 30, 1.5, TEAL)
             else:
                 w = L[4]['b'] + .2 <= t < L[5]['a'] - .05; lk = (0, 1) if w else (-.9, 0) if md < .15 else (0, 0); tl = (12 + wv(4, 7)) if w else wv(4, 2.1) + 5 * md
                 if L[3]['a'] <= t < L[4]['a']: lk = (0, .9) if math.sin(t * 3) > .2 else (0, -.1)
                 DENNIS.draw(S, 640, y + 60, z, t, md, lk, tl, lid=bl(.5, 2.2), worry=1); self.desk(S, y, 1.5, 380, False); self.mug(S, 210, y - 30, 1.5, CREAM)
         else:                                            # down
-            a = ease(ramp(u, .12, .85)); c = ease(ramp(t, self.hit + 1.1, self.hit + 1.75)); Y = lerp(0, 1500, a) + 1560 * c; dim = 1 - .30 * a; S = Set(curtain(t) * lerp(1, .62, a))
+            a = ease(ramp(u, .12, .85)); c = ease(ramp(t, self.hit + 1.1, self.hit + 1.75)); Y = lerp(0, 1500, a) + 1560 * c; dim = 1 - .30 * a; S = Set(curtain(t) * lerp(1, .62, a), KNIT)
             if Y > 200:                                   # under the desk: two sleeves, and who they belong to
                 g = 3260 - Y
                 if Y > 1300: self.arm(S, 540, g - 260, g + 1900, 1.5, TEAL, CREAM, wv(10, 2))
