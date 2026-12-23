@@ -108,6 +108,17 @@ def box_face(p, x, y, w, h, i, look, lid, b):
     p.oval(x, cy + R * .38, R * .26, R * (.08 + .2 * b)).fill(K); p.text(['OATS', 'WOW', 'LOOPS', 'CRUNCH', 'HONEY', 'MORE', 'FLAKES'][i % 7], x, y - h * .33, h * .15, FONT, P if a in (C, G, O) else K)
 
 
+def bride(p):
+    """The one he marries, in the same one ink."""
+    p.soft([(-60, -590), (0, -650), (60, -590), (120, -300), (150, -40), (-150, -40), (-120, -300)], k=.7).both((.12, 0, 0), C, 5)
+    p.poly([(-34, -330), (34, -330), (160, 0), (-160, 0)]).both(P, C, 6); p.soft([(-52, -478), (0, -490), (52, -478), (38, -330), (-38, -330)], k=.4).both(P, C, 6)
+    for s in (-1, 1): p.soft([(s * 48, -462), (s * 74, -390), (s * 12, -342)], closed=False).line(C, 26); p.soft([(s * 48, -462), (s * 74, -390), (s * 12, -342)], closed=False).line((.35, 0, 0), 16)
+    p.box(-13, -520, 26, 40).fill((.35, 0, 0)); p.oval(0, -650, 30, 26).fill(C); p.oval(0, -570, 52, 60).fill(C); p.oval(0, -556, 38, 46).fill((.3, 0, 0))
+    for s in (-1, 1): p.oval(s * 15, -560, 8, 10).fill(P); p.oval(s * 15 - 3, -559, 4).fill(C)
+    p.soft([(-11, -532), (0, -526), (11, -532)], closed=False).line(C, 5)
+    for i in range(7): p.oval(26 * math.cos(i * .9), -346 + 20 * math.sin(i * .9), 15).both((P, C)[i % 2], C, 4)
+
+
 class Film:
     rate = 15
 
@@ -117,7 +128,7 @@ class Film:
         self.cut = [0, c(1), c(2, .1), c(3, .2), c(4, .15), c(5, .2), c(6, .25)]; self.dur = L[6]['b'] + 1.9; self.said = R.said
         self.hit = B.near(R.said(4, 'divides') + .25) if len(B.t) else R.said(4, 'divides') + .25
         self.v = [R.said(5, 'one', i) for i in range(3)]
-        self.caps = R.caps(900, FONT, 104, 2)
+        self.caps = R.caps(900, FONT, 104, 2); self.caps[0] = (0,) + self.caps[0][1:]
         self.sfx = [('chirp', .5, 1), ('chirp', 2.1, .7), ('clunk', self.cut[2] + .15, .8), ('thud', R.said(2, 'freezes'), .8), ('squeak', R.said(2, 'label') - .1, .8), ('pop', self.cut[3] + .3, .7), ('whoosh', self.hit - .35, 1), ('thud', self.hit, 1), ('bell', self.v[0] + .5, 1), ('water', self.v[1] + .1, .7), ('beep', R.said(5, 'cornflakes') + .1, 1.4), ('beep', R.said(5, 'cornflakes') + .5, 1.4), ('chirp', L[6]['b'] + .5, 1)]
         self.sfx += [('beep', t, .4) for t in np.arange(self.cut[1] + .3, self.cut[2], .37)]
 
@@ -127,11 +138,11 @@ class Film:
 
     def alone(self, p, t, u, last=False):
         """The first shot and the last: him, seen from inside the vegetables, the milk at both ears."""
-        z = 1.62 + .05 * u; b = self.B.pulse(t)
+        z = 2.05 + .05 * u; b = self.B.pulse(t)
         with p.at(540, 1000, 0, 1.06 + .015 * u): p.c.translate(-540, -1000); self.aisle(p)
         look = ((0, 0), (-.9, -.2), (-.9, .3), (.2, 0), (0, 0), (.8, .5), (0, .1))[int(t * 1.3) % 7] if not last else (0, 0)
-        with p.at(540, 1560 + 170, 1.2 * math.sin(t * 1.1), z): man(p, t, look=look, lid=1 if (t % 2.2) < .13 else 0)
-        q = out(ramp(u + .55 if not last else 1 - .4 * u, 0, 1.)) * 190
+        with p.at(540, 1900, 1.2 * math.sin(t * 1.1), z): man(p, t, look=look, lid=1 if 1.7 < (t % 2.2) < .13 + 1.7 else 0)
+        q = out(ramp(u + .4 if not last else 1 - .4 * u, 0, 1.)) * 190
         for i, (x, r, s, c) in enumerate(((60, -26, 1.55, G), (1010, 24, 1.6, G), (240, -14, 1.15, L), (840, 15, 1.2, L), (420, -7, .8, G), (680, 9, .78, G))): leaf(p, x + (-q if x < 540 else q) * (1.1 - abs(x - 540) / 900) , 1990 + (0 if abs(x - 540) > 400 else 60), r + 3 * math.sin(t * 1.4 + i) + 3 * b * (1 if x > 540 else -1), s, c)
 
     def tag(self, p, t, t0, x, y, tx, ty, s):
@@ -145,7 +156,7 @@ class Film:
         """(coverage, the men who are apart from it: [(coverage, alpha, (dx, dy))])"""
         c = self.cut; n = max(i for i, q in enumerate(c) if t >= q); u = t - c[n]; p = Pen(); b = self.B.pulse(t); beat = self.B.count(t)
         if n == 0:
-            self.alone(p, t, u); self.tag(p, t, self.said(0, 'adult'), 250, 330, 470, 640, 'adult male'); self.tag(p, t, self.said(0, 'milk') + .1, 846, 330, 770, 470, 'milk')
+            self.alone(p, t, u); self.tag(p, t, self.said(0, 'adult'), 215, 300, 415, 600, 'adult male'); self.tag(p, t, self.said(0, 'milk') + .1, 905, 300, 815, 470, 'milk')
         elif n == 1:                                     # forty minutes, in two seconds
             p.c.translate(540, 900); p.c.scale(1 + .03 * u, 1 + .03 * u); p.c.translate(-540, -900); self.aisle(p); p.box(-50, 1560, W + 100, 500).both((0, .15, .3), K, 6); d = c[2] - c[1]; h = u / d
             with p.at(540, 1640): man(p, 0, look=(0, 0), lid=1 if (t % .9) < .1 else 0)
@@ -165,7 +176,7 @@ class Film:
             with p.at(lerp(430, 270, far) + sh, lerp(2080, 1690, far), 0, z): man(p, t, look=(.9, 0), can=can - pk, freeze=1 if t > fz else 0)
             x = lerp(1240, 880, out(other)); x = lerp(x, 810, far)
             with p.at(x, lerp(1560, 1690, far), 0, -lerp(.75, 1.12, far), lerp(.75, 1.12, far)): man(p, t + 1, look=(.9, 0), walk=t * 9 if other < 1 else None, can=max(0, back(ramp(t, c[3], c[3] + .3), 1.2)) - pk2, freeze=1 if t > fz else 0)
-            if fz <= t < lb: p.text('!', lerp(470, 470, 0), 560, 420, FONT, C)
+            if fz <= t < lb: p.oval(190, 700, 120).both(Y, K, 9); p.text('!', 190, 775, 220, FONT, K)
         elif n == 4:                                     # the cereal
             h = ramp(t, c[4], self.hit); w, hh = 236, 330; sw = ease(h); z = lerp(1.5, .92, sw); ap = ramp(t, self.hit, self.hit + .1); tw = 26 * max(0, t - self.hit)
             p.ink(K); p.c.paint()
@@ -174,47 +185,50 @@ class Film:
                     for j in range(-6, 7):
                         d = math.hypot(i, j * 1.3); wv = math.sin(d * 1.1 - t * 5) * 20 * sw; q = 1 + .10 * math.sin(d * 1.3 - t * 6) * sw
                         with p.at(i * (w + 14), j * (hh + 18) + wv, 7 * math.sin(d - t * 3) * sw, q): lx, ly = -i / (d + .5), (1.6 - j) / (d + .5); box_face(p, 0, 0, w, hh, (i * 3 + j * 5) % 7, (lx, ly), 1 if (t * 1.7 + i * .37 + j * .71) % 4 < .16 else 0, b)
-            men = []; a = back(ramp(t, self.hit, self.hit + .45), 1.4) + .35 * max(0, t - self.hit - .45); q = Pen()
+            men = []; a = back(ramp(t, self.hit, self.hit + .45), 1.4) + .04 * max(0, t - self.hit - .45); q = Pen()
             with q.at(540, 1560, 0, lerp(1.35, 1.1, sw)): man(q, t, look=(0, -1) if t < self.hit else (0, .1), lid=1 if (t % 1.7) < .12 else 0)
             cv, al = cov_of(q)
-            for i, (dx, dy) in enumerate(((-330, 0), (330, 0), (0, -400))): men.append((cv, al, i, (dx * a, dy * a)))
+            for i, (dx, dy) in enumerate(((-300, 30), (300, 30), (0, -420))): men.append((cv, al, i, (dx * a, dy * a)))
             return cov_of(p)[0], men, a > .02
         elif n == 5:                                     # what became of them
+            p.ink(P); p.c.paint(); w2 = [back(ramp(t, v - .12, v + .18), .8) if i else 1. for i, v in enumerate(self.v)]; tot = sum(max(0, q) for q in w2); y = 0
             for i in range(3):
-                y = i * 640; q = back(ramp(t, self.v[i] - .12, self.v[i] + .16), 1.1); ink = (C, Y, G)[i]
+                hh = 1350 * max(0, w2[i]) / tot; y0 = y; y += hh; ink = (C, Y, G)[i]
+                if hh < 8: continue
+                s_ = max(hh / 640, .72)
                 with p:
-                    p.box(0, y, W, 640).clip(); p.ink(tuple(v * .22 for v in ink)); p.c.paint()
-                    if q <= 0: continue
-                    with p.at(lerp(-1100 if i % 2 else 1100, 0, q), y):
+                    p.box(0, y0, W, hh).clip(); p.ink(tuple(v * .22 for v in ink)); p.c.paint()
+                    if hh > 640: p.box(0, y0, W, hh).fill(ink, .0)
+                    with p.at(540 - 540 * s_, y0 + hh - 640 * s_, 0, s_):
                         T = K
                         if i == 0:                       # a wedding, among the tins
                             for s in range(12): p.poly([(540, 700), (540 + 900 * math.cos(s * .524 + t * .4), 700 + 900 * math.sin(s * .524 + t * .4)), (540 + 900 * math.cos(s * .524 + .26 + t * .4), 700 + 900 * math.sin(s * .524 + .26 + t * .4))]).fill(C, .55)
                             with p.at(430, 655, 3 * math.sin(t * 6), .78): man(p, t, look=(.9, 0), col=C, basket=False); p.poly([(-26, -505), (0, -488), (26, -505), (26, -470), (0, -488), (-26, -470)]).fill(C)
-                            with p.at(660, 655, -3 * math.sin(t * 6), .72): p.soft([(-70, -470), (0, -510), (70, -470), (200, 0), (-200, 0)], k=.6).both(P, C, 7); p.oval(0, -560, 50, 58).both(P, C, 7); p.soft([(-66, -560), (0, -650), (66, -560), (130, -240), (50, -480), (-50, -480), (-130, -240)], k=.5).both(P, C, 5); [p.oval(s * 18 - 6, -560, 6).fill(C) for s in (-1, 1)]; p.soft([(-14, -536), (0, -528), (14, -536)], closed=False).line(C, 6)
+                            with p.at(660, 655, -3 * math.sin(t * 6), .72): bride(p)
                             r = np.random.RandomState(1)
                             for x, v, z in zip(r.uniform(60, 1020, 34), r.uniform(0, 1, 34), r.uniform(160, 330, 34)): p.box(x + 20 * math.sin(t * 4 + x), (v * 700 + (t - self.v[0]) * z) % 700 - 30, 20, 14).fill(C)
                         elif i == 1:                     # Portugal
-                            p.oval(760, 250, 150 + 8 * b).fill(Y); p.box(0, 390, W, 300).fill((0, 0, .6))
-                            for j in range(5): p.soft([(x, 430 + j * 48 + 13 * math.sin(x * .012 + t * 3 + j)) for x in range(-40, 1200, 60)], closed=False).line(Y, 13)
+                            p.oval(760, 250, 150 + 8 * b).fill(Y); p.box(-400, 390, W + 800, 300).fill((0, 0, .6))
+                            for j in range(5): p.soft([(x, 430 + j * 48 + 13 * math.sin(x * .012 + t * 3 + j)) for x in range(-400, 1500, 60)], closed=False).line(Y, 13)
                             with p.at(330, 640, -4, .86): man(p, t, look=(.8, -.4), col=(0, .28, 1), basket=False)
                             for s in (-1, 1): p.oval(330 + s * 20 + 6, 640 - 482, 19, 16).fill((.3, .8, 1))
                             p.c.move_to(560, 640); p.c.line_to(620, 210); p.line((0, .3, 1), 14); p.soft([(400, 270), (500, 120), (640, 90), (800, 170), (850, 300), (620, 215)], k=.8).both((0, .3, 1), (.2, .6, 1), 6)
                         else:                            # the cornflakes
-                            p.box(0, 470, W, 180).both((0, .45, 0), G, 6); mv = (t * 260) % 90
-                            for j in range(14): p.box(j * 90 - mv, 470, 8, 24).fill(G)
+                            p.box(-400, 470, W + 800, 180).both((0, .45, 0), G, 6); mv = (t * 260) % 90
+                            for j in range(-4, 18): p.box(j * 90 - mv, 470, 8, 24).fill(G)
                             with p.at(290, 650, 0, .84): man(p, t, look=(.9, .2), col=G, basket=False)
                             x = 940 - 330 * ease(ramp(t, self.v[2], self.v[2] + 1.1)) ; p.box(x - 80, 210, 160, 262).both(P, G, 7); p.oval(x, 380, 52, 26).fill(G); p.text('CORN', x, 272, 58, FONT, G); p.text('FLAKES', x, 320, 46, FONT, G); p.box(800, 380, 250, 100, 10).both(G, G, 4); p.text('PAID', 925, 455, 74, FONT, P)
                 p.box(-10, y - 6, W + 20, 12).fill(K)
         else:                                            # none of them
             a = 1 - ease(ramp(u, .1, 1.05)); with_milk = self.dur - t
-            z = 1.62; q0 = 1.06
+            z = 2.05; q0 = 1.06
             with p.at(540, 1000, 0, q0): p.c.translate(-540, -1000); self.aisle(p)
             if t > self.L[6]['b'] + .1:                 # the milk has been watching
                 e = t - self.L[6]['b'] - .1
                 for x in (752, 304):
                     X = 540 + (x - 540) * q0; Y0 = 1000 + (660 - 1000) * q0; carton(p, X, Y0, 1.35 * 1.35 * q0, look=(-1 if x > 540 else 1) if e < .7 else 0, lid=1 if .7 < e < .82 else 0)
             q = Pen()
-            with q.at(540, 1730, 1.2 * math.sin(t * 1.1), z): man(q, t, look=(0, .1) if u > 1.2 else (0, 0), lid=1 if (t % 2.2) < .13 else 0, walk=t * 9 if a > .02 else None)
+            with q.at(540, 1900, 1.2 * math.sin(t * 1.1), z): man(q, t, look=(0, .1) if u > 1.2 else (0, 0), lid=1 if (t % 2.2) < .13 else 0, walk=t * 9 if a > .02 else None)
             cv, al = cov_of(q); fg = Pen(); qq = 190 * (1 - .45 * ramp(u, 1, 3))
             for i, (x, r, s, cc) in enumerate(((60, -26, 1.55, G), (1010, 24, 1.6, G), (240, -14, 1.15, L), (840, 15, 1.2, L), (420, -7, .8, G), (680, 9, .78, G))): leaf(fg, x + (-qq if x < 540 else qq) * (1.1 - abs(x - 540) / 900), 1990 + (0 if abs(x - 540) > 400 else 60), r + 3 * math.sin(t * 1.4 + i), s, cc)
             return cov_of(p)[0], [(cv, al, i, (d[0] * a, d[1] * a)) for i, d in enumerate(((-820, 0), (820, 0), (0, 900)))], a > .02, cov_of(fg)
@@ -225,16 +239,15 @@ class Film:
         if men and not r[2]: cv, al, *_ = men[0]; cov = cov * (1 - al) + cv
         else:                                            # each man is one plate
             for cv, al, i, (dx, dy) in men:
-                m = np.float32([[1, 0, dx], [0, 1, dy]]); a = cv2.warpAffine(al, m, (W, H)); solid = (cv.max(-1) * .35 + .0)[..., None] if False else None
-                own = np.zeros((H, W, 3), 'f4'); d = cv[..., 0] * .5 + cv[..., 1] * .75; d = np.clip(d, 0, 1); d = cv2.warpAffine(d, m, (W, H)); own[..., i if i != 2 else 1] = 0
-                j = (0, 1, 2)[(0, 2, 1)[i]]; own[..., j] = np.where(d > .85, 1, .42 + .4 * d) * a if j != 2 else a * 1; 
+                m = np.float32([[1, 0, dx], [0, 1, dy]]); a = cv2.warpAffine(al, m, (W, H)); own = np.zeros((H, W, 3), 'f4'); d = cv2.warpAffine(np.clip(cv[..., 0] * .5 + cv[..., 1] * .75, 0, 1), m, (W, H)); j = (0, 2, 1)[i]
+                own[..., j] = a if j == 2 else np.where(d > .85, 1, .42 + .4 * d) * a
                 if j == 2: own[..., 0] = np.where(d > .85, .8, 0) * a
-                cov = cov * (1 - a[..., None]) + own
+                halo = cv2.resize(cv2.GaussianBlur(cv2.dilate(a[::4, ::4], np.ones((9, 9))), (0, 0), 1.2), (W, H)); cov = cov * (1 - np.maximum(halo, a)[..., None]) + own
         if len(r) > 3: cov = cov * (1 - r[3][1]) + r[3][0]
         p = Pen(); c = next((c for c in self.caps if c[0] <= t < c[1]), None)
         if c:
             for i, s in enumerate(c[3]):
-                n = k.width(s, FONT, 104); y = 1490 + i * 116 - (len(c[3]) - 1) * 58; p.box(540 - n / 2 - 26, y - 88, n + 52, 114).fill(P); p.text(s, 540, y, 104, FONT, K)
+                n = k.width(s, FONT, 104); y = (1490 if not self.cut[5] <= t < self.cut[6] else 1530) + i * 116 - (len(c[3]) - 1) * 58; p.box(540 - n / 2 - 26, y - 88, n + 52, 114).fill(P); p.text(s, 540, y, 104, FONT, K)
         n = k.width(self.credit, SMALL, 34); p.box(540 - n / 2 - 14, 1668, n + 28, 46).fill(P); p.text(self.credit, 540, 1702, 34, SMALL, K); cv, al = cov_of(p); cov = cov * (1 - al) + cv
         j = self.B.count(t); r = np.random.RandomState(j + 1); jit = [tuple(r.uniform(-3.5, 3.5, 2)) for _ in range(3)]
         return (np.clip(print_it(cov, jit), 0, 1) * 255).astype(np.uint8)
