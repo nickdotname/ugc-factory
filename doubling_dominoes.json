@@ -1,0 +1,1 @@
+{"knobs": {"question": "dominoes", "look": "clear", "side": "left"}, "menu": {"question": ["blocks", "dominoes", "sand"], "look": ["clear", "gold", "rose"], "side": ["left", "right"]}, "weights": {}, "own_credit": true, "plan": {"t0": 6.6266, "land": 10.63, "steps": 28, "every": 1, "bar": 4, "question": "dominoes", "a": 420, "b": 426.1}}
