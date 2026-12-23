@@ -34,8 +34,8 @@ def main():
         except eleven.Unavailable as exc:
             print('%s: %s' % (n, exc))
             if not free: continue
-            import voice; engine = 'kokoro'
-            for i, (who, text, _g) in enumerate(lines): p, _d, ws = voice.speak(text, FREE[who], 1.0); y, sr = sf.read(p, dtype='float32'); got[i] = (np.repeat(y, SR // sr), ws)
+            import voice; from scipy.signal import resample_poly; engine = 'kokoro'
+            for i, (who, text, _g) in enumerate(lines): p, _d, ws = voice.speak(text, FREE[who], 1.0); y, sr = sf.read(p, dtype='float32'); got[i] = (resample_poly(y, SR, sr).astype('f4'), ws)
         parts, rec, at = [], [], 0
         for i, (who, text, _g) in enumerate(lines):
             y, ws = got[i]; rec.append(dict(who=who, text=text, at=round(at / SR, 4), dur=round(len(y) / SR, 4), words=ws)); parts += [y, np.zeros(SR // 10, 'f4')]; at += len(y) + SR // 10
