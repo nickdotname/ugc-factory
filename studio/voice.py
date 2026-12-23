@@ -135,12 +135,14 @@ def perform(pack, lines, tmp):
         py = os.environ.get('CQ_NARRATOR')
         if not py or not os.path.exists(py): raise VoiceUnavailable('%s: %d paragraphs are not in the bank and Chatterbox is not installed' % (pack, len(todo)))
         js = os.path.join(tmp, 'narrator.json'); secs = float(os.environ.get('CQ_NARRATOR_SECONDS') or LIVE_SECONDS)
-        json.dump(dict(jobs=todo, seconds=secs), open(js, 'w'))
+        with open(js, 'w') as f: json.dump(dict(jobs=todo, seconds=secs), f)
         try: r = subprocess.run([py, N.__file__, '--jobs', js], capture_output=True, text=True, timeout=secs + 600, env=dict(os.environ, **({'HF_HOME': os.environ['CQ_NARRATOR_HF']} if os.environ.get('CQ_NARRATOR_HF') else {})))
         except subprocess.TimeoutExpired: raise VoiceUnavailable('%s: the live reading took too long' % pack)
         if r.returncode: raise VoiceUnavailable('%s: the live reading stopped: %s' % (pack, (r.stdout + r.stderr)[-300:]))
         for t in out:
-            if t['words'] is None: d = json.load(open(t['wav'] + '.json')); t.update(words=d['words'], dur=d['dur'])
+            if t['words'] is None:
+                with open(t['wav'] + '.json') as f: d = json.load(f)
+                t.update(words=d['words'], dur=d['dur'])
     for t in out:
         ws, at, spans = t['words'], 0, []
         for k in t.pop('ks'):

@@ -56,6 +56,8 @@ const evAt = (k, t) => { for (const e of EVS) if (e.k === k && t >= e.t0 && t < 
 // Every place is built round the same marks: the duo's seat at z 1.56 (their hips at SEAT_Z), facing -z; the spirit
 // round z -1.7; the camera's close-ups look both ways, so every place has something behind the duo and behind the spirit.
 const BEING = SPEC.being || 'face', PLACE = SPEC.place || 'room';
+// `past` (2026-12-22, script rabbit): a hole in the ground, and the same two ten minutes ago, leaning over it; at the end of the event they jump
+const PAST = EVS.some((e) => e.k === 'past') && PLACE === 'doors' ? { x: -3.3, z: -1.0 } : null;
 const WET = PLACE === 'lake' || PLACE === 'beach';
 const SEAT_Z = 1.48, SEAT_C = 1.56, BZ = -1.7;
 const LOOSE = [];      // things that fall or drift through the place, kept off faces (clearView)
@@ -358,7 +360,7 @@ const PLACES = {
     const cols = ['#c83a3a', '#2a7ac0', '#e0a02a', '#3a9a6a', '#8a4ab0', '#e0709a', '#e8e0d0', '#2a5a5a'], ajar = [];
     const frameM = matte({ color: 0xf0e4d0 }), knobM = new THREE.MeshBasicMaterial({ color: 0xffd060 }), litM = new THREE.MeshBasicMaterial({ color: 0xfff0b0, side: THREE.DoubleSide });
     const dm = cols.map((c) => matte({ map: paint(128, 256, (g, w, h) => { g.fillStyle = c; g.fillRect(0, 0, w, h); mottle(g, w, h, .15, 4, 40, 310); g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 5; for (const [y, k] of [[18, 90], [128, 105]]) g.strokeRect(20, y, w - 40, k); }) }));
-    for (let i = 0; i < 130; i++) { const a = rr(0, 6.28), r = 3.6 + Math.pow(rnd(), .7) * 26, x = Math.sin(a) * r, z = Math.cos(a) * r - .3; if (Math.abs(x) < 1.9 && z > -4.6 && z < 4) continue; const g = group(null, x, 0, z); g.rotation.y = Math.atan2(-x, -z) + rr(-.7, .7); const k = rr(.9, 1.15); g.scale.setScalar(k);
+    for (let i = 0; i < 130; i++) { const a = rr(0, 6.28), r = 3.6 + Math.pow(rnd(), .7) * 26, x = Math.sin(a) * r, z = Math.cos(a) * r - .3; if (Math.abs(x) < 1.9 && z > -4.6 && z < 4 || PAST && Math.hypot(x + 3.2, z + 1) < 2.4) continue; const g = group(null, x, 0, z); g.rotation.y = Math.atan2(-x, -z) + rr(-.7, .7); const k = rr(.9, 1.15); g.scale.setScalar(k);
       add(g, new THREE.BoxGeometry(.1, 2.2, .14), frameM, -.52, 1.1, 0); add(g, new THREE.BoxGeometry(.1, 2.2, .14), frameM, .52, 1.1, 0); add(g, new THREE.BoxGeometry(1.14, .1, .14), frameM, 0, 2.22, 0);
       const h = new THREE.Group(); h.position.set(-.47, 0, 0); g.add(h); add(h, new THREE.BoxGeometry(.94, 2.16, .05), dm[i % 8], .47, 1.08, 0); add(h, new THREE.SphereGeometry(.035, 10, 8), knobM, .84, 1.02, .05, { cast: false });
       if (i % 3 === 0) { add(g, new THREE.PlaneGeometry(.94, 2.16), litM, 0, 1.08, -.03, { cast: false }); const hl = halo(3.2, 0xffe090, .35); hl.position.set(0, 1.1, .1); g.add(hl); ajar.push([h, rr(.5, 1.5), rr(0, 6)]); } }
@@ -1112,6 +1114,7 @@ roll = 0; const inside = !!(PLC.room || PLC.inside), mid = headW('RED').add(head
   q = evAt('tiny', t); if (q >= 0 && ev) { const e = F0.clone(); tgt = e.clone().add(V(0, -.05 * KF, 0)); pos = e.clone().add(V(lerp(.25, -.1, q) * KF, lerp(-.5, -.12, q) * KF, lerp(1.5, 2.5, smooth(0, 1, q)) * KF)); fov = 52; const es = eyePos(), dz = eyesIn(es, 52, .84) - (pos.z - (es[0].z + es[1].z) / 2); if (dz > 0) pos.z += dz; if (v2) { pos = e.clone().add(V(.9 * KF, -1.1 * KF, 1.9 * KF)); tgt = e.clone().add(V(-.1 * KF, .05 * KF, 0)); } }
   if (q >= 0 && !ev && who) { const h = headW(who), z = .2 * KF; tgt = h.clone().add(V(0, .1 * z, 0)); pos = h.clone().add(V(sdw * .35 * z, .25 * z, (/x$/.test(nm) ? 1.1 : 1.7) * z)); fov = 42; roll = 0; }
   q = evAt('copies', t); if (q >= 0 && ev) { tgt = V(0, .75 + SY + UPY, DZ + 5); pos = V(lerp(-.9, .9, q), lerp(1.6, 3.4, smooth(.1, 1, q)) + SY + UPY, DZ - 2.3); fov = 62; }
+  q = evAt('past', t); if (q >= 0 && ev && PAST) { tgt = V(PAST.x + .75, .75, PAST.z + .1); pos = V(1.5 - .3 * u, 2.75, 2.75 - .3 * u); fov = 52; if (v2) { tgt = V(PAST.x + 1.0, .82, PAST.z); pos = V(PAST.x - 1.55 + .2 * u, 1.45, PAST.z + 1.35); fov = 56; } }
   camera.position.copy(pos); camera.fov = fov; camera.near = evAt('tiny', t) >= 0 ? .01 : .05; camera.far = 120; camera.updateProjectionMatrix(); camera.lookAt(tgt); camera.rotateZ(roll); camera.updateMatrixWorld();
 }
 
@@ -1134,6 +1137,12 @@ function clearView(t) {      // 2026-12-21: a giant forearm crossed the black ho
 }
 const wireM = new THREE.MeshBasicMaterial({ color: new THREE.Color(HU.lite), wireframe: true });
 const streaks = (() => { const P = []; for (let i = 0; i < 260; i++) { const x = rr(-7, 7), z = rr(-7, 7), y = rr(-9, 9), l = rr(.6, 2.2); if (Math.hypot(x, z) < 1.3) continue; P.push(x, y, z, x, y + l, z); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); const m = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .65, fog: false })); m.frustumCulled = false; m.visible = false; scene.add(m); return m; })();
+if (PAST) {
+  const hg = group(null, PAST.x, 0, PAST.z), deep = add(hg, new THREE.CircleGeometry(.92, 48), new THREE.MeshBasicMaterial({ color: 0x07040c }), 0, .035, 0, { r: [-Math.PI / 2, 0, 0], cast: false }); deep.renderOrder = 1;
+  add(hg, new THREE.RingGeometry(.86, 1.16, 48), matte({ color: 0x5a3a24 }), 0, .03, 0, { r: [-Math.PI / 2, 0, 0], cast: false });
+  for (let i = 0; i < 34; i++) { const a = i / 34 * 6.28; const st = add(hg, new THREE.SphereGeometry(.1, 8, 6), matte({ color: ['#8a6a4a', '#6a8a4a', '#5a3a24'][i % 3] }), Math.sin(a) * (1.0 + .07 * (i % 2)), .03, Math.cos(a) * (1.0 + .07 * (i % 2)), {}); st.scale.y = .55; }
+  PAST.sims = [makeSim(DUO.santa), makeSim(DUO.elf)];
+}
 const SIMS = [PPL.RED.sim, PPL.BLUE.sim]; for (const q of SIMS) q.root.traverse((o) => o.layers.enable(1));
 scene.traverse((o) => { if (o.isLight) o.layers.enable(1); });
 
@@ -1198,12 +1207,17 @@ function update(t) {
     if (qd >= 0) { P.pos = [p.x * 1.35, dropY(qd) + .1 * Math.sin(t * 3 + w), .55 + .12 * Math.cos(t * 2.2 + w)]; P.handL = [.55, 1.25 + .16 * Math.sin(t * 11 + w), .1]; P.handR = [-.55, 1.25 - .16 * Math.sin(t * 10 + w), .1]; P.elbowL = [.8, .3, 0]; P.elbowR = [-.8, .3, 0]; P.footL = [.22, .3 + .14 * Math.sin(t * 9 + w), .3]; P.footR = [-.22, .3 - .14 * Math.sin(t * 8 + w), .2]; }
     if (qt >= 0) { const c = SPI.fg.localToWorld(V(sd * .17, -.86, 1.12)); P.pos = [c.x, c.y, Math.max(c.z, F0.z + .72 * KF)]; Object.assign(P, { footL: STAND.footL, footR: STAND.footR, drop: 0, sway: [0, 0], handL: STAND.handL, handR: STAND.handR, elbowL: STAND.elbowL, elbowR: STAND.elbowR, yaw: 0 }); P.head = [(mine ? -.05 : -.3), -turn + .1 * Math.sin(t * .7 + w), 0]; }
     if (POSE === 'fall') { const v = who === 'RED' ? 0 : 2.4; Object.assign(P, { pos: [p.x * 1.35 + .1 * Math.sin(t * .7 + v), SY + .45 + .14 * Math.sin(t * 1.1 + v), DZ + .1 * Math.cos(t * .8 + v)], yaw: Math.PI + .35 * Math.sin(t * .5 + v), handL: [.5, 1.2 + .12 * Math.sin(t * 2.6 + v), .15], handR: [-.5, 1.2 + .12 * Math.cos(t * 2.3 + v), .15], elbowL: [.8, .2, 0], elbowR: [-.8, .2, 0], footL: [.2, .16 + .1 * Math.sin(t * 2 + v), .3], footR: [-.2, .2 - .1 * Math.sin(t * 1.8 + v), .15] }); P.spine = [.12 * Math.sin(t * .9 + v), 0, .16 * Math.sin(t * .6 + v)]; }
+    if (evAt('past', t) >= 0 && PAST) { P.yaw = Math.atan2(PAST.x - p.x, PAST.z - DZ); P.head = [.12, .06 * Math.sin(t * .9 + w), 0]; if (mine && /Hey/.test(cur.text)) { P.handL = [.2, 1.52 + .03 * Math.sin(t * 8), .26]; P.handR = [-.2, 1.52 + .03 * Math.sin(t * 8 + 1), .26]; P.elbowL = [.9, 0, 0]; P.elbowR = [-.9, 0, 0]; } }
     p.sim.pose(P);
     p.sim.root.scale.setScalar(qt >= 0 ? .2 * KF : 1); if (qt >= 0) p.sim.root.position.set(...P.pos);
     if (HEAD0[who] == null) HEAD0[who] = p.sim.B.head.position.y; const hk2 = qh >= 0 ? smooth(0, .22, qh) * (1 - smooth(.86, 1, qh)) : 0;
     p.sim.B.head.position.y = HEAD0[who] + hk2 * (.34 + .06 * Math.sin(t * 2.3 + w)); if (hk2) { p.sim.B.head.position.x = hk2 * .12 * Math.sin(t * 1.4 + w); p.sim.B.head.rotation.y += hk2 * (who === 'RED' ? .7 : -.7) * Math.sin(t * .9); } else p.sim.B.head.position.x = 0;
     p.sim.root.updateMatrixWorld(true);
   }
+  if (PAST) { const e = EVS.find((x) => x.k === 'past'), a = t - (e.t1 - 1.05);      // leaning in, listening; then the last word gets there
+    PAST.sims.forEach((q, i) => { const s_ = i ? 1 : -1, j = clamp((a - i * .16) / .85, 0, 1), up = Math.sin(Math.min(1, j * 1.7) * Math.PI) * .42, x = PAST.x + lerp(1.22, .1, smooth(0, .55, j)), y = j <= 0 ? 0 : up - Math.max(0, j - .5) * 7.5;
+      q.pose({ ...STAND, pos: [x, y, PAST.z + s_ * .36], yaw: -Math.PI / 2 + s_ * .12, spine: [.3 + .03 * Math.sin(t * 1.3 + i), 0, 0], chest: [.16, 0, 0], head: [.22, .1 * Math.sin(t * .8 + i * 2), 0], handL: j > 0 ? [.55, 1.6, .1] : [.2, .72, .22], handR: j > 0 ? [-.55, 1.6, .1] : [-.2, .72, .22] });
+      q.root.visible = y > -1.9; }); }
 }
 const subEl = el('sub'); const endEl = el('end', '<div class="t"></div><div class="c"></div>'); endEl.querySelector('.t').textContent = String(SPEC.title || '').toUpperCase(); if (String(SPEC.title || '').length > 13) Object.assign(endEl.querySelector('.t').style, { fontSize: '50px', letterSpacing: '.14em' }); endEl.querySelector('.c').textContent = SPEC.credit || '';
 endEl.style.background = `radial-gradient(ellipse at 50% 46%,${tone(HU.dark, .8, .55)},rgba(3,6,10,.94) 70%)`; endEl.querySelector('.c').style.color = HU.lite;

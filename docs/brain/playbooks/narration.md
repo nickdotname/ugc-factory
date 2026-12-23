@@ -16,7 +16,7 @@ a WHOLE story (a narrator never changes halfway) and still reads every other voi
   and that paragraph is unread again.**
 - **A new or changed script:** `python studio/narrator.py --packs` lists what is unread. Read it on a runner (the
   `story-voice-try` branch: put the pack names in `try_packs.txt`, push; results land in `anim-try-out/storyvoice/`), copy .ogg and .json
-  into `studio/voices/bank/`. Not done in time? `studio.yml` sees the unread script, installs Chatterbox in its own virtualenv and reads it live, at most
+  into `studio/voices/bank/`. **Two runners at most, one run at a time** (`max-parallel: 2`): on 2026-12-22 six of them made live posts late. Not done in time? With 1 to 12 unread scripts, `studio.yml` (what.if.town's and psychedelic.station's own runs only) installs Chatterbox in its own virtualenv and reads it live, at most
   `CQ_NARRATOR_SECONDS` (1,500) a render; past that, Kokoro.
 - **What makes it sound told:** one voice's lines in a row are one paragraph, one breath (max 42 words); 2 to 4 takes (6 for a line of 1-3 words); the take kept is
   the one a recogniser (faster-whisper small.en) hears right, near the voice's pace (narrator 3.7 words/s, spirits ~2.8), with the widest pitch swing. ~5-7 s of

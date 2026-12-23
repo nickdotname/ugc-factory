@@ -456,6 +456,11 @@
 "followers": 237,
 "follows": 94,
 "media": 46
+},
+"2026-12-23": {
+"followers": 244,
+"follows": 96,
+"media": 47
 }
 },
 "date_ig": {
@@ -571,6 +576,11 @@
 },
 "2026-12-22": {
 "followers": 424,
+"follows": 125,
+"media": 10
+},
+"2026-12-23": {
+"followers": 431,
 "follows": 125,
 "media": 10
 }
@@ -914,6 +924,11 @@
 "followers": 70,
 "follows": 25,
 "media": 75
+},
+"2026-12-22": {
+"followers": 75,
+"follows": 25,
+"media": 81
 }
 },
 "fourier_ig": {
@@ -1586,6 +1601,11 @@
 "followers": 353,
 "follows": 304,
 "media": 54
+},
+"2026-12-23": {
+"followers": 356,
+"follows": 305,
+"media": 55
 }
 },
 "nickdotname_ig": {
@@ -3097,6 +3117,11 @@
 "followers": 22,
 "follows": 31,
 "media": 8
+},
+"2026-12-23": {
+"followers": 22,
+"follows": 31,
+"media": 11
 }
 },
 "vintage_ig": {
@@ -3331,8 +3356,13 @@
 "followers": 109,
 "follows": 65,
 "media": 64
+},
+"2026-12-23": {
+"followers": 115,
+"follows": 66,
+"media": 68
 }
 }
 },
-"updated": "2026-12-22T21:26:35.843733Z"
+"updated": "2026-12-23T01:21:10.612523Z"
 }

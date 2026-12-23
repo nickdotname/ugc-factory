@@ -6,6 +6,7 @@ FILE = 'burn.py'
 TITLE, ARTIST, YEAR = 'Burn after reading', '', ''
 PALETTE = dict(accent=(255, 120, 40), hud=(240, 230, 220))
 CELL = (9, 16); GRID = (60, 120)
+WASH = 0
 INK = 1.05
 # ---
 # burn after reading: this page is on fire
@@ -51,7 +52,7 @@ def step(i):
     lick = cv2.blur(r.random(heat.shape).astype(np.float32), (5, 3))
     heat = np.clip(rise * (1 - .24 * lick), 0, 1)
     # what the edge has reached burns, and burns itself away
-    alight = (i / S.n > when) & (fuel > 0)
+    alight = (i / S.n + .07 > when) & (fuel > 0)
     heat[alight] = np.maximum(heat[alight], .60 + .75 * lick[alight])
     fuel[alight] = np.maximum(fuel[alight] - .030, 0)
     # sparks on the kick
@@ -72,6 +73,9 @@ def draw(i):
     global done
     if i < done:
         setup(S)                  # asked for an earlier frame: rerun
+    if done < 0:                  # it is already alight at frame 0
+        for _ in range(45):
+            step(0)
     while done < i:
         done += 1
         step(done)

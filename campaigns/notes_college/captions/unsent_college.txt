@@ -1,0 +1,19 @@
+# Style unsent_college (studio/typed_video.py). The caption opens on their message (src/cli.py TEXT_CARD_STYLES);
+# this is the rest: the song credit and real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #collegelife #relatable
+
+---
+🎧 {name} – @close__quarters #dormlife #relatable
+
+---
+🎧 {name} – @close__quarters #collegehumor #collegelife
+
+---
+🎧 {name} – @close__quarters #relatable #finalsweek
+
+---
+🎧 {name} – @close__quarters #collegelife #dormlife #relatable
+
+---
+🎧 {name} – @close__quarters #collegehumor #relatable #rap

@@ -68,7 +68,7 @@ accounts:
   names: [nostalgia_ig]
 
 posting:
-  posts_per_day: 6 # 2026-12-20: + 1 memorytake (one-take in the page's own style, Dylan approved). # 2026-12-18: + 2 memory (Muse formats, Dylan approved), dream 2 -> 1. 2026-12-17 experiments: + 1 dream (winning, 1.52x vs liminal). Was 3: 2026-12-16: + 1 defrag (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-08: one `dream` video a day (studio/nightly.yaml). The old tapes: none since 2026-11-29. Fact reels (2 a day, factreel.yml) go on beside it
+  posts_per_day: 4 # 2026-12-22: 6 -> 4, down to memory 2, memorytake 1, onenight 1 (defrag out). 2026-12-20: + 1 memorytake (one-take in the page's own style, Dylan approved). # 2026-12-18: + 2 memory (Muse formats, Dylan approved), dream 2 -> 1. 2026-12-17 experiments: + 1 dream (winning, 1.52x vs liminal). Was 3: 2026-12-16: + 1 defrag (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-08: one `dream` video a day (studio/nightly.yaml). The old tapes: none since 2026-11-29. Fact reels (2 a day, factreel.yml) go on beside it
   # 2026-11-28: the old tapes are dead (0 test batches in 9 since 11-26, median 5 views); the fact reels about a thing
   # (a toy, a shop, a game) are not (6 of 6 batches, 223-255 views). The one tape a day is a last test of the new tape
   # (second-person line, the lights die in second 1), none of which has posted yet: if its first 5 get no batch
@@ -169,7 +169,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {memorytake: 1, onenight: 1}     # 2026-12-20: one slot a day for the one-take (a reservation and a cap)
+  style_quota: {corner: 1, onenight: 1, memory: 2}   # 2026-12-22 new formats live (Dylan). 2026-12-20: one slot a day for the one-take (a reservation and a cap)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

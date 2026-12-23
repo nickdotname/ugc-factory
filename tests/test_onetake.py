@@ -158,3 +158,12 @@ def test_the_ascii_look_is_the_terminal_pages_own_layout():
     assert 'from shade import letters' in src and '# ---' in src and 'CELL, GRID = (9, 16), (60, 120)' in src
     assert "'@ascii.terminal.dreams'" in _rd('studio', 'onetake_looks.py')
     assert "sat=1.1, contrast=1.05, haze=((255, 190, 120), 0.10)" in _rd('studio', 'listen_video.py')  # the ps2 look copies the retro page's `sa` grade
+
+
+def test_a_look_goes_through_the_world_that_was_asked_for():
+    """2026-12-22: asked to open on shrooms, drew a look that never goes there, opened on another world, thrown away as a repeat."""
+    o = _mod(); odds = {'blox': 4, 'trip': 1, 'vhs': 1, 'ps2': 1, 'glitch': 1, 'ascii': 1}
+    for world in o.WORLDS:
+        for seed in range(40): assert world in o.pool_for(o.look_with(world, odds, seed)), world
+    assert {o.look_with('shrooms', odds, s) for s in range(200)} == {'blox', 'trip', 'glitch', 'ascii'}
+    src = _rd('studio', 'onetake_video.py'); assert src.index('look = look_with(want') < src.index("opening = K.pick('open'")

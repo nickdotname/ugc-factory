@@ -121,7 +121,8 @@ def packs():
 
 
 def load(pack, bank=BANK):
-    try: return json.load(open(os.path.join(bank, pack + '.json'), encoding='utf-8'))
+    try:
+        with open(os.path.join(bank, pack + '.json'), encoding='utf-8') as f: return json.load(f)
     except (OSError, ValueError): return {'takes': {}}
 
 

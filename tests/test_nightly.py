@@ -343,3 +343,70 @@ def test_every_name_nightly_uses_exists():
     while todo:
         t = todo.pop(); todo += t.get_children(); missing |= {x.get_name() for x in t.get_symbols() if x.is_global() and x.is_referenced() and x.get_name() not in known}
     assert not missing, sorted(missing)
+
+
+# ---- 2026-12-22: a refused stretch gets another one, and recipes reach the branch as they are made
+
+CANDS = [('talk', 'talk', 's01', (0, 20), True), ('talk', 'talk', 's02', (20, 40), True), ('fixation', 'fixation', 's01', (0, 20), True), ('prologue', 'prologue', 's01', (0, 20), True)]
+
+
+def refilled(answers, skipped=(0,), picked=CANDS[:1]):
+    tried, left = [], list(answers)
+    make = lambda k, c: (('dir', 'timing', 1, '/x/%s_%s.mp4' % (c[0], c[2])), (c[1], c[0], c[2], 'full', 'learned'))
+    def attempt(job): tried.append(os.path.basename(job[3])); return left.pop(0)
+    return N['refill'](list(skipped), CANDS, list(picked), make, attempt), tried
+
+
+def test_a_refused_stretch_is_replaced_by_another_song_first():
+    got, tried = refilled([True])
+    assert tried == ['fixation_s01.mp4'] and got[0][2] is True and got[0][1][:3] == ('fixation', 'fixation', 's01')
+
+
+def test_refill_gives_up_after_two_and_never_offers_the_same_stretch_twice():
+    got, tried = refilled([None, None, None])
+    assert got == {} and tried == ['fixation_s01.mp4', 'prologue_s01.mp4']
+    got, tried = refilled([None] * 9, skipped=(0, 1), picked=CANDS[:2])
+    assert got == {} and len(tried) == len(set(tried)) == 2          # only two stretches were left for both slots
+
+
+def test_a_crash_in_a_refill_is_still_a_crash():
+    got, _ = refilled([False])
+    assert got[0][2] is False                                         # run_target turns the night red for it, as for any other
+
+
+def test_planned_stretches_are_not_refilled():
+    assert set(N['PUNCH']) | {'postcard', 'penletter'} == N['NO_REFILL']
+
+
+def _branch(tmp_path):
+    import subprocess
+    git = lambda cwd, *x: subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.test', *x], cwd=cwd, check=True, capture_output=True, text=True).stdout
+    remote = tmp_path / 'r.git'; subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', str(remote)], check=True)
+    a = tmp_path / 'a'; subprocess.run(['git', 'clone', '-q', str(remote), str(a)], check=True, capture_output=True); git(a, 'checkout', '-q', '-B', 'main')
+    for f, x in (('campaigns/p/recipes.json', '{}\n'), ('studio/weights.json', '1\n')): (a / f).parent.mkdir(parents=True); (a / f).write_text(x)
+    git(a, 'add', '.'); git(a, 'commit', '-q', '-m', 'x'); git(a, 'push', '-q', '-u', 'origin', 'main')
+    b = tmp_path / 'b'; subprocess.run(['git', 'clone', '-q', '--depth', '1', '--no-single-branch', 'file://%s' % remote, str(b)], check=True, capture_output=True)
+    (a / 'other').write_text('o\n'); git(a, 'add', '.'); git(a, 'commit', '-q', '-m', 'other'); git(a, 'push', '-q')     # someone pushed since b was checked out
+    return git, a, b
+
+
+def test_recipes_are_pushed_while_the_night_goes_on(tmp_path, monkeypatch):
+    git, a, b = _branch(tmp_path)
+    monkeypatch.setitem(N, 'REPO', str(b))
+    (b / 'campaigns/p/recipes.json').write_text('{"nightly": [1]}\n'); (b / 'studio/weights.json').write_text('2\n')
+    assert N['push_recipes']('p', 'timing') is False                  # only where studio.yml asks for it
+    monkeypatch.setenv('CQ_PUSH_RECIPES', '1')
+    assert N['push_recipes']('p', 'timing') is True
+    git(a, 'pull', '-q', 'origin', 'main')
+    assert (a / 'campaigns/p/recipes.json').read_text() == '{"nightly": [1]}\n' and (a / 'studio/weights.json').read_text() == '1\n'
+    assert (b / 'studio/weights.json').read_text() == '2\n'           # the job's own last step commits the rest
+
+
+def test_a_push_that_cannot_land_does_not_stop_the_night(tmp_path, monkeypatch):
+    git, a, b = _branch(tmp_path)
+    monkeypatch.setitem(N, 'REPO', str(b)); monkeypatch.setenv('CQ_PUSH_RECIPES', '1')
+    (b / 'campaigns/p/recipes.json').write_text('{"nightly": [1]}\n'); git(b, 'remote', 'set-url', 'origin', str(tmp_path / 'gone'))
+    assert N['push_recipes']('p', 'timing', tries=1) is False
+    git(b, 'remote', 'set-url', 'origin', 'file://%s' % (tmp_path / 'r.git'))
+    assert N['push_recipes']('p', 'timing') is True                   # the next push takes it along
+    git(a, 'pull', '-q', 'origin', 'main'); assert 'nightly' in (a / 'campaigns/p/recipes.json').read_text()

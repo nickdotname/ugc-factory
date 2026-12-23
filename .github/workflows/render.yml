@@ -53,22 +53,19 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for i in $(seq 1 60); do
-            s=$(gh api "repos/${{ github.repository }}/actions/workflows/studio.yml/runs?per_page=1" --jq '.workflow_runs[0].status' 2>/dev/null || echo unknown)
-            case "$s" in
-              queued|in_progress|waiting|pending|requested) echo "studio is $s; waiting ($i/60)"; sleep 60 ;;
-              *) echo "studio: $s"; exit 0 ;;
-            esac
+            # any of the night's runs, not the newest one: the plain nightly is started first and ends last (11:06 on 12-22)
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/studio.yml/runs?per_page=20" --jq '[.workflow_runs[]|select(.status!="completed")]|length' 2>/dev/null || echo 0)
+            if [ "${n:-0}" -gt 0 ]; then echo "$n studio run(s) still going; waiting ($i/60)"; sleep 60
+            else echo "no studio run is going"; exit 0; fi
           done
           echo "studio still running after an hour; rendering what is there"
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
       - id: list
-        run: |
-          slugs=$(find campaigns -mindepth 1 -maxdepth 1 -type d \
-                    -not -name '_*' -exec basename {} \; | sort)
-          echo "found: $slugs"
-          echo "campaigns=$(printf '%s\n' $slugs | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+        env:
+          ONLY: ${{ inputs.campaign }}
+        run: python3 scripts/campaigns.py --only "$ONLY" --live >> "$GITHUB_OUTPUT"
 
   render:
     needs: discover
@@ -96,8 +93,9 @@ jobs:
 
       # SPEC §12 — only render.yml installs ffmpeg; the other jobs do not need it.
       - name: Install ffmpeg
-        run: |
-          bash scripts/apt_install.sh ffmpeg
+        uses: ./.github/actions/apt
+        with:
+          packages: ffmpeg
 
       - name: Install dependencies
         run: pip install -q -r requirements.txt
@@ -133,6 +131,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          UGC_RATE_WAIT_SEC: "3000"   # the repo's GitHub hour is spent: wait up to 50 min for it instead of booking nothing
         run: |
           python -m src.cli render \
             --campaign "${{ matrix.campaign }}" \
@@ -161,14 +160,6 @@ jobs:
             # one branch, so every job but the first gets a non-fast-forward
             # rejection. Each only touches its own campaigns/<slug>/ files, so
             # rebasing is safe and cannot conflict.
-            # (same as scripts/push_retry.sh: never stop on a rebase without
-            # pushing it, and fail the job if the commit never lands)
-            pushed=""
-            for i in $(seq 1 12); do
-              if git push; then pushed=1; break; fi
-              echo "push rejected, rebasing (attempt $i of 12)"
-              sleep $(( (RANDOM % 8) + i ))
-              git pull --rebase || { git rebase --abort; exit 1; }
-            done
-            [ -n "$pushed" ] || { echo "::error::render commit never reached main"; exit 1; }
+            # push_retry.sh fails the job if the commit never lands.
+            bash scripts/push_retry.sh
           fi

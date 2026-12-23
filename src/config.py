@@ -177,6 +177,8 @@ class PostingConfig(StrictModel):
     #: frame, which for a video that builds a picture from nothing (the maths
     #: ones) is a blank square. Keep it shorter than the shortest video.
     cover_at_sec: float | None = Field(default=None, ge=0, le=60)
+    #: The same for one studio style (`{harmo: 6}`): it beats ``cover_at_sec`` for that style's clips.
+    cover_styles: dict[str, float] = Field(default_factory=dict)
     #: Shifts every slot by this many minutes.
     #:
     #: Campaigns sharing a cadence and a start hour produce *identical* slot

@@ -1,0 +1,48 @@
+{
+ "note": "The `seek` style (studio/seek_video.py): crowded public-domain paintings and what to look for in them. Each `things` row: x, y (its centre as a share of the picture, read off the file by eye 2026-12-22), `hard` 1-3, and the words after 'find'. A thing is in the list only if the source below names it. A thing has to stand clear of the question's card, and out of sight when its round starts (tests/test_seek.py).",
+ "works": [
+  {
+   "key": "proverbs",
+   "title": "Netherlandish Proverbs",
+   "artist": "Pieter Bruegel the Elder",
+   "date": "1559",
+   "museum": "Gemäldegalerie, Berlin",
+   "src": "https://en.wikipedia.org/wiki/Netherlandish_Proverbs",
+   "last": "over 100 sayings are painted in here",
+   "things": [
+    {"id": "cat", "x": 0.255, "y": 0.68, "hard": 1, "find": "the knight putting a bell on a cat"},
+    {"id": "wall", "x": 0.195, "y": 0.79, "hard": 1, "find": "the man banging his head on a wall"},
+    {"id": "globe", "x": 0.055, "y": 0.42, "hard": 1, "find": "the world, upside down"},
+    {"id": "scissors", "x": 0.198, "y": 0.6, "hard": 2, "find": "the big scissors"},
+    {"id": "lid", "x": 0.045, "y": 0.61, "hard": 2, "find": "the man with a lid on his head"},
+    {"id": "basket", "x": 0.4, "y": 0.63, "hard": 2, "find": "the man carrying daylight in a basket"},
+    {"id": "devil", "x": 0.43, "y": 0.55, "hard": 3, "find": "the candle someone lit for the devil"},
+    {"id": "barber", "x": 0.44, "y": 0.37, "hard": 3, "find": "the fool getting a shave"},
+    {"id": "roses", "x": 0.605, "y": 0.76, "hard": 1, "find": "the man giving flowers to pigs"},
+    {"id": "fox", "x": 0.595, "y": 0.57, "hard": 2, "find": "the fox at the dinner table"},
+    {"id": "bums", "x": 0.687, "y": 0.325, "hard": 3, "find": "two bums, one hole"},
+    {"id": "fish", "x": 0.705, "y": 0.445, "hard": 2, "find": "the fish eating a fish"},
+    {"id": "eel", "x": 0.9, "y": 0.45, "hard": 2, "find": "the man holding an eel by the tail"},
+    {"id": "bears", "x": 0.945, "y": 0.26, "hard": 3, "find": "two bears"},
+    {"id": "thumb", "x": 0.745, "y": 0.79, "hard": 1, "find": "the world spinning on a thumb"},
+    {"id": "coals", "x": 0.72, "y": 0.555, "hard": 2, "find": "the man sitting on hot coals"},
+    {"id": "hen", "x": 0.29, "y": 0.6, "hard": 2, "find": "the man feeling a chicken"},
+    {"id": "oven", "x": 0.9, "y": 0.7, "hard": 2, "find": "the man yawning at an oven"},
+    {"id": "dogs", "x": 0.655, "y": 0.645, "hard": 2, "find": "two dogs, one bone"},
+    {"id": "cloak", "x": 0.46, "y": 0.72, "hard": 1, "find": "the blue cloak"},
+    {"id": "through", "x": 0.955, "y": 0.56, "hard": 2, "find": "the man falling through a basket"}
+   ],
+   "sets": [
+    ["cat", "eel", "barber"],
+    ["globe", "fish", "devil"],
+    ["wall", "bears", "hen"],
+    ["scissors", "bums", "cloak"],
+    ["lid", "dogs", "basket"],
+    ["thumb", "hen", "through"],
+    ["roses", "scissors", "coals"],
+    ["fox", "lid", "oven"],
+    ["eel", "cat", "bums"]
+   ]
+  }
+ ]
+}

@@ -93,12 +93,11 @@ def plan_plot(plot, length, dur, cd=17.0, speeds=PLOT_SPEEDS, max_dur=PLOT_MAX_D
             if not fits: start_max = max(11.0, limit - n)          # too long even so: it starts early, in the silence
             got, end = lay(pre, 0.0, start_max - PLOT_GAP, vp)
             at = max(min(t_pk, start_max), end + PLOT_GAP if got else 0.0)
-            cand = (got, (peak, at, vk, length(peak, vk, at)))
-            score = (fits, len(got))
-            if best is None or score > best[0]: best = (score, cand)
-            if fits and len(got) == len(pre): break
-        placed = best[1][0] + [best[1][1]]; free = best[1][1][1] + best[1][1][3]
-        more, free = lay(post, free, limit, speeds[0]); placed += more
+            pk = (peak, at, vk, length(peak, vk, at)); more, over = lay(post, at + pk[3], limit, vk)
+            score = (fits, len(got) + len(more))                   # what comes after the peak counts too: in a plot every line causes the next (2026-12-22)
+            if best is None or score > best[0]: best = (score, got + [pk] + more, over)
+            if fits and len(got) + len(more) == len(pre) + len(post): break
+        placed, free = best[1], best[2]
     if finals:
         floor = free + PLOT_GAP if placed else 0.0
 
@@ -206,7 +205,7 @@ def main():
     snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
     if snap and talk and sp.get('plot') and not plotted:                                       # a trip's timing without a narrator: ~0.4 s a word
         placed, sp['dur'] = plan_plot([tuple(x) for x in sp['plot']], lambda k, v, at: .4 * len(sp['plot'][k][2].split()) + .2, 22.5)
-        sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; plotted = ([], sp['subs'])
+        sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; sp['comedown'] = 17.0; plotted = ([], sp['subs'])
     acts = takes(sp['place'], K.pick('second', list(SECOND[sp['place']]), random.Random(seed * 7 + 3)), sp['dur'], rng=random.Random(seed)) if plotted and K.pick('acts', ['one', 'four'], random.Random(seed * 11 + 5)) == 'four' else None
     sj = os.path.join(tmp, 'intro.json')
     with open(sj, 'w') as fh: json.dump(sp, fh, ensure_ascii=False)
@@ -238,7 +237,7 @@ def main():
         # one scene. trip: the song muffled (through a wall) until the hit lands at 1.75 s, then in full. memory: the song throughout
         cd = sp.get('comedown') or 17.0
         if acts: af = "lowpass=f=900:enable='gte(t,%.2f)',volume=0.6:enable='gte(t,%.2f)',afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.6" % (cd - .1, cd - .1, dur(intro) - 0.6)      # the comedown: the song goes back behind the wall
-        else: af = ("lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)'," if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
+        else: af = ("lowpass=f=420:enable='lt(t,{0})',volume=0.45:enable='lt(t,{0})',".format(.45 if plotted else 1.75) if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
         song_wav = os.path.join(tmp, 'song.wav')
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % dur(intro), '-i', os.path.join(song_dir, 'master.ogg'), '-af', af, song_wav], capture_output=True, text=True)
         if r.returncode: sys.exit('song clip failed: ' + r.stderr[-800:])

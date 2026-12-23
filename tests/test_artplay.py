@@ -13,9 +13,9 @@ PLAYS = ("reveal", "puzzle", "restyle", "swap")
 def test_artplay_is_wired_beside_the_dives():
     plan = yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))
     by = {t["style"]: t for t in plan["targets"] if t["campaign"] == "museum_zoom"}
-    assert by["artplay"]["per_night"] == 3 and by["zoom"]["per_night"] == 0 and by["detail"]["per_night"] == 1
+    assert by["artplay"]["per_night"] == 2 and by["zoom"]["per_night"] == 0 and by["detail"]["per_night"] == 1
     cfg = yaml.safe_load((REPO / "campaigns" / "museum_zoom" / "config.yaml").read_text(encoding="utf-8"))
-    assert cfg["selection"]["style_quota"] == {"detail": 1, "artplay": 3, "spot": 1} and cfg["posting"]["posts_per_day"] == 5  # 2026-12-22 experiments: artplay 2 -> 3
+    assert cfg["selection"]["style_quota"] == {"detail": 1, "artplay": 2, "seek": 1} and cfg["posting"]["posts_per_day"] == 4  # 2026-12-22: spot off (median 41). Before: 2026-12-22 experiments: artplay 2 -> 3
     src = (STUDIO / "nightly.py").read_text(encoding="utf-8")
     assert "VISUAL['artplay'] = 'artplay_video.py'" in src and "'artplay': 'play'" in src and "'artplay', 'rocket'" in src
 

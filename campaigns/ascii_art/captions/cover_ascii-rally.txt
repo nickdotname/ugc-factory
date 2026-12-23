@@ -11,3 +11,18 @@ the ball is the only yellow thing in 7,200 letters
 a tennis court drawn in letters, in ASCII
 about a hundred lines of numpy play the rally; it is running under the picture
 🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+you already know every shape in this. they're on your keys
+every line of the court runs to one vanishing point; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+the letters don't move. they get swapped, thirty times a second
+every line of the court runs to one vanishing point; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart
+
+---
+you've typed every piece of this before
+every line of the court runs to one vanishing point; the code is underneath
+🎧 {name} – @close__quarters #asciiart #creativecoding #generativeart #python #textart

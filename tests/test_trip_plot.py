@@ -83,7 +83,7 @@ def test_peak_and_comedown_play_and_nothing_overlaps(monkeypatch, place, pace):
 def test_at_the_measured_pace_the_video_keeps_its_length_and_most_lines(monkeypatch, place):
     sp, lines, subs = run(monkeypatch, place, 0.38, 0.0)
     assert sp['dur'] == 22.5
-    assert len(subs) >= len(BEATS(place)) - 1
+    assert len(subs) == len(BEATS(place)), place                # 2026-12-22: each line causes the next, so a line left out breaks the story
 
 
 def test_every_plot_opens_on_a_heavy_question():
@@ -128,3 +128,17 @@ def test_the_join_covers_the_longest_trip():
     walk(cfg)
     assert joins
     assert all(j >= mv.PLOT_MAX_DUR for j in joins)
+
+
+def test_what_the_lines_say_is_in_the_picture():
+    """2026-12-22: trip.html draws the plot it is given: who speaks is somebody standing there, and the plots that name a thing have it."""
+    h = open(os.path.join(ROOT, 'studio', 'animkit', 'skills', 'sims', 'trip.html'), encoding='utf-8').read()
+    says = re.search(r'const SAYS = (.*?)\[PLACE\]', h).group(1)
+    for pl, ps in specs.TRIP_PLOTS.items():
+        for p in ps:
+            assert p['after'] in ('still', 'calm') and p['beats'][-1][1] == 'INNER', p['name']
+            for _t, who, _x in p['beats']: assert who in ('INNER', 'OUTER') or who + ':' in says, (p['name'], who)
+            assert os.path.exists(os.path.join(ROOT, 'campaigns', 'psy_station', 'captions', 'tripintro-%s.txt' % p['name'])), p['name']
+    names = {p['name'] for ps in specs.TRIP_PLOTS.values() for p in ps}
+    asked = set(re.findall(r"PLOT === '(\w+)'", h)); assert asked <= names, asked - names
+    x = [r for r in range(-20, 21) if r * r + 2 * r - 8 == 0]; assert x == [-4, 2] and 'x² + 2x − 8 = 0' in h          # `number`, and the blackboard

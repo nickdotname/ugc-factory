@@ -716,23 +716,28 @@ SCRIPTS = {
         ('SPIRIT', '...Rent, probably.', 'smirk'),
     ]),
     # down the rabbit hole (after Lewis Carroll, 1865) and two sizes of wrong (after Jonathan Swift, 1726): public domain books, our own pictures and words
-    'rabbit': dict(title='Still Falling', depth='trip', turn=6, acts=[(0, 'hole', 'fall'), (9, 'table', 'stand'), (15, 'hole', 'fall')], events=[], insert=[(6, 'orbit')], lines=[
-        ('BLUE', 'Dylan, how long have we been falling?', 'wow'),
-        ('RED', 'I stopped screaming an hour ago. I got bored.', 'calm'),
-        ('SPIRIT', 'Most people do.', 'smirk'),
-        ('BLUE', 'Is there a bottom?', 'think'),
-        ('SPIRIT', 'Why do you want one?', 'smirk'),
-        ('BLUE', 'So I know it ends.', 'sad'),
-        ('SPIRIT', 'The Earth has been falling around the sun for four and a half billion years. Nobody on it screams.', 'calm'),
-        ('RED', "...We're always falling?", 'wow'),
-        ('SPIRIT', 'Always. You only call it falling when you can see the ground coming.', 'calm'),
-        ('RED', 'Okay. We landed. Why is that teacup the size of a house?', 'wow'),
-        ('SPIRIT', 'Is the cup big, or are you small?', 'smirk'),
-        ('BLUE', 'How would we even tell?', 'think'),
-        ('SPIRIT', "You'd need one thing that didn't change. Have you got one?", 'think'),
-        ('BLUE', 'I knew who I was this morning. I think I have changed a few times since then.', 'sad'),
-        ('SPIRIT', '...Then who is it that keeps falling?', 'smirk'),
-        ('RED', 'Nick, how long have we been falling?', 'wow'),
+    # rewritten 2026-12-22 (Dylan: "we should have some where like someone falls down a rabbit hole"; it was a chat about falling). A plot: they jumped
+    # because a voice yelled jump; the fall makes them small; climbing out gives the ten minutes back, so at the top they meet themselves about to
+    # go in, and warn them. Only the last word gets down a deep hole. Then it is frame one again, and the video loops into itself
+    'rabbit': dict(title='The Last Word', depth='trip', turn=7, acts=[(0, 'hole', 'fall'), (6, 'table', 'stand'), (12, 'doors', 'stand'), (17, 'hole', 'fall')], events=[(12, 16, 'past')], insert=[(9, 'climb')], lines=[
+        ('BLUE', 'Dylan! Why did you jump in after me?', 'wow'),
+        ('RED', 'Because somebody up there yelled jump!', 'wow'),
+        ('BLUE', "...I thought that was you.", 'wow'),
+        ('SPIRIT', 'Nobody ever comes down here on their own. There is always a voice.', 'smirk'),
+        ('RED', 'How deep does it go?', 'think'),
+        ('SPIRIT', "Somebody dropped a shoe in 1865. I'm still waiting for the sound.", 'calm'),
+        ('BLUE', 'Okay. We landed. Why is that teacup the size of a house?', 'wow'),
+        ('SPIRIT', 'The cup is fine. Watch anything fall for long enough, and it gets small. You fell for ten minutes.', 'smirk'),
+        ('RED', 'So how do we get big again?', 'think'),
+        ('SPIRIT', 'Climb. Going down cost you ten minutes. Going up, you get them back.', 'calm'),
+        ('BLUE', 'Get what back?', 'think'),
+        ('SPIRIT', 'The minutes.', 'smirk'),
+        ('RED', "We're out! We're big! Nick, there's the hole. And... who are those two?", 'wow'),
+        ('BLUE', "That's us. Ten minutes ago. They're leaning right over it.", 'wow'),
+        ('SPIRIT', 'Then warn them.', 'warm'),
+        ('RED', "Hey! You two! Whatever you do, don't jump!", 'wow'),
+        ('SPIRIT', "...It's a deep hole, Dylan. Only the last word ever gets through.", 'calm'),
+        ('BLUE', 'Dylan! Why did you jump in after me?', 'wow'),
     ]),
     'giants': dict(title='The Right Size', depth='trip', turn=6, acts=[(0, 'lilliput', 'stand'), (7, 'table', 'stand'), (11, 'space', 'float'), (14, 'lilliput', 'stand')], events=[], insert=[(11, 'scales')], lines=[
         ('RED', 'Nick, why is there a town around our feet?', 'wow'),
@@ -1037,9 +1042,16 @@ SCRIPTS = {
 DEPTH_WEIGHT = {'trip': 10, 'deep': 5, 'light': 0}      # light off 2026-12-21 (Dylan: hard questions, "not friendly chat"): the scripts stay in the bank
 
 
+# 2026-12-22, out of the draw: seminars. Two people quote philosophers at each other and a spirit sums up; nothing happens to anybody, so nothing
+# makes you stay for the last line (Dylan's bar: the show "once it had a real plot, one narrator and a payoff"). They stay in the bank, with their
+# captions: take a name out of here and it is offered again. What is left opens on something that is happening to them.
+CUT = ('mathgod', 'valve', 'precision', 'coldgod', 'prophet', 'meaning', 'computable', 'prediction', 'emergence', 'number', 'hard', 'simulation', 'boltzmann', 'freewill',
+       'teleporter', 'nothing', 'selfmodel', 'observer', 'machine', 'replay', 'block', 'laststar', 'upside', 'necks', 'falling', 'lines')
+
+
 def weights(keys=None):
-    """The draw weight of each script in keys (default: sorted SCRIPTS), from its depth."""
-    return [DEPTH_WEIGHT[SCRIPTS[k].get('depth', 'light')] for k in (keys or sorted(SCRIPTS))]
+    """The draw weight of each script in keys (default: sorted SCRIPTS), from its depth; 0 for the ones that are out (CUT)."""
+    return [0 if k in CUT else DEPTH_WEIGHT[SCRIPTS[k].get('depth', 'light')] for k in (keys or sorted(SCRIPTS))]
 
 
 WHO = ('RED', 'BLUE', 'SPIRIT')

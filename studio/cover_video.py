@@ -29,26 +29,32 @@ import knobs as K
 
 MAX_S = 15.5
 SKIP = 3
-# scene -> (module, band?, weight). Weights: the hero code scenes lead (the reference was a code scene); pictures next.
+# scene -> (module, band?, weight). Weight 0 (2026-12-22): never worked or not approved yet, the numbers are in nightly.yaml. Weights: the hero code scenes lead (the reference was a code scene); pictures next.
 PIECES = {
     # the fine 3D scenes (space.py, 120 x 60 letters): lit, in strokes that follow the surface, one bright thing to watch
     # (2026-12-08, after @ascii.in.motion); the painted hero scenes run on the same fine grid.
-    'lighthouse': ('lighthouse', False, 8), 'tunnel': ('tunnel', False, 8), 'record': ('record', False, 6),
-    'starry': ('starry', False, 6), 'wave': ('wave', False, 4), 'earthrise': ('earthrise', False, 4),
+    'lighthouse': ('lighthouse', False, 8), 'tunnel': ('tunnel', False, 8), 'record': ('record', False, 0),
+    'starry': ('starry', False, 6), 'wave': ('wave', False, 4), 'earthrise': ('earthrise', False, 0),
     # 2026-12-09: a thing that moves through the picture (the ball hit on the beat; a train coming in, its board counting the bars; a moon crossing a planet)
     'rally': ('rally', False, 8), 'station': ('station', False, 8), 'saturn': ('saturn', False, 7),
     # 2026-12-10: the dot grid (page.py BACKING): a solid picture of ten thousand marks, things that happen on the bars
-    'crossing': ('crossing', False, 9), 'spill': ('spill', False, 7), 'dragon': ('dragon', False, 7),
+    'crossing': ('crossing', False, 9), 'spill': ('spill', False, 7), 'dragon': ('dragon', False, 0),
     # 2026-12-21: the page as a material (after spill, the best of them): a black hole eats it, it burns, and the donut gets eaten
     'horizon': ('horizon', False, 8), 'burn': ('burn', False, 8), 'donut': ('donut', False, 8),
+    # 2026-12-22: one event to wait for, landing on a bar line. Live since Dylan said yes that evening
+    'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,
     # solid colour, and the paint running along its own strokes. That also brought back the six that were off for being
     # too dark or too busy in letters.
     'starry_night': ('brush', False, 3), 'great_wave': ('brush', False, 2), 'wheat_cypresses': ('brush', False, 2), 'scream': ('brush', False, 2),
-    'awa': ('brush', False, 2), 'fuji_red': ('brush', False, 2), 'ryogoku': ('brush', False, 1), 'irises': ('brush', False, 1), 'water_lilies': ('brush', False, 1),
-    'blue_marble': ('brush', False, 1), 'water_pitcher': ('brush', False, 1),
+    'awa': ('brush', False, 0), 'fuji_red': ('brush', False, 2), 'ryogoku': ('brush', False, 0), 'irises': ('brush', False, 1), 'water_lilies': ('brush', False, 1),
+    'blue_marble': ('brush', False, 0), 'water_pitcher': ('brush', False, 1),
+    # 2026-12-22: the painting sorted by colour puts itself back together, mark by mark, whole on a bar line (unsort.py).
+    # Live since Dylan said yes that evening.
+    'sorted_great_wave': ('unsort', False, 2), 'sorted_wheat_cypresses': ('unsort', False, 2), 'sorted_scream': ('unsort', False, 2),
+    'sorted_starry_night': ('unsort', False, 2), 'sorted_irises': ('unsort', False, 2), 'sorted_fuji_red': ('unsort', False, 2),
     # the band's own material, heavily processed; at most 1 in 4 of the page's posts (nightly.yaml cap)
     'dance': ('dance', True, 1), 'education': ('picture', True, 1), 'paris': ('picture', True, 1),
 }
@@ -66,7 +72,7 @@ def clamp(song_dir, t0, t1):
 def available(scene, slug, t0, t1):
     """Whether a piece can be drawn for this stretch (its picture is in a library; a band clip covers the stretch)."""
     import picture
-    return picture.available(scene, slug, t0, t1) if PIECES[scene][0] in ('picture', 'dance', 'brush') else True
+    return picture.available(scene.replace('sorted_', ''), slug, t0, t1) if PIECES[scene][0] in ('picture', 'dance', 'brush', 'unsort') else True
 
 
 def main(pieces=PIECES, handle=HANDLE, check_faces=True, fallback=None, clear=False, trial=False):
