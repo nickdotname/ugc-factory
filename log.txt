@@ -1,18 +1,17 @@
 4
-frame 350 of 456
+street:PAD.giant@-0.4+CAR.lead@0.6  table:HEART.orbit@1.9+BURGER.front@2.9  sky:BURGER.toss@3.5+TROPHY.giant@4.1  stage:MIC.both@5.3+ROCKET.grow@6.2  hall:BED.ride@7.9  street:TEETH.front@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  planet:BRAIN.wear@13.4+STAR.orbit@14.6
+sheet ../out/lava.png
+street:SPEAKER.giant@-0.4+CAR.lead@0.6  table:HEART.front@1.9+BURGER.toss@2.9  stage:BURGER.giant@3.5+TROPHY.front@4.1  sky:MIC.both@5.5+CLOCK.roll@6.9  hall:BED.ride@7.9  garden:TEETH.front@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  own:BRAIN.wear@13.4+STAR.orbit@14.6
+sheet ../out/xray.png
+street:CAR.lead@0.6  table:HEART.orbit@1.9+BURGER.front@2.6  garden:BURGER.toss@3.5+TROPHY.front@4.1  stage:MIC.both@5.5+ROCKET.grow@6.2  hall:BED.ride@7.9  own:TEETH.giant@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  planet:BRAIN.wear@13.4+STAR.orbit@14.6
+sheet ../out/circuit.png
+street:CAR.lead@0.6  table:HEART.orbit@1.9+BURGER.front@2.6  sea:BURGER.toss@3.5+TROPHY.giant@4.1  stage:MIC.both@5.3+CLOCK.roll@6.9  hall:BED.ride@7.9  garden:TEETH.front@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  own:BRAIN.wear@13.4+STAR.orbit@14.6
+sheet ../out/felt.png
 frame 400 of 456
 frame 450 of 456
-done /home/runner/work/ugc-factory/ugc-factory/out/vinyl.mp4 15.2 s
-vinyl film 725 s
-subway-maintenance-55 chalk sea low 3 15.20 s
-street:CAR.hurdle@0.6  table:HEART.giant@1.9+BURGER.front@2.6  sea:BURGER.toss@3.5+TROPHY.giant@4.1  stage:MIC.both@5.3+CLOCK.roll@6.9  hall:BED.ride@7.9  sky:TEETH.front@10.1  table:TRASH.hammer@11.9+CARD.toss@12.8  garden:BRAIN.wear@13.4+STAR.orbit@14.6
-sheet ../out/chalk.png
-subway-maintenance-55 balloon planet crane 5 15.20 s
-street:CAR.lead@0.6  table:HEART.giant@1.9+BURGER.toss@2.9  planet:BURGER.front@3.5+TROPHY.giant@4.1  stage:MIC.both@6.0+CLOCK.roll@6.9  hall:BED.ride@7.9  table:TEETH.front@10.1  sea:TRASH.hammer@11.9+CARD.toss@12.8  own:BRAIN.wear@13.4+STAR.orbit@14.6
-sheet ../out/balloon.png
-subway-maintenance-55 stitch planet crane 1 15.20 s
-street:CAR.lead@0.6  table:HEART.front@1.9+BURGER.toss@2.6  planet:BURGER.giant@3.5+TROPHY.front@4.1  stage:MIC.both@6.0+CLOCK.roll@6.9  hall:BED.ride@7.9  table:TEETH.giant@10.1  hall:TRASH.hammer@11.9+CARD.toss@12.8  own:BRAIN.wear@13.4+STAR.orbit@14.6
-sheet ../out/stitch.png
-subway-maintenance-55 sushi garden handheld 2 15.20 s
-street:CAR.hurdle@0.6  table:HEART.orbit@1.9+BURGER.front@2.6  garden:BURGER.toss@3.5+TROPHY.giant@4.1  stage:MIC.both@6.0+CLOCK.roll@6.9  hall:BED.ride@7.9  planet:TEETH.giant@10.1  table:TRASH.hammer@11.9+CARD.front@12.8  own:BRAIN.wear@13.4+STAR.orbit@14.6
-sheet ../out/sushi.png
+done /home/runner/work/ugc-factory/ugc-factory/out/stitch.mp4 15.2 s
+stitch film 600 s
+frame 400 of 456
+frame 450 of 456
+done /home/runner/work/ugc-factory/ugc-factory/out/sushi.mp4 15.2 s
+sushi film 647 s
