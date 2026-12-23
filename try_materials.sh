@@ -1,1 +1,1 @@
-python try_stills.py 1 -:0,-:0.75,-:2.5,-:3.3,-:4.5,-:6.7,-:8.6,-:9.6,-:10.3,-:11.6,-:13.75,-:13.9,-:14.6,-:14.9,-:15.7,-:16.4,-:17.2,-:17.4,-:17.55,xray:0.8,felt:6.2
+/usr/bin/time -v env CQ_GAG_VERSE=materials python studio/gags_video.py studio/songs/myth-of-sisyphus 1 out/materials.mp4
