@@ -352,6 +352,18 @@
     "2000",
     "1500"
    ]
+  },
+  "smash": {
+   "palette": [
+    "ember",
+    "ice",
+    "lime",
+    "neon"
+   ],
+   "hits": [
+    "kick",
+    "both"
+   ]
   }
  },
  "nightly": [
@@ -8544,6 +8556,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s09_smash_803762.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "smash",
+   "seed": 803762,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.82,
+    "land": 12.53,
+    "floors": 29,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "hits": "kick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
@@ -9085,6 +9131,18 @@
    "total": [
     "2000",
     "1500"
+   ]
+  },
+  "smash": {
+   "palette": [
+    "ember",
+    "ice",
+    "lime",
+    "neon"
+   ],
+   "hits": [
+    "kick",
+    "both"
    ]
   }
  }
