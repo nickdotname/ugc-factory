@@ -37,6 +37,10 @@ def test_a_long_title_takes_turns_with_the_band():
     s = "Won't Be the Same Again - Close Quarters"; assert [kit.credit(s, 27, b) for b in (0, 4)] == s.split(' - ') and kit.credit('Talk - Close Quarters', 27, 9) == 'Talk - Close Quarters'
 
 
+def test_the_last_frames_are_kept():
+    assert "'-shortest'" not in (REPO / "studio" / "carts_video.py").read_text(encoding="utf-8")      # the sound ends a hair early, and it cut up to 4 frames off the loop
+
+
 def test_wired_and_paused():
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8"); assert "VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}" in src and "'carts': 60" in src and "carts='play'" in src
     t = [x for x in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if x["style"] == "carts"]; assert len(t) == 1 and t[0]["campaign"] == "retro_arcade"

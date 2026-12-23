@@ -57,7 +57,7 @@ class Video:
                 if i % 150 == 0: print(i, '/', self.n, flush=True)
             p.stdin.close()
             if p.wait(): sys.exit('encode failed')
-            r = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', v, '-i', self.sound(tmp), '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out])
+            r = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', v, '-i', self.sound(tmp), '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', out])
             if r.returncode: sys.exit('mux failed')
         finally: shutil.rmtree(tmp, ignore_errors=True)
         rec = K.record(); rec['plan'] = dict(caption=self.g.CAPTION, t0=self.t0, t1=self.t0 + self.n / FPS, seconds=round(self.n / FPS, 2))

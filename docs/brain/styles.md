@@ -1391,3 +1391,4 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - `park`, `hold` and `trip` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
 - `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so twelve nights use them up: **a new game is a new file** (the sequel to `lane`: [[backlog]]), its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
 - Words sit in x 60-930, y 250-1500; the sound is the song with the game's bleeps ~15 dB under it.
+- Never mux with `-shortest`: the sound ends a hair early and took up to 4 closing frames, which is the loop. Measure flicker on the finished file: `store`'s walls had to be softened, dark signs going past close up changed large areas up to 7 times a second.
