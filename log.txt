@@ -1,4 +1,14 @@
 4
+hifi: talk 39.7-65.3 s separated, -23.0 dB left over
+sound: hifi, -11.0 LUFS, -2.7 dBTP; on a phone {'full': -19.4, 'drums': -22.2, 'bass': -22.8, 'hush': -42.3}
+done /home/runner/work/ugc-factory/ugc-factory/out/side.mp4 {'game': 'side', 'joke': 'switch', 'palette': 'duo', 'venue': 'hills'} 23.6 s
+side took 296 s
 sound: master, -11.0 LUFS, -3.4 dBTP; on a phone {'full': -17.3, 'leak': -31.3}
 done /home/runner/work/ugc-factory/ugc-factory/out/freeze.mp4 {'game': 'freeze', 'joke': 'hat', 'palette': 'saffron', 'venue': 'roofs', 'third': 'sun'} 23.9 s
-freeze took 144 s
+freeze took 147 s
+sound: master, -11.0 LUFS, -1.7 dBTP; on a phone {'full': -18.9}
+done /home/runner/work/ugc-factory/ugc-factory/out/wave.mp4 {'game': 'wave', 'joke': 'nap', 'palette': 'lagoon', 'venue': 'tents'} 18.3 s
+wave took 115 s
+sound: master, -11.0 LUFS, -2.1 dBTP; on a phone {'full': -17.7, 'low3000': -21.7, 'low1400': -21.9, 'low700': -23.2, 'hush': -41.0}
+done /home/runner/work/ugc-factory/ugc-factory/out/down.mp4 {'game': 'down', 'joke': 'stuck', 'palette': 'absinthe', 'venue': 'school'} 20.3 s
+down took 126 s
