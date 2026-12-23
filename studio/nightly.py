@@ -236,6 +236,7 @@ VISUAL['tubes'] = 'tubes_video.py'   # physics.bounce.lab (2026-12-19): the marb
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['mazedash'] = 'mazedash_video.py'  # algorithm.races (live 2026-12-23): four rules run up one maze ahead of the lava
 WHOLE |= {'mazedash'}
+VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}      # retro.vibes.arcade (2026-12-23, paused target until Dylan has seen the samples): six invented 2D games, each from another machine (studio/carts/)
 VISUAL['fight'] = 'fight_video.py'  # algorithm.races (2026-12-20, paused target until Dylan has seen the samples): algorithms fight for one arena (studio/fight_sim.py)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
@@ -429,7 +430,7 @@ def punch_moment(style, slug, past, learned, r):
 # 2026-12-19, fourier.reveal: "never repeat a subject within 60 days" (the 12-18 audit: reused subjects fell from 1,346
 # views to 133). REPEAT_NIGHTS is a count of videos; these styles also keep every subject of the last N days out, and
 # when none is left the video is skipped (freshen alone would bring back the one shown longest ago).
-REPEAT_DAYS = {'reveal': 60, 'turn': 60}
+REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'carts': 60}
 
 
 def shown_within(entries, style, sub, today, days):
@@ -837,6 +838,7 @@ WHOLE |= {'bandworlds'}; OWN_CREDIT |= {'bandworlds'}; SUBJECT.update(bandworlds
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
+OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
