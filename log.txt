@@ -68,3 +68,20 @@ cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
 
 
 cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
+354 472 1 s rendering p0354.mp4 ...
+ able
+
+✗  FFmpeg not found
+
+   FFmpeg is required to encode video.
+   sudo apt-get update && sudo apt-get install -y ffmpeg
+
+
+✗  FFprobe not found
+
+   FFprobe is required to probe media assets. It ships with FFmpeg but was not found on PATH.
+   sudo apt-get update && sudo apt-get install -y ffmpeg
+
+
+
+cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
