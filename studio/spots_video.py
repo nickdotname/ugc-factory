@@ -5,11 +5,12 @@ camera is (2026-12-22).
     python studio/spots_video.py SONG_DIR SEED OUT.mp4                     (CQ_WINDOW="t0,t1")
     python studio/spots_video.py SONG_DIR SEED SHEET.png --frames 0,200,400
     CQ_KNOBS='{"place":"queue"}' forces the place."""
-import hashlib, json, math, os, random, shutil, subprocess, sys, tempfile, time
+import functools, hashlib, json, math, os, random, shutil, subprocess, sys, tempfile, time
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE); sys.path[:0] = [HERE, os.path.join(HERE, 'mathviz'), os.path.join(HERE, 'spots')]
 import knobs as K, pagetake as PT, beat as B
 import scenes, rays
+print = functools.partial(print, flush=True)
 KIT = os.path.join(HERE, 'animkit', 'skills', 'spots'); FPS = 30
 curve = lambda k, u: np.interp(u, [p[0] for p in k], [p[1] for p in k])
 ease = lambda x: x * x * (3 - 2 * x)
