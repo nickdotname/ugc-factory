@@ -12,11 +12,8 @@ bank yet is read live when Chatterbox is installed (CQ_NARRATOR = its own virtua
     python studio/narrator.py --packs                      every pack and how many of its paragraphs are not in the bank
     python studio/narrator.py --missing                    the packs that need reading (what a runner should do)
     CQ_NARRATOR's python: narrator.py --read PACK OUTDIR    reads what is missing; writes OUTDIR/PACK.ogg + .json (copy to the bank)
-<<<<<<< HEAD
-=======
     CQ_NARRATOR's python: narrator.py --read-all OUTDIR SECONDS  every unread pack, until the time is up
     CQ_NARRATOR's python: narrator.py --check DIR [PACK...]      listens to the finished files again: words, pace, holes, level
->>>>>>> story-bank
     CQ_NARRATOR's python: narrator.py --jobs JOBS.json      voice.perform's live path
 
 VOICES. The narrator is Chatterbox's own stock voice. Everybody else is INVENTED: a reference clip in studio/voices/ref made by
@@ -45,10 +42,7 @@ REFS = {'blue': ('am_eric,am_michael', 1.0, -.6), 'kid': ('am_puck,af_sky,am_lia
 REF_TEXT = ("Oh, you noticed! Good. Nobody ever looks up, do they? I have been standing here the whole time, waiting for one of you to ask me the obvious question. "
             "So go on. Ask me. What is the worst thing that could happen?")
 BREATH = 42                                         # words: the longest paragraph read in one go (past ~50 Chatterbox starts to wander)
-<<<<<<< HEAD
-=======
 SEED = int(os.environ.get('CQ_NARRATOR_SEED') or 0)      # another number = other takes of the same words (a reading that --check turned down)
->>>>>>> story-bank
 TAKES, GOOD = 4, .97                                # up to this many takes; a take heard this well, brisk and alive ends the search after two
 
 
@@ -188,11 +182,7 @@ def read(who, text, deadline=None, log=print):
     m, asr = models(); v = VOICES[who]; text = clean(text); n = len(text.split()); best = None; conds(m, who); t0 = time.time(); one = 0
     for k in range(TAKES + (2 if n <= 3 else 0)):
         if best and deadline and time.time() + one > deadline: break
-<<<<<<< HEAD
-        torch.manual_seed(7 + 100 * k + int(key(who, text)[:4], 16)); t1 = time.time()
-=======
         torch.manual_seed(7 + SEED + 100 * k + int(key(who, text)[:4], 16)); t1 = time.time()
->>>>>>> story-bank
         y = np.asarray(m.generate(text, exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
         import librosa
         heard = [(x.word.strip(), float(x.start), float(x.end)) for s in asr.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), word_timestamps=True, language='en', condition_on_previous_text=False)[0] for x in s.words]
@@ -226,8 +216,6 @@ def read_pack(pack, out, lines=None):
     print('%s: %d paragraphs, %.0f s, worst heard %.2f' % (pack, len(takes), at, min(t['heard'] for t in takes.values())), flush=True)
 
 
-<<<<<<< HEAD
-=======
 ORDER = ('trip-', 'blox-', 'spirit-', 'mind-')
 
 
@@ -268,7 +256,6 @@ def check(folder, names=(), model='medium.en'):
     print('%d to look at' % bad)
 
 
->>>>>>> story-bank
 def jobs(path):
     """voice.perform's live path: [{who, text, wav}] with `deadline` (seconds from now) -> each wav, and words + notes in wav.json."""
     import soundfile as sf
@@ -295,11 +282,8 @@ if __name__ == '__main__':
     if a[0] == '--refs': make_refs(*a[1:])
     elif a[0] == '--jobs': jobs(a[1])
     elif a[0] == '--read': read_pack(a[1], a[2])
-<<<<<<< HEAD
-=======
     elif a[0] == '--read-all': read_all(a[1], float(a[2]))
     elif a[0] == '--check': check(a[1], a[2:])
->>>>>>> story-bank
     else:
         for p, ls in packs().items():
             n = len(missing(p, ls))
