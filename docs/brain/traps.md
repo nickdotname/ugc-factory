@@ -39,6 +39,10 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
   08:42. A clip with no recipe has no style, so `style_quota` fell back to old clips and render dropped them all as
   repeats (`repeat_dropped ... kept: 0`) on nine campaigns; stare_lab booked nothing and @eye.trick.lab went quiet.
   Render's checkouts now take the branch tip (`ref: ${{ github.ref_name }}`).
+  **And the wait has a limit (2026-12-22):** the nightly ran to 11:06, render gave up waiting at 09:33 and rendered 20 videos whose
+  recipes were pushed only at 11:06. With no style on record they took the page's general caption, and mazerun, sinksort and downhill
+  counted as short although their clips were picked. nightly now pushes recipes page by page, render waits for *any* studio run (it
+  only looked at the newest), and nostalgia and algo_races have runners of their own.
 - **Double-booked minutes.** A hand-run render plus already-booked posts produced two posts on one minute; topup
   now also avoids minutes the network already holds (`scheduled_slots`).
 - **One exhausted creative used to fail the whole campaign**, and one too-short clip failed the render; both are
@@ -92,6 +96,10 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
 shows "Install ffmpeg: in progress" and nothing else. Cancelling and re-running always worked. Workflows now call
 `bash scripts/apt_install.sh <packages>`, which gives each try a few minutes and retries three times. If a job is
 stuck on any other step for more than ten minutes, cancel it and dispatch it again; the jobs are safe to re-run.
+2026-12-22: three tries were not enough four times in two weeks, and on a slow day the step took up to 15 minutes in jobs
+that worked. render, studio and preflight now use `.github/actions/apt`, which keeps the .deb files in the Actions cache per
+runner image: only the first job on a new image asks a mirror. A run for one campaign starts that job only, and paused campaigns
+start none (`scripts/campaigns.py`; a one-page render used to start 40 jobs that each installed ffmpeg).
 
 ## The same text-page line twice (2026-11-24)
 Videos of one night render in parallel before recipes.json is written, so a renderer that avoids reuse by reading recipes cannot see the other videos of the same night. Choose no-repeat subjects in `nightly.py` (see `fresh_line`), not in the renderer.
@@ -204,6 +212,12 @@ nightly target, then ask the operator to open the account in the app (appeal, re
 - Fix: every committing matrix job (render, metrics, analytics, queue) now calls `scripts/push_retry.sh`:
   up to 12 attempts with a spread-out sleep, and the step **fails** (red) if the commit never lands.
 - Recovery: re-dispatch `render.yml` with `campaign=<c>`, then `topup.yml`.
+- **2026-12-22: the retry itself took 2 to 12 minutes.** Its bare `git pull --rebase` on a depth-1 checkout fetched every branch
+  (~500, with history) and every release tag. A render job spent 50 s rendering and 5 min committing; metrics, one campaign
+  after another, ran 2 to 4 hours with 3 hours between starts, so the next run overlapped it and 32 commits in two days were lost
+  to a conflict in `posts.json` (each job read the commit its run was dispatched at). `push_retry.sh` now fetches its own branch
+  only, no tags, and metrics, topup, analytics and queue check out the branch tip. `tests/test_push_retry.py` fails a workflow
+  that pulls without naming a branch.
 
 ## 2026-11-29: studio died on ascii ("dict() got multiple values for keyword argument 'clean'")
 `nightly.choose` merged the renderer's odds, the hand `PRIOR` and the learned stats with `dict(a, **b, **c)`, which
@@ -293,6 +307,13 @@ The token Actions gives a job (`GITHUB_TOKEN`) gets 1,000 API requests an hour f
 - Don't merge between 05:30 and 09:15 UTC (the hour before the studio starts until topup has run), and leave an hour between two merges that each touch `src/`, `accounts.yaml` or the workflow.
 - `studio/art.py` waits for the second the allowance comes back (`_wait`) instead of a fixed ten minutes.
 - 2026-12-19: the night's studio spent the hour at 09:46 UTC and every ingest after it failed, so petri_dish, illusions, ascii_art, nick_studio and toon_edits rendered and recorded their videos and lost them with the runner (recipes.json says 12-19, the `assets-*` releases don't). `studio/nightly.py` `rate_wait()` now waits for the reset after a failed ingest and tries once more, as long as the run has the time (budget + 30 min). To spot it: a campaign with `nightly` entries for today but no asset uploaded today.
+- **The runners are shared too (20 at once, 2026-12-22).** A pull request that touched `src/` started one `config` job per campaign (40);
+  with trial renders beside them every runner was taken and the 23:00 publish run waited in line, posts with it. preflight now checks
+  the campaigns in one job. Trial workflows (`*-try`) hold runners just the same: run a few at a time around posting hours (17:00-04:00 UTC).
+- **2026-12-22: a render run was the biggest spender**: every clip of every library is downloaded, and each was an API call,
+  about 2,900 a run. The second render inside the hour (11:47) failed on 19 pages. Clips now come from their public link
+  (`browser_download_url`, no API request; the API is the fallback), which leaves the library lists, about 380. (A render job's token read `limit: 5000` on 12-22, not the 1,000 above.) Render also waits up
+  to 50 min for the reset (`UGC_RATE_WAIT_SEC` in render.yml) instead of booking nothing. Publish never waits.
 - A refused request says so only in its headers (`x-ratelimit-remaining: 0`, `x-ratelimit-reset`); gh prints "API rate limit exceeded for installation".
 - The "release not found" answers from `gh release view` / `gh release upload` that evening came inside the same spent hour and were most likely this, not the runner image (fact reels upload with `gh release upload` every day and work). `studio/art.py` was moved to plain REST anyway; `studio/footage.py`, `earthdata.py` and the fact-reel poster still use gh and need no change.
 

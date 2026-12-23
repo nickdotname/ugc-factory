@@ -13,7 +13,9 @@ first_fill_cap: 16
 # eye.trick and others (nick_studio 57 min, nyc_daily 53, physics_sims 52, psy_station 51, and lowpoly_stories needs
 # ~2 h for its blox stories and one-take). These campaigns get a studio run of their own each night, side by side
 # (publish.yml starts studio.yml with campaign=<c> at 06:45, beside the plain nightly), so a slow page can't starve the rest.
-own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station]
+# 2026-12-22: the plain nightly took 260 of its 285 minutes and ended at 11:06, half an hour before the last render of the day.
+# nostalgia (56 min: onenight 28, memorytake 16, memory 12) and algo_races (31 min: three 3D races) move out: about 170 left.
+own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station, nostalgia, algo_races]
 targets:
   - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -634,6 +636,8 @@ targets:
     trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
     retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
     # 2026-12-21 review: 22 things (was 4), five worlds to drive through, and `mode: three` (a new thing each time round).
+    # 2026-12-22: the punch-in opener passed 800 on 6 of 7, count 2 of 5, none 3 of 5 and the older posts without one 1 of 8 (p = 0.03).
+    dice: {opener: {punch: 3, none: 1, count: 1}}
     per_night: 4   # 2026-12-19 Dylan: every page posts its best. stopit 1,183 median (n=13) against 218 for the bouncing balls (n=14). Was 4.               ; 2026-12-17 experiments: winning (217 median vs fluid 160, 1.36x, n=18), +1; still every video a trial. 2 from the 2026-12-14 audit: bollard/cra
     join: 30
   - campaign: physics_sims  # 2026-12-13 trial (studio/marble_video.py): marbles rain into a hidden animal, a 2048 number doubling to 8,192
@@ -887,6 +891,9 @@ targets:
     # 2026-12-02 (docs/brain/research/rotation-illusions.md): four new kinds as trials (axis, feet, pinna, binding, weight 2
     # each), ames up to 2 (2 of 2 posts over 1,600), shadow drawn crisp, a dancer shape. Nothing new retired: the two
     # flops since 11-29 (cloud·helix 488, shadow·heart 216) are one post each.
+    # 2026-12-22: over the kinds in rotation candy passed 2,000 on 11 of 18 against 20 of 69 for acid, ember and ice (since 12-04 6 of 12 against
+    # 13 of 54). Two in five videos are candy now, no more: a page in one colour is what stops being shown.
+    dice: {palette: {candy: 2, acid: 1, ember: 1, ice: 1}}
     per_night: 4   # 2026-12-21: was 7; the page posts 9 a day now (campaigns/illusions/config.yaml). 2026-12-19 experiments: winning (1,757 vs the trials' 1,088, 1.62x, n=115; the 12-16 dip was motion and is retired), +1. 6 from 2026-12-16: motion retired (7 with three motion on 12-15). 6 from 2026-12-06 (5 before)
     join: 30
   # 2026-12-14: two finished ready-page renderers on trial on the network's best page, one a night each (captions/depth.txt,
@@ -937,6 +944,10 @@ targets:
     # 2026-12-22 Muse builder: sorts 141 / 222 / 534 / 142 / 147 / 157 since 12-15 (old stock still booking) against paths 1,378-1,669
     # on 7 of 8: the sorting race leaves, and its unbooked clips with it (cli._retired_clips).
     retire: {theme: [chalk, mono], opener: [typed], topic: [sorts]}
+    # 2026-12-22: the page's 1,600-or-150 split is the topic. Since 12-07 paths passed 800 on 8 of 14, sorts on 0 of 13 (all posts:
+    # 16 of 25 against 5 of 27, Fisher p = 0.002). Inside paths the maze that starts at once wins: opener none 7 of 7, punch 4 of 7,
+    # typed 1 of 4 (none against the rest p = 0.03).
+    dice: {opener: {none: 3, punch: 1}}
     per_night: 2               # 5 until 2026-11-26
     join: 30
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
@@ -1027,7 +1038,7 @@ targets:
     style: notes_college
     per_night: 2
     join: 12
-    retire: {look: [paper], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
+    retire: {look: [paper], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
     per_night: 1               # 5 until 2026-11-26
@@ -1162,6 +1173,9 @@ targets:
     # renderer's own mix: nightly.py OWN_SOUND, so `audio:` above changes nothing for it). The old `hold` knob
     # (8-11 s against 11-14 s; long n=18 median 182, short n=15 1,371, retired 12-17) is gone with the old layout.
     retire: {kind: [chaser, spiral]}   # 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405. 2026-12-17 experiments: stare losing (198.5 vs hue 1,582.5, 0.13x, n=38)
+    # 2026-12-22: the song decides. The colour stare under Prologue or Epilogue passed 800 on 13 of 16, under every other song on 4 of
+    # 16 (Fisher p = 0.004; in December at the short hold 11 of 12 against 0 of 4). They are the album's two calm tracks.
+    songs: {prologue: 3, epilogue_dismissal: 3}
     per_night: 2               # 2026-12-21 Muse builder: since 12-15 the colour stare did 1,462-1,642 on 5 of 8 posts (median ~1,464) against hue's 149-243 on 6 of its last 7 (median 162): a hue slot comes here. Was 1: at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
     join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
@@ -1174,15 +1188,20 @@ targets:
     # shape, six more colour sets. `voice` (Kokoro reads the question and the payoff) is off: to try it, add
     # `voice: {on: 1}` to mix: below once a narrated sample from Actions has been heard.
     mix: {kind: {'munker|confetti': 1}}
+    # 2026-12-22: the same two songs carry hue: 10 of 12 posts over 800, Passage 3 of 4, everything else 1 of 6 (small n, same way as stare).
+    songs: {prologue: 2.5, epilogue_dismissal: 2.5, passage_waiting: 1.5}
     per_night: 2               # 2026-12-21 Muse builder: 4 -> 2 (median 162 on its last 7 since 12-15, five in a row under 250; the experiments' 1,595 is the 12-06..12-16 posts): one slot each to stare and measure. 4 from 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
     join: 24
     # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
     # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
-    retire: {set: [sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast]}
+    # cobalt: 2026-12-22, bezold in cobalt 0 of 3 (median 183)
+    retire: {set: [cobalt, sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast]}
   - campaign: stare_lab        # size/straightness illusions, then measured (studio/measure_video.py); captions/measure.txt
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: measure
     trial: true                # 2026-12-15: trial lane
+    # 2026-12-22: chalk 1,502 / 1,731 / 1,775 against 118 / 146 / 165 / 248 on paper and blueprint (n = 7: a lean, not a rule).
+    dice: {palette: {chalk: 3, paper: 1, blueprint: 1}}
     per_night: 2               # 2026-12-21 Muse builder: 1,502-1,774 on 4 of 6 since 12-16 (a hue slot). 1 from 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
