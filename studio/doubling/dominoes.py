@@ -149,7 +149,7 @@ class Dominoes(Race):
         on = np.linalg.norm(B[:, 12:], axis=1) / d(B[:, :3]) * foc > .35; B, C, kd = B[on], C[on], kd[on]                       # what is smaller than a pixel is left out
         on = S[:, 3] / d(S[:, :3]) * foc > .3; S, Sc = S[on], Sc[on]; on = np.maximum(Cn[:, 3], Cn[:, 4]) / d(Cn[:, :3]) * foc > .3; Cn, Cc = Cn[on], Cc[on]
         img = np.empty((H, W, 3)); Z = np.empty((H, W)); tag = np.empty((H, W), np.int64); T3.shoot(img, Z, tag, e, f, r, u, foc, cx, cy, B, C, kd, S, Sc, Cn, Cc, self.city, self.cell, self.c0[0], self.c0[1], self.sun, self.SKY, self.G, i / FPS, h)
-        T3.puffs(img, Z, self.dust(i, e, f, r, u, foc, cx, cy, h), np.minimum(1.1, lin(self.lk['ground']) * 1.5 + .12), lin(self.lk['ground']) * .62)
+        T3.puffs(img, Z, self.dust(i, e, f, r, u, foc, cx, cy, h), np.minimum(1.1, lin(self.lk.get('dust', self.lk['ground'])) * 1.5 + .12), lin(self.lk.get('dust', self.lk['ground'])) * .62)
         o = np.clip(img * 1.42, 0, None); o = o * (1 + o / 4.5) / (1 + o * .62); q = cv2.resize(np.float32(np.maximum(o - .72, 0)), (W // 4, H // 4), interpolation=cv2.INTER_AREA); o = o + .55 * cv2.resize(cv2.GaussianBlur(q, (0, 0), 14), (W, H)); return np.clip(np.clip(o, 0, 1) ** (1 / 2.2) * 255 + DITHER, 0, 255).astype(np.uint8)
 
     def picture(self, i):

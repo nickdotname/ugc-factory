@@ -1144,8 +1144,9 @@ targets:
     style: doubling
     paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): four questions take turns
     experiment: true
-    # 2026-12-23: pond and dominoes on (Dylan: "Yes all great!"). A question waits for his yes in `retire` here and HELD in
-    # studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
+    # 2026-12-23: pond and dominoes on (Dylan: "Yes all great!"). penny is drawn and waits for his yes, in `retire` here and in HELD in
+    # studio/doubling/questions.py: take it out of both. With four or more, one a night never repeats inside the three-night rest.
+    retire: {question: [penny]}
     per_night: 1
     join: 24
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
