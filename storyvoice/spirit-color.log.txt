@@ -1,0 +1,45 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   blue 0  heard 0.98  3.30 words/s  pitch [111, 140, 193]  = 6.46  (43 s)  Dylan, why is your hat the wrong color?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 1  heard 0.98  3.26 words/s  pitch [86, 135, 199]  = 6.72  (36 s)  Dylan, why is your hat the wrong color?
+   narrator 0  heard 1.00  3.15 words/s  pitch [96, 146, 224]  = 6.56  (29 s)  Mine? Look at yours. Look at the sky.
+   narrator 1  heard 1.00  3.72 words/s  pitch [107, 189, 245]  = 6.83  (27 s)  Mine? Look at yours. Look at the sky.
+   glass 0  heard 1.00  3.00 words/s  pitch [154, 196, 238]  = 6.39  (46 s)  Nothing changed out there. I only turned a dial in you.
+   glass 1  heard 1.00  3.37 words/s  pitch [152, 194, 247]  = 6.26  (43 s)  Nothing changed out there. I only turned a dial in you
+   blue 0  heard 1.00  3.78 words/s  pitch [88, 117, 137]  = 6.21  (34 s)  Okay, it's back. Your hat is red again.
+   blue 1  heard 1.00  2.85 words/s  pitch [97, 144, 162]  = 6.29  (39 s)  Okay, it's back. Your hat is red again.
+   glass 0  heard 1.00  4.29 words/s  pitch [161, 204, 234]  = 5.68  (40 s)  Is it, or is it only back to what you call red?
+   glass 1  heard 1.00  3.93 words/s  pitch [176, 213, 254]  = 5.86  (42 s)  Is it? Or is it only back to what you call red?
+   narrator 0  heard 1.00  3.07 words/s  pitch [139, 205, 248]  = 6.58  (20 s)  What's the difference?
+   narrator 1  heard 1.00  3.15 words/s  pitch [158, 192, 225]  = 6.36  (19 s)  What's the difference?
+   glass 0  heard 1.00  3.91 words/s  pitch [165, 205, 245]  = 5.89  (77 s)  Say he was born with the dial turned. When you both look at that hat, he sees what you would call blue. But everybody taught him the word for it is red.
+   glass 1  heard 1.00  3.91 words/s  pitch [175, 208, 237]  = 5.80  (78 s)  Say he was born with the dial turned. When you both look at that hat, he sees what you would call blue. But everybody taught him the word for it is red.
+   blue 0  heard 1.00  4.01 words/s  pitch [94, 114, 154]  = 6.15  (34 s)  So I'd point at it and say red.
+   blue 1  heard 1.00  3.54 words/s  pitch [96, 141, 180]  = 6.52  (35 s)  So I'd point at it and say, red.
+   narrator 0  heard 1.00  3.60 words/s  pitch [129, 196, 281]  = 6.74  (31 s)  and I'd say red, and we would agree about it forever.
+   narrator 1  heard 1.00  3.61 words/s  pitch [103, 124, 239]  = 6.80  (32 s)  and I'd say red, and we would agree about it forever.
+   glass 0  heard 0.94  3.44 words/s  pitch [163, 196, 235]  = 5.74  (48 s)  John Locke wrote that down in 690, there is still no test for it.
+   glass 1  heard 0.94  3.36 words/s  pitch [158, 182, 226]  = 5.77  (50 s)  John Locke wrote that down in 690, there is still no test for it.
+   glass 2  heard 1.00  3.24 words/s  pitch [154, 215, 257]  = 6.35  (49 s)  John Locke wrote that down in 1690, there is still no test for it.
+   blue 0  heard 1.00  3.09 words/s  pitch [79, 130, 152]  = 6.56  (47 s)  I'll describe it then. It's warm, it's loud, it's like a siren.
+   blue 1  heard 0.76  2.77 words/s  pitch [91, 134, 159]  = 4.86  (51 s)  It's warm, it's loud, it's like a siren.
+   glass 0  heard 1.00  3.40 words/s  pitch [173, 201, 225]  = 6.01  (32 s)  You're only handing him more words.
+   glass 1  heard 1.00  3.34 words/s  pitch [173, 198, 245]  = 6.13  (33 s)  You're only handing him more words.
+   narrator 0  heard 1.00  4.00 words/s  pitch [104, 199, 237]  = 6.68  (27 s)  so I have never once seen what he sees.
+   narrator 1  heard 1.00  4.73 words/s  pitch [91, 180, 223]  = 6.33  (24 s)  so I have never once seen what he sees.
+   glass 0  heard 1.00  2.97 words/s  pitch [186, 215, 242]  = 6.23  (46 s)  You have known him for years. You have been comparing labels.
+   glass 1  heard 1.00  3.39 words/s  pitch [190, 217, 245]  = 6.01  (44 s)  You have known him for years. You have been comparing labels.
+   blue 0  heard 1.00  3.85 words/s  pitch [104, 134, 226]  = 6.51  (36 s)  then what does it really look like?
+   blue 1  heard 1.00  4.59 words/s  pitch [134, 163, 218]  = 5.85  (31 s)  then what does it really look like?
+   glass 0  heard 1.00  4.32 words/s  pitch [163, 192, 231]  = 5.64  (36 s)  Which one of you is wearing the red hat?
+   glass 1  heard 1.00  5.35 words/s  pitch [161, 180, 245]  = 5.20  (33 s)  Which one of you is wearing the red hat?
+   glass 2  heard 1.00  4.57 words/s  pitch [169, 192, 226]  = 5.46  (35 s)  Which one of you is wearing the red hat?
+   glass 3  heard 1.00  3.91 words/s  pitch [174, 194, 218]  = 5.72  (35 s)  Which one of you is wearing the red hat?
+spirit-color: 16 paragraphs, 53 s, worst heard 0.98

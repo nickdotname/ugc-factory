@@ -1,0 +1,55 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  4.22 words/s  pitch [98, 143, 192]  = 6.42  (33 s)  Nick, why is every one of us holding the same note?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.15 words/s  pitch [112, 193, 233]  = 6.52  (28 s)  Nick, why is every one of us holding the same note?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  2.74 words/s  pitch [94, 143, 166]  = 6.29  (42 s)  It's my handwriting. It says, don't ask him again.
+   blue 1  heard 1.00  3.20 words/s  pitch [89, 138, 162]  = 6.55  (39 s)  It's my handwriting. It says, don't ask him again.
+   deep 0  heard 1.00  2.88 words/s  pitch [68, 80, 92]  = 6.31  (26 s)  Welcome back.
+   deep 1  heard 1.00  2.73 words/s  pitch [67, 80, 156]  = 6.84  (26 s)  Welcome back.
+   narrator 0  heard 1.00  3.49 words/s  pitch [104, 168, 202]  = 6.67  (21 s)  Back, we just got here.
+   narrator 1  heard 1.00  3.79 words/s  pitch [0, 0, 0]  = 6.00  (20 s)  Back? We just got here.
+   deep 0  heard 1.00  3.60 words/s  pitch [87, 90, 90]  = 6.03  (28 s)  You always say that.
+   deep 1  heard 1.00  2.95 words/s  pitch [61, 89, 98]  = 6.48  (28 s)  You always say that.
+   blue 0  heard 1.00  3.49 words/s  pitch [107, 153, 178]  = 6.51  (30 s)  Don't ask you what.
+   blue 1  heard 1.00  3.39 words/s  pitch [110, 135, 157]  = 6.36  (28 s)  Don't ask you what.
+   deep 0  heard 1.00  3.82 words/s  pitch [91, 105, 123]  = 5.74  (48 s)  What all of this is? You asked me, I told you. You both understood it completely.
+   deep 1  heard 1.00  4.21 words/s  pitch [93, 109, 122]  = 5.52  (49 s)  What all of this is, you asked me, I told you, you both understood it completely.
+   deep 2  heard 1.00  3.49 words/s  pitch [85, 103, 135]  = 6.07  (52 s)  What all of this is? You asked me, I told you, you both understood it completely.
+   narrator 0  heard 1.00  4.19 words/s  pitch [0, 0, 0]  = 6.00  (17 s)  And then what?
+   narrator 1  heard 1.00  3.80 words/s  pitch [89, 89, 89]  = 6.00  (17 s)  And then what?
+   narrator 2  heard 1.00  4.76 words/s  pitch [203, 213, 231]  = 6.13  (16 s)  And then what?
+   narrator 3  heard 1.00  4.00 words/s  pitch [103, 105, 110]  = 6.07  (17 s)  And then what?
+   narrator 4  heard 0.85  3.87 words/s  pitch [110, 130, 156]  = 5.43  (18 s)  Like, and then what?
+   narrator 5  heard 1.00  3.92 words/s  pitch [158, 162, 162]  = 6.03  (17 s)  And then what?
+   deep 0  heard 0.97  4.31 words/s  pitch [71, 92, 106]  = 5.40  (55 s)  Then you begged me to make you forget, and he wrote the note. This is the four hundred and twelve time
+   deep 1  heard 1.00  4.25 words/s  pitch [73, 96, 120]  = 5.73  (54 s)  Then you begged me to make you forget, and he wrote the note. This is the four hundred and twelfth time.
+   deep 2  heard 1.00  3.96 words/s  pitch [85, 95, 118]  = 5.70  (56 s)  Then you begged me to make you forget, and he wrote the note. This is the four hundred and twelfth time.
+   deep 3  heard 0.97  4.32 words/s  pitch [82, 105, 122]  = 5.40  (53 s)  Then you begged me to make you forget, and he wrote the note. This is the four hundred and twelve time
+   blue 0  heard 1.00  4.25 words/s  pitch [115, 152, 198]  = 6.55  (29 s)  What could be that bad?
+   blue 1  heard 1.00  3.94 words/s  pitch [117, 134, 179]  = 6.43  (28 s)  What could be that bad?
+   deep 0  heard 1.00  5.05 words/s  pitch [65, 94, 113]  = 5.38  (29 s)  I never said it was bad.
+   deep 1  heard 1.00  4.90 words/s  pitch [76, 93, 116]  = 5.33  (28 s)  I never said it was bad.
+   deep 2  heard 1.00  4.57 words/s  pitch [90, 144, 172]  = 5.72  (31 s)  I never said it was bad.
+   deep 3  heard 1.00  4.63 words/s  pitch [72, 96, 153]  = 5.80  (29 s)  I never said it was bad.
+   narrator 0  heard 1.00  5.21 words/s  pitch [110, 123, 220]  = 5.94  (28 s)  Would you watch a film if you already knew every second of it?
+   narrator 1  heard 1.00  4.66 words/s  pitch [113, 154, 270]  = 6.36  (31 s)  Would you watch a film if you already knew every second of it?
+   blue 0  heard 1.00  2.78 words/s  pitch [82, 137, 173]  = 6.50  (50 s)  So we knew everything and we picked this not knowing on purpose
+   blue 1  heard 1.00  2.88 words/s  pitch [89, 127, 173]  = 6.46  (49 s)  So, we knew everything and we picked this, not knowing, on purpose.
+   narrator 0  heard 1.00  3.59 words/s  pitch [125, 166, 215]  = 6.49  (31 s)  we could just not ask. This time, we could go home.
+   narrator 1  heard 1.00  3.45 words/s  pitch [84, 124, 213]  = 6.71  (33 s)  We could just not ask. This time, we could go home.
+   blue 0  heard 1.00  2.01 words/s  pitch [76, 115, 155]  = 6.72  (26 s)  Dylan, don't.
+   blue 1  heard 1.00  1.83 words/s  pitch [75, 127, 162]  = 6.78  (29 s)  Dylan don't
+   narrator 0  heard 1.00  3.87 words/s  pitch [77, 117, 222]  = 6.84  (20 s)  What is all of this?
+   narrator 1  heard 1.00  3.97 words/s  pitch [191, 237, 298]  = 6.45  (21 s)  What is all of this?
+   deep 0  heard 1.00  3.28 words/s  pitch [65, 88, 109]  = 6.52  (30 s)  four hundred and thirteen
+   deep 1  heard 1.00  2.91 words/s  pitch [70, 99, 115]  = 6.50  (31 s)  four hundred and thirteen
+spirit-dontask: 17 paragraphs, 41 s, worst heard 1.00

@@ -1,0 +1,46 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.75 words/s  pitch [100, 174, 249]  = 6.81  (29 s)  Nick, why am I looking at my own face?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  3.94 words/s  pitch [164, 179, 243]  = 6.28  (27 s)  Nick, why am I looking at my own face?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.00 words/s  pitch [99, 133, 173]  = 6.42  (40 s)  Because I'm in it. Why do your knees hurt?
+   blue 1  heard 0.73  3.23 words/s  pitch [100, 142, 197]  = 5.06  (38 s)  Why do your knees hurt?
+   glass 0  heard 1.00  4.20 words/s  pitch [165, 203, 231]  = 5.69  (39 s)  I swapped you. It felt like a good night for it.
+   glass 1  heard 1.00  3.93 words/s  pitch [165, 222, 247]  = 5.89  (40 s)  I swapped you. It felt like a good night for it.
+   narrator 0  heard 1.00  3.22 words/s  pitch [0, 0, 0]  = 6.00  (18 s)  Swap us back.
+   narrator 1  heard 1.00  2.94 words/s  pitch [146, 191, 264]  = 6.60  (18 s)  Swap us back!
+   glass 0  heard 1.00  3.20 words/s  pitch [177, 220, 251]  = 6.20  (33 s)  Gladly. Tell me what I'm moving.
+   glass 1  heard 1.00  3.51 words/s  pitch [150, 191, 259]  = 6.25  (32 s)  Gladly, tell me what I'm moving.
+   blue 0  heard 1.00  2.58 words/s  pitch [102, 139, 200]  = 6.32  (38 s)  Me. Everything I remember. My whole life.
+   blue 1  heard 1.00  2.46 words/s  pitch [83, 125, 158]  = 6.23  (38 s)  Me. Everything I remember. My whole life.
+   glass 0  heard 1.00  2.85 words/s  pitch [152, 190, 221]  = 6.36  (53 s)  Say, I only move that. His memories go in you. Yours, go in him.
+   glass 1  heard 1.00  3.27 words/s  pitch [158, 204, 242]  = 6.24  (50 s)  Say I only move that his memories go in you yours go in him
+   narrator 0  heard 1.00  4.78 words/s  pitch [138, 192, 246]  = 6.04  (28 s)  Then the guy in my body wakes up, completely sure he's Nick.
+   narrator 1  heard 1.00  5.04 words/s  pitch [114, 154, 206]  = 5.93  (27 s)  Then the guy in my body wakes up, completely sure he's Nick.
+   narrator 2  heard 1.00  4.55 words/s  pitch [105, 127, 190]  = 6.18  (29 s)  Then the guy in my body wakes up, completely sure he's Nick.
+   narrator 3  heard 0.95  4.33 words/s  pitch [101, 163, 225]  = 6.16  (29 s)  And the guy in my body wakes up, completely sure he's Nick.
+   glass 0  heard 1.00  3.58 words/s  pitch [161, 188, 207]  = 5.91  (52 s)  He looks up, and he's wearing the wrong hat, so I swap the hats, and the names.
+   glass 1  heard 1.00  3.44 words/s  pitch [164, 206, 225]  = 6.05  (53 s)  He looks up and he's wearing the wrong hat, so I swap the hats and the names.
+   blue 0  heard 1.00  3.46 words/s  pitch [91, 133, 168]  = 6.62  (30 s)  then nobody would notice anything.
+   blue 1  heard 1.00  3.02 words/s  pitch [94, 130, 181]  = 6.66  (31 s)  then nobody would notice anything.
+   glass 0  heard 1.00  2.57 words/s  pitch [156, 188, 223]  = 6.20  (41 s)  Not your friends, not your mothers, not you.
+   glass 1  heard 1.00  3.08 words/s  pitch [171, 196, 233]  = 6.22  (37 s)  Not your friends, not your mothers, not you.
+   narrator 0  heard 1.00  4.06 words/s  pitch [152, 169, 226]  = 6.22  (22 s)  But then, what did you swap?
+   narrator 1  heard 1.00  5.89 words/s  pitch [131, 186, 269]  = 5.63  (19 s)  But then what did you swap?
+   glass 0  heard 1.00  3.50 words/s  pitch [163, 193, 236]  = 6.07  (57 s)  If you are your memories, nothing. If there is something under the memories, it moved, and it can't tell.
+   glass 1  heard 1.00  3.28 words/s  pitch [156, 202, 247]  = 6.27  (58 s)  If you are your memories, nothing. If there is something under the memories, it moved, and it can't tell.
+   blue 0  heard 1.00  3.52 words/s  pitch [80, 138, 153]  = 6.54  (34 s)  I don't like it. Put us back.
+   blue 1  heard 1.00  3.99 words/s  pitch [94, 157, 217]  = 6.50  (32 s)  I don't like it. Put us back.
+   narrator 0  heard 1.00  2.92 words/s  pitch [398, 398, 398]  = 6.00  (23 s)  Yeah, please, do it now.
+   narrator 1  heard 1.00  2.91 words/s  pitch [89, 132, 398]  = 6.84  (23 s)  Yeah, please, do it now.
+   glass 0  heard 1.00  2.51 words/s  pitch [151, 183, 217]  = 6.37  (31 s)  I did. On Tuesday.
+   glass 1  heard 1.00  2.65 words/s  pitch [164, 189, 243]  = 6.40  (31 s)  I did on Tuesday
+spirit-swap: 16 paragraphs, 47 s, worst heard 1.00

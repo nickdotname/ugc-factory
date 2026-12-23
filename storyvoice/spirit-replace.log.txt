@@ -1,0 +1,48 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   deep 0  heard 1.00  3.73 words/s  pitch [71, 89, 111]  = 5.94  (44 s)  Dylan, how much of you can I replace before you're gone?
+   deep 1  heard 1.00  3.64 words/s  pitch [76, 93, 116]  = 5.96  (41 s)  Dylan, how much of you can I replace before you're gone?
+   narrator 0  heard 1.00  4.07 words/s  pitch [72, 122, 263]  = 6.66  (22 s)  Why are you asking me that?
+   narrator 1  heard 1.00  4.59 words/s  pitch [63, 128, 229]  = 6.40  (20 s)  Why are you asking me that?
+   deep 0  heard 0.99  4.06 words/s  pitch [64, 93, 117]  = 5.88  (75 s)  Because I've swapped four in ten of your brain cells since you sat down. Little machines. Each one does exactly what the old one did. That's why you didn't feel it.
+   deep 1  heard 1.00  3.76 words/s  pitch [80, 98, 124]  = 5.91  (81 s)  Because I have swapped four in ten of your brain cells since you sat down. Little machines. Each one does exactly what the old one did. That's why you didn't feel it.
+   blue 0  heard 1.00  3.52 words/s  pitch [89, 142, 191]  = 6.77  (27 s)  Put them back.
+   blue 1  heard 1.00  3.95 words/s  pitch [95, 208, 224]  = 6.84  (26 s)  Put them back.
+   narrator 0  heard 1.00  4.11 words/s  pitch [103, 137, 255]  = 6.64  (35 s)  No, wait, I still feel like me, keep going, I'll shout when it changes.
+   narrator 1  heard 1.00  3.10 words/s  pitch [109, 190, 258]  = 6.54  (41 s)  No, wait, I still feel like me, keep going, I'll shout when it changes!
+   blue 0  heard 1.00  3.54 words/s  pitch [78, 127, 176]  = 6.82  (30 s)  That is a terrible plan.
+   blue 1  heard 1.00  3.43 words/s  pitch [78, 121, 168]  = 6.77  (29 s)  That is a terrible plan.
+   deep 0  heard 1.00  1.71 words/s  pitch [60, 67, 75]  = 6.23  (33 s)  50 -60 -70
+   deep 1  heard 1.00  1.79 words/s  pitch [60, 60, 64]  = 6.07  (32 s)  50 60 70
+   narrator 0  heard 1.00  2.84 words/s  pitch [110, 171, 216]  = 6.68  (17 s)  Still me?
+   narrator 1  heard 1.00  2.94 words/s  pitch [196, 209, 233]  = 6.17  (17 s)  Still me?
+   blue 0  heard 1.00  3.39 words/s  pitch [122, 146, 177]  = 6.33  (45 s)  When does the light go out? At half? At the very last one?
+   blue 1  heard 1.00  4.00 words/s  pitch [139, 150, 193]  = 5.98  (41 s)  When does the light go out? At half. At the very last one.
+   deep 0  heard 1.00  2.87 words/s  pitch [71, 101, 118]  = 6.43  (51 s)  David Chalmers asked that he thinks it never does not everybody agrees 90
+   deep 1  heard 1.00  2.37 words/s  pitch [78, 102, 122]  = 6.29  (56 s)  David Chalmers asked that he thinks it never does not everybody agrees 90
+   narrator 0  heard 1.00  2.77 words/s  pitch [70, 188, 249]  = 6.84  (23 s)  Still me. This is easy.
+   narrator 1  heard 1.00  3.40 words/s  pitch [120, 140, 242]  = 6.71  (21 s)  Still me. This is easy.
+   deep 0  heard 1.00  4.65 words/s  pitch [68, 82, 103]  = 6.42  (28 s)  That was the last one.
+   deep 1  heard 1.00  4.26 words/s  pitch [70, 95, 104]  = 6.40  (28 s)  That was the last one.
+   blue 0  heard 0.98  3.15 words/s  pitch [101, 134, 183]  = 6.40  (59 s)  Dylan, every new part does whatever the old part did, so you are always going to say still me.
+   blue 1  heard 0.98  3.46 words/s  pitch [99, 138, 196]  = 6.49  (56 s)  Dylan every new part does whatever the old part did so you are always going to say still me
+   narrator 0  heard 1.00  4.32 words/s  pitch [106, 120, 143]  = 5.99  (21 s)  I'd say it because it's true.
+   narrator 1  heard 1.00  4.34 words/s  pitch [112, 175, 206]  = 6.30  (21 s)  I'd say it because it's true.
+   blue 0  heard 1.00  3.97 words/s  pitch [108, 130, 158]  = 6.38  (28 s)  You'd say it either way.
+   blue 1  heard 1.00  3.88 words/s  pitch [109, 147, 193]  = 6.58  (28 s)  You'd say it either way.
+   deep 0  heard 1.00  3.36 words/s  pitch [60, 64, 69]  = 6.14  (26 s)  Ask him then.
+   deep 1  heard 1.00  3.78 words/s  pitch [61, 77, 106]  = 6.56  (26 s)  Ask him then.
+   blue 0  heard 1.00  4.47 words/s  pitch [111, 152, 177]  = 5.89  (30 s)  Is it still you in there?
+   blue 1  heard 1.00  4.72 words/s  pitch [113, 146, 232]  = 6.02  (30 s)  Is it still you in there?
+   blue 2  heard 1.00  4.52 words/s  pitch [141, 153, 180]  = 5.63  (31 s)  Is it still you in there?
+   blue 3  heard 1.00  3.84 words/s  pitch [123, 150, 199]  = 6.22  (30 s)  Is it still you in there?
+   narrator 0  heard 1.00  4.16 words/s  pitch [0, 0, 0]  = 6.00  (19 s)  Of course it is.
+   narrator 1  heard 1.00  4.23 words/s  pitch [235, 244, 246]  = 6.05  (18 s)  Of course it is.
+   narrator 2  heard 1.00  4.41 words/s  pitch [231, 238, 241]  = 6.04  (18 s)  Of course it is.
+   narrator 3  heard 1.00  4.13 words/s  pitch [80, 134, 219]  = 6.84  (18 s)  Of course it is.
+spirit-replace: 18 paragraphs, 48 s, worst heard 0.98
