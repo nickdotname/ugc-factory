@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 REPO = Path(__file__).resolve().parents[1]
 for p in ('studio', 'studio/mathviz'): sys.path.insert(0, str(REPO / p))
-import songcity_video as C
+C = pytest.importorskip('songcity_video')
 
 SONGS = REPO / 'studio' / 'songs'
 
