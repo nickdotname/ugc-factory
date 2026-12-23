@@ -82,3 +82,15 @@ def test_a_raised_finger_is_left_out_or_drawn_with_the_whole_hand(B):
 def test_every_track_belongs_to_a_clip_and_covers_it():
     idx = {c['id']: c for f in ('lofi/index.json', 'bandworlds/film.json') for c in json.load(open(os.path.join(REPO, 'studio', *f.split('/'))))['clips']}; d = os.path.join(REPO, 'studio', 'bandworlds', 'track')
     for n in os.listdir(d): assert len(np.load(os.path.join(d, n))['pose']) == idx[n[:-4]]['frames'], n
+
+
+def test_every_confirmed_handful_can_be_read():
+    """No handful of confirmed words is on screen for less than a quarter of a second (2026-12-23: lines with unproven word times gave none)."""
+    import json, os, sys
+    st = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'studio'); sys.path.insert(0, st)
+    import lyrics as L
+    songs = json.load(open(L.FILE, encoding='utf-8'))['songs']; assert songs
+    for slug, entries in songs.items():
+        for e in entries:
+            cards = L.cards(L.words(os.path.join(st, 'songs', slug), e['from'], e['to'] + .3), e['to'])
+            assert cards and all(b - a > .2 for a, b, _ in cards), (slug, [c for c in cards if c[1] - c[0] <= .2])

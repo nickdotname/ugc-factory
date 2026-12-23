@@ -19,7 +19,15 @@ def confirmed(slug, path=FILE):
 def heard(song_dir):
     """Every word the machine heard, [word, start, how sure its time is (False: only its line's start is known)], in order."""
     import sync_check
-    return [[w, float(t), len({x for _, x in ws}) > 1 or len(ws) == 1] for _, ws in sync_check.load_lines(song_dir, None) for w, t in ws]
+    with open(os.path.join(song_dir, 'lines.json'), encoding='utf-8') as f: raw = [ws for _, ws in json.load(f)]
+    out = []
+    for i, (_, ws) in enumerate(sync_check.load_lines(song_dir, None)):
+        ok = len({x for _, x in ws}) > 1 or len(ws) == 1
+        # a line whose word times are not proven comes back with all its words on one moment: its handfuls would each be shown for no
+        # time at all (Won't Be the Same Again 86.7 s, 2026-12-23). The heard times are near enough to turn the handfuls by.
+        same = [r for r in raw if [w for w, _ in r] == [w for w, _ in ws] and abs(r[0][1] - ws[0][1]) < 1.5] if not ok else []
+        out += [[w, float(t), ok] for w, t in (same[0] if same else ws)]
+    return out
 
 
 def right(entry, H):
