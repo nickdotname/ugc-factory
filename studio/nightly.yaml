@@ -528,6 +528,12 @@ targets:
     experiment: true
     per_night: 1
     join: 32
+  - campaign: vintage_archive     # @sonic.dancer: the same song on 2 speakers, then 20, all round your head (studio/surround_video.py, after a reel Dylan sent 2026-12-22)
+    style: surround
+    paused: true             # until Dylan has seen (and heard, on headphones) the sample
+    experiment: true
+    per_night: 1
+    join: 32
   - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
     style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true
@@ -884,7 +890,7 @@ targets:
     # programs, and every video that draws one of them goes out as a trial reel (shown to non-followers, joins the
     # profile by itself if it does well: nightly.py `lane`). Take a program off the `trial` list once its numbers say
     # it belongs with the winners; put the next new ones on it.
-    mix: {program: {'seeds|plasma|tiles|metaballs': 2, 'julia|voronoi|kaleido|flow|sort|heart': 2}, opener: {live: 5}}   # live 2026-12-21: five of the eight open on the running picture, three stay the learner's to compare with
+    mix: {program: {'seeds|plasma|tiles|metaballs': 2, 'julia|voronoi|kaleido|flow|sort|heart': 2}, opener: {live: 5}}   # live 2026-12-21; since 2026-12-22 every opener has the picture running on frame 0 (none: the program whole; live: typed in; fast: in 0.6 s)
     trial: {program: [julia, voronoi, kaleido, flow, sort, heart]}
     # nightly.py window_of now caps the no-repeat window at live programs - per_night, so several a night
     # no longer collapses to one (the reason this was 2).
@@ -1091,8 +1097,13 @@ targets:
     # 16 of 25 against 5 of 27, Fisher p = 0.002). Inside paths the maze that starts at once wins: opener none 7 of 7, punch 4 of 7,
     # typed 1 of 4 (none against the rest p = 0.03).
     dice: {opener: {none: 3, punch: 1}}
-    per_night: 1   # 2026-12-22: one slot to vacuum (race 414 median, race2 1,614). Was 2               : 5 until 2026-11-26
+    per_night: 0   # 2026-12-23: its slot to mazedash (350 median since 12-08, n=26, the page's weakest style with a slot and a record). 1 from 2026-12-22: one slot to vacuum (race 414 median, race2 1,614). Was 2               : 5 until 2026-11-26
     join: 30
+  - campaign: algo_races     # studio/mazedash_video.py (2026-12-22): four rules RUN up one tall maze, one step apart at the line, the lava behind them
+    style: mazedash            # live 2026-12-23 (Dylan saw the sample: "looking good"), in `race`'s slot; the winner is another rule each night
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: algo_races     # studio/vacuum_video.py (2026-12-22): four robot vacuums, one messy room, first to 100%
     style: vacuum
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
@@ -1112,7 +1123,9 @@ targets:
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
-    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 0}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
+    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 0}, level: {one: 1, three: 0}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
+    # 2026-12-23 (Dylan: "everyone's saying 8bit tests off the beat is too easy"): level three = LEVEL 1, 2, 3 in one video. 0 until he
+    # has seen the samples. To turn it on: `level: {one: 2, three: 1}` and `bars: 1` (bars then always come with the levels).
     per_night: 3            # "comment the square" line (no engagement bait). He saw the sample.
     # 2026-12-22 Muse builder: 2 -> 3. 8bit.tests' per-post views are readable now: oddone 2,282 median (n=11, none under 405) with
     # 88,282 / 40,274 / 20,066 / 14,793, the page's four biggest; tests8 1,287 on its last 10. posts_per_day 7 -> 8.
