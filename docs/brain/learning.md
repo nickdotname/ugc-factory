@@ -60,7 +60,7 @@ nick_studio target has `trial: true`, and `trial_lane: true` on `nickdotname_ig`
 `trialReelGraduationStrategy: manual` (`automatic` would let Instagram put a good one on the grid). Nothing falls back:
 if Buffer refuses it, or keeps it without the trial setting, the post is not made; if Instagram refuses it at its slot
 (the page lost trial reels; Instagram asks a professional account for about 200 followers), Buffer leaves it in `error`. To look: run the **diagnose**
-workflow with campaign `nick_studio` (read-only): a trial reads `TRIAL (manual)`, a refusal shows Instagram's words, and the last
+workflow with campaign `nick_studio` (read-only; run on 2026-12-23, the live schema had it all): a trial reads `TRIAL (manual)`, a refusal shows Instagram's words, and the last
 line says whether Buffer's schema still has what we send. history.json keeps the ids in `trial_post_ids`, for the learner and
 the dashboard. `posting.keep_clear_at` keeps these posts more than two hours from the show's 20:00.
 
