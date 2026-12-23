@@ -1,21 +1,38 @@
+jump: jump | 21.7 s from 40.70
+done /home/runner/work/ugc-factory/ugc-factory/out/jump.mp4 {'hero': 'frog', 'light': 'day', 'line': 'every jump is\n10x higher'} 21.7 s
 inside: bedroom@0.00 > globe@1.98 > weather@4.94 > lunch@7.90 > space@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
 built bedroom in 0.1 s, 244 things
-0 a 7.1
-24 a 6.6
-built globe in 0.2 s, 924 things
-0 b 0.7
-24 b 1.8
-48 a 5.2
-72 a 5.3
-96 a 6.4
-built weather in 0.2 s, 224 things
-0 c 0.2
-24 c 0.3
-48 b 0.4
-72 b 1.1
-96 b 3.9
-120 a 6.5
-144 a 7.4
-168 a 7.3
+0 a 9.0
+24 a 8.5
+built globe in 0.3 s, 924 things
+0 b 0.8
+24 b 2.3
+48 a 6.6
+72 a 6.6
+96 a 8.0
+built weather in 0.1 s, 224 things
+0 c 0.3
+24 c 0.4
+48 b 0.5
+72 b 1.6
+96 b 5.0
+built: late, 3 samples now
+120 a 6.4
 built lunch in 0.2 s, 1198 things
-72 c 0.3
+72 c 0.4
+96 c 0.4
+120 b 0.4
+built space in 0.2 s, 411 things
+built bedroom in 0.1 s, 244 things
+[ WARN:0@1376.634] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00048_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1377.016] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00049_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1377.404] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00050_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1377.772] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00051_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1378.152] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00052_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1378.515] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00053_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1378.909] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00054_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1379.273] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00055_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1379.632] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00056_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1408.521] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00119_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1408.910] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00120_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@1409.277] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-pci9y41l/00121_c.png'): can't open/read file: check file path/integrity
