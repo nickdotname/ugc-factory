@@ -199,16 +199,16 @@
         {
           "account": "retro_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-227ff65c-74ef-4bd4-aa08-44aa66a699b9",
           "last_error": null,
           "scheduled_for": "2026-12-24T15:58:34.285714-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
