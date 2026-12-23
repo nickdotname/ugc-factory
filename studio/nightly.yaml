@@ -126,8 +126,8 @@ targets:
     per_night: 1
     join: 20                # it takes its own 15-25 s of whole bars from where the stretch starts
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/gags_video.py, verses in studio/gags.json): a verse as staged cartoon jokes, one a
-    style: gags               # phrase. Dylan: "this type of content should be on close quarters and I can keep the DAW stuff". Each verse posts once.
-    per_night: 1
+    style: gags               # phrase. Each verse posts once. 0 on this page since 2026-12-23 (Dylan: "I kinda would rather them be up on an
+    per_night: 0              # account (not trial reels) but not close quarters"): the films wait for their own page (studio/gags.json)
     trial: true
     join: 20
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/clones_video.py): the band's dance footage on the breakdown's structure:
@@ -139,7 +139,7 @@ targets:
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/rhymes_video.py): a verse on one page, every rhyme struck in the colour
     style: rhymes             # of its sound, the rhyme scheme left standing at the end. Seven verses, six songs.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
-    per_night: 1
+    per_night: 0              # 2026-12-23: with the lyric films, to their own page
     join: 20
     trial: true
   - campaign: cq_band       # close__quarters, 2026-12-15: the breakdown (studio/breakdown_video.py). The song taken apart in front of a
