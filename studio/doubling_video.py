@@ -3,15 +3,23 @@
 
     python studio/doubling_video.py SONG_DIR SEED OUT.mp4        (CQ_WINDOW="t0,t1"; CQ_KNOBS='{"question":"sand"}')
     python studio/doubling_video.py SONG_DIR SEED SHEET.png --frames 0,60,200
-"""
+
+After @gravityplay.lab's "1 ball x2 against 1,000,000" (11.3M and 14M views on a page of 4,283 followers,
+docs/brain/reviews/2026-12-22-niche-winners.md, 1): the mechanic only, no balls and no shafts. Every thing on the table is counted and
+drawn, both sides at one scale, the eye pulling back as they grow. The winning step lands on a bar line, after three quarters of a
+beat of silence, and the bar is the one, of the next few, where the song's drums come back hardest.
+Questions: studio/doubling/questions.py (eight worked out, `built` ones drawn). A new one is a class on race.Race.
+Knobs: question (the subject), look, turn (blocks)."""
 import os, sys, random
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'doubling')); sys.path.insert(0, HERE)
 import importlib
 import knobs as K
 
-QUESTIONS = {'sand': ('sand', 'Sand'), 'blocks': ('blocks', 'Blocks')}
+from questions import BUILT
+
+DRAWN = {'sand': ('sand', 'Sand'), 'blocks': ('blocks', 'Blocks')}
 
 if __name__ == '__main__':
-    q = K.pick('question', sorted(QUESTIONS), random.Random(int(sys.argv[2]) * 7919)); mod, cls = QUESTIONS[q]
+    q = K.pick('question', BUILT, random.Random(int(sys.argv[2]) * 7919)); mod, cls = DRAWN[q]
     from onewait import main
     main(getattr(importlib.import_module(mod), cls), default=(0.5, 22.0))

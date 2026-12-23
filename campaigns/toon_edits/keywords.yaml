@@ -11,3 +11,6 @@ hose:
 blocks:
   - [pi, colliding blocks, physics of pi, math animation]
   - [digits of pi, block collision puzzle, math explained, elastic collisions]
+doubling:
+  - [exponential growth, math explained, which one wins, math animation]
+  - [exponential growth, doubling, satisfying simulation, math visualized]
