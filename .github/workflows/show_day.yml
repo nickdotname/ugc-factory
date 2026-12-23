@@ -1,6 +1,6 @@
 # One day of the show (@the.loose.change), made on GitHub. step `read`: the narrator (studio/show/read.py, Chatterbox's stock
 # voice, the one Dylan called perfect) reads studio/show/episodes.py E[day], several takes a paragraph, about 15 minutes; the
-# readings are the run's artifacts `voice-*` (studio/show/gather.py puts them into studio/show/voice/dayN). step `render`: the
+# readings land on the show-days branch as voice/dayN (studio/show/gather.py): copy them to studio/show/voice/dayN. step `render`: the
 # episode is drawn (about 20 minutes) and pushed to the show-days branch as show/dayN.mp4, where post_file.yml takes it from.
 # A push to show-try does the same without the merge first; its message says what: "show-try: day 2 n 312 read".
 name: show day
@@ -9,26 +9,29 @@ on:
     inputs:
       day: {description: "episode number in studio/show/episodes.py", required: true}
       n: {description: "@close__quarters' followers that day", required: true}
-      step: {description: "read or render", type: choice, options: [read, render], default: read}
+      step: {description: "read, render, or keep (again put a finished reading on show-days: run)", type: choice, options: [read, render, keep], default: read}
       song: {description: "the song under it (slug)", default: talk}
+      run: {description: "for keep: the id of the run that read it", default: ""}
   push:
     branches: [show-try]
 permissions:
   contents: write
+  actions: read
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {day: "${{ steps.p.outputs.day }}", n: "${{ steps.p.outputs.n }}", step: "${{ steps.p.outputs.step }}", song: "${{ steps.p.outputs.song }}"}
+    outputs: {day: "${{ steps.p.outputs.day }}", n: "${{ steps.p.outputs.n }}", step: "${{ steps.p.outputs.step }}", song: "${{ steps.p.outputs.song }}", run: "${{ steps.p.outputs.run }}"}
     steps:
       - id: p
-        env: {MSG: "${{ github.event.head_commit.message }}", DAY: "${{ inputs.day }}", N: "${{ inputs.n }}", STEP: "${{ inputs.step }}", SONG: "${{ inputs.song }}"}
+        env: {MSG: "${{ github.event.head_commit.message }}", DAY: "${{ inputs.day }}", N: "${{ inputs.n }}", STEP: "${{ inputs.step }}", SONG: "${{ inputs.song }}", RUN: "${{ inputs.run }}"}
         run: |
           if [ -z "$DAY" ]; then
-            [[ "$MSG" =~ day\ ([0-9]+)\ n\ ([0-9]+)\ (read|render)(\ ([a-z-]+))? ]] || { echo "nothing asked for"; exit 0; }
+            [[ "$MSG" =~ day\ ([0-9]+)\ n\ ([0-9]+)\ (read|render|keep)(\ ([a-z0-9-]+))? ]] || { echo "nothing asked for"; exit 0; }
             DAY=${BASH_REMATCH[1]}; N=${BASH_REMATCH[2]}; STEP=${BASH_REMATCH[3]}; SONG=${BASH_REMATCH[5]}
+            if [ "$STEP" = keep ]; then RUN=$SONG; SONG=; fi
           fi
-          [[ "$DAY" =~ ^[0-9]+$ && "$N" =~ ^[0-9]+$ && "${SONG:-talk}" =~ ^[a-z-]+$ ]] || exit 1
-          printf 'day=%s\nn=%s\nstep=%s\nsong=%s\n' "$DAY" "$N" "$STEP" "${SONG:-talk}" >> "$GITHUB_OUTPUT"
+          [[ "$DAY" =~ ^[0-9]+$ && "$N" =~ ^[0-9]+$ && "${SONG:-talk}" =~ ^[a-z-]+$ && "${RUN:-0}" =~ ^[0-9]+$ ]] || exit 1
+          printf 'day=%s\nn=%s\nstep=%s\nsong=%s\nrun=%s\n' "$DAY" "$N" "$STEP" "${SONG:-talk}" "${RUN:-$GITHUB_RUN_ID}" >> "$GITHUB_OUTPUT"
   read:
     needs: plan
     if: needs.plan.outputs.step == 'read'
@@ -49,6 +52,23 @@ jobs:
           SCRIPT=day.json python -u studio/show/read.py chatter ${{ matrix.part }}/5
       - uses: actions/upload-artifact@v4
         with: {name: "voice-${{ matrix.part }}", path: out}
+  keep:
+    needs: [plan, read]
+    if: always() && (needs.read.result == 'success' || needs.plan.outputs.step == 'keep')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {DAY: "${{ needs.plan.outputs.day }}", RUN: "${{ needs.plan.outputs.run }}", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          pip install -q soundfile
+          gh run download "$RUN" -D "$RUNNER_TEMP/v" && python studio/show/gather.py "$RUNNER_TEMP/v" "$RUNNER_TEMP/day$DAY"
+          cat "$RUNNER_TEMP"/v/*/*.txt > "$RUNNER_TEMP/day$DAY/takes.txt"
+          git config --global user.name ugc-factory; git config --global user.email "ugc-factory@users.noreply.github.com"
+          git fetch -q --depth 1 origin show-days; git checkout -q -f FETCH_HEAD
+          mkdir -p voice && rm -rf "voice/day$DAY" && cp -r "$RUNNER_TEMP/day$DAY" voice/ && git add -f voice && git commit -q -m "show day $DAY, read" && git push -q origin HEAD:show-days
   render:
     needs: plan
     if: needs.plan.outputs.step == 'render'
