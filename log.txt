@@ -1,132 +1,20 @@
-CASE 1 {}
-inside: bedroom@0.00 > lunch@1.98 > space@4.94 > book@7.90 > tank@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
-built bedroom in 0.1 s, 248 things
-['36', 'a', '11.2']
-built lunch in 0.1 s, 1198 things
-['36', 'b', '8.3']
-['66', 'a', '8.9']
-['84', 'a', '8.7']
-built space in 0.2 s, 415 things
-['36', 'c', '0.8']
-['66', 'b', '1.9']
-['84', 'b', '4.2']
-['130', 'a', '14.9']
-['150', 'a', '15.0']
-built book in 0.2 s, 395 things
-['66', 'c', '0.3']
-['84', 'c', '0.4']
-['130', 'b', '1.0']
-['150', 'b', '2.6']
-['200', 'a', '12.4']
-['218', 'a', '11.4']
-built tank in 0.3 s, 2230 things
-['130', 'c', '0.6']
-['150', 'c', '0.8']
-['200', 'b', '1.3']
-['218', 'b', '2.3']
-['270', 'a', '11.5']
-['300', 'a', '12.2']
-built bedroom in 0.1 s, 248 things
-['200', 'c', '0.3']
-['218', 'c', '0.4']
-['270', 'b', '1.0']
-['300', 'b', '3.9']
-[ WARN:0@141.223] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-h3887fna/00270_c.png'): can't open/read file: check file path/integrity
-[ WARN:0@141.547] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-h3887fna/00300_c.png'): can't open/read file: check file path/integrity
-sheet /home/runner/work/ugc-factory/ugc-factory/out/c1.png {'route': 'tank', 'hunt': 'duck', 'words': 'hunt'}
-CASE 2 {"mb":false}
-inside: bedroom@0.00 > lunch@1.98 > space@4.94 > book@7.90 > tank@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
-built bedroom in 0.1 s, 248 things
-['36', 'a', '10.9']
-built lunch in 0.1 s, 1198 things
-['36', 'b', '7.7']
-['66', 'a', '8.2']
-['84', 'a', '8.3']
-built space in 0.2 s, 415 things
-['36', 'c', '0.7']
-['66', 'b', '1.8']
-['84', 'b', '3.8']
-['130', 'a', '13.6']
-['150', 'a', '13.6']
-built book in 0.2 s, 395 things
-['66', 'c', '0.3']
-['84', 'c', '0.4']
-['130', 'b', '1.0']
-['150', 'b', '2.5']
-['200', 'a', '11.5']
-['218', 'a', '10.5']
-built tank in 0.2 s, 2230 things
-['130', 'c', '0.5']
-['150', 'c', '0.7']
-['200', 'b', '1.2']
-['218', 'b', '2.0']
-['270', 'a', '10.3']
-['300', 'a', '11.1']
-built bedroom in 0.1 s, 248 things
-['200', 'c', '0.3']
-['218', 'c', '0.3']
-['270', 'b', '1.0']
-['300', 'b', '3.6']
-[ WARN:0@130.046] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-ayfq9z5p/00270_c.png'): can't open/read file: check file path/integrity
-[ WARN:0@130.293] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-ayfq9z5p/00300_c.png'): can't open/read file: check file path/integrity
-sheet /home/runner/work/ugc-factory/ugc-factory/out/c2.png {'route': 'tank', 'hunt': 'duck', 'words': 'hunt'}
-CASE 3 {"spp":3}
-Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/inside_video.py", line 94, in <module>
-    if __name__ == '__main__': main()
-                               ^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/inside_video.py", line 81, in main
-    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); song = PT.song_of(song_dir); r = random.Random(seed * 7919 + 1999); small = '--small' in sys.argv; P, t0 = plan(song, seed, r, small); n = int(round(P['dur'] * FPS))
-                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/inside_video.py", line 43, in plan
-    return dict(w=w, h=h, fps=FPS, spp=spp, **json.loads(os.environ.get('CQ_IN_SET') or '{}'), dur=dur, beats=beats[:80], seed=seed % 9973, hunt=hunt, segs=segs, line=line, font=os.path.join(HERE, 'animkit', 'kit', 'fonts', 'none') and _font()), t0
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: dict() got multiple values for keyword argument 'spp'
-CASE 4 {"bounces":0}
-inside: bedroom@0.00 > lunch@1.98 > space@4.94 > book@7.90 > tank@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
-built bedroom in 0.1 s, 248 things
-['36', 'a', '10.2']
-built lunch in 0.1 s, 1198 things
-['36', 'b', '7.4']
-['66', 'a', '7.9']
-['84', 'a', '7.9']
-built space in 0.2 s, 415 things
-['36', 'c', '0.7']
-['66', 'b', '1.7']
-['84', 'b', '3.6']
-['130', 'a', '12.4']
-['150', 'a', '12.6']
-built book in 0.2 s, 395 things
-['66', 'c', '0.3']
-['84', 'c', '0.4']
-['130', 'b', '1.0']
-['150', 'b', '2.3']
-['200', 'a', '10.7']
-['218', 'a', '9.8']
-built tank in 0.2 s, 2230 things
-['130', 'c', '0.6']
-['150', 'c', '0.7']
-['200', 'b', '1.2']
-['218', 'b', '2.0']
-['270', 'a', '9.8']
-['300', 'a', '10.0']
-built bedroom in 0.1 s, 248 things
-['200', 'c', '0.3']
-['218', 'c', '0.3']
-['270', 'b', '0.9']
-['300', 'b', '3.2']
-[ WARN:0@121.979] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-slovopor/00270_c.png'): can't open/read file: check file path/integrity
-[ WARN:0@122.229] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-slovopor/00300_c.png'): can't open/read file: check file path/integrity
-sheet /home/runner/work/ugc-factory/ugc-factory/out/c4.png {'route': 'tank', 'hunt': 'duck', 'words': 'hunt'}
-CASE 5 {"spp":10,"bounces":2}
-Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/inside_video.py", line 94, in <module>
-    if __name__ == '__main__': main()
-                               ^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/inside_video.py", line 81, in main
-    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); song = PT.song_of(song_dir); r = random.Random(seed * 7919 + 1999); small = '--small' in sys.argv; P, t0 = plan(song, seed, r, small); n = int(round(P['dur'] * FPS))
-                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/inside_video.py", line 43, in plan
-    return dict(w=w, h=h, fps=FPS, spp=spp, **json.loads(os.environ.get('CQ_IN_SET') or '{}'), dur=dur, beats=beats[:80], seed=seed % 9973, hunt=hunt, segs=segs, line=line, font=os.path.join(HERE, 'animkit', 'kit', 'fonts', 'none') and _font()), t0
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: dict() got multiple values for keyword argument 'spp'
+first                        cpu 23.2 wall 6.0
+again                        cpu 23.0 wall 5.9
+next frame                   cpu 23.6 wall 6.0
+no denoise                   cpu 18.1 wall 4.6
+1 spp no denoise             cpu 19.1 wall 4.8
+1spp BALANCED                cpu 7.7 wall 2.0
+1spp FAST                    cpu 7.7 wall 2.0
+1spp prefilter fast          cpu 7.9 wall 2.0
+1spp prefilter none          cpu 7.7 wall 2.0
+6 prefnone nomb              cpu 19.1 wall 4.9
+same                         cpu 19.1 wall 4.8
+nodof                        cpu 18.8 wall 4.7
+jump: jump | 21.7 s from 40.70
+wrote 17 snapshots to /tmp/jump-rg26kk0g/v.snaps
+ 
+sheet out/j1.png
+jump: jump | 21.7 s from 40.70
+wrote 17 snapshots to /tmp/jump-soglrdyg/v.snaps
+ 
+sheet out/j2.png
