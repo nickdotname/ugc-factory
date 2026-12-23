@@ -55,10 +55,10 @@ jobs:
 
       - name: Install ffmpeg and fonts
         # espeak-ng: the fallback G2P of Kokoro, the narrator (studio/voice.py). EGL + Mesa: studio/gl.py draws real shaders
-        # off-screen (llvmpipe, no GPU) and bpy's Workbench needs them too.
+        # off-screen (llvmpipe, no GPU) and bpy's Workbench needs them too. mesa-vulkan-drivers: lavapipe, for spots_video.py.
         uses: ./.github/actions/apt
         with:
-          packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri
+          packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri mesa-vulkan-drivers
 
       - name: Install dependencies
         run: |
@@ -86,8 +86,6 @@ jobs:
           if grep -qE "style: (spots|songcity|held|insides|gags|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
-          # spots draws with Mesa's lavapipe, several times as fast here as Chrome's own SwiftShader (and falls back to that)
-          if grep -qE "style: spots" studio/nightly.yaml; then bash scripts/apt_install.sh mesa-vulkan-drivers || true; fi
 
       # The narrator for @what.if.town (studio/voice.py): Kokoro-82M on the CPU. torch's default Linux wheel is the CUDA
       # build (gigabytes), so the CPU wheel is named first. Same nights as Blender: only the low-poly page speaks.
