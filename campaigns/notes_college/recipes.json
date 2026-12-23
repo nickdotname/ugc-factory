@@ -294,6 +294,25 @@
     "none",
     "punch"
    ]
+  },
+  "unsent_college": {
+   "script": [
+    "college1",
+    "college2",
+    "college3",
+    "college4",
+    "college5"
+   ],
+   "look": [
+    "mint",
+    "sky",
+    "tangerine",
+    "lilac"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
   }
  },
  "nightly": [
@@ -2391,6 +2410,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s02_unsent_college_861322.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "unsent_college",
+   "seed": 861322,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "caption": "wanna study tonight",
+    "page": "college",
+    "t0": 29.2784,
+    "t1": 41.5784,
+    "hit": 7.692
+   },
+   "knobs": {
+    "script": "college5",
+    "look": "mint",
+    "mode": "dark",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2460,6 +2514,12 @@
     "lyric": 1.0,
     "none": 1.0,
     "punch": 2.0
+   }
+  },
+  "unsent_college": {
+   "mode": {
+    "light": 1.0,
+    "dark": 1.0
    }
   }
  },
@@ -2685,6 +2745,25 @@
     "lyric",
     "none",
     "punch"
+   ]
+  },
+  "unsent_college": {
+   "script": [
+    "college1",
+    "college2",
+    "college3",
+    "college4",
+    "college5"
+   ],
+   "look": [
+    "mint",
+    "sky",
+    "tangerine",
+    "lilac"
+   ],
+   "mode": [
+    "light",
+    "dark"
    ]
   }
  }
