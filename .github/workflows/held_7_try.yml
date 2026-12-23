@@ -23,7 +23,7 @@ jobs:
       - name: render
         run: |
           mkdir -p out; read -r mode a b < .github/held_7.txt
-          time timeout 2100 python .github/held_film.py held .github/held_7.json out $a-$b
+          for r in "$a-$(( (a+b)/2 ))" "$(( (a+b)/2 ))-$b"; do timeout 1500 python .github/held_film.py held .github/held_7.json out $r; done
           ls -la out
       - name: publish
         run: |

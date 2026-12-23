@@ -18,7 +18,7 @@ with sync_playwright() as p:
         if time.time()-t>280: print('no draw'); b.close(); sys.exit(1)
     print('ready %.1f'%(time.time()-t))
     import subprocess,base64
-    a_,b_=map(int,fr.split('-')); ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-c:v','png','-r','30','-i','-','-c:v','libx264','-crf','8','-preset','veryfast','-pix_fmt','yuv420p',f'{out}/tmp.mp4'],stdin=subprocess.PIPE)
+    a_,b_=map(int,fr.split('-')); ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-c:v','png','-r','30','-i','-','-c:v','libx264','-crf','14','-preset','veryfast','-pix_fmt','yuv420p',f'{out}/tmp.mp4'],stdin=subprocess.PIPE)
     for f in range(a_,b_):
         t=time.time(); pg.evaluate(f'window.__draw({int(f)}/30)'); d=pg.evaluate("(()=>{const a=document.createElement('canvas');a.width=1080;a.height=1920;const g=a.getContext('2d');g.drawImage(document.getElementById('c'),0,0);g.drawImage(document.getElementById('hud'),0,0);return a.toDataURL('image/png')})()"); ff.stdin.write(base64.b64decode(d.split(',')[1]))
     b.close()
