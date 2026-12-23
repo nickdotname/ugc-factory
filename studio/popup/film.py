@@ -361,9 +361,9 @@ def world(t):
             if g > .03: lamps.append(light(l, g)); items.append((bulb(), T(*l['p']) @ S(.030), dict(emis=5. * g, noshadow=True, trans=0.)))
     items += base()
     if t < .9:                                                           # the first second still has the big court around the small book
-        q = np.linalg.inv(tiny(Spread())); dim = 1 - ease(t, .25, .9); big = F(DUR + t); lamps += [light(l, dim, q, 1 / BOOK) for l in [KEY] + LAMPS['F']]; items += moved(pressed(big) + floors('F', big.sp) + base(), q)
-        items += [(bulb(), q @ T(*l['p']) @ S(.03), dict(emis=5. * dim, noshadow=True, trans=0.)) for l in LAMPS['F']]; items.append((K('table', Z.table, th=.05, margin=0), q @ T(0, 0, -.245), dict(tint=(2.2, 2.2, 2.2), emis=.30))); items += fairy(1 if t < .3 else dim, q)
-    if t >= .9: items.append((K('table', Z.table, th=.05, margin=0), T(0, 0, -.245), dict(tint=(2.2, 2.2, 2.2), emis=.30))); items += fairy(ease(t, .9, 1.5))
+        q = np.linalg.inv(tiny(Spread())); dim = 1 - ease(t, .25, .9); big = F(DUR + t); lamps += [light(l, dim, q, 1 / BOOK) for l in [KEY] + LAMPS['F']]; gone = 1 - ease(t, .40, .87); items += [(c, M, dict(o, tint=(gone,) * 3)) for c, M, o in moved(pressed(big) + floors('F', big.sp) + base(), q)]
+        items += [(bulb(), q @ T(*l['p']) @ S(.03), dict(emis=5. * dim, noshadow=True, trans=0.)) for l in LAMPS['F']]; items.append((K('table', Z.table, th=.05, margin=0), q @ T(0, 0, -.245), dict(tint=(2.2 * gone,) * 3, emis=.30))); items += fairy(1 if t < .3 else dim, q)
+    if t >= .9: items.append((K('table', Z.table, th=.05, margin=0), T(0, 0, -.245), dict(tint=(2.2 * ease(t, .88, 1.5),) * 3, emis=.30))); items += fairy(ease(t, .9, 1.5))
     ti = tiny_items(t) if t > 13.86 else []
     if ti:
         q = tiny(Spread()); op = io(t, 13.86, 14.36); items += ti + [(c, q @ M, o) for c, M, o in floors('A', Spread(90 + 90 * op, 90 - 90 * op))]
