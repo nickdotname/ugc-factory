@@ -15,7 +15,7 @@ PALETTE = dict(accent=(255, 200, 80), hud=(226, 228, 236))
 
 
 # where the last mark lands: the claw of the wave, the face, the cypress...
-LASTS = dict(great_wave=(.30, .34), scream=(.55, .48), wheat_cypresses=(.82, .5), fuji_red=(.72, .3), starry_night=(.5, .35))
+LASTS = dict(great_wave=(.30, .34), scream=(.55, .48), wheat_cypresses=(.82, .5), fuji_red=(.72, .3), starry_night=(.5, .35), water_pitcher=(.5, .3), water_lilies=(.5, .3))
 
 
 def choose(scene, slug, strength=0):

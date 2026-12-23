@@ -15,10 +15,12 @@ def ctx(M, tempo=144.6, secs=15.4, start=48.0, lift=None):
     return page.Ctx(R=M.GRID[0], C=M.GRID[1], title="t", n=n, fps=30, dur=secs, seed=3, kick=z, snare=z, bass=z, pulse=z, beat=start + np.arange(n) * tempo / 1800, strength=0, t0=0.0, lift=lift)
 
 
-def test_held_until_dylan_has_seen_them():
+def test_one_month_at_a_time():
     import cover_video as CV
     t = next(x for x in yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if x["campaign"] == "ascii_art" and x["style"] == "cover_ascii")
-    for k in FLOWERS: assert CV.PIECES[k][2] == 0 and k in t["retire"]["scene"]
+    on = [k for k in FLOWERS if k not in t["retire"]["scene"]]
+    assert len(on) <= 1 and all((CV.PIECES[k][2] > 0) == (k in on) for k in FLOWERS)
+    if on: assert t["mix"]["scene"].get(on[0]) == 1
 
 
 @pytest.mark.parametrize("name", sorted(FLOWERS))

@@ -160,6 +160,7 @@ class Show:
             c.m1[self.movers[0]] = c.m2[self.movers[0]] = PP.NAMES.index('lasso'); c.m1[self.movers[1]] = c.m2[self.movers[1]] = PP.NAMES.index('clap')
             for i in self.third_m: c.m1[i] = c.m2[i] = PP.NAMES.index('cool')
             self.pack[self.movers + self.third_m] = False
+            for i in self.movers + self.third_m: c.x[self.pack & (np.abs(c.x - c.x[i] * (.35 + .65 * c.z / c.z[i])) < .62) & (c.z < c.z[i] + .1) & (c.z > c.z[i] - 3.2)] = 99.      # a fair game: nobody right in front of an answer
             self.wearers = [self.h['red'], on(-.3, 11.8), on(3.3, 11.4), on(.2, 8.2)] if self.joke == 'hat' else [self.h['red']]
         self.side = np.where(c.x < 0, 0, 1); self.white = v3(.55, .55, .55)
 

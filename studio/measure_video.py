@@ -90,8 +90,8 @@ def ruler(img, a, b, col, s, ticks=10):
 # ctx: how much of the surroundings is shown (1 = all); slide: 0 = pieces apart, 1 = put together; meas: ruler 0..1.
 class MullerLyer:
     def __init__(s, r, flip, pal):
-        s.L = r.choice([400, 440, 480]); s.pal = pal; s.fin = r.choice([105, 120]); s.ang = math.radians(r.choice([35, 40]))
-        s.ya, s.yb = (820, 1240) if not flip else (1240, 820); s.x0 = (W - s.L) / 2
+        s.L = r.choice([540, 580, 620]); s.pal = pal; s.fin = r.choice([165, 185]); s.ang = math.radians(r.choice([35, 40]))       # 2026-12-22: 400-480 and 105-120 filled half the phone (Ebbinghaus was made bigger the same day)
+        s.ya, s.yb = (760, 1200) if not flip else (1200, 760); s.x0 = (W - s.L) / 2
     def pieces(s, slide):
         yb = s.yb + (s.ya + (190 if s.yb > s.ya else -190) - s.yb) * slide
         return [(s.ya, 'out'), (yb, 'in')]
@@ -103,9 +103,9 @@ class MullerLyer:
                 for x, sg in ((a[0], -1), (b[0], 1)):
                     d = sg if kind == 'out' else -sg       # fins open outward (out) or point in (in)
                     for vy in (-1, 1):
-                        line(lay, (x, y), (x + d * s.fin * math.cos(s.ang), y + vy * s.fin * math.sin(s.ang)), s.pal['ink'], 7)
+                        line(lay, (x, y), (x + d * s.fin * math.cos(s.ang), y + vy * s.fin * math.sin(s.ang)), s.pal['ink'], 12)
                 img[:] = (img * (1 - ctx) + lay * ctx).astype(np.uint8)
-            line(img, a, b, s.pal['acc'], 11)
+            line(img, a, b, s.pal['acc'], 18)
         labs = []
         if meas > 0:
             ys = [y for y, _ in s.pieces(slide)]
@@ -176,8 +176,8 @@ class Ponzo:
 
 class Jastrow:
     def __init__(s, r, flip, pal):
-        s.pal = pal; s.R1, s.R2 = 520, 700; s.span = math.radians(r.choice([46, 52]))
-        s.dy = r.choice([200, 220]); s.cy0 = 1500; s.flip = flip
+        s.pal = pal; s.R1, s.R2 = 760, 1040; s.span = math.radians(r.choice([46, 50]))      # 2026-12-22: half as big again
+        s.dy = r.choice([300, 320]); s.cy0 = 1660; s.flip = flip
     def shape(s, cx, cy):
         a0 = -math.pi / 2 - s.span / 2; pts = []
         for k in range(33): a = a0 + s.span * k / 32; pts.append((cx + s.R2 * math.cos(a), cy + s.R2 * math.sin(a)))
@@ -197,7 +197,7 @@ class Jastrow:
         else:
             poly(img, s.shape(540, yb2), cb)
         labs = []
-        if meas >= 1: labs.append(('one fits exactly on the other', W / 2, ya - s.R1 + 70))
+        if meas >= 1: labs.append(('one fits exactly on the other', W / 2, ya - s.R1 + 120))
         return labs
     def answer(s): return 'the same shape.\nthe same size.'
 

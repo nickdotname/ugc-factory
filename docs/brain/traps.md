@@ -545,3 +545,7 @@ since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` i
 - **Try runs share the runners with `publish.yml`**: seven queued render jobs made live posts late. `max-parallel: 2`, one try run at a time, stills locally first.
 
 - **Never `import nightly` in a test or a script**: it is a job, not a module, and starts tonight's rendering (2026-12-22: a test did; it was stopped before anything was uploaded or pushed). Load the one function with `ast`, as tests/test_nightly.py and tests/test_penletter.py do.
+## A simulation can die, and the words over it do not know (2026-12-22)
+A booked `turing` video was plain orange from 5 s to the end, with "spots.", "scratch it." and "it grows back." over nothing: at that feed and
+kill rate the first drops could die out. A renderer that simulates must measure its own payoff (how much of the frame the pattern covers when it
+is named) and exit 3 when there is none. Found by looking at the posted file, not by a test.
