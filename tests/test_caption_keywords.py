@@ -217,7 +217,8 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
     },
     "ascii_art": {
         "letters": (("ascii-wild", "ascii-goldfish", "ascii-galaxy", "ascii-aurora", "ascii-daisies",
-                     "ascii-planet", "ascii-boulder", "ascii-jelly"), ("ascii", "text art", "typography")),
+                     "ascii-planet", "ascii-boulder", "ascii-jelly", "cover_ascii-narcissus", "cover_ascii-snowdrop", "cover_ascii-violet",
+                     "cover_ascii-daffodil"), ("ascii", "text art", "typography")),
         "pixel": (("ascii-bridge", "ascii-court", "ascii-hoops", "ascii-subway"), ("pixel", "isometric")),
         "court": (("ascii-court",), ("tennis",)),
         "hoops": (("ascii-hoops",), ("basketball",)),
@@ -226,7 +227,7 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
         "koi": (("ascii-goldfish",), ("koi", "fish")),
         "galaxy": (("ascii-galaxy",), ("galaxy",)),
         "aurora": (("ascii-aurora",), ("aurora",)),
-        "flowers": (("ascii-daisies",), ("flower", "dais")),
+        "flowers": (("ascii-daisies", "cover_ascii-narcissus", "cover_ascii-snowdrop", "cover_ascii-violet", "cover_ascii-daffodil"), ("flower", "dais")),
         "raymarch": (("ascii-planet", "ascii-boulder", "ascii-jelly"), ("raymarch", "3d")),
     },
     "algo_races": {
