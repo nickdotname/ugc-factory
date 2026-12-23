@@ -1,27 +1,36 @@
-fixation bars [73.11, 75.11, 77.11, 79.11, 81.11, 83.11, 85.11, 87.11, 89.11] ['clay', 'glass', 'wood', 'thread', 'paper', 'real', 'neon', 'oil'] [('fixation_a1', 0.0), ('fixation_b1', 24.0)] {'opens': 'clay', 'pal': '0', 'walk': 'sway', 'drop': 'late'}
-sheet out/fix.png
-
-real	3m46.069s
-user	3m58.890s
-sys	0m11.607s
-fixation bars [73.11, 75.11, 77.11, 79.11, 81.11, 83.11, 85.11, 87.11, 89.11] ['clay', 'glass', 'wood', 'thread', 'paper', 'real', 'neon', 'oil'] [('fixation_a1', 0.0), ('fixation_b1', 24.0)] {'opens': 'clay', 'pal': '0', 'walk': 'sway', 'drop': 'late'}
-bar 2 wood
+fixation bars [73.11, 75.11, 77.11, 79.11, 81.11, 83.11, 85.11, 87.11, 89.11] ['clay', 'thread', 'oil', 'neon', 'paper', 'real', 'glass', 'wood'] [('fixation_a1', 0.0), ('fixation_b1', 22.0)] {'opens': 'clay', 'pal': '0', 'walk': 'sway', 'drop': 'late'}
 bar 0 clay
-bar 1 glass
-bar 3 thread
+bar 1 thread
+bar 2 oil
+bar 3 neon
 bar 5 real
-bar 6 neon
+bar 6 glass
 bar 4 paper
-bar 7 oil
+bar 7 wood
 done out/fix.mp4
 
-real	8m45.969s
-user	30m18.490s
-sys	0m27.333s
-total 38132
-drwxr-xr-x  2 runner runner     4096 Dec 23 11:33 .
-drwxr-xr-x 21 runner runner     4096 Dec 23 11:20 ..
--rw-r--r--  1 runner runner      607 Dec 23 11:33 fix.json
--rw-r--r--  1 runner runner 24580363 Dec 23 11:33 fix.mp4
--rw-r--r--  1 runner runner 14444601 Dec 23 11:24 fix.png
--rw-r--r--  1 runner runner      725 Dec 23 11:33 log.txt
+real	5m54.340s
+user	20m13.998s
+sys	0m27.212s
+wont-be-the-same-again bars [116.78, 118.49, 120.21, 121.92, 123.64, 125.35, 127.07, 128.78, 130.49] ['oil', 'thread', 'paper', 'real', 'glass', 'clay', 'neon', 'wood'] [('wbtsa_b1', 0.0), ('wbtsa_a2', 30.86)] {'opens': 'oil', 'pal': '1', 'walk': 'orbit', 'drop': 'middle'}
+bar 3 real
+bar 0 oil
+bar 1 thread
+bar 4 glass
+bar 2 paper
+bar 5 clay
+bar 6 neon
+bar 7 wood
+done out/wbtsa.mp4
+
+real	5m21.143s
+user	18m1.831s
+sys	0m24.094s
+total 45208
+drwxr-xr-x  2 runner runner     4096 Dec 23 14:52 .
+drwxr-xr-x 21 runner runner     4096 Dec 23 14:41 ..
+-rw-r--r--  1 runner runner      607 Dec 23 14:47 fix.json
+-rw-r--r--  1 runner runner 24255597 Dec 23 14:47 fix.mp4
+-rw-r--r--  1 runner runner      837 Dec 23 14:52 log.txt
+-rw-r--r--  1 runner runner      596 Dec 23 14:52 wbtsa.json
+-rw-r--r--  1 runner runner 22012190 Dec 23 14:52 wbtsa.mp4
