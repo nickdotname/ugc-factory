@@ -234,7 +234,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
@@ -6467,6 +6468,90 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_duel_739345.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "duel",
+   "seed": 739345,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "pair": "car_parts",
+    "mode": "duel",
+    "reveal": 529,
+    "winner": "oreilly",
+    "tally": [
+     19,
+     31
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "car_parts",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_duel_29053.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "duel",
+   "seed": 29053,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "pair": "wings",
+    "mode": "duel",
+    "reveal": 400,
+    "winner": "wingstop",
+    "tally": [
+     34,
+     16
+    ],
+    "seconds": 17.53,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "wings",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -6556,7 +6641,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "pair": {
     "big_box": 3.0,
@@ -6811,7 +6897,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "audio": [
     "vocals",
