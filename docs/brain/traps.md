@@ -552,9 +552,14 @@ A booked `turing` video was plain orange from 5 s to the end, with "spots.", "sc
 kill rate the first drops could die out. A renderer that simulates must measure its own payoff (how much of the frame the pattern covers when it
 is named) and exit 3 when there is none. Found by looking at the posted file, not by a test.
 
-## Subway Maintenance's beat grid is wrong (found 2026-12-23, not fixed)
-song.json says 119.29 BPM and its `beat_times` come from a tracker that found nothing (`beat_fit`: tracked, R 0.16, 55 % of beats on a hit; steps of 0.33 to 0.68 s). The drums are on a
-steady **90.00 BPM with a beat at 0.119 s**: 473 onsets from 16 s on, coherence .71 to .98 on the sixteenths in every 12 s stretch. `held` carries its own grid; every other style on this song still cuts off the beat.
+## A beat tracker that heard 4/3 of the tempo (found and fixed 2026-12-23)
+Subway Maintenance was stored as 119.29 BPM: 4/3 of the 90.00 it is played at. `beatmap.py` only searches +-6 BPM around the stored guess, so it could never
+get there, and fell back to following the drums ("tracked", R .16), with beats 0.33 to 0.68 s apart and none after 99 s. Measured on the drums stem: a free
+scan of 60-200 BPM finds 90.00 (180.00 on the eighths, R .69; 119.29 gives .04), one phase in every 12 s stretch of the 180 s, the kick on 1 and 3 and the snare on 2 and 4
+of every bar. `python studio/beatmap.py subway-maintenance@90` wrote it: first downbeat 0.116 s, 270 beats. **`beat_fit` "tracked" with R under .35 means the grid is a
+guess.** By the same scan **Notta Problem** (stored 104.72; the drums say 157.00 or its half, 78.5, R .90) and **Silver and Gold** (stored 110.54; 165.04 or
+82.52, R .75) are wrong the same way: not changed yet, which of the two tempos is felt as the beat is the band's call. Epilogue, Recess and Passage fit no steady tempo (R under .35).
+When you index a grid by frames, use the real hop: 5 ms at 22,050 Hz is 110.25 samples, and rounding it to 110 looked like two missing sixteenths by the end of the song.
 
 - **A black block over a whole three.js frame** (2026-12-23, terra/drops.html): one NaN pixel, spread by the bloom. `pow()` of a number a hair under zero is NaN in GLSL: clamp the base, and clamp what goes into the bloom.
 - **`timeout` round a renderer that starts Chrome** (2026-12-23) stops Python only; Chrome and npx go on and hold the job until its own limit. Give the job a short `timeout-minutes` instead.

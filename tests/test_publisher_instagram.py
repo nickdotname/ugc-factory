@@ -251,8 +251,10 @@ def test_account_provider_rules():
     assert _account(trial_reels=True).trial_reels
     with pytest.raises(ValueError, match="slots"):
         _account(api_key_secret="BUFFER_API_KEY")
+    # Buffer sends trial reels too (2026-12-23), to Instagram only.
+    assert _account(provider="buffer", api_key_secret="BUFFER_API_KEY", trial_reels=True).trial_reels
     with pytest.raises(ValueError, match="trial_reels"):
-        _account(provider="buffer", api_key_secret="BUFFER_API_KEY", trial_reels=True)
+        _account(provider="buffer", network="tiktok", post_type="post", api_key_secret="BUFFER_API_KEY", trial_reels=True)
     with pytest.raises(ValueError, match="instagram network"):
         _account(network="tiktok", post_type="post")
     # An account written before providers existed still means Buffer.

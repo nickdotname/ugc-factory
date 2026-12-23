@@ -262,7 +262,7 @@ Three account-level things matter as much as any setting:
 ## Posting to Instagram directly (no Buffer)
 
 An account can post through Instagram's own API instead of Buffer. It costs
-nothing per post and adds two things Buffer cannot do: trial reels, and
+nothing per post and adds one thing we cannot do through Buffer:
 attaching the song from Instagram's music catalogue.
 
 ```yaml
