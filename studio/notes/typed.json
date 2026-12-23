@@ -1,0 +1,59 @@
+{
+ "about": "The text pages' two typed formats (studio/typed_video.py). unsent: a chat; `them` is what they wrote, `drafts` are typed and deleted, `sent` is what goes out, `reply` is the last thing on screen ('' for none). edit: a note; each row is 'words [before>after] words', edited one after another, then the title turns the note round. All written here (2026-12-22). Names are made up. No asks, no brands, no real people. Add at the end: ids are positions.",
+ "unsent": {
+  "date": [
+   {"who": "him (do not)", "them": "hey stranger", "drafts": ["it's been three weeks", "i'm not doing this again"], "sent": "heyyy", "reply": "wyd"},
+   {"who": "matt apt 4", "them": "door's open", "drafts": ["we said last time was the last time", "i'm actually staying in tonight"], "sent": "which bell is it", "reply": "you know which bell"},
+   {"who": "EX. NO.", "them": "happy birthday", "drafts": ["my birthday was in march", "do not talk to me"], "sent": "aw how's your mom", "reply": "she asks about you"},
+   {"who": "him", "them": "can we talk", "drafts": ["about what. about WHAT", "should i be sitting down for this"], "sent": "sure what's up", "reply": "do you have my charger"},
+   {"who": "roof bar guy", "them": "you left an earring here", "drafts": ["i know. i put it there", "keep it. think of me"], "sent": "omg did i", "reply": "that's the fourth one"}
+  ],
+  "her": [
+   {"who": "jess", "them": "be honest. do i text him", "drafts": ["give me your phone. i'm driving over", "babe he has a podcast"], "sent": "what would you say", "reply": "i already sent it"},
+   {"who": "mom", "them": "are you eating", "drafts": ["i had wine and a pickle", "define eating"], "sent": "yes!! salmon", "reply": "send a picture"},
+   {"who": "dana (work)", "them": "free for a quick call?", "drafts": ["i'm in the bath", "is it about the thing i said"], "sent": "give me 5!", "reply": "it's video"},
+   {"who": "landlord", "them": "saw a cat in your window", "drafts": ["that's not a cat", "that's my cousin"], "sent": "what window", "reply": "it waved"},
+   {"who": "girls trip (9)", "them": "flights are $480 lol", "drafts": ["i have $61", "what about the lake near my house"], "sent": "omg booking tonight", "reply": "you said that in june"}
+  ],
+  "him": [
+   {"who": "her", "them": "what are you up to", "drafts": ["thinking about you since the gas station", "thinking about you. a normal amount"], "sent": "skating", "reply": "cute"},
+   {"who": "brian", "them": "she left", "drafts": ["i'm so sorry man. i love you", "i never liked her"], "sent": "tacos", "reply": "ok"},
+   {"who": "mom", "them": "how's the wrist", "drafts": ["it faces the other way now", "the nurse says hi"], "sent": "good", "reply": "the hospital called me"},
+   {"who": "her dad", "them": "can you help me move a couch saturday", "drafts": ["sir i have one working arm", "does this mean you like me"], "sent": "yes sir what time", "reply": "6am"},
+   {"who": "work", "them": "where are you", "drafts": ["at the top of a really good hill", "hospital. no. library"], "sent": "5 min away", "reply": "i can see you"}
+  ],
+  "college": [
+   {"who": "roommate", "them": "did you eat my leftovers", "drafts": ["what leftovers", "how many dumplings were there. ballpark"], "sent": "the ones with your name on it?", "reply": "yes"},
+   {"who": "dad", "them": "how much is left on the card", "drafts": ["define left", "do you believe in me as a person"], "sent": "why what's up", "reply": "the bank called"},
+   {"who": "group project", "them": "send your part by 8", "drafts": ["what's our topic", "what class is this"], "sent": "almost done, just polishing", "reply": "you're not in this group"},
+   {"who": "ra, floor 3", "them": "is that a hot plate", "drafts": ["is what a hot plate", "it's a lamp. you can't cook on a lamp"], "sent": "do you want some", "reply": "what kind"},
+   {"who": "guy from stats", "them": "wanna study tonight", "drafts": ["study study? or study", "i don't own the textbook"], "sent": "yeah which chapter", "reply": "there's chapters?"}
+  ]
+ },
+ "edit": {
+  "date": [
+   {"title": "what i want in a guy", "turn": "tyler", "rows": ["[6 feet tall>5'8 in shoes]", "[has a job>has had a job]", "[texts back>texts]", "[over his ex>she seems nice]", "owns a [bed frame>bed]"]},
+   {"title": "rules for seeing him", "turn": "our routine", "rows": ["leave by [midnight>noon]", "no [sleepovers>more than 3 in a row]", "don't meet the [dog>mom]", "if he says wyd: [ignore>wait 4 min]", "don't [catch feelings>tell the girls]"]},
+   {"title": "why we broke up", "turn": "why i'm outside his building", "rows": ["he never [listened>had snacks]", "always [late>late, but hot]", "we fought [every day>on tuesdays]", "he didn't [love me>say it first]", "i can't find [closure>my good bra]"]},
+   {"title": "don't bring up on the date", "turn": "things he knows now", "rows": ["my [ex>ex, full name]", "the [rash>rash (i showed him)]", "[kids>what we'd name them]", "[marriage>june]", "[crying>cried]"]}
+  ],
+  "her": [
+   {"title": "budget for tonight", "turn": "tomorrow's problem", "rows": ["drinks: [$12>$12, $12, $12, $14]", "food: [ate at home>$31 of fries]", "getting home: [train>$46]", "bathroom girl: [$0>my earrings]", "in bed by [11>11am]"]},
+   {"title": "packing for 2 nights", "turn": "why my bag weighs 61 pounds", "rows": ["underwear: [3>14]", "shoes: [comfy ones>5, none comfy]", "books: [1>3 (won't open)]", "swimsuit: [no>2. it's january]", "toothbrush: [yes>forgot it]"]},
+   {"title": "new year, new me", "turn": "new year, her again", "rows": ["gym [4x a week>once. sauna]", "stop [texting him>calling him]", "save [$500 a month>$5]", "drink more [water>]", "asleep by [10>2, phone on my face]"]},
+   {"title": "what i'll say to my boss", "turn": "what i said to my boss", "rows": ["i deserve [a raise>a working chair]", "i [run this place>got here at 8]", "i need [more money>friday off]", "if not i'll [quit>totally get it]", "and [don't interrupt me>thank you so much]"]}
+  ],
+  "him": [
+   {"title": "tricks to learn", "turn": "physical therapy", "rows": ["kickflip the [7 stair>curb]", "ollie the [trash can>lid]", "[tre flip>stand up quietly]", "switch [everything>arms when it hurts]", "film [a part>the x ray]"]},
+   {"title": "she's coming over at 8", "turn": "she's downstairs", "rows": ["sheets: [wash>flip]", "floor: [vacuum>move the rug]", "bearings: [find all 8>found 7]", "towels: [buy one>fold the one]", "candle: [nice one>birthday]"]},
+   {"title": "what i'm gonna tell her", "turn": "what i told her", "rows": ["i really like [you>your car]", "you're [all i think about>funny]", "i feel [safe with you>hungry]", "will you be my [girlfriend>ride home]", "i [love you>gotta go]"]},
+   {"title": "meal prep sunday", "turn": "dinner, 11pm", "rows": ["[chicken>chips]", "[broccoli>salsa]", "[brown rice>more chips]", "[water>beer for brian]", "[5 containers>1 bowl, on my chest]"]}
+  ],
+  "college": [
+   {"title": "study plan, sunday", "turn": "study plan, monday", "rows": ["[9am>1pm]: wake up", "[10am>3pm]: library", "[12pm>3:10pm]: short break", "[1pm>9pm]: start essay", "[5pm: done>11pm: email professor]"]},
+   {"title": "roommate agreement", "turn": "things i've seen", "rows": ["no guests after [11>11am]", "dishes done [daily>in may]", "we [share the milk>don't discuss the milk]", "always [knock>knock and wait]", "no [secrets>eye contact]"]},
+   {"title": "my essay, due 11:59", "turn": "my essay, sent 12:04", "rows": ["intro: [done>one sentence]", "sources: [8>1. it's a blog]", "argument: [strong>there is one]", "length: [2,000 words>2,000 with my name]", "read it over: [twice>no]"]},
+   {"title": "december budget", "turn": "hi dad", "rows": ["food: [$200>dining hall napkins]", "laundry: [$20>wear it again]", "textbooks: [$150>kate has it]", "fun: [$30>$214]", "savings: [$50>lol]"]}
+  ]
+ }
+}
