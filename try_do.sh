@@ -1,3 +1,4 @@
+export CQ_NARRATOR_QUICK=1
 export HF_HOME=$HOME/.narrator-hf; B=studio/voices/bank; mkdir -p ../o/bank
 [ -x ~/.narrator/bin/python ] && ~/.narrator/bin/python -c 'import chatterbox, faster_whisper, soundfile, yaml' 2>/dev/null || ( python -m venv ~/.narrator && ~/.narrator/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && ~/.narrator/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile pyyaml pillow chatterbox-tts librosa faster-whisper ) || echo "narrator pip trouble"
 cp ../o/bank/*.json ../o/bank/*.ogg $B/ 2>/dev/null          # what earlier runs read

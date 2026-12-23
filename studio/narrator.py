@@ -43,6 +43,7 @@ REF_TEXT = ("Oh, you noticed! Good. Nobody ever looks up, do they? I have been s
             "So go on. Ask me. What is the worst thing that could happen?")
 BREATH = 42                                         # words: the longest paragraph read in one go (past ~50 Chatterbox starts to wander)
 SEED = int(os.environ.get('CQ_NARRATOR_SEED') or 0)      # another number = other takes of the same words (a reading that --check turned down)
+QUICK = os.environ.get('CQ_NARRATOR_QUICK')              # a backlog: one take is enough when it is heard perfectly, at the right pace, and alive
 TAKES, GOOD = 4, .97                                # up to this many takes; a take heard this well, brisk and alive ends the search after two
 
 
@@ -192,6 +193,7 @@ def read(who, text, deadline=None, log=print):
         sc = 6 * ok - .5 * off + .7 * swing; one = time.time() - t1
         log('   %s %d  heard %.2f  %.2f words/s  pitch %s  = %.2f  (%d s)  %s' % (who, k, ok, rate, p, sc, one, ' '.join(h[0] for h in heard)))
         if best is None or sc > best[0]: best = (sc, y, heard, dict(take=k, heard=round(ok, 3), rate=round(rate, 2), pitch=p, score=round(sc, 2)))
+        if QUICK and k == 0 and n > 5 and ok >= .99 and sc >= (6.1 if who in SPIRITS else 6.5): break
         if k >= 1 and best[3]['heard'] >= GOOD and best[0] >= (5.85 if who in SPIRITS else 6.2): break         # the spirits are calm: less swing is right for them
         if deadline and time.time() + one > deadline: break
     return best[1], m.sr, fit(text, best[2]), best[3]
