@@ -532,6 +532,7 @@ Of the pages' newest 25 posts, only sonic.dancer and math.explainer had replied 
 renamed and `studio/replies.py` ACCOUNTS still had the old handles. #485 (author id) ended it (last one 01:0x UTC on 12-21, none
 since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` in dash_data.py and `handle:` in accounts.yaml.
 - **2026-12-22: nightly.py used `re` without importing it** (came in with #511, an hour on main) with every test green (tests load its definitions one by one and step over failures). Nothing would have been made for any page that night. Now tests/test_nightly.py checks every name; after any change to nightly.py run `python studio/nightly.py --proof <style>` on a try branch before 06:45 UTC.
+- **2026-12-23: `tripintro --frames` rendered the whole video** when the trip was one take (stills only existed for the four-take version), so 20 "contact sheets" were 20 full renders on a runner. Fixed; `--frames auto` = one still a line. If a still takes minutes, check that it is a still.
 - **2026-12-22: a close-up framed by an object's nominal size loses its eyes.** `spirit.html` set the camera from the being's scale; a wide face (stone) had its eyes at the frame's edges. Frame by what the shot is OF: measure the eyes (`eyesIn`). Same day: `town-check.yml`'s voiced jobs fail because it installs Kokoro without studio.yml's `pip uninstall ... curated-transformers` (torch.jit.script); it runs on any pushed branch that differs in the town renderer or voice.py.
 
 ## A letter picture that looks dark on a phone (2026-12-22)

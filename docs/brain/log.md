@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **the story pages' plots**: all 20 trips rewritten (the first line asks about the impossible thing already in the picture, trip.html stages each plot by name and cuts by its lines), `rabbit` is a loop with a turn, 26 spirit seminars out of the draw (`CUT`), blox `words` / `cloud` new endings, `chalk` / `bro` / `no` / `hello` / `dream` restaged. ElevenLabs first, then the Chatterbox bank, then Kokoro. [[styles]]
 - 2026-12-22: **what.if.town and psychedelic.station, voice + writing + picture**: Chatterbox storytellers read every script once into `studio/voices/bank` (Kokoro is the fallback), 12 new blox stories and `lies` rewritten, 8 new spirit scripts, blox faces / street / golden light, the stone spirit's eyes fixed. [[narration]], [[styles]]
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.
 - 2026-12-22: **crowd games, second pass** (Dylan: more moving around): a real camera with a shot table per game, bigger dancing, several stories at once, a stage that listens to the stems. [[styles]]
