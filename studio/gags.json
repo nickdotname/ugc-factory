@@ -3,7 +3,8 @@
   {"key": "hair", "live": true, "t0": 39.74, "t1": 53.5, "last": "horsie", "what": "a rubber-hose cartoon of Dylan: his hair is the dog, a wrestled worm, 2030 glasses, a dande-lion, a wisdom tooth"}
  ],
  "evil-close-quarters": [
-  {"key": "manuscript", "live": true, "t0": 153.0, "t1": 171.6, "last": "neutered", "engine": "manuscript", "what": "an illuminated manuscript that comes alive: a hat of four storeys, a post in the Coliseum, a call in six arches, an astrolabe rocket, a cone that is a halo"},
+  {"key": "manuscript", "live": true, "t0": 153.0, "t1": 171.6, "last": "neutered", "engine": "manuscript", "what": "an illuminated manuscript that comes alive: a hat of four storeys, a post in the Coliseum, a call in six arches, an astrolabe rocket, a cone that is a halo"}
+ ],
  "full-ride": [
   {"key": "popup", "live": false, "t0": 77.6, "t1": 92.2, "last": "her", "engine": "popup", "what": "a pop-up book in real 3D, lit from inside: a thermostat whose degrees are diplomas, a school of fish, a silly bus, a clock that leaves its wall, a shrine, a father on the phone, a queen, a jester with a smaller book that the camera goes into"}
  ]
