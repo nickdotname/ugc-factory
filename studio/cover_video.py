@@ -43,8 +43,8 @@ PIECES = {
     'horizon': ('horizon', False, 8), 'burn': ('burn', False, 8), 'donut': ('donut', False, 8),
     # 2026-12-22: one event to wait for, landing on a bar line. Live since Dylan said yes that evening
     'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
-    # 2026-12-22: birth flowers, one a month, grown line by line (bloom.py). Weight 0 until Dylan has seen them
-    'narcissus': ('narcissus', False, 0), 'snowdrop': ('snowdrop', False, 0), 'violet': ('violet', False, 0), 'daffodil': ('daffodil', False, 0),
+    # 2026-12-22: birth flowers, one a month, grown line by line (bloom.py). Weight 8 in its own month, else 0
+    'narcissus': ('narcissus', False, 8), 'snowdrop': ('snowdrop', False, 0), 'violet': ('violet', False, 0), 'daffodil': ('daffodil', False, 0),
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,
@@ -57,6 +57,8 @@ PIECES = {
     # Live since Dylan said yes that evening.
     'sorted_great_wave': ('unsort', False, 2), 'sorted_wheat_cypresses': ('unsort', False, 2), 'sorted_scream': ('unsort', False, 2),
     'sorted_starry_night': ('unsort', False, 2), 'sorted_irises': ('unsort', False, 2), 'sorted_fuji_red': ('unsort', False, 2),
+    # 2026-12-22: the last two pictures of the still set, so that set can go (a painting that only breathes: 125 views at the median, 9 posts, 74% skipped, best 402)
+    'sorted_water_lilies': ('unsort', False, 2), 'sorted_water_pitcher': ('unsort', False, 2),
     # the band's own material, heavily processed; at most 1 in 4 of the page's posts (nightly.yaml cap)
     'dance': ('dance', True, 1), 'education': ('picture', True, 1), 'paris': ('picture', True, 1),
 }
