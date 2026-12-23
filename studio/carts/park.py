@@ -49,6 +49,8 @@ class Game:
     def view(self, b):
         u = ease((b - 26.5) / 2) * (1 - ease((b - 35.5) / 2.5)); s = ease((b - 12) / 2) * (1 - ease((b - 22) / 2)); w = math.sin(b * math.pi / 20)
         eye = np.array([lerp(-6.4, -4.6, u) + .5 * w + .5 * s, lerp(-11.4, -8.2, u) + .8 * s, lerp(11.6, 6.6, u) - 1.2 * s]); at = np.array([lerp(.75, 1.0, u), lerp(.4, .5, u), lerp(.2, .9, u)])
+        q = 1 - ease(b / 3.4) if b < 20 else ease((b - 38) / 1.9)                       # it opens on its own bumper, and ends there
+        if q > 0: cy = self.car(b)[1] if b < 20 else lerp(-11, 1., ease((b - 38.2) / 1.8)); eye = lerp(eye, np.array([-3.7, cy - 7.2, 3.1]), q); at = lerp(at, np.array([-1.2, cy + 3.5, .9]), q)
         f = at - eye; f /= np.linalg.norm(f); r = np.cross(f, (0, 0, 1)); r /= np.linalg.norm(r); return eye, r, np.cross(r, f), f
 
     def px(self, p):
@@ -148,7 +150,7 @@ class Game:
                 if 0 <= q < 1.4: r0, r1 = 300 * s * q ** .5, 300 * s * max(0, q - .22) ** .5; self.seg([(ox + math.cos(a) * r1, oy + math.sin(a) * r1 + 60 * q * q), (ox + math.cos(a) * r0, oy + math.sin(a) * r0 + 60 * q * q)], AMBER if k % 2 else HOT, 4)
         # the score, and what it thinks of you
         n = sum(1 for t in self.moves if t <= b); eyes = sum(1 for p in self.people if p[0] + .6 <= b) + sum(1 for t, _ in self.look if t <= b); n = [0, 1, 2, 3, 4, 6, 8, 10, 12, 14, 17, 20, 23, 26, 29, 30, 31][min(n, 16)]
-        if b < 3 or b > 38.6: self.write('PARALLEL', 540, 262, 96, HOT, w=8); self.write('PARK', 540, 384, 96, HOT, w=8)
+        if b < 3 or b > 38.6: k = int(6 * pulse(b)); self.write('PARALLEL', 540, 262 - k, 96, HOT, w=8); self.write('PARK', 540, 384, 96, HOT, w=8)
         else:
             self.write('MOVES', 80, 268, 40, DIM, 'l', 4); self.write('%d' % n, 80, 330, 92, COLD, 'l', 7); hot = eyes > 6 and not won; self.write('WATCHING', 920, 268, 40, DIM, 'r', 4); self.write('%d' % eyes, 920, 330, 92, HOT if hot else COLD, 'r', 7)
         for s, e, t, col, h in ((6, 8.4, 'CURB', HOT, 120), (12.1, 14, '5 FEET AWAY', AMBER, 84), (28, 32, 'PERFECT', HOT, 130), (33.9, 38.4, 'IT IS TUESDAY', AMBER, 68)):
