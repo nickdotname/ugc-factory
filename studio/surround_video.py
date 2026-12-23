@@ -47,6 +47,7 @@ WORLDS = {
 }
 INDOORS = world((.030, .012, .028), (.085, .030, .030), (0, .5, -1), (1.0, .7, .4), .001, (.95, .70, .48), (.34, .24, .24), (.26, .15, .11), (.20, .08, .05), (.30, .13, .07), (.9, .5, .3), fog=.0012, key_dir=(.35, .85, .75))
 LOOKS = {'postcard': (['clouds', 'desert', 'space'], (C('e9a03f'), C('a8482c'), C('6d3b22')), 'pop'), 'nightswim': (['sea', 'clouds', 'space'], (C('2f8f8a'), C('174a57'), C('5a3a24')), 'deco'), 'roadtrip': (['meadow', 'desert', 'sea'], (C('d8607a'), C('7c2f58'), C('6d3b22')), 'fruit'), 'sleepless': (['desert', 'sea', 'space'], (C('4c62b8'), C('27306b'), C('5a3a24')), 'pop')}
+TOUR = {'postcard': ('meadow', 'sea'), 'nightswim': ('meadow', 'desert'), 'roadtrip': ('clouds', 'desert'), 'sleepless': ('clouds', 'sea')}      # on the way out; no bright one under the fastest bar, where every dark cabinet that passes is a flash
 WALL_SIGN = (1.0, .93, .78)
 
 
@@ -86,11 +87,11 @@ class Show:
             for s in self.sec:
                 i = (tt >= s['t0'] - 1e-9) & (tt < s['t1']) if s is not self.sec[-1] else tt >= s['t0'] - 1e-9; u = tt[i] - s['t0']; b = beat[i] - s['b0'] * 4; mode = s['mode']; fly = back(u / (self.spb * 1.0)) if mode != 'dark' else np.ones(len(u))
                 if mode == 'two': a1, e1 = np.full(len(u), -30. if hash_(p) % 2 else 30.), np.zeros(len(u)); fly = out_(u / (.4 * self.spb)); g = 0
-                elif mode == 'few': a1, e1 = np.full(len(u), float(FEW[kd][0])), np.full(len(u), float(FEW[kd][1])); g = 1; a1 = a1 + 8 * np.sin(b * math.pi / 4 + len(kd))
+                elif mode == 'few': a1, e1 = np.full(len(u), float(FEW[kd][0])), np.full(len(u), float(FEW[kd][1])); g = 1; a1 = 55 * np.cos(b * math.pi / 4) if kd == 'voice' else a1 + 8 * np.sin(b * math.pi / 4 + len(kd))      # the singer, mostly the loudest thing there, swings from side to side: dead ahead the two versions sound nearly alike
                 elif mode in ('all', 'there'):
                     a1, e1 = np.full(len(u), float(PLACE[p][0])), np.full(len(u), float(PLACE[p][1])); g = 1
                     if mode == 'all':      # on every bar line after the first somebody goes for a run: the hats all the way round, then the ring, one place on
-                        a1 = a1 + (360 * sm(4, 5.5, b) - 360 * sm(8, 9.5, b) if kd == 'hats' else 0) + (180 * sm(6, 7, b) + 180 * sm(10, 11, b) if kd in ('mid', 'left', 'right') else 0)
+                        a1 = a1 + (360 * sm(4, 5.5, b) - 360 * sm(8, 9.5, b) if kd == 'hats' else 0) + (180 * sm(6, 7, b) + 180 * sm(10, 11, b) if kd in ('mid', 'left', 'right') else 0) + (105 * sm(1, 3, b) - 210 * sm(5, 7.5, b) + 105 * sm(9, 11, b) if kd == 'voice' else 0)      # and the singer off to one side, a little behind you, then across to the other
                     elif kd in s['set']: a1[:], e1[:] = self.spot(s, u)
                 elif mode == 'dark': a1, e1 = self.spot(s, u); g = 1.0 * (kd in s['set'])
                 elif mode in ('walk', 'walk2'):
@@ -100,9 +101,10 @@ class Show:
                     else: a1, e1, g = np.full(len(u), 0.), np.zeros(len(u)), 0
                 elif mode == 'orbit':
                     n = (s['b1'] - s['b0']) * 4; last = sm(n - 8, n - 4, b); wup = (np.minimum(b, 4) ** 2 / 8 + np.maximum(0, b - 4)) * min(1, self.spb / .5);      # never quicker than one turn in two seconds
-                    a1 = PLACE[p][0] + SPIN[kd] * wup / 4 * (1 - 0 * last); e1 = PLACE[p][1] * (1 - .5 * last) + 14 * np.sin(b * math.pi / 2 + PLACE[p][0] * .05) * sm(0, 4, b) * (kd not in ('voice', 'kick', 'bass')); g = 1
+                    c_ = n - 6.0; wup = np.where(b < c_, wup, np.interp(c_, b, wup) + (np.minimum(b, c_ + 2) - c_) * (1 - (np.minimum(b, c_ + 2) - c_) / 4) * min(1, self.spb / .5))      # and each one's own way dies out as the last turn begins
+                    a1 = PLACE[p][0] + SPIN[kd] * wup / 4; e1 = PLACE[p][1] * (1 - .5 * last) + 14 * np.sin(b * math.pi / 2 + PLACE[p][0] * .05) * sm(0, 4, b) * (kd not in ('voice', 'kick', 'bass')); g = 1
                     if p == self.star1: a1 = 0 + SPIN['voice'] * wup / 4; e1 = np.full(len(u), 2.)
-                    a1 = a1 + 360 * sm(n - 7, n - .2, b)                                # the last bars: everybody the same way at once
+                    a1 = a1 - 360 * sm(n - 7, n - .2, b)                                # the last bars: everybody the same way at once
                 if len(u): d0 = a1[0]; pa += 360 * round((d0 - pa) / 360); az[i] = pa + (a1 - pa) * fly; el[i] = np.clip(pe + (e1 - pe) * fly, -40, 88); gt[i] = g; pa, pe = float(az[i][-1]), float(el[i][-1])
             self.az[p], self.el[p], self.gate[p] = az, el, gt
         for s in self.sec: i = (tt >= s['t0'] - 1e-9) & (tt < s['t1'] if s is not self.sec[-1] else True); self.g2[i] = s['mode'] == 'two'; self.g2x[i] = {'walk': 1, 'walk2': 2}.get(s['mode'], 0)
@@ -145,7 +147,11 @@ class Show:
         # every section at the loudness the song has there
         gains = []; self.match = []
         for s in self.sec: i, j = int(s['t0'] * SR), int(s['t1'] * SR); a, b = lk(full[i:j]), lk(self.y2[i:j]); gains.append(10 ** ((b - a - (4.0 if s['mode'] == 'dark' else 0)) / 20))
-        y = full * soft_(np.array(gains), [s['t0'] for s in self.sec], n)[:, None]; e = int(.05 * SR); y[-e:] *= np.linspace(1, 0, e)[:, None]; self.audio = SND.finish(y, -11.5); self.gains = gains
+        for go in range(4):      # the limiter takes more off some sections than others: measured after it, and evened out
+            y = full * soft_(np.array(gains), [s['t0'] for s in self.sec], n)[:, None]; e = int(.05 * SR); y[-e:] *= np.linspace(1, 0, e)[:, None]; self.audio = SND.finish(y, -11.5); self.gains = gains
+            off = np.array([lk(self.audio[int(s['t0'] * SR):int(s['t1'] * SR)]) - lk(self.y2[int(s['t0'] * SR):int(s['t1'] * SR)]) + (4.0 if s['mode'] == 'dark' else 0) for s in self.sec]); 
+            if np.ptp(off) < .1: break
+            gains = [g * 10 ** ((off.min() - o) / 20) for g, o in zip(gains, off)]
         self.match = [(s['mode'], round(lk(self.audio[int(s['t0'] * SR):int(s['t1'] * SR)]) - lk(self.y0[int(s['t0'] * SR):int(s['t1'] * SR)]), 2)) for s in self.sec]
         # what the picture follows, a value a frame
         k = SR / FPS; fr = lambda x: np.array([math.sqrt(float(np.mean(np.square(x[int(i * k):int(i * k) + int(k * 1.3)]))) + 1e-12) if int(i * k) < n else 0 for i in range(self.n + 1)]); self.lv = {}
@@ -208,7 +214,7 @@ class Show:
 
     def tour(self, s):
         """The last round goes through every world: [(bar it starts on, world)], a new one on each of the last three bar lines, space at the end."""
-        W_ = LOOKS[self.look][0]; n = s['b1'] - s['b0']; new = [w for w in WORLDS if w not in W_ and w != 'space'][:2]; new = (new + [w for w in W_ if w != 'space'])[:2]; at = [(0, W_[2]), (n - 3, new[0]), (n - 2, new[1]), (n - 1, 'space')]
+        W_ = LOOKS[self.look][0]; n = s['b1'] - s['b0']; new = TOUR[self.look]; at = [(0, W_[2]), (n - 3, new[0]), (n - 2, new[1]), (n - 1, 'space')]
         if n > 5: at.insert(1, (n - 5, W_[0]))
         return [(b, WORLDS[w]) for b, w in at]
 

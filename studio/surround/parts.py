@@ -32,7 +32,7 @@ def master(song_dir, a, b):
 
 def stems(song_dir, song, a, b, X):
     """The stretch's four stems as spectra (bins x 2 x frames) that sum to the master's X, and where they came from."""
-    import hifi
+    import hifi; hifi.WORST = -14.0      # what the four leave over goes to `Other` here, so nothing is lost; the masks place things far less well (the same stretch measured -16.9 one night, -18.6 another)
     names = ('Drums', 'Bass', 'Vocals', 'Other'); n = int(round((b - a) * SR)); d = None if os.environ.get('CQ_SURROUND_DRAFT') else (hifi.ensure(os.path.basename(os.path.normpath(song_dir)), a, b) if hifi.separator() or os.environ.get('CQ_HIFI') else None)
     def read(f, h0):
         sr = sf.info(f).samplerate; y = sf.read(f, start=max(0, int(round((a - h0) * sr))), stop=int(round((b - h0) * sr)) + 200, always_2d=True, dtype='float32')[0]; y = sg.resample_poly(y, SR, sr, axis=0) if sr != SR else y
