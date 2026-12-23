@@ -74,7 +74,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "level": [
     "easy",
@@ -7571,6 +7572,143 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s05_illusion_747866.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 747866,
+   "window": [
+    102.59,
+    110.46
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "windmill",
+    "palette": "ice",
+    "ask": "sure",
+    "phase": "pct",
+    "stage": "void",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.85,
+    "bass": 0.83,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_illusion_202535.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 202535,
+   "window": [
+    79.53,
+    88.3
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "pct",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.8,
+    "bass": 0.63,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_illusion_522699.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 522699,
+   "window": [
+    62.51,
+    71.19
+   ],
+   "plan": {
+    "question": "front or back? | same dots, / two people",
+    "flipto": "both",
+    "seconds": 15.2,
+    "flip_at": 4.63,
+    "second_flip_at": 8.47,
+    "closer_at": 12.23
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ice",
+    "flipto": "both",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.55,
+    "bass": 0.92,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_illusion_147056.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 147056,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "question": "approaching / or walking off? | same steps. / your call",
+    "flipto": "away",
+    "seconds": 16.9,
+    "flip_at": 4.57,
+    "second_flip_at": null,
+    "closer_at": 13.0
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ice",
+    "flipto": "away",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -7595,7 +7733,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "ask": {
     "dare": 3.0,
@@ -7611,6 +7750,13 @@
    "stage": {
     "void": 1.0,
     "lit": 0.0
+   },
+   "palette": {
+    "acid": 1.0,
+    "bone": 0.0,
+    "candy": 2.0,
+    "ember": 1.0,
+    "ice": 1.0
    }
   },
   "depth": {
@@ -7754,7 +7900,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "level": [
     "easy",
