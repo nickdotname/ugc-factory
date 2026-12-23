@@ -73,7 +73,7 @@ class Show:
         r = random.Random(seed * 7919 + 1207); self.seed = seed; self.game = K.pick('game', list(JOKES), r, weights=[3, 3, 2, 2]); self.joke = K.pick('joke', JOKES[self.game], r); self.palette = K.pick('palette', list(PALETTES), r); self.venue = K.pick('venue', VENUES, r); self.say = r.randrange(2)
         self.third = K.pick('third', ['sun', 'two'], r) if self.game == 'freeze' else None; self.A, self.B, self.rA, self.rB, self.s0, self.s1 = PALETTES[self.palette]
         with open(os.path.join(song_dir, 'song.json')) as f: self.song = json.load(f)
-        w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0; bt = SND.bars(self.song); need = [(4, 28), (DROP, NB)] if self.game == 'side' else [(DROP, NB)]
+        w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0; bt = SND.bars(self.song); need = [(4, 28), (DROP, NB)] if self.game == 'side' else [(0, 8), (DROP, NB)]
         k = SND.pick(song_dir, self.song, t0, NB, need, DROP) if len(bt) > NB + 2 else None
         if k is None: print('not rendered: nowhere in this song do the drums and the bass play for a whole game'); sys.exit(3)
         self.t0 = bt[k]; self.bt = np.array(bt[k:k + NB + 1]) - bt[k]; self.dur = float(self.bt[-1]); self.n = int(round(self.dur * FPS)); self.spb = self.dur / NB; self.song_dir = song_dir
@@ -283,8 +283,8 @@ class Show:
         if self.joke == 'ring' and self.ring[1] > .05: i = self.ring[0]; p = (J['haL'][i] + J['haR'][i]) / 2 + v3(.06, .05, -.08); tw = .7 + .3 * math.sin(b * 9); ex.append((c.row[i], c.z[i] - .5, np.array([cap(i, p, .052, p + v3(.03, 0, 0), .052, (.05, .02, .03)), cap(i, p + v3(.015, .075, -.02), .034 * self.ring[1], p + v3(.015, .075, -.02), .034 * self.ring[1], tuple(np.array([1.5, 1.4, 1.1]) * tw), 1., 1)])))
         if self.game == 'freeze':                                              # the one who keeps going has earphones in; you can see them if you know
             for i in self.movers + self.third_m: h = J['hd'][i]; ex.append((c.row[i], c.z[i] - .5, np.array([cap(i, h + v3(sd * .150, .0, -.02), .046, h + v3(sd * .150, .0, -.02), .046, (1.0, .95, .85), 1.2) for sd in (-1, 1)] + [cap(i, h + v3(sd * .150, .05, -.01), .020, h + v3(sd * .08, .175, -.01), .020, (1.0, .95, .85), 1.2) for sd in (-1, 1)] + [cap(i, h + v3(-.08, .175, -.01), .020, h + v3(.08, .175, -.01), .020, (1.0, .95, .85), 1.2)])))
-        if self.game == 'wave':                                                # your spot: two chalk footprints nobody is standing on
-            i = self.h['red']; ex.append((c.row[i] + 0, 60., np.array([cap(i, v3(sd * .13, .02, 12.15), .065, v3(sd * .15, .02, 11.75), .080, (.95, .93, .86), 1., 1) for sd in (-1, 1)])))
+        if self.game == 'wave':                                                # your spot: a chalk ring on the ground with nobody in it
+            i = self.h['red']; ex.append((c.row[i] + 0, 60., np.array([cap(i, v3(.46 * math.cos(q), .01, 11.9 + .46 * math.sin(q)), .028, v3(.46 * math.cos(q + .27), .01, 11.9 + .46 * math.sin(q + .27)), .028, (.80, .77, .68), 1., 1) for q in np.arange(24) * math.pi / 12])))
         return ex
 
     def confetti(self, b, hL, hR):
