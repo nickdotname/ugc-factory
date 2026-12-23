@@ -6,8 +6,8 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Notta Problem | 32749 | 1 | 2 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/eec92f16-5d84-4b09-8bb3-74fc2ed70eef.mp4) |
-| 2 | digital.petri.dish | Myth of Sisyphus | 25028 | 0 | 3 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4) |
+| 1 | digital.petri.dish | Notta Problem | 38736 | 1 | 4 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/eec92f16-5d84-4b09-8bb3-74fc2ed70eef.mp4) |
+| 2 | digital.petri.dish | Myth of Sisyphus | 25093 | 0 | 3 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4) |
 | 3 | earth.data.live | Myth of Sisyphus | 1506 | 9 | 1 | - | track paper · rainbow | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-21/38a3c903-5c14-4b5c-9c7a-4767b6b659c6.mp4) |
 | 4 | tiny.code.loops | Epilogue: Dismissal | 789 | 5 | 10 | - | tinycode voronoi | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/818b174b-4a1e-4135-9b16-5df9aaebaf6e.mp4) |
 | 5 | tiny.code.loops | Evil Close Quarters | 1195 | 4 | 7 | - | tinycode julia | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/c0bbfc69-bafa-439d-9160-975ae0d5962a.mp4) |
