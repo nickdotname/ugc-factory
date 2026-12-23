@@ -1,0 +1,28 @@
+ ok trip-haunted       fff76f01a5fe narrator n 42  heard 0.99  0.22 s/word  hole 0.14  -16.1 dB  
+BAD trip-lamp          a10ec7d1d393 narrator n 35  heard 0.94  0.23 s/word  hole 0.26  -15.8 dB  clipped  | why did my lava lamp just say my name? it said it slowly. like it was reading it. it's been awake since nineteen seventy one. it only wants one thing. nobody ever turns it off.  | Why did my lava lamp just say my name? It said it slowly, like it was reading it. It's been awake since 1971. It only wants one thing, nobody ever turns it off.
+ ok trip-lamp          3703fcbb8691 narrator n 11  heard 1.00  0.25 s/word  hole 0.18  -16.9 dB  
+BAD trip-oven          283f6a7c186d narrator n 37  heard 1.00  0.22 s/word  hole 0.16  -15.2 dB  clipped
+ ok trip-oven          c9fdd9b51450 narrator n  7  heard 1.00  0.25 s/word  hole 0.22  -16.8 dB  
+BAD trip-prediction    e5ad6378f9b1 narrator n  7  heard 1.00  0.24 s/word  hole 0.06  -16.2 dB  clipped
+ ok trip-prediction    e2b5e42df2a8 woman    n  7  heard 1.00  0.32 s/word  hole 0.48  -23.3 dB  
+ ok trip-prediction    6081277d1171 narrator n 14  heard 1.00  0.27 s/word  hole 0.28  -15.6 dB  
+ ok trip-prediction    4943c546f7e7 woman    n  4  heard 1.00  0.39 s/word  hole 0.24  -20.0 dB  
+ ok trip-prediction    55b8e2234528 narrator n  2  heard 0.93  0.32 s/word  hole 0.04  -16.2 dB    | marry who?  | Mary who?
+ ok trip-prediction    cf031c033388 elder    n  4  heard 1.00  0.32 s/word  hole 0.08  -22.3 dB  
+ ok trip-prediction    5c15b2aa5cb2 narrator n  5  heard 1.00  0.23 s/word  hole 0.02  -15.9 dB  
+ ok trip-second        a204b2f7fdd9 narrator n 41  heard 1.00  0.24 s/word  hole 0.28  -15.8 dB  
+ ok trip-seconds       1b8d22aaea47 narrator n  9  heard 1.00  0.22 s/word  hole 0.06  -16.2 dB  
+ ok trip-seconds       5753cfab6ed7 woman    n  2  heard 1.00  0.48 s/word  hole 0.14  -22.5 dB  
+BAD trip-seconds       1e15617ce107 narrator n 17  heard 1.00  0.26 s/word  hole 0.24  -16.2 dB  clipped
+ ok trip-seconds       51e5c522da7c woman    n  4  heard 1.00  0.29 s/word  hole 0.12  -21.1 dB  
+ ok trip-seconds       85baf4192828 narrator n  5  heard 1.00  0.28 s/word  hole 0.06  -16.5 dB  
+ ok trip-seconds       be7265596fae elder    n  7  heard 1.00  0.29 s/word  hole 0.44  -22.7 dB  
+ ok trip-seconds       0fc468367f57 narrator n  3  heard 0.89  0.43 s/word  hole 0.06  -17.3 dB    | so i blinked.  | So I blink.
+ ok trip-selfmodel     98cf9d07d7c6 narrator n  7  heard 1.00  0.23 s/word  hole 0.04  -15.7 dB  
+ ok trip-selfmodel     9bc33dc3d3dd woman    n  6  heard 1.00  0.31 s/word  hole 0.40  -19.3 dB  
+ ok trip-selfmodel     5518902dc0ab narrator n 15  heard 1.00  0.25 s/word  hole 0.16  -14.6 dB  
+ ok trip-selfmodel     0d28d06b36c3 woman    n  5  heard 1.00  0.30 s/word  hole 0.06  -23.2 dB  
+ ok trip-selfmodel     c234fa3d0475 narrator n  3  heard 0.92  0.67 s/word  hole 0.32  -17.3 dB    | thanks. i think.  | Thinks. I think.
+ ok trip-selfmodel     8e07e60a1db5 elder    n  4  heard 1.00  0.27 s/word  hole 0.10  -24.4 dB  
+ ok trip-selfmodel     88d741116676 narrator n  5  heard 1.00  0.22 s/word  hole 0.06  -17.7 dB  
+4 to look at
