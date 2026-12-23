@@ -1,12 +1,10 @@
-Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/gags_popup.py", line 59, in <module>
-    if __name__ == '__main__': main(sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]))
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/gags_popup.py", line 30, in main
-    import cv2, numpy as np, film as F, light, knobs as K, pagetake as PT
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/popup/film.py", line 13, in <module>
-    import cast as C, press as P, sets as Z
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/popup/sets.py", line 5, in <module>
-    from cast import RED, BLUE, wool
-ImportError: cannot import name 'RED' from 'cast' (/home/runner/work/ugc-factory/ugc-factory/studio/cast.py)
-render 0 s on 4 cores
+frame 0 of 438 7 s
+frame 60 of 438 108 s
+frame 120 of 438 194 s
+frame 180 of 438 264 s
+frame 240 of 438 337 s
+frame 300 of 438 413 s
+frame 360 of 438 486 s
+frame 420 of 438 571 s
+done /home/runner/work/ugc-factory/ugc-factory/out/popup.mp4 14.6 s in 609 s
+render 614 s on 4 cores
