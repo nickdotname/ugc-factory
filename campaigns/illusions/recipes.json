@@ -7709,6 +7709,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_ghost_938634.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "ghost",
+   "seed": 938634,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "CAN YOU / READ THIS",
+     "NOW / PAUSE",
+     "IT IS / GONE",
+     "HAIR OF / THE DOG"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "read",
+    "tone": "bone",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
