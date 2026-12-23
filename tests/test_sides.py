@@ -243,7 +243,7 @@ def test_the_real_trial_lanes():
         for name in conf['accounts']['names']:                 # a trial reel needs the direct Instagram route, and joins the profile on its numbers
             assert acc[name]['provider'] == 'instagram' and acc[name].get('trial_graduation') == 'SS_PERFORMANCE', name
         if isinstance(t['trial'], dict):
-            for knob, opts in t['trial'].items(): assert opts and knob in (t.get('mix') or {}), (camp, knob)
+            for knob, opts in t['trial'].items(): assert opts and (knob == 'reader' or knob in (t.get('mix') or {})), (camp, knob)
     tiny = lanes[('tiny_code', 'tinycode')]; conf = yaml.safe_load((REPO / "campaigns" / "tiny_code" / "config.yaml").read_text(encoding="utf-8"))
     assert tiny['per_night'] == 8 and conf['posting']['posts_per_day'] == 9          # 8 programs + 1 bauhaus (2026-12-19 experiments: the retired pick-a-side slot to tinycode; 7 + 1 sides + 1 bauhaus from 2026-12-16)
     assert tiny['mix']['program']['|'.join(tiny['trial']['program'])] == 2
