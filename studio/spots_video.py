@@ -63,7 +63,7 @@ class Run:
     def spec(self, sc):
         P = self.P; fr = {k: [round(float(x), 4) for x in v] for k, v in self.music().items()}; fr['cam'] = [[round(float(x), 4) for x in r] for r in self.cam]; e = self.at[1:] ; T = [0] + [x * self.dur for x in e]
         return dict(seed=self.seed, dur=self.dur, title=self.song['title'], artist=self.song.get('artist', 'Close Quarters'), note=P.get('note', 'sound simulated from this room\u2019s walls'), spots=[dict(n=q[0], name=q[1], line=q[2], short=q[3], a=T[i], b=(self.warp(P['until'][i]) * self.dur if P.get('until', [None] * 3)[i] else T[i + 1])) for i, q in enumerate(P['spots'])], ask=T[-1], beat=60 / float(self.song['tempo']),
-                    frames=fr, kicks=self.kicks, scale=sc, sub=int(os.environ.get('CQ_SUB', 4)), **{k: P[k] for k in ('groups', 'doorz', 'doorg', 'fogk', 'fogz', 'lampgain', 'bloom', 'people', 'near', 'palette', 'shine', 'sky', 'block') if k in P})
+                    frames=fr, kicks=self.kicks, scale=sc, sub=int(os.environ.get('CQ_SUB', 3)), **{k: P[k] for k in ('groups', 'doorz', 'doorg', 'fogk', 'fogz', 'lampgain', 'bloom', 'people', 'near', 'palette', 'shine', 'sky', 'block') if k in P})
 
 
 def main():
