@@ -1,2 +1,2 @@
 sheet out/ink.png {'medium': 'ink', 'ink': 'leaf'} n 404 land 236 {'medium': 'ink', 'lift': 1.0}
-ink exit 0 28 s 4 cpus
+ink exit 0 18 s 4 cpus
