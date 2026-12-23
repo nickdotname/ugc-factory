@@ -676,6 +676,19 @@ judged on the experiment board ([[learning]], knobs inside an experiment).
 - **To make it live**: on the `cq_band` breakdown target in `studio/nightly.yaml` delete the `mix:` line; on
   `cq_producer` change it to `mix: {order: {drums-bass-vocals: 1}}`. Samples: Talk, `room` (2D) and `build` in the garage.
 
+## clones and rhymes (close__quarters; built 2026-12-22, both paused until Dylan has seen the samples)
+What the numbers said first (every trial reel on the two band pages with figures, 2026-12-22): `breakdown` and `sides` (n=4)
+lose 33-48% of viewers at the start and are watched 7-10 s; the band in front of moving colours (cutout, lofi, band, mv; n=119)
+loses 68-76% and is watched ~3 s. Four posts are few, but none of the other 188 has both a lower skip and a longer watch.
+- **clones** (`studio/clones_video.py`): the dance cut-outs on the breakdown's structure. Full stage for a bar, then one of
+  them to the drums alone with the others as shadows; a shadow lights up and dances when its part comes in; a row of copies a
+  beat when the song is back. Each copy is the same take whole beats away, so all stay on the beat. Full-quality stems only
+  (studio/hifi.py), and a part only where `breakdown_video.playing` says it plays: Full Ride, Fixation, Won't Be the Same Again.
+  `CQ_WINDOW` picks the place; `--frames` needs no separator. The footage ends at the thigh: the last row is carried down.
+- **rhymes** (`studio/rhymes_video.py`): a verse as a block of type, each rhyming syllable struck in its sound's colour as it is
+  sung, a line from the last one, and at the end only the rhymes left. Marks are by hand in `VERSES` (`n{...}`); a verse is
+  offered only if every line passes `sync_check` (Talk's failed and is not in). Say "the rhymes", never "every rhyme".
+
 ## notes pages: the `block` setting (built 2026-12-16, weight 0 until Dylan has seen the samples)
 `studio/text_video.py`, knob `set` = `block` (beside `card`, the plain gradient card, and `poster`, off). The thought as
 one block: Liberation Sans (Arial's metrics, OFL, in `fonts/`) drawn at 0.675 of its width, rows 1.31 ascenders apart,

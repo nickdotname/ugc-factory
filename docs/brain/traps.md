@@ -540,3 +540,6 @@ since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` i
   *behind* the letter (`WASH`, coverviz/page.py), scaled by the letter's own ink. Unscaled at .42, and fed into the glow, it
   turned every scene into blurred pixel art with no letters left: look at a frame at 1080 before raising it.
 - cv2 5.0's `putText` only draws on 8-bit pictures: draw the text into a mask and blend it (coverviz/launch.py).
+## Try renders (2026-12-22)
+- **`anim-try-out` loses files when several helpers publish at once**: publish_try.sh gives up after ten rejected pushes and the job is still green. Push each helper's samples to a branch of its own (`<branch>-out`). Run artifacts can't be downloaded from a cloud session (the storage host is blocked).
+- **Try runs share the runners with `publish.yml`**: seven queued render jobs made live posts late. `max-parallel: 2`, one try run at a time, stills locally first.
