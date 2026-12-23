@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T09:34:41.041542Z",
+  "generated_at": "2026-12-23T12:11:11.923564Z",
   "items": [
     {
       "id": "0fd728b1-85f9-488f-89a7-cf3bb97e97ad",
@@ -645,10 +645,20 @@
         "kw": "line"
       },
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-9b7e0127-149b-4474-98cc-e1b84447bba4",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T14:51:40-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -690,7 +700,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 2000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -735,7 +755,17 @@
         "kw": "line"
       },
       "cover_at_ms": 1500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -780,10 +810,20 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-2aaf7f57-d609-4a62-85df-2c0687a35ff9",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T16:05:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -825,10 +865,20 @@
         "kw": "none"
       },
       "cover_at_ms": 3500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-691511c3-72d4-4c9b-ba12-d8c7d5e03f2e",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T17:18:20-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -870,10 +920,20 @@
         "kw": "line"
       },
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-d96e227f-2261-4a43-8317-9f746f109371",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T18:31:40-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -915,10 +975,20 @@
         "kw": "line"
       },
       "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-349a41ad-1e0e-4a73-b9b2-3c56134df20b",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T19:45:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -960,10 +1030,20 @@
         "kw": "line"
       },
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-ed9efc12-103e-4e92-9489-77c56390b334",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T20:58:20-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -1005,7 +1085,17 @@
         "kw": "none"
       },
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "physics_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

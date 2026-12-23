@@ -91,6 +91,7 @@ class People:
         cost[HAIR] = cost[HAIR] + big * (head > 1.45); hip = p[23:25, 1].mean(); cost[LEGS] = cost[LEGS] + big * (Y < hip - S * .22) ; cost[TOP] = cost[TOP] + big * ((Y > hip + S * .28) | (head < .75))
         for z in (TOP, JACKET):
             if z in cost: cost[z] = cost[z] + big * ((Y < min(p[11, 1], p[12, 1]) - S * .16) & (arm > 1.2) & (np.minimum(D[2], D[4]) > 1.2))
+        if JACKET in cost: cost[SKIN] = cost[SKIN] + 3000. * np.clip((7.5 - soft[..., 2]) / 3, 0, 1) * (head > 1.3)      # a shine on leather is grey, a hand is not
         if CAP in cost: cost[CAP] = cost[CAP] + big * ((head > 1.6) | (Y > hc[1] + hr * .25)); cost[HAIR] = cost[HAIR] + 160
         if JACKET in cost: cost[JACKET] = cost[JACKET] + big * ((Y > hip + S * .5) | (head < .85)); u_ = np.abs((X - t0[0]) * B['torso'][0, 0] + (Y - t0[1]) * B['torso'][1, 0]) / tw ** 2; cost[TOP] = cost[TOP] + 500 * (D[1] > .62) + (big * ((u_ > .16) | (Y > t0[1] + S * .5)) if c['who'] == 'b' else 0)
         if WOOL in cost: cost[WOOL] = cost[WOOL] + big * ((np.hypot(X - t0[0], Y - t0[1]) > S * .62) | (head < .62))
@@ -99,7 +100,7 @@ class People:
         else: cost[HAIR] = cost[HAIR] + big * (Y > hc[1] + hr * .75); fm = (head < .55).astype(np.uint8)
         ids = list(cost); C = np.stack([cv2.GaussianBlur(np.minimum(cost[z], 6000).astype(np.float32), (0, 0), 1.6) for z in ids], -1); kind = np.array(ids, np.uint8)[C.argmin(-1)]; kind = cv2.medianBlur(kind, 7); bad = np.zeros((h, w), np.uint8)
         for z in ids:                                                                 # a print on a shirt or a mole is not a new kind of thing
-            n, lb, st, _ = cv2.connectedComponentsWithStats(((kind == z) & (al > .4)).astype(np.uint8)); bad |= np.isin(lb, 1 + np.nonzero(st[1:, 4] < (420 if z != HAIR else 160))[0]).astype(np.uint8)
+            n, lb, st, _ = cv2.connectedComponentsWithStats(((kind == z) & (al > .4)).astype(np.uint8)); bad |= np.isin(lb, 1 + np.nonzero(st[1:, 4] < (160 if z == HAIR else 1400 if z == TOP and JACKET in cost else 420))[0]).astype(np.uint8)
         if bad.any(): _, lb = cv2.distanceTransformWithLabels(cv2.dilate(bad, np.ones((3, 3), np.uint8)), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); z_ = cv2.dilate(bad, np.ones((3, 3), np.uint8)) == 0; lut = np.zeros(lb.max() + 1, np.uint8); lut[lb[z_]] = kind[z_]; kind = lut[lb]
         hr_ = (kind == HAIR) & (al > .5); dark = (hr_ & (lab[..., 0] < 38)).astype(np.float32); q = cv2.GaussianBlur(dark, (0, 0), 5) + 1e-3; hc_ = cv2.GaussianBlur(img * dark[..., None], (0, 0), 5) / q[..., None]
         k_ = cv2.GaussianBlur((hr_ * np.clip((lab[..., 0] - 40) / 16, 0, 1)).astype(np.float32), (0, 0), 2)[..., None] * np.clip(q * 12, 0, 1)[..., None]; img = img * (1 - k_) + hc_ * k_      # light from the wall in the curls

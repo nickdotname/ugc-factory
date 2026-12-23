@@ -104,7 +104,7 @@ def thread(r, pal):
         hh = int(R * 4.4); A = Art(int(R * 2.6), hh); c = R * 1.3; A.tape([(c - 10, hh), (c + R * .3, hh * .7), (c, c)], [R * .10, R * .13, R * .09], lf)
         for j in range(4): A.poly(leaf(c + R * .12, hh * (.62 + .1 * j), R * .95, R * .2, (-.6 if j % 2 else math.pi + .6)), lf if j % 2 else '8fc48a')
         flower(A, c, c, R * 1.15, col, moon, 8 + k % 3, .52, k * .3, c2); f = A.frame(6 + k); y_, x_ = np.mgrid[0:A.h, 0:A.w].astype(np.float32); fd = np.where(np.hypot(x_ - c, y_ - c) < R * 1.25, np.arctan2(y_ - c, x_ - c), .6); P.append(Piece(S.thread(f, 1.15, field=fd.astype(np.float32), long=1.3), (x, y + hh * .5 - c), d, sway(.08, 1, ph, 10)))
-    A = Art(900, 60); A.poly([(10, 30), (120, 19), (860, 16), (892, 30), (860, 44), (120, 41)], 'dfe4ea'); im = A.im * (.55 + .6 * np.exp(-((np.arange(60)[:, None] - 24) / 6.) ** 2))[..., None]; al = A.a.copy(); cv2.ellipse(al, (840, 30), (32, 6), 0, 0, 360, 0, -1); P.append(Piece((im, al), (0, 0), 1.35, lambda t, b: (540 + 700 * math.cos(b * math.pi / 4 + 2.4), 420 + 330 * math.sin(b * math.pi / 2 + 1.), -.5 + .5 * math.cos(b * math.pi / 4), .75)))
+    A = Art(900, 60); A.poly([(10, 30), (120, 19), (860, 16), (892, 30), (860, 44), (120, 41)], 'dfe4ea'); im = A.im * (.55 + .6 * np.exp(-((np.arange(60)[:, None] - 24) / 6.) ** 2))[..., None]; al = A.a.copy(); cv2.ellipse(al, (840, 30), (32, 6), 0, 0, 360, 0, -1); P.append(Piece((im, al), (0, 0), .45, lambda t, b: (540 + 700 * math.cos(b * math.pi / 4 + 2.4), 420 + 330 * math.sin(b * math.pi / 2 + 1.), -.5 + .5 * math.cos(b * math.pi / 4), .75)))
     return P
 
 
