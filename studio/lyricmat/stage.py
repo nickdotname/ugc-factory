@@ -171,8 +171,8 @@ class Stage:
             if sh.cam == 'shake': q += .035 * s.beat(t) * math.sin(t * 60)
         lift = s.mix(t, lambda sh, l: s.lift(sh, l)); lift += .55 * max(0., max(a.get('jump', 0) for a in s.cast(t)) - lift); return math.radians(yaw), math.radians(max(pit, -10)), max(3.7, dist) * (1 - .025 * s.beat(t)), ty + q + .85 * lift, math.radians(roll + 12 * q), fl, tz
     def ball(s, t):
-        o = s.mix(t, lambda sh, l: 1. if sh.ball else 0.); hop = abs(math.sin(math.pi * (t - s.beat0) / s.BEAT)) * .2
-        return dict(at=(.4 * math.sin(t * 1.3), 1.62 + hop + 0 * o, -3.0 + .3 * math.sin(t * 2), 1.62), roll=s.SPEED * t / 1.62, face=ry(.18 * math.sin(t * 1.4)) @ rz(.1 * math.sin(math.pi * t / s.BEAT)) @ rx(.12), eyes=(.7 * math.sin(t), -.55, 1., 0.))
+        hop = abs(math.sin(math.pi * (t - s.beat0) / s.BEAT)) * .2
+        w = lambda k: math.sin(2 * math.pi * k * t / s.DUR); return dict(at=(.4 * w(3), 1.62 + hop, -3.0 + .3 * w(5), 1.62), roll=s.SPEED * t / 1.62, face=ry(.18 * w(4)) @ rz(.1 * math.sin(math.pi * t / s.BEAT)) @ rx(.12), eyes=(.7 * math.sin(t), -.55, 1., 0.))
 
     # ---- the props ------------------------------------------------------------------------------------------------------------------------
     def ride_y(s, p, l):
