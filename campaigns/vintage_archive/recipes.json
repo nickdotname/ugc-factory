@@ -104,6 +104,18 @@
     "stand",
     "hits"
    ]
+  },
+  "places": {
+   "order": [
+    "phone first",
+    "car first",
+    "wall first"
+   ],
+   "ask": [
+    "where would you stay?",
+    "where did you hear it best?",
+    "which one is your life?"
+   ]
   }
  },
  "nightly": [
@@ -1642,6 +1654,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s03-s04_places_491472.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "places",
+   "seed": 491472,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 67.745,
+    "t1": 95.286,
+    "places": [
+     "wall",
+     "phone",
+     "water",
+     "car",
+     "buds",
+     "club",
+     "studio"
+    ]
+   },
+   "knobs": {
+    "order": "wall first",
+    "ask": "which one is your life?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
@@ -1692,6 +1744,18 @@
     "spot",
     "stand",
     "hits"
+   ]
+  },
+  "places": {
+   "order": [
+    "phone first",
+    "car first",
+    "wall first"
+   ],
+   "ask": [
+    "where would you stay?",
+    "where did you hear it best?",
+    "which one is your life?"
    ]
   }
  },
