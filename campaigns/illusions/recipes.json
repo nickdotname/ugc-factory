@@ -357,6 +357,23 @@
     "swirl",
     "scatter"
    ]
+  },
+  "turbine": {
+   "scene": [
+    "dusk",
+    "field",
+    "night",
+    "sea",
+    "snow"
+   ],
+   "rotor": [
+    "three",
+    "mill"
+   ],
+   "yaw": [
+    "56",
+    "62"
+   ]
   }
  },
  "nightly": [
@@ -7856,6 +7873,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_turbine_885812.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "turbine",
+   "seed": 885812,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "t0": 11.6,
+    "land": 11.97,
+    "steps": 18,
+    "swap": 6.03,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "field",
+    "rotor": "mill",
+    "yaw": "62",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
@@ -8325,6 +8377,23 @@
     "wave",
     "swirl",
     "scatter"
+   ]
+  },
+  "turbine": {
+   "scene": [
+    "dusk",
+    "field",
+    "night",
+    "sea",
+    "snow"
+   ],
+   "rotor": [
+    "three",
+    "mill"
+   ],
+   "yaw": [
+    "56",
+    "62"
    ]
   }
  }
