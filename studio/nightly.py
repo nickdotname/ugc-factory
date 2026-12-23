@@ -384,6 +384,7 @@ def style_menu(rec, style):
     if style == 'math': menu, odds = math_menu(menu, odds)         # every live topic of studio/math_topics.py, before its first render
     if style == 'spirit': menu, odds = spirit_menu(menu, odds)     # every spirit script, weighted by depth, before its first render
     if style == 'tripintro': menu = trip_menu(menu)                # every plot of every place
+    if style == 'held': menu = dict(menu, night=sorted(held_nights() - {(e.get('knobs') or {}).get('night') for e in rec.get('nightly', []) if e.get('style') == 'held'}))   # only the films not made yet
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     name = SUBJECT.get(style); w = (odds or {}).get(name) or {}
     if name in menu and any(w.get(o, 1) > 0 for o in menu[name]): menu = dict(menu, **{name: [o for o in menu[name] if w.get(o, 1) > 0]})   # a subject at 0 is not a fresh one
@@ -510,11 +511,14 @@ def lyricmat_shown(past):
     return [{k: (e.get('knobs') or {}).get(k) for k in ('verse', 'mat')} for e in past if e.get('style') == 'lyricmat']
 
 
+def held_nights():
+    """The nights of held_video.NIGHTS that are live (one marked `soon=True` waits until Dylan has seen a sample)."""
+    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: return set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
+
+
 def held_ok(slug, past):
     """`held` is Subway Maintenance only, and each night in held_video.NIGHTS is one film: nothing once every one has been made."""
-    if slug != 'subway-maintenance': return False
-    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: nights = set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
-    return bool(nights - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
+    return slug == 'subway-maintenance' and bool(held_nights() - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
 
 
 def penletter_ok(slug, past):
