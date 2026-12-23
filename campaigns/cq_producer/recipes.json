@@ -24233,6 +24233,91 @@
    },
    "lyrics_proven": true,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s02_sides_445122.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "sides",
+   "seed": 445122,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     46.6,
+     72.17
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.3,
+     "bass": 7.3
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "foamroom",
+    "palette": "violet",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -24357,7 +24442,10 @@
     "stage",
     "avocado",
     "disco",
-    "harvest"
+    "harvest",
+    "lamp",
+    "rose",
+    "violet"
    ],
    "egg": [
     "right",
@@ -24524,9 +24612,9 @@
     "sprouts"
    ],
    "palette": [
-    "dusk",
-    "neon",
-    "stage"
+    "lamp",
+    "rose",
+    "violet"
    ],
    "egg": [
     "right",
