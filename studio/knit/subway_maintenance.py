@@ -9,7 +9,14 @@ from wool import Cam as Lens
 
 T0, T1 = 54.55, 67.90
 BACK = 1.32                                                                                                         # the lens stands this much further off than the scenes say
-def Cam(eye, at, fov=34, roll=0.): e, a = np.array(eye, float), np.array(at, float); return Lens(a + (e - a) * BACK, a, fov, roll)
+class Slid(Lens):
+    """In a whip the lens runs on along the yarn, and the words stay behind with their scene."""
+    pan = (0, 0)
+    def at_px(self, x, y, d): return Lens.at_px(self, x - self.pan[0], y + self.pan[1], d)
+def Cam(eye, at, fov=34, roll=0.):
+    e, a = np.array(eye, float), np.array(at, float); e = a + (e - a) * BACK; c = Slid(e, a, fov, roll)
+    if Slid.pan != (0, 0): k = c.px(float(np.linalg.norm(e - a))); o = c.r * Slid.pan[0] * k + c.u * Slid.pan[1] * k; c = Slid(e + o, a + o, fov, roll)
+    return c
 SUNG = "walk to the uber talk about the next day got a full platter yeah im eating from the best plate im the meme show yeah i show up to the set late take your girl home im just tryna get laid yeah im harking out enough im down in the dump so im simply bluffing".split()
 _W = []
 CUTS = ((2.44, 'whip', 1, 0), (3.45, 'knit', 0, -1), (4.99, 'slurp', 0, 0), (5.93, 'knit', 1, 0), (7.41, 'whip', 1, 0), (8.35, 'iris', 0, 0), (9.84, 'knit', 0, 1), (11.36, 'whip', 0, -1))
@@ -179,10 +186,10 @@ def dinner(s, t, q):
     for i in range(nb * 7): a = bites[i // 7]; u = q - a; an = i * 2.4; s.draw(ball(.06 + .02 * (i % 3), n=10, m=7), T(.2 * math.cos(an) + 2.2 * u * math.cos(an), 2.0 + 1.8 * u * (1 + math.sin(an)) - 6 * u * u, 1.2 + u * 1.5), kind=FELT, tint=('#f4ead6', '#3f6f9a')[i % 2], fuzz=(200., .06))
     b = back(ramp(q, w(18) - .06, w(18) + .12))
     if b > 0:
-        RM = T(.62, 3.0, 1.0) @ R(0, 0, -.12 + .1 * math.sin(q * 11)) @ S(b * .95)
+        RM = T(.78, 2.52 - .12 * k, 1.0) @ R(0, 0, -.12 + .1 * math.sin(q * 11)) @ S(b * .95)
         for j in (-1, 1): s.draw(once('ribbon', lambda: pillow([(-.13, 0), (.13, 0), (.16, -.95), (0, -.8), (-.16, -.95)], .03, .05)), RM @ T(j * .17, -.25, -.06) @ R(0, 0, j * .22), kind=FELT, tint='#2b4a66')
         s.draw(once('ros', lambda: pillow(star(.62, 14, .84), .08, .1)), RM, kind=FELT, tint=RED); s.draw(once('ros2', lambda: pillow(oval(0, 0, .46, .46), .08, .1)), RM @ T(0, 0, .07), kind=FELT, tint=GOLD); plush(s, 'BEST', RM @ T(0, -.14, .2), q, 0., .33, SATIN, '#5a1f2a', drop=0, puff=.12)
-    plush(s, 'PLATE', T(*cam.at_px(495, 1500, 4.4)) @ cam.face(), q, [w(19) - .06 + .03 * i for i in range(5)], 215 * cam.px(4.4), col=('#3f6f9a', CREAM), seam='#5a1f2a', drop=.9); cap(s, cam, t, 13, 15, 310, 100); cap(s, cam, t, 15, 18, 430, 100); _AT['mouth'] = cam.to_px((H @ np.array([0, -.27, HR, 1]))[:3]); return cam, dict(points=(((2, 4, 3), (1., .55, .25), 4.),))
+    plush(s, 'PLATE', T(*cam.at_px(495, 1500, 4.4)) @ cam.face(), q, [w(19) - .06 + .03 * i for i in range(5)], 185 * cam.px(4.4), col=('#3f6f9a', CREAM), seam='#5a1f2a', drop=.9); cap(s, cam, t, 13, 15, 310, 100); cap(s, cam, t, 15, 18, 430, 100); _AT['mouth'] = cam.to_px((H @ np.array([0, -.27, HR, 1]))[:3]); return cam, dict(points=(((2, 4, 3), (1., .55, .25), 4.),))
 
 
 def telly(s, t, q):
@@ -363,10 +370,8 @@ def _front(s, cam, kind, k, nx, ny, at):
 
 
 def _pic(st, i, t, extra=None, pan=(0, 0), mo=(0, 0)):
-    q = math.floor(t * 15 + .01) / 15; cam, L_ = SCENES[i](st, t, q)                                               # people move fifteen times a second, the lens thirty
+    Slid.pan = pan; q = math.floor(t * 15 + .01) / 15; cam, L_ = SCENES[i](st, t, q)                                               # people move fifteen times a second, the lens thirty
     if extra: extra(cam)
-    if pan != (0, 0):
-        d = float(np.linalg.norm(cam.at - cam.eye)); o = cam.r * pan[0] * cam.px(d) + cam.u * pan[1] * cam.px(d); cam = Lens(cam.eye + o, cam.at + o, math.degrees(cam.fov), roll=math.atan2(cam.r[1], math.hypot(cam.r[0], cam.r[2])))
     return st.shoot(cam, L_, t, motion=mo)
 
 
@@ -375,7 +380,7 @@ def shoot(st, t):
     for j, (c, kind, nx, ny) in enumerate(CUTS):
         if kind == 'whip' and abs(t - c) < .13:
             u = (t - c) / .13; k = (1 - abs(u)) ** 2.; a = 1500 * k * (-1 if u >= 0 else 1); v = 150 * (1 - abs(u))
-            def ex(cam, sgn=a): pts = [cam.at_px(-700 + 480 * m + (sgn * nx), 1420 + 60 * math.sin(m * 1.7), 2.) if nx else cam.at_px(890 + 60 * math.sin(m * 1.7), -900 + 540 * m - sgn * ny, 2.) for m in range(8)]; yarn(st, pts, 40 * cam.px(2.)) if abs(u) < .8 else None
+            def ex(cam, sgn=a): P_ = lambda *a_: Lens.at_px(cam, *a_); pts = [P_(-700 + 480 * m + (sgn * nx), 1420 + 60 * math.sin(m * 1.7), 2.) if nx else P_(890 + 60 * math.sin(m * 1.7), -900 + 540 * m - sgn * ny, 2.) for m in range(8)]; yarn(st, pts, 40 * cam.px(2.)) if abs(u) < .8 else None
             return _pic(st, i, t, ex, (a * nx, a * ny), (v * nx, v * ny))
         du = dict(knit=.30, slurp=.26, iris=.26).get(kind, 0.); k = (t - c + du / 2) / max(du, .01)
         if du and 0 <= k < 1:

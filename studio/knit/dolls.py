@@ -182,7 +182,7 @@ def snow(s, cam, t, n=26, z=(-1.2, 2.6), size=(.04, .1), speed=1.3, seed=0, wind
 
 def wall(s, cam, chart, z=-2.4, g=.17, y0=None, dz=None, rows=None):
     """The world's back cloth, stitch by stitch: chart(col, row) -> linear rgb. Only what the lens sees is knitted."""
-    c = [cam.at_px(x, y, 1.) - cam.eye for x in (-60, W + 60) for y in (-60, H + 60)]; P = np.array([cam.eye + q * ((z - cam.eye[2]) / q[2]) for q in c if q[2] < -1e-3]); a, b = P.min(0), P.max(0); X, Y = np.meshgrid(np.arange(math.floor(a[0] / g) - 1, math.ceil(b[0] / g) + 2), np.arange(math.floor(a[1] / (g * .92)) - 1, math.ceil(b[1] / (g * .92)) + 2)); X, Y = X.ravel(), Y.ravel()
+    c = [Cam.at_px(cam, x, y, 1.) - cam.eye for x in (-60, W + 60) for y in (-60, H + 60)]; P = np.array([cam.eye + q * ((z - cam.eye[2]) / q[2]) for q in c if q[2] < -1e-3]); a, b = P.min(0), P.max(0); X, Y = np.meshgrid(np.arange(math.floor(a[0] / g) - 1, math.ceil(b[0] / g) + 2), np.arange(math.floor(a[1] / (g * .92)) - 1, math.ceil(b[1] / (g * .92)) + 2)); X, Y = X.ravel(), Y.ravel()
     if rows is not None: k = rows(X, Y); X, Y = X[k], Y[k]
     col = chart(X, Y); j = np.sin(X * 12.9 + Y * 78.2) * 43758.5; j = j - np.floor(j); pos = np.stack([X * g, Y * g * .92, np.full(len(X), z) + (0 if dz is None else dz(X, Y))], 1); s.wall(pos, np.full(len(X), g), col * (.86 + .24 * j)[:, None], ang=(j - .5) * .09)
     s.draw(once(('cloth',), lambda: surf(np.stack([*np.meshgrid(np.linspace(-14, 14, 3), np.linspace(-14, 14, 3), indexing='xy'), np.zeros((3, 3))], -1), np.zeros((3, 3, 2)))), T(cam.at[0], cam.at[1], z - .12), kind=FELT, tint=tuple(col.mean(0) * .35), fuzz=(), shadow=False)
