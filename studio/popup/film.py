@@ -15,7 +15,7 @@ from popup.press import cut, word
 from popup.stage import Spread, T, R, S, mat, cl, ease, io, spring, path, W, H
 
 T0, T1, FPS = 77.60, 92.20, 30; DUR = T1 - T0
-TURN = [(3.24, 3.66), (6.08, 6.46), (8.16, 8.56), (9.06, 9.46), (10.66, 11.04)]
+TURN = [(3.24, 3.66), (6.08, 6.46), (8.24, 8.62), (9.06, 9.46), (10.66, 11.04)]
 _C = {}
 
 
@@ -173,7 +173,7 @@ def Cc(t):
     tap = 12 * math.sin(t * 14) if t < 7.6 else 0; G = sp.at(-1.08, .28); up = ease(t, 7.55, 7.8); figure(o, G, 'jacket', 'smug' if t < 7.6 else 'sweat', 'mortar', 25 + 90 * up, 112 + tap + 10 * up, 'open', 'fist', 5 * math.sin(t * 6), .92)
     s.add(K('stick', Z.stick), G @ S(.92) @ T(.225, .885, .06) @ R('z', 112 + tap + 10 * up) @ T(0, -.50, .03) @ R('z', 18), noshadow=True)
     for k, (x, on) in enumerate(((-.48, 7.67), (.10, 7.87), (.68, 8.07))):                        # desks: a box each, and a lid
-        dn = 1 - ease(t, s.close - .10, s.close + .06); y = -.62 - .10 * (k == 1); lift = spring(t, on - .08, 3.2, .2) * dn; sid = s.side; F = s.up(x, y - .20, 0, dn * ease(s.open, .7, 1.), sid) @ S(.76)
+        dn = 1 - ease(t, s.close + .02, s.close + .20); y = -.62 - .10 * (k == 1); lift = spring(t, on - .11, 3.8, .24) * dn; sid = s.side; F = s.up(x, y - .20, 0, dn * ease(s.open, .7, 1.), sid) @ S(.76)
         s.add(K('desk_front', Z.desk_front), F); s.add(K('desk_top', Z.desk_top), F @ T(0, .42 * 1, -.01) @ R('x', -90)); LM = F @ T(0, .435, -.36) @ R('x', 90 * (1 - min(lift, 1.12))); s.add(K('desk_lid', Z.desk_lid, th=.045), LM); s.add(K('desk_top', Z.desk_top), LM @ T(0, .06, -.036) @ R('y', 180))
     return s
 
