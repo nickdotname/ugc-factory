@@ -27,7 +27,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-const S = (__SPEC__).spec, W = 1080, H = 1920, SC = S.scale || .7, N = S.n, BAR = S.bar, TAU = Math.PI * 2;
+const S = (__SPEC__).spec, W = 1080, H = 1920, SC = S.scale || .75, N = S.n, BAR = S.bar, TAU = Math.PI * 2;
 let seed = S.seed || 7;
 const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const rr = (a, b) => a + rnd() * (b - a), clamp = (x, a, b) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
@@ -60,7 +60,8 @@ const B = []; { const rest = S.builds.filter((b) => !b.q).sort((a, b) => b.hits.
   // the last stretch of the road first (the busiest of the tracks nobody can place), then the quarters: a quarter's own
   // tracks stand on the outside of the bend, where the camera sees their fronts, and a bare inner side is filled up
   const a9 = ARC + .10, m = Math.min(rest.length, 9), end = rest.splice(0, m); end.forEach((b, k) => { const out = k % 3 !== 2, c = out ? Math.floor(k / 3) * 2 + k % 3 : Math.floor(k / 3), nOut = m - Math.floor(m / 3), nIn = Math.floor(m / 3); put(b, a9 + (c + .5) / (out ? nOut : nIn) * (TAU - ARC - .16), out ? R + 11.2 : R - 10.6, 9, 8.8); });
-  S.stages.forEach((s, i) => { const list = S.builds.filter((b) => b.q === s.q).sort((a, b) => b.hits.length - a.hits.length), a0 = angleOfBar(s.bar) + .05, a1 = angleOfBar(ends[i]) + .05, nOut = Math.min(list.length, Math.max(4, Math.ceil(list.length * .55))), outer = [], inner = []; list.forEach((b, k) => (outer.length < nOut && (k % 2 === 0 || list.length - k <= nOut - outer.length) ? outer : inner).push(b));
+  S.stages.forEach((s, i) => { const list = S.builds.filter((b) => b.q === s.q).sort((a, b) => b.hits.length - a.hits.length), a0 = angleOfBar(s.bar) + .05, a1 = angleOfBar(ends[i]) + .05, nOut = Math.min(list.length, Math.max(4, Math.ceil(list.length * .55))), outer = [], inner = []; list.forEach((b, k) => (k < nOut ? outer : inner).push(b));
+    for (let k = 1; k < outer.length - 1; k += 2) { const x = outer[k]; outer[k] = outer[outer.length - 1 - (k >> 1)]; outer[outer.length - 1 - (k >> 1)] = x; }      // busy and quiet ones mixed along the street
     while (inner.length < 3 && rest.length) inner.push(rest.shift()); while (outer.length < 4 && rest.length) outer.push(rest.shift());
     for (const [row, out] of [[outer, 1], [inner, 0]]) row.forEach((b, k) => { const rad = out ? R + 11.2 : R - 10.6, room = (a1 - a0) / row.length * (out ? R + 6.5 : R - 15); put(b, a0 + (k + .5) / row.length * (a1 - a0), rad, clamp(room * .86, 4.2, out ? 11.5 : 8.5), out ? 9.5 : 8.5); }); });
   const back2 = rest.length; for (let k = 0; k < back2; k++) put(rest.shift(), (k + .5) / back2 * TAU, R + 26 + (k % 3) * 3.4, 9.6, 9); }
@@ -86,14 +87,14 @@ function facades(mirror) {
         float y = vP.y, H = vSize.y; vec3 n = vWN; float sideL = .55 + .45 * dot(normalize(vec3(.5, .35, .8)), n);
         vec3 wall = uWall * (.30 + .5 * sideL) * mix(.65, 1.15, clamp(y / 26., 0., 1.)); vec3 c = wall; float id = vInfo.x, fh = vInfo.y, on = vInfo.z;
         // power: the whole city for a bar, a cut, then each building from the ground up on the bar line its part comes in
-        float cut = 1. - smoothstep(FULL - .01, FULL + .07, uB), rise = clamp((uB - on) * 3.2, 0., 1.) * 1.15, live = max(cut, step(on, uB + 1e-4) * smoothstep(0., .06, rise - y / H)); float edge = step(on, uB) * exp(-abs(rise * H - y) * .7) * (1. - smoothstep(.34, .42, uB - on)) * step(FULL, uB);
+        float cut = 1. - smoothstep(FULL - .01, FULL + .07, uB), rise = clamp((uB - on) * 3.2, 0., 1.) * 1.15, live = max(cut, step(on, uB + 1e-4) * smoothstep(0., .06, rise - y / H)); c += vCol * live * .055 * (1. - .6 * clamp(y / H, 0., 1.)); float edge = step(on, uB) * exp(-abs(rise * H - y) * .7) * (1. - smoothstep(.34, .42, uB - on)) * step(FULL, uB);
         if (abs(vN.y) < .5) {
           bool zf = abs(vN.z) > .5; float wide = zf ? vSize.x : vSize.z, x = (zf ? vP.x : vP.z) + wide * .5; float mx = .55, u = (x - mx) / (wide - 2. * mx) * 16., v = (y - POD) / fh; vec2 fw = vec2(fwidth(u), fwidth(v));
           if (u > 0. && u < 16. && v > 0. && v < NB) {
             vec2 id2 = floor(vec2(u, v)), g = fract(vec2(u, v)); vec4 d = texture2D(uHits, vec2((id2.x + .5) / 16., (id * NB + id2.y + .5) / ROWS));
             float pane = box(g, vec2(.10, .20), vec2(.90, .86), fw * .6 + .01); float line = 1. - smoothstep(.0, .06 + fw.y, abs(g.y - .04)); c = mix(c, wall * .62, line * .8);
             if (d.x >= 0.) { float dt = uT - d.x, was = step(0., dt), full = 1. - step(FULL, uB), lit = max(was, full) * live, fl = was * exp(-max(dt, 0.) * 6.5) * live; vec3 warm = mix(vCol, vec3(1.), .16);
-              c = mix(c, uWall * .34 + vCol * (.05 + .20 * live), pane); c += pane * warm * (lit * (.55 + .30 * d.y) + fl * (1.7 + 2.0 * d.y) + live * vHot * .32); c += (1. - pane) * vCol * fl * .30; }
+              c = mix(c, uWall * .34 + vCol * (.05 + .36 * live), pane); c += pane * warm * (lit * (.55 + .30 * d.y) + fl * (1.7 + 2.0 * d.y) + live * vHot * .32); c += (1. - pane) * vCol * fl * .30; }
             else c = mix(c, wall * .80, pane * .55);
             float now = step(FULL, uB) * live * (1. - smoothstep(.0, .5, abs(v - floor(uB) - .5) - .42)); c += vCol * (now * (.10 + .35 * vHot) + live * vHot * .10);
           }
@@ -157,18 +158,18 @@ function sign(text, col, cw, ch, o = {}) { const c = document.createElement('can
   let s = ch * (o.two ? .50 : .56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${s}px Montserrat`; const mw = g.measureText(text).width; if (mw > cw - ch * .5) { s *= (cw - ch * .5) / mw; g.font = `800 ${s}px Montserrat`; } g.fillStyle = '#fff'; g.shadowColor = col; g.shadowBlur = ch * .16; const y = o.two ? ch * .42 : ch * .53; g.fillText(text, cw / 2, y); g.fillText(text, cw / 2, y); if (o.two) { g.font = `600 ${ch * .19}px Poppins`; g.fillStyle = col; g.shadowBlur = 0; g.fillText(o.two, cw / 2, ch * .77); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const hex = (c) => '#' + c.getHexString();
-B.forEach((b) => { const front = Math.abs(b.r - R) < 14, inn = b.r < R, ln = clamp(b.name.length * .5, 2.9, 4.4), m = new THREE.Mesh(new THREE.PlaneGeometry(ln, 1.25), new THREE.MeshBasicMaterial({ map: sign(b.name, hex(b.c), Math.round(ln * 82), 104), transparent: true, side: THREE.DoubleSide, toneMapped: false })); b.sign = m; m.visible = front;
+B.forEach((b) => { const front = Math.abs(b.r - R) < 14, inn = b.r < R, ln = clamp(b.name.length * .5, 2.9, 4.4), m = new THREE.Mesh(new THREE.PlaneGeometry(ln, 1.25), new THREE.MeshBasicMaterial({ map: sign(b.name, hex(b.c), Math.round(ln * 82), 104), transparent: true, toneMapped: false })); b.sign = m; m.visible = front;
   const a = b.a - b.wid * .5 / b.r * .92, rad = inn ? R - 6.3 + ln / 2 : R + 6.4 - ln / 2; const p = P(rad, a, 6.2 + (Math.round(b.a * 50) % 3) * 1.6); m.position.copy(p); const t = tangent(b.a); m.lookAt(p.x - t.x, p.y, p.z - t.z); scene.add(m); });
-const gates = [...S.stages.map((s) => ({ b: s.bar, t: s.q, two: `${s.n} TRACK${s.n > 1 ? 'S' : ''}`, c: QC(s.q) })), { b: AB, t: 'EVERYTHING', two: `${S.tracks} TRACKS`, c: C(0xffffff) }].map((g) => { const a = angleOfBar(g.b), G = new THREE.Group(), t = tangent(a), p = P(R, a), mat = new THREE.MeshBasicMaterial({ color: g.c.clone(), toneMapped: false }); G.position.copy(p); G.lookAt(p.x - t.x, 0, p.z - t.z);
+const gates = [...S.stages.map((s) => ({ b: s.bar, t: s.q, two: `${s.n} TRACK${s.n > 1 ? 'S' : ''}`, c: QC(s.q) })), { b: AB, t: 'EVERYTHING', two: `${S.tracks} TRACKS`, c: C(0xb4bdf0) }].map((g) => { const a = angleOfBar(g.b), G = new THREE.Group(), t = tangent(a), p = P(R, a), mat = new THREE.MeshBasicMaterial({ color: g.c.clone(), toneMapped: false }); G.position.copy(p); G.lookAt(p.x - t.x, 0, p.z - t.z);
   for (const s of [-1, 1]) for (const k of [0, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(k ? .16 : .5, 13.2, k ? .16 : .5), k ? mat : new THREE.MeshBasicMaterial({ color: 0x11142a })); m.position.set(s * (5.7 - k * .42), 6.6, k * .1); G.add(m); } const bar = new THREE.Mesh(new THREE.BoxGeometry(11.4, .18, .2), mat); bar.position.set(0, 8.6, .1); G.add(bar); const top = bar.clone(); top.position.y = 13.1; G.add(top);
-  const pl = new THREE.Mesh(new THREE.PlaneGeometry(10.8, 4.1), new THREE.MeshBasicMaterial({ map: sign(g.t, hex(g.c), 1080, 410, { two: g.two }), transparent: true, side: THREE.DoubleSide, toneMapped: false })); pl.position.set(0, 10.85, .12); G.add(pl); scene.add(G); return Object.assign(g, { G, mat, pl, a }); });
+  const pl = new THREE.Mesh(new THREE.PlaneGeometry(10.8, 4.1), new THREE.MeshBasicMaterial({ map: sign(g.t, hex(g.c), 1080, 410, { two: g.two }), transparent: true, toneMapped: false })); pl.position.set(0, 10.85, .12); G.add(pl); scene.add(G); return Object.assign(g, { G, mat, pl, a }); });
 
 // the voice: a mast in the middle of the ring, its light as bright as the voice is loud, the sung words over it one at a time
 const mastC = C(0xffffff), mast = new THREE.Mesh(new THREE.CylinderGeometry(.25, 2.2, 34, 6), new THREE.MeshBasicMaterial({ color: C(SKY.wall).multiplyScalar(.6) })); mast.position.y = 17; scene.add(mast);
 const ringsM = [0, 1, 2, 3, 4, 5].map((i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(2.3 - i * .28, .13, 6, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false })); m.rotation.x = Math.PI / 2; m.position.y = 6 + i * 5; scene.add(m); return m; });
 const beamG = new THREE.CylinderGeometry(7, .5, 90, 24, 1, true), beam = new THREE.Mesh(beamG, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { k: { value: 0 }, c: { value: QC('') } }, vertexShader: 'varying vec2 u; void main(){ u = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform float k; uniform vec3 c; varying vec2 u; void main(){ gl_FragColor = vec4(c * k * pow(clamp(1. - u.y, 0., 1.), 1.6) * .34, 1.); }' })); beam.position.y = 34 + 45; scene.add(beam);
 const wordCache = {}; function wordTex(t) { if (wordCache[t]) return wordCache[t]; const c = document.createElement('canvas'); c.width = 1024; c.height = 300; const g = c.getContext('2d'); let s = 230; g.font = `800 ${s}px Montserrat`; const mw = g.measureText(t).width; if (mw > 940) { s *= 940 / mw; g.font = `800 ${s}px Montserrat`; } g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; g.lineWidth = s * .13; g.strokeStyle = 'rgba(8,6,26,.92)'; g.strokeText(t, 512, 150); g.fillStyle = '#fff'; g.fillText(t, 512, 150); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; return wordCache[t] = x; }
-const word = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, map: wordTex(' ') })); word.material.color.setScalar(.72); word.renderOrder = 9; scene.add(word);
+const word = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false, map: wordTex(' ') })); word.material.color.setScalar(.80); word.renderOrder = 9; scene.add(word);
 
 // ---------------------------------------------------------------- the camera: down out of the sky, a lap of the road, back up to where it began
 const AIR0 = -.62, span = (TAU + AIR0 - ARC), airA = (b) => b < F ? AIR0 + (0 - AIR0) * soft(0, F, b) * .0 + (-AIR0) * Math.pow(b / F, 1.6) : ARC + span * (() => { const u = (b - AB) / (NB - AB); return u * .55 + .45 * (1 - Math.pow(1 - u, 1.6)); })();
@@ -176,7 +177,7 @@ function cam(b) {
   const drive = b >= F && b < AB, a = drive ? angleOfBar(b) : airA(b); 
   const sway = Math.sin(b * Math.PI * .5) * 1.9 * (drive ? smooth(0, .4, b - F) * smooth(0, .4, AB - b) : 0), hgt = 4.6 + 1.9 * Math.sin((b - F) * Math.PI * .5 - .7) * (drive ? smooth(0, .4, b - F) * smooth(0, .4, AB - b) : 0);
   const near = P(R + sway, a, hgt), ahead = .43, look0 = P(R + sway * .2 - 1.2, a + ahead, hgt + 3.1);
-  const k = b < F ? 1 - soft(0, F * .62, b) : soft(AB + .95, AB + 2.35, b), hi = b < F ? 1 - soft(.08 * F, F * .97, b) : soft(AB + .2, AB + 1.9, b), rad = lerp(R + sway, 62, k), p = P(rad, a, lerp(hgt, 94, hi));
+  const k = b < F ? 1 - soft(0, F * .62, b) : soft(AB + .95, AB + 2.35, b), hi = b < F ? 1 - soft(.06 * F, F * .84, b) : soft(AB + .2, AB + 1.9, b), rad = lerp(R + sway, 62, k), p = P(rad, a, lerp(hgt, 94, hi));
   const l = look0.clone().lerp(V(0, 4, 0), soft(0, 1, clamp(hi * 1.2, 0, 1)));
   const bank = drive ? -.055 * DIR - .05 * DIR * Math.cos(b * Math.PI * .5) : -.05 * DIR * (1 - hi); return { p, l, bank, up: hi, a, fov: lerp(74, 63, hi) };
 }
@@ -184,7 +185,7 @@ const WORDS = S.words || [], TIPS = ['every window is a hit', 'every floor is a 
 function renderAt(t) {
   t = clamp(t, 0, S.dur - 1e-3); const f = clamp(Math.round(t * 30), 0, N - 1), b = t / BAR, k = S.kick[f] || 0; U.uT.value = t; U.uB.value = b; const heardKick = (b < F || b >= S.stages[0].bar) ? k : 0; U.uKick.value = heardKick;
   const hot = [], jump = []; B.forEach((x) => { const live = b < F || b >= x.on; let last = -1; for (const q of x.times) { if (q <= t + .004) last = q; else break; } const e = live && last >= 0 ? Math.exp(-(t - last) * 9) * (.45 + .55 * (x.str[last] || 0)) : 0; hot.push(e); jump.push((/kick|snare|drums|bass/.test(x.role) ? 1 : .5) * e); x.sign.material.color.setScalar(live ? .82 + .5 * e : .34); }); draw1(hot, jump); draw2(hot, jump); shafts(hot);
-  const c = cam(b), sh = heardKick * .1 * (1 - c.up); camera.position.copy(c.p); camera.position.y += sh; camera.fov = c.fov - 2.2 * heardKick * (1 - c.up) - .8 * heardKick; camera.up.set(0, 1, 0); camera.lookAt(c.l); camera.rotateZ(c.bank); camera.updateProjectionMatrix(); if (flakes) flakes.material.uniforms.cp.value.copy(camera.position);
+  const c = cam(b), sh = heardKick * .1 * (1 - c.up); camera.position.copy(c.p); camera.position.y += sh; camera.fov = c.fov - 2.2 * heardKick * (1 - c.up) - 1.6 * heardKick; camera.up.set(0, 1, 0); camera.lookAt(c.l); camera.rotateZ(c.bank); camera.updateProjectionMatrix(); if (flakes) flakes.material.uniforms.cp.value.copy(camera.position);
   U.uFogD.value = lerp(.0105, .0022, c.up); cars.draw(t, c.a, 1 - c.up);
   gates.forEach((g) => { const d = b - g.b, pass = d >= 0 ? Math.exp(-d * 5) : 0, on = b < F ? .8 : d > -1.6 ? 1 : .35; g.mat.color.copy(g.c).multiplyScalar(on * (.9 + 2.2 * pass)); g.pl.material.color.setScalar(on * (.95 + .8 * pass)); });
   const vo = (b < F || b >= AB) ? S.voice[f] || 0 : 0; beam.material.uniforms.k.value = .15 + 1.25 * vo; ringsM.forEach((m, i) => m.material.color.copy(QC('')).multiplyScalar(vo > i / 6 ? .5 + 1.3 * vo : .10));
