@@ -44,6 +44,8 @@ jobs:
             CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
             D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); ls "$D" | head -60
             montage $(ls "$D"/frame-*.png | sort -V) -resize 400x -tile 6x -geometry +4+4 -quality 88 "out/$STORY-stills.jpg"
+          elif [ "$MODE" = sound ]; then
+            timeout 900 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY-sound.m4a" --sound 2>&1 | tail -20
           else
             [ "$MODE" = preview ] && export CQ_BLOX_SCALE=.35
             timeout 6000 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY.mp4" 2>&1 | tail -30

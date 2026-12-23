@@ -136,8 +136,9 @@ def main():
         if ts == 'auto': ts = ','.join('%.2f' % (x['t0'] + (x['t1'] - x['t0']) * .62) for x in sp['shots'])
         r = subprocess.run([sys.executable, builder, sj, '--snap', ts], env=env, capture_output=True, text=True)
         print(r.stdout[-900:], r.stderr[-1500:]); print('snaps in', sj[:-5] + '.snaps', 'dur', sp['dur'], [(s['do'], s['t0'], s['t1']) for s in sp['shots']]); return
-    r = subprocess.run([sys.executable, builder, sj], env=env, capture_output=True, text=True)
-    if not os.path.exists(vid): sys.exit('townlaw scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
+    sound = '--sound' in sys.argv                    # the voices, the song and the effects, no picture: is it on the record?
+    r = None if sound else subprocess.run([sys.executable, builder, sj], env=env, capture_output=True, text=True)
+    if not sound and not os.path.exists(vid): sys.exit('townlaw scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
     import sfx
     wav = os.path.join(tmp, 'song.wav'); quiet = ''.join(",volume='if(between(t,%.2f,%.2f),.45,1)':eval=frame" % q for q in hush)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % sp['dur'], '-i', os.path.join(song_dir, 'master.ogg'), '-af', 'afade=t=in:d=0.03' + quiet, wav], check=True)
@@ -148,6 +149,8 @@ def main():
         audio = voice.mix(wav, vs, os.path.join(tmp, 'mix.m4a'), duck_db=st.get('duck', -13.0), stems=voice.stems_of(song_dir), t0=t0)
     audio = sfx.lay(audio, sfx.track(sounds, sp['dur'], os.path.join(tmp, 'sfx.wav')), os.path.join(tmp, 'laid.wav'), db=-9)
     audio = sfx.master(audio, os.path.join(tmp, 'master.m4a'))
+    if sound:
+        shutil.copy(audio, out); json.dump(dict(sp, sounds=sounds), open(out[:-4] + '.json', 'w'), ensure_ascii=False); shutil.rmtree(tmp, ignore_errors=True); return print('done', out)
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-preset', 'medium', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
