@@ -73,7 +73,7 @@ class Words:
                 k *= 1 + .05 * beat * p['big']
                 if e: w = e / .12; r += 40 * w * (-1) ** n; k *= max(.02, 1 - w * w)          # they come up from below and shrink away on the spot: the credit above stays clear
                 h, w_ = p['im'].shape; k = min(k, (s.CW - 120) / (w_ - 40)); x = min(max(x, 60 - s.PX + (w_ - 40) * k / 2), s.CW - s.PX - 60 - (w_ - 40) * k / 2); x += s.PX; y += s.PY; M = cv2.getRotationMatrix2D((w_ / 2, h / 2), r, k); M[0, 2] += x - w_ / 2; M[1, 2] += y - h / 2; wa = cv2.warpAffine(p['im'], M, (s.CW, s.CH), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR); np.maximum(m, wa, out=m); g[wa > 40] = 255 if p['big'] else 90; any_ = True
-        if not any_: return None
+        if not any_ or m.max() < 128: return None
         b = (m > 127).astype(np.uint8); fr = m.astype(np.float32) / 255 - .5; d = cv2.distanceTransform(1 - b, cv2.DIST_L2, 5) - cv2.distanceTransform(b, cv2.DIST_L2, 5); d = np.where(np.abs(d) <= 1.01, -fr, d - np.sign(d) * .5); d = cv2.GaussianBlur(d, (0, 0), 1.1); g = cv2.dilate(g, np.ones((25, 25), np.uint8))
         return np.stack([d, g / 255.], -1).astype('f4')
 

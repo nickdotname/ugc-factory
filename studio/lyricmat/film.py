@@ -35,7 +35,7 @@ class Words(F.Words):
                 if way == 'pop': k *= 1 + .34 * u * u; y += 80 * u * u; r += 9 * u * sg
                 elif way == 'slam': k *= 1 + 1.3 * u * u; r += 14 * u * sg
                 elif way == 'side': x += sg * 520 * u * u; r += 22 * u * sg
-                else: y -= 300 * u * u; r -= 12 * u * sg
+                else: y -= 150 * u * u; r -= 12 * u * sg
                 k *= 1 + .05 * beat * p['big']; f = p['fx']; b = a - .16
                 if f and b > 0:
                     v = min(1, b / .5); v = v * v * (3 - 2 * v)
@@ -53,7 +53,7 @@ class Words(F.Words):
                 h, w_ = p['im'].shape; k = min(k, (s.CW - 120) / (w_ - 40)); lo = 60 - s.PX + (w_ - 40) * k / 2; x = min(max(x, lo), s.CW - 2 * s.PX - lo); x += s.PX; y += s.PY
                 if y > s.CH + 200: continue
                 M = cv2.getRotationMatrix2D((w_ / 2, h / 2), r, k); M[0, 2] += x - w_ / 2; M[1, 2] += y - h / 2; wa = cv2.warpAffine(p['im'], M, (s.CW, s.CH), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR); np.maximum(m, wa, out=m); g[wa > 40] = 255 if p['big'] else 90; hit = True
-        if not hit: return None
+        if not hit or m.max() < 128: return None                          # a word shrunk to nothing has no edge to measure from: the whole card would fill
         b = (m > 127).astype(np.uint8); fr = m.astype(np.float32) / 255 - .5; d = cv2.distanceTransform(1 - b, cv2.DIST_L2, 5) - cv2.distanceTransform(b, cv2.DIST_L2, 5); d = np.where(np.abs(d) <= 1.01, -fr, d - np.sign(d) * .5); d = cv2.GaussianBlur(d, (0, 0), 1.1); g = cv2.dilate(g, np.ones((25, 25), np.uint8))
         return np.stack([d, g / 255.], -1).astype('f4')
 
