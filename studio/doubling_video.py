@@ -17,7 +17,7 @@ import knobs as K
 
 from questions import BUILT, HELD
 
-DRAWN = {'sand': ('sand', 'Sand'), 'blocks': ('blocks', 'Blocks'), 'dominoes': ('dominoes', 'Dominoes'), 'pond': ('pond', 'Pond')}
+DRAWN = {'sand': ('sand', 'Sand'), 'blocks': ('blocks', 'Blocks'), 'dominoes': ('dominoes', 'Dominoes'), 'pond': ('pond', 'Pond'), 'penny': ('penny', 'Penny')}
 
 if __name__ == '__main__':
     q = K.pick('question', BUILT, random.Random(int(sys.argv[2]) * 7919), weights=[0 if x in HELD else 1 for x in BUILT]); mod, cls = DRAWN[q]
