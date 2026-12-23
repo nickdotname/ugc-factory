@@ -83,3 +83,12 @@ def test_a_hole_in_a_reading_is_measured():
     np = pytest.importorskip('numpy'); sr = 16000
     tone = .2 * np.sin(np.arange(sr) * .1); y = np.concatenate([tone, np.zeros(int(1.3 * sr)), tone])
     assert abs(N.silences(y, sr) - 1.3) < .05 and N.silences(tone, sr) < .05
+
+
+def test_numbers_are_given_to_the_reader_as_words():
+    a = N.aloud
+    assert a('9:30. A friend. 3:05 AM. 12:00.') == "nine thirty. A friend. three oh five AM. twelve o'clock."
+    assert a('In 1912, 2002, 2014 and the 1920s: 1,200 people, 39%.') == 'In nineteen twelve, two thousand two, twenty fourteen and the nineteen twenties: one thousand two hundred people, thirty nine percent.'
+    assert N.spelled('3 PM. 1846: 9:30'.split()) == N.spelled('3pm eighteen forty-six nine thirty'.split()) != N.spelled('3 PM 1846 9,030'.split())
+    w = N.fit('At 9:30 he woke.', [('At', 0, .2), ('nine', .2, .5), ('thirty', .5, .9), ('he', 1.0, 1.1), ('woke', 1.1, 1.5)])
+    assert w[1] == ('9:30', .2, .9) and N.key('n', '9:30') == N.key('n', '*9:30*') != N.key('n', a('9:30'))

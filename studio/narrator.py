@@ -69,21 +69,35 @@ _TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
 
 
 def number(n):
-    """12 -> 'twelve': the recogniser writes digits where the script has words."""
+    """212 -> 'two hundred twelve'."""
     if n < 20: return _ONES[n]
-    if n < 100: return _TENS[n // 10] + ('' if n % 10 == 0 else _ONES[n % 10])
-    if n < 1000: return ('' if n // 100 == 1 else _ONES[n // 100]) + 'hundred' + ('' if n % 100 == 0 else number(n % 100))
-    if n < 10 ** 6: return ('' if n // 1000 == 1 else number(n // 1000)) + 'thousand' + ('' if n % 1000 == 0 else number(n % 1000))
+    if n < 100: return _TENS[n // 10] + ('' if n % 10 == 0 else ' ' + _ONES[n % 10])
+    if n < 1000: return _ONES[n // 100] + ' hundred' + ('' if n % 100 == 0 else ' ' + number(n % 100))
+    if n < 10 ** 6: return number(n // 1000) + ' thousand' + ('' if n % 1000 == 0 else ' ' + number(n % 1000))
     return str(n)
 
 
-def bare(w):
-    d = re.sub(r'[^\d]', '', w)
-    if d and re.fullmatch(r"[\W]*[\d,]+[\W]*(st|nd|rd|th|s)?[\W]*", w): return number(int(d))
-    return re.sub(r'[^a-z]', '', w.lower())
+def year(n):
+    if n % 1000 == 0: return number(n)
+    if 2000 < n < 2010: return 'two thousand ' + _ONES[n - 2000]
+    return number(n // 100) + (' hundred' if n % 100 == 0 else ' oh ' + _ONES[n % 100] if n % 100 < 10 else ' ' + number(n % 100))
 
 
-def spelled(words): return re.sub('^a(?=hundred|thousand)', '', ''.join(bare(w) for w in words).replace('ahundred', 'hundred').replace('onehundred', 'hundred').replace('athousand', 'thousand').replace('onethousand', 'thousand').replace('hundredand', 'hundred'))
+def aloud(text):
+    """What the reader is given: digits as words. Chatterbox reads "9:30" as "nine thousand thirty" (2026-12-23, the mind explainers' clocks).
+    The bank's key, the captions and the script keep the digits."""
+    t = re.sub(r'(?<=\d)\s*([ap])(?:\s?\.\s?m\b\.?|m\b)', lambda m: ' ' + m[1].upper() + 'M', text, flags=re.I)
+    t = re.sub(r'\b(\d{1,2}):(\d\d)\b', lambda m: number(int(m[1])) + (" o'clock" if m[2] == '00' else ' oh ' + number(int(m[2])) if m[2][0] == '0' else ' ' + number(int(m[2]))), t)
+    t = re.sub(r'\b(1[6-9]|20)(\d0)s\b', lambda m: (number(int(m[1])) + ' ' + (number(int(m[2])) if m[2] != '00' else 'hundred')).rstrip('y') + ('ies' if m[2] not in ('00', '10') else 's'), t)
+    t = re.sub(r'\b(1[6-9]\d\d|20\d\d)\b(?!,\d)', lambda m: year(int(m[1])), t)
+    t = re.sub(r'\b(\d{1,3}(?:,\d{3})+|\d+)(%?)(?![\d:])', lambda m: number(int(m[1].replace(',', ''))) + (' percent' if m[2] else ''), t)
+    return re.sub(r'\s+', ' ', t).strip()
+
+
+def bare(w): return re.sub(r'[^a-z]', '', aloud(w).lower())
+
+
+def spelled(words): return re.sub('^a(?=hundred|thousand)', '', bare(' '.join(words)).replace('colour', 'color').replace('flavour', 'flavor').replace('ahundred', 'hundred').replace('onehundred', 'hundred').replace('athousand', 'thousand').replace('onethousand', 'thousand').replace('hundredand', 'hundred'))
 
 
 def fit(text, heard):
@@ -184,7 +198,7 @@ def read(who, text, deadline=None, log=print):
     for k in range(TAKES + (2 if n <= 3 else 0)):
         if best and deadline and time.time() + one > deadline: break
         torch.manual_seed(7 + SEED + 100 * k + int(key(who, text)[:4], 16)); t1 = time.time()
-        y = np.asarray(m.generate(text, exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
+        y = np.asarray(m.generate(aloud(text), exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
         import librosa
         heard = [(x.word.strip(), float(x.start), float(x.end)) for s in asr.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), word_timestamps=True, language='en', condition_on_previous_text=False)[0] for x in s.words]
         y, cut = tidy(y, sr, heard); heard = [(w, max(0, s - cut), max(.03, min(e - cut, len(y) / sr))) for w, s, e in heard]
