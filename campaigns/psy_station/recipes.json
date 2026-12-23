@@ -9586,6 +9586,55 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_triptake_485592.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "triptake",
+   "seed": 485592,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 1.1954,
+    "t1": 23.7704,
+    "route": [
+     "home",
+     "classroom",
+     "funeral",
+     "bedroom",
+     "street"
+    ],
+    "stunts": [
+     "roll",
+     "push",
+     "loop",
+     "whip"
+    ]
+   },
+   "knobs": {
+    "open": "home",
+    "pace": "five",
+    "duo": "santa",
+    "message": "Who is dancing? / you, or the song?",
+    "wallpaper": "mustard",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
