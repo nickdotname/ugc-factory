@@ -39,6 +39,7 @@ def test_voices_are_invented_and_present():
 
 @pytest.mark.skipif(not os.path.exists(os.path.join(N.BANK, 'blox-lava.json')), reason='no bank')
 def test_perform_from_the_bank(tmp_path):
+    pytest.importorskip('soundfile')                      # preflight installs the posting core only
     import blox_video as X
     lines = X.lines_of('lava'); takes = V.perform('blox-lava', lines, str(tmp_path))
     ks = [l[0] for t in takes for l in t['lines']]
@@ -56,5 +57,5 @@ def test_a_story_nobody_has_read_falls_back_whole(tmp_path, monkeypatch):
 
 
 def test_the_night_installs_it_only_for_an_unread_story():
-    y = open(os.path.join(REPO, '.github', 'workflows', 'studio.yml')).read()
+    with open(os.path.join(REPO, '.github', 'workflows', 'studio.yml'), encoding='utf-8') as f: y = f.read()
     assert 'studio/narrator.py --missing' in y and y.count('steps.narrator.outputs.unread > 0') == 2 and 'CQ_NARRATOR=' in y and '-gt 12' in y
