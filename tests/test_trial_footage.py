@@ -86,9 +86,11 @@ def test_a_marked_video_is_a_trial_only_on_an_account_that_has_trial_reels() -> 
     account says so (accounts.yaml trial_lane) and an ordinary reel everywhere else."""
     import inspect
     src = inspect.getsource(cli)
-    assert "and account.trial_lane" in src and "trial_optional=bool(trial and not account.trial_reels)" in src
+    assert "account.trial_lane\n            and item.parts" in src
     from src.accounts import AccountConfig
     import pytest
     with pytest.raises(ValueError, match="trial_lane"):
-        AccountConfig(name="x", network="instagram", provider="buffer", api_key_secret="BUFFER_API_KEY", channel_id="1", trial_lane=True)
+        AccountConfig(name="x", network="youtube", provider="buffer", post_type="short", api_key_secret="BUFFER_API_KEY", channel_id="1", trial_lane=True)
+    ok = AccountConfig(name="x", network="instagram", post_type="reel", api_key_secret="BUFFER_API_KEY", channel_id="1", trial_lane=True)
+    assert ok.trial_lane and ok.trial_graduation.value == "MANUAL"          # 2026-12-23: Buffer has trial reels too
 

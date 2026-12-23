@@ -6,6 +6,7 @@ import pytest
 REPO = Path(__file__).resolve().parent.parent
 STUDIO = REPO / "studio"
 sys.path.insert(0, str(STUDIO))
+OWN_FOLDER = "penletter"        # tests/conftest.py: its own ink.py, not another format's
 LETTERS = sorted(p for p in (STUDIO / "penletter" / "letters").glob("*.py") if p.stem != "__init__")
 
 
