@@ -11,7 +11,9 @@ one less, so the story's new follower lands on the true number), and the next ep
 
 An episode is paragraphs, each read in one breath (that is what makes it sound told, not assembled): [(words, shot), ...].
 shot: cam, cast {who: (act, x, z, yaw)}, prop, set, stamp (text, colour, word it lands on), hold (seconds after), cues (words that
-pop the prop's parts), dm [(by, text, word or seconds)], look, vote, count (the meter changes on this word)."""
+pop the prop's parts), dm [(by, text, word or seconds)], look, vote, count (the meter changes on this word), go {who: (x, z)}
+(walks there during the shot), move (the camera travels this far during it), pink / nohat / paddle (who). `wash` in a cast is the
+washing machine. The song's shot may be a list [(seconds after the first word, shot), ...]."""
 GOAL, DAYS = 1000, 30
 P = lambda act, x, z=0, yaw=0: (act, x, z, yaw)
 DUO = lambda r, b: dict(red=P(r, -.47, 0, .2), blue=P(b, .47, 0, -.2))
@@ -52,4 +54,58 @@ E = {1: [
      ("A, play a show in the laundromat downstairs.", dict(cam='prop', prop='laundromat:', vote='A')),
      ("Or B, get Gary to sing on the next song.", dict(cam='garyV', set='plum', cast=dict(gary=P('freeze', 0)), vote='B')),
      ("You decide.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.1))]]}
-VOTE = {1: ('a show in the laundromat', 'Gary on the next song')}
+# Day 2 (2026-12-23). OPEN2: three openings, the one that is true about the votes is used.
+# Second look: Dylan's hat goes into the basket with Gary's whites, and he is bareheaded from then on; nobody says so until the end.
+_BARE = dict(nohat=['red'])
+_GIG = lambda r, b, w: dict(red=P(r, -.80, .55, .22), blue=P(b, .80, .55, -.22), wash=P(w, 0, -.2))
+_LAUN = dict(cam='gig', prop='gig:', cast=_GIG('hopeful', 'talk', 'still'))
+OPEN2 = {
+    'said': [("Yesterday, one person voted.", dict(cam='prop', prop='ballot:', cues=['person'], stamp=('1 VOTE', 'yellow', 'one'))),
+             ("One.", dict(cam='two', set='coral', cast=DUO('freeze', 'freeze'), hold=.25)),
+             ("They said laundromat.", dict(_LAUN, go=dict(red=(-.80, .55), blue=(.80, .55)), hold=.1))],
+    'none': [("Yesterday, nobody voted.", dict(cam='prop', prop='ballot:', stamp=('0 VOTES', 'yellow', 'nobody'))),
+             ("So Dylan voted.", dict(cam='redX', cast=dict(red=P('idea', -.47, 0, .1)))),
+             ("He picked the laundromat.", dict(_LAUN, hold=.1))],
+    'plain': [("Today's move: a show in the laundromat downstairs.", dict(_LAUN, hold=.1))]}
+E[2] = [
+    [("This is Close Quarters.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 2', 'red', 0))),
+     ("They have twenty-nine days to hit a thousand followers,", dict(cam='two', cast=DUO('hopeful', 'hopeful'), set='coral', stamp=('29 DAYS', 'yellow', 'twenty'))),
+     ("or Gary turns their practice room into a pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.9, .55, .3)), go=dict(gary=(.35, .55)), hold=.12))],
+    OPEN2['plain'],
+    [("But there's one rule. No laundry, no band.", dict(cam='prop', prop='sign:NO LAUNDRY;NO BAND')),
+     ("A wash costs a quarter.", dict(cam='prop', prop='quarter:', hold=.05)),
+     ("And they have negative fifty dollars.", dict(cam='two', set='coral', cast=DUO('shrug', 'slump'), stamp=('-$50', 'red', 'negative'), hold=.1))],
+    [("So they borrow a quarter from Gary.", dict(cam='garyX', set='plum', cast=dict(gary=P('proud', 0)), coin='gary')),
+     ("And Gary says fine. If they wash his pickleball whites.", dict(cam='prop', prop='basket:', cues=['fine', 'wash', 'whites'], hold=.2))],
+    [("So they set up between the washing machines.", dict(cam='gig', prop='gig:', cast=_GIG('jam', 'jam', 'still'), **_BARE)),
+     ("And the whole crowd is one very slow dog.", dict(cam='prop', prop='dog:', set='sun', stamp=('1 DOG', 'yellow', 'one'), hold=.3))],
+    ('song', ('silver-and-gold.2',), [
+        (0, dict(cam='gig', prop='gig:', cast=_GIG('jam', 'jam', 'still'), move=(0, 0, -.9), sing=1, **_BARE)),
+        (2.1, dict(cam='gigX', prop='gig:', cast=_GIG('jam', 'jam', 'wake'), sing=1, **_BARE)),
+        (4.3, dict(cam='gig', prop='gig:', cast=_GIG('look', 'look', 'rock'), sing=1, **_BARE)),
+        (6.4, dict(cam='gigX', prop='gig:', cast=_GIG('jam', 'jam', 'hop'), sing=1, **_BARE))]),
+    [("The dog falls asleep.", dict(cam='prop', prop='dog:asleep', set='sun')),
+     ("But one of the washing machines cannot stop dancing.", dict(cam='gig', prop='gig:', cast=_GIG('freeze', 'freeze', 'hop'), look=dict(red=[1, -.2], blue=[-1, -.2]), go=dict(wash=(0, .75)), **_BARE))],
+    [("It dances out the door,", dict(cam='street', prop='street:', cast=dict(wash=P('walk', -1.5, .5, .35)), go=dict(wash=(-.1, .5)))),
+     ("down the street,", dict(cam='street', prop='street:', set='coral', cast=dict(wash=P('walk', -.5, .5, .35), red=P('run', -1.75, .1, .8), blue=P('run', -2.5, .3, .8)), go=dict(wash=(.8, .5), red=(-.55, .1), blue=(-1.1, .3)), **_BARE)),
+     ("and gets on the bus.", dict(cam='bus', prop='bus:', hold=.45))],
+    [("With all of Gary's clothes inside.", dict(cam='garyX', set='sea', cast=dict(gary=P('freeze', 0)), hold=.4))],
+    [("They catch it nine stops later.", dict(cam='stop', prop='stop:', cast=dict(red=P('grab', -.62, .35, .75), blue=P('grab', .62, .35, -.75), wash=P('rock', 0, .1)), stamp=('9 STOPS', 'yellow', 'nine'), **_BARE)),
+     ("The good news is, the clothes are clean.", dict(cam='blueX', cast=dict(blue=P('hopeful', .47, 0, -.1)))),
+     ("The bad news is, Dylan's hat was in there too.", dict(cam='redX', set='plum', cast=dict(red=P('freeze', -.47, 0, .1)), hold=.4, **_BARE))],
+    [("So now Gary is pink.", dict(cam='gary', set='sea', cast=dict(gary=P('blank', 0)), pink=1, stamp=('PINK', 'pink', 'pink'), hold=.6))],
+    [("He looks in the mirror for twenty minutes.", dict(cam='mirror', prop='mirror:', cast=dict(gary=P('preen', 0, -.1)), pink=1, hold=.2)),
+     ("And then, finally, he texts them.", dict(dm=[('s', '9:12 PM', -9), ('r', 'gary we can explain', -9), ('l', '...', 'finally')], hold=.35)),
+     ("I look fast.", dict(dm=[('s', '9:12 PM', -9), ('r', 'gary we can explain', -9), ('l', 'i look fast', 0)], hold=.45))],
+    [("Fast enough to save the room?", dict(cam='two', cast=DUO('hopeful', 'hopeful'), set='coral', hold=.1, **_BARE)),
+     ("No.", dict(dm=[('s', '9:12 PM', -9), ('l', 'i look fast', -9), ('r', 'so can we keep the room??', -9), ('l', 'no', 0)], hold=.35)),
+     ("And he wants his quarter back.", dict(cam='garyX', set='plum', cast=dict(gary=P('demand', 0)), pink=1, hold=.3))],
+    [("So that's day two.", dict(cam='two', cast=DUO('slump', 'slump'), **_BARE)),
+     ("Still {n} followers. Negative fifty dollars and twenty-five cents. And one new fan,", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$50.25;MONEY;#e8503a|1;NEW FAN;#5fae52', cues=['{n}', 'negative', 'one'])),
+     ("who is a washing machine.", dict(cam='two', set='sea', cast=dict(red=P('look', -.78, 0, .2), blue=P('look', .78, 0, -.2), wash=P('hop', 0, .15)), hold=.5, **_BARE))],
+    [("Tomorrow, they get one move.", dict(cam='two', cast=DUO('talk', 'arms'), **_BARE)),
+     ("A, play Gary at pickleball. Winner keeps the room.", dict(cam='courtV', prop='court:', cast=dict(red=P('proud', -.72, .35, .5), gary=P('proud', .72, .35, -.5)), pink=1, paddle=['red'], vote='A', **_BARE)),
+     ("Or B, make the washing machine the new drummer.", dict(cam='drumV', set='plum', cast=dict(wash=P('drum', 0, -.15)), vote='B')),
+     ("You decide.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.1, **_BARE))]]
+VOTE = {1: ('a show in the laundromat', 'Gary on the next song'), 2: ('play Gary for the room', 'the washing machine on drums')}
+WAS = {2: 312}      # @close__quarters' count when the day opens ({m}); without an entry, one less than {n}

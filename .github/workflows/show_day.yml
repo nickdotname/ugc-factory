@@ -1,0 +1,71 @@
+# One day of the show (@the.loose.change), made on GitHub. step `read`: the narrator (studio/show/read.py, Chatterbox's stock
+# voice, the one Dylan called perfect) reads studio/show/episodes.py E[day], several takes a paragraph, about 15 minutes; the
+# readings are the run's artifacts `voice-*` (studio/show/gather.py puts them into studio/show/voice/dayN). step `render`: the
+# episode is drawn (about 20 minutes) and pushed to the show-days branch as show/dayN.mp4, where post_file.yml takes it from.
+# A push to show-try does the same without the merge first; its message says what: "show-try: day 2 n 312 read".
+name: show day
+on:
+  workflow_dispatch:
+    inputs:
+      day: {description: "episode number in studio/show/episodes.py", required: true}
+      n: {description: "@close__quarters' followers that day", required: true}
+      step: {description: "read or render", type: choice, options: [read, render], default: read}
+      song: {description: "the song under it (slug)", default: talk}
+  push:
+    branches: [show-try]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {day: "${{ steps.p.outputs.day }}", n: "${{ steps.p.outputs.n }}", step: "${{ steps.p.outputs.step }}", song: "${{ steps.p.outputs.song }}"}
+    steps:
+      - id: p
+        env: {MSG: "${{ github.event.head_commit.message }}", DAY: "${{ inputs.day }}", N: "${{ inputs.n }}", STEP: "${{ inputs.step }}", SONG: "${{ inputs.song }}"}
+        run: |
+          if [ -z "$DAY" ]; then
+            [[ "$MSG" =~ day\ ([0-9]+)\ n\ ([0-9]+)\ (read|render)(\ ([a-z-]+))? ]] || { echo "nothing asked for"; exit 0; }
+            DAY=${BASH_REMATCH[1]}; N=${BASH_REMATCH[2]}; STEP=${BASH_REMATCH[3]}; SONG=${BASH_REMATCH[5]}
+          fi
+          [[ "$DAY" =~ ^[0-9]+$ && "$N" =~ ^[0-9]+$ && "${SONG:-talk}" =~ ^[a-z-]+$ ]] || exit 1
+          printf 'day=%s\nn=%s\nstep=%s\nsong=%s\n' "$DAY" "$N" "$STEP" "${SONG:-talk}" >> "$GITHUB_OUTPUT"
+  read:
+    needs: plan
+    if: needs.plan.outputs.step == 'read'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4]}}
+    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r studio/requirements.txt
+          python studio/show_video.py studio/songs/talk "$DAY" "$PWD/day.json" --script --n "$N"
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          SCRIPT=day.json python -u studio/show/read.py chatter ${{ matrix.part }}/5
+      - uses: actions/upload-artifact@v4
+        with: {name: "voice-${{ matrix.part }}", path: out}
+  render:
+    needs: plan
+    if: needs.plan.outputs.step == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+          mkdir -p out && python studio/show_video.py "studio/songs/$SONG" "$DAY" "$PWD/out/day$DAY.mp4" --voices "studio/show/voice/day$DAY" --n "$N"
+      - name: Put it on show-days
+        run: |
+          git config --global user.name ugc-factory; git config --global user.email "ugc-factory@users.noreply.github.com"
+          cp out/day$DAY.mp4 "$RUNNER_TEMP/"; git fetch -q --depth 1 origin show-days; git checkout -q -f FETCH_HEAD
+          mkdir -p show && cp "$RUNNER_TEMP/day$DAY.mp4" show/ && git add -f "show/day$DAY.mp4" && git commit -q -m "show day $DAY" && git push -q origin HEAD:show-days

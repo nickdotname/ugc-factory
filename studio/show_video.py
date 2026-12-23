@@ -79,7 +79,7 @@ def phrase_rows(W, end):
 
 def main():
     song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1'))
-    if '--script' in sys.argv: json.dump([[say(l, n) for l, _ in para] for para in ep if para[0] != 'song'], open(out, 'w'), indent=1); print(out); return
+    if '--script' in sys.argv: json.dump([[say(l, n) for l, _ in para] for para in ep + list(getattr(EP, 'OPEN%d' % day, {}).values()) if para[0] != 'song'], open(out, 'w'), indent=1); print(out); return
     V = {tuple(v['lines']): v for v in json.load(open(os.path.join(vdir, 'read.json')))}
     M = {m['id']: m for m in json.load(open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8'))['moments']}; tmp = tempfile.mkdtemp(prefix='show-')
     t, shots, lines, stamps, wavs, hit, sung, send, song0, votes, count = .0, [], [], [], [], None, [], 0, 0, {}, [[-1, n - 1]]
