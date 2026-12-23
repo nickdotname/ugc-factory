@@ -19,7 +19,7 @@ own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station,
 targets:
   - campaign: retro_arcade     # studio/arcade3d_video.py: every video another 3D game of 1995-2006 that never existed (pause, kart, snow, farm, fish),
     style: arcade3d            # our own worlds on our own console kit (studio/animkit/skills/worlds). 2026-12-23: the car chase and the kitchen fire are gone
-    paused: true               # until Dylan has seen the samples of the worlds
+    paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     require: [world]           # the clips of the two old scenes have no such knob: never booked again
     experiment: true
     per_night: 1               # 2026-12-23: one slot to jump. Was 2
@@ -55,9 +55,9 @@ targets:
     experiment: true
     per_night: 1
     join: 22
-  - campaign: retro_arcade     # studio/carts_video.py (2026-12-23, Dylan: "greatly improve ... so they feel like they vary more"): six invented 2D
-    style: carts               # games from six machines (studio/carts/), each its own size, palette, letters and joke, each shown once in 60 days.
-    paused: true               # until Dylan has seen the samples. Live, it takes a slot from arcade3d (posts a day stay as they are). ~2 min each.
+  - campaign: retro_arcade     # studio/carts_video.py (2026-12-23, Dylan: "greatly improve ... so they feel like they vary more"): twelve invented
+    style: carts               # games from twelve machines (studio/carts/), each its own size, palette, letters and joke, each shown once in 60 days.
+    paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     experiment: true
     per_night: 1
     join: 22                   # it plays its own 40-44 beats from where the stretch starts
@@ -71,7 +71,8 @@ targets:
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
     dice: {film: {held: 1, burst: 0}}   # burst (2026-12-21): twelve places on the beat, then one held. 0 until Dylan has seen the sample; then held 0, burst 1
     experiment: true
-    per_night: 1   # 2026-12-23: back, in one of arcade3d's slots (six lines, three times of day). 0 on 2026-12-22 (its slot to claw), 1 before
+    keep_stock: true
+    per_night: 0   # 2026-12-23: the new games have its slot (Dylan: the page felt all the same); stock fills a short day. Was 1. 2026-12-23: back, in one of arcade3d's slots (six lines, three times of day). 0 on 2026-12-22 (its slot to claw), 1 before
     join: 16                   # held 8-16 s of whole bars; under 8 the renderer exits 3
   - campaign: cq_producer   # dylancantor23: stems + playhead + lyrics
     style: producer
@@ -341,7 +342,7 @@ targets:
     style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
     experiment: true
     trial: {reader: [eleven]}  # 2026-12-22 Dylan: the ElevenLabs runner-up voice goes out as trial reels first (studio/cast.py)
-    per_night: 2   # 2026-12-23 Dylan ("they kind of all just feel the same"): 8 of the page's 10 posts a day had the two dolls; now 5, one after every other video (harmo and holo 2 each, mind as stick figures). 4 from 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
+    per_night: 1   # 2026-12-23 Dylan ("they kind of all just feel the same"): 8 of the page's 10 posts a day had the two dolls; now 5, one after every other video (harmo and holo 2 each, mind as stick figures). 4 from 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
     retire: {voice: ['off']}   # the story is the format: no silent trips
     dice: {acts: {one: 1, four: 0}}   # four (2026-12-21): four takes, the impossible thing on frame one. 0 until Dylan has seen the sample
     join: 24                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s, up to 24 when the last line needs it (moment_video.PLOT_MAX_DUR): sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
@@ -357,6 +358,12 @@ targets:
     paused: true               # until Dylan has seen the sample
     per_night: 1               # one song with one script is one video: more songs need scripts before this can run nightly
     join: 16
+  - campaign: psy_station     # studio/medium_video.py (2026-12-23, Dylan: the page's videos "all just feel the same"): every video a trip in another
+    style: medium             # physical medium and palette, no figures: oil light show, a dive through fruit, ink city, 1970s kitchen, blanket desert,
+    paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
+    experiment: true
+    per_night: 1
+    join: 26                  # it picks the bar line where the song lifts most and starts about 9 s before it
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo
@@ -380,7 +387,7 @@ targets:
     cast: dolls
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
                                 # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
-    per_night: 2   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
+    per_night: 1   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
     join: 95
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
     audio: instrumental       # thin-film + contour-line surface, worlds dissolving behind it on the bars, colours stepping on the
@@ -512,7 +519,7 @@ targets:
     join: 20
   - campaign: museum_zoom     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
     style: lyricmat           # dry. Made only when no hand-made film is left (stands_in_for) and posted in its slot (selection.stand_in in
-    paused: true               # config.yaml); regular posts. Needs verses Dylan has checked (studio/lyricmat/verses.json). Waits for his yes
+    paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     stands_in_for: gags
     per_night: 1
     trial_share: 0
@@ -593,7 +600,8 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: listen              # live 2026-12-16 (Dylan: "That one's great! Let's make sure we vary them too"); was paused for the sample
     experiment: true
-    per_night: 1               # 2026-12-17, Dylan: "raise to 2 a day"
+    keep_stock: true
+    per_night: 0   # 2026-12-23: the new games have its slot (Dylan: the page felt all the same); stock fills a short day. Was 1. 2026-12-17, Dylan: "raise to 2 a day"
     join: 26                   # four to six devices of two bars each; under four the renderer exits 3
     mix: {grade: {sa: 1}, light: {night: 1}}   # 2026-12-17, Dylan: "the vibe of the ps2 graphics should be consistent for retro vibe arcade": one look (the approved sample's); devices, places, order and cameras still vary
   - campaign: retro_arcade     # studio/arcadetake_video.py (2026-12-20): the one-take music video through the listen/familiar PS2 sets in Blender
@@ -626,7 +634,7 @@ targets:
     join: 40
   - campaign: nostalgia     # studio/inside_video.py (2026-12-23): a paper plane flies out of a bedroom into a toy, and there is a world in it, and another toy in that ...
     style: inside           # Paused until Dylan has seen the sample; then it needs a slot from a live style (dream's is already gone). Needs bpy; ~35-60 min a video on a runner (CQ_IN_MIN caps it by drawing fewer samples)
-    paused: true
+    paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     experiment: true
     per_night: 1
     join: 22
@@ -644,7 +652,7 @@ targets:
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-18 (Dylan: "go for it"): Muse's formats in the PS2-look suburb: "POV: you wake up from a nap" (loops) and the POV day arc with camcorder stamps (studio/nostalgia_video.py)
     style: memory
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
-    per_night: 3               # 2026-12-23 experiments: winning 3.76x (143 median vs 38, n=5): +1, posts_per_day 4 -> 5. 2 from 2026-12-22: 1 -> 2, the page's best (142 median)
+    per_night: 2               # 2026-12-23 experiments: winning 3.76x (143 median vs 38, n=5): +1, posts_per_day 4 -> 5. 2 from 2026-12-22: 1 -> 2, the page's best (142 median)
     join: 20
   - campaign: nostalgia        # studio/memorytake_video.py (2026-12-20): a childhood day in one camera move through the page's PS2-sims suburb
     audio: instrumental        # (bedroom, hall, kitchen, TV, backyard, the street at dusk, the mall), a stunt on every downbeat, the kid dancing,
@@ -662,20 +670,24 @@ targets:
     join: 15
   - campaign: nick_studio   # 2026-12-16 (Dylan): the 3D pick a side here too (nightly.py sides_skins: sprouts, garage, rooftop)
     style: sides
-    per_night: 0               # 2026-12-23 (Dylan): only the show on this page's grid while it runs; the rest comes back as trial reels
+    per_night: 1
+    trial: true                # 2026-12-23 (Dylan): only the show on this page's grid while it runs, so every other video is a trial reel
     join: 20
   - campaign: nick_studio   # 2026-12-21: the till receipt (studio/receipt_video.py): the song as the punchline in a look only this page has.
     style: receipt          # Paused until Dylan has seen the samples. When it goes live, `sides` above goes to per_night 0: all three band
-    paused: true            # pages carry sides, and this page is meant to look like neither of the others. posts_per_day stays 2.
+    paused: true            # pages carry sides, and this page is meant to look like neither of the others. posts_per_day stays 1.
     per_night: 1
+    trial: true                # as every video here but the show
     join: 12
   - campaign: nick_studio   # 2026-12-21: a cartoon skit of the hat duo (studio/skit_video.py), after the reels that travel for bands: a problem
     style: skit             # on frame 0, a reaction by 2 s, the sung line as the answer. Paused until Dylan has seen the sample.
-    per_night: 0               # 2026-12-23 (Dylan): only the show on this page's grid while it runs; the rest comes back as trial reels
+    per_night: 1
+    trial: true                # 2026-12-23 (Dylan): only the show on this page's grid while it runs, so every other video is a trial reel
     join: 12
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
     per_night: 0               # 4 until 2026-11-25: type videos median ~20; one a day while the account is checked
+    trial: true                # as every video here but the show
     join: 40
     first_fill: 8
   - campaign: fourier_reveal     # @fourier.reveal: replaced 2026-11-26 by circle_atlas (its own format, not math_time's)
@@ -1238,8 +1250,9 @@ targets:
     join: 24
   - campaign: psy_station     # studio/tale_video.py (2026-12-23, Dylan: "they kind of all just feel the same"): twelve short stories, each with its own medium,
     style: tale               # palette, cast and voice (oil paint, three-ink print, silent film, counting book, safety card, sock puppets, toy theatre, plasticine, hand shadows, weather board, cave wall, airport x-ray).
-    paused: true              # until Dylan has seen the samples. When it goes live take the same number off tripintro / spirit: posts a day do not go up.
+    paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     experiment: true          # A story stays off the page for 45 days (nightly.py REPEAT_DAYS), so twelve stories are twelve videos in 45 days: every fourth night, or write more.
+    retire: {story: [safety, socks, theatre, bus, hands, weather, cave, xray]}   # these wait for their paid voices and Dylan's yes; he has seen aisle, cards, foxes and guide
     per_night: 1
     join: 40
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the

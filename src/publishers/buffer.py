@@ -18,6 +18,11 @@ API surface (verified against the live schema on 2026-08-12 — see README §0):
   ``notification`` only sends a reminder to a human. SPEC §0 is emphatic that
   reminder mode is not automation, so this module requests ``automatic`` and
   *verifies* what came back rather than assuming.
+* A trial reel is ``metadata.instagram.trialReelGraduationStrategy``: ``manual``
+  or ``automatic`` (developers.buffer.com, read 2026-12-23). Buffer cannot tell
+  whether Instagram has given the channel trial reels: if it has not, Instagram
+  refuses the post at its slot and it ends in ``error``, unposted. It never goes
+  out as a normal reel instead. A trial cannot have collaborators.
 """
 
 from __future__ import annotations
@@ -71,6 +76,15 @@ mutation UgcFactoryCreatePost($input: CreatePostInput!) {{
 }}
 """
 
+#: The same for a trial reel, asking what Buffer kept of the trial setting. A
+#: separate document on purpose: if Buffer renames that field, trials stop and
+#: every ordinary post (the daily show) still goes out.
+CREATE_TRIAL_POST = CREATE_POST.replace(
+    "schedulingType }",
+    "schedulingType metadata { ... on InstagramPostMetadata "
+    "{ trialReelGraduationStrategy } } }",
+)
+
 DELETE_POST = """
 mutation UgcFactoryDeletePost($input: DeletePostInput!) {
   deletePost(input: $input) {
@@ -105,10 +119,30 @@ query UgcFactoryPostsDiagnostic($input: PostsInput!, $first: Int) {
       id dueAt sentAt status schedulingType notificationStatus
       error { message supportUrl }
       externalLink channelService
+      metadata { ... on InstagramPostMetadata {
+        type shouldShareToFeed trialReelGraduationStrategy
+      } }
     } }
   }
 }
 """
+
+#: What a trial reel needs of the schema. Introspection only: reads types,
+#: touches no post.
+TRIAL_SCHEMA = """
+query UgcFactoryTrialSchema {
+  input: __type(name: "InstagramPostMetadataInput") {
+    inputFields { name type { kind name ofType { kind name } } }
+  }
+  strategy: __type(name: "InstagramTrialReelGraduationStrategy") {
+    enumValues { name }
+  }
+  output: __type(name: "InstagramPostMetadata") { fields { name } }
+}
+"""
+
+#: Instagram's names for who shows a trial to followers, and Buffer's.
+_TRIAL_STRATEGY = {"MANUAL": "manual", "SS_PERFORMANCE": "automatic"}
 
 #: Per-post metrics. ``metrics`` takes no arguments and travels with the post,
 #: so this costs the same handful of paginated requests as listing posts alone
@@ -422,7 +456,9 @@ class BufferPublisher(Publisher):
             }
         }
 
-        data = self._gql(CREATE_POST, variables)
+        data = self._gql(
+            CREATE_TRIAL_POST if request.trial else CREATE_POST, variables
+        )
         payload = data.get("createPost") or {}
         if payload.get("__typename") != "PostActionSuccess":
             self._raise_for_payload(payload, "createPost")
@@ -448,6 +484,18 @@ class BufferPublisher(Publisher):
                 f"Business/Creator account."
             )
 
+        if request.trial and not (post.get("metadata") or {}).get(
+            "trialReelGraduationStrategy"
+        ):
+            # Buffer took the post and dropped the trial setting, so at its slot
+            # it would be an ordinary reel on the page's grid. Take back the
+            # post we have just made rather than let that happen.
+            self.delete_post(str(post_id))
+            raise InvalidPostError(
+                f"Buffer accepted post {post_id} without its trial setting; "
+                f"it was taken back rather than posted as a normal reel"
+            )
+
         result = PublishedPost(
             post_id=str(post_id),
             scheduled_for=_parse_dt(post.get("dueAt")),
@@ -458,6 +506,7 @@ class BufferPublisher(Publisher):
             post_id=result.post_id,
             due_at=post.get("dueAt"),
             status=post.get("status"),
+            trial=request.trial,
         )
         return result
 
@@ -522,6 +571,35 @@ class BufferPublisher(Publisher):
         )
         edges = ((data.get("posts") or {}).get("edges")) or []
         return [e["node"] for e in edges if e.get("node")]
+
+    def trial_schema_problems(self) -> list[str]:
+        """What Buffer's live schema lacks for a trial reel; empty when it has it all."""
+        data = self._gql(TRIAL_SCHEMA, {})
+        fields = {f["name"]: f["type"] for f in (data.get("input") or {}).get("inputFields") or []}
+        values = {v["name"] for v in (data.get("strategy") or {}).get("enumValues") or []}
+        output = {f["name"] for f in (data.get("output") or {}).get("fields") or []}
+        problems: list[str] = []
+        strategy = fields.get("trialReelGraduationStrategy")
+        if strategy is None:
+            problems.append("InstagramPostMetadataInput has no trialReelGraduationStrategy")
+        elif strategy.get("name") != "InstagramTrialReelGraduationStrategy":
+            problems.append(f"trialReelGraduationStrategy is now {strategy}")
+        problems += [
+            f"no graduation strategy {v!r}, only {sorted(values)}"
+            for v in _TRIAL_STRATEGY.values() if v not in values
+        ]
+        problems += [
+            f"InstagramPostMetadata has no {name}"
+            for name in ("trialReelGraduationStrategy", "shouldShareToFeed", "type")
+            if name not in output
+        ]
+        sent = {"type", "shouldShareToFeed", "trialReelGraduationStrategy"}
+        problems += [
+            f"InstagramPostMetadataInput now requires {name}"
+            for name, kind in fields.items()
+            if kind.get("kind") == "NON_NULL" and name not in sent
+        ]
+        return problems
 
     def fetch_post_metrics(
         self, channel_id: str, limit: int = 200
@@ -618,6 +696,19 @@ def _metadata_for(request: PublishRequest) -> dict[str, Any] | None:
             "type": request.post_type.value,
             "shouldShareToFeed": request.share_to_feed,
         }
+        if request.trial:
+            if request.post_type is not PostType.REEL:
+                raise InvalidPostError("only an Instagram Reel can be a trial")
+            strategy = _TRIAL_STRATEGY.get(request.trial_graduation or "MANUAL")
+            if strategy is None:
+                raise InvalidPostError(
+                    f"unknown trial graduation {request.trial_graduation!r}"
+                )
+            instagram["trialReelGraduationStrategy"] = strategy
+            # NON_NULL, so it cannot be left out as our direct publisher does
+            # (Instagram refuses share_to_feed on a trial). A trial is in
+            # nobody's feed, so false is the only true answer.
+            instagram["shouldShareToFeed"] = False
         # Only sent when there is one: an empty firstComment posts an empty
         # comment rather than none.
         if request.first_comment:

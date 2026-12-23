@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import knobs as K
 from carts import kit
 
-GAMES = ['park', 'sheet', 'fridge', 'sand', 'lane', 'hold']
+GAMES = ['park', 'sheet', 'fridge', 'sand', 'lane', 'hold', 'reply', 'heat', 'bill', 'store', 'trip', 'halls']
 W, H, FPS = 1080, 1920, kit.FPS
 
 
@@ -42,7 +42,7 @@ class Video:
         """The song, and the game's own small sounds under it."""
         import sfx
         d = self.n / FPS; song, fx, laid, out = (os.path.join(tmp, f) for f in ('song.wav', 'fx.wav', 'laid.wav', 'a.m4a'))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % self.t0, '-t', '%.3f' % d, '-i', os.path.join(self.dir, 'master.ogg'), '-af', 'afade=t=in:d=0.02,afade=t=out:st=%.2f:d=0.5' % (d - .5), song], check=True)
+        subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-y', '-ss', '%.3f' % self.t0, '-t', '%.3f' % d, '-i', os.path.join(self.dir, 'master.ogg'), '-af', 'afade=t=in:d=0.02,afade=t=out:st=%.2f:d=0.5' % (d - .5), song], check=True)
         y = kit.sounds([(n, self.clock.sec(b), g) for n, b, g in self.g.SFX], d); sf.write(fx, (y / max(1., np.abs(y).max())).astype(np.float32), 44100)
         return sfx.master(sfx.lay(song, fx, laid, db=-15), out, lufs=-11)
 
@@ -57,7 +57,7 @@ class Video:
                 if i % 150 == 0: print(i, '/', self.n, flush=True)
             p.stdin.close()
             if p.wait(): sys.exit('encode failed')
-            r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', v, '-i', self.sound(tmp), '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out])
+            r = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-y', '-i', v, '-i', self.sound(tmp), '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', out])
             if r.returncode: sys.exit('mux failed')
         finally: shutil.rmtree(tmp, ignore_errors=True)
         rec = K.record(); rec['plan'] = dict(caption=self.g.CAPTION, t0=self.t0, t1=self.t0 + self.n / FPS, seconds=round(self.n / FPS, 2))
