@@ -17,9 +17,22 @@ float heads(vec3 p){ float d=9.; for(int c=0;c<2;c++) d=min(d,skull((p-J[c*15+2]
 float arch(vec3 p){ vec3 w=p+vec3(0,0,uS); float f=w.z-(floor(w.z/1.9)+.5)*1.9; vec2 q=p.xy-vec2(0,.9); float d=length(vec2(length(q*vec2(.86,.75))-2.5,f+.22*q.y))-.15; d=max(d,abs(p.x)<.25?.2:-1.); float sp=(length(vec3(p.x,p.y-4.35,(fract(w.z/.62)-.5)*.62)*vec3(.8,1.,1.))-.26); return min(d,sp)*.8; }
 float gskull(vec3 p){ vec3 q=(p-uBall.xyz)*uBF/uBall.w; float R=length(q); if(R>1.25) return (R-1.05)*uBall.w; vec3 m=vec3(abs(q.x),q.yz); float d=abs(R-.93)-.07; d=max(d,-ell(m-vec3(.30,.18,.85),vec3(.25,.29,.4))); d=max(d,-ell(q-vec3(0,-.13,.95),vec3(.09,.15,.3))); vec2 k=q.xy-vec2(0,-.34); k.y-=1.0*k.x*k.x; if(q.z>0.){ d=max(d,-(max(abs(k.x)-.56,abs(k.y)-.18))); float tx=(fract(k.x*8.)-.5)/8.; d=min(d,max(box(vec3(tx,abs(k.y)-.085,q.z-sqrt(max(.80-dot(q.xy,q.xy),0.))),vec3(.052,.075,.05),.02),abs(k.x)-.5)); } return d*uBall.w*.8; }
 void xmain(vec3 ro,vec3 rd,float t){ float sf=0., bn=0., bg=0., wd=0., ey=0., pu=0., mt=0.; float j=h2(gl_FragCoord.xy)*.02; t+=j; for(int i=0;i<170;i++){ vec3 p=ro+rd*t; if(t>16.) break;
-    vec3 r=vec3(60.,0,0); chr(p,0,r); chr(p,1,r); float d=r.x; float b=min(bones(p,0),bones(p,1)), hd=heads(p); float a=arch(p), s=gskull(p); float g=p.y; float st=max(.022,min(min(min(d,min(b,hd)),min(a,s)),abs(g)+.02)*.8); if(d<0.) st=min(st,.03);
+    vec3 r=vec3(60.,0,0); chr(p,0,r); chr(p,1,r); float d=r.x; float b=min(bones(p,0),bones(p,1)), hd=heads(p); float a=arch(p), s=gskull(p), g=p.y;
+#ifdef NOBALL
+    s=60.;
+#endif
+#ifdef GWORLD
+    { vec3 w=vec3(60.,0,0); gworld(p,w); a=max(abs(w.x)-.05,0.)+(w.y==21.?.2:0.); g=9.; }
+#endif
+#ifdef PROPS
+    vec3 pr=vec3(60.,0,0); props(p,pr); float pd=pr.y<.5?max(pr.x,.12):pr.x;
+#else
+    float pd=60.;
+#endif
+    float st=max(.022,min(min(min(d,min(b,hd)),min(a,s)),min(abs(g)+.02,abs(pd)+.012))*.8); if(d<0.) st=min(st,.03);
     if(d<0.){ if(r.y==3.) ey+=st*3.; else if(r.y==2.||r.y==12.) sf+=st*.62; else if(r.y==19.) mt+=st*9.; else if(r.y==5.) sf+=st*1.0; else sf+=st*.8; if(d>-.022) sf+=st*1.6; }
-    bn+=st*(smoothstep(.012,-.012,b)+.36*smoothstep(.014,-.014,hd)); bg+=st*smoothstep(.03,-.03,a)*exp(-t*.11); mt+=st*smoothstep(.02,-.02,s)*.85; if(g<0.){ bg+=.02; break; } t+=st; }
+    bn+=st*(smoothstep(.012,-.012,b)+.36*smoothstep(.014,-.014,hd)); bg+=st*smoothstep(.03,-.03,a)*exp(-t*.11); mt+=st*smoothstep(.02,-.02,s)*.85; if(pd<.02){ float sh=smoothstep(.035,.0,abs(pd)); mt+=st*(sh*3.4+.12); }
+    if(g<0.){ bg+=.02; break; } t+=st; }
   // the words are cut out of lead: one flat sheet, sharp, with a fainter edge behind for the thickness
   if(uTd>0.) for(int i=0;i<3;i++){ vec3 n=uTn, o=uTc-n*float(i)*.03; float x=dot(o-ro,n)/dot(rd,n); vec3 q=ro+rd*x-o; vec2 k=vec2(dot(q,uTr),dot(q,uTu))/uTs; if(max(abs(k.x),abs(k.y))<1.) wd+=(i==0?.16:.012)*smoothstep(.006,-.006,texture(uTxt,k*.5+.5).r); }
   // pupils stay, so the faces can act
