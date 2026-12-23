@@ -1279,6 +1279,14 @@ targets:
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
+  - campaign: lowpoly_stories     # @what.if.town, 2026-12-23 (Dylan, the fourth time: "still sub par compared to what actually goes viral"):
+    style: townlaw                # one rule, a roll call of people living with it, one kid it goes wrong for, a loop (studio/townlaw_video.py,
+    # stories in studio/townlaw_stories.py). Paused until Dylan has seen the sample. Going live: take one of blox's two slots here and in
+    # campaigns/lowpoly_stories/config.yaml style_quota (posts a day stay the same) and set `townlaw` live in studio/cast.py.
+    paused: true
+    per_night: 1
+    join: 44                      # the renderer sets its own length (30-40 s) from where its window starts
+    retire: {voice: ['off']}
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-19 (after a reel Dylan sent): the song's lyrics BUILT INTO the blox town, one
     style: lyricworld             # phrase a shot on the line starts: lit windows, a neon sign, the chalk board, a speech bubble, block letters
     # in the road, flowers on a hill, stars, a falling crate, then a pull-back over the town with every line still lit
