@@ -223,7 +223,8 @@
    ],
    "look": [
     "ink",
-    "plum"
+    "plum",
+    "cream"
    ]
   }
  },
@@ -6444,6 +6445,37 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s08_math3d_937460.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "math3d",
+   "seed": 937460,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 169.641,
+    "t1": 183.751
+   },
+   "knobs": {
+    "topic": "mobius",
+    "look": "cream",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -6536,6 +6568,7 @@
   "math3d": {
    "look": {
     "ink": 3.0,
+    "cream": 2.0,
     "plum": 2.0
    }
   }
@@ -6764,6 +6797,7 @@
    ],
    "look": [
     "ink",
+    "cream",
     "plum"
    ]
   }
