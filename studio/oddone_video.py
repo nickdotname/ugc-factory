@@ -16,6 +16,11 @@ Every cell moves on the song's beat, so the odd one is odd against the music:
   arrows   every arrow makes a quarter turn a beat; one turns the other way
   clocks   every hand goes round clockwise, a quarter a beat; one runs backwards
   bars     every bar jumps on the beat; one jumps half a beat late
+2026-12-22 (Dylan: put the two of us in the puzzles; every post over 20,000 was clocks or arrows, things that turn), four more that turn:
+  records  every record makes a quarter turn a beat; one goes backwards
+  spin     eighty Dylans turn on the spot, a quarter a beat; one turns the other way
+  moonwalk eighty Nicks walk to the beat; one is moonwalking (his standing foot slides forwards)
+  nod      everybody nods yes on the beat; one shakes his head no
 Drawn small (360 x 640) and shown at three times the size, in our 5 x 7 pixel font, like the rest of the page.
   whole video   the claim ("ONE ARROW SPINS THE WRONG WAY") and "FIND IT BEFORE IT LOOPS"
 tests/test_oddone.py checks that exactly one cell differs from the rule, that no frame gives it away, and that the last
@@ -37,13 +42,15 @@ W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 LW, LH, UP = 360, 640, 3
 COLS, ROWS, CELL = 8, 10, 36
 GX, GY = 54, 180                                  # the grid's top-left corner
-KINDS = ['arrows', 'clocks', 'bars']
+KINDS = ['arrows', 'clocks', 'bars', 'records', 'spin', 'moonwalk', 'nod']
+PEOPLE = ('spin', 'moonwalk', 'nod')
 FIELDS = ['wave', 'swirl', 'rows', 'scatter']
 PALETTES = {'neon': ((10, 14, 34), [(90, 220, 255), (255, 90, 140), (120, 255, 150), (255, 210, 80), (180, 120, 255)]),
             'paper': ((232, 226, 210), [(34, 30, 28)]),
             'arcade': ((18, 8, 30), [(255, 80, 200), (80, 240, 255), (255, 240, 100)]),
             'forest': ((8, 24, 20), [(150, 240, 170), (240, 230, 150), (120, 200, 255)])}
-CLAIM = {'arrows': ('ONE ARROW SPINS', 'THE WRONG WAY'), 'clocks': ('ONE CLOCK RUNS', 'BACKWARDS'), 'bars': ('ONE OF THESE IS', 'OFF THE BEAT')}
+CLAIM = {'arrows': ('ONE ARROW SPINS', 'THE WRONG WAY'), 'clocks': ('ONE CLOCK RUNS', 'BACKWARDS'), 'bars': ('ONE OF THESE IS', 'OFF THE BEAT'),
+         'records': ('ONE RECORD SPINS', 'BACKWARDS'), 'spin': ('ONE DYLAN TURNS', 'THE WRONG WAY'), 'moonwalk': ('ONE NICK IS', 'MOONWALKING'), 'nod': ('EVERYONE NODS YES', 'ONE SAYS NO')}
 SUB = 'FIND IT BEFORE IT LOOPS'
 TURN = 0.6                                        # the part of a beat a quarter turn takes: it lands, then waits
 
@@ -60,6 +67,46 @@ def text(c, s, x, y, sc, col, align='c'):
     return w
 
 
+SKIN, WHITE, DARK = (244, 200, 164), (248, 246, 240), (40, 26, 30)
+COAT = {'red': ((224, 54, 46), (150, 28, 30)), 'blue': ((52, 150, 238), (26, 88, 168))}
+
+
+def person(c, x, y, who, face=0, step=None, hop=0, nod=0, shake=0, mirror=1):
+    """One of the two, about 22 x 33 canvas pixels, his feet at (x, y). face: 0 front, 1 his side (nose to the right), 2 back, 3 the other
+    side. step: None standing, else the walk's phase in turns. nod / shake: how far the face has gone down / across (pixels)."""
+    A, B = COAT[who]; y -= hop
+
+    def box(x0, y0, w, h, col): c[y + y0:y + y0 + h, x + x0:x + x0 + w] = col
+    side = face in (1, 3); d = 1 if face != 3 else -1; d *= mirror
+
+    def bx(x0, y0, w, h, col): box(x0 if d > 0 else -x0 - w, y0, w, h, col)                  # the same, turned round when he looks left
+    if step is None:
+        for s in (-5, 1): box(s, -6, 4, 6, (52, 62, 104)); box(s, -2, 4, 2, DARK)
+    else:
+        for k in (0.5, 0.0):                                       # a foot is on the ground for half the turn, sliding back, and in the air for the other half
+            p = (step + k) % 1.0; fx, up = (8 - 32 * p, 0) if p < 0.5 else (-8 + 32 * (p - 0.5), int(round(4 * math.sin((p - 0.5) * 2 * math.pi))))
+            fx = int(round(fx)); col = (150, 160, 214) if k == 0 else (96, 104, 158)
+            for q in range(6): bx(int(round(fx * q / 5)) - 2, -7 + q - (up if q > 3 else 0), 4, 1, col)
+            bx(fx - 2, -3 - up, 7, 3, WHITE if k == 0 else (204, 200, 210))
+    if side: bx(-4, -15, 8, 9, A); bx(2, -15, 2, 9, WHITE); bx(-2, -13, 3, 6, B)
+    else:
+        box(-7, -15, 14, 9, A); box(-9, -14, 2, 7, B); box(7, -14, 2, 7, B)
+        if face == 0: box(-2, -15, 4, 9, WHITE)
+        else: box(-1, -15, 2, 9, B)
+    hy = -26 + (nod if face == 0 else 0)
+    if side: bx(-6, hy, 12, 11, SKIN); bx(6, hy + 5, 2, 2, SKIN); bx(2, hy + 4, 2, 3, DARK); bx(-6, hy + 2, 4, 7, (96, 60, 40))
+    else:
+        box(-7, hy, 14, 11, SKIN if face == 0 else (96, 60, 40))
+        if face == 0: box(-4 + shake, hy + 4, 2, 3, DARK); box(2 + shake, hy + 4, 2, 3, DARK); box(-1 + shake, hy + 8, 3, 1, (170, 80, 70))
+        else: box(-7, hy + 9, 14, 2, SKIN)
+    if who == 'red':
+        for q in range(6): bx(-6 + q // 2, hy - 1 - q, 13 - q - q // 2, 1, A)
+        bx(4, hy - 5, 5, 3, A); bx(7, hy - 3, 3, 3, WHITE); box(-8 if not side else -7, hy - 1, 16 if not side else 14, 3, WHITE)
+    else:
+        for q in range(9): bx(-6 + q * 6 // 8, hy - 1 - q, max(2, 12 - q * 10 // 8), 1, A)
+        box(-6, hy - 3, 12, 2, (150, 214, 255)); bx(-1, hy - 11, 3, 3, WHITE)
+
+
 def name_of(r, c):
     return 'ABCDEFGHIJ'[c] + str(r + 1)
 
@@ -69,6 +116,7 @@ class Video:
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1; self.seed = seed
         r = random.Random(seed); song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.kind = K.pick('kind', KINDS, r); self.field = K.pick('field', FIELDS, r); self.palette = K.pick('palette', sorted(PALETTES), r)
+        if self.kind in ('spin', 'moonwalk') and self.field == 'rows': self.field = 'scatter'      # a whole row alike gives him away at a glance
         a = audio.load(self.slug, t0, t1); self.n = n = min(a['n'], int(15.5 * FPS))
         if n < 8 * FPS: print('not rendered: %.1f s is too short' % (n / FPS)); sys.exit(3)
         self.t1 = t0 + n / FPS
@@ -85,6 +133,9 @@ class Video:
         f = {'wave': lambda r_, c_: (r_ + c_) * 22.5, 'rows': lambda r_, c_: r_ * 45.0 + (c_ % 2) * 22.5,
              'swirl': lambda r_, c_: math.degrees(math.atan2(r_ - cy, c_ - cx)) + 90, 'scatter': lambda r_, c_: rr.randrange(8) * 45.0}[self.field]
         self.start = [[f(r_, c_) for c_ in range(COLS)] for r_ in range(ROWS)]
+        if self.kind in PEOPLE:
+            self.bg = {'spin': (16, 58, 62), 'moonwalk': (38, 22, 58), 'nod': (30, 34, 70)}[self.kind]; rs = random.Random(seed + 5)
+            self.who = [[{'spin': 'red', 'moonwalk': 'blue'}.get(self.kind) or rs.choice(['red', 'blue']) for _c in range(COLS)] for _r in range(ROWS)]
         self.ink = (40, 36, 34) if sum(self.bg) > 380 else (236, 236, 244); self.dim = tuple(int(b + (i - b) * 0.45) for b, i in zip(self.bg, self.ink))
         self.caption = '%s %s' % tuple(x.lower() for x in CLAIM[self.kind])
 
@@ -114,6 +165,13 @@ class Video:
         if self.kind == 'bars':
             h = int(round(5 + 23 * self.jump(r, col, i))); c[y + 14 - h:y + 14, x - 10:x + 10] = colour; c[y + 15:y + 16, x - 13:x + 13] = self.dim
             return
+        if self.kind in PEOPLE: return self.somebody(c, x, y + 17, r, col, i)
+        if self.kind == 'records':
+            th = math.radians(self.angle(r, col, i)); rim = (12, 12, 16) if sum(self.bg) > 60 else (26, 26, 34)
+            cv2.circle(c, (x, y), 15, self.dim, -1, cv2.LINE_8); cv2.circle(c, (x, y), 14, rim, -1, cv2.LINE_8); cv2.circle(c, (x, y), 11, tuple(v + 26 for v in rim), 1, cv2.LINE_8)
+            yy, xx = np.mgrid[-6:7, -6:7]; disc = xx * xx + yy * yy <= 38; half = xx * math.cos(th) + yy * math.sin(th) > 0; p = c[y - 6:y + 7, x - 6:x + 7]; p[disc] = colour; p[disc & half] = WHITE; p[6, 6] = rim
+            for q in (9, 10, 12): c[y + int(round(q * math.sin(th))), x + int(round(q * math.cos(th)))] = WHITE
+            return
         th = math.radians(self.angle(r, col, i)); dx, dy = math.cos(th), math.sin(th)
         if self.kind == 'clocks':
             cv2.circle(c, (x, y), 13, colour, 1, cv2.LINE_8); c[y - 12:y - 9, x:x + 1] = colour
@@ -122,6 +180,17 @@ class Video:
         cv2.line(c, p0, p1, colour, 2, cv2.LINE_8)
         for s in (-1, 1):                                                       # the head: two strokes back from the tip
             a = th + math.pi + s * 0.55; cv2.line(c, p1, (int(round(p1[0] + 8 * math.cos(a))), int(round(p1[1] + 8 * math.sin(a)))), colour, 2, cv2.LINE_8)
+
+    def somebody(self, c, x, y, r, col, i):
+        who = self.who[r][col]; b = self.beat(i); u = b - math.floor(b); odd = (r, col) == self.odd
+        if self.kind == 'spin':                                     # a hop on the beat, and he lands facing the next way
+            k = math.floor(b) + (1 if u >= TURN / 2 else 0); hop = int(round(3 * math.sin(math.pi * min(1.0, u / TURN))))
+            person(c, x, y, who, (int(self.start[r][col] // 90) + self.sign(r, col) * k) % 4, hop=hop)
+        elif self.kind == 'moonwalk':
+            ph = b / 2 + self.start[r][col] / 360.0; person(c, x, y, who, 1, step=-ph if odd else ph, hop=1 if u < .3 else 0)
+            for q in range(3): c[y:y + 1, int(x - 15 + (q * 11 - b * 8.25) % 33)] = self.dim              # the ground goes by the same way for all of them
+        else:
+            s = math.sin(2 * math.pi * (b / 2 + .25 * (r % 2))) ; person(c, x, y, who, 0, nod=0 if odd else int(round(1.4 + 1.4 * s)), shake=int(round(2.4 * s)) if odd else 0)
 
     def small(self, i):
         c = np.empty((LH, LW, 3), np.uint8); c[:] = self.bg
@@ -133,7 +202,7 @@ class Video:
             for q in range(COLS):
                 self.cell(c, r, q, i, self.col[r][q])                    # the odd one is drawn exactly like the rest: nothing marks it, ever
         u = (i + 1) / self.n; c[566:568, 100:260] = self.dim; c[566:568, 100:100 + int(160 * u)] = self.ink
-        text(c, self.credit, LW // 2, 590, 1, self.dim)
+        if self.credit and 'tag' not in str(getattr(getattr(self, 'song_credit', None), 'mode', '')): text(c, self.credit, LW // 2, 590, 1, self.dim)
         return c
 
     def frame(self, i):

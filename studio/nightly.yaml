@@ -43,6 +43,12 @@ targets:
     experiment: true
     per_night: 1
     join: 12
+  - campaign: retro_arcade     # studio/claw_video.py (2026-12-22): a claw machine full of plush Dylans and Nicks, three coins: will it hold on?
+    style: claw                # Paused until Dylan has seen the sample; then it takes familiar's slot.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
@@ -278,7 +284,8 @@ targets:
     style: defrag
     dice: {look: {rainbow: 2, classic: 1, photo: 0}}   # photo (2026-12-21): the finished drive is a picture (five of our own). New look: 0 until Dylan has seen the sample, then 2
     experiment: true
-    per_night: 3   # 2026-12-21: 2 -> 3 (Dylan OK'd: 203 median against the page's 35). 2026-12-20 Muse builder: defrag 202 median (n=3) against dream 47 (n=12) since 12-01: dream's slot comes here. Was 1.
+    per_night: 0   # 2026-12-22 (Dylan: "let's do all of these", nostalgia to its best formats): 5 of its last 8 were shown to nobody (3-5 views), they look alike; 3 since 12-21.
+    #  # 2026-12-21: 2 -> 3 (Dylan OK'd: 203 median against the page's 35). 2026-12-20 Muse builder: defrag 202 median (n=3) against dream 47 (n=12) since 12-01: dream's slot comes here. Was 1.
     join: 20
   - campaign: psy_station      # studio/tripintro_video.py: a whole trip in the life-sim look (breathing room, tracers, form constants, a
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -366,6 +373,18 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: earth_data     # studio/under_video.py (2026-12-22): every earthquake under a place, at its true depth, scanned down to the sinking plate
+    style: under             # Paused until Dylan has seen the samples; then one of track's four slots.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: earth_data     # studio/people_video.py (2026-12-22): how few squares hold half of a country
+    style: people            # Paused until Dylan has seen the samples; then one of duel's slots.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: earth_data     # studio/drain_video.py (2026-12-22): the oceans drained in 3D
     style: drain
     audio: instrumental
@@ -508,6 +527,12 @@ targets:
     # the libraries' tape stock from being booked (src/cli.py _retired_clips).
     per_night: 0               # 1 until 2026-11-29, 3 until 2026-11-27 (4 before, 7 before that)
     join: 40
+  - campaign: nostalgia     # studio/corner_video.py (2026-12-22): a screensaver logo on a bedroom television, the duo on the rug: will it hit the corner?
+    style: corner           # Paused until Dylan has seen the sample; then it takes memorytake's slot.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 20
   - campaign: nostalgia     # studio/onenight_video.py (2026-12-21): PICK WHERE YOU WAKE UP. Four places in a grid on frame 0, a stake, a count from
     style: onenight         # three, then each place: two comforts and one quiet wrong detail. Paused until Dylan has seen the sample; then it
     audio: instrumental
@@ -516,7 +541,7 @@ targets:
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-18 (Dylan: "go for it"): Muse's formats in the PS2-look suburb: "POV: you wake up from a nap" (loops) and the POV day arc with camcorder stamps (studio/nostalgia_video.py)
     style: memory
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
-    per_night: 1
+    per_night: 2               # 2026-12-22: 1 -> 2, the page's best (142 median)
     join: 20
   - campaign: nostalgia        # studio/memorytake_video.py (2026-12-20): a childhood day in one camera move through the page's PS2-sims suburb
     audio: instrumental        # (bedroom, hall, kitchen, TV, backyard, the street at dusk, the mall), a stunt on every downbeat, the kid dancing,
@@ -747,6 +772,12 @@ targets:
     experiment: true
     per_night: 2
     join: 20                # only where it starts looking: it cuts its own ~20 s of whole bars
+  - campaign: nyc_daily     # studio/nycdata_video.py (2026-12-22): 311 reports as towers on a night map (rats, ice cream trucks, new year's eve), the subway waking up
+    style: nycdata          # Paused until Dylan has seen the samples; then it takes both of the postcards' slots.
+    paused: true
+    experiment: true
+    per_night: 2
+    join: 24
   - campaign: nyc_daily     # nyc.daily.aesthetic from 2026-12-17: postcard moments (studio/postcard_render.py; Blender: studio/planet/moments.py,
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: postcard         # hero.py, act.py): the 7 at sunset, bodega coffee, a busker, dominoes, rooftop fireworks... cut on beats under
@@ -1011,6 +1042,7 @@ targets:
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
+    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 0}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
     per_night: 3            # "comment the square" line (no engagement bait). He saw the sample.
     # 2026-12-22 Muse builder: 2 -> 3. 8bit.tests' per-post views are readable now: oddone 2,282 median (n=11, none under 405) with
     # 88,282 / 40,274 / 20,066 / 14,793, the page's four biggest; tests8 1,287 on its last 10. posts_per_day 7 -> 8.
