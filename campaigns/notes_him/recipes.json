@@ -390,6 +390,20 @@
     "light",
     "dark"
    ]
+  },
+  "edit_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
+   ]
   }
  },
  "nightly": [
@@ -2953,6 +2967,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s03_edit_him_511726.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "edit_him",
+   "seed": 511726,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "caption": "meal prep sunday",
+    "page": "him",
+    "t0": 103.1158,
+    "t1": 119.14913333333332,
+    "hit": 13.007
+   },
+   "knobs": {
+    "script": "him4",
+    "look": "lagoon",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -3216,6 +3264,20 @@
    "mode": [
     "light",
     "dark"
+   ]
+  },
+  "edit_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
    ]
   }
  },
