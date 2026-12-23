@@ -1,34 +1,34 @@
-frame 0 of 355, 17 s
-frame 30 of 355, 80 s
-frame 60 of 355, 161 s
-frame 90 of 355, 208 s
-frame 120 of 355, 273 s
-frame 150 of 355, 339 s
-frame 180 of 355, 373 s
-frame 210 of 355, 422 s
-frame 240 of 355, 484 s
-frame 270 of 355, 547 s
-frame 300 of 355, 620 s
-frame 330 of 355, 704 s
-done /home/runner/work/ugc-factory/ugc-factory/out/bakery.mp4 11.8 s of film in 776 s
+frame 0 of 355, 23 s
+frame 30 of 355, 137 s
+frame 60 of 355, 270 s
+frame 90 of 355, 343 s
+frame 120 of 355, 449 s
+frame 150 of 355, 562 s
+frame 180 of 355, 608 s
+frame 210 of 355, 688 s
+frame 240 of 355, 784 s
+frame 270 of 355, 888 s
+frame 300 of 355, 1009 s
+frame 330 of 355, 1155 s
+done /home/runner/work/ugc-factory/ugc-factory/out/bakery.mp4 11.8 s of film in 1268 s
 	Command being timed: "env CQ_GAG_VERSE=bakery python studio/gags_video.py studio/songs/fixation 1 out/bakery.mp4"
-	User time (seconds): 3042.94
-	System time (seconds): 5.88
-	Percent of CPU this job got: 392%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 12:56.92
+	User time (seconds): 4910.38
+	System time (seconds): 9.25
+	Percent of CPU this job got: 387%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 21:08.20
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1031672
+	Maximum resident set size (kbytes): 1009064
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 1613
-	Minor (reclaiming a frame) page faults: 1556959
-	Voluntary context switches: 170785
-	Involuntary context switches: 550538
+	Major (requiring I/O) page faults: 1752
+	Minor (reclaiming a frame) page faults: 1386842
+	Voluntary context switches: 169674
+	Involuntary context switches: 924828
 	Swaps: 0
-	File system inputs: 174296
-	File system outputs: 89392
+	File system inputs: 188504
+	File system outputs: 89640
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
