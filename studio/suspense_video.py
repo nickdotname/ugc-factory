@@ -22,6 +22,7 @@ LINES = {'corner': ['will it hit the corner?', 'nobody move', 'friday night, 200
 
 def grid(song, t0, want):
     """Beats from t0 on, and the bar line nearest `want` seconds in (every fourth beat from the first)."""
+    t0 = min(t0, max(song['beat_times'][0], song['beat_times'][-1] - want - 8))      # a song whose counted beats stop early (Notta Problem, 88 s): the latest stretch that has them (2026-12-23: claw failed a night)
     b = [x for x in song['beat_times'] if x >= t0 - .01]; dn = [x for x in (song.get('downbeats') or song.get('downbeat_times') or b[::4]) if x >= b[0] + 4]
     a = b[0]; land = min(dn, key=lambda x: abs(x - a - want)); return a, [round(x - a, 3) for x in b if x < land + 8], land - a
 
