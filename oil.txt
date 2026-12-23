@@ -1,2 +1,7 @@
-sheet out/oil.png {'medium': 'oil', 'dye': 'marmalade'} n 404 land 236 {'medium': 'oil', 'lift': 1.0}
-oil exit 0 35 s 4 cpus
+0 / 443
+90 / 443
+180 / 443
+270 / 443
+360 / 443
+done out/oil.mp4 {'scene': 'oil', 'dye': 'sunday'}
+oil exit 0 237 s 4 cpus
