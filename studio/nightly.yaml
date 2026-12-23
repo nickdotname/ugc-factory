@@ -17,12 +17,13 @@ first_fill_cap: 16
 # nostalgia (56 min: onenight 28, memorytake 16, memory 12) and algo_races (31 min: three 3D races) move out: about 170 left.
 own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station, nostalgia, algo_races, retro_arcade, earth_data]   # the last two 2026-12-22: claw, under and people
 targets:
-  - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
-    audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
-    style: arcade3d            # MIT templates in studio/animkit (HyperFrames + three.js in Chrome), our own jokes from studio/animkit/specs.py.
-    experiment: true           # live 2026-12-18 (Dylan saw the samples: "these are all great ... make sure it experiments and improves")
-    per_night: 1               # 2026-12-23: one slot to jump (median 39 views, n=7, the weakest style on the page; brick 136, listen 120). Was 2
-    join: 8                    # the scenes are ~7 s; the song plays under them from the window's start
+  - campaign: retro_arcade     # studio/arcade3d_video.py: every video another 3D game of 1995-2006 that never existed (pause, kart, snow, farm, fish),
+    style: arcade3d            # our own worlds on our own console kit (studio/animkit/skills/worlds). 2026-12-23: the car chase and the kitchen fire are gone
+    paused: true               # until Dylan has seen the samples of the worlds
+    require: [world]           # the clips of the two old scenes have no such knob: never booked again
+    experiment: true
+    per_night: 1               # 2026-12-23: one slot to jump. Was 2
+    join: 22                   # 32 beats, 12-22 s
   - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: nycroute            # live 2026-12-18 (Dylan saw the sample). Learnable: place, hook (incl. none)
@@ -503,6 +504,13 @@ targets:
     per_night: 1              # day, each posts once, always a regular post ("not trial reels")
     trial_share: 0
     join: 20
+  - campaign: museum_zoom     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
+    style: lyricmat           # dry. Made only when no hand-made film is left (stands_in_for) and posted in its slot (selection.stand_in in
+    paused: true               # config.yaml); regular posts. Needs verses Dylan has checked (studio/lyricmat/verses.json). Waits for his yes
+    stands_in_for: gags
+    per_night: 1
+    trial_share: 0
+    join: 20
   - campaign: museum_zoom     # studio/flight_video.py: a painting cut into planes, one unbroken camera path, a bird leading (review 2026-12-21)
     style: flight
     paused: true               # until Dylan has seen a sample; one painting so far (Bruegel's Hunters), so at most one a week until there are more
@@ -610,6 +618,12 @@ targets:
     # the libraries' tape stock from being booked (src/cli.py _retired_clips).
     per_night: 0               # 1 until 2026-11-29, 3 until 2026-11-27 (4 before, 7 before that)
     join: 40
+  - campaign: nostalgia     # studio/inside_video.py (2026-12-23): a paper plane flies out of a bedroom into a toy, and there is a world in it, and another toy in that ...
+    style: inside           # Paused until Dylan has seen the sample; then it needs a slot from a live style (dream's is already gone). Needs bpy; ~35-60 min a video on a runner (CQ_IN_MIN caps it by drawing fewer samples)
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: nostalgia     # studio/corner_video.py (2026-12-22): a screensaver logo on a bedroom television, the duo on the rug: will it hit the corner?
     style: corner           # Paused until Dylan has seen the sample; then it takes memorytake's slot.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
@@ -642,7 +656,7 @@ targets:
     join: 15
   - campaign: nick_studio   # 2026-12-16 (Dylan): the 3D pick a side here too (nightly.py sides_skins: sprouts, garage, rooftop)
     style: sides
-    per_night: 1
+    per_night: 0               # 2026-12-23 (Dylan): only the show on this page's grid while it runs; the rest comes back as trial reels
     join: 20
   - campaign: nick_studio   # 2026-12-21: the till receipt (studio/receipt_video.py): the song as the punchline in a look only this page has.
     style: receipt          # Paused until Dylan has seen the samples. When it goes live, `sides` above goes to per_night 0: all three band
@@ -651,7 +665,7 @@ targets:
     join: 12
   - campaign: nick_studio   # 2026-12-21: a cartoon skit of the hat duo (studio/skit_video.py), after the reels that travel for bands: a problem
     style: skit             # on frame 0, a reaction by 2 s, the sung line as the answer. Paused until Dylan has seen the sample.
-    per_night: 1
+    per_night: 0               # 2026-12-23 (Dylan): only the show on this page's grid while it runs; the rest comes back as trial reels
     join: 12
   - campaign: nick_studio   # Loose Change (formerly nickdotname, through Buffer): kinetic type, its own look, unlike close__quarters and dylancantor23
     style: type
@@ -1216,10 +1230,10 @@ targets:
     dice: {take: {still: 1, flying: 1}}
     per_night: 1
     join: 24
-  - campaign: psy_station     # studio/tale_video.py (2026-12-23, Dylan: "they kind of all just feel the same"): six short stories, each with its own medium,
-    style: tale               # palette, cast and voice (oil paintings, a three-ink print, a silent film, a counting book, a safety card, sock puppets).
+  - campaign: psy_station     # studio/tale_video.py (2026-12-23, Dylan: "they kind of all just feel the same"): twelve short stories, each with its own medium,
+    style: tale               # palette, cast and voice (oil paint, three-ink print, silent film, counting book, safety card, sock puppets, toy theatre, plasticine, hand shadows, weather board, cave wall, airport x-ray).
     paused: true              # until Dylan has seen the samples. When it goes live take the same number off tripintro / spirit: posts a day do not go up.
-    experiment: true          # A story stays off the page for 45 days (nightly.py REPEAT_DAYS), so six stories are six videos: write more to run it nightly.
+    experiment: true          # A story stays off the page for 45 days (nightly.py REPEAT_DAYS), so twelve stories are twelve videos in 45 days: every fourth night, or write more.
     per_night: 1
     join: 40
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
@@ -1266,6 +1280,14 @@ targets:
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
+  - campaign: lowpoly_stories     # @what.if.town, 2026-12-23 (Dylan, the fourth time: "still sub par compared to what actually goes viral"):
+    style: townlaw                # one rule, a roll call of people living with it, one kid it goes wrong for, a loop (studio/townlaw_video.py,
+    # stories in studio/townlaw_stories.py). Paused until Dylan has seen the sample. Going live: take one of blox's two slots here and in
+    # campaigns/lowpoly_stories/config.yaml style_quota (posts a day stay the same) and set `townlaw` live in studio/cast.py.
+    paused: true
+    per_night: 1
+    join: 44                      # the renderer sets its own length (30-40 s) from where its window starts
+    retire: {voice: ['off']}
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-19 (after a reel Dylan sent): the song's lyrics BUILT INTO the blox town, one
     style: lyricworld             # phrase a shot on the line starts: lit windows, a neon sign, the chalk board, a speech bubble, block letters
     # in the road, flowers on a hill, stars, a falling crate, then a pull-back over the town with every line still lit
