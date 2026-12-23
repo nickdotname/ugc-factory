@@ -1175,6 +1175,15 @@ targets:
   # 2026-12-21: the line on a real-looking thing that moves to finish it (studio/sign_video.py, bank studio/notes/signs.json).
   # Paused until Dylan has seen the samples. When he says yes: un-pause, and take the slot from the gradient cards
   # (notes_<page> per_night 2 -> 1), never from more posts a day. moth.ate.my.notes left out (restricted).
+  # 2026-12-22: the pen letter (studio/penletter_video.py): one hand-drawn film per song, never twice on the page (nightly.py
+  # penletter_ok), so this only makes something when a song has a new letter in studio/penletter/letters/.
+  - campaign: notes_her
+    style: penletter
+    paused: true               # until Dylan has seen the sample
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 12
   - campaign: notes_her
     style: sign_her
     trial: true                # 2026-12-21 Dylan: "we can test them but idk if they'll do as well": two pages, trial reels only

@@ -543,3 +543,5 @@ since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` i
 ## Try renders (2026-12-22)
 - **`anim-try-out` loses files when several helpers publish at once**: publish_try.sh gives up after ten rejected pushes and the job is still green. Push each helper's samples to a branch of its own (`<branch>-out`). Run artifacts can't be downloaded from a cloud session (the storage host is blocked).
 - **Try runs share the runners with `publish.yml`**: seven queued render jobs made live posts late. `max-parallel: 2`, one try run at a time, stills locally first.
+
+- **Never `import nightly` in a test or a script**: it is a job, not a module, and starts tonight's rendering (2026-12-22: a test did; it was stopped before anything was uploaded or pushed). Load the one function with `ast`, as tests/test_nightly.py and tests/test_penletter.py do.
