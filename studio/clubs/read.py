@@ -11,14 +11,23 @@ S = {
 }
 
 
+def free(n, lines):
+    """A stand-in in the free voice (Kokoro), so the pictures can be timed while the paid voice waits: studio/clubs/standin."""
+    import shutil, voice
+    out = os.path.join(HERE, 'standin'); os.makedirs(out, exist_ok=True); rec = []
+    if os.path.exists(os.path.join(out, n + '.json')): return
+    for i, l in enumerate(lines): p, d, ws = voice.speak(l, 'am_puck', 1.12); shutil.copy(p, os.path.join(out, '%s_%d.wav' % (n, i))); rec.append(dict(text=l, dur=round(d, 3), words=ws))
+    json.dump(rec, open(os.path.join(out, n + '.json'), 'w'))
+
+
 def main():
     import soundfile as sf, cast, eleven
-    out = os.path.join(HERE, 'voice'); os.makedirs(out, exist_ok=True); bad = 0
+    out = os.path.join(HERE, 'voice'); os.makedirs(out, exist_ok=True)
     print('characters', sum(len(l) for v in S.values() for l in v), eleven.account())
     for n, lines in S.items():
         if os.path.exists(os.path.join(out, n + '.json')): continue
         try: got = eleven.read_lines(lines, cast.DREW, 'brisk', 'clubs', 48000, 'eleven_v4')
-        except eleven.Unavailable as exc: print('::warning::%s: %s' % (n, exc)); bad += 1; continue
+        except eleven.Unavailable as exc: print('::warning::%s: %s' % (n, exc)); free(n, lines); continue
         rec = []
         for i, (y, ws) in enumerate(got): sf.write(os.path.join(out, '%s_%d.wav' % (n, i)), y, 48000, subtype='PCM_16'); rec.append(dict(text=lines[i], dur=round(len(y) / 48000, 3), words=ws))
         json.dump(rec, open(os.path.join(out, n + '.json'), 'w')); print(n, sum(r['dur'] for r in rec))
