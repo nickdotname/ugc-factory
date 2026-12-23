@@ -75,6 +75,10 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
    ]
   },
   "sides": {
@@ -3958,6 +3962,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_race_864565.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "race",
+   "seed": 864565,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "paths",
+    "beats": "44",
+    "theme": "synth",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "credit": "tag",
+    "maze": "dfs-greedy-astar",
+    "duo": "elf",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -3986,6 +4028,11 @@
     "santa": 2.0,
     "elf": 2.0,
     "none": 1.0
+   },
+   "opener": {
+    "none": 3.0,
+    "typed": 0.0,
+    "punch": 1.0
    }
   },
   "sides": {
@@ -4128,6 +4175,10 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
    ]
   },
   "sides": {
