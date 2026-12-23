@@ -361,7 +361,7 @@ important to the plot". Measured first, written second:
 | moment | how clear it is | story |
 |---|---|---|
 | Myth of Sisyphus: no drums from 113.12 s, a roll at 126.04, the kit at 127.17 | the drum stem falls ~30 dB; below 120 Hz the mix falls ~20 dB | **drummer**, made |
-| Talk: the bass arrives at 15.1 s | the bass stem goes from about -70 to -30 dB | bass, written; weak on a phone speaker |
-| Talk: no voice from 98.6 to 102.3 s | digital silence in the stem, back loud | freeze, written |
-| Hair of the Dog: the voice ends at 119.9 s, the rest at about 121 | the song's own end | parts, written |
+| Talk: the bass arrives at 15.1 s | the bass stem goes from about -70 to -30 dB | **bass**, staged; a phone speaker plays little of it, so everything under 150 Hz is cut before the drop and the picture goes from grey to colour on it |
+| Talk: no voice from 96.65 to 102.38 s | digital silence in the stem, back loud | **freeze**, staged |
+| Hair of the Dog: the voice ends at 119.9 s, the rest at about 121 | the song's own end | **parts**, staged: a clock ticks in the quiet, so that it is a room and not a broken file |
 | Passage (Waiting): no drums 84.2 to 93.4 s | the drums sit ~25 dB under the rest: nobody would hear them stop | dropped |
