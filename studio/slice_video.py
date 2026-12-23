@@ -14,7 +14,7 @@ the pigeon comes in again and the film is back at its first frame.
 Why: New York pages live on what New Yorkers do not react to (reviews/2026-12-22-niche-winners.md: the row that will not
 look at the showtime dancer), and this page's postcards had no event and nothing to wait for.
 
-What differs from night to night (all knobs): block (nine real ones), light (golden, day, dusk, snow), item, first and
+What differs from night to night (all knobs): block (five real ones), light (golden, day, dusk, snow), item, first and
 order of the stops (8 street gags for 6 places), the hook, his clothes and every house. True things: the streets of each
 block really meet, and an elevated line stands only where one runs over that street (BLOCKS). The houses, the shop names
 and everything that happens are made up. No logos, no line bullets, no real people."""
@@ -24,12 +24,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import knobs as K
 
 FPS = 30
-# A block: streets in the order the camera flies them (s0, s1, s2, s3; s0 and s2 are the long sides and face each other,
-# el = the line over s2, or None), the words under the hook, building kinds, shop signs.
+# A block: streets in the order the camera flies them with the houses on its left (so the block is the right way round on a
+# map: 37 Av westbound, left into 81 St, left into Roosevelt Av, left into 82 St); el = the line over the third, or None, the words under the hook, building kinds, shop signs.
 BLOCKS = {
-    'jackson-heights': dict(streets=['37 Av', '82 St', 'Roosevelt Av', '81 St'], el='7', where='Jackson Heights, Queens', boro='queens', kinds=['prewar', 'low', 'tenement'], shops=['PANADERIA', 'SARI PALACE', 'MOMO', 'FARMACIA', 'JEWELERS', 'TAQUERIA', 'PHONE REPAIR', 'BAKERY']),
+    'jackson-heights': dict(streets=['37 Av', '81 St', 'Roosevelt Av', '82 St'], el='7', where='Jackson Heights, Queens', boro='queens', kinds=['prewar', 'low', 'tenement'], shops=['PANADERIA', 'SARI PALACE', 'MOMO', 'FARMACIA', 'JEWELERS', 'TAQUERIA', 'PHONE REPAIR', 'BAKERY']),
     'astoria': dict(streets=['32 St', '30 Av', '31 St', '31 Av'], el='N', where='Astoria, Queens', boro='queens', kinds=['tenement', 'low', 'tenement'], shops=['BAKERY', 'FISH MARKET', 'CAFE', 'OLIVE OIL', 'PHARMACY', 'BUTCHER', 'PIZZA', 'LAUNDROMAT']),
-    'bensonhurst': dict(streets=['85 St', '21 Av', '86 St', '20 Av'], el='D', where='Bensonhurst, Brooklyn', boro='brooklyn', kinds=['low', 'tenement', 'low'], shops=['PORK STORE', 'PASTRY SHOP', 'FRUIT MARKET', 'BUBBLE TEA', 'PHARMACY', 'NAILS', 'PIZZA', 'SHOE REPAIR']),
+    'bensonhurst': dict(streets=['85 St', '20 Av', '86 St', '21 Av'], el='D', where='Bensonhurst, Brooklyn', boro='brooklyn', kinds=['low', 'tenement', 'low'], shops=['PORK STORE', 'PASTRY SHOP', 'FRUIT MARKET', 'BUBBLE TEA', 'PHARMACY', 'NAILS', 'PIZZA', 'SHOE REPAIR']),
     'fordham': dict(streets=['Walton Av', 'E 181 St', 'Jerome Av', 'E Burnside Av'], el='4', where='Jerome Av, the Bronx', boro='bronx', kinds=['prewar', 'tenement', 'prewar'], shops=['AUTO GLASS', 'CUCHIFRITOS', 'BARBER SHOP', 'FARMACIA', 'UNISEX SALON', '99c & UP', 'LAUNDROMAT', 'BOTANICA']),
     'east-village': dict(streets=['St Marks Pl', '1 Av', 'E 7 St', 'Avenue A'], el=None, where='East Village, Manhattan', boro='manhattan', kinds=['tenement', 'tenement', 'brownstone'], shops=['RECORDS', 'RAMEN', 'TATTOO', 'PIEROGI', 'VINTAGE', 'PIZZA', 'BOOKS', 'EGG CREAMS']),
 }
@@ -55,13 +55,15 @@ def order(rng, el, first=None, time='golden'):
     return ['steal'] + s[:4] + [up or 'train', 'tank', 'laundry'] + s[4:6]
 
 
-def clock(song, t0):
+def clock(song, t0, song_dir):
     """The eleven landings and the length, in seconds from the start: every landing a beat, about 1.9 s apart, and the
     whole thing whole beats long, so the song's own pulse carries every hand-over."""
-    import beat as audio
+    import beat as audio, soundfile as sf
     spb = 60.0 / song['tempo']; n = max(2, int(round(1.9 / spb)))
     if n % 2 and n > 3: n = n - 1 if abs((n - 1) * spb - 1.9) < abs((n + 1) * spb - 1.9) else n + 1
-    b0 = max(0, int(math.ceil(audio.beat_of_time(song, t0) / 4.0 - 1e-6) * 4)); tail = int(math.ceil(2.6 / spb))
+    tail = int(math.ceil(2.4 / spb)); import pagetake as PT
+    last = math.floor((audio.beat_of_time(song, sf.info(PT.master_of(song_dir)).duration) - n * LEGS - tail - 1) / 4) * 4      # it must end inside the song
+    b0 = max(0, min(int(math.ceil(audio.beat_of_time(song, t0) / 4.0 - 1e-6) * 4), last))
     ts = audio.time_of_beat(song, b0); at = [audio.time_of_beat(song, b0 + n * i) - ts for i in range(LEGS + 1)]
     return ts, [round(float(x), 4) for x in at], round(float(audio.time_of_beat(song, b0 + n * LEGS + tail) - ts), 3)
 
@@ -71,7 +73,7 @@ def plan(song_dir, seed, t0):
     rng = random.Random(seed * 104729 + 17)
     block = K.pick('block', sorted(BLOCKS), rng); time = K.pick('time', TIMES, rng); item = K.pick('item', list(ITEMS), rng, [3, 1, 1])
     first = K.pick('first', STREET, rng); hook = K.pick('hook', list(HOOKS), rng); b = BLOCKS[block]
-    ts, at, dur = clock(song, t0); gags = order(rng, b['el'], first, time); him = rng.choice(HIM); shops = b['shops'][:]; rng.shuffle(shops)
+    ts, at, dur = clock(song, t0, song_dir); gags = order(rng, b['el'], first, time); him = rng.choice(HIM); shops = b['shops'][:]; rng.shuffle(shops)
     air = [round(at[2] + .4, 2), round(at[5] + .3, 2), round(at[8] + .2, 2)]
     sp = dict(seed=seed * 31 + 7, n=int(round(dur * FPS)), dur=dur, at=at, gags=gags, time=time, item=item, el=bool(b['el']), kinds=b['kinds'], low=1.0, shops=shops, streets=b['streets'], where=b['where'], him=him,
               air=air, pig=[round(at[3] + .6, 2), round(at[6] + .6, 2)], hook=HOOKS[hook].format(i=ITEMS[item]), end=ENDS[item], endAt=.75, credit='\u266a %s, Close Quarters' % song.get('title', ''))

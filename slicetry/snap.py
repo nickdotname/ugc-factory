@@ -18,6 +18,7 @@ with sync_playwright() as p:
     try: pg.wait_for_function('window.__seek',timeout=120000)
     except Exception as e: print('no seek'); sys.exit(1)
     print('load %.1f'%(time.time()-a))
+    print(pg.evaluate('()=>window.__cam()'))
     for t in ts:
         a=time.time(); pg.evaluate('t=>window.__seek(t)',t); d=time.time()-a; f='/tmp/f_%d.png'%os.getpid(); pg.screenshot(path=f); im=Image.open(f).convert('RGB'); 
         if w!=1080: im=im.resize((w,w*16//9),Image.LANCZOS)

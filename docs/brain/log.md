@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22 (night): **slice** (nyc.daily.aesthetic, paused until Dylan has seen the samples): one take round a New York block after a stolen slice; it changes hands on a beat every two seconds, he never looks up. Meant for the postcard's slot. [[styles]]
 - 2026-12-22 (22:15, Dylan on the samples: "a little too still ... but they're def good to post anyway", "Really like the lyric videos that will be a great series"): **live**: sonic.dancer `crowd` (three a day in turn from four styles, posts a day unchanged) and the illuminated-manuscript verse of Evil Close Quarters on @close__quarters. More movement for crowd, and more lyric verses, are being built.
 - 2026-12-22 (night): `gags` verse **manuscript** (Evil Close Quarters 2:33): an illuminated manuscript that comes alive, engine studio/gags_manuscript.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (22:00, Dylan: "Let's trial reel the runner ups at first"): what.if.town blox and psychedelic.station tripintro / mind read about half their videos in the runner-up ElevenLabs voices (Lawrence; Hollis), knob `reader`, always as trial reels; the rest keep the free voice. The picks (Drew, Matthew George) stay off until the numbers are in. The show cannot do trials (Buffer).
