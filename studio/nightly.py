@@ -376,11 +376,14 @@ def gags_ok(slug, past):
     return any(v.get('live') and '%s/%s' % (slug, v['key']) not in gags_shown(past) for v in vs)
 
 
+def held_nights():
+    """The nights of held_video.NIGHTS that are live (one marked `soon=True` waits until Dylan has seen a sample)."""
+    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: return set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
+
+
 def held_ok(slug, past):
     """`held` is Subway Maintenance only, and each night in held_video.NIGHTS is one film: nothing once every one has been made."""
-    if slug != 'subway-maintenance': return False
-    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: nights = set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
-    return bool(nights - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
+    return slug == 'subway-maintenance' and bool(held_nights() - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
 
 
 def penletter_ok(slug, past):
@@ -1108,6 +1111,8 @@ def run_target(t):
     menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
     odds = (rec.get('odds') or {}).get(style)
     if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render
+    if style == 'held':                                       # only the nights not made yet: the renderer's recorded menu knows the old ones only
+        menu = dict(menu, night=sorted(held_nights() - {(e.get('knobs') or {}).get('night') for e in rec.get('nightly', []) if e.get('style') == 'held'}))
     if style == 'spirit': menu, odds = spirit_menu(menu, odds)   # every spirit script, weighted by depth, before its first render
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     if style == 'postcard':                                   # every moment that may lead, before the renderer has recorded its menu (2026-12-19: the menu had no `lead`, so nothing kept leads fresh)
