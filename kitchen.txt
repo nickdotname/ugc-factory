@@ -1,2 +1,2 @@
 sheet out/kitchen.png {'medium': 'kitchen', 'paper': 'avocado'} n 404 land 236 {'medium': 'kitchen', 'lift': 1.0}
-kitchen exit 0 22 s 4 cpus
+kitchen exit 0 29 s 4 cpus
