@@ -1,11 +1,4 @@
-Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/medium_video.py", line 18, in <module>
-    from drop import *
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/spheres/drop.py", line 11, in <module>
-    import onewait as O
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/onewait.py", line 22, in <module>
-    import beat as audio
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/mathviz/beat.py", line 3, in <module>
-    import numpy as np, soundfile as sf, librosa
-ModuleNotFoundError: No module named 'librosa'
-oil exit 1 0 s 4 cpus
+/home/runner/work/ugc-factory/ugc-factory/studio/media/oil.py:23: RuntimeWarning: overflow encountered in exp
+  for _ in range(n): x, y, s = g.uniform(-1.1, 1.1), g.uniform(-1.9, 1.9), g.uniform(a, b); f = np.maximum(f, 1 / (1 + np.exp((np.hypot(self.px - x, (self.py - y) * g.uniform(.8, 1.2)) - s) * 40)))
+sheet out/oil.png {'medium': 'oil', 'dye': 'marmalade'} n 404 land 236 {'medium': 'oil', 'lift': 1.0}
+oil exit 0 26 s 4 cpus
