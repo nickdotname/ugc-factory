@@ -88,8 +88,8 @@ class Film:
         m = s.m; J, HD, TR, FD, EY, MO = [], [], [], [], [], []
         for a in m.cast(t):
             j, h, tr, f = R.runner(*a['run'], a); J.append(j); HD.append(h); TR.append(tr); FD.append(f); EY.append(a.get('eyes', (0, 0, 0, 0))); MO.append(a.get('mouth', (.4, .6, 0, 0)))
-        yaw, pit, dist, ty, roll, fl, tx = m.camera(t); B = R.ry(yaw) @ R.rx(-pit); f = B @ np.array([0, 0, -1.]); r = B @ np.array([1., 0, 0]); up = B @ np.array([0, 1., 0]); tgt = np.array([tx, ty, 0]); co = tgt - f * dist; c, q = math.cos(roll), math.sin(roll); r, up = r * c + up * q, up * c - r * q
-        ball = m.ball(t); beat = m.beat(t); w = s.words.field(t, beat); D = m.WORDS_AT * 1.; k = D / fl * 2 / H; hw, hh = Words.PW / 2 * k, Words.PH / 2 * k; sw = .13 * math.sin(t * 1.78), .10 * math.sin(t * 2.67 + 1); n = -f + r * sw[0] + up * (sw[1] + .12); n /= np.linalg.norm(n); wr = np.cross(up, n); wr /= np.linalg.norm(wr); wu = np.cross(n, wr); cy = (H / 2 - (m.WORDS_Y + Words.PH / 2)) * k; tc = co + f * D + r * (495 - W / 2) * k + up * cy
+        yaw, pit, dist, ty, roll, fl, tz = m.camera(t); B = R.ry(yaw) @ R.rx(-pit); f = B @ np.array([0, 0, -1.]); r = B @ np.array([1., 0, 0]); up = B @ np.array([0, 1., 0]); tgt = np.array([0, ty, tz]); co = tgt - f * dist; c, q = math.cos(roll), math.sin(roll); r, up = r * c + up * q, up * c - r * q
+        ball = m.ball(t); beat = m.beat(t); w = s.words.field(t, beat); D = min(m.WORDS_AT, dist - 1.15); k = D / fl * 2 / H; hw, hh = Words.PW / 2 * k, Words.PH / 2 * k; sw = .13 * math.sin(t * 1.78), .10 * math.sin(t * 2.67 + 1); n = -f + r * sw[0] + up * (sw[1] + .12); n /= np.linalg.norm(n); wr = np.cross(up, n); wr /= np.linalg.norm(wr); wu = np.cross(n, wr); cy = (H / 2 - (m.WORDS_Y + Words.PH / 2)) * k; tc = co + f * D + r * (495 - W / 2) * k + up * cy
         if w is not None: w[:, :, 0] *= k; s.txt.write(np.ascontiguousarray(w[::-1]).tobytes())
         cf = np.stack
         u = dict(uT=t, uS=m.SPEED * t, uBeat=beat, uCo=co, uCr=r, uCu=up, uCf=f, uFl=fl, J=np.concatenate(J), HD=cf([h.T for h in HD]), TR=cf([h.T for h in TR]), FD=np.concatenate(FD), EY=np.array(EY), MO=np.array(MO), uBall=np.array(ball['at']), uRoll=ball['roll'], uBF=ball['face'].T, uBE=np.array(ball['eyes']), uCurl=R.curls(t), uTc=tc, uTr=wr, uTu=wu, uTn=n, uTs=(hw, hh), uTd=.075 if w is not None else 0., uConeOn=1.)
@@ -100,7 +100,7 @@ class Film:
         u = s.uniforms(t); seam = s.m.seam(t); tex = dict(uTxt=s.txt)
         if s.only: seam = dict(kind=0, p=0., mats=[s.only])
         u.update(uKind=seam['kind'], uP=seam['p'], uN=len(seam['mats'])); L = []
-        for i, n in enumerate(seam['mats']): L.append(s.mat(n).draw(dict(u, uMine=i), tex))
+        for i, n in enumerate(seam['mats']): L.append(s.mat(n).draw(dict(u, uMine=i, uS=u['uS'] * (1. if n == 'vinyl' else getattr(s.m, 'FAST', 1.))), tex))
         u['uR'] = (s.comp.w, s.comp.h); u['uGlow'] = [s.m.GLOW.get(n, 0.) for n in seam['mats']] + [0.] * (10 - len(seam['mats'])) if 'uGlow' in s.comp.prog else None
         if u['uGlow'] is None: u.pop('uGlow')
         s.comp(u, {'uL%d' % i: (L[i] if i < len(L) else s.blank) for i in range(10)}); a = s.fx(dict(uR=(s.comp.w, s.comp.h)), dict(uI=s.comp.tex[0])) and s.fx.read(); g = a[:, :, 3]; im = a[:, :, :3]
