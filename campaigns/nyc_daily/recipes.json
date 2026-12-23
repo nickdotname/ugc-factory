@@ -3610,6 +3610,79 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_postcard_252764.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "postcard",
+   "seed": 252764,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "caption": "how new york must feel like...",
+    "moments": [
+     "train7",
+     "laundromat",
+     "pizza",
+     "steamstack"
+    ],
+    "shots": [
+     {
+      "moment": "train7",
+      "turn": 8,
+      "variant": {
+       "time": "dusk",
+       "cam": "aisle"
+      }
+     },
+     {
+      "moment": "laundromat",
+      "turn": 2,
+      "variant": {
+       "walls": "pink",
+       "people": 2,
+       "cam": "row"
+      }
+     },
+     {
+      "moment": "pizza",
+      "turn": 2,
+      "variant": {
+       "cam": "counter"
+      }
+     },
+     {
+      "moment": "steamstack",
+      "turn": 2,
+      "variant": {
+       "cam": "across"
+      }
+     }
+    ]
+   },
+   "knobs": {
+    "format": "postcard",
+    "lead": "train7",
+    "shots": 4,
+    "line": "how new york must feel like...",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
