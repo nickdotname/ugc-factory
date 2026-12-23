@@ -36,7 +36,7 @@ CAMEL = [np.array(p, np.float32) for p in ([(-.9, .95), (-.75, 1.25), (-.45, 1.3
 
 
 class Dunes(World):
-    SHADER = 'dunes.glsl'; SAY = ('is the desert\nmoving?', 'shh. somebody\'s\nasleep'); INK = ('#ffffff', '#7a3a10')
+    SHADER = 'dunes.glsl'; SCALE = .85; SAY = ('is the desert\nmoving?', 'shh. somebody\'s\nasleep'); INK = ('#ffffff', '#7a3a10')
     PALS = {'apricot': ('#e8955a', '#2fa3c0', '#c2401f'), 'white': ('#efd3a6', '#58b7b0', '#1c6e78'), 'rose': ('#e5805c', '#7cc7c0', '#8a1f3a')}
     def plan(self, r):
         self.pal = self.v.knob('sand', sorted(self.PALS)); L = lib(); xs, ys = np.linspace(-BX, BX, NX), np.linspace(-BY, BY, NY); X, Y = np.meshgrid(xs, ys); Z = np.array([[L.dune(x, y) for x in xs] for y in ys]) + .02; self.X0 = np.stack([X, Y, Z], -1).astype(np.float32); self.p = self.X0.copy(); self.p[1:-1, 1:-1, 2] += 4.2 * np.exp(-((X[1:-1, 1:-1] / 3.2) ** 4 + (Y[1:-1, 1:-1] / 6.4) ** 6)); self.q_ = self.p.copy()
