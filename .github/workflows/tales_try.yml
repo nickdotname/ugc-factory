@@ -1,32 +1,45 @@
-# Trial runs of the `tale` stories: whatever try.sh says, on pushes to psy-tales-try only. Results go to the branch psy-tales-out.
+# Trial runs of the `tale` stories, a job each, on pushes to psy-tales-try only (tales.txt names them). Results go to the branch psy-tales-out.
 name: tales-try
 on:
   push:
     branches: [psy-tales-try]
-concurrency: {group: tales-try, cancel-in-progress: false}
 permissions:
   contents: write
 jobs:
-  try:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs: {tales: '${{ steps.l.outputs.tales }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        run: echo "tales=$(python3 -c "import json; print(json.dumps(open('tales.txt').read().split()))")" >> "$GITHUB_OUTPUT"
+  try:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: {tale: '${{ fromJSON(needs.list.outputs.tales) }}'}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - name: setup
+        timeout-minutes: 12
         run: |
-          bash scripts/apt_install.sh ffmpeg libsndfile1 libcairo2
+          for i in 1 2 3; do timeout 200 bash scripts/apt_install.sh ffmpeg libsndfile1 libcairo2 && break; done
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" pillow scipy soundfile cairocffi fonttools brotli
       - name: make
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-        run: mkdir -p out && set -o pipefail && bash try.sh 2>&1 | tee out/log.txt
+        run: mkdir -p out && set -o pipefail && bash try.sh ${{ matrix.tale }} 2>&1 | tee out/${{ matrix.tale }}.log
       - name: publish
         if: always()
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; o="$RUNNER_TEMP/o"
-          git clone -q --depth 1 --branch psy-tales-out "$url" "$o" 2>/dev/null || { mkdir "$o"; git -C "$o" init -q -b psy-tales-out; git -C "$o" remote add origin "$url"; }
-          cp -r out/. "$o/"; cd "$o"; git add -A; git commit -qm "tale samples"; git push -q origin psy-tales-out
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5 6; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch psy-tales-out "$url" "$RUNNER_TEMP/o"; cp -r out/. "$RUNNER_TEMP/o/"
+            (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "tale samples: ${{ matrix.tale }}" && git push -q origin psy-tales-out) && break; sleep $((i * 5))
+          done
