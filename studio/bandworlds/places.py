@@ -47,7 +47,7 @@ def regions(a, k=14, small=420):
 
 def window(z, place, inter=cv2.INTER_CUBIC, k=None, top=None):
     """The part of a plate (or a map of it) that the screen sees, W + 2M wide and H + 2M high; the ground goes on below."""
-    cx, k0, t0 = VIEW[place]; k = k or k0; top = t0 if top is None else top; f = z.shape[1] / 1280.; A = np.float32([[k / f, 0, W / 2 + M - cx * k], [0, k / f, top + M]]); o = cv2.warpAffine(z, A, (W + 2 * M, H + 2 * M), flags=inter, borderMode=cv2.BORDER_REFLECT_101); return o
+    cx, k0, t0 = VIEW[place]; k = k or k0; top = t0 if top is None else top; f = z.shape[1] / 1280.; X = (np.arange(W + 2 * M, dtype=np.float32) - (W / 2 + M - cx * k)) / k; Y = (np.arange(H + 2 * M, dtype=np.float32) - top - M) / k; Y = np.where(Y > 700, 700 - (Y - 700) * .16, Y); X, Y = np.meshgrid(X * f, Y.astype(np.float32) * f); return cv2.remap(z, X, Y, inter, borderMode=cv2.BORDER_REFLECT_101)
 
 
 def tone(I, mat, pal, k=.5):
@@ -62,7 +62,11 @@ def build(mat, place, r, pal):
     if mat == 'wood': far = [p for i, p in enumerate(far) if i != 2]
     front = [p for p in back if p.depth > 1.2 and not (mat == 'wood' and p.at[1] > 900)] + [p for p in back if mat in ('wood', 'glass') and .65 < p.depth < 1.2 and p.go and p.at[1] < 1335 and p.pic.shape[0] < 400]
     im = np.clip(window(a, place).astype(np.float32) / 255, 0, 1); al = 1 - np.clip(window(s, place, cv2.INTER_LINEAR), 0, 1); top = VIEW[place][2] + M; al[:top] = 0; al[top:top + 6] *= np.linspace(0, 1, 6)[:, None]; kd = cv2.medianBlur(window(reg, place, cv2.INTER_NEAREST), 9); kd = np.where(al > .5, np.maximum(kd, 1), 0).astype(np.uint8)
-    im = tone(im, mat, pal, .62 if mat == 'neon' else .42).astype(np.float32); h, w = al.shape; f = Frame(cid='', k=0, img=im, a=al.astype(np.float32), kind=kd, bone=np.zeros((h, w), np.uint8), M=[np.array([[1, 0, 0], [0, 1, 0]], float)], size=400., face=None, fine=np.zeros((h, w), np.float32), seed=7)
+    im = tone(im, mat, pal, dict(neon=.62, wood=.6, clay=.5).get(mat, .42)).astype(np.float32)
+    if mat == 'clay': im = im ** .78
+    if mat == 'wood':                                                          # a few flat inks a shape, light and shade, nothing between
+        g = im.mean(-1); sm = cv2.bilateralFilter(im, 15, .16, 13); l = blur(sm.mean(-1), 2); q = np.floor(np.clip(l, 0, .999) * 4.5); fl = (q + .55) / 4.5; edge = np.clip((l * 4.5 - q - .5) * 6, -.5, .5); fl = fl + edge * 0; im = np.clip(sm * (fl / np.maximum(l, .06))[..., None], 0, 1)
+    h, w = al.shape; f = Frame(cid='', k=0, img=im, a=al.astype(np.float32), kind=kd, bone=np.zeros((h, w), np.uint8), M=[np.array([[1, 0, 0], [0, 1, 0]], float)], size=400., face=None, fine=np.zeros((h, w), np.float32), seed=7)
     if mat == 'oil': o = S.oil(f, 1.15, big=1.15, field=S.flow(f, f.points(8)) if False else grain(im))
     elif mat == 'thread': o = S.thread(f, 1.15, k=.25, field=grain(im) * .5 + .3, long=1.25)
     elif mat == 'glass': o = S.glass(f, 1.35, gap=92, lead=4.4, glow=1.15)

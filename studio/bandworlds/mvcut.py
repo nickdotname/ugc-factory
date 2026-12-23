@@ -2,7 +2,7 @@
 """The band's own music video taken apart, once, for studio/bandworlds_video.py `film`: each of the two cut out of every shot, and
 each place as an empty plate.
 
-    python studio/bandworlds/mvcut.py RVM.onnx                 # writes studio/lofi/cache/bandfilm/ and mv.json; then `tar` and track.py
+    python studio/bandworlds/mvcut.py RVM.onnx ESRGAN.pth                 # writes studio/lofi/cache/bandfilm/ and mv.json; then `tar` and track.py
 
 RVM.onnx: rvm_mobilenetv3_fp32.onnx from the RobustVideoMatting releases (used here as a tool; not in the repo, not needed at night).
 SHOTS are the video's own shots in song seconds, found by its cuts (they all lie on eighth notes). Of every shot: who stands where,
@@ -29,10 +29,31 @@ def read(t0, t1, clip, path):
     return np.frombuffer(r, np.uint8).reshape(-1, 720, 1280, 3)[:max(1, int((t1 - t0) * FPS + .01))]
 
 
+def larger(model):
+    """Four times the size with Real-ESRGAN's small general model (realesr-general-x4v3.pth, BSD-3): it sharpens what is there. No face
+    model on purpose: those paint in a face of their own."""
+    import torch, torch.nn as nn
+    class Net(nn.Module):
+        def __init__(s):
+            super().__init__(); L = [nn.Conv2d(3, 64, 3, 1, 1), nn.PReLU(64)]
+            for _ in range(32): L += [nn.Conv2d(64, 64, 3, 1, 1), nn.PReLU(64)]
+            s.body = nn.ModuleList(L + [nn.Conv2d(64, 48, 3, 1, 1)]); s.up = nn.PixelShuffle(4)
+        def forward(s, x):
+            o = x
+            for l in s.body: o = l(o)
+            return s.up(o) + nn.functional.interpolate(x, scale_factor=4, mode='nearest')
+    n = Net(); d = torch.load(model, map_location='cpu'); n.load_state_dict(d.get('params', d)); n.eval()
+    def go(im):
+        with torch.inference_mode(): o = n(torch.from_numpy(im.astype(np.float32).transpose(2, 0, 1)[None] / 255))[0].numpy().transpose(1, 2, 0)
+        return np.clip(o * 255, 0, 255).astype(np.uint8)
+    return go
+
+
 def matte(S, F, box):
+    """F: the crops, four times their size."""
     x0, y0, x1, y1 = box; h, w = y1 - y0, x1 - x0; up = min(4, 1000 / h); H, W = int(h * up) // 16 * 16, int(w * up) // 16 * 16; rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4; A = []; n = min(8, len(F))
     for q, i in enumerate(list(range(n))[::-1] + list(range(len(F)))):                 # once backwards first, so the model knows them by the first frame
-        c = cv2.resize(F[i, y0:y1, x0:x1], (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255; o = S.run(None, dict(src=c.transpose(2, 0, 1)[None], r1i=rec[0], r2i=rec[1], r3i=rec[2], r4i=rec[3], downsample_ratio=np.array([.4], np.float32))); rec = o[2:]
+        c = cv2.resize(F[i], (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; o = S.run(None, dict(src=c.transpose(2, 0, 1)[None], r1i=rec[0], r2i=rec[1], r3i=rec[2], r4i=rec[3], downsample_ratio=np.array([.4], np.float32))); rec = o[2:]
         if q >= n: A.append(cv2.resize(o[1][0, 0], (w * 4, h * 4), interpolation=cv2.INTER_LINEAR))
     return A
 
@@ -64,11 +85,11 @@ def steady(F, Ms):
     return np.stack(o), np.stack(om)
 
 
-def main(model):
+def main(model, sr):
     import onnxruntime as ort, mv_lib
-    so = ort.SessionOptions(); so.intra_op_num_threads = 2; S = ort.InferenceSession(model, so); clip = mv_lib.clips_for('wont-be-the-same-again')[0]; path = mv_lib.fetch(clip); os.makedirs(OUT, exist_ok=True); info = dict(song='wont-be-the-same-again', video=clip['id'], fps=FPS, shots=[], clips=[]); plates = {}
+    so = ort.SessionOptions(); so.intra_op_num_threads = 2; S = ort.InferenceSession(model, so); clip = mv_lib.clips_for('wont-be-the-same-again')[0]; path = mv_lib.fetch(clip); os.makedirs(OUT, exist_ok=True); big = larger(sr); info = dict(song='wont-be-the-same-again', video=clip['id'], fps=FPS, shots=[], clips=[]); plates = {}
     for id, place, t0, t1, b, left in SHOTS:
-        F = read(t0, t1, clip, path); box = [min(m, int(v * 8 / 3)) for v, m in zip(b, (1280, 720, 1280, 720))]; A = matte(S, F, box)
+        F = read(t0, t1, clip, path); box = [min(m, int(v * 8 / 3)) for v, m in zip(b, (1280, 720, 1280, 720))]; X4 = [big(f[box[1]:box[3], box[0]:box[2]]) for f in F]; A = matte(S, X4, box)
         for i, a in enumerate(A):
             for x, v, hw, y, last in PASSER.get(id, ()):
                 if i < last: a[max(0, (y - box[1]) * 4):, max(0, int((x + v * i - hw - box[0]) * 4)):max(0, int((x + v * i + hw - box[0]) * 4))] = 0
@@ -86,8 +107,8 @@ def main(model):
                 if not len(yy): tops.append(tops[-1] if tops else 0); cx.append(cx[-1] if cx else 640.); continue
                 t = np.quantile(yy, .004); hd = yy < t + .2 * (yy.max() - t); tops.append(t / 4 + box[1]); cx.append(round(float(np.median(xx)) / 4 + box[0], 1)); px = f[np.clip(yy[hd][::9] // 4 + box[1], 0, 719), np.clip(xx[hd][::9] // 4 + box[0], 0, 1279)].astype(float) @ [.3, .59, .11] / 255; lum.append(np.quantile(px, .8))
             top = round(float(np.median(tops)), 1); h_ = round((720 if cut else Y1) - top, 1); lift = round(float(np.clip(.60 / max(.05, np.median(lum)), 1., 3.2)), 2)
-            for k, (f, m) in enumerate(zip(F, M)):
-                A = np.float32([[s, 0, ox], [0, s, oy]]); im = cv2.warpAffine(f, A, (540, 960), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); al = cv2.warpAffine(m, np.float32([[s / 4, 0, ox + box[0] * s], [0, s / 4, oy + box[1] * s]]), (540, 960), flags=cv2.INTER_LINEAR)
+            for k, (f, m) in enumerate(zip(X4, M)):
+                A = np.float32([[s / 4, 0, ox + box[0] * s], [0, s / 4, oy + box[1] * s]]); im = cv2.warpAffine(cv2.GaussianBlur(f, (0, 0), max(.01, 1.6 / s)) if s < 3 else f, A, (540, 960), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); al = cv2.warpAffine(m, np.float32([[s / 4, 0, ox + box[0] * s], [0, s / 4, oy + box[1] * s]]), (540, 960), flags=cv2.INTER_LINEAR)
                 near = cv2.dilate((al > .02).astype(np.uint8), np.ones((31, 31), np.uint8)); im = np.where(near[..., None] > 0, im, 128); Image.fromarray(np.dstack([im, np.clip((al - .06) / .86, 0, 1) * 255]).astype(np.uint8), 'RGBA').save(os.path.join(d, '%04d.webp' % (k + 1)), 'WEBP', quality=74, alpha_quality=70, method=5)
             shot['who'].append(dict(clip=cid, who=who, s=round(s, 4), x=round(ox, 2), y=round(oy, 2), cut=bool(cut), h=h_, top=top, cx=cx, lift=lift)); info['clips'].append(dict(id=cid, song=info['song'], offset=t0, frames=len(F), fps=FPS, who=who, place=place, lift=lift, film=True))
         info['shots'].append(shot); print(id, len(F), [(w['who'], w['s'], w['cut']) for w in shot['who']], flush=True)
@@ -98,4 +119,4 @@ def main(model):
     json.dump(info, open(os.path.join(HERE, 'film.json'), 'w'), indent=0)
 
 
-if __name__ == '__main__': main(sys.argv[1])
+if __name__ == '__main__': main(*sys.argv[1:3])

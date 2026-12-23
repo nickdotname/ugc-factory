@@ -27,7 +27,7 @@ WEAR.update({'arc_a': {SKIN: PALE, HAIR: [(66, 48, 42), (40, 30, 28)], TOP: [(19
              'gra_a': {SKIN: PALE, HAIR: [(58, 46, 44), (34, 28, 28)], TOP: BLACK, JACKET: [(70, 52, 50), (46, 34, 34)], LEGS: BLACK}, 'gra_b': {SKIN: PALE, HAIR: [(52, 42, 42), (30, 26, 28)], TOP: [(96, 58, 44), (66, 40, 32)], JACKET: BLACK, LEGS: [(40, 38, 42)]},
              'pla_a': {SKIN: PALE, HAIR: [(66, 48, 44), (36, 28, 28)], TOP: [(66, 58, 62), (44, 40, 44)], LEGS: BLACK}, 'pla_b': {SKIN: PALE, CAP: [(22, 21, 25)], HAIR: [(50, 40, 40)], TOP: [(92, 92, 98), (66, 66, 72)], JACKET: BLACK, WOOL: [(214, 188, 136), (240, 226, 200), (166, 138, 96)], LEGS: [(44, 42, 48)]},
              'bas_a': {SKIN: [(120, 92, 70), (84, 62, 46)], HAIR: [(40, 30, 24)], TOP: [(38, 32, 26), (22, 18, 16)], LEGS: [(24, 20, 18)]}, 'bas_b': {SKIN: [(120, 92, 70), (84, 62, 46)], HAIR: [(36, 28, 22)], JACKET: [(34, 28, 22), (18, 15, 14)], TOP: [(60, 48, 36)], LEGS: [(26, 22, 20)]}})
-SHADES = {'arc_a', 'pla_a'}                                       # sunglasses: the eyes are not drawn over them
+SHADES = {'arc_a', 'pla_a', 'gra_a'}                                       # sunglasses: the eyes are not drawn over them
 BONES = ['head', 'torso', 'ua_l', 'fa_l', 'ua_r', 'fa_r', 'th_l', 'th_r']
 
 
@@ -86,7 +86,7 @@ class People:
             im = frame(cid, k + d) if k + d <= c['frames'] else None
             if im is None: im = frame(cid, k - d)
             if im is not None: break
-        a = np.asarray(im, np.float32); rgb, al = a[..., :3], a[..., 3] / 255; h, w = al.shape; B, p, S = s.bones(cid, k); Y, X = np.mgrid[0:h, 0:w].astype(np.float32); F, seen = s.track(cid)[1][k - 1], s.track(cid)[2][k - 1]
+        a = np.asarray(im, np.float32); rgb, al = a[..., :3], a[..., 3] / 255; rgb0 = rgb; rgb = 255 * (1 - (1 - rgb / 255) ** c['lift']) if c.get('film') else rgb; h, w = al.shape; B, p, S = s.bones(cid, k); Y, X = np.mgrid[0:h, 0:w].astype(np.float32); F, seen = s.track(cid)[1][k - 1], s.track(cid)[2][k - 1]
         # -- how far each pixel is from each bone, in the bone's own thickness
         D = []; hc = B['head'][:, 2] - B['head'][:, 1] * .12; hr = np.linalg.norm(B['head'][:, 1])
         D.append(np.hypot(X - hc[0], Y - hc[1]) / (hr * .95)); t0, t1 = B['torso'][:, 2], B['torso'][:, 2] + B['torso'][:, 1] * 1.12; tw = np.linalg.norm(B['torso'][:, 0]); D.append(seg_d(X, Y, t0, t1) / (tw * .62))
@@ -102,7 +102,7 @@ class People:
         al = al if fm_ else al * (1 - (out_ & wall))
         n, lb, st, _ = cv2.connectedComponentsWithStats((al > .4).astype(np.uint8)); keep = np.zeros(n, bool); keep[1:] = (st[1:, 4] == st[1:, 4].max()) | ((st[1:, 4] > 260) & (np.array([near[lb == i].min() for i in range(1, n)]) < .6)) if n > 1 else False
         al = al * cv2.dilate(keep[lb].astype(np.uint8), np.ones((3, 3), np.uint8)); hole = cv2.morphologyEx((al > .5).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
-        raw = np.dstack([np.clip(rgb, 0, 255), np.maximum(al, hole) * 255]); al = cv2.GaussianBlur(np.maximum(al, hole * .9), (0, 0), 1.3); al = np.clip((al - .62) / .3, 0, 1)            # a hair inside the edge: the bright wall never shows
+        raw = np.dstack([np.clip(rgb0, 0, 255), np.maximum(al, hole) * 255]); al = cv2.GaussianBlur(np.maximum(al, hole * .9), (0, 0), 1.3); al = np.clip((al - .62) / .3, 0, 1)            # a hair inside the edge: the bright wall never shows
         core = np.clip((cv2.GaussianBlur((al > .9).astype(np.float32), (0, 0), 1.6) - .72) / .2, 0, 1); q = cv2.GaussianBlur(core, (0, 0), 3) + 1e-4; fill = cv2.GaussianBlur(rgb * core[..., None], (0, 0), 3) / q[..., None]; ok = np.clip(q * 8, 0, 1)[..., None] * (1 - core[..., None]); img = rgb * (1 - ok) + fill * ok
         # -- what it is
         wear = WEAR.get(cid) or WEAR[(c['place'] + '_' if fm_ else '') + c['who']]; soft = cv2.cvtColor(cv2.bilateralFilter(img.astype(np.uint8), 7, 30, 5).astype(np.float32) / 255, cv2.COLOR_RGB2LAB); cost = {}
@@ -127,7 +127,7 @@ class People:
         k_ = cv2.GaussianBlur((hr_ * np.clip((lab[..., 0] - 40) / 16, 0, 1)).astype(np.float32), (0, 0), 2)[..., None] * np.clip(q * 12, 0, 1)[..., None]; img = img * (1 - k_) + hc_ * k_      # light from the wall in the curls
         D[1] *= 1.12; D[0] *= np.where(np.isin(kind, [HAIR, CAP]), .3, 1); D[3] *= np.where(kind == SKIN, .7, 1); D[5] *= np.where(kind == SKIN, .7, 1); D[6:] *= np.where(kind == LEGS, .4, 2.); bone = D.argmin(0).astype(np.uint8)
         g = lambda z, i=cv2.INTER_CUBIC: cv2.resize(z, (W, H), interpolation=i)
-        A = np.clip((cv2.GaussianBlur(g(al), (0, 0), 1.6) - .3) / .4, 0, 1); I = np.clip(g(img), 0, 255) / 255; I = tone(I) if not fm_ else tone(1 - (1 - I) ** c['lift']); K = [cv2.GaussianBlur(cv2.resize((kind == z).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 3) for z in ids]; KK = np.array(ids, np.uint8)[np.argmax(K, 0)]
+        A = np.clip((cv2.GaussianBlur(g(al), (0, 0), 1.6) - .3) / .4, 0, 1); I = np.clip(g(img), 0, 255) / 255; I = tone(I); K = [cv2.GaussianBlur(cv2.resize((kind == z).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 3) for z in ids]; KK = np.array(ids, np.uint8)[np.argmax(K, 0)]
         sc = np.array([W / w, H / h]); face = F * sc if seen > .5 else None; M = [np.vstack([B[b][0] * sc[0], B[b][1] * sc[1]]) for b in BONES]
         fine = cv2.GaussianBlur(g(fm.astype(np.float32), cv2.INTER_LINEAR), (0, 0), 14); hd = M[0]; hy, hx = np.mgrid[0:H, 0:W].astype(np.float32)
         return Frame(shades=fm_ and c['place'] + '_' + c['who'] in SHADES, raw=raw, cid=cid, k=k, img=I.astype(np.float32), a=A.astype(np.float32), kind=KK, bone=g(bone, cv2.INTER_NEAREST), M=M, size=S * 2, face=face, fine=np.maximum(fine, .8 * np.clip(1.5 - np.hypot(hx - hd[0, 2], (hy - hd[1, 2])) / (hr * 2 * .8), 0, 1)), wrist=[p[15] * sc, p[16] * sc], head=np.array([hd[0, 2], hd[1, 2]]), hr=hr * 2, joints=p * sc)

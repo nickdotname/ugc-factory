@@ -271,22 +271,18 @@ class Film(Video):
             else: s.mats.append(seq[i % len(set(seq))]); i += 1
         if s.mats[-1] == s.mats[0]: s.mats[-1] = next(m for m in MATS if m not in (s.mats[0], s.mats[-2]))
         for c in s.scene:
-            s.cast = c['cast']; s.left = 0; s.pos, s.off = [], []; s.lower = 1; wide = not all(w['cut'] for w in c['shot']['who']); h = []
-            for i, (k_, w) in enumerate(zip(s.cast, c['shot']['who'])):
-                p = s.people.track(k_[0]['id'])[0] * [2, 2, 1]; sz = float(np.median(np.linalg.norm((p[:, 11, :2] + p[:, 12, :2] - p[:, 23, :2] - p[:, 24, :2]) / 2, axis=1))); h.append((p, sz))
-            for i, (p, sz) in enumerate(h):
-                X, x = (300, 780)[i], float(np.median(p[:, 11:13, 0]))
-                if wide: k = 1130 / 1800.; dy = 1790 - 1880 * k; k *= .98; X = (330, 750)[i]
-                else: k = float(np.clip(520 / sz, .55, 1.5)); y = float(np.median(p[:, 0, 1])); dy = (860, 830)[i] - y * k; dy = max(dy, H + 90 - H * k)
-                s.pos.append(np.array([[k, 0, X - x * k], [0, k, dy]])); s.off.append(np.zeros(len(p)))
+            s.cast = c['cast']; s.left = 0; s.pos, s.off = [], []; s.lower = 1; who = c['shot']['who']; tall = max(w['h'] for w in who); place = c['shot']['place']; far = tall < 330 and not all(w['cut'] for w in who) or place == 'bas'
+            K = ((H + 30 - (1010 if place == 'bas' else 830 if far else 770)) / tall) * (.97 if far else 1.); g = np.exp(-np.linspace(-2, 2, 13) ** 2); g /= g.sum()       # one scale for both: they stay as tall next to each other as they are
+            for i, w in enumerate(who):
+                k = K / w['s'] / 2; X = ((290, 790) if not far else (330, 750))[i]; cx = np.array(w['cx']); mid = float(np.median(cx)); x = 2 * (w['x'] + mid * w['s']); foot = 1920 if w['cut'] else 1880; dy = (H + 30 if w['cut'] or far else H - 10) - foot * k; s.pos.append(np.array([[k, 0, X - x * k], [0, k, dy]])); s.off.append(-.78 * K * (np.convolve(np.pad(cx, 6, 'edge'), g, 'valid') - mid))
             c['pos'], c['off'] = s.pos, s.off
         s.use(0)
 
     def use(s, j): c = s.scene[j]; s.cast, s.pos, s.off, s.place = c['cast'], c['pos'], c['off'], c['shot']['place']
 
     def nearest(s, j):
-        """Whoever is lower in the picture stands nearer."""
-        w = s.scene[j]['shot']['who']; return int(w[1]['clip'].endswith('_b')) if s.scene[j]['shot']['place'] == 'pla' else 0
+        """Whoever is larger in the picture stands nearer."""
+        w = s.scene[j]['shot']['who']; return int(w[1]['h'] > w[0]['h'])
 
     def set_of(s, mat):
         key = (mat, s.place)
