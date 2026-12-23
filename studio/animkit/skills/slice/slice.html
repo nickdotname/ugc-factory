@@ -72,17 +72,17 @@ const grp = (parent, x = 0, y = 0, z = 0, ry = 0) => { const g = new THREE.Group
 const put = (o, parent, x = 0, y = 0, z = 0) => { o.position.set(x, y, z); parent.add(o); return o; };
 
 // thousands of still boxes in one mesh: walls (with bricks), trim (plain) and lights (not lit by the sun)
-class Batch { constructor() { this.p = []; this.n = []; this.c = []; this.u = []; }
+class Batch { constructor() { this.cells = {}; }                          // one mesh per 30 m of town, so what is out of the picture is not drawn (three passes a frame: shadow, picture, little window)
   box(M, x, y, z, w, h, d, col, o = {}) {                                // centre x, base y, centre z; the foot of a wall is darker
-    const c = new THREE.Color(col), q = V(0, 0, 0), F = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+    const c = new THREE.Color(col), q = V(x, 0, z).applyMatrix4(M.m), id = Math.max(w, d) > 120 ? 'long' : Math.floor(q.x / 30) + ',' + Math.floor(q.z / 30), B = this.cells[id] || (this.cells[id] = { p: [], n: [], c: [], u: [] }), F = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
     for (const f of F) { if (f[1] === -1 && !o.under) continue; if (o.front && f[2] === -1) continue;
       const a = f[0] ? V(0, 0, -f[0]) : f[1] ? V(1, 0, 0) : V(f[2], 0, 0), b = f[0] ? V(0, 1, 0) : f[1] ? V(0, 0, -f[1]) : V(0, 1, 0), N = V(...f).applyMatrix3(M.n);
       const cs = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]];
       for (const [i, j] of cs) { const lx = (f[0] + a.x * i + b.x * j) * w / 2, ly = (f[1] + a.y * i + b.y * j) * h / 2 + h / 2, lz = (f[2] + a.z * i + b.z * j) * d / 2;
-        q.set(x + lx, y + ly, z + lz).applyMatrix4(M.m); this.p.push(q.x, q.y, q.z); this.n.push(N.x, N.y, N.z);
-        const k = o.flat ? 1 : f[1] === 1 ? 1.04 : lerp(.62, 1, clamp((y + ly) / 5 + .1)); this.c.push(c.r * k, c.g * k, c.b * k);
-        this.u.push((f[0] ? lz : lx) / 2.4 + x * .37, (f[1] ? lz : y + ly) / 2.4); } } }
-  mesh(m, shadow = true) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); const o = new THREE.Mesh(g, m); o.castShadow = shadow; o.receiveShadow = m !== basic; o.frustumCulled = false; scene.add(o); this.p = this.n = this.c = this.u = null; return o; } }
+        q.set(x + lx, y + ly, z + lz).applyMatrix4(M.m); B.p.push(q.x, q.y, q.z); B.n.push(N.x, N.y, N.z);
+        const k = o.flat ? 1 : f[1] === 1 ? 1.04 : lerp(.62, 1, clamp((y + ly) / 5 + .1)); B.c.push(c.r * k, c.g * k, c.b * k);
+        B.u.push((f[0] ? lz : lx) / 2.4 + x * .37, (f[1] ? lz : y + ly) / 2.4); } } }
+  mesh(m, shadow = true) { for (const B of Object.values(this.cells)) { const g = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', B.p, 3], ['normal', B.n, 3], ['color', B.c, 3], ['uv', B.u, 2]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n)); const o = new THREE.Mesh(g, m); o.castShadow = shadow; o.receiveShadow = m !== basic; o.matrixAutoUpdate = false; scene.add(o); } this.cells = null; } }
 const brick = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = rngOf(7); g.fillStyle = '#cfcfcf'; g.fillRect(0, 0, 256, 256);
   for (let j = 0; j < 16; j++) for (let i = -1; i < 8; i++) { const v = 224 + r() * 31 | 0; g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(i * 32 + (j % 2) * 16 + 1.5, j * 16 + 1.5, 29, 13); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
@@ -364,5 +364,7 @@ function renderAt(t) { t = clamp(t, 0, DUR - 1e-4); const o = trip(t), i = o.i, 
   renderer.setViewport(0, 0, W, H); renderer.setScissorTest(false); renderer.clear(); renderer.render(scene, camera); const k = pipOn(t); $('pip').style.opacity = k > 0 ? 1 : 0; $('pip').style.transform = `scale(${k})`;
   if (k > .06) { him.g.updateWorldMatrix(true, true); const h = him.g.localToWorld(V(.18, 1.72, .15)); cam2.aspect = PB.w / PB.h; cam2.position.copy(him.g.localToWorld(V(.75, 1.95, 3.2))); cam2.lookAt(h); cam2.updateProjectionMatrix(); cam2.updateMatrixWorld(); sky.position.copy(cam2.position); renderer.shadowMap.autoUpdate = false; const m = 5, bw = (PB.w - 2 * m) * k, bh = (PB.h - 2 * m) * k, bx = PB.x + PB.w / 2 - bw / 2, by = H - PB.y - PB.h / 2 - bh / 2; renderer.setScissorTest(true); renderer.setScissor(bx, by, bw, bh); renderer.setViewport(bx, by, bw, bh); renderer.clearDepth(); sky.material.depthTest = false; renderer.render(scene, cam2); renderer.shadowMap.autoUpdate = true; renderer.setScissorTest(false); } words(t); }
 window.__cam = () => { let y = 0, v = 0, at = 0; for (let i = 1; i < NS; i++) { const a = CL[i - 1].clone().sub(CP[i - 1]), b = CL[i].clone().sub(CP[i]); const d = a.angleTo(b) * FP * 180 / PI; if (d > y) { y = d; at = i / FP; } v = Math.max(v, CP[i].distanceTo(CP[i - 1]) * FP); } return `fastest turn ${y.toFixed(0)} deg/s at ${at.toFixed(2)}, fastest ${v.toFixed(0)} m/s, first to last ${CP[0].distanceTo(CP[NS - 1]).toFixed(2)} m`; };
+window.__dev = { renderer, scene, sun, hemi };
+window.__info = () => { const i = renderer.info.render; return `${i.calls} calls, ${(i.triangles / 1e3).toFixed(0)}k triangles in the last pass`; };
 window.__seek = (t) => up.then(() => renderAt(t)); ready(); renderAt(0);
 </script></div></body></html>

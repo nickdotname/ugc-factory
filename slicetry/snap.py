@@ -20,9 +20,10 @@ with sync_playwright() as p:
     print('load %.1f'%(time.time()-a))
     print(pg.evaluate('()=>window.__cam()'))
     for t in ts:
-        a=time.time(); pg.evaluate('t=>window.__seek(t)',t); d=time.time()-a; f='/tmp/f_%d.png'%os.getpid(); pg.screenshot(path=f); im=Image.open(f).convert('RGB'); 
+        a=time.time(); pg.evaluate('''async t=>{await window.__seek(t);const c=document.getElementById('c'),g=c.getContext('webgl2');const b=new Uint8Array(4);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b)}''',t); d=time.time()-a; f='/tmp/f_%d.png'%os.getpid(); pg.screenshot(path=f); im=Image.open(f).convert('RGB'); 
         if w!=1080: im=im.resize((w,w*16//9),Image.LANCZOS)
         ImageDraw.Draw(im).text((6,6),'%.2f'%t,fill=(255,0,0)); ims.append(im); print('%.2f draw %.2fs shot %.2fs'%(t,d,time.time()-a),flush=True)
+    print(pg.evaluate('()=>window.__info()'))
     b.close()
 c=min(5,len(ims)); r=-(-len(ims)//c); s=Image.new('RGB',(c*ims[0].width,r*ims[0].height))
 for i,im in enumerate(ims): s.paste(im,(i%c*im.width,i//c*im.height))
