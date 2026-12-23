@@ -272,6 +272,12 @@ targets:
     per_night: 0
     join: 20
     trial: true
+  - campaign: cq_producer   # dylancantor23, 2026-12-22 (studio/songcity_video.py): the song's Ableton session as a city: a building a track,
+    style: songcity           # a window a hit, its quarters lit as their parts come in, one lap, loops. Songs with project_hits.json only.
+    paused: true              # until Dylan has seen a sample; then it takes `producer`'s slot (posts_per_day stays)
+    per_night: 1
+    join: 20
+    trial: true
   - campaign: cq_producer   # dylancantor23, 2026-12-16 (review of the trial reels): the breakdown here too. The page's producer
     style: breakdown          # clips that start on the drums do 63 views against 20 for the voice first, so drums lead.
     per_night: 1
