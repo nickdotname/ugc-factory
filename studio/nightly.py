@@ -732,6 +732,12 @@ def instrumental(out, song_dir):
 OWN_CREDIT = {'under', 'people', 'corner', 'claw', 'nycdata', 'places', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'duel', 'track', 'race', 'race2', 'tests8', 'oddone', 'flight', 'defrag', 'brick', 'harmo', 'onenight', 'boss', 'touch', 'illusion', 'measure', 'satisfy', 'cane', 'hollow', 'spinodd', 'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue', 'artplay', 'math', 'spot', 'zoom', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
 
 
+# 2026-12-22, read off the published videos: the band also sat on stopit's red outline (the thing you pause on), the full vessel of the
+# pour, the last combed pattern of a sand dish and the finished picture of tinycode. All of these can name the song themselves (the
+# `credit` knob, studio/credit.py), and the caption and first comment always do.
+OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost'}
+
+
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
 
@@ -1024,6 +1030,10 @@ def run_target(t):
     # of what the learner says (2026-12-06: Won't Be the Same Again and Notta Problem convert best on Spotify, 1.3).
     cw = {c['name']: float(c.get('weight', 1.0)) for c in ccfg}
     wsong = {cr: W.get('song', {}).get(cr, 1.0) * cw.get(cr, 1.0) for cr in creatives}
+    # A target's `songs: {creative: weight}` leans one STYLE toward the songs it works under, whatever the page's other styles
+    # do (2026-12-22: a stare or a colour proof under a calm song gets shown, under a busy one it does not; nightly.yaml).
+    for cr, w in (t.get('songs') or {}).items():
+        if cr in wsong: wsong[cr] *= float(w)
     menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
     odds = (rec.get('odds') or {}).get(style)
     if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render

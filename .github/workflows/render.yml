@@ -63,11 +63,9 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
       - id: list
-        run: |
-          slugs=$(find campaigns -mindepth 1 -maxdepth 1 -type d \
-                    -not -name '_*' -exec basename {} \; | sort)
-          echo "found: $slugs"
-          echo "campaigns=$(printf '%s\n' $slugs | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+        env:
+          ONLY: ${{ inputs.campaign }}
+        run: python3 scripts/campaigns.py --only "$ONLY" --live >> "$GITHUB_OUTPUT"
 
   render:
     needs: discover
@@ -95,8 +93,9 @@ jobs:
 
       # SPEC §12 — only render.yml installs ffmpeg; the other jobs do not need it.
       - name: Install ffmpeg
-        run: |
-          bash scripts/apt_install.sh ffmpeg
+        uses: ./.github/actions/apt
+        with:
+          packages: ffmpeg
 
       - name: Install dependencies
         run: pip install -q -r requirements.txt
@@ -132,6 +131,7 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          UGC_RATE_WAIT_SEC: "3000"   # the repo's GitHub hour is spent: wait up to 50 min for it instead of booking nothing
         run: |
           python -m src.cli render \
             --campaign "${{ matrix.campaign }}" \
@@ -160,14 +160,6 @@ jobs:
             # one branch, so every job but the first gets a non-fast-forward
             # rejection. Each only touches its own campaigns/<slug>/ files, so
             # rebasing is safe and cannot conflict.
-            # (same as scripts/push_retry.sh: never stop on a rebase without
-            # pushing it, and fail the job if the commit never lands)
-            pushed=""
-            for i in $(seq 1 12); do
-              if git push; then pushed=1; break; fi
-              echo "push rejected, rebasing (attempt $i of 12)"
-              sleep $(( (RANDOM % 8) + i ))
-              git pull --rebase || { git rebase --abort; exit 1; }
-            done
-            [ -n "$pushed" ] || { echo "::error::render commit never reached main"; exit 1; }
+            # push_retry.sh fails the job if the commit never lands.
+            bash scripts/push_retry.sh
           fi
