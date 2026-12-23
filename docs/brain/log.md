@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22 (night): **every live format looked at and graded** ([[reviews/2026-12-22-format-grades]]): what the weak ones share is a dead first second and a small thing in a dark frame. Fixes, one PR each: turing (#555), duel (#556), artplay (#557), glitch and sides (#564), tests8 (#565), fight (#566), measure (#568); proposed cut: ascii.cinema's still paintings (#569).
 - 2026-12-22: **what is winning in the weakest pages' niches** ([[reviews/2026-12-22-niche-winners]]): eleven formats ranked, nothing built. First: a race the doubling side wins on the last step (math.explainer), birth flowers in letters, the L train that gets held.
 - 2026-12-22 (night): **ElevenLabs voices, built and off** ([[voices]]): one casting table (studio/cast.py), every reading bought once and kept on the branch `voice-cache`, limits a month / a night / a page with the show's share kept back, the free voice for the whole video on any trouble. Show, blox, tripintro and mind are wired; `live=False` until Dylan has heard the samples.
 - 2026-12-22 (21:00, Dylan): close__quarters is for the drawn lyrics, dylancantor23 keeps the DAW videos. `gags` goes nightly there (verses and their live flag in studio/gags.json, each made once), taking turns with rhymes; clones is off ("one of the weakest formats"); the breakdown fills a day when both are out.
