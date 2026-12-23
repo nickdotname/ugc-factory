@@ -1,5 +1,1 @@
-december_narcissus|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"narcissus","opener":"none"}
-january_snowdrop|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"snowdrop","opener":"none"}
-february_violet|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"violet","opener":"none"}
-march_daffodil|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"daffodil","opener":"none"}
-# run 4
+# tests only

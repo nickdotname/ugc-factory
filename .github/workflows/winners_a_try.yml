@@ -27,6 +27,10 @@ jobs:
             ( CQ_KNOBS="$knobs" CQ_WINDOW="$window" CQ_PRESET=medium timeout 4000 python "studio/$script" "studio/songs/$song" "$seed" "out/$name.mp4" > "out/$name.log" 2>&1 < /dev/null || echo "failed $name"; tail -3 "out/$name.log" ) &
           done < <(grep -v '^#' winners_a_try.txt | grep .)
           wait; rm -f out/*.part.mp4; ls -la out
+      - name: tests of what the two branches touch, together
+        run: |
+          pip install -q -r requirements-dev.txt || true; mkdir -p out
+          python -W ignore -m pytest -q -p no:warnings --ignore=tests/test_acceptance.py > out/tests.log 2>&1 || true; tail -30 out/tests.log
       - name: publish to winners-a-out
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
