@@ -1,4 +1,4 @@
 jump: jump | 21.7 s from 40.70
 done /home/runner/work/ugc-factory/ugc-factory/out/jump_giant.mp4 {'hero': 'pig', 'light': 'dusk', 'start': 'market', 'beyond': 'giant', 'line': 'every jump is\n10x higher'} 21.7 s
 jump: jump | 21.5 s from 30.11
-done /home/runner/work/ugc-factory/ugc-factory/out/jump_gumballs.mp4 {'hero': 'penguin', 'light': 'day', 'start': 'beach', 'beyond': 'gumballs', 'line': 'how high does\nthis game go?'} 21.5 s
+done /home/runner/work/ugc-factory/ugc-factory/out/jump_gumballs.mp4 {'hero': 'chicken', 'light': 'morning', 'start': 'farm', 'beyond': 'gumballs', 'line': 'how high does\nthis game go?'} 21.5 s
