@@ -105,6 +105,11 @@ def text(c, s, x, y, col, sc=1, align='l', font=None, bold=0, out=None, outw=1, 
     return w
 
 
+def credit(s, room, b):
+    """The song credit in `room` letters: whole where it fits, else the title and the band by turns, four beats each."""
+    return s if len(s) <= room else s.split(' - ')[int(b / 4) % 2]
+
+
 def mask(c, m, x, y, col):
     """Colour (one, or a picture of m's size) where m is set, clipped to the picture."""
     h, w = m.shape; x0, y0, x1, y1 = max(0, x), max(0, y), min(c.shape[1], x + w), min(c.shape[0], y + h)

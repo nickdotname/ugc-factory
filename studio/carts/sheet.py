@@ -159,7 +159,7 @@ class Game:
             for k in range(3): q = (b * .5 + k / 3) % 1; text(c, 'Z', CX + 14 + 20 * q, Y - 6 - 24 * q, INK, 1 + (q > .4), out=PAPER)
 
     def crank(self, c, b, hand):
-        kit.rect(c, 0, 266, W, 118, PAPER); kit.rect(c, 0, 268, W, 1, INK); text(c, self.credit, 100, 291, INK, 1, 'c'); x, y = 108, 340; a = b * 4.4 if hand else b * .5
+        kit.rect(c, 0, 266, W, 118, PAPER); kit.rect(c, 0, 268, W, 1, INK); text(c, kit.credit(self.credit, 33, b), 100, 291, INK, 1, 'c'); x, y = 108, 340; a = b * 4.4 if hand else b * .5
         if hand and (b % 1) > .55: a += math.sin(b * 60) * .12                                                       # it sticks
         kit.ell(c, x, y, 30, 30, INK); kit.ell(c, x, y, 25, 25, PAPER)
         for k in range(8): q = a + k * math.pi / 4; kit.line(c, [(x + math.cos(q) * 18, y + math.sin(q) * 18), (x + math.cos(q) * 24, y + math.sin(q) * 24)], INK)

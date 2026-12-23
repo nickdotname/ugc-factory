@@ -170,7 +170,7 @@ class Game:
     def ui(self, c, b, n):
         F = 'LiberationSans-Regular.ttf'; B = 'Inter-Bold.otf'; bad = b < 4.3 or 6.4 <= b < 8.3 or 10.4 <= b < 12.2 or 26.5 <= b < 29 or b >= 36.8
         msg = ('TRAFFIC IS BAD', (206, 44, 40)) if bad else ('FIXED IT!', (30, 124, 70)) if b < 12 else ('ONE MORE' if int(b) % 2 else 'AND ONE MORE', NAVY) if b < 26.5 else ('NO TRAFFIC!', (30, 124, 70)) if 31.2 <= b < 34.6 else ('HELLO?', NAVY) if b < 31.2 else ('ONE CAR', NAVY)
-        self.box(c, 20, 84, 286, 82); rect(c, 23, 87, 280, 13, NAVY); text(c, 'MAYOR', 28, 90, HI, 1, bold=1); text(c, self.credit, 299, 90, (190, 206, 236), 1, 'r'); j = 2 * math.sin(b * 40) * math.exp(-4 * ((b - 26.5) % 100)) if 26.5 < b < 28 else 0
+        self.box(c, 20, 84, 286, 82); rect(c, 23, 87, 280, 13, NAVY); text(c, 'MAYOR', 28, 90, HI, 1, bold=1); text(c, kit.credit(self.credit, 38, b), 299, 90, (190, 206, 236), 1, 'r'); j = 2 * math.sin(b * 40) * math.exp(-4 * ((b - 26.5) % 100)) if 26.5 < b < 28 else 0
         text(c, msg[0], 163 + j, 106, msg[1], 33 if len(msg[0]) > 11 else 36, 'c', B); pop = self.pop(b); text(c, 'LANES %d' % n, 30, 146, INK, 2); text(c, 'PEOPLE %s' % format(pop, ','), 299, 146, (206, 44, 40) if pop < 100 else INK, 2, 'r')
         # the only button there is, and the hand that cannot leave it alone
         press = any(-.25 <= b - t < .1 for t, _ in CLICKS) or b > 39.2; y = 452; self.box(c, 62, y, 200, 44, (246, 206, 84), press); text(c, 'ADD A LANE', 162 + press, y + 14 + press, INK, 22, 'c', B)

@@ -33,6 +33,10 @@ def test_a_fast_song_counts_every_second_beat():
     c = kit.Clock([k * .333 for k in range(200)], 0, 40); assert abs(c.spb - .666) < 1e-6 and c.beat(0) == 0
 
 
+def test_a_long_title_takes_turns_with_the_band():
+    s = "Won't Be the Same Again - Close Quarters"; assert [kit.credit(s, 27, b) for b in (0, 4)] == s.split(' - ') and kit.credit('Talk - Close Quarters', 27, 9) == 'Talk - Close Quarters'
+
+
 def test_wired_and_paused():
     src = (REPO / "studio" / "nightly.py").read_text(encoding="utf-8"); assert "VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}" in src and "'carts': 60" in src and "carts='play'" in src
     t = [x for x in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if x["style"] == "carts"]; assert len(t) == 1 and t[0]["campaign"] == "retro_arcade"

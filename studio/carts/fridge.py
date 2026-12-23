@@ -42,7 +42,7 @@ class Game:
             if who == 'p': rect(c, 0, y - 2, W, 11, R); text(c, '>', 12, y, Y); text(c, t[:m], 22, y, Y)
             else: text(c, t[:m], 12, y, R if red else K, 1)
             if j == len(log) - 1 and int(b * 4) % 2 == 0: rect(c, (22 if who == 'p' else 12) + m * 6, y - (1 if who == 'p' else 0), 5, 8, Y if who == 'p' else K)
-        text(c, self.credit, 83, 243, K, align='c'); self.keys(c, b)
+        text(c, kit.credit(self.credit, 27, b), 83, 243, K, align='c'); self.keys(c, b)
         return c
 
     def keys(self, c, b):

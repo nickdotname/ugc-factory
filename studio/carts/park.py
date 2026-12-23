@@ -3,7 +3,7 @@ A real car on real arcs: it reverses on two of them, meets the curb, tries again
 fill up, and gets in perfectly. Then the sign is lit. The hook lifts it out and the next car pulls up, which is frame 0."""
 import math, random
 import numpy as np, cv2
-from .kit import STROKES, ease, lerp, clamp, pulse
+from .kit import STROKES, credit, ease, lerp, clamp, pulse
 
 R = 4.2; GAP = 3.25; CX = .3; CURB = 1.35; START = (-1.85, 4.2, 0.)
 AMBER, HOT, COLD, DIM = (255, 196, 84), (255, 96, 30), (216, 232, 236), (92, 112, 120)
@@ -22,8 +22,8 @@ class Game:
     W, H, TICKS, FADE = 1080, 1920, 40, 0
     CAPTION = 'parallel parking with people watching'
 
-    def __init__(self, clock, seed, credit):
-        self.clock, self.credit = clock, credit; r = random.Random(seed)
+    def __init__(self, clock, seed, credit_):
+        self.clock, self.credit = clock, credit_; r = random.Random(seed)
         a1 = back((-1.85, 3.1, 0), math.radians(64), .55, 0); a2 = back((-1.85, 2.35, 0), math.radians(25)); a3 = back(START, math.acos(1 - (CX + 1.85) / (2 * R)))
         saw = [a2[-1]]
         for k in range(10): x, y, th = saw[-1]; saw.append((x + .035, -1.95 if k % 2 else -.75, (-.09 if k % 2 else .10) * (1 if k < 9 else 0)))
@@ -154,7 +154,7 @@ class Game:
         for s, e, t, col, h in ((6, 8.4, 'CURB', HOT, 120), (12.1, 14, '5 FEET AWAY', AMBER, 84), (28, 32, 'PERFECT', HOT, 130), (33.9, 38.4, 'IT IS TUESDAY', AMBER, 68)):
             if s <= b < e: self.write(t, 540, 1330, h, col, w=8, on=(b - s) * 3)
         if 12 <= b < 14: self.seg([self.px((x + .9, y + 1.3, .1)), self.px((CURB, y + 1.3, .1))], AMBER, 7)
-        self.write(self.credit.upper(), 540, 1476, 30, (150, 172, 180), w=2)
+        self.write(credit(self.credit, 30, b).upper(), 540, 1476, 30, (150, 172, 180), w=2)
         return self.glow(self.c)
 
     def glow(self, c):

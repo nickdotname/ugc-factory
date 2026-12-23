@@ -221,4 +221,4 @@ class Game:
         elif 36.8 <= b < 38.6: big('SANDALS', 80, 44)
         if b >= 37 or b < -1:
             x = X0 - cx - 42; y = GY - 30 - 6 * abs(math.sin(b * math.pi)); poly(c, [(x - 9, y), (x - 4, y), (x - 4, y - 16), (x + 4, y - 16), (x + 4, y), (x + 9, y), (x, y + 12)], CORAL, INK)
-        text(c, self.credit, mid, 362, INK, 1, 'c', out=(255, 232, 176), outw=1)
+        text(c, kit.credit(self.credit, 36, b), mid, 362, INK, 1, 'c', out=(255, 232, 176), outw=1)
