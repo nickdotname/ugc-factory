@@ -1,2 +1,7 @@
-sheet out/fruit.png {'medium': 'fruit', 'season': 'summer'} n 404 land 236 {'medium': 'fruit', 'lift': 1.0}
-fruit exit 0 26 s 4 cpus
+0 / 404
+90 / 404
+180 / 404
+270 / 404
+360 / 404
+done out/fruit.mp4 {'scene': 'fruit', 'season': 'summer'}
+fruit exit 0 707 s 4 cpus
