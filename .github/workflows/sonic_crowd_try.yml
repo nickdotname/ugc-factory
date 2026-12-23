@@ -18,8 +18,8 @@ jobs:
         with: {path: ~/.sep-models, key: sep-htdemucs_ft-v1}
       - name: install
         run: |
-          (sudo timeout 90 apt-get update -qq && sudo timeout 150 apt-get install -y -qq ffmpeg) >/dev/null
-          pip install -q numpy scipy soundfile opencv-python-headless fonttools brotli Pillow
+          (sudo timeout 90 apt-get update -qq && sudo timeout 150 apt-get install -y -qq ffmpeg libcairo2) >/dev/null
+          pip install -q -r studio/requirements.txt
           python -m venv "$HOME/.sep"; "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"; mkdir -p "$HOME/.sep-models"
       - name: draw
         run: |
