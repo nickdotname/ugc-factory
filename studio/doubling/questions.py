@@ -35,4 +35,4 @@ def _fact(k):
 
 
 BUILT = sorted(q for q, v in QUESTIONS.items() if v['built'])
-HELD = ('dominoes', 'pond', 'penny')                 # drawn, waiting for Dylan's yes (2026-12-23): never picked by dice; `retire` in studio/nightly.yaml holds the learner
+HELD = ('penny',)          # drawn, waiting for Dylan's yes (2026-12-23): never picked by dice; `retire` in studio/nightly.yaml holds the learner

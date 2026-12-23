@@ -49,6 +49,11 @@ targets:
     experiment: true
     per_night: 1
     join: 22
+  - campaign: retro_arcade     # studio/insides_video.py (2026-12-22): why the aliens speed up: a machine that moves one alien per screen, run for real; the march meets the song at 22 left
+    style: insides             # live 2026-12-23 (Dylan: yes). Evil Close Quarters only; one film a story of insides_video.STORIES, each made once (nightly.insides_ok).
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: retro_arcade     # studio/familiar_video.py: one held PS2 vista (someone on a rooftop at dusk, back to us) and a nostalgia line ("this feels familiar...")
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: familiar            # live 2026-12-17 (Dylan: "good enough to post but ... continue to improve": more places, better characters, more animation)
@@ -352,7 +357,6 @@ targets:
   - campaign: psy_station     # studio/spirit_video.py (2026-12-20): the duo on their couch talk with a huge spirit face that has
     style: spirit             # appeared on their trip (strand mane, eyes that look and blink, a mouth on the word timings), every
                                 # line voiced by Kokoro (one voice each; the song -15 dB under it, the singer muted under the words).
-    retire: {being: [stone]}    # 2026-12-22: its eyes slide to the frame's edges in the close-ups (seen on a full render); back when that is fixed
     per_night: 2   # 2026-12-21: 1 -> 2 (Dylan: more weight on the voiced stories; the episodes were rebuilt). 45-90 s, 40 scripts in studio/spirit/scripts.py (2026-12-21: each opens on a big question; deep 4 : light 1). Live 2026-12-20 (Dylan: "keep these and post them"); Red is Dylan, Blue is Nick.
     join: 95
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
@@ -470,6 +474,11 @@ targets:
     experiment: true
     per_night: 1
     join: 18
+  - campaign: museum_zoom     # @zoom.into.art, 2026-12-23 (Dylan: "maybe we should do zoom into art"): the lyric films, a verse of our songs acted out in
+    style: gags               # one hand-made material each (studio/gags.json: oil paint, stained glass, woodblock, a Greek vase, banknote, neon...). One a
+    per_night: 1              # day, each posts once, always a regular post ("not trial reels")
+    trial_share: 0
+    join: 20
   - campaign: museum_zoom     # studio/flight_video.py: a painting cut into planes, one unbroken camera path, a bird leading (review 2026-12-21)
     style: flight
     paused: true               # until Dylan has seen a sample; one painting so far (Bruegel's Hunters), so at most one a week until there are more
@@ -479,11 +488,12 @@ targets:
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
     experiment: true
+    paused: true               # 2026-12-23: the page is the lyric films and one painting game a day; its stock fills a day without a film
     per_night: 1
     join: 18
   - campaign: museum_zoom     # studio/seek_video.py: three things to find in one crowded painting while the camera crosses it once a round
     style: seek
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
+    paused: true   # 2026-12-23: the page is the lyric films and one painting game a day; live 12-22 to 12-23
     experiment: true
     per_night: 1
     join: 24
@@ -510,10 +520,16 @@ targets:
     style: places
     # live 2026-12-22 (Dylan: "we can merge these all"): one of feel's two slots
     experiment: true
+    paused: true               # 2026-12-23: its slot to spots; what is booked still posts
     per_night: 1
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: crowd games (studio/crowd_video.py, 2026-12-22): pick a side, freeze, catch the wave, get low
     style: crowd             # live 2026-12-22 (Dylan: "def good to post"); more movement is being built
+    experiment: true
+    per_night: 1
+    join: 32
+  - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
+    style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true
     per_night: 1
     join: 32
@@ -1126,20 +1142,34 @@ targets:
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
-    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): sand and blocks take turns
+    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): four questions take turns
     experiment: true
-    # 2026-12-23: pond, dominoes and penny are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
-    # HELD in studio/doubling/questions.py. With four or more, one a night never repeats inside the three-night rest.
-    retire: {question: [pond, dominoes, penny]}
+    # 2026-12-23: pond and dominoes on (Dylan: "Yes all great!"). penny is drawn and waits for his yes, in `retire` here and in HELD in
+    # studio/doubling/questions.py: take it out of both. With four or more, one a night never repeats inside the three-night rest.
+    retire: {question: [penny]}
     per_night: 1
     join: 24
+  - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
+    style: turn               # way back when the song comes in (docs/brain/reviews/2026-12-23-fakeout.md). Paused until Dylan has seen the sample.
+    paused: true              # Script `sun`. One script is ONE video (nightly keeps a script off the page for 60 days): draw more before it runs
+    experiment: true          # nightly. ~10-20 min on a runner, no browser and no speech model (the reading is in studio/turn/reads).
+    per_night: 1
+    join: 45
+    dice: {script: {sun: 1}}
+  - campaign: toon_edits      # the same on math.explainer: script `slinky`
+    style: turn
+    paused: true              # until Dylan has seen the sample
+    experiment: true
+    per_night: 1
+    join: 45
+    dice: {script: {slinky: 1}}
   - campaign: museum_zoom     # @zoom.into.art
     style: zoom
     per_night: 0               # 2 until 2026-12-08: the games below take two of the page's three posts a day
     join: 12
   - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
     style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
-    per_night: 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
+    per_night: 1   # 2026-12-23: one game beside the day's lyric film. Was 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
     retire: {play: [puzzle]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
     join: 15
   - campaign: notes_date     # @situationship.notes

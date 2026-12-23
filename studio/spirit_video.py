@@ -58,6 +58,10 @@ PAIRS = {'face':     (4, 2, 1, 2, 1, 2, 1),
          'blackhole': (1, 1, 6, 4, 3, 0.5, 4),
          'stone':    (0.5, 3, 5, 0.5, 1, 2, 6),
          'tv':       (1, 6, 4, 2, 1, 2, 3)}
+# 2026-12-22: the storytellers (studio/narrator.py) read the bank's scripts; the Kokoro voices above are the fallback for a whole episode.
+# A script keeps ONE spirit reading (cast_of), and the being it comes out of changes that reading: BEING_PITCH and SPIRIT_FX.
+CAST = {'RED': 'narrator', 'BLUE': 'blue'}
+BEING_PITCH = {'mushroom': .7, 'tree': -1.6, 'cactus': -.6, 'jelly': 1.8, 'frog': -1.0, 'blackhole': -3.0, 'stone': -2.2, 'tv': .5, 'moon': .4}      # semitones, tape-style: bigger thing, bigger throat
 SPEEDS = (1.0, 1.08, 1.16)                                    # the whole script read faster when it would pass MAX_DUR
 LEAD, GAP, BEAT, HOLD, ENDCARD = 0.5, 0.32, 0.85, 1.4, 2.7    # first line, between lines, the '...' beat, after the last line, the end card
 MIN_DUR, MAX_DUR = 45.0, 89.0
@@ -72,6 +76,32 @@ SPIRIT_FX = {'face': 'aecho=0.8:0.5:55|110:0.22|0.12,lowshelf=g=2:f=180',     # 
              'blackhole': 'aecho=0.8:0.65:120|260:0.32|0.22,lowshelf=g=6:f=140',
              'stone': 'aecho=0.8:0.6:70|150:0.3|0.2,lowshelf=g=5:f=150',
              'tv': 'highpass=f=260,lowpass=f=3600,aecho=0.8:0.35:22:0.15'}
+
+
+def cast_of(key):
+    """The spirit's reader for a script: its own `voice`, else one of the four by the script's name, so each is read once."""
+    import narrator as N
+    return S.SCRIPTS[key].get('voice') or N.SPIRITS[sum(map(ord, key)) % len(N.SPIRITS)]
+
+
+def lines_of(key): return [(CAST.get(w) or cast_of(key), S.spoken(t)) for w, t, _m in S.SCRIPTS[key]['lines']]
+
+
+def being_fx(being, wav, dur, out, told=False):
+    """The spirit's treatment on a clip -> (path, seconds, stretch): its pitch (tape-style, so a big thing is also slower), its room."""
+    r = 2 ** (BEING_PITCH.get(being, 0) / 12) if told else 1.0; keep = 1 / (1 + (1 / r - 1) * .35)      # a third of the slow-down stays: it is part of the size
+    af = ('asetrate=%d,aresample=24000,atempo=%.4f,' % (24000 * r, keep / r) if told and r != 1 else '') + SPIRIT_FX.get(being, SPIRIT_FX['face'])
+    ok = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-af', af, out], capture_output=True).returncode == 0
+    return (out, dur / keep, 1 / keep) if ok else (wav, dur, 1.0)
+
+
+def told(key, being, tmp):
+    """The episode from the storytellers' bank: {line: (wav, seconds, [(word, start, end)])}, the spirit's lines in its own treatment."""
+    import voice
+    out = voice.clips('spirit-' + key, lines_of(key), tmp)
+    for k, (w, d, ws) in out.items():
+        if S.SCRIPTS[key]['lines'][k][0] == 'SPIRIT': w, d, q = being_fx(being, w, d, w[:-4] + '_fx.wav', told=True); out[k] = (w, d, [(x, s * q, e * q) for x, s, e in ws])
+    return out
 
 
 def estimate(text, speed=1.0):
@@ -116,7 +146,7 @@ EST = ('far', 'orbit', 'top', 'wide')                            # how an act op
 EST_AT = {'lilliput': ('far', 'feet'), 'hole': ('top', 'far', 'wide'), 'table': ('far', 'orbit', 'wide'), 'space': ('far', 'orbit', 'wide')}      # places with a view of their own
 POOL = {'SPIRIT': ('spirit', 'spirit2', 'eyes', 'low', 'side'), 'RED': ('RED', 'REDside', 'REDx'), 'BLUE': ('BLUE', 'BLUEside', 'BLUEx')}
 REACT = {'SPIRIT': ('duolow', 'duo', 'far'), 'RED': ('eyes', 'BLUEside', 'far'), 'BLUE': ('spirit2', 'REDside', 'far')}
-EVENT_SHOT = {'heads': 'duo', 'wire': 'orbit', 'frozen': 'orbit'}      # the others open on their own camera, `ev` (spirit.html setCam), `ev2` its other side
+EVENT_SHOT = {'heads': 'duo', 'wire': 'orbit', 'frozen': 'orbit', 'hue': 'duo'}      # the others open on their own camera, `ev` (spirit.html setCam), `ev2` its other side
 
 
 def shots(lines, turn, end, acts=((0, 'room', 'sit'),), events=(), rng=None):
@@ -136,7 +166,7 @@ def shots(lines, turn, end, acts=((0, 'room', 'sit'),), events=(), rng=None):
         if k in in_ev:
             wide = EVENT_SHOT.get(in_ev[k], 'ev')
             if k - 1 not in in_ev or k in starts: cut(at, wide)
-            elif in_ev[k] in ('copies', 'eye'): cut(at, 'ev' if wide == 'ev' and out[-1]['name'] != 'ev' else 'ev2')
+            elif in_ev[k] in ('copies', 'eye') or in_ev[k] == 'past' and l['who'] == 'SPIRIT': cut(at, 'ev' if wide == 'ev' and out[-1]['name'] != 'ev' else 'ev2')
             else: cut(at, ('spirit2' if in_ev[k] == 'flip' else 'ev2' if wide == 'ev' else 'duolow') if l['who'] == 'SPIRIT' else pick((l['who'], l['who'] + 'x')))
             if l['t1'] - l['t0'] > 3.6 and l['subs'][1:]: cut(l['subs'][len(l['subs']) // 2]['t0'] - .06, 'ev2' if wide == 'ev' else 'duo')
             continue
@@ -198,11 +228,19 @@ def main():
         said = lambda k: (estimate(S.spoken(script['lines'][k][1])), [])
         lines, end, dur = plan(script, said)
     else:
+        bank = {}
         try:
             import voice
+            try:
+                if os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('off')
+                bank = told(key, being, tmp)
+            except voice.VoiceUnavailable as exc: print('spirit: the storytellers are not here (%s): Kokoro reads it' % exc, file=sys.stderr)
             for speed in SPEEDS:
                 def said(k, speed=speed):
                     who, text, _m = script['lines'][k]
+                    if bank and (k, speed) not in voiced:
+                        wav, n, words = voice.faster(bank[k], speed, os.path.join(tmp, 'b%02d_%s.wav' % (k, speed)))
+                        voiced[(k, speed)] = (wav, n, words)
                     v, base = SPIRIT_VOICES[sv] if who == 'SPIRIT' else (VOICES[who], 1.0)
                     if (k, speed) not in voiced:
                         wav, n, words = voice.speak(S.spoken(text), voice=v, speed=base * speed, out_wav=os.path.join(tmp, 'l%02d_%s.wav' % (k, speed)))
@@ -291,7 +329,7 @@ def main():
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
     rec = K.record()
-    rec['spec'] = dict(script=key, being=being, place=place, title=script['title'], dur=dur, speed=used, lines=len(lines), shots=len(cl), acts=[p for _k, p, _q in acts], events=[e['k'] for e in ev], inserts=[n_ for _a, _z, n_ in ins])
+    rec['spec'] = dict(script=key, being=being, place=place, title=script['title'], dur=dur, speed=used, narrator='chatterbox' if bank else 'kokoro', lines=len(lines), shots=len(cl), acts=[p for _k, p, _q in acts], events=[e['k'] for e in ev], inserts=[n_ for _a, _z, n_ in ins])
     json.dump(dict(rec, plan=dict(t0=round(t0, 3), t1=round(t0 + dur, 3), script=key)), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True)
     print('done', out, rec['knobs'], '%.1f s' % dur)

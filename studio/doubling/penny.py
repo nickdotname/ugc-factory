@@ -31,7 +31,7 @@ def money(k): return '$' + format(Q_['b'](k) / 100, ',.2f')
 
 
 class Penny(D.Dominoes):
-    STEPS, AFTER, TAIL_BEATS = 28, 3, 18; LEAD, HALF = .24, 0
+    STEPS, AFTER, TAIL_BEATS = 28, 3, 18; LEAD, HALF = .24, 0; JUMP = .30      # the lawn and the coins are drawn soft already
 
     def plan(self, r):
         self.lk = L = LOOKS[K.pick('look', sorted(LOOKS), r)]; rng = np.random.default_rng(self.seed); f = self.step_f; self.f = f; b = f / self.every; W0 = self.land
