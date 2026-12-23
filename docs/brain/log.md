@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **the storyteller's bank**: every trip and blox story now has its Chatterbox reading (then the spirits and the mind explainers), so Kokoro is no longer the fallback there. `narrator.py --read-all` / `--check` (a second, bigger recogniser on the finished files; ten misheard lines read again). [[narration]]
 - 2026-12-23: **the story pages' plots**: all 20 trips rewritten (the first line asks about the impossible thing already in the picture, trip.html stages each plot by name and cuts by its lines), `rabbit` is a loop with a turn, 26 spirit seminars out of the draw (`CUT`), blox `words` / `cloud` new endings, `chalk` / `bro` / `no` / `hello` / `dream` restaged. ElevenLabs first, then the Chatterbox bank, then Kokoro. [[styles]]
 - 2026-12-22: **what.if.town and psychedelic.station, voice + writing + picture**: Chatterbox storytellers read every script once into `studio/voices/bank` (Kokoro is the fallback), 12 new blox stories and `lies` rewritten, 8 new spirit scripts, blox faces / street / golden light, the stone spirit's eyes fixed. [[narration]], [[styles]]
 - 2026-12-23 (06:50, Dylan gave the real words): Subway Maintenance 54.7-69.9 s corrected in lines.json ("next date", "main show", "while you're just tryna get laid", "talking out of nothing", "dumps while I'm", "head so good she cause a") and in punchlines.json. **Every lines.json is a machine transcription until the band has read it**: ask before a line is built into a film.
