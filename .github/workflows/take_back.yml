@@ -1,0 +1,25 @@
+name: take-back
+# Take exactly the named posts back from Buffer (scripts/take_back.py checks each before anything is deleted).
+on:
+  workflow_dispatch:
+    inputs:
+      campaign: {description: 'campaign slug', required: true}
+      ids: {description: 'Buffer post ids, separated by spaces', required: true}
+  push:
+    branches: [take-back]
+permissions:
+  contents: read
+jobs:
+  take-back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q -r requirements.txt pyyaml
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          CAMPAIGN: ${{ inputs.campaign || 'nick_studio' }}
+          IDS: ${{ inputs.ids || '6b2a3f7adaea0103b5244aa6 6b2ae83fe4cc67a486bd92fb 6b2b8fd997ccd0c07ee2828d' }}
+        run: python scripts/take_back.py "$CAMPAIGN" $IDS
