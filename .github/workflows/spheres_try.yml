@@ -1,0 +1,27 @@
+# Samples for `burst` (and the illusion on the same engine), on pushes to spheres-try only; results go to branch spheres-out.
+name: spheres-try
+on:
+  push:
+    branches: [spheres-try]
+permissions:
+  contents: write
+concurrency: {group: spheres-try, cancel-in-progress: false}
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: studio/requirements.txt}
+      - uses: ./.github/actions/apt
+        with: {packages: ffmpeg fonts-dejavu-core libsndfile1}
+      - run: pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: draw
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          mkdir -p out; bash spheres_try.sh > out/log.txt 2>&1 || true; tail -60 out/log.txt
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY"
+          if ! git clone -q --depth 1 --branch spheres-out "$U" "$RUNNER_TEMP/o" 2>/dev/null; then mkdir "$RUNNER_TEMP/o"; (cd "$RUNNER_TEMP/o" && git init -q -b spheres-out && git remote add origin "$U"); fi
+          rm -f "$RUNNER_TEMP"/o/*; cp out/* "$RUNNER_TEMP/o/"; cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "spheres $GITHUB_SHA" && git push -q origin spheres-out
