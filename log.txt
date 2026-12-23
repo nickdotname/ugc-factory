@@ -1,63 +1,12 @@
 C Failed to load resource: the server responded with a status of 404 (File not found)
-load 4.7
-fastest turn 112 deg/s at 5.30, fastest 33 m/s, first to last 0.03 m
-0.00 draw 0.01s shot 4.01s
-1.13 draw 0.01s shot 2.39s
-2.26 draw 0.02s shot 3.02s
-3.39 draw 0.04s shot 2.40s
-4.52 draw 0.01s shot 2.52s
-5.65 draw 0.02s shot 2.27s
-6.78 draw 0.01s shot 1.94s
-7.91 draw 0.01s shot 2.11s
-9.04 draw 0.01s shot 2.19s
-10.17 draw 0.02s shot 2.80s
-11.30 draw 0.01s shot 2.44s
-12.43 draw 0.02s shot 3.04s
-13.56 draw 0.01s shot 2.57s
-14.69 draw 0.01s shot 2.43s
-15.82 draw 0.02s shot 1.90s
-16.95 draw 0.01s shot 1.74s
-18.08 draw 0.01s shot 2.28s
-19.21 draw 0.01s shot 2.16s
-20.34 draw 0.01s shot 1.94s
-21.47 draw 0.01s shot 1.93s
-22.60 draw 0.01s shot 1.98s
-C Failed to load resource: the server responded with a status of 404 (File not found)
-load 4.4
-fastest turn 141 deg/s at 19.43, fastest 41 m/s, first to last 0.03 m
-0.00 draw 0.02s shot 3.64s
-3.60 draw 0.04s shot 2.55s
-4.90 draw 0.01s shot 2.54s
-5.20 draw 0.01s shot 2.27s
-5.50 draw 0.01s shot 2.32s
-9.00 draw 0.01s shot 1.76s
-9.30 draw 0.01s shot 1.84s
-9.60 draw 0.01s shot 2.36s
-14.90 draw 0.02s shot 2.33s
-15.20 draw 0.01s shot 2.25s
-16.20 draw 0.01s shot 2.76s
-16.50 draw 0.01s shot 2.37s
-18.90 draw 0.01s shot 1.65s
-19.10 draw 0.01s shot 1.73s
-19.30 draw 0.01s shot 1.81s
-19.50 draw 0.01s shot 1.97s
-20.50 draw 0.01s shot 1.88s
-21.80 draw 0.01s shot 2.27s
-C Failed to load resource: the server responded with a status of 404 (File not found)
-load 4.0
-fastest turn 149 deg/s at 19.38, fastest 31 m/s, first to last 0.03 m
-0.00 draw 0.02s shot 3.96s
-4.90 draw 0.03s shot 2.54s
-5.30 draw 0.01s shot 1.97s
-9.00 draw 0.02s shot 2.14s
-9.40 draw 0.02s shot 2.48s
-10.00 draw 0.02s shot 2.75s
-10.40 draw 0.01s shot 2.76s
-10.80 draw 0.01s shot 2.50s
-11.90 draw 0.01s shot 2.76s
-12.80 draw 0.01s shot 2.59s
-14.00 draw 0.01s shot 2.38s
-14.90 draw 0.01s shot 2.23s
-15.30 draw 0.01s shot 2.31s
-18.90 draw 0.01s shot 1.80s
-19.30 draw 0.01s shot 1.84s
+load 4.5
+fastest turn 160 deg/s at 5.32, fastest 31 m/s, first to last 0.03 m
+4.90 draw 2.85s shot 4.06s
+5.30 draw 0.02s shot 2.81s
+9.20 draw 0.02s shot 2.57s
+15.20 draw 0.03s shot 2.96s
+18.90 draw 0.01s shot 2.73s
+19.20 draw 0.01s shot 2.24s
+19.50 draw 0.01s shot 2.01s
+slice: fordham dusk bagel steal > cab > inflatable > dutch > hydrant > train > tank > laundry > couch > awning | 22.0 s from 24.12
+slice: jackson-heights golden slice steal > rats > awning > inflatable > couch > train > tank > laundry > hydrant > dutch | 22.1 s from 24.96
