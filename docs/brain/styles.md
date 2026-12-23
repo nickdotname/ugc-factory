@@ -1399,6 +1399,14 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 | foxes | flat 1970s counting book; ochre, rust, olive | one zoom out: blanket, hill and night are foxes | "And the night lay down." |
 | safety | an aeroplane's safety card; charcoal, orange, grey | the card folds itself into a plane | "We have been landing shortly since 1974." |
 | socks | knitted puppets, tomato curtain, mustard desk | the camera goes down the arm | "We'll be right ba-" |
+| theatre | toy theatre of cut card on sticks; blush, berry, sage | the scenery folds away; the prompter's book runs out | "Line?" |
+| bus | plasticine with thumbprints; lemon, powder blue, pink | it stops everywhere he has been, and is in space | "Wow." |
+| hands | hand shadows by lamplight; lemon to umber | the bird stays when the hands go, and makes him | "That's actually really good." |
+| weather | enamel board, rubber magnets; mint, lemon | the country is a man; a lake is his eye | "But he'll notice a bird." |
+| cave | red earth and charcoal on a stone lit by fire | whatever they draw, comes | "You came." |
+| xray | an airport screen; white, amber, green, steel | the machine sees dread and a summer | "My mother helped." |
+
+`relief.py` makes flat shapes into wool, card, clay and enamel (material, round light, shadow). `PITCH` in scripts.py plays a voice a little higher (the child on the bus).
 
 - **Shape**: something ordinary said flatly, one impossible thing, a last line that lands on the picture. 18-36 s. Never the rainbow tunnel: the strange part is made of the medium.
 - **Song**: `drop_of` starts the song so that its biggest rise in level falls on the story's `hit`; ducked 13 dB under the voice, the singer out from the first line to the last (stems).

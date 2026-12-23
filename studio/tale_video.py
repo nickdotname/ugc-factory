@@ -10,6 +10,9 @@ medium: the paint leaks, the inks come apart, the film burns, the safety card fo
   guide   oil paintings on a museum wall            aisle   a three-ink print, filmed like wildlife
   cards   a silent film whose title cards talk back  foxes   a flat 1970s counting book
   safety  the line drawings on an aeroplane's card   socks   two sock puppets on a talk show
+  theatre a toy theatre of cut card                 bus     a bus ride in plasticine
+  hands   shadow animals on a bedroom wall          weather a weather board with magnets
+  cave    red earth on a rock wall, by firelight    xray    a suitcase on the airport's screen
 Readings: studio/tale/reads (ElevenLabs, bought once, in the repo; `cards` has none). The song plays all through, ducked under the
 voice, its singer out from the first line to the last, and comes in full where the story's own big moment (`hit`) is.
 
@@ -39,8 +42,10 @@ class Reading:
         if [(l['who'], l['text']) for l in kept['lines']] != [(w, x) for w, x, _g in script]: print('skip: the kept reading of %s is not of these words (studio/tale/read.py)' % name); sys.exit(3)
         full = pcm(p + '.ogg'); t = lead
         for l, (who, text, gap) in zip(kept['lines'], script):
-            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; tx = [x for x in text.split() if re.search(r'\w', x)]; ws = [(w, a + t, b + t) for w, (_w, a, b) in zip(tx, l['words'])]; self.clips.append((t, y))
-            self.lines.append(dict(who=who, text=text, a=t, b=t + l['dur'], words=ws)); t += l['dur'] + gap
+            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; tx = [x for x in text.split() if re.search(r'\w', x)]; k = SC.PITCH.get((name, who), 1.)
+            if k != 1: y = np.interp(np.arange(0, len(y) - 1, k), np.arange(len(y)), y).astype('f4')
+            d = l['dur'] / k; ws = [(w, a / k + t, b / k + t) for w, (_w, a, b) in zip(tx, l['words'])]; self.clips.append((t, y))
+            self.lines.append(dict(who=who, text=text, a=t, b=t + d, words=ws)); t += d + gap
         self.end = t; n = int(t * 100) + 200; e = np.zeros(n)
         for a, y in self.clips:
             q = SR // 100; k = np.sqrt((y[:len(y) // q * q].reshape(-1, q) ** 2).mean(1)); i = int(a * 100); e[i:i + len(k)] = k / (np.percentile(k, 95) + 1e-6)
@@ -94,7 +99,7 @@ def drop_of(song_dir, song, hit, dur):
     y = pcm(os.path.join(song_dir, 'master.ogg')); n = int(.05 * SR); db = 10 * np.log10((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-7); lv = lambda a, b: float(np.mean(db[max(0, int(a / .05)):max(1, int(b / .05))])); best = []
     for i, b in enumerate(song.get('beat_times') or []):
         if b < hit + .05 or b + (dur - hit) > len(y) / SR - .3: continue
-        best.append((lv(b, b + 3) - lv(b - 3, b) + .4 * max(-12, lv(b - hit, b) - np.percentile(db, 60)) + (1 if i % 4 == 0 else 0), b))
+        p = np.percentile(db, 60); best.append((-3 * max(0, p - 5 - lv(b, b + (dur - hit))) - 2 * max(0, p - 11 - lv(b - hit, b)) + lv(b, b + 3) - lv(b - 3, b) + .4 * max(-12, lv(b - hit, b) - p) + (1 if i % 4 == 0 else 0), b))
     return max(best)[1] - hit if best else 0.
 
 
