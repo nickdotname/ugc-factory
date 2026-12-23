@@ -304,6 +304,27 @@
     "on",
     "off"
    ]
+  },
+  "wash": {
+   "floor": [
+    "cross",
+    "fans",
+    "hexes",
+    "star",
+    "waves"
+   ],
+   "colours": [
+    "lisbon",
+    "mint",
+    "plum",
+    "terracotta"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ]
   }
  },
  "nightly": [
@@ -7524,6 +7545,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "full_ride",
+   "file": "full-ride_s01_wash_771514.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "wash",
+   "seed": 771514,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.58,
+    "land": 14.27,
+    "rows": 10,
+    "row_s": 1.47,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "cross",
+    "colours": "plum",
+    "line": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -7969,6 +8025,27 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "wash": {
+   "floor": [
+    "cross",
+    "fans",
+    "hexes",
+    "star",
+    "waves"
+   ],
+   "colours": [
+    "lisbon",
+    "mint",
+    "plum",
+    "terracotta"
+   ],
+   "line": [
+    "0",
+    "1",
+    "2",
+    "3"
    ]
   }
  }
