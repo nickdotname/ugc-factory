@@ -19,7 +19,7 @@ def Cam(eye, at, fov=34, roll=0.):
     return c
 SUNG = "walk to the uber talking about the next date got a full platter yeah im eating from the best plate im the main show yeah i show up to the set late take your girl home while youre just tryna get laid yeah im talking out of nothing im down in the dumps while im simply bluffing".split()
 _W = []
-CUTS = ((2.44, 'whip', 1, 0), (3.45, 'knit', 0, -1), (4.99, 'slurp', 0, 0), (5.93, 'knit', 1, 0), (7.41, 'whip', 1, 0), (8.28, 'iris', 0, 0), (9.84, 'knit', 0, 1), (11.36, 'whip', 0, -1))
+CUTS = ((2.44, 'whip', 1, 0), (3.45, 'knit', 0, -1), (4.99, 'slurp', 0, 0), (5.93, 'knit', 1, 0), (7.41, 'whip', 1, 0), (8.28, 'iris', 0, 0), (9.84, 'knit', 0, 1), (11.42, 'whip', 0, -1))
 _AT = {}
 SPELT = dict(im="I'M", youre="YOU'RE")
 
@@ -325,11 +325,11 @@ def nothing(s, t, q):
         for i in range(8):
             an = i * .7854 + .3; r_ = out(ramp(v, 0, .35)); c = c0 + np.array([math.cos(an) * (1.0 + 1.0 * r_), math.sin(an) * (.6 + .9 * r_) - 2.2 * v * v, .3 + .5 * r_]); s.draw(once(('scrap', i % 3), lambda: tube(np.stack([np.linspace(-.3, .3, 24), .08 * np.sin(np.linspace(0, 9 + i % 3 * 2, 24)), .05 * np.cos(np.linspace(0, 8, 24))], 1), .05, n=9, ply=3)), T(*c) @ R(0, 0, an + 5 * v * (1 if i % 2 else -1)) @ S(1 - .6 * ramp(v, .3, .6)), kind=YARN, tint=RED)
         for i in range(10): an = i * .628; s.draw(ball(.07, n=10, m=7), T(c0[0] + 1.9 * out(v * 2.2) * math.cos(an), c0[1] + 1.3 * out(v * 2.2) * math.sin(an) - 1.5 * v * v, .9), kind=FELT, tint=CREAM, fuzz=(120., .07))
-    for wd, x_, at_ in (('OUT', -.36, o_), ('OF', .54, w(46))): plush(s, wd, BM @ T(x_, -.2, .32), q, at_ - .05, .38, col=('#3f6f9a', '#2f6b66'), seam='#fff4dc' if popd else '#5a1f2a', drop=.25, puff=.13)      # the words hang on where the bubble was
+    for wd, x_, at_ in (('OUT', -.38, o_), ('OF', .64, w(46))): plush(s, wd, BM @ T(x_, -.18, .32), q, at_ - .05, .35, col='#3f6f9a' if wd == 'OUT' else '#c9423a', seam='#fff4dc' if popd else '#5a1f2a', drop=.25, puff=.13)      # the words hang on where the bubble was
     for i, x in enumerate((.72, 1.72)):                                                                          # the public has heard him before
         j_ = .22 * shake(q, z_, 1., .4, 3); hd = sheep(s, T(x, -.12 + j_ + .05 * math.sin(q * 9 + i * 2), 1.1 - .2 * i) @ R(0, -.5, .06 * math.sin(q * 6 + i)) @ S(.80), q, look=(-.6, .9) if not popd else (-.2, 1.), lid=.0 if popd else .55, mouth=.6 if popd else .1, wool=('#c9b48a', '#8dbcc4')[i], scarf=('#3f7f7a', RED)[i], ears=.5 if popd else -.3)
     cap(s, cam, t, 42, 44, 320, 108); cap(s, cam, t, 44, 45, 450, 118) if t > w(44) - .12 else None
-    plush(s, 'NOTHING', T(*cam.at_px(495, 1560, 4.8)) @ cam.face(), q, [w(47) - .05 + .03 * i for i in range(7)], 134 * cam.px(4.8), col=(CREAM, GOLD), seam='#5a1f2a', drop=.9); return cam, {}
+    plush(s, 'NOTHING', T(*cam.at_px(495, 1560, 4.8)) @ cam.face(), q, [w(47) - .08 + .015 * i for i in range(7)], 134 * cam.px(4.8), col=(CREAM, GOLD), seam='#5a1f2a', drop=.6, pop=.15); return cam, {}
 
 
 def sock(s, M, col, col2): s.draw(once('sock', lambda: tube(bez([(0, .62, 0), (0, .3, 0), (.02, .05, .02), (.2, -.1, .04), (.42, -.12, .05)], 7), .13, n=16)), M, tint=col); s.draw(once('sockc', lambda: tube([(0, .5, 0), (0, .6, 0), (0, .7, 0)], .15, n=16)), M, tint=col2)
