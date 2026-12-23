@@ -1,0 +1,106 @@
+inside: bedroom@0.00 > globe@1.97 > weather@4.92 > lunch@7.87 > tank@10.82 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
+built bedroom in 0.1 s, 244 things
+['0', 'a', '8.2']
+['16', 'a', '7.9']
+['36', 'a', '5.8']
+built globe in 0.2 s, 924 things
+['0', 'b', '0.7']
+['16', 'b', '1.1']
+['36', 'b', '5.2']
+['50', 'a', '6.6']
+['66', 'a', '6.2']
+['84', 'a', '6.8']
+['100', 'a', '7.5']
+['118', 'a', '4.4']
+built weather in 0.1 s, 224 things
+['36', 'c', '0.5']
+['50', 'b', '0.5']
+['66', 'b', '1.3']
+['84', 'b', '2.8']
+['100', 'b', '6.6']
+['118', 'b', '7.3']
+['134', 'a', '8.7']
+['150', 'a', '9.2']
+['168', 'a', '8.7']
+['186', 'a', '6.7']
+built lunch in 0.1 s, 714 things
+['100', 'c', '0.3']
+['118', 'c', '0.2']
+['134', 'b', '0.6']
+['150', 'b', '1.2']
+['168', 'b', '2.8']
+['186', 'b', '4.3']
+['204', 'a', '4.5']
+['220', 'a', '3.6']
+['238', 'a', '5.0']
+built tank in 0.2 s, 2230 things
+['168', 'c', '0.5']
+['186', 'c', '0.4']
+['204', 'b', '0.8']
+['220', 'b', '1.6']
+['238', 'b', '3.4']
+built bedroom in 0.1 s, 244 things
+['238', 'c', '0.3']
+[ WARN:0@144.208] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00000_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@144.355] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00016_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@144.655] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00050_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@144.802] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00066_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@144.951] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00084_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@145.399] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00134_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@145.546] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00150_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@145.998] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00204_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@146.140] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-yyubdgad/00220_c.png'): can't open/read file: check file path/integrity
+sheet /home/runner/work/ugc-factory/ugc-factory/out/a.png {'route': 'tank', 'hunt': 'duck', 'words': 'hunt'}
+inside: bedroom@0.00 > book@1.97 > space@4.92 > play@7.87 > globe@10.82 > bedroom@13.77 | 15.2 s | key | 'every toy has\na red key in it'
+built bedroom in 0.1 s, 255 things
+['0', 'a', '8.5']
+['30', 'a', '7.1']
+built book in 0.1 s, 235 things
+['340', 'b', '0.2']
+['358', 'b', '0.5']
+['0', 'b', '0.7']
+['30', 'b', '4.5']
+['50', 'a', '7.5']
+['66', 'a', '7.6']
+['84', 'a', '8.0']
+['100', 'a', '7.6']
+['118', 'a', '3.2']
+built space in 0.1 s, 348 things
+['30', 'c', '0.4']
+['50', 'b', '0.5']
+['66', 'b', '1.2']
+['84', 'b', '2.5']
+['100', 'b', '7.2']
+['118', 'b', '9.2']
+['134', 'a', '9.3']
+['150', 'a', '9.1']
+['168', 'a', '8.9']
+['186', 'a', '7.7']
+built play in 0.1 s, 1435 things
+['100', 'c', '0.5']
+['118', 'c', '0.4']
+['134', 'b', '0.9']
+['150', 'b', '1.4']
+['168', 'b', '3.5']
+['186', 'b', '8.4']
+['204', 'a', '8.7']
+built globe in 0.2 s, 923 things
+['168', 'c', '0.4']
+['186', 'c', '0.3']
+['204', 'b', '0.7']
+['320', 'a', '7.5']
+built bedroom in 0.1 s, 255 things
+['320', 'b', '8.5']
+['340', 'a', '8.4']
+['358', 'a', '8.4']
+[ WARN:0@171.096] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00000_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@171.398] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00050_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@171.546] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00066_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@171.695] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00084_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@172.157] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00134_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@172.306] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00150_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@172.768] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00204_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@172.917] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00320_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@173.068] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00340_c.png'): can't open/read file: check file path/integrity
+[ WARN:0@173.216] global loadsave.cpp:268 findDecoder imread_('/tmp/inside-jxjhdbbe/00358_c.png'): can't open/read file: check file path/integrity
+sheet /home/runner/work/ugc-factory/ugc-factory/out/b.png {'route': 'play', 'hunt': 'key', 'words': 'hunt'}
