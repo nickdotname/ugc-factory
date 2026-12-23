@@ -31,7 +31,7 @@ void xmain(vec3 ro,vec3 rd,float t){ float sf=0., bn=0., bg=0., wd=0., ey=0., pu
 #endif
     float st=max(.022,min(min(min(d,min(b,hd)),min(a,s)),min(abs(g)+.02,abs(pd)+.012))*.8); if(d<0.) st=min(st,.03);
     if(d<0.){ if(r.y==3.) ey+=st*3.; else if(r.y==2.||r.y==12.) sf+=st*.62; else if(r.y==19.) mt+=st*9.; else if(r.y==5.) sf+=st*1.0; else sf+=st*.8; if(d>-.022) sf+=st*1.6; }
-    bn+=st*(smoothstep(.012,-.012,b)+.36*smoothstep(.014,-.014,hd)); bg+=st*smoothstep(.03,-.03,a)*exp(-t*.11); mt+=st*smoothstep(.02,-.02,s)*.85; if(pd<.02){ float sh=smoothstep(.035,.0,abs(pd)); mt+=st*(sh*2.6+.35); }
+    bn+=st*(smoothstep(.012,-.012,b)+.36*smoothstep(.014,-.014,hd)); bg+=st*smoothstep(.03,-.03,a)*exp(-t*.11); mt+=st*smoothstep(.02,-.02,s)*.85; if(pd<.02){ float sh=smoothstep(.035,.0,abs(pd)); mt+=st*(sh*3.4+.12); }
     if(g<0.){ bg+=.02; break; } t+=st; }
   // the words are cut out of lead: one flat sheet, sharp, with a fainter edge behind for the thickness
   if(uTd>0.) for(int i=0;i<3;i++){ vec3 n=uTn, o=uTc-n*float(i)*.03; float x=dot(o-ro,n)/dot(rd,n); vec3 q=ro+rd*x-o; vec2 k=vec2(dot(q,uTr),dot(q,uTu))/uTs; if(max(abs(k.x),abs(k.y))<1.) wd+=(i==0?.16:.012)*smoothstep(.006,-.006,texture(uTxt,k*.5+.5).r); }

@@ -40,9 +40,9 @@ class Words(F.Words):
                 if f and b > 0:
                     v = min(1, b / .5); v = v * v * (3 - 2 * v)
                     if f == 'fall': d = max(0, b - .12); y += min(700, 1500 * d * d); r += 70 * d * sg
-                    elif f == 'up': y -= 70 * v; k *= 1 + .10 * v; r += 6 * math.sin(b * 9)
+                    elif f == 'up': y -= 24 * v; k *= 1 + .06 * v; r += 6 * math.sin(b * 9)
                     elif f == 'shake': x += 9 * math.sin(b * 71) * math.exp(-b * 1.2); y += 7 * math.sin(b * 83 + 1) * math.exp(-b * 1.2); r += 3 * math.sin(b * 60) * math.exp(-b)
-                    elif f == 'grow': k *= 1 + .20 * v + .04 * math.sin(b * 12)
+                    elif f == 'grow': k *= 1 + .09 * v + .03 * math.sin(b * 12)
                     elif f == 'spin': r += 360 * v
                     elif f == 'flip': k *= max(.06, abs(math.cos(math.pi * v)))
                     elif f == 'sway': r += 11 * math.sin(b * 6.5); y += 10 * math.sin(b * 4)
@@ -75,10 +75,10 @@ class Film(F.Film):
         """The picture at t, BGR uint8."""
         u = s.uniforms(t); i, j, p = s.m.at(t); L = []; ids = [i] if j is None else [i, j]; tex = dict(uTxt=s.txt)
         u.update(uKind=s.KIND[s.name] if j is not None else 0, uP=p, uN=len(ids))
+        if j is None or not s.m.shots[j].ball: u['uA2'] = np.array([540., 1000.])       # where a scene blows up from when no ball is there; set before anything is masked by it
         for n, k in enumerate(ids):
             slot = s.live[k][1] if k in s.live else (1 - s.live[ids[1 - n]][1] if len(ids) > 1 and ids[1 - n] in s.live else k % 2)
             v = s.m.place(k, t); L.append(s.shot(k, slot).draw(dict(u, uMine=n, uS=v['uS'], uPA=v['PA'], uPQ=v['PQ'], uPM=v['PM']), tex))
-        if j is None or not s.m.shots[j].ball: f = u['uCf']; u['uA2'] = np.array([540., 1000.])
         u['uR'] = (s.comp.w, s.comp.h)
         if 'uGlow' in s.comp.prog: u['uGlow'] = [S.GLOW.get(s.name, 0.)] * 10
         s.comp(u, {'uL%d' % n: (L[n] if n < len(L) else s.blank) for n in range(10)}); s.fx(dict(uR=(s.comp.w, s.comp.h)), dict(uI=s.comp.tex[0])); a = s.fx.read(); g = a[:, :, 3]; im = a[:, :, :3]

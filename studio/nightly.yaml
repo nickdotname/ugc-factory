@@ -480,6 +480,13 @@ targets:
     per_night: 1              # day, each posts once, always a regular post ("not trial reels")
     trial_share: 0
     join: 20
+  - campaign: museum_zoom     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
+    style: lyricmat           # dry. Made only when no hand-made film is left (stands_in_for) and posted in its slot (selection.stand_in in
+    paused: true               # config.yaml); regular posts. Needs verses Dylan has checked (studio/lyricmat/verses.json). Waits for his yes
+    stands_in_for: gags
+    per_night: 1
+    trial_share: 0
+    join: 20
   - campaign: museum_zoom     # studio/flight_video.py: a painting cut into planes, one unbroken camera path, a bird leading (review 2026-12-21)
     style: flight
     paused: true               # until Dylan has seen a sample; one painting so far (Bruegel's Hunters), so at most one a week until there are more

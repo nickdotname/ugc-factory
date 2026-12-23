@@ -13,6 +13,7 @@ COPIES = dict(orbit=2, wear=2, both=2, cheers=2, held=2, behind_feet=2, rain=0)
 #            size, the top of its back, both side by side (x) or one behind the other, laid flat
 RIDE = dict(PLANE=(1.55, .03, .46, 0), CLOUD=(1.30, .40, .42, 0), BED=(1.30, .12, .40, 0), BOOK=(1.35, .12, .50, 1), GUITAR=(1.50, .14, 0, 1), HORSE=(1.40, .26, 0, 0), DOG=(1.40, .18, 0, 0), CAR=(1.35, .52, 0, 0), UMBRELLA=(1.45, -.45, .42, 2))
 SWEAR = [('motherfuck', '#$@!'), ('fuck', '#$@!'), ('shit', '#$@!'), ('bitch', '@#$!'), ('bullshit', '#$@!')]
+WEAK = set("i'm you're i a an the to of and in on at my your you me we it it's is was be been i've i'll i'd that this so but with for from as its just while about like can could would should do does did not up out got yeah she he her his they them their or if".split())
 FIX = {'agin': 'again', 'thats': "that's", 'theres': "there's", 'whats': "what's", 'reelin': "reelin'"}      # plain slips of the transcription
 
 
@@ -31,6 +32,7 @@ class Scene:
 class Stage:
     WORDS_AT, WORDS_Y = 3.6, 262
     def __init__(s, words, line_ends, bar, first_bar, dur, seed, world='own', camera='sweeping', deck=0):
+        words = [(w, -.12 if i == 0 and t < .15 else t) for i, (w, t) in enumerate(words)]      # the first word is there on frame 0
         s.words, s.BAR, s.DUR, s.BEAT = words, bar, dur, bar / 4; s.beat0 = first_bar % s.BEAT; s.SPEED = 3.25; s.ends = line_ends; rng = s.rng = random.Random('%s/%s' % (seed, deck)); s.camera_name = camera
         E = [0.] + [b for b in (first_bar + k * bar for k in range(-1, 40)) if .55 * bar < b < dur - .55 * bar] + [dur]; s.shots = [Scene(i, a, b) for i, (a, b) in enumerate(zip(E, E[1:]))]
         s.cards_ = s.lay(); s.cast_gags(rng, world); s.path(rng)
@@ -38,16 +40,23 @@ class Stage:
 
     # ---- the words ------------------------------------------------------------------------------------------------------------------------
     def lay(s):
-        W = s.words; n = len(W); groups, cur = [], []
-        for i, (w, t) in enumerate(W):
-            cur.append(i); nxt = W[i + 1][1] if i + 1 < n else s.DUR; L = sum(len(clean(W[k][0])) for k in cur); span = nxt - W[cur[0]][1]
-            stop = i in s.ends or w.rstrip('"”').endswith((',', '.', '?', '!')) or nxt - t > .55
-            if i + 1 == n or (stop and span > .42) or len(cur) >= 5 or L > 17 or (span > 1.25 and len(cur) >= 2): groups.append(cur); cur = []
-        if cur: groups.append(cur)
+        W = s.words; n = len(W); T = [t for _w, t in W] + [s.DUR]; ln = [len(clean(w)) for w, _t in W]
+        def cost(a, b):
+            """How bad words a..b-1 are as one card: too long, too quick, one thin word alone, or running over the end of a line."""
+            L = sum(ln[a:b]); k = b - a; span = T[b] - T[a]; c = 1.
+            if k > 5 or (L > 21 and k > 1): return 1e6
+            c += max(0, L - 15) * .35 + max(0, .62 - span) * 7 + max(0, span - 1.35) * 1.6 + (1.3 if k == 1 and span < .8 else 0) + (.8 if W[b - 1][0].lower() in WEAK else 0)
+            for i in range(a, b - 1): c += 5. * (i in s.ends) + 2.2 * W[i][0].rstrip('"”').endswith((',', '.', '?', '!')) + 4 * max(0, T[i + 1] - T[i] - .5)
+            return c
+        best = [(0., 0)] + [None] * n
+        for b in range(1, n + 1): best[b] = min((best[a][0] + cost(a, b), a) for a in range(max(0, b - 6), b))
+        groups, b = [], n
+        while b: a = best[b][1]; groups.insert(0, list(range(a, b))); b = a
         out = []; ways = ['pop', 'slam', 'side', 'drop']; way0 = s.rng.randrange(4)
         for g, idx in enumerate(groups):
             tx = {i: clean(W[i][0]) for i in idx}; key = [i for i in idx if (Gg.find(W[i][0]) or {}).get('p', 0) >= 1.1 or tx[i].startswith(('#', '@'))]
-            if not key: key = [max(idx, key=lambda i: (len(tx[i]), i))]
+            key = [i for i in key if tx[i].lower() not in WEAK] or key
+            if not key: key = [max(idx, key=lambda i: (tx[i].lower() not in WEAK, len(tx[i]), i))]
             rows, small = [], []
             def flush():
                 if small: rows.append(dict(h=100, w=[(tx[i] if tx[i][:1] == 'I' and tx[i][1:2] in ('', "'") else tx[i].lower(), i, False) for i in small])); small.clear()
@@ -81,6 +90,8 @@ class Stage:
             has = lambda: [x for x in todo if x[2].get('m')]
             if not has() or has()[0][0] - sh.t0 > .85 or (len(has()) == 1 and sh.t1 - has()[0][0] > 1.45):     # nothing sung has a picture here for a while: a stock beat
                 e = gen.pop(0); gen.append(e); q = has(); t = sh.t0 + .12 if not q or q[0][0] - sh.t0 > .85 else q[0][0] + .85; todo.append((t, None, e)); todo.sort(key=lambda x: x[0])
+            if sh.i == 0 and todo[0][0] > .06:                              # frame 0 is the cover: something big is behind them already
+                e = next(e for e in gen if e['m'][0] in ('giant', 'orbit') and e['k'] not in [x[2]['k'] for x in todo]); gen.remove(e); gen.append(e); todo = [(-.4, None, e)] + [x for x in todo if x[1]]
             slots = 4; zones = {}; riding = False
             for t, w, e in todo:
                 used[id(e)] = used.get(id(e), 0) + 1; s.story.append((round(t, 2), w, e['k'] or e['a']))
@@ -98,6 +109,9 @@ class Stage:
                 riding |= m in ('ride',); zones[z] = P; P['slots'] = []
                 for c in range(COPIES.get(m, 1)): P['slots'].append(len(sh.kinds)); sh.kinds.append(e['k']); slots -= 1
                 sh.props.append(P)
+            for w, t in s.words:                                            # and the little words turn a head or lift a hand where nothing bigger is going on
+                g = Gg.SMALL.get(Gg.norm(w))
+                if g and sh.t0 <= t < sh.t1 - .3 and all(not (a[1] - .55 < t < min(a[2], a[1] + .9)) for a in sh.acts): sh.acts.append((g, t, t + .62))
             want = next((x[2].get('world') for x in sorted(todo, key=lambda x: -x[2].get('p', 0)) if x[2].get('world')), None)
             if sh.i == 0 and want is None: want = world
             if want is None or want == last_world: want = next(w for w in pal if w != last_world); pal.remove(want); pal.append(want)
@@ -138,6 +152,7 @@ class Stage:
             if s.camera_name == 'crane' and c == 'swing': a[1], b[1] = (30, 2) if sh.i % 2 else (0, 30)
             if sh.wname == 'stage': a[1], b[1] = clamp(a[1], 0, 26), clamp(b[1], 0, 26)
             if sh.wname == 'hall': a[1], b[1] = clamp(a[1], 0, 14), clamp(b[1], 0, 14); a[2], b[2] = min(a[2], 5.4), min(b[2], 5.2)
+            if any(ZONE[p['m']] in ('front', 'hand') for p in sh.props): a[2], b[2] = max(a[2], 4.9), max(b[2], 4.9)
             if ride1: a[0], b[0] = sg * max(28, Y * .9), sg * max(14, Y * .4)
             L = sh.t1 - sh.t0; K += [(sh.t0 + .16 * L, a), (sh.t0 + .80 * L, b)]; sg = -sg if b[0] * sg < 0 else sg
         s.K = [(t, np.array(v, float)) for t, v in K]
@@ -153,7 +168,7 @@ class Stage:
                 a = l - p['t']
                 if a > 0 and p['m'] in ('giant', 'hammer', 'front', 'roll'): q += (.13 if p['m'] in ('giant', 'hammer') else .05) * math.exp(-a * 7) * math.sin(a * 55)
             if sh.cam == 'shake': q += .035 * s.beat(t) * math.sin(t * 60)
-        lift = s.mix(t, lambda sh, l: s.lift(sh, l)); return math.radians(yaw), math.radians(max(pit, -10)), max(3.7, dist) * (1 - .025 * s.beat(t)), ty + q + .62 * lift, math.radians(roll + 12 * q), fl, tz
+        lift = s.mix(t, lambda sh, l: s.lift(sh, l)); lift += .75 * max(0., max(a.get('jump', 0) for a in s.cast(t)) - lift); return math.radians(yaw), math.radians(max(pit, -10)), max(3.7, dist) * (1 - .025 * s.beat(t)), ty + q + .62 * lift, math.radians(roll + 12 * q), fl, tz
     def ball(s, t):
         o = s.mix(t, lambda sh, l: 1. if sh.ball else 0.); hop = abs(math.sin(math.pi * (t - s.beat0) / s.BEAT)) * .2
         return dict(at=(.4 * math.sin(t * 1.3), 1.62 + hop + 0 * o, -3.0 + .3 * math.sin(t * 2), 1.62), roll=s.SPEED * t / 1.62, face=ry(.18 * math.sin(t * 1.4)) @ rz(.1 * math.sin(math.pi * t / s.BEAT)) @ rx(.12), eyes=(.7 * math.sin(t), -.55, 1., 0.))
@@ -184,10 +199,10 @@ class Stage:
         """Copy c of a prop at local time l: (place, size, turn, squash). J: the runners' joints."""
         m, t, k = p['m'], p['t'], p['k']; a = l - t; sd = p['side']; z = np.ones(3); out = l - p['t1']; T = s.turn(p, l); hop = abs(math.sin(math.pi * (l - s.beat0) / s.BEAT)); land = math.exp(-max(a, 0) * 8) * math.cos(a * 22) if a > 0 else 0.
         if m in ('front', 'giant', 'lead', 'roll'):
-            big = m in ('giant', 'roll'); size = 1.52 if m == 'giant' else 1.25 if m == 'roll' else .54; y0 = (1.86 if m == 'giant' else 1.35) if big else .60
+            big = m in ('giant', 'roll'); size = 1.52 if m == 'giant' else 1.25 if m == 'roll' else .54; y0 = (1.86 if m == 'giant' else 1.35) if big else .72
             v = clamp((l - t + .34) / .34); y = y0 + (7. if big else 4.) * (1 - v * v) + (.22 if big else .15) * hop * (a > 0); x = (.35 if big else .22) * math.sin(l * 2.2 + sd) * ss(0, .5, a); Z = -3.0 + .5 * math.sin(l * 2.4) if big else 1.28
             q = .30 * land; z = np.array([1 + q * .6, 1 - q, 1 + q * .6]) if m != 'roll' else z
-            if m == 'lead': v = ss(t - .35, t + .1, l); x = sd * (3.4 * (1 - v)) + .3 * math.sin(l * 2.6); y = .50 + .16 * hop; z = np.ones(3); T = ry(.45 * math.sin(l * 2.6 + .8) - sd * 1.2 * (1 - v)) @ rx(-.10 * math.sin(2 * math.pi * l / s.BEAT)); size = .60
+            if m == 'lead': v = ss(t - .35, t + .1, l); x = sd * (3.4 * (1 - v)) + .3 * math.sin(l * 2.6); y = .50 + .16 * hop; z = np.ones(3); T = ry(.45 * math.sin(l * 2.6 + .8) - sd * 1.2 * (1 - v)) @ rx(-.10 * math.sin(2 * math.pi * l / s.BEAT)); size = .78; y += .10
             if m == 'roll': T = rx(l * s.SPEED / 1.25)
             if out > -.22: v = ss(-.22, .03, out); x += sd * 5 * v * v; y += 1.2 * v; size *= 1 - .5 * v
             return (x, y, Z), size * p['s'], T, z
@@ -344,6 +359,14 @@ def a_surf(s, a, k, c, u, t): q = .16 * math.sin(t * 4 + k); a['bank'] = a.get('
 def a_sleep(s, a, k, c, u, t): lerp(a, 'tilt', (.30 if k else -.30) + .06 * math.sin(t * 3), c); lerp(a, 'nod', .22 + .10 * math.sin(t * 3), c); arms(a, c, (-.10, .14, .32), (.10, .10, .34)); a['eyes'] = (0, -.3, .30 + .72 * c, 0); a['mouth'] = (.30 + .25 * math.sin(t * 5 + k), .1, .2, 0)
 @_each
 def a_point(s, a, k, c, u, t): one_arm(a, c, k == 0, (-.10 if k == 0 else .10, .20 + .05 * _w(s, t, 2), .58)); face(a, c, (0, 0, .1, 0), (.55, .9, .9 if k else .3, .3))
+@_each
+def a_me(s, a, k, c, u, t): one_arm(a, c, k == 1, (.03 * (1 if k else -1), .02 + .05 * _w(s, t, 2), .30)); lerp(a, 'nod', -.08, c); face(a, c, (0, 0, .2, 0), (.5, 1., 1., 0))
+@_each
+def a_shake_head(s, a, k, c, u, t): lerp(a, 'look', .65 * math.sin(u * 17 + k), c); arms(a, c, (-.42, .10, .32), (.42, .10, .32)); face(a, c, (0, 0, .4, 0), (.3, -.6, .3, -.3))
+@_each
+def a_nod(s, a, k, c, u, t): lerp(a, 'nod', .10 + .30 * math.sin(u * 15), c); face(a, c, (0, 0, .15, 0), (.5, 1.1, .9, 0))
+@_each
+def a_shrug(s, a, k, c, u, t): arms(a, c, (-.50, .12, .26), (.50, .12, .26)); lerp(a, 'tilt', .24 * (1 if k else -1), c); face(a, c, (.4, .6, .1, 0), (.25, -.5, 1.4, 0))
 @_each
 def a_sing(s, a, k, c, u, t): lerp(a, 'nod', -.12 + .10 * _w(s, t), c); one_arm(a, c, k == 0, (-.55 if k == 0 else .55, .30 + .15 * _w(s, t), .15)); a['eyes'] = (0, .2, .45, 0)
 @_each
