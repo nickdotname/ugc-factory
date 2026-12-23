@@ -195,15 +195,15 @@ def main():
     talk = mode == 'trip' and K.pick('talk', ['on', 'on', 'on', 'off'], rng) == 'on'      # 2026-12-19: the place's people speak during the trip
     sp['dur'] = (22.5 if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
+    snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
     plotted = None
-    if talk and sp.get('plot') and K.pick('voice', ['on', 'off'], rng) == 'on':
+    if talk and sp.get('plot') and K.pick('voice', ['on', 'off'], rng) == 'on' and not snap:
         # 2026-12-19 (Dylan: "more plot and different voices"; Muse's Story Formats doc): the 5-beat trip, voiced, captioned
         try:
             plotted = plot_voices(sp, tmp); sp['subs'] = plotted[1]; sp['comedown'] = 17.0
         except Exception as exc:
             print('moment: no plot voices (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'; plotted = None
     if talk and not plotted: sp['dur'] = round(max(13.0, min(15.0, t1 - t0)), 2)
-    snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
     if snap and talk and sp.get('plot') and not plotted:                                       # a trip's timing without a narrator: ~0.4 s a word
         placed, sp['dur'] = plan_plot([tuple(x) for x in sp['plot']], lambda k, v, at: .4 * len(sp['plot'][k][2].split()) + .2, 22.5)
         sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; sp['comedown'] = 17.0; plotted = ([], sp['subs'])
@@ -232,6 +232,9 @@ def main():
         if snap: print('snaps in', snaps); return
         with open(os.path.join(tmp, 'parts.txt'), 'w') as fh: fh.write(''.join("file '%s'\n" % p for p in parts))
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, 'parts.txt'), '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', intro], capture_output=True, text=True)
+    elif snap:                                                       # one take: until 2026-12-23 --frames was ignored here and the whole video was rendered
+        ts = ','.join('%.2f' % x for x in ([.05, 1.5, 3.0] + [q['t0'] + .5 for q in (sp.get('subs') or [])[1:]])) if snap == 'auto' else snap
+        r = subprocess.run([sys.executable, build, sj, '--snap', ts], env=env, capture_output=True, text=True); print('snaps in', sj[:-5] + '.snaps' if os.path.isdir(sj[:-5] + '.snaps') else r.stdout[-800:] + r.stderr[-800:]); return
     else: r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
     if not os.path.exists(intro): sys.exit('moment scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
     if True:

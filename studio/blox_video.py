@@ -48,7 +48,7 @@ STORIES = {
     # street. Plant: "every night I asked for one more. He always said yes." The last two lines are that, the other way round
     'words': dict(counter="BLUE'S WORDS LEFT", beats=[
         ('n', "In this town, you're born with *ten thousand* words. Then you're silent. Forever.",
-         [S('town', C((0, 2.9, 11.6), (0, 2.5, 2)), pos={'red': [-1.35, 2.6, 20], 'blue': [1.35, 2.6, -20]}, acts={'red': 'talk', 'blue': 'still'}, moods={'red': 'grin', 'blue': 'blank'}, props=[P('sign', (0, .85, 4.2), text='BLUE: 40|RED: 9,412', w=2.6, h=1.2)]), S('town', C((.8, 2.6, 7.8), (0, 2.5, 4)), who=['blue'], pos={'blue': [0, 4, 6]}, acts={'blue': 'still'}, moods={'blue': 'blank'})], {'n': 40}),
+         [S('town', C((0, 2.9, 11.6), (0, 2.5, 2)), pos={'red': [-1.35, 2.6, 20], 'blue': [1.35, 2.6, -20]}, acts={'red': 'talk', 'blue': 'still'}, moods={'red': 'grin', 'blue': 'blank'}, props=[P('sign', (0, .42, 4.4), text='BLUE: 40|RED: 9,412', w=2.6, h=.95)]), S('town', C((.8, 2.6, 7.8), (0, 2.5, 4)), who=['blue'], pos={'blue': [0, 4, 6]}, acts={'blue': 'still'}, moods={'blue': 'blank'})], {'n': 40}),
         ('n', "Our neighbor ran out at *nineteen*. He has waved at his kids ever since.",
          [S('town', C((-1.4, 2.4, 11), (.1, 1.9, 2.6)), who=['mail', 'green'], pos={'mail': [-1.1, 2.6, 60], 'green': [1.2, 3.2, -60]}, sz={'green': .55}, acts={'mail': 'wave', 'green': 'wave'}, moods={'mail': 'sad', 'green': 'smile'})], {}),
         ('n', "My brother Blue spent his on *bedtime stories*. For me.", [S('bedroom', 'top', night=True, acts={'red': 'sleep', 'blue': 'talk'}, moods={'red': 'smile'})], {}),
@@ -59,7 +59,7 @@ STORIES = {
         ('blue', "Are you *okay*?", [S('town', 'close', who=['blue'], focusOn='blue', acts={'blue': 'talk'}, moods={'blue': 'worried'})], {'n': 37}),
         ('n', "Three words. Gone. On *me*.", [S('town', C((-1.2, 1.6, 9), (0, 1.8, 2.6)), pos={'red': [-.9, 2.8, 30], 'blue': [1.0, 2.6, -40]}, acts={'red': 'sit', 'blue': 'look'}, moods={'red': 'shock', 'blue': 'smile'})], {}),
         ('red', "Stop. *Save* them.", [S('town', 'close2', who=['red'], acts={'red': 'talk'}, moods={'red': 'worried'})], {}),
-        ('n', "Last night, he couldn't *sleep*. So I told him a story.", [S('bedroom', C((5, 5, 6), (-1.6, 1.6, -1.4)), night=True, pos={'red': [.5, -.6, -95], 'blue': [-2.3, -1.9, 0]}, acts={'blue': 'sleep', 'red': 'talk'}, moods={'red': 'smile', 'blue': 'worried'})], {}),
+        ('n', "Last night, he couldn't *sleep*. So I told him a story.", [S('bedroom', 'top', night=True, acts={'blue': 'sleep', 'red': 'talk'}, moods={'red': 'smile', 'blue': 'worried'})], {}),
         ('n', "I used four *thousand* words. There was a dragon.", [S('bedroom', C((1.6, 2.7, 4.6), (.5, 2.5, -.6)), night=True, who=['red'], pos={'red': [.5, -.6, 20]}, acts={'red': 'cheer'}, moods={'red': 'grin'})], {}),
         ('blue', "One *more*?", [S('bedroom', C((.4, 5.4, 1.8), (-2.3, 1.5, -2.0)), night=True, who=['blue'], acts={'blue': 'sleep'}, moods={'blue': 'smile'})], {'n': 35}),
         ('red', "*Yes*.", [S('bedroom', C((1.3, 2.6, 3.6), (.5, 2.5, -.6)), night=True, who=['red'], pos={'red': [.5, -.6, 15]}, moods={'red': 'smile'})], {'sfx': [('chime', .4)]}),

@@ -70,7 +70,7 @@ STORIES = {
         ('suit', "We're here to take your *brother*.", [S('town', C((.1, 1.5, 9.4), (.15, 2.5, 3)), night=True, who=['suit', 'suit2'], pos={'suit': [-.9, 3.6, 6], 'suit2': [1.2, 2.8, -6]}, moods={'suit2': 'blank'})], {}),
         ('red', "*No*.", [S('town', 'eyes', night=True, who=['red'], moods={'red': 'mad'}, fx='hit')], {'n': 0, 'sfx': [('boom', .05)]}),
         ('n', "The whole street went *quiet*.", [S('town', 'wide', night=True, extras=8, who=['red'], crowdmood='shock', moods={'red': 'mad'})], {}),
-        ('suit', "...to *Hawaii*. He won a trip.", [S('town', C((.15, 2.6, 9.6), (.15, 2.2, 3)), night=True, who=['suit', 'suit2'], pos={'suit': [-.9, 3.6, 6], 'suit2': [1.2, 2.8, -6]}, moods={'suit2': 'sad'}, props=[P('sign', (.15, 1.35, 4.9), text='HAWAII|FOR TWO', w=1.9, h=1.05)]), S('beach', 'wide', who=[], props=[P('plane', (-9, 5.2, -20), to=(9, 7.6, -22), ease='lin', s=1.2)])], {}),
+        ('suit', "...to *Hawaii*. He won a trip.", [S('town', C((.15, 2.6, 9.6), (.15, 2.2, 3)), night=True, who=['suit', 'suit2'], pos={'suit': [-.9, 3.6, 6], 'suit2': [1.2, 2.8, -6]}, moods={'suit2': 'sad'}, props=[P('sign', (.15, .72, 4.9), text='HAWAII|FOR TWO', w=1.9, h=.95)]), S('beach', 'wide', who=[], props=[P('plane', (-9, 5.2, -20), to=(9, 7.6, -22), ease='lin', s=1.2)])], {}),
         ('blue', "Can I *yell* at you?", [S('town', 'close', night=True, who=['blue'], focusOn='blue', moods={'blue': 'mad'})], {}),
         ('red', "...*yes*.", [S('town', 'two', night=True, moods={'red': 'blank', 'blue': 'mad'})], {}),
     ]),

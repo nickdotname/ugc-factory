@@ -8,7 +8,7 @@ same rate; territories run into each other and stop. Who ends up with the most?
     CQ_KNOBS='{"lineup":"bfs-dfs-spiral-frontier","shape":"maze"}' forces knobs.
 
 The fight itself is studio/fight_sim.py (one claim each a round, collisions block, deterministic per seed). Here:
-  * frame 0 is the empty arena with the starts marked, the cards (name, one-line strategy, 0.0%) and the hook
+  * frame 0 is the arena with every algorithm already creeping out of its start (SLOW), the cards (name, one-line strategy, 0.0%) and the hook
     "who claims the most?", held for one bar so a viewer can pick;
   * the race runs from beat 4 to the landing bar line; how fast it goes follows the song (more cells on kicks and
     snares, a push on every downbeat), and the final standings land exactly on that bar line;
@@ -49,6 +49,7 @@ PALETTES = {    # RGB, five colours each: told apart at a glance, none close to 
     'arcade': [(60, 236, 170), (255, 92, 214), (80, 180, 255), (255, 160, 56), (240, 240, 110)],
 }
 INTRO = 4                 # beats before GO
+SLOW = 0.22               # how fast they grow while the question is up, against full speed
 CELL = 4                  # px a cell (3 lit + a 1 px seam: the fine grid)
 X0, Y0 = 140, 452         # the arena's top left (it is 800 px for 200 cells, 720 for 180)
 EMPTY, WALLC = np.array((26, 33, 48), np.float32), np.array((70, 78, 98), np.float32)
@@ -106,7 +107,7 @@ class Fight:
         b = self.bpos; sim = self.sim
         down = np.exp(-6.0 * np.mod(b, 4.0))                                  # 1 on each bar line, gone by the next beat
         w = 1.0 + 1.4 * self.kick + 0.8 * self.snare + 1.2 * down
-        w *= np.clip((b - INTRO) / 1.0, 0, 1) ** 1.5 * (b < self.land)
+        w *= np.where(b < INTRO, SLOW, SLOW + (1 - SLOW) * np.clip((b - INTRO) / 1.0, 0, 1) ** 1.5) * (b < self.land)      # they creep out from frame 0 (2026-12-22): the first bar was a still
         land_f = int(np.searchsorted(b, self.land))
         cum = np.cumsum(w); cum = cum / max(cum[min(land_f, len(cum) - 1)], 1e-9)
         per = np.bincount(sim.round[sim.round >= 0], minlength=sim.rounds + 1)  # cells claimed in each round
@@ -114,7 +115,7 @@ class Fight:
         want = np.clip(cum, 0, 1) * total
         self.rnd = np.minimum(np.searchsorted(cc, want, side='left'), sim.rounds)
         self.rnd[b >= self.land] = sim.rounds
-        self.rnd[b < INTRO] = 0
+        self.rnd = np.maximum(self.rnd, 1)
         fin = sim.counts(sim.rounds); self.order = list(np.argsort(-fin, kind='stable')); self.win = int(self.order[0])
         self.fresh = max(1.0, np.median(np.diff(self.rnd[(b > INTRO + 1) & (b < self.land)])) * 2) if self.land > INTRO + 2 else 10.0
 
@@ -202,7 +203,7 @@ class Fight:
         for j in range(k):
             sy, sx = sim.starts[j]; X, Y = self.cxy(sy, sx)
             if b >= INTRO: c.arc(X, Y, 3.2, 0, 2 * math.pi); core.fill(c, (8, 10, 16), 0.9)
-            if self.lineup[j] in S.WALKERS and INTRO <= b and not done:
+            if self.lineup[j] in S.WALKERS and not done:
                 hy, hx = hd[j]; X, Y = self.cxy(int(hy), int(hx))
                 c.arc(X, Y, 6.5, 0, 2 * math.pi); core.fill(c, C['white'])
                 c.arc(X, Y, 6.5, 0, 2 * math.pi); core.stroke(c, (8, 10, 16), 2)

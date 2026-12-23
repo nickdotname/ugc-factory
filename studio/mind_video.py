@@ -118,7 +118,7 @@ def narrate(beats, speed, cache):
     import voice
     topic = next((k for k, v in S.TOPICS.items() if v['beats'] is beats), None); out = []
     if 'bank' not in cache:
-        cache['bank'] = {}
+        cache['bank'] = {}; cache['reader'] = voice.engine()
         try:
             if topic and voice.engine() != 'eleven' and not os.environ.get('CQ_NARRATOR_OFF'): cache['dir'] = tempfile.mkdtemp(prefix='mind-voice-'); cache['bank'] = voice.clips('mind-' + topic, lines_of(topic), cache['dir'])
         except Exception as exc: print('mind: the storyteller is not here (%s): Kokoro reads it' % exc, file=sys.stderr)
@@ -166,7 +166,7 @@ def voiced(topic, pace, grid, t0, credit, speak=None):
             print('mind: no narrator (%s): voice off' % str(exc)[:200], file=sys.stderr); return None
         spec = spec_for(topic, pace, grid, t0, credit, [x[1] for x in said])
         if spec['dur'] <= TOTAL[1] + 0.5:
-            spec['voice'] = dict(speed=sp_, voice='chatterbox' if cache.get('bank') else 'eleven' if voice.engine() == 'eleven' else VOICE)
+            spec['voice'] = dict(speed=sp_, voice='chatterbox' if cache.get('bank') else 'eleven' if cache.get('reader') == 'eleven' else VOICE)
             return spec, [(w, b['t0'] + LEAD) for (w, _), b in zip(said, spec['beats'])]
     print('mind: the narration does not fit in %.0f s at any speed: voice off' % TOTAL[1], file=sys.stderr)
     return None

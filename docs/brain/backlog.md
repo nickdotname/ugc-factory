@@ -141,3 +141,8 @@ In order of expected return:
   needs this kind of picture to earn its place.
 - 2026-12-17 (Dylan's reference): a "follow the pink bubble" tracking game: clay-style 3D faces, one blows a bubble, they shuffle, "who's got it?" with a numbered grid, reveal. Fits a play-along account (tests8 / illusions); our own characters, Blender.
 - retro `familiar`: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better characters and backgrounds, more animation (Dylan 2026-12-17).
+
+## Birth flowers still to draw (2026-12-22)
+The Almanac's list (almanac.com, birth-month-flowers-and-their-meanings): April daisy or sweet pea; May lily of the valley or hawthorn; June rose or honeysuckle;
+July larkspur or water lily; August poppy or gladiolus; September aster or morning glory; October marigold or cosmos; November chrysanthemum. The engine is
+studio/coverviz/bloom.py. Post each month's in the two weeks before the month begins.

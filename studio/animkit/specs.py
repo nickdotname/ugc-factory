@@ -141,7 +141,7 @@ TRIP_PLOTS = {
             (12.2, 'MOM', 'yes. you marry her.'), (13.8, 'OUTER', 'marry who?'),
             (17.4, 'DAD', 'stay in tonight, kid.'), (19.2, 'INNER', 'what happens in the car?')]),
         dict(name='selfmodel', npc=('MOM', 'af_nicole'), after='calm', beats=[
-            (0.4, 'INNER', 'who is that guy sitting in my chair?'), (3.6, 'MOM', 'eat up, honey. both of you.'),
+            (0.4, 'INNER', 'who is that guy in my spot?'), (3.6, 'MOM', 'eat up, honey. both of you.'),
             (5.4, 'OUTER', 'both of who?'), (6.8, 'INNER', "he's eating my potatoes. he has my laugh. he's better at it."),
             (12.2, 'MOM', "you've been so happy lately."), (13.8, 'OUTER', 'thanks. i think.'),
             (17.4, 'DAD', 'proud of you, kid.'), (19.2, 'INNER', "he wasn't looking at me.")]),

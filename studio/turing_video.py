@@ -30,9 +30,12 @@ import credit as _credit
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 GW, GH, CELL = 135, 240, 8
 MAX_LEN = 24.0
+MIN_FULL = 0.10                 # the least of the picture a pattern covers when its name comes up; under it, no video
 
 PATTERNS = {   # F, k, the answer, how many steps the dish needs to fill, how fast it runs after the drop
-    'spots':   (0.0370, 0.0650, 'spots.', 6000),
+    # 2026-12-22: was 0.0370 / 0.0650, the slowest corner of the spot region: four drops could die out, and one dish was made (and booked)
+    # that is plain orange from 5 s to the end with 'spots.' written on it. Here every drop divides and the dish is full in half the steps.
+    'spots':   (0.0300, 0.0620, 'spots.', 4800),
     'maze':    (0.0290, 0.0570, 'a maze.', 4200),
     'coral':   (0.0545, 0.0620, 'coral.', 4200),
     'holes':   (0.0390, 0.0580, 'holes.', 4200),
@@ -156,6 +159,8 @@ class Video:
             else: d.run(self.slow)
             out[i] = (d.B.copy(), d.steps)
         self._cache = out
+        i = min(self.t_scratch[0] - 1, self.n - 1); full = float((out[i][0] * 3.2 > 0.47).mean())    # the dish as the answer is named
+        if full < MIN_FULL: print('not rendered: the dish is empty when it is named (%.0f%% covered, %s)' % (100 * full, self.pattern)); sys.exit(3)
         return out
 
     def paint(self, Bm):
@@ -199,7 +204,7 @@ class Video:
             if i < self.t_grow:
                 self.card(d, (W / 2, 300), self.ask, self.f_ask)
                 u = i / max(1, self.t_grow); k = float(self.kick[min(i, len(self.kick) - 1)])
-                x0, x1, y = 340, 740, 1560
+                x0, x1, y = 340, 740, 1412
                 d.rounded_rectangle((x0 - 14, y - 22, x1 + 14, y + 22), 22, fill=self.pal['card'] + (200,))
                 d.rounded_rectangle((x0, y - 5, x1, y + 5), 5, fill=tuple(self.pal['txt']) + (70,))
                 d.rounded_rectangle((x0, y - 5 - 2 * k, x0 + (x1 - x0) * u, y + 5 + 2 * k), 5, fill=tuple(self.pal['txt']) + (255,))
@@ -213,11 +218,11 @@ class Video:
             else:
                 self.card(d, (W / 2, 330), END, self.f_end)
             if i < self.t_end:
-                self.card(d, (W / 2, 1460), nums, self.f_num)
+                self.card(d, (W / 2, 1344), nums, self.f_num)
         if self.credit:                                                       # '' on frames the `credit` knob leaves it off (studio/credit.py)
-            bb = d.textbbox((W / 2, 1650), self.credit, font=self.f_credit, anchor='mm')
+            bb = d.textbbox((W / 2, 1476), self.credit, font=self.f_credit, anchor='mm')
             d.rounded_rectangle((bb[0] - 16, bb[1] - 10, bb[2] + 16, bb[3] + 10), 14, fill=self.pal['card'] + (190,))
-            d.text((W / 2, 1650), self.credit, font=self.f_credit, fill=self.pal['txt'], anchor='mm')
+            d.text((W / 2, 1476), self.credit, font=self.f_credit, fill=self.pal['txt'], anchor='mm')
         return np.asarray(Image.alpha_composite(base, ov).convert('RGB'))
 
     def frame(self, i):
