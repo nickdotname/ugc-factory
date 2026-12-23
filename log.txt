@@ -1,0 +1,37 @@
+4
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd_video.py", line 391, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd_video.py", line 376, in main
+    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); V = Show(song_dir, seed); rec = K.record()
+                                                                                           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd_video.py", line 77, in __init__
+    k = SND.pick(song_dir, self.song, t0, NB, need, DROP) if len(bt) > NB + 2 else None
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd/sound.py", line 20, in pick
+    import breakdown_video as BV
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/breakdown_video.py", line 51, in <module>
+    import beat as audio
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/mathviz/beat.py", line 3, in <module>
+    import numpy as np, soundfile as sf, librosa
+ModuleNotFoundError: No module named 'librosa'
+side took 1 s
+Traceback (most recent call last):
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd_video.py", line 391, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd_video.py", line 376, in main
+    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); V = Show(song_dir, seed); rec = K.record()
+                                                                                           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd_video.py", line 77, in __init__
+    k = SND.pick(song_dir, self.song, t0, NB, need, DROP) if len(bt) > NB + 2 else None
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/crowd/sound.py", line 20, in pick
+    import breakdown_video as BV
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/breakdown_video.py", line 51, in <module>
+    import beat as audio
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/mathviz/beat.py", line 3, in <module>
+    import numpy as np, soundfile as sf, librosa
+ModuleNotFoundError: No module named 'librosa'
+freeze took 1 s
