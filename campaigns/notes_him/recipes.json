@@ -300,11 +300,16 @@
     "evil-close-quarters.1",
     "evil-close-quarters.2",
     "evil-close-quarters.3",
-    "evil-close-quarters.4"
+    "evil-close-quarters.4",
+    "fixation.1",
+    "fixation.2",
+    "fixation.3"
    ],
    "setup": [
     "evil-close-quarters.2#1",
-    "evil-close-quarters.2#2"
+    "evil-close-quarters.2#2",
+    "fixation.3#1",
+    "fixation.3#2"
    ],
    "kind": [
     "pov",
@@ -336,6 +341,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_him": {
@@ -2804,6 +2815,53 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s01_punch_him_642712.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "punch_him",
+   "seed": 642712,
+   "window": [
+    165.477,
+    171.19
+   ],
+   "plan": {
+    "caption": "she asked why i never text back",
+    "kind": "statement",
+    "t0": 165.477,
+    "t1": 171.19,
+    "cue": 2.38,
+    "hit": 167.857,
+    "moment": "fixation.3",
+    "line": "Too busy, too focused on rapping",
+    "explicit": true,
+    "page": "him",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "fixation.3",
+    "setup": "fixation.3#1",
+    "kind": "statement",
+    "look": "meadow",
+    "ink": "white",
+    "face": "strong",
+    "set": "block",
+    "paper": "lime",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -2981,14 +3039,13 @@
   },
   "punch_him": {
    "moment": [
-    "evil-close-quarters.1",
-    "evil-close-quarters.2",
-    "evil-close-quarters.3",
-    "evil-close-quarters.4"
+    "fixation.1",
+    "fixation.2",
+    "fixation.3"
    ],
    "setup": [
-    "evil-close-quarters.2#1",
-    "evil-close-quarters.2#2"
+    "fixation.3#1",
+    "fixation.3#2"
    ],
    "kind": [
     "pov",
@@ -3020,6 +3077,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_him": {
@@ -3107,6 +3170,12 @@
     "lyric": 1.0,
     "none": 1.0,
     "punch": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   },
   "sign_him": {
