@@ -15,11 +15,11 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 import importlib
 import knobs as K
 
-from questions import BUILT
+from questions import BUILT, HELD
 
 DRAWN = {'sand': ('sand', 'Sand'), 'blocks': ('blocks', 'Blocks'), 'dominoes': ('dominoes', 'Dominoes'), 'pond': ('pond', 'Pond')}
 
 if __name__ == '__main__':
-    q = K.pick('question', BUILT, random.Random(int(sys.argv[2]) * 7919)); mod, cls = DRAWN[q]
+    q = K.pick('question', BUILT, random.Random(int(sys.argv[2]) * 7919), weights=[0 if x in HELD else 1 for x in BUILT]); mod, cls = DRAWN[q]
     from onewait import main
     main(getattr(importlib.import_module(mod), cls), default=(0.5, 22.0))

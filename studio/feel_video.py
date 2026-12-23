@@ -17,7 +17,8 @@ before an outro card. Ours keeps that page and draws everything again for our so
   hip-hop song is never sold as 52 BPM. Every move lands on the song's own beat grid (studio/mathviz/beat.py).
 * No question to the comments: the last line is "OR BOTH? LISTEN AGAIN." (a rewatch, not a comment ask), and the
   outro is the song credit, not a handle.
-* Since 2026-12-21 the panels take turns (both, A alone, B alone, both): it was one unchanging page for 15 s.
+* Since 2026-12-21 the panels take turns: it was one unchanging page for 15 s. Since 2026-12-22 the first turn is on
+  frame 0 (NOD WITH A.) and changes after a bar.
 Knobs: ask (the question), moves (the A dancer's move set), accent (the colour pair)."""
 import json, math, os, random, subprocess, sys
 import numpy as np
@@ -237,6 +238,12 @@ class Run:
         px = lerp(x0, x1, ph)
         c.set_source_rgba(*rgb(WHITE, 0.95 * a)); c.rectangle(px - 1.3 * S, ya - 20 * S, 2.6 * S, yb - ya + 40 * S); c.fill()
 
+    def turn(self, b):
+        """How much it is A's turn alone, and B's. A bar of A and a bar of B first (2026-12-22: both danced unchanged for four seconds, and a
+        quarter to a third of the viewers left in that time), then both, then two longer turns, then both again."""
+        on = lambda t, a, z: (1.0 if a <= 0 else smooth((t - a) / 0.6)) * (1 - smooth((t - z) / 0.6)); n = self.nb
+        return max(on(b, 0, 4), on(b, n * 0.5, n * 0.625)), max(on(b, 4, 8), on(b, n * 0.625, n * 0.75))
+
     # -- one frame --
     def picture(self, i):
         b = float(self.bpos[i]); c = self.frame.begin()
@@ -251,8 +258,7 @@ class Run:
         units_a, units_b = b / ua, b / ub
         fa = math.exp(-(units_a % 1) * 6); fb = math.exp(-(units_b % 1) * 4)
         bib_a, bib_b = int(units_a) % 4, int(units_b) % 4       # each panel counts its own four: B's dots move on every other beat, as its label says
-        turns = [self.nb * k / 4 for k in (1, 2, 3)]            # both, then A's turn, B's turn, both again: something changes every couple of bars
-        na = smooth((b - turns[0]) / 0.6) * (1 - smooth((b - turns[1]) / 0.6)); nb = smooth((b - turns[1]) / 0.6) * (1 - smooth((b - turns[2]) / 0.6)); g = na - nb
+        na, nb = self.turn(b); g = na - nb
         wa, wb = (294 + 62 * g) * S, (294 - 62 * g) * S         # the one whose turn it is grows, the other steps back
         self.panel(c, 55 * S, 385 * S, wa, 455 * S, self.ca, 'A', self.bpm_a, self.say_a, MOVES[self.moves], units_a, 0.34, bib_a, fa, a * (1 - 0.72 * nb), 0.92 + (0.07 if g > 0 else 0.14) * g)
         self.panel(c, 665 * S - wb, 385 * S, wb, 455 * S, self.cb, 'B', self.bpm_b, self.say_b, B_MOVES, units_b, 0.5, bib_b, fb, a * (1 - 0.72 * na), 0.92 - 0.14 * g)
@@ -260,7 +266,7 @@ class Run:
         for k, col, l, say in ((na, self.ca, 'A', self.say_a), (nb, self.cb, 'B', self.say_b)):
             if k > 0.01: text(c, 'NOW ONLY %s: %s' % (l, say), W / 2, 875 * S, 'jb', 21 * S, col, a * k, 'c', track=2)
         self.ticks(c, b, a)
-        turn = turns[2]
+        turn = self.nb * 0.75
         o = smooth((b - end) / 0.8)
         t1 = 1 - smooth((b - turn) / 0.5); t2 = smooth((b - turn - 0.3) / 0.5) * (1 - smooth((b - end + 0.4) / 0.6))
         if t1 > 0:

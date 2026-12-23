@@ -748,9 +748,10 @@ targets:
     # wait for Dylan's yes: take them out of `retire` here and give them a weight (8) in studio/cover_video.py PIECES.
     mix: {scene: {'nighttrain|rally|crossing': 2}}
     trial: {scene: [nighttrain, rally, crossing]}
-    # 2026-12-22: birth flowers (studio/coverviz/bloom.py), one a month, wait for Dylan's yes. To switch a month on: take its flower out of
+    # 2026-12-22: birth flowers (studio/coverviz/bloom.py), one a month, live 2026-12-22. To switch a month on: take its flower out of
     # `retire` here and give it a weight in studio/cover_video.py PIECES in the two weeks before the month begins, and put it back after.
-    retire: {scene: [record, earthrise, dragon, narcissus, snowdrop, violet, daffodil]}
+    # narcissus is on for December (Dylan 2026-12-22: "They're good to be posted"); on 12-31 it goes back in and snowdrop comes out.
+    retire: {scene: [record, earthrise, dragon, snowdrop, violet, daffodil]}
     per_night: 10              # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -808,6 +809,11 @@ targets:
   - campaign: nyc_daily     # studio/nycdata_video.py (2026-12-22): 311 reports as towers on a night map (rats, ice cream trucks, new year's eve), the subway waking up
     style: nycdata          # Paused until Dylan has seen the samples; then it takes both of the postcards' slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: nyc_daily     # studio/held_video.py (2026-12-22): the whole L train in 20 seconds as a model cut open; at Bedford Av it is held and the song stops with it
+    style: held             # live 2026-12-22 (Dylan: yes). Subway Maintenance only; one film a night of held_video.NIGHTS, each made once (nightly.held_ok).
     experiment: true
     per_night: 1
     join: 24
@@ -875,7 +881,9 @@ targets:
     # 2026-12-22: blue_marble 117 median, best 127 (n=3); awa (an empty sea with the print's paper edge showing, 167, n=1) and
     # ryogoku (a dark sheet with one thin line, never posted) off. The sorted_ pieces (studio/coverviz/unsort.py: the painting
     # sorted by colour puts itself back together) wait for Dylan's yes: take them out here and give them a weight in PIECES.
-    retire: {scene: [blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil]}
+    # 2026-12-22 (docs/brain/reviews/2026-12-22-format-grades.md): the paintings that only breathe go (125 at the median, 9 posts since 12-08,
+    # 74% skipped); the same eight are live as sorted_, where the painting puts itself back together. Same page, same two a night.
+    retire: {scene: [starry_night, great_wave, wheat_cypresses, scream, fuji_red, irises, water_lilies, water_pitcher, blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil]}
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
@@ -1112,8 +1120,11 @@ targets:
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
-    paused: true               # until Dylan has seen the samples. Four questions are drawn (sand, blocks, dominoes, pond) and a subject
-    experiment: true           # rests three nights, so one a night never repeats inside the window (studio/doubling/questions.py)
+    paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): sand and blocks take turns
+    experiment: true
+    # 2026-12-23: pond and dominoes are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
+    # HELD in studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
+    retire: {question: [pond, dominoes]}
     per_night: 1
     join: 24
   - campaign: museum_zoom     # @zoom.into.art

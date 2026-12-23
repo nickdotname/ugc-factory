@@ -91,7 +91,7 @@ class Pond(Race):
         path([(-7.6, 64.5), (-10.4, 66.0), (-8.0, 69.5), (-11.6, 72.0), (-8.2, 74.5), (-11.0, 69.0)], 0); path([(12 + 7 * (q % 2) + 3 * (q % 3), 76 + 9.5 * ((q - 2) % 16)) for q in range(16)], .5 * f); return out
 
     def picture(self, i):
-        o = self.scene(i); s = self.step(i); won = i >= self.land + 3; got = [int(np.searchsorted(self.order[q][0], i + .5, 'right')) for q in (-1, 1)]; self.got = got; im = Image.fromarray(o); d = ImageDraw.Draw(im); pop = math.exp(-(i - self.at[s - 1]) / 4) if s else 0; ink = (22, 54, 52); cols = ((250, 246, 230), (255, 214, 120))
+        o = self.scene(i); s = self.step(i); got = [int(np.searchsorted(self.order[q][0], i + .5, 'right')) for q in (-1, 1)]; self.got = got; won = got[0] == got[1] == FULL; im = Image.fromarray(o); d = ImageDraw.Draw(im); pop = math.exp(-(i - self.at[s - 1]) / 4) if s else 0; ink = (22, 54, 52); cols = ((250, 246, 230), (255, 214, 120))
         for j, (rule, g) in enumerate((('+4,096 pads', got[0]), ('1 pad, \u00d72', got[1]))):
             x = (326, 754)[j]; up = int(7 * pop); c = cols[j]; d.rounded_rectangle([x - 200, 372, x + 200, 578], 34, fill=mix(c, (60, 60, 40), .45)); d.rounded_rectangle([x - 200, 362 - up, x + 200, 566 - up], 34, fill=c); d.text((x, 404 - up), rule, font=font(HEAD, 42), fill=ink, anchor='mm'); t = commas(g); d.text((x, 470 - up), t, font=fit(t, HEAD, 66, 360), fill=ink, anchor='mm')
             p = g / FULL; d.rounded_rectangle([x - 168, 518 - up, x + 168, 546 - up], 14, fill=mix(c, ink, .20)); w = 336 * p

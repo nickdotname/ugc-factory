@@ -1,4 +1,4 @@
-"""The `doubling` style (studio/doubling_video.py): wired, paused, captioned, and every number on the screen true."""
+"""The `doubling` style (studio/doubling_video.py): wired, live, captioned, and every number on the screen true."""
 import importlib, os, re, sys
 import pytest, yaml
 
@@ -19,7 +19,7 @@ def _mod(name):
 def test_wired_paused_and_captioned():
     assert "VISUAL['doubling'] = 'doubling_video.py'" in _rd('studio', 'nightly.py') and "doubling='question'" in _rd('studio', 'nightly.py')
     mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'doubling']
-    assert len(mine) == 1 and mine[0]['campaign'] == 'toon_edits' and mine[0]['paused'] is True
+    assert len(mine) == 1 and mine[0]['campaign'] == 'toon_edits' and not mine[0].get('paused')
     for name in ['doubling'] + ['doubling-' + q for q in Q.BUILT]:
         blocks = _rd('campaigns', 'toon_edits', 'captions', name + '.txt').strip().split('\n---\n'); assert len(blocks) >= 5
         for b in blocks:
@@ -69,6 +69,12 @@ def test_the_win_lands_on_a_bar_line_of_the_song(name):
     for slug in ('full-ride', 'talk', 'prologue'):
         d = os.path.join(REPO, 'studio', 'songs', slug); v = Plan(d, 3, 10, 60); song = json.loads(_rd('studio', 'songs', slug, 'song.json')); b = A.beat_of_time(song, v.t0 + v.at[cls.STEPS - 1] / R.FPS)
         assert abs(b - round(b)) < 1e-3 and round(b) % 4 == 0 and cls.STEPS == Q.QUESTIONS[name]['steps'] and v.n / R.FPS < 34 and v.gap[1] - v.gap[0] < .6, (slug, b, v.n)
+
+
+def test_new_questions_wait_for_a_yes():
+    t = next(t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'doubling')
+    assert set((t.get('retire') or {}).get('question', [])) == set(Q.HELD) and set(Q.HELD) < set(Q.BUILT)      # held in both places, or in neither
+    assert 'weights=[0 if x in HELD' in _rd('studio', 'doubling_video.py')
 
 
 def test_the_dominoes_are_true_to_size_and_fall_through_nothing():
