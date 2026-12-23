@@ -64,7 +64,7 @@ class Blocks(D.Dominoes):
         t = lambda k: self.at[k - 1]; b = self.beats; e = self.land; n = self.n; last = self.at[-1]
         key = [(-30, 1.6, 0, 1.5, 16.5, 84, 10), (6, 1.6, 0, 1.5, 17, 86, 10), (t(1), 1.2, 0, 1.8, 22, 104, 15), (t(2), 0, 0, 2.2, 36, 116, 28), (t(3), -2, 0, 3.4, 45, 84, 17), (t(4), -1.5, 0, 3, 54, 62, 26), (t(5), 0, 0, 3, 74, 92, 50), (t(6), -1, 0, 6, 74, 122, 13),
                (t(7), -1, -1, 6, 118, 104, 20), (t(8), 0, 0, 7, 150, 68, 36), (t(9), -4, 0, 13, 150, 58, 10), (t(10), 3, 0, 14, 262, 84, 24), (t(11), 0, 6, 14, 300, 118, 42), (e - 2 * b, 0, 6, 24, 268, 104, 11), (e, 0, 6, 28, 256, 98, 7), (e + 1.6 * b, 0, 4, 27, 300, 80, 14),
-               (t(13), 34, 0, 24, 560, 64, 24), (last, 34, 0, 20, 690, 74, 36), (last + 1.0 * b, 14, -40, 16, 470, 87, 24), (n - 2.2 * b, .5, -52, 6, 100, 90, 7), (n - 1.5 * b, 1.0, -5, 2.4, 30, 90, 8), (n - .8 * b, 3.7, 0, 1.1, 13, 62, 9), (n + 30, 3.9, 0, 1.1, 11.5, 58, 9)]
+               (t(13), 34, 0, 24, 560, 64, 24), (last, 34, 0, 20, 690, 74, 36), (last + 1.0 * b, 14, -40, 16, 470, 87, 24), (n - 2.2 * b, .5, -52, 6, 100, 90, 7), (n - 1.5 * b, 1.0, -5, 2.4, 30, 90, 8), (n - .8 * b, 3.9, 0, 1.0, 11, 50, 9), (n + 30, 4.2, .2, .9, 8.4, 38, 9)]
         q = np.array(key, float); q[3:-4, 4] *= .80; w = 8.0
         if self.turn == 'right': q[1:-4, 5] = 180 - q[1:-4, 5]
         x = np.arange(-40, n + 40, dtype=float); k = np.exp(-.5 * (np.arange(-40, 41) / w) ** 2); k /= k.sum(); self.cam = np.stack([np.convolve(np.interp(x, q[:, 0], np.log(q[:, c]) if c == 4 else q[:, c]), k, 'valid') for c in range(1, 7)], 1); self.cam[:, 3] = np.exp(self.cam[:, 3])
@@ -109,14 +109,14 @@ class Blocks(D.Dominoes):
         for s in 'ab':
             col = lin(L[s])
             for c, A, h, tone in self.pieces(s, i): B.append(np.concatenate([c, *A, h])); Cc.append(np.minimum(col * tone + .03 * (tone - 1), 1.3)); kd.append(T3.CUBES + (s == 'b'))
-        B.append(np.concatenate([(LANE + .5, 0, .5), *np.eye(3), (.512, .512, .512)])); Cc.append(lin((255, 214, 40)) * 1.15); kd.append(0)                       # the first one of all
+        B.append(np.concatenate([(LANE + .5, 0, .5), *np.eye(3), (.512, .512, .512) if i <= self.at[-1] else (.58, .58, .58)])); Cc.append(lin((255, 214, 40)) * (1.15 if i <= self.at[-1] else 2.4)); kd.append(0)                       # the first one of all
         def peg(x, y, z, q, c, face): Cn.append((x, y, z, .52 * q, 1.25 * q)); Ck.append(lin(c)); S.append((x, y, z + 1.25 * q, .52 * q)); Sc.append(lin(c)); S.append((x, y, z + 1.95 * q, .60 * q)); Sc.append(lin(face)); return x, y
         b = (i - self.at[0]) / self.beats; dark = {s: mix(L[s], (20, 20, 40), .30) for s in 'ab'}; f = self.f
         def hop(q, big): t = b + .16 * q; t -= math.floor(t); return big * 4 * t * (1 - t)
         for s, dx, dy, q, z in self.pegs:                                         # two crowds in front of the two sides
             w = self.when[s]; k = self.got(s, i); u = 1 - (w[k] - i) / (1.15 * self.fly) if k < len(w) else 0; u = ease(1.6 * u); y0 = place(s, k)[0][1]; y1 = place(s, min(k + 1, len(w)))[0][1]; y = y0 + (y1 - y0) * u - dy; sg = -1 if s == 'a' else 1
             big = (2.4 if s == 'b' else .1) if won else .85; peg(sg * (LANE + dx), y, hop(z, big * q), q, dark[s], (250, 214, 184))
-        peg(3.0, -.9, hop(.1, 1.9 if won else .55), 1.0, dark['b'], (250, 214, 184)); peg(-3.1, 1.2, hop(.6, .1 if won else .7), 1.05, dark['a'], (250, 214, 184))                   # one of each in the lane, from the first frame to the last
+        peg(2.7, 1.7, hop(.1, 1.9 if won else .55), 1.0, dark['b'], (250, 214, 184)); peg(-3.1, 1.2, hop(.6, .1 if won else .7), 1.05, dark['a'], (250, 214, 184))                   # one of each in the lane, from the first frame to the last
         for x, y, z, q, v, c in self.balloons:
             z = z + v * i; S.append((x, y, z, q)); Sc.append(lin(c)); B.append(np.concatenate([(x, y, z - 1.7 * q), *np.eye(3), (.22 * q, .22 * q, .18 * q)])); Cc.append(lin((150, 100, 70))); kd.append(0)
             for g in (-1, 1): Cn.append((x + g * .2 * q, y, z - 1.55 * q, .015 * q, .75 * q)); Ck.append(lin((90, 70, 60)))
