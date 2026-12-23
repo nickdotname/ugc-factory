@@ -68,15 +68,23 @@ def filled(f, s=6):
 def rich(c, sat=1.3, gain=1.): g = c.mean(-1, keepdims=True); return np.clip((g + (c - g) * sat) * gain, 0, 1)
 
 
+def oval(f, grow=1.):
+    """The face from brow to chin as a mask, 0-1 (nothing where no face was seen)."""
+    m = np.zeros(f.a.shape, np.uint8)
+    if f.face is not None: p = f.face[OVAL]; c = p.mean(0); cv2.fillPoly(m, [(c + (p - c) * grow).astype(np.int32)], 1)
+    return m
+
+
 def flow(f, P, turn=0.):
     """Which way a mark lies: along the body's edge where there is one near, down the limb elsewhere."""
-    m = blur((f.a > .5).astype(np.float32), 16) + .35 * blur((f.kind % 2).astype(np.float32), 9); gx, gy = cv2.Sobel(m, cv2.CV_32F, 1, 0), cv2.Sobel(m, cv2.CV_32F, 0, 1); x, y = P[:, 0], P[:, 1]; a, b = look(f, x, y, gx), look(f, x, y, gy); g = np.hypot(a, b); k = np.clip(g * 14, 0, 1)
+    m = blur((f.a > .5).astype(np.float32), 16) + (blur(oval(f), 10) if len(f.M) > 1 else 0) + .35 * blur((f.kind % 2).astype(np.float32), 9); gx, gy = cv2.Sobel(m, cv2.CV_32F, 1, 0), cv2.Sobel(m, cv2.CV_32F, 0, 1); x, y = P[:, 0], P[:, 1]; a, b = look(f, x, y, gx), look(f, x, y, gy); g = np.hypot(a, b); k = np.clip(g * 14, 0, 1)
     t = np.arctan2(b, a) + math.pi / 2; q = P[:, 2] + turn; c, s = np.cos(2 * t) * k + np.cos(2 * q) * (1 - k), np.sin(2 * t) * k + np.sin(2 * q) * (1 - k); return np.arctan2(s, c) / 2
 
 
 # ---------------------------------------------------------------- thick oil paint
 def oil(f, sat=1.45, warm=(1.06, 1., .93), light=(-.55, -.75, .55), big=1., field=None):
     h, w = f.a.shape; src = filled(f); soft = blur(src, 5); fine = blur(src, 1.4); rgb = np.ascontiguousarray(blur(src, 9) * .8).astype(np.float32); H = np.zeros((h, w), np.float32); cov = np.zeros((h, w), np.float32); reg = np.where(f.a > .5, f.kind, 0).astype(np.int32)
+    if len(f.M) > 1: ov = oval(f); reg = np.where((ov > 0) & (reg == SKIN), 20, reg).astype(np.int32)
     face = len(f.M) > 1; seq = [(24, None, 46, 15, soft, 0), (15, 9 if face else None, 27, 8.5, soft, 1)] + ([(11, 5.6, 17, 4.6, fine, 2)] if face else [(13, None, 24, 6, fine, 2)])
     for gap, fn, hl, hw, im, salt in seq:
         P = f.points(gap * big, fn, salt)
@@ -85,8 +93,8 @@ def oil(f, sat=1.45, warm=(1.06, 1., .93), light=(-.55, -.75, .55), big=1., fiel
         if not len(P): continue
         r = P[:, 4:8]; c = look(f, P[:, 0], P[:, 1], im); c = rich(c, sat) * warm; c = c * (1 + .22 * (r[:, 2:3] - .5)) + (r[:, [0, 1, 3]] - .5) * .055; g = c.mean(-1, keepdims=True); c = np.clip((c - .42) * 1.16 + .44, .015, 1); c[:, 2] += .05 * (g[:, 0] < .25); c[:, 0] += .03 * (g[:, 0] > .6)
         a = (flow(f, P) if field is None else look(f, P[:, 0], P[:, 1], field)) + (r[:, 0] - .5) * (.5 if salt else .8); q = P[:, 3] * big * (1.25 if face else 1); fc = look(f, P[:, 0], P[:, 1], f.fine)
-        S = np.column_stack([P[:, 0], P[:, 1], a, hl * q * (.8 + .4 * r[:, 3]), hw * q * (.8 + .4 * r[:, 1]), r[:, 2], (r[:, 1] - .5) * .5 * (1 - .7 * fc)]).astype(np.float32); o = np.argsort(r[:, 3]); strokes(rgb, H, cov, S[o], c[o].astype(np.float32), reg, np.where(fc[o] > .5, look(f, P[o, 0], P[o, 1], reg), -1).astype(np.int32), 0)
-    if face: k = (.55 * f.fine)[..., None]; q = np.clip((rich(blur(src, 1.1), 1.25) - .42) * 1.12 + .44, 0, 1) * warm; rgb = rgb * (1 - k) + q * k; H *= 1 - .45 * f.fine; ink = face_ink(f, .62) * .35; rgb = rgb * (1 - ink[..., None]) + np.array([.16, .07, .08]) * ink[..., None]
+        S = np.column_stack([P[:, 0], P[:, 1], a, hl * q * (.8 + .4 * r[:, 3]), hw * q * (.8 + .4 * r[:, 1]), r[:, 2], (r[:, 1] - .5) * .5 * (1 - .7 * fc)]).astype(np.float32); o = np.argsort(r[:, 3]); strokes(rgb, H, cov, S[o], c[o].astype(np.float32), reg, np.where((fc[o] > .4) | np.isin(look(f, P[o, 0], P[o, 1], reg), [SKIN, 20]), look(f, P[o, 0], P[o, 1], reg), -1).astype(np.int32), 0)
+    if face: fine_ = np.maximum(f.fine, blur(oval(f, 1.12), 7)); k = (.5 * fine_)[..., None]; q = np.clip((rich(blur(src, 1.1), 1.25) - .42) * 1.12 + .44, 0, 1) * warm; rgb = rgb * (1 - k) + q * k; H *= 1 - .5 * fine_; ink = face_ink(f, .62) * .35; rgb = rgb * (1 - ink[..., None]) + np.array([.16, .07, .08]) * ink[..., None]
     d, s = lamp(blur(H, .7), light, 1.15); k = .52 + .75 * d; out = rgb * k[..., None] + .34 * (s ** 26)[..., None] * [1, .96, .86]
     A = np.clip(np.maximum(cov * ss(.0, .06, blur(f.a, 5)) * (blur(f.a, 5) > .2), f.a * .98), 0, 1); return np.clip(out, 0, 1), blur(A.astype(np.float32), .8)
 
@@ -147,7 +155,7 @@ def clay(f, sat=1.5, light=(-.55, -.7, .6), puff=30, lift=1.):
             if t.sum() > 50: mc = np.median(c[t], 0); kk = blur(t.astype(np.float32), 2)[..., None] * k; c = c * (1 - kk) + mc * kk
         hair = ((f.kind == HAIR) & m).astype(np.float32); P = f.points(24, 13, 5); P = P[look(f, P[:, 0], P[:, 1], f.kind) == HAIR]
         if len(P):
-            n = 15; t = np.linspace(-1, 1, n); rg = np.zeros((h, w), np.float32); r = P[:, 4:8]; a = flow(f, P) + (r[:, 0] - .5); hl = f.hr * .2 * (.8 + .5 * r[:, 3]); g3 = np.zeros((h, w, 3), np.float32); S = np.column_stack([P[:, 0], P[:, 1], a, hl, f.hr * .055 * (1 + .4 * r[:, 1]), r[:, 2], (r[:, 1] - .5) * 1.4]).astype(np.float32); cv_ = np.zeros((h, w), np.float32); strokes(g3, rg, cv_, S, np.ones((len(P), 3), np.float32), f.kind.astype(np.int32), np.full(len(P), HAIR, np.int32), 1); H = H + blur(rg, 1.5) * 1.5 * blur(hair, 3)   # curls rolled between the fingers
+            n = 15; t = np.linspace(-1, 1, n); rg = np.zeros((h, w), np.float32); r = P[:, 4:8]; a = flow(f, P) + (r[:, 0] - .5); curly = f.seed == 9; hl = f.hr * (.2 if curly else .42) * (.8 + .5 * r[:, 3]); a = a if curly else flow(f, P) + (r[:, 0] - .5) * .25; g3 = np.zeros((h, w, 3), np.float32); S = np.column_stack([P[:, 0], P[:, 1], a, hl, f.hr * .055 * (1 + .4 * r[:, 1]), r[:, 2], (r[:, 1] - .5) * (1.4 if curly else .35)]).astype(np.float32); cv_ = np.zeros((h, w), np.float32); strokes(g3, rg, cv_, S, np.ones((len(P), 3), np.float32), f.kind.astype(np.int32), np.full(len(P), HAIR, np.int32), 1); H = H + blur(rg, 1.5) * 1.5 * blur(hair, 3)   # curls rolled between the fingers
         i = face_ink(f, .95); H = H - blur(i, 1.6) * 7; dk = np.maximum(i * .85, 0)
     # thumb marks, pinned: a few whorls a hand's width apart, and small dents
     P = f.points(120, None, 7); T = np.zeros((h, w), np.float32)
