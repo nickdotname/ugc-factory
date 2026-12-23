@@ -49,6 +49,12 @@ targets:
     experiment: true
     per_night: 1
     join: 22
+  - campaign: retro_arcade     # studio/carts_video.py (2026-12-23, Dylan: "greatly improve ... so they feel like they vary more"): six invented 2D
+    style: carts               # games from six machines (studio/carts/), each its own size, palette, letters and joke, each shown once in 60 days.
+    paused: true               # until Dylan has seen the samples. Live, it takes a slot from arcade3d (posts a day stay as they are). ~2 min each.
+    experiment: true
+    per_night: 1
+    join: 22                   # it plays its own 40-44 beats from where the stretch starts
   - campaign: retro_arcade     # studio/insides_video.py (2026-12-22): why the aliens speed up: a machine that moves one alien per screen, run for real; the march meets the song at 22 left
     style: insides             # live 2026-12-23 (Dylan: yes). Evil Close Quarters only; one film a story of insides_video.STORIES, each made once (nightly.insides_ok).
     experiment: true
@@ -1200,6 +1206,9 @@ targets:
     experiment: true
     # 2026-12-23: pond and dominoes on (Dylan: "Yes all great!"), then penny (he saw the sample and said yes). A new question waits for his
     # yes in `retire` here and in HELD in studio/doubling/questions.py. With all five, one a night never repeats inside the three-night rest.
+    # sand and blocks come in two takes (Dylan, the same day: "the still ones are also fine to post. We'll just test out the different ones").
+    # `dice` keeps it an even toss whatever the learner thinks, until docs/brain/learning.md "Two takes of one question" is decided.
+    dice: {take: {still: 1, flying: 1}}
     per_night: 1
     join: 24
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
