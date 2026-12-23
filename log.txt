@@ -4,38 +4,167 @@ tests/conftest.py:21: in <module>
 src/config.py:24: in <module>
     from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 E   ModuleNotFoundError: No module named 'pydantic'
-hifi: the stems do not add up to the master (-16.9 dB left over)
+hifi: talk 39.7-69.2 s separated, -22.5 dB left over
 {
- "split left over dB": -21.2,
+ "split left over dB": -13.8,
  "loudness against the song, by section dB": [
   [
    "two",
-   -3.02
+   -3.39
   ],
   [
-   "few",
-   -3.06
+   "walk",
+   -3.41
   ],
   [
-   "two",
-   -3.01
-  ],
-  [
-   "all",
-   -3.06
+   "walk2",
+   -3.46
   ],
   [
    "two",
-   -3.01
+   -3.38
   ],
   [
    "orbit",
-   -3.06
+   -3.44
+  ]
+ ],
+ "LUFS, peak": [
+  -11.6,
+  -1.6
+ ],
+ "speakers": [
+  [
+   "two",
+   2
+  ],
+  [
+   "walk",
+   3
+  ],
+  [
+   "walk2",
+   7
+  ],
+  [
+   "two",
+   2
+  ],
+  [
+   "orbit",
+   20
+  ]
+ ],
+ "folded to mono, dB lost: ours, the master": {
+  "60-150": [
+   -0.1,
+   -0.0
+  ],
+  "150-400": [
+   -1.0,
+   -1.5
+  ],
+  "400-1500": [
+   -3.6,
+   -0.8
+  ],
+  "1500-6000": [
+   -2.0,
+   -0.5
+  ],
+  "6000-14000": [
+   -2.3,
+   -0.2
+  ]
+ },
+ "how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)": [
+  [
+   "two",
+   0.8
+  ],
+  [
+   "walk",
+   1.9
+  ],
+  [
+   "walk2",
+   3.2
+  ],
+  [
+   "two",
+   1.2
+  ],
+  [
+   "orbit",
+   3.6
+  ]
+ ],
+ "left-right correlation": [
+  [
+   "two",
+   0.89
+  ],
+  [
+   "walk",
+   0.62
+  ],
+  [
+   "walk2",
+   0.47
+  ],
+  [
+   "two",
+   0.89
+  ],
+  [
+   "orbit",
+   0.19
+  ]
+ ]
+}
+done /tmp/o/circle.mp4 {'game': 'circle', 'look': 'roadtrip', 'duo': 'elf'} 27.5 s
+
+real	12m24.375s
+user	40m28.269s
+sys	0m39.996s
+frames 826 mean luma 135, first 93
+mean change/frame 8.47; still frames(<.3): 0; quietest second 2.72
+largest share of the picture over 3 flashes in any second: 35.8% (limit 25%)
+whole picture: flashes 3.0
+worst seconds [(np.float64(35.8), 25.166666666666668, [16.0, 5.0]), (np.float64(34.4), 25.5, [16.0, 5.0]), (np.float64(34.4), 25.0, [17.0, 6.0]), (np.float64(33.7), 25.333333333333332, [17.0, 5.0]), (np.float64(33.7), 24.833333333333332, [16.0, 5.0]), (np.float64(28.1), 25.666666666666668, [15.0, 5.0]), (np.float64(27.4), 24.666666666666668, [16.0, 6.0]), (np.float64(19.1), 24.5, [15.0, 6.0])]
+share by window [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.3), np.float64(0.0), np.float64(0.0), np.float64(0.3), np.float64(0.3), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.3), np.float64(0.0), np.float64(0.3), np.float64(0.7), np.float64(0.3), np.float64(1.0), np.float64(1.0), np.float64(0.3), np.float64(0.0), np.float64(0.3), np.float64(4.2), np.float64(4.9), np.float64(4.2), np.float64(2.8), np.float64(1.4), np.float64(1.4), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(3.8), np.float64(1.7), np.float64(5.6), np.float64(5.9), np.float64(4.9), np.float64(8.0), np.float64(11.8), np.float64(8.3), np.float64(2.8), np.float64(0.3), np.float64(0.7), np.float64(3.8), np.float64(9.0), np.float64(6.2), np.float64(19.1), np.float64(34.4), np.float64(34.4), np.float64(15.3), np.float64(10.1)]
+hifi: evil-close-quarters 38.9-64.6 s separated, -21.1 dB left over
+{
+ "split left over dB": -22.2,
+ "loudness against the song, by section dB": [
+  [
+   "two",
+   -3.19
+  ],
+  [
+   "few",
+   -3.23
+  ],
+  [
+   "two",
+   -3.2
+  ],
+  [
+   "all",
+   -3.19
+  ],
+  [
+   "two",
+   -3.19
+  ],
+  [
+   "orbit",
+   -3.21
   ]
  ],
  "LUFS, peak": [
   -11.5,
-  -1.5
+  -1.6
  ],
  "speakers": [
   [
@@ -66,279 +195,76 @@ hifi: the stems do not add up to the master (-16.9 dB left over)
  "folded to mono, dB lost: ours, the master": {
   "60-150": [
    -0.1,
-   -0.0
+   -0.9
   ],
   "150-400": [
-   -0.6,
-   -0.1
-  ],
-  "400-1500": [
-   -1.6,
+   -0.4,
    -0.7
   ],
+  "400-1500": [
+   -1.9,
+   -0.5
+  ],
   "1500-6000": [
-   -1.6,
-   -0.3
+   -1.8,
+   -0.5
   ],
   "6000-14000": [
    -2.1,
-   -0.1
+   -0.4
   ]
  },
  "how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)": [
-  [
-   "two",
-   0.5
-  ],
-  [
-   "few",
-   1.9
-  ],
-  [
-   "two",
-   0.3
-  ],
-  [
-   "all",
-   2.1
-  ],
   [
    "two",
    0.6
   ],
   [
-   "orbit",
-   5.1
-  ]
- ],
- "left-right correlation": [
-  [
-   "two",
-   0.9
-  ],
-  [
    "few",
-   0.69
+   1.4
   ],
   [
    "two",
-   0.84
+   0.5
   ],
   [
    "all",
-   0.77
+   1.1
   ],
   [
    "two",
-   0.87
-  ],
-  [
-   "orbit",
-   0.68
-  ]
- ]
-}
-done /tmp/o/count.mp4 {'game': 'count', 'look': 'postcard', 'duo': 'santa'} 24.5 s
-
-real	9m36.998s
-user	31m29.759s
-sys	0m35.881s
-frames 733 mean luma 132, first 98
-mean change/frame 11.19; still frames(<.3): 0; quietest second 2.73
-largest share of the picture over 3 flashes in any second: 36.1% (limit 25%)
-whole picture: flashes 5.0
-worst seconds [(np.float64(36.1), 22.333333333333332, [15.0, 5.0]), (np.float64(34.4), 22.5, [15.0, 5.0]), (np.float64(33.3), 22.166666666666668, [15.0, 5.0]), (np.float64(32.3), 22.0, [16.0, 5.0]), (np.float64(27.4), 21.833333333333332, [16.0, 5.0]), (np.float64(26.0), 21.666666666666668, [16.0, 6.0]), (np.float64(25.0), 22.666666666666668, [14.0, 5.0]), (np.float64(21.5), 22.833333333333332, [14.0, 5.0])]
-share by window [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(2.4), np.float64(9.0), np.float64(2.1), np.float64(1.4), np.float64(6.6), np.float64(6.9), np.float64(5.9), np.float64(1.0), np.float64(0.0), np.float64(1.7), np.float64(6.6), np.float64(5.9), np.float64(3.8), np.float64(8.0), np.float64(8.7), np.float64(8.7), np.float64(6.9), np.float64(7.6), np.float64(10.1), np.float64(0.0), np.float64(0.0), np.float64(0.3), np.float64(3.1), np.float64(6.6), np.float64(6.2), np.float64(7.6), np.float64(12.2), np.float64(18.1), np.float64(11.1), np.float64(4.2), np.float64(1.7), np.float64(1.0), np.float64(1.7), np.float64(2.4), np.float64(2.8), np.float64(5.2), np.float64(9.0), np.float64(13.5), np.float64(20.8), np.float64(32.3), np.float64(34.4), np.float64(16.3)]
-hifi: hair-of-the-dog 39.5-65.2 s separated, -23.9 dB left over
-{
- "split left over dB": -16.7,
- "loudness against the song, by section dB": [
-  [
-   "two",
-   -0.02
-  ],
-  [
-   "dark",
-   -3.99
-  ],
-  [
-   "there",
-   -0.74
-  ],
-  [
-   "dark",
-   -3.99
-  ],
-  [
-   "there",
-   -0.57
-  ],
-  [
-   "dark",
-   -3.98
-  ],
-  [
-   "there",
-   -0.35
-  ],
-  [
-   "all",
-   -0.88
-  ],
-  [
-   "dark",
-   -4.26
-  ]
- ],
- "LUFS, peak": [
-  -11.9,
-  -1.5
- ],
- "speakers": [
-  [
-   "two",
-   2
-  ],
-  [
-   "dark",
-   20
-  ],
-  [
-   "there",
-   20
-  ],
-  [
-   "dark",
-   20
-  ],
-  [
-   "there",
-   20
-  ],
-  [
-   "dark",
-   20
-  ],
-  [
-   "there",
-   20
-  ],
-  [
-   "all",
-   20
-  ],
-  [
-   "dark",
-   20
-  ]
- ],
- "folded to mono, dB lost: ours, the master": {
-  "60-150": [
-   -0.3,
-   -0.1
-  ],
-  "150-400": [
-   -1.6,
-   -0.3
-  ],
-  "400-1500": [
-   -3.9,
-   -0.5
-  ],
-  "1500-6000": [
-   -2.0,
-   -0.3
-  ],
-  "6000-14000": [
-   -2.6,
-   -0.1
-  ]
- },
- "how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)": [
-  [
-   "two",
-   0.4
-  ],
-  [
-   "dark",
-   8.0
-  ],
-  [
-   "there",
-   5.5
-  ],
-  [
-   "dark",
-   4.4
-  ],
-  [
-   "there",
-   6.0
-  ],
-  [
-   "dark",
-   7.0
-  ],
-  [
-   "there",
-   5.8
-  ],
-  [
-   "all",
-   5.6
-  ],
-  [
-   "dark",
-   13.4
-  ]
- ],
- "left-right correlation": [
-  [
-   "two",
-   0.94
-  ],
-  [
-   "dark",
    0.7
   ],
   [
-   "there",
-   0.48
+   "orbit",
+   4.2
+  ]
+ ],
+ "left-right correlation": [
+  [
+   "two",
+   0.86
   ],
   [
-   "dark",
-   0.95
+   "few",
+   0.81
   ],
   [
-   "there",
-   0.58
-  ],
-  [
-   "dark",
-   0.76
-  ],
-  [
-   "there",
-   0.42
+   "two",
+   0.86
   ],
   [
    "all",
-   0.51
+   0.88
   ],
   [
-   "dark",
-   0.87
+   "two",
+   0.88
+  ],
+  [
+   "orbit",
+   0.6
   ]
  ]
 }
-done /tmp/o/point.mp4 {'game': 'point', 'look': 'nightswim', 'duo': 'santa'} 23.7 s
-
-real	8m6.716s
-user	26m20.528s
-sys	0m34.699s
-frames 709 mean luma 66, first 94
-mean change/frame 9.58; still frames(<.3): 0; quietest second 4.24
-largest share of the picture over 3 flashes in any second: 10.8% (limit 25%)
-whole picture: flashes 3.5
-worst seconds [(np.float64(10.8), 18.833333333333332, [12.0, 7.0]), (np.float64(10.1), 19.5, [13.0, 4.0]), (np.float64(9.7), 19.333333333333332, [13.0, 5.0]), (np.float64(9.7), 19.0, [12.0, 6.0]), (np.float64(9.7), 5.166666666666667, [13.0, 6.0]), (np.float64(9.0), 15.166666666666666, [13.0, 5.0]), (np.float64(8.7), 19.166666666666668, [12.0, 5.0]), (np.float64(8.7), 16.666666666666668, [15.0, 7.0])]
-share by window [np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(8.0), np.float64(4.5), np.float64(3.1), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(2.4), np.float64(4.9), np.float64(6.2), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(4.2), np.float64(5.2), np.float64(5.6), np.float64(8.7), np.float64(6.9), np.float64(3.5), np.float64(3.5), np.float64(5.6), np.float64(9.7), np.float64(10.1), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0), np.float64(0.0)]
+sheet /tmp/o/sleepless.png 23.7 s {'t0': 39.862, 't1': 63.566, 'speakers': 20, 'source': 'stems', 'notes': 'heard', 'sections': [('two', 0.0, 2), ('few', 2.963, 9), ('two', 5.926, 2), ('all', 7.407, 20), ('two', 11.852, 2), ('orbit', 13.333, 20)]} {'game': 'count', 'look': 'sleepless', 'duo': 'elf'}
