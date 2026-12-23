@@ -9682,6 +9682,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01-s05_mind_506480.mp4",
+   "song": "notta-problem",
+   "section": "s01-s05",
+   "style": "mind",
+   "seed": 506480,
+   "window": [
+    25.72,
+    123.57
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 96.184,
+    "topic": "anesthesia",
+    "kind": "mind",
+    "sources": [
+     "AAGBI 2021",
+     "BROWN, LYDIC & SCHIFF 2010",
+     "BROWN, LYDIC & SCHIFF 2010 \u00b7 NEJM",
+     "CASALI 2013 \u00b7 SCI TRANSL MED",
+     "ETHER \u00b7 MORTON, MASS GENERAL 1846",
+     "FRANKS 2008",
+     "FRANKS 2008 \u00b7 NAT REV NEUROSCI",
+     "MONITORING STANDARDS \u00b7 AAGBI 2021",
+     "NAP5 \u00b7 ROYAL COLLEGE OF ANAESTHETISTS 2014",
+     "PURDON 2013 \u00b7 PNAS"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "anesthesia",
+    "pace": "calm",
+    "voice": "on",
+    "look": "stick",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.51,
+    "bass": 0.38,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10098,6 +10148,10 @@
    "stage": [
     "cards",
     "room"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "spirit": {
@@ -10778,6 +10832,10 @@
    "stage": [
     "cards",
     "room"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "spirit": {
