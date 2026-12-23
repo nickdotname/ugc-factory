@@ -15,7 +15,7 @@ FACE = dict(oil='BagelFatOne-Regular.ttf', glass='GermaniaOne-Regular.ttf', thre
 # letters, second colour (the word that matters), backing: per material, per palette of its place
 INK = dict(oil=[('fff3cf', 'ffd23d', '1b2a5a'), ('fff0dc', 'ffe14f', '3b1450'), ('fff8dc', 'ffd94a', '0b2348')], glass=[('fff2c4', 'ffcf3a', '0d0d14'), ('fff4d2', 'ffd257', '0d0d14'), ('ffeebc', 'ffc23a', '0d0d14')], thread=[('fff4dc', 'ff7a55', '3a2a5e'), ('fff0dc', '7fe0d2', '7a2444'), ('fff6e2', 'ffcf4a', '0f5a52')],
            clay=[('fffaf0', 'ffe14a', 'd8402f'), ('fffaf0', 'ffd84a', '6a3aa0'), ('fffaf0', 'fff07a', '1f6fb5')], paper=[('fffdf4', 'ffd23d', '2f2260'), ('fffdf4', 'ffd86a', '18244a'), ('fffdf4', 'ffd23d', '3a2060')], neon=[((1, .30, .62), (.30, .92, 1), '141019'), ((1, .52, .25), (.35, .75, 1), '141019'), ((.35, 1, .78), (1, .42, .60), '141019')],
-           wood=[('1d2338', 'cf3322', 'fbf3df'), ('1f3a3f', 'd9502a', 'fff6e2'), ('27325f', 'c2452e', 'fdf5ea')], real=[('22242c', 'c8321f', None)] * 3)
+           wood=[('1d2338', 'cf3322', 'fbf3df'), ('1f3a3f', 'd9502a', 'fff6e2'), ('27325f', 'c2452e', 'fdf5ea')], real=[('22242c', 'c8321f', None), ('d6301c', 'd6301c', None), ('22242c', 'c8321f', None)])       # house paint: dark on a light wall, red where the wall is half dark
 clean = lambda w: w.strip('.,!?"').strip()
 
 

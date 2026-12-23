@@ -33,7 +33,17 @@ def face_ink(f, k=1., what=None):
         if op > .13 * wd: e = np.zeros_like(m); cv2.fillPoly(e, [np.vstack([a, b[::-1]]).astype(np.int32)], 255); i = np.zeros_like(m); cv2.circle(i, tuple(int(v * 16) for v in c), int(wd * .2 * 16), 255, -1, cv2.LINE_AA, 4); m = np.maximum(m, np.minimum(e, i))
     if not what or 'mouth' in what:                                               # an open mouth is dark inside, a closed one is one thin line
         o = np.zeros_like(m); cv2.fillPoly(o, [np.vstack([F[LINES['mouth']], F[LINES['mouth2']][::-1]]).astype(np.int32)], 215, cv2.LINE_AA); m = np.maximum(m, o)
-    return m.astype(np.float32) / 255 * f.a
+    m = m.astype(np.float32) / 255 * f.a; z = lenses(f); return m if z is None else np.maximum(m, z[0] * (1 - .8 * z[1]))
+
+
+def lenses(f):
+    """The sunglasses he has on: two round dark lenses and the bridge, where his eyes are. (mask, a glint)"""
+    h, w = f.a.shape; m = np.zeros((h, w), np.uint8); g = np.zeros((h, w), np.uint8)
+    if f.face is None or not getattr(f, 'shades', False): return None
+    F = f.face; c = [(F[33] + F[133]) / 2, (F[362] + F[263]) / 2]; ax = F[263] - F[33]; L = np.linalg.norm(ax) + 1e-6; ang = math.degrees(math.atan2(ax[1], ax[0])); hh = np.linalg.norm(F[10] - F[152]); q = lambda v: tuple(int(x * 16) for x in v); dn = np.array([-ax[1], ax[0]]) / L * hh * .02
+    for e, (i, o) in zip(c, ((133, 33), (362, 263))):
+        wd = np.linalg.norm(F[i] - F[o]); cv2.ellipse(m, q(e + dn), q((max(wd * .84, hh * .06), hh * .115)), ang, 0, 360, 255, -1, cv2.LINE_AA, 4); cv2.ellipse(g, q(e + dn - ax / L * wd * .25 - dn * 2), q((max(wd * .22, 2), hh * .022)), ang - 25, 0, 360, 255, -1, cv2.LINE_AA, 4)
+    cv2.line(m, q(c[0]), q(c[1]), 255, max(2, int(hh * .022)), cv2.LINE_AA, 4); return m.astype(np.float32) / 255 * f.a, g.astype(np.float32) / 255 * f.a
 
 
 def dress(f, wear):
@@ -43,6 +53,8 @@ def dress(f, wear):
         t = blur((f.kind == z).astype(np.float32), 1.6); q = f.kind == z
         if q.sum() < 80: continue
         l = im.mean(-1); g = np.clip(l / max(.05, float(np.median(l[q]))), 0, 2.4)[..., None]; g = g ** .75; new = np.clip(np.array(c, np.float32) * (.25 + .75 * g), 0, 1); im = im * (1 - k * t[..., None]) + new * k * t[..., None]
+    z = lenses(f)
+    if z is not None: im = im * (1 - .93 * z[0][..., None]) + np.array([.10, .07, .10]) * .93 * z[0][..., None]; im = im * (1 - .5 * z[1][..., None]) + np.array([.85, .70, .62]) * .5 * z[1][..., None]
     f.img = im.astype(np.float32); return f
 
 

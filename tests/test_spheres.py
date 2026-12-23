@@ -18,10 +18,10 @@ def _stage():
 
 
 @pytest.mark.parametrize('style', sorted(HOME))
-def test_wired_paused_and_captioned(style):
+def test_wired_live_and_captioned(style):
     assert "VISUAL['%s'] = '%s_video.py'" % (style, style) in _rd('studio', 'nightly.py')
     mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == style]
-    assert len(mine) == 1 and mine[0]['campaign'] == HOME[style] and mine[0]['trial'] and mine[0]['paused']      # paused until Dylan has seen a sample
+    assert len(mine) == 1 and mine[0]['campaign'] == HOME[style] and mine[0]['trial'] and not mine[0].get('paused')      # live since Dylan saw the samples (2026-12-23), trials first
     blocks = _rd('campaigns', HOME[style], 'captions', style + '.txt').strip().split('\n---\n'); assert len(blocks) >= 4
     for b in blocks:
         hook, credit = b.strip().split('\n'); assert 'comment' not in hook and credit.startswith('\U0001f3a7 {name} \u2013 @close__quarters #')
