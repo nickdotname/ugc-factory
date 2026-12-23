@@ -2459,6 +2459,77 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_arcade3d_387622.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "arcade3d",
+   "seed": 387622,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "t0": 127.0,
+    "t1": 134.0
+   },
+   "knobs": {
+    "skill": "sims",
+    "message": "Life skill: Toast / failed successfully",
+    "wallpaper": "mustard",
+    "duo": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_arcade3d_125008.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "arcade3d",
+   "seed": 125008,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 82.82,
+    "t1": 89.82,
+    "trial": true
+   },
+   "knobs": {
+    "skill": "ps2",
+    "title": "STUNT BONUS",
+    "joke": "made her hair appointment",
+    "prompt": "Press \u25a1 to knit",
+    "audio": "instrumental",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
