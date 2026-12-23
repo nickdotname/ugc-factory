@@ -511,6 +511,12 @@ targets:
     experiment: true
     per_night: 1
     join: 32
+  - campaign: vintage_archive     # @sonic.dancer: the same song on 2 speakers, then 20, all round your head (studio/surround_video.py, after a reel Dylan sent 2026-12-22)
+    style: surround
+    paused: true             # until Dylan has seen (and heard, on headphones) the sample
+    experiment: true
+    per_night: 1
+    join: 32
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel

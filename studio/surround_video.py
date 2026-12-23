@@ -38,13 +38,13 @@ FAMILY = {'pop': dict(drums=C('ff4a30'), bass=C('2f7dff'), voice=C('ffd23a'), re
 # worlds, everything linear: sky top and foot, the sun, the light that falls, the ground
 def world(top, hor, sun, suncol, sunr, key, amb, amb2, ga, gb, rip, stars=0, cloud=0, planet=0, dune=0, wave=0, gloss=0, grid=0, kind=0, fog=.0016, glow=(.4, .2, .9), key_dir=None, tint=(1, 1, 1)): return {k: np.array(v, float) if np.ndim(v) else float(v) for k, v in dict(top=top, hor=hor, sun=sun, suncol=suncol, sunr=sunr, key=key, amb=amb, amb2=amb2, ga=ga, gb=gb, rip=rip, stars=stars, cloud=cloud, planet=planet, dune=dune, wave=wave, gloss=gloss, grid=grid, kind=kind, fog=fog, glow=glow, key_dir=key_dir or (.5, .75, .55), tint=tint).items()}
 WORLDS = {
-    'desert': world((.10, .05, .28), (1.0, .30, .10), (-.16, .16, -1), (1.0, .62, .22), .20, (1.25, .70, .42), (.30, .20, .42), (.36, .15, .10), (.52, .17, .07), (.95, .42, .16), (1.0, .55, .2), dune=1.0, kind=0, key_dir=(-.45, .55, .7)),
-    'sea': world((.004, .016, .060), (.02, .13, .24), (.20, .34, -1), (.62, .86, 1.0), .13, (.42, .62, .95), (.08, .16, .30), (.02, .07, .12), (.004, .035, .06), (.01, .10, .13), (.2, .95, .9), stars=.8, wave=1, gloss=1, kind=1, planet=0, key_dir=(.4, .7, .6)),
-    'clouds': world((.035, .17, .62), (.92, .46, .40), (-.22, .30, -1), (1.0, .86, .58), .12, (.92, .68, .50), (.20, .30, .52), (.30, .18, .24), (.42, .22, .34), (.86, .58, .60), (1.0, .7, .4), cloud=.7, dune=.9, wave=.8, kind=2, fog=.0010, key_dir=(-.5, .8, .4)),
-    'meadow': world((.05, .30, .62), (.60, .72, .42), (.24, .26, -1), (1.0, .90, .42), .13, (1.05, .88, .52), (.20, .30, .34), (.12, .18, .07), (.07, .26, .05), (.28, .50, .09), (1.0, .95, .4), cloud=.55, dune=.8, kind=0, fog=.0014, key_dir=(.5, .7, .5)),
+    'desert': world((.055, .018, .19), (.82, .17, .05), (-.16, .16, -1), (1.0, .62, .22), .20, (1.25, .70, .42), (.30, .20, .42), (.36, .15, .10), (.52, .17, .07), (.95, .42, .16), (1.0, .55, .2), dune=1.0, kind=0, key_dir=(-.45, .55, .7)),
+    'sea': world((.002, .008, .040), (.008, .075, .16), (.20, .34, -1), (.62, .86, 1.0), .13, (.42, .62, .95), (.08, .16, .30), (.02, .07, .12), (.004, .035, .06), (.01, .10, .13), (.2, .95, .9), stars=.8, wave=1, gloss=1, kind=1, planet=0, key_dir=(.4, .7, .6)),
+    'clouds': world((.018, .10, .52), (.80, .30, .26), (-.22, .30, -1), (1.0, .86, .58), .12, (.92, .68, .50), (.20, .30, .52), (.30, .18, .24), (.42, .22, .34), (.86, .58, .60), (1.0, .7, .4), cloud=.7, dune=.9, wave=.8, kind=2, fog=.0010, key_dir=(-.5, .8, .4)),
+    'meadow': world((.012, .15, .46), (.36, .52, .16), (.24, .26, -1), (1.0, .90, .42), .13, (1.05, .88, .52), (.20, .30, .34), (.12, .18, .07), (.07, .26, .05), (.28, .50, .09), (1.0, .95, .4), cloud=.55, dune=.8, kind=0, fog=.0014, key_dir=(.5, .7, .5)),
     'space': world((.006, .004, .030), (.045, .008, .085), (-.55, .55, -1), (1.0, .72, .45), .05, (.95, .80, 1.05), (.20, .15, .36), (.10, .05, .20), (.012, .006, .04), (.05, .02, .12), (.9, .35, 1.0), stars=1, planet=1, gloss=.8, grid=.8, kind=3, fog=.0010, glow=(.55, .14, .85), key_dir=(-.5, .7, .55)),
 }
-INDOORS = world((.10, .05, .08), (.24, .10, .08), (0, .5, -1), (1.0, .7, .4), .001, (.95, .70, .48), (.34, .24, .24), (.26, .15, .11), (.20, .08, .05), (.30, .13, .07), (.9, .5, .3), fog=.0012, key_dir=(.35, .85, .75))
+INDOORS = world((.030, .012, .028), (.085, .030, .030), (0, .5, -1), (1.0, .7, .4), .001, (.95, .70, .48), (.34, .24, .24), (.26, .15, .11), (.20, .08, .05), (.30, .13, .07), (.9, .5, .3), fog=.0012, key_dir=(.35, .85, .75))
 LOOKS = {'postcard': (['clouds', 'desert', 'space'], (C('e9a03f'), C('a8482c'), C('6d3b22')), 'pop'), 'nightswim': (['sea', 'clouds', 'space'], (C('2f8f8a'), C('174a57'), C('5a3a24')), 'deco'), 'roadtrip': (['meadow', 'desert', 'sea'], (C('d8607a'), C('7c2f58'), C('6d3b22')), 'fruit'), 'sleepless': (['desert', 'sea', 'space'], (C('4c62b8'), C('27306b'), C('5a3a24')), 'pop')}
 WALL_SIGN = (1.0, .93, .78)
 
@@ -65,6 +65,8 @@ class Show:
         ref = PA.db(PA.rms(self.y0.mean(1))); self.P = {}; self.on = {}; add = np.zeros_like(self.y0)
         for name, kind, y, on in PA.heard(q['parts'], -46): g = 10 ** (min(7.0, max(0, (-24 - (PA.db(PA.rms(y)) - ref)) * .7)) / 20); add += (g - 1) * y[:, None]; self.P[name] = y * g; self.on[name] = np.array(on)
         self.y2 = self.y0 + add; self.N = len(self.P); self.fam = {k: PA.KIND[k.rstrip('0123456789')] for k in self.P}; self.kinds = []; [self.kinds.append(k.rstrip('0123456789')) for k in self.P if k.rstrip('0123456789') not in self.kinds]
+        w0 = [s for s in self.sec if s['mode'].startswith('walk')] or self.sec; i, j = int(w0[0]['t0'] * SR), int(w0[-1]['t1'] * SR); sings = 'voice' in self.P and PA.db(PA.rms(self.P['voice'][i:j])) - PA.db(PA.rms(self.y0[i:j].mean(1))) > -17
+        self.star = [p for p in self.P if (self.fam[p] == 'voice' if sings else p.startswith('mid'))]; self.sings = sings; self.star1 = self.star[0] if self.star else list(self.P)[-1]
         self.pick_targets(r); self.motion(); self.sound()
 
     # ------------------------------------------------------------ who hides where (point)
@@ -92,12 +94,12 @@ class Show:
                 elif mode == 'dark': a1, e1 = self.spot(s, u); g = 1.0 * (kd in s['set'])
                 elif mode in ('walk', 'walk2'):
                     turn = 360 * sm(0, 1, np.clip((b - 1) / (4 * (s['b1'] - s['b0']) - 1.5), 0, 1)) * .999 if mode == 'walk' else -360 * np.clip(b / (4 * (s['b1'] - s['b0'])), 0, 1)
-                    if kd in ('voice', 'wide'): a1, e1, g = 0 + turn, np.full(len(u), 2.), 1
+                    if p in self.star: a1, e1, g = 0 + turn, np.full(len(u), 2.), 1
                     elif kd == 'hats' and mode == 'walk2': a1, e1, g = PLACE[p][0] + 360 * b / 4, np.full(len(u), 46.), 1
                     else: a1, e1, g = np.full(len(u), 0.), np.zeros(len(u)), 0
                 elif mode == 'orbit':
                     n = (s['b1'] - s['b0']) * 4; last = sm(n - 8, n - 4, b); wup = np.minimum(b, 4) ** 2 / 8 + np.maximum(0, b - 4); a1 = PLACE[p][0] + SPIN[kd] * wup / 4 * (1 - 0 * last); e1 = PLACE[p][1] * (1 - .5 * last) + 14 * np.sin(b * math.pi / 2 + PLACE[p][0] * .05) * sm(0, 4, b) * (kd not in ('voice', 'kick', 'bass')); g = 1
-                    if kd == 'voice': a1 = 0 + SPIN['voice'] * wup / 4; e1 = np.full(len(u), 2.)
+                    if p == self.star1: a1 = 0 + SPIN['voice'] * wup / 4; e1 = np.full(len(u), 2.)
                 if len(u): d0 = a1[0]; pa += 360 * round((d0 - pa) / 360); az[i] = pa + (a1 - pa) * fly; el[i] = np.clip(pe + (e1 - pe) * fly, -40, 88); gt[i] = g; pa, pe = float(az[i][-1]), float(el[i][-1])
             self.az[p], self.el[p], self.gate[p] = az, el, gt
         for s in self.sec: i = (tt >= s['t0'] - 1e-9) & (tt < s['t1'] if s is not self.sec[-1] else True); self.g2[i] = s['mode'] == 'two'; self.g2x[i] = {'walk': 1, 'walk2': 2}.get(s['mode'], 0)
@@ -113,13 +115,13 @@ class Show:
         def soft(g):      # a gate per hop -> a 9 ms fade per sample that ends on the bar line
             k = np.repeat(g, EA.HOP)[:n]; w = int(.009 * SR); k = np.pad(k, (0, max(0, n - len(k))), mode='edge'); c = np.convolve(np.r_[k, np.full(w, k[-1])], np.ones(w) / w)[w - 1:w - 1 + n]; return c.astype(np.float32)
         step = lambda f: soft_(np.array([f(s) for s in self.sec], float), [s['t0'] for s in self.sec], n)
-        two = E.render(self.y2[:, 0], -30, 0) + E.render(self.y2[:, 1], 30, 0); two *= step(lambda s: s['mode'] == 'two')[:, None]; vo = [p for p in self.P if self.fam[p] == 'voice']; ha = [p for p in self.P if p.startswith('hats')]
+        two = E.render(self.y2[:, 0], -30, 0) + E.render(self.y2[:, 1], 30, 0); two *= step(lambda s: s['mode'] == 'two')[:, None]; vo = self.star; ha = [p for p in self.P if p.startswith('hats')]
         for m, gone in (('walk', vo), ('walk2', vo + ha)):
             if any(s['mode'] == m for s in self.sec): x = self.y2 - sum(self.P[p] for p in gone)[:, None]; two += (E.render(x[:, 0], -30, 0) + E.render(x[:, 1], 30, 0)) * step(lambda s: s['mode'] == m)[:, None]
         many = np.zeros((n, 2), np.float32); sect = np.zeros((6, n), np.float32); ax = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], float)
         self.lev = {}
         for p in self.P:
-            kd = p.rstrip('0123456789'); g = step(lambda s: {'two': 0, 'walk': self.fam[p] == 'voice', 'walk2': p in vo + ha, 'dark': kd in s.get('set', ())}.get(s['mode'], 1)); x = self.P[p] * g; many += E.render(x, self.az[p], self.el[p]); u = EA.unit(self.az[p], self.el[p])
+            kd = p.rstrip('0123456789'); g = step(lambda s: {'two': 0, 'walk': p in vo, 'walk2': p in vo + ha, 'dark': kd in s.get('set', ())}.get(s['mode'], 1)); x = self.P[p] * g; many += E.render(x, self.az[p], self.el[p]); u = EA.unit(self.az[p], self.el[p])
             for k in range(6): sect[k] += x * up(np.maximum(0, u @ ax[k]) ** 2)
             self.lev[p] = x
         # the small room round either version: the first echo off each side, and a short tail that differs at the two ears
@@ -151,14 +153,14 @@ class Show:
     def section(self, t): return max(0, min(len(self.sec) - 1, sum(t >= s['t0'] - 1e-6 for s in self.sec) - 1))
     def at(self, d, t): return float(np.interp(t, self.tt, d))
     @staticmethod
-    def place(az, el, grow=1.0): u = EA.unit(az, el) * v3(1, 1, -1); r = 1 / math.sqrt((u[0] / 1.95) ** 2 + (u[1] / 2.15) ** 2 + (u[2] / 2.75) ** 2); return v3(0, 1.45, 0) + u * r * grow
+    def place(az, el, grow=1.0): u = EA.unit(az, el) * v3(1, 1, -1); r = 1 / math.sqrt((u[0] / 1.95) ** 2 + (u[1] / 2.15) ** 2 + (u[2] / (2.75 if u[2] < 0 else 2.25)) ** 2); return v3(0, 1.45, 0) + u * r * grow
 
     def shown(self, k, t):
         """What stands in section k: [(key, kind, names of the parts in it, family)]."""
         s = self.sec[k]; m = s['mode']; one = lambda p: (p, p.rstrip('0123456789'), [p], self.fam[p]); pair = [('L', 'pair', ['L'], 'rest'), ('R', 'pair', ['R'], 'rest')]
         if m == 'two': return pair
         if m == 'few': return [(kd, kd, [p for p in self.P if p.rstrip('0123456789') == kd], PA.KIND[kd]) for kd in self.kinds]
-        if m in ('walk', 'walk2'): return pair + [('voice', 'voice', [p for p in self.P if self.fam[p] == 'voice'], 'voice')] + ([one(p) for p in self.P if p.startswith('hats')] if m == 'walk2' else [])
+        if m in ('walk', 'walk2'): return pair + [('star', 'voice', self.star, self.fam[self.star1])] + ([one(p) for p in self.P if p.startswith('hats')] if m == 'walk2' else [])
         return [one(p) for p in self.P]
 
     def count(self, k):
@@ -178,14 +180,14 @@ class Show:
             if first: return 'headphones on' if u < 1 else 'this is what|you are used to'
             if m == 'two': return ['', 'back to 2.|where did it go?', '2 again. sorry'][min(2, len(two) - 1)]
             if m == 'few': return 'every part gets|its own speaker'
-            if m == 'all': return 'some of them|are behind you' if u < 1.6 else 'now follow the hats'
+            if m == 'all': return 'some of them|are behind you' if u < 1.6 else ('now follow the hats' if any(p.startswith('hats') for p in self.P) else 'and they swap places')
             if u < 1.1: return 'and now they move'
-            if u < 2.6: return 'the singer is being|carried round you' if any(self.fam[p] == 'voice' for p in self.P) else 'all the way round you'
+            if u < 2.6: return 'the singer is being|carried round you' if self.sings else 'one of them is being|carried round you'
             return ['this was one song,|the whole time', 'still the same song'][self.say]
         if self.game == 'circle':
             if first: return 'headphones on.|someone is about to get up'
-            if m == 'walk': return 'the singer is walking|round you' if u < 1.4 else 'right behind you'  if u < 2.4 else 'and back again'
-            if m == 'walk2': return 'the hats go|the other way'
+            if m == 'walk': return ('the singer is walking|round you' if self.sings else 'one of them is walking|round you') if u < 1.4 else 'right behind you'  if u < 2.4 else 'and back again'
+            if m == 'walk2': return 'the hats go|the other way' if any(p.startswith('hats') for p in self.P) else 'and faster,|the other way'
             if m == 'two': return 'everybody, sit down'
             return 'no. everybody up' if u < 1.3 else 'all %d of them' % self.count(k) if u < 2.6 else ['one song,|the whole time', 'do not turn around'][self.say]
         if first: return 'headphones on.|close your eyes'
@@ -208,7 +210,7 @@ class Show:
         if m == 'few': return (sd * (-40 + 72 * sm(0, 1, x)), 12 + 16 * math.sin(math.pi * x), 7.4 - .7 * x, 50, 1.75, sd * .05 * math.sin(math.pi * x))
         if m in ('all', 'there'): return (sd * (44 - 86 * sm(0, 1, x)), 30 - 24 * sm(0, 1, x), 8.1 - 1.5 * math.sin(math.pi * x), 52, 1.8, -sd * .06 * math.sin(math.pi * x))
         if m in ('walk', 'walk2'): return (sd * (34 - 60 * x), 17 + 9 * math.sin(math.pi * 2 * x), 7.2 - .6 * math.sin(math.pi * x), 48, 1.55, 0)
-        if m == 'dark': return (sd * (-26 + 46 * x), 9 + 12 * x, 6.6 - 1.6 * x, 47, 1.7, 0)
+        if m == 'dark': return (sd * (-26 + 46 * x), 12 + 14 * x, 7.7 - .9 * x, 49, 1.7, 0)
         n = (s['b1'] - s['b0']); return (48 * math.sin(2 * math.pi * x * 1.25), 14 + 24 * math.sin(math.pi * x * 2.0) ** 2, 8.3 - 2.3 * math.sin(math.pi * 2 * x) ** 2 + 1.0 * sm(.86, 1, x), 53, 1.85, .10 * math.sin(2 * math.pi * x * 1.25 + 1))
 
     def frame(self, i):
@@ -225,7 +227,7 @@ class Show:
         yaw, pit, dist, fov, ty, roll = c1; yaw = np.clip(yaw, -50, 50); dist *= 1 - .022 * pulse; dist += .9 * math.exp(-u * 5) * (k > 0) * (m != 'two'); a, p_ = math.radians(yaw), math.radians(pit); tgt = v3(0, ty + .1, -.35); eye = tgt + dist * v3(math.sin(a) * math.cos(p_), math.sin(p_), math.cos(a) * math.cos(p_)) + .03 * v3(math.sin(t * 1.3), math.sin(t * 1.7 + 1), 0); shake = .05 * math.exp(-u * 7) * (k > 0); eye += shake * v3(math.sin(t * 71), math.cos(t * 83), 0)
         lights, ripples = [], []; floor = -lift; col = lambda fm: fam[fm]; dark = m == 'dark'
         # rings in the ground from every kick
-        for x in self.kicks[(self.kicks <= t) & (self.kicks > t - 1.1)][-8:]: d = t - x; ripples.append((1.2 + 7.5 * d, .20 * math.exp(-2.6 * d) * (0 if m == 'two' or dark else 1), 0, 0))
+        for x in self.kicks[(self.kicks <= t) & (self.kicks > t - 1.1)][-8:]: d = t - x; ripples.append((1.2 + 7.5 * d, .16 * math.exp(-2.6 * d) * (0 if m == 'two' or dark else 1), 0, 0))
         # the listener
         head = v3(0, 1.45, 0); look = LOOKS[self.look][1]; G.add('disc', S.T(0, -.02 - .10 * (lift > 0), 0) @ S.Sc(1.25, .03 + .10 * min(1, lift), 1.25), look[1], rough=.95, pattern=2); A.stool(G, np.eye(4), look[0]); nod = .13 * pulse; arms = None
         if m == 'orbit': up = float(sm(3, 5, b_)); y = 1.9 + .13 * math.sin(beat * math.pi); arms = tuple(v3(sx * (.27 + .28 * up), .78 + (y - .78) * up, -.46 + .40 * up + .10 * math.sin(beat * math.pi + sx)) for sx in (-1, 1))
@@ -245,10 +247,10 @@ class Show:
                 p0 = names[0]; az = self.at(self.az[p0], tt); el = self.at(self.el[p0], tt); grow = 1.0
                 if not leaving: grow = 1 + 5.5 * (1 - float(out_((u - .012 * j) / (.62 * self.spb)))) * (sec['mode'] in ('few', 'all', 'there', 'orbit') and prev['mode'] in ('two', 'dark'))      # in from far away, on the line
                 p = self.place(az, el, grow); L_ = [self.lv[q_][f] for q_ in names]; lev = float(max(L_)); on = np.concatenate([self.on[q_] for q_ in names]) if names else np.array([]); d = t - on[(on <= t + .012)]; hit = math.exp(-9 * max(0, float(d.min()))) * min(1, lev * 1.4) if len(d) else 0; legs = None
-                if md == 'dark': hit = 0; lev = .25 + .55 * pulse; c = tuple(.25 * v + .02 for v in (.5, .55, .7))                 # everybody the same: the picture gives nothing away
-                if md == 'there' and kind in sec['set']: hit = max(hit, .7); scale *= 1.35
+                if md == 'dark': hit = .10 * pulse; lev = .30 + .55 * pulse; c = (.10, .13, .34); scale *= .74; g_ = PLACE[p0]; p = self.place(g_[0] + 30 * (tt - sec['t0']) / self.spb / 2 * (1 if j % 2 else -1), g_[1])                 # everybody the same: the picture gives nothing away
+                if md == 'there' and kind in sec['set']: hit = max(hit, .7); scale *= 1.18
                 if md == 'there' and kind not in sec['set']: c = tuple(.55 * v for v in c)
-            carried = kind == 'voice' and md == 'orbit'; walks = key == 'voice' and md.startswith('walk')
+            carried = key == self.star1 and md == 'orbit'; walks = key == 'star' and md.startswith('walk')
             if carried or walks:
                 a_ = math.radians(az); R_ = 1.72; b0 = v3(math.sin(a_) * R_, 0, -math.cos(a_) * R_ * 1.12) * (1 if not leaving else 1); fw = v3(math.cos(a_), 0, math.sin(a_)) * (-1 if md == 'orbit' or md == 'walk2' else 1); ph = tt * math.pi / self.spb
                 if walks: p = b0 + v3(0, 1.30 + .06 * abs(math.sin(ph)), 0); A.speaker(G, p, head, kind, c, lev, hit, scale * .95, .10 * math.sin(ph), legs=ph)
@@ -257,17 +259,16 @@ class Show:
             else:
                 st = None if lift > .02 or key in ('L', 'R') or kind == 'hats' or p[1] > 2.6 or md == 'dark' and False else float(sm(.35, .7, (u if not leaving else 0) / self.spb))
                 A.speaker(G, p, head, kind, c, lev, hit, scale, .05 * math.sin(t * 2.2 + j) if lift else 0, stand=st, base=floor)
-            if md == 'dark': return p
             # what leaves it: rings that cross to the head, and a bright bead to the nearer ear for every hit
             to = head - p; D = np.linalg.norm(to); d_ = to / max(D, 1e-6); F = S.face(d_); r0 = {'kick': .42, 'bass': .44, 'pair': .36, 'voice': .28}.get(kind, .20) * scale
-            fire = self.beats[(self.beats <= t) & (self.beats > t - .42)] if key in ('L', 'R') else np.concatenate([self.on[q_][(self.on[q_] <= t) & (self.on[q_] > t - .42)] for q_ in names]) if names else []
+            fire = self.beats[(self.beats <= t) & (self.beats > t - .42)] if key in ('L', 'R') or md == 'dark' else np.concatenate([self.on[q_][(self.on[q_] <= t) & (self.on[q_] > t - .42)] for q_ in names]) if names else []
             fire = [x for x in fire if x >= sec['t0'] - .02]
             for x in fire[-4:]:
                 v = min(1, (t - x) / .42); near = p + d_ * (.35 + (D - .75) * v); br = (1 - v) ** 1.2 * (.5 + .7 * min(1, lev + .2)); G.add('thin', S.T(near) @ F @ S.Sc(r0 * (1 - .15 * v) + .03), c, emit=2.0 * br, glow=True)
                 v2 = min(1, (t - x) / .20)
-                if v2 < 1: e_ = head + v3(.33 if p[0] > 0 else -.33, .02, 0); b1 = p + (e_ - p) * v2; G.add('ball', S.T(b1) @ F @ S.Sc(.050, .050, .30), c, emit=3.2, glow=True, soft=True)
-            if lev > .05: G.add('rod', S.rod(p + d_ * .3, p + d_ * (D - .4), .016 + .03 * lev), c, emit=.22 * lev + .4 * hit, glow=True, soft=True)
-            lights.append((p + d_ * .55, tuple(v * (.25 * lev + 2.0 * hit) for v in c))); return p
+                if v2 < 1 and md != 'dark': e_ = head + v3(.33 if p[0] > 0 else -.33, .02, 0); b1 = p + (e_ - p) * v2; G.add('ball', S.T(b1) @ F @ S.Sc(.050, .050, .30), c, emit=3.2, glow=True, soft=True)
+            if lev > .05 and md != 'dark': G.add('rod', S.rod(p + d_ * .3, p + d_ * (D - .4), .016 + .03 * lev), c, emit=.22 * lev + .4 * hit, glow=True, soft=True)
+            md == 'dark' or lights.append((p + d_ * .55, tuple(v * (.45 * lev + 1.0 * hit) for v in c))); return p
         for j, (key, kind, names, fm) in enumerate(cur):
             born = 1.0 if k == 0 or any(key == x[0] for x in self.shown(k - 1, t)) else float(back((u - .012 * j) / (.55 * self.spb))); one(key, kind, names, fm, t, s, j, max(.02, born))
         if k and u < .26:
@@ -278,8 +279,10 @@ class Show:
         for j, q_ in enumerate(Q): r_ = 1 + 5.5 * (1 - math.exp(-u * 2.2)) if k else 4.5; P_ = v3(0, 1.8, 0) + q_ * v3(r_, r_ * .7, r_) + .25 * v3(math.sin(t * .7 + j), math.sin(t * .9 + j * 2), math.cos(t * .6 + j)); P_[1] = max(P_[1], .1 + floor); cc = list(fam.values())[j % 4]; G.add('ball', S.T(P_) @ S.Sc(.012 + .030 * burst + .006 * (j % 3)), cc, emit=.7 + 2.6 * burst, glow=True)
         # the number, standing up behind it all
         big, small = self.words(k, t); pop = float(back(u / .30)) if k else 1.0; key = (big, small)
-        self.signs = getattr(self, 'signs', {}); im = self.signs.setdefault(key, sign(big, small)); hue = np.array(WALL_SIGN) if not dark else np.array((.5, .6, 1.0)); zf = (tgt - eye) / np.linalg.norm(tgt - eye); xr = np.cross(zf, (math.sin(roll), math.cos(roll), 0)); xr /= np.linalg.norm(xr); yu = np.cross(xr, zf); D = dist + 1.7; th = math.tan(math.radians(fov) / 2); hh = 2 * D * th * (.262 if small else .15); wd = hh * im.shape[1] / im.shape[0]; at_ = eye + D * (zf + yu * th * (.455 if small else .50) + xr * th * W / H * .30 * math.sin(math.radians(yaw)) * -1); Mb = np.eye(4); Mb[:3, 0], Mb[:3, 1], Mb[:3, 2], Mb[:3, 3] = xr, yu, -zf, at_
-        G.sign(key, im, Mb @ S.Ry(.22 * math.sin(t * 1.1)) @ S.Rz(.03 * math.sin(t * 1.7)) @ S.Sc(max(.01, pop) * (1 + .06 * pulse)), wd, hh, tuple(hue * (.95 + .35 * pulse + 1.2 * math.exp(-u * 4) * (k > 0))))
+        self.signs = getattr(self, 'signs', {}); im = self.signs.setdefault(key, sign(big, small)); hue = np.array(WALL_SIGN) if not dark else np.array((.5, .6, 1.0)); zf = (tgt - eye) / np.linalg.norm(tgt - eye); xr = np.cross(zf, (math.sin(roll), math.cos(roll), 0)); xr /= np.linalg.norm(xr); yu = np.cross(xr, zf); D = dist + 1.7; th = math.tan(math.radians(fov) / 2); hh = 2 * D * th * (.222 if small else .125); wd = hh * im.shape[1] / im.shape[0]; at_ = eye + D * (zf + yu * th * (.375 if small else .42) + xr * th * W / H * .30 * math.sin(math.radians(yaw)) * -1); Mb = np.eye(4); Mb[:3, 0], Mb[:3, 1], Mb[:3, 2], Mb[:3, 3] = xr, yu, -zf, at_
+        Ms = Mb @ S.Ry(.22 * math.sin(t * 1.1)) @ S.Rz(.03 * math.sin(t * 1.7)) @ S.Sc(max(.01, pop) * (1 + .06 * pulse)); side = np.array(col('drums') if not dark else (.1, .1, .3)) * .55
+        for q_ in range(7, 0, -1): G.sign(key, im, Ms @ S.T(.020 * q_, -.020 * q_, -.022 * q_), wd, hh, tuple(side * (.35 + .09 * (7 - q_))))
+        G.sign(key, im, Ms, wd, hh, tuple(hue * (.95 + .20 * pulse + .8 * math.exp(-u * 4) * (k > 0))))
         img = G.draw(eye, tgt, fov, w, lights, ripples, t, roll=roll, expo=1.05 if not dark else .95, ca=.0015 + .006 * math.exp(-u * 6) * (k > 0), floor=floor)
         return self.letter(img, k, t)
 
@@ -304,7 +307,7 @@ class Show:
         return im
 
 
-NIGHT = world((.003, .004, .016), (.012, .012, .035), (.3, .6, -1), (.4, .5, .9), .001, (.10, .13, .26), (.030, .036, .080), (.012, .012, .03), (.006, .007, .018), (.014, .016, .036), (.3, .4, 1), stars=.35, fog=.004, key_dir=(.2, .8, .6))
+NIGHT = world((.001, .0015, .010), (.004, .004, .020), (.3, .6, -1), (.4, .5, .9), .001, (.10, .13, .26), (.030, .036, .080), (.012, .012, .03), (.006, .007, .018), (.014, .016, .036), (.3, .4, 1), stars=.35, fog=.004, key_dir=(.2, .8, .6))
 hash_ = lambda p: sum(map(ord, p)) + len(p)
 # (mode, bars, more): the longest plan that fits 28 seconds at the song's tempo is used
 PLANS = {'count': [[('two', 2), ('few', 2), ('two', 1), ('all', 3), ('two', 1), ('orbit', 5)], [('two', 2), ('few', 2), ('two', 1), ('all', 3), ('two', 1), ('orbit', 7)], [('two', 1), ('few', 2), ('two', 1), ('all', 3), ('two', 1), ('orbit', 4)]],
@@ -342,6 +345,9 @@ def report(R):
     m = {}
     for a, b in ((60, 150), (150, 400), (400, 1500), (1500, 6000), (6000, 14000)): f = sg.butter(4, [a, b], 'band', fs=SR, output='sos'); s, z = sg.sosfilt(f, y, axis=0), sg.sosfilt(f, R.y0, axis=0); q = lambda v: PA.db(PA.rms(v.mean(1))) - 10 * math.log10(np.mean(v ** 2) + 1e-14); m['%d-%d' % (a, b)] = (round(q(s), 1), round(q(z), 1))
     r['folded to mono, dB lost: ours, the master'] = m
+    hi = sg.sosfilt(sg.butter(4, 1500, 'high', fs=SR, output='sos'), y, axis=0)
+    for s in R.sec:
+        z = hi[int(s['t0'] * SR):int(s['t1'] * SR)]; w = SR // 20; z = z[:len(z) // w * w].reshape(-1, w, 2); e = 10 * np.log10((z ** 2).mean(1) + 1e-9); q = 10 ** (e.sum(1) / 20); r.setdefault('how far the two ears differ over 1.5 kHz, dB, by section (mean of |left - right|)', []).append((s['mode'], round(float((np.abs(e[:, 0] - e[:, 1]) * q).sum() / q.sum()), 1)))
     for k, s in enumerate(R.sec): i, j = int(s['t0'] * SR), int(s['t1'] * SR); L, Q = y[i:j].T; r.setdefault('left-right correlation', []).append((s['mode'], round(float(np.corrcoef(L, Q)[0, 1]), 2)))
     return r
 

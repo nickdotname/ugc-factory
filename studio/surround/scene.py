@@ -59,7 +59,7 @@ COMMON = """
 uniform vec3 uTop, uHor, uSun, uSunCol, uGlow; uniform float uStars, uSunR, uTime, uCloud, uPlanet;
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
-vec3 skyBase(vec3 d){ float h=clamp(d.y,0.,1.); vec3 c=mix(uHor,uTop,1.-exp(-h*3.2)); float s=max(dot(d,uSun),0.); return c+uSunCol*(pow(s,6.)*.18+pow(s,40.)*.25); }
+vec3 skyBase(vec3 d){ float h=clamp(d.y,0.,1.); vec3 c=mix(uHor,uTop,1.-exp(-h*3.2)); float s=max(dot(d,uSun),0.); return c+uSunCol*(pow(s,8.)*.12+pow(s,40.)*.22); }
 """
 SKY = "#version 330\nin vec2 uv; out vec4 o; uniform mat4 uInv; uniform vec3 uEye;" + COMMON + """
 void main(){ vec4 q=uInv*vec4(uv*2.-1.,1.,1.); vec3 d=normalize(q.xyz/q.w-uEye); vec3 c=skyBase(d); float s=dot(d,uSun);
@@ -77,7 +77,7 @@ in vec3 p; in vec3 n; in vec4 m0; in vec4 m1; in vec4 m2; in vec4 col; in vec4 m
 uniform mat4 uVP; out vec3 P; out vec3 N; out vec3 L; flat out vec4 C; flat out vec4 K;
 void main(){ vec4 q=vec4(p,1.); P=vec3(dot(m0,q),dot(m1,q),dot(m2,q)); vec3 a=vec3(m0.x,m1.x,m2.x),b=vec3(m0.y,m1.y,m2.y),c=vec3(m0.z,m1.z,m2.z); N=a*n.x/dot(a,a)+b*n.y/dot(b,b)+c*n.z/dot(c,c); L=p; C=col; K=mat; gl_Position=uVP*vec4(P,1.); }"""
 LIGHT = COMMON + """
-uniform vec3 uEye; uniform vec3 uLP[12]; uniform vec3 uLC[12]; uniform int uLN; uniform mat4 uSVP; uniform sampler2D uSh; uniform vec3 uKey, uAmbT, uAmbB; uniform vec3 uKeyDir; uniform float uFog;
+uniform vec3 uEye; uniform vec3 uLP[9]; uniform vec3 uLC[9]; uniform int uLN; uniform mat4 uSVP; uniform sampler2D uSh; uniform vec3 uKey, uAmbT, uAmbB; uniform vec3 uKeyDir; uniform float uFog;
 float shadow(vec3 p,vec3 n){ vec4 q=uSVP*vec4(p+n*.03,1.); vec3 s=q.xyz*.5+.5; if(s.x<0.||s.x>1.||s.y<0.||s.y>1.) return 1.; float a=0.; for(int i=0;i<4;i++){ vec2 o=vec2(i&1,i>>1)*2.-1.; a+=step(s.z-.0022,texture(uSh,s.xy+o*.0007).r);} return a*.25; }
 vec3 lit(vec3 P,vec3 N,vec3 alb,float rough,float rim,float sh){ vec3 V=normalize(uEye-P); vec3 c=alb*(mix(uAmbB,uAmbT,N.y*.5+.5)+uKey*max(dot(N,uKeyDir),0.)*sh); vec3 H=normalize(V+uKeyDir); float e=mix(90.,6.,rough); c+=uKey*sh*pow(max(dot(N,H),0.),e)*(1.-rough)*.7;
  for(int i=0;i<uLN;i++){ vec3 l=uLP[i]-P; float d2=dot(l,l); l*=inversesqrt(d2); float a=1./(.35+d2); float k=max(dot(N,l)*.8+.2,0.); c+=uLC[i]*a*(alb*k+pow(max(dot(N,normalize(l+V)),0.),40.)*(1.-rough)*.6); }
@@ -101,7 +101,7 @@ void main(){ vec3 n=normalize(N); float r=length(P.xz); float detail=1.-smoothst
  vec3 a=mix(uGA,uGB,smoothstep(-.3,.9,Hh+.25*vn(P.xz*.8))); float sh=shadow(P,n); vec3 c=lit(P,n,a,.8-.6*uGloss,.25*(1.-uGloss),sh); vec3 V=normalize(uEye-P); vec3 R=reflect(-V,n); R.y=abs(R.y); float F=mix(.06,1.,pow(1.-max(dot(n,V),0.),4.)); 
  if(uGloss>.02){ vec3 s=skyBase(R)+uSunCol*pow(max(dot(R,uSun),0.),160.)*3.; c=mix(c,s,F*uGloss); for(int i=0;i<uLN;i++){ vec3 l=uLP[i]-P; vec3 q=normalize(l); c+=uLC[i]*pow(max(dot(R,q),0.),36.)*uGloss*.30/(1.+.12*dot(l,l)); } }
  if(uGrid>.01){ vec2 g=abs(fract(P.xz*.5)-.5); vec2 w=fwidth(P.xz*.5)*1.2; float l=max(1.-smoothstep(0.,w.x+.008,.5-g.x),1.-smoothstep(0.,w.y+.008,.5-g.y)); c+=uRipCol*l*uGrid*.8; }
- float rp=0.; for(int i=0;i<8;i++){ float x=r-uRip[i].x; rp+=uRip[i].y*exp(-x*x*9.); } c+=uRipCol*rp*1.3*smoothstep(1.4,2.2,r); o=vec4(fog(c,P),1.); }"""
+ float rp=0.; for(int i=0;i<8;i++){ float x=r-uRip[i].x; rp+=uRip[i].y*exp(-x*x*9.); } c+=uRipCol*rp*.9*smoothstep(1.4,2.2,r); o=vec4(fog(c,P),1.); }"""
 TV = "#version 330\nin vec3 p; in vec2 t; uniform mat4 uVP; out vec2 q; void main(){ q=t; gl_Position=uVP*vec4(p,1.); }"
 TF = "#version 330\nin vec2 q; out vec4 o; uniform sampler2D uT; uniform vec3 uC; uniform float uA; void main(){ vec4 t=texture(uT,q); float a=t.r*uA; if(a<.01) discard; o=vec4(uC*t.r*uA+uC*t.g*.0,a); }"
 PF = """#version 330
@@ -111,7 +111,7 @@ void main(){ if(uCut>=0.){ vec3 c=vec3(0.); for(int i=0;i<4;i++) c+=min(texture(
 CF = """#version 330
 in vec2 uv; out vec4 o; uniform sampler2D uT,uB1,uB2; uniform float uTime,uExp,uDark,uCA; uniform vec3 uTint; uniform vec2 uR;
 float h(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
-void main(){ vec2 d=(uv-.5)*uCA; vec3 c=vec3(texture(uT,uv+d).r,texture(uT,uv).g,texture(uT,uv-d).b); c+=texture(uB1,uv).rgb*.55+texture(uB2,uv).rgb*.60; vec2 q=(uv-.5)*vec2(.8,1.); c*=1.-.65*dot(q,q)*1.6; c*=uExp*uTint; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); c+=(h(uv*uR+fract(uTime))-.5)*.022; o=vec4(c,1.); }"""
+void main(){ vec2 d=(uv-.5)*uCA; vec3 c=vec3(texture(uT,uv+d).r,texture(uT,uv).g,texture(uT,uv-d).b); c+=texture(uB1,uv).rgb*.42+texture(uB2,uv).rgb*.34; vec2 q=(uv-.5)*vec2(.8,1.); c*=1.-.65*dot(q,q)*1.6; c*=uExp*uTint; c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.20); c=mix(c,c*c*(3.-2.*c),.35); c=clamp(c,0.,1.); c+=(h(uv*uR+fract(uTime))-.5)*.022; o=vec4(c,1.); }"""
 
 
 class Stage:
@@ -148,7 +148,7 @@ class Stage:
         c = self.c; eye = np.asarray(eye, float); z = nrm(eye - np.asarray(at, float)); x = nrm(np.cross((math.sin(roll), math.cos(roll), 0), z)); y = np.cross(z, x); V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = x, y, z; V[:3, 3] = -V[:3, :3] @ eye
         n, f = .08, 160.; s = 1 / math.tan(math.radians(fov) / 2); Pm = np.zeros((4, 4)); Pm[0, 0] = s * self.H / self.W; Pm[1, 1] = s; Pm[2, 2] = (f + n) / (n - f); Pm[2, 3] = 2 * f * n / (n - f); Pm[3, 2] = -1; VP = Pm @ V; w = world
         kd = nrm(np.asarray(w['key_dir'], float)); up = (0, 0, 1.) if abs(kd[1]) > .95 else (0, 1., 0); kx = nrm(np.cross(up, kd)); ky = np.cross(kd, kx); SV = np.eye(4); SV[0, :3], SV[1, :3], SV[2, :3] = kx, ky, kd; SV[:3, 3] = -SV[:3, :3] @ (np.array([0, 1.5, 0]) + kd * 12); R = 5.6; SP = np.diag([1 / R, 1 / R, -2 / 24., 1.]); SP[2, 3] = -1; SVP = SP @ SV
-        L = sorted(lights, key=lambda l: -sum(l[1]))[:12]; lp = [tuple(l[0]) for l in L] + [(0, -99, 0)] * (12 - len(L)); lc = [tuple(l[1]) for l in L] + [(0, 0, 0)] * (12 - len(L)); rp = (list(ripples) + [(0, 0, 0, 0)] * 8)[:8]
+        L = sorted(lights, key=lambda l: -sum(l[1]))[:9]; lp = [tuple(l[0]) for l in L] + [(0, -99, 0)] * (9 - len(L)); lc = [tuple(l[1]) for l in L] + [(0, 0, 0)] * (9 - len(L)); rp = (list(ripples) + [(0, 0, 0, 0)] * 8)[:8]
         mat = lambda M: M.T.astype('f4').ravel()
         U = dict(uVP=mat(VP), uSVP=mat(SVP), uEye=eye, uLP=lp, uLC=lc, uLN=len(L), uKey=w['key'], uKeyDir=kd, uAmbT=w['amb'], uAmbB=w['amb2'], uTop=w['top'], uHor=w['hor'], uSun=nrm(np.asarray(w['sun'], float)), uSunCol=w['suncol'], uGlow=w['glow'], uStars=w['stars'], uSunR=w['sunr'], uTime=t, uCloud=w['cloud'], uPlanet=w['planet'], uFog=w['fog'], uSh=3, uInv=mat(np.linalg.inv(VP)), uDune=w['dune'], uWave=w['wave'], uRip=rp, uRipCol=w['rip'], uGA=w['ga'], uGB=w['gb'], uGloss=w['gloss'], uGrid=w['grid'], uKind=w['kind'], uFloorY=floor)
         for d in (self.solid, self.glow):
