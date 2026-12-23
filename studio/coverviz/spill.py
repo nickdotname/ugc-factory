@@ -11,13 +11,14 @@ FILE = 'spill.py'
 TITLE, ARTIST, YEAR = 'Spill', '', ''
 PALETTE = dict(accent=(226, 255, 70), hud=(214, 222, 236))
 CELL = (9, 16); GRID = (60, 120)
+WASH = .22
 # ---
 # a ball in a page of code: what it touches falls and piles up
 import colorsys
 import numpy as np
 from ink import blank
 
-TYPE, FUZZ = (136, 156, 204), (226, 255, 70)
+TYPE, FUZZ = (176, 194, 238), (226, 255, 70)
 BIG = 3.4                         # the ball, in rows
 G = .05                           # gravity, rows a frame a frame
 

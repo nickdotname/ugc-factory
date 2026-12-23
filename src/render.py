@@ -40,6 +40,10 @@ AUDIO_RATE = 48000
 AUDIO_CHANNELS = 2
 AUDIO_BITRATE = "128k"
 
+#: Below this a 1080x1920 picture visibly breaks up, so a file is refused rather
+#: than squeezed further (_fit_size).
+MIN_FIT_BITRATE = 4_000_000
+
 #: Fonts are named relative to the repo root (``overlay.font_file``).
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -618,7 +622,7 @@ class FfmpegRenderer(Renderer):
             # partway through a 24-video batch.
             shutil.rmtree(workdir, ignore_errors=True)
 
-        probe = self.probe(request.output_path)
+        probe = self._fit_size(self.probe(request.output_path), log)
         self.validate_output(probe)
         log.info(
             "render_ok",
@@ -634,6 +638,43 @@ class FfmpegRenderer(Renderer):
                 treatment.as_dict() if treatment is not NEUTRAL else None
             ),
         )
+
+    def _fit_size(self, probe: MediaProbe, log: StructuredLogger) -> MediaProbe:
+        """Encode a file that is over the size cap once more, at the bitrate that fits.
+
+        A minute and a half of moving detail at a constant quality can land just
+        over it. The file was refused, the clip stayed unposted, and the next
+        render picked it again: psychedelic.station's finished ``spirit`` story,
+        45 minutes to make, came out at 101.0 MB against 100 and cost the page a
+        slot in five renders running (2026-12-21 and 22).
+        """
+        max_mb = self._limits()[2]
+        if probe.size_bytes <= max_mb * 1_000_000 or probe.duration_sec <= 0 or not probe.has_video:
+            return probe
+        v = self._config.video
+        # 6% under the cap for the container and the encoder's drift, less the sound.
+        audio = int(AUDIO_BITRATE.rstrip("k")) * 1000
+        # The extra second is the rate buffer, which the encoder may spend on top.
+        rate = int(max_mb * 0.94 * 8_000_000 / (probe.duration_sec + 1)) - audio
+        if rate < MIN_FIT_BITRATE:
+            return probe                          # too long to look right at this size: refuse it
+        small = probe.path.with_name(f"{probe.path.stem}-fit{probe.path.suffix}")
+        try:
+            _run([
+                self._ffmpeg, "-y", "-v", "error", "-nostdin", "-i", str(probe.path),
+                "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "libx264", "-preset", v.preset,
+                "-b:v", str(rate), "-maxrate", str(rate), "-bufsize", str(rate),
+                "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", str(small),
+            ], timeout=FFMPEG_TIMEOUT_SEC, log=log, stage="fit_size")
+            fitted = self.probe(small)
+            log.warning(
+                "output_reencoded_to_fit", was_mb=round(probe.size_bytes / 1e6, 1),
+                now_mb=round(fitted.size_bytes / 1e6, 1), bitrate=rate,
+            )
+            small.replace(probe.path)
+        finally:
+            small.unlink(missing_ok=True)
+        return self.probe(probe.path)
 
     def validate_output(self, probe: MediaProbe) -> None:
         """Hard-fail the checks in SPEC §6.

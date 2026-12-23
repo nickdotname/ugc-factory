@@ -532,3 +532,11 @@ Of the pages' newest 25 posts, only sonic.dancer and math.explainer had replied 
 renamed and `studio/replies.py` ACCOUNTS still had the old handles. #485 (author id) ended it (last one 01:0x UTC on 12-21, none
 since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` in dash_data.py and `handle:` in accounts.yaml.
 - **2026-12-22: nightly.py used `re` without importing it** (came in with #511, an hour on main) with every test green (tests load its definitions one by one and step over failures). Nothing would have been made for any page that night. Now tests/test_nightly.py checks every name; after any change to nightly.py run `python studio/nightly.py --proof <style>` on a try branch before 06:45 UTC.
+
+## A letter picture that looks dark on a phone (2026-12-22)
+
+- `=` and `-` put ink in a third of a 9 x 16 cell, so a fully lit surface was two thirds black stripes: tunnel's art averaged
+  24 of 255, 41% of it black. Brightening the colour does not help (the letters were already near full). The colour has to lie
+  *behind* the letter (`WASH`, coverviz/page.py), scaled by the letter's own ink. Unscaled at .42, and fed into the glow, it
+  turned every scene into blurred pixel art with no letters left: look at a frame at 1080 before raising it.
+- cv2 5.0's `putText` only draws on 8-bit pictures: draw the text into a mask and blend it (coverviz/launch.py).
