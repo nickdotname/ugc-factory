@@ -35,7 +35,7 @@ def _init(song_dir):
 
 def frame(t):
     import numpy as np
-    im = _S['m'].shoot(_S['st'], t); a = _S['credit']; k = a[..., 3:] / 255; im[190:250] = (im[190:250] * (1 - k) + a[..., 2::-1] * k).astype(np.uint8); return im
+    im = _S['m'].shoot(_S['st'], t); a = _S['credit']; k = a[..., 3:] / 255; im[172:232] = (im[172:232] * (1 - k) + a[..., 2::-1] * k).astype(np.uint8); return im
 def _bytes(i): return frame(i / FPS).tobytes()
 
 

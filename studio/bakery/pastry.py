@@ -1,10 +1,10 @@
-"""Who and what is in the bakery: gingerbread Dylan (piped chocolate curls, icing-wool collar), the baker's hands, the heart loaf, the pastries, the props."""
+"""Who and what is in the bakery: Dylan in pale shortbread (piped chocolate curls, icing-wool collar), the baker's hands, the heart loaf, the pastries, the props."""
 import math
 import numpy as np
 import oven as O
 from oven import T, S, R, ball, rod, box, cut, mesh, tube, lathe, merge, aim, unit
 
-GINGER, CHOC, DARK, CREAM, JAM, TEAL, SKIN, SHIRT = '#d08a4e', '#5a2c14', '#33150a', '#f6e4c6', '#c8202c', '#2f9c93', '#e2987a', '#2b3a63'
+SHORT, CHOC, DARK, CREAM, JAM, TEAL, SKIN, SHIRT = '#efc797', '#5a2c14', '#33150a', '#f6e4c6', '#c8202c', '#2f9c93', '#e2987a', '#2b3a63'
 _C = {}
 def once(f):
     """Built once, kept."""
@@ -30,10 +30,10 @@ def hair():
         k = 1.18 + r.random() * .3; P.append((swirl(CHOC), T(*(q * (.53, .56, .48) + (0, .08, -.04))) @ aim(q + r.normal(0, .15, 3)) @ R(0, r.random() * 6) @ S(k)))
     return merge(P)
 @once
-def head(): return mesh([ball((0, 0, 0), (.5, .54, .44), GINGER, bump=.7), ball((.51, -.05, -.02), (.1, .14, .08), GINGER, bump=.6), ball((-.51, -.05, -.02), (.1, .14, .08), GINGER, bump=.6), ball((0, -.06, .47), (.1, .085, .1), '#dc8d57', k=.05, bump=.5), ball((.3, -.17, .32), (.1, .075, .05), '#e0664c', k=.03), ball((-.3, -.17, .32), (.1, .075, .05), '#e0664c', k=.03)], .025, .02)
+def head(): return mesh([ball((0, 0, 0), (.5, .54, .44), SHORT, bump=.7), ball((.51, -.05, -.02), (.1, .14, .08), SHORT, bump=.6), ball((-.51, -.05, -.02), (.1, .14, .08), SHORT, bump=.6), ball((0, -.06, .47), (.1, .085, .1), '#edb98a', k=.05, bump=.5), ball((.3, -.17, .32), (.1, .075, .05), '#ea9c84', k=.03), ball((-.3, -.17, .32), (.1, .075, .05), '#ea9c84', k=.03)], .025, .02)
 @once
 def torso():
-    P = [(mesh([ball((0, -.62, 0), (.5, .62, .33), '#7a4320', bump=.9), rod((-.36, -.3, 0), (.36, -.3, 0), .2, col='#7a4320', k=.15, bump=.9), rod((-.2, -1.1, 0), (-.2, -1.9, 0), .2, .18, col=SHIRT), rod((.2, -1.1, 0), (.2, -1.9, 0), .2, .18, col=SHIRT)], .035), T(0, 0, 0)), (mesh([ball((0, -.5, .16), (.17, .62, .22), SHIRT)], .03), T(0, 0, 0)), (mesh([rod((0, -.2, 0), (0, .15, 0), .17, col=GINGER)], .04), T(0, 0, 0))]
+    P = [(mesh([ball((0, -.62, 0), (.5, .62, .33), '#7a4320', bump=.9), rod((-.36, -.3, 0), (.36, -.3, 0), .2, col='#7a4320', k=.15, bump=.9), rod((-.2, -1.1, 0), (-.2, -1.9, 0), .2, .18, col=SHIRT), rod((.2, -1.1, 0), (.2, -1.9, 0), .2, .18, col=SHIRT)], .035), T(0, 0, 0)), (mesh([ball((0, -.5, .16), (.17, .62, .22), SHIRT)], .03), T(0, 0, 0)), (mesh([rod((0, -.2, 0), (0, .15, 0), .17, col=SHORT)], .04), T(0, 0, 0))]
     for i in range(9):
         u = i / 8
         for s in (-1, 1): P.append((bead(CREAM), T(s * (.13 + .17 * math.sin(u * 2.4) + .02 * (i % 2)), -.06 - u * .8, .32 + .07 * math.sin(u * 3)) @ R(i, i * 2) @ S(1.05)))
@@ -41,7 +41,7 @@ def torso():
     for s in (-1, 1): P.append((mesh([box((0, 0, 0), (.1, .1, .03), .03, '#633316')], .02), T(s * .33, -.82, .24) @ R(0, s * .5)))
     return merge(P)
 @once
-def mitt(): return mesh([ball((0, .1, 0), (.13, .15, .1), GINGER, bump=.6), rod((.07, .06, .03), (.17, .14, .06), .05, col=GINGER, k=.05), rod((-.07, .18, 0), (-.08, .26, .02), .05, col=GINGER, k=.05), rod((0, .2, 0), (0, .29, .02), .052, col=GINGER, k=.05), rod((.07, .18, 0), (.08, .25, .02), .048, col=GINGER, k=.05)], .02)
+def mitt(): return mesh([ball((0, .1, 0), (.13, .15, .1), SHORT, bump=.6), rod((.07, .06, .03), (.17, .14, .06), .05, col=SHORT, k=.05), rod((-.07, .18, 0), (-.08, .26, .02), .05, col=SHORT, k=.05), rod((0, .2, 0), (0, .29, .02), .052, col=SHORT, k=.05), rod((.07, .18, 0), (.08, .25, .02), .048, col=SHORT, k=.05)], .02)
 @once
 def cuff(): return merge([(bead(CREAM), T(math.cos(a) * .11, 0, math.sin(a) * .11) @ S(.62)) for a in np.arange(7) * .9])
 @once
