@@ -17,11 +17,11 @@ DATA = os.path.join(E.HERE, 'data', 'drops'); ER = 6371.0072; GRID = (640, 448, 
 RED, GOLD, BLUE = '#ff4660', '#ffbe26', '#2aaeff'
 # the title, then for each drop from the shortest way to the longest: the river that carries it, where it ends, its colour
 PLACES = {
-    'alps': ('3 raindrops.<br>1 mountain.', 'Switzerland', [('Po', 'ADRIATIC', RED), ('Rhine', 'NORTH SEA', GOLD), ('Danube', 'BLACK SEA', BLUE)], '3 raindrops, 3 seas'),
-    'montana': ('3 raindrops.<br>1 mountain.', 'Montana', [('Columbia', 'PACIFIC', RED), ('Nelson', 'HUDSON BAY', GOLD), ('Missouri', 'GULF OF MEXICO', BLUE)], 'same rain, 3 coasts'),
-    'bohemia': ('3 raindrops.<br>1 mountain.', 'the Czech border', [('Oder', 'BALTIC SEA', RED), ('Elbe', 'NORTH SEA', GOLD), ('Danube', 'BLACK SEA', BLUE)], '3 raindrops, 3 seas'),
+    'alps': ('3 raindrops.<br>1 mountain.', 'Switzerland', [('Po', 'ADRIATIC', RED), ('Rhine', 'NORTH SEA', GOLD), ('Danube', 'BLACK SEA', BLUE)], ''),
+    'montana': ('3 raindrops.<br>1 mountain.', 'Montana', [('Columbia', 'PACIFIC', RED), ('Nelson', 'HUDSON BAY', GOLD), ('Missouri', 'GULF OF MEXICO', BLUE)], ''),
+    'bohemia': ('3 raindrops.<br>1 mountain.', 'the Czech border', [('Oder', 'BALTIC SEA', RED), ('Elbe', 'NORTH SEA', GOLD), ('Danube', 'BLACK SEA', BLUE)], ''),
     'africa': ('3 raindrops.<br>1 hill.', 'Central Africa', [('Chari', 'LAKE CHAD', RED), ('Congo', 'ATLANTIC', GOLD), ('Nile', 'MEDITERRANEAN', BLUE)], 'one never reaches the sea'),
-    'pennsylvania': ('3 raindrops.<br>1 hill.', 'Pennsylvania', [('Susquehanna', 'CHESAPEAKE', RED), ('Genesee', 'ST. LAWRENCE', GOLD), ('Allegheny', 'GULF OF MEXICO', BLUE)], 'same hill, 3 coasts')}
+    'pennsylvania': ('3 raindrops.<br>1 hill.', 'Pennsylvania', [('Susquehanna', 'CHESAPEAKE', RED), ('Genesee', 'ST. LAWRENCE', GOLD), ('Allegheny', 'GULF OF MEXICO', BLUE)], '')}
 # HydroRIVERS stops where the tide takes over; the last stretch of these three, down the middle of the estuary to open water
 TIDE = {('montana', 0): [(46.21, -123.75), (46.25, -124.06)], ('bohemia', 0): [(53.72, 14.52), (53.84, 14.30), (53.93, 14.28)],
         ('bohemia', 1): [(53.60, 9.57), (53.72, 9.47), (53.83, 9.33), (53.88, 9.10), (53.87, 8.75), (53.97, 8.60)]}
@@ -78,11 +78,22 @@ def shoulder(c, a=.30, top=.50):
 WATER = [(-7000, '#04122e'), (-4000, '#08214a'), (-1500, '#0f3a6b'), (-200, '#1d6391'), (0, '#2b7ba3')]
 
 
+def lakes(to_px, n):
+    """Natural Earth's big lakes on an n[0] x n[1] picture, 0 to 1. to_px(lat, lon) -> x, y in pixels."""
+    import cv2, numpy as np
+    m = np.zeros((n[1], n[0]), np.uint8)
+    with open(os.path.join(DATA, 'lakes.json'), encoding='utf-8') as fh: L = json.load(fh)
+    for l in L:
+        q = [np.stack(to_px(*np.array(r).T), 1) for r in l['rings']]
+        if max(abs(r).max() for r in q) < 4 * n[0]: cv2.fillPoly(m, [np.round(r * 16).astype(np.int32) for r in q], 255, cv2.LINE_AA, 4)
+    return m.astype(np.float32) / 255
+
+
 def planet():
     """The whole Earth in the squares' own light and water, linear rgb, 3072 x 1536."""
     import cv2, numpy as np
     im = cv2.imread(os.path.join(DATA, 'globe.webp'))[..., ::-1].astype(np.float32) / 255; im = im ** 2.2; h, w = im.shape[:2]; z = cv2.resize(E.heights('world'), (w, h), interpolation=cv2.INTER_AREA)
-    land = np.clip((z + 3) / 6, 0, 1)[..., None]; g = im @ np.float32([.3, .59, .11]); im = np.clip(g[..., None] + (im - g[..., None]) * 1.18, 0, 1); im = .62 * (1 - np.exp(-im * 2.7)) + .010; b = np.pad(cv2.GaussianBlur(z, (0, 0), .8), 1, mode='edge'); sl = np.clip(1 + (b[2:, 2:] - b[:-2, :-2]) / 2600., .55, 1.35)[..., None]
+    lake = lakes(lambda la, lo: ((lo + 180) / 360 * w - .5, (90 - la) / 180 * h - .5), (w, h)); z = np.where(lake > .5, np.minimum(z, -200), z); land = (np.clip((z + 3) / 6, 0, 1) * (1 - lake))[..., None]; g = im @ np.float32([.3, .59, .11]); im = np.clip(g[..., None] + (im - g[..., None]) * 1.18, 0, 1); im = .62 * (1 - np.exp(-im * 2.7)) + .010; b = np.pad(cv2.GaussianBlur(z, (0, 0), .8), 1, mode='edge'); sl = np.clip(1 + (b[2:, 2:] - b[:-2, :-2]) / 2600., .55, 1.35)[..., None]
     return shoulder((im * land * np.float32([1.12, .99, .85]) + E.ramp(z, WATER) * (1 - land) * np.float32([.95, .95, .95])) * sl).astype(np.float32)
 
 
@@ -94,16 +105,17 @@ def ground(name, R, cols, work):
         z = cv2.imread(P('%d.jp2' % j), cv2.IMREAD_UNCHANGED)
         if z is None: print('not rendered: no ground for', name); raise SystemExit(3)
         Z.append(z.astype(np.float32) - E.OFF)
-    world = planet(); pics = [None] * 4; edge = lambda n: np.clip((1 - np.abs(np.linspace(-1, 1, n))) / .10, 0, 1)
+    world = planet(); pics = [None] * 4; lakes_ = [None] * 4; edge = lambda n: np.clip((1 - np.abs(np.linspace(-1, 1, n))) / .10, 0, 1)
     def outer(j, n):
         g = ((np.arange(n) + .5) / n * 2 - 1) * L[j][2]; X, Y = np.meshgrid(g, -g); la, lo = inverse(X, Y, L[j][0], L[j][1]); x, y = forward(la, lo, *L[j + 1][:2]); h = L[j + 1][2]; return (x / h + 1) / 2, (1 - y / h) / 2
     for j in (3, 2, 1, 0):                                                          # from the outside in: the edge of a square runs into the one round it
         n = Z[j].shape[0]
         if j < 3: u, v = outer(j, n); e = np.minimum.outer(edge(n), edge(n)); e = e * e * (3 - 2 * e); Z[j] = Z[j] * e + bil(Z[j + 1], u, v) * (1 - e)
-        s = cv2.resize(Z[j], (900, 900), interpolation=cv2.INTER_AREA); sun, amb = E.bake(np.maximum(s, 0) + np.minimum(s, 0) * .35, 2 * L[j][2] / 900, BAKE[j], az=318, alt=30, sky=8); T = 2048
+        k = 900 if j else n; s = cv2.resize(Z[j], (k, k), interpolation=cv2.INTER_AREA); sun, amb = E.bake(np.maximum(s, 0) + np.minimum(s, 0) * .35, 2 * L[j][2] / k, BAKE[j], az=318, alt=30, sky=8); T = 2048
         p = cv2.imread(P('%d.webp' % j))[..., ::-1].astype(np.float32) / 255; p = cv2.resize(p, (T, T), interpolation=cv2.INTER_AREA) ** 2.2; g = p @ np.float32([.3, .59, .11]); p = np.clip(g[..., None] + (p - g[..., None]) * 1.18, 0, 1); p = .62 * (1 - np.exp(-p * 2.7)) + .010      # lifted, with the snow held back
-        z = cv2.resize(Z[j], (T, T), interpolation=cv2.INTER_CUBIC); land = np.clip((z - (-6 if j > 1 else -400)) / 6, 0, 1)[..., None]; land = cv2.GaussianBlur(land, (0, 0), .8)[..., None]
-        water = E.ramp(z, WATER); p = p * land + water * (1 - land); sun, amb = (cv2.resize(q.astype(np.float32), (T, T), interpolation=cv2.INTER_CUBIC) for q in (sun, amb))
+        z = cv2.resize(Z[j], (T, T), interpolation=cv2.INTER_CUBIC); land = np.clip((z - (-6 if j > 1 else -400)) / 6, 0, 1)[..., None]; land = cv2.GaussianBlur(land, (0, 0), .8)
+        px = lambda la, lo: tuple((v / L[j][2] * s_ + 1) / 2 * T - .5 for v, s_ in zip(forward(la, lo, *L[j][:2]), (1, -1))); lake = lakes(px, (T, T)); lakes_[j] = lake; land = (land * (1 - lake))[..., None]
+        water = E.ramp(np.where(lake > 0, np.minimum(z, -600), z), WATER); p = p * land + water * (1 - land); sun, amb = (cv2.resize(q.astype(np.float32), (T, T), interpolation=cv2.INTER_CUBIC) for q in (sun, amb))
         c = p * (np.clip(sun, 0, 1.6)[..., None] * np.float32([1.16, .96, .72]) + np.clip(amb, 0, 1)[..., None] * np.float32([.22, .33, .55])); c = shoulder(c)
         if j < 3: u, v = outer(j, T); e = np.minimum.outer(edge(T), edge(T)); e = (e * e * (3 - 2 * e))[..., None]; c = c * e + bil(pics[j + 1], u, v) * (1 - e)
         else: g = ((np.arange(T) + .5) / T * 2 - 1) * L[3][2]; X, Y = np.meshgrid(g, -g); la, lo = inverse(X, Y, *L[3][:2]); lo = (lo + 180) % 360 - 180; q = cv2.remap(world, ((lo + 180) / 360 * world.shape[1] - .5).astype(np.float32), ((90 - la) / 180 * world.shape[0] - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); e = np.minimum.outer(edge(T), edge(T)); e = (e * e * (3 - 2 * e))[..., None]; c = c * e + q * (1 - e)
@@ -113,7 +125,7 @@ def ground(name, R, cols, work):
         la0, lo0, h = L[j]; z = Z[j]; n = z.shape[0]; gn = GRID[j]; t = np.linspace(-1, 1, gn); X, Y = np.meshgrid(t * h, -t * h); la, lo = inverse(X, Y, la0, lo0); m = bil(cv2.GaussianBlur(z, (0, 0), n / gn / 2.6), (X / h + 1) / 2, (1 - Y / h) / 2).astype(np.float32); meshes.append(m); b = F.at(la, lo)
         x, y = forward(la, lo, *L[j - 1][:2]) if j else (X * 0 + 9, Y * 0 + 9); q = L[j - 1][2] if j else 1; np.concatenate([b, (np.maximum(m, 0) / 1000)[..., None], (x / q)[..., None], (y / q)[..., None]], -1).astype('<f4').tofile(W('m%d.bin' % j)); files['m%d.bin' % j] = W('m%d.bin' % j)
         if j:
-            li = cv2.imread(P('%d_light.webp' % j), 0).astype(np.float32) / 255; who = cv2.imread(P('%d_which.png' % j), 0); wn = cv2.imread(P('%d_when.png' % j), 0); T = li.shape[0]; col = np.float32([[.10, .20, .30]] + [[v ** 2.2 for v in rgb(c)] for c in cols]); li = np.clip(li - .05, 0, 1) ** 1.25
+            li = cv2.imread(P('%d_light.webp' % j), 0).astype(np.float32) / 255; who = cv2.imread(P('%d_which.png' % j), 0); wn = cv2.imread(P('%d_when.png' % j), 0); T = li.shape[0]; col = np.float32([[.10, .20, .30]] + [[v ** 2.2 for v in rgb(c)] for c in cols]); li = np.clip(li - .05, 0, 1) ** 1.25 * (1 - cv2.resize(lakes_[j], (T, T), interpolation=cv2.INTER_AREA))      # HydroRIVERS runs its lines on through the lakes
             up = lambda a, k: cv2.resize(a, (T, T), interpolation=k); glow = np.clip(col[up(who, cv2.INTER_NEAREST)] * li[..., None] * 1.25, 0, 1); files['r%d.jpg' % j] = W('r%d.jpg' % j); E.write_rgb(files['r%d.jpg' % j], glow ** (1 / 2.2), 92)
             tint = np.stack([(who == k).astype(np.float32) for k in (1, 2, 3)], -1); tint = cv2.GaussianBlur(cv2.resize(tint, (1024, 1024), interpolation=cv2.INTER_LINEAR), (0, 0), 1.6); files['t%d.png' % j] = W('t%d.png' % j); cv2.imwrite(files['t%d.png' % j], (tint[..., ::-1] * 255).astype(np.uint8))
             files['w%d.png' % j] = W('w%d.png' % j); cv2.imwrite(files['w%d.png' % j], cv2.GaussianBlur(cv2.resize(wn, (1024, 1024), interpolation=cv2.INTER_LINEAR), (0, 0), 1.2))
@@ -210,9 +222,10 @@ def plan(song_dir, seed, t0, work):
         hx, hy = proj(n - 1, l['base'][-1]); wide = 17 * len(who[b][1]) + 14; hx = min(max(hx, 40 + wide), 1040 - wide); free = []
         for y0 in (hy + 40, hy - 108): free.append(sum(1 for m in lines for q_ in m['base'][::4] for X, Y in [proj(n - 1, q_)] if abs(X - hx) < wide + 8 and y0 - 6 < Y < y0 + 66) + (99 if y0 + 60 > 1200 else 0))
         ups.append(free[1] < free[0])
+    u = [F.at(*d['end']) + [0, ER, 0] for d in D]; far = max(ER * math.acos(min(1, float(a @ b) / ER / ER)) for a in u for b in u)      # as the crow flies between the two ends that lie farthest apart
     shown = int(round(float(EXA.max())))
     spec = dict(clock.spec(seed), mode='drops', page='drops.html', grid=GRID, levels=levels, fr=fr, when=R['when_max'], cols=cols, title=title, rows=[dict(river=w_[0], end=w_[1], km=round(d['km'] / 10.) * 10, scale=d['km'] / d['line_km'], L=d['line_km'], hit=h, up=bool(u)) for w_, d, h, u in zip(who, D, hits, ups)], land=stepf(1), rain=stepf(.62), out=n + 60, names=names, R=ER, basis=[[round(float(v), 9) for v in a] for a in (F.X, F.U, F.N)],
-                says=[[0, .95, 'falling on ' + where], [.95, 2.1, 'they land %d m apart' % (round(R['apart_m'] / 10.) * 10)], [2.1, 4.9, 'where does each one end up?'], [7.02, 8.01, last]], src='Copernicus DEM, HydroRIVERS (WWF), NOAA ETOPO 2022, Sentinel-2 cloudless by EOX. Heights x1.3 close up, x%d from space' % shown)
+                says=[[0, .95, 'falling on ' + where], [.95, 2.1, 'they land %d m apart' % (round(R['apart_m'] / 10.) * 10)], [2.1, 4.9, 'where does each one end up?'], [7.02, 8.01, last or '%d m apart became %s km' % (round(R['apart_m'] / 10.) * 10, format(int(round(far / 10.) * 10), ','))]], src='Copernicus DEM, HydroRIVERS (WWF), NOAA ETOPO 2022, Sentinel-2 cloudless by EOX. Heights x1.3 close up, x%d from space' % shown)
     return spec, files, clock, dict(place=place, apart=R['apart_m'], km=[d['km'] for d in D], ends=[d['end'] for d in D])
 
 

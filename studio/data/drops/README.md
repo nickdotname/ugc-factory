@@ -13,4 +13,5 @@ not in here, only pictures of it and three routes a place.
   COPERNICUS by the European Union and ESA; all rights reserved. Beyond, and the sea floor: NOAA NCEI ETOPO 2022 (public domain).
 - Pictures: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0;
   the 2016 mosaic only, later years are not free for commercial use. Changed here: resized, relit.
-- Towns: Natural Earth 1:10m (public domain).
+- Towns and big lakes (lakes.json, natural lakes over 700 km2, Lake Chad left out because its old outline is far bigger than its water): Natural Earth
+  1:10m (public domain).

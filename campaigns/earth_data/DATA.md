@@ -18,6 +18,7 @@ Everything drawn in these videos is real and taken fresh each morning by `studio
 | US states (style `duel`) | Natural Earth 1:50m admin-1 | public domain |
 | Rivers (style `drops`) | [HydroRIVERS v1.0](https://www.hydrosheds.org/products/hydrorivers) (HydroSHEDS, WWF) | free, commercial use included, with attribution (`studio/data/drops/README.md`); credited on screen. Not to be passed on as a data set: only pictures and routes made from it are in the repo |
 | Ground, 30 and 90 m (style `drops`) | [Copernicus DEM GLO-30 / GLO-90](https://registry.opendata.aws/copernicus-dem/) (DLR, Airbus, ESA) | free with attribution; credited on screen |
+| Big lakes, towns (style `drops`) | Natural Earth 1:10m lakes and populated places | public domain |
 | Pictures of the ground (style `drops`) | [Sentinel-2 cloudless 2016](https://s2maps.eu) by EOX | CC BY 4.0 (2016 only; later years are non-commercial); credited on screen |
 | Coastlines, land | [Natural Earth](https://www.naturalearthdata.com) 1:50m / 1:110m | public domain |
 
