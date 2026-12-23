@@ -1,22 +1,12 @@
 [
  {
-  "name": "dunes",
-  "song": "suspended",
-  "seed": 3,
-  "window": "40,68",
+  "name": "fruit",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
   "knobs": {
-   "sand": "apricot",
-   "scene": "dunes"
-  }
- },
- {
-  "name": "walk",
-  "song": "recess-rewind",
-  "seed": 8,
-  "window": "40,68",
-  "knobs": {
-   "day": "noon",
-   "scene": "walk"
+   "season": "summer",
+   "scene": "fruit"
   }
  }
 ]
