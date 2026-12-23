@@ -139,6 +139,23 @@
     "elf",
     "none"
    ]
+  },
+  "timing": {
+   "test": [
+    "blackout",
+    "band",
+    "catch"
+   ],
+   "palette": [
+    "aurora",
+    "crystal",
+    "night"
+   ],
+   "crowd": [
+    "round",
+    "robots",
+    "critters"
+   ]
   }
  },
  "nightly": [
@@ -3293,6 +3310,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s04_timing_850493.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "timing",
+   "seed": 850493,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "caption": "who stops playing",
+    "source": "stems",
+    "hits": [],
+    "final": 560,
+    "traps": [],
+    "levels": [
+     1.967,
+     7.869,
+     13.77
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "band",
+    "palette": "crystal",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3467,6 +3525,23 @@
     "santa",
     "elf",
     "none"
+   ]
+  },
+  "timing": {
+   "test": [
+    "blackout",
+    "band",
+    "catch"
+   ],
+   "palette": [
+    "aurora",
+    "crystal",
+    "night"
+   ],
+   "crowd": [
+    "round",
+    "robots",
+    "critters"
    ]
   }
  }
