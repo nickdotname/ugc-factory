@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22 (night): `gags` verse **vase** (Suspended 0:50): a Greek vase that comes alive as the camera goes round it, engine studio/gags_vase.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (23:31, Dylan: "yes and yes"): **live**: the banknote verse (Won't Be the Same Again) on @close__quarters and the L train (`held`) on nyc.daily.aesthetic, each posted once.
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.
 - 2026-12-22: **crowd games, second pass** (Dylan: more moving around): a real camera with a shot table per game, bigger dancing, several stories at once, a stage that listens to the stems. [[styles]]
