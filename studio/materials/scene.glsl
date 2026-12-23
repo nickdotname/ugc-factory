@@ -116,7 +116,7 @@ void main(){
   if(!hit){ oN=vec4(-rd,FAR+1.); oL=vec4(rd,0); oS=vec4(1,1,1,0); return; }
   { float id0=h.y; for(int i=0;i<2;i++){ vec3 q=map(ro+rd*t); if(q.x<.03){ t+=q.x*.9; h=q; } } }
   vec3 p=ro+rd*t, n=nrm(p,t), L=p; float id=h.y; int part=int(h.z+.5); float ex=0.;
-  if(part>=90) L=p+vec3(0,0,uS);
+  if(part>=90){ L=p+vec3(0,0,uS); vec3 an=abs(n); if(id<21.||id>=22.) L=an.y>max(an.x,an.z)?L.xzy:an.x>an.z?L.zyx:L; }      // a place is painted flat on whichever side of a thing faces us
 #ifdef PROPS
   else if(part>=80) L=propL(p,part-80);
 #endif
