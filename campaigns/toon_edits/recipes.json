@@ -231,6 +231,18 @@
     "plum",
     "cream"
    ]
+  },
+  "blocks": {
+   "palette": [
+    "chalk",
+    "forest",
+    "ink",
+    "paper"
+   ],
+   "wall": [
+    "left",
+    "right"
+   ]
   }
  },
  "nightly": [
@@ -6515,6 +6527,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s02_blocks_962053.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "blocks",
+   "seed": 962053,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 27.04,
+    "land": 16.07,
+    "clicks": [
+     3,
+     31,
+     314,
+     3141
+    ]
+   },
+   "knobs": {
+    "palette": "forest",
+    "wall": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -6848,6 +6897,18 @@
     "ink",
     "cream",
     "plum"
+   ]
+  },
+  "blocks": {
+   "palette": [
+    "chalk",
+    "forest",
+    "ink",
+    "paper"
+   ],
+   "wall": [
+    "left",
+    "right"
    ]
   }
  }
