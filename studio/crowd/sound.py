@@ -71,7 +71,7 @@ def cut(song, segs, t, tails=()):
     every hit keeps its front. tails: beats where what was sounding rings on in a room for a moment (a hush is a room gone quiet, not a dead file)."""
     out = np.zeros((song.n, 2)); takes = {}; ed = lambda b: int(round(t(b) * SR)); fo, fi = int(.006 * SR), int(.002 * SR)
     for a, b, name in segs:
-        y = takes.setdefault(name, song.state(name)); i, j = ed(a), min(song.n, ed(b)); e = np.ones(j - i); e[:fi] = np.linspace(0, 1, fi); e[-fo:] *= np.linspace(1, 0, fo); out[i:j] += y[i:j] * e[:, None]
+        y = takes.setdefault(name, song.state(name)); i, j = ed(a), min(song.n, ed(b)); seg = y[i:j]; e = np.ones(j - i); e[:fi] = np.linspace(0, 1, fi); e[-fo:] *= np.linspace(1, 0, fo); out[i:j] += (song.to(seg.copy(), -17) if name == 'leak' else seg) * e[:, None]      # each freeze's leak at one level, whatever the bar was doing
     rng = np.random.default_rng(5); n = int(1.1 * SR); q = np.arange(n) / SR; ir = rng.normal(0, 1, (n, 2)) * (np.exp(-q * 6.2) * np.minimum(1, q / .008))[:, None]; ir = band(ir, 'band', [250, 5200], 2); ir /= np.sqrt((ir ** 2).sum(0))
     for b in tails:
         i = ed(b); src = out[max(0, i - int(.5 * SR)):i]; wet = np.stack([sg.fftconvolve(src[:, c], ir[:, c]) for c in (0, 1)], 1)[len(src):]; m = min(len(wet), song.n - i); w = wet[:m] * .34; w[:200] *= np.linspace(0, 1, 200)[:, None]; w[-2000:] *= np.linspace(1, 0, 2000)[:, None]; out[i:i + m] += w

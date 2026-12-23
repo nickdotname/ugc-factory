@@ -28,7 +28,7 @@ W, H, FPS, NB = 1080, 1920, 30, 48
 v3 = lambda *a: np.array(a, float)
 # two lights (linear), their edges on people, the sky's top and foot
 PALETTES = {'duo': (v3(1, .085, .016), v3(.008, .22, 1), v3(1, .50, .24), v3(.42, .78, 1), v3(.008, .004, .026), v3(.050, .012, .075)),
-            'saffron': (v3(1, .36, .010), v3(.20, .035, .95), v3(1, .80, .35), v3(.72, .55, 1), v3(.012, .003, .030), v3(.060, .012, .070)),
+            'saffron': (v3(1, .25, .006), v3(.20, .035, .95), v3(1, .74, .34), v3(.72, .55, 1), v3(.012, .003, .030), v3(.060, .012, .070)),
             'absinthe': (v3(.34, .92, .03), v3(1, .022, .30), v3(.86, 1, .45), v3(1, .55, .72), v3(.003, .012, .022), v3(.020, .020, .070)),
             'lagoon': (v3(.0, .66, .46), v3(1, .16, .05), v3(.55, 1, .85), v3(1, .66, .40), v3(.004, .008, .026), v3(.040, .014, .060))}
 VENUES = ['hills', 'roofs', 'school', 'tents']
@@ -262,7 +262,7 @@ class Show:
         joints, WL, loc = PP.limbs(c, pose, J); s = sm(-.35, .35, c.x)[:, None] if g == 'side' else (c.x > 0)[:, None].astype(float); hue = hL * (1 - s) + hR * s; edge = eL * (1 - s) + eR * s; lev = la * (1 - s[:, 0]) + lb * s[:, 0]
         if g == 'wave' and b < DROP and b >= 4: e = np.minimum(1, self.e)[:, None]; hue = self.B * (1 - e) + self.A * e; edge = self.rB * (1 - e) + self.rA * e; lev = .42 + .75 * e[:, 0]
         lev = np.maximum(lev, self.lift); near = np.clip((c.z - 3.1) / 3.8, .07, 1); fill = (hue * .95 + .05) * (lev * .84 * near)[:, None] + v3(.010, .012, .036); rim = edge * (lev * 1.55)[:, None] + v3(.030, .040, .10)
-        fill *= np.minimum(1, .30 / (hue @ v3(.3, .55, .15) + .05))[:, None] ** .5 if hue.ndim > 1 else 1
+        fill *= np.minimum(1, .30 / (hue @ v3(.3, .55, .15) + .05))[:, None] ** .35 if hue.ndim > 1 else 1
         lf = self.lift[:, None] * (1 - np.minimum(1, (la + lb) / 2)); fill += lf * v3(.42, .40, .40); rim += lf * .25
         caps, dep = S.capsules(c, joints, WL, loc, self.cam, fill, rim, (540, sy)); extra = self.props(b, joints, fill, rim); pl, sp = S.pile(c, caps, dep, extra); rows = []
         for q, (a, m) in enumerate(sp):
