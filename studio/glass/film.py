@@ -151,10 +151,10 @@ def s_cards(g, t):
     with g.at(500, 640, 0, 1.): C.torso(g, t, bottom=900)
     with g.at(500 + no, 600, no * .4, 1.): C.head(g, t, 'flat' if t < d else 'yell', SUNG(t), (-no / 17, .1), 1., .15, visor=1.)
     C.arm(g, (210, 1010), lerp2((120, 1210), (70, 900), th), lerp2((380, 1160), (150, 640), th), lerp(60, -20, th), 72, 1.05); C.arm(g, (790, 1010), lerp2((880, 1210), (930, 900), th), lerp2((620, 1160), (850, 640), th), lerp(-60, 20, th), 72, 1.05); cards(0, 9)
-    g.line([('I', at('I', 2)), w("AIN'T", 2)], 500, 320, 124, CREAM, out=at('WITH') - .1); g.word('DEALING', 500, 1290, fit('DEALING', 850), d, GOLD, out=a_ - .16); g.line([w('WITH'), w('ALL')], 500, 330, 140, CREAM)
-    if t > a_ - .14:                                                # all that
+    g.line([('I', at('I', 2)), w("AIN'T", 2)], 500, 320, 124, CREAM, out=at('WITH') - .1); g.word('DEALING', 500, 1290, fit('DEALING', 850), d, GOLD, out=a_ - .24); g.line([w('WITH'), w('ALL')], 500, 330, 140, CREAM)
+    if t > a_ - .22:                                                # all that
         for i in range(26):
-            v = t - a_ + .14 - h1(i, 3) * .10; y = min(1480 - (i // 5) * 120, 5600 * v * v - 200) if v > 0 else -500
+            v = t - a_ + .22 - h1(i, 3) * .10; y = min(1480 - (i // 5) * 120, 5600 * v * v - 200) if v > 0 else -500
             with g.at(80 + (i % 5) * 210 + 60 * h1(i, 5), y, 60 * h1(i, 6) - 30, 1.15): C.card(g, 210, i % 4, (RUBY, NAVY)[i % 2], i)
         g.word('THAT', 500, 1240, fit('THAT', 800), a_, GOLD)
 def lerp2(p, q, u): return lerp(p[0], q[0], u), lerp(p[1], q[1], u)
@@ -318,7 +318,7 @@ def st(slot, t, a, b, z0, z1, x0=0., x1=0., y0=0., y1=0., yaw0=0., yaw1=0., rol0
 EY = ((EYE_AT[0] - 500) / 1000, (1500 - EYE_AT[1]) / 1000)
 def cam(t):
     S = [(-9, 0, lambda: st(0, t, 0, .8, 1.70, 1.52, rol0=0, rol1=1.2)), (.80, .30, lambda: st(0, t, .8, 3.3, 1.92, 1.62, -.05, .06, .0, .0, 3, -3, -2, 2)), (3.34, .42, lambda: st(1, t, 3.4, 5.4, 1.86, 1.50, -.03, .02, .0, .03, -3, 2, -5, 3)), (5.28, .36, lambda: st(2, t, 5.3, 7., 1.84, 1.60, -.05, .03, .02, -.02, 4, -2, 3, -3)),
-         (6.96, .16, lambda: st(2, t, 7., 8.9, 1.98, 1.66, .05, -.03, 0, 0, -4, 3, -2, 2)), (8.80, .40, lambda: st(3, t, 8.9, 10.5, 1.90, 1.62, .06, -.02, 0, 0, 5, 0, 4, 0))]
+         (6.96, .16, lambda: st(2, t, 7., 8.9, 1.98, 1.66, .05, -.03, 0, 0, -4, 3, -2, 2)), (8.95, .28, lambda: st(3, t, 8.9, 10.5, 1.90, 1.62, .06, -.02, 0, 0, 5, 0, 4, 0))]
     if t < 10.76:
         p = S[0][2]()
         for a, d, f in S[1:]:
