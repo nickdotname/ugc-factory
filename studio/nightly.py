@@ -220,6 +220,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
 VISUAL['under'] = 'under_video.py'; VISUAL['people'] = 'people_video.py'      # earth.data.live in 3D (2026-12-22): earthquakes at their true depth; where half of a country lives
 VISUAL['insides'] = 'insides_video.py'; WHOLE |= {'insides'}      # retro.vibes.arcade (2026-12-22, paused until Dylan has seen the sample): why the aliens speed up, on a machine of our own with its front open
+VISUAL['jump'] = 'jump_video.py'     # retro.vibes.arcade, 2026-12-23: an original game where every jump is ten times as high as the last (animkit/skills/jump)
 VISUAL['corner'] = 'corner_video.py'; VISUAL['claw'] = 'claw_video.py'      # 2026-12-22 (studio/suspense_video.py): will it hit the corner (nostalgia) / will it hold on (retro arcade)
 VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}      # nyc.daily.aesthetic (2026-12-22, paused until Dylan has seen the sample): a whole subway line in 20 seconds, held at one stop with the song
 VISUAL['nycdata'] = 'nycdata_video.py'      # nyc.daily.aesthetic (2026-12-22): the city's own records as towers on a night map, or every subway train
@@ -831,6 +832,7 @@ OWN_CREDIT = {'drops', 'spots', 'paper', 'seek', 'unsent_her', 'unsent_him', 'un
 # `credit` knob, studio/credit.py), and the caption and first comment always do.
 OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost', 'glitch', 'sides'}      # glitch and sides 2026-12-22: over the melt, and over "did the dog stop?", the question the whole game ends on
 OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
+WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
