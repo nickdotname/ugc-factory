@@ -10,7 +10,8 @@ The picture is ray-marched in GLSL (studio/turn/*.glsl through studio/gl.py, no 
 picture (soft edges, motion blur), then depth of field, glow, one colour, grain, captions at 1080 x 1920. The camera is one unbroken move per film
 (studio/turn/<script>.py). The voice: studio/turn/reads (Kokoro, made by studio/turn_read.py); voice.book asks for the paid one first.
 
-Knobs: script (SUBJECT). The page is CQ_CAMPAIGN when it is set; a script belongs to one page. Exits 3 when the page has no drawn script."""
+Knob: script (SUBJECT). A script belongs to one page: the target's `dice:` in nightly.yaml names it. Exits 3 when it is not drawn, and on a song with
+no place where the level jumps by 5 dB and stays (drop_of)."""
 import importlib, json, os, random, re, shutil, subprocess, sys, tempfile
 import numpy as np, cv2
 
@@ -148,11 +149,11 @@ class Words:
 def drop_of(song_dir, tail, seed=0):
     """Where in the song it should come in: the bar line with the biggest rise in level that then stays up for `tail` seconds."""
     with open(os.path.join(song_dir, 'song.json')) as f: s = json.load(f)
-    y = pcm(os.path.join(song_dir, 'master.ogg')); n = int(.02 * SR); e = np.sqrt((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-9); db = 20 * np.log10(e); lv = lambda a, b: float(np.median(db[max(0, int(a / .02)):max(1, int(b / .02))])); best = []
+    y = pcm(os.path.join(song_dir, 'master.ogg')); n = int(.02 * SR); e = np.sqrt((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-9); db = 20 * np.log10(e); lv = lambda a, b: float(np.median(db[max(0, int(a / .02)):max(1, int(b / .02))])); rms = lambda a, b: 10 * np.log10(float(np.mean(y[int(max(a, 0) * SR):int(b * SR)] ** 2)) + 1e-9); best = []
     for b in s.get('beat_times') or []:
         if b < 3 or b + tail > len(y) / SR - 1: continue
-        rise = min(lv(b, b + 2) - lv(b - 2, b), 14) + .5 * (lv(b, b + tail) - np.percentile(db, 60)); k = int(b / .02); jump = db[k:k + 5].max() - db[max(0, k - 12):max(1, k - 2)].max(); best.append((rise + .5 * min(jump, 10), b, lv(b, b + 4) - lv(b - 2, b)))
-    best = [x for x in best if x[2] >= 4.0]                       # a song that only carries on is not a way back
+        rise = min(lv(b, b + 2) - lv(b - 2, b), 14) + .5 * (lv(b, b + tail) - np.percentile(db, 60)); k = int(b / .02); jump = db[k:k + 5].max() - db[max(0, k - 12):max(1, k - 2)].max(); best.append((rise + .5 * min(jump, 10), b, rms(b, b + 3) - rms(b - 1.6, b - .05)))
+    best = [x for x in best if x[2] >= 5.0]                       # a song that only carries on is not a way back
     return max(best)[1] if best else None
 
 
@@ -218,11 +219,10 @@ def sound(R, film, song_dir, drop, out, tmp):
 
 
 def main():
-    a = sys.argv[1:]; song_dir, seed, out = a[0], int(a[1]), os.path.abspath(a[2]); rng = random.Random(seed * 7919 + 211); camp = os.environ.get('CQ_CAMPAIGN')
-    ids = SC.of_page(camp) if camp and SC.of_page(camp) else ([] if camp else SC.DRAWN); forced = json.loads(os.environ.get('CQ_KNOBS') or '{}').get('script')
-    if forced in SC.DRAWN and forced not in ids: ids = ids + [forced]
-    if not ids: print('skip: no drawn script for %s' % camp); sys.exit(3)
-    sid = K.pick('script', ids, rng); S = SC.S[sid]; tmp = tempfile.mkdtemp(prefix='turn-'); R = Reading(sid, tmp); film = importlib.import_module('turn.' + S['look']).Film(R); caps = R.captions(); scr, words = Screen(film, S['tint']), Words(caps, getattr(film, 'cap_y', 1290))
+    a = sys.argv[1:]; song_dir, seed, out = a[0], int(a[1]), os.path.abspath(a[2]); rng = random.Random(seed * 7919 + 211); mine = K.DICE.get('script') or {}
+    ids = [x for x in SC.DRAWN if mine.get(x, 0 if mine else 1) > 0]      # the target's `dice:` says which scripts are this page's; only those go on its menu
+    if not ids: print('skip: none of these scripts is drawn: %s' % sorted(mine)); sys.exit(3)
+    sid = K.pick('script', ids, rng); K.CHOSEN['voice'] = 'on'; S = SC.S[sid]; tmp = tempfile.mkdtemp(prefix='turn-'); R = Reading(sid, tmp); film = importlib.import_module('turn.' + S['look']).Film(R); caps = R.captions(); scr, words = Screen(film, S['tint']), Words(caps, getattr(film, 'cap_y', 1290))
     with open(os.path.join(song_dir, 'song.json')) as f: song = json.load(f)
     credit = '♪ %s / %s' % (song['title'].lower(), song.get('artist', 'Close Quarters').lower()); slow = getattr(film, 'note', None)
 
