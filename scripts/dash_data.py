@@ -52,6 +52,7 @@ WHAT.update(gags=['verse'], lyricmat=['verse', 'mat'], clones=['ask', 'palette']
 WHAT.update(bandworlds=['opens', 'walk'])      # 2026-12-23, studio/bandworlds_video.py
 WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_video.py
 WHAT.update(turn=['script'])   # 2026-12-23, studio/turn_video.py
+WHAT.update(medium=['scene'])   # 2026-12-23, studio/medium_video.py
 WHAT.update(doubling=['question', 'take', 'look'])   # 2026-12-22, studio/doubling_video.py
 WHAT.update(freeze=['form', 'change', 'palette'])   # 2026-12-23, studio/freeze_video.py
 WHAT.update(burst=['balls', 'palette', 'run'])   # 2026-12-23, studio/burst_video.py
@@ -265,6 +266,7 @@ def main(out):
                 if not pid: continue
                 r = row(pid); r['account'] = acc; fill(r, e, e.get('creative'), e.get('hook'))
                 r['caption'] = r['caption'] or (e.get('caption') or '')
+                if pid in (e.get('trial_post_ids') or ()): r['trial'] = True              # sent through Buffer as a trial reel
         q = load(os.path.join(cdir, 'queue.json'), {})
         for it in (q.get('items') if isinstance(q, dict) else q) or []:
             if not isinstance(it, dict): continue

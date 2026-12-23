@@ -8,9 +8,8 @@ from .kit import bayer, clamp, ell, line, person, poly, rect, text
 K, G, R, Y = (0, 0, 0), (60, 214, 78), (238, 66, 50), (255, 236, 84)
 W, H = 180, 320
 # (beat it starts, who, words, beats it takes)
-SAY = [(-2, 'g', 'YOU ARE IN THE KITCHEN.', .1), (-1, 'g', 'YOU ARE NOT HUNGRY.', .1), (.4, 'p', 'OPEN FRIDGE', 1.4), (2, 'g', 'YOU SEE MUSTARD', .7), (2.8, 'g', 'AND ONE LEMON.', .7), (4.6, 'p', 'CLOSE FRIDGE', 1.1), (6.4, 'p', 'OPEN FRIDGE', 1.3), (8, 'g', 'SAME LEMON.', .7),
-       (10.4, 'p', 'CLOSE FRIDGE', 1), (12, 'p', 'OPEN FRIDGE', 1.2), (14, 'g', 'IT HAS BEEN 9 SECONDS.', 1.2), (16.5, 'p', 'CLOSE FRIDGE', .9), (17.8, 'p', 'OPEN FRIDGE', .9), (19, 'g', 'THE LEMON IS LOOKING', .9), (20, 'g', 'AT YOU.', .5),
-       (22, 'p', 'CLOSE CLOSE CLOSE', .8), (23.8, 'p', 'OPEN FRIDGE', 1), (25, 'g', 'NO.', .1), (26.8, 'p', 'OPEN FRIDGE PLEASE', 1.6), (29, 'g', 'WHAT ARE YOU EVEN', .8), (30, 'g', 'LOOKING FOR?', .7), (32.6, 'p', "I DON'T KNOW", 2.2), (36, 'g', 'IT IS NOT IN HERE.', 1.2), (39, 'p', 'OPEN FREEZER', 1.4), (41, 'g', 'ANOTHER LEMON.', .8)]
+SAY = [(-2, 'g', 'YOU ARE IN THE KITCHEN.', .1), (-1, 'g', 'YOU ARE NOT HUNGRY.', .1), (.4, 'p', 'OPEN FRIDGE', 1.4), (2, 'g', 'ONE LEMON.', .7), (6.2, 'p', 'OPEN FRIDGE', 1.4), (8, 'g', 'SAME LEMON.', .7), (12, 'p', 'OPEN FRIDGE', 1.3), (14, 'g', 'IT HAS BEEN 9 SECONDS.', 1.2),
+       (17.6, 'p', 'OPEN FRIDGE', 1.1), (19, 'g', 'THE LEMON SEES YOU.', 1.), (23.4, 'p', 'OPEN FRIDGE', 1.2), (25, 'g', 'NO.', .1), (27, 'p', 'PLEASE', 1.4), (29, 'g', 'WHAT DO YOU WANT?', 1.2), (32.6, 'p', "I DON'T KNOW", 2.2), (36, 'g', 'IT IS NOT IN HERE.', 1.2), (39, 'p', 'OPEN FREEZER', 1.4), (41, 'g', 'ANOTHER LEMON.', .8)]
 SHOT = [(0, 'room'), (2, 'in'), (5.8, 'room'), (8, 'in'), (11.5, 'room'), (14, 'in'), (17.4, 'room'), (19, 'close'), (22.8, 'room'), (25, 'face'), (32.4, 'him'), (36, 'face'), (39, 'room'), (41, 'ice')]
 
 
@@ -24,7 +23,6 @@ def tone(c, m, a, b, k): t = bayer(W, H) < k; c[m & t] = b; c[m & ~t] = a
 
 class Game:
     W, H, TICKS, FADE = W, H, 44, 0
-    MIN_BEAT = .42                                                    # it has to be read: not to the three fastest songs
     CAPTION = 'opening the fridge again'
     SFX = [('key', s + d * k / len(t), .5) for s, w, t, d in SAY if w == 'p' and s > 0 for k in range(len(t))] + [('pick', b, .7) for b in (2, 8, 14)] + [('bump', b, .7) for b in (5.8, 11.5, 17.4, 22.8)] + [('no', 25, 1.), ('no', 19, .5), ('lose', 36.4, .7), ('win', 41, .8)]
 
@@ -36,10 +34,10 @@ class Game:
         if b - k < .5 and b > .5: h = int(148 * clamp((b - k) * 2.6)); rect(c, 0, h, W, 148 - h, K)                    # the machine paints a new picture from the top
         # the words
         rect(c, 0, 146, W, 174, Y); rect(c, 0, 146, W, 13, K); n = sum(1 for s, w, *_ in SAY if w == 'p' and s <= b); text(c, 'SCORE 0 OF 500', 12, 149, Y); text(c, 'TURN %d' % (n + 41), 155, 149, G, align='r')
-        log = [v for v in self.say if v[0] <= b][-7:]
+        log = [v for v in self.say if v[0] <= b][-5:]
         for j, (s, who, t, d) in enumerate(log):
-            y = 164 + j * 11; m = int(clamp((b - s) / d) * len(t) + .001); red = t in ('NO.',)
-            if who == 'p': rect(c, 0, y - 2, W, 11, R); text(c, '>', 12, y, Y); text(c, t[:m], 22, y, Y)
+            y = 165 + j * 15; m = int(clamp((b - s) / d) * len(t) + .001); red = t in ('NO.',)
+            if who == 'p': rect(c, 0, y - 4, W, 15, R); text(c, '>', 12, y, Y); text(c, t[:m], 22, y, Y)
             else: text(c, t[:m], 12, y, R if red else K, 1)
             if j == len(log) - 1 and int(b * 4) % 2 == 0: rect(c, (22 if who == 'p' else 12) + m * 6, y - (1 if who == 'p' else 0), 5, 8, Y if who == 'p' else K)
         text(c, kit.credit(self.credit, 27, b), 83, 243, K, align='c'); self.keys(c, b)

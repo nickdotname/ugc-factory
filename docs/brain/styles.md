@@ -1388,6 +1388,19 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - A script belongs to a page (`dice: {script: ...}`), and is one video: `REPEAT_DAYS` keeps it off for 60 days. The other six scripts are written, not drawn; none is for the notes pages.
 - To add one: the fact and its source first, read it out loud, then a film module with `shots`, `sfx`, `frame(t)`. Look at `--frames auto` before a full render; `--sound` writes only the mix.
 
+## medium: a trip in another material every time (2026-12-23, paused on psychedelic.station)
+`studio/medium_video.py`, one module and shader per world in `studio/media/`. Knob `scene` is the subject, so the page never shows the same world twice inside three nights; each world has a second knob for its palette.
+- **Why**: Dylan, 2026-12-23: the page's videos "all just feel the same" (two dolls, one living room, one rainbow tunnel, or purple on black). What is watched most in this corner turns ordinary daylight things into other things: a backyard clip where a finger becomes a log and the house a plank, 23.8M views; a green field that breathes, 4.7M (yahoo and ladbible, 2023). One place, one idea, real light.
+- **Shape**: `Drop` (spheres/drop.py): one line on frame 0, about 9 s of it getting stranger, the turn on the bar line where the song lifts most, one more line, the last frames run into the first. About 13 to 15 s.
+- `oil` (orange, moss, cream): two immiscible oils between glasses, Cahn-Hilliard with Darcy flow, pressed on the beat; they gather into an eye that looks round and blinks.
+- `fruit` (daylight, four colours): one unbroken dive through a pore into the next season, three deep, then all the way back out. A ray that enters the pore goes on in the next world at (D0+E)/E times the scale, which is why nothing jumps.
+- `ink` (milk, black, one warm ink): real drops, then a city simulated until it is a cloud and played backwards, so the ink gathers; it sways, lies mirrored, and lets go.
+- `kitchen` (pale 1970s): the wallpaper is a surface that breathes; on the drop its flowers get down and walk on the beat.
+- `dunes` (noon, sand and one sky): the desert is a blanket (`sheet.c`, position based dynamics) over a body that breathes and turns over; a caravan of sprites holds on.
+- `walk` (garden street): seven things that turn into the next one by blending distance fields; on the drop you stop and they hop on without you.
+- **Add a world**: a `World` in `studio/media/<name>.py` (`SAY`, `INK`, `plan`, `step` for a simulation, `look(t)` for the uniforms), a `.glsl` with `main`, its name in `MEDIA`, `captions/medium-<name>.txt`, a keywords line. A distance that comes from a bounding ball must set `gFar`, or it draws false half shadows.
+- Look first: `CQ_DRAFT=.3` draws stills in seconds. Samples: push `studio/media/try.json` to `psy-media-try`; results land on `medium-out`.
+
 ## tale: stories that each have their own world (2026-12-23, paused on psychedelic.station)
 `studio/tale_video.py`; words, casts and silences `studio/tale/scripts.py`; one module a story (`studio/tale/<story>.py`), the drawing table `studio/tale/kit.py` (cairo shapes, numpy / OpenCV media: no browser, no Blender); readings `studio/tale/reads`. Why: Dylan, 12-23, "they kind of all just feel the same": the old trips share dolls, room, popup and rainbow phase.
 
@@ -1414,7 +1427,7 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Voices**: ElevenLabs v4, one cast a story, bought ONCE on a runner by `studio/tale/read.py` and kept in the repo; nothing is bought at night. `--free` reads with Kokoro what the day's limit stops (`engine` in the json says which); a later run without `--free` replaces only those.
 - **New story**: lines in `scripts.py`, a module with `Film(R, beats, credit, seed)` (`rate`, `dur`, `hit`, `sfx`, `draw(t)`), `captions/tale-<story>.txt`, a new medium AND a new palette. `CQ_KNOBS='{"story":"aisle"}' python studio/tale_video.py studio/songs/talk 5 /tmp/s.png --frames auto`.
 
-## carts: six games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
+## carts: twelve games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
 `studio/carts_video.py`, one file a game in `studio/carts/` on the shared `kit.py` (the song's beats as a clock, pixels, letters, little people, chip sounds). Why: 12 of the page's last 21 posts were the same two scenes, nearly all purple or brown. Here every video is another machine: size, palette, letters, HUD, camera and joke.
 | `play` | machine | palette | what happens |
 |---|---|---|---|
@@ -1424,7 +1437,14 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 | `sand` | 16-bit side-scroller, 270 x 480 | turquoise, coral, cream, full sun | hot sand, other people's things as stepping stones, the sea, the sandals. Red (Dylan) plays |
 | `lane` | isometric city builder, 360 x 640 | grass green, brick, asphalt | one more lane until one man is left, and he drives |
 | `hold` | electric pinball table, 540 x 960 | cream and red | on hold: caller 19 to 1, a human, "can you hold?" |
-- 40-44 beats (15-29 s by the song's tempo; under 0.345 s a beat it counts every second one), from a beat of the song; exits 3 where the song ends first, and `fridge` (much to read) on the three fastest songs. Something happens on every beat: a hop, a hit, a lane.
-- `park` and `hold` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
-- `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so six nights use them up: **a new game is a new file**, its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
+| `reply` | one-colour war-room terminal, 540 x 960 | amber on near-black | one email to 300 people; a real chain of reply-alls; the server dies; "is there still cake?" |
+| `heat` | stealth game from above, 360 x 640 | ice blue to red, snow outside | 62 degrees; the floor is a heat simulation; do not wake dad; the dog wins |
+| `bill` | 8-bit role-playing battle, 135 x 240 | salmon, black boxes, paper | dinner for five; the receipt prints itself longer (its sums are right); one of them pays |
+| `store` | first-person maze, 270 x 480 | cream, birch, pink, teal | one lamp; every arrow is right; the same sofa, and the man who lives on it; 17 things, no lamp |
+| `trip` | pocket game with printed glass, shapes on or off, 270 x 480 | pastel print, black shapes | 14 bags, three floors, one trip; the keys have been in the car since frame 0 |
+| `halls` | one-on-one fighting game, 360 x 640 | mint, orange carpet | two people step the same way, x 20; both take the stairs. The duo |
+- 40-44 beats (15-29 s by the song's tempo; under 0.345 s a beat it counts every second one), from a beat of the song; exits 3 where the song ends first, and `bill` (much to read) on the three fastest songs. Something happens on every beat: a hop, a hit, a lane.
+- `park`, `hold` and `trip` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
+- `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so twelve nights use them up: **a new game is a new file** (the sequel to `lane`: [[backlog]]), its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
 - Words sit in x 60-930, y 250-1500; the sound is the song with the game's bleeps ~15 dB under it.
+- Never mux with `-shortest`: the sound ends a hair early and took up to 4 closing frames, which is the loop. Measure flicker on the finished file: `store`'s walls had to be softened, dark signs going past close up changed large areas up to 7 times a second.

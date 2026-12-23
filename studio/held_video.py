@@ -10,7 +10,7 @@ order, spaced by the real weekday timetable (the median of the L's 245 weekday t
 is held: the song stops dead, the clock does not. The clock passes zero, the platform sign counts up, a pigeon walks past the train, and then the
 train and the song go on from the exact place they stopped. The last stop is the word "train" in the song's own line, "hop off the L train".
 
-The song's grid is measured here, not read from song.json: its beat_times (119 BPM, "tracked", R .16) are wrong. The drums sit on 90.00 BPM
+The song's grid is measured here, not read from song.json (which said 119 BPM until 2026-12-23; it now agrees). The drums sit on 90.00 BPM
 with the first beat at .119 s, the whole song long (473 onsets; coherence .82 to .98 at the sixteenth in every 12 s stretch but two).
 """
 import json, math, os, random, shutil, subprocess, sys, tempfile
