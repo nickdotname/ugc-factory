@@ -54,8 +54,10 @@ def wash(items, t, t0, c, speed, order=1e5):
 
 # ------------------------------------------------------------------ 1: the meadow
 SKY = ['#ffe98a', '#ffc94f', '#ff9d3f', '#f8705a', '#e75a86', '#b657b0', '#6f5cc4', '#3f78cf', '#46a8cf', '#3b6fc0', '#2c4aa0']
-SUNC = V(0, 7.0, 45.)
 SUNR = 11.2
+
+
+def sunset(t): return V(0, 6.0 + 5.4 * (1 - smooth(-.6, 2.6, t)), 45.)                  # it goes down as his shadow stretches
 
 
 @functools.lru_cache(None)
@@ -73,13 +75,13 @@ def hill(x, z): return .16 * np.sin(x * .7 + z * .35) * smooth(1, 6, z) + .5 * n
 
 
 def meadow_cam(t):
-    a = smooth(2.75, 4.1, t); s = np.sin(t * .75); u = smooth(-1.4, 2.6, t)
-    p = mix(mix(V(.85, 2.05, -4.95), V(-.30, 2.45, -4.25), u), V(.22, 1.72, -2.55), a); l = mix(V(0, 1.42 + .1 * u, 0), V(.03, 1.18, 0), a); g = smooth(4.05, 5.0, t); p = mix(p, V(.0, 1.35, -1.5), g)
+    a = smooth(3.0, 4.1, t); s = np.sin(t * .75); u = smooth(-.55, 1.9, t); z = 1.5 * smooth(1.6, -1.6, t)                                    # close to him, up and back as his shadow grows, in again for the hug
+    p = mix(mix(V(.62, 1.25, z - 2.95), V(-.55, 2.66, -4.6), u), V(.22, 1.72, -2.62), a) + V(-.35, .10, 0) * smooth(1.9, 3.2, t); l = mix(mix(V(.20, 1.56, z), V(0, 1.70, 0), u), V(.03, 1.18, 0), a); g = smooth(4.05, 5.0, t); p = mix(p, V(.0, 1.35, -1.5), g)
     return Cam(p, l, 1300, roll=.03 * s - .05 * a)
 
 
 def meadow(t):
-    P = _meadow(); cam = meadow_cam(t); it = []; k = beat(t); fog = ('#ffb860', 14, 60, .55)
+    P = _meadow(); cam = meadow_cam(t); SUNC = sunset(t); it = []; k = beat(t); fog = ('#ffb860', 14, 60, .55)
     B = under(1); y = B.P[:, 1] / H; it.append(flat(B.but(T=V(1, .12, 0), C=ramp(['#5a78cf', '#d86a9a', '#ff9a4a', '#ffc65a', '#d8963a', '#b8663a', '#8a4a4a'], y), D=ramp(['#7a90dc', '#e87aa0', '#ffb45a', '#ffd67a', '#e8a84a', '#c8803a', '#a05a4a'], y)), 0))
     R, a, w, h, j = P['sky']; band = np.floor(R / 3.1); dir_ = np.where(band % 2 > 0, 1, -1); a = a + t * dir_ * .30 * (14 / (R + 4)) + .06 * np.sin(R * .5 - t * 2); rr = R + .8 * np.sin(a * 5 + band * 2 + t * 1.1); x = np.clip((R - SUNR * .9) / 46, 0, 1)
     S = Heap(len(R), P=SUNC + np.stack([np.cos(a) * rr * 1.03, np.sin(a) * rr, h * .5], 1), T=np.stack([-np.sin(a) * dir_, np.cos(a) * dir_, 0 * a], 1), L=(3.0 + 3.6 * x) * w, B=(.72 + .8 * x) * w, h=h, K=.16 * -dir_, C=ramp(SKY, x + .035 * j + .035 * np.sin(band * 1.9)), D=ramp(SKY, x - .07 + .07 * j)); it.append(lay(slide(S.take(S.P[:, 1] > -1.5), t, .42, .9), cam, 1))
@@ -104,15 +106,15 @@ def meadow(t):
         it.append(lay(Heap(150, P=np.stack([xx, hill(xx, zz) + .03, zz], 1), T=V(.05, 0, -1), N=V(0, 1, 0), L=1.3 * s, B=.22 * s, C=ramp(['#4a2a7a', '#6a3a94', '#9a50a0'], g[:, 2]), D=rgb('#7a48a8'), h=g[:, 3], q=.6), cam, 2, fog))
     # him, and the one who lies at his feet
     wk = smooth(1.75, 1.35, t); zd = 1.5 * smooth(1.6, -1.6, t); ph = t * 2 * np.pi / 1.091; step = [V(s * .12, max(0, np.sin(ph + (s > 0) * np.pi)) * .12 * wk, np.cos(ph + (s > 0) * np.pi) * .22 * wk) for s in (-1, 1)]; bob = abs(np.sin(ph)) * .035 * wk
-    hg = smooth(3.30, 3.85, t); op = smooth(2.30, 2.75, t); st = 1.12 + .26 * out((t - at('STRETCHED')) / .9) if t > at('STRETCHED') else 1.12; pal = ['#100b40', '#1c1462', '#2f2288', '#4c3ab0', '#8468d8']
+    hg = smooth(3.30, 3.85, t); op = smooth(2.30, 2.75, t); st = .62 + .10 * smooth(-.5, .9, t) + (.30 * back((t - at('STRETCHED')) / .7, 2.4) if t > at('STRETCHED') else 0.); pal = ['#100b40', '#1c1462', '#2f2288', '#4c3ab0', '#8468d8']
     G = lambda x, s_, y=.02: V(x, y, zd - .08 - s_ * st); go = 1 - .0 * hg; lt = (.1, .9, .5); o = []
     for i, (p, r) in enumerate((([G(-.13, 0), G(-.15, .4), G(-.10, .8)], [.09, .11, .13]), ([G(.13, 0), G(.15, .4), G(.10, .8)], [.09, .11, .13]), ([G(0, .72), G(0, 1.1), G(0, 1.42)], [.22, .27, .24]))): b = P['body'][i].at(p, r); o.append(b.but(P=b.P * V(1, .22, 1)))
     o.append(P['shead'].move(None, G(0, 1.72) + V(np.sin(t * 2.5) * .03, 0, 0))); sh = heap(o); it.append(lay(tint(sh, pal, lt, 31, .12, .16).but(q=.75), cam, 2))
     sw = np.sin(t * 5.76) * .05
     for i, s in enumerate((-1, 1)):
-        S0 = G(s * .24, 1.36, .05); rest = [S0, G(s * (.60 + sw), 1.06, .05), G(s * (.70 + sw), .70, .05)]; wide = [S0, G(s * .80, 1.42, .08), G(s * 1.26, 1.10 + .55 * np.sin(t * 9) * .05, .10)]; hug = [G(s * .30, 1.15, .05), V(s * .98, .92, -.62), V(-s * .10, (1.04 if s > 0 else .86) + .015 * np.sin(t * 11), -.40)]
-        a = [mix(mix(p, q, back(op) if op < 1 else 1.), r_, hg) for p, q, r_ in zip(rest, wide, hug)]; ar = hg * (1 - hg) * 4; a[2] = a[2] + V(s * .5, .5, -.25) * ar; a[1] = a[1] + V(s * .25, .3, 0) * ar; h_ = P['arms'][i].at(a, [.11, .10, .085]); it.append(lay(tint(h_, pal, (-.3, .7, -.6), 33 + i, .16, .15, ((s * .6, .6, .6), '#ff9ac0', .55 * hg)).but(q=.8 * (1 - hg) + .05), cam, 2))
-        ang = mix(mix(s * -2.75, s * -.75, op), s * 1.50, hg); Rm = rot(0, 0, ang) @ rot(0, np.pi * hg, 0) if hg > .5 else rot(-1.35 * (1 - hg), 0, 0) @ rot(0, 0, ang); hd = hand(.12 + .35 * hg + .08 * np.sin(t * 9), 310 + i, -s if hg <= .5 else s, pal, (-.3, .7, -.6), ((s * .6, .6, .6), '#ff9ac0', .5 * hg), t, .18); it.append(lay(hd.move(Rm, a[2] + (a[2] - a[1]) * .12, .30 + .22 * max(op, hg)), cam, 2))
+        S0 = G(s * .24, 1.36, .05); rest = [S0, G(s * (.60 + sw), 1.06, .05), G(s * (.70 + sw), .70, .05)]; wide = [S0, G(s * .80, 1.42, .08), G(s * 1.26, 1.10 + .55 * np.sin(t * 9) * .05, .10)]; hug = [G(s * .30, 1.15, .05), V(s * .74, .84, -.52), V(-s * .17, (1.07 if s > 0 else .85) + .02 * np.sin(t * 11), -.36)]
+        a = [mix(mix(p, q, back(op) if op < 1 else 1.), r_, hg) for p, q, r_ in zip(rest, wide, hug)]; ar = hg * (1 - hg) * 4; a[2] = a[2] + V(s * .5, .5, -.25) * ar; a[1] = a[1] + V(s * .25, .3, 0) * ar; h_ = P['arms'][i].at(a, [.12, .105, .08]); it.append(lay(tint(h_, pal, (-.3, .7, -.6), 33 + i, .16, .15, ((s * .6, .6, .6), '#ff9ac0', .55 * hg)).but(q=.8 * (1 - hg) + .05), cam, 2))
+        ang = mix(mix(s * -2.75, s * -.75, op), s * 1.50, hg); Rm = rot(0, 0, ang) @ rot(0, np.pi * hg, 0) if hg > .5 else rot(-1.35 * (1 - hg), 0, 0) @ rot(0, 0, ang); hd = hand(.12 + .35 * hg + .08 * np.sin(t * 9), 310 + i, -s if hg <= .5 else s, pal, (-.3, .7, -.6), ((s * .6, .6, .6), '#ff9ac0', .5 * hg), t, .18); it.append(lay(hd.move(Rm, a[2] + (a[2] - a[1]) * .12 + V(0, .08 * (1 - hg), 0), .34 + .22 * op * (1 - hg) + .12 * hg).but(q=.9 * (1 - hg)), cam, 2))
     pk = back(smooth(3.45, 3.95, t))
     if t > 3.4:                                                                                                                     # its head comes up behind his shoulder and settles there
         c = V(.52, mix(.5, 1.52, pk), .14); f = [drawn([(s_ * .09 - .045, .035), (s_ * .09, .0), (s_ * .09 + .045, .035)], 5, .05, .024, '#e8d8ff') for s_ in (-1, 1)] + [drawn([(-.085, -.075), (0, -.125), (.085, -.075)], 6, .06, .026, '#e8d8ff')]; f = heap(f).but(N=V(0, 0, -1)).move(None, V(0, 0, -.23)).but(q=.06)
@@ -183,7 +185,7 @@ def _street():
                     if r.random() < .75: win += [(z, y)]
             m = len(win); win = np.array(win).reshape(-1, 2); W_ = Heap(m * 3, P=np.stack([np.full(m * 3, sd * 2.70), np.repeat(win[:, 1], 3), np.repeat(win[:, 0], 3) + np.tile([-.15, 0, .15], m)], 1), T=V(0, 1, 0), N=V(-sd, 0, 0), L=.52, B=.19, C=rgb('#ffcf4a'), D=rgb('#fff2b0'), h=r.random(m * 3), q=.25, Z=1.2)
             hs.append((s, sd, hg, w, heap([tint(front, HOUSE[(i * 2 + (sd > 0)) % 5], (-.3, .5, -.8), i, .10, .13), tint(gab, ['#5a1840', '#a83850', '#f08058'], (0, .5, -.8), i, .3, .2)]), tint(side, HOUSE[(i * 2 + (sd > 0)) % 5], (0, .8, -.6) if sd > 0 else (.2, .8, -.6), i + 50, .2, .13), W_))
-    P['houses'] = hs; P['notes'] = [(1.2 + k * 1.55, (-1.2, -.9, 1.2, .9, -1.5, .75, -.75, 1.5)[(k * 3) % 8], ball(110, (.30, .20, .23), 400 + k % 5, .19, .062, 'round'), Limb(46, 410 + k, .26, .07), Limb(80, 440 + k, .15, .05), k) for k in range(26)]; P['clef'] = Limb(420, 470, .17, .046); P['clef'].j *= .25; P['stars'] = r.random((46, 5)); return P
+    P['houses'] = hs; P['notes'] = [(1.2 + k * 1.55, (-1.5, -1.2, 1.2, 1.05, -1.5, 1.2, -1.35, 1.5)[(k * 3) % 8], ball(110, (.30, .20, .23), 400 + k % 5, .19, .062, 'round'), Limb(46, 410 + k, .26, .07), Limb(80, 440 + k, .15, .05), k) for k in range(26)]; P['clef'] = Limb(420, 470, .17, .046); P['clef'].j *= .25; P['stars'] = r.random((46, 5)); return P
 
 
 CLEF = np.array([(-.10, .12), (-.03, .02), (.08, .05), (.10, .20), (.06, .55), (0, .98), (-.04, 1.22), (.02, 1.45), (.10, 1.38), (.09, 1.16), (-.05, .93), (-.20, .72), (-.23, .48), (-.08, .32), (.11, .34), (.21, .49), (.15, .65), (.02, .69), (-.08, .59), (-.05, .47)])
@@ -303,7 +305,7 @@ def words(it, t, cam2=None):
     e = lambda w, d=.5: mix(2.3, 1., out((t - at(w)) / d)); say(it, 'INTO', 270, ICE, (x, 362), t, 7.30, seed=8, k=e('INTO') * (1 - .25 * smooth(6.5, 7.3, t)), each=bob(6, 8), leave=lambda u: (45 * u, 600 * u, .8 * u, 1 - .93 * u)); say(it, 'THE', 180, ICE, (x, 520), t, 7.30, seed=9, k=e('THE', .25), leave=lambda u: (45 * u, 430 * u, -.8 * u, 1 - .93 * u))
     if cam2 is not None and t < 9.4:
         X, Y, Z = cam2.see(np.array([[0, 0, END - 1.2]])); z = float(Z[0]); q = 1150 / max(z, .12); siz = q * 1.75; roll = np.arctan2(cam2.R[1, 0], cam2.R[0, 0]); f = np.clip((t - 7.5) / .5, 0, 1); lim = max(330 * out((t - at('DARK')) / .25), siz) if siz < 2600 else 0
-        if lim > 5 and z > .3: say(it, 'DARK', 200, NIGHT, (mix(x, float(X[0]), smooth(8.0, 8.5, t)), mix(930, float(Y[0]), smooth(7.9, 8.5, t))), t, 9.4, bed='#dff0ff', seed=10, k=lim / 200 * 1., turn=roll * smooth(8, 8.6, t))
+        if lim > 5 and z > .3: say(it, 'DARK', 200, NIGHT, (mix(x, float(X[0]), smooth(8.0, 8.5, t)), mix(930, float(Y[0]), smooth(7.9, 8.5, t))), t, 9.4, bed='#8fb6f0', seed=10, each=bob(5, 9), k=lim / 200 * (.88 + .16 * np.clip(t - 7.45, 0, .5) + .04 * beat(t)), turn=roll * smooth(8, 8.6, t))
     say(it, 'CITY', 240, WINDOW, (x, 358), t, 10.28, seed=11, each=lambda i, u, n: (0, -40 * abs(np.sin(np.pi * np.clip(u / .5454, 0, 9))) * np.exp(-u * 1.6), 0, 1, 1), leave=up); say(it, 'STREETS', 190, WINDOW, (x, 545), t, 10.28, seed=12, each=bob(6, 10), leave=up)
     u = out((t - at('TURN')) / .55, 3); say(it, 'TURN', 300, AQUA, (x, 420), t, 10.88, seed=13, turn=(1 - u) * -np.pi * 1.0, k=.35 + .65 * u, leave=lambda u: (0, -560 * u * u, 1.6 * u, 1 - .4 * u))
     l = at('LULLABIES')

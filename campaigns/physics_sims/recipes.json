@@ -352,6 +352,18 @@
     "2000",
     "1500"
    ]
+  },
+  "smash": {
+   "palette": [
+    "ember",
+    "ice",
+    "lime",
+    "neon"
+   ],
+   "hits": [
+    "kick",
+    "both"
+   ]
   }
  },
  "nightly": [
@@ -8221,6 +8233,363 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_dominoes_646457.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "dominoes",
+   "seed": 646457,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "total": 2000,
+    "hits": [
+     132,
+     184,
+     193,
+     203,
+     219,
+     235,
+     254,
+     279,
+     285,
+     292,
+     304,
+     320,
+     336,
+     355,
+     368,
+     387,
+     406,
+     422,
+     437,
+     488,
+     501
+    ],
+    "zero": 507,
+    "land": 508,
+    "t0": 3.311,
+    "t1": 23.178
+   },
+   "knobs": {
+    "palette": "spectrum",
+    "total": "2000",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s04_physics_799126.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "physics",
+   "seed": 799126,
+   "window": [
+    91.55,
+    102.46
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "sunset",
+    "trail": "long",
+    "hook": "ask",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.58,
+    "bass": 0.73,
+    "other": 0.25
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s04_physics_166556.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "physics",
+   "seed": 166556,
+   "window": [
+    77.99,
+    85.86
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "neon",
+    "trail": "ribbon",
+    "hook": "song",
+    "duo": "santa",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.77,
+    "bass": 0.58,
+    "other": 0.81
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_fluid_317399.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 317399,
+   "window": [
+    28.29,
+    43.49
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a light bulb to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bulb",
+    "paint": "candy",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.52,
+    "bass": 0.47,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_stopit_112306.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "stopit",
+   "seed": 112306,
+   "window": [
+    181.63,
+    200.93
+   ],
+   "plan": {
+    "things": [
+     "umbrella",
+     "plane",
+     "rocket",
+     "cake",
+     "pumpkin"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "umbrella",
+    "sky": "overcast",
+    "ask": "timing",
+    "duo": "santa",
+    "world": "snow",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.21,
+    "drums": 0.17,
+    "bass": 0.45,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_stopit_234226.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "stopit",
+   "seed": 234226,
+   "window": [
+    80.87,
+    87.89
+   ],
+   "plan": {
+    "things": [
+     "gift",
+     "cake"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "gift",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "town",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.8,
+    "bass": 0.61,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_stopit_531100.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 531100,
+   "window": [
+    58.11,
+    67.34
+   ],
+   "plan": {
+    "things": [
+     "plane"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "plane",
+    "sky": "noon",
+    "ask": "stop",
+    "duo": "santa",
+    "world": "neon",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.61,
+    "bass": 0.43,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s01_stopit_484309.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 484309,
+   "window": [
+    23.13,
+    29.28
+   ],
+   "plan": {
+    "things": [
+     "mushroom"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "mushroom",
+    "sky": "overcast",
+    "ask": "stop",
+    "duo": "santa",
+    "world": "moon",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.74,
+    "bass": 0.57,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s09_smash_803762.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "smash",
+   "seed": 803762,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.82,
+    "land": 12.53,
+    "floors": 29,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "hits": "kick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
@@ -8314,6 +8683,11 @@
     "neon": 2.0,
     "snow": 2.0,
     "moon": 1.0
+   },
+   "opener": {
+    "none": 1.0,
+    "count": 1.0,
+    "punch": 3.0
    }
   },
   "physics": {
@@ -8757,6 +9131,18 @@
    "total": [
     "2000",
     "1500"
+   ]
+  },
+  "smash": {
+   "palette": [
+    "ember",
+    "ice",
+    "lime",
+    "neon"
+   ],
+   "hits": [
+    "kick",
+    "both"
    ]
   }
  }

@@ -1,4 +1,91 @@
 {
-  "generated_at": "2026-12-22T17:04:53.354119Z",
-  "items": []
+  "generated_at": "2026-12-23T09:33:33.321643Z",
+  "items": [
+    {
+      "id": "cd9b4488-9e7a-4553-8a34-a3f1e8f3cb73",
+      "scheduled_for": "2026-12-23T12:45:00-05:00",
+      "rendered_at": "2026-12-23T09:33:33.321643Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-23/cd9b4488-9e7a-4553-8a34-a3f1e8f3cb73.mp4",
+      "caption": "nobody on the train looked up\n🎧 Subway Maintenance – @close__quarters #newyorkcity #nyclife #ltrain #brooklyn",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.268,
+        "anchor_y": 0.348,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 12500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "cc5afd05-96de-439d-8c86-46d46394f025",
+      "scheduled_for": "2026-12-23T18:15:00-05:00",
+      "rendered_at": "2026-12-23T09:33:33.321643Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-23/cc5afd05-96de-439d-8c86-46d46394f025.mp4",
+      "caption": "find your neighborhood\n🎧 Fixation – @close__quarters #nyc #newyork #dataviz #nycfacts",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.321,
+        "anchor_y": 0.493,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 11500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    }
+  ]
 }
