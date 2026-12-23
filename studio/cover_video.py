@@ -43,6 +43,8 @@ PIECES = {
     'horizon': ('horizon', False, 8), 'burn': ('burn', False, 8), 'donut': ('donut', False, 8),
     # 2026-12-22: one event to wait for, landing on a bar line. Live since Dylan said yes that evening
     'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
+    # 2026-12-22: birth flowers, one a month, grown line by line (bloom.py). Weight 0 until Dylan has seen them
+    'narcissus': ('narcissus', False, 0), 'snowdrop': ('snowdrop', False, 0), 'violet': ('violet', False, 0), 'daffodil': ('daffodil', False, 0),
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,
