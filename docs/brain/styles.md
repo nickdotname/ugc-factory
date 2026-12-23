@@ -1068,6 +1068,14 @@ explanation.
   eyes, brows, blinks, a mood kept WHILE talking, a head that goes with the words) and a close-up picks from five angles; (2) *an empty street, always noon*: cobbles, kerbs,
   fences, flowers, lamps, benches, parked cars, strings of lights, clouds, and knob `light` (day, gold). New props: moon, sea, hole, boulder, lever, wallswitch, pennies, tinydoor,
   waterdrop, bolt, eyes, beard, mug... `rope` takes a point as `a` or `b`; a counter counts up, may start late, and takes `pre='$'`.
+- **tripintro** (2026-12-22, every plot rewritten: 20 in `studio/animkit/specs.py` TRIP_PLOTS): the first line is a question about the impossible thing that is
+  already in the picture ("why is grandma sitting up at her own funeral?", and she sits up while he says it: `TE` 1.0 s, it was 3.1), each line causes the next, a
+  normal person turns it over, the last line changes what the first one meant. trip.html stages the plot by name (`PLOT`): the drawing in her hand (gone), a second him at
+  the desk or the table (attendance, selfmodel), heads that spin faster after the lie (gravy), a tenant on the couch (haunted). The cut follows the lines: whoever
+  speaks is on screen (`talk`), nobody else looks up. `after`: still / calm. All eight lines must fit (tests/test_trip_plot.py): a line left out breaks the chain.
+- **spirit `CUT`** (scripts.py): 26 scripts are out of the draw, seminars where nothing happens to anybody; delete a name to offer it again. `rabbit` is a plot now
+  (The Last Word): event `past` (the hole, and the two of them ten minutes ago), drawing `climb`, and the last line is the first, so it loops.
+- **blox**, restaged 2026-12-22: `words` and `cloud` ended on a moral and now end on a line that turns the start round; `chalk`, `bro`, `no`, `hello` show the rule on frame 0.
 - **spirit**, 8 scripts (color, dreamer, theatre, lastsecond, replace, dontask, oneofus, swap), event `hue` (every colour its opposite), drawings twocolors, halves, oneline,
   swapped. **Close-ups are framed by the eyes** (`eyesIn`), so a wide face keeps both in the picture; `stone` is back (eyes sunk under the lids, gaze held in, brows in the rock). The `eye`
   opening looks at the camera: frame one used to be the white of a rolled eye.
