@@ -55,10 +55,10 @@ jobs:
 
       - name: Install ffmpeg and fonts
         # espeak-ng: the fallback G2P of Kokoro, the narrator (studio/voice.py). EGL + Mesa: studio/gl.py draws real shaders
-        # off-screen (llvmpipe, no GPU) and bpy's Workbench needs them too.
+        # off-screen (llvmpipe, no GPU) and bpy's Workbench needs them too. mesa-vulkan-drivers: lavapipe, for spots_video.py.
         uses: ./.github/actions/apt
         with:
-          packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri
+          packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri mesa-vulkan-drivers
 
       - name: Install dependencies
         run: |
@@ -83,7 +83,7 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (songcity|held|insides|gags|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
+          if grep -qE "style: (spots|songcity|held|insides|gags|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
 
