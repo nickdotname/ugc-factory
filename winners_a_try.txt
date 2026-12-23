@@ -1,3 +1,4 @@
-doubling_sand|doubling_video.py|full-ride|3|0.5,22|{"question":"sand","look":"paper"}
-doubling_blocks|doubling_video.py|full-ride|3|0.5,22|{"question":"blocks","look":"peach"}
-# run 2
+december_narcissus|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"narcissus","opener":"none"}
+january_snowdrop|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"snowdrop","opener":"none"}
+february_violet|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"violet","opener":"none"}
+march_daffodil|cover_ascii_video.py|passage-waiting|5|22.86,38.4|{"scene":"daffodil","opener":"none"}
