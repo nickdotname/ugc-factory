@@ -15,8 +15,8 @@ six colours and land on the word as it is sung.
 
 A song needs its own script, because a gag is written, not generated: a song without one exits 3. To add one, copy the shape of
 wont_be_the_same_again.py. The script picks the stretch of the song; CQ_WINDOW does not move it.
-Env: CQ_PAPER_SCALE (percent, 100), CQ_PAPER_SPP (samples, 8), CQ_PAPER_CACHE (a folder that keeps
-the poses, so a stopped render goes on where it was). About 25-30 s a pose on two cores."""
+Env: CQ_PAPER_SCALE (percent, 100), CQ_PAPER_SPP (samples, 3: the denoiser makes it look like 8), CQ_PAPER_CACHE (a folder that keeps
+the poses, so a stopped render goes on where it was). A pose takes about half the time of 8 samples."""
 import importlib, json, os, re, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 FPS, TPS = 30, 12
@@ -54,7 +54,7 @@ def main():
     from paper import kit
     mod = importlib.import_module('paper.songs.' + slug.replace('-', '_')); song = json.load(open(os.path.join(song_dir, 'song.json')))
     K.pick('gags', [slug], random.Random(seed)); tm = times_of(song_dir, mod); beats = [b - mod.T0 for b in song['beat_times'] if mod.T0 - .5 <= b <= mod.T0 + mod.DUR]
-    scale = int(os.environ.get('CQ_PAPER_SCALE', 100)); kit.stage(int(os.environ.get('CQ_PAPER_SPP', 8)), scale); scenes = mod.build(tm, beats)
+    scale = int(os.environ.get('CQ_PAPER_SCALE', 100)); kit.stage(int(os.environ.get('CQ_PAPER_SPP', 3)), scale); scenes = mod.build(tm, beats)
     cr = kit.group(None); cr.rest['z'] = 1000; L, w = kit.glyphs(song['title'].lower() + '  @close__quarters', 17, font=kit.SMALL)
     kit.sheet(cr, kit.rect(w + 32, 37), 'cream', curl=0, cut='torn', edge=5, th=3); [kit.sheet(cr, l, 'plum', z=4, curl=0, th=1, cut='clean') for _, l in L]
     k = 2 / 3; cr.at(540 + (495 - 540) * k, 960 + (222 - 960) * k, r=-.6, s_=k)            # 1000 px up toward the lens and 2/3 the size: the same place on screen, over everything

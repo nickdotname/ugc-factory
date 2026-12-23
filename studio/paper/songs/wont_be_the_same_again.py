@@ -103,7 +103,11 @@ class Rut(Scene):
             w = min(t, T[10]) - T[5]; sag = 14 * math.sin(max(0, t - T[11]) * 16) * math.exp(-5 * max(0, t - T[11])); s.hands[0].at(r=lerp(40 + 330 * w, 40 + 330 * (T[10] - T[5]) // 360 * 360 + 552, f) + sag); s.hands[1].at(r=lerp(1500 * w, 1500 * (T[10] - T[5]) // 360 * 360 + 548, f) - sag)
         G = s.guy; G.breathe(t, bt)
         if s.end:
-            under(s.root) if t < T[70] + .17 else s.root.at(); s.sun.show(t >= T[70] + .17); a = T[70] - .02; b = T[70] + .27; k = ein(t, a, b); y = lerp(100, 1420, k); land = hit(t, [b], .3); G.g.at(y=y, r=lerp(-150, 0, k), sy=1 - .22 * land, sx=1 + .16 * land, show=t >= a)
+            low = t < T[70] + .17; U_ = 1 + 5.2 / 30; under(s.root) if low else s.root.at()
+            if low:                                         # this page still lies under the sea: its words and the falling man are lifted over it, same place and size on screen
+                for w in s.words: q = w.g.rest; w.pose(t, x=540 + (q['x'] - 540) / U_, y=960 + (q['y'] - 960) / U_, z=(q['z'] + 520) / U_, s_=1 / U_)
+            s.sun.show(t >= T[70] + .17); a = T[70] - .02; b = T[70] + .27; k = ein(t, a, b); y = lerp(100, 1420, k); land = hit(t, [b], .3); G.g.at(y=y, r=lerp(-150, 0, k), sy=1 - .22 * land, sx=1 + .16 * land, show=t >= a)
+            if low: G.g.at(x=540 + (500 - 540) / U_, y=960 + (y - 960) / U_, z=(700 + 520) / U_, r=lerp(-150, 0, k), s_=.92 / U_, show=t >= a)
             G.face_is('yell' if t < T[71] + .3 else 'sad', look=(0, -.6) if t < T[71] else (0, .35), lids=.32 if t < T[71] + .3 else .52, brow=-16, wide=1.1 if t < T[71] else 1)
             for i, f in enumerate(s.feet): k = 1 if i else -1; f.at(r=k * (16 + 14 * land), dy=lerp(260, 0, back(t, b - .05, b + .2)), show=t >= b - .05)
             G.reach(0, -60, 250, z=20, show=False); G.reach(1, 60, 250, z=20, show=False); return
@@ -245,7 +249,7 @@ class Stomach(Scene):
         for i, (c, y, n) in enumerate(F): s.fl.append((sheet(g, wave(1700, 2700, n, 44, .6), c, 540, 2300, 420 + 16 * i, cut='torn', curl=0, edge=10), y))
         s.boat2 = q = group(g, 0, 0, 560, 0, 2.0); sheet(q, smooth([(-56, -6), (56, -6), (36, 28), (-36, 28)], 4), 'verm', curl=0, step=8); sheet(q, rect(6, 84, 0, -46), 'gold', z=-2, curl=0); sheet(q, poly((6, -88), (6, -14), (52, -14)), 'cream', z=2, curl=0); sheet(q, poly((-4, -76), (-4, -14), (-38, -14)), 'pink', z=2, curl=0)
         j = s.jet = group(g, 500, 925, 560); s.jl = [sheet(j, smooth([(-w * .16, 0), (0, -14), (w * .16, 0), (w * .42, 260), (w * .75, 620), (w, 1250), (-w, 1250), (-w * .75, 620), (-w * .42, 260)], 8), c, z=12 * i, cut='torn', curl=0, edge=7) for i, (w, c) in enumerate(((330, 'teal'), (225, 'cream'), (165, 'teal'), (80, 'pink')))]
-        s.spit = [sheet(g, ell(20 + 7 * (i % 3)), ('teal', 'cream', 'pink')[i % 3], 0, 0, 640, curl=0) for i in range(8)]
+        s.spit = [sheet(g, ell(20 + 7 * (i % 3)), ('teal', 'cream', 'pink')[i % 3], 0, 0, 640 + 8 * i, curl=0) for i in range(8)]
         o = t[57] - .03; s.row(335, 130, [("YOU'RE", 52), ('SICK', 53, dict(col='teal'))], o, z=300); s.row(455, 80, [('TO', 54), ('YOUR', 55)], o, z=300); s.word('STOMACH', 150, 495, 1370, 56, o, way='slam', z=400, width=700, col='pink')
         s.row(335, 130, [("YOU'RE", 57), ('ABOUT', 58)], z=300); s.row(455, 80, [('TO', 59)], z=300); s.hurl = Word(g, 'HURL', 300, 508, 920, 620, tw=t[60], way='slam', width=640, edge=15); s.words.append(s.hurl)
     def pose(s, t):
@@ -273,7 +277,7 @@ class Oysters(Scene):
             w = group(g, x, y, 90, 0, k); sheet(w, smooth([(-18, 60), (-30, -60), (6, -150), (-26, -250), (4, -390), (22, -250), (44, -150), (12, -60), (24, 60)], 7), c, curl=4); s.weed.append(w)
         for i, (y, c, n) in enumerate(((1400, 'plum', 3), (1520, 'gold', 4), (1640, 'pink', 5), (1750, 'verm', 4))): sheet(g, wave(1560, 900, n, 20, .4), c, 540, y, 130 + 24 * i, cut='torn', curl=0, edge=8)
         s.oy = [s.oyster(g, x, y, z, k, a, b) for x, y, z, k, a, b in ((262, 610, 170, 1.0, 'plum', 'pink'), (728, 690, 170, 1.0, 'verm', 'gold'), (252, 1000, 200, 1.0, 'verm', 'gold'), (720, 1090, 200, 1.0, 'plum', 'pink'))]; s.ow = []
-        for o, tx, i, c in zip(s.oy, ("THERE'S", 'PLENTY', 'OF', 'OYSTERS'), (61, 62, 63, 64), ('verm', 'plum', 'plum', 'verm')): s.ow.append(Word(o[0], tx, 118 if tx == 'OF' else 100, 0, -112, 54, tw=t[i], way='pop', col=c, back=None, width=300, wob=3))
+        for o, tx, i, c in zip(s.oy, ("THERE'S", 'PLENTY', 'OF', 'OYSTERS'), (61, 62, 63, 64), ('verm', 'plum', 'plum', 'verm')): s.ow.append(Word(o[0], tx, 118 if tx == 'OF' else 100, 0, -112, 36, tw=t[i], way='pop', col=c, back=None, width=300, wob=3))
         s.big = s.oyster(g, 500, 1130, 330, 2.02, 'plum', 'pink'); s.pearl = sun(g, 500, 960, 520); s.guy = Chump(g, 500, 1540, 260, .8)
         s.bub = [sheet(g, hole(ell(24), ell(17)), 'cream', 0, 0, 300, curl=0, th=4, sc=.6 + .3 * (i % 3)) for i in range(9)]
         s.row(335, 135, [("YOU'LL", 65), ('FIND', 66, dict(col='gold'))], z=420); s.row(485, 135, [('A', 67), ('NEW', 68)], z=420); s.pw = s.word('PEARL', 190, 495, 1300, 69, way='slam', z=640, width=620, col='verm')
@@ -292,7 +296,7 @@ class Oysters(Scene):
         B = T[65] - .05; k = back(t, B - .05, B + .2, 1.2); away = ein(t, B - .06, B + .16)
         for i, (o, l, low, e) in enumerate(s.oy):
             a = T[61 + i]; op = back(t, a - .1, a + .09, 2.2); q = back(t, T[61] - .16 + .05 * i, T[61] + .06 + .05 * i); d = -1 if i % 2 == 0 else 1
-            l.at(rx=lerp(158, -6, op) if op <= 1 else -6 - 60 * (op - 1)); o.at(s_=max(.02, q) * (1 + .06 * hit(t, [a], .2)), dx=d * 800 * away, r=d * 30 * away + 3 * math.sin(t * 5 + i), show=q > 0 and away < 1); [p.at(dx=4 * math.sin(t * 3 + i), dy=-6 if t >= a else 6) for _, p in e]; s.ow[i].pose(t)
+            l.at(rx=lerp(158, 0, op) if op <= 1 else -60 * (op - 1)); o.at(s_=max(.02, q) * (1 + .06 * hit(t, [a], .2)), dx=d * 800 * away, r=d * 30 * away + 3 * math.sin(t * 5 + i), show=q > 0 and away < 1); [p.at(dx=4 * math.sin(t * 3 + i), dy=-6 if t >= a else 6) for _, p in e]; s.ow[i].pose(t)
         o, l, low, e = s.big; P = T[68] + .06; op = back(t, P - .13, P + .08, 1.9); jit = math.sin(t * 50) * 3 * (B < t < P - .1); o.at(dy=lerp(1100, 0, clamp(k)) - 20 * max(0, k - 1), r=jit, s_=2.02 * (1 + .05 * hit(t, [P], .25)), show=t > B - .05); l.at(rx=lerp(156, -4, min(op, 1)) - 30 * max(0, op - 1)); [p.at(dy=lerp(2, -8, clamp(op)), dx=3 * math.sin(t * 8)) for _, p in e]
         up = ease(t, T[70] - .14, T[70] + .09); s.pearl.at(500, lerp(948, 600, up) - 2300 * dr, z=lerp(470, 76, up), s_=lerp(.40, 1, up) * (1 + .08 * hit(t, [P], .2)), show=t >= P - .1, r=0)
         s.pw.pose(t); y = lerp(1900, 1510, back(t, T[61] - .1, T[61] + .15)); dn = ease(t, B, B + .15)
