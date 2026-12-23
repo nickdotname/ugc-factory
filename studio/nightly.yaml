@@ -17,12 +17,13 @@ first_fill_cap: 16
 # nostalgia (56 min: onenight 28, memorytake 16, memory 12) and algo_races (31 min: three 3D races) move out: about 170 left.
 own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station, nostalgia, algo_races, retro_arcade, earth_data]   # the last two 2026-12-22: claw, under and people
 targets:
-  - campaign: retro_arcade     # studio/arcade3d_video.py: PS2-era game scenes (a getaway car chase, a life-sim kitchen fire) from the vendored
-    audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
-    style: arcade3d            # MIT templates in studio/animkit (HyperFrames + three.js in Chrome), our own jokes from studio/animkit/specs.py.
-    experiment: true           # live 2026-12-18 (Dylan saw the samples: "these are all great ... make sure it experiments and improves")
+  - campaign: retro_arcade     # studio/arcade3d_video.py: every video another 3D game of 1995-2006 that never existed (pause, kart, snow, farm, fish),
+    style: arcade3d            # our own worlds on our own console kit (studio/animkit/skills/worlds). 2026-12-23: the car chase and the kitchen fire are gone
+    paused: true               # until Dylan has seen the samples of the worlds
+    require: [world]           # the clips of the two old scenes have no such knob: never booked again
+    experiment: true
     per_night: 2
-    join: 8                    # the scenes are ~7 s; the song plays under them from the window's start
+    join: 22                   # 32 beats, 13-22 s
   - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: nycroute            # live 2026-12-18 (Dylan saw the sample). Learnable: place, hook (incl. none)
