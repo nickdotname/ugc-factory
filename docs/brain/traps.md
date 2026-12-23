@@ -551,3 +551,7 @@ since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` i
 A booked `turing` video was plain orange from 5 s to the end, with "spots.", "scratch it." and "it grows back." over nothing: at that feed and
 kill rate the first drops could die out. A renderer that simulates must measure its own payoff (how much of the frame the pattern covers when it
 is named) and exit 3 when there is none. Found by looking at the posted file, not by a test.
+
+## Subway Maintenance's beat grid is wrong (found 2026-12-23, not fixed)
+song.json says 119.29 BPM and its `beat_times` come from a tracker that found nothing (`beat_fit`: tracked, R 0.16, 55 % of beats on a hit; steps of 0.33 to 0.68 s). The drums are on a
+steady **90.00 BPM with a beat at 0.119 s**: 473 onsets from 16 s on, coherence .71 to .98 on the sixteenths in every 12 s stretch. `held` carries its own grid; every other style on this song still cuts off the beat.
