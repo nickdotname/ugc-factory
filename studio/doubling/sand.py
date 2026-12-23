@@ -89,7 +89,7 @@ class Sand(Race):
     def scene(self, i, q_=1):
         L = self.look; e, f, r, u, dist, look = self.eye(i); foc, cx, cy = FOC / q_, W / 2 / q_, CY / q_; h, w = H // q_, W // q_; P, C, S = [], [], []; el = math.asin(-f[2]); self.pin = (e, f, r, u)
         for j in (0, 1):
-            d = math.hypot(e[0] - X[j], e[1]); sky = max(60.0, e[2] + d * math.tan(max(0.0, .62 - el)) - (self.peak if j and i > self.at_i[21] else 0) * .4); p, g = self.pour[j].grains(i, min(sky, 1200.0), .30 * FPS); p = p.copy(); c = self.shade[j][self.band[j][g]] * self.tone[j][g]; s = np.ones(len(p), np.float32)
+            d = math.hypot(e[0] - X[j], e[1]); sky = max(60.0, e[2] + d * math.tan(max(0.0, .62 - el)) - (self.peak if j and i > self.at_i[21] else 0) * .4); p, g = self.pour[j].grains(i, min(sky, 1200.0), .30 * FPS, 4.5 if dist > 160 else 9.0); p = p.copy(); c = self.shade[j][self.band[j][g]] * self.tone[j][g]; s = np.ones(len(p), np.float32)
             if j == 1: k = g != 0; p = np.concatenate([p[k], (self.gold(i) - (X[1], 0, 0))[None]]); c = np.concatenate([c[k], lin((255, 206, 40))[None] * 1.35]); s = np.ones(len(p), np.float32); s[-1] = 1.5 if i > self.land else 1.1      # the first grain rides on top of all the others
             p[:, 0] += X[j]; P.append(p.astype(np.float32)); C.append(c.astype(np.float32)); S.append(s)
         a = self.ants(i); P.append(a[:, :3]); S.append(a[:, 3] / .58); C.append(np.repeat(lin(L['ant'])[None], len(a), 0)); P = np.concatenate(P); C = np.concatenate(C); S = np.concatenate(S)

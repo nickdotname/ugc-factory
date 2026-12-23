@@ -61,10 +61,10 @@ class Pour:
             elif i >= self.at[k] + drift: n = max(n, self.c[k] + int((self.c[k + 1] - self.c[k]) * ((i - drift - self.at[k]) / self.last[k]) ** (1 / self.RUSH)))
         return n
 
-    def grains(self, i, sky, drift):
+    def grains(self, i, sky, drift, deep=4.5):
         """(positions, numbers) of every grain to draw at frame i; sky: how high the picture reaches; drift: a grain's slide, in frames."""
         h = self.h; still = self.still(i, drift)
-        out = [h.p[(s := h.skin(still))]]; ids = [s]
+        out = [h.p[(s := h.skin(still, deep))]]; ids = [s]
         for k in range(len(self.at)):
             a, b = max(self.c[k], still), self.c[k + 1]
             if a >= b or i < self.at[k] - sky / self.v[k] - 1: continue
