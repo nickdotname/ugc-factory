@@ -1,2 +1,7 @@
-sheet out/ink.png {'medium': 'ink', 'ink': 'leaf'} n 404 land 236 {'medium': 'ink', 'lift': 1.0}
-ink exit 0 18 s 4 cpus
+0 / 433
+90 / 433
+180 / 433
+270 / 433
+360 / 433
+done out/ink.mp4 {'scene': 'ink', 'ink': 'vermilion'}
+ink exit 0 181 s 4 cpus
