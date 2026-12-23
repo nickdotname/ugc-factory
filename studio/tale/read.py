@@ -9,7 +9,8 @@ One take a voice a story (studio/eleven.py read_lines), so a character keeps one
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 SR, MODEL = 48000, 'eleven_v4'
-FREE = dict(guide='bm_george', woman='af_heart', ranger='am_onyx', narrator='am_michael', crew='bf_emma', host='am_puck', dennis='bm_lewis')
+FREE = dict(guide='bm_george', woman='af_heart', ranger='am_onyx', narrator='am_michael', crew='bf_emma', host='am_puck', dennis='bm_lewis',
+            hero='bm_fable', prompter='bf_emma', speaker='af_nicole', man='am_michael', kid='af_bella', dad='am_puck', forecaster='bm_george', elder='am_onyx', officer='am_puck')
 
 
 def fresh(name, lines, free=False):
@@ -30,7 +31,7 @@ def main():
         try:
             for who, v in SC.VOICES[n].items():
                 ks = [i for i, l in enumerate(lines) if l[0] == who]
-                for i, r in zip(ks, eleven.read_lines([lines[i][1] for i in ks], getattr(cast, v), SC.MOOD[n], 'tale', SR, MODEL)): got[i] = r
+                for i, r in zip(ks, eleven.read_lines([lines[i][1] for i in ks], getattr(cast, v), SC.MOOD.get(n, 'plain'), 'tale', SR, MODEL)): got[i] = r
         except eleven.Unavailable as exc:
             print('%s: %s' % (n, exc))
             if not free: continue

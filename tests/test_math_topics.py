@@ -106,7 +106,7 @@ def test_the_page_makes_and_books_one_a_night_beside_the_3d_one():
         t = next(x for x in yaml.safe_load(fh)['targets'] if x.get('campaign') == 'toon_edits' and x.get('style') == 'math')
     with open(os.path.join(REPO, 'campaigns', 'toon_edits', 'config.yaml'), encoding='utf-8') as fh:
         cfg = yaml.safe_load(fh)
-    assert t['per_night'] == cfg['selection']['style_quota']['math'] == 1 and cfg['selection']['style_quota']['math3d'] == 1 and cfg['posting']['posts_per_day'] == 3      # 2026-12-22: one of its two slots to blocks
+    assert t['per_night'] == cfg['selection']['style_quota']['math'] == 1 and cfg['selection']['style_quota']['math3d'] == 1 and cfg['posting']['posts_per_day'] == 3
     assert 'derivative' in t['retire']['topic']
     assert len(MT.LIVE) >= 12                                                      # enough that a topic never comes back within days
     from src.cli import BANK_KNOBS

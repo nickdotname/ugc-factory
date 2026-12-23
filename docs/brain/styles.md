@@ -1073,9 +1073,25 @@ The four knob looks are at 0 in nightly.yaml (`dice:`) until Dylan has seen the 
 `studio/familiar_video.py` (Blender via the listen kit, `studio/listen/rooms.py` `Rooftop`): one held, slowly drifting PS2 shot of someone sitting on a rooftop ledge, back to us, over a generic skyline at dusk or night; plain song; one small nostalgia line mid-frame ("this feels familiar..."). Knobs: set, light, line. Dylan (2026-12-17): good enough to post, keep improving: more places (mall atrium, cul-de-sac at dusk, boardwalk, empty arcade, CRT bedroom), better backgrounds and characters, more animation.
 
 
-## arcade3d / nycroute (studio/animkit_video.py)
-Short 3D game-style scenes from open-source templates (MIT, artemnovitckii/claude-animation-skills) vendored in `studio/animkit/`: HyperFrames drives three.js + GSAP in the runner's Chrome (`bash studio/animkit/setup.sh`). `arcade3d` (retro.vibes.arcade) = `ps2` (a grandma getaway chase) or `sims` (a kitchen fire); `nycroute` (nyc.daily.aesthetic) = `map-route`. Words, places and hooks come from `studio/animkit/specs.py` and go through knobs (`skill`, `title`, `joke`, `prompt`, `message`, `wallpaper`, `area`, `place`, `hook`), so the learner sorts them. Rules: our own titles (never the real game's), the life-sim crystal hidden (`gem: false`). Samples: `anim_try.yml` on the `anim-try` branch → branch `anim-try-out`.
+## arcade3d (retro.vibes.arcade, new worlds 2026-12-23, paused until Dylan has seen the samples)
+`studio/arcade3d_video.py`, pages `studio/animkit/skills/worlds/<world>.js` on one console kit (`kit.js`, three.js). Every video is another 3D game of 1995-2006 that never existed. Dylan (12-23): the page "all just feels the same"; 12 of its last 21 posts were the old style's two scenes (a night car chase, a kitchen fire), which are gone, and `require: [world]` keeps their clips from being booked.
 
+| world | game | machine | palette and light | what you wait for |
+|---|---|---|---|---|
+| `pause` | temple adventure, 1999 | 540 px, 15-bit | terracotta and turquoise; noon, sunset, night, morning | they climb down, play cards, barbecue, dance, sleep; then the controller is picked up |
+| `kart` | kart race on a breakfast table, 2003 | 600 px, bloom | butter yellow, gingham, morning sun | the egg's SHELL goes 100, 71, 58, 34, 12, 3 %; what is inside |
+| `snow` | snowboard, 2001 | 540 px, 15-bit | white, ice blue, lime; hard daylight | the coffee leaves the mug on the big jump and comes back |
+| `farm` | farm game, 2001 | 540 px, 15-bit | wheat gold, olive, barn red; low sun | the one that will not grow, pulled up on beat 23 |
+| `fish` | fishing, 1996 | 330 px hard pixels, snapping vertices, affine textures | jade, cream mist, one raincoat | FISH SIZE will not stop counting; then it measures him |
+
+- A world counts in beats of the song (32, so 12-22 s). `pause` and `fish` end on the picture they began with; the others end on their payoff. `B(q)`, `Q(t)`, `kf`, `pop`, `hop` in the kit do the timing.
+- The kit: light worked out per vertex plus one real shadow, painted canvas textures, no template and no download. `person()` (painted moods, two-bone reach, flips), `eyes()` for anything without a face, `Bits` (spray, dust, sparks), `ribbon`, `terrain`, `sky`, `look` (camera), `ui` (each game its own lettering).
+- Knobs: `world` (the subject), `look` (two palettes a world), `hook` (three lines a world). The game's own sounds (`studio/sfx.py`) sit under the song on its beats, so the target has no `audio: instrumental` (that step would lay the stems over them).
+- A new world = `worlds/<name>.js` that sets `ERA`, `light`, `sky` and ends in `run((t, q) => ...)`, plus an entry in `WORLDS`. Pick a genre, lens, light and palette that none of the five has. Look at `--frames auto` first.
+- Traps: near-camera cones and rows of crops block a low lens; a mug held at chest height hides the face; words live in y 230-600 and 1290-1500, so `ERA.shift` moves the picture down; lowercase "fi" in Pixelify Sans reads as "A" (FISH in capitals).
+
+## nycroute (studio/animkit_video.py)
+A 3D map route from the open-source templates (MIT, artemnovitckii/claude-animation-skills) vendored in `studio/animkit/`, words from `studio/animkit/specs.py` through knobs (`place`, `hook`). Samples: `anim_try.yml` on the `anim-try` branch, results on `anim-try-out`. The templates' `ps2` and `sims` scenes are no longer made as `arcade3d`; `sims` lives on as the kit of the story pages.
 
 ## feel (sonic.dancer, 2026-12-18)
 `studio/feel_video.py`. After @thebasstheory.co "WHICH BEAT DO YOU FEEL?": corner-bracket card, header (SONIC DANCER, RHYTHM / nnn), two-line question, two neon stick dancers in panels A (cyan) and B (pink), tick rows with a playhead, "A / B · WATCH BOTH." then "OR BOTH? LISTEN AGAIN.", outro = song credit. The numbers are true: A on every beat and B on every other beat of the song's tempo; under 115 BPM, A every 8th note and B every beat. Dancers are angle poses through forward kinematics, snapping to each new pose on the hit. Knobs: ask, moves (shuffle, pump, twostep, rock), accent (neon, acid, sunset). 1080 x 1920, cairo via studio/csviz/core.py, ~16 s. **2026-12-21:** whole from frame 0 to the last frame (it faded in from black and out under a title card); the credit takes the "OR BOTH?" band for the last 1.6 s; A is exactly twice B; each panel's dots count its own beats. **2026-12-22 (23-35% skipped):** a bar of A alone on frame 0 (NOD WITH A.), a bar of B, then both; until then both danced unchanged for four seconds.
@@ -1383,6 +1399,14 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 | foxes | flat 1970s counting book; ochre, rust, olive | one zoom out: blanket, hill and night are foxes | "And the night lay down." |
 | safety | an aeroplane's safety card; charcoal, orange, grey | the card folds itself into a plane | "We have been landing shortly since 1974." |
 | socks | knitted puppets, tomato curtain, mustard desk | the camera goes down the arm | "We'll be right ba-" |
+| theatre | toy theatre of cut card on sticks; blush, berry, sage | the scenery folds away; the prompter's book runs out | "Line?" |
+| bus | plasticine with thumbprints; lemon, powder blue, pink | it stops everywhere he has been, and is in space | "Wow." |
+| hands | hand shadows by lamplight; lemon to umber | the bird stays when the hands go, and makes him | "That's actually really good." |
+| weather | enamel board, rubber magnets; mint, lemon | the country is a man; a lake is his eye | "But he'll notice a bird." |
+| cave | red earth and charcoal on a stone lit by fire | whatever they draw, comes | "You came." |
+| xray | an airport screen; white, amber, green, steel | the machine sees dread and a summer | "My mother helped." |
+
+`relief.py` makes flat shapes into wool, card, clay and enamel (material, round light, shadow). `PITCH` in scripts.py plays a voice a little higher (the child on the bus).
 
 - **Shape**: something ordinary said flatly, one impossible thing, a last line that lands on the picture. 18-36 s. Never the rainbow tunnel: the strange part is made of the medium.
 - **Song**: `drop_of` starts the song so that its biggest rise in level falls on the story's `hit`; ducked 13 dB under the voice, the singer out from the first line to the last (stems).
