@@ -1107,6 +1107,16 @@ Its ElevenLabs voice (workflow `show voice`, `studio/show/eleven_read.py`): [[vo
   6. **the shuttle.** The shortest: one hop, 0.7 km, 1.5 min. "The whole S in 20 seconds" is over in four beats, and then it goes back.
 
 
+## jump (retro.vibes.arcade, live 2026-12-23)
+`studio/jump_video.py`, page `studio/animkit/skills/jump/jump.html` (three.js, 540 x 960, 15-bit colour, hard pixels). An original game with one button: every jump is ten times as high as the last. A table (1 m), a roof, a tower (100 m), a balloon in the clouds (1 km), a jet (10 km), a rocket (100 km), a satellite (1,000 km); jump 8 goes through the sky of the level ("OUT OF BOUNDS"), shows the box the level is in and the other levels beside it, and falls all the way back to the garden, where the video starts again.
+- One world at its true size in metres (R = 6,371 km), with a logarithmic depth buffer; the ground is nested painted maps drawn first on their own layer, everything else over them. The zoom is real, the heights are true.
+- Every landing is on a beat, the big ones a bar apart; the fall ends on a beat. Knobs: `start`, `beyond`, `hero` (frog, chicken, penguin, pig), `light` (day, dusk, morning), `line`; colours, houses, coast and fields follow the seed.
+- `start` (the subject: never the same as on the last nights): garden (table, roof), beach (sandcastle, palm tree), market (shopping cart, shop sign), farm (hay bale, barn). The first landing is 1 m and the second 10 m; from the tower up the way is shared. A new place = a function in `START`, its ground in `lawn`, its names in `NAME`.
+- `beyond` (what is on the other side of the sky): `levels` (the box the level is in, and the others beside it), `gumballs` (the planet is one ball in a gumball machine), `giant` (the box is on a table and a giant of the same animal is playing, pressing JUMP on the beat). A new one = a block after the animal, its sky colours in `draw`; it is seen from about 110,000 km, where the frame is some 75,000 km wide.
+- The broken floor grows with the camera and hands over to the big scene between 100,000 m and 3,000 km: without that, half a second of the zoom was one flat blue.
+- **The shutter** (`shut` in jump.html): where the ground, the stripes or the checks rush past, the world is averaged over up to 0.18 s and the animal stays sharp. The first sample had up to 76% of the picture (9 x 16 blocks) going light and dark over three times a second in the fall; now 20-26% at the worst moment (limit 25%). Measure again when adding a place with stripes. It makes a video ~14 minutes on a runner (5 without).
+- The animal looks at us on frame 0, at the top of jumps 4 and 7, on the sky and at the end; otherwise it is seen from behind, as in the games this is about. Clouds keep 640 m from the balloon, or the camera is inside one (a white screen).
+
 ## one question, held (2026-12-22): corner, claw, nycdata, four new puzzles
 What the network's big posts share is one thing to wait for or look for. Built after Dylan's "let's do all of these ... improve retro vibes arcade, nostalgia, and nyc daily":
 - **corner** (nostalgia.hub.vhs) and **claw** (retro.vibes.arcade): `studio/suspense_video.py`, one three.js page `animkit/skills/suspense/`. corner: a screensaver logo at one constant speed whose misses shrink by the same amount every pass and which meets the corner on a bar line, the duo on the rug reacting. claw: three coins; slips, lets go over the glass, drops it in on a bar line.
@@ -1258,3 +1268,67 @@ Why: an instruction to your body in one line, a change you hear, faster on the b
 - `--frames b5.3,b29` draws beats; `CQ_CROWD_DRAFT=1` uses the repo's stems (never for a post); `--sound` writes only the wav. Every run prints LUFS, true peak and each state's level at 300 Hz - 8 kHz.
 - Anybody with a part gets a clear lane to the camera (`lane`), or the rows in front hide the joke. Everything that turns is a whole number of turns over the video, for the loop.
 - **Second pass (2026-12-22, Dylan: "a little too still and not enough happening")**: `crowd/shots.py` is the film, one shot table a game in beats (whips, cranes, close-ups, over two shoulders, inside the pit); the sun stays in every shot because the words are on it, and its words end above the horizon (y 888). `see` clears the lane to what a shot is for. `level()` reads the four stems for the picture. New in the crowd: sections with routines, four moves, surfers, shoulder pairs, a conga line, beach balls, a pit, phones, the two halves running at each other (`side`), everybody frozen in mid-air with the camera drifting (`freeze`). Rounds change colours and sky (`pal`); `side` keeps its team colours.
+
+## bandworlds (close__quarters; built 2026-12-23, paused until Dylan has seen the samples)
+
+`studio/bandworlds_video.py`: the two of them dancing in one unbroken take; on every bar line they and the place they are in are made of something else (thick oil paint, leaded glass, embroidery, plasticine, cut paper, neon tubes, a woodblock print), and for one bar the made world breaks and it is the footage itself. The last bar turns back into frame 0. No words, no lyric, only the song credit. Why: the page's best posts (707, 350, 346 views) were the two of them, really there.
+
+- `bandworlds/track.py` + `track/*.npz`: joints and face landmarks for each lofi clip, found once (MediaPipe models, Apache 2.0) and kept in git. A new clip needs its own: without one it is not used. The nearest-to-the-body check matters: the face finder alone slid onto a neck in ~5% of frames.
+- `people.py`: a cleaner matte (door, ball and bright wall between curls removed), a map of skin, hair, cap, shirt, jacket and trousers, and pins on each limb. Strokes, stitches and panes hang on the pins, so they travel with the sleeve and do not boil. Bodies are never reshaped.
+- `stuff.py` the seven materials, `sets.py` the seven places (own drawings, three palettes each), `stage.py` the camera over layers at depths, `turns.py` the changes, each worked the way the new stuff is worked (panes set, threads run, paper torn, a tube lit), starting at a moving hand.
+- The one in front or behind who owns the stretch is in time with his own words; the other's take is moved by whole bars. `find` picks a stretch where faces are seen, hands are not folded low and arms cut off by the phone's frame leave ours too.
+- Knobs: opens (first material, the freshness subject), pal, walk, drop. Songs: the ones they filmed themselves dancing to (Fixation, Won't Be the Same Again; Full Ride with one of them).
+- The painted bars are held at 10 pictures a second, which is what the cut-outs are; optical-flow in-betweens tore the arms. Fixation's measured beats slip around 0:85, so songs with a known Ableton project use its bar grid.
+- numpy, OpenCV, numba; 5.5 to 7.5 minutes on a runner.
+## slice (nyc.daily.aesthetic; studio/slice_video.py + studio/animkit/skills/slice/slice.html; live 2026-12-23 in the postcards' slot, Dylan: "looking good")
+One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone, the camera chases it once round the block, and it changes hands on a beat every ~1.9 s. A small window shows him all the while; the last landing is his hand, and the last frame runs into the first.
+- **Why**: the postcards (median 8.5 views) had no event and nothing to wait for; New York pages live on people not reacting ([[reviews/2026-12-22-niche-winners]]).
+- **Stops**: `steal`, four of the street's eight (`cab awning rats stickball couch hydrant inflatable dutch`), `train` on the el (or a street gag that throws it up where the block has no el), `tank`, `laundry`, two more of the street's, his hand. Knob `first` puts one of the eight first. The hydrant is a steam stack unless `time` is `day`.
+- **Knobs**: `block` (jackson-heights, astoria, bensonhurst, fordham, east-village: `BLOCKS`, real streets in the order the camera flies them with the houses on its left, so the block is the right way round on a map; an el only over a street that has one), `time` (golden, day, dusk, snow), `item` (slice, bagel, pretzel), `first`, `hook`. Houses, shops, clothes and stop order come from the seed.
+- **No repeats**: `block` is its SUBJECT, so nightly.py keeps the last three blocks out and top-up does not book a block again within three days (`cli._hold_days`); tests/test_slice.py checks both.
+- **A new gag**: a function in `K` that returns `recv` (where the food lands), `carry(k)` (its path while held), `hold` (share of the gap it is held), `arc` (height of the throw), `cam` and `update(t, u)` (u = 0 at the landing, 1 at the next one; negative before). Flight, camera and puffs come by themselves. Slots, with the room each has: `SLOTS`.
+- **Camera**: worked out for the whole film first and blurred round the loop; it turns with the food's own flight (`headed`). Turning it earlier points it at a wall on every corner.
+- `window.__path()` in the page reports, without drawing, every moment the camera or the food is inside a house, a house is between them or the food leaves the picture. Run it after touching `SLOTS`, a `cam` or a `carry`; it should be empty but for a frame or two.
+- Slow to draw (Chrome, software GL). The page draws at 85% with antialiasing on: antialiasing is about half the cost, but the ironwork shimmers without it. `data-no-timeline` on the root spares a 45 s wait for a GSAP timeline that is not there. 10 minutes a video on a runner with one Chrome (`CQ_WORKERS=1`, kit/anim.py; slice_video.py sets it), 19 with HyperFrames' own choice: software GL already uses every core. Smoke is soft pictures facing the camera that fade out close to it.
+
+## turn: the fake-out (2026-12-23, paused on psychedelic.station and math.explainer)
+`studio/turn_video.py`; scripts, facts and sources `studio/turn/scripts.py`; one film module (`sun.py`, `slinky.py`: camera, body, timing) and its shaders per script; `body.py` the person; `reads/` the voice. Research: [[reviews/2026-12-23-fakeout]].
+- **Shape**: a deadpan fact the picture believes in, one sentence that turns it on *you* with an object in it (a curtain, a cereal aisle), 1.5-2 s of nothing said while something still moves, the fact again as the way back, and there the song comes in (`drop_of`: a bar where the level jumps 5 dB and stays; songs without one exit 3). 36-42 s; the last frame runs into the first.
+- **Look**: GLSL ray marching on the processor (gl.py), one channel of light, one colour per script laid on after (`RAMPS`), depth of field, 2 exposures a picture (4 in the fast parts). Films have no cuts except where something fills the frame.
+- `sun`: one piece of light from the Sun's core to the back of a curtain; the day crosses the room; 7:00. `slinky`: ring by ring at true proportions (Cross & Wheatland), slowed ~60 times; airport and car are only the lights on the steel; the dot is the real average.
+- **Voice**: Kokoro, read once by `studio/turn_read.py` where huggingface.co can be reached, kept in the repo; change a line and it must be read again (exit 3 until then). `voice.book('turn', ...)` asks for the paid voice first (cast.py, off).
+- A script belongs to a page (`dice: {script: ...}`), and is one video: `REPEAT_DAYS` keeps it off for 60 days. The other six scripts are written, not drawn; none is for the notes pages.
+- To add one: the fact and its source first, read it out loud, then a film module with `shots`, `sfx`, `frame(t)`. Look at `--frames auto` before a full render; `--sound` writes only the mix.
+
+## tale: stories that each have their own world (2026-12-23, paused on psychedelic.station)
+`studio/tale_video.py`; words, casts and silences `studio/tale/scripts.py`; one module a story (`studio/tale/<story>.py`), the drawing table `studio/tale/kit.py` (cairo shapes, numpy / OpenCV media: no browser, no Blender); readings `studio/tale/reads`. Why: Dylan, 12-23, "they kind of all just feel the same": the old trips share dolls, room, popup and rainbow phase.
+
+| story | medium and palette | how it gets strange | last line |
+|---|---|---|---|
+| guide | oil paintings (real strokes, `Oil`) on a white museum wall; bottle green, vermilion | the sea leaks out of its frame, then the room is paint | "Goodnight, fourteen." |
+| aisle | three-ink print, halftone, plates off register; coral, green, yellow | the plates come apart and each is a man | "None of them got the milk." |
+| cards | black-and-white silent film, crooked sets, no voice | he takes NOT out of a title card; the film slips and burns | (he puts it before THE END) |
+| foxes | flat 1970s counting book; ochre, rust, olive | one zoom out: blanket, hill and night are foxes | "And the night lay down." |
+| safety | an aeroplane's safety card; charcoal, orange, grey | the card folds itself into a plane | "We have been landing shortly since 1974." |
+| socks | knitted puppets, tomato curtain, mustard desk | the camera goes down the arm | "We'll be right ba-" |
+
+- **Shape**: something ordinary said flatly, one impossible thing, a last line that lands on the picture. 18-36 s. Never the rainbow tunnel: the strange part is made of the medium.
+- **Song**: `drop_of` starts the song so that its biggest rise in level falls on the story's `hit`; ducked 13 dB under the voice, the singer out from the first line to the last (stems).
+- **Rate**: a pose is held (12-16 a second), so a film is 330-450 pictures.
+- **Voices**: ElevenLabs v4, one cast a story, bought ONCE on a runner by `studio/tale/read.py` and kept in the repo; nothing is bought at night. `--free` reads with Kokoro what the day's limit stops (`engine` in the json says which); a later run without `--free` replaces only those.
+- **New story**: lines in `scripts.py`, a module with `Film(R, beats, credit, seed)` (`rate`, `dur`, `hit`, `sfx`, `draw(t)`), `captions/tale-<story>.txt`, a new medium AND a new palette. `CQ_KNOBS='{"story":"aisle"}' python studio/tale_video.py studio/songs/talk 5 /tmp/s.png --frames auto`.
+
+## carts: six games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
+`studio/carts_video.py`, one file a game in `studio/carts/` on the shared `kit.py` (the song's beats as a clock, pixels, letters, little people, chip sounds). Why: 12 of the page's last 21 posts were the same two scenes, nearly all purple or brown. Here every video is another machine: size, palette, letters, HUD, camera and joke.
+| `play` | machine | palette | what happens |
+|---|---|---|---|
+| `park` | vector screen, 1981 | white and orange lines on black | 31 moves to parallel park, 36 people watching; perfect; no parking Tuesdays |
+| `sheet` | one-bit handheld with a crank, 216 x 384 | ink on silver | a fitted sheet (real cloth, wrong way round at first); four of four; he lies down |
+| `fridge` | four-colour home computer, 180 x 320 | yellow, red, green, black | a text adventure that counts how often he opens the fridge |
+| `sand` | 16-bit side-scroller, 270 x 480 | turquoise, coral, cream, full sun | hot sand, other people's things as stepping stones, the sea, the sandals. Red (Dylan) plays |
+| `lane` | isometric city builder, 360 x 640 | grass green, brick, asphalt | one more lane until one man is left, and he drives |
+| `hold` | electric pinball table, 540 x 960 | cream and red | on hold: caller 19 to 1, a human, "can you hold?" |
+- 40-44 beats (15-29 s by the song's tempo; under 0.345 s a beat it counts every second one), from a beat of the song; exits 3 where the song ends first, and `fridge` (much to read) on the three fastest songs. Something happens on every beat: a hop, a hit, a lane.
+- `park` and `hold` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
+- `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so six nights use them up: **a new game is a new file**, its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
+- Words sit in x 60-930, y 250-1500; the sound is the song with the game's bleeps ~15 dB under it.
