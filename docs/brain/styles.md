@@ -1180,3 +1180,12 @@ Why: an instruction to your body in one line, a change you hear, faster on the b
 - `joke`: switch, nap, ring, late, hat, stuck (see the file's header). `palette` 4, `venue` 4 (hills, roofs, school, tents).
 - `--frames b5.3,b29` draws beats; `CQ_CROWD_DRAFT=1` uses the repo's stems (never for a post); `--sound` writes only the wav. Every run prints LUFS, true peak and each state's level at 300 Hz - 8 kHz.
 - Anybody with a part gets a clear lane to the camera (`lane`), or the rows in front hide the joke. Everything that turns is a whole number of turns over the video, for the loop.
+
+## turn: the fake-out (2026-12-23, paused on psychedelic.station and math.explainer)
+`studio/turn_video.py`; scripts, facts and sources `studio/turn/scripts.py`; one film module (`sun.py`, `slinky.py`: camera, body, timing) and its shaders per script; `body.py` the person; `reads/` the voice. Research: [[reviews/2026-12-23-fakeout]].
+- **Shape**: a deadpan fact the picture believes in, one sentence that turns it on *you* with an object in it (a curtain, a cereal aisle), 1.5-2 s of nothing said while something still moves, the fact again as the way back, and there the song comes in (`drop_of`: a bar where the level jumps 5 dB and stays; songs without one exit 3). 36-42 s; the last frame runs into the first.
+- **Look**: GLSL ray marching on the processor (gl.py), one channel of light, one colour per script laid on after (`RAMPS`), depth of field, 2 exposures a picture (4 in the fast parts). Films have no cuts except where something fills the frame.
+- `sun`: one piece of light from the Sun's core to the back of a curtain; the day crosses the room; 7:00. `slinky`: ring by ring at true proportions (Cross & Wheatland), slowed ~60 times; airport and car are only the lights on the steel; the dot is the real average.
+- **Voice**: Kokoro, read once by `studio/turn_read.py` where huggingface.co can be reached, kept in the repo; change a line and it must be read again (exit 3 until then). `voice.book('turn', ...)` asks for the paid voice first (cast.py, off).
+- A script belongs to a page (`dice: {script: ...}`), and is one video: `REPEAT_DAYS` keeps it off for 60 days. The other ten scripts are written, not drawn; the four notes ones are for the pages' own cards, silent.
+- To add one: the fact and its source first, read it out loud, then a film module with `shots`, `sfx`, `frame(t)`. Look at `--frames auto` before a full render; `--sound` writes only the mix.

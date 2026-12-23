@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **the fake-out, `turn`** (paused on psychedelic.station and math.explainer until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in; ray-marched in GLSL, one unbroken camera move, twelve scripts, two drawn. Research: [[reviews/2026-12-23-fakeout]]. [[styles]]
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.
 - 2026-12-22 (22:15, Dylan on the samples: "a little too still ... but they're def good to post anyway", "Really like the lyric videos that will be a great series"): **live**: sonic.dancer `crowd` (three a day in turn from four styles, posts a day unchanged) and the illuminated-manuscript verse of Evil Close Quarters on @close__quarters. More movement for crowd, and more lyric verses, are being built.
 - 2026-12-22 (night): `gags` verse **manuscript** (Evil Close Quarters 2:33): an illuminated manuscript that comes alive, engine studio/gags_manuscript.py. `live: false` until Dylan has seen it. [[styles]]

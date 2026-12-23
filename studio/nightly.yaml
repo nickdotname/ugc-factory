@@ -1119,6 +1119,20 @@ targets:
     experiment: true           # until pond and dominoes are drawn (studio/doubling/questions.py)
     per_night: 1
     join: 24
+  - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
+    style: turn               # way back when the song comes in (docs/brain/reviews/2026-12-23-fakeout.md). Paused until Dylan has seen the sample.
+    paused: true              # Script `sun`. One script is ONE video (nightly keeps a script off the page for 60 days): draw more before it runs
+    experiment: true          # nightly. ~10-20 min on a runner, no browser and no speech model (the reading is in studio/turn/reads).
+    per_night: 1
+    join: 45
+    dice: {script: {sun: 1}}
+  - campaign: toon_edits      # the same on math.explainer: script `slinky`
+    style: turn
+    paused: true              # until Dylan has seen the sample
+    experiment: true
+    per_night: 1
+    join: 45
+    dice: {script: {slinky: 1}}
   - campaign: museum_zoom     # @zoom.into.art
     style: zoom
     per_night: 0               # 2 until 2026-12-08: the games below take two of the page's three posts a day
