@@ -306,6 +306,7 @@ def main():
                 cv2.imwrite(os.path.join(out, '%06.2f.jpg' % t), cv2.cvtColor(im, cv2.COLOR_RGB2BGR))
         print('script', key, being, place, hue, sv, 'dur', dur, 'acts', [(edge[i], a[1], a[2]) for i, a in enumerate(acts)], 'events', ev, 'inserts', ins, 'shots', len(cl), [(c['t0'], c['name']) for c in cl])
         shutil.rmtree(tmp, ignore_errors=True); return
+    env.setdefault('CQ_DIRECT', '1')                                # kit/shoot.mjs takes the pictures (docs/brain/playbooks/direct-capture.md); CQ_DIRECT=0: HyperFrames
     for sj, o, pl in takes:
         r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
         if not os.path.exists(o): sys.exit('spirit act in %s failed:\n' % pl + r.stdout[-2500:] + r.stderr[-2500:])

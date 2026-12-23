@@ -14,6 +14,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
@@ -124,10 +125,29 @@ def compare(work, times, theirs):
     say('direct:', direct(work, '-', '--time', 40, '--dur', seconds(work)).stdout.strip())
 
 
+def twice(work, out):
+    """CQ_SHOOT_CHECK=film: this folder as a film both ways, the encoders included: frames, length, and how far apart the same frame is,
+    beside how far apart its neighbours are (a film that is a frame late shows there). Then it stops: a check makes no video."""
+    from PIL import Image, ImageChops, ImageStat
+    a, b, shots = out.with_name(out.stem + '-hf.mp4'), out.with_name(out.stem + '-direct.mp4'), Path(os.environ.get('CQ_SHOOT_SHEET') or out.parent); t0 = time.time()
+    hyperframes('render', work, '-o', a, '--fps', FPS, '-q', 'high'); t1 = time.time(); r = direct(work, b, '--dur', seconds(work), '--fps', FPS); t2 = time.time()
+    if not (a.exists() and b.exists()): say('film: one of them made nothing', r.stderr.strip()[-500:]); sys.exit('check')
+    n = [int(subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', str(f)], capture_output=True, text=True).stdout.strip().strip(',') or 0) for f in (a, b)]
+    say(f'film: {seconds(work):.2f} s, frames {n[0]} and {n[1]}, HyperFrames {t1 - t0:.0f} s, direct {t2 - t1:.0f} s')
+    def frame(f, i):
+        q = shots / f'{f.stem}-{i:05d}.png'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(f), '-vf', f'select=eq(n\\,{i}),scale=270:480', '-frames:v', '1', str(q)], capture_output=True); return Image.open(q).convert('RGB')
+    gap = lambda x, y: sum(ImageStat.Stat(ImageChops.difference(x, y)).mean) / 3
+    for i in [int(min(n) * k / 8) + 1 for k in range(8)]:
+        x = frame(a, i); m = [ImageStat.Stat(z).mean for z in (x, frame(b, i))]
+        say(f'film: frame {i}: {gap(x, frame(b, i)):.2f} of 255; one frame early {gap(x, frame(b, i - 1)):.2f}, late {gap(x, frame(b, min(i + 1, min(n) - 1))):.2f}; mean colour', *[[round(c, 1) for c in q] for q in m])
+    sys.exit('check')
+
+
 def render(work, out):
     out = Path(out)
     if out.exists():
         out.unlink()
+    if os.environ.get('CQ_SHOOT_CHECK') == 'film': twice(work, out)
     if os.environ.get('CQ_DIRECT') == '1':
         r = direct(work, out, '--dur', seconds(work), '--fps', FPS)
         if out.exists() and r.returncode == 0:

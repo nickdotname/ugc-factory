@@ -39,7 +39,7 @@ jobs:
           read -r MODE STORY TIMES REST <<< "$(printf '%s' "$ASK" | head -1)"; mkdir -p out
           [[ "$STORY" =~ ^[a-z]+$ ]] || exit 1
           export CQ_KNOBS="{\"story\":\"$STORY\"}"
-          [ "$MODE" = check ] || SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
+          [ "$MODE" = check ] || [ "$MODE" = film ] || SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
           if [ "$TIMES" = free ]; then
             export CQ_ELEVEN_PAGES= CQ_NEED_ELEVEN=
             sudo apt-get install -y -qq espeak-ng >/dev/null; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
@@ -52,6 +52,10 @@ jobs:
               touch /tmp/mark; timeout 420 python "studio/${S}_video.py" studio/songs/talk 5 "$RUNNER_TEMP/x.png" "$F" "$T" 2>&1 | tail -6 | cut -c1-500 || true
               P=$(find /tmp "$RUNNER_TEMP" -newer /tmp/mark -name 'frame-*-direct.png' 2>/dev/null | head -1); [ -n "$P" ] && montage $(find "$(dirname "$P")" -name 'frame-*.png' | sort | head -6) -resize 400x -tile 6x -geometry +4+4 "out/check-$S.jpg" || true
             done
+          elif [ "$MODE" = film ]; then              # "film spirit free": the first act of a style as a film, both ways
+            export CQ_SHOOT_CHECK=film CQ_SHOOT_LOG="$PWD/out/film.txt" CQ_SHOOT_SHEET="$RUNNER_TEMP/s" CQ_WINDOW=40,62; unset CQ_KNOBS; mkdir -p "$CQ_SHOOT_SHEET"
+            timeout 2400 python "studio/${STORY}_video.py" studio/songs/talk 5 "$RUNNER_TEMP/x.mp4" 2>&1 | tail -20 | cut -c1-600 || true
+            H=$(ls "$CQ_SHOOT_SHEET"/*-hf-*.png | sort); montage $H -tile 8x -geometry +3+3 "$RUNNER_TEMP/hf.png"; montage ${H//-hf-/-direct-} -tile 8x -geometry +3+3 "$RUNNER_TEMP/direct.png"; convert "$RUNNER_TEMP/hf.png" "$RUNNER_TEMP/direct.png" -append "out/film-$STORY.jpg"
           elif [ "$MODE" = bench ]; then
             CQ_BENCH="$TIMES" timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames 0 | tee out/bench.txt
           elif [ "$MODE" = stills ]; then
