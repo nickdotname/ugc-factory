@@ -114,15 +114,15 @@ class Film:
     def draw(self, t):
         t = min(t, self.dur - 1e-3); pose = int(t * self.rate); x0, z = self.cam(t); b = self.B.pulse(t); L = self.L; lean = ease(ramp(t, L[1]['a'] - .1, L[1]['a'] + .9)) * (1 - ease(ramp(t, self.to13 - .3, self.to13)))
         wet = clamp(ramp(t, self.hit - .1, self.hit + 1.5)); spill = ease(wet)
-        level = lerp(2300, 700, ease(ramp(t, self.hit - .1, self.hit + 1.2))) + 1010 * ease(ramp(t, self.to14 - .6, self.to14 + .8)); level += 12 * math.sin(t * 2)      # where the water stands on the wall, in the wall's own pixels
+        level = lerp(2300, 700, ease(ramp(t, self.hit - .1, self.hit + 1.2))) + 1060 * ease(ramp(t, self.to14 - .6, self.to14 + .8)); level += 12 * math.sin(t * 2)      # where the water stands on the wall, in the wall's own pixels
         at = lambda cx: p.at(540, 860, 0, z)
-        p = Pen(WALL); o = Pen(None)                      # the room, and what is paint in it
+        p, o = Pen(WALL), Pen()                      # the room, and what is paint in it
         def everything(q, painted):
             with q.at(540, 860, 0, z):
                 q.c.translate(-x0, -860 + 0)
                 if not painted:
-                    g = q.box(-900, -900, 5400, 2580).fill(WALL); q.box(-900, 1600, 5400, 1200).fill(FLOOR); q.box(-900, 1560, 5400, 46).fill('#F7F3EA'); q.box(-900, 1602, 5400, 8).fill('#8C6539')
-                    for i in range(28): q.c.move_to(-900 + i * 200, 1608); q.c.line_to(-900 + i * 200 + (i - 14) * 60, 2500)
+                    q.box(-900, -900, 5400, 2680).fill(WALL); q.box(-900, 1700, 5400, 1200).fill(FLOOR); q.box(-900, 1660, 5400, 46).fill('#F7F3EA'); q.box(-900, 1702, 5400, 8).fill('#8C6539')
+                    for i in range(28): q.c.move_to(-900 + i * 200, 1708); q.c.line_to(-900 + i * 200 + (i - 14) * 60, 2500)
                     q.line('#9C7145', 3)
                 for cx, w, h, n in ((0, 780, 1010, '12'), (1600, 860, 700, '13'), (3200, 780, 1010, '14')):
                     if abs(cx - x0) > 1300: continue
@@ -136,7 +136,7 @@ class Film:
                                 if t < .5: lk = (0, .1)
                                 q.c.scale(.82, .82); q.c.translate(0, 60); woman(q, t, lk, speak if t < self.to13 + .5 else 0, 1 if 1.35 < t % 3.1 < 1.5 else 0, lean)
                             elif n == '13': sea(q, t, 40 * b + 330 * spill)
-                            else: q.c.scale(.8, .8); q.ink('#8FA08A'); q.c.paint(); self.inner(q, t); q.c.translate(0, 190); f = ease(ramp(t, R_ := L[4]['b'] - .55, R_ + .7)); visitor(q, t, f, max(0, math.sin(ramp(t, L[4]['b'] + .5, L[4]['b'] + 1.1) * math.pi * 2)) if f >= 1 else 0)
+                            else: q.c.scale(.8, .8); q.ink('#8FA08A'); q.c.paint(); self.inner(q, t); q.c.translate(0, 190); f = ease(ramp(t, L[4]['b'] - .55, L[4]['b'] + .15)); visitor(q, t, f, max(0, math.sin(ramp(t, L[4]['b'] + .5, L[4]['b'] + 1.1) * math.pi * 2)) if f >= 1 else 0)
         everything(p, False); everything(o, True); room = p.bgr().astype('f4') / 255; pic, al = o.layer()
         # the light: from above, falling off to the sides, a shadow under each frame
         yy = np.linspace(0, 1, H, dtype='f4')[:, None, None]; room = room * (1.04 - .20 * yy)
@@ -168,7 +168,7 @@ class Film:
         if t > self.L[5]['a'] - .2: mask = np.maximum(mask, ease(ramp(t, self.L[5]['a'] - .2, self.L[5]['a'] + 1.2)))        # by closing time the whole room is paint
         base = comp if t > self.L[5]['a'] - .2 else wide; img = comp * (1 - mask[..., None]) + OIL.paint(base, pose // 2) * mask[..., None]
         dk = .5 * (t >= self.off[0]) + .3 * (t >= self.off[1])
-        if dk: 
+        if dk:
             yy2, xx2 = np.mgrid[0:H, 0:W].astype('f4'); spot = np.exp(-(((xx2 - 540) / 430) ** 2 + ((yy2 - 790) / 560) ** 2)); img = img * (1 - dk + .62 * dk * spot[..., None]) * np.array([1.06, 1.0, .93], 'f4')
         # words
         cap = next((c for c in self.caps if c[0] <= t < c[1]), None); tp = Pen(); dark = dk > 0 or self.hit < t < self.to14; 

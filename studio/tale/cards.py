@@ -47,7 +47,7 @@ class Film:
     def __init__(self, R, B, credit, seed):
         self.credit, self.B = credit, B; n = lambda t: B.next(t) if len(B.t) else t; c = [0]
         for d in (1.5, 1.9, 2.1, 1.7, 1.5): c.append(n(c[-1] + d))            # face, card, he turns, card, eyes, then the card he walks onto
-        self.c = c; self.walkin = c[5] + 1.5; self.flip = n(self.walkin + 2.5); self.grab = n(self.flip + 1.5); self.hit = n(self.grab + 1.3); self.burn = n(self.hit + 1.7); self.gone = self.burn + 1.35; self.end = n(self.gone + .35); self.back = n(self.end + 1.5); self.put = n(self.back + 1.0); self.dur = n(self.put + 2.3)
+        self.c = c; self.walkin = c[5] + 1.0; self.flip = n(self.walkin + 2.5); self.grab = n(self.flip + 1.5); self.hit = n(self.grab + 1.3); self.burn = n(self.hit + 1.7); self.gone = self.burn + 1.35; self.end = n(self.gone + .35); self.back = n(self.end + 1.0); self.put = n(self.back + 1.0); self.dur = n(self.put + 2.3)
         self.sfx = [('reel', 0, self.gone), ('clunk', c[1], .6), ('clunk', c[3], .6), ('clunk', c[5], .6), ('pop', self.flip, .7), ('squeak', self.grab + .2, 1), ('squeak', self.grab + .65, 1.2), ('pop', self.hit, 1.5), ('thud', self.hit, 1), ('burn', self.burn - .1, 1.5), ('whoosh', self.gone - .5, .8), ('clunk', self.end, .7), ('squeak', self.back + .2, .7), ('thud', self.put, .9), ('reel', self.put + .9, self.dur - self.put - .9)]
         self.hush = [(self.gone - .1, self.put, .12)]
         yy, xx = np.mgrid[0:H, 0:W].astype('f4'); self.vig = np.clip(1.12 - .62 * (((xx - 540) / 700) ** 2 + ((yy - 960) / 1150) ** 2), .15, 1.05); self.bn = k.noise(5, 150, octaves=4); self.xx, self.yy = xx, yy

@@ -11,10 +11,10 @@ medium: the paint leaks, the inks come apart, the film burns, the safety card fo
   cards   a silent film whose title cards talk back  foxes   a flat 1970s counting book
   safety  the line drawings on an aeroplane's card   socks   two sock puppets on a talk show
 Readings: studio/tale/reads (ElevenLabs, bought once, in the repo; `cards` has none). The song plays all through, ducked under the
-voice, its singer out while somebody speaks, and comes in full where the story's own big moment (`hit`) is.
+voice, its singer out from the first line to the last, and comes in full where the story's own big moment (`hit`) is.
 
 Knob: story (SUBJECT)."""
-import importlib, json, os, random, subprocess, sys, tempfile, time
+import importlib, json, os, random, re, subprocess, sys, tempfile, time
 import numpy as np, cv2
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -39,7 +39,7 @@ class Reading:
         if [(l['who'], l['text']) for l in kept['lines']] != [(w, x) for w, x, _g in script]: print('skip: the kept reading of %s is not of these words (studio/tale/read.py)' % name); sys.exit(3)
         full = pcm(p + '.ogg'); t = lead
         for l, (who, text, gap) in zip(kept['lines'], script):
-            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; ws = [(w, a + t, b + t) for w, a, b in l['words']]; self.clips.append((t, y))
+            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; tx = [x for x in text.split() if re.search(r'\w', x)]; ws = [(w, a + t, b + t) for w, (_w, a, b) in zip(tx, l['words'])]; self.clips.append((t, y))
             self.lines.append(dict(who=who, text=text, a=t, b=t + l['dur'], words=ws)); t += l['dur'] + gap
         self.end = t; n = int(t * 100) + 200; e = np.zeros(n)
         for a, y in self.clips:
@@ -135,8 +135,8 @@ def sound(R, film, song_dir, t0, wav):
     dur = film.dur; n = int(dur * SR); t = np.arange(n) / SR; fit = lambda y: np.pad(y[:n], ((0, max(0, n - len(y))), (0, 0)))
     song = fit(pcm(os.path.join(song_dir, 'master.ogg'), t0, dur + .1, 2)); st = V.stems_of(song_dir); talk = [(l['a'], l['b']) for l in R.lines]
     def env(pad, up, down, gap): e = np.zeros(n, 'f4'); [np.maximum(e, np.clip(np.minimum((t - (a - pad) + up) / up, ((b + pad) + down - t) / down), 0, 1), out=e) for a, b in V.ranges(talk, pad=0, gap=gap)]; return e[:, None]
-    if talk and st: inst = sum(fit(pcm(p, t0, dur + .1, 2)) for p in st.values()); m = env(.12, .12, .3, .8); song = song * (1 - m) + inst * m
-    ref = loud(song); song = song * 10 ** ((-14.5 - ref) / 20); song *= 1 - (1 - 10 ** (-13 / 20)) * env(.02, .12, .45, .5)
+    if talk and st: inst = sum(fit(pcm(p, t0, dur + .1, 2)) for p in st.values()); m = env(.12, .12, .3, 99); song = song * (1 - m) + inst * m
+    ref = loud(song); song = song * 10 ** (((-14.5 if talk else -13.0) - ref) / 20); song *= 1 - (1 - 10 ** (-13 / 20)) * env(.02, .12, .45, .5)
     for a, b, g in getattr(film, 'hush', ()): song *= (1 - (1 - g) * np.clip(np.minimum((t - a) / .08, (b - t) / .05), 0, 1))[:, None]
     song *= np.interp(t, [0, .02, dur - .25, dur], [0, 1, 1, 0])[:, None]; v = np.zeros(n, 'f4'); stop = getattr(film, 'cut_voice', dur)
     for a, y in R.clips: i = int(a * SR); y = y[:n - i]; v[i:i + len(y)] += y
