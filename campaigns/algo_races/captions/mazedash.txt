@@ -1,0 +1,30 @@
+same maze, same speed, four different rules
+🎧 {name} – @close__quarters #algorithms #computerscience #maze #pathfinding #coding
+
+---
+the left hand rule is a real way out of a maze. so is the right
+🎧 {name} – @close__quarters #algorithms #mazesolver #computerscience #simulation #coding
+
+---
+being greedy is fast until it is a dead end
+🎧 {name} – @close__quarters #algorithms #computerscience #maze #pathfinding #coding
+
+---
+a coin flip has no memory. watch what that costs
+🎧 {name} – @close__quarters #algorithms #mazesolver #computerscience #simulation #coding
+
+---
+depth first: take every wrong turn once, never twice
+🎧 {name} – @close__quarters #algorithms #computerscience #maze #pathfinding #coding
+
+---
+you picked one in the first second. be honest
+🎧 {name} – @close__quarters #algorithms #mazesolver #computerscience #simulation #coding
+
+---
+one step. after all of that, one step
+🎧 {name} – @close__quarters #algorithms #computerscience #maze #pathfinding #coding
+
+---
+nobody gets a head start. the rule does all of it
+🎧 {name} – @close__quarters #algorithms #mazesolver #computerscience #simulation #coding

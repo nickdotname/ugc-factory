@@ -1059,6 +1059,12 @@ targets:
     dice: {opener: {none: 3, punch: 1}}
     per_night: 1   # 2026-12-22: one slot to vacuum (race 414 median, race2 1,614). Was 2               : 5 until 2026-11-26
     join: 30
+  - campaign: algo_races     # studio/mazedash_video.py (2026-12-22): four rules RUN up one tall maze, one step apart at the line, the lava behind them
+    style: mazedash            # Paused until Dylan has seen the samples; then it takes `race`'s slot (race: per_night 0, style_quota mazedash 1).
+    paused: true               # posts_per_day stays as it is.
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: algo_races     # studio/vacuum_video.py (2026-12-22): four robot vacuums, one messy room, first to 100%
     style: vacuum
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes

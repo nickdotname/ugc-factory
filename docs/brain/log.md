@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22 (night): **`mazedash`** for algorithm.races (paused, samples made): `race`'s mazes as bodies that run, with lava, a crown and a photo finish. Loops with a headline turn into frame 0 along an edge instead of dissolving (`studio/loopend.py`); tinycode has its picture on frame 0. [[styles]]
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.
 - 2026-12-22: **crowd games, second pass** (Dylan: more moving around): a real camera with a shot table per game, bigger dancing, several stories at once, a stage that listens to the stems. [[styles]]
 - 2026-12-22 (22:15, Dylan on the samples: "a little too still ... but they're def good to post anyway", "Really like the lyric videos that will be a great series"): **live**: sonic.dancer `crowd` (three a day in turn from four styles, posts a day unchanged) and the illuminated-manuscript verse of Evil Close Quarters on @close__quarters. More movement for crowd, and more lyric verses, are being built.
