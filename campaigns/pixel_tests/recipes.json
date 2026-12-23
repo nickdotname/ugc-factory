@@ -143,6 +143,10 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
    ]
   },
   "timing": {
@@ -3548,6 +3552,79 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s06_kickgame_545575.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "kickgame",
+   "seed": 545575,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "project",
+    "hits": [
+     15,
+     74,
+     88,
+     103,
+     118,
+     133,
+     147,
+     162,
+     177,
+     192,
+     206,
+     221,
+     236,
+     251,
+     265,
+     280,
+     295,
+     310,
+     324,
+     339,
+     354
+    ],
+    "final": 369,
+    "traps": [
+     214,
+     243,
+     273,
+     302,
+     332,
+     361
+    ],
+    "levels": [
+     0.0,
+     2.351,
+     6.285
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "needle",
+    "crowd": "round",
+    "speed": "rush",
+    "palette": "crystal",
+    "duo": "santa",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3737,6 +3814,10 @@
     "santa",
     "elf",
     "none"
+   ],
+   "credit": [
+    "persistent",
+    "tag"
    ]
   },
   "timing": {
