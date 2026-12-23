@@ -178,6 +178,27 @@ def desk_front(): p = Pen((-.36, -.01, .36, .44), PP); p.rect(-.33, 0, .07, .40)
 def desk_top(): p = Pen((-.36, -.02, .36, .44), PP); p.rect(-.34, 0, .68, .42, .015).both(['#b57a40', '#e0ac6a'], w=.012); [p.blob([(-.3, .07 + .09 * k), (0, .09 + .09 * k), (.3, .06 + .09 * k)], False).line('#8a5228', .006) for k in range(4)]; return p
 
 
+def props(k):
+    """Small things at the front corners, close to the lens."""
+    p = Pen((-.34, -.02, .34, 1.0), 420)
+    if k == 'A': fir(p, 0, 0, .95, .30)
+    elif k == 'B':
+        p.rect(-.03, 0, .06, .5).both(['#4a2616', '#7b4425'], w=.010); p.rect(-.17, .48, .34, .24, .05).both(['#1f3f86', '#4a7ad0'], w=.012); p.rect(-.12, .60, .24, .03, .01).fill(INK); p.rect(.17, .55, .03, .20).both(RED, w=.008); p.ell(0, .02, .22, .13, 0, 180, True).both(['#1f5a34', '#5aa04a'], w=.010); [p.ell(-.15 + .1 * i, .07 + .03 * (i % 2), .035).both(c, w=.007) for i, c in enumerate(('#f2788a', '#ffd65a', '#f2788a', '#ffffff'))]
+    elif k == 'C':
+        for i, (w, c) in enumerate(((.30, '#8c1022'), (.26, '#1f3f86'), (.28, '#1b6b70'), (.22, '#c98407'))): p.rect(-w + .03 * (i % 2), .115 * i, 2 * w, .11, .02).both([mix(c, '#000', .2), c], w=.010); p.rect(-w * .7, .115 * i + .03, w * .25, .05).fill(G1, foil=1.); p.rect(w * .5, .115 * i + .03, w * .25, .05).fill(G1, foil=1.)
+        p.ell(0, .57, .115, .105).both({'r': ['#ff9a8a', '#d2283c', '#8c1022'], 'at': (-.03, .60, .14)}, w=.012); p.blob([(0, .67), (.02, .73), (.0, .76)], False).line('#4a2616', .018); p.blob([(.02, .70), (.09, .76), (.12, .70)]).both('#5aa04a', w=.008)
+    elif k in 'DE':
+        for i, (x, h) in enumerate(((-.18, .42), (0, .62), (.18, .42))): p.rect(x - .045, .22, .09, h - .22 + .1, .01).both(['#e9d5b4', '#fffaf0', '#e0c8a0'], ang=0, w=.009); p.blob([(x, .33 + h), (x + .034, .22 + h), (x, .13 + h), (x - .034, .22 + h)]).both(['#ff8a2a', '#ffd65a', '#fffbe0'], line='#c8641a', w=.006)
+        p.blob([(-.24, .26), (.24, .26), (.20, .20), (.05, .16), (.04, .08), (.15, .0), (-.15, .0), (-.04, .08), (-.05, .16), (-.20, .20)]).gold(.010)
+    else:
+        p.blob([(-.24, 0), (.24, 0), (.22, .10), (.10, .20), (.075, .48), (.16, .55), (-.16, .55), (-.075, .48), (-.10, .20), (-.22, .10)]).both(['#16244e', '#3f62b0'], line=G2, w=.016); p.ell(0, .68, .16).both({'r': ['#8aa8f0', '#2b56a8', '#14285a'], 'at': (-.04, .72, .2)}, w=.012); [p.ell(q * .055, .69, .022).fill('#fff') for q in (-1, 1)]; [p.ell(q * .055 + .006, .69, .010).fill(INK) for q in (-1, 1)]
+    return p
+
+
+def tab():
+    p = Pen((-.20, -.36, .20, .42), 420); p.rect(-.12, 0, .24, .40).both('#efe2c4', w=.008); p.blob([(-.17, .02), (.17, .02), (.17, -.20), (.08, -.32), (-.08, -.32), (-.17, -.20)]).both(['#a01824', '#e0444a'], line=G2, w=.016); p.text('PULL', 0, -.115, .068, track=.06).fill('#fff3d2'); p.poly([(-.05, -.16), (.05, -.16), (0, -.245)]).fill(G1, foil=1.); return p
+
+
 def desk_lid(): p = Pen((-.40, -.02, .40, .56), 420); p.rect(-.37, 0, .74, .52, .05).both(['#8c1022', '#d2283c'], w=.014); p.rect(-.335, .035, .67, .45, .035).line('#fff3d2', .012); p.text('NO', 0, .115, .29, track=.05).fill('#fff8e4'); return p
 
 
@@ -232,7 +253,7 @@ def e_window():
         for k in range(n):
             a0, a1 = 360 * k / n + 1.6 / max(r1, .3), 360 * (k + 1) / n - 1.6 / max(r1, .3)
             if n == 1: p.ell(0, 1.55, r1).fill({'r': ['#fffbe0', '#ffd65a'], 'at': (0, 1.55, r1)}); continue
-            q = [(r0 * math.cos(math.radians(a)), 1.55 + r0 * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 6)] + [(r1 * math.cos(math.radians(a)), 1.55 + r1 * math.sin(math.radians(a))) for a in np.linspace(a1, a0, 6)]; c = GLASS[(k * 3 + o + n) % 7]; p.poly(q).fill([c, mix(c, '#ffffff', .35)])
+            q = [(r0 * math.cos(math.radians(a)), 1.55 + r0 * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 6)] + [(r1 * math.cos(math.radians(a)), 1.55 + r1 * math.sin(math.radians(a))) for a in np.linspace(a1, a0, 6)]; c = GLASS[(k * 3 + o + n) % 7]; p.poly(q).fill([c, mix(c, '#ffffff', .12)])
     p.unclip(); p.ell(0, 1.55, .83).goldline(.02); p.arch(0, .30, 2.2, 2.35, .35).goldline(.024); return p
 
 

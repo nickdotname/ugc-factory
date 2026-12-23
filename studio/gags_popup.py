@@ -30,7 +30,7 @@ def main(song_dir, seed, out, verse=None):
     import cv2, numpy as np, knobs as K, pagetake as PT
     from popup import film as F, light
     K.pick('verse', [(verse or {}).get('key', 'popup')], __import__('random').Random(seed)); arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-    with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: cr = json.load(fh)['title'] + '  ·  @close__quarters'
+    with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: cr = json.load(fh)['title'] + '  -  @close__quarters'
     w = int(arg('--w', 1080)); room = light.Room(w, w * 16 // 9, sm=int(arg('--sm', 1024))); n = int(round(F.DUR * F.FPS)); t0 = time.time()
 
     def frame(i, prev):
@@ -44,11 +44,10 @@ def main(song_dir, seed, out, verse=None):
         c = min(int(arg('--cols', 8)), len(ims)); ims += [np.zeros_like(ims[0])] * (-len(ims) % c); cv2.imwrite(arg('--sheet'), np.vstack([np.hstack(ims[i:i + c]) for i in range(0, len(ims), c)])); print('sheet', arg('--sheet'), '%.1f s' % (time.time() - t0)); return
     tmp = tempfile.mkdtemp(prefix='popup-'); vid = os.path.join(tmp, 'v.mp4')
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (room.W, room.H), '-r', str(F.FPS), '-i', '-', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-preset', os.environ.get('CQ_PRESET', 'medium'), '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p', vid], stdin=subprocess.PIPE)
-    prev = light.persp(1, 1, .1, 10) @ np.eye(4); prev = None
+    prev = None
     for i in range(n):
         im, prev = frame(i, prev); enc.stdin.write(im.tobytes())
         if i % 60 == 0: print('frame', i, 'of', n, '%.0f s' % (time.time() - t0), flush=True)
-        if abs(i / F.FPS - .97) < .02 or i == 0: prev = prev if i else None
     enc.stdin.close()
     if enc.wait(): sys.exit('encode failed')
     d = n / F.FPS; r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-ss', '%.3f' % F.T0, '-t', '%.3f' % d, '-i', PT.master_of(song_dir), '-map', '0:v', '-map', '1:a', '-af', 'afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.04' % (d - .04), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], capture_output=True, text=True)

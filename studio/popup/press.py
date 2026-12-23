@@ -265,9 +265,11 @@ def cut(pen, margin=.03, th=.028, side=None, back=None, eps=.7, paper=CREAM, mot
 
 def word(s, size, face, side='#3a1420', track=.02, margin=.055, up=.05, ppu=460, th=.05, outline=True, base=None, inline=True, foil=False):
     """A word as two layers: the letters, thick, over a die-cut backing. Origin: the middle of the baseline. base: a foot under the letters (its height)."""
-    _g, w, _k = FONT.layout(s, size, track); b = (-w / 2 - .12, -.12 - (base or 0) - size * .25, w / 2 + .12, size * 1.35 + .1)
+    _g, w, _k = FONT.layout(s, size, track); b = (-max(w / 2, .15) - .12, -.12 - (base or 0) - size * .25, max(w / 2, .15) + .12, size * 1.35 + .1)
     p = Pen(b, ppu); p.text(s, 0, 0, size, track=track).fill(side, keep=True).line(side, margin * 1.2)
-    if base: p.rect(-w / 2 - .02, -base, w + .04, base + size * .12, .02).both(side, side, .03)
+    if base and base < .2: p.rect(-w / 2 - .02, -base, w + .04, base + size * .12, .02).both(side, side, .03)
+    elif base:                                                         # a tall one stands on two posts
+        for q in (-1, 1): p.rect(q * w * .455 - .035, -base, .07, base + size * .2, .01).both(['#5e3417', '#a06a34', '#5e3417'], ang=0, w=.010); p.rect(q * w * .455 - .09, -base, .18, .05, .01).gold(.008)
     p.text(s, 0, 0, size, track=track).line(G2, margin * .55, foil=1.0)
     back = cut(p, margin=.018, th=.022)
     q = Pen(b, ppu); q.text(s, 0, 0, size, track=track)

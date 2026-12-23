@@ -71,7 +71,7 @@ float lz(vec2 u){ float d=texture(uD,u).r; return uZ.x*uZ.y/(uZ.y-d*(uZ.y-uZ.x))
 float coc(float z){ return clamp(abs(1./uF-1./z)*uAp, 0., .020); }
 void main(){ float z=lz(uv); vec4 q=uC2P*vec4((uv*2.-1.)*uTan*z, -z, 1.); vec2 v=(uv-(q.xy/q.w*.5+.5))*uSh; float L=length(v*vec2(.5625,1.)); v*=min(1.,.05/max(L,1e-5));
   float r0=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))); float c0=coc(z); vec3 s=texture(uX,uv).rgb; float w=1.; vec2 as=vec2(1.7778,1.);
-  float big=max(c0,.012); int n = 20;
+  float big=max(c0,.008); int n = 20;
   for(int k=0;k<n;k++){ float a=6.2832*r0+2.39996*float(k), r=sqrt((float(k)+.5)/float(n)); float f=(float(k)+r0)/float(n)-.5; vec2 d=vec2(cos(a),sin(a))*r*big*as; vec2 u=uv+d+v*f; float zz=lz(u), c=coc(zz); c = zz>z ? min(c,c0) : c; float g=smoothstep(r*big-.0012, r*big+.0006, c); vec3 t=min(texture(uX, uv + d*g + v*f).rgb, vec3(6.)); float ww=g>.02?g:.0; if(L>.0008) ww=max(ww,.35); s+=t*ww; w+=ww; }
   o=vec4(s/w,1.); }'''
 FN = '''#version 330
