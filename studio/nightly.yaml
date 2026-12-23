@@ -1128,9 +1128,9 @@ targets:
     style: doubling
     paused: false              # live 2026-12-22 (Dylan: "They're good to be posted"): sand and blocks take turns
     experiment: true
-    # 2026-12-23: pond and dominoes are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
-    # HELD in studio/doubling/questions.py. With all four, one a night never repeats inside the three-night rest.
-    retire: {question: [pond, dominoes]}
+    # 2026-12-23: pond, dominoes and penny are drawn and wait for Dylan's yes. To switch them on: take them out of `retire` here and out of
+    # HELD in studio/doubling/questions.py. With four or more, one a night never repeats inside the three-night rest.
+    retire: {question: [pond, dominoes, penny]}
     per_night: 1
     join: 24
   - campaign: museum_zoom     # @zoom.into.art
