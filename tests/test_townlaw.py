@@ -32,6 +32,7 @@ def test_a_ready_story_builds(story):
 
 
 def test_drummer_is_on_the_record():
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
     import json; d = os.path.join(REPO, 'studio', 'songs', 'myth-of-sisyphus'); sp = T.build('drummer', '/tmp', None, .4387)[0]; cue = L.STORIES['drummer']['cue']
     hits = [h[0] for h in T.drum_hits(d, cue[0] - 6, cue[2] + 3)]
     assert max(h for h in hits if h < cue[0] + .1) > cue[0] - .1 and not [h for h in hits if cue[0] + .1 < h < cue[1] - .06 and h not in (116.535, 120.097, 123.21)]
