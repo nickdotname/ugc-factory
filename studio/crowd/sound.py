@@ -94,4 +94,19 @@ def lufs(y, tmp='/tmp'):
 def finish(y, want=-11.0, ceil=-1.6):
     """Up to `want` LUFS under a look-ahead limiter; the ceiling leaves room for what AAC adds."""
     from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    y = limited(y, want, ceil); w = int(.030 * SR)
+    for _ in range(6):                                          # AAC adds up to 3 dB on a lone hit: hear it as it will be posted, and duck only there
+        d = aac(y)[:len(y)]; pk = np.abs(sg.resample_poly(np.pad(d, ((0, len(y) - len(d)), (0, 0))), 4, 1, axis=0)).max(1)[:len(y) * 4].reshape(-1, 4).max(1); c = 10 ** (-1.3 / 20)
+        if pk.max() <= c * 1.01: break
+        g = np.minimum(1, c / np.maximum(pk, 1e-9)) ** 1.15; y = y * uniform_filter1d(minimum_filter1d(g, 2 * w + 1), w)[:, None]
+    return y
+
+
+def aac(y):
+    """y after the round trip through the encoder main() uses."""
+    f = '/tmp/cq-a-%d' % os.getpid(); sf.write(f + '.wav', y, SR, subtype='FLOAT'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f + '.wav', '-c:a', 'aac', '-b:a', '224k', f + '.m4a'], check=True); r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f + '.m4a', '-f', 'f32le', '-ac', '2', '-'], capture_output=True).stdout; os.remove(f + '.wav'); os.remove(f + '.m4a'); return np.frombuffer(r, np.float32).reshape(-1, 2).astype(np.float64)
+
+
+def limited(y, want, ceil):
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
     L, _ = lufs(y); y = y * 10 ** ((want - L) / 20); c = 10 ** (ceil / 20); up = np.abs(sg.resample_poly(y, 4, 1, axis=0)).max(1); pk = up[:len(up) // 4 * 4].reshape(-1, 4).max(1); g = np.minimum(1, c / np.maximum(pk, 1e-9)); w = int(.004 * SR); g = uniform_filter1d(minimum_filter1d(g, 2 * w + 1), w); return y * np.pad(g, (0, max(0, len(y) - len(g))), constant_values=1)[:len(y), None]
