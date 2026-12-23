@@ -29,7 +29,7 @@ def fake_voice(monkeypatch, per_word, pause):
         secs = round((words * per_word + stops * pause) * 1.1 / speed + tail, 3)
         calls.append((text, voice, speed))
         return '/nowhere/%d.wav' % len(calls), secs, []
-    monkeypatch.setitem(sys.modules, 'voice', types.SimpleNamespace(speak=speak))
+    monkeypatch.setitem(sys.modules, 'voice', types.SimpleNamespace(speak=speak, book=lambda page, lines: False))
     monkeypatch.setattr(mv, 'inner_fx', lambda wav, t, out: wav)      # no ffmpeg in the tests job
     monkeypatch.setattr(mv, 'npc_fx', lambda wav, t, out: wav)
     return calls
