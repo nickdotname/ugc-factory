@@ -216,7 +216,7 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
         "daylight": (("earth-daylight",), ("daylight", "sunrise", "day length", "length of day")),
     },
     "ascii_art": {
-        "letters": (("ascii-wild", "ascii-goldfish", "ascii-galaxy", "ascii-aurora", "ascii-daisies",
+        "letters": (("ascii-wild", "cover_ascii-narcissus", "cover_ascii-snowdrop", "cover_ascii-violet", "cover_ascii-daffodil", "ascii-goldfish", "ascii-galaxy", "ascii-aurora", "ascii-daisies",
                      "ascii-planet", "ascii-boulder", "ascii-jelly"), ("ascii", "text art", "typography")),
         "pixel": (("ascii-bridge", "ascii-court", "ascii-hoops", "ascii-subway"), ("pixel", "isometric")),
         "court": (("ascii-court",), ("tennis",)),
