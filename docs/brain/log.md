@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: Subway Maintenance 1:46 is **"that station is under maintenance"** (Dylan); the transcription had dropped the last word. lines.json has it at 109.26 s (forced alignment 109.30 to 110.76, and the vocal's own attack). The 7 film ends on it: the last stop's gate slams on the word. No other format draws this line. The lines after it ("all that time", "you engraving") sound wrong too and wait for his words.
 - 2026-12-23: **nyc.daily.aesthetic, `held`, the 7 train** (`soon=True`: not live until Dylan has seen it): you are on the 5:29 local, the 5:31 express passes you just before 90 St with the song on board. Two real trips of the timetable; 52 St and 69 St go by closed, as they are through 2027. [[styles]]
 - 2026-12-23: **zoom.into.art gets a lyric film that stages itself** (`lyricmat`, paused): it takes the film slot when no hand-made film is left; only verses whose words Dylan has checked. New in the engine: `selection.stand_in`, `stands_in_for` on a target. [[styles]]
 - 2026-12-23: **retro.vibes.arcade `jump` is live** (Dylan saw the sample: "looking good"): an original game, every jump 10x higher, out through the sky and back. One a day in one of `arcade3d`'s two slots (its median was 39 views, the page's lowest); posts a day stay 7. Four starting places and three things to find out of bounds, so no two nights look alike. [[styles]]

@@ -51,8 +51,17 @@ def test_the_7_is_the_7(seven):
 def test_the_7_on_screen(seven):
     F = seven.spec['F']; names = [f['name'] for f in F]; assert [k for k in ('52 St', '61 St \u2013 Woodside', '69 St') if k in names] == ['52 St', '61 St \u2013 Woodside', '69 St']
     i = names.index('52 St'); assert '46 St \u2013 Bliss St' not in names[i:] and '61 St \u2013 Woodside' not in names[names.index('69 St'):]      # a name never comes back
-    assert 'at2' not in F[0] and any(f['sing'] and f['sing'][-1][1] for f in F)                   # "under" is sung to the end
+    assert 'at2' not in F[0] and any(f['sing'] and f['sing'][-1][1] for f in F)
     assert not any(f['sing'] and f['say'] for f in F) and F[-1]['strike'] == '21.3'
+
+
+def test_the_station_is_under_maintenance(seven):
+    """Dylan, 2026-12-23: the line is "that station is under maintenance"; its words are where lines.json has them, and the gate is shut on its last s."""
+    import json
+    said = [w for l in json.loads((REPO / "studio" / "songs" / "subway-maintenance" / "lines.json").read_text(encoding="utf-8")) for w in l[1] if 106.4 < w[1] < 110.8]
+    assert [tuple(w) for w in said] == seven.SING and ' '.join(w for w, _ in said) == 'that station is under maintenance'
+    F = seven.spec['F']; hit = next(f['b'] for f in F if f.get('gate', 0) > .95); assert abs(hit - seven.SLAM) < .06 and abs(seven.RESUME + (seven.SLAM - seven.HOME) * H.BEAT - 110.8) < .03
+    assert not any('gate' in f for f in F if f['b'] < seven.HOME + 4) and F[-1]['pig'][0] > F[0]['x'] and F[-1]['say'] == ['the pigeon', 'took the express']
 
 
 def test_the_7_has_its_own_captions():
