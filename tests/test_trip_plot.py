@@ -132,7 +132,11 @@ def test_the_join_covers_the_longest_trip():
 
 def test_what_the_lines_say_is_in_the_picture():
     """2026-12-22: trip.html draws the plot it is given: who speaks is somebody standing there, and the plots that name a thing have it."""
+<<<<<<< HEAD
     h = open(os.path.join(ROOT, 'studio', 'animkit', 'skills', 'sims', 'trip.html'), encoding='utf-8').read()
+=======
+    with open(os.path.join(ROOT, 'studio', 'animkit', 'skills', 'sims', 'trip.html'), encoding='utf-8') as fh: h = fh.read()
+>>>>>>> story-bank
     says = re.search(r'const SAYS = (.*?)\[PLACE\]', h).group(1)
     for pl, ps in specs.TRIP_PLOTS.items():
         for p in ps:
