@@ -5040,8 +5040,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-acf7deea-0f56-4657-8c6e-0a5f1a58a4ae",
+      "post_ids": {
+        "petri_ig": "igo-acf7deea-0f56-4657-8c6e-0a5f1a58a4ae"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
