@@ -1,2 +1,2 @@
 sheet out/fruit.png {'medium': 'fruit', 'season': 'summer'} n 404 land 236 {'medium': 'fruit', 'lift': 1.0}
-fruit exit 0 23 s 4 cpus
+fruit exit 0 26 s 4 cpus
