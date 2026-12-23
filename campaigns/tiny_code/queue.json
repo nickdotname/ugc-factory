@@ -42,9 +42,9 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8ed794a7-54bd-4b52-818b-bfb7a922f444",
           "last_error": null,
           "scheduled_for": "2026-12-24T19:01:40-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "same code every frame. only t changes.\ncreative coding · generative art · python · numpy\n🎧 Recess (Rewind) – @close__quarters #creativecoding #generativeart #python #numpy #codeart\n\nstream Recess (Rewind): link in bio"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
