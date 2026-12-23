@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 import knobs as K
 from carts import kit
 
-GAMES = ['park', 'sheet', 'fridge', 'sand', 'lane', 'hold']
+GAMES = ['park', 'sheet', 'fridge', 'sand', 'lane', 'hold', 'reply', 'heat', 'bill', 'store', 'trip', 'halls']
 W, H, FPS = 1080, 1920, kit.FPS
 
 

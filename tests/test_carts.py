@@ -24,7 +24,7 @@ def test_it_plays(name, beat):
 def test_a_loop_that_closes_itself():
     for name in GAMES:
         G = importlib.import_module("carts." + name).Game
-        if name in ("park", "hold"):
+        if name in ("park", "hold", "trip"):
             clock = kit.Clock([k * .5 for k in range(120)], 0, G.TICKS); g = G(clock, 3, "x"); a, z = g.draw(0, 0), g.draw(clock.beat(clock.n - 1), clock.n - 1)
             assert G.FADE == 0 and (np.abs(a.astype(int) - z).max(2) > 60).mean() < .16, name
 

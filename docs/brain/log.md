@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: six more `carts` (reply all, the thermostat, the bill, the showroom, one trip, the hallway), twelve in all, still **paused**. The first six: bigger bubbles in `lane` and `sand`, `fridge` a third shorter to read, `park` opens on the car's bumper, `hold` stands still over its loop. [[styles]]
 - 2026-12-23: `carts` (retro.vibes.arcade, **paused** until Dylan has seen the samples): six invented 2D games, each from another machine with its own size, palette and joke (parallel parking in vector lines, a fitted sheet in one bit, a fridge text adventure, hot sand, one more lane, please hold). [[styles]]
 - 2026-12-23 (Dylan: "the still ones are also fine to post. We'll just test out the different ones"): `doubling` posts sand and blocks in two takes, `still` (as before #620) and `flying`, half and half by `dice`; one question for the rest rule, posts a day unchanged. Decide at about 6 posts of each ([[learning]]).
 - 2026-12-23 (11:06, Dylan: "Yes yes yes"): **live**: `bandworlds` (@close__quarters, taking turns with breakdown, trials), `drops` (earth.data.live, a `track` slot), `freeze` (rotation.illusions, an `illusion` slot, trials first), `surround` (@sonic.dancer, in the turn), `burst` (physics.bounce.lab, a `physics` slot, trials first), 8bit.tests' three levels (one oddone in three, bars back in). The two fake-outs go out by hand (one script = one film). Posts per day unchanged.
