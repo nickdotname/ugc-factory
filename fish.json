@@ -1,0 +1,1 @@
+{"knobs": {"world": "fish", "look": "a", "hook": "0"}, "menu": {"world": ["farm", "fish", "kart", "pause", "snow"], "look": ["a", "b"], "hook": ["0", "1", "2"]}, "weights": {"hook": {"0": 3.0, "1": 1.0, "2": 1.0}}, "plan": {"t0": 41.6247, "t1": 57.5971, "route": ["fish"], "stunts": [], "what": "fish (jade): THIS LAKE HAS 1 FISH"}}

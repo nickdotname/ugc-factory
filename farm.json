@@ -1,0 +1,1 @@
+{"knobs": {"world": "farm", "look": "a", "hook": "0"}, "menu": {"world": ["farm", "fish", "kart", "pause", "snow"], "look": ["a", "b"], "hook": ["0", "1", "2"]}, "weights": {"hook": {"0": 3.0, "1": 1.0, "2": 1.0}}, "plan": {"t0": 30.3537, "t1": 43.8748, "route": ["farm"], "stunts": [], "what": "farm (carrot): one of them won't grow"}}

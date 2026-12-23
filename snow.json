@@ -1,0 +1,1 @@
+{"knobs": {"world": "snow", "look": "a", "hook": "0"}, "menu": {"world": ["farm", "fish", "kart", "pause", "snow"], "look": ["a", "b"], "hook": ["0", "1", "2"]}, "weights": {"hook": {"0": 3.0, "1": 1.0, "2": 1.0}}, "plan": {"t0": 40.0476, "t1": 52.3553, "route": ["snow"], "stunts": [], "what": "snow (noon): he can't spill the coffee"}}

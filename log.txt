@@ -1,0 +1,15 @@
+arcade3d: pause | 15.7 s from 40.70
+done /home/runner/work/ugc-factory/ugc-factory/out/pause.mp4 {'world': 'pause', 'look': 'a', 'hook': '0'} 15.7 s
+pause took 408 s
+arcade3d: kart | 12.2 s from 31.00
+done /home/runner/work/ugc-factory/ugc-factory/out/kart.mp4 {'world': 'kart', 'look': 'a', 'hook': '0'} 12.2 s
+kart took 330 s
+arcade3d: snow | 12.3 s from 40.05
+done /home/runner/work/ugc-factory/ugc-factory/out/snow.mp4 {'world': 'snow', 'look': 'a', 'hook': '0'} 12.3 s
+snow took 351 s
+arcade3d: farm | 13.5 s from 30.35
+done /home/runner/work/ugc-factory/ugc-factory/out/farm.mp4 {'world': 'farm', 'look': 'a', 'hook': '0'} 13.5 s
+farm took 380 s
+arcade3d: fish | 16.0 s from 41.62
+done /home/runner/work/ugc-factory/ugc-factory/out/fish.mp4 {'world': 'fish', 'look': 'a', 'hook': '0'} 16.0 s
+fish took 270 s
