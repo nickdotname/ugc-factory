@@ -26,7 +26,7 @@ LINES = {'hunt': ['{x} is hiding\nin every toy', 'every toy has\n{x} in it'],
 
 def bars(song, t0):
     """The bar lines from t0 on, and the beats, in seconds from the first bar line."""
-    b = song['beat_times']; dn = song.get('downbeats') or song.get('downbeat_times') or b[::4]; dn = [x for x in dn if x >= t0 - .02]; a = dn[0]
+    b = song['beat_times']; t0 = min(t0, max(b[0], b[-1] - 24)); dn = song.get('downbeats') or song.get('downbeat_times') or b[::4]; dn = [x for x in dn if x >= t0 - .02]; a = dn[0]
     return a, [x - a for x in dn], [x - a for x in b if x >= a - 1e-6]
 
 
@@ -79,7 +79,7 @@ def draw(P, tmp, done=lambda i: None):
 
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); song = PT.song_of(song_dir); r = random.Random(seed * 7919 + 1999); small = '--small' in sys.argv; P, t0 = plan(song, seed, r, small); n = int(round(P['dur'] * FPS))
-    print('inside:', ' > '.join('%s@%.2f' % (s['world'], max(0, s['t0'])) for s in P['segs']), '| %.1f s | %s | %r' % (P['dur'], P['hunt'], P['line']), flush=True); fin = Finish(P, '%s · %s' % (song['title'].lower(), 'close quarters')); tmp = tempfile.mkdtemp(prefix='inside-')
+    print('inside:', ' > '.join('%s@%.2f' % (s['world'], max(0, s['t0'])) for s in P['segs']), '| %.1f s | %s | %r' % (P['dur'], P['hunt'], P['line']), flush=True); fin = Finish(P, song['title'] + ' · @close__quarters'); tmp = tempfile.mkdtemp(prefix='inside-')
     if '--frames' in sys.argv:
         v = sys.argv[sys.argv.index('--frames') + 1]; P['frames'] = sorted({min(n - 1, int(x)) for x in v.split(',')}); tic = time.time(); draw(P, tmp, lambda q: print(q[1:], flush=True)); ims = [Image.fromarray(fin.frame(i, tmp)).resize((432, 768), Image.LANCZOS) for i in P['frames']]; c = min(5, len(ims)); sh = Image.new('RGB', (432 * c, 768 * ((len(ims) + c - 1) // c)))
         for k, im in enumerate(ims): sh.paste(im, (432 * (k % c), 768 * (k // c)))

@@ -20,7 +20,7 @@ LINES = ['every jump is\n10x higher', 'one button.\n10x higher every time', 'jum
 
 def plan(song, t0):
     """Landings on beats: two short jumps, then one a bar (half a bar when the song is slow), out through the sky, and the fall onto a bar line."""
-    dn = song.get('downbeats') or song.get('downbeat_times') or song['beat_times'][::4]; a = next(x for x in dn if x >= t0 - .02); b = [x - a for x in song['beat_times'] if x >= a - 1e-3]; spb = (b[32] - b[0]) / 32
+    dn = song.get('downbeats') or song.get('downbeat_times') or song['beat_times'][::4]; t0 = min(t0, max(dn[0], song['beat_times'][-1] - 30)); a = next(x for x in dn if x >= t0 - .02); b = [x - a for x in song['beat_times'] if x >= a - 1e-3]; spb = (b[32] - b[0]) / 32
     big = 4 if spb < .56 else 2 if spb > .8 else 3; small = 2 if spb < .8 else 1; pop, fall = max(4, round(4.6 / spb / 2) * 2), max(2, round(2.0 / spb))
     at, jumps, hs = 0, [], [0] + [10 ** k for k in range(8)]
     for k in range(8): n = small if k < 2 else big; jumps.append(dict(t0=b[at], t1=b[at + n], h0=hs[k], h1=hs[k + 1])); at += n
