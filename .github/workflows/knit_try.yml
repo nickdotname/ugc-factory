@@ -1,0 +1,25 @@
+name: knit try
+on:
+  push:
+    branches: [gag-knit-try]
+permissions:
+  contents: write
+concurrency:
+  group: knit-try
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+      - run: pip install -q -r requirements.txt -r studio/requirements.txt
+      - run: |
+          mkdir -p /tmp/o; time python studio/gags_knit.py studio/songs/subway-maintenance 1 /tmp/o/knit.mp4 | tee /tmp/o/log.txt
+      - run: |
+          git config user.name ugc-factory; git config user.email ugc-factory@users.noreply.github.com
+          if git fetch -q --depth 1 origin gag-knit-out; then git worktree add -q /tmp/w FETCH_HEAD; cd /tmp/w; git checkout -q -B gag-knit-out; else git worktree add -q --detach /tmp/w; cd /tmp/w; git checkout -q --orphan gag-knit-out; git rm -rfq . ; fi
+          cp /tmp/o/* .; git add -A; git commit -qm "knit $GITHUB_SHA [skip ci]"; git push -q origin gag-knit-out
