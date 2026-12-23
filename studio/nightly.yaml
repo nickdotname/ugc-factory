@@ -494,6 +494,12 @@ targets:
     experiment: true
     per_night: 1
     join: 32
+  - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
+    style: spots
+    paused: true               # until Dylan has seen the samples (2026-12-22). Then: per_night 1 in place of `places` or bassspot; about 15-20 min on a runner
+    experiment: true
+    per_night: 1
+    join: 32
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: duel
