@@ -14,7 +14,7 @@ import pagetake as PT, voice as VO
 from show import episodes as EP
 from receipt_video import sung_words
 
-GAP = .13
+GAP, DAY = .13, 0
 SK = os.path.join(HERE, 'animkit', 'skills'); BUILD = os.path.join(SK, 'clay', 'build_clay.py')
 arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 
@@ -22,7 +22,7 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
@@ -31,12 +31,15 @@ def shot(x, t0, t1, n):
 KEY = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
 
 
-def fill(s, n): return s.replace('{n}', format(n, ',')).replace('{m}', format(n - 1, ',')) if isinstance(s, str) else s
+def fill(s, n): return s.replace('{n}', format(n, ',')).replace('{m}', format(was(n), ',')) if isinstance(s, str) else s
+
+
+def was(n): return EP.WAS.get(DAY, n - 1)
 
 
 def say(s, n):
     """What the narrator reads: numbers as words."""
-    return s.replace('{n}', words_of(n)).replace('{m}', words_of(n - 1))
+    return s.replace('{n}', words_of(n)).replace('{m}', words_of(was(n)))
 
 
 def words_of(n):
@@ -78,15 +81,17 @@ def phrase_rows(W, end):
 
 
 def main():
-    song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1'))
+    global DAY
+    song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
     if '--script' in sys.argv: json.dump([[say(l, n) for l, _ in para] for para in ep if para[0] != 'song'], open(out, 'w'), indent=1); print(out); return
     V = {tuple(v['lines']): v for v in json.load(open(os.path.join(vdir, 'read.json')))}
     M = {m['id']: m for m in json.load(open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8'))['moments']}; tmp = tempfile.mkdtemp(prefix='show-')
-    t, shots, lines, stamps, wavs, hit, sung, send, song0, votes, count = .0, [], [], [], [], None, [], 0, 0, {}, [[-1, n - 1]]
+    t, shots, lines, stamps, wavs, hit, sung, send, song0, votes, count = .0, [], [], [], [], None, [], 0, 0, {}, [[-1, was(n)]]
     for pi, para in enumerate(ep):
         if para[0] == 'song':
             ms = [M[i] for i in para[1]]; hit = t; song0 = ms[0]['hit'] - t; send = ms[-1]['t_end'] + 1.3 - song0; x = para[2]
-            shots.append(shot(x, t, send, n))
+            X = x if isinstance(x, list) else [(0, x)]          # one shot, or several, each from so many seconds after the first word
+            for (a, y), b in zip(X, [q[0] for q in X[1:]] + [None]): shots.append(shot(y, t + a, send if b is None else t + b, n))
             for m in ms:
                 row = []
                 for w, a in sung_words(song_dir, m):
@@ -126,7 +131,7 @@ def main():
     talk = [(0.0, hit - .12), (send, dur)] if hit else [(0.0, dur)]
     r = subprocess.run(VO.mix_cmd(clip, wavs, mix, -15.0, VO.stems_of(song_dir), song0, mute=talk, duck=talk), capture_output=True, text=True)
     if r.returncode: sys.exit('mix failed: ' + r.stderr[-600:])
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     json.dump(dict(knobs=dict(day=day), plan=dict(t0=round(song0, 3), t1=round(song0 + dur, 3), n=n)), open(out[:-4] + '.json', 'w')); shutil.rmtree(tmp, ignore_errors=True); print('done', out)
 
 

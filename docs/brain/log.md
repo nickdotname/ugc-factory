@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: **the show, day 2** (@the.loose.change, due 12-24 01:00Z): Day 1's comments held one vote, for Gary on the next song, so Gary sings Silver and Gold; only dogs hear the high note. New: twelve clay dogs, his gold microphone, a singing mouth that follows the song's words; the page now says "vote A or B in the comments" (there is no poll on a reel posted by the API). An episode is read and drawn on GitHub now: workflow **show day**. tests/test_show.py. [[styles]]
 - 2026-12-23: new style **townlaw** for what.if.town (Dylan: "still sub par compared to what actually goes viral"), paused until Dylan has seen the sample: one rule, a town living with it, a loop. `hiccups` made (every jump is twice your last one), four more written. Research and the side by side: [[what-if-town]] section 10. Sounds `hic` and `boing` in studio/sfx.py; page `townlaw` in studio/cast.py (off).
 - 2026-12-23: **nostalgia.hub.vhs `inside`** (paused until Dylan has seen the sample): a paper plane through worlds inside toys, no cuts, ends where it starts; modelled and lit in Blender (studio/inside/). [[styles]]
 - 2026-12-23: **zoom.into.art gets a lyric film that stages itself** (`lyricmat`, paused): it takes the film slot when no hand-made film is left; only verses whose words Dylan has checked. New in the engine: `selection.stand_in`, `stands_in_for` on a target. [[styles]]
