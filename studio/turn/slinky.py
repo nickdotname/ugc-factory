@@ -32,7 +32,7 @@ class Film:
     def __init__(self, R):
         w = R.word; self.R = R; self.go = w(0, 'go') + .1; self.air = w(3, 'You') - .25; self.car = w(4, 'You') - .25; self.ais = w(5, 'Then') - .1; self.hit = w(6, 'there') + .05; self.D = R.D; self.dur = self.D + self.tail
         self.up0 = R.lines[7][0] - .15; self.up1 = R.lines[7][1] + .15; self.go2 = w(8, 'let') + .1; self.end2 = self.go2 + 1.5; self.slow = (self.hit - self.go) / TC
-        self.land = self.hit + .34; self.shots = [(0, self.dur)]; self.textures = {}; self.gap = .40
+        self.land = self.hit + .34; self.fast = [(0, self.air), (self.D - .3, self.D + 5.5)]; self.cap_y = 1445; self.shots = [(0, self.dur)]; self.textures = {}; self.gap = .40
         self.note = (self.go, self.hit, 'slowed %d times' % int(round(self.slow, -1)))
         cross = [(self.go + s * self.slow) for s in np.interp(_COM[-1] - np.array([np.interp(k, _NF, _COM) for k in range(N - 1, -1, -1)]), [.5 * G * x * x for x in np.linspace(0, TC, 200)], np.linspace(0, TC, 200))]
         c2 = [self.go2 + (x - self.go) / self.slow * 1.5 / TC * .8 for x in cross]
@@ -55,7 +55,7 @@ class Film:
         # one move: down the wire with the news, round the last ring, back out into the aisle, then after the cart
         P = [(0, (.050, 1.36, .105)), (T.go - .1, (.090, 1.46, .200)), (T.go + 1.2, (.140, 1.30, .270)), (R.line(1)[0] + .1, (.150, .66, .260)), (R.line(1)[0] + 1.1, (.02, .395, .190)), (R.line(2)[0], (-.09, .365, .190)), (R.line(2)[1] - .5, (-.110, .300, .165)), (T.air + .7, (-.170, .42, .260)), (T.car + .7, (-.05, .44, .285)), (T.ais + .1, (.10, .47, .34)),
              (T.ais + 1.6, (.34, .80, 1.15)), (T.hit, (.42, .98, 1.75)), (T.up0 - .5, (.30, 1.00, 2.10)), (T.up1 + .2, (.10, .95, 1.30)), (T.go2, (-.05, .92, 1.12)), (T.end2, (-.16, .84, 1.35)), (D - .1, (.02, 1.02, 2.0))]
-        Q = [(0, (.0, 1.40, 0)), (T.go - .1, (0, 1.50, 0)), (T.go + 1.2, (0, 1.36, 0)), (R.line(1)[0] + .1, (0, .62, 0)), (R.line(1)[0] + 1.1, (0, .385, 0)), (R.line(2)[0], (0, .40, 0)), (R.line(2)[1] - .5, (0, .50, 0)), (T.air + .7, (0, .43, 0)), (T.car + .7, (0, .42, 0)), (T.ais + .1, (0, .44, 0)),
+        Q = [(0, (.0, 1.40, 0)), (T.go - .1, (0, 1.50, 0)), (T.go + 1.2, (0, 1.36, 0)), (R.line(1)[0] + .1, (0, .55, 0)), (R.line(1)[0] + 1.1, (0, .385, 0)), (R.line(2)[0], (0, .39, 0)), (R.line(2)[1] - .5, (0, .425, 0)), (T.air + .7, (0, .43, 0)), (T.car + .7, (0, .42, 0)), (T.ais + .1, (0, .44, 0)),
              (T.ais + 1.6, (-.10, .70, -.4)), (T.hit, (-.16, .82, -.8)), (T.up0 - .5, (-.12, .74, -.8)), (T.up1 + .2, (.02, .84, -.2)), (T.go2, (.0, .84, 0)), (T.end2, (-.04, .66, -.4)), (D - .1, (-.05, .95, -.8))]
         cam, tgt = keys(t, P), keys(t, Q); foc = np.linalg.norm(cam - V(0, np.clip(tgt[1], yb, blk + .1), 0))
         a, c, m = smooth(T.air - .2, T.air + .3, t), smooth(T.car - .15, T.car + .25, t), smooth(T.ais, T.ais + .4, t); M = V(1 - a, a * (1 - c), c * (1 - m), m)
@@ -69,7 +69,7 @@ class Film:
         if t >= D - .1:                                           # and off: two pushes, then feet up on the rail
             s = t - D; z = -.98 - np.interp(s, [-.1, 0, .5, 1.0, 1.6, 2.2, 7.2], [0, .02, .35, 1.25, 3.0, 5.4, 26.0]); x = .33 * (1 - smooth(0, 2.0, s)) + .10 * np.sin(s * 1.3) * smooth(1, 2, s); ck = V(x, 0, z); bar = [(x - .17, 1.02, z + .50), (x + .17, 1.02, z + .50)]
             ph = s * 7.5; push = B.pose((x, .88, z + .86), 0, .38, [(x - .09, .08 + .12 * max(0, np.cos(ph)), z + .95 + .30 * np.sin(ph)), (x + .09, .08 + .12 * max(0, -np.cos(ph)), z + .95 - .30 * np.sin(ph))], bar, -.1)
-            k = smooth(1.45, 1.95, s); sw = .10 * np.sin(s * 2.6); fly = B.pose((x + sw * .4, 1.13 + .03 * np.sin(s * 5), z + .78 + .10 * k), 0, .22 - .42 * smooth(2.2, 3.4, s), [(x - .10, .27, z + .42), (x + .12 + .10 * smooth(3, 4, s), .27 + .25 * smooth(3, 4, s) * (.6 + .4 * np.sin(s * 3)), z + .44 + .55 * smooth(3, 4, s))], bar, -.30 * smooth(2.2, 3.4, s), side=sw)
+            k = smooth(1.45, 1.95, s); sw = .10 * np.sin(s * 2.6); fly = B.pose((x + sw * .4, 1.01 + .02 * np.sin(s * 5), z + .74), 0, .26 - .34 * smooth(2.2, 3.4, s), [(x - .10, .27, z + .42), (x + .12 + .10 * smooth(3, 4, s), .27 + .25 * smooth(3, 4, s) * (.6 + .4 * np.sin(s * 3)), z + .44 + .55 * smooth(3, 4, s))], bar, -.30 * smooth(2.2, 3.4, s), side=sw)
             ps = B.mix(push, fly, k); c0 = keys(D - .1, P); e = self.tail
             off = keys(s, [(-.1, c0 - V(.33, 0, -.98)), (.8, (-.60, .90, 1.95)), (1.4, (-.88, .72, 1.05)), (2.0, (-.88, .58, .0)), (2.7, (-.55, .50, -1.30)), (4.2, (.45, .78, -1.60)), (5.3, (.30, .80, -1.00)), (6.1, (.16, .74, -.70)), (e, (.050, .70, .105 - .52))])
             tg = keys(s, [(-.1, keys(D - .1, Q) - V(.33, 0, -.98)), (.8, (0, .85, .3)), (1.4, (0, .85, .5)), (2.0, (0, .90, .5)), (2.7, (0, 1.0, .5)), (4.2, (0, 1.0, .5)), (5.3, (0, .80, -.3)), (6.1, (0, .74, -.52)), (e, (0, .74, -.52))])

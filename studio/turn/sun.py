@@ -71,7 +71,7 @@ class Film:
         self.ts, self.soft = ts, s
         self.hits = [('tick', float(t), .5 + .5 * i / k) for i, t in enumerate(self.when[1:-1])]
         self.sfx = self.hits + [('burst', self.out, 1), ('pass', self.merc, .7), ('pass', self.ven, .9), ('rush', self.down, 1), ('thud', self.hit, 1), ('hum', self.hit, self.D), ('rings', self.D, 1)]
-        self.shots = [(0, self.out), (self.out, self.down), (self.down, self.hit), (self.hit, self.gone), (self.gone, self.dur)]
+        self.fast = [(self.out - .5, self.hit), (self.gone - .4, self.dur)]; self.shots = [(0, self.out), (self.out, self.down), (self.down, self.hit), (self.hit, self.gone), (self.gone, self.dur)]
         self.textures = dict(sun_core=dict(uOrbs=self.o.reshape(256, 16, 4)))
 
     def frame(self, t):
@@ -90,7 +90,7 @@ class Film:
             if self.when[i] < t: tr.append(self.path[i])
             if len(tr) > 7: break
         near = min(abs(t - x) for x in self.when); fl = 1 + 1.3 * np.exp(-near * 16)
-        return 'sun_core', dict(uCam=cam, uTgt=c * .35 + p * .65, uFov=1.25, uRoll=.10 * np.sin(t * .4), uT=t, uA=smooth(self.out - .55, self.out, t) if t > .5 else .40 * (1 - smooth(0, .12, t)), uBead=(*p, .85 * fl), trail=tr), dict(focus=np.linalg.norm(cam - p), dof=1.0, gain=1.0)
+        return 'sun_core', dict(uCam=cam, uTgt=c * .35 + p * .65, uFov=1.25, uRoll=.10 * np.sin(t * .4), uT=t, uA=smooth(self.out - .55, self.out, t) if t > .5 else .12 * (1 - smooth(0, .12, t)), uBead=(*p, .85 * fl), trail=tr), dict(focus=np.linalg.norm(cam - p), dof=1.0, gain=1.0)
 
     def space(self, t):
         z = keys(t, [(self.out, -6), (self.merc, 31.5), (self.ven, 72.5), (self.down, 121.4)])[0]; u = (t - self.out) / (self.down - self.out)

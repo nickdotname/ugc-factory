@@ -35,9 +35,9 @@ float shade(vec3 p,vec3 d,float t,float m,bool second){ vec3 n=nor(p,max(.00025,
   if(m<5.5){ float sd=sign(p.x); vec2 c; vec4 b=bx(p,sd,c); vec2 q=vec2(b.y/.092,b.x/b.z-1.); float h=b.w,h2=h21(c+7.); float a=.16+.55*h2; float pic=smoothstep(.62,.58,length((q-vec2(0,-.25))*vec2(1.,1.25))); a=mix(a,.85-.6*h2,pic); a=mix(a,h2>.5?.08:.95,step(abs(q.y-.62+.10*q.x*(h-.5)),.17)*step(abs(q.x),.78)); a=mix(a,.9,pic*step(length((q-vec2(0,-.35))*vec2(1.,2.)),.38)); a*=.8+.2*step(abs(q.x),.95); return a*L*.95+.18*fr*L; }
   if(m<6.5){ float k=floor(p.z/2.4+.5); return .05*uM.w+3.4*tube(k)*step(p.y,2.96); }
   if(m<7.5){ return .12*L+.55*env(reflect(d,n),p); }
-  return (p.y>uJ[2].y+.03?.24:p.y>uJ[0].y-.06?.42:.13)*(L*1.15+.02)+.20*fr*(L+.1); }
+  return skin(p)*(L*1.15+.02)+.20*fr*(L+.1); }
 float march(vec3 o,vec3 d,float t,float far,int n,float e){ for(int i=0;i<n;i++){ float h=map(o+d*t); if(h<e*(.12+t)) return t; t+=h*.93; if(t>far) break; } return -1.; }
 void main(){ vec3 o,d; ray(o,d); float t=march(o,d,.01,26.,130,.0006),L; if(t<0.){ t=26.; L=uM.w>.5?.55*uM.w*tube(floor(o.z/2.4+sign(d.z)*10.)):back(d); }
-  else { vec3 p=o+d*t; map(p); float m=W; L=shade(p,d,t,m,false); if(m<1.5){ vec3 r=reflect(d,vec3(0,1,0)); r=normalize(r+.012*(h33(floor(p*900.))-.5)); float f=.10+.75*pow(1.-sat(-d.y),4.); float s=march(p,r,.01,14.,60,.002); float q; if(s<0.) q=uM.w>.5?.4*uM.w:back(r); else { vec3 g=p+r*s; map(g); q=shade(g,r,s+t,W,true); } L+=f*q; } if(uM.w>0.) L=mix(L,.42*uM.w,1.-exp(-t*t*.0022)); }
+  else { vec3 p=o+d*t; map(p); float m=W; L=shade(p,d,t,m,false); if(m<1.5){ vec3 r=reflect(d,vec3(0,1,0)); r=normalize(r+.006*(vn(vec3(p.xz*14.,1.))-.5)); float f=.10+.75*pow(1.-sat(-d.y),4.); float s=march(p,r,.01,14.,60,.002); float q; if(s<0.) q=uM.w>.5?.4*uM.w:back(r); else { vec3 g=p+r*s; map(g); q=shade(g,r,s+t,W,true); } L+=f*q; } if(uM.w>0.) L=mix(L,.42*uM.w,1.-exp(-t*t*.0022)); }
   if(uBead.w>0.){ vec3 b=uBead.xyz-o; float tb=dot(b,d); float rb=length(b-d*tb); if(tb<t+.12) L+=uBead.w*(.00005/(rb*rb+.000012)+.0009/(rb+.012)); for(int i=0;i+1<uN;i++) { float k=1.-float(i)/float(uN),r=rayseg(o,d,uTrail[i].xyz,uTrail[i+1].xyz,t+.12); L+=uBead.w*k*.000022/(r*r+.00002); } }
   O=vec4(L,t,0,1); }

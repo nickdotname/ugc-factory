@@ -66,7 +66,12 @@ class Reading:
             rows.append(cur)
             if len(rows) > 1 and len(rows[-1]) == 1 and len(rows[-1][0][0]) < 5 and not rows[-2][-1][2] and not re.search(r'[.?!]$', rows[-2][-1][0]): rows[-2] += rows.pop()      # never one little word left on its own
             for j, r in enumerate(rows): out.append([r[0][1], rows[j + 1][0][1] if j + 1 < len(rows) else t1 + .12, re.sub(r'[,.]$', '', ' '.join(x[0] for x in r)).replace('~', ' ')])
-        return out
+        i = 1
+        while i < len(out):                                        # never one little word on a screen of its own
+            a, b = out[i - 1], out[i]; own = [k for k, l in enumerate(self.lines) if l[0] <= b[0]][-1] == [k for k, l in enumerate(self.lines) if l[0] <= a[0]][-1]
+            if own and (len(b[2]) < 5 or len(a[2]) < 5) and len(a[2]) + len(b[2]) < 20 and not re.search(r'[.?!]', a[2]) and not any(c.isdigit() for c in a[2] + b[2]): out[i - 1] = [a[0], b[1], a[2] + ' ' + b[2]]; out.pop(i)
+            else: i += 1
+        out[0][0] = 0.0; return out
 
 
 def pcm(path, ss=0, t=None, ch=1):
@@ -97,10 +102,11 @@ class Screen:
 
     def draw(self, t):
         acc = 0; J = [(.25, .125), (-.25, -.125), (.125, -.375), (-.125, .375)]
-        for k in range(SUB):
-            q = min(max(t + (k + .5 - SUB / 2) / SUB * .5 / FPS, 0), self.film.dur - 1e-3); q = q if self.shot(q) == self.shot(t) else t
+        n = SUB * 2 if SUB > 1 and any(a <= t < b for a, b in getattr(self.film, 'fast', ())) else SUB
+        for k in range(n):
+            q = min(max(t + (k + .5 - n / 2) / n * .5 / FPS, 0), self.film.dur - 1e-3); q = q if self.shot(q) == self.shot(t) else t
             name, u, look = self.film.frame(q); a = self.one(name, u, J[k % 4]); a = np.nan_to_num(a, nan=0, posinf=8, neginf=0); a[..., 0] = np.minimum(a[..., 0], 6); acc = acc + a
-        a = acc / SUB; L, z = a[..., 0] * look.get('gain', 1), a[..., 1]
+        a = acc / n; L, z = a[..., 0] * look.get('gain', 1), a[..., 1]
         if look.get('dof'):                                       # out of focus: blurred copies, chosen by how far each point is from the focus
             f = look['focus']; coc = np.clip(np.abs(1 - f / np.maximum(z, .05)) * look['dof'] * 15 * h / 1280, 0, 15 * h / 1280); coc = cv2.GaussianBlur(coc, (0, 0), 2.2 * h / 1280); out = L
             for r in (3, 7, 14):
@@ -117,7 +123,7 @@ class Screen:
 
 class Words:
     """The captions and the small lines, drawn once each."""
-    def __init__(self, caps): self.caps, self.kept = caps, {}
+    def __init__(self, caps, y=1290): self.caps, self.kept, self.y = caps, {}, y
 
     def plate(self, text, size, font=FONT, wide=960):
         from PIL import Image, ImageDraw, ImageFont
@@ -135,7 +141,7 @@ class Words:
 
     def draw(self, img, t):
         for a, b, text in self.caps:
-            if a <= t < b: big = any(c.isdigit() for c in text); self.put(img, self.plate(text, 138 if big else 112), W / 2, 1290, 1, 1 + .10 * max(0, 1 - (t - a) / .12))
+            if a <= t < b: big = any(c.isdigit() for c in text); self.put(img, self.plate(text, 138 if big else 112), W / 2, self.y, 1, 1 + .10 * max(0, 1 - (t - a) / .12))
 
 
 # ---- the sound ------------------------------------------------------------------------------------------------------
@@ -145,9 +151,9 @@ def drop_of(song_dir, tail, seed=0):
     y = pcm(os.path.join(song_dir, 'master.ogg')); n = int(.02 * SR); e = np.sqrt((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-9); db = 20 * np.log10(e); lv = lambda a, b: float(np.median(db[max(0, int(a / .02)):max(1, int(b / .02))])); best = []
     for b in s.get('beat_times') or []:
         if b < 3 or b + tail > len(y) / SR - 1: continue
-        rise = min(lv(b, b + 2) - lv(b - 2, b), 14) + .5 * (lv(b, b + tail) - np.percentile(db, 60)); k = int(b / .02); jump = db[k:k + 5].max() - db[max(0, k - 12):max(1, k - 2)].max(); best.append((rise + .5 * min(jump, 10), b))
-    if not best: return None
-    b = max(best)[1]; k = np.abs(y[int((b - .05) * SR):int((b + .06) * SR)]); return b
+        rise = min(lv(b, b + 2) - lv(b - 2, b), 14) + .5 * (lv(b, b + tail) - np.percentile(db, 60)); k = int(b / .02); jump = db[k:k + 5].max() - db[max(0, k - 12):max(1, k - 2)].max(); best.append((rise + .5 * min(jump, 10), b, lv(b, b + 4) - lv(b - 2, b)))
+    best = [x for x in best if x[2] >= 4.0]                       # a song that only carries on is not a way back
+    return max(best)[1] if best else None
 
 
 def env(n, a, r, hold=0): t = np.arange(n) / SR; return np.minimum(t / max(a, 1e-4), 1) * np.exp(-np.maximum(t - a - hold, 0) / r)
@@ -216,14 +222,14 @@ def main():
     ids = SC.of_page(camp) if camp and SC.of_page(camp) else ([] if camp else SC.DRAWN); forced = json.loads(os.environ.get('CQ_KNOBS') or '{}').get('script')
     if forced in SC.DRAWN and forced not in ids: ids = ids + [forced]
     if not ids: print('skip: no drawn script for %s' % camp); sys.exit(3)
-    sid = K.pick('script', ids, rng); S = SC.S[sid]; tmp = tempfile.mkdtemp(prefix='turn-'); R = Reading(sid, tmp); film = importlib.import_module('turn.' + S['look']).Film(R); caps = R.captions(); scr, words = Screen(film, S['tint']), Words(caps)
+    sid = K.pick('script', ids, rng); S = SC.S[sid]; tmp = tempfile.mkdtemp(prefix='turn-'); R = Reading(sid, tmp); film = importlib.import_module('turn.' + S['look']).Film(R); caps = R.captions(); scr, words = Screen(film, S['tint']), Words(caps, getattr(film, 'cap_y', 1290))
     with open(os.path.join(song_dir, 'song.json')) as f: song = json.load(f)
     credit = '♪ %s / %s' % (song['title'].lower(), song.get('artist', 'Close Quarters').lower()); slow = getattr(film, 'note', None)
 
     def picture(t):
         img = scr.draw(t); words.draw(img, t)
-        if t >= film.D: words.put(img, words.plate(credit.replace('♪ ', ''), 36, SMALL), W / 2, 1420, min(1, (t - film.D) / .4), shade=.5)
-        if slow and slow[0] <= t < slow[1]: words.put(img, words.plate(slow[2], 30, SMALL), W / 2, 1400, .8, shade=.5)
+        if t >= film.D: words.put(img, words.plate(credit.replace('♪ ', ''), 36, SMALL), W / 2, words.y + 125, min(1, (t - film.D) / .4), shade=.5)
+        if slow and slow[0] <= t < slow[1]: words.put(img, words.plate(slow[2], 30, SMALL), W / 2, words.y + 100, .8, shade=.5)
         return np.clip(img, 0, 255).astype(np.uint8)
     if '--frames' in a:
         x = a[a.index('--frames') + 1]; ts = [film.dur * (i + .02) / 24 for i in range(24)] if x == 'auto' else [float(q) for q in x.split(',')]; th = []
