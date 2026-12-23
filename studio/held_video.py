@@ -145,7 +145,7 @@ class Pass(Ride):
     DROP, RESUME = 84.119, 106.119                                                             # the song's bass drop under the pass; "that station is under maintenance" (Dylan, 2026-12-23)
     SLAM = 39.0                                                                                # the gate shuts, and the song with it, on the last s of "maintenance" (110.79 s in the song)
 
-    SING = [('that', 106.43), ('station', 106.60), ('is', 107.76), ('under', 108.11), ('maintenance', 109.20)]
+    SING = [('that', 106.43), ('station', 106.77), ('is', 107.85), ('under', 108.19), ('maintenance', 109.26)]     # as in lines.json
     JOLT = [(36.67, .0), (36.95, .30), (38.0, .30), (38.25, .62), (38.75, .62), (39.0, 1.0)]                # main, te, nance: how far down the gate is
 
     def gate(self, b): return float(np.interp(b, *zip(*self.JOLT))) - (.05 * abs(math.sin((b - self.SLAM) * 9)) * math.exp(-(b - self.SLAM) * 5) if b > self.SLAM else 0)
