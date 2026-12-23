@@ -13,7 +13,7 @@ import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import earth3d as E
 
-DATA = os.path.join(E.HERE, 'data', 'drops'); ER = 6371.0072; GRID = (840, 560, 512, 512)
+DATA = os.path.join(E.HERE, 'data', 'drops'); ER = 6371.0072; GRID = (640, 448, 448, 448)
 RED, GOLD, BLUE = '#ff4660', '#ffbe26', '#2aaeff'
 # the title, then for each drop from the shortest way to the longest: the river that carries it, where it ends, its colour
 PLACES = {
