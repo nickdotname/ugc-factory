@@ -14,5 +14,8 @@
  ],
  "fixation": [
   {"key": "bakery", "live": true, "t0": 80.58, "t1": 92.4, "last": "dead", "engine": "bakery", "what": "a bakery in 3D: his heart is a loaf the baker tears, a snow globe of flour, the oven's teeth spell FEAR, KNUC KLES knead NEED into KNEAD into BREAD into HEAD, a pastry funeral, burnt DEAD"}
+ ],
+ "talk": [
+  {"key": "woodblock", "live": false, "t0": 104.95, "t1": 124.63, "last": "GAF", "engine": "woodblock", "what": "a woodblock print that comes alive: his talk is the sea and a seal names him Mr Yap, waves with teeth and a hinge, a mountain that is a puppy printed one colour at a time and again for each season, a bridge of dogs, a block of LOVE, a walk on stalks with herons, a tongue that is the scroll, a fan of options thrown in the sea"}
  ]
 }

@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-23 (05:19, Dylan: "I kinda would rather them be up on an account (not trial reels) but not close quarters and figure out something else to post to close quarters"): the lyric films (`gags`) and `rhymes` leave @close__quarters before any was posted; the page runs the breakdown meanwhile. The films wait for a page of their own, as regular posts.
+- 2026-12-23: `gags` verse **woodblock** (Talk 1:45): a woodblock print that comes alive, engine studio/gags_woodblock.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-23 (05:15): `import nightly` now refuses instead of starting the whole night.
 - 2026-12-23: **dylancantor23, `songcity` live** (Dylan saw Talk as a city: fine to post; [[styles]]), 1 a night as trial reels in `producer`'s place (per_night 0, its quota slot given over); posts a day unchanged: a song's Ableton session as a 3D city, a building a track, a window a hit, its quarters lit as their stems come in. Talk, Hair of the Dog, Prologue and Fixation have what it needs.
 - 2026-12-23 (04:53, Dylan: "these are fine to post but let's not continue to make animated versions of the notes pages and instead prioritize other accounts"): **live**: the bakery verse (Fixation) on @close__quarters. The four finished `ride` videos post once each by hand (post_file.yml); #584 is closed and no more are made: no more animated formats for the four notes pages.
