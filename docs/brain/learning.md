@@ -99,3 +99,9 @@ compare median views, skip rate and watch time (as a share of the video's length
 blocks, trials with trials. Then drop the loser with `retire: {take: [...]}` and its weight at 0 in `dice`, or take the `dice` line out and let the learner lean. If they
 are level, keep both. Only two of the five questions have takes and the style makes at most one video a night, so 6 of each takes about a month. The sand post
 made on 2026-12-23 (Suspended, `slate`) has no `take` on record: it is a still one. Pond, dominoes and penny have one take and record none.
+
+## Page health (2026-12-23)
+[[HEALTH]] says every morning which pages grow, improve, slip or are stuck, and lists under "Stop making these" the live formats with 8 posts in three weeks and
+no post past 450 views. **The daily experiments review reads it first** and gives those slots to the page's best approved format, or to an approved one not tried there
+yet (never above posts_per_day, never a page's only format, and count a rebuilt format from its rebuild). Two weeks stuck with a new line-up: say so to Dylan
+with a proposal (a different idea, or resting the page). Why: [[reviews/2026-12-23-page-health]].

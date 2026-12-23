@@ -1223,6 +1223,7 @@ targets:
     retire: {look: [notes], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
   - campaign: notes_her     # crying.in.trader.joes: girl's-voice text page (studio/text_her_video.py)
     style: notes_her
+    weekly: 2        # 2026-12-23: 0 of 35-39 posts passed 450 views; kept (Dylan: do not replace the notes completely), but twice a week
     per_night: 1               # 5 until 2026-11-26
     join: 12
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
@@ -1332,6 +1333,7 @@ targets:
     retire: {look: [paper], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
+    weekly: 2        # 2026-12-23: 0 of 35-39 posts passed 450 views; kept (Dylan: do not replace the notes completely), but twice a week
     per_night: 1               # 5 until 2026-11-26
     join: 12
     retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
