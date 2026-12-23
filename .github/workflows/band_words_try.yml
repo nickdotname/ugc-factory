@@ -1,0 +1,28 @@
+# Stills or renders of the bandworlds format for review; only on the band-words-try branch. Results go to the band-words-out branch.
+name: band-words-try
+on:
+  push:
+    branches: [band-words-try]
+permissions:
+  contents: write
+concurrency:
+  group: band-words-try
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          nproc; mkdir -p out; bash try_bandwords.sh 2>&1 | tee out/log.txt
+      - if: always()
+        run: |
+          git init -q o && cd o && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" && (git fetch -q --depth 1 origin band-words-out && git checkout -q -b band-words-out FETCH_HEAD || git checkout -q --orphan band-words-out)
+          git rm -rfq . 2>/dev/null; cp -r ../out/* . && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "bandworlds ${{ github.sha }}" && git push -q origin band-words-out

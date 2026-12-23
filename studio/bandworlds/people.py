@@ -5,7 +5,7 @@ which part of the body it is on, and points pinned to the body so a stitch or a 
 
 Everything is measured from the cut-out (studio/lofi_lib.py) and the joints in track/ (track.py). Nothing about the
 body is changed: a material only ever gets the pixels, their light, and where they are."""
-import math, os, sys
+import json, math, os, sys
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import lofi_lib as L
@@ -21,6 +21,13 @@ OVAL = [10, 338, 297, 332, 284, 251, 389, 356, 454, 323, 361, 288, 397, 365, 379
 LINES = dict(brow_l=[(70, 46), (63, 53), (105, 52), (66, 65), (107, 55)], brow_r=[(336, 285), (296, 295), (334, 282), (293, 283), (300, 276)], lid_l=[33, 246, 161, 160, 159, 158, 157, 173, 133], lid_r=[362, 398, 384, 385, 386, 387, 388, 466, 263],
              low_l=[33, 7, 163, 144, 145, 153, 154, 155, 133], low_r=[362, 382, 381, 380, 374, 373, 390, 249, 263], nose=[168, 6, 197, 195, 5, 4], wing=[98, 97, 2, 326, 327],
              lip=[61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291], lip2=[61, 146, 91, 181, 84, 17, 314, 405, 321, 375, 291], mouth=[78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308], mouth2=[78, 95, 88, 178, 87, 14, 317, 402, 318, 324, 308])
+# in the video they are dressed for Paris: by place
+BLACK = [(34, 32, 36), (18, 17, 20)]; PALE = [(214, 178, 158), (170, 130, 112)]
+WEAR.update({'arc_a': {SKIN: PALE, HAIR: [(66, 48, 42), (40, 30, 28)], TOP: [(196, 182, 178), (150, 136, 134)], LEGS: BLACK}, 'arc_b': {SKIN: PALE, HAIR: [(80, 58, 48)], CAP: [(196, 178, 152), (150, 132, 108)], TOP: [(70, 72, 82), (46, 48, 56)], LEGS: BLACK},
+             'gra_a': {SKIN: PALE, HAIR: [(58, 46, 44), (34, 28, 28)], TOP: BLACK, JACKET: [(70, 52, 50), (46, 34, 34)], LEGS: BLACK}, 'gra_b': {SKIN: PALE, HAIR: [(52, 42, 42), (30, 26, 28)], TOP: [(96, 58, 44), (66, 40, 32)], JACKET: BLACK, LEGS: [(40, 38, 42)]},
+             'pla_a': {SKIN: PALE, HAIR: [(66, 48, 44), (36, 28, 28)], TOP: [(66, 58, 62), (44, 40, 44)], LEGS: BLACK}, 'pla_b': {SKIN: PALE, CAP: [(22, 21, 25)], HAIR: [(50, 40, 40)], TOP: [(92, 92, 98), (66, 66, 72)], JACKET: BLACK, WOOL: [(214, 188, 136), (240, 226, 200), (166, 138, 96)], LEGS: [(44, 42, 48)]},
+             'bas_a': {SKIN: [(120, 92, 70), (84, 62, 46)], HAIR: [(40, 30, 24)], TOP: [(38, 32, 26), (22, 18, 16)], LEGS: [(24, 20, 18)]}, 'bas_b': {SKIN: [(120, 92, 70), (84, 62, 46)], HAIR: [(36, 28, 22)], JACKET: [(34, 28, 22), (18, 15, 14)], TOP: [(60, 48, 36)], LEGS: [(26, 22, 20)]}})
+SHADES = {'arc_a', 'pla_a'}                                       # sunglasses: the eyes are not drawn over them
 BONES = ['head', 'torso', 'ua_l', 'fa_l', 'ua_r', 'fa_r', 'th_l', 'th_r']
 
 
@@ -31,8 +38,22 @@ def seg_d(X, Y, a, b):
 def hashes(n, seed): return np.random.default_rng(seed).random((n, 4)).astype(np.float32)
 
 
+def film():
+    """The band's own music video, taken apart by mvcut.py (film.json); its cut-outs and plates are one tar in the lofi-library release."""
+    p = os.path.join(HERE, 'film.json')
+    if not os.path.exists(p): return dict(shots=[], clips=[])
+    with open(p) as f: return json.load(f)
+
+
+def frame(cid, k):
+    if not cid.startswith('bf_'): return L.frame(cid, k)
+    d = os.path.join(L.CACHE, 'bandfilm')
+    if not os.path.isdir(d): L._fetch('bandfilm.tar')
+    p = os.path.join(d, cid, '%04d.webp' % k); return L.Image.open(p).convert('RGBA') if os.path.exists(p) else None
+
+
 class People:
-    def __init__(s): s.got = {}; s.tr, s.an, s.info = {}, {}, {c['id']: c for c in L.index()['clips']}
+    def __init__(s): s.got = {}; s.tr, s.an, s.info = {}, {}, {c['id']: c for c in L.index()['clips'] + film()['clips']}
 
     def track(s, cid):
         if cid not in s.tr:
@@ -62,8 +83,8 @@ class People:
     def make(s, cid, k):
         c = s.info[cid]; k = int(np.clip(k, 1, c['frames'])); im = None
         for d in range(12):
-            im = L.frame(cid, k + d) if k + d <= c['frames'] else None
-            if im is None: im = L.frame(cid, k - d)
+            im = frame(cid, k + d) if k + d <= c['frames'] else None
+            if im is None: im = frame(cid, k - d)
             if im is not None: break
         a = np.asarray(im, np.float32); rgb, al = a[..., :3], a[..., 3] / 255; h, w = al.shape; B, p, S = s.bones(cid, k); Y, X = np.mgrid[0:h, 0:w].astype(np.float32); F, seen = s.track(cid)[1][k - 1], s.track(cid)[2][k - 1]
         # -- how far each pixel is from each bone, in the bone's own thickness
@@ -74,17 +95,17 @@ class People:
         for q in 'lr': m = B['th_' + q]; D.append(seg_d(X, Y, m[:, 2], m[:, 2] + m[:, 1] * 2.2) / (S * .25))
         D = np.stack(D, 0); near = D.min(0)
         # -- the matte: only what hangs together with the body; doors, lamps and the ball on the floor go
-        lab = cv2.cvtColor(rgb / 255, cv2.COLOR_RGB2LAB); door = (lab[..., 0] > 70) & (np.abs(lab[..., 1]) < 7) & (lab[..., 2] < 14) & (near > 1.05); ball = (lab[..., 1] > 24) & (lab[..., 2] > 18) & (Y > h * .78) & (np.minimum(D[3], D[5]) > 1.05)
-        lo = Y > p[23:25, 1].max() + S * .35; al = al * (near < np.where(lo, 1.35, 1.9)) * (1 - cv2.dilate((door | ball).astype(np.uint8), np.ones((5, 5), np.uint8)))
+        lab = cv2.cvtColor(rgb / 255, cv2.COLOR_RGB2LAB); fm_ = bool(c.get('film')); door = (lab[..., 0] > 70) & (np.abs(lab[..., 1]) < 7) & (lab[..., 2] < 14) & (near > 1.05); ball = (lab[..., 1] > 24) & (lab[..., 2] > 18) & (Y > h * .78) & (np.minimum(D[3], D[5]) > 1.05)
+        lo = Y > p[23:25, 1].max() + S * .35; al = al if fm_ else al * (near < np.where(lo, 1.35, 1.9)) * (1 - cv2.dilate((door | ball).astype(np.uint8), np.ones((5, 5), np.uint8)))
         wall = (lab[..., 0] > 56) & (lab[..., 1] < 11) & (D[0] < 1.9) & (Y < hc[1] + hr * .3); out_ = al < .5         # the wall seen between curls
-        for _ in range(7): out_ = out_ | (wall & (cv2.dilate(out_.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0))
-        al = al * (1 - (out_ & wall))
+        for _ in range(0 if fm_ else 7): out_ = out_ | (wall & (cv2.dilate(out_.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0))
+        al = al if fm_ else al * (1 - (out_ & wall))
         n, lb, st, _ = cv2.connectedComponentsWithStats((al > .4).astype(np.uint8)); keep = np.zeros(n, bool); keep[1:] = (st[1:, 4] == st[1:, 4].max()) | ((st[1:, 4] > 260) & (np.array([near[lb == i].min() for i in range(1, n)]) < .6)) if n > 1 else False
         al = al * cv2.dilate(keep[lb].astype(np.uint8), np.ones((3, 3), np.uint8)); hole = cv2.morphologyEx((al > .5).astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
         raw = np.dstack([np.clip(rgb, 0, 255), np.maximum(al, hole) * 255]); al = cv2.GaussianBlur(np.maximum(al, hole * .9), (0, 0), 1.3); al = np.clip((al - .62) / .3, 0, 1)            # a hair inside the edge: the bright wall never shows
         core = np.clip((cv2.GaussianBlur((al > .9).astype(np.float32), (0, 0), 1.6) - .72) / .2, 0, 1); q = cv2.GaussianBlur(core, (0, 0), 3) + 1e-4; fill = cv2.GaussianBlur(rgb * core[..., None], (0, 0), 3) / q[..., None]; ok = np.clip(q * 8, 0, 1)[..., None] * (1 - core[..., None]); img = rgb * (1 - ok) + fill * ok
         # -- what it is
-        wear = WEAR.get(cid) or WEAR[c['who']]; soft = cv2.cvtColor(cv2.bilateralFilter(img.astype(np.uint8), 7, 30, 5).astype(np.float32) / 255, cv2.COLOR_RGB2LAB); cost = {}
+        wear = WEAR.get(cid) or WEAR[(c['place'] + '_' if fm_ else '') + c['who']]; soft = cv2.cvtColor(cv2.bilateralFilter(img.astype(np.uint8), 7, 30, 5).astype(np.float32) / 255, cv2.COLOR_RGB2LAB); cost = {}
         for z, cs in wear.items(): cc = cv2.cvtColor(np.array([cs], np.float32) / 255, cv2.COLOR_RGB2LAB)[0]; cost[z] = np.min([((soft - q_) ** 2 * [.55, 1.3, 1.3]).sum(-1) for q_ in cc], 0)
         hand = np.min([np.hypot(X - q[0], Y - q[1]) for q in (B['fa_l'] @ [0, 1.28, 1], B['fa_r'] @ [0, 1.28, 1])], 0); hd_ = np.minimum(D[3], D[5]); cost[SKIN] = cost[SKIN] + (2500. * np.clip((lab[..., 2] - 25) / 8, 0, 1) if c['who'] == 'b' else 0) * (Y > p[23:25, 1].mean() - S * .1) + 4000. * ((Y > p[23:25, 1].mean() - S * .1) & (hand > S * .27) & (hd_ > .62))
         head, neck = D[0], (Y - t0[1]); big = 4000.; arm = np.minimum(D[3], D[5]); cost[SKIN] = cost[SKIN] + big * ((head > 1.35) & (arm > 1.25) & ((D[2] > 1.1) & (D[4] > 1.1)) & (np.hypot(X - t0[0], Y - t0[1]) > S * .32))
@@ -109,7 +130,7 @@ class People:
         A = np.clip((cv2.GaussianBlur(g(al), (0, 0), 1.6) - .3) / .4, 0, 1); I = np.clip(g(img), 0, 255) / 255; I = tone(I); K = [cv2.GaussianBlur(cv2.resize((kind == z).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 3) for z in ids]; KK = np.array(ids, np.uint8)[np.argmax(K, 0)]
         sc = np.array([W / w, H / h]); face = F * sc if seen > .5 else None; M = [np.vstack([B[b][0] * sc[0], B[b][1] * sc[1]]) for b in BONES]
         fine = cv2.GaussianBlur(g(fm.astype(np.float32), cv2.INTER_LINEAR), (0, 0), 14); hd = M[0]; hy, hx = np.mgrid[0:H, 0:W].astype(np.float32)
-        return Frame(raw=raw, cid=cid, k=k, img=I.astype(np.float32), a=A.astype(np.float32), kind=KK, bone=g(bone, cv2.INTER_NEAREST), M=M, size=S * 2, face=face, fine=np.maximum(fine, .8 * np.clip(1.5 - np.hypot(hx - hd[0, 2], (hy - hd[1, 2])) / (hr * 2 * .8), 0, 1)), wrist=[p[15] * sc, p[16] * sc], head=np.array([hd[0, 2], hd[1, 2]]), hr=hr * 2, joints=p * sc)
+        return Frame(shades=fm_ and c['place'] + '_' + c['who'] in SHADES, raw=raw, cid=cid, k=k, img=I.astype(np.float32), a=A.astype(np.float32), kind=KK, bone=g(bone, cv2.INTER_NEAREST), M=M, size=S * 2, face=face, fine=np.maximum(fine, .8 * np.clip(1.5 - np.hypot(hx - hd[0, 2], (hy - hd[1, 2])) / (hr * 2 * .8), 0, 1)), wrist=[p[15] * sc, p[16] * sc], head=np.array([hd[0, 2], hd[1, 2]]), hr=hr * 2, joints=p * sc)
 
 
 def tone(I):

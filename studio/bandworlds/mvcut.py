@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""The band's own music video taken apart, once, for studio/bandworlds_video.py `film`: each of the two cut out of every shot, and
+each place as an empty plate.
+
+    python studio/bandworlds/mvcut.py RVM.onnx                 # writes studio/lofi/cache/bandfilm/ and mv.json; then `tar` and track.py
+
+RVM.onnx: rvm_mobilenetv3_fp32.onnx from the RobustVideoMatting releases (used here as a tool; not in the repo, not needed at night).
+SHOTS are the video's own shots in song seconds, found by its cuts (they all lie on eighth notes). Of every shot: who stands where,
+fifteen cut-outs a second (540 x 960 RGBA webp, scaled up), and where each belongs in the 1280 x 720 picture. A plate is the median
+of a place's steadied frames, so passers-by are gone. The sky is what is bright or plain and hangs from the top edge."""
+import json, os, subprocess, sys
+import numpy as np, cv2
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); FPS = 15; OUT = os.path.join(os.path.dirname(HERE), 'lofi', 'cache', 'bandfilm')
+# id, place, from, to (song seconds), the two in the 480 x 270 picture, who is on the left
+SHOTS = [('arc_a', 'arc', 140.60, 144.00, (190, 175, 430, 270), 'a'), ('gra_a', 'gra', 144.00, 144.67, (180, 180, 360, 270), 'b'), ('gra_b', 'gra', 144.67, 145.27, (120, 180, 330, 270), 'b'), ('gra_c', 'gra', 145.27, 145.93, (210, 180, 360, 270), 'a'),
+         ('gra_d', 'gra', 145.93, 148.07, (130, 170, 330, 270), 'b'), ('gra_e', 'gra', 148.07, 148.93, (210, 180, 360, 270), 'a'), ('gra_f', 'gra', 148.93, 150.83, (110, 170, 320, 270), 'b'), ('bas_a', 'bas', 150.83, 151.53, (190, 180, 320, 270), 'a'),
+         ('arc_c', 'arc', 151.53, 152.17, (195, 170, 430, 270), 'a'), ('gra_g', 'gra', 152.17, 153.43, (120, 180, 330, 270), 'b'), ('gra_h', 'gra', 153.43, 154.97, (200, 180, 360, 270), 'a'),
+         ('arc_b', 'arc', 73.73, 75.47, (170, 180, 385, 270), 'a'), ('pla_a', 'pla', 75.47, 76.10, (185, 110, 320, 245), 'a'), ('pla_b', 'pla', 76.10, 76.73, (120, 105, 345, 270), 'b'), ('pla_c', 'pla', 76.73, 78.87, (150, 110, 330, 245), 'a'),
+         ('bas_b', 'bas', 78.87, 81.47, (130, 180, 310, 270), 'a'), ('pla_d', 'pla', 81.47, 82.30, (130, 105, 370, 270), 'b'), ('pla_e', 'pla', 82.30, 85.70, (150, 95, 340, 245), 'a')]
+
+
+def read(t0, t1, clip, path):
+    v = t0 - clip['offset']; r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.3f' % (v + .012), '-i', path, '-t', '%.3f' % (t1 - t0 + .1), '-vf', 'transpose=2,fps=%d' % FPS, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+    return np.frombuffer(r, np.uint8).reshape(-1, 720, 1280, 3)[:max(1, int((t1 - t0) * FPS + .01))]
+
+
+def matte(S, F, box):
+    x0, y0, x1, y1 = box; h, w = y1 - y0, x1 - x0; up = min(4, 1000 / h); H, W = int(h * up) // 16 * 16, int(w * up) // 16 * 16; rec = [np.zeros((1, 1, 1, 1), np.float32)] * 4; A = []; n = min(8, len(F))
+    for q, i in enumerate(list(range(n))[::-1] + list(range(len(F)))):                 # once backwards first, so the model knows them by the first frame
+        c = cv2.resize(F[i, y0:y1, x0:x1], (W, H), interpolation=cv2.INTER_CUBIC).astype(np.float32) / 255; o = S.run(None, dict(src=c.transpose(2, 0, 1)[None], r1i=rec[0], r2i=rec[1], r3i=rec[2], r4i=rec[3], downsample_ratio=np.array([.4], np.float32))); rec = o[2:]
+        if q >= n: A.append(cv2.resize(o[1][0, 0], (w * 4, h * 4), interpolation=cv2.INTER_LINEAR))
+    return A
+
+
+def two(A, left):
+    """The two biggest figures of each frame, followed from frame to frame: [(mask left, mask right)] (None where one is not there)."""
+    out = []; last = None
+    for a in A:
+        s = cv2.resize(a, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); n, l, st, c = cv2.connectedComponentsWithStats((s > .3).astype(np.uint8)); big = sorted((i for i in range(1, n) if st[i][4] > 350), key=lambda i: -st[i][4] * (1 if last is None else np.exp(-min(abs(c[i][0] - x) for x in last) / 40)))[:2]; big = sorted(big, key=lambda i: c[i][0])
+        if len(big) < 2: out.append(out[-1] if out else (None, None)); continue
+        last = [c[i][0] for i in big]; r = []
+        for i in big:
+            m = (l == i).astype(np.uint8); near = cv2.dilate(m, np.ones((13, 13), np.uint8))                 # and what little hangs beside it: a hand the matte lost for a moment
+            for j in range(1, n):
+                if j not in big and 6 < st[j][4] < 130 and (near[l == j] > 0).any(): m |= (l == j).astype(np.uint8)
+            r.append(a * cv2.resize(cv2.dilate(m, np.ones((3, 3), np.uint8)).astype(np.float32), a.shape[::-1], interpolation=cv2.INTER_LINEAR).clip(0, 1))
+        out.append(tuple(r))
+    return out
+
+
+def steady(F):
+    """Every frame moved onto the first."""
+    g = lambda f: cv2.resize(cv2.cvtColor(f, cv2.COLOR_RGB2GRAY), (640, 360))[:235]; a = g(F[0]); o = [F[0]]
+    for f in F[1:]:
+        M = np.eye(2, 3, dtype=np.float32)
+        try: _, M = cv2.findTransformECC(a, g(f), M, cv2.MOTION_EUCLIDEAN, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 40, 1e-4), None, 5)
+        except cv2.error: continue
+        M[:, 2] *= 2; o.append(cv2.warpAffine(f, M, (1280, 720), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE))
+    return np.stack(o)
+
+
+def main(model):
+    import onnxruntime as ort, mv_lib
+    so = ort.SessionOptions(); so.intra_op_num_threads = 2; S = ort.InferenceSession(model, so); clip = mv_lib.clips_for('wont-be-the-same-again')[0]; path = mv_lib.fetch(clip); os.makedirs(OUT, exist_ok=True); info = dict(song='wont-be-the-same-again', video=clip['id'], fps=FPS, shots=[], clips=[]); plates = {}
+    for id, place, t0, t1, b, left in SHOTS:
+        F = read(t0, t1, clip, path); box = [min(m, int(v * 8 / 3)) for v, m in zip(b, (1280, 720, 1280, 720))]; T = two(matte(S, F, box), left); q = F[::max(1, len(F) // 14)]
+        if place not in plates or len(F) > plates[place][0]: plates[place] = (len(F), F[::max(1, len(F) // 26)].copy(), id)
+        shot = dict(id=id, place=place, t0=t0, t1=t1, who=[]); B4 = np.array(box) * 4
+        for j, who in enumerate((left, 'b' if left == 'a' else 'a')):
+            M = [t[j] for t in T]; un = np.max([m for m in M if m is not None], 0) > .4; ys, xs = np.nonzero(un.any(1))[0], np.nonzero(un.any(0))[0]; X0, X1, Y0, Y1 = [v / 4 for v in (xs[0] + B4[0], xs[-1] + B4[0], ys[0] + B4[1], ys[-1] + B4[1])]; cut = Y1 > 716
+            s = min(900 / (Y1 - Y0), 520 / (X1 - X0)); ox, oy = 270 - (X0 + X1) / 2 * s, (960 if cut else 940) - (720 if cut else Y1) * s; cid = 'bf_%s_%s' % (id, who); d = os.path.join(OUT, cid); os.makedirs(d, exist_ok=True)
+            for k, (f, m) in enumerate(zip(F, M)):
+                A = np.float32([[s, 0, ox], [0, s, oy]]); im = cv2.warpAffine(f, A, (540, 960), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); al = cv2.warpAffine(m, np.float32([[s / 4, 0, ox + box[0] * s], [0, s / 4, oy + box[1] * s]]), (540, 960), flags=cv2.INTER_LINEAR)
+                near = cv2.dilate((al > .02).astype(np.uint8), np.ones((31, 31), np.uint8)); im = np.where(near[..., None] > 0, im, 128); cv2.imencode('.webp', np.dstack([im[..., ::-1], np.clip((al - .06) / .86, 0, 1) * 255]).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 82])[1].tofile(os.path.join(d, '%04d.webp' % (k + 1)))
+            shot['who'].append(dict(clip=cid, who=who, s=round(s, 4), x=round(ox, 2), y=round(oy, 2), cut=bool(cut))); info['clips'].append(dict(id=cid, song=info['song'], offset=t0, frames=len(F), fps=FPS, who=who, place=place, film=True))
+        info['shots'].append(shot); print(id, len(F), [(w['who'], w['s'], w['cut']) for w in shot['who']], flush=True)
+    for p, (_, F, id) in plates.items(): Z = np.median(steady(F), 0).astype(np.uint8); cv2.imwrite(os.path.join(OUT, 'plate_%s.png' % p), Z[..., ::-1])
+    json.dump(info, open(os.path.join(HERE, 'film.json'), 'w'), indent=0)
+
+
+if __name__ == '__main__': main(sys.argv[1])
