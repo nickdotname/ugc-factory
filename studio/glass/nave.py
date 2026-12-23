@@ -117,7 +117,7 @@ def build(slots):
         r = R[-1]; c = np.array([0, .74]); d = r - c; hw, y0, y1 = PITCH / 2, FLOOR, top; s = np.minimum(np.where(np.abs(d[:, 0]) > 1e-6, hw / np.maximum(np.abs(d[:, 0]), 1e-6), 1e9), np.where(d[:, 1] > 0, (y1 - c[1]) / np.maximum(d[:, 1], 1e-6), (c[1] - y0) / np.maximum(-d[:, 1], 1e-6))); e = c + d * s[:, None]
         ring = [np.concatenate([q, q[:1]]) for q in (r, e)]; m.quads(np.stack([np.stack([q[:, 0] + x0, q[:, 1], np.full(len(q), WALL)], 1) for q in ring]), 0)
         for sx in (-1, 1):                                        # corners the ring leaves open
-            for yy in (y0, y1): m.quads(np.array([[(x0 + sx * hw * .5, c[1], WALL - .004), (x0 + sx * hw, c[1], WALL - .004)], [(x0 + sx * hw * .5, yy, WALL - .004), (x0 + sx * hw, yy, WALL - .004)]]) if False else np.array([[(x0 + sx * hw * .82, yy, WALL - .002), (x0 + sx * hw, yy, WALL - .002)], [(x0 + sx * hw * .82, yy + (.16 if yy < 0 else -.16), WALL - .002), (x0 + sx * hw, yy + (.16 if yy < 0 else -.16), WALL - .002)]]), 0)
+            for yy in (y0, y1): m.quads(np.array([[(x0 + sx * hw * .82, yy, WALL - .002), (x0 + sx * hw, yy, WALL - .002)], [(x0 + sx * hw * .82, yy + (.16 if yy < 0 else -.16), WALL - .002), (x0 + sx * hw, yy + (.16 if yy < 0 else -.16), WALL - .002)]]), 0)
         # upper oculus, in its own ring of stone
         a = np.linspace(0, math.tau, 33); cy, rr = 2.42, .30
         m.quads(np.stack([np.stack([x0 + (rr + d) * np.cos(a), cy + (rr + d) * np.sin(a), np.full(33, z)], 1) for d, z in ((0, .0), (.02, .03), (.05, .1), (.045, .16), (.1, .22), (.11, WALL))])[:, ::-1], 1)
@@ -144,8 +144,8 @@ def shards(kind, n=11, seed=3):
     from .kit import vor
     p = OPEN[kind].astype('f4'); out = []
     for k, c, q in vor((-20, -20, 1020, 1520), 1000 / n, seed):
-        cen = np.array(c); a = q - q.mean(0); q = q[np.argsort(np.arctan2(a[:, 1], a[:, 0]))].astype('f4'); hull = p if kind == 'rose' else p
-        r, pt = cv2.intersectConvexConvex(cv2.convexHull(q), cv2.convexHull(hull))
+        cen = np.array(c); a = q - q.mean(0); q = q[np.argsort(np.arctan2(a[:, 1], a[:, 0]))].astype('f4')
+        r, pt = cv2.intersectConvexConvex(cv2.convexHull(q), cv2.convexHull(p))
         if r > 40 and pt is not None: pt = pt.reshape(-1, 2); out.append((pt.mean(0), pt))
     return out
 
@@ -213,7 +213,7 @@ def _fan(p, slot, layer, M=None, off=None, loose=0., n=(0, 0, 1)):
     c = p.mean(0); w = lambda q: np.stack([(q[:, 0] - 500) / 1000 + slot * PITCH, (1500 - q[:, 1]) / 1000, np.zeros(len(q))], 1); q = np.roll(p, -1, 0); T = np.stack([np.tile(c, (len(p), 1)), p, q], 1).reshape(-1, 2); P = w(T); uv = T / (DW, DH)
     if M is not None: o = w(c[None]); P = (P - o) @ M.T + o + off; n = M @ (0, 0, 1.)
     return np.concatenate([P, np.tile(n, (len(P), 1)), uv, np.tile([layer, loose], (len(P), 1))], 1)
-def cut(p, layer, at, s, roll, flat_=False):
+def cut(p, layer, at, s, roll):
     """A loose piece of glass cut to the outline p (window units), standing in the nave at a point, s units per 1000."""
     c = p.mean(0); q = np.roll(p, -1, 0); T = np.stack([np.tile(c, (len(p), 1)), p, q], 1).reshape(-1, 2); d = (T - 500) * (s / 1000, -s / 1000); a, b = math.cos(roll), math.sin(roll); P = np.stack([at[0] + d[:, 0] * a - d[:, 1] * b, at[1] + d[:, 0] * b + d[:, 1] * a, np.full(len(d), at[2])], 1); return np.concatenate([P, np.tile((0, 0, 1), (len(P), 1)), T / (DW, DH), np.tile([layer, .9], (len(P), 1))], 1)
 def oculus(slot, layer):
