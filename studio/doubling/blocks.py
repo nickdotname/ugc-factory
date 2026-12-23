@@ -78,6 +78,8 @@ class Blocks(Race):
         for i in q:
             w = 0
             for s in 'ab': d = size(s, min(n, int(np.searchsorted(self.when[s], i + 3)))); w = max(w, .72 * (d[0] + d[1]), 1.05 * (d[2] + .55 * d[0]))
+            for q_ in (int(np.searchsorted(self.when['a'], i)), int(np.searchsorted(self.when['a'], i + 14))):            # the far solid, and the copy going over it, stay under the score cards
+                d = size('a', min(n, q_)); up = WAY['a'][min(n, q_)] if q_ < n else 'z'; w = max(w, 570.0 / (AT[0][1] - 575) * (math.cos(ELEV) * (d[2] + (.22 * (d[0] + d[1]) + .3 * d[2] if up != 'z' else 0)) + math.sin(ELEV) * .72 * (d[0] + d[1]) / 1.0))
             z.append(math.log(570.0 / w))
         k = np.exp(-.5 * (np.arange(-30, 31) / 12.0) ** 2); self.zoom = np.maximum(np.exp(np.convolve(z, k / k.sum(), 'same')[60:60 + self.n]), 2.7)
         self.facts.update(question='blocks', a=int(np.prod(size('a', self.STEPS))), b=int(np.prod(size('b', self.STEPS))))
