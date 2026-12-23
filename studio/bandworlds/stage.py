@@ -22,11 +22,12 @@ def place(at, size, depth, cam, move=(0, 0, 0, 1.)):
     C = np.array([[1, 0, -W / 2 - cam[0] * depth], [0, 1, -H * .5 - cam[1] * depth], [0, 0, 1]]); c, s = math.cos(cam[3]) * z, math.sin(cam[3]) * z; R = np.array([[c, -s, W / 2], [s, c, H * .5], [0, 0, 1]]); return (R @ C @ A)[:2]
 
 
-def look(pieces, people, t, b, cam):
+def look(pieces, people, t, b, cam, words=()):
     """One frame, RGB bytes. people: [(pic, matrix on the plane, glow)] at depth 1, drawn between the pieces behind and in front."""
     f = np.zeros((H, W, 3), np.uint8); done = False
     for p in sorted(pieces, key=lambda p: p.depth) + [None]:
         if not done and (p is None or p.depth > 1):
+            for pic, M, add in words: over(f, pic, (np.vstack([place((W / 2, H / 2), (W, H), .55, cam), [0, 0, 1]]) @ np.vstack([M, [0, 0, 1]]))[:2], add)          # behind the two, in front of everything else
             for pic, M, add in people: over(f, pic, (np.vstack([place((W / 2, H / 2), (W, H), 1., cam), [0, 0, 1]]) @ np.vstack([M, [0, 0, 1]]))[:2], add)
             done = True
         if p is None: break
