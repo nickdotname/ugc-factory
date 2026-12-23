@@ -13,7 +13,7 @@ concurrency:
 jobs:
   law:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 40
     env:
       ASK: ${{ github.event.head_commit.message }}
       GITHUB_TOKEN: ${{ github.token }}
@@ -49,14 +49,14 @@ jobs:
             CQ_BENCH="$TIMES" timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames 0 | tee out/bench.txt
           elif [ "$MODE" = stills ]; then
             [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
-            CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
+            timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
             D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); ls "$D" | head -60
             montage $(ls "$D"/frame-*.png | sort -V) -resize 400x -tile 6x -geometry +4+4 -quality 88 "out/$STORY-stills.jpg"
           elif [ "$MODE" = sound ]; then
             timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY-sound.m4a" --sound 2>&1 | tail -20
           else
             [ "$MODE" = preview ] && export CQ_BLOX_SCALE=.35
-            timeout 6000 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY.mp4" 2>&1 | tail -30
+            timeout 2100 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY.mp4" 2>&1 | tail -30
             ffmpeg -v error -y -i "out/$STORY.mp4" -vf "fps=2,scale=270:-2,tile=12x7" -frames:v 1 -q:v 4 "out/$STORY-sheet.jpg"
           fi
           ls -la out
