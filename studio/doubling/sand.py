@@ -8,12 +8,13 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw
 from race import *
 import grains as G
+from questions import QUESTIONS
 
 LOOKS = {'paper': dict(table=(240, 229, 208), line=(176, 162, 138), a=(38, 108, 255), b=(255, 72, 38), ink=(34, 34, 46)),
          'slate': dict(table=(44, 52, 62), line=(98, 112, 126), a=(236, 228, 206), b=(255, 104, 34), ink=(240, 240, 236)),
          'mint': dict(table=(188, 226, 208), line=(126, 176, 156), a=(38, 44, 74), b=(255, 78, 120), ink=(26, 42, 44)),
          'dusk': dict(table=(58, 44, 84), line=(112, 92, 146), a=(94, 224, 214), b=(255, 170, 40), ink=(246, 240, 250))}
-A = [50000 * k for k in range(24)]; B = [2 ** k for k in range(24)]
+_Q = QUESTIONS['sand']; A = [_Q['a'](k) for k in range(24)]; B = [_Q['b'](k) for k in range(24)]
 AT = ((330, 900), (750, 1290)); NOZZLE = 560; SS = 2; ELEV = math.radians(34); CE, SE = math.cos(ELEV), math.sin(ELEV)
 DITHER = np.random.default_rng(1).uniform(-.9, 1.4, (H, W, 1)).astype(np.float32)
 def lin(c): return ((np.asarray(c, np.float32) / 255) ** 2.2).astype(np.float32)
