@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (04:53, Dylan: "these are fine to post but let's not continue to make animated versions of the notes pages and instead prioritize other accounts"): **live**: the bakery verse (Fixation) on @close__quarters. The four finished `ride` videos post once each by hand (post_file.yml); #584 is closed and no more are made: no more animated formats for the four notes pages.
 - 2026-12-22 (night): `gags` verse **bakery** (Fixation 1:20): everyone and every word is dough, crust, icing or jam, engine studio/gags_bakery.py, a small 3D renderer on the CPU. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-23 (04:45): the per-style recipe push left conflict markers in `studio/weights.json` (autostash) and most of the night's pushes then failed, so the 08:30 render saw no style for them. It now builds its commit beside the checkout, and a stats file that is not valid JSON is never committed.
 - 2026-12-23 (04:40): retro `claw` failed the night on Notta Problem s06 (the song's counted beats stop at 88 s): the grid now moves back to where beats exist. The birth flower left cover_ascii's fixed mix, or it would come back every night.
