@@ -689,6 +689,7 @@ function shotCam(t, on) {
     camera.updateMatrixWorld(); return;
   }
   if (name === 'pews') {     // from the back row, low: she is up there, and every head in the room has turned to her
+    if (PLACE === 'classroom') { camera.position.set(-.9 - .25 * u, 1.5, lerp(4.3, 4.0, u)); camera.fov = 64; camera.updateProjectionMatrix(); camera.lookAt(-3.05, 1.65, -1); camera.updateMatrixWorld(); return; }      // from the side: him, the teacher in the air, and somebody else at a desk
     camera.position.set(SPOT[0] - .55 + .35 * u, 1.05, SPOT[2] + lerp(4.5, 3.9, u)); camera.fov = 64; camera.updateProjectionMatrix(); camera.lookAt(SPOT[0] + .3, 1.65, SPOT[2] - 1.2); camera.updateMatrixWorld(); return;
   }
   const S = { wide: [1.0, Y - 50, 40, 230, 260], low: [1.35, Y - 30, 5, 330, 400], top: [.9, Y - 20, 72, 230, 270],
