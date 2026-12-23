@@ -1,4 +1,4 @@
-[0;93m2026-12-23 16:54:32.351811681 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+[0;93m2026-12-23 17:00:06.665177634 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
 arc_a 51 [('a', np.float64(1.5722), True), ('b', np.float64(2.3799), True)]
 gra_a 10 [('b', np.float64(3.7209), False), ('a', np.float64(3.9024), True)]
 gra_b 9 [('b', np.float64(3.0409), True), ('a', np.float64(3.3821), True)]
@@ -10,28 +10,32 @@ bas_a 10 [('a', np.float64(5.1429), True), ('b', np.float64(5.1136), True)]
 arc_c 9 [('a', np.float64(1.9494), True), ('b', np.float64(2.0175), True)]
 gra_g 18 [('b', np.float64(3.0633), True), ('a', np.float64(2.4791), True)]
 gra_h 23 [('a', np.float64(4.6753), True), ('b', np.float64(4.8913), True)]
-arc_b 26 [('a', np.float64(2.2511), True), ('b', np.float64(3.7011), True)]
+arc_b 26 [('a', np.float64(2.9928), True), ('b', np.float64(3.7011), True)]
 pla_a 9 [('a', np.float64(3.1579), False), ('b', np.float64(3.0329), False)]
 pla_b 9 [('b', np.float64(2.2086), True), ('a', np.float64(2.1596), True)]
 pla_c 32 [('a', np.float64(3.3676), False), ('b', np.float64(2.9925), False)]
 bas_b 39 [('a', np.float64(2.6329), True), ('b', np.float64(4.454), True)]
 pla_d 12 [('b', np.float64(1.5963), True), ('a', np.float64(1.7839), True)]
 pla_e 51 [('a', np.float64(2.8571), False), ('b', np.float64(2.623), False)]
+plate arc 17 never seen empty: 2.8%
+plate gra 111 never seen empty: 0.0%
+plate bas 30 never seen empty: 0.1%
+plate pla 63 never seen empty: 1.4%
 
-real	2m53.227s
-user	4m55.118s
-sys	0m13.414s
-bf_arc_a_a 51 face seen in 92%
-bf_arc_a_b 51 face seen in 58%
+real	3m44.260s
+user	6m7.654s
+sys	0m16.419s
+bf_arc_a_a 51 face seen in 90%
+bf_arc_a_b 51 face seen in 60%
 bf_gra_a_b 10 face seen in 0%
 bf_gra_a_a 10 face seen in 0%
 bf_gra_b_b 9 face seen in 11%
 bf_gra_b_a 9 face seen in 0%
-bf_gra_c_a 9 face seen in 22%
+bf_gra_c_a 9 face seen in 0%
 bf_gra_c_b 9 face seen in 0%
-bf_gra_d_b 32 face seen in 56%
-bf_gra_d_a 32 face seen in 59%
-bf_gra_e_a 12 face seen in 91%
+bf_gra_d_b 32 face seen in 53%
+bf_gra_d_a 32 face seen in 56%
+bf_gra_e_a 12 face seen in 83%
 bf_gra_e_b 12 face seen in 0%
 bf_gra_f_b 28 face seen in 96%
 bf_gra_f_a 28 face seen in 57%
@@ -41,23 +45,23 @@ bf_arc_c_a 9 face seen in 0%
 bf_arc_c_b 9 face seen in 0%
 bf_gra_g_b 18 face seen in 11%
 bf_gra_g_a 18 face seen in 66%
-bf_gra_h_a 23 face seen in 34%
+bf_gra_h_a 23 face seen in 21%
 bf_gra_h_b 23 face seen in 4%
 bf_arc_b_a 26 face seen in 100%
 bf_arc_b_b 26 face seen in 42%
 bf_pla_a_a 9 face seen in 100%
 bf_pla_a_b 9 face seen in 0%
-bf_pla_b_b 9 face seen in 11%
+bf_pla_b_b 9 face seen in 55%
 bf_pla_b_a 9 face seen in 100%
-bf_pla_c_a 32 face seen in 78%
+bf_pla_c_a 32 face seen in 84%
 bf_pla_c_b 32 face seen in 0%
 bf_bas_b_a 39 face seen in 0%
 bf_bas_b_b 39 face seen in 0%
 bf_pla_d_b 12 face seen in 100%
-bf_pla_d_a 12 face seen in 83%
-bf_pla_e_a 51 face seen in 82%
-bf_pla_e_b 51 face seen in 84%
+bf_pla_d_a 12 face seen in 91%
+bf_pla_e_a 51 face seen in 90%
+bf_pla_e_b 51 face seen in 82%
 
-real	0m19.917s
-user	0m27.384s
-sys	0m0.675s
+real	0m23.146s
+user	0m31.306s
+sys	0m1.237s
