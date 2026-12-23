@@ -1091,6 +1091,31 @@ How it works:
 Its ElevenLabs voice (workflow `show voice`, `studio/show/eleven_read.py`): [[voices]]. **An episode:** (1) count yesterday's A/B votes; (2) write E[n] in episodes.py (what won happens; a story, not jokes; 60-75 s; the money and Gary carry over); (3) `show_video.py SONG n day.json --script`, read it with `studio/show/read.py chatter` on a runner (Chatterbox, MIT, its stock voice: Dylan's pick 2026-12-22, "this one is perfect"), keep the reading in `studio/show/voice/dayN/`; (4) `--frames auto` and look, then render (`--n` = @close__quarters' followers that day), ~17 min; (5) put the mp4 on a branch and run `post_file.yml` (campaign nick_studio, `at`, log studio/show/posts.json). The show is public reels on this page only, never on @close__quarters (Dylan 2026-12-22: "it doesnt really fit our content"); every caption opens by sending people to follow @close__quarters, and so does the page's bio. Instagram's poll sticker can't be added by the API. The page posts one other video a day.
 
 
+## The voiced story pages, 2026-12-22: voice, writing, picture
+**Voice:** [[narration]], "The storytellers". **Writing**, from what works in `show` and in the scouted reels, for both pages: one narrator; the changed world on
+frame 0; every sentence its own picture; a plan, and the plan is what goes wrong; a turn nobody saw; the last line is the thing you would ask about, never an
+explanation.
+- **blox** (`studio/blox_physics.py`, 12 stories + `lies` rewritten): one law of physics is different and what follows is true where it is stated as fact (sources in the
+  file, sums in tests/test_blox.py): moon (tide x8 at half the distance, x27 at a third), sound (walking speed: a mile is 19 minutes; look behind him), eyes, small (Haldane: the
+  fall can't hurt you, the wet can), slow, complain, echo, switch (8 min 20 s), hole (42 minutes), penny, storm, brake (787 mph at New York; the dinosaurs' 23.5 h day).
+- **blox picture**, the two biggest gaps against the scouted reels: (1) *dead close-ups*: every one was the same angle of two small dots; now faces are drawn from parts (bigger
+  eyes, brows, blinks, a mood kept WHILE talking, a head that goes with the words) and a close-up picks from five angles; (2) *an empty street, always noon*: cobbles, kerbs,
+  fences, flowers, lamps, benches, parked cars, strings of lights, clouds, and knob `light` (day, gold). New props: moon, sea, hole, boulder, lever, wallswitch, pennies, tinydoor,
+  waterdrop, bolt, eyes, beard, mug... `rope` takes a point as `a` or `b`; a counter counts up, may start late, and takes `pre='$'`.
+- **tripintro** (2026-12-22, every plot rewritten: 20 in `studio/animkit/specs.py` TRIP_PLOTS): the first line is a question about the impossible thing that is
+  already in the picture ("why is grandma sitting up at her own funeral?", and she sits up while he says it: `TE` 1.0 s, it was 3.1), each line causes the next, a
+  normal person turns it over, the last line changes what the first one meant. trip.html stages the plot by name (`PLOT`): the drawing in her hand (gone), a second him at
+  the desk or the table (attendance, selfmodel), heads that spin faster after the lie (gravy), a tenant on the couch (haunted). The cut follows the lines: whoever
+  speaks is on screen (`talk`), nobody else looks up. `after`: still / calm. All eight lines must fit (tests/test_trip_plot.py): a line left out breaks the chain.
+  **A last shot has the room in it** (2026-12-23): `pews` (from the back, everybody in frame, a dusk sky over the walls) ends eulogy, hymn, replay, question14 and program,
+  which ended on one body against an empty sky; the man on the couch (haunted) is seen with the living room behind him. No story counts or names a body's weight (tests/test_blox.py).
+- **spirit `CUT`** (scripts.py): 26 scripts are out of the draw, seminars where nothing happens to anybody; delete a name to offer it again. `rabbit` is a plot now
+  (The Last Word): event `past` (the hole, and the two of them ten minutes ago), drawing `climb`, and the last line is the first, so it loops.
+- **blox**, restaged 2026-12-22: `words` and `cloud` ended on a moral and now end on a line that turns the start round; `chalk`, `bro`, `no`, `hello` show the rule on frame 0.
+- **spirit**, 8 scripts (color, dreamer, theatre, lastsecond, replace, dontask, oneofus, swap), event `hue` (every colour its opposite), drawings twocolors, halves, oneline,
+  swapped. **Close-ups are framed by the eyes** (`eyesIn`), so a wide face keeps both in the picture; `stone` is back (eyes sunk under the lids, gaze held in, brows in the rock). The `eye`
+  opening looks at the camera: frame one used to be the white of a rolled eye.
+
 ## held (@nyc.daily.aesthetic, 2026-12-22, paused until Dylan has seen the sample)
 `studio/held_video.py` (the plan and the sound) and `studio/animkit/skills/held/held.html` (three.js). "The whole L train in 20 seconds": the line as a model cut open along the track, city above, tunnel, East River. 31 s, Subway Maintenance.
 - **What is true:** the 24 stops in order; which stand in the open, on the viaduct or underground; the spacing (the median of 245 weekday trips to 8 Av in `studio/data/nyc/subway.npz`: 37 minutes, 28 to Bedford Av), rounded to half beats and never under one. Drawn, not surveyed: distances along the track, the houses, a shortened Williamsburg Bridge.
