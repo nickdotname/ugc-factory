@@ -214,7 +214,7 @@ def _shade(kind, bx, by, bz, nx, ny, nz, dx, dy, dz, U, C, cam, cov, far, gold, 
 
 @njit(cache=True, fastmath=True, nogil=True)
 def _draw(im, TP, TJ, TC, HP, C, cam, view, obj, cov, far, gold, crk, J, jcam):
-    """view: eye x y z, pitch, roll, U. obj rows: on, x, y, z, tilt. Rows 0 pot, 1 jug, 2 column."""
+    """view: eye x y z, pitch, roll, U. obj rows: on, x, y, z, tilt. Rows 0 pot, 1 jug, 2 its column, 3 the jug's."""
     h, w = im.shape[:2]; ex, ey, ez, pit, rol, U = view; cp, sp = math.cos(pit), math.sin(pit); cr, sr = math.cos(rol), math.sin(rol)
     h0 = 1.15; hc = math.sin(h0 - U); hs = math.cos(h0 - U); tmp = np.zeros(3); tm2 = np.zeros(3); col = np.zeros(3); f = F * w / 1080.
     for j in range(h):
@@ -222,7 +222,7 @@ def _draw(im, TP, TJ, TC, HP, C, cam, view, obj, cov, far, gold, crk, J, jcam):
             sx = (i + .5 - w / 2) / f; sy = -(j + .5 - h / 2) / f; sx, sy = sx * cr - sy * sr, sx * sr + sy * cr
             dx, dy, dz = sx, sy, -1.; dy, dz = dy * cp - dz * sp, dy * sp + dz * cp; L = 1 / math.sqrt(dx * dx + dy * dy + dz * dz); dx *= L; dy *= L; dz *= L
             # the hall behind: blurred white columns going by as the camera goes round
-            az = math.atan2(dx, -dz); q = U * 1.05 + az; vg = 1 - 1.4 * (sx * sx + .35 * sy * sy); up = _ss(-.55, .55, dy)
+            az = math.atan2(dx, -dz); q = U * .954930 + az; vg = 1 - 1.4 * (sx * sx + .35 * sy * sy); up = _ss(-.55, .55, dy)
             br = (.080 + .11 * up) * vg; bg = (.27 + .20 * up) * vg; bb = (.38 + .23 * up) * vg
             z1 = abs(q * 5.5 - math.floor(q * 5.5) - .5); z2 = abs(q * 2.6 + .3 - math.floor(q * 2.6 + .3) - .5)
             e = _ss(.17, .13, z1) * .30 * _ss(.33, .29, dy); br += (.50 - br) * e; bg += (.62 - bg) * e; bb += (.70 - bb) * e                     # far row
@@ -230,7 +230,7 @@ def _draw(im, TP, TJ, TC, HP, C, cam, view, obj, cov, far, gold, crk, J, jcam):
             br += (li * .92 - br) * e; bg += (li * .93 - bg) * e; bb += (li * .90 - bb) * e
             if dy > .44: k = _ss(.44, .45, dy); br += (.62 * vg - br) * k; bg += (.60 * vg - bg) * k; bb += (.56 * vg - bb) * k                    # the beam they carry
             best = 1e9; hit = -1; ea = 0.; et = 0.; eo = -1; px1 = 1. / f
-            for k in range(3):
+            for k in range(4):
                 if obj[k, 0] <= 0: continue
                 ta = obj[k, 4]; ct, st = math.cos(ta), math.sin(ta); ox, oy, oz = ex - obj[k, 1], ey - obj[k, 2], ez - obj[k, 3]
                 qx, qy = ox * ct + oy * st, -ox * st + oy * ct; vx, vy = dx * ct + dy * st, -dx * st + dy * ct
@@ -256,7 +256,7 @@ def _draw(im, TP, TJ, TC, HP, C, cam, view, obj, cov, far, gold, crk, J, jcam):
                 if k < 0 or (ps == 1 and hit >= 0 and et > best): continue
                 ta = obj[k, 4]; ct, st = math.cos(ta), math.sin(ta); ox, oy, oz = ex - obj[k, 1], ey - obj[k, 2], ez - obj[k, 3]
                 qx, qy = ox * ct + oy * st, -ox * st + oy * ct; vx, vy = dx * ct + dy * st, -dx * st + dy * ct; x = qx + vx * t; y = qy + vy * t; z = oz + dz * t
-                y0 = -.4 if k < 2 else -4.4; T = TP if k == 0 else TJ if k == 1 else TC; rr = math.sqrt(x * x + z * z) + 1e-9; e1 = .012; kind = (0, 2, 3)[k]
+                y0 = -.4 if k < 2 else -4.4; T = TP if k == 0 else TJ if k == 1 else TC; rr = math.sqrt(x * x + z * z) + 1e-9; e1 = .012; kind = (0, 2, 3, 3)[k]
                 if k == 0 and 2.85 < y < 4.1 and _hand(x, y, z, hc, hs, HP) < _tab(T, rr, y, y0):
                     kind = 1; e1 = .006; d0 = _hand(x, y, z, hc, hs, HP); nx = _hand(x + e1, y, z, hc, hs, HP) - d0; ny = _hand(x, y + e1, z, hc, hs, HP) - d0; nz = _hand(x, y, z + e1, hc, hs, HP) - d0
                 else: nr = _tab(T, rr + e1, y, y0) - _tab(T, rr - e1, y, y0); ny = _tab(T, rr, y + e1, y0) - _tab(T, rr, y - e1, y0); nx = nr * x / rr; nz = nr * z / rr
@@ -281,9 +281,10 @@ def window(cam, blur=0.):
     return np.array([U * PX - hx, (YT - y1) * PX, s]), int(2 * hx * s), int((y1 - y0) * PX * s) + 2
 
 
-def shoot(canvas, win, cam, gold=(0, 0, 0, 0), crack=(0, 0), jug=None, tilt=0., pos=(0, 0, 0), jugtex=None, jugwin=(0, 0, 1), scale=1.):
+def shoot(canvas, win, cam, gold=(0, 0, 0, 0), crack=(0, 0), jug=None, tilt=0., pos=(0, 0, 0), jugtex=None, jugwin=(0, 0, 1), scale=1., plinth=None):
     T = tables(); im = np.empty((int(H * scale), int(W * scale), 3), np.uint8)
-    obj = np.array([[1, pos[0], pos[1], pos[2], tilt], [0, 0, 0, 0, 0], [1 if view_of(cam)[1] - 1.24 * H / cam[2] / 2 < .1 else 0, 0, 0, 0, 0]], float)
+    obj = np.array([[1, pos[0], pos[1], pos[2], tilt], [0, 0, 0, 0, 0], [1 if view_of(cam)[1] - 1.24 * H / cam[2] / 2 < .1 else 0, 0, 0, 0, 0], [0, 0, 0, 0, 0]], float)
     if jug: obj[1] = [1] + list(jug)
+    if plinth: obj[3] = [1] + list(plinth)
     if jugtex is None: jugtex = np.full((4, 4, 3), 255, np.uint8)
     _draw(im, T['pot'], T['jug'], T['col'], HANDLE, canvas, win, view_of(cam), obj, T['crack'][0], T['crack'][1], np.array(gold, float), np.array(crack, float), jugtex, np.array(jugwin, float)); return im

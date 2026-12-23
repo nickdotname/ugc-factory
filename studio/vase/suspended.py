@@ -3,6 +3,7 @@ units (wheel.py). Black figures on clay until the wine turns the pot black; NYC 
 import math
 from brush import *
 T0, T1 = 50.40, 70.234
+GAIT = 54 / 19.8333                                     # strides a second: a whole number in the film
 S = []                                                  # when each word is sung, seconds from the start
 SUNG = "why would i put you on a pedestal gotta drink in my right hand fuck being sensible gotta beer i might slam so fried im feeling like a vegetable close quarters its the right band live nyc its ineffable inevitably your thinkin of me youre easy to read like poison on weeds you make my heed like midas ill bleed all gold none of that silver shit".split()
 TURN = TAU * 500
@@ -32,9 +33,9 @@ def camera(t):
     s = S; e = T1 - T0
     X = slide(t, (0, -10), (s[7] + .42, 55), (s[8] + .15, COUCH + 130), (s[9] + .06, COUCH + 410), (s[12], CUP - 90), (s[13] + .2, CUP + 30), (s[15], SAGE + 40), (s[17] - .12, SAGE + 330), (s[17] + .10, SLAM - 50), (s[21] + .25, SLAM + 30),
               (s[22] - .04, PAN - 70), (s[28] + .55, PAN + 50), (s[29] - .02, BANDS - 40), (s[35] + .30, BANDS + 35), (s[36] + .02, CITY - 60), (s[38] + .55, CITY + 40), (s[39] + .06, HILL - 60), (s[40] - .20, HILL + 110), (s[41] - .10, ZEUS - 40),
-              (s[43] + .3, ZEUS + 25), (s[47] + .16, ZEUS + 35), (s[48] + .08, WEED - 60), (s[55] + .22, WEED + 45), (s[56] + .02, MIDAS - 60), (s[61] + .15, MIDAS + 40), (s[62] + .14, NONE - 40), (s[66] - .06, NONE + 30), (e - .02, HOME - 10))
+              (s[43] + .3, ZEUS + 25), (s[47] + .16, ZEUS + 35), (s[48] + .08, WEED - 60), (s[55] + .24, WEED + 8), (s[56] + .02, MIDAS - 60), (s[61] + .24, MIDAS + 40), (s[62] + .24, NONE - 40), (s[66] - .06, NONE + 30), (e - .02, HOME - 10))
     y = slide(t, (0, 1.72), (.30, 2.04), (s[8], 2.06), (s[14], 2.08), (s[16], 2.0), (s[20], 2.12), (s[21], 1.98), (s[26], 2.1), (s[28], 2.0), (s[38], 2.06), (s[43] + .12, 2.10), (s[45], 1.62), (s[47], 1.18), (s[48] + .04, 1.25), (s[49] + .10, 1.95), (s[55], 2.10), (s[59], 1.98), (s[61], 1.92), (s[62], 1.72), (e, 1.72))
-    z = slide(t, (0, 335), (.34, 560), (s[7], 600), (s[7] + .4, 575), (s[8], 545), (s[9], 590), (s[13], 610), (s[15], 560), (s[17], 545), (s[20], 565), (s[21], 640), (s[22], 560), (s[26], 575), (s[28], 625), (s[29], 555), (s[33], 585), (s[35], 610), (s[36], 545), (s[38] + .3, 595), (s[39], 545), (s[41], 560), (s[43] + .1, 610), (s[45], 600), (s[47], 630), (s[48], 560), (s[51], 580), (s[55] + .1, 625), (s[56], 560), (s[59], 615), (s[61] + .04, 590), (s[62] + .02, 312), (s[66], 300), (e, 335))
+    z = slide(t, (0, 335), (.34, 560), (s[7], 600), (s[7] + .4, 575), (s[8], 545), (s[9], 590), (s[13], 610), (s[15], 560), (s[17], 545), (s[20], 565), (s[21], 640), (s[22], 560), (s[26], 575), (s[28], 625), (s[29], 555), (s[33], 585), (s[35], 610), (s[36], 545), (s[38] + .3, 595), (s[39], 545), (s[41], 560), (s[43] + .1, 610), (s[45], 600), (s[47], 630), (s[48], 560), (s[51], 580), (s[55] + .1, 625), (s[56], 560), (s[59], 615), (s[61] + .10, 585), (s[62] + .14, 306), (s[65] + .1, 312), (s[66], 338), (e, 335))
     pit = slide(t, (0, 5), (.34, 2), (s[13], 0), (s[21], 3), (s[28], 0), (s[43], -1.5), (s[47], 7), (s[49], 1), (s[61], 1), (s[62], 5), (e, 5))
     ro = 1.6 * math.sin(t * 1.9 + .3) * ease(.0, .5, t) * (1 - ease(s[61], s[62], t)) + 3.0 * math.sin((t - s[16]) * 5) * ease(s[14], s[15], t) * (1 - ease(s[16] + .2, s[17], t))
     k = ring(t - s[21], 44, 6) + .55 * ring(t - s[41], 44, 8) + .5 * ring(t - s[7], 40, 11) + .5 * ring(t - s[61], 44, 8) + .6 * ring(t - s[66], 44, 9)
@@ -47,16 +48,20 @@ def gold(t):
     """The flood (radius, from x, y) and what is still left of it on frame 0."""
     if t < 1: return 0, 0, 0, 1 - ease(-.10, .42, t)
     d = t - S[61] + .03; return max(0., slide(d, (0, 0), (.10, 420), (.24, 1500), (.34, 6000), (.8, 12000), (3, 40000))), MIDAS + 98, 870, 0
+def plinth(t):
+    """The column it brought along."""
+    j = jug(t); d = t - S[66]
+    return None if j is None else (j[0] if d < 0 else 1.62 + 7 * d + 30 * d * d, -.03, .72, 0.)
 def crack(t):
     """How far the cracks have run, and how much of them is gold (that is how Midas mends a pot)."""
     if t < 1: return 9999 * (t < .28), 1
     d = t - S[21]; return (0 if d < 0 else slide(d, (0, 60), (.12, 420), (.5, 620), (4, 900), (10, 2100), (13, 3000))), ease(S[59], S[61] - .05, t)
-def bump(t): d = t - S[66]; return 0. if d < -.2 else .10 * ease(-.2, -.06, d) - .24 * ease(-.06, .02, d) + .14 * ease(.02, .24, d)       # the hip: away, then in (radians)
+def bump(t): d = t - S[66]; return 0. if d < -.75 else -.035 * math.sin((d + .75) * 13.05) * ease(-.75, -.6, d) * (1 - ease(-.25, -.2, d)) + .10 * ease(-.2, -.06, d) - .24 * ease(-.06, .02, d) + .14 * ease(.02, .24, d)       # the hip: away, then in (radians)
 def jug(t):
     """The silver one comes in too close, and goes: x, y, z, tilt."""
     if t < S[63] - .05: return None
-    d = t - S[66]; x = 3.4 - 1.78 * outq(S[63] - .05, S[65] + .02, t); w = .05 * math.sin((t - S[65]) * 16) * ease(S[64], S[65], t)
-    if d < 0: return x, 0., .72, w
+    d = t - S[66]; x = 3.4 - 1.78 * outq(S[63] - .05, S[65] + .02, t); sw = ease(S[64], S[65], t); w = .10 * math.sin((t - S[65]) * 13.05) * sw; up = .16 * abs(math.sin((t - S[65]) * 13.05)) * sw
+    if d < 0: return x, up, .72, w
     return (x + 9.5 * d, 1.6 * d - 5 * d * d, 2.0 * d + .72, -7 * d) if d < .34 else None
 
 
@@ -307,7 +312,7 @@ def snake(p, x0, y1, lean, t, i, droop, stare):
     return hx, top
 def weeds(p, t):
     s = S; p.P = WG; X = WEED; d = t - s[49]; W = t - s[51]; droop = ease(s[51] + .30, s[52] + .25, t) * (1 - ease(s[54], s[55] - .02, t)); st = t > s[55] - .04; rise = pop(t - s[48] + .15, 11, 6)
-    pour = ease(s[49] - .1, s[49] + .1, t) * (1 - ease(s[52], s[53], t)); jx, jy = X - 205, 468 - 26 * math.sin(t * 9) * pour
+    pour = ease(s[49] - .1, s[49] + .1, t) * (1 - ease(s[52], s[53], t)); jx, jy = X - 182, 486 - 26 * math.sin(t * 9) * pour
     dylan(p, X - 335, 880, 520, 1, lean=6 + 4 * math.sin(t * 8), legs=((18, 4), (-14, -22)), arms=((jx - 34, jy + 10, -1), (jx - 60, jy + 46, -1)), hands=('grip', 'grip'), hd=dict(look=(.8, .3), smile=1, brow=-.5 if pour else 1, mouth=.6 * abs(math.sin(t * 10)), rot=5 * math.sin(t * 8)))
     with p.at(jx, jy, 20 + 72 * pour + 8 * math.sin(t * 14) * pour, 1.0): p.line([(-34, -56), (-82, -50), (-70, 10), (-44, 20)], BLACK, 13); p.curve([(-18, -80), (-20, -50), (-58, -6), (-40, 60), (40, 60), (58, -6), (20, -50), (34, -86), (6, -76)], BLACK, SLIP, 3, True); p.dot(0, 0, 25, SLIP); p.rect(-13, 14, 26, 18, SLIP); [p.dot(a, 0, 7, BLACK) for a in (-10, 10)]; [p.line([(a, 20), (a, 32)], BLACK, 3) for a in (-5, 5)]
     if pour > .3:
@@ -340,20 +345,23 @@ def midas(p, t):
 
 def none(p, t):
     s = S; p.P = BF; X = NONE; w = math.sin(t * 10)
-    p.word('NONE', X - 160, 150, 190, BLACK, t - s[62], 330, thick=.12); p.word('OF', X + 70, 160, 84, BLACK, t - s[63]); p.word('THAT', X + 245, 150, 190, BLACK, t - s[64], 215, thick=.12)
+    p.word('NONE', X - 142, 150, 190, BLACK, t - s[62], 300, thick=.12); p.word('OF', X + 70, 160, 84, BLACK, t - s[63]); p.word('THAT', X + 245, 150, 190, BLACK, t - s[64], 215, thick=.12)
     o = dylan(p, X - 150, 880, 590, 1, lean=-10 + 4 * w, arms=((84, 88), (-40, -100)), hd=dict(brow=-.8, look=(1, 0), rot=6 * w, mouth=1 * (w > 0))); p.hand(o['h0'][0] + 26, o['h0'][1] + 10, 74, -78 + 6 * w)
 
 
+def lap(v, n):
+    """A speed near v that brings a band of n repeats back to where it began when the film ends."""
+    w = TURN / n; T = round((T1 - T0) * 30) / 30; return round(v * T / w) * w / T
 def ground(p, t):
     """Everything the pot wears whatever happens: bands, small animals that never stop, and the colour under each joke."""
-    x0, x1 = p.x0, p.x1; W = x1 - x0; p.P = BF; p.rect(x0, p.y0, W, p.y1 - p.y0, BLACK); p.rect(x0, -500, W, 232, CLAY); p.palmettes(-478, 190); p.meander(-296, 40, 34, off=t * 60); p.tongues(-176, 134)
+    x0, x1 = p.x0, p.x1; W = x1 - x0; p.P = BF; p.rect(x0, p.y0, W, p.y1 - p.y0, BLACK); p.rect(x0, -500, W, 232, CLAY); p.palmettes(-478, 190); p.meander(-296, 40, 34, off=t * lap(60, 34)); p.tongues(-176, 134)
     fr = max(front(t), CUP + 60) if t > S[14] - .02 else CUP - 260
     for a, b, c in ((-9e9, 5380, CLAY), (CUP - 260, min(5380, fr), BLACK), (5380, 6340, CLAY), (6340, 7300, BLACK), (7300, 8920, CLAY), (8920, 9985, SLIP), (9985, 9e9, CLAY)):
         if b > a and b > x0 and a < x1: p.rect(max(a, x0), 20, min(b, x1) - max(a, x0), 864, c)
-    p.meander(-42, 64, off=-t * 70); p.meander(882, 60, off=t * 70); p.rect(x0, 942, W, 146, CLAY); w = TURN / 6; o = t * 520; i = math.floor((x0 - o) / w) - 1
+    p.meander(-42, 64, off=-t * lap(70, 40)); p.meander(882, 60, off=t * lap(70, 40)); p.rect(x0, 942, W, 146, CLAY); w = TURN / 6; o = t * lap(520, 6); i = math.floor((x0 - o) / w) - 1
     while i * w + o < x1 + 200:                                       # the hounds have been after that hare for 2,500 years
-        x = i * w + o; p.beast(x, 1084, 190, 1, t * 2.7 + i * .3, 'hound'); p.beast(x - 170, 1084, 170, 1, t * 2.7 + .4 + i * .3, 'hound'); p.beast(x + 190 + 20 * math.sin(t * 3), 1084, 125, 1, t * 3.4 + i * .2, 'hare'); i += 1
-    p.scrolls(1090, 60, off=-t * 150); p.rays(1160, 1345)
+        x = i * w + o; p.beast(x, 1084, 190, 1, t * GAIT + i / 3, 'hound'); p.beast(x - 170, 1084, 170, 1, t * GAIT + .4 + i / 3, 'hound'); p.beast(x + 190 + 20 * math.sin(t * 3.168), 1084, 125, 1, t * GAIT * 1.25926 + i / 3, 'hare'); i += 1
+    p.scrolls(1090, 60, off=-t * lap(150, 44)); p.rays(1160, 1345)
 
 
 ALL = ((-700, 700, pedestal, 0, 2.2), (COUCH - 600, CUP + 700, drink, 1.2, 3.75), (CUP - 300, 3330, sensible, 2.2, 4.8), (3330, SLAM + 700, slam, 4.0, 6.3), (PAN - 700, 5380, fried, 5.4, 8.1), (5380, 6340, bands, 7.3, 10.1), (6340, 7300, city, 9.3, 11.5), (7300, 8920, thinking, 10.7, 14.9), (8920, 9985, weeds, 13.9, 17.1), (9985, MIDAS + 700, midas, 16.3, 19.2), (NONE - 700, NONE + 700, none, 18.2, 20))

@@ -44,7 +44,7 @@ def frame(i):
     m = _S['m']; t = i / FPS; cam = m.camera(t); win, w, h = W.window(cam); p = brush.Brush(w, h, win, t); m.draw(p, t); a = p.array()[..., :3]
     k = int(abs(m.camera(t + .008)[0] - m.camera(max(0, t - .008))[0]) / (.016 if t > .008 else .008) * W.PX * win[2] / FPS * .45)                  # the shutter: a turning pot smears sideways
     if k > 3: a = cv2.blur(a, (k | 1, 1))
-    j = m.jug(t); im = W.shoot(a, win, cam, m.gold(t), m.crack(t), j, m.bump(t), jugtex=_S['jug'], jugwin=_S['jw'])
+    j = m.jug(t); im = W.shoot(a, win, cam, m.gold(t), m.crack(t), j, m.bump(t), jugtex=_S['jug'], jugwin=_S['jw'], plinth=m.plinth(t))
     o = brush.Brush(W.W, W.H, (0, 0, 1), t, True); m.over(o, t); _blend(im, o.array()); _blend(im, _S['credit'], 192); return im
 
 
