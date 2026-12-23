@@ -93,7 +93,7 @@ def test_live_on_the_page():
     t = [t for t in yaml.safe_load(open(REPO / "studio" / "nightly.yaml"))['targets'] if t.get('style') == 'listen']
     assert t and not t[0].get('paused') and t[0]['campaign'] == 'retro_arcade' and t[0].get('per_night') == 0
     cfg = yaml.safe_load(open(REPO / "campaigns" / "retro_arcade" / "config.yaml"))
-    assert cfg['selection']['style_quota'] ['listen'] == 1
+    assert 'listen' not in cfg['selection']['style_quota']      # 0 a night since 2026-12-23: its stock only fills a short day
     q = cfg['selection']['style_quota']; assert sum(n for s, n in q.items() if s != 'insides') == cfg['posting']['posts_per_day']      # insides: one film a story, it takes a turn (2026-12-23)
 
 
