@@ -1,25 +1,21 @@
-jump: jump | 21.7 s from 40.70
-done /home/runner/work/ugc-factory/ugc-factory/out/jump.mp4 {'hero': 'frog', 'light': 'day', 'line': 'every jump is\n10x higher'} 21.7 s
 inside: bedroom@0.00 > globe@1.98 > weather@4.94 > lunch@7.90 > space@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
 built bedroom in 0.1 s, 244 things
-0 a 9.0
-24 a 8.6
-built globe in 0.3 s, 924 things
-0 b 0.9
-24 b 2.4
-48 a 6.6
-72 a 6.7
-96 a 8.0
+built globe in 0.1 s, 924 things
 built weather in 0.1 s, 224 things
-0 c 0.3
-24 c 0.4
-48 b 0.5
-72 b 1.5
-96 b 5.0
-120 a 8.4
+144 a 8.7
+168 a 8.4
 built lunch in 0.2 s, 1198 things
-72 c 0.4
-96 c 0.5
-120 b 0.5
+144 b 1.1
+168 b 3.4
+192 a 5.9
+216 a 5.2
+240 a 6.3
 built space in 0.2 s, 411 things
+144 c 0.4
+168 c 0.5
+192 b 0.6
+216 b 1.6
+240 b 6.4
 built bedroom in 0.1 s, 244 things
+216 c 0.3
+240 c 0.4
