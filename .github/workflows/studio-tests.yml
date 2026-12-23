@@ -45,12 +45,13 @@ jobs:
       - name: Install dependencies
         run: pip install -q -r requirements-dev.txt -r studio/requirements.txt
 
-      # Each test file in a process of its own, as the night runs each renderer: folders share module names (ink.py, stage.py)
+      # Each test file in a process of its own, as the night runs each renderer: folders share module names (ink.py, stage.py).
+      # Its own numba cache too: two processes writing librosa's at once break it, and the next to read it crashes (traps.md, 2026-11-23)
       - name: The whole suite, renderers included
         run: |
           mkdir -p /tmp/t
           ls tests/test_*.py | grep -v test_acceptance | xargs -P "$(nproc)" -I{} bash -c '
-            f=/tmp/t/$(basename {} .py); python -W ignore -m pytest -q -p no:warnings -rfEs --tb=short {} > $f.txt 2>&1; c=$?
+            f=/tmp/t/$(basename {} .py); export NUMBA_CACHE_DIR=$f.numba; python -W ignore -m pytest -q -p no:warnings -rfEs --tb=short {} > $f.txt 2>&1; c=$?
             # 5: every test in the file skipped itself; the next step looks at why
             if [ $c != 0 ] && [ $c != 5 ]; then touch $f.failed; fi'
           grep -h "^SKIPPED" /tmp/t/*.txt | sort -u || true
