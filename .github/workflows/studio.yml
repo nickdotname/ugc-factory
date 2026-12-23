@@ -74,7 +74,7 @@ jobs:
       # story page, or retro.vibes.arcade's `listen` (studio/listen/render.py).
       - name: Install Blender (bpy)
         run: |
-          if grep -qE "style: (lowpoly|listen|nycfeel|postcard|familiar|arcadetake)" studio/nightly.yaml; then
+          if grep -qE "style: (lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper)" studio/nightly.yaml; then
             pip install -q "bpy>=4.2,<5"
           else echo "no low-poly page tonight"; fi
 
@@ -83,9 +83,11 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (spots|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
+          if grep -qE "style: (spots|held|insides|gags|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
+          # spots draws with Mesa's lavapipe, several times as fast here as Chrome's own SwiftShader (and falls back to that)
+          if grep -qE "style: spots" studio/nightly.yaml; then bash scripts/apt_install.sh mesa-vulkan-drivers || true; fi
 
       # The narrator for @what.if.town (studio/voice.py): Kokoro-82M on the CPU. torch's default Linux wheel is the CUDA
       # build (gigabytes), so the CPU wheel is named first. Same nights as Blender: only the low-poly page speaks.
@@ -124,7 +126,7 @@ jobs:
         id: separator
         continue-on-error: true
         run: |
-          if grep -qE "style: (breakdown|sides|clones)" studio/nightly.yaml; then
+          if grep -qE "style: (breakdown|sides|clones|crowd)" studio/nightly.yaml; then
             python -m venv "$HOME/.sep"
             "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
@@ -182,6 +184,7 @@ jobs:
       - name: Render and add to the libraries
         env:
           CQ_PUSH_RECIPES: '1'   # nightly.py pushes a campaign's recipes.json as soon as its clips are in the library
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}   # studio/eleven.py: used only by pages `live` in studio/cast.py, within its limits
         run: |
           python studio/nightly.py ${CAMPAIGN:+--only "$CAMPAIGN"} ${COUNT:+--count "$COUNT"} ${SET:+--set "$SET"}
 

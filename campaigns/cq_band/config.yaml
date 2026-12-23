@@ -164,7 +164,7 @@ selection:
   # the slot falls to the cursor/cutout/mv stock already made (keep_stock in studio/nightly.yaml); band stays out.
   # Was {lofi: 1, cutout: 1, cursor: 1, mv: 1} from 2026-11-28.
   # 2026-12-22: the one slot goes to the breakdown (Dylan approved the format 12-15 and the takes 12-16); was {cutout: 1}.
-  style_quota: {breakdown: 1, clones: 1, rhymes: 1}   # 2026-12-22 new formats live (Dylan). cover_band on since 2026-12-08 (trial reels: plan.trial)
+  style_quota: {gags: 1, rhymes: 1}   # 2026-12-22 (Dylan): the lyrics, drawn; they take turns (cli._quota_turn). A day both are out goes to the breakdown. cover_band on since 2026-12-08 (trial reels: plan.trial)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
