@@ -1104,6 +1104,20 @@ What the network's big posts share is one thing to wait for or look for. Built a
 - **credit `tag`** (satisfy, oddone): '♪ Song · @close__quarters' on screen, on half of those videos so it can be compared: the winning pages had grown by hundreds while @close__quarters grew by 9 in the same week.
 
 
+## insides (@retro.vibes.arcade, 2026-12-22, paused until Dylan has seen the sample)
+`studio/insides_video.py` (runs the machine, writes the plan and the sound) and `studio/animkit/skills/insides/insides.html` (three.js). A true hardware quirk that can be heard, on an arcade machine of our own with its front open. 23 s, Evil Close Quarters.
+- **why the aliens speed up.** The 1978 machine moved [one alien per screen](https://www.computerarcheology.com/Arcade/SpaceInvaders). `Machine` does exactly that, 59.542 screens a second (19.968 MHz / 4 / 320 / 262, [MAME](https://git.redump.net/hbmame/plain/src/mame/includes/mw8080bw.h)): 55 aliens are 65 steps a minute, **22 are 162.4, and the song is 162.0**. A kill lands on every beat of the song's eight quiet bars, the 33rd on the bar where it comes in (11.90 s). After that the march is 9 ms early to 11 ms late against the beat for 24 beats; only the moment the march began was chosen.
+- **What you see:** the loop behind the glass has a lamp for every alien left, always the same distance apart, and one light going round at one speed. Fewer lamps, a shorter lap. One lap is one step. At 22 the whole arcade comes on, and nobody shoots any more.
+- **Cost:** 22 minutes on a hosted runner (2026-12-23). The neon pulse is kept small on purpose (mean brightness 36 to 42 a beat, 2.7 a second).
+- **Second look:** one creature in the back row is never hit; at the end it waves and says HI.
+- **Careful with the words:** in the real machine the thud came from a table by the number left ("the speed of the fleet tones does NOT match the actual speed of the alien rack"), so the screen says steps, never sound. The designer noticed the speed-up and [kept it](https://en.wikipedia.org/wiki/Space_Invaders). No game is named or shown.
+- **Stories to build**, the same machine with another board behind the glass, one number that climbs to the song:
+  1. **the same cartridge, slower.** Consoles ran at 60.10 screens a second in America and Japan and 50.01 in Europe ([nesdev](https://nesdev.org/wiki/Timing)), and games counted time in screens. Two machines, one song: 162 becomes 135. Then the plug is swapped on the drop.
+  2. **the whole song in 64 kilobytes.** One 16-bit console's sound chip had 64 KB of its own memory and eight voices ([snesdev](https://snes.nesdev.org/wiki/S-SMP)). A gauge of kilobytes; the song starts as eight tiny loops and the memory grows until it is the record.
+  3. **every jump costs you the bass.** Five sound channels in all ([2A03](https://en.wikipedia.org/wiki/Ricoh_2A03)), so an effect had to borrow one from the music. Each jump mutes a stem; the player stands still on the drop to hear the song. The borrowing itself still needs a source.
+  4. **the screech was the game.** Programs were kept on cassette as sound: a 0 is four cycles of 1,200 Hz, a 1 is eight of 2,400, 300 bits a second ([Kansas City standard](https://en.wikipedia.org/wiki/Kansas_City_standard)). The tape plays a picture's real bits, line by line; the last line lands on the drop. Keep the tones low in the mix.
+
+
 ## the duo (studio/duo.py, 2026-12-18)
 Two drawn characters after the EDUCATION cover art: red shirt + floppy Santa hat, blue shirt + pointed elf hat (light-blue band, white pompom), both open over a white shirt. Dylan: use them in most content across the accounts, each in that format's own style. Characters, not the band: no photo faces, no likeness, so they may appear on niche pages. `duo.hat(c, x, y, r, tilt, 'santa'|'elf', line=..)` for any cairo style; palette RED/BLUE/FUR. Live in: feel (accent `duo`), bassspot (chibis), the sims kit (trip, moment, nostalgia kid: spec/knob `duo`, makeSim `hat`), lowpoly (what.if.town: hero and buddy).
 
