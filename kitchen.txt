@@ -1,2 +1,7 @@
-sheet out/kitchen.png {'medium': 'kitchen', 'paper': 'avocado'} n 404 land 236 {'medium': 'kitchen', 'lift': 1.0}
-kitchen exit 0 29 s 4 cpus
+0 / 443
+90 / 443
+180 / 443
+270 / 443
+360 / 443
+done out/kitchen.mp4 {'scene': 'kitchen', 'paper': 'harvest'}
+kitchen exit 0 491 s 4 cpus
