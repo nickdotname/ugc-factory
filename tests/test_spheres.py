@@ -4,7 +4,7 @@ import pytest, yaml
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for p in ('studio', os.path.join('studio', 'mathviz'), os.path.join('studio', 'spheres')): sys.path.insert(0, os.path.join(REPO, p))
-HOME = {'burst': 'physics_sims'}
+HOME = {'burst': 'physics_sims', 'freeze': 'illusions'}
 
 
 def _rd(*p):
@@ -58,3 +58,26 @@ def test_it_lands_on_a_bar_line_with_whole_doublings():
         if not os.path.exists(f): continue
         v = object.__new__(B.Video); spb = 60 / json.loads(_rd('studio', 'songs', s, 'song.json'))['tempo']
         n = v.lead(spb); assert 5.5 < n * spb < 10 and v.every * spb >= .7 and 4096 >> v.steps >= 32, s
+
+
+def _freeze(form='globe'):
+    for m in ('numpy', 'cv2', 'PIL', 'librosa'): pytest.importorskip(m)
+    import knobs; os.environ['CQ_KNOBS'] = '{"form":"%s","change":"colour"}' % form
+    import importlib, freeze_video as Z
+    try: importlib.reload(knobs); Z.K = knobs; return Z, Z.Video(os.path.join(REPO, 'studio', 'songs', 'talk'), 5, 20, 45)
+    finally: del os.environ['CQ_KNOBS']
+
+
+def test_the_colours_change_at_one_rate_whether_it_turns_or_not():
+    Z, v = _freeze(); import numpy as np
+    d = [np.mod(Z.tone(v.phase, (i + 1) / 30) - Z.tone(v.phase, i / 30), 1) for i in range(v.n - 1)]; assert np.allclose(d, 1 / 30 / Z.CYCLE)
+    n = len(v.P); r = lambda i: np.abs(v.balls(i + 1)[2][:n] - v.balls(i)[2][:n]).mean(); still, go, proof = (np.mean([r(i) for i in range(a, a + 20)]) for a in (5, v.cut[0] + 8, v.land + 8))
+    assert abs(go / still - 1) < .1 and abs(proof / still - 1) < .1                                                       # what is painted, not only the clock
+
+
+def test_the_proof_is_the_same_spin_with_the_camera_on_board():
+    Z, v = _freeze(); import numpy as np
+    sp = np.diff(v.turned) * 30 / 2 / np.pi * v.way; cam = np.diff(v.cama) * 30 / 2 / np.pi * v.way
+    assert np.allclose(sp[v.cut[3] + 10:v.n], Z.SPIN) and abs(sp[3]) < 1e-9 and Z.SPIN > .2                                 # it never slows for the proof, and it is past the threshold
+    assert np.allclose(cam[v.land + 6:v.free - 1], Z.SPIN) and np.allclose(cam[:v.land], 0) and np.allclose(cam[v.free + 7:v.n], 0)
+    assert (v.free - v.land) / 30 >= 3.3 and (v.n - v.free) / 30 >= 1.5

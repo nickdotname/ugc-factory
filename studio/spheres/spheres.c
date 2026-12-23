@@ -121,7 +121,7 @@ static const F PD[8][2] = {{-.33f,-.94f},{.79f,-.55f},{-.92f,-.10f},{.14f,-.18f}
 static inline F sunlit(const F *q, F soft, F co, F si) { F d[3] = {q[0]-SC[0], q[1]-SC[1], q[2]-SC[2]}; F s = SM/(2*SX), u = (d[0]*SR[0]+d[1]*SR[1]+d[2]*SR[2]+SX)*s, v = (d[0]*SU[0]+d[1]*SU[1]+d[2]*SU[2]+SX)*s, z = 80-(d[0]*SUN[0]+d[1]*SUN[1]+d[2]*SUN[2]); F a = 0; for (int k = 0; k < 8; k++) { F ox = (PD[k][0]*co-PD[k][1]*si)*soft*s, oy = (PD[k][0]*si+PD[k][1]*co)*soft*s; int x = (int)(u+ox), y = (int)(v+oy); if (x < 0 || y < 0 || x >= SM || y >= SM) { a += 1; continue; } a += SH[y*SM+x] > z-.03f-soft*.6f; } return a*.125f; }
 void grid(const F *p, const F *c, const F *r, int n, const F *org, F cell) {
     memcpy(G0, org, 12); GS = cell; size_t N = GX*GY*GZ*4; if (!GV) { GV = malloc(N*4); GT = malloc(N*4); } memset(GV, 0, N*4);
-    for (int i = 0; i < n; i++) { F f[3]; int a[3]; for (int k = 0; k < 3; k++) { f[k] = (p[3*i+k]-G0[k])/GS-.5f; a[k] = (int)floorf(f[k]); f[k] -= a[k]; } if (a[0] < 0 || a[1] < 0 || a[2] < 0 || a[0] >= GX-1 || a[1] >= GY-1 || a[2] >= GZ-1) continue; F m = 4.19f*r[i]*r[i]*r[i]/(GS*GS*GS);
+    for (int i = 0; i < n; i++) { if (r[i] > 1.6f*GS) continue; /* a body, not a grain: it would fill its cell many times over */ F f[3]; int a[3]; for (int k = 0; k < 3; k++) { f[k] = (p[3*i+k]-G0[k])/GS-.5f; a[k] = (int)floorf(f[k]); f[k] -= a[k]; } if (a[0] < 0 || a[1] < 0 || a[2] < 0 || a[0] >= GX-1 || a[1] >= GY-1 || a[2] >= GZ-1) continue; F m = 4.19f*r[i]*r[i]*r[i]/(GS*GS*GS);
         for (int e = 0; e < 8; e++) { int x = a[0]+(e&1), y = a[1]+((e>>1)&1), z = a[2]+(e>>2); F w = m*((e&1)?f[0]:1-f[0])*((e>>1&1)?f[1]:1-f[1])*((e>>2)?f[2]:1-f[2]); F *q = GV+4*((size_t)z*GY*GX+y*GX+x); q[0] += w*c[3*i]; q[1] += w*c[3*i+1]; q[2] += w*c[3*i+2]; q[3] += w; } }
     const size_t st[3] = {4, 4*GX, 4*GX*GY};
     for (int pass = 0; pass < 3; pass++) { size_t s = st[pass];
@@ -141,7 +141,7 @@ static inline void studio(const F *d, F *o) {                                   
     if (w > .1f) { F a = u/w, b = v/w; k = smooth(.62f, .5f, fabsf(a+.05f))*smooth(.46f, .36f, fabsf(b))*smooth(.02f, .05f, fabsf(a+.05f)); }
     F e = smooth(.30f, .2f, fabsf(d[1]-.35f))*smooth(.75f, .9f, -u)*.5f; for (int c = 0; c < 3; c++) o[c] += (k*5.f + e)*(.5f+.5f*SUNC[c]*.5f); }
 
-// one pass of the picture: balls p (n x 3), radii, colours, turns, pat (0 plain, 1 beach ball, 2 band, 3 metal, 4 glow), added to ACC
+// one pass of the picture: balls p (n x 3), radii, colours, turns, pat (0 plain, 1 beach ball, 2 band, 3 metal, 4 glow, 5 dull), added to ACC
 void paint(const F *p, const F *r, const F *c, const F *q, const int *pat, int n, F jx, F jy, int tick) {
     const int B = 48;
     F *V = malloc(sizeof(F)*5*n);                                                  // camera space, and reach on the screen
@@ -171,13 +171,13 @@ void paint(const F *p, const F *r, const F *c, const F *q, const int *pat, int n
                     const F *Q = q+4*id; F m = 0; for (int k = 0; k < 3; k++) { nn[k] = P[k]-p[3*id+k]; m += nn[k]*nn[k]; al[k] = c[3*id+k]; } m = 1/sqrtf(m); for (int k = 0; k < 3; k++) nn[k] *= m; int pt = pat[id];
                     if (pt == 1 || pt == 2) { F a = Q[0], qx = -Q[1], qy = -Q[2], qz = -Q[3], tx = 2*(qy*nn[2]-qz*nn[1]), ty = 2*(qz*nn[0]-qx*nn[2]), tz = 2*(qx*nn[1]-qy*nn[0]); F lx = nn[0]+a*tx+qy*tz-qz*ty, ly = nn[1]+a*ty+qz*tx-qx*tz, lz = nn[2]+a*tz+qx*ty-qy*tx; F wh;
                         F aa = 1.6f*t/(FO*r[id]); if (pt == 1) { F g = atan2f(lz, lx)*3; wh = smooth(-aa*3, aa*3, sinf(g)-.45f); if (fabsf(ly) > .9f) wh = 1; } else wh = smooth(.42f-aa, .42f+aa, fabsf(ly)); for (int k = 0; k < 3; k++) al[k] = al[k]*(1-wh)+.86f*wh; }
-                    metal = pt == 3; glow = pt == 4; }
+                    metal = pt == 3; glow = pt == 4; if (pt == 5) gloss = -1; }
                 F nd = -(nn[0]*d[0]+nn[1]*d[1]+nn[2]*d[2]); if (nd < 0) nd = 0; F nl = nn[0]*SUN[0]+nn[1]*SUN[1]+nn[2]*SUN[2]; F q0[3] = {P[0]+nn[0]*.04f, P[1]+nn[1]*.04f, P[2]+nn[2]*.04f}; F lit = nl > -.15f ? sunlit(q0, .07f, co, si) : 0; F df = fmaxf(0, nl*.88f+.12f)*lit;
                 F g1[4], g2[4]; leak(P[0]+nn[0]*GS*.8f, P[1]+nn[1]*GS*.8f, P[2]+nn[2]*GS*.8f, g1); leak(P[0]+nn[0]*GS*2.2f, P[1]+nn[1]*GS*2.2f, P[2]+nn[2]*GS*2.2f, g2); F full = g1[3]*1.5f+g2[3]*1.2f, open = expf(-1.9f*full);
                 F up = .5f+.5f*nn[1], am[3]; for (int k = 0; k < 3; k++) am[k] = .62f*(SKY0[k]*(1-up)+(SKY1[k]*.45f+SKY2[k]*.55f)*up)*open + (g1[k]*.55f+g2[k]*.6f)*(.35f+.65f*open);
-                F R[3] = {d[0]+2*nd*nn[0], d[1]+2*nd*nn[1], d[2]+2*nd*nn[2]}, ev[3]; studio(R, ev); F fr = gloss + (1-gloss)*powf(1-nd, 5)*.8f; F g3[4]; leak(P[0]+R[0]*GS*1.6f, P[1]+R[1]*GS*1.6f, P[2]+R[2]*GS*1.6f, g3); F ro = expf(-2.2f*(g3[3]+g1[3]*.5f)); if (bx < 0) ro *= .25f+.75f*lit; 
+                F R[3] = {d[0]+2*nd*nn[0], d[1]+2*nd*nn[1], d[2]+2*nd*nn[2]}, ev[3]; studio(R, ev); int dull = gloss < 0; if (dull) gloss = 0; F fr = dull ? 0 : gloss + (1-gloss)*powf(1-nd, 5)*.8f; F g3[4]; leak(P[0]+R[0]*GS*1.6f, P[1]+R[1]*GS*1.6f, P[2]+R[2]*GS*1.6f, g3); F ro = expf(-2.2f*(g3[3]+g1[3]*.5f)); if (bx < 0) ro *= .25f+.75f*lit; 
                 if (bx >= 0) { F ac_[3] = {0,0,0}, T = 1; for (int s = 0; s < 4; s++) { F g4[4], l = GS*(.9f+s*(1.f+.5f*s)); leak(P[0]+R[0]*l, P[1]+R[1]*l, P[2]+R[2]*l, g4); F a = 1-expf(-g4[3]*(1.8f+s*1.6f)); for (int k = 0; k < 3; k++) ac_[k] += T*a*g4[k]/(g4[3]+1e-4f)*.8f; T *= 1-a; } for (int k = 0; k < 3; k++) ev[k] = fminf(ev[k], 1.4f)*T+ac_[k]; ro = 1; }
-                F hx = SUN[0]-d[0], hy = SUN[1]-d[1], hz = SUN[2]-d[2], hl = 1/sqrtf(hx*hx+hy*hy+hz*hz), sp = powf(fmaxf(0, (nn[0]*hx+nn[1]*hy+nn[2]*hz)*hl), bx >= 0 ? 60 : 420)*lit*(bx >= 0 ? .5f*gloss*8 : 3.f);
+                F hx = SUN[0]-d[0], hy = SUN[1]-d[1], hz = SUN[2]-d[2], hl = 1/sqrtf(hx*hx+hy*hy+hz*hz), sp = powf(fmaxf(0, (nn[0]*hx+nn[1]*hy+nn[2]*hz)*hl), bx >= 0 ? 60 : 420)*lit*(bx >= 0 ? .5f*gloss*8 : dull ? 0.f : 3.f);
                 for (int k = 0; k < 3; k++) { if (metal) o[k] = (.25f+.75f*al[k])*al[k]*(ev[k]*ro*1.15f+am[k]*.35f)+al[k]*SUNC[k]*df*.25f+sp*SUNC[k]; else if (glow) o[k] = al[k]*(1.1f+.5f*nd); else o[k] = al[k]*(SUNC[k]*df+am[k])*(1-fr)+ev[k]*fr*ro+sp*SUNC[k]*.6f; }
                 if (FOG > 0) { F f = 1-expf(-powf(t*FOG, 2)), s[3], hd[3] = {d[0], fmaxf(d[1], -.02f), d[2]}; sky(hd, s); for (int k = 0; k < 3; k++) o[k] += (s[k]-o[k])*f; }
             }
