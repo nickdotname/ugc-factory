@@ -228,7 +228,7 @@ class Pass(Ride):
         for i in range(1, len(ph)):
             if ph[i] and int(ph[i] * 2) != int(ph[i - 1] * 2): c_ = tt(.012); put(i / FPS, noise(.012, 1800, 6000) * np.exp(-c_ * 330), ref * .6)
         for b_, f0 in ((self.SLAM + 3.3, 330), (self.SLAM + 3.6, 300)): c_ = tt(.17); put(b_ * BEAT, np.sin(2 * np.pi * (f0 + 26 * np.sin(2 * np.pi * 23 * c_)) * c_ + .4 * np.sin(2 * np.pi * 2 * f0 * c_)) * np.sin(np.pi * c_ / .17) ** 1.5, ref * .6)
-        out += fx; e = S(.7); out[-e:] *= np.linspace(1, 0, e)[:, None] ** 1.5; pk = np.abs(out).max(); out = out * min(1, .97 / pk); sf.write(wav, out, SR); return ref
+        out += fx; e = S(.7); out[-e:] *= np.linspace(1, 0, e)[:, None] ** 1.5; v = np.abs(out); out = np.where(v > .78, np.sign(out) * (.78 + .17 * np.tanh((v - .78) / .17)), out); sf.write(wav, out, SR); return ref          # only the peaks give way: the slam must not turn the song down
 
 
 def ride(seed):
