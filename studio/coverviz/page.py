@@ -92,6 +92,7 @@ class Video:
         # A scene of dots (2026-12-10, the reference in docs/brain/research/ascii.md, fifth pass): square cells a third
         # the size, a mark in every one, and each cell's own colour, dimmed, behind its mark, so the picture is solid
         # and not marks on black. INK is the mark's size against its cell, BACKING how much of the colour lies behind.
+        self.wash = float(getattr(SC, 'WASH', .30))       # letter grids: how much of a cell's colour lies behind its letter (a page of text: 0)
         self.backing = float(getattr(SC, 'BACKING', 0)); self.atlas = Atlas(self.cw, self.ch, getattr(SC, 'INK', 0.86))
         pal = getattr(SC, 'PALETTE', {}); self.accent = np.array(pal.get('accent', (150, 110, 255)), np.float32)
         self.hud = tuple(pal.get('hud', (170, 176, 190)))
@@ -123,6 +124,9 @@ class Video:
 
     def art(self, i):
         ch, col = self.SC.draw(i)
+        if self.wash and not self.backing:                  # dim letters lifted (their hue kept): .3 of full light shows as .4
+            top = np.maximum(col.max(-1, keepdims=True), 1).astype(np.float32) / 255
+            col = col * np.minimum(top ** -.25, 1.6)
         layer, mask = self.atlas.draw(ch, col)
         if self.backing:
             under = np.repeat(np.repeat(col.astype(np.float32) * self.backing, self.ch, 0), self.cw, 1)
@@ -130,11 +134,19 @@ class Video:
             q = cv2.resize(layer, (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
             soft = cv2.resize(cv2.GaussianBlur(q, (0, 0), 2.2), (layer.shape[1], layer.shape[0]), interpolation=cv2.INTER_LINEAR)
             return np.clip(layer + soft * (0.22 + 0.12 * p), 0, 255), int((ch != ' ').sum())
+        if self.wash:
+            # 2026-12-22: a row of = or - leaves two thirds of its cell black, so a lit surface was dark stripes on a
+            # phone. The cell's colour, smoothed, now lies behind its mark, as strong as the letter is heavy (light
+            # still falls off): the surface is solid and the letter stays the brightest thing in its cell.
+            ink_ = mask.reshape(self.R, self.ch, self.C, self.cw).mean((1, 3))
+            c = col.astype(np.float32) * np.clip(ink_ / .30, 0, 1)[..., None]
+            under = cv2.resize(c, (layer.shape[1], layer.shape[0]), interpolation=cv2.INTER_LINEAR) * self.wash
+        else: under = 0
         q = cv2.resize(layer, (layer.shape[1] // 4, layer.shape[0] // 4), interpolation=cv2.INTER_AREA)
         up = lambda b: cv2.resize(b, (layer.shape[1], layer.shape[0]), interpolation=cv2.INTER_LINEAR)
         p = float(self.s.pulse[i])
         glow = up(cv2.GaussianBlur(q, (0, 0), 1.6)) * (0.55 + 0.3 * p) + up(cv2.GaussianBlur(q, (0, 0), 7)) * (0.35 + 0.35 * p)
-        return np.clip(np.maximum(layer, glow * (1 - mask[..., None]) + layer), 0, 255), int((ch != ' ').sum())
+        return np.clip(layer + (glow + under) * (1 - mask[..., None]), 0, 255), int((ch != ' ').sum())
 
     def frame(self, i):
         img = np.zeros((H, W, 3), np.float32)

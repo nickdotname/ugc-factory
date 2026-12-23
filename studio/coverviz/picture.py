@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); STUDIO = os.path.dirname(HERE
 sys.path.insert(0, os.path.join(STUDIO, 'asciiviz')); sys.path.insert(0, STUDIO)
 FONT = os.path.join(REPO, 'fonts', 'DejaVuSansMono-Bold.ttf')
 FILE, TITLE, ARTIST, YEAR = 'picture.py', '', '', ''
+WASH = 0                          # the band stays letters on black (faces: studio/facecheck.py)
 PALETTE = dict(accent=(150, 110, 255), hud=(178, 184, 200))
 ART_REL = 'art-library'
 
