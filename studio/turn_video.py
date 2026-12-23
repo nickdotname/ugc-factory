@@ -55,7 +55,7 @@ class Reading:
         out = []
         for n, (t0, t1, _p, text, ws) in enumerate(self.lines):
             low = re.sub(r"[^a-z0-9]", '', ''.join(a for a, _b, _c in ws).lower()); tm = [b for a, b, _c in ws for _ in re.sub(r'[^a-z0-9]', '', a.lower())]; s = text
-            for a, z in CAPS: s = re.sub(re.escape(a), lambda m, z=z, a=a: '\x01%s\x02%s\x03' % (z.replace(' ', '\xa0'), re.sub(r'[^a-z0-9]', '', a)), s, flags=re.I)
+            for a, z in CAPS: s = re.sub(re.escape(a), lambda m, z=z, a=a: '\x01%s\x02%s\x03' % (z.replace(' ', '~'), re.sub(r'[^a-z0-9]', '', a)), s, flags=re.I)
             toks, i = [], 0
             for x in s.split():
                 m = re.search('\x01(.*)\x02(.*)\x03', x); say = m.group(2) if m else re.sub(r'[^a-z0-9]', '', x.lower()); toks.append((re.sub('\x01(.*)\x02(.*)\x03', r'\1', x), tm[min(i, len(tm) - 1)], bool(m))); i += len(say)
@@ -64,7 +64,8 @@ class Reading:
                 if cur and (big or cur[-1][2] or len(' '.join(c[0] for c in cur)) + 1 + len(x) > 15 or len(cur) == 3 or re.search(r'[,.?!]$', cur[-1][0])): rows.append(cur); cur = []
                 cur.append((x, b, big))
             rows.append(cur)
-            for j, r in enumerate(rows): out.append([r[0][1], rows[j + 1][0][1] if j + 1 < len(rows) else t1 + .12, re.sub(r'[,.]$', '', ' '.join(x[0] for x in r)).replace('\xa0', ' ')])
+            if len(rows) > 1 and len(rows[-1]) == 1 and len(rows[-1][0][0]) < 5 and not rows[-2][-1][2] and not re.search(r'[.?!]$', rows[-2][-1][0]): rows[-2] += rows.pop()      # never one little word left on its own
+            for j, r in enumerate(rows): out.append([r[0][1], rows[j + 1][0][1] if j + 1 < len(rows) else t1 + .12, re.sub(r'[,.]$', '', ' '.join(x[0] for x in r)).replace('~', ' ')])
         return out
 
 

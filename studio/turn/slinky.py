@@ -53,10 +53,10 @@ class Film:
         R, D = self.R, self.D; nf, yb = self.spring(t); S = V(0, yb, 0); L = L0; blk = yb + yn(nf); T = self
         lift = S + V(0, 0, 0)
         # one move: down the wire with the news, round the last ring, back out into the aisle, then after the cart
-        P = [(0, (.050, 1.36, .105)), (T.go, (.085, 1.30, .150)), (T.go + 1.6, (.150, 1.02, .230)), (R.line(1)[0] + .7, (.10, .60, .230)), (R.line(2)[0], (-.055, .425, .175)), (R.line(2)[1] - .4, (-.150, .405, .215)), (T.air + .9, (-.160, .44, .250)), (T.car + .7, (-.05, .455, .275)), (T.ais + .1, (.10, .47, .34)),
-             (T.ais + 1.6, (.34, .80, 1.15)), (T.hit, (.42, .98, 1.75)), (T.up0, (.30, 1.05, 2.45)), (T.up1 + .3, (.02, .98, 2.05)), (T.go2, (-.12, .90, 1.75)), (T.end2, (-.20, .80, 1.95)), (D - .1, (.10, 1.0, 2.3))]
-        Q = [(0, (.0, 1.40, 0)), (T.go, (0, 1.32, 0)), (T.go + 1.6, (0, 1.05, 0)), (R.line(1)[0] + .7, (0, .60, 0)), (R.line(2)[0], (0, .43, 0)), (R.line(2)[1] - .4, (0, .47, 0)), (T.air + .9, (0, .47, 0)), (T.car + .7, (0, .465, 0)), (T.ais + .1, (0, .47, 0)),
-             (T.ais + 1.6, (-.10, .70, -.4)), (T.hit, (-.16, .82, -.8)), (T.up0, (-.12, .82, -.8)), (T.up1 + .3, (-.05, .88, -.4)), (T.end2, (-.08, .72, -.6)), (D - .1, (-.05, .95, -.8))]
+        P = [(0, (.050, 1.36, .105)), (T.go - .1, (.090, 1.46, .200)), (T.go + 1.2, (.140, 1.30, .270)), (R.line(1)[0] + .1, (.150, .66, .260)), (R.line(1)[0] + 1.1, (.02, .395, .190)), (R.line(2)[0], (-.09, .365, .190)), (R.line(2)[1] - .5, (-.110, .300, .165)), (T.air + .7, (-.170, .42, .260)), (T.car + .7, (-.05, .44, .285)), (T.ais + .1, (.10, .47, .34)),
+             (T.ais + 1.6, (.34, .80, 1.15)), (T.hit, (.42, .98, 1.75)), (T.up0 - .5, (.30, 1.00, 2.10)), (T.up1 + .2, (.10, .95, 1.30)), (T.go2, (-.05, .92, 1.12)), (T.end2, (-.16, .84, 1.35)), (D - .1, (.02, 1.02, 2.0))]
+        Q = [(0, (.0, 1.40, 0)), (T.go - .1, (0, 1.50, 0)), (T.go + 1.2, (0, 1.36, 0)), (R.line(1)[0] + .1, (0, .62, 0)), (R.line(1)[0] + 1.1, (0, .385, 0)), (R.line(2)[0], (0, .40, 0)), (R.line(2)[1] - .5, (0, .50, 0)), (T.air + .7, (0, .43, 0)), (T.car + .7, (0, .42, 0)), (T.ais + .1, (0, .44, 0)),
+             (T.ais + 1.6, (-.10, .70, -.4)), (T.hit, (-.16, .82, -.8)), (T.up0 - .5, (-.12, .74, -.8)), (T.up1 + .2, (.02, .84, -.2)), (T.go2, (.0, .84, 0)), (T.end2, (-.04, .66, -.4)), (D - .1, (-.05, .95, -.8))]
         cam, tgt = keys(t, P), keys(t, Q); foc = np.linalg.norm(cam - V(0, np.clip(tgt[1], yb, blk + .1), 0))
         a, c, m = smooth(T.air - .2, T.air + .3, t), smooth(T.car - .15, T.car + .25, t), smooth(T.ais, T.ais + .4, t); M = V(1 - a, a * (1 - c), c * (1 - m), m)
         lit = 1.2 + 26 * smooth(T.ais + .1, T.ais + 1.9, t) ** 1.4; fl = 1. if t < T.hit else (.25 if (np.sin(t * 9.7) + np.sin(t * 23.1)) > .75 else 1.)
@@ -71,14 +71,14 @@ class Film:
             ph = s * 7.5; push = B.pose((x, .88, z + .86), 0, .38, [(x - .09, .08 + .12 * max(0, np.cos(ph)), z + .95 + .30 * np.sin(ph)), (x + .09, .08 + .12 * max(0, -np.cos(ph)), z + .95 - .30 * np.sin(ph))], bar, -.1)
             k = smooth(1.45, 1.95, s); sw = .10 * np.sin(s * 2.6); fly = B.pose((x + sw * .4, 1.13 + .03 * np.sin(s * 5), z + .78 + .10 * k), 0, .22 - .42 * smooth(2.2, 3.4, s), [(x - .10, .27, z + .42), (x + .12 + .10 * smooth(3, 4, s), .27 + .25 * smooth(3, 4, s) * (.6 + .4 * np.sin(s * 3)), z + .44 + .55 * smooth(3, 4, s))], bar, -.30 * smooth(2.2, 3.4, s), side=sw)
             ps = B.mix(push, fly, k); c0 = keys(D - .1, P); e = self.tail
-            off = keys(s, [(-.1, c0 - V(.33, 0, -.98)), (.9, (.10, .85, 1.6)), (1.7, (-.75, .62, .3)), (2.6, (-.62, .55, -1.55)), (4.2, (.42, .80, -1.75)), (5.6, (.40, .95, -1.05)), (6.6, (.13, 1.10, -.75)), (e, (.050, 1.36 - .29, .105 - .52))])
-            tg = keys(s, [(-.1, keys(D - .1, Q) - V(.33, 0, -.98)), (.9, (0, .85, -.4)), (1.7, (0, .85, .3)), (2.6, (0, .95, .4)), (4.2, (0, 1.05, .5)), (5.6, (0, .95, -.1)), (6.6, (0, 1.07, -.52)), (e, (0, 1.40 - .29, -.52))])
-            cam, tgt = ck + off, ck + tg; near = smooth(5.0, 6.6, s); foc = np.linalg.norm(cam - (ck + V(0, 1.1, .5 * (1 - near) - .52 * near)))
+            off = keys(s, [(-.1, c0 - V(.33, 0, -.98)), (.8, (-.60, .90, 1.95)), (1.4, (-.88, .72, 1.05)), (2.0, (-.88, .58, .0)), (2.7, (-.55, .50, -1.30)), (4.2, (.45, .78, -1.60)), (5.3, (.30, .80, -1.00)), (6.1, (.16, .74, -.70)), (e, (.050, .70, .105 - .52))])
+            tg = keys(s, [(-.1, keys(D - .1, Q) - V(.33, 0, -.98)), (.8, (0, .85, .3)), (1.4, (0, .85, .5)), (2.0, (0, .90, .5)), (2.7, (0, 1.0, .5)), (4.2, (0, 1.0, .5)), (5.3, (0, .80, -.3)), (6.1, (0, .74, -.52)), (e, (0, .74, -.52))])
+            cam, tgt = ck + off, ck + tg; near = smooth(4.9, 5.9, s); foc = np.linalg.norm(cam - (ck + V(0, 1.0 - .26 * near, .6 * (1 - near) - .52 * near)))
             jig = .010 * (1 - near); cam = cam + V(jig * np.sin(t * 31), jig * np.sin(t * 37 + 1), 0)
-            sl = ck + V(0, .40 - .29, -.52); nf = N; bend = (.10 * np.sin(s * 4.1) * (1 - near), .16 * np.sin(s * 3.3 + 1) * (1 - near)); M = V(near * .85, 0, 0, 1 - near * .85); lit = 60; fl = 1.
+            L = .42 + (L0 - .42) * smooth(4.6, 6.0, s); sl = ck + V(0, .93 - L - CP * N, -.52); nf = N; bend = (.10 * np.sin(s * 4.1) * (1 - near), .16 * np.sin(s * 3.3 + 1) * (1 - near)); M = V(near, 0, 0, 1 - near); lit = 60; fl = 1.
             if s < 1.4: sl = V(0, 0, 0); nf = 0; bend = (0, 0)
         dot = (0, 0, 0, 0); tr = []
         if self.up1 - .1 < t < D:
             y = lambda q: (lambda z: z[1] + com(z[0]))(self.spring(q)); k = smooth(self.up1 - .1, self.up1 + .4, t) * (1 - smooth(D - .5, D, t)); dot = (0, y(t), 0, 1.1 * k); tr = [V(0, y(max(t - .05 * j, self.up1)), 0) for j in range(8)]
-        return 'slinky', dict(uCam=cam, uTgt=tgt, uFov=1.5 if t < D else 1.5 - .35 * smooth(0, 1.6, t - D) + .35 * smooth(5, 6.6, t - D), uRoll=.10 * np.sin(t * .35) * (1 - m) + (.05 * np.sin((t - D) * 2.6) if t > D + 1.5 else 0), uT=t, uS=sl, uL=L, uF=nf, uM=M, uLit=lit, uFlick=fl, uCart=ck, uBend=bend, uC=ps[1][0], uD=ps[1][2], J=ps[0], uBead=dot, trail=tr), \
-            dict(focus=max(foc, .1), dof=(1.6 if t < T.ais else 1.6 - 1.2 * smooth(T.ais, T.ais + 1.5, t)) if t < D else .35 + 1.2 * smooth(5, 6.6, t - D), gain=1.0)
+        return 'slinky', dict(uCam=cam, uTgt=tgt, uFov=1.5 if t < D else 1.5 - .35 * smooth(0, 1.6, t - D) + .35 * smooth(4.9, 6, t - D), uRoll=.10 * np.sin(t * .35) * (1 - m) + (.05 * np.sin((t - D) * 2.6) if t > D + 1.5 else 0), uT=t, uS=sl, uL=L, uF=nf, uM=M, uLit=lit, uFlick=fl, uCart=ck, uBend=bend, uC=ps[1][0], uD=ps[1][2], J=ps[0], uBead=dot, trail=tr), \
+            dict(focus=max(foc, .1), dof=(1.6 if t < T.ais else 1.6 - 1.2 * smooth(T.ais, T.ais + 1.5, t)) if t < D else .35 + 1.2 * smooth(4.9, 5.9, t - D), gain=1.0)

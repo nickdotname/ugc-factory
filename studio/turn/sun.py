@@ -90,7 +90,7 @@ class Film:
             if self.when[i] < t: tr.append(self.path[i])
             if len(tr) > 7: break
         near = min(abs(t - x) for x in self.when); fl = 1 + 1.3 * np.exp(-near * 16)
-        return 'sun_core', dict(uCam=cam, uTgt=c * .35 + p * .65, uFov=1.25, uRoll=.10 * np.sin(t * .4), uT=t, uA=smooth(self.out - .55, self.out, t) if t > .5 else .55 * (1 - smooth(0, .3, t)), uBead=(*p, .85 * fl), trail=tr), dict(focus=np.linalg.norm(cam - p), dof=1.0, gain=1.0)
+        return 'sun_core', dict(uCam=cam, uTgt=c * .35 + p * .65, uFov=1.25, uRoll=.10 * np.sin(t * .4), uT=t, uA=smooth(self.out - .55, self.out, t) if t > .5 else .40 * (1 - smooth(0, .12, t)), uBead=(*p, .85 * fl), trail=tr), dict(focus=np.linalg.norm(cam - p), dof=1.0, gain=1.0)
 
     def space(self, t):
         z = keys(t, [(self.out, -6), (self.merc, 31.5), (self.ven, 72.5), (self.down, 121.4)])[0]; u = (t - self.out) / (self.down - self.out)
@@ -108,8 +108,8 @@ class Film:
 
     def room(self, t):
         h, D, R = self.hit, self.D, self.R; get_up = R.line(9)[0] + .1; stood = get_up + 1.25; there = D - .62
-        cam = keys(t, [(h, (.05, 1.42, .78)), (h + 1.1, (.12, 1.42, 1.3)), (R.line(6)[0] + .3, (.45, 1.30, 3.2)), (R.line(8)[0], (.85, 1.22, 4.55)), (R.line(9)[1], (.42, 1.30, 4.1)), (D, (.22, 1.42, 3.3)), (D + 1.5, (.34, 1.56, 2.2)), (D + 2.2, (.30, 1.66, 1.0)), (self.gone, (.05, 1.62, -.10))])
-        tgt = keys(t, [(h, (.05, 1.42, 0)), (h + 1.2, (.03, 1.36, 0)), (R.line(8)[0], (-.12, .98, .8)), (D - .4, (.02, 1.30, .3)), (D + 1.4, (.0, 1.55, -1)), (self.gone, (-.4, 1.9, -3))])
+        cam = keys(t, [(h, (.05, 1.42, .78)), (h + 1.1, (.12, 1.42, 1.3)), (R.line(6)[0] + .5, (.55, 1.20, 3.3)), (R.line(8)[0], (1.05, 1.02, 3.95)), (R.line(9)[1], (.55, 1.22, 3.7)), (D, (.24, 1.36, 3.0)), (D + 1.5, (.34, 1.56, 2.2)), (D + 2.2, (.30, 1.66, 1.0)), (self.gone, (.05, 1.62, -.10))])
+        tgt = keys(t, [(h, (.05, 1.42, 0)), (h + 1.2, (.03, 1.36, 0)), (R.line(6)[1] + 1, (-.14, .86, 1.4)), (R.line(8)[0], (-.16, .72, 1.4)), (D - .4, (.02, 1.30, .3)), (D + 1.4, (.0, 1.55, -1)), (self.gone, (-.4, 1.9, -3))])
         # the day goes by: Tuesday's sun across the floor, a night, and tomorrow's
         d0, d1, m0 = h + .9, R.line(8)[1] + .1, self.R.line(10)[0]
         day = np.clip((t - d0) / (d1 - d0), 0, 1); mins = 422 + day * 11 * 60; mins = mins if t < d1 else keys(t, [(d1, 1082), (m0 - .25, 419 + 720)])[0]
@@ -130,7 +130,7 @@ class Film:
         ph = (1 - smooth(get_up - .3, get_up + .2, t)); phone = (-.09, .66, 2.27, .010 * ph * (1 + .25 * np.sin(t * 2.1) * np.sin(t * 5.3)))
         if D - .1 < t: cam = cam + V(.012 * np.sin(t * 23), .010 * np.sin(t * 29 + 1), 0) * np.exp(-(t - D + .1) * 4)
         return 'sun_room', dict(uCam=cam, uTgt=tgt, uFov=1.12, uRoll=0., uT=t, uA=smooth(D - .02, D + .45, t), uB=uB, uC=ps[1][0], uD=ps[1][2], uP=mins, uSun=sun, uSpot=np.exp(-(t - h) * 1.5), uBead=phone, J=ps[0]), \
-            dict(focus=keys(t, [(h, .65), (R.line(6)[0], 2.2), (R.line(8)[0], 2.6), (D, 2.4), (self.gone, 6)])[0], dof=.45, gain=1.15 + .5 * night * (1 - smooth(D - .3, D, t)), flash=max(0, 1 - (t - h) / .12) * .8, out=smooth(self.gone - .3, self.gone, t))
+            dict(focus=keys(t, [(h, .65), (R.line(6)[0], 2.2), (R.line(8)[0], 2.6), (D, 2.4), (self.gone, 6)])[0], dof=.45, gain=(1.25 + .9 * night * (1 - smooth(D - .6, D, t))) * (1 - .22 * smooth(D, D + .3, t)), flash=max(0, 1 - (t - h) / .12) * .8, out=smooth(self.gone - .3, self.gone, t))
 
     def away(self, t):
         g, e = self.gone, self.dur; u = (t - g) / (e - g); cam = keys(t, [(g, (.05, 4.5, -.4)), (g + .25 * (e - g), (-.8, 7.5, -8)), (g + .55 * (e - g), (-4.5, 16.5, -24)), (e, (-16, 27, -62))]); el = .20 + .05 * u; S = V(-.32, el, -1); S /= np.linalg.norm(S)

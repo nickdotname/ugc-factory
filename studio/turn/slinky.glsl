@@ -12,7 +12,10 @@ float cart(vec3 p){ p-=uCart; float bd=box(p-vec3(0,.55,0),vec3(.42,.62,.75),0.)
   vec3 w=vec3(a.x-.22,p.y-.055,abs(p.z+.03)-.40); R=min(R,max(length(w.yz)-.055,abs(w.x)-.013)); return R*.8; }
 vec4 bx(vec3 p,float sd,out vec2 c){ float lv=clamp(floor((p.y-.12)/.40),0.,4.); float z=p.z+h11(lv*7.+sd*13.)*3.; c=vec2(floor(z/.215),lv+sd*9.); float h=h21(c); return vec4(p.y-.12-lv*.40,(fract(z/.215)-.5)*.215,.115+.050*h,h); }
 float map(vec3 p){ float R=p.y; W=1.; put(R,coil(p),2.); if(uM.w<.003) return R;
-  put(R,3.05-p.y,3.); float sd=sign(p.x),x=1.20-abs(p.x); float s=x; if(x<.25){ if(p.y<2.2){ float l=p.y-.105-floor((p.y-.105)/.40+.5)*.40; float r=max(min(abs(l)-.014,x+.44),-x-.0); r=max(r,-x-.012*0.); vec2 c; vec4 b=bx(p,sd,c); float gone=step(.93,b.w); float d=box(vec3(x+.16+.07*fract(b.w*7.),b.x-b.z-.0,b.y),vec3(.13,b.z,.092),.006); if(gone>.5||p.y<.12) d=max(.02,x+.42); r=min(r,d); r=max(r,-1.); float m=d<=r+1e-5?5.:4.; put(R,min(r,x+.46)*.85,m); put(R,box(vec3(x+.02,l+.004,0.),vec3(.012,.026,900.),.002),4.); } else put(R,max(x+.0,2.2-p.y)*-1.+0.<0.?length(vec2(max(x+0.,0.),max(p.y-2.1,0.))):x+.1,4.); } else put(R,x-.02,5.);
+  put(R,3.05-p.y,3.); put(R,2.3-abs(p.x),3.); float sd=sign(p.x),x=1.20-abs(p.x);                    // two runs of shelves, 2.2 m high, their fronts at x = 1.2
+  if(x>.30||p.y>2.35) put(R,x>0.?length(vec2(x,max(p.y-2.2,0.))):p.y-2.2,4.);
+  else { float l=p.y-.105-min(floor((p.y-.105)/.40+.5),5.)*.40; put(R,box(vec3(x+.24,l,0.),vec3(.24,.013,900.),.002),4.); put(R,x+.46,4.); put(R,box(vec3(x+.0,l+.004,0.),vec3(.010,.027,900.),.002),4.); put(R,box(vec3(x+.24,p.y-2.16,0.),vec3(.24,.04,900.),.004),4.);
+    if(p.y>.1&&p.y<2.12){ vec2 c; vec4 b=bx(p,sd,c); float d=b.w>.94?x+.40:box(vec3(x+.17+.06*fract(b.w*7.),b.x-b.z,b.y),vec3(.13,b.z,.094),.006); put(R,min(d,max(.107-abs(b.y),.004)+max(x,0.)),5.); if(R>d-1e-5) W=5.; } }
   float tz=p.z-floor(p.z/2.4+.5)*2.4; put(R,box(vec3(p.x,p.y-2.92,tz),vec3(.10,.035,.62),.01),6.);
   put(R,cart(p),7.); float g=person(p); put(R,g*.85,8.); return R; }
 vec3 nor(vec3 p,float e0){ vec2 e=vec2(1,-1)*e0; return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx)); }

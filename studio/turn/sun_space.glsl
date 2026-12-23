@@ -1,6 +1,6 @@
 // out of the Sun and across: Mercury, Venus, the Earth coming up. The camera rides behind the light; the Sun is at its back
 float crat(vec3 n,float f){ vec3 p=n*f,i=floor(p); float r=0.; for(int a=0;a<8;a++){ vec3 g=i+vec3(a&1,(a>>1)&1,(a>>2)&1); vec3 h=h33(g); float d=length(p-g-h*.5+.25*0.),s=.18+.28*h.x; r+=smoothstep(s,s*.7,d)*-.8+smoothstep(s*.25,0.,abs(d-s))*.7; } return r; }
-void main(){ vec3 o,d; ray(o,d); float T=1e4,L=0.; vec3 S=normalize(vec3(.42,.38,-1.)); vec4 P[3]; P[0]=vec4(-2.35,.5,34.,1.7); P[1]=vec4(2.9,-1.0,76.,2.6); P[2]=vec4(0.,-.6,132.,8.); int id=-1;
+void main(){ vec3 o,d; ray(o,d); float T=1e4,L=0.; vec3 S=normalize(vec3(.42,.38,-1.)); vec4 P[3]; P[0]=vec4(-4.1,1.0,34.,2.9); P[1]=vec4(6.0,-1.6,76.,4.9); P[2]=vec4(0.,-.6,132.,8.); int id=-1;
   for(int i=0;i<3;i++){ vec2 h=sph(o,d,P[i]); if(h.x>0.&&h.x<T){ T=h.x; id=i; } }
   // dust and stars drawn out by the speed
   float a=atan(d.y,d.x),rr=length(d.xy)/max(d.z,.05); for(int k=0;k<4;k++){ float n=46.+31.*float(k); float c=floor((a/(2.*PI)+.5)*n+float(k)*.37),x=fract((a/(2.*PI)+.5)*n+float(k)*.37)-.5; float h=h11(c*7.3+float(k)*91.); float z=fract(1./max(rr,.02)*(.10+.05*float(k))+h*9.+uT*(.45+.6*h)*uA); float w=.10+.35*rr; L+=(id<0?1.:.25)*smoothstep(w,0.,abs(x))*pow(z,14.)*(.25+.9*h)*sat(rr*2.6)*uA; }

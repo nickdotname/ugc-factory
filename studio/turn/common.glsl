@@ -19,13 +19,13 @@ float rayseg(vec3 o,vec3 d,vec3 a,vec3 b,float far){ vec3 u=b-a,w=o-a; float B=d
 // a person. joints: 0 hips 1 chest 2 neck 3 head 4-6 left shoulder elbow hand 7-9 right 10-12 left hip knee ankle 13-15 right. metres
 float person(vec3 p){
   vec3 c=(uJ[0]+uJ[3])*.5; float far=length(p-c)-1.25; if(far>.4) return far;
-  float t=cone2(p,uJ[0],uJ[1],.135,.155); t=smin(t,cone2(p,uJ[4],uJ[7],.075,.075),.12);
-  t=smin(t,cone2(p,uJ[1],uJ[2],.13,.075),.08);                                                       // a hoodie: the hood lies thick round the neck
-  float a=min(cone2(p,uJ[4],uJ[5],.066,.054),cone2(p,uJ[5],uJ[6],.054,.040)); a=min(a,min(cone2(p,uJ[7],uJ[8],.066,.054),cone2(p,uJ[8],uJ[9],.054,.040))); t=smin(t,a,.05);
-  t+=.006*sin(p.y*46.+3.*sin(p.x*17.+p.z*13.));                                                      // folds
-  float l=min(cone2(p,uJ[10],uJ[11],.095,.066),cone2(p,uJ[11],uJ[12],.066,.05)); l=min(l,min(cone2(p,uJ[13],uJ[14],.095,.066),cone2(p,uJ[14],uJ[15],.066,.05))); t=smin(t,l,.05);
+  float t=cone2(p,uJ[0],uJ[1],.118,.132); t=smin(t,cone2(p,uJ[4],uJ[7],.056,.056),.10);
+  t=smin(t,cone2(p,uJ[1],uJ[2],.112,.072),.07);                                                       // a hoodie: the hood lies thick round the neck
+  float a=min(cone2(p,uJ[4],uJ[5],.054,.045),cone2(p,uJ[5],uJ[6],.045,.034)); a=min(a,min(cone2(p,uJ[7],uJ[8],.054,.045),cone2(p,uJ[8],uJ[9],.045,.034))); t=smin(t,a,.05);
+  t+=.0022*sin(p.y*88.+4.*sin(p.x*21.+p.z*17.))+.003*sin(p.y*31.+5.*sin(p.x*9.-p.z*12.));                                                      // folds
+  float l=min(cone2(p,uJ[10],uJ[11],.086,.060),cone2(p,uJ[11],uJ[12],.060,.047)); l=min(l,min(cone2(p,uJ[13],uJ[14],.086,.060),cone2(p,uJ[14],uJ[15],.060,.047))); t=smin(t,l,.05);
   vec3 f=normalize(vec3(uC,0,uD)+1e-5);                                                          // the way the feet point
   t=min(t,min(cone2(p,uJ[12]+vec3(0,-.035,0),uJ[12]+f*.15+vec3(0,-.055,0),.052,.04),cone2(p,uJ[15]+vec3(0,-.035,0),uJ[15]+f*.15+vec3(0,-.055,0),.052,.04)));
-  t=min(t,min(length(p-uJ[6])-.047,length(p-uJ[9])-.047));
-  vec3 q=p-uJ[3]; float hd=length(q*vec3(1.12,.9,1.))-.112; hd=smin(hd,length(q-vec3(-f.x*.02,.035,-f.z*.02))-.118+.006*sin(q.x*60.)*sin(q.z*55.+q.y*40.),.03); return min(t,smin(hd,cone2(p,uJ[2],uJ[3],.055,.05),.03)); }
+  t=min(t,min(length(p-uJ[6])-.040,length(p-uJ[9])-.040));
+  vec3 q=p-uJ[3]; float hd=length(q*vec3(1.12,.9,1.))-.098; hd=smin(hd,length(q-vec3(-f.x*.02,.034,-f.z*.02))-.104+.006*sin(q.x*60.)*sin(q.z*55.+q.y*40.),.03); return min(t,smin(hd,cone2(p,uJ[2],uJ[3],.055,.05),.03)); }
 void ray(out vec3 o,out vec3 d){ vec2 p=(uv*uR+uJit-.5*uR)/uR.y*2.; float c=cos(uRoll),s=sin(uRoll); p=mat2(c,s,-s,c)*p; o=uCam; vec3 f=normalize(uTgt-uCam),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f); d=normalize(f*uFov+r*p.x+u*p.y); }
