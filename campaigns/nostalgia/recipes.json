@@ -3412,6 +3412,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_corner_232941.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "corner",
+   "seed": 232941,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.3114,
+    "t1": 19.432399999999998,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "br",
+    "land": 13.5212,
+    "what": "friday night, 2003",
+    "trial": true
+   },
+   "knobs": {
+    "room": "attic",
+    "corner": "br",
+    "line": "friday night, 2003",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "menu": {
@@ -3644,6 +3684,25 @@
     "vocals",
     "instrumental"
    ]
+  },
+  "corner": {
+   "room": [
+    "bedroom",
+    "basement",
+    "attic"
+   ],
+   "corner": [
+    "tl",
+    "tr",
+    "bl",
+    "br"
+   ],
+   "line": [
+    "will it hit the corner?",
+    "nobody move",
+    "friday night, 2003",
+    "don't blink"
+   ]
   }
  },
  "offers": {
@@ -3869,6 +3928,25 @@
     "vocals",
     "vocals",
     "instrumental"
+   ]
+  },
+  "corner": {
+   "room": [
+    "bedroom",
+    "basement",
+    "attic"
+   ],
+   "corner": [
+    "tl",
+    "tr",
+    "bl",
+    "br"
+   ],
+   "line": [
+    "will it hit the corner?",
+    "nobody move",
+    "friday night, 2003",
+    "don't blink"
    ]
   }
  },
