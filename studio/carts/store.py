@@ -7,7 +7,7 @@ from . import kit
 from .kit import clamp, ease, ell, lerp, line, person, poly, pulse, rect, text
 
 W, H, VH, HY = 270, 480, 352, 196                                    # the view is the upper 352 rows; the horizon
-INK, CREAM, BIRCH, BIRCH2, PINK, ROSE, SAGE, TEAL, LEMON = (58, 48, 60), (250, 244, 232), (232, 206, 168), (214, 184, 142), (246, 196, 190), (226, 120, 124), (174, 204, 170), (60, 130, 132), (250, 214, 110)
+INK, CREAM, BIRCH, BIRCH2, PINK, ROSE, SAGE, TEAL, LEMON, SIGN = (58, 48, 60), (250, 244, 232), (232, 206, 168), (214, 184, 142), (246, 196, 190), (226, 120, 124), (174, 204, 170), (60, 130, 132), (250, 214, 110), (150, 112, 84)
 MAP = ['#1#2#3#1#', '2.......3', '#.#2#1#.#', '3.1###3.1', '#.#####.#', '1.2###1.2', '#.#3#2#.#', '3.......1', '#2#1#3#2#']
 LAP = 12.                                                             # beats a lap: three laps, then the till
 GOT = [(1, 'CANDLE'), (2.5, 'CANDLE'), (4, 'A PLANT'), (5.5, 'CANDLE'), (7, '9 CUPS'), (8.5, 'A RUG'), (10, 'CANDLE'), (11.5, 'CANDLES'), (13, 'A CLOCK'), (14.5, 'NAPKINS'), (16, 'CANDLE'), (17.5, 'A STOOL'), (19, 'A FISH?'), (20, 'NAPKINS'), (21, 'A CHAIR'), (22, 'CANDLES'), (23, 'A SOFA')]
@@ -24,12 +24,12 @@ class Game:
         pts = [(1.5, 6.6), (1.5, 1.5), (7.5, 1.5), (7.5, 7.5), (1.5, 7.5), (1.5, 6.6)]; seg = [math.dist(a, z) for a, z in zip(pts, pts[1:])]; self.pts, self.seg = pts, seg; self.long = sum(seg)
 
     def wall(self, k):
-        c = kit.canvas(64, 64, CREAM if k == 4 else PINK if k == 1 else SAGE if k == 2 else (200, 222, 230)); rect(c, 0, 58, 64, 6, BIRCH2); rect(c, 0, 0, 64, 3, BIRCH2)
-        if k == 4:
-            [rect(c, x, 3, 1, 55, (236, 226, 208)) for x in range(0, 64, 16)]; rect(c, 12, 14, 40, 22, INK); rect(c, 13, 15, 38, 20, LEMON); text(c, 'EXIT', 21, 17, INK); line(c, [(20, 30), (43, 30)], INK, 2); poly(c, [(42, 26), (49, 30), (42, 34)], INK)
-        elif k == 1: rect(c, 8, 8, 22, 26, INK); rect(c, 9, 9, 20, 24, CREAM); ell(c, 19, 21, 7, 7, ROSE); rect(c, 36, 18, 22, 3, INK); [rect(c, 37 + q * 5, 10 + q % 2 * 2, 4, 8 - q % 2 * 2, (TEAL, ROSE, LEMON, INK)[q]) for q in range(4)]; rect(c, 36, 34, 22, 3, INK); ell(c, 47, 30, 4, 4, TEAL)
-        elif k == 2: rect(c, 10, 8, 44, 34, INK); rect(c, 12, 10, 40, 30, (180, 220, 240)); rect(c, 31, 10, 2, 30, INK); rect(c, 12, 24, 40, 2, INK); poly(c, [(8, 6), (20, 6), (14, 46), (8, 46)], CREAM, INK); poly(c, [(56, 6), (44, 6), (50, 46), (56, 46)], CREAM, INK)
-        else: [rect(c, 6 + 19 * (q % 3), 8 + 24 * (q // 3), 16, 21, INK) or rect(c, 7 + 19 * (q % 3), 9 + 24 * (q // 3), 14, 19, (BIRCH, CREAM, LEMON, ROSE, TEAL, BIRCH)[q]) or rect(c, 18 + 19 * (q % 3), 18 + 24 * (q // 3), 2, 3, INK) for q in range(6)]
+        c = kit.canvas(64, 64, CREAM if k == 4 else (248, 212, 204) if k == 1 else (206, 224, 200) if k == 2 else (214, 228, 232)); rect(c, 0, 58, 64, 6, BIRCH2); rect(c, 0, 0, 64, 3, BIRCH2)
+        # soft on purpose: at walking pace the walls beside him go by several times a second, and dark on light there would flicker
+        if k == 4: [rect(c, x, 3, 1, 55, (240, 232, 216)) for x in range(0, 64, 16)]; rect(c, 12, 14, 40, 22, BIRCH2); rect(c, 13, 15, 38, 20, LEMON); text(c, 'EXIT', 21, 17, SIGN); line(c, [(20, 30), (43, 30)], SIGN, 2); poly(c, [(42, 26), (49, 30), (42, 34)], SIGN)
+        elif k == 1: rect(c, 8, 8, 22, 26, BIRCH2); rect(c, 9, 9, 20, 24, CREAM); ell(c, 19, 21, 7, 7, (238, 160, 156)); rect(c, 36, 18, 22, 3, BIRCH2); [rect(c, 37 + q * 5, 10 + q % 2 * 2, 4, 8 - q % 2 * 2, (SAGE, (238, 160, 156), LEMON, SAGE)[q]) for q in range(4)]; rect(c, 36, 34, 22, 3, BIRCH2); ell(c, 47, 30, 4, 4, SAGE)
+        elif k == 2: rect(c, 10, 8, 44, 34, BIRCH2); rect(c, 12, 10, 40, 30, (196, 224, 236)); rect(c, 31, 10, 2, 30, CREAM); rect(c, 12, 24, 40, 2, CREAM); poly(c, [(8, 6), (20, 6), (14, 46), (8, 46)], CREAM, BIRCH2); poly(c, [(56, 6), (44, 6), (50, 46), (56, 46)], CREAM, BIRCH2)
+        else: [rect(c, 6 + 19 * (q % 3), 8 + 24 * (q // 3), 16, 21, BIRCH2) or rect(c, 7 + 19 * (q % 3), 9 + 24 * (q // 3), 14, 19, (BIRCH, CREAM, LEMON, PINK, SAGE, BIRCH)[q]) or rect(c, 18 + 19 * (q % 3), 18 + 24 * (q // 3), 2, 3, SIGN) for q in range(6)]
         return c
 
     def walk(self, b):
