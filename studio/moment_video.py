@@ -129,12 +129,13 @@ def plot_voices(sp, tmp):
     plot = [tuple(b) for b in (sp.get('plot') or [])]
     cd = sp.get('comedown') or 17.0
     said = {}
+    free = lambda who: VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
+    voice.book('trip', [(who, text, free(who), PLOT_SPEEDS[0]) for _t, who, text in plot])
 
     def say(k, speed):
         if (k, speed) not in said:
             t, who, text = plot[k]
-            v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
-            said[(k, speed)] = voice.speak(text, voice=v, speed=speed)[:2]
+            said[(k, speed)] = voice.speak(text, voice=free(who), speed=speed)[:2]
         return said[(k, speed)]
 
     def length(k, speed, at):                     # the peak's INNER is tape-slowed (inner_fx: asetrate 23040 of 24000)
