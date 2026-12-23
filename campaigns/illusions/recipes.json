@@ -74,7 +74,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "level": [
     "easy",
@@ -355,6 +356,23 @@
     "wave",
     "swirl",
     "scatter"
+   ]
+  },
+  "turbine": {
+   "scene": [
+    "dusk",
+    "field",
+    "night",
+    "sea",
+    "snow"
+   ],
+   "rotor": [
+    "three",
+    "mill"
+   ],
+   "yaw": [
+    "56",
+    "62"
    ]
   }
  },
@@ -7571,6 +7589,325 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s05_illusion_747866.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 747866,
+   "window": [
+    102.59,
+    110.46
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "windmill",
+    "palette": "ice",
+    "ask": "sure",
+    "phase": "pct",
+    "stage": "void",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.85,
+    "bass": 0.83,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_illusion_202535.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 202535,
+   "window": [
+    79.53,
+    88.3
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "pct",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.8,
+    "bass": 0.63,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_illusion_522699.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 522699,
+   "window": [
+    62.51,
+    71.19
+   ],
+   "plan": {
+    "question": "front or back? | same dots, / two people",
+    "flipto": "both",
+    "seconds": 15.2,
+    "flip_at": 4.63,
+    "second_flip_at": 8.47,
+    "closer_at": 12.23
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ice",
+    "flipto": "both",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.55,
+    "bass": 0.92,
+    "other": 0.45
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_illusion_147056.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 147056,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "question": "approaching / or walking off? | same steps. / your call",
+    "flipto": "away",
+    "seconds": 16.9,
+    "flip_at": 4.57,
+    "second_flip_at": null,
+    "closer_at": 13.0
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "ice",
+    "flipto": "away",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_ghost_938634.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "ghost",
+   "seed": 938634,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "caption": "words you can only read while it plays. pause and they are gone",
+    "words": [
+     "CAN YOU / READ THIS",
+     "NOW / PAUSE",
+     "IT IS / GONE",
+     "HAIR OF / THE DOG"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "script": "read",
+    "tone": "bone",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s04_lift_634606.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "lift",
+   "seed": 634606,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "stone",
+    "floor": "grid",
+    "way": "right",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_hollow_665883.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "hollow",
+   "seed": 665883,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "t0": 29.536,
+    "t1": 46.902,
+    "turns": 4,
+    "turn_s": 4.342,
+    "s_per_frame": 1.0,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "porcelain",
+    "way": "left",
+    "ask": "watch",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_spinodd_917614.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "spinodd",
+   "seed": 917614,
+   "window": [
+    55.58,
+    77.49
+   ],
+   "plan": {
+    "t0": 56.159,
+    "t1": 62.092,
+    "turns": 2,
+    "toys": 128,
+    "line": "One of these boats\nis turning the wrong way.",
+    "answer": [
+     806,
+     720
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "boat",
+    "water": "night",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_turbine_885812.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "turbine",
+   "seed": 885812,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "t0": 11.6,
+    "land": 11.97,
+    "steps": 18,
+    "swap": 6.03,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "field",
+    "rotor": "mill",
+    "yaw": "62",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
@@ -7595,7 +7932,8 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
    },
    "ask": {
     "dare": 3.0,
@@ -7611,6 +7949,13 @@
    "stage": {
     "void": 1.0,
     "lit": 0.0
+   },
+   "palette": {
+    "acid": 1.0,
+    "bone": 0.0,
+    "candy": 2.0,
+    "ember": 1.0,
+    "ice": 1.0
    }
   },
   "depth": {
@@ -7754,7 +8099,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "level": [
     "easy",
@@ -8031,6 +8377,23 @@
     "wave",
     "swirl",
     "scatter"
+   ]
+  },
+  "turbine": {
+   "scene": [
+    "dusk",
+    "field",
+    "night",
+    "sea",
+    "snow"
+   ],
+   "rotor": [
+    "three",
+    "mill"
+   ],
+   "yaw": [
+    "56",
+    "62"
    ]
   }
  }

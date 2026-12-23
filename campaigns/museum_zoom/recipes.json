@@ -898,6 +898,19 @@
     "jatte",
     "proverbs"
    ]
+  },
+  "seek": {
+   "set": [
+    "proverbs1",
+    "proverbs2",
+    "proverbs3",
+    "proverbs4",
+    "proverbs5",
+    "proverbs6",
+    "proverbs7",
+    "proverbs8",
+    "proverbs9"
+   ]
   }
  },
  "nightly": [
@@ -3905,6 +3918,138 @@
     "cleveland:111656"
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_detail_967375.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "detail",
+   "seed": 967375,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "work": "arnolfini",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "detail:arnolfini"
+   ],
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_seek_140361.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "seek",
+   "seed": 140361,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": null,
+   "knobs": {
+    "set": "proverbs2",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "detail:proverbs"
+   ],
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_artplay_999180.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "artplay",
+   "seed": 999180,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "the same painting, redrawn five times"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "nga:46654",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:46654"
+   ],
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_artplay_458986.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "artplay",
+   "seed": 458986,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "play": "reveal",
+    "hook": "name this painting before it is clear"
+   },
+   "knobs": {
+    "play": "reveal",
+    "work": "nga:45867",
+    "opener": "sweep",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:45867"
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -4823,6 +4968,19 @@
     "pearl",
     "jatte",
     "proverbs"
+   ]
+  },
+  "seek": {
+   "set": [
+    "proverbs1",
+    "proverbs2",
+    "proverbs3",
+    "proverbs4",
+    "proverbs5",
+    "proverbs6",
+    "proverbs7",
+    "proverbs8",
+    "proverbs9"
    ]
   }
  }

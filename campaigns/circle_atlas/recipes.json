@@ -269,6 +269,26 @@
     "rose",
     "fire"
    ]
+  },
+  "mystery": {
+   "thing": [
+    "cat",
+    "guitar",
+    "mushroom",
+    "octopus",
+    "reindeer",
+    "rocket",
+    "snowman",
+    "teapot",
+    "trex",
+    "whale"
+   ],
+   "palette": [
+    "night",
+    "paper",
+    "pine",
+    "plum"
+   ]
   }
  },
  "nightly": [
@@ -2178,6 +2198,106 @@
    "lyrics_proven": false,
    "series": 50,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s05_pentip_400583.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "pentip",
+   "seed": 400583,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "t0": 93.894,
+    "t1": 107.74
+   },
+   "knobs": {
+    "work": "nga:69391",
+    "ink": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s03-s04_reveal_996089.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "reveal",
+   "seed": 996089,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "North Dakota",
+    "palette": "chalk",
+    "ask": "early",
+    "finish": "flood",
+    "length": "short",
+    "opener": "typed",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s04_mystery_851124.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "mystery",
+   "seed": 851124,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "t0": 72.44,
+    "land": 13.77,
+    "circles": 160,
+    "max_error_px": 1.3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "guitar",
+    "palette": "pine",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -2365,7 +2485,9 @@
    ],
    "credit": [
     "persistent",
-    "both"
+    "end",
+    "both",
+    "none"
    ],
    "audio": [
     "vocals",
@@ -2446,6 +2568,26 @@
     "mint",
     "rose",
     "fire"
+   ]
+  },
+  "mystery": {
+   "thing": [
+    "cat",
+    "guitar",
+    "mushroom",
+    "octopus",
+    "reindeer",
+    "rocket",
+    "snowman",
+    "teapot",
+    "trex",
+    "whale"
+   ],
+   "palette": [
+    "night",
+    "paper",
+    "pine",
+    "plum"
    ]
   }
  },
@@ -2614,7 +2756,9 @@
    },
    "credit": {
     "persistent": 2.0,
-    "both": 2.0
+    "end": 2.0,
+    "both": 2.0,
+    "none": 1.0
    },
    "length": {
     "long": 2.0,
