@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22 (night): **dylancantor23, `songcity`** (paused, samples made; [[styles]]): a song's Ableton session as a 3D city, a building a track, a window a hit, its quarters lit as their stems come in. For `producer`'s slot. Talk, Hair of the Dog, Prologue and Fixation have what it needs.
 - 2026-12-22 (22:15, Dylan on the samples: "a little too still ... but they're def good to post anyway", "Really like the lyric videos that will be a great series"): **live**: sonic.dancer `crowd` (three a day in turn from four styles, posts a day unchanged) and the illuminated-manuscript verse of Evil Close Quarters on @close__quarters. More movement for crowd, and more lyric verses, are being built.
 - 2026-12-22 (night): `gags` verse **manuscript** (Evil Close Quarters 2:33): an illuminated manuscript that comes alive, engine studio/gags_manuscript.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (22:00, Dylan: "Let's trial reel the runner ups at first"): what.if.town blox and psychedelic.station tripintro / mind read about half their videos in the runner-up ElevenLabs voices (Lawrence; Hollis), knob `reader`, always as trial reels; the rest keep the free voice. The picks (Drew, Matthew George) stay off until the numbers are in. The show cannot do trials (Buffer).

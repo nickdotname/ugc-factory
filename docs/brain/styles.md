@@ -682,6 +682,24 @@ judged on the experiment board ([[learning]], knobs inside an experiment).
 - **To make it live**: on the `cq_band` breakdown target in `studio/nightly.yaml` delete the `mix:` line; on
   `cq_producer` change it to `mix: {order: {drums-bass-vocals: 1}}`. Samples: Talk, `room` (2D) and `build` in the garage.
 
+## songcity (dylancantor23; built 2026-12-22, paused until Dylan has seen a sample)
+`studio/songcity_video.py` + `studio/animkit/skills/songcity/songcity.html` (three.js). The session itself as a city, from
+`project_hits.json`: one building a track that is on, one floor a bar, one window a hit (its place on the floor is its
+sixteenth), the taller the more hits in the whole song, the real track name on its street sign, and on each roof sixteen
+pads playing the current bar. All of it for a bar, a power cut, then DRUMS, + BASS, + MELODY, ALL N TRACKS on bar lines, one
+lap of a ring road, the camera passing a gate as each part comes in, then up over the roofs to where it began: it loops.
+- **Why:** on this page the formats that take a song apart hold twice as long (breakdown and sides 9.5-9.9 s watched, the
+  best breakdown 1,204 views) as `producer` (112 views); same mechanic, but a place that moves.
+- **True or not said:** a building joins a quarter only by its track's role; a track nobody can place stands behind,
+  unlabelled, and lights with the full mix. A part is named only where its stem is up (`breakdown_video.playing`) and two
+  of its tracks play. No line says who made anything. `tests/test_songcity.py` checks counts, names and every window.
+- **Songs:** `NEEDS_PROJECT`; Talk, Hair of the Dog, Prologue, Fixation. Full Ride and Suspended are too thin, the rest have
+  no project file. The seed picks among a song's good stretches.
+- **Sound:** stems from `hifi.py` added up, then the master; no separator, no video (as in breakdown).
+- **Knobs:** `sky` (night, gold, snow; the subject), `lap`, `ask`.
+- **Trap:** in a shader `exp(-dt)` of a hit still to come overflows, and times 0 it is NaN: one such pixel and the bloom
+  turns the frame black. Clamp dt.
+
 ## clones and rhymes (close__quarters; built 2026-12-22, both paused until Dylan has seen the samples)
 What the numbers said first (every trial reel on the two band pages with figures, 2026-12-22): `breakdown` and `sides` (n=4)
 lose 33-48% of viewers at the start and are watched 7-10 s; the band in front of moving colours (cutout, lofi, band, mv; n=119)
