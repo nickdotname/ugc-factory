@@ -1,0 +1,31 @@
+ ok spirit-splitbrain  58fb7f6e9071 deep     n 10  heard 1.00  0.25 s/word  hole 0.28  -23.6 dB  
+ ok spirit-splitbrain  9e1ef7a8e29b narrator n  3  heard 1.00  0.48 s/word  hole 0.22  -17.9 dB  
+ ok spirit-splitbrain  b891091e0b5c deep     n 16  heard 1.00  0.27 s/word  hole 0.34  -24.3 dB  
+ ok spirit-splitbrain  d4b73e7cb0ea blue     n 14  heard 1.00  0.31 s/word  hole 0.42  -22.9 dB  
+ ok spirit-splitbrain  8c3de9839641 deep     n 29  heard 1.00  0.30 s/word  hole 0.56  -23.1 dB  
+ ok spirit-splitbrain  cbd46cdf2318 narrator n  9  heard 1.00  0.21 s/word  hole 0.06  -16.3 dB  
+ ok spirit-splitbrain  1057a461b7fe deep     n 12  heard 1.00  0.33 s/word  hole 0.34  -22.8 dB  
+ ok spirit-splitbrain  59c97f247f8d blue     n  4  heard 1.00  0.23 s/word  hole 0.10  -23.6 dB  
+ ok spirit-splitbrain  242ed2504b12 deep     n 10  heard 1.00  0.21 s/word  hole 0.12  -22.8 dB  
+ ok spirit-splitbrain  b9a11819b7d1 narrator n  4  heard 1.00  0.18 s/word  hole 0.10  -15.2 dB  
+ ok spirit-splitbrain  2add0a993ac9 blue     n 11  heard 1.00  0.31 s/word  hole 0.60  -23.2 dB  
+ ok spirit-splitbrain  cdbea1b69cf0 deep     n 18  heard 0.98  0.35 s/word  hole 0.26  -23.5 dB    | Gazzaniga called it the interpreter. It explains what you did, after you did it. Yours is running now.  | Kazaniga called it the interpreter. It explains what you did after you did it. Yours is running now.
+ ok spirit-splitbrain  529bcc7ee416 narrator n  7  heard 1.00  0.22 s/word  hole 0.02  -16.3 dB  
+ ok spirit-splitbrain  c51269eb6bbf deep     n 10  heard 1.00  0.26 s/word  hole 0.36  -22.9 dB  
+ ok spirit-stopped     132372a8c9da blue     n  5  heard 1.00  0.39 s/word  hole 0.32  -22.2 dB  
+ ok spirit-stopped     f07f94fcd23a narrator n  7  heard 1.00  0.28 s/word  hole 0.20  -16.8 dB  
+ ok spirit-stopped     c63e1a757d12 glass    n  9  heard 1.00  0.21 s/word  hole 0.14  -20.8 dB  
+ ok spirit-stopped     026eab9568d5 blue     n  8  heard 1.00  0.41 s/word  hole 0.32  -23.1 dB  
+ ok spirit-stopped     f8db73181fd8 glass    n  6  heard 1.00  0.36 s/word  hole 0.56  -21.0 dB  
+ ok spirit-stopped     c2ce2aa5ec90 narrator n  5  heard 1.00  0.22 s/word  hole 0.04  -16.3 dB  
+ ok spirit-stopped     3dc3091f841e glass    n  6  heard 1.00  0.21 s/word  hole 0.12  -20.0 dB  
+ ok spirit-stopped     cb6ebe6a4995 blue     n  2  heard 1.00  0.42 s/word  hole 0.12  -21.9 dB  
+ ok spirit-stopped     b1430d0d1541 glass    n 21  heard 1.00  0.30 s/word  hole 0.38  -20.4 dB  
+ ok spirit-stopped     a70d62e31fde narrator n  7  heard 1.00  0.26 s/word  hole 0.30  -15.8 dB  
+ ok spirit-stopped     8a3a6f205510 glass    n 10  heard 1.00  0.28 s/word  hole 0.10  -22.4 dB  
+ ok spirit-stopped     487445e53583 blue     n  6  heard 1.00  0.25 s/word  hole 0.14  -23.0 dB  
+ ok spirit-stopped     070ab5ca9074 glass    n 19  heard 1.00  0.38 s/word  hole 0.60  -20.4 dB  
+ ok spirit-stopped     246b3ee6ec9c narrator n  8  heard 1.00  0.24 s/word  hole 0.22  -16.3 dB  
+ ok spirit-stopped     7fc9e68019cc glass    n  2  heard 1.00  0.60 s/word  hole 0.04  -20.8 dB  
+ ok spirit-stopped     993bacc261fc blue     n  4  heard 1.00  0.37 s/word  hole 0.20  -24.0 dB  
+0 to look at
