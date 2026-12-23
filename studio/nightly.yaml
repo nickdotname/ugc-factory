@@ -21,7 +21,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: arcade3d            # MIT templates in studio/animkit (HyperFrames + three.js in Chrome), our own jokes from studio/animkit/specs.py.
     experiment: true           # live 2026-12-18 (Dylan saw the samples: "these are all great ... make sure it experiments and improves")
-    per_night: 2
+    per_night: 1               # 2026-12-23: one slot to jump (median 39 views, n=7, the weakest style on the page; brick 136, listen 120). Was 2
     join: 8                    # the scenes are ~7 s; the song plays under them from the window's start
   - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -43,6 +43,11 @@ targets:
     experiment: true
     per_night: 1
     join: 12
+  - campaign: retro_arcade     # studio/jump_video.py (2026-12-23): an original game, one button, every jump 10x higher, until it goes through the sky of the level
+    style: jump                # live 2026-12-23 (Dylan saw the sample: "looking good"); one of arcade3d's two slots
+    experiment: true
+    per_night: 1
+    join: 26
   - campaign: retro_arcade     # studio/claw_video.py (2026-12-22): a claw machine full of plush Dylans and Nicks, three coins: will it hold on?
     style: claw                # Paused until Dylan has seen the sample; then it takes familiar's slot.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
