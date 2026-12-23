@@ -196,8 +196,11 @@ def shot3(st, t):
         if y < 9: bite = .9 * sm(chomp - .14, chomp, t); C.letter(st, ch, B @ T(x * k * 1.12, y - bite - .0, .34) @ R(-.08, 0, .05 * math.sin(tp * 40 + i * 2)) @ S(k * 1.12, k * 1.12 * (1 + .12 * ring(a)), k), 'icing')
     low = -.35 + .55 * sm(chomp - .14, chomp, t)
     for i in range(6): st.draw(C._C.setdefault('fang', O.mesh([O.rod((0, 0, 0), (0, .34, 0), .13, .025, col=C.CREAM, gloss=.5)], .025)), B @ T((i - 2.5) * .40, .5 + low + .06 * math.sin(i * 2), .42))
-    a = t - at('i'); drag = sm(at('should') - .1, chomp, t); y = .16; z = 3.35 - 2.6 * drag ** 1.8; X = .1 + .18 * math.sin(tp * 11) * (1 - drag); u = np.linspace(0, 1, 26); wv = np.sin(u * 9 - tp * 14) * .09 * (1 - u); p = np.stack([u * X + wv, .62 + .25 * np.sin(u * 3.1) - .28 * u + 0 * u, -.6 + (z + .6) * u], 1)      # a tongue of jam round his middle
+    a = t - at('i'); jerk = [at('should') + .02, at('not'), f + .02, i2 + .02]; drag = sum(sm(q, q + .13, t) for q in jerk) / 4; z = 3.5 - 2.75 * drag; X = .06 + .34 * math.sin(tp * 8) * (1 - .6 * drag); u = np.linspace(0, 1, 26); wv = np.sin(u * 9 - tp * 14) * .09 * (1 - u); p = np.stack([u * X + wv, .62 + .25 * np.sin(u * 3.1) - .28 * u + 0 * u, -.6 + (z + .6) * u], 1)      # a tongue of jam round his middle
     st.draw(O.tube(p, .19 - .07 * u, '#d4263a', 14, gloss=.95, bump=.05), None, False); st.draw(O.tube([(X + .33 * math.cos(q), .30 + .028 * q, z + .26 * math.sin(q)) for q in np.linspace(-1.5, 8.6, 34)], .085, '#d4263a', 10, gloss=.95), None, False)
+    for i in range(14):                                             # everything loose in the room goes down it
+        q = at('i') - .1 + i * .08; v = (t - q) / .62
+        if 0 < v < 1: s_ = 1 if i % 2 else -1; e = v ** 1.7; p0 = np.array([s_ * (1.9 + .3 * rnd(i)), (.5 + 1.2 * rnd(i * 3)), 4.4]); p1 = np.array([s_ * .25, 1.0, -.7]); p_ = p0 * (1 - e) + p1 * e + np.array([s_ * .5 * math.sin(e * 5), .5 * math.sin(e * math.pi), 0]); st.draw((C.donut('#d8567a'), C.loaf(), C.croissant(), C.cupcake('#f3d9b0'), C.boule())[i % 5], T(*p_) @ R(v * 9, i, v * 7) @ S(.85 * (1 - .5 * e)))
     fl = math.sin(tp * 25); fm = math.cos(tp * 21); C.dylan(st, T(X, .80 + .05 * abs(fl), z) @ R(.12, 0, .14 * fl * (1 - .4 * drag)) @ S(.60), ((X - .62, 1.02 + .24 * fl, z + .3), (X + .62, 1.02 + .24 * fm, z + .3)), t=tp, look=(.3 * fl, .9 * sm(f - .1, f, t)), mouth='wobble' if t < f else 'open', amt=1., brow=1.5, tilt=.10 * fm, nod=-.18 * gape, sag=(.0, .0))
     for i in range(5): u = (t * 2.2 + i * .2) % 1; st.puff((X + (i - 2) * .16, .08 + .1 * u, z + .4 + u * .8), .12 + .25 * u, .5 * (1 - u) * sm(at('should') - .05, at('should'), t), i)
     put(st, c, [('I', at('i')), ('SHOULD', at('should')), ('NOT', at('not'))], 345, 125, t, depth=6.2, out=i2 + .16); put(st, c, [('IT', i2)], 1490, 165, t, 'jam', depth=4.6, cx=200)
@@ -220,7 +223,7 @@ def flat(st, words, z, h, t, look='icing', cx=-.1, deal=.03, tip=0., maxw=2.45, 
 
 POUND = lambda: [(at('knead'), 1, 1), (at('it4') + .02, 1, 0), (at('like') + .06, 0, 1), (at('making'), 1, 0), (at('making') + .16, 0, 1), (at('some'), 1, 1)]
 def K4():
-    a, n, kn = at('it2') + .1, at('need'), at('knuckles'); C1, C2 = (0, 0, .75), (0, 0, ZN - 1.15); P = (-.0, 1.0, ZN); q = lambda tm, c, d, e, r=0.: (tm, el(c, d, e), c, 34, r); b = at('bread'); H = (.0, 1.75, ZN)
+    a, n, kn = at('it2') + .1, at('need'), at('knuckles'); C1, C2 = (0, 0, .75), (0, 0, ZN - 1.15); P = (-.0, .80, ZN); q = lambda tm, c, d, e, r=0.: (tm, el(c, d, e), c, 34, r); b = at('bread'); H = (.0, 1.75, ZN)
     return [q(a, (0, 0, .35), 8.4, 88, .06), q(at('clear') + .25, C1, 8.7, 88, -.05), q(at('no'), (0, 0, 2.55), 8.8, 87, .04), q(n + .08, C2, 8.6, 82, 0.), q(kn + .02, P, 7.9, 21, 0.), q(at('knead'), P, 7.4, 17, .02), q(at('some'), P, 7.9, 23, -.03), q(b + .06, P, 7.0, 15, .02), q(at('got') + .1, (0, 1.85, ZN), 7.6, 8, 0.), q(at('head') + .12, (0, 2.15, ZN), 7.4, 5, -.03), q(at('im') + .1, (0, 2.3, ZN), 5.8, 2, .04)]
 def shot456(st, t):
     ks = K4(); tp = on2(t); P = POUND(); cam = film(path(ks, t), t, [(at('need'), .08)] + [(p[0], .12 if p[1] and p[2] else .07) for p in P] + [(at('head'), .10)]); cl, n = at('clear'), at('need'); stand = sm(n + .05, at('with') + .16, t)
@@ -239,7 +242,7 @@ def shot456(st, t):
     kd, bd, hd = at('knead'), at('bread'), at('head'); knock = t - hd; K = t > kd - .09; word = 'KNEAD' if K else 'NEED'; L, tot = C.spell(word, .04); h4 = 2.05 / C.spell('NEED', .04)[1]; h = 2.05 / tot; press = 0.
     for tm, a, b in P: q = t - tm; press = max(press, (sm(-.05, 0, q) * math.exp(-9 * max(0, q))) * (1. if a and b else .75))
     if t > at('some'): press = max(press, .86 * (1 - sm(bd - .06, bd, t)))
-    sw = spring(t - bd + .05, 20, 6) if t > bd - .05 else 0.; rise = sm(at('got') - .08, at('to') + .05, t); hs = 1 + .48 * sm(hd - .02, hd + .30, t) + .04 * ring(t - hd, 20, 6); hy = -1.0 + 1.78 * spring(t - at('got') + .1, 15, 6) * (t > at('got') - .1); top = hy + (.56 + .54) * hs * .92 + .42
+    sw = spring(t - bd + .05, 20, 6) if t > bd - .05 else 0.; rise = sm(at('got') - .08, at('to') + .05, t); hs = 1 + .48 * sm(hd - .02, hd + .20, t) + .04 * ring(t - hd, 20, 6); hy = -1.0 + 1.78 * spring(t - at('got') + .1, 15, 6) * (t > at('got') - .1); top = hy + (.56 + .54) * hs * .92 + .42
     if t > n - .07 and t < bd - .02:
         L4, tot4 = C.spell('NEED', .04)
         for i, (c, x) in enumerate(L):
@@ -249,7 +252,7 @@ def shot456(st, t):
             pr = press * (1 if not K else (.8 + .2 * math.sin(i * 2 + tp * 9))); sy, sx = (1 - .70 * pr) * (1 - .3 * hit), 1 + .16 * pr + .1 * hit; k = h4 + (h - h4) * mv if K else h4; ang = -math.pi / 2 * (1 - stand) - .06
             C.letter(st, c, T(-.10 + xx, y + 1.9 * e * e + .12 * (1 - stand), ZN + .36 * (1 - stand)) @ R(ang, 0, .05 * math.sin(i * 3 + tp * 5) * (1 - pr)) @ S(k * sx, k * sy, k * (1 + .5 * pr)), 'jam' if (K and i == 0) else 'dough')
         if n < t < at('with') + .2: flat(st, [('IT', at('it3'))], ZN + 1.0, .42, t, cx=.45, tip=.8 * stand)
-        for tm, a, b in P: poof(st, (0, .1, ZN - .7), t - tm, 1.1, 8, tm * 7, .6, .4, (1.3, .35, .7)); crumbs(st, (0, .2, ZN + .2), t - tm, 12, 2.4, tm * 5, '#f6e3bd', 0, .04)
+        for tm, a, b in P: poof(st, (0, .1, ZN - 1.2), t - tm, 1.1, 8, tm * 7, .42, .4, (1.3, .35, .7)); crumbs(st, (0, .2, ZN + .2), t - tm, 12, 2.4, tm * 5, '#f6e3bd', 0, .04)
     if t >= bd - .06:                                               # BREAD ... HEAD
         L, tot = C.spell('BREAD', .03); LH, th = C.spell('HEAD', .03); h = 2.05 / tot; H4 = 1.95 / th; go = sm(at('got') - .02, at('got') + .2, t); hop = math.sin(min(1., max(0., (t - at('got') + .02) / .3)) * math.pi) * .16; m = sm(hd - .05, hd + .06, t); yb = .03 * (1 - go) + (top + .02) * go + hop
         for i, (c, x) in enumerate(L):
@@ -270,7 +273,7 @@ def shot456(st, t):
     kn = at('knuckles')
     if t > at('with') - .05 and t < bd + .12:
         for s in (-1, 1):
-            r = s > 0; rest = np.array([s * .62, 1.95, ZN + .55]); near = np.array([s * .55 - .09, 1.30, ZN + 1.3]); u = spring(t - kn + .06, 20, 9) if t > kn - .06 else 0; u *= 1 - sm(at('you2') - .02, kd - .12, t); p = mixv(rest + (s * .9 * (1 - sm(at('with'), kn, t)), 1.3 * (1 - sm(at('with'), kn, t)), 0), near, u); up = np.array([s * .60 - .1, 1.75, ZN - .1]); dn = np.array([s * .54 - .1, .66, ZN - .28]); pq = 0.
+            r = s > 0; rest = np.array([s * .62, 1.95, ZN + .55]); near = np.array([s * .51 - .09, 1.30, ZN + 1.3]); u = spring(t - kn + .06, 20, 9) if t > kn - .06 else 0; u *= 1 - sm(at('you2') - .02, kd - .12, t); p = mixv(rest + (s * .9 * (1 - sm(at('with'), kn, t)), 1.3 * (1 - sm(at('with'), kn, t)), 0), near, u); up = np.array([s * .60 - .1, 1.75, ZN - .1]); dn = np.array([s * .54 - .1, .66, ZN - .28]); pq = 0.
             for tm, a, b in P:
                 if (b if r else a): q = t - tm; pq = max(pq, sm(-.10, 0, q) * (1 - sm(.03, .17, q)))
             z = sm(at('you2') + .02, kd - .12, t); p = p * (1 - z) + up * z; p = p * (1 - pq) + dn * pq; p = p + np.array([s * 1.4, 2.2, 0]) * sm(bd - .1, bd + .1, t); tilt = .55 * z; ak = 1.02
@@ -278,7 +281,7 @@ def shot456(st, t):
     c = lag(ks, t, at('knead'), .9); cs = lag(ks, t, at('to'), .9)
     if t > at('with') - .08 and t < bd + .7: put(st, c, [('WITH', at('with'))], 420, 120, t, depth=5.7, out=at('you2') - .06); put(st, c, [('YOU', at('you2'))], 395, 128, t, depth=5.8, out=bd - .02); put(st, c, [('IT', at('it4')), ('LIKE', at('like'))], 545, 112, t, depth=5.8, out=bd - .02); put(st, c, [('MAKING', at('making')), ('SOME', at('some'))], 670, 96, t, depth=5.8, out=bd - .02)
     if t > at('got') - .08: put(st, cs, [('GOT', at('got')), ('TO', at('to')), ('MY', at('my2'))], 350, 112, t, depth=5.4)
-    f = max(white(st, cam, t, at('it2') + .12, .10, .2), white(st, cam, t, at('im') + .0, .12, .25)); warm = sm(bd - .1, bd + .1, t) * (1 - sm(bd + .3, bd + .8, t))
+    f = max(white(st, cam, t, at('it2') + .12, .10, .2), white(st, cam, t, at('im') + .0, .08, .22)); warm = sm(bd - .1, bd + .1, t) * (1 - sm(bd + .3, bd + .8, t))
     if stand > .1: st.draw(C.wall(18, 9, '#a4583a'), T(0, -1.2 - 4 * (1 - stand), ZN - 4.6), kind=2); C.shelf(st, 0, 1.55 - 4 * (1 - stand), ZN - 4.1, 7, [(-1.7, C.loaf(), S(.9)), (-.4, C.jar('#b93a2c'), S(1.)), (.6, C.boule(), S(.85)), (1.7, C.bottle('#2f6f5c'), S(1.))]); C.crab(st, T(-1.5 + (t - at('knuckles')) * .55, .0, ZN - 1.5) @ S(.75), tp, tp, (.6, .8)); [st.draw(C.bulb(), T(x, 3.6 + 2.5 * (1 - stand), ZN - 2.2) @ T(0, 2, 0) @ R(0, 0, .16 * math.sin(t * 5 + x)) @ T(0, -2, 0)) for x in (-1.6, 1.6)]
     return cam, dict(fade_k=f, blur=(None, 1.5, 40., 11.), points=[((0, .4, ZN + 2.2), (1., .45, .12), 3.5 * warm)]), dict(area=area, sweep=(zp, 1.18, 0., 1.))
 
@@ -310,7 +313,7 @@ def shot7(st, t):
     if t > at('that3') - .1: c = lag(ks, t, at('feels'), .85); put(st, c, [('THAT', at('that3')), ('IT', at('it5')), ('FEELS', at('feels'))], 365, 104, t, depth=5.7, out=d + .12); put(st, c, [('LIKE', at('like2')), ("YOU'RE", at('youre2'))], 490, 116, t, depth=5.6, out=d + .12)
     if t > d - .09: c = lag(ks, t, d + .1, .9); put(st, c, [('DEAD', d)], 1330, 290, t, 'burnt', depth=5.4, deal=.0, wob=.2); q = c.at_px(495, 1330, 6.1); crumbs(st, q, t - d, 26, 2.6, 90, bake=1., size=.05); poof(st, c.at_px(495, 1330, 6.0), t - d, 1.1, 8, 8, .22, .3)
     if hv > 0: grab = np.array([.84, 1.03, .58]) + np.array([1.0, .75, .4]) + np.array([2.2, .6, 0]) * (1 - sm(d + .1, end, t)); C.hand(st, T(*(grab + (.22, .16, .12))) @ aim((-.78, -.42, -.08), (-.1, -.2, -1)) @ S(1.02), .30, .16, .4, left=True)
-    n = 1 - back; mx = lambda a, b: tuple(mixv(b, a, n)); W = O.WARM; f = white(st, cam, t, at('im') + .0, .12, .25)
+    n = 1 - back; mx = lambda a, b: tuple(mixv(b, a, n)); W = O.WARM; f = white(st, cam, t, at('im') + .0, .08, .22)
     return cam, dict(key_col=mx((.50, .60, 1.25), W['key_col']), sky=mx((.20, .23, .46), W['sky']), gnd=mx((.13, .08, .13), W['gnd']), rim_col=mx((.5, .5, 1.0), W['rim_col']), points=[((-.32, .72, 1.4), (1., .55, .18), 1.0 * n), ((.36, .72, 1.4), (1., .55, .18), 1.0 * n), ((0, 3.6, -1.2), (1., .6, .3), .7 * n)], vig=.55 + .4 * n, exp=1. + .12 * n, blur=(None, 1.1 + .0, 46., 12.), fade_k=f), dict(area=((0, 1.4, 0), 4.6))
 
 
