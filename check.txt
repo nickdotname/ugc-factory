@@ -1,0 +1,5 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+word starts, ElevenLabs minus transcriber: n 186, median +0.085 s, middle 80% +0.017..+0.227, worst 0.677
+eleven: Matthew George read 831 characters for 166 credits
+mind alice eleven (71.5, {'speed': 1.1, 'voice': 'am_michael'})
+after {'used': 3934, 'limit': 40000, 'days': 30.971895507927293} ledger 1938 0
