@@ -3980,6 +3980,76 @@
     "detail:proverbs"
    ],
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_artplay_999180.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "artplay",
+   "seed": 999180,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "the same painting, redrawn five times"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "nga:46654",
+    "opener": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:46654"
+   ],
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_artplay_458986.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "artplay",
+   "seed": 458986,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "play": "reveal",
+    "hook": "name this painting before it is clear"
+   },
+   "knobs": {
+    "play": "reveal",
+    "work": "nga:45867",
+    "opener": "sweep",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "nga:45867"
+   ],
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
