@@ -371,6 +371,25 @@
     "yellow",
     "pink"
    ]
+  },
+  "unsent_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4",
+    "him5"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
   }
  },
  "nightly": [
@@ -2899,6 +2918,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s09_unsent_him_834366.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "unsent_him",
+   "seed": 834366,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "caption": "how's the wrist",
+    "page": "him",
+    "t0": 191.4593,
+    "t1": 204.5593,
+    "hit": 7.636
+   },
+   "knobs": {
+    "script": "him3",
+    "look": "meadow",
+    "mode": "dark",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
@@ -3144,6 +3198,25 @@
     "yellow",
     "pink"
    ]
+  },
+  "unsent_him": {
+   "script": [
+    "him1",
+    "him2",
+    "him3",
+    "him4",
+    "him5"
+   ],
+   "look": [
+    "meadow",
+    "lagoon",
+    "reef",
+    "cobalt"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
   }
  },
  "odds": {
@@ -3220,6 +3293,12 @@
     "white": 3.0,
     "yellow": 2.0,
     "pink": 1.0
+   }
+  },
+  "unsent_him": {
+   "mode": {
+    "light": 1.0,
+    "dark": 1.0
    }
   }
  }
