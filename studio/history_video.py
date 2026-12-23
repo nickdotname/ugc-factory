@@ -135,7 +135,8 @@ def groups(words):
     out = []
     for w in words:
         t = w['w'].strip('".,…').upper(); big = w['w'].strip('".,?!:…').isupper() and len(w['w'].strip('".,?!:…')) > 1; g = out[-1] if out else None
-        if g and g['b'] == w['b'] and not g['stop'] and not big and not g['big'] and len(g['t']) + len(t) < 11 and g['n'] < 2 and w['t0'] - g['t1'] < .35: g['t'] += ' ' + t; g['t1'] = w['t1']; g['n'] += 1
+        if g and g['t'] == 'A': g['t'] += ' ' + t; g['t1'] = w['t1']; g['big'] = big
+        elif g and g['b'] == w['b'] and not g['stop'] and not big and not g['big'] and len(g['t']) + len(t) < 11 and g['n'] < 2 and w['t0'] - g['t1'] < .35: g['t'] += ' ' + t; g['t1'] = w['t1']; g['n'] += 1
         else: out.append(dict(t=t, t0=w['t0'], t1=w['t1'], b=w['b'], big=big, n=1, stop=False))
         out[-1]['stop'] = w['w'][-1] in '.,?!:…'
     for a, b in zip(out, out[1:]): a['t1'] = b['t0'] if b['t0'] - a['t1'] < .45 else a['t1'] + .2
@@ -165,7 +166,8 @@ def paste(img, card, cx, cy, s=1.0, rot=0.0):
 def finish(raw, i, plan, cards):
     """Bloom, a little warmth and corners, grain, the words and the credit over a raw picture (RGB) -> 1080 x 1920."""
     import cv2, numpy as np
-    x = cv2.resize(raw, (W, HT), interpolation=cv2.INTER_LANCZOS4).astype('f4'); sh = cv2.GaussianBlur(x, (0, 0), 1.6); x = np.clip(x + .55 * (x - sh), 0, 255); s = cv2.resize(x, (W // 6, HT // 6), interpolation=cv2.INTER_AREA); g = np.maximum(0, s - 188) * 1.5; g = cv2.GaussianBlur(g, (0, 0), 5) * .7 + cv2.GaussianBlur(g, (0, 0), 20) * .9; x = 255 - (255 - x) * (255 - np.clip(cv2.resize(g, (W, HT)), 0, 255)) / 255
+    x = cv2.resize(raw, (W, HT), interpolation=cv2.INTER_LANCZOS4).astype('f4'); sh = cv2.GaussianBlur(x, (0, 0), 1.6); x = np.clip(x + .55 * (x - sh), 0, 255); s = cv2.resize(x, (W // 6, HT // 6), interpolation=cv2.INTER_AREA); g = np.maximum(0, s - 205) * 1.4; g = cv2.GaussianBlur(g, (0, 0), 5) * .7 + cv2.GaussianBlur(g, (0, 0), 20) * .9; x = 255 - (255 - x) * (255 - np.clip(cv2.resize(g, (W, HT)), 0, 255)) / 255
+    l = x.mean(2, keepdims=True); x = np.clip(l + (x - l) * 1.16, 0, 255); x = x - 9 * np.sin(x / 255 * 2 * np.pi)
     yy, xx = np.mgrid[-1:1:HT * 1j, -1:1:W * 1j]; x *= (1 - .30 * np.clip(xx ** 2 * .55 + yy ** 2 * .6 - .25, 0, 1))[..., None]; r = np.random.default_rng(i); x += cv2.resize(r.normal(0, 3.2, (HT // 2, W // 2)).astype('f4'), (W, HT))[..., None]; t = i / FPS
     for g_, c in cards['words']:
         if g_['t0'] - .02 <= t < g_['t1']: k = min(1, (t - g_['t0'] + .04) / .13); s = .72 + .28 * (1 + 2.6 * (k - 1) ** 3 + 1.6 * (k - 1) ** 2); x = paste(x, c, W / 2, cards['y'], s * (1 + .05 * plan['kick'][min(i, plan['n'] - 1)]), g_['r'])

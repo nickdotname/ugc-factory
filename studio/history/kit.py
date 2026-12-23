@@ -133,10 +133,20 @@ class Geo:
 
 
 def put(mesh, M=None, name=None):
-    o = bpy.data.objects.new(name or mesh.name, mesh); bpy.context.scene.collection.objects.link(o)
+    o = bpy.data.objects.new(name or getattr(mesh, 'name', 'x'), mesh); bpy.context.scene.collection.objects.link(o)
     if M is not None: at(o, M)
     return o
 def at(o, M): o.matrix_world = Matrix(M.tolist())
+
+
+class Eye:
+    """An eyeball and its two lids turning inside a stretched space (Blender keeps the shear only through a parent)."""
+    def __init__(s, ball_, lids_=()):
+        s.e = put(None, name='eye'); s.o = [put(m) for m in (ball_, *lids_)]
+        for o in s.o: o.parent = s.e
+    def set(s, E, look=(0, 0), up=.4, low=-.6, slant=0.0):
+        at(s.e, E); ms = [R('z', look[0] * .5) @ R('x', -look[1] * .42), R('y', slant) @ R('x', -up), R('x', low)]
+        for o, m in zip(s.o, ms): o.matrix_basis = Matrix(m.tolist())
 
 
 class Dyn:
@@ -274,7 +284,7 @@ def helmet(metal, trim, plume=None, stripe='#efe3c4', cheeks=True, brim=.35):
     zz = 1 - (1 - low / .62) * t ** 1.35; rr = np.sqrt(np.maximum(0, 1 - np.clip(zz, -1, 1) ** 2)); v = np.stack([rr * np.cos(ph) * .69, rr * np.sin(ph) * .64, zz * .625], -1).reshape(-1, 3); g.add((v, grid_faces(m, n, True)[:, ::-1]), 'bronze', metal)
     e = v[-n:] * 1.012; g.add(tube(np.vstack([e, e[:2]]), .026, 8, cap=False), 'gold', trim)
     a = np.linspace(-.95, .95, 17); g.add(tube(np.stack([.43 * np.sin(a), -.60 * np.cos(a * .8), .41 + .10 * np.cos(a * 1.6)], 1), .02, 8), 'gold', trim)                       # the brow ridge
-    for q in np.linspace(-1.1, 1.1, 9): g.add((ball(.021, 10, 6)), 'gold', trim, T(.655 * math.sin(q), -.60 * math.cos(q), .345))
+    for q in np.linspace(-.78, .78, 7): g.add((ball(.021, 10, 6)), 'gold', trim, T(.655 * math.sin(q), -.60 * math.cos(q), .345))
     if cheeks:
         for sd in (-1, 1): g.add((lambda b: (b[0], b[1], b[2]))(rbox(.055, .20, .36, .05)), 'bronze', metal, T(sd * .612, -.14, -.13) @ R('z', sd * -.32) @ R('y', sd * .10)); g.add(ball(.034, 12, 8), 'gold', trim, T(sd * .655, -.15, -.02))
     if plume: g.merge(crest(plume, stripe), T(0, 0, .02))
@@ -308,12 +318,12 @@ def moustache(col, w=.17):
 
 def hair_cap(col, style='curls', low=-.1):
     g = Geo(); n = 0
-    v, f = ball(1, 36, 14, -.25, 1); keep = v * [HA[0] * 1.03, HA[1] * 1.04, HA[2] * 1.05]; keep[:, 1] += .035; keep[:, 2] = np.where(keep[:, 1] < -.05, np.maximum(keep[:, 2], .40 - .1 * np.abs(keep[:, 0])), keep[:, 2]); g.add((keep, f), 'hair', col)
+    v, f = ball(1, 36, 14, -.25, 1); keep = v * [HA[0] * 1.03, HA[1] * 1.04, HA[2] * 1.12]; keep[:, 1] += .035; keep[:, 2] = np.where(keep[:, 1] < -.05, np.maximum(keep[:, 2], .40 - .1 * np.abs(keep[:, 0])), keep[:, 2]); g.add((keep, f), 'hair', col)
     if style == 'curls':
-        for _ in range(260):
+        for _ in range(420):
             d = unit(RNG.normal(size=3)); 
             if d[2] < -.35 or (d[1] < -.25 and d[2] < .66) : continue
-            a = np.linspace(0, TAU * 1.2, 11); q = np.stack([.05 * np.cos(a) * (1 - a / 12), .05 * np.sin(a) * (1 - a / 12), .02 + a * .006], 1); g.add(tube(q, .024, 6), 'hair', col, T(*(d * HA * 1.05 + [0, .02, .01])) @ frame_to(d), jitter=.18)
+            a = np.linspace(0, TAU * 1.2, 11); q = np.stack([.068 * np.cos(a) * (1 - a / 12), .068 * np.sin(a) * (1 - a / 12), .02 + a * .006], 1); g.add(tube(q, .032, 6), 'hair', col, T(*(d * HA * [1.05, 1.05, 1.12] + [0, .02, .01])) @ frame_to(d), jitter=.18)
     elif style == 'long':
         rows = [(.60 * math.sin(a), -.50 * math.cos(a), .16, RNG.uniform(.62, .85)) for a in np.linspace(1.35, TAU - 1.35, 22)]; g.merge(locks(rows, col, .085, .8))
         for sd in (-1, 1):
@@ -399,8 +409,8 @@ class Toy:
         if k.get('jaw'):
             j = Geo(); [j.merge(q) for q in k['jaw']]; s.jaw = j.obj('jaw')
         s.torso = k['torso'].obj('torso'); lg = k.get('legs'); s.legs = [] if lg is None else [put(m, None) for m in [leg(sk, **lg).mesh('leg')] * 2]
-        s.eyes, s.lids = [], []; e = 'eye:' + k.get('eye', '#5a3416'); em = Geo().add(ball(1, 28, 20), e).mesh('eye'); lm = lids(1, np.array(sk) * [.97, .92, .9], k.get('brow', '#1d120c'))
-        for sd in (-1, 1): s.eyes.append(put(em)); s.lids.append([put(q) for q in lm])
+        s.eyes = []; e = 'eye:' + k.get('eye', '#5a3416'); em = Geo().add(ball(1, 28, 20), e).mesh('eye'); lm = lids(1, np.array(sk) * [.97, .92, .9], k.get('brow', '#1d120c'))
+        for sd in (-1, 1): s.eyes.append(Eye(em, lm))
         s.mouth = Dyn(lambda *a: mouth_parts(*a, s.lip), .3, .5, .3); s.brows = [Dyn(lambda u, t, sd=sd: brow_parts(sd, u, t, k.get('brow', '#1d120c'), k.get('browk', .034)), 0, 0) for sd in (-1, 1)]
         sl = k.get('sleeve') or ('skin', sk); s.arms = [Dyn(s._arm, *s.reach(sd, (sd * .6, -.2, .5))[:3]) for sd in (-1, 1)]; s.hm = {h: hand(h, sk).mesh('hand') for h in ('open', 'fist', 'point')}; s.hands = [put(s.hm['open']) for _ in (0, 1)]
         cf = Geo()
@@ -430,7 +440,7 @@ class Toy:
         if s.jaw: at(s.jaw, H @ T(0, 0, -.075 * op))
         for i, l in enumerate(s.legs): sd = (-1, 1)[i]; at(l, W @ T(sd * .175, 0, .45 + max(0, math.sin(step * TAU + i * math.pi)) * .10) @ R('x', .55 * math.sin(step * TAU + i * math.pi) if step else 0))
         for i, sd in enumerate((-1, 1)):
-            rad = np.array([.128, .085, .158]) * s.k.get('eyes', 1.0); c = np.array([sd * .222, surf(np.array(.222), np.array(.0)) + .030, .0]); E = H @ T(*c) @ R('z', sd * .20) @ S(*rad); at(s.eyes[i], E @ R('z', look[0] * .5) @ R('x', -look[1] * .42)); up = mix(-.72, .82, lid); at(s.lids[i][0], E @ R('y', -sd * slant * .5) @ R('x', -up)); at(s.lids[i][1], E @ R('x', mix(.86, .12, low)))
+            rad = np.array([.128, .085, .158]) * s.k.get('eyes', 1.0); c = np.array([sd * .222, surf(np.array(.222), np.array(.0)) + .030, .0]); E = H @ T(*c) @ R('z', sd * .20) @ S(*rad); s.eyes[i].set(E, look, mix(-.72, .86, lid), mix(.95, .22, low), -sd * slant * .5)
         for d in s.brows: d.set(brow, tilt_b); at(d.o, H)
         s.mouth.set(*mouth); at(s.mouth.o, H)
         for i, (sd, h, kind) in enumerate(((-1, L, hl), (1, R_, hr_))):
@@ -442,7 +452,7 @@ class Toy:
         if s.cape: s.cape.set(t, blow); at(s.cape.o, B)
 
     def show(s, on):
-        for o in [s.head, s.torso, s.mouth.o] + ([s.jaw] if s.jaw else []) + s.legs + s.eyes + sum(s.lids, []) + [d.o for d in s.brows] + [a.o for a in s.arms] + s.hands + s.cuffs + ([s.cape.o] if s.cape else []) + [o for h in s.held.values() for o, _ in h]: o.hide_render = not on
+        for o in [s.head, s.torso, s.mouth.o] + ([s.jaw] if s.jaw else []) + s.legs + sum([e.o for e in s.eyes], []) + [d.o for d in s.brows] + [a.o for a in s.arms] + s.hands + s.cuffs + ([s.cape.o] if s.cape else []) + [o for h in s.held.values() for o, _ in h]: o.hide_render = not on
 
 
 # ---- the crowd -----------------------------------------------------------------------------------------------------------

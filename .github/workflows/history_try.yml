@@ -43,7 +43,9 @@ jobs:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           CQ_ELEVEN_PAGES: history
           CQ_NEED_ELEVEN: "1"
-        run: CQ_KNOBS='{"story":"${{ steps.a.outputs.story }}"}' python studio/history_video.py studio/songs/${{ steps.a.outputs.song }} 1 X --plan plan
+        run: |                                     # stills do not need the voice: without it the words are timed by a guess, and nothing is bought for them
+          export CQ_KNOBS='{"story":"${{ steps.a.outputs.story }}"}'; S=""; [ "${{ steps.a.outputs.mode }}" = stills ] && S="--silent"
+          python studio/history_video.py studio/songs/${{ steps.a.outputs.song }} 1 X --plan plan $S
       - uses: actions/upload-artifact@v4
         with: {name: plan, path: plan, retention-days: 3}
   draw:
@@ -89,7 +91,7 @@ jobs:
         with: {pattern: "drawn-*", path: drawn, merge-multiple: true}
       - name: publish to history-out
         run: |
-          mkdir -p out; N=${{ needs.ask.outputs.story }}; cp plan/plan.json out/$N-plan.json; cp plan/sound.m4a out/$N-sound.m4a; cp drawn/*.jpg out/ 2>/dev/null || true
+          mkdir -p out; N=${{ needs.ask.outputs.story }}; cp plan/plan.json out/$N-plan.json; cp plan/sound.m4a out/$N-sound.m4a 2>/dev/null || true; cp drawn/*.jpg out/ 2>/dev/null || true
           if ls drawn/part*.mp4 >/dev/null 2>&1; then
             bash scripts/apt_install.sh ffmpeg; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
             CQ_KNOBS="{\"story\":\"$N\"}" python studio/history_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan

@@ -108,12 +108,15 @@ class Horse:
         for sd in (-1, 1): g.add(rbox(6.4, .26, .42, .06), 'wood', dark, T(0, sd * 1.72, .72))
         for sd in (-1, 1): g.add(tube(smooth([(-3.2, sd * .7, .72), (-4.6, sd * .75, .35), (-6.4, sd * .5, .12)], 6), .09, 8), 'hair', rope)
         s.g = g; s.body = g.obj('horse'); s.wheels = [(put(m), x, sd) for m in [record(.80, label, .13).mesh('wheel')] for x in (-2.2, 2.2) for sd in (-1, 1)]; s.sp = Speakers()
-        for sd in sides: s.sp.add(T(-.95, sd * 1.60, 4.82) @ R('x', -sd * math.pi / 2), .98).add(T(1.12, sd * 1.64, 4.86) @ R('x', -sd * math.pi / 2), .66)
-        s.sp.add(T(-2.86, 0, 4.60) @ R('y', -math.pi / 2), .98); s.H = H; e = Geo().add(ball(.155, 18, 12), 'glow:eyes', '#ffb53a'); s.eyes = [(put(m), H @ T(-.42, sd * .54, .20)) for m in [e.mesh('heye')] for sd in (-1, 1)]
+        for M, q in [(T(-.95, sd * 2.02, 4.80) @ R('x', -sd * math.pi / 2), 1.08) for sd in sides] + [(T(1.30, sd * 2.0, 4.84) @ R('x', -sd * math.pi / 2), .76) for sd in sides] + [(T(-3.14, 0, 4.42) @ R('y', -math.pi / 2), 1.16)]:
+            s.sp.add(M, q); b = Geo(); b.add(lathe(smooth([(q * .7, -1.1), (q * 1.10, -1.0), (q * 1.14, -.5), (q * 1.12, -.02)], 4), 48), 'wood', dark); t = np.linspace(0, TAU, 60); b.add(tube(np.stack([q * 1.16 * np.cos(t), q * 1.16 * np.sin(t), -.02 + 0 * t], 1), .045, 8, cap=False), 'glow:ring:3', '#ffa63a'); s.box = getattr(s, 'box', []) + [(b.obj('box'), M)]
+        s.H = H
+        e = Geo().add(ball(.155, 18, 12), 'glow:eyes', '#ffb53a'); s.eyes = [(put(m), H @ T(-.42, sd * .54, .20)) for m in [e.mesh('heye')] for sd in (-1, 1)]
         d = Geo(); planks(d, (-1.25, 0, 0), (1.25, 0, 0), .33, 3, .13, (0, 1, 0), wood); d.add(rbox(.14, 1.0, .20, .03), 'bronze', trim, T(-.8, 0, -.02)); d.add(rbox(.14, 1.0, .20, .03), 'bronze', trim, T(.8, 0, -.02)); s.door = d.obj('door')
 
     def frame(s, M=np.eye(4), kick=0.0, roll=0.0, hatch=0.0, eyes=.4):
-        at(s.body, M); s.sp.frame(kick, M); level('glow:eyes', 1.5 + eyes * 14)
+        at(s.body, M); s.sp.frame(kick, M); level('glow:eyes', .8 + eyes * 5); level('glow:ring:3', .5 + 5 * kick)
+        for o, m in s.box: at(o, M @ m)
         for o, x, sd in s.wheels: at(o, M @ T(x, sd * 1.98, .80) @ R('x', -sd * math.pi / 2) @ R('z', -sd * roll))
         for o, m in s.eyes: at(o, M @ m)
         at(s.door, M @ T(1.25, 0, s.zc - 1.66) @ R('y', -hatch * 1.95) @ T(-1.25, 0, 0))
@@ -167,7 +170,7 @@ class Fires:
     def __init__(s, spots, size=1.0, light=0, h=1.7, col='#ff8a2a'):
         b = Geo(); b.add(lathe(smooth([(.0, h - .30), (.32, h - .24), (.50, h), (.54, h + .04), (.46, h + .02), (0, h - .06)], 4), 32), 'bronze', '#c98b3e')
         for a in (0, TAU / 3, 2 * TAU / 3): b.add(tube(smooth([(.30 * math.cos(a), .30 * math.sin(a), h - .2), (.24 * math.cos(a), .24 * math.sin(a), h * .5), (.52 * math.cos(a), .52 * math.sin(a), 0)], 5), .05, 8), 'bronze', '#a8702e')
-        f = Geo(); f.add(lathe(smooth([(0, -.05), (.36, .08), (.30, .42), (.12, .80), (0, 1.12)], 5), 20), 'glow:flame:9', col); f.add(lathe(smooth([(0, 0), (.20, .08), (.15, .32), (0, .66)], 5), 16), 'glow:flamecore:22', '#ffe08a'); me, fm = b.mesh('bowl'), f.mesh('flame'); s.p = []
+        f = Geo(); f.add(lathe(smooth([(0, -.05), (.36, .08), (.30, .42), (.12, .80), (0, 1.12)], 5), 20), 'glow:flame:2.6', col); f.add(lathe(smooth([(0, 0), (.20, .08), (.15, .32), (0, .66)], 5), 16), 'glow:flamecore:5', '#ffe08a'); me, fm = b.mesh('bowl'), f.mesh('flame'); s.p = []
         for i, q in enumerate(spots):
             o = put(me); at(o, T(*q) @ S(size)); fl = [put(fm) for _ in range(3)]; l = lamp('POINT', (q[0], q[1], q[2] + (h + .7) * size), (0, 0, 0), '#ff9a48', light, .35) if light else None; s.p.append((q, fl, l, i)); 
         s.size, s.h, s.light = size, h, light
@@ -228,3 +231,20 @@ class Dust:
         for i, o in enumerate(s.o):
             o.hide_render = i >= len(ps)
             if i < len(ps): x, y, z, r = ps[i]; at(o, T(x, y, z) @ S(r, r, r * .8))
+
+
+def amphora(g, x, y, h=1.5, col='#b4512d', band='#1d1a1a', z=0.0, tilt=0.0):
+    """A painted jar; one in two has a cone in its belly."""
+    M = T(x, y, z) @ R('y', tilt) @ S(h); g.add(lathe(smooth([(.10, 0), (.14, .03), (.34, .45), (.36, .62), (.16, .84), (.13, .95), (.19, 1.0), (.15, 1.0), (.10, .95)], 5), 40), 'vinyl', col, M)
+    for z0, z1 in ((.40, .44), (.66, .70), (.52, .54)): q = lambda v: np.interp(v, [.03, .45, .62, .84], [.14, .34, .36, .16]) + .008; g.add(lathe([(q(z0), z0), (q((z0 + z1) / 2) + .002, (z0 + z1) / 2), (q(z1), z1)], 40), 'vinyl', band, M)
+    for sd in (-1, 1): g.add(tube(smooth([(sd * .14, 0, .92), (sd * .33, 0, .90), (sd * .36, 0, .74), (sd * .28, 0, .70)], 5), .028, 8), 'vinyl', band, M)
+    return g
+
+
+def crate(g, x, y, yaw=0.0, n=9, z=0.0):
+    """A wooden box of records."""
+    M = T(x, y, z) @ R('z', yaw)
+    for sd in (-1, 1):
+        for k in range(3): g.add(rbox(1.1, .06, .20, .02), 'wood', '#a9682f', M @ T(0, sd * .52, .14 + .23 * k), jitter=.2); g.add(rbox(.06, 1.1, .20, .02), 'wood', '#a9682f', M @ T(sd * .52, 0, .14 + .23 * k), jitter=.2)
+    for i in range(n): g.add(rbox(.95, .035, .95, .01), 'vinyl', ('#17808a', '#d8512c', '#f0c060', '#f3e6c8', '#26343a')[i % 5], M @ T(0, -.42 + .84 * i / n, .60) @ R('x', -.12), jitter=.1)
+    return g
