@@ -310,6 +310,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
     experiment: true
+    trial: {reader: [eleven]}  # 2026-12-22 Dylan: the ElevenLabs runner-up voice goes out as trial reels first (studio/cast.py)
     per_night: 4   # 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
     retire: {voice: ['off']}   # the story is the format: no silent trips
     dice: {acts: {one: 1, four: 0}}   # four (2026-12-21): four takes, the impossible thing on frame one. 0 until Dylan has seen the sample
@@ -329,6 +330,7 @@ targets:
   - campaign: psy_station     # studio/mind_video.py (2026-12-20): a captioned brain-science explainer told as a day with a clock
     style: mind               # (synesthesia, 3 days awake, lucid dreams, sleep paralysis, deja vu, flow, anaesthesia, schizophrenia,
     experiment: true          # panic; LSD and psilocybin as the `drug` kind), the duo in the sims look, every claim with its source chip.
+    trial: {reader: [eleven]}  # 2026-12-22 Dylan: the ElevenLabs runner-up voice goes out as trial reels first (studio/cast.py)
     per_night: 1              # Live 2026-12-20 (Dylan saw anim-try-out/mind/: "These are strong but let's do some w voiceovers to see what perform better"):
                               # knob voice on/off (Kokoro narrator am_michael, song -15 dB under it). One 70-88 s HyperFrames render (20-30 min).
                               # Vocals in (Dylan prefers vocal layers in new formats); the singer is muted only under the narration.
@@ -1122,6 +1124,7 @@ targets:
     # high quality enough"; on these samples: "very good ... more than ready to be posted to Instagram". Seven stories on
     # day one (SUBJECT story: none twice in a row while others are fresh); more are added to STORIES as they are written.
     trial_share: 0.5
+    trial: {reader: [eleven]}  # 2026-12-22 Dylan: the ElevenLabs runner-up voice goes out as trial reels first (studio/cast.py)
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video

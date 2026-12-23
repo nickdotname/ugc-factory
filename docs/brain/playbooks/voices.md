@@ -57,3 +57,11 @@ and the ledger. Never delete it.
 
 ## Try a page without switching it on
 `CQ_ELEVEN_PAGES=blox` in the job's environment (with the key, GITHUB_TOKEN and GITHUB_REPOSITORY).
+
+## Runner-ups on trial reels (2026-12-22)
+
+`trial=` in `studio/cast.py` holds a page's runner-up voices. While the page is not `live`, a video draws `reader: free | eleven`; an `eleven`
+video is always a trial reel (`trial: {reader: [eleven]}` in `studio/nightly.yaml`). A read that fails is recorded as `free`.
+Compare them with the page's free-voice **trials** (about 30% of its other videos), not with its regular posts: a trial starts from strangers.
+To finish: move the winner into `roles`, set `live=True`, drop `trial=` and the `trial:` line.
+The show cannot do this: the.loose.change posts through Buffer, which has no trial reels.
