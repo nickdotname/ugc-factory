@@ -1,5 +1,8 @@
 {
  "hair-of-the-dog": [
   {"key": "hair", "live": true, "t0": 39.74, "t1": 53.5, "last": "horsie", "what": "a rubber-hose cartoon of Dylan: his hair is the dog, a wrestled worm, 2030 glasses, a dande-lion, a wisdom tooth"}
+ ],
+ "fixation": [
+  {"key": "bakery", "live": false, "t0": 80.58, "t1": 92.40, "last": "dead", "engine": "bakery", "what": "a bakery in 3D: his heart is a loaf the baker tears, a snow globe of flour, the oven's teeth spell FEAR, KNUC KLES knead NEED into KNEAD into BREAD into HEAD, a pastry funeral, burnt DEAD"}
  ]
 }
