@@ -44,7 +44,11 @@
    "kind": [
     "arrows",
     "clocks",
-    "bars"
+    "bars",
+    "records",
+    "spin",
+    "moonwalk",
+    "nod"
    ],
    "field": [
     "wave",
@@ -62,7 +66,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "endcard": [
     "on",
@@ -3444,6 +3449,105 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01_oddone_960216.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "oddone",
+   "seed": 960216,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "G3"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "rows",
+    "palette": "forest",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s03_oddone_691488.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 691488,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "caption": "everyone nods yes one says no",
+    "answer": "G8"
+   },
+   "knobs": {
+    "kind": "nod",
+    "field": "swirl",
+    "palette": "arcade",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s08_oddone_396550.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "oddone",
+   "seed": 396550,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "caption": "one dylan turns the wrong way",
+    "answer": "G6"
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "wave",
+    "palette": "neon",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -3470,7 +3574,17 @@
     "persistent": 2.0,
     "end": 2.0,
     "both": 2.0,
-    "none": 1.0
+    "none": 1.0,
+    "tag": 7.0
+   },
+   "kind": {
+    "arrows": 2.0,
+    "clocks": 2.0,
+    "bars": 0.0,
+    "records": 2.0,
+    "spin": 2.0,
+    "moonwalk": 1.0,
+    "nod": 1.0
    }
   },
   "sides": {
@@ -3524,7 +3638,11 @@
    "kind": [
     "arrows",
     "clocks",
-    "bars"
+    "bars",
+    "records",
+    "spin",
+    "moonwalk",
+    "nod"
    ],
    "field": [
     "wave",
@@ -3542,7 +3660,8 @@
     "persistent",
     "end",
     "both",
-    "none"
+    "none",
+    "tag"
    ],
    "endcard": [
     "on",
