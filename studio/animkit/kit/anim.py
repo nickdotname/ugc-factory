@@ -97,7 +97,7 @@ def render(work, out):
     if out.exists():
         out.unlink()
     print(f'rendering {out.name} ...', flush=True)
-    r = hyperframes('render', work, '-o', out, '--fps', FPS, '-q', 'high', *(['-w', os.environ['CQ_WORKERS']] if os.environ.get('CQ_WORKERS') else []))      # CQ_WORKERS: how many Chromes, when auto is wrong for a page
+    r = hyperframes('render', work, '-o', out, '--fps', FPS, '-q', 'high')
     if not out.exists():
         sys.exit(f'render failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
     print('\n'.join(l.strip() for l in r.stdout.splitlines() if 'rendered in' in l))

@@ -34,9 +34,6 @@ earth-daylight:
 duel:
   - [us map, states, map of the united states, data visualization]
   - [united states map, every state, maps, data map]
-drops:
-  - [rivers, watershed, continental divide, geography]
-  - [river map, drainage basin, where rivers go, 3d map]
 fits:
   - [true size of countries, map projection, geography, world map]
   - [country size comparison, true size map, geography, maps]

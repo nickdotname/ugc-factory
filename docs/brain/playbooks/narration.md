@@ -5,30 +5,7 @@ Back to [[README]] · see [[styles]], [[accounts]], [[learning]], [[traps]].
 Only one account speaks: **@what.if.town** (`lowpoly_stories`, `studio/lowpoly_video.py`). The notes pages stay silent
 text over the song. The voice is `studio/voice.py`; the renderer calls it, the publisher appends the disclosure.
 
-## The storytellers (2026-12-22): read this first
-Dylan on Kokoro: "a little too robotic"; on Chatterbox reading the show: "this one is perfect". Since then the story pages
-(`blox`, `spirit`, and the voiced `tripintro` and `mind`) are read by **`studio/narrator.py`** (Chatterbox, MIT). Kokoro, below, is their fallback for
-a WHOLE story (a narrator never changes halfway) and still reads every other voiced style.
-
-- **Each script is read once.** The words never change from night to night, so a runner reads a script once and the reading
-  is kept in the repo: `studio/voices/bank/<pack>.ogg` (opus, ~6 KB a second) + `.json` (every paragraph's words with times, which take, how well it was
-  heard). Packs: `blox-<story>`, `spirit-<script>`, `trip-<plot>`, `mind-<topic>`. A night costs nothing extra. The key is the voice + the exact text: **change one word
-  and that paragraph is unread again.**
-- **A new or changed script:** `python studio/narrator.py --packs` lists what is unread. Read it on a runner (the
-  `story-voice-try` branch: put the pack names in `try_packs.txt`, push; results land in `anim-try-out/storyvoice/`), copy .ogg and .json
-  into `studio/voices/bank/`. **Two runners at most, one run at a time** (`max-parallel: 2`): on 2026-12-22 six of them made live posts late. Not done in time? With 1 to 12 unread scripts, `studio.yml` (what.if.town's and psychedelic.station's own runs only) installs Chatterbox in its own virtualenv and reads it live, at most
-  `CQ_NARRATOR_SECONDS` (1,500) a render; past that, Kokoro.
-- **What makes it sound told:** one voice's lines in a row are one paragraph, one breath (max 42 words); 2 to 4 takes (6 for a line of 1-3 words); the take kept is
-  the one a recogniser (faster-whisper small.en) hears right, near the voice's pace (narrator 3.7 words/s, spirits ~2.8), with the widest pitch swing. ~5-7 s of
-  work per second of speech per take on a runner.
-- **Voices** (`VOICES`): the narrator, and Red, is Chatterbox's stock voice. Everybody else is invented: `studio/voices/ref/*.flac` are averages of 2-3 of
-  Kokoro's stock voices, shifted in pitch (`REFS`, `--refs`). Never put a recording of a person there.
-- **Spirits:** four readers (deep, hush, reed, glass), one per script; the being changes the reading (`BEING_PITCH`, `SPIRIT_FX`: a black hole is three semitones down
-  and slower, a jellyfish wobbles). The trips keep their time-modulated inner voice (`moment_video.inner_fx`).
-- **Code:** `voice.perform(pack, lines, tmp)` = paragraphs with line and word times; `voice.clips()` = one clip a line; `voice.faster()`. `CQ_NARRATOR_OFF=1`
-  forces Kokoro (for a before/after).
-
-## How it works (Kokoro, the fallback)
+## How it works
 1. **Speech.** Kokoro-82M (Apache 2.0, runs on the CPU, no key) reads the story through `voice.speak(text, voice=
    voice.VOICES['lowpoly_stories'])` → `(wav, seconds, [(word, start, end)])`, 24 kHz mono. One fixed voice per
    account (`VOICES`, `af_heart`), so the page sounds like itself. Kokoro 0.9 stamps every token with start/end

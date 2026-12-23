@@ -93,11 +93,12 @@ def plan_plot(plot, length, dur, cd=17.0, speeds=PLOT_SPEEDS, max_dur=PLOT_MAX_D
             if not fits: start_max = max(11.0, limit - n)          # too long even so: it starts early, in the silence
             got, end = lay(pre, 0.0, start_max - PLOT_GAP, vp)
             at = max(min(t_pk, start_max), end + PLOT_GAP if got else 0.0)
-            pk = (peak, at, vk, length(peak, vk, at)); more, over = lay(post, at + pk[3], limit, vk)
-            score = (fits, len(got) + len(more))                   # what comes after the peak counts too: in a plot every line causes the next (2026-12-22)
-            if best is None or score > best[0]: best = (score, got + [pk] + more, over)
-            if fits and len(got) + len(more) == len(pre) + len(post): break
-        placed, free = best[1], best[2]
+            cand = (got, (peak, at, vk, length(peak, vk, at)))
+            score = (fits, len(got))
+            if best is None or score > best[0]: best = (score, cand)
+            if fits and len(got) == len(pre): break
+        placed = best[1][0] + [best[1][1]]; free = best[1][1][1] + best[1][1][3]
+        more, free = lay(post, free, limit, speeds[0]); placed += more
     if finals:
         floor = free + PLOT_GAP if placed else 0.0
 
@@ -118,12 +119,6 @@ def plan_plot(plot, length, dur, cd=17.0, speeds=PLOT_SPEEDS, max_dur=PLOT_MAX_D
     return placed, dur
 
 
-CAST = {'INNER': 'narrator', 'OUTER': 'narrator', 'AUNT': 'woman', 'MOM': 'woman', 'TEACHER': 'elder', 'DAD': 'elder'}      # 2026-12-22: the storytellers (studio/narrator.py); Kokoro is the fallback for a whole plot
-
-
-def lines_of(plot): return [(CAST.get(who, 'woman'), text) for _t, who, text in plot]
-
-
 def plot_voices(sp, tmp):
     """The trip's plot (specs.TRIP_PLOT): every line spoken in its voice, placed at its beat (OUTER half a second late,
     nothing overlapping), and the captions for muted viewing. The peak line and the comedown's lines (the twist) always
@@ -133,20 +128,14 @@ def plot_voices(sp, tmp):
     import voice
     plot = [tuple(b) for b in (sp.get('plot') or [])]
     cd = sp.get('comedown') or 17.0
-    said, bank = {}, {}
+    said = {}
     free = lambda who: VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
-    paid = voice.book('trip', [(who, text, free(who), PLOT_SPEEDS[0]) for _t, who, text in plot])
-    try:                                                                  # not bought: the storytellers' bank, then Kokoro
-        if paid or os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('ElevenLabs reads it' if paid else 'off')
-        bank = voice.clips('trip-%s' % sp.get('plotname'), lines_of(plot), tmp)
-    except Exception as exc: print('moment: no storytellers (%s)' % exc, file=sys.stderr)
-    sp['narrator'] = 'chatterbox' if bank else 'eleven' if paid else 'kokoro'
+    voice.book('trip', [(who, text, free(who), PLOT_SPEEDS[0]) for _t, who, text in plot])
 
     def say(k, speed):
         if (k, speed) not in said:
             t, who, text = plot[k]
-            if bank: said[(k, speed)] = voice.faster(bank[k], speed / PLOT_SPEEDS[0], os.path.join(tmp, 'p%02d_%s.wav' % (k, speed)))[:2]
-            else: said[(k, speed)] = voice.speak(text, voice=free(who), speed=speed)[:2]
+            said[(k, speed)] = voice.speak(text, voice=free(who), speed=speed)[:2]
         return said[(k, speed)]
 
     def length(k, speed, at):                     # the peak's INNER is tape-slowed (inner_fx: asetrate 23040 of 24000)
@@ -195,18 +184,18 @@ def main():
     talk = mode == 'trip' and K.pick('talk', ['on', 'on', 'on', 'off'], rng) == 'on'      # 2026-12-19: the place's people speak during the trip
     sp['dur'] = (22.5 if talk else round(max(11.0, min(15.0, t1 - t0)), 2)) if mode == 'trip' else round(max(9.0, min(12.0, t1 - t0)), 2)   # one scene is the whole video
     tmp = tempfile.mkdtemp(prefix='mo-'); intro = os.path.join(tmp, 'intro.mp4'); sp['out'] = intro
-    snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
     plotted = None
-    if talk and sp.get('plot') and K.pick('voice', ['on', 'off'], rng) == 'on' and not snap:
+    if talk and sp.get('plot') and K.pick('voice', ['on', 'off'], rng) == 'on':
         # 2026-12-19 (Dylan: "more plot and different voices"; Muse's Story Formats doc): the 5-beat trip, voiced, captioned
         try:
             plotted = plot_voices(sp, tmp); sp['subs'] = plotted[1]; sp['comedown'] = 17.0
         except Exception as exc:
             print('moment: no plot voices (%s)' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'; plotted = None
     if talk and not plotted: sp['dur'] = round(max(13.0, min(15.0, t1 - t0)), 2)
+    snap = sys.argv[sys.argv.index('--frames') + 1] if '--frames' in sys.argv else None       # stills (no voice needed): auto = the middle of every shot
     if snap and talk and sp.get('plot') and not plotted:                                       # a trip's timing without a narrator: ~0.4 s a word
         placed, sp['dur'] = plan_plot([tuple(x) for x in sp['plot']], lambda k, v, at: .4 * len(sp['plot'][k][2].split()) + .2, 22.5)
-        sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; sp['comedown'] = 17.0; plotted = ([], sp['subs'])
+        sp['subs'] = [dict(t0=round(at, 2), t1=round(at + max(1, n), 2), who=sp['plot'][k][1], text=sp['plot'][k][2]) for k, at, _v, n in placed]; plotted = ([], sp['subs'])
     acts = takes(sp['place'], K.pick('second', list(SECOND[sp['place']]), random.Random(seed * 7 + 3)), sp['dur'], rng=random.Random(seed)) if plotted and K.pick('acts', ['one', 'four'], random.Random(seed * 11 + 5)) == 'four' else None
     sj = os.path.join(tmp, 'intro.json')
     with open(sj, 'w') as fh: json.dump(sp, fh, ensure_ascii=False)
@@ -232,16 +221,13 @@ def main():
         if snap: print('snaps in', snaps); return
         with open(os.path.join(tmp, 'parts.txt'), 'w') as fh: fh.write(''.join("file '%s'\n" % p for p in parts))
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', os.path.join(tmp, 'parts.txt'), '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', intro], capture_output=True, text=True)
-    elif snap:                                                       # one take: until 2026-12-23 --frames was ignored here and the whole video was rendered
-        ts = ','.join('%.2f' % x for x in ([.05, 1.5, 3.0] + [q['t0'] + .5 for q in (sp.get('subs') or [])[1:]])) if snap == 'auto' else snap
-        r = subprocess.run([sys.executable, build, sj, '--snap', ts], env=env, capture_output=True, text=True); print('snaps in', sj[:-5] + '.snaps' if os.path.isdir(sj[:-5] + '.snaps') else r.stdout[-800:] + r.stderr[-800:]); return
     else: r = subprocess.run([sys.executable, build, sj], env=env, capture_output=True, text=True)
     if not os.path.exists(intro): sys.exit('moment scene failed:\n' + r.stdout[-2000:] + r.stderr[-2000:])
     if True:
         # one scene. trip: the song muffled (through a wall) until the hit lands at 1.75 s, then in full. memory: the song throughout
         cd = sp.get('comedown') or 17.0
         if acts: af = "lowpass=f=900:enable='gte(t,%.2f)',volume=0.6:enable='gte(t,%.2f)',afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.6" % (cd - .1, cd - .1, dur(intro) - 0.6)      # the comedown: the song goes back behind the wall
-        else: af = ("lowpass=f=420:enable='lt(t,{0})',volume=0.45:enable='lt(t,{0})',".format(.45 if plotted else 1.75) if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
+        else: af = ("lowpass=f=420:enable='lt(t,1.75)',volume=0.45:enable='lt(t,1.75)'," if mode == 'trip' else "") + "afade=t=in:d=0.3,afade=t=out:st=%.2f:d=0.6" % (dur(intro) - 0.6)
         song_wav = os.path.join(tmp, 'song.wav')
         r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % dur(intro), '-i', os.path.join(song_dir, 'master.ogg'), '-af', af, song_wav], capture_output=True, text=True)
         if r.returncode: sys.exit('song clip failed: ' + r.stderr[-800:])

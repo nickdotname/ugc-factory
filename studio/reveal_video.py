@@ -36,7 +36,6 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
-import loopend
 import credit as _credit
 import polish as _polish
 
@@ -377,7 +376,7 @@ class Video:
         if i >= self.n - tail:                                                 # fade into frame 0, so the reel loops
             if self._first is None: self._first = self.draw(0).astype(np.float32)
             a = (i - (self.n - tail) + 1) / (tail + 1)
-            o = loopend.turn(o, self._first, a)
+            o = (o.astype(np.float32) * (1 - a) + self._first * a).astype(np.uint8)
         return o
 
     def render(self, out):

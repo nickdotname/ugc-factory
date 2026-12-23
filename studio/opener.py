@@ -37,7 +37,7 @@ Kinds (the shared drawing; a style picks which of them it offers and with what w
   progress  "corrupting... NN%" with a bar to 100% by 0.9 s, the picture breaking up in 16 px blocks as it fills
   print     the picture printed top to bottom like a terminal, 55% shown on frame 0, whole by frame 10
   sweep     a soft diagonal light glint crossing the frame in 0.6 s
-A renderer can also have a native opener the shared code does not draw (tinycode's `live` and `fast`): it asks for the knob the
+A renderer can also have a native opener the shared code does not draw (tinycode's `peek` and `fast`): it asks for the knob the
 same way (Opener(...).kind) and draws that kind itself; __call__ leaves kinds it does not know alone.
 
 Not wired yet, because other work had those files open on 2026-12-02 (ideas in docs/brain/research/openers.md):
@@ -56,7 +56,7 @@ TEXT_STYLES = ('notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college')
 
 # Each style's openers ('none' is the control and always first). Two or three of its own, chosen for its format.
 MENU = {
-    'tinycode': ['none', 'live', 'fast'],         # native, all over a running picture since 2026-12-22 (`peek`, the picture shown and taken away, is gone): the program whole on frame 0; typed in over 1.5 s; over 0.6 s
+    'tinycode': ['none', 'peek', 'fast', 'live'],  # live (2026-12-21) = the picture running from frame 0 under the typing; native: peek = the finished picture first, then the typing; fast = typed in 0.6 s
     'physics':  ['none', 'typed', 'punch'],       # the run command for this scene typed in
     'fluid':    ['none', 'typed', 'punch'],       # "$ solve navier-stokes --shape guitar"
     'stopit':   ['none', 'count', 'punch'],       # 3-2-1 before the thing flies at the line

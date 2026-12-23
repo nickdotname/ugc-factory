@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:09:19.507792Z",
+  "generated_at": "2026-12-23T09:34:47.044482Z",
   "items": [
     {
       "id": "f0b623b9-a471-4353-bfec-434485c98b4a",
@@ -36,20 +36,10 @@
       "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: cover scene=lighthouse is retired in studio/nightly.yaml",
-          "scheduled_for": null
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "cancelled",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -89,20 +79,10 @@
       "first_comment": "song: Subway Maintenance by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4686f58e-3477-442d-a39e-ba183789b2ca",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T12:05:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

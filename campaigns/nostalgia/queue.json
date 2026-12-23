@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:09:53.703588Z",
+  "generated_at": "2026-12-23T09:35:10.286952Z",
   "items": [
     {
       "id": "832ef62a-3252-4fed-abc8-eab8ef72c3d2",
@@ -36,20 +36,10 @@
       "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-22c8f4e1-206f-4503-ba0b-3e6c170118c2",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T15:17:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -89,20 +79,10 @@
       "first_comment": "music: Notta Problem · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a34b7a81-76d1-4ea6-99f7-2ee99cec896f",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T18:02:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -142,17 +122,7 @@
       "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -195,17 +165,7 @@
       "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 14000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",

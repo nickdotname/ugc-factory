@@ -28,7 +28,6 @@ for p in (HERE, os.path.join(HERE, 'mathviz'), os.path.join(HERE, 'csviz')): sys
 import knobs as K
 import beat as audio
 import core
-import loopend
 from core import W, H, FPS, C
 import fight_sim as S
 
@@ -266,7 +265,7 @@ class Fight:
         tail = self.nf - i
         if tail <= 9:                                                       # fade into frame 0: the replay loops
             if not hasattr(self, '_f0'): self._f0 = self.picture(0).astype(np.float32)
-            a = (10 - tail) / 10.0; out = loopend.turn(out, self._f0, a)
+            a = (10 - tail) / 10.0; out = (out.astype(np.float32) * (1 - a) + self._f0 * a).astype(np.uint8)
         return out
 
     # ---- output ---------------------------------------------------------------------------------------------------

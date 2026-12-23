@@ -456,18 +456,14 @@ function bubble(icon = 'flame') { const d = el('bubble', `<svg viewBox="0 0 232 
 const TK = SPEC.take || null;
 // a sky for the takes: the flat background colour came out of the grade as plain grey behind every low shot
 const TKSKY = TK && paint(8, 512, (g, w, h) => { const G = g.createLinearGradient(0, 0, 0, h); (TK.calm ? ['#0e1840', '#23407c', '#6a7fb8'] : ['#1a0850', '#8a1f9a', '#ff7a5a']).forEach((c, k) => G.addColorStop(k / 2, c)); g.fillStyle = G; g.fillRect(0, 0, w, h); });
-// 2026-12-22: in a plotted trip the first line is about the impossible thing, so it happens while the line is said (it came at 3.1 s, after it)
-const PLOT = !TK && SPEC.comedown && (SPEC.subs || []).length ? SPEC.plotname || 'plot' : '';
-const T1 = PLOT ? .45 : 1.75, T2 = 4.6, T3 = TK ? (TK.t3 || 99) : 7.4, T4 = T3 + (TK ? 1.3 : 2.2), TE = PLOT ? 1.0 : 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
+const T1 = 1.75, T2 = 4.6, T3 = TK ? (TK.t3 || 99) : 7.4, T4 = T3 + (TK ? 1.3 : 2.2), TE = 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
 // 2026-12-19: the plotted trip (moment_video plot_voices) comes down at SPEC.comedown and shows its lines as captions
-// a sky behind a plot's rooms (2026-12-23): the last shot of `eulogy`, its payoff, was grandma against flat grey
-const PLOTSKY = PLOT && paint(8, 512, (g, w, h) => { const G = g.createLinearGradient(0, 0, 0, h); ['#16235c', '#5a5fb0', '#f0a08a'].forEach((c, k) => G.addColorStop(k / 2, c)); g.fillStyle = G; g.fillRect(0, 0, w, h); });
-const CD = TK ? 0 : SPEC.comedown || 0, comedown = (t) => !CD ? 1 : PLOT ? 1 - smooth(CD - 1.0, CD + .3, t) : 1 - smooth(CD, CD + 1.8, t);      // in a plot the room is back when somebody speaks in it
+const CD = TK ? 0 : SPEC.comedown || 0, comedown = (t) => CD ? 1 - smooth(CD, CD + 1.8, t) : 1;
 const subEl = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:70px;right:70px;top:1470px;text-align:center;font:600 54px/1.22 Poppins,sans-serif;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.7);opacity:0'; document.getElementById('root').appendChild(d); return d; })();
 function subsAt(t) { const s_ = (SPEC.subs || []).find((x) => t >= x.t0 && t < x.t1 + .25); if (!s_) { subEl.style.opacity = 0; return; }
   const inner = s_.who === 'INNER', who = inner || s_.who === 'OUTER' ? '' : '<span style="color:#ffd84a;font-size:40px;letter-spacing:.08em">' + s_.who + '</span><br>';
   subEl.innerHTML = who + (inner ? '<i style="color:#e8e0ff">' : '') + s_.text + (inner ? '</i>' : ''); subEl.style.opacity = Math.min(1, (t - s_.t0) / .12, (s_.t1 + .25 - t) / .2).toFixed(2); }
-const CD0 = SPEC.comedown || 17, PAPER = SPEC.wallpaper;
+const PAPER = SPEC.wallpaper;
 const X0 = -5.3, XM = -1.9, X1 = 1.6, Z0 = -4.3, ZB = -1.5, Z1 = 1.95;
 const before = new Set(scene.children);
 const PLACE = SPEC.place || 'home';
@@ -524,19 +520,15 @@ const house = scene.children.filter((o) => !before.has(o) && !o.isLight);   // t
 house.forEach((o) => { o.userData.p0 = o.position.clone(); o.userData.r0 = o.rotation.clone(); o.userData.s0 = o.scale.clone(); });
 
 // people in the room (they stay out of the flying-apart: they float instead)
-const NPC = [], ME = () => ({ santa: { shirt: '#c8302a', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'santa' }, elf: { shirt: '#2f8ee6', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'elf' } }[SPEC.duo] || { shirt: SPEC.shirt });      // ME: somebody who is him
+const NPC = [];
 function npc(o, pos, yaw, role) { const n = makeSim(o); n.root.userData.npc = 1; NPC.push({ n, pos, yaw, role, k: NPC.length }); return n; }
 if (PLACE === 'funeral') { npc({ shirt: '#222228', jeans: '#2a2a30' }, [-5.6, 0, 1.45], .5, 'mourn'); npc({ shirt: '#1e1e24', jeans: '#26262c', hair: '#2a1a10' }, [-1.4, 0, 1.45], -.4, 'mourn'); npc({ shirt: '#2a2a2e', jeans: '#2a2a30', hair: '#c8c0b0' }, [-1.9, 0, -.3], -.9, 'mourn'); npc({ shirt: '#b8a0c8', jeans: '#6a5a7a', hair: '#eeeeee', skin: '#e8c0a8' }, [-2.45, .62, -1.25], 0, 'gran'); }
-if (PLACE === 'classroom') { npc({ shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, [-3.3, 0, -1.5], 0, 'teacher'); npc(PLOT === 'attendance' ? ME() : { shirt: '#c84a3a' }, [-5.9, 0, .95], Math.PI, 'kid'); npc({ shirt: '#3a8a5a', hair: '#1a1a1a' }, [-1.6, 0, .95], Math.PI, 'kid'); }
-if (PLACE === 'dinner') { npc({ shirt: '#8a3a4a', hair: '#3a2a1a' }, [-4.8, 0, -.9], Math.PI / 2, 'fam'); npc({ shirt: '#3a5a8a', hair: '#8a8a8a' }, [-1.8, 0, -.9], -Math.PI / 2, 'fam'); npc(PLOT === 'selfmodel' ? ME() : { shirt: '#d8a040', hair: '#6a3a1a' }, [-3.3, 0, -1.9], 0, 'fam'); }
-if (PLOT === 'haunted') npc({ shirt: '#5a7a4a', jeans: '#4a4a5a', hair: '#8a5a2a' }, [-4.75, 0, .4], Math.PI / 2, 'tenant');
-const SAYS = { funeral: { AUNT: 2 }, classroom: { TEACHER: 0 }, dinner: { MOM: 0, DAD: 1 }, home: {} }[PLACE]; for (const [w, k] of Object.entries(SAYS)) if (NPC[k]) NPC[k].says = w;      // who speaks the plot's lines
+if (PLACE === 'classroom') { npc({ shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, [-3.3, 0, -1.5], 0, 'teacher'); npc({ shirt: '#c84a3a' }, [-5.9, 0, .95], Math.PI, 'kid'); npc({ shirt: '#3a8a5a', hair: '#1a1a1a' }, [-1.6, 0, .95], Math.PI, 'kid'); }
+if (PLACE === 'dinner') { npc({ shirt: '#8a3a4a', hair: '#3a2a1a' }, [-4.8, 0, -.9], Math.PI / 2, 'fam'); npc({ shirt: '#3a5a8a', hair: '#8a8a8a' }, [-1.8, 0, -.9], -Math.PI / 2, 'fam'); npc({ shirt: '#d8a040', hair: '#6a3a1a' }, [-3.3, 0, -1.9], 0, 'fam'); }
 const LOOKED = { funeral: { shirt: '#b8a0c8', jeans: '#6a5a7a', hair: '#eeeeee', skin: '#e8c0a8' }, classroom: { shirt: '#5a6a8a', jeans: '#3a3a4a', hair: '#5a3a2a' }, dinner: { shirt: '#8a3a4a', hair: '#3a2a1a' } };
 const DUO = { santa: { shirt: '#c8302a', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'santa' }, elf: { shirt: '#2f8ee6', trim: '#f2f0ea', jeans: '#3c4a66', hat: 'elf' } };   // studio/duo.py
 const sim = makeSim(DUO[SPEC.duo] || { shirt: SPEC.shirt }), gem = crystal(scene, .9), ringG = footRing(), feet = blob(scene, .8, .62, 0, 0, .55, .016); gem.g.visible = false;
 if (TK && TK.guest) npc(LOOKED[TK.guest] || DUO[SPEC.duo] || { shirt: SPEC.shirt }, [-4.75, .55, -.5], .7, 'guest');
-// `gone`: she is waving a child's drawing of a horse
-let sheet = null; if (PLOT === 'gone') { const g_ = NPC.find((x) => x.role === 'gran'); sheet = add(scene, new THREE.PlaneGeometry(.4, .5), new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, map: paint(160, 200, (g, w, h) => { g.fillStyle = '#fbf8ee'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a4a2a'; g.lineWidth = 7; g.lineCap = 'round'; const L = (...q) => { g.beginPath(); g.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 2) g.lineTo(q[i], q[i + 1]); g.stroke(); }; g.beginPath(); g.ellipse(78, 108, 40, 22, 0, 0, 7); g.stroke(); L(48, 124, 44, 164); L(66, 130, 66, 168); L(92, 130, 94, 168); L(110, 122, 116, 162); L(108, 96, 128, 62); g.beginPath(); g.ellipse(134, 56, 16, 11, .4, 0, 7); g.stroke(); L(40, 104, 22, 128); g.strokeStyle = '#e0a020'; g.beginPath(); g.arc(28, 28, 14, 0, 7); g.stroke(); }) }), 0, 0, 0, { cast: false }); sheet.userData.g = g_; }
 let giant = null; if (TK && TK.giant) { giant = makeSim(LOOKED[PLACE] || DUO[SPEC.duo] || { shirt: SPEC.shirt }); giant.root.scale.setScalar(6.4); }
 const SPOT = PLACE === 'dinner' ? [-3.3, 0, .15] : [-3.3, 0, .35], YAW = .35, BASE = { ...STAND, pos: SPOT, yaw: YAW };
 
@@ -641,14 +633,9 @@ function act(t) {   // a hand up to his mouth, a long breath in, then he looks u
 const panelUI = needPanel(SPEC.needs), box1 = notice(SPEC.lines, 'flame');
 // ---- edited coverage before the breakthrough: hard cuts between shots (SPEC.shots, one per beat of the story:
 // setup 0-T1, onset T1-TE, the absurd moment from his eyes TE-TE+1.5, his reaction to T3), each with a slow move
-// A plotted trip is cut by its lines: the room; the thing as it happens; his face; then whoever speaks, and what the last line is about
-const CUTS = !PLOT ? null : (() => { const out = [[0, (SPEC.shots || [])[0] === 'low' ? 'low' : 'wide'], [TE - .15, 'thing'], [2.55, 'face']], subs = SPEC.subs, end = subs[subs.length - 1]; let n = 0;
-  for (const s of subs) { if (s.t0 < 3 || (s.t0 > T3 && s.t0 < CD0)) continue; const by = NPC.findIndex((x) => x.says === s.who);
-    out.push([s === subs.find((x) => x.t0 >= CD0) ? CD0 : s.t0 - .1, by >= 0 ? 'talk' + by : s === end ? (PLOT === 'grace' ? 'low' : (/funeral|classroom/.test(PLACE) && SPEC.after === 'still') || PLOT === 'replay' ? 'pews' : SPEC.after === 'still' || PLOT === 'selfmodel' ? 'over' : PLOT === 'haunted' ? 'thing' : 'face') : s.who === 'OUTER' ? 'face' : PLACE !== 'home' ? ['pov', 'dutch'][n++ % 2] : /lamp|haunted/.test(PLOT) ? ['thing', 'dutch'][n++ % 2] : ['low', 'dutch'][n++ % 2]]); }
-  return out; })();
-const SHOTS = TK ? TK.cuts.map((c) => c[1]) : CUTS ? CUTS.map((c) => c[1]) : SPEC.shots || null, TS = TK ? [...TK.cuts.map((c) => c[0] + TK.inner), TK.inner + DUR] : CUTS ? [...CUTS.map((c) => c[0]), DUR] : [0, T1, TE, TE + 1.5, T3 + 1];
+const SHOTS = TK ? TK.cuts.map((c) => c[1]) : SPEC.shots || null, TS = TK ? [...TK.cuts.map((c) => c[0] + TK.inner), TK.inner + DUR] : [0, T1, TE, TE + 1.5, T3 + 1];
 function focusPt() {
-  const who = (PLOT === 'attendance' ? NPC[1] : null) || NPC.find((x) => x.role === 'gran' || x.role === 'teacher' || x.role === 'tenant') || NPC.filter((x) => x.role === 'fam')[2];
+  const who = NPC.find((x) => x.role === 'gran' || x.role === 'teacher') || NPC.filter((x) => x.role === 'fam')[2];
   if (who) return who.n.top(-.35);
   if (lavaG) return lavaG.localToWorld(new THREE.Vector3(0, .75, 0));
   return new THREE.Vector3(SPOT[0], 1, SPOT[2] - 2);
@@ -670,15 +657,6 @@ function shotCam(t, on) {
     camera.position.copy(hd).addScaledVector(fw, .2).addScaledVector(dir, .1); camera.fov = lerp(48, 34, u); camera.updateProjectionMatrix();
     camera.lookAt(f.x + .03 * Math.sin(t * 5), f.y + .03 * Math.cos(t * 4), f.z); camera.rotateZ(.04 * Math.sin(t * 3)); camera.updateMatrixWorld(); return;
   }
-  if (name === 'thing' || /^talk/.test(name)) {      // the thing itself, from the front; or whoever is speaking, a little to the side
-    const x = name === 'thing' ? (PLOT === 'attendance' ? NPC[1] : NPC.find((q) => /gran|teacher|tenant/.test(q.role)) || (PLOT === 'prediction' ? NPC[0] : PLOT === 'selfmodel' ? NPC[2] : null)) : NPC[+name.slice(4)];
-    if (x) { const h = x.n.top(-.2), a = x.role === 'tenant' ? .62 : (x.role === 'teacher' ? 0 : x.yaw) + (x.role === 'gran' ? .25 : x.role === 'kid' ? .5 : .35), d = /gran|teacher|tenant/.test(x.role) ? lerp(2.5, 2.1, u) : x.role === 'mourn' ? lerp(1.15, 1.05, u) : lerp(1.6, 1.4, u);
-      camera.position.set(h.x + Math.sin(a) * d, h.y + .08, h.z + Math.cos(a) * d); camera.fov = x.role === 'mourn' ? 46 : 42; camera.updateProjectionMatrix(); camera.lookAt(h.x, h.y - (x.role === 'gran' ? .3 : .08), h.z); camera.rotateZ(.05 * Math.sin(t * 1.3)); camera.updateMatrixWorld(); return; }
-    if (PLACE === 'dinner') gameCam({ target: [-3.3, 1.15, -1.0], az: -8 + 8 * u, pitch: 16, zoom: lerp(420, 470, u), shake: sh });      // the table, all three heads and the roast
-    else if (PLOT === 'lamp') { const f = lavaG.localToWorld(new THREE.Vector3(0, .75, 0)); camera.position.set(f.x + .35, f.y + .15, f.z + lerp(1.7, 1.3, u)); camera.fov = 42; camera.updateProjectionMatrix(); camera.lookAt(f.x, f.y, f.z); camera.updateMatrixWorld(); }
-    else gameCam({ target: [SPOT[0], 1.1, SPOT[2] - .3], az: Y - 34 + 10 * u, pitch: 9, zoom: lerp(300, 350, u), shake: sh });
-    return;
-  }
   if (name === 'npc' || name === 'guest' || name === 'giantface') {        // close on the person it is happening to
     const g = name === 'giantface' ? giant : ((name === 'guest' ? NPC.find((x) => x.role === 'guest') : NPC.find((x) => x.role === 'gran' || x.role === 'teacher') || NPC[0]) || { n: sim }).n, z = name === 'giantface' ? 6.4 : 1, h = g.top(-.2 * z);
     camera.position.set(h.x + .45 * z, h.y - (name === 'giantface' ? .5 * z : .1), h.z + lerp(1.75, 1.45, u) * z); camera.fov = 42; camera.updateProjectionMatrix(); camera.lookAt(h.x, h.y - .1 * z, h.z); camera.rotateZ(.1 * Math.sin(t * 1.3)); camera.updateMatrixWorld(); return;
@@ -687,10 +665,6 @@ function shotCam(t, on) {
     if (name === 'giant') { camera.position.set(SPOT[0] + .5 - .3 * u, .55, SPOT[2] + lerp(5.0, 4.4, u)); camera.fov = 58; camera.updateProjectionMatrix(); camera.lookAt(SPOT[0] - .1, 2.75, SPOT[2] - 2); }
     else { camera.position.set(SPOT[0] - 3.6, 7.4 - .5 * u, SPOT[2] + 6.6); camera.fov = 46; camera.updateProjectionMatrix(); camera.lookAt(SPOT[0], 1.7, SPOT[2] - 1.2); }
     camera.updateMatrixWorld(); return;
-  }
-  if (name === 'pews') {     // from the back row, low: she is up there, and every head in the room has turned to her
-    if (PLACE === 'classroom') { camera.position.set(-.9 - .25 * u, 1.5, lerp(4.3, 4.0, u)); camera.fov = 64; camera.updateProjectionMatrix(); camera.lookAt(-3.05, 1.65, -1); camera.updateMatrixWorld(); return; }      // from the side: him, the teacher in the air, and somebody else at a desk
-    camera.position.set(SPOT[0] - .55 + .35 * u, 1.05, SPOT[2] + lerp(4.5, 3.9, u)); camera.fov = 64; camera.updateProjectionMatrix(); camera.lookAt(SPOT[0] + .3, 1.65, SPOT[2] - 1.2); camera.updateMatrixWorld(); return;
   }
   const S = { wide: [1.0, Y - 50, 40, 230, 260], low: [1.35, Y - 30, 5, 330, 400], top: [.9, Y - 20, 72, 230, 270],
     dutch: [1.3, Y - 75, 14, 420, 520] }[name] || [1.0, -22, 40, 240, 300];
@@ -707,24 +681,19 @@ function update(t) {
     o.rotation.set(o.userData.r0.x + br * 3 * hash2(k, 2, 3), o.userData.r0.y + br * 4 * hash2(k, 3, 4), o.userData.r0.z); o.visible = br < .98; });
   if (lavaM) { lavaM.color.setHSL((t * .35) % 1, 1, .55); lavaH.scale.setScalar(1.1 + .4 * on * Math.sin(t * 3)); lavaL.color.setHSL((t * .2) % 1, .8, .7); }
   // the absurd moment (TE) and the people
-  const last = PLOT ? SPEC.subs[SPEC.subs.length - 1] : null;
-  const ev = TK && TK.calm ? 0 : smooth(TE, TE + .8, t) * (PLOT && SPEC.after !== 'still' ? comedown(t) : 1) + (PLOT === 'replay' ? smooth(last.t0 + .2, last.t0 + 1, t) : 0);      // over and nobody saw it, or still going on; `replay`: here she comes again
-  const says = PLOT ? (SPEC.subs.find((x) => t >= x.t0 && t < x.t1) || {}).who : null, floats = !/attendance/.test(PLOT), spins = !PLOT || PLOT === 'gravy';
+  const ev = TK && TK.calm ? 0 : smooth(TE, TE + .8, t);
   if (casketLid) casketLid.rotation.x = -1.9 * ev;
-  PROPS.forEach((o, k) => { if (!o.userData.p0x) { o.userData.p0x = o.position.x; o.userData.p0y = o.position.y; o.userData.p0z = o.position.z; } const f = /gravy|prediction|selfmodel/.test(PLOT) ? 0 : ev * (1 - br); o.position.y = o.userData.p0y + f * (.6 + .3 * Math.sin(t * 2 + k)); o.rotation.set(f * .4 * Math.sin(t + k), f * t * (PLACE === 'dinner' ? 3 : .6), f * .3 * Math.cos(t * 1.3 + k)); if (PLACE === 'dinner') o.scale.setScalar(1 + 1.2 * f); });
+  PROPS.forEach((o, k) => { if (!o.userData.p0x) { o.userData.p0x = o.position.x; o.userData.p0y = o.position.y; o.userData.p0z = o.position.z; } const f = ev * (1 - br); o.position.y = o.userData.p0y + f * (.6 + .3 * Math.sin(t * 2 + k)); o.rotation.set(f * .4 * Math.sin(t + k), f * t * (PLACE === 'dinner' ? 3 : .6), f * .3 * Math.cos(t * 1.3 + k)); if (PLACE === 'dinner') o.scale.setScalar(1 + 1.2 * f); });
   NPC.forEach(({ n, pos, yaw, role, k }) => {
     const idle = Math.sin(t * 2 + k) * .02, P = { ...STAND, pos: [...pos], yaw, spine: [.04, 0, idle], head: [.05, .2 * Math.sin(t * .7 + k), 0], handL: [.26, .96, .1], handR: [-.26, .96, .1], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .7, curlR: .7 };
-    if (role === 'mourn') { P.spine = [.25, 0, idle]; P.head = [.35, 0, 0]; if (ev > 0 && !PLOT) P.head = [-.2, -.6 * ev, 0]; if (says && SAYS[says] === k) P.head = [-.05 + .05 * Math.sin(t * 9), .1, 0]; }      // in a plot nobody else looks up
-    if (role === 'mourn' && PLOT && SPEC.after === 'still' && t > last.t0 - .3) { const g_ = NPC.find((x) => x.role === 'gran').pos, q = smooth(last.t0 - .3 + k * .12, last.t0 + .2 + k * .12, t); P.yaw = lerp(yaw, Math.atan2(g_[0] - pos[0], g_[2] - pos[2]), q); P.spine = [.25 - .33 * q, 0, idle]; P.head = [.35 - .85 * q, 0, 0]; if (k < 2 && t > last.t0 - .1) { P.pos = [[-4.5, 0, .75], [-2.35, 0, 1.15]][k]; P.yaw = Math.atan2(g_[0] - P.pos[0], g_[2] - P.pos[2]); } }      // `so everybody sees her`
-    if (role === 'gran') { const up = ev; P.pos = [pos[0], pos[1] + up * .2 + smooth(TE + .8, TE + 2.2, t) * 1.2 * (1 - br) * up, pos[2] + up * .35]; P.handR = [-.3, lerp(.96, 1.75, up), .25]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; P.head = [0, .3 * Math.sin(t * 3), 0]; }
-    if (role === 'teacher' && floats) { P.pos = [pos[0], ev * (1.1 + .15 * Math.sin(t * 2)) * (1 - br), pos[2]]; P.yaw = yaw + (PLOT ? ev * .35 * Math.sin(t * 1.4) : ev * (t - TE) * 2.2); P.handL = [lerp(.26, .7, ev), lerp(.96, 1.5, ev), .1]; P.handR = [lerp(-.26, -.7, ev), lerp(.96, 1.5, ev), .1]; }
+    if (role === 'mourn') { P.spine = [.25, 0, idle]; P.head = [.35, 0, 0]; if (ev > 0) P.head = [-.2, -.6 * ev, 0]; }
+    if (role === 'gran') { const up = ev; P.pos = [pos[0], pos[1] + up * .2 + smooth(TE + .8, TE + 2.2, t) * 1.2 * (1 - br), pos[2] + up * .35]; P.handR = [-.3, lerp(.96, 1.75, up), .25]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; P.head = [0, .3 * Math.sin(t * 3), 0]; }
+    if (role === 'teacher') { P.pos = [pos[0], ev * (1.1 + .15 * Math.sin(t * 2)) * (1 - br), pos[2]]; P.yaw = yaw + ev * (t - TE) * 2.2; P.handL = [lerp(.26, .7, ev), lerp(.96, 1.5, ev), .1]; P.handR = [lerp(-.26, -.7, ev), lerp(.96, 1.5, ev), .1]; }
     if (role === 'guest') { P.pos = [pos[0], pos[1] + .18 * Math.sin(t * 1.9), pos[2]]; P.handR = [-.3, 1.72 + .08 * Math.sin(t * 9), .25]; P.elbowR = [-1, -.2, .2]; P.curlR = 0; P.head = [0, .25 * Math.sin(t * 2.4), .1]; }
-    if (role === 'fam') P.head = [0, spins ? ev * ((t - TE) * 6 + (t > 5.9 ? (t - 5.9) * 7 : 0)) : .25 * Math.sin(t * .9 + k), 0];      // `gravy`: faster after the lie
-    if (role === 'tenant') { Object.assign(P, { drop: .47, footL: [.13, 0, .42], footR: [-.13, 0, .42], handL: [.16, .72, .36], handR: [-.16, .72, .36] }); P.pos = [pos[0] + .1, 0, pos[2]]; P.head = [.12, .1 * Math.sin(t * .4), 0]; }
+    if (role === 'fam') P.head = [0, ev * (t - TE) * 9, 0];
     if (role === 'kid') P.head = [-.1 * ev, ev * Math.sin(t * 6 + k) * .6, 0];
     if (br > 0) { const d = br * br * (8 + 4 * k); P.pos = [P.pos[0] + (P.pos[0] - SPOT[0]) * d * .3, P.pos[1] + d * .6, P.pos[2] + (P.pos[2] - SPOT[2]) * d * .3]; P.yaw += br * 6; }
-    n.pose(P); n.root.rotation.z = role === 'gran' ? Math.PI / 2 * (1 - ev) : 0; n.root.visible = br < .97; n.face(PLOT ? (role === 'gran' && ev > .1 ? 'curious' : 'calm') : ev > .1 ? (role === 'gran' ? 'curious' : 'panic') : 'calm'); });
-  if (sheet) { const h = sheet.userData.g.n.B.handR.getWorldPosition(new THREE.Vector3()); sheet.visible = ev > .3 && br < .5; sheet.position.set(h.x - .02, h.y + .2, h.z + .06); sheet.rotation.set(0, .15, .12 * Math.sin(t * 5)); }
+    n.pose(P); n.root.rotation.z = role === 'gran' ? Math.PI / 2 * (1 - ev) : 0; n.root.visible = br < .97; n.face(ev > .1 ? (role === 'gran' ? 'curious' : 'panic') : 'calm'); });
   if (giant) { const lean = smooth(TK.inner, TK.inner + 1.1, t); giant.pose({ ...STAND, pos: [SPOT[0] - .4, lerp(-10.2, -6.5, lean) + .06 * Math.sin(t * 1.3), -6.4], yaw: .06 * Math.sin(t * .6), spine: [.32, 0, .03 * Math.sin(t)], chest: [.1, 0, 0], head: [.34, .16 * Math.sin(t * .8), .1 * Math.sin(t * .5)], handL: [.5, 1.25, .5], handR: [-.5, 1.25, .5], elbowL: [1, -.2, -.2], elbowR: [-1, -.2, -.2], curlL: .3, curlR: .3 }); giant.face('curious'); giant.root.visible = br < .5; }
   sim.pose(TK && TK.calm ? { ...BASE, spine: [.02, 0, .02 * Math.sin(t * 2)], head: [.03, .1 * Math.sin(t * .8), 0], handL: [.26, .96, .14], handR: [-.26, .96, .14], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .7, curlR: .7 } : act(t)); sim.face(TK ? (TK.calm ? 'calm' : t >= T4 ? 'curious' : 'panic') : t > 1.55 && t < T4 ? 'panic' : t >= T4 ? 'curious' : 'calm');
   feet.visible = br < .5; feet.position.set(SPOT[0], .016, SPOT[2]); ringG.set(SPOT[0], SPOT[2], 0, 1, 0);
@@ -739,11 +708,11 @@ function update(t) {
   rings.forEach((o, k) => { const z = -((k * .9 - t * 7) % 19.8 + 19.8) % 19.8; o.position.set(.3 * Math.sin(z * .4 + t), .3 * Math.cos(z * .3), z + 1); o.material.color.copy(neon(k * .07 + t * .3)); o.material.opacity = smooth(T3 + .3, T3 + 1, t) * (FLAV === 'tunnel' ? 1 : 1 - sp) * smooth(-19.8, -15, z); o.rotation.z = t + k; });
   dome.position.set(...hc); dome.rotation.set(t * .07, t * .11, 0); dome.visible = sp > .01 && FLAV !== 'tunnel'; dome.scale.setScalar(lerp(.2, 1, sp));
   // callbacks: copies of the place's object fly in from where the room was, then orbit (realm), stream down the tunnel, or turn as a mandala
-  const cin = smooth(T3 + .2, T3 + 1.4, t) * (PLOT ? comedown(t) : 1);
+  const cin = smooth(T3 + .2, T3 + 1.4, t);
   cbs.forEach((w, k) => { w.visible = cin > .01; const u = k / cbs.length;
     if (FLAV === 'tunnel') { const z = -((u * 19.8 - t * 6) % 19.8 + 19.8) % 19.8, a = u * 6.2831853 * 2.3 + t * .4; w.position.set(Math.cos(a) * 1.25, Math.sin(a) * 1.25, z + 1); w.rotation.set(t * .9 + k, t * 1.3 + k, 0); w.scale.setScalar(.55 * cin); }
     else if (FLAV === 'mandala') { const ring = k % 2, a = u * 6.2831853 + (ring ? -1 : 1) * t * .35, d = (ring ? 2.6 : 1.7) * lerp(2.5, 1, cin); w.position.set(Math.cos(a) * d, Math.sin(a) * d, -.8 - ring * .8); w.rotation.set(.5, 0, a - Math.PI / 2); w.scale.setScalar((ring ? .42 : .34) * cin); }
-    else { const a = u * 6.2831853 + t * .5, d = lerp(9, 2.9 + .4 * Math.sin(t + k), cin), y = .7 * Math.sin(a * 2 + t); w.position.set(Math.cos(a) * d, y, Math.sin(a) * d); w.rotation.set(t * .6 + k, t * .8 + k * 2, t * .3); w.scale.setScalar(.75 * (PLOT ? Math.max(comedown(t), .001) : 1)); } });
+    else { const a = u * 6.2831853 + t * .5, d = lerp(9, 2.9 + .4 * Math.sin(t + k), cin), y = .7 * Math.sin(a * 2 + t); w.position.set(Math.cos(a) * d, y, Math.sin(a) * d); w.rotation.set(t * .6 + k, t * .8 + k * 2, t * .3); w.scale.setScalar(.75); } });
   cbG.position.set(...hc); if (FLAV === 'mandala') cbG.quaternion.copy(camera.quaternion); else cbG.rotation.set(.25 * Math.sin(t * .3), 0, .15);
   // the place's people come along, small and floating (grandma waving, teacher spinning, the family's heads turning)
   folk.forEach((n, k) => { const a = k / folk.length * 6.2831853 - t * .55, d = 2.1 + .3 * Math.sin(t * 1.2 + k), sc = .42 * smooth(T4 - .2 + k * .15, T4 + .4 + k * .15, t) * comedown(t);
@@ -760,7 +729,7 @@ function update(t) {
     w.position.copy(p); w.scale.set(ww, ww / 4, 1); w.material.opacity = smooth(0, .3, a) * (1 - smooth(1.7, 2.2, a)); w.material.rotation = side * .12 * Math.sin(t * 2); });
   crystals.forEach((o, k) => { const u = o.userData, a = u.a + t * .3 * (k % 2 ? 1 : -1); o.position.set(hc[0] + Math.cos(a) * u.d, hc[1] + u.h + .3 * Math.sin(t + k), hc[2] + Math.sin(a) * u.d); o.rotation.set(t * u.s, t * u.s * 1.3, 0); o.scale.setScalar(sp * (1 + .2 * Math.sin(t * 3 + k))); o.visible = sp > .01; });
   ents.forEach((g, k) => { if (g.userData.off) { g.visible = false; return; } const a = k / ents.length * 6.2831853 + t * .45, d = 1.7 + .25 * Math.sin(t * 1.3 + k); g.position.set(hc[0] + Math.cos(a) * d, hc[1] - .2 + .35 * Math.sin(t * 2.2 + k * 1.7), hc[2] + Math.sin(a) * d); g.lookAt(...hc); g.scale.setScalar(smooth(T4 + k * .18, T4 + .5 + k * .18, t) * comedown(t)); g.visible = t > T4 && comedown(t) > .02; g.rotation.z = .25 * Math.sin(t * 3 + k); });
-  scene.background = TKSKY || (PLOT ? PLOTSKY : null) || new THREE.Color().setHSL(.75 + .1 * Math.sin(t), .5 * br, .1 + .12 * (1 - br)); scene.fog.far = lerp(46, 300, br);
+  scene.background = TKSKY || new THREE.Color().setHSL(.75 + .1 * Math.sin(t), .5 * br, .1 + .12 * (1 - br)); scene.fog.far = lerp(46, 300, br);
   hemi.color.setHSL((t * .15) % 1, .4 * on, .8); hemi.intensity = 1.6 + .6 * on;
   // camera: the game view pushing in, then close on him, circling, once the room is gone
   camera.near = .05; camera.far = TK && TK.giant ? 200 : camera.far; camera.fov = 40 + 14 * on * (1 - br) + 6 * Math.sin(t * 2.1) * on * (1 - br); camera.updateProjectionMatrix();

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:09:37.644232Z",
+  "generated_at": "2026-12-23T09:33:33.321643Z",
   "items": [
     {
       "id": "cd9b4488-9e7a-4553-8a34-a3f1e8f3cb73",
@@ -36,20 +36,10 @@
       "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-760d4124-b31d-4156-98eb-7c3acb374d66",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T12:45:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -89,20 +79,10 @@
       "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "nyc_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2c9d6140-3906-47bd-8d18-3987dd3a4ba8",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T18:15:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

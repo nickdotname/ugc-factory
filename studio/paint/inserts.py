@@ -248,53 +248,7 @@ def scales(k, u, t):         # ring inside ring: out from an atom to a galaxy, a
     k.dot(540, 800, 8, WHITE); k.text('THE MIDDLE', 540, 1240, 1.3, WHITE, ease(.05, .12, u))
 
 
-def twocolors(k, u, t):      # one apple, two heads; in each head the apple has another colour; both say the same word
-    def apple(x, y, r, c, a, w=7): k.path([(x + r * (math.cos(g) * (1 + .12 * math.sin(g))), y - r * .95 * math.sin(g) + (r * .22 if abs(g - math.pi / 2) < .3 else 0)) for g in [i / 40 * 2 * math.pi for i in range(41)]], c, w, a); k.path([(x, y - r * .75), (x + r * .18, y - r * 1.35)], c, w, a)
-    apple(540, 1110, 80, WHITE, ease(0, .1, u))
-    for x, c, hat, q in ((250, (255, 80, 80), RED_HAT, .18), (830, (80, 170, 255), BLUE_HAT, .3)):
-        a = ease(.06, .16, u); k.arc(x, 1000, 70, GOLD, 7, a); k.path([(x - 66, 960), (x + 10, 830), (x + 66, 960)], hat, 7, a, closed=True)
-        g = ease(q, q + .1, u); [k.dot(x + (540 - x) * .12 * j, 800 - 34 * j, 6 + 4 * j, WHITE, g) for j in range(2)]; k.arc(x + (540 - x) * .2, 590, 150, WHITE, 5, g, ry=125); apple(x + (540 - x) * .2, 600, 62, c, g)
-        k.text('RED', x, 1140, 1.7, WHITE, ease(.52, .6, u))
-
-
-def halves(k, u, t):         # one second, half a second, a quarter: the steps never stop and the line is never passed
-    x0, x1, y = 130, 950, 820; k.path([(x0, y), (x1, y)], BLUE, 5, .7, ease(0, .1, u)); k.path([(x1, y - 150), (x1, y + 150)], ROSE, 8, ease(.02, .1, u)); k.text('THE END', x1 - 130, y - 210, 1.3, ROSE, ease(.06, .14, u)); a, n = x0, 0
-    for i in range(14):
-        b = a + (x1 - a) / 2; q = ease(.12 + .8 * (1 - .8 ** i), .12 + .8 * (1 - .8 ** (i + 1)), u)
-        if q <= 0: break
-        k.path([(a + (b - a) * j / 20, y - (b - a) * .55 * math.sin(math.pi * j / 20)) for j in range(21)], GOLD, 7, 1, q); n = i + 1 if q > .5 else n; k.path([(b, y - 24), (b, y + 24)], GOLD, 5, q); a = b
-    k.text('THOUGHTS: %s' % (max(1, n)), 540, y + 300, 1.6, WHITE, ease(.14, .2, u))
-
-
-def oneline(k, u, t):        # one line runs up and down through time; where it crosses NOW there is somebody, every time
-    n, top, bot, now = 9, 430, 1160, 800; p = [(110 + 860 * i / n, (bot, top)[i % 2]) for i in range(n + 1)]; q = ease(.1, .7, u)
-    k.path([(80, now), (1000, now)], BLUE, 6, .9, ease(0, .1, u)); k.text('NOW', 540, now + 440, 1.5, BLUE, ease(.04, .12, u)); k.path(p, GOLD, 6, .85, q)
-    for i in range(n):
-        x = 110 + 860 * (i + .5) / n; a = ease((i + .5) / n - .02, (i + .5) / n + .06, q * 1.05)
-        if a > 0: k.dot(x, now, 9, WHITE, a); k.man(x, now - 4, 150, (GOLD, ROSE, WHITE)[i % 3], 6, a, hat=(RED_HAT, BLUE_HAT)[i % 2])
-    k.text('HOW MANY PEOPLE?', 540, 350, 1.5, ROSE, ease(.8, .88, u))
-
-
-def swapped(k, u, t):        # what he remembers crosses over to the other one, and the other way; then the hats go too, and nothing has changed
-    m, h = ease(.2, .5, u), ease(.62, .82, u); a = ease(0, .1, u); R = random.Random(5)
-    for x, w, c in ((290, 1, (255, 90, 90)), (790, -1, (90, 160, 255))):
-        k.man(x, 1150, 460, WHITE, 8, a); hx, hy = x + w * 500 * h, 690 - 150 * math.sin(math.pi * h); k.path([(hx - 48, hy), (hx + 8, hy - 120), (hx + 48, hy)], c, 9, a, closed=True)
-        for i in range(34):
-            g, r = R.random() * 6.28, 34 * math.sqrt(R.random()); d = max(0, min(1, m * 1.5 - .5 * R.random())); k.dot(x + r * math.cos(g) + w * 500 * d, 736 + r * math.sin(g) - 190 * math.sin(math.pi * d) * (.6 + .6 * R.random()), 6, c, a)
-    k.text('WHAT MOVED?', 540, 1240, 1.6, GOLD, ease(.86, .94, u))
-
-
-def climb(k, u, t):          # down the hole he gets smaller while the clock runs forward; up the other side he grows and it runs back
-    x0, x1, top, bot = 330, 750, 480, 1130; a = ease(0, .1, u); d, c = ease(.1, .45, u), ease(.55, .92, u)
-    for x in (x0 - 130, x0 + 130, x1 - 130, x1 + 130): k.path([(x, top), (x, bot + 40)], BLUE, 5, .8 * a)
-    k.path([(x0 - 260, top), (x0 - 130, top)], BLUE, 5, a); k.path([(x0 + 130, top), (x1 - 130, top)], BLUE, 5, a); k.path([(x1 + 130, top), (x1 + 260, top)], BLUE, 5, a)
-    if u < .5: h = 210 - 160 * d; k.man(x0, top + (bot - top) * d, h, GOLD, 6, a, step=t * 9, hat=RED_HAT)
-    else: h = 50 + 160 * c; k.man(x1, bot - (bot - top) * c, h, GOLD, 6, 1, step=t * 9, hat=RED_HAT)
-    m = 10 * d if u < .5 else 10 * (1 - c); k.arc(540, 800, 78, WHITE, 6, a); g = 2 * math.pi * m / 10; k.path([(540, 800), (540 + 60 * math.sin(g), 800 - 60 * math.cos(g))], ROSE, 7, a)
-    k.text('%d MIN' % round(m), 540, 1240, 1.7, ROSE, a)
-
-
-DRAW = {f.__name__: f for f in (climb, twocolors, halves, oneline, swapped, globe, branch, hand, dominos, flatland, moon, cells, pages, sentence, guess, life, nest, teleport, eyes, nothing, loop, orbit, scales)}
+DRAW = {f.__name__: f for f in (globe, branch, hand, dominos, flatland, moon, cells, pages, sentence, guess, life, nest, teleport, eyes, nothing, loop, orbit, scales)}
 
 
 def over(frame, name, u, t, k):
@@ -315,4 +269,4 @@ if __name__ == '__main__':
         row = []
         for u in (.12, .35, .6, .8, .97): row.append(cv2.resize(over(np.full((H, W, 3), 90, np.uint8), nm, u, u * 4.5, 1.0), (180, 320), interpolation=cv2.INTER_AREA))
         rows.append(np.hstack(row))
-    a = np.vstack(rows[:4]), np.vstack(rows[4:8]), np.vstack(rows[8:12]), np.vstack(rows[12:16]), np.vstack(rows[16:20]), np.vstack((rows[20:] * 4)[:4]); cv2.imwrite(sys.argv[1], cv2.cvtColor(np.hstack(a), cv2.COLOR_RGB2BGR))
+    a = np.vstack(rows[:4]), np.vstack(rows[4:8]), np.vstack(rows[8:12]), np.vstack(rows[12:16]), np.vstack(rows[16:18] * 2); cv2.imwrite(sys.argv[1], cv2.cvtColor(np.hstack(a), cv2.COLOR_RGB2BGR))

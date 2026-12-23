@@ -231,7 +231,7 @@ SUBJECTS: dict[str, dict[str, tuple[tuple[str, ...], tuple[str, ...]]]] = {
     },
     "algo_races": {
         "sorts": (("race-sorts", "sinksort"), ("sort",)),
-        "paths": (("race-paths", "mazerun", "mazedash"), ("maze", "path", "search")),
+        "paths": (("race-paths", "mazerun"), ("maze", "path", "search")),
         "pi": (("race2-pi",), ("pi", "archimedes")),
         "primes": (("race2-primes",), ("prime", "sieve")),
     },

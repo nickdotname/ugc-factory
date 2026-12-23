@@ -28,7 +28,6 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import beat as audio
 import knobs as K
-import loopend
 import credit as _credit
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
@@ -167,7 +166,7 @@ class Video:
         if k >= 0:
             if not hasattr(self, '_f0'):
                 keep = (self.canvas.copy(), self.upto); self._f0 = self.raw(0).astype(np.float32); self.canvas, self.upto = keep
-            u = (k + 1) / (FADE + 1); f = loopend.turn(f, self._f0, u)
+            u = (k + 1) / (FADE + 1); f = (f * (1 - u) + self._f0 * u).astype(np.uint8)
         return f
 
     def render(self, out):

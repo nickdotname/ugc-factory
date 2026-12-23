@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:09:29.694881Z",
+  "generated_at": "2026-12-23T09:33:34.720606Z",
   "items": [
     {
       "id": "e2820551-7a85-4408-a006-89836ccef2e0",
@@ -313,20 +313,10 @@
         "kw": "brackets"
       },
       "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e608b677-2230-4201-b1f4-ccd8d7b5bd14",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T17:56:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -368,20 +358,10 @@
         "kw": "line"
       },
       "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-57d70dcc-d7fc-47a5-822e-24694057b4de",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T19:18:30-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -423,20 +403,10 @@
         "kw": "brackets"
       },
       "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d9de5a22-3297-4f30-82b4-84ee4ea23da3",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T13:48:30-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -478,20 +448,10 @@
         "kw": "line"
       },
       "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3168879d-52dc-48ae-85bd-87a7e8dbb227",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T15:11:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -533,20 +493,10 @@
         "kw": "line"
       },
       "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8fe71acf-9ff2-48a9-8ac4-a556f6c04d4c",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T16:33:30-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -588,20 +538,10 @@
         "kw": "none"
       },
       "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0595ae4b-538c-479e-9b8e-fe4d60ab1861",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T17:56:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -643,20 +583,10 @@
         "kw": "none"
       },
       "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6b29d642-6dc9-4811-a359-6c2c54e37067",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T19:18:30-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -698,17 +628,7 @@
         "kw": "line"
       },
       "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pending",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": null,
-          "scheduled_for": null
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",

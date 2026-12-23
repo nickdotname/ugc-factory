@@ -301,7 +301,6 @@ def overlay_fixed(f, st, k, beats, credit):
 LOOP_TAIL = 9   # frames: a looping scene's last 9 frames fade into frame 0 (as illusion, reveal and retro do), so the replay has no seam
 
 def render(frame, clock, out, style=None):
-    import loopend
     import polish                                                    # bloom, grain, vignette (studio/polish.py); races get their own look
     _look = 'race' if 'race' in os.path.basename(sys.argv[0]) else 'math'; _raw = frame
     import opener as _opener                                        # the `opener` knob (studio/opener.py): race typed / punch, tests8 hit / punch; math none
@@ -316,7 +315,7 @@ def render(frame, clock, out, style=None):
             if tail > LOOP_TAIL: return o
             if not first: first.append(_polished(0).astype(np.float32))
             a = (LOOP_TAIL + 1 - tail) / (LOOP_TAIL + 1)                     # 0.1 on the first of the nine, 0.9 on the last
-            return loopend.turn(o, first[0], a)
+            return (o.astype(np.float32) * (1 - a) + first[0] * a).astype(np.uint8)
     else: frame = _polished
     if '--frames' in sys.argv:
         fs = [min(int(x), clock.n - 1) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]   # past the end: the last frame

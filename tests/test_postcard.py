@@ -10,13 +10,13 @@ def _mod():
     m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
 
 
-def test_postcards_gave_their_slot_to_the_slice():
+def test_postcards_are_the_page():
     t = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text())["targets"]
     nyc = {x["style"]: x for x in t if x.get("campaign") == "nyc_daily"}
-    assert not nyc["postcard"].get("paused") and nyc["postcard"]["per_night"] == 0 and nyc["postcard"].get("require") == ["format"]
+    assert not nyc["postcard"].get("paused") and nyc["postcard"]["per_night"] == 1 and nyc["postcard"].get("require") == ["format"]
     assert nyc["nycfeel"].get("paused")
     cfg = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text())
-    assert cfg["selection"]["style_quota"] == {"held": 1, "nycdata": 1, "slice": 1} and cfg["posting"]["posts_per_day"] == 2   # 2026-12-23; 2026-12-21: the route map retired (a made-up map with real names)
+    assert cfg["selection"]["style_quota"] == {"held": 1, "nycdata": 1, "postcard": 1}   # 2026-12-21: the route map retired (a made-up map with real names)
 
 
 def test_ready_moments_and_captions():

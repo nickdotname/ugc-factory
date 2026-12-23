@@ -56,7 +56,7 @@ STORIES = {
     # comedy, all in the counter: three, two, one, none, and then somebody asks one more question
     'no': dict(counter="NO'S LEFT", beats=[
         ('n', "In this town, you can only say no *three times* in your life.",
-         [S('town', C((-1.0, 2.8, 10), (0, 2.5, 3)), who=['red', 'mayor'], pos={'red': [-1.0, 3.4, 55], 'mayor': [1.1, 3.0, -50]}, extras=5, crowdat=[0, -4], line=1.7, crowdmood='shock', moods={'red': 'mad', 'mayor': 'shock'}, acts={'red': 'point'}), S('town', 'board', who=[], card='3 NO\'S|PER PERSON')], {'n': 3}),
+         [S('town', 'wide', extras=6, crowdmood='worried', moods={'red': 'worried'}, acts={'red': 'look'}), S('town', 'board', who=[], card='3 NO\'S|PER PERSON')], {'n': 3}),
         ('n', "I used the first one on *broccoli*.", [S('kitchen', C((.6, 4.4, 7.4), (0, 1.8, -.2)), who=['red'], pos={'red': [0, -1.1, 0]}, sz={'red': .9}, acts={'red': 'point'}, moods={'red': 'mad'}, props=[P('bowl', (.75, 1.56, 1.2), s=.8)])], {'n': 2, 'sfx': [('error', 1.3)]}),
         ('n', "The second one on a *nap*.", [S('bedroom', 'bed', who=['red'], acts={'red': 'sleep'}, moods={'red': 'mad'}, sz={'red': .8})], {'n': 1, 'sfx': [('error', .9)]}),
         ('n', "So I have *one* left. And everybody knows it.", [S('town', C((-6, 4.4, 12), (0, 1.8, -3)), who=['red'], pos={'red': [-1.6, 5, 150]}, extras=8, crowdat=[0, -3], line=1.6, moods={'red': 'worried'}, crowdmood='grin')], {}),
@@ -70,7 +70,7 @@ STORIES = {
         ('suit', "We're here to take your *brother*.", [S('town', C((.1, 1.5, 9.4), (.15, 2.5, 3)), night=True, who=['suit', 'suit2'], pos={'suit': [-.9, 3.6, 6], 'suit2': [1.2, 2.8, -6]}, moods={'suit2': 'blank'})], {}),
         ('red', "*No*.", [S('town', 'eyes', night=True, who=['red'], moods={'red': 'mad'}, fx='hit')], {'n': 0, 'sfx': [('boom', .05)]}),
         ('n', "The whole street went *quiet*.", [S('town', 'wide', night=True, extras=8, who=['red'], crowdmood='shock', moods={'red': 'mad'})], {}),
-        ('suit', "...to *Hawaii*. He won a trip.", [S('town', C((.15, 2.6, 9.6), (.15, 2.2, 3)), night=True, who=['suit', 'suit2'], pos={'suit': [-.9, 3.6, 6], 'suit2': [1.2, 2.8, -6]}, moods={'suit2': 'sad'}, props=[P('sign', (.15, .72, 4.9), text='HAWAII|FOR TWO', w=1.9, h=.95)]), S('beach', 'wide', who=[], props=[P('plane', (-9, 5.2, -20), to=(9, 7.6, -22), ease='lin', s=1.2)])], {}),
+        ('suit', "...to *Hawaii*. He won a trip.", [S('town', C((.15, 2.6, 9.6), (.15, 2.2, 3)), night=True, who=['suit', 'suit2'], pos={'suit': [-.9, 3.6, 6], 'suit2': [1.2, 2.8, -6]}, moods={'suit2': 'sad'}, props=[P('sign', (.15, 4.55, 2.4), text='HAWAII|FOR TWO', w=2.0, h=1.1)]), S('beach', 'wide', who=[], props=[P('plane', (-9, 5.2, -20), to=(9, 7.6, -22), ease='lin', s=1.2)])], {}),
         ('blue', "Can I *yell* at you?", [S('town', 'close', night=True, who=['blue'], focusOn='blue', moods={'blue': 'mad'})], {}),
         ('red', "...*yes*.", [S('town', 'two', night=True, moods={'red': 'blank', 'blue': 'mad'})], {}),
     ]),
@@ -88,7 +88,7 @@ STORIES = {
         ('n', "He put it in Mrs. Kim's back. And he *wound* her.", [S('town', C((3.4, 2.7, 6.5), (0, 1.7, 1)), night=True, who=['kim', 'blue'], pos={'kim': [-.7, 0, 200], 'blue': [1.2, 1.6, -130]}, acts={'kim': 'still', 'blue': 'hold'}, moods={'kim': 'closed', 'blue': 'blank'}, props=[P('key', (0, 1.75, -.3), on='kim', wind=4)])], {'sfx': [('wind', 1.3), ('wind', 2.1)]}),
         ('n', "Then the mailman. Then the *mayor*. Then he got to me.",
          [S('town', C((3, 2.7, 6.5), (0, 1.7, 1)), night=True, who=['mail', 'blue'], pos={'mail': [-.7, 0, 200], 'blue': [1.2, 1.6, -130]}, acts={'mail': 'still', 'blue': 'hold'}, moods={'blue': 'blank'}, props=[P('key', (0, 1.75, -.3), on='mail', wind=4)]),
-          S('town', C((3, 3.0, 7.2), (.1, 2.1, .8)), night=True, who=['mayor', 'blue'], pos={'mayor': [-.8, 0, 190], 'blue': [1.3, 1.3, -120]}, acts={'mayor': 'still', 'blue': 'hold'}, moods={'blue': 'blank'}, props=[P('key', (0, 1.75, -.3), on='mayor', wind=4)])], {'sfx': [('wind', .4), ('wind', 1.6)]}),
+          S('town', C((-3, 2.7, 6.5), (0, 1.7, 1)), night=True, who=['mayor', 'blue'], pos={'mayor': [-.7, 0, 165], 'blue': [1.4, 1.6, -130]}, acts={'mayor': 'still', 'blue': 'hold'}, moods={'blue': 'blank'}, props=[P('key', (0, 1.75, -.3), on='mayor', wind=4)])], {'sfx': [('wind', .4), ('wind', 1.6)]}),
         ('blue', "You're running *slow* this week. I was worried.", [S('town', C((-2.2, 2.9, 9.6), (.4, 2.2, 3.4)), night=True, pos={'red': [-.5, 4.4, 0], 'blue': [1.1, 2.9, -30]}, moods={'red': 'shock'}, acts={'red': 'still'}, props=[P('key', (0, 1.75, -.3), on='red', wind=3)])], {'sfx': [('wind', .5)]}),
         ('red', "Who winds *you*?", [S('town', 'close2', night=True, who=['red'], moods={'red': 'worried'})], {}),
         ('n', "He turned *around*.", [S('town', C((.2, 2.7, 8.6), (.9, 1.9, 4)), night=True, who=['blue'], pos={'blue': [.9, 4, 195]}, acts={'blue': 'down'}, props=[P('key', (0, 1.75, -.3), on='blue', wind=.35)])], {'sfx': [('tick', .4), ('tick', 1.3)]}),
@@ -164,7 +164,7 @@ STORIES = {
     # a race. Turn: the person who was never counted is the one counting
     'hello': dict(counter='NAMES LEFT TO SAY', beats=[
         ('n', "In this town, if nobody says your name for a day, you *disappear*.",
-         [S('town', C((0, 2.8, 8.4), (0, 2.2, 1)), who=['mail'], pos={'mail': [0, 1, 0]}, sz={'mail': [1, .02]}, acts={'mail': 'wave'}, moods={'mail': 'shock'}), S('town', C((0, 2.8, 8.4), (0, 2.2, 1)), who=[])], {'n': 212, 'sfx': [('pop', 1.7)]}),
+         [S('town', 'wide', extras=7, moods={'red': 'worried'}), S('town', C((0, 3, 9), (0, 2, 0)), who=['mail'], pos={'mail': [0, 1, 0]}, sz={'mail': [1, .02]}, acts={'mail': 'wave'}, moods={'mail': 'shock'})], {'n': 212, 'sfx': [('pop', 3.0)]}),
         ('n', "So every morning my brother Blue says all of them. All two hundred and *twelve*.", [S('town', C((-4, 3, 11), (0, 2, -2), f2=(3, 3, 11)), who=['blue'], pos={'blue': [0, 4, 170]}, acts={'blue': 'wave'}, extras=8, crowdat=[0, -2], line=1.6, crowdact='wave', crowdmood='grin')], {}),
         ('n', "It takes him three hours. It's *embarrassing*.", [S('town', 'close2', who=['red'], acts={'red': 'facepalm'}, moods={'red': 'blank'})], {}),
         ('n', "Yesterday, he lost his *voice*.", [S('bedroom', 'bed', who=['blue'], acts={'blue': 'sleep'}, moods={'blue': 'sad'})], {}),
@@ -207,7 +207,9 @@ STORIES = {
         ('red', "Give it *back*.", [S('basement', 'close2', night=True, who=['red'], pos={'red': [0, .6, 10]}, moods={'red': 'mad'})], {}),
         ('n', "He wouldn't. So I sat down *under* it.", [S('basement', C((.4, 2.8, 9), (0, 2.0, 0)), night=True, pos={'red': [-.85, 0, 12], 'blue': [.85, 0, -12]}, acts={'red': 'sit', 'blue': 'sit'}, moods={'red': 'blank', 'blue': 'smile'}, props=[P('cloud', (0, 4.7, 0), s=1.3, rain=.5)])], {'sfx': [('rain', .3)]}),
         ('n', "It rains half as hard on *two*.", [S('basement', C((-2.2, 2.4, 7), (0, 1.9, 0)), night=True, pos={'red': [-.85, 0, 12], 'blue': [.85, 0, -12]}, acts={'red': 'sit', 'blue': 'sit'}, moods={'red': 'smile', 'blue': 'smile'}, props=[P('cloud', (0, 4.7, 0), s=1.3, rain=.3)])], {}),
-        ('blue', "I *saw* you. You ran around like an idiot.", [S('basement', C((1.5, 2.2, 5.0), (.85, 1.9, 0)), night=True, who=['blue'], pos={'blue': [.85, 0, 8]}, acts={'blue': 'sit'}, moods={'blue': 'grin'}, props=[P('cloud', (0, 4.7, 0), s=1.3, rain=.3)])], {'sfx': [('rain', 0, .3)]}),      # 2026-12-22: it ended on the whole street sharing the rain, a moral
+        ('n', "Then Mrs. Kim came down. By Friday it was the whole *street*. You could barely feel it.",
+         [S('basement', C((1, 3.4, 10), (0, 1.9, -1)), night=True, who=['red', 'blue', 'kim'], pos={'red': [-1.5, 0, 12], 'blue': [0, .1, 0], 'kim': [1.5, 0, -12]}, acts={'red': 'sit', 'blue': 'sit', 'kim': 'sit'}, moods={'kim': 'smile'}, props=[P('cloud', (0, 4.7, 0), s=1.3, rain=.15)]),
+          S('basement', C((0, 5.4, 12.5), (0, 1.6, -1)), night=True, who=['red', 'blue', 'kim', 'mail', 'mayor'], pos={'red': [-1.0, 1.2, 8], 'blue': [1.0, 1.2, -8], 'kim': [3.0, .8, -20], 'mail': [-3.0, .8, 20], 'mayor': [0, -.9, 0]}, acts={k: 'sit' for k in ('red', 'blue', 'kim', 'mail', 'mayor')}, moods={'red': 'grin', 'blue': 'grin', 'mayor': 'grin'}, extras=6, crowdat=[0, -3], line=1.7, crowdact='sit', crowdmood='grin', props=[P('cloud', (0, 5.6, -.6), s=1.1, rain=.06, c='#dfe6ee')])], {'sfx': [('chime', 2.4)]}),
     ]),
     # rewritten 2026-12-21 (was: "future me tried to keep it for himself", which contradicted its own premise). Now both
     # brothers got a text, the two texts disagree, and both are right

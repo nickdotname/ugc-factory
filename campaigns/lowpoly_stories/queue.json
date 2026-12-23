@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:09:18.511660Z",
+  "generated_at": "2026-12-23T09:33:30.782051Z",
   "items": [
     {
       "id": "91a2a685-5d4f-4525-8c9e-ef0bc58ba179",
@@ -38,20 +38,10 @@
         "kw": "none"
       },
       "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-79e62212-ade3-43ec-9fa4-1a5c3573f41c",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T19:49:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -93,20 +83,10 @@
         "kw": "brackets"
       },
       "cover_at_ms": 17000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fbafc27e-d3d6-47bb-aa09-476467f36ec5",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T12:29:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -146,20 +126,10 @@
       "first_comment": "song: Subway Maintenance by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 14500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1add41ae-bce9-4648-b824-6a6f1090850a",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T16:09:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

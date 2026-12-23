@@ -2407,10 +2407,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": "igo-79e62212-ade3-43ec-9fa4-1a5c3573f41c",
-      "post_ids": {
-        "lowpoly_ig": "igo-79e62212-ade3-43ec-9fa4-1a5c3573f41c"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2444,10 +2442,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": "igo-fbafc27e-d3d6-47bb-aa09-476467f36ec5",
-      "post_ids": {
-        "lowpoly_ig": "igo-fbafc27e-d3d6-47bb-aa09-476467f36ec5"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2481,10 +2477,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": "igo-1add41ae-bce9-4648-b824-6a6f1090850a",
-      "post_ids": {
-        "lowpoly_ig": "igo-1add41ae-bce9-4648-b824-6a6f1090850a"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},

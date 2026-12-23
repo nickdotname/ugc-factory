@@ -7563,10 +7563,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": "igo-9b7e0127-149b-4474-98cc-e1b84447bba4",
-      "post_ids": {
-        "physics_ig": "igo-9b7e0127-149b-4474-98cc-e1b84447bba4"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -7670,10 +7668,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": "igo-2aaf7f57-d609-4a62-85df-2c0687a35ff9",
-      "post_ids": {
-        "physics_ig": "igo-2aaf7f57-d609-4a62-85df-2c0687a35ff9"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -7707,10 +7703,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": "igo-691511c3-72d4-4c9b-ba12-d8c7d5e03f2e",
-      "post_ids": {
-        "physics_ig": "igo-691511c3-72d4-4c9b-ba12-d8c7d5e03f2e"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -7744,10 +7738,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": "igo-d96e227f-2261-4a43-8317-9f746f109371",
-      "post_ids": {
-        "physics_ig": "igo-d96e227f-2261-4a43-8317-9f746f109371"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -7781,10 +7773,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": "igo-349a41ad-1e0e-4a73-b9b2-3c56134df20b",
-      "post_ids": {
-        "physics_ig": "igo-349a41ad-1e0e-4a73-b9b2-3c56134df20b"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -7818,10 +7808,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": "igo-ed9efc12-103e-4e92-9489-77c56390b334",
-      "post_ids": {
-        "physics_ig": "igo-ed9efc12-103e-4e92-9489-77c56390b334"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},

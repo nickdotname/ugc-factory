@@ -17,7 +17,7 @@ QUESTIONS = {
     'dominoes': dict(steps=28, a=lambda k: 15 * 10 ** 6 * k, b=lambda k: 5000 * 3 ** k // 2 ** k, unit='micrometres', built=True, says='a fingertip can bring down a tower'),
     # a million dollars today against one cent that doubles every day: day 27 is $671,088.64, day 28 is $1,342,177.28. The million is ten
     # thousand notes, a small stack; the cents are a heap as big as a house. In cents.
-    'penny': dict(steps=28, a=lambda k: 10 ** 8, b=lambda k: 2 ** (k - 1) if k else 0, unit='cents', built=True, says='patience is worth more than a million'),
+    'penny': dict(steps=28, a=lambda k: 10 ** 8, b=lambda k: 2 ** (k - 1) if k else 0, unit='cents', built=False, says='patience is worth more than a million'),
     # ten times more every step against times 1, times 2, times 3 ...: 25! is the first factorial past the same power of ten.
     'factorial': dict(steps=25, a=lambda k: 10 ** k, b=lambda k: _fact(k), unit='', built=False, says='it is the rule that grows, not the number'),
     # a broadcast heard by 250 million new people a round against a rumour that everybody tells to two more: 32 rounds.
@@ -35,4 +35,4 @@ def _fact(k):
 
 
 BUILT = sorted(q for q, v in QUESTIONS.items() if v['built'])
-HELD = ()                  # drawn, waiting for Dylan's yes (none now, 2026-12-23): never picked by dice; `retire` in studio/nightly.yaml holds the learner
+HELD = ()                 # drawn, waiting for Dylan's yes (2026-12-23): never picked by dice; `retire` in studio/nightly.yaml holds the learner

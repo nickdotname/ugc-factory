@@ -70,10 +70,3 @@ def test_new_looks_are_live():
         assert CV.PIECES[k][2] > 0 and k not in t("ascii_art", "cover_ascii")["retire"]["scene"]
     new = [k for k in CV.PIECES if k.startswith("sorted_")]
     assert len(new) == 8 and all(CV.PIECES[k][2] > 0 and k not in t("ascii_cinema", "cover")["retire"]["scene"] for k in new)
-
-
-def test_no_studio_package_hides_a_scene_module():
-    """studio/ is searched before studio/coverviz: a package there with a scene's name is what the page would import (glass, 2026-12-23)."""
-    packs = {p.parent.name for p in STUDIO.glob("*/__init__.py")} | {p.stem for p in STUDIO.glob("*.py")}
-    hidden = sorted(p.stem for p in (STUDIO / "coverviz").glob("*.py") if p.stem in packs)
-    assert hidden == []

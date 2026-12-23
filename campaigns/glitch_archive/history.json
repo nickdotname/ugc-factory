@@ -2192,45 +2192,8 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": "igo-d42dcd14-c5f8-4aa6-aab6-f510f6db5e9f",
-      "post_ids": {
-        "glitch_ig": "igo-d42dcd14-c5f8-4aa6-aab6-f510f6db5e9f"
-      },
-      "overlay": null,
-      "lineup_id": null,
-      "variants": {},
-      "caption_knobs": {}
-    },
-    {
-      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
-      "timestamp": "2026-12-23T12:02:26.142939Z",
-      "item_id": "532264ac-3c82-45c6-bbcf-f9110a2a5a5d",
-      "hook": "hook_08.mp4",
-      "bodies": [],
-      "music": null,
-      "music_offset_sec": 0.0,
-      "caption": "the picture is fine. the file is not\nall of it put back at the end\n🎧 Evil Close Quarters – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding",
-      "title": null,
-      "creative": "evil_close_quarters",
-      "captions": {},
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.258,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "buffer_post_id": "igo-e5524a81-fd5c-4038-9357-efedd7983287",
-      "post_ids": {
-        "glitch_ig": "igo-e5524a81-fd5c-4038-9357-efedd7983287"
-      },
+      "buffer_post_id": null,
+      "post_ids": {},
       "overlay": null,
       "lineup_id": null,
       "variants": {},
