@@ -14,6 +14,11 @@ is four more things to do with the same library (studio/art.py: public domain / 
   restyle  the same painting as pixel art, halftone dots, a mosaic, cut paper and a pencil sketch, a bar each, then itself
   swap     two paintings hang together and trade colours on the drop (each keeps its drawing, takes the other's palette)
 
+2026-12-22: reveal, restyle and swap fill the phone (they hung in a frame a third of the screen wide on a flat dark wall: 146
+views at the median, n=18). The picture creeps in all the way through, a new style is wiped in along a slanted edge instead of
+flashed, and the two pictures of `swap` keep trading, a bar each way. Only works catalogued as paintings: the page called a
+bronze Buddha "the same painting, redrawn five times".
+
 The top line says what to do or what is happening; the plate under the picture stays "? ? ?" in reveal and puzzle
 (puzzles never show the answer) and names the work in the other two (title, artist, date, museum, from its record). A work this account has shown is not shown again.
 """
@@ -39,6 +44,28 @@ HOOKS = {'reveal': ['name this painting before it is clear', 'how early can you 
          'restyle': ['one painting, five ways', 'the same painting, redrawn five times', 'which version would you hang?'],
          'swap': ['two paintings trade colours', 'same drawing, the other one\'s colours', 'they swap palettes on the drop']}
 STYLES = [('pixel', 'as pixel art'), ('dots', 'as halftone dots'), ('mosaic', 'as a mosaic'), ('paper', 'as cut paper'), ('pencil', 'as a pencil sketch')]
+
+
+PAINT = ('paint', 'oil on', 'tempera', 'watercolo', 'gouache')      # a work's `kind` in the library: the lines say "painting"
+
+
+def is_painting(e):
+    return any(k in str(e.get('kind') or '').lower() for k in PAINT)
+
+
+def cover(img, w, h):
+    """The picture filling w x h, cropped to where the drawing is: the stretch with the most edges in it, leaning to the middle."""
+    m = int(0.025 * min(img.shape[:2])); img = img[m:-m, m:-m]              # the scan's edge: a strip of mount or bare canvas
+    s = max(w / img.shape[1], h / img.shape[0])
+    im = cv2.resize(img, (max(w, int(round(img.shape[1] * s))), max(h, int(round(img.shape[0] * s)))), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+    g = cv2.cvtColor(im, cv2.COLOR_RGB2GRAY).astype(np.float32); e = np.abs(cv2.Sobel(g, cv2.CV_32F, 1, 0)) + np.abs(cv2.Sobel(g, cv2.CV_32F, 0, 1))
+    def start(line, size):
+        room = len(line) - size
+        if room <= 0: return 0
+        c = np.concatenate([[0], np.cumsum(line)]); x = np.arange(room + 1); u = x / room - 0.5
+        return int(np.argmax((c[x + size] - c[x]) / max(c[-1], 1e-6) - 0.5 * u * u))
+    x0, y0 = start(e.sum(0), w), start(e.sum(1), h)
+    return im[y0:y0 + h, x0:x0 + w].copy()
 
 
 COLOURFUL = 16.0                              # how much colour a work needs to be picked first
@@ -122,6 +149,8 @@ class Video:
         self.play = K.pick('play', PLAYS, r)
         if len(fresh) < (2 if self.play == 'swap' else 1):
             print('skip: every work in the art library has been shown: run the art workflow for more', flush=True); sys.exit(NO_VIDEO)
+        paint = {k: w for k, w in fresh.items() if is_painting(w)}
+        if len(paint) >= (2 if self.play == 'swap' else 1): fresh = paint
         # a picture that fills the wall: upright ones for one picture, wide ones for the two that hang together
         tall = {k: w for k, w in fresh.items() if (w['h'] >= 0.95 * w['w']) != (self.play == 'swap')}
         if len(tall) >= (2 if self.play == 'swap' else 1): fresh = tall
@@ -143,13 +172,13 @@ class Video:
         steps = [f for f in self.beats if 12 <= f < self.name_at]
         self.hook = r.choice(HOOKS[self.play])
         if self.play == 'swap':
-            hh = (BOX['h'] - 40) // 2; self.P = [fit(load(e), BOX['w'], hh) for e in self.works]
+            self.P = [cover(load(e), W, H // 2 - 4) for e in self.works]
             self.T = [trade(self.P[0], self.P[1]), trade(self.P[1], self.P[0])]
-            self.at = next((f for f in self.beats if f >= 0.3 * n), int(0.3 * n)); self.back = self.name_at
+            self.at = next((f for f in self.beats if f >= 1.4 * FPS), int(1.4 * FPS)); self.back = self.name_at      # 0.3 of the video until 2026-12-22: 4.5 s of two pictures hanging still
         else:
-            self.P = [fit(load(self.works[0]), BOX['w'], BOX['h'])]; p = self.P[0]; ph, pw = p.shape[:2]
+            self.P = [fit(load(self.works[0]), BOX['w'], BOX['h']) if self.play == 'puzzle' else cover(load(self.works[0]), W, H)]; p = self.P[0]; ph, pw = p.shape[:2]
             if self.play == 'reveal':
-                widths = [4, 7, 12, 22, 40, 72]; marks = [steps[min(len(steps) - 1, int(j * len(steps) / len(widths)))] for j in range(1, len(widths))] if steps else []
+                widths = [4, 7, 12, 22, 40, 72]; marks = [steps[min(len(steps) - 1, int((j / len(widths)) ** 1.4 * len(steps)))] for j in range(1, len(widths))] if steps else []
                 self.levels = [(0, widths[0])] + list(zip(marks, widths[1:]))
                 self.blocks = {wd: cv2.resize(cv2.resize(p, (wd, max(2, int(wd * ph / pw))), interpolation=cv2.INTER_AREA), (pw, ph), interpolation=cv2.INTER_NEAREST) for wd in widths}
             elif self.play == 'puzzle':
@@ -167,7 +196,12 @@ class Video:
         self.f_hook, self.f_title, self.f_small, self.f_credit = Z.font('Montserrat-ExtraBold.ttf', 54), Z.font('Fraunces.ttf', 46), Z.font('Figtree.ttf', 32), Z.font('Figtree.ttf', 28)
         song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '%s — %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
-        self.f_note = Z.font('DejaVuSansMono-Bold.ttf', 26); self.f_two = Z.font('Figtree.ttf', 29)
+        self.f_label = Z.font('Montserrat-ExtraBold.ttf', 46)
+        yy = np.arange(H, dtype=np.float32)
+        self.low = self.play in ('reveal', 'restyle')            # upright pictures: heads are at the top, so the lines go under them
+        self.top = np.ones(H, np.float32) if self.low else 1 - 0.46 * np.exp(-((yy - 350) / 190) ** 2)
+        self.foot = 1 - 0.55 * np.exp(-((yy - 1345) / 210) ** 2) if self.low else 1 - 0.6 * np.exp(-((yy - 1440) / 140) ** 2)      # a soft shade behind the type, nowhere else
+        self.f_note = Z.font('DejaVuSansMono-Bold.ttf', 26); self.f_two = Z.font('Figtree.ttf', 33)
 
     # ---------------------------------------------------------------- the picture
     def hang(self, canvas, img, cx, cy, glow=0.0):
@@ -178,29 +212,15 @@ class Video:
         return x0, y0
 
     def picture(self, i):
+        k = float(self.kick[i]); named = i >= self.name_at; label = None
+        if self.play != 'puzzle':
+            c, label = self.full(i, named)
+            return self.creep(c, i).astype(np.float32) * (self.top * self.foot)[:, None, None], label
         c = np.zeros((H, W, 3), np.float32) + np.array(WALL, np.float32)
         yy = np.arange(H, dtype=np.float32)[:, None, None]; c *= 0.75 + 0.45 * np.exp(-((yy - 820) / 620) ** 2)          # a lamp on the wall
-        k = float(self.kick[i]); named = i >= self.name_at; label = None
-        if self.play == 'swap':
-            hh = (BOX['h'] - 40) // 2; on = self.at <= i < self.back
-            u = min(1.0, (i - self.at) / 8.0) if on else (1 - min(1.0, (i - self.back) / 8.0) if i >= self.back else 0.0)
-            for j, cy in enumerate((BOX['y'] - hh / 2 - 20, BOX['y'] + hh / 2 + 20)):
-                p = self.P[j]; cut = int(p.shape[1] * u); img = p.copy(); img[:, :cut] = self.T[j][:, :cut]                   # the new colours wipe across
-                self.hang(c, img, BOX['x'], cy, k)
-            label = 'in each other\'s colours' if on else None
-        else:
+        if True:
             p = self.P[0]; ph, pw = p.shape[:2]
-            if self.play == 'reveal':
-                wd = [w_ for f, w_ in self.levels if f <= i][-1]; lv = [f for f, _w in self.levels if f <= i]
-                img = p if named else self.blocks[wd]; label = None if named else 'level %d of %d' % (len(lv), len(self.levels))
-                self.hang(c, img, BOX['x'], BOX['y'], k)
-            elif self.play == 'restyle':
-                f0, img, label = [L for L in self.looks if L[0] <= i][-1]
-                if named: img, label = p, 'the original'
-                x0, y0 = self.hang(c, img, BOX['x'], BOX['y'], k)
-                since = i - (self.name_at if named else f0)
-                if 0 <= since < 4: c[y0:y0 + ph, x0:x0 + pw] = c[y0:y0 + ph, x0:x0 + pw] * (0.6 + 0.1 * since) + 255 * (0.4 - 0.1 * since)   # a flash on the change
-            else:
+            if True:
                 x0, y0 = int(BOX['x'] - pw / 2), int(BOX['y'] - ph / 2)
                 c[y0 - 10:y0 + ph + 10, x0 - 10:x0 + pw + 10] = (196, 160, 92); c[y0 - 3:y0 + ph + 3, x0 - 3:x0 + pw + 3] = 12
                 c[y0:y0 + ph, x0:x0 + pw] = np.array(WALL, np.float32) * 0.6
@@ -219,6 +239,46 @@ class Video:
                 left = sum(1 for t in self.tiles if i < t[1]); label = None if named else '%d pieces to go' % left
         return c, label
 
+    def creep(self, c, i):
+        """The camera closing in, slowly, the whole way (6 %), and a little on every kick."""
+        z = 1 + 0.06 * i / max(1, self.n - 1) + 0.008 * float(self.kick[i])
+        M = np.float32([[z, 0, W / 2 * (1 - z)], [0, z, 860 * (1 - z)]])
+        return cv2.warpAffine(c, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+
+    @staticmethod
+    def wipe(old, new, u, flip=False):
+        """`new` pushed over `old` along a slanted edge, u 0..1, a bright line where they meet."""
+        if u <= 0: return old
+        if u >= 1: return new
+        h, w = old.shape[:2]; lean = 0.22 * h; edge = u * (w + lean + 24) - 12 - np.arange(h, dtype=np.float32) / h * lean
+        x = np.arange(w, dtype=np.float32)[None, :]; d = edge[:, None] - (w - 1 - x if flip else x)
+        m = np.clip(d + 0.5, 0, 1)[..., None]; line = np.clip(1 - np.abs(d) / 7, 0, 1)[..., None]
+        out = old * (1 - m) + new * m
+        return np.clip(out + (255 - out) * line * 0.9, 0, 255).astype(np.uint8)
+
+    def full(self, i, named):
+        """The plays that fill the phone: the picture of frame i (uint8, H x W) and its label."""
+        if self.play == 'swap':
+            half = H // 2 - 4; c = np.full((H, W, 3), 12, np.uint8); bar = 4 * self.spb * FPS; on = self.at <= i < self.back
+            if i < self.at: u = 0.0
+            elif i >= self.back: u = max(0.0, 1 - (i - self.back) / 10.0) * self.traded(self.back - 1, bar)
+            else: u = self.traded(i, bar)
+            for j in (0, 1):
+                y = j * (H // 2 + 4); c[y:y + half] = self.wipe(self.P[j], self.T[j], u, flip=bool(j))
+            return c, 'in each other\'s colours' if u > 0.5 else None
+        p = self.P[0]
+        if self.play == 'reveal':
+            lv = [L for L in self.levels if L[0] <= i]
+            return (p, '?  ?  ?') if named else (self.blocks[lv[-1][1]], 'level %d of %d' % (len(lv), len(self.levels)))
+        looks = [L for L in self.looks if L[0] < self.name_at] + [(self.name_at, p, 'the original')]
+        j = max(q for q, L in enumerate(looks) if L[0] <= i); f0, img, label = looks[j]
+        return (self.wipe(looks[j - 1][1], img, (i - f0 + 1) / 9.0, flip=bool(j % 2)) if j else img), label
+
+    def traded(self, i, bar):
+        """How much of each picture wears the other's colours: across in half a bar, held, back in half a bar, held."""
+        x = ((i - self.at) / bar) % 4; e = lambda v: v * v * (3 - 2 * v)
+        return e(min(1.0, x / 0.5)) if x < 2 else 1 - e(min(1.0, (x - 2) / 0.5))
+
     def frame(self, i):
         c, label = self.picture(i)
         out = Image.fromarray(np.clip(c * (1 + 0.05 * float(self.kick[i])), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(out)
@@ -227,24 +287,25 @@ class Video:
             t = (rows[-1] + ' ' + w_).strip()
             if d.textlength(t, font=self.f_hook) <= W - 200 or not rows[-1]: rows[-1] = t
             else: rows.append(w_)
-        rows = rows[:2]; y0 = Z.SAFE_TOP + (76 if len(rows) == 1 else 42)
+        rows = rows[:2]; y0 = 1258 - 64 * (len(rows) - 1) if self.low else Z.SAFE_TOP + (76 if len(rows) == 1 else 42)
         for j, row in enumerate(rows): d.text((W / 2, y0 + 64 * j), row, font=self.f_hook, fill=(255, 255, 255), anchor='mm', stroke_width=6, stroke_fill=(0, 0, 0))
-        if label: d.text((W / 2, 424), label, font=self.f_small, fill=(236, 206, 130), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
+        if label and self.play == 'puzzle': d.text((W / 2, 424), label, font=self.f_small, fill=(236, 206, 130), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
+        elif label: d.text((W / 2, 1328 if self.low else 440), label, font=self.f_label, fill=(255, 214, 110), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0))
         y = 1426                                                                 # the plate: the name, when it is given
         guess = self.play in ('reveal', 'puzzle')                                # a puzzle never shows its answer, at the end either
         if i >= self.name_at and not guess:
             where = lambda e: e['museum'].replace('The ', '')
             if len(self.works) == 1:
                 e = self.works[0]
-                d.text((W / 2, y - 34), self.cut(d, e['title'], self.f_title, W - 140), font=self.f_title, fill=(250, 244, 230), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
+                y = 1430; d.text((W / 2, y - 34), self.cut(d, e['title'], self.f_title, W - 140), font=self.f_title, fill=(250, 244, 230), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
                 by = ', '.join(x for x in (e.get('artist'), e.get('date')) if x)
                 d.text((W / 2, y + 16), self.cut(d, by, self.f_small, W - 140 - d.textlength(' · ' + where(e), font=self.f_small)) + ' · ' + where(e), font=self.f_small, fill=(226, 220, 206), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
             else:                         # two works, two museums: a row each, the name shortened before the painter or the museum is
                 for j, e in enumerate(self.works):
                     tail = ' · %s · %s' % ((e.get('artist') or 'unknown').split(' (')[0], where(e)); f = self.f_two
                     row = self.cut(d, e['title'].split(' (')[0], f, max(200, W - 90 - d.textlength(tail, font=f))) + tail
-                    d.text((W / 2, y - 36 + 42 * j), self.cut(d, row, f, W - 70), font=f, fill=(250, 244, 230) if j == 0 else (226, 220, 206), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
-        elif guess:
+                    d.text((W / 2, y - 36 + 42 * j), self.cut(d, row, f, W - 70), font=f, fill=(250, 244, 230), anchor='mm', stroke_width=5, stroke_fill=(0, 0, 0))
+        elif self.play == 'puzzle':
             d.text((W / 2, y - 20), '?  ?  ?', font=self.f_title, fill=(236, 206, 130), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
         # the song. Figtree has no ♪ (it drew an empty box, 2026-12-08), so the note is set in DejaVu and the words follow it
         nw, tw = d.textlength('\u266a ', font=self.f_note), d.textlength(self.credit, font=self.f_credit); x = (W - nw - tw) / 2
