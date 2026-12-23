@@ -136,6 +136,6 @@ function draw(f) {
   S.names.forEach((o, i) => { const e = labs[i], a = f < o.a || f > o.b ? 0 : smooth(o.a - 1, o.a + 5, f) * (1 - smooth(o.b - 8, o.b, f)); e.style.opacity = a; if (a) { const p = V(...o.p); p.add(p.clone().add(V(0, R, 0)).normalize().multiplyScalar(o.h * F.e)); const [x, y] = xy(p); e.style.transform = `translate(${(x + 20).toFixed(1)}px,${(y - 17).toFixed(1)}px)`; } });
   const w = S.says.find((o) => s >= o[0] && s < o[1]); $('line').innerHTML = w ? w[2] : ''; $('line').style.opacity = w ? (w[0] === 0 ? 1 : smooth(w[0], w[0] + .08, s)) * (1 - smooth(w[1] - .08, w[1], s)) : 0; $('title').style.opacity = 1; $('shade').style.opacity = 1 - home * .4;
 }
-function renderAt(t) { const f = clamp(Math.round(t * 30), 0, N - 1); draw(f); composer.render(); }
+function renderAt(t) { const f = clamp(Math.round(t * 30) + (S.at || 0), 0, N - 1); draw(f); composer.render(); }
 renderAt(window.__hfThreeTime || 0); ready();
 </script></div></body></html>

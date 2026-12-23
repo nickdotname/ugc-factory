@@ -545,3 +545,5 @@ since). When a page is renamed, change its handle in ACCOUNTS there, `HANDLES` i
 - **Try runs share the runners with `publish.yml`**: seven queued render jobs made live posts late. `max-parallel: 2`, one try run at a time, stills locally first.
 
 - **Never `import nightly` in a test or a script**: it is a job, not a module, and starts tonight's rendering (2026-12-22: a test did; it was stopped before anything was uploaded or pushed). Load the one function with `ast`, as tests/test_nightly.py and tests/test_penletter.py do.
+- **A black block over a whole three.js frame** (2026-12-23, terra/drops.html): one NaN pixel, spread by the bloom. `pow()` of a number a hair under zero is NaN in GLSL: clamp the base, and clamp what goes into the bloom.
+- **`timeout` round a renderer that starts Chrome** (2026-12-23) stops Python only; Chrome and npx go on and hold the job until its own limit. Give the job a short `timeout-minutes` instead.
