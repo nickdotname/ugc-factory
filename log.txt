@@ -1,4 +1,4 @@
 sheet /tmp/o/s3.png
 sheet /tmp/o/s2.png
-sheet /tmp/o/s1.png
 sheet /tmp/o/s4.png
+sheet /tmp/o/s1.png
