@@ -1,44 +1,44 @@
 300 / 529
 450 / 529
 done /home/runner/work/ugc-factory/ugc-factory/out/reply.mp4 {'play': 'reply'} 17.6 s
-reply 18.68s
+reply 16.49s
 450 / 614
 600 / 614
 done /home/runner/work/ugc-factory/ugc-factory/out/heat.mp4 {'play': 'heat'} 20.5 s
-heat 24.02s
+heat 20.77s
 450 / 655
 600 / 655
-done /home/runner/work/ugc-factory/ugc-factory/out/ill.mp4 {'play': 'store'} 21.8 s
-ill 17.86s
+done /home/runner/work/ugc-factory/ugc-factory/out/bill.mp4 {'play': 'bill'} 21.8 s
+bill 9.21s
 300 / 585
 450 / 585
-done /home/runner/work/ugc-factory/ugc-factory/out/tore.mp4 {'play': 'store'} 19.5 s
-tore 15.90s
+done /home/runner/work/ugc-factory/ugc-factory/out/store.mp4 {'play': 'store'} 19.5 s
+store 13.88s
 300 / 507
 450 / 507
-done /home/runner/work/ugc-factory/ugc-factory/out/rip.mp4 {'play': 'store'} 16.9 s
-rip 13.93s
+done /home/runner/work/ugc-factory/ugc-factory/out/trip.mp4 {'play': 'trip'} 16.9 s
+trip 10.20s
 300 / 514
 450 / 514
-done /home/runner/work/ugc-factory/ugc-factory/out/alls.mp4 {'play': 'store'} 17.1 s
-alls 14.47s
+done /home/runner/work/ugc-factory/ugc-factory/out/halls.mp4 {'play': 'halls'} 17.1 s
+halls 13.24s
 300 / 590
 450 / 590
-done /home/runner/work/ugc-factory/ugc-factory/out/ark.mp4 {'play': 'store'} 19.7 s
-ark 16.52s
+done /home/runner/work/ugc-factory/ugc-factory/out/park.mp4 {'play': 'park'} 19.7 s
+park 26.80s
 300 / 585
 450 / 585
-done /home/runner/work/ugc-factory/ugc-factory/out/and.mp4 {'play': 'store'} 19.5 s
-and 16.30s
+done /home/runner/work/ugc-factory/ugc-factory/out/sand.mp4 {'play': 'sand'} 19.5 s
+sand 12.22s
 300 / 507
 450 / 507
-done /home/runner/work/ugc-factory/ugc-factory/out/ane.mp4 {'play': 'store'} 16.9 s
-ane 14.38s
+done /home/runner/work/ugc-factory/ugc-factory/out/lane.mp4 {'play': 'lane'} 16.9 s
+lane 16.43s
 300 / 514
 450 / 514
-done /home/runner/work/ugc-factory/ugc-factory/out/old.mp4 {'play': 'store'} 17.1 s
-old 14.47s
-450 / 631
-600 / 631
-done /home/runner/work/ugc-factory/ugc-factory/out/ridge.mp4 {'play': 'store'} 21.0 s
-ridge 17.27s
+done /home/runner/work/ugc-factory/ugc-factory/out/hold.mp4 {'play': 'hold'} 17.1 s
+hold 9.16s
+450 / 695
+600 / 695
+done /home/runner/work/ugc-factory/ugc-factory/out/fridge.mp4 {'play': 'fridge'} 23.2 s
+fridge 10.28s
