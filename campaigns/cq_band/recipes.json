@@ -22066,6 +22066,153 @@
     ]
    ],
    "clip": "hook_49.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_gags_508748.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "gags",
+   "seed": 508748,
+   "window": [
+    39.74,
+    53.5
+   ],
+   "plan": {
+    "t0": 39.74,
+    "t1": 53.5,
+    "route": [
+     "hair"
+    ],
+    "stunts": [],
+    "what": "gags",
+    "trial": true
+   },
+   "knobs": {
+    "verse": "hair",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_rhymes_362688.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "rhymes",
+   "seed": 362688,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "caption": "the rhymes in this verse, in color",
+    "window": [
+     119.71,
+     137.99
+    ],
+    "rhymes": 12,
+    "sounds": 4,
+    "own_credit": true,
+    "trial": true
+   },
+   "knobs": {
+    "verse": "shoulder",
+    "look": "night",
+    "ask": "shape",
+    "thread": "arcs",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01_breakdown_29891.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 29891,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "Talk, built up one part at a time.",
+    "window": [
+     24.96,
+     44.63
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS",
+     "REST"
+    ],
+    "hits": "project",
+    "mode": "build",
+    "sections": [
+     [
+      "BASS",
+      0.0,
+      3.93
+     ],
+     [
+      "BASS + DRUMS",
+      3.93,
+      7.87
+     ],
+     [
+      "BASS + DRUMS + THE REST",
+      7.87,
+      11.8
+     ],
+     [
+      "FULL MIX",
+      11.8,
+      19.67
+     ]
+    ],
+    "lift_db": {
+     "G0": 7.2,
+     "G1": -1.0,
+     "G2": -2.1
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "mint",
+    "look": "gig",
+    "order": "bass-drums-vocals",
+    "mode": "build",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22272,18 +22419,35 @@
    "accent": [
     "coral",
     "ember",
-    "mint"
+    "mint",
+    "dusk",
+    "ice",
+    "sodium"
    ],
    "look": [
     "stage",
     "sprouts",
-    "gig"
+    "gig",
+    "foamroom",
+    "garage",
+    "rooftop",
+    "bedroom",
+    "car"
    ],
    "order": [
     "drums-bass-vocals",
     "bass-drums-vocals",
     "drums-vocals-bass",
     "vocals-drums-bass"
+   ],
+   "mode": [
+    "breakdown",
+    "build",
+    "strip",
+    "filter",
+    "room",
+    "solo",
+    "swap"
    ]
   },
   "sides": {
@@ -22328,6 +22492,30 @@
    ],
    "game": [
     "parts"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "hair"
+   ]
+  },
+  "rhymes": {
+   "verse": [
+    "shoulder"
+   ],
+   "look": [
+    "board",
+    "night",
+    "paper"
+   ],
+   "ask": [
+    "colour",
+    "shape",
+    "verse"
+   ],
+   "thread": [
+    "arcs",
+    "straight"
    ]
   }
  },
@@ -22412,6 +22600,12 @@
     "bass-drums-vocals": 2.0,
     "drums-vocals-bass": 1.0,
     "vocals-drums-bass": 1.0
+   }
+  },
+  "rhymes": {
+   "thread": {
+    "arcs": 2.0,
+    "straight": 1.0
    }
   }
  },
@@ -22617,18 +22811,35 @@
    ],
    "accent": [
     "coral",
+    "dusk",
     "ember",
-    "mint"
+    "ice",
+    "mint",
+    "sodium"
    ],
    "look": [
     "stage",
-    "gig"
+    "gig",
+    "foamroom",
+    "garage",
+    "rooftop",
+    "bedroom",
+    "car"
    ],
    "order": [
     "drums-bass-vocals",
     "bass-drums-vocals",
     "drums-vocals-bass",
     "vocals-drums-bass"
+   ],
+   "mode": [
+    "breakdown",
+    "build",
+    "strip",
+    "filter",
+    "room",
+    "solo",
+    "swap"
    ]
   },
   "sides": {
@@ -22673,6 +22884,30 @@
    ],
    "game": [
     "parts"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "hair"
+   ]
+  },
+  "rhymes": {
+   "verse": [
+    "shoulder"
+   ],
+   "look": [
+    "board",
+    "night",
+    "paper"
+   ],
+   "ask": [
+    "colour",
+    "shape",
+    "verse"
+   ],
+   "thread": [
+    "arcs",
+    "straight"
    ]
   }
  }
