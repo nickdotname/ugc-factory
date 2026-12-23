@@ -1,5 +1,8 @@
 {
  "hair-of-the-dog": [
   {"key": "hair", "live": true, "t0": 39.74, "t1": 53.5, "last": "horsie", "what": "a rubber-hose cartoon of Dylan: his hair is the dog, a wrestled worm, 2030 glasses, a dande-lion, a wisdom tooth"}
+ ],
+ "evil-close-quarters": [
+  {"key": "manuscript", "live": false, "t0": 153.0, "t1": 171.6, "last": "neutered", "engine": "manuscript", "what": "an illuminated manuscript that comes alive: a hat of four storeys, a post in the Coliseum, a call in six arches, an astrolabe rocket, a cone that is a halo"}
  ]
 }
