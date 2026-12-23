@@ -781,7 +781,7 @@ OWN_CREDIT = {'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college
 # 2026-12-22, read off the published videos: the band also sat on stopit's red outline (the thing you pause on), the full vessel of the
 # pour, the last combed pattern of a sand dish and the finished picture of tinycode. All of these can name the song themselves (the
 # `credit` knob, studio/credit.py), and the caption and first comment always do.
-OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost'}
+OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost', 'glitch'}
 
 
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
