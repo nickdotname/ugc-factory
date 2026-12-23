@@ -133,7 +133,7 @@ def _seen(ox, oy, oz, dx, dy, dz, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, 
             elif Bk[who] == TOWER and face != 2:                                    # five floors of glass
                 u = (L1 if face == 0 else L0) * 7; v = (L2 * .5 + .5) * 5; fu, fv = u - math.floor(u), v - math.floor(v); far = min(1.0, max(0.0, (3.0 / (t * px) - 1.2) / 4))
                 pane = (.12 < fu < .88 and .22 < fv < .86); rn = math.sin(math.floor(u) * 91.7 + math.floor(v) * 47.3 + who * 13.1) * 43758.5; rn -= math.floor(rn)
-                if pane: m = far * (.55 if rn < .72 else 0.0); c0 *= 1 - m; c1 *= 1 - m * .8; c2 *= 1 - m * .6; glow = far * (.9 if rn > .86 else 0.0); shine = 1.0
+                if pane: m = far * (.34 if rn < .72 else 0.0); c0 *= 1 - m; c1 *= 1 - m * .7; c2 *= 1 - m * .4; glow = far * (.35 if rn > .90 else 0.0); shine = 1.0
                 if L2 > .93: c0, c1, c2 = c0 * .5 + .45, c1 * .5 + .45, c2 * .5 + .45
         elif what == 2: nx, ny, nz = (x - S[who, 0]) / S[who, 3], (y - S[who, 1]) / S[who, 3], (z - S[who, 2]) / S[who, 3]; c0, c1, c2 = Sc[who, 0], Sc[who, 1], Sc[who, 2]; shine = .15
         elif what == 3:
@@ -159,7 +159,7 @@ def _seen(ox, oy, oz, dx, dy, dz, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, 
             qx, qy = x - B[i, 0], y - B[i, 1]; u = max(0.0, abs(qx * B[i, 3] + qy * B[i, 4]) - B[i, 12]); v = max(0.0, abs(qx * B[i, 6] + qy * B[i, 7]) - B[i, 13]); d = math.sqrt(u * u + v * v) / h
             if d < 1.2: ao *= 1 - .45 * math.exp(-d * 5)
         tag += 2 * int(lit)
-    else: ao = .72 + .28 * min(1.0, z / (unit * .25)) if what == 1 else 1.0; tag = tag * 2 + int(lit)
+    else: ao = (1.35 if what == 1 and Bk[who] == TOWER else .72 + .28 * min(1.0, z / (unit * .25))) if what == 1 else 1.0; tag = tag * 2 + int(lit)
     k0 = SKY[4, 0] * 1.35 * dif * lit; k1 = SKY[4, 1] * 1.35 * dif * lit; k2 = SKY[4, 2] * 1.35 * dif * lit; up = (.31 + .20 * (.5 + .5 * nz)) * ao; bounce = .10 * (1 - nz) * ao
     r_, g_, b_ = c0 * (k0 + SKY[1, 0] * up + G[0, 0] * bounce), c1 * (k1 + SKY[1, 1] * up + G[0, 1] * bounce), c2 * (k2 + SKY[1, 2] * up + G[0, 2] * bounce)
     if shine > 0:                                                                    # sky in the polish, more at a glance; the sun's own spark

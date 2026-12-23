@@ -11,7 +11,7 @@ QUESTIONS = {
     'blocks': dict(steps=12, a=lambda k: 100 * 2 ** k, b=lambda k: 3 ** k, unit='blocks', built=True, says='a head start is only a number of steps'),
     # two ponds the size of 65,536 lily pads, one given 4,096 pads a step, one pad doubling in the other. They are full on the SAME step:
     # a dead heat. One step before, the first is 94 % covered and the second half empty.
-    'pond': dict(steps=16, a=lambda k: 4096 * k, b=lambda k: 2 ** k, unit='lily pads', built=False, says='half full is one step from full'),
+    'pond': dict(steps=16, a=lambda k: 4096 * k, b=lambda k: 2 ** k, unit='lily pads', built=True, says='half full is one step from full'),
     # a tower that gets 15 m taller a step against a row of dominoes, the first 5 mm high and each 1.5 times the one before (about the most a
     # domino can knock over: L. Whitehead, American Journal of Physics 51, 1983). Domino 29 is 426 m, the tower 420 m. Then the 5 mm one is pushed. In micrometres, so the numbers stay whole.
     'dominoes': dict(steps=28, a=lambda k: 15 * 10 ** 6 * k, b=lambda k: 5000 * 3 ** k // 2 ** k, unit='micrometres', built=True, says='a fingertip can bring down a tower'),
