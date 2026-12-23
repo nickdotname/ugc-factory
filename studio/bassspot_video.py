@@ -18,6 +18,7 @@ Ours computes what theirs illustrates:
   is real: every point on it is the same distance from both speakers. The label gives the note and its frequency.
 * The sound follows the dancers: the master is split at 150 Hz and the low part is turned down by how weak the field
   is where the lead dancer stands (down to -14 dB in the cold corner), so the viewer hears the bass arrive at B.
+* Ours starts on the hot spot (2026-12-22): the bass at once, then they walk off it and it goes, and the rest is finding it again.
 * No question to the comments; the outro is the song credit.
 Knobs: room (the floor's size and wall reflectivity), ask (the question)."""
 import json, math, os, random, subprocess, sys
@@ -133,16 +134,16 @@ class Run:
             v = F[int(y * g), int(x * g)]
             if v < best and np.hypot(x - self.B[0], y - self.B[1]) > 0.35: best, A = v, np.array([x, y])
         self.A = A
-        start = np.array([A[0] + (0.06 if side == 0 else -0.06), min(0.95, A[1] + 0.12)])
+        start = self.B                                    # they are on the hot spot at frame 0, and walk off it
         mid = (A + self.B) / 2 + np.array([r.uniform(-0.12, 0.12), r.uniform(0.02, 0.12)])
         self.pts = [start, A, mid, self.B]
 
     def pos(self, b):
         """Where the lead dancer is at beat b (0..1 floor coords) and how far through the story we are."""
-        nb = self.nb; s1, s2, s3 = nb * 0.12, nb * 0.32, nb * 0.68
+        nb = self.nb; s1, s2, s3 = 3.0, nb * 0.32, nb * 0.68      # 2026-12-22: half the viewers left while nothing happened for two seconds; now the bass is there at once, and gone by the second bar
         p0, pA, pM, pB = self.pts
-        if b < s1: return p0 + (pA - p0) * 0.0, 'look'
-        if b < s1 + 3: return p0 + (pA - p0) * smoother((b - s1) / 3), 'look'
+        if b < s1: return p0, 'here'
+        if b < s1 + 3: return p0 + (pA - p0) * smoother((b - s1) / 3), 'gone'
         if b < s2: return pA, 'A'
         if b < s3:
             u = smoother((b - s2) / (s3 - s2))
@@ -187,13 +188,13 @@ class Run:
         rrect(c, FX, FY, FW, FW, 10 * S); c.set_source_rgba(*rgb((140, 150, 190), 0.55 * a)); c.set_line_width(2 * S); c.stroke()
 
     def tag(self, c, q, s, col, a):
-        x, y = self.fxy(q); x += 0 * S; y -= 142 * S
+        x, y = self.fxy(q); x += 0 * S; y -= 208 * S
         rrect(c, x - 14 * S, y - 14 * S, 28 * S, 28 * S, 3 * S); c.set_source_rgba(*rgb((20, 26, 40), 0.75 * a)); c.fill_preserve()
         c.set_source_rgba(*rgb(col, a)); c.set_line_width(1.8 * S); c.stroke()
         text(c, s, x, y + 1 * S, 'semi', 16 * S, col, a, 'c')
 
     def chibi(self, c, x, y, col, face, bob, step, a, flip=1):
-        sc = 1.0 * S
+        sc = 1.4 * S
         c.save(); c.translate(x, y)
         c.save(); c.scale(1, 0.3); c.arc(0, 0, 22 * sc, 0, 2 * math.pi); c.restore(); c.set_source_rgba(0, 0, 0, 0.35 * a); c.fill()
         lift = -bob * 6 * sc
@@ -257,22 +258,22 @@ class Run:
                 q = (1 - w) ** 2 * pA + 2 * (1 - w) * w * pM + w * w * pB
                 x, y = self.fxy(q); (c.move_to if k == 0 else c.line_to)(x, y)
             c.stroke(); c.set_dash([])
-        if phase == 'B':
+        if phase in ('B', 'here'):
             x, y = self.fxy(self.B)
             for k in range(3):
                 rr = (24 + k * 20 + 14 * kick) * S
                 c.save(); c.translate(x, y); c.scale(1, 0.42); c.arc(0, 0, rr, 0, 2 * math.pi); c.restore()
                 c.set_source_rgba(*rgb((255, 190, 220), (0.7 - 0.18 * k) * a)); c.set_line_width(2.4 * S); c.stroke()
         bob = abs(math.sin(math.pi * b)) if phase != 'move' else abs(math.sin(math.pi * b * 2)) * 0.6
-        step = math.sin(math.pi * b * 2) if phase in ('move',) or (nb * 0.12 < b < nb * 0.12 + 3) else 0.0
+        step = math.sin(math.pi * b * 2) if phase in ('move',) or phase == 'gone' else 0.0
         happy = 1.0 if v > 0.6 else 0.0
         x, y = self.fxy(lead)
-        fo = np.array([0.065, 0.015]) if phase != 'B' else np.array([0.07, 0.02])
-        if phase == 'B': bob = abs(math.sin(math.pi * b)) * (0.6 + 0.6 * kick)
+        fo = np.array([0.092, 0.02]) if phase not in ('B', 'here') else np.array([0.098, 0.028])
+        if phase in ('B', 'here'): bob = abs(math.sin(math.pi * b)) * (0.6 + 0.6 * kick)
         x2, y2 = self.fxy(lead - fo)
-        self.chibi(c, x2, y2, duo.RED, happy, abs(math.sin(math.pi * (b + 0.5))) if phase == 'B' else bob, -step, a, -1)
+        self.chibi(c, x2, y2, duo.RED, happy, abs(math.sin(math.pi * (b + 0.5))) if phase in ('B', 'here') else bob, -step, a, -1)
         self.chibi(c, x, y, duo.BLUE, happy, bob, step, a)
-        if b > nb * 0.12: self.tag(c, self.A, 'A', CYAN, a)
+        if b > 3: self.tag(c, self.A, 'A', CYAN, a * smooth((b - 3) / 1.0))
         if phase == 'B' or b > nb * 0.6: self.tag(c, self.B, 'B', PINK, a * smooth((b - nb * 0.6) / 1.0))
         # legend, status, meter
         ly = FY + FW + 26 * S
@@ -282,7 +283,8 @@ class Run:
         grd = cairo.LinearGradient(gx0, 0, gx1, 0); grd.add_color_stop_rgba(0, *rgb((46, 64, 92), a)); grd.add_color_stop_rgba(1, *rgb((236, 58, 138), a))
         c.rectangle(gx0, ly + 20 * S, gx1 - gx0, 7 * S); c.set_source(grd); c.fill()
         text(c, 'STRONGER', 475 * S, ly + 24 * S, 'semi', 14 * S, PINK, a, 'l')
-        if phase == 'look': st, col = 'LOOKING FOR BASS...', WHITE
+        if phase == 'here' or (phase == 'gone' and v > 0.5): st, col = 'FEEL THAT?', PINK
+        elif phase == 'gone': st, col = 'WHERE DID IT GO?', WHITE
         elif phase == 'A': st, col = 'A / WEAKER BASS', CYAN
         elif phase == 'move': st, col = 'KEEP MOVING...', WHITE
         else: st, col = 'B / FOUND IT.', PINK
@@ -294,7 +296,7 @@ class Run:
             on = k < lvl
             colm = PINK if lvl >= 8 else CYAN
             c.set_source_rgba(*rgb(colm if on else (52, 56, 76), a)); c.fill()
-        line = 'SAME SONG. DIFFERENT SPOT.' if phase != 'B' else 'STAND WHERE IT HITS.'
+        line = 'SAME SONG. DIFFERENT SPOT.' if phase not in ('B',) else 'STAND WHERE IT HITS.'
         o = smooth((b - end) / 0.8)
         text(c, line, W / 2, ly + 150 * S, 'bold', 23 * S, WHITE, a * (1 - smooth((b - end + 0.5) / 0.5)), 'c')
         if o > 0:

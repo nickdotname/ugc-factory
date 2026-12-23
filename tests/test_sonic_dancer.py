@@ -65,8 +65,16 @@ def test_the_two_dancers_take_turns():
     run = F.Run(str(REPO / 'studio' / 'songs' / 'talk'), 5, 40.0)
     at = lambda share: run.picture(int(np.searchsorted(run.bpos, run.nb * share)))[700:1200].astype(int).max(2)
     left = lambda p: (p[:, 90:520] > 150).sum(); right = lambda p: (p[:, 650:990] > 150).sum()
-    both, a, b = at(.12), at(.42), at(.67)
-    assert left(a) > 5 * right(a) and right(b) > 5 * left(b) and min(left(both), right(both)) > 200
+    first, second, both, a, b = at(2 / run.nb), at(7 / run.nb), at(.40), at(.58), at(.70)                # a bar of A from frame 0, a bar of B, then both
+    for x, y in ((first, second), (a, b)): assert left(x) > 5 * right(x) and right(y) > 5 * left(y)
+    assert min(left(both), right(both)) > 200
+
+
+def test_the_bass_is_there_at_once_and_then_gone():
+    np = pytest.importorskip('numpy'); pytest.importorskip('cairocffi'); pytest.importorskip('scipy'); pytest.importorskip('librosa')
+    import bassspot_video as B
+    run = B.Run(str(REPO / 'studio' / 'songs' / 'talk'), 5, 40.0); at = lambda b: run.value(run.pos(b)[0])
+    assert at(0) > .9 and at(7) < .3 and at(run.nb - 1) > .9
 
 
 def test_places_drew_the_filters_it_plays():
