@@ -53,3 +53,14 @@ def test_every_script_follows_the_rules():
 def test_the_numbers_on_screen():
     assert L.feet(1) == '1 FT' and L.feet(10) == '512 FT' and L.feet(12) == '2,048 FT' and L.feet(17) == '12 MILES'
     assert 2 ** 30 / 5280 < 238900 < 2 ** 31 / 5280 and L.feet(32) == '406,720 MILES'          # 32 is the first jump past the Moon
+
+
+def test_every_pose_face_place_and_light_the_actions_name_exists():
+    """A film once died at its sixth second on a pose nobody had drawn."""
+    page, acts = _rd('studio', 'animkit', 'skills', 'blox', 'law.html'), _rd('studio', 'animkit', 'skills', 'blox', 'law_actions.js')
+    block = lambda a, b: page[page.index(a):page.index(b, page.index(a))]
+    poses = set(re.findall(r'^  (\w+): \(', block('const POSE = {', '};\nconst zero'), re.M)); faces = set(re.findall(r"'(\w+)'", block('const F2 = {}', 'F2[m]'))); places = set(re.findall(r"addPlace\('(\w+)'", page)); lights = set(re.findall(r'^  (\w+): \{ sky', page, re.M))
+    used = lambda key: {w for e in re.findall(key + r": ([^,}]*(?:\[[^\]]*\][^,}]*)*)", acts) for w in re.findall(r"'([a-z0-9]+)'", re.sub(r"(===|!==) '\w+'", '', e))} - {'n', 'red'}
+    assert used('pose') <= poses, used('pose') - poses
+    assert used('face') <= faces, used('face') - faces
+    assert set(re.findall(r"place\('(\w+)'", acts)) <= places and set(re.findall(r"place\([^,]+, '(\w+)'", acts)) <= lights
