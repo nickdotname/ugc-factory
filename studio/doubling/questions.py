@@ -11,11 +11,10 @@ QUESTIONS = {
     'blocks': dict(steps=12, a=lambda k: 100 * 2 ** k, b=lambda k: 3 ** k, unit='blocks', built=True, says='a head start is only a number of steps'),
     # two ponds the size of 65,536 lily pads, one given 4,096 pads a step, one pad doubling in the other. They are full on the SAME step:
     # a dead heat. One step before, the first is 94 % covered and the second half empty.
-    'pond': dict(steps=16, a=lambda k: 4096 * k, b=lambda k: 2 ** k, unit='lily pads', built=False, says='half full is one step from full'),
-    # a lift that climbs 15 m a step against a row of dominoes, the first 5 mm high and each 1.5 times the one before (about the most a
-    # domino can knock over: L. Whitehead, American Journal of Physics 51, 1983). Domino 29 is 426 m, the lift is at 420 m; the
-    # Empire State Building's roof is at 381 m. Then the 5 mm one is pushed. In micrometres, so the numbers stay whole.
-    'dominoes': dict(steps=28, a=lambda k: 15 * 10 ** 6 * k, b=lambda k: 5000 * 3 ** k // 2 ** k, unit='micrometres', built=False, says='a fingertip can bring down a tower'),
+    'pond': dict(steps=16, a=lambda k: 4096 * k, b=lambda k: 2 ** k, unit='lily pads', built=True, says='half full is one step from full'),
+    # a tower that gets 15 m taller a step against a row of dominoes, the first 5 mm high and each 1.5 times the one before (about the most a
+    # domino can knock over: L. Whitehead, American Journal of Physics 51, 1983). Domino 29 is 426 m, the tower 420 m. Then the 5 mm one is pushed. In micrometres, so the numbers stay whole.
+    'dominoes': dict(steps=28, a=lambda k: 15 * 10 ** 6 * k, b=lambda k: 5000 * 3 ** k // 2 ** k, unit='micrometres', built=True, says='a fingertip can bring down a tower'),
     # a million dollars today against one cent that doubles every day: day 27 is $671,088.64, day 28 is $1,342,177.28. The million is ten
     # thousand notes, a small stack; the cents are a heap as big as a house. In cents.
     'penny': dict(steps=28, a=lambda k: 10 ** 8, b=lambda k: 2 ** (k - 1) if k else 0, unit='cents', built=False, says='patience is worth more than a million'),
@@ -36,3 +35,4 @@ def _fact(k):
 
 
 BUILT = sorted(q for q, v in QUESTIONS.items() if v['built'])
+HELD = ('dominoes', 'pond')                 # drawn, waiting for Dylan's yes (2026-12-23): never picked by dice; `retire` in studio/nightly.yaml holds the learner

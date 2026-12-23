@@ -5,7 +5,7 @@ Back to [[README]]. Source of truth: `accounts.yaml` (channels) and `campaigns/*
 | account | `accounts.yaml` name | campaign | style(s) / renderer | posts/day | window (NY) |
 |---|---|---|---|---|---|
 | @close__quarters | close_quarters_ig | cq_band | lofi, cover_band (ASCII cover art, trial reels, since 2026-12-07), cutout, cursor, mv (band dropped: its library stock is no longer booked) (lyric styles: the band's own footage) | **3** since 2026-12-15 (+ breakdown 1: the song taken apart, each part heard alone); 2 since 2026-12-07 (lofi 1 + cover_band 1 trial reel, `style_quota`); **1** from 2026-12-06 (lofi; cutout/cursor/mv stock fills a day lofi is short; `style_quota {lofi: 1}`). 4 until then; Dylan adds filmed posts | 9–23 |
-| @dylancantor23 | dylancantor23_ig | cq_producer | producer (stems build / strip in a DAW; 10-14 s, no full cut since 2026-11-29), mv (the band's music video) | **1** since 2026-12-06 (producer 1 a night; mv stock kept, no quota). 3 until then; trial setting untouched | 9–23 |
+| @dylancantor23 | dylancantor23_ig | cq_producer | songcity (the session as a 3D city, since 2026-12-23), breakdown, sides; producer (the DAW) off since 2026-12-23, mv stock kept | **3**, one of each a day, all trial reels (posts a day unchanged by songcity) | 9–23 |
 | @the.loose.change (was nickdotname) | nickdotname_ig (Buffer) | nick_studio, closequarters (**paused** 2026-11-24: every meme clip in its pool was ripped film/TV/game footage) | type (kinetic lyrics) + memes | 1 + 0 | 12–23 / all day |
 | @psychedelic.station | psychedelic_station_ig | psy_station | psy (+ fact reels; collage dropped, its stock no longer booked; `mind` explainers built 2026-12-20, target paused); `spirit` conversations and `holo` figures built 2026-12-20, targets paused | 1 + **1** fact reel since 2026-12-06 (`PER_DAY` in studio/post_factreel.py; 2 until then) | 12–23 |
 | @nostalgia.hub.vhs | nostalgia_ig | nostalgia | **dream** (since 2026-12-08: liminal places built in Blender, studio/dream_video.py) + fact reels (the old liminal tapes: 0 since 2026-11-29) | 1 + 2 fact reels | 12–23 |
@@ -86,7 +86,7 @@ crying.in.trader.joes and carried the recommendation-guideline risk; the clean l
 carousel job is off; fact reels run twice a day on nostalgia and on psychedelic.station with non-drug specs only; niche
 windows open at noon New York (10–11 was the weakest hour, 17 and 20–23 the best); no two posts within 60 minutes on one
 account across jobs. The band accounts post **normal reels, not trials** (`trial_reels: false`). Each campaign has its own
-three first-comment wordings. cq_band picks by `selection.style_quota` (lofi 1, cutout 1, cursor 1, mv 1; a quota style never takes more than its slots, so a short style leaves its slot empty); cq_producer reserves one slot for mv and producer fills the rest. mv videos are built
+three first-comment wordings. cq_band picks by `selection.style_quota` (lofi 1, cutout 1, cursor 1, mv 1; a quota style never takes more than its slots, so a short style leaves its slot empty); cq_producer has one slot each for breakdown, sides and songcity (since 2026-12-23; producer's before). mv videos are built
 on footage marked `trial` (studio/mv/index.json), so they post as trial reels on both accounts.
 
 ### Adrianne's pages (2026-11-25)

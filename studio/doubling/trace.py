@@ -1,0 +1,206 @@
+"""A small ray tracer for true-scale scenes (dominoes.py): from 5 mm to a kilometre in one picture, one sun with real shadows, haze.
+
+A scene is arrays: BOX rows (centre 3, its three axes 9, half sizes 3), their colours and what is on them (KIND), BALL rows (centre, radius),
+CAN rows (upright cylinders: x, y, foot, radius, height), and a city: one block of flats per square of a grid. shoot() draws it from an
+eye with a principal point of its own, once a pixel, then four times wherever an edge, a shadow or a print runs through. z is up."""
+import math
+import numpy as np, numba as nb
+
+PLAIN, DOMINO, TOWER = 0, 1, 2
+
+
+@nb.njit(cache=False, fastmath=True, inline='always')
+def _box(B, i, ox, oy, oz, dx, dy, dz):
+    px, py, pz = ox - B[i, 0], oy - B[i, 1], oz - B[i, 2]; lo, hi, f = -1e18, 1e18, 0
+    for c in range(3):
+        a, b, e = B[i, 3 + 3 * c], B[i, 4 + 3 * c], B[i, 5 + 3 * c]; o = px * a + py * b + pz * e; d = dx * a + dy * b + dz * e; h = B[i, 12 + c]
+        if abs(d) < 1e-12: d = 1e-12
+        u, v = (-h - o) / d, (h - o) / d
+        if u > v: u, v = v, u
+        if u > lo: lo = u; f = c
+        if v < hi: hi = v
+        if lo > hi: return 1e18, 0
+    return (lo, f) if hi > 0 and lo > 0 else (1e18, 0)
+
+
+@nb.njit(cache=False, fastmath=True)
+def _hit(ox, oy, oz, dx, dy, dz, B, S, C, city, cell, cx0, cy0, eps, near):
+    """(how far, what: 0 nothing, 1 box, 2 ball, 3 can, 4 flats; which; face). near: any hit will do (a shadow)."""
+    best, what, who, face = 1e18, 0, 0, 0
+    for i in range(B.shape[0]):
+        t, f = _box(B, i, ox, oy, oz, dx, dy, dz)
+        if eps < t < best:
+            best, what, who, face = t, 1, i, f
+            if near: return best, what, who, face
+    for i in range(S.shape[0]):
+        px, py, pz = ox - S[i, 0], oy - S[i, 1], oz - S[i, 2]; b = px * dx + py * dy + pz * dz; q = b * b - (px * px + py * py + pz * pz) + S[i, 3] ** 2
+        if q > 0:
+            t = -b - math.sqrt(q)
+            if eps < t < best:
+                best, what, who, face = t, 2, i, 0
+                if near: return best, what, who, face
+    for i in range(C.shape[0]):
+        px, py = ox - C[i, 0], oy - C[i, 1]; a = dx * dx + dy * dy + 1e-18; b = px * dx + py * dy; q = b * b - a * (px * px + py * py - C[i, 3] ** 2)
+        if q <= 0: continue
+        t = (-b - math.sqrt(q)) / a; z = oz + t * dz; f = 0
+        if z > C[i, 2] + C[i, 4] and dz < 0:
+            t = (C[i, 2] + C[i, 4] - oz) / dz; x, y = px + t * dx, py + t * dy; f = 1
+            if x * x + y * y > C[i, 3] ** 2: continue
+        elif z < C[i, 2] or z > C[i, 2] + C[i, 4]: continue
+        if eps < t < best:
+            best, what, who, face = t, 3, i, f
+            if near: return best, what, who, face
+    n, m = city.shape; top = 62.0                                             # the flats, square by square along the ray
+    t = 0.0
+    if oz > top:
+        if dz >= 0: return best, what, who, face
+        t = (top - oz) / dz
+    gx, gy = (ox + t * dx - cx0) / cell, (oy + t * dy - cy0) / cell; vx, vy = dx / cell, dy / cell
+    if abs(vx) < 1e-15: vx = 1e-15
+    if abs(vy) < 1e-15: vy = 1e-15
+    u0, u1 = -gx / vx, (n - gx) / vx; w0, w1 = -gy / vy, (m - gy) / vy
+    s = max(0.0, min(u0, u1), min(w0, w1)); e = min(max(u0, u1), max(w0, w1))
+    if s >= e: return best, what, who, face
+    gx += vx * (s + 1e-9); gy += vy * (s + 1e-9); t += s; i, j = int(math.floor(gx)), int(math.floor(gy)); si, sj = (1 if vx > 0 else -1), (1 if vy > 0 else -1)
+    for _ in range(90):
+        if i < 0 or j < 0 or i >= n or j >= m or t > best: break
+        z = oz + t * dz
+        if (z > top and dz > 0) or z < 0: break
+        h = city[i, j]
+        if h > 0:
+            k = .30 + .08 * math.sin(i * 7.7 + j * 3.1); x0, x1 = cx0 + (i + .5 - k) * cell, cx0 + (i + .5 + k) * cell; y0, y1 = cy0 + (j + .5 - .34) * cell, cy0 + (j + .5 + .34) * cell
+            a, b = (x0 - ox) / dx if dx else -1e18, (x1 - ox) / dx if dx else 1e18
+            if a > b: a, b = b, a
+            c, d = (y0 - oy) / dy if dy else -1e18, (y1 - oy) / dy if dy else 1e18
+            if c > d: c, d = d, c
+            g, q = (0 - oz) / dz if dz else -1e18, (h - oz) / dz if dz else 1e18
+            if g > q: g, q = q, g
+            lo = max(a, c, g); hi = min(b, d, q)
+            if lo < hi and eps < lo < best:
+                best, what, who = lo, 4, i * m + j; face = 0 if lo == a else 1 if lo == c else 2; break
+        tx = ((i + (si > 0)) - gx) / vx; ty = ((j + (sj > 0)) - gy) / vy
+        if tx < ty: gx = float(i + (si > 0)); gy += vy * tx; t += tx; i += si
+        else: gy = float(j + (sj > 0)); gx += vx * ty; t += ty; j += sj
+    return best, what, who, face
+
+
+@nb.njit(cache=False, fastmath=True)
+def _sky(dx, dy, dz, sun, SKY, t):
+    z = max(0.0, dz); a = min(1.0, z * 2.2) ** .6; g = max(0.0, dx * sun[0] + dy * sun[1] + dz * sun[2]); r = [0.0, 0.0, 0.0]
+    # long flat clouds, sliding
+    c = 0.0
+    if z > .015:
+        u, v = dx / (z + .12) * 1.3 + t * .05, dy / (z + .12) * 3.1; c = math.sin(u * 1.7 + 1.3 * math.sin(v * .7)) + .6 * math.sin(u * 3.9 + v * 1.1 + 2) + .35 * math.sin(u * 8.3 - v * 2.7); c = min(1.0, max(0.0, c - .55) * .75) * min(1.0, z * 6) * (1 - .4 * a)
+    for k in range(3): v = SKY[0, k] * (1 - a) + SKY[1, k] * a + SKY[2, k] * (.55 * g ** 14 + 6.0 * (g > .99945)); r[k] = v + (SKY[3, k] - v) * c * .8 * (g < .99945)
+    return r[0], r[1], r[2]
+
+
+@nb.njit(cache=False, fastmath=True)
+def _seen(ox, oy, oz, dx, dy, dz, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, cy0, sun, SKY, G, time, unit):
+    """One ray: colour, distance, and a number that changes across an edge."""
+    t, what, who, face = _hit(ox, oy, oz, dx, dy, dz, B, S, C, city, cell, cx0, cy0, unit * 1e-6, False); r, g, b = _sky(dx, dy, dz, sun, SKY, time); fr, fg, fb = _sky(dx, dy, max(.0, dz * .2), sun, SKY, time); tag = 0; nx = ny = 0.0; nz = 1.0; c0 = c1 = c2 = 0.0; shine = 0.0; glow = 0.0
+    tg = -oz / dz if dz < -1e-9 else 1e18
+    if tg < t:                                                                      # the ground: a sheet of graph paper of every size at once
+        t = tg; tag = 1; x, y = ox + t * dx, oy + t * dy; foot = t * px / max(.03, -dz); s = 0.0
+        for j in range(-3, 3):
+            c = 10.0 ** j; w = min(1.0, max(0.0, (c / foot - 7) / 25)) * (1 - min(.7, max(0.0, (c / foot - 700) / 900)))
+            if w <= 0: continue
+            u, v = abs(x / c - math.floor(x / c + .5)) * c, abs(y / c - math.floor(y / c + .5)) * c; hw = max(.010 * c, .6 * foot); s = max(s, w * max(0.0, 1 - max(0.0, min(u, v) - hw) / foot) * min(1.0, .010 * c / (.6 * foot) + .25))
+        n = .5 + .5 * math.sin(math.floor(x / 10.0) * 12.99 + math.floor(y / 10.0) * 78.2); m = min(1.0, foot * 40)
+        q = math.sin(math.floor(x / 50.0) * 7.13 + math.floor(y / 50.0) * 31.7) * 4375.85; q -= math.floor(q); lawn = min(1.0, foot * 12) * (.75 if q < .30 and abs(y) > 50 else 0.0)      # from high up: lawns between the paving
+        g = 1 - .10 * n * m; c0 = (G[0, 0] * (1 - lawn) + G[7, 0] * lawn) * g * (1 - s) + G[1, 0] * s; c1 = (G[0, 1] * (1 - lawn) + G[7, 1] * lawn) * g * (1 - s) + G[1, 1] * s; c2 = (G[0, 2] * (1 - lawn) + G[7, 2] * lawn) * g * (1 - s) + G[1, 2] * s
+    elif what == 0: return r, g, b, 1e18, 0
+    x, y, z = ox + t * dx, oy + t * dy, oz + t * dz
+    if tag == 0:
+        tag = what * 100000 + who * 8 + face
+        if what == 1:
+            a0, a1, a2 = B[who, 3 + 3 * face], B[who, 4 + 3 * face], B[who, 5 + 3 * face]; s = -1.0 if a0 * dx + a1 * dy + a2 * dz > 0 else 1.0; nx, ny, nz = a0 * s, a1 * s, a2 * s; c0, c1, c2 = Bc[who, 0], Bc[who, 1], Bc[who, 2]; shine = .35
+            qx, qy, qz = x - B[who, 0], y - B[who, 1], z - B[who, 2]; L0 = (qx * B[who, 3] + qy * B[who, 4] + qz * B[who, 5]) / B[who, 12]; L1 = (qx * B[who, 6] + qy * B[who, 7] + qz * B[who, 8]) / B[who, 13]; L2 = (qx * B[who, 9] + qy * B[who, 10] + qz * B[who, 11]) / B[who, 14]
+            if Bk[who] >= 100:                                                      # a domino: two halves, their pips, a groove, soft edges
+                k = Bk[who] - 100; hy, hz = B[who, 13], B[who, 14]
+                if face == 0:
+                    e = min((1 - abs(L1)) * hy, (1 - abs(L2)) * hz) / hz
+                    if abs(L2) < .012 and abs(L1) < .8: c0 *= .45; c1 *= .45; c2 *= .45
+                    pips = (k % 6 + 1) if L2 > 0 else ((k * 2 + 1) % 6 + 1); u, v = L1 * hy / hz * 2, (L2 - (.5 if L2 > 0 else -.5)) * 2
+                    for q in range(9):
+                        a, d = q % 3 - 1, q // 3 - 1; on = (q == 4 and pips % 2 == 1) or ((q == 0 or q == 8) and pips >= 2) or ((q == 2 or q == 6) and pips >= 4) or ((q == 3 or q == 5) and pips == 6)
+                        if on:
+                            w = math.hypot(u - a * .52, v - d * .54)
+                            if w < .155: m = .82 + .5 * max(-.3, (v - d * .54) / -.155 * .5); c0, c1, c2 = m, m, m * .97
+                    if e < .018: c0 = c0 * .6 + .35; c1 = c1 * .6 + .35; c2 = c2 * .6 + .35
+                else:
+                    e = min(1 - abs(L0 if face else L1), 1 - abs(L2 if face == 1 else L1 if face == 2 else L2)); c0 *= .92; c1 *= .92; c2 *= .92
+            elif Bk[who] == TOWER and face != 2:                                    # five floors of glass
+                u = (L1 if face == 0 else L0) * 7; v = (L2 * .5 + .5) * 5; fu, fv = u - math.floor(u), v - math.floor(v); far = min(1.0, max(0.0, (3.0 / (t * px) - 1.2) / 4))
+                pane = (.12 < fu < .88 and .22 < fv < .86); rn = math.sin(math.floor(u) * 91.7 + math.floor(v) * 47.3 + who * 13.1) * 43758.5; rn -= math.floor(rn)
+                if pane: m = far * (.34 if rn < .72 else 0.0); c0 *= 1 - m; c1 *= 1 - m * .7; c2 *= 1 - m * .4; glow = far * (.35 if rn > .90 else 0.0); shine = 1.0
+                if L2 > .93: c0, c1, c2 = c0 * .5 + .45, c1 * .5 + .45, c2 * .5 + .45
+        elif what == 2: nx, ny, nz = (x - S[who, 0]) / S[who, 3], (y - S[who, 1]) / S[who, 3], (z - S[who, 2]) / S[who, 3]; c0, c1, c2 = Sc[who, 0], Sc[who, 1], Sc[who, 2]; shine = .15
+        elif what == 3:
+            c0, c1, c2 = Cc[who, 0], Cc[who, 1], Cc[who, 2]; shine = .5
+            if face == 0: nx, ny, nz = (x - C[who, 0]) / C[who, 3], (y - C[who, 1]) / C[who, 3], 0.0
+            else:
+                w = math.hypot(x - C[who, 0], y - C[who, 1]) / C[who, 3]
+                if .84 < w < .90: c0 *= .7; c1 *= .7; c2 *= .7
+        else:
+            nx, ny, nz = (-1.0 if dx > 0 else 1.0) if face == 0 else 0.0, (-1.0 if dy > 0 else 1.0) if face == 1 else 0.0, 1.0 if face == 2 else 0.0; rn = math.sin(who * 12.9898) * 43758.5; rn -= math.floor(rn); k = int(rn * 5) % 5; c0, c1, c2 = G[2 + k, 0], G[2 + k, 1], G[2 + k, 2]
+            if face < 2 and t * px < 1.2:
+                u, v = ((y if face == 0 else x) / 4.0), z / 3.4; fu, fv = u - math.floor(u), v - math.floor(v)
+                if .25 < fu < .75 and .3 < fv < .8:
+                    q = math.sin(math.floor(u) * 17.1 + math.floor(v) * 5.7 + who) * 9999.1; q -= math.floor(q); m = .45 * min(1.0, (1.2 - t * px) * 2); c0 *= 1 - m; c1 *= 1 - m; c2 *= 1 - m; glow = .8 * m * (q > .8)
+    dif = max(0.0, nx * sun[0] + ny * sun[1] + nz * sun[2]); lit = 0.0
+    if dif > 0:
+        e = max(t * 1e-5, unit * 1e-6); s, w, _, _ = _hit(x + nx * e, y + ny * e, z + nz * e, sun[0], sun[1], sun[2], B, S, C, city, cell, cx0, cy0, e, True); lit = 1.0 if w == 0 else 0.0
+    ao = 1.0
+    if tag == 1:                                                                     # the dark where something stands on the ground
+        for i in range(B.shape[0]):
+            h = B[i, 14]
+            if B[i, 11] < .999 or B[i, 2] - h > .5 * h: continue
+            qx, qy = x - B[i, 0], y - B[i, 1]; u = max(0.0, abs(qx * B[i, 3] + qy * B[i, 4]) - B[i, 12]); v = max(0.0, abs(qx * B[i, 6] + qy * B[i, 7]) - B[i, 13]); d = math.sqrt(u * u + v * v) / h
+            if d < 1.2: ao *= 1 - .45 * math.exp(-d * 5)
+        tag += 2 * int(lit)
+    else: ao = (1.35 if what == 1 and Bk[who] == TOWER else .72 + .28 * min(1.0, z / (unit * .25))) if what == 1 else 1.0; tag = tag * 2 + int(lit)
+    k0 = SKY[4, 0] * 1.35 * dif * lit; k1 = SKY[4, 1] * 1.35 * dif * lit; k2 = SKY[4, 2] * 1.35 * dif * lit; up = (.31 + .20 * (.5 + .5 * nz)) * ao; bounce = .10 * (1 - nz) * ao
+    r_, g_, b_ = c0 * (k0 + SKY[1, 0] * up + G[0, 0] * bounce), c1 * (k1 + SKY[1, 1] * up + G[0, 1] * bounce), c2 * (k2 + SKY[1, 2] * up + G[0, 2] * bounce)
+    if shine > 0:                                                                    # sky in the polish, more at a glance; the sun's own spark
+        q = -(dx * nx + dy * ny + dz * nz); f = shine * (.03 + .55 * (1 - max(0.0, q)) ** 4); ex, ey, ez = dx + 2 * q * nx, dy + 2 * q * ny, dz + 2 * q * nz; sr, sg, sb = _sky(ex, ey, abs(ez), sun, SKY, time); p = max(0.0, ex * sun[0] + ey * sun[1] + ez * sun[2]) ** 60 * lit * shine
+        r_ += (min(sr, 1.2) - r_) * f + p; g_ += (min(sg, 1.2) - g_) * f + p * .9; b_ += (min(sb, 1.2) - b_) * f + p * .75
+    r_ += glow * 1.0; g_ += glow * .72; b_ += glow * .30
+    h = 1 - math.exp(-t / 7000.0); return r_ + (fr - r_) * h, g_ + (fg - g_) * h, b_ + (fb - b_) * h, t, tag
+
+
+@nb.njit(cache=False, fastmath=True, parallel=True)
+def shoot(img, Z, tags, eye, fwd, right, up, focal, cx, cy, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, cy0, sun, SKY, G, time, unit):
+    H, W = Z.shape; px = 1.0 / focal
+    for v in nb.prange(H):
+        for u in range(W):
+            a, b = (u + .5 - cx) * px, (cy - v - .5) * px; dx, dy, dz = fwd[0] + a * right[0] + b * up[0], fwd[1] + a * right[1] + b * up[1], fwd[2] + a * right[2] + b * up[2]; q = 1 / math.sqrt(dx * dx + dy * dy + dz * dz)
+            r, g, b_, t, k = _seen(eye[0], eye[1], eye[2], dx * q, dy * q, dz * q, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, cy0, sun, SKY, G, time, unit); img[v, u, 0] = r; img[v, u, 1] = g; img[v, u, 2] = b_; Z[v, u] = t * q if t < 1e17 else 1e18; tags[v, u] = k
+    out = img.copy()
+    for v in nb.prange(1, H - 1):
+        for u in range(1, W - 1):
+            e = False
+            for p, q in ((0, 1), (1, 0), (0, -1), (-1, 0)):
+                if tags[v + p, u + q] != tags[v, u] or abs(img[v + p, u + q, 0] - img[v, u, 0]) + abs(img[v + p, u + q, 1] - img[v, u, 1]) + abs(img[v + p, u + q, 2] - img[v, u, 2]) > .10: e = True; break
+            if not e: continue
+            r = g = b_ = 0.0
+            for p, q in ((-.125, -.375), (.375, -.125), (.125, .375), (-.375, .125)):
+                a, b = (u + .5 + p - cx) * px, (cy - v - .5 - q) * px; dx, dy, dz = fwd[0] + a * right[0] + b * up[0], fwd[1] + a * right[1] + b * up[1], fwd[2] + a * right[2] + b * up[2]; w = 1 / math.sqrt(dx * dx + dy * dy + dz * dz)
+                x, y, z, _, _ = _seen(eye[0], eye[1], eye[2], dx * w, dy * w, dz * w, px, B, Bc, Bk, S, Sc, C, Cc, city, cell, cx0, cy0, sun, SKY, G, time, unit); r += min(x, 1.6); g += min(y, 1.6); b_ += min(z, 1.6)
+            out[v, u, 0] = r / 4; out[v, u, 1] = g / 4; out[v, u, 2] = b_ / 4
+    img[:] = out
+
+
+@nb.njit(cache=False, fastmath=True)
+def puffs(img, Z, P, tone, dark):
+    """Dust: soft balls in front of whatever is behind them. P rows: x, y in px, depth, radius px, radius in the scene, thickness, seed."""
+    H, W = Z.shape
+    for i in range(P.shape[0]):
+        X, Y, D, R, S, A, q = P[i]
+        if R < .7 or X + R < 0 or Y + R < 0 or X - R > W or Y - R > H: continue
+        for v in range(max(0, int(Y - R)), min(H, int(Y + R) + 1)):
+            for u in range(max(0, int(X - R)), min(W, int(X + R) + 1)):
+                nx, ny = (u - X) / R, (Y - v) / R; w = nx * nx + ny * ny
+                if w >= 1: continue
+                f = min(1.0, max(0.0, (Z[v, u] - D) / S + .5)); w = 1 - w; n = .75 + .25 * math.sin(nx * 5 + q) * math.sin(ny * 6 + 2 * q); a = A * w * math.sqrt(w) * f * n; l = .62 + .38 * (-.6 * nx + .7 * ny)
+                for c in range(3): img[v, u, c] += ((dark[c] + (tone[c] - dark[c]) * l) - img[v, u, c]) * a
