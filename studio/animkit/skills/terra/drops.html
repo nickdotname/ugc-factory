@@ -37,7 +37,7 @@ const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), smooth = (a, b, x) => { 
 const pop = (t) => { t = clamp(t, 0, 1); return 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2); };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const bin = async (n) => new Float32Array(await (await fetch('./data/' + n)).arrayBuffer());
-const pic = async (n, srgb = true) => { const t = await new THREE.TextureLoader().loadAsync('./data/' + n); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 8; return t; };
+const pic = async (n, srgb = true) => { const t = await new THREE.TextureLoader().loadAsync('./data/' + n); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = !srgb ? 1 : n[0] === 'r' ? 2 : 4; return t; };
 const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: false, preserveDrawingBuffer: true, logarithmicDepthBuffer: false }); renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(40, W / H, .1, 1e5);
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType })); composer.addPass(new RenderPass(scene, camera));
