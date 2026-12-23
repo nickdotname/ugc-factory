@@ -1,1 +1,1 @@
-{"knobs": {"play": "fridge"}, "menu": {"play": ["park", "sheet", "fridge", "sand", "lane", "hold"]}, "weights": {}, "plan": {"caption": "opening the fridge again", "t0": 28.3292, "t1": 45.1292, "seconds": 16.8}}
+{"knobs": {"play": "fridge"}, "menu": {"play": ["park", "sheet", "fridge", "sand", "lane", "hold"]}, "weights": {}, "plan": {"caption": "opening the fridge again", "t0": 21.9661, "t1": 45.13276666666667, "seconds": 23.17}}

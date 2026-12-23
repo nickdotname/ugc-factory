@@ -1,24 +1,4 @@
-300 / 590
-450 / 590
-done /home/runner/work/ugc-factory/ugc-factory/out/park.mp4 {'play': 'park'} 19.7 s
-park 24.89s
-450 / 654
-600 / 654
-done /home/runner/work/ugc-factory/ugc-factory/out/sheet.mp4 {'play': 'sheet'} 21.8 s
-sheet 11.08s
-300 / 504
-450 / 504
-done /home/runner/work/ugc-factory/ugc-factory/out/fridge.mp4 {'play': 'fridge'} 16.8 s
-fridge 6.28s
-300 / 585
-450 / 585
-done /home/runner/work/ugc-factory/ugc-factory/out/sand.mp4 {'play': 'sand'} 19.5 s
-sand 9.97s
-300 / 507
-450 / 507
-done /home/runner/work/ugc-factory/ugc-factory/out/lane.mp4 {'play': 'lane'} 16.9 s
-lane 14.92s
-300 / 514
-450 / 514
-done /home/runner/work/ugc-factory/ugc-factory/out/hold.mp4 {'play': 'hold'} 17.1 s
-hold 7.10s
+450 / 695
+600 / 695
+done /home/runner/work/ugc-factory/ugc-factory/out/fridge.mp4 {'play': 'fridge'} 23.2 s
+fridge 10.26s
