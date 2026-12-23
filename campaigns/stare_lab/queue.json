@@ -42,9 +42,9 @@
         {
           "account": "eyetrick_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c7f7e1ff-4071-41d9-8985-3f68d6ebd9da",
           "last_error": null,
           "scheduled_for": "2026-12-24T18:07:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "one pixel from each side. same hex code\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color\n\nlink in bio to stream Prologue: Before"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
