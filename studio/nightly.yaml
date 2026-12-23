@@ -21,7 +21,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: arcade3d            # MIT templates in studio/animkit (HyperFrames + three.js in Chrome), our own jokes from studio/animkit/specs.py.
     experiment: true           # live 2026-12-18 (Dylan saw the samples: "these are all great ... make sure it experiments and improves")
-    per_night: 2
+    per_night: 1               # 2026-12-23: one slot to jump (median 39 views, n=7, the weakest style on the page; brick 136, listen 120). Was 2
     join: 8                    # the scenes are ~7 s; the song plays under them from the window's start
   - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -43,6 +43,11 @@ targets:
     experiment: true
     per_night: 1
     join: 12
+  - campaign: retro_arcade     # studio/jump_video.py (2026-12-23): an original game, one button, every jump 10x higher, until it goes through the sky of the level
+    style: jump                # live 2026-12-23 (Dylan saw the sample: "looking good"); one of arcade3d's two slots
+    experiment: true
+    per_night: 1
+    join: 26
   - campaign: retro_arcade     # studio/claw_video.py (2026-12-22): a claw machine full of plush Dylans and Nicks, three coins: will it hold on?
     style: claw                # Paused until Dylan has seen the sample; then it takes familiar's slot.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
@@ -1211,6 +1216,12 @@ targets:
     dice: {take: {still: 1, flying: 1}}
     per_night: 1
     join: 24
+  - campaign: psy_station     # studio/tale_video.py (2026-12-23, Dylan: "they kind of all just feel the same"): six short stories, each with its own medium,
+    style: tale               # palette, cast and voice (oil paintings, a three-ink print, a silent film, a counting book, a safety card, sock puppets).
+    paused: true              # until Dylan has seen the samples. When it goes live take the same number off tripintro / spirit: posts a day do not go up.
+    experiment: true          # A story stays off the page for 45 days (nightly.py REPEAT_DAYS), so six stories are six videos: write more to run it nightly.
+    per_night: 1
+    join: 40
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
     style: turn               # way back when the song comes in (docs/brain/reviews/2026-12-23-fakeout.md). Paused until Dylan has seen the sample.
     paused: true              # Script `sun`. One script is ONE video (nightly keeps a script off the page for 60 days): draw more before it runs
