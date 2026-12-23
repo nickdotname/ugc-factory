@@ -152,6 +152,10 @@ class Video:
         if (i, mat) not in s.sheets: s.sheets[i, mat] = D.Sheet(s.cards[i], mat, s.pal if mat != 'real' else int(getattr(s, 'place', '') in ('arc', 'bas')), s.room(i))
         return s.sheets[i, mat].put(t, beat, s.ink)
 
+    def over_pieces(s, f, t, since):
+        """What is sung while the last world flies apart stays in front of its pieces."""
+        w = s.said_at('real', s.t0 + t, t / s.bar * 4) if since < .62 else []; return G.front(f, w, s.cam(t)) if w else f
+
     def room(s, i):
         """The box handful i hangs in: down to the hair of whoever gets highest while it is up, so that no letter is behind a head."""
         if not hasattr(s, 'rooms'): s.rooms = {}
@@ -255,7 +259,7 @@ class Video:
             old = s.mats[j - 1]
             if mat == 'real':
                 if getattr(s, '_b', (0,))[0] != j: s._b = (j, T.Break(s.picture(old, s.cut[j] / FPS, j=j - 1), s.spot(s.cut[j] / FPS), s.seed))
-                out = s._b[1].draw(s.picture('real', t, j=j), since + .035)
+                out = s.over_pieces(s._b[1].draw(s.picture('real', t, j=j), since + .035), t, since)
             else:
                 if getattr(s, '_o', (0,))[0] != j: s._o = (j, T.order(mat, s.spot(s.cut[j] / FPS, j % len(s.cast)), s.seed + j))
                 new = s.picture(mat, t, j=j); out = T.turn(mat, s.picture(old, t, j=j - 1), new, s._o[1], (since + .034) / L, s.cover(mat, t))
@@ -363,7 +367,7 @@ class Film(Video):
         if j and since < (L if mat != 'real' else .8) - 1e-6:
             if mat == 'real':
                 if getattr(s, '_b', (0,))[0] != j: old = s.picture(s.mats[j - 1], s.cut[j] / FPS, j=j - 1); s._b = (j, T.Break(old, np.array([W / 2, 1000.]), s.seed))
-                return s.sign(s._b[1].draw(s.picture('real', t, j=j), since + .035))
+                return s.sign(s.over_pieces(s._b[1].draw(s.picture('real', t, j=j), since + .035), t, since))
             old = s.picture(s.mats[j - 1], t, j=j - 1); new = s.picture(mat, t, j=j); s.use(j)
             if getattr(s, '_o', (0,))[0] != j: s._o = (j, T.order(mat, s.spot(s.cut[j] / FPS, j % 2), s.seed + j))
             return s.sign(T.turn(mat, old, new, s._o[1], (since + .034) / L, s.cover(mat, t)))
