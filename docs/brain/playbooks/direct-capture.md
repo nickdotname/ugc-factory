@@ -41,19 +41,25 @@ in (law.html, `ScenePass`). shoot.mjs stops when the 3D picture is one flat colo
 Render minutes in the night of 2026-12-23, from the studio logs (all styles together 842; styles drawn as pages about half of that). The
 gain is only known once `check` has run for the style: a page whose own drawing is slow gains less.
 
-| style | page | minutes that night | videos | minutes each | checked |
-|---|---|---|---|---|---|
-| spirit | psy_station | 95.5 | 2 | 47.7 | CHECK_spirit |
-| tripintro | psy_station | 85.1 | 4 | 21.3 | CHECK_tripintro |
-| blox | lowpoly_stories | 62.3 | 2 | 31.2 | CHECK_blox |
-| held | nyc_daily | 38.3 | 1 | 38.3 | CHECK_held |
-| holo | psy_station | 21.2 | 1 | 21.2 | CHECK_holo |
-| triptake | psy_station | 19.2 | 1 | 19.2 | CHECK_triptake |
-| onenight | nostalgia | 18.7 | 1 | 18.7 | CHECK_onenight |
-| onetake | lowpoly_stories | 16.2 | 1 | 16.2 | CHECK_onetake |
-| memory | nostalgia | 13.8 | 2 | 6.9 | CHECK_memory |
-| arcade3d | retro_arcade | 11.5 | 2 | 5.7 | CHECK_arcade3d |
-| mind | psy_station | 8.4 | 1 | 8.4 | CHECK_mind |
-| math3d | toon_edits | 7.8 | 1 | 7.8 | CHECK_math3d |
-| mazerun | algo_races | 7.7 | 1 | 7.7 | CHECK_mazerun |
-| boss | retro_arcade | 5.4 | 1 | 5.4 | CHECK_boss |
+| style | page | minutes that night | videos | minutes each | pictures differ (of 255) | a frame, one page | 30 s of film | verdict |
+|---|---|---|---|---|---|---|---|---|
+| spirit | psy_station | 95.5 | 2 | 47.7 | 0.7 to 2.1 | 185 ms | ~3 min | same |
+| tripintro | psy_station | 85.1 | 4 | 21.3 | not checked | | | its own check first; it has no stills flag. Same kit as triptake |
+| blox | lowpoly_stories | 62.3 | 2 | 31.2 | 0.7 to 0.8 | 570 ms | ~9 min | same |
+| held | nyc_daily | 38.3 | 1 | 38.3 | 6.0 to 9.5 | 585 ms | ~9 min | **no**: do not switch |
+| holo | psy_station | 21.2 | 1 | 21.2 | 1.2 to 1.9 | 311 ms | ~5 min | same |
+| triptake | psy_station | 19.2 | 1 | 19.2 | 0.6 to 0.8 | 365 ms | ~5 min | same |
+| onenight | nostalgia | 18.7 | 1 | 18.7 | 1.0 to 1.1 | 301 ms | ~5 min | same |
+| onetake | lowpoly_stories | 16.2 | 1 | 16.2 | 0.1 to 0.3 | 170 ms | ~3 min | same |
+| memory | nostalgia | 13.8 | 2 | 6.9 | not checked | | | check first |
+| arcade3d | retro_arcade | 11.5 | 2 | 5.7 | not checked | | | check first |
+| mind | psy_station | 8.4 | 1 | 8.4 | not checked | | | check first |
+| math3d | toon_edits | 7.8 | 1 | 7.8 | not checked | | | check first |
+| mazerun | algo_races | 7.7 | 1 | 7.7 | not checked | | | check first |
+| boss | retro_arcade | 5.4 | 1 | 5.4 | not checked | | | check first |
+
+**First to switch:** `spirit` (48 minutes each, two a night, and it draws a frame in 0.19 s), then `blox`, `tripintro` once checked, `holo`,
+`triptake`, `onenight`, `onetake`. The minutes of the night include the voices, the mix and any pass after the page, so the saving is
+less than the two columns suggest; it has only been measured end to end for `townlaw` (73 to 9 minutes).
+
+`held` is off by 6 to 9: its moving background sits elsewhere at the same moment. It probably depends on the frame before. Not looked into.

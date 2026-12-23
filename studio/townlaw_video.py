@@ -18,8 +18,8 @@ import knobs as K
 import blox_video as BV
 import townlaw_stories as L
 
-VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric', 'crowd': 'am_onyx', 'kid': 'am_liam'}
-SPEED = {'n': 1.2, 'red': 1.1, 'blue': 1.08, 'crowd': 1.0, 'kid': 1.05}
+VOICES = {'n': 'am_puck', 'red': 'am_puck', 'blue': 'am_eric', 'crowd': 'am_onyx', 'kid': 'am_liam', 'mom': 'af_sarah'}
+SPEED = {'n': 1.2, 'red': 1.1, 'blue': 1.08, 'crowd': 1.0, 'kid': 1.05, 'mom': 1.0}
 LEAD = .25                                          # the first song beat: frame 0 is in the air, the first landing is on it
 GAP = .07
 
@@ -47,17 +47,19 @@ def said(b): return b[3].get('say') or BV.clean(b[1])
 
 def build(story, tmp, speak, per):
     """-> (spec for law.html, [(wav, offset, seconds)], [(sound, at, gain)], [(quiet from, to)]). per: seconds a song beat."""
-    beats, cue, stop = L.STORIES[story]['beats'], L.STORIES[story].get('cue'), None; t = .1; shots, words, voices, hud, sounds, hush = [], [], [], [], [], []
+    beats, cue, stop, again = L.STORIES[story]['beats'], L.STORIES[story].get('cue'), None, None; t = .1; shots, words, voices, hud, sounds, hush = [], [], [], [], [], []
     for k, b in enumerate(beats):
         who, text, shs, x = b
         if x.get('mute'): d, ws = 0.0, []
         elif speak: wav, d, ws = speak(said(b), voice=VOICES[who], speed=SPEED[who], out_wav=os.path.join(tmp, 'b%02d.wav' % k))
         else: d, ws = BV.estimate(BV.clean(text), 'n')
+        if 'pause' in x and shots: shots[-1]['t1'] = t + (x['pause'] + x['restart'] if 'restart' in x else 0)      # the pause belongs to the picture that waits
         t += x.get('pause', 0)
+        if 'restart' in x: again = round(t + x['restart'], 3)
         if 'on' in x:                               # the thing that happens in this beat lands on the song's beat
             n = -(-(t + x['on'] - LEAD) // per); t = LEAD + n * per - x['on']
             if shots: shots[-1]['t1'] = t
-        cut = t
+        cut = again if 'restart' in x else t
         if 'gap' in x:                              # so many seconds after the record's drums stopped; the first of these is where they stop
             if stop is None: stop = t
             v = max(t, stop + x['gap']); cut = t if t == stop else max(t, v - .12); t = v
@@ -93,6 +95,7 @@ def build(story, tmp, speak, per):
         sp = dict(quiet=[round(stop + c - cue[0], 3) for c in cue], song_t0=round(cue[0] - stop, 3)); left = int(cue[1] - cue[0]) if len(cue) > 1 else 0
         if L.STORIES[story].get('count', True): hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
     else: sp = {}
+    if again is not None: sp['again'] = again
     return dict(sp, shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
 
 
@@ -174,10 +177,14 @@ def main():
     if len(sp.get('quiet') or []) > 1: quiet += ",volume='if(between(t,%.3f,%.3f),.62,1)':eval=frame" % (sp['quiet'][0] + .12, sp['quiet'][1] - .02)      # 4 dB under while the drums are away, so that their coming back is a landing
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % sp['dur'], '-i', os.path.join(song_dir, 'master.ogg'), '-af', 'afade=t=in:d=0.03' + quiet, wav], check=True)
     audio = wav
+    if 'again' in sp:                               # the record to its end, nothing, and the record from its start
+        o = os.path.join(tmp, 'twice.wav'); n = sp['dur'] - sp['again']
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-i', os.path.join(song_dir, 'master.ogg'), '-t', '%.3f' % n, '-i', os.path.join(song_dir, 'master.ogg'), '-filter_complex',
+                        '[0:a]afade=t=in:d=0.03,apad=whole_dur=%.3f,atrim=0:%.3f[a];[1:a]adelay=%d:all=1[b];[a][b]amix=inputs=2:normalize=0:duration=first[o]' % (sp['dur'], sp['dur'], round(sp['again'] * 1000)), '-map', '[o]', o], check=True); audio = o
     if voices:
         import voice
         vs = [(crowd_of(v[0], tmp) if v[3] == 'crowd' else v[0], v[1], v[2]) for v in voices]
-        audio = voice.mix(wav, vs, os.path.join(tmp, 'mix.m4a'), duck_db=st.get('duck', -13.0), stems=voice.stems_of(song_dir), t0=t0, mute=[(sp['dur'] - st['end_mute'], sp['dur'] + 1)] if st.get('end_mute') else None)
+        audio = voice.mix(audio, vs, os.path.join(tmp, 'mix.m4a'), duck_db=st.get('duck', -13.0), stems=None if 'again' in sp else voice.stems_of(song_dir), t0=t0, mute=[(sp['dur'] - st['end_mute'], sp['dur'] + 1)] if st.get('end_mute') else None)
     audio = sfx.lay(audio, sfx.track(sounds, sp['dur'], os.path.join(tmp, 'sfx.wav')), os.path.join(tmp, 'laid.wav'), db=-9)
     if st.get('thin'):                              # nobody has heard bass yet, and nor has the listener
         cut = "highpass=f=%d:p=2:enable='lt(t,%.3f)'" % (st['thin'], sp['quiet'][0]); o = os.path.join(tmp, 'thin.wav')

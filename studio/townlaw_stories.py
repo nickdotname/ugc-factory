@@ -115,18 +115,20 @@ STORIES = {
         ('blue', "Don't *stop*.", [('dont', 1, {})], {}),
         ('n', "So now I can never...", [('never', 1, {})], dict(hold=.75)),
     ]),
-    # Hair of the Dog, its last half minute: the voice ends at 119.9 s, everything else at about 121. Red is the quiet after the song
-    'parts': dict(song='hair-of-the-dog', cue=(119.9, 121.0), draft=dict(parts='a kitchen filling up: each person appears on the first note of their stem', mom='Mom, made of light at the edges, there while the voice sings, gone between lines', dad='Dad and the drums, blinking in on the hits', blue='Blue on the sofa, solid as long as the bass is', table='a table laid for five, four people, one empty chair with RED on it', empty='the last note: they go one by one, Mom first; the room is still; Red is in the chair', notes='Red reading notes stuck to the fridge: ATE YOUR CAKE. SORRY. MOM SAYS HI', tail='the record starts again; for its first breath all five are at the table', five='a hand up, a hand up, not quite touching', gone='the chair, empty'), beats=[
-        ('n', "In this town, you only exist while your part is *playing*.", [('parts', 1, {})], {}),
-        ('n', "Mom is the *singer*. She's gone between lines.", [('mom', 1, {})], {}),
-        ('n', "Dad's the drums. He's *exhausting*.", [('dad', 1, {})], {}),
-        ('n', "My brother's the *bass*. He never leaves the couch.", [('blue', 1, {})], {}),
-        ('n', "And there's a chair for *me*.", [('table', 1, {})], {}),
-        ('n', "I'm the *quiet*. After the song.", [('empty', 1, {})], dict(gap=1.2, hush=1)),
-        ('n', "So I've never *met* them.", [('notes', 1, {})], dict(hush=1)),
-        ('n', "They leave me *notes*.", [('notes', 1, {})], dict(hush=1)),
-        ('n', "But if somebody plays it *again*...", [('tail', 1, {})], dict(hush=1)),
-        ('blue', "*Hi*.", [('five', 1, {})], dict(hush=1, hold=.3)),
+    # Hair of the Dog, its last seconds: the voice ends at 119.8 s, the drums at 120.64, the bass at 120.7, and the file stops dead. The
+    # family goes in that order. After it there is no music at all: that is Red. `restart`: the record begins again so many seconds into
+    # that beat, and the first thing on it is the voice, at 0.6 s
+    'parts': dict(song='hair-of-the-dog', cue=(120.7,), count=False, sung=True, duck=-9.0, beats=[
+        ('n', "In this town, you only exist while your part is *playing*.", [('family', 1, {})], {}),
+        ('n', "Mom is the *singer*.", [('momsings', 1, {})], {}),
+        ('n', "Dad is the drums. He's a *lot*.", [('dad', 1, {})], {}),
+        ('n', "My brother is the bass. He never leaves the *couch*.", [('couch', 1, {})], {}),
+        ('n', "And there's always one empty *chair*.", [('table', 1, {})], dict(hold=.5)),
+        ('n', "I'm the *quiet*. After the song.", [('gonefolk', 1, {})], dict(gap=1.0)),
+        ('n', "I've never *met* them.", [('alonechair', 1, {})], dict(gap=3.6)),
+        ('n', "They leave me *notes*.", [('fridge', 1, {})], dict(hold=.9)),
+        ('n', "So I always play it *again*.", [('needle', 1, {})], dict(hold=.35, sfx=[('click', E(.1), .5)])),
+        ('mom', "There you *are*.", [('meet', 1, {})], dict(pause=1.05, restart=-.6, hold=1.2)),
     ]),
 
     # Extras, without the music in the plot
