@@ -1,4 +1,4 @@
-"""A stretch of a song taken apart into up to twenty sounds that add back up to it (what is left over is measured: about 20 dB under), one for each speaker of the `surround` style.
+"""A stretch of a song taken apart into up to twenty sounds that add back up to it (what is left over is measured: 14 to 27 dB under), one for each speaker of the `surround` style.
 
 The four stems (studio/hifi.py's full-quality ones where there is a separator; else the repo's 22 kHz ones used as masks on the 44.1 kHz
 master, which adds back up to the master) are split further by masks that share every moment of every frequency out and lose none:

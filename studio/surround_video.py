@@ -15,7 +15,8 @@ speakers come to them. Three games (knob `game`):
 The number on the wall is the number of virtual speakers being rendered at that moment: each is one sound of its own (surround/parts.py: a
 stretch of the song split so that the pieces add back up to it) from one direction of its own, through measured ears (surround/ears.py: the
 MIT KEMAR head-related filters, Gardner and Martin 1994). The two-speaker sections go through the same ears, the same small room and the
-same mix, at 30 degrees either side, and every section is brought to the loudness the song itself has there: only the places differ.
+same mix, at 30 degrees either side, and every section is brought to the loudness the song itself has there: only the places differ (in `circle`
+the one that walks is brought forward too, 6 dB of ducking under it and 3.5 dB up, or you would lose it behind you).
 We always look from behind the listener, so their left is your left. Exits 3 where the song has no stretch the drums and the bass play through."""
 import json, math, os, random, subprocess, sys, tempfile
 import numpy as np, cv2, soundfile as sf
@@ -32,7 +33,7 @@ PLACE = {'kick': (8, -30), 'snare': (-38, -2), 'voice': (0, 24), 'bass1': (-142,
          'left1': (-78, 4), 'left2': (-104, 32), 'right1': (78, 4), 'right2': (104, 32), 'mid1': (40, 0), 'mid2': (58, -26), 'mid3': (118, -2), 'mid4': (-118, -2), 'mid5': (-62, -28)}
 FEW = {'kick': (0, -28), 'snare': (-52, 0), 'hats': (30, 52), 'bass': (150, -20), 'voice': (0, 20), 'wide': (-150, 24), 'left': (-92, 6), 'right': (92, 6), 'mid': (62, -18)}
 # degrees a bar once they are off the ground, and whose voice goes round on somebody's shoulder
-SPIN = {'kick': 90, 'snare': -180, 'hats': 360, 'bass': 90, 'voice': -180, 'wide': 180, 'left': 180, 'right': 180, 'mid': -360}
+SPIN = {'kick': 90, 'snare': -180, 'hats': 360, 'bass': 90, 'voice': -180, 'wide': 180, 'left': 180, 'right': 180, 'mid': -180}
 C = lambda h: tuple((int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4))
 FAMILY = {'pop': dict(drums=C('ff4a30'), bass=C('2f7dff'), voice=C('ffd23a'), rest=C('35d39a')), 'fruit': dict(drums=C('ff7a1a'), bass=C('7a4dff'), voice=C('ff5fa8'), rest=C('b9e23c')), 'deco': dict(drums=C('ff5d5d'), bass=C('12b5c9'), voice=C('fff0cf'), rest=C('ffab2e'))}
 # worlds, everything linear: sky top and foot, the sun, the light that falls, the ground
@@ -98,9 +99,10 @@ class Show:
                     elif kd == 'hats' and mode == 'walk2': a1, e1, g = PLACE[p][0] + 360 * b / 4, np.full(len(u), 46.), 1
                     else: a1, e1, g = np.full(len(u), 0.), np.zeros(len(u)), 0
                 elif mode == 'orbit':
-                    n = (s['b1'] - s['b0']) * 4; last = sm(n - 8, n - 4, b); wup = np.minimum(b, 4) ** 2 / 8 + np.maximum(0, b - 4); a1 = PLACE[p][0] + SPIN[kd] * wup / 4 * (1 - 0 * last); e1 = PLACE[p][1] * (1 - .5 * last) + 14 * np.sin(b * math.pi / 2 + PLACE[p][0] * .05) * sm(0, 4, b) * (kd not in ('voice', 'kick', 'bass')); g = 1
+                    n = (s['b1'] - s['b0']) * 4; last = sm(n - 8, n - 4, b); wup = (np.minimum(b, 4) ** 2 / 8 + np.maximum(0, b - 4)) * min(1, self.spb / .5);      # never quicker than one turn in two seconds
+                    a1 = PLACE[p][0] + SPIN[kd] * wup / 4 * (1 - 0 * last); e1 = PLACE[p][1] * (1 - .5 * last) + 14 * np.sin(b * math.pi / 2 + PLACE[p][0] * .05) * sm(0, 4, b) * (kd not in ('voice', 'kick', 'bass')); g = 1
                     if p == self.star1: a1 = 0 + SPIN['voice'] * wup / 4; e1 = np.full(len(u), 2.)
-                    a1 = a1 + 360 * sm(n - 4.5, n - .3, b)                                # the last bar: everybody the same way at once
+                    a1 = a1 + 360 * sm(n - 7, n - .2, b)                                # the last bars: everybody the same way at once
                 if len(u): d0 = a1[0]; pa += 360 * round((d0 - pa) / 360); az[i] = pa + (a1 - pa) * fly; el[i] = np.clip(pe + (e1 - pe) * fly, -40, 88); gt[i] = g; pa, pe = float(az[i][-1]), float(el[i][-1])
             self.az[p], self.el[p], self.gate[p] = az, el, gt
         for s in self.sec: i = (tt >= s['t0'] - 1e-9) & (tt < s['t1'] if s is not self.sec[-1] else True); self.g2[i] = s['mode'] == 'two'; self.g2x[i] = {'walk': 1, 'walk2': 2}.get(s['mode'], 0)
@@ -118,11 +120,11 @@ class Show:
         step = lambda f: soft_(np.array([f(s) for s in self.sec], float), [s['t0'] for s in self.sec], n)
         two = E.render(self.y2[:, 0], -30, 0) + E.render(self.y2[:, 1], 30, 0); two *= step(lambda s: s['mode'] == 'two')[:, None]; vo = self.star; ha = [p for p in self.P if p.startswith('hats')]
         for m, gone in (('walk', vo), ('walk2', vo + ha)):
-            if any(s['mode'] == m for s in self.sec): x = self.y2 - sum(self.P[p] for p in gone)[:, None]; two += (E.render(x[:, 0], -30, 0) + E.render(x[:, 1], 30, 0)) * step(lambda s: s['mode'] == m)[:, None]
+            if any(s['mode'] == m for s in self.sec): x = self.y2 - sum(self.P[p] for p in gone)[:, None]; two += (E.render(x[:, 0], -30, 0) + E.render(x[:, 1], 30, 0)) * step(lambda s: .5 * (s['mode'] == m))[:, None]
         many = np.zeros((n, 2), np.float32); sect = np.zeros((6, n), np.float32); ax = np.array([(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)], float)
         self.lev = {}
         for p in self.P:
-            kd = p.rstrip('0123456789'); g = step(lambda s: {'two': 0, 'walk': p in vo, 'walk2': p in vo + ha, 'dark': kd in s.get('set', ())}.get(s['mode'], 1)); x = self.P[p] * g; many += E.render(x, self.az[p], self.el[p]); u = EA.unit(self.az[p], self.el[p])
+            kd = p.rstrip('0123456789'); g = step(lambda s: {'two': 0, 'walk': p in vo, 'walk2': p in vo + ha, 'dark': kd in s.get('set', ())}.get(s['mode'], 1)); x = self.P[p] * g * (step(lambda s: 1.5 if s['mode'].startswith('walk') else 1.0) if p in vo + ha else 1); many += E.render(x, self.az[p], self.el[p]); u = EA.unit(self.az[p], self.el[p])
             for k in range(6): sect[k] += x * up(np.maximum(0, u @ ax[k]) ** 2)
             self.lev[p] = x
         # the small room round either version: the first echo off each side, and a short tail that differs at the two ears
@@ -133,7 +135,7 @@ class Show:
         s2 = np.zeros((6, n), np.float32); w2 = step(lambda s: s['mode'] == 'two'); f = np.array([max(0, float(EA.unit(30, 0) @ ax[k])) ** 2 for k in range(6)]); fl = np.array([max(0, float(EA.unit(-30, 0) @ ax[k])) ** 2 for k in range(6)])
         for k in range(6): s2[k] = (self.y2[:, 0] * fl[k] + self.y2[:, 1] * f[k]) * w2
         for m, gone in (('walk', vo), ('walk2', vo + ha)):
-            if any(s['mode'] == m for s in self.sec): x = (self.y2 - sum(self.P[p] for p in gone)[:, None]) * step(lambda s: s['mode'] == m)[:, None]; [s2.__setitem__(k, s2[k] + x[:, 0] * fl[k] + x[:, 1] * f[k]) for k in range(6)]
+            if any(s['mode'] == m for s in self.sec): x = (self.y2 - sum(self.P[p] for p in gone)[:, None]) * step(lambda s: .5 * (s['mode'] == m))[:, None]; [s2.__setitem__(k, s2[k] + x[:, 0] * fl[k] + x[:, 1] * f[k]) for k in range(6)]
         A = two + wet(s2) * (np.abs(two).max() > 0); B = many + wet(sect)
         # one tone for both: each is given the song's own long-term spectrum (thirds of an octave, 5 dB at most, the same at both ears)
         only = lambda s: s['mode'] not in ('dark',); mask = step(only); self.tone = {}
@@ -201,8 +203,14 @@ class Show:
         if s['mode'] == 'two': return INDOORS
         if s['mode'].startswith('walk'): return WORLDS[W_[0 if s['mode'] == 'walk' else 1]]
         if s['mode'] == 'dark': return NIGHT
-        if s['mode'] == 'orbit': return WORLDS[W_[2]]
+        if s['mode'] == 'orbit': return self.tour(s)[0][1]
         j = [i for i, x in enumerate(self.sec) if x['mode'] not in ('two', 'dark')].index(k); return WORLDS[W_[j % 3]]
+
+    def tour(self, s):
+        """The last round goes through every world: [(bar it starts on, world)], a new one on each of the last three bar lines, space at the end."""
+        W_ = LOOKS[self.look][0]; n = s['b1'] - s['b0']; new = [w for w in WORLDS if w not in W_ and w != 'space'][:2]; new = (new + [w for w in W_ if w != 'space'])[:2]; at = [(0, W_[2]), (n - 3, new[0]), (n - 2, new[1]), (n - 1, 'space')]
+        if n > 5: at.insert(1, (n - 5, W_[0]))
+        return [(b, WORLDS[w]) for b, w in at]
 
     def camera(self, k, u, t):
         """From behind, always: yaw stays within 50 degrees of straight behind the listener, so left on screen is left in the ears."""
@@ -218,14 +226,17 @@ class Show:
         import scene as S, actors as A
         G = self.G = getattr(self, 'G', None) or S.Stage((W // 2, H // 2) if os.environ.get('CQ_SURROUND_SMALL') else (W, H)); G.begin(); t = i / FPS; k = self.section(t); s = self.sec[k]; m = s['mode']; u = t - s['t0']; beat = float(np.interp(t, self.beats, np.arange(len(self.beats)))); bk = (1 - (beat % 1)); pulse = math.exp(-5 * (beat % 1)); fam = FAMILY[LOOKS[self.look][2]]; f = min(self.n, i); prev = self.sec[k - 1] if k else s; q = float(sm(0, .30, u)) if k else 1.0
         # the world we are in, and the one we are leaving
-        w = {a: b * q + self.sky(max(0, k - 1))[a] * (1 - q) for a, b in self.sky(k).items()}; w['kind'] = self.sky(k)['kind']
+        w = {a: b * q + self.sky(max(0, k - 1))[a] * (1 - q) for a, b in self.sky(k).items()}; w['kind'] = self.sky(k)['kind']; since = u
+        if m == 'orbit':      # and on through the others, one a bar at the end
+            T_ = [(float(self.beats[(s['b0'] + b) * 4]), x) for b, x in self.tour(s)]; j = max(0, sum(t >= a - 1e-6 for a, _x in T_) - 1)
+            if j: since = t - T_[j][0]; q = float(sm(0, .25, since)); w = {a: b * q + T_[j - 1][1][a] * (1 - q) for a, b in T_[j][1].items()}; w['kind'] = T_[j][1]['kind']
         inroom = lambda x: x['mode'] == 'two' or x['mode'].startswith('walk') and False
         rq = (0.0 if k == 0 else 1 - out_(u / .34) if inroom(s) else out_(u / 1.5) if inroom(prev) else 1.0); rq = rq if inroom(s) or inroom(prev) else 1.0; w['wave'] *= 1.0; lift = 0.0; b_ = u / self.spb
         if m == 'orbit': lift = 2.6 * float(sm(1, 7, b_)) + .16 * math.sin(t * 2)
         # camera: each section's own move, a fast swing into it, a push on the beat
         c1 = np.array(self.camera(k, u, t), float); e = float(out_(u / .55)) if k else 1.0
         if e < 1: c0 = np.array(self.camera(k - 1, prev['t1'] - prev['t0'], t), float); c1 = c0 + (c1 - c0) * e
-        yaw, pit, dist, fov, ty, roll = c1; yaw = np.clip(yaw, -50, 50); dist *= 1 - .022 * pulse; dist += .9 * math.exp(-u * 5) * (k > 0) * (m != 'two'); a, p_ = math.radians(yaw), math.radians(pit); tgt = v3(0, ty + .1, -.35); eye = tgt + dist * v3(math.sin(a) * math.cos(p_), math.sin(p_), math.cos(a) * math.cos(p_)) + .03 * v3(math.sin(t * 1.3), math.sin(t * 1.7 + 1), 0); shake = .05 * math.exp(-u * 7) * (k > 0); eye += shake * v3(math.sin(t * 71), math.cos(t * 83), 0)
+        yaw, pit, dist, fov, ty, roll = c1; yaw = np.clip(yaw, -50, 50); dist *= 1 - .022 * pulse; dist += .9 * math.exp(-since * 5) * (k > 0) * (m != 'two'); a, p_ = math.radians(yaw), math.radians(pit); tgt = v3(0, ty + .1, -.35); eye = tgt + dist * v3(math.sin(a) * math.cos(p_), math.sin(p_), math.cos(a) * math.cos(p_)) + .03 * v3(math.sin(t * 1.3), math.sin(t * 1.7 + 1), 0); shake = .05 * math.exp(-u * 7) * (k > 0); eye += shake * v3(math.sin(t * 71), math.cos(t * 83), 0)
         lights, ripples = [], []; floor = -lift; col = lambda fm: fam[fm]; dark = m == 'dark'
         # rings in the ground from every kick
         for x in self.kicks[(self.kicks <= t) & (self.kicks > t - 1.1)][-8:]: d = t - x; ripples.append((1.2 + 7.5 * d, .16 * math.exp(-2.6 * d) * (0 if m == 'two' or dark else 1), 0, 0))
@@ -276,8 +287,8 @@ class Show:
             for j, (key, kind, names, fm) in enumerate(self.shown(k - 1, t)):
                 if not any(key == x[0] for x in cur): one(key, kind, names, fm, t if key in 'LR' else max(0, s['t0'] - .001), prev, j, max(.02, 1 - u / .26), True)
         # dust, and a burst on the line
-        rng = np.random.default_rng(self.seed); Q = rng.uniform(-1, 1, (90, 3)); burst = math.exp(-u * 2.4) * (k > 0 and m != 'dark')
-        for j, q_ in enumerate(Q): r_ = 1 + 5.5 * (1 - math.exp(-u * 2.2)) if k else 4.5; P_ = v3(0, 1.8, 0) + q_ * v3(r_, r_ * .7, r_) + .25 * v3(math.sin(t * .7 + j), math.sin(t * .9 + j * 2), math.cos(t * .6 + j)); P_[1] = max(P_[1], .1 + floor); cc = list(fam.values())[j % 4]; G.add('ball', S.T(P_) @ S.Sc(.012 + .030 * burst + .006 * (j % 3)), cc, emit=.7 + 2.6 * burst, glow=True)
+        rng = np.random.default_rng(self.seed); Q = rng.uniform(-1, 1, (90, 3)); burst = math.exp(-since * 2.4) * (k > 0 and m != 'dark')
+        for j, q_ in enumerate(Q): r_ = 1 + 5.5 * (1 - math.exp(-since * 2.2)) if k else 4.5; P_ = v3(0, 1.8, 0) + q_ * v3(r_, r_ * .7, r_) + .25 * v3(math.sin(t * .7 + j), math.sin(t * .9 + j * 2), math.cos(t * .6 + j)); P_[1] = max(P_[1], .1 + floor); cc = list(fam.values())[j % 4]; G.add('ball', S.T(P_) @ S.Sc(.012 + .030 * burst + .006 * (j % 3)), cc, emit=.7 + 2.6 * burst, glow=True)
         # the number, standing up behind it all
         big, small = self.words(k, t); pop = float(back(u / .30)) if k else 1.0; key = (big, small)
         self.signs = getattr(self, 'signs', {}); im = self.signs.setdefault(key, sign(big, small)); hue = np.array(WALL_SIGN) if not dark else np.array((.5, .6, 1.0)); zf = (tgt - eye) / np.linalg.norm(tgt - eye); xr = np.cross(zf, (math.sin(roll), math.cos(roll), 0)); xr /= np.linalg.norm(xr); yu = np.cross(xr, zf); D = dist + 1.7; th = math.tan(math.radians(fov) / 2); hh = 2 * D * th * (.222 if small else .125); wd = hh * im.shape[1] / im.shape[0]; at_ = eye + D * (zf + yu * th * (.375 if small else .42) + xr * th * W / H * .30 * math.sin(math.radians(yaw)) * -1); Mb = np.eye(4); Mb[:3, 0], Mb[:3, 1], Mb[:3, 2], Mb[:3, 3] = xr, yu, -zf, at_

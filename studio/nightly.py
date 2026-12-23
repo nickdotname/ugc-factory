@@ -79,6 +79,7 @@ NEEDS_PROJECT = {'physics'}
 # nycfeel (2026-12-17) reads the page's record (neighbourhood, event) through CQ_USED: rendered one at a time, the night's two see each other
 SHOWS_FOOTAGE = {'nyclight', 'unmosh', 'touch', 'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'mv', 'spot', 'years', 'nycfeel', 'detail', 'flight'}   # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
+NO_SURROUND = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind'}      # the drums and the bass never play through a stretch long enough (studio/surround_video.py exits 3)
 NO_CROWD = {'epilogue-dismissal', 'passage-waiting', 'recess-rewind', 'notta-problem', 'subway-maintenance'}      # no 48-beat stretch any of the crowd games fits (studio/crowd_video.py exits 3)
 STORY = {'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
 WHOLE = {'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'touch', 'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit', 'cane', 'hollow', 'spinodd', 'boss', 'onenight', 'flight'}   # styles choreographed to a fixed number of beats: never cut shorter
@@ -1057,6 +1058,7 @@ def run_target(t):
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         if style == 'crowd' and slug in NO_CROWD: continue
+        if style == 'surround' and slug in NO_SURROUND: continue
         gags = _paper.gag_stretch(slug) if style == 'paper' else None
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue

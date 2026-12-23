@@ -93,7 +93,7 @@ void main(){ vec3 n=normalize(N); if(!gl_FrontFacing) n=-n; vec3 a=C.rgb;
 FG = "#version 330\nin vec3 P; in vec3 N; in vec3 L; flat in vec4 C; flat in vec4 K; out vec4 o; uniform vec3 uEye; void main(){ vec3 V=normalize(uEye-P); float f=K.x>.5? pow(abs(dot(normalize(N),V)),2.0) : 1.; o=vec4(C.rgb*C.a*f,0.); }"
 GV = """#version 330
 in vec2 p; uniform mat4 uVP; uniform float uDune,uWave,uTime; uniform vec4 uRip[8]; uniform float uFloorY; out vec3 P; out vec3 N; out float Hh;
-float H(vec2 q){ float r=length(q); float far=smoothstep(3.2,11.,r); float h=uDune*far*(sin(q.x*.21+1.3)*cos(q.y*.17)+.55*sin(q.x*.09-q.y*.13+2.)+.25*sin(q.x*.5+q.y*.3)+.55)*1.25; h+=uWave*(sin(q.x*1.1+uTime*1.7)*.10+sin(q.y*.9-uTime*1.3+q.x*.4)*.12+sin((q.x+q.y)*2.3+uTime*2.6)*.035)*(.35+.65*smoothstep(1.8,5.,r));
+float H(vec2 q){ float r=length(q); float far=smoothstep(3.2,11.,r); float h=uDune*far*(sin(q.x*.21+1.3)*cos(q.y*.17)+.55*sin(q.x*.09-q.y*.13+2.)+.25*sin(q.x*.5+q.y*.3)+.55)*1.25; h+=uWave*(sin(q.x*1.1+uTime*1.7)*.10+sin(q.y*.9-uTime*1.3+q.x*.4)*.12+sin((q.x+q.y)*2.3+uTime*2.6)*.035)*(.35*smoothstep(1.25,2.4,r)+.65*smoothstep(1.8,5.,r));      // flat under the rug
  for(int i=0;i<8;i++){ float x=r-uRip[i].x; h+=uRip[i].y*exp(-x*x*3.2)*smoothstep(1.4,2.6,r)*exp(-r*.10); } return h; }
 void main(){ vec2 q=sign(p)*pow(abs(p),vec2(2.2))*46.; float e=.06; float h=H(q); N=normalize(vec3(h-H(q+vec2(e,0)),e,h-H(q+vec2(0,e)))); Hh=h; P=vec3(q.x,h+uFloorY,q.y); gl_Position=uVP*vec4(P,1.); }"""
 GF = "#version 330\nin vec3 P; in vec3 N; in float Hh; out vec4 o; uniform vec3 uGA,uGB; uniform float uGloss,uGrid,uKind; uniform vec4 uRip[8]; uniform vec3 uRipCol;" + LIGHT + """
