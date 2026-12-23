@@ -80,7 +80,7 @@ LOOK = {
     'harmo':    dict(line=True, size=30, cy=1476),                      # and the finished drawing
     'ebru':     dict(line=True, size=28, cy=1512),                      # under its 'drops N' counter (y 1452)
     'depth':    dict(line=True, size=28, cy=1650),                      # these three keep their credit's place, low (backlog)
-    'turing':   dict(line=True, size=28, cy=1650),
+    'turing':   dict(line=True, size=28, cy=1476),                      # 2026-12-22: up from 1650, under Instagram's caption
     'angle':    dict(line=True, size=28, cy=1590),
     'rocket':   dict(line=True, size=30, cy=1473),
     'retro':    dict(line=True, size=30, cy=1480, x='c465'),

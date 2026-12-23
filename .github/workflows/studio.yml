@@ -74,7 +74,7 @@ jobs:
       # story page, or retro.vibes.arcade's `listen` (studio/listen/render.py).
       - name: Install Blender (bpy)
         run: |
-          if grep -qE "style: (lowpoly|listen|nycfeel|postcard|familiar|arcadetake)" studio/nightly.yaml; then
+          if grep -qE "style: (lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper)" studio/nightly.yaml; then
             pip install -q "bpy>=4.2,<5"
           else echo "no low-poly page tonight"; fi
 
@@ -124,7 +124,7 @@ jobs:
         id: separator
         continue-on-error: true
         run: |
-          if grep -qE "style: (breakdown|sides|clones)" studio/nightly.yaml; then
+          if grep -qE "style: (breakdown|sides|clones|crowd)" studio/nightly.yaml; then
             python -m venv "$HOME/.sep"
             "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
