@@ -228,11 +228,15 @@
   "punch_her": {
    "moment": [
     "evil-close-quarters.1",
-    "evil-close-quarters.3"
+    "evil-close-quarters.3",
+    "full-ride.1",
+    "full-ride.2",
+    "full-ride.4"
    ],
    "setup": [
     "evil-close-quarters.1#1",
-    "evil-close-quarters.1#2"
+    "evil-close-quarters.1#2",
+    "full-ride.4#1"
    ],
    "kind": [
     "pov",
@@ -2732,6 +2736,52 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "full_ride",
+   "file": "full-ride_s03_punch_her_77284.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "punch_her",
+   "seed": 77284,
+   "window": [
+    13.286,
+    19.99
+   ],
+   "plan": {
+    "caption": "my best friend when i text him anyway",
+    "kind": "me",
+    "t0": 13.286,
+    "t1": 19.99,
+    "cue": 2.62,
+    "hit": 15.906,
+    "moment": "full-ride.4",
+    "line": "I already tried to tell her once she don't listen.",
+    "explicit": true,
+    "page": "her",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "full-ride.4",
+    "setup": "full-ride.4#1",
+    "kind": "me",
+    "look": "sorbet",
+    "ink": "black",
+    "face": "round",
+    "set": "card",
+    "react": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.67,
+    "bass": 0.8,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2945,12 +2995,12 @@
   },
   "punch_her": {
    "moment": [
-    "evil-close-quarters.1",
-    "evil-close-quarters.3"
+    "full-ride.1",
+    "full-ride.2",
+    "full-ride.4"
    ],
    "setup": [
-    "evil-close-quarters.1#1",
-    "evil-close-quarters.1#2"
+    "full-ride.4#1"
    ],
    "kind": [
     "pov",
