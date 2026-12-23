@@ -44,6 +44,7 @@ class Words(F.Words):
                     elif f == 'shake': x += 9 * math.sin(b * 71) * math.exp(-b * 1.2); y += 7 * math.sin(b * 83 + 1) * math.exp(-b * 1.2); r += 3 * math.sin(b * 60) * math.exp(-b)
                     elif f == 'grow': k *= 1 + .20 * v + .04 * math.sin(b * 12)
                     elif f == 'spin': r += 360 * v
+                    elif f == 'flip': k *= max(.06, abs(math.cos(math.pi * v)))
                     elif f == 'sway': r += 11 * math.sin(b * 6.5); y += 10 * math.sin(b * 4)
                     elif f == 'beat': k *= 1 + .16 * beat
                     elif f == 'slam': y += 16 * math.exp(-b * 9) * math.sin(b * 60); r += -7 * v

@@ -7,7 +7,7 @@ float ringz(vec3 q,float R,float r){ return length(vec2(length(q.xy)-R,q.z))-r; 
 float cylz(vec3 q,float r,float h,float e){ return cyl(q.xzy,r,h,e); }
 void eyes2(vec3 q,vec3 c,float r,inout vec3 h){ vec3 m=vec3(abs(q.x)-c.x,q.y-c.y,q.z-c.z); U(h,length(m)-r,3.,0.); U(h,length(m-vec3(-.12*r,0,.55*r))-.56*r,3.2,0.); }
 #ifdef K_HEART
-void HEART(vec3 q,float x,inout vec3 h){ q.x-=sign(q.x+.09*sign(sin(q.y*11.)))*x; vec3 m=vec3(abs(q.x),q.y,q.z*1.25); float d=smin(cap(m,vec3(.36,.30,0),vec3(.04,-.52,0),.33),length(m-vec3(.38,.32,0))-.40,.14); if(x>.01) d=max(d,.03-abs(q.x+.09*sign(sin(q.y*11.))*0.)-x*.2); U(h,d*.8,8.,0.); }
+void HEART(vec3 q,float x,inout vec3 h){ float zz=.07*sign(sin(q.y*12.)); q.x-=sign(q.x+zz)*x; vec3 m=vec3(abs(q.x),q.y,q.z*1.2); float d=smin(cone(m,vec3(.38,.28,0),vec3(.0,-.78,0),.43,.05),length(m-vec3(.12,.12,0))-.34,.16); if(x>.01) d=max(d,.012-abs(q.x+zz)); U(h,d*.75,8.,0.); }
 #endif
 #ifdef K_CUP
 void CUP(vec3 q,float x,inout vec3 h){ float r=length(q.xz), R=.48+.10*q.y; float w=max(abs(r-R)-.045,abs(q.y+.05)-.72); w=min(w,cyl(q-vec3(0,-.74,0),.44,.05,.02)); U(h,w*.9,30.,0.); vec3 k=q-vec3(.66,-.02,0); U(h,length(vec2(length(k.xy*vec2(1.1,.8))-.27,k.z))-.065,30.,0.); U(h,max(r-R+.05,abs(q.y+.13)-.55),28.,0.); float f=length(q-vec3(0,.50,0)); U(h,max(smin(min(length(q-vec3(.24,.60,.1))-.27,length(q-vec3(-.22,.62,.12))-.29),length(q-vec3(.02,.64,-.18))-.30,.1),.42-q.y),5.,0.); }
@@ -190,3 +190,9 @@ void SAUCER(vec3 q,float x,inout vec3 h){ U(h,ell(q,vec3(.98,.24,.98)),19.,0.); 
 void TORNADO(vec3 q,float x,inout vec3 h){ q.x+=.12*sin(q.y*4.+x); float R=.14+.62*pow(clamp(q.y*.5+.5,0.,1.),1.4); float a=atan(q.x,q.z); float d=max(length(q.xz)-R-.05*sin(q.y*18.+a+x*4.),abs(q.y)-.95); U(h,d*.6,19.,0.); eyes2(q,vec3(.17,.45,.52),.13,h); }
 #endif
 void prop(int i,vec3 q,float x,inout vec3 h);
+#ifdef K_BURGER
+void BURGER(vec3 q,float x,inout vec3 h){ float a=atan(q.x,q.z), r=length(q.xz); U(h,cyl(q-vec3(0,-.62,0),.98,.05,.04),16.,0.); U(h,length(vec2(r-.92,q.y+.56))-.06,7.,0.); vec3 b=q-vec3(0,-.02-.05*x,0); U(h,cyl(b-vec3(0,-.42,0),.62,.12,.10),28.,0.); U(h,cyl(b-vec3(0,-.20,0),.68,.10,.09),2.,0.); U(h,cyl(b-vec3(0,-.07+.05*sin(a*4.),0),.70,.035,.02)*.8,6.,0.); U(h,cyl(b-vec3(0,.02+.05*sin(a*9.),0),.74,.04,.03)*.7,29.5,0.); U(h,cyl(b-vec3(0,.10,0),.60,.05,.04),8.,0.); vec3 t=b-vec3(0,.16+.10*x,0); U(h,max(ell(t,vec3(.68,.52,.68)),-t.y),28.,0.); for(int i=0;i<9;i++){ float k=float(i)*2.4, z=.12+.055*float(i); vec3 c=vec3(z*cos(k),0,z*sin(k)); c.y=.52*sqrt(1.-z*z/.4624); U(h,ell(t-c,vec3(.06,.03,.045)),5.,0.); } }
+#endif
+#ifdef K_CARD
+void CARD(vec3 q,float x,inout vec3 h){ for(int i=0;i<3;i++){ vec3 p=q-vec3(0,-.75,.07*float(i)-.07); float a=(float(i)-1.)*(.30+.12*x); p.xy=rot(-a)*p.xy; p.y-=.85; float d=box(p,vec3(.42,.62,.025),.02); float id=16.; vec2 m=vec2(abs(p.x),p.y); if(i==1){ if(abs(m.x)+abs(m.y)<.24) id=8.; } else { vec2 k=vec2(abs(p.x)-.09,p.y-.05); float c=min(length(k)-.10,max(abs(p.x)+.55*(p.y+.22),-(p.y+.24))-.10*0.-.20); if(i==0){ if(min(length(vec2(abs(p.x)-.10,p.y+.03))-.10,length(p.xy-vec2(0,.12))-.10)<0.||(abs(p.x)<.035&&p.y<0.&&p.y>-.24)) id=17.; } else if(length(k)<.10||(abs(p.x)*.9<.17*(p.y+.24)/.29&&p.y<.03&&p.y>-.24)) id=8.; } vec2 g=abs(p.xy)-vec2(.31,.50); if(max(abs(g.x),abs(g.y))<.055) id=i==0?17.:8.; U(h,d,id,0.); } }
+#endif

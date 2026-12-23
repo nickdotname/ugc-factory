@@ -4,7 +4,11 @@
     python studio/lyricmat/verses.py --write    # writes verses.json
 
 A stretch is a whole number of bars, 14 to 20 s, that starts as a sung line starts, stops before the next one, holds only lines whose word
-times are trusted (studio/sync_check.py) and nothing explicit (NO), and has enough words with a picture."""
+times are trusted (studio/sync_check.py) and nothing explicit (NO), and has enough words with a picture.
+
+lines.json is a machine's transcription, and Dylan has found many wrong words in it. So a stretch is only ever filmed once he has read its words
+and said yes: `"checked": true` (load()). `words` is what he read; when lines.json changes under it the stretch waits again (tests/test_lyricmat.py).
+--write keeps the checked ones as they are."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ST = os.path.dirname(HERE); sys.path[:0] = [p for p in (ST,) if p not in sys.path]
 from lyricmat import gags as Gg
@@ -61,7 +65,12 @@ def find(slug):
     return sorted(pick, key=lambda c: c['t0'])
 
 
-def load(): return json.load(open(OUT, encoding='utf-8'))
+def load(every=False):
+    """The stretches Dylan has checked (every: the waiting ones too), each still sung as he read it."""
+    V = json.load(open(OUT, encoding='utf-8')); return V if every else [v for v in V if v.get('checked') is True and v['words'] == sung(v)]
+
+def sung(v):
+    with open(os.path.join(ST, 'songs', v['slug'], 'lines.json'), encoding='utf-8') as fh: return ' '.join(w for _e, ws in json.load(fh) for w, t in ws if v['t0'] <= t < v['t0'] + v['dur'] - .06)
 
 
 if __name__ == '__main__':
@@ -75,4 +84,6 @@ if __name__ == '__main__':
             ok = SC.trusted_lines(d) if L else ()
             for i, (e, ws) in enumerate(L): tx = ' '.join(w for w, _ in ws); m = re.search(NO, tx.lower()); print(s[:9], '%6.1f' % ws[0][1], 'ok ' if i in ok else 'BAD', m and m.group(0) or '-', '|', tx)
     if '--write' in sys.argv:
-        with open(OUT, 'w', encoding='utf-8') as fh: fh.write('[\n' + ',\n'.join(' ' + json.dumps(dict(key='%s-%d' % (c['slug'], round(c['t0'])), **{k: c[k] for k in ('slug', 't0', 'dur', 'bars', 'last', 'words')}), ensure_ascii=False) for c in V) + '\n]\n')
+        keep = [v for v in load(True) if v.get('checked')]; hit = lambda c: any(v['slug'] == c['slug'] and min(v['t0'] + v['dur'], c['t0'] + c['dur']) > max(v['t0'], c['t0']) + 7 for v in keep)
+        V = keep + [dict(key='%s-%d' % (c['slug'], round(c['t0'])), checked=False, bar=round(c['dur'] / c['bars'], 5), **c) for c in V if not hit(c)]
+        with open(OUT, 'w', encoding='utf-8') as fh: fh.write('[\n' + ',\n'.join(' ' + json.dumps({k: c[k] for k in ('key', 'checked', 'slug', 't0', 'dur', 'bar', 'words')}, ensure_ascii=False) for c in V) + '\n]\n')

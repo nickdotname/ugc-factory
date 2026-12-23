@@ -25,11 +25,11 @@ E = [
  dict(w='bread knead dough toast bakery kneading', k='BREAD', m=['front', 'giant'], x='squeeze', a='push', world='table', p=3),
  dict(w='cookie cookies', k='COOKIE', m=['roll', 'toss'], x='bite', r='wheel', a='eat', world='table', p=3),
  dict(w='drink drinkin* beer pint cup sip sippin glass barkeep ipa wine juice liquor', k='CUP', m=['cheers', 'giant', 'front'], a='drink', world='table', p=2.5),
- dict(w='food eat eating dinner gravy platter plate feeding full thanksgiving stomach grumbling', k='PIZZA', m=['giant', 'front'], a='eat', world='table', p=1.6),
+ dict(w='food eat eating dinner gravy platter plate feeding full thanksgiving stomach grumbling', k='BURGER', m=['giant', 'front', 'toss'], x='pump', a='eat', world='table', p=2.2),
  dict(w='banana slip slipped trip trippin tripping fumbling', k='BANANA', m=['hurdle'], a='flip', fx='spin', p=2),
  # weather and sky
  dict(w='sun sunlight sunny day days morning warm bright early sunday noon', k='SUN', m=['giant'], x='spin1', a='cheer', cam='low', world='garden', fx='grow', p=1.8),
- dict(w='moon moonlight night nights tonight midnight late nightlife nightlight', k='MOON', m=['giant'], a='tiptoe', cam='low', world='street', p=1.6),
+ dict(w='moon moonlight night nights tonight midnight nightlife nightlight', k='MOON', m=['giant'], a='tiptoe', cam='low', world='street', p=1.6),
  dict(w='star stars famous fame', k='STAR', m=['rain', 'orbit'], r='wheel', a='wow', p=2),
  dict(w='cloud clouds sky heaven above air stewardess', k='CLOUD', m=['ride', 'giant'], world='sky', a='wow', cam='low', fx='up', p=1.8),
  dict(w='rain tears tear cry crying cried weep mourning sad', k='DROP', m=['rain'], a='cry', p=2.5),
@@ -38,7 +38,7 @@ E = [
  dict(w='fire burn burning flame flames hot heat smoke spicy hottest lit', k='FLAME', m=['giant', 'behind_feet'], x='burn', a='flee', cam='low', fx='shake', p=2.5),
  dict(w='wind blow blowing hurl swirly storm tornado spin spinning dizzy twisted', k='TORNADO', m=['giant'], x='spin3', a='spin', cam='spin', fx='spin', p=2),
  # the body
- dict(w='heart hearts love loved loving lover affection sweetheart kiss kissing romance', k='HEART', m=['giant', 'front', 'orbit'], x='crack0', a='hug', fx='beat', p=2.2),
+ dict(w='heart hearts love loved loving lover affection sweetheart kiss kissing romance date dates girl', k='HEART', m=['giant', 'front', 'orbit'], x='crack0', a='hug', fx='beat', p=2.2),
  dict(w='heartbreak broken broke tearing break breaking split', k='HEART', m=['giant'], x='crack', a='shock', fx='shake', p=2.2),
  dict(w='brain mind head thoughts think thinkin thinking smart genius reason dumb foolish wisdom', k='BRAIN', m=['wear', 'giant', 'front'], x='', a='think', fx='grow', p=1.7),
  dict(w='eye eyes see look looking lookin watch seen sight vision stare lens clear', k='EYE', m=['giant', 'orbit'], x='look', a='look_around', cam='close', p=1.8),
@@ -55,7 +55,7 @@ E = [
  dict(w='ball pool eight game games gamer play playing player', k='EIGHTBALL', m=['roll', 'front', 'giant'], r='sway', a='flee', p=1.6),
  # places and how to get there
  dict(w='street streets city town nyc bushwick block york esplanade', k='CAR', m=['lead', 'flyby', 'hurdle'], world='street', a='look_back', p=1.8),
- dict(w='uber car taxi cab drive driving racing traffic fast', k='CAR', m=['lead', 'ride', 'hurdle'], world='street', a='run_fast', cam='low', p=2),
+ dict(w='uber car taxi cab drive driving racing traffic fast', k='CAR', m=['ride', 'lead', 'hurdle'], world='street', a='run_fast', cam='low', p=2.8),
  dict(w='train station subway track platform', k='TRAIN', m=['giant'], a='flee', cam='low', fx='shake', p=3),
  dict(w='plane flight trip international paris france takeoff taking', k='PLANE', m=['ride', 'flyby'], x='spin3', world='sky', a='surf', cam='low', fx='up', p=2.2),
  dict(w='rocket space high higher highs highest up future launch top', k='ROCKET', m=['orbit', 'giant', 'grow'], x='burn', r='tilt', world='planet', a='hands_up', cam='low', fx='up', p=1.3),
@@ -70,7 +70,7 @@ E = [
  dict(w='time minute hour hours clock wait waiting when until once again twice repeats always forever old older years early late last', k='CLOCK', m=['front', 'giant', 'roll'], x='tick', a='run_fast', fx='spin', p=1.35),
  dict(w='book books read write wrote story page notes studyin studying words method methods', k='BOOK', m=['ride', 'giant', 'front'], x='bookflap', a='surf', p=1.8),
  dict(w='say said tell told says saying listen voice heard conversation discuss discussion confess lying lie whisper', k='BUBBLE', m=['front', 'giant'], x='dots', a='talk', p=1.2),
- dict(w='sing singing song songs music band mic rap rapping rhyming bars live lullaby record recording chants', k='MIC', m=['both', 'giant'], world='stage', a='sing', p=2.4),
+ dict(w='sing singing song songs music band mic rap rapping rhyming bars live show stage main lullaby record recording chants', k='MIC', m=['both', 'giant'], world='stage', a='sing', p=2.4),
  dict(w='rock riff guitar solo folk jam jamming strings', k='GUITAR', m=['held', 'giant', 'ride'], world='stage', a='shred', p=2.5),
  dict(w='noise loud louder sound bass hear echo boom fm hit', k='SPEAKER', m=['giant', 'front'], x='pump', world='stage', a='headbang', cam='shake', fx='beat', p=2),
  dict(w='trap caught catch stuck trapped cheese mice mouse', k='TRAP', m=['hurdle', 'front'], x='snap', a='jump', fx='shake', p=2.5),
@@ -78,10 +78,11 @@ E = [
  dict(w='bomb mad angry pissed blow explode crash hate ego', k='BOMB', m=['toss', 'giant', 'roll'], x='burn', a='flee', cam='shake', fx='shake', p=2),
  dict(w='light lights lamp idea shining shine smile smiling beamin inventing plan know', k='BULB', m=['wear', 'front', 'giant'], x='spin1', a='wow', fx='grow', p=1.25),
  dict(w='fan fans hitting', k='FAN', m=['giant', 'front'], x='spin3', a='flee', p=2.2),
- dict(w='trash garbage dump clean napkin throw threw', k='TRASH', m=['front', 'hammer'], x='lid', a='shock', p=2.2),
+ dict(w='trash garbage dump dumps clean napkin throw threw', k='TRASH', m=['front', 'hammer'], x='lid', a='shock', p=2.2),
  dict(w='dandelion flower flowers sappling grow growing spread green weeds spring fresh', k='FLOWER', m=['grow', 'giant'], world='garden', a='wow', cam='low', fx='grow', p=2.4),
  dict(w='laugh laughing funny joke fun jester smiling cracking', k='TEETH', m=['front', 'giant'], x='chatter', a='laugh', fx='shake', p=2),
  dict(w='umbrella shelter safe protect cover', k='UMBRELLA', m=['ride', 'wear'], x='spin1', a='surf', p=2),
+ dict(w='bluffing bluff cards card poker fake faking fakin fooling foolin guise', k='CARD', m=['front', 'giant', 'toss'], x='pump', a='tiptoe', world='table', fx='flip', p=2),
  # what they do
  dict(w='run running sprinted mile walk walking walkin chase chasing goin going go rush keep', a='run_fast', cam='chase', k='BOLT', m=[], fx='lean', p=.7),
  dict(w='fall falling fallin fell down under deep sinking drop dropped low cliffs', a='fall', cam='top', world='sky', k='', m=[], fx='fall', p=1.5),
@@ -89,9 +90,9 @@ E = [
  dict(w='sneak tiptoe sneaking shadows shadow dark darkness secret hide stalkin stay', a='tiptoe', cam='low', k='EYE', m=['giant'], x='look', world='hall', p=1.6),
  dict(w='flip flips heads tails jump', a='flip', k='COIN', m=['toss', 'front'], r='coin', cam='spin', fx='spin', p=2.5),
  dict(w='alone missing miss lonely gone goodbye forget lose losing lost empty', a='cry', k='CLOUD', m=['wear'], x='rain', fx='fall', p=1.6),
- dict(w='sick numb crazy hazy dilated faded lucid', a='dizzy', k='STAR', m=['orbit'], r='wheel', cam='spin', fx='sway', p=1.7),
+ dict(w='concussion knocked sick numb crazy hazy faded', a='dizzy', k='STAR', m=['orbit'], r='wheel', cam='spin', fx='sway', p=2.6),
  dict(w='sorry pray praying prayin please lord god temple prophet bless', a='pray', k='SUN', m=['giant'], x='spin1', cam='low', p=1.3),
- dict(w='party dance dancing show set feel feeling feelings mood', a='dance', k='NOTE', m=['orbit', 'rain'], cam='dutch', world='stage', p=.9),
+ dict(w='party dance dancing set feel feeling feelings mood', a='dance', k='NOTE', m=['orbit', 'rain'], cam='dutch', world='stage', p=.9),
 ]
 # a word that only turns a head: no prop, a gesture
 SMALL = {'you': 'point', 'your': 'point', "you're": 'point', "y'all": 'point', 'i': 'me', 'me': 'me', 'my': 'me', "i'm": 'me', 'myself': 'me', 'no': 'shake_head', 'not': 'shake_head', 'never': 'shake_head', "don't": 'shake_head', "won't": 'shake_head', "can't": 'shake_head', "ain't": 'shake_head', 'yeah': 'nod', 'yes': 'nod', 'why': 'shrug', 'what': 'shrug', 'how': 'shrug', 'maybe': 'shrug', 'who': 'shrug', 'where': 'look_around'}

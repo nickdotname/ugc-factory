@@ -6,7 +6,7 @@ word built in it as it is sung, and what the word means happening round them.
     CQ_KNOBS='{"verse":"prologue-191","mat":"stitch","world":"sky","camera":"low","deck":"2"}' forces the choices
 
 It stands in on days without a hand-made lyric film (studio/gags.json). The stuffs are the flagship film's (studio/materials/mats).
-  studio/lyricmat/verses.json  the stretches it may play (verses.py finds them)     gags.py     the dictionary: a sung word -> a thing, an act, a move
+  studio/lyricmat/verses.json  the stretches (verses.py finds them; only those Dylan has checked are ever filmed)     gags.py     the dictionary: a sung word -> a thing, an act, a move
   studio/lyricmat/stage.py     the director: scenes on bar lines, props, camera      film.py     draws it: props.glsl (things), worlds.glsl (places)
 A verse and a stuff meet once (CQ_LYRICMAT_SHOWN, from nightly.py), and no two nights running have the same stuff. Exits 3 when nothing is left."""
 import json, os, random, subprocess, sys, tempfile
@@ -45,7 +45,7 @@ def main():
         for w, t in ws:
             if t0 <= t < t0 + dur - .06: words.append((w, round(t - t0, 3)))
         if words: ends.add(len(words) - 1)
-    bar = dur / v['bars']; m = S.Stage(words, ends, bar, V.bar_line(song, t0, bar) - t0, dur, seed, world, camera, deck)
+    bar = v['bar']; m = S.Stage(words, ends, bar, V.bar_line(song, t0, bar) - t0, dur, seed, world, camera, deck)
     arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
     print(v['key'], mat, world, camera, deck, '%.2f s' % dur); print('  '.join('%s:%s' % (sh.wname, '+'.join('%s.%s@%.1f' % (p['k'], p['m'], p['t']) for p in sh.props) + ('+rain:' + sh.rain if sh.rain else '')) for sh in m.shots), flush=True)
     if '--plan' in sys.argv: return

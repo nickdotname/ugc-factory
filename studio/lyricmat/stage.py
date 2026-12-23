@@ -76,7 +76,7 @@ class Stage:
             C.sort(key=lambda c: -c[0]); pick = []
             for c in C:
                 if c[0] < .45 or len(pick) >= 2: break
-                if all(abs(c[1] - q[1]) > .62 and c[3] is not q[3] for q in pick): pick.append(c)
+                if all(abs(c[1] - q[1]) > .42 and c[3] is not q[3] for q in pick): pick.append(c)
             pick.sort(key=lambda c: c[1]); todo = [(max(sh.t0 + .05, c[1]), c[2], c[3]) for c in pick]
             has = lambda: [x for x in todo if x[2].get('m')]
             if not has() or has()[0][0] - sh.t0 > .85 or (len(has()) == 1 and sh.t1 - has()[0][0] > 1.45):     # nothing sung has a picture here for a while: a stock beat

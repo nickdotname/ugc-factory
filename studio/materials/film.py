@@ -21,7 +21,7 @@ class Pass:
         for k, v in u.items():
             if k in s.prog:
                 m = s.prog[k]
-                if isinstance(v, np.ndarray): m.write((v[:m.array_length] if v.ndim > 1 and 1 < m.array_length < len(v) or v.ndim == 3 else v).astype('f4').tobytes())
+                if isinstance(v, np.ndarray): m.write((v[:m.array_length] if v.ndim > 1 and k[:2] == 'uP' else v).astype('f4').tobytes())     # uP*: the driver keeps only the slots a scene uses
                 else: m.value = v
         for i, (k, t) in enumerate(tex.items()):
             if k in s.prog: t.use(i); s.prog[k].value = i
