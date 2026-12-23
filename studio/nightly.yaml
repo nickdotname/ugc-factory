@@ -1230,10 +1230,10 @@ targets:
     dice: {take: {still: 1, flying: 1}}
     per_night: 1
     join: 24
-  - campaign: psy_station     # studio/tale_video.py (2026-12-23, Dylan: "they kind of all just feel the same"): six short stories, each with its own medium,
-    style: tale               # palette, cast and voice (oil paintings, a three-ink print, a silent film, a counting book, a safety card, sock puppets).
+  - campaign: psy_station     # studio/tale_video.py (2026-12-23, Dylan: "they kind of all just feel the same"): twelve short stories, each with its own medium,
+    style: tale               # palette, cast and voice (oil paint, three-ink print, silent film, counting book, safety card, sock puppets, toy theatre, plasticine, hand shadows, weather board, cave wall, airport x-ray).
     paused: true              # until Dylan has seen the samples. When it goes live take the same number off tripintro / spirit: posts a day do not go up.
-    experiment: true          # A story stays off the page for 45 days (nightly.py REPEAT_DAYS), so six stories are six videos: write more to run it nightly.
+    experiment: true          # A story stays off the page for 45 days (nightly.py REPEAT_DAYS), so twelve stories are twelve videos in 45 days: every fourth night, or write more.
     per_night: 1
     join: 40
   - campaign: psy_station     # studio/turn_video.py (2026-12-23): the fake-out. A deadpan physics fact turns into one about you, then comes back as the
