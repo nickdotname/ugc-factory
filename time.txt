@@ -1,1 +1,1 @@
-render seconds 708
+render seconds 485
