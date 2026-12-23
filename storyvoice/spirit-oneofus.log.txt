@@ -1,0 +1,43 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   blue 0  heard 1.00  4.51 words/s  pitch [91, 128, 179]  = 6.08  (24 s)  Dylan, what if you and I are the same person?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 1  heard 1.00  4.06 words/s  pitch [96, 156, 204]  = 6.38  (23 s)  Dylan, what if you and I are the same person?
+   narrator 0  heard 1.00  4.80 words/s  pitch [105, 152, 219]  = 6.19  (16 s)  We're falling out of the sky, and that's your question.
+   narrator 1  heard 1.00  5.48 words/s  pitch [93, 167, 225]  = 5.95  (16 s)  We're falling out of the sky, and that's your question?
+   narrator 2  heard 1.00  4.54 words/s  pitch [112, 179, 252]  = 6.40  (17 s)  We're falling out of the sky, and that's your question?
+   blue 0  heard 1.00  3.53 words/s  pitch [86, 120, 148]  = 6.43  (31 s)  You're over there. I'm over here. How sure are we that that's two people?
+   blue 1  heard 1.00  3.41 words/s  pitch [106, 144, 188]  = 6.52  (31 s)  You're over there. I'm over here. How sure are we that that's two people?
+   glass 0  heard 1.00  3.12 words/s  pitch [165, 188, 237]  = 6.26  (41 s)  In 1940, John Wheeler called Richard Feynman on the phone. He said, I know why every electron is exactly the same.
+   glass 1  heard 1.00  2.92 words/s  pitch [155, 197, 266]  = 6.53  (43 s)  In 1940, John Wheeler called Richard Feynman on the phone. He said, I know why every electron is exactly the same.
+   narrator 0  heard 1.00  2.39 words/s  pitch [83, 90, 128]  = 6.44  (10 s)  Why?
+   narrator 1  heard 0.00  1.30 words/s  pitch [0, 0, 0]  = 0.00  (11 s)  I ain't gone.
+   glass 0  heard 1.00  3.34 words/s  pitch [160, 188, 230]  = 6.15  (39 s)  Because there is only one it runs forward in time and back and forward until it has been all of them
+   glass 1  heard 1.00  3.57 words/s  pitch [157, 199, 222]  = 6.01  (37 s)  Because there is only one it runs forward in time and back and forward until it has been all of them
+   blue 0  heard 1.00  4.72 words/s  pitch [73, 109, 177]  = 6.84  (16 s)  That can't be right.
+   blue 1  heard 1.00  3.75 words/s  pitch [149, 162, 184]  = 6.21  (17 s)  That can't be right.
+   glass 0  heard 1.00  3.11 words/s  pitch [163, 207, 258]  = 6.36  (29 s)  Probably not. Feynman never believed it, but do it with people.
+   glass 1  heard 1.00  3.00 words/s  pitch [156, 205, 253]  = 6.44  (31 s)  Probably not. Feynman never believed it, but do it with people.
+   narrator 0  heard 1.00  3.36 words/s  pitch [108, 158, 237]  = 6.62  (31 s)  One of us, living every life there is, one after another, and you never remember the last one.
+   narrator 1  heard 1.00  4.08 words/s  pitch [153, 190, 217]  = 6.16  (27 s)  One of us, living every life there is, one after another, and you never remember the last one.
+   glass 0  heard 1.00  3.37 words/s  pitch [164, 200, 217]  = 6.05  (30 s)  The King. The Waiter. The man you were rude to on the train.
+   glass 1  heard 1.00  3.53 words/s  pitch [169, 213, 288]  = 6.22  (30 s)  The King. The Waiter. The man you were rude to on the train.
+   narrator 0  heard 1.00  3.65 words/s  pitch [211, 220, 231]  = 6.09  (11 s)  That was me.
+   narrator 1  heard 1.00  4.62 words/s  pitch [107, 156, 216]  = 6.71  (10 s)  That was me?
+   glass 0  heard 1.00  2.90 words/s  pitch [154, 202, 225]  = 6.38  (34 s)  Everyone you ever helped, everyone you ever hurt, it was only ever done to you.
+   glass 1  heard 1.00  3.11 words/s  pitch [176, 221, 259]  = 6.29  (34 s)  Everyone you ever helped everyone you ever hurt it was only ever done to you
+   blue 0  heard 1.00  3.47 words/s  pitch [76, 121, 192]  = 6.75  (21 s)  Okay, how would we prove it's wrong?
+   blue 1  heard 1.00  3.06 words/s  pitch [100, 155, 189]  = 6.53  (22 s)  Okay, how would we prove it's wrong?
+   glass 0  heard 1.00  3.04 words/s  pitch [162, 183, 229]  = 6.28  (25 s)  Try. Name one thing that would look different.
+   glass 1  heard 1.00  3.48 words/s  pitch [187, 206, 279]  = 6.11  (22 s)  Try. Name one thing that would look different.
+   narrator 0  heard 1.00  2.64 words/s  pitch [101, 127, 243]  = 6.84  (14 s)  Then, who are you?
+   narrator 1  heard 1.00  4.28 words/s  pitch [159, 212, 253]  = 6.47  (12 s)  Then who are you?
+   glass 0  heard 0.84  1.54 words/s  pitch [147, 173, 220]  = 5.46  (17 s)  See you later.
+   glass 1  heard 1.00  1.45 words/s  pitch [154, 186, 219]  = 6.36  (18 s)  you later
+spirit-oneofus: 16 paragraphs, 54 s, worst heard 1.00

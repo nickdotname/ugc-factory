@@ -1,0 +1,52 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  2.96 words/s  pitch [208, 225, 240]  = 5.77  (18 s)  Nick, has anybody ever noticed their last second?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  3.73 words/s  pitch [110, 139, 211]  = 6.64  (16 s)  Nick, has anybody ever noticed their last second?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.91 words/s  pitch [101, 120, 173]  = 6.24  (21 s)  Why is everything just hanging in the air?
+   blue 1  heard 1.00  3.49 words/s  pitch [127, 155, 196]  = 6.34  (24 s)  Why is everything just hanging in the air?
+   deep 0  heard 1.00  2.98 words/s  pitch [66, 91, 110]  = 6.38  (27 s)  Because this is one. I stretched it out for you
+   deep 1  heard 1.00  3.67 words/s  pitch [62, 101, 109]  = 6.09  (25 s)  Because this is one. I stretched it out for you.
+   narrator 0  heard 1.00  2.21 words/s  pitch [135, 164, 167]  = 6.21  (13 s)  One what? Whose?
+   narrator 1  heard 0.86  1.03 words/s  pitch [223, 275, 346]  = 5.18  (19 s)  Cool. One? What? Whose?
+   deep 0  heard 1.00  3.31 words/s  pitch [0, 0, 0]  = 6.00  (18 s)  Let's not start there.
+   deep 1  heard 1.00  3.44 words/s  pitch [97, 103, 107]  = 6.10  (18 s)  Let's not start there.
+   blue 0  heard 1.00  3.32 words/s  pitch [93, 140, 167]  = 6.58  (33 s)  You can't notice it. You'd need one more second after it to notice it with.
+   blue 1  heard 1.00  3.44 words/s  pitch [115, 148, 178]  = 6.37  (32 s)  You can't notice it. You'd need one more second after it to notice it with
+   deep 0  heard 1.00  3.22 words/s  pitch [78, 100, 387]  = 6.58  (27 s)  Good. So from the inside, what does the end look like?
+   deep 1  heard 1.00  3.26 words/s  pitch [64, 102, 132]  = 6.45  (28 s)  Good, so from the inside, what does the end look like?
+   narrator 0  heard 1.00  3.26 words/s  pitch [109, 147, 260]  = 6.62  (23 s)  It doesn't, like falling asleep. I have never once caught it happening.
+   narrator 1  heard 1.00  3.56 words/s  pitch [142, 211, 277]  = 6.61  (22 s)  It doesn't. Like falling asleep, I have never once caught it happening.
+   deep 0  heard 1.00  3.17 words/s  pitch [85, 97, 118]  = 6.10  (37 s)  Now, say, every thought takes half as long as the one before, one second, a half, a quarter.
+   deep 1  heard 1.00  3.09 words/s  pitch [79, 100, 134]  = 6.34  (37 s)  Now, say, every thought takes half as long as the one before, one second, a half, a quarter.
+   blue 0  heard 1.00  3.11 words/s  pitch [108, 138, 174]  = 6.39  (31 s)  then you never run out. You could fit endless thoughts into two seconds.
+   blue 1  heard 1.00  3.53 words/s  pitch [105, 144, 187]  = 6.47  (29 s)  Then you never run out. You could fit endless thoughts into two seconds.
+   narrator 0  heard 1.00  5.75 words/s  pitch [105, 144, 162]  = 5.41  (17 s)  so a mind that kept speeding up would never get to the edge.
+   narrator 1  heard 1.00  5.72 words/s  pitch [94, 144, 162]  = 5.54  (17 s)  So a mind that kept speeding up would never get to the edge.
+   narrator 2  heard 1.00  5.17 words/s  pitch [94, 141, 185]  = 5.95  (18 s)  so a mind that kept speeding up would never get to the edge.
+   narrator 3  heard 1.00  4.96 words/s  pitch [141, 192, 210]  = 5.77  (18 s)  so a mind that kept speeding up would never get to the edge.
+   deep 0  heard 1.00  4.00 words/s  pitch [70, 95, 105]  = 5.76  (39 s)  A real brain can't do that, but if one could, and you asked it how things were going, it would always say the same thing.
+   deep 1  heard 1.00  4.58 words/s  pitch [77, 108, 124]  = 5.54  (36 s)  A real brain can't do that, but if one could, and you asked it how things were going, it would always say the same thing.
+   deep 2  heard 1.00  4.53 words/s  pitch [77, 96, 130]  = 5.62  (37 s)  A real brain can't do that, but if one could and you asked it how things were going it would always say the same thing.
+   deep 3  heard 1.00  4.60 words/s  pitch [84, 105, 126]  = 5.46  (35 s)  A real brain can't do that, but if one could, and you asked it how things were going, it would always say the same thing.
+   blue 0  heard 1.00  2.25 words/s  pitch [107, 151, 213]  = 6.70  (14 s)  What?
+   blue 1  heard 1.00  2.46 words/s  pitch [0, 0, 0]  = 6.00  (14 s)  What?
+   deep 0  heard 1.00  2.87 words/s  pitch [75, 95, 110]  = 6.39  (18 s)  So far, so good.
+   deep 1  heard 1.00  2.94 words/s  pitch [90, 96, 108]  = 6.18  (18 s)  So far, so good.
+   narrator 0  heard 1.00  5.28 words/s  pitch [91, 164, 209]  = 6.05  (14 s)  How long have we been talking to you?
+   narrator 1  heard 1.00  4.20 words/s  pitch [91, 119, 159]  = 6.31  (15 s)  How long have we been talking to you?
+   deep 0  heard 1.00  4.14 words/s  pitch [0, 0, 0]  = 6.00  (17 s)  By the clock.
+   deep 1  heard 1.00  4.31 words/s  pitch [70, 76, 88]  = 6.23  (16 s)  by the clock.
+   narrator 0  heard 1.00  3.69 words/s  pitch [0, 0, 0]  = 6.00  (12 s)  Don't tell me.
+   narrator 1  heard 1.00  4.01 words/s  pitch [126, 146, 205]  = 6.49  (11 s)  Don't tell me.
+   deep 0  heard 1.00  3.37 words/s  pitch [64, 87, 107]  = 6.19  (24 s)  About half a second. You talk very fast.
+   deep 1  heard 1.00  3.12 words/s  pitch [75, 83, 97]  = 6.05  (25 s)  About half a second. You talk very fast.
+spirit-lastsecond: 18 paragraphs, 52 s, worst heard 1.00

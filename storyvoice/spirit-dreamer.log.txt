@@ -1,0 +1,53 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/diffusers/models/lora.py:393: FutureWarning: `LoRACompatibleLinear` is deprecated and will be removed in version 1.0.0. Use of `LoRACompatibleLinear` is deprecated. Please switch to PEFT backend by installing PEFT: `pip install peft`.
+  deprecate("LoRACompatibleLinear", "1.0.0", deprecation_message)
+loaded PerthNet (Implicit) at step 250,000
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+`sdpa` attention does not support `output_attentions=True`. Please set your attention to `eager` if you want any of these features.
+   narrator 0  heard 1.00  3.62 words/s  pitch [96, 146, 203]  = 6.72  (15 s)  Nick, which one of us is asleep?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   narrator 1  heard 1.00  4.46 words/s  pitch [168, 216, 253]  = 6.03  (14 s)  Nick, which one of us is asleep?
+/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/contextlib.py:105: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+   blue 0  heard 1.00  3.38 words/s  pitch [104, 130, 167]  = 6.44  (22 s)  Why would one of us be asleep?
+   blue 1  heard 1.00  5.03 words/s  pitch [118, 148, 180]  = 5.56  (19 s)  Why would one of us be asleep?
+   narrator 0  heard 1.00  4.14 words/s  pitch [94, 133, 169]  = 6.59  (13 s)  We're falling past an armchair.
+   narrator 1  heard 1.00  2.92 words/s  pitch [65, 193, 261]  = 6.84  (15 s)  We're falling past an armchair.
+   deep 0  heard 1.00  5.18 words/s  pitch [79, 97, 105]  = 6.29  (18 s)  He makes a good point.
+   deep 1  heard 1.00  4.79 words/s  pitch [75, 95, 113]  = 6.41  (18 s)  He makes a good point.
+   blue 0  heard 1.00  3.24 words/s  pitch [92, 126, 168]  = 6.58  (35 s)  Okay, test it. In a dream, words change when you look away. Read something twice.
+   blue 1  heard 1.00  2.91 words/s  pitch [95, 137, 187]  = 6.49  (36 s)  Okay, test it. In a dream, words change when you look away. Read something twice.
+   narrator 0  heard 1.00  2.92 words/s  pitch [82, 147, 212]  = 6.45  (20 s)  My sock says Tuesday. My sock says Thursday.
+   narrator 1  heard 1.00  3.21 words/s  pitch [105, 177, 200]  = 6.41  (18 s)  MySock says Tuesday. MySock says Thursday.
+   blue 0  heard 1.00  2.77 words/s  pitch [96, 134, 171]  = 6.32  (23 s)  Ha, so it's your dream, I'm fine.
+   blue 1  heard 1.00  2.55 words/s  pitch [88, 141, 158]  = 6.21  (25 s)  Ha! So it's your dream. I'm fine.
+   deep 0  heard 1.00  3.31 words/s  pitch [81, 102, 120]  = 6.09  (25 s)  Are you? If it is his dream, what are you?
+   deep 1  heard 1.00  3.37 words/s  pitch [83, 125, 398]  = 6.51  (26 s)  Are you? If it is his dream, what are you?
+   blue 0  heard 1.00  2.37 words/s  pitch [80, 131, 186]  = 6.84  (22 s)  Dylan, do not wake up.
+   blue 1  heard 1.00  2.33 words/s  pitch [96, 137, 185]  = 6.66  (21 s)  Dylan, do not wake up.
+   deep 0  heard 1.00  3.88 words/s  pitch [81, 98, 120]  = 5.80  (47 s)  Zhuangzhou dreamed he was a butterfly. Then he woke up and could not say if he was a man who had dreamed it or a butterfly dreaming a man.
+   deep 1  heard 1.00  4.27 words/s  pitch [88, 103, 119]  = 5.52  (43 s)  Zhuangzhou dreamed he was a butterfly. Then he woke up, and could not say if he was a man who had dreamed it or a butterfly dreaming a man.
+   deep 2  heard 1.00  3.88 words/s  pitch [87, 99, 122]  = 5.75  (47 s)  Zhuangzhou dreamed he was a butterfly. Then he woke up and could not say if he was a man who had dreamed it or a butterfly dreaming a man.
+   deep 3  heard 0.99  4.12 words/s  pitch [81, 103, 126]  = 5.65  (45 s)  Zhongzhou dreamed he was a butterfly, then he woke up and could not say if he was a man who had dreamed it, or a butterfly dreaming a man.
+   narrator 0  heard 0.91  3.86 words/s  pitch [108, 126, 195]  = 5.98  (22 s)  That was more than 2 ,000 years ago. Somebody must have solved it.
+   narrator 1  heard 0.91  3.95 words/s  pitch [108, 157, 233]  = 6.12  (21 s)  That was more than 2 ,000 years ago. Somebody must have solved it.
+   narrator 2  heard 0.91  4.75 words/s  pitch [107, 115, 168]  = 5.40  (19 s)  That was more than 2 ,000 years ago, somebody must have solved it.
+   narrator 3  heard 0.91  4.08 words/s  pitch [116, 161, 266]  = 6.11  (21 s)  That was more than 2 ,000 years ago. Somebody must have solved it.
+   deep 0  heard 1.00  3.55 words/s  pitch [63, 92, 132]  = 6.32  (29 s)  Nobody. Everything you would use to check is inside the thing you're checking.
+   deep 1  heard 1.00  3.45 words/s  pitch [86, 99, 128]  = 6.03  (30 s)  Nobody. Everything you would use to check is inside the thing you're checking.
+   narrator 0  heard 1.00  3.42 words/s  pitch [107, 136, 181]  = 6.39  (21 s)  Fine. Then nobody moves, nobody wakes up, we just stay here.
+   narrator 1  heard 1.00  3.74 words/s  pitch [115, 211, 252]  = 6.77  (19 s)  Fine. Then nobody moves. Nobody wakes up. We just stay here.
+   blue 0  heard 1.00  4.51 words/s  pitch [89, 149, 164]  = 6.01  (19 s)  What if it isn't either of us?
+   blue 1  heard 1.00  4.63 words/s  pitch [115, 147, 196]  = 5.87  (19 s)  What if it isn't either of us?
+   blue 2  heard 1.00  4.30 words/s  pitch [85, 143, 183]  = 6.27  (21 s)  What if it isn't either of us?
+   narrator 0  heard 0.96  3.84 words/s  pitch [0, 0, 0]  = 5.76  (11 s)  Then who's is it?
+   narrator 1  heard 0.96  5.06 words/s  pitch [115, 204, 339]  = 6.60  (11 s)  Then who's is it?
+   narrator 2  heard 1.00  4.41 words/s  pitch [116, 120, 126]  = 6.08  (12 s)  Then whose is it?
+   narrator 3  heard 1.00  4.63 words/s  pitch [198, 251, 310]  = 6.45  (12 s)  Then whose is it?
+   deep 0  heard 1.00  4.64 words/s  pitch [82, 89, 99]  = 5.22  (19 s)  Could you both keep your voices down?
+   deep 1  heard 1.00  4.60 words/s  pitch [86, 95, 105]  = 5.25  (19 s)  Could you both keep your voices down?
+   deep 2  heard 1.00  3.82 words/s  pitch [86, 96, 106]  = 5.65  (21 s)  Could you both keep your voices down?
+   deep 3  heard 1.00  4.15 words/s  pitch [88, 102, 119]  = 5.58  (31 s)  Could you both keep your voices down?
+spirit-dreamer: 16 paragraphs, 48 s, worst heard 0.91
