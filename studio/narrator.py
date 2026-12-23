@@ -194,6 +194,7 @@ def read(who, text, deadline=None, log=print):
         log('   %s %d  heard %.2f  %.2f words/s  pitch %s  = %.2f  (%d s)  %s' % (who, k, ok, rate, p, sc, one, ' '.join(h[0] for h in heard)))
         if best is None or sc > best[0]: best = (sc, y, heard, dict(take=k, heard=round(ok, 3), rate=round(rate, 2), pitch=p, score=round(sc, 2)))
         if QUICK and k == 0 and n > 5 and ok >= .99 and sc >= (6.1 if who in SPIRITS else 6.5): break
+        if QUICK and k >= 2 and best[3]['heard'] >= .99: break
         if k >= 1 and best[3]['heard'] >= GOOD and best[0] >= (5.85 if who in SPIRITS else 6.2): break         # the spirits are calm: less swing is right for them
         if deadline and time.time() + one > deadline: break
     return best[1], m.sr, fit(text, best[2]), best[3]
@@ -252,8 +253,8 @@ def check(folder, names=(), model='medium.en'):
             raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(folder, pack + '.ogg'), '-ss', '%.3f' % t['at'], '-t', '%.3f' % t['dur'], '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
             y = np.frombuffer(raw, 'float32'); said = ' '.join(x.text.strip() for x in asr.transcribe(y, language='en', condition_on_previous_text=False)[0]); n = len(t['text'].split())
             ok = difflib.SequenceMatcher(None, spelled(t['text'].split()), spelled(said.split()), autojunk=False).ratio(); spw = len(y) / 16000 / n; hole = silences(y, 16000)
-            loud = y[np.abs(y) > .01]; db = 20 * np.log10(np.sqrt(np.mean(loud ** 2)) + 1e-9) if len(loud) else -99; peak = float(np.abs(y).max()) if len(y) else 0
-            why = [w for w, c in (('words', ok < (.93 if n > 5 else .8)), ('slow', spw > (.5 if n > 8 else .5 + 1.2 / n)), ('fast', n > 5 and spw < .17), ('hole', hole > 1.0), ('quiet', db < -30), ('loud', db > -9), ('clipped', peak > .999)) if c]; bad += bool(why)
+            loud = y[np.abs(y) > .01]; db = 20 * np.log10(np.sqrt(np.mean(loud ** 2)) + 1e-9) if len(loud) else -99; clip = float((np.abs(y) > .97).mean()) if len(y) else 0      # (a peak over 1 alone is the codec's overshoot)
+            why = [w for w, c in (('words', ok < (.93 if n > 5 else .8)), ('slow', spw > (.5 if n > 8 else .5 + 1.2 / n)), ('fast', n > 5 and spw < .17), ('hole', hole > 1.0), ('quiet', db < -30), ('loud', db > -9), ('clipped', clip > .0005)) if c]; bad += bool(why)
             print('%s %-18s %s %-8s n %2d  heard %.2f  %.2f s/word  hole %.2f  %5.1f dB  %s%s' % ('BAD' if why else ' ok', pack, q, t['who'], n, ok, spw, hole, db, ','.join(why), ('  | ' + t['text'] + '  | ' + said) if ok < .985 else ''), flush=True)
     print('%d to look at' % bad)
 
