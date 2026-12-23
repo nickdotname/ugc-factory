@@ -1,2 +1,3 @@
-export CQ_WINDOW=40,60 S=studio/songs/talk
-CQ_IN_MIN=31 CQ_IN_PART=2/3 CQ_INSIDE=globe,weather,lunch,space timeout 2000 python studio/inside_video.py $S 5 out/p2.mp4
+export S=studio/songs/talk
+CQ_WINDOW=40,60 CQ_KNOBS='{"hero":"pig","light":"dusk","start":"market","beyond":"giant"}' timeout 1000 python studio/jump_video.py $S 7 out/jump_giant.mp4
+CQ_WINDOW=30,50 CQ_KNOBS='{"hero":"penguin","light":"day","start":"beach","beyond":"gumballs","line":"how high does\nthis game go?"}' timeout 1000 python studio/jump_video.py studio/songs/fixation 11 out/jump_gumballs.mp4
