@@ -1,6 +1,6 @@
 set -e
-mkdir -p out/previews
-pip install -q faster-whisper librosa soundfile
-git clone -q --depth 1 -b eleven-voices-out "https://github.com/$GITHUB_REPOSITORY" prev; cp prev/voices.json out/; cp prev/look.txt out/
-git clone -q --depth 1 -b voice-eleven-out "https://github.com/$GITHUB_REPOSITORY" aud
-python3 tryv/measure.py aud/*.mp3 prev/previews/*.mp3 > out/measure.txt
+mkdir -p out
+pip install -q faster-whisper librosa soundfile numpy
+sudo apt-get install -y -qq ffmpeg >/dev/null
+python3 tryv/test1.py 2>&1 | tee out/t1.txt
+python3 tryv/measure.py out/t1/*.wav | tee out/measure.txt

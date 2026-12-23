@@ -1,0 +1,40 @@
+"""Who speaks on which page: the one casting table for ElevenLabs (studio/eleven.py reads it, studio/voice.py uses it).
+
+One narrator a page, for good: a page is recognised by its voice. A second voice only where a script has a second person.
+Every voice is a Voice Library voice with a two-year notice period (or an ElevenLabs "Infinity" voice, which stays): the old
+Default voices (Adam, Brian, Liam, Jessica...) end on 2026-12-31 and Adam is the one people name as the sound of AI slop.
+No imitations of real people or characters. Reasons, sources and numbers: docs/brain/playbooks/voices.md.
+
+`live` is Dylan's switch: False = the page keeps its free voice (Kokoro, Chatterbox). CQ_ELEVEN_PAGES=blox,trip tries a page
+without touching the table.
+
+tempo: v4 has no speed setting and reads at 2.4-3.0 words a second; the reading Dylan called perfect runs at 3.9. So a
+read is sped up here (pitch kept) and its silences are capped at `cap` seconds. stability: lower = livelier."""
+
+MODEL = 'eleven_v4_turbo'                          # half a credit a character; eleven_v4 is one
+CREDITS = {'eleven_v4': 1.0, 'eleven_v3': 1.0, 'eleven_multilingual_v2': 1.0, 'eleven_v4_turbo': 0.5, 'eleven_flash_v2_5': 0.5}
+
+# ---- the allowance (credits; the Starter plan gives 40,000 a month, reset about the 22nd) ---------------------------------
+MONTH = 39000        # never past this on the account's own counter, whatever the plan's limit is
+NIGHT = 2400         # never past this in one UTC day, all pages together
+SHOW_DAY = 620       # kept back for every day left until the reset: the show comes first, the other pages spend what is over
+
+
+def V(name, id, why, tempo=1.0, cap=0.0, stability=0.5, similarity=0.8):
+    return dict(name=name, id=id, why=why, tempo=tempo, cap=cap, stability=stability, similarity=similarity)
+
+
+CHRIS = V('Chris - Dry Sarcastic Sardonic Straight', 'cG5aywCwo02La1qAJKNJ', 'dry and straight: the story carries the joke; rarely used', 1.2, .26)
+ED = V('Ed - Sarcastic Funny Narrator', '3IwIPyXc0WRkgKBE8KXP', 'tells ordinary things as if they mattered', 1.15, .26)
+DREW = V('Drew - Casual, Curious & Fun', 'q0IMILNRPxOgtBTS4taI', 'a young man telling a friend', 1.12, .26)
+LAWRENCE = V('Lawrence - Bright and Informative', 'ktkP7Nsj67dw2zcplQYt', 'young, quick, an Infinity voice (never removed)', 1.08, .26)
+WARREN = V('Warren - Effortless and Cool', '7QN34D2r3hCNwbOYIeK0', 'lower and lazier than Red; an Infinity voice', 1.05, .3)
+MATTHEW = V('Matthew George - Soul soothing & Dreamy', '3ASTpjemjUpG9vLSPWvZ', 'close, low, calm: a thought, not an announcer', 1.05, .45)
+HOLLIS = V('Hollis - Calm British Sleep Storyteller', 'M3N6yvFtYp3v8ssdeGjP', 'soft and close', 1.05, .45)
+SAWYER = V('Sawyer - Midnight Storyteller', '8dEUmyPMdDdK91vboYih', 'gravel baritone; an Infinity voice', 1.05, .45)
+
+PAGES = {
+    'show': dict(account='the.loose.change', live=False, night=1300, roles=dict(narrator=CHRIS)),
+    'blox': dict(account='what.if.town', live=False, night=700, roles=dict(n=DREW, red=DREW, blue=WARREN)),
+    'trip': dict(account='psychedelic.station', live=False, night=700, roles=dict(INNER=MATTHEW, OUTER=MATTHEW)),
+}
