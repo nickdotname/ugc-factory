@@ -54,6 +54,11 @@ moving render to 08:30 UTC, after studio).
 
 - A creative whose library is exhausted is skipped, not fatal (`select_batch_multi`).
 - A render that fails validation (clip too short) frees its slot for another (`cli.py`, `freed_slots`).
+- A rendered file over the 100 MB cap is encoded once more at the bitrate that fits (`_fit_size`, 2026-12-22). It used to be refused and
+  picked again at the next render: one finished 80 s `spirit` story cost psychedelic.station a slot in five renders running.
+- **A new style's first video goes to the front** (`_debut_styles`, 2026-12-22): a style in the page's `style_quota` that the page has never
+  posted, and whose nightly target is not paused, is rendered even when the backlog is full (at most 2 a run), and top-up books one of
+  it before the older clips. posts_per_day is unchanged. Before, `hollow` and `spinodd` waited behind 12 carried clips.
 - `repeats: false` + `dedupe_on: [hook]`: a library video is posted once, ever. Libraries refill nightly. Render
   re-hashes history under today's `dedupe_on` (`_rehashed`), so an entry hashed under older rules still counts.
 - A library clip whose recipe hits a `retire:` in `studio/nightly.yaml`, or whose style is dropped there (`per_night: 0`

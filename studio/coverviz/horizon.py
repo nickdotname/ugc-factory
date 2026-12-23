@@ -9,6 +9,7 @@ FILE = 'event_horizon.py'
 TITLE, ARTIST, YEAR = 'Event horizon', '', ''
 PALETTE = dict(accent=(255, 170, 70), hud=(226, 224, 240))
 CELL = (9, 16); GRID = (60, 120)
+WASH = 0
 INK = 1.0
 # ---
 # a black hole eats this page of code, one letter at a time
@@ -58,7 +59,7 @@ def draw(i):
     y = np.where(back, cy - over * np.abs(np.sin(a)) ** .55, y)
     x = np.where(back, cx + over * np.cos(a) * 1.02, x)
     # the hole bends the page round it before the page lets go
-    near = (1 - fall) * (HOLE * min(1, 6 * u) * (1 - home)) ** 2
+    near = (1 - fall) * (HOLE * min(1, .7 + 6 * u) * (1 - home)) ** 2
     pull = near * .55 / np.maximum(r0, 60)
     x, y = x - pull * np.cos(a0), y - pull * np.sin(a0)
     # near the hole is white hot; the side that comes at us glows
@@ -71,7 +72,7 @@ def draw(i):
     side = side * (.92 + .4 * S.pulse[i] * fall)
     tint = np.clip(tint * side[:, None], 0, 255)
     # nothing gets out of the shadow, except what passes in front
-    size = HOLE * np.clip(u * 16, 0, 1) * (1 - home) * beat
+    size = HOLE * np.clip(.7 + u * 9, 0, 1) * (1 - home) * beat
     front = (np.sin(a) > 0) & (fall > .6)
     dark = (np.hypot(x - cx, y - cy) < size) & ~front
     ch, col = blank(S.R, S.C)
