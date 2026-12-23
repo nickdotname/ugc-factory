@@ -1,3 +1,4 @@
-export CQ_WINDOW=40,60 CQ_INSIDE=lunch,space,book,tank
-S=studio/songs/talk; F=36,66,84,130,150,200,218,270,300
-for c in '{}' '{"mb":false}' '{"spp":3}' '{"bounces":0}' '{"spp":10,"bounces":2}'; do n=$((n+1)); echo "CASE $n $c"; CQ_IN_SET="$c" timeout 500 python studio/inside_video.py $S 5 out/c$n.png --frames $F; done
+export CQ_WINDOW=40,60
+python prof/prof.py 2>&1 | grep -E "cpu|rror"
+python studio/jump_video.py studio/songs/talk 5 out/j.mp4 --frames 0.05,0.45,1.3,2.1,2.6,3.3,3.95,4.5,5.2,5.95,6.6,7.3,7.95,8.6,9.4,9.95 --sheet out/j1.png
+python studio/jump_video.py studio/songs/talk 5 out/j.mp4 --frames 10.4,11.2,11.85,12.4,13.2,13.85,14.4,15.2,16,17,18,18.6,19.2,20,20.6,21.3 --sheet out/j2.png

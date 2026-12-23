@@ -17,6 +17,7 @@ jobs:
       - uses: ./.github/actions/apt
         with: {packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri}
       - run: pip install -q -r requirements.txt -r studio/requirements.txt "bpy>=4.2,<5"
+      - run: bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - name: draw
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
