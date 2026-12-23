@@ -8,7 +8,7 @@ from .people import Frame, frame as _f
 from . import stuff as S, sets as Q
 W, H, M = Q.W, Q.H, Q.M
 # the middle of the window in the 1280 x 720 plate, how large, where the plate's top lies on the screen
-VIEW = dict(arc=(440, 1.72, 420), gra=(706, 1.66, 430), bas=(585, 1.80, 250), pla=(600, 1.72, 470))
+VIEW = dict(arc=(440, 1.72, 420), bas=(585, 1.80, 250), pla=(600, 1.72, 470))
 # shadows, middle, lights: what the place's own greys lean to
 TONE = dict(oil=[('1b2a5a', 'c9784a', 'ffe7b0'), ('2a1648', 'c2417a', 'ffd9a0'), ('0c2350', '3f8a9a', 'fff0b8')], thread=[('272f63', '7f7fb8', 'f7e3c8'), ('4a1730', 'c8687a', 'ffe2c4'), ('123a3a', '5c9a86', 'fff1d0')], clay=[('5a3a6a', 'd98a5a', 'ffeccc'), ('4a2a6a', 'd8757a', 'ffe6c8'), ('7a3f3a', 'f0a04a', 'fff3d6')],
             paper=[('2f2260', 'd9566a', 'ffd98a'), ('18244a', '3492a4', 'd9f2d0'), ('262459', 'c9538f', 'ffd3cf')], glass=[('14246e', 'b0386a', 'ffd98a'), ('0f4a4f', 'd1602a', 'ffe9a8'), ('3a1460', 'c0406a', 'ffe0a0')], wood=[('27325f', '6f8fa8', 'f4e8cc'), ('1f4a4a', 'b0785f', 'f8e2c2'), ('27325f', '7a86b0', 'e8ece0')], neon=[('0a0716', '1c1436', '3a2c60')] * 3)
@@ -27,7 +27,7 @@ def sky(a, place):
     """Where the sky is, 0-1."""
     lab = cv2.cvtColor(cv2.bilateralFilter(a, 9, 25, 7).astype(np.float32) / 255, cv2.COLOR_RGB2LAB); l, b = lab[..., 0], lab[..., 2]; g = blur(np.abs(cv2.Laplacian(blur(l, 1), cv2.CV_32F)), 3); Y, X = np.mgrid[0:720, 0:1280]
     if place == 'bas': m = (b < 1.5) & (l < 34) & (Y < 540)
-    else: m = (l > dict(arc=58, gra=84, pla=80)[place]) & (g < dict(arc=2.6, gra=2., pla=2.2)[place]) & (Y < dict(arc=500, gra=460, pla=330)[place])
+    else: m = (l > dict(arc=58, pla=80)[place]) & (g < dict(arc=2.6, pla=2.2)[place]) & (Y < dict(arc=500, pla=330)[place])
     if place == 'arc': m &= ~((X < 640) & (Y > 60 + (X < 520) * 0) & (X > 120) & (Y > 40) & (b > 3) & (l < 80))
     m = cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)); n, lb, st, _ = cv2.connectedComponentsWithStats(m); keep = np.zeros(n, bool)
     for i in range(1, n): keep[i] = st[i][4] > (1500 if st[i][1] > 4 else 300)

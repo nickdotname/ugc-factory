@@ -13,13 +13,12 @@ import numpy as np, cv2
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE)); FPS = 15; OUT = os.path.join(os.path.dirname(HERE), 'lofi', 'cache', 'bandfilm')
 # id, place, from, to (song seconds), the two in the 480 x 270 picture, who is on the left
-SHOTS = [('arc_a', 'arc', 140.60, 144.00, (190, 175, 430, 270), 'a'), ('gra_a', 'gra', 144.00, 144.67, (180, 180, 360, 270), 'b'), ('gra_b', 'gra', 144.67, 145.27, (120, 180, 330, 270), 'b'), ('gra_c', 'gra', 145.27, 145.93, (210, 180, 360, 270), 'a'),
-         ('gra_d', 'gra', 145.93, 148.07, (130, 170, 330, 270), 'b'), ('gra_e', 'gra', 148.07, 148.93, (210, 180, 360, 270), 'a'), ('gra_f', 'gra', 148.93, 150.83, (110, 170, 320, 270), 'b'), ('bas_a', 'bas', 150.83, 151.53, (190, 180, 320, 270), 'a'),
-         ('arc_c', 'arc', 151.53, 152.17, (195, 170, 430, 270), 'a'), ('gra_g', 'gra', 152.17, 153.43, (120, 180, 330, 270), 'b'), ('gra_h', 'gra', 153.43, 154.97, (200, 180, 360, 270), 'a'),
+SHOTS = [('arc_a', 'arc', 140.60, 144.00, (190, 175, 430, 270), 'a'),      # only for the empty plate of the arch: too far away for faces, as are the shots at the Grande Arche
          ('arc_b', 'arc', 73.73, 75.47, (170, 180, 385, 270), 'a'), ('pla_a', 'pla', 75.47, 76.10, (185, 110, 320, 245), 'a'), ('pla_b', 'pla', 76.10, 76.73, (120, 105, 345, 270), 'b'), ('pla_c', 'pla', 76.73, 78.87, (150, 110, 330, 245), 'a'),
-         ('bas_b', 'bas', 78.87, 81.47, (130, 180, 310, 270), 'a'), ('pla_d', 'pla', 81.47, 82.30, (130, 105, 370, 270), 'b'), ('pla_e', 'pla', 82.30, 85.70, (150, 95, 340, 245), 'a')]
-
-
+         ('bas_b', 'bas', 78.87, 81.47, (130, 180, 310, 270), 'a'), ('pla_d', 'pla', 81.47, 82.30, (130, 105, 370, 270), 'b'), ('pla_e', 'pla', 82.30, 85.73, (150, 95, 340, 245), 'a'), ('pla_f', 'pla', 85.73, 86.37, (110, 105, 375, 270), 'b'),
+         ('pla_g', 'pla', 86.37, 87.00, (190, 105, 340, 245), 'a'), ('pla_h', 'pla', 87.00, 89.17, (110, 100, 390, 270), 'b'), ('pla_i', 'pla', 89.17, 90.47, (190, 105, 340, 245), 'a'), ('pla_j', 'pla', 90.47, 92.60, (110, 100, 380, 270), 'b'),
+         ('pla_k', 'pla', 92.60, 93.23, (190, 105, 345, 245), 'a'), ('pla_l', 'pla', 93.23, 93.87, (150, 105, 375, 270), 'b'), ('pla_m', 'pla', 93.87, 94.50, (190, 105, 340, 245), 'a'), ('pla_n', 'pla', 94.50, 96.00, (130, 70, 375, 270), 'b'),
+         ('pla_o', 'pla', 96.00, 96.67, (190, 105, 340, 245), 'a'), ('pla_p', 'pla', 96.67, 97.97, (110, 105, 375, 270), 'b'), ('pla_q', 'pla', 97.97, 99.47, (190, 100, 340, 245), 'a')]
 # someone else walks through, right behind a hand: (x at the first frame, pixels a frame, half width, top, until frame) in the 1280 x 720 picture
 PASSER = dict(arc_a=[(893, -5.1, 34, 570, 24)], arc_b=[(688, -.3, 26, 572, 99), (971, .1, 24, 600, 99)])
 
@@ -97,6 +96,7 @@ def main(model, sr):
         if place not in plates: plates[place] = []
         if place != 'arc' or id == 'arc_a':
             for i in range(0, len(F), st): m = np.zeros((720, 1280), np.uint8); m[box[1]:box[3], box[0]:box[2]] = cv2.resize(A[i], (box[2] - box[0], box[3] - box[1]), interpolation=cv2.INTER_AREA) > .02; plates[place].append((F[i].copy(), cv2.dilate(m, np.ones((23, 23), np.uint8))))
+        if id == 'arc_a': continue
         shot = dict(id=id, place=place, t0=t0, t1=t1, who=[]); B4 = np.array(box) * 4
         for j, who in enumerate((left, 'b' if left == 'a' else 'a')):
             M = [t[j] for t in T]; un = np.max([m for m in M if m is not None], 0) > .4; ys, xs = np.nonzero(un.any(1))[0], np.nonzero(un.any(0))[0]; X0, X1, Y0, Y1 = [v / 4 for v in (xs[0] + B4[0], xs[-1] + B4[0], ys[0] + B4[1], ys[-1] + B4[1])]; cut = Y1 > 716

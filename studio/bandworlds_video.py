@@ -43,8 +43,12 @@ TUBES = dict(a=dict(S.TUBE) | ({TOP: (1., .28, .35), JACKET: (.45, .40, 1.), HAI
 
 # seconds of a take that are never used (a raised finger in glass reads as another one)
 AVOID = {'fixation_a1': [(86.5, 88.1)]}
-# two short shots of the band's video where one bends down in front of the other: fine as filmed, wrong once they are laid out again. Another shot of the same length stands in
-INSTEAD = {'gra_a': 'pla_b', 'arc_c': 'pla_d'}
+# shots of the band's video that another shot stands in for (both hands up with a finger each), and shots with a finger up, never in glass
+INSTEAD = {'pla_n': 'pla_h'}; FINGERS = {'pla_j', 'pla_l'}
+
+
+# fingers in the air: never in glass, whose panes run several fingers into one
+RAISED = {'fixation_b1': [(102.5, 103.2)], 'fixation_a1': [(84.4, 85.2)]}
 
 
 def bars_of(song):
@@ -90,7 +94,12 @@ class Video:
         rest = [m for m in MATS if m != opens]; r.shuffle(rest)                          # light and dark places take turns as far as they can
         dark = {'glass', 'thread', 'neon'}; seq = [opens]
         while rest: seq.append(rest.pop(next((i for i, m in enumerate(rest) if (m in dark) != (seq[-1] in dark)), 0)))
-        seq = (seq * 2)[:s.n - 1]; s.mats = seq[:s.real] + ['real'] + seq[s.real:]; s.people = P.People(); s.sets, s.done = {}, {}; s.layout(); s.nearer = [s.nearest(j) for j in range(s.n)]; s.write()
+        seq = (seq * 2)[:s.n - 1]; s.mats = seq[:s.real] + ['real'] + seq[s.real:]; 
+        up = lambda j: any(s.bars[j] + sh < y and s.bars[j + 1] + sh > x for c, sh in s.cast for x, y in RAISED.get(c['id'], ()))
+        if s.said != 'none' and 'glass' in s.mats and up(s.mats.index('glass')):
+            j = s.mats.index('glass'); i = next((i for i in [*range(1, s.n), 0] if s.mats[i] not in ('real', 'glass') and not up(i)), None)
+            if i is not None: s.mats[i], s.mats[j] = s.mats[j], s.mats[i]
+        s.people = P.People(); s.sets, s.done = {}, {}; s.layout(); s.nearer = [s.nearest(j) for j in range(s.n)]; s.write()
         if s.said != 'none' and not s.cards:                                              # nothing the band has confirmed here: the video without words, and it says so
             print('no confirmed words in this stretch (studio/lyrics_confirmed.json): made without'); s.said = 'none'; K.drop('words'); s.layout()
 
@@ -131,13 +140,13 @@ class Video:
 
     def write(s):
         """The words of this stretch in handfuls, and the box above their heads they hang in."""
-        s.cards = lyrics.cards(lyrics.words(s.dir, s.t0, s.t1, DRAFT), s.t1) if s.said != 'none' else []; s.sheets, s.ink = {}, {}; s.box = (72, 252, 1008, 618)
+        s.cards = lyrics.cards(lyrics.words(s.dir, s.t0, s.t1, DRAFT), s.t1) if s.said != 'none' else []; s.sheets, s.ink = {}, {}; s.box = (112, 256, 968, 618)
 
     def said_at(s, mat, t, beat):
         """The words on screen at song time t, made of `mat`."""
         i = next((i for i, c in enumerate(s.cards) if c[0] - .07 <= t < c[1]), None)
         if i is None: return []
-        if (i, mat) not in s.sheets: s.sheets[i, mat] = D.Sheet(s.cards[i], mat, s.pal if mat != 'real' else int(getattr(s, 'place', '') in ('gra', 'arc', 'bas')), s.box)
+        if (i, mat) not in s.sheets: s.sheets[i, mat] = D.Sheet(s.cards[i], mat, s.pal if mat != 'real' else int(getattr(s, 'place', '') in ('arc', 'bas')), s.box)
         return s.sheets[i, mat].put(t, beat, s.ink)
 
     def nearest(s, j):
@@ -158,6 +167,7 @@ class Video:
         for i, (q, sz, x, y, *_ ) in enumerate(mid):
             k = ((610 if two else 660) if not s.lower else 545) / sz * (1.10 if i == s.front else .92); k = float(np.clip(k, .72, 1.45)); X = {(1, 1): 345, (1, 0): 735, (0, 1): 262, (0, 0): 818}[(int(i == s.front), int(i == left))] if two else 540      # the one in front stands nearer the middle, so an arm that leaves his picture leaves ours too
             Y = ((640 if i == s.front else 545) if two else 600) + s.lower * (240 if two else 200); dy = Y - y * k
+            if s.lower: fh = float(np.median(np.linalg.norm(s.people.track(s.cast[i][0]['id'])[1][:, 10] - s.people.track(s.cast[i][0]['id'])[1][:, 152], axis=1))) * 2; top = (float(np.quantile(q[:, 0, 1], .06)) - 1.02 * fh) * k; dy = max(dy, min(610 - top, dy + 190))      # the highest he gets still leaves the words to be read
             if dy + H * k < H + 110: dy = H + 110 - H * k
             s.pos.append(np.array([[k, 0, X - x * k], [0, k, dy]])); c, sh = s.cast[i]; h = s.people.track(c['id'])[0][:, :13, 0]; h = (h[:, :11].mean(1) * .6 + h[:, 11:].mean(1) * .4) * 2; g = np.exp(-np.linspace(-2, 2, 17) ** 2); h = np.convolve(np.pad(h, 8, 'edge'), g / g.sum(), 'valid'); s.off.append(-.7 * k * (h - x))
 
@@ -171,7 +181,7 @@ class Video:
             if len(s.done) > 14: s.done.pop(next(iter(s.done)))
             f = s.people.get(c['id'], k); w = c['who']
             if mat in CLOTH: top, legs = CLOTH[mat][w]; f = S.dress(f, {(JACKET if (f.kind == JACKET).sum() > 5000 else TOP): (top, .72), LEGS: (legs, .55 if mat != 'glass' else .9)})
-            o = S.neon(f, TUBES[w]) if mat == 'neon' else S.wood(f, INKS[w]) if mat == 'wood' else S.PAINT[mat](f)
+            o = S.neon(f, TUBES[w]) if mat == 'neon' else S.wood(f, INKS[w] if not c.get('film') or w == 'a' else INKS[w] | {JACKET: ((.33, .45, .64), (.17, .23, .40))}) if mat == 'wood' else S.PAINT[mat](f)
             if mat in ('paper', 'clay', 'thread', 'oil', 'glass'): o = Q.shadowed(o, dict(paper=20, clay=30, thread=9, oil=16, glass=14)[mat])
             p = Q.Piece(o, (0, 0), 1.); s.done[key] = (fade(p.pic), p.add)
         return s.done[key]
@@ -288,14 +298,22 @@ class Film(Video):
                 near = [i for i in range(s.n) if s.mats[i] == 'neon' and s.scene[i]['shot']['place'] != 'bas']; i = min(near, key=lambda i: abs(i - j)) if near else None
                 if i is not None: s.mats[i] = s.mats[j]
                 s.mats[j] = 'neon'
+        for j, c in enumerate(s.scene):                                                   # plasticine needs a face to model: only where theirs are sharp (the plaza)
+            if s.mats[j] == 'clay' and c['shot']['place'] != 'pla':
+                i = next((i for i in range(1, s.n) if s.scene[i]['shot']['place'] == 'pla' and s.mats[i] not in ('real', 'clay')), None)
+                s.mats[j] = s.mats[i] if i is not None else next(m for m in ('oil', 'thread', 'wood') if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n]))
+                if i is not None: s.mats[i] = 'clay'
+        for j, c in enumerate(s.scene):
+            if s.mats[j] == 'glass' and c['shot']['id'] in FINGERS: s.mats[j] = next(m for m in ('paper', 'oil', 'thread') if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n]))
+        if 'opens' in K.CHOSEN: K.CHOSEN['opens'] = s.mats[0]
         for j in range(1, s.n):
-            if s.mats[j] == s.mats[j - 1] and s.scene[j]['shot']['place'] != 'bas': s.mats[j] = next(m for m in seq if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n], 'neon'))
+            if s.mats[j] == s.mats[j - 1] and s.scene[j]['shot']['place'] != 'bas': s.mats[j] = next(m for m in seq if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n], 'neon', 'clay'))
         if s.mats[-1] == s.mats[0]: s.mats[-1] = next(m for m in MATS if m not in (s.mats[0], s.mats[-2]))
         for c in s.scene:
             s.cast = c['cast']; s.left = 0; s.pos, s.off = [], []; s.lower = 1; who = c['shot']['who']; tall = max(w['h'] for w in who); place = c['shot']['place']; far = tall < 330 and not all(w['cut'] for w in who) or place == 'bas'
-            K = ((H + 30 - (1010 if place == 'bas' else 830 if far else 850 if place == 'arc' else 800)) / tall) * (.97 if far else 1.); g = np.exp(-np.linspace(-2, 2, 13) ** 2); g /= g.sum()       # one scale for both: they stay as tall next to each other as they are
+            size = ((H + 30 - (1010 if place == 'bas' else 830 if far else 850 if place == 'arc' else 800)) / tall) * (.97 if far else 1.); g = np.exp(-np.linspace(-2, 2, 13) ** 2); g /= g.sum()       # one scale for both: they stay as tall next to each other as they are
             for i, w in enumerate(who):
-                k = K / w['s'] / 2; X = ((285, 795) if not far else (330, 750))[i]; p, fc, seen = s.people.track(w['clip']); hx = np.where(seen > .5, fc[:, [33, 263, 152], 0].mean(1), p[:, :11, 0].mean(1)) * 2; n = len(hx); hx = np.array([np.median(hx[max(0, a - 3):a + 4]) for a in range(n)]); x = float(np.median(hx)); foot = 1920 if w['cut'] else 1880; dy = (H + 30 if w['cut'] or far else H - 10) - foot * k; s.pos.append(np.array([[k, 0, X - x * k], [0, k, dy]])); s.off.append(-.85 * k * (np.convolve(np.pad(hx, 6, 'edge'), g, 'valid') - x))
+                k = size / w['s'] / 2; X = ((285, 795) if not far else (330, 750))[i]; p, fc, seen = s.people.track(w['clip']); hx = np.where(seen > .5, fc[:, [33, 263, 152], 0].mean(1), p[:, :11, 0].mean(1)) * 2; n = len(hx); hx = np.array([np.median(hx[max(0, a - 3):a + 4]) for a in range(n)]); x = float(np.median(hx)); foot = 1920 if w['cut'] else 1880; dy = (H + 30 if w['cut'] or far else H - 10) - foot * k; s.pos.append(np.array([[k, 0, X - x * k], [0, k, dy]])); s.off.append(-.85 * k * (np.convolve(np.pad(hx, 6, 'edge'), g, 'valid') - x))
             c['pos'], c['off'] = s.pos, s.off
         s.use(0)
 

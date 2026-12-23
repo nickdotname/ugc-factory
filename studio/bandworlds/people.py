@@ -24,10 +24,9 @@ LINES = dict(brow_l=[(70, 46), (63, 53), (105, 52), (66, 65), (107, 55)], brow_r
 # in the video they are dressed for Paris: by place
 BLACK = [(34, 32, 36), (18, 17, 20)]; PALE = [(214, 178, 158), (170, 130, 112)]
 WEAR.update({'arc_a': {SKIN: PALE, HAIR: [(66, 48, 42), (40, 30, 28)], TOP: [(196, 182, 178), (150, 136, 134)], LEGS: BLACK}, 'arc_b': {SKIN: PALE, HAIR: [(80, 58, 48)], CAP: [(196, 178, 152), (150, 132, 108)], TOP: [(70, 72, 82), (46, 48, 56)], LEGS: BLACK},
-             'gra_a': {SKIN: PALE, HAIR: [(58, 46, 44), (34, 28, 28)], TOP: BLACK, JACKET: [(70, 52, 50), (46, 34, 34)], LEGS: BLACK}, 'gra_b': {SKIN: PALE, HAIR: [(52, 42, 42), (30, 26, 28)], TOP: [(96, 58, 44), (66, 40, 32)], JACKET: BLACK, LEGS: [(40, 38, 42)]},
              'pla_a': {SKIN: PALE, HAIR: [(66, 48, 44), (36, 28, 28)], TOP: [(66, 58, 62), (44, 40, 44)], LEGS: BLACK}, 'pla_b': {SKIN: [(226, 172, 152), (190, 132, 112)], CAP: [(22, 21, 25)], HAIR: [(50, 40, 40)], TOP: [(92, 92, 98), (66, 66, 72)], JACKET: BLACK, WOOL: [(222, 200, 142), (240, 230, 208), (150, 130, 92), (196, 178, 140)], LEGS: [(44, 42, 48)]},
              'bas_a': {SKIN: [(196, 134, 96)], HAIR: [(128, 86, 50)], JACKET: [(72, 54, 30), (104, 78, 46)], TOP: [(88, 64, 38)], LEGS: [(66, 50, 28)]}, 'bas_b': {SKIN: [(196, 134, 96)], HAIR: [(128, 86, 50)], JACKET: [(72, 54, 30), (104, 78, 46)], TOP: [(88, 64, 38)], LEGS: [(66, 50, 28)]}})
-SHADES = {'arc_a', 'pla_a', 'gra_a'}                                       # sunglasses: the eyes are not drawn over them
+SHADES = {'arc_a', 'pla_a'}                                       # sunglasses: the eyes are not drawn over them
 BONES = ['head', 'torso', 'ua_l', 'fa_l', 'ua_r', 'fa_r', 'th_l', 'th_r']
 
 
@@ -122,13 +121,13 @@ class People:
         if CAP in cost: cost[CAP] = cost[CAP] + big * ((head > 1.6) | (Y > hc[1] + hr * .25)); cost[HAIR] = cost[HAIR] + 160
         if JACKET in cost: cost[JACKET] = cost[JACKET] + big * ((Y > hip + S * .5) | (head < .85)); u_ = np.abs((X - t0[0]) * B['torso'][0, 0] + (Y - t0[1]) * B['torso'][1, 0]) / tw ** 2; cost[TOP] = cost[TOP] + 500 * (D[1] > .62) + (big * ((u_ > .16) | (Y > t0[1] + S * .5)) if c['who'] == 'b' else 0)
         if WOOL in cost: cost[WOOL] = cost[WOOL] + big * ((np.hypot(X - t0[0], Y - t0[1]) > S * (1.25 if fm_ else .62)) | (head < .62))
-        if fm_ and c['who'] == 'b' and c['place'] in ('pla', 'gra', 'bas'):                # his long coat: to the knee, and the scarf no lower than the chest, never on a hand
+        if fm_ and c['who'] == 'b' and c['place'] in ('pla', 'bas'):                # his long coat: to the knee, and the scarf no lower than the chest, never on a hand
             knee = hip + S * 1.05; cost[LEGS] = cost[LEGS] + big * (Y < knee); cost[JACKET] = cost[JACKET] - big * ((Y > hip + S * .5) & (Y < knee))
             if WOOL in cost: cost[WOOL] = cost[WOOL] + big * ((Y > t0[1] + S * .72) | (hand < S * .24))
         if fm_:
             if JACKET in cost: cost[TOP] = cost[TOP] + big * (Y > hip - S * .12)                                     # no shirt below a closed jacket
-            if c['place'] == 'gra' and c['who'] == 'b': hand_ = (Y < hc[1] - hr * .72) & (np.abs(X - hc[0]) < hr * .95) & (seen > .5); cost[HAIR] = cost[HAIR] + big * ((head > 1.12) | hand_); cost[JACKET] = cost[JACKET] + big * hand_                   # short hair: what is above it is his raised hand
             if CAP not in cost and seen <= .5: cost[SKIN] = cost[SKIN] + 2600. * ((Y < hc[1] - hr * .42) & (head < 1.12))    # turned away: that is the top of his head
+            if seen <= .5: fwd = np.sign(p[0, 0] - (p[7, 0] + p[8, 0]) / 2); cost[HAIR] = cost[HAIR] + big * (((X - hc[0]) * fwd > -hr * .10) & (Y > hc[1] - hr * .40))      # no hair where he is facing
         if seen > .5:
             fm = np.zeros((h, w), np.uint8); cv2.fillPoly(fm, [F[OVAL].astype(np.int32)], 1); fm = cv2.erode(fm, np.ones((5, 5), np.uint8)); low = Y > min(F[105, 1], F[334, 1]); mth = F[[61, 291]].mean(0); jaw = np.linalg.norm(F[132] - F[361]) / 2; cost[HAIR] = cost[HAIR] + big * ((Y > F[152, 1] - hr * .12) | ((Y > mth[1]) & (np.abs(X - mth[0]) < jaw * .95))); side = (fm == 0) & (head < 1.5) & (Y < F[[132, 361], 1].mean()); cost[SKIN] = cost[SKIN] + (2500. if CAP not in cost else 500.) * side; cost[SKIN] = cost[SKIN] - 3000. * (fm.astype(np.float32) * low)
         else: cost[HAIR] = cost[HAIR] + big * (Y > hc[1] + hr * (.75 if not fm_ or c['place'] != 'bas' else -.1)); fm = (head < .55).astype(np.uint8)
@@ -147,6 +146,9 @@ class People:
         A = np.clip((cv2.GaussianBlur(g(al), (0, 0), 1.6) - .3) / .4, 0, 1); I = np.clip(g(img), 0, 255) / 255; I = tone(I * (np.array([.99, 1.03, .95], np.float32) if fm_ else 1)); K = [cv2.GaussianBlur(cv2.resize((kind == z).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 3) for z in ids]; KK = np.array(ids, np.uint8)[np.argmax(K, 0)]
         sc = np.array([W / w, H / h]); face = F * sc if seen > .5 else None; M = [np.vstack([B[b][0] * sc[0], B[b][1] * sc[1]]) for b in BONES]
         fine = cv2.GaussianBlur(g(fm.astype(np.float32), cv2.INTER_LINEAR), (0, 0), 14); hd = M[0]; hy, hx = np.mgrid[0:H, 0:W].astype(np.float32)
+        hands = np.zeros((H, W), np.float32)                                              # hands are worked as finely as faces: a finger stays a finger
+        for m_ in (M[3], M[5]): e_ = m_ @ [0, 1.22, 1]; hands = np.maximum(hands, np.clip(1.6 - np.hypot(hx - e_[0], hy - e_[1]) / (S * 2 * .26), 0, 1))
+        fine = np.maximum(fine, hands)
         return Frame(shades=fm_ and c['place'] + '_' + c['who'] in SHADES, raw=raw, cid=cid, k=k, img=I.astype(np.float32), a=A.astype(np.float32), kind=KK, bone=g(bone, cv2.INTER_NEAREST), M=M, size=S * 2, face=face, fine=np.maximum(fine, .8 * np.clip(1.5 - np.hypot(hx - hd[0, 2], (hy - hd[1, 2])) / (hr * 2 * .8), 0, 1)), wrist=[p[15] * sc, p[16] * sc], head=np.array([hd[0, 2], hd[1, 2]]), hr=hr * 2, joints=p * sc)
 
 
@@ -168,14 +170,14 @@ class Frame:
         H_, W_ = s.a.shape; out = []
         ext = {0: (-.95, .95, -.95, 1.25), 1: (-1.25, 1.25, -.42, 1.5), 2: (-.5, .5, -.35, 1.25), 3: (-.5, .5, -.2, 2.1), 6: (-.5, .5, -.35, 2.6)}; ext[4] = ext[2]; ext[5] = ext[3]; ext[7] = ext[6]; U = s.size
         for b, M in enumerate(s.M):
-            for lv in ((0, 1) if fine and b == 0 else (0,)):
+            for lv in ((0, 1) if fine and b in (0, 3, 5) else (0,)):
                 g = fine if lv else gap
                 if len(s.M) == 1: x0, x1, y0, y1 = 0, W_, 0, H_; rx = ry = 1.
                 else: x0, x1, y0, y1 = ext[b]; rx = U * {0: .4, 1: .8, 6: .8, 7: .8}.get(b, .5); ry = U * {0: .4, 1: 1., 6: .8, 7: .8}.get(b, .55)
                 nx, ny = max(2, int((x1 - x0) * rx / g)), max(2, int((y1 - y0) * ry / (g * .866))); n = nx * ny; h = hashes(n, s.seed * 100 + b * 10 + lv + salt * 1000); j, i = np.divmod(np.arange(n), nx)
                 u = x0 + (i + .25 + .5 * (j % 2) + .55 * (h[:, 0] - .5)) / nx * (x1 - x0); v = y0 + (j + .5 + .55 * (h[:, 1] - .5)) / ny * (y1 - y0)
                 x, y = M[0, 0] * u + M[0, 1] * v + M[0, 2], M[1, 0] * u + M[1, 1] * v + M[1, 2]; xi, yi = np.round(x).astype(int), np.round(y).astype(int); ok = (xi >= 0) & (yi >= 0) & (xi < W_) & (yi < H_); xi, yi = np.clip(xi, 0, W_ - 1), np.clip(yi, 0, H_ - 1); ok &= (s.bone[yi, xi] == b) & (s.a[yi, xi] > .3)
-                if fine and b == 0: f = s.fine[yi, xi] > .5; ok &= f if lv else ~f
+                if fine and b in (0, 3, 5): f = s.fine[yi, xi] > .5; ok &= f if lv else ~f
                 ang = math.atan2(M[1, 1], M[0, 1]); out.append(np.column_stack([x, y, np.full(n, ang), np.full(n, g / gap), h, np.arange(n) + b * 100000 + lv * 50000])[ok])
         return np.concatenate(out).astype(np.float32)
 
