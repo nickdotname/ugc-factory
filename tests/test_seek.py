@@ -39,4 +39,4 @@ def test_nothing_hides_behind_the_card():
 def test_wired_and_paused():
     yaml = pytest.importorskip("yaml")
     t = next(t for t in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"] if t.get("style") == "seek")
-    assert t["campaign"] == "museum_zoom" and not t["paused"]
+    assert t["campaign"] == "museum_zoom" and t["paused"]
