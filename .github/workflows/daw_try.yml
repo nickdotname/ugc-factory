@@ -1,0 +1,39 @@
+# Samples of songcity (studio/songcity_video.py). Runs on pushes to daw-try only (never on main).
+name: daw-try
+on:
+  push:
+    branches: [daw-try]
+permissions:
+  contents: write
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Install the stem separator
+        if: hashFiles('try_full') != ''
+        run: |
+          python -m venv "$HOME/.sep"
+          "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
+          echo "CQ_SEPARATOR=$HOME/.sep/bin/audio-separator" >> "$GITHUB_ENV"
+          echo "CQ_SEP_MODELS=$HOME/.sep-models" >> "$GITHUB_ENV"; mkdir -p "$HOME/.sep-models"
+      - uses: actions/cache@v4
+        if: hashFiles('try_full') != ''
+        with: {path: ~/.sep-models, key: sep-htdemucs_ft-v1}
+      - name: draw
+        run: mkdir -p out && bash try.sh 2>&1 | tee out/log.txt
+      - name: publish to daw-out
+        if: always()
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          mv out /tmp/out; git fetch -q origin daw-out && git switch -q -f daw-out || { git switch -q --orphan daw-out; }
+          cp /tmp/out/* . ; git add -f $(ls /tmp/out) ; git commit -q -m "samples ${GITHUB_SHA::7}"; git push -q origin daw-out
