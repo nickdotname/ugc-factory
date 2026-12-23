@@ -15,8 +15,8 @@ def video(n=400, land=236):
     v = types.SimpleNamespace(seed=6, n=n, land=land, B=[round(k * 14.75) for k in range(28)], kick=np.zeros(n), rng=random.Random(6)); v.knob = lambda name, o, w=None: o[0]; return v
 
 
-def test_wired_paused_and_captioned():
-    t = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'medium']; assert len(t) == 1 and t[0]['campaign'] == 'psy_station' and t[0]['paused'] is True
+def test_wired_live_and_captioned():
+    t = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'medium']; assert len(t) == 1 and t[0]['campaign'] == 'psy_station' and not t[0].get('paused')
     n = _rd('studio', 'nightly.py'); assert "VISUAL['medium']" in n and "medium='scene'" in n; keys = yaml.safe_load(_rd('campaigns', 'psy_station', 'keywords.yaml'))
     for w in ('',) + tuple('-' + w for w in WORLDS):
         blocks = _rd('campaigns', 'psy_station', 'captions', 'medium%s.txt' % w).strip().split('\n---\n'); assert len(blocks) >= 4 and keys['medium' + w]

@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (15:59, Dylan: "Yes switch it all on"): **live**: `carts` and the five `arcade3d` worlds (retro.vibes.arcade; listen and familiar at 0, stock only), `medium` and the four `tale` stories he has seen (psychedelic.station; tripintro and spirit 2 -> 1), `lyricmat` (@zoom.into.art, nights without a hand-made film), `inside` (nostalgia.hub.vhs, a memory slot). Hiccups goes out by hand 12-24 17:00 ET. Posts per day unchanged.
 - 2026-12-23 (Dylan: psychedelic.station's videos "all just feel the same"): new style `medium` (**paused** until he has seen the samples): no figures, no tunnel, no black and purple; six worlds in six materials and palettes, each an idea with a turn on the song's drop (oil, fruit, ink, kitchen, dunes, walk). [[styles]]
 - 2026-12-23: six more `carts` (reply all, the thermostat, the bill, the showroom, one trip, the hallway), twelve in all, still **paused**. The first six: bigger bubbles in `lane` and `sand`, `fridge` a third shorter to read, `park` opens on the car's bumper, `hold` stands still over its loop. [[styles]]
 - 2026-12-23 (Dylan: "Sure but still trial"): the.loose.change: pick a side and the skit are back, **as trial reels through Buffer** (its API has them now; our notes said it could not). The show stays a regular reel. A refused trial is not posted, and nothing is booked within two hours of the show's 8 pm (the daily slot moves from 18:00 to 17:30). [[learning]]
