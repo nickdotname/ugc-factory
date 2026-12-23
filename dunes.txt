@@ -1,2 +1,7 @@
-sheet out/dunes.png {'medium': 'dunes', 'sand': 'apricot'} n 404 land 236 {'medium': 'dunes', 'lift': 1.0}
-dunes exit 0 284 s 4 cpus
+0 / 445
+90 / 445
+180 / 445
+270 / 445
+360 / 445
+done out/dunes.mp4 {'scene': 'dunes', 'sand': 'apricot'}
+dunes exit 0 736 s 4 cpus
