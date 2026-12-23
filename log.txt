@@ -1,20 +1,4 @@
-inside: bedroom@0.00 > globe@1.98 > weather@4.94 > lunch@7.90 > space@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
-built bedroom in 0.1 s, 244 things
-built globe in 0.1 s, 924 things
-336 b 0.3
-360 b 0.5
-built weather in 0.0 s, 224 things
-built lunch in 0.1 s, 1198 things
-built space in 0.1 s, 411 things
-264 a 6.5
-288 a 6.6
-312 a 6.0
-built bedroom in 0.1 s, 244 things
-264 b 0.3
-288 b 0.9
-312 b 3.7
-336 a 4.9
-360 a 5.1
-built globe in 0.1 s, 924 things
-288 c 0.2
-312 c 0.2
+jump: jump | 21.7 s from 40.70
+done /home/runner/work/ugc-factory/ugc-factory/out/jump_giant.mp4 {'hero': 'pig', 'light': 'dusk', 'start': 'market', 'beyond': 'giant', 'line': 'every jump is\n10x higher'} 21.7 s
+jump: jump | 21.5 s from 30.11
+done /home/runner/work/ugc-factory/ugc-factory/out/jump_gumballs.mp4 {'hero': 'penguin', 'light': 'day', 'start': 'beach', 'beyond': 'gumballs', 'line': 'how high does\nthis game go?'} 21.5 s
