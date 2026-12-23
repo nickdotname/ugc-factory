@@ -1,4 +1,4 @@
-# The story pages' trial runs: ONE job, whatever try.sh says, on pushes to story-voice-try only. Results go to anim-try-out.
+# The story pages' trial runs: ONE job, whatever try.sh says, on pushes to story-voice-try only. Results go to story-voice-out.
 name: story-voice-try
 on:
   push:
@@ -9,7 +9,7 @@ permissions:
 jobs:
   try:
     runs-on: ubuntu-latest
-    timeout-minutes: 175
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

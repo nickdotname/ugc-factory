@@ -1,0 +1,4 @@
+( python -m venv ~/.narrator && ~/.narrator/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && ~/.narrator/bin/pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile pyyaml pillow chatterbox-tts librosa faster-whisper ) || echo "narrator pip trouble"
+~/.narrator/bin/python -u studio/narrator.py --read blox-complain out 2>&1 | grep -v "it/s\|WARNING" | tail -30 > out/blox-complain.log.txt; pub "complain read"
+bash studio/animkit/setup.sh; export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)
+CQ_WINDOW=23,46 CQ_KNOBS='{"place":"funeral","plot":"eulogy","acts":"one","talk":"on","voice":"on","entities":"place","duo":"santa","flavor":"realm"}' python studio/tripintro_video.py studio/songs/talk 5 out/psy_eulogy.mp4 2>&1 | tail -4; pub "eulogy, the new last shot"
