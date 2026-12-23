@@ -151,7 +151,7 @@ The style rows above keep their history; what changed on 2026-12-06 ([[reviews/2
 | fluid (physics.bounce.lab) | 3 | | obstacle note (3, 165), title (3, 161), airfoil (4, 150) |
 | stopit (physics.bounce.lab) | 1 | | thing car (3, 177) |
 | lofi / cursor / cutout / mv (close__quarters) | 1 / 0 / 0 / 0 (`keep_stock`) | | |
-| producer / mv (dylancantor23) | 1 / 0 (`keep_stock`) | | |
+| songcity / producer / mv (dylancantor23) | 1 / 0 / 0 (`keep_stock`) | | |
 | glitch, nyc, cinema | 1 each (were 2, 2, 3) | | |
 
 `mix:` on a style's **subject** knob (tinycode's program) now keeps a group's pick off tonight's subjects, and off the
@@ -681,6 +681,24 @@ judged on the experiment board ([[learning]], knobs inside an experiment).
 - **`accent`**: + `sodium`, `dusk`, `ice` (each set now has a colour for the rest of the band).
 - **To make it live**: on the `cq_band` breakdown target in `studio/nightly.yaml` delete the `mix:` line; on
   `cq_producer` change it to `mix: {order: {drums-bass-vocals: 1}}`. Samples: Talk, `room` (2D) and `build` in the garage.
+
+## songcity (dylancantor23; built 2026-12-22, live 2026-12-23 in `producer`'s slot, 1 a night, trial reels)
+`studio/songcity_video.py` + `studio/animkit/skills/songcity/songcity.html` (three.js). The session itself as a city, from
+`project_hits.json`: one building a track that is on, one floor a bar, one window a hit (its place on the floor is its
+sixteenth), the taller the more hits in the whole song, the real track name on its street sign, and on each roof sixteen
+pads playing the current bar. All of it for a bar, a power cut, then DRUMS, + BASS, + MELODY, ALL N TRACKS on bar lines, one
+lap of a ring road, the camera passing a gate as each part comes in, then up over the roofs to where it began: it loops.
+- **Why:** on this page the formats that take a song apart hold twice as long (breakdown and sides 9.5-9.9 s watched, the
+  best breakdown 1,204 views) as `producer` (112 views); same mechanic, but a place that moves.
+- **True or not said:** a building joins a quarter only by its track's role; a track nobody can place stands behind,
+  unlabelled, and lights with the full mix. A part is named only where its stem is up (`breakdown_video.playing`) and two
+  of its tracks play. No line says who made anything. `tests/test_songcity.py` checks counts, names and every window.
+- **Songs:** `NEEDS_PROJECT`; Talk, Hair of the Dog, Prologue, Fixation. Full Ride and Suspended are too thin, the rest have
+  no project file. The seed picks among a song's good stretches.
+- **Sound:** stems from `hifi.py` added up, then the master; no separator, no video (as in breakdown).
+- **Knobs:** `sky` (night, gold, snow; the subject), `lap`, `ask`.
+- **Trap:** in a shader `exp(-dt)` of a hit still to come overflows, and times 0 it is NaN: one such pixel and the bloom
+  turns the frame black. Clamp dt.
 
 ## clones and rhymes (close__quarters; built 2026-12-22, both paused until Dylan has seen the samples)
 What the numbers said first (every trial reel on the two band pages with figures, 2026-12-22): `breakdown` and `sides` (n=4)
