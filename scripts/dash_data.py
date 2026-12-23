@@ -48,7 +48,7 @@ WHAT = {'tale': ['story'], 'carts': ['play'], 'drops': ['place'], 'spots': ['pla
 WHAT['inside'] = ['route', 'hunt']
 WHAT['jump'] = ['start', 'beyond', 'hero']
 WHAT.update(held=['night'])      # 2026-12-22, studio/held_video.py
-WHAT.update(gags=['verse'], clones=['ask', 'palette'], rhymes=['verse', 'look'])
+WHAT.update(gags=['verse'], lyricmat=['verse', 'mat'], clones=['ask', 'palette'], rhymes=['verse', 'look'])
 WHAT.update(bandworlds=['opens', 'walk'])      # 2026-12-23, studio/bandworlds_video.py
 WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_video.py
 WHAT.update(turn=['script'])   # 2026-12-23, studio/turn_video.py
