@@ -2823,6 +2823,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_sign_her_202448.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "sign_her",
+   "seed": 202448,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "seasonal",
+    "sting": "where he got my gift, dec 24, 9:50 pm, sticker still on",
+    "scene": "aisle",
+    "page": "her",
+    "t0": 71.1239,
+    "t1": 79.836,
+    "hit": 2.1,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "her7",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
