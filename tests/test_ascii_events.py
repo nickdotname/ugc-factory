@@ -69,4 +69,4 @@ def test_new_looks_are_live():
     for k in ("cube", "glass", "launch"):
         assert CV.PIECES[k][2] > 0 and k not in t("ascii_art", "cover_ascii")["retire"]["scene"]
     new = [k for k in CV.PIECES if k.startswith("sorted_")]
-    assert len(new) == 6 and all(CV.PIECES[k][2] > 0 and k not in t("ascii_cinema", "cover")["retire"]["scene"] for k in new)
+    assert len(new) == 8 and all(CV.PIECES[k][2] > 0 and k not in t("ascii_cinema", "cover")["retire"]["scene"] for k in new)

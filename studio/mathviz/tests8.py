@@ -436,8 +436,8 @@ class Memory:
     def __init__(self):
         r = random.Random(SEED * 7 + 3)
         self.order = r.sample(range(6), 6)
-        hs = hit_frames(2.5, 14.5, 0.9, min_frames=12)[:6]
-        if len(hs) < 6: hs = [int(round(fr(2.5 + 1.5 * j))) for j in range(6)]
+        hs = [-1] + hit_frames(1.0, 12.5, 0.9, min_frames=12)[:5]        # 2026-12-22: the first lights on the first beat (it was 2 to 3 s of six dull stones)
+        if len(hs) < 6: hs = [-1] + [int(round(fr(1.5 * j))) for j in range(1, 6)]
         self.flash = hs
         self.q = r.randrange(2, 7)                       # ask which lit 2nd .. 6th
         self.kq = math.ceil(CL.beat(hs[-1]) + 1.2); self.kr = self.kq + 3
@@ -449,7 +449,7 @@ class Memory:
         c[by - 2:by + 1, x - 3:x + 3] = np.array(col, np.float32) * (0.3 + 0.7 * lit)            # the rune
         h, w = 40, 11
         m = poly_mask([(x - w, by - 6), (x - w, by - h + 8), (x, by - h - 2), (x + w, by - h + 8), (x + w, by - 6)])
-        b = 0.34 + 0.05 * math.sin(k * 1.5 + j) + 0.66 * lit
+        b = 0.44 + 0.05 * math.sin(k * 1.5 + j) + 0.56 * lit
         base = np.minimum(255, np.array(col, np.float32) * min(1.0, b) + 30 * lit * lit)
         solid(c, m, base, np.minimum(255, base * 1.25 + 50), base * 0.6)
         right = m & (np.arange(LW)[None, :] > x); c[right] = c[right] * 0.78
@@ -513,6 +513,9 @@ class Count:
             _, x, y = best                                        # crowded: the place farthest from the others
             self.bursts.append(dict(f=f, rise=rise, x0=r.randrange(40, 220), x=x, y=y,
                                     cols=FW_COLS[r.randrange(len(FW_COLS))], seed=q, kind=r.choice(['ring', 'peony', 'willow'])))
+        # 2026-12-22: the first one is already open on frame 0 (it counts, and it is the thumbnail: an empty sky with a title never stopped
+        # anyone; median 170). Bigger from the first to the last: the biggest thing in the sky was a sixth of its width.
+        self.bursts.insert(0, dict(f=-7, rise=1, x0=XC, x=XC + r.choice([-22, 22]), y=212, cols=FW_COLS[r.randrange(len(FW_COLS))], seed=99, kind='peony'))
         self.n = len(self.bursts)
         self.kq = max(19, math.ceil(CL.beat(thin[-1]) + 1.0) if thin else 19)
         self.kr = self.kq + 3
@@ -533,7 +536,7 @@ class Count:
             if flash and dt < 6: c[:GY] += np.array(c1, np.float32) * 0.10 * (1 - dt / 6)
             glow(c, B['x'], B['y'], 34 * scale, c1, 0.9 * a * a)
             if dt < 3: glow(c, B['x'], B['y'], 10 * scale, (255, 255, 255), 1.5)
-            n = 56 if B['kind'] != 'willow' else 40
+            n = 108 if B['kind'] != 'willow' else 72                      # 56 and 40 until 2026-12-22: a ring of loose dots
             g = 0.03 if B['kind'] != 'willow' else 0.07
             drag = (1 - math.exp(-dt / 9)) * 9
             for j in range(n):
@@ -543,17 +546,17 @@ class Count:
                 px = B['x'] + math.cos(ang) * v * drag; py = B['y'] + math.sin(ang) * v * drag + g * dt * dt * scale
                 if dt > 22 and (j + int(dt)) % 3 == 0: continue                    # crackle at the end
                 col = np.array(c1 if j % 2 else c2, np.float32) * (0.45 + 0.55 * a)
-                for s in range(5 if B['kind'] == 'willow' else 4):
+                for s in range(9 if B['kind'] == 'willow' else 7):
                     qx = int(px - math.cos(ang) * s * 1.6 * min(1, v / 4)); qy = int(py - math.sin(ang) * s * 1.6 * min(1, v / 4) - s * (0.8 if B['kind'] == 'willow' else 0))
                     if 0 <= qx < LW - 1 and 0 <= qy < GY - 1:
-                        if s == 0 and scale > 0.8: c[qy:qy + 2, qx:qx + 2] = np.minimum(255, col * 1.2 + 40)
-                        else: c[qy, qx] = col * (1 - 0.18 * s)
+                        if s == 0 and scale > 0.8: c[qy:qy + 3, qx:qx + 3] = np.minimum(255, col * 1.2 + 40)
+                        else: c[qy, qx] = np.maximum(c[qy, qx], col * (1 - 0.11 * s))
 
     def quiet(self, k): return 1.0 if k < self.kr else max(0.0, 1 - (k - self.kr))     # the small lights come back for the tally
 
     def stage(self, c, i, k, e):
         f = float(i)
-        for B in self.bursts: self.firework(c, B, f)
+        for B in self.bursts: self.firework(c, B, f, scale=1.5)
 
     def hud(self, c, i, k):
         if k < self.kq:

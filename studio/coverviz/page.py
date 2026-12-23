@@ -86,7 +86,7 @@ class Video:
         bass = np.convolve(a['bass'], np.ones(3) / 3, 'same')
         self.beat = np.array([audio.beat_of_time(self.song, t0 + i / FPS) for i in range(n)])
         s = Ctx(R=self.R, C=self.C, title=self.song.get('title', self.slug), n=n, fps=FPS, dur=t1 - t0, seed=seed, kick=kick, snare=snare, bass=bass,
-                pulse=np.clip(0.75 * kick + 0.4 * bass, 0, 1), beat=self.beat, strength=strength, t0=t0)
+                pulse=np.clip(0.75 * kick + 0.4 * bass, 0, 1), beat=self.beat, strength=strength, t0=t0, lift=self._lift(song_dir))
         import ink; ink.CW, ink.CH = self.cw, self.ch
         SC.setup(s); self.s = s
         # A scene of dots (2026-12-10, the reference in docs/brain/research/ascii.md, fifth pass): square cells a third
@@ -99,6 +99,14 @@ class Video:
         self.code = source(SC); self.run = running_lines(self.code)
         self.fc = ImageFont.truetype(BOLD, 22); self.fh = ImageFont.truetype(BOLD, 27); self.fs = ImageFont.truetype(BOLD, 26)
         self.panel = self._panel()
+
+    def _lift(self, song_dir):
+        """beat -> how much louder the song is in the bar after it than in the bar before (the master itself, measured): where
+        a scene with one thing to wait for puts it."""
+        def lift(b):
+            T = lambda x: audio.time_of_beat(self.song, x); y, sr = audio.stretch(song_dir, 'Other', T(b - 4), T(b + 4)); h = int((T(b) - T(b - 4)) * sr); rms = lambda v: math.sqrt(float(np.mean(v * v)) + 1e-9) if len(v) else 1e-4
+            return rms(y[h:]) / (rms(y[:h]) + .004)
+        return lift
 
     def _panel(self):
         img = Image.new('RGB', (W, LH * (len(self.code) + 30)), (12, 14, 20)); d = ImageDraw.Draw(img)
@@ -116,6 +124,11 @@ class Video:
 
     def running(self, i):
         """(the line running now, 0-based; how far the view is scrolled, px): one line a beat through draw()."""
+        if hasattr(self.SC, 'typing'):                       # a program that is being written: the line, and how far it is typed
+            cur, _ = self.SC.typing(i); j = i
+            while j > 0 and i - j < 6 and self.SC.typing(j - 1)[0] == cur: j -= 1
+            u = min(1.0, (i - j + 1) / 6); prev = self.SC.typing(max(0, j - 1))[0]; u = u * u * (3 - 2 * u); at = lambda q: max(0, (q - 7) * LH)
+            return cur, at(prev) + (at(cur) - at(prev)) * u
         b = self.beat[i] - self.beat[0]; k = int(b) % len(self.run); f = b - int(b)
         cur = self.run[k]; prev = self.run[(k - 1) % len(self.run)] if b >= 1 else cur
         u = min(1.0, f / 0.18); u = u * u * (3 - 2 * u)                         # the view eases to the new line
@@ -160,6 +173,11 @@ class Video:
         if 0 <= y < view - LH:
             crop[y:y + LH, :] = crop[y:y + LH, :] * 0.55 + self.accent * 0.42
             crop[y:y + LH, :6] = self.accent
+            if hasattr(self.SC, 'typing'):                   # the lines under it are not written yet; this one is, up to the cursor
+                f = self.SC.typing(i)[1]; line = self.code[cur]; pad = len(line) - len(line.lstrip()); k = pad + int(round((len(line) - pad) * f)); x = int(GUTTER + 14 + self.fc.getlength(line[:k])); done = f >= 1 and cur == max(self.SC.typing(self.n - 1)[0], cur)
+                if not done: crop[y + LH:] = (12, 14, 20)
+                if f < 1: crop[y:y + LH, x:] = np.float32((12, 14, 20)) * .55 + self.accent * .42
+                if f < 1 or (i // 15) % 2 == 0: crop[y + 5:y + LH - 5, x + 2:x + 15] = (240, 244, 250)
         img[PANEL_Y + 52:PANEL_Y + 52 + crop.shape[0]] = crop
         im = Image.fromarray(np.clip(img, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
         b = self.beat[i]; bpm = int(round(self.song.get('tempo') or 120))
@@ -167,6 +185,8 @@ class Video:
         d.text((W - 40, HUD_Y), self.handle, font=self.fh, fill=self.hud, anchor='ra')
         if not self.fine: d.line([40, HUD_Y + 42, W - 40, HUD_Y + 42], fill=(48, 52, 64), width=2)
         d.text((40, STATUS_Y), 'lines %d   %s' % (cur + 1, self.song.get('title', self.slug).lower()), font=self.fs, fill=self.hud)
+        if hasattr(self.SC, 'SIGN'):                 # what the picture is of, big enough to read on a phone: ("DECEMBER", "narcissus")
+            d.text((40, HUD_Y + 58), self.SC.SIGN[0], font=ImageFont.truetype(BOLD, 62), fill=(246, 248, 255), stroke_width=5, stroke_fill=(0, 0, 0)); d.text((42, HUD_Y + 134), self.SC.SIGN[1], font=ImageFont.truetype(BOLD, 34), fill=tuple(int(v) for v in self.accent), stroke_width=4, stroke_fill=(0, 0, 0))
         if hasattr(self.SC, 'count'):                # a scene's own running number ("FOLD = 10   segments 1,024"), right of the status line
             d.text((W - 40, STATUS_Y), self.SC.count(i), font=self.fs, fill=tuple(self.SC.PALETTE['accent']), anchor='ra')
         d.rectangle([0, PANEL_Y, W, PANEL_Y + 52], fill=(22, 25, 33)); d.line([0, PANEL_Y, W, PANEL_Y], fill=(48, 54, 66), width=2)

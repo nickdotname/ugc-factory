@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Poppins';font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0818}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}#c{position:absolute;inset:0;width:1080px;height:1920px;display:block}
+#cr{position:absolute;left:0;width:990px;top:196px;text-align:center;font:600 30px/44px Poppins;color:#fff0d2;text-shadow:0 0 7px #0a0818,0 0 7px #0a0818,0 2px 4px #0a0818}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DURATION__" data-fps="30" data-width="1080" data-height="1920">
+<canvas id="c" width="1080" height="1920"></canvas><div id="cr"></div>
+<script type="module">
+// Lyrics as neon (2026-12-22): one night drive past signs that are the words. glass.js makes signs, <song>.js stages them.
+import * as THREE from "three";
+const S = __SPEC__;
+/*KIT*/
+/*SONG*/
+document.getElementById('cr').textContent = S.credit;
+window.addEventListener('hf-seek', (e) => draw(e.detail.time)); draw(window.__hfThreeTime || 0); window.__draw = draw;
+</script></div></body></html>
