@@ -122,6 +122,13 @@ class People:
         if CAP in cost: cost[CAP] = cost[CAP] + big * ((head > 1.6) | (Y > hc[1] + hr * .25)); cost[HAIR] = cost[HAIR] + 160
         if JACKET in cost: cost[JACKET] = cost[JACKET] + big * ((Y > hip + S * .5) | (head < .85)); u_ = np.abs((X - t0[0]) * B['torso'][0, 0] + (Y - t0[1]) * B['torso'][1, 0]) / tw ** 2; cost[TOP] = cost[TOP] + 500 * (D[1] > .62) + (big * ((u_ > .16) | (Y > t0[1] + S * .5)) if c['who'] == 'b' else 0)
         if WOOL in cost: cost[WOOL] = cost[WOOL] + big * ((np.hypot(X - t0[0], Y - t0[1]) > S * (1.25 if fm_ else .62)) | (head < .62))
+        if fm_ and c['who'] == 'b' and c['place'] in ('pla', 'gra', 'bas'):                # his long coat: to the knee, and the scarf no lower than the chest, never on a hand
+            knee = hip + S * 1.05; cost[LEGS] = cost[LEGS] + big * (Y < knee); cost[JACKET] = cost[JACKET] - big * ((Y > hip + S * .5) & (Y < knee))
+            if WOOL in cost: cost[WOOL] = cost[WOOL] + big * ((Y > t0[1] + S * .72) | (hand < S * .24))
+        if fm_:
+            if JACKET in cost: cost[TOP] = cost[TOP] + big * (Y > hip - S * .12)                                     # no shirt below a closed jacket
+            if c['place'] == 'gra' and c['who'] == 'b': hand_ = (Y < hc[1] - hr * .72) & (np.abs(X - hc[0]) < hr * .95) & (seen > .5); cost[HAIR] = cost[HAIR] + big * ((head > 1.12) | hand_); cost[JACKET] = cost[JACKET] + big * hand_                   # short hair: what is above it is his raised hand
+            if CAP not in cost and seen <= .5: cost[SKIN] = cost[SKIN] + 2600. * ((Y < hc[1] - hr * .42) & (head < 1.12))    # turned away: that is the top of his head
         if seen > .5:
             fm = np.zeros((h, w), np.uint8); cv2.fillPoly(fm, [F[OVAL].astype(np.int32)], 1); fm = cv2.erode(fm, np.ones((5, 5), np.uint8)); low = Y > min(F[105, 1], F[334, 1]); mth = F[[61, 291]].mean(0); jaw = np.linalg.norm(F[132] - F[361]) / 2; cost[HAIR] = cost[HAIR] + big * ((Y > F[152, 1] - hr * .12) | ((Y > mth[1]) & (np.abs(X - mth[0]) < jaw * .95))); side = (fm == 0) & (head < 1.5) & (Y < F[[132, 361], 1].mean()); cost[SKIN] = cost[SKIN] + (2500. if CAP not in cost else 500.) * side; cost[SKIN] = cost[SKIN] - 3000. * (fm.astype(np.float32) * low)
         else: cost[HAIR] = cost[HAIR] + big * (Y > hc[1] + hr * (.75 if not fm_ or c['place'] != 'bas' else -.1)); fm = (head < .55).astype(np.uint8)
@@ -131,6 +138,10 @@ class People:
         if bad.any(): _, lb = cv2.distanceTransformWithLabels(cv2.dilate(bad, np.ones((3, 3), np.uint8)), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); z_ = cv2.dilate(bad, np.ones((3, 3), np.uint8)) == 0; lut = np.zeros(lb.max() + 1, np.uint8); lut[lb[z_]] = kind[z_]; kind = lut[lb]
         hr_ = (kind == HAIR) & (al > .5); dark = (hr_ & (lab[..., 0] < 38)).astype(np.float32); q = cv2.GaussianBlur(dark, (0, 0), 5) + 1e-3; hc_ = cv2.GaussianBlur(img * dark[..., None], (0, 0), 5) / q[..., None]
         k_ = cv2.GaussianBlur((hr_ * np.clip((lab[..., 0] - 40) / 16, 0, 1)).astype(np.float32), (0, 0), 2)[..., None] * np.clip(q * 12, 0, 1)[..., None]; img = img * (1 - k_) + hc_ * k_      # light from the wall in the curls
+        if fm_:                                                                       # hair one colour, light and shade kept: the wall behind shone through it
+            t = (kind == HAIR) & (al > .5)
+            if t.sum() > 60: mc = np.quantile(img[t], .35, 0); l_ = img.mean(-1); g_ = np.clip(l_ / max(8., float(np.median(l_[t]))), .5, 1.5)[..., None]; k_ = .75 * cv2.GaussianBlur((kind == HAIR).astype(np.float32), (0, 0), 1.2)[..., None]; img = img * (1 - k_) + np.clip(mc * g_, 0, 255) * k_
+            if c['place'] == 'bas': img = cv2.GaussianBlur(cv2.bilateralFilter(img.astype(np.float32), 9, 40, 7), (0, 0), 2.2)      # the blocks of a night shot, blown up
         D[1] *= 1.12; D[0] *= np.where(np.isin(kind, [HAIR, CAP]), .3, 1); D[3] *= np.where(kind == SKIN, .7, 1); D[5] *= np.where(kind == SKIN, .7, 1); D[6:] *= np.where(kind == LEGS, .4, 2.); bone = D.argmin(0).astype(np.uint8)
         g = lambda z, i=cv2.INTER_CUBIC: cv2.resize(z, (W, H), interpolation=i)
         A = np.clip((cv2.GaussianBlur(g(al), (0, 0), 1.6) - .3) / .4, 0, 1); I = np.clip(g(img), 0, 255) / 255; I = tone(I * (np.array([.99, 1.03, .95], np.float32) if fm_ else 1)); K = [cv2.GaussianBlur(cv2.resize((kind == z).astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), (0, 0), 3) for z in ids]; KK = np.array(ids, np.uint8)[np.argmax(K, 0)]

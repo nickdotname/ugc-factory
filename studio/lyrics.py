@@ -45,7 +45,7 @@ def words(song_dir, t0, t1, draft=False, path=FILE):
     """The words that may be printed between t0 and t1, in order, [[word, start, sure]]."""
     slug = os.path.basename(os.path.normpath(song_dir)); H = heard(song_dir); C = confirmed(slug, path); out = [w for e in C for w in right(e, H)]
     if draft: out += [h for h in H if not any(e['from'] - .15 <= h[1] < e['to'] for e in C)]
-    return sorted([w for w in out if t0 - .05 <= w[1] < t1 - .12], key=lambda w: w[1])
+    return sorted([w for w in out if t0 - .05 <= w[1] < t1 - .3], key=lambda w: w[1])
 
 
 def cards(W, t1, most=4, wide=17):

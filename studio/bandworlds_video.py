@@ -15,6 +15,10 @@ everything that put them in front of moving colours sits at ~100-120. Here they 
 Honest things: the one in front is in time with his own words (his clip lies where it was filmed in the song); the other one's take
 is moved by whole bars, so he is on the beat. Bodies and faces are theirs: a material gets the pixels and nothing is reshaped. The
 room on the drop is the footage's own wall and floor, painted in where the cut-out has no picture.
+Words (knob `words`: sung): the sung words in handfuls, large, over their heads and behind them, made of what the world is made of
+(bandworlds/words.py). Only lines the band has confirmed are ever printed (studio/lyrics.py); CQ_LYRICS_DRAFT=1 shows the machine's own
+for a sample. `take`: film: not the dance but the band's own video for the song (bandworlds/film.json, mvcut.py): its shots and its cuts as
+they are, a new stuff at every cut, the places of Paris painted, sewn and leaded behind them (places.py).
 Knobs: opens (the first material: the freshness subject), pal (the colours of the places), walk (how the camera goes), drop.
 Pieces: bandworlds/people.py (cut-outs, pins on the body), stuff.py (materials), sets.py (places), stage.py (camera), turns.py (changes).
 Exits 3: no footage of this song long enough. numpy, OpenCV and numba only; about a second of work a frame on one core."""
@@ -87,6 +91,8 @@ class Video:
         dark = {'glass', 'thread', 'neon'}; seq = [opens]
         while rest: seq.append(rest.pop(next((i for i, m in enumerate(rest) if (m in dark) != (seq[-1] in dark)), 0)))
         seq = (seq * 2)[:s.n - 1]; s.mats = seq[:s.real] + ['real'] + seq[s.real:]; s.people = P.People(); s.sets, s.done = {}, {}; s.layout(); s.nearer = [s.nearest(j) for j in range(s.n)]; s.write()
+        if s.said != 'none' and not s.cards:                                              # nothing the band has confirmed here: the video without words, and it says so
+            print('no confirmed words in this stretch (studio/lyrics_confirmed.json): made without'); s.said = 'none'; K.drop('words'); s.layout()
 
     def find(s, t0, r):
         """The stretch: whole bars inside one take where the faces are seen and no arm is cut off in the middle of the picture (an arm that
@@ -131,7 +137,7 @@ class Video:
         """The words on screen at song time t, made of `mat`."""
         i = next((i for i, c in enumerate(s.cards) if c[0] - .07 <= t < c[1]), None)
         if i is None: return []
-        if (i, mat) not in s.sheets: s.sheets[i, mat] = D.Sheet(s.cards[i], mat, s.pal, s.box)
+        if (i, mat) not in s.sheets: s.sheets[i, mat] = D.Sheet(s.cards[i], mat, s.pal if mat != 'real' else int(getattr(s, 'place', '') in ('gra', 'arc', 'bas')), s.box)
         return s.sheets[i, mat].put(t, beat, s.ink)
 
     def nearest(s, j):
@@ -175,7 +181,7 @@ class Video:
         c, sh = s.cast[i]; k = s.when(c, sh, t); key = ('film', c['id'], k)
         if key not in s.done:
             if len(s.done) > 14: s.done.pop(next(iter(s.done)))
-            z = cv2.resize(s.people.get(c['id'], k).raw, (W, H), interpolation=cv2.INTER_CUBIC); a = np.clip(S.blur(z[..., 3] / 255, 2.2) * 1.7 - .66, 0, 1); im = P.tone(np.clip(z[..., :3] / 255, 0, 1)); im = np.clip(im + .45 * (im - S.blur(im, 2.4)), 0, 1); s.done[key] = fade(Q.Piece(Q.shadowed((im, a), 46), (0, 0), 1.).pic)
+            z = cv2.resize(s.people.get(c['id'], k).raw, (W, H), interpolation=cv2.INTER_CUBIC); a = np.clip(S.blur(z[..., 3] / 255, 2.2) * 1.7 - .66, 0, 1); im = P.tone(1 - (1 - np.clip(z[..., :3] / 255, 0, 1)) ** (c.get('lift', 1.) ** .6)); im = np.clip(im + .45 * (im - S.blur(im, 2.4)), 0, 1); s.done[key] = fade(Q.Piece(Q.shadowed((im, a), 46), (0, 0), 1.).pic)
         return s.done[key]
 
     def cam(s, t):
@@ -189,7 +195,7 @@ class Video:
     def set_of(s, mat):
         if mat not in s.sets:
             for m in list(s.sets)[:-1]: s.sets.pop(m)
-            s.sets[mat] = Q.BUILD[mat](random.Random(s.seed * 7 + MATS.index(mat) if mat in MATS else 1), s.pal)
+            s.sets[mat] = Q.BUILD[mat](random.Random(s.seed * 7 + MATS.index(mat) if mat in MATS else 1), s.pal); s.sets[mat] = calm(s.sets[mat]) if s.said != 'none' else s.sets[mat]
         return s.sets[mat]
 
     def picture(s, mat, t, src=None, j=0):
@@ -246,6 +252,12 @@ class Video:
         return dict(K.record(), plan=dict(caption='', window=[round(s.t0, 2), round(s.t1, 2)], materials=s.mats, people=[c['who'] for c, _ in s.cast], own_credit=True, footage=[c['id'] for c, _ in s.cast], trial=True), footage=sorted({c['id'] for c, _ in s.cast}), segments=seg)
 
 
+def calm(pieces):
+    """Nothing flies in front of words: what crossed close to the lens passes behind them."""
+    for p in pieces: p.depth = .5 if 1.2 < p.depth < 1.4 else p.depth
+    return pieces
+
+
 class Film(Video):
     """The band's own video (studio/bandworlds/film.json): its own shots, its own cuts, every shot in another stuff, a long one changing again
     on the bar. The place stands under the material's own sky, the words hang between the place and the two of them."""
@@ -264,7 +276,7 @@ class Film(Video):
         _, a, n, take = min(found, key=lambda f: f[:2]); by = {c['id']: c for c in F['clips']}; s.key = key; s.scene = []; s.whole = n
         for g in take:                                                                    # a long shot is remade on its bars
             z = min(g['t1'], a + n * bar); m = max(1, int((z - g['t0']) / bar + .25)); u = next((h for h in shots if h['id'] == INSTEAD.get(g['id'])), g); s.scene += [dict(shot=u, a=g['t0'] + j * bar, cast=[(by[w['clip']], u['t0'] - g['t0']) for w in u['who']]) for j in range(m)]
-        B = [c['a'] for c in s.scene] + [a + n * bar]; N = len(s.scene); full = [j for j in range(N) if B[j + 1] - B[j] > 1.1 and s.scene[j]['shot']['place'] != 'bas']; mid = [j for j in full if .3 * N < j < .85 * N] or [j for j in full if 0 < j < N - 1] or [N // 2]; return s.scene[0]['cast'], B, N, r.choice(mid), 0, 0
+        B = [c['a'] for c in s.scene] + [a + n * bar]; N = len(s.scene); full = [j for j in range(N) if B[j + 1] - B[j] > 1.1 and s.scene[j]['shot']['place'] != 'bas']; mid = [j for j in full if .3 * N < j < .85 * N] or [j for j in full if 0 < j < N - 1] or [N // 2]; best = [j for j in mid if s.scene[j]['shot']['place'] == 'pla'] or mid; return s.scene[0]['cast'], B, N, r.choice(best), 0, 0
 
     def layout(s):
         s.n_ = s.n; s.bar = (s.t1 - s.t0) / s.whole; seq = [m for m in s.mats if m != 'real']; s.mats = []; i = 0
@@ -297,7 +309,7 @@ class Film(Video):
         key = (mat, s.place)
         if key not in s.sets:
             for m in list(s.sets)[:-1]: s.sets.pop(m)
-            s.sets[key] = Pl.build(mat, s.place, random.Random(s.seed * 7 + (MATS.index(mat) if mat in MATS else 1)), s.pal)
+            s.sets[key] = calm(Pl.build(mat, s.place, random.Random(s.seed * 7 + (MATS.index(mat) if mat in MATS else 1)), s.pal))
         return s.sets[key]
 
     def picture(s, mat, t, src=None, j=0): s.use(j); return super().picture(mat, t, src, j)
