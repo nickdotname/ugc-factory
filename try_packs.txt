@@ -1,2 +1,0 @@
-spirit-color spirit-dontask spirit-swap spirit-replace
-spirit-oneofus spirit-lastsecond spirit-dreamer spirit-theatre
