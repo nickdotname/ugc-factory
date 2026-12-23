@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: `carts` (retro.vibes.arcade, **paused** until Dylan has seen the samples): six invented 2D games, each from another machine with its own size, palette and joke (parallel parking in vector lines, a fitted sheet in one bit, a fridge text adventure, hot sand, one more lane, please hold). [[styles]]
 - 2026-12-23: the knitted film (Subway Maintenance, the real words) is posted by hand on @zoom.into.art for 12-24, 19:30 ET (post_file.yml, branch lyric-oneoffs-2), so `knit` stays `live: false`: the nightly must not make it a second time (47 min).
 - 2026-12-23: `gags` gets the engine `knit` ([[styles]]): Subway Maintenance 54.6-67.9 s, everything knitted, felted and sewn. The words were a bad transcription; restaged to the real ones from Dylan the same day (next date, main show, while you're, out of nothing, dumps) and timed again by CTC on the vocal stem. **Live** on @zoom.into.art (Dylan said yes once the words are right).
 - 2026-12-23: the stained-glass film's package was called studio/glass and hid studio/coverviz/glass.py, so the ascii `glass` scene could not render; the package is studio/stained now, and a test forbids such a clash. town-check pins torch 2.6.0 like studio.yml.
