@@ -7747,6 +7747,38 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s04_lift_634606.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "lift",
+   "seed": 634606,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "stone",
+    "floor": "grid",
+    "way": "right",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
