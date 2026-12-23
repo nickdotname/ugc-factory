@@ -188,6 +188,10 @@
    ],
    "voice": [
     "on"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "lyricworld": {
@@ -3698,6 +3702,78 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s04-s05_blox_318650.mp4",
+   "song": "suspended",
+   "section": "s04-s05",
+   "style": "blox",
+   "seed": 318650,
+   "window": [
+    72.44,
+    108.81
+   ],
+   "plan": {
+    "t0": 72.44,
+    "t1": 104.50999999999999,
+    "story": "noon",
+    "words": 105,
+    "reader": "eleven",
+    "trial": true
+   },
+   "knobs": {
+    "story": "noon",
+    "voice": "on",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.61,
+    "bass": 0.39,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02-s03_blox_88649.mp4",
+   "song": "subway-maintenance",
+   "section": "s02-s03",
+   "style": "blox",
+   "seed": 88649,
+   "window": [
+    43.42,
+    85.59
+   ],
+   "plan": {
+    "t0": 43.42,
+    "t1": 74.43,
+    "story": "lost",
+    "words": 113,
+    "reader": "eleven",
+    "trial": true
+   },
+   "knobs": {
+    "story": "lost",
+    "voice": "on",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.61,
+    "bass": 0.29,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -3877,6 +3953,10 @@
    ],
    "voice": [
     "on"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "lyricworld": {
