@@ -1,7 +1,7 @@
 # One day of the show (@the.loose.change), made on GitHub. step `read`: the narrator (studio/show/read.py, Chatterbox's stock
 # voice, the one Dylan called perfect) reads studio/show/episodes.py E[day], several takes a paragraph, about 15 minutes; the
 # readings land on the show-days branch as voice/dayN (studio/show/gather.py): copy them to studio/show/voice/dayN. step `render`: the
-# episode is drawn (about 20 minutes) and pushed to the show-days branch as show/dayN.mp4, where post_file.yml takes it from.
+# episode is drawn (about 32 minutes) and pushed to the show-days branch as show/dayN.mp4, where post_file.yml takes it from.
 # A push to show-try does the same without the merge first; its message says what: "show-try: day 2 n 312 read".
 name: show day
 on:
@@ -75,7 +75,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.step == 'render'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}"}
     steps:
       - uses: actions/checkout@v4

@@ -11,6 +11,8 @@ from show import episodes as EP  # noqa: E402
 PAGE = Path(ROOT, "studio/animkit/skills/clay/clay.html").read_text(encoding="utf-8")
 KEY = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())  # noqa: E731
 
+SAY = lambda line: line.replace("{n}", "three hundred and twelve").replace("{m}", "three hundred and eleven")  # noqa: E731
+
 
 def shots(day):
     for para in EP.E[day]:
@@ -43,6 +45,8 @@ def test_every_cue_is_a_word_of_its_line(day):
         for c in cues:
             if isinstance(c, str):
                 assert KEY(c) in said, (line, c)
+                spoken = [KEY(w) for w in SAY(line).replace("-", " ").split()]
+                assert c == "{n}" or spoken.count(KEY(c)) == 1, ("said twice: the first one would set it off", line, c)
 
 
 @pytest.mark.parametrize("day", sorted(EP.E))
