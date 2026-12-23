@@ -11,23 +11,23 @@ frame 450 of 529
 frame 500 of 529
 done /home/runner/work/ugc-factory/ugc-factory/out/materials.mp4 17.6 s
 	Command being timed: "env CQ_GAG_VERSE=materials python studio/gags_video.py studio/songs/myth-of-sisyphus 1 out/materials.mp4"
-	User time (seconds): 3123.79
-	System time (seconds): 12.27
-	Percent of CPU this job got: 365%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 14:17.19
+	User time (seconds): 3983.53
+	System time (seconds): 14.55
+	Percent of CPU this job got: 363%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 18:19.73
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 2212200
+	Maximum resident set size (kbytes): 2241284
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 970
-	Minor (reclaiming a frame) page faults: 3274572
-	Voluntary context switches: 193395
-	Involuntary context switches: 807289
+	Major (requiring I/O) page faults: 1038
+	Minor (reclaiming a frame) page faults: 2935536
+	Voluntary context switches: 195052
+	Involuntary context switches: 907169
 	Swaps: 0
-	File system inputs: 174768
-	File system outputs: 151464
+	File system inputs: 189424
+	File system outputs: 152416
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
