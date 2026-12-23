@@ -1,6 +1,9 @@
 """glitch.archive.exe: it opens on a frame that reads, and its NASA films show no named astronaut in close-up (2026-12-22)."""
 import os, sys
-import numpy as np, pytest
+import pytest
+
+for lib in ('numpy', 'cv2', 'PIL', 'librosa'): pytest.importorskip(lib)      # the unit-test job has none of them
+import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path[:0] = [os.path.join(REPO, 'studio', 'mathviz'), os.path.join(REPO, 'studio')]
