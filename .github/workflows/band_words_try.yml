@@ -1,0 +1,30 @@
+# Renders of the bandworlds format for review, installed the way studio.yml installs; only on the band-words2-try branch. Results go to band-words2-out.
+name: band-words-try
+on:
+  push:
+    branches: [band-words2-try]
+permissions:
+  contents: write
+concurrency:
+  group: band-words-try
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: ./.github/actions/apt
+        with:
+          packages: ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 espeak-ng libegl1 libgl1 libgl1-mesa-dri mesa-vulkan-drivers
+      - run: pip install -q -r requirements.txt -r studio/requirements.txt
+      - run: |
+          nproc; mkdir -p out; bash try_bandwords.sh 2>&1 | tee out/log.txt
+      - if: always()
+        run: |
+          git init -q o && cd o && git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" && (git fetch -q --depth 1 origin band-words2-out && git checkout -q -b band-words2-out FETCH_HEAD || git checkout -q --orphan band-words2-out)
+          (git rm -rfq . 2>/dev/null || true); cp -r ../out/* . && git add -A && git -c user.name=cq-bot -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "bandworlds ${{ github.sha }}" && git push -q origin band-words2-out
