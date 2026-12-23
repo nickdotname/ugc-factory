@@ -2565,6 +2565,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_brick_306027.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "brick",
+   "seed": 306027,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 13.77
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "zigzag",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
