@@ -45,15 +45,26 @@ jobs:
       - name: Install dependencies
         run: pip install -q -r requirements-dev.txt -r studio/requirements.txt
 
+      # Each test file in a process of its own, as the night runs each renderer: folders share module names (ink.py, stage.py)
       - name: The whole suite, renderers included
         run: |
-          set -o pipefail
-          python -W ignore -m pytest -q -p no:warnings -rfEs --tb=short --durations=15 --ignore=tests/test_acceptance.py | tee /tmp/tests.txt
+          mkdir -p /tmp/t
+          ls tests/test_*.py | grep -v test_acceptance | xargs -P "$(nproc)" -I{} bash -c '
+            f=/tmp/t/$(basename {} .py); python -W ignore -m pytest -q -p no:warnings -rfEs --tb=short {} > $f.txt 2>&1; c=$?
+            # 5: every test in the file skipped itself; the next step looks at why
+            if [ $c != 0 ] && [ $c != 5 ]; then touch $f.failed; fi'
+          grep -h "^SKIPPED" /tmp/t/*.txt | sort -u || true
+          for f in /tmp/t/*.failed; do
+            [ -e "$f" ] || continue
+            bad=1; echo "::group::$(basename "$f" .failed)"; grep -v '^{"ts"' "${f%.failed}.txt" | tail -80; echo "::endgroup::"
+            grep -hE "^(FAILED|ERROR)" "${f%.failed}.txt" | cut -c1-300 | sed 's/^/::error::/' || true
+          done
+          echo "$(ls /tmp/t/*.txt | wc -l) files"; [ -z "$bad" ]
 
       # importorskip() also skips when a renderer itself cannot be imported, which here is a failure, not a reason to skip.
       # Only what studio.yml installs apart (Blender, Remotion) may be missing.
       - name: Nothing skipped for a missing module
         if: always()
         run: |
-          bad=$(grep -oE "could not import '[^']+'.*" /tmp/tests.txt | grep -vE "'(bpy|remotion)'" | sort -u || true)
+          bad=$(grep -hoE "could not import '[^']+'.*" /tmp/t/*.txt | grep -vE "'(bpy|remotion)'" | sort -u || true)
           [ -z "$bad" ] || { echo "::error::tests skipped because a module did not import"; echo "$bad"; exit 1; }
