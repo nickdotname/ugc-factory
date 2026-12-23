@@ -57,7 +57,7 @@ STORIES = {
     ]),
     # 2^31 feet is 406,720 miles: jump 32 is the first that gets past the Moon (238,900 miles away on average). Jump 17 is
     # 65,536 feet: an airliner is at about 35,000
-    'hiccups': dict(beats=[
+    'hiccups': dict(shown='2026-12-24, posted by hand', beats=[
         ('n', "In this town, every jump goes *twice as high* as your last one.", [('hops', 1, dict(ft=[1, 2, 4, 8, 16, 32]))], {}),
         ('n', "So my mom quit at *nine*.", [('mom', 1, {})], {}),
         ('n', "Our basketball team has never *scored*.", [('gym', 1, {})], dict(sfx=[('tick', .5), ('tick', 1.0), ('tick', 1.5)])),

@@ -30,6 +30,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 // SPEC (studio/townlaw_video.py): shots [{t0, t1, do, ...}] where `do` names a staged action in law_actions.js; words;
 // hud [{t0, t1, a, b}]; credit. A new story is data plus the few actions it lacks: an action shows a place(), puts people
 // with put(), aims cam(), and adds puffs(), debris(), ring(), streaks(). Everything is a function of the time only.
+window.pageReady = false;                               // until the fonts are in and the signs are drawn again (shoot.mjs waits)
 /*__BLOX_KIT__*/
 import { Pass, FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
@@ -348,7 +349,7 @@ function bench() { const gl = renderer.getContext(), px = new Uint8Array(4), syn
   for (const t of SPEC.bench) for (const slow of [true, false]) { half(!slow); bokeh.enabled = slow; renderAt(t); const row = [slow ? 'before' : 'now', t, 'all', go(() => comp.render()), 'js+all', go(() => renderAt(t)), 'scene', go(() => renderer.render(scene, camera))]; renderer.shadowMap.autoUpdate = false; row.push('noshadow', go(() => renderer.render(scene, camera))); renderer.shadowMap.autoUpdate = true; for (const [n, q] of [['ao', ao], ['bloom', bloom]]) { q.enabled = false; row.push('without ' + n, go(() => comp.render())); q.enabled = true; } out.push(row.join(' ')); }
   return out; }
 if (SPEC.bench) window.lawBench = bench; window.addEventListener('hf-seek', (e) => renderAt(e.detail.time)); renderAt(window.__hfThreeTime || 0);
-Promise.all([document.fonts.load('800 80px Montserrat'), document.fonts.load('600 40px Poppins')]).then(() => { REDRAW.forEach((f) => f()); renderAt(window.__hfThreeTime || 0); window.lawReady = true; });
+Promise.all([document.fonts.load('800 80px Montserrat'), document.fonts.load('600 40px Poppins')]).then(() => { REDRAW.forEach((f) => f()); renderAt(window.__hfThreeTime || 0); window.pageReady = true; });
 </script>
 </div>
 </body></html>

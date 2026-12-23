@@ -39,13 +39,18 @@ jobs:
           read -r MODE STORY TIMES REST <<< "$(printf '%s' "$ASK" | head -1)"; mkdir -p out
           [[ "$STORY" =~ ^[a-z]+$ ]] || exit 1
           export CQ_KNOBS="{\"story\":\"$STORY\"}"
-          SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
+          [ "$MODE" = check ] && SONG=talk || SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
           if [ "$TIMES" = free ]; then
             export CQ_ELEVEN_PAGES= CQ_NEED_ELEVEN=
             sudo apt-get install -y -qq espeak-ng >/dev/null; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
             pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
           fi
-          if [ "$MODE" = bench ]; then
+          if [ "$MODE" = check ]; then               # "check <style>": the direct capture beside HyperFrames, for a style of any page
+            export CQ_SHOOT_CHECK=1 CQ_SHOOT_LOG="$PWD/out/check-$STORY.txt" CQ_ELEVEN_PAGES= CQ_WINDOW=40,62; unset CQ_KNOBS; [ -n "$TIMES" ] || TIMES=2,7,12
+            F=--frames; grep -q -- "'--snap'" "studio/${STORY}_video.py" && F=--snap
+            timeout 1500 python "studio/${STORY}_video.py" studio/songs/talk 5 out/x.png "$F" "$TIMES" 2>&1 | tail -5 | cut -c1-600; cat "$CQ_SHOOT_LOG"; rm -f out/x.*
+            P=$(find /tmp -name 'frame-*-direct.png' 2>/dev/null | head -1); [ -n "$P" ] && montage $(find "$(dirname "$P")" -name 'frame-*.png' | sort | head -12) -resize 400x -tile 6x -geometry +4+4 "out/check-$STORY.jpg"; true
+          elif [ "$MODE" = bench ]; then
             CQ_BENCH="$TIMES" timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames 0 | tee out/bench.txt
           elif [ "$MODE" = stills ]; then
             [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1

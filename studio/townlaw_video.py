@@ -26,7 +26,7 @@ GAP = .07
 
 def READY(slug=None):
     """The stories a song may carry: one that is made of a track (`song`) is told with that track only."""
-    return sorted(k for k, v in L.STORIES.items() if not v.get('draft') and (slug is None or v.get('song', slug) == slug))
+    return sorted(k for k, v in L.STORIES.items() if not v.get('draft') and (slug is None or (v.get('song', slug) == slug and not v.get('shown'))))        # shown: it has been on the page, the night does not draw it again
 
 
 def drum_hits(song_dir, a, b):
@@ -110,7 +110,10 @@ def main():
     song = json.load(open(os.path.join(song_dir, 'song.json'))); per = 60 / float(song['tempo'])
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0
     off = float(song.get('offset_sec') or 0) - LEAD; t0 = max(0.0, off + round((t0 - off) / per) * per)      # a beat of the song falls on LEAD
-    slug = os.path.basename(os.path.normpath(song_dir)); story = K.pick('story', READY(slug), random.Random(seed * 7919 + 77)); st = L.STORIES[story]
+    slug = os.path.basename(os.path.normpath(song_dir)); 
+    asked = json.loads(os.environ.get('CQ_KNOBS') or '{}').get('story'); menu = READY(slug) or ([asked] if asked in L.STORIES else [])
+    if not menu: print('townlaw: no story left for %s' % slug, file=sys.stderr); sys.exit(3)
+    story = asked if asked in L.STORIES else K.pick('story', menu, random.Random(seed * 7919 + 77)); K.CHOSEN['story'] = story; st = L.STORIES[story]
     if st.get('song', slug) != slug: sys.exit('townlaw: %s is told with %s only' % (story, st['song']))
     tmp = tempfile.mkdtemp(prefix='townlaw-')
     speak, still = None, '--frames' in sys.argv
@@ -131,7 +134,7 @@ def main():
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
-    blox = os.path.join(HERE, 'animkit', 'skills', 'blox'); shoot = os.path.join(blox, 'shoot.mjs'); sound = '--sound' in sys.argv      # --sound: the voices, the song and the effects, no picture: is it on the record?
+    blox = os.path.join(HERE, 'animkit', 'skills', 'blox'); shoot = os.path.join(HERE, 'animkit', 'kit', 'shoot.mjs'); sound = '--sound' in sys.argv      # --sound: the voices, the song and the effects, no picture: is it on the record?
     if not sound:
         r = subprocess.run([sys.executable, os.path.join(blox, 'build_law.py'), sj, '--folder'], env=env, capture_output=True, text=True)
         if r.returncode: sys.exit('townlaw page failed:\n' + r.stdout[-1500:] + r.stderr[-1500:])
