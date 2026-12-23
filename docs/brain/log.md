@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-22: **psychedelic.station, `paper`** (paused until Dylan has seen the sample): lyric gags in cut paper, real card in Blender, stop motion on 12 poses a second; first song Won't Be the Same Again. [[styles]]
 - 2026-12-22: **the winning pages' numbers, turned into weights** ([[reviews/2026-12-22-winning-pages]]): stare and hue lean to the two calm songs (13 of 16 against 4 of 16; new `songs:` key on a nightly target), races open on the maze, the burned-in SONG card leaves stopit, physics, the pour, sandart, ebru, turing, tinycode, depth, angle, lift and ghost, Ebbinghaus fills the phone, the Mandelbrot zooms from frame 1. No page posts more.
 - 2026-12-22: replies.py on @dylancantor23 answers only the trial reels the engine posted (Dylan); his own posts are never answered (`TRIALS_ONLY`).
 - 2026-12-22: **the show starts on @the.loose.change** (`show`, day 1 of 30; Dylan: "this one is perfect! lets start posting"): Gary the landlord, one narrator, votes in the comments. post_file.yml can post through Buffer, at a set time, and keeps a log. nick_studio 2 -> 1 a day beside it. boss: the clip with the black shots is never booked (`require: [view]`). [[styles]]
