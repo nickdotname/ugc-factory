@@ -9635,6 +9635,53 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_harmo_714694.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "harmo",
+   "seed": 714694,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "caption": "one pen, no hands",
+    "freqs": [
+     1.09663,
+     1.09663,
+     1.10519,
+     1.13089
+    ],
+    "phases": [
+     0.0,
+     6.216,
+     1.571,
+     4.645
+    ],
+    "damping": 0.00494,
+    "seconds": 14.17,
+    "trial": true
+   },
+   "knobs": {
+    "ratio": "1:1",
+    "palette": "neon",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
