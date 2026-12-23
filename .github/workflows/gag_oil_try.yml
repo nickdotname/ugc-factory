@@ -1,0 +1,29 @@
+# One sample render of the oil verse. Runs only on a push to gag-oil-try; the result goes to gag-oil-out.
+name: gag-oil-try
+on:
+  push:
+    branches: [gag-oil-try]
+permissions:
+  contents: write
+concurrency: gag-oil-try
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: render
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          mkdir -p out; date
+          time CQ_GAG_VERSE=oil python studio/gags_video.py studio/songs/prologue 1 out/oil.mp4
+          date; ls -la out
+      - name: publish
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch gag-oil-out "$U" o || { mkdir o; cd o; git init -q; git checkout -q -b gag-oil-out; git remote add origin "$U"; cd ..; }
+          cp out/* o/; cd o; git add -A; git commit -qm "oil sample ${{ github.sha }}"; git push -q origin gag-oil-out
