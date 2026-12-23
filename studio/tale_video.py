@@ -39,8 +39,10 @@ class Reading:
         if [(l['who'], l['text']) for l in kept['lines']] != [(w, x) for w, x, _g in script]: print('skip: the kept reading of %s is not of these words (studio/tale/read.py)' % name); sys.exit(3)
         full = pcm(p + '.ogg'); t = lead
         for l, (who, text, gap) in zip(kept['lines'], script):
-            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; tx = [x for x in text.split() if re.search(r'\w', x)]; ws = [(w, a + t, b + t) for w, (_w, a, b) in zip(tx, l['words'])]; self.clips.append((t, y))
-            self.lines.append(dict(who=who, text=text, a=t, b=t + l['dur'], words=ws)); t += l['dur'] + gap
+            y = full[int(l['at'] * SR):int((l['at'] + l['dur']) * SR)]; tx = [x for x in text.split() if re.search(r'\w', x)]; k = SC.PITCH.get((name, who), 1.)
+            if k != 1: y = np.interp(np.arange(0, len(y) - 1, k), np.arange(len(y)), y).astype('f4')
+            d = l['dur'] / k; ws = [(w, a / k + t, b / k + t) for w, (_w, a, b) in zip(tx, l['words'])]; self.clips.append((t, y))
+            self.lines.append(dict(who=who, text=text, a=t, b=t + d, words=ws)); t += d + gap
         self.end = t; n = int(t * 100) + 200; e = np.zeros(n)
         for a, y in self.clips:
             q = SR // 100; k = np.sqrt((y[:len(y) // q * q].reshape(-1, q) ** 2).mean(1)); i = int(a * 100); e[i:i + len(k)] = k / (np.percentile(k, 95) + 1e-6)
