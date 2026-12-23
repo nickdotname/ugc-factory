@@ -7440,6 +7440,90 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "full_ride",
+   "file": "full-ride_s04_sandart_890687.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "sandart",
+   "seed": 890687,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "palette": "rainbow",
+    "pitch": 64.0,
+    "drag": 58,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.339,
+    "done": 12.42,
+    "line": "",
+    "s_per_frame": 0.453,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "rainbow",
+    "line": "none",
+    "opener": "sweep",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "prologue",
+   "file": "prologue_s02_sandart_581352.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "sandart",
+   "seed": 581352,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "palette": "pastel",
+    "pitch": 64.0,
+    "drag": 63,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.224,
+    "done": 8.594,
+    "line": "one comb, four strokes, every stripe bent the same way",
+    "s_per_frame": 0.475,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "pastel",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
