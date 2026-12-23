@@ -46,8 +46,11 @@ def test_no_words_claim_who_made_it():
     assert '2025' not in C.clean('46-Audio 12 [2025-04-22 164541] (Freeze)') and C.clean('46-Audio 12 [2025-04-22 164541] (Freeze)') == '46-Audio 12'
 
 
-def test_wired_and_paused():
+def test_live_in_producers_place_as_trial_reels():
     import yaml
-    t = [x for x in yaml.safe_load((REPO / 'studio/nightly.yaml').read_text())['targets'] if x['style'] == 'songcity']
-    assert len(t) == 1 and t[0]['campaign'] == 'cq_producer' and t[0]['trial'] is True
+    rd = lambda p: yaml.safe_load((REPO / p).read_text())
+    targets = {x['style']: x for x in rd('studio/nightly.yaml')['targets'] if x['campaign'] == 'cq_producer'}
+    t = targets['songcity']; assert not t['paused'] and t['per_night'] == 1 and t['trial'] is True and targets['producer']['per_night'] == 0
+    c = rd('campaigns/cq_producer/config.yaml'); q = c['selection']['style_quota']
+    assert q == {'breakdown': 1, 'sides': 1, 'songcity': 1} and sum(q.values()) == c['posting']['posts_per_day'] == 3
     wf = (REPO / '.github/workflows/studio.yml').read_text(); assert wf.count('songcity') >= 2        # the 3D kit and the separator

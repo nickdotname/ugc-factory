@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The session as a city (dylancantor23, style `songcity`, 2026-12-22, paused until Dylan has seen a sample).
+"""The session as a city (dylancantor23, style `songcity`, 2026-12-22; live 2026-12-23).
 
     python studio/songcity_video.py SONG_DIR SEED OUT.mp4            (CQ_WINDOW="t0,t1": where nightly wants it)
     python studio/songcity_video.py SONG_DIR SEED SHEET.png --frames 0,60,200

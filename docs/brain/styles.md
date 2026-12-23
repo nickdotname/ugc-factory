@@ -151,7 +151,7 @@ The style rows above keep their history; what changed on 2026-12-06 ([[reviews/2
 | fluid (physics.bounce.lab) | 3 | | obstacle note (3, 165), title (3, 161), airfoil (4, 150) |
 | stopit (physics.bounce.lab) | 1 | | thing car (3, 177) |
 | lofi / cursor / cutout / mv (close__quarters) | 1 / 0 / 0 / 0 (`keep_stock`) | | |
-| producer / mv (dylancantor23) | 1 / 0 (`keep_stock`) | | |
+| songcity / producer / mv (dylancantor23) | 1 / 0 / 0 (`keep_stock`) | | |
 | glitch, nyc, cinema | 1 each (were 2, 2, 3) | | |
 
 `mix:` on a style's **subject** knob (tinycode's program) now keeps a group's pick off tonight's subjects, and off the
@@ -682,7 +682,7 @@ judged on the experiment board ([[learning]], knobs inside an experiment).
 - **To make it live**: on the `cq_band` breakdown target in `studio/nightly.yaml` delete the `mix:` line; on
   `cq_producer` change it to `mix: {order: {drums-bass-vocals: 1}}`. Samples: Talk, `room` (2D) and `build` in the garage.
 
-## songcity (dylancantor23; built 2026-12-22, paused until Dylan has seen a sample)
+## songcity (dylancantor23; built 2026-12-22, live 2026-12-23 in `producer`'s slot, 1 a night, trial reels)
 `studio/songcity_video.py` + `studio/animkit/skills/songcity/songcity.html` (three.js). The session itself as a city, from
 `project_hits.json`: one building a track that is on, one floor a bar, one window a hit (its place on the floor is its
 sixteenth), the taller the more hits in the whole song, the real track name on its street sign, and on each roof sixteen
