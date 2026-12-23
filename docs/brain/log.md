@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23: `gags` verse **glass** (Myth of Sisyphus 0:56): a cathedral whose stained glass acts out the verse, engine studio/gags_glass.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (23:58, Dylan: "yes you can post these whenever"): **live**: the neon verse (Prologue) on @close__quarters, posted once.
 - 2026-12-22 (23:31, Dylan: "yes and yes"): **live**: the banknote verse (Won't Be the Same Again) on @close__quarters and the L train (`held`) on nyc.daily.aesthetic, each posted once.
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.
