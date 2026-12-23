@@ -116,6 +116,39 @@ jobs:
         if: steps.kokoro.outputs.version != ''
         run: python -c "import sys; sys.path.insert(0, 'studio'); import voice; voice.warm(voice.VOICES['lowpoly_stories']); print('narrator ready')" || echo "::warning::the narrator's model could not be fetched; tonight's stories are silent"
 
+      # The storytellers (studio/narrator.py, 2026-12-22): the story pages are read by Chatterbox, once, and the readings are in the
+      # repo (studio/voices/bank), so most nights there is nothing to install here. Only when a script has no reading yet: Chatterbox
+      # in a virtualenv of its own (its torch / numpy / transformers pins must never reach the renderers'). A failure only means
+      # that story is read by Kokoro. A render waits at most CQ_NARRATOR_SECONDS for a live reading.
+      - name: Is a story still unread?
+        id: narrator
+        continue-on-error: true
+        run: |
+          n=0
+          case "$CAMPAIGN" in lowpoly_stories|psy_station) n=$(python studio/narrator.py --missing | wc -l);; esac
+          echo "unread stories: $n"
+          # a few new scripts are read live; a big backlog is not a night's work (the runners also post): those stay on Kokoro
+          [ "$n" -gt 12 ] && n=0
+          echo "unread=$n" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the storyteller's model
+        if: steps.narrator.outputs.unread > 0
+        uses: actions/cache@v4
+        with:
+          path: ~/.narrator-hf
+          key: narrator-chatterbox-v1
+
+      - name: Install the storyteller (Chatterbox)
+        if: steps.narrator.outputs.unread > 0
+        continue-on-error: true
+        timeout-minutes: 15
+        run: |
+          python -m venv "$HOME/.narrator"
+          "$HOME/.narrator/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          "$HOME/.narrator/bin/pip" install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          HF_HOME="$HOME/.narrator-hf" "$HOME/.narrator/bin/python" -c "import sys; sys.path.insert(0, 'studio'); import narrator; narrator.models(); print('storyteller ready')"
+          echo "CQ_NARRATOR=$HOME/.narrator/bin/python" >> "$GITHUB_ENV"; echo "CQ_NARRATOR_HF=$HOME/.narrator-hf" >> "$GITHUB_ENV"; echo "CQ_NARRATOR_SECONDS=1500" >> "$GITHUB_ENV"
+
       # The stem separator for the breakdown style (studio/hifi.py, studio/breakdown_video.py): audio-separator with
       # htdemucs_ft, which cuts the stretch a video uses into full-quality drums / bass / vocals / other. It lives in its
       # OWN virtualenv: its dependencies (torch, its own numpy and librosa pins) must never reach the renderers'. A failure
