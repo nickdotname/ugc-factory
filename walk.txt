@@ -1,2 +1,7 @@
-sheet out/walk.png {'medium': 'walk', 'day': 'blush'} n 404 land 236 {'medium': 'walk', 'lift': 1.0}
-walk exit 0 30 s 4 cpus
+0 / 404
+90 / 404
+180 / 404
+270 / 404
+360 / 404
+done out/walk.mp4 {'scene': 'walk', 'day': 'noon'}
+walk exit 0 601 s 4 cpus
