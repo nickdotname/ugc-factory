@@ -16,3 +16,21 @@ sheet out/s_pennsylvania.png
 {"place": "bohemia", "apart": 216, "km": [813.544099441569, 1134.0704631529295, 2309.0], "ends": [[53.93, 14.28], [53.97, 8.6], [45.248, 29.698]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
 sheet out/s_bohemia.png
 10:24:19
+472 frames
+0 118 1 s rendering p0000.mp4 ...
+ able
+
+✗  FFmpeg not found
+
+   FFmpeg is required to encode video.
+   sudo apt-get update && sudo apt-get install -y ffmpeg
+
+
+✗  FFprobe not found
+
+   FFprobe is required to probe media assets. It ships with FFmpeg but was not found on PATH.
+   sudo apt-get update && sudo apt-get install -y ffmpeg
+
+
+
+cp: cannot stat '/home/runner/work/_temp/alps/p*.mp4': No such file or directory
