@@ -153,7 +153,7 @@ class Pass(Ride):
 
     def move(self):
         fine = np.arange(0, self.dur + 1, 1 / 240); b = fine / BEAT; bt = self.bt; s = lambda x, y, q: (lambda u: u * u * (3 - 2 * u))(np.clip((q - x) / (y - x), 0, 1))
-        v = np.full(len(b), 31.0); v[(b > bt[5] + .15) & (b < bt[6] + .1)] = 50; v[(b > bt[18] + .3) & (b < 30.6)] = 62; v *= 1 - .24 * s(20.2, 21.2, b) * (1 - s(25.5, 27, b)); v *= 1 - s(self.arrive - 1.5, self.arrive, b); v = np.convolve(np.r_[np.full(30, v[0]), v, np.full(30, v[-1])], np.ones(25) / 25, 'same')[30:-30]; v[b > self.arrive] = 0
+        v = np.full(len(b), 31.0); v[(b > bt[5] + .15) & (b < bt[6] + .1)] = 70; v[(b > bt[18] + .3) & (b < 30.6)] = 62; v *= 1 - .24 * s(20.2, 21.2, b) * (1 - s(25.5, 27, b)); v *= 1 - s(self.arrive - 1.5, self.arrive, b); v = np.convolve(np.r_[np.full(30, v[0]), v, np.full(30, v[-1])], np.ones(25) / 25, 'same')[30:-30]; v[b > self.arrive] = 0
         x = np.cumsum(v) / 240 / BEAT; self.fx = lambda t: np.interp(t, fine, x); self.fv = lambda t: np.interp(t, fine, v); self.sx = [float(self.fx(q * BEAT)) for q in bt]
 
     def ahead(self, b):
@@ -177,6 +177,7 @@ class Pass(Ride):
             say = next(((s, min(1, (b - p) * 5, (q - b) * 5)) for p, q, s in ((.5, 5.0, ['you: the %s local' % h(self.LOCAL)]), (11.4, 16.6, ['behind you:', 'the %s express' % h(self.EXPRESS)]), (27.0, 30.6, ['it took the song', 'with it']), (35.9, 40, ['the pigeon', 'took the express'])) if p <= b < q), (None, 0)); gone = sm(25.6, 27.4, b) * (1 - sm(31.8, 32.1, b))
             d = dict(x=round(x, 3), v=round(v / 31, 3), b=round(b, 3), cam=[round(float(c), 3) for c in cam], clock=round(G['secs'] - min(t, self.arrive * BEAT), 2), tick=round(math.exp(-7 * (b % 1)) if b > 25.5 and b < 32 else 0, 3), at=round(at, 3), at2=round(at2, 3), name='under the East River' if inr else skip or st[j][0].replace('-', ' \u2013 '), skip=1 if skip else 0, kick=round(float(kk[i]), 3) if i < len(kk) and b < 26 else 0, hold=round(.62 * gone, 3), lamp=round(1 - .12 * gone, 3), sway=round(max(-1.8, min(1.8, sway * .10)), 3), sing=None, say=say[0], sa=round(say[1], 2), board=' ')
             if m + el2 < 0: d.pop('at2')                                                       # the express has not left yet
+            d['rush'] = round(max(sm(9.55, 10.1, b) * (1 - sm(11.2, 12.2, b)), sm(28.9, 29.5, b) * (1 - sm(30.6, 31.2, b))), 3)          # up out of the tunnel and down into it: near windows would strobe
             if b > 16: d['ex'] = [round(x + gap, 3), round(math.exp(-4 * (b % 1)), 3)]
             if 16 < b < 30: d['pig'] = [round(x + gap - 13.5, 3), 0, -.25 + .12 * math.sin(t * 3), 1]
             elif b >= 30: d['pig'] = [round(sx[-1] + 3.6 + .5 * abs(math.sin(math.pi * b / 2)) * (b > self.HOME), 3), round(b * 2, 3) if b > self.HOME else 0, round(.35 + .5 * math.cos(math.pi * b) * (b > self.HOME), 3)]          # it dances
