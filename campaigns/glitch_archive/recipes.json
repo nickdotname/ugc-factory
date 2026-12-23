@@ -3030,6 +3030,40 @@
     "touch:door"
    ],
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_touch_709344.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "touch",
+   "seed": 709344,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "t0": 103.314,
+    "t1": 122.814
+   },
+   "knobs": {
+    "clip": "chalk",
+    "storm": "18",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "touch:chalk"
+   ],
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3189,7 +3223,6 @@
   },
   "touch": {
    "clip": [
-    "door",
     "chalk"
    ],
    "storm": [
