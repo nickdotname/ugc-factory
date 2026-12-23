@@ -24318,6 +24318,72 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_breakdown_433889.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 433889,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "Myth of Sisyphus through a filter, low to high.",
+    "window": [
+     56.16,
+     75.58
+    ],
+    "parts": [
+     "BASS",
+     "VOCALS"
+    ],
+    "hits": "stems",
+    "mode": "filter",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      1.77
+     ],
+     [
+      "LOW-PASS",
+      1.77,
+      8.83
+     ],
+     [
+      "HIGH-PASS",
+      8.83,
+      14.1
+     ],
+     [
+      "FULL MIX",
+      14.1,
+      19.4
+     ]
+    ],
+    "lift_db": {}
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "ice",
+    "look": "gig",
+    "order": "drums-bass-vocals",
+    "mode": "filter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
