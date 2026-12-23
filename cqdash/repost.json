@@ -3,27 +3,27 @@
  "posts": [
   {
    "handle": "digital.petri.dish",
-   "song": "Myth of Sisyphus",
-   "style": "satisfy",
-   "what": "groove · scoop · sand",
-   "posted": "2026-12-22T22:32:34.639235Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4",
-   "score": 260.1,
-   "views": 24805,
-   "shares": 0,
-   "saves": 3
-  },
-  {
-   "handle": "digital.petri.dish",
    "song": "Notta Problem",
    "style": "satisfy",
    "what": "groove · scoop · sand",
    "posted": "2026-12-22T20:51:33.317179Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/eec92f16-5d84-4b09-8bb3-74fc2ed70eef.mp4",
-   "score": 206.1,
-   "views": 20608,
+   "score": 276.9,
+   "views": 26885,
    "shares": 0,
-   "saves": 0
+   "saves": 2
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Myth of Sisyphus",
+   "style": "satisfy",
+   "what": "groove · scoop · sand",
+   "posted": "2026-12-22T22:32:34.639235Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4",
+   "score": 261.4,
+   "views": 24939,
+   "shares": 0,
+   "saves": 3
   },
   {
    "handle": "earth.data.live",
