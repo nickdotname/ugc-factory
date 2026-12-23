@@ -1342,3 +1342,16 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Voice**: Kokoro, read once by `studio/turn_read.py` where huggingface.co can be reached, kept in the repo; change a line and it must be read again (exit 3 until then). `voice.book('turn', ...)` asks for the paid voice first (cast.py, off).
 - A script belongs to a page (`dice: {script: ...}`), and is one video: `REPEAT_DAYS` keeps it off for 60 days. The other six scripts are written, not drawn; none is for the notes pages.
 - To add one: the fact and its source first, read it out loud, then a film module with `shots`, `sfx`, `frame(t)`. Look at `--frames auto` before a full render; `--sound` writes only the mix.
+
+## medium: a trip in another material every time (2026-12-23, paused on psychedelic.station)
+`studio/medium_video.py`, one module and shader per world in `studio/media/`. Knob `scene` is the subject, so the page never shows the same world twice inside three nights; each world has a second knob for its palette.
+- **Why**: Dylan, 2026-12-23: the page's videos "all just feel the same" (two dolls, one living room, one rainbow tunnel, or purple on black). What is watched most in this corner turns ordinary daylight things into other things: a backyard clip where a finger becomes a log and the house a plank, 23.8M views; a green field that breathes, 4.7M (yahoo and ladbible, 2023). One place, one idea, real light.
+- **Shape**: `Drop` (spheres/drop.py): one line on frame 0, about 9 s of it getting stranger, the turn on the bar line where the song lifts most, one more line, the last frames run into the first. About 13 to 15 s.
+- `oil` (orange, moss, cream): two immiscible oils between glasses, Cahn-Hilliard with Darcy flow, pressed on the beat; they gather into an eye that looks round and blinks.
+- `fruit` (daylight, four colours): one unbroken dive through a pore into the next season, three deep, then all the way back out. A ray that enters the pore goes on in the next world at (D0+E)/E times the scale, which is why nothing jumps.
+- `ink` (milk, black, one warm ink): real drops, then a city simulated until it is a cloud and played backwards, so the ink gathers; it sways, lies mirrored, and lets go.
+- `kitchen` (pale 1970s): the wallpaper is a surface that breathes; on the drop its flowers get down and walk on the beat.
+- `dunes` (noon, sand and one sky): the desert is a blanket (`sheet.c`, position based dynamics) over a body that breathes and turns over; a caravan of sprites holds on.
+- `walk` (garden street): seven things that turn into the next one by blending distance fields; on the drop you stop and they hop on without you.
+- **Add a world**: a `World` in `studio/media/<name>.py` (`SAY`, `INK`, `plan`, `step` for a simulation, `look(t)` for the uniforms), a `.glsl` with `main`, its name in `MEDIA`, `captions/medium-<name>.txt`, a keywords line. A distance that comes from a bounding ball must set `gFar`, or it draws false half shadows.
+- Look first: `CQ_DRAFT=.3` draws stills in seconds. Samples: push `studio/media/try.json` to `psy-media-try`; results land on `medium-out`.
