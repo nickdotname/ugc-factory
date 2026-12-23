@@ -617,6 +617,12 @@ targets:
     # the libraries' tape stock from being booked (src/cli.py _retired_clips).
     per_night: 0               # 1 until 2026-11-29, 3 until 2026-11-27 (4 before, 7 before that)
     join: 40
+  - campaign: nostalgia     # studio/inside_video.py (2026-12-23): a paper plane flies out of a bedroom into a toy, and there is a world in it, and another toy in that ...
+    style: inside           # Paused until Dylan has seen the sample; then it needs a slot from a live style (dream's is already gone). Needs bpy; ~35-60 min a video on a runner (CQ_IN_MIN caps it by drawing fewer samples)
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: nostalgia     # studio/corner_video.py (2026-12-22): a screensaver logo on a bedroom television, the duo on the rug: will it hit the corner?
     style: corner           # Paused until Dylan has seen the sample; then it takes memorytake's slot.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
