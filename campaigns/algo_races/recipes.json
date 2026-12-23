@@ -3814,6 +3814,50 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_downhill_615053.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "downhill",
+   "seed": 615053,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "land": 127608672,
+    "winner": "adam",
+    "steps": 148,
+    "runner_up": [
+     "rmsprop",
+     154
+    ],
+    "lead_changes": 4,
+    "stuck": [
+     "gd",
+     "momentum"
+    ],
+    "t0": 2.064,
+    "t1": 20.297
+   },
+   "knobs": {
+    "palette": "neon",
+    "peak": "ice",
+    "first": "momentum",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
