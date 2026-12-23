@@ -141,7 +141,7 @@ def sound(spec, song_dir, t0, wav, draft=False):
     al = spec['allbar']; mg = gate(0, spec['full']) + gate(al, spec['bars'] + 1); mix = master * mg
     for s in spec['stages']: mix += st[s['q']] * gate(s['bar'], al)
     f = int(.02 * SR); mix[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]; mix[:200] *= np.linspace(0, 1, 200, dtype=np.float32)[:, None]
-    pk = float(np.abs(mix).max()); mix = mix * min(1.0, 0.98 / max(pk, 1e-6)); sf.write(wav, mix, SR); return bool(hd)
+    pk = float(np.abs(mix).max()); mix = mix * min(1.0, 0.89 / max(pk, 1e-6)); sf.write(wav, mix, SR); return bool(hd)
 
 
 def main():
