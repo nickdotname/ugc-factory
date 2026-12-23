@@ -24,7 +24,7 @@ jobs:
           mkdir -p out
           while IFS='|' read -r name script song seed window knobs; do
             while [ "$(jobs -rp | wc -l)" -ge 2 ]; do wait -n || true; done
-            ( CQ_KNOBS="$knobs" CQ_WINDOW="$window" CQ_PRESET=medium timeout 4000 python "studio/$script" "studio/songs/$song" "$seed" "out/$name.mp4" > "out/$name.log" 2>&1 || echo "failed $name"; tail -3 "out/$name.log" ) &
+            ( CQ_KNOBS="$knobs" CQ_WINDOW="$window" CQ_PRESET=medium timeout 4000 python "studio/$script" "studio/songs/$song" "$seed" "out/$name.mp4" > "out/$name.log" 2>&1 < /dev/null || echo "failed $name"; tail -3 "out/$name.log" ) &
           done < <(grep -v '^#' winners_a_try.txt | grep .)
           wait; rm -f out/*.part.mp4; ls -la out
       - name: publish to winners-a-out
