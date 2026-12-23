@@ -1,0 +1,37 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+ ok blox-cloud         d95320dd3de2 narrator n 32  heard 0.99  0.24 s/word  hole 0.20  -15.6 dB  
+ ok blox-cloud         2358f1794ea2 narrator n 35  heard 1.00  0.24 s/word  hole 0.30  -15.3 dB  
+ ok blox-cloud         969417c10b57 blue     n  3  heard 1.00  0.30 s/word  hole 0.10  -25.2 dB  
+BAD blox-cloud         c1db36fa7914 narrator n 18  heard 1.00  0.25 s/word  hole 0.24  -16.2 dB  clipped
+ ok blox-cloud         dec99d134396 blue     n  9  heard 1.00  0.28 s/word  hole 0.28  -24.0 dB  
+ ok trip-attendance    071a556e967f narrator n  9  heard 0.94  0.17 s/word  hole 0.02  -15.0 dB    | who just said here when he called my name?  | Who just said here when it called my name?
+ ok trip-attendance    94879c38afd8 elder    n  5  heard 1.00  0.46 s/word  hole 0.38  -23.2 dB  
+ ok trip-attendance    7518bd28eac4 narrator n 26  heard 1.00  0.26 s/word  hole 0.18  -16.1 dB  
+ ok trip-attendance    206e5e2fec3f elder    n  5  heard 1.00  0.27 s/word  hole 0.20  -23.1 dB  
+ ok trip-attendance    8e12e57241ca narrator n  3  heard 1.00  0.27 s/word  hole 0.08  -17.4 dB  
+BAD trip-breathing     9b86644287aa narrator n 36  heard 0.95  0.27 s/word  hole 0.26  -15.4 dB  clipped  | why is my living room breathing? houses settle. houses do not inhale. i held my breath. it held its breath. now we're both pretending. okay. on three, we both breathe. one. two... it went on two.  | Why is my living room breathing? How does it settle? How does it do not inhale? I held my breath. It held its breath. Now we're both pretending. Okay, on three, we both breathe. One, two, it went on two.
+ ok trip-grace         bc731764e991 narrator n  8  heard 1.00  0.18 s/word  hole 0.06  -15.7 dB  
+ ok trip-grace         583af8a102a3 woman    n  6  heard 1.00  0.27 s/word  hole 0.06  -21.7 dB  
+ ok trip-grace         b21ebb85eda9 narrator n 17  heard 0.99  0.25 s/word  hole 0.10  -15.8 dB  
+ ok trip-grace         fc88674a8b89 woman    n  4  heard 1.00  0.38 s/word  hole 0.08  -21.5 dB  
+ ok trip-grace         64dbe29fc94e narrator n  4  heard 1.00  0.21 s/word  hole 0.04  -15.4 dB  
+ ok trip-grace         eb3dee3219e1 elder    n  5  heard 0.98  0.44 s/word  hole 0.46  -22.8 dB    | amen. you carve tonight, kid.  | Amen. You carved tonight, kid.
+ ok trip-grace         9c53b50a49ea narrator n  4  heard 1.00  0.23 s/word  hole 0.08  -15.2 dB  
+ ok trip-gravy         9ba24365f2d1 narrator n  8  heard 1.00  0.27 s/word  hole 0.04  -16.4 dB  
+ ok trip-gravy         4723d6ded87e woman    n  6  heard 1.00  0.44 s/word  hole 0.68  -21.1 dB  
+ ok trip-gravy         317fd5d3c5f9 narrator n 16  heard 1.00  0.29 s/word  hole 0.22  -16.5 dB  
+ ok trip-gravy         7b2be2f07250 woman    n  4  heard 1.00  0.30 s/word  hole 0.06  -22.7 dB  
+ ok trip-gravy         f00a9b4fd8d3 narrator n  5  heard 1.00  0.22 s/word  hole 0.04  -15.7 dB  
+ ok trip-gravy         702755a2c6c8 elder    n  4  heard 0.89  0.60 s/word  hole 0.40  -20.9 dB    | we know, kid. eat.  | We know, kid. Eat. Eat.
+ ok trip-gravy         ca3a8ff91714 narrator n  5  heard 0.86  0.31 s/word  hole 0.04  -16.1 dB    | they've been dizzy since march.  | They've been busy since March.
+ ok trip-number        86d32e1eba89 narrator n  8  heard 1.00  0.20 s/word  hole 0.06  -16.2 dB  
+ ok trip-number        7384b95a459e elder    n  6  heard 1.00  0.37 s/word  hole 0.50  -23.3 dB  
+ ok trip-number        ad903b84bbec narrator n 25  heard 1.00  0.29 s/word  hole 0.36  -16.5 dB  
+ ok trip-number        0e061ce7d512 elder    n  5  heard 1.00  0.38 s/word  hole 0.56  -24.9 dB  
+ ok trip-number        8318e1c1b1b6 narrator n  5  heard 1.00  0.32 s/word  hole 0.18  -15.6 dB  
+ ok trip-program       07e5e8457877 narrator n  8  heard 1.00  0.22 s/word  hole 0.04  -16.5 dB  
+ ok trip-program       5dd78fbb4846 elder    n  8  heard 1.00  0.22 s/word  hole 0.16  -22.5 dB  
+ ok trip-program       ae2f749ec172 narrator n 24  heard 1.00  0.26 s/word  hole 0.24  -15.9 dB  
+ ok trip-program       b3ab2280cbfa elder    n  7  heard 1.00  0.36 s/word  hole 0.46  -23.4 dB  
+ ok trip-program       b0688673a40d narrator n  4  heard 1.00  0.25 s/word  hole 0.06  -16.2 dB  
+2 to look at
