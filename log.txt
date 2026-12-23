@@ -1,10 +1,12 @@
 4
 cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
 cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
-hifi: talk 39.7-65.3 s separated, -23.1 dB left over
-sound: hifi, -11.0 LUFS, -2.8 dBTP; on a phone {'full': -19.4, 'drums': -22.2, 'bass': -22.7, 'hush': -42.0}
-done /home/runner/work/ugc-factory/ugc-factory/out/side.mp4 {'game': 'side', 'joke': 'switch', 'palette': 'duo', 'venue': 'hills'} 23.6 s
-side took 218 s
-sound: master, -11.0 LUFS, -2.1 dBTP; on a phone {'full': -17.7, 'leak': -29.9}
+sound: master, -11.0 LUFS, -2.1 dBTP; on a phone {'full': -17.7, 'leak': -30.2}
 done /home/runner/work/ugc-factory/ugc-factory/out/freeze.mp4 {'game': 'freeze', 'joke': 'hat', 'palette': 'saffron', 'venue': 'roofs', 'third': 'sun'} 24.0 s
-freeze took 95 s
+freeze took 93 s
+sound: master, -11.0 LUFS, -1.7 dBTP; on a phone {'full': -18.9}
+done /home/runner/work/ugc-factory/ugc-factory/out/wave.mp4 {'game': 'wave', 'joke': 'nap', 'palette': 'lagoon', 'venue': 'tents'} 18.3 s
+wave took 72 s
+sound: master, -11.0 LUFS, -2.1 dBTP; on a phone {'full': -17.6, 'low3000': -21.7, 'low1400': -21.9, 'low700': -23.2, 'hush': -41.0}
+done /home/runner/work/ugc-factory/ugc-factory/out/down.mp4 {'game': 'down', 'joke': 'stuck', 'palette': 'absinthe', 'venue': 'school'} 20.3 s
+down took 77 s
