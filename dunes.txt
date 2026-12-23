@@ -1,2 +1,2 @@
 sheet out/dunes.png {'medium': 'dunes', 'sand': 'apricot'} n 404 land 236 {'medium': 'dunes', 'lift': 1.0}
-dunes exit 0 182 s 4 cpus
+dunes exit 0 248 s 4 cpus
