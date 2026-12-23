@@ -31,6 +31,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 // hud [{t0, t1, a, b}]; credit. A new story is data plus the few actions it lacks: an action shows a place(), puts people
 // with put(), aims cam(), and adds puffs(), debris(), ring(), streaks(). Everything is a function of the time only.
 /*__BLOX_KIT__*/
+import { Pass, FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 
 // ---- small tools
 const hsh = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7 + 3.3) * 43758.5453; return s - Math.floor(s); };
@@ -315,7 +316,12 @@ const jolt = (s, k = .5, d = 6) => s < 0 ? 0 : k * Math.exp(-s * d);
 /*__ACTIONS__*/
 
 // ---- post
-const comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: SPEC.slow ? 0 : 4 }));       // 4 samples an edge: the composer's own target has none comp.setSize(W, H); comp.addPass(new RenderPass(scene, camera));
+const comp = new EffectComposer(renderer); comp.setSize(W, H);
+// the scene is drawn into a target of its own with 4 samples an edge and copied in: a multisampled target in the chain loses its picture
+// when it is resolved, and the occlusion pass, which blends over it, turned every frame black
+const MS = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: SPEC.slow ? 0 : 4 }), CP = new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: MS.texture } }, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'uniform sampler2D t; varying vec2 v; void main() { gl_FragColor = texture2D(t, v); }', depthTest: false, depthWrite: false }));
+class ScenePass extends Pass { constructor() { super(); this.needsSwap = false; } render(r, write, read) { r.setRenderTarget(MS); r.clear(); r.render(scene, camera); r.setRenderTarget(this.renderToScreen ? null : read); CP.render(r); } }
+comp.addPass(new ScenePass());
 const ao = new GTAOPass(scene, camera, W, H); ao.output = GTAOPass.OUTPUT.Default; ao.blendIntensity = .85; ao.updateGtaoMaterial({ radius: .8, distanceExponent: 1.6, thickness: 1.2, scale: 1.1, samples: 8 }); comp.addPass(ao);
 const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), .22, .5, .95); comp.addPass(bloom);
 // Software GL pays per pixel (73 min for the first film): occlusion and glow are soft, so they are worked out at half size, and the
