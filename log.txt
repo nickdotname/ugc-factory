@@ -1,5 +1,16 @@
 slinky 36.3 s, D 29.3 [(0.1, "If you hang a slinky up, and let go of the top, the bottom doesn't fall."), (4.0, 'It stays in the air. Nothing is holding it.'), (7.0, "It just hasn't heard yet. The news has to come down one ring at a time."), (11.8, 'You were fine at the airport.'), (13.9, 'You were fine in the car.'), (15.8, "Then it's a Thursday, you're in the cereal aisle,"), (18.5, 'and it gets there.'), (21.6, 'Somebody did the math on it, though.'), (23.6, 'Average out the whole slinky, and it was moving from the second you let go.'), (28.1, 'So were you.')]
 sun 42.3 s, D 35.3 [(0.1, 'If you were light, born in the middle of the Sun,'), (2.6, "you'd need a hundred and seventy thousand years to get out."), (6.0, "You'd hit something every millimeter."), (8.5, "Then one day, you're out. And it's ninety-three million miles in eight minutes."), (12.7, 'Past Mercury. Past Venus. Down through one cloud, onto one street,'), (17.1, 'and into the back of a curtain.'), (20.2, "It's your curtain."), (21.9, "It's been shut since Tuesday. You told your sister you had a cold."), (27.4, "That one's wasted. It's fine."), (29.8, "Tomorrow's set off a hundred and seventy thousand years ago."), (33.6, 'It gets here at seven.')]
-sun 42.3 s, D 35.3 [(0.1, 'If you were light, born in the middle of the Sun,'), (2.6, "you'd need a hundred and seventy thousand years to get out."), (6.0, "You'd hit something every millimeter."), (8.5, "Then one day, you're out. And it's ninety-three million miles in eight minutes."), (12.7, 'Past Mercury. Past Venus. Down through one cloud, onto one street,'), (17.1, 'and into the back of a curtain.'), (20.2, "It's your curtain."), (21.9, "It's been shut since Tuesday. You told your sister you had a cold."), (27.4, "That one's wasted. It's fine."), (29.8, "Tomorrow's set off a hundred and seventy thousand years ago."), (33.6, 'It gets here at seven.')]
-slinky 36.3 s, D 29.3 [(0.1, "If you hang a slinky up, and let go of the top, the bottom doesn't fall."), (4.0, 'It stays in the air. Nothing is holding it.'), (7.0, "It just hasn't heard yet. The news has to come down one ring at a time."), (11.8, 'You were fine at the airport.'), (13.9, 'You were fine in the car.'), (15.8, "Then it's a Thursday, you're in the cereal aisle,"), (18.5, 'and it gets there.'), (21.6, 'Somebody did the math on it, though.'), (23.6, 'Average out the whole slinky, and it was moving from the second you let go.'), (28.1, 'So were you.')]
-slinky 36.3 s, D 29.3 [(0.1, "If you hang a slinky up, and let go of the top, the bottom doesn't fall."), (4.0, 'It stays in the air. Nothing is holding it.'), (7.0, "It just hasn't heard yet. The news has to come down one ring at a time."), (11.8, 'You were fine at the airport.'), (13.9, 'You were fine in the car.'), (15.8, "Then it's a Thursday, you're in the cereal aisle,"), (18.5, 'and it gets there.'), (21.6, 'Somebody did the math on it, though.'), (23.6, 'Average out the whole slinky, and it was moving from the second you let go.'), (28.1, 'So were you.')]
+sound {'voice': -15.0, 'song': -12.2, 'quiet': -42.3} drop at 11.71
+sound {'voice': -15.0, 'song': -12.2, 'quiet': -42.3} drop at 11.71
+pictures 0-96 of 871, 70 s
+pictures 96-192 of 871, 72 s
+pictures 288-384 of 871, 47 s
+pictures 192-288 of 871, 66 s
+pictures 480-576 of 871, 121 s
+pictures 384-480 of 871, 130 s
+pictures 576-672 of 871, 140 s
+pictures 672-768 of 871, 226 s
+pictures 864-871 of 871, 5 s
+pictures 768-864 of 871, 156 s
+sound {'voice': -15.0, 'song': -12.2, 'quiet': -42.3} drop at 11.71
+done /home/runner/work/ugc-factory/ugc-factory/out/slinky.mp4 {'script': 'slinky', 'voice': 'on'} 36.3 s
