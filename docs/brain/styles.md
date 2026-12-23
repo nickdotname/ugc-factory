@@ -1143,6 +1143,16 @@ explanation.
   6. **the shuttle.** The shortest: one hop, 0.7 km, 1.5 min. "The whole S in 20 seconds" is over in four beats, and then it goes back.
 
 
+## jump (retro.vibes.arcade, live 2026-12-23)
+`studio/jump_video.py`, page `studio/animkit/skills/jump/jump.html` (three.js, 540 x 960, 15-bit colour, hard pixels). An original game with one button: every jump is ten times as high as the last. A table (1 m), a roof, a tower (100 m), a balloon in the clouds (1 km), a jet (10 km), a rocket (100 km), a satellite (1,000 km); jump 8 goes through the sky of the level ("OUT OF BOUNDS"), shows the box the level is in and the other levels beside it, and falls all the way back to the garden, where the video starts again.
+- One world at its true size in metres (R = 6,371 km), with a logarithmic depth buffer; the ground is nested painted maps drawn first on their own layer, everything else over them. The zoom is real, the heights are true.
+- Every landing is on a beat, the big ones a bar apart; the fall ends on a beat. Knobs: `start`, `beyond`, `hero` (frog, chicken, penguin, pig), `light` (day, dusk, morning), `line`; colours, houses, coast and fields follow the seed.
+- `start` (the subject: never the same as on the last nights): garden (table, roof), beach (sandcastle, palm tree), market (shopping cart, shop sign), farm (hay bale, barn). The first landing is 1 m and the second 10 m; from the tower up the way is shared. A new place = a function in `START`, its ground in `lawn`, its names in `NAME`.
+- `beyond` (what is on the other side of the sky): `levels` (the box the level is in, and the others beside it), `gumballs` (the planet is one ball in a gumball machine), `giant` (the box is on a table and a giant of the same animal is playing, pressing JUMP on the beat). A new one = a block after the animal, its sky colours in `draw`; it is seen from about 110,000 km, where the frame is some 75,000 km wide.
+- The broken floor grows with the camera and hands over to the big scene between 100,000 m and 3,000 km: without that, half a second of the zoom was one flat blue.
+- **The shutter** (`shut` in jump.html): where the ground, the stripes or the checks rush past, the world is averaged over up to 0.18 s and the animal stays sharp. The first sample had up to 76% of the picture (9 x 16 blocks) going light and dark over three times a second in the fall; now 20-26% at the worst moment (limit 25%). Measure again when adding a place with stripes. It makes a video ~14 minutes on a runner (5 without).
+- The animal looks at us on frame 0, at the top of jumps 4 and 7, on the sky and at the end; otherwise it is seen from behind, as in the games this is about. Clouds keep 640 m from the balloon, or the camera is inside one (a white screen).
+
 ## one question, held (2026-12-22): corner, claw, nycdata, four new puzzles
 What the network's big posts share is one thing to wait for or look for. Built after Dylan's "let's do all of these ... improve retro vibes arcade, nostalgia, and nyc daily":
 - **corner** (nostalgia.hub.vhs) and **claw** (retro.vibes.arcade): `studio/suspense_video.py`, one three.js page `animkit/skills/suspense/`. corner: a screensaver logo at one constant speed whose misses shrink by the same amount every pass and which meets the corner on a bar line, the duo on the rug reacting. claw: three coins; slips, lets go over the glass, drops it in on a bar line.
@@ -1353,6 +1363,24 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Voice**: Kokoro, read once by `studio/turn_read.py` where huggingface.co can be reached, kept in the repo; change a line and it must be read again (exit 3 until then). `voice.book('turn', ...)` asks for the paid voice first (cast.py, off).
 - A script belongs to a page (`dice: {script: ...}`), and is one video: `REPEAT_DAYS` keeps it off for 60 days. The other six scripts are written, not drawn; none is for the notes pages.
 - To add one: the fact and its source first, read it out loud, then a film module with `shots`, `sfx`, `frame(t)`. Look at `--frames auto` before a full render; `--sound` writes only the mix.
+
+## tale: stories that each have their own world (2026-12-23, paused on psychedelic.station)
+`studio/tale_video.py`; words, casts and silences `studio/tale/scripts.py`; one module a story (`studio/tale/<story>.py`), the drawing table `studio/tale/kit.py` (cairo shapes, numpy / OpenCV media: no browser, no Blender); readings `studio/tale/reads`. Why: Dylan, 12-23, "they kind of all just feel the same": the old trips share dolls, room, popup and rainbow phase.
+
+| story | medium and palette | how it gets strange | last line |
+|---|---|---|---|
+| guide | oil paintings (real strokes, `Oil`) on a white museum wall; bottle green, vermilion | the sea leaks out of its frame, then the room is paint | "Goodnight, fourteen." |
+| aisle | three-ink print, halftone, plates off register; coral, green, yellow | the plates come apart and each is a man | "None of them got the milk." |
+| cards | black-and-white silent film, crooked sets, no voice | he takes NOT out of a title card; the film slips and burns | (he puts it before THE END) |
+| foxes | flat 1970s counting book; ochre, rust, olive | one zoom out: blanket, hill and night are foxes | "And the night lay down." |
+| safety | an aeroplane's safety card; charcoal, orange, grey | the card folds itself into a plane | "We have been landing shortly since 1974." |
+| socks | knitted puppets, tomato curtain, mustard desk | the camera goes down the arm | "We'll be right ba-" |
+
+- **Shape**: something ordinary said flatly, one impossible thing, a last line that lands on the picture. 18-36 s. Never the rainbow tunnel: the strange part is made of the medium.
+- **Song**: `drop_of` starts the song so that its biggest rise in level falls on the story's `hit`; ducked 13 dB under the voice, the singer out from the first line to the last (stems).
+- **Rate**: a pose is held (12-16 a second), so a film is 330-450 pictures.
+- **Voices**: ElevenLabs v4, one cast a story, bought ONCE on a runner by `studio/tale/read.py` and kept in the repo; nothing is bought at night. `--free` reads with Kokoro what the day's limit stops (`engine` in the json says which); a later run without `--free` replaces only those.
+- **New story**: lines in `scripts.py`, a module with `Film(R, beats, credit, seed)` (`rate`, `dur`, `hit`, `sfx`, `draw(t)`), `captions/tale-<story>.txt`, a new medium AND a new palette. `CQ_KNOBS='{"story":"aisle"}' python studio/tale_video.py studio/songs/talk 5 /tmp/s.png --frames auto`.
 
 ## carts: six games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
 `studio/carts_video.py`, one file a game in `studio/carts/` on the shared `kit.py` (the song's beats as a clock, pixels, letters, little people, chip sounds). Why: 12 of the page's last 21 posts were the same two scenes, nearly all purple or brown. Here every video is another machine: size, palette, letters, HUD, camera and joke.
