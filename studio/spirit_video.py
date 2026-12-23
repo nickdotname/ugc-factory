@@ -166,7 +166,7 @@ def shots(lines, turn, end, acts=((0, 'room', 'sit'),), events=(), rng=None):
         if k in in_ev:
             wide = EVENT_SHOT.get(in_ev[k], 'ev')
             if k - 1 not in in_ev or k in starts: cut(at, wide)
-            elif in_ev[k] in ('copies', 'eye'): cut(at, 'ev' if wide == 'ev' and out[-1]['name'] != 'ev' else 'ev2')
+            elif in_ev[k] in ('copies', 'eye') or in_ev[k] == 'past' and l['who'] == 'SPIRIT': cut(at, 'ev' if wide == 'ev' and out[-1]['name'] != 'ev' else 'ev2')
             else: cut(at, ('spirit2' if in_ev[k] == 'flip' else 'ev2' if wide == 'ev' else 'duolow') if l['who'] == 'SPIRIT' else pick((l['who'], l['who'] + 'x')))
             if l['t1'] - l['t0'] > 3.6 and l['subs'][1:]: cut(l['subs'][len(l['subs']) // 2]['t0'] - .06, 'ev2' if wide == 'ev' else 'duo')
             continue

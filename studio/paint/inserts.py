@@ -284,7 +284,17 @@ def swapped(k, u, t):        # what he remembers crosses over to the other one, 
     k.text('WHAT MOVED?', 540, 1240, 1.6, GOLD, ease(.86, .94, u))
 
 
-DRAW = {f.__name__: f for f in (twocolors, halves, oneline, swapped, globe, branch, hand, dominos, flatland, moon, cells, pages, sentence, guess, life, nest, teleport, eyes, nothing, loop, orbit, scales)}
+def climb(k, u, t):          # down the hole he gets smaller while the clock runs forward; up the other side he grows and it runs back
+    x0, x1, top, bot = 330, 750, 480, 1130; a = ease(0, .1, u); d, c = ease(.1, .45, u), ease(.55, .92, u)
+    for x in (x0 - 130, x0 + 130, x1 - 130, x1 + 130): k.path([(x, top), (x, bot + 40)], BLUE, 5, .8 * a)
+    k.path([(x0 - 260, top), (x0 - 130, top)], BLUE, 5, a); k.path([(x0 + 130, top), (x1 - 130, top)], BLUE, 5, a); k.path([(x1 + 130, top), (x1 + 260, top)], BLUE, 5, a)
+    if u < .5: h = 210 - 160 * d; k.man(x0, top + (bot - top) * d, h, GOLD, 6, a, step=t * 9, hat=RED_HAT)
+    else: h = 50 + 160 * c; k.man(x1, bot - (bot - top) * c, h, GOLD, 6, 1, step=t * 9, hat=RED_HAT)
+    m = 10 * d if u < .5 else 10 * (1 - c); k.arc(540, 800, 78, WHITE, 6, a); g = 2 * math.pi * m / 10; k.path([(540, 800), (540 + 60 * math.sin(g), 800 - 60 * math.cos(g))], ROSE, 7, a)
+    k.text('%d MIN' % round(m), 540, 1240, 1.7, ROSE, a)
+
+
+DRAW = {f.__name__: f for f in (climb, twocolors, halves, oneline, swapped, globe, branch, hand, dominos, flatland, moon, cells, pages, sentence, guess, life, nest, teleport, eyes, nothing, loop, orbit, scales)}
 
 
 def over(frame, name, u, t, k):
