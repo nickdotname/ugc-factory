@@ -1,0 +1,42 @@
+== blox
+direct: stills 3
+direct: at 2 s the pictures differ by 0.73 of 255
+direct: at 7 s the pictures differ by 0.69 of 255
+direct: at 12 s the pictures differ by 0.81 of 255
+direct: 570 ms a frame on one page
+== spirit
+direct: stills 3
+direct: at 2 s the pictures differ by 2.10 of 255
+direct: at 7 s the pictures differ by 0.69 of 255
+direct: at 12 s the pictures differ by 0.68 of 255
+direct: 185 ms a frame on one page
+== held
+direct: stills 3
+direct: at 2 s the pictures differ by 5.96 of 255
+direct: at 7 s the pictures differ by 9.46 of 255
+direct: at 12 s the pictures differ by 7.71 of 255
+direct: 585 ms a frame on one page
+== holo
+direct: stills 3
+direct: at 2 s the pictures differ by 1.18 of 255
+direct: at 7 s the pictures differ by 1.43 of 255
+direct: at 12 s the pictures differ by 1.92 of 255
+direct: 311 ms a frame on one page
+== triptake
+direct: stills 3
+direct: at 2 s the pictures differ by 0.78 of 255
+direct: at 7 s the pictures differ by 0.71 of 255
+direct: at 12 s the pictures differ by 0.61 of 255
+direct: 365 ms a frame on one page
+== onenight
+direct: stills 3
+direct: at 2 s the pictures differ by 1.00 of 255
+direct: at 7 s the pictures differ by 1.08 of 255
+direct: at 12 s the pictures differ by 1.06 of 255
+direct: 301 ms a frame on one page
+== onetake
+direct: stills 3
+direct: at 2 s the pictures differ by 0.11 of 255
+direct: at 7 s the pictures differ by 0.18 of 255
+direct: at 12 s the pictures differ by 0.34 of 255
+direct: 170 ms a frame on one page
