@@ -1,0 +1,16 @@
+# Style ride_her (studio/ride_video.py). The caption opens on the ride's first line (src/cli.py TEXT_CARD_STYLES);
+# this is the rest: the song credit and real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #relatable #girlhumor
+
+---
+🎧 {name} – @close__quarters #relatable #girlythings #mood
+
+---
+🎧 {name} – @close__quarters #girlhumor #relatable #animation
+
+---
+🎧 {name} – @close__quarters #relatable #mood
+
+---
+🎧 {name} – @close__quarters #girlythings #relatable #3danimation

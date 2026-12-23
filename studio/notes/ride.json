@@ -1,0 +1,431 @@
+{
+ "about": "The text pages' `ride` (studio/ride_video.py): a sentence you ride through, one solid phrase a beat or two, and what really happened at the end of the road. `say`: 'line / line | thing' (the thing, if any, lands in the cart, on the tray or on the car when the phrase is hit; its builder is in studio/ride/world.py THINGS). `values`: what the meter at the top reads at the start, after each phrase, and at the punch, so there are len(say) + 2. All written here (2026-12-22): no asks, no brands, no real people, no numbers put as facts. Add at the end: ids are positions.",
+ "her": [
+  {
+   "gauge": "total",
+   "values": [
+    "$0",
+    "$0",
+    "$18",
+    "$36",
+    "$61",
+    "$83",
+    "$97",
+    "$97"
+   ],
+   "say": [
+    "just going in / for one thing",
+    "ooh / a candle|candle",
+    "it's buy 2 / get 1|candle",
+    "this plant / needs me|plant",
+    "fancy cheese. / it's been a week|cheese",
+    "cat treats|jar"
+   ],
+   "punch": "i don't / have a cat"
+  },
+  {
+   "gauge": "days since i cried",
+   "values": [
+    "12",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "16",
+    "0"
+   ],
+   "say": [
+    "so over him",
+    "i sleep now|pillow",
+    "i eat / vegetables|plant",
+    "i bought / a candle|candle",
+    "i'm glowing",
+    "oh no"
+   ],
+   "punch": "his cereal"
+  },
+  {
+   "gauge": "minutes late",
+   "values": [
+    "0",
+    "5",
+    "10",
+    "15",
+    "25",
+    "35",
+    "45",
+    "60"
+   ],
+   "say": [
+    "omw!!",
+    "just parking",
+    "ok at / the light",
+    "leaving / right now",
+    "where's my / other boot|boot",
+    "does this / look insane"
+   ],
+   "punch": "i'm in / the bath"
+  },
+  {
+   "gauge": "in my account",
+   "values": [
+    "$212",
+    "$152",
+    "$152",
+    "$152",
+    "$96",
+    "$9",
+    "$9",
+    "-$31"
+   ],
+   "say": [
+    "it was / 40% off|bag",
+    "so i / saved $40",
+    "so i / made $40",
+    "so dinner / is free|pizza",
+    "so i can / get the boots|boot",
+    "so i'm / basically rich"
+   ],
+   "punch": "card / declined"
+  },
+  {
+   "gauge": "texts to him",
+   "values": [
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "4",
+    "9",
+    "10"
+   ],
+   "say": [
+    "my advice / to her:",
+    "block him",
+    "delete / the photos",
+    "have some / dignity",
+    "what i did:",
+    "liked his / mom's post"
+   ],
+   "punch": "she liked / mine back"
+  }
+ ],
+ "date": [
+  {
+   "gauge": "his place",
+   "values": [
+    "14 min",
+    "14 min",
+    "11 min",
+    "9 min",
+    "6 min",
+    "4 min",
+    "1 min",
+    "0 min"
+   ],
+   "say": [
+    "not going / to his place",
+    "just getting / some air",
+    "past my gym",
+    "past his gym",
+    "past our / taco place",
+    "wow. / parking"
+   ],
+   "punch": "hiiiii"
+  },
+  {
+   "gauge": "months of this",
+   "values": [
+    "0",
+    "1",
+    "3",
+    "5",
+    "8",
+    "11",
+    "14",
+    "14"
+   ],
+   "say": [
+    "we're / not dating",
+    "he met / my mom",
+    "he has / a drawer",
+    "my dog / prefers him",
+    "we share / a phone plan",
+    "just seeing / where it goes"
+   ],
+   "punch": "we have / a lease"
+  },
+  {
+   "gauge": "hours since “wyd”",
+   "values": [
+    "1",
+    "3",
+    "9",
+    "21",
+    "30",
+    "44",
+    "51",
+    "52"
+   ],
+   "say": [
+    "he's just / bad at texting",
+    "he posted / 4 stories",
+    "he liked / her photo",
+    "he answered / the group chat",
+    "he reviewed / a blender",
+    "so he can / type"
+   ],
+   "punch": "bad at / texting me"
+  },
+  {
+   "gauge": "red flags",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "11",
+    "0"
+   ],
+   "say": [
+    "no / bed frame|flag",
+    "“my ex / is crazy”|flag",
+    "so are / all of them|flag",
+    "he's / between jobs|flag",
+    "and between / apartments|flag",
+    "he does / improv|flag"
+   ],
+   "punch": "he's 6'3"
+  },
+  {
+   "gauge": "last times",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "say": [
+    "last time / was the / last time",
+    "ok that was / the last time",
+    "birthdays / don't count",
+    "it was / raining",
+    "he made / soup",
+    "never / again"
+   ],
+   "punch": "see you / thursday"
+  }
+ ],
+ "him": [
+  {
+   "gauge": "chill",
+   "values": [
+    "100%",
+    "80%",
+    "60%",
+    "45%",
+    "30%",
+    "15%",
+    "5%",
+    "0%"
+   ],
+   "say": [
+    "she's / looking",
+    "be normal",
+    "one hand / in pocket",
+    "nod at / something",
+    "not the dog",
+    "kickflip?"
+   ],
+   "punch": "she was on / her phone"
+  },
+  {
+   "gauge": "try",
+   "values": [
+    "1",
+    "1",
+    "9",
+    "24",
+    "61",
+    "88",
+    "117",
+    "214"
+   ],
+   "say": [
+    "one more / then we go",
+    "that one / didn't count",
+    "ok actual / last one",
+    "the sun / went down",
+    "i felt / that one",
+    "my mom's / calling"
+   ],
+   "punch": "we live / here now"
+  },
+  {
+   "gauge": "times i almost said it",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "6"
+   ],
+   "say": [
+    "you / eat yet?",
+    "text me when / you're home",
+    "i put air / in your tires",
+    "my mom / says hi",
+    "this is a / good song",
+    "i love"
+   ],
+   "punch": "this song"
+  },
+  {
+   "gauge": "pain",
+   "values": [
+    "0/10",
+    "1/10",
+    "3/10",
+    "5/10",
+    "7/10",
+    "8/10",
+    "9/10",
+    "10/10"
+   ],
+   "say": [
+    "i'm good",
+    "all good",
+    "it always / bent that way",
+    "can't feel it / so that's good",
+    "don't call / my mom",
+    "i'm good"
+   ],
+   "punch": "call / my mom"
+  }
+ ],
+ "college": [
+  {
+   "gauge": "it's",
+   "values": [
+    "7:00 pm",
+    "7:00 pm",
+    "8:10 pm",
+    "9:30 pm",
+    "10:45 pm",
+    "11:20 pm",
+    "11:51 pm",
+    "11:58 pm",
+    "12:00 am"
+   ],
+   "say": [
+    "it's due / at 11:59",
+    "so much time",
+    "food first|pizza",
+    "tiny nap|pillow",
+    "clean my / whole room",
+    "learn / guitar|guitar",
+    "title page|book"
+   ],
+   "punch": "dear / professor"
+  },
+  {
+   "gauge": "people working",
+   "values": [
+    "5",
+    "5",
+    "4",
+    "3",
+    "2",
+    "1",
+    "1",
+    "1"
+   ],
+   "say": [
+    "group / project!",
+    "one made / the doc",
+    "one picked / a font",
+    "one said / “looks good”",
+    "one is / on a boat",
+    "i did it / at 4am|coffee"
+   ],
+   "punch": "boat guy / got an A"
+  },
+  {
+   "gauge": "plates",
+   "values": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "9",
+    "9"
+   ],
+   "say": [
+    "just / a salad|plate",
+    "and fries|fries",
+    "and pizza|pizza",
+    "and the / other pizza|pizza",
+    "cereal / for dessert|bowl",
+    "cookies for / my pocket|cookie"
+   ],
+   "punch": "i took out / a loan / for this"
+  },
+  {
+   "gauge": "it's",
+   "values": [
+    "10:02 pm",
+    "10:02 pm",
+    "10:31 pm",
+    "11:47 pm",
+    "1:15 am",
+    "2:20 am",
+    "3:38 am",
+    "8:56 am"
+   ],
+   "say": [
+    "early night|pillow",
+    "one video",
+    "do fish / sleep",
+    "do they / get tired",
+    "my ex's / cousin's / wedding",
+    "is soup / a drink|bowl"
+   ],
+   "punch": "class / in 4 min"
+  },
+  {
+   "gauge": "day",
+   "values": [
+    "1",
+    "1",
+    "9",
+    "31",
+    "58",
+    "80",
+    "94",
+    "112"
+   ],
+   "say": [
+    "my roommate's / boyfriend / is visiting",
+    "he has / a towel",
+    "he has / a shelf|book",
+    "he gets / mail",
+    "he told me to / keep it down",
+    "he's on / the chore chart"
+   ],
+   "punch": "he's / the RA now"
+  }
+ ]
+}

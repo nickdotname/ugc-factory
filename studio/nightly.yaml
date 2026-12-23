@@ -1293,6 +1293,36 @@ targets:
     per_night: 1
     join: 20
     trial_share: 0.5
+  # 2026-12-22: a sentence you ride through (studio/ride_video.py, bank studio/notes/ride.json). Paused until Dylan has seen the
+  # samples. When he says yes: un-pause and take the slot from the cards (notes_<page>), never more posts a day.
+  - campaign: notes_her
+    style: ride_her
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 16
+    trial_share: 0.5
+  - campaign: notes_him
+    style: ride_him
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 16
+    trial_share: 0.5
+  - campaign: notes_date
+    style: ride_date
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 16
+    trial_share: 0.5
+  - campaign: notes_college
+    style: ride_college
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 16
+    trial_share: 0.5
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)

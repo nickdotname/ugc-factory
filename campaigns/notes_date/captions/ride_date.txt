@@ -1,0 +1,16 @@
+# Style ride_date (studio/ride_video.py). The caption opens on the ride's first line (src/cli.py TEXT_CARD_STYLES);
+# this is the rest: the song credit and real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #situationship #relatable
+
+---
+🎧 {name} – @close__quarters #datinghumor #relatable
+
+---
+🎧 {name} – @close__quarters #situationship #talkingstage
+
+---
+🎧 {name} – @close__quarters #relatable #animation #situationship
+
+---
+🎧 {name} – @close__quarters #datinghumor #situationship #3danimation

@@ -1,0 +1,16 @@
+# Style ride_college (studio/ride_video.py). The caption opens on the ride's first line (src/cli.py TEXT_CARD_STYLES);
+# this is the rest: the song credit and real hashtags. No asks.
+---
+🎧 {name} – @close__quarters #collegelife #relatable
+
+---
+🎧 {name} – @close__quarters #collegehumor #dormlife
+
+---
+🎧 {name} – @close__quarters #studentlife #relatable
+
+---
+🎧 {name} – @close__quarters #collegelife #animation
+
+---
+🎧 {name} – @close__quarters #dormlife #relatable #3danimation

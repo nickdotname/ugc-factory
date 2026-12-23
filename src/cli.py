@@ -3411,7 +3411,7 @@ def _disclosed(text: str | None) -> str | None:
 #: premise (lowpoly: studio/town_video.py, 2026-12-01), which then opens the post's caption.
 TEXT_CARD_STYLES = frozenset({"notes", "notes_her", "notes_him", "notes_date", "notes_college", "lowpoly",
                               "punch_her", "punch_him", "punch_date", "punch_college", "sign_her", "sign_him", "sign_date", "sign_college",
-                              "unsent_her", "unsent_him", "unsent_date", "unsent_college", "edit_her", "edit_him", "edit_date", "edit_college"})   # punch_*: the setup the sung line answers (studio/punchline_video.py)
+                              "unsent_her", "unsent_him", "unsent_date", "unsent_college", "edit_her", "edit_him", "edit_date", "edit_college", "ride_her", "ride_him", "ride_date", "ride_college"})   # ride_*: the first line of the ride; punch_*: the setup the sung line answers (studio/punchline_video.py)
 
 
 def _clip_cards(config: CampaignConfig) -> dict[str, dict[str, str]]:
