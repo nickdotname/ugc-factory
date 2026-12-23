@@ -170,7 +170,7 @@ class Fires:
     def __init__(s, spots, size=1.0, light=0, h=1.7, col='#ff8a2a'):
         b = Geo(); b.add(lathe(smooth([(.0, h - .30), (.32, h - .24), (.50, h), (.54, h + .04), (.46, h + .02), (0, h - .06)], 4), 32), 'bronze', '#c98b3e')
         for a in (0, TAU / 3, 2 * TAU / 3): b.add(tube(smooth([(.30 * math.cos(a), .30 * math.sin(a), h - .2), (.24 * math.cos(a), .24 * math.sin(a), h * .5), (.52 * math.cos(a), .52 * math.sin(a), 0)], 5), .05, 8), 'bronze', '#a8702e')
-        f = Geo(); f.add(lathe(smooth([(0, -.05), (.36, .08), (.30, .42), (.12, .80), (0, 1.12)], 5), 20), 'glow:flame:2.6', col); f.add(lathe(smooth([(0, 0), (.20, .08), (.15, .32), (0, .66)], 5), 16), 'glow:flamecore:5', '#ffe08a'); me, fm = b.mesh('bowl'), f.mesh('flame'); s.p = []
+        f = Geo(); f.add(lathe(smooth([(0, -.05), (.36, .08), (.30, .42), (.12, .80), (0, 1.12)], 5), 20), 'glow:flame:1.3', col); f.add(lathe(smooth([(0, 0), (.20, .08), (.15, .32), (0, .66)], 5), 16), 'glow:flamecore:2.2', '#ffc95a'); me, fm = b.mesh('bowl'), f.mesh('flame'); s.p = []
         for i, q in enumerate(spots):
             o = put(me); at(o, T(*q) @ S(size)); fl = [put(fm) for _ in range(3)]; l = lamp('POINT', (q[0], q[1], q[2] + (h + .7) * size), (0, 0, 0), '#ff9a48', light, .35) if light else None; s.p.append((q, fl, l, i)); 
         s.size, s.h, s.light = size, h, light

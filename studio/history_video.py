@@ -6,7 +6,7 @@
     python studio/history_video.py SONG_DIR SEED X --draw DIR PART PARTS         that part of the frames -> DIR/f/00000.jpg
     python studio/history_video.py SONG_DIR SEED OUT.mp4 --join DIR              frames + sound -> the film
     python studio/history_video.py SONG_DIR SEED SHEET.jpg --frames 1.0,4.2      stills (no voice needed), or --frames auto
-    CQ_KNOBS='{"story":"troy"}' forces the story. CQ_HISTORY_SCALE (.6 = 648 x 1152), CQ_HISTORY_SPP.
+    CQ_KNOBS='{"story":"troy"}' forces the story. CQ_HISTORY_SCALE (.5 = 540 x 960), CQ_HISTORY_SPP.
 
 Why: Dylan, 2026-12-23, on a reel of toy history with house music: "what if town could post some stuff like this too", and
 that some of the page's stories be "very focused on the music ... like it becomes important to the plot". So the song is IN the
@@ -19,7 +19,7 @@ import knobs as K
 import history_stories as H
 
 W, HT, FPS, SR = 1080, 1920, 30, 48000
-SCALE = float(os.environ.get('CQ_HISTORY_SCALE') or .6)
+SCALE = float(os.environ.get('CQ_HISTORY_SCALE') or .5)
 FREE = 'am_puck'                                 # Kokoro, when the paid voice does not come
 DROPS = {'talk': 17.09}                          # the downbeat where the song comes in, measured in its stems (drums and bass +10 dB, nobody sings for 6 s after it)
 QUIET_UNTIL = {'talk': 1.35}                     # the first note

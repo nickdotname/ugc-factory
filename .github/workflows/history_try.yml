@@ -1,6 +1,6 @@
 # Voice, stills or a finished sample of what.if.town's history films (studio/history_video.py), for review. Runs only on pushes to
 # the whatif-history-try branch; the commit message says what: "voice troy", "stills troy 0,1.4,2.9 .4" (or auto), "video troy".
-# A film is about 800 Cycles frames, so `video` splits it over six jobs. Results: branch history-out.
+# A film is about 800 Cycles frames, so `video` splits it over eight jobs. Results: branch history-out.
 name: history-try
 on:
   push:
@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: ${{ fromJSON(needs.ask.outputs.mode == 'video' && '[0,1,2,3,4,5]' || '[0]') }}
+        part: ${{ fromJSON(needs.ask.outputs.mode == 'video' && '[0,1,2,3,4,5,6,7]' || '[0]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -72,7 +72,7 @@ jobs:
         run: |
           mkdir -p out; export CQ_KNOBS='{"story":"${{ needs.ask.outputs.story }}"}'; S=studio/songs/${{ needs.ask.outputs.song }}
           if [ "${{ needs.ask.outputs.mode }}" = stills ]; then CQ_HISTORY_SCALE=${{ needs.ask.outputs.scale }} python studio/history_video.py $S 1 out/${{ needs.ask.outputs.story }}-stills.jpg --frames ${{ needs.ask.outputs.times }} --with plan
-          else python studio/history_video.py $S 1 X --draw plan ${{ matrix.part }} 6 && cp plan/part*.mp4 out/; fi
+          else python studio/history_video.py $S 1 X --draw plan ${{ matrix.part }} 8 && cp plan/part*.mp4 out/; fi
       - uses: actions/upload-artifact@v4
         with: {name: "drawn-${{ matrix.part }}", path: out, retention-days: 3}
   out:

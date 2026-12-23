@@ -212,7 +212,10 @@ def _make(name):
         for e, (p_, c) in zip(el, stops): e.position = p_; e.color = (*c, 1)
         L(math_('MULTIPLY', sep.outputs['Y'], -1.0), rampn.inputs['Fac']); L(rampn.outputs['Color'], b.inputs['Base Color']); put_('Roughness', .12); put_('Coat Weight', 1.0); put_('Coat Roughness', .02)
     elif kind == 'glow':
-        e = N('Emission', Strength=float(name.split(':')[2]) if name.count(':') > 1 else 4.0); L(col, e.inputs['Color']); L(e.outputs[0], nt.nodes['Material Output'].inputs['Surface']); LEVEL[name] = e.inputs['Strength']
+        e = N('Emission', Strength=float(name.split(':')[2]) if name.count(':') > 1 else 4.0)
+        if 'flame' in name or 'torch' in name:       # hotter where you look into it, red at its edge
+            lw = N('LayerWeight', Blend=.45); rp = N('ValToRGB'); el = rp.color_ramp.elements; el[0].color = (1, .62, .14, 1); el[1].color = (.75, .05, .01, 1); el[1].position = .8; L(lw.outputs['Facing'], rp.inputs['Fac']); L(rp.outputs['Color'], e.inputs['Color'])
+        else: L(col, e.inputs['Color']); L(e.outputs[0], nt.nodes['Material Output'].inputs['Surface']); LEVEL[name] = e.inputs['Strength']
     elif kind in ('beam', 'puff'):                   # light you can see through: brighter where you look along more of it, fading with length (loc.z 0..1 is set by beam())
         e = N('Emission', Strength=1.0); L(col, e.inputs['Color']); tr = N('BsdfTransparent'); lw = N('LayerWeight', Blend=.5); face = math_('POWER', math_('SUBTRACT', 1.0, lw.outputs['Facing']), 2.2 if kind == 'beam' else 1.6)
         sep = N('SeparateXYZ'); uv = N('Attribute', _attribute_name='fade'); L(uv.outputs['Vector'], sep.inputs[0]); f = math_('MULTIPLY', face, sep.outputs['X']); lv = N('Value'); lv.outputs[0].default_value = .5; LEVEL[name] = lv.outputs[0]

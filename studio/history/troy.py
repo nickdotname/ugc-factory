@@ -37,7 +37,7 @@ class Hook(Shot):
         if s.talker:
             w = s.said('SPEAKER', 1.3); q = back((s.t - w + .12) / .22) if s.t > w - .12 else 0; o = ease(t / .5)
             L = np.array([-.55, -.30, .60]); L = mix(L, np.array([-.72, -.05, 1.28]), q); Rr = mix(np.array([.50, -.40, .85]), np.array([.72, .05, 1.36]), q); mo = s.talk(.75, .55); mo = (max(mo[0], .9 * q * (s.t < w + .5)), mo[1], .8)
-            s.cap.pose(-.82, -3.75, z=.05 * s.nod(), yaw=.16 - .12 * q, tilt=.05 * math.sin(s.beat * math.pi) - .05 * q, lean=-.06 * q, squash=1 - .05 * s.nod() + .05 * q, hy=mix(.35 * (1 - o), 0, q), hp=-.05 - .10 * q, hr=.06 * math.sin(s.beat * math.pi), L=L, R_=Rr, hl='open', hr_='open' if q > .1 else 'point', look=(.5 * (1 - o), .1), lid=mix(.72, .98, q) * s.blink(.3), low=.25, brow=mix(.35, 1.1, q) + .3 * mo[0], mouth=mo, t=s.t, blow=.35 + .25 * k)
+            s.cap.pose(-.74, -3.75, z=.05 * s.nod(), yaw=.16 - .12 * q, tilt=.05 * math.sin(s.beat * math.pi) - .05 * q, lean=-.06 * q, squash=1 - .05 * s.nod() + .05 * q, hy=mix(.35 * (1 - o), 0, q), hp=-.05 - .10 * q, hr=.06 * math.sin(s.beat * math.pi), L=L, R_=Rr, hl='open', hr_='open' if q > .1 else 'point', look=(.5 * (1 - o), .1), lid=mix(.72, .98, q) * s.blink(.3), low=.25, brow=mix(.35, 1.1, q) + .3 * mo[0], mouth=mo, t=s.t, blow=.35 + .25 * k)
         e = ease(u); s.cam((.42 - .45 * e, -7.75 + .45 * e, 1.12 + .10 * e), (.02, 0, 2.95 + .1 * e), 27, focus=(-.8, -4.2, 1.5) if s.talker else (.6, 1, 2), f=2.6, shake=.5 * k)
 
 
@@ -57,7 +57,7 @@ class Knock(Shot):
         for i, sd in enumerate((-1, 1)): E = T(.62 + sd * .22, .70, 2.92) @ S(.15, .10, .19); lk = math.sin(max(0, u - .68) * 22) * .5; s.ey[i].set(E, (lk * 1.6 - .5, -.6), mix(-.7, .4, op * (0 if .80 < u < .83 else 1)), .9)
         for j, o in enumerate(s.marks): v = j < n * 5; o.hide_render = not v; q, r = divmod(j, 5); at(o, T(-1.55 + (r * .10 if r < 4 else .15) + (q % 3) * .66, .60, 3.75 - (q // 3) * .56) @ R('y', .04 if r < 4 else 1.05) @ S(1, 1, 1 if r < 4 else 1.15))
         ph = (s.t - last) / .4; s.dust.frame([(.55 + .3 * math.cos(q), .5 - ph * .3, 1.55 + .3 * math.sin(q) + ph * .1, .22 * max(0, 1 - ph)) for q in np.linspace(0, TAU, 8, endpoint=False)] if ph < 1 else [])
-        s.cam((.75 - .5 * u, -5.2 + .3 * u, 1.75), (.12, 0, 2.05), 27, focus=(-.7, -.9, 1.5), f=2.8, shake=.8 * hit)
+        s.cam((.70 - .5 * u, -4.55 + .3 * u, 1.72), (.08, 0, 2.02), 26, focus=(-.7, -.9, 1.5), f=2.8, shake=.8 * hit)
 
 
 class Belly(Shot):
@@ -109,7 +109,7 @@ class Cassandra(Shot):
         sky(DUSK, .8, light=.5); lamp('SUN', (-5, -2, 3.2), (0, 0, 1), '#ffb878', 3.6, .04); lamp('AREA', (1.5, -5, 4), (-.6, 0, 1.5), '#ffe0c0', 260, 3); s.rim = lamp('AREA', (3.2, 2.5, 3), (-.8, 0, 1.6), '#4fd0e0', 380, 1.5); g = Geo(); ground().location.z = -5
         for i in range(12): g.add(rbox(.78, .62, .5, .06), 'stone', STONE[i % 4], T(-4.4 + .82 * i, .10 + .62, -.27), jitter=.1); g.add(rbox(.78, .62, .5, .06), 'stone', STONE[(i + 1) % 4], T(-4.1 + .82 * i, -.55, -.27), jitter=.1); g.add(rbox(.8, .7, 3.2, .06), 'stone', STONE[(i + 2) % 4], T(-4.4 + .82 * i, -.2, -2.2), jitter=.1)
         for x in (-3.4, -2.35): column(g, x, .9, 5.4, .30)
-        house(g, -5.5, 14, 4, 4, 3); house(g, -.8, 17, 4, 4, 4.4); house(g, 4, 16, 4, 4, 3.4); tower(g, -8, 15, 1.7, 6, roof=RUST); g.obj('balcony'); s.h = Horse(); s.c = s.c; s.cas = trojan('brown', '#1a0f0a', '#e8dcef', 'long', woman=True, nose=.85); s.cas.cape = Dyn(s._veil, 0, 0); s.cr = Crowd(trojans(), box_spots(60, -8, 8, 5, 13, seed=2, z=-4.95), face=(3, 4)); t = np.linspace(0, TAU, 64); s.rings = [put(m) for m in [Geo().add(tube(np.stack([np.cos(t), np.sin(t), 0 * t], 1), .026, 8, cap=False), 'puff:ring', '#ffd79a').mesh('ring')] * 6]
+        house(g, -5.5, 14, 4, 4, 3); house(g, -.8, 17, 4, 4, 4.4); house(g, 4, 16, 4, 4, 3.4); tower(g, -8, 15, 1.7, 6, roof=RUST); g.obj('balcony'); s.h = Horse(); s.c = s.c; s.cas = trojan('brown', '#1a0f0a', '#e8dcef', 'long', woman=True, nose=.85); s.cas.cape = Dyn(s._veil, 0, 0); s.cr = Crowd(trojans(), box_spots(60, -8, 8, 5, 13, seed=2, z=-4.95), face=(3, 4)); t = np.linspace(0, TAU, 64); s.rings = [put(m) for m in [Geo().add(tube(np.stack([np.cos(t), np.sin(t), 0 * t], 1), .05, 10, cap=False), 'puff:ring', '#ffd79a').mesh('ring')] * 6]
         for o in s.rings: o.visible_shadow = False
         me = s.rings[0].data; a = me.attributes.new('fade', 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', np.ones(len(me.vertices) * 3, 'f4'))
     def _veil(s, t, blow):
@@ -117,7 +117,7 @@ class Cassandra(Shot):
     def frame(s, t, u):
         k = s.k; HM = T(4.35, 4.3, -4.15) @ R('z', .62) @ S(1.28); s.h.frame(HM, k, eyes=.1 + .4 * k); s.cr.frame(s.beat, 1.0); s.rim.data.energy = 160 + 520 * k; sh = .035 * k * math.sin(s.t * 70); y = min(1, s.m * 1.1); w = s.said('HEAR', 1.8); dead = ease((s.t - w) / .3)
         s.cas.pose(-.62, -.62, 0, yaw=.62, tilt=-.10 - .10 * k, lean=.10 - .10 * dead, squash=1 + .03 * y - .03 * k, hy=-.12 - .55 * dead + sh, hp=-.10 * y + .08 * dead, hr=-.12 * k, L=mix(np.array([-.30, -.52, 1.20]), np.array([-.55, -.2, .55]), dead), R_=mix(np.array([.30, -.52, 1.20]), np.array([.55, -.2, .55]), dead), lid=mix(1.0, .42, dead), brow=mix(1.0, -.1, dead), tilt_b=mix(-1, -.2, dead), look=(-.3 * dead, 0), mouth=mix(np.array([.35 + .65 * y, .40, -.7]), np.array([.0, .45, -.45]), dead), t=s.t); s.cas.cape.set(s.t, .55 + .45 * k); at(s.cas.cape.o, s.cas.B)
-        level('puff:ring', 1.1)
+        level('puff:ring', .38)
         for j, o in enumerate(s.rings): q = ((s.beat + j) % 3) / 3; at(o, HM @ T(-3.2 - 3.4 * q, 0, 4.42) @ R('y', math.pi / 2) @ S(1.0 + .9 * q)); o.hide_render = q > .93 or j > 2
         e = ease(u); s.cam((-.05 + .2 * e, -4.9 + .5 * e, 1.55), (.10, 0, 1.62), 27, focus=(-.5, -1.1, 1.5), f=2.0, shake=1.3 * k)
 
@@ -132,7 +132,7 @@ class Midnight(Shot):
         c = s.z - .62; o = ease((s.t - c) / .55); crack = max(0, s.t - c); s.h.frame(T(0, 4.6, 0), 0, hatch=.42 * o, eyes=.02 + .5 * (1 if s.t > c + .3 else 0)); s.in_.data.energy = 900 * o; level('beam:hatch', 1.0 * o); level('glow:inside:1', .1 + 9 * o); at(s.beam, T(0, 4.6, 3.35) @ R('x', math.pi) @ S(1, .5, 1)); at(s.rope, T(-.6, 4.5, 3.3) @ S(1, 1, max(.01, ease((s.t - c - .1) / .3)))); br = .025 * math.sin(s.t * 2.6)
         s.s[0].pose(-.78, -.6, -.28, yaw=.4, tilt=-.22, lean=-.20, squash=1 + br, hr=-.42, hp=-.18, lid=0, mouth=(.35 + .3 * math.sin(s.t * 2.6), .35, .1), brow=.2, L=(-.4, -.3, .45), R_=(.35, -.42, .50)); s.s[1].pose(.62, -.25, -.30, yaw=-.35, tilt=.30, squash=1 - br, hr=.50, hp=.05, lid=0, mouth=(0, .4, .5), brow=.1, L=(-.35, -.4, .5), R_=(.4, -.3, .45)); s.s[2].pose(1.95, .9, -.25, yaw=-.6, tilt=.2, hr=.3, hp=-.2, lid=0, mouth=(.4 - .3 * math.sin(s.t * 2.6), .3, 0), L=(-.4, -.3, .5), R_=(.4, -.3, .5))
         for j, q in enumerate(s.z_): v = (s.t * .55 + j / 3) % 1; at(q, T(-1.2 + .35 * math.sin(v * 5) - .3 * v, -.9, 1.55 + 1.3 * v) @ S(.4 + .9 * v)); q.hide_render = v > .9
-        e = ease(u); s.cam((.1, -4.9 + .8 * e, 1.0), (0, 1.5, 2.15), 26, focus=mix(np.array([-.3, -1.0, 1.2]), np.array([0, 4.0, 3.2]), ease((s.t - c + .15) / .35)), f=1.8, shake=.8 * math.exp(-abs(s.t - c) / .08))
+        e = ease(u); s.cam((.1, -4.35 + .7 * e, 1.05), (0, 1.5, 2.35), 26, focus=mix(np.array([-.3, -1.0, 1.2]), np.array([0, 4.0, 3.2]), ease((s.t - c + .15) / .35)), f=1.8, shake=.8 * math.exp(-abs(s.t - c) / .08))
 
 
 class Night(Shot):
@@ -158,19 +158,19 @@ class Jump(Night):
             w.pose(X, Y, max(0, Z), yaw=-.16 * x, lean=-.25 if air else .10, squash=1.10 if air else 1 - .24 * land - .03 * n, tilt=.05 * sd, L=(-.72, -.25, 1.15) if air else (-.52, -.42, .80), R_=(.70, .0, 1.38) if air else (.66, -.10, 1.24 + .08 * math.sin(s.t * 9 + i)), hl='fist', hr_='fist', hp=.10, lid=.72, slant=.95, tilt_b=1.15, brow=-.35, mouth=(roar, .85, -.35), look=(0, -.05), step=.12 if air else 0, t=s.t * 1.5, blow=1.0 if air else .4 * math.exp(-max(0, s.t - b) * 3))
             p = (s.t - b) / .7
             if 0 < p < 1: puffs += [(x + (.5 + 1.1 * p) * math.cos(a), y + (.5 + 1.1 * p) * math.sin(a), .12 + .25 * p, (.20 + .3 * p) * (1 - p)) for a in np.linspace(0, TAU, 8, endpoint=False)]
-        s.dust.frame(puffs[:40]); e = ease(u); hit = max([math.exp(-(s.t - b) / .09) for b in s.bs if b <= s.t] or [0]); s.cam((.1 - .5 * e, -5.75 + .6 * e, 1.0), (0, 0, 2.05 - .2 * e), 25, focus=(0, -1.7, 1.5), f=2.8, shake=1.0 * k + 1.8 * hit)
+        s.dust.frame(puffs[:40]); e = ease(u); hit = max([math.exp(-(s.t - b) / .09) for b in s.bs if b <= s.t] or [0]); s.cam((.1 - .4 * e, -5.0 + .45 * e, 1.30), (0, 0, 2.15 - .12 * e), 25, focus=(0, -1.7, 1.5), f=2.8, shake=1.0 * k + 1.8 * hit)
 
 
 class Yell(Night):
     """Troy is awake. Troy would like one more."""
     def build(s):
-        s.city(False); s.key = lamp('AREA', (2.5, -5, 4.5), (0, 0, 1.4), '#ffd8b0', 900, 3); lamp('AREA', (-4, -3, 2.5), (0, 0, 1.4), '#4fd0e0', 300, 2); s.back = lamp('AREA', (0, 6, 6), (0, 0, 1.5), '#ffb060', 500, 4); s.w = [trojan('deep', '#170d09', OCHRE, 'curls', bearded=True, phones=True), trojan('olive', '#3a1c10', '#8e2f3a', 'braid', woman=True), trojan('fair', '#6b3f1c', RUST, 'curls'), trojan('dark', '#120a08', '#e0b050', 'braid', woman=True, phones=True), trojan('tan', '#9a9088', '#c9582e', 'curls', bearded=True)]; s.at_ = [(0, -1.6), (-1.30, -.9), (1.35, -.95), (-2.4, .2), (2.5, .1)]; s.cr = Crowd(trojans(), box_spots(90, -8, 8, 1.2, 11, seed=12), face=(0, -30)); s.beams = Beams([(-5, 12, .2), (-1.8, 12.5, .2), (1.8, 12.5, .2), (5, 12, .2)], ['#ffb45a', '#5fe0ee'], 26, 2.2); t = Geo(); t.add(tube([[0, 0, -.25], [0, 0, .42]], .05, 10), 'wood', '#8a5428'); t.add(lathe(smooth([(.05, .38), (.12, .48), (.11, .56), (0, .55)], 4), 16), 'bronze', BRONZE); t.add(lathe(smooth([(0, .5), (.12, .62), (.09, .82), (0, 1.05)], 5), 16), 'glow:torch:2.5', '#ff9a3a'); s.w[1].hold('R', t); s.w[2].hold('R', t); s.w[3].hold('L', t); s.conf = Confetti(320, ((-5, 5), (-3, 8), (0, 8)))
+        s.city(False); s.key = lamp('AREA', (2.5, -5, 4.5), (0, 0, 1.4), '#ffd8b0', 900, 3); lamp('AREA', (-4, -3, 2.5), (0, 0, 1.4), '#4fd0e0', 300, 2); s.back = lamp('AREA', (0, 6, 6), (0, 0, 1.5), '#ffb060', 500, 4); s.w = [trojan('deep', '#170d09', OCHRE, 'curls', bearded=True, phones=True), trojan('olive', '#3a1c10', '#8e2f3a', 'braid', woman=True), trojan('fair', '#6b3f1c', RUST, 'curls'), trojan('dark', '#120a08', '#e0b050', 'braid', woman=True, phones=True), trojan('tan', '#9a9088', '#c9582e', 'curls', bearded=True)]; s.at_ = [(0, -1.6), (-1.30, -.9), (1.35, -.95), (-2.4, .2), (2.5, .1)]; s.cr = Crowd(trojans(), box_spots(90, -8, 8, 1.2, 11, seed=12), face=(0, -30)); s.beams = Beams([(-5, 12, .2), (-1.8, 12.5, .2), (1.8, 12.5, .2), (5, 12, .2)], ['#ffb45a', '#5fe0ee'], 26, 2.2); t = Geo(); t.add(tube([[0, 0, -.25], [0, 0, .42]], .05, 10), 'wood', '#8a5428'); t.add(lathe(smooth([(.05, .38), (.12, .48), (.11, .56), (0, .55)], 4), 16), 'bronze', BRONZE); t.add(lathe(smooth([(0, .5), (.12, .62), (.09, .82), (0, 1.05)], 5), 16), 'glow:torch:1.5', '#ff9a3a'); s.w[1].hold('R', t); s.w[2].hold('R', t); s.w[3].hold('L', t); s.conf = Confetti(320, ((-5, 5), (-3, 8), (0, 8)))
     def frame(s, t, u):
-        k = s.k; s.beams.frame(s.beat, k, 1.1, .45); s.fires.frame(s.t, k); s.cr.frame(s.beat, 1.15); s.conf.frame(s.t); level('glow:torch:2.5', 1.8 + 1.8 * k); y = min(1, s.m * 1.2)
+        k = s.k; s.beams.frame(s.beat, k, 1.1, .45); s.fires.frame(s.t, k); s.cr.frame(s.beat, 1.15); s.conf.frame(s.t); level('glow:torch:1.5', 1.0 + 1.0 * k); y = min(1, s.m * 1.2)
         for i, w in enumerate(s.w):
             x, yy = s.at_[i]; n = s.nod(1, .03 * i); hop = .22 * abs(math.sin(math.pi * (s.beat + .03 * i))) ** .8; sw = math.sin(s.beat * math.pi + i); up = 1.32 + .06 * n; one = i == 0
             w.pose(x, yy, hop, yaw=-.12 * x, tilt=.09 * sw, squash=1 - .10 * n, hp=-.14, hr=.12 * sw, L=(-.62, -.10, up), R_=(.55, -.22, 1.40) if one else (.60 + .1 * sw, -.10, up), hr_='point' if one else ('fist' if i in (1, 2) else 'open'), hl='fist' if i == 3 else 'open', lid=(.85, .6, .9, .55, .7)[i], low=.6, brow=.9, mouth=(.45 + .5 * max(y, .5 * n), .95, .95), look=(0, .05), roll=(0, 0))
-        e = ease(u); s.cam((.5 - .7 * e, -5.35 + .4 * e, 1.2), (0, 0, 1.95), 26, focus=(0, -1.8, 1.6), f=2.4, roll=.03 * math.sin(s.beat * math.pi), shake=.8 * k)
+        e = ease(u); s.cam((.45 - .6 * e, -4.75 + .35 * e, 1.40), (0, 0, 2.02), 25, focus=(0, -1.8, 1.6), f=2.4, roll=.03 * math.sin(s.beat * math.pi), shake=.8 * k)
 
 
 class Relent(Night):
@@ -201,7 +201,7 @@ class Party(Night):
 class Band(Night):
     """Helen."""
     def build(s):
-        s.city(False); lamp('AREA', (-2.6, -4.6, 4.2), (0, 0, 1.6), '#ffe0c0', 700, 2.4); s.rim = lamp('AREA', (0, 5, 5), (0, 0, 1.6), '#5fe0ee', 500, 3); s.side = lamp('AREA', (4, -1, 2.4), (0, 0, 1.6), '#ff9a4a', 260, 1.5); s.h = Horse(); g = Geo(); planks(g, (-6, 0, -.08), (6, 0, -.08), .5, 14, .16, (0, 1, 0), '#8a5428'); g.obj('floor'); s.hel = trojan('olive', '#7a3216', '#f2ead8', 'braid', woman=True, phones=True, eye='#3f6b52', nose=.85); s.dy, s.ni = dylan(), nick(); st = Geo().add(tube([[0, 0, -.1], [0, 0, .62]], .024, 8), 'wood', '#e0b070'); st.add(ball(.05, 10, 8), 'wood', '#f0d0a0', T(0, 0, .63)); s.hel.hold('L', st, R('x', .6)); s.hel.hold('R', st, R('x', .6)); s.dy.wear(lyre(), 'body', T(-.05, -.46, .66) @ R('y', 1.02) @ T(0, 0, -.12) @ S(.78)); s.ni.wear(lyre('#3f78c8'), 'body', T(.05, -.46, .66) @ R('y', -1.02) @ T(0, 0, -.12) @ S(.78)); s.kit = drumkit().obj('kit'); s.beams = Beams([(-4, 9, .2), (-1.4, 10, .2), (1.4, 10, .2), (4, 9, .2)], ['#ffb45a', '#5fe0ee'], 26, 2.2); s.conf = Confetti(320, ((-4, 4), (-4, 6), (0, 6))); s.cr = Crowd(trojans(), box_spots(5, -2.4, 2.4, -3.1, -2.6, seed=8, gap=.95, z=-1.72), face=(0, 0))
+        s.city(False); lamp('AREA', (-2.6, -4.6, 4.2), (0, 0, 1.6), '#ffe0c0', 700, 2.4); s.rim = lamp('AREA', (0, 5, 5), (0, 0, 1.6), '#5fe0ee', 500, 3); s.side = lamp('AREA', (4, -1, 2.4), (0, 0, 1.6), '#ff9a4a', 260, 1.5); s.h = Horse(); g = Geo(); planks(g, (-6, 0, -.08), (6, 0, -.08), .5, 14, .16, (0, 1, 0), '#8a5428'); g.obj('floor'); s.hel = trojan('olive', '#7a3216', '#f2ead8', 'braid', woman=True, phones=True, eye='#3f6b52', nose=.85); s.dy, s.ni = dylan(), nick(); st = Geo().add(tube([[0, 0, -.1], [0, 0, .62]], .024, 8), 'wood', '#e0b070'); st.add(ball(.05, 10, 8), 'wood', '#f0d0a0', T(0, 0, .63)); s.hel.hold('L', st, R('x', .6)); s.hel.hold('R', st, R('x', .6)); s.dy.wear(lyre(), 'body', T(-.05, -.46, .66) @ R('y', 1.02) @ T(0, 0, -.12) @ S(.78)); s.ni.wear(lyre('#3f78c8'), 'body', T(.05, -.46, .66) @ R('y', -1.02) @ T(0, 0, -.12) @ S(.78)); s.kit = drumkit().obj('kit'); s.beams = Beams([(-4, 9, .2), (-1.4, 10, .2), (1.4, 10, .2), (4, 9, .2)], ['#ffb45a', '#5fe0ee'], 26, 2.2); s.conf = Confetti(320, ((-4, 4), (-4, 6), (0, 6))); s.cr = Crowd(trojans(), box_spots(5, -2.4, 2.4, -3.1, -2.6, seed=8, gap=.95, z=-1.95), face=(0, 0))
     def frame(s, t, u):
         k = s.k; n = s.nod(); sw = math.sin(s.beat * math.pi); a = s.beat * TAU; s.h.frame(T(3.3, 5.6, 0) @ R('z', .55) @ S(1.05), k, hatch=1, eyes=.6 + .4 * k); s.beams.frame(s.beat, k, 1.1, .45); s.conf.frame(s.t); s.fires.frame(s.t, k); s.rim.data.energy = 260 + 520 * k; at(s.kit, T(0, -.35, 0) @ S(.80)); s.cr.frame(s.beat, 1.0)
         w = s.said('BAND', .9); q = ease((s.t - w + .1) / .2); s.hel.pose(0, .55, .55, squash=1 - .06 * n, tilt=.08 * sw, hy=.12 * sw, hp=.02 - .05 * q, hr=.16 * sw, L=(-.62, -.42, 1.0 + .36 * max(0, math.sin(a))), R_=mix(np.array([.62, -.42, 1.0 + .36 * max(0, -math.sin(a))]), np.array([.55, -.15, 1.42]), q), hl='fist', hr_='fist', lid=mix(.72, .58, q), low=.5 + .3 * q, brow=.4 + .3 * q, mouth=(.15 + .45 * q, .85, 1.0), look=(0, 0))
@@ -221,9 +221,14 @@ class Morning(Shot):
 
 class Bigger(Hook):
     """The first picture again, with more horse in it."""
-    big = 1.55; talker = False
+    big = 1.75; talker = False
     def light(s): sky(DUSK, 1.0, light=.75); lamp('SUN', (-6, -3.2, 4), (0, 0, 1.5), '#ffbf78', 4.6, .03); lamp('AREA', (6, -6, 5), (0, 0, 3), '#5fc0d8', 520, 5)
-    def horse(s): return T(1.35 + .5, 4.5 + 1.6 * (1 - ease(s.u * 1.6)) - .2, 0) @ R('z', .55)
+    def horse(s): return T(2.6, 6.2 + 1.2 * (1 - ease(s.u * 1.6)), 0) @ R('z', .55)
+
+
+def _loom(s, t, u):
+    Hook.frame(s, t, u); e = ease(u * 1.15); s.cam((.1, -7.6, 1.05), (.35 - .2 * e, 0, 2.6 + 3.0 * e), 26, focus=(1, 3, 5), f=4.0, shake=1.6 * s.k)
+Bigger.frame = _loom
 
 
 half = lambda name, word, d=-.05: (lambda p, b: round((cues.said(p, name, word, (b['t1'] - b['t0']) / 2) + d) / (p['per'] / 2)) * p['per'] / 2)
