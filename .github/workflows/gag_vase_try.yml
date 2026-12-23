@@ -1,0 +1,29 @@
+# One sample render of the `vase` gag verse. Runs only on pushes to gag-vase-try; the film goes to gag-vase-out.
+name: gag-vase-try
+on:
+  push:
+    branches: [gag-vase-try]
+permissions:
+  contents: write
+concurrency: {group: gag-vase-try, cancel-in-progress: false}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libcairo2 libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - run: |
+          mkdir -p out; export CQ_GAG_VERSE=vase; nproc | tee out/time.txt
+          s=$(date +%s); python studio/gags_video.py studio/songs/suspended 1 out/vase.mp4 2>&1 | tail -20 | tee -a out/time.txt; echo "render $(( $(date +%s) - s )) s" | tee -a out/time.txt
+          ls -la out; test -s out/vase.mp4
+      - if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          u="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch gag-vase-out "$u" o || { mkdir o && cd o && git init -q -b gag-vase-out && git remote add origin "$u" && cd ..; }
+          cp out/* o/ && cd o && git add -A && git commit -qm "vase sample ${{ github.sha }}" && git push -q origin gag-vase-out
