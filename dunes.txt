@@ -4,4 +4,4 @@
 270 / 445
 360 / 445
 done out/dunes.mp4 {'scene': 'dunes', 'sand': 'apricot'}
-dunes exit 0 736 s 4 cpus
+dunes exit 0 943 s 4 cpus
