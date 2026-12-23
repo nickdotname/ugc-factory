@@ -42,7 +42,7 @@ def head(g, t, kind='flat', o=0., look=(0, 0), brow=0., lid=0., skin=SKIN, fill=
     """Dylan's head, chin at y 190, about 520 across the hair. fill: (colour, 0..1) climbs the face from the chin. mouse 0..1 grows ears, nose, whiskers."""
     if mouse > 0:
         for d in (-1, 1):
-            with g.at(d * 186, -210, d * 14 + 7 * math.sin(t * 13 + d), back(mouse, 3)): g.pane(ell(0, 0, 118), (150, 116, 104), 90, 11, 5); g.pane(ell(0, 10, 74), ROSE, None, 7, 6)
+            with g.at(d * 222, -196, d * 14 + 7 * math.sin(t * 13 + d), back(mouse, 3)): g.pane(ell(0, 0, 118), (150, 116, 104), 90, 11, 5); g.pane(ell(0, 10, 74), ROSE, None, 7, 6)
     curls(g, t)
     for d in (-1, 1): g.pane(ell(d * 146, 14, 28, 40), skin, None, 8, 2)
     f = face_pts() * (1 + .16 * cheeks, 1); g.pane(f, skin, None, 10, 8, .04)

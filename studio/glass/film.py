@@ -54,11 +54,14 @@ def s_boulder(g, t):
     if dk > 0:
         for i in range(9): g.pane(star(90 + (i * 263) % 860, 250 + (i * 171) % 520, 34 * back(clamp(dk * 1.6 - i * .06)) * (1 + .15 * math.sin(t * 12 + i)) + .1, 4, .34), CREAM, None, 6, i)
         g.pane(smooth([(236, 560 - 120 * dk), (330, 640 - 120 * dk), (300, 760 - 120 * dk), (180, 780 - 120 * dk), (262, 690 - 120 * dk)], 7), CREAM, 80, 9, 4)
+    for i in range(3):                                              # clouds in a hurry
+        x = (i * 430 + t * 210) % 1400 - 200; y = 250 + i * 118
+        for a, q in ((-74, 46), (74, 42), (0, 68)): g.pane(ell(x + a, y - (12 if a == 0 else 0), q, q * .72, 20), mix(CREAM, COBALT, .6 * dk), None, 8, i * 3 + q, .1)
     sl = lambda x: 900 + .52 * x                                    # the hill, down to the right
     g.pane([(-20, sl(-20)), (1020, sl(1020)), (1020, 1520), (-20, 1520)], lambda x, y, k: mix(mix(EMER, LIME, .5 * h1(k[0], k[1])), NAVY, .55 * dk), 100, 12, 6, .3)
     for i in range(9): x = (i * 131 + 40) % 1000; g.pane([(x - 16, sl(x) + 6), (x + 6 * math.sin(t * 7 + i), sl(x) - 52), (x + 18, sl(x) + 10)], LIME, None, 7, i)
     border(g, 'arch', (EMER, GOLD, COBALT, GOLD))
-    up = ss(1.1, 2.3, t); r = lerp(205, 262, back(clamp((t - b + .06) / .16))) if t > b - .06 else 205; dn = clamp((t - b - .28) / (n + .28 - b - .28)); bx = 400 - 90 * up + 1180 * dn ** 1.7; by = sl(bx) - r * .90 - 26; rot = -46 * up + dn ** 1.7 * 430
+    up = ss(1.1, 2.3, t) - .16 * math.sin(t * 11) * (t < b); r = lerp(205, 262, back(clamp((t - b + .06) / .16))) if t > b - .06 else 205; dn = clamp((t - b - .28) / (n + .28 - b - .28)); bx = 470 - 165 * up + 1180 * dn ** 1.7; by = sl(bx) - r * .90 - 26; rot = -46 * up + dn ** 1.7 * 430
     flat_ = clamp((bx - 520) / 90); fx = bx + r + 74 if flat_ <= 0 else 690.
     if flat_ < 1:
         with g.at(fx, sl(fx) - 196 + 14 * abs(math.sin(t * 13)) * (1 - roll), 6, .66): C.body(g, t, t * 17 * (1 if t < b else -1.4))
@@ -92,11 +95,11 @@ def s_pizza(g, t):
     pf = clamp(sum(t > q + .16 for q in times) / 7) * (1 - ss(e + .25, e + .5, t))
     if t > e - .06:                                                # the last eighth is an eighth
         u = back(clamp((t - e + .06) / .18), 2.4); wob = 6 * math.sin(t * 7)
-        with g.at(600, 590, wob - 14 * (1 - u), .3 + .9 * u):
+        with g.at(610, 560, wob - 14 * (1 - u), .3 + .7 * u):
             g.pane(limb([(0, 330), (0, 120), (0, -190)], 40), RUBY, 70, 11, 4); g.pane(ell(-72, 338, 98, 70, 30, -.35), RUBY, 70, 12, 3)
             with g.at(6, -190, 64): slice_(g, -TAU / 16, TAU / 8, 7, t, 60, 400)
     with g.at(500 - 175 * ss(e - .1, e + .1, t), cy + 10, 5 * math.sin(t * 6), .60 + .02 * chew): C.head(g, t, 'yell' if chew > .3 and t < e else 'chew', max(chew, .4 * SUNG(t)), (.6 * math.cos(turn), .5 * math.sin(turn)) if t < e else (.9, -.4), 0, 0, cheeks=pf)
-    g.word('GONNA', 500, 440, 140, at('GONNA'), CREAM, out=at('OFF') - .2); g.word('FINISH', 500, 1160, 165, at('FINISH'), CREAM, out=at('OFF') - .02); g.line([w('OFF'), w('AN')], 500, 440, 150, CREAM, out=e + .16); g.word('EIGHTH', 500, 1170, fit('EIGHTH', 700), e, CREAM)
+    g.word('GONNA', 500, 440, 140, at('GONNA'), CREAM, out=at('OFF') - .2); g.word('FINISH', 500, 1160, 165, at('FINISH'), CREAM, out=at('OFF') - .02); g.line([w('OFF'), w('AN')], 500, 440, 150, CREAM, out=e - .02); g.word('EIGHTH', 500, 1185, fit('EIGHTH', 660), e, CREAM)
 def slice_(g, a, da, i, t, r0=120, r1=440):
     p = wedge(0, 0, r0, r1 * .9, a, a + da, 8); g.pane(p, lambda x, y, k: mix(GOLD, ORANGE, .5 * h1(k[0], k[1], i)), 88, 11, 5 + i, .12)
     for k in range(3): g.pane(wedge(0, 0, r1 * .88, r1, a + da * k / 3, a + da * (k + 1) / 3, 5), (196, 104, 36), None, 10, k + i, .25)
@@ -180,7 +183,7 @@ def s_cookie(g, t):
         for s in (-1, 1): C.arm(g, (500 + s * 290, 1300), (500 + s * 420, 1180), (500 + s * 318 * cr, 930), -s * 58, 70, 1.05)
     for q in (c_ + .04, gi + .04, at('ME') + .02):                  # crumbs
         for i in range(12): v = t - q; a = i * 2.4; X, Y = 500 + 760 * v * math.cos(a), 700 + 760 * v * math.sin(a) + 1500 * v * v; v > 0 and v < .5 and g.pane(ell(X, Y, 20, 16, 7, i), (190, 104, 36), None, 6, i)
-    if t < m - .1: g.word('#$@!', 500, 372, fit('#$@!', 500), f, RUBY, out=gi - .1); g.word('A', 170, 1330, 150, at('A', 2), CREAM, out=gi - .1); g.word('COOKIE', 560, 1330, fit('COOKIE', 600), c_, GOLD, out=gi - .06); g.line([w('GIVE'), w('ME')], 500, 1330, 210, CREAM)
+    if t < m - .1: g.word('#$@!', 500, 372, fit('#$@!', 500), f, RUBY, out=gi - .1); g.word('A', 170, 1330, 150, at('A', 2), CREAM, out=gi - .2); g.word('COOKIE', 560, 1330, fit('COOKIE', 600), c_, GOLD, out=gi - .2); g.line([w('GIVE'), w('ME')], 500, 1330, 210, CREAM)
     if op > 0:
         for i in range(16):
             u = ((t - m) * 1.9 + i / 16 + .3) % 1; a = -math.pi * (.08 + .84 * h1(i, 5)); r = 900 * (1 - u) ** 1.2; X, Y = 500 + r * math.cos(a), 890 + r * 1.1 * math.sin(a); C.cookie(g, X, Y, 92 * (.45 + .55 * (1 - u)), t * 300 + i * 50, (), i, 5)
@@ -190,7 +193,7 @@ def s_cookie(g, t):
 def s_mouse(g, t):
     a, b = at('MICE'), at('MICE', 2); field(g, lambda x, y, k: mix(VIOLET, ROSE if (k[0] + k[1]) % 4 == 0 else PLUM, .5 + .4 * math.sin(t * 8 + x * .01)), 120, 9); g.pane(ell(500, 660, 400, 400, 40), GOLD, 110, 11, 4); g.pane(ell(500, 660, 330, 330, 40), AMBER, 100, 9, 6); border(g, 'arch', (GOLD, ROSE, GOLD, VIOLET)); m = clamp((t - a + .1) / .2) if t < b - .5 else 1.
     if t < b - .56:
-        with g.at(500, 670, 4 * math.sin(t * 11), 1.02): C.torso(g, t, bottom=900); C.head(g, t, 'chew', SUNG(t) + .2, (math.sin(t * 14) * .8, .3), 0, 0, mix(SKIN, (170, 150, 140), .6 * m), mouse=m)
+        with g.at(500, 760, 4 * math.sin(t * 11), .98): C.torso(g, t, bottom=900); C.head(g, t, 'chew', SUNG(t) + .2, (math.sin(t * 14) * .8, .3), 0, 0, mix(SKIN, (170, 150, 140), .6 * m), mouse=m)
         g.line([("I'M", at("I'M", 2)), ('LIKE', at('LIKE', 2)), ('THE', TH[0])], 500, 330, 112, CREAM); g.word('MICE', 500, 1330, fit('MICE', 640), a, CREAM)
     else:
         with g.at(500, 700, 5 * math.sin(t * 15), 1.12): C.mouse(g, t, (math.sin(t * 10), .2))
@@ -260,14 +263,14 @@ def s_wasabi(g, t):
     if fl > 0:                                                      # out it comes
         for i in range(26):
             a = math.pi * (.5 + (h1(i, 1) - .5) * 1.7); r = 1150 * back(fl, .6) * (.45 + .55 * h1(i, 2)); X, Y = 500 + sh, 830; q = .13 + .1 * h1(i, 3); wv = .16 * math.sin(t * 40 + i); g.pane(smooth([(X + 30 * math.cos(a), Y + 30 * math.sin(a)), (X + r * .5 * math.cos(a - q), Y + r * .5 * math.sin(a - q)), (X + r * math.cos(a + wv), Y + r * math.sin(a + wv)), (X + r * .5 * math.cos(a + q), Y + r * .5 * math.sin(a + q))], 6), (RUBY, ORANGE, AMBER, GOLD, ORANGE)[int(5 * (i / 26))], 110, 10, i)
-    g.line([w('EATING', 2)], 500, 330, 124, CREAM, out=fo - .12); g.word('WASABI', 500, 1340, fit('WASABI', 850), wa, LIME, out=fo - .1); g.word('FORGET', 500, 350, 170, fo, CREAM, out=sp - .16); g.word('THE', 500, 1340, 190, TH[3], CREAM, out=sp - .1); g.word('SPICE', 500, 1300, fit('SPICE', 800), sp, CREAM)
+    g.line([w('EATING', 2)], 500, 330, 124, CREAM, out=fo - .12); g.word('WASABI', 500, 1340, fit('WASABI', 850), wa, LIME, out=fo - .1); g.line([w('FORGET'), ('THE', TH[3])], 500, 340, 136, CREAM, out=sp + .02); g.word('SPICE', 500, 1300, fit('SPICE', 800), sp, CREAM)
 
 
 # ---------- the running order
 SEQ = dict(dylan=s_dylan, boulder=s_boulder, pizza=s_pizza, pint=s_pint, cards=s_cards, dice=s_dice, cookie=s_cookie, mouse=s_mouse, sushi=s_sushi, fish=s_fish, wasabi=s_wasabi)
 #        slot, from, to, design, how it leaves, when, how long
 PLAN = [(0, -1, 1.30, 'dylan', 'fall', .80, .52), (0, .80, 3.85, 'boulder', None, 9, 0), (1, 3.25, 5.75, 'pizza', None, 9, 0), (2, 5.2, 7.40, 'pint', 'smash', 6.98, .60), (2, 6.98, 9.3, 'cards', None, 9, 0), (3, 8.75, 10.76, 'dice', None, 99, 0),
-        (4, 10.76, 12.72, 'cookie', 'flip', 12.32, .36), (4, 12.32, 14.6, 'mouse', None, 99, 0), (5, 13.0, 14.42, 'mice', 'flip', 14.02, .36), (5, 14.02, 16.2, 'sushi', 'flip', 15.84, .30), (5, 15.84, 17.1, 'fish', None, 99, 0),
+        (4, 10.76, 12.80, 'cookie', 'flip', 12.40, .34), (4, 12.40, 14.6, 'mouse', None, 99, 0), (5, 13.0, 14.42, 'mice', 'flip', 14.02, .36), (5, 14.02, 16.2, 'sushi', 'flip', 15.84, .30), (5, 15.84, 17.1, 'fish', None, 99, 0),
         (6, 16.5, 18.6, 'wasabi', 'burst', 18.20, .39), (6, 18.20, 99, 'dylan2', None, 99, 0)]
 OPENINGS = {k: 'rose' if k in (1, 7) else 'arch' for k in range(-2, 9)}
 STATIC = dict(orn=0, mice=1)
@@ -321,8 +324,8 @@ def cam(t):
         for a, d, f in S[1:]:
             if t > a: p = p + (f() - p) * ss(a, a + d, t)
         u = clamp((t - 10.52) / .24); u = u ** 2.4; p = p + (np.array([3 * N.PITCH + EY[0], EY[1], .055, 0, 0, 26.]) - p) * u; return p
-    S = [(-9, 0, lambda: st(4, t, 10.8, 12.3, 1.84, 1.62, .03, -.03, .0, .0, -3, 3, 2, -2)), (12.05, .16, lambda: st(4, t, 12., 13.2, 1.46, 1.72, 0, 0, .06, .0, 0, 3, -3, 2)), (13.22, .46, lambda: st(4, t, 13.2, 14.1, 3.25, 2.80, -.2, .25,   .32, .26, 10, -4, -3, 1, -1, -1)), (13.98, .40, lambda: st(5, t, 14., 15.8, 1.94, 1.64, -.05, .03, .0, .0, 4, -3, 2, -2)),
-         (15.80, .20, lambda: st(5, t, 15.8, 16.7, 1.80, 1.66, -.06, .05, 0, 0, -4, 3, -3, 2)), (16.62, .34, lambda: st(6, t, 16.7, 18.1, 1.90, 1.52, -.04, 0, .0, .0, 4, 0, 2, 0)), (18.06, .22, lambda: st(6, t, 18., 18.4, 2.0, 2.0)), (18.28, .32, lambda: st(6, t - DUR, 0, .8, 1.70, 1.52))]
+    S = [(-9, 0, lambda: st(4, t, 10.8, 12.3, 1.84, 1.62, .03, -.03, .0, .0, -3, 3, 2, -2)), (12.05, .16, lambda: st(4, t, 12., 13.2, 1.50, 1.74, 0, 0, .04, .0, 0, 3, -3, 2)), (13.22, .46, lambda: st(4, t, 13.2, 14.1, 3.25, 2.80, -.2, .25,   .32, .26, 10, -4, -3, 1, -1, -1)), (13.98, .40, lambda: st(5, t, 14., 15.8, 1.94, 1.64, -.05, .03, .0, .0, 4, -3, 2, -2)),
+         (15.80, .20, lambda: st(5, t, 15.8, 16.7, 1.80, 1.66, -.06, .05, 0, 0, -4, 3, -3, 2)), (16.62, .34, lambda: st(6, t, 16.7, 18.1, 1.90, 1.52, -.04, 0, .0, .0, 4, 0, 2, 0)), (18.08, .20, lambda: st(6, t, 18., 18.4, 1.95, 1.95)), (18.28, .32, lambda: st(6, t - DUR, 0, .8, 1.70, 1.52))]
     p = S[0][2]()
     for a, d, f in S[1:]:
         if t > a: p = p + (f() - p) * ss(a, a + d, t)
@@ -357,7 +360,7 @@ class Film:
             if name == 'mice': l = 1
             else: l = layer; layer += 1; s.n.paint(l, draw(name, t))
             L.setdefault(slot, []).append((name, how, w0, d, l))
-        ll = 5
+        ll = 5; hf = any(len(v) > 1 and v[0][1] == 'flip' for v in L.values())
         for slot, v in L.items():
             name, how, w0, d, l = v[0]
             if len(v) == 1: meshes[slot] = s.fan[slot](l), l; sm[slot] = l
@@ -365,5 +368,5 @@ class Film:
             else: meshes[slot] = np.concatenate([change(OPENINGS[slot], how, slot, l, v[1][4], t - w0, d), N.oculus(slot, 0)]), ll; sm[slot] = ll; ll -= 1
         ex = runners(t); p0, p1 = cam(t - .3 / fps), cam(t + .3 / fps); mv = abs(p1[0] - p0[0]) * 1.6 + abs(p1[2] - p0[2]) * .7; n = 1 if mv < .02 else 4 if mv < .06 else 7; im = 0.
         for j in range(n):
-            c = (cam(t) if n == 1 else p0 + (p1 - p0) * (j + .5) / n) + shake(t); im = im + s.n.render(t, (*c, N.F), sm, meshes, sky(t), extra=ex, again=j > 0, exp=.62 + .22 * clamp((c[2] - 2.) / 1.), airk=.16 + .34 * clamp((c[2] - 1.9) / 1.2)).astype(np.float32)
+            c = (cam(t) if n == 1 else p0 + (p1 - p0) * (j + .5) / n) + shake(t); im = im + s.n.render(t, (*c, N.F), sm, meshes, sky(t), extra=ex, again=j > 0, hole=.40 if hf else 1. if t < 9 else .62, exp=.62 + .22 * clamp((c[2] - 2.) / 1.), airk=.16 + .34 * clamp((c[2] - 1.9) / 1.2)).astype(np.float32)
         return np.clip(im / n + .5 * (n > 1), 0, 255).astype(np.uint8)

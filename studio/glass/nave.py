@@ -11,7 +11,7 @@ LAYERS, TW, TH, LW, LH = 7, 1200, 1800, 500, 750
 SUN = (.30, -.62, 1.)                                              # the way the light travels
 
 COMMON = """
-uniform sampler2DArray uLight; uniform sampler2D uNoise; uniform int uSlot[16]; uniform vec3 uSky, uNight; uniform float uT, uCand;
+uniform sampler2DArray uLight; uniform sampler2D uNoise; uniform int uSlot[16]; uniform vec3 uSky, uNight; uniform float uT, uCand, uHole;
 const vec3 SUN = vec3(%.3f, %.3f, %.3f); const float PITCH = %.3f;
 vec3 win(vec2 p, float lod) {                                      // the light standing in the window plane at p
   float k = floor(p.x / PITCH + .5); vec2 q = vec2(p.x - k * PITCH + .5, 1. - p.y / 1.5); int s = uSlot[clamp(int(k) + 4, 0, 15)];
@@ -54,7 +54,7 @@ in vec3 p; in vec3 n; in vec2 uv; in vec2 a; out vec3 P, N; out vec2 U; flat out
 void main() { P = p; N = n; U = uv; A = a; gl_Position = uM * vec4(p, 1.); }"""
 GLASS = "#version 330\nin vec3 P, N; in vec2 U; flat in vec2 A; out vec4 o; uniform sampler2DArray uTex; uniform vec3 uEye;" + COMMON + SKY + """
 void main() {                                                      // A = (layer, how far the pane has left the lead)
-  if (A.x < -.5) { float c = n2(P.xy * .22 + vec2(uT * .05, 0.)); o = vec4(mix(uSky * vec3(.55, .85, 1.25), uSky * 1.5, smoothstep(.42, .62, c)) * 1.0 + sky(P.xy) * .45, 1.); return; }      // nothing there: the sky itself
+  if (A.x < -.5) { float c = n2(P.xy * .22 + vec2(uT * .05, 0.)); o = vec4(mix(uSky * vec3(.55, .85, 1.25), uSky * 1.5, smoothstep(.42, .62, c)) * uHole + sky(P.xy) * .45 * uHole, 1.); return; }      // nothing there: the sky itself
   vec2 wv = vec2(n2(U * 1.9 + A.x * .37) - .5, n2(U * 2.3 + .41) - .5); vec4 t = texture(uTex, vec3(U + wv * .006, A.x)); vec4 t3 = textureLod(uTex, vec3(U, A.x), 3.2);
   float lead = 1. - t.a; vec3 c = t.a > .02 ? t.rgb / max(t.a, .35) : t.rgb; vec3 T = pow(max(c, 0.), vec3(2.1)) * 1.05 + .004;
   float str = n2(vec2(U.x * 3.1 + wv.x, U.y * .55)) * .6 + n2(U * 7.) * .4; T *= .74 + .55 * str; T *= .42 + .62 * smoothstep(.45, 1., t3.a);       // streaks; soot along the lead
@@ -67,7 +67,7 @@ void main() {                                                      // A = (layer
   col = mix(col, ld, smoothstep(.25, .8, lead)); vec3 h = normalize(V + normalize(vec3(-.35, .4, .8))); col += vec3(1., .9, .75) * pow(max(0., dot(n, h)), 60.) * loose * .8 * uCand;
   o = vec4(col, 1.); }"""
 LIGHT = "#version 330\nin vec3 P, N; in vec2 U; flat in vec2 A; out vec4 o; uniform sampler2DArray uTex; uniform vec3 uEye;" + COMMON + SKY + """
-void main() { if (A.y > .35) discard; if (A.x < -.5) { o = vec4(sky(P.xy) * 1.35, 1.); return; } vec4 t = textureLod(uTex, vec3(U, A.x), 1.3); o = vec4(pow(t.rgb, vec3(1.9)) * sky(P.xy) * 1.35, 1.); }"""
+void main() { if (A.y > .35) discard; if (A.x < -.5) { o = vec4(sky(P.xy) * 1.35 * uHole, 1.); return; } vec4 t = textureLod(uTex, vec3(U, A.x), 1.3); o = vec4(pow(t.rgb, vec3(1.9)) * sky(P.xy) * 1.35, 1.); }"""
 
 FSQ = "#version 330\nin vec2 p; out vec2 uv; void main() { uv = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }"
 AIR = "#version 330\nin vec2 uv; out vec4 o; uniform vec3 uEye; uniform mat3 uCam; uniform vec2 uF;" + COMMON + """
@@ -175,11 +175,11 @@ class Nave:
         for n, v in u.items():
             if n in p: p[n].value = v if not isinstance(v, np.ndarray) else tuple(float(x) for x in v.ravel(order='F'))
 
-    def render(s, t, cam, slotmap, meshes, sky, cand=1., airk=.16, exp=.62, bloom=.34, extra=None, again=False):
+    def render(s, t, cam, slotmap, meshes, sky, cand=1., airk=.16, exp=.62, bloom=.34, extra=None, again=False, hole=1.):
         """slotmap: {slot: layer}; meshes: {slot: (vertices p3 n3 uv2 a2, layer its light goes to)}; every other slot is a plain pane of its layer.
         again: the same moment from another camera (motion blur): the glass and its light are already there."""
         c, M = s.ctx, s.M; VM, eye, R, f = s.view(cam); sm = [slotmap.get(i - 4, 0) for i in range(16)]; again or s.tex.build_mipmaps(); s.tex.use(0); s.noise.use(1); s.light.use(2)
-        for k in s.ps: s._set(k, uTex=0, uNoise=1, uLight=2, uT=float(t), uCand=float(cand * (1 + .05 * math.sin(t * 17) + .04 * math.sin(t * 29.3))), uSky=tuple(sky), uEye=eye, uM=VM)
+        for k in s.ps: s._set(k, uTex=0, uNoise=1, uLight=2, uT=float(t), uCand=float(cand * (1 + .05 * math.sin(t * 17) + .04 * math.sin(t * 29.3))), uSky=tuple(sky), uHole=float(hole), uEye=eye, uM=VM)
         for k in ('stone', 'air', 'spr'): s.ps[k]['uSlot'].value = sm
         vb = {}
         for k, (v, _l) in meshes.items(): b = c.buffer(np.ascontiguousarray(v, 'f4').tobytes()); vb[k] = b
@@ -189,7 +189,7 @@ class Nave:
             done.add(l); s.lf.use(); s.lf.clear(0., 0., 0., 1.); x = k * PITCH; O = np.array([[2., 0, 0, -2 * x], [0, -2 / 1.5, 0, 1.], [0, 0, -.1, 0], [0, 0, 0, 1]]); s._set('light', uM=O); bb = c.buffer(_fan(OPEN[s.slots[k]], k, -1).astype('f4').tobytes()); c.vertex_array(s.ps['light'], [(bb, *fmt)]).render(M.TRIANGLES); c.vertex_array(s.ps['light'], [(vb[k], *fmt)]).render(M.TRIANGLES); bb.release()
             s.light.write(s.lf.read(components=4, dtype='f2'), viewport=(0, 0, l, LW, LH, 1))
         again or s.light.build_mipmaps(); s.light.use(2)
-        c.enable(M.DEPTH_TEST); s.ms.use(); s.ms.clear(*[x * .9 for x in sky], 1.); s.stone.render(M.TRIANGLES)
+        c.enable(M.DEPTH_TEST); s.ms.use(); s.ms.clear(0., 0., 0., 1.); s.stone.render(M.TRIANGLES)
         for k in meshes: v = _fan(OPEN[s.slots[k]], k, -1); v[:, 2] = -.012; bb = c.buffer(v.astype('f4').tobytes()); c.vertex_array(s.ps['glass'], [(bb, *fmt)]).render(M.TRIANGLES); bb.release()
         for k in meshes: c.vertex_array(s.ps['glass'], [(vb[k], *fmt)]).render(M.TRIANGLES)
         if extra is not None: eb = c.buffer(np.ascontiguousarray(extra, 'f4').tobytes()); c.vertex_array(s.ps['glass'], [(eb, *fmt)]).render(M.TRIANGLES); eb.release()
