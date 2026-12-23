@@ -1,4 +1,4 @@
-"""The `doubling` style (studio/doubling_video.py): wired, paused, captioned, and every number on the screen true."""
+"""The `doubling` style (studio/doubling_video.py): wired, live, captioned, and every number on the screen true."""
 import importlib, os, re, sys
 import pytest, yaml
 
@@ -19,7 +19,7 @@ def _mod(name):
 def test_wired_paused_and_captioned():
     assert "VISUAL['doubling'] = 'doubling_video.py'" in _rd('studio', 'nightly.py') and "doubling='question'" in _rd('studio', 'nightly.py')
     mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'doubling']
-    assert len(mine) == 1 and mine[0]['campaign'] == 'toon_edits' and mine[0]['paused'] is True
+    assert len(mine) == 1 and mine[0]['campaign'] == 'toon_edits' and not mine[0].get('paused')
     for name in ['doubling'] + ['doubling-' + q for q in Q.BUILT]:
         blocks = _rd('campaigns', 'toon_edits', 'captions', name + '.txt').strip().split('\n---\n'); assert len(blocks) >= 5
         for b in blocks:
