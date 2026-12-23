@@ -64,3 +64,9 @@ def test_every_pose_face_place_and_light_the_actions_name_exists():
     assert used('pose') <= poses, used('pose') - poses
     assert used('face') <= faces, used('face') - faces
     assert set(re.findall(r"place\('(\w+)'", acts)) <= places and set(re.findall(r"place\([^,]+, '(\w+)'", acts)) <= lights
+
+
+def test_the_capturer_writes_limited_range():
+    """its screenshots are full-range JPEG, and ffmpeg keeps that unless it is told: a phone may then show it with crushed blacks"""
+    s = _rd('studio', 'animkit', 'kit', 'shoot.mjs')
+    assert 'in_range=pc:out_range=tv' in s and "'-color_range', 'tv'" in s and "'-colorspace', 'bt709'" in s
