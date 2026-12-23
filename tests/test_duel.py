@@ -44,3 +44,16 @@ def test_frames_and_reveal(DV, pair):
         w, a, b = v.result(); assert (a, b) == (25, 26) and w == "walgreens"
     for line in (REPO / "campaigns" / "earth_data" / "captions" / "duel.txt").read_text().split("---"):
         assert not BAIT.search(line)
+
+
+
+@pytest.mark.parametrize("pair", ["national_parks", "most_waffle_house"])
+def test_most_maps_change_every_couple_of_beats_from_the_start(DV, pair):
+    """2026-12-22: national parks changed six times in 9 s, the first times black on black."""
+    DV.K.FORCED.update(pair=pair, palette="night", credit="persistent")
+    try: v = DV.Video(str(REPO / "studio" / "songs" / "talk"), 5, 23.0, 44.0)
+    finally: DV.K.FORCED.clear()
+    cnt = v.D["counts"]; seen = sorted({t for t in v.at.values() if t >= 0})
+    assert all((v.at[c] < 0) == (cnt[c] == 0) for c in v.codes)                    # a state with none is empty from frame 0
+    assert seen[0] <= DV.FPS * 1.2 and max(b - a for a, b in zip(seen, seen[1:])) <= 1.6 * DV.FPS
+    order = [c for c in v.order_list if cnt[c]]; vals = [cnt[c] for c in order]; assert vals == sorted(vals)

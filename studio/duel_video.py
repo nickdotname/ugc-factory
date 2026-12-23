@@ -157,16 +157,14 @@ class Video:
             groups = None
         else:
             cnt = D['counts']; self.vmax = max(cnt.values())
-            vals = sorted(set(cnt.values()))
-            # the low values (everything outside the top 5 rows) fill in by value, a value a beat or two
+            # the low values (everything outside the top 5 rows) fill in one by one, smallest first
             ranks = sorted(set(cnt.values()), reverse=True)[:5]
             self.top = [(v, sorted((c for c in self.codes if cnt[c] == v), key=lambda c: self.map[c].c[0])) for v in ranks]
-            low = [v for v in vals if v not in ranks]
-            groups = []
-            for v in low:
-                cs = [c for c in self.codes if cnt[c] == v]; self.rng.shuffle(cs)
-                k = max(1, math.ceil(len(cs) / 10)); per = math.ceil(len(cs) / k)
-                groups += [cs[j:j + per] for j in range(0, len(cs), per)]
+            # 2026-12-22: one state after another, still in rising order. A group used to be a whole count, so a map with a few small counts
+            # (national parks: 0, 1, 2) moved six times in 9 s, and its first moves were states going black on black.
+            low = [c for c in self.codes if 0 < cnt[c] < ranks[-1]]; self.rng.shuffle(low); low.sort(key=lambda c: cnt[c])
+            self.none = [c for c in self.codes if cnt[c] == 0 and 0 not in ranks]     # none at all: an empty outline from frame 0
+            groups = [[c] for c in low]
             order = [c for g in groups for c in g]
         # the reveal: the last downbeat that leaves ~3.2 s for the winner card and the loop fade
         rv = downs[-1] if downs else n - 3.4 * FPS
@@ -186,6 +184,7 @@ class Video:
                 for c in g: self.at[c] = int(round(fb))
             for (v, cs), fr in zip(reversed(self.top), self.row_at):
                 for c in cs: self.at[c] = fr
+            for c in self.none: self.at[c] = -99
             self.order_list = sorted(self.codes, key=lambda c: self.at[c])
             return
         # duel: spread the states over the beats; the last six get a beat each when there is room
@@ -243,10 +242,10 @@ class Video:
 
     def ramp(self, v):
         base = np.array(hexc(self.D.get('colour', '#2E7D4F')), float)
-        if self.palette == 'night': base = base * 0.6 + 255 * 0.4 * np.array([0.55, 1.0, 0.7])
+        if self.palette == 'night': base = base * 0.45 + 255 * 0.55 * np.array([0.55, 1.0, 0.7])
         e = np.array(self.P['empty'], float)
         if v == 0: return tuple(self.P['bg'])          # none: the state drops out to the page, its outline left
-        u = 0.22 + 0.78 * (v / self.vmax) ** 0.8
+        u = (0.42 + 0.58 * (v / self.vmax) ** 0.8) if self.palette == 'night' else 0.22 + 0.78 * (v / self.vmax) ** 0.8     # on black the low end was grey on grey
         return tuple(int(x) for x in e * (1 - u) + base * u)
 
     def draw_state(self, f, s, col, scale=1.0, lift=0.0, edge=None, width=2):
@@ -402,7 +401,7 @@ class Video:
         rows = [(j, v, cs) for j, (v, cs) in enumerate(self.top)]
         ranks = []; r = 1
         for v, cs in self.top: ranks.append(r); r += len(cs)
-        for (j, v, cs), rk in zip(rows, ranks):
+        for (j, v, cs), rk in reversed(list(zip(rows, ranks))):         # the 1st last: Georgia's number lay under its neighbours' (Waffle House)
             t = self.row_at[len(self.top) - 1 - j]
             if i < t: continue
             for c in cs:
@@ -415,7 +414,7 @@ class Video:
         y0 = 1138; rh = 0
         shown = [(j, v, cs) for j, v, cs in rows]
         fn = font('Montserrat-ExtraBold', 36); fv = font('Montserrat-ExtraBold', 36)
-        col = hexc(D.get('colour', '#2E7D4F'))
+        col = self.ramp(self.vmax) if self.palette == 'night' else hexc(D.get('colour', '#2E7D4F'))      # a brand's dark blue is unreadable on black
         # one column, inside the safe area: rank, name(s), the count; 5th to 1st, the 1st hidden until the reveal
         for (j, v, cs), rk in zip(shown, ranks):
             t = self.row_at[len(self.top) - 1 - j]; ry = y0 + 49 * j
