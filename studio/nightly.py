@@ -189,6 +189,8 @@ VISUAL['blocks'] = 'blocks_video.py'   # math.explainer (2026-12-22, paused targ
 VISUAL['doubling'] = 'doubling_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the samples): +50,000 or x2, 100 blocks x2 or one x3: the hopeless side wins on a bar line
 VISUAL['burst'] = 'burst_video.py'   # physics.bounce.lab (2026-12-23, paused target until Dylan has seen the sample): twice the balls every time into one tank of glass, until it bursts on the drop
 WHOLE |= {'doubling'}
+VISUAL['turn'] = 'turn_video.py'   # psychedelic.station, math.explainer (2026-12-23, paused targets until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in (studio/turn/scripts.py)
+WHOLE |= {'turn'}
 WHOLE |= {'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks'}      # planned in whole beats to a bar line (studio/onewait.py): never cut
 VISUAL['oddone'] = 'oddone_video.py'  # 8bit.tests (2026-12-15): a grid moving on the beat, one cell breaks the rule, the answer is boxed at the end (no target until Dylan has seen the sample)
 VISUAL['hue'] = 'hue_video.py'        # colour.lies (planned): one colour that looks like two; an eyedropper reads both hex codes off the frame
@@ -419,7 +421,7 @@ def punch_moment(style, slug, past, learned, r):
 # 2026-12-19, fourier.reveal: "never repeat a subject within 60 days" (the 12-18 audit: reused subjects fell from 1,346
 # views to 133). REPEAT_NIGHTS is a count of videos; these styles also keep every subject of the last N days out, and
 # when none is left the video is skipped (freshen alone would bring back the one shown longest ago).
-REPEAT_DAYS = {'reveal': 60}
+REPEAT_DAYS = {'reveal': 60, 'turn': 60}
 
 
 def shown_within(entries, style, sub, today, days):
@@ -771,7 +773,7 @@ SOLO = {k: '1' for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THR
 # target with `audio: instrumental` gets its song with the vocal taken out: after the render, its sound is replaced
 # by the song's Drums + Bass + Other stems over the same stretch (the renderer's own window, from its plan), levelled.
 # Styles that speak over the music keep their own mix.
-SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit'}   # mind: its narrated half (knob voice); spirit: every line voiced
+SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit', 'turn'}   # mind: its narrated half (knob voice); spirit: every line voiced
 # 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
 # mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
 # losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
@@ -822,6 +824,7 @@ OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='sto
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
+OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
 
