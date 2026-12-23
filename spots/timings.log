@@ -1,0 +1,42 @@
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+sound: 64 s, {'lufs': -14.0, 'peak': -1.6, 'true_level_db': [-22.2, -17.7, -18.2, -19.9, -20.2, -18.8, -6.9, -3.7, -2.8, -1.6, -2.0, -2.3, -0.4, 0.1, 0.8, -0.8, -0.7, -0.2, -0.3, -0.3, -0.9, -4.5, -24.2], 'heard_level_db': [-7.6, -6.0, -6.2, -6.8, -6.9, -6.4, -2.3, -1.3, -1.0, -0.6, -0.7, -0.8, -0.1, 0.0, 0.3, -0.3, -0.2, -0.1, -0.1, -0.1, -0.3, -1.5, -8.2]}
+
+real	1m4.673s
+user	1m46.883s
+sys	0m0.931s
+set: 232133 vertices 435420 triangles 94 lamps
+light: 39 s
+spec /tmp/w_queue/spec.json
+
+real	0m39.998s
+user	2m29.569s
+sys	0m0.448s
+SUB 1
+0 render 1859 screenshot 720
+0.4 render 1170 screenshot 717
+0.82 render 1752 screenshot 693
+SUB 4
+0 render 5518 screenshot 689
+0.4 render 3158 screenshot 702
+0.82 render 6575 screenshot 678
+sound: 31 s, {'lufs': -14.0, 'peak': -1.5, 'true_level_db': [-55.0, -53.6, -52.1, -51.8, -52.3, -40.3, -33.3, -37.8, -26.9, -24.4, -20.8, -17.4, -15.5, -1.4, -0.9, -1.3, -0.7, 0.3, 0.7, -0.0, -1.6, -23.7, -51.0], 'heard_level_db': [-10.0, -10.0, -10.0, -10.0, -10.0, -10.0, -10.0, -10.0, -9.1, -8.3, -7.1, -5.9, -5.3, -0.5, -0.3, -0.4, -0.2, 0.1, 0.3, -0.0, -0.5, -8.1, -10.0]}
+
+real	0m31.257s
+user	0m58.772s
+sys	0m0.489s
+set: 336681 vertices 638392 triangles 29 lamps
+light: 40 s
+spec /tmp/w_flats/spec.json
+
+real	0m41.113s
+user	2m31.853s
+sys	0m0.524s
+SUB 1
+0 render 920 screenshot 669
+0.4 render 1290 screenshot 675
+0.82 render 707 screenshot 639
+SUB 4
+0 render 3242 screenshot 674
+0.4 render 4714 screenshot 683
+0.82 render 2406 screenshot 631
