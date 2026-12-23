@@ -147,6 +147,7 @@ def main():
         if r.returncode or not os.path.exists(vid): sys.exit('townlaw scene failed:\n' + r.stderr[-2500:])
     import sfx
     wav = os.path.join(tmp, 'song.wav'); quiet = ''.join(",volume='if(between(t,%.2f,%.2f),.45,1)':eval=frame" % q for q in hush)
+    if 'quiet' in sp: quiet += ",volume='if(between(t,%.3f,%.3f),.62,1)':eval=frame" % (sp['quiet'][0] + .12, sp['quiet'][1] - .02)      # 4 dB under while the drums are away, so that their coming back is a landing
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % sp['dur'], '-i', os.path.join(song_dir, 'master.ogg'), '-af', 'afade=t=in:d=0.03' + quiet, wav], check=True)
     audio = wav
     if voices:
