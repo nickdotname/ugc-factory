@@ -1,0 +1,10 @@
+ ok mind-lucid         905f7f6292b1 narrator n 40  heard 0.99  0.27 s/word  hole 0.42  -15.5 dB  
+ ok mind-lucid         7ab4294de777 narrator n 40  heard 0.99  0.28 s/word  hole 0.34  -15.9 dB  
+ ok mind-lucid         620521a78bde narrator n 39  heard 0.99  0.30 s/word  hole 0.28  -15.4 dB  
+ ok mind-lucid         97931f3d9628 narrator n 31  heard 0.99  0.26 s/word  hole 0.26  -16.4 dB  
+ ok mind-synesthesia   3e1dd1675802 narrator n 37  heard 1.00  0.28 s/word  hole 0.44  -14.7 dB  
+ ok mind-synesthesia   dcb1ca0fcf49 narrator n 39  heard 0.98  0.27 s/word  hole 0.22  -15.8 dB    | The letter area sits right next to colour. In synesthetes the two cross-talk. Their brains have extra wiring there. 9:30. A friend brings a test. Find the twos hidden among the fives. Synesthetes can see the shape pop out.  | The letter area sits right next to color. In synesthetes, the two crosstalk. Their brains have extra wiring there. 930! A friend brings a test. Find the twos hidden among the fives. Synesthetes can see the shape pop out.
+ ok mind-synesthesia   dd01d9824569 narrator n 42  heard 0.95  0.28 s/word  hole 0.32  -15.3 dB    | 12:30. For some, words have tastes. A name can arrive with a flavour. 3 PM. Your friend bumps their arm. Some people feel it on their own arm. The touch area fires just from watching. So where do the colours come from?  | 1230. For some, words have tastes. A name can arrive with a flavor. 3pm. Your friend bumps their arm. Some people feel it on their own arm. The touch area fires just from watching. So where do the colors come from?
+ ok mind-synesthesia   1c714807e2d5 narrator n 39  heard 0.99  0.31 s/word  hole 0.26  -15.2 dB  
+ ok mind-synesthesia   d02826f89be3 narrator n  8  heard 1.00  0.33 s/word  hole 0.14  -15.9 dB  
+0 to look at
