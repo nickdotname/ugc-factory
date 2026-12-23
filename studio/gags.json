@@ -20,5 +20,8 @@
  ],
  "myth-of-sisyphus": [
   {"key": "glass", "live": false, "t0": 55.9, "t1": 74.5, "last": "spice", "engine": "glass", "what": "the stained glass of a dark cathedral, come alive: he is not all right so his right half falls out, a boulder takes the day down with it, the last eighth of a pizza is an eighth note, a solo on a pint, a dealer who will not, snake eyes, a rain of cookies, mice in every window, the rice gets the boot, wasabi"}
+ ],
+ "suspended": [
+  {"key": "vase", "live": false, "t0": 50.4, "t1": 70.234, "last": "shit", "engine": "vase", "what": "a Greek vase that comes alive as the camera goes round it: a kicked pedestal, a sage surfing on spilled wine, a slam that cracks the pot, a carrot, the right band clicking into place, a god with Dylan in his head, Midas turning it all to gold"}
  ]
 }
