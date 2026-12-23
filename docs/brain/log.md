@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (06:25, Dylan: "Yes all do this is good"): **live**: the many-materials film (Myth of Sisyphus) on @zoom.into.art, posted once; `spots` (one song from three places) on sonic.dancer in the slot of `places`. A nightly lyric format from the same materials (`lyricmat`) is being built.
 - 2026-12-23 (06:12, Dylan: "Yes all great! Keep it going"): **live**: dominoes and pond (math.explainer `doubling`, four questions in turn) and the aliens (`insides`, retro.vibes.arcade, posted once; the page's eight styles take turns for its seven posts).
 - 2026-12-23 (05:59, Dylan: "Yeah those are good"): **live** on @zoom.into.art: stained glass (Myth of Sisyphus) and the pop-up book (Full Ride), each once.
 - 2026-12-23: `gags` verse **materials** (Myth of Sisyphus 2:07): one run through nine materials in one take, engine studio/gags_materials.py; the materials are a library (`"mat"` on a verse draws a whole film in one). `live: false` until Dylan has seen it. [[styles]]
