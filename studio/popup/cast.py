@@ -1,7 +1,7 @@
 """The people and the props, painted for the press (every function returns a Pen; the die cuts it later)."""
 import math
 import numpy as np
-from press import Pen, INK, G1, G2, G3, CREAM, mix, smooth
+from popup.press import Pen, INK, G1, G2, G3, CREAM, mix, smooth
 
 SK, SK2, SK3 = '#f6cfa6', '#e5a67a', '#c47b57'
 HAIR, HAIR2, HAIR3 = '#4a2616', '#7b4425', '#b0703a'

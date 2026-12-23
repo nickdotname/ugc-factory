@@ -10,14 +10,14 @@ Real 3D, drawn with OpenGL on the processor (moderngl over EGL and llvmpipe, as 
   studio/popup/cast.py, sets.py, film.py   the people, the scenery, the staging
 studio/gags_video.py calls main(song_dir, seed, out, verse); another song exits 3 (it has no staging here)."""
 import json, os, subprocess, sys, tempfile, time
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, 'popup')]
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 SLUG = 'full-ride'
 
 
 def credit(im, text):
     """The song and the page, small, at the top."""
     import cv2, numpy as np
-    from press import Pen, word, FONT
+    from popup.press import Pen
     global _CR
     if '_CR' not in globals():
         p = Pen((-.5, -.02, .5, .04), 1080); p.text(text, 0, 0, .0165, track=.05).line('#000000', .006, a=.55); p.text(text, 0, 0, .0165, track=.05).fill('#fff1cf'); _CR = p.array()[0]
@@ -27,7 +27,8 @@ def credit(im, text):
 
 def main(song_dir, seed, out, verse=None):
     if os.path.basename(os.path.normpath(song_dir)) != SLUG: print('no pop-up staging for', song_dir); sys.exit(3)
-    import cv2, numpy as np, film as F, light, knobs as K, pagetake as PT
+    import cv2, numpy as np, knobs as K, pagetake as PT
+    from popup import film as F, light
     K.pick('verse', [(verse or {}).get('key', 'popup')], __import__('random').Random(seed)); arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
     with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: cr = json.load(fh)['title'] + '  ·  @close__quarters'
     w = int(arg('--w', 1080)); room = light.Room(w, w * 16 // 9, sm=int(arg('--sm', 1024))); n = int(round(F.DUR * F.FPS)); t0 = time.time()

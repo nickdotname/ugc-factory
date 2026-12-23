@@ -10,9 +10,9 @@
 Times are seconds from T0; every word's time is lines.json's."""
 import math
 import numpy as np
-import cast as C, press as P, sets as Z
-from press import cut, word
-from stage import Spread, T, R, S, mat, cl, ease, io, spring, path, W, H
+from popup import cast as C, press as P, sets as Z
+from popup.press import cut, word
+from popup.stage import Spread, T, R, S, mat, cl, ease, io, spring, path, W, H
 
 T0, T1, FPS = 77.60, 92.20, 30; DUR = T1 - T0
 TURN = [(3.16, 3.62), (5.98, 6.42), (8.14, 8.56), (9.06, 9.48), (10.64, 11.06)]
@@ -97,13 +97,13 @@ def A(t, tiny=False):
     s.sign('LIKE TO', .155, 'cream', .42, 2.52, -.0, n=.09, off=1.55); s.sign('KEEP IT', .185, 'cream', .42, 2.28, .41, n=.12, off=1.55)
     n68 = spring(t, 1.10, 2.8, .2)
     if n68 > .02: put(o, W_('68', .52, 'gold'), D @ T(0, 1.16 - .5 * (1 - n68), .10 + .22 * min(n68, 1.3)) @ R('x', 70 * (1 - n68)), trans=.2)
-    s.sign('DEGREES', .20, 'cream', .42, .86, 1.81, n=.40); s.sign('UP IN THIS', .165, 'ice', .42, .60, 2.23, n=.44)
-    s.flap('COOL', .44, 'ice', 0, -.80, .83, 2.86, z=.10)
-    for k, ch in enumerate('#$@!'): s.flap(ch, .46, 'red', -.51 + .36 * k - .02 * (k > 1), -.80, 2.92 + .05 * k, z=.10, f=4.2)
+    s.sign('DEGREES', .175, 'cream', .42, .86, 1.81, n=.40); s.sign('UP IN THIS', .145, 'ice', .42, .60, 2.23, n=.44)
+    s.flap('COOL', .345, 'ice', 0, -.80, .83, 2.86, z=.10)
+    for k, ch in enumerate('#$@!'): s.flap(ch, .36, 'red', -.46 + .31 * k - .02 * (k > 1), -.80, 2.92 + .05 * k, z=.10, f=4.2)
     cr = 60 + 25 * wob if t > 1.3 else 200 * t; hop = abs(math.sin(t * 4.1))
     G = sp.at(-.98, -.28); s.add(K('crank', Z.crank), D @ T(-.80, .70, .09) @ R('z', 40 - wh * .5)); figure(o, G, 'jacket', 'cool', None, 18 + 6 * wob, 118 + 28 * math.sin(math.radians(wh * .5)), 'open', 'fist', 4 * wob, .80)
     s.add(K('penguin', C.penguin), sp.at(.98, -.30) @ T(0, .04 * hop, 0) @ R('z', 9 * wob) @ S(.98)); s.add(K('penguin', C.penguin), sp.at(1.28 - .12 * math.sin(t * 2.2), .30) @ R('z', -7 * wob) @ S(.72))
-    for k in range(7): q = t * .55 + k * .143; q -= math.floor(q); s.add(K('flake%d' % (k % 2), lambda: _flake(k % 2)), sp.at(-1.3 + 2.6 * ((k * .618) % 1), .62 - .1 * k) @ T(.12 * math.sin(t * 2 + k), 2.75 - 2.2 * q, 0) @ R('z', 90 * t + 50 * k) @ R('y', 60 * t))
+    for k in range(7): q = t * .55 + k * .143; q -= math.floor(q); s.add(K('flake%d' % (k % 2), lambda: _flake(k % 2), margin=.008), sp.at(-1.3 + 2.6 * ((k * .618) % 1), .62 - .1 * k) @ T(.12 * math.sin(t * 2 + k), 2.75 - 2.2 * q, 0) @ R('z', 90 * t + 50 * k) @ R('y', 60 * t))
     return s
 
 
@@ -291,7 +291,7 @@ LAMPS = dict(A=[L((-.62, .10, .16), (.32, .55, .85), WARM * 6.0), L((.72, .98, .
              D=[L((0, .55, .25), (0, .5, .85), np.array([1., .45, .30]) * 8.), L((.65, -.35, .10), (-.4, .6, .8), WARM * 4.)],
              E=[L((0, 1.62, 1.35), (0, -1., -.05), np.array([1., .86, .62]) * 13., r=1.6, fov=130), L((-.72, .35, .16), (.35, .2, .9), WARM * 6.)],
              F=[L((-.85, .50, .20), (.45, .15, .9), WARM * 7.), L((.80, 1.05, .25), (-.35, -.05, .95), HOT * 6.)])
-KEY = L((-2.3, -4.6, 5.0), (2.3, 5.1, -4.4), np.array([.95, .97, 1.12]) * 2.1, r=9., size=.45, fov=44, near=1.5)
+KEY = L((-2.3, -4.6, 5.0), (2.3, 5.1, -4.4), np.array([.80, .90, 1.15]) * .95, r=9., size=.45, fov=44, near=1.5)
 
 
 def light(l, k, M=None, u=1.):
@@ -306,7 +306,7 @@ CA = [(0, (.0, -4.05, 3.05), (0, .05, 1.02)), (.55, (.62, -3.7, 1.35), (.0, -.1,
       (6.2, (.1, -4.6, 1.8), (0, 0, 1.2)), (6.6, (-.45, -3.9, 1.7), (.05, .3, 1.45)), (7.25, (.5, -3.3, 1.5), (0, .5, 1.30)), (7.75, (.25, -3.9, 1.35), (.05, 0, .98)), (8.12, (-.2, -4.4, 1.6), (0, -.1, 1.05)),
       (8.6, (-.4, -4.5, 1.3), (0, -.2, 1.12)), (9.04, (.35, -3.95, 1.05), (0, -.2, 1.08)), (9.5, (.1, -4.6, 1.4), (0, -.2, 1.15)), (9.95, (-.42, -4.0, .9), (0, -.3, 1.25)), (10.6, (.4, -4.25, 1.05), (0, -.2, 1.18)),
       (11.0, (.1, -4.7, 1.6), (0, -.1, 1.22)), (11.5, (-.45, -4.05, .95), (0, -.1, 1.35)), (12.2, (.5, -4.1, 1.25), (0, -.4, 1.18)), (12.85, (-.45, -4.0, 1.15), (0, -.6, .95)), (13.5, (.35, -3.75, 1.10), (0, -.8, .92)), (13.95, (.1, -4.4, 1.50), (0, -.6, 1.12))]
-KE, KA = [(a, b) for a, b, c in CA], [(a, c) for a, b, c in CA]; FOV = 50.
+KA = [(a, np.array(c) - (0, 0, .36)) for a, b, c in CA]; KE = [(a, np.array(c) + (np.array(b) - c) * 1.12 - (0, 0, .10)) for a, b, c in CA]; FOV = 50.
 
 
 def camera(t):
@@ -340,5 +340,5 @@ def world(t):
     if ti:
         q = tiny(Spread()); op = io(t, 13.86, 14.36); items += ti + [(c, q @ M, o) for c, M, o in floors('A', Spread(90 + 90 * op, 90 - 90 * op))]
         for l in LAMPS['A']: lamps.append(light(l, op ** 1.5, q, BOOK)); items.append((bulb(), q @ T(*l['p']) @ S(.03), dict(emis=5. * op, noshadow=True, trans=0.)))
-    cam = dict(eye=e, at=a, up=up, fov=FOV, focus=float(np.linalg.norm(a - e)) * .93, ap=.060, unit=u, exp=1.0, amb=(.10, .115, .17), up_amb=(.085, .06, .045))
+    cam = dict(eye=e, at=a, up=up, fov=FOV, focus=float(np.linalg.norm(a - e)) * .93, ap=.034, unit=u, exp=.92, amb=(.050, .060, .105), up_amb=(.055, .036, .028))
     return items, lamps, cam

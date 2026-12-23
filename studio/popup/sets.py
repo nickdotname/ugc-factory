@@ -1,8 +1,8 @@
 """The scenery and the printed floors, one group per spread (painted for the press like cast.py)."""
 import math
 import numpy as np
-from press import Pen, INK, G1, G2, G3, CREAM, mix, smooth
-from cast import RED, BLUE, wool
+from popup.press import Pen, INK, G1, G2, G3, CREAM, mix, smooth
+from popup.cast import RED, BLUE, wool
 
 PP = 330
 
