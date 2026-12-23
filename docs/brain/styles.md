@@ -1414,7 +1414,7 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Voices**: ElevenLabs v4, one cast a story, bought ONCE on a runner by `studio/tale/read.py` and kept in the repo; nothing is bought at night. `--free` reads with Kokoro what the day's limit stops (`engine` in the json says which); a later run without `--free` replaces only those.
 - **New story**: lines in `scripts.py`, a module with `Film(R, beats, credit, seed)` (`rate`, `dur`, `hit`, `sfx`, `draw(t)`), `captions/tale-<story>.txt`, a new medium AND a new palette. `CQ_KNOBS='{"story":"aisle"}' python studio/tale_video.py studio/songs/talk 5 /tmp/s.png --frames auto`.
 
-## carts: six games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
+## carts: twelve games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
 `studio/carts_video.py`, one file a game in `studio/carts/` on the shared `kit.py` (the song's beats as a clock, pixels, letters, little people, chip sounds). Why: 12 of the page's last 21 posts were the same two scenes, nearly all purple or brown. Here every video is another machine: size, palette, letters, HUD, camera and joke.
 | `play` | machine | palette | what happens |
 |---|---|---|---|
@@ -1424,7 +1424,14 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 | `sand` | 16-bit side-scroller, 270 x 480 | turquoise, coral, cream, full sun | hot sand, other people's things as stepping stones, the sea, the sandals. Red (Dylan) plays |
 | `lane` | isometric city builder, 360 x 640 | grass green, brick, asphalt | one more lane until one man is left, and he drives |
 | `hold` | electric pinball table, 540 x 960 | cream and red | on hold: caller 19 to 1, a human, "can you hold?" |
-- 40-44 beats (15-29 s by the song's tempo; under 0.345 s a beat it counts every second one), from a beat of the song; exits 3 where the song ends first, and `fridge` (much to read) on the three fastest songs. Something happens on every beat: a hop, a hit, a lane.
-- `park` and `hold` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
-- `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so six nights use them up: **a new game is a new file**, its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
+| `reply` | one-colour war-room terminal, 540 x 960 | amber on near-black | one email to 300 people; a real chain of reply-alls; the server dies; "is there still cake?" |
+| `heat` | stealth game from above, 360 x 640 | ice blue to red, snow outside | 62 degrees; the floor is a heat simulation; do not wake dad; the dog wins |
+| `bill` | 8-bit role-playing battle, 135 x 240 | salmon, black boxes, paper | dinner for five; the receipt prints itself longer (its sums are right); one of them pays |
+| `store` | first-person maze, 270 x 480 | cream, birch, pink, teal | one lamp; every arrow is right; the same sofa, and the man who lives on it; 17 things, no lamp |
+| `trip` | pocket game with printed glass, shapes on or off, 270 x 480 | pastel print, black shapes | 14 bags, three floors, one trip; the keys have been in the car since frame 0 |
+| `halls` | one-on-one fighting game, 360 x 640 | mint, orange carpet | two people step the same way, x 20; both take the stairs. The duo |
+- 40-44 beats (15-29 s by the song's tempo; under 0.345 s a beat it counts every second one), from a beat of the song; exits 3 where the song ends first, and `bill` (much to read) on the three fastest songs. Something happens on every beat: a hop, a hit, a lane.
+- `park`, `hold` and `trip` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
+- `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so twelve nights use them up: **a new game is a new file** (the sequel to `lane`: [[backlog]]), its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
 - Words sit in x 60-930, y 250-1500; the sound is the song with the game's bleeps ~15 dB under it.
+- Never mux with `-shortest`: the sound ends a hair early and took up to 4 closing frames, which is the loop. Measure flicker on the finished file: `store`'s walls had to be softened, dark signs going past close up changed large areas up to 7 times a second.

@@ -53,6 +53,7 @@ class Game:
     def look(self, b):
         b %= 40; q = self.ball(b) or (270, lerp(1400, 1330, clamp((b - 31.5) / 2))); y = q[1] - 520
         if 23 < b < 30.: y = lerp(y, 356 - 500, ease((b - 23) / 1.) * (1 - ease((b - 28.9) / 1.4)))
+        y = lerp(0, y, ease(min(b, 40 - b) / 1.6))                    # the table stands still where the end meets the start
         return clamp(y, -20 if not 22 < b < 31 else -150, TH - H)
 
     def cam(self, b):
