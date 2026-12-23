@@ -39,7 +39,7 @@ def test_drummer_is_on_the_record():
     assert max(h for h in hits if h < cue[0] + .1) > cue[0] - .1 and not [h for h in hits if cue[0] + .1 < h < cue[1] - .06 and h not in (116.535, 120.097, 123.21)]
     assert min(abs(h - cue[1]) for h in hits) < .03 and min(abs(h - cue[2]) for h in hits) < .03 and len([h for h in hits if cue[1] - .03 <= h < cue[2] - .05]) >= 7
     roll = next(s for s in sp['shots'] if s['do'] == 'roll'); assert abs(roll['t0'] - sp['quiet'][1]) < .2 and roll['t0'] < sp['quiet'][2] < roll['t1']
-    assert T.READY('talk') == [] and L.STORIES['hiccups']['shown'] and 'drummer' in T.READY('myth-of-sisyphus') and json.load(open(os.path.join(d, 'song.json')))['title'] == 'Myth of Sisyphus'
+    assert 'hiccups' not in T.READY('talk') and L.STORIES['hiccups']['shown'] and 'drummer' in T.READY('myth-of-sisyphus') and json.load(open(os.path.join(d, 'song.json')))['title'] == 'Myth of Sisyphus'
 
 
 def test_every_script_follows_the_rules():

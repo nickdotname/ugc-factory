@@ -91,9 +91,21 @@ def build(story, tmp, speak, per):
         if 'all' in w: w['g'] = 'line%d' % w.pop('all')
     if cue:                                         # the window of the song follows from the story: its stop is the record's stop
         sp = dict(quiet=[round(stop + c - cue[0], 3) for c in cue], song_t0=round(cue[0] - stop, 3)); left = int(cue[1] - cue[0])
-        hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
+        if L.STORIES[story].get('count', True): hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
     else: sp = {}
     return dict(sp, shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
+
+
+def sung(song_dir, a, b):
+    """[(from, to)] in song time where the singer sings: what a town that stops with the singer lives on."""
+    import numpy as np
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(song_dir, 'stems', 'Vocals.ogg'), '-ac', '1', '-ar', '11025', '-f', 'f32le', '-'], capture_output=True, check=True)
+    y = np.frombuffer(r.stdout, 'float32'); h = 220; e = np.sqrt((y[:len(y) // h * h].reshape(-1, h) ** 2).mean(1)); dt = h / 11025; lo, hi = max(0, int(a / dt)), min(len(e), int(b / dt)); on = e > np.percentile(e[lo:hi], 90) * .10; out = []
+    for i in range(lo, hi):
+        if not on[i]: continue
+        if out and i * dt - out[-1][1] < .16: out[-1][1] = i * dt
+        else: out.append([i * dt, i * dt])
+    return [(round(p, 3), round(q, 3)) for p, q in out if q - p > .06]
 
 
 def crowd_of(wav, tmp):
@@ -128,6 +140,7 @@ def main():
             if os.environ.get('CQ_NEED_VOICE'): sys.exit('townlaw: no voice (%s)' % exc)
             print('townlaw: no voice (%s): a silent preview' % exc, file=sys.stderr); K.CHOSEN['voice'] = 'off'
     sp, voices, sounds, hush = build(story, tmp, speak, per)
+    if 'song_t0' in sp and st.get('sung'): end = sp['dur'] - st.get('end_mute', 0); sp['sung'] = [(round(p - sp['song_t0'], 3), round(min(q - sp['song_t0'], end), 3)) for p, q in sung(song_dir, sp['song_t0'] - 1, sp['song_t0'] + sp['dur'] + 1) if p - sp['song_t0'] < end]
     if 'song_t0' in sp: t0 = sp.pop('song_t0'); sp['drums'] = [(round(t - t0, 3), k, v) for t, k, v in drum_hits(song_dir, t0 - 1, t0 + sp['dur'] + .5)]
     sp.update(seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or 1), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
     if os.environ.get('CQ_BENCH'): sp['bench'] = [float(x) for x in os.environ['CQ_BENCH'].split(',')]
@@ -156,7 +169,7 @@ def main():
     if voices:
         import voice
         vs = [(crowd_of(v[0], tmp) if v[3] == 'crowd' else v[0], v[1], v[2]) for v in voices]
-        audio = voice.mix(wav, vs, os.path.join(tmp, 'mix.m4a'), duck_db=st.get('duck', -13.0), stems=voice.stems_of(song_dir), t0=t0)
+        audio = voice.mix(wav, vs, os.path.join(tmp, 'mix.m4a'), duck_db=st.get('duck', -13.0), stems=voice.stems_of(song_dir), t0=t0, mute=[(sp['dur'] - st['end_mute'], sp['dur'] + 1)] if st.get('end_mute') else None)
     audio = sfx.lay(audio, sfx.track(sounds, sp['dur'], os.path.join(tmp, 'sfx.wav')), os.path.join(tmp, 'laid.wav'), db=-9)
     audio = sfx.master(audio, os.path.join(tmp, 'master.m4a'))
     if sound:

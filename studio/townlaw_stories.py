@@ -63,7 +63,7 @@ STORIES = {
         ('n', "Our basketball team has never *scored*.", [('gym', 1, {})], dict(sfx=[('tick', .5), ('tick', 1.0), ('tick', 1.5)])),
         ('n', "I was on nine too. Then I got the *hiccups*.", [('bed', 1, dict(ev=E(-.4)))], dict(sfx=[('pop', E(-.4), .9)])),
         ('red', "Hic!", [('hic', .46, {'in': 'bedroom', 'ev': .26}), ('roof', .54, {})], HIC(hold=1.0, hud=J(10, .26), sfx=[('hic', 0), ('boing', .26), ('crash', .46), ('whoosh', .8)])),
-        ('n', "The doctor told me to hold my *breath*.", [('breath', 1, {})], {}),
+        ('n', "The doctor told me to hold my *breath*.", [('hold', 1, {})], {}),
         ('red', "Hic!", [('hic', 1, {'in': 'doctor', 'ev': .26})], HIC(hold=.85, hud=J(11, .26), sfx=[('hic', 0), ('boing', .26), ('crash', .46), ('thud', 1.0)])),
         ('n', "So the whole town tried to *scare* it out of me.", [('sneak', 1, {})], {}),
         ('crowd', "BOO!", [('boo', 1, dict(ev=.52))], dict(big=1, on=.52, hold=.75, hud=J(12, .52), sfx=[('hit', 0, .5), ('boing', .52), ('whoosh', .6)])),
@@ -100,19 +100,21 @@ STORIES = {
         ('n', "It said... what *is* that?", [('knock', 1, {})], dict(hush=1)),
         ('blue', "Bring a *box*.", [('knock', 1, {})], dict(hold=.4)),
     ]),
-    # Talk: the voice is gone from 98.6 to 102.3 s, digital silence in its stem, and comes back loud. Everybody but the piano stops
-    'freeze': dict(song='talk', cue=(98.6, 102.3), draft=dict(sing='the singer on a roof, a street moving to her mouth, stopping dead when it closes', barber='a barber, scissors open, one half of a haircut', goalie='a goalkeeper in mid air, the ball past him, a seagull nest on his glove', roof='two movers on a roof with a piano on a rope, Blue below tying a shoe', breath='the singer breathing in: 98.6', slip='every person still, the rope running, the piano coming down in real time, Blue\'s eyes the only thing that moves', red='Red across the street, frozen mid step, his eyes going from the piano to the singer', hum='Red\'s mouth: closed, trembling, open', move='102.3: Blue steps left, the piano lands where he was, on the beat', bow='Red singing in the wreckage, the street moving to him, badly', stopred='Red stops to bow; everybody freezes'), beats=[
+    # Talk: the singer stops at 96.65 s (only an echo after it) and comes back at 102.38. The crowd lives on the clock of the vocal stem,
+    # so it also stops in every breath between two phrases. `sung`: SPEC.sung, and the singer is not muted under the narrator;
+    # end_mute: the singer cut off for the last so many seconds, for the last joke
+    'freeze': dict(song='talk', cue=(96.65, 102.38), sung=True, count=False, duck=-8.0, end_mute=.8, beats=[
         ('n', "In this town, nobody can *move* when the singer stops.", [('sing', 1, {})], {}),
-        ('n', "So never get a haircut near a *chorus*.", [('barber', 1, {})], {}),
+        ('n', "So never get a haircut during a *slow* song.", [('barber', 1, {})], {}),
         ('n', "Our goalie has been in the air since *March*.", [('goalie', 1, {})], {}),
-        ('n', "Then two guys lifted a *piano* over my brother.", [('roof', 1, {})], {}),
-        ('n', "And she took a *breath*.", [('breath', 1, {})], dict(hush=1)),
-        ('n', "People stop. Pianos *don't*.", [('slip', 1, {})], dict(gap=.5, say="[deadpan] People stop. Pianos don't.")),
-        ('n', "I couldn't move. But nobody said I couldn't *sing*.", [('red', .6, {}), ('hum', .4, {})], dict(gap=1.9)),
-        ('n', "", [('move', 1, {})], dict(gap=3.7, until=5.4, mute=1)),
+        ('n', "Then two guys lifted a *piano* over my brother.", [('crane', 1, {})], {}),
+        ('n', "And the singer took a *breath*.", [('breath', 1, {})], {}),
+        ('n', "People stop. Pianos *don't*.", [('slip', 1, {})], dict(gap=.75, say="[deadpan] People stop. Pianos don't.", sfx=[('crack', -.3, .5)])),
+        ('n', "I couldn't move. But nobody said I couldn't *sing*.", [('stuck', .62, {}), ('hum', .38, {})], dict(gap=2.75)),
+        ('n', "", [('move', 1, {})], dict(gap=5.73, until=7.75, mute=1, sfx=[('whoosh', 0, .6), ('crash', .42, 1.2), ('boom', .42, .8)])),
         ('n', "I'm not *good*.", [('bow', 1, {})], dict(say="[deadpan] I'm not good.")),
-        ('blue', "Don't *stop*.", [('bow', 1, {})], {}),
-        ('n', "So now I can never...", [('stopred', 1, {})], dict(hold=.5)),
+        ('blue', "Don't *stop*.", [('dont', 1, {})], {}),
+        ('n', "So now I can never...", [('never', 1, {})], dict(hold=.75)),
     ]),
     # Hair of the Dog, its last half minute: the voice ends at 119.9 s, everything else at about 121. Red is the quiet after the song
     'parts': dict(song='hair-of-the-dog', cue=(119.9, 121.0), draft=dict(parts='a kitchen filling up: each person appears on the first note of their stem', mom='Mom, made of light at the edges, there while the voice sings, gone between lines', dad='Dad and the drums, blinking in on the hits', blue='Blue on the sofa, solid as long as the bass is', table='a table laid for five, four people, one empty chair with RED on it', empty='the last note: they go one by one, Mom first; the room is still; Red is in the chair', notes='Red reading notes stuck to the fridge: ATE YOUR CAKE. SORRY. MOM SAYS HI', tail='the record starts again; for its first breath all five are at the table', five='a hand up, a hand up, not quite touching', gone='the chair, empty'), beats=[
