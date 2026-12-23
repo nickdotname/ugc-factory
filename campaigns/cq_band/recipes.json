@@ -22142,6 +22142,77 @@
    },
    "lyrics_proven": false,
    "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01_breakdown_29891.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "breakdown",
+   "seed": 29891,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "Talk, built up one part at a time.",
+    "window": [
+     24.96,
+     44.63
+    ],
+    "parts": [
+     "BASS",
+     "DRUMS",
+     "REST"
+    ],
+    "hits": "project",
+    "mode": "build",
+    "sections": [
+     [
+      "BASS",
+      0.0,
+      3.93
+     ],
+     [
+      "BASS + DRUMS",
+      3.93,
+      7.87
+     ],
+     [
+      "BASS + DRUMS + THE REST",
+      7.87,
+      11.8
+     ],
+     [
+      "FULL MIX",
+      11.8,
+      19.67
+     ]
+    ],
+    "lift_db": {
+     "G0": 7.2,
+     "G1": -1.0,
+     "G2": -2.1
+    }
+   },
+   "knobs": {
+    "ask": "moving",
+    "accent": "mint",
+    "look": "gig",
+    "order": "bass-drums-vocals",
+    "mode": "build",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22348,18 +22419,35 @@
    "accent": [
     "coral",
     "ember",
-    "mint"
+    "mint",
+    "dusk",
+    "ice",
+    "sodium"
    ],
    "look": [
     "stage",
     "sprouts",
-    "gig"
+    "gig",
+    "foamroom",
+    "garage",
+    "rooftop",
+    "bedroom",
+    "car"
    ],
    "order": [
     "drums-bass-vocals",
     "bass-drums-vocals",
     "drums-vocals-bass",
     "vocals-drums-bass"
+   ],
+   "mode": [
+    "breakdown",
+    "build",
+    "strip",
+    "filter",
+    "room",
+    "solo",
+    "swap"
    ]
   },
   "sides": {
@@ -22723,18 +22811,35 @@
    ],
    "accent": [
     "coral",
+    "dusk",
     "ember",
-    "mint"
+    "ice",
+    "mint",
+    "sodium"
    ],
    "look": [
     "stage",
-    "gig"
+    "gig",
+    "foamroom",
+    "garage",
+    "rooftop",
+    "bedroom",
+    "car"
    ],
    "order": [
     "drums-bass-vocals",
     "bass-drums-vocals",
     "drums-vocals-bass",
     "vocals-drums-bass"
+   ],
+   "mode": [
+    "breakdown",
+    "build",
+    "strip",
+    "filter",
+    "room",
+    "solo",
+    "swap"
    ]
   },
   "sides": {
