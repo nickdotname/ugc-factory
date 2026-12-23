@@ -25,10 +25,9 @@ jobs:
       - name: render
         run: |
           mkdir -p out; export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)
-          read place song seed window < SPOTS_TRY
-          (while sleep 60; do echo "$(date +%T) $(ls /tmp/w/.work/v/ 2>/dev/null | wc -l) load $(cut -d' ' -f1-3 /proc/loadavg) chromes $(pgrep -fc type=gpu-process)"; done) &
+          read place song seed window _ < SPOTS_TRY
           time CQ_SPOTS_WORK=/tmp/w CQ_KNOBS="{\"place\":\"$place\"}" CQ_WINDOW=$window timeout 2160 python -W ignore studio/spots_video.py studio/songs/$song $seed out/spots_$place.mp4 </dev/null 2>&1 | tee out/spots_$place.log
-          kill %1; ls -la out
+          ls -la out
       - name: publish to anim-try-out
         if: always()
         env: {GH_TOKEN: "${{ github.token }}"}
