@@ -62,6 +62,16 @@
    "saves": 7
   },
   {
+   "handle": "8bit.tests",
+   "song": "Recess (Rewind)",
+   "style": "oddone",
+   "what": "bars · scatter",
+   "posted": "2026-12-22T19:13:53.630224Z",
+   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/1e60ad52-d7f9-4063-b7fb-aa3c7f48474a.mp4",
+   "score": 61.7,
+   "views": 6170
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Recess (Rewind)",
    "style": "cover_ascii",
@@ -84,16 +94,6 @@
    "views": 391,
    "shares": 4,
    "saves": 5
-  },
-  {
-   "handle": "8bit.tests",
-   "song": "Recess (Rewind)",
-   "style": "oddone",
-   "what": "bars · scatter",
-   "posted": "2026-12-22T19:13:53.630224Z",
-   "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/1e60ad52-d7f9-4063-b7fb-aa3c7f48474a.mp4",
-   "score": 50.2,
-   "views": 5022
   }
  ]
 }
