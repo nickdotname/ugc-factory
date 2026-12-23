@@ -95,9 +95,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b2b8fd997ccd0c07ee2828d",
           "last_error": null,
           "scheduled_for": "2026-12-25T18:00:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "one half at a time, then every beat, then a freeze\nMyth of Sisyphus – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
