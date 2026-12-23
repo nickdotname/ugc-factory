@@ -225,7 +225,7 @@ def read_pack(pack, out, lines=None):
             o = old['takes'][q]; raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(BANK, pack + '.ogg'), '-ss', '%.3f' % o['at'], '-t', '%.3f' % o['dur'], '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True).stdout
             y, rec = np.frombuffer(raw, 'float32'), {k: o[k] for k in o if k != 'at'}
         else:
-            y, sr, words, notes = read(who, text, log=lambda s: print(s, flush=True)); rec = dict(who=who, text=text, words=words, **notes, **({'seed': SEED} if SEED else {}))
+            y, sr, words, notes = read(who, text, log=lambda s: print(s, flush=True)); rec = dict(who=who, text=text, words=words, **notes, **({'seed': SEED} if SEED else {}), **({'aloud': 1} if aloud(text) != text else {}))
         y = np.concatenate([y, np.zeros(int(.25 * sr), 'float32')]); rec.update(at=round(at, 3), dur=round(len(y) / sr - .25, 3)); takes[q] = rec; parts.append(y); at += len(y) / sr
     wav = os.path.join(out, pack + '.wav'); sf.write(wav, np.concatenate(parts), sr)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-c:a', 'libopus', '-b:a', '48k', '-ac', '1', os.path.join(out, pack + '.ogg')], check=True); os.remove(wav)
