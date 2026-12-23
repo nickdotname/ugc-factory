@@ -74,14 +74,14 @@ def bake(o, f0, f1, fn, paths):
 
 
 def setup(P, seed):
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = P['spp']; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .05; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = P['spp']; cy.use_adaptive_sampling = True; cy.adaptive_threshold = P.get('thr', .06); cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
     if hasattr(cy, 'denoising_quality'): cy.denoising_quality = 'BALANCED'
-    cy.max_bounces = 4; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 2; cy.transparent_max_bounces = 10; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.seed = seed % 999; cy.use_animated_seed = False; cy.film_transparent_glass = False
-    sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = P['w'], P['h'], 100; sc.render.fps = P['fps']; sc.render.film_transparent = True; sc.render.use_motion_blur = not os.environ.get('NOMB'); sc.render.motion_blur_shutter = .4
+    B = P.get('bounces', 1); cy.max_bounces = B + 1; cy.diffuse_bounces = B; cy.glossy_bounces = 1; cy.transmission_bounces = 0; cy.transparent_max_bounces = 8; cy.adaptive_min_samples = 3; cy.use_light_tree = P.get('tree', True); cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.seed = seed % 999; cy.use_animated_seed = False; cy.film_transparent_glass = False
+    sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = P['w'], P['h'], 100; sc.render.fps = P['fps']; sc.render.film_transparent = True; sc.render.use_motion_blur = P.get('mb', True); sc.render.motion_blur_shutter = .4
     im = sc.render.image_settings; im.file_format = 'PNG'; im.color_mode = 'RGBA'; im.compression = 5; sc.view_settings.view_transform = 'AgX'
     try: sc.view_settings.look = 'AgX - Punchy'
     except Exception: pass
-    sc.view_settings.exposure = P.get('exposure', .35); sc.world = bpy.data.worlds.new('w'); cd = bpy.data.cameras.new('cam'); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_end = 300; cd.dof.use_dof = not os.environ.get('NODOF'); cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'; return sc, cam, cd
+    sc.view_settings.exposure = P.get('exposure', .55); sc.world = bpy.data.worlds.new('w'); cy.use_fast_gi = False; cd = bpy.data.cameras.new('cam'); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_end = 300; cd.dof.use_dof = True; cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'; return sc, cam, cd
 
 
 def window_box(leg, p, q, half, w, h):
@@ -108,7 +108,7 @@ def main(plan, out):
         jobs = [(f, f / fps - back, 0) for f in want if seg['t0'] <= f / fps < seg['t1']]
         if k: jobs += [(f, f / fps - back, 1) for f in want if segs[k - 1]['t0'] <= f / fps < seg['t0']]                       # seen through the window from the world before
         if k == 1: jobs += [(f, f / fps - D, 1) for f in want if f / fps >= segs[-1]['t0']]                                       # and from the bedroom at the very end
-        if k > 1: jobs += [(f, f / fps - back, 2) for f in want if seg['t0'] > segs[k - 1]['t0'] > f / fps >= segs[k - 1]['t0'] - 1.0]      # a window in a window, in the last second
+        if k > 1: jobs += [(f, f / fps - back, 2) for f in want if seg['t0'] > segs[k - 1]['t0'] > f / fps >= segs[k - 1]["t0"] - 2.6]      # a window in a window, in the last second or two
         sc, cam, cd = setup(P, P['seed'] + (0 if last else k)); W = kit.World(seg['seed']); W.phase, W.beat = phase, beat; tic = time.time()
         info = worlds.WORLDS[seg['world']](W, dict(pal=seg['pal'], font=P['font'], near=lambda t: leg.ev(t)[0].y)); g = W.group(); st = len(W.col.objects); hz, _ = worlds.HOSTS[nxt](W, W.portal_mat()); info['host_z'] = hz
         leg = Leg(dict(seg, t0=t0, t1=t1), nxt, info, P); legs.append((leg, back)); g.location = leg.foot; g.rotation_euler = (0, 0, -leg.yaw); g.scale = (leg.size,) * 3
@@ -148,7 +148,7 @@ def main(plan, out):
                 a, off = legs[-2]; ap, aq = (lambda M: (M @ p, Matrix.Rotation(-a.yaw, 4, 'Z').to_quaternion() @ q))(a.toB.inverted()); box, near = window_box(a, ap, aq, half, P['w'], P['h'])
                 if box is None: continue
                 cd.clip_start = max(.03 * s, near * a.s * .96); sc.render.use_border = True; sc.render.border_min_x, sc.render.border_max_x, sc.render.border_min_y, sc.render.border_max_y = box
-            cd.dof.focus_distance = 3.4 * s; cd.dof.aperture_fstop = cd.lens * 1e-3 / (2 * .017 * s); sc.frame_set(G(t)); tic = time.time(); tag = 'abc'[deep]; sc.render.filepath = os.path.join(out, '%05d_%s.png' % (f, tag)); bpy.ops.render.render(write_still=True)
+            cd.dof.focus_distance = 3.4 * s; cd.dof.aperture_fstop = cd.lens * 1e-3 / (2 * .017 * s); sc.frame_set(G(t)); past = (dart.matrix_world.translation - leg.E).dot(leg.dir); dart.hide_render = past > 0 if not deep else dart.matrix_world.translation.y < 0; tic = time.time(); tag = 'abc'[deep]; sc.render.filepath = os.path.join(out, '%05d_%s.png' % (f, tag)); bpy.ops.render.render(write_still=True)
             c = q.inverted() @ (Vector(spot[0]) + Vector((0, 0, .3)) - p)
             if not deep and -7 < c.z < -.6 and abs(c.x / -c.z) < half * P['w'] / P['h'] * .92 and abs(c.y / -c.z) < half * .75: seen.setdefault('%d %s' % (k, seg['world']), []).append(round(f / fps, 3))
             print('@@done %d %s %.1f' % (f, tag, time.time() - tic), flush=True)

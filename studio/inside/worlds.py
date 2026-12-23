@@ -165,7 +165,7 @@ def globe(W, o):
         W.move(g, at)
     fl = W.mat('#ffffff', 'matte', glow=.7)
     for k in range(230):
-        x, y, z0, v, p = r.uniform(-4, 4), r.uniform(.6, 12), r.uniform(0, 7), r.uniform(.7, 1.3), r.uniform(0, 6); W.move(W.ball(r.uniform(.018, .04), fl, (x, y, z0), sub=1), lambda t, x=x, y=y, z0=z0, v=v, p=p: dict(loc=(x + .3 * math.sin(p + t * 1.3), y + .2 * math.cos(p + t), (z0 - v * t) % 7)))
+        x, y, z0, v, p = r.uniform(-4, 4), r.uniform(1.2, 9.6), r.uniform(0, 7), r.uniform(.7, 1.3), r.uniform(0, 6); W.move(W.ball(r.uniform(.018, .04), fl, (x, y, z0), sub=1), lambda t, x=x, y=y, z0=z0, v=v, p=p: dict(loc=(x + .3 * math.sin(p + t * 1.3), y + .2 * math.cos(p + t), (z0 - v * t) % 7)))
     fairy(W, (-2.2, 4.4, 2.6), (2.3, 4.8, 2.8), 9, .5, ['#ff5a4a', '#ffd25a', '#5ad08a', '#5aa8ff']); fairy(W, (-2.4, 8.0, 3.0), (2.7, 8.4, 3.0), 10, .5, ['#ff5a4a', '#ffd25a', '#5ad08a', '#5aa8ff'])
     W.sun(24, -38, 1.5, '#ffb0a0' if o['pal'] != 1 else '#bcd4ff', 6); W.area((-4, 0, 9), (0, 7, 0), 6, 420, '#9fb0ff'); W.area((0, 9.0, 3.6), (0, 11.4, .8), 1.2, 60, '#ffd9a0')
     return dict(win=3.4, z=2.0, path=[(.55, 2.9, 1.75), (-.45, 5.7, 2.5), (.35, 8.4, 1.75)], exit=(0, 11.0, hill(0, 11.0) - .02, 0, 1.9), hides=[((1.15, 5.9, hill(1.15, 5.9) - .02), -2.4, 1.05), ((-1.15, 8.6, hill(-1.1, 8.6)), -.7, 1.05), ((1.2, 9.6, hill(1.2, 9.6)), -2.2, 1.0)])
@@ -245,6 +245,14 @@ def lunch(W, o):
     for k in range(40):
         x, y = r.choice([-1, 1]) * r.uniform(.8, 3.4), r.uniform(.8, 11.5); s = r.uniform(.09, .15); W.hop(W.ball(s, W.mat(r.choice(['#ff3b4a', '#ffd21f', '#3fc05a', '#3f8fff', '#ff7fd0', '#ff8a1f']), 'candy'), (x, y, s), (1, 1, .75), sub=2), r.uniform(.15, .55), 1, r.choice([0, 0, .5]))
     for x, y, c in ((-.95, 6.9, '#ff3f6a'), (3.3, 7.4, '#3fc87a')): j = W.group((x, y, 0)); W.lathe([(0, 0), (.42, 0), (.52, .75), (.48, .75), (.4, .06)], W.mat('#ffffff', 'clear'), parent=j); W.lathe([(0, .04), (.4, .04), (.49, .72), (.3, .86), (0, .9)], W.mat(c, 'candy'), parent=j); W.move(j, lambda t: dict(sq=1 - .16 * W.beat(t)))
+    # broccoli woods and lollipops down both sides, a banana for a moon, popcorn coming down
+    for k in range(15):
+        x, y = r.choice([-1, 1]) * r.uniform(3.6, 5.6), r.uniform(4.5, 14); g = W.group((x, y, 0), (0, 0, k), r.uniform(1.2, 2.1)); W.cyl(.17, 1.1, W.mat('#9fc86a', 'matte'), parent=g, r2=.24, n=14); [W.ball(r.uniform(.24, .36), W.mat(['#3f8f3a', '#4fa045', '#357f33'][j % 3], 'bread'), (.42 * math.cos(j * 2.4) * (j / 9) ** .5, .42 * math.sin(j * 2.4) * (j / 9) ** .5, 1.45 - .3 * j / 9), parent=g, sub=2) for j in range(10)]
+    for k, (x, y, z, R) in enumerate([(-1.7, 4.7, 3.3, .62), (1.8, 6.3, 4.1, .72), (-2.0, 8.9, 4.7, .8), (2.2, 11.2, 4.5, .85), (-3.5, 11.8, 5.6, .9), (.9, 13.0, 5.6, .8)]):
+        c = ['#ff4f7a', '#3fb8e8', '#ffc21f', '#8f5fe0', '#4fc86a', '#ff7a2f'][(k + o['pal']) % 6]; g = W.group((x, y, 0)); W.cyl(.05, z, W.mat('#ffffff', 'plastic'), parent=g, n=14); h = W.group((0, 0, z), (PI / 2, 0, 0), parent=g); W.cyl(R, .24, W.mat(c, 'candy'), (0, 0, -.12), parent=h, bev=.1); W.wire([((.06 + (R - .14) * u / 50) * math.cos(u * .42), (.06 + (R - .14) * u / 50) * math.sin(u * .42), .1) for u in range(51)], .05, W.mat('#ffffff', 'candy'), parent=h); W.move(h, lambda t, k=k: dict(rz=(1.6 if k % 2 else -1.6) * t)); W.sway(g, .05, 4, k)
+    W.wire([(.1 + 1.0 * math.cos(a), 13.4, 7.6 + 1.0 * math.sin(a)) for a in [3.5 + 2.4 * j / 12 for j in range(13)]], .27, W.mat('#ffd83a', 'matte'))
+    for k in range(46):
+        x, y, z0, v = r.uniform(-3.4, 3.4), r.uniform(1.4, 9.8), r.uniform(0, 7), r.uniform(1.2, 1.9); g = W.group((x, y, z0), scale=r.uniform(.5, .8)); [W.ball(.15, W.mat(['#fff4d8', '#ffe6a8'][j == 4], 'bread'), (.13 * math.cos(j * 1.7), .13 * math.sin(j * 1.7), .1 * (j % 2)), parent=g, sub=2) for j in range(5)]; W.move(g, lambda t, x=x, y=y, z0=z0, v=v, k=k: dict(loc=(x, y, .1 + (z0 - v * t) % 7), rot=(t * 2 + k, t * 1.4, k)))
     for k in range(3): W.box((1.1, 1.1, .12), W.mat('#e8b45a', 'bread'), (.0 + .06 * k, 11.1, .06 + .125 * k), (0, 0, .12 * k), .04)
     W.area((-5, 0, 9), (0, 7, 0), 5, 900, '#fff0d8'); W.area((5, 9, 7), (0, 6, 0), 4, 420, '#ffd0a0'); W.area((0, 7.5, 4.2), (0, 11, .8), 1.5, 90, '#ffffff')
     return dict(win=3.4, z=2.0, path=[(.35, 2.9, 1.5), (-.35, 5.7, 2.4), (.4, 8.4, 1.6)], exit=(0, 11.1, .4, 0, 1.8), hides=[((-1.0, 4.2, .02), -.5, 1.05), ((1.05, 6.4, .02), -2.4, 1.05), ((-1.2, 10.6, .02), -.7, 1.0)])
@@ -287,7 +295,9 @@ def book(W, o):
     W.dome([(-1, '#f4ead2'), (0, sky[0]), (.12, sky[1]), (.4, sky[2]), (1, sky[3])], 40); W.box((15, 15, .4), W.mat('#f7efda', 'paper'), (0, 6.5, -.2), bev=.05); W.box((.06, 15, .02), W.mat('#c9b993', 'paper'), (0, 6.5, .01), bev=0)
     for k in range(26):
         for sx in (-1, 1): W.box((r.uniform(1.4, 2.1), .07, .012), W.mat('#6a5f58', 'paper'), (sx * 2.0 + r.uniform(-.1, .1), .2 + .45 * k, .008), bev=0)
-    fold = lambda t, y, lead: 0 if False else None
+    for k in range(17): W.flat(disc(.34, 24, 1.3), .02, W.mat(['#f2b84a', '#e8903f'][k % 2], 'paper'), (.35 * math.sin(k * .7), .5 + .66 * k, .03), (0, 0, .2 * math.sin(k)), .004)
+    for k in range(46):
+        x, y = r.choice([-1, 1]) * r.uniform(.75, 2.6), r.uniform(.8, 11.4); g = W.group((x, y, 0), scale=r.uniform(.7, 1.15)); W.box((.03, .02, .42), W.mat('#4f9f4a', 'card'), (0, 0, .2), bev=0, parent=g); W.flat(star(5, .17, .55), .03, W.mat(r.choice(['#ff5f7a', '#ffd23a', '#ffffff', '#ff8a3f', '#b87fff']), 'card'), (0, -.02, .45), bev=.006, parent=g); W.sway(g, .2, 2, k * .3)
     def pop(ob, y, back=False):
         """Lies on the page and springs up just ahead of the camera."""
         def f(t):
@@ -323,13 +333,13 @@ def book(W, o):
 
 def space(W, o):
     """The solar system in a shoebox, due on Monday."""
-    r = W.r; ink, acc = [('#141a4a', '#ff7a4a'), ('#2a124a', '#4fd0e0'), ('#0a2a44', '#ffc83f')][o['pal'] % 3]; W.dome([(-1, ink), (1, ink)], 45)
+    r = W.r; ink, acc = [('#1f2a78', '#ff7a4a'), ('#48207a', '#4fd0e0'), ('#0f4470', '#ffc83f')][o['pal'] % 3]; W.dome([(-1, ink), (1, ink)], 45)
     card = W.mat('#c08a54', 'card'); inn = W.mat(ink, 'wall'); W.box((13, .3, 12), inn, (0, 13.4, 4.5), bev=0); W.box((.3, 15, 12), inn, (-5.4, 6.4, 4.5), bev=0); W.box((.3, 15, 12), inn, (5.4, 6.4, 4.5), bev=0); W.box((12, 15, .3), inn, (0, 6.4, 9.6), bev=0); fl = lambda x, y: .16 * math.sin(x * 1.1) * math.cos(y * .9) + .25 * (1 - math.exp(-(x / 3) ** 2))
     W.sheet(13, 17, W.mat('#c9c3cf', 'bread'), (0, 6.5, 0), h=fl, n=60)
     for k in range(24): x, y, s = r.uniform(-4.4, 4.4), r.uniform(.8, 12), r.uniform(.2, .75); W.ring(s, s * .2, W.mat('#b3acbd', 'bread'), (x, y, fl(x, y)), n=36, k=10); W.cyl(s * .9, .03, W.mat('#8f899c', 'bread'), (x, y, fl(x, y) - .0), n=36, bev=.01)
     for k in range(150):
         wall = r.choice('blrt'); p, q = r.uniform(0, 1), r.uniform(.12, 1); s = r.uniform(.04, .16); loc, rot = {'b': ((-5 + 10 * p, 13.2, 9 * q), (PI / 2, r.random(), 0)), 'l': ((-5.2, 13 * p, 9 * q), (PI / 2, r.random(), PI / 2)), 'r': ((5.2, 13 * p, 9 * q), (PI / 2, r.random(), -PI / 2)), 't': ((-5 + 10 * p, 13 * q, 9.4), (0, 0, r.random()))}[wall]; W.flat(star(r.choice([4, 5]), s), .02, W.mat(r.choice(['#fff6d0', '#ffe48a', '#c8f0ff']), 'paper', glow=2.2), loc, rot, .004)
-    P = [(-1.9, 4.4, 4.0, .85, ['#e8703f', '#f0a060', '#c8502f'], 0), (2.0, 6.2, 4.9, 1.15, ['#e8c890', '#d89a5a', '#f4e0b8'], 1), (-2.3, 8.6, 5.2, 1.0, ['#4f8fe0', '#6fb8f0', '#3f6fc0'], 0), (1.7, 2.7, 3.7, .5, ['#d8d0c8', '#b8b0a8', '#e8e0d8'], 0), (2.7, 10.2, 3.2, .7, ['#58c0a8', '#88e0c8', '#3f9f90'], 0), (-3.4, 6.2, 2.7, .55, ['#f07fa8', '#ffb0c8', '#d8608f'], 2), (.2, 9.4, 7.0, .8, ['#a878e0', '#c8a0f0', '#8858c0'], 1)]
+    P = [(-1.9, 4.4, 4.0, .85, ['#e8703f', '#f0a060', '#c8502f'], 0), (2.0, 6.2, 4.9, 1.15, ['#e8c890', '#d89a5a', '#f4e0b8'], 1), (-2.3, 8.6, 5.2, 1.0, ['#4f8fe0', '#6fb8f0', '#3f6fc0'], 0), (1.7, 2.7, 3.7, .5, ['#d8d0c8', '#b8b0a8', '#e8e0d8'], 0), (2.7, 10.2, 3.2, .7, ['#58c0a8', '#88e0c8', '#3f9f90'], 0), (-3.4, 6.2, 2.7, .55, ['#f07fa8', '#ffb0c8', '#d8608f'], 2), (.2, 9.4, 7.0, .8, ['#a878e0', '#c8a0f0', '#8858c0'], 1), (-1.5, 2.2, 3.0, .42, ['#ffd23a', '#fff0a0', '#e8a82f'], 1), (1.8, 8.4, 3.1, .5, ['#ff7f6a', '#ffb09a', '#d85a48'], 1), (-1.3, 10.4, 3.9, .55, ['#6fd0f0', '#b0ecff', '#4fa8d0'], 0), (3.2, 4.4, 2.5, .5, ['#b8e05a', '#dcf29a', '#8fb83a'], 0)]
     for k, (x, y, z, R, c, rg) in enumerate(P):
         g = W.group((x, y, z), (.25, .2, 0)); b = W.group(parent=g); W.ball(R, W.mat(c[0], 'felt'), parent=b)
         for j in range(3): q = (-.5 + .5 * j) * .9; e = math.sqrt(1 - q * q); W.ring(R * e * .985, R * .1, W.mat(c[1 + j % 2], 'felt'), (0, 0, R * q), parent=b, n=44, k=10)

@@ -1,4 +1,3 @@
-export CQ_WINDOW=40,60
-S=studio/songs/talk
-CQ_INSIDE=globe,weather,lunch,tank python studio/inside_video.py $S 5 out/a.png --small --frames 0,16,36,50,66,84,100,118,134,150,168,186,204,220,238
-CQ_INSIDE=book,space,play,globe python studio/inside_video.py $S 6 out/b.png --small --frames 0,30,50,66,84,100,118,134,150,168,186,204,320,340,358
+export CQ_WINDOW=40,60 CQ_INSIDE=lunch,space,book,tank
+S=studio/songs/talk; F=36,66,84,130,150,200,218,270,300
+for c in '{}' '{"mb":false}' '{"spp":3}' '{"bounces":0}' '{"spp":10,"bounces":2}'; do n=$((n+1)); echo "CASE $n $c"; CQ_IN_SET="$c" timeout 500 python studio/inside_video.py $S 5 out/c$n.png --frames $F; done
