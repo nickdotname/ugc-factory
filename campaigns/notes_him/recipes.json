@@ -2862,6 +2862,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_sign_him_516046.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "sign_him",
+   "seed": 516046,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "caption": "doctor said six weeks",
+    "sting": "he didn't say which six",
+    "scene": "deck",
+    "page": "him",
+    "t0": 50.8168,
+    "t1": 56.9707,
+    "hit": 2.3,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "him3",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
