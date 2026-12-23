@@ -2,7 +2,7 @@
 import json, os, re, subprocess, sys
 import pytest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(REPO, 'studio'))
+sys.path.insert(0, os.path.join(REPO, 'studio')); sys.path.insert(0, os.path.join(REPO, 'studio', 'animkit'))
 import narrator as N
 import voice as V
 
@@ -59,3 +59,21 @@ def test_a_story_nobody_has_read_falls_back_whole(tmp_path, monkeypatch):
 def test_the_night_installs_it_only_for_an_unread_story():
     with open(os.path.join(REPO, '.github', 'workflows', 'studio.yml'), encoding='utf-8') as f: y = f.read()
     assert 'studio/narrator.py --missing' in y and y.count('steps.narrator.outputs.unread > 0') == 2 and 'CQ_NARRATOR=' in y and '-gt 12' in y
+
+
+@pytest.mark.parametrize('paid', [True, False])
+def test_the_paid_voice_first_then_the_bank_then_kokoro(tmp_path, monkeypatch, paid):
+    """2026-12-23: voice.book (ElevenLabs) decides first; only when it says no is the bank asked, and Kokoro only without a reading."""
+    import moment_video as MV
+    said, asked = [], []
+    monkeypatch.setattr(V, 'book', lambda page, lines: said.append((page, [(t, f) for _r, t, f, _b in lines])) or paid)
+    monkeypatch.setattr(V, 'clips', lambda pack, lines, tmp: asked.append(pack) or {k: ('/nowhere/b%d.wav' % k, 1.0, []) for k in range(len(lines))})
+    monkeypatch.setattr(V, 'faster', lambda c, speed, out: c)
+    spoken = []
+    monkeypatch.setattr(V, 'speak', lambda text, voice='af_heart', speed=1.0, out_wav=None, tail=.25: spoken.append((text, voice)) or ('/nowhere/s.wav', 1.0, []))
+    monkeypatch.setattr(MV, 'inner_fx', lambda w, t, o: w); monkeypatch.setattr(MV, 'npc_fx', lambda w, t, o: w)
+    import specs
+    p = specs.TRIP_PLOTS['funeral'][0]; sp = dict(plot=p['beats'], plotname=p['name'], dur=22.5); MV.plot_voices(sp, str(tmp_path))
+    assert said[0][0] == 'trip' and sp['narrator'] == ('eleven' if paid else 'chatterbox')
+    assert (asked == []) == paid and bool(spoken) == paid
+    assert not spoken or set(spoken) <= set(said[0][1])                       # the free voice ids speak() is asked for are the ones that were booked

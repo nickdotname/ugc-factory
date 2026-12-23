@@ -6,12 +6,20 @@ word, and the words are things in the scene.
 
 Dylan, 2026-12-22, about a rapper's lyric videos: "We should prob do some stuff like this too." What they do: one gag a phrase, props that carry
 over, one palette, letters with weight. The staging is written by hand for each song (studio/animkit/skills/gags/<song>.js over toon.js), so a
-song plays its one verse; the words' times come from the song's lines.json. Exits 3 for a song with no staging."""
+song plays the verses written for it (studio/gags.json); the words' times come from the song's lines.json. Exits 3 when no live verse is left."""
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import knobs as K, pagetake as PT
 BUILD = os.path.join(HERE, 'animkit', 'skills', 'gags', 'build_gags.py')
-SONGS = {'hair-of-the-dog': dict(key='hair', first='Hair', t0=39.74, last='horsie', t1=53.5)}
+with open(os.path.join(HERE, 'gags.json'), encoding='utf-8') as _fh: VERSES = json.load(_fh)      # {slug: [{key, live, t0, t1, last, engine}]}
+
+
+def verse_of(slug):
+    """The verse to draw: the one named (CQ_GAG_VERSE, to look at one that is not live yet), else the song's first live verse the
+    page has not shown (CQ_GAG_SHOWN, a JSON list of slug/key from nightly.py). A verse is one film, so it is made once."""
+    vs = VERSES.get(slug) or []; want = os.environ.get('CQ_GAG_VERSE'); shown = json.loads(os.environ.get('CQ_GAG_SHOWN') or '[]')
+    if want: return next((v for v in vs if v['key'] == want), None)
+    return next((v for v in vs if v.get('live') and '%s/%s' % (slug, v['key']) not in shown), None)
 
 
 def words_of(song_dir, t0, t1):
@@ -20,8 +28,10 @@ def words_of(song_dir, t0, t1):
 
 
 def main():
-    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); slug = os.path.basename(os.path.normpath(song_dir)); v = SONGS.get(slug)
-    if not v: print('no staging for', slug); sys.exit(3)
+    song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); slug = os.path.basename(os.path.normpath(song_dir)); v = verse_of(slug)
+    if not v: print('no verse left to stage in', slug); sys.exit(3)
+    if v.get('engine'):                                  # a verse in another material has a renderer of its own (gags_<engine>.py: main(song_dir, seed, out, verse))
+        import importlib; return importlib.import_module('gags_' + v['engine']).main(song_dir, seed, out, v)
     song = PT.song_of(song_dir); t0 = v['t0']; dur = round(v['t1'] - t0, 3); words = [w for w in words_of(song_dir, t0, v['t1'])]
     n = next(i for i, (w, _s) in enumerate(words) if re.sub(r'\W', '', w) == v['last']); words = words[:n + 1]
     sp = dict(song=v['key'], dur=dur, words=words, beats=[round(b - t0, 3) for b in song['beat_times'] if t0 - .5 <= b < v['t1']], credit='♪ %s · @close__quarters' % song['title'])

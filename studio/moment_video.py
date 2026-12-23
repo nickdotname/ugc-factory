@@ -134,18 +134,19 @@ def plot_voices(sp, tmp):
     plot = [tuple(b) for b in (sp.get('plot') or [])]
     cd = sp.get('comedown') or 17.0
     said, bank = {}, {}
-    try:
-        if os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('off')
+    free = lambda who: VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
+    paid = voice.book('trip', [(who, text, free(who), PLOT_SPEEDS[0]) for _t, who, text in plot])
+    try:                                                                  # not bought: the storytellers' bank, then Kokoro
+        if paid or os.environ.get('CQ_NARRATOR_OFF'): raise voice.VoiceUnavailable('ElevenLabs reads it' if paid else 'off')
         bank = voice.clips('trip-%s' % sp.get('plotname'), lines_of(plot), tmp)
-    except Exception as exc: print('moment: the storytellers are not here (%s): Kokoro reads it' % exc, file=sys.stderr)
-    sp['narrator'] = 'chatterbox' if bank else 'kokoro'
+    except Exception as exc: print('moment: no storytellers (%s)' % exc, file=sys.stderr)
+    sp['narrator'] = 'chatterbox' if bank else 'eleven' if paid else 'kokoro'
 
     def say(k, speed):
         if (k, speed) not in said:
             t, who, text = plot[k]
-            if bank: said[(k, speed)] = voice.faster(bank[k], speed / PLOT_SPEEDS[0], os.path.join(tmp, 'p%02d_%s.wav' % (k, speed)))[:2]; return said[(k, speed)]
-            v = VOICE if who in ('INNER', 'OUTER') else specs.NPC_VOICE.get(who, 'af_sarah')
-            said[(k, speed)] = voice.speak(text, voice=v, speed=speed)[:2]
+            if bank: said[(k, speed)] = voice.faster(bank[k], speed / PLOT_SPEEDS[0], os.path.join(tmp, 'p%02d_%s.wav' % (k, speed)))[:2]
+            else: said[(k, speed)] = voice.speak(text, voice=free(who), speed=speed)[:2]
         return said[(k, speed)]
 
     def length(k, speed, at):                     # the peak's INNER is tape-slowed (inner_fx: asetrate 23040 of 24000)

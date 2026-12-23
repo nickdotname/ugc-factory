@@ -120,7 +120,7 @@ def narrate(beats, speed, cache):
     if 'bank' not in cache:
         cache['bank'] = {}
         try:
-            if topic and not os.environ.get('CQ_NARRATOR_OFF'): cache['dir'] = tempfile.mkdtemp(prefix='mind-voice-'); cache['bank'] = voice.clips('mind-' + topic, lines_of(topic), cache['dir'])
+            if topic and voice.engine() != 'eleven' and not os.environ.get('CQ_NARRATOR_OFF'): cache['dir'] = tempfile.mkdtemp(prefix='mind-voice-'); cache['bank'] = voice.clips('mind-' + topic, lines_of(topic), cache['dir'])
         except Exception as exc: print('mind: the storyteller is not here (%s): Kokoro reads it' % exc, file=sys.stderr)
     if cache['bank']: return [voice.faster(cache['bank'][i], 1 + (speed - SPEEDS[0]) * .8, os.path.join(cache['dir'], 'm%02d_%s.wav' % (i, speed)))[:2] for i in range(len(beats))]
     for b in beats:
@@ -156,6 +156,9 @@ def voiced(topic, pace, grid, t0, credit, speak=None):
     """The narrated plan: (spec, [(wav, at)]) read at the slowest speed that keeps the video inside TOTAL[1], or None when
     no speed fits or there is no narrator (the video is then made without a voice and records voice off)."""
     cache = {}
+    if speak is None:
+        import voice
+        voice.book('mind', [('narrator', say_text(b), VOICE, SPEEDS[0]) for b in S.TOPICS[topic]['beats']])
     speak = speak or (lambda beats, sp: narrate(beats, sp, cache))
     for sp_ in SPEEDS:
         try: said = speak(S.TOPICS[topic]['beats'], sp_)
@@ -163,7 +166,7 @@ def voiced(topic, pace, grid, t0, credit, speak=None):
             print('mind: no narrator (%s): voice off' % str(exc)[:200], file=sys.stderr); return None
         spec = spec_for(topic, pace, grid, t0, credit, [x[1] for x in said])
         if spec['dur'] <= TOTAL[1] + 0.5:
-            spec['voice'] = dict(speed=sp_, voice='chatterbox' if cache.get('bank') else VOICE)
+            spec['voice'] = dict(speed=sp_, voice='chatterbox' if cache.get('bank') else 'eleven' if voice.engine() == 'eleven' else VOICE)
             return spec, [(w, b['t0'] + LEAD) for (w, _), b in zip(said, spec['beats'])]
     print('mind: the narration does not fit in %.0f s at any speed: voice off' % TOTAL[1], file=sys.stderr)
     return None

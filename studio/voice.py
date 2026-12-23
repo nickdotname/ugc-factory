@@ -43,6 +43,49 @@ class VoiceUnavailable(RuntimeError):
     """No narration possible on this host: render without a voice."""
 
 
+# ---- the paid voice (ElevenLabs, studio/eleven.py; who speaks where: studio/cast.py) ---------------------------------
+_BOOK = {}                                       # (text, the free voice's name) -> (samples, words, the base speed) of a paid read
+
+
+def book(page, lines):
+    """Ask for a video's whole narration in the page's own ElevenLabs voices before any of it is laid out.
+    lines: [(role, text, free voice, base speed)] exactly as speak() will be called for them later. All or nothing: True, and
+    speak() then answers these lines from the paid reads (its `speed` relative to the base speed); or False, with one line in
+    the log, and speak() goes on with the free voice for all of them. A role the table does not cast keeps its free voice.
+    Never raises: a night does not die for a voice."""
+    _BOOK.clear()
+    try:
+        import eleven, cast
+        if not eleven.on(page): return False
+        pg = cast.PAGES[page]; roles, mood, model, by, got = pg['roles'], pg['mood'], pg['model'], {}, {}
+        for role, text, free, base in lines:
+            if role in roles:
+                ls = by.setdefault(roles[role]['id'], (roles[role], []))[1]
+                if (text, free, base) not in ls: ls.append((text, free, base))
+        if not by: return False
+        want = [(eleven.script([t for t, _f, _b in ls], mood), v) for v, ls in by.values()]
+        due = sum(eleven.cost(t, model) for t, v in want if not eleven.held(t, v, mood, model))
+        if due:                                      # the whole video must fit before its first line is bought
+            if not eleven._key(): raise eleven.Unavailable('no ELEVENLABS_API_KEY here')
+            eleven.guard(page, due)
+        for v, ls in by.values():
+            for (text, free, base), (y, w) in zip(ls, eleven.read_lines([t for t, _f, _b in ls], v, mood, page, SR, model)): got[(text, free)] = (y, w, base)
+        _BOOK.update(got); return True
+    except Exception as exc:
+        print('%s: the free voice tonight (%s)' % (page, str(exc)[:200] or type(exc).__name__), flush=True); return False
+
+
+def engine(): return 'eleven' if _BOOK else 'free'
+
+
+def _booked(text, voice, speed, out_wav):
+    import eleven, soundfile as sf
+    y, w, base = _BOOK[(text, voice)]; y, w = eleven.stretch(y, SR, w, speed / base)
+    if not out_wav: fd, out_wav = tempfile.mkstemp(prefix='voice-', suffix='.wav'); os.close(fd)
+    sf.write(out_wav, y, SR, subtype='PCM_16')
+    return out_wav, round(len(y) / SR, 3), w
+
+
 # ---- speech ---------------------------------------------------------------------------------------------------
 _PIPE = {}
 
@@ -82,7 +125,9 @@ def word_times(result, dur):
 
 
 def speak(text, voice='af_heart', speed=1.0, out_wav=None, tail=0.25):
-    """Read text aloud -> (wav path, seconds, [(word, start, end)]). Chunks (one per line) are joined back to back."""
+    """Read text aloud -> (wav path, seconds, [(word, start, end)]). Chunks (one per line) are joined back to back.
+    A line that book() holds is answered from the paid reading instead."""
+    if (text, voice) in _BOOK: return _booked(text, voice, speed, out_wav)
     import numpy as np, soundfile as sf
     pipe = pipeline()
     try: results = list(pipe(text, voice=voice, speed=speed))
