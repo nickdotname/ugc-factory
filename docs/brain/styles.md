@@ -1293,7 +1293,7 @@ Why: an instruction to your body in one line, a change you hear, faster on the b
 - The one in front or behind who owns the stretch is in time with his own words; the other's take is moved by whole bars. `find` picks a stretch where faces are seen, hands are not folded low and arms cut off by the phone's frame leave ours too.
 - Knobs: opens (first material, the freshness subject), pal, walk, drop. Songs: the ones they filmed themselves dancing to (Fixation, Won't Be the Same Again; Full Ride with one of them).
 - The painted bars are held at 10 pictures a second, which is what the cut-outs are; optical-flow in-betweens tore the arms. Fixation's measured beats slip around 0:85, so songs with a known Ableton project use its bar grid.
-- numpy, OpenCV, numba; about 9 minutes on a runner.
+- numpy, OpenCV, numba; 5.5 to 7.5 minutes on a runner.
 
 ## turn: the fake-out (2026-12-23, paused on psychedelic.station and math.explainer)
 `studio/turn_video.py`; scripts, facts and sources `studio/turn/scripts.py`; one film module (`sun.py`, `slinky.py`: camera, body, timing) and its shaders per script; `body.py` the person; `reads/` the voice. Research: [[reviews/2026-12-23-fakeout]].

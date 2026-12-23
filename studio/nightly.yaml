@@ -149,7 +149,7 @@ targets:
     trial: true
   - campaign: cq_band       # close__quarters, 2026-12-23 (studio/bandworlds_video.py): the two of them dancing in one take, they and the place
     style: bandworlds         # turned into oil paint, glass, thread, clay, paper, neon, a woodblock print, one a bar; the real footage on the drop.
-    paused: true              # until Dylan has seen the samples. ~10 min of a runner each. Trial reels only.
+    paused: true              # until Dylan has seen the samples. ~7 min of a runner each. Trial reels only.
     per_night: 1
     join: 20
     trial: true
