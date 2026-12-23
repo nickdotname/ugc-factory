@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (05:59, Dylan: "Yeah those are good"): **live** on @zoom.into.art: stained glass (Myth of Sisyphus) and the pop-up book (Full Ride), each once.
 - 2026-12-23 (05:43, Dylan: "yes yes yes"): **@zoom.into.art is the lyric films' page**: one a day, regular posts, each once, plus one painting game (artplay). seek and detail paused, posts a day 4 -> 2. Hair, manuscript, banknote, neon, bakery, vase, oil and woodblock are live; stained glass waits for his yes. The name stays; he changes the bio and picture.
 - 2026-12-23: `gags` verse **glass** (Myth of Sisyphus 0:56): a cathedral whose stained glass acts out the verse, engine studio/gags_glass.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-23: `gags` verse **popup** (Full Ride 1:17): a pop-up book in 3D, a school that unfolds into a royal court, engine studio/gags_popup.py, for @zoom.into.art. `live: false` until Dylan has seen it. [[styles]]
