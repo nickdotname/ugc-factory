@@ -1,0 +1,118 @@
+== alps
+  rivers eu 938544
+  dem 30 1 tiles, 1 found, max 3977.951
+  flood 12 s, catchments [(20323928, 850310), (20498112, 579517), (20504798, 1130173)]
+  meet at 46.414983878806005 9.663304333925453 height 2656.484375 gap 30.0 m; 0.18248287590894657 km from the known point
+  route {'main': 20323928, 'inland': 0, 'km_table': 1253.2, 'km_line': 1113.5, 'end': [51.96, 4.152], 'discharge': 2451} lead 6.3
+  route {'main': 20498112, 'inland': 0, 'km_table': 2894.9, 'km_line': 2604.4, 'end': [45.248, 29.698], 'discharge': 6745} lead 6.6
+  route {'main': 20504798, 'inland': 0, 'km_table': 518.3, 'km_line': 447.9, 'end': [44.96, 12.515], 'discharge': 1841} lead 3.3
+  dem 30 1 tiles, 1 found, max 3976.5981
+  dem 90 9 tiles, 9 found, max 3958.3086
+  level 1 100 km, 4449 rivers drawn
+  dem 90 140 tiles, 131 found, max 4534.907
+  level 2 500 km, 35772 rivers drawn
+  level 3 1361 km, 52703 rivers drawn
+  towns 0 [('Ferrara', 367.2)]
+  towns 1 [('Basel', 325.1), ('Mulhouse', 340.4), ('Strasbourg', 445.0), ('Karlsruhe', 509.3), ('Mannheim', 570.5), ('Mainz', 636.6), ('Wiesbaden', 642.2), ('Koblenz', 720.2), ('Bonn', 780.7), ('Cologne', 811.2), ('Düsseldorf', 857.4), ('Duisburg', 886.7), ('Arnhem', 982.4), ('Utrecht', 1042.4), ('Rotterdam', 1087.6)]
+  towns 2 [('Innsbruck', 197.1), ('Rosenheim', 298.7), ('Linz', 540.5), ('Vienna', 733.6), ('Bratislava', 793.2), ('Győr', 857.9), ('Budapest', 1005.8), ('Novi Sad', 1370.9), ('Belgrade', 1453.2), ('Drobeta-Turnu Severin', 1686.1), ('Ruse', 2106.8), ('Brăila', 2413.4), ('Galați', 2430.6), ('Tulcea', 2501.4)]
+== montana
+  rivers na 986463
+  rivers ar 324078
+  dem 30 1 tiles, 1 found, max 3083.2239
+  flood 12 s, catchments [(70045262, 604991), (70386275, 1046210), (70814357, 908799)]
+  meet at 48.572155713200985 -113.51690387322915 height 2405.24267578125 gap 30.0 m; 0.09486832980505139 km from the known point
+  route {'main': 70045262, 'inland': 0, 'km_table': 2811.9, 'km_line': 2454.4, 'end': [56.935, -92.74], 'discharge': 2750} lead 7.1
+  route {'main': 70386275, 'inland': 0, 'km_table': 1880.2, 'km_line': 1694.7, 'end': [46.26, -123.465], 'discharge': 7583} lead 4.6
+  route {'main': 70814357, 'inland': 0, 'km_table': 5606.8, 'km_line': 4948.4, 'end': [29.11, -89.265], 'discharge': 21894} lead 5.3
+  dem 30 1 tiles, 1 found, max 3083.446
+  dem 90 9 tiles, 9 found, max 3112.4912
+  level 1 100 km, 2331 rivers drawn
+  dem 90 143 tiles, 143 found, max 3713.2983
+  level 2 500 km, 29740 rivers drawn
+  level 3 2293 km, 122382 rivers drawn
+  towns 0 [('Kennewick', 1235.7), ('Vancouver', 1581.5), ('Portland', 1581.5)]
+  towns 1 [('Saskatoon', 968.8)]
+  towns 2 [('Sioux City', 2189.7), ('Council Bluffs', 2350.6), ('Omaha', 2356.3), ('Kansas City', 2698.5), ('Kansas City', 2698.5), ('Independence', 2713.6), ('Columbia', 2967.0), ('St. Charles', 3191.5), ('St. Louis', 3254.1), ('Memphis', 3852.8), ('Baton Rouge', 4606.2), ('Metairie', 4784.7), ('New Orleans', 4796.7)]
+== icefield
+  rivers na 986463
+  rivers ar 324078
+  dem 30 4 tiles, 4 found, max 3684.641
+  flood 13 s, catchments [(70045262, 926839), (70386275, 611916), (80044492, 1021245)]
+  meet at 52.15924581778305 -117.32107798436932 height 2944.892578125 gap 30.0 m; 3.0746707140765497 km from the known point
+  route {'main': 70045262, 'inland': 0, 'km_table': 2889.2, 'km_line': 2545.5, 'end': [56.935, -92.74], 'discharge': 2750} lead 6.0
+  route {'main': 70386275, 'inland': 0, 'km_table': 1776.9, 'km_line': 1632.6, 'end': [46.26, -123.465], 'discharge': 7583} lead 10.4
+  route {'main': 80044492, 'inland': 0, 'km_table': 3928.5, 'km_line': 3521.7, 'end': [69.248, -135.156], 'discharge': 9232} lead 6.0
+  dem 30 1 tiles, 1 found, max 3683.1875
+  dem 90 12 tiles, 12 found, max 3655.279
+  level 1 100 km, 3066 rivers drawn
+  dem 90 158 tiles, 158 found, max 3616.6963
+  level 2 500 km, 34480 rivers drawn
+  level 3 2136 km, 94328 rivers drawn
+  towns 0 [('Kennewick', 1173.6), ('Vancouver', 1519.3), ('Portland', 1519.3)]
+  towns 1 [('Edmonton', 471.4)]
+  towns 2 []
+== bohemia
+  rivers eu 938544
+  dem 30 4 tiles, 4 found, max 1422.7334
+  flood 12 s, catchments [(20282220, 616118), (20282318, 1039097), (20498112, 904785)]
+  meet at 50.148731608830936 16.78890535478064 height 989.219970703125 gap 30.0 m; 0.9716480844420987 km from the known point
+  route {'main': 20282220, 'inland': 0, 'km_table': 1029.6, 'km_line': 879.6, 'end': [53.544, 9.865], 'discharge': 873} lead 11.9
+  route {'main': 20282318, 'inland': 0, 'km_table': 764.8, 'km_line': 667.0, 'end': [53.556, 14.602], 'discharge': 594} lead 4.5
+  route {'main': 20498112, 'inland': 0, 'km_table': 2309.0, 'km_line': 2094.2, 'end': [45.248, 29.698], 'discharge': 6745} lead 1.5
+  dem 30 4 tiles, 4 found, max 1422.7827
+  dem 90 12 tiles, 12 found, max 1586.3687
+  level 1 100 km, 2049 rivers drawn
+  dem 90 134 tiles, 134 found, max 3515.7517
+  level 2 461 km, 26512 rivers drawn
+  level 3 1025 km, 42058 rivers drawn
+  towns 0 [('Wrocław', 217.1), ('Zielona Góra', 406.9), ('Szczecin', 647.9)]
+  towns 1 [('Hradec Králové', 96.9), ('Pardubice', 118.2), ('Usti Nad Labem', 297.2), ('Dresden', 375.3), ('Magdeburg', 601.5), ('Hamburg', 874.6)]
+  towns 2 [('Olomouc', 84.0), ('Zlín', 132.6), ('Bratislava', 282.0), ('Győr', 346.7), ('Budapest', 495.6), ('Novi Sad', 860.7), ('Belgrade', 943.1), ('Drobeta-Turnu Severin', 1175.9), ('Ruse', 1596.6), ('Brăila', 1903.2), ('Galați', 1920.4), ('Tulcea', 1991.2)]
+== africa
+  rivers af 1527551
+  dem 30 2 tiles, 2 found, max 1322.8503
+  flood 12 s, catchments [(10047863, 850509), (10521208, 1085725), (11137695, 623766)]
+  meet at 9.170891312550737 23.48459743742015 height 1044.6973876953125 gap 30.0 m; 3.8639487574241977 km from the known point
+  route {'main': 10047863, 'inland': 0, 'km_table': 5223.5, 'km_line': 4802.8, 'end': [31.444, 30.385], 'discharge': 1934} lead 4.2
+  route {'main': 10521208, 'inland': 1, 'km_table': 1670.5, 'km_line': 1489.0, 'end': [13.077, 14.527], 'discharge': 878} lead 9.0
+  route {'main': 11137695, 'inland': 0, 'km_table': 3129.8, 'km_line': 2855.5, 'end': [-6.069, 12.465], 'discharge': 39637} lead 9.2
+  dem 30 2 tiles, 2 found, max 1322.7056
+  dem 90 9 tiles, 9 found, max 1366.0347
+  level 1 100 km, 1924 rivers drawn
+  dem 90 103 tiles, 102 found, max 2917.3535
+  level 2 500 km, 22591 rivers drawn
+  level 3 2834 km, 126974 rivers drawn
+  towns 0 [('Sarh', 769.2), ("N'Djamena", 1338.3)]
+  towns 1 [('Bangui', 1239.9), ('Kinshasa', 2388.4), ('Brazzaville', 2391.0), ('Matadi', 2732.1), ('Boma', 2782.4)]
+  towns 2 [('Malakal', 1075.2), ('Kosti', 1569.0), ('Omdurman', 1873.1), ('Khartoum', 1873.1), ('Shendi', 2054.3), ('Ad-Damir', 2184.6), ('Atbarah', 2197.6), ('Aswan', 3701.8), ('Kom Ombo', 3742.8), ('Isna', 3855.9), ('Luxor', 3913.9), ('Qena', 3971.7), ('Girga', 4083.3), ('Sohag', 4121.5), ('Asyut', 4216.1), ('Mallawi', 4298.2), ('El Minya', 4347.2), ('Samalut', 4367.2), ('Beni Suef', 4465.0), ('Giza', 4580.2), ('Cairo', 4586.0), ('Rashid', 4802.8)]
+== pennsylvania
+  rivers na 986463
+  rivers ar 324078
+  dem 30 4 tiles, 4 found, max 795.2734
+  flood 14 s, catchments [(70367865, 461284), (70580124, 1363575), (70814357, 735141)]
+  meet at 41.844946292852036 -77.83991624061326 height 763.603759765625 gap 30.0 m; 0.3 km from the known point
+  route {'main': 70367865, 'inland': 0, 'km_table': 956.6, 'km_line': 868.9, 'end': [46.815, -71.194], 'discharge': 12344} lead 3.1
+  route {'main': 70580124, 'inland': 0, 'km_table': 439.3, 'km_line': 392.2, 'end': [39.569, -76.098], 'discharge': 1171} lead 4.4
+  route {'main': 70814357, 'inland': 0, 'km_table': 3705.7, 'km_line': 3291.5, 'end': [29.11, -89.265], 'discharge': 21894} lead 4.5
+  dem 30 4 tiles, 4 found, max 795.1522
+  dem 90 12 tiles, 12 found, max 792.24133
+  level 1 100 km, 3158 rivers drawn
+  dem 90 131 tiles, 123 found, max 1489.025
+  level 2 500 km, 41688 rivers drawn
+  level 3 1362 km, 85566 rivers drawn
+  towns 0 [('Harrisburg', 284.2), ('York', 315.2)]
+  towns 1 [('Rochester', 174.7), ('Montréal', 619.2), ('Trois-Rivières', 744.8), ('Québec', 868.9)]
+  towns 2 [('Pittsburgh', 428.2), ('Beaver Falls', 469.4), ('Cincinnati', 1119.7), ('Covington', 1122.7), ('Louisville', 1320.4), ('New Albany', 1326.5), ('Evansville', 1588.9), ('Memphis', 2195.9), ('Baton Rouge', 2949.3), ('Metairie', 3127.8), ('New Orleans', 3139.8)]
+== wyoming
+  rivers na 986463
+  dem 30 2 tiles, 2 found, max 4185.9756
+  flood 12 s, catchments [(70386275, 315522), (70765249, 903122), (70814357, 1341356)]
+  meet at 43.38860875256135 -109.78784190997683 height 3525.56494140625 gap 30.0 m; 0.5692099788303082 km from the known point
+  route {'main': 70386275, 'inland': 0, 'km_table': 2140.6, 'km_line': 1899.4, 'end': [46.26, -123.465], 'discharge': 7583} lead 5.6
+  route {'main': 70765249, 'inland': 0, 'km_table': 2572.6, 'km_line': 2188.6, 'end': [31.919, -114.956], 'discharge': 89} lead 4.0
+  route {'main': 70814357, 'inland': 0, 'km_table': 5587.0, 'km_line': 4967.3, 'end': [29.11, -89.265], 'discharge': 21894} lead 4.5
+  dem 30 2 tiles, 2 found, max 4076.209
+  dem 90 12 tiles, 12 found, max 4163.203
+  level 1 100 km, 1859 rivers drawn
+  dem 90 134 tiles, 134 found, max 4318.7886
+  level 2 500 km, 22799 rivers drawn
