@@ -818,9 +818,13 @@
      "none": [
       4,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       3.6,
 =======
       3.61,
+>>>>>>> Stashed changes
+=======
+      3.6,
 >>>>>>> Stashed changes
       0.569
      ],
@@ -2735,7 +2739,11 @@
      "under 20s": [
       30,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       17.05,
+=======
+      17.06,
+>>>>>>> Stashed changes
 =======
       17.06,
 >>>>>>> Stashed changes
@@ -13892,7 +13900,11 @@
      "tunnel": [
       24,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       15.95,
+=======
+      15.96,
+>>>>>>> Stashed changes
 =======
       15.96,
 >>>>>>> Stashed changes
@@ -20725,9 +20737,13 @@
      "sides": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.7,
 =======
       1.71,
+>>>>>>> Stashed changes
+=======
+      1.7,
 >>>>>>> Stashed changes
       0.662
      ]
@@ -21605,9 +21621,13 @@
      "left": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.7,
 =======
       1.71,
+>>>>>>> Stashed changes
+=======
+      1.7,
 >>>>>>> Stashed changes
       0.662
      ]
@@ -21628,9 +21648,13 @@
      "parts": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.7,
 =======
       1.71,
+>>>>>>> Stashed changes
+=======
+      1.7,
 >>>>>>> Stashed changes
       0.662
      ]
@@ -21811,9 +21835,13 @@
      "agar": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.7,
 =======
       1.71,
+>>>>>>> Stashed changes
+=======
+      1.7,
 >>>>>>> Stashed changes
       0.662
      ],
@@ -21949,9 +21977,13 @@
      "dish": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.7,
 =======
       1.71,
+>>>>>>> Stashed changes
+=======
+      1.7,
 >>>>>>> Stashed changes
       0.662
      ]
@@ -23990,9 +24022,13 @@
      "recess_rewind/s06": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.52,
 =======
       1.51,
+>>>>>>> Stashed changes
+=======
+      1.52,
 >>>>>>> Stashed changes
       0.456
      ],
@@ -24206,9 +24242,13 @@
      "20-35s": [
       25,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       17.87,
 =======
       17.88,
+>>>>>>> Stashed changes
+=======
+      17.87,
 >>>>>>> Stashed changes
       0.412
      ],
@@ -27832,9 +27872,13 @@
      "full": [
       27,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       21.08,
 =======
       21.09,
+>>>>>>> Stashed changes
+=======
+      21.08,
 >>>>>>> Stashed changes
       0.536
      ],
@@ -33019,9 +33063,13 @@
      "notta_problem": [
       9,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       5.4,
 =======
       5.39,
+>>>>>>> Stashed changes
+=======
+      5.4,
 >>>>>>> Stashed changes
       0.498
      ],
@@ -36623,9 +36671,13 @@
      "wont_be_the_same_again": [
       16,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       11.48,
 =======
       11.49,
+>>>>>>> Stashed changes
+=======
+      11.48,
 >>>>>>> Stashed changes
       0.477
      ],
@@ -36919,9 +36971,13 @@
      "wont_be_the_same_again/s03": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.38,
 =======
       1.37,
+>>>>>>> Stashed changes
+=======
+      1.38,
 >>>>>>> Stashed changes
       0.422
      ],
@@ -41705,9 +41761,13 @@
      "notta_problem": [
       10,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       7.46,
 =======
       7.47,
+>>>>>>> Stashed changes
+=======
+      7.46,
 >>>>>>> Stashed changes
       0.5
      ]
@@ -43711,9 +43771,13 @@
       1,
       0.49,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       0.509
 =======
       0.51
+>>>>>>> Stashed changes
+=======
+      0.509
 >>>>>>> Stashed changes
      ],
      "talk/s04": [
@@ -44089,9 +44153,13 @@
      "Chile": [
       5,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       3.73,
 =======
       3.74,
+>>>>>>> Stashed changes
+=======
+      3.73,
 >>>>>>> Stashed changes
       0.487
      ],
@@ -45996,7 +46064,11 @@
       1,
       0.76,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       0.737
+=======
+      0.738
+>>>>>>> Stashed changes
 =======
       0.738
 >>>>>>> Stashed changes
@@ -46269,7 +46341,11 @@
       1,
       0.68,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       0.813
+=======
+      0.812
+>>>>>>> Stashed changes
 =======
       0.812
 >>>>>>> Stashed changes
@@ -46308,7 +46384,11 @@
       1,
       0.76,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       0.737
+=======
+      0.738
+>>>>>>> Stashed changes
 =======
       0.738
 >>>>>>> Stashed changes
@@ -46448,9 +46528,13 @@
      "under 10s": [
       25,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       17.03,
 =======
       17.02,
+>>>>>>> Stashed changes
+=======
+      17.03,
 >>>>>>> Stashed changes
       0.635
      ]
@@ -46609,9 +46693,13 @@
      "glide": [
       24,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       14.43,
 =======
       14.44,
+>>>>>>> Stashed changes
+=======
+      14.43,
 >>>>>>> Stashed changes
       0.505
      ],
@@ -46700,9 +46788,13 @@
      "none": [
       15,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       10.99,
 =======
       11.0,
+>>>>>>> Stashed changes
+=======
+      10.99,
 >>>>>>> Stashed changes
       0.49
      ],
@@ -46928,7 +47020,11 @@
       1,
       0.68,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       0.813
+=======
+      0.812
+>>>>>>> Stashed changes
 =======
       0.812
 >>>>>>> Stashed changes
@@ -46967,7 +47063,11 @@
       1,
       0.76,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       0.737
+=======
+      0.738
+>>>>>>> Stashed changes
 =======
       0.738
 >>>>>>> Stashed changes
@@ -48444,7 +48544,11 @@
      "find B before the drop": [
       2,
       1.91,
+<<<<<<< Updated upstream
       0.263
+=======
+      0.262
+>>>>>>> Stashed changes
      ]
     },
     "knob:accent": {
@@ -50086,9 +50190,13 @@
      "rocket": [
       29,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       12.02,
 =======
       12.01,
+>>>>>>> Stashed changes
+=======
+      12.02,
 >>>>>>> Stashed changes
       0.497
      ]
@@ -50328,6 +50436,9 @@
       1,
       0.41,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
       0.337
 =======
       0.338
@@ -50476,6 +50587,9 @@
       1,
       0.41,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+>>>>>>> Stashed changes
       0.337
 =======
       0.338
@@ -51028,9 +51142,13 @@
      "evil_close_quarters": [
       8,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       5.77,
 =======
       5.78,
+>>>>>>> Stashed changes
+=======
+      5.77,
 >>>>>>> Stashed changes
       0.399
      ],
@@ -53690,9 +53808,13 @@
      "i don't need a man i need someone to hold the bag while i try things on": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.41,
 =======
       1.42,
+>>>>>>> Stashed changes
+=======
+      1.41,
 >>>>>>> Stashed changes
       0.828
      ],
@@ -54053,9 +54175,13 @@
      "h003": [
       2,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       1.41,
 =======
       1.42,
+>>>>>>> Stashed changes
+=======
+      1.41,
 >>>>>>> Stashed changes
       0.828
      ],
@@ -58208,9 +58334,13 @@
      "under 10s": [
       25,
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
       15.32,
 =======
       15.33,
+>>>>>>> Stashed changes
+=======
+      15.32,
 >>>>>>> Stashed changes
       0.533
      ],
