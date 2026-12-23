@@ -1,21 +1,20 @@
 inside: bedroom@0.00 > globe@1.98 > weather@4.94 > lunch@7.90 > space@10.85 > bedroom@13.77 | 15.2 s | duck | 'a yellow duck is hiding\nin every toy'
 built bedroom in 0.1 s, 244 things
 built globe in 0.1 s, 924 things
-built weather in 0.1 s, 224 things
-144 a 8.7
-168 a 8.4
-built lunch in 0.2 s, 1198 things
-144 b 1.1
-168 b 3.4
-192 a 5.9
-216 a 5.2
-240 a 6.3
-built space in 0.2 s, 411 things
-144 c 0.4
-168 c 0.5
-192 b 0.6
-216 b 1.6
-240 b 6.4
+336 b 0.3
+360 b 0.5
+built weather in 0.0 s, 224 things
+built lunch in 0.1 s, 1198 things
+built space in 0.1 s, 411 things
+264 a 6.5
+288 a 6.6
+312 a 6.0
 built bedroom in 0.1 s, 244 things
-216 c 0.3
-240 c 0.4
+264 b 0.3
+288 b 0.9
+312 b 3.7
+336 a 4.9
+360 a 5.1
+built globe in 0.1 s, 924 things
+288 c 0.2
+312 c 0.2
