@@ -104,7 +104,7 @@ def finish(y, want=-11.0, ceil=-1.6):
 
 def aac(y):
     """y after the round trip through the encoder main() uses."""
-    f = '/tmp/cq-a-%d' % os.getpid(); sf.write(f + '.wav', y, SR, subtype='FLOAT'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f + '.wav', '-c:a', 'aac', '-b:a', '224k', f + '.m4a'], check=True); r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f + '.m4a', '-f', 'f32le', '-ac', '2', '-'], capture_output=True).stdout; os.remove(f + '.wav'); os.remove(f + '.m4a'); return np.frombuffer(r, np.float32).reshape(-1, 2).astype(np.float64)
+    f = '/tmp/cq-a-%d' % os.getpid(); sf.write(f + '.wav', y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f + '.wav', '-c:a', 'aac', '-b:a', '224k', f + '.m4a'], check=True); r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f + '.m4a', '-f', 'f32le', '-ac', '2', '-'], capture_output=True).stdout; os.remove(f + '.wav'); os.remove(f + '.m4a'); return np.frombuffer(r, np.float32).reshape(-1, 2).astype(np.float64)
 
 
 def limited(y, want, ceil):
