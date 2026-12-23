@@ -9458,6 +9458,390 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_tripintro_356895.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 356895,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 48.22,
+    "trial": true
+   },
+   "knobs": {
+    "place": "dinner",
+    "plot": "selfmodel",
+    "message": "Social -50 / pass the potatoes",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "low",
+    "entities": "place",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01_tripintro_394191.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 394191,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 23.4,
+    "t1": 45.9
+   },
+   "knobs": {
+    "place": "dinner",
+    "plot": "gravy",
+    "message": "Family dinner / the roast is staring",
+    "wallpaper": "sky",
+    "flavor": "tunnel",
+    "angle": "close",
+    "entities": "place",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "free",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_tripintro_197462.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "tripintro",
+   "seed": 197462,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 77.14,
+    "t1": 99.64,
+    "trial": true
+   },
+   "knobs": {
+    "place": "classroom",
+    "plot": "program",
+    "message": "Focus -100 / the board is breathing",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "game",
+    "entities": "jesters",
+    "duo": "none",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_triptake_485592.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "triptake",
+   "seed": 485592,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 1.1954,
+    "t1": 23.7704,
+    "route": [
+     "home",
+     "classroom",
+     "funeral",
+     "bedroom",
+     "street"
+    ],
+    "stunts": [
+     "roll",
+     "push",
+     "loop",
+     "whip"
+    ]
+   },
+   "knobs": {
+    "open": "home",
+    "pace": "five",
+    "duo": "santa",
+    "message": "Who is dancing? / you, or the song?",
+    "wallpaper": "mustard",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_harmo_714694.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "harmo",
+   "seed": 714694,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "caption": "one pen, no hands",
+    "freqs": [
+     1.09663,
+     1.09663,
+     1.10519,
+     1.13089
+    ],
+    "phases": [
+     0.0,
+     6.216,
+     1.571,
+     4.645
+    ],
+    "damping": 0.00494,
+    "seconds": 14.17,
+    "trial": true
+   },
+   "knobs": {
+    "ratio": "1:1",
+    "palette": "neon",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01-s05_mind_506480.mp4",
+   "song": "notta-problem",
+   "section": "s01-s05",
+   "style": "mind",
+   "seed": 506480,
+   "window": [
+    25.72,
+    123.57
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 96.184,
+    "topic": "anesthesia",
+    "kind": "mind",
+    "sources": [
+     "AAGBI 2021",
+     "BROWN, LYDIC & SCHIFF 2010",
+     "BROWN, LYDIC & SCHIFF 2010 \u00b7 NEJM",
+     "CASALI 2013 \u00b7 SCI TRANSL MED",
+     "ETHER \u00b7 MORTON, MASS GENERAL 1846",
+     "FRANKS 2008",
+     "FRANKS 2008 \u00b7 NAT REV NEUROSCI",
+     "MONITORING STANDARDS \u00b7 AAGBI 2021",
+     "NAP5 \u00b7 ROYAL COLLEGE OF ANAESTHETISTS 2014",
+     "PURDON 2013 \u00b7 PNAS"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "anesthesia",
+    "pace": "calm",
+    "voice": "on",
+    "look": "stick",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.51,
+    "bass": 0.38,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05-s07_spirit_101438.mp4",
+   "song": "notta-problem",
+   "section": "s05-s07",
+   "style": "spirit",
+   "seed": 101438,
+   "window": [
+    101.28,
+    162.11
+   ],
+   "plan": {
+    "t0": 101.28,
+    "t1": 166.83,
+    "script": "mathgod",
+    "trial": true
+   },
+   "knobs": {
+    "script": "mathgod",
+    "being": "frog",
+    "place": "beach",
+    "spirit": "teal",
+    "spiritvoice": "daniel",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.76,
+    "bass": 0.51,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "talk",
+   "file": "talk_s01-s04_spirit_632805.mp4",
+   "song": "talk",
+   "section": "s01-s04",
+   "style": "spirit",
+   "seed": 632805,
+   "window": [
+    23.4,
+    94.91
+   ],
+   "plan": {
+    "t0": 23.4,
+    "t1": 85.66,
+    "script": "laststar",
+    "trial": true
+   },
+   "knobs": {
+    "script": "laststar",
+    "being": "frog",
+    "place": "desert",
+    "spirit": "teal",
+    "spiritvoice": "daniel",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.87,
+    "bass": 0.75,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_holo_578170.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "holo",
+   "seed": 578170,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "t0": 43.066,
+    "t1": 65.352,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "solar",
+    "pace": "twobar",
+    "open": "rainbow",
+    "q": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -9701,7 +10085,10 @@
     "Respect -100 / vibes +100",
     "You take a huge hit / before the math test",
     "Focus -100 / the board is breathing",
-    "Pop quiz: NOW / reality: optional"
+    "Pop quiz: NOW / reality: optional",
+    "You take a huge hit / family dinner in 5 min",
+    "Social -50 / pass the potatoes",
+    "Family dinner / the roast is staring"
    ],
    "wallpaper": [
     "teal",
@@ -9755,11 +10142,20 @@
     "program",
     "number",
     "something",
-    "second"
+    "second",
+    "gravy",
+    "grace",
+    "seconds",
+    "prediction",
+    "selfmodel"
    ],
    "acts": [
     "one",
     "four"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "triptake": {
@@ -9862,6 +10258,10 @@
    "stage": [
     "cards",
     "room"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "spirit": {
@@ -9918,13 +10318,16 @@
     "violet",
     "moss",
     "amber",
-    "cyan"
+    "cyan",
+    "lime"
    ],
    "spiritvoice": [
     "emma",
     "fable",
     "lewis",
-    "onyx"
+    "onyx",
+    "daniel",
+    "echo"
    ],
    "paper": [
     "teal",
@@ -10172,12 +10575,12 @@
    },
    "place": {
     "room": 1.0,
-    "forest": 1.0,
-    "desert": 6.0,
-    "rooftop": 4.0,
-    "lake": 3.0,
-    "cave": 0.5,
-    "beach": 4.0
+    "forest": 2.0,
+    "desert": 0.3,
+    "rooftop": 0.7,
+    "lake": 7.0,
+    "cave": 1.0,
+    "beach": 1.0
    }
   }
  },
@@ -10385,16 +10788,9 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / off to the DMT realm",
-    "Fun +1000 / reality: loading...",
-    "Third eye: OPEN / please do not disturb",
-    "You close your eyes / and the room melts",
-    "You hear colours / Fun: maxed out",
-    "Reality -50 / vibes +500",
-    "The walls breathe / just a little",
-    "Leaving the body / back in 3 minutes",
-    "Mind: expanding / please wait...",
-    "Ego: deleted / vibes: immaculate"
+    "You take a huge hit / before the math test",
+    "Focus -100 / the board is breathing",
+    "Pop quiz: NOW / reality: optional"
    ],
    "wallpaper": [
     "teal",
@@ -10434,15 +10830,19 @@
     "jesters"
    ],
    "plot": [
-    "breathing",
-    "doorbell",
-    "mirror",
-    "something",
-    "second"
+    "question14",
+    "slides",
+    "attendance",
+    "program",
+    "number"
    ],
    "acts": [
     "one",
     "four"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "triptake": {
@@ -10545,6 +10945,10 @@
    "stage": [
     "cards",
     "room"
+   ],
+   "reader": [
+    "free",
+    "eleven"
    ]
   },
   "spirit": {
@@ -10596,13 +11000,12 @@
     "valve"
    ],
    "spirit": [
-    "amber",
-    "violet",
-    "cyan"
+    "lime",
+    "teal"
    ],
    "spiritvoice": [
-    "onyx",
-    "lewis"
+    "daniel",
+    "echo"
    ],
    "paper": [
     "teal",

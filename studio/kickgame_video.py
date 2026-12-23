@@ -32,6 +32,7 @@ import json, math, os, random, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import knobs as K
+import loopend
 
 W, H, FPS = 1080, 1920, 30
 XC = 130                                          # centre of the action: clear of Instagram's buttons on the right
@@ -486,7 +487,7 @@ class Video:
         if tail > LOOP_TAIL: return o
         if not hasattr(self, '_f0'): self._f0 = self.frame(0).astype(np.float32)
         a = (LOOP_TAIL + 1 - tail) / (LOOP_TAIL + 1)
-        return (o.astype(np.float32) * (1 - a) + self._f0 * a).astype(np.uint8)
+        return loopend.turn(o, self._f0, a)
 
     # ------------------------------------------------------------ the sound
     def gain(self, sr, length):

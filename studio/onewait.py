@@ -21,6 +21,7 @@ for _p in (os.path.join(HERE, 'mathviz'), HERE):
     if _p not in sys.path: sys.path.insert(0, _p)
 import beat as audio
 import knobs as K
+import loopend
 
 W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 TAIL = 8                                   # the last frames fade into frame 0: the replay has no seam
@@ -94,7 +95,7 @@ class Base:
         o = self.picture(i)
         if self.first is None and i == 0: self.first = o.astype(np.float32)
         if i >= self.n - TAIL and self.first is not None:
-            a = (i - (self.n - TAIL) + 1) / (TAIL + 1); o = (o.astype(np.float32) * (1 - a) + self.first * a).astype(np.uint8)
+            a = (i - (self.n - TAIL) + 1) / (TAIL + 1); o = loopend.turn(o, self.first, a)
         return o
 
     def record(self):

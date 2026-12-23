@@ -7,9 +7,9 @@ The top of the screen is an editor holding the whole program (a few lines of num
 characters); the square under it is what that program draws, frame by frame. The program shown is the program run:
 each PROGRAMS entry is exec'd every frame with t (seconds), k (the kick, 0..1), b (the bass) and N in scope, and
 returns points (x, y in -1..1) with a hue each, or (for the field ones) a brightness per pixel.
-Since 2026-11-27 the program types itself in over the first bar (two lines a beat) into an empty editor over an empty
-square, and the picture lands on the first kick after the last line, so the causality code -> picture is seen and the
-first second moves; the k token lights on every kick. Everything written sits inside Instagram's safe area (y 250-1500,
+The picture runs from frame 0, always (2026-12-22): from 2026-11-27 the program typed itself in over an empty square, and
+a third of the page's videos still opened on that blank box, or showed the picture for 6 frames and took it away. The
+`opener` knob now only says how the program arrives over the running picture; the k token lights on every kick. Everything written sits inside Instagram's safe area (y 250-1500,
 left of the right-hand 150 px): editor from y 330 in 38 px mono, lines at most 36 characters, credit at y 1478.
 Knobs: program, palette, glow, trail. Since 2026-12-02 two programs end in a finished state (tiles: a 10 PRINT maze
 flipped tile by tile into perfect diamonds; seeds: a sunflower disc filled seed by seed).
@@ -39,7 +39,7 @@ x = r * cos(a) * (1 + w)
 y = r * sin(a) * (1 - w)
 c = r + .1 * t""",
     'knot': """s = linspace(0, 2 * pi, N)
-p, q = 3, 5 + round(2 * k)
+p, q = 3, 5 + 2 * round(k)
 R = cos(q * s) + 2
 x = R * cos(p * s + t) / 3.2
 y = R * sin(p * s + t) / 3.2
@@ -304,6 +304,8 @@ PALETTES = {                                    # iq's cosine palettes: colour(h
     'ice': ([.5, .5, .5], [.5, .5, .5], [1, 1, .5], [.8, .9, .3]),
     'acid': ([.5, .5, .5], [.5, .5, .5], [2, 1, 0], [.5, .2, .25]),
 }
+# Seconds the clock has already run at frame 0: these start from nothing (no seed has landed, the sun is under the sea).
+AHEAD = {'seeds': 1.3, 'heart': 0.9, 'sunrise': 0.9, 'city': 0.6}
 NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where', 'log')}
 NS['round'] = round
 NS['range'] = range
@@ -344,16 +346,12 @@ class Video:
         done = self.typed_at[-1]; soon = lambda fs: [int(f) for f in fs if done - 2 <= f <= done + min(a['spb'] * FPS, 15)]
         kicks, beats = soon(a['kicks']), soon(f for _b, f in a.get('beats') or [])
         self.land = min(kicks[0] if kicks else beats[0] if beats else int(done), max(0, n - 1))
-        # 'live' (2026-12-21): the picture runs from frame 0 while the program types itself in over the first second. The page
-        # is skipped more than any other winner (57-60% against petri's 33%), and frame 0 was an empty box; the page's
-        # bauhaus clips, which open on the running picture, are skipped 50-55% on three of four posts (a hint).
-        self.start = 0 if self.opener.kind == 'live' else self.land
+        if self.opener.kind == 'none': self.land = 0; self.typed_at = [0.0] * len(self.lines)
+        self.ahead = AHEAD.get(self.prog, 0.0)
         self.kick_frames = set(int(f) for f in a['kicks'])
         self._editor = {}
-        # the `opener` knob (studio/opener.py), both drawn here: 'none' is the typing as it was; 'peek' shows the finished
-        # picture in the square for the first 6 frames, then the editor types it (the end result first, then the process);
-        # 'fast' types it in 0.6 s (above). Own dice, so the other knobs come out as before.
-        self._peek = None
+        # the `opener` knob (studio/opener.py), over a picture that is running: 'none' has the whole program there on frame 0,
+        # 'live' types it in over 1.5 s, 'fast' in 0.6 s (above). Own dice, so the other knobs come out as before.
 
     def colour(self, h):
         a, b, c, d = (np.array(x, np.float32) for x in PALETTES[self.pal])
@@ -396,7 +394,7 @@ class Video:
         self._editor[key] = np.asarray(im); return self._editor[key]
 
     def canvas(self, i):
-        t = (i - self.start) / FPS; S = self.S
+        t = i / FPS + self.ahead; S = self.S
         ns = dict(NS, t=t, k=float(self.kick[i]), b=float(self.bass[i]), N=60000)
         exec(self.compiled, ns)
         if 'F' in ns:
@@ -421,7 +419,7 @@ class Video:
 
     def wide_frame(self, i):
         """The picture on top at the phone's full width, fading into the page; the program under it, one line lit a beat."""
-        run = i >= self.start; pic = self.canvas(i) if run else np.full((W, W, 3), 12, np.float32); out = np.full((H, W, 3), 8, np.float32); out[:W] = pic
+        pic = self.canvas(i); out = np.full((H, W, 3), 8, np.float32); out[:W] = pic
         far = cv2.resize(cv2.GaussianBlur(cv2.resize(pic[W // 2:][::-1], (54, 27), interpolation=cv2.INTER_AREA), (0, 0), 5), (W, H - W), interpolation=cv2.INTER_CUBIC)
         fall = np.linspace(1, 0, H - W)[:, None, None] ** 1.5; out[W:] += far * 0.30 * fall; e = np.linspace(0, 1, 70)[:, None, None]; e = e * e * (3 - 2 * e); out[W - 70:W] = out[W - 70:W] * (1 - e) + (8 + far[:1] * 0.30) * e
         chars = len(self.code) + 1 if i >= self.land else self.typed(i); x0 = 64
@@ -440,7 +438,7 @@ class Video:
                 if left <= 0: d.rectangle((x + 2, y + 4, x + 16, y + self.lh - 6), fill=(236, 238, 245))
                 break
         noun = NOUNS.get(self.prog); d.text((40, 1112), '%d lines of python %s' % (len(self.lines), 'draw this ' + noun if noun else 'draw all of this'), font=self.f_wide, fill=(250, 250, 252), anchor='lm')
-        d.text((1036, 1112), 't = %5.2f' % (max(0, i - self.start) / FPS), font=self.f_t, fill=(255, 121, 198), anchor='rm')
+        d.text((1036, 1112), 't = %5.2f' % (i / FPS + self.ahead), font=self.f_t, fill=(255, 121, 198), anchor='rm')
         d.text((40, 1536), self.credit, font=self.f_ui, fill=(214, 216, 226), anchor='lm')
         return np.asarray(im)
 
@@ -451,20 +449,12 @@ class Video:
         e = self.draw_editor(chars, i in self.kick_frames or self.kick[i] > 0.85); ey = self.ey
         out[ey:ey + e.shape[0], 40:40 + e.shape[1]] = e
         S = self.S; cy = self.cy; x0 = (W - S) // 2
-        if i >= self.start: out[cy:cy + S, x0:x0 + S] = self.canvas(i)
-        elif self.opener.kind == 'peek' and i < 6:                                   # the result first: what these lines will draw
-            if self._peek is None:
-                keep = self.prev.copy(); self.prev = np.zeros_like(self.prev)
-                self._peek = self.canvas(min(self.n - 1, self.land + 2 * FPS)); self.prev = keep
-            out[cy:cy + S, x0:x0 + S] = self._peek * (1 - 0.5 * max(0, i - 3) / 3)
-        else: out[cy:cy + S, x0:x0 + S] = (14, 15, 20)                               # the empty square the program is about to draw in
+        out[cy:cy + S, x0:x0 + S] = self.canvas(i)
         im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
-        if i < self.start: d.rectangle((x0, cy, x0 + S - 1, cy + S - 1), outline=(40, 44, 56), width=2)
         d.text((40, 290), '%d lines of python. this is all of it.' % len(self.lines), font=self.f_head, fill=(235, 236, 242), anchor='lm')
-        run = i >= self.start
-        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running' if run else 'typing'), font=self.f_ui,
-               fill=((126, 231, 135) if (i // 15) % 2 == 0 else (80, 160, 95)) if run else (200, 205, 215), anchor='lm')
-        d.text((930, 1442), 't = %5.2f   k = %.2f' % (max(0, i - self.start) / FPS, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
+        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running'), font=self.f_ui,
+               fill=(126, 231, 135) if (i // 15) % 2 == 0 else (80, 160, 95), anchor='lm')
+        d.text((930, 1442), 't = %5.2f   k = %.2f' % (i / FPS + self.ahead, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
         d.text((40, 1478), self.credit, font=self.f_credit, fill=(225, 225, 232), anchor='lm')
         return np.asarray(im)
 
@@ -474,7 +464,7 @@ class Video:
             ims = []
             for f in range(max(fs) + 1):
                 if f in fs: ims.append(Image.fromarray(self.frame(f)).resize((360, 640)))
-                elif self.trail and f >= self.start: self.canvas(f)              # keep the trail honest
+                elif self.trail: self.canvas(f)              # keep the trail honest
             sheet = Image.new('RGB', (360 * len(ims), 640))
             for j, im in enumerate(ims): sheet.paste(im, (360 * j, 0))
             sheet.save(out); print('sheet', out, K.record()['knobs'], 'land', self.land, 'square', self.S); return
