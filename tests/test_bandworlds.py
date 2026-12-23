@@ -64,14 +64,18 @@ def test_the_film_keeps_the_videos_own_cuts(B, monkeypatch):
         v = B.video(os.path.join(SONGS, 'wont-be-the-same-again'), seed, t); assert isinstance(v, B.Film) and v.mats.count('real') == 1 and 11 < v.t1 - v.t0 < 14
         for a, b, c in zip(v.mats, v.mats[1:], v.scene[1:]): assert a != b
         for c in v.scene:
+            assert not c['up'] or v.mats[v.scene.index(c)] in (*B.FINE, 'real')
             assert v.mats[v.scene.index(c)] != 'clay' or c['shot']['place'] == 'pla'
             assert c['shot']['id'] not in B.INSTEAD and (c['shot']['place'] != 'bas' or v.mats[v.scene.index(c)] in ('neon', 'real'))
             for d, sh in c['cast']: assert d['id'] in clips and c['a'] + sh >= d['offset'] - .06
 
 
-def test_the_raised_finger_is_never_used(B):
+def test_a_raised_finger_is_left_out_or_drawn_with_the_whole_hand(B):
     for seed in range(6):
         v = B.Video(os.path.join(SONGS, 'fixation'), seed, 30. * seed)
+        for c, sh in v.cast:
+            for x, y in B.RAISED.get(c['id'], ()):
+                for m, a, b in zip(v.mats, v.bars, v.bars[1:]): assert not (a + sh < y and b + sh > x) or m in (*B.FINE, 'real'), (seed, m)
         for c, sh in v.cast: assert not B.spoiled(c, v.t0 + sh, v.t1 + sh)
 
 

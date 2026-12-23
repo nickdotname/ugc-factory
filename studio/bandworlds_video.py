@@ -43,11 +43,12 @@ TUBES = dict(a=dict(S.TUBE) | ({TOP: (1., .28, .35), JACKET: (.45, .40, 1.), HAI
 
 # seconds of a take that are never used (a raised finger in glass reads as another one)
 AVOID = {'fixation_a1': [(86.5, 88.1)]}
-# shots of the band's video that another shot stands in for (both hands up with a finger each), and shots with a finger up, never in glass
-INSTEAD = {'pla_n': 'pla_h'}; FINGERS = {'pla_j', 'pla_l'}
+# shots of the band's video that another one stands in for, from so many seconds into it (one bends down against the other; both hands up, a finger each),
+# and shots with a finger up
+INSTEAD = {'pla_f': ('pla_b', 0.), 'pla_n': ('pla_j', .63)}; FINGERS = {'pla_h', 'pla_j', 'pla_l'}; FINE = ('thread', 'oil', 'neon')      # FINE: stuffs in which a hand keeps all its fingers
 
 
-# fingers in the air: never in glass, whose panes run several fingers into one
+# fingers in the air: only in a stuff in which a hand keeps all its fingers (FINE), never one flat shape against a face
 RAISED = {'fixation_b1': [(102.5, 103.2)], 'fixation_a1': [(84.4, 85.2)]}
 
 
@@ -96,9 +97,11 @@ class Video:
         while rest: seq.append(rest.pop(next((i for i, m in enumerate(rest) if (m in dark) != (seq[-1] in dark)), 0)))
         seq = (seq * 2)[:s.n - 1]; s.mats = seq[:s.real] + ['real'] + seq[s.real:]; 
         up = lambda j: any(s.bars[j] + sh < y and s.bars[j + 1] + sh > x for c, sh in s.cast for x, y in RAISED.get(c['id'], ()))
-        if s.said != 'none' and 'glass' in s.mats and up(s.mats.index('glass')):
-            j = s.mats.index('glass'); i = next((i for i in [*range(1, s.n), 0] if s.mats[i] not in ('real', 'glass') and not up(i)), None)
-            if i is not None: s.mats[i], s.mats[j] = s.mats[j], s.mats[i]
+        for j in range(s.n):
+            if up(j) and s.mats[j] not in (*FINE, 'real'):
+                i = next((i for i in range(s.n) if s.mats[i] in FINE and not up(i)), None)
+                if i is not None: s.mats[i], s.mats[j] = s.mats[j], s.mats[i]
+        K.CHOSEN['opens'] = s.mats[0]
         s.people = P.People(); s.sets, s.done = {}, {}; s.layout(); s.nearer = [s.nearest(j) for j in range(s.n)]; s.write()
         if s.said != 'none' and not s.cards:                                              # nothing the band has confirmed here: the video without words, and it says so
             print('no confirmed words in this stretch (studio/lyrics_confirmed.json): made without'); s.said = 'none'; K.drop('words'); s.layout()
@@ -131,11 +134,11 @@ class Video:
         x, sr = bass(s.master, B[0], B[-1]); lv = [10 * math.log10(float(np.mean(x[int((p - B[0]) * sr):int((q - B[0]) * sr)] ** 2)) + 1e-9) for p, q in zip(B, B[1:])]; at = range(n - 3, n - 1) if s.drop == 'late' else range(n // 2 - 1, n // 2 + 1); real = max(at, key=lambda j: lv[j] - lv[j - 1])
         return cast, B, n, real, (o[3] if o else 0), (o[4] if o else 0)
 
-    def silent(s, a, b):
+    def silent(s, a, b, mid=.5):
         """What a stretch costs when words are wanted: the share of its bars in which none may be printed."""
         if s.said == 'none': return 0.
         if not hasattr(s, '_w'): W_ = lyrics.words(s.dir, 0, 1e4, DRAFT); s._w = np.array([w[1] for w in W_]); s._new = [True] + [p[0][-1] in ',.?!' or w[0][0].isupper() or w[1] - p[1] > .8 for p, w in zip(W_, W_[1:])]
-        i = int(np.searchsorted(s._w, a - .05)); mid = .5 * (i < len(s._w) and not s._new[i])                 # better to come in at the start of a phrase
+        i = int(np.searchsorted(s._w, a - .05)); mid = mid * (i < len(s._w) and not s._new[i])                 # better to come in at the start of a phrase
         return mid + 4. * float(np.mean([not ((s._w >= t) & (s._w < t + 2)).any() for t in np.arange(a, b - 1, 1.)]))
 
     def write(s):
@@ -278,14 +281,14 @@ class Film(Video):
             for g in shots[i + 1:]:
                 if abs(g['t0'] - run[-1]['t1']) > .08: break
                 run.append(g)
-            for n in (8, 7):
+            for n in (8, 7):                                                                # ends on one of the video's own cuts where it can
                 e = h['t0'] + n * bar
                 if e > run[-1]['t1'] + .1: continue
-                take = [g for g in run if g['t0'] < e - .3]; found.append((abs(h['t0'] - t0) / 30 + s.silent(h['t0'], e) + (2 * used.overlap(U, key, h['t0'], e) / (e - h['t0']) if U else 0) + .3 * (n < 8), h['t0'], n, take)); break
+                take = [g for g in run if g['t0'] < e - .3]; found.append((abs(h['t0'] - t0) / 8 + .6 * (min(abs(g['t1'] - e) for g in run) > .15) - .4 * len({g['place'] for g in take}) + s.silent(h['t0'], e, .1) + (2 * used.overlap(U, key, h['t0'], e) / (e - h['t0']) if U else 0) + .3 * (n < 8), h['t0'], n, take))
         if not found: return None
         _, a, n, take = min(found, key=lambda f: f[:2]); by = {c['id']: c for c in F['clips']}; s.key = key; s.scene = []; s.whole = n
         for g in take:                                                                    # a long shot is remade on its bars
-            z = min(g['t1'], a + n * bar); m = max(1, int((z - g['t0']) / bar + .25)); u = next((h for h in shots if h['id'] == INSTEAD.get(g['id'])), g); s.scene += [dict(shot=u, a=g['t0'] + j * bar, cast=[(by[w['clip']], u['t0'] - g['t0']) for w in u['who']]) for j in range(m)]
+            z = min(g['t1'], a + n * bar); m = max(1, int((z - g['t0']) / bar + .25)); o, skip = INSTEAD.get(g['id'], (g['id'], 0.)); u = next(h for h in shots if h['id'] == o); s.scene += [dict(shot=u, up=o in FINGERS and not skip and j == 0, a=g['t0'] + j * bar, cast=[(by[w['clip']], u['t0'] + skip - g['t0']) for w in u['who']]) for j in range(m)]
         B = [c['a'] for c in s.scene] + [a + n * bar]; N = len(s.scene); full = [j for j in range(N) if B[j + 1] - B[j] > 1.1 and s.scene[j]['shot']['place'] != 'bas']; mid = [j for j in full if .3 * N < j < .85 * N] or [j for j in full if 0 < j < N - 1] or [N // 2]; best = [j for j in mid if s.scene[j]['shot']['place'] == 'pla'] or mid; return s.scene[0]['cast'], B, N, r.choice(best), 0, 0
 
     def layout(s):
@@ -304,7 +307,7 @@ class Film(Video):
                 s.mats[j] = s.mats[i] if i is not None else next(m for m in ('oil', 'thread', 'wood') if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n]))
                 if i is not None: s.mats[i] = 'clay'
         for j, c in enumerate(s.scene):
-            if s.mats[j] == 'glass' and c['shot']['id'] in FINGERS: s.mats[j] = next(m for m in ('paper', 'oil', 'thread') if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n]))
+            if c['up'] and s.mats[j] not in (*FINE, 'real'): s.mats[j] = next(m for m in FINE if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n]))
         if 'opens' in K.CHOSEN: K.CHOSEN['opens'] = s.mats[0]
         for j in range(1, s.n):
             if s.mats[j] == s.mats[j - 1] and s.scene[j]['shot']['place'] != 'bas': s.mats[j] = next(m for m in seq if m not in (s.mats[j - 1], s.mats[(j + 1) % s.n], 'neon', 'clay'))
