@@ -320,6 +320,11 @@ targets:
     # live 2026-12-20 (Dylan: "all these new formats are great let's get them going")
     per_night: 1
     join: 25                   # the renderer cuts its own 15-25 s of whole bars from the window's start
+  - campaign: psy_station     # studio/paper_video.py (2026-12-22): lyric gags in cut paper (real card in Blender, stop motion, letters cut out of it).
+    style: paper               # One script per song (studio/paper/songs/), so far Won't Be the Same Again; vocals in, the words are the picture.
+    paused: true               # until Dylan has seen the sample
+    per_night: 1               # one song with one script is one video: more songs need scripts before this can run nightly
+    join: 16
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo
