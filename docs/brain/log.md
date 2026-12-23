@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (Dylan: "looking good"): **live**: `mazedash` on algorithm.races, one a day in `race`'s slot (350 median since 12-08), posts a day still 8. A different rule wins each night: `winner` is its subject. [[styles]]
 - 2026-12-23: **the fake-out, `turn`** (paused on psychedelic.station and math.explainer until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in; ray-marched in GLSL, one unbroken camera move, eight scripts, two drawn. Research: [[reviews/2026-12-23-fakeout]]. [[styles]]
 - 2026-12-23: **the story pages' plots**: all 20 trips rewritten (the first line asks about the impossible thing already in the picture, trip.html stages each plot by name and cuts by its lines), `rabbit` is a loop with a turn, 26 spirit seminars out of the draw (`CUT`), blox `words` / `cloud` new endings, `chalk` / `bro` / `no` / `hello` / `dream` restaged. ElevenLabs first, then the Chatterbox bank, then Kokoro. [[styles]]
 - 2026-12-22: **what.if.town and psychedelic.station, voice + writing + picture**: Chatterbox storytellers read every script once into `studio/voices/bank` (Kokoro is the fallback), 12 new blox stories and `lies` rewritten, 8 new spirit scripts, blox faces / street / golden light, the stone spirit's eyes fixed. [[narration]], [[styles]]
@@ -26,6 +27,7 @@ Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-22 (23:58, Dylan: "yes you can post these whenever"): **live**: the neon verse (Prologue) on @close__quarters, posted once.
 - 2026-12-22 (night): `gags` verse **vase** (Suspended 0:50): a Greek vase that comes alive as the camera goes round it, engine studio/gags_vase.py. `live: false` until Dylan has seen it. [[styles]]
 - 2026-12-22 (23:31, Dylan: "yes and yes"): **live**: the banknote verse (Won't Be the Same Again) on @close__quarters and the L train (`held`) on nyc.daily.aesthetic, each posted once.
+- 2026-12-22 (night): **`mazedash`** for algorithm.races: `race`'s mazes as bodies that run, with lava, a crown and a photo finish. Loops with a headline turn into frame 0 along an edge instead of dissolving (`studio/loopend.py`); tinycode has its picture on frame 0. [[styles]]
 - 2026-12-22 (22:50, Dylan: "They're good to be posted and yeah improve cinema"): **live**: math.explainer `doubling` (three a day in turn from four styles), December's birth flower on ascii.terminal.dreams, and ascii.cinema's still paintings replaced by the same eight as `sorted_` (#569). Posts a day unchanged.
 - 2026-12-22: **crowd games, second pass** (Dylan: more moving around): a real camera with a shot table per game, bigger dancing, several stories at once, a stage that listens to the stems. [[styles]]
 - 2026-12-23: **doubling: dominoes and pond** (math.explainer; held by `retire` and HELD until Dylan has seen them, sand and blocks stay live): two more questions, each its own world, the camera travelling all the time (Dylan on the day's other samples: "a little too still and not enough happening"). blocks: the far solid stays under the score cards.
