@@ -3,7 +3,7 @@ stands at, and every grain that has landed has its own place in it.
 
 A heap of n grains is a cone of n grains' volume, whatever n is, so a Heap gives each grain a place once and sorts the
 places from the inside out: the first n of them ARE the heap of n. Only the outer layers are drawn (the rest are there,
-under them). The eye is orthographic: two heaps side by side are at the same scale wherever they stand.
+under them). The eye is a real one and flies round them (sand.py): both heaps stand on one table, at one scale.
 Lengths are in grains (one grain is 1 across)."""
 import math
 import numpy as np, numba as nb
@@ -32,11 +32,13 @@ class Heap:
         self.p = p[:, k].T.astype(np.float32).copy(); self.s = s[k].astype(np.float32).copy(); self.n = n
         self.rnd = r.random((n, 3), dtype=np.float32)
 
-    def skin(self, n, deep=4.5):
-        """The outer layers of the heap when n grains lie in it: their numbers."""
+    def skin(self, n, deep=4.5, side=None):
+        """The outer layers of the heap when n grains lie in it: their numbers. side: the (x, y) the eye looks from, as a unit vector;
+        the slope turned away from it is left out."""
         if n <= 0: return np.zeros(0, np.int64)
-        a = int(np.searchsorted(self.s[:n], self.s[n - 1] - deep)); k = np.arange(a, n); p = self.p[a:n]
-        return k[(p[:, 1] < 2) | (p[:, 2] < 0) | (p[:, 2] / SLOPE + np.abs(p[:, 0]) > self.s[n - 1] - 5)]      # the far slope is behind the hill
+        a = int(np.searchsorted(self.s[:n], self.s[n - 1] - deep)); k = np.arange(a, n)
+        if side is None: return k
+        p = self.p[a:n]; return k[(p[:, 0] * side[0] + p[:, 1] * side[1] > -.30 * self.s[n - 1]) | (p[:, 2] > .55 * SLOPE * self.s[n - 1])]
 
     def top(self, n): return float(self.s[max(0, n - 1)]) * SLOPE
 
@@ -63,10 +65,10 @@ class Pour:
             elif i >= self.at[k] + drift: n = max(n, self.c[k] + int((self.c[k + 1] - self.c[k]) * ((i - drift - self.at[k]) / self.last[k]) ** (1 / self.RUSH)))
         return n
 
-    def grains(self, i, sky, drift):
+    def grains(self, i, sky, drift, side=None):
         """(positions, numbers) of every grain to draw at frame i; sky: how high the picture reaches; drift: a grain's slide, in frames."""
         h = self.h; still = self.still(i, drift)
-        out = [h.p[(s := h.skin(still))]]; ids = [s]
+        out = [h.p[(s := h.skin(still, side=side))]]; ids = [s]
         for k in range(len(self.at)):
             a, b = max(self.c[k], still), self.c[k + 1]
             if a >= b or i < self.at[k] - sky / self.v[k] - 1: continue
@@ -107,41 +109,51 @@ def in_sun(x, y, z, M, k, half, bias):
 
 
 @nb.njit(cache=False, fastmath=True)
-def splat(img, Z, P, C, r, cx, cy, zoom, ce, se, M, k, half, glow):
-    """Every grain a lit ball. P: places, C: its colour, r: its radius in px; Z: the depth so far."""
-    H, W = Z.shape; sx, sy, sz = SX, SY, SZ
-    # the sun seen from the eye: right, up, toward
-    lx = sx; ly = sz * ce + sy * se; lz = -sy * ce + sz * se
+def splat(img, Z, P, C, S, e, f, r, u, foc, cx, cy, M, k, half, small):
+    """Every grain a lit ball. P: places, C: its colour, S: its size (a grain is 1); e, f, r, u: the eye, and its ahead, right and up;
+    small: no ball is drawn with a smaller radius than this many px; Z: the depth so far."""
+    H, W = Z.shape; lx = SX * r[0] + SY * r[1] + SZ * r[2]; ly = SX * u[0] + SY * u[1] + SZ * u[2]; lz = -(SX * f[0] + SY * f[1] + SZ * f[2])
     hx, hy, hz = lx, ly, lz + 1; q = math.sqrt(hx * hx + hy * hy + hz * hz); hx /= q; hy /= q; hz /= q
     for i in range(P.shape[0]):
-        x, y, z = P[i, 0], P[i, 1], P[i, 2]; X = cx + x * zoom; Y = cy - (z * ce + y * se) * zoom; D = y * ce - z * se
-        if X < -r or Y < -r or X > W + r or Y > H + r: continue
-        a0, a1 = max(0, int(X - r)), min(W - 1, int(X + r) + 1); b0, b1 = max(0, int(Y - r)), min(H - 1, int(Y + r) + 1); sun = -1.0
+        x, y, z = P[i, 0], P[i, 1], P[i, 2]; dx, dy, dz = x - e[0], y - e[1], z - e[2]; D = dx * f[0] + dy * f[1] + dz * f[2]
+        if D < 3: continue
+        X = cx + (dx * r[0] + dy * r[1] + dz * r[2]) / D * foc; Y = cy - (dx * u[0] + dy * u[1] + dz * u[2]) / D * foc; R = max(small, .58 * S[i] * foc / D)
+        if X < -R or Y < -R or X > W + R or Y > H + R: continue
+        a0, a1 = max(0, int(X - R)), min(W - 1, int(X + R) + 1); b0, b1 = max(0, int(Y - R)), min(H - 1, int(Y + R) + 1); sun = -1.0
         for b in range(b0, b1 + 1):
-            ny = (Y - b) / r
+            ny = (Y - b) / R
             for a in range(a0, a1 + 1):
-                nx = (a - X) / r; w = 1 - nx * nx - ny * ny
+                nx = (a - X) / R; w = 1 - nx * nx - ny * ny
                 if w <= 0: continue
-                nz = math.sqrt(w); d = D - .5 * nz
+                nz = math.sqrt(w); d = D - .5 * S[i] * nz
                 if d >= Z[b, a]: continue
-                if sun < 0: sun = in_sun(x, y, z, M, k, half, .8)
-                Z[b, a] = d; dif = max(0.0, nx * lx + ny * ly + nz * lz); up = .5 + .5 * (ny * ce + nz * se); sp = max(0.0, nx * hx + ny * hy + nz * hz) ** 28
-                g = glow + .16 + .30 * up * (.5 + .5 * nz) + (1.25 * dif) * sun; s = .5 * sp * (.15 + .85 * sun)
+                if sun < 0: sun = in_sun(x, y, z, M, k, half, .5 * S[i] + .3)
+                Z[b, a] = d; dif = max(0.0, nx * lx + ny * ly + nz * lz); up = .5 + .5 * (nx * r[2] + ny * u[2] - nz * f[2]); sp = max(0.0, nx * hx + ny * hy + nz * hz) ** 28
+                g = .16 + .30 * up * (.5 + .5 * nz) + (1.25 * dif) * sun; s = .5 * sp * (.15 + .85 * sun)
                 img[b, a, 0] = C[i, 0] * g + s; img[b, a, 1] = C[i, 1] * g + s; img[b, a, 2] = C[i, 2] * g + s
 
 
 @nb.njit(cache=False, fastmath=True)
-def floor_(img, Z, base, line, cx, cy, zoom, ce, se, M, k, half, cell, faint):
-    """The table: its own colour, a grid of `cell` grains, and the heaps' shadows."""
+def floor_(img, Z, base, line, wall, e, f, r, u, foc, cx, cy, M, k, half, far, feet):
+    """The table, ruled in squares of 10 and 100 grains, the heaps' shadows on it, the dark under each heap (feet: x, y, radius), and the
+    room it runs away into (wall), `far` grains off."""
     H, W = Z.shape
     for b in range(H):
-        y = (cy - b) / zoom / se
         for a in range(W):
-            x = (a - cx) / zoom; s = in_sun(x, y, 0.0, M, k, half, .4); g = .55 + .45 * s
-            t = 0.0
+            p, q = (a + .5 - cx) / foc, (cy - b - .5) / foc; dx, dy, dz = f[0] + p * r[0] + q * u[0], f[1] + p * r[1] + q * u[1], f[2] + p * r[2] + q * u[2]; h = min(1.0, max(0.0, dz * 1.1)); Z[b, a] = 1e9
+            if dz > -1e-4:
+                for c in range(3): img[b, a, c] = wall[c] * (1 - .30 * h)
+                continue
+            D = -e[2] / dz; x, y = e[0] + D * dx, e[1] + D * dy; foot = D / foc; ft = foot * math.sqrt(1 + (dx * dx + dy * dy) / (dz * dz)); s = in_sun(x, y, 0.0, M, k, half, .4); g = .55 + .45 * s; t = 0.0
             for big in range(2):
-                c = cell * 10.0 if big else cell * 1.0; f = 1.0 if big else faint * 1.0
-                u = abs(x / c - math.floor(x / c + .5)) * c * zoom; v = abs(y / c - math.floor(y / c + .5)) * c * zoom * se; t = max(t, f * max(0.0, 1.6 - u), f * max(0.0, 1.6 - v))
-            t = min(t, 1.0) * .5; vig = 1 - .22 * (((a - W / 2) / W) ** 2 + ((b - H * .55) / H) ** 2) * 2
-            for c in range(3): img[b, a, c] = (base[c] * (1 - t) + line[c] * t) * g * vig
-            Z[b, a] = y * ce
+                c = 100.0 if big else 10.0; w = min(1.0, max(0.0, c / ft / 5 - 1))
+                if w <= 0: continue
+                v1, v2 = abs(x / c - math.floor(x / c + .5)) * c, abs(y / c - math.floor(y / c + .5)) * c; hw = .010 * c; t = max(t, w * max(0.0, 1 - max(0.0, min(v1, v2) - hw) / ft) * min(1.0, hw / ft + .5))
+            t *= .5
+            for i in range(feet.shape[0]):
+                d = math.hypot(x - feet[i, 0], y - feet[i, 1]) - feet[i, 2]
+                if d < 0: g *= .3
+                elif d < 12: g *= 1 - .35 * math.exp(-d / 3)
+            m = 1 - math.exp(-(D / far) ** 2)
+            for c in range(3): v = (base[c] * (1 - t) + line[c] * t) * g; img[b, a, c] = v + (wall[c] - v) * m
+            Z[b, a] = D
