@@ -23,6 +23,7 @@ class Video:
         with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: song = json.load(fh)
         bt = song.get('beat_times') or []; self.t0 = min((b for b in bt if b >= t0 - .05), default=t0); info = sf.info(os.path.join(song_dir, 'master.ogg'))
         self.clock = kit.Clock(bt, self.t0, mod.Game.TICKS)
+        if self.clock.spb < getattr(mod.Game, 'MIN_BEAT', 0) - .008: print('not rendered: %s needs a slower song' % self.game); sys.exit(3)
         if self.t0 + self.clock.n / FPS > info.duration: print('not rendered: the song ends first'); sys.exit(3)
         self.n = self.clock.n; self.g = mod.Game(self.clock, seed, '%s - %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
 

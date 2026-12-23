@@ -1353,7 +1353,7 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 | `sand` | 16-bit side-scroller, 270 x 480 | turquoise, coral, cream, full sun | hot sand, other people's things as stepping stones, the sea, the sandals. Red (Dylan) plays |
 | `lane` | isometric city builder, 360 x 640 | grass green, brick, asphalt | one more lane until one man is left, and he drives |
 | `hold` | electric pinball table, 540 x 960 | cream and red | on hold: caller 19 to 1, a human, "can you hold?" |
-- 40-44 beats (15-29 s by the song's tempo; under 0.345 s a beat it counts every second one), from a beat of the song; exits 3 where the song ends first. Something happens on every beat: a hop, a hit, a lane.
+- 40-44 beats (15-29 s by the song's tempo; under 0.345 s a beat it counts every second one), from a beat of the song; exits 3 where the song ends first, and `fridge` (much to read) on the three fastest songs. Something happens on every beat: a hop, a hit, a lane.
 - `park` and `hold` end on their own first picture; `fridge` starts again; the others dissolve into frame 0.
 - `play` is the SUBJECT and `REPEAT_DAYS` keeps a game off for 60 days, so six nights use them up: **a new game is a new file**, its name in `GAMES`, `captions/carts-<name>.txt`, a test runs it. Nothing borrowed: no real game, machine maker, character or sound.
 - Words sit in x 60-930, y 250-1500; the sound is the song with the game's bleeps ~15 dB under it.

@@ -5,6 +5,7 @@ A game is a class with
     TICKS     how many beats it lasts (a multiple of 4)
     FADE      frames that dissolve into frame 0 at the end; 0 where the game ends on its own first picture
     SFX       [(sound, beat, loudness)], see blip()
+    MIN_BEAT  (optional) seconds a beat it needs, where there is much to read
     CAPTION   what happens, in one line
     __init__(self, clock, seed, credit)   plays the whole game through once, in beats
     draw(self, b, i) -> H x W x 3 uint8 (or 1920 x 1080 x 3) for beat b, frame i

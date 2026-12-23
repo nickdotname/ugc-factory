@@ -24,6 +24,7 @@ def tone(c, m, a, b, k): t = bayer(W, H) < k; c[m & t] = b; c[m & ~t] = a
 
 class Game:
     W, H, TICKS, FADE = W, H, 44, 0
+    MIN_BEAT = .42                                                    # it has to be read: not to the three fastest songs
     CAPTION = 'opening the fridge again'
     SFX = [('key', s + d * k / len(t), .5) for s, w, t, d in SAY if w == 'p' and s > 0 for k in range(len(t))] + [('pick', b, .7) for b in (2, 8, 14)] + [('bump', b, .7) for b in (5.8, 11.5, 17.4, 22.8)] + [('no', 25, 1.), ('no', 19, .5), ('lose', 36.4, .7), ('win', 41, .8)]
 

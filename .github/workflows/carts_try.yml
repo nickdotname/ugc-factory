@@ -24,12 +24,7 @@ jobs:
           while read p s t; do
             /usr/bin/time -f "$p %es" env CQ_KNOBS="{\"play\":\"$p\"}" CQ_WINDOW=$t,$((t+22)) timeout 900 python studio/carts_video.py studio/songs/$s 5 out/$p.mp4 2>&1 | tail -4 | tee -a out/log.txt
           done <<'L'
-          park talk 45
-          sheet silver-and-gold 50
-          fridge full-ride 28
-          sand fixation 80
-          lane hair-of-the-dog 25
-          hold wont-be-the-same-again 64
+          fridge subway-maintenance 22
           L
       - name: publish to carts-out
         if: always()
