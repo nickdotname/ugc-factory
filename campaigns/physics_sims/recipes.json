@@ -8383,6 +8383,167 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_stopit_112306.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "stopit",
+   "seed": 112306,
+   "window": [
+    181.63,
+    200.93
+   ],
+   "plan": {
+    "things": [
+     "umbrella",
+     "plane",
+     "rocket",
+     "cake",
+     "pumpkin"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "umbrella",
+    "sky": "overcast",
+    "ask": "timing",
+    "duo": "santa",
+    "world": "snow",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.21,
+    "drums": 0.17,
+    "bass": 0.45,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_stopit_234226.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "stopit",
+   "seed": 234226,
+   "window": [
+    80.87,
+    87.89
+   ],
+   "plan": {
+    "things": [
+     "gift",
+     "cake"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "gift",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "town",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.8,
+    "bass": 0.61,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s03_stopit_531100.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 531100,
+   "window": [
+    58.11,
+    67.34
+   ],
+   "plan": {
+    "things": [
+     "plane"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "plane",
+    "sky": "noon",
+    "ask": "stop",
+    "duo": "santa",
+    "world": "neon",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.61,
+    "bass": 0.43,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "suspended",
+   "file": "suspended_s01_stopit_484309.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 484309,
+   "window": [
+    23.13,
+    29.28
+   ],
+   "plan": {
+    "things": [
+     "mushroom"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "mushroom",
+    "sky": "overcast",
+    "ask": "stop",
+    "duo": "santa",
+    "world": "moon",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.74,
+    "bass": 0.57,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -8476,6 +8637,11 @@
     "neon": 2.0,
     "snow": 2.0,
     "moon": 1.0
+   },
+   "opener": {
+    "none": 1.0,
+    "count": 1.0,
+    "punch": 3.0
    }
   },
   "physics": {
