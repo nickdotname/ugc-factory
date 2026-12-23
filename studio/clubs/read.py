@@ -4,30 +4,22 @@ Runners only (the key is a GitHub secret); goes through studio/eleven.py, so eve
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 S = {
- 'v1': ["This NYU dorm room became a record label.", "It's 1984, and a student named Rick Rubin is making beats in here.", "He puts his dorm address right on the records.", "So people start mailing him demo tapes.", "One of them is from a teenager called LL Cool J.", "Then he teams up with Russell Simmons, and this dorm room becomes Def Jam.", "So go knock on somebody's door."],
- 'v2': ["Nobody in this building is famous yet.", "First floor. Two guys meet in the dorms and run an ad for a bassist. One person replies.", "That's the Pixies.", "Second floor. Two students in an animation class. Neither one is impressed by the other.", "Their movie wins seven Oscars.", "Third floor. First gig ever, campus battle of the bands. They come third. Out of four.", "Vampire Weekend.", "Top floor's empty. That one's yours."],
- 'v3': ["It's 2009. Would you have swiped up on this?", "Student film, five minutes long, needs a composer.", "Nobody knows this guy. He's just a student.", "But one other student says yes, and they write the score in a dorm room.", "That's Ryan Coogler, and that's Ludwig Göransson.", "Then they make Fruitvale Station. Creed. Black Panther. Sinners.", "Sixteen years later, same two guys, both holding Oscars.", "And the next one starts with a post."],
- 'v4': ["Four students. One dorm. Guess the band.", "Door one studies ancient history.", "Door two, maths and astronomy.", "Door three, mechanical engineering.", "And door four, anthropology.", "It's London, 1996, and their first band name is Pectoralz.", "Every album they've made hit number one in the UK.", "Got it? Comment it. No googling."],
+ 'v1': ["One of the biggest labels in hip hop started in this dorm room.", "It's 1984. NYU, room seven twelve. And Rick here has drum machines stacked to the ceiling.", "He makes a record. And for the address, he just puts his dorm room.", "Which is insane. Because now strangers are mailing demo tapes to a college student.", "And one of them's from a teenager called LL Cool J.", "But Rick can't do this alone. So he teams up with Russell Simmons.", "And that dorm room becomes Def Jam.", "He didn't need a studio. He needed one other person.", "Which is kind of my whole thing. Hi. I'm Clubs."],
+ 'v2': ["Nobody in this building is famous yet.", "First floor. Two guys meet in the dorms. They need a bassist, so they run an ad. And exactly one person replies.", "That band is the Pixies.", "Second floor. These two have animation class together. And they are not impressed with each other.", "Their movie wins seven Oscars.", "Third floor. First gig ever. Battle of the bands. They come in third. Out of four.", "That's Vampire Weekend.", "See, nobody in here looked like a big deal. They just found each other early.", "And the top floor? Still empty. So who are you bringing?"],
+ 'v3': ["You would've scrolled right past this.", "It's 2009. Some student needs music for his first short film. It's five minutes long.", "Swipe left? Yeah. Most people would.", "One guy didn't. He's a student too. And they write the score in a dorm room.", "The director was Ryan Coogler. The composer was Ludwig Göransson.", "They make Fruitvale Station together. Then Creed. Then Black Panther. Then Sinners.", "Sixteen years. Same two guys. And now they've both got Oscars.", "So next time somebody's weird little project comes up, maybe swipe up."],
+ 'v4': ["Four students. One dorm. Guess the band.", "Behind door one, a guy studying ancient history.", "Door two. Maths and astronomy. Great at parties.", "Door three. Mechanical engineering.", "Door four, anthropology. He's the drummer. Obviously.", "Clue one. It's London, 1996.", "Clue two. Their first band name was Pectoralz. With a Z.", "Clue three. Every album they've ever made went to number one in the UK.", "If you got it on clue one, I'm a little scared of you."],
 }
-
-
-def free(n, lines):
-    """A stand-in in the free voice (Kokoro), so the pictures can be timed while the paid voice waits: studio/clubs/standin."""
-    import shutil, voice
-    out = os.path.join(HERE, 'standin'); os.makedirs(out, exist_ok=True); rec = []
-    if os.path.exists(os.path.join(out, n + '.json')): return
-    for i, l in enumerate(lines): p, d, ws = voice.speak(l, 'am_puck', 1.12); shutil.copy(p, os.path.join(out, '%s_%d.wav' % (n, i))); rec.append(dict(text=l, dur=round(d, 3), words=ws))
-    json.dump(rec, open(os.path.join(out, n + '.json'), 'w'))
 
 
 def main():
     import soundfile as sf, cast, eleven
+    cast.NIGHT = 5000                                                      # Dylan, 2026-12-23: this one run may pass the day's limit; every other page keeps it
     out = os.path.join(HERE, 'voice'); os.makedirs(out, exist_ok=True)
     print('characters', sum(len(l) for v in S.values() for l in v), eleven.account())
     for n, lines in S.items():
         if os.path.exists(os.path.join(out, n + '.json')): continue
         try: got = eleven.read_lines(lines, cast.DREW, 'brisk', 'clubs', 48000, 'eleven_v4')
-        except eleven.Unavailable as exc: print('::warning::%s: %s' % (n, exc)); free(n, lines); continue
+        except eleven.Unavailable as exc: print('::warning::%s: %s' % (n, exc)); continue
         rec = []
         for i, (y, ws) in enumerate(got): sf.write(os.path.join(out, '%s_%d.wav' % (n, i)), y, 48000, subtype='PCM_16'); rec.append(dict(text=lines[i], dur=round(len(y) / 48000, 3), words=ws))
         json.dump(rec, open(os.path.join(out, n + '.json'), 'w')); print(n, sum(r['dur'] for r in rec))

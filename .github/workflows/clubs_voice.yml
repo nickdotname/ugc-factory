@@ -17,8 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: |
-          bash scripts/apt_install.sh ffmpeg libsndfile1 espeak-ng
-          pip install -q soundfile scipy "kokoro>=0.9"
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q soundfile scipy
       - env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}

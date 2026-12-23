@@ -54,7 +54,7 @@ PAGES = {
     'tale': dict(account='psychedelic.station', live=False, night=1200, model='eleven_v4', mood='plain',
                  roles=dict(narrator=MATTHEW, guide=HOLLIS, woman=SORREL, ranger=SAWYER, crew=CHRIS, host=ED, dennis=WARREN)),
     # @clubs.create test reels: Clubs, the smiling club, is the host (studio/clubs/read.py); read once, nothing at night
-    'clubs': dict(account='clubs.create', live=False, night=1100, model='eleven_v4', mood='brisk', roles=dict(host=DREW)),
+    'clubs': dict(account='clubs.create', live=False, night=1700, model='eleven_v4', mood='brisk', roles=dict(host=DREW)),
     # the same page's narrator, so the same voice; switch it on together with `trip`
     'mind': dict(account='psychedelic.station', live=False, night=400, model='eleven_v4_turbo', mood='plain', roles=dict(narrator=MATTHEW), trial=dict(narrator=HOLLIS)),
 }
