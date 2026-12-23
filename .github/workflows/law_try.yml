@@ -1,10 +1,10 @@
 # Stills or a finished sample of what.if.town's town-law stories (studio/townlaw_video.py), for review. Runs only on pushes to the
-# whatif-law-try branch; the commit message says what: "stills hiccups 0,1.4,2.9" or "video hiccups" ("sound" = no picture; "free" after the story = the free voice, for
+# townlaw-try branch; the commit message says what: "stills hiccups 0,1.4,2.9" or "video hiccups" ("sound" = no picture; "free" after the story = the free voice, for
 # a day whose ElevenLabs limit is spent: the limit is never worked round). Results: branch law-out.
 name: law-try
 on:
   push:
-    branches: [whatif-law-try]
+    branches: [townlaw-try]
 permissions:
   contents: write
 concurrency:
@@ -45,7 +45,10 @@ jobs:
             sudo apt-get install -y -qq espeak-ng >/dev/null; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
             pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
           fi
-          if [ "$MODE" = stills ]; then
+          if [ "$MODE" = bench ]; then
+            CQ_BENCH="$TIMES" timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames 0 | tee log.txt; nproc
+            D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); convert "$(ls "$D"/frame-*.png | head -1)" -crop 1080x1000+0+280 out/bench.png
+          elif [ "$MODE" = stills ]; then
             [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
             CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
             D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); ls "$D" | head -60

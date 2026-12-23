@@ -127,6 +127,7 @@ def main():
     sp, voices, sounds, hush = build(story, tmp, speak, per)
     if 'song_t0' in sp: t0 = sp.pop('song_t0'); sp['drums'] = [(round(t - t0, 3), k, v) for t, k, v in drum_hits(song_dir, t0 - 1, t0 + sp['dur'] + .5)]
     sp.update(seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or .75), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
+    if os.environ.get('CQ_BENCH'): sp['bench'] = [float(x) for x in os.environ['CQ_BENCH'].split(',')]      # milliseconds a pass, written on the picture
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
     if not env.get('HYPERFRAMES_BROWSER_PATH') and shutil.which('google-chrome'): env['HYPERFRAMES_BROWSER_PATH'] = shutil.which('google-chrome')
