@@ -460,7 +460,7 @@ const TKSKY = TK && paint(8, 512, (g, w, h) => { const G = g.createLinearGradien
 const PLOT = !TK && SPEC.comedown && (SPEC.subs || []).length ? SPEC.plotname || 'plot' : '';
 const T1 = PLOT ? .45 : 1.75, T2 = 4.6, T3 = TK ? (TK.t3 || 99) : 7.4, T4 = T3 + (TK ? 1.3 : 2.2), TE = PLOT ? 1.0 : 3.1;      // onset, geometry, breakthrough, hyperspace; the absurd moment
 // 2026-12-19: the plotted trip (moment_video plot_voices) comes down at SPEC.comedown and shows its lines as captions
-const CD = TK ? 0 : SPEC.comedown || 0, comedown = (t) => CD ? 1 - smooth(CD, CD + 1.8, t) : 1;
+const CD = TK ? 0 : SPEC.comedown || 0, comedown = (t) => !CD ? 1 : PLOT ? 1 - smooth(CD - 1.0, CD + .3, t) : 1 - smooth(CD, CD + 1.8, t);      // in a plot the room is back when somebody speaks in it
 const subEl = (() => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;left:70px;right:70px;top:1470px;text-align:center;font:600 54px/1.22 Poppins,sans-serif;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.65),0 0 18px rgba(0,0,0,.7);opacity:0'; document.getElementById('root').appendChild(d); return d; })();
 function subsAt(t) { const s_ = (SPEC.subs || []).find((x) => t >= x.t0 && t < x.t1 + .25); if (!s_) { subEl.style.opacity = 0; return; }
   const inner = s_.who === 'INNER', who = inner || s_.who === 'OUTER' ? '' : '<span style="color:#ffd84a;font-size:40px;letter-spacing:.08em">' + s_.who + '</span><br>';
@@ -642,7 +642,7 @@ const panelUI = needPanel(SPEC.needs), box1 = notice(SPEC.lines, 'flame');
 // A plotted trip is cut by its lines: the room; the thing as it happens; his face; then whoever speaks, and what the last line is about
 const CUTS = !PLOT ? null : (() => { const out = [[0, (SPEC.shots || [])[0] === 'low' ? 'low' : 'wide'], [TE - .15, 'thing'], [2.55, 'face']], subs = SPEC.subs, end = subs[subs.length - 1]; let n = 0;
   for (const s of subs) { if (s.t0 < 3 || (s.t0 > T3 && s.t0 < CD0)) continue; const by = NPC.findIndex((x) => x.says === s.who);
-    out.push([s === subs.find((x) => x.t0 >= CD0) ? CD0 : s.t0 - .1, by >= 0 ? 'talk' + by : s === end ? (SPEC.after === 'still' || PLOT === 'replay' || PLOT === 'selfmodel' || PLOT === 'haunted' ? 'over' : 'face') : s.who === 'OUTER' ? 'face' : ['pov', 'dutch'][n++ % 2]]); }
+    out.push([s === subs.find((x) => x.t0 >= CD0) ? CD0 : s.t0 - .1, by >= 0 ? 'talk' + by : s === end ? (SPEC.after === 'still' || PLOT === 'replay' || PLOT === 'selfmodel' ? 'over' : PLOT === 'haunted' ? 'thing' : 'face') : s.who === 'OUTER' ? 'face' : PLACE === 'home' && !/lamp|haunted/.test(PLOT) ? ['low', 'dutch'][n++ % 2] : ['pov', 'dutch'][n++ % 2]]); }
   return out; })();
 const SHOTS = TK ? TK.cuts.map((c) => c[1]) : CUTS ? CUTS.map((c) => c[1]) : SPEC.shots || null, TS = TK ? [...TK.cuts.map((c) => c[0] + TK.inner), TK.inner + DUR] : CUTS ? [...CUTS.map((c) => c[0]), DUR] : [0, T1, TE, TE + 1.5, T3 + 1];
 function focusPt() {
@@ -705,7 +705,7 @@ function update(t) {
   const ev = TK && TK.calm ? 0 : smooth(TE, TE + .8, t) * (PLOT && SPEC.after !== 'still' ? comedown(t) : 1) + (PLOT === 'replay' ? smooth(last.t0 + .2, last.t0 + 1, t) : 0);      // over and nobody saw it, or still going on; `replay`: here she comes again
   const says = PLOT ? (SPEC.subs.find((x) => t >= x.t0 && t < x.t1) || {}).who : null, floats = !/attendance/.test(PLOT), spins = !PLOT || PLOT === 'gravy';
   if (casketLid) casketLid.rotation.x = -1.9 * ev;
-  PROPS.forEach((o, k) => { if (!o.userData.p0x) { o.userData.p0x = o.position.x; o.userData.p0y = o.position.y; o.userData.p0z = o.position.z; } const f = ev * (1 - br); o.position.y = o.userData.p0y + f * (.6 + .3 * Math.sin(t * 2 + k)); o.rotation.set(f * .4 * Math.sin(t + k), f * t * (PLACE === 'dinner' ? 3 : .6), f * .3 * Math.cos(t * 1.3 + k)); if (PLACE === 'dinner') o.scale.setScalar(1 + 1.2 * f); });
+  PROPS.forEach((o, k) => { if (!o.userData.p0x) { o.userData.p0x = o.position.x; o.userData.p0y = o.position.y; o.userData.p0z = o.position.z; } const f = /gravy|prediction|selfmodel/.test(PLOT) ? 0 : ev * (1 - br); o.position.y = o.userData.p0y + f * (.6 + .3 * Math.sin(t * 2 + k)); o.rotation.set(f * .4 * Math.sin(t + k), f * t * (PLACE === 'dinner' ? 3 : .6), f * .3 * Math.cos(t * 1.3 + k)); if (PLACE === 'dinner') o.scale.setScalar(1 + 1.2 * f); });
   NPC.forEach(({ n, pos, yaw, role, k }) => {
     const idle = Math.sin(t * 2 + k) * .02, P = { ...STAND, pos: [...pos], yaw, spine: [.04, 0, idle], head: [.05, .2 * Math.sin(t * .7 + k), 0], handL: [.26, .96, .1], handR: [-.26, .96, .1], elbowL: [.9, -.3, -.4], elbowR: [-.9, -.3, -.4], curlL: .7, curlR: .7 };
     if (role === 'mourn') { P.spine = [.25, 0, idle]; P.head = [.35, 0, 0]; if (ev > 0 && !PLOT) P.head = [-.2, -.6 * ev, 0]; if (says && SAYS[says] === k) P.head = [-.05 + .05 * Math.sin(t * 9), .1, 0]; }      // in a plot nobody else looks up
