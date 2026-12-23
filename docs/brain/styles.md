@@ -1130,6 +1130,13 @@ Knobs: topic, look (ink, cream, plum; the five surfaces are ink or plum).
 `studio/portrait_video.py`, `studio/csviz/portrait.py`, five faces in `csviz/portraits.json`: CC0 paintings of historical people only (no photographs), line art made once by `csviz/faceprep.py`. x(t) and y(t) each a chain of circles; 3, 10, 30, 100, 400, 2,000 harmonics. It never says who it is: no name, painting or artist on screen or in the caption. Knob: work.
 ## math topics `roll` and `shapes` (math.explainer, both at weight 0 in studio/math_topics.py until Dylan has seen a sample, 2026-12-21)
 Everything at once, the whole page on frame 0. `roll`: four to six circles rolling inside one ring, their finished curves faint from the start; one trip draws, the next wipes, so there is no seam; the half-size one draws a straight line. `shapes`: four shapes and their waves; how far each is from a sine is measured.
+
+## lyrics as gags (2026-12-22): gags
+
+`studio/gags_video.py`, `animkit/skills/gags/` (toon.js draws, `<song>.js` stages, gags.html adds grain and credit). Every phrase of a verse is
+its own joke, taken at its word, and the words are things in the scene. A new song = its verse in `SONGS` and a `<song>.js` with one function a
+phrase, timed by word index. Rules learned: letters fit 850 px, nothing that must be read below y 1500, last frame = first frame, props carry
+over (the worm he pulls is his scarf, then his breakfast). About 3.5 minutes on two cores. Not a nightly style: one verse gives one video.
 ## unsent and edit (the text pages, paused, 2026-12-22)
 `studio/typed_video.py`, wrappers `unsent_<page>_video.py` / `edit_<page>_video.py`, bank `studio/notes/typed.json`. Text with one thing to wait for. **unsent**: a chat; an answer is half typed on frame 0, deleted, typed another way, deleted, then what is really sent (on a beat, a bar line when one is near) and what they write back. **edit**: a note whose five lines are corrected one at a time, the title last ("what i want in a guy" -> "tyler"). Keys fall on the song's 16ths or their neighbours, 17 letters a second; 11-19 s. The phone is ours: no app's bubbles, colours, icons or font. No song on screen; the caption opens on their message or the first title. 5 chats and 4 notes a page. Knobs: script (SUBJECT), look, mode.
 ## seek (zoom.into.art, paused, 2026-12-22)
