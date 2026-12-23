@@ -325,7 +325,7 @@ def thompson(options, stats, r, retired=()):
         if v > top: best, top = o, v
     return best
 
-# A new style: add it on lines of its own (`WHOLE |= {'x'}`, `OWN_CREDIT |= {'x'}`, `SUBJECT.update(x='knob')`, as below), not inside the long
+# A new style: add it on lines of its own (as mazedash and freeze do below), not inside the long
 # lines: every branch that touched those met every other one there (2026-12-23). Booking reads both forms (src/variety.py read_subjects).
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
