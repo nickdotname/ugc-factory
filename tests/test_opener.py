@@ -24,6 +24,7 @@ ASKED |= {'insides'}      # 2026-12-22: the machine is running on frame 0
 ASKED |= {'spots', 'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
 ASKED |= {'tale'}      # 2026-12-23: a story from frame 0
 ASKED |= {'turn'}      # 2026-12-23: a fact told from frame 0
+ASKED |= {'carts'}      # 2026-12-23: the game is being played on frame 0
 NATIVE = {'peek', 'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
 ASKED |= {'mazedash'}      # 2026-12-23: running from frame 0
 
