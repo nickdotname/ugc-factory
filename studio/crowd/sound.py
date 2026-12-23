@@ -22,6 +22,7 @@ def pick(song_dir, song, t0, beats, alone, drop, silent=()):
     lev = lambda a, b: db(rms(y[int(a * sr):int(b * sr)])); loud = lev(0, len(y) / sr); best = None
     for k in range(0, len(bt) - beats - 1, 4):
         T = lambda b: bt[k + b]
+        if not 15 <= T(beats) - T(0) <= 28.3: continue
         if not all(BV.playing(lv, s, T(a), T(b), off) for s in ('Drums', 'Bass') for a, b in alone): continue
         big = lev(T(drop), T(beats)) - loud
         if big < -4: continue
