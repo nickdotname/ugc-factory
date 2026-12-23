@@ -89,7 +89,7 @@ def main():
     import pagetake as PT
     tmp = tempfile.mkdtemp(prefix='slice-'); vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json')
     with open(sj, 'w', encoding='utf-8') as f: json.dump(dict(spec=sp, dur=sp['dur'], out=vid), f, ensure_ascii=False)
-    cmd = [sys.executable, os.path.join(HERE, 'animkit', 'skills', 'slice', 'build_slice.py'), sj]; env = PT.chrome_env()
+    cmd = [sys.executable, os.path.join(HERE, 'animkit', 'skills', 'slice', 'build_slice.py'), sj]; env = PT.chrome_env(); env.setdefault('CQ_WORKERS', '1')      # one Chrome: software GL uses every core already, several fight over them (19 min against 10)
     print('slice:', info['block'], sp['time'], sp['item'], ' > '.join(sp['gags']), '| %.1f s from %.2f' % (sp['dur'], ts), flush=True)
     try:
         if '--frames' in sys.argv:

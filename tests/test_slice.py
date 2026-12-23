@@ -37,6 +37,24 @@ def test_the_page_draws_every_gag_the_plan_can_ask_for():
     for g in S.STREET + ["steal", "train", "tank", "laundry"]: assert "K.%s = " % g in page
 
 
-def test_it_waits_for_dylan():
+def test_live_in_the_postcards_slot():
     t = [t for t in yaml.safe_load((REPO / "studio/nightly.yaml").read_text())["targets"] if t["style"] == "slice"]
-    assert len(t) == 1 and t[0]["campaign"] == "nyc_daily" and t[0]["paused"] is True
+    assert len(t) == 1 and t[0]["campaign"] == "nyc_daily" and not t[0]["paused"] and t[0]["per_night"] == 1
+    c = yaml.safe_load((REPO / "campaigns/nyc_daily/config.yaml").read_text())
+    assert c["selection"]["style_quota"] == {"held": 1, "nycdata": 1, "slice": 1} and c["posting"]["posts_per_day"] == 2
+
+
+def test_never_the_same_block_two_nights_running():
+    sys.path.insert(0, str(REPO / "tests")); from test_nightly import N                                  # nightly.py's functions, without running the night
+    assert N["SUBJECT"]["slice"] == "block"
+    menu = {"block": sorted(S.BLOCKS)}; t = {"per_night": 1}; n = N["window_of"](t, menu, {}, "block"); assert n == 3
+    for seed in range(20):
+        r = random.Random(seed); past = []
+        for _ in range(30):
+            past.append(N["freshen"]("slice", menu, {"block": r.choice(menu["block"])}, past[-n:], {}, r)["block"])
+        assert all(past[i] not in past[max(0, i - n):i] for i in range(len(past)))
+    from src import cli                                         # and booking holds a block back, whatever is in stock
+    subject, nights = cli._studio_subjects(); assert subject["slice"] == "block" and nights == 3
+    clips = {"talk": {"hook_%d.mp4" % i: "slice block=" + b for i, b in enumerate(menu["block"])}}
+    from src.config import load_campaign
+    assert cli._hold_days(load_campaign(REPO / "campaigns", "nyc_daily"), clips, nights)["slice"] >= 2
