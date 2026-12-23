@@ -288,6 +288,25 @@
     "none",
     "punch"
    ]
+  },
+  "unsent_date": {
+   "script": [
+    "date1",
+    "date2",
+    "date3",
+    "date4",
+    "date5"
+   ],
+   "look": [
+    "sunset",
+    "flamingo",
+    "ember",
+    "mauve"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
   }
  },
  "nightly": [
@@ -1054,6 +1073,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_unsent_date_730283.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "unsent_date",
+   "seed": 730283,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "caption": "hey stranger",
+    "page": "date",
+    "t0": 128.1203,
+    "t1": 139.98696666666666,
+    "hit": 6.762
+   },
+   "knobs": {
+    "script": "date1",
+    "look": "sunset",
+    "mode": "dark",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1270,6 +1324,25 @@
     "none",
     "punch"
    ]
+  },
+  "unsent_date": {
+   "script": [
+    "date1",
+    "date2",
+    "date3",
+    "date4",
+    "date5"
+   ],
+   "look": [
+    "sunset",
+    "flamingo",
+    "ember",
+    "mauve"
+   ],
+   "mode": [
+    "light",
+    "dark"
+   ]
   }
  },
  "odds": {
@@ -1327,6 +1400,12 @@
     "lyric": 1.0,
     "none": 1.0,
     "punch": 2.0
+   }
+  },
+  "unsent_date": {
+   "mode": {
+    "light": 1.0,
+    "dark": 1.0
    }
   }
  }
