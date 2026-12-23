@@ -1,0 +1,68 @@
+[
+ {
+  "name": "oil",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
+  "knobs": {
+   "medium": "oil"
+  },
+  "frames": "0,70,140,190,222,240,254,275,300,330,365,395",
+  "draft": 0.5
+ },
+ {
+  "name": "ink",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
+  "knobs": {
+   "medium": "ink"
+  },
+  "frames": "0,70,140,190,222,240,254,275,300,330,365,395",
+  "draft": 0.5
+ },
+ {
+  "name": "dunes",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
+  "knobs": {
+   "medium": "dunes"
+  },
+  "frames": "0,70,140,190,222,240,254,275,300,330,365,395",
+  "draft": 0.5
+ },
+ {
+  "name": "kitchen",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
+  "knobs": {
+   "medium": "kitchen"
+  },
+  "frames": "0,70,140,190,222,240,254,275,300,330,365,395",
+  "draft": 0.5
+ },
+ {
+  "name": "walk",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
+  "knobs": {
+   "medium": "walk"
+  },
+  "frames": "0,70,140,190,222,240,254,275,300,330,365,395",
+  "draft": 0.5
+ },
+ {
+  "name": "fruit",
+  "song": "talk",
+  "seed": 6,
+  "window": "20,48",
+  "knobs": {
+   "medium": "fruit"
+  },
+  "frames": "0,70,140,190,222,240,254,275,300,330,365,395",
+  "draft": 0.5
+ }
+]
