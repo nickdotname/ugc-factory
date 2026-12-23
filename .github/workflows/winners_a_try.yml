@@ -1,0 +1,35 @@
+# Samples for the winners-a branches (doubling, birth flowers). Runs only on pushes to winners-a-try; one job at a time;
+# the finished videos go to the branch winners-a-out. Nothing is posted.
+name: winners-a-try
+on:
+  push:
+    branches: [winners-a-try]
+    paths: ['winners_a_try.txt']
+concurrency: {group: winners-a-try, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: render every line of winners_a_try.txt (name | renderer | song | seed | window | knobs), two at a time
+        run: |
+          mkdir -p out
+          grep -v '^#' winners_a_try.txt | grep . | while IFS='|' read -r name script song seed window knobs; do
+            while [ "$(jobs -rp | wc -l)" -ge 2 ]; do wait -n || true; done
+            ( CQ_KNOBS="$knobs" CQ_WINDOW="$window" CQ_PRESET=medium timeout 4000 python "studio/$script" "studio/songs/$song" "$seed" "out/$name.mp4" > "out/$name.log" 2>&1 || echo "failed $name"; tail -3 "out/$name.log" ) &
+          done
+          wait; ls -la out
+      - name: publish to winners-a-out
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code --heads "$U" winners-a-out >/dev/null; then git clone -q --depth 1 --branch winners-a-out "$U" o; else mkdir o && cd o && git init -q -b winners-a-out && git remote add origin "$U" && cd ..; fi
+          cp out/* o/ && cd o && git add -A && git commit -qm "winners-a samples ${{ github.sha }}" && git push -q origin winners-a-out

@@ -1,0 +1,2 @@
+doubling_sand|doubling_video.py|full-ride|3|0.5,22|{"question":"sand","look":"paper"}
+doubling_blocks|doubling_video.py|full-ride|3|0.5,22|{"question":"blocks","look":"peach"}
