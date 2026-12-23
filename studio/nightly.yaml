@@ -861,7 +861,9 @@ targets:
     # 2026-12-22: blue_marble 117 median, best 127 (n=3); awa (an empty sea with the print's paper edge showing, 167, n=1) and
     # ryogoku (a dark sheet with one thin line, never posted) off. The sorted_ pieces (studio/coverviz/unsort.py: the painting
     # sorted by colour puts itself back together) wait for Dylan's yes: take them out here and give them a weight in PIECES.
-    retire: {scene: [blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain]}
+    # 2026-12-22 (docs/brain/reviews/2026-12-22-format-grades.md): the paintings that only breathe go (125 at the median, 9 posts since 12-08,
+    # 74% skipped); the same eight are live as sorted_, where the painting puts itself back together. Same page, same two a night.
+    retire: {scene: [starry_night, great_wave, wheat_cypresses, scream, fuji_red, irises, water_lilies, water_pitcher, blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain]}
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)

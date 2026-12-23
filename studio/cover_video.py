@@ -55,6 +55,8 @@ PIECES = {
     # Live since Dylan said yes that evening.
     'sorted_great_wave': ('unsort', False, 2), 'sorted_wheat_cypresses': ('unsort', False, 2), 'sorted_scream': ('unsort', False, 2),
     'sorted_starry_night': ('unsort', False, 2), 'sorted_irises': ('unsort', False, 2), 'sorted_fuji_red': ('unsort', False, 2),
+    # 2026-12-22: the last two pictures of the still set, so that set can go (a painting that only breathes: 125 views at the median, 9 posts, 74% skipped, best 402)
+    'sorted_water_lilies': ('unsort', False, 2), 'sorted_water_pitcher': ('unsort', False, 2),
     # the band's own material, heavily processed; at most 1 in 4 of the page's posts (nightly.yaml cap)
     'dance': ('dance', True, 1), 'education': ('picture', True, 1), 'paris': ('picture', True, 1),
 }
