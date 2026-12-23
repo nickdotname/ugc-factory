@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Evil Close Quarters \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "the code on top draws the picture below. live.\n\ud83c\udfa7 Evil Close Quarters \u2013 @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 7000,
+  "created_at": "2026-12-23T09:17:40.115899+00:00",
+  "first_comment": "\ud83c\udfa7 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
+  "id": "igo-ef8b9b51-d16f-4214-9180-1d4d8e10bb2f",
+  "scheduled_for": "2026-12-24T16:35:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-22/04cab8c2-4f67-4d0a-8ab8-2ea90040fef0.mp4",
+  "video_volume": null
+}

@@ -303,6 +303,9 @@
     "microwave",
     "printer",
     "vending"
+   ],
+   "view": [
+    "clear"
    ]
   }
  },
@@ -2459,6 +2462,233 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_arcade3d_387622.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "arcade3d",
+   "seed": 387622,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "t0": 127.0,
+    "t1": 134.0
+   },
+   "knobs": {
+    "skill": "sims",
+    "message": "Life skill: Toast / failed successfully",
+    "wallpaper": "mustard",
+    "duo": "none",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_arcade3d_125008.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "arcade3d",
+   "seed": 125008,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 82.82,
+    "t1": 89.82,
+    "trial": true
+   },
+   "knobs": {
+    "skill": "ps2",
+    "title": "STUNT BONUS",
+    "joke": "made her hair appointment",
+    "prompt": "Press \u25a1 to knit",
+    "audio": "instrumental",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_boss_720366.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "boss",
+   "seed": 720366,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 26.0634,
+    "t1": 42.427400000000006,
+    "trial": true
+   },
+   "knobs": {
+    "boss": "clock",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_brick_306027.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "brick",
+   "seed": 306027,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 13.77
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "zigzag",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_listen_199988.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "listen",
+   "seed": 199988,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": null,
+   "knobs": {
+    "mode": "tour",
+    "bars": "2",
+    "hud": "eq",
+    "count": "6",
+    "light": "night",
+    "grade": "sa",
+    "title": "speakers",
+    "first": "car",
+    "credit": "both",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-23",
+   "creative": "fixation",
+   "file": "fixation_s03_arcadetake_766584.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "arcadetake",
+   "seed": 766584,
+   "window": [
+    101.9,
+    114.77
+   ],
+   "plan": {
+    "t0": 103.1158,
+    "t1": 127.12679999999999,
+    "route": [
+     "diner",
+     "stoop",
+     "court",
+     "park",
+     "bedroom",
+     "rooftop"
+    ],
+    "stunts": [
+     "whip",
+     "push",
+     "orbit",
+     "roll",
+     "loop"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "diner",
+    "pace": "six",
+    "light": "night",
+    "grade": "sa",
+    "tag": "take",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -2756,6 +2986,9 @@
     "microwave",
     "printer",
     "vending"
+   ],
+   "view": [
+    "clear"
    ]
   }
  },
