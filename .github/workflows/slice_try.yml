@@ -1,0 +1,30 @@
+# Samples of studio/slice_video.py. Runs only on pushes to slice-try; results go to the branch slice-out.
+name: slice-try
+on:
+  push:
+    branches: [slice-try]
+permissions:
+  contents: write
+concurrency: {group: slice-try, cancel-in-progress: false}
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt playwright
+          bash studio/animkit/setup.sh
+      - name: draw
+        run: mkdir -p out && bash slicetry/job.sh 2>&1 | tee out/log.txt || true
+      - name: publish
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git clone -q --depth 1 --branch slice-out "$U" o; then :; else mkdir o && cd o && git init -q -b slice-out && git remote add origin "$U" && cd ..; fi
+          cp out/* o/ && cd o && git add -A && git commit -qm "slice samples" && git push -q origin slice-out
