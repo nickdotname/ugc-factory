@@ -1,0 +1,29 @@
+# Samples for the doubling-penny branch. Runs only on pushes to doubling-penny-try, one job; results go to doubling-penny-out. Nothing is posted.
+name: doubling-penny-try
+on:
+  push:
+    branches: [doubling-penny-try]
+    paths: ['try/run.sh']
+concurrency: {group: doubling-penny-try, cancel-in-progress: false}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg fonts-dejavu-core libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: render
+        run: mkdir -p out; bash try/run.sh; rm -f out/*.part.mp4; tail -n 2 out/*.log; ls -la out
+      - name: publish to doubling-penny-out
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code --heads "$U" doubling-penny-out >/dev/null; then git clone -q --depth 1 --branch doubling-penny-out "$U" o; else mkdir o && cd o && git init -q -b doubling-penny-out && git remote add origin "$U" && cd ..; fi
+          cp out/* o/ && cd o && git add -A && git commit -qm "doubling-penny samples ${{ github.sha }}" && git push -q origin doubling-penny-out
