@@ -81,7 +81,12 @@ def main():
     with open(tmp + '/v.json', 'w') as h: json.dump(dict(files=f, n=R.n, kit=kit, page=os.path.join(KIT, 'spots.html')), h)
     if '--frames' in sys.argv:
         fr = sys.argv[sys.argv.index('--frames') + 1]; fr = [min(R.n - 1, int(float(x[:-1]) * R.n) if x.endswith('u') else int(x)) for x in fr.split(',')]; fs = shoot(tmp, ','.join(map(str, fr)), True); ims = [cv2.resize(cv2.imread(x), (540, 960), interpolation=cv2.INTER_AREA) for x in fs]; w = min(int(os.environ.get('CQ_COLS', 8)), len(ims)); ims += [ims[0] * 0] * (-len(ims) % w); cv2.imwrite(out, np.vstack([np.hstack(ims[i:i + w]) for i in range(0, len(ims), w)])); print('sheet', out, '%.1f s' % R.dur, K.record()['knobs']); keep or shutil.rmtree(tmp, ignore_errors=True); return
-    wav = tmp + '/a.wav'; m = sound(R, wav); t1 = time.time(); n = len(shoot(tmp, 'all', False)); assert n == R.n, 'spots: %d of %d frames' % (n, R.n); print('picture: %.0f s' % (time.time() - t1))
+    wav = tmp + '/a.wav'; done = wav + '.json'
+    if os.environ.get('CQ_STOP') and os.path.exists(done): m = json.load(open(done))
+    else: m = sound(R, wav); json.dump(m, open(done, 'w'))
+    t1 = time.time(); n = len(shoot(tmp, 'all', False))
+    if os.environ.get('CQ_STOP') and n < R.n: print('%d of %d frames; run again to go on' % (n, R.n)); return
+    assert n == R.n, 'spots: %d of %d frames' % (n, R.n); print('picture: %.0f s' % (time.time() - t1))
     q = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp + '/shots/%05d.jpg', '-i', wav, '-map', '0:v', '-map', '1:a', '-vf', 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-preset', 'medium', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '256k', '-t', '%.4f' % (R.n / FPS), '-movflags', '+faststart', out], capture_output=True, text=True); assert q.returncode == 0, q.stderr[-800:]
     with open(out[:-4] + '.json', 'w') as h: json.dump(dict(K.record(), plan=dict(t0=round(R.t0, 3), t1=round(R.t0 + R.dur, 3), place=R.name, spots=[round(float(x), 3) for x in R.at], sound=m)), h)
     keep or shutil.rmtree(tmp, ignore_errors=True); print('done', out, K.record()['knobs'], '%.1f s, made in %.0f s' % (R.dur, time.time() - t0))
