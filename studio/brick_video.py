@@ -33,7 +33,7 @@ W, H, FPS = 1080, 1920, 30; audio.FPS = FPS
 LW, LH, UP = 270, 480, 4
 COLS, BW, BH = 7, 35, 24                         # bricks: 7 across, 35 x 24 (with a 2 px seam); 34 x 18 until 2026-12-21
 WX = (LW - COLS * (BW + 2)) // 2 + 1             # the wall's left edge
-WY = 112                                         # its top (everything with words sits inside Instagram's safe area, y 250-1500 px)
+WY = 119                                         # its top (everything with words sits inside Instagram's safe area, y 250-1500 px)
 PY = 352                                         # the paddle's top
 PW, PH, BALL = 40, 6, 6
 FADE = 9
@@ -138,11 +138,11 @@ class Video:
         P = self.P; c = np.empty((LH, LW, 3), np.uint8); c[:] = P['bg']
         done = self.broken(i); clear = done >= self.N
         # the frame of the playfield
-        c[104:106, 5:LW - 5] = P['frame']; c[104:PY + 20, 5:7] = P['frame']; c[104:PY + 20, LW - 7:LW - 5] = P['frame']
+        c[111:113, 5:LW - 5] = P['frame']; c[111:PY + 20, 5:7] = P['frame']; c[111:PY + 20, LW - 7:LW - 5] = P['frame']
         # HUD
-        text(c, 'SCORE', 12, 94, 1, P['dim'], 'l'); text(c, '%06d' % (done * 100), 46, 94, 1, P['text'], 'l')
-        text(c, 'STAGE 1', LW - 12, 94, 1, P['dim'], 'r')
-        text(c, 'ONE BRICK', LW // 2, 54, 2, P['text']); text(c, 'EVERY BEAT', LW // 2, 72, 2, P['text'])
+        text(c, 'SCORE', 12, 101, 1, P['dim'], 'l'); text(c, '%06d' % (done * 100), 46, 101, 1, P['text'], 'l')
+        text(c, 'STAGE 1', LW - 12, 101, 1, P['dim'], 'r')
+        text(c, 'ONE BRICK', LW // 2, 63, 2, P['text']); text(c, 'EVERY BEAT', LW // 2, 80, 2, P['text'])
         # what is behind the wall: the song's title, two lines if it must
         words = self.title.split(); lines = [self.title] if len(self.title) * 12 <= LW - 30 else [' '.join(words[:len(words) // 2]), ' '.join(words[len(words) // 2:])]
         sc = 3 if max(len(l) for l in lines) * 18 <= LW - 30 else 2
@@ -166,7 +166,7 @@ class Video:
             age = i - t
             if 0 <= age < 40:
                 px, py = int(x + vx * age), int(y + vy * age + 0.12 * age * age)
-                if 8 < px < LW - 10 and 120 < py < PY + 22: c[py:py + 2, px:px + 2] = col
+                if 8 < px < LW - 10 and 127 < py < PY + 22: c[py:py + 2, px:px + 2] = col
         # paddle and ball
         px = int(round(self.paddle(i) - PW / 2)); c[PY:PY + PH, px:px + PW] = P['paddle']; c[PY:PY + 1, px:px + PW] = np.minimum(255, np.array(P['paddle']) + 30)
         for q, fade in ((3, 0.25), (2, 0.45), (1, 0.7)):                       # a short trail behind the ball
