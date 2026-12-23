@@ -49,7 +49,7 @@ def test_every_block_is_there():
 
 
 def test_every_grain_is_there_and_lands_once():
-    import numpy as np
+    np = pytest.importorskip('numpy')
     G = _mod('grains'); h = G.Heap(5000, 1); c = [2 ** k for k in range(13)]
     assert len(h.p) == 5000 and (np.diff(h.s) >= 0).all() and h.p[:, 2].min() >= .5
     p = G.Pour(h, c, [10 + 20 * k for k in range(12)], [8.0] * 12, [5.0] * 12); got = [p.landed(i) for i in range(260)]
