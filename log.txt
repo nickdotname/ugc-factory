@@ -1,15 +1,13 @@
 /usr/bin/ffmpeg
 /usr/bin/ffprobe
-4
-loaded 9.699955206
-20 {"draw":30,"full":3631,"tri":836560,"nobloom":2953,"plain":2158,"noaa":2369,"empty":1035}
-70 {"draw":45,"full":3197,"tri":917358,"nobloom":2784,"plain":2002,"noaa":2326,"empty":846}
-120 {"draw":16,"full":3473,"tri":891742,"nobloom":3056,"plain":2247,"noaa":2588,"empty":816}
-160 {"draw":89,"full":3554,"tri":1039022,"nobloom":3145,"plain":2078,"noaa":2419,"empty":813}
-200 {"draw":1,"full":3611,"tri":993248,"nobloom":3198,"plain":1604,"noaa":1965,"empty":802}
-300 {"draw":6,"full":2623,"tri":892096,"nobloom":2194,"plain":1030,"noaa":1370,"empty":814}
-440 {"draw":72,"full":2295,"tri":772816,"nobloom":1759,"plain":728,"noaa":1088,"empty":846}
-11:48:18
-{"place": "alps", "apart": 216, "km": [518.3, 1253.2, 2894.9], "ends": [[44.96, 12.515], [51.96, 4.152], [45.248, 29.698]]} 472 frames [0, 48, 77, 119, 160, 201, 260, 307, 360, 449]
-sheet out/s_alps.png
-11:49:28
+loaded 2.48600256
+20 {"draw":44,"full":2213,"tri":639952,"nobloom":2603,"plain":2307,"empty":589}
+70 {"draw":63,"full":3255,"tri":720750,"nobloom":2958,"plain":2183,"empty":374}
+120 {"draw":1,"full":2854,"tri":695134,"nobloom":2747,"plain":2479,"empty":339}
+160 {"draw":74,"full":2670,"tri":842414,"nobloom":2668,"plain":2509,"empty":340}
+200 {"draw":2,"full":2142,"tri":796640,"nobloom":2032,"plain":1731,"empty":339}
+300 {"draw":24,"full":1492,"tri":695488,"nobloom":1376,"plain":1102,"empty":344}
+440 {"draw":3,"full":1097,"tri":576208,"nobloom":984,"plain":708,"empty":349}
+14:41:13
+done out/drops_alps.mp4 {'place': 'alps'}
+15:00:10
