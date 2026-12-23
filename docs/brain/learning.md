@@ -65,3 +65,19 @@ and `retired` where learn.py has stopped choosing it. Built for the breakdown's 
 or leave it to learn.py's own rule, which already works on every knob. New values start at equal odds (the renderer
 draws `mode` and the new looks with no weights), so each gets posts before the learner leans.
 
+## Variety: no page looks the same day after day (2026-12-23)
+Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by the nightly choice and by booking; `scripts/sameness.py` measures.
+
+1. **A style's week.** A subject (`SUBJECT`) rests seven days, so a style gets as many posts in seven days as it has subjects: two scenes, two posts.
+   `weekly: N` on a target in `studio/nightly.yaml` sets the number by hand (arcade3d: 1). Not held to it: a **winner** (its last ten counted
+   posts have a median past 800, or twice the rest of its page's and past 300), whose subjects rest three days as before, and a style with fewer than three counted posts.
+2. **Whose slot it becomes.** `spread`: a freed slot goes to the page's style with the most left to show, at most one extra a style; still short, slots go
+   back to the styles that gave them up, the least over first; a `weekly:` style again only when nothing else is left. The night's total never drops. Films that are made
+   once (`ONCE`, `NO_REFILL`) never get an extra one. The log says `retro_arcade boss: 2 tonight, not 1`.
+3. **The subject** is one the page has not shown for a week as far as the menu allows, else the one seen longest ago. `ALSO` names what
+   else is seen at once (the statue's world, the pen's palette, the time of day) and takes turns the same way.
+4. **Render** spreads the day's quota by the same numbers (nightly leaves them in recipes.json, `variety`), counts what is already waiting
+   as part of the day, and picks clips whose subject has rested first (`_varied_quota`, `_rested` in `src/cli.py`).
+5. **Booking** gives each slot the waiting clip least like the posts on either side of it (`clash`): same subject or same company
+   (`cast:` on a target, e.g. the two dolls), then the same colour (`colour` in the recipe, six frames, `studio/look.py`), then the same style. It only
+   chooses the order: with nothing else waiting, the clip goes out.

@@ -117,8 +117,10 @@ PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
 sys.path.insert(0, HERE); import hook as _hook
 import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
 import paper_video as _paper            # which songs have paper gags written, and for which stretch (no Blender needed to ask)
+import look as _look                     # the colour a finished video reads as, for its recipe
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
 import math_topics as _mt          # the math style's topics as plain data: the fresh-subject rule sees a topic the night it is added
+sys.path.append(REPO); from src import variety as _variety      # how often a style and a subject may come round, shared with booking (src/cli.py)
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
@@ -317,11 +319,17 @@ def thompson(options, stats, r, retired=()):
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'paper': 'gags', 'seek': 'set', 'unsent_her': 'script', 'unsent_him': 'script', 'unsent_date': 'script', 'unsent_college': 'script', 'edit_her': 'script', 'edit_him': 'script', 'edit_date': 'script', 'edit_college': 'script', 'bytes': 'photo', 'under': 'place', 'people': 'land', 'corner': 'room', 'claw': 'prize', 'nycdata': 'topic', 'slice': 'block', 'penletter': 'letter', 'bytes': 'photo', 'places': 'order', 'crowd': 'game', 'surround': 'game', 'drain': 'route', 'sign_her': 'sign', 'sign_him': 'sign', 'sign_date': 'sign', 'sign_college': 'sign', 'nyclight': 'closer', 'unmosh': 'line', 'sinksort': 'lineup', 'downhill': 'first', 'dominoes': 'palette', 'fits': 'host', 'timing': 'test', 'marblerace': 'palette', 'mazerun': 'lineup', 'duel': 'pair', 'track': 'subject', 'flight': 'work', 'onenight': 'choice', 'boss': 'boss', 'cane': 'roll', 'spinodd': 'thing', 'hollow': 'paint', 'skit': 'moment', 'bandtake': 'open', 'receipt': 'moment', 'detail': 'work', 'math3d': 'topic', 'pentip': 'work', 'portrait': 'work', 'touch': 'clip', 'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+SUBJECT = {'paper': 'gags', 'seek': 'set', 'unsent_her': 'script', 'unsent_him': 'script', 'unsent_date': 'script', 'unsent_college': 'script', 'edit_her': 'script', 'edit_him': 'script', 'edit_date': 'script', 'edit_college': 'script', 'bytes': 'photo', 'under': 'place', 'people': 'land', 'corner': 'room', 'claw': 'prize', 'nycdata': 'topic', 'slice': 'block', 'penletter': 'letter', 'bytes': 'photo', 'places': 'order', 'crowd': 'game', 'surround': 'game', 'drain': 'route', 'sign_her': 'sign', 'sign_him': 'sign', 'sign_date': 'sign', 'sign_college': 'sign', 'nyclight': 'closer', 'unmosh': 'line', 'sinksort': 'lineup', 'downhill': 'first', 'dominoes': 'palette', 'fits': 'host', 'timing': 'test', 'marblerace': 'palette', 'mazerun': 'lineup', 'duel': 'pair', 'track': 'subject', 'flight': 'work', 'onenight': 'choice', 'boss': 'boss', 'cane': 'roll', 'spinodd': 'thing', 'hollow': 'paint', 'skit': 'moment', 'bandtake': 'open', 'receipt': 'moment', 'detail': 'work', 'math3d': 'topic', 'pentip': 'work', 'portrait': 'work', 'touch': 'clip', 'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'plot', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'vessel', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'plot'}
 SUBJECT.update(spots='place', wash='floor', rink='ice', turbine='scene', vacuum='room', smash='palette', mystery='thing', blocks='palette')      # 2026-12-22, the one-thing-to-wait-for formats
 SUBJECT.update(doubling='question')
+SUBJECT['brick'] = 'palette'      # 2026-12-23: three green brick games in twelve days; the palette is what tells two of them apart
+# 2026-12-23: a trip's subject is its plot (20, five a place), not the toast in its corner: `message` lists only the place that was drawn, so the
+# menu nightly saw was the last video's place's three lines; asked for those, a trip in another place drew its own ("Pop quiz" three nights
+# running, both dinners in one night, one finished video thrown away). trip_menu gives every plot and trip_place its place.
+# What else a viewer sees at once, for styles whose subject has few options: moved off the style's last videos the same way (rotate).
+ALSO = {'holo': ['open', 'grade'], 'harmo': ['palette'], 'arcadetake': ['light']}
 REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
@@ -341,12 +349,94 @@ REPEAT_NIGHTS = 3                                     # a subject is not shown a
 BANKED = {'notes': ('lines.txt', 'n'), 'notes_her': ('her.txt', 'h'), 'notes_him': ('him.txt', 'm'), 'notes_date': ('date.txt', 'd'), 'notes_college': ('college.txt', 'c')}   # bank file, id letter
 
 
-def window_of(t, menu, learned, sub):
-    """How many of the account's latest videos count as recent for its subject: REPEAT_NIGHTS nights of per_night, but
+def window_of(t, menu, learned, sub, nights=REPEAT_NIGHTS):
+    """How many of the account's latest videos count as recent for its subject: `nights` nights of per_night (REPEAT_NIGHTS, or
+    a week for a style nobody is being shown: run_target), but
     never so many that no subject is left fresh for a whole night (2026-11-28 review: a short menu cut tiny_code,
     algo_races, nyc, rocket and toons to one video a night). Keeps at least per_night live options out of it."""
     live = [o for o in (menu.get(sub) or []) if o not in set((learned.get('retired') or {}).get('knob:%s' % sub, ()))]
-    return min(max(1, t['per_night']) * REPEAT_NIGHTS, max(0, len(live) - max(1, t['per_night'])))
+    return min(max(1, t['per_night']) * nights, max(0, len(live) - max(1, t['per_night'])))
+
+
+def live_subjects(style, menu, learned, retire=None):
+    """The subjects a style can still be asked for on this page: on its menu, not retired (by the learner or by hand)."""
+    sub = SUBJECT.get(style)
+    gone = set((learned.get('retired') or {}).get('knob:%s' % sub, ())) | {str(o) for o in (retire or {}).get(sub) or ()}
+    return [o for o in (menu.get(sub) or []) if o not in gone]
+
+
+def style_menu(rec, style):
+    """(menu, odds) of one style: what its renderer offers now, with the menus a renderer cannot record whole filled in."""
+    menu, odds = offered(rec, style), (rec.get('odds') or {}).get(style)
+    if style == 'math': menu, odds = math_menu(menu, odds)         # every live topic of studio/math_topics.py, before its first render
+    if style == 'spirit': menu, odds = spirit_menu(menu, odds)     # every spirit script, weighted by depth, before its first render
+    if style == 'tripintro': menu = trip_menu(menu)                # every plot of every place
+    if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
+    name = SUBJECT.get(style); w = (odds or {}).get(name) or {}
+    if name in menu and any(w.get(o, 1) > 0 for o in menu[name]): menu = dict(menu, **{name: [o for o in menu[name] if w.get(o, 1) > 0]})   # a subject at 0 is not a fresh one
+    return menu, odds
+
+
+ONCE = {'insides', 'held'}      # made for one song, once a story: never asked for an extra one
+
+
+def tonight_counts(targets, rec, history, posts, learned, today):
+    """How many videos each style of one page (its nightly.yaml `targets`) makes tonight (`counts`), with what booking needs to do
+    the same (`allowed`, `subjects`, `extra`, `winners`: src/cli.py _varied_quota). per_night, less what is over a style's weekly
+    allowance, the freed slots given to the page's other styles, never fewer in all (src/variety.py spread). `history`: the
+    page's history entries; `posts`: its part of cqdash/data.json, for who is a winner. A style with two targets on the page
+    keeps its numbers."""
+    act = [t for t in targets if not t.get('paused')]; names = [t['style'] for t in act]
+    styles = {(e.get('creative'), e.get('clip')): e['style'] for e in rec.get('nightly', []) if e.get('clip')}
+    day = datetime.date.fromisoformat(today); first = _variety.since(day); seen = {}
+    for h in history:
+        st = styles.get((h.get('creative'), h.get('hook')))
+        if st and str(h.get('timestamp') or '')[:10] >= first: seen[st] = seen.get(st, 0) + 1
+    live = {}
+    for t in act:
+        if SUBJECT.get(t['style']) and t['style'] not in BANKED: live[t['style']] = (SUBJECT[t['style']], live_subjects(t['style'], style_menu(rec, t['style'])[0], learned, t.get('retire')))
+    views = _variety.latest_views(posts, rec.get('nightly', []), live, day)
+    wins = {st for st in names if _variety.winner(views.get(st, []), [v for s2, vs in views.items() if s2 != st for v in vs])}
+    rows = {}
+    for t in act:
+        st = t['style']
+        if names.count(st) > 1: continue
+        free = st in wins or len(views.get(st, [])) < _variety.COUNTED
+        rows[st] = _variety.Style(base=int(t.get('per_night') or 0), seen=seen.get(st, 0), allowed=_variety.allowance(len(live.get(st, ('', ()))[1]), t.get('weekly'), free),
+                                  subjects=None if st in wins else len(live.get(st, ('', ()))[1]),      # a new format keeps its slots, but takes others' only as far as it has something new to show
+                                  hard=t.get('weekly') is not None, extra=st not in NO_REFILL and st not in ONCE)
+    return dict(counts=_variety.spread(rows), allowed={k: v.allowed for k, v in rows.items()}, subjects={k: v.subjects for k, v in rows.items()}, extra=sorted(k for k, v in rows.items() if v.extra and v.base), winners=sorted(wins))
+
+
+def rotate(style, menu, kn, entries, learned, r):
+    """kn with the style's ALSO knobs moved off what its last videos showed: the option seen longest ago is always free."""
+    for name in ALSO.get(style, ()):
+        opts = list(menu.get(name) or [])
+        if len(opts) < 2: continue
+        used = [str(v) for v in ((e.get('knobs') or {}).get(name) for e in entries if e.get('style') == style) if v is not None][-(len(opts) - 1):]
+        fresh = [o for o in opts if o not in used]
+        if fresh and kn.get(name) not in fresh: kn = dict(kn, **{name: thompson(fresh, (learned.get('stats') or {}).get('knob:' + name) or {}, r, (learned.get('retired') or {}).get('knob:' + name) or ())})
+    return kn
+
+
+def trip_plots():
+    """{plot: the place it happens in} for every trip (studio/animkit/specs.py)."""
+    from animkit import specs
+    return {p['name']: place for place, ps in specs.TRIP_PLOTS.items() for p in ps}
+
+
+def trip_menu(menu):
+    """The trip's menu with every plot on it, and without `message`, whose options are only the last drawn place's: the renderer picks the line."""
+    return dict({k: v for k, v in menu.items() if k != 'message'}, plot=sorted(trip_plots()))
+
+
+def trip_place(kn, menu, recent, learned, r):
+    """kn for one trip: its place is its plot's, and not the place of the trip before it while another place has a fresh plot."""
+    where = trip_plots(); last = next((where[p] for p in reversed(recent) if p in where), None)
+    gone = set((learned.get('retired') or {}).get('knob:plot', ()))
+    other = [p for p in menu['plot'] if p not in recent and p not in gone and where[p] != last]
+    if other and where.get(kn.get('plot')) == last: kn = dict(kn, plot=thompson(other, (learned.get('stats') or {}).get('knob:plot') or {}, r))
+    return dict(kn, place=where[kn['plot']]) if kn.get('plot') in where else kn
 
 
 def fresh_line(style, recent, r):
@@ -1077,6 +1167,18 @@ def push_recipes(camp, style, run=None, tries=4):
     return False
 
 
+PLANNED = {}      # campaign -> tonight_counts, worked out when its first target runs
+
+
+def page_plan(camp):
+    """tonight_counts from the page's own files."""
+    def read(name, empty, folder=os.path.join('campaigns', camp)):
+        p = os.path.join(REPO, folder, name)
+        if not os.path.exists(p): return empty
+        with open(p, encoding='utf-8') as fh: return json.load(fh)
+    return tonight_counts([t for t in cfg['targets'] if t['campaign'] == camp], read('recipes.json', {}), read('history.json', {}).get('entries') or [], [p for p in read('data.json', {}, 'cqdash').get('posts') or [] if p.get('campaign') == camp], LEARNED.get(camp) or {}, today)
+
+
 def run_target(t):
     """Render one nightly.yaml target's videos and ingest them into their libraries."""
     global failed
@@ -1089,12 +1191,18 @@ def run_target(t):
         print('skip', camp, '(own runner: publish.yml starts studio.yml with campaign=%s at 06:45)' % camp); return
     cdir = os.path.join(REPO, 'campaigns', camp)
     if not os.path.exists(os.path.join(cdir, 'config.yaml')): print('skip', camp, '(no such campaign)'); return
+    if not PROOF and not a.count and camp not in PLANNED:      # the page's styles share out tonight's videos once, before any is made
+        try: PLANNED[camp] = page_plan(camp)
+        except Exception as e: PLANNED[camp] = {'counts': {}}; print('::warning::%s: no variety plan (%s: %s); per_night as written' % (camp, type(e).__name__, e), flush=True)
+    if not PROOF and not a.count and PLANNED[camp]['counts'].get(style, t['per_night']) != t['per_night']:
+        print('%s %s: %d tonight, not %d (variety: src/variety.py spread)' % (camp, style, PLANNED[camp]['counts'][style], t['per_night']), flush=True); t = dict(t, per_night=PLANNED[camp]['counts'][style])
     ccfg = yaml.safe_load(open(os.path.join(cdir, 'config.yaml'))).get('creatives') or []
     creatives = {c['name'] for c in ccfg}
     # The drop folder `ugc ingest` reads for a creative is its library's name without "assets-"
     # (src/config.py creative_library_key): a fresh library (-v2) has a fresh folder.
     folder = {c['name']: (c.get('assets_release') or '').removeprefix('assets-') or '%s-%s' % (camp, c['name']) for c in ccfg}
     recp = os.path.join(cdir, 'recipes.json'); rec = json.load(open(recp)) if os.path.exists(recp) else {'clips': {}}
+    if (PLANNED.get(camp) or {}).get('allowed'): rec['variety'] = dict(date=today, allowed=PLANNED[camp]['allowed'], subjects=PLANNED[camp]['subjects'], extra=PLANNED[camp]['extra'], winners=PLANNED[camp]['winners'])      # booking spreads the day's slots by the same numbers (src/cli.py _varied_quota)
     if 'archive' in rec and not rec.get('since'):         # the libraries were started afresh: posts queued from now on are from the new ones
         rec['since'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     made = [v for c in rec.get('clips', {}).values() if isinstance(c, dict) for v in c.values() if isinstance(v, dict) and 'seed' in v] + rec.get('nightly', [])
@@ -1152,11 +1260,8 @@ def run_target(t):
     # do (2026-12-22: a stare or a colour proof under a calm song gets shown, under a busy one it does not; nightly.yaml).
     for cr, w in (t.get('songs') or {}).items():
         if cr in wsong: wsong[cr] *= float(w)
-    menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
-    odds = (rec.get('odds') or {}).get(style)
-    if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render
-    if style == 'spirit': menu, odds = spirit_menu(menu, odds)   # every spirit script, weighted by depth, before its first render
-    if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
+    menu, odds = style_menu(rec, style)                       # every knob this style's renderer offers now (not ones it dropped)
+    rest = REPEAT_NIGHTS if style in (PLANNED.get(camp) or {}).get('winners', ()) else _variety.REST_DAYS   # a subject rests a week, or as before where people are being shown the style, so the learner goes on leaning on what works there
     if style == 'postcard':                                   # every moment that may lead, before the renderer has recorded its menu (2026-12-19: the menu had no `lead`, so nothing kept leads fresh)
         import postcard_plan as _pp
         menu = dict(menu, lead=_pp.leads()); pc_hist = _pp.history_of(rec.get('nightly', []))
@@ -1182,6 +1287,7 @@ def run_target(t):
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
     jobs, meta, tonight, used_cands = [], [], [], []         # used_cands: the stretch each job took, job for job
     tonight_knobs = []                                        # every knob set tonight, for `cap:`
+    tonight_all = []                                          # every knob set tonight, for `rotate`
     tonight_moments = []                                      # punch styles: the lines picked tonight
     sib_scenes = sibling_scenes(camp, today) if SUBJECT.get(style) == 'scene' else []   # scenes a linked ASCII page just showed
     shown = os.path.join(cdir, 'shown.json')                 # footage shown before recipes kept the record (filled once by hand, from the posted videos)
@@ -1197,7 +1303,7 @@ def run_target(t):
         extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
-        window = window_of(t, menu, L, sub)                      # never so wide that nothing is left fresh for a whole night
+        window = window_of(t, menu, L, sub, rest)                      # never so wide that nothing is left fresh for a whole night
         recent = (past[-window:] if window else []) + tonight + sib_scenes
         if style in REPEAT_DAYS:                                 # nothing shown in the last 60 days, and the class takes turns
             recent = shown_within(rec.get('nightly', []), style, sub, today, REPEAT_DAYS[style]) + recent
@@ -1206,6 +1312,8 @@ def run_target(t):
             if style == 'reveal': recent = recent + same_kind(reveal_shapes(), menu.get(sub) or [], recent)
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight, odds=odds)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
+        kn = rotate(style, menu, kn, rec.get('nightly', []) + [dict(style=style, knobs=k) for k in tonight_all], L, random.Random(seed + 7))
+        if style == 'tripintro': kn = trip_place(kn, menu, recent, L, random.Random(seed + 8))
         if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         if style in PUNCH:                                        # the line is the subject: one of this song's, fresh on the page (punch_moment)
@@ -1236,6 +1344,7 @@ def run_target(t):
             pc_plan = _pp.plan(seed, kn, pc_hist); kn = dict(kn, lead=pc_plan['lead'])
             pc_hist = pc_hist + [['tonight', pc_plan['shots']]]
         if sub in kn: tonight.append(kn[sub])
+        tonight_all.append(kn)
         if style == 'reveal':                                    # "No. 045" on screen: one past every drawing the page has made
             done_n = [e for e in rec.get('nightly', []) if e.get('style') == style]
             extra = dict(extra, CQ_SERIES=str(max([len(done_n)] + [int(e.get('series') or 0) for e in done_n]) + len(jobs) + 1))
@@ -1287,7 +1396,7 @@ def run_target(t):
         for k, (job, m, ok) in refill(skipped, cands, used_cands, another, attempt).items(): jobs[k], meta[k], oks[k] = job, m, ok
     done = set()
     sub = SUBJECT.get(style)
-    w = window_of(t, menu, L, sub) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
+    w = window_of(t, menu, L, sub, rest) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
     drawn = ([(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style][-w:] if w else []) + sib_scenes
     for (cr, slug, sid, cut, how), job, ok in zip(meta, jobs, oks):
         out = job[3]
@@ -1310,7 +1419,7 @@ def run_target(t):
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
         win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
-        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
+        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, colour=_look.colour(out), playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if PROOF: return prove_clip(camp, style, folder, done, rec)
     if not a.no_ingest:
         for cr in sorted(done):
