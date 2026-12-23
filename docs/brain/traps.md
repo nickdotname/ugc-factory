@@ -555,3 +555,6 @@ is named) and exit 3 when there is none. Found by looking at the posted file, no
 ## Subway Maintenance's beat grid is wrong (found 2026-12-23, not fixed)
 song.json says 119.29 BPM and its `beat_times` come from a tracker that found nothing (`beat_fit`: tracked, R 0.16, 55 % of beats on a hit; steps of 0.33 to 0.68 s). The drums are on a
 steady **90.00 BPM with a beat at 0.119 s**: 473 onsets from 16 s on, coherence .71 to .98 on the sixteenths in every 12 s stretch. `held` carries its own grid; every other style on this song still cuts off the beat.
+
+- **A black block over a whole three.js frame** (2026-12-23, terra/drops.html): one NaN pixel, spread by the bloom. `pow()` of a number a hair under zero is NaN in GLSL: clamp the base, and clamp what goes into the bloom.
+- **`timeout` round a renderer that starts Chrome** (2026-12-23) stops Python only; Chrome and npx go on and hold the job until its own limit. Give the job a short `timeout-minutes` instead.
