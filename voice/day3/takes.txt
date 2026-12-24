@@ -1,0 +1,41 @@
+   42 s  ready
+  101 s  0.0  heard 1.00  3.31 words/s  pitch [97, 152, 218]  = 6.63   This is close quarters. They have 28 days to hit a thousand followers, or Gary, their landlord, turns their practice room into a pickleball court.
+  145 s  0.1  heard 0.95  3.44 words/s  pitch [93, 134, 230]  = 5.42   This is close quarters. They have 28 days to hit 1 ,000 followers, or Gary, their landlord, turns their practice room into a pickleball court.
+  189 s  0.2  heard 1.00  3.59 words/s  pitch [103, 152, 214]  = 6.68   This is close quarters. They have 28 days to hit a thousand followers or Gary, their landlord, turns their practice room into a pickleball court.
+  233 s  0.3  heard 1.00  3.63 words/s  pitch [117, 225, 275]  = 6.80   This is close quarters. They have 28 days to hit a thousand followers, or Gary, their landlord, turns their practice room into a pickleball court.
+  267 s  5.0  heard 1.00  4.48 words/s  pitch [104, 184, 234]  = 6.43   The dogs run straight past Gary into his house and come back with a ball each, his pickle balls, everyone he owns.
+  299 s  5.1  heard 0.97  4.44 words/s  pitch [100, 158, 215]  = 6.24   The dogs went straight past Gary into his house and come back with a ball each, his pickle balls, everyone he owns.
+  334 s  5.2  heard 0.98  4.25 words/s  pitch [106, 160, 239]  = 6.42   The Dodge runs straight past Gary into his house and come back with a ball each, his pickle balls, everyone he owns.
+  366 s  5.3  heard 0.96  4.70 words/s  pitch [160, 208, 250]  = 4.69   The Dodge went straight past Gary into his house and come back with a ball each, his pickle balls, everyone he owns.
+   44 s  ready
+  110 s  1.0  heard 1.00  4.21 words/s  pitch [89, 119, 218]  = 6.59   Right now they have 312, same as yesterday, but yesterday Gary sang a note only dogs can hear, so now they also have 12 dogs.
+  160 s  1.1  heard 0.99  4.30 words/s  pitch [130, 171, 220]  = 6.16   Right now they have 312, same as yesterday, but yesterday Gary's saying a note only dogs can hear, so now they also have 12 dogs.
+  215 s  1.2  heard 1.00  3.78 words/s  pitch [115, 176, 209]  = 6.56   Right now, they have 312, same as yesterday. But yesterday, Gary sang a note only dogs can hear, so now they also have 12 dogs.
+  264 s  1.3  heard 0.97  4.37 words/s  pitch [144, 194, 226]  = 4.92   Right now they have 312, same as yesterday, but yesterday, dairy thing a note only dogs can hear, so now they also have 12 dogs.
+  312 s  6.0  heard 1.00  4.12 words/s  pitch [108, 180, 239]  = 6.59   and you cannot have a pickleball court without a ball. So the room is saved? No, he bills them $10 a ball for the drool.
+  362 s  6.1  heard 1.00  4.01 words/s  pitch [119, 155, 218]  = 6.46   And you cannot have a pickleball court without a ball, so the room is saved? No, he bills them $10 a ball for the drool.
+  414 s  6.2  heard 1.00  3.77 words/s  pitch [104, 176, 234]  = 6.78   and you cannot have a pickleball court without a ball. So the room is saved? No, he bills them $10 a ball for the drool.
+  460 s  6.3  heard 0.98  4.44 words/s  pitch [187, 205, 275]  = 5.93   And you cannot have a pickleball court without a ball. So the rim is saved? No, he bills them ten dollars a ball, for the drool.
+   43 s  ready
+  123 s  2.0  heard 1.00  3.74 words/s  pitch [100, 150, 234]  = 6.82   It's Christmas Eve, so Dylan has a plan. A choir of 12 dogs. They sing at every door, and everyone who likes it follows the band. Nick writes all the parts. They all say, woof.
+  184 s  2.1  heard 1.00  4.21 words/s  pitch [126, 193, 254]  = 6.45   It's Christmas Eve. So Dylan has a plan. A choir of 12 dogs. They sing at every door, and everyone who likes it follows the band. Nick writes all the parts. They all say, woof!
+  253 s  2.2  heard 1.00  3.59 words/s  pitch [97, 147, 228]  = 6.79   It's Christmas Eve, so Dylan has a plan. A choir of 12 dogs, they sing at every door and everyone who likes it follows the band. Nick writes all the parts, they all say woof.
+  317 s  2.3  heard 1.00  3.84 words/s  pitch [91, 152, 254]  = 6.77   It's Christmas Eve, so Dylan has a plan. A choir of 12 dogs. They sing at every door, and everyone who likes it follows the band. Nick writes all the parts. They all say woof.
+  367 s  7.0  heard 1.00  3.71 words/s  pitch [97, 109, 141]  = 6.37   So that's day three, still 312 followers, negative $770, and a dozen wet pickle balls, which nobody wants back.
+  417 s  7.1  heard 0.99  3.59 words/s  pitch [100, 145, 197]  = 6.58   So that's day 3, still 312 followers, negative $770, and a dozen wet tickle balls which nobody wants back.
+  468 s  7.2  heard 0.99  3.65 words/s  pitch [105, 133, 212]  = 6.64   So that's day 3, still 312 followers, negative $770, and a dozen wet tickle balls which nobody wants back.
+  511 s  7.3  heard 1.00  4.46 words/s  pitch [90, 135, 216]  = 6.46   So that's day 3, still 312 followers, negative $770, and a dozen wet pickle balls which nobody wants back.
+   33 s  ready
+  106 s  3.0  heard 1.00  3.42 words/s  pitch [81, 142, 196]  = 6.70   The first door is Gary's, and the dogs are perfect, nobody barks, Gary almost cries, and then the band starts to play.
+  161 s  3.1  heard 0.99  3.62 words/s  pitch [115, 151, 257]  = 6.71   The first door is Gary's, and the dods are perfect, nobody barks, Gary almost cries, and then the band starts to play.
+  212 s  3.2  heard 1.00  3.98 words/s  pitch [106, 179, 221]  = 6.60   The first door is Gary's, and the dogs are perfect. Nobody barks. Gary almost cries. And then the band starts to play.
+  263 s  3.3  heard 0.96  4.01 words/s  pitch [144, 220, 261]  = 5.21   The first door is Gary's, and the dogs are perfect, no wee -barks, Gary almost cries, and then the band starts to play.
+  320 s  8.0  heard 1.00  3.45 words/s  pitch [108, 201, 247]  = 6.71   But tomorrow is Christmas, so what do they give Gary to save the room? You decide. The top comment is what happens.
+  369 s  8.1  heard 1.00  4.25 words/s  pitch [128, 200, 277]  = 6.51   But tomorrow is Christmas, so what do they give Gary to save the room? You decide. The top comment is what happens.
+  415 s  8.2  heard 1.00  4.50 words/s  pitch [101, 142, 229]  = 6.43   But tomorrow is Christmas, so what do they give Gary to save the room? You decide. The top comment is what happens.
+  471 s  8.3  heard 1.00  3.54 words/s  pitch [88, 195, 245]  = 6.76   But tomorrow is Christmas! So what do they give Gary to save the room? You decide! The top comment is what happens!
+   31 s  ready
+   81 s  4.0  heard 1.00  3.34 words/s  pitch [100, 127, 214]  = 6.59   There is one word in that song that every dog knows – play.
+  113 s  4.1  heard 1.00  3.82 words/s  pitch [103, 144, 294]  = 6.78   There is one word in that song that every dog knows. Play.
+  145 s  4.2  heard 0.99  3.76 words/s  pitch [103, 144, 264]  = 6.74   There's one word in that song that every dog knows. Play.
+  176 s  4.3  heard 1.00  4.17 words/s  pitch [114, 158, 227]  = 6.46   There is one word in that song that every dog knows, play.
