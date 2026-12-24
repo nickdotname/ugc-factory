@@ -14,7 +14,7 @@ tenths that add up to 100.0. It is the share of this scan's pixels, and the last
 
 studio/madeof/: works.json (pictures, colour groups, words, sources), scans/ (public-domain files from Wikimedia Commons),
 plates/ (the rooms, rendered once in Blender by plate.py; no Blender needed here), geo.py (where things stand),
-grains.c (flight, powder, light). Knobs: work (SUBJECT), room."""
+grains.c (flight, powder, light). Knob: work (SUBJECT)."""
 import ctypes, json, math, os, random, subprocess, sys, tempfile
 import numpy as np, cv2
 from PIL import Image, ImageDraw
@@ -27,7 +27,6 @@ from drop import Drop
 import colours as C, geo as G
 
 HAND, HEAD = 'PermanentMarker-Regular.ttf', 'Fraunces.ttf'
-ROOMS = {'morning': dict(expo=1.0), 'evening': dict(expo=1.0), 'studio': dict(expo=1.0)}
 LINEN = np.array([.50, .405, .29], np.float32)
 F32 = np.float32
 
@@ -40,9 +39,6 @@ def lin(bgr8):
 
 def works():
     with open(os.path.join(D, 'works.json'), encoding='utf-8') as f: return [w for w in json.load(f)['works'] if w.get('colours')]
-
-
-def aspect_key(a): return min((.77, .86, 1.0, 1.26, 1.5), key=lambda k: abs(math.log(k / a)))
 
 
 def lib():
@@ -61,12 +57,12 @@ class Video(Drop):
 
     def lead(self, spb):
         self.u = u = 2 if spb > .56 else 4                                     # beats a colour: a bar, or half a slow one
-        return 4 + 4 * u + 8
+        return 4 + 4 * u + (12 if spb < .36 else 8)
 
     # ---------------------------------------------------------------- the plan
     def plan(self, r):
         all_ = works(); key = K.pick('work', [w['key'] for w in all_], r); self.w = w = next(x for x in all_ if x['key'] == key)
-        room = K.pick('room', list(ROOMS), r); self.room = room
+        self.room = w['room']
         self.L = lib(); img = C.scan(key); self.g, lab = C.labels(w); n5 = len(w['colours']); self.names = [c['name'] for c in w['colours']]
         self.pct, self.count = C.shares(lab, n5)
         rs = np.random.default_rng(self.seed); gh, gw = lab.shape; asp = img.shape[1] / img.shape[0]; self.cw, self.ch = cw, ch = G.canvas(asp)
@@ -97,16 +93,16 @@ class Video(Drop):
 
     # ---------------------------------------------------------------- the room, the cloth and the picture
     def stage(self, img, asp):
-        ak = aspect_key(asp); rd = lambda n: lin(cv2.imread(os.path.join(D, 'plates', n + '.jpg'), cv2.IMREAD_COLOR)) * 2
-        self.A = rd('%s_%d' % (self.room, round(ak * 100))); black, white = rd(self.room + '_black'), rd(self.room + '_white')
+        rd = lambda n: lin(cv2.imread(os.path.join(D, 'plates', n + '.jpg'), cv2.IMREAD_COLOR)) * 2
+        self.A = rd(self.w['key']); black, white = rd(self.room + '_black'), rd(self.room + '_white')
         self.ps = self.A.shape[1] / W; self.y0 = 1000                             # the jars' strip starts at this row of the frame
         self.G = black; self.Lt = np.maximum(white - black, 0) / .8
-        # light on the cloth, read off the white canvas of the plate (whose shape may differ by a few percent), smoothed past its noise
-        kw, kh = G.canvas(ak); hi = 1500; iw, ih = (hi, int(hi / asp)) if asp > 1 else (int(hi * asp), hi); self.iw, self.ih = iw, ih
+        # light on the cloth, read off the white canvas of the plate, smoothed past its noise
+        hi = 1500; iw, ih = (hi, int(hi / asp)) if asp > 1 else (int(hi * asp), hi); self.iw, self.ih = iw, ih
         src = np.float32([[0, 0], [iw, 0], [iw, ih], [0, ih]])
         quad = lambda w, h: np.float32([G.project(sx * w / 2, G.CANVAS_Y + z * h * math.sin(G.LEAN), G.CANVAS_Z + z * h * math.cos(G.LEAN)) for sx, z in ((-1, 1), (1, 1), (1, 0), (-1, 0))])
         inset = np.float32([[4, 4], [-4, 4], [-4, -4], [4, -4]])
-        lit = cv2.warpPerspective(self.A, cv2.getPerspectiveTransform(src, (quad(kw, kh) + inset) * self.ps), (iw, ih), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+        lit = cv2.warpPerspective(self.A, cv2.getPerspectiveTransform(src, (quad(self.cw, self.ch) + inset) * self.ps), (iw, ih), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         lit = cv2.GaussianBlur(lit, (0, 0), 1.5) / .8; self.irr = cv2.resize(lit, self.g.shape[1::-1], interpolation=cv2.INTER_AREA).reshape(-1, 3).astype(F32)
         self.expo = .92 / float(np.percentile(lit.mean(-1), 62))                    # set for the picture, as a photographer would
         pic = lin(cv2.resize(img, (iw, ih), interpolation=cv2.INTER_AREA if img.shape[1] > iw else cv2.INTER_CUBIC))
@@ -118,8 +114,12 @@ class Video(Drop):
         weave = .62 + .30 * np.where(ck > 0, warp_ * (.8 + .2 * weft), weft * (.8 + .2 * warp_)) + .055 * s0 + .055 * s1
         self.linen = LINEN * np.clip(weave, .3, 1.25)[..., None] * 1.14 * lit
         self.src, self.dst = src, quad(self.cw, self.ch); self.roomlight = np.percentile(self.irr, 70, axis=0).astype(F32) * 1.02
+        # the powder is lit as the picture is, or yellow would stand in its jar as green: same colour of light, a little less of it
+        self.Lt *= (self.roomlight * .90 / np.maximum([np.percentile(self.Lt[..., c][self.Lt[..., c] > .02], 72) for c in range(3)], 1e-3)).astype(F32)
+        i = np.nonzero(self.grp == 4)[0]; q = np.percentile(np.stack([(i % self.g.shape[1]) / self.g.shape[1], (i // self.g.shape[1]) / self.g.shape[0]]), (4, 96), axis=1)
+        a, b = self.dst[0], self.dst[2]; self.near = (a + (b - a) * q[0], a + (b - a) * q[1])          # where on the wall the last colour is
         # handwriting: the names wait on the jars; each number is written when its colour has poured
-        self.clean = {}; self.wrote = [None] * 5
+        self.clean = {}; self.wrote = [-1] * 5
         for j in range(5):
             u0, v1 = G.project(G.jar_x(j) - G.JAR_R, G.JAR_Y - G.JAR_R, G.LABEL[0]); u1, v0 = G.project(G.jar_x(j) + G.JAR_R, G.JAR_Y - G.JAR_R, G.LABEL[1])
             box = [int(q * self.ps) for q in (u0 - 4, v0 - 8, u1 + 4, v1 + 8)]; px, py = np.meshgrid(np.arange(box[0], box[2]) + .5, np.arange(box[1], box[3]) + .5)
@@ -137,8 +137,8 @@ class Video(Drop):
         s = min(fit(q, HAND, 112 if len(nm) == 1 else 88, tw - 64).size for q in nm); y = 74 if len(nm) == 1 else 56
         if len(nm) == 1: y = 84
         for q in nm: d.text((tw / 2, y), q, font=font(HAND, s), fill=235, anchor='mm'); y += int(s * .80)
-        if pct is not None: t = '%.1f%%' % pct; d.text((tw / 2, th - 88), t, font=fit(t, HAND, 168, tw - 44), fill=250, anchor='mm')
-        ink = cv2.GaussianBlur(np.asarray(im).astype(F32) / 255, (0, 0), 1.4); ink = cv2.remap(ink, mx, my, cv2.INTER_AREA if False else cv2.INTER_LINEAR, borderValue=0)[..., None]
+        if pct is not None: t = '%.1f%%' % pct; d.text((tw / 2, th - 88), t, font=fit(t, HAND, 156, tw - 84), fill=250, anchor='mm')
+        ink = cv2.GaussianBlur(np.asarray(im).astype(F32) / 255, (0, 0), 1.4); ink = cv2.remap(ink, mx, my, cv2.INTER_LINEAR, borderValue=0)[..., None]
         k = 1 - ink * (1 - np.array([.10, .085, .11], F32)); o = int(self.y0 * self.ps)
         self.A[box[1]:box[3], box[0]:box[2]] = a * k; self.G[box[1] - o:box[3] - o, box[0]:box[2]] = g * k
 
@@ -146,9 +146,10 @@ class Video(Drop):
     def camera(self, t):
         """(centre x, centre y, zoom) over the 1080 x 1920 room."""
         jx = G.project(G.jar_x(4), G.JAR_Y - .06, .09); top = G.project(0, G.CANVAS_Y, G.CANVAS_Z + self.ch)[1]; foot = G.project(0, G.JAR_Y - G.JAR_R, 0)[1]
-        home, s, L = (540, 900, 1.0), self.start[4] - self.last * .27, self.last
-        keys = [(0, home), (s - .25 * self.span[3], (540, 900, 1.035)), (s + .16 * L, (540, top + 630 / 1.2, 1.20)), (s + .34 * L, (550, top + 615 / 1.22, 1.22)), (s + .66 * L, (jx[0] - 70, foot - 520 / 1.78, 1.78)),
-                (self.drop - .02, (jx[0] - 70, foot - 530 / 1.86, 1.86)), (self.drop + .75, (540, 890, 1.03)), (self.n / FPS, home)]
+        s, L = self.start[4] - self.last * .27, self.last; za = min(1.30, 1010 / (self.dst[1][0] - self.dst[0][0])); home = (540, top + 625 / za, za)
+        (x0, y0), (x1, y1) = self.near; zn = max(1.12, min(1.9, 820 / (x1 - x0), 560 / (y1 - y0))); near = lambda z: ((x0 + x1) / 2, max((y0 + y1) / 2 + 190 / z, top + 600 / z if zn < 1.35 else 0), z)
+        keys = [(0, home), (.25 * self.start[0], (home[0], home[1], za * 1.01)), (self.start[0] + .25 * self.span[0], (540, 900, 1.0)), (s - .25 * self.span[3], (540, 900, 1.03)), (s + .13 * L, near(zn)), (s + .33 * L, near(zn * 1.03)), (s + .66 * L, (jx[0] - 70, foot - 520 / 1.78, 1.78)),
+                (self.drop - .02, (jx[0] - 70, foot - 530 / 1.86, 1.86)), (self.drop + .75, (540, 890, 1.03)), (self.drop + 1.6, (540, 890, 1.0)), (self.n / FPS - .3, home), (self.n / FPS + 1, home)]
         for (a, p), (b, q) in zip(keys, keys[1:]):
             if t <= b: u = ease((t - a) / (b - a)); x, y, z = (p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u, math.exp(math.log(p[2]) * (1 - u) + math.log(q[2]) * u)); break
         else: x, y, z = home
@@ -176,7 +177,7 @@ class Video(Drop):
         m = cv2.getPerspectiveTransform(self.src, self.dst * z + np.float32([ox, oy])); on = self.on.reshape(self.g.shape[:2]).astype(F32)
         on = cv2.resize(cv2.GaussianBlur(on, (0, 0), .55), (self.iw, self.ih), interpolation=cv2.INTER_CUBIC); on = np.clip((on - .5) * 2.2 + .5, 0, 1)[..., None]
         edge = np.clip(cv2.GaussianBlur(on[..., 0], (0, 0), 3) - on[..., 0], 0, 1)[..., None] * .5                                  # the paint has a thickness: it shades the bare cloth beside it
-        cloth = self.pic * on + self.linen * (1 - on) * (1 - edge); fl = cv2.INTER_AREA if z < 1 else cv2.INTER_LINEAR
+        cloth = self.pic * on + self.linen * (1 - on) * (1 - edge)
         cov = cv2.warpPerspective(np.ones((self.ih, self.iw), F32), m, (W, H), flags=cv2.INTER_LINEAR)[..., None]
         base = base * (1 - cov) + cv2.warpPerspective(cloth, m, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
         pl = np.zeros((H, W, 4), F32)
@@ -184,8 +185,8 @@ class Video(Drop):
             h, cone = self.heap(j, t, landed[j])
             if t > self.drop: cone = 0
             c = self.cols[j]; full = max(self.share[j] * G.FULL, 1e-5)
-            self.L.pile(P(pl), P(view), P(self.geo), *f(G.jar_x(j), self.Rin, G.BASE, h, full, cone), P(c), len(c), *f(self.gs * 1.05), 17 * j + 3)
-        den = self.dens * (4 if z == 0 else 1); b1 = cv2.GaussianBlur(den, (0, 0), 5); b2 = cv2.GaussianBlur(den, (0, 0), 3)
+            self.L.pile(P(pl), P(view), P(self.geo), *f(G.jar_x(j), self.Rin, G.BASE, h, full, cone, .5 if self.share[j] < .034 else 0), P(c), len(c), *f(self.gs * 1.05), 17 * j + 3)
+        den = self.dens; b1 = cv2.GaussianBlur(den, (0, 0), 5); b2 = cv2.GaussianBlur(den, (0, 0), 3)
         sh = np.exp(-1.35 * cv2.warpAffine(b1, np.float32([[1, 0, 9 * z], [0, 1, 11 * z]]), (W // 4, H // 4))); th = .62 + .62 * np.exp(-.85 * cv2.warpAffine(b2, np.float32([[1, 0, 5], [0, 1, 6]]), (W // 4, H // 4)))
         up = lambda a: np.ascontiguousarray(cv2.resize(a, (W, H), interpolation=cv2.INTER_LINEAR))
         out = np.zeros((H, W, 3), np.uint8); sh, th = up(sh.astype(F32)), up(th.astype(F32)); self.dust(base, t, z, ox, oy)
@@ -214,6 +215,7 @@ class Video(Drop):
         else:
             k = max(j for j in range(4) if t >= self.start[j]); big = '%.1f%%' % (self.pct[k] * self.landed[k] / self.count[k]); small = self.names[k]; u = 1.0
             if self.landed[k] < 1: big, small = self.names[k], ''
+        if big == '0.0%': big, small = small, ''
         im = Image.fromarray(img); lay = Image.new('L', (W, 460), 0); d = ImageDraw.Draw(lay); num = big.endswith('%')
         fb = fit(big, HEAD, 128 if num else 84, 920); fs = fit(small or ' ', HEAD, 54, 900)
         for ff in (fb, fs):

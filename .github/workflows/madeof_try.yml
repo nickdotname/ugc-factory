@@ -9,14 +9,14 @@ permissions:
 concurrency: madeof-${{ github.sha }}
 jobs:
   go:
-    strategy: {matrix: {shard: [0, 1, 2, 3]}}
+    strategy: {matrix: {shard: [0]}}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" pillow scipy soundfile
+      - run: pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" pillow scipy soundfile librosa
       - run: mkdir -p out && bash studio/madeof/try.sh ${{ matrix.shard }} 2>&1 | tee out/log.txt
       - name: publish to madeof-out
         if: always()

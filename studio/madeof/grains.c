@@ -64,19 +64,21 @@ void fly(int n, const float *P, const float *Q, const int *grp, const float *mx,
         int m = 1 + (int)(len / (1.3f * r + .7f)); if (m > 14) m = 14;
         float s = ss(cl(u / d * 5, 0, 1)); if (back) s = ss(cl((1 - u / d) * 5, 0, 1));
         float gl = .82f + .40f * rf(i * 7 + 6), c[3]; for (int k = 0; k < 3; k++) c[k] = col[3 * i + k] * gl * (irr[3 * i + k] * (1 - s) + room[k] * s);
-        if (f) for (int k = 0; k < 3; k++) c[k] = col[3 * i + k] * gl;     // behind glass: lit by that glass's own plate
+        if (f) for (int k = 0; k < 3; k++) c[k] = (col[3 * i + k] + .016f) * gl;     // behind glass: lit by that glass's own plate
         for (int k = 0; k < m; k++) { float v = m > 1 ? k / (float)(m - 1) : 0; splat(f ? in : air, xa + (xz - xa) * v, ya + (yz - ya) * v, r, c, w); }
         int dx = (int)(xa / 4), dy = (int)(ya / 4); if (!f && dx >= 0 && dy >= 0 && dx < W / 4 && dy < H / 4) dens[dy * (W / 4) + dx] += 4 * r * r / 16;
     }
 }
 
-// The powder standing in one jar: h metres of it, heaped by `cone`; its colours run up the jar in the order they fell in.
-void pile(float *out, const float *view, const float *g, float jx, float R, float base, float h, float full, float cone, const float *col, int cn, float gs, int seed) {
+// The powder standing in one jar: h metres of it, heaped by `cone`; with slope > 0 it is too little to cover the floor and lies there as a small cone
+// of the same volume (h is then what it would be if spread flat); its colours run up the jar in the order they fell in.
+// (+ .016: even black powder scatters a little, or a jar of it would look empty)
+void pile(float *out, const float *view, const float *g, float jx, float R, float base, float h, float full, float cone, float slope, const float *col, int cn, float gs, int seed) {
     if (h <= 0 || cn < 1) return;
     float jy = g[4], dn = jy - R - g[0], df = jy + R - g[0], k = view[2] * g[2];
     int x0 = cl(view[0] + k * (jx - R) / dn - 2, 0, W - 1), x1 = cl(view[0] + k * (jx + R) / dn + 2, 0, W - 1);
-    if (jx < 0) x0 = cl(view[0] + k * (jx - R) / dn - 2, 0, W - 1); 
-    int y0 = cl(view[1] - k * (base + h + cone * 2 - g[1]) / df - 3, 0, H - 1), y1 = cl(view[1] - k * (base - g[1]) / dn + 3, 0, H - 1);
+    float r0 = slope > 0 ? cbrtf(3 * R * R * h / slope) : 0, tall = r0 * slope;
+    int y0 = cl(view[1] - k * (base + h + tall + cone * 2 - g[1]) / df - 3, 0, H - 1), y1 = cl(view[1] - k * (base - g[1]) / dn + 3, 0, H - 1);
     #pragma omp parallel for schedule(dynamic, 8)
     for (int y = y0; y <= y1; y++) for (int x = x0; x <= x1; x++) {
         float acc[4] = {0, 0, 0, 0};
@@ -84,6 +86,15 @@ void pile(float *out, const float *view, const float *g, float jx, float R, floa
             float px = x + .25f + .5f * (s & 1), py = y + .25f + .5f * (s >> 1), dx = (px - view[0]) / k, dz = -(py - view[1]) / k;   // the ray: (dx, 1, dz) from the camera
             float oy = g[0] - jy, a = 1 + dx * dx, b = -dx * jx + oy, c = jx * jx + oy * oy - R * R, q = b * b - a * c; if (q <= 0) continue;
             float sq = sqrtf(q), l0 = (-b - sq) / a, l1 = (-b + sq) / a, z = g[1] + dz * l0, hx, hy, li = 1, zc; int side = 1;
+            if (slope > 0) {                                             // the little heap: walk the ray in from the glass to its side
+                if (dz >= 0) continue;
+                float lf = (base - g[1]) / dz, le = fminf(l1, lf), l = l0, st = (le - l0) / 48; int hit = 0; if (le <= l0) continue;
+                for (int it = 0; it <= 48 && !hit; it++, l += st) { hx = dx * l - jx; hy = oy + l; z = g[1] + dz * l; float rr = sqrtf(hx * hx + hy * hy); if (z <= base + slope * (r0 * (1 + .10f * sinf(3 * atan2f(hy, hx) + seed)) - rr)) hit = 1; }
+                if (!hit) continue; side = 2;
+                float u = hx / gs, v = hy / gs * .8f; int cu, cv = (int)floorf(v); u += .5f * (cv & 1); cu = (int)floorf(u); unsigned id = hs(cu * 73856093u ^ cv * 19349663u ^ seed * 83492791u); float fu = u - cu - .5f, fv = v - cv - .5f;
+                const float *cc = col + 3 * (int)(rf(id) * .9999f * cn); li = (.72f + .5f * rf(id + 5)) * (1.1f - .9f * (fu * fu + fv * fv)) * (1.05f - .35f * hx / (r0 + 1e-6f));
+                for (int m = 0; m < 3; m++) acc[m] += .25f * (cc[m] + .016f) * li; acc[3] += .25f; continue;
+            }
             float edge = h - cone; if (edge < 0) edge = 0;
             if (z < base) continue;
             if (z > base + edge) {                                       // over the rim of the heap: down onto its top
@@ -95,7 +106,7 @@ void pile(float *out, const float *view, const float *g, float jx, float R, floa
             unsigned id = hs(cu * 73856093u ^ cv * 19349663u ^ seed * 83492791u ^ side * 977u); float fu = u - cu - .5f, fv = v - cv - .5f;
             zc = (z - base) / full + (rf(id) - .5f) * .05f; int j = cl(zc, 0, .9999f) * cn; const float *cc = col + 3 * j;
             li = (.80f + .36f * rf(id + 5)) * (1.08f - .9f * (fu * fu + fv * fv)); if (!side) li *= 1.12f + .35f * hx / R * -1.0f * .5f; if (rf(id + 9) > .985f) li *= 1.5f;
-            for (int m = 0; m < 3; m++) acc[m] += .25f * cc[m] * li; acc[3] += .25f;
+            for (int m = 0; m < 3; m++) acc[m] += .25f * (cc[m] + .016f) * li; acc[3] += .25f;
         }
         if (acc[3] > 0) { float *o = out + 4 * (y * (long)W + x); float a = acc[3]; for (int m = 0; m < 4; m++) o[m] = o[m] * (1 - a) + acc[m]; }
     }
