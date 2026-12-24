@@ -156,7 +156,7 @@ def ask(c):
 def point(c):
     """Four hands, one answer: the way the song comes from."""
     q = hin(c.t, 0, .22); lk = ease(ramp(c.t, .1, .3)); S, done = two(c, TOMATO, dict(look=(.9 * lk, -.4 * lk), wide=.6), dict(look=(.9 * lk, -.4 * lk), wide=.6), 860, .92); hands4(S.figs, c.T, 1360, look=(.5, -.8), pose='point', rot=52 * q, op=(c.say('redhand'),) * 4, mood=.7)
-    bubble(S.front, c.T, 'THAT WAY', 540, 1600, 124, (-110, -220), ramp(c.t, 0, .16)); far_notes(S.front, c.T, 4, .9, 1140, 420, 500, 480); return done(speed=.8)
+    bubble(S.front, c.T, 'THAT WAY', 540, 1525, 112, (-110, -150), ramp(c.t, 0, .16)); far_notes(S.front, c.T, 4, .9, 1140, 420, 500, 480); return done(speed=.8)
 
 
 def runner(p, t, x, y, s, n, lean, ph):
@@ -203,8 +203,8 @@ def sign(p, x, y, l, words, col, size=88, turn=0.):
 def doorA(c):
     """In here, a desk and a page with nothing on it."""
     S = Shot(c.T, 0, 1.0 + .06 * c.u); t = c.T; f = S.figs; person(f, t, 330, 940, .92, BLUE, **dict(IN, open_=c.say('blue'), look=(.6, .6))); person(f, t, 790, 930, .88, RED, **dict(IN, look=(-.6, .8), mood=-.4)); box(f, -60, 1190, 1200, 120, '#B5652B', 20, 11); box(f, 20, 1310, 110, 700, '#8A4A22', 0); box(f, 950, 1310, 110, 700, '#8A4A22', 0)
-    with f.at(540, 1120, -3): shape(f, [(-230, 90), (-180, -120), (180, -120), (230, 90)], '#FFFDF2', 10, False); f.text('SPEECH', 0, -56, 58, WORDS, INK); [f.poly([(-150 - 12 * i, -16 + 34 * i), (150 + 12 * i, -16 + 34 * i)], False).line('#93CEDC', 6) for i in range(3)]
-    with f.at(770, 1080, 24 + 6 * sin(t * 5)): limb(f, [(0, 60), (0, -110)], 20, '#F2C230', 7); shape(f, [(-14, 60), (14, 60), (0, 96)], CREAM, 6)
+    with f.at(545, 1215, -3, .92): shape(f, [(-230, 90), (-180, -120), (180, -120), (230, 90)], '#FFFDF2', 10, False); f.text('SPEECH', 0, -56, 58, WORDS, INK); [f.poly([(-150 - 12 * i, -16 + 34 * i), (150 + 12 * i, -16 + 34 * i)], False).line('#93CEDC', 6) for i in range(3)]
+    with f.at(745, 1190, 24 + 6 * sin(t * 5)): limb(f, [(0, 60), (0, -110)], 20, '#F2C230', 7); shape(f, [(-14, 60), (14, 60), (0, 96)], CREAM, 6)
     sign(S.front, 570, 480, 'A', 'WRITE IT', '#17A29C', 88, 1.5 * sin(t * 2)); return S.done(TEAL)
 
 
@@ -240,7 +240,7 @@ def fine(c): return choice(c, dict(look=(0, 0), mood=.7, lid=.08), dict(look=(-.
 def lying(c):
     q = hin(c.t, -.05, .25)
 
-    def a(f, front, t): arm(f, t, (110, 1900), (130, lerp(2100, 1400, q)), 116, RED['coat'], -40, CREAM, s=.86, rot=2, flip=-1, c=RED['skin'], pose='open', open_=c.say('redhand'), mood=.1, look=(.3, -.2), seed=3); bubble(front, t, 'HE IS LYING', 600, 1580, 104, (-400, -230), ramp(c.t, 0, .16) * (1 - ramp(c.t, c.d - .95, c.d - .85)), 800)
+    def a(f, front, t): arm(f, t, (110, 1900), (120, lerp(2100, 1400, q)), 110, RED['coat'], -40, CREAM, s=.76, rot=-8, flip=-1, c=RED['skin'], pose='open', open_=c.say('redhand'), mood=.1, look=(.3, -.2), seed=3); bubble(front, t, 'HE IS LYING', 610, 1520, 104, (-420, -170), ramp(c.t, 0, .16) * (1 - ramp(c.t, c.d - .95, c.d - .85)), 800)
     img = choice(c, dict(look=(-1, .3), wide=.8, lid=.03, mood=-.5), dict(look=(-1, .1), lid=.1, mood=-.3), a); z = hin(c.t, c.d - .9, .2)
     if z > 0: p = Pen(); 
     if z > 0:

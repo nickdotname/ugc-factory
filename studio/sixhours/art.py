@@ -187,7 +187,7 @@ def person(p, t, x, y, s, c, look=(0, 0), mood=0., open_=0., tilt=0., lid=.18, a
             elif trip:
                 r = k.rnd(4); [p.oval(q * hw * .74, hh * (.52 + .40 * v * (1 - .5 * q * q)), 3.4, 3.4).fill('#7C5A66', .75) for q, v in zip(r.uniform(-1, 1, 46), r.rand(46)) if abs(q) > .32 or v > .62]
                 for sx in (-1, 1): p.soft([(sx * 74, 42), (sx * 48, 56), (sx * 20, 44)], False).line('#C77F6A', 8)
-            bl = 1. if (blink + 1.9 + seed * 1.37) % 3.7 < .12 else lid
+            bl = 1. if not still and (blink + 1.9 + seed * 1.37) % 3.7 < .12 else lid
             er = (41 + 10 * wide) if him else 33; [eye(p, sx * (48 if him else hw * .42), -4, er, look, bl, trip, t, .5, sk) for sx in (-1, 1)]
             if c.get('specs'): [p.oval(sx * hw * .42, -4, 47, 47).line(INK, 9) for sx in (-1, 1)]
             by = -62 - 16 * wide
