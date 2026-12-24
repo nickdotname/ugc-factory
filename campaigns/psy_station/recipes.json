@@ -9936,6 +9936,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_medium_599867.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "medium",
+   "seed": 599867,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.3114,
+    "land": 8.47,
+    "scene": "fruit",
+    "lift": 3.2
+   },
+   "knobs": {
+    "scene": "fruit",
+    "season": "winter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10488,6 +10522,21 @@
    "q": [
     "none",
     "on"
+   ]
+  },
+  "medium": {
+   "scene": [
+    "dunes",
+    "fruit",
+    "ink",
+    "kitchen",
+    "oil",
+    "walk"
+   ],
+   "season": [
+    "summer",
+    "winter",
+    "spring"
    ]
   }
  },
@@ -11166,6 +11215,21 @@
    "q": [
     "none",
     "on"
+   ]
+  },
+  "medium": {
+   "scene": [
+    "dunes",
+    "fruit",
+    "ink",
+    "kitchen",
+    "oil",
+    "walk"
+   ],
+   "season": [
+    "summer",
+    "winter",
+    "spring"
    ]
   }
  },
