@@ -36,12 +36,22 @@
       "first_comment": "this is Prologue: Before, from the album EDUCATION by @close__quarters",
       "caption_knobs": {},
       "cover_at_ms": 7500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-25T17:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "lesson 1 of 15: Prologue: Before, set in type.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
