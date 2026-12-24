@@ -11,7 +11,7 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 | tiny.code.loops | **growing** | 77% | 84% | 1087 | 57% | 5.4 s | 305 |  |
 | rotation.illusions | **growing** | 61% | 81% | 1379 | 41% | 8.6 s | 299 |  |
 | algorithm.races | **growing** | 56% | 46% | 1344 | – | – | 65 |  |
-| earth.data.live | **growing** | 51% | 27% | 524 | 43% | 6.7 s | 237 |  |
+| earth.data.live | **growing** | 50% | 28% | 437 | 44% | 6.7 s | 237 |  |
 | ascii.terminal.dreams | **improving** | 47% | 29% | 421 | 70% | 3.6 s | 612 | was 29% |
 | what.if.town | **improving** | 20% | 8% | 159 | – | – | 370 | was 8% |
 | physics.bounce.lab | **mixed** | 39% | 31% | 177 | 59% | 4.3 s | 638 | some formats pass, some never do |

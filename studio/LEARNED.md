@@ -6041,8 +6041,8 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -6068,7 +6068,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - full_ride: weight 1.02 — 4 posts, 56 views, 2.6s watched, 8 shares+saves per 1,000 views
 - hair_of_the_dog: weight 1.00 — 1 post, 68 views, 2.5s watched, 0 shares+saves per 1,000 views
 - suspended: weight 0.98 — 1 post, 26 views, 2.7s watched, 0 shares+saves per 1,000 views
-- fixation: weight 0.98 — 3 posts, 114 views, 2.5s watched, 11 shares+saves per 1,000 views
+- epilogue_dismissal: weight 0.98 — 2 posts, 117 views, 2.7s watched, 4 shares+saves per 1,000 views
 
 **section**
 - wont_be_the_same_again/s07: weight 1.05 — 2 posts, 265 views, 3.5s watched, 13 shares+saves per 1,000 views
@@ -12782,8 +12782,8 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -12971,8 +12971,8 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -13160,8 +13160,8 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -13349,8 +13349,8 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -13538,8 +13538,8 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -15156,8 +15156,8 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -24532,7 +24532,7 @@ No posts with numbers yet.
 - full_ride: weight 1.02 — 4 posts, 56 views, 2.6s watched, 8 shares+saves per 1,000 views
 - hair_of_the_dog: weight 1.00 — 1 post, 68 views, 2.5s watched, 0 shares+saves per 1,000 views
 - suspended: weight 0.98 — 1 post, 26 views, 2.7s watched, 0 shares+saves per 1,000 views
-- fixation: weight 0.98 — 3 posts, 114 views, 2.5s watched, 11 shares+saves per 1,000 views
+- epilogue_dismissal: weight 0.98 — 2 posts, 117 views, 2.7s watched, 4 shares+saves per 1,000 views
 
 **section**
 - wont_be_the_same_again/s07: weight 1.05 — 2 posts, 265 views, 3.5s watched, 13 shares+saves per 1,000 views
@@ -24685,7 +24685,7 @@ No posts with numbers yet.
 - full_ride: weight 1.02 — 4 posts, 56 views, 2.6s watched, 8 shares+saves per 1,000 views
 - hair_of_the_dog: weight 1.00 — 1 post, 68 views, 2.5s watched, 0 shares+saves per 1,000 views
 - suspended: weight 0.98 — 1 post, 26 views, 2.7s watched, 0 shares+saves per 1,000 views
-- fixation: weight 0.98 — 3 posts, 114 views, 2.5s watched, 11 shares+saves per 1,000 views
+- epilogue_dismissal: weight 0.98 — 2 posts, 117 views, 2.7s watched, 4 shares+saves per 1,000 views
 
 **section**
 - wont_be_the_same_again/s07: weight 1.05 — 2 posts, 265 views, 3.5s watched, 13 shares+saves per 1,000 views
@@ -28840,8 +28840,8 @@ No posts with numbers yet.
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -29029,8 +29029,8 @@ No posts with numbers yet.
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -29218,8 +29218,8 @@ No posts with numbers yet.
 - chalk: weight 0.92 — 9 posts, 165 views, 0.0s watched, 0 shares+saves per 1,000 views
 
 **knob:topic**
+- pi: weight 1.10 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - bigo: weight 1.10 — 2 posts, 1668 views, 0.0s watched, 0 shares+saves per 1,000 views
-- pi: weight 1.09 — 4 posts, 1681 views, 0.0s watched, 0 shares+saves per 1,000 views
 - paths: weight 1.05 — 26 posts, 1486 views, 0.0s watched, 0 shares+saves per 1,000 views
 - primes: weight 1.03 — 3 posts, 1567 views, 0.0s watched, 0 shares+saves per 1,000 views
 - memory: weight 0.99 — 1 post, 183 views, 0.0s watched, 0 shares+saves per 1,000 views
