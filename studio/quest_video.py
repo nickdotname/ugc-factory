@@ -90,7 +90,7 @@ def main():
     r = subprocess.run(VO.mix_cmd(clip, wavs, mix, -15.0, VO.stems_of(song_dir), song0, mute=talk, duck=talk), capture_output=True, text=True)
     if r.returncode: sys.exit('mix failed: ' + r.stderr[-600:])
     a = sfx.master(sfx.lay(mix, sfx.track(P['fx'], dur, os.path.join(tmp, 'fx.wav')), os.path.join(tmp, 'laid.wav'), db=-13), os.path.join(tmp, 'a.m4a'), lufs=-13)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', a, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p', '-af', 'alimiter=limit=0.75:attack=3:release=60:level=disabled', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     with open(out[:-4] + '.json', 'w') as f: json.dump(dict(knobs=dict(day=day), plan=dict(t0=round(song0, 3), t1=round(song0 + dur, 3))), f)
     shutil.rmtree(tmp, ignore_errors=True); print('done', out)
 
