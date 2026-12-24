@@ -306,6 +306,21 @@
     "middle",
     "right"
    ]
+  },
+  "mazedash": {
+   "winner": [
+    "coin",
+    "dfs",
+    "greedy",
+    "left",
+    "right"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "ice",
+    "jungle"
+   ]
   }
  },
  "nightly": [
@@ -4393,6 +4408,62 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_mazedash_921293.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 921293,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "greedy",
+     "coin"
+    ],
+    "t0": 139.925,
+    "t1": 156.541,
+    "land": 413,
+    "rows": 22,
+    "steps": {
+     "left": 67,
+     "right": 55,
+     "greedy": 54,
+     "coin": null
+    },
+    "order": [
+     "greedy",
+     "right"
+    ],
+    "caught": [
+     "coin",
+     "left"
+    ],
+    "lead_changes": 12,
+    "trial": true
+   },
+   "knobs": {
+    "winner": "greedy",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -4798,6 +4869,21 @@
     "left",
     "middle",
     "right"
+   ]
+  },
+  "mazedash": {
+   "winner": [
+    "coin",
+    "dfs",
+    "greedy",
+    "left",
+    "right"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "ice",
+    "jungle"
    ]
   }
  },
