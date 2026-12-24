@@ -615,6 +615,18 @@ targets:
     experiment: true
     per_night: 1
     join: 32
+  - campaign: vintage_archive     # @sonic.dancer: a beat that never stops speeding up, on a handcar (studio/accel_video.py, 2026-12-24)
+    style: accel
+    paused: true                  # until Dylan has seen the sample; then give it one of the page's three slots, not a fourth
+    experiment: true
+    per_night: 1
+    join: 30
+  - campaign: vintage_archive     # @sonic.dancer: a sung line as tones and hiss, then sung, then the same sound (studio/unhear_video.py, 2026-12-24)
+    style: unhear
+    paused: true                  # until Dylan has seen the sample; needs confirmed lyrics (studio/lyrics_confirmed.json)
+    experiment: true
+    per_night: 1
+    join: 30
   - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
     style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true

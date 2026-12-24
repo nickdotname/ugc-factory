@@ -157,7 +157,7 @@ jobs:
         id: separator
         continue-on-error: true
         run: |
-          if grep -qE "style: (breakdown|sides|clones|crowd|songcity|surround)" studio/nightly.yaml; then
+          if grep -qE "style: (breakdown|sides|clones|crowd|songcity|surround|accel|unhear)" studio/nightly.yaml; then
             python -m venv "$HOME/.sep"
             "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"

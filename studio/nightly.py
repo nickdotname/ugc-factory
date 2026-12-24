@@ -241,6 +241,10 @@ VISUAL['nycdata'] = 'nycdata_video.py'      # nyc.daily.aesthetic (2026-12-22): 
 VISUAL['slice'] = 'slice_video.py'          # nyc.daily.aesthetic (2026-12-22): one take round a New York block after a stolen slice; plans its own ten beats
 VISUAL['places'] = 'places_video.py'      # sonic.dancer (2026-12-22): the same song from a phone, a car outside, next door, a club bathroom, earbuds, under water, the studio
 VISUAL['crowd'] = 'crowd_video.py'        # sonic.dancer (2026-12-22): four games for your body on one crowd (pick a side, freeze, catch the wave, get low), each with a running joke
+VISUAL['accel'] = 'accel_video.py'        # sonic.dancer (2026-12-24, paused until Dylan has seen the sample): the song's own drums as a beat that never stops speeding up (Risset), a handcar, a tortoise
+VISUAL['unhear'] = 'unhear_video.py'      # sonic.dancer (2026-12-24, paused until Dylan has seen the sample): a confirmed line as tones and hiss, then sung, then the same sound again
+NO_ACCEL = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind', 'subway-maintenance'}      # no steady bar of drums with bass after it (studio/accel_video.py exits 3)
+HAS_LINE = {'fixation', 'subway-maintenance', 'wont-be-the-same-again'}      # songs with confirmed words (studio/unhear_video.py); add a song here when Dylan confirms lines of it
 VISUAL['surround'] = 'surround_video.py'  # sonic.dancer (2026-12-22, paused until Dylan has seen the sample): the same song on 2 speakers, then up to 20, through measured ears (headphones)
 VISUAL['spots'] = 'spots_video.py'; WHOLE |= {'spots'}      # sonic.dancer (2026-12-22, paused until Dylan has seen the samples): one camera flight through a 3D place, the sound worked out from its walls at every point (studio/spots/)
 VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
@@ -960,6 +964,7 @@ OWN_CREDIT = {'arcade3d', 'townlaw', 'drops', 'spots', 'paper', 'seek', 'unsent_
 # `credit` knob, studio/credit.py), and the caption and first comment always do.
 OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost', 'glitch', 'sides'}      # glitch and sides 2026-12-22: over the melt, and over "did the dog stop?", the question the whole game ends on
 OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
+WHOLE |= {'accel', 'unhear'}; OWN_CREDIT |= {'accel', 'unhear'}; OWN_SOUND |= {'accel', 'unhear'}; SUBJECT.update(accel='route', unhear='line')      # 2026-12-24, sonic.dancer: the sound is the trick, never swapped, cut or carded
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
@@ -1287,6 +1292,8 @@ def run_target(t):
         if style == 'missed' and slug in LOOSE_GRID: continue
         if style == 'follow' and slug in NO_FOLLOW: continue
         if style == 'surround' and slug in NO_SURROUND: continue
+        if style == 'accel' and slug in NO_ACCEL: continue
+        if style == 'unhear' and slug not in HAS_LINE: continue
         gags = _paper.gag_stretch(slug) if style == 'paper' else None
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
         if style == 'insides' and not insides_ok(slug, rec.get('nightly', [])): continue
