@@ -344,7 +344,7 @@ SUBJECT['brick'] = 'palette'      # 2026-12-23: three green brick games in twelv
 SUBJECT['tripintro'] = 'plot'
 # What else a viewer sees at once, for styles whose subject has few options: moved off the style's last videos the same way (rotate).
 ALSO = {'holo': ['open', 'grade'], 'harmo': ['palette'], 'arcadetake': ['light']}
-REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
+REPEAT_NIGHTS = 7                                     # a subject is not shown again on an account for this many nights (2026-12-23, Dylan: "reposting the same thing way too much"; was 3)
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
 # ("nothing unseen on this account can open the video") and the page ran out of posts. glitch_video.py never re-shows a
