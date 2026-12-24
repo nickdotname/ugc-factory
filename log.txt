@@ -1,0 +1,4 @@
+('tie', 'https://archive.org/download/the_general_ipod/the_general.mp4', 2086, '640,480,N/A,2997/100,1978', '')
+('river', 'https://archive.org/download/OurHospitality_29/OurHospitality.mp4', 3700, '480,360,1:1,20/1,3000', '')
+('falls', 'https://archive.org/download/OurHospitality_29/OurHospitality.mp4', 4010, '480,360,1:1,20/1,2600', '')
+('oneweek2', 'https://archive.org/download/one_week_1920/one_week.mp4', 1300, '640,480,N/A,25/1,750', '')
