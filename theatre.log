@@ -1,2 +1,6 @@
-sound {'all': -15.9, 'song': -16.6}
-done /home/runner/work/ugc-factory/ugc-factory/out/theatre.mp4 theatre 29.5 s of film in 261 s
+characters: {'theatre': 252}
+eleven: Lawrence read 112 characters for 45 credits
+eleven: Hollis read 154 characters for 62 credits
+theatre 16.2 s
+sound {'all': -16.0, 'song': -16.4}
+done /home/runner/work/ugc-factory/ugc-factory/out/theatre.mp4 theatre 24.8 s of film in 157 s
