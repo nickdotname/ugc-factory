@@ -9842,6 +9842,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_tripintro_186444.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "tripintro",
+   "seed": 186444,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.35,
+    "t1": 138.35
+   },
+   "knobs": {
+    "place": "dinner",
+    "plot": "grace",
+    "message": "Family dinner / the roast is staring",
+    "wallpaper": "mustard",
+    "flavor": "mandala",
+    "angle": "game",
+    "entities": "jesters",
+    "duo": "none",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10788,9 +10829,9 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / before the math test",
-    "Focus -100 / the board is breathing",
-    "Pop quiz: NOW / reality: optional"
+    "You take a huge hit / family dinner in 5 min",
+    "Social -50 / pass the potatoes",
+    "Family dinner / the roast is staring"
    ],
    "wallpaper": [
     "teal",
@@ -10830,11 +10871,11 @@
     "jesters"
    ],
    "plot": [
-    "question14",
-    "slides",
-    "attendance",
-    "program",
-    "number"
+    "gravy",
+    "grace",
+    "seconds",
+    "prediction",
+    "selfmodel"
    ],
    "acts": [
     "one",
@@ -11074,5 +11115,42 @@
     "on"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "tripintro": 20,
+   "triptake": null,
+   "medium": null,
+   "harmo": 14,
+   "mind": null,
+   "spirit": null,
+   "holo": 14,
+   "psy": 9,
+   "tale": null
+  },
+  "subjects": {
+   "sides": 2,
+   "tripintro": 20,
+   "triptake": 5,
+   "medium": 0,
+   "harmo": 3,
+   "mind": 32,
+   "spirit": 17,
+   "holo": 3,
+   "psy": 9,
+   "tale": 0
+  },
+  "extra": [
+   "harmo",
+   "holo",
+   "medium",
+   "mind",
+   "spirit",
+   "tripintro",
+   "triptake"
+  ],
+  "winners": []
  }
 }
