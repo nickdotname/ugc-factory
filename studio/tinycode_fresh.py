@@ -99,13 +99,14 @@ for n, o in *G, (16, -.3+.592j):
     C = where(o, n / 24, C)""",
     # ---- machines and games
     'maze': """i, j = indices((20, 20))
-e = sin(i*9 + j*7) * 99 % 1 < .5
+e = sin(i*9 + j*7 + t//7)*99 % 1 < .5
 e = (e & (j > 0)) | (i < 1)
 M = zeros((41, 41))
-d = .16 + .4 * (i + j < 9*t)
+t = t % 7 * 12
+d = .12 + .26 * (i + j < t)
 M[2*i+1, 2*j+1] = M[2*i+e, 2*j+1-e] = d
 r = c = 19
-for _ in range(clip(int(9*t)-38, 0, 39)):
+for _ in range(clip(int(t) - 38, 0, 39)):
     a = e[r, c]
     M[2*r+1, 2*c+1] = M[2*r+a, 2*c+1-a] = 2
     r, c = r - 1 + a, c - a
@@ -217,6 +218,8 @@ H = kron(H, ones((7, 7)))
 F, C = H**1.5, 1 - H""",
 }
 # Colour stops per program (hue 0..1 runs along them), one or two looks each; the seed picks.
+# Afterglow, only where a trail is part of the picture (a trail would rub out dark birds and smear a maze).
+TRAIL = {'pendulums': .8, 'stay': .55}
 LOOKS = {
     'tree': [((96, 60, 44), (150, 92, 70), (255, 120, 170), (255, 205, 225)), ((70, 52, 60), (130, 80, 50), (255, 120, 30), (255, 200, 60))],
     'snowflake': [((235, 248, 255), (120, 200, 255), (60, 110, 255)), ((255, 250, 255), (210, 160, 255), (120, 70, 230))],

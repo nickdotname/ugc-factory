@@ -339,6 +339,7 @@ class Video:
             self.look = np.float32(random.Random(seed * 31 + 7).choice(FRESH.LOOKS[self.prog])); K.drop('palette')
         self.glow = float(K.pick('glow', [0.6, 1.0, 1.5], r))
         self.trail = float(K.pick('trail', [0.0, 0.55, 0.8], r, weights=[1, 2, 1]))
+        if self.look is not None: self.glow, self.trail = .7, FRESH.TRAIL.get(self.prog, 0.0); K.drop('glow'); K.drop('trail')
         self.code = PROGRAMS[self.prog]; self.compiled = compile(self.code, self.prog, 'exec')
         # 'wide' (2026-12-21): the picture the full width of the phone on top, the program under it, and `t`, the number that
         # moves it, large. 'editor' keeps the page's own look; nightly.yaml retires `wide` until Dylan has seen the two together.

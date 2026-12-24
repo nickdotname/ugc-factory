@@ -21,8 +21,8 @@ def setup(s):
     X, Y = sheet(s)
     r = np.random.default_rng(s.seed)
     town = r.random((700, 5))
-    # the drop: on the bar line nearest a third of the way in
-    go = np.round((s.beat[0] + .36 * (s.beat[-1] - s.beat[0])) / 4) * 4
+    # the drop: on the bar line nearest a fifth of the way in
+    go = np.round((s.beat[0] + .21 * (s.beat[-1] - s.beat[0])) / 4) * 4
     # the track, metre by metre: a hill, the drop, then humps
     z = np.arange(0, 900.)
     crest = 60.
@@ -31,7 +31,7 @@ def setup(s):
     u = np.clip((z - crest) / 46, 0, 1)
     y = np.where(z >= crest, 34 - 31 * ease(u), y)
     v = np.maximum(z - crest - 46, 0)
-    y = y + 8 * np.sin(v / 13) ** 2 * (v > 0) * np.exp(-v / 260)
+    y = y + 15 * np.sin(v / 19) ** 2 * (v > 0) * np.exp(-v / 260)
     x = 13 * np.sin(v / 31) * (1 - np.exp(-v / 30))
     track = np.stack([x, y, z], -1)
     # how far along at each frame: chained up, then let go

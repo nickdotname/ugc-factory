@@ -39,7 +39,7 @@ def test_the_snake_visits_every_square_once_and_the_maze_path_reaches_the_way_ou
     ns = dict(T.NS, t=1.0, k=0, N=10); exec('\n'.join(F.PROGRAMS['snake'].split('\n')[:4]), ns)
     p = ns['p']; at = {int(v): (r, c) for (r, c), v in np.ndenumerate(p)}; assert len(at) == 144
     assert all(abs(at[j][0] - at[(j + 1) % 144][0]) + abs(at[j][1] - at[(j + 1) % 144][1]) == 1 for j in range(144))
-    ns = dict(T.NS, t=12.0, k=0, N=10); exec(F.PROGRAMS['maze'], ns)
+    ns = dict(T.NS, t=6.9, k=0, N=10); exec(F.PROGRAMS['maze'], ns)
     M = ns['M']; assert (ns['r'], ns['c']) in ((0, -1), (-1, 0)) and M[39, 39] == 2 and (M == 2).sum() == 78     # 39 cells and a door each
 
 
