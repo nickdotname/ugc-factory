@@ -2967,6 +2967,57 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_arcadetake_144801.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "arcadetake",
+   "seed": 144801,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "t0": 35.5701,
+    "t1": 55.6871,
+    "route": [
+     "bedroom",
+     "park",
+     "store",
+     "court",
+     "rooftop"
+    ],
+    "stunts": [
+     "loop",
+     "push",
+     "whip",
+     "orbit"
+    ]
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "five",
+    "light": "golden",
+    "grade": "sa",
+    "tag": "summer",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
