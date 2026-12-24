@@ -82,6 +82,7 @@ NEEDS_PROJECT = {'physics', 'songcity'}
 SHOWS_FOOTAGE = {'nyclight', 'unmosh', 'touch', 'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'bandworlds', 'mv', 'spot', 'years', 'nycfeel', 'detail', 'flight'}   # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 NO_SURROUND = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind'}      # the drums and the bass never play through a stretch long enough (studio/surround_video.py exits 3)
+LOOSE_GRID = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind', 'silver-and-gold'}      # drums a median 14 ms or more off the beat grid (measured 2026-12-24): nothing that must land on the grid itself (studio/missed_video.py)
 NO_CROWD = {'epilogue-dismissal', 'passage-waiting', 'recess-rewind', 'notta-problem', 'subway-maintenance'}      # no 48-beat stretch any of the crowd games fits (studio/crowd_video.py exits 3)
 STORY = {'townlaw', 'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
 WHOLE = {'townlaw', 'drops', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'touch', 'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit', 'cane', 'hollow', 'spinodd', 'boss', 'onenight', 'flight'}   # styles choreographed to a fixed number of beats: never cut shorter
@@ -289,6 +290,7 @@ VISUAL['downhill'] = 'downhill_video.py'      # algorithm.races (2026-12-21, pau
 VISUAL['dominoes'] = 'dominoes_video.py'      # physics.bounce.lab (2026-12-21, paused): 2,000 dominoes to zero, a loop let go on every hit
 VISUAL['fits'] = 'fits_video.py'              # earth.data.live (2026-12-21, paused): what fits inside Africa, countries flown over the globe at true size
 VISUAL['timing'] = 'timing_video.py'          # 8bit.tests (2026-12-21, paused): keep the beat / who stops playing / pause on the snare
+VISUAL['missed'] = 'missed_video.py'          # 8bit.tests (2026-12-24, paused until Dylan has seen the sample): a shell game on the beat, and the sofa (duck, chicken, canoe) you did not see; the replay shows it
 VISUAL['marblerace'] = 'marblerace_video.py'  # physics.bounce.lab (2026-12-21, paused target until Dylan has seen the sample): six marbles down a course whose spinners and bumpers run on the beat
 VISUAL['holo'] = 'holo_video.py'      # psychedelic.station (live 2026-12-20): an iridescent ornate figure, worlds dissolving behind it on the bars (studio/animkit/skills/sims/holo.html)
 
@@ -964,6 +966,7 @@ WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SU
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first
+WHOLE |= {'missed'}; OWN_CREDIT |= {'missed'}; OWN_SOUND |= {'missed'}; SUBJECT.update(missed='act')      # 2026-12-24, 8bit.tests: whole bars; its drums version makes its own sound
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
@@ -1268,6 +1271,7 @@ def run_target(t):
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         if style == 'crowd' and slug in NO_CROWD: continue
+        if style == 'missed' and slug in LOOSE_GRID: continue
         if style == 'surround' and slug in NO_SURROUND: continue
         gags = _paper.gag_stretch(slug) if style == 'paper' else None
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
