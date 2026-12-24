@@ -7,7 +7,7 @@ person moves in everywhere; the drop is a whole number of 16-beat phrases in; th
 whose house the top comment designs (the only ask, and it is the show)."""
 
 STORIES = {
-    'houses': dict(film='four_houses', song='talk', title='Four houses. Free rent for a year. Pick one.', voice='bm_george', speed=1.05,
+    'houses': dict(film='four_houses', song='talk', title='Four houses. Free rent for a year. Pick one.', voice='bm_george', speed=1.15,
         shots=[('hook', 8, dict(stack=('FOUR HOUSES', 'FREE RENT FOR A YEAR', 'PICK ONE'))),
                ('a1', 5, dict(house='A')), ('a2', 5, dict(house='A')), ('a3', 6, dict(house='A')), ('a4', 4, dict(house='A')),
                ('b1', 5, dict(house='B')), ('b2', 5, dict(house='B')), ('b3', 7, dict(house='B')), ('b4', 3, dict(house='B')),
@@ -16,9 +16,9 @@ STORIES = {
                ('after', 9, {}), ('lot', 7, dict(stack=('TOP COMMENT', 'DESIGNS', "TOMORROW'S HOUSE")))],
         lines=[('hook', .1, 'Four houses. Free rent for a year. Pick one.'),
                ('a1', .5, 'A. The beach house.'), ('a2', .4, 'Sea view from every room.'), ('a4', .4, 'Twice a day.'),
-               ('b1', .5, 'B. The treehouse.'), ('b2', .3, 'Fresh air. No neighbours.'), ('b3', .4, "That's the lift."), ('b4', .5, "He's doing his best."),
+               ('b1', .5, 'B. The treehouse.'), ('b2', .3, 'Fresh air. No neighbours.'), ('b3', .4, "That's the lift."), ('b4', .1, "He's doing his best."),
                ('c1', .5, 'C. The mansion. Four hundred rooms.'), ('c3', .4, 'One bathroom.'), ('c4', 1.4, 'No map.'),
-               ('d1', .5, 'D. The city apartment.'), ('d2', .3, 'Cheap. Cosy. Quiet.'), ('d2', 4.6, 'Mostly.'), ('d5', .4, 'Every single night.'),
+               ('d1', .5, 'D. The city apartment.'), ('d2', .3, 'Cheap. Cosy. Quiet.'), ('d2', 4.3, 'Mostly.'), ('d5', .4, 'Every single night.'),
                ('after', 2.4, 'Still happy with your pick?'), ('lot', .8, "Top comment designs tomorrow's house.")],
         tags=[('a3', .6, 'HIGH TIDE 1 OF 2'), ('a4', 2.6, 'HIGH TIDE 2 OF 2'), ('b3', 0, 'DAY 1'), ('b3', 2, 'DAY 4'), ('b3', 4, 'DAY 9'), ('b3', 6, 'DAY 17'), ('b4', .8, '1 METRE UP'),
               ('c2', 0, 'ROOM 12'), ('c2', 1, 'ROOM 37'), ('c2', 2, 'ROOM 58'), ('c2', 3, 'ROOM 91'), ('c2', 4, 'ROOM 126'), ('c3', 0, 'ROOM 173'), ('c3', 1, 'ROOM 204'), ('c3', 2, 'ROOM 205'), ('c3', 3, 'ROOM 288'), ('c4', 0, 'ROOM 288'), ('c4', 3.4, 'ROOM 399'),
