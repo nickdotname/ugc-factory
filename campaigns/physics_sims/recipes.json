@@ -364,6 +364,39 @@
     "kick",
     "both"
    ]
+  },
+  "burst": {
+   "balls": [
+    "baubles",
+    "beachballs",
+    "gumballs",
+    "poolballs"
+   ],
+   "palette": [
+    "candy",
+    "lagoon",
+    "mint",
+    "sunset",
+    "violet"
+   ],
+   "run": [
+    "steps",
+    "pillars",
+    "towers"
+   ],
+   "count": [
+    "4096",
+    "8192"
+   ],
+   "side": [
+    "-1",
+    "1"
+   ],
+   "line": [
+    "twice as many, every time.\nwhen does the glass break?",
+    "it doubles every time.\nhow many can the glass hold?",
+    "same glass. double the balls.\nwatch the front"
+   ]
   }
  },
  "nightly": [
@@ -8882,6 +8915,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s07_burst_124134.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "burst",
+   "seed": 124134,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 148.9139,
+    "land": 7.63,
+    "balls": 8192,
+    "first": 64,
+    "load": 236898.3,
+    "lift": 3.2,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "beachballs",
+    "palette": "candy",
+    "run": "pillars",
+    "count": "8192",
+    "side": "1",
+    "line": "same glass. double the balls.\nwatch the front",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_30.mp4"
   }
  ],
  "odds": {
@@ -9077,6 +9151,12 @@
    "total": {
     "2000": 3.0,
     "1500": 1.0
+   }
+  },
+  "burst": {
+   "count": {
+    "4096": 1.0,
+    "8192": 2.0
    }
   }
  },
@@ -9435,6 +9515,39 @@
    "hits": [
     "kick",
     "both"
+   ]
+  },
+  "burst": {
+   "balls": [
+    "baubles",
+    "beachballs",
+    "gumballs",
+    "poolballs"
+   ],
+   "palette": [
+    "candy",
+    "lagoon",
+    "mint",
+    "sunset",
+    "violet"
+   ],
+   "run": [
+    "steps",
+    "pillars",
+    "towers"
+   ],
+   "count": [
+    "4096",
+    "8192"
+   ],
+   "side": [
+    "-1",
+    "1"
+   ],
+   "line": [
+    "twice as many, every time.\nwhen does the glass break?",
+    "it doubles every time.\nhow many can the glass hold?",
+    "same glass. double the balls.\nwatch the front"
    ]
   }
  },
