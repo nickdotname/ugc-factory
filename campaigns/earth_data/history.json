@@ -6783,8 +6783,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-d6b6c2a6-4e62-444d-aed3-5bd29045b169",
+      "post_ids": {
+        "earth_ig": "igo-d6b6c2a6-4e62-444d-aed3-5bd29045b169"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
