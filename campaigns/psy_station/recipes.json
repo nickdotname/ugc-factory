@@ -10113,6 +10113,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02-s03_spirit_230174.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02-s03",
+   "style": "spirit",
+   "seed": 230174,
+   "window": [
+    25.8,
+    67.11
+   ],
+   "plan": {
+    "t0": 25.8,
+    "t1": 86.14,
+    "script": "oneofus",
+    "trial": true
+   },
+   "knobs": {
+    "script": "oneofus",
+    "being": "moon",
+    "place": "lake",
+    "spirit": "silver",
+    "spiritvoice": "nicole",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10581,7 +10619,15 @@
     "thumb",
     "under",
     "upside",
-    "valve"
+    "valve",
+    "color",
+    "dontask",
+    "dreamer",
+    "lastsecond",
+    "oneofus",
+    "replace",
+    "swap",
+    "theatre"
    ],
    "spirit": [
     "jade",
@@ -10590,7 +10636,9 @@
     "moss",
     "amber",
     "cyan",
-    "lime"
+    "lime",
+    "silver",
+    "gold"
    ],
    "spiritvoice": [
     "emma",
@@ -10598,7 +10646,8 @@
     "lewis",
     "onyx",
     "daniel",
-    "echo"
+    "echo",
+    "nicole"
    ],
    "paper": [
     "teal",
@@ -10814,59 +10863,67 @@
   "spirit": {
    "script": {
     "behind": 10.0,
-    "block": 5.0,
-    "boltzmann": 5.0,
-    "coldgod": 5.0,
-    "computable": 5.0,
+    "block": 0.0,
+    "boltzmann": 0.0,
+    "coldgod": 0.0,
+    "color": 10.0,
+    "computable": 0.0,
     "copies": 10.0,
-    "emergence": 5.0,
-    "falling": 10.0,
+    "dontask": 10.0,
+    "dreamer": 10.0,
+    "emergence": 0.0,
+    "falling": 0.0,
     "ficus": 0.0,
     "first": 0.0,
-    "freewill": 5.0,
+    "freewill": 0.0,
     "gary": 0.0,
     "giants": 10.0,
     "groupchat": 0.0,
-    "hard": 5.0,
+    "hard": 0.0,
     "hats": 0.0,
-    "laststar": 5.0,
-    "lines": 10.0,
-    "machine": 5.0,
-    "mathgod": 5.0,
-    "meaning": 5.0,
+    "lastsecond": 10.0,
+    "laststar": 0.0,
+    "lines": 0.0,
+    "machine": 0.0,
+    "mathgod": 0.0,
+    "meaning": 0.0,
     "moon": 0.0,
-    "necks": 10.0,
+    "necks": 0.0,
     "nice": 0.0,
-    "nothing": 5.0,
-    "number": 5.0,
-    "observer": 5.0,
-    "precision": 5.0,
-    "prediction": 5.0,
-    "prophet": 5.0,
+    "nothing": 0.0,
+    "number": 0.0,
+    "observer": 0.0,
+    "oneofus": 10.0,
+    "precision": 0.0,
+    "prediction": 0.0,
+    "prophet": 0.0,
     "rabbit": 10.0,
-    "replay": 5.0,
-    "selfmodel": 5.0,
+    "replace": 10.0,
+    "replay": 0.0,
+    "selfmodel": 0.0,
     "silence": 5.0,
-    "simulation": 5.0,
+    "simulation": 0.0,
     "socks": 0.0,
     "soup": 0.0,
     "splitbrain": 5.0,
     "stopped": 10.0,
-    "teleporter": 5.0,
+    "swap": 10.0,
+    "teleporter": 0.0,
+    "theatre": 10.0,
     "thumb": 10.0,
     "time": 0.0,
     "under": 5.0,
-    "upside": 10.0,
-    "valve": 5.0
+    "upside": 0.0,
+    "valve": 0.0
    },
    "place": {
     "room": 1.0,
-    "forest": 2.0,
-    "desert": 0.3,
-    "rooftop": 0.7,
-    "lake": 7.0,
-    "cave": 1.0,
-    "beach": 1.0
+    "forest": 1.0,
+    "desert": 3.0,
+    "rooftop": 5.0,
+    "lake": 3.0,
+    "cave": 0.3,
+    "beach": 4.0
    }
   }
  },
@@ -11243,8 +11300,11 @@
     "block",
     "boltzmann",
     "coldgod",
+    "color",
     "computable",
     "copies",
+    "dontask",
+    "dreamer",
     "emergence",
     "falling",
     "ficus",
@@ -11255,6 +11315,7 @@
     "groupchat",
     "hard",
     "hats",
+    "lastsecond",
     "laststar",
     "lines",
     "machine",
@@ -11266,10 +11327,12 @@
     "nothing",
     "number",
     "observer",
+    "oneofus",
     "precision",
     "prediction",
     "prophet",
     "rabbit",
+    "replace",
     "replay",
     "selfmodel",
     "silence",
@@ -11278,7 +11341,9 @@
     "soup",
     "splitbrain",
     "stopped",
+    "swap",
     "teleporter",
+    "theatre",
     "thumb",
     "time",
     "under",
@@ -11286,12 +11351,12 @@
     "valve"
    ],
    "spirit": [
-    "lime",
-    "teal"
+    "silver",
+    "gold"
    ],
    "spiritvoice": [
-    "daniel",
-    "echo"
+    "nicole",
+    "emma"
    ],
    "paper": [
     "teal",
