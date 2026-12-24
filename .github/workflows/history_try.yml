@@ -1,4 +1,5 @@
-# Voice, stills or a finished sample of what.if.town's history films (studio/history_video.py), for review. Runs only on pushes to
+# Voice, stills or a finished sample of what.if.town's history films (studio/history_video.py) and of `houses` (studio/houses_video.py: the free voice,
+# twelve parts, nothing is ever bought), for review. Runs only on pushes to
 # the whatif-history-try branch; the commit message says what: "voice troy", "stills troy 0,1.4,2.9 .4" (or auto), "video troy",
 # or "mend troy 51486242418 0,3": draws again only the parts of that run that failed, takes the rest from it, and joins
 # ("mend troy <run>,<run> none": draws nothing, only joins what those runs drew).
@@ -28,6 +29,8 @@ jobs:
       song: ${{ steps.a.outputs.song }}
       run: ${{ steps.a.outputs.run }}
       parts: ${{ steps.a.outputs.parts }}
+      of: ${{ steps.a.outputs.of }}
+      script: ${{ steps.a.outputs.script }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,9 +40,10 @@ jobs:
         run: |
           read -r MODE STORY TIMES SCALE REST <<< "$(printf '%s' "$ASK" | head -1)"
           [[ "$MODE" =~ ^(voice|stills|video|mend)$ && "$STORY" =~ ^[a-z]+$ && "${TIMES:-auto}" =~ ^[0-9.,a-z]+$ && "${SCALE:-.4}" =~ ^([0-9.,]+|none)$ ]] || exit 1
-          if [ "$MODE" = mend ]; then echo "run=$TIMES" >> "$GITHUB_OUTPUT"; [[ "$TIMES" =~ ^[0-9]+(,[0-9]+)*$ && "$SCALE" =~ ^([0-7](,[0-7])*|none)$ ]] || exit 1; TIMES=$SCALE; SCALE=.4; fi
-          SONG=$(cd studio && python -c "import history_stories as H,sys;print(H.STORIES[sys.argv[1]]['song'])" "$STORY")
-          { echo "mode=$MODE"; echo "story=$STORY"; echo "times=${TIMES:-auto}"; echo "scale=${SCALE:-.4}"; echo "song=$SONG"; echo "parts=$([ "$MODE" = mend ] && echo "[${TIMES/none/}]" || { [ "$MODE" = video ] && echo '[0,1,2,3,4,5,6,7]' || echo '[0]'; })"; } >> "$GITHUB_OUTPUT"
+          if [ "$MODE" = mend ]; then echo "run=$TIMES" >> "$GITHUB_OUTPUT"; [[ "$TIMES" =~ ^[0-9]+(,[0-9]+)*$ && "$SCALE" =~ ^([0-9]+(,[0-9]+)*|none)$ ]] || exit 1; TIMES=$SCALE; SCALE=.4; fi
+          SCRIPT=history; OF=8; ALL='[0,1,2,3,4,5,6,7]'; [[ "$STORY" == houses* ]] && { SCRIPT=houses; OF=12; ALL='[0,1,2,3,4,5,6,7,8,9,10,11]'; }
+          SONG=$(cd studio && python -c "import importlib,sys;print(importlib.import_module(sys.argv[2]+'_stories').STORIES[sys.argv[1]]['song'])" "$STORY" "$SCRIPT")
+          { echo "mode=$MODE"; echo "story=$STORY"; echo "times=${TIMES:-auto}"; echo "scale=${SCALE:-.4}"; echo "song=$SONG"; echo "parts=$([ "$MODE" = mend ] && echo "[${TIMES/none/}]" || { [ "$MODE" = video ] && echo "$ALL" || echo '[0]'; })"; echo "of=$OF"; echo "script=$SCRIPT"; } >> "$GITHUB_OUTPUT"
       - if: steps.a.outputs.mode == 'mend'
         run: R=${{ steps.a.outputs.run }}; gh run download "${R%%,*}" -n plan -D plan
       - name: setup
@@ -47,15 +51,20 @@ jobs:
         run: |
           command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }   # apt's mirror cost a run its 15 minutes (2026-12-23)
           pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: the free voice
+        if: steps.a.outputs.mode != 'mend' && steps.a.outputs.mode != 'stills' && steps.a.outputs.script == 'houses'
+        run: |
+          sudo apt-get install -y -qq espeak-ng >/dev/null || true; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
       - name: voice, timing, sound
         if: steps.a.outputs.mode != 'mend'
         env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_API_KEY: ${{ steps.a.outputs.script == 'history' && secrets.ELEVENLABS_API_KEY || '' }}
           CQ_ELEVEN_PAGES: history
           CQ_NEED_ELEVEN: "1"
         run: |                                     # stills do not need the voice: without it the words are timed by a guess, and nothing is bought for them
           export CQ_KNOBS='{"story":"${{ steps.a.outputs.story }}"}'; S=""; [ "${{ steps.a.outputs.mode }}" = stills ] && S="--silent"
-          python studio/history_video.py studio/songs/${{ steps.a.outputs.song }} 1 X --plan plan $S
+          python studio/${{ steps.a.outputs.script }}_video.py studio/songs/${{ steps.a.outputs.song }} 1 X --plan plan $S
       - uses: actions/upload-artifact@v4
         with: {name: plan, path: plan, retention-days: 3}
   draw:
@@ -82,8 +91,8 @@ jobs:
       - name: draw
         run: |
           mkdir -p out; export CQ_KNOBS='{"story":"${{ needs.ask.outputs.story }}"}'; S=studio/songs/${{ needs.ask.outputs.song }}
-          if [ "${{ needs.ask.outputs.mode }}" = stills ]; then CQ_HISTORY_SCALE=${{ needs.ask.outputs.scale }} python studio/history_video.py $S 1 out/${{ needs.ask.outputs.story }}-stills.jpg --frames ${{ needs.ask.outputs.times }} --with plan
-          else python studio/history_video.py $S 1 X --draw plan ${{ matrix.part }} 8 && cp plan/part*.mp4 out/; fi
+          if [ "${{ needs.ask.outputs.mode }}" = stills ]; then CQ_HISTORY_SCALE=${{ needs.ask.outputs.scale }} python studio/${{ needs.ask.outputs.script }}_video.py $S 1 out/${{ needs.ask.outputs.story }}-stills.jpg --frames ${{ needs.ask.outputs.times }} --with plan
+          else python studio/${{ needs.ask.outputs.script }}_video.py $S 1 X --draw plan ${{ matrix.part }} ${{ needs.ask.outputs.of }} && cp plan/part*.mp4 out/; fi
       - uses: actions/upload-artifact@v4
         with: {name: "drawn-${{ matrix.part }}", path: out, retention-days: 3}
   out:
@@ -108,8 +117,8 @@ jobs:
           mkdir -p drawn; for p in $(find before -name 'part*.mp4' 2>/dev/null); do [ -e drawn/$(basename $p) ] || cp $p drawn/; done
           if ls drawn/part*.mp4 >/dev/null 2>&1; then
             command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
-            CQ_KNOBS="{\"story\":\"$N\"}" python studio/history_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan
-            ffmpeg -v error -y -i out/$N.mp4 -vf "fps=2,scale=270:-2,tile=10x6" -frames:v 1 -q:v 4 out/$N-sheet.jpg
+            CQ_KNOBS="{\"story\":\"$N\"}" python studio/${{ needs.ask.outputs.script }}_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan
+            ffmpeg -v error -y -i out/$N.mp4 -vf "fps=2,scale=270:-2,tile=10x11" -frames:v 1 -q:v 4 out/$N-sheet.jpg
           fi
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"

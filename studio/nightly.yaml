@@ -1337,6 +1337,12 @@ targets:
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
+  - campaign: lowpoly_stories    # @what.if.town, 2026-12-24: a series, "pick one, each has a catch" (Dylan picked it from a reel of four islands)
+    style: houses                 # studio/houses_video.py. Never made by the nightly (hours of Cycles, twelve jobs: push `video houses` to
+    # whatif-history-try), posted once by hand. Paused until Dylan has seen episode 1 and its voice is read; posts a day stay the same.
+    paused: true
+    per_night: 0
+    join: 20
   - campaign: lowpoly_stories    # @what.if.town, 2026-12-23 (Dylan, on a toy-history reel: "what if town could post some stuff like this too")
     style: history                # "What if the Trojan horse was a speaker?!" (studio/history_video.py, scripts studio/history_stories.py). Never made by the
     # nightly: a film is ~2.5 runner-hours of Cycles, drawn once over eight jobs (push `video <story>` to whatif-history-try) and posted once through

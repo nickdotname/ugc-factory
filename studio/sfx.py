@@ -90,6 +90,8 @@ def sound(name):
         y = _glide(230, 120, s(.35), .05) + .7 * _tone([(410, .5), (640, .3), (1010, .15)], s(.35), .035) + .4 * _low(_noise(s(.35)), 5) * 2 * _env(s(.35), .0005, .012)
     elif name == 'creak':
         n = s(.6); t = np.arange(n) / SR; y = np.sign(np.sin(2 * np.pi * np.cumsum(38 + 60 * (t / .6) ** 2) / SR)) * np.minimum(1, np.minimum(t / .05, (.6 - t) / .1)); y = y - _low(y, 30); y = _low(y, 5)
+    elif name == 'wave':                                         # the sea coming up a beach and going back
+        n = s(2.6); t = np.arange(n) / n; w = _noise(n); y = (_low(w, 5) * 1.6 * np.sin(np.pi * np.minimum(1, t / .55) ** 1.3) ** 2 + _low(w, 16) * 4 * np.exp(-((t - .34) / .16) ** 2) + .25 * w * np.exp(-((t - .5) / .2) ** 2)) * np.minimum(1, (1 - t) / .2)
     elif name == 'clang': y = sum(_tone([(f, g)], s(.9), d) for f, g, d in ((1130, .5, .30), (1710, .35, .22), (2960, .25, .15), (4410, .15, .08))) + .3 * _noise(s(.9)) * _env(s(.9), .0005, .01)
     elif name == 'cheer':                                       # a square full of people: many held vowels, each with its own pitch and start
         n = s(2.2); t = np.arange(n) / SR; r = np.random.default_rng(5); y = np.zeros(n)
@@ -101,7 +103,7 @@ def sound(name):
     return y / p
 
 
-NAMES = ('thud', 'boom', 'crash', 'whoosh', 'pop', 'click', 'tick', 'ding', 'bell', 'siren', 'crack', 'rain', 'bark', 'wind', 'chime', 'blip', 'select', 'hit', 'win', 'error', 'static', 'hic', 'boing', 'knock', 'creak', 'clang', 'cheer')
+NAMES = ('thud', 'boom', 'crash', 'whoosh', 'pop', 'click', 'tick', 'ding', 'bell', 'siren', 'crack', 'rain', 'bark', 'wind', 'chime', 'blip', 'select', 'hit', 'win', 'error', 'static', 'hic', 'boing', 'knock', 'creak', 'clang', 'cheer', 'wave')
 
 
 def track(events, dur, out_wav):

@@ -16,6 +16,7 @@ ASKED = {'missed', 'townlaw', 'drops', 'paper', 'seek', 'unsent_her', 'unsent_hi
          'arcadetake', 'triptake', 'memorytake', 'onetake', 'blox', 'holo', 'mind', 'spirit', 'math', 'tubes', 'punch_her', 'punch_him', 'punch_date', 'punch_college'}         # their question is on frame 0 and the picture is choreographed to the beats: nothing to open with
 ASKED |= {'inside', 'jump'}
 ASKED |= {'gags', 'clones', 'rhymes', 'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks', 'doubling'}      # 2026-12-22: moving on frame 0, one line, a bar line to wait for
+ASKED |= {'houses'}      # 2026-12-24: the four of them and the question, on frame 0
 ASKED |= {'history'}      # 2026-12-23: the question itself, spoken and on frame 0
 ASKED |= {'bandworlds'}      # 2026-12-23: the two of them, dancing, on frame 0
 ASKED |= {'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
