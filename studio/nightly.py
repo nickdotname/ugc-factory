@@ -256,6 +256,8 @@ VISUAL['fight'] = 'fight_video.py'  # algorithm.races (2026-12-20, paused target
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
 VISUAL['math3d'] = 'math3d_video.py'  # math.explainer (2026-12-21): one idea as a solid object, three.js (studio/animkit/skills/math3d)
+VISUAL['rise'] = 'rise_video.py'        # earth.data.live (2026-12-24): the sea going up to the most it could, over real ground; paused until Dylan has seen it
+VISUAL['pangea'] = 'pangea_video.py'    # earth.data.live (2026-12-24): a pin on New York through 250 million years; paused until Dylan has seen it
 VISUAL['journeys'] = 'journeys_video.py'  # earth.data.live (2026-12-24): a text message followed from New York to Tokyo; paused until Dylan has seen it
 VISUAL['drops'] = 'drops_video.py'      # earth.data.live (2026-12-22): three raindrops from one summit, each followed to where it ends; paused until Dylan has seen it
 VISUAL['drain'] = 'drain_video.py'      # earth.data.live (2026-12-22): the oceans drained in 3D, NOAA's relief of the whole Earth; paused until Dylan has seen it
@@ -970,6 +972,7 @@ WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')   
 WHOLE |= {'missed'}; OWN_CREDIT |= {'missed'}; OWN_SOUND |= {'missed'}; SUBJECT.update(missed='act')      # 2026-12-24, 8bit.tests: whole bars; its drums version makes its own sound
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
+WHOLE |= {'rise', 'pangea'}; OWN_CREDIT |= {'rise', 'pangea'}; OWN_SOUND |= {'rise', 'pangea'}; SUBJECT.update(rise='film', pangea='film')
 WHOLE |= {'journeys'}; OWN_CREDIT |= {'journeys'}; OWN_SOUND |= {'journeys'}; SUBJECT.update(journeys='topic')
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)

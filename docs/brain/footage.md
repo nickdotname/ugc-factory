@@ -169,3 +169,8 @@ pieces in studio/mv/cache/).
 
 ## The ground under `journeys` (2026-12-24)
 `studio/data/journeys`, made by `scripts/build_journeys.py` (workflow `journeys-try`): a strip 120 E to 60 W, 15 to 63 N at 40 pixels a degree from NOAA ETOPO 2022 (public domain) and NASA Black Marble 2016 city lights through NASA GIBS (free to use, credit NASA); `world_lights.webp`, the whole world's; `buoy.json`, NOAA Global Drifter Program buoy 300234060018400 (US government data).
+
+## The ground under `rise` and `pangea` (2026-12-24)
+Made by `scripts/build_journeys2.py` (workflow `journeys-try`).
+- `studio/data/rise`: four places, a 64 km and a 600 km square each. Copernicus DEM GLO-30 / GLO-90, (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Pictures: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017), CC BY 4.0. `_reach`: the lowest sea level that gets to a cell from the open sea.
+- `studio/data/pangea`: Scotese, C. R. and Wright, N. M. (2018), PALEOMAP Paleodigital Elevation Models (PaleoDEMS) for the Phanerozoic, CC BY 4.0, https://doi.org/10.5281/zenodo.5460860, made smaller; `newyork_past.json` from the PALEOMAP rotation model in the same record, with pyGPlates.
