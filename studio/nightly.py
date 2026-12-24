@@ -988,7 +988,7 @@ WHOLE |= {'follow'}; OWN_CREDIT |= {'follow'}; OWN_SOUND |= {'follow'}; SUBJECT.
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 WHOLE |= {'rise', 'pangea'}; OWN_CREDIT |= {'rise', 'pangea'}; OWN_SOUND |= {'rise', 'pangea'}; SUBJECT.update(rise='film', pangea='film')
-WHOLE |= {'evolution'}; OWN_CREDIT |= {'evolution'}; OWN_SOUND |= {'evolution'}; SUBJECT.update(evolution='film')      # 2026-12-24, digital.petri.dish: thirteen bars, the drop on the sixth
+WHOLE |= {'evolution'}; OWN_CREDIT |= {'evolution'}; OWN_SOUND |= {'evolution'}; SUBJECT.update(evolution='film')      # 2026-12-24, digital.petri.dish: two films, ancestors and fin
 WHOLE |= {'journeys'}; OWN_CREDIT |= {'journeys'}; OWN_SOUND |= {'journeys'}; SUBJECT.update(journeys='topic')
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
