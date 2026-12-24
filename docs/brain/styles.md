@@ -1300,6 +1300,16 @@ piece is allowed (coast wiggles). Knobs: host (subject), inks.
 **blackout** (the song and lights go out for 1, 2, 3 bars; keep tapping), **band** (one of four stems drops out on a downbeat, its
 robot goes on miming; three rounds; needs three audible stems), **catch** (a thief at a window only on real snares, 4 / 3
 / 2 frames, a cat on the kicks from level 3). Ends on a question, never an answer. Its sound is its own (OWN_SOUND).
+## missed (8bit.tests, 2026-12-24, paused)
+`studio/missed_video.py`, after a reel Dylan sent. DON'T LOSE THE CHERRY: a shell game on the song's beats, four levels, while two of ours (red
+hat, blue hat) move a sofa behind it and the kitchen turns into a beach; WHERE IS THE CHERRY? with numbers, never answered (the answer is in the
+plan only); then the replay, the game dimmed and the thing ringed; the room turning back runs into frame 0. 27-35 s.
+- **Fair by rule**: every move is drawn, containers never cross on the same side, nobody walks in front of them, pairs that swap together stay side
+  by side (tests/test_missed.py follows them frame by frame). Idea: Simons and Chabris, 1999; no percentages are quoted.
+- Knobs: act (SUBJECT: sofa, duck, chicken, canoe), change (five pairs of places), holder (cups, hats, turtles), treat (cherry, donut, cheese,
+  fish), count (3-5), miss. A new act = a branch in `act` and a line in `ACTS`; a new place = a branch in `place`.
+- `miss: drums`: nothing to see; levels 3 and 4 play without the song's drums (the other three stems, the master elsewhere) and the replay plays
+  that stretch again. Weight 0 in nightly.yaml until Dylan has heard one. Exit 3 where the drums would hardly be missed.
 ## detail (zoom.into.art, paused, 2026-12-21)
 `studio/detail_video.py`, words and coordinates in `studio/detail/works.json` (each work with the page its facts were checked on). A famous painting fills frame 0 under a claim ("there is a skull hidden in this painting"); the camera flies to 3-4 stops, landing on bar lines, one line each; then the whole work with artist, date and museum; loops. ~14-17 s. Why not `zoom`: its spots are picked by computer (a face, the busiest patch), so the hook promised something that was not there. The Ambassadors has a `turn: skull`: an affine squeeze along the smear's own axis (6.4 to 1), animated. Pictures: public-domain files from Wikimedia Commons, up to 8,000 px, put in the art-library release as `detail_<key>.jpg` by the art job (`python studio/art.py details`), which must run once before the target is un-paused. To add a painting: a row in works.json; say only what the source says; look at the crop of every stop. Knob: work.
 ## flight (zoom.into.art, paused, 2026-12-21)
