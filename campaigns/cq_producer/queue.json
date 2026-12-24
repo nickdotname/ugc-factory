@@ -95,9 +95,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ea6b337f-dadb-41c2-82e0-8c1c6ca81352",
           "last_error": null,
           "scheduled_for": "2026-12-25T12:30:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the same 20 seconds of Talk, with everything but one part taken away\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
