@@ -117,14 +117,14 @@ def run(plan, room, dock, steps, rnd, lanes=((0, -1), 1), style='vacuum', stop=F
                 if not opts and path: c = path[-1]; b = path[-2] if len(path) > 1 else (cx, cy); head = (c[0] - b[0], c[1] - b[1]) if plan == 'edges' else head
             if path: x, y = map(float, path.popleft())
         sweep(); P.append((x, y)); S.append(clean[floor].sum() / total)
-        if stop and S[-1] >= .9995: break
+        if stop and S[-1] >= 1: break
     return np.array([dock] + P), np.array([0.0] + S)
 
 
 def rows(room, dock, steps, style='vacuum', stop=False):
     """The mapped robot: it knows the room, so it tries lanes up-and-down and side-to-side, both ways, and drives the shortest."""
     R = [run('rows', room, dock, steps, random.Random(0), (h, l), style, stop) for h in ((0, -1), (1, 0), (-1, 0)) for l in (1, -1)]
-    return min(R, key=lambda q: int(np.argmax(q[1] >= .9995)) if (q[1] >= .9995).any() else 10 ** 6)
+    return min(R, key=lambda q: int(np.argmax(q[1] >= 1)) if (q[1] >= 1).any() else 10 ** 6)
 
 
 
@@ -138,7 +138,7 @@ def table():
             for side in ('left', 'middle', 'right'):
                 dock = dock_at(ok, side)
                 R = {p: rows(room, dock, 1500, style, True) if p == 'rows' else run(p, room, dock, 1500, random.Random(0), style=style, stop=True) for p in ('edges', 'rows', 'greedy', 'nearest')}
-                end = {p: len(S) - 1 for p, (_, S) in R.items() if S[-1] >= .9995}
+                end = {p: len(S) - 1 for p, (_, S) in R.items() if S[-1] >= 1}
                 for w in end:
                     for p in end:
                         if end[p] <= end[w]: continue
@@ -258,7 +258,7 @@ WOOD, RUG = (150, 118, 92), (92, 84, 118)
 
 
 class Video(Base):
-    STYLE, SECS, AFTER = 'vacuum', (14, 18), 3
+    STYLE, SECS, AFTER = 'vacuum', (14.6, 17.7), 3
     HOOK, WHICH, LEFT = 'same room. same speed.', 'which vacuum finishes first?', 'spot'
     BG = (16, 18, 26)
 
@@ -268,7 +268,7 @@ class Video(Base):
         line = K.pick('lineup', sorted({C.key(x) for x in R}), r); race = r.choice([x for x in R if C.key(x) == line and x[6] == min(y[6] for y in R if C.key(y) == line)])     # of its docks, the one with the fewest spots missed
         ok, self.floor, self.solid = free_map(self.room, S0); dock = dock_at(ok, race[3]); order = race[:2] + race[2]; r.shuffle(order); self.plans = order; need = race[4] + 4
         self.runs = [rows(self.room, dock, 1500, S0, True) if p == 'rows' else run(p, self.room, dock, need, random.Random(self.seed * 5 + j), style=S0, stop=True) for j, p in enumerate(order)]
-        ends = [len(S) - 1 if S[-1] >= .9995 else 10 ** 6 for _, S in self.runs]; self.win = int(np.argmin(ends)); assert order[self.win] == win and sorted(ends)[1] > ends[self.win]
+        ends = [len(S) - 1 if S[-1] >= 1 else 10 ** 6 for _, S in self.runs]; self.win = int(np.argmin(ends)); assert order[self.win] == win and sorted(ends)[1] > ends[self.win]
         E = self.end = ends[self.win]; self.speed = E / float(self.land)                    # steps a frame: the winner is done on the bar line; all the same
         self.over = [missed(self.floor, P, E) for P, _ in self.runs]; share = [float(S[min(E, len(S) - 1)]) for _, S in self.runs]; self.second = max((j for j in range(4) if j != self.win), key=lambda j: share[j])
         self.facts = dict(winner=win, second=order[self.second], dock=race[3], steps=E, at_the_line={p: round(s, 3) for p, s in zip(order, share)}, missed=len(self.over[self.second][1]))

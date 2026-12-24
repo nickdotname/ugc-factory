@@ -189,6 +189,8 @@ VISUAL['wash'] = 'wash_video.py'   # digital.petri.dish (2026-12-22, paused targ
 VISUAL['rink'] = 'rink_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): an ice resurfacer closes a skated-up rink, one lap in at a time
 VISUAL['turbine'] = 'turbine_video.py'   # rotation.illusions (2026-12-22, paused target until Dylan has seen the sample): a wind turbine in silhouette: facing you, or facing away
 VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused target until Dylan has seen the sample): four robot vacuums, one messy room, first to 100%
+VISUAL['mower'] = 'mower_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a long lawn, stripes left behind
+VISUAL['plow'] = 'plow_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a snowed-in lot or a street grid
 VISUAL['smash'] = 'smash_video.py'   # physics.bounce.lab (2026-12-22, paused target until Dylan has seen the sample): a ball breaks one glass floor on every hit, down to a gold one
 VISUAL['mystery'] = 'mystery_video.py'   # fourier.reveal (2026-12-22, paused target until Dylan has seen the sample): one line drawn by 160 circles; what is it, before it closes
 VISUAL['blocks'] = 'blocks_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the sample): two blocks and a wall count out pi, 3, 31, 314, ...
@@ -387,6 +389,9 @@ def style_menu(rec, style):
     if style == 'tripintro': menu = trip_menu(menu)                # every plot of every place
     if style == 'held': menu = dict(menu, night=sorted(held_nights() - {(e.get('knobs') or {}).get('night') for e in rec.get('nightly', []) if e.get('style') == 'held'}))   # only the films not made yet
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
+    if style in CLEAN:                                             # every room of studio/cleanrooms.py, before the renderer has recorded its new menu
+        import cleanrooms as _cl
+        menu = _cl.menu_of(style, menu)
     name = SUBJECT.get(style); w = (odds or {}).get(name) or {}
     if name in menu and any(w.get(o, 1) > 0 for o in menu[name]): menu = dict(menu, **{name: [o for o in menu[name] if w.get(o, 1) > 0]})   # a subject at 0 is not a fresh one
     return menu, odds
@@ -947,6 +952,7 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='nig
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
+CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= set(CLEAN); OWN_CREDIT |= set(CLEAN); SUBJECT.update(mower='room', plow='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
 WHOLE |= {'inside'}; OWN_CREDIT |= {'inside'}; SUBJECT.update(inside='route')      # 2026-12-23, nostalgia.hub.vhs: every way through is on a beat, its last frame is its first (studio/inside_video.py)
@@ -1355,6 +1361,10 @@ def run_target(t):
         kn = rotate(style, menu, kn, rec.get('nightly', []) + [dict(style=style, knobs=k) for k in tonight_all], L, random.Random(seed + 7))
         if style == 'tripintro': kn = trip_place(kn, menu, recent, L, random.Random(seed + 8))
         if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
+        if style in CLEAN:                                         # who races: never a line-up this room had within a week, and another winner than last time
+            import cleanrooms as _cl
+            kn = _cl.fresh(style, kn, rec.get('nightly', []) + [dict(style=style, knobs=k, date=today) for k in tonight_all], today, seed + 9)
+            if kn is None: continue
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         if style in PUNCH:                                        # the line is the subject: one of this song's, fresh on the page (punch_moment)
             past_m = [(e.get('knobs') or {}).get('moment') for e in rec.get('nightly', []) if e.get('style') == style]
