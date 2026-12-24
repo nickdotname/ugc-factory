@@ -2743,6 +2743,70 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_boss_62661.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "boss",
+   "seed": 62661,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 105.8917,
+    "t1": 122.5217
+   },
+   "knobs": {
+    "boss": "cart",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_boss_464182.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "boss",
+   "seed": 464182,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 121.7771,
+    "t1": 140.1341
+   },
+   "knobs": {
+    "boss": "vending",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
