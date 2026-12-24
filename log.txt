@@ -1,4 +1,4 @@
-hifi: fixation 106.4-121.1 s separated, -20.8 dB left over
+hifi: fixation 106.4-121.1 s separated, -20.6 dB left over
 {
  "line": "Can't go outside it be freezing",
  "LUFS, true peak": [
@@ -9,11 +9,11 @@ hifi: fixation 106.4-121.1 s separated, -20.8 dB left over
  "tones Hz": [
   329.6,
   415.3,
-  440.0,
+  622.3,
   659.3,
-  880.0,
+  1244.5,
   1318.5,
-  1760.0
+  2489.0
  ],
  "bands Hz": [
   140,
@@ -45,15 +45,15 @@ hifi: fixation 106.4-121.1 s separated, -20.8 dB left over
  "share of the whistles' energy on the tones or in the hiss": 1.0,
  "each band's loudness over time, whistles against the voice (correlation)": [
   0.99,
-  0.81,
-  0.93,
+  1.0,
+  0.92,
+  0.9,
   1.0,
   1.0,
-  1.0,
-  1.0
+  0.98
  ],
  "through a phone, dB: whistles, voice, song": [
-  -20.5,
+  -20.4,
   -20.5,
   -17.7
  ],
@@ -68,23 +68,23 @@ hifi: fixation 106.4-121.1 s separated, -20.8 dB left over
  ],
  "song beats against onsets, ms": 11.7
 }
-frame 0 10 s
-frame 60 78 s
-frame 120 141 s
-frame 180 253 s
-frame 240 322 s
-frame 300 385 s
-frame 360 455 s
-frame 420 526 s
-frame 480 596 s
-frame 540 667 s
-frame 600 736 s
+frame 0 7 s
+frame 60 55 s
+frame 120 99 s
+frame 180 174 s
+frame 240 222 s
+frame 300 266 s
+frame 360 316 s
+frame 420 365 s
+frame 480 414 s
+frame 540 464 s
+frame 600 513 s
 done /home/runner/work/ugc-factory/ugc-factory/out/unhear_fixation.mp4 {'line': '107.8', 'hook': '0'} 22.0 s
 
-real	15m13.010s
-user	46m13.679s
-sys	0m28.197s
-hifi: talk 39.6-62.0 s separated, -23.2 dB left over
+real	10m55.532s
+user	32m29.199s
+sys	0m22.005s
+hifi: talk 39.6-62.0 s separated, -22.9 dB left over
 {
  "LUFS, true peak": [
   -9.6,
@@ -93,29 +93,29 @@ hifi: talk 39.6-62.0 s separated, -23.2 dB left over
  "stems": "hifi",
  "drums: second 10 s against the first, difference in dB (the same = very negative)": -180.0,
  "step at the loop against the largest step near it": [
-  0.0034,
-  0.3764
+  0.0074,
+  0.3737
  ],
  "second, tempo followed (planned), multiple measured, tempo measured / multiple, its strength against the strongest": [
   [
    0,
    133,
    2,
-   138.5,
-   0.98
+   138.2,
+   1.0
   ],
   [
    1,
    143,
-   2,
-   141.8,
+   1,
+   144.0,
    1.0
   ],
   [
    2,
    153,
    1,
-   160.0,
+   159.5,
    1.0
   ],
   [
@@ -164,14 +164,14 @@ hifi: talk 39.6-62.0 s separated, -23.2 dB left over
    9,
    124,
    2,
-   125.2,
+   125.0,
    1.0
   ],
   [
    10,
    133,
    2,
-   136.2,
+   136.5,
    1.0
   ],
   [
@@ -192,21 +192,21 @@ hifi: talk 39.6-62.0 s separated, -23.2 dB left over
    13,
    164,
    1,
-   170.0,
+   170.5,
    1.0
   ],
   [
    14,
    176,
    1,
-   179.5,
+   179.0,
    1.0
   ],
   [
    15,
    94,
    2,
-   94.2,
+   94.5,
    1.0
   ],
   [
@@ -220,14 +220,14 @@ hifi: talk 39.6-62.0 s separated, -23.2 dB left over
    17,
    108,
    2,
-   109.5,
+   109.8,
    1.0
   ],
   [
    18,
    116,
    1,
-   109.0,
+   109.5,
    1.0
   ],
   [
@@ -238,40 +238,40 @@ hifi: talk 39.6-62.0 s separated, -23.2 dB left over
    1.0
   ]
  ],
- "worst tempo error %": 6.0,
+ "worst tempo error %": 5.6,
  "beats seen against onsets heard through a phone (350 Hz - 8 kHz): median, 90th percentile, offset ms": [
-  1.3,
+  1.1,
   4.5,
-  0.1
+  -0.0
  ],
  "through a phone: dB lost; loudness by 2 s, dB": [
   -14.4,
   [
-   0.6,
+   0.5,
    0.6,
    -0.1,
    -1.4,
-   -0.1,
-   0.4,
-   0.4,
+   -0.0,
+   0.3,
+   0.5,
    0.4,
    -1.2,
-   -0.1
+   -0.0
   ]
  ]
 }
-frame 0 3 s
-frame 60 99 s
-frame 120 157 s
-frame 180 256 s
-frame 240 347 s
-frame 300 427 s
-frame 360 502 s
-frame 420 591 s
-frame 480 675 s
-frame 540 735 s
+frame 0 2 s
+frame 60 68 s
+frame 120 110 s
+frame 180 178 s
+frame 240 244 s
+frame 300 301 s
+frame 360 355 s
+frame 420 417 s
+frame 480 472 s
+frame 540 514 s
 done /home/runner/work/ugc-factory/ugc-factory/out/accel_talk.mp4 {'route': 'grand', 'hook': '0'} 20.0 s
 
-real	15m27.553s
-user	46m45.607s
-sys	0m33.506s
+real	11m9.391s
+user	32m42.541s
+sys	0m27.408s
