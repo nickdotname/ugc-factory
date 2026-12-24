@@ -3880,6 +3880,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s05_kickgame_341338.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "kickgame",
+   "seed": 341338,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "project",
+    "hits": [
+     15,
+     74,
+     88,
+     103,
+     118,
+     133,
+     147,
+     162,
+     192,
+     206,
+     221,
+     251,
+     265,
+     280,
+     310,
+     324,
+     339
+    ],
+    "final": 369,
+    "traps": [
+     214,
+     243,
+     273,
+     302,
+     332,
+     361
+    ],
+    "levels": [
+     0.0,
+     2.351,
+     6.285
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "fuse",
+    "crowd": "robots",
+    "speed": "rush",
+    "palette": "aurora",
+    "duo": "none",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
