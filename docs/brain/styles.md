@@ -1601,5 +1601,7 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 - **The inducer**: every colour turned to its opposite about grey, at the lightness where that colour has the most room on the screen,
   pushed to the edge of what the screen holds; it aims half at the frozen picture, half at the mean of the first two seconds.
 - **Predicted** (mean Lab chroma seen at the switch, share of coloured pixels within 45 degrees of the true hue): stare's sunset 16.4 and
-  95%; @@PRED@@
+  95%; carousel 23.5 and 96%, lagoon 22.2 and 97%, twin 19.0 and 98%, reef 18.0 and 96%. After 1.6 s of movement 87 to 98% right.
+  With the same grey picture and the same 11 s, this inducer beats stare's plain opposite by 19 to 46% in the model on draft stills of our four places (untested on people).
 - The carousel repeats every quarter turn, so 72 pictures make any length; lagoon and reef are filmed at 15 a second and filled in by flow.
+  On the runner: carousel 10 minutes, lagoon 17 (whole job).
