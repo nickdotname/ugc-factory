@@ -100,7 +100,7 @@ def grain(V, dark, mid, light, k=15.0, seed=0):
     r = np.hypot(V[:, 2] * 1.0 + .10 * V[:, 0] - 1.9 + .06 * np.sin(V[:, 0] * 2.1 + seed), V[:, 1] * 1.0 + .35); r = r + .012 * np.sin(V[:, 0] * 5 + V[:, 1] * 7) + .006 * np.sin(V[:, 0] * 13 + 2 * V[:, 2]); p = np.mod(r * k, 1); late = np.clip((p - .3) / .6, 0, 1) ** 2 * np.clip((1 - p) / .1, 0, 1)
     rg = np.random.default_rng(seed); fib = np.zeros(len(V)); 
     for _ in range(14): a, b, c = rg.normal(0, 3), rg.normal(0, 60), rg.normal(0, 60); fib += np.sin(a * V[:, 0] + b * V[:, 1] + c * V[:, 2] + rg.uniform(0, 6))
-    t = np.clip(.62 - .5 * late + .035 * fib, 0, 1)[:, None]; d, m, l = lin(dark), lin(mid), lin(light); return np.where(t < .5, d + (m - d) * t * 2, m + (l - m) * (t * 2 - 1)).astype(np.float32)
+    t = np.clip(.60 - .30 * late + .035 * fib, 0, 1)[:, None]; d, m, l = lin(dark), lin(mid), lin(light); return np.where(t < .5, d + (m - d) * t * 2, m + (l - m) * (t * 2 - 1)).astype(np.float32)
 
 
 class Toy:
@@ -174,7 +174,7 @@ def dancer(q=1.0):
         r = np.hypot(P[:, 0], P[:, 1]); a = np.arctan2(P[:, 1], P[:, 0]); d = 1e9
         for k, (R, z, th) in enumerate(((.70, 1.375, .0), (.655, 1.335, .5), (.60, 1.295, .25))): w = np.clip(r / R, 0, 1); zz = Z + z - .05 * w ** 2 + .020 * w ** 2 * np.sin(28 * a + th * TAU) ; e = np.maximum((np.abs(P[:, 2] - zz) - .010) * .75, r - R - .018 * np.sin(28 * a + th * TAU + 1)); d = np.minimum(d, e)
         return d
-    t.add(tutu, L(-.76, -.76, 1.18), L(.76, .76, 1.44), .0095 / q, lambda V: (lin('#f0c3c4') + (lin('#fbeee9') - lin('#f0c3c4')) * np.clip(np.hypot(V[:, 0], V[:, 1]) / .7, 0, 1)[:, None]).astype(np.float32), .5, age=.45)
+    t.add(tutu, L(-.76, -.76, 1.18), L(.76, .76, 1.44), .0095 / q, lambda V: (lin('#f0c3c4') + (lin('#fbeee9') - lin('#f0c3c4')) * np.clip(np.hypot(V[:, 0], V[:, 1]) / .7, 0, 1)[:, None]).astype(np.float32), .5, age=.15)
     hair = blend([cut(egg(L(.0, 0, 2.065), (.098, .088, .108)), lambda P: (P[:, 0] - .035) * .9 - (P[:, 2] - Z - 2.065) * .55), egg(L(-.085, 0, 2.15), (.055, .055, .055))], .03); t.add(hair, L(-.2, -.14, 1.92), L(.14, .14, 2.24), .0075, '#4a2a1c', .3)
     t.add(lambda P: np.hypot(np.hypot(P[:, 0] + .062, P[:, 2] - Z - 2.13) - .048, P[:, 1] * .3) - .012, L(-.16, -.08, 2.05), L(.04, .08, 2.22), .006, '#c8984a', .25, 1.0)
     base(t, lambda V: np.repeat(lin('#f1e7dc')[None], len(V), 0), .52, .20); return t.done()
@@ -185,7 +185,7 @@ def elephant(q=1.0):
     legs = both(chain([L(.36, .20, .62), L(.38, .22, .30), L(.39, .22, .02)], [.20, .165, .175]) + chain([L(-.42, .20, .62), L(-.42, .22, .32), L(-.40, .22, .02)], [.22, .170, .175])); foot = lambda P: Z - P[:, 2]
     body = [egg(L(-.06, 0, .93), (.66, .43, .47)), egg(L(-.38, 0, .90), (.38, .40, .45)), egg(L(.30, 0, 1.02), (.36, .36, .40))]; head = [egg(L(.72, 0, 1.33), (.27, .245, .30)), egg(L(.70, 0, 1.52), (.17, .19, .15))]
     trunk = curve([L(.90, 0, 1.26), L(1.10, 0, 1.06), L(1.20, 0, .84), L(1.36, 0, .78), L(1.46, 0, .92), L(1.42, 0, 1.06)], [.165, .125, .092, .076, .064, .052], 18); all_ = cut(blend(body + legs + head + trunk, .10), foot)
-    W = lambda V: grain(V, '#3a2114', '#74472a', '#9a6640', 13); t.add(all_, L(-.92, -.52, -.03), L(1.62, .52, 1.75), s, W, .36, age=.55)
+    W = lambda V: grain(V, '#3a2114', '#74472a', '#9a6640', 10); t.add(all_, L(-.92, -.52, -.03), L(1.62, .52, 1.75), s, W, .36, age=.55)
     ear = both([minus(egg(L(.52, .40, 1.28), (.29, .055, .36), .28, 'y'), egg(L(.54, .485, 1.27), (.22, .055, .28), .28, 'y'))]); e2 = blend(ear, .001)
     def tilt(P): Q = P.copy(); sg = np.sign(P[:, 1]); y = np.abs(P[:, 1]); a = .42; x0, y0 = .45, .22; dx, dy = P[:, 0] - x0, y - y0; Q[:, 0] = x0 + dx * math.cos(a) + dy * math.sin(a); Q[:, 1] = sg * (y0 + -dx * math.sin(a) + dy * math.cos(a)); return e2(Q)
     t.add(tilt, L(.0, -.85, .8), L(1.1, .85, 1.75), .0105 / q, lambda V: grain(V * [1, .3, 1], '#5b331f', '#9a6640', '#bb875a', 11, 3), .42, near=lambda P: np.minimum(all_(P), tilt(P)), age=.6)

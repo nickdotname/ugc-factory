@@ -49,7 +49,7 @@ def breathe(img, i, n, kick=0.0, zoom=.022):
     """The camera is held by someone: it leans in a little and back over the video (closed at the ends), a hair on the kick; film grain."""
     u = i / n; z = 1.012 + zoom * .5 * (1 - np.cos(2 * np.pi * u)) + .004 * float(kick); dx, dy = 3.2 * np.sin(2 * np.pi * 2 * u), 2.4 * np.sin(2 * np.pi * 3 * u)
     M = np.float32([[z, 0, W / 2 * (1 - z) + dx], [0, z, H / 2 * (1 - z) + dy]]); o = cv2.warpAffine(img, M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    if 'g' not in _G: g = np.random.default_rng(3).standard_normal((H + 64, W + 64)).astype(np.float32); g = cv2.GaussianBlur(g, (0, 0), .8); _G['g'] = np.round(g / g.std() * 2.6).astype(np.int16)
+    if 'g' not in _G: g = np.random.default_rng(3).standard_normal((H + 64, W + 64)).astype(np.float32); g = cv2.GaussianBlur(g, (0, 0), .8); _G['g'] = np.round(g / g.std() * 1.8).astype(np.int16)
     r = np.random.default_rng(i // 2); y, x = r.integers(0, 64, 2); g = _G['g'][y:y + H, x:x + W, None]; return np.clip(o.astype(np.int16) + g, 0, 255).astype(np.uint8)
 
 
