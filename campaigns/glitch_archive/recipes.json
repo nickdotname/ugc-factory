@@ -3235,6 +3235,114 @@
     ]
    ],
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_bytes_867488.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "bytes",
+   "seed": 867488,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "t0": 142.08,
+    "t1": 155.42,
+    "photo": "blue_marble",
+    "title": "The Blue Marble",
+    "licence": "Public Domain (NASA)",
+    "bytes": 219222,
+    "edits": [
+     [
+      113415,
+      212,
+      130
+     ],
+     [
+      163287,
+      87,
+      74
+     ],
+     [
+      47498,
+      81,
+      253
+     ],
+     [
+      161951,
+      158,
+      2
+     ],
+     [
+      9559,
+      138,
+      218
+     ],
+     [
+      126662,
+      175,
+      198
+     ],
+     [
+      900,
+      40,
+      240
+     ],
+     [
+      74874,
+      164,
+      231
+     ],
+     [
+      165801,
+      89,
+      13
+     ],
+     [
+      8079,
+      138,
+      42
+     ],
+     [
+      27958,
+      149,
+      202
+     ],
+     [
+      8350,
+      162,
+      138
+     ],
+     [
+      9615,
+      138,
+      252
+     ],
+     [
+      103259,
+      100,
+      42
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "blue_marble",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
