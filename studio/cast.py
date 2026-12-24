@@ -55,6 +55,8 @@ PAGES = {
     # the stories that each have their own world (studio/tale/scripts.py VOICES has the casts): read once by studio/tale/read.py, kept in the repo, nothing is bought at night
     'tale': dict(account='psychedelic.station', live=False, night=1200, model='eleven_v4', mood='plain',
                  roles=dict(narrator=MATTHEW, guide=HOLLIS, woman=SORREL, ranger=SAWYER, crew=CHRIS, host=ED, dennis=WARREN)),
+    # the page's daily story, The Wrong Tea (studio/sixhours): the priest and the two of them; read once an episode by studio/sixhours/read.py, never at night
+    'sixhours': dict(account='psychedelic.station', live=False, night=700, model='eleven_v4', mood='plain', roles=dict(priest=HOLLIS, red=DREW, blue=WARREN)),
     # the arcade show (studio/quest): the woman on the game's help line, bored since 1998; read once an episode by studio/quest/read.py, never at night
     'quest': dict(account='retro.vibes.arcade', live=False, night=700, model='eleven_v4', mood='bored', roles=dict(narrator=SORREL)),
     # the same page's narrator, so the same voice; switch it on together with `trip`

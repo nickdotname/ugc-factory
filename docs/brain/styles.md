@@ -1460,6 +1460,15 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Voices**: ElevenLabs v4, one cast a story, bought ONCE on a runner by `studio/tale/read.py` and kept in the repo; nothing is bought at night. `--free` reads with Kokoro what the day's limit stops (`engine` in the json says which); a later run without `--free` replaces only those.
 - **New story**: lines in `scripts.py`, a module with `Film(R, beats, credit, seed)` (`rate`, `dur`, `hit`, `sfx`, `draw(t)`), `captions/tale-<story>.txt`, a new medium AND a new palette. `CQ_KNOBS='{"story":"aisle"}' python studio/tale_video.py studio/songs/talk 5 /tmp/s.png --frames auto`.
 
+## sixhours: The Wrong Tea, the daily story of psychedelic.station (2026-12-24, a sample; not in nightly.yaml, `live: False`)
+Two guys drank the wrong tea at grandma's funeral. Their speech is in ten minutes. In their heads, it's been four days. Red (Santa hat) is Dylan, Blue (elf hat) is Nick. They have to follow the song back and give the speech; one weird thing an episode gets in the way (1: their hands only tell the truth); it ends on two doors.
+- **Why a second version**: the first (one man, "day four", a cup twist, a scene for the song) had too much plot, the song came from nowhere and nobody saw how the trip began (Dylan, 12-24). He kept the drawing.
+- **Files**: `studio/sixhours/episodes.py` (plot, rules, words, next ones), `epN.py` (one function a shot), `art.py` (the two, their hands, the mourners, the air), `studio/sixhours_video.py`, `read.py`, workflow `sixhours`.
+- **Two worlds, clear without sound**: the funeral is grey and still (`grey`: only their hats and the tag WRONG TEA keep their colour); inside is colour, eyes with rings and `aura`: the distance to whoever is in the picture, in running rings, so the pattern comes from the people and not from a filter. They have beards only in there. Rings move at most one band a second (tested).
+- **The clock** loses one second for each second of film. "out here: N seconds" is counted from the sip, not written by hand.
+- **The song** runs once, from the first second to the last: `near` 0..1 is how much comes through the wall (WALL: low-pass and level). It is heard with its singer only when they run to it; its words come from studio/lyrics.py (confirmed lines only).
+- **A new episode**: `E[N]`, `epN.py`, `CAPTION[N]`; push to sixhours-try "sixhours: ep N read free", copy the reading from the branch sixhours-out to `studio/sixhours/voice/epN`, stills with `--frames auto`, then "sixhours: ep N render". Paid voices once, when the script is final: "read eleven" (about 510 characters, 200-250 credits).
+
 ## carts: twelve games that never existed (retro.vibes.arcade; 2026-12-23, paused until Dylan has seen the samples)
 `studio/carts_video.py`, one file a game in `studio/carts/` on the shared `kit.py` (the song's beats as a clock, pixels, letters, little people, chip sounds). Why: 12 of the page's last 21 posts were the same two scenes, nearly all purple or brown. Here every video is another machine: size, palette, letters, HUD, camera and joke.
 | `play` | machine | palette | what happens |

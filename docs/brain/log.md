@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24 · `sixhours`, The Wrong Tea, the daily story of psychedelic.station: episode 1 as a sample (second version, simpler plot, the duo); not live, not in the nightly. See [[styles]].
 - 2026-12-24 (09:24, Dylan: yes to moving them): **the lyric films (`gags`, `lyricmat`) go out on @psychedelic.station**, one a day, regular posts, in one of `harmo`'s two slots (still 10 a day). @zoom.into.art, where the first one did not do well and no post has passed 200 views, goes back to painting games (artplay 2). Tonight's knitted film (19:30 ET) moved with them.
 - 2026-12-23: **the arcade show, episode 1** (`quest`, retro.vibes.arcade; Dylan: "make the new retro arcade one"): a sample, `live: false`, in no nightly target. Two guys stuck in a 1998 game, songs as cheat codes, told by its help line. Workflow `quest`. [[styles]]
 - 2026-12-23 (22:32, Dylan: "the other videos etc are perfect"): **live**: 14 new ASCII scenes (ascii.terminal.dreams back to 5 a day: 4 cover scenes + 1 pixel world) and 16 new tiny.code.loops programs (still 5 a day). Booked: the arcade show level 1 (12-24 18:20 ET, retro.vibes.arcade), the Trojan Horse (12-24 19:30) and the pyramids (12-25 17:00) on what.if.town. "Six Hours" (psychedelic.station) goes back for a clearer plot.
