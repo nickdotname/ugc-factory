@@ -608,22 +608,24 @@ targets:
     style: crowd             # live 2026-12-22 (Dylan: "def good to post"); more movement is being built
     experiment: true
     per_night: 1
+    weekly: 3                # 2026-12-24: the page's third slot is shared by crowd, spots and surround
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: the same song on 2 speakers, then 20, all round your head (studio/surround_video.py, after a reel Dylan sent 2026-12-22)
     style: surround
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
     experiment: true
     per_night: 1
+    weekly: 3                # 2026-12-24: the page's third slot is shared by crowd, spots and surround
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: a beat that never stops speeding up, on a handcar (studio/accel_video.py, 2026-12-24)
     style: accel
-    paused: true                  # until Dylan has seen the sample; then give it one of the page's three slots, not a fourth
+    paused: false            # live 2026-12-24: Dylan listened ("Yeah these work")
     experiment: true
     per_night: 1
     join: 30
   - campaign: vintage_archive     # @sonic.dancer: a sung line as tones and hiss, then sung, then the same sound (studio/unhear_video.py, 2026-12-24)
     style: unhear
-    paused: true                  # until Dylan has seen the sample; needs confirmed lyrics (studio/lyrics_confirmed.json)
+    paused: false            # live 2026-12-24: Dylan listened ("Yeah these work")
     experiment: true
     per_night: 1
     join: 30
@@ -631,6 +633,7 @@ targets:
     style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true
     per_night: 1
+    weekly: 3                # 2026-12-24: the page's third slot is shared by crowd, spots and surround
     join: 32
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)

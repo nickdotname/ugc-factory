@@ -169,7 +169,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
-  style_quota: {crowd: 1, spots: 1, surround: 1}   # 2026-12-23 new formats live (Dylan: "Yes yes yes").    # 2026-12-18: the page is sonic.dancer (music theory); old film cuts stay in the library unposted
+  style_quota: {unhear: 1, accel: 1}   # 2026-12-23 new formats live (Dylan: "Yes yes yes").    # 2026-12-18: the page is sonic.dancer (music theory); old film cuts stay in the library unposted
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
