@@ -16,7 +16,7 @@ import earth3d as E, journeys_video as J
 DATA = os.path.join(E.HERE, 'data', 'pangea'); STEPS = 10; HIT = 8; W, H = 1440, 720
 #      step, millions of years ago
 AGE = [(0, 0), (.45, 0), (2.0, 66), (4.0, 66), (5.5, 150), (7.0, 150), (8.0, 250), (8.75, 250), (9.75, 0), (10, 0)]
-SAYS = [[.95, 1.95, 'the ground you stand on moves'], [2.35, 3.9, 'Dryptosaurus. its bones<br>were found in New Jersey'], [4.2, 5.35, 'the Atlantic closes'], [5.75, 6.95, 'Brachiosaurus. this one lived<br>out west, not here'], [7.25, 7.9, 'about 230: the first dinosaurs,<br>far to the south'], [8.0, 8.8, 'Pangea. Africa is next door,<br>the equator is close'], [9.1, 11, 'and back to now']]
+SAYS = [[.95, 1.95, 'the ground you stand on moves'], [2.35, 3.9, 'Dryptosaurus. its bones<br>were found in New Jersey'], [4.2, 5.35, 'the Atlantic closes'], [5.75, 6.95, 'Brachiosaurus. this one lived<br>out west, not here'], [7.25, 7.9, 'about 230: early dinosaurs,<br>far to the south'], [8.0, 8.8, 'Pangea. Africa is next door,<br>the equator is close'], [9.1, 11, 'and back to now']]
 
 
 def plan(song_dir, seed, t0, work):
