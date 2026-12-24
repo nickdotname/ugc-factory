@@ -17,8 +17,6 @@ jobs:
       matrix:
         include:
           - {id: carousel, song: prologue, mode: full}
-          - {id: lagoon, song: prologue, mode: full}
-          - {id: stills, song: prologue, mode: stills}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
