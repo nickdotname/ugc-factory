@@ -1,15 +1,29 @@
-# Copies the finished film `fin` from its render's artifact to the small branch evolution-fin-out. Runs only on pushes to evolution-fin-try.
+# Renders only the frames the water fix touched, puts them into the finished parts of run 51684806673 and hands the film over on evolution-fin-out.
 name: evolution-fin-try
 on: {push: {branches: [evolution-fin-try]}}
 permissions: {contents: write, actions: read}
 concurrency: evolution-fin-try
+env: {CQ_KNOBS: '{"film": "fin"}', CQ_WORLD: ".6667", SONG: studio/songs/talk}
 jobs:
-  copy:
+  patch:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
       - uses: actions/download-artifact@v4
-        with: {name: fin, run-id: 51684806673, github-token: "${{ github.token }}", path: out}
+        with: {pattern: "p*", merge-multiple: true, run-id: 51684806673, github-token: "${{ github.token }}"}
       - run: |
-          cd out; ls -la; git init -q -b evolution-fin-out; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "evolution fin sample"
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa pyyaml
+          for k in 0 1 2 3; do echo "file 'p$k.mkv'"; done > l.txt; ffmpeg -loglevel error -y -f concat -safe 0 -i l.txt -c copy all.mkv
+          IN="-i all.mkv"; F=""; L=""; n=0; q=1; at=0
+          for r in 96,123 155,182 214,241 391,418 450,477; do a=${r%,*}; b=${r#*,}; python -u studio/evolution_video.py $SONG 5 x$q.mkv --part $r; IN="$IN -i x$q.mkv"
+            F="$F[0:v]trim=start_frame=$at:end_frame=$a,setpts=PTS-STARTPTS[s$n];[$q:v]setpts=PTS-STARTPTS[x$q];"; L="$L[s$n][x$q]"; n=$((n+1)); q=$((q+1)); at=$b; done
+          F="$F[0:v]trim=start_frame=$at,setpts=PTS-STARTPTS[s$n];"; L="$L[s$n]"
+          ffmpeg -loglevel error -y $IN -filter_complex "$F${L}concat=n=$((2*n+1)):v=1:a=0[v]" -map "[v]" -r 30 -c:v libx264 -preset veryfast -qp 6 -pix_fmt yuv420p whole.mkv
+          mkdir o; python studio/evolution_video.py $SONG 5 o/fin.mp4 --join whole.mkv; ls -la o; ffprobe -v error -count_frames -show_entries stream=nb_read_frames -of csv o/fin.mp4
+          git clone -q --depth 1 -b evolution-fin-out "https://github.com/${{ github.repository }}" out; cp o/* out/; cd out; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "evolution fin sample, water fixed"
           git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" evolution-fin-out
