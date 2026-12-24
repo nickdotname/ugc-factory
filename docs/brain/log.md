@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24 (17:08, Dylan deleted a Tap Along on 8bit.tests: "ended up having issues"): `tests8` test `tap` retired and the one still booked (12-27) cancelled. The notes come from automatic kick detection, which on Prologue missed about 10 of 27 low hits, so "tap on every hit" was not true.
 - 2026-12-24: `studio/reply_context.json` now describes 114 styles (52 added), so replies know what the new formats show; puzzle entries never give the answer. `madeof` test follows its live target.
 - 2026-12-24 (16:11, Dylan on the sample: "Perfect"): **live**: `madeof` on zoom.into.art, one a day in one of `artplay`'s two slots.
 - 2026-12-24: **madeof**, what a famous picture is made of, poured into jars by colour, for @zoom.into.art (`studio/madeof_video.py`). Nine pictures. Paused until Dylan has seen the sample; posts a day unchanged. Commons refused a bare `python-urllib` client from the runners (403) and then rate-limited (429 with Retry-After): ask for all files in one API call and wait as long as it says.

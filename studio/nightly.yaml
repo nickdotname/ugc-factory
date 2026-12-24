@@ -1294,11 +1294,11 @@ targets:
     join: 24
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
     style: tests8
-    retire: {test: [flashes, read, beat, cups, code]}                  # the pre-rebuild tests: still on recipes.json's menu, so nightly could force them; the renderer has five
+    retire: {test: [flashes, read, beat, cups, code, tap]}                  # the pre-rebuild tests: still on recipes.json's menu, so nightly could force them; the renderer has five
     # 2026-12-15 review (docs/brain/reviews/2026-12-15.md), numbers read off the profile (blind learner): the page sits at 135 a post
     # with six posts in 49 over 1,100; four of the six were `pause` or `tap` (pause 242 median, the only test above the
     # floor). Two of three a night are those; beat (116), cups (133) and code leave.
-    mix: {test: {'pause|tap': 1}}   # 2026-12-24 experiments: 2 -> 1 with per_night (the one test a night is pause or tap)
+    mix: {test: {pause: 1}}   # 2026-12-24 experiments: 2 -> 1 with per_night (the one test a night is pause or tap)
     # 2026-12-21: memory, count and pause no longer tell the answer at the end (Dylan's rule for puzzles); shorter by it.
     per_night: 0             # 2026-12-24: its last slot to `missed` (posts_per_day unchanged)
     join: 30
