@@ -74,6 +74,7 @@ jobs:
     timeout-minutes: 75
     strategy:
       fail-fast: false
+      max-parallel: 4                              # the account's runners are shared with the pages' own jobs
       matrix:
         part: ${{ fromJSON(needs.ask.outputs.parts) }}
     steps:

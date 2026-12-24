@@ -34,7 +34,7 @@ def test_every_staged_story_has_its_shots_and_sounds():
     import cues, sfx
     for st in H.ready():
         src = pathlib.Path(REPO, 'studio', 'history', st + '.py').read_text(); table = src[src.rindex('SHOTS ='):]; p = lay(st); assert all(re.search(r'\b%s=\[' % b['shot'], table) for b in p['beats']); ev = cues.sounds(p); assert ev and all(e[0] in sfx.NAMES and -.5 < e[1] < p['dur'] for e in ev)
-    assert set(H.ready()) == {'troy', 'pyramid'}
+    assert set(H.ready()) == {'troy', 'pyramid', 'pisa', 'moon'}
 
 
 def test_new_sounds_play():
