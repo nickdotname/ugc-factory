@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:34:28.628722Z",
+  "generated_at": "2026-12-24T11:33:12.501098Z",
   "items": [
     {
       "id": "e2fef5d0-53df-46ff-b9be-78e168a80613",
@@ -79,6 +79,49 @@
       "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 13500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e5de074f-2003-4f1f-8f1b-d5eb2f6b558b",
+      "scheduled_for": "2026-12-25T12:45:00-05:00",
+      "rendered_at": "2026-12-24T11:33:12.501098Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-24/e5de074f-2003-4f1f-8f1b-d5eb2f6b558b.mp4",
+      "caption": "somebody in the city sat down and reported this one by one\n🎧 Hair of the Dog – @close__quarters #nyclife #newyork #dataviz #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.593,
+        "anchor_y": 0.317,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 11500,
       "posts": [],
       "captions": {},
       "titles": {},
