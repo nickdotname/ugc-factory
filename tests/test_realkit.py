@@ -16,7 +16,7 @@ def _rd(*p):
 def test_wired_paused_and_captioned(style):
     src = _rd('studio', 'nightly.py'); assert "VISUAL['%s'] = '%s_video.py'" % (style, style) in src and "%s='%s'" % (style, STYLES[style]) in src
     mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == style]
-    assert len(mine) == 1 and mine[0]['campaign'] == 'illusions' and mine[0]['paused'] is True and mine[0]['per_night'] == 1
+    assert len(mine) == 1 and mine[0]['campaign'] == 'illusions' and mine[0]['paused'] is False and mine[0]['per_night'] == 1
     assert style in _rd('.github', 'workflows', 'studio.yml')                                # the nights that need Blender install it
     blocks = _rd('campaigns', 'illusions', 'captions', style + '.txt').strip().split('\n---\n'); assert len(blocks) >= 4
     for b in blocks:
