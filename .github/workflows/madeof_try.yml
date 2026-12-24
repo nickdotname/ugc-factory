@@ -1,0 +1,25 @@
+# The `madeof` style (studio/madeof_video.py): fetches scans, renders plates and samples. Only on pushes to madeof-try;
+# results go to the branch madeof-out. studio/madeof/try.sh says what to do.
+name: madeof-try
+on:
+  push:
+    branches: [madeof-try]
+permissions:
+  contents: write
+concurrency: madeof-try
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" pillow scipy soundfile
+      - run: mkdir -p out && bash studio/madeof/try.sh 2>&1 | tee out/log.txt
+      - name: publish to madeof-out
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir "$RUNNER_TEMP/o"; cp -r out/. "$RUNNER_TEMP/o/"; cd "$RUNNER_TEMP/o"; git init -q -b madeof-out; git add -A; git commit -qm "madeof try"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" madeof-out

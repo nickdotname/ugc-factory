@@ -1,0 +1,132 @@
+{
+ "works": [
+  {
+   "key": "starry",
+   "title": "The Starry Night",
+   "artist": "Vincent van Gogh",
+   "date": "1889",
+   "museum": "MoMA, New York",
+   "file": "Van Gogh - Starry Night - Google Art Project.jpg"
+  },
+  {
+   "key": "impression",
+   "title": "Impression, Sunrise",
+   "artist": "Claude Monet",
+   "date": "1872",
+   "museum": "Musée Marmottan Monet, Paris",
+   "file": "Monet - Impression, Sunrise.jpg"
+  },
+  {
+   "key": "monalisa",
+   "title": "Mona Lisa",
+   "artist": "Leonardo da Vinci",
+   "date": "c. 1503-1506",
+   "museum": "Louvre, Paris",
+   "file": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg"
+  },
+  {
+   "key": "pearl",
+   "title": "Girl with a Pearl Earring",
+   "artist": "Johannes Vermeer",
+   "date": "c. 1665",
+   "museum": "Mauritshuis, The Hague",
+   "file": "1665 Girl with a Pearl Earring.jpg"
+  },
+  {
+   "key": "poppies",
+   "title": "Poppies",
+   "artist": "Claude Monet",
+   "date": "1873",
+   "museum": "Musée d'Orsay, Paris",
+   "file": "Claude Monet - Poppies.jpg"
+  },
+  {
+   "key": "sunflowers",
+   "title": "Sunflowers",
+   "artist": "Vincent van Gogh",
+   "date": "1888",
+   "museum": "National Gallery, London",
+   "file": "Vincent Willem van Gogh 127.jpg"
+  },
+  {
+   "key": "cafe",
+   "title": "Café Terrace at Night",
+   "artist": "Vincent van Gogh",
+   "date": "1888",
+   "museum": "Kröller-Müller Museum, Otterlo",
+   "file": "Vincent Willem van Gogh - Cafe Terrace at Night (Yorck).jpg"
+  },
+  {
+   "key": "nightwatch",
+   "title": "The Night Watch",
+   "artist": "Rembrandt van Rijn",
+   "date": "1642",
+   "museum": "Rijksmuseum, Amsterdam",
+   "file": "The Night Watch - HD.jpg"
+  },
+  {
+   "key": "milkmaid",
+   "title": "The Milkmaid",
+   "artist": "Johannes Vermeer",
+   "date": "c. 1660",
+   "museum": "Rijksmuseum, Amsterdam",
+   "file": "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg"
+  },
+  {
+   "key": "wanderer",
+   "title": "Wanderer above the Sea of Fog",
+   "artist": "Caspar David Friedrich",
+   "date": "c. 1818",
+   "museum": "Hamburger Kunsthalle",
+   "file": "Caspar David Friedrich - Wanderer above the sea of fog.jpg"
+  },
+  {
+   "key": "wave",
+   "title": "The Great Wave off Kanagawa",
+   "artist": "Katsushika Hokusai",
+   "date": "c. 1831",
+   "museum": "",
+   "file": "Great Wave off Kanagawa2.jpg"
+  },
+  {
+   "key": "jatte",
+   "title": "A Sunday on La Grande Jatte",
+   "artist": "Georges Seurat",
+   "date": "1884-1886",
+   "museum": "Art Institute of Chicago",
+   "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg"
+  },
+  {
+   "key": "bedroom",
+   "title": "The Bedroom",
+   "artist": "Vincent van Gogh",
+   "date": "1888",
+   "museum": "Van Gogh Museum, Amsterdam",
+   "file": "Vincent van Gogh - De slaapkamer - Google Art Project.jpg"
+  },
+  {
+   "key": "temeraire",
+   "title": "The Fighting Temeraire",
+   "artist": "J. M. W. Turner",
+   "date": "1839",
+   "museum": "National Gallery, London",
+   "file": "The Fighting Temeraire, JMW Turner, National Gallery.jpg"
+  },
+  {
+   "key": "almond",
+   "title": "Almond Blossom",
+   "artist": "Vincent van Gogh",
+   "date": "1890",
+   "museum": "Van Gogh Museum, Amsterdam",
+   "file": "Vincent van Gogh - Almond blossom - Google Art Project.jpg"
+  },
+  {
+   "key": "mother",
+   "title": "Whistler's Mother",
+   "artist": "James McNeill Whistler",
+   "date": "1871",
+   "museum": "Musée d'Orsay, Paris",
+   "file": "Whistlers Mother high res.jpg"
+  }
+ ]
+}
