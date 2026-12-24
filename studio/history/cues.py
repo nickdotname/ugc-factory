@@ -45,3 +45,29 @@ def sounds_pyramid(plan):
     out += [('cheer', s('rise')['t0'], .7)]
     z = s('stop'); out += [('crack', z['t0'], .8), ('creak', z['t0'] + .5, .5), ('creak', z['t0'] + 1.6, .35)]
     out += [('ding', said(plan, 'today', 'TOP', .8), .5), ('boom', s('hook')['hit'], .7), ('cheer', s('hook')['hit'], .6), ('boom', s('again')['hit'], .8), ('cheer', s('again')['hit'], .6)]; return out
+
+
+def sounds_pisa(plan):
+    s = lambda n: shot(plan, n); per = plan['per']; d = plan['drop']; out = [('boom', s('hook')['hit'], .7), ('cheer', s('hook')['hit'], .6)]
+    out += [q for n in ('floor1', 'floor2') for q in (('thud', s(n)['t0'] + .34, 1.0), ('cheer', s(n)['t0'] + .5, .5), ('ding', said(plan, n, 'STRAIGHT', 1.8), .45))]
+    w, z = said(plan, 'floor3', 'PUSHES', 1.2), said(plan, 'floor3', 'SIDE', 2.2) - .05; out += [('creak', w, .6), ('creak', z, 1.0), ('boom', z + .05, .8), ('crash', min(z + .55, s('stop')['t0']), .35)]
+    b = s('stop'); out += [('wind', b['t0'] + .2, .3), ('creak', b['t0'] + 1.3, .3)] + [('thud', t, .9) for t in beats_in(plan, s('crooked'))[:5]]
+    b = s('bells'); out += [('ding', b['t0'] + .5 + .22 * i, .28) for i in range(3)] + [('creak', b['t1'] - .5, .5)]
+    out += [('bell', d, 1.0), ('boom', d, .9), ('cheer', d + .05, .6)] + [('bell', t, .55) for t in beats_in(plan, s('ring'), every=2)[1:]]
+    b = s('town'); out += [('creak', b['t0'] + .05, .8), ('cheer', b['t0'] + .1, .8)] + [('thud', t, .5) for t in beats_in(plan, b)[2:]]
+    b = s('today'); out += [('chime', b['t0'] + .1, .25), ('click', said(plan, 'today', 'PHOTO', 1.6), .8)]
+    b = s('nose'); out += [('pop', b['t0'] + .42 * (b['t1'] - b['t0']), .8), ('creak', b['t1'] - .28, .7)]
+    h = s('again')['hit']; return out + [('creak', s('again')['t0'], .8), ('boom', h, .9), ('bell', h, .6), ('cheer', h, .8)]
+
+
+def sounds_moon(plan):
+    s = lambda n: shot(plan, n); per = plan['per']; d = plan['drop']; out = [('boom', s('hook')['hit'], .7), ('cheer', s('hook')['hit'], .6)]
+    b = s('land'); w = said(plan, 'land', 'PRESS', 2.4); out += [('boom', b['t0'] + .62, .9), ('click', w + .02, 1.0)]
+    b = s('silent'); out += [('blip', b['t0'] + 1.1, .10)]
+    w = said(plan, 'boots', 'STEPS', .9); out += [('thud', w + .25, .9), ('chime', said(plan, 'boots', 'FEEL', 2.2), .4)] + [('thud', t, .35) for t in beats_in(plan, s('boots')) if t > w + .4]
+    out += [('thud', t, .9) for t in beats_in(plan, s('jump'), every=4)] + [('tick', t, .55) for t in beats_in(plan, s('jump'))]
+    b = s('earth'); out += [('static', b['t0'] + .1, .22), ('static', b['t0'] + 1.6, .16)]
+    out += [('crack', d, 1.0), ('boom', d, 1.0), ('static', d, .5), ('crash', d + 2 * per, .5), ('cheer', d + 2 * per, .9)]
+    out += [('boom', t, .45) for t in beats_in(plan, s('world'))[::2]] + [('cheer', s('world')['t0'] + .1, .7)]
+    w = said(plan, 'prints', 'WAIT', 1.4); z = said(plan, 'prints', 'THOSE', 3.0); out += [('thud', w, .4)] + [('pop', z + .05 + .10 * i, .6) for i in range(3)]
+    h = s('again')['hit']; return out + [('boom', h, .8), ('cheer', h, .8), ('boing', h + .12, .7)]

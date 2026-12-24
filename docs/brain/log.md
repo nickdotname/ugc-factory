@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24: two more **history** films for what.if.town, still paused and not posted: `pisa` (the tower leans because of the bass, Hair of the Dog) and `moon` (the first moon landing was a rave, Suspended; an invented crew). Scripts rewritten so that each has a turn near the end and closes on its first picture. [[research/what-if-history]].
 - 2026-12-23: new style **history** for what.if.town (Dylan, on a toy-history reel: "what if town could post some stuff like this too"), paused, films made once: a vinyl-toy kit in Cycles, `troy` (the Trojan horse is a speaker) and `pyramid` staged, nine more written (five to pick from in the note). Both films drawn in full on 12-24 (branch history-out: troy.mp4, pyramid.mp4); not posted. The try workflow can `mend` a film whose part failed, and a film is held to 14 Mbit/s (133 MB was refused by GitHub). Research: [[what-if-history]]. Sounds knock, creak, clang, cheer in studio/sfx.py; page `history` in studio/cast.py (off).
 - 2026-12-23 (21:02, Dylan: "Yeah sure"): **song card live** on 1 in 3 posts of petri_dish, pixel_tests, illusions, tiny_code. With it: oddone's `end`/`both` credit moved off row 9 of its grid to the row over it, and a sandart title too wide for the screen breaks into two lines.
 - 2026-12-23 (21:05, Dylan: "one dylan" is too niche for general people): the odd-one-out titles say "one guy turns the wrong way" and "one guy is moonwalking". Niche pages never use our names in a title: a stranger has to get it at once.
