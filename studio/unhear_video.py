@@ -83,6 +83,8 @@ class Show:
         for j in range(8): k.add('pill' if 0 else 'rod', G.rod((hx - 1.5, hy + .14 + .27 * j, hz + 1.1), (hx + 1.5, hy + .14 + .27 * j, hz + 1.1), .15), wood, kind=3); k.add('rod', G.rod((hx - 1.4, hy + .27 + .27 * j, hz - 1.2), (hx - 1.4, hy + .27 + .27 * j, hz + 1.25), .15), wood, kind=3)
         k.add('box', G.T(hx, hy + 1.1, hz) @ G.Sc(2.9, 2.3, 2.1), wood, kind=3); k.add('prism', G.T(hx, hy + 2.15, hz) @ G.Sc(2.75, 1.75, 2.35) @ G.Ry(math.pi / 4), snow); k.add('box', G.T(hx + .85, hy + 3.2, hz - .2) @ G.Sc(.42, 1.2, .42), G.hexc('6a4a48')); k.add('box', G.T(hx + .85, hy + 3.84, hz - .2) @ G.Sc(.52, .14, .52), snow)
         k.add('box', G.T(hx - .15, hy + 1.32, hz + 1.22) @ G.Sc(1.62, 1.34, .16), G.hexc('5a3222')); k.add('flat', G.T(hx - .15, hy + 1.32, hz + 1.31) @ G.Sc(1.38, 1.12, 1), G.hexc('ffb257'), emit=2.4); k.add('box', G.T(hx - .15, hy + .66, hz + 1.42) @ G.Sc(1.8, .10, .42), snow); [k.add('box', G.T(hx - .15 + s * 1.12, hy + 1.32, hz + 1.24) @ G.Sc(.48, 1.3, .08), G.hexc('c8362c')) for s in (-1, 1)]
+        for j in range(3): k.add('rod', G.rod((hx - 1.25, hy + .16 + .27 * j, hz + 1.98), (hx + 1.05, hy + .16 + .27 * j, hz + 1.98), .14), wood, kind=3)      # the rail he leans over
+        k.add('box', G.T(hx - .1, hy + .90, hz + 1.98) @ G.Sc(2.4, .14, .36), snow)
         for j in range(9): x = hx - 1.7 + 3.4 * j / 8; k.add('dot', G.T(x, hy + 2.12 - .16 * math.sin(j / 8 * math.pi), hz + 1.42) @ G.Sc(.07), G.hexc(CURT[j]), emit=5)
         # the post: desk, tower
         k.add('box', G.T(-.35, .52, 1.05) @ G.Sc(1.5, .10, .62), wood, kind=3); [k.add('box', G.T(-.35 + a, .24, 1.05 + b) @ G.Sc(.09, .56, .09), wood) for a in (-.66, .66) for b in (-.22, .22)]
@@ -115,19 +117,19 @@ class Show:
         if c == 'post': return (1.5 - .5 * u, 1.35 - .1 * u, 7.0 - .7 * u), (-.35, 2.55, 0), 50, 5.8, .045
         if c in ('near', 'near2'): q = 1 if c == 'near2' else 0; return (.7 + .3 * q, 1.0, -1.7 + .3 * u + .1 * q), (-.38, 1.50 + .05 * q, 1.75), 42 - 3 * q, 3.3, .05
         if c == 'hut': return (3.0 - .3 * u, .95, 2.6 - .5 * u), (3.25, 3.15, -4), 56, 6., .03
-        if c == 'dance': return (0 + .8 * u, .85, 6.6 - 1.0 * u), (0, 2.1, 0), 52, 6.2, .05
-        if c == 'red': return (-2.4 + 1.2 * u, 1.0, 3.4), (-.9, 1.65, .4), 47, 3.2, .05
-        if c == 'turn': a = -.9 + 1.7 * u; return (6.0 * math.sin(a), 1.5 + .8 * u, 1. + 5.4 * math.cos(a)), (0, 1.7, 0), 50, 5.6, .05
-        if c == 'blue': return (2.5 - 1.2 * u, 1.0, 3.4), (.9, 1.65, .4), 47, 3.2, .05
+        if c == 'dance': return (.8 * u, .75, 7.6 - 1.0 * u), (0, 2.0, 1), 52, 5.2, .05
+        if c == 'red': return (-2.3 + 1.2 * u, 1.0, 5.2), (-.75, 1.72, 2.2), 47, 3.2, .05
+        if c == 'turn': a = -.9 + 1.7 * u; return (5.6 * math.sin(a), 1.3 + .8 * u, 2. + 5.2 * math.cos(a)), (0, 1.8, 1.6), 50, 5.4, .05
+        if c == 'blue': return (2.3 - 1.2 * u, 1.0, 5.2), (.75, 1.72, 2.2), 47, 3.2, .05
         if c == 'far': return (0, 2.0 + 3.2 * u, 9.5 + 3.5 * u), (0, 2.9, 0), 52, 10, .05
-        return (1.8 - .3 * u, 1.2 + .15 * u, 6.2 + .8 * u), (-.2, 2.4, 0), 50, 6, .045
+        return (1.8 - .3 * u, 1.2 + .15 * u, 7.6 + .8 * u), (-.1, 2.5, 1), 50, 6, .045
 
     def frame(self, i):
         import filmset as G, riders as C
         if self.G is None: sc = .4 if os.environ.get('CQ_TRICKS_SMALL') else .8; self.G = G.Stage((int(W * sc) // 2 * 2, int(H * sc) // 2 * 2), n=int(os.environ.get('CQ_TRICKS_N', 8)), out=(W, H)); self.set = self.build(); self.pts = self.stars()
         if self.lev is None: self.sound()
         t = i / FPS; s = next(x for x in self.shots if t < x['b'] - 1e-9 or x is self.shots[-1]); si = self.shots.index(s); lv = self.lev[:, min(self.n - 1, i)]; e = 5 * self.sec; inn = t >= e; beat = float(np.interp(t - e, self.beats, np.arange(len(self.beats)))) if inn else (t % self.sec) / self.sec * self.nb; loud = float(lv.mean())
-        sky = dict(top=G.hexc('070d30'), hor=G.hexc('2f4a8a'), low=G.hexc('2f4a8a'), sun=(.9, .5, -.4), suncol=(.5, .6, .9), sunr=.03, stars=1.0, key=np.array(G.hexc('a8c4ff')) * 1.15, key_dir=(.45, .72, .55), amb=np.array(G.hexc('4a6ad0')) * .75, amb2=np.array(G.hexc('28408a')) * .55, fog=.00032, sparkle=1., expo=1.22, cut=.85, reach=7., aur=[float(v) ** 1.2 for v in lv], aurc=[tuple(np.array(G.hexc(CURT[int(j * len(CURT) / BANDS)])) * .85) for j in range(BANDS)], aurw=.70, aurg=1.0 if s['cam'] != 'hut' else .35)
+        sky = dict(top=G.hexc('070d30'), hor=G.hexc('2f4a8a'), low=G.hexc('2f4a8a'), sun=(.9, .5, -.4), suncol=(.5, .6, .9), sunr=.03, stars=1.0, key=np.array(G.hexc('a8c4ff')) * 1.15, key_dir=(.45, .72, .55), amb=np.array(G.hexc('4a6ad0')) * .75, amb2=np.array(G.hexc('28408a')) * .55, fog=.00032, sparkle=1., expo=1.22, cut=.85, reach=7., aur=[max(.13, float(v) ** 1.2) for v in lv], aurc=[tuple(np.array(G.hexc(CURT[int(j * len(CURT) / BANDS)])) * .85) for j in range(BANDS)], aurw=.70, aurg=1.0 if s['cam'] != 'hut' else .35)
         glow_col = sum(np.array(c) * v for c, v in zip(sky['aurc'], lv)) / BANDS; sky['amb'] = np.array(sky['amb']) + glow_col * 1.5
         def film(q):
             tt = t + (q - .5) * .5 / FPS; k, g = G.Kit(), G.Kit(); bt = beat + (q - .5) * .5 / FPS / self.spb; hit = math.exp(-5 * (bt % 1)); A = k.add
@@ -138,28 +140,32 @@ class Show:
             [A('box', G.T(-.35 + (j - (BANDS - 1) / 2) * .098, .67 + .15 * v, 1.19) @ G.Sc(.066, .03 + .30 * v, .03), G.hexc(CURT[int(j * len(CURT) / BANDS)]), emit=.5 + 2.6 * v) for j, v in enumerate(lv)]; A('rod', G.rod((.12, 1.0, 1.0), (.36, 1.7, .9), .012), G.hexc('d8d8e0')); A('dot', G.T(.36, 1.7, .9) @ G.Sc(.045), G.hexc('ff4a3a'), emit=1 + 5 * loud)
             shiver = .012 * math.sin(tt * 47)
             if not inn:      # red at the desk with the earphones on, blue indoors
-                wake = s['cam'] == 'near2' or (s['cam'] == 'post' and si > 0); up = float(sm(0, .3, t - s['a'])) if wake else 0; lean = .16 - .20 * up; hd = C.person(k, G.T(-.38 + shiver, 0, 1.95), 'red', hip=.70 + .03 * up, lean=lean, hands=((-.36, 1.52, -.12), (.36, 1.52, -.12)) if not up else ((-.42 - .06 * math.sin(tt * 9), 1.62 + .1 * up, -.20), (.42, 1.62 + .1 * up, -.20)), look=.18 * math.sin(tt * 1.7) * (1 - up), nod=-.05 - .16 * up, tilt=.10 * math.sin(tt * 1.1) * (1 - up), mouth=.15 + .85 * up, blink=float(tt % 2.3 < .10 and not up), scarf=True); self.cans(k, hd, lv, G)
-                hx, hz, hy = 3.35, -3.55, float(self.ground(3.5, -4.4)) - .05; sing = s['cam'] == 'hut'; m = float(np.clip(self.E_at(tt % self.sec) * 1.4, 0, 1)) if sing else 0.; C.person(k, G.T(hx, hy + .10, hz) @ G.Ry(math.pi) @ G.Sc(1.0), 'blue', hip=.62, hands=((-.34, .95 + .10 * m, -.16), (.34, .95 + .10 * m, -.16)), mouth=m, nod=.05 - .22 * m, tilt=.12 * math.sin(bt * math.pi / 2), blink=float(m > .8), scarf=True, wrap=G.hexc('e8a23a'))
+                wake = s['cam'] == 'near2' or (s['cam'] == 'post' and si > 0); up = float(sm(0, .3, t - s['a'])) if wake else 0; lean = .16 - .20 * up; hd = C.person(k, G.T(-.38 + shiver, 0, 1.95), 'red', hip=.70 + .03 * up, lean=lean, hands=((-.36, 1.52, -.12), (.36, 1.52, -.12)) if not up else ((-.42 - .06 * math.sin(tt * 9), 1.62 + .1 * up, -.20), (.42, 1.62 + .1 * up, -.20)), look=.18 * math.sin(tt * 1.7) * (1 - up), nod=-.05 - .16 * up, tilt=.10 * math.sin(tt * 1.1) * (1 - up), mouth=.15 + .85 * up, scowl=.3 * (1 - up), blink=float(tt % 2.3 < .10 and not up), scarf=True); self.cans(k, hd, lv, G)
+                hx, hz, hy = 3.35, -2.78, float(self.ground(3.5, -4.4)) - .05; sing = s['cam'] == 'hut'; m = float(np.clip(self.E_at(tt % self.sec) * 1.4, 0, 1)) if sing else 0.; C.person(k, G.T(hx, hy + .22, hz) @ G.Ry(math.pi) @ G.Sc(1.0), 'blue', hip=.62, hands=((-.34, .95 + .10 * m, -.16), (.34, .95 + .10 * m, -.16)), mouth=m, nod=.05 - .22 * m, scowl=.3, tilt=.12 * math.sin(bt * math.pi / 2), blink=float(m > .8), scarf=True, wrap=G.hexc('e8a23a'))
                 if sing:
                     for j in range(9): v = (tt * .9 + j / 9) % 1; g.add('ball', G.T(hx + .1 * math.sin(j), hy + 1.62 + .7 * v, hz + .5 + 1.2 * v) @ G.Sc(.10 + .26 * v), (.8, .85, 1), emit=.16 * (1 - v) * (.3 + m))
             else:
                 bar = int(bt // 4) % 4; ph = bt * math.pi
-                for who, x, sg in (('red', -.92, 1), ('blue', .92, -1)):
-                    hop = abs(math.sin(ph)) * (.10 if bar != 3 else .30); dn = .10 * hit; w = math.sin(ph) * sg; arms = [((-.42, 1.55 + .25 * w, -.2), (.42, 1.55 - .25 * w, -.2)), ((-.45 + .15 * w, 1.75, -.05), (.45 + .15 * w, 1.75, -.05)), ((-.50, 1.05 + .2 * w, -.15 - .2 * w), (.50, 1.05 - .2 * w, -.15 + .2 * w)), ((-.40, 1.85, 0), (.40, 1.85, 0))][bar]; turn = (2 * math.pi * float(sm(2.0, 3.6, bt % 4))) if bar == 2 else 0; M = G.T(x + .12 * w, hop, .3) @ G.Ry(math.pi + sg * .25 + turn); C.person(k, M, who, hip=.74 - dn, twist=.35 * w, tilt=.14 * w, hands=arms, feet=((-.20, .10 * max(0, w), 0), (.20, .10 * max(0, -w), 0)), mouth=.7, nod=.12 * hit - .1, flap=.25 * hop / .1 * .3, scarf=True, blink=float((tt + x) % 2.1 < .1))
+                for who, x, sg in (('red', -.74, 1), ('blue', .74, -1)):
+                    hop = abs(math.sin(ph)) * (.10 if bar != 3 else .30); dn = .10 * hit; w = math.sin(ph) * sg; arms = [((-.42, 1.55 + .25 * w, -.2), (.42, 1.55 - .25 * w, -.2)), ((-.45 + .15 * w, 1.75, -.05), (.45 + .15 * w, 1.75, -.05)), ((-.50, 1.05 + .2 * w, -.15 - .2 * w), (.50, 1.05 - .2 * w, -.15 + .2 * w)), ((-.40, 1.85, 0), (.40, 1.85, 0))][bar]; turn = (2 * math.pi * float(sm(2.0, 3.6, bt % 4))) if bar == 2 else 0; M = G.T(x + .12 * w, hop, 2.2) @ G.Ry(math.pi + sg * .25 + turn); C.person(k, M, who, hip=.74 - dn, twist=.35 * w, tilt=.14 * w, hands=arms, feet=((-.20, .10 * max(0, w), 0), (.20, .10 * max(0, -w), 0)), mouth=.7, nod=.12 * hit - .1, flap=.25 * hop / .1 * .3, scarf=True, scowl=.35, blink=float((tt + x) % 2.1 < .1))
             # the snowman: nearer in every shot
-            P = [(1.7, -17.), (-1.5, -4.0), (1.55, -3.4), (1.25, -7.), (-1.7, .2), (2.35, -2.6), (-2.4, -1.2), (2.2, -.8), (2.3, -.3), (0, -1.1), (-2.05, 1.6)][si]
+            P = [(1.7, -17.), (-1.5, -4.0), (1.55, -3.4), (1.25, -7.), (-1.7, .2), (2.1, -1.9), (-2.2, -.2), (2.0, .3), (2.05, .9), (-1.95, 1.7), (0, 2.75)][si]
             if s['cam'] in ('near', 'near2'): P = {'near': (1.6, 9.5), 'near2': (.75, 3.9)}[s['cam']]
             self.snowman(k, G, *P, bt if inn else 0, hit if inn else 0, look=(0 if s['cam'] not in ('near', 'near2') else math.pi))
             rng = np.random.default_rng(9)      # snow
-            for j in range(230): x, y, z = rng.uniform(-7, 7), rng.uniform(0, 8), rng.uniform(-9, 6.5); y = (y - tt * (.55 + .35 * (j % 3))) % 8 - .2; x += .5 * math.sin(tt * .8 + j); k.add('dot', G.T(x, y, z) @ G.Sc(.016 + .009 * (j % 3)), (1, 1, 1), emit=.7)
+            ey_ = v3(*self.camera(s, tt)[0])
+            for j in range(230):
+                x, y, z = rng.uniform(-7, 7), rng.uniform(0, 8), rng.uniform(-9, 6.5); y = (y - tt * (.55 + .35 * (j % 3))) % 8 - .2; x += .5 * math.sin(tt * .8 + j)
+                if np.linalg.norm(v3(x, y, z) - ey_) > 1.9: k.add('dot', G.T(x, y, z) @ G.Sc(.016 + .009 * (j % 3)), (1, 1, 1), emit=.7)
             # the words, out of the stars
             if s['cam'] in ('hut',):
                 eye, at, fov, _f, _l = self.camera(s, tt); eye = v3(*eye); zf = G.nrm(v3(*at) - eye); xr = G.nrm(np.cross(zf, (0, 1, 0))); yu = np.cross(xr, zf); Ds = 30.; th = math.tan(math.radians(fov) / 2) * Ds; c0 = eye + zf * Ds + yu * th * .335; wdt = 2 * th * W / H * .84
                 for wi, Pt, rnd in self.pts:
-                    a = self.line[wi][1] - self.t0; v = float(np.clip((tt - s['a'] - a + .22) / .26, 0, 1)); v = 1 - (1 - v) ** 3; f = 1 + 1.2 * math.exp(-6 * max(0, tt - s['a'] - a)) * (v >= 1); spread = np.stack([rnd[:, 0] * th * .62, rnd[:, 1] * th * .5, rnd[:, 2] * 0], 1); tgt = np.c_[Pt * wdt, np.zeros(len(Pt))]; p = spread * (1 - v) + tgt * v; r0 = .050 + .055 * v
-                    for (px, py, _z), rr in zip(p, rnd[:, 2]): g.add('dot', G.T(c0 + xr * px + yu * py) @ G.Sc(r0 * (1 + .25 * rr)), (1., .90, .66) if v > .5 else (.8, .88, 1.), emit=(.5 + 2.0 * v) * f)
+                    a = self.line[wi][1] - self.t0; v = float(np.clip((tt - s['a'] - a + .22) / .26, 0, 1)); v = 1 - (1 - v) ** 3; f = 1 + 1.2 * math.exp(-6 * max(0, tt - s['a'] - a)) * (v >= 1); spread = np.stack([rnd[:, 0] * th * .62, rnd[:, 1] * th * .5, rnd[:, 2] * 0], 1); tgt = np.c_[Pt * wdt, np.zeros(len(Pt))]; p = spread * (1 - v) + tgt * v; r0 = .045 + .030 * v
+                    for (px, py, _z), rr in zip(p, rnd[:, 2]): g.add('dot', G.T(c0 + xr * px + yu * py) @ G.Sc(r0 * (1 + .25 * rr)), (1., .90, .66) if v > .5 else (.8, .88, 1.), emit=(.35 + .62 * v) * f)
             eye, at, fov, fo, lens = self.camera(s, tt); lights = [((3.35, 1.4, -2.7), tuple(5.5 * v for v in G.hexc('ffaa50'))), ((-.35, 1.1, .5), tuple(2.2 * glow_col + .05)), ((-.35, 1.2, 1.55), tuple(3.0 * glow_col + .05))]; b = .05 * hit if inn else 0
-            return dict(eye=eye, at=v3(*at) + v3(0, b, 0), fov=fov, focus=fo, lens=lens, dyn=k, glow=g, lights=lights, mid=(0, .8, 0) if s['cam'] != 'hut' else (3.2, .8, -2.5), roll=.02 * math.sin(tt * .7) + (.03 * math.sin(beat * math.pi / 2) if inn else 0))
+            lights += [((eye[0] * .5, 2.6, 4.4), tuple(2.6 * v for v in G.hexc('ffd8b8')))] if inn else [((2.6, 2.0, -.9), tuple(2.4 * v for v in G.hexc('ffd8b8')))]
+            return dict(eye=eye, at=v3(*at) + v3(0, b, 0), fov=fov, focus=fo, lens=lens * .7, dyn=k, glow=g, lights=lights, mid=(0, .8, 0) if s['cam'] != 'hut' else (3.2, .8, -2.5), roll=.02 * math.sin(tt * .7) + (.03 * math.sin(beat * math.pi / 2) if inn else 0))
         img = self.G.shoot(film, sky, [(self.set, None)], t=t); w, a, b = self.words(t); return self.page.letter(img, w, a if i else 99, b)
 
     def E_at(self, t): return float(self.lev[2:6, min(self.n - 1, int((2 * self.sec + t) * FPS))].max())
@@ -177,8 +183,8 @@ class Show:
 
 def report(S, y):
     from scipy import signal as sg
-    SR = 44100; ns = int(round(S.sec * SR)); q = [y[int(round(k * S.sec * SR)):][:ns - 400] for k in (0, 1, 3, 4)]; r = lambda v: float(np.sqrt((v ** 2).mean())); d = lambda a, b: round(20 * math.log10(r(a[600:-600] - b[600:-600]) / r(a) + 1e-9), 1); out = {'line': ' '.join(w for w, _ in S.line), 'LUFS, true peak': GB.SND.lufs(y), 'stems': S.source, 'tones Hz': [round(float(f), 1) for f in S.tones], 'bands Hz': [round(float(f)) for f in GB.edges(BANDS)]}
-    raw = [S.raw[int(round(k * S.sec * SR)):][:ns - 400] for k in (0, 1, 3, 4)]; out['whistles 2, 3, 4 against 1: difference dB before mastering, after'] = [(d(raw[0], x), d(q[0], z)) for x, z in zip(raw[1:], q[1:])]
+    SR = 44100; ns = int(round(S.sec * SR)); q = [y[k * ns:][:ns - 400] for k in (0, 1, 3, 4)]; r = lambda v: float(np.sqrt((v ** 2).mean())); d = lambda a, b: round(20 * math.log10(r(a[600:-600] - b[600:-600]) / r(a) + 1e-9), 1); out = {'line': ' '.join(w for w, _ in S.line), 'LUFS, true peak': GB.SND.lufs(y), 'stems': S.source, 'tones Hz': [round(float(f), 1) for f in S.tones], 'bands Hz': [round(float(f)) for f in GB.edges(BANDS)]}
+    raw = [S.raw[k * ns:][:ns - 400] for k in (0, 1, 3, 4)]; out['whistles 2, 3, 4 against 1: difference dB before mastering, after'] = [(d(raw[0], x), d(q[0], z)) for x, z in zip(raw[1:], q[1:])]
     w, v = S.whistles.mean(1), S.voc; F = np.abs(np.fft.rfft(w * np.hanning(len(w)))) ** 2; f = np.fft.rfftfreq(len(w), 1 / SR); near = np.zeros(len(f), bool)
     for x in S.tones: near |= np.abs(f - x) < 80
     out['share of the whistles\' energy within 80 Hz of the tones'] = round(float(F[near].sum() / F.sum()), 3); a, b = GB.bands(v, BANDS, 20.), GB.bands(w, BANDS, 20.); out['each band\'s loudness over time, whistles against the voice (correlation)'] = [round(float(np.corrcoef(p[::200], z[::200])[0, 1]), 2) for p, z in zip(S.E, np.array([np.abs(sg.hilbert(sg.sosfiltfilt(sg.butter(2, [x - 40, x + 40], 'band', fs=SR, output='sos'), w))) for x in S.tones]))]

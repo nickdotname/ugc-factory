@@ -11,7 +11,7 @@ def bend(a, c, l1, l2, out):
     a, c = v3(*a), v3(*c); d = c - a; L = min(np.linalg.norm(d), (l1 + l2) * .999); u = nrm(d); x = (l1 * l1 - l2 * l2 + L * L) / (2 * L); h = math.sqrt(max(0, l1 * l1 - x * x)); o = v3(*out); o = nrm(o - u * (o @ u)); return a + u * x + o * h, a + u * L
 
 
-def person(K, M, who, hip=.74, lean=0., twist=0., hands=None, feet=None, nod=0., look=0., tilt=0., mouth=0., blink=0., flap=0., scarf=False, wrap=None, sweat=0.):
+def person(K, M, who, hip=.74, lean=0., twist=0., hands=None, feet=None, nod=0., look=0., tilt=0., mouth=0., blink=0., flap=0., scarf=False, wrap=None, sweat=0., scowl=0.):
     """Feet round the origin, facing -z. hands, feet: (left, right) in body coordinates. lean > 0 is forward. flap: the hat's tip thrown back."""
     w = WHO[who]; A = lambda m, L, c, **k: K.add(m, M @ L, c, **k); P = lambda p: (M @ np.r_[p, 1.])[:3]; R = np.linalg.norm(M[:3, 0]); B = T(0, hip, 0) @ Rx(-lean) @ Ry(twist); shirt = wrap or w['shirt']
     def limb(a, b, c, r0, r1, col): K.add('rod', rod(P(a), P(b), r0 * R), col); K.add('rod', rod(P(b), P(c), r1 * R), col); [K.add('bead', T(P(q)) @ Sc(r * 1.03 * R), col) for q, r in ((a, r0), (b, (r0 + r1) / 2), (c, r1))]
@@ -22,7 +22,7 @@ def person(K, M, who, hip=.74, lean=0., twist=0., hands=None, feet=None, nod=0.,
     H = B @ T(0, .60, -.01) @ Rx(lean * .75 - nod) @ Ry(look) @ Rz(tilt) @ T(0, .30, 0); r = .335; A('ball', H @ Sc(r, r * .95, r * .97), SKIN, rim=.6, rough=.65)
     for s in (-1, 1):
         A('ball', H @ T(s * r * .37, r * .05, -r * .885) @ Sc(.046, .062 * (1 - .9 * blink) + .004, .035), INK, rough=.12); A('bead', H @ T(s * r * .37 + .014, r * .05 + .022, -r * .885 - .031) @ Sc(.013 * (1 - blink)), (1, 1, 1), emit=.6); A('ball', H @ T(s * r * .62, -r * .24, -r * .73) @ Sc(.062, .042, .03), CHEEK); A('ball', H @ T(s * r * .98, -.02, .02) @ Sc(.05, .075, .05), SKIN)
-        A('rod', H @ G.S.rod((s * r * .20, r * .27 + .02 * mouth, -r * .93), (s * r * .54, r * .27 - .015 + .04 * mouth, -r * .82), .015), hexc('3a2418'))
+        A('rod', H @ G.S.rod((s * r * .20, r * .30 + .03 * mouth - .035 * scowl, -r * .93), (s * r * .54, r * .30 - .03 + .02 * mouth + .035 * scowl, -r * .82), .015), hexc('3a2418'))
     A('ball', H @ T(0, -r * .14, -r * 1.0) @ Sc(.048, .042, .045), NOSE); A('ball', H @ T(0, -r * .46, -r * .845) @ Sc(.052 + .022 * mouth, .014 + .055 * mouth, .03), hexc('5a1c1c'))
     C = H @ Rx(.10 + flap * .55); K.add(w['mesh'], M @ C @ Sc(r * 1.06, r * 1.06 * (1 - .12 * flap), r * 1.06), w['hat'], rough=.9); A('rim', C @ T(0, r * .56, 0) @ Rx(math.pi / 2) @ Sc(r * .89, r * .89, r * .95), FUR, rough=1.)
     tip = v3(1.75 * .68 ** 1.25 * 1.35, .58 + 1.35 * math.sin(.60 * math.pi) - .55 * .45 ** 1.4 * 2, .12) if who == 'red' else v3(.26, 2.53, .10); A('ball', C @ T(tip * v3(1, 1 - .12 * flap, 1) * r * 1.06) @ Sc(r * .26), FUR if who == 'red' else hexc('ffd24a'), rough=1.)
@@ -52,7 +52,7 @@ def handcar(K, phase, roll_, speed=1., t=0., scared=0.):
     for j in range(7): y = .05 * math.sin(roll_ * .9 - j * .9) * (j + 1) / 5; A('box', D @ T(-1.37 - .085 * j, 1.98 + y, -.40 + y * .6) @ Sc(.10, .20 * (1 - .05 * j), .012), hexc('ffd24a') if j % 2 == 0 else red)
     heads = []
     for who, s, e in (('red', -1, ends[0]), ('blue', 1, ends[1])):      # each faces the lever
-        low = float(np.clip((1.36 - (e[1] - jolt)) / .27, -1, 1)); M = T(s * 1.17, .655 + jolt, 0) @ Ry(math.pi / 2 * (-1 if s < 0 else 1)) @ Sc(.92); ry = (np.linalg.inv(M) @ np.r_[e, 1.])[:3]; hip = .66 - .10 * low; heads.append(person(K, M, who, hip=hip, lean=.30 + .34 * low, hands=(ry + v3(-.24, 0, 0), ry + v3(.24, 0, 0)), feet=((-.17, 0, .10), (.17, 0, -.04)), nod=.10 - .22 * low, look=(-.35 if s < 0 else .35) * (1 + .5 * math.sin(t * 1.3 + s)), mouth=.35 + .45 * max(0, low) + .4 * scared, flap=-.0 + (.5 + .12 * math.sin(roll_ * .8 + s)) * (1 if s < 0 else -.75), sweat=t * .9 + s if speed > 1.1 else 0., blink=float((t * .43 + s * .3) % 1 < .035)))
+        low = float(np.clip((1.36 - (e[1] - jolt)) / .27, -1, 1)); M = T(s * 1.17, .655 + jolt, 0) @ Ry(math.pi / 2 * (-1 if s < 0 else 1)) @ Sc(.92); ry = (np.linalg.inv(M) @ np.r_[e, 1.])[:3]; hip = .66 - .10 * low; heads.append(person(K, M, who, hip=hip, lean=.30 + .34 * low, hands=(ry + v3(-.24, 0, 0), ry + v3(.24, 0, 0)), feet=((-.17, 0, .10), (.17, 0, -.04)), nod=.10 - .22 * low, look=(-.35 if s < 0 else .35) * (1 + .5 * math.sin(t * 1.3 + s)), mouth=.35 + .45 * max(0, low) + .4 * scared, flap=-.0 + (.5 + .12 * math.sin(roll_ * .8 + s)) * (1 if s < 0 else -.75), scowl=.8, sweat=t * .9 + s if speed > 1.1 else 0., blink=float((t * .43 + s * .3) % 1 < .035)))
     return heads
 
 

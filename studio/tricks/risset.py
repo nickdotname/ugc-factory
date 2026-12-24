@@ -39,12 +39,14 @@ def stab(y, at, length):
 
 
 def find(song_dir, song, t0):
-    """Two bars of steady drums with bass and chords over them, and eight bars from there for the harmony. Beat index or None."""
+    """A steady bar of drums, and ten bars from there with bass in most of them, for the harmony. Beat index or None."""
     import breakdown_video as BV
     bt = SND.bars(song); lv = BV.levels(song_dir); off = float(song.get('stems_start_sec') or 0); best = None
     for k in range(0, len(bt) - 41, 4):
-        if not all(BV.playing(lv, s, bt[k], bt[k + 8], off) for s in ('Drums', 'Bass')) or not all(BV.playing(lv, 'Bass', bt[k + 4 * j], bt[k + 4 * j + 4], off) for j in range(1, 10)): continue
-        g = np.diff(bt[k:k + 9]); sc = abs(bt[k] - t0) / 60 + 12 * float(np.std(g) / np.mean(g))
+        if not BV.playing(lv, 'Drums', bt[k], bt[k + 4], off): continue
+        on = sum(BV.playing(lv, 'Bass', bt[k + 4 * j], bt[k + 4 * j + 4], off) for j in range(10))
+        if on < 6: continue
+        g = np.diff(bt[k:k + 5]); sc = abs(bt[k] - t0) / 60 + 12 * float(np.std(g) / np.mean(g)) + .3 * (10 - on)
         if best is None or sc < best[0]: best = (sc, k)
     return None if best is None else best[1]
 
@@ -54,8 +56,8 @@ def make(parts, beats, clock, cuts, only=None, harmony=True):
     import breakdown_video as BV
     n = int(round(DUR * SR)); pad = SR; out = np.zeros((n + 2 * pad, 2)); H = hits(parts['Drums'], beats[:LOOP + 1], LOOP); log = []; bass = parts['Bass']; bass = bass * .8 + 2.0 * BV.overtones(bass.astype(np.float32)); oth = parts['Other']; spb = float(np.mean(np.diff(beats)))
     N = lambda y: y / (np.sqrt((SND.band(y, 'band', [200, 8000]) ** 2).mean()) + 1e-9)
-    dg = 1 / (np.sqrt((SND.band(parts['Drums'], 'band', [200, 8000]) ** 2).mean()) + 1e-9); bass, oth = N(bass) * .55, N(oth) * .60; nb = (len(beats) - 1) // 4
-    B = [stab(bass, beats[4 * j], min(.42, 1.0 * spb)) for j in range(nb)]; C = [stab(oth, beats[4 * j], min(.55, 1.4 * spb)) for j in range(nb)]
+    dg = 1 / (np.sqrt((SND.band(parts['Drums'], 'band', [200, 8000]) ** 2).mean()) + 1e-9); bass, oth = N(bass) * .55, N(oth) * .60; nb = (len(beats) - 1) // 4; lb = [float(np.sqrt((bass[int(beats[4 * j] * SR):int((beats[4 * j] + .4) * SR)] ** 2).mean())) for j in range(nb)]; use = [j for j in range(nb) if lb[j] > .35 * np.median(lb)]      # bars with a bass note on their first beat
+    B = [stab(bass, beats[4 * j], min(.42, 1.0 * spb)) for j in use]; C = [stab(oth, beats[4 * j], min(.55, 1.4 * spb)) for j in use]; nb = len(use)
     hp = sg.butter(2, 180, 'high', fs=SR, output='sos'); Hh = [(q, sg.sosfilt(hp, s, axis=0)) for q, s in H]
     def put(t, s, g, room):
         i = int(round((t - .006) * SR)); m = int(min(len(s), max(.03, room) * SR)); s = s[:m] * g
