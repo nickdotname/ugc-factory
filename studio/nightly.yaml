@@ -164,6 +164,11 @@ targets:
     per_night: 0              # 2026-12-23: with the lyric films, to their own page
     join: 20
     trial: true
+  - campaign: cq_band       # close__quarters, 2026-12-24 (studio/beachparty_video.py): a night beach festival in 3D, one film for one stretch of
+    style: beachparty         # Won't Be the Same Again. Hours of Cycles: .github/workflows/beach_try.yml renders it, the nightly cannot. Stays paused;
+    paused: true              # if Dylan likes the sample, the finished file is posted once by hand.
+    per_night: 1
+    trial: true
   - campaign: cq_band       # close__quarters, 2026-12-23 (studio/bandworlds_video.py): the two of them dancing in one take, they and the place
     style: bandworlds         # turned into oil paint, glass, thread, clay, paper, neon, a woodblock print, one a bar; the real footage on the drop.
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")

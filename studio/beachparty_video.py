@@ -31,7 +31,7 @@ def main():
     if not src or miss: print('not rendered: %d of %d pictures are missing (see .github/workflows/beach_try.yml)' % (len(miss), len(P))); sys.exit(3)
     import film, cv2; from concurrent.futures import ThreadPoolExecutor
     cv2.setNumThreads(1); film.finish(P[0], 0); tmp = out[:-4] + '.part.mp4'; q = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FPS), '-i', '-', '-ss', '%.4f' % T['t0'], '-t', '%.4f' % (T['n'] / FPS), '-i', os.path.join(song, 'master.ogg'), '-map', '0:v', '-map', '1:a', '-af', 'afade=t=in:d=0.01,afade=t=out:st=%.3f:d=0.03' % (T['n'] / FPS - .03),
-        '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
+        '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
     small = []
     with ThreadPoolExecutor(os.cpu_count() or 2) as ex:
         for a in range(0, len(P), 16):

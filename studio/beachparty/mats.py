@@ -49,7 +49,7 @@ def skin(big=False):
     m = Mat('hide' + ('_big' if big else '')); r = m.vec('rest'); c = m.objcol(); k = 1.0
     hsv = lambda col, h, s, v: m('ShaderNodeHueSaturation', Color=col, Hue=h, Saturation=s, Value=v).outputs[0]
     vor = m('ShaderNodeTexVoronoi', Vector=r, Scale=9.0 if not big else 13.0, Randomness=1.0).outputs['Distance']; y = m('ShaderNodeSeparateXYZ', Vector=r); back = m.mul(m.step(m.math('MULTIPLY', y.outputs[1], -1.0), -.08, .22), m.step(y.outputs[2], .25, .7)); spots = m.mul(m.math('SUBTRACT', 1.0, m.step(vor, .20, .27)), back)
-    base = m.mix(m.mul(m.noise(r, 5, 4), .5), c, hsv(c, .53, 1.1, .62)); base = m.mix(m.mul(spots, .75), base, hsv(c, .46, .75, 1.7)); base = m.mix(m.attr('m1'), base, m.mix(.62, hsv(c, .47, .8, 1.5), lin('#ffe9cf'))); base = m.mix(m.mul(m.attr('m2'), .55), base, lin('#ff5a66'))
+    base = m.mix(m.mul(m.noise(r, 5, 4), .5), c, hsv(c, .53, 1.1, .62)); base = m.mix(m.mul(spots, .75), base, hsv(c, .46, .75, 1.7)); rib = m.step(m.math('SINE', m.mul(y.outputs[2], 62.0)), -.75, -.15); pale = m.mix(.40, hsv(c, .45, .8, 1.6), lin('#ffd9b0')) if not big else m.mix(.80, c, lin('#ffa765')); base = m.mix(m.attr('m1'), base, m.mix(rib, m.mix(.45, pale, c), pale)); base = m.mix(m.mul(m.attr('m2'), .55), base, lin('#ff5a66'))
     if big: warts = m.noise(r, 26, 6, .65); pores = m('ShaderNodeTexVoronoi', Vector=r, Scale=60.0).outputs['Distance']; base = m.mix(m.mul(m.step(m.noise(r, 7, 6, .7), .52, .68), .7), base, lin('#2f5b3a')); m.set(Normal=m.bump(m.add(m.mul(warts, 1.4), m.mul(pores, .5)), .42, .30), Roughness=m.add(m.mul(warts, .5), .12), Coat_Weight=.35, Coat_Roughness=.25)
     else: m.set(Normal=m.bump(m.noise(r, 38, 3), .10, .01), Roughness=.50, Sheen_Weight=.35, Sheen_Roughness=.4, Coat_Weight=.12, Coat_Roughness=.3)
     return m.set(Base_Color=base)
@@ -93,7 +93,7 @@ def water():
     """m1: metres from the shore (+ out to sea), m2: churned water. Foam lines run in; what stirs the water makes it glow."""
     m = Mat('water'); p = m.pos(); mp = m('ShaderNodeCombineXYZ', X=m.value('dx', 0), Y=m.value('dy', 0), Z=m.value('dz', 0)); q = m('ShaderNodeVectorMath', dict(operation='ADD'), i0=p, i1=mp.outputs[0]).outputs[0]
     rip = m.add(m.noise(q, 1.1, 4, .55), m.mul(m.noise(q, 5.5, 3), .22)); sd = m.attr('m1'); n = m.noise(q, 1.6, 4, .6); n2 = m.noise(q, 7.0, 3, .65)
-    line = m.math('PINGPONG', m.add(m.add(sd, m.mul(n, 2.6)), m.value('run', 0.0)), 1.7); band = m.mul(m.math('SUBTRACT', 1.0, m.step(line, .06, .38)), m.math('SUBTRACT', 1.0, m.step(sd, 2.0, 6.5))); foam = m.math('MAXIMUM', band, m.attr('m2')); foam = m.mul(foam, m.step(n2, .36, .58)); fc = m.math('MINIMUM', foam, 1.0)
+    line = m.math('PINGPONG', m.add(m.add(sd, m.mul(n, 2.6)), m.value('run', 0.0)), 1.7); band = m.mul(m.math('SUBTRACT', 1.0, m.step(line, .06, .38)), m.math('SUBTRACT', 1.0, m.step(sd, 2.0, 6.5))); foam = m.math('MAXIMUM', band, m.attr('m2')); foam = m.mul(foam, m.step(m.add(m.mul(n2, .6), m.mul(m.noise(q, 1.9, 5, .7, 1.2), .55)), m.math('SUBTRACT', .74, m.mul(foam, .22)), m.math('SUBTRACT', .82, m.mul(foam, .18)))); fc = m.math('MINIMUM', foam, 1.0)
     m.set(Base_Color=m.mix(fc, lin('#04161f'), lin('#bfe6ea')), Roughness=m.add(m.mul(fc, .5), .055), IOR=1.33, Specular_IOR_Level=.75, Normal=m.bump(rip, .55, .16), Emission_Color=lin('#19c7ff'), Emission_Strength=m.mul(m.math('POWER', fc, 1.3), m.value('bio', .5))); return m
 
 

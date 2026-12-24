@@ -202,12 +202,12 @@ class World:
         elif kind == 'SPOT': l.shadow_soft_size = size; l.spot_size = math.radians(angle); l.spot_blend = .6
         elif kind == 'SUN': l.angle = size
         else: l.shadow_soft_size = size
-        o = bpy.data.objects.new('l', l); self.col.objects.link(o); o.visible_glossy = kind not in ('AREA', 'POINT'); o.rotation_mode = 'QUATERNION'; self.aim(o, loc, at); return o
+        o = bpy.data.objects.new('l', l); self.col.objects.link(o); o.visible_glossy = kind == 'SUN'; o.rotation_mode = 'QUATERNION'; self.aim(o, loc, at); return o
     def aim(self, o, loc, at): o.location = loc; o.rotation_quaternion = (Vector(at) - Vector(loc)).to_track_quat('-Z', 'Y')
 
     def lights(self):
         self.sun = self.lamp('SUN', .55, .05, '#86a4ff', (-120, 420, 260), (0, 0, 0)); self.spots = [self.lamp('SPOT', 0, .35, PAL[k], (x, .0, 6.1), (x, -10, 0), 62) for k, x in enumerate((-4.6, -1.6, 1.6, 4.6))]; self.deck = self.lamp('AREA', 260, 1.6, '#ffd2a0', (0, -2.6, 5.2), (0, 1.9, 2.9)); self.back = self.lamp('AREA', 700, 3.0, '#5b7bff', (0, 6.5, 6.2), (0, 0, 2)); self.key = self.lamp('AREA', 0, 1.0, '#ffd9b0'); self.rim = self.lamp('AREA', 0, 1.0, '#59b8ff')
-        self.up = [self.lamp('SPOT', 0, 1.0, c, (x, 14.5, .8), (0, 27, 13.5), 80) for x, c in ((-14, '#ff4fa8'), (14, '#22c8ff'))]; self.gkey = self.lamp('SPOT', 0, 2.0, '#ffd6a0', (0, 3, 9), (0, 27, 14), 70); self.tl = self.lamp('POINT', 0, .25, '#ffb45a'); self.huts = self.lamp('AREA', 500, 5, '#ff9c4a', (0, -34.5, 3.8), (0, -26, 0)); self.boom = [self.lamp('POINT', 0, 2.5, FIRE[0]) for _ in range(5)]
+        self.up = [self.lamp('SPOT', 0, 1.0, c, (x, 14.5, .8), (0, 27, 13.5), 80) for x, c in ((-14, '#ff4fa8'), (14, '#22c8ff'))]; self.gkey = self.lamp('SPOT', 0, 2.0, '#ffd6a0', (0, 3, 9), (0, 27, 14), 70); self.tl = self.lamp('POINT', 0, .25, '#ffb45a'); self.wash = self.lamp('AREA', 0, 14, '#a58cff', (0, -14, 12), (0, -14, 0)); self.huts = self.lamp('AREA', 500, 5, '#ff9c4a', (0, -34.5, 3.8), (0, -26, 0)); self.boom = [self.lamp('POINT', 0, 2.5, FIRE[0]) for _ in range(5)]
 
     # ------------------------------------------------------------ fireworks and water in the air
     def fire(self):
@@ -258,7 +258,7 @@ class World:
         gz, q, aw = plan.giant(b); self.repose(self.gb, self.gm, q); self.giant.location = (*plan.GIANT, gz); self.giant.hide_render = b < 24; bpy.context.view_layer.update(); self.giant['lit'] = (.10 + .30 * dip(b)) if b < 32 else 1.0
         if not hasattr(self, 'runoff'): Z = self.gb.rest; me = self.gb.mats; self.runoff = np.random.default_rng(2).choice(np.where((Z[:, 2] > .42))[0], 900)
         P, N, U = self.gb.skin([plan.SEAT], [PI / 2], {**beast.REST, **q}, -.004); G = np.array(self.giant.matrix_world); seat = G[:3, :3] @ P[0] + G[:3, 3]
-        w, hd, p, on = plan.small(b); w = np.array(w, float); big = {'surf': 1.2, 'face': 1.15, 'decks': 1.7, 'rise': 3.0, 'sea': 3.0, 'trio': 2.6, 'rock': 1.35}.get(n, 1.0)
+        w, hd, p, on = plan.small(b); w = np.array(w, float); big = 1 + 1.2 * smooth(b, 41, 43.8) if n == 'crown' else {'surf': 1.2, 'face': 1.15, 'decks': 1.7, 'rise': 3.0, 'sea': 3.0, 'trio': 2.6, 'rock': 1.35}.get(n, 1.0)
         if on == 'head': w = seat + w
         elif on == 'ground': w[2] += float(land(np.array(w[0]), np.array(w[1])))
         elif on == 'air' and b < 16: w[2] += float(land(np.array(w[0]), np.array(w[1])))
@@ -286,9 +286,10 @@ class World:
             else: d = Vector((k * .115 + sweep, -1, .035 + .11 * math.sin(PI * b / 4 + g))); s0 = Vector((x0 * .98, .1, 5.2))
             self.rod(s0, s0 + d.normalized() * L, .013, 'haze', ob=o); o.color = (*hue(g * 3 + 1 + bar), (1.5 + 3.6 * D) * (1 if b >= 4 or n != 'rock' else .6))
         for j, l in enumerate(self.spots): c = hue(j + bar); l.data.color = c; l.data.energy = 5200 * pow_ * (.55 + .45 * (D if j % 2 else O)); self.aim(l, l.location, (l.location.x * 1.4 + 4 * s2, -13 + 4 * math.sin(PI * b / 4 + j), .8))
+        self.wash.data.energy = (3900 if n not in ('best',) else 8500) * (.8 + .3 * O); self.wash.data.color = [.62 * x + .38 for x in hue(bar)]
         for k, o in self.bulb: o.color[3] = 6 + 4 * (.5 + .5 * math.sin(k * .9 - PI * b))
         for o, x, y, h in self.lantern: o.location = (x + .5 * math.sin(2 * PI * b / 32 + h), y, .25 + .08 * math.sin(2 * PI * b / 8 + h))
-        for o, x, y, k in self.balls: t = (b / 4 + k * .27) % 1; o.location = (x + 3.0 * math.sin(2 * PI * (b / 16 + k * .3)), y + 2 * math.sin(2 * PI * b / 32 + k), 2.35 + 2.7 * 4 * t * (1 - t)); o.rotation_euler = (b * .5, b * .3 + k, 0); o.hide_render = n in ('face', 'floor', 'decks', 'crown')
+        for o, x, y, k in self.balls: t = (b / 4 + k * .27) % 1; o.location = (x + 3.0 * math.sin(2 * PI * (b / 16 + k * .3)), y + 2 * math.sin(2 * PI * b / 32 + k), 2.35 + 2.7 * 4 * t * (1 - t)); o.rotation_euler = (b * .5, b * .3 + k, 0); o.hide_render = n in ('face', 'floor', 'decks', 'crown', 'rise', 'trio')
         gx, gy = plan.HOME[0], plan.HOME[1] + 1.15; h0 = float(land(np.array(gx), np.array(gy))); sq = .42 * math.sin(PI * (b - 13)) * .55 if 13 < b < 14 else (.62 * math.sin(PI * min(1, (b - 14))) if 14 < b < 14.6 else 0); sq = min(.55, max(0, sq)); bb = max(0, b - 14.6); jmp = .8 * abs(math.sin(PI * bb * .9)) * math.exp(-.5 * bb) if b > 14.6 else 0; self.hero_ball.location = (gx, gy, h0 + .56 * (1 - sq) + jmp); self.hero_ball.scale = (.56 * (1 + sq * .45), .56 * (1 + sq * .45), .56 * (1 - sq)); self.hero_ball.rotation_euler = (.5, .35, 0); self.hero_ball.hide_render = n not in ('ball', 'backs')
         if n == 'backs': self.hero_ball.location = (gx + 1.55, gy - .35, h0 + .56)
         for p_ in self.extra:
@@ -316,7 +317,7 @@ class World:
         if n == 'decks': self.tl.data.energy = 130; self.tl.location = w + Vector((0, -1.3, .6))
         if n in ('rise', 'sea', 'trio'): self.tl.data.energy = 260; self.tl.location = w + Vector((0, -3.0, 3.0))
         self.deck.data.energy = {'decks': 300, 'trio': 330}.get(n, 180); self.back.data.energy = 900 if n in ('best', 'open') else 600; g = r * (1 if n in ('rise', 'crown', 'sea', 'trio', 'best') else .5)
-        for l in self.up: l.data.energy = 62000 * g * (.7 + .3 * D)
+        for l in self.up: l.data.energy = 40000 * g * (.6 if n == 'trio' else 1) * (.7 + .3 * D)
         self.gkey.data.energy = 100000 * g * (.8 + .2 * O) if b >= 32 else (5200 if n == 'rock' else 0); self.aim(self.gkey, (0, 3, 9) if b >= 32 else (-7, 8, 6), (0, 24, 15) if b >= 32 else (0, 24, 3))
 
     # ------------------------------------------------------------ rendering
