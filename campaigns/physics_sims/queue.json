@@ -42,9 +42,9 @@
         {
           "account": "physics_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-bdebb027-a80d-427f-a1e5-985ef7939c5d",
           "last_error": null,
           "scheduled_for": "2026-12-25T19:45:00-05:00"
         }
@@ -53,7 +53,7 @@
         "instagram": "every bounce is a hit from the song. no hand-timing\n[ball escape] [rotating rings] [bouncing ball] [physics simulation]\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball\n\nSuspended is out now. link in bio to stream it"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
