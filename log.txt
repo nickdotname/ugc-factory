@@ -1,4 +1,20 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+hifi: fixation 105.7-111.4 s separated, -20.1 dB left over
+fixation 107.72 CLEAN | I can't go outside to be free
+   5 bands |  | [415, 494, 988, 1976, 3951]
+   6 bands | Thanks for watching! | [415, 494, 880, 1661, 3322, 3951]
+   7 bands | Thanks for watching! | [415, 440, 831, 988, 1976, 3322, 3951]
+   8 bands |  | [415, 440, 494, 988, 1661, 1976, 3520, 3951]
+   10 bands |  | [415, 247, 494, 831, 988, 1661, 1976, 3322, 3951, 3520]
+   12 bands | I hope you enjoyed this video, and I will see you in the next video. | [415, 247, 440, 494, 831, 988, 1661, 1976, 3322, 3520, 3951, 1760]
 Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/asr.py", line 2, in <module>
-    import garble as G, numpy as np, hifi, soundfile as sf
-ModuleNotFoundError: No module named 'garble'
+  File "/home/runner/work/ugc-factory/ugc-factory/asr.py", line 11, in <module>
+    for n in (5,6,7,8,10,12,16): g,E,f=G.garble(v,n,pcs); print('  ',n,'bands |',hear(g),'|',[round(x) for x in f],flush=True)
+                                       ^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/tricks/garble.py", line 39, in garble
+    E = bands(v, n, smooth); f = tones(n, pcs); t = np.arange(len(v)) / SR; tilt = np.sqrt(edges(n)[1:] / edges(n)[1]) ** .35; y = sum(g * e * np.sin(2 * np.pi * q * t + k * 2.4) for k, (g, e, q) in enumerate(zip(tilt, E, f))); return y, E, f
+                                 ^^^^^^^^^^^^^
+  File "/home/runner/work/ugc-factory/ugc-factory/studio/tricks/garble.py", line 28, in tones
+    for m in mid: q = [f for f in notes if f not in out]; out.append(min(q, key=lambda f: abs(math.log(f / m))))
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() arg is an empty sequence
