@@ -87,22 +87,49 @@ def phrase_rows(W, end):
     rows[-1]['t1'] = round(end, 3); return rows
 
 
+def open_(path, text):
+    with open(path, 'w', encoding='utf-8') as f: f.write(text)
+
+
 PARTS = int(os.environ.get('CQ_PARTS', 4))      # more, smaller parts need less room: a frame waiting to be encoded is about 8 MB on disk
 
 
 def draw_part(sp, k, tmp):
-    """Part k of PARTS of the picture, every frame counted. 2026-12-24: the renderer lost the last 211 frames of day 3 and tore three others,
-    and said nothing; so each part is checked (all its frames there, no frame torn black at the bottom) and drawn again when it is not whole."""
-    F = round(sp['dur'] * 30); f0, f1 = F * k // PARTS, F * (k + 1) // PARTS; raw, out, sj = (os.path.join(tmp, 'p%d.%s' % (k, e)) for e in ('raw.mp4', 'mp4', 'json'))
-    json.dump(dict(sp, out=raw, span=(f1 - f0) / 30, **{'from': f0 / 30}), open(sj, 'w'), ensure_ascii=False); why = ''
-    for go in range(3):
-        rr = subprocess.run([sys.executable, BUILD, sj], env=PT.chrome_env(), capture_output=True, text=True)
-        if not os.path.exists(raw): why = 'nothing drawn: ' + rr.stdout[-1500:] + rr.stderr[-1500:]; print(why, flush=True); continue
+    """Part k of PARTS of the picture, every frame counted. 2026-12-24: the renderer tore three frames of day 3 and said nothing; so
+    each stretch is checked (all its frames there, no frame torn black at the bottom)."""
+    F = round(sp['dur'] * 30); return stretch(sp, F * k // PARTS, F * (k + 1) // PARTS, tmp)
+
+
+def stretch(sp, f0, f1, tmp, again=2):
+    """Frames f0 to f1 as a video. The runner tore the same three frames at every try, and another cut did not: so what is not whole is drawn
+    again as two halves, not once more."""
+    raw, out, sj = (os.path.join(tmp, 'f%d-%d.%s' % (f0, f1, e)) for e in ('raw.mp4', 'mp4', 'json'))
+    open_(sj, json.dumps(dict(sp, out=raw, span=(f1 - f0) / 30, **{'from': f0 / 30}), ensure_ascii=False))
+    rr = subprocess.run([sys.executable, BUILD, sj], env=PT.chrome_env(), capture_output=True, text=True); why = 'nothing drawn: ' + rr.stdout[-900:] + rr.stderr[-900:]
+    if os.path.exists(raw):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-frames:v', str(f1 - f0), '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', out], check=True)
-        why = faults(out, f1 - f0); print('part %d/%d, frames %d-%d, try %d: %s' % (k + 1, PARTS, f0, f1, go + 1, why or 'whole'), flush=True)
-        if not why: return out
-        os.remove(raw)
-    sys.exit('part %d could not be drawn whole: %s' % (k + 1, why))
+        os.remove(raw); why = faults(out, f1 - f0)
+    print('frames %d-%d: %s' % (f0, f1, why or 'whole'), flush=True)
+    if not why: return out
+    if not again: sys.exit('frames %d-%d could not be drawn whole' % (f0, f1))
+    m = (f0 + f1) // 2; return join([stretch(sp, f0, m, tmp, again - 1), stretch(sp, m, f1, tmp, again - 1)], out)
+
+
+def join(ps, out):
+    lst = out + '.txt'; open_(lst, ''.join("file '%s'\n" % p for p in ps)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out], check=True); return out
+
+
+def lead_in(song_dir, song0, dur, tmp, beats):
+    """(the song, its stems, where in them the episode starts). When the band's line comes sooner in the song than in the episode, song0 is
+    below zero: the missing seconds are taken from later in the song, cut so that the beat goes on through the join. 2026-12-24: without this
+    ffmpeg started the song at once, seven seconds early, and the episode lost its last seven."""
+    files = dict(master=PT.master_of(song_dir), **(VO.stems_of(song_dir) or {}))
+    if song0 >= 0: return files.pop('master'), files or None, song0
+    need = -song0; at = next(b - beats[0] for k, b in enumerate(beats) if k % 16 == 0 and b - beats[0] > need + .1); got = {}
+    for k, f in files.items():
+        y, sr = sf.read(f, always_2d=True); q = int(.012 * sr); a = y[int(round((at - need) * sr)) - q:int(round(at * sr))].copy(); b = y[:int((dur + song0 + 1) * sr)].copy()      # a runs q samples ahead of the start and is cut there
+        a = a[q:]; r = np.linspace(0, 1, q)[:, None]; a[-q:] *= 1 - r; b[:q] *= r; got[k] = os.path.join(tmp, 'lead_%s.wav' % k); sf.write(got[k], np.concatenate([a, b]), sr)
+    return got.pop('master'), got or None, 0.0
 
 
 def faults(path, want):
@@ -143,7 +170,8 @@ def main():
             if 'count' in x: count.append([round(when(x['count']), 3), n])
             if 'vote' in x: votes[x['vote']] = round(t + .1, 3)
             t = end
-    song = PT.song_of(song_dir); dur = round(t, 3); beats = [round(b - song0, 3) for b in song['beat_times'] if -4 <= b - song0 < dur + 1]
+    song = PT.song_of(song_dir); dur = round(t, 3); beats = [round(b - song0, 3) for b in song['beat_times'] if -4 <= b - song0 < dur + 1]; step = np.median(np.diff(song['beat_times'][:32]))
+    while beats and beats[0] > 0: beats.insert(0, round(beats[0] - step, 3))          # the lead-in has beats too
     import segno
     qr = [''.join('1' if c else '0' for c in r) for r in segno.make('https://closequarters.vip', error='m', micro=False).matrix]
     sp = dict(beats=beats, shots=shots, sung=sung, sungEnd=send, hit=hit or 0, dur=dur, title=song['title'], seed=7, qr=qr, credit='\u266a %s / close quarters' % song['title'].lower(),
@@ -158,15 +186,18 @@ def main():
         return
     if '--part' in sys.argv: shutil.copy(draw_part(sp, int(arg('--part')), tmp), out); shutil.rmtree(tmp, ignore_errors=True); return          # 0..PARTS-1: only the picture of that part
     ps = [os.path.join(os.path.abspath(arg('--join')), 'part%d.mp4' % k) for k in range(PARTS)] if '--join' in sys.argv else [draw_part(sp, k, tmp) for k in range(PARTS)]
-    lst = os.path.join(tmp, 'l.txt'); open(lst, 'w').write(''.join("file '%s'\n" % p for p in ps)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid], check=True)
+    join(ps, vid)
     why = faults(vid, round(dur * 30))
     if why: sys.exit('the joined picture is not whole: ' + why)
     clip, mix = os.path.join(tmp, 's.wav'), os.path.join(tmp, 'm.m4a')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % song0, '-t', '%.3f' % dur, '-i', PT.master_of(song_dir), '-af', 'afade=t=out:st=%.2f:d=0.7' % (dur - .7), clip], check=True)
+    master, stems, start = lead_in(song_dir, song0, dur, tmp, song['beat_times'])
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % start, '-t', '%.3f' % dur, '-i', master, '-af', 'afade=t=out:st=%.2f:d=0.7' % (dur - .7), clip], check=True)
     talk = [(0.0, hit - .12), (send, dur)] if hit else [(0.0, dur)]
-    r = subprocess.run(VO.mix_cmd(clip, wavs, mix, -15.0, VO.stems_of(song_dir), song0, mute=talk, duck=talk), capture_output=True, text=True)
+    r = subprocess.run(VO.mix_cmd(clip, wavs, mix, -15.0, stems, start, mute=talk, duck=talk), capture_output=True, text=True)
     if r.returncode: sys.exit('mix failed: ' + r.stderr[-600:])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+    why = faults(out, round(dur * 30))          # -shortest cuts the picture to a sound that is too short
+    if why: os.remove(out); sys.exit('the finished episode is not whole: ' + why)
     json.dump(dict(knobs=dict(day=day), plan=dict(t0=round(song0, 3), t1=round(song0 + dur, 3), n=n)), open(out[:-4] + '.json', 'w')); shutil.rmtree(tmp, ignore_errors=True); print('done', out)
 
 
