@@ -1,0 +1,1 @@
+{"knobs": {"toy": "horse", "way": "left", "place": "nursery"}, "menu": {"toy": ["horse", "dancer", "elephant", "birds"], "way": ["right", "left"], "place": ["nursery"]}, "weights": {}, "own_credit": true, "plan": {"t0": 66.2694, "land": 7.87, "truth": "left", "turn_beats": 8, "caption": "the same shadow for both ways", "lift": 0.7}}

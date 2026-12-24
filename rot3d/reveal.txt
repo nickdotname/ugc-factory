@@ -1,0 +1,9 @@
+blender: total 856 s for 121
+0 / 472
+90 / 472
+180 / 472
+270 / 472
+360 / 472
+450 / 472
+done out/reveal.mp4 {'toy': 'horse', 'way': 'left', 'place': 'nursery'}
+wall 937s cores 4 Model name:                              AMD EPYC 9V45 96-Core Processor
