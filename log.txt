@@ -1,0 +1,10 @@
+ok poppies (1296, 1800, 3) {'page': 'https://commons.wikimedia.org/wiki/File:Claude_Monet_037.jpg', 'licence': 'Public domain', 'full': [2536, 1826], 'credit': 'The Yorck Project (2002)       10.000 Meisterwerke der Malerei (DVD-ROM), distributed by DIRECTMEDIA Publishing GmbH.  ISBN:  3936122202. '}
+plate morning_white (960, 1620, 3)
+plate studio_white (960, 1620, 3)
+plate pearl (2880, 1620, 3)
+plate nightwatch (2880, 1620, 3)
+plate bedroom (2880, 1620, 3)
+
+real	37m28.607s
+user	148m2.546s
+sys	0m12.796s
