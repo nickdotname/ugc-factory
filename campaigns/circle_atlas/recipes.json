@@ -2330,6 +2330,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s01-s02_reveal_290756.mp4",
+   "song": "talk",
+   "section": "s01-s02",
+   "style": "reveal",
+   "seed": 290756,
+   "window": [
+    23.4,
+    68.23
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "country": "Panama",
+    "palette": "night",
+    "finish": "flood",
+    "length": "mid",
+    "opener": "typed",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.89,
+    "bass": 0.76,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "series": 52,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
@@ -2517,9 +2554,7 @@
    ],
    "credit": [
     "persistent",
-    "end",
-    "both",
-    "none"
+    "both"
    ],
    "audio": [
     "vocals",
@@ -2788,9 +2823,7 @@
    },
    "credit": {
     "persistent": 2.0,
-    "end": 2.0,
-    "both": 2.0,
-    "none": 1.0
+    "both": 2.0
    },
    "length": {
     "long": 2.0,
