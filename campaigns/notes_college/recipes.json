@@ -2617,6 +2617,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s06_edit_college_323126.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "edit_college",
+   "seed": 323126,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "my essay, due 11:59",
+    "page": "college",
+    "t0": 109.2784,
+    "t1": 124.67840000000001,
+    "hit": 11.538,
+    "trial": true
+   },
+   "knobs": {
+    "script": "college3",
+    "look": "lilac",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple bright",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
