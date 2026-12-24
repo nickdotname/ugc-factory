@@ -1,0 +1,38 @@
+# The film `evolution` in four parts, joined; the result goes to the branch evolution-out. Runs only on pushes to evolution-try.
+name: evolution-try
+on: {push: {branches: [evolution-try]}}
+permissions: {contents: write}
+concurrency: evolution-try
+env: {CQ_WINDOW: "31.45,58", SONG: studio/songs/myth-of-sisyphus}
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: true, max-parallel: 4, matrix: {k: [0, 1, 2, 3]}}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa pyyaml
+          k=${{ matrix.k }}; time CQ_WORLD=.6667 python -u studio/evolution_video.py $SONG 5 p$k.mkv --part $((k*172)),$((k*172+172))
+      - uses: actions/upload-artifact@v4
+        with: {name: "p${{ matrix.k }}", path: "p*.mkv", retention-days: 1}
+  join:
+    needs: part
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {merge-multiple: true}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa pyyaml
+          mkdir o; python studio/evolution_video.py $SONG 5 o/sample.mp4 --join p0.mkv,p1.mkv,p2.mkv,p3.mkv; ls -la o
+          cd o; git init -q -b evolution-out; git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"; git add -A; git commit -qm "evolution sample"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" evolution-out
