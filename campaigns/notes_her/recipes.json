@@ -3017,6 +3017,82 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_sign_her_954816.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "sign_her",
+   "seed": 954816,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "caption": "came in for, eggs",
+    "sting": "left with, 3 candles, a plant, no eggs",
+    "scene": "aisle",
+    "page": "her",
+    "t0": 37.21,
+    "t1": 45.9407,
+    "hit": 2.3333333333333335,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "her3",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_sign_her_751644.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "sign_her",
+   "seed": 751644,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "caption": "flowers",
+    "sting": "who got me these, me, i acted surprised",
+    "scene": "aisle",
+    "page": "her",
+    "t0": 39.8135,
+    "t1": 48.254,
+    "hit": 2.1333333333333333,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "her5",
+    "hue": "white",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
