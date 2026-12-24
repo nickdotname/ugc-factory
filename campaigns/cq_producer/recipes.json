@@ -24384,6 +24384,92 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s01_sides_479437.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "sides",
+   "seed": 479437,
+   "window": [
+    18.63,
+    24.78
+   ],
+   "plan": {
+    "caption": "Suspended: pick a side.",
+    "window": [
+     107.74,
+     132.36
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      46
+     ],
+     [
+      "left",
+      46,
+      185
+     ],
+     [
+      "right",
+      185,
+      323
+     ],
+     [
+      "swap2",
+      323,
+      415
+     ],
+     [
+      "swap1",
+      415,
+      462
+     ],
+     [
+      "count",
+      462,
+      508
+     ],
+     [
+      "all",
+      508,
+      738
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.5,
+     "bass": 9.5
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "tape",
+    "palette": "avocado",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.86,
+    "bass": 0.38,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -24678,9 +24764,9 @@
     "sprouts"
    ],
    "palette": [
-    "lamp",
-    "rose",
-    "violet"
+    "avocado",
+    "disco",
+    "harvest"
    ],
    "egg": [
     "right",
@@ -24737,5 +24823,28 @@
     "swap"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "producer": null,
+   "sides": 2,
+   "songcity": null,
+   "breakdown": null,
+   "mv": null
+  },
+  "subjects": {
+   "producer": 0,
+   "sides": 2,
+   "songcity": 0,
+   "breakdown": 3,
+   "mv": 0
+  },
+  "extra": [
+   "breakdown",
+   "sides",
+   "songcity"
+  ],
+  "winners": []
  }
 }
