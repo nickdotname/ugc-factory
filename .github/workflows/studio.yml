@@ -74,7 +74,7 @@ jobs:
       # story page, or retro.vibes.arcade's `listen` (studio/listen/render.py).
       - name: Install Blender (bpy)
         run: |
-          if grep -qE "style: (inside|lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper)" studio/nightly.yaml; then
+          if grep -qE "style: (inside|lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper|shadowplay|mirrorshape)" studio/nightly.yaml; then
             pip install -q "bpy>=4.2,<5"
           else echo "no low-poly page tonight"; fi
 

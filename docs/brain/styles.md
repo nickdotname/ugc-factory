@@ -89,6 +89,8 @@ Try it on any finished clip: `python studio/songcard.py in.mp4 studio/songs/talk
 | mower | mower_video.py (engine: vacuum_video.py) | algorithm.races (**paused**, 2026-12-24) | the same race on long grass: six gardens; each mower leaves its stripe (light going away, dark coming back), so the lawn at the end shows the plan. Same knobs. |
 | plow | plow_video.py (engine: vacuum_video.py) | algorithm.races (**paused**, 2026-12-24) | the same race under snow: parking, shop, school, fuel stop, square and a street grid, painted lines coming up from under it. Counted is ground cleared; the ridge along the cut is drawn, not simulated. No real place or make. Same knobs. |
 | smash | smash_video.py (shared: studio/onewait.py) | physics.bounce.lab (**paused**, 2026-12-22) | a ball breaks one glass floor on every hit, down to a gold one. a floor on every hit, spaced by d = v t + g t^2 / 2, so the song sets the tower; the gold floor cracks twice and gives on a bar line. Knobs: palette (subject), hits (kick, both). Names the song itself. |
+| shadowplay | shadowplay_video.py (toys, scene, light: studio/realkit) | rotation.illusions (**paused**, 2026-12-24) | a toy turns behind a sunlit paper screen, only its shadow showing: which way? The words suggest right, then left, on bar lines; on the drop the screen goes up and the toy is there, at the same angle and speed. See below. Knobs: toy (subject: horse, dancer, elephant, birds), way (which direction is true), place. Needs Blender. |
+| mirrorshape | mirrorshape_video.py (studio/realkit) | rotation.illusions (**paused**, 2026-12-24) | one block on a table is a circle, in the mirror behind it a square; half a turn on the beat swaps them; on the drop the camera leaves the one spot where it works. See below. Knobs: pair (subject: round, love, home, word, coins), place. Needs Blender. |
 | freeze | freeze_video.py (shared: studio/spheres, studio/onewait.py) | rotation.illusions (**paused**, 2026-12-23) | motion silencing (Suchow and Alvarez, Current Biology, 2011): hundreds of balls change colour the whole time, and seem to stop when the thing they sit on turns (0.34 turns a second; the threshold is near 0.2). Still, turning, still, turning, then on the song's drop the proof: same spin, but the camera turns with it, the town whirls and every ball is seen changing; for the last bars it lets go and the illusion returns. One clock (`tone`) drives the change and knows nothing of the turning. The balls lie at random because an even ring would alias at 30 pictures a second. Knobs: form (subject: globe, doughnut, rings), change (colour, size), palette (5 towns), way. Names the song itself. |
 | burst | burst_video.py (shared: studio/spheres, studio/onewait.py) | physics.bounce.lab (**paused**, 2026-12-23) | twice the balls, every time, into one tank of glass; on the song's drop the front pane goes and the flood runs down the steps at you. Every ball is simulated (soft spheres, friction, spin; `studio/spheres/spheres.c`, compiled on first use), the bar is the summed push on the front pane; how much the pane takes is chosen so that it gives on the drop. The camera starts inside the tank, backs off as it fills, then rises over the flood. Knobs: balls (subject: gumballs, beachballs, poolballs, baubles), palette (5), run (steps, pillars, towers), count (4096, 8192), side, line. Lands on the bar line where the song lifts most (`studio/spheres/drop.py`). Names the song itself. |
 | mystery | mystery_video.py (shared: studio/onewait.py) | fourier.reveal (**paused**, 2026-12-22) | one line drawn by 160 circles; what is it, before it closes. our own silhouettes as Fourier series, drawn in one turn from the flattest stretch, the view backing away; never named on screen. Knobs: thing (subject, 10), palette. Names the song itself. |
@@ -786,6 +788,28 @@ drawn in the page's own kit (pix8 worlds, the 5x7 font and outlined titles, 270 
   elf hats, drawn in pixels, red and blue shirts over white). The recipe's `plan` keeps hits, traps, levels, source.
 - Captions: `campaigns/pixel_tests/captions/kickgame.txt` (challenge hooks + the page's 🎧 credit; no asks).
 - Render (2-core cloud box, shared): 131 s for a 13.8 s video (Talk), 197 s for 15.8 s (Notta Problem): ~10-12 s per video second. tests/test_kickgame.py.
+
+## shadowplay and mirrorshape (rotation.illusions; paused until Dylan has seen the samples, 2026-12-24)
+Why: the page's passing posts stop at 1,400-2,400 views with next to no shares; dots on black lose the most people (~45% swipe away)
+and solid scenes the fewest (~31%). So: the same ambiguity in something that looks filmed, with a payoff. Both are photographed by
+Blender Cycles (bpy 4.x, 12 to 28 samples a pixel, OpenImageDenoise) from `studio/realkit/`:
+- `toys.py`: the toys as distance fields (smooth unions of rods and eggs), turned into meshes (surface nets) and painted per vertex.
+- `anamorph.py`: the blocks. The near edge of one outline and the far edge of the other are matched at the same x, and the point where the
+  camera's ray and the mirrored camera's ray cross is the block's top edge; exact in perspective, because both cameras stand at one height.
+  An outline must be cut once by every upright line (no X, no closed letters) and be symmetric (half a turn shows it mirrored).
+  A flat shape is no good: a mirror only turns it upside down (M and W, heart and spade), so the test asks for a bent top.
+- `tex.py`: wood with growth rings, linen, marble, tile, paper, drawn once in numpy. Procedural Blender materials cost twice the time.
+- `bl.py`: materials, sun, window and leaf shadows, depth of field; `mirror_scene.py`, `shadow_scene.py`: the places. The sky pictures are
+  the small CC0 ones that ship inside Blender. `film.py`: asks Blender for shots; grain, the hand-held lean, the words.
+- **Honest**: the mirror is a real mirror in the scene. The shadow is orthographic, one even softness, no shading; a toy turning right and
+  its depth-mirrored twin turning left give the same picture to the pixel (`tests/test_realkit.py`), and either can be the true one. It is
+  drawn at the toy's own size on the picture (a level sun would make it ~10% bigger on the nearer screen), so nothing jumps at the reveal.
+- **Cost**: only what moves is filmed: one turn of the toy (cropped, 720 x 1280, 14 samples) and three stills of the room; for the mirror
+  the half turn, the camera's way out (both played back the other way) and three stills. Measured on GitHub's 4-core
+  runner (2026-12-24, one video each): shadowplay 121 shots, 16 min all told; mirrorshape 83 shots, 24 min. That is 6-8% of the night's 285 minutes: one a
+  night of the two together, not each.
+- Look at a plan quickly: `CQ_DRAFT=1` (small and rough), `CQ_SHOTS=dir` keeps the shots, `CQ_BPY=python` names another Python that has bpy.
+- Eevee was tried: without a GPU (llvmpipe) two 540 x 960 frames did not finish in 110 s where Cycles took about 23 s each.
 
 ## lift (rotation.illusions; live 2026-12-15, 1 a night; Dylan saw the sample)
 `studio/lift_video.py`. One ball, one straight path on the screen, two shadows (Kersten's ball-in-a-box). When the shadow

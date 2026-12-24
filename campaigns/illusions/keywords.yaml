@@ -39,3 +39,9 @@ turbine:
 freeze:
   - [optical illusion, motion silencing, perception, rotation illusion]
   - [mind trick, visual illusion, colour change, peripheral vision]
+shadowplay:
+  - [optical illusion, shadow, which way does it turn, perception]
+  - [shadow illusion, spinning illusion, wooden toy, carousel horse]
+mirrorshape:
+  - [mirror illusion, optical illusion, ambiguous object, geometry]
+  - [mirror trick, impossible object, visual illusion, maths]
