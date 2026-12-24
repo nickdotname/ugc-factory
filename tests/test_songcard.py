@@ -1,6 +1,8 @@
 """studio/songcard.py: the small card over the last seconds. Pure parts, and one short burn over a drawn clip."""
 import json, os, re, subprocess, sys
-import numpy as np, pytest, yaml
+import pytest, yaml
+
+np = pytest.importorskip('numpy'); pytest.importorskip('PIL')      # the studio's packages; the "studio tests" job has them
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'studio'))
