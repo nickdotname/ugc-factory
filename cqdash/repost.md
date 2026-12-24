@@ -12,5 +12,5 @@ For each one you want: download the video (the link), post it from @close__quart
 | 4 | tiny.code.loops | Epilogue: Dismissal | 860 | 5 | 10 | - | tinycode voronoi | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/818b174b-4a1e-4135-9b16-5df9aaebaf6e.mp4) |
 | 5 | tiny.code.loops | Evil Close Quarters | 1249 | 4 | 8 | - | tinycode julia | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/c0bbfc69-bafa-439d-9160-975ae0d5962a.mp4) |
 | 6 | 8bit.tests | Recess (Rewind) | 6428 |  |  | - | oddone bars · scatter | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/1e60ad52-d7f9-4063-b7fb-aa3c7f48474a.mp4) |
-| 7 | ascii.terminal.dreams | Recess (Rewind) | 1045 | 4 | 4 | - | cover_ascii rally | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/a02c7ab7-e7f6-42ff-98a9-d450c97fd047.mp4) |
+| 7 | ascii.terminal.dreams | Recess (Rewind) | 1089 | 4 | 5 | - | cover_ascii rally | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/a02c7ab7-e7f6-42ff-98a9-d450c97fd047.mp4) |
 | 8 | ascii.terminal.dreams | Prologue: Before | 391 | 4 | 5 | - | cover_ascii nighttrain | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/c9ee8964-5b99-43f8-9d45-c00c4cdf647f.mp4) |
