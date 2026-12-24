@@ -1,0 +1,63 @@
+# One episode of the arcade show (@retro.vibes.arcade), made on GitHub (studio/quest/episodes.py). step `read`: she reads it (free = Kokoro,
+# in the voices named; eleven = the paid voice of studio/cast.py, one take, kept on voice-cache). step `render`: the film. Results: branch quest-out
+# (voice/<name>/, dayN.mp4). Nothing is posted. A push to arcade-show-try does the same before the merge; its message says what:
+# "quest: day 1 read af_kore,bf_emma" | "quest: day 1 read eleven" | "quest: day 1 render".
+name: quest
+on:
+  workflow_dispatch:
+    inputs:
+      day: {description: "episode number in studio/quest/episodes.py", required: true}
+      step: {type: choice, options: [read, render], default: read}
+      voices: {description: "for read: eleven, or Kokoro voices with commas", default: af_kore}
+  push:
+    branches: [arcade-show-try]
+permissions:
+  contents: write
+concurrency: quest-${{ github.ref }}
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: {MSG: "${{ github.event.head_commit.message }}", DAY: "${{ inputs.day }}", STEP: "${{ inputs.step }}", VOICES: "${{ inputs.voices }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: What is asked
+        run: |
+          if [ -z "$DAY" ]; then
+            [[ "$MSG" =~ ^quest:\ day\ ([0-9]+)\ (read|render)(\ ([a-z_,]+))? ]] || { echo "STEP=none" >> "$GITHUB_ENV"; exit 0; }
+            DAY=${BASH_REMATCH[1]}; STEP=${BASH_REMATCH[2]}; VOICES=${BASH_REMATCH[4]:-af_kore}
+          fi
+          [[ "$DAY" =~ ^[0-9]+$ && "$VOICES" =~ ^[a-z_,]*$ ]] || exit 1
+          printf 'DAY=%s\nSTEP=%s\nVOICES=%s\n' "$DAY" "$STEP" "$VOICES" >> "$GITHUB_ENV"
+      - name: Read it, free
+        if: env.STEP == 'read' && env.VOICES != 'eleven'
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1; sudo apt-get install -y -qq espeak-ng >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          eval "$(awk '/pip install -q "torch==/,/curated-tokenizers/' .github/workflows/studio.yml | sed 's/^ *//')"
+          for v in ${VOICES//,/ }; do python studio/quest/read.py "$DAY" "out/voice/day$DAY-$v" kokoro "$v"; done
+      - name: Read it, paid
+        if: env.STEP == 'read' && env.VOICES == 'eleven'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          python studio/quest/read.py "$DAY" "out/voice/day$DAY-eleven" eleven
+      - name: Render it
+        if: env.STEP == 'render'
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+          mkdir -p out && python studio/quest_video.py "$DAY" "$PWD/out/day$DAY.mp4"
+      - name: Put it on quest-out
+        if: env.STEP != 'none'
+        run: |
+          git config --global user.name ugc-factory; git config --global user.email "ugc-factory@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; O="$RUNNER_TEMP/o"
+          git clone -q --depth 1 --branch quest-out "$U" "$O" 2>/dev/null || { mkdir -p "$O"; git -C "$O" init -q -b quest-out; git -C "$O" remote add origin "$U"; }
+          cp -r out/. "$O/"; git -C "$O" add -A; git -C "$O" commit -q -m "quest day $DAY, $STEP"; git -C "$O" push -q origin quest-out
