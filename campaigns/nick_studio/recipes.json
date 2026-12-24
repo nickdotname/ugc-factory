@@ -3817,7 +3817,7 @@
     "egg": "right",
     "hits": "project",
     "lift_db": {
-     "drums": 3.2,
+     "drums": 3.3,
      "bass": -1.6
     },
     "trial": true
@@ -3837,44 +3837,6 @@
     "drums": 0.7,
     "bass": 0.43,
     "other": 0.2
-   },
-   "lyrics_proven": false,
-   "clip": "hook_06.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "notta_problem",
-   "file": "notta-problem_s07_skit_985396.mp4",
-   "song": "notta-problem",
-   "section": "s07",
-   "style": "skit",
-   "seed": 985396,
-   "window": [
-    101.437,
-    111.51
-   ],
-   "plan": {
-    "t0": 101.437,
-    "t1": 111.51,
-    "hit": 106.597,
-    "moment": "notta-problem.1",
-    "line": "and now I'm just mourning something that I've never even had.",
-    "explicit": true,
-    "trial": true
-   },
-   "knobs": {
-    "moment": "notta-problem.1",
-    "script": "notta-problem.1#1",
-    "room": "sky",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "mixed mid",
-   "playing": {
-    "vocals": 0.6,
-    "drums": 0.75,
-    "bass": 0.59,
-    "other": 0.32
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
