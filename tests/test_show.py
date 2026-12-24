@@ -14,7 +14,7 @@ KEY = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())  # noqa: E731
 SAY = lambda line: line.replace("{n}", "three hundred and twelve").replace("{m}", "three hundred and eleven")  # noqa: E731
 
 
-DAYS = {**{str(d): e for d, e in EP.E.items()}, **{"%d%s" % (d, s): e for d, b in EP.BOTH.items() for s, e in b.items()}}
+DAYS = EP.E
 
 
 def shots(day):
@@ -29,7 +29,7 @@ def shots(day):
 @pytest.mark.parametrize("day", sorted(DAYS))
 def test_an_episode_is_whole(day):
     votes = [x["vote"] for _, x in shots(day) if "vote" in x]
-    assert votes == ["A", "B", "how"] and len(EP.VOTE[int(day.rstrip("AB"))]) == 2
+    assert votes == (["A", "B", "how"] if day < 3 else ["ask", "how"]) and len(EP.VOTE[day]) == len(votes) - 1
     moments = {m["id"]: m["slug"] for m in json.loads(Path(ROOT, "studio/punchlines.json").read_text(encoding="utf-8"))["moments"]}
     songs = [para for para in DAYS[day] if para[0] == "song"]
     assert len(songs) == 1 and all(i in moments for i in songs[0][1])
@@ -73,17 +73,13 @@ def test_the_day_opens_on_the_count_it_was_left_at():
     assert SV.fill("{m}", 312) == "311"
 
 
-def test_a_day_with_an_open_vote_speaks_plainly():
+@pytest.mark.parametrize("day", sorted(d for d in EP.E if d >= 3))
+def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     pytest.importorskip("numpy"); pytest.importorskip("soundfile")
     import show_video as SV
-    for day, both in EP.BOTH.items():
-        SV.DAY = day
-        for side in both.values():
-            told = " ".join(SV.say(line, 312) for para in side if para[0] != "song" for line, _ in para)
-            assert not re.search(r"[{}]", told) and "thousand followers" in told and "seat" not in told
-
-
-def test_a_day_is_not_rendered_before_its_vote_is_read():
-    for day, (side, w, l) in EP.WON.items():
-        assert side in EP.BOTH[day] and w > l >= 0 and EP.E[day] is EP.BOTH[day][side]
-    assert all(day in EP.WON or day not in EP.E for day in EP.BOTH)
+    SV.DAY = day
+    said = [SV.say(line, 312) for line, _ in shots(day) if line]
+    top = " ".join(said[:3])
+    assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
+    assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
+    assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]

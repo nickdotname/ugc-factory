@@ -13,6 +13,7 @@ import numpy as np, soundfile as sf
 import pagetake as PT, voice as VO
 from show import episodes as EP
 from receipt_video import sung_words
+import sync_check as SC
 
 GAP, DAY = .13, 0
 SK = os.path.join(HERE, 'animkit', 'skills'); BUILD = os.path.join(SK, 'clay', 'build_clay.py')
@@ -22,7 +23,7 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
@@ -31,7 +32,7 @@ def shot(x, t0, t1, n):
 KEY = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
 
 
-def facts(n): w = EP.WON.get(DAY, ('A', 2, 1)); return {'{n}': n, '{m}': was(n), '{w}': w[1], '{l}': w[2]}
+def facts(n): return {'{n}': n, '{m}': was(n)}
 
 
 def fill(s, n):
@@ -88,20 +89,19 @@ def phrase_rows(W, end):
 
 def main():
     global DAY
-    song_dir, day, out = sys.argv[1], int(sys.argv[2].rstrip('AB')), os.path.abspath(sys.argv[3]); side = sys.argv[2][-1]; ep = EP.BOTH[day][side] if side in 'AB' else EP.E.get(day) or sys.exit('day %d: the vote is not in WON yet (studio/show/episodes.py); stills: %dA or %dB' % (day, day, day)); n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
-    if side in 'AB' and '--frames' not in sys.argv and '--script' not in sys.argv: sys.exit('only the day the vote chose is rendered: set WON[%d]' % day)
+    song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
     if '--script' in sys.argv: json.dump([[say(l, n) for l, _ in para] for para in ep if para[0] != 'song'], open(out, 'w'), indent=1); print(out); return
     V = {tuple(v['lines']): v for v in json.load(open(os.path.join(vdir, 'read.json')))}
     M = {m['id']: m for m in json.load(open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8'))['moments']}; tmp = tempfile.mkdtemp(prefix='show-')
     t, shots, lines, stamps, wavs, hit, sung, send, song0, votes, count = .0, [], [], [], [], None, [], 0, 0, {}, [[-1, was(n)]]
     for pi, para in enumerate(ep):
         if para[0] == 'song':
-            ms = [M[i] for i in para[1]]; hit = t; song0 = ms[0]['hit'] - t; send = ms[-1]['t_end'] + 1.3 - song0; x = para[2]
+            ms = [M[i] for i in para[1]]; hit = t; song0 = ms[0]['hit'] - t; until = para[3] if len(para) > 3 else None; send = (until or ms[-1]['t_end'] + 1.3) - song0; x = para[2]          # until: the song runs on to this second of it, the words after the moment on screen too
             X = x if isinstance(x, list) else [(0, x)]          # one shot, or several, each from so many seconds after the first word
             for (a, y), b in zip(X, [q[0] for q in X[1:]] + [None]): shots.append(shot(y, t + a, send if b is None else t + b, n))
-            for m in ms:
+            for m in ms + ([None] if until else []):
                 row = []
-                for w, a in sung_words(song_dir, m):
+                for w, a in sung_words(song_dir, m) if m else [(w, a) for _, l in SC.load_lines(song_dir) for w, a in l if ms[-1]['t_end'] <= a < until - .1]:
                     if row and (len(' '.join(q for q, _ in row)) + 1 + len(w) > 22 or len(row) == 5): sung.append(row); row = []
                     row.append([w.strip(',.;:"'), round(a - song0, 3)])
                 if row: sung.append(row)
@@ -122,7 +122,7 @@ def main():
     import segno
     qr = [''.join('1' if c else '0' for c in r) for r in segno.make('https://closequarters.vip', error='m', micro=False).matrix]
     sp = dict(beats=beats, shots=shots, sung=sung, sungEnd=send, hit=hit or 0, dur=dur, title=song['title'], seed=7, qr=qr, credit='\u266a %s / close quarters' % song['title'].lower(),
-              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE[day], voteT=[votes['A'], votes['B'], votes['how']]), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
+              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE[day], voteT=[votes.get('ask', votes.get('A')), votes.get('B', 1e9), votes['how']]), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
     vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json'); sp['out'] = vid; json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     print('show: day %d, %.1f s, the band at %.1f-%.1f' % (day, dur, hit or 0, send), flush=True)
     if '--frames' in sys.argv:
