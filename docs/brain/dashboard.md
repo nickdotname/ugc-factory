@@ -21,7 +21,8 @@ Back to [[README]].
   "Ready, waiting for a free slot", with no time: their render-time slot may have gone to another video. Buffer
   posts read "sent to buffer" until Buffer's numbers confirm them. Failed posts show in Posted with their reason.
 - **Numbers:** from `campaigns/*/posts.json`, written by `metrics.yml` (every 3 hours for Instagram, daily for
-  Buffer). Each post says how old its numbers are ("as of 2 h ago"); totals count only posts that have numbers
+  Buffer). A post in two campaigns' caches (an account handed from a paused campaign to a live one) takes the newest
+  read, an older copy filling only a missing figure (2026-12-23). Each post says how old its numbers are ("as of 2 h ago"); totals count only posts that have numbers
   and say how many do. Before 2026-11-23 metrics ran on GitHub's cron, which skipped days: numbers froze.
 - **Insights denied** (red line on an account card): every post the account published in the last 24 h is without
   numbers although the oldest went out over 6 h ago, so the 3-hourly metrics run has had its turn and Instagram

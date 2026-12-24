@@ -123,6 +123,7 @@ import used as _used                    # footage an account has already shown: 
 import math_topics as _mt          # the math style's topics as plain data: the fresh-subject rule sees a topic the night it is added
 sys.path.append(REPO); from src import variety as _variety      # how often a style and a subject may come round, shared with booking (src/cli.py)
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
+import songcard as _songcard          # the small card with the song on it over the last seconds (off until nightly.yaml says so)
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
 VISUAL['vintage'] = 'vintage_video.py'   # vintage.media.archive: films from before 1931 as old prints (footage theme silent)
@@ -385,6 +386,7 @@ def style_menu(rec, style):
     if style == 'math': menu, odds = math_menu(menu, odds)         # every live topic of studio/math_topics.py, before its first render
     if style == 'spirit': menu, odds = spirit_menu(menu, odds)     # every spirit script, weighted by depth, before its first render
     if style == 'tripintro': menu = trip_menu(menu)                # every plot of every place
+    if style == 'held': menu = dict(menu, night=sorted(held_nights() - {(e.get('knobs') or {}).get('night') for e in rec.get('nightly', []) if e.get('style') == 'held'}))   # only the films not made yet
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
     name = SUBJECT.get(style); w = (odds or {}).get(name) or {}
     if name in menu and any(w.get(o, 1) > 0 for o in menu[name]): menu = dict(menu, **{name: [o for o in menu[name] if w.get(o, 1) > 0]})   # a subject at 0 is not a fresh one
@@ -511,11 +513,14 @@ def lyricmat_shown(past):
     return [{k: (e.get('knobs') or {}).get(k) for k in ('verse', 'mat')} for e in past if e.get('style') == 'lyricmat']
 
 
+def held_nights():
+    """The nights of held_video.NIGHTS that are live (one marked `soon=True` waits until Dylan has seen a sample)."""
+    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: return set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
+
+
 def held_ok(slug, past):
     """`held` is Subway Maintenance only, and each night in held_video.NIGHTS is one film: nothing once every one has been made."""
-    if slug != 'subway-maintenance': return False
-    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: nights = set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
-    return bool(nights - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
+    return slug == 'subway-maintenance' and bool(held_nights() - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
 
 
 def penletter_ok(slug, past):
@@ -1047,6 +1052,8 @@ def render(job, solo=False):
     kn, extra = job[5]
     env.update(extra)
     if kn: env['CQ_KNOBS'] = json.dumps(kn)
+    card = _songcard.pick(env, style, seed, kn); quality = (env['CQ_CRF'], env['CQ_MAXRATE'], env['CQ_BUFSIZE'], env['CQ_PRESET'])      # the small card at the end (studio/songcard.py; off until nightly.yaml `songcard: live`)
+    if card == 'on': env.update(_songcard.FIRST_PASS, CQ_SONGCARD='on')
     if solo: env.update(SOLO)
     own = VISUAL.get(style) or LYRIC.get(style)
     cmd = [sys.executable, os.path.join(HERE, own), song_dir, str(seed), out] if own else [sys.executable, os.path.join(HERE, 'lyric_video.py'), song_dir, style, str(seed), out]
@@ -1055,7 +1062,8 @@ def render(job, solo=False):
         print('skip ' + os.path.basename(out) + '  ' + (r.stdout.strip().splitlines() or [''])[-1], flush=True); return None
     if os.path.exists(out[:-4] + '.wav'): os.remove(out[:-4] + '.wav')
     if ok and env.get('CQ_AUDIO') == 'instrumental' and style not in OWN_SOUND: vocal_or_not(out, song_dir, seed, kn)
-    if ok and style not in OWN_CREDIT: end_credit(out, song_dir, seed, kn)
+    carded = bool(ok) and _songcard.finish(out, song_dir, style, card, quality)
+    if ok and style not in OWN_CREDIT and not carded: end_credit(out, song_dir, seed, kn)      # never the band and the card both
     sig = {-9: 'killed: out of memory?', -11: 'crashed: segmentation fault', -6: 'aborted'}.get(r.returncode, 'signal %d' % -r.returncode if r.returncode < 0 else '')
     why = '' if ok else '\n   exit %s%s  knobs %s %s\n%s' % (r.returncode, ' (%s)' % sig if sig else '', json.dumps(kn), json.dumps(extra), (r.stderr.strip()[:2000] if r.returncode < 0 else (r.stderr.strip() or r.stdout.strip())[-600:]))
     print(('ok   ' if ok else 'FAIL ') + os.path.basename(out) + why, flush=True)
@@ -1330,7 +1338,7 @@ def run_target(t):
         seed = rng.randrange(1000, 10 ** 6)
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=odds)
-        extra = dict(extra, CQ_USED=used_path)
+        extra = dict(extra, CQ_USED=used_path, **_songcard.env(cfg, camp, style))
         if style == 'gags': extra = dict(extra, CQ_GAG_SHOWN=json.dumps(gags_shown(rec.get('nightly', []))))
         if style == 'lyricmat': extra = dict(extra, CQ_LYRICMAT_SHOWN=json.dumps(lyricmat_shown(rec.get('nightly', []))))
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')

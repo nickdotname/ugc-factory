@@ -16,6 +16,10 @@ first_fill_cap: 16
 # 2026-12-22: the plain nightly took 260 of its 285 minutes and ended at 11:06, half an hour before the last render of the day.
 # nostalgia (56 min: onenight 28, memorytake 16, memory 12) and algo_races (31 min: three 3D races) move out: about 170 left.
 own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station, nostalgia, algo_races, retro_arcade, earth_data]   # the last two 2026-12-22: claw, under and people
+# The song card (studio/songcard.py, 2026-12-23): a small card with a drawn cover, the song, the band and "out now on Spotify + Apple Music"
+# over the last ~2.5 s, on `share` of the listed pages' posts, recorded as the knob `songcard` (on | off) so learn.py can compare.
+# live 2026-12-23 (Dylan saw the samples: "Yeah sure"); `live: false` turns it off, and nothing else has to change.
+songcard: {live: true, share: 0.3333, campaigns: [petri_dish, pixel_tests, illusions, tiny_code]}
 targets:
   - campaign: retro_arcade     # studio/arcade3d_video.py: every video another 3D game of 1995-2006 that never existed (pause, kart, snow, farm, fish),
     style: arcade3d            # our own worlds on our own console kit (studio/animkit/skills/worlds). 2026-12-23: the car chase and the kitchen fire are gone
@@ -163,9 +167,9 @@ targets:
   - campaign: cq_band       # close__quarters, 2026-12-23 (studio/bandworlds_video.py): the two of them dancing in one take, they and the place
     style: bandworlds         # turned into oil paint, glass, thread, clay, paper, neon, a woodblock print, one a bar; the real footage on the drop.
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
-    # 2026-12-23, both 0 until Dylan has seen the samples: words (the sung words, made of the world's own stuff; only lines in
+    # 2026-12-23: words (the sung words, made of the world's own stuff; only lines in
     # studio/lyrics_confirmed.json are ever printed), film (the band's own Paris video for Won't Be the Same Again, a new stuff at every cut)
-    dice: {words: {none: 1, sung: 0}, take: {dance: 1, film: 0}}
+    dice: {words: {none: 0, sung: 1}, take: {dance: 1, film: 1}}   # both on since 2026-12-23 (Dylan: "apart from that all perfect")
     per_night: 1
     join: 20
     trial: true
@@ -1223,6 +1227,7 @@ targets:
     retire: {look: [notes], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
   - campaign: notes_her     # crying.in.trader.joes: girl's-voice text page (studio/text_her_video.py)
     style: notes_her
+    weekly: 2        # 2026-12-23: 0 of 35-39 posts passed 450 views; kept (Dylan: do not replace the notes completely), but twice a week
     per_night: 1               # 5 until 2026-11-26
     join: 12
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
@@ -1339,6 +1344,7 @@ targets:
     retire: {look: [paper], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
+    weekly: 2        # 2026-12-23: 0 of 35-39 posts passed 450 views; kept (Dylan: do not replace the notes completely), but twice a week
     per_night: 1               # 5 until 2026-11-26
     join: 12
     retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)

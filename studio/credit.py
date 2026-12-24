@@ -69,6 +69,7 @@ LOOK = {
     'satisfy':  dict(line=True, size=30, cy=1476),
     'sandart':  dict(line=True, size=30, cy=1476),                      # under chladni's note line (y 1418)
     'soapfilm': dict(line=True, size=30, cy=1476),
+    'oddone':   dict(line=True, size=30, cy=452),                       # 2026-12-23: the default sat on row 9 of its grid; this is the tag's row, over the grid
     'cane':     dict(line=True, size=30, cy=1476),
     'hollow':   dict(line=True, size=30, cy=1476),
     'reveal':   dict(line=True, size=30, cy=1470),
@@ -143,7 +144,7 @@ class Credit:
     """One video's credit. mode is 'persistent' for a style with no knob (and then nothing is recorded or drawn)."""
 
     def __init__(self, style, seed, n, song_dir, own=None, switch=True, card=True, look=None):
-        self.style, self.n = style, max(1, int(n))
+        self.style, self.n = style, max(1, int(n)); self.songcard = os.environ.get('CQ_SONGCARD') == 'on'
         self.title, self.artist = song_of(song_dir)
         self.own = (style not in OWN_NONE) if own is None else own
         opts = menu(style)
@@ -164,6 +165,7 @@ class Credit:
 
     # -- when -----------------------------------------------------------------------------------------------------
     def card_on(self, i):
+        if self.songcard and self.mode != 'tag': return False             # the song card is this video's end card (studio/songcard.py)
         return self.active and self.mode in ('end', 'both', 'tag') and i >= self.start
 
     def small(self, i):
@@ -171,7 +173,7 @@ class Credit:
         if not self.active: return True
         if self.mode == 'none' or self.mode == 'end': return False
         if self.mode == 'tag': return i < self.start + FADE_IN // 2
-        if self.mode == 'both' and i >= self.start + FADE_IN // 2: return False   # the card takes its place once it is half in
+        if self.mode == 'both' and not self.songcard and i >= self.start + FADE_IN // 2: return False   # the card takes its place once it is half in
         return True
 
     def alpha(self, i):
