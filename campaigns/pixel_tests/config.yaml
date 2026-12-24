@@ -165,7 +165,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {kickgame: 1, tests8: 2, oddone: 4, timing: 1}   # 2026-12-23 Muse builder: tests8 3 -> 2, oddone 3 -> 4. 2026-12-22: oddone 2 -> 3   # 2026-12-15: the new format gets two slots a day beside the three tests
+  style_quota: {kickgame: 1, tests8: 1, oddone: 5, timing: 1}   # 2026-12-24 experiments: tests8 2 -> 1, oddone 4 -> 5 (3.16x winning vs 0.08x losing). 2026-12-23 Muse builder: tests8 3 -> 2, oddone 3 -> 4. 2026-12-22: oddone 2 -> 3   # 2026-12-15: the new format gets two slots a day beside the three tests
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

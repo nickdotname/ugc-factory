@@ -64,10 +64,10 @@ accounts:
   names: [earth_ig]
 
 posting:
-  posts_per_day: 10 # 2026-12-23 experiments: + 1 duel (winning 6.57x). 2026-12-21 experiments: + 1 track (winning 8.78x). # 2026-12-16: + 1 duel (state map; Dylan saw the sample). # 2026-12-16: + 1 track (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").
+  posts_per_day: 11 # 2026-12-24 experiments: + 1 track (winning 8.53x). 2026-12-23 experiments: + 1 duel (winning 6.57x). 2026-12-21 experiments: + 1 track (winning 8.78x). # 2026-12-16: + 1 duel (state map; Dylan saw the sample). # 2026-12-16: + 1 track (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
-  max_buffer_queue: 20   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
+  max_buffer_queue: 22   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
@@ -161,7 +161,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {track: 2, drops: 1, duel: 3, drain: 1, fits: 1, under: 1, people: 1}   # 2026-12-23 experiments: duel 3 (winning 6.57x). 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-22 new formats live (Dylan). 2026-12-21 review: lines and maps, not turning globes (1,765 and 1,320 median against 181)
+  style_quota: {track: 3, drops: 1, duel: 3, drain: 1, fits: 1, under: 1, people: 1}   # 2026-12-24 experiments: track 3 (winning 8.53x). 2026-12-23 experiments: duel 3 (winning 6.57x). 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-22 new formats live (Dylan). 2026-12-21 review: lines and maps, not turning globes (1,765 and 1,320 median against 181)
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
