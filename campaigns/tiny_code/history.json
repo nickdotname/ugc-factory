@@ -5722,6 +5722,41 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "88e9d05637dcada464a6dbf686e1de8e3e6354b41c500f9f3a875d1e6993bc01",
+      "timestamp": "2026-12-24T11:33:14.562790Z",
+      "item_id": "619b0e89-240c-470f-a4da-440ac50c32e0",
+      "hook": "hook_18.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you don't have to know what it says to see what it does\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.736,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }

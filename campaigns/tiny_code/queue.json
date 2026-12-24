@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:33:22.855877Z",
+  "generated_at": "2026-12-24T11:33:14.562790Z",
   "items": [
     {
       "id": "516dd3ab-6a81-43dc-ad41-9c911ec026cf",
@@ -756,6 +756,51 @@
         "kw": "line"
       },
       "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "619b0e89-240c-470f-a4da-440ac50c32e0",
+      "scheduled_for": "2026-12-25T12:55:00-05:00",
+      "rendered_at": "2026-12-24T11:33:14.562790Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-24/619b0e89-240c-470f-a4da-440ac50c32e0.mp4",
+      "caption": "you don't have to know what it says to see what it does\n🎧 Evil Close Quarters – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.736,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 9500,
       "posts": [],
       "captions": {},
       "titles": {},
