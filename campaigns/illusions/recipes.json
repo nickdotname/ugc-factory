@@ -8084,6 +8084,45 @@
    },
    "lyrics_proven": true,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s10_hollow_656928.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "hollow",
+   "seed": 656928,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.368,
+    "t1": 243.835,
+    "turns": 4,
+    "turn_s": 4.364,
+    "s_per_frame": 1.34,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "terracotta",
+    "way": "right",
+    "ask": "turn",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
