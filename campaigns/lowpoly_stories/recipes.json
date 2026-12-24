@@ -184,19 +184,7 @@
     "nine",
     "no",
     "noon",
-    "rps",
-    "brake",
-    "complain",
-    "echo",
-    "eyes",
-    "hole",
-    "moon",
-    "penny",
-    "slow",
-    "small",
-    "sound",
-    "storm",
-    "switch"
+    "rps"
    ],
    "voice": [
     "on"
@@ -204,10 +192,6 @@
    "reader": [
     "free",
     "eleven"
-   ],
-   "light": [
-    "day",
-    "gold"
    ]
   },
   "lyricworld": {
@@ -3836,85 +3820,7 @@
     "other": 0.51
    },
    "lyrics_proven": false,
-   "clip": "hook_06.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "fixation",
-   "file": "fixation_s03_blox_565143.mp4",
-   "song": "fixation",
-   "section": "s03",
-   "style": "blox",
-   "seed": 565143,
-   "window": [
-    101.9,
-    114.77
-   ],
-   "plan": {
-    "t0": 101.9,
-    "t1": 126.99000000000001,
-    "story": "dog",
-    "words": 72,
-    "reader": "eleven",
-    "narrator": "eleven",
-    "trial": true
-   },
-   "knobs": {
-    "story": "dog",
-    "voice": "on",
-    "reader": "eleven",
-    "light": "gold",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "orange mid",
-   "playing": {
-    "vocals": 0.72,
-    "drums": 0.84,
-    "bass": 0.74,
-    "other": 0.56
-   },
-   "lyrics_proven": true,
-   "clip": "hook_03.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "full_ride",
-   "file": "full-ride_s01_blox_606354.mp4",
-   "song": "full-ride",
-   "section": "s01",
-   "style": "blox",
-   "seed": 606354,
-   "window": [
-    7.58,
-    29.27
-   ],
-   "plan": {
-    "t0": 7.58,
-    "t1": 32.88,
-    "story": "lava",
-    "words": 80,
-    "reader": "free",
-    "narrator": "chatterbox",
-    "trial": true
-   },
-   "knobs": {
-    "story": "lava",
-    "voice": "on",
-    "reader": "free",
-    "light": "day",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "mixed mid",
-   "playing": {
-    "vocals": 0.78,
-    "drums": 0.67,
-    "bass": 0.7,
-    "other": 0.56
-   },
-   "lyrics_proven": true,
-   "clip": "hook_04.mp4"
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -4074,34 +3980,22 @@
   },
   "blox": {
    "story": [
-    "brake",
     "bro",
     "chalk",
     "cloud",
-    "complain",
     "dog",
     "dream",
-    "echo",
-    "eyes",
     "heavy",
     "hello",
-    "hole",
     "lava",
     "lies",
     "lost",
     "mirror",
-    "moon",
     "nine",
     "no",
     "noon",
-    "penny",
     "rps",
-    "slow",
-    "small",
-    "sound",
     "soup",
-    "storm",
-    "switch",
     "words"
    ],
    "voice": [
@@ -4110,10 +4004,6 @@
    "reader": [
     "free",
     "eleven"
-   ],
-   "light": [
-    "day",
-    "gold"
    ]
   },
   "lyricworld": {
