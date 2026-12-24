@@ -25,6 +25,7 @@ import knobs as K
 import credit as _credit
 import polish as _polish
 import opener as _opener
+import tinycode_fresh as FRESH
 
 W, H, FPS = 1080, 1920, 30
 MONO = next(p for p in ('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', os.path.join(REPO, 'fonts', 'DejaVuSansMono.ttf')) if os.path.exists(p))
@@ -309,30 +310,52 @@ AHEAD = {'seeds': 1.3, 'heart': 0.9, 'sunrise': 0.9, 'city': 0.6}
 NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot', 'linspace', 'meshgrid', 'pi', 'round', 'abs', 'tanh', 'arctan2', 'clip', 'minimum', 'where', 'log')}
 NS['round'] = round
 NS['range'] = range
+# ---- 2026-12-23: sixteen new subjects (studio/tinycode_fresh.py). OFF until Dylan has seen the sheet: weight 0 here and
+# on the `retire` list in nightly.yaml. They read a few more numpy names, B (beats) and s (notes).
+PROGRAMS.update(FRESH.PROGRAMS); AHEAD.update(FRESH.AHEAD); NOUNS.update(FRESH.NOUNS)
+NS.update({k: getattr(np, k) for k in ('array', 'sign', 'angle', 'histogram2d', 'gradient', 'indices', 'zeros', 'ones', 'kron', 'maximum', 'roll')})
+NS.update(int=int, sum=sum)
+
+
+def notes(song_dir, t0, n, count=28, low=48, back=60):
+    """How loud each of `count` semitones from C3 up is in the song itself, at each frame (and `back` frames before): the piano's s."""
+    y, sr = audio.stretch(song_dir, 'Other', max(0, t0), t0 + n / FPS); size = 4096; y = np.pad(y.astype(np.float32), (size // 2, size))
+    f = 440 * 2 ** ((np.arange(low - 1, low + count + 1) - 69) / 12.0); win = np.hanning(size)
+    E = (win * np.exp(-2j * np.pi * f[:, None] * np.arange(size) / sr)).astype(np.complex64)
+    A = np.stack([np.abs(E @ y[int(i * sr / FPS):int(i * sr / FPS) + size]) for i in range(n)])
+    A = np.clip(A[:, 1:-1] - .5 * np.maximum(A[:, :-2], A[:, 2:]), 0, None)           # a note, not the leak of its neighbour
+    A = np.clip(A / (np.percentile(A.max(1), 80) + 1e-9), 0, 1) ** .7
+    return np.concatenate([np.zeros((back, count)), A])
 
 
 class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet', 'city', 'eye', 'cat', 'sunrise') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
+        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in FRESH.PROGRAMS else 2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet', 'city', 'eye', 'cat', 'sunrise') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
         self.pal = K.pick('palette', sorted(PALETTES), r)
+        self.look = None
+        if self.prog in FRESH.LOOKS:                    # its own colours; the palette knob is not on the record, as it does nothing here
+            self.look = np.float32(random.Random(seed * 31 + 7).choice(FRESH.LOOKS[self.prog])); K.drop('palette')
         self.glow = float(K.pick('glow', [0.6, 1.0, 1.5], r))
         self.trail = float(K.pick('trail', [0.0, 0.55, 0.8], r, weights=[1, 2, 1]))
+        if self.look is not None: self.glow, self.trail = .7, FRESH.TRAIL.get(self.prog, 0.0); K.drop('glow'); K.drop('trail')
         self.code = PROGRAMS[self.prog]; self.compiled = compile(self.code, self.prog, 'exec')
         # 'wide' (2026-12-21): the picture the full width of the phone on top, the program under it, and `t`, the number that
         # moves it, large. 'editor' keeps the page's own look; nightly.yaml retires `wide` until Dylan has seen the two together.
         self.layout = K.pick('layout', ['editor', 'wide'], r, weights=[1, 0]); self.wide = self.layout == 'wide'
         a = audio.load(self.slug, t0, t1); self.n = n = a['n']; self.beats = [f for _b, f in a.get('beats') or []]
         self.kick = audio.hits(a['kicks'], n, 5.0); self.bass = np.convolve(a['bass'], np.ones(3) / 3, 'same')
-        song = json.load(open(os.path.join(song_dir, 'song.json')))
+        song = self.song = json.load(open(os.path.join(song_dir, 'song.json')))
         self.credit = '♪ %s — close quarters' % song.get('title', self.slug).lower()
         self.lines = self.code.split('\n'); self.lh = 50 if len(self.lines) <= 8 else 44
+        fresh = self.prog in FRESH.PROGRAMS                  # longer programs: 40 letters a line in a smaller face, so the picture stays big
+        if fresh: self.lh = 38
         self.ey = 330; eh = self.lh * len(self.lines) + 36                                   # the editor, under the header line at y 290
         self.S = int(min(1000, 1440 - (self.ey + eh) - 24)) // 2 * 2; self.cy = self.ey + eh + 20   # the square, inside the safe area
         if self.wide: self.S = W; self.cy = 0; self.lh = min(40, 366 // len(self.lines)); self.ey = 1148
         self.prev = np.zeros((self.S, self.S, 3), np.float32)
-        self.f_code = ImageFont.truetype(MONO, 38 if not self.wide else int(self.lh * 0.84)); self.f_t = ImageFont.truetype(MONO, 46); self.f_ui = ImageFont.truetype(MONO, 24); self.f_credit = ImageFont.truetype(MONO, 28)
+        self.f_code = ImageFont.truetype(MONO, (33 if fresh else 38) if not self.wide else int(self.lh * 0.84)); self.f_t = ImageFont.truetype(MONO, 46); self.f_ui = ImageFont.truetype(MONO, 24); self.f_credit = ImageFont.truetype(MONO, 28)
         self.f_wide = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 39)
         self.f_head = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 36) if os.path.exists(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf')) else self.f_credit
         # typing: two lines a beat from frame 0 (one a beat would take 2-3 bars on the longer programs), each line typed
@@ -348,12 +371,16 @@ class Video:
         self.land = min(kicks[0] if kicks else beats[0] if beats else int(done), max(0, n - 1))
         if self.opener.kind == 'none': self.land = 0; self.typed_at = [0.0] * len(self.lines)
         self.ahead = AHEAD.get(self.prog, 0.0)
+        self.b0 = audio.beat_of_time(a['song'], t0); self.notes = notes(song_dir, t0, n) if self.prog == 'piano' else None
         self.kick_frames = set(int(f) for f in a['kicks'])
         self._editor = {}
         # the `opener` knob (studio/opener.py), over a picture that is running: 'none' has the whole program there on frame 0,
         # 'live' types it in over 1.5 s, 'fast' in 0.6 s (above). Own dice, so the other knobs come out as before.
 
     def colour(self, h):
+        if self.look is not None:
+            at = np.linspace(0, 1, len(self.look)); h = np.asarray(h, np.float32); lut = np.stack([np.interp(np.linspace(0, 1, 512), at, self.look[:, q]) for q in range(3)], -1).astype(np.float32)
+            return lut[np.clip(np.nan_to_num(h) * 511, 0, 511).astype(int)]
         a, b, c, d = (np.array(x, np.float32) for x in PALETTES[self.pal])
         h = np.asarray(h, np.float32)[..., None]
         return np.clip(a + b * np.cos(2 * np.pi * (c * h + d)), 0, 1) * 255
@@ -383,7 +410,7 @@ class Video:
                 col = (230, 232, 240)
                 if tok[:1].isdigit() or tok[:1] == '.' and tok[1:2].isdigit(): col = (255, 184, 108)
                 elif tok in NS or tok in ('linspace', 'meshgrid'): col = (130, 200, 255)
-                elif tok in ('t', 'k', 'N'): col = (255, 121, 198)
+                elif tok in ('t', 'k', 'N', 'B'): col = (255, 121, 198)
                 elif tok in kw: col = (255, 121, 198)
                 if tok == 'k' and flash:                                               # the drum pushes this variable: light it
                     d.rounded_rectangle((x - 4, 14 + j * lh, x + self.f_code.getlength(tok) + 4, 14 + j * lh + lh - 6), 6, fill=(255, 121, 198)); col = (18, 20, 26)
@@ -395,7 +422,8 @@ class Video:
 
     def canvas(self, i):
         t = i / FPS + self.ahead; S = self.S
-        ns = dict(NS, t=t, k=float(self.kick[i]), b=float(self.bass[i]), N=60000)
+        ns = dict(NS, t=t, k=float(self.kick[i]), b=float(self.bass[i]), N=60000, B=audio.beat_of_time(self.song, self.t0 + i / FPS) - self.b0)
+        if self.notes is not None: ns['s'] = self.notes[i + 1:i + 61][::-1]
         exec(self.compiled, ns)
         if 'F' in ns:
             F = np.clip(ns['F'], 0, 1.5); C = ns.get('C', F)
@@ -431,7 +459,7 @@ class Video:
             show = line[:max(0, left)]; left -= len(line) + 1; x = x0; y = self.ey + j * self.lh
             for tok in __import__('re').findall(r"\d*\.?\d+|[A-Za-z_]+|\s+|.", show):
                 num = tok[:1].isdigit() or tok[:1] == '.' and tok[1:2].isdigit()
-                col = (255, 184, 108) if num else (130, 200, 255) if tok in NS else (255, 121, 198) if tok in ('t', 'k', 'N', 'for', 'in') else (236, 238, 245)
+                col = (255, 184, 108) if num else (130, 200, 255) if tok in NS else (255, 121, 198) if tok in ('t', 'k', 'N', 'B', 'for', 'in') else (236, 238, 245)
                 if tok == 'k' and self.kick[i] > 0.6 and i >= self.land: d.rounded_rectangle((x - 3, y + 1, x + fs.getlength(tok) + 3, y + self.lh - 3), 5, fill=(255, 121, 198)); col = (18, 20, 26)
                 d.text((x, y), tok, font=fs, fill=col); x += fs.getlength(tok)
             if show != line:
@@ -452,7 +480,7 @@ class Video:
         out[cy:cy + S, x0:x0 + S] = self.canvas(i)
         im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
         d.text((40, 290), '%d lines of python. this is all of it.' % len(self.lines), font=self.f_head, fill=(235, 236, 242), anchor='lm')
-        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running'), font=self.f_ui,
+        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running' if self.notes is None else 's = song'), font=self.f_ui,
                fill=(126, 231, 135) if (i // 15) % 2 == 0 else (80, 160, 95), anchor='lm')
         d.text((930, 1442), 't = %5.2f   k = %.2f' % (i / FPS + self.ahead, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
         d.text((40, 1478), self.credit, font=self.f_credit, fill=(225, 225, 232), anchor='lm')
