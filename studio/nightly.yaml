@@ -1137,6 +1137,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: petri_dish     # studio/evolution_video.py (2026-12-24): "this is your grandparent.", a cell to you in one 3D morph
+    style: evolution         # Paused until Dylan has seen the sample. When it goes live: evolution: 1 in style_quota, a slot from the weakest format
+    paused: true             # of the week; posts_per_day stays. One film (a different song each time): about 30 to 50 minutes on a runner, so
+    trial: true              # one a week, not one a night, until there are more episodes.
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: illusion

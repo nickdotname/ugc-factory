@@ -189,6 +189,7 @@ VISUAL['spinodd'] = 'spinodd_video.py' # rotation.illusions (2026-12-21): a pool
 VISUAL['hollow'] = 'hollow_video.py'  # rotation.illusions (2026-12-21): the hollow-face illusion, a mask that seems to turn back (paused until Dylan has seen the sample)
 VISUAL['wash'] = 'wash_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): a pressure washer takes a filthy tiled floor back to its pattern, row by row
 VISUAL['rink'] = 'rink_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): an ice resurfacer closes a skated-up rink, one lap in at a time
+VISUAL['evolution'] = 'evolution_video.py'   # digital.petri.dish (2026-12-24, paused target until Dylan has seen the sample): "this is your grandparent", one cell to you in one morph
 VISUAL['turbine'] = 'turbine_video.py'   # rotation.illusions (2026-12-22, paused target until Dylan has seen the sample): a wind turbine in silhouette: facing you, or facing away
 VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused target until Dylan has seen the sample): four robot vacuums, one messy room, first to 100%
 VISUAL['league'] = 'league_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen day 1): Vacuum League, the same four vacuums, a table, a final (studio/vacuumleague.py)
@@ -987,6 +988,7 @@ WHOLE |= {'follow'}; OWN_CREDIT |= {'follow'}; OWN_SOUND |= {'follow'}; SUBJECT.
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 WHOLE |= {'rise', 'pangea'}; OWN_CREDIT |= {'rise', 'pangea'}; OWN_SOUND |= {'rise', 'pangea'}; SUBJECT.update(rise='film', pangea='film')
+WHOLE |= {'evolution'}; OWN_CREDIT |= {'evolution'}; OWN_SOUND |= {'evolution'}; SUBJECT.update(evolution='film')      # 2026-12-24, digital.petri.dish: thirteen bars, the drop on the sixth
 WHOLE |= {'journeys'}; OWN_CREDIT |= {'journeys'}; OWN_SOUND |= {'journeys'}; SUBJECT.update(journeys='topic')
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)

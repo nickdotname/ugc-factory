@@ -59,6 +59,7 @@ WHAT.update(stunt=['stunt'])   # 2026-12-24, studio/stunt_video.py
 WHAT.update(freeze=['form', 'change', 'palette'])   # 2026-12-23, studio/freeze_video.py
 WHAT.update(burst=['balls', 'palette', 'run'])   # 2026-12-23, studio/burst_video.py
 WHAT.update(insides=['story'])      # 2026-12-22, studio/insides_video.py
+WHAT.update(evolution=['film'])      # 2026-12-24, studio/evolution_video.py
 WHAT.update(wash=['floor', 'colours'], rink=['ice', 'tracks'], turbine=['scene', 'rotor'], vacuum=['room', 'winner'], mower=['room', 'winner'], league=['room'], plow=['room', 'winner'], smash=['palette', 'hits'], mystery=['thing', 'palette'], blocks=['palette', 'wall'])   # 2026-12-22, studio/onewait.py
 
 

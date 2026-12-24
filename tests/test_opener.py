@@ -18,6 +18,7 @@ ASKED |= {'inside', 'jump'}
 ASKED |= {'accel', 'unhear'}      # 2026-12-24: the claim or the question on frame 0
 ASKED |= {'journeys', 'rise', 'pangea'}      # 2026-12-24: a finger over the send button on frame 0
 ASKED |= {'gags', 'clones', 'rhymes', 'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks', 'doubling'}      # 2026-12-22: moving on frame 0, one line, a bar line to wait for
+ASKED |= {'evolution'}      # 2026-12-24: a living cell and its one line on frame 0
 ASKED |= {'bandworlds'}      # 2026-12-23: the two of them, dancing, on frame 0
 ASKED |= {'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
 ASKED |= {'lyricmat'}      # 2026-12-23: running on frame 0
