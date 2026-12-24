@@ -1198,16 +1198,23 @@ targets:
     experiment: true
     per_night: 2   # 2026-12-24: 484K views in 15 hours (Dylan: "Yeah sure" to more of it); the second is mazerun's slot. 1 from 2026-12-22
     join: 24
+  - campaign: algo_races     # studio/league_video.py (2026-12-24): Vacuum League, the same four vacuums, a new room a race, points, a final on day 7
+    style: league            # Paused until Dylan has seen day 1. When it goes live: style_quota league: 1 first in the list, and take sinksort's slot
+    paused: true             # (661, the next weakest, on one read post) by setting it to 0 in both places; posts_per_day stays 9. Not a trial: the
+    first: true              # profile has to show the days in order. `first`: booked before the backlog, so it can go out the day it was made (src/cli.py).
+    trial: false
+    per_night: 1
+    join: 24
   - campaign: algo_races     # studio/mower_video.py (2026-12-24): vacuum's race on a long lawn, every mower leaves its stripes
     style: mower             # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota mower: 1, and take
-    paused: true             # sinksort's slot (661, the next weakest, also on one read post); posts_per_day stays 9.
+    paused: true             # downhill's slot (sinksort's is the league's); posts_per_day stays 9.
     trial: true
     experiment: true
     per_night: 1
     join: 24
   - campaign: algo_races     # studio/plow_video.py (2026-12-24): vacuum's race on a snowed-in lot or a street grid
     style: plow              # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota plow: 1, and take
-    paused: true             # downhill's slot (or take turns with mower in sinksort's); posts_per_day stays 9.
+    paused: true             # race2's second (or take turns with mower in downhill's); posts_per_day stays 9.
     trial: true
     experiment: true
     per_night: 1
