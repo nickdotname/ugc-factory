@@ -562,11 +562,11 @@ targets:
     join: 18
   - campaign: vintage_archive     # @sonic.dancer (was vintage.media.archive, 2026-12-18 Dylan: "turn vintage media archive into a music theory based one"):
     style: feel                   # which beat do you feel? (studio/feel_video.py, after @thebasstheory.co)
-    per_night: 1   # 2 until 2026-12-22 (places)
+    per_night: 0               # 2026-12-24: OFF, 0 of 13 posts passed and Dylan: "it's just been posting the same stuff"
     join: 16
   - campaign: vintage_archive     # @sonic.dancer: where's the best spot for bass? (studio/bassspot_video.py, after @thebasstheory.co)
     style: bassspot
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, 0 of 13 posts passed and Dylan: "it's just been posting the same stuff"
     join: 16
   - campaign: vintage_archive     # @sonic.dancer: the same song from seven places (studio/places_video.py, after a reel Dylan sent 2026-12-22)
     style: places
