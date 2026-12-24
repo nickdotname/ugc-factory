@@ -4,7 +4,7 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
 
 ## Meta / Instagram accounts
 
-- 2026-12-24, the show: HyperFrames gave back 1,799 of 2,010 frames and three torn ones (black at the bottom) and exited 0; `-shortest` then cut the sound to fit, so the file looked finished and had no ending. A long render must be counted, not only exist: `faults()` in studio/show_video.py. The tear came back at the same three frames in three more tries on the runner and not in a render cut elsewhere on another machine, so a bad stretch is drawn again in halves.
+- 2026-12-24, the show, two faults in one file that looked finished. (1) **It had no ending:** the band's line comes at 23.8 s of the song but at 30.8 s of the episode, so the music had to start 7 s before the song does; ffmpeg took the negative `-ss` silently, the singing was 7 s off its lyrics and `-shortest` cut the picture to the short sound. `lead_in()` in studio/show_video.py fills those seconds on the beat, and the finished file's frames are counted. (2) **Three torn frames** (black at the bottom) from HyperFrames, exit 0, at the same place on the runner every time and not in another cut on another machine: a stretch that `faults()` finds is drawn again in halves.
 - **An account must be Creator (professional) and linked to a Facebook Page before the API can see it.** Signing up
   isn't enough. `business_discovery` finds any professional account (handy for its id); `me/accounts` only shows
   Pages the app was granted.

@@ -106,8 +106,24 @@ def test_a_bad_stretch_is_drawn_again_in_halves(tmp_path, monkeypatch):
 
     def run(cmd, **_):
         if cmd[0] == sys.executable:
-            sp = json.loads(Path(cmd[2]).read_text()); asked.append((round(sp["from"] * 30), round(sp["span"] * 30))); Path(sp["out"]).write_text("x")
+            sp = json.loads(Path(cmd[2]).read_text(encoding="utf-8")); asked.append((round(sp["from"] * 30), round(sp["span"] * 30))); Path(sp["out"]).write_text("x")
         return types.SimpleNamespace(stdout="", stderr="")
     monkeypatch.setattr(SV.subprocess, "run", run); monkeypatch.setattr(SV, "faults", lambda path, want: "torn" if want == 50 and len(asked) == 1 else "")
     SV.draw_part(dict(dur=200 / 30), 1, str(tmp_path))
     assert asked == [(50, 50), (50, 25), (75, 25)]
+
+
+def test_a_song_that_starts_too_late_gets_a_lead_in_on_the_beat(tmp_path, monkeypatch):
+    np = pytest.importorskip("numpy"); sf = pytest.importorskip("soundfile")
+    import show_video as SV
+    sr, beats = 8000, [.3 + .5 * k for k in range(80)]
+    y = np.zeros(sr * 40)
+    for b in beats:
+        y[int(b * sr):int(b * sr) + 40] = .5
+    sf.write(str(tmp_path / "master.wav"), y, sr)
+    monkeypatch.setattr(SV.VO, "stems_of", lambda d: None)
+    f, stems, start = SV.lead_in(str(tmp_path), -7.0, 30.0, str(tmp_path), beats)
+    z = sf.read(f)[0]; on = np.nonzero(np.diff((z > .2).astype(int)) == 1)[0] / sr
+    assert start == 0 and stems is None and len(z) / sr >= 30
+    assert np.allclose(np.diff(on), .5, atol=.01) and min(abs(on - 7.3)) < .01
+    assert SV.lead_in(str(tmp_path), 3.0, 30.0, str(tmp_path), beats)[2] == 3.0
