@@ -2367,6 +2367,40 @@
    "lyrics_proven": false,
    "series": 52,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_mystery_293643.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "mystery",
+   "seed": 293643,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "t0": 92.6,
+    "land": 11.5,
+    "circles": 160,
+    "max_error_px": 2.2
+   },
+   "knobs": {
+    "thing": "reindeer",
+    "palette": "plum",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
