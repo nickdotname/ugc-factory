@@ -6,7 +6,7 @@ FILMS = {'steamboat': ('Steamboat Bill', 'keaton', 1928), 'general': ('The Gener
          'threeages': ('Three Ages', 'keaton', 1923), 'cops': ('Cops', 'keaton', 1922), 'hospitality': ('Our Hospitality', 'keaton', 1923), 'sherlock': ('Sherlock', 'keaton', 1924),
          'sevenchances': ('Seven Chances', 'keaton', 1925), 'girlshy': ('Girl Shy', 'lloyd', 1924), 'neverweaken': ('Never Weaken', 'lloyd', 1921), 'speedy': ('Speedy', 'lloyd', 1928)}
 res = {}
-def j(u): return json.loads(F._open(u))
+def j(u): return F._open(u)
 for k, (t, who, y) in FILMS.items():
     rows = []
     try:
