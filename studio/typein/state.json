@@ -1,0 +1,5 @@
+{
+  "show": "someone is in here",
+  "about": "One entry a day from day 2 on: what was typed, in order. Everything here is still in the room. Add with: python studio/typein_video.py --type \"...\" --as object|weather|place|action [--what NAME] [--says \"...\"]",
+  "typed": []
+}

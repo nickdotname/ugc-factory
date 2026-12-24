@@ -1,0 +1,13 @@
+{
+  "show": "help me text him back",
+  "about": "One card a day. him: his exact message. note: what it means and how long it has been. drafts: two failed answers, struck through. sent (from day 2 on): what the last card's top comment said, pasted in by a person through typed_in.clean(). Fictional people only. Add with: python studio/reply_date_video.py --sent \"...\" --him \"...\" --note \"...\" --drafts \"a|b\"",
+  "days": [
+    {
+      "day": 1,
+      "sent": "",
+      "him": "my mom says hi",
+      "note": "i have never met his mom. that was 11 hours ago.",
+      "drafts": ["hi mom", "you told her??"]
+    }
+  ]
+}

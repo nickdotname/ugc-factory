@@ -855,6 +855,11 @@ targets:
     retire: {scene: [record, earthrise, dragon, nighttrain, snowdrop, violet, daffodil]}
     per_night: 5               # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
+  - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-24 (Dylan: an episode 1 for every series): the show "someone is in here"
+    style: typein           # (studio/typein_video.py). Paused until he has seen episode 1. An episode a day exists only after a person has
+    paused: true            # typed the top comment in (--type), so going live needs a job or a hand to do that, and one of cover_ascii's slots
+    per_night: 1            # here and in campaigns/ascii_art/config.yaml style_quota: posts a day stay the same.
+    join: 18
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: earth
@@ -1309,6 +1314,11 @@ targets:
     per_night: 1   # 2026-12-22: a slot to unsent and edit. Was 2
     join: 12
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
+  - campaign: notes_date     # @situationship.notes, 2026-12-24: the show "help me text him back" (studio/reply_date_video.py), one still card
+    style: reply_date        # a day, the top comment is what she sends. Paused until Dylan has seen episode 1; same terms as `typein`:
+    paused: true             # a person adds each day (--sent), and its slot comes out of this page's two.
+    per_night: 1
+    join: 10
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
     trial_share: 0.5          # 2026-12-16: what.if.town has trial reels (200 followers); half the stories go to non-followers first
