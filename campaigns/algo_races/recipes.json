@@ -4464,6 +4464,49 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_vacuum_80658.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "vacuum",
+   "seed": 80658,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "t0": 130.4,
+    "land": 15.53,
+    "winner": "rows",
+    "steps": 406,
+    "at_the_line": {
+     "rows": 1.0,
+     "bounce": 0.791,
+     "nearest": 0.981,
+     "spiral": 0.826
+    },
+    "trial": true
+   },
+   "knobs": {
+    "room": "kitchen",
+    "palette": "arcade",
+    "order": "rows-bounce-nearest-spiral",
+    "dock": "middle",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
