@@ -252,11 +252,16 @@
     "talk.2",
     "myth-of-sisyphus.2",
     "myth-of-sisyphus.3",
-    "myth-of-sisyphus.4"
+    "myth-of-sisyphus.4",
+    "notta-problem.1",
+    "notta-problem.2",
+    "notta-problem.3"
    ],
    "setup": [
     "talk.2#1",
-    "myth-of-sisyphus.2#1"
+    "myth-of-sisyphus.2#1",
+    "notta-problem.2#1",
+    "notta-problem.2#2"
    ],
    "kind": [
     "pov",
@@ -1195,6 +1200,53 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_punch_date_153177.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "punch_date",
+   "seed": 153177,
+   "window": [
+    138.259,
+    144.78
+   ],
+   "plan": {
+    "caption": "we've been texting for a week",
+    "kind": "statement",
+    "t0": 138.259,
+    "t1": 144.78,
+    "cue": 2.14,
+    "hit": 140.399,
+    "moment": "notta-problem.2",
+    "line": "oh, we've never even touched, and now my stomach's in my chest,",
+    "explicit": true,
+    "page": "date",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "notta-problem.2",
+    "setup": "notta-problem.2#2",
+    "kind": "statement",
+    "look": "flamingo",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "react": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.3,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -1373,12 +1425,13 @@
   },
   "punch_date": {
    "moment": [
-    "myth-of-sisyphus.2",
-    "myth-of-sisyphus.3",
-    "myth-of-sisyphus.4"
+    "notta-problem.1",
+    "notta-problem.2",
+    "notta-problem.3"
    ],
    "setup": [
-    "myth-of-sisyphus.2#1"
+    "notta-problem.2#1",
+    "notta-problem.2#2"
    ],
    "kind": [
     "pov",
