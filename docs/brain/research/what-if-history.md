@@ -43,7 +43,7 @@ Also scripted: `vinyl`, `wall`, `snare`, `apple` (Newton: it builds for a year, 
 1. Dylan picks. Check the facts in the story's `true`, put a source on each.
 2. Stage it: `studio/history/<story>.py` with a `SHOTS` table (copy troy.py's shape), its sounds in `cues.py`, `staged=True` in the script, the name in tests/test_history.py.
 3. Push to `whatif-history-try`, first line of the commit message: `stills <story> auto .5` (buys nothing), look, then `voice <story>` (one paid read, kept for good on `voice-cache`; changed words are bought again), then `video <story>`. Results: branch `history-out`.
-4. A part failed? `mend <story> <run id> <parts>` draws only those and joins them with the rest (artifacts live three days).
+4. A part failed? `mend <story> <run id> <parts>` draws only those and joins them with the rest; `mend <story> <run id>,<run id> none` only joins (artifacts live three days).
 5. It stays off (`paused`, `per_night: 0`, `live=False`): a film goes out by hand after Dylan has seen it.
 
 ## How ours is built

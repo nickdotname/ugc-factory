@@ -236,8 +236,9 @@ def encode(d, frames, out, plan):
 
 
 def join(parts, sound, out):
+    # drawn at crf 17 the grain makes 33 Mbit/s, 133 MB a film: GitHub refuses it and Instagram squeezes it anyway. Once more, held to 14.
     l = tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False); l.write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts)); l.close()
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', l.name, '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True); os.unlink(l.name)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', l.name, '-i', sound, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-maxrate', '14M', '-bufsize', '28M', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-g', '30', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True); os.unlink(l.name)
     if r.returncode: sys.exit('history: mux failed: ' + r.stderr[-600:])
 
 
