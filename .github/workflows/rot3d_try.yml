@@ -5,6 +5,7 @@ on:
     branches: [rot3d-try]
 permissions:
   contents: write
+  actions: read
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -14,13 +15,9 @@ jobs:
       matrix:
         include:
           - {n: reveal, style: shadowplay, knobs: '{"toy":"horse","way":"left"}', song: talk, win: '60,82', frames: ''}
-          - {n: mirror, style: mirrorshape, knobs: '{"pair":"love"}', song: talk, win: '60,82', frames: ''}
           - {n: s_dancer, style: shadowplay, knobs: '{"toy":"dancer","way":"right"}', song: talk, win: '60,82', frames: '0,290'}
           - {n: s_elephant, style: shadowplay, knobs: '{"toy":"elephant","way":"left"}', song: talk, win: '60,82', frames: '0,290'}
           - {n: s_birds, style: shadowplay, knobs: '{"toy":"birds","way":"right"}', song: talk, win: '60,82', frames: '0,290'}
-          - {n: s_round, style: mirrorshape, knobs: '{"pair":"round"}', song: talk, win: '60,82', frames: '0,320'}
-          - {n: s_home, style: mirrorshape, knobs: '{"pair":"home"}', song: talk, win: '60,82', frames: '0,320'}
-          - {n: s_word, style: mirrorshape, knobs: '{"pair":"word"}', song: talk, win: '60,82', frames: '0,320'}
           - {n: s_coins, style: mirrorshape, knobs: '{"pair":"coins"}', song: talk, win: '60,82', frames: '0,320'}
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +29,7 @@ jobs:
           (sudo timeout 90 apt-get update -qq && sudo timeout 180 apt-get install -y -qq ffmpeg libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1) >/dev/null 2>&1 || echo "apt is down"
           pip install -q -r studio/requirements.txt "bpy>=4.2,<5"
           mkdir -p out; export CQ_SHOTS=$RUNNER_TEMP/shots; SECONDS=0
+          [ $N = reveal ] && gh run download 51646046165 -n shots-reveal -D $CQ_SHOTS
           if [ -n "$FR" ]; then python -W ignore studio/${S}_video.py studio/songs/$SONG 5 out/$N.png --frames $FR | tee out/$N.txt
           else python -W ignore studio/${S}_video.py studio/songs/$SONG 5 out/$N.mp4 | tee out/$N.txt; fi
           echo "wall ${SECONDS}s cores $(nproc) $(lscpu | grep 'Model name')" | tee -a out/$N.txt
