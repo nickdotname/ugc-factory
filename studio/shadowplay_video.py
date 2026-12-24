@@ -58,7 +58,7 @@ class Video(Drop):
         with open(os.path.join(self.film.dir, 'geo.json')) as fh: self.geo = json.load(fh)
         self.mesh = T.make(self.toy)[:2]; self.mesh = self.mesh if self.way == 'right' else T.flip(*self.mesh); self.shades = {}
         q = lambda x, z: ((x - BOX[0]) * PX, (BOX[3] - z) * PX); self.M = cv2.getPerspectiveTransform(np.float32([q(-1, 3), q(1, 3), q(1, 0), q(-1, 0)]), np.float32(self.geo['toy']))
-        s = np.float32(self.geo['screen']); c = np.zeros((H, W), np.float32); cv2.fillConvexPoly(c, np.round(s * 16).astype(np.int32), 1.0, cv2.LINE_AA, 4); self.whole = c[..., None]
+        s = np.float32(self.geo['screen']); c = np.zeros((H, W), np.float32); cv2.fillConvexPoly(c, np.round(s * 16).astype(np.int32), 1.0, cv2.LINE_AA, 4); self.whole = c[..., None]; self.edge = cv2.GaussianBlur(cv2.dilate(c, np.ones((25, 25))), (0, 0), 14)[..., None]
         w = s[1, 0] - s[0, 0]; b = self.geo['rail'] * w * .97; p = s + np.float32([[b, b], [-b, b], [-b, -b], [b, -b]]); c = np.zeros((H, W), np.float32); cv2.fillConvexPoly(c, np.round(p * 16).astype(np.int32), 1.0, cv2.LINE_AA, 4); self.sheet = cv2.GaussianBlur(c, (0, 0), 1.2)[..., None]
         self.lit, self.dim, self.room = (self.film[k].astype(np.float32) for k in ('lit', 'dim', 'room')); self.glow(s); self.far = float(s[2, 1]) + 40
 
@@ -91,12 +91,11 @@ class Video(Drop):
         else:
             o = self.there(k)
             if u < 1:
-                near = min(1, u / .35); out = 1 - self.whole; o = o * (1 - out * (1 - near)) + self.lit * out * (1 - near)          # the table's light changes as the paper leaves
-                for_ = [self.lift(i + d) * self.far for d in (-.35, -.1, .15, .4)]; al = np.zeros((H, W, 1), np.float32); ac = np.zeros((H, W, 3), np.float32)
-                sh = self.shade(k)
-                for dy in for_:      # the screen on its way, blurred by its own speed; the shadow stays where the toy is, the paper slides past it
-                    m = np.float32([[1, 0, 0], [0, 1, -dy]]); w = lambda a: cv2.warpAffine(a, m, (W, H), flags=cv2.INTER_LINEAR); a = w(self.whole)[..., None]; s_ = w(self.sheet)[..., None]; l, d = w(self.lit), w(self.dim); ac += (d + (l - d) * (1 - .97 * sh * s_)) * a / 4; al += a / 4
-                o = o * (1 - al) + ac
+                near = min(1, u / .35); out = (1 - self.edge) * (1 - near); o = o * (1 - out) + self.lit * out          # the table's light changes as the paper leaves
+                # the screen on its way, blurred along the way by its own speed; the shadow stays where the toy is, the paper slides past it
+                dy = u * self.far; L = 1 + 2 * int(round(abs(self.lift(i + .45) - self.lift(i - .45)) * self.far / 2)); sh = self.shade(k); m = np.float32([[1, 0, 0], [0, 1, -dy]])
+                def w(a): a = cv2.warpAffine(a, m, (W, H), flags=cv2.INTER_LINEAR); a = cv2.blur(a, (1, L), borderType=cv2.BORDER_CONSTANT); return a if a.ndim == 3 else a[..., None]
+                al, s_, l, d = w(self.whole), w(self.sheet), w(self.lit * self.whole), w(self.dim * self.whole); o = o * (1 - al) + d + (l - d) * (1 - .97 * sh * s_)
         img = film.breathe(np.clip(o, 0, 255).astype(np.uint8), i, self.n, self.kick[min(i, len(self.kick) - 1)])
         it = IT.get(self.toy, ('does it turn?', 'it goes', 'see it go', 'still see it')); q = self.leadn; f = lambda b: int(round(self.beatf(b))); ar = {'right': 'right →', 'left': '← left'}
         cues = [(0, ('which way', it[0])), (f(q / 2), (it[2], 'right →')), (f(q * 3 / 4), ('now ' + it[2], '← left')), (self.land + 4, ('%s %s.' % (it[1], self.way),)), (self.fall[0], (it[3], 'go %s?' % self.way))]

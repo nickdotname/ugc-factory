@@ -81,7 +81,7 @@ if __name__ == '__main__':
     with open(sys.argv[1]) as fh: job = json.load(fh)
     s, cam, ob, scr, back = build(job); bpy.context.view_layer.update(); w, h, y = SCREEN['w'], TALL[job['toy']][0], SCREEN['y'] - .07
     geo = dict(screen=[pixel(s, cam, p) for p in ((-w / 2, y, h), (w / 2, y, h), (w / 2, y, 0), (-w / 2, y, 0))], toy=[pixel(s, cam, p) for p in ((-1, 0, 3), (1, 0, 3), (1, 0, 0), (-1, 0, 0))], rail=SCREEN['rail'] / w)
-    co = np.empty(len(ob.data.vertices) * 3, np.float32); ob.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); rad = float(np.hypot(co[:, 0], co[:, 1]).max()); top = min(4.6, float(co[:, 2].max()))
+    co = np.empty(len(ob.data.vertices) * 3, np.float32); ob.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3); rad = float(np.hypot(co[:, 0], co[:, 1]).max()); top = min(5.6, float(co[:, 2].max()))
     a, b = pixel(s, cam, (-rad - .42, 0, top + .1)), pixel(s, cam, (rad + .42, -rad * .75, 0)); W_, H_ = job['res']      # the toy's part of the picture, in steps that are whole pixels at every scale used
     geo['crop'] = [max(0, math.floor(a[0] / W_ * 40)) / 40, min(40, math.ceil(b[0] / W_ * 40)) / 40, max(0, math.floor((1 - b[1] / H_) * 80)) / 80, min(80, math.ceil((1 - max(0, a[1]) / H_) * 80)) / 80]
     with open(os.path.join(job['out'], 'geo.json'), 'w') as fh: json.dump(geo, fh)

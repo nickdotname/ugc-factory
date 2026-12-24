@@ -10,7 +10,7 @@ PLACES = {
     'noon': dict(table='marble', wall='#d9c7bd', frame='brass', sky=('courtyard', .55, 0.4), sun=((58, 50), 5.5, '#ffe9c8'), shade='leaves'),
     'terrace': dict(table='tile', wall='#f3ede2', frame='white', sky=('courtyard', 1.0, 2.2), sun=((-48, 54), 6.5, '#ffedd0'), shade='leaves'),
     'studio': dict(table='linen', wall='#c9d2cd', frame='black', sky=('interior', .8, 2.6), sun=((62, 50), 5.0, '#fff0dc'), shade='window'),
-    'evening': dict(table='walnut', wall='#d8b48c', frame='brass', sky=('interior', 1.1, 3.4), sun=((-64, 42), 6.5, '#ffc68c'), shade='leaves', exposure=.55)}
+    'evening': dict(table='walnut', wall='#d8b48c', frame='brass', sky=('interior', .8, 3.4), sun=((-64, 42), 6.5, '#ffd3a4'), shade='leaves', exposure=.1)}
 COATS = {'round': ('#1f7a78', 'beech'), 'love': ('#c3202b', 'beech'), 'home': ('#e9a51d', 'beech'), 'word': ('#d8452b', 'beech'), 'coins': ('brass', None)}
 
 
