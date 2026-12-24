@@ -5370,6 +5370,89 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s01_bauhaus_488832.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "bauhaus",
+   "seed": 488832,
+   "window": [
+    12.37,
+    20.36
+   ],
+   "plan": {
+    "look": "dots",
+    "palette": "bauhaus",
+    "chars": 156,
+    "lines": 5,
+    "beats": [
+     0.54,
+     16.498
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "dots",
+    "palette": "bauhaus",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.02,
+    "drums": 0.05,
+    "bass": 0.03,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_bauhaus_180568.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "bauhaus",
+   "seed": 180568,
+   "window": [
+    104.55,
+    113.44
+   ],
+   "plan": {
+    "look": "tiles",
+    "palette": "okazz",
+    "chars": 146,
+    "lines": 5,
+    "beats": [
+     0.657,
+     24.597
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "tiles",
+    "palette": "okazz",
+    "credit": "end",
+    "songcard": "off",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.78,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
@@ -5589,5 +5672,25 @@
     "off"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": 2,
+   "bauhaus": null,
+   "tinycode": 22
+  },
+  "subjects": {
+   "sides": 2,
+   "bauhaus": null,
+   "tinycode": 22
+  },
+  "extra": [
+   "bauhaus",
+   "tinycode"
+  ],
+  "winners": [
+   "bauhaus"
+  ]
  }
 }
