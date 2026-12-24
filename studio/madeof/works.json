@@ -6,7 +6,8 @@
    "artist": "Vincent van Gogh",
    "date": "1889",
    "museum": "MoMA, New York",
-   "file": "Van Gogh - Starry Night - Google Art Project.jpg"
+   "file": "Van Gogh - Starry Night - Google Art Project.jpg",
+   "room": "studio"
   },
   {
    "key": "impression",
@@ -14,7 +15,8 @@
    "artist": "Claude Monet",
    "date": "1872",
    "museum": "Musée Marmottan Monet, Paris",
-   "file": "Monet - Impression, Sunrise.jpg"
+   "file": "Monet - Impression, Sunrise.jpg",
+   "room": "morning"
   },
   {
    "key": "monalisa",
@@ -22,7 +24,8 @@
    "artist": "Leonardo da Vinci",
    "date": "c. 1503-1506",
    "museum": "Louvre, Paris",
-   "file": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg"
+   "file": "Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg",
+   "room": "studio"
   },
   {
    "key": "pearl",
@@ -30,7 +33,8 @@
    "artist": "Johannes Vermeer",
    "date": "c. 1665",
    "museum": "Mauritshuis, The Hague",
-   "file": "1665 Girl with a Pearl Earring.jpg"
+   "file": "1665 Girl with a Pearl Earring.jpg",
+   "room": "evening"
   },
   {
    "key": "poppies",
@@ -38,7 +42,8 @@
    "artist": "Claude Monet",
    "date": "1873",
    "museum": "Musée d'Orsay, Paris",
-   "file": "Claude Monet - Poppies.jpg"
+   "file": "Claude Monet 037.jpg",
+   "room": "morning"
   },
   {
    "key": "sunflowers",
@@ -46,7 +51,8 @@
    "artist": "Vincent van Gogh",
    "date": "1888",
    "museum": "National Gallery, London",
-   "file": "Vincent Willem van Gogh 127.jpg"
+   "file": "Vincent Willem van Gogh 127.jpg",
+   "room": "evening"
   },
   {
    "key": "cafe",
@@ -54,7 +60,8 @@
    "artist": "Vincent van Gogh",
    "date": "1888",
    "museum": "Kröller-Müller Museum, Otterlo",
-   "file": "Vincent Willem van Gogh - Cafe Terrace at Night (Yorck).jpg"
+   "file": "Vincent Willem van Gogh - Cafe Terrace at Night (Yorck).jpg",
+   "room": "studio"
   },
   {
    "key": "nightwatch",
@@ -62,7 +69,8 @@
    "artist": "Rembrandt van Rijn",
    "date": "1642",
    "museum": "Rijksmuseum, Amsterdam",
-   "file": "The Night Watch - HD.jpg"
+   "file": "The Night Watch - HD.jpg",
+   "room": "evening"
   },
   {
    "key": "milkmaid",
@@ -70,7 +78,8 @@
    "artist": "Johannes Vermeer",
    "date": "c. 1660",
    "museum": "Rijksmuseum, Amsterdam",
-   "file": "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg"
+   "file": "Johannes Vermeer - Het melkmeisje - Google Art Project.jpg",
+   "room": "morning"
   },
   {
    "key": "wanderer",
@@ -78,7 +87,8 @@
    "artist": "Caspar David Friedrich",
    "date": "c. 1818",
    "museum": "Hamburger Kunsthalle",
-   "file": "Caspar David Friedrich - Wanderer above the sea of fog.jpg"
+   "file": "Caspar David Friedrich - Wanderer above the sea of fog.jpg",
+   "room": "studio"
   },
   {
    "key": "wave",
@@ -86,15 +96,8 @@
    "artist": "Katsushika Hokusai",
    "date": "c. 1831",
    "museum": "",
-   "file": "Great Wave off Kanagawa2.jpg"
-  },
-  {
-   "key": "jatte",
-   "title": "A Sunday on La Grande Jatte",
-   "artist": "Georges Seurat",
-   "date": "1884-1886",
-   "museum": "Art Institute of Chicago",
-   "file": "A Sunday on La Grande Jatte, Georges Seurat, 1884.jpg"
+   "file": "Great Wave off Kanagawa2.jpg",
+   "room": "morning"
   },
   {
    "key": "bedroom",
@@ -102,31 +105,8 @@
    "artist": "Vincent van Gogh",
    "date": "1888",
    "museum": "Van Gogh Museum, Amsterdam",
-   "file": "Vincent van Gogh - De slaapkamer - Google Art Project.jpg"
-  },
-  {
-   "key": "temeraire",
-   "title": "The Fighting Temeraire",
-   "artist": "J. M. W. Turner",
-   "date": "1839",
-   "museum": "National Gallery, London",
-   "file": "The Fighting Temeraire, JMW Turner, National Gallery.jpg"
-  },
-  {
-   "key": "almond",
-   "title": "Almond Blossom",
-   "artist": "Vincent van Gogh",
-   "date": "1890",
-   "museum": "Van Gogh Museum, Amsterdam",
-   "file": "Vincent van Gogh - Almond blossom - Google Art Project.jpg"
-  },
-  {
-   "key": "mother",
-   "title": "Whistler's Mother",
-   "artist": "James McNeill Whistler",
-   "date": "1871",
-   "museum": "Musée d'Orsay, Paris",
-   "file": "Whistlers Mother high res.jpg"
+   "file": "Vincent van Gogh - De slaapkamer - Google Art Project.jpg",
+   "room": "morning"
   }
  ]
 }

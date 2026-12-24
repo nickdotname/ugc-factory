@@ -30,7 +30,9 @@ def grid(img, n=GRAINS):
 
 def centres(g):
     x = oklab(g).reshape(-1, 3); x = x * np.array([1, 1.6, 1.6], np.float32)          # hue and chroma count a little more than light
-    cv2.setRNGSeed(7); s = x[np.random.RandomState(7).permutation(len(x))[:60000]]
+    cv2.setRNGSeed(7); r = np.random.RandomState(7)
+    _, at, n = np.unique(np.floor(x / .035).astype(int) @ np.array([1, 1000, 1000000]), return_inverse=True, return_counts=True)
+    q = n[at.ravel()] ** -.6; s = x[r.choice(len(x), 60000, p=q / q.sum())]                 # rare colours are drawn more often, or a small orange sun gets no centre
     _, _, c = cv2.kmeans(s, K, None, (3, 60, 1e-5), 3, cv2.KMEANS_PP_CENTERS); c = c[np.argsort(c[:, 0])]
     return c / np.array([1, 1.6, 1.6], np.float32)
 

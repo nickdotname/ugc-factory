@@ -130,7 +130,7 @@ sl = bpy.data.lights.new('sun', 'SUN'); sl.energy = R['sp']; sl.color = R['sun']
 def area(at, to, sx, sy, p, col):
     a = bpy.data.lights.new('a', 'AREA'); a.shape = 'RECTANGLE'; a.size = sx; a.size_y = sy; a.energy = p; a.color = col
     o = bpy.data.objects.new('a', a); o.location = at; o.rotation_euler = (Vector(at) - Vector(to)).to_track_quat('Z', 'Y').to_euler(); C.objects.link(o)
-area((-1.5, -.9, 1.25), (0, .1, .4), .9, 1.5, R['fill'], R['sky']); area((-.9, -1.9, .95), (0, -.15, .15), .8, .8, R['fill'] * .95, (1, .90, .78)); area((1.6, -1.6, 1.3), (0, 0, .4), 1.2, 1.2, R['fill'] * .3, (1, .9, .78))
+area((-1.5, -.9, 1.25), (0, .1, .4), .9, 1.5, R['fill'], R['sky']); area((-.75, -1.45, .50), (.05, -.15, .10), .55, .55, R['fill'] * .85, (1, .86, .70)); area((1.6, -1.6, 1.3), (0, 0, .4), 1.2, 1.2, R['fill'] * .3, (1, .9, .78))
 wd = bpy.data.worlds.new('w'); S.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = (*R['sky'], 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .22
 # ---- camera
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); C.objects.link(co); S.camera = co; co.location = (0, G.CAM_Y, G.CAM_Z); co.rotation_euler = (math.pi / 2, 0, 0)
