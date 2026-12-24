@@ -1,0 +1,30 @@
+# Samples of follow_video.py and oddone's choir, on pushes to faces-try only; results go to anim-try-out (faces/).
+name: faces-try
+on:
+  push:
+    branches: [faces-try]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r studio/requirements.txt
+      - name: draw
+        run: |
+          mkdir -p out/faces
+          time CQ_WINDOW=60,0 CQ_KNOBS='{"thing":"disco","cast":"hippo","room":"butter"}' python -u studio/follow_video.py studio/songs/talk 5 out/faces/follow.mp4 2>&1 | tail -3
+          time CQ_WINDOW=52,68 CQ_KNOBS='{"kind":"choir","slip":"shut","palette":"neon"}' python -u studio/oddone_video.py studio/songs/talk 5 out/faces/mouths.mp4 2>&1 | tail -2
+          CQ_WINDOW=60,0 CQ_KNOBS='{"thing":"chilli","cast":"toad","room":"sky"}' python studio/follow_video.py studio/songs/talk 6 out/faces/chilli.jpg --frames 0,62,95,260,650
+      - name: publish
+        run: |
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for k in 1 2 3 4 5; do rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch anim-try-out "$url" "$RUNNER_TEMP/o"; cp -r out/. "$RUNNER_TEMP/o/"; cd "$RUNNER_TEMP/o"; git add -A; git commit -qm "faces samples"; git push -q origin anim-try-out && exit 0; cd -; sleep 5; done; exit 1
