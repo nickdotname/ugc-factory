@@ -61,7 +61,7 @@ class Show:
 
     def frame(self, i):
         import filmset as G, lands as L, riders as C
-        if self.G is None: sc = .4 if os.environ.get('CQ_TRICKS_SMALL') else .8; self.G = G.Stage((int(W * sc) // 2 * 2, int(H * sc) // 2 * 2), n=int(os.environ.get('CQ_TRICKS_N', 8)), out=(W, H))
+        if self.G is None: sc = .4 if os.environ.get('CQ_TRICKS_SMALL') else .8; self.G = G.Stage((int(W * sc) // 2 * 2, int(H * sc) // 2 * 2), n=int(os.environ.get('CQ_TRICKS_N', 6)), out=(W, H))
         t = i / FPS; s = next(x for x in self.shots if t < x['b'] - 1e-9); sky, st = self.land(s['land']); bridge = s['land'] in OPEN
         def film(q):
             tt = t + (q - .5) * .55 / FPS; ph = float(self.clock.phase(s['k'], tt)) if tt >= 0 or s['a'] else float(self.clock.phase(s['k'], tt)); go = ph * L.BEAT; bpm = float(self.clock.bpm(s['k'], tt)); k, g = G.Kit(), G.Kit(); hd = C.handcar(k, ph, go / .31, bpm / 110, t, scared=min(1, max(0, (bpm - 95) / 90))); ty = .06 if bridge else -.20
@@ -82,7 +82,7 @@ class Show:
                 for j in range(4): v = (ph * 1.0 + j / 4) % 1; k.add('dot', G.T(w - .3 - 1.7 * v, .08 + .5 * v * (1 - .4 * v) + .05 * j, (.55 + .1 * v) * (1 if j % 2 else -1)) @ G.Sc(.09 * (.4 + v) * (1 - v)), G.hexc('f4ece0'), emit=.2)
             lights = [((1.38, .95, .6), tuple(1.6 * x for x in G.hexc('ffc878')))]
             if kind in ('pines', 'city', 'shroom'):
-                near = [((m * L.BEAT - go + 8) % 16 - 8, m) for m in range(4)]; colr = {'pines': ['ffb45a'] * 4, 'city': ['ff3a8a', '2ad8ff', 'ffb02a', '8aff6a'], 'shroom': ['ffc890'] * 4}[kind]; lights += [((x, 2.3 if kind != 'city' else 2.8, -1.7 if kind != 'city' else 0), tuple(3.6 * v for v in G.hexc(colr[m]))) for x, m in near]
+                near = [((m * L.BEAT - go + 8) % 16 - 8, m) for m in range(4)]; colr = {'pines': ['ffb45a'] * 4, 'city': ['ff3a8a', '2ad8ff', 'ffb02a', '8aff6a'], 'shroom': ['ffc890'] * 4}[kind]; lights += [((x, 2.3 if kind != 'city' else 4.1, -1.7 if kind != 'city' else -.4), tuple(3.6 * v for v in G.hexc(colr[m]))) for x, m in near]
             return dict(eye=eye, at=at, fov=fov, focus=fo, lens=lens, dyn=k, glow=g, lights=lights, scroll=go, mid=(0, .8, 0), roll=.03 * math.sin(t * .9))
         img = self.G.shoot(film, sky, [(st, L.PERIOD)], t=t); w, a, b = self.words(t); return self.page.letter(img, w, a, b)
 

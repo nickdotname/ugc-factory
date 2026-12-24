@@ -55,7 +55,7 @@ def meadow(seed):
     def col(x, y, z): c = mix(hexc('7fae3c'), hexc('d9c04e'), np.clip(.5 + .8 * M_(x, z), 0, 1)); f = np.clip((np.sin(z * .30 + 2 * N(x, z)) - .2) * 4, 0, 1) * smooth(12, 20, -z); c = mix(c, hexc('e2a63c') * np.ones(3), f * .8); return mix(c, hexc('4f8a86'), smooth(55, 112, -z) * .8)
     ground(K, h, col); rails(K, hexc('a89a88'))
     for x, z in scatter(r, 900, -26, 9, 1.9): y = float(h(x, z)); c = [hexc('ff5a3c'), hexc('fff2c8'), hexc('ffb52e'), hexc('d865c4')][int(r.integers(4))]; K.add('can', T(x, y - .1, z) @ Sc(.012, .34, .012), hexc('4c7a2a')); K.add('dot', T(x, y + .27, z) @ Sc(.075, .06, .075), c)
-    for x, z in scatter(r, 130, -75, 14, 5.5):
+    for x, z in scatter(r, 120, -75, 14, 7.5):
         y = float(h(x, z)); q = r.uniform(.8, 1.5); K.add('post', T(x, y - .1, z) @ Sc(.16 * q, 1.7 * q, .16 * q), hexc('6b4a30')); g = [hexc('5d9a34'), hexc('86b23c'), hexc('e08a2c')][int(r.integers(3))]
         for _ in range(4): K.add('blob', T(x + r.normal(0, .45) * q, y + (2.1 + r.uniform(-.3, .8)) * q, z + r.normal(0, .4) * q) @ Sc(r.uniform(.6, 1.0) * q), g, rough=1.)
     for x in beats():
@@ -130,7 +130,7 @@ def city(seed):
         if k % 3 == 0: K.add('post', T(x, -9 + H, z) @ Sc(.55, .9, .55), hexc('5a4038')); K.add('prism', T(x, -9 + H + .9, z) @ Sc(.7, .5, .7), hexc('3a2c30'))
         if k % 5 == 1: K.add('rod', rod((x, -9 + H, z), (x, -9 + H + 2.4, z), .04), hexc('20222c')); K.add('dot', T(x, -9 + H + 2.4, z) @ Sc(.12), hexc('ff3a3a'), emit=6)
     neon = [hexc('ff3a8a'), hexc('2ad8ff'), hexc('ffb02a'), hexc('8aff6a')]
-    for k, x in enumerate(beats()): c = neon[k % 4]; K.add('box', T(x, 1.3, -1.55) @ Sc(.12, 3.4, .12), hexc('20222c')); K.add('box', T(x, 3.0, 0) @ Sc(.12, .12, 3.2), hexc('20222c')); K.add('box', T(x, 1.3, 1.55) @ Sc(.12, 3.4, .12), hexc('20222c')); K.add('rod', rod((x + .08, 2.9, -1.4), (x + .08, 2.9, 1.4), .035), c, emit=6)
+    for k, x in enumerate(beats()): c = neon[k % 4]; K.add('box', T(x, 2.0, -1.55) @ Sc(.12, 4.8, .12), hexc('20222c')); K.add('box', T(x, 4.4, -.6) @ Sc(.10, .10, 2.0), hexc('20222c')); K.add('rod', rod((x + .08, 4.3, -1.5), (x + .08, 4.3, .3), .035), c, emit=6)
     sky = dict(top=hexc('0a0e30'), hor=hexc('6a3a7a'), low=hexc('2a2450'), sun=(-.35, .30, -1), suncol=np.array(hexc('ffd8b0')) * .9, sunr=.09, stars=.5, cloud=.25, key=np.array(hexc('b0a8ff')) * 1.2, key_dir=(-.4, .7, .6), amb=np.array(hexc('6a6ad0')) * .75, amb2=np.array(hexc('a04a7a')) * .45, fog=.00022, expo=1.2, cut=.8); return sky, K
 
 
@@ -139,7 +139,7 @@ def blossom(seed):
     def tree(x, z, q):
         y = float(h(x, z)) - .1; b = hexc('5a3a38'); p = v3(x, y, z); K.add('rod', rod(p, p + v3(.12, 1.5, 0) * q, .17 * q), b)
         for j in range(4): a = j * 1.7 + x; e = p + v3(.12 + .9 * math.cos(a), 2.25 + .2 * (j % 2), .8 * math.sin(a)) * q; K.add('rod', rod(p + v3(.1, 1.3, 0) * q, e, .08 * q), b); [K.add('blob', T(e + r.normal(0, .34, 3) * q) @ Sc(r.uniform(.42, .72) * q), [hexc('ff9ec0'), hexc('ff9abc'), hexc('ff82ac'), hexc('ffb0c8')][int(r.integers(4))], rough=1., emit=.06) for _ in range(4)]
-    for x in beats(): tree(x + 2, -2.9, 1.0); c = hexc('d8402e'); [K.add('post', T(x, -.3, z) @ Sc(.11, 3.5, .11), c) for z in (-1.5, 1.5)]; K.add('box', T(x, 3.15, 0) @ Sc(.18, .20, 4.2), c); K.add('box', T(x, 2.72, 0) @ Sc(.12, .13, 3.3), c)
-    for x, z in scatter(r, 60, -55, 13, 5.): tree(x, z, r.uniform(.9, 1.7))
+    for x in beats(): lamp(K, x, -2.0, 2.6, hexc('a8322a'), hexc('ffd0a0'), 1.6, 1.3)      # nothing between the camera and the two: gates there flickered over half the picture
+    for x, z in scatter(r, 60, -60, 13, 8.): tree(x, z, r.uniform(.9, 1.7))
     sky = dict(top=hexc('5ab8e8'), hor=hexc('ffe0e0'), low=hexc('ffe0e0'), sun=(-.4, .4, -1), suncol=np.array(hexc('fff0d8')) * 1.3, sunr=.045, cloud=.8, key=np.array(hexc('fff0dc')) * 2.1, key_dir=(-.5, .7, .55), amb=np.array(hexc('c0d4ff')) * .95, amb2=np.array(hexc('f0b0c0')) * .5, fog=.00016, expo=.80); return sky, K
 LANDS = dict(meadow=meadow, sea=sea, pines=pines, mesa=mesa, shroom=shroom, clouds=clouds, city=city, blossom=blossom)

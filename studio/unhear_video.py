@@ -60,7 +60,9 @@ class Show:
 
     def levels(self, song, E, ns):
         """For the picture, a value a frame: how loud each tone is; and in the song, how loud each of the same bands of the whole mix is, and the drums."""
-        SR = 44100; S = GB.SND; q = SR / FPS; m = int(.25 * SR); mix = GB.bands(song.full[m:m + int(self.after * SR)].mean(1), BANDS, 12.); nrm = lambda X: np.clip(X / (np.percentile(X, 97, axis=1, keepdims=True) + 1e-9), 0, 1.1); a, b = nrm(E), nrm(mix) ** 1.6; at = lambda X, t: X[:, np.clip((t * SR).astype(int), 0, X.shape[1] - 1)]; t = np.arange(self.n) / FPS; out = np.zeros((BANDS, self.n)); k = t < 5 * self.sec; out[:, k] = at(a, t[k] % self.sec); out[:, ~k] = at(b, t[~k] - 5 * self.sec); self.lev = out
+        SR = 44100; S = GB.SND; q = SR / FPS; m = int(.25 * SR); mix = GB.bands(song.full[m:m + int(self.after * SR)].mean(1), BANDS, 12.); nrm = lambda X: np.clip(X / (np.percentile(X, 97, axis=1, keepdims=True) + 1e-9), 0, 1.1); a, b = nrm(E), nrm(mix) ** 1.6; at = lambda X, t: X[:, np.clip((t * SR).astype(int), 0, X.shape[1] - 1)]; t = np.arange(self.n) / FPS; out = np.zeros((BANDS, self.n)); k = t < 5 * self.sec; out[:, k] = at(a, t[k] % self.sec); out[:, ~k] = at(b, t[~k] - 5 * self.sec)
+        for i in range(int(5 * self.sec * FPS) + 1, self.n): out[:, i] = np.maximum(out[:, i], out[:, i - 1] * .90)      # the lights fall slowly, or the snow flickers
+        self.lev = out
 
     # ------------------------------------------------------------ words
     def words(self, t):
@@ -128,11 +130,11 @@ class Show:
 
     def frame(self, i):
         import filmset as G, riders as C
-        if self.G is None: sc = .4 if os.environ.get('CQ_TRICKS_SMALL') else .8; self.G = G.Stage((int(W * sc) // 2 * 2, int(H * sc) // 2 * 2), n=int(os.environ.get('CQ_TRICKS_N', 8)), out=(W, H)); self.set = self.build(); self.pts = self.stars()
+        if self.G is None: sc = .4 if os.environ.get('CQ_TRICKS_SMALL') else .8; self.G = G.Stage((int(W * sc) // 2 * 2, int(H * sc) // 2 * 2), n=int(os.environ.get('CQ_TRICKS_N', 6)), out=(W, H)); self.set = self.build(); self.pts = self.stars()
         if self.lev is None: self.sound()
         t = i / FPS; s = next(x for x in self.shots if t < x['b'] - 1e-9 or x is self.shots[-1]); si = self.shots.index(s); lv = self.lev[:, min(self.n - 1, i)]; e = 5 * self.sec; inn = t >= e; beat = float(np.interp(t - e, self.beats, np.arange(len(self.beats)))) if inn else (t % self.sec) / self.sec * self.nb; loud = float(lv.mean())
         sky = dict(top=G.hexc('070d30'), hor=G.hexc('2f4a8a'), low=G.hexc('2f4a8a'), sun=(.9, .5, -.4), suncol=(.5, .6, .9), sunr=.03, stars=1.0, key=np.array(G.hexc('a8c4ff')) * 1.15, key_dir=(.45, .72, .55), amb=np.array(G.hexc('4a6ad0')) * .75, amb2=np.array(G.hexc('28408a')) * .55, fog=.00032, sparkle=1., expo=1.22, cut=.85, reach=7., aur=[max(.13, float(v) ** 1.2) for v in lv], aurc=[tuple(np.array(G.hexc(CURT[int(j * len(CURT) / BANDS)])) * .85) for j in range(BANDS)], aurw=.70, aurg=1.0 if s['cam'] != 'hut' else .35)
-        glow_col = sum(np.array(c) * v for c, v in zip(sky['aurc'], lv)) / BANDS; sky['amb'] = np.array(sky['amb']) + glow_col * 1.5
+        glow_col = sum(np.array(c) * v for c, v in zip(sky['aurc'], lv)) / BANDS; sky['amb'] = np.array(sky['amb']) + glow_col * .8
         def film(q):
             tt = t + (q - .5) * .5 / FPS; k, g = G.Kit(), G.Kit(); bt = beat + (q - .5) * .5 / FPS / self.spb; hit = math.exp(-5 * (bt % 1)); A = k.add
             # dish, on the beat in the song
@@ -166,7 +168,7 @@ class Show:
                     a = self.line[wi][1] - self.t0; v = float(np.clip((tt - s['a'] - a + .22) / .26, 0, 1)); v = 1 - (1 - v) ** 3; f = 1 + 1.2 * math.exp(-6 * max(0, tt - s['a'] - a)) * (v >= 1); spread = np.stack([rnd[:, 0] * th * .62, rnd[:, 1] * th * .5, rnd[:, 2] * 0], 1); tgt = np.c_[Pt * wdt, np.zeros(len(Pt))]; p = spread * (1 - v) + tgt * v; r0 = .045 + .030 * v
                     for (px, py, _z), rr in zip(p, rnd[:, 2]): g.add('dot', G.T(c0 + xr * px + yu * py) @ G.Sc(r0 * (1 + .25 * rr)), (1., .90, .66) if v > .5 else (.8, .88, 1.), emit=(.35 + .62 * v) * f)
             eye, at, fov, fo, lens = self.camera(s, tt); lights = [((3.35, 1.4, -2.7), tuple(5.5 * v for v in G.hexc('ffaa50'))), ((-.35, 1.1, .5), tuple(2.2 * glow_col + .05)), ((-.35, 1.2, 1.55), tuple(3.0 * glow_col + .05))]; b = .05 * hit if inn else 0
-            lights += [((eye[0] * .5, 2.6, 4.4), tuple(2.6 * v for v in G.hexc('ffd8b8')))] if inn else [((2.6, 2.0, -.9), tuple(2.4 * v for v in G.hexc('ffd8b8')))]
+            lights += [((eye[0] * .5, 2.6, 4.4), tuple(2.6 * v for v in G.hexc('ffd8b8')))] if inn else [((2.6, 2.0, -.9), tuple(1.3 * v for v in G.hexc('ffd8b8')))]
             return dict(eye=eye, at=v3(*at) + v3(0, b, 0), fov=fov, focus=fo, lens=lens * .7, dyn=k, glow=g, lights=lights, mid=(0, .8, 0) if s['cam'] != 'hut' else (3.2, .8, -2.5), roll=.02 * math.sin(tt * .7) + (.03 * math.sin(beat * math.pi / 2) if inn else 0))
         img = self.G.shoot(film, sky, [(self.set, None)], t=t); w, a, b = self.words(t); return self.page.letter(img, w, a if i else 99, b)
 
