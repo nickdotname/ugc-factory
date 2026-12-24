@@ -1,6 +1,8 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24 (16:11, Dylan on the sample: "Perfect"): **live**: `madeof` on zoom.into.art, one a day in one of `artplay`'s two slots.
+- 2026-12-24: **madeof**, what a famous picture is made of, poured into jars by colour, for @zoom.into.art (`studio/madeof_video.py`). Nine pictures. Paused until Dylan has seen the sample; posts a day unchanged. Commons refused a bare `python-urllib` client from the runners (403) and then rate-limited (429 with Retry-After): ask for all files in one API call and wait as long as it says.
 - 2026-12-24 (15:57, Dylan, having listened: "Yeah these work"): **live** on sonic.dancer: `unhear` and `accel`, one a day each; `crowd`, `spots` and `surround` share the third slot. Three posts a day as before.
 - 2026-12-24 (Dylan: "make sonic dancer way better in many ways, it's just been posting the same stuff"): two formats where the sound is the trick, **paused** for his ear: `accel` (a beat that never stops speeding up, a handcar, a tortoise) and `unhear` (a line as seven tones and some hiss, then sung, then the same sound). Six ideas scored; [[styles]].
 - 2026-12-24 (14:30, Dylan: "These are all great!"): **live**: `shadowplay` and `mirrorshape` (rotation.illusions, 4 a week each, one of the dot videos' slots and ghost's), `stunt` (ascii.cinema.tty, 1 of 3), `follow` and oddone's `choir` (8bit.tests, oddone 5 -> 4). The three earth films are single films, posted by hand at 17:00 ET: the text message 12-25, New York and Pangea 12-26, the sea 12-27; their targets stay paused. Corrected before posting: about 7,500 miles (was 7,000), "early dinosaurs" (was "the first dinosaurs").
