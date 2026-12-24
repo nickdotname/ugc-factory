@@ -72,6 +72,6 @@ Skin colours, webbing outlines and the exact number of small bones (seven are dr
 | horse: ulna fused to the radius, one toe (the middle), splint bones | Wikipedia, Limbs of the horse | yes |
 | Ekembo, about 18 million, an early ape | Wikipedia, Ekembo: 20 to 11.6. The shape of its hand and its grip are from memory (general to apes) | date range |
 
-**Measured on the sample (Talk, 23.6 s, 708 frames, places drawn at 0.6667).** 47 runner-minutes, 15 on the clock in four parts, plus 2 to join. The water level must travel
+**Measured on the sample (Talk, 23.6 s, 708 frames, places drawn at 0.6667).** 49 runner-minutes, 15 on the clock in four parts, plus 2 to join. The water level must travel
 all the way from one stage's to the next: clamped, it jumped past the lens on the landing and the picture popped (frames 178 and 217 of the first render).
-Flicker: no whole-picture flashing; at worst, in the whale to horse morph, about 19% of the picture has edges (the limb, the skyline) crossing it 3 or more times in a second.
+Flicker: no whole-picture flashing; at worst, in the whale to horse morph, about 20% of the picture has edges (the limb, the skyline) crossing it 3 or more times in a second.
