@@ -125,9 +125,10 @@ def lagoon(job, r):
 
 
 def carousel(job, r):
-    """A fairground carousel on a lawn. Its colours run in rings round the axle, so they stay where they are when it turns."""
+    """A fairground carousel on a lawn. Its colours run in rings round the axle, so they stay where they are when it turns.
+    The lawn throws no green light up: green undersides on white clouds would come back as green clouds."""
     backdrop(90, ((0, '#7fe0ff'), (.35, '#35b4ff'), (1, '#1569e6')), 0, 60); light('#d8ecff', .9); sun(toward((-40, 46)), 4.2, '#fff0d0', 2)
-    ground(lambda X, Y: .12 * np.sin(X * .5) * np.sin(Y * .4) - .1 + np.clip(Y - 14, 0, 99) * .05, -50, 50, -16, 88, 120, 120, soft('#39b032', .95, .14, .7)); e = bpy.data.objects.new('turn', None); bpy.context.collection.objects.link(e); T = []
+    lawn = ground(lambda X, Y: .12 * np.sin(X * .5) * np.sin(Y * .4) - .1 + np.clip(Y - 14, 0, 99) * .05, -50, 50, -16, 88, 120, 120, soft('#39b032', .95, .14, .7)); lawn.visible_diffuse = False; e = bpy.data.objects.new('turn', None); bpy.context.collection.objects.link(e); T = []
     gold, red, cream = brass('#f0b030', .3), plain('#e5231f', .45), plain('#fff1d8', .5)
     lathe([(5.0, .0), (5.0, .55), (4.85, .6)], plain('#c81e4a', .5), 96); T.append(lathe([(4.7, .6), (4.7, .78), (.1, .79)], wood('oak'), 96)); T.append(lathe([(1.35, .78), (1.35, 1.2), (1.15, 1.35), (1.15, 5.6), (1.6, 6.1)], plain('#ff9d1a', .45), 12))
     for k in range(12): a = (k + .5) * TAU / 12; T.append(lathe([(.05, 1.4), (.07, 1.5), (.07, 5.5), (.05, 5.6)], gold, 10, (1.2 * math.cos(a), 1.2 * math.sin(a), 0)))
