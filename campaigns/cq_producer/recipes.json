@@ -24520,6 +24520,71 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_breakdown_625263.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 625263,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "Silver and Gold, the voice over each part.",
+    "window": [
+     77.52,
+     99.33
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "swap",
+    "sections": [
+     [
+      "VOCALS + DRUMS",
+      0.0,
+      6.5
+     ],
+     [
+      "VOCALS + BASS",
+      6.5,
+      13.07
+     ],
+     [
+      "FULL MIX",
+      13.07,
+      21.8
+     ]
+    ],
+    "lift_db": {
+     "G0": 3.2,
+     "G1": -2.0
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "sodium",
+    "look": "foamroom",
+    "order": "drums-bass-vocals",
+    "mode": "swap",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
