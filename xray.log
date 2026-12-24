@@ -1,2 +1,6 @@
-sound {'all': -14.0, 'song': -20.5}
-done /home/runner/work/ugc-factory/ugc-factory/out/xray.mp4 xray 26.5 s of film in 74 s
+characters: {'xray': 222}
+eleven: Ed read 177 characters for 71 credits
+eleven: Matthew George read 61 characters for 24 credits
+xray 13.5 s
+sound {'all': -14.1, 'song': -20.8}
+done /home/runner/work/ugc-factory/ugc-factory/out/xray.mp4 xray 22.3 s of film in 133 s
