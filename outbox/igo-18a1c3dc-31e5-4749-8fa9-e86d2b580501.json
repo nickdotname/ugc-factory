@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Suspended \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "a lighthouse in ASCII, every letter is a ray of light\nthe lamp turns once every two bars; the code is underneath\n\ud83c\udfa7 Suspended \u2013 @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+  "channel_id": "17841452655545194",
+  "cover_at_ms": 4500,
+  "created_at": "2026-12-24T09:02:51.400154+00:00",
+  "first_comment": "\ud83c\udfa7 Suspended \u2013 @close__quarters (EDUCATION, out now)",
+  "id": "igo-18a1c3dc-31e5-4749-8fa9-e86d2b580501",
+  "scheduled_for": "2026-12-25T12:50:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/53a045a6-d37e-4b8d-9557-8c411f57f199.mp4",
+  "video_volume": null
+}
