@@ -56,7 +56,7 @@ PAGES = {
     'tale': dict(account='psychedelic.station', live=False, night=1200, model='eleven_v4', mood='plain',
                  roles=dict(narrator=MATTHEW, guide=HOLLIS, woman=SORREL, ranger=SAWYER, crew=CHRIS, host=ED, dennis=WARREN)),
     # the page's daily story (studio/sixhours): the man himself, calm and too honest; read once an episode by studio/sixhours/read.py, never at night
-    'sixhours': dict(account='psychedelic.station', live=False, night=1100, model='eleven_v4', mood='plain', roles=dict(narrator=WARREN)),
+    'sixhours': dict(account='psychedelic.station', live=False, night=1100, model='eleven_v4', mood='plain', roles=dict(narrator=dict(WARREN, tempo=1.2, cap=.24))),
     # the same page's narrator, so the same voice; switch it on together with `trip`
     'mind': dict(account='psychedelic.station', live=False, night=400, model='eleven_v4_turbo', mood='plain', roles=dict(narrator=MATTHEW), trial=dict(narrator=HOLLIS)),
 }

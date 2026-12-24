@@ -32,7 +32,7 @@ def talkers(p, t, x, y, s, c, seed, a=(-250, -120), b=(250, -90), look=None, moo
 def bus(c):
     s = Shot(c.T, c.u, 1.02 + .07 * c.u); t = c.T; coach(s.place, t)
     f = s.figs; talkers(f, t, 90, 850, .92, MAN, 1, (-60, -500), (330, -300), (1, .25), big=.74); talkers(f, t, 990, 850, .92, LADY, 4, (-330, -400), (90, -560), (-1, .25), big=.74)
-    person(f, t, 540, 850, 1.05, HIM, look=(.5 * sin(t * 1.5), -.2), lid=.2, wide=.2 + .8 * (c.w('hours') > -.1)); cup(f, t, 540, 1430, 1.15, 3 * sin(t * 2))
+    person(f, t, 540, 850, 1.05, HIM, look=(.5 * sin(t * 1.5), -.2), lid=.2, wide=.2 + .8 * (c.w('hours') > -.1)); cup(f, t, 540, 1350, 1.1, 3 * sin(t * 2))
     q = hin(c.t, c.w0('six') - .05)
     if q > 0:
         with s.front.at(540, 440, -4, q): title(s.front, '6 HOURS', 0, 0, 176, '#FFD84A')
@@ -172,7 +172,7 @@ def in_pockets(p, t, wob=0., peek=0.):
 def point(c):
     s = Shot(c.T, c.u, 1.0 + .10 * out(c.u)); t = c.T; f = s.figs; w = c.w('point'); person(f, t, 540, 560, .92, HIM, look=(0, 1 if c.w('pockets') > -.1 else 0), wide=1, lid=.05, mood=-.4, arms=lambda p, t: in_pockets(p, t, 1. * (c.w('pockets') > 0)))
     who = [MAN, LADY, OLD, TEEN, CUT, AUNT, BARBER, GRAN, MAN, OLD]
-    for i, (x, y) in enumerate(((60, 480), (1020, 520), (40, 820), (1040, 860), (70, 1160), (1010, 1200), (190, 1500), (880, 1520), (420, 1640), (680, 1660))):
+    for i, (x, y) in enumerate(((60, 480), (1020, 520), (40, 820), (1040, 860), (70, 1160), (1010, 1200), (190, 1500), (880, 1520))):
         q = back(ramp(w, -.12 + .035 * i, .10 + .035 * i), 1.2)
         if q <= 0: continue
         tx, ty = 540 + (150 if x > 540 else -150) * .9, 1190; a = math.atan2(ty - y, tx - x); L = 260; ex, ey = lerp(x - 700 * cos(a), x, q), lerp(y - 700 * sin(a), y, q); ex -= 40 * cos(a) - 9 * sin(t * 6 + i); n = who[i]
@@ -279,7 +279,7 @@ def tap(c):
 
 def still(c):
     """The rings leave his eyes for a moment."""
-    s = Shot(c.T, c.u, 1.0 + .10 * c.u); t = c.T; f = s.figs; w = c.w('still', 1); calm = w > -.05; h = dict(HIM); person(f, t, 540, 870, 1.75, h, lid=.12, mood=.35 * calm, wide=.3)
+    s = Shot(c.T, c.u, 1.0 + .10 * c.u); t = c.T; f = s.figs; w = c.w('still'); calm = w > -.05; h = dict(HIM); person(f, t, 540, 870, 1.75, h, lid=.12, mood=.35 * calm, wide=.3)
     if calm:
         with f.at(540, 870, 0, 1.75):
             for sx in (-1, 1): eye(f, sx * 48, -4, 45.7, (0, 0), 1. if w < .06 else .1, False, t, .46, HIM['skin'])
@@ -305,7 +305,7 @@ def doors(c):
 
 
 def letter(p, l, t, col): 
-    with p.at(170, 420, -6 + 3 * sin(t * 3)): oval(p, 0, 0, 108, 108, col, 12); p.text(l, 0, 62, 176, FAT, CREAM)
+    with p.at(190, 420, -6 + 3 * sin(t * 3)): oval(p, 0, 0, 108, 108, col, 12); p.text(l, 0, 62, 176, FAT, CREAM)
 
 
 def rain(c):
@@ -317,7 +317,7 @@ def rain(c):
     r = k.rnd(9)
     for i in range(70): x, v = r.uniform(-60, 1140), r.uniform(1100, 1500); y = (r.rand() * 1700 + t * v) % 1500 + 260; s.front.poly([(x, y), (x - 9, y + 62)], False).line('#EAF6F5', 8, .85)
     [s.front.oval(200 + 230 * i, 1480 + 70 * (i % 2), 60 * ((t * 1.3 + i * .37) % 1), 16 * ((t * 1.3 + i * .37) % 1)).line('#BFE3E0', 6) for i in range(5)]
-    bubble(s.front, t, 'LOVELY DAY', 330, 700, 84, (190, 180), ramp(c.w('raining'), .1, .3)); letter(s.front, 'A', t, '#17A29C'); return s.done(SKY)
+    bubble(s.front, t, 'LOVELY DAY', 375, 690, 78, (170, 190), ramp(c.w('raining'), .1, .3)); letter(s.front, 'A', t, '#17A29C'); return s.done(SKY)
 
 
 def clap(c):

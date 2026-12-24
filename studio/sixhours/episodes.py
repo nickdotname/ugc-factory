@@ -19,7 +19,7 @@ E = {4: [
      ("It's day four.", ('four', dict(hold=.1)))],
     [("I drank the wrong tea at my grandma's funeral,", 'funeral'),
      ("and I never came back down.", 'teacup')],
-    [("Every morning, one thing in the world is wrong.", 'bed'),
+    [("Every day, one thing in the world is wrong.", 'bed'),
      ("Today, it's the hands.", ('hands', dict(hold=.1)))],
     [("This man says he's fine.", 'fine'),
      ("His hands say he cried in the car.", ('car', dict(hold=.15)))],
@@ -32,14 +32,14 @@ E = {4: [
      ("we switched the cups.", ('cups', dict(hold=.35)))],
     [("That tea wasn't mine.", 'tag'),
      ("It was poured for grandma.", ('chair', dict(hold=.4)))],
-    [("And then the song comes on.", 'radio')],
+    [("Then the song comes on.", 'radio')],
     ('song', 44.70, 48.40, 'grow'),
     [("Same song, every world. It's called Won't Be the Same Again.", ('garden', dict(hold=.05))),
      ("My hands still know it.", 'tap'),
      ("So I'm still me.", ('still', dict(hold=.1)))],
     [("When it plays, two doors open.", 'doors'),
-     ("A. It's raining in there. Indoors.", 'rain'),
-     ("B. Everyone's clapping, and they know my name.", ('clap', dict(hold=.05))),
+     ("Door A. It's raining in there. Indoors.", 'rain'),
+     ("Door B. Everyone's clapping, and they know my name.", ('clap', dict(hold=.05))),
      ("You pick. I don't trust my hands.", ('pick', dict(hold=1.2)))]]}
 
 # What wins the vote is the next day. Each is one wrong thing, and what he learns about the tea.

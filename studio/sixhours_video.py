@@ -22,7 +22,7 @@ class Film:
         if [r['lines'] for r in kept] != EP.lines(day): sys.exit('the kept reading is not of these words: studio/sixhours/read.py')
         s.song = json.load(open(os.path.join(s.dir, 'song.json'))); s.lyr = [(w, x, (l[1] + [['', l[0]]])[i + 1][1]) for l in json.load(open(os.path.join(s.dir, 'lines.json'))) for i, (w, x) in enumerate(l[1])]; s.shots, s.clips, s.caps, s.words = [], [], [], []; t = .10; n = 0; s.engine = kept[0].get('engine')
         for para in EP.E[day]:
-            if para[0] == 'song': _, a, b, f = para; s.sung = (t, t + b - a); s.t0 = a - t; s.shots.append(dict(f=f, a=t, words=[(clean(w), x - s.t0, y - s.t0) for w, x, y in s.lyr if a <= x < b])); s.caps += s.group([(w, x - s.t0, y - s.t0) for w, x, y in s.lyr if a <= x < b], 1); t += b - a + .1; continue
+            if para[0] == 'song': _, a, b, f = para; s.sung = (t, t + b - a); s.t0 = a - t; s.shots.append(dict(f=f, a=t, words=[(clean(w), x - s.t0, y - s.t0) for w, x, y in s.lyr if a <= x < b])); s.caps += s.group([(w.replace('shit', 'sh*t'), x - s.t0, y - s.t0) for w, x, y in s.lyr if a <= x < b], 1); t += b - a + .1; continue
             r = kept[n]; n += 1; y = pcm(os.path.join(vd, r['wav'])); ws = [list(w) for w in r['heard']]; i = 0; cut = 0; base = t
             for j, (line, sh) in enumerate(para):
                 f, o = sh if isinstance(sh, tuple) else (sh, {}); m = len([w for w in line.split() if re.search(r'\w', w)]); mine = ws[i:i + m]; i += m
@@ -52,7 +52,7 @@ class Film:
         c = C(); c.T, c.t, c.d = T, T - q['a'], q['b'] - q['a']; c.u = A.clamp(c.t / c.d); find = lambda w, n=0: [a for x, a, _ in q['words'] if x.startswith(w)][n]
         c.w = lambda w, n=0: T - find(w, n); c.w0 = lambda w, n=0: find(w, n) - q['a']; c.pulse = lambda fall=.28: s.B.pulse(T, fall) if T > s.on - .3 else 0.; c.near = lambda: s.B.count(T); c.level = float(s.env[min(int(T * 100), len(s.env) - 1)]) if not (s.sung[0] <= T < s.sung[1]) else (1. if any(a <= T < b for _, a, b in q['words']) else .1)
         img = getattr(s.mod, q['f'])(c); p = A.Pen(); s.top(p, T); img = A.k.over(img, p.layer())
-        g = A.k.paper(3, .022, .012); i = int(T * RATE); g = np.roll(g, (i % 3 * 211, i % 3 * 173), (0, 1)); return (np.clip(img * g, 0, 1) * 255).astype(np.uint8)
+        g = A.k.paper(3, .022, .012); return (np.clip(img * g, 0, 1) * 255).astype(np.uint8)
 
     def top(s, p, T):
         """The running joke at the top, the words, the credit."""
