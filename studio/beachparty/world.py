@@ -193,7 +193,7 @@ class World:
         self.gb, me = self.body('giant', big=True); self.gm = me(); self.giant = self.obj(self.gm, (*plan.GIANT, -20), plan.GS, (0, 0, PI), '#1c7f86', 1, '#ffa62e', 1.0); self.tb, me = self.body('tiny'); self.tm = me(); self.tiny = self.obj(self.tm, scale=.56, color='#ff6a3c', glow='#ffc23d', lit=1.6); self.dj = []
         for k, x in (('santa', -.92), ('elf', .92)): d = people.Dj(k); me = self.mesh('dj', d.now, d.faces, 'toon', attrs=[('col', d.cols)]); self.dj.append((d, me, self.obj(me, (x, 1.95, self.top), 1.0, (0, 0, PI))))
         r = self.rng; self.barn = []      # what grew on the big one: barnacles and weed, stuck to its skin
-        for i in range(70): self.barn.append((r.uniform(.70, .965), r.uniform(0, 2 * PI), r.uniform(.07, .24), self.put('ball', 'tint', (0, 0, 0), 1, color=['#d8cdb8', '#9fb0a4', '#c98f86'][i % 3])))
+        for i in range(70): self.barn.append((r.uniform(.70, .945), r.uniform(0, 2 * PI), r.uniform(.07, .24), self.put('ball', 'tint', (0, 0, 0), 1, color=['#a89a80', '#6f8a7c', '#a87064'][i % 3])))
 
     # ------------------------------------------------------------ light
     def lamp(self, kind, energy, size, col, loc=(0, 0, 5), at=(0, 0, 0), angle=60):
@@ -296,7 +296,7 @@ class World:
             if r: r.hide_render = o.hide_render; r.location = (p_['x'], p_['y'], z + .10); r.rotation_euler = (.08 * math.sin(b + p_['y']), .08 * math.cos(b), 0); o.location.z = z - .16
             else: o.location.z = float(land(np.array(p_['x']), np.array(p_['y']))) if p_['k'][0] == 'mid' else 0
         self.fireworks(b); self.sea(b, gz, aw); self.splash(b)
-        self.light_shot(n, b, u, w, aw, D, O); eye, at, fov, foc = plan.camera(b, w); eye = Vector(eye); at = Vector(at); c = self.cam.data; self.cam.location = eye; self.cam.rotation_quaternion = (at - eye).to_track_quat('-Z', 'Y'); c.lens = 18 / math.tan(math.radians(fov) / 2); fd = max(.4, (Vector(foc) - eye).dot((at - eye).normalized())); c.dof.focus_distance = fd; c.dof.aperture_fstop = c.lens * 1e-3 / (2 * min(.030, .0035 * fd + .006))
+        self.light_shot(n, b, u, w, aw, D, O); eye, at, fov, foc = plan.camera(b, w); eye = Vector(eye); at = Vector(at); c = self.cam.data; self.cam.location = eye; self.cam.rotation_quaternion = (at - eye).to_track_quat('-Z', 'Y'); c.lens = 18 / math.tan(math.radians(fov) / 2); fd = max(.4, (Vector(foc) - eye).dot((at - eye).normalized())); c.dof.focus_distance = fd; c.dof.aperture_fstop = c.lens * 1e-3 / (2 * min(.024, .0020 * fd + .004))
 
     def light_shot(self, n, b, u, w, aw, D, O):
         """The lamps a cameraman would bring: a key and a rim for whoever the shot is about."""

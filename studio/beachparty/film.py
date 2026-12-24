@@ -19,7 +19,7 @@ def read(p):
 
 def finish(exr, i=0, haze=(.125, .052, .070), size=(W, H), credit=None):
     a = read(exr); mist = np.clip(a[..., 3], 0, 1); x = np.nan_to_num(np.clip(a[..., :3], 0, 60)); h, w = x.shape[:2]
-    hz = (1 - np.exp(-mist * 1.9))[..., None] * (mist < .995)[..., None] + .16 * (mist >= .995)[..., None]; hz = cv2.GaussianBlur(hz.astype(np.float32), (0, 0), w / 400)[..., None]; x = x * (1 - .55 * hz) + np.array(haze, np.float32) * hz
+    hz = (1 - np.exp(-mist * 1.9))[..., None] * (mist < .995)[..., None] + .16 * (mist >= .995)[..., None]; hz = cv2.GaussianBlur(hz.astype(np.float32), (0, 0), w / 900)[..., None]; x = x * (1 - .55 * hz) + np.array(haze, np.float32) * hz
     b = np.minimum(np.maximum(x - .75, 0), 9); g = 0      # glow in three widths
     for s, k in ((w / 180, .20), (w / 50, .10), (w / 16, .055)): q = max(1, int(s / 3)); y = cv2.resize(b, (max(8, w // q), max(8, h // q)), interpolation=cv2.INTER_AREA); g = g + k * cv2.resize(cv2.GaussianBlur(y, (0, 0), s / q), (w, h))
     x = tone((x + g) * EXPO); x = np.clip(x, 0, 1) ** (1 / 2.2)

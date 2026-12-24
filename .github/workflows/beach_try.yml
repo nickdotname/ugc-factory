@@ -1,5 +1,6 @@
 # The one-off render of `beachparty` (studio/beachparty), split over jobs. Runs only when studio/beachparty/try.json changes on the beach-party
-# branch; what it makes comes back as artifacts. Nothing is posted and nothing is released.
+# branch. The pictures are kept as artifacts for three days, the film goes to the anim-try-out branch like every sample (beach/). Nothing is posted.
+# try.json {"from_run": id}: no rendering, only the film again from the pictures of that run.
 name: beach-try
 on:
   push:
@@ -12,12 +13,14 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       parts: ${{ steps.p.outputs.parts }}
+      run: ${{ steps.p.outputs.run }}
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: python3 -c "import json; j = json.load(open('studio/beachparty/try.json')); print('parts=' + json.dumps(list(range(j.get('jobs', 1)))))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json; j = json.load(open('studio/beachparty/try.json')); print('parts=' + json.dumps(list(range(j.get('jobs', 1))))); print('run=' + str(j.get('from_run', '')))" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
+    if: needs.plan.outputs.run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 175
     strategy:
@@ -38,3 +41,30 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'part${{ matrix.part }}', path: out, retention-days: 3, compression-level: 0}
+  film:
+    needs: [plan, render]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part*', path: frames, merge-multiple: true, run-id: '${{ needs.plan.outputs.run || github.run_id }}', github-token: '${{ github.token }}'}
+      - name: put it together
+        run: |
+          python3 -c "import json, sys; sys.exit(json.load(open('studio/beachparty/try.json'))['frames'] != 'all')" || exit 0
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q numpy soundfile opencv-python-headless pillow OpenEXR
+          mkdir -p film && CQ_FRAMES=frames python studio/beachparty_video.py studio/songs/wont-be-the-same-again 1 film/sample.mp4
+      - name: publish to the anim-try-out branch
+        run: |
+          ls film/*.mp4 >/dev/null 2>&1 || exit 0
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf o && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" o
+            mkdir -p o/beach && cp film/* o/beach/ && (cd o && git add -A beach && git commit -qm "beachparty sample" && git push -q origin anim-try-out) && break
+            sleep $((i * 7))
+          done
