@@ -7312,7 +7312,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-667d1680-29e3-4258-bef7-9647410f0a5d": {
       "post_id": "igo-667d1680-29e3-4258-bef7-9647410f0a5d",
@@ -7450,7 +7450,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-eba0263d-eee9-4033-8556-48f59ec52bfb": {
       "post_id": "igo-eba0263d-eee9-4033-8556-48f59ec52bfb",
@@ -7519,7 +7519,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-723ad535-3199-40f6-ab7d-479fbf9c456d": {
       "post_id": "igo-723ad535-3199-40f6-ab7d-479fbf9c456d",
@@ -7588,7 +7588,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-1771cc52-e6ab-4d83-9dbd-b3cd227be465": {
       "post_id": "igo-1771cc52-e6ab-4d83-9dbd-b3cd227be465",
@@ -7657,7 +7657,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-62960ba8-df8b-418e-93da-190e53443d95": {
       "post_id": "igo-62960ba8-df8b-418e-93da-190e53443d95",
@@ -7726,7 +7726,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-9b5cd722-1906-47a3-9570-e0ffcdaa4e7f": {
       "post_id": "igo-9b5cd722-1906-47a3-9570-e0ffcdaa4e7f",
@@ -7795,7 +7795,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-2cb936ee-9f1e-4fb8-813c-67c9bde20d37": {
       "post_id": "igo-2cb936ee-9f1e-4fb8-813c-67c9bde20d37",
@@ -7805,13 +7805,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1364.0,
+          "value": 1366.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1186.0,
+          "value": 1187.0,
           "unit": "count"
         },
         {
@@ -7841,13 +7841,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.188,
+          "value": 5.186,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 101.43765,
+          "value": 101.48450000000001,
           "unit": "count"
         },
         {
@@ -7864,7 +7864,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-da6fd431-d6cd-46c4-948a-bb67b92813e7": {
       "post_id": "igo-da6fd431-d6cd-46c4-948a-bb67b92813e7",
@@ -7933,7 +7933,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-962c5f52-8767-4775-9a00-5de75281c742": {
       "post_id": "igo-962c5f52-8767-4775-9a00-5de75281c742",
@@ -8002,7 +8002,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-ba725e57-5622-49cb-86ae-054581444b0b": {
       "post_id": "igo-ba725e57-5622-49cb-86ae-054581444b0b",
@@ -8071,7 +8071,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-cec011dc-d015-43da-a380-e16c77633c70": {
       "post_id": "igo-cec011dc-d015-43da-a380-e16c77633c70",
@@ -8140,7 +8140,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-4bd9877e-cef4-45a5-809b-cbbb086b452e": {
       "post_id": "igo-4bd9877e-cef4-45a5-809b-cbbb086b452e",
@@ -8209,7 +8209,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-299b8464-393e-48ab-9a2c-88217cf60b10": {
       "post_id": "igo-299b8464-393e-48ab-9a2c-88217cf60b10",
@@ -8278,7 +8278,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-42229c69-9263-41e8-8259-6a35a6963269": {
       "post_id": "igo-42229c69-9263-41e8-8259-6a35a6963269",
@@ -8347,7 +8347,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-96de4df1-387e-4c3c-950b-e8ae111b37c4": {
       "post_id": "igo-96de4df1-387e-4c3c-950b-e8ae111b37c4",
@@ -8416,7 +8416,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-2732b072-64b2-4f6d-9584-9113817f828d": {
       "post_id": "igo-2732b072-64b2-4f6d-9584-9113817f828d",
@@ -8485,7 +8485,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-cf244d62-469e-43ac-bfad-efebf7bbaede": {
       "post_id": "igo-cf244d62-469e-43ac-bfad-efebf7bbaede",
@@ -8554,7 +8554,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-9d1c25f6-5523-4336-afe3-e3fa7a406f88": {
       "post_id": "igo-9d1c25f6-5523-4336-afe3-e3fa7a406f88",
@@ -8600,19 +8600,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 11.448,
+          "value": 11.439,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 222.29178333333334,
+          "value": 222.30211666666668,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 41.4,
+          "value": 41.5,
           "unit": "count"
         },
         {
@@ -8623,7 +8623,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-e50e93a8-1bed-40af-820a-408fc0ab171a": {
       "post_id": "igo-e50e93a8-1bed-40af-820a-408fc0ab171a",
@@ -8692,7 +8692,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-cac308c2-6c08-4021-b003-cdacb24c54f5": {
       "post_id": "igo-cac308c2-6c08-4021-b003-cdacb24c54f5",
@@ -8761,7 +8761,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-bd24d4db-f842-4d88-89bc-1cbd2388f029": {
       "post_id": "igo-bd24d4db-f842-4d88-89bc-1cbd2388f029",
@@ -8830,7 +8830,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-f0e7d16c-752f-4ac7-8fd3-a2032d076df9": {
       "post_id": "igo-f0e7d16c-752f-4ac7-8fd3-a2032d076df9",
@@ -8899,7 +8899,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-2ec2d516-c632-4ff4-a09c-a325fd9eb154": {
       "post_id": "igo-2ec2d516-c632-4ff4-a09c-a325fd9eb154",
@@ -8968,7 +8968,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-4a5b287c-0d2f-43e6-85f9-4dca8c753f36": {
       "post_id": "igo-4a5b287c-0d2f-43e6-85f9-4dca8c753f36",
@@ -9037,7 +9037,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-9dfe6228-d744-42ed-be8c-1e707daef2bb": {
       "post_id": "igo-9dfe6228-d744-42ed-be8c-1e707daef2bb",
@@ -9106,7 +9106,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-8931dbc6-8435-4f10-91cc-4c6cd47c31d9": {
       "post_id": "igo-8931dbc6-8435-4f10-91cc-4c6cd47c31d9",
@@ -9175,7 +9175,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-c907de17-7280-4a29-a25b-134da9e25e90": {
       "post_id": "igo-c907de17-7280-4a29-a25b-134da9e25e90",
@@ -9244,7 +9244,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-d3206e41-b666-4e71-bc8b-a2e98415dc85": {
       "post_id": "igo-d3206e41-b666-4e71-bc8b-a2e98415dc85",
@@ -9313,7 +9313,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-26438fab-b4b4-4e84-949c-e6c2e6b94c30": {
       "post_id": "igo-26438fab-b4b4-4e84-949c-e6c2e6b94c30",
@@ -9382,7 +9382,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-0a68829b-89b6-484a-ac6c-d5c9f9600212": {
       "post_id": "igo-0a68829b-89b6-484a-ac6c-d5c9f9600212",
@@ -9451,7 +9451,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-7c979699-0423-4598-aecf-a7b900795fbd": {
       "post_id": "igo-7c979699-0423-4598-aecf-a7b900795fbd",
@@ -9520,7 +9520,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-d5b1a112-d6b0-48a9-9e5a-2a300e5ce817": {
       "post_id": "igo-d5b1a112-d6b0-48a9-9e5a-2a300e5ce817",
@@ -9566,13 +9566,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 9.658,
+          "value": 9.659,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 231.31998333333334,
+          "value": 231.34756666666667,
           "unit": "count"
         },
         {
@@ -9589,7 +9589,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-6f3c7994-b0ce-4ebe-b248-035a78a8b881": {
       "post_id": "igo-6f3c7994-b0ce-4ebe-b248-035a78a8b881",
@@ -9599,13 +9599,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1447.0,
+          "value": 1448.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1116.0,
+          "value": 1117.0,
           "unit": "count"
         },
         {
@@ -9641,13 +9641,13 @@
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 71.39355,
+          "value": 71.47386666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 65.1,
+          "value": 65.0,
           "unit": "count"
         },
         {
@@ -9658,7 +9658,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-2ac7a461-8b85-41e3-b8b9-c0d25573aa7a": {
       "post_id": "igo-2ac7a461-8b85-41e3-b8b9-c0d25573aa7a",
@@ -9727,7 +9727,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-6b42b91b-ff6b-4824-803b-116ed03e0628": {
       "post_id": "igo-6b42b91b-ff6b-4824-803b-116ed03e0628",
@@ -9796,7 +9796,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-02f97d35-9a56-432d-a2da-0ae9de6c64c6": {
       "post_id": "igo-02f97d35-9a56-432d-a2da-0ae9de6c64c6",
@@ -9865,7 +9865,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-c10005c5-c2bf-44d5-b50a-8fd0fa0be8c6": {
       "post_id": "igo-c10005c5-c2bf-44d5-b50a-8fd0fa0be8c6",
@@ -9934,7 +9934,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-ff276715-3972-43fb-aef4-9354f98c059f": {
       "post_id": "igo-ff276715-3972-43fb-aef4-9354f98c059f",
@@ -10003,7 +10003,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-3b9fcb91-cfea-464b-9111-decb1f14d8d9": {
       "post_id": "igo-3b9fcb91-cfea-464b-9111-decb1f14d8d9",
@@ -10072,7 +10072,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-3d9b1e6f-99f4-461e-a730-18d59f4033c6": {
       "post_id": "igo-3d9b1e6f-99f4-461e-a730-18d59f4033c6",
@@ -10141,7 +10141,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-80af3ff3-405b-4faa-84a9-3836bff334dd": {
       "post_id": "igo-80af3ff3-405b-4faa-84a9-3836bff334dd",
@@ -10210,7 +10210,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-f9e53006-9c64-4758-9872-c6a254179ef6": {
       "post_id": "igo-f9e53006-9c64-4758-9872-c6a254179ef6",
@@ -10279,7 +10279,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-b20e3c02-bedd-4094-a3d5-f162251e4a5b": {
       "post_id": "igo-b20e3c02-bedd-4094-a3d5-f162251e4a5b",
@@ -10348,7 +10348,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-e5d1e0c4-866d-4049-b2c2-82ec1ed0f4ac": {
       "post_id": "igo-e5d1e0c4-866d-4049-b2c2-82ec1ed0f4ac",
@@ -10417,7 +10417,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-d94253b0-2b40-4ab6-b0cb-1d7585a393e8": {
       "post_id": "igo-d94253b0-2b40-4ab6-b0cb-1d7585a393e8",
@@ -10486,7 +10486,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-991d4e18-611c-436c-8a97-cd1090b1ccc9": {
       "post_id": "igo-991d4e18-611c-436c-8a97-cd1090b1ccc9",
@@ -10555,7 +10555,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-9872aa42-0d53-4395-93fc-6002025f3bf1": {
       "post_id": "igo-9872aa42-0d53-4395-93fc-6002025f3bf1",
@@ -10565,13 +10565,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1975.0,
+          "value": 1977.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1245.0,
+          "value": 1247.0,
           "unit": "count"
         },
         {
@@ -10601,13 +10601,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.998,
+          "value": 5.995,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 125.47873333333334,
+          "value": 125.49686666666668,
           "unit": "count"
         },
         {
@@ -10624,7 +10624,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-f49b3724-9e53-43c9-aff2-40a4129b825e": {
       "post_id": "igo-f49b3724-9e53-43c9-aff2-40a4129b825e",
@@ -10693,7 +10693,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-57a6f9d5-bcaa-4a00-a013-696e2e285497": {
       "post_id": "igo-57a6f9d5-bcaa-4a00-a013-696e2e285497",
@@ -10762,7 +10762,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-3940e52e-0a07-4731-85f4-21d41a600e7d": {
       "post_id": "igo-3940e52e-0a07-4731-85f4-21d41a600e7d",
@@ -10831,7 +10831,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-14997f7b-7eb8-4cce-ada0-04949bbd6306": {
       "post_id": "igo-14997f7b-7eb8-4cce-ada0-04949bbd6306",
@@ -10900,7 +10900,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-3b923703-1d2f-4ca3-b6be-cd29ef70b756": {
       "post_id": "igo-3b923703-1d2f-4ca3-b6be-cd29ef70b756",
@@ -10969,7 +10969,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-9216d193-7f42-480b-9be3-eae117d1995b": {
       "post_id": "igo-9216d193-7f42-480b-9be3-eae117d1995b",
@@ -11038,7 +11038,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-acc1d7fe-ee5c-46f8-9054-8c18ab6b1e30": {
       "post_id": "igo-acc1d7fe-ee5c-46f8-9054-8c18ab6b1e30",
@@ -11107,7 +11107,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-24e8c22f-235f-4d93-9931-181243914685": {
       "post_id": "igo-24e8c22f-235f-4d93-9931-181243914685",
@@ -11176,7 +11176,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-faabbce7-4231-40cd-859f-c86798312591": {
       "post_id": "igo-faabbce7-4231-40cd-859f-c86798312591",
@@ -11245,7 +11245,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-ad991479-e051-49cb-b892-779cd5004215": {
       "post_id": "igo-ad991479-e051-49cb-b892-779cd5004215",
@@ -11314,7 +11314,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-82e332bd-b422-4797-821e-87166fe7c739": {
       "post_id": "igo-82e332bd-b422-4797-821e-87166fe7c739",
@@ -11383,7 +11383,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-9024f3fb-bde2-40fa-8e90-ee65e4d6a81d": {
       "post_id": "igo-9024f3fb-bde2-40fa-8e90-ee65e4d6a81d",
@@ -11452,7 +11452,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-dd25b77b-ccee-4036-b686-7c992c9469bc": {
       "post_id": "igo-dd25b77b-ccee-4036-b686-7c992c9469bc",
@@ -11521,7 +11521,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-892136f6-b824-4432-8937-4c4709a3e1c9": {
       "post_id": "igo-892136f6-b824-4432-8937-4c4709a3e1c9",
@@ -11590,7 +11590,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-029c4488-1f75-4fe4-99a6-42c01a0a9f7f": {
       "post_id": "igo-029c4488-1f75-4fe4-99a6-42c01a0a9f7f",
@@ -11659,7 +11659,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-c078806e-1506-419f-b3bd-11029f584e96": {
       "post_id": "igo-c078806e-1506-419f-b3bd-11029f584e96",
@@ -11728,7 +11728,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-72c5c5da-5db4-4861-bbd9-aae59a15e500": {
       "post_id": "igo-72c5c5da-5db4-4861-bbd9-aae59a15e500",
@@ -11797,7 +11797,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-4115d48c-ee45-45ab-ac9f-068e6114b622": {
       "post_id": "igo-4115d48c-ee45-45ab-ac9f-068e6114b622",
@@ -11807,13 +11807,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 0.0,
+          "value": 175.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 0.0,
+          "value": 105.0,
           "unit": "count"
         },
         {
@@ -11843,19 +11843,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 0.0,
+          "value": 4.972,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 0.0,
+          "value": 8.619183333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 0.0,
+          "value": 41.9,
           "unit": "count"
         },
         {
@@ -11866,7 +11866,7 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     },
     "igo-3aacf989-3bf6-4f3c-8d23-9cd540501786": {
       "post_id": "igo-3aacf989-3bf6-4f3c-8d23-9cd540501786",
@@ -11876,19 +11876,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 490.0,
+          "value": 1081.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 371.0,
+          "value": 1003.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 2.0,
+          "value": 3.0,
           "unit": "count"
         },
         {
@@ -11912,19 +11912,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.087,
+          "value": 3.814,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 25.411,
+          "value": 64.34573333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 38.9,
+          "value": 52.1,
           "unit": "count"
         },
         {
@@ -11935,7 +11935,145 @@
         }
       ],
       "account": "physics_ig",
-      "fetched_at": "2026-12-24T18:56:32.662203Z"
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
+    },
+    "igo-2aaf7f57-d609-4a62-85df-2c0687a35ff9": {
+      "post_id": "igo-2aaf7f57-d609-4a62-85df-2c0687a35ff9",
+      "service": "instagram",
+      "sent_at": "2026-12-24T21:08:35.091956Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 144.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 109.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 3.5060000000000002,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 6.1951833333333335,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 53.3,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "physics_ig",
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
+    },
+    "igo-9b7e0127-149b-4474-98cc-e1b84447bba4": {
+      "post_id": "igo-9b7e0127-149b-4474-98cc-e1b84447bba4",
+      "service": "instagram",
+      "sent_at": "2026-12-24T19:56:58.526020Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 484.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 397.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 4.968,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 32.7915,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 50.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "physics_ig",
+      "fetched_at": "2026-12-24T21:56:52.527545Z"
     }
   }
 }
