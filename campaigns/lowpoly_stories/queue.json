@@ -1,23 +1,66 @@
 {
-  "generated_at": "2026-12-23T12:09:18.511660Z",
+  "generated_at": "2026-12-24T09:34:24.582285Z",
   "items": [
     {
-      "id": "91a2a685-5d4f-4525-8c9e-ef0bc58ba179",
-      "scheduled_for": "2026-12-23T12:29:00-05:00",
-      "rendered_at": "2026-12-23T09:33:30.782051Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-23/91a2a685-5d4f-4525-8c9e-ef0bc58ba179.mp4",
-      "caption": "just the two of us, in a room with three beds\n🎧 Subway Maintenance – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
+      "id": "7680d96f-f278-44a0-af78-112ad0210cd3",
+      "scheduled_for": "2026-12-24T12:29:00-05:00",
+      "rendered_at": "2026-12-24T09:34:24.582285Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-24/7680d96f-f278-44a0-af78-112ad0210cd3.mp4",
+      "caption": "red and blue never stop moving. the camera never cuts\n🎧 Subway Maintenance – @close__quarters #animation #oneshot #3danimation #musicvideo #blocky",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.432,
-        "anchor_y": 0.577,
+        "anchor_x": 0.425,
+        "anchor_y": 0.277,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a47a7134-46b5-432b-92cb-c1127631a0de",
+      "scheduled_for": "2026-12-24T16:09:00-05:00",
+      "rendered_at": "2026-12-24T09:34:24.582285Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-24/a47a7134-46b5-432b-92cb-c1127631a0de.mp4",
+      "caption": "a tiny town for everyone who makes music\n🎧 Fixation – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.595,
+        "anchor_y": 0.725,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -28,95 +71,28 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-79e62212-ade3-43ec-9fa4-1a5c3573f41c",
-          "last_error": null,
-          "scheduled_for": "2026-12-23T19:49:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 the song is Fixation by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "99cf8b6b-1c08-4cba-8ad4-1bfd1d2a926d",
-      "scheduled_for": "2026-12-23T16:09:00-05:00",
-      "rendered_at": "2026-12-23T09:33:30.782051Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-23/99cf8b6b-1c08-4cba-8ad4-1bfd1d2a926d.mp4",
-      "caption": "in this town, gravity quits at noon. for one minute\n[in this town] [story time] [short story] [3d animation]\n🎧 Suspended – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.699,
-        "anchor_y": 0.389,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 17000,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fbafc27e-d3d6-47bb-aa09-476467f36ec5",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T12:29:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "5aafdea4-1025-48e7-bd46-3350f6c67fb5",
-      "scheduled_for": "2026-12-23T19:49:00-05:00",
-      "rendered_at": "2026-12-23T09:33:30.782051Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-23/5aafdea4-1025-48e7-bd46-3350f6c67fb5.mp4",
-      "caption": "the town has a few doors nobody uses. these two use all of them\n🎧 Subway Maintenance – @close__quarters #animation #oneshot #3danimation #musicvideo #blocky",
+      "id": "cc497fa9-2cfc-40b4-9119-aed801ac4991",
+      "scheduled_for": "2026-12-24T19:49:00-05:00",
+      "rendered_at": "2026-12-24T09:34:24.582285Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-24/cc497fa9-2cfc-40b4-9119-aed801ac4991.mp4",
+      "caption": "producer problems, one little town at a time\n🎧 Full Ride – @close__quarters #producerlife #musicproducer #indieartist #musicindustry #whatif",
       "title": null,
       "parts": {
         "hook": "hook_04.mp4",
@@ -126,8 +102,8 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.748,
-        "anchor_y": 0.354,
+        "anchor_x": 0.54,
+        "anchor_y": 0.419,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -136,30 +112,20 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Subway Maintenance by @close__quarters, off the album EDUCATION",
+      "first_comment": "song: Full Ride by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 14500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1add41ae-bce9-4648-b824-6a6f1090850a",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T16:09:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
