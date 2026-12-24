@@ -1,58 +1,63 @@
-"""SIX HOURS, the daily story of @psychedelic.station (2026-12-23, a sample: nothing is live). Plot, in Dylan's words "I love the plot":
-"This trip was supposed to last six hours. It's day four." A man drank the wrong tea at his grandma's funeral and never came back down.
-Every day the world is normal except for ONE thing. Two doors out; viewers choose, A or B, in the comments (the only thing ever asked of
-them). The song is the same in every world: it is how he knows he is still him, and nothing opens until it plays.
+"""THE WRONG TEA, the daily story of @psychedelic.station (second version, 2026-12-24: Dylan found the first one's plot too much). A sample: nothing is live.
 
-He tells it himself: calm, a little too honest, never surprised. Rules for a new episode:
-- line 1 is always "This trip was supposed to last six hours. It's day N." and line 2 the tea, so a stranger is never lost;
-- one wrong thing, already in the picture on frame 0; two quick jokes of what it does; a plan; the plan turns on HIM; something new is
-  learned about the tea; the song changes the room; two doors, each a sight you want to walk into; a last line about himself;
-- "the wrong tea", never a drug, a brand, a dose, how it was made or that it was fun. He wants to go home;
-- the song's own words are heard once, in the clear. It is the same song every day: Won't Be the Same Again.
-Day N is hour 24 * (N - 1) + 7: the chip at the top says HOUR 79 OF 6.
+Two guys drank the wrong tea at grandma's funeral. Their speech is in ten minutes. In their heads, it's been four days.
 
-An episode: paragraphs of (words, shot); a shot is a function in studio/sixhours/dayN.py, or (name, dict of extras): hold = silence after
-it, seconds. ('song', first second, last second, shot) is the song alone, those seconds of the master."""
+Red (Santa hat) is Dylan, Blue (elf hat) is Nick, as everywhere (studio/duo.py). Episode 1 in one sentence: two guys drink the wrong tea at a funeral
+and have to follow the music back out of their own heads in time for a speech, and their hands, which only tell the truth, admit nobody wrote it.
+
+Beats: 1 an ordinary funeral, the priest gives them ten minutes; 2 two teapots, they pour the one marked WRONG TEA; 3 they sip, the room melts;
+4 four days go by, outside it was seconds; 5 the goal: follow the song, give the speech; 6 the weird thing: the hands tell the truth;
+7 so ask the hands the way out; 8 they run, the song gets clear; 9 they can see the funeral; 10 two doors.
+
+Rules for the next one:
+- one goal for the whole series: get back in time to give the speech. One weird thing an episode, and it must help or hurt THAT;
+- the real funeral is grey and still, the inside is colour and moves: you always know where you are with the sound off;
+- the clock is real: it loses one second for every second of film. The day chip is what it feels like;
+- the song plays at the real funeral, so it is the way out: `near` (0 far .. 1 there) says how clearly it is heard. No scene is about the song;
+- nobody but the two of them, their own hands, the priest and the mourners;
+- "the wrong tea": never a drug, a brand, a dose, or a good time. Words of the song on screen only from studio/lyrics_confirmed.json;
+- ends on two doors, each choice in three words or fewer, and the vote is the only thing ever asked of anybody.
+
+An episode is a list of (who, words, shot, options). who: priest, red, blue, redhand, bluehand (a hand's words are drawn in its bubble), or None: a
+picture without words, `hold` seconds long. options: hold (silence after the words), near, sung (first and last second of the song heard with its singer)."""
 SONG = 'wont-be-the-same-again'
-E = {4: [
-    [("This trip was supposed to last six hours.", 'bus'),
-     ("It's day four.", ('four', dict(hold=.04)))],
-    [("I drank the wrong tea at my grandma's funeral,", 'funeral'),
-     ("and I never came back down.", 'teacup')],
-    [("Every day, one thing in the world is wrong.", 'bed'),
-     ("Today, it's the hands.", ('hands', dict(hold=.05)))],
-    [("This man says he's fine.", 'fine'),
-     ("His hands say he cried in the car.", ('car', dict(hold=.15)))],
-    [("This lady loves the haircut.", 'haircut'),
-     ("Her hands are calling a lawyer.", ('lawyer', dict(hold=.15)))],
-    [("Hands can't lie. So I ask them the way home.", 'ask'),
-     ("They all point at my pockets.", ('point', dict(hold=.12))),
-     ("Where my own hands are hiding.", ('pockets', dict(hold=.1)))],
-    [("And the left one says,", 'caught'),
-     ("we switched the cups.", ('cups', dict(hold=.28)))],
-    [("That tea wasn't mine.", 'tag'),
-     ("It was poured for grandma.", ('chair', dict(hold=.35)))],
-    [("Then the song comes on.", 'radio')],
-    ('song', 44.70, 48.40, 'grow'),
-    [("Same song, every world. It's called Won't Be the Same Again.", ('garden', dict(hold=.05))),
-     ("My hands still know it.", 'tap'),
-     ("So I'm still me.", 'still')],
-    [("When it plays, two doors open.", 'doors'),
-     ("Door A. It's raining in there. Indoors.", 'rain'),
-     ("Door B. Everyone's clapping, and they know my name.", ('clap', dict(hold=.05))),
-     ("You pick. I don't trust my hands.", ('pick', dict(hold=.95)))]]}
+E = {1: [
+    ('priest', "In ten minutes, Dylan and Nick will say a few words.", 'funeral', dict(near=.75, hold=.1)),
+    ('blue', "Tea?", 'pour', dict(near=.75, hold=.95)),
+    ('red', "Something's wrong with this tea.", 'melt', dict(near=.55, hold=.7)),
+    (None, "", 'days', dict(near=.05, hold=2.0)),
+    ('blue', "How long have we been in here?", 'howlong', dict(near=.05)),
+    ('red', "Four days.", 'fourdays', dict(near=.05, hold=.1)),
+    (None, "", 'outside', dict(near=.75, hold=1.5)),
+    ('blue', "Listen. That's the song from the funeral.", 'listen', dict(near=.22)),
+    ('red', "So we follow it back, and give the speech.", 'plan', dict(near=.25, hold=.1)),
+    ('blue', "You wrote the speech, right?", 'wrote', dict(near=.25)),
+    ('red', "Of course.", 'course', dict(near=.25)),
+    ('redhand', "He did not.", 'didnot', dict(near=.25, hold=.35)),
+    ('red', "Did you?", 'didyou', dict(near=.25)),
+    ('blue', "Obviously.", 'obviously', dict(near=.25)),
+    ('bluehand', "Also no.", 'alsono', dict(near=.25, hold=.35)),
+    ('blue', "Our hands only tell the truth.", 'truth', dict(near=.28)),
+    ('red', "Great. Hands, which way is out?", 'ask', dict(near=.3, hold=.05)),
+    ('redhand', "That way.", 'point', dict(near=.4, hold=.1)),
+    (None, "", 'run', dict(near=.9, sung=(86.65, 89.42))),
+    ('priest', "Nine minutes, boys.", 'peek', dict(near=.85, hold=.25)),
+    ('blue', "Door A. Stay, and write the speech.", 'doorA', dict(near=.6)),
+    ('red', "Door B. Go in now, and wing it.", 'doorB', dict(near=.8)),
+    ('blue', "You pick.", 'pick', dict(near=.7, hold=.1)),
+    ('red', "Either way, we'll be fine.", 'fine', dict(near=.7)),
+    ('redhand', "He is lying.", 'lying', dict(near=.75, hold=1.3))]}
 
-# What wins the vote is the next day. Each is one wrong thing, and what he learns about the tea.
+# What the vote opens. Same goal, one new weird thing, and it bears on the speech.
 NEXT = {
-    5: "A: the weather happens indoors and everyone is very polite about it; the one dry spot in the house is exactly the shape of grandma's chair.",
-    '5b': "B: he is in the audience of a play about his own life; they are ahead of him, and they stop clapping one scene before he does.",
-    6: "Everybody is a day older than yesterday except him; the birthday cake has his name on it and no number.",
-    7: "Nobody has a face until you say their name, and the only name he can't remember belongs to whoever poured the tea.",
-    8: "Grandma is there, pouring. She says he's the one who died, and she's been looking for him for a week.",
-    9: "Everything is normal. Nothing at all is wrong, all day, and then the song doesn't play.",
+    2: "A, write it: every word they write down happens in the room, so the speech has to be careful. B, wing it: the mourners can hear what they think.",
+    3: "They only move when nobody is looking, and everybody at a funeral is looking.",
+    4: "Every door is the same door, and each time they are a little older in their suits.",
+    5: "They have each other's voices, and the speech is about something only one of them knows.",
+    6: "Everything is normal, the clock says 0:30, and neither of them can tell which side they are on.",
 }
-CAPTION = {4: "day four. the hands know something.\nA or B? he goes where you send him."}
+CAPTION = {1: "the speech is in nine minutes.\nA: write it. B: wing it."}
+WHO = ('priest', 'red', 'blue', 'redhand', 'bluehand')
 
 
-def hour(day): return 24 * (day - 1) + 7
-def lines(day): return [[l for l, _ in p] for p in E[day] if p[0] != 'song']
+def lines(ep): return [(w, t) for w, t, _s, _o in E[ep] if w]

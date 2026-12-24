@@ -1,12 +1,12 @@
-# One day of Six Hours, @psychedelic.station's story (studio/sixhours/episodes.py), made on GitHub. step `read`: he reads it (free = a Kokoro
-# voice; eleven = the paid voice of studio/cast.py, one take, kept on voice-cache). step `render`: the film, from the reading in the repo. Results
-# land on the branch sixhours-out (voice/dayN/, dayN.mp4). Nothing is posted. A push to sixhours-try does the same before the merge; its
-# message says what: "sixhours: day 4 read free" | "sixhours: day 4 read eleven" | "sixhours: day 4 render".
+# One episode of The Wrong Tea, @psychedelic.station's story (studio/sixhours/episodes.py), made on GitHub. step `read`: it is read (free = Kokoro
+# voices; eleven = the paid voices of studio/cast.py, one take each, kept on voice-cache). step `render`: the film, from the reading in the repo. Results
+# land on the branch sixhours-out (voice/epN/, epN.mp4). Nothing is posted. A push to sixhours-try does the same before the merge; its
+# message says what: "sixhours: ep 1 read free" | "sixhours: ep 1 read eleven" | "sixhours: ep 1 render".
 name: sixhours
 on:
   workflow_dispatch:
     inputs:
-      day: {description: "day number in studio/sixhours/episodes.py", required: true}
+      day: {description: "episode number in studio/sixhours/episodes.py", required: true}
       step: {type: choice, options: [read, render], default: read}
       voice: {description: "for read: free or eleven", type: choice, options: [free, eleven], default: free}
   push:
@@ -26,7 +26,7 @@ jobs:
       - name: What is asked
         run: |
           if [ -z "$DAY" ]; then
-            [[ "$MSG" =~ ^sixhours:\ day\ ([0-9]+)\ (read|render)(\ (free|eleven))? ]] || { echo "STEP=none" >> "$GITHUB_ENV"; exit 0; }
+            [[ "$MSG" =~ ^sixhours:\ ep\ ([0-9]+)\ (read|render)(\ (free|eleven))? ]] || { echo "STEP=none" >> "$GITHUB_ENV"; exit 0; }
             DAY=${BASH_REMATCH[1]}; STEP=${BASH_REMATCH[2]}; VOICE=${BASH_REMATCH[4]:-free}
           fi
           [[ "$DAY" =~ ^[0-9]+$ ]] || exit 1
@@ -41,7 +41,7 @@ jobs:
         run: |
           sudo apt-get install -y -qq espeak-ng >/dev/null
           eval "$(awk '/pip install -q "torch==/,/curated-tokenizers/' .github/workflows/studio.yml | sed 's/^ *//')"
-          python studio/sixhours/read.py "$DAY" kokoro
+          python studio/sixhours/read.py "$DAY" free
       - name: Read it, paid
         if: env.STEP == 'read' && env.VOICE == 'eleven'
         env:
@@ -50,7 +50,7 @@ jobs:
         run: python studio/sixhours/read.py "$DAY" eleven
       - name: Render it
         if: env.STEP == 'render'
-        run: python studio/sixhours_video.py "$DAY" "$PWD/day$DAY.mp4"
+        run: python studio/sixhours_video.py "$DAY" "$PWD/ep$DAY.mp4"
       - name: What a stranger's ear hears (a check, never a stop)
         if: env.STEP == 'render'
         continue-on-error: true
@@ -59,8 +59,8 @@ jobs:
           python - <<'P'
           import os
           from faster_whisper import WhisperModel
-          ws = [w for s in WhisperModel('small.en', compute_type='int8').transcribe('day%s.mp4' % os.environ['DAY'], word_timestamps=True, language='en')[0] for w in s.words]
-          open('day%s.heard.txt' % os.environ['DAY'], 'w').write('\n'.join('%.2f %s' % (w.start, w.word.strip()) for w in ws))
+          ws = [w for s in WhisperModel('small.en', compute_type='int8').transcribe('ep%s.mp4' % os.environ['DAY'], word_timestamps=True, language='en')[0] for w in s.words]
+          open('ep%s.heard.txt' % os.environ['DAY'], 'w').write('\n'.join('%.2f %s' % (w.start, w.word.strip()) for w in ws))
           P
       - name: Put it on sixhours-out
         if: env.STEP != 'none'
@@ -68,5 +68,5 @@ jobs:
           git config --global user.name ugc-factory; git config --global user.email "ugc-factory@users.noreply.github.com"
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; O="$RUNNER_TEMP/o"
           git clone -q --depth 1 --branch sixhours-out "$U" "$O" 2>/dev/null || { mkdir -p "$O"; git -C "$O" init -q -b sixhours-out; git -C "$O" remote add origin "$U"; }
-          if [ "$STEP" = read ]; then mkdir -p "$O/voice/day$DAY"; cp studio/sixhours/voice/day$DAY/* "$O/voice/day$DAY/"; else cp day$DAY.* "$O/"; fi
-          git -C "$O" add -A; git -C "$O" commit -q -m "sixhours day $DAY, $STEP"; git -C "$O" push -q origin sixhours-out
+          if [ "$STEP" = read ]; then mkdir -p "$O/voice/ep$DAY"; cp studio/sixhours/voice/ep$DAY/* "$O/voice/ep$DAY/"; else cp ep$DAY.* "$O/"; fi
+          git -C "$O" add -A; git -C "$O" commit -q -m "sixhours ep $DAY, $STEP"; git -C "$O" push -q origin sixhours-out
