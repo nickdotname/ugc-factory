@@ -1,7 +1,7 @@
-"""The world of Six Hours: thick ink, flat poster colour, and air that runs away from every body in rings (`aura`: the distance to the figures,
-in bands, so the pattern is made of who is in the picture). Drawn with studio/tale/kit.py. He is `HIM` in every episode: long head, hair slept
-flat on one side, ringed eyes, a funeral suit, a lily, and grandma's cup. Everybody else must differ from him and from each other: head,
-hair, colour, clothes (`PEOPLE`)."""
+"""The world of The Wrong Tea: thick ink, flat poster colour, and air that runs away from every body in rings (`aura`: the distance to the figures,
+in bands, so the pattern is made of who is in the picture). Drawn with studio/tale/kit.py. RED (Santa hat) and BLUE (elf hat) are the network's duo
+(studio/duo.py) in this page's ink: two different heads, funeral suits, a lily each; their eyes ring only while the tea works, and only in their heads
+do they grow a beard. The mourners (`PEOPLE`) differ from them and from each other."""
 import math, cv2, numpy as np
 from tale import kit as k
 from tale.kit import Pen, W, H, clamp, ease, lerp, ramp, back, out
@@ -126,6 +126,8 @@ def hair(p, kind, hw, hh, c, t, back_):
     if kind == 'slept':                                            # his: up on one side, flat on the other
         if back_: return
         w = 7 * sin(t * 2.1); H_(p, [(-hw - 12, -hh * .20), (-hw - 34, -hh * .62), (-hw - 62 + w, -hh * 1.02), (-hw - 14, -hh * .98), (-hw - 22 + w, -hh * 1.42), (-hw * .42, -hh * 1.22), (-hw * .22 + w, -hh * 1.62), (hw * .14, -hh * 1.24), (hw * .62, -hh * 1.20), (hw + 8, -hh * .84), (hw + 10, -hh * .34), (hw - 8, -hh * .56), (hw * .3, -hh * .72), (-hw * .5, -hh * .60), (-hw + 8, -hh * .44)], c)
+    elif kind == 'fringe':
+        if not back_: H_(p, [(-hw - 10, hh * .02), (-hw - 6, -hh * .6), (0, -hh * .95), (hw + 6, -hh * .6), (hw + 10, hh * .02), (hw * .78, -hh * .34), (hw * .3, -hh * .44), (-hw * .2, -hh * .36), (-hw * .7, -hh * .42)], c)
     elif kind == 'hive' and back_: H_(p, [(-hw - 22, 30), (-hw - 40, -hh * .8), (-hw * .8, -hh * 1.9), (0, -hh * 2.3), (hw * .8, -hh * 1.9), (hw + 40, -hh * .8), (hw + 22, 30)], c); [p.soft([(-hw * (1.1 - .16 * i), -hh * (.95 + .33 * i)), (0, -hh * (1.12 + .34 * i)), (hw * (1.1 - .16 * i), -hh * (.95 + .33 * i))], False).line(INK, 6, .5) for i in range(4)]
     elif kind == 'hive': H_(p, [(-hw - 6, -hh * .2), (-hw * .8, -hh * .9), (0, -hh * 1.1), (hw * .8, -hh * .9), (hw + 6, -hh * .2), (hw * .5, -hh * .62), (-hw * .1, -hh * .5)], c)
     elif kind == 'bald' and not back_: [oval(p, sx * (hw + 2), -hh * .18, 24, 44, c) for sx in (-1, 1)]
@@ -142,7 +144,9 @@ def hair(p, kind, hw, hh, c, t, back_):
         for i in range(n): a = pi * (i / (n - 1)) + pi; r = 1.14 if back_ else .98; oval(p, cos(a) * hw * r, -hh * .30 + sin(a) * hh * (.86 if back_ else .72), 46, 46, c)
 
 
-HIM = dict(hw=104, hh=158, skin='#FFC98F', hair='slept', hc='#3B4C9B', coat='#463A66', lapel='#5B4D80', shirt=CREAM, him=1, nose='long')
+RED = dict(who='red', hw=106, hh=150, skin='#FFC98F', hair='fringe', hc='#7A3B22', coat='#3A3148', lapel='#4C425E', shirt=CREAM, tie='#DE342C', nose='long', hat='santa', suit=1)
+BLUE = dict(who='blue', hw=122, hh=132, skin='#EFAF86', hair='fringe', hc='#C9822E', coat='#3A3148', lapel='#4C425E', shirt=CREAM, tie='#2C96EE', nose='round', hat='elf', suit=1)
+PRIEST = dict(hw=112, hh=140, skin='#D9A98C', hair='bald', hc='#B9B3C4', coat='#2B2536', shirt='#2B2536', nose='hook', collar=1)
 PEOPLE = dict(
     man=dict(hw=138, hh=136, skin='#E2795B', hair='bald', hc='#7A2F2A', coat='#2F8F83', shirt='#F6D66B', nose='round', tache='#7A2F2A'),
     lady=dict(hw=106, hh=130, skin='#C98BB4', hair='hive', hc='#F2C230', coat='#D9432F', shirt='#D9432F', nose='small', lips='#B3202E', ear='#1E9A8E'),
@@ -158,16 +162,16 @@ PEOPLE = dict(
     gran=dict(hw=116, hh=118, skin='#F3B6A2', hair='curls', hc='#E9E4F2', coat='#7C9A5B', shirt='#F6D66B', nose='round', specs=1, lips='#C22F48'))
 
 
-def person(p, t, x, y, s, c, look=(0, 0), mood=0., open_=0., tilt=0., lid=.18, arms=None, body=True, cup=None, wide=0., lily=True, seed=0):
+def person(p, t, x, y, s, c, look=(0, 0), mood=0., open_=0., tilt=0., lid=.18, arms=None, body=True, wide=0., lily=True, seed=0, trip=0, beard=0., still=False):
     """Head and chest; (x, y) is the middle of the head. arms(p) draws in this person's own measure, after the chest."""
-    hw, hh, sk = c['hw'], c['hh'], c['skin']; him = c.get('him')
+    hw, hh, sk = c['hw'], c['hh'], c['skin']; him = c.get('suit'); blink = t; t = 1.3 if still else t
     with p.at(x, y, 0, s):
         if body:
             sh = 205 + (hw - 104) * .8; yb = 9 * sin(t * 2.0 + seed); hair_back = c['hair'] in ('bob', 'choppy', 'hive')
             shape(p, [(-sh, hh + 190 + yb), (-sh + 34, hh + 108 + yb), (-74, hh + 52 + yb), (74, hh + 52 + yb), (sh - 34, hh + 108 + yb), (sh, hh + 190 + yb), (sh + 16, hh + 620), (sh + 10, hh + 1100), (-sh - 10, hh + 1100), (-sh - 16, hh + 620)], c['coat'])
             if c['shirt'] != c['coat']: p.poly([(-62, hh + 50), (0, hh + 300), (62, hh + 50)]).both(c['shirt'], INK, 8)
             if him:
-                p.soft([(-10, hh + 74), (16, hh + 74), (26, hh + 200), (2, hh + 262), (-22, hh + 196)]).both('#241638', INK, 7)                # the tie, loose
+                p.soft([(-10, hh + 74), (16, hh + 74), (26, hh + 200), (2, hh + 262), (-22, hh + 196)]).both(c['tie'], INK, 7)
                 for sx in (-1, 1): p.poly([(sx * 66, hh + 52), (sx * 128, hh + 150), (sx * 92, hh + 176), (sx * 8, hh + 330)]).both(c['lapel'], INK, 8)
                 if lily:
                     with p.at(132, hh + 212, 12 + 4 * sin(t * 1.7)):
@@ -178,11 +182,13 @@ def person(p, t, x, y, s, c, look=(0, 0), mood=0., open_=0., tilt=0., lid=.18, a
             hair(p, c['hair'], hw, hh, c['hc'], t, True)
             if c['hair'] not in ('bald', 'bob', 'hive', 'choppy'): [oval(p, sx * (hw + 6), 14, 22, 36, sk) for sx in (-1, 1)]
             shape(p, [(-hw, -hh * .25), (-hw * .78, -hh * .88), (0, -hh * 1.06), (hw * .78, -hh * .88), (hw, -hh * .25), (hw * .92, hh * .38), (hw * .52, hh * .92), (0, hh * 1.04), (-hw * .52, hh * .92), (-hw * .92, hh * .38)], sk)
-            if him:
+            if c.get('collar'): box(p, -40, hh + 40, 80, 40, '#FFFDF2', 8, 6)
+            if beard > 0: shape(p, [(-hw * .95, hh * .15), (-hw * .55, hh * .46), (0, hh * .40), (hw * .55, hh * .46), (hw * .95, hh * .15), (hw * .84, hh * (.7 + .3 * beard)), (hw * .3, hh * (1.0 + .55 * beard)), (0, hh * (1.04 + .7 * beard)), (-hw * .3, hh * (1.0 + .55 * beard)), (-hw * .84, hh * (.7 + .3 * beard))], c['hc'], 8)
+            elif trip:
                 r = k.rnd(4); [p.oval(q * hw * .74, hh * (.52 + .40 * v * (1 - .5 * q * q)), 3.4, 3.4).fill('#7C5A66', .75) for q, v in zip(r.uniform(-1, 1, 46), r.rand(46)) if abs(q) > .32 or v > .62]
                 for sx in (-1, 1): p.soft([(sx * 74, 42), (sx * 48, 56), (sx * 20, 44)], False).line('#C77F6A', 8)
-            bl = 1. if (t + 1.9 + seed * 1.37) % 3.7 < .12 else lid
-            er = (43 + 9 * wide) if him else 33; [eye(p, sx * (48 if him else hw * .42), -4, er, look, bl, him, t, .5, sk) for sx in (-1, 1)]
+            bl = 1. if (blink + 1.9 + seed * 1.37) % 3.7 < .12 else lid
+            er = (41 + 10 * wide) if him else 33; [eye(p, sx * (48 if him else hw * .42), -4, er, look, bl, trip, t, .5, sk) for sx in (-1, 1)]
             if c.get('specs'): [p.oval(sx * hw * .42, -4, 47, 47).line(INK, 9) for sx in (-1, 1)]
             by = -62 - 16 * wide
             for sx in (-1, 1): p.soft([(sx * 84, by + 6 - 10 * mood), (sx * 52, by - 8 - 4 * mood), (sx * 22, by + 2 + (14 * mood if mood < 0 else 0))], False).line(c['hc'] if c['hair'] != 'curls' or c['hc'] < '#8' else '#A79CB8', 13)
@@ -196,11 +202,23 @@ def person(p, t, x, y, s, c, look=(0, 0), mood=0., open_=0., tilt=0., lid=.18, a
             else: mouth(p, 0, hh * (.74 if c.get('tache') else .66), 36, open_, mood)
             if c.get('ear'): [oval(p, sx * (hw + 14), hh * .42 + 4 * sin(t * 3 + sx), 17, 17, c['ear'], 7) for sx in (-1, 1)]
             hair(p, c['hair'], hw, hh, c['hc'], t, False)
+            if c.get('hat'): hat(p, c['hat'], hw, hh, t, still)
         if arms: arms(p, t)
 
 
+def hat(p, kind, hw, hh, t, still=False):
+    """The duo's hats: a red cone that flops, white fur, a pompom; a tall blue cone, a light band, a pompom on the tip."""
+    w = 0 if still else 9 * sin(t * 2.3); y = -hh * .60; f = hw + 16
+    if kind == 'santa':
+        shape(p, [(-f + 6, y), (-hw * .8, y - 120), (-hw * .1, y - 214), (hw * .75, y - 196 + w), (hw * 1.45, y - 70 + w), (hw * 1.62, y + 26 + w), (hw * 1.38, y + 30 + w), (hw * 1.06, y - 58), (f - 6, y)], '#DE342C'); oval(p, hw * 1.52, y + 54 + w, 37, 37, '#FFFDF2')
+        shape(p, [(-f, y - 28), (0, y - 44), (f, y - 28), (f + 8, y + 22), (0, y + 10), (-f - 8, y + 22)], '#FFFDF2')
+    else:
+        shape(p, [(-f + 8, y), (-hw * .55, y - 140), (w * .6, y - 292), (hw * .16 + w * .6, y - 292), (hw * .62, y - 140), (f - 8, y)], '#2C96EE'); oval(p, hw * .08 + w * .7, y - 306, 32, 32, '#FFFDF2')
+        shape(p, [(-f, y - 26), (0, y - 42), (f, y - 26), (f + 4, y + 20), (0, y + 8), (-f - 4, y + 20)], '#96D6FF')
+
+
 # ---- things ----------------------------------------------------------------------------------------------------------
-def cup(p, t, x, y, s=1., turn=0., tag=None, steam=True):
+def cup(p, t, x, y, s=1., turn=0., steam=True):
     """Grandma's cup: roses, a gold line, a chip."""
     with p.at(x, y, turn, s):
         if steam:
@@ -222,3 +240,31 @@ def bubble(p, t, text, x, y, size=84, tail=(0, 200), pop=1., wide=700, c=CREAM, 
 
 
 def title(p, s, x, y, size, c=CREAM, font=FAT, o=22, a=1.): p.letters(s, x, y, size, font); p.line(INK, o, a); p.text(s, x, y, size, font, c, a=a)
+
+
+def note(p, x, y, s, c=CREAM, turn=0.):
+    with p.at(x, y, turn, s):
+        for w_, col in ((26, INK), (12, c)): p.poly([(22, 0), (22, -96), (92, -116), (92, -20)], False).line(col, w_)
+        for x_, y_ in ((0, 4), (70, -16)): p.oval(x_, y_, 29, 21, -18).both(c, INK, 8)
+
+
+def pot(p, t, x, y, s, c, tag, turn=0., tagc=CREAM):
+    """A teapot with what it is written on it."""
+    with p.at(x, y, turn, s):
+        limb(p, [(-150, 30), (-230, -10), (-262, -104)], 44, c); p.oval(176, -8, 76, 84).line(INK, 52); p.oval(176, -8, 76, 84).line(c, 32)
+        shape(p, [(-160, -60), (-90, -138), (90, -138), (160, -60), (166, 60), (104, 140), (-104, 140), (-166, 60)], c); shape(p, [(-96, -132), (0, -186), (96, -132), (0, -118)], c); oval(p, 0, -196, 24, 24, tagc)
+        rows = tag.split(); z = 74 if len(rows) > 1 else 92; w = max(k.width(q, WORDS, z) for q in rows) + 44; h = 84 * len(rows) + 24; box(p, -w / 2, 8 - h / 2, w, h, tagc, 16, 8)
+        for i, q in enumerate(rows): p.text(q, 0, 8 + (i - (len(rows) - 1) / 2) * 82 + z * .35, z, WORDS, INK)
+
+
+def grey(img, q=1.):
+    """The real world: most of the colour gone, a little warm; what is loud (their hats, the tag on the pot) keeps it."""
+    q = q * (1 - .85 * np.clip((img.max(2) - img.min(2) - .47) / .12, 0, 1))[..., None]
+    g = img @ np.array([.114, .587, .299], 'f4'); g = g[..., None] * np.array([.90, .97, 1.0], 'f4'); return img * (1 - .72 * q) + g * (.72 * q)
+
+
+def drip(img, t, q):
+    """The picture runs down like wet paint."""
+    if q <= 0: return img
+    x = np.arange(W, dtype='f4'); f = 420 * q * q * (.55 + .45 * np.sin(x / 61 + 1.7) * np.sin(x / 23)) ; y, xx = np.mgrid[0:H, 0:W].astype('f4'); lo = np.clip(y / H, 0, 1)
+    return cv2.remap(img, xx + 46 * q * np.sin(y / 120 + t * 3), y - f[None] * lo - 40 * q * np.sin(xx / 150 + t * 2), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)

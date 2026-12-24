@@ -22,8 +22,9 @@ An episode is a list of (who, words, shot, options). who: priest, red, blue, red
 picture without words, `hold` seconds long. options: hold (silence after the words), near, sung (first and last second of the song heard with its singer)."""
 SONG = 'wont-be-the-same-again'
 E = {1: [
-    ('priest', "In ten minutes, Dylan and Nick will say a few words.", 'funeral', dict(near=.75, hold=.1)),
-    ('blue', "Tea?", 'pour', dict(near=.75, hold=.95)),
+    ('priest', "Dylan and Nick, your speech is in ten minutes.", 'funeral', dict(near=.75, hold=.1)),
+    ('blue', "Tea?", 'pour', dict(near=.75, hold=1.15)),
+    (None, "", 'sip', dict(near=.75, hold=.95)),
     ('red', "Something's wrong with this tea.", 'melt', dict(near=.55, hold=.7)),
     (None, "", 'days', dict(near=.05, hold=2.0)),
     ('blue', "How long have we been in here?", 'howlong', dict(near=.05)),
