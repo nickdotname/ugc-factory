@@ -17,7 +17,7 @@ RATE = 15; clean = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('\u2019
 
 
 class Film:
-    def __init__(s, day, gap=.14):
+    def __init__(s, day, gap=.06):
         s.day = day; s.mod = importlib.import_module('sixhours.day%d' % day); s.dir = os.path.join(HERE, 'songs', EP.SONG); vd = os.path.join(HERE, 'sixhours', 'voice', 'day%d' % day); kept = json.load(open(os.path.join(vd, 'read.json')))
         if [r['lines'] for r in kept] != EP.lines(day): sys.exit('the kept reading is not of these words: studio/sixhours/read.py')
         s.song = json.load(open(os.path.join(s.dir, 'song.json'))); s.lyr = [(w, x, (l[1] + [['', l[0]]])[i + 1][1]) for l in json.load(open(os.path.join(s.dir, 'lines.json'))) for i, (w, x) in enumerate(l[1])]; s.shots, s.clips, s.caps, s.words = [], [], [], []; t = .10; n = 0; s.engine = kept[0].get('engine')
