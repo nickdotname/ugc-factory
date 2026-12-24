@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:36:03.995503Z",
+  "generated_at": "2026-12-24T11:33:58.317563Z",
   "items": [
     {
       "id": "e2820551-7a85-4408-a006-89836ccef2e0",
@@ -683,6 +683,51 @@
         "kw": "line"
       },
       "cover_at_ms": 11000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0737f563-ec33-425b-915c-7416b9ef7262",
+      "scheduled_for": "2026-12-24T22:12:40-05:00",
+      "rendered_at": "2026-12-24T11:33:58.317563Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4",
+      "caption": "a random turn is a plan too. a slow one\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_20.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.585,
+        "anchor_y": 0.548,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10500,
       "posts": [],
       "captions": {},
       "titles": {},
