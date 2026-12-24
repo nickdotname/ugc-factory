@@ -161,6 +161,8 @@ repo (the release `cover-art` holds the first two; uploads from a branch run wer
 | earthrise, blue_marble | Apollo 8 (1968), Apollo 17 (1972) | NASA Image and Video Library | Public domain (NASA, US government work) |
 | education | the EDUCATION cover | Close Quarters' own artwork (Spotify oEmbed, 300 px) | own work. **It shows both of us**: a band piece (`band: true`), heavily processed and capped on ascii.cinema.tty, as it is on close__quarters |
 
+`studio/madeof/scans/` (the `madeof` style): nine 1,800 px public-domain scans from Wikimedia Commons, page and licence of each in `studio/madeof/works.json`, kept in the repo because the percentages belong to exactly these files.
+
 The Met's collection API answered 410 Gone on 2026-12-07 (art.py's `met>` queries are affected too). The code scenes
 (`starry`, `wave`, `earthrise`) use no picture at all. zoom.into.art's library (studio/art, CC0 museum scans) is
 readable too (`fuji_red`, `awa`, `ryogoku` in coverviz/picture.py, off by weight). The band pieces' footage: the lofi
