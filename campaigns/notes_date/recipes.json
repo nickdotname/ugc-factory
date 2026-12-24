@@ -1247,6 +1247,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_unsent_date_402308.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "unsent_date",
+   "seed": 402308,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "caption": "you left an earring here",
+    "page": "date",
+    "t0": 185.04748518518517,
+    "t1": 196.91415185185184,
+    "hit": 7.407
+   },
+   "knobs": {
+    "script": "date5",
+    "look": "flamingo",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
