@@ -286,7 +286,7 @@ class Night(Home):
         for i, (o, q, j, m) in enumerate(s.bm.p): an = .45 * math.sin(b * math.pi / 4 + i * 1.7) + (.35 if i == 0 else -.35); level(m, on * (.25 + .5 * s.k)); at(o, T(*q) @ R('x', math.pi - .35) @ R('y', -an))
         s.r.pose(-1.35, -.75, .34 + .14 * n, yaw=.12, tilt=-.10 * sw, hr=.16 * sw, squash=1 - .06 * n, L=(-.12 + .05 * math.sin(a), -.60, .60 + .12 * math.sin(a)), R_=(.62, -.56, .98), hl='fist', hr_='fist', lid=.62, low=.6, brow=.6, mouth=(.45 + .4 * n, .95, 1), step=0)
         s.b2.pose(1.15, .72, .78 + .06 * n, hr=.14 * sw, squash=1 - .06 * n, L=(-.52, -.48, 1.0 + .32 * max(0, math.sin(a))), R_=(.52, -.48, 1.0 + .32 * max(0, -math.sin(a))), hl='fist', hr_='fist', lid=.7, low=.5, brow=.8, mouth=(.5 + .3 * n, .9, 1))
-    def cosy(s): upstairs(Geo()).obj('up'); level('glow:moon:4', 3)
+    def cosy(s, carpet=True): upstairs(Geo(), carpet).obj('up'); level('glow:moon:4', 3)
 
 
 class Flat(Night):
@@ -307,12 +307,13 @@ class Cosy(Night):
 
 class Drop(Night):
     """The floor goes. So does the chair."""
-    def build(s): s.sky(); city(g := Geo(), False, False); s.cosy(); g.obj('shell'); f = [bx(Geo(), -.24, .24, -4.5, 4.5, -.125, .125, 'wood', '#b87a48', .14).mesh('plank') for _ in range(3)]; s.pk = [put(f[i % 3]) for i in range(12)]; s.band(); s.me(); s.ch = armchair().obj('chair'); s.cupo = cup().obj('cup'); s.conf = Confetti(240, ((-3, 3), (-2.2, 2), (.3, 8)), ('#ff5a8a', '#ffd45a', '#5ad0ff', '#fff4e4'), size=.06); lamp('POINT', (-1.8, -.6, 6.3), (0, 0, 0), '#ffc880', 120, .4); s.dust = Dust(16, '#e8c8a0', .045)
+    def build(s): s.sky(); city(g := Geo(), False, False); s.cosy(False); s.rg = rug(Geo()).obj('rug'); g.obj('shell'); f = [bx(Geo(), -.24, .24, -4.5, 4.5, -.125, .125, 'wood', '#b87a48', .14).mesh('plank') for _ in range(3)]; s.pk = [put(f[i % 3]) for i in range(12)]; s.band(); s.me(); s.ch = armchair().obj('chair'); s.cupo = cup().obj('cup'); s.conf = Confetti(240, ((-3, 3), (-2.2, 2), (.3, 8)), ('#ff5a8a', '#ffd45a', '#5ad0ff', '#fff4e4'), size=.06); lamp('POINT', (-1.8, -.6, 6.3), (0, 0, 0), '#ffc880', 120, .4); s.dust = Dust(16, '#e8c8a0', .045)
     def frame(s, t, u):
         d = s.t - s.p['drop']; n = s.beats(); s.play(); r = np.random.default_rng(3); fall = max(0, d - .06); s.conf.frame(s.t)
-        for i, o in enumerate(s.pk): a, b, c = r.uniform(-1, 1, 3); v = max(0, fall - .012 * abs(i - 5.5)); z = 4.17 - 9 * v * v; at(o, T(-2.75 + .5 * i + a * v * 1.5, -2.1 + b * v, z) @ R('y', 2.6 * a * v * 2) @ R('x', 2.2 * b * v)); o.hide_render = z < -3
+        for i, o in enumerate(s.pk): a, b, c = r.uniform(-1, 1, 3); v = max(0, fall - .012 * abs(i - 5.5)); z = 4.17 - 15 * v * v; at(o, T(-2.75 + .5 * i + a * v * .6, -2.1 + b * v * .5, z) @ R('y', 1.6 * a * v) @ R('x', (.5 + .3 * b) * v)); o.hide_render = z < -3
+        at(s.rg, T(0, 0, -15 * max(0, fall - .03) ** 2) @ T(0, 0, 4.3) @ R('x', .5 * fall) @ T(0, 0, -4.3))
         z = max(2.05, 4.33 + 1.1 * min(d, .22) - 7.5 * max(0, d - .16) ** 2); land_ = z <= 2.051; j = abs(math.sin(math.pi * (s.beat % 1))) * .42 if land_ else 0; q = z + j; at(s.ch, T(0, 1.35 if land_ else mix(.35, 1.35, ease(d / .6)), q) @ R('y', .10 * math.sin(s.t * 9) * (1 if not land_ else .4))); y = (1.35 if land_ else mix(.35, 1.35, ease(d / .6))) - .27; s.p1.pose(0, y, q + .10 + j * .4, L=(-.70, -.1, 1.38), R_=(.70, -.1, 1.38), lid=1, brow=1, tilt_b=-1.1, mouth=(.80, .25, -1.3), hr=.12 * math.sin(s.t * 11)); seat(s.p1, -1.2); at(s.cupo, T(.9 + .3 * d, -.6, max(.5, 5.4 + 2.2 * d - 5 * d * d)) @ R('y', 5 * d)); s.dust.frame([((i - 7.5) * .36, -.6 + (i % 4) * .4, 3.9 - 1.5 * d + (i % 3) * .3, .35 + .5 * d) for i in range(16)] if d < 1.1 else [])
-        e = ease((d - .04) / .62); s.cam((.1 + .3 * e, -5.7 - 1.35 * e, 5.9 - 3.7 * e), (0, 0, 5.4 - 3.15 * e), 25, focus=(0, .0, 5.4 - 3.4 * e), f=3, shake=2.6 * math.exp(-d / .18) + .8 * s.k)
+        e = ease((d - .04) / .62); s.cam((.1 + .3 * e, -5.7 - 1.35 * e, 5.9 - 3.7 * e), (0, 0, 5.4 - 3.15 * e), 25, focus=(0, .0, 5.4 - 3.4 * e), f=3, shake=1.2 * math.exp(-d / .18) + .4 * s.k)
 
 
 class Band(Night):
