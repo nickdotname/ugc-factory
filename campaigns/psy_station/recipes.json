@@ -9970,6 +9970,101 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_harmo_394688.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "harmo",
+   "seed": 394688,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "caption": "a harmonograph, three swings a beat",
+    "freqs": [
+     0.71209,
+     1.42419,
+     0.71705,
+     1.46381
+    ],
+    "phases": [
+     0.0,
+     3.65,
+     1.571,
+     5.22
+    ],
+    "damping": 0.004953,
+    "seconds": 14.13
+   },
+   "knobs": {
+    "ratio": "1:2",
+    "palette": "acid",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s01_harmo_220444.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "harmo",
+   "seed": 220444,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "caption": "let the pendulums run down",
+    "freqs": [
+     1.25863,
+     3.77588,
+     1.26062,
+     3.79983
+    ],
+    "phases": [
+     0.0,
+     6.241,
+     1.571,
+     4.671
+    ],
+    "damping": 0.004331,
+    "seconds": 15.97,
+    "trial": true
+   },
+   "knobs": {
+    "ratio": "1:3",
+    "palette": "sunset",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
