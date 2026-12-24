@@ -203,6 +203,7 @@ VISUAL['freeze'] = 'freeze_video.py'   # rotation.illusions (2026-12-23, paused 
 VISUAL['burst'] = 'burst_video.py'   # physics.bounce.lab (2026-12-23, paused target until Dylan has seen the sample): twice the balls every time into one tank of glass, until it bursts on the drop
 VISUAL['shadowplay'] = 'shadowplay_video.py'   # rotation.illusions (2026-12-24, paused target until Dylan has seen the sample): a toy's shadow on a sunlit paper screen, either way round; the screen lifts on the drop (needs bpy)
 VISUAL['mirrorshape'] = 'mirrorshape_video.py'   # rotation.illusions (2026-12-24, paused target until Dylan has seen the sample): one block, a circle on the table and a square in the mirror (needs bpy)
+VISUAL['afterglow'] = 'afterglow_video.py'   # eye.trick.lab (2026-12-24, paused target until Dylan has seen the sample): stare at a frozen place in the wrong colours; on the drop it moves, black and white, and you see it in colour (needs bpy)
 VISUAL['medium'] = 'medium_video.py'   # psychedelic.station (2026-12-23, paused target until Dylan has seen the samples): every video a trip in another physical medium (studio/media/)
 WHOLE |= {'doubling'}
 VISUAL['turn'] = 'turn_video.py'   # psychedelic.station, math.explainer (2026-12-23, paused targets until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in (studio/turn/scripts.py)
@@ -979,6 +980,7 @@ WHOLE |= {'bandworlds'}; OWN_CREDIT |= {'bandworlds'}; SUBJECT.update(bandworlds
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'shadowplay', 'mirrorshape'}; OWN_CREDIT |= {'shadowplay', 'mirrorshape'}; SUBJECT.update(shadowplay='toy', mirrorshape='pair')      # 2026-12-24, planned in whole beats to the song's drop (studio/spheres/drop.py)
+WHOLE |= {'afterglow'}; OWN_CREDIT |= {'afterglow'}; OWN_SOUND |= {'afterglow'}; SUBJECT.update(afterglow='place')      # 2026-12-24, whole beats to the song's drop; its sound is stare's own mix (no vocal, the drums held until the drop)
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first
 WHOLE |= {'missed'}; OWN_CREDIT |= {'missed'}; OWN_SOUND |= {'missed'}; SUBJECT.update(missed='act')      # 2026-12-24, 8bit.tests: whole bars; its drums version makes its own sound
