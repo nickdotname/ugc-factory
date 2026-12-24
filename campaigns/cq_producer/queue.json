@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-3a51e0b6-1a5b-410a-9e2c-1e6d4e0e3c9d",
           "last_error": null,
           "scheduled_for": "2026-12-25T16:10:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "one half at a time, then every beat, then a freeze\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
