@@ -2233,8 +2233,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-29b2e0fb-78b3-4128-9694-05c03fc9eca1",
+      "post_ids": {
+        "toon_ig": "igo-29b2e0fb-78b3-4128-9694-05c03fc9eca1"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
