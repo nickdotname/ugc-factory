@@ -4068,6 +4068,81 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_race2_550088.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "race2",
+   "seed": 550088,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "tag",
+    "credit": "tag",
+    "lanes": "shuffled",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_race2_439731.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "race2",
+   "seed": 439731,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "mono",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "persistent",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -4475,5 +4550,46 @@
     "right"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": 2,
+   "race2": null,
+   "cs": 3,
+   "mazerun": null,
+   "sinksort": null,
+   "downhill": null,
+   "fight": null,
+   "race": null,
+   "mazedash": null,
+   "vacuum": null
+  },
+  "subjects": {
+   "sides": 2,
+   "race2": null,
+   "cs": 3,
+   "mazerun": 6,
+   "sinksort": 6,
+   "downhill": 4,
+   "fight": null,
+   "race": null,
+   "mazedash": 0,
+   "vacuum": 6
+  },
+  "extra": [
+   "downhill",
+   "fight",
+   "mazedash",
+   "mazerun",
+   "race2",
+   "sinksort",
+   "vacuum"
+  ],
+  "winners": [
+   "fight",
+   "race",
+   "race2"
+  ]
  }
 }
