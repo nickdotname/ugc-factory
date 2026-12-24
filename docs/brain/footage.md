@@ -166,3 +166,6 @@ The Met's collection API answered 410 Gone on 2026-12-07 (art.py's `met>` querie
 readable too (`fuji_red`, `awa`, `ryogoku` in coverviz/picture.py, off by weight). The band pieces' footage: the lofi
 cut-outs (`dance`) and the Paris montage in band-video (`paris`, and glitch's `source: band`, cut once into upright 8 s
 pieces in studio/mv/cache/).
+
+## The ground under `journeys` (2026-12-24)
+`studio/data/journeys`, made by `scripts/build_journeys.py` (workflow `journeys-try`): a strip 120 E to 60 W, 15 to 63 N at 40 pixels a degree from NOAA ETOPO 2022 (public domain) and NASA Black Marble 2016 city lights through NASA GIBS (free to use, credit NASA); `world_lights.webp`, the whole world's; `buoy.json`, NOAA Global Drifter Program buoy 300234060018400 (US government data).
