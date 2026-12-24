@@ -7883,6 +7883,94 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_sandart_215302.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "sandart",
+   "seed": 215302,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "palette": "rainbow",
+    "pitch": 64.0,
+    "drag": 69,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.157,
+    "done": 10.859,
+    "line": "one comb, four strokes, every\nstripe bent the same way",
+    "s_per_frame": 0.66,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "rainbow",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_sandart_759143.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "sandart",
+   "seed": 759143,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "palette": "pastel",
+    "pitch": 72.0,
+    "drag": 71,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.141,
+    "done": 6.8,
+    "line": "stripes in, herringbone out",
+    "s_per_frame": 0.599,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "pastel",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
