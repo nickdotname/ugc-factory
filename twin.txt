@@ -1,0 +1,4 @@
+blender: total 49 s for 8
+blender: total 24 s for 5
+sheet out/twin.png {'place': 'twin', 'line': '1'} n 589 land 327 {'stare': 10.9, 'caption': 'black and white; the colours are an afterimage', 'lift': 65.7}
+model {'at 0 s': {'chroma': 19.0, 'right': 0.98, 'off': 4.3}, 'at 1.6 s': {'chroma': 12.6, 'right': 0.978, 'off': 5.0}}

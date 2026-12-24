@@ -1,0 +1,10 @@
+blender: total 899 s for 128
+0 / 589
+90 / 589
+180 / 589
+270 / 589
+360 / 589
+450 / 589
+540 / 589
+done out/lagoon.mp4 {'place': 'lagoon', 'line': '1'}
+model {'at 0 s': {'chroma': 22.2, 'right': 0.971, 'off': 7.4}, 'at 1.6 s': {'chroma': 14.6, 'right': 0.904, 'off': 9.1}}
