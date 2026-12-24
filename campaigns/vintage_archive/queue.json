@@ -89,7 +89,17 @@
       "first_comment": "track: Fixation. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -132,10 +142,20 @@
       "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 9500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-25T12:40:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -175,7 +195,17 @@
       "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
