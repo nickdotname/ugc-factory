@@ -247,7 +247,7 @@ def field(f, t, c, up, rows=((640, .42, 7), (900, .62, 6), (1270, .92, 5)), sing
 def grow(c):
     """The song, in the clear: they all stop talking and come up like flowers."""
     s = Shot(c.T, c.u, 1.14 - .14 * ease(c.u * 1.3)); t = c.T; f = s.figs; up = ramp(c.t, -.1, 1.5); field(f, t, c, up, sing=1.)
-    y = lerp(1500, 1190, ease(ramp(c.t, .2, 1.4))); person(f, t, 540, y - 14 * c.pulse(.3), 1.0, HIM, wide=.9, mood=.9, lid=.05, tilt=5 * sin(t * 7.33), look=(0, -.4), open_=.0)
+    y = lerp(1330, 1150, ease(ramp(c.t, .2, 1.4))); person(f, t, 540, y - 14 * c.pulse(.3), 1.0, HIM, wide=.9, mood=.9, lid=.05, tilt=5 * sin(t * 7.33), look=(0, -.4), open_=.0)
     return s.done(TOMATO if c.t < 1.72 else ['#17A29C', '#45BFAE', '#8AD8BE'], wide=120, speed=1.0)
 
 
@@ -336,5 +336,8 @@ def pick(c):
     person(f, t, 540, 1010, 1.05, HIM, look=(0, 0) if w < .2 else ((-.9, .2) if (t % 1.6) < .8 else (.9, .2)), lid=.25, mood=-.1); q = said; o_ = [abs(sin(t * 11)) * ((t * 1.25 + i) % 1.4 < .7) for i in range(2)]
     his(f, t, (235, 1440), (845, 1440), .86, poses=('point', 'point'), mood=-.4, looks=((1, 0), (-1, 0)), opens=o_, r=(-20, 20), y0=1800, m=(-.5, -.5))
     a = hin(c.t, c.w0('pick') - .05, .25)
-    with s.front.at(540, 420, -3 + 2 * sin(t * 3), a): title(s.front, 'A or B?', 0, 0, 170, '#FFD84A')
+    with s.front.at(540, 392, -3 + 2 * sin(t * 3), a): title(s.front, 'A or B?', 0, 0, 170, '#FFD84A')
+    a = hin(c.w('hands'), .62, .2)
+    if a > 0:
+        with s.front.at(540, 1560, 0, a): title(s.front, 'the comments decide', 0, 0, 78, '#FFD84A', WORDS)
     return s.done(TEAL, wide=90)

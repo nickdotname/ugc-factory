@@ -29,7 +29,7 @@ def test_not_live():
 @pytest.mark.parametrize('day', sorted(EP.E))
 def test_every_shot_draws_and_the_air_is_slow(day):
     np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('cairocffi'); pytest.importorskip('fontTools'); import sixhours_video as S
-    F = S.Film(day); assert 35 <= F.dur <= 56 and F.sung[1] - F.sung[0] >= 3 and F.t0 >= 0
+    F = S.Film(day); assert 35 <= F.dur <= 56 and F.sung[1] - F.sung[0] >= 3 and F.t0 >= 0 and all(a[1] <= b[0] for a, b in zip(F.caps, F.caps[1:]))
     for q in F.shots: a = F.draw((q['a'] + q['b']) / 2); assert a.shape == (1920, 1080, 3) and a.std() > 20, q['f']
     from sixhours.art import aura                                 # a point of the background changes colour less than three times a second
     m = np.zeros((1920, 1080), 'f4'); m[800:1100, 400:700] = 1; v = [aura(m, ['#000000', '#808080', '#FFFFFF'], t / 15, speed=1.0)[300, 200, 0] for t in range(60)]; assert (np.abs(np.diff(v)) > .2).sum() <= 3 * 4

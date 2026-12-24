@@ -30,6 +30,7 @@ class Film:
                 end = len(y) / SR if j == len(para) - 1 else (mine[-1][2] + ws[i][1]) / 2; s.clips.append((t, y[int(cut * SR):int(end * SR)])); tx = [w for w in line.split() if re.search(r'\w', w)]; at = [(w, x - cut + t, z - cut + t) for w, (_, x, z) in zip(tx, mine)]
                 s.words += at; s.caps += s.group(at); s.shots.append(dict(f=f, a=t if s.shots else 0., words=[(clean(w), x, z) for w, x, z in at])); t += end - cut + o.get('hold', 0); cut = end
             t += gap
+        for q, r in zip(s.caps, s.caps[1:]): q[1] = min(q[1], r[0])                 # one caption at a time
         s.dur = math.ceil((t - gap) * RATE) / RATE
         for q, r in zip(s.shots, s.shots[1:] + [None]): q['b'] = r['a'] if r else s.dur
         s.B = Beats([b - s.t0 for b in s.song['beat_times']]); s.on = next(q['a'] for q in s.shots if q['f'] == 'radio') + .55
