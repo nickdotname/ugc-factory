@@ -25,18 +25,19 @@ def lay_out(story, per, read):
     """Shots on whole beats; the words where the script puts them. read(i, text) -> (seconds, [(word, start, end)])"""
     st = H.STORIES[story]; beats, at, b = [], {}, 0
     for shot, n, x in st['shots']: at[shot] = b; beats.append(dict({k: v for k, v in x.items() if k != 'drop'}, shot=shot, t0=round(b * per, 4), t1=round((b + n) * per, 4), cap=1430)); drop = b * per if x.get('drop') else locals().get('drop', 0); b += n
-    ix = {q['shot']: i for i, q in enumerate(beats)}; words, voices, late = [], [], []
+    ix = {q['shot']: i for i, q in enumerate(beats)}; words, voices, late, over = [], [], [], []
     for i, (shot, off, text) in enumerate(st['lines']):
         d, ws = read(i, text); t = (at[shot] + off) * per; src = text.split(); voices.append((i, round(t, 3), d)); end = t + (ws[-1][2] if ws else d)
         for k, w in enumerate(ws):
             c = src[k] if len(src) == len(ws) else w[0]
             if len(c.strip('.')) > 1 or c == 'a' or beats[ix[shot]].get('stack'): words.append(dict(w=c, t0=round(t + w[1], 3), t1=round(t + w[2], 3), b=ix[shot]))      # a letter on its own is the badge
+        if end > beats[ix[shot]]['t1']: over.append((text, round(end - beats[ix[shot]]['t1'], 2)))
         nxt = (at[st['lines'][i + 1][0]] + st['lines'][i + 1][1]) * per if i + 1 < len(st['lines']) else b * per
         if end > nxt - .05: late.append((text, round(end - nxt, 2)))
     tg = [((at[s] + o) * per, s, x) for s, o, x in st['tags']]; tags = []
     for i, (t, s, x) in enumerate(tg): z = next(q['t1'] for q in beats if q['shot'] == s); house = beats[ix[s]]['house']; last = i + 1 == len(tg) or beats[ix[tg[i + 1][1]]]['house'] != house; tags.append((round(t, 4), round(max(q['t1'] for q in beats if q.get('house') == house) if last else tg[i + 1][0], 4), x))
     beds = [dict(bed=q, t0=round(a * per, 4), t1=round((st['beds'][i + 1][0] if i + 1 < len(st['beds']) else b) * per, 4)) for i, (a, q) in enumerate(st['beds'])]
-    return dict(story=st['film'], name=story, per=per, drop=round(drop, 4), dur=round(b * per, 4), beats=beats, words=words, voices=voices, tags=tags, beds=beds, sounds=[(s_, round((at[a] + o) * per, 3), g) for a, o, s_, g in st['sounds']], late=late)
+    return dict(story=st['film'], name=story, per=per, drop=round(drop, 4), dur=round(b * per, 4), beats=beats, words=words, voices=voices, tags=tags, beds=beds, sounds=[(s_, round((at[a] + o) * per, 3), g) for a, o, s_, g in st['sounds']], late=late, over=over)
 
 
 def make_plan(song_dir, seed, story, d, voiced=True):
@@ -51,7 +52,10 @@ def make_plan(song_dir, seed, story, d, voiced=True):
     if voiced:
         import voice, sfx
         plan['reader'] = voice.engine(); s = os.path.join(d, 'song.wav'); sf.write(s, np.clip(y, -1, 1), SR); a = voice.mix(s, [(wavs[i], at, dur) for i, at, dur in plan['voices']], os.path.join(d, 'mix.m4a'), duck_db=-6.0)
-        a = sfx.lay(a, sfx.track(plan['sounds'], plan['dur'], os.path.join(d, 'sfx.wav')), os.path.join(d, 'laid.wav'), db=-9); sfx.master(a, os.path.join(d, 'sound.m4a'))
+        a = sfx.lay(a, sfx.track(plan['sounds'], plan['dur'], os.path.join(d, 'sfx.wav')), os.path.join(d, 'laid.wav'), db=-9)
+        b = os.path.join(d, 'step.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', a, '-af', "volume='if(lt(t,%.3f),0.63,1)':eval=frame" % plan['drop'], b], check=True); a = b          # everything before the drop 4 dB down, so that the drop is one
+        sfx.master(a, os.path.join(d, 'sound.m4a'))
+    if plan['over']: print('houses: lines still spoken after their shot:', plan['over'])
     if plan['late']: print('houses: lines that run into the next one:', plan['late'])
     json.dump(plan, open(os.path.join(d, 'plan.json'), 'w')); return plan
 
@@ -76,6 +80,7 @@ def tag(text):
 
 def cards_of(plan):
     c = V.cards_of(plan); runs = []
+    for g, _ in c['words']: g['t1'] = min(g['t1'], plan['beats'][g['b']]['t1'])          # no words left over from the house before
     for b in plan['beats']:
         if b.get('house') and runs and runs[-1][2] == b['house']: runs[-1][1] = b['t1']
         elif b.get('house'): runs.append([b['t0'], b['t1'], b['house']])
@@ -112,7 +117,7 @@ def sheet(d, plan, times, out, scale):
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); a = sys.argv[4:]; story = K.pick('story', sorted(H.STORIES), random.Random(seed)); mode = a[0] if a else ''
     if H.STORIES[story]['song'] != os.path.basename(os.path.normpath(song_dir)): print('houses: %s belongs to the song %s' % (story, H.STORIES[story]['song'])); sys.exit(3)
-    if mode == '--plan': p = make_plan(song_dir, seed, story, a[1], voiced='--silent' not in a); print(json.dumps({k: p[k] for k in ('dur', 'drop', 'n', 'reader', 'voices', 'late')})); return
+    if mode == '--plan': p = make_plan(song_dir, seed, story, a[1], voiced='--silent' not in a); print(json.dumps({k: p[k] for k in ('dur', 'drop', 'n', 'reader', 'voices', 'late', 'over')})); return
     if mode == '--draw': d, i, n = a[1], int(a[2]), int(a[3]); plan = json.load(open(os.path.join(d, 'plan.json'))); fr = shares(plan, n)[i]; draw(d, fr); encode(d, fr, os.path.join(d, 'part%02d.mp4' % i), plan); return
     d = a[1] if mode == '--join' else tempfile.mkdtemp(prefix='houses-')
     if mode == '--frames':
