@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-22, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-23, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Notta Problem | 46659 | 2 | 7 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/eec92f16-5d84-4b09-8bb3-74fc2ed70eef.mp4) |
-| 2 | digital.petri.dish | Myth of Sisyphus | 25173 | 0 | 3 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/8c894501-dde9-44fb-a3c0-4500f09dcb1e.mp4) |
-| 3 | earth.data.live | Myth of Sisyphus | 1507 | 9 | 1 | - | track paper · rainbow | [mp4](https://factory.nickbenak.com/v/render-earth_data-2026-12-21/38a3c903-5c14-4b5c-9c7a-4767b6b659c6.mp4) |
-| 4 | tiny.code.loops | Epilogue: Dismissal | 883 | 5 | 10 | - | tinycode voronoi | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-20/818b174b-4a1e-4135-9b16-5df9aaebaf6e.mp4) |
-| 5 | tiny.code.loops | Evil Close Quarters | 1255 | 4 | 8 | - | tinycode julia | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/c0bbfc69-bafa-439d-9160-975ae0d5962a.mp4) |
-| 6 | ascii.terminal.dreams | Recess (Rewind) | 1121 | 4 | 6 | - | cover_ascii rally | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/a02c7ab7-e7f6-42ff-98a9-d450c97fd047.mp4) |
-| 7 | 8bit.tests | Recess (Rewind) | 6502 |  |  | - | oddone bars · scatter | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-21/1e60ad52-d7f9-4063-b7fb-aa3c7f48474a.mp4) |
-| 8 | ascii.terminal.dreams | Prologue: Before | 391 | 4 | 5 | - | cover_ascii nighttrain | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/c9ee8964-5b99-43f8-9d45-c00c4cdf647f.mp4) |
+| 1 | digital.petri.dish | Silver and Gold | 24395 | 0 | 1 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-21/315803f4-1f08-4ad4-bb8c-305fde51e4b8.mp4) |
+| 2 | digital.petri.dish | Subway Maintenance | 14308 | 1 | 4 | - | satisfy groove · scoop · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-21/78a7a91f-07ff-4ccc-a50a-4c42e1c62796.mp4) |
+| 3 | digital.petri.dish | Recess (Rewind) | 12294 | 0 | 0 | - | satisfy groove · scoop · foam | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/330f4318-fac1-4e1b-a8d1-4044de2e93e3.mp4) |
+| 4 | digital.petri.dish | Prologue: Before | 7511 | 0 | 1 | - | satisfy groove · swirl · pink | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-21/7a568c44-bd6f-4ddb-bd8f-6656965b18be.mp4) |
+| 5 | tiny.code.loops | Recess (Rewind) | 1075 | 4 | 9 | - | tinycode tiles | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-18/3371a0d2-d829-4bf0-a22f-0234f6caacf2.mp4) |
+| 6 | tiny.code.loops | Prologue: Before | 885 | 1 | 11 | - | tinycode sort · editor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-22/a8c63824-5df4-4d5d-9f28-ce54b8eec73b.mp4) |
+| 7 | tiny.code.loops | Full Ride | 1452 | 0 | 9 | - | tinycode plasma | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-14/0c181882-9b93-4d05-8b53-9baf497b4e32.mp4) |
+| 8 | algorithm.races | Won't Be the Same Again | 4768 |  |  | - | vacuum office · spiral-nearest-bounce-rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-23/ce4c60de-1cf2-43cb-b493-457630b4c50e.mp4) |
