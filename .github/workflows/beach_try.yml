@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 175
     strategy:
       fail-fast: false
-      max-parallel: 12        # the account has 20 at once: leave room for publishing
+      max-parallel: 4         # leave the runners to publishing and the other work
       matrix:
         part: ${{ fromJson(needs.plan.outputs.parts) }}
     steps:

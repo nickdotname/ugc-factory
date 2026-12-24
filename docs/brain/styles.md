@@ -1400,6 +1400,18 @@ Why: an instruction to your body in one line, a change you hear, faster on the b
 - Anybody with a part gets a clear lane to the camera (`lane`), or the rows in front hide the joke. Everything that turns is a whole number of turns over the video, for the loop.
 - **Second pass (2026-12-22, Dylan: "a little too still and not enough happening")**: `crowd/shots.py` is the film, one shot table a game in beats (whips, cranes, close-ups, over two shoulders, inside the pit); the sun stays in every shot because the words are on it, and its words end above the horizon (y 888). `see` clears the lane to what a shot is for. `level()` reads the four stems for the picture. New in the crowd: sections with routines, four moves, surfers, shoulder pairs, a conga line, beach balls, a pit, phones, the two halves running at each other (`side`), everybody frozen in mid-air with the camera drifting (`freeze`). Rounds change colours and sky (`pal`); `side` keeps its team colours.
 
+## beachparty (close__quarters; built 2026-12-24, paused until Dylan has seen the sample)
+
+`studio/beachparty_video.py`: a night beach festival in 3D, Won't Be the Same Again as the set (song 13.92 to 41.35 s, 16 bars, 27.4 s). One film, not a nightly style: hours of Cycles, rendered by `.github/workflows/beach_try.yml`; the renderer alone ends with code 3 when the pictures are missing. If it is approved, the finished file is posted once by hand.
+
+- **Story, sound off**: the smallest one, at the very back, cannot see; it hops, bounces off a beach ball, is handed forward over the crowd, is thrown too far and lands alone on a rock behind the stage. The rock opens its eyes, and on the drop (bar 8) the giant rises with it on its head. Fireworks; the last camera move runs into the first.
+- **The species** (`beachparty/beast.py`, numbers only): tiny, middle (three builds), giant, all one gumdrop without a neck, eyes at the edges of the face, paddle arms, ribbed belly, a glowing ribbed fan across the head and the same fan as a tail. Folded, the giant's fan is the "rock".
+- **Crowd**: ~560 instances share a few dozen meshes (body x dance x offset of a frame or so) that are re-posed for every picture, so everybody is on the beat; `wave` runs through the rows by distance.
+- **Music**: `tune.py` reads the stems: drums light the fans, lasers and the first arch, bass the second arch and the speaker cones, the melody the lamps; the desk's 16 columns are the song's spectrum.
+- **Files**: `plan.py` (shots, story, camera, in beats), `world.py` (scene, light, water, fireworks), `mats.py`, `people.py` (the duo), `film.py` (haze from the depth in the EXR's alpha, glow, film curve). `CQ_FRAMES`, `--frames` as in the file's head.
+- **Change it**: edit, then `studio/beachparty/try.json` on the `beach-party` branch: `{"frames": [..] or "all", "res", "samples", "jobs"}`, or `{"from_run": id}` to grade again without rendering (pictures are kept three days).
+- **Cost**: COST
+
 ## bandworlds (close__quarters; built 2026-12-23, paused until Dylan has seen the samples)
 
 `studio/bandworlds_video.py`: the two of them dancing in one unbroken take; on every bar line they and the place they are in are made of something else (thick oil paint, leaded glass, embroidery, plasticine, cut paper, neon tubes, a woodblock print), and for one bar the made world breaks and it is the footage itself. The last bar turns back into frame 0. No words, no lyric, only the song credit. Why: the page's best posts (707, 350, 346 views) were the two of them, really there.
