@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-4db36dc3-2d7a-468f-b86b-0fc90e4f5f1f",
           "last_error": null,
           "scheduled_for": "2026-12-25T19:50:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "you never get to hear a song this way: Full Ride, one instrument at a time\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
