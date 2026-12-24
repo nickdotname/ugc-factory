@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (21:48, Dylan: "some of these accounts like ascii are reposting the same thing way too much"): a subject now rests 7 days on **every** page, winners too (`REPEAT_NIGHTS` 3 -> 7, render and booking). ascii.terminal.dreams showed 51 cover scenes in 10 days from about 13, so it goes to 3 a day (2 cover scenes, 1 pixel world) until it has new scenes; tiny.code.loops goes to 5 a day until it has new programs. Repeats did not lose views there (median 517 against 420 the first time): this is for how the page looks.
 - 2026-12-23 (21:02, Dylan: "Yeah sure"): **song card live** on 1 in 3 posts of petri_dish, pixel_tests, illusions, tiny_code. With it: oddone's `end`/`both` credit moved off row 9 of its grid to the row over it, and a sandart title too wide for the screen breaks into two lines.
 - 2026-12-23 (21:05, Dylan: "one dylan" is too niche for general people): the odd-one-out titles say "one guy turns the wrong way" and "one guy is moonwalking". Niche pages never use our names in a title: a stranger has to get it at once.
 - 2026-12-23 (18:18, Dylan sent the audio page of Myth of Sisyphus, 1162671412767749): the EDUCATION songs ARE in the music library of the Instagram app; `audio-search` cannot see them because the API lists only tracks cleared for third-party use (it does not find Tame Impala either). One test: the 21:10 post on psychedelic.station carries `audio_id`; if Instagram refuses, it goes out as before with `audio_refused`.

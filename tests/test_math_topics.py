@@ -69,7 +69,7 @@ def test_the_renderer_draws_from_the_same_menu_and_six_bar_topics_are_always_24_
     assert seen == set(MT.LIVE)                                                    # every live topic comes up; the retired one never
 
 
-def test_nightly_asks_for_a_topic_before_its_first_render_and_keeps_three_nights_apart():
+def test_nightly_asks_for_a_topic_before_its_first_render_and_keeps_a_week_apart():
     old = {'topic': ['integral', 'fourier', 'derivative', 'zeta', 'fold', 'sci8'], 'beats': ['44', '24']}
     menu, odds = N['math_menu'](old, {'topic': {'fourier': 3.0}, 'beats': {'44': 1.0, '24': 2.0}})
     assert set(menu['topic']) == set(MT.TOPICS) - {t for t in ('shapes', 'roll') if not MT.TOPICS[t]} and menu['beats'] == ['44', '24']
@@ -77,9 +77,9 @@ def test_nightly_asks_for_a_topic_before_its_first_render_and_keeps_three_nights
     assert N['SUBJECT']['math'] == 'topic'
     L = {'retired': {'knob:topic': ['derivative']}}
     w = N['window_of']({'per_night': 3}, menu, L, 'topic')
-    assert w == 9                                                                  # three nights of three, and still 10 topics fresh
+    assert w == 16                                                                 # a week would be 21: as many as leave three topics fresh for tonight
     recent, got = [], []
-    for night in range(12):                                                        # twelve nights of three: never a topic twice inside nine videos
+    for night in range(12):                                                        # twelve nights of three: never a topic twice inside sixteen videos
         tonight = []
         for j in range(3):
             kn = N['freshen']('math', menu, {'topic': 'fourier'}, recent[-w:] + tonight, L, random.Random(night * 10 + j), first=not tonight)
