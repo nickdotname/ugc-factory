@@ -1,3 +1,3 @@
-blender: total 141 s for 4
+blender: total 166 s for 4
 sheet out/s_birds.png {'toy': 'birds', 'way': 'right', 'place': 'window'} n 472 land 236 {'truth': 'right', 'turn_beats': 8, 'caption': 'the same shadow for both ways', 'lift': 0.7}
-wall 169s cores 4 Model name:                              AMD EPYC 9V74 80-Core Processor
+wall 199s cores 4 Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
