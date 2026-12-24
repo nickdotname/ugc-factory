@@ -190,6 +190,7 @@ from src.selector import (
     entry_hooks,
     tuple_hash,
 )
+from src.variety import REST_DAYS, Look, Style, cast_of, clash, read_subjects, since as variety_since, spread
 from src.vcs import GitVcs, NullVcs, Vcs, VcsError
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -946,28 +947,10 @@ def _render(
                 posted = {e.hook for e in resources[name].history.entries}
                 if any(clip not in posted for clip in clips):
                     weights[name] *= max(clips.values())
-        # The quota's slots first (selection.style_quota), then the ordinary
-        # selector fills what is left against pools that already hold them.
-        if config.selection.style_quota:
-            picks, pools = _quota_picks(
-                _debuts_first(_quota_turn(config, today), debuts, one_each=count == len(debuts)), selector, pools, weights, count, _clip_styles(config), today, log,
-                performance=performance, visual_pools=_visual_pools(config, resources),
-            )
-        # The quota is a cap as well as a reservation: a style it names gets its slots and no more, so the rest of
-        # the day goes to the other styles (cq_producer: mv 1, producer the rest). On close__quarters, whose quota is
-        # the whole day, a short style used to hand its slot to whatever the ordinary selector drew (11-30: cutout 2 +
-        # band 2 against lofi 1 / cutout 1 / cursor 1 / mv 1); now that slot stays empty.
-        if config.selection.style_quota:
-            pools = _beyond_quota(config, pools)
-        if len(picks) < count and pools and not (config.selection.style_quota and config.selection.quota_only):
-            picks += selector.select_batch_multi(
-                pools, weights, count - len(picks), config.composition.bodies_per_video,
-                config.composition.bodies_per_video_max,
-                performance=performance,
-                boost=boost,
-                visual_pools=_visual_pools(config, resources),
-                repeats=config.selection.repeats,
-            )
+        picks = _day_picks(
+            config, selector, pools, weights, count, debuts, full_history, today, log,
+            performance=performance, boost=boost, visual_pools=_visual_pools(config, resources), carried=carried,
+        )
     relaxed = [(name, o) for name, o in picks if o.relaxation is not Relaxation.NONE]
     if relaxed and not config.selection.repeats:
         # No repeats on this account: a relaxed pick would put up a video it
@@ -1880,26 +1863,13 @@ NIGHTLY_PY = REPO_ROOT / "studio" / "nightly.py"
 def _studio_subjects() -> tuple[dict[str, str], int]:
     """studio/nightly.py's SUBJECT (style -> the knob that says what a video is about) and REPEAT_NIGHTS, so booking
     and rendering share one rule. ({}, 0) when the file cannot be read: the guard is then off, nothing else is."""
-    import ast
-
     try:
-        tree = ast.parse(NIGHTLY_PY.read_text(encoding="utf-8"))
+        source = NIGHTLY_PY.read_text(encoding="utf-8")
+        subject = read_subjects(source)
     except (OSError, SyntaxError, ValueError):
         return {}, 0
-    found: dict[str, Any] = {}
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            if node.targets[0].id in ("SUBJECT", "REPEAT_NIGHTS"):
-                try:
-                    found[node.targets[0].id] = ast.literal_eval(node.value)
-                except ValueError:
-                    pass
-    subject = found.get("SUBJECT")
-    nights = found.get("REPEAT_NIGHTS")
-    return (
-        {str(k): str(v) for k, v in subject.items()} if isinstance(subject, dict) else {},
-        int(nights) if isinstance(nights, int) else 0,
-    )
+    nights = re.search(r"^REPEAT_NIGHTS = (\d+)", source, re.M)
+    return subject, int(nights.group(1)) if nights else 0
 
 
 def _clip_subjects(config: CampaignConfig, subject: Mapping[str, str]) -> dict[str, dict[str, str]]:
@@ -1917,8 +1887,81 @@ def _clip_subjects(config: CampaignConfig, subject: Mapping[str, str]) -> dict[s
     return out
 
 
+def _clip_looks(config: CampaignConfig) -> dict[tuple[str, str], Look]:
+    """(creative, clip) -> what a viewer would recognise in it (src/variety.py): its style, subject, colour (measured
+    when it was rendered) and the company in it (`cast:` on its nightly.yaml target)."""
+    subject, _ = _studio_subjects()
+    casts = {str(t.get("style")): t.get("cast") for t in _nightly_targets(config.slug) if t.get("cast")}
+    out: dict[tuple[str, str], Look] = {}
+    for entry in _recipes(config):
+        style, creative, clip = str(entry.get("style") or ""), entry.get("creative"), entry.get("clip")
+        if not (creative and clip):
+            continue
+        raw = entry.get("knobs")
+        knobs: dict[str, Any] = raw if isinstance(raw, dict) else {}
+        value = knobs.get(subject.get(style, ""))
+        out[(str(creative), str(clip))] = Look(
+            style=style, subject="" if value in (None, "") else f"{style} {_knob_value(value)}",
+            colour=str(entry.get("colour") or ""), cast=cast_of(casts.get(style), knobs),
+        )
+    return out
+
+
+def _variety_note(config: CampaignConfig, today: datetime) -> dict[str, Any]:
+    """What the last studio/nightly.py left in recipes.json for booking (`variety`: allowed, subjects, extra, winners), {} when it is
+    more than two nights old."""
+    try:
+        note = json.loads((_campaign_dir(config.slug) / "recipes.json").read_text(encoding="utf-8")).get("variety")
+    except (OSError, ValueError, AttributeError):
+        return {}
+    return note if isinstance(note, dict) and str(note.get("date") or "") >= variety_since(today.date(), 3) else {}
+
+
+def _hand_caps(config: CampaignConfig) -> dict[str, int]:
+    """style -> its `weekly:` in studio/nightly.yaml: the most posts it may have in seven days."""
+    return {str(t["style"]): int(t["weekly"]) for t in _nightly_targets(config.slug)
+            if t.get("weekly") is not None and not t.get("paused")}
+
+
 #: Outbox statuses of a post that is out or still going out (an Instagram account's posts are held in outbox/).
 _HELD_STATUSES = ("queued", "publishing", "published")
+
+
+def _post_time(entry: HistoryEntry, pid: str, outbox_dir: Path, since: datetime) -> datetime | None:
+    """When a post went out or is due: its outbox file's time (None when it was cancelled or failed), else, for a
+    Buffer post, when it was booked. `since` lends its time zone to a time without one."""
+    when: datetime | None = entry.timestamp
+    path = outbox_dir / f"{pid}.json"
+    if path.is_file():
+        try:
+            post = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            post = {}
+        if post.get("status") not in _HELD_STATUSES:
+            return None
+        raw = post.get("published_at") or post.get("scheduled_for")
+        try:
+            when = datetime.fromisoformat(str(raw)) if raw else when
+        except ValueError:
+            pass
+    if when is not None and when.tzinfo is None:
+        when = when.replace(tzinfo=since.tzinfo)
+    return when
+
+
+def _shown_looks(
+    history: History, account: str, looks: Mapping[tuple[str, str], Look], since: datetime, outbox_dir: Path,
+) -> list[tuple[datetime, Look]]:
+    """What this account showed since `since`, or is booked to, in order of time."""
+    out: list[tuple[datetime, Look]] = []
+    for entry in history.entries:
+        pid = entry.post_ids.get(account)
+        hook = (entry.variants.get(account) or {}).get("hook") or entry.hook
+        look = looks.get((entry.creative, hook)) if pid else None
+        when = _post_time(entry, pid, outbox_dir, since) if pid and look else None
+        if look and when is not None and when >= since:
+            out.append((when, look))
+    return sorted(out, key=lambda x: x[0])
 
 
 def _held_subjects(
@@ -1939,22 +1982,7 @@ def _held_subjects(
         subj = (subjects.get(entry.creative) or {}).get(hook)
         if not subj:
             continue
-        when: datetime | None = entry.timestamp
-        path = outbox_dir / f"{pid}.json"
-        if path.is_file():
-            try:
-                post = json.loads(path.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                post = {}
-            if post.get("status") not in _HELD_STATUSES:
-                continue
-            raw = post.get("published_at") or post.get("scheduled_for")
-            try:
-                when = datetime.fromisoformat(str(raw)) if raw else when
-            except ValueError:
-                pass
-        if when is not None and when.tzinfo is None:
-            when = when.replace(tzinfo=since.tzinfo)
+        when = _post_time(entry, pid, outbox_dir, since)
         if when is not None and when >= since:
             held.setdefault(subj, pid)
             if subj not in latest or (latest[subj][1] or since) < when:
@@ -1972,6 +2000,7 @@ def _held_carried(
         return 0
     quiet = log.bind(during="render")
     stuck: int | None = None
+    caps, looks = _hand_caps(config), _clip_looks(config)
     for account in accounts:
         # top-up gives an item its account records (ensure_posts), so a freshly carried one may have none yet
         ready = sorted(
@@ -1982,7 +2011,18 @@ def _held_carried(
         if not ready:
             continue
         ok = _without_repeats(ready, len(ready), account.name, config, history, now, quiet)
-        n = len(ready) - len(ok)
+        # ... and one of a style that has had its hand-set week (`weekly:`): tomorrow needs another video in its place
+        left = dict(caps)
+        for _, look in _shown_looks(history, account.name, looks, now - timedelta(days=REST_DAYS), REPO_ROOT / OUTBOX_DIR) if caps else []:
+            if look.style in left:
+                left[look.style] -= 1
+        good = 0
+        for item in ok:
+            style = looks.get((item.creative, item.parts.get("hook", "")), Look()).style
+            if style in left:
+                left[style] -= 1
+            good += left.get(style, 0) >= 0
+        n = len(ready) - good
         stuck = n if stuck is None else min(stuck, n)
     return stuck or 0
 
@@ -2001,7 +2041,8 @@ def _free_slots(
         )
     except Exception:  # noqa: BLE001 - without a grid the hold is measured from now, as before
         return []
-    return [s for s in grid if s.replace(second=0, microsecond=0) not in taken][:count]
+    return [s for s in grid if s.replace(second=0, microsecond=0) not in taken
+            and config.posting.is_clear(s.astimezone(config.zone))][:count]
 
 
 def _subject_style(subj: str | None) -> str:
@@ -2128,6 +2169,9 @@ def _without_repeats(
     return out
 
 
+#: A style over its hand-set week is booked into a slot this near when nothing else can take it (four top-ups a day).
+_LAST_CALL = timedelta(hours=12)
+
 #: Two posts of one account are never booked closer than this (the publisher's own MIN_GAP holds the second back).
 _SLOT_GAP = timedelta(minutes=60)
 
@@ -2195,6 +2239,8 @@ def _open_slots(
     ):
         if cycle(slot) > last_day:
             break
+        if not config.posting.is_clear(slot.astimezone(config.zone)):
+            continue
         if (not shared and per_day[cycle(slot)] >= _ramped(a_day, used_to, cycle(slot))) or any(abs(slot - t) < _SLOT_GAP for t in taken):
             continue
         out.append(slot)
@@ -2223,10 +2269,34 @@ def _match_slots(
     longest = max(hold.values(), default=0.0)
     times = _subject_times(history, account, subjects, now - timedelta(days=longest + 1), outbox_dir or REPO_ROOT / OUTBOX_DIR)
 
-    def about(item: QueueItem) -> str | None:
+    def hook_of(item: QueueItem) -> str:
         variant = item.variants.get(account)
-        hook = (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
-        return (subjects.get(item.creative) or {}).get(hook)
+        return (variant.parts.get("hook") if variant else None) or item.parts.get("hook", "")
+
+    def about(item: QueueItem) -> str | None:
+        return (subjects.get(item.creative) or {}).get(hook_of(item))
+
+    # Of the clips clear for a slot, the one least like the posts on either side of it (2026-12-23, src/variety.py clash:
+    # same scene or cast, then colour, then style); the first in line when nothing tells them apart. It only chooses the
+    # order: a slot is filled whenever it was filled before.
+    looks = _clip_looks(config)
+    caps = _hand_caps(config)
+    shown = _shown_looks(history, account, looks, now - timedelta(days=REST_DAYS + 1), outbox_dir or REPO_ROOT / OUTBOX_DIR)
+
+    def seen_again(item: QueueItem, slot: datetime) -> tuple[int, int]:
+        look = looks.get((item.creative, hook_of(item)), Look())
+        near = [x for x in shown if abs(x[0] - slot) <= timedelta(hours=36)]
+        before = max((x for x in near if x[0] <= slot), key=lambda x: x[0], default=None)
+        after = min((x for x in near if x[0] > slot), key=lambda x: x[0], default=None)
+        beside = sum(clash(look, x[1]) for x in (before, after) if x is not None)
+        # the company most of the waiting clips share goes first when it can, or it is all that is left at the day's end
+        same = sum(1 for i in waiting if look.cast and looks.get((i.creative, hook_of(i)), Look()).cast == look.cast)
+        return beside, 0 if 2 * same > len(waiting) else 1
+
+    def over_cap(item: QueueItem, slot: datetime) -> bool:
+        style = looks.get((item.creative, hook_of(item)), Look()).style
+        week = timedelta(days=REST_DAYS)
+        return style in caps and sum(1 for t, x in shown if x.style == style and abs(slot - t) < week) >= caps[style]
 
     booked: dict[str, datetime] = {}
     for slot in slots:
@@ -2234,17 +2304,25 @@ def _match_slots(
             break
         chosen: QueueItem | None = None
         spare: tuple[timedelta, QueueItem] | None = None
-        for item in waiting:
+        clear: list[QueueItem] = []
+        # a style at its hand-set week (`weekly:`) waits while anything else can go, and a slot is left to it only when no
+        # later top-up can bring something better in time
+        capped = [i for i in waiting if over_cap(i, slot)]
+        for item in [i for i in waiting if i not in capped] + (capped if slot - now <= _LAST_CALL else []):
+            if item in capped and (clear or spare):
+                break
             subj = about(item)
             days = hold.get(_subject_style(subj), 0.0) if subj else 0.0
             near = min((abs(slot - t) for t in times.get(subj or "", ())), default=None)
             if near is None or near > timedelta(days=days) - _HOLD_GRACE:
-                chosen = item
-                break
+                clear.append(item)
+                continue
             floor = max(timedelta(days=days / 2), timedelta(hours=20))
             if near >= floor and (spare is None or near > spare[0]):
                 spare = (near, item)
-        if chosen is None and spare is not None:
+        if clear:
+            chosen = min(clear, key=lambda i: seen_again(i, slot))        # min keeps the first in line on a tie
+        elif spare is not None:
             chosen = spare[1]
             log.info("same_subject_early", item_id=chosen.id, subject=about(chosen), slot=slot.isoformat(),
                      hours=round(spare[0].total_seconds() / 3600, 1))
@@ -2255,6 +2333,7 @@ def _match_slots(
         waiting.remove(chosen)
         out.append(chosen)
         booked[chosen.id] = slot
+        shown.append((slot, looks.get((chosen.creative, hook_of(chosen)), Look())))
         subj = about(chosen)
         if subj:
             times.setdefault(subj, []).append(slot)
@@ -2397,6 +2476,8 @@ def _push_to_account(
     gap = timedelta(minutes=60)
 
     def near(when: datetime) -> bool:
+        if not config.posting.is_clear(when.astimezone(config.zone)):
+            return True                                    # posting.keep_clear_at: another post's time
         return any(abs(when - t) < gap for t in taken)
 
     fresh = [
@@ -2510,8 +2591,7 @@ def _push_to_account(
         # Trial when the account always posts trials, or when this video is marked trial (the trial lane, or footage
         # marked trial) on an account Instagram has given trial reels to (accounts.yaml trial_lane).
         trial = account.trial_reels or (
-            account.provider is Provider.INSTAGRAM
-            and account.trial_lane
+            account.trial_lane
             and item.parts.get("hook") in trial_clips.get(item.creative, ())
         )
         try:
@@ -2531,7 +2611,10 @@ def _push_to_account(
                 post_type=account.post_type,
                 trial=trial,
                 trial_graduation=account.trial_graduation.value if trial else None,
-                trial_optional=bool(trial and not account.trial_reels),
+                # Only the direct publisher can post a refused trial the ordinary way; through Buffer it stays unposted.
+                trial_optional=bool(
+                    trial and not account.trial_reels and account.provider is Provider.INSTAGRAM
+                ),
                 cover_at_ms=_cover_ms(config, item, variant),
             )
             try:
@@ -2577,6 +2660,8 @@ def _push_to_account(
                 p.buffer_post_id for p in item.posts
                 if p.account != account.name
             ),
+            # A direct post's outbox file says whether it went out as a trial; a Buffer post has only this.
+            trial=trial and account.provider is Provider.BUFFER,
         )
         save_queue(queue_path, queue)
         vcs.commit(
@@ -3229,7 +3314,7 @@ def _trial_lanes(campaign: str) -> dict[str, Any]:
 # 2026-12-19: `progress` first (satisfy-counter.txt: lines about the counter are only true of a video that has one; it beats
 # the scene's bank) and `kind` last (illusion-walker.txt). A value with no captions/<style>-<value>.txt changes nothing.
 # field: psy-mandala / psy-pour (2026-12-02); length: reveal-long (2026-12-19: its lines promise what only the long video shows)
-BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play", "verse", "question")   # play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
+BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play", "verse", "question", "night")   # night: held-<night>.txt (2026-12-23: the 7 must not post under #ltrain); play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:
@@ -3513,6 +3598,118 @@ def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:
     return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": dict(items[k:] + items[:k])})})
 
 
+def _varied_quota(
+    config: CampaignConfig, history: History, pools: Mapping[str, tuple[AssetLibrary, History]], today: datetime,
+    carried: Sequence[QueueItem] = (),
+) -> CampaignConfig:
+    """The day's quota with no style over its week (src/variety.py `spread`): the slots of a style that has shown all its
+    subjects in the last seven days go to the page's other styles, as far as there are clips, and never fewer posts in
+    all. What each style is allowed is what tonight's studio/nightly.py worked out and left in recipes.json (`variety`),
+    so both spread the same numbers, here over the clips there are; without it (a page nightly has not rendered since) only a hand-set `weekly:` holds.
+    The styles seen longest ago come first in line, which matters on a day with fewer slots than styles.
+
+    `carried`: videos rendered before and not booked yet. They are part of the same day, so a style's quota is what is
+    still missing of it (2026-12-23: psychedelic.station carried a holo and a harmo over, and its five new ones were then
+    the first five of the quota, four of them with the two dolls)."""
+    quota = config.selection.style_quota
+    if not quota:
+        return config
+    note = _variety_note(config, today)
+    allowed: dict[str, Any] = {**(note.get("allowed") or {}), **_hand_caps(config)}
+    may_grow = set(note.get("extra") or ())
+    subjects = note.get("subjects") or {}
+    caps = _hand_caps(config)
+    styles = _clip_styles(config)
+    first = variety_since(today.date())
+    seen: Counter[str] = Counter()
+    last: dict[str, str] = {}
+    for entry in history.entries:
+        style = styles.get(entry.creative, {}).get(entry.hook)
+        if style:
+            day = entry.timestamp.date().isoformat()
+            last[style] = max(last.get(style, ""), day)
+            seen[style] += day >= first
+    stock: Counter[str] = Counter()
+    for name, (library, hist) in pools.items():
+        posted = {h for e in hist.entries for h in entry_hooks(e)}
+        stock.update(styles.get(name, {}).get(h, "") for h in library.hooks if h not in posted)
+    for style, spare in (config.selection.stand_in or {}).items():      # what may fill its slot counts as its stock (_quota_picks)
+        stock[style] += stock[spare]
+    waiting = Counter(styles.get(i.creative, {}).get(i.parts.get("hook", ""), "") for i in carried)
+    share = {str(t.get("style")): int(t.get("per_night") or 0) for t in _nightly_targets(config.slug) if not t.get("paused")}
+    base = {**{s: n for s, n in share.items() if n > 0}, **quota}
+    plan = spread({
+        s: Style(base=n, seen=seen[s], allowed=None if allowed.get(s) is None else int(allowed[s]), hard=s in caps,
+                 subjects=None if subjects.get(s) is None else int(subjects[s]),
+                 extra=s in may_grow, stock=None if config.selection.repeats else stock[s] + waiting[s])
+        for s, n in base.items()
+    }, min(config.posting.posts_per_day, sum(base.values())))
+    # a style with nothing in the library keeps its number, so that render still says it came up short
+    new = {s: max(0, plan[s] - waiting[s]) if stock[s] or waiting[s] or config.selection.repeats else quota[s] for s in quota}
+    order = sorted(quota, key=lambda s: last.get(s, ""))
+    return config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": {s: new[s] for s in order}})})
+
+
+def _rested(
+    config: CampaignConfig, pools: Mapping[str, tuple[AssetLibrary, History]], now: datetime,
+) -> dict[str, tuple[AssetLibrary, History]]:
+    """The pools cut to clips that bring the page something it has not just shown: of the clips never posted, the newest
+    one of each subject that has rested (a week; REPEAT_NIGHTS days for a style people are being shown), and every clip
+    without a subject. Picking from these first is what makes the stock turn over; the full pools fill what is left."""
+    looks = _clip_looks(config)
+    winners = set(_variety_note(config, now).get("winners") or ())
+    _, nights = _studio_subjects()
+    day = now.date()
+    if not any(look.subject for look in looks.values()):
+        return {}                             # nothing to tell apart: the caller goes straight to the full pools
+    dates = {(str(e.get("creative")), str(e.get("clip"))): str(e.get("date") or "") for e in _recipes(config)}
+    seen: dict[str, date] = {}
+    posted: set[tuple[str, str]] = set()
+    for name, (_, history) in pools.items():
+        for entry in history.entries:
+            for hook in entry_hooks(entry):
+                posted.add((name, hook))
+                subj = looks.get((name, hook), Look()).subject
+                if subj:
+                    seen[subj] = max(seen.get(subj, date.min), entry.timestamp.date())
+    best: dict[str, tuple[str, str]] = {}
+    for name, (library, _) in pools.items():
+        for hook in library.hooks:
+            look = looks.get((name, hook), Look())
+            if not look.subject or (name, hook) in posted:
+                continue
+            rest = nights if look.style in winners else REST_DAYS
+            if look.subject in seen and (day - seen[look.subject]).days < rest:
+                continue
+            if look.subject not in best or dates.get((name, hook), "") > dates.get(best[look.subject], ""):
+                best[look.subject] = (name, hook)
+    keep = set(best.values())
+    out: dict[str, tuple[AssetLibrary, History]] = {}
+    for name, (library, history) in pools.items():
+        hooks = tuple(h for h in library.hooks if (name, h) in keep or not looks.get((name, h), Look()).subject)
+        if hooks:
+            out[name] = (replace(library, hooks=hooks), history)
+    return out
+
+
+def _picked(
+    config: CampaignConfig, pools: dict[str, tuple[AssetLibrary, History]], batch: Sequence[tuple[str, Any]], now: datetime, done: int,
+) -> None:
+    """Write tonight's picks into their pools' histories, so nothing picks them (or their subject) again."""
+    for k, (name, outcome) in enumerate(batch):
+        sel = outcome.selection
+        library, history = pools[name]
+        pools[name] = (library, History(entries=[
+            *history.entries,
+            HistoryEntry(
+                tuple_hash=tuple_hash(sel, config.selection.dedupe_on),
+                timestamp=now + timedelta(microseconds=done + k + 1),
+                item_id="", hook=sel.hook, bodies=sel.bodies, music=sel.music,
+                music_offset_sec=sel.music_offset_sec, caption=sel.caption, creative=name,
+            ),
+        ]))
+
+
 def _debuts_first(config: CampaignConfig, debuts: Sequence[str], *, one_each: bool = False) -> CampaignConfig:
     """The config with its quota filled from the debut styles before the rest (``one_each``: a clip apiece, when the
     debuts are all there is room for)."""
@@ -3551,6 +3748,7 @@ def _quota_picks(
     *,
     performance: Mapping[str, Mapping[str, Mapping[str, float]]] | None = None,
     visual_pools: Mapping[str, str] | None = None,
+    fresh_only: bool = False,
 ) -> tuple[list[tuple[str, Any]], dict[str, tuple[AssetLibrary, History]]]:
     """The style quota's share of tonight's picks (selection.style_quota), and the pools with those picks already
     written into their histories, so the ordinary selector that fills the remaining slots cannot pick them again.
@@ -3565,20 +3763,25 @@ def _quota_picks(
     bodies_per_video = config.composition.bodies_per_video
     bodies_max = config.composition.bodies_per_video_max
     for style, wanted in (config.selection.style_quota or {}).items():
-        wanted = min(wanted, count - len(picks))
-        if wanted <= 0:
+        if len(picks) >= count:
             break
+        wanted = min(wanted, count - len(picks))
+        if wanted <= 0:                      # a style that sits today out (_varied_quota)
+            continue
         got: list[tuple[str, Any]] = []
-        for unused_only in (True, False):
+        spare = (config.selection.stand_in or {}).get(style)              # nothing new of it left: a new one of its stand-in
+        for source, unused_only, rested in (                              # and of either, a subject that has rested first
+            (style, True, True), (style, True, False), *(((spare, True, True), (spare, True, False)) if spare else ((style, False, False),)),
+        ):
             need = wanted - len(got)
             if need <= 0:
                 break
             sub: dict[str, tuple[AssetLibrary, History]] = {}
-            for name, (library, history) in pools.items():
+            for name, (library, history) in (_rested(config, pools, now) if rested else pools).items():
                 posted = {h for e in history.entries for h in entry_hooks(e)}
                 hooks = tuple(
                     h for h in library.hooks
-                    if styles.get(name, {}).get(h) == style and (not unused_only or h not in posted)
+                    if styles.get(name, {}).get(h) == source and (not unused_only or h not in posted)
                 )
                 if hooks:
                     sub[name] = (replace(library, hooks=hooks), history)
@@ -3588,18 +3791,11 @@ def _quota_picks(
                 sub, weights, need, bodies_per_video, bodies_max,
                 performance=performance, visual_pools=visual_pools,
             )
-            for name, outcome in batch:
-                sel = outcome.selection
-                library, history = pools[name]
-                pools[name] = (library, History(entries=[
-                    *history.entries,
-                    HistoryEntry(
-                        tuple_hash=tuple_hash(sel, config.selection.dedupe_on),
-                        timestamp=now + timedelta(microseconds=len(picks) + len(got) + 1),
-                        item_id="", hook=sel.hook, bodies=sel.bodies, music=sel.music,
-                        music_offset_sec=sel.music_offset_sec, caption=sel.caption, creative=name,
-                    ),
-                ]))
+            if rested or fresh_only:
+                # On a page that never repeats, a clip it has posted is dropped after the picking (_render): counted here, it
+                # used up a slot another style had a new video for (2026-12-23: arcade3d and brick, retro.vibes.arcade).
+                batch = [b for b in batch if b[1].relaxation is Relaxation.NONE]
+            _picked(config, pools, batch, now, len(picks) + len(got))
             got += batch
         picks += got
         if len(got) < wanted:
@@ -3609,13 +3805,70 @@ def _quota_picks(
     return picks, pools
 
 
+def _day_picks(
+    config: CampaignConfig, selector: Selector, pools: dict[str, tuple[AssetLibrary, History]], weights: Mapping[str, float],
+    count: int, debuts: Sequence[str], full_history: History, today: datetime, log: StructuredLogger, *,
+    performance: Mapping[str, Mapping[str, Mapping[str, float]]] | None = None,
+    boost: Mapping[str, Mapping[str, float]] | None = None, visual_pools: Mapping[str, str] | None = None,
+    carried: Sequence[QueueItem] = (),
+) -> list[tuple[str, Any]]:
+    """The `count` clips render turns into posts: the page's style quota first, then the ordinary selector."""
+    picks: list[tuple[str, Any]] = []
+    # The quota's slots first (selection.style_quota), then the ordinary
+    # selector fills what is left against pools that already hold them.
+    if config.selection.style_quota:
+        # What is still missing of each style's share of the day; when that leaves a slot open (more of a style waiting than
+        # its share, or clips held back), its share without what is waiting; and at last the quota as it is written.
+        turned = _quota_turn(config, today)
+        styles = _clip_styles(config)
+        for asked in (
+            _varied_quota(turned, full_history, pools, today, carried), _varied_quota(turned, full_history, pools, today), turned,
+        ):
+            if len(picks) >= count:
+                break
+            made = Counter(styles.get(name, {}).get(o.selection.hook, "") for name, o in picks)
+            left = {s: max(0, n - made[s]) for s, n in (asked.selection.style_quota or {}).items()}
+            asked = config.model_copy(update={"selection": config.selection.model_copy(update={"style_quota": left})})
+            if not picks:
+                asked = _debuts_first(asked, debuts, one_each=count == len(debuts))
+            more, pools = _quota_picks(
+                asked, selector, pools, weights, count - len(picks), styles, today, log,
+                performance=performance, visual_pools=visual_pools, fresh_only=not config.selection.repeats,
+            )
+            picks += more
+    # The quota is a cap as well as a reservation: a style it names gets its slots and no more, so the rest of
+    # the day goes to the other styles (cq_producer: mv 1, producer the rest). On close__quarters, whose quota is
+    # the whole day, a short style used to hand its slot to whatever the ordinary selector drew (11-30: cutout 2 +
+    # band 2 against lofi 1 / cutout 1 / cursor 1 / mv 1); now that slot stays empty.
+    if config.selection.style_quota:
+        pools = _beyond_quota(config, pools)
+    if len(picks) < count and pools and not (config.selection.style_quota and config.selection.quota_only):
+        for rested in (True, False):                 # what the page has not just shown first (_rested), then anything
+            from_pools = _rested(config, pools, today) if rested else pools
+            if len(picks) >= count or not from_pools:
+                continue
+            batch = selector.select_batch_multi(
+                from_pools, weights, count - len(picks), config.composition.bodies_per_video,
+                config.composition.bodies_per_video_max,
+                performance=performance,
+                boost=boost,
+                visual_pools=visual_pools,
+                repeats=config.selection.repeats,
+            )
+            if rested:
+                batch = [b for b in batch if b[1].relaxation is Relaxation.NONE]
+                _picked(config, pools, batch, today, len(picks))
+            picks += batch
+    return picks
+
+
 def _beyond_quota(
     config: CampaignConfig, pools: Mapping[str, tuple[AssetLibrary, History]]
 ) -> dict[str, tuple[AssetLibrary, History]]:
     """The pools the ordinary selector fills the rest of a night from once the quota has had its slots: every clip
     of a quota style taken out, so a style gets its quota and no more."""
     styles = _clip_styles(config)
-    quota = set(config.selection.style_quota or {})
+    quota = set(config.selection.style_quota or {}) | set((config.selection.stand_in or {}).values())
     return _without_retired(pools, {
         name: {clip: "quota style" for clip, st in styles.get(name, {}).items() if st in quota}
         for name in pools
@@ -3970,8 +4223,13 @@ def cmd_diagnose(args: argparse.Namespace, env: dict[str, str]) -> int:
     # fan-out the campaign's own channel is one of several, and the one that
     # has quietly stopped publishing is rarely the one anybody looks at.
     sources: list[tuple[str, str, str | None, str, str]] = []
+    trials: set[str] = set()                # Buffer accounts that send trial reels
     if config.posting.fan_out:
         registry = load_accounts(REPO_ROOT / ACCOUNTS_FILE)
+        trials = {
+            a.name for a in registry.live
+            if a.provider is Provider.BUFFER and (a.trial_lane or a.trial_reels)
+        }
         for account in accounts_for(registry, config.accounts):
             sources.append((
                 account.name, account.api_key_secret, account.organization_id,
@@ -4002,6 +4260,10 @@ def cmd_diagnose(args: argparse.Namespace, env: dict[str, str]) -> int:
             exit_code = 1
             continue
         _print_diagnosis(name, network, posts)
+        if name in trials:
+            missing = publishers[slot].trial_schema_problems()
+            print("  trial reels: " + ("; ".join(missing) if missing else "Buffer's schema has what we send"))
+            exit_code = 1 if missing else exit_code
     spent = sum(p.request_count for p in publishers.values())
     # Diagnose is run by hand and rarely, but its requests come out of the same
     # allowance; a tally that only counts scheduled jobs drifts low over time.
@@ -4029,7 +4291,8 @@ def _print_diagnosis(name: str, network: str, posts: list[dict[str, Any]]) -> No
         due = str(post.get("dueAt") or "")[:16].replace("T", " ")
         sent = str(post.get("sentAt") or "")[:16].replace("T", " ")
         print(f"  {due}  {str(post.get('status')):<10} "
-              f"sent={sent or '-':<16} {post.get('schedulingType')}")
+              f"sent={sent or '-':<16} {post.get('schedulingType')}"
+              + (f" TRIAL ({trial})" if (trial := (post.get("metadata") or {}).get("trialReelGraduationStrategy")) else ""))
         err = post.get("error") or {}
         if err.get("message"):
             print(f"      ERROR: {err['message']}")

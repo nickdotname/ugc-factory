@@ -79,13 +79,19 @@ def sound(name):
         y = np.zeros(s(1.1))
         for k, f in enumerate((523, 659, 784, 1047)): c = _tone([(f, 1)], s(.4), .16, shape='sq'); a = s(.1 * k); y[a:a + len(c)] += c
     elif name == 'error': y = np.concatenate([_tone([(196, 1)], s(.14), .3, shape='sq'), np.zeros(s(.05)), _tone([(147, 1)], s(.3), .16, shape='sq')])
+    elif name == 'hic':                                          # a hiccup: a gulp up, shut off hard, a little air after
+        n = s(.17); t = np.arange(n) / SR; f = 250 + 620 * np.minimum(1, t / .075) ** 1.6; ph = 2 * np.pi * np.cumsum(f) / SR
+        y = (np.sin(ph) + .5 * np.sin(2 * ph) + .28 * np.sin(3 * ph)) * np.minimum(1, t / .008) * (t < .085) + .16 * _low(_noise(n), 4) * (t > .1) * np.exp(-np.maximum(0, t - .1) / .02)
+    elif name == 'boing':                                        # a spring let go: up, and it wobbles
+        n = s(.75); t = np.arange(n) / SR; f = 130 + 330 * (1 - np.exp(-t / .12)) + 60 * np.sin(2 * np.pi * 17 * t) * np.exp(-t / .3)
+        ph = 2 * np.pi * np.cumsum(f) / SR; y = (np.sin(ph) + .35 * np.sin(2.01 * ph)) * np.exp(-t / .22) * np.minimum(1, t / .004)
     elif name == 'static': y = _noise(s(.5)) * np.minimum(1, np.arange(s(.5))[::-1] / s(.15)) * .5
     else: raise KeyError('no sound called %r' % name)
     p = float(np.abs(y).max()) or 1.0
     return y / p
 
 
-NAMES = ('thud', 'boom', 'crash', 'whoosh', 'pop', 'click', 'tick', 'ding', 'bell', 'siren', 'crack', 'rain', 'bark', 'wind', 'chime', 'blip', 'select', 'hit', 'win', 'error', 'static')
+NAMES = ('thud', 'boom', 'crash', 'whoosh', 'pop', 'click', 'tick', 'ding', 'bell', 'siren', 'crack', 'rain', 'bark', 'wind', 'chime', 'blip', 'select', 'hit', 'win', 'error', 'static', 'hic', 'boing')
 
 
 def track(events, dur, out_wav):

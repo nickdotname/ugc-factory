@@ -27,6 +27,8 @@ accounts:
     organization_id: 6a1dc863e8cbb15ba8fdb4ab
     channel_id: 6a7d1f03b2d9d57743694aa7
     post_type: reel
+    trial_lane: true           # 2026-12-23 Dylan: only the daily show on the grid, the rest as trial reels, through Buffer. A refused trial is NOT posted
+    trial_graduation: MANUAL   # SS_PERFORMANCE would let Instagram put a trial that does well on the grid
     title_strategy: derive
 
   - name: nickdotname_tt
