@@ -1,0 +1,121 @@
+# Voice, stills or a finished sample of what.if.town's history films (studio/history_video.py), for review. Runs only on pushes to
+# the whatif-history-try branch; the commit message says what: "voice troy", "stills troy 0,1.4,2.9 .4" (or auto), "video troy",
+# or "mend troy 51486242418 0,3": draws again only the parts of that run that failed, takes the rest from it, and joins
+# ("mend troy <run>,<run> none": draws nothing, only joins what those runs drew).
+# A film is about 1,000 Cycles frames, so `video` splits it over eight jobs. Results: branch history-out.
+name: history-try
+on:
+  push:
+    branches: [whatif-history-try]
+permissions:
+  contents: write
+  actions: read                                    # mend: the parts of an earlier run
+concurrency:
+  group: history-try-${{ github.event.head_commit.message }}      # one film never waits for the other
+  cancel-in-progress: false
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      mode: ${{ steps.a.outputs.mode }}
+      story: ${{ steps.a.outputs.story }}
+      times: ${{ steps.a.outputs.times }}
+      scale: ${{ steps.a.outputs.scale }}
+      song: ${{ steps.a.outputs.song }}
+      run: ${{ steps.a.outputs.run }}
+      parts: ${{ steps.a.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: a
+        env: {ASK: "${{ github.event.head_commit.message }}"}
+        run: |
+          read -r MODE STORY TIMES SCALE REST <<< "$(printf '%s' "$ASK" | head -1)"
+          [[ "$MODE" =~ ^(voice|stills|video|mend)$ && "$STORY" =~ ^[a-z]+$ && "${TIMES:-auto}" =~ ^[0-9.,a-z]+$ && "${SCALE:-.4}" =~ ^([0-9.,]+|none)$ ]] || exit 1
+          if [ "$MODE" = mend ]; then echo "run=$TIMES" >> "$GITHUB_OUTPUT"; [[ "$TIMES" =~ ^[0-9]+(,[0-9]+)*$ && "$SCALE" =~ ^([0-7](,[0-7])*|none)$ ]] || exit 1; TIMES=$SCALE; SCALE=.4; fi
+          SONG=$(cd studio && python -c "import history_stories as H,sys;print(H.STORIES[sys.argv[1]]['song'])" "$STORY")
+          { echo "mode=$MODE"; echo "story=$STORY"; echo "times=${TIMES:-auto}"; echo "scale=${SCALE:-.4}"; echo "song=$SONG"; echo "parts=$([ "$MODE" = mend ] && echo "[${TIMES/none/}]" || { [ "$MODE" = video ] && echo '[0,1,2,3,4,5,6,7]' || echo '[0]'; })"; } >> "$GITHUB_OUTPUT"
+      - if: steps.a.outputs.mode == 'mend'
+        run: R=${{ steps.a.outputs.run }}; gh run download "${R%%,*}" -n plan -D plan
+      - name: setup
+        if: steps.a.outputs.mode != 'mend'
+        run: |
+          command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }   # apt's mirror cost a run its 15 minutes (2026-12-23)
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: voice, timing, sound
+        if: steps.a.outputs.mode != 'mend'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          CQ_ELEVEN_PAGES: history
+          CQ_NEED_ELEVEN: "1"
+        run: |                                     # stills do not need the voice: without it the words are timed by a guess, and nothing is bought for them
+          export CQ_KNOBS='{"story":"${{ steps.a.outputs.story }}"}'; S=""; [ "${{ steps.a.outputs.mode }}" = stills ] && S="--silent"
+          python studio/history_video.py studio/songs/${{ steps.a.outputs.song }} 1 X --plan plan $S
+      - uses: actions/upload-artifact@v4
+        with: {name: plan, path: plan, retention-days: 3}
+  draw:
+    needs: ask
+    if: needs.ask.outputs.mode != 'voice' && needs.ask.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.ask.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: plan}
+      - name: setup
+        run: |
+          pip install -q -r requirements.txt -r studio/requirements.txt "bpy>=4.2,<5" imageio-ffmpeg
+          command -v ffmpeg || sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          # apt only when Blender does not start without it: its mirror cost a film one of its eight parts (2026-12-24)
+          python -c 'import bpy, cv2, soundfile' || bash scripts/apt_install.sh libsndfile1 libegl1 libgl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+      - name: draw
+        run: |
+          mkdir -p out; export CQ_KNOBS='{"story":"${{ needs.ask.outputs.story }}"}'; S=studio/songs/${{ needs.ask.outputs.song }}
+          if [ "${{ needs.ask.outputs.mode }}" = stills ]; then CQ_HISTORY_SCALE=${{ needs.ask.outputs.scale }} python studio/history_video.py $S 1 out/${{ needs.ask.outputs.story }}-stills.jpg --frames ${{ needs.ask.outputs.times }} --with plan
+          else python studio/history_video.py $S 1 X --draw plan ${{ matrix.part }} 8 && cp plan/part*.mp4 out/; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "drawn-${{ matrix.part }}", path: out, retention-days: 3}
+  out:
+    needs: [ask, draw]
+    if: always() && needs.ask.result == 'success' && needs.draw.result != 'failure'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: plan}
+      - uses: actions/download-artifact@v4
+        if: needs.ask.outputs.mode != 'voice' && needs.ask.outputs.parts != '[]'
+        with: {pattern: "drawn-*", path: drawn, merge-multiple: true}
+      - if: needs.ask.outputs.mode == 'mend'
+        run: for r in $(echo "${{ needs.ask.outputs.run }}" | tr , ' '); do gh run download "$r" -p 'drawn-*' -D "before/$r"; done
+      - name: publish to history-out
+        run: |
+          mkdir -p out; N=${{ needs.ask.outputs.story }}; cp plan/plan.json out/$N-plan.json; cp plan/sound.m4a out/$N-sound.m4a 2>/dev/null || true; cp drawn/*.jpg out/ 2>/dev/null || true
+          mkdir -p drawn; for p in $(find before -name 'part*.mp4' 2>/dev/null); do [ -e drawn/$(basename $p) ] || cp $p drawn/; done
+          if ls drawn/part*.mp4 >/dev/null 2>&1; then
+            command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
+            CQ_KNOBS="{\"story\":\"$N\"}" python studio/history_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan
+            ffmpeg -v error -y -i out/$N.mp4 -vf "fps=2,scale=270:-2,tile=10x6" -frames:v 1 -q:v 4 out/$N-sheet.jpg
+          fi
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch history-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b history-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
+            cp out/* "$RUNNER_TEMP/o/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "history samples" && git push -q origin history-out) && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
