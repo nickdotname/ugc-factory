@@ -1116,7 +1116,7 @@ targets:
     # 2026-12-22: over the kinds in rotation candy passed 2,000 on 11 of 18 against 20 of 69 for acid, ember and ice (since 12-04 6 of 12 against
     # 13 of 54). Two in five videos are candy now, no more: a page in one colour is what stops being shown.
     dice: {palette: {candy: 2, acid: 1, ember: 1, ice: 1}}
-    per_night: 4   # 2026-12-21: was 7; the page posts 9 a day now (campaigns/illusions/config.yaml). 2026-12-19 experiments: winning (1,757 vs the trials' 1,088, 1.62x, n=115; the 12-16 dip was motion and is retired), +1. 6 from 2026-12-16: motion retired (7 with three motion on 12-15). 6 from 2026-12-06 (5 before)
+    per_night: 5   # 2026-12-24 Muse builder: ghost's slot (illusion 1,426 median, n=42 in 10 days; ghost's last three 136-175). Was 4: 2026-12-21: was 7; the page posts 9 a day now (campaigns/illusions/config.yaml). 2026-12-19 experiments: winning (1,757 vs the trials' 1,088, 1.62x, n=115; the 12-16 dip was motion and is retired), +1. 6 from 2026-12-16: motion retired (7 with three motion on 12-15). 6 from 2026-12-06 (5 before)
     join: 30
   # 2026-12-14: two finished ready-page renderers on trial on the network's best page, one a night each (captions/depth.txt,
   # captions/angle.txt; campaigns/illusions style_quota). Both are "can you see it?" pictures, the page's own question.
@@ -1134,7 +1134,7 @@ targets:
   - campaign: illusions     # 2026-12-15: words hidden in moving noise (studio/ghost_video.py), after a reel Dylan sent: readable only while
     style: ghost            # it plays, plain static in any still; the last hidden word is the song's title. He saw the sample: "Yes this is all good".
     trial: true             # trial lane
-    per_night: 1
+    per_night: 0            # 2026-12-24 Muse builder: 0 (its last three 156 / 175 / 136; two hits 12-18/19), the slot to illusion. Was 1
     join: 16
   - campaign: illusions     # 2026-12-15: a carousel where nothing moves (studio/still_video.py), after a reel Dylan sent ("The horses are not
     style: still            # moving at all"): bodies and rims change light a quarter-period apart. He saw the sample: "They're all good".
@@ -1519,19 +1519,20 @@ targets:
     mix: {kind: {'munker|confetti': 1}}
     # 2026-12-22: the same two songs carry hue: 10 of 12 posts over 800, Passage 3 of 4, everything else 1 of 6 (small n, same way as stare).
     songs: {prologue: 2.5, epilogue_dismissal: 2.5, passage_waiting: 1.5}
-    per_night: 2               # 2026-12-21 Muse builder: 4 -> 2 (median 162 on its last 7 since 12-15, five in a row under 250; the experiments' 1,595 is the 12-06..12-16 posts): one slot each to stare and measure. 4 from 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
+    per_night: 3               # 2026-12-24 Muse builder: 2 -> 3, measure's slot (munker/confetti 1,500-1,860 on 4 of their last 8; measure 118-248 on its last 4). 2026-12-21 Muse builder: 4 -> 2 (median 162 on its last 7 since 12-15, five in a row under 250; the experiments' 1,595 is the 12-06..12-16 posts): one slot each to stare and measure. 4 from 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06
     join: 24
     # 2026-11-30: rebuilt (Munker field with no gaps, 12 px stripes; docs/brain/research/munker.md). Every set before it
     # was renamed, so the old look (black gaps, nobody saw the colour) is never booked again; contrast left rotation.
     # cobalt: 2026-12-22, bezold in cobalt 0 of 3 (median 183)
-    retire: {set: [cobalt, sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast]}
+    # bezold: 2026-12-24 Muse builder, 0 of 8 over 250 since 12-14 (149-248) in every set, against munker/confetti 9 of 17 over 1,400
+    retire: {set: [cobalt, sunset, lime, ember, yellowblue, redgreen, pinkteal, bluegold, tealorange, red, blue, green], kind: [contrast, bezold]}
   - campaign: stare_lab        # size/straightness illusions, then measured (studio/measure_video.py); captions/measure.txt
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: measure
     trial: true                # 2026-12-15: trial lane
     # 2026-12-22: chalk 1,502 / 1,731 / 1,775 against 118 / 146 / 165 / 248 on paper and blueprint (n = 7: a lean, not a rule).
     dice: {palette: {chalk: 3, paper: 1, blueprint: 1}}
-    per_night: 2               # 2026-12-21 Muse builder: 1,502-1,774 on 4 of 6 since 12-16 (a hue slot). 1 from 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
+    per_night: 1               # 2026-12-24 Muse builder: 2 -> 1 (118 / 165 / 248 / 127 on its last four), a slot to hue. 2026-12-21 Muse builder: 1,502-1,774 on 4 of 6 since 12-16 (a hue slot). 1 from 2026-12-14 audit: back on (stare n=23, hue n=17 with numbers; both ~1,500 median). 0 from 2026-11-28 to 12-14
     retire: {kind: [shadow]}   # 2026-12-22: the shadow board, held until Dylan has seen it; take the line out to turn it on (and give it a weight in measure_video.py)
     join: 24
   - campaign: ink_marbling     # marbled.by.math (planned): paper marbling by exact equations (studio/ebru_video.py). Ready page:
