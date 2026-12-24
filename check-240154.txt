@@ -1,0 +1,14 @@
+ ok mind-filter        c81fc19def14 narrator n 42  heard 1.00  0.30 s/word  hole 0.36  -15.9 dB  
+ ok mind-filter        07d6e7da6e73 narrator n 38  heard 0.99  0.31 s/word  hole 0.34  -15.1 dB  
+ ok mind-filter        e0a45bf21e04 narrator n 37  heard 0.99  0.28 s/word  hole 0.28  -15.7 dB  
+ ok mind-filter        9aa4ff4ef2cc narrator n 41  heard 0.99  0.26 s/word  hole 0.24  -15.4 dB  
+ ok mind-godel         ffc2066a3da7 narrator n 38  heard 0.98  0.27 s/word  hole 0.34  -15.8 dB    | Can maths prove everything that is true? 1 AM. A proof that will not close. 1931: a young logician named Kurt Gödel. He built a sentence that says this: If the system proves it, the system is broken.  | and maths prove everything that is true, 1 a.m., a proof that will not close. 1931, a young logician named Kurt Curdell, he built a sentence that says this, if the system proves it, the system is broken.
+ ok mind-godel         3acaf380cca6 narrator n 37  heard 1.00  0.29 s/word  hole 0.28  -16.1 dB  
+ ok mind-godel         ad66d016510d narrator n 36  heard 0.99  0.33 s/word  hole 0.26  -15.6 dB  
+ ok mind-godel         8654c6ad86f3 narrator n 39  heard 1.00  0.29 s/word  hole 0.34  -15.7 dB  
+ ok mind-godel         fe8aafe52ccc narrator n 17  heard 1.00  0.32 s/word  hole 0.28  -15.9 dB  
+ ok mind-visualsnow    20beb0c779f2 narrator n 40  heard 1.00  0.30 s/word  hole 0.30  -15.7 dB  
+ ok mind-visualsnow    bbc9a364e83a narrator n 40  heard 1.00  0.27 s/word  hole 0.16  -15.9 dB  
+ ok mind-visualsnow    940186a22ecb narrator n 35  heard 1.00  0.29 s/word  hole 0.18  -15.6 dB  
+ ok mind-visualsnow    b54c424b25c9 narrator n 26  heard 1.00  0.26 s/word  hole 0.24  -14.6 dB  
+0 to look at
