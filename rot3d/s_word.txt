@@ -1,0 +1,3 @@
+blender: total 119 s for 2
+sheet out/s_word.png {'pair': 'word', 'place': 'studio'} n 413 land 236 {'pair': [['H', 'W'], ['U', 'H'], ['H', 'Y']], 'outlines': [{'camera': 1.0, 'mirror': 0.9970437508629161, 'turned_camera': 0.934746358772533, 'turned_mirror': 0.9100107971755353}, {'camera': 0.9979392649290065, 'mirror': 1.0, 'turned_camera': 0.9549939009514515, 'turned_mirror': 0.9499667405764967}, {'camera': 1.0, 'mirror': 0.9971573577705377, 'turned_camera': 0.9170553665326322, 'turned_mirror': 0.8750452532791222}], 'caption': 'one block, two shapes', 'lift': 0.7}
+wall 143s cores 4 Model name:                              AMD EPYC 9V45 96-Core Processor
