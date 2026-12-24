@@ -10151,6 +10151,82 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_holo_942848.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "holo",
+   "seed": 942848,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.124,
+    "t1": 93.608,
+    "figure": "sage",
+    "trial": true
+   },
+   "knobs": {
+    "figure": "sage",
+    "grade": "acid",
+    "pace": "bar",
+    "open": "eye",
+    "q": "on",
+    "ask": "Is consciousness computable?",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_holo_505342.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "holo",
+   "seed": 505342,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 48.945,
+    "t1": 70.917,
+    "figure": "duo"
+   },
+   "knobs": {
+    "figure": "duo",
+    "grade": "pearl",
+    "pace": "twobar",
+    "open": "space",
+    "q": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10714,6 +10790,18 @@
    "q": [
     "none",
     "on"
+   ],
+   "ask": [
+    "Is consciousness computable?",
+    "What if reality is just a projection of numbers?",
+    "What if your mind is a guess your brain is making?",
+    "Why is there something instead of nothing?",
+    "What if there is no self, only a model of one?",
+    "What if you are the universe looking at itself?",
+    "What if you appeared one second ago?",
+    "Could a machine ever feel anything?",
+    "What if we already died and this is the replay?",
+    "How does a mind come out of matter?"
    ]
   },
   "medium": {
@@ -11423,6 +11511,18 @@
    "q": [
     "none",
     "on"
+   ],
+   "ask": [
+    "Is consciousness computable?",
+    "What if reality is just a projection of numbers?",
+    "What if your mind is a guess your brain is making?",
+    "Why is there something instead of nothing?",
+    "What if there is no self, only a model of one?",
+    "What if you are the universe looking at itself?",
+    "What if you appeared one second ago?",
+    "Could a machine ever feel anything?",
+    "What if we already died and this is the replay?",
+    "How does a mind come out of matter?"
    ]
   },
   "medium": {
