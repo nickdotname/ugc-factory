@@ -72,6 +72,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "level": [
+    "one",
+    "three"
    ]
   },
   "sides": {
@@ -3733,6 +3737,149 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s02_oddone_178078.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 178078,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "G6",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "wave",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_oddone_915177.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 915177,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "E3, F9, I2"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "palette": "arcade",
+    "level": "three",
+    "credit": "persistent",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s02_oddone_190709.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 190709,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "G2, B8, E2"
+   },
+   "knobs": {
+    "kind": "spin",
+    "palette": "forest",
+    "level": "three",
+    "credit": "none",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_oddone_8003.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 8003,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "E9"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "wave",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -3765,11 +3912,15 @@
    "kind": {
     "arrows": 2.0,
     "clocks": 2.0,
-    "bars": 0.0,
+    "bars": 1.0,
     "records": 2.0,
     "spin": 2.0,
     "moonwalk": 1.0,
     "nod": 1.0
+   },
+   "level": {
+    "one": 2.0,
+    "three": 1.0
    }
   },
   "sides": {
@@ -3851,6 +4002,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "level": [
+    "one",
+    "three"
    ]
   },
   "sides": {
