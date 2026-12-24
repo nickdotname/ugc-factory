@@ -1,0 +1,24 @@
+Time: 01:05.50 (Saving: 00:00.12)
+
+
+real	1m6.174s
+user	4m17.570s
+sys	0m0.920s
+Time: 01:02.56 (Saving: 00:00.12)
+
+
+real	1m3.188s
+user	4m5.628s
+sys	0m0.850s
+Time: 01:05.65 (Saving: 00:00.13)
+
+
+real	1m6.282s
+user	4m18.281s
+sys	0m0.898s
+Time: 00:26.52 (Saving: 00:00.09)
+
+
+real	0m27.163s
+user	1m45.085s
+sys	0m0.727s
