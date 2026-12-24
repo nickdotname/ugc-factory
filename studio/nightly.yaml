@@ -562,7 +562,7 @@ targets:
     join: 20
   - campaign: museum_zoom     # studio/madeof_video.py (2026-12-24): what a famous picture is made of, one colour a bar into its own jar, whole again on the drop
     style: madeof
-    paused: true               # until Dylan has seen the sample; then it takes one of artplay's two slots (posts_per_day stays)
+    paused: false            # live 2026-12-24: Dylan saw the sample ("Perfect")
     experiment: true
     per_night: 1
     join: 30
@@ -1380,7 +1380,7 @@ targets:
     join: 12
   - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
     style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
-    per_night: 2   # 2026-12-24: the lyric film's slot is back with the games. 1 from 2026-12-23: one game beside the day's lyric film. Was 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
+    per_night: 1             # 2026-12-24: one slot to `madeof` (0 of 22 of these passed)
     retire: {play: [puzzle]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
     join: 15
   - campaign: notes_date     # @situationship.notes
