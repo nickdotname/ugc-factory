@@ -762,6 +762,10 @@ size. "FIND IT BEFORE IT LOOPS".
     a crowd that keeps changing (Guttman, Gilroy and Blake 2006, PMC1866300), one frame here; three frames is three times that. Not tried
     on real viewers yet: the numbers decide. The others hang at the top for different times, so a paused frame does not show it.
   - To turn it on: `level: {one: 2, three: 1}` and `bars: 1`; bars then always come with levels, since one late bar alone is the easy one.
+- **`kind: choir`** (2026-12-24, weight 0 until Dylan has seen it; always `level: one`): eighty little monsters whose mouths open on the real
+  syllables (word starts from `lines.json` plus the voice's own attacks, open as long as the voice is there; the drums where nobody sings). Knob
+  `slip`: shut (each sings half the syllables, one none), late (all together, one a beat behind), part (yellow sings the voice, blue the drums,
+  one blue one the yellow part). Rows and columns are named in larger letters.
 - Captions: `campaigns/pixel_tests/captions/oddone.txt` (a style bank beats the campaign's `captions.txt`, which the tests keep).
 
 ## kickgame (8bit.tests; 2026-12-20, target paused until Dylan has seen the samples)
@@ -1336,6 +1340,13 @@ plan only); then the replay, the game dimmed and the thing ringed; the room turn
   fish), count (3-5), miss. A new act = a branch in `act` and a line in `ACTS`; a new place = a branch in `place`.
 - `miss: drums`: nothing to see; levels 3 and 4 play without the song's drums (the other three stems, the master elsewhere) and the replay plays
   that stretch again. Weight 0 in nightly.yaml until Dylan has heard one. Exit 3 where the drums would hardly be missed.
+## follow (8bit.tests, 2026-12-24, paused)
+`studio/follow_video.py` + `studio/shaders/chum.glsl`, after a reel Dylan sent. WATCH WHO EATS THE DISCO BALL: a clay hippo (or toad) swallows it,
+joins eleven that look the same, they change formation on the bars; WHO ATE IT? with 1-12, never answered; then all of them look away and all of
+them burp glitter. Real 3D, ray-marched through gl.py; the crowd is one picture drawn twelve times, so nothing can give one away and a frame is cheap.
+- **Fair by rule** (`dance`): no two closer than 138 px (at 118 they hid each other: a tracker on the finished picture lost the one), nobody faster than 1,250 px/s, and the one travels at least 2,300 px. tests/test_follow.py.
+- Knobs: thing (SUBJECT: disco, chilli), cast (hippo, toad), room. A new thing = a branch in `obj` and in `THINGS`; a new cast = colours in
+  `CASTS` and a `uCast` branch.
 ## detail (zoom.into.art, paused, 2026-12-21)
 `studio/detail_video.py`, words and coordinates in `studio/detail/works.json` (each work with the page its facts were checked on). A famous painting fills frame 0 under a claim ("there is a skull hidden in this painting"); the camera flies to 3-4 stops, landing on bar lines, one line each; then the whole work with artist, date and museum; loops. ~14-17 s. Why not `zoom`: its spots are picked by computer (a face, the busiest patch), so the hook promised something that was not there. The Ambassadors has a `turn: skull`: an affine squeeze along the smear's own axis (6.4 to 1), animated. Pictures: public-domain files from Wikimedia Commons, up to 8,000 px, put in the art-library release as `detail_<key>.jpg` by the art job (`python studio/art.py details`), which must run once before the target is un-paused. To add a painting: a row in works.json; say only what the source says; look at the crop of every stop. Knob: work.
 ## flight (zoom.into.art, paused, 2026-12-21)
