@@ -1,0 +1,43 @@
+# The one-off render of `beachparty` (studio/beachparty), split over jobs. Runs only when studio/beachparty/try.json changes on the beach-party
+# branch; what it makes comes back as artifacts. Nothing is posted and nothing is released.
+name: beach-try
+on:
+  push:
+    branches: [beach-party]
+    paths: ['studio/beachparty/try.json']
+permissions:
+  contents: read
+concurrency:
+  group: beach-try
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: python3 -c "import json; j = json.load(open('studio/beachparty/try.json')); print('parts=' + json.dumps(list(range(j.get('jobs', 1)))))" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    strategy:
+      fail-fast: false
+      max-parallel: 12        # the account has 20 at once: leave room for publishing
+      matrix:
+        part: ${{ fromJson(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3 libsndfile1
+          pip install -q "bpy>=4.2,<5" "numpy<2" soundfile opencv-python-headless pillow OpenEXR
+      - name: render
+        run: python studio/beachparty/part.py ${{ matrix.part }} out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'part${{ matrix.part }}', path: out, retention-days: 3, compression-level: 0}
