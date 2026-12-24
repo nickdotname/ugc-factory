@@ -147,6 +147,23 @@
     "sun",
     "two"
    ]
+  },
+  "surround": {
+   "game": [
+    "count",
+    "circle",
+    "point"
+   ],
+   "look": [
+    "postcard",
+    "nightswim",
+    "roadtrip",
+    "sleepless"
+   ],
+   "duo": [
+    "santa",
+    "elf"
+   ]
   }
  },
  "nightly": [
@@ -1867,6 +1884,89 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s04_surround_395039.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "surround",
+   "seed": 395039,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 73.81,
+    "t1": 101.328,
+    "speakers": 20,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "dark",
+      3.058,
+      20
+     ],
+     [
+      "there",
+      6.115,
+      20
+     ],
+     [
+      "dark",
+      9.173,
+      20
+     ],
+     [
+      "there",
+      12.23,
+      20
+     ],
+     [
+      "dark",
+      15.288,
+      20
+     ],
+     [
+      "there",
+      18.345,
+      20
+     ],
+     [
+      "all",
+      21.403,
+      20
+     ],
+     [
+      "dark",
+      24.46,
+      20
+     ]
+    ]
+   },
+   "knobs": {
+    "game": "point",
+    "look": "roadtrip",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -1959,6 +2059,23 @@
     "sun",
     "two"
    ]
+  },
+  "surround": {
+   "game": [
+    "count",
+    "circle",
+    "point"
+   ],
+   "look": [
+    "postcard",
+    "nightswim",
+    "roadtrip",
+    "sleepless"
+   ],
+   "duo": [
+    "santa",
+    "elf"
+   ]
   }
  },
  "odds": {
@@ -2002,6 +2119,13 @@
     "freeze": 3.0,
     "wave": 2.0,
     "down": 2.0
+   }
+  },
+  "surround": {
+   "game": {
+    "count": 3.0,
+    "circle": 2.0,
+    "point": 2.0
    }
   }
  },
