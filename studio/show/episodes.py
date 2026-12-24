@@ -97,48 +97,39 @@ E[2] = [
      ("A, start a choir with twelve dogs.", dict(cam='choirV', prop='choir:', vote='A')),
      ("Or B, play Gary at pickleball. Winner keeps the room.", dict(cam='courtV', prop='court:', cast=dict(red=P('proud', -.68, .35, .35), gary=P('proud', .42, .35, -.35)), paddle=['red'], vote='B')),
      ("You decide. Last time, it only took one vote.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.0))]]
-VOTE = {1: ('a show in the laundromat', 'Gary on the next song'), 2: ('a choir of twelve dogs', 'play Gary for the room'), 3: ('dogs sell the tickets', "invite Gary's mother")}
+VOTE = {1: ('a show in the laundromat', 'Gary on the next song'), 2: ('a choir of twelve dogs', 'play Gary for the room'), 3: ('give the dogs the phone', "invite Gary's mother")}
 WAS = {2: 312}      # @close__quarters' count when the day opens ({m}); without an entry, one less than {n}
 WAS[3] = 312
 
-# The seats (Dylan, 2026-12-23): every @close__quarters follower is a seat at the band's last show, on day 30. From day 3 each episode has the
-# hall: 1,000 clay chairs, one clay person for every real follower, and whoever is new since yesterday walks in. Words a line may use:
-# {n} followers now, {m} yesterday, {empty} = 1,000 - n, {arrive} = who came or left since (true for none and for fewer, too), {w} and {l}
-# = the winner's votes and the loser's. A day whose vote is still open is written twice, in BOTH; WON[day] = ('A' or 'B', its votes, the
-# other's) makes it E[day]. Until then only stills can be drawn (show_video.py SONG 3A x.mp4 --frames auto).
-FROM_SEATS = 3
-
-
-def arrive(new):
-    if new == 0: return 'Since yesterday, nobody new sat down.'
-    if new == 1: return 'Since yesterday, one new person sat down.'
-    if new == -1: return 'Since yesterday, one person got up and left.'
-    return 'Since yesterday, %s.' % ('%d new people sat down' % new if new > 0 else '%d people got up and left' % -new)
-
-
-_HALL = [
+# A day whose vote is still open is written twice, in BOTH; WON[day] = ('A' or 'B', its votes, the other's) makes it E[day]. Until then only
+# stills can be drawn (show_video.py SONG 3A x.mp4 --frames auto). Words a line may use: {n} followers now, {m} yesterday, {w} and {l} = the
+# winner's votes and the loser's.
+_OPEN3 = [
     [("This is Close Quarters.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 3', 'red', 0))),
-     ("They have twenty-eight days to fill one thousand seats,", dict(cam='hall', prop='hall:{n}', stamp=('1,000 SEATS', 'yellow', 'one'))),
+     ("They have twenty-eight days to hit a thousand followers,", dict(cam='two', cast=DUO('hopeful', 'hopeful'), set='coral', stamp=('28 DAYS', 'yellow', 'twenty'))),
      ("or their landlord turns their practice room into a pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.75, .55, .3)), go=dict(gary=(.3, .55)), hold=.1))],
-    [("Follow them, and a clay you gets a seat at the last show.", dict(cam='hallX', prop='hall:{n}', hold=.1)),
-     ("{arrive}", dict(cam='hallX', prop='hall:{n}', walk=1, count=1.2, hold=.4)),
-     ("And Gary counts the empty chairs. {empty}.", dict(cam='hallG', prop='hall:{n}', cast=dict(gary=P('tally', .55, 1.55, -.25)), stamp=('{empty} EMPTY', 'white', '{empty}'), hold=.25))]]
-_LAST = [
-    [("So that's day three.", dict(cam='two', cast=DUO('slump', 'slump'))),
-     ("{n} seats filled. Negative seven hundred and seventy dollars. And a dozen dogs in the front row,", dict(cam='prop', prop='board:{n};SEATS FILLED;#3a8fe0|-$770;MONEY;#e8503a|12;DOGS;#5fae52', cues=['{n}', 'negative', 'dozen'])),
-     ("who Gary says do not count.", dict(cam='hallD', prop='hall:{n};dogs', hold=.5))],
-    [("Tomorrow, they get one move.", dict(cam='two', cast=DUO('talk', 'arms'))),
-     ("A, let the dogs sell the tickets.", dict(cam='choirV', prop='choir:', vote='A')),
-     ("Or B, invite Gary's mother.", dict(cam='garyV', set='plum', cast=dict(gary=P('freeze', 0)), vote='B')),
-     ("You decide.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.1))]]
+    [("They also have negative six hundred and fifty dollars. And twelve dogs.", dict(cam='room', prop='pack:12', cast=_ROOM('slump', 'arms', 'shrug'), stamp=('-$650', 'red', 'negative'), hold=.15))]]
+
+
+def _end3(what, row, who, x):
+    return [[("So that's day three.", dict(cam='two', cast=DUO('slump', 'slump'))),
+             ("{n} followers. Negative seven hundred and seventy dollars. And " + what, dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$770;MONEY;#e8503a|' + row, cues=['{n}', 'negative', what.split()[1]], count='{n}')),
+             (who, x)],
+            [("Tomorrow, they get one move.", dict(cam='two', cast=DUO('talk', 'arms'))),
+             ("A, give the dogs the band's phone.", dict(cam='choirV', prop='choir:', vote='A')),
+             ("Or B, invite Gary's mother.", dict(cam='garyV', set='plum', cast=dict(gary=P('freeze', 0)), vote='B')),
+             ("You decide.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.1))]]
+
+
 _COURT = lambda r, g: dict(red=P(r, -.72, .35, .35), gary=P(g, .55, .35, -.35))
 BOTH = {3: {
-    'A': _HALL + [
+    'A': _OPEN3 + [
         [("You voted, {w} to {l}, for a choir of dogs.", dict(cam='choir', prop='choir:')),
          ("Dylan's plan is simple. Everybody follows a dog.", dict(cam='redX', cast=dict(red=P('idea', -.47, 0, .1)))),
-         ("So they teach the dogs one song.", dict(cam='room', prop='pack:12', cast=_ROOM('talk', 'refuse', 'nod')))],
+         ("So they teach the dogs one song.", dict(cam='room', prop='pack:12', cast=_ROOM('talk', 'refuse', 'nod'))),
+         ("Nick writes out all twelve parts. They all say woof.", dict(cam='blueX', cast=dict(blue=P('talk', .47, 0, -.1)), stamp=('WOOF', 'yellow', 'woof'), hold=.15))],
         [("And the dogs are perfect.", dict(cam='choir', prop='choir:', set='sea', move=(0, 0, -1.2))),
-         ("Nobody barks. Nobody scratches.", dict(cam='garyX', set='sun', cast=dict(gary=P('glad', 0)))),
+         ("Nobody barks. Nobody scratches. Gary wipes away a tear.", dict(cam='garyX', set='sun', cast=dict(gary=P('glad', 0)))),
          ("And then the song starts.", dict(cam='two', set='coral', cast=DUO('point', 'hopeful')))],
         ('song', ('evil-close-quarters.1',), [
             (0, dict(cam='choir', prop='choir:', sing=1, move=(0, 0, -.6))),
@@ -152,11 +143,13 @@ BOTH = {3: {
         [("And you cannot open a pickleball court without a ball.", dict(cam='court', prop='court:noball', cast=dict(gary=P('sulk', 0, .4)))),
          ("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), hold=.1)),
          ("No.", dict(dm=[('s', '5:20 PM', -9), ('r', 'so the room is saved??', -9), ('l', 'no', 0)], hold=.35)),
-         ("He bills them ten dollars a ball. For the drool.", dict(cam='prop', prop='ticket:DOG DROOL;$120', hold=.3))]] + _LAST,
-    'B': _HALL + [
+         ("He bills them ten dollars a ball. For the drool.", dict(cam='prop', prop='ticket:DOG DROOL;$120', hold=.3))]]
+        + _end3('twelve slightly wet pickleballs,', '12;WET BALLS;#5fae52', 'which nobody wants back.', dict(cam='dogs', prop='dogs:balls', set='sea', hold=.45)),
+    'B': _OPEN3 + [
         [("You voted, {w} to {l}, to play Gary for the room.", dict(cam='courtW', prop='court:', cast=_COURT('proud', 'proud'), paddle=['red'])),
          ("Gary has played every day for thirty years.", dict(cam='garyX', set='plum', cast=dict(gary=P('proud', 0)), stamp=('30 YEARS', 'yellow', 'thirty'))),
-         ("Dylan learned the rules in the elevator.", dict(cam='redX', cast=dict(red=P('freeze', -.47, 0, .1)), hold=.2))],
+         ("Dylan learned the rules in the elevator.", dict(cam='redX', cast=dict(red=P('freeze', -.47, 0, .1)))),
+         ("The building has two floors.", dict(cam='two', set='coral', cast=DUO('shrug', 'look'), stamp=('2 FLOORS', 'yellow', 'two'), hold=.2))],
         [("But Nick remembers one thing.", dict(cam='blueX', cast=dict(blue=P('idea', .47, 0, -.1)))),
          ("When their song is on, Gary cannot stand still.", dict(cam='carW', prop='car:', cast=dict(gary=P('groove', 0, -.12)))),
          ("So Nick brings a speaker.", dict(cam='prop', prop='speaker:'))],
@@ -171,14 +164,15 @@ BOTH = {3: {
          ("Twelve dogs. Twelve points.", dict(cam='prop', prop='board:10;THE BAND;#e8503a|12;GARY;#5fae52', cues=[-9, 'points'], hold=.3))],
         [("So Gary wins the room.", dict(cam='garyX', set='plum', cast=dict(gary=P('proud', 0)))),
          ("Which he already owned.", dict(cam='two', set='coral', cast=DUO('freeze', 'look'), hold=.45)),
-         ("So the seats still decide.", dict(cam='hall', prop='hall:{n}')),
-         ("And he bills them for the court. Ten dollars a dog.", dict(cam='prop', prop='ticket:COURT TIME;$120', hold=.3))]] + _LAST}}
+         ("So nothing changes.", dict(cam='two', set='sea', cast=DUO('slump', 'shrug'), hold=.15)),
+         ("Except he bills them for the court. Ten dollars a dog.", dict(cam='prop', prop='ticket:COURT TIME;$120', hold=.3))]]
+        + _end3('one undefeated landlord,', '1;CHAMPION;#5fae52', 'with twelve very good teammates.', dict(cam='roomX', prop='pack:12', set='sea', cast=_ROOM('slump', 'glad', 'slump'), hold=.45))}}
 WON = {}      # 3: ('A', 5, 2) once somebody has read the comments
 for _d, _w in WON.items(): E[_d] = BOTH[_d][_w[0]]
-CAPTION = {3: """Follow @close__quarters and a clay you gets a seat at the last show. {n} of 1,000 are filled. 28 days left, or Gary turns their practice room into a pickleball court.
+CAPTION = {3: """Follow @close__quarters. They need 1,000 followers in 28 days or Gary turns their practice room into a pickleball court.
 
 Day 3. You pick tomorrow:
-A) let the dogs sell the tickets
+A) give the dogs the band's phone
 B) invite Gary's mother
 Most votes in the comments wins.
 
