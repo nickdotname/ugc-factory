@@ -8008,6 +8008,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_rink_903224.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "rink",
+   "seed": 903224,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.98,
+    "land": 14.53,
+    "drive_px": 8613,
+    "px_s": 572,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "night",
+    "tracks": "loops",
+    "line": "2",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
