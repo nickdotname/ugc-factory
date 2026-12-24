@@ -127,7 +127,9 @@
    "joke": [
     "hat",
     "ring",
-    "nap"
+    "nap",
+    "switch",
+    "late"
    ],
    "palette": [
     "duo",
@@ -1793,6 +1795,78 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06-s07_crowd_66852.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06-s07",
+   "style": "crowd",
+   "seed": 66852,
+   "window": [
+    150.76,
+    182.04
+   ],
+   "plan": {
+    "t0": 156.209,
+    "t1": 176.78,
+    "game": "side",
+    "joke": "ring"
+   },
+   "knobs": {
+    "game": "side",
+    "joke": "ring",
+    "palette": "duo",
+    "venue": "hills",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.77,
+    "bass": 0.55,
+    "other": 0.33
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s05_crowd_159686.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "crowd",
+   "seed": 159686,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "t0": 107.74,
+    "t1": 126.201,
+    "game": "wave",
+    "joke": "nap"
+   },
+   "knobs": {
+    "game": "wave",
+    "joke": "nap",
+    "palette": "absinthe",
+    "venue": "school",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1865,9 +1939,9 @@
     "down"
    ],
    "joke": [
-    "hat",
-    "ring",
-    "nap"
+    "late",
+    "nap",
+    "ring"
    ],
    "palette": [
     "duo",
