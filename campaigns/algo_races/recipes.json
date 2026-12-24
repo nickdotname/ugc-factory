@@ -4295,6 +4295,104 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_fight_702484.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "fight",
+   "seed": 702484,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.88262605042016,
+    "t1": 142.21723262032086,
+    "beats": 32,
+    "land": 28,
+    "rounds": 7977,
+    "lineup": [
+     "dfs",
+     "open",
+     "astar",
+     "voronoi"
+    ],
+    "winner": "astar",
+    "shares": {
+     "dfs": 0.2336,
+     "open": 0.252,
+     "astar": 0.2861,
+     "voronoi": 0.1434
+    }
+   },
+   "knobs": {
+    "lineup": "dfs-open-astar-voronoi",
+    "shape": "rocks",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_fight_974634.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "fight",
+   "seed": 974634,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 87.6372,
+    "t1": 105.2086,
+    "beats": 41,
+    "land": 36,
+    "rounds": 23615,
+    "lineup": [
+     "open",
+     "wall",
+     "frontier"
+    ],
+    "winner": "wall",
+    "shares": {
+     "open": 0.2531,
+     "wall": 0.6112,
+     "frontier": 0.1358
+    }
+   },
+   "knobs": {
+    "lineup": "open-wall-frontier",
+    "shape": "maze",
+    "start": "corners",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
