@@ -1565,6 +1565,14 @@ targets:
     songs: {prologue: 3, epilogue_dismissal: 3}
     per_night: 2               # 2026-12-21 Muse builder: since 12-15 the colour stare did 1,462-1,642 on 5 of 8 posts (median ~1,464) against hue's 149-243 on 6 of its last 7 (median 162): a hue slot comes here. Was 1: at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
     join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
+  - campaign: stare_lab        # studio/afterglow_video.py (2026-12-24): the 3D successor of stare's colour kind: a frozen place in the wrong colours, on the drop it moves in black and white and you see it in colour
+    style: afterglow
+    paused: true               # until Dylan has seen the sample. When it goes live it takes a stare slot (config.yaml style_quota), posts_per_day stays
+    trial: true
+    experiment: true
+    songs: {prologue: 3, epilogue_dismissal: 3}      # the two calm tracks carried 13 of stare's 16 good posts (see stare above)
+    per_night: 1               # Blender Cycles on the runner
+    join: 30
   - campaign: stare_lab        # colour illusions proven with hex codes read off the frame (studio/hue_video.py); captions/hue.txt
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: hue
