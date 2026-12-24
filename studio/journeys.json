@@ -1,8 +1,65 @@
 {
-  "text": {
-    "title": "you text someone<br>in Tokyo.",
-    "says": [[0.95, 1.95, "this is where it goes"], [2.05, 2.8, "a data center, somewhere"], [2.95, 4.0, "across the country"], [4.5, 5.2, "down to the sea floor"], [5.2, 5.95, "the cable is about as thick<br>as a garden hose"], [6.35, 7.4, "about 7,000 miles"], [7.75, 8.3, "up a beach in Japan"], [9.25, 10.1, "all that took<br>0.07 seconds."]],
-    "unit": "seconds, one way",
-    "credit": "One typical route; yours may differ. Time: measured network delay, without the phones, towers and app. ETOPO 2022 (NOAA), lights: NASA"
-  }
+ "text": {
+  "title": "you text someone<br>in Tokyo.",
+  "says": [
+   [
+    0.95,
+    1.95,
+    "this is where it goes"
+   ],
+   [
+    2.05,
+    2.8,
+    "a data center, somewhere"
+   ],
+   [
+    2.95,
+    4.0,
+    "across the country"
+   ],
+   [
+    4.5,
+    5.2,
+    "down to the sea floor"
+   ],
+   [
+    5.2,
+    5.95,
+    "the cable is about as thick<br>as a garden hose"
+   ],
+   [
+    6.35,
+    7.4,
+    "about 7,000 miles"
+   ],
+   [
+    7.75,
+    8.3,
+    "up a beach in Japan"
+   ],
+   [
+    9.25,
+    10.1,
+    "the whole trip:<br>about 0.07 seconds"
+   ]
+  ],
+  "unit": "seconds, one way",
+  "credit": "One typical route; yours may differ. Time: measured network delay, one way; phones, towers and the app add more. ETOPO 2022 (NOAA), lights: NASA"
+ },
+ "bottle": {
+  "title": "you drop a bottle<br>in the sea.",
+  "close": "off New Jersey, June 2014",
+  "far": "17 months later: Ireland",
+  "unit": "days adrift",
+  "total": 525,
+  "credit": "The track of a real NOAA drifting buoy, number 300234060018400. A buoy has a drogue under it, so a bottle would not go quite the same way. NOAA Global Drifter Program"
+ },
+ "dust": {
+  "title": "this dust is on its way<br>to feed a rainforest.",
+  "close": "the Sahara, Chad",
+  "far": "1,600 miles over the Atlantic",
+  "unit": "million tons land on the Amazon a year",
+  "total": 27.7,
+  "credit": "Amounts: NASA CALIPSO, average of 2007 to 2013. The path is a typical one, drawn by hand between the dust source and the Amazon"
+ }
 }

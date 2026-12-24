@@ -127,5 +127,5 @@ export default async function (K, S) {
   // ---------------------------------------------------------------- words, and the clock
   const part = track([[.27, 0], [1.42, .4], [2.06, 1], [2.78, 2], [4.03, 3], [7.68, 4], [9, 5]]), tot = [...S.share, 1], sec = (s) => { const k = part(s), i = Math.min(4, Math.floor(k)); return S.total * mix(tot[i], tot[i + 1], k - i); };
   return K.film(segs, (s) => { K.say(S.title, 276, 80, 1 - smooth(.80, .88, s), { heavy: true, lead: 1.08 }); const w = S.says.find((o) => s >= o[0] - .04 && s < o[1]), end = s > 9;
-    if (w) K.say(w[2], end ? 276 : 290, end ? 84 : 50, K.during(s, w[0], w[1] >= 10 ? 99 : w[1]), { heavy: end, lead: end ? 1.1 : 1.2 }); const a = smooth(.2, .27, s) * (1 - smooth(9.12, 9.24, s)); K.say((s < .27 ? 0 : s >= 9 ? S.total : sec(s)).toFixed(3), 1368, 96, a, { heavy: true }); K.say(S.count, 1438, 34, a * .9); });
+    if (w) K.say(w[2], end ? 276 : 290, end ? 84 : 50, K.during(s, w[0], w[1] >= 10 ? 99 : w[1]), { heavy: end, lead: end ? 1.1 : 1.2 }); const a = smooth(.42, .5, s) * (1 - smooth(9.12, 9.24, s)); K.say((s < .27 ? 0 : s >= 9 ? S.total : sec(s)).toFixed(3), 1368, 96, a, { heavy: true }); K.say(S.count, 1438, 34, a * .9); });
 }

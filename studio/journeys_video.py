@@ -117,7 +117,7 @@ def plan_text(song_dir, seed, t0, work, info):
 
 def plan(song_dir, seed, t0, work):
     import knobs as K, random
-    r = random.Random(seed * 7919 + 101); topic = K.pick('topic', LIVE, r); J = topics()[topic]
+    r = random.Random(seed * 7919 + 101); topic = K.pick('topic', LIVE, r) if not (forced := os.environ.get('CQ_TOPIC')) else forced; J = topics()[topic]
     if topic != 'text':
         import journeys_more as M
         return M.plan(topic, song_dir, seed, t0, work, J)
