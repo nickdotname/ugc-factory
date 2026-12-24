@@ -171,6 +171,7 @@ class World:
 
     def cast_crowd(self, name, b):
         """Who dances what in this shot."""
+        if name == 'best': name, b = 'open', 0.0      # the last shot runs into the first: the same people do the same steps
         self.used = set(); hot = b >= 32; mix = ['jump', 'jump', 'jump', 'pump', 'clap', 'sway', 'kick', 'jump'] if hot else ['sway', 'pump', 'twist', 'clap', 'swim', 'bow', 'kick', 'jump']
         if name == 'rock': mix = ['sway', 'twist', 'clap', 'bow']
         for p in self.people:
@@ -249,9 +250,9 @@ class World:
 
     # ------------------------------------------------------------ one picture
     def frame(self, i):
-        T = self.T; b = (i / 30 / T['beat']) % 64; n, a, u, k = plan.shot(b); D, B, O = T['drums'][i], T['bass'][i], T['other'][i]; hot = b >= 32; pow_ = 1.0 if hot else .72
+        T = self.T; b = (i / 30 / T['beat']) % 64; n, a, u, k = plan.shot(b); D, B, O = T['drums'][i], T['bass'][i], T['other'][i]; hot = b >= 32; end = smooth(b, 58, 63.5); pow_ = 1.0 - .28 * end if hot else .72      # and the light comes down to the first picture's
         if self.shot != n: self.shot = n; self.cast_crowd(n, b + 1e-6)
-        e = 1.12 if hot else (.95 if b < 28 else .7)
+        e = 1.12 - .17 * end if hot else (.95 if b < 28 else .7)
         for key in self.used:
             (kd, d, off) = key; bb = b - (off / 4 if d == 'wave' else off * .045); self.repose(self.bodies[kd][0], self.slots[key][0], beast.dance(d, bb, e))
         # the big one, then the small one, who may stand on it
@@ -286,10 +287,10 @@ class World:
             else: d = Vector((k * .115 + sweep, -1, .035 + .11 * math.sin(PI * b / 4 + g))); s0 = Vector((x0 * .98, .1, 5.2))
             self.rod(s0, s0 + d.normalized() * L, .013, 'haze', ob=o); o.color = (*hue(g * 3 + 1 + bar), (1.5 + 3.6 * D) * (1 if b >= 4 or n != 'rock' else .6))
         for j, l in enumerate(self.spots): c = hue(j + bar); l.data.color = c; l.data.energy = 5200 * pow_ * (.55 + .45 * (D if j % 2 else O)); self.aim(l, l.location, (l.location.x * 1.4 + 4 * s2, -13 + 4 * math.sin(PI * b / 4 + j), .8))
-        self.wash.data.energy = (3900 if n not in ('best',) else 8500) * (.8 + .3 * O); self.wash.data.color = [.62 * x + .38 for x in hue(bar)]
+        self.wash.data.energy = (3900 if n not in ('best',) else 8500 - 4600 * end) * (.8 + .3 * O); self.wash.data.color = [.62 * x + .38 for x in hue(bar)]
         for k, o in self.bulb: o.color[3] = 6 + 4 * (.5 + .5 * math.sin(k * .9 - PI * b))
         for o, x, y, h in self.lantern: o.location = (x + .5 * math.sin(2 * PI * b / 32 + h), y, .25 + .08 * math.sin(2 * PI * b / 8 + h))
-        for o, x, y, k in self.balls: t = (b / 4 + k * .27) % 1; o.location = (x + 3.0 * math.sin(2 * PI * (b / 16 + k * .3)), y + 2 * math.sin(2 * PI * b / 32 + k), 2.35 + 2.7 * 4 * t * (1 - t)); o.rotation_euler = (b * .5, b * .3 + k, 0); o.hide_render = n in ('face', 'floor', 'decks', 'crown', 'rise', 'trio')
+        for o, x, y, k in self.balls: t = (b / 4 + k * .27) % 1; o.location = (x + 3.0 * math.sin(2 * PI * (b / 16 + k * .3)), y + 2 * math.sin(2 * PI * b / 32 + k), 2.35 + 2.7 * 4 * t * (1 - t)); o.rotation_euler = (b * .5, b * .3 + k, 0); o.hide_render = n in ('surf', 'face', 'floor', 'decks', 'crown', 'rise', 'trio')
         gx, gy = plan.HOME[0], plan.HOME[1] + 1.15; h0 = float(land(np.array(gx), np.array(gy))); sq = .42 * math.sin(PI * (b - 13)) * .55 if 13 < b < 14 else (.62 * math.sin(PI * min(1, (b - 14))) if 14 < b < 14.6 else 0); sq = min(.55, max(0, sq)); bb = max(0, b - 14.6); jmp = .8 * abs(math.sin(PI * bb * .9)) * math.exp(-.5 * bb) if b > 14.6 else 0; self.hero_ball.location = (gx, gy, h0 + .56 * (1 - sq) + jmp); self.hero_ball.scale = (.56 * (1 + sq * .45), .56 * (1 + sq * .45), .56 * (1 - sq)); self.hero_ball.rotation_euler = (.5, .35, 0); self.hero_ball.hide_render = n not in ('ball', 'backs')
         if n == 'backs': self.hero_ball.location = (gx + 1.55, gy - .35, h0 + .56)
         for p_ in self.extra:

@@ -1410,7 +1410,7 @@ Why: an instruction to your body in one line, a change you hear, faster on the b
 - **Music**: `tune.py` reads the stems: drums light the fans, lasers and the first arch, bass the second arch and the speaker cones, the melody the lamps; the desk's 16 columns are the song's spectrum.
 - **Files**: `plan.py` (shots, story, camera, in beats), `world.py` (scene, light, water, fireworks), `mats.py`, `people.py` (the duo), `film.py` (haze from the depth in the EXR's alpha, glow, film curve). `CQ_FRAMES`, `--frames` as in the file's head.
 - **Change it**: edit, then `studio/beachparty/try.json` on the `beach-party` branch: `{"frames": [..] or "all", "res", "samples", "jobs"}`, or `{"from_run": id}` to grade again without rendering (pictures are kept three days).
-- **Cost**: COST
+- **Cost** (measured 2026-12-24 on the runners, 4 cores, no GPU): Cycles at 810 x 1440, 16 samples and the denoiser, about 49 s a picture, 11 hours of runner time for the 823, scaled up to 1080 x 1920. Per picture at 540 x 960: Cycles, 12 samples, 19 s; Eevee (real-time engine, drawn in software) 43 to 53 minutes, so it is out. A part can be done again alone: `{"base_run": id, "frames": [..]}`.
 
 ## bandworlds (close__quarters; built 2026-12-23, paused until Dylan has seen the samples)
 

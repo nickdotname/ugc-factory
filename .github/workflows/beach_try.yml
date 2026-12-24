@@ -1,6 +1,7 @@
 # The one-off render of `beachparty` (studio/beachparty), split over jobs. Runs only when studio/beachparty/try.json changes on the beach-party
 # branch. The pictures are kept as artifacts for three days, the film goes to the anim-try-out branch like every sample (beach/). Nothing is posted.
-# try.json {"from_run": id}: no rendering, only the film again from the pictures of that run.
+# try.json {"from_run": id}: no rendering, only the film again from the pictures of that run. {"base_run": id, "frames": [..]}: these
+# pictures anew, the rest from that run.
 name: beach-try
 on:
   push:
@@ -14,10 +15,11 @@ jobs:
     outputs:
       parts: ${{ steps.p.outputs.parts }}
       run: ${{ steps.p.outputs.run }}
+      base: ${{ steps.p.outputs.base }}
     steps:
       - uses: actions/checkout@v4
       - id: p
-        run: python3 -c "import json; j = json.load(open('studio/beachparty/try.json')); print('parts=' + json.dumps(list(range(j.get('jobs', 1))))); print('run=' + str(j.get('from_run', '')))" >> "$GITHUB_OUTPUT"
+        run: python3 -c "import json; j = json.load(open('studio/beachparty/try.json')); print('parts=' + json.dumps(list(range(j.get('jobs', 1))))); print('run=' + str(j.get('from_run', ''))); print('base=' + str(j.get('base_run', '')))" >> "$GITHUB_OUTPUT"
   render:
     needs: plan
     if: needs.plan.outputs.run == ''
@@ -53,9 +55,13 @@ jobs:
         with: {python-version: "3.11"}
       - uses: actions/download-artifact@v4
         with: {pattern: 'part*', path: frames, merge-multiple: true, run-id: '${{ needs.plan.outputs.run || github.run_id }}', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        if: needs.plan.outputs.base != ''
+        with: {pattern: 'part*', path: base, merge-multiple: true, run-id: '${{ needs.plan.outputs.base }}', github-token: '${{ github.token }}'}
       - name: put it together
         run: |
-          python3 -c "import json, sys; sys.exit(json.load(open('studio/beachparty/try.json'))['frames'] != 'all')" || exit 0
+          [ -d base ] && cp -rn base/. frames/ || true
+          [ "$(ls frames | wc -l)" -ge 823 ] || exit 0
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q numpy soundfile opencv-python-headless pillow OpenEXR
           mkdir -p film && CQ_FRAMES=frames python studio/beachparty_video.py studio/songs/wont-be-the-same-again 1 film/sample.mp4
