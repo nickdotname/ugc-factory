@@ -49,8 +49,8 @@ def test_every_song_gives_14_to_20_seconds():
         assert 13.5 <= s <= 20.5, (p.parent.name, s)
 
 
-def test_target_is_paused_and_wired():
+def test_target_is_live_and_wired():
     import yaml
     t = next(t for t in yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text())["targets"] if t.get("style") == "madeof")
-    assert t["campaign"] == "museum_zoom" and t["paused"] is True
+    assert t["campaign"] == "museum_zoom" and t["paused"] is False
     src = (REPO / "studio" / "nightly.py").read_text(); assert "'madeof': 'madeof_video.py'" in src or "VISUAL['madeof']" in src
