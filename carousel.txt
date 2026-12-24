@@ -1,4 +1,4 @@
-blender: total 487 s for 72
+blender: total 573 s for 72
 0 / 589
 90 / 589
 180 / 589
@@ -7,4 +7,4 @@ blender: total 487 s for 72
 450 / 589
 540 / 589
 done out/carousel.mp4 {'place': 'carousel', 'line': '1'}
-model {'at 0 s': {'chroma': 25.7, 'right': 0.961, 'off': 2.4}, 'at 1.6 s': {'chroma': 16.8, 'right': 0.941, 'off': 3.1}}
+model {'at 0 s': {'chroma': 23.5, 'right': 0.962, 'off': 2.3}, 'at 1.6 s': {'chroma': 15.4, 'right': 0.938, 'off': 3.0}}
