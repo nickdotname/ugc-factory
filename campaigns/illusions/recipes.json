@@ -8050,6 +8050,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_lift_628442.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "lift",
+   "seed": 628442,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "mint",
+    "floor": "checker",
+    "way": "left",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
