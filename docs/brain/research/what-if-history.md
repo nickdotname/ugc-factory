@@ -30,9 +30,25 @@ music ... like it becomes important to the plot".
 | The Colosseum had a sound check | thumbs up, thumbs down for the mix | the lions want more low end | idea |
 | The Titanic's band had an amp | - | people died there: **not made** | no |
 
+## Five more to pick from (scripts written in studio/history_stories.py, nothing drawn, no voice bought)
+1. **What if Stonehenge was a drum kit?!** (`stonehenge`, Talk) They drag the stones for miles and nobody asks why. One guy taps one and it rings. So they stand them in a circle: snare, tom, tom, bigger tom, and fifteen hundred years of sound check follow while the sheep fold their ears down. Midsummer, sunrise, one stick in the air: the drop, and the whole hill jumps. Today nobody knows what it was for. The sheep know.
+2. **What if the first moon landing was a rave?!** (`moon`, Suspended) An invented crew turns the speaker all the way up: nothing, there is no air. So they put their boots on the cone and feel it. One jump lasts a bar. Down on Earth somebody plugs in the radio: the drop, and the whole planet jumps in slow motion. They fly home and leave the footprints, all of them on the beat.
+3. **What if the Tower of Pisa leans because of the bass?!** (`pisa`, Hair of the Dog) A floor, a party, straight. Another floor, a bigger party, straight. On floor three somebody moves the bass to one side. They stop for a hundred years to think about it, then build the rest crooked the other way. Then all seven bells at once: the drop, and the town runs over to hold it up. They are still doing it, for the photo.
+4. **What if goats found coffee and the drop?!** (`goats`, Notta Problem) The old legend of the herder and his dancing goats, told as a legend. One very calm goat eats one red berry: an ear moves, a foot, all its feet. Goats tell everybody. The hill goes quiet, too quiet, and then forty goats on two legs. Today you need two cups to answer an email. The goats need one.
+5. **What if they shipped a giraffe to China for the high notes?!** (`giraffe`, Talk) The palace choir has lows and mids and no highs, so the biggest ships in the world go looking and come home with a giraffe (one really came, in 1414). It does not fit the door, then not the room. The court leans in, it opens its mouth, and out comes the lowest note anybody ever heard: the drop. They order a taller one. (The emperor is never shown.)
+
+Also scripted: `vinyl`, `wall`, `snare`, `apple` (Newton: it builds for a year, then everything lands at once). A `true` line that says "check" has not been checked yet: check it before staging.
+
+## Making the next one
+1. Dylan picks. Check the facts in the story's `true`, put a source on each.
+2. Stage it: `studio/history/<story>.py` with a `SHOTS` table (copy troy.py's shape), its sounds in `cues.py`, `staged=True` in the script, the name in tests/test_history.py.
+3. Push to `whatif-history-try`, first line of the commit message: `stills <story> auto .5` (buys nothing), look, then `voice <story>` (one paid read, kept for good on `voice-cache`; changed words are bought again), then `video <story>`. Results: branch `history-out`.
+4. A part failed? `mend <story> <run id> <parts>` draws only those and joins them with the rest (artifacts live three days).
+5. It stays off (`paused`, `per_night: 0`, `live=False`): a film goes out by hand after Dylan has seen it.
+
 ## How ours is built
 - Voice: one excited narrator (Lawrence, page `history` in studio/cast.py), ~400 characters a film.
 - **The song is a thing in the story.** `BEDS` in studio/history_video.py: the same bars of the song's own stems heard through wood, through a wall, across a square, at full; every bed sits on the film's beat grid, so a cut never loses the groove. The drop is the song's own (Talk 17.09 s: drums and bass come in 10 dB up, and nobody sings for six seconds). The kick, measured in the drum stem frame by frame, moves the cones, flames, dancers and the lens.
 - **Nobody is a caricature**: every people is drawn with the same head, eyes and mouth; what differs is dress, hair and one of six skin tones, mixed in every crowd. No accents, no gods, no prophets, no leaders of the last two centuries, nobody's suffering as the joke.
 - **Checked facts** are in each story's `true` list with where they are from.
-- **Cost**: 8-13 s a frame on a 4-core runner (540 x 960, 6 samples, two bounces, the denoiser), about 2.5 runner-hours a film over eight jobs. Halving bounces and texture octaves took it from 23 s. A film is made once and posted once.
+- **Cost**: 8-13 s a frame on a 4-core runner (648 x 1152, 6 samples, two bounces, the denoiser), about 2.5 runner-hours a film over eight jobs. Halving bounces and texture octaves took it from 23 s. A film is made once and posted once.
