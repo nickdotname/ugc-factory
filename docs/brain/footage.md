@@ -166,3 +166,9 @@ The Met's collection API answered 410 Gone on 2026-12-07 (art.py's `met>` querie
 readable too (`fuji_red`, `awa`, `ryogoku` in coverviz/picture.py, off by weight). The band pieces' footage: the lofi
 cut-outs (`dance`) and the Paris montage in band-video (`paris`, and glitch's `source: band`, cut once into upright 8 s
 pieces in studio/mv/cache/).
+
+## Stunt cuts (2026-12-24)
+
+`studio/stunts/<key>.mp4`: five short pieces of four silent films (1920-1928) for ascii.cinema.tty's `stunt`, 3 MB in all, kept in the repo
+because a cloud session cannot upload release assets. Each is three grey pictures stacked: the film, the person, the danger. Which
+copy, its licence and dates: [[styles]], "Stunts".

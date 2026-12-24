@@ -189,6 +189,7 @@ VISUAL['wash'] = 'wash_video.py'   # digital.petri.dish (2026-12-22, paused targ
 VISUAL['rink'] = 'rink_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): an ice resurfacer closes a skated-up rink, one lap in at a time
 VISUAL['turbine'] = 'turbine_video.py'   # rotation.illusions (2026-12-22, paused target until Dylan has seen the sample): a wind turbine in silhouette: facing you, or facing away
 VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused target until Dylan has seen the sample): four robot vacuums, one messy room, first to 100%
+VISUAL['stunt'] = 'stunt_video.py'   # ascii.cinema.tty (2026-12-24, paused target until Dylan has seen the sample): real stunts of 1920s films in ASCII, landing on the song's drop
 VISUAL['mower'] = 'mower_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a long lawn, stripes left behind
 VISUAL['plow'] = 'plow_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a snowed-in lot or a street grid
 VISUAL['smash'] = 'smash_video.py'   # physics.bounce.lab (2026-12-22, paused target until Dylan has seen the sample): a ball breaks one glass floor on every hit, down to a gold one
@@ -952,6 +953,7 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='nig
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
+WHOLE |= {'stunt'}; OWN_CREDIT |= {'stunt'}; SUBJECT.update(stunt='stunt')      # 2026-12-24, ascii.cinema.tty (studio/stunt_video.py): planned in whole bars to the song's drop
 CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= set(CLEAN); OWN_CREDIT |= set(CLEAN); SUBJECT.update(mower='room', plow='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped

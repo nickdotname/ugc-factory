@@ -997,6 +997,13 @@ targets:
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
+  - campaign: ascii_cinema  # studio/stunt_video.py (2026-12-24): "they really did this", real stunts of 1920s films in moving ASCII, landing on the drop
+    style: stunt            # Paused until Dylan has seen the sample. When it goes live: 1 a day in one of `cover`'s two slots (cover per_night 1),
+    paused: true            # posts_per_day stays 3. Five stunts so far and a subject rests 7 days, so 5 a week at most until more are cut.
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)
     style: alife
     retire: {start: [seeds, rain]}                   # only `ring` starts now (docs/brain/reviews/2026-11-26). The warm-up (CQ_WARMUP, 90 steps before

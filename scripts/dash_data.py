@@ -54,6 +54,7 @@ WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_vide
 WHAT.update(turn=['script'])   # 2026-12-23, studio/turn_video.py
 WHAT.update(medium=['scene'])   # 2026-12-23, studio/medium_video.py
 WHAT.update(doubling=['question', 'take', 'look'])   # 2026-12-22, studio/doubling_video.py
+WHAT.update(stunt=['stunt'])   # 2026-12-24, studio/stunt_video.py
 WHAT.update(freeze=['form', 'change', 'palette'])   # 2026-12-23, studio/freeze_video.py
 WHAT.update(burst=['balls', 'palette', 'run'])   # 2026-12-23, studio/burst_video.py
 WHAT.update(insides=['story'])      # 2026-12-22, studio/insides_video.py
