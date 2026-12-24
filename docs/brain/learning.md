@@ -100,6 +100,16 @@ blocks, trials with trials. Then drop the loser with `retire: {take: [...]}` and
 are level, keep both. Only two of the five questions have takes and the style makes at most one video a night, so 6 of each takes about a month. The sand post
 made on 2026-12-23 (Suspended, `slate`) has no `take` on record: it is a still one. Pond, dominoes and penny have one take and record none.
 
+## The song card against without (2026-12-23; off until `songcard: live`)
+`knob:songcard` (`on` | `off`, one in three `on`) is rolled on the video's seed, recorded only on videos that could have had the card, and kept off
+the menu, so nightly does not lean on it before there is something to know. **Read it at about 15 `on` posts a page**: views, watch and skip in `knob:songcard`
+(LEARNED.md), and whether bio taps and Spotify's active listeners moved, which no per-post figure shows. A page's own style against itself, trials with trials.
+
+What the older ways of naming the song did, 2026-12-23, each post against the median of its own page, style and lane: **nothing measurable**.
+`credit` persistent / end / both / none: 1.00 / 1.00 / 1.00 / 1.02 of the median views (643 posts), watch 0.99 to 1.01, skipped 46 to 51%.
+`endcard` (the big band over the middle) on 0.97, off 1.04 (255 posts), watch 1.01 against 0.99. No Reel reports follows, so none of it says what the credit did for the band.
+`tag` is too new for numbers.
+
 ## Page health (2026-12-23)
 [[HEALTH]] says every morning which pages grow, improve, slip or are stuck, and lists under "Stop making these" the live formats with 8 posts in three weeks and
 no post past 450 views. **The daily experiments review reads it first** and gives those slots to the page's best approved format, or to an approved one not tried there

@@ -36,6 +36,15 @@ cutout, mv: the band's own accounts). Not checked on a frame (footage or data no
 rocket, retro, toon, zoom, vintage, nyc, earth; they use their own credit's spot. `CQ_KNOBS='{"credit":"end"}'`
 forces one.
 
+**Song card (`songcard` knob, 2026-12-23, `studio/songcard.py`; OFF).** A small dark card over the last ~2.5 s while the picture keeps
+moving: a drawn EDUCATION cover (the real one is a photograph of the band, never on a niche page), the song, Close Quarters, "out now on
+Spotify + Apple Music". Burned in after the render, so any renderer can have it, but only a style with a checked place in `SPOTS` does: satisfy,
+sandart, turing, wash, rink, oddone, illusion (cloud, shadow, ames, and only where the shape does not reach down to the card: measured per video), hollow, turbine, tinycode, bauhaus. It stands on the style's own small credit
+or title line, never on a counter, a payoff or a puzzle's pieces; ghost, lift, spinodd, tests8, kickgame and timing have no place for one. It lands and
+leaves on the song's beats (the video's sound is laid over the master to find them) and is gone before the 9-frame loop fade; a title under it leaves first and is back only when the card has gone. While it is on a video, the `end` / `both`
+credit card and the old `endcard` band stay away. Turn on: `songcard: {live: true}` in studio/nightly.yaml. A new style: look at its last frames, then add a line to `SPOTS`.
+Try it on any finished clip: `python studio/songcard.py in.mp4 studio/songs/talk satisfy out.mp4` (`CQ_KNOBS` for the clip's knobs).
+
 | style | script | account | what it is | knobs (as of 2026-11-23) |
 |---|---|---|---|---|
 | band | lyric_video.py | close__quarters | Y2K desktop lyric video with band photos and, on most videos (75% when left to chance), Dylan and Nick reacting line by line. Opening line flashed for 2 s (`studio/hook.py`): relatable / curious / plain / **statement** (hot takes said, not asked; half of videos open on one). The 'debate' and 'comment' angles ("change my mind", "agree?", "which line hit hardest?") were removed 2026-11-24 as engagement bait (also the weakest angle: median 67 views, n=8). Held lines dropped (they sat under Instagram's caption). Title under the top 250 px | wall, chrome, theme, caption, pictures, punch, chroma, scan (+ hook angle, faces) |
