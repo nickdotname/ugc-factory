@@ -236,7 +236,8 @@
    "setup": [
     "evil-close-quarters.1#1",
     "evil-close-quarters.1#2",
-    "full-ride.4#1"
+    "full-ride.4#1",
+    "full-ride.2#1"
    ],
    "kind": [
     "pov",
@@ -267,6 +268,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_her": {
@@ -2963,6 +2970,53 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s01_punch_her_521772.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "punch_her",
+   "seed": 521772,
+   "window": [
+    58.766,
+    65.99
+   ],
+   "plan": {
+    "caption": "2am, three years deep, thumb shaking",
+    "kind": "statement",
+    "t0": 58.766,
+    "t1": 65.99,
+    "cue": 2.14,
+    "hit": 60.906,
+    "moment": "full-ride.2",
+    "line": "That girl go through my insta yeah she stalking",
+    "explicit": true,
+    "page": "her"
+   },
+   "knobs": {
+    "moment": "full-ride.2",
+    "setup": "full-ride.2#1",
+    "kind": "statement",
+    "look": "rainbow",
+    "ink": "black",
+    "face": "strong",
+    "set": "block",
+    "paper": "white",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -3024,6 +3078,12 @@
     "lyric": 1.0,
     "none": 1.0,
     "punch": 2.0
+   },
+   "paper": {
+    "white": 3.0,
+    "black": 1.0,
+    "tint": 1.0,
+    "lime": 2.0
    }
   },
   "sign_her": {
@@ -3193,7 +3253,7 @@
     "full-ride.4"
    ],
    "setup": [
-    "full-ride.4#1"
+    "full-ride.2#1"
    ],
    "kind": [
     "pov",
@@ -3224,6 +3284,12 @@
     "lyric",
     "none",
     "punch"
+   ],
+   "paper": [
+    "white",
+    "black",
+    "tint",
+    "lime"
    ]
   },
   "sign_her": {
@@ -3288,5 +3354,31 @@
     "sorbet"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "notes_her": 2,
+   "punch_her": null,
+   "penletter": null,
+   "sign_her": null,
+   "unsent_her": null,
+   "edit_her": null
+  },
+  "subjects": {
+   "notes_her": 0,
+   "punch_her": 0,
+   "penletter": 1,
+   "sign_her": 12,
+   "unsent_her": 5,
+   "edit_her": 4
+  },
+  "extra": [
+   "edit_her",
+   "notes_her",
+   "sign_her",
+   "unsent_her"
+  ],
+  "winners": []
  }
 }
