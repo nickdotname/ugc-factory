@@ -1,0 +1,126 @@
+{
+ "text": {
+  "title": "you text someone<br>in Tokyo.",
+  "says": [
+   [
+    0.95,
+    1.95,
+    "this is where it goes"
+   ],
+   [
+    2.05,
+    2.8,
+    "a data center, somewhere"
+   ],
+   [
+    2.95,
+    4.0,
+    "across the country"
+   ],
+   [
+    4.5,
+    5.2,
+    "down to the sea floor"
+   ],
+   [
+    5.2,
+    5.95,
+    "the cable is about as thick<br>as a garden hose"
+   ],
+   [
+    6.35,
+    7.4,
+    "about 7,500 miles"
+   ],
+   [
+    7.75,
+    8.3,
+    "up a beach in Japan"
+   ],
+   [
+    9.25,
+    10.1,
+    "the whole trip:<br>about 0.07 seconds"
+   ]
+  ],
+  "unit": "seconds, one way",
+  "credit": "One typical route; yours may differ. Time: measured network delay, one way; phones, towers and the app add more. ETOPO 2022 (NOAA), lights: NASA",
+  "facts": [
+   [
+    "about 0.07 seconds, one way",
+    "half of a round trip of 143.5 ms, the median of 50 probes New York - Tokyo on 2026-12-24 (fastest 138.3 ms). Network only: phones, towers and an app's own servers add to it",
+    "https://hatsnet.io/docs/network/latency/pairs/nyc-tyo-rtt"
+   ],
+   [
+    "the clock along the way",
+    "the 0.0718 s shared out by distance; the first and last few thousandths are a guess. Check: 12,040 km of straight fibre at c / 1.468 is 59 ms, so 72 ms on real, longer cables fits",
+    "worked out in journeys_video.py"
+   ],
+   [
+    "about 7,500 miles",
+    "New York - Bandon 4,116 km, Bandon - Chikura 7,844 km, Chikura - Tokyo 80 km as great circles: 12,040 km, 7,480 miles. A real cable is longer",
+    "worked out in journeys_video.py"
+   ],
+   [
+    "it lands in Oregon and in Chiba",
+    "one real cable's published landing towns, Bandon and Chikura. The line between them is ours, straight over the globe",
+    "https://en.wikipedia.org/wiki/FASTER_(cable_system)"
+   ],
+   [
+    "about as thick as a garden hose; on the floor in deep water, buried near the shore",
+    "",
+    "https://www2.telegeography.com/submarine-cable-faqs-frequently-asked-questions"
+   ],
+   [
+    "dark in both cities",
+    "New York 5:12 in winter is Tokyo 19:12, 14 hours ahead",
+    "time zones"
+   ],
+   [
+    "a sperm whale over the cable",
+    "drawn on the slope, not at the deepest part; general knowledge, not looked up",
+    "none"
+   ]
+  ],
+  "limits": "Typical, not certain: many messages go through an app's servers far from both people, and routes change. The town, the rooms, the data center and the sea floor close up are made up; the globe, its relief and its lights are real data."
+ },
+ "bottle": {
+  "title": "you drop a bottle<br>in the sea.",
+  "close": "off New Jersey, June 2014",
+  "far": "17 months later: Ireland",
+  "unit": "days adrift",
+  "total": 525,
+  "credit": "The track of a real NOAA drifting buoy, number 300234060018400. A buoy has a drogue under it, so a bottle would not go quite the same way. NOAA Global Drifter Program",
+  "facts": [
+   [
+    "the track, 2014-06-03 to 2015-11-10, 38.6 N 70.2 W to 51.6 N 9.9 W",
+    "buoy 300234060018400, 6-hourly positions, one in twelve of them drawn",
+    "https://erddap.aoml.noaa.gov/gdp/erddap/"
+   ]
+  ],
+  "script": "bottle dropped off New Jersey on the first beat -> the camera rises with it -> the real track draws itself, loops and all, a day counter running -> the planet -> down to a beach in Ireland on the drop: 525 days. Last line: it took the long way."
+ },
+ "dust": {
+  "title": "this dust is on its way<br>to feed a rainforest.",
+  "close": "the Sahara, Chad",
+  "far": "1,600 miles over the Atlantic",
+  "unit": "million tons land on the Amazon a year",
+  "total": 27.7,
+  "credit": "Amounts: NASA CALIPSO, average of 2007 to 2013. The path is a typical one, drawn by hand between the dust source and the Amazon",
+  "facts": [
+   [
+    "27.7 million tons land on the Amazon a year, 22,000 tons of it phosphorus; 182 million tons leave Africa; 1,600 miles over the ocean; from the Bodele Depression, an old lake bed in Chad; 86 per cent between the best and the worst year",
+    "CALIPSO, 2007 to 2013",
+    "https://www.nasa.gov/missions/calipso/nasa-satellite-reveals-how-much-saharan-dust-feeds-amazons-plants"
+   ]
+  ],
+  "script": "one grain lifts off an old lake bed in Chad -> up into the plume -> over the Atlantic with 27.7 million tons a year -> rain over the Amazon on the drop -> down to one leaf. Last line: the desert feeds the forest."
+ },
+ "ideas": {
+  "space_call": "a call to the space station, 250 miles up, goes by way of a relay satellite 22,000 miles up",
+  "ducks": "28,800 bath toys lost in the Pacific in January 1992; the first reached Sitka, 2,000 miles away, that November (en.wikipedia.org/wiki/Friendly_Floatees_spill)",
+  "tern": "an Arctic tern, Greenland to the Weddell Sea and back in a year (Egevang et al. 2010, PMC2836663; not opened yet)",
+  "wave": "a wave from a storm near Antarctica, followed to Alaska (Munk et al. 1963; not opened yet)",
+  "banana": "a banana to your kitchen (no source looked up yet)"
+ }
+}
