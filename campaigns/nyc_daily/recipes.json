@@ -341,7 +341,8 @@
   },
   "held": {
    "night": [
-    "L"
+    "L",
+    "7"
    ]
   }
  },
@@ -3717,6 +3718,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_held_881313.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "held",
+   "seed": 881313,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 26.119,
+    "t1": 49.452,
+    "what": "L",
+    "song": "subway-maintenance",
+    "trial": true
+   },
+   "knobs": {
+    "night": "L",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -4017,7 +4052,8 @@
   },
   "held": {
    "night": [
-    "L"
+    "L",
+    "7"
    ]
   }
  },
