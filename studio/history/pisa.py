@@ -55,9 +55,9 @@ class Pisa:
         F = s.floors(root, lean, bend)
         for i, o in enumerate(s.o):
             z = fall[i] if fall else 0; o.hide_render = z > 40; at(o, F[i] @ T(0, 0, z))
-            if s.lit and 0 < i < 7: level('glow:fl%d:1' % i, meter * (.16 + 1.5 * ease((k * 7.5 - i + 1.2) / 1.6)))
+            if s.lit and 0 < i < 7: level('glow:fl%d:1' % i, meter * (.42 + .85 * ease((k * 7.5 - i + 1.2) / 1.6)))
         if s.box: B = F[min(3, s.n)]; at(s.box[0], B); s.sp.frame(k, B)
-        for j, (a, b, q) in enumerate(s.bl): W = F[7] @ T(RT * .62 * math.cos(q), RT * .62 * math.sin(q), 1.40) @ R('x', swing * (1 if j % 2 else -1)); at(a, W); at(b, W @ T(0, 0, -1.02) @ S(1, 1, 1 + .5 * k))
+        for j, (a, b, q) in enumerate(s.bl): W = F[7] @ T(RT * .62 * math.cos(q), RT * .62 * math.sin(q), 1.40) @ R('x', swing * (1 if j % 2 else -1)); W = T(0, 0, fall[7] if fall else 0) @ W; a.hide_render = b.hide_render = s.o[7].hide_render; at(a, W); at(b, W @ T(0, 0, -1.02) @ S(1, 1, 1 + .5 * k))
         return F
 
 
@@ -259,9 +259,9 @@ class Hold(Town):
     def frame(s, t, u):
         k = s.k; n = s.nod(); hold = ease((s.t - s.said('HOLD', 1.2) + .15) / .25); lean = .17 + .07 * ease(t / .9) * (1 - .55 * hold) + .035 * n; root = T(-2.75, 3.2, 0); F = s.tw.frame(root, lean, .06 * n, k, swing=.5 * math.sin(s.beat * math.pi)); s.beams.frame(s.beat, k, .9, .4); s.conf.frame(s.t); s.rim.data.energy = 400 + 600 * k; dn = .10 * n * hold; wx = lambda z: root[0, 3] + RT * 1.05 + z * math.tan(lean)
         for o, dx, y, ph, i in s.push:
-            q = ease((t - .05 - .9 * ph * .8 - .04 * i) / .45); x = mix(7.5, wx(2.0) + .42 + dx, q); run = 0 < q < 1; W = T(x, y, .14 * abs(math.sin(s.t * 13 + i)) * run) @ R('z', -1.45) @ R('x', .30 - .10 * dn) @ S(1, 1, 1 - .8 * dn); at(o[0], W); [at(o[1 + j], W @ T(sd * .36, 0, .93) @ R('y', sd * .12) @ R('x', .75 + .3 * dn)) for j, sd in enumerate((-1, 1))]
-        q = ease((t - .05) / .40); x = wx(1.8) + .52; s.w.pose(mix(5.5, x, q), -1.05, -.02, yaw=-.95, lean=-.22, tilt=.05, squash=1 - .9 * dn, L=(-.45, -.45, 1.22), R_=(.10, -.68, 1.20), lid=mix(.9, .16, hold * n), slant=.5, brow=mix(.9, -.3, hold), tilt_b=.9, mouth=(.55, 1, -.75), hy=.62, look=(.3, 0), step=(s.t * 2.4) % 1 + .001 if q < 1 else 0)
-        for i, (a, dx, y) in enumerate(zip(s.p_, (1.62, 2.55), (-.75, -1.25))): q = ease((t - .22 - .16 * i) / .45); a.pose(mix(6.5, x + dx, q), y, .10 * abs(math.sin(s.t * 13 + i)) * (q < 1), yaw=-.85, lean=-.20, squash=1 - .8 * dn, L=(-.35, -.55, 1.15), R_=(.25, -.62, 1.12), lid=(1, .7)[i], brow=(1, .4)[i], tilt_b=(-1, .6)[i], mouth=((.75, .5, -.5), (.5, 1, .3))[i], hy=.5, step=(s.t * 2.4 + .4) % 1 + .001 if q < 1 else 0)
+            q = ease((t - .30 * ph - .03 * i) / .40); x = mix(4.6 + dx, wx(2.0) + .42 + dx, q); run = 0 < q < 1; W = T(x, y, .14 * abs(math.sin(s.t * 13 + i)) * run) @ R('z', -1.45) @ R('x', .30 - .10 * dn) @ S(1, 1, 1 - .8 * dn); at(o[0], W); [at(o[1 + j], W @ T(sd * .36, 0, .93) @ R('y', sd * .12) @ R('x', .75 + .3 * dn)) for j, sd in enumerate((-1, 1))]
+        q = ease((t + .06) / .40); x = wx(1.8) + .52; s.w.pose(mix(4.2, x, q), -1.05, -.02, yaw=-.95, lean=-.22, tilt=.05, squash=1 - .9 * dn, L=(-.45, -.45, 1.22), R_=(.10, -.68, 1.20), lid=mix(.9, .16, hold * n), slant=.5, brow=mix(.9, -.3, hold), tilt_b=.9, mouth=(.55, 1, -.75), hy=.62, look=(.3, 0), step=(s.t * 2.4) % 1 + .001 if q < 1 else 0)
+        for i, (a, dx, y) in enumerate(zip(s.p_, (1.62, 2.55), (-.75, -1.25))): q = ease((t - .04 - .12 * i) / .42); a.pose(mix(4.9 + i, x + dx, q), y, .10 * abs(math.sin(s.t * 13 + i)) * (q < 1), yaw=-.85, lean=-.20, squash=1 - .8 * dn, L=(-.35, -.55, 1.15), R_=(.25, -.62, 1.12), lid=(1, .7)[i], brow=(1, .4)[i], tilt_b=(-1, .6)[i], mouth=((.75, .5, -.5), (.5, 1, .3))[i], hy=.5, step=(s.t * 2.4 + .4) % 1 + .001 if q < 1 else 0)
         for w_, x_, y_ in ((s.dy, 2.1, 7.5), (s.ni, 3.6, 7.8)): w_.pose(x_, y_, .2 * n, L=(-.6, -.1, 1.3), R_=(.6, -.1, 1.3), mouth=(.8, 1, 1), brow=.8)
         s.dust.frame([(x + .6 + .25 * i, -1.0 + .1 * (i % 4), .10, .22 * (1 - (s.t * 3 + i * .3) % 1)) for i in range(16)] if t < .9 else []); e = ease(u); s.cam((.9 - .3 * e, -6.9 + .5 * e, 1.15), (.35, 0, 2.55), 25, focus=(.6, -1.2, 1.4), f=3.4, roll=.02, shake=.9 * k)
 

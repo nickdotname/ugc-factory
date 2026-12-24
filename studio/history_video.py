@@ -218,6 +218,7 @@ def cards_of(plan):
     from PIL import Image, ImageDraw, ImageFont
     f = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Montserrat-ExtraBold.ttf'), 28); im = Image.new('RGBA', (900, 60)); d = ImageDraw.Draw(im); d.text((450, 30), plan['credit'], font=f, anchor='mm', fill=(255, 246, 226, 225), stroke_width=3, stroke_fill=(30, 14, 8, 200)); r = random.Random(4); gs = groups(plan['words'])
     for g in gs: g['r'] = r.uniform(-3, 3)
+    for g, nx in zip(gs, gs[1:] + [None]): g['t1'] = min(g['t1'], plan['beats'][g['b']]['t1'], nx['t0'] - .02 if nx else 1e9)     # no word stands over a cut, nor two at once
     stack, song, st = [], None, {i for i, b in enumerate(plan['beats']) if b.get('stack')}
     for i in st:
         b = plan['beats'][i]; ws = [w for w in plan['words'] if w['b'] == i]; k, y, ls = 0, 1262, []
