@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24 (Dylan: "the earth over time w dinosaurs even or Pangea stuff", "sea level rising instead of going lower"): **`rise`** and **`pangea`** for earth.data.live, **both paused until he has seen the samples**. [[styles]]
 - 2026-12-24 (Dylan: "more of the 3D earth videos abt topics like texts etc w the new improved graphics"): **`journeys`** for earth.data.live, **paused until he has seen the sample**: a text from New York to Tokyo, followed from the hand to the sea floor to the planet, with a clock that stops at 0.072 s. Stills for two more topics (a bottle on a real buoy's track, Saharan dust). [[styles]]
 - 2026-12-24 (13:46, Dylan: "And yes to all of those"): **live**: Vacuum League, the mower and the plow (algorithm.races: sinksort and downhill off; race2 2 -> 1) and `missed` (8bit.tests, in the last slot of tests8). Posts a day unchanged. `bodybeat` waits for the two posts booked by hand (12-25, 12-26 18:00).
 - 2026-12-24 (a reel and a screenshot Dylan sent): **follow** (twelve 3D clay creatures, who swallowed the disco ball?) and oddone's **`choir`** (eighty singing monsters, one with its mouth shut), both for @8bit.tests, both off until he has seen the samples.

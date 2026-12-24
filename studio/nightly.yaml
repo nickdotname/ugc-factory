@@ -460,6 +460,18 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: earth_data     # studio/rise_video.py (2026-12-24): drain the other way round, the sea up to the most it could be
+    style: rise              # Both paused until Dylan has seen the samples; then track's or duel's slots, posts a day stay as they are.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: earth_data     # studio/pangea_video.py (2026-12-24): a pin on New York while the globe runs back to Pangea and home
+    style: pangea
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: earth_data     # studio/journeys_video.py (2026-12-24): a text from New York to Tokyo, followed from the hand to the sea floor to the planet
     style: journeys          # Paused until Dylan has seen the sample; then one of track's slots (style_quota in config.yaml), posts a day stay as they are.
     paused: true
