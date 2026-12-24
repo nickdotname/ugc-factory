@@ -50,7 +50,7 @@ class Video(Vacuum):
     def piece(self, x, y, w, h, kind):
         A, O = self.rect, self.blob; mx, my = x + w / 2, y + h / 2; SNOW, SH = (240, 245, 252), (204, 216, 236)
         if kind == 'car':
-            c = ((206, 62, 58), (58, 118, 196), (226, 170, 58))[int(x) // 70 % 3]; cv2.rectangle(self.furn, (int(x) + 4, int(y) + 2), (int(x + w) - 5, int(y + h) - 3), tuple(map(float, c)) + (1.0,), -1)
+            c = ((206, 62, 58), (58, 118, 196), (226, 170, 58))[int(x) // 100 % 3]; cv2.rectangle(self.furn, (int(x) + 4, int(y) + 2), (int(x + w) - 5, int(y + h) - 3), tuple(map(float, c)) + (1.0,), -1)
             A(x, y + 16, x + 5, y + 34, (24, 26, 32)); A(x + w - 5, y + 16, x + w, y + 34, (24, 26, 32)); A(x, y + h - 34, x + 5, y + h - 16, (24, 26, 32)); A(x + w - 5, y + h - 34, x + w, y + h - 16, (24, 26, 32))
             A(x + 11, y + 28, x + w - 11, y + h - 16, (40, 50, 66)); O(mx, my + 7, 19, 24, SH); O(mx - 1, my + 5, 18, 22, SNOW); O(mx, y + 14, 20, 8, SNOW)
         elif kind == 'bus':
