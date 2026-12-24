@@ -4152,6 +4152,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_measure_402016.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "measure",
+   "seed": 402016,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "grey",
+    "palette": "chalk",
+    "flip": "false",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s03_measure_719576.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "measure",
+   "seed": 719576,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mullerlyer",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
