@@ -428,7 +428,7 @@ targets:
   - campaign: algo_races     # studio/mazerun_video.py (2026-12-21): one 3D maze turned four ways, four algorithms, first to the core.
     style: mazerun             # Paused until Dylan has seen the sample. When it goes live: per_night 2, take race to 1 (its three
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-24: its slot to vacuum's second (177 views, the page's weakest live format in cqdash/data.json, on ONE read post; vacuum: 484K in 15 hours). 1 from 2026-12-22
     join: 22
   # 2026-12-21, Dylan: "algo races could have some stronger formats". Three 3D races (three.js, studio/race3d.py), all paused
   # until he has seen the samples. When they go live: race 3 -> 0 and race2 / cs keep one each, so posts_per_day stays 7.
@@ -1194,6 +1194,20 @@ targets:
   - campaign: algo_races     # studio/vacuum_video.py (2026-12-22): four robot vacuums, one messy room, first to 100%
     style: vacuum
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
+    trial: true
+    experiment: true
+    per_night: 2   # 2026-12-24: 484K views in 15 hours (Dylan: "Yeah sure" to more of it); the second is mazerun's slot. 1 from 2026-12-22
+    join: 24
+  - campaign: algo_races     # studio/mower_video.py (2026-12-24): vacuum's race on a long lawn, every mower leaves its stripes
+    style: mower             # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota mower: 1, and take
+    paused: true             # sinksort's slot (661, the next weakest, also on one read post); posts_per_day stays 9.
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/plow_video.py (2026-12-24): vacuum's race on a snowed-in lot or a street grid
+    style: plow              # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota plow: 1, and take
+    paused: true             # downhill's slot (or take turns with mower in sinksort's); posts_per_day stays 9.
     trial: true
     experiment: true
     per_night: 1

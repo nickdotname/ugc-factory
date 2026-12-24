@@ -115,3 +115,7 @@ What the older ways of naming the song did, 2026-12-23, each post against the me
 no post past 450 views. **The daily experiments review reads it first** and gives those slots to the page's best approved format, or to an approved one not tried there
 yet (never above posts_per_day, never a page's only format, and count a rebuilt format from its rebuild). Two weeks stuck with a new line-up: say so to Dylan
 with a proposal (a different idea, or resting the page). Why: [[reviews/2026-12-23-page-health]].
+
+## A right result that looks wrong (2026-12-24)
+The vacuum race that passed 484K views in 15 hours had 34 likes on "Tf. Nearest dirt was done first": its floor looked clean for 2-3 s while one crumb was left. A close finish gets argued
+about, so **keep it close and show the proof after the end**: light up what the loser missed, never before. And draw exactly what is counted (the old track was painted a little wider than the counted one).

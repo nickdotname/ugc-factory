@@ -174,7 +174,7 @@ selection:
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
   # 2026-12-20: fight goes live with one slot a day of its own (and no more); the ordinary selector fills the rest.
-  style_quota: {fight: 2, mazerun: 1, sinksort: 1, downhill: 1, race2: 2, vacuum: 1, mazedash: 1}   # 2026-12-22 new formats live (Dylan). race2 2026-12-22 experiments
+  style_quota: {fight: 2, sinksort: 1, downhill: 1, race2: 2, vacuum: 2, mazedash: 1}   # 2026-12-24: mazerun's slot to vacuum's second.   # 2026-12-22 new formats live (Dylan). race2 2026-12-22 experiments
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
