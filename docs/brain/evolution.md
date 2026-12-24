@@ -11,7 +11,7 @@ animal's feet (`PLACE`, `GROW`, `LIGHT`). The body is drawn in 60 px tiles, each
 it can be split over jobs. `CQ_WORLD` (0.5) is the scale the places are drawn at; the sample used 0.6667.
 
 **What it may say.** "A cell like this", never that bacteria became humans. The animals are fossils' kinds, "something like X", and the small print says
-"relatives and stand-ins, not exact ancestors". No living species as an ancestor, no ladder. Colours, eyes, fur and the early human's hide clothing are
+"relatives and stand-ins, not exact ancestors". No living species as an ancestor, no ladder. Colours, eyes, fur and the wrap round the early human's waist are
 guesses.
 
 **Who the people are (keep it so).** An ape-to-human line that ends on a person of one visible race can be read as racist either way, so the last person is
@@ -44,4 +44,4 @@ Before it goes live, somebody should open the four papers marked "not opened" (M
 - *the cell that kept its dinner*: "it swallowed this and never digested it." One cell takes in another, which becomes the mitochondrion. Sagan (Margulis) 1967, *J. Theor. Biol.* 14:225.
 
 **Flicker, measured on the sample (2026-12-24).** Large shared changes of brightness come at most twice (one flash) in any second. In the last push into the
-phone, for a sixth of a second's worth of windows, 29% of the picture has edges (rug, hoodie, phone) crossing it 3 or more times a second: movement, not flashing.
+phone, up to 29% of the picture has edges (rug, hoodie, phone) crossing it 3 or more times a second: movement, not flashing.
