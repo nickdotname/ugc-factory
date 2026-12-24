@@ -28,16 +28,17 @@ TURNED = {'round': ('turn it round:', 'now they swap.'), 'love': ('turn it round
 
 
 class Video(Drop):
-    STYLE, AFTER = 'mirrorshape', 5.6
+    STYLE, AFTER = 'mirrorshape', 6.4
 
     def lead(self, spb): return max(8, 4 * round(7.8 / spb / 4))
 
     def plan(self, r):
         self.pair = K.pick('pair', list(PAIRS), r); self.place = K.pick('place', [PAIRS[self.pair]], r)
         b = 1 if self.beatf(2) > .78 * FPS * 2 else 2; self.turn = b                     # beats a half turn takes: two, one in a slow song
-        bars = self.leadn // 4; t1 = 4 * max(1, bars // 2 - (bars > 3)); t2 = max(t1 + 4, 4 * (bars - 1)) if bars > 2 else t1 + 2
+        bars = self.leadn // 4; t1 = 8 if bars >= 5 and self.beatf(4) < 55 else 4; t2 = max(t1 + 4, 4 * (bars - 1)) if bars > 2 else t1 + 2
         self.turns = [(int(round(self.beatf(t))), int(round(self.beatf(t + b)))) for t in (t1, t2)]
-        self.n = int(round(self.beatf(self.leadn + 4 * max(1, round(5.4 / (self.beatf(4) / FPS)))))); self.t1 = self.t0 + self.n / FPS
+        after = max(1, round(5.4 / (self.beatf(4) / FPS))); after += self.beatf(self.leadn + 4 * after) < 12 * FPS      # whole bars, 12 seconds at least
+        self.n = int(round(self.beatf(self.leadn + 4 * after))); self.t1 = self.t0 + self.n / FPS
         self.out_ = (self.land, self.land + int(1.7 * FPS)); self.back = (self.n - int(1.0 * FPS), self.n)
         self.nt = max(e - s for s, e in self.turns); self.no = self.out_[1] - self.out_[0]
         self.facts = dict(getattr(self, 'facts', {}), pair=[list(p) for p in A.PAIRS[self.pair]], outlines=[A.check(*q) for q in A.row(self.pair)], caption='one block, two shapes')

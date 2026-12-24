@@ -1168,7 +1168,7 @@ targets:
     paused: true    # until Dylan has seen the sample
     trial: true
     experiment: true
-    per_night: 1    # Blender Cycles: see docs/brain/styles.md for what one costs; meant to take turns with mirrorshape, in a dots slot
+    per_night: 1    # Blender Cycles, 16 min a video on the runner (mirrorshape 24): switch on one of the two, or both and drop two dot shapes
     join: 24
   - campaign: illusions     # studio/mirrorshape_video.py (2026-12-24): one block on a table is a circle, in the mirror a square; half a turn swaps them; then the camera moves off
     style: mirrorshape

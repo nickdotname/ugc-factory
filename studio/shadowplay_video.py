@@ -7,7 +7,7 @@
 The shadow is the toy's own (studio/realkit/toys.py: silhouette, level parallel light, no perspective, no shading, one even softness), and
 it is the same picture whether the toy turns right or its depth-mirrored twin turns left: tests/test_realkit.py draws both. So every video
 is undecidable until the screen lifts, and either way can be the true one (knob `way`).
-  frame 0      "which way / does it turn?"                   a turn is 4 or 8 whole beats, about four seconds
+  frame 0      "which way / does it turn?"                   a turn is 4, 8 or 16 whole beats, about four seconds
   third bar    "see it go right →", a bar later "now left ←"
   the drop     the screen goes up; the toy is there, at the angle its shadow had, at the same speed: "it goes left."
   last bar     the screen comes down again: "still see it / go left?" (whole turns, so the loop closes)
@@ -26,11 +26,11 @@ IT = {'birds': ('do they turn?', 'they go', 'see them go', 'still see them')}
 BOX, PX = (-1.7, -.06, 1.7, 4.7), 280                     # the shadow's picture: toy units, pixels a unit
 
 
-def turn_beats(spb): return min((4, 8), key=lambda b: abs(b * spb - 4.1))
+def turn_beats(spb): return min((4, 8, 16), key=lambda b: abs(b * spb - 4.1))
 
 
 class Video(Drop):
-    STYLE, AFTER = 'shadowplay', 5.0
+    STYLE, AFTER = 'shadowplay', 8.0
 
     def lead(self, spb): return 2 * turn_beats(spb)
 

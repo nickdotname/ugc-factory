@@ -804,7 +804,9 @@ Blender Cycles (bpy 4.x, 12 to 28 samples a pixel, OpenImageDenoise) from `studi
   its depth-mirrored twin turning left give the same picture to the pixel (`tests/test_realkit.py`), and either can be the true one. It is
   drawn at the toy's own size on the picture (a level sun would make it ~10% bigger on the nearer screen), so nothing jumps at the reveal.
 - **Cost**: only what moves is filmed: one turn of the toy (cropped, 720 x 1280, 14 samples) and three stills of the room; for the mirror
-  the half turn, the camera's way out (both played back the other way) and three stills. @COST@
+  the half turn, the camera's way out (both played back the other way) and three stills. Measured on GitHub's 4-core
+  runner (2026-12-24, one video each): shadowplay 121 shots, 16 min all told; mirrorshape 83 shots, 24 min. That is 6-8% of the night's 285 minutes: one a
+  night of the two together, not each.
 - Look at a plan quickly: `CQ_DRAFT=1` (small and rough), `CQ_SHOTS=dir` keeps the shots, `CQ_BPY=python` names another Python that has bpy.
 - Eevee was tried: without a GPU (llvmpipe) two 540 x 960 frames did not finish in 110 s where Cycles took about 23 s each.
 
