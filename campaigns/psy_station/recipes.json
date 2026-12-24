@@ -9882,351 +9882,7 @@
     "other": 0.58
    },
    "lyrics_proven": false,
-   "clip": "hook_10.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "evil_close_quarters",
-   "file": "evil-close-quarters_s10_triptake_417316.mp4",
-   "song": "evil-close-quarters",
-   "section": "s10",
-   "style": "triptake",
-   "seed": 417316,
-   "window": [
-    205.82,
-    227.94
-   ],
-   "plan": {
-    "t0": 1.3438,
-    "t1": 19.1218,
-    "route": [
-     "dinner",
-     "bedroom",
-     "funeral",
-     "classroom",
-     "home",
-     "street"
-    ],
-    "stunts": [
-     "roll",
-     "whip",
-     "orbit",
-     "loop",
-     "push"
-    ],
-    "trial": true
-   },
-   "knobs": {
-    "open": "dinner",
-    "pace": "six",
-    "duo": "santa",
-    "message": "Reality -100 / the walls are dancing",
-    "wallpaper": "sky",
-    "audio": "instrumental",
-    "endcard": "on",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "mixed mid",
-   "playing": {
-    "vocals": 0.85,
-    "drums": 0.63,
-    "bass": 0.74,
-    "other": 0.6
-   },
-   "lyrics_proven": false,
    "clip": "hook_13.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "hair_of_the_dog",
-   "file": "hair-of-the-dog_s01_medium_599867.mp4",
-   "song": "hair-of-the-dog",
-   "section": "s01",
-   "style": "medium",
-   "seed": 599867,
-   "window": [
-    3.3,
-    25.83
-   ],
-   "plan": {
-    "t0": 3.3114,
-    "land": 8.47,
-    "scene": "fruit",
-    "lift": 3.2
-   },
-   "knobs": {
-    "scene": "fruit",
-    "season": "winter",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "yellow bright",
-   "playing": {
-    "vocals": 0.7,
-    "drums": 0.73,
-    "bass": 0.65,
-    "other": 0.17
-   },
-   "lyrics_proven": false,
-   "clip": "hook_06.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "epilogue_dismissal",
-   "file": "epilogue-dismissal_s02_harmo_394688.mp4",
-   "song": "epilogue-dismissal",
-   "section": "s02",
-   "style": "harmo",
-   "seed": 394688,
-   "window": [
-    17.88,
-    35.51
-   ],
-   "plan": {
-    "caption": "a harmonograph, three swings a beat",
-    "freqs": [
-     0.71209,
-     1.42419,
-     0.71705,
-     1.46381
-    ],
-    "phases": [
-     0.0,
-     3.65,
-     1.571,
-     5.22
-    ],
-    "damping": 0.004953,
-    "seconds": 14.13
-   },
-   "knobs": {
-    "ratio": "1:2",
-    "palette": "acid",
-    "credit": "both",
-    "audio": "vocals",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "orange dark",
-   "playing": {
-    "vocals": 0.0,
-    "drums": 0.39,
-    "bass": 0.7,
-    "other": 0.38
-   },
-   "lyrics_proven": false,
-   "clip": "hook_11.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "fixation",
-   "file": "fixation_s01_harmo_220444.mp4",
-   "song": "fixation",
-   "section": "s01",
-   "style": "harmo",
-   "seed": 220444,
-   "window": [
-    12.08,
-    41.81
-   ],
-   "plan": {
-    "caption": "let the pendulums run down",
-    "freqs": [
-     1.25863,
-     3.77588,
-     1.26062,
-     3.79983
-    ],
-    "phases": [
-     0.0,
-     6.241,
-     1.571,
-     4.671
-    ],
-    "damping": 0.004331,
-    "seconds": 15.97,
-    "trial": true
-   },
-   "knobs": {
-    "ratio": "1:3",
-    "palette": "sunset",
-    "credit": "end",
-    "audio": "vocals",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "orange dark",
-   "playing": {
-    "vocals": 0.27,
-    "drums": 0.14,
-    "bass": 0.31,
-    "other": 0.45
-   },
-   "lyrics_proven": false,
-   "clip": "hook_05.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "notta_problem",
-   "file": "notta-problem_s06-s07_mind_707897.mp4",
-   "song": "notta-problem",
-   "section": "s06-s07",
-   "style": "mind",
-   "seed": 707897,
-   "window": [
-    123.3,
-    162.11
-   ],
-   "plan": {
-    "t0": 86.067,
-    "t1": 162.841,
-    "topic": "filter",
-    "kind": "mind",
-    "sources": [
-     "BERGSON 1896 \u00b7 MATTER AND MEMORY",
-     "BROCA 1861",
-     "CRICK 1994 \u00b7 THE ASTONISHING HYPOTHESIS",
-     "FMRI \u00b7 CARHART-HARRIS 2012 \u00b7 PNAS",
-     "HUXLEY 1954 \u00b7 THE DOORS OF PERCEPTION",
-     "JAMES 1898 \u00b7 HUMAN IMMORTALITY",
-     "JAMES 1898 \u00b7 HUXLEY 1954",
-     "TAGLIAZUCCHI 2016 \u00b7 CURRENT BIOLOGY"
-    ]
-   },
-   "knobs": {
-    "kind": "mind",
-    "topic": "filter",
-    "pace": "snap",
-    "voice": "on",
-    "look": "stick",
-    "reader": "free",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "purple dark",
-   "playing": {
-    "vocals": 0.67,
-    "drums": 0.77,
-    "bass": 0.49,
-    "other": 0.31
-   },
-   "lyrics_proven": false,
-   "clip": "hook_22.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "hair_of_the_dog",
-   "file": "hair-of-the-dog_s02-s03_spirit_230174.mp4",
-   "song": "hair-of-the-dog",
-   "section": "s02-s03",
-   "style": "spirit",
-   "seed": 230174,
-   "window": [
-    25.8,
-    67.11
-   ],
-   "plan": {
-    "t0": 25.8,
-    "t1": 86.14,
-    "script": "oneofus",
-    "trial": true
-   },
-   "knobs": {
-    "script": "oneofus",
-    "being": "moon",
-    "place": "lake",
-    "spirit": "silver",
-    "spiritvoice": "nicole",
-    "voice": "on",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "blue mid",
-   "playing": {
-    "vocals": 0.82,
-    "drums": 0.9,
-    "bass": 0.89,
-    "other": 0.17
-   },
-   "lyrics_proven": true,
-   "clip": "hook_07.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "epilogue_dismissal",
-   "file": "epilogue-dismissal_s05_holo_942848.mp4",
-   "song": "epilogue-dismissal",
-   "section": "s05",
-   "style": "holo",
-   "seed": 942848,
-   "window": [
-    71.12,
-    88.56
-   ],
-   "plan": {
-    "t0": 71.124,
-    "t1": 93.608,
-    "figure": "sage",
-    "trial": true
-   },
-   "knobs": {
-    "figure": "sage",
-    "grade": "acid",
-    "pace": "bar",
-    "open": "eye",
-    "q": "on",
-    "ask": "Is consciousness computable?",
-    "audio": "vocals",
-    "cut": "full"
-   },
-   "chosen": "learned",
-   "colour": "mixed mid",
-   "playing": {
-    "vocals": 0.0,
-    "drums": 0.47,
-    "bass": 0.66,
-    "other": 0.47
-   },
-   "lyrics_proven": false,
-   "clip": "hook_12.mp4"
-  },
-  {
-   "date": "2026-12-24",
-   "creative": "hair_of_the_dog",
-   "file": "hair-of-the-dog_s03_holo_505342.mp4",
-   "song": "hair-of-the-dog",
-   "section": "s03",
-   "style": "holo",
-   "seed": 505342,
-   "window": [
-    47.62,
-    67.11
-   ],
-   "plan": {
-    "t0": 48.945,
-    "t1": 70.917,
-    "figure": "duo"
-   },
-   "knobs": {
-    "figure": "duo",
-    "grade": "pearl",
-    "pace": "twobar",
-    "open": "space",
-    "q": "none",
-    "audio": "vocals",
-    "cut": "full"
-   },
-   "chosen": "free",
-   "colour": "mixed mid",
-   "playing": {
-    "vocals": 0.87,
-    "drums": 0.9,
-    "bass": 0.89,
-    "other": 0.17
-   },
-   "lyrics_proven": true,
-   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10695,15 +10351,7 @@
     "thumb",
     "under",
     "upside",
-    "valve",
-    "color",
-    "dontask",
-    "dreamer",
-    "lastsecond",
-    "oneofus",
-    "replace",
-    "swap",
-    "theatre"
+    "valve"
    ],
    "spirit": [
     "jade",
@@ -10712,9 +10360,7 @@
     "moss",
     "amber",
     "cyan",
-    "lime",
-    "silver",
-    "gold"
+    "lime"
    ],
    "spiritvoice": [
     "emma",
@@ -10722,8 +10368,7 @@
     "lewis",
     "onyx",
     "daniel",
-    "echo",
-    "nicole"
+    "echo"
    ],
    "paper": [
     "teal",
@@ -10790,33 +10435,6 @@
    "q": [
     "none",
     "on"
-   ],
-   "ask": [
-    "Is consciousness computable?",
-    "What if reality is just a projection of numbers?",
-    "What if your mind is a guess your brain is making?",
-    "Why is there something instead of nothing?",
-    "What if there is no self, only a model of one?",
-    "What if you are the universe looking at itself?",
-    "What if you appeared one second ago?",
-    "Could a machine ever feel anything?",
-    "What if we already died and this is the replay?",
-    "How does a mind come out of matter?"
-   ]
-  },
-  "medium": {
-   "scene": [
-    "dunes",
-    "fruit",
-    "ink",
-    "kitchen",
-    "oil",
-    "walk"
-   ],
-   "season": [
-    "summer",
-    "winter",
-    "spring"
    ]
   }
  },
@@ -10934,7 +10552,7 @@
     "bluing": 1.0
    },
    "look": {
-    "sims": 0.0,
+    "sims": 2.0,
     "stick": 1.0
    },
    "stage": {
@@ -10951,67 +10569,59 @@
   "spirit": {
    "script": {
     "behind": 10.0,
-    "block": 0.0,
-    "boltzmann": 0.0,
-    "coldgod": 0.0,
-    "color": 10.0,
-    "computable": 0.0,
+    "block": 5.0,
+    "boltzmann": 5.0,
+    "coldgod": 5.0,
+    "computable": 5.0,
     "copies": 10.0,
-    "dontask": 10.0,
-    "dreamer": 10.0,
-    "emergence": 0.0,
-    "falling": 0.0,
+    "emergence": 5.0,
+    "falling": 10.0,
     "ficus": 0.0,
     "first": 0.0,
-    "freewill": 0.0,
+    "freewill": 5.0,
     "gary": 0.0,
     "giants": 10.0,
     "groupchat": 0.0,
-    "hard": 0.0,
+    "hard": 5.0,
     "hats": 0.0,
-    "lastsecond": 10.0,
-    "laststar": 0.0,
-    "lines": 0.0,
-    "machine": 0.0,
-    "mathgod": 0.0,
-    "meaning": 0.0,
+    "laststar": 5.0,
+    "lines": 10.0,
+    "machine": 5.0,
+    "mathgod": 5.0,
+    "meaning": 5.0,
     "moon": 0.0,
-    "necks": 0.0,
+    "necks": 10.0,
     "nice": 0.0,
-    "nothing": 0.0,
-    "number": 0.0,
-    "observer": 0.0,
-    "oneofus": 10.0,
-    "precision": 0.0,
-    "prediction": 0.0,
-    "prophet": 0.0,
+    "nothing": 5.0,
+    "number": 5.0,
+    "observer": 5.0,
+    "precision": 5.0,
+    "prediction": 5.0,
+    "prophet": 5.0,
     "rabbit": 10.0,
-    "replace": 10.0,
-    "replay": 0.0,
-    "selfmodel": 0.0,
+    "replay": 5.0,
+    "selfmodel": 5.0,
     "silence": 5.0,
-    "simulation": 0.0,
+    "simulation": 5.0,
     "socks": 0.0,
     "soup": 0.0,
     "splitbrain": 5.0,
     "stopped": 10.0,
-    "swap": 10.0,
-    "teleporter": 0.0,
-    "theatre": 10.0,
+    "teleporter": 5.0,
     "thumb": 10.0,
     "time": 0.0,
     "under": 5.0,
-    "upside": 0.0,
-    "valve": 0.0
+    "upside": 10.0,
+    "valve": 5.0
    },
    "place": {
     "room": 1.0,
-    "forest": 1.0,
-    "desert": 3.0,
-    "rooftop": 5.0,
-    "lake": 3.0,
-    "cave": 0.3,
-    "beach": 4.0
+    "forest": 2.0,
+    "desert": 0.3,
+    "rooftop": 0.7,
+    "lake": 7.0,
+    "cave": 1.0,
+    "beach": 1.0
    }
   }
  },
@@ -11388,11 +10998,8 @@
     "block",
     "boltzmann",
     "coldgod",
-    "color",
     "computable",
     "copies",
-    "dontask",
-    "dreamer",
     "emergence",
     "falling",
     "ficus",
@@ -11403,7 +11010,6 @@
     "groupchat",
     "hard",
     "hats",
-    "lastsecond",
     "laststar",
     "lines",
     "machine",
@@ -11415,12 +11021,10 @@
     "nothing",
     "number",
     "observer",
-    "oneofus",
     "precision",
     "prediction",
     "prophet",
     "rabbit",
-    "replace",
     "replay",
     "selfmodel",
     "silence",
@@ -11429,9 +11033,7 @@
     "soup",
     "splitbrain",
     "stopped",
-    "swap",
     "teleporter",
-    "theatre",
     "thumb",
     "time",
     "under",
@@ -11439,12 +11041,12 @@
     "valve"
    ],
    "spirit": [
-    "silver",
-    "gold"
+    "lime",
+    "teal"
    ],
    "spiritvoice": [
-    "nicole",
-    "emma"
+    "daniel",
+    "echo"
    ],
    "paper": [
     "teal",
@@ -11511,33 +11113,6 @@
    "q": [
     "none",
     "on"
-   ],
-   "ask": [
-    "Is consciousness computable?",
-    "What if reality is just a projection of numbers?",
-    "What if your mind is a guess your brain is making?",
-    "Why is there something instead of nothing?",
-    "What if there is no self, only a model of one?",
-    "What if you are the universe looking at itself?",
-    "What if you appeared one second ago?",
-    "Could a machine ever feel anything?",
-    "What if we already died and this is the replay?",
-    "How does a mind come out of matter?"
-   ]
-  },
-  "medium": {
-   "scene": [
-    "dunes",
-    "fruit",
-    "ink",
-    "kitchen",
-    "oil",
-    "walk"
-   ],
-   "season": [
-    "summer",
-    "winter",
-    "spring"
    ]
   }
  },
