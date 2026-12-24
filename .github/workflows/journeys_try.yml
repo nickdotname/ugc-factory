@@ -1,0 +1,31 @@
+# Samples of earth.data.live's `journeys` (studio/journeys_video.py), and the data under it. Runs only on pushes to journeys-try; results go to the
+# branch journeys-out. TRY (studio/journeys_try.txt): `data`, or `video SONG SEED TOPIC`.
+name: journeys-try
+on:
+  push:
+    branches: [journeys-try]
+permissions:
+  contents: write
+concurrency: journeys-try
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: make
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"; read -r what song seed topic < studio/journeys_try.txt
+          if [ "$what" = data ]; then pip install -q numpy "opencv-python-headless<4.12" rasterio; python scripts/build_journeys.py "$RUNNER_TEMP/dl" "$RUNNER_TEMP/out"; exit; fi
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt; bash studio/animkit/setup.sh
+          export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome); nproc; time CQ_PRESET=medium CQ_CRF=19 CQ_KNOBS="{\"topic\":\"$topic\"}" python studio/journeys_video.py "studio/songs/$song" "$seed" "$RUNNER_TEMP/out/$topic.mp4"
+      - name: publish to journeys-out
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch journeys-out "$url" "$RUNNER_TEMP/o" || { mkdir "$RUNNER_TEMP/o"; cd "$RUNNER_TEMP/o"; git init -q -b journeys-out; git remote add origin "$url"; }
+          cp -r "$RUNNER_TEMP/out/." "$RUNNER_TEMP/o/"; cd "$RUNNER_TEMP/o"; git add -A; git commit -qm "journeys samples"; git push -q origin journeys-out
