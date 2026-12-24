@@ -3052,6 +3052,82 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_sign_him_499953.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "sign_him",
+   "seed": 499953,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "caption": "how to kickflip:",
+    "sting": "like that but you fall",
+    "scene": "deck",
+    "page": "him",
+    "t0": 22.86,
+    "t1": 29.614,
+    "hit": 2.1333333333333333,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "him2",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_sign_him_884123.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "sign_him",
+   "seed": 884123,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "i stretched for this",
+    "sting": "still needed the ambulance",
+    "scene": "deck",
+    "page": "him",
+    "t0": 53.0112,
+    "t1": 59.5969,
+    "hit": 2.3333333333333335,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "him8",
+    "hue": "pink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
