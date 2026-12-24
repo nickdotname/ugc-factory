@@ -1283,6 +1283,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_edit_date_441957.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "edit_date",
+   "seed": 441957,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "caption": "rules for seeing him",
+    "page": "date",
+    "t0": 78.3809,
+    "t1": 93.1809,
+    "hit": 11.111
+   },
+   "knobs": {
+    "script": "date2",
+    "look": "mauve",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink bright",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
