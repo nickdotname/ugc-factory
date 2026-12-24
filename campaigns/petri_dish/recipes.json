@@ -7971,6 +7971,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_wash_219469.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "wash",
+   "seed": 219469,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.12,
+    "land": 13.97,
+    "rows": 10,
+    "row_s": 1.44,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "waves",
+    "colours": "terracotta",
+    "line": "3",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
