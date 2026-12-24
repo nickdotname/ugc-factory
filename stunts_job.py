@@ -1,31 +1,22 @@
-import sys, json, urllib.parse
+import sys, os, subprocess, urllib.parse, concurrent.futures as cf
 sys.path.insert(0, 'studio')
 import footage as F
 out = sys.argv[1]
-FILMS = {'steamboat': ('Steamboat Bill', 'keaton', 1928), 'general': ('The General', 'keaton', 1926), 'safety': ('Safety Last', 'lloyd', 1923), 'oneweek': ('One Week', 'keaton', 1920),
-         'threeages': ('Three Ages', 'keaton', 1923), 'cops': ('Cops', 'keaton', 1922), 'hospitality': ('Our Hospitality', 'keaton', 1923), 'sherlock': ('Sherlock', 'keaton', 1924),
-         'sevenchances': ('Seven Chances', 'keaton', 1925), 'girlshy': ('Girl Shy', 'lloyd', 1924), 'neverweaken': ('Never Weaken', 'lloyd', 1921), 'speedy': ('Speedy', 'lloyd', 1928)}
-res = {}
-def j(u): return F._open(u)
-for k, (t, who, y) in FILMS.items():
-    rows = []
-    try:
-        q = 'mediatype:movies AND title:("%s") AND (%s)' % (t, who)
-        d = j('https://archive.org/advancedsearch.php?' + urllib.parse.urlencode([('q', q), ('rows', 40), ('output', 'json'), ('sort[]', 'downloads desc')] + [('fl[]', x) for x in ('identifier', 'title', 'year', 'licenseurl', 'downloads')]))
-        for r in d['response']['docs'][:25]:
-            try:
-                m = j('https://archive.org/metadata/' + urllib.parse.quote(r['identifier']))
-                fs = [(f['name'], f.get('height'), f.get('length'), f.get('size'), f.get('source'), f.get('format')) for f in m.get('files', []) if f['name'].lower().endswith(('.mp4', '.mkv', '.avi', '.mpg', '.mpeg', '.ogv', '.m4v', '.webm', '.mov'))]
-                r['files'] = fs[:8]; r['desc'] = F._clean(str(m.get('metadata', {}).get('description', '')))[:300]
-            except Exception as e: r['err'] = str(e)[:80]
-            rows.append(r)
-    except Exception as e: rows.append({'err': str(e)[:200]})
-    com = []
-    try:
-        d = j('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', generator='search', gsrsearch='filetype:video "%s" %s' % (t, who), gsrnamespace=6, gsrlimit=15, prop='videoinfo', viprop='url|size|extmetadata')))
-        for p in d.get('query', {}).get('pages', {}).values():
-            v = p['videoinfo'][0]; em = v.get('extmetadata', {})
-            com.append(dict(title=p['title'], url=v['url'], h=v.get('height'), w=v.get('width'), dur=v.get('duration'), size=v.get('size'), lic=em.get('LicenseShortName', {}).get('value'), src=F._clean(em.get('Credit', {}).get('value', ''))[:200], page=v.get('descriptionurl')))
-    except Exception as e: com.append({'err': str(e)[:200]})
-    res[k] = dict(ia=rows, commons=com); print(k, len(rows), len(com))
-json.dump(res, open(out + '/list.json', 'w'), indent=1)
+SRC = {'steamboat': ('steamboat_bill_ipod', 2700, 1400), 'general': ('the_general_ipod', 4500, 1816), 'safety': ('safety-last-1923-silent-film-noir-comedy-short', 0, 681), 'safety2': ('harold-lloyd-safety-last-1922', 2700, 1714),
+       'oneweek': ('one_week_1920', 0, 1337), 'cops': ('Cops', 0, 1085), 'hospitality': ('OurHospitalityBusterKeatonsilent', 3000, 1520), 'sherlock': ('sherlockjr1924_201909', 1300, 1374), 'neverweaken': ('NeverWeaken', 0, 1684), 'girlshy': ('harold-lloyd-girl-shy-1924', 3100, 1489)}
+def one(k):
+    ident, a, n = SRC[k]
+    fs = [f for f in F._open('https://archive.org/metadata/' + ident)['files'] if f['name'].lower().endswith(('.mp4', '.mpeg', '.mpg', '.avi', '.mov'))]
+    fs.sort(key=lambda f: (f['name'].lower().endswith('.mp4'), int(f.get('size') or 0)), reverse=True)
+    u = 'https://archive.org/download/%s/%s' % (ident, urllib.parse.quote(fs[0]['name']))
+    p = '%s/%s.mp4' % (out, k)
+    for t in range(3):
+        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(a), '-i', u, '-t', str(n), '-an', '-vf', 'fps=1,scale=192:144', '-g', '10', '-c:v', 'libx264', '-crf', '30', p], capture_output=True, text=True, timeout=1500)
+        if os.path.exists(p) and os.path.getsize(p) > 50000: break
+    return k, u, r.stderr[-200:], os.path.exists(p) and os.path.getsize(p)
+with cf.ThreadPoolExecutor(4) as ex:
+    with open(out + '/log.txt', 'w') as fh:
+        for f in [ex.submit(one, k) for k in SRC]:
+            try: s = str(f.result())
+            except Exception as e: s = 'ERR ' + str(e)[:300]
+            print(s, flush=True); fh.write(s + '\n')
