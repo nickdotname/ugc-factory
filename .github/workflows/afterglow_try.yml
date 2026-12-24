@@ -1,0 +1,37 @@
+# Samples of the afterglow style (studio/afterglow_video.py) for review. Runs only on pushes to afterglow-try; results are run artifacts.
+name: afterglow-try
+on:
+  push:
+    branches: [afterglow-try]
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {id: carousel, song: prologue, mode: full}
+          - {id: lagoon, song: prologue, mode: full}
+          - {id: stills, song: prologue, mode: stills}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libxrender1
+          pip install -q -r studio/requirements.txt "bpy>=4.2,<5"
+      - env: {CQ_WINDOW: "20,46", ID: "${{ matrix.id }}", MODE: "${{ matrix.mode }}", SONG: "${{ matrix.song }}"}
+        run: |
+          mkdir -p out; export CQ_SHOTS=$PWD/shots
+          if [ $MODE = full ]; then
+            export CQ_KNOBS="{\"place\":\"$ID\",\"line\":1}"; time python studio/afterglow_video.py studio/songs/$SONG 5 out/$ID.mp4 --view out/$ID-seen.png 2>&1 | tee out/$ID.txt
+          else
+            for p in reef twin; do export CQ_KNOBS="{\"place\":\"$p\",\"line\":1}" CQ_SHOTS=$PWD/shots-$p; python studio/afterglow_video.py studio/songs/$SONG 5 out/$p.png --frames 0,200,331,420,560 --view out/$p-seen.png 2>&1 | tee out/$p.txt; done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "${{ matrix.id }}", path: out, retention-days: 7}
