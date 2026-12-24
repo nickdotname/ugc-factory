@@ -8,7 +8,7 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 |---|---|---|---|---|---|---|---|---|
 | digital.petri.dish | **growing** | 89% | 80% | 2273 | 33% | 6.7 s | 541 |  |
 | 8bit.tests | **growing** | 81% | 9% | 1368 | – | – | 240 |  |
-| tiny.code.loops | **growing** | 77% | 84% | 1087 | 57% | 5.4 s | 305 |  |
+| tiny.code.loops | **growing** | 77% | 84% | 1051 | 56% | 5.4 s | 305 |  |
 | rotation.illusions | **growing** | 60% | 82% | 1372 | 41% | 8.4 s | 299 |  |
 | algorithm.races | **growing** | 56% | 46% | 1344 | – | – | 65 |  |
 | earth.data.live | **growing** | 52% | 28% | 528 | 43% | 7.0 s | 237 |  |
@@ -29,7 +29,7 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 | crying.in.trader.joes | **stuck** | 0% | 0% | 138 | – | – | 151 | no skip or watch numbers from Instagram, so the reason is a guess |
 | dining.hall.philosopher | **stuck** | 0% | 4% | 160 | – | – | 251 | no skip or watch numbers from Instagram, so the reason is a guess |
 | glitch.archive.exe | **stuck** | 0% | 12% | 134 | 71% | 3.4 s | 164 | the opening: 71% swipe away |
-| grip.tape.thoughts | **stuck** | 0% | 0% | 164 | – | – | 69 | no skip or watch numbers from Instagram, so the reason is a guess |
+| grip.tape.thoughts | **stuck** | 0% | 0% | 165 | – | – | 69 | no skip or watch numbers from Instagram, so the reason is a guess |
 | moth.ate.my.notes | **stuck** | 0% | 0% | 134 | – | – | 91 | no skip or watch numbers from Instagram, so the reason is a guess |
 | retro.vibes.arcade | **stuck** | 0% | – | 122 | 63% | 4.3 s | 29 | the opening: 63% swipe away |
 | situationship.notes | **stuck** | 0% | – | 130 | – | – | 443 | no skip or watch numbers from Instagram, so the reason is a guess |
@@ -38,7 +38,7 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 
 ## Stop making these
 
-- @grip.tape.thoughts `notes_him`: 39 posts, none passed, median 161
 - @zoom.into.art `artplay`: 17 posts, none passed, median 146
 - @crying.in.trader.joes `notes_her`: 35 posts, none passed, median 133
 - @ascii.cinema.tty `cover`: 22 posts, none passed, median 130
+- @grip.tape.thoughts `notes_him`: 39 posts, none passed, median 161
