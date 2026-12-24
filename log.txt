@@ -1,149 +1,277 @@
-hifi: fixation 95.0-111.0 s separated, -21.8 dB left over
-hifi: subway-maintenance 53.0-63.0 s separated, -22.2 dB left over
+hifi: fixation 106.4-121.1 s separated, -20.8 dB left over
+{
+ "line": "Can't go outside it be freezing",
+ "LUFS, true peak": [
+  -12.0,
+  -1.6
+ ],
+ "stems": "hifi",
+ "tones Hz": [
+  329.6,
+  415.3,
+  440.0,
+  659.3,
+  880.0,
+  1318.5,
+  1760.0
+ ],
+ "bands Hz": [
+  140,
+  246,
+  390,
+  589,
+  860,
+  1232,
+  1742,
+  2440,
+  3396,
+  4706,
+  6500
+ ],
+ "whistles 2, 3, 4 against 1: difference dB before mastering, after": [
+  [
+   -180.0,
+   -180.0
+  ],
+  [
+   -180.0,
+   -180.0
+  ],
+  [
+   -180.0,
+   -180.0
+  ]
+ ],
+ "share of the whistles' energy on the tones or in the hiss": 1.0,
+ "each band's loudness over time, whistles against the voice (correlation)": [
+  0.99,
+  0.81,
+  0.93,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "through a phone, dB: whistles, voice, song": [
+  -20.5,
+  -20.5,
+  -17.7
+ ],
+ "tones off the nearest note, cents": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "song beats against onsets, ms": 11.7
+}
+frame 0 10 s
+frame 60 78 s
+frame 120 141 s
+frame 180 253 s
+frame 240 322 s
+frame 300 385 s
+frame 360 455 s
+frame 420 526 s
+frame 480 596 s
+frame 540 667 s
+frame 600 736 s
+done /home/runner/work/ugc-factory/ugc-factory/out/unhear_fixation.mp4 {'line': '107.8', 'hook': '0'} 22.0 s
 
-[notice] A new release of pip is available: 24.0 -> 26.3.1
-[notice] To update, run: python -m pip install --upgrade pip
-HTTP Error 429 thrown while requesting GET https://huggingface.co/api/models/openai/whisper-small.en/tree/main/additional_chat_templates
-Rate limited. Waiting 16.0s before retry [Retry 1/5].
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-Loading weights:   0%|          | 0/479 [00:00<?, ?it/s]Loading weights: 100%|██████████| 479/479 [00:00<00:00, 16436.54it/s]
-[transformers] Using custom `forced_decoder_ids` from the (generation) config. This is deprecated in favor of the `task` and `language` flags/config options.
-[transformers] Passing `generation_config` together with generation-related arguments=({'begin_suppress_tokens', 'suppress_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer WhisperTokenizer. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-can't go outside, it be freezing
-  voice          rank of the true line  1 of 12, ahead by 4.04 | hears: Can't go outside of the freezer
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line 10 of 12, ahead by -0.22 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line  1 of 12, ahead by 0.02 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 1.32 | hears: Take my side of the face
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line  3 of 12, ahead by -0.21 | hears: The
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 1.47 | hears: J-Class, sign the visa.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 0.54 | hears: Take one side with this
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 2.02 | hears: Take a last side of the face
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-stuck in my own head like it's treason
-  voice          rank of the true line  1 of 12, ahead by 3.99 | hears: Stuck in my own head like a street
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line 11 of 12, ahead by -0.33 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line 11 of 12, ahead by -0.35 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 0.78 | hears: Step in the middle of the mountains, please.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line 10 of 12, ahead by -0.19 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 2.01 | hears: Stop the model and get that cheese!
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 1.18 | hears: Stop the mumble, you're not a cheese!
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 1.77 | hears: It's like a marble in a match, please.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-they only visit me when I'm sleeping
-  voice          rank of the true line  1 of 12, ahead by 2.08 | hears: This isn't it when I'm sleeping
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line  3 of 12, ahead by -0.15 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line  3 of 12, ahead by -0.15 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 0.57 | hears: I'm sorry.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line  2 of 12, ahead by -0.06 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 0.49 | hears: I was in your own sleep
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 0.45 | hears: I think you're all seated.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 1.53 | hears: is
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-talking to me on my shoulder like damn it's a demon
-  voice          rank of the true line  1 of 12, ahead by 4.07 | hears: Talking to me on my shoulder like damn it's a demon
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line  1 of 12, ahead by 0.40 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line  1 of 12, ahead by 1.66 | hears: I'm not a human.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 3.50 | hears: So I could be on my super like damn as a demon
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line  1 of 12, ahead by 2.69 | hears: Fucking normal, f-f-f-f-f-f-f-f-f-f-f-f-f-f-f-f-f-f-
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 3.46 | hears: Talk to me on my struggle like the end of the day
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 3.91 | hears: Talk to me on my sugar like damn as a demon
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 3.89 | hears: Talking to me on my server like them is a demon.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-fillin' the void like a heathen
-  voice          rank of the true line  1 of 12, ahead by 3.33 | hears: Still in the void like a sheath.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line 10 of 12, ahead by -0.24 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line  9 of 12, ahead by -0.17 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 0.05 | hears: So, let's see.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line  1 of 12, ahead by 0.07 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 0.72 | hears: So the floor of the ship...
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 1.00 | hears: So the floor is cheap.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 0.65 | hears: So look for a life of sheep
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-walk to the Uber, talking about the next date
-  voice          rank of the true line  1 of 12, ahead by 3.89 | hears: Walk to the Uber, talk about the next day.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line  1 of 12, ahead by 0.80 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line  1 of 12, ahead by 2.35 | hears: What's the deal with that and that, the next day?
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 2.56 | hears: Watch the video to talk about the next day
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line  1 of 12, ahead by 2.57 | hears: What to do with the top of that next day?
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 2.63 | hears: Want to be able to talk about the next stage?
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 2.75 | hears: Want to be able to talk about the next day?
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 2.98 | hears: Watch a video to talk about the next day
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-I'm the main show, yeah I show up to the set late
-  voice          rank of the true line  1 of 12, ahead by 3.80 | hears: I'm the main show y'all show up to the set later
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line  6 of 12, ahead by -0.13 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line  1 of 12, ahead by 0.94 | hears: I'm the only one who has one of these things.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 1.63 | hears: I'm looking for your social setmate.
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line  1 of 12, ahead by 1.20 | hears: On the phone, so yes, we'll just get the...
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 1.91 | hears: I'm looking so just want to see
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 2.15 | hears: I'm the mean soldier, so to set late
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 2.36 | hears: I'm a mean soul, ya soul to set me
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-got a full platter, yeah I'm eating from the best plate
-  voice          rank of the true line  1 of 12, ahead by 4.05 | hears: Got a full platter yeah I'm eating from the best plate
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  6/32/0         rank of the true line 12 of 12, ahead by -0.42 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/32/0         rank of the true line  1 of 12, ahead by 0.14 | hears: you
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  8/50/2         rank of the true line  1 of 12, ahead by 1.66 | hears: That's the exact ending from the best place!
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/0        rank of the true line  1 of 12, ahead by 1.61 | hears: The End
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  10/50/3        rank of the true line  1 of 12, ahead by 2.43 | hears: That's the funny onion from the best place
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  12/50/3        rank of the true line  1 of 12, ahead by 3.04 | hears: Got a full plan of yonin' from the best player
-[transformers] Both `max_new_tokens` (=40) and `max_length`(=448) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
-  16/50/4        rank of the true line  1 of 12, ahead by 2.88 | hears: That's the clarity I'm in from the best place
+real	15m13.010s
+user	46m13.679s
+sys	0m28.197s
+hifi: talk 39.6-62.0 s separated, -23.2 dB left over
+{
+ "LUFS, true peak": [
+  -9.6,
+  -1.6
+ ],
+ "stems": "hifi",
+ "drums: second 10 s against the first, difference in dB (the same = very negative)": -180.0,
+ "step at the loop against the largest step near it": [
+  0.0034,
+  0.3764
+ ],
+ "second, tempo followed (planned), multiple measured, tempo measured / multiple, its strength against the strongest": [
+  [
+   0,
+   133,
+   2,
+   138.5,
+   0.98
+  ],
+  [
+   1,
+   143,
+   2,
+   141.8,
+   1.0
+  ],
+  [
+   2,
+   153,
+   1,
+   160.0,
+   1.0
+  ],
+  [
+   3,
+   164,
+   1,
+   170.5,
+   1.0
+  ],
+  [
+   4,
+   176,
+   1,
+   176.5,
+   1.0
+  ],
+  [
+   5,
+   94,
+   4,
+   94.2,
+   1.0
+  ],
+  [
+   6,
+   101,
+   2,
+   98.2,
+   1.0
+  ],
+  [
+   7,
+   108,
+   2,
+   108.8,
+   1.0
+  ],
+  [
+   8,
+   116,
+   2,
+   118.2,
+   1.0
+  ],
+  [
+   9,
+   124,
+   2,
+   125.2,
+   1.0
+  ],
+  [
+   10,
+   133,
+   2,
+   136.2,
+   1.0
+  ],
+  [
+   11,
+   143,
+   2,
+   142.5,
+   1.0
+  ],
+  [
+   12,
+   153,
+   1,
+   153.5,
+   1.0
+  ],
+  [
+   13,
+   164,
+   1,
+   170.0,
+   1.0
+  ],
+  [
+   14,
+   176,
+   1,
+   179.5,
+   1.0
+  ],
+  [
+   15,
+   94,
+   2,
+   94.2,
+   1.0
+  ],
+  [
+   16,
+   101,
+   2,
+   98.2,
+   1.0
+  ],
+  [
+   17,
+   108,
+   2,
+   109.5,
+   1.0
+  ],
+  [
+   18,
+   116,
+   1,
+   109.0,
+   1.0
+  ],
+  [
+   19,
+   124,
+   1,
+   121.5,
+   1.0
+  ]
+ ],
+ "worst tempo error %": 6.0,
+ "beats seen against onsets heard through a phone (350 Hz - 8 kHz): median, 90th percentile, offset ms": [
+  1.3,
+  4.5,
+  0.1
+ ],
+ "through a phone: dB lost; loudness by 2 s, dB": [
+  -14.4,
+  [
+   0.6,
+   0.6,
+   -0.1,
+   -1.4,
+   -0.1,
+   0.4,
+   0.4,
+   0.4,
+   -1.2,
+   -0.1
+  ]
+ ]
+}
+frame 0 3 s
+frame 60 99 s
+frame 120 157 s
+frame 180 256 s
+frame 240 347 s
+frame 300 427 s
+frame 360 502 s
+frame 420 591 s
+frame 480 675 s
+frame 540 735 s
+done /home/runner/work/ugc-factory/ugc-factory/out/accel_talk.mp4 {'route': 'grand', 'hook': '0'} 20.0 s
+
+real	15m27.553s
+user	46m45.607s
+sys	0m33.506s

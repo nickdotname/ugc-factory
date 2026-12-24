@@ -1,0 +1,1 @@
+{"knobs": {"route": "grand", "hook": "0"}, "menu": {"route": ["grand", "coast", "night", "spring"], "hook": ["0", "1"]}, "weights": {}, "plan": {"route": "grand", "lands": ["meadow", "sea", "pines", "mesa", "shroom", "clouds", "city", "blossom", "sea"], "cuts": [2.095, 3.923, 6.439, 8.074, 10.0, 12.095, 13.923, 16.439, 18.074], "t0": 40.646, "t1": 60.368}}
