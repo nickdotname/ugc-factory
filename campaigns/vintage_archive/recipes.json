@@ -1759,6 +1759,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_bassspot_673241.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "bassspot",
+   "seed": 673241,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "t0": 151.0657,
+    "t1": 166.4943,
+    "beats": 36,
+    "hz": 37.346649169921875
+   },
+   "knobs": {
+    "room": "club",
+    "ask": "spot",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -1896,5 +1930,32 @@
     "down": 2.0
    }
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "years": null,
+   "feel": 4,
+   "bassspot": 3,
+   "crowd": null,
+   "surround": null,
+   "spots": null
+  },
+  "subjects": {
+   "years": 0,
+   "feel": 4,
+   "bassspot": 3,
+   "crowd": 4,
+   "surround": 0,
+   "spots": 0
+  },
+  "extra": [
+   "bassspot",
+   "crowd",
+   "feel",
+   "spots",
+   "surround"
+  ],
+  "winners": []
  }
 }
