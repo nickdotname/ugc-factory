@@ -3774,6 +3774,53 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_onetake_381640.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "onetake",
+   "seed": 381640,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 66.7829,
+    "t1": 82.7829,
+    "route": [
+     "reef",
+     "rooftop",
+     "clouds",
+     "desert",
+     "shrooms"
+    ],
+    "stunts": [
+     "whip",
+     "loop",
+     "roll",
+     "push"
+    ]
+   },
+   "knobs": {
+    "open": "reef",
+    "palette": "ember",
+    "pace": "five",
+    "look": "glitch",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -3991,5 +4038,25 @@
     "blue"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "onetake": null,
+   "lowpoly": 36,
+   "blox": 17,
+   "planet": 6
+  },
+  "subjects": {
+   "onetake": 10,
+   "lowpoly": 36,
+   "blox": 17,
+   "planet": 6
+  },
+  "extra": [
+   "blox",
+   "onetake"
+  ],
+  "winners": []
  }
 }
