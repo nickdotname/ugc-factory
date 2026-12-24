@@ -38,7 +38,7 @@ def _nightly():
 def test_booking_reads_every_subject_nightly_sets() -> None:
     """2026-12-23: booking read the SUBJECT literal only, so styles added with .update() or ['x'] had no guard."""
     subject, nights = cli._studio_subjects()
-    assert nights == 3 and subject["ascii"] == "scene"
+    assert nights == 7 and subject["ascii"] == "scene"
     assert subject["mazedash"] == "winner" and subject["doubling"] == "question" and subject["tripintro"] == "plot"
     assert V.read_subjects("SUBJECT = {'a': 'b'}\nSUBJECT.update(c='d', e=1)\nSUBJECT['f'] = 'g'\nOTHER.update(h='i')\n") == {"a": "b", "c": "d", "f": "g"}
 

@@ -169,7 +169,21 @@
     "sorted_irises",
     "sorted_fuji_red",
     "sorted_water_lilies",
-    "sorted_water_pitcher"
+    "sorted_water_pitcher",
+    "stormsea",
+    "waterfall",
+    "nightmarket",
+    "whale",
+    "escalator",
+    "snowglobe",
+    "campfire",
+    "merrygoround",
+    "planewindow",
+    "balloons",
+    "volcano",
+    "coaster",
+    "tornado",
+    "bowling"
    ],
    "opener": [
     "none",
@@ -4095,6 +4109,94 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_cover_831729.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "cover",
+   "seed": 831729,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "window": [
+     22.92,
+     36.03
+    ],
+    "piece": "sorted_scream",
+    "band": false,
+    "trial": true,
+    "title": "The Scream",
+    "artist": "Edvard Munch",
+    "year": "1893",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_scream",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s04_cover_491158.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "cover",
+   "seed": 491158,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "window": [
+     72.44,
+     87.82
+    ],
+    "piece": "sorted_water_pitcher",
+    "band": false,
+    "trial": true,
+    "title": "Young Woman with a Water Pitcher",
+    "artist": "Johannes Vermeer",
+    "year": "c. 1662",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Young_Woman_with_a_Water_Pitcher_MET_DP353257.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_water_pitcher",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -4154,6 +4256,20 @@
     "snowdrop": 0.0,
     "violet": 0.0,
     "daffodil": 0.0,
+    "stormsea": 8.0,
+    "waterfall": 8.0,
+    "nightmarket": 8.0,
+    "whale": 8.0,
+    "escalator": 8.0,
+    "snowglobe": 8.0,
+    "campfire": 8.0,
+    "merrygoround": 8.0,
+    "planewindow": 8.0,
+    "balloons": 8.0,
+    "volcano": 8.0,
+    "coaster": 8.0,
+    "tornado": 8.0,
+    "bowling": 8.0,
     "nighttrain": 8.0,
     "starry_night": 3.0,
     "great_wave": 2.0,
@@ -4264,6 +4380,20 @@
     "snowdrop",
     "violet",
     "daffodil",
+    "stormsea",
+    "waterfall",
+    "nightmarket",
+    "whale",
+    "escalator",
+    "snowglobe",
+    "campfire",
+    "merrygoround",
+    "planewindow",
+    "balloons",
+    "volcano",
+    "coaster",
+    "tornado",
+    "bowling",
     "nighttrain",
     "starry_night",
     "great_wave",
@@ -4347,5 +4477,22 @@
     "off"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "cinema": null,
+   "cover": null
+  },
+  "subjects": {
+   "sides": 2,
+   "cinema": 0,
+   "cover": 11
+  },
+  "extra": [
+   "cover"
+  ],
+  "winners": []
  }
 }

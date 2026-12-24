@@ -341,7 +341,44 @@
   },
   "held": {
    "night": [
-    "L"
+    "L",
+    "7"
+   ]
+  },
+  "slice": {
+   "block": [
+    "astoria",
+    "bensonhurst",
+    "east-village",
+    "fordham",
+    "jackson-heights"
+   ],
+   "time": [
+    "golden",
+    "day",
+    "dusk",
+    "snow"
+   ],
+   "item": [
+    "slice",
+    "bagel",
+    "pretzel"
+   ],
+   "first": [
+    "cab",
+    "awning",
+    "rats",
+    "stickball",
+    "couch",
+    "hydrant",
+    "inflatable",
+    "dutch"
+   ],
+   "hook": [
+    "noticed",
+    "holding",
+    "phone",
+    "again"
    ]
   }
  },
@@ -3683,6 +3720,122 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_nycdata_529191.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "nycdata",
+   "seed": 529191,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 47.678,
+    "t1": 67.078,
+    "what": "nye"
+   },
+   "knobs": {
+    "topic": "nye",
+    "palette": "ember",
+    "turn": "right",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_held_881313.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "held",
+   "seed": 881313,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 26.119,
+    "t1": 49.452,
+    "what": "L",
+    "song": "subway-maintenance",
+    "trial": true
+   },
+   "knobs": {
+    "night": "L",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s01_slice_470061.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "slice",
+   "seed": 470061,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "inflatable",
+     "dutch",
+     "awning",
+     "hydrant",
+     "train",
+     "tank",
+     "laundry",
+     "cab",
+     "stickball"
+    ],
+    "block": "jackson-heights",
+    "t0": 12.087,
+    "t1": 34.591
+   },
+   "knobs": {
+    "block": "jackson-heights",
+    "time": "golden",
+    "item": "slice",
+    "first": "inflatable",
+    "hook": "again",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -3729,6 +3882,13 @@
    },
    "format": {
     "montage": 1.0
+   }
+  },
+  "slice": {
+   "item": {
+    "slice": 3.0,
+    "bagel": 1.0,
+    "pretzel": 1.0
    }
   }
  },
@@ -3983,8 +4143,67 @@
   },
   "held": {
    "night": [
-    "L"
+    "L",
+    "7"
+   ]
+  },
+  "slice": {
+   "block": [
+    "astoria",
+    "bensonhurst",
+    "east-village",
+    "fordham",
+    "jackson-heights"
+   ],
+   "time": [
+    "golden",
+    "day",
+    "dusk",
+    "snow"
+   ],
+   "item": [
+    "slice",
+    "bagel",
+    "pretzel"
+   ],
+   "first": [
+    "cab",
+    "awning",
+    "rats",
+    "stickball",
+    "couch",
+    "hydrant",
+    "inflatable",
+    "dutch"
+   ],
+   "hook": [
+    "noticed",
+    "holding",
+    "phone",
+    "again"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "nycroute": null,
+   "nycdata": null,
+   "held": null,
+   "slice": null,
+   "postcard": 10
+  },
+  "subjects": {
+   "nycroute": 4,
+   "nycdata": 4,
+   "held": 1,
+   "slice": 0,
+   "postcard": 10
+  },
+  "extra": [
+   "nycdata",
+   "slice"
+  ],
+  "winners": []
  }
 }

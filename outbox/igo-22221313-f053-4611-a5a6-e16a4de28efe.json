@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Notta Problem \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "pick one before the first step\n\ud83c\udfa7 Notta Problem \u2013 @close__quarters #algorithms #math #pi #computerscience #coding",
+  "channel_id": "17841454673847359",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-24T13:02:51.528707+00:00",
+  "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
+  "id": "igo-22221313-f053-4611-a5a6-e16a4de28efe",
+  "scheduled_for": "2026-12-25T19:46:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-24/00a33c87-5610-4faf-9c7b-6a7961200118.mp4",
+  "video_volume": null
+}

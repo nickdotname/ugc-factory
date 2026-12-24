@@ -1,44 +1,44 @@
 # Page health
 
-Back to [[README]]. Written by `scripts/page_health.py` on 2026-12-23; do not edit. Why these limits: [[reviews/2026-12-23-page-health]].
+Back to [[README]]. Written by `scripts/page_health.py` on 2026-12-24; do not edit. Why these limits: [[reviews/2026-12-23-page-health]].
 
 A post **passes** at 450 views. This week = the last 7 counted days, before = the two weeks before that.
 
 | page | state | pass this week | before | median views | skip | watch | followers | why |
 |---|---|---|---|---|---|---|---|---|
-| digital.petri.dish | **growing** | 89% | 78% | 2281 | 33% | 6.7 s | 524 |  |
-| 8bit.tests | **growing** | 81% | 9% | 1330 | – | – | 240 |  |
-| tiny.code.loops | **growing** | 79% | 84% | 1123 | 57% | 5.4 s | 305 |  |
-| rotation.illusions | **growing** | 63% | 81% | 1397 | 41% | 8.7 s | 299 |  |
-| algorithm.races | **growing** | 52% | 50% | 534 | – | – | 65 |  |
-| earth.data.live | **improving** | 49% | 28% | 351 | 45% | 6.7 s | 224 | was 28% |
-| ascii.terminal.dreams | **improving** | 45% | 27% | 395 | 70% | 3.6 s | 614 | was 27% |
-| eye.trick.lab | **mixed** | 44% | 58% | 248 | 47% | 7.8 s | 75 | some formats pass, some never do |
-| physics.bounce.lab | **mixed** | 39% | 31% | 177 | 59% | 4.4 s | 476 | some formats pass, some never do |
-| what.if.town | **mixed** | 15% | 8% | 155 | – | – | 356 | some formats pass, some never do |
-| fourier.reveal | **held back** | 6% | 4% | 155 | 46% | 6.1 s | 53 | people stay (46% skip, 6 s) and it still stops early: look at Account Status on the phone |
-| sonic.dancer | **held back** | 0% | – | 170 | 32% | 10.6 s | 182 | people stay (32% skip, 11 s) and it still stops early: look at Account Status on the phone |
-| nostalgia.hub.vhs | **hardly shown** | 0% | 0% | 48 | 70% | 4.2 s | 126 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |
-| nyc.daily.aesthetic | **hardly shown** | 0% | 0% | 9 | 63% | 3.8 s | 23 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |
-| the.loose.change | **hardly shown** | 0% | 0% | 19 | – | 2.5 s | 274 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |
-| math.explainer | **stuck** | 14% | – | 148 | – | – | 22 | no skip or watch numbers from Instagram, so the reason is a guess |
-| dylancantor23 | **stuck** | 11% | 0% | 123 | 60% | 5.4 s | 3024 | the opening: 60% swipe away |
-| psychedelic.station | **stuck** | 10% | 0% | 135 | 62% | 4.5 s | 92 | the opening: 62% swipe away |
-| ascii.cinema.tty | **stuck** | 0% | 0% | 121 | 71% | 3.1 s | 156 | the opening: 71% swipe away |
-| close__quarters | **stuck** | 0% | 0% | 104 | 72% | 3.3 s | 312 | the opening: 72% swipe away |
+| digital.petri.dish | **growing** | 89% | 80% | 2283 | 33% | 6.7 s | 541 |  |
+| 8bit.tests | **growing** | 81% | 9% | 1331 | – | – | 240 |  |
+| tiny.code.loops | **growing** | 77% | 84% | 1123 | 56% | 5.4 s | 305 |  |
+| rotation.illusions | **growing** | 62% | 82% | 1388 | 41% | 8.6 s | 299 |  |
+| algorithm.races | **growing** | 55% | 46% | 1309 | – | – | 65 |  |
+| earth.data.live | **improving** | 49% | 28% | 351 | 45% | 6.7 s | 237 | was 28% |
+| ascii.terminal.dreams | **improving** | 47% | 29% | 421 | 70% | 3.6 s | 612 | was 29% |
+| what.if.town | **improving** | 20% | 8% | 159 | – | – | 370 | was 8% |
+| physics.bounce.lab | **mixed** | 40% | 31% | 177 | 59% | 4.3 s | 638 | some formats pass, some never do |
+| eye.trick.lab | **slipping** | 40% | 60% | 229 | 46% | 7.6 s | 82 | was 60% |
+| fourier.reveal | **held back** | 6% | 4% | 157 | 46% | 6.1 s | 53 | people stay (46% skip, 6 s) and it still stops early: look at Account Status on the phone |
+| sonic.dancer | **held back** | 0% | – | 165 | 31% | 10.7 s | 182 | people stay (31% skip, 11 s) and it still stops early: look at Account Status on the phone |
+| nostalgia.hub.vhs | **hardly shown** | 0% | 0% | 50 | 66% | 4.2 s | 127 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |
+| nyc.daily.aesthetic | **hardly shown** | 0% | 0% | 9 | 66% | 3.6 s | 23 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |
+| the.loose.change | **hardly shown** | 0% | 0% | 23 | – | 2.7 s | 276 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |
+| math.explainer | **stuck** | 12% | – | 150 | – | – | 22 | no skip or watch numbers from Instagram, so the reason is a guess |
+| dylancantor23 | **stuck** | 11% | 0% | 123 | 58% | 5.5 s | 3025 | the opening: 58% swipe away |
+| psychedelic.station | **stuck** | 9% | 0% | 132 | 62% | 4.5 s | 94 | the opening: 62% swipe away |
+| ascii.cinema.tty | **stuck** | 0% | 0% | 132 | 68% | 3.4 s | 160 | the opening: 68% swipe away |
+| close__quarters | **stuck** | 0% | 0% | 106 | 74% | 3.1 s | 312 | the opening: 74% swipe away |
 | crying.in.trader.joes | **stuck** | 0% | 0% | 138 | – | – | 151 | no skip or watch numbers from Instagram, so the reason is a guess |
-| dining.hall.philosopher | **stuck** | 0% | 4% | 151 | – | – | 244 | no skip or watch numbers from Instagram, so the reason is a guess |
-| glitch.archive.exe | **stuck** | 0% | 11% | 133 | 70% | 3.4 s | 160 | the opening: 70% swipe away |
+| dining.hall.philosopher | **stuck** | 0% | 4% | 160 | – | – | 251 | no skip or watch numbers from Instagram, so the reason is a guess |
+| glitch.archive.exe | **stuck** | 0% | 12% | 134 | 71% | 3.4 s | 164 | the opening: 71% swipe away |
 | grip.tape.thoughts | **stuck** | 0% | 0% | 165 | – | – | 69 | no skip or watch numbers from Instagram, so the reason is a guess |
-| moth.ate.my.notes | **stuck** | 0% | 0% | 138 | – | – | 91 | no skip or watch numbers from Instagram, so the reason is a guess |
+| moth.ate.my.notes | **stuck** | 0% | 0% | 134 | – | – | 91 | no skip or watch numbers from Instagram, so the reason is a guess |
 | retro.vibes.arcade | **stuck** | 0% | – | 122 | 63% | 4.3 s | 29 | the opening: 63% swipe away |
-| situationship.notes | **stuck** | 0% | – | 134 | – | – | 431 | no skip or watch numbers from Instagram, so the reason is a guess |
-| zoom.into.art | **stuck** | 0% | 0% | 125 | – | – | 115 | no skip or watch numbers from Instagram, so the reason is a guess |
-| rocket.league.lit | **too few posts** | – | 0% | – | – | – | 62 | 0 counted this week |
+| situationship.notes | **stuck** | 0% | – | 130 | – | – | 443 | no skip or watch numbers from Instagram, so the reason is a guess |
+| zoom.into.art | **stuck** | 0% | 0% | 126 | – | – | 116 | no skip or watch numbers from Instagram, so the reason is a guess |
+| rocket.league.lit | **too few posts** | – | 0% | – | – | – | 65 | 0 counted this week |
 
 ## Stop making these
 
-- @zoom.into.art `artplay`: 16 posts, none passed, median 147
-- @grip.tape.thoughts `notes_him`: 39 posts, none passed, median 161
-- @ascii.cinema.tty `cover`: 21 posts, none passed, median 125
 - @crying.in.trader.joes `notes_her`: 35 posts, none passed, median 133
+- @zoom.into.art `artplay`: 16 posts, none passed, median 147
+- @ascii.cinema.tty `cover`: 22 posts, none passed, median 130
+- @grip.tape.thoughts `notes_him`: 39 posts, none passed, median 161

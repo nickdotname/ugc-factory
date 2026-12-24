@@ -22,7 +22,7 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'walk', 'rally'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
@@ -31,7 +31,7 @@ def shot(x, t0, t1, n):
 KEY = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
 
 
-def facts(n): w = EP.WON.get(DAY, ('A', 2, 1)); return {'{n}': n, '{m}': was(n), '{empty}': EP.GOAL - n, '{w}': w[1], '{l}': w[2]}
+def facts(n): w = EP.WON.get(DAY, ('A', 2, 1)); return {'{n}': n, '{m}': was(n), '{w}': w[1], '{l}': w[2]}
 
 
 def fill(s, n):
@@ -44,7 +44,6 @@ def was(n): return EP.WAS.get(DAY, n - 1)
 
 def say(s, n):
     """What the narrator reads: numbers as words."""
-    s = re.sub(r'\d+', lambda q: words_of(int(q[0])), s.replace('{arrive}', EP.arrive(n - was(n))))
     for k, v in facts(n).items(): s = s.replace(k, words_of(v))
     return s
 
@@ -123,7 +122,7 @@ def main():
     import segno
     qr = [''.join('1' if c else '0' for c in r) for r in segno.make('https://closequarters.vip', error='m', micro=False).matrix]
     sp = dict(beats=beats, shots=shots, sung=sung, sungEnd=send, hit=hit or 0, dur=dur, title=song['title'], seed=7, qr=qr, credit='\u266a %s / close quarters' % song['title'].lower(),
-              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, was=was(n), seats=day >= EP.FROM_SEATS, lines=lines, stamps=stamps, count=count, vote=EP.VOTE[day], voteT=[votes['A'], votes['B'], votes['how']]), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
+              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE[day], voteT=[votes['A'], votes['B'], votes['how']]), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
     vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json'); sp['out'] = vid; json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     print('show: day %d, %.1f s, the band at %.1f-%.1f' % (day, dur, hit or 0, send), flush=True)
     if '--frames' in sys.argv:

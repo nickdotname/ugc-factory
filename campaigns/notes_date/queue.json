@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:09:13.765354Z",
+  "generated_at": "2026-12-24T11:42:49.833638Z",
   "items": [
     {
       "id": "cc7cab36-b025-4535-93aa-416b97d5a0a6",
@@ -89,50 +89,17 @@
       "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
-      "captions": {},
-      "titles": {},
-      "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "3655d691-8fd4-4945-8797-c0bae877326b",
-      "scheduled_for": "2026-12-24T12:04:00-05:00",
-      "rendered_at": "2026-12-23T12:03:24.792302Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-23/3655d691-8fd4-4945-8797-c0bae877326b.mp4",
-      "caption": "why we broke up\n🎧 Myth of Sisyphus – @close__quarters #relatable #mixedsignals",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.736,
-        "anchor_y": 0.746,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 10000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "date_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",

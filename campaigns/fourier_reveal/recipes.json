@@ -81,5 +81,16 @@
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
   }
- ]
+ ],
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "math": null
+  },
+  "subjects": {
+   "math": 19
+  },
+  "extra": [],
+  "winners": []
+ }
 }
