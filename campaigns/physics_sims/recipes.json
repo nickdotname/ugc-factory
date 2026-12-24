@@ -8956,6 +8956,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s05_smash_250120.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "smash",
+   "seed": 250120,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "t0": 104.64,
+    "land": 12.63,
+    "floors": 31,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ice",
+    "hits": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
   }
  ],
  "odds": {
