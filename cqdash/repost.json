@@ -49,15 +49,27 @@
   },
   {
    "handle": "psychedelic.station",
+   "song": "Talk",
+   "style": "tripintro",
+   "what": "something · Ego: deleted / vibes: immaculate · mustard",
+   "posted": "2026-12-23T18:31:40.862243Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-22/582397e1-2e30-4295-bc2b-b697b843b402.mp4",
+   "score": 136.6,
+   "views": 1259,
+   "shares": 13,
+   "saves": 5
+  },
+  {
+   "handle": "psychedelic.station",
    "song": "Notta Problem",
    "style": "tripintro",
    "what": "number · Pop quiz: NOW / reality: optional · sky",
    "posted": "2026-12-23T22:56:36.551218Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-22/128275c9-ad44-4872-86ec-be6d6ef60f37.mp4",
-   "score": 121.3,
-   "views": 1335,
-   "shares": 10,
-   "saves": 7
+   "score": 134.0,
+   "views": 1398,
+   "shares": 11,
+   "saves": 8
   },
   {
    "handle": "digital.petri.dish",
@@ -82,16 +94,6 @@
    "views": 1817,
    "shares": 2,
    "saves": 17
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Passage (Waiting)",
-   "style": "fight",
-   "what": "voronoi-wall-open-levy · circle · cross",
-   "posted": "2026-12-24T00:21:46.441887Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/edffe84f-3204-4310-ade7-bb8fb9af7078.mp4",
-   "score": 100.9,
-   "views": 10090
   }
  ]
 }
