@@ -48,6 +48,18 @@
    "saves": 0
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Notta Problem",
+   "style": "tripintro",
+   "what": "number · Pop quiz: NOW / reality: optional · sky",
+   "posted": "2026-12-23T22:56:36.551218Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-22/128275c9-ad44-4872-86ec-be6d6ef60f37.mp4",
+   "score": 121.3,
+   "views": 1335,
+   "shares": 10,
+   "saves": 7
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Prologue: Before",
    "style": "tinycode",
@@ -82,18 +94,6 @@
    "views": 1372,
    "shares": 4,
    "saves": 10
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Notta Problem",
-   "style": "tripintro",
-   "what": "number · Pop quiz: NOW / reality: optional · sky",
-   "posted": "2026-12-23T22:56:36.551218Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-22/128275c9-ad44-4872-86ec-be6d6ef60f37.mp4",
-   "score": 74.8,
-   "views": 1082,
-   "shares": 6,
-   "saves": 4
   }
  ]
 }
