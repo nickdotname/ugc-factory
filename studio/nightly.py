@@ -188,6 +188,7 @@ VISUAL['hollow'] = 'hollow_video.py'  # rotation.illusions (2026-12-21): the hol
 VISUAL['wash'] = 'wash_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): a pressure washer takes a filthy tiled floor back to its pattern, row by row
 VISUAL['rink'] = 'rink_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): an ice resurfacer closes a skated-up rink, one lap in at a time
 VISUAL['turbine'] = 'turbine_video.py'   # rotation.illusions (2026-12-22, paused target until Dylan has seen the sample): a wind turbine in silhouette: facing you, or facing away
+VISUAL['creature'] = 'creature_video.py'   # digital.petri.dish (2026-12-24, paused target until Dylan has seen day 1): a creature that eats whatever the top comment says (studio/creature.py)
 VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused target until Dylan has seen the sample): four robot vacuums, one messy room, first to 100%
 VISUAL['mower'] = 'mower_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a long lawn, stripes left behind
 VISUAL['plow'] = 'plow_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a snowed-in lot or a street grid
@@ -397,7 +398,7 @@ def style_menu(rec, style):
     return menu, odds
 
 
-ONCE = {'insides', 'held'}      # made for one song, once a story: never asked for an extra one
+ONCE = {'insides', 'held', 'creature'}      # made for one song, once a story: never asked for an extra one
 
 
 def tonight_counts(targets, rec, history, posts, learned, today):
@@ -952,6 +953,7 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='nig
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
+WHOLE |= {'creature'}; OWN_CREDIT |= {'creature'}      # 2026-12-24, one day of the series a video, planned in whole beats
 CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= set(CLEAN); OWN_CREDIT |= set(CLEAN); SUBJECT.update(mower='room', plow='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
@@ -1252,6 +1254,12 @@ def run_target(t):
     for m in made: uses[(m.get('song'), m.get('section'))] = uses.get((m.get('song'), m.get('section')), 0) + 1
     if t.get('stands_in_for') == 'gags' and any(gags_ok(s, rec.get('nightly', [])) for s in os.listdir(os.path.join(HERE, 'songs')) if s.replace('-', '_') in creatives):
         print('skip', camp, style, '(a hand-made film is left for tomorrow)'); return
+    nub = None
+    if style == 'creature' and not PROOF:                  # one day at a time: the next is not made before the last was posted and fed (studio/creature.py)
+        import creature as _cr
+        nub = _cr.coming(_cr.sync(REPO, camp, rec.get('nightly', [])))
+        if nub is None: print('   creature: the last day is not posted yet, or only just: no new one tonight', flush=True); return
+        t = dict(t, per_night=1)
     cands = []; LV = {}; HOOK = {}
     for slug in sorted(os.listdir(os.path.join(HERE, 'songs'))):
         sd = os.path.join(HERE, 'songs', slug); cr = slug.replace('-', '_')
@@ -1343,6 +1351,7 @@ def run_target(t):
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=odds)
         extra = dict(extra, CQ_USED=used_path, **_songcard.env(cfg, camp, style))
+        if nub: extra = dict(extra, CQ_CREATURE=json.dumps(nub))
         if style == 'gags': extra = dict(extra, CQ_GAG_SHOWN=json.dumps(gags_shown(rec.get('nightly', []))))
         if style == 'lyricmat': extra = dict(extra, CQ_LYRICMAT_SHOWN=json.dumps(lyricmat_shown(rec.get('nightly', []))))
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
@@ -1484,6 +1493,7 @@ def run_target(t):
                     if e.get('creative') == cr and e.get('date') == today and e.get('file') in named: e['clip'] = named[e['file']]
     json.dump(rec, open(recp, 'w'), indent=1)
     if done and not a.no_ingest: push_recipes(camp, style)
+    if nub and not a.no_ingest: _cr.sync(REPO, camp, rec['nightly'])        # today goes into creature.json; if this run dies first, the next one reads it off recipes.json
 
 
 # One target failing (a crash in its renderer's knob set-up, a bad song file) must not cost every target after it:
