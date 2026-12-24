@@ -3128,6 +3128,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_unsent_him_801627.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "unsent_him",
+   "seed": 801627,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "where are you",
+    "page": "him",
+    "t0": 78.0074,
+    "t1": 89.40740000000001,
+    "hit": 7.024,
+    "trial": true
+   },
+   "knobs": {
+    "script": "him5",
+    "look": "cobalt",
+    "mode": "dark",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
