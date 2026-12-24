@@ -1,0 +1,3 @@
+blender: total 118 s for 2
+sheet out/s_round.png {'pair': 'round', 'place': 'morning'} n 413 land 236 {'pair': [['circle', 'square']], 'outlines': [{'camera': 0.9983636066110293, 'mirror': 1.0, 'turned_camera': 0.9910826981394968, 'turned_mirror': 0.9891743299407665}], 'caption': 'one block, two shapes', 'lift': 0.7}
+wall 137s cores 4 Model name:                              AMD EPYC 9V45 96-Core Processor
