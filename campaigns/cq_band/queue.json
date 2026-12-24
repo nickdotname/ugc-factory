@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-23T12:10:08.959449Z",
+  "generated_at": "2026-12-24T09:35:55.543113Z",
   "items": [
     {
-      "id": "ca9b672e-0c67-44cd-b080-616af71c68ef",
-      "scheduled_for": "2026-12-22T18:20:00-05:00",
-      "rendered_at": "2026-12-22T09:35:59.424160Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-22/ca9b672e-0c67-44cd-b080-616af71c68ef.mp4",
-      "caption": "one song from EDUCATION, fifteen seconds at a time\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop",
+      "id": "b44b53ed-8087-4475-a26b-35c26684760d",
+      "scheduled_for": "2026-12-24T18:20:00-05:00",
+      "rendered_at": "2026-12-24T09:35:55.543113Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-24/b44b53ed-8087-4475-a26b-35c26684760d.mp4",
+      "caption": "Full Ride, in oil, glass, thread, clay, paper and light\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_30.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.448,
-        "anchor_y": 0.615,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.681,
+        "anchor_y": 0.63,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -26,142 +26,22 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Fixation is on EDUCATION, our album about college at NYU 🎧",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8dfb5fc3-ea63-416f-ae36-21c96ca7338c",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T18:20:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "one song from EDUCATION, fifteen seconds at a time\nFixation – Close Quarters · EDUCATION out now #newmusic #lyricvideo #y2k #indiemusic #psychedelichiphop\n\n🎧 Fixation — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d4a86c88-3783-4848-88cb-97bed44803d8",
-      "scheduled_for": "2026-12-23T18:20:00-05:00",
-      "rendered_at": "2026-12-23T09:35:02.595182Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-23/d4a86c88-3783-4848-88cb-97bed44803d8.mp4",
-      "caption": "read the lyrics. now look at my hair\nHair of the Dog – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.742,
-        "anchor_y": 0.662,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "full_ride",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Hair of the Dog, one of the 15 songs on EDUCATION",
+      "first_comment": "🎧 Full Ride, one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style gags is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "read the lyrics. now look at my hair\nHair of the Dog – Close Quarters · EDUCATION out now #newmusic #lyricvideo #animation #psychedelichiphop #indiemusic\n\n🎧 Hair of the Dog — Close Quarters · EDUCATION"
+        "instagram": "Full Ride, in oil, glass, thread, clay, paper and light\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9a4858a1-740d-4aa3-9b55-327b99d4ce1d",
-      "scheduled_for": "2026-12-24T18:20:00-05:00",
-      "rendered_at": "2026-12-23T09:35:02.595182Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-23/9a4858a1-740d-4aa3-9b55-327b99d4ce1d.mp4",
-      "caption": "Notta Problem, but you can see the rhyme scheme\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #rhymescheme #songwriting #lyrics",
-      "title": null,
-      "parts": {
-        "hook": "hook_36.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.262,
-        "anchor_y": 0.415,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Notta Problem is on EDUCATION, our album about college at NYU 🎧",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style rhymes is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {
-        "instagram": "Notta Problem, but you can see the rhyme scheme\nNotta Problem – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #rhymescheme #songwriting #lyrics\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "cancelled",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
