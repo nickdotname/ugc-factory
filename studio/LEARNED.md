@@ -8166,7 +8166,7 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - classic: weight 0.95 — 11 posts, 222 views, 3.4s watched, 16 shares+saves per 1,000 views
 
 **knob:scene**
-- station: weight 1.16 — 5 posts, 1332 views, 5.1s watched, 27 shares+saves per 1,000 views
+- station: weight 1.15 — 5 posts, 1332 views, 5.1s watched, 27 shares+saves per 1,000 views
 - spill: weight 1.13 — 3 posts, 1874 views, 6.6s watched, 5 shares+saves per 1,000 views
 - tunnel: weight 1.12 — 5 posts, 1347 views, 4.4s watched, 7 shares+saves per 1,000 views
 - wave: weight 1.07 — 4 posts, 639 views, 3.9s watched, 14 shares+saves per 1,000 views
@@ -22638,7 +22638,7 @@ No posts with numbers yet.
 - classic: weight 0.95 — 11 posts, 222 views, 3.4s watched, 16 shares+saves per 1,000 views
 
 **knob:scene**
-- station: weight 1.16 — 5 posts, 1332 views, 5.1s watched, 27 shares+saves per 1,000 views
+- station: weight 1.15 — 5 posts, 1332 views, 5.1s watched, 27 shares+saves per 1,000 views
 - spill: weight 1.13 — 3 posts, 1874 views, 6.6s watched, 5 shares+saves per 1,000 views
 - tunnel: weight 1.12 — 5 posts, 1347 views, 4.4s watched, 7 shares+saves per 1,000 views
 - wave: weight 1.07 — 4 posts, 639 views, 3.9s watched, 14 shares+saves per 1,000 views
@@ -22794,7 +22794,7 @@ No posts with numbers yet.
 - classic: weight 0.95 — 11 posts, 222 views, 3.4s watched, 16 shares+saves per 1,000 views
 
 **knob:scene**
-- station: weight 1.16 — 5 posts, 1332 views, 5.1s watched, 27 shares+saves per 1,000 views
+- station: weight 1.15 — 5 posts, 1332 views, 5.1s watched, 27 shares+saves per 1,000 views
 - spill: weight 1.13 — 3 posts, 1874 views, 6.6s watched, 5 shares+saves per 1,000 views
 - tunnel: weight 1.12 — 5 posts, 1347 views, 4.4s watched, 7 shares+saves per 1,000 views
 - wave: weight 1.07 — 4 posts, 639 views, 3.9s watched, 14 shares+saves per 1,000 views
@@ -34244,7 +34244,7 @@ No posts with numbers yet.
 - your eyes judge colour by its neighbours: weight 1.12 — 3 posts, 1572 views, 9.6s watched, 1 shares+saves per 1,000 views
 - the colour around a thing changes the colour you see. not the colour i: weight 1.06 — 6 posts, 1683 views, 8.6s watched, 1 shares+saves per 1,000 views
 - take the surroundings away and only one colour is left: weight 1.06 — 4 posts, 962 views, 8.9s watched, 1 shares+saves per 1,000 views
-- cells in your eyes get used to what they see, and for a moment everyth: weight 1.04 — 5 posts, 1520 views, 10.6s watched, 1 shares+saves per 1,000 views
+- cells in your eyes get used to what they see, and for a moment everyth: weight 1.03 — 5 posts, 1520 views, 10.6s watched, 1 shares+saves per 1,000 views
 - the codes are read off this video's own pixels: weight 1.02 — 5 posts, 1530 views, 8.1s watched, 0 shares+saves per 1,000 views
 - hold your eyes still long enough and the picture changes without chang: weight 1.02 — 4 posts, 1538 views, 9.7s watched, 1 shares+saves per 1,000 views
 - your eyes get tired of what they're looking at and, for a few seconds,: weight 1.01 — 5 posts, 193 views, 8.5s watched, 1 shares+saves per 1,000 views
@@ -34387,7 +34387,7 @@ No posts with numbers yet.
 - your eyes judge colour by its neighbours: weight 1.12 — 3 posts, 1572 views, 9.6s watched, 1 shares+saves per 1,000 views
 - the colour around a thing changes the colour you see. not the colour i: weight 1.06 — 6 posts, 1683 views, 8.6s watched, 1 shares+saves per 1,000 views
 - take the surroundings away and only one colour is left: weight 1.06 — 4 posts, 962 views, 8.9s watched, 1 shares+saves per 1,000 views
-- cells in your eyes get used to what they see, and for a moment everyth: weight 1.04 — 5 posts, 1520 views, 10.6s watched, 1 shares+saves per 1,000 views
+- cells in your eyes get used to what they see, and for a moment everyth: weight 1.03 — 5 posts, 1520 views, 10.6s watched, 1 shares+saves per 1,000 views
 - the codes are read off this video's own pixels: weight 1.02 — 5 posts, 1530 views, 8.1s watched, 0 shares+saves per 1,000 views
 - hold your eyes still long enough and the picture changes without chang: weight 1.02 — 4 posts, 1538 views, 9.7s watched, 1 shares+saves per 1,000 views
 - your eyes get tired of what they're looking at and, for a few seconds,: weight 1.01 — 5 posts, 193 views, 8.5s watched, 1 shares+saves per 1,000 views
@@ -34530,7 +34530,7 @@ No posts with numbers yet.
 - your eyes judge colour by its neighbours: weight 1.12 — 3 posts, 1572 views, 9.6s watched, 1 shares+saves per 1,000 views
 - the colour around a thing changes the colour you see. not the colour i: weight 1.06 — 6 posts, 1683 views, 8.6s watched, 1 shares+saves per 1,000 views
 - take the surroundings away and only one colour is left: weight 1.06 — 4 posts, 962 views, 8.9s watched, 1 shares+saves per 1,000 views
-- cells in your eyes get used to what they see, and for a moment everyth: weight 1.04 — 5 posts, 1520 views, 10.6s watched, 1 shares+saves per 1,000 views
+- cells in your eyes get used to what they see, and for a moment everyth: weight 1.03 — 5 posts, 1520 views, 10.6s watched, 1 shares+saves per 1,000 views
 - the codes are read off this video's own pixels: weight 1.02 — 5 posts, 1530 views, 8.1s watched, 0 shares+saves per 1,000 views
 - hold your eyes still long enough and the picture changes without chang: weight 1.02 — 4 posts, 1538 views, 9.7s watched, 1 shares+saves per 1,000 views
 - your eyes get tired of what they're looking at and, for a few seconds,: weight 1.01 — 5 posts, 193 views, 8.5s watched, 1 shares+saves per 1,000 views
