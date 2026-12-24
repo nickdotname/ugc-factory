@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:33:59.453087Z",
+  "generated_at": "2026-12-24T11:32:55.725666Z",
   "items": [
     {
       "id": "0bd94d83-3478-4f57-8b96-a12aafd43c45",
@@ -239,6 +239,96 @@
       "posts": [],
       "captions": {
         "instagram": "only move when your side is lit. the sound decides who goes\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "61a972ea-d9bc-4c76-8541-d7fd9d1b3f04",
+      "scheduled_for": "2026-12-25T12:30:00-05:00",
+      "rendered_at": "2026-12-24T11:32:55.725666Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-24/61a972ea-d9bc-4c76-8541-d7fd9d1b3f04.mp4",
+      "caption": "you never get to hear a song this way: Myth of Sisyphus, one instrument at a time\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.393,
+        "anchor_y": 0.305,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 8500,
+      "posts": [],
+      "captions": {
+        "instagram": "you never get to hear a song this way: Myth of Sisyphus, one instrument at a time\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7d62ea4e-579b-4a4b-9204-70001c37e6c9",
+      "scheduled_for": "2026-12-25T16:10:00-05:00",
+      "rendered_at": "2026-12-24T11:32:55.725666Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-24/7d62ea4e-579b-4a4b-9204-70001c37e6c9.mp4",
+      "caption": "two halves, one song, and one that never stops\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.275,
+        "anchor_y": 0.332,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Talk – @close__quarters. one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 13000,
+      "posts": [],
+      "captions": {
+        "instagram": "two halves, one song, and one that never stops\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",
