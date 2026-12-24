@@ -87,7 +87,7 @@ def phrase_rows(W, end):
     rows[-1]['t1'] = round(end, 3); return rows
 
 
-PARTS = 4
+PARTS = int(os.environ.get('CQ_PARTS', 4))      # more, smaller parts need less room: a frame waiting to be encoded is about 8 MB on disk
 
 
 def draw_part(sp, k, tmp):
