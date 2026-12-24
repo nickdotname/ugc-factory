@@ -69,6 +69,7 @@ LOOK = {
     'satisfy':  dict(line=True, size=30, cy=1476),
     'sandart':  dict(line=True, size=30, cy=1476),                      # under chladni's note line (y 1418)
     'soapfilm': dict(line=True, size=30, cy=1476),
+    'oddone':   dict(line=True, size=30, cy=452),                       # 2026-12-23: the default sat on row 9 of its grid; this is the tag's row, over the grid
     'cane':     dict(line=True, size=30, cy=1476),
     'hollow':   dict(line=True, size=30, cy=1476),
     'reveal':   dict(line=True, size=30, cy=1470),

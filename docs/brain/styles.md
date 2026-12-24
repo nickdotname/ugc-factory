@@ -36,7 +36,7 @@ cutout, mv: the band's own accounts). Not checked on a frame (footage or data no
 rocket, retro, toon, zoom, vintage, nyc, earth; they use their own credit's spot. `CQ_KNOBS='{"credit":"end"}'`
 forces one.
 
-**Song card (`songcard` knob, 2026-12-23, `studio/songcard.py`; OFF).** A small dark card over the last ~2.5 s while the picture keeps
+**Song card (`songcard` knob, 2026-12-23, `studio/songcard.py`; live).** A small dark card over the last ~2.5 s while the picture keeps
 moving: a drawn EDUCATION cover (the real one is a photograph of the band, never on a niche page), the song, Close Quarters, "out now on
 Spotify + Apple Music". Burned in after the render, so any renderer can have it, but only a style with a checked place in `SPOTS` does: satisfy,
 sandart, turing, wash, rink, oddone, illusion (cloud, shadow, ames, and only where the shape does not reach down to the card: measured per video), hollow, turbine, tinycode, bauhaus. It stands on the style's own small credit

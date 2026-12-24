@@ -18,8 +18,8 @@ first_fill_cap: 16
 own_runner: [lowpoly_stories, nick_studio, nyc_daily, physics_sims, psy_station, nostalgia, algo_races, retro_arcade, earth_data]   # the last two 2026-12-22: claw, under and people
 # The song card (studio/songcard.py, 2026-12-23): a small card with a drawn cover, the song, the band and "out now on Spotify + Apple Music"
 # over the last ~2.5 s, on `share` of the listed pages' posts, recorded as the knob `songcard` (on | off) so learn.py can compare.
-# OFF until Dylan has seen the samples: `live: true` turns it on, and nothing else has to change.
-songcard: {live: false, share: 0.3333, campaigns: [petri_dish, pixel_tests, illusions, tiny_code]}
+# live 2026-12-23 (Dylan saw the samples: "Yeah sure"); `live: false` turns it off, and nothing else has to change.
+songcard: {live: true, share: 0.3333, campaigns: [petri_dish, pixel_tests, illusions, tiny_code]}
 targets:
   - campaign: retro_arcade     # studio/arcade3d_video.py: every video another 3D game of 1995-2006 that never existed (pause, kart, snow, farm, fish),
     style: arcade3d            # our own worlds on our own console kit (studio/animkit/skills/worlds). 2026-12-23: the car chase and the kitchen fire are gone

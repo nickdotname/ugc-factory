@@ -10,9 +10,10 @@ CFG = yaml.safe_load(open(os.path.join(REPO, 'studio', 'nightly.yaml'), encoding
 LIVE = dict(CFG, songcard=dict(CFG['songcard'], live=True))
 
 
-def test_off_until_the_one_setting_says_so():
-    assert CFG['songcard']['live'] is False
-    assert S.env(CFG, 'petri_dish', 'satisfy') == {} and S.env({}, 'petri_dish', 'satisfy') == {}
+def test_the_one_setting_turns_it_off():
+    assert CFG['songcard']['live'] is True       # 2026-12-23, Dylan
+    off = dict(CFG, songcard=dict(CFG['songcard'], live=False))
+    assert S.env(off, 'petri_dish', 'satisfy') == {} and S.env({}, 'petri_dish', 'satisfy') == {}
     assert S.pick({}, 'satisfy', 7) is None
     assert S.finish('/nowhere.mp4', '', 'satisfy', None, ()) is False
 
