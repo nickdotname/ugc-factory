@@ -3691,6 +3691,77 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_memory_327849.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "memory",
+   "seed": 327849,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.56,
+    "t1": 108.96000000000001,
+    "trial": true
+   },
+   "knobs": {
+    "script": "project",
+    "format": "nap",
+    "credit": "none",
+    "duo": "elf",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_memory_438335.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "memory",
+   "seed": 438335,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.14,
+    "t1": 78.53999999999999
+   },
+   "knobs": {
+    "script": "sleepover",
+    "format": "nap",
+    "credit": "none",
+    "duo": "elf",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "menu": {
@@ -4102,7 +4173,7 @@
   },
   "memory": {
    "format": [
-    "dayarc"
+    "nap"
    ],
    "script": [
     "3A",
