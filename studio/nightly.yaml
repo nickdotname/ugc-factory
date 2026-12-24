@@ -829,7 +829,7 @@ targets:
     # 2026-12-06 review: jelly (n=6, median 179) and goldfish (n=4, 170, already retired by learn.py) join them; subway 612,
     # court 549, galaxy 479, bridge 308 carry the account, hoops stays.
     retire: {scene: [aurora, daisies, planet, wild, boulder, jelly, goldfish], cut: [short], palette: [mono], ramp: [texture]}   # mono: jelly as a grey statue (144). texture: 2026-12-18 experiments, ascii losing (213 vs cover_ascii 398, 0.54x, n=77); ramp texture n=9 median 155 against classic 208
-    per_night: 0               # 2026-12-20 Muse builder: 209 median (n=15 since 12-10) against cover_ascii 366 (n=32): its last slot to cover_ascii. 1 from 2026-12-14 audit: cover_ascii median 450 (tunnel 1,767, saturn 1,417) against 226-432 for these; 2 until 12-14, 5 until 2026-12-08, 3 until 12-09
+    per_night: 1               # 2026-12-20 Muse builder: 209 median (n=15 since 12-10) against cover_ascii 366 (n=32): its last slot to cover_ascii. 1 from 2026-12-14 audit: cover_ascii median 450 (tunnel 1,767, saturn 1,417) against 226-432 for these; 2 until 12-14, 5 until 2026-12-08, 3 until 12-09
     join: 30
   - campaign: ascii_art     # ascii.terminal.dreams, 2026-12-08: lit 3D scenes in 120 x 60 letters with their code (studio/cover_ascii_video.py)
     style: cover_ascii      # the format of the reference pages (docs/brain/research/ascii.md, third pass); campaigns/ascii_art style_quota
@@ -852,7 +852,7 @@ targets:
     # `retire` here and give it a weight in studio/cover_video.py PIECES in the two weeks before the month begins, and put it back after.
     # narcissus is on for December (Dylan 2026-12-22: "They're good to be posted"); on 12-31 it goes back in and snowdrop comes out.
     retire: {scene: [record, earthrise, dragon, nighttrain, snowdrop, violet, daffodil]}
-    per_night: 10              # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
+    per_night: 3               # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -966,7 +966,7 @@ targets:
     trial: {program: [julia, voronoi, kaleido, flow, sort, heart]}
     # nightly.py window_of now caps the no-repeat window at live programs - per_night, so several a night
     # no longer collapses to one (the reason this was 2).
-    per_night: 8               # 2026-12-19 experiments: winning (1,040 vs 575, 1.81x, n=86) and the page's retired pick-a-side slot was unfilled (9 a day, 8 rendered): +1. 7 from 2026-12-15: 5 + the trial lane's 2. 5 from 2026-12-06 (account median ~1,480): 2 until 12-06, 3 until 2026-11-28, 5 until 2026-11-26
+    per_night: 5               # 2026-12-19 experiments: winning (1,040 vs 575, 1.81x, n=86) and the page's retired pick-a-side slot was unfilled (9 a day, 8 rendered): +1. 7 from 2026-12-15: 5 + the trial lane's 2. 5 from 2026-12-06 (account median ~1,480): 2 until 12-06, 3 until 2026-11-28, 5 until 2026-11-26
     join: 30
   - campaign: ascii_cinema  # ascii.cinema.tty until 2026-12-07: bright public-domain footage as coloured ASCII in a terminal (studio/cinema_video.py)
     style: cinema
