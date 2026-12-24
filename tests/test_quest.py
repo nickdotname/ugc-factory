@@ -5,6 +5,7 @@ import pytest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "studio"))
+np = pytest.importorskip("numpy"); pytest.importorskip("soundfile")      # the light test job has neither: studio-tests runs these
 import cast, quest_video as Q, sfx  # noqa: E402,E401
 from quest import episodes as EP  # noqa: E402
 
@@ -41,7 +42,7 @@ def test_the_pictures_are_there(day):
 
 @pytest.mark.parametrize("day", [d for d in EP.E if os.path.exists(os.path.join(ROOT, "studio/quest/voice/day%d/read.json" % d))])
 def test_the_reading_is_todays_words_and_fits(day):
-    np = pytest.importorskip("numpy"); vdir = os.path.join(ROOT, "studio/quest/voice/day%d" % day); V = json.loads(read(vdir, "read.json"))
+    vdir = os.path.join(ROOT, "studio/quest/voice/day%d" % day); V = json.loads(read(vdir, "read.json"))
     assert [v["lines"] for v in V] == Q.script(day)
     line = next(p[1] for p in EP.E[day]["script"] if p[0] == "song"); m = next(m for m in json.loads(read(ROOT, "studio/punchlines.json"))["moments"] if m["id"] == line)
     m = dict(m, words=[(w.strip(".,"), m["hit"] + .2 * i) for i, w in enumerate(m["line"].split())])
