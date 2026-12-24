@@ -29,8 +29,8 @@ def rails(K, bed=None, sleeper=hexc('6e4a32')):
 
 
 def scatter(r, n, z0, z1, gap=2.6):
-    """Places away from the rails, more of them near."""
-    for _ in range(n): s = -1 if r.random() < .78 else 1; yield r.uniform(0, PERIOD), s * (gap + (abs(z0 if s < 0 else z1) - gap) * r.random() ** 1.6)
+    """Places away from the rails, more of them near. Tall things (gap over 3) stand behind them only: the camera is in front."""
+    for _ in range(n): s = -1 if gap > 3 or r.random() < .78 else 1; yield r.uniform(0, PERIOD), s * (gap + (abs(z0 if s < 0 else z1) - gap) * r.random() ** 1.6)
 beats = lambda: np.arange(0, PERIOD, BEAT)
 
 
@@ -109,21 +109,21 @@ def shroom(seed):
 
 
 def clouds(seed):
-    r = np.random.default_rng(seed); N = noise(seed, 6); K = Kit(); viaduct(K, hexc('e8d4e6'), 14); rails(K, None, hexc('b08ab0'))
-    ground(K, lambda x, z: -6.2 + 1.8 * N(x, z * .8) + smooth(20, 120, -z) * 4, lambda x, y, z: mix(hexc('f7c4d8'), hexc('fff4ee'), np.clip((y + 7.4) / 3.2, 0, 1)), z0=-200, z1=60, kind=0, step=1.)
-    for k in range(190): x, z = r.uniform(0, PERIOD), -r.uniform(3.5, 90) if r.random() < .85 else r.uniform(4, 20); q = r.uniform(.9, 2.6) * (1 + abs(z) / 60); K.add('blob', T(x, -6.0 + r.uniform(-.6, 1.1) * q, z) @ Sc(q * 1.35, q * .85, q), mix(hexc('ffd4de'), hexc('fffaf4'), r.random()).ravel(), rough=1.)
+    r = np.random.default_rng(seed); N = noise(seed, 6); K = Kit(); viaduct(K, hexc('b48ac0'), 14); rails(K, None, hexc('b08ab0'))
+    ground(K, lambda x, z: -6.2 + 1.8 * N(x, z * .8) + smooth(20, 120, -z) * 4, lambda x, y, z: mix(hexc('f7c4d8'), hexc('f0d4d0'), np.clip((y + 7.4) / 3.2, 0, 1)), z0=-200, z1=60, kind=0, step=1.)
+    for k in range(190): x, z = r.uniform(0, PERIOD), -r.uniform(3.5, 90); q = r.uniform(.9, 2.6) * (1 + abs(z) / 60); K.add('blob', T(x, -6.0 + r.uniform(-.6, 1.1) * q, z) @ Sc(q * 1.35, q * .85, q), mix(hexc('ffd4de'), hexc('f4dcd6'), r.random()).ravel(), rough=1.)
     for x in beats(): K.add('ring', T(x, .9, 0) @ Ry(math.pi / 2) @ Sc(2.25, 2.25, 1.2), hexc('ffd98a') if (x / 4) % 4 else hexc('ff8ab0'), emit=.5, rough=.3)
     for k in range(9):      # balloons
         x, y, z = r.uniform(0, PERIOD), r.uniform(1, 13), -r.uniform(12, 50); q = r.uniform(1.0, 2.2); c = [hexc('ff6a5a'), hexc('ffd24a'), hexc('4ab0e8')][k % 3]
         for j in range(8): a = j * math.pi / 4; K.add('blob', T(x + .30 * q * math.cos(a), y, z + .30 * q * math.sin(a)) @ Sc(.86 * q, 1.12 * q, .86 * q), c if j % 2 else hexc('fff2dc'))
         K.add('box', T(x, y - 1.9 * q, z) @ Sc(.5 * q, .4 * q, .5 * q), hexc('9a6a40')); [K.add('rod', rod((x + a * q, y - 1.75 * q, z), (x + a * 2.2 * q, y - .7 * q, z), .02), hexc('6a4a34')) for a in (-.22, .22)]
-    sky = dict(top=hexc('5a6ad0'), hor=hexc('ffc4c0'), low=hexc('ffc4c0'), sun=(.35, .16, -1), suncol=np.array(hexc('ffe0b0')) * 1.5, sunr=.09, cloud=.5, stars=.25, key=np.array(hexc('ffdcc0')) * 2.7, key_dir=(.55, .55, .55), amb=np.array(hexc('b8b0f4')) * .95, amb2=np.array(hexc('ffc0c8')) * .6, fog=.00010, expo=.90); return sky, K
+    sky = dict(top=hexc('5a6ad0'), hor=hexc('ffc4c0'), low=hexc('ffc4c0'), sun=(.35, .16, -1), suncol=np.array(hexc('ffe0b0')) * 1.5, sunr=.09, cloud=.5, stars=.25, key=np.array(hexc('ffdcc0')) * 1.9, key_dir=(.55, .55, .55), amb=np.array(hexc('b8b0f4')) * .95, amb2=np.array(hexc('ffc0c8')) * .6, fog=.00010, expo=.72); return sky, K
 
 
 def city(seed):
     r = np.random.default_rng(seed); K = Kit(); viaduct(K, hexc('4a4e66'), 9); rails(K, None, hexc('3c3a4a')); ground(K, lambda x, z: np.full_like(x, -9.), lambda x, y, z: np.broadcast_to(hexc('1a2036'), x.shape + (3,)), kind=2, step=8)
     for k in range(60):
-        x, z = r.uniform(0, PERIOD), -r.uniform(7, 70) if k % 7 else r.uniform(11, 18); w, d = r.uniform(2.2, 4.6), r.uniform(2.5, 4); H = r.uniform(8, 17) + abs(z) * .28 if z < 0 else 7; c = [hexc('3a3f6a'), hexc('5a3a5e'), hexc('2c4a66'), hexc('70444a')][k % 4]; K.add('slab', T(x, -9 + H / 2, z) @ Sc(w, H, d), c); warm = [hexc('ffc46a'), hexc('ffe2a8'), hexc('8ad8ff'), hexc('ff9a6a')]
+        x, z = r.uniform(0, PERIOD), -r.uniform(7, 70); w, d = r.uniform(2.2, 4.6), r.uniform(2.5, 4); H = r.uniform(8, 17) + abs(z) * .28 ; c = [hexc('3a3f6a'), hexc('5a3a5e'), hexc('2c4a66'), hexc('70444a')][k % 4]; K.add('slab', T(x, -9 + H / 2, z) @ Sc(w, H, d), c); warm = [hexc('ffc46a'), hexc('ffe2a8'), hexc('8ad8ff'), hexc('ff9a6a')]
         for i in range(int(w / .62)):
             for j in range(int(H / .95)):
                 if r.random() < .46: K.add('flat', T(x - w / 2 + .42 + .62 * i, -9 + .8 + .95 * j, z + d / 2 + .02) @ Sc(.32, .50, 1), warm[int(r.choice(4, p=[.5, .3, .1, .1]))], emit=r.uniform(1., 3.4))
@@ -138,8 +138,8 @@ def blossom(seed):
     r = np.random.default_rng(seed); N, M_ = noise(seed), noise(seed + 1, 6); K = Kit(); h = lambda x, z: -.2 + smooth(1.6, 8, np.abs(z)) * (.5 * N(x, z) + .3) + smooth(8, 50, -z) * (3 + 3 * M_(x, z * .6)) + smooth(50, 112, -z) * (10 + 10 * N(x, z * .4)); ground(K, h, lambda x, y, z: mix(mix(hexc('8cc46a'), hexc('f2a8c0'), np.clip(.5 + 1.1 * M_(x, z), 0, 1)), hexc('8ab0d8'), smooth(50, 112, -z) * .8)); rails(K, hexc('b0a4a4'))
     def tree(x, z, q):
         y = float(h(x, z)) - .1; b = hexc('5a3a38'); p = v3(x, y, z); K.add('rod', rod(p, p + v3(.12, 1.5, 0) * q, .17 * q), b)
-        for j in range(4): a = j * 1.7 + x; e = p + v3(.12 + .9 * math.cos(a), 2.25 + .2 * (j % 2), .8 * math.sin(a)) * q; K.add('rod', rod(p + v3(.1, 1.3, 0) * q, e, .08 * q), b); [K.add('blob', T(e + r.normal(0, .34, 3) * q) @ Sc(r.uniform(.42, .72) * q), [hexc('ff9ec0'), hexc('ffc4d6'), hexc('ff82ac'), hexc('ffe4ec')][int(r.integers(4))], rough=1., emit=.06) for _ in range(4)]
+        for j in range(4): a = j * 1.7 + x; e = p + v3(.12 + .9 * math.cos(a), 2.25 + .2 * (j % 2), .8 * math.sin(a)) * q; K.add('rod', rod(p + v3(.1, 1.3, 0) * q, e, .08 * q), b); [K.add('blob', T(e + r.normal(0, .34, 3) * q) @ Sc(r.uniform(.42, .72) * q), [hexc('ff9ec0'), hexc('ff9abc'), hexc('ff82ac'), hexc('ffb0c8')][int(r.integers(4))], rough=1., emit=.06) for _ in range(4)]
     for x in beats(): tree(x + 2, -2.9, 1.0); c = hexc('d8402e'); [K.add('post', T(x, -.3, z) @ Sc(.11, 3.5, .11), c) for z in (-1.5, 1.5)]; K.add('box', T(x, 3.15, 0) @ Sc(.18, .20, 4.2), c); K.add('box', T(x, 2.72, 0) @ Sc(.12, .13, 3.3), c)
     for x, z in scatter(r, 60, -55, 13, 5.): tree(x, z, r.uniform(.9, 1.7))
-    sky = dict(top=hexc('5ab8e8'), hor=hexc('ffe0e0'), low=hexc('ffe0e0'), sun=(-.4, .4, -1), suncol=np.array(hexc('fff0d8')) * 1.3, sunr=.045, cloud=.8, key=np.array(hexc('fff0dc')) * 3.0, key_dir=(-.5, .7, .55), amb=np.array(hexc('c0d4ff')) * .95, amb2=np.array(hexc('f0b0c0')) * .5, fog=.00016, expo=.88); return sky, K
+    sky = dict(top=hexc('5ab8e8'), hor=hexc('ffe0e0'), low=hexc('ffe0e0'), sun=(-.4, .4, -1), suncol=np.array(hexc('fff0d8')) * 1.3, sunr=.045, cloud=.8, key=np.array(hexc('fff0dc')) * 2.1, key_dir=(-.5, .7, .55), amb=np.array(hexc('c0d4ff')) * .95, amb2=np.array(hexc('f0b0c0')) * .5, fog=.00016, expo=.80); return sky, K
 LANDS = dict(meadow=meadow, sea=sea, pines=pines, mesa=mesa, shroom=shroom, clouds=clouds, city=city, blossom=blossom)

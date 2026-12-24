@@ -49,7 +49,7 @@ def find(song_dir, song, t0):
     return None if best is None else best[1]
 
 
-def make(parts, beats, clock, only=None, tail=True):
+def make(parts, beats, clock, cuts, only=None, harmony=True):
     """The sound, DUR seconds, and the hits in it [(time, copy, beat, gain)]. parts: Drums, Bass, Other over the stretch, beats its beats."""
     import breakdown_video as BV
     n = int(round(DUR * SR)); pad = SR; out = np.zeros((n + 2 * pad, 2)); H = hits(parts['Drums'], beats[:LOOP + 1], LOOP); log = []; bass = parts['Bass']; bass = bass * .8 + 2.0 * BV.overtones(bass.astype(np.float32)); oth = parts['Other']; spb = float(np.mean(np.diff(beats)))
@@ -57,9 +57,8 @@ def make(parts, beats, clock, only=None, tail=True):
     dg = 1 / (np.sqrt((SND.band(parts['Drums'], 'band', [200, 8000]) ** 2).mean()) + 1e-9); bass, oth = N(bass) * .55, N(oth) * .60; nb = (len(beats) - 1) // 4
     B = [stab(bass, beats[4 * j], min(.42, 1.0 * spb)) for j in range(nb)]; C = [stab(oth, beats[4 * j], min(.55, 1.4 * spb)) for j in range(nb)]
     hp = sg.butter(2, 180, 'high', fs=SR, output='sos'); Hh = [(q, sg.sosfilt(hp, s, axis=0)) for q, s in H]
-    span = DUR / 10                                                                         # the harmony moves on every two seconds, by the video's clock, so it comes round with it
     def put(t, s, g, room):
-        i = int(round(t * SR)); m = int(min(len(s), max(.03, room) * SR)); s = s[:m] * g
+        i = int(round((t - .006) * SR)); m = int(min(len(s), max(.03, room) * SR)); s = s[:m] * g
         if m < 40: return
         f = min(m // 2, 400); s = s.copy(); s[-f:] *= np.linspace(1, 0, f)[:, None]
         for off in (-n, 0, n):                                                             # what rings over the end comes in at the start: the seam is only a moment like any other
@@ -77,11 +76,19 @@ def make(parts, beats, clock, only=None, tail=True):
             for q in range(LOOP):
                 ph = L * LOOP + q
                 if not p0 - 1e-9 <= ph < p1 - 1e-9: continue
-                t = float(clock.when(k, ph)); b = float(clock.bpm(k, t)); g = float(gain(b)); j = int(t / span) % nb
-                if g < .02: continue
+                t = float(clock.when(k, ph)); b = float(clock.bpm(k, t)); g = float(gain(b)); j = sum(t >= c - 1e-6 for c in cuts) % len(cuts) % nb                  # the harmony moves on at every cut of the picture, so it comes round with the video
+                if g < .02 or not harmony: continue
                 put(t, B[j], g * (.9 if q % 2 == 0 else .6), .9 * 60 / b)
                 if q % 2: put(t, C[j], g, .9 * 60 / b)
     return out[pad:pad + n], sorted(log)
+
+
+def cuts(clock):
+    """Where the picture changes: on a beat of the copy being followed, about every two seconds, and where the ear hands over from one copy to the next."""
+    out = []
+    for t in (1.9, 4.2, 6.2, 8.2, 10.1, 12.1, 14.2, 16.2, 18.1):
+        k = clock.lead(min(t + .3, DUR)); out.append(float(clock.when(k, round(float(clock.phase(k, t))))))
+    return out
 
 
 def tempo_of(y, t, w=1.6):

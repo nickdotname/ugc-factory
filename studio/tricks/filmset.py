@@ -46,7 +46,7 @@ MESH = dict(S.meshes(), blob=S.lathe([(math.sin(a), -math.cos(a)) for a in np.li
             shell=S.lathe([(math.cos(a) * (1 + .05 * (i == 1)), math.sin(a) * .78) for i, a in enumerate(np.linspace(0, math.pi / 2, 10))], 24), cap=S.lathe([(.16, -.02), (.92, -.10), (1.0, .02), (.94, .26), (.72, .50), (.40, .66), (0, .72)], 26))
 
 SKYF = """
-uniform vec3 uTop,uHor,uLow,uSunDir,uSunCol; uniform float uStars,uSunR,uTime,uCloud,uAur,uAurE[12]; uniform vec3 uAurC[12]; uniform int uAurN;
+uniform vec3 uTop,uHor,uLow,uSunDir,uSunCol; uniform float uAurW,uStars,uSunR,uTime,uCloud,uAur,uAurE[12]; uniform vec3 uAurC[12]; uniform int uAurN;
 float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
 float fb(vec2 p){ return vn(p)*.5+vn(p*2.1+3.)*.27+vn(p*4.3+7.)*.15+vn(p*8.7)*.08; }
@@ -57,7 +57,7 @@ SKY = "#version 330\nin vec2 uv; out vec4 o; uniform mat4 uInv; uniform vec3 uEy
 void main(){ vec4 q=uInv*vec4(uv*2.-1.,1.,1.); vec3 d=normalize(q.xyz/q.w-uEye); vec3 c=air(d); float ang=acos(clamp(dot(d,uSunDir),-1.,1.)); c=mix(c,uSunCol*2.2,1.-smoothstep(uSunR-.004,uSunR+.004,ang));
  if(uCloud>.01&&d.y>-.02){ vec2 p=vec2(atan(d.x,-d.z)*2.2,d.y*7.)+vec2(uTime*.01,0.); float n=fb(p*vec2(1.,1.)+fb(p*1.7)*.8); float m=smoothstep(.47,.72,n)*smoothstep(-.02,.05,d.y)*exp(-d.y*1.3); float l=fb(p+vec2(-.10,.16)*sign(1.)); c=mix(c,mix(uHor*.95,uSunCol*.55+uHor*.6,clamp((n-l)*3.+.5,0.,1.)),m*uCloud); }
  if(uStars>.01&&d.y>0.){ for(int k=0;k<2;k++){ float z=k==0?30.:62.; vec2 p=vec2(atan(d.x,-d.z)*cos(d.y),d.y)*z; vec2 i=floor(p),f=fract(p)-.5; float r=h21(i+float(k)*17.); vec2 off=(vec2(h21(i+7.),h21(i+13.))-.5)*.7; c+=uStars*step(k==0?.80:.70,r)*smoothstep(.10,.0,length(f-off))*(k==0?1.5:.6)*mix(vec3(.65,.8,1.),vec3(1.,.86,.66),h21(i+3.)); } }
- if(uAur>.01&&d.y>0.){ float a=atan(d.x,-d.z); vec3 s=vec3(0.); for(int k=0;k<uAurN;k++){ float u=(float(k)+.5)/float(uAurN); float x=(u-.5)*1.02+.050*sin(d.y*5.+u*9.+uTime*.5)+.018*sin(d.y*17.-uTime*1.1+u*30.); float w=.040+.012*sin(uTime*.7+u*20.); float e=uAurE[k]; float foot=.30+.05*sin(u*7.+1.); float hgt=d.y-foot; float v=smoothstep(-.012,.035,hgt)*exp(-max(hgt,0.)*(5.6-4.4*e)); float g=exp(-pow((a-x)/w,2.)); float ray=.62+.38*vn(vec2((a-x)*150.+u*40.,uTime*1.2+d.y*1.5)); s+=uAurC[k]*(g*v*ray*(.10+3.4*e)+exp(-pow((a-x)/(w*3.6),2.))*v*(.03+.40*e)); } c+=s*uAur; }
+ if(uAur>.01&&d.y>0.){ float a=atan(d.x,-d.z); vec3 s=vec3(0.); for(int k=0;k<uAurN;k++){ float u=(float(k)+.5)/float(uAurN); float x=(u-.5)*uAurW+.050*sin(d.y*5.+u*9.+uTime*.5)+.018*sin(d.y*17.-uTime*1.1+u*30.); float w=(.040+.012*sin(uTime*.7+u*20.))*uAurW; float e=uAurE[k]; float foot=.30+.05*sin(u*7.+1.); float hgt=d.y-foot; float v=smoothstep(-.012,.035,hgt)*exp(-max(hgt,0.)*(5.6-4.4*e)); float g=exp(-pow((a-x)/w,2.)); float ray=.62+.38*vn(vec2((a-x)*150.+u*40.,uTime*1.2+d.y*1.5)); s+=uAurC[k]*(g*v*ray*(.10+3.4*e)+exp(-pow((a-x)/(w*3.6),2.))*v*(.03+.40*e)); } c+=s*uAur; }
  o=vec4(c,1.); }"""
 VS = """#version 330
 in vec3 p; in vec3 n; in vec4 m0; in vec4 m1; in vec4 m2; in vec4 col; in vec4 mat;
@@ -109,7 +109,7 @@ class Stage:
         def sm(z): t = c.depth_texture((z, z)); t.compare_func = ''; t.filter = (moderngl.NEAREST, moderngl.NEAREST); return t, c.framebuffer(depth_attachment=t)
         s.sh, s.shf = sm(1536); s.ao, s.aof = sm(768)
         P = lambda v, g: c.program(vertex_shader=v, fragment_shader=g); s.p = dict(sky=P(FAR, SKY), solid=P(VS, FS % 'flat'), baked=P(VB, FS % ''), shade=P(VS, NUL), bshade=P(VB, NUL), glow=P(VS, FG), acc=P(GL.VERT, ACC), post=P(GL.VERT, S.PF), end=P(GL.VERT, END))
-        q = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4')); s.quad = {k: c.vertex_array(s.p[k], [(q, '2f', 'p')]) for k in ('sky', 'acc', 'post', 'end')}; s.mesh = {}; s.cap = 2600; s.has = set()
+        q = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4')); s.quad = {k: c.vertex_array(s.p[k], [(q, '2f', 'p')]) for k in ('sky', 'acc', 'post', 'end')}; s.mesh = {}; s.cap = 9000; s.has = set()
 
     def vao(s, prog, vb, inst, ib):
         have = set(prog); return s.c.vertex_array(prog, [(vb, ' '.join('3f' if k in have else '12x' for k in 'pn'), *[k for k in 'pn' if k in have]), (inst, ' '.join('4f' if k in have else '16x' for k in ('m0', 'm1', 'm2', 'col', 'mat')) + '/i', *[k for k in ('m0', 'm1', 'm2', 'col', 'mat') if k in have])], ib)
@@ -151,8 +151,9 @@ class Stage:
             V = np.eye(4); V[0, :3], V[1, :3], V[2, :3] = x, y, z; V[:3, 3] = -V[:3, :3] @ eye; near, far = .10, 420.; f = 1 / math.tan(math.radians(F['fov']) / 2); Pm = np.zeros((4, 4)); Pm[0, 0] = f * s.H / s.W; Pm[1, 1] = f; Pm[2, 2] = (far + near) / (near - far); Pm[2, 3] = 2 * far * near / (near - far); Pm[3, 2] = -1
             jx, jy = ((i * g) % 1 - .5) * 2 / s.W, (((i + .5) / n) - .5) * 2 / s.H; Pm[0, 2] = -du / fd * Pm[0, 0] + jx; Pm[1, 2] = -dv / fd * Pm[1, 1] + jy; VP = Pm @ V      # the lens slides, the focal plane stays
             kd = nrm(kd0 + (a0 * math.cos(a) + a1 * math.sin(a)) * r * L_('soft', .035)); el = math.asin(math.sqrt((i + .5) / n * .92 + .05)); b = 2 * math.pi * i * g + 1.; sd = v3(math.cos(el) * math.cos(b), math.sin(el), math.cos(el) * math.sin(b)); mid = F.get('mid', at); SVP = s.light(kd, mid, L_('reach', 9.)); AVP = s.light(sd, mid, L_('reach', 9.) * .8)
+            Vc = V.copy(); Vc[:3, 3] = -V[:3, :3] @ eye0; Pc = Pm.copy(); Pc[0, 2], Pc[1, 2] = jx, jy      # the sky without the lens, or every star is a ring of dots
             lights = (list(F.get('lights', []))[:6]); e = [(0., -99., 0.)] * (6 - len(lights)); el_ = list(w.get('aur', []))[:12]; ac = list(w.get('aurc', []))[:12]
-            U = dict(uVP=mat(VP), uInv=mat(np.linalg.inv(VP)), uEye=eye, uSVP=mat(SVP), uAVP=mat(AVP), uKey=w['key'], uKeyDir=kd, uSkyDir=sd, uAmbT=w['amb'], uAmbB=w['amb2'], uTop=w['top'], uHor=w['hor'], uLow=L_('low', w['hor']), uSunDir=nrm(np.asarray(w['sun'], float)), uSunCol=w['suncol'], uSunR=L_('sunr', .05), uStars=L_('stars', 0.), uCloud=L_('cloud', 0.), uTime=t, uFog=w['fog'], uFogY=L_('fogy', 0.), uSparkle=L_('sparkle', 0.), uLP=[tuple(l[0]) for l in lights] + e, uLC=[tuple(l[1]) for l in lights] + e, uLN=len(lights), uSh=3, uAo=4, uAur=1. if el_ else 0., uAurN=len(el_), uAurE=tuple(el_ + [0.] * (12 - len(el_))), uAurC=ac + [(0., 0., 0.)] * (12 - len(ac)))
+            U = dict(uVP=mat(VP), uInv=mat(np.linalg.inv(VP)), uEye=eye, uSVP=mat(SVP), uAVP=mat(AVP), uKey=w['key'], uKeyDir=kd, uSkyDir=sd, uAmbT=w['amb'], uAmbB=w['amb2'], uTop=w['top'], uHor=w['hor'], uLow=L_('low', w['hor']), uSunDir=nrm(np.asarray(w['sun'], float)), uSunCol=w['suncol'], uSunR=L_('sunr', .05), uStars=L_('stars', 0.), uCloud=L_('cloud', 0.), uTime=t, uFog=w['fog'], uFogY=L_('fogy', 0.), uSparkle=L_('sparkle', 0.), uLP=[tuple(l[0]) for l in lights] + e, uLC=[tuple(l[1]) for l in lights] + e, uLN=len(lights), uSh=3, uAo=4, uAur=L_('aurg', 1.) if el_ else 0., uAurW=L_('aurw', .74), uAurN=len(el_), uAurE=tuple(el_ + [0.] * (12 - len(el_))), uAurC=ac + [(0., 0., 0.)] * (12 - len(ac)))
             sc = F.get('scroll', 0.); offs = [(st, (((-sc) % pr if pr else 0) + (j * pr if pr else 0), 0, 0)) for st, pr in sets for j in ((-3, -2, -1, 0, 1, 2) if pr else (0,))]
             dyn, glow = F['dyn'], F.get('glow'); cnt = {}
             for name in set(dyn.a) | set(glow.a if glow else ()): A, B = dyn.a.get(name, []), glow.a.get(name, []) if glow else []; inst, _ = s.get(name); arr = np.array((B + A)[:s.cap], 'f4'); inst.orphan(); inst.write(arr.tobytes()); cnt[name] = (len(B), len(A))      # the glowing ones first
@@ -171,7 +172,7 @@ class Stage:
             for st, o in offs:
                 for e_ in st:
                     if s.seen(e_, o, VP): s.p['baked']['uOff'].value = o; e_['baked'].render()
-            c.depth_func = '<='; s.u(s.p['sky'], **U); s.sky_last()
+            c.depth_func = '<='; s.u(s.p['sky'], **dict(U, uInv=mat(np.linalg.inv(Pc @ Vc)), uEye=eye0)); s.sky_last()
             if glow and any(v[0] for v in cnt.values()):
                 c.enable(moderngl.BLEND); c.blend_func = moderngl.ONE, moderngl.ONE; s.one.depth_mask = False; s.u(s.p['glow'], uVP=mat(VP), uEye=eye, uOff=(0, 0, 0))
                 for name, (g0, _k) in cnt.items():

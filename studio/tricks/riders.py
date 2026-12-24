@@ -3,7 +3,7 @@ import math
 import numpy as np
 import filmset as G
 from filmset import T, Sc, Rx, Ry, Rz, rod, nrm, lin, hexc, v3
-SKIN, FUR, INK, CHEEK, NOSE = hexc('f6d2b4'), hexc('fbf7ee'), hexc('15151d'), hexc('ff9a86'), hexc('f7b596')
+SKIN, FUR, INK, CHEEK, NOSE = hexc('eab58e'), hexc('ece6da'), hexc('15151d'), hexc('ff9a86'), hexc('f7b596')
 WHO = dict(red=dict(hat=hexc('e0281f'), shirt=hexc('d8352a'), legs=hexc('2c3354'), boot=hexc('4a2a1c'), mesh='santa'), blue=dict(hat=hexc('2a86ea'), shirt=hexc('2c74dc'), legs=hexc('5a4632'), boot=hexc('2b2320'), mesh='elf'))
 
 
@@ -44,15 +44,15 @@ def handcar(K, phase, roll_, speed=1., t=0., scared=0.):
         for z in (-.50, .50):
             W = T(x, .31, z) @ Rz(-roll_); A('ring', W @ Sc(.285, .285, .62), hexc('58606e'), rough=.25); A('disc', W @ Rx(math.pi / 2) @ T(0, -.05, 0) @ Sc(.085, .10, .085), brass, rough=.25); [A('rod', W @ G.S.rod((0, 0, 0), (.27 * math.cos(a), .27 * math.sin(a), 0), .021), red, rough=.4) for a in np.arange(6) * math.pi / 3]
     for z in (-.15, .15): [A('rod', D @ rod((x, .65, z), (0, 1.36, z * .7), .038), red, rough=.35) for x in (-.34, .34)]
-    A('rod', D @ rod((0, 1.36, -.2), (0, 1.36, .2), .06), brass, rough=.2); ang = .33 * math.cos(math.pi * phase); L = D @ T(0, 1.36, 0) @ Rz(-ang); A('rod', L @ rod((-1.02, 0, 0), (1.02, 0, 0), .042), dark, rough=.3); ends = []
-    for s in (-1, 1): A('rod', L @ rod((s * 1.0, 0, -.38), (s * 1.0, 0, .38), .034), cream, rough=.5); ends.append((L @ np.array([s * 1.0, 0, 0, 1.]))[:3])
+    A('rod', D @ rod((0, 1.36, -.2), (0, 1.36, .2), .06), brass, rough=.2); ang = .36 * math.cos(math.pi * phase); L = D @ T(0, 1.36, 0) @ Rz(-ang); A('rod', L @ rod((-.84, 0, 0), (.84, 0, 0), .042), dark, rough=.3); ends = []
+    for s in (-1, 1): A('rod', L @ rod((s * .82, 0, -.38), (s * .82, 0, .38), .034), cream, rough=.5); ends.append((L @ np.array([s * .82, 0, 0, 1.]))[:3])
     A('rod', D @ rod((0, .66, 0), (.34 * math.sin(ang), 1.36, 0), .026), brass, rough=.2)
     A('disc', D @ T(1.30, .66, .38) @ Sc(.09, .05, .09), dark); A('can', D @ T(1.30, .71, .38) @ Sc(.07, .15, .07), hexc('ffd890'), emit=2.2); A('disc', D @ T(1.30, .86, .38) @ Sc(.09, .04, .09), dark)      # a lamp
     A('rod', D @ rod((-1.30, .66, -.40), (-1.30, 2.1, -.40), .018), cream)                                   # a flag
     for j in range(7): y = .05 * math.sin(roll_ * .9 - j * .9) * (j + 1) / 5; A('box', D @ T(-1.37 - .085 * j, 1.98 + y, -.40 + y * .6) @ Sc(.10, .20 * (1 - .05 * j), .012), hexc('ffd24a') if j % 2 == 0 else red)
     heads = []
     for who, s, e in (('red', -1, ends[0]), ('blue', 1, ends[1])):      # each faces the lever
-        low = float(np.clip((1.36 - (e[1] - jolt)) / .33, -1, 1)); M = T(s * 1.10 - s * .0, .655 + jolt, 0) @ Ry(math.pi / 2 * (-1 if s < 0 else 1)) @ Sc(.92); ry = (np.linalg.inv(M) @ np.r_[e, 1.])[:3]; hip = .66 - .10 * low; heads.append(person(K, M, who, hip=hip, lean=.30 + .34 * low, hands=(ry + v3(-.24, 0, 0), ry + v3(.24, 0, 0)), feet=((-.17, 0, .10), (.17, 0, -.04)), nod=.10 - .22 * low, look=(-.35 if s < 0 else .35) * (1 + .5 * math.sin(t * 1.3 + s)), mouth=.35 + .45 * max(0, low) + .4 * scared, flap=-.0 + (.5 + .12 * math.sin(roll_ * .8 + s)) * (1 if s < 0 else -.75), sweat=t * .9 + s if speed > 1.1 else 0., blink=float((t * .43 + s * .3) % 1 < .035)))
+        low = float(np.clip((1.36 - (e[1] - jolt)) / .27, -1, 1)); M = T(s * 1.17, .655 + jolt, 0) @ Ry(math.pi / 2 * (-1 if s < 0 else 1)) @ Sc(.92); ry = (np.linalg.inv(M) @ np.r_[e, 1.])[:3]; hip = .66 - .10 * low; heads.append(person(K, M, who, hip=hip, lean=.30 + .34 * low, hands=(ry + v3(-.24, 0, 0), ry + v3(.24, 0, 0)), feet=((-.17, 0, .10), (.17, 0, -.04)), nod=.10 - .22 * low, look=(-.35 if s < 0 else .35) * (1 + .5 * math.sin(t * 1.3 + s)), mouth=.35 + .45 * max(0, low) + .4 * scared, flap=-.0 + (.5 + .12 * math.sin(roll_ * .8 + s)) * (1 if s < 0 else -.75), sweat=t * .9 + s if speed > 1.1 else 0., blink=float((t * .43 + s * .3) % 1 < .035)))
     return heads
 
 
