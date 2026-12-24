@@ -374,6 +374,28 @@
     "56",
     "62"
    ]
+  },
+  "freeze": {
+   "form": [
+    "globe",
+    "doughnut",
+    "rings"
+   ],
+   "change": [
+    "colour",
+    "size"
+   ],
+   "palette": [
+    "coral",
+    "leaf",
+    "plum",
+    "sand",
+    "sea"
+   ],
+   "way": [
+    "-1",
+    "1"
+   ]
   }
  },
  "nightly": [
@@ -8164,6 +8186,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s06_freeze_909726.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "freeze",
+   "seed": 909726,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 130.3684,
+    "land": 8.73,
+    "balls": 514,
+    "spin": 0.34,
+    "cycle": 1.9,
+    "free": 13.1,
+    "lift": 4.1,
+    "trial": true
+   },
+   "knobs": {
+    "form": "rings",
+    "change": "colour",
+    "palette": "plum",
+    "way": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -8278,6 +8340,12 @@
     "day": 2.0,
     "peach": 1.0,
     "night": 1.0
+   }
+  },
+  "freeze": {
+   "change": {
+    "colour": 3.0,
+    "size": 1.0
    }
   }
  },
@@ -8650,6 +8718,28 @@
    "yaw": [
     "56",
     "62"
+   ]
+  },
+  "freeze": {
+   "form": [
+    "globe",
+    "doughnut",
+    "rings"
+   ],
+   "change": [
+    "colour",
+    "size"
+   ],
+   "palette": [
+    "coral",
+    "leaf",
+    "plum",
+    "sand",
+    "sea"
+   ],
+   "way": [
+    "-1",
+    "1"
    ]
   }
  },
