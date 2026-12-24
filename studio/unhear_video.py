@@ -4,17 +4,19 @@
     python studio/unhear_video.py SONG_DIR SEED OUT.mp4 [--frames auto | 20,150 | 2.5s] [--sound x.wav] [--report]
     CQ_KNOBS='{"line": "107.8"}'  forces knobs;  CQ_CROWD_DRAFT=1 the repo's 22 kHz stems;  CQ_TRICKS_SMALL=1 draws at 40%
 
-The sound is tricks/garble.py: the voice's loudness in a few bands, played on that many plain tones, nothing else of it left. Knowing the words is what makes them
+The sound is tricks/garble.py: the voice's loudness in ten bands, played on seven plain tones and three bands of hiss (for the s and
+the t), nothing else of it left. Chosen by test (2026-12-24, eight lines, Whisper small.en): written down cold it never got a line right; asked which of twelve lines it was, it was
+right every time. With ten plain tones it could often not tell even then; with 16 bands it began to write the words. Knowing the words is what makes them
 audible ("pop-out", Davis et al. 2005), and the video loops, so the second time round its first sound is a sentence. The whistles after the line are the same samples as
 the ones before it (--report proves it). Only lines the band has confirmed are used (studio/lyrics.py); one line is one episode.
-Picture: a listening post in the snow. Each curtain of the northern lights is one of the tones, as bright as it is loud. The words come out of the stars as they are sung.
+Picture: a listening post in the snow. Each curtain of the northern lights is one of the ten bands, as bright as it is loud. The words come out of the stars as they are sung.
 The joke for the second time round: the snowman is nearer in every shot.
 Exits 3 without a usable confirmed line in the song, or without full-quality stems."""
 import json, math, os, random, sys
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, 'tricks')]
 import knobs as K, garble as GB, tricks_page as TP
-W, H, FPS = 1080, 1920, 30; BANDS, SMOOTH, HISS = 10, 50., 0; AFTER = 24
+W, H, FPS = 1080, 1920, 30; BANDS, SMOOTH, HISS = 10, 50., 3; AFTER = 24
 BAD = set('fuck shit bitch damn laid head concussion demon apeshit beer uber'.split())
 CURT = ['ff4a7a', 'ff7a4a', 'ffb03a', 'd8e84a', '7af06a', '3af0a0', '3ae0e0', '4aa8ff', '7a7aff', 'b86aff', 'f06ae0', 'ff8ac8']
 v3 = lambda *a: np.array(a, float)
@@ -62,7 +64,7 @@ class Show:
 
     # ------------------------------------------------------------ words
     def words(self, t):
-        s = self.sec; e = 5 * s; b = lambda q: e + float(self.beats[q]); C = [(0, s, [['this is a sentence', 'can you hear it?'], ['somebody is singing', 'what is it?']][self.hook]), (s, 2 * s, ['listen once more']), (2 * s, 2 * s + min(.9, max(.5, self.va)) + .5, ['here it is, sung']), (3 * s, 4 * s, ['the same sound', 'as the first time']), (4 * s, e, ['try to', 'un-hear it']), (b(4), b(9), ['there was no voice in it', 'only %d tones' % BANDS]), (b(20), self.dur, ['and now', 'from the top'])]
+        s = self.sec; e = 5 * s; b = lambda q: e + float(self.beats[q]); C = [(0, s, [['this is a sentence', 'can you hear it?'], ['somebody is singing', 'what is it?']][self.hook]), (s, 2 * s, ['listen once more']), (2 * s, 2 * s + min(.9, max(.5, self.va)) + .5, ['here it is, sung']), (3 * s, 4 * s, ['the same sound', 'as the first time']), (4 * s, e, ['try to', 'un-hear it']), (b(4), b(9), ['there was no voice in it', '%d tones and some hiss' % (BANDS - HISS)]), (b(20), self.dur, ['and now', 'from the top'])]
         for x, y, w in C:
             if x <= t < y: return w, t - x, y - t
         return None, 0, 0
@@ -183,13 +185,14 @@ class Show:
 
 def report(S, y):
     from scipy import signal as sg
-    SR = 44100; ns = int(round(S.sec * SR)); q = [y[k * ns:][:ns - 400] for k in (0, 1, 3, 4)]; r = lambda v: float(np.sqrt((v ** 2).mean())); d = lambda a, b: round(20 * math.log10(r(a[600:-600] - b[600:-600]) / r(a) + 1e-9), 1); out = {'line': ' '.join(w for w, _ in S.line), 'LUFS, true peak': GB.SND.lufs(y), 'stems': S.source, 'tones Hz': [round(float(f), 1) for f in S.tones], 'bands Hz': [round(float(f)) for f in GB.edges(BANDS)]}
+    SR = 44100; ns = int(round(S.sec * SR)); q = [y[k * ns:][:ns - 400] for k in (0, 1, 3, 4)]; r = lambda v: float(np.sqrt((v ** 2).mean())); d = lambda a, b: round(20 * math.log10(r(a[600:-600] - b[600:-600]) / r(a) + 1e-9), 1); out = {'line': ' '.join(w for w, _ in S.line), 'LUFS, true peak': GB.SND.lufs(y), 'stems': S.source, 'tones Hz': [round(float(f), 1) for f in S.tones[:BANDS - HISS]], 'bands Hz': [round(float(f)) for f in GB.edges(BANDS)]}
     raw = [S.raw[k * ns:][:ns - 400] for k in (0, 1, 3, 4)]; out['whistles 2, 3, 4 against 1: difference dB before mastering, after'] = [(d(raw[0], x), d(q[0], z)) for x, z in zip(raw[1:], q[1:])]
     w, v = S.whistles.mean(1), S.voc; F = np.abs(np.fft.rfft(w * np.hanning(len(w)))) ** 2; f = np.fft.rfftfreq(len(w), 1 / SR); near = np.zeros(len(f), bool)
-    for x in S.tones: near |= np.abs(f - x) < 80
-    out['share of the whistles\' energy within 80 Hz of the tones'] = round(float(F[near].sum() / F.sum()), 3); a, b = GB.bands(v, BANDS, 20.), GB.bands(w, BANDS, 20.); out['each band\'s loudness over time, whistles against the voice (correlation)'] = [round(float(np.corrcoef(p[::200], z[::200])[0, 1]), 2) for p, z in zip(S.E, np.array([np.abs(sg.hilbert(sg.sosfiltfilt(sg.butter(2, [x - 40, x + 40], 'band', fs=SR, output='sos'), w))) for x in S.tones]))]
+    for x in S.tones[:BANDS - HISS]: near |= np.abs(f - x) < 80
+    near |= f > GB.edges(BANDS)[BANDS - HISS] * .8
+    out['share of the whistles\' energy on the tones or in the hiss'] = round(float(F[near].sum() / F.sum()), 3); a, b = GB.bands(v, BANDS, 20.), GB.bands(w, BANDS, 20.); out['each band\'s loudness over time, whistles against the voice (correlation)'] = [round(float(np.corrcoef(p[::200], z[::200])[0, 1]), 2) for p, z in zip(S.E, np.array([np.abs(sg.hilbert(sg.sosfiltfilt(sg.butter(2, [x - 40, x + 40], 'band', fs=SR, output='sos'), w))) for x in S.tones[:BANDS - HISS]]))]
     ph = lambda z: GB.SND.band(z, 'band', [350, 8000]); L = lambda z: 20 * math.log10(r(z) + 1e-9); e = int(round(5 * S.sec * SR)); out['through a phone, dB: whistles, voice, song'] = [round(L(ph(z)), 1) for z in (q[0], y[2 * ns:3 * ns], y[e:])]
-    pitch = [round(1200 * math.log2(f / (440 * 2 ** (round(12 * math.log2(f / 440)) / 12)))) for f in S.tones]; out['tones off the nearest note, cents'] = pitch; full = ph(y[e:]).mean(1); import librosa; on = librosa.onset.onset_detect(y=full.astype(np.float32), sr=SR, units='time', hop_length=128); out['song beats against onsets, ms'] = round(float(np.median([min(abs(on - b)) * 1000 for b in S.beats[1:-1]])), 1); return out
+    pitch = [round(1200 * math.log2(f / (440 * 2 ** (round(12 * math.log2(f / 440)) / 12)))) for f in S.tones[:BANDS - HISS]]; out['tones off the nearest note, cents'] = pitch; full = ph(y[e:]).mean(1); import librosa; on = librosa.onset.onset_detect(y=full.astype(np.float32), sr=SR, units='time', hop_length=128); out['song beats against onsets, ms'] = round(float(np.median([min(abs(on - b)) * 1000 for b in S.beats[1:-1]])), 1); return out
 
 
 if __name__ == '__main__': TP.main(Show, report, lambda S: dict(line=' '.join(w for w, _ in S.line), t0=round(S.t0, 3), t1=round(S.t0 + S.after, 3)))

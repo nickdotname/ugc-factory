@@ -592,7 +592,7 @@ targets:
     experiment: true
     per_night: 1
     join: 30
-  - campaign: vintage_archive     # @sonic.dancer: a sung line as ten whistles, then sung, then the same whistles (studio/unhear_video.py, 2026-12-24)
+  - campaign: vintage_archive     # @sonic.dancer: a sung line as tones and hiss, then sung, then the same sound (studio/unhear_video.py, 2026-12-24)
     style: unhear
     paused: true                  # until Dylan has seen the sample; needs confirmed lyrics (studio/lyrics_confirmed.json)
     experiment: true

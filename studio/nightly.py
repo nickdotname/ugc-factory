@@ -238,7 +238,7 @@ VISUAL['slice'] = 'slice_video.py'          # nyc.daily.aesthetic (2026-12-22): 
 VISUAL['places'] = 'places_video.py'      # sonic.dancer (2026-12-22): the same song from a phone, a car outside, next door, a club bathroom, earbuds, under water, the studio
 VISUAL['crowd'] = 'crowd_video.py'        # sonic.dancer (2026-12-22): four games for your body on one crowd (pick a side, freeze, catch the wave, get low), each with a running joke
 VISUAL['accel'] = 'accel_video.py'        # sonic.dancer (2026-12-24, paused until Dylan has seen the sample): the song's own drums as a beat that never stops speeding up (Risset), a handcar, a tortoise
-VISUAL['unhear'] = 'unhear_video.py'      # sonic.dancer (2026-12-24, paused until Dylan has seen the sample): a confirmed line as ten whistles, then sung, then the same whistles again
+VISUAL['unhear'] = 'unhear_video.py'      # sonic.dancer (2026-12-24, paused until Dylan has seen the sample): a confirmed line as tones and hiss, then sung, then the same sound again
 VISUAL['surround'] = 'surround_video.py'  # sonic.dancer (2026-12-22, paused until Dylan has seen the sample): the same song on 2 speakers, then up to 20, through measured ears (headphones)
 VISUAL['spots'] = 'spots_video.py'; WHOLE |= {'spots'}      # sonic.dancer (2026-12-22, paused until Dylan has seen the samples): one camera flight through a 3D place, the sound worked out from its walls at every point (studio/spots/)
 VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
