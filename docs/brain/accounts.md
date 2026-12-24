@@ -75,7 +75,7 @@ Each campaign's `brand/profile.jpg` is the account picture; the dashboard shows 
 - @math.explainer (was @rubberhose.radio): toon_edits (math 3 a day since 2026-12-19), IG_TOKEN_7
 - @zoom.into.art: museum_zoom (artplay, 2 a day; the lyric films moved to @psychedelic.station 2026-12-24), IG_TOKEN_8
 - @situationship.notes: notes_date (notes_date; + punch_date, the song as the punchline, paused target 2026-12-21), IG_TOKEN_9
-- @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and Paused target since 2026-12-19: `lyricworld` (lyrics built into the blox town; also paused on close__quarters) until Dylan has seen the sample.
+- @what.if.town: lowpoly_stories (lowpoly 2 a day + planet 1 a day since 2026-12-15), IG_TOKEN_11. Niche since 2026-12-06: music-industry "what if" stories (making and Films since 2026-12-23: `history` (paused; made once each, posted by hand through post-file as trial reels). Paused target since 2026-12-19: `lyricworld` (lyrics built into the blox town; also paused on close__quarters) until Dylan has seen the sample.
   marketing music: streaming pay, mixes, gear, labels, the algorithm) for musicians, producers and fans; tags
   #producerlife #musicproducer #indieartist #musicindustry #whatif
 - @dining.hall.philosopher: notes_college (notes_college; + punch_college, paused target 2026-12-21), IG_TOKEN_10

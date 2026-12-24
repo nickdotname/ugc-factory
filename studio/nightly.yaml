@@ -1337,6 +1337,13 @@ targets:
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
+  - campaign: lowpoly_stories    # @what.if.town, 2026-12-23 (Dylan, on a toy-history reel: "what if town could post some stuff like this too")
+    style: history                # "What if the Trojan horse was a speaker?!" (studio/history_video.py, scripts studio/history_stories.py). Never made by the
+    # nightly: a film is ~2.5 runner-hours of Cycles, drawn once over eight jobs (push `video <story>` to whatif-history-try) and posted once through
+    # post-file, as a trial reel. Paused until Dylan has seen the samples; posts a day stay the same.
+    paused: true
+    per_night: 0
+    join: 20
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-23 (Dylan, the fourth time: "still sub par compared to what actually goes viral"):
     style: townlaw                # one rule, a roll call of people living with it, one kid it goes wrong for, a loop (studio/townlaw_video.py,
     # stories in studio/townlaw_stories.py). Paused until Dylan has seen the sample. Going live: take one of blox's two slots here and in

@@ -241,6 +241,7 @@ VISUAL['surround'] = 'surround_video.py'  # sonic.dancer (2026-12-22, paused unt
 VISUAL['spots'] = 'spots_video.py'; WHOLE |= {'spots'}      # sonic.dancer (2026-12-22, paused until Dylan has seen the samples): one camera flight through a 3D place, the sound worked out from its walls at every point (studio/spots/)
 VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
 VISUAL['blox'] = 'blox_video.py'    # what.if.town, rebuilt (2026-12-19): an 'in this town' story in a Roblox-like world (three.js, studio/animkit/skills/blox), voiced by Kokoro
+VISUAL['history'] = 'history_video.py'   # what.if.town (2026-12-23, paused, per_night 0): "What if <a moment of history> ran on <our song>?", vinyl toys in Cycles: a film is ~2.5 runner-hours, so history_try.yml makes it over eight jobs and post-file posts it, once
 VISUAL['townlaw'] = 'townlaw_video.py'   # what.if.town (2026-12-23, paused target until Dylan has seen the sample): one rule, a whole town living with it (studio/townlaw_stories.py)
 VISUAL['lyricworld'] = 'lyricworld_video.py'   # what.if.town / the band page (2026-12-19, paused target until Dylan has seen the sample): the song's lyrics built into the blox town, a new staging every line (studio/animkit/skills/blox/lyrics.html)
 VISUAL['lyricmat'] = 'lyricmat_video.py'   # zoom.into.art (2026-12-23): a lyric film that stages itself in one of nine stuffs, on days without a hand-made one (`stands_in_for: gags`)
@@ -961,6 +962,7 @@ OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='sto
 WHOLE |= {'inside'}; OWN_CREDIT |= {'inside'}; SUBJECT.update(inside='route')      # 2026-12-23, nostalgia.hub.vhs: every way through is on a beat, its last frame is its first (studio/inside_video.py)
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'clones', 'rhymes', 'gags', 'lyricmat'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags', 'lyricmat'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
+STORY |= {'history'}; WHOLE |= {'history'}; SPEAKS |= {'history'}; OWN_CREDIT |= {'history'}; SUBJECT.update(history='story')      # 2026-12-23, what.if.town: its own length, its own mix of the song
 WHOLE |= {'bandworlds'}; OWN_CREDIT |= {'bandworlds'}; SUBJECT.update(bandworlds='opens')      # 2026-12-23, close__quarters: whole bars, its last one turns back into frame 0
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
