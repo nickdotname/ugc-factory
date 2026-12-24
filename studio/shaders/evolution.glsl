@@ -62,17 +62,18 @@ vec3 waveN(vec2 p){ vec2 e = vec2(.03,0); vec2 q = p+vec2(uScr,0); float a = fb2
 vec3 waterCol(vec3 d){ return mix(vec3(.010,.17,.27), vec3(.16,.62,.66), sat(.30+d.y*1.3)); }
 vec3 medium(vec3 ro, vec3 rd, float t, vec3 c){
   if(uWl < -3.) return mix(c, uFog, (1.-exp(-max(t-6.8,0.)*uFogD))*sat(1.2-rd.y));
-  if(ro.y < uWl){ float ts = rd.y > .001 ? (uWl-ro.y)/rd.y : 1e3; 
+  float y1 = ro.y+rd.y*1.3 - uWl - .035*sin(dot(rd,uX)*16.+uT*7.); float line = smoothstep(.030,.0,abs(y1));          // the water stands against the lens: its edge crosses the picture, it does not switch
+  if(y1 < 0.){ float ts = rd.y > .001 ? max((uWl-ro.y)/rd.y, 1.3) : 1e3; 
     if(ts < t){ vec3 n = waveN((ro+rd*ts).xz); float cs = rd.y+n.x*.8+n.z*.5; vec3 s = sky(refract(rd,-n,1.2)+vec3(0,.001,0)); c = mix(waterCol(rd), mix(waterCol(rd)*1.5, s*1.2, smoothstep(.25,.75,cs)), exp(-ts*.13)); }
     float w = max(min(t, ts)-3.5, 0.), g = 0.; vec3 k = exp(-w*vec3(.10,.035,.032)*uFogD*12.); c = mix(waterCol(rd), c, k);
-    for(int i=0;i<7;i++){ vec3 p = ro+rd*(1.+min(w,16.)*(float(i)+.5)/7.); g += pow(vn2(alongSun(p)*.75+vec2(uT*.10,0.)), 3.)*smoothstep(-1.,4.,p.y); } return c + vec3(.45,.85,.80)*g*.085*uSunC.g; }
-  float ts = rd.y < -.001 ? (ro.y-uWl)/-rd.y : 1e3; if(ts < t){ vec3 n = waveN((ro+rd*ts).xz); c = mix(vec3(.05,.16,.17), c, exp(-(t-ts)*vec3(1.6,.9,.8))); vec3 r = reflect(rd,n); r.y = abs(r.y); float f = .04+.96*pow(1.-max(dot(-rd,n),0.),5.); c = mix(c, sky(r), sat(f*1.25)); c += uSunC*pow(max(dot(r,uSun),0.),180.)*2.; float sh = smoothstep(.10,.0,t-ts); c = mix(c, vec3(.95,.97,.95), sh*.45*smoothstep(.35,.6,fb2((ro+rd*ts).xz*7.+vec2(uScr*7.,uT)))); t = ts; }
+    for(int i=0;i<7;i++){ vec3 p = ro+rd*(1.+min(w,16.)*(float(i)+.5)/7.); g += pow(vn2(alongSun(p)*.75+vec2(uT*.10,0.)), 3.)*smoothstep(-1.,4.,p.y); } return c + vec3(.45,.85,.80)*g*.085*uSunC.g + vec3(.25,.30,.28)*line; }
+  c = mix(c, c*.55+vec3(.18,.24,.24), line); float ts = rd.y < -.001 ? max((ro.y-uWl)/-rd.y, 1.3) : 1e3; if(ts < t){ vec3 n = waveN((ro+rd*ts).xz); c = mix(vec3(.05,.16,.17), c, exp(-(t-ts)*vec3(1.6,.9,.8))); vec3 r = reflect(rd,n); r.y = abs(r.y); float f = .04+.96*pow(1.-max(dot(-rd,n),0.),5.); c = mix(c, sky(r), sat(f*1.25)); c += uSunC*pow(max(dot(r,uSun),0.),180.)*2.; float sh = smoothstep(.10,.0,t-ts); c = mix(c, vec3(.95,.97,.95), sh*.45*smoothstep(.35,.6,fb2((ro+rd*ts).xz*7.+vec2(uScr*7.,uT)))); t = ts; }
   return mix(c, uFog, (1.-exp(-max(t-6.8,0.)*uFogD))*sat(1.2-rd.y)); }
 
 // ================================================================ the body, close
 #ifdef BODY
 vec3 nrm(vec3 p){ vec2 e = vec2(.004,-.004); return normalize(vec3(0,1e-5,0)+e.xyy*shell(p+e.xyy)+e.yyx*shell(p+e.yyx)+e.yxy*shell(p+e.yxy)+e.xxx*shell(p+e.xxx)); }
-void look(vec3 p, out vec4 col, out vec4 mat, out float belly, out vec3 dir, out vec3 loc){ float m = 9., h, d[N]; for(int j=0;j<uNL;j++){ int i = uL[j]; d[j] = bone(i,p,h); m = min(m,d[j]); }
+void look(vec3 p, out vec4 col, out vec4 mat, out float belly, out vec3 dir, out vec3 loc){ float m = 9., h, d[N]; for(int j=0;j<uNL;j++){ int i = uL[j]; d[j] = bone(i,p,h); if(d[j] > 0.) d[j] /= max(uQ[i].z,.05); m = min(m,d[j]); }      // a flat bone's field runs slow: its colour must not reach further
   float s = 0., best = 9.; col = vec4(0); mat = vec4(0); belly = 0.; dir = vec3(0); for(int j=0;j<uNL;j++){ int i = uL[j]; float w = exp(-(d[j]-m)*mix(26.,150.,uM[i].x)); s += w; col += uC[i]*w; mat += uM[i]*w; belly += uQ[i].w*w; dir += uB[i].xyz*sqrt(uQ[i].x)*w; } col /= s; mat /= s; belly /= s; dir = normalize(dir+1e-4);
   loc = p; }
 vec4 bones2(vec3 p){ float a = 9., b = 9.; int ia = 0, ib = 0; float h; for(int j=0;j<uNL;j++){ int i = uL[j]; float d = bone(i,p,h); if(d < a){ b = a; ib = ia; a = d; ia = i; } else if(d < b){ b = d; ib = i; } } return vec4(float(ia), float(ib), sat(.5-.5*(b-a)/.10), a); }
@@ -172,7 +173,7 @@ vec3 ground(int w, vec2 q, vec2 p, out float wet){ wet = 0.; float a = fb2(q*2.2
 void main(){
   vec2 s = uv*2.-1.; s.x *= uR.x/uR.y; vec3 rd = normalize(uZ + (uX*s.x + uY*s.y)*uF); float t = .3, d = 1.; vec3 p; float tm = 34.; bool hit = false;
   for(int i=0;i<120;i++){ p = uRo+rd*t; d = world(p); if(d < .0012*t){ hit = true; break; } t += d; if(t > tm) break; }
-  if(!hit){ vec3 c = sky(rd); oC = vec4(medium(uRo,rd,uWl > uRo.y ? 60. : 9.,c),1.); oD = vec4(60.,0,0,1); return; }
+  if(!hit){ vec3 c = sky(rd); oC = vec4(medium(uRo,rd,uWl > uRo.y+rd.y*1.3 ? 60. : 9.,c),1.); oD = vec4(60.,0,0,1); return; }
   float m = gm; vec3 n = nrmW(p,t); vec2 q = p.xz+vec2(uScr,0); vec3 alb = vec3(.5); float wet = 0., tr = 0., em = 0.; 
   if(m < .5){ float r = length(p.xz), e = uWipe+(fb2(p.xz*2.)-.5)*1.4; int w = r < e ? uW1 : uW0; alb = ground(w,q,p.xz,wet); if(w==5){ oC = vec4(sky(vec3(rd.x,abs(rd.y)*.6,rd.z))*mix(1.,.55,sat(-rd.y*2.)),1.); oD = vec4(40.,0,0,1); return; } if(uW0!=uW1) alb *= 1.+.0*smoothstep(.25,0.,abs(r-e)); if(w==0) em = .35; }
   else if(m < 1.5){ alb = vec3(.75,.92,.90); em = .30; wet = 1.; }

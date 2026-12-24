@@ -3,7 +3,7 @@
 One living cell under a microscope becomes, in one unbroken 3D morph, a colony, a worm, a fish, a lobe-finned fish that hauls out on the song's drop, a
 land animal, a mammal, a primate, an ape, an early human and you, on your phone; the camera goes into the phone, where this film is starting.
 
-    python studio/evolution_video.py SONG_DIR SEED OUT.mp4 | SHEET.png --frames 0,200,-10        (CQ_WINDOW="t0,t1")
+    python studio/evolution_video.py SONG_DIR SEED OUT.mp4 | SHEET.png --frames 0,200,-10        (it finds its own stretch of the song)
     ... CHUNK.mkv --part 0,170     only those frames (no sound);   ... OUT.mp4 --join a.mkv,b.mkv     joins them and lays the song under
 
 How it morphs: every stage is the SAME 57 bones (seven of the back, skull, snout, jaw, tail, four limbs with four digits each, fins, ears, hair), only put
@@ -134,9 +134,9 @@ def wave(L, n, x0, y, amp, ph, k=2.2, grow=lambda t: .3 + .7 * t):
     return [v3(x0 - L * t, y(t) if callable(y) else y, amp * grow(t) * S(ph - k * t)) for t in np.linspace(0, 1, n)]
 
 def worm(b, w):
-    p = Pose((.80, .33, .24), k=.10, belly=.15); ph = b * PI; pts = wave(3.2, 13, 1.45, lambda t: .22 + .17 * max(0, 1 - t * 4.5) * (1 + .7 * S(b * PI)), .42, ph, 7.2, lambda t: .55 + .45 * S(t * PI)); per = lambda t: 1 + .15 * S(b * 2 * PI - t * 17)
-    rs = [(.10 + .125 * math.sqrt(max(S(min(1, t * 1.04 + .05) * PI), 0))) * per(t) for t in np.linspace(0, 1, 13)]; H = pts[0]
-    p.bone(HD, pts[0], pts[1], rs[0], rs[1]); p.chain(SP, pts[1:9], rs[1:9]); p.chain(TL, pts[8:13] + [pts[12] - v3(.04, 0, 0)], rs[8:13] + [.09]); p.bone(SN, H, H + v3(.08, .01, 0), .11, .08); p.bone(JW, H, H + v3(.05, -.03, 0), .10, .08); p.bone(NS, H, H + v3(.1, 0, 0), .1); p.hp = H; p.v.update(wet=.8, spot=.15)
+    p = Pose((.40, .33, .13), k=.08, belly=.5); ph = b * PI; pts = wave(3.3, 13, 1.45, lambda t: .22 + .17 * max(0, 1 - t * 4.5) * (1 + .7 * S(b * PI)), .40, ph, 8.0, lambda t: .55 + .45 * S(t * PI)); per = lambda t: 1 + .15 * S(b * 2 * PI - t * 17)
+    rs = [(.035 + .135 * max(S(min(1, t * .96 + .06) * PI), 0) ** .8) * per(t) for t in np.linspace(0, 1, 13)]; H = pts[0]
+    p.bone(HD, pts[0], pts[1], rs[0], rs[1]); p.chain(SP, pts[1:9], rs[1:9]); p.chain(TL, pts[8:13] + [pts[12] - v3(.04, 0, 0)], rs[8:13] + [.03]); p.bone(SN, H, H + v3(.08, .01, 0), .05, .03); p.bone(JW, H, H + v3(.05, -.02, 0), .045, .03); p.bone(NS, H, H + v3(.1, 0, 0), .03); p.hp = H; p.v.update(wet=.7, spot=.35, stripe=1.)
     p.E[:, :3] = [H + v3(.12, .06, .08), H + v3(.12, .06, -.08)]; p.E[:, 3] = .0; return p
 
 def finned(p, pts, rs, f, y0): p.chain(SP, pts[:8], rs[:8], f=f); p.chain(TL, pts[7:13], rs[7:13], f=f * .9)
@@ -156,7 +156,7 @@ def fin(p, l, a, m, e, s, spread, r=.13):
     p.chain(LB + 7 * l, [a, m, e, e + unit(e - m) * .10], [r * 1.15, r, r * .85, r * .7], k=.12); d = unit(e - m); o = unit(v3(-.9, 0, .25 * s) + d * .2); q = unit(np.cross(d, o)); p.digits(l, e, [e + unit(d * C(g) + o * S(g)) * spread * (1 - .12 * abs(j - 1)) for j, g in enumerate((-.25, .25, .75, 1.25))], .085, .06, n=q, f=.30, k=.13, col=FIN)
 
 def lobefin(b, w, land=0.):
-    p = Pose((.27, .29, .17), k=.13, belly=.85); go = .7 + .5 * pulse(b); ph = b * PI * 1.25; T = np.linspace(0, 1, 13); st = (b % 2) / 2; y0 = lerp(.98 + .05 * S(b * PI / 2), .42, land); push = pulse(b, .30) * land
+    p = Pose((.27, .29, .17), k=.13, belly=.85); go = .7 + .5 * pulse(b); ph = b * PI * 1.25; T = np.linspace(0, 1, 13); st = (b % 2) / 2; y0 = lerp(.98 + .05 * S(b * PI / 2), .42, land); push = S(PI * ((b + .4) % 1.)) ** 2 * land
     base = lambda t: y0 + land * (.24 * push * max(0, 1 - t * 2.2) - .14 * smooth(.45, 1., t)); pts = wave(3.1, 13, .85, base, lerp(.34 * go, .20, land), ph if not land else b * PI, lerp(4.2, 3.4, land), lambda t: .10 + .9 * t); rs = [.22, .29, .33, .34, .33, .31, .28, .24, .19, .15, .11, .08, .05]
     p.chain(SP, pts[:8], rs[:8], f=1.12); p.chain(TL, pts[7:13], rs[7:13], f=.7); fw = unit(unit(pts[0] - pts[2]) + v3(0, .20 * push + .05 * land, .12 * S(b * PI) * land)); H = pts[0] + fw * .22 + v3(0, .05, 0)
     p.head(H, fw, v3(0, 1, 0), (.26, .14), (.46, .22, .15, .06), (.12, .21, .125, .068), jaw=(.62, .19, .13, .09), look=.3 * S(b * PI)); p.f[SN] = 1.5; p.f[JW] = 1.5; p.f[HD] = 1.15; U = v3(0, 1, 0); d = unit(pts[12] - pts[10])
@@ -211,10 +211,10 @@ def primate(b, w):
     p.v.update(iris=(.62, .33, .05), pup=.50, hs=0., wet=.1, lid=.95 if 2.5 < b % 4 < 2.66 else 0.); return p
 
 def ape(b, w):
-    p = Pose((.095, .055, .033), fur=.07, k=.13, belly=.15); T = np.linspace(0, 1, 8); bob = .035 * S(b * 2 * PI); pts = [v3(.55 - 1.32 * t, 1.42 - .44 * t + bob, .05 * S(b * PI - 2 * t)) for t in T]; p.root = (.45, -.62); rs = [.19, .25, .33, .36, .36, .34, .31, .24]; skin = (.15, .095, .072)
+    p = Pose((.075, .040, .024), fur=.095, k=.13, belly=.15); T = np.linspace(0, 1, 8); bob = .035 * S(b * 2 * PI); pts = [v3(.55 - 1.32 * t, 1.42 - .44 * t + bob, .05 * S(b * PI - 2 * t)) for t in T]; p.root = (.45, -.62); rs = [.19, .25, .33, .36, .36, .34, .31, .24]; skin = (.235, .155, .115)
     beast(p, b, pts, rs, [(1, -.08, .27, .25, .60, .62, .55, .16, .06, (-1, 0, .5), (.16, .12, .085), .26), (6, -.05, .19, .24, .52, .52, .55, .14, .06, (1, .1, .4), (.20, .13, .09), .32)], .62, 2., .6); p.bone(CH, pts[1] + v3(0, -.05, .22), pts[1] + v3(0, -.05, -.22), .19, k=.16)
-    turn = .60 * smooth(1.6, 2.1, b % 4) * (1 - smooth(3.5, 3.95, b % 4)); fw = unit(v3(1, -.06, .12 + turn)); H = pts[0] + v3(.20, .24, 0); p.head(H, fw, v3(0, 1, 0), (.275, .09), (.13, .18, .125, .13), (.283, .030, .096, .048), jaw=(.24, .15, .115, .20), nose=(.345, -.045, .045), ears=(.04, .06, .26, .06, .075, .35), look=.2 * S(b * PI)); p.bone(HA, p.P(.225, .088, .09), p.P(.225, .088, -.09), .062, col=skin, fur=.01, k=.06)
-    p.col[HD, 3] = .03; p.bone(HA + 1, p.P(.17, .0, .06), p.P(.17, .0, -.06), .10, col=skin, fur=.008, k=.05)
+    turn = .60 * smooth(1.6, 2.1, b % 4) * (1 - smooth(3.5, 3.95, b % 4)); fw = unit(v3(1, -.06, .12 + turn)); H = pts[0] + v3(.20, .24, 0); p.head(H, fw, v3(0, 1, 0), (.275, .09), (.16, .165, .125, .13), (.318, .032, .104, .058), jaw=(.24, .15, .115, .20), nose=(.41, -.045, .045), ears=(.04, .06, .26, .06, .075, .35), look=.2 * S(b * PI)); p.bone(HA, p.P(.225, .088, .09), p.P(.225, .088, -.09), .062, col=skin, fur=.01, k=.06)
+    p.col[HD, 3] = .045; p.bone(HA + 1, p.P(.17, .0, .06), p.P(.17, .0, -.06), .10, col=skin, fur=.008, k=.05)
     for i in (SN, JW, NS, EA, EA + 1): p.col[i] = (*skin, .008)
     for l in range(4):
         for j in range(2, 7): p.col[LB + 7 * l + j] = (*skin, .01)
@@ -308,6 +308,7 @@ class Video(Base):
     STYLE, SECS = 'evolution', (18, 26); BARS = 13; DROP = 5
 
     def __init__(self, song_dir, seed, t0, t1):
+        import journeys_video as J; t0 = max(0., J.lift(song_dir, 4, self.BARS, self.DROP) - .02)       # the stretch where the song lifts on bar 5, whatever window was asked for
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.song_dir, self.seed, self.t0 = song_dir, seed, t0; K.pick('film', ['ancestors'], random.Random(seed)); a = self.a = audio.load(self.slug, t0, t0 + 27.); s = a['song']; B = [f for _, f in a['beats'] if f >= -1]
         n = self.BARS * 4
         if len(B) <= n or not 18 * FPS <= B[n] - B[0] <= 26 * FPS or not gl.available(): print('not rendered: %d bars of this song are not 18 to 26 s, or no EGL here' % self.BARS); sys.exit(3)
@@ -359,6 +360,8 @@ class Video(Base):
         BA = p.B - p.A; BA[np.linalg.norm(BA, axis=1) < 1e-4] += 1e-3; w1 = 1 / p.f - 1; Bq = BA + p.n * (BA * p.n).sum(1)[:, None] * w1[:, None]; iq = 1 / (Bq ** 2).sum(1); c = (p.A.min(0) + p.B.max(0)) / 2; lo = np.minimum(p.A, p.B) - p.r.max(1)[:, None]; hi = np.maximum(p.A, p.B) + p.r.max(1)[:, None]; c = (lo.min(0) + hi.max(0)) / 2; R = max(np.linalg.norm(q - c) + r for q, r in zip(np.r_[p.A, p.B], np.r_[p.r[:, 0], p.r[:, 1]])) + .12
         g0, g1 = GROW[k0], GROW[k1]; gr = [lerp(g0.get(k, 0), g1.get(k, 0), smooth(0, 1, u)) for k in KINDS]; wl = lerp(P[1], Q[1], ease(u)); 
         if k1 == 'worm': wl = 9. if u > .05 else -9.
+        if k1 == 'lobefin' and u >= 1: wl = lerp(3.6, 1.75, (b - 16.1) / 2.65)
+        if k1 == 'crawl' and u < 1: wl = lerp(1.75, .20, u)
         if k1 == 'crawl' and u >= 1: wl = lerp(.20, .0, smooth(20.3, 22.4, b))
         if k1 == 'land' and u < 1: wl = lerp(.0, -.6, u)
         elif k1 == 'land': wl = -9.
@@ -380,7 +383,7 @@ class Video(Base):
         lay = [bg[..., :3]] + [cv2.GaussianBlur(bg[..., :3], (0, 0), s * ss) for s in (2.5, 6., 13.)]; coc = np.clip(np.abs(1 / np.maximum(dep, .3) - 1 / D) * D * 1.0 - .10, 0, 1); coc = cv2.GaussianBlur(coc, (0, 0), 3 * ss) * 3.2; o = lay[0].copy()      # a real lens: sharp on the animal, soft behind it
         for k in (1, 2, 3): m = np.clip(coc - (k - 1), 0, 1)[..., None]; o = o * (1 - m) + lay[k] * m
         img = cv2.resize(o, (W, H), interpolation=cv2.INTER_CUBIC); dep = cv2.resize(dep, (W, H), interpolation=cv2.INTER_LINEAR)
-        g = self.C; g.fbo.use(); g.fbo.clear(); F = U['uF']; M = np.stack([U['uX'], U['uY'], U['uZ']]); Pa, Pb = ((q - U['uRo']) @ M.T for q in (p.A, p.B)); fl = p.col[:, 3].max(); rad = p.r.max(1) * np.maximum(p.f, 1.) + fl / np.minimum(p.f, 1.) ** .5 + keff(p) * .8 / np.minimum(p.f, 1.) + .03; za, zb = (np.maximum(q[:, 2], .15) for q in (Pa, Pb)); sc = H / 2 / F
+        g = self.C; g.fbo.use(); g.fbo.clear(); F = U['uF']; M = np.stack([U['uX'], U['uY'], U['uZ']]); Pa, Pb = ((q - U['uRo']) @ M.T for q in (p.A, p.B)); fl = p.col[:, 3].max(); rad = p.r.max(1) * np.maximum(p.f, 1.) + fl / np.minimum(p.f, 1.) ** .5 + keff(p) * .8 / np.minimum(p.f, 1.) + .09; za, zb = (np.maximum(q[:, 2], .15) for q in (Pa, Pb)); sc = H / 2 / F
         X = np.c_[Pa[:, 0] / za, Pb[:, 0] / zb] * sc; Y = np.c_[Pa[:, 1] / za, Pb[:, 1] / zb] * sc; q = np.c_[rad / za, rad / zb] * sc * 1.04; x0, x1, y0, y1 = (X - q).min(1), (X + q).max(1), (Y - q).min(1), (Y + q).max(1); T = 60; behind = (Pa[:, 2] < rad) & (Pb[:, 2] < rad)
         # a bone matters to a tile when it passes near it (not only its box)
         ph = np.array(U['uPh']); eye = [((v3(*E[:3]) - U['uRo']) @ M.T, E[3]) for E in p.E]
