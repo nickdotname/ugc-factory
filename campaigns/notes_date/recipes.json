@@ -1157,6 +1157,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_notes_date_900245.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "notes_date",
+   "seed": 900245,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "his apartment, rated:",
+    "kind": "list",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d197",
+    "kind": "list",
+    "look": "mauve",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1225,7 +1263,6 @@
     "d131",
     "d132",
     "d133",
-    "d134",
     "d135",
     "d136",
     "d137",
@@ -1471,5 +1508,26 @@
     "dark": 1.0
    }
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "notes_date": null,
+   "punch_date": null,
+   "unsent_date": null,
+   "edit_date": null
+  },
+  "subjects": {
+   "notes_date": 0,
+   "punch_date": 0,
+   "unsent_date": 5,
+   "edit_date": 4
+  },
+  "extra": [
+   "edit_date",
+   "notes_date",
+   "unsent_date"
+  ],
+  "winners": []
  }
 }
