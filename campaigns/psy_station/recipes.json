@@ -9883,6 +9883,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_triptake_417316.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "triptake",
+   "seed": 417316,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": {
+    "t0": 1.3438,
+    "t1": 19.1218,
+    "route": [
+     "dinner",
+     "bedroom",
+     "funeral",
+     "classroom",
+     "home",
+     "street"
+    ],
+    "stunts": [
+     "roll",
+     "whip",
+     "orbit",
+     "loop",
+     "push"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "dinner",
+    "pace": "six",
+    "duo": "santa",
+    "message": "Reality -100 / the walls are dancing",
+    "wallpaper": "sky",
+    "audio": "instrumental",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
