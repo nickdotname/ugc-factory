@@ -299,8 +299,8 @@ def keff(p): return np.maximum(p.k * np.clip(p.f * 2, .3, 1.), .004)        # a 
 
 class GL:
     """The two passes of the shader, each with its colour and a second buffer (distance, the phone's glass)."""
-    def __init__(self, which, w, h):
-        ctx = self.ctx = gl.context(); src = open(os.path.join(HERE, 'shaders', 'evolution.glsl'), encoding='utf-8').read().replace('#version 330', '').strip(); self.w, self.h = w, h; self.p = ctx.program(vertex_shader=gl.VERT, fragment_shader='#version 330\n#define %s\n%s' % (which, src))
+    def __init__(self, which, w, h, file='evolution.glsl'):
+        ctx = self.ctx = gl.context(); src = open(os.path.join(HERE, 'shaders', file), encoding='utf-8').read().replace('#version 330', '').strip(); self.w, self.h = w, h; self.p = ctx.program(vertex_shader=gl.VERT, fragment_shader='#version 330\n#define %s\n%s' % (which, src))
         self.vao = ctx.vertex_array(self.p, [(ctx.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4')), '2f', 'p')]); self.t = [ctx.texture((w, h), 4, dtype='f2') for _ in range(2)]; self.fbo = ctx.framebuffer(color_attachments=self.t)
 
     def set(self, **u):
@@ -320,11 +320,14 @@ class Video(Base):
 
     def __init__(self, song_dir, seed, t0, t1):
         import journeys_video as J; t0 = max(0., J.lift(song_dir, 4, self.BARS, self.DROP) - .02)       # the stretch where the song lifts on bar 5, whatever window was asked for
-        self.slug = os.path.basename(os.path.normpath(song_dir)); self.song_dir, self.seed, self.t0 = song_dir, seed, t0; K.pick('film', ['ancestors'], random.Random(seed)); a = self.a = audio.load(self.slug, t0, t0 + 27.); s = a['song']; B = [f for _, f in a['beats'] if f >= -1]
+        self.slug = os.path.basename(os.path.normpath(song_dir)); self.song_dir, self.seed, self.t0 = song_dir, seed, t0; a = self.a = audio.load(self.slug, t0, t0 + 27.); s = a['song']; B = [f for _, f in a['beats'] if f >= -1]
         n = self.BARS * 4
         if len(B) <= n or not 18 * FPS <= B[n] - B[0] <= 26 * FPS or not gl.available(): print('not rendered: %d bars of this song are not 18 to 26 s, or no EGL here' % self.BARS); sys.exit(3)
         self.f0 = int(round(B[0])); self.B = [x - self.f0 for x in B]; self.t0 = t0 + self.f0 / FPS; self.n = int(round(self.B[n])); self.t1 = self.t0 + self.n / FPS; self.land = int(round(self.B[self.DROP * 4])); self.credit = '\u266a %s \u00b7 %s' % (s.get('title', self.slug), s.get('artist', 'Close Quarters')); self.kick = audio.hits(a['kicks'], a['n'], 7.0)[self.f0:]
-        self.W, self.C = None, None; self.keys = [s[0] for s in STAGES]; self.scr = {}; self.facts = dict(drop=round(self.land / FPS, 2)); d = self.beat(1) - self.beat(0); x = 0.; self.run = {}
+        self.W, self.C = None, None; self.keys = [s[0] for s in STAGES]; self.scr = {}; self.facts = dict(drop=round(self.land / FPS, 2)); self.speeds()
+
+    def speeds(self):
+        x = 0.; self.run = {}
         for i in range(-80, self.n + 1): j, u = self.stage(self.beat(i)); v = lerp(SPEED[self.keys[max(0, j - 1)]], SPEED[self.keys[j]], u); x += v * (self.beat(i + 1) - self.beat(i)); self.run[i] = x
 
     def beat(self, i): B = self.B; return float(np.interp(i, B, range(len(B)))) if i >= 0 else i / (B[1] - B[0])
@@ -490,4 +493,11 @@ class Video(Base):
         super().render(out)
 
 
-if __name__ == '__main__': main(Video, (31.45, 58.))
+def film(song_dir, seed, t0, t1):
+    """Two films so far: `ancestors`, a cell to you, and `fin`, one limb (studio/fin_video.py)."""
+    if K.pick('film', ['ancestors', 'fin'], random.Random(seed)) == 'fin': import fin_video; return fin_video.Fin(song_dir, seed, t0, t1)
+    return Video(song_dir, seed, t0, t1)
+
+
+if __name__ == '__main__':
+    sys.modules['evolution_video'] = sys.modules['__main__']; main(film, (31.45, 58.))

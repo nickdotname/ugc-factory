@@ -38,10 +38,40 @@ lands. The first version ran the counter during the morph, and stills showed "41
 Before it goes live, somebody should open the four papers marked "not opened" (Moody, Evans, Luo, Ni) and the Ekembo and Hylonomus dates.
 
 **Next episodes on the same engine** (not built; the sources are from memory and must be opened first):
-- *fin to hand*: "your hand used to be a fin." One limb, the same bones, from lobe fin to thumb. Shubin, Daeschler & Jenkins 2006, *Nature* 440:764.
 - *light patch to eye*: "this could only tell day from night." A flat patch cups, pinches into a pinhole and grows a lens. Nilsson & Pelger 1994, *Proc. R. Soc. B* 256:53.
 - *jaw bone to ear*: "you hear with bits of an old jaw." Two jaw-joint bones shrink and move into the middle ear. Luo 2011, *Annu. Rev. Ecol. Evol. Syst.* 42:355.
 - *the cell that kept its dinner*: "it swallowed this and never digested it." One cell takes in another, which becomes the mitochondrion. Sagan (Margulis) 1967, *J. Theor. Biol.* 14:225.
 
 **Flicker, measured on the sample (2026-12-24).** Large shared changes of brightness come at most twice (one flash) in any second. In the last push into the
 phone, up to 29% of the picture has edges (rug, hoodie, phone) crossing it 3 or more times a second: movement, not flashing.
+
+## Film 2, `fin`: "your hand used to be a fin."
+
+`studio/fin_video.py`, `studio/shaders/fin.glsl`; knob `film: fin` of the same style, own captions (`evolution-fin.txt`). 12 bars, so a song must give 18 to 24.2 s
+for them, or exit 3. Run it as `CQ_KNOBS='{"film": "fin"}' python studio/evolution_video.py ...` (`--frames`, `--part`, `--join` as above).
+
+**How it works.** A stage is a set of numbers (`POSES`: angles, lengths, curls, thicknesses, skin), not a drawing, and a morph moves the numbers, so no bone
+stretches or tears on the way. `Limb` turns them into 57 round bones of skin, 42 of skeleton and one flat web (fin rays, toe webbing, wing, flipper; its outline
+is 96 points, sent as a distance map). The shader finds the skin, then goes on inwards to the skeleton. The places are film 1's, out of focus, with cameras of their own.
+Colours are the message: amber = one bone, red = two bones, green = small bones, blue = fingers, all the way through.
+
+**What it may say.** The fin's end bones stay green until they are toes: whether fin radials *are* fingers is unresolved, so the film never calls them that.
+Bat, whale and horse are "a cousin, not an ancestor" and carry no date. The hand is a knitted glove and a sleeve: nobody's skin.
+Skin colours, webbing outlines and the exact number of small bones (seven are drawn everywhere; yours has eight) are simplified.
+
+| on screen | source | read on 2026-12-24 (through a summary of the page)? |
+|---|---|---|
+| Eusthenopteron, about 385 million; humerus, radius, ulna in the fin | Wikipedia, Eusthenopteron; the three bones also in Homology (biology) | yes |
+| Tiktaalik, about 375 million; wrist bones; "good for push-ups" (could prop itself up in shallow water); never claimed as a direct ancestor | Wikipedia, Tiktaalik (specimens 375 to 383) | yes |
+| Acanthostega, about 365 million, eight digits on the hand, webbed, for paddling | Wikipedia, Acanthostega. It also says it "lacked wrists": the green bones there are a simplification | yes |
+| Hylonomus, about 318 million; five toes | film 1's date (range 330 to 300 read). Five toes on its front foot is from memory | date range only |
+| Juramaia, about 160 million; the paw | film 1's date (debated). The paw is a stand-in for an early mammal's | not opened |
+| a bat's wing, a whale's flipper, a horse's leg, our hand: the same forelimb | Wikipedia, Homology (biology) | yes |
+| bat: thin ulna fused to the radius, long webbed fingers | Wikipedia, Bat wing development. The short free thumb is from memory | yes |
+| whale: five digits (toothed whales), extra finger bones | Wikipedia, Flipper (anatomy) | yes |
+| horse: ulna fused to the radius, one toe (the middle), splint bones | Wikipedia, Limbs of the horse | yes |
+| Ekembo, about 18 million, an early ape | Wikipedia, Ekembo: 20 to 11.6. The shape of its hand and its grip are from memory (general to apes) | date range |
+
+**Measured on the sample (Talk, 23.6 s, 708 frames, places drawn at 0.6667).** 49 runner-minutes, 15 on the clock in four parts, plus 2 to join. The water level must travel
+all the way from one stage's to the next: clamped, it jumped past the lens on the landing and the picture popped (frames 178 and 217 of the first render).
+Flicker: no whole-picture flashing; at worst, in the whale to horse morph, about 20% of the picture has edges (the limb, the skyline) crossing it 3 or more times in a second.

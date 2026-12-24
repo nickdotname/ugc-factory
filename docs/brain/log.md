@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24: **`evolution`, second film `fin`**, "your hand used to be a fin.": one limb, its bones glowing in four colours, from a lobe fin to a gloved hand holding the phone, by way of a bat, a whale and a horse (cousins, and it says so). **Paused** with the first; posts a day unchanged. [[evolution]]
 - 2026-12-24 (Dylan: "evolution from a microbe to a human, or something weird"): **`evolution`**, "this is your grandparent.", for digital.petri.dish, **paused until he has seen the sample**: a cell to a person on their phone in one 3D morph, 11 stages, dated and sourced, looping through the phone. [[evolution]]
 - 2026-12-24: `studio/reply_context.json` now describes 114 styles (52 added), so replies know what the new formats show; puzzle entries never give the answer. `madeof` test follows its live target.
 - 2026-12-24 (16:11, Dylan on the sample: "Perfect"): **live**: `madeof` on zoom.into.art, one a day in one of `artplay`'s two slots.
