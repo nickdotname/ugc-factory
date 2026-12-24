@@ -247,13 +247,28 @@
   "doubling": {
    "question": [
     "blocks",
-    "sand"
+    "sand",
+    "dominoes",
+    "penny",
+    "pond"
    ],
    "look": [
     "dusk",
     "mint",
     "paper",
-    "slate"
+    "slate",
+    "cream",
+    "leaf",
+    "night",
+    "peach"
+   ],
+   "take": [
+    "still",
+    "flying"
+   ],
+   "turn": [
+    "left",
+    "right"
    ]
   }
  },
@@ -6718,6 +6733,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_doubling_310024.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "doubling",
+   "seed": 310024,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 75.17960000000001,
+    "land": 15.6,
+    "steps": 12,
+    "every": 2,
+    "bar": 28,
+    "question": "blocks",
+    "a": 409600,
+    "b": 531441
+   },
+   "knobs": {
+    "question": "blocks",
+    "take": "flying",
+    "look": "cream",
+    "turn": "right",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -6817,6 +6872,19 @@
     "ink": 3.0,
     "cream": 2.0,
     "plum": 2.0
+   }
+  },
+  "doubling": {
+   "question": {
+    "blocks": 1.0,
+    "dominoes": 1.0,
+    "penny": 1.0,
+    "pond": 1.0,
+    "sand": 1.0
+   },
+   "take": {
+    "still": 1.0,
+    "flying": 1.0
    }
   }
  },
@@ -7068,13 +7136,24 @@
   "doubling": {
    "question": [
     "blocks",
+    "dominoes",
+    "penny",
+    "pond",
     "sand"
    ],
    "look": [
-    "dusk",
-    "mint",
-    "paper",
-    "slate"
+    "cream",
+    "leaf",
+    "night",
+    "peach"
+   ],
+   "take": [
+    "still",
+    "flying"
+   ],
+   "turn": [
+    "left",
+    "right"
    ]
   }
  },
