@@ -4080,6 +4080,78 @@
    },
    "lyrics_proven": false,
    "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s03_hue_297507.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "hue",
+   "seed": 297507,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "gm_grey",
+    "page": "light",
+    "flip": "true",
+    "stripe": "12",
+    "voice": "off",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_hue_3564.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "hue",
+   "seed": 3564,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "rb_violet",
+    "page": "dark",
+    "flip": "false",
+    "stripe": "12",
+    "shape": "square",
+    "grid": "two",
+    "voice": "off",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_34.mp4"
   }
  ],
  "odds": {
@@ -4231,9 +4303,14 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_white",
+    "ob_yellow",
+    "om_teal",
+    "rb_violet",
+    "rc_pink",
+    "rg_gold",
+    "yb_green",
+    "yb_red"
    ],
    "page": [
     "dark",
