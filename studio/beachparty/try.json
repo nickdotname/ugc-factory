@@ -1,1 +1,1 @@
-{"bench": [["CYCLES", 540, 960, 12], ["CYCLES", 720, 1280, 16], ["CYCLES", 720, 1280, 32], ["EEVEE", 540, 960, 16]], "frames": [5, 230], "jobs": 1}
+{"frames": "all", "res": [360, 640], "samples": 12, "jobs": 8, "comb": false}

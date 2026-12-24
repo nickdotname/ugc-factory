@@ -24,8 +24,8 @@ class Dj(Beast):
         R = np.array([[1, 0, 0], [0, np.cos(nod), -np.sin(nod)], [0, np.sin(nod), np.cos(nod)]]).T; a = -.14 * s + tilt; Z = np.array([[np.cos(a), 0, -np.sin(a)], [0, 1, 0], [np.sin(a), 0, np.cos(a)]]); H = I @ R @ Z; X, Y, U = H; r = .345; h = neck + U * (.05 + r * .80)
         self.tube(np.stack([neck - [0, 0, .05], neck + U * .12]), np.repeat(I[:1], 2, 0), np.array([.08, .08]), np.array([.08, .08])); self.paint(SKINC)
         self.ball(h, X, Y, U, (r, r * .95, r * .93), 0, None, 26, 36); self.paint(SKINC); q = lambda x, y, z, rr, c: (self.ball(h + X * x * r + Y * y * r + U * z * r, X, Y, U, np.array(rr) * r, 0), self.paint(c))
-        for z in (-1, 1): q(z * .33, .86, .05 + .12 * look, (.075, .05, .115), '#120c10'); q(z * .33 + .03, .905, .09 + .12 * look, (.022, .02, .03), '#ffffff'); q(z * .36, .83, .27, (.12, .05, .025), HAIR); q(z * .55, .74, -.16, (.12, .06, .08), '#f09a8a'); q(z * .985, 0, .0, (.10, .17, .19), SKINC)
-        q(0, .95, -.06, (.075, .09, .065), '#eab08c'); u = np.linspace(-1, 1, 11); m = h + np.stack([X * x * .27 * r + Y * np.sqrt(1 - (x * .27) ** 2 - .08) * r * .965 + U * r * (-.30 + .10 * x * x) for x in u]); op = .022 + .05 * up + .03 * look; e = np.sqrt(1 - u ** 2) * op; self.tube(m, np.repeat(U[None], 11, 0), e, e * .4, seg=10); self.paint('#7c1f2a')
+        for z in (-1, 1): q(z * .33, .86, .05 + .12 * look, (.075, .05, .115), '#120c10'); q(z * .33 + .03, .905, .09 + .12 * look, (.022, .02, .03), '#ffffff'); q(z * .55, .74, -.16, (.12, .06, .08), '#f09a8a'); q(z * .985, 0, .0, (.10, .17, .19), SKINC)
+        q(0, .95, -.06, (.075, .09, .065), '#eab08c'); u = np.linspace(-1, 1, 11); m = h + np.stack([X * x * .40 * r + Y * np.sqrt(1 - (x * .40) ** 2 - .11) * r * .955 + U * r * (-.36 + .13 * x * x) for x in u]); op = .016 + .030 * up + .035 * look; e = np.sqrt(1 - u ** 2) * op; self.tube(m, np.repeat(U[None], 11, 0), e, e * .4, seg=10); self.paint('#7c1f2a')
         # headphones: band under the hat's brim, two cups with a lit ring
         for z in (-1, 1): q(z * 1.04, -.02, .0, (.13, .27, .30), DARK); q(z * 1.16, -.02, .0, (.05, .17, .19), main)
         # the hat

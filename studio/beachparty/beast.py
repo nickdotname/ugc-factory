@@ -7,9 +7,9 @@ import numpy as np
 SKIN, EYE, MOUTH, CREST, GLOW = range(5)
 KINDS = {
     'tiny': dict(prof=[(0, .30), (.22, .385), (.5, .40), (.74, .385), (1, .30)], eye=.120, eye_s=.60, eye_a=31, mouth_s=.435, mouth_w=.30, arm=.40, armr=.062, leg=.07, foot=.095, ribs=3, fan=.36, span=52, tail=.38),
-    'mid':  dict(prof=[(0, .27), (.24, .345), (.5, .29), (.76, .315), (1, .25)], eye=.084, eye_s=.735, eye_a=34, mouth_s=.61, mouth_w=.33, arm=.56, armr=.052, leg=.13, foot=.095, ribs=5, fan=.33, span=66, tail=.42),
-    'stout': dict(prof=[(0, .34), (.24, .425), (.5, .37), (.76, .36), (1, .27)], eye=.082, eye_s=.72, eye_a=33, mouth_s=.58, mouth_w=.36, arm=.52, armr=.060, leg=.10, foot=.11, ribs=5, fan=.30, span=74, tail=.42),
-    'lean': dict(prof=[(0, .21), (.22, .275), (.5, .235), (.78, .275), (1, .21)], eye=.080, eye_s=.77, eye_a=36, mouth_s=.655, mouth_w=.34, arm=.62, armr=.043, leg=.18, foot=.085, ribs=5, fan=.37, span=58, tail=.42),
+    'mid':  dict(prof=[(0, .27), (.24, .345), (.5, .29), (.76, .315), (1, .25)], eye=.084, eye_s=.735, eye_a=34, mouth_s=.61, mouth_w=.33, arm=.70, armr=.052, leg=.13, foot=.095, ribs=5, fan=.33, span=66, tail=.42),
+    'stout': dict(prof=[(0, .34), (.24, .425), (.5, .37), (.76, .36), (1, .27)], eye=.082, eye_s=.72, eye_a=33, mouth_s=.58, mouth_w=.36, arm=.66, armr=.060, leg=.10, foot=.11, ribs=5, fan=.30, span=74, tail=.42),
+    'lean': dict(prof=[(0, .21), (.22, .275), (.5, .235), (.78, .275), (1, .21)], eye=.080, eye_s=.77, eye_a=36, mouth_s=.655, mouth_w=.34, arm=.74, armr=.043, leg=.18, foot=.085, ribs=5, fan=.37, span=58, tail=.42),
     'giant': dict(prof=[(0, .36), (.22, .43), (.45, .385), (.62, .345), (.82, .30), (1, .225)], eye=.056, eye_s=.775, eye_a=35, mouth_s=.665, mouth_w=.40, arm=.70, armr=.078, leg=.08, foot=.13, ribs=9, fan=.36, span=78, tail=.4),
 }
 REST = dict(z=0., side=0., fwd=0., twist=0., squash=0., hip=0., lean=.12, sway=0., gaze=(0., 0.), lid=.12, open=.35, smile=.05, armL=(.5, .1, .25), armR=(.5, .1, .25), footL=(0., 0., 0.), footR=(0., 0., 0.), fold=0.)
@@ -82,7 +82,7 @@ class Beast:
             p, n, up = self.skin(k['eye_s'], np.pi / 2 - z * np.radians(k['eye_a']), q); fw = unit(n + .55 * self.spine(.7, q)[2]); X = unit(np.cross(fw, up)); U = np.cross(X, fw); c = p - n * re * .36; g = unit(fw + gx * X + gz * U + 0 * z); gl = np.array([(g * X).sum(), (g * U).sum(), (g * fw).sum()])
             self.ball(c, X, U, fw, (re, re * 1.1, re), EYE, lambda d: d @ gl, 26, 30)
             lid = q['lid']      # the cap comes down over the front from the top
-            Zc = unit(U * (.62 - .24 * lid) - fw * (1 - 1.67 * lid)); Yc = np.cross(Zc, X); self.ball(c, X, Yc, Zc, re * 1.09, SKIN, None, 14, 26, cap=np.pi * .52)
+            Zc = unit(U * (.62 - .24 * lid) - fw * (1 - 1.67 * lid) + z * X * .30); Yc = np.cross(Zc, X); self.ball(c, X, Yc, Zc, re * 1.09, SKIN, None, 14, 26, cap=np.pi * .52)
         # mouth: a patch lying on the skin
         nu, nw = 25, 9; u, w = np.meshgrid(np.linspace(-1, 1, nu), np.linspace(-1, 1, nw), indexing='ij'); sh = np.sqrt(np.clip(1 - u ** 2, 0, 1)); o = .012 + q['open'] * .10 * (1 if self.kind != 'giant' else .8); s = k['mouth_s'] + q['smile'] * u ** 2 * 1.2 - q['smile'] * .4 + (w - .75) * o * sh * .5 * (1 + .5 * (w < 0)); th = np.pi / 2 - u * k['mouth_w']
         a, n, up = self.skin(s, th, q, .004); self.add(a.reshape(-1, 3), grid_faces(nu, nw, 0)[:, ::-1] if first else None, MOUTH, w.ravel(), np.abs(u).ravel())
@@ -130,7 +130,7 @@ def dance(name, b, e=1.0):
     elif name == 'bow': c.update(fwd=.42 * d * e - .12, squash=.05 * d, armL=(.75 - .3 * d, -.4 * d + .2, .3), armR=(.75 - .3 * d, -.4 * d + .2, .3), z=-.02 * d, lean=.1 + .45 * e * np.cos(2 * np.pi * b - 1.2))
     elif name == 'swim': c.update(armL=(1.05 + .75 * s, .45, .30), armR=(1.05 - .75 * s, .45, .30), side=-.16 * s * e, twist=.30 * s * e, squash=.07 * d * e, footL=(0, .05, .07 * max(0, -s)), footR=(0, .05, .07 * max(0, s)))
     elif name == 'kick': r = np.floor(b) % 2; c.update(z=.07 * h * e, squash=.07 * d * e, side=(.13 if r else -.13) * h * e, footL=(-.10 * h * r, .20 * h * r * e, .16 * h * r * e), footR=(.10 * h * (1 - r), .20 * h * (1 - r) * e, .16 * h * (1 - r) * e), armL=(1.0 + .3 * s, .1, .4), armR=(1.0 - .3 * s, .1, .4))
-    elif name == 'carry': c.update(armL=(1.88, .12, .10), armR=(1.88, .12, .10), squash=.09 * d * e, side=.05 * s, fwd=-.10, gaze=(0, .6), z=.0)
+    elif name == 'carry': c.update(armL=(1.88, .12, .10), armR=(1.88, .12, .10), squash=.09 * d * e, side=.05 * s, fwd=.10, gaze=(0, .6), z=.0, lean=.62)
     elif name == 'wave': u = max(0., np.cos(2 * np.pi * b / 4)) ** 2; c.update(z=.16 * u, squash=.06 * d * (1 - u), armL=(.55 + 1.35 * u, .15, .35 * (1 - u) + .05), armR=(.55 + 1.35 * u, .15, .35 * (1 - u) + .05), footL=(0, 0, .16 * u), footR=(0, 0, .16 * u), fwd=-.12 * u, open=.3 + .6 * u)
     return c
 

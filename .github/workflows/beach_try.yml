@@ -7,9 +7,6 @@ on:
     paths: ['studio/beachparty/try.json']
 permissions:
   contents: read
-concurrency:
-  group: beach-try
-  cancel-in-progress: false
 jobs:
   plan:
     runs-on: ubuntu-latest
