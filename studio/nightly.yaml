@@ -418,7 +418,7 @@ targets:
   - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
     style: race2
     experiment: true
-    per_night: 2   # 2026-12-23 experiments: still winning 4.66x (1,614 median vs 347, n=7; 6 of 7 passed 800): +1, posts_per_day 8 -> 9. 1 from 2026-12-22 experiments: winning 9.52x (1,590 median vs 167, n=6; 5 of 6 passed 800). Back from 0 (its slot went to the 12-21 switch-ons), posts_per_day 7 -> 8.
+    per_night: 1             # 2026-12-24: one slot to the plow race
     join: 20
   - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
     style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
@@ -435,12 +435,12 @@ targets:
   - campaign: algo_races     # studio/sinksort_video.py: SORT OR SINK, four sorts on slabs over lava, the last one goes under on a bar line
     style: sinksort
     experiment: true
-    per_night: 1
+    per_night: 0             # 2026-12-24: its slot to Vacuum League
     join: 22
   - campaign: algo_races     # studio/downhill_video.py: gradient descent, momentum, RMSprop and Adam on one mountain, first into the lake
     style: downhill
     experiment: true
-    per_night: 1
+    per_night: 0             # 2026-12-24: its slot to the mower race
     join: 22
   - campaign: physics_sims     # studio/dominoes_video.py: 2,000 dominoes, a loop let go on every hit, 0 on a bar line. Paused until Dylan has seen
     style: dominoes            # the sample; when live, tubes' slot; posts_per_day stays as it is.
@@ -481,7 +481,7 @@ targets:
     join: 30
   - campaign: pixel_tests     # studio/missed_video.py (2026-12-24, after a reel Dylan sent): a shell game on the beat, and what you did not see
     style: missed              # meanwhile. Paused until Dylan has seen the sample; when live it takes a tests8 slot (config.yaml's
-    paused: true               # style_quota); posts_per_day stays 8. `drums` (the song's drums leave) at 0 until he has heard it.
+    paused: false            # live 2026-12-24: Dylan saw the sample and said yes ("And yes to all of those")
     experiment: true
     dice: {miss: {stage: 1, drums: 0}, count: {'4': 2, '5': 2, '3': 1}}
     per_night: 1
@@ -501,7 +501,7 @@ targets:
   - campaign: algo_races     # studio/fight_video.py (2026-12-20, after a reel Dylan sent): algorithms fight for one arena,
     style: fight               # same speed, own strategy (studio/fight_sim.py). Live 2026-12-20 after Dylan saw the samples
     experiment: true           # ("These are strong"); no narration on this page (Dylan).
-    per_night: 2   # 2026-12-20: fills the retired pick-a-side slot too, so the page's 7 a day are all made
+    per_night: 2              # the page's second best (median 1,720, one 16.8K)
     join: 20
   - campaign: toon_edits     # @math.explainer: one idea as a solid 3D object (studio/math3d_video.py), what Dylan asked for on 2026-12-18
     style: math3d
@@ -1207,21 +1207,21 @@ targets:
     join: 24
   - campaign: algo_races     # studio/league_video.py (2026-12-24): Vacuum League, the same four vacuums, a new room a race, points, a final on day 7
     style: league            # Paused until Dylan has seen day 1. When it goes live: style_quota league: 1 first in the list, and take sinksort's slot
-    paused: true             # (661, the next weakest, on one read post) by setting it to 0 in both places; posts_per_day stays 9. Not a trial: the
+    paused: false            # live 2026-12-24: Dylan saw the sample and said yes ("And yes to all of those")
     first: true              # profile has to show the days in order. `first`: booked before the backlog, so it can go out the day it was made (src/cli.py).
     trial: false
     per_night: 1
     join: 24
   - campaign: algo_races     # studio/mower_video.py (2026-12-24): vacuum's race on a long lawn, every mower leaves its stripes
     style: mower             # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota mower: 1, and take
-    paused: true             # downhill's slot (sinksort's is the league's); posts_per_day stays 9.
+    paused: false            # live 2026-12-24: Dylan saw the sample and said yes ("And yes to all of those")
     trial: true
     experiment: true
     per_night: 1
     join: 24
   - campaign: algo_races     # studio/plow_video.py (2026-12-24): vacuum's race on a snowed-in lot or a street grid
     style: plow              # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota plow: 1, and take
-    paused: true             # race2's second (or take turns with mower in downhill's); posts_per_day stays 9.
+    paused: false            # live 2026-12-24: Dylan saw the sample and said yes ("And yes to all of those")
     trial: true
     experiment: true
     per_night: 1
@@ -1234,7 +1234,7 @@ targets:
     # floor). Two of three a night are those; beat (116), cups (133) and code leave.
     mix: {test: {'pause|tap': 1}}   # 2026-12-24 experiments: 2 -> 1 with per_night (the one test a night is pause or tap)
     # 2026-12-21: memory, count and pause no longer tell the answer at the end (Dylan's rule for puzzles); shorter by it.
-    per_night: 1               # 2026-12-24 experiments: 2 -> 1, its slot to oddone (losing 153 median vs 2,021, 0.08x, n=62). 2026-12-23 Muse builder: 3 -> 2, its slot to oddone (tests8 ~1,250 median on its last 10, 331 / 680 among them; oddone 2,375 with 91k / 40k / 24k tails). 5 until 2026-11-26
+    per_night: 0             # 2026-12-24: its last slot to `missed` (posts_per_day unchanged)
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
