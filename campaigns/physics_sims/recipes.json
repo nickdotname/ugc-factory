@@ -8590,6 +8590,64 @@
    },
    "lyrics_proven": true,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s03_dominoes_493787.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "dominoes",
+   "seed": 493787,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "total": 2000,
+    "hits": [
+     82,
+     106,
+     131,
+     139,
+     156,
+     164,
+     213,
+     237,
+     262,
+     270,
+     286,
+     294,
+     377,
+     393,
+     401,
+     417,
+     426,
+     474,
+     499,
+     507,
+     517
+    ],
+    "zero": 523,
+    "land": 524,
+    "t0": 71.459,
+    "t1": 91.626
+   },
+   "knobs": {
+    "palette": "heat",
+    "total": "2000",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
@@ -9145,5 +9203,47 @@
     "both"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "tubes": 3,
+   "strings": 4,
+   "dominoes": null,
+   "physics": null,
+   "fluid": null,
+   "stopit": null,
+   "marble": 10,
+   "smoke": 3,
+   "burst": null,
+   "smash": null
+  },
+  "subjects": {
+   "sides": 2,
+   "tubes": 3,
+   "strings": 4,
+   "dominoes": 3,
+   "physics": null,
+   "fluid": null,
+   "stopit": null,
+   "marble": 10,
+   "smoke": 3,
+   "burst": 0,
+   "smash": 4
+  },
+  "extra": [
+   "burst",
+   "dominoes",
+   "fluid",
+   "physics",
+   "smash",
+   "stopit"
+  ],
+  "winners": [
+   "fluid",
+   "physics",
+   "stopit"
+  ]
  }
 }
