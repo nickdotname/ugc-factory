@@ -8721,6 +8721,167 @@
    },
    "lyrics_proven": true,
    "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_stopit_831737.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 831737,
+   "window": [
+    132.51,
+    139.53
+   ],
+   "plan": {
+    "things": [
+     "tv",
+     "sofa"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "tv",
+    "sky": "golden",
+    "ask": "timing",
+    "duo": "none",
+    "world": "neon",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.52,
+    "drums": 0.85,
+    "bass": 0.16,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s02_stopit_892787.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 892787,
+   "window": [
+    29.17,
+    47.63
+   ],
+   "plan": {
+    "things": [
+     "piano"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "piano",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "town",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.33,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s01_stopit_230586.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 230586,
+   "window": [
+    23.69,
+    31.56
+   ],
+   "plan": {
+    "things": [
+     "donut"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "donut",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "town",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.94,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_stopit_21733.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "stopit",
+   "seed": 21733,
+   "window": [
+    165.25,
+    172.11
+   ],
+   "plan": {
+    "things": [
+     "dumbbell"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "dumbbell",
+    "sky": "overcast",
+    "ask": "timing",
+    "duo": "elf",
+    "world": "snow",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.75,
+    "bass": 0.24,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
