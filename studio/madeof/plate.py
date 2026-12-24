@@ -141,5 +141,5 @@ S.render.resolution_x = int(1080 * scale); S.render.resolution_y = int(1920 * sc
 S.view_settings.view_transform = 'Standard'; S.view_settings.exposure = -1.0       # half as bright, so the sunny patches keep their detail; undone by the renderer
 S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'; S.render.image_settings.color_depth = '16'
 if what != 'room':                                                                # only the strip the jars stand in
-    S.render.use_border = True; S.render.use_crop_to_border = False; S.render.border_min_x, S.render.border_max_x = 0, 1; S.render.border_min_y, S.render.border_max_y = 1 - 1660 / 1920, 1 - 1040 / 1920
+    S.render.use_border = True; S.render.use_crop_to_border = False; S.render.border_min_x, S.render.border_max_x = 0, 1; S.render.border_min_y, S.render.border_max_y = 1 - 1640 / 1920, 1 - 1000 / 1920
 S.render.filepath = os.path.abspath(out); bpy.ops.render.render(write_still=True)

@@ -6,7 +6,7 @@ on:
     branches: [madeof-try]
 permissions:
   contents: write
-concurrency: madeof-try
+concurrency: madeof-${{ github.sha }}
 jobs:
   go:
     runs-on: ubuntu-latest

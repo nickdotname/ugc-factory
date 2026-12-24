@@ -14,9 +14,9 @@ UA = {'User-Agent': 'python-urllib/3 (art scans; github actions)'}
 def get(url, raw=False):
     for k in range(5):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r: b = r.read(); return b if raw else json.loads(b)
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r: b = r.read(); return b if raw else json.loads(b)
         except Exception as e:
-            print('  retry', k, e, flush=True); time.sleep(6 * (k + 1))
+            print('  retry', k, e, flush=True); time.sleep(4 * (k + 1))
     return None
 
 
@@ -24,7 +24,7 @@ def main(out, keys):
     os.makedirs(out, exist_ok=True); found = {}
     for w in json.load(open(os.path.join(HERE, 'works.json')))['works']:
         if keys and w['key'] not in keys: continue
-        q = dict(action='query', format='json', prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=2400, redirects=1, titles='File:' + w['file'])
+        q = dict(action='query', format='json', prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=1920, redirects=1, titles='File:' + w['file'])
         d = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(q)); p = next(iter(d['query']['pages'].values())) if d else {}
         if 'imageinfo' not in p:
             s = get('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', format='json', list='search', srnamespace=6, srlimit=12, srsearch='%s %s' % (w['artist'], w['title']))))
