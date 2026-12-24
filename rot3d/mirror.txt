@@ -1,8 +1,7 @@
-blender: total 1421 s for 83
 0 / 413
 90 / 413
 180 / 413
 270 / 413
 360 / 413
 done out/mirror.mp4 {'pair': 'love', 'place': 'noon'}
-wall 1468s cores 4 Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+wall 62s cores 4 Model name:                              AMD EPYC 7763 64-Core Processor
