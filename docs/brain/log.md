@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-23 (21:05, Dylan: "one dylan" is too niche for general people): the odd-one-out titles say "one guy turns the wrong way" and "one guy is moonwalking". Niche pages never use our names in a title: a stranger has to get it at once.
 - 2026-12-23 (18:18, Dylan sent the audio page of Myth of Sisyphus, 1162671412767749): the EDUCATION songs ARE in the music library of the Instagram app; `audio-search` cannot see them because the API lists only tracks cleared for third-party use (it does not find Tame Impala either). One test: the 21:10 post on psychedelic.station carries `audio_id`; if Instagram refuses, it goes out as before with `audio_refused`.
 - 2026-12-23: what.if.town, 12-24 17:00: the hiccups film is booked again as the same film in standard colour range (v2 was full range); the first booking is out of the outbox so it goes out once.
 - 2026-12-23 (17:25, Dylan: are the pages improving or sinking?): **page health**: `scripts/page_health.py` writes [[HEALTH]] each night: every page's share of posts past 450 views, this week against the two before, its state and why, and the live formats that never pass. Limits, rules and other accounts: [[reviews/2026-12-23-page-health]]. `notes_her` and `notes_him` (plain cards, 0 of 74 passed) to two a week.

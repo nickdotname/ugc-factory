@@ -63,7 +63,7 @@ PALETTES = {'neon': ((10, 14, 34), [(90, 220, 255), (255, 90, 140), (120, 255, 1
             'arcade': ((18, 8, 30), [(255, 80, 200), (80, 240, 255), (255, 240, 100)]),
             'forest': ((8, 24, 20), [(150, 240, 170), (240, 230, 150), (120, 200, 255)])}
 CLAIM = {'arrows': ('ONE ARROW SPINS', 'THE WRONG WAY'), 'clocks': ('ONE CLOCK RUNS', 'BACKWARDS'), 'bars': ('ONE OF THESE IS', 'OFF THE BEAT'),
-         'records': ('ONE RECORD SPINS', 'BACKWARDS'), 'spin': ('ONE DYLAN TURNS', 'THE WRONG WAY'), 'moonwalk': ('ONE NICK IS', 'MOONWALKING'), 'nod': ('EVERYONE NODS YES', 'ONE SAYS NO')}
+         'records': ('ONE RECORD SPINS', 'BACKWARDS'), 'spin': ('ONE GUY TURNS', 'THE WRONG WAY'), 'moonwalk': ('ONE GUY IS', 'MOONWALKING'), 'nod': ('EVERYONE NODS YES', 'ONE SAYS NO')}
 LEVELS = ['one', 'three']                         # `three` is off (weight 0) until Dylan has seen it: nightly.yaml `dice:` turns it on
 LEVEL_INK = [(110, 235, 130), (255, 212, 70), (255, 92, 96)]
 PAPER_INKS = [(34, 30, 28), (176, 52, 44), (36, 84, 150)]     # paper has one ink; level 3 needs colours to change
