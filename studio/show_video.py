@@ -87,6 +87,31 @@ def phrase_rows(W, end):
     rows[-1]['t1'] = round(end, 3); return rows
 
 
+PARTS = 4
+
+
+def draw_part(sp, k, tmp):
+    """Part k of PARTS of the picture, every frame counted. 2026-12-24: the renderer lost the last 211 frames of day 3 and tore three others,
+    and said nothing; so each part is checked (all its frames there, no frame torn black at the bottom) and drawn again when it is not whole."""
+    F = round(sp['dur'] * 30); f0, f1 = F * k // PARTS, F * (k + 1) // PARTS; raw, out, sj = (os.path.join(tmp, 'p%d.%s' % (k, e)) for e in ('raw.mp4', 'mp4', 'json'))
+    json.dump(dict(sp, out=raw, span=(f1 - f0) / 30, **{'from': f0 / 30}), open(sj, 'w'), ensure_ascii=False); why = ''
+    for go in range(3):
+        rr = subprocess.run([sys.executable, BUILD, sj], env=PT.chrome_env(), capture_output=True, text=True)
+        if not os.path.exists(raw): why = 'nothing drawn: ' + rr.stdout[-1500:] + rr.stderr[-1500:]; print(why, flush=True); continue
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-frames:v', str(f1 - f0), '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', out], check=True)
+        why = faults(out, f1 - f0); print('part %d/%d, frames %d-%d, try %d: %s' % (k + 1, PARTS, f0, f1, go + 1, why or 'whole'), flush=True)
+        if not why: return out
+        os.remove(raw)
+    sys.exit('part %d could not be drawn whole: %s' % (k + 1, why))
+
+
+def faults(path, want):
+    """What is wrong with a drawn part, or ''. The darkest set is #0d0e12, so a bottom edge of pure black is a torn frame."""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'crop=iw:16:0:ih-16,scale=32:1:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True)
+    low = np.frombuffer(r.stdout, 'uint8').reshape(-1, 32).max(1); torn = np.nonzero(low < 6)[0]
+    return '%d of %d frames' % (len(low), want) if len(low) != want else 'torn frames %s' % torn[:8].tolist() if len(torn) else ''
+
+
 def main():
     global DAY
     song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
@@ -131,8 +156,11 @@ def main():
         files = sorted(os.path.join(snaps, f) for f in os.listdir(snaps) if f.endswith('.png')) if os.path.isdir(snaps) else []
         if files: PT.OT.sheet(files, [os.path.basename(f).split('-at-')[-1][:-4] for f in files], arg('--sheet', out[:-4] + '.png'))
         return
-    rr = subprocess.run([sys.executable, BUILD, sj], env=PT.chrome_env(), capture_output=True, text=True)
-    if not os.path.exists(vid): sys.exit('show scene failed:\n%s%s' % (rr.stdout[-2000:], rr.stderr[-2000:]))
+    if '--part' in sys.argv: shutil.copy(draw_part(sp, int(arg('--part')), tmp), out); shutil.rmtree(tmp, ignore_errors=True); return          # 0..PARTS-1: only the picture of that part
+    ps = [os.path.join(os.path.abspath(arg('--join')), 'part%d.mp4' % k) for k in range(PARTS)] if '--join' in sys.argv else [draw_part(sp, k, tmp) for k in range(PARTS)]
+    lst = os.path.join(tmp, 'l.txt'); open(lst, 'w').write(''.join("file '%s'\n" % p for p in ps)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid], check=True)
+    why = faults(vid, round(dur * 30))
+    if why: sys.exit('the joined picture is not whole: ' + why)
     clip, mix = os.path.join(tmp, 's.wav'), os.path.join(tmp, 'm.m4a')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % song0, '-t', '%.3f' % dur, '-i', PT.master_of(song_dir), '-af', 'afade=t=out:st=%.2f:d=0.7' % (dur - .7), clip], check=True)
     talk = [(0.0, hit - .12), (send, dur)] if hit else [(0.0, dur)]

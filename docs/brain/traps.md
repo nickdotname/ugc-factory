@@ -4,6 +4,7 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
 
 ## Meta / Instagram accounts
 
+- 2026-12-24, the show: HyperFrames gave back 1,799 of 2,010 frames and three torn ones (black at the bottom) and exited 0; `-shortest` then cut the sound to fit, so the file looked finished and had no ending. A long render must be counted, not only exist: `faults()` in studio/show_video.py.
 - **An account must be Creator (professional) and linked to a Facebook Page before the API can see it.** Signing up
   isn't enough. `business_discovery` finds any professional account (handy for its id); `me/accounts` only shows
   Pages the app was granted.
