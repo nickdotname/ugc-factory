@@ -6552,6 +6552,93 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s04_track_959154.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "track",
+   "seed": 959154,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": {
+    "caption": "magnetic north will not stay still",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": 148.27,
+    "lap_frames": 323.08,
+    "seconds": 12.9
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "pole",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_track_755316.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "track",
+   "seed": 755316,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "one day of the Hubble telescope",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 23 Dec 2026, 12:44 UTC",
+    "facts": {
+     "n": "28.5\u00b0",
+     "s": "28.5\u00b0",
+     "n2": "28.5\u00b0"
+    },
+    "lon0": 92.59,
+    "lap_frames": 20.03,
+    "seconds": 12.07,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "single",
+    "subject": "hubble",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -6962,5 +7049,43 @@
     "instrumental"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": 2,
+   "track": null,
+   "under": null,
+   "drops": null,
+   "people": null,
+   "drain": null,
+   "fits": null,
+   "duel": null,
+   "earth": null
+  },
+  "subjects": {
+   "sides": 2,
+   "track": null,
+   "under": 4,
+   "drops": 0,
+   "people": 9,
+   "drain": 2,
+   "fits": 4,
+   "duel": null,
+   "earth": 0
+  },
+  "extra": [
+   "drain",
+   "drops",
+   "duel",
+   "fits",
+   "people",
+   "track",
+   "under"
+  ],
+  "winners": [
+   "duel",
+   "track"
+  ]
  }
 }
