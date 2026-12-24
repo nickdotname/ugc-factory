@@ -8,7 +8,7 @@ Ground: Scotese & Wright (2018) PALEOMAP PaleoDEMs, one every 5 million years, a
 (scripts/build_journeys2.py; CC BY 4.0, doi 10.5281/zenodo.5460860). In between, land is carried from one map to the next along the way its pixels moved.
 It is one published reconstruction: every place and date says "about". Colours are ours (height, no climate claimed). The animals: Dryptosaurus, about
 67-66 million years ago, its bones found in New Jersey, a tyrannosaur relative about 7.5 m long with long arms; feathers are inferred from relatives, none
-were found with it. Brachiosaurus, about 150 million years ago, known from the western United States, and the film says it is not from here. No knobs."""
+were found with it. Brachiosaurus, about 150 million years ago, known from the western United States, and the film says it is not from here. Knobs: film (SUBJECT)."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import earth3d as E, journeys_video as J
@@ -20,6 +20,8 @@ SAYS = [[.95, 1.95, 'the ground you stand on moves'], [2.35, 3.9, 'Dryptosaurus.
 
 
 def plan(song_dir, seed, t0, work):
+    import knobs as K, random
+    K.pick('film', ['pangea'], random.Random(seed))                          # one film a style: the record says so, and the page leaves it alone for a week
     import cv2, numpy as np
     clock = E.Clock(song_dir, J.lift(song_dir, J.beats(song_dir), STEPS, HIT), STEPS, least=1.45); files = {}; J.js(files, 'journey_pangea.js'); ages = list(range(0, 251, 5)); Z = []
     for a in ages:

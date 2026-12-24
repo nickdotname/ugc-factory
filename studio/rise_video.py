@@ -7,7 +7,7 @@ level to the most it could if every glacier and ice sheet on land melted, over N
 It is a ceiling, not a forecast, and it never gives a date. The end point: USGS says approximately 70 m, NASA "more than 60 m", National Geographic 216 ft
 (65.8 m) and "some scientists say it would take more than 5,000 years"; the counter stops at 65 m (213 ft) and says "about". The ground is the Copernicus
 DEM (30 m near, 90 m far): roofs and trees count as ground, heights can be off by several metres, no sea wall or pump is counted. Water stands only where
-it can reach from the open sea (scripts/build_journeys2.py, a flood fill). Heights are drawn EX times as tall. No knobs."""
+it can reach from the open sea (scripts/build_journeys2.py, a flood fill). Heights are drawn EX times as tall. Knobs: film (SUBJECT)."""
 import json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import earth3d as E, journeys_video as J
@@ -18,7 +18,7 @@ PLACES = [('newyork', 0, .92, [(0, -1, 3, 25, 196, 27), (.95, -1, 5, 20, 204, 25
           ('holland', .92, 2.25, [(.85, -12, 4, 36, 246, 30), (2.3, -2, 6, 26, 232, 26)]),
           ('miami', 2.25, 3.5, [(2.2, 11, -2, 30, 128, 27), (3.6, 7, 3, 24, 112, 26)]),
           ('bangladesh', 3.5, 4.7, [(3.4, 10, -30, 430, 186, 50), (4.8, 10, 10, 340, 172, 46)]),
-          ('miami', 4.7, 5.85, [(4.6, -90, 130, 470, 176, 66), (5.95, -100, 165, 500, 182, 72)]),
+          ('miami', 4.7, 5.85, [(4.6, -90, 95, 470, 176, 66), (5.95, -100, 122, 500, 182, 72)]),
           ('newyork', 5.85, 8.2, [(5.8, 2, 10, 60, 176, 34), (6.7, -1, 4, 30, 188, 26), (8, -1, 3, 25, 196, 27)])]
 LEVEL = [(0, 0), (.9, .3), (2.25, 2.4), (3.5, 6.3), (4.7, 18), (5.85, 34), (7, TOP), (8, TOP)]
 SAYS = [[1.0, 2.2, 'the Netherlands'], [2.35, 3.45, 'Miami'], [3.6, 4.65, 'Bangladesh'], [4.8, 5.8, 'Florida'], [5.95, 6.95, 'New York again'], [7.0, 9, 'as high as it can go.<br>that takes thousands of years']]
@@ -41,6 +41,8 @@ def ground(name, work, files):
 
 
 def plan(song_dir, seed, t0, work):
+    import knobs as K, random
+    K.pick('film', ['rise'], random.Random(seed))                          # one film a style: the record says so, and the page leaves it alone for a week
     clock = E.Clock(song_dir, J.lift(song_dir, J.beats(song_dir, 1.9), STEPS, HIT), STEPS, least=1.9); files = {}; J.js(files, 'journey_rise.js'); size = {n: ground(n, work, files) for n in sorted({p[0] for p in PLACES})}
     spec = dict(clock.spec(seed), film='journey_rise.js', places=PLACES, size=size, half=HALF, level=LEVEL, says=SAYS, ex=[2.2, 9], title='if every bit of ice<br>on land melted',
                 src='The most it could rise (USGS: about 70 m; NASA: over 60 m), not a forecast. No sea walls counted; heights include roofs and trees and can be metres off, drawn taller. Copernicus DEM, Sentinel-2 cloudless by EOX<br>' + clock.credit)
