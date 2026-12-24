@@ -229,6 +229,7 @@ jobs:
           # a stats file that is not valid JSON (conflict markers, 2026-12-23) stays out: the last good one is put back
           for f in studio/weights.json studio/clicks.json studio/experiments.json; do [ ! -f "$f" ] || python -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || git checkout -q HEAD -- "$f" || rm -f "$f"; done
           git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md studio/clicks.json studio/EXPERIMENTS.md studio/experiments.json docs/brain/HEALTH.md 2>/dev/null || git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md
+          git add campaigns/*/league.json 2>/dev/null || true      # the Vacuum League's table (studio/vacuumleague.py)
           # no early exit: a commit nightly.py made and could not push goes out here too
           git diff --cached --quiet || git commit -q -m "studio: new videos [skip ci]"
           # The stats files are rewritten whole each run, so on a clash this run's copy wins

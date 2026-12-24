@@ -260,7 +260,7 @@ WOOD, RUG = (150, 118, 92), (92, 84, 118)
 class Video(Base):
     STYLE, SECS, AFTER = 'vacuum', (14.6, 17.7), 3
     HOOK, WHICH, LEFT = 'same room. same speed.', 'which vacuum finishes first?', 'spot'
-    BG = (16, 18, 26)
+    BG = (16, 18, 26); LOOKS = ''
 
     def plan(self, r):
         S0 = self.STYLE; self.room = K.pick('room', sorted(C.PLACES[S0]), r); self.pal = PALS[K.pick('palette', sorted(PALS), r)]
@@ -272,8 +272,12 @@ class Video(Base):
         E = self.end = ends[self.win]; self.speed = E / float(self.land)                    # steps a frame: the winner is done on the bar line; all the same
         self.over = [missed(self.floor, P, E) for P, _ in self.runs]; share = [float(S[min(E, len(S) - 1)]) for _, S in self.runs]; self.second = max((j for j in range(4) if j != self.win), key=lambda j: share[j])
         self.facts = dict(winner=win, second=order[self.second], dock=race[3], steps=E, at_the_line={p: round(s, 3) for p, s in zip(order, share)}, missed=len(self.over[self.second][1]))
-        self.at = [(48, 372), (556, 372), (48, 916), (556, 916)]; rw, rh = GW * CELL, GH * CELL; self.wh = (rw, rh); self.furn = np.zeros((rh, rw, 4), np.float32)
-        self.grounds(rh, rw, random.Random(self.seed + 4))
+        self.place(random.Random(self.seed + 4))
+
+    def place(self, rng):
+        """The room drawn, once, for all four."""
+        S0 = self.LOOKS or self.STYLE; self.at = [(48, 372), (556, 372), (48, 916), (556, 916)]; rw, rh = GW * CELL, GH * CELL; self.wh = (rw, rh); self.furn = np.zeros((rh, rw, 4), np.float32)
+        self.grounds(rh, rw, rng)
         for x, y, w, h, kind in C.PLACES[S0][self.room]: self.piece(x * CELL, y * CELL, w * CELL, h * CELL, kind)
         a = self.furn[..., 3]; self.fsh = cv2.warpAffine(cv2.GaussianBlur(a, (0, 0), 6), np.float32([[1, 0, 7], [0, 1, 9]]), (rw, rh))[..., None] * .45; self.body = [self.machine(c) for c in self.pal]
         F = np.argwhere(self.floor); out = np.argwhere(~self.floor); self.edge = out, F[np.argmin(((out[:, None] - F[None]) ** 2).sum(2), 1)]          # a corner nobody can reach (never counted) goes with the floor next to it
@@ -381,12 +385,18 @@ class Video(Base):
             words.append((j, ax, ay, '100%' if won else '%d%%' % min(99, int(float(S[k]) * 100)), col, won))
         im = Image.fromarray(o); d = ImageDraw.Draw(im)
         for j, x, y, pc, col, won in words:
-            nm = C.name(self.STYLE, self.plans[j]); near = end and j == self.second; c = tuple(col) if won or near or not end else mix(col, (120, 120, 130), .5); d.text((x, y + 28), nm, font=fit(nm, HEAD, 35, 330), fill=c, anchor='lm'); d.text((x + w2, y + 27), pc, font=font(HEAD, 46), fill=(255, 255, 255) if won or near or not end else (170, 172, 182), anchor='rm')
+            nm = self.label(j); near = end and j == self.second; c = tuple(col) if won or near or not end else mix(col, (120, 120, 130), .5); d.text((x, y + 28), nm, font=fit(nm, HEAD, 35, 330), fill=c, anchor='lm'); d.text((x + w2, y + 27), pc, font=font(HEAD, 46), fill=(255, 255, 255) if won or near or not end else (170, 172, 182), anchor='rm')
             if won: d.rounded_rectangle((x + w2 / 2 - 118, y + 236, x + w2 / 2 + 118, y + 334), 22, fill=tuple(col)); d.text((x + w2 / 2, y + 284), '1st', font=font(HEAD, 74), fill=(14, 16, 22), anchor='mm')
             if near: self.rings(d, x, y + 62, f, th, w2, i - self.land)
-        A = C.name(self.STYLE, self.plans[self.win]).lower().capitalize(); B = C.name(self.STYLE, self.plans[self.second]).lower(); n = len(self.over[self.second][1])
-        t = self.HOOK + '\n' + self.WHICH if not end else '%s wins.\n%s missed %s.' % (A, B, 'one ' + self.LEFT if n == 1 else '%d %s' % (n, self.LEFT + ('es' if self.LEFT.endswith('ch') else 's')))
-        return self.type(np.asarray(im), [(t, HEAD, 52, (255, 255, 255), W / 2, 298)], credit=(170, 174, 188), cy=1476)
+        self.extra(im, d, i); return self.type(np.asarray(im), [(self.headline(end), HEAD, 52, (255, 255, 255), W / 2, 298)], credit=(170, 174, 188), cy=self.FOOT)
+
+    FOOT = 1476
+    def label(self, j): return C.name(self.STYLE, self.plans[j])
+    def extra(self, im, d, i): pass                                     # the league's table (league_video.py)
+
+    def headline(self, end):
+        A = self.label(self.win).lower().capitalize(); B = self.label(self.second).lower(); n = len(self.over[self.second][1])
+        return self.HOOK + '\n' + self.WHICH if not end else '%s wins.\n%s missed %s.' % (A, B, 'one ' + self.LEFT if n == 1 else '%d %s' % (n, self.LEFT + ('es' if self.LEFT.endswith('ch') else 's')))
 
     def rings(self, d, x, y, f, th, w2, k):
         """A ring closes on every spot the runner-up missed; the label sits by the biggest."""
@@ -405,6 +415,22 @@ class Video(Base):
             if best is None or hit < best[0] - .5: best = (hit, bx, by)
         _, bx, by = best; d.rounded_rectangle((bx - w / 2, by - 23, bx + w / 2, by + 23), 12, fill=Y); d.text((bx, by), t, font=ft, fill=(22, 20, 10), anchor='mm')
 
+    def rings(self, d, x, y, f, th, w2, k):
+        """A ring closes on every spot the runner-up missed; the label sits by the biggest."""
+        spots = self.over[self.second][1]; Y = (255, 224, 72); u = ease((k - 12) / 9.0)
+        if u <= 0: return
+        at = []
+        for sx, sy, hw, hh, _ in spots:
+            z = 1 + 1.6 * (1 - u); cx, cy = x + (sx + .5) * CELL * f, y + (sy + .5) * CELL * f; rx, ry = max(24, hw * CELL * f + 12) * z, max(24, hh * CELL * f + 12) * z; at.append((cx, cy, rx, ry)); q = min(rx, ry)
+            for g, c, t in ((0, (20, 20, 24), 10), (2, Y, 6)): d.rounded_rectangle((cx - rx + g, cy - ry + g, cx + rx - g, cy + ry - g), q - g, outline=c, width=t)
+        if u < 1: return
+        t = 'missed one' if len(spots) == 1 else 'missed %d' % len(spots); ft = font(HEAD, 32); w = ft.getlength(t) + 28; cx, cy, rx, ry = at[0]
+        best = None
+        for bx, by in ((cx, cy + ry + 32), (cx, cy - ry - 32), (cx + rx + w / 2 + 6, cy), (cx - rx - w / 2 - 6, cy), (x + w2 / 2, y + th / 2)):
+            bx = min(max(bx, x + w / 2 + 8), x + w2 - w / 2 - 8); by = min(max(by, y + 30), y + th - 30)
+            hit = sum(max(0, w / 2 + q[2] + 4 - abs(bx - q[0])) * max(0, 27 + q[3] - abs(by - q[1])) for q in at)
+            if best is None or hit < best[0] - .5: best = (hit, bx, by)
+        _, bx, by = best; d.rounded_rectangle((bx - w / 2, by - 23, bx + w / 2, by + 23), 12, fill=Y); d.text((bx, by), t, font=ft, fill=(22, 20, 10), anchor='mm')
 
 if __name__ == '__main__':
     if sys.argv[1:] == ['--table']:
