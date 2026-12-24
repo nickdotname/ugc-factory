@@ -11,7 +11,7 @@ from show import episodes as EP  # noqa: E402
 PAGE = Path(ROOT, "studio/animkit/skills/clay/clay.html").read_text(encoding="utf-8")
 KEY = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())  # noqa: E731
 
-SAY = lambda line: line.replace("{n}", "three hundred and twelve").replace("{m}", "three hundred and eleven").replace("{empty}", "six hundred and eighty-eight")  # noqa: E731
+SAY = lambda line: line.replace("{n}", "three hundred and twelve").replace("{m}", "three hundred and eleven")  # noqa: E731
 
 
 DAYS = {**{str(d): e for d, e in EP.E.items()}, **{"%d%s" % (d, s): e for d, b in EP.BOTH.items() for s, e in b.items()}}
@@ -50,7 +50,7 @@ def test_every_cue_is_a_word_of_its_line(day):
                 word, _, nth = c.partition("#")
                 assert KEY(word) in said, (line, c)
                 spoken = [KEY(w) for w in SAY(line).replace("-", " ").split()]
-                assert c in ("{n}", "{empty}") or spoken.count(KEY(word)) == int(nth or 1), ("said twice: word#2 is the second time", line, c)
+                assert c == "{n}" or spoken.count(KEY(word)) == int(nth or 1), ("said twice: word#2 is the second time", line, c)
 
 
 @pytest.mark.parametrize("day", sorted(DAYS))
@@ -73,19 +73,14 @@ def test_the_day_opens_on_the_count_it_was_left_at():
     assert SV.fill("{m}", 312) == "311"
 
 
-def test_the_seats_say_the_true_number_whichever_way_it_goes():
+def test_a_day_with_an_open_vote_speaks_plainly():
     pytest.importorskip("numpy"); pytest.importorskip("soundfile")
     import show_video as SV
-    SV.DAY = 3
-    was = EP.WAS[3]
-    for n, words in ((was, "nobody new"), (was + 1, "one new person sat"), (was + 4, "four new people sat"), (was - 1, "one person got up"), (was - 2, "two people got up")):
-        assert words in SV.say("{arrive}", n)
-    assert SV.fill("{empty} EMPTY", 312) == "688 EMPTY" and SV.say("{empty}", 312) == "six hundred and eighty-eight"
-    for side in EP.BOTH[3].values():
-        props = [x.get("prop", "") for para in side if para[0] != "song" for _, x in para]
-        assert "hall:{n}" in props and "hall:{n};dogs" in props
-        assert not re.search(r"[{}]", " ".join(SV.say(line, was) for para in side if para[0] != "song" for line, _ in para))
-    assert "{n}" in EP.CAPTION[3] and EP.CAPTION[3].startswith("Follow @close__quarters")
+    for day, both in EP.BOTH.items():
+        SV.DAY = day
+        for side in both.values():
+            told = " ".join(SV.say(line, 312) for para in side if para[0] != "song" for line, _ in para)
+            assert not re.search(r"[{}]", told) and "thousand followers" in told and "seat" not in told
 
 
 def test_a_day_is_not_rendered_before_its_vote_is_read():
