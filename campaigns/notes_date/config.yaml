@@ -158,7 +158,6 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {edit_date: 1}   # 2026-12-22 new format live (Dylan); one slot a day, the rest as before
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

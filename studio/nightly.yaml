@@ -1244,8 +1244,7 @@ targets:
     retire: {look: [notes], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
   - campaign: notes_her     # crying.in.trader.joes: girl's-voice text page (studio/text_her_video.py)
     style: notes_her
-    weekly: 2        # 2026-12-23: 0 of 35-39 posts passed 450 views; kept (Dylan: do not replace the notes completely), but twice a week
-    per_night: 1               # 5 until 2026-11-26
+    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: toon_edits     # @rubberhose.radio
@@ -1306,7 +1305,7 @@ targets:
   - campaign: notes_date     # @situationship.notes
     style: notes_date          # back 2026-12-18 (Dylan: "situation notes unlocked trials"); paused 2026-11-26 for weak reach
     trial_share: 0.5           # half the cards go out as trial reels (to non-followers first)
-    per_night: 1   # 2026-12-22: a slot to unsent and edit. Was 2
+    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: lowpoly_stories     # @what.if.town
@@ -1349,13 +1348,12 @@ targets:
     join: 26                      # 15 until 2026-12-16: the story now visits all four worlds (~24 s)
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
-    per_night: 1   # 2026-12-22: a slot to unsent and edit. Was 2
+    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [paper], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
-    weekly: 2        # 2026-12-23: 0 of 35-39 posts passed 450 views; kept (Dylan: do not replace the notes completely), but twice a week
-    per_night: 1               # 5 until 2026-11-26
+    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
   # 2026-12-21 (Dylan: "make the song the punchline"): a setup on the page's card, the sung line answers it on a cue
@@ -1363,26 +1361,22 @@ targets:
   # Paused until Dylan has seen the samples. The renderer sets its own window (the line ~2-4 s in, 1.5 s after it).
   - campaign: notes_her
     style: punch_her
-    paused: false
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
     trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
   - campaign: notes_him
     style: punch_him
-    paused: false
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
     trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
   - campaign: notes_date
     style: punch_date
-    paused: false
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
     trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
   - campaign: notes_college
     style: punch_college
-    paused: false
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
     trial_share: 0.5           # half go to non-followers first (these pages have no trial_graduation, so not `trial: true`)
   # 2026-12-21: the line on a real-looking thing that moves to finish it (studio/sign_video.py, bank studio/notes/signs.json).
@@ -1392,92 +1386,81 @@ targets:
   # penletter_ok), so this only makes something when a song has a new letter in studio/penletter/letters/.
   - campaign: notes_her
     style: penletter
-    paused: false              # live 2026-12-22: Dylan saw it and said yes. One letter so far, so one post
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
   - campaign: notes_her
     style: sign_her
     trial: true                # 2026-12-21 Dylan: "we can test them but idk if they'll do as well": two pages, trial reels only
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
   - campaign: notes_him
     style: sign_him
     trial: true                # 2026-12-21 Dylan: "we can test them but idk if they'll do as well": two pages, trial reels only
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
   - campaign: notes_date
     style: sign_date
-    paused: true
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
   - campaign: notes_college
     style: sign_college
-    paused: true
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 12
   # 2026-12-22: text with one thing to wait for (studio/typed_video.py, bank studio/notes/typed.json). unsent: an answer typed,
   # deleted, typed again, then what is really sent. edit: a note corrected a line at a time, the title last. Paused until
   # Dylan has seen the samples. When he says yes: un-pause and set notes_<page> per_night to 0, never more posts a day.
   - campaign: notes_her
     style: unsent_her
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: notes_him
     style: unsent_him
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: notes_date
     style: unsent_date
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: notes_college
     style: unsent_college
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: notes_her
     style: edit_her
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: notes_him
     style: edit_him
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: notes_date
     style: edit_date
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: notes_college
     style: edit_college
-    paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-24: OFF, Dylan: "these animated notes posts aren't worth it"; its stock is retired too
     join: 20
     trial_share: 0.5
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
