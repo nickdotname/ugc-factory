@@ -3554,6 +3554,70 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_inside_91329.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "inside",
+   "seed": 91329,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.9763,
+    "t1": 67.01796666666667,
+    "route": [
+     "bedroom",
+     "globe",
+     "lunch",
+     "book",
+     "play",
+     "bedroom"
+    ],
+    "seen": {
+     "1 globe": [
+      1.792,
+      2.375
+     ],
+     "2 lunch": [
+      5.125,
+      5.75
+     ],
+     "3 book": [
+      7.542,
+      8.542
+     ],
+     "4 play": [
+      10.125,
+      10.875
+     ],
+     "5 bedroom": [
+      12.708,
+      12.833
+     ]
+    },
+    "line": "where the toys go when you grow up"
+   },
+   "knobs": {
+    "route": "globe",
+    "hunt": "key",
+    "words": "home",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "menu": {
@@ -3805,6 +3869,26 @@
     "friday night, 2003",
     "don't blink"
    ]
+  },
+  "inside": {
+   "route": [
+    "globe",
+    "weather",
+    "lunch",
+    "tank",
+    "book",
+    "space",
+    "play"
+   ],
+   "hunt": [
+    "duck",
+    "sock",
+    "key"
+   ],
+   "words": [
+    "hunt",
+    "home"
+   ]
   }
  },
  "offers": {
@@ -4050,6 +4134,26 @@
     "friday night, 2003",
     "don't blink"
    ]
+  },
+  "inside": {
+   "route": [
+    "globe",
+    "weather",
+    "lunch",
+    "tank",
+    "book",
+    "space",
+    "play"
+   ],
+   "hunt": [
+    "duck",
+    "sock",
+    "key"
+   ],
+   "words": [
+    "hunt",
+    "home"
+   ]
   }
  },
  "odds": {
@@ -4072,5 +4176,37 @@
     "photo": 0.0
    }
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": 2,
+   "defrag": null,
+   "liminal": 5,
+   "inside": null,
+   "corner": null,
+   "onenight": null,
+   "memory": 17,
+   "memorytake": null,
+   "dream": 3
+  },
+  "subjects": {
+   "sides": 2,
+   "defrag": 0,
+   "liminal": 5,
+   "inside": 0,
+   "corner": 3,
+   "onenight": 3,
+   "memory": 17,
+   "memorytake": 3,
+   "dream": 3
+  },
+  "extra": [
+   "corner",
+   "inside",
+   "memory",
+   "onenight"
+  ],
+  "winners": []
  }
 }
