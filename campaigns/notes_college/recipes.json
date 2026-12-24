@@ -251,11 +251,15 @@
     "fixation.2",
     "fixation.3",
     "suspended.1",
-    "suspended.4"
+    "suspended.4",
+    "myth-of-sisyphus.1",
+    "myth-of-sisyphus.2"
    ],
    "setup": [
     "fixation.1#1",
-    "suspended.1#1"
+    "suspended.1#1",
+    "myth-of-sisyphus.1#1",
+    "myth-of-sisyphus.1#2"
    ],
    "kind": [
     "pov",
@@ -2530,6 +2534,53 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_punch_college_135255.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "punch_college",
+   "seed": 135255,
+   "window": [
+    53.574,
+    61.17
+   ],
+   "plan": {
+    "caption": "12 pages due at midnight. it's 9",
+    "kind": "statement",
+    "t0": 53.574,
+    "t1": 61.17,
+    "cue": 2.38,
+    "hit": 55.954,
+    "moment": "myth-of-sisyphus.1",
+    "line": "I'm not alright, I ain't pushing up this boulder by tonight,",
+    "explicit": true,
+    "page": "college",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "myth-of-sisyphus.1",
+    "setup": "myth-of-sisyphus.1#1",
+    "kind": "statement",
+    "look": "mint",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal bright",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2787,11 +2838,12 @@
   },
   "punch_college": {
    "moment": [
-    "suspended.1",
-    "suspended.4"
+    "myth-of-sisyphus.1",
+    "myth-of-sisyphus.2"
    ],
    "setup": [
-    "suspended.1#1"
+    "myth-of-sisyphus.1#1",
+    "myth-of-sisyphus.1#2"
    ],
    "kind": [
     "pov",
