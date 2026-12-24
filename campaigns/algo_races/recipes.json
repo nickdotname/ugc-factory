@@ -4196,6 +4196,60 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sinksort_758726.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sinksort",
+   "seed": 758726,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "lineup": [
+     "insertion",
+     "selection",
+     "heap",
+     "cocktail"
+    ],
+    "order": [
+     "insertion",
+     "heap",
+     "selection",
+     "cocktail"
+    ],
+    "steps": {
+     "insertion": 175,
+     "selection": 206,
+     "heap": 195,
+     "cocktail": 225
+    },
+    "budget": 211,
+    "lead_changes": 22,
+    "t0": 109.923,
+    "t1": 127.923,
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "insertion-selection-heap-cocktail",
+    "palette": "arcade",
+    "bars": "20",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
