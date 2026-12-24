@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where the two of them are in every cut-out frame: the body's joints and the face's lines, found once and kept in git.
 
-    PYTHONPATH=<ai-edge-litert> python studio/bandworlds/track.py MODELS_DIR [CLIP_ID ...]
+    PYTHONPATH=<ai-edge-litert> python studio/bandworlds/track.py MODELS_DIR [CLIP_ID ... | film]
 
 MODELS_DIR holds pose_landmark_full.tflite and face_landmark.tflite (both inside the mediapipe wheel,
 Apache 2.0; nothing to download at night). One studio/bandworlds/track/<clip>.npz per clip of studio/lofi/index.json:
@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.di
 def run(models, ids):
     from ai_edge_litert.interpreter import Interpreter
     import lofi_lib as L
+    from bandworlds import people as P_
     find = lambda n: glob.glob(os.path.join(models, '**', n), recursive=True)[0]
     pose = Interpreter(find('pose_landmark_full.tflite'), num_threads=2); face = Interpreter(find('face_landmark.tflite'), num_threads=2)
     for it in (pose, face): it.allocate_tensors()
@@ -24,11 +25,11 @@ def run(models, ids):
     def crop(im, c, size, ang, n):
         k = n / size; a, b = np.cos(ang) * k, np.sin(ang) * k; M = np.array([[a, b, 0], [-b, a, 0]]); M[:, 2] = n / 2 - M[:, :2] @ c
         return cv2.warpAffine(im, M, (n, n), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_LINEAR, borderValue=(.55, .55, .55)), cv2.invertAffineTransform(M)
-    for c in L.index()['clips']:
-        if ids and c['id'] not in ids: continue
+    for c in L.index()['clips'] + P_.film()['clips']:
+        if ids and c['id'] not in ids and not (ids == ['film'] and c.get('film')): continue
         P, F, S, G = [], [], [], []; roi = None; froi = None
         for k in range(1, c['frames'] + 1):
-            f = L.frame(c['id'], k)
+            f = P_.frame(c['id'], k)
             if f is None: P.append(np.zeros((33, 3))); F.append(np.zeros((468, 2))); S.append(0.); G.append((0., 0.)); roi = froi = None; continue
             a = np.asarray(f, np.float32) / 255; im = a[..., :3] * a[..., 3:] + .55 * (1 - a[..., 3:])
             if roi is None:

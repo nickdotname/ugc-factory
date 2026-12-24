@@ -251,11 +251,15 @@
     "fixation.2",
     "fixation.3",
     "suspended.1",
-    "suspended.4"
+    "suspended.4",
+    "myth-of-sisyphus.1",
+    "myth-of-sisyphus.2"
    ],
    "setup": [
     "fixation.1#1",
-    "suspended.1#1"
+    "suspended.1#1",
+    "myth-of-sisyphus.1#1",
+    "myth-of-sisyphus.1#2"
    ],
    "kind": [
     "pov",
@@ -2493,6 +2497,162 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_notes_college_561631.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 561631,
+   "window": [
+    46.05,
+    54.05
+   ],
+   "plan": {
+    "caption": "who's in the group chat called \"bio???\":",
+    "kind": "list"
+   },
+   "knobs": {
+    "line": "c189",
+    "kind": "list",
+    "look": "mint",
+    "ink": "black",
+    "face": "tall",
+    "set": "card",
+    "duo": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal bright",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.35,
+    "bass": 0.25,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_punch_college_135255.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "punch_college",
+   "seed": 135255,
+   "window": [
+    53.574,
+    61.17
+   ],
+   "plan": {
+    "caption": "12 pages due at midnight. it's 9",
+    "kind": "statement",
+    "t0": 53.574,
+    "t1": 61.17,
+    "cue": 2.38,
+    "hit": 55.954,
+    "moment": "myth-of-sisyphus.1",
+    "line": "I'm not alright, I ain't pushing up this boulder by tonight,",
+    "explicit": true,
+    "page": "college",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "myth-of-sisyphus.1",
+    "setup": "myth-of-sisyphus.1#1",
+    "kind": "statement",
+    "look": "mint",
+    "ink": "white",
+    "face": "tall",
+    "set": "card",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal bright",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_unsent_college_914774.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "unsent_college",
+   "seed": 914774,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "did you eat my leftovers",
+    "page": "college",
+    "t0": 34.9514,
+    "t1": 49.08473333333333,
+    "hit": 8.863
+   },
+   "knobs": {
+    "script": "college1",
+    "look": "sky",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s06_edit_college_323126.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "edit_college",
+   "seed": 323126,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "my essay, due 11:59",
+    "page": "college",
+    "t0": 109.2784,
+    "t1": 124.67840000000001,
+    "hit": 11.538,
+    "trial": true
+   },
+   "knobs": {
+    "script": "college3",
+    "look": "lilac",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple bright",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -2671,7 +2831,6 @@
     "c158",
     "c159",
     "c160",
-    "c161",
     "c162",
     "c163",
     "c164",
@@ -2751,11 +2910,12 @@
   },
   "punch_college": {
    "moment": [
-    "suspended.1",
-    "suspended.4"
+    "myth-of-sisyphus.1",
+    "myth-of-sisyphus.2"
    ],
    "setup": [
-    "suspended.1#1"
+    "myth-of-sisyphus.1#1",
+    "myth-of-sisyphus.1#2"
    ],
    "kind": [
     "pov",
@@ -2828,5 +2988,26 @@
     "lilac"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "notes_college": null,
+   "punch_college": null,
+   "unsent_college": null,
+   "edit_college": null
+  },
+  "subjects": {
+   "notes_college": 0,
+   "punch_college": 0,
+   "unsent_college": 5,
+   "edit_college": 4
+  },
+  "extra": [
+   "edit_college",
+   "notes_college",
+   "unsent_college"
+  ],
+  "winners": []
  }
 }

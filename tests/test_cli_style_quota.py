@@ -129,6 +129,17 @@ class TestStyleQuota:
         hooks = {(n, o.selection.hook) for n, o in picks} | {(n, o.selection.hook) for n, o in rest}
         assert len(hooks) == 3
 
+    def test_a_stand_in_takes_the_slot_only_when_the_style_has_nothing_new(self, tmp_path, monkeypatch) -> None:
+        config = _config(tmp_path, monkeypatch, style_quota={"cutout": 1}, stand_in={"cutout": "band"})
+        run = lambda pools: cli._quota_picks(
+            config, _selector(config), pools, {s: 1.0 for s in SONGS}, 1, cli._clip_styles(config), NOW, StructuredLogger({}, io.StringIO()),
+        )[0]
+        assert _styles_of(run({s: (_library(), History()) for s in SONGS}), config) == Counter({"cutout": 1})
+        spent = {s: (_library(), History(entries=[_posted(s, "hook_01.mp4", config, 9), _posted(s, "hook_02.mp4", config, 9)])) for s in SONGS}
+        assert _styles_of(run(spent), config) == Counter({"band": 1})
+        left = cli._beyond_quota(config, spent)          # and it gets that slot only, never an ordinary one beside it
+        assert not {STYLE_OF[h] for lib, _h in left.values() for h in lib.hooks} & {"cutout", "band"}
+
     def test_the_quota_never_exceeds_the_count(self, tmp_path, monkeypatch) -> None:
         config = _config(tmp_path, monkeypatch, style_quota={"cutout": 2, "band": 2})
         picks, _ = cli._quota_picks(

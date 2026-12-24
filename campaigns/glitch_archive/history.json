@@ -2235,6 +2235,78 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-24T09:35:09.695797Z",
+      "item_id": "1cf1a0af-1ad8-423e-97de-5f75c725756d",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "this is what one wrong byte does\nno effects: a JPEG, changed and opened again\n🎧 Evil Close Quarters – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.513,
+        "anchor_y": 0.542,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-f62ea135-10b2-4e3a-96e0-7e926479a4c1",
+      "post_ids": {
+        "glitch_ig": "igo-f62ea135-10b2-4e3a-96e0-7e926479a4c1"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-24T09:35:09.695797Z",
+      "item_id": "a677fafb-bd82-4654-b4c6-cdc1852656c6",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the last frame melts into the first. it never ends.\n🎧 Hair of the Dog – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.719,
+        "anchor_y": 0.36,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-f105022a-e4fb-4df3-bcfd-394f96e891b8",
+      "post_ids": {
+        "glitch_ig": "igo-f105022a-e4fb-4df3-bcfd-394f96e891b8"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
     }
   ]
 }

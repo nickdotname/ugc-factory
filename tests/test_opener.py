@@ -12,13 +12,15 @@ sys.path.insert(0, os.path.join(REPO, 'studio'))
 TEXT = {'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college'}
 BAND = {'band', 'producer', 'lofi', 'cursor', 'cutout', 'mv'}          # their first seconds are the faces and hook.py's lines
 LATER = {'ascii', 'illusion', 'stare', 'hue', 'measure', 'lowpoly', 'town'}   # files other work had open on 2026-12-02
-ASKED = {'drops', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'clones', 'rhymes', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'pentip', 'boss', 'onenight', 'skit', 'receipt', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'flight', 'cane', 'hollow', 'spinodd', 'detail', 'math3d', 'portrait', 'touch', 'kickgame', 'memory', 'postcard', 'angle', 'depth', 'turing', 'ebru', 'marble', 'smoke', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'sides', 'strings', 'bauhaus', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'race2', 'fight', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot',
+ASKED = {'townlaw', 'drops', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'clones', 'rhymes', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'pentip', 'boss', 'onenight', 'skit', 'receipt', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'flight', 'cane', 'hollow', 'spinodd', 'detail', 'math3d', 'portrait', 'touch', 'kickgame', 'memory', 'postcard', 'angle', 'depth', 'turing', 'ebru', 'marble', 'smoke', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'sides', 'strings', 'bauhaus', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'race2', 'fight', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot',
          'arcadetake', 'triptake', 'memorytake', 'onetake', 'blox', 'holo', 'mind', 'spirit', 'math', 'tubes', 'punch_her', 'punch_him', 'punch_date', 'punch_college'}         # their question is on frame 0 and the picture is choreographed to the beats: nothing to open with
-ASKED |= {'jump'}
+ASKED |= {'inside', 'jump'}
 ASKED |= {'gags', 'clones', 'rhymes', 'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks', 'doubling'}      # 2026-12-22: moving on frame 0, one line, a bar line to wait for
 ASKED |= {'bandworlds'}      # 2026-12-23: the two of them, dancing, on frame 0
 ASKED |= {'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
+ASKED |= {'lyricmat'}      # 2026-12-23: running on frame 0
 ASKED |= {'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
+ASKED |= {'medium'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'freeze'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'burst'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'insides'}      # 2026-12-22: the machine is running on frame 0
@@ -27,6 +29,7 @@ ASKED |= {'tale'}      # 2026-12-23: a story from frame 0
 ASKED |= {'turn'}      # 2026-12-23: a fact told from frame 0
 ASKED |= {'carts'}      # 2026-12-23: the game is being played on frame 0
 NATIVE = {'peek', 'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
+ASKED |= {'mower', 'plow'}      # 2026-12-24: driving on frame 0, one line, a bar line to wait for
 ASKED |= {'mazedash'}      # 2026-12-23: running from frame 0
 
 

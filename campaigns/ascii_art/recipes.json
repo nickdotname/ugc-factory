@@ -113,7 +113,21 @@
     "narcissus",
     "snowdrop",
     "violet",
-    "daffodil"
+    "daffodil",
+    "stormsea",
+    "waterfall",
+    "nightmarket",
+    "whale",
+    "escalator",
+    "snowglobe",
+    "campfire",
+    "merrygoround",
+    "planewindow",
+    "balloons",
+    "volcano",
+    "coaster",
+    "tornado",
+    "bowling"
    ],
    "opener": [
     "none",
@@ -8187,6 +8201,252 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s02_ascii_543696.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 543696,
+   "window": [
+    27.33,
+    38.24
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "blue",
+     "hoops_wall": "brick",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    },
+    "trial": true
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "rain",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_cover_ascii_180263.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "cover_ascii",
+   "seed": 180263,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "window": [
+     123.35,
+     137.47
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_cover_ascii_758300.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "cover_ascii",
+   "seed": 758300,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "window": [
+     121.78,
+     136.47
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_cover_ascii_771948.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 771948,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "window": [
+     76.42,
+     91.36
+    ],
+    "piece": "cube",
+    "band": false,
+    "trial": false,
+    "title": "Solve",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "cube",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s01_cover_ascii_588623.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 588623,
+   "window": [
+    19.35,
+    28.52
+   ],
+   "plan": {
+    "window": [
+     19.35,
+     28.52
+    ],
+    "piece": "launch",
+    "band": false,
+    "trial": true,
+    "title": "Liftoff",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "launch",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.64,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s04_cover_ascii_803724.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 803724,
+   "window": [
+    76.37,
+    84.06
+   ],
+   "plan": {
+    "window": [
+     76.37,
+     84.06
+    ],
+    "piece": "glass",
+    "band": false,
+    "trial": false,
+    "title": "Glass",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "glass",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.85,
+    "bass": 0.58,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
@@ -8278,7 +8538,21 @@
     "narcissus": 8.0,
     "snowdrop": 0.0,
     "violet": 0.0,
-    "daffodil": 0.0
+    "daffodil": 0.0,
+    "stormsea": 8.0,
+    "waterfall": 8.0,
+    "nightmarket": 8.0,
+    "whale": 8.0,
+    "escalator": 8.0,
+    "snowglobe": 8.0,
+    "campfire": 8.0,
+    "merrygoround": 8.0,
+    "planewindow": 8.0,
+    "balloons": 8.0,
+    "volcano": 8.0,
+    "coaster": 8.0,
+    "tornado": 8.0,
+    "bowling": 8.0
    }
   },
   "sides": {
@@ -8395,7 +8669,21 @@
     "narcissus",
     "snowdrop",
     "violet",
-    "daffodil"
+    "daffodil",
+    "stormsea",
+    "waterfall",
+    "nightmarket",
+    "whale",
+    "escalator",
+    "snowglobe",
+    "campfire",
+    "merrygoround",
+    "planewindow",
+    "balloons",
+    "volcano",
+    "coaster",
+    "tornado",
+    "bowling"
    ],
    "opener": [
     "none",
@@ -8451,5 +8739,25 @@
     "filter"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": 2,
+   "ascii": 5,
+   "cover_ascii": null
+  },
+  "subjects": {
+   "sides": 2,
+   "ascii": 5,
+   "cover_ascii": null
+  },
+  "extra": [
+   "ascii",
+   "cover_ascii"
+  ],
+  "winners": [
+   "cover_ascii"
+  ]
  }
 }

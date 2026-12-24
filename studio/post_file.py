@@ -40,7 +40,8 @@ if acct.get('provider') not in ('instagram', 'youtube'):          # this account
     B = BufferPublisher(key, get_logger(command='post_file'), organization_id=acct.get('organization_id'))
     if a.replace.strip(): B.delete_post(a.replace.strip()); print('took back', a.replace)          # first the old one: two copies would be worse than none
     r = B.create_post(PublishRequest(
-        channel_id=str(acct['channel_id']), text=text, video_url='%s/%s/%s' % (base, tag, nm), scheduled_for=max(at, now + datetime.timedelta(minutes=3)), share_to_feed=True))
+        channel_id=str(acct['channel_id']), text=text, video_url='%s/%s/%s' % (base, tag, nm), scheduled_for=max(at, now + datetime.timedelta(minutes=3)), share_to_feed=True,
+        trial=bool(acct.get('trial_reels')), trial_graduation=acct.get('trial_graduation') if acct.get('trial_reels') else None))   # trial_lane is the nightly's: the show is a regular reel
     logged(r.post_id); print('Buffer holds', r.post_id, 'for', name, 'at', r.scheduled_for); sys.exit()
 pid = 'igo-' + str(uuid.uuid4())
 item = dict(id=pid, channel_id=str(acct['channel_id']), status='queued', video_url='%s/%s/%s' % (base, tag, nm),

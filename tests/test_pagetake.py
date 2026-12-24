@@ -42,7 +42,7 @@ def test_wired_paused_and_in_the_pages_own_settings():
     assert sorted((x['style'], x['campaign']) for x in t) == sorted(STYLES.items())
     for x in t:
         assert not x.get('paused') and x['per_night'] == (0 if x['style'] == 'memorytake' else 1) and x['audio'] == 'instrumental' and x['join'] >= 25      # memorytake off 2026-12-22: its slot is corner's
-    assert [x for x in t if x['style'] == 'arcadetake'][0]['mix'] == {'grade': {'sa': 1}, 'light': {'night': 1}}
+    assert [x for x in t if x['style'] == 'arcadetake'][0]['mix'] == {'grade': {'sa': 1}}      # night, golden and snow take turns since 2026-12-23 (nightly.py ALSO)
 
 
 def test_no_blox_on_these_pages():

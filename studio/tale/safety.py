@@ -154,8 +154,8 @@ class Film:
     def draw(self, t):
         t = min(t, self.dur - 1e-3); p = Pen(PALE); b = self.B.pulse(t); L = self.L; glare = True
         if t < self.c1:
-            z = 1 + .03 * b * (t > self.wake) + .05 * ramp(t, 0, self.c1)
-            with p.at(540, 830, 0, z): p.c.translate(-540, -830); self.whole(p, t, t >= self.wake)
+            o = ease(ramp(t, .35, 1.9)); z = lerp(3.0, 1., o) + .03 * b * (t > self.wake) + .05 * ramp(t, 1.9, self.c1)            # frame 0: one of them, close, and no eyes
+            with p.at(540, lerp(690, 830, o), 0, z): p.c.translate(-lerp(290, 540, o), -lerp(385, 830, o)); self.whole(p, t, t >= self.wake)
         elif t < self.c2:
             m = self.R.said(1, 'masks'); on = self.R.said(1, 'yours') + .25; pan = self.R.said(1, 'person') - .1; al = self.R.said(1, 'also') - .15; q = ease(ramp(t, pan, pan + .5)); w = ease(ramp(t, al, al + .9)); z = lerp(1.95, .62, w)
             p.ink(WHITE); p.c.paint(); p.box(0, 0, W, 330).fill(PALE); 

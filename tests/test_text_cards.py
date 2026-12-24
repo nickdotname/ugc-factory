@@ -15,6 +15,7 @@ from src import cli
 from src.descriptions import load_bank
 from src.models import DEFAULT_CREATIVE
 from src.platforms import Service
+from src.ports import SeededRng
 from src.queue import load_queue
 
 from tests.conftest import needs_ffmpeg
@@ -131,11 +132,13 @@ class TestCaptionHook:
         assert cli._clip_styles(config)["talk"]["hook_02.mp4"] == "notes"
 
     @needs_ffmpeg
-    def test_render_opens_a_text_cards_caption_on_its_line(self, campaign: Path, tmp_path: Path) -> None:  # noqa: F811
+    def test_render_opens_a_text_cards_caption_on_its_line(self, campaign: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:  # noqa: F811
         (campaign / "recipes.json").write_text(json.dumps({"nightly": [
             {"creative": DEFAULT_CREATIVE, "clip": "hook_00.mp4", "style": "notes", "plan": {"caption": "i'm in my healing era"}},
             {"creative": DEFAULT_CREATIVE, "clip": "hook_01.mp4", "style": "notes", "plan": {"caption": "no further questions"}},
         ]}), encoding="utf-8")
+        # The draw is seeded with the date, and on two days in three it uses one hook twice and leaves another out: a day that uses all three.
+        monkeypatch.setattr(cli, "SeededRng", lambda _: SeededRng(20261202))
         assert cli.cmd_render(render_args(), {}) == 0
         by_hook = {i.parts["hook"]: i.caption for i in load_queue(campaign / "queue.json").items}
         assert by_hook["hook_00.mp4"].startswith("i'm in my healing era\ncaption number")

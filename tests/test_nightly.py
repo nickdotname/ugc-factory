@@ -297,7 +297,7 @@ def test_a_video_whose_renderer_drew_a_recent_subject_is_dropped():
     assert N['drew_other']({}, {'scene': 'court'}, 'scene', ['court']) == ''
     src = _read(os.path.join(STUDIO, 'nightly.py'))
     assert "why = drew_other(job[5][0], r.get('knobs') or {}, sub, drawn)" in src
-    assert "rec.setdefault('offers', {})" in src and 'menu = offered(rec, style)' in src
+    assert "rec.setdefault('offers', {})" in src and 'menu, odds = offered(rec, style), ' in src
 
 
 def test_knobs_says_when_a_forced_option_is_not_on_the_menu(capsys, monkeypatch):
@@ -375,7 +375,7 @@ def test_a_crash_in_a_refill_is_still_a_crash():
 
 
 def test_planned_stretches_are_not_refilled():
-    assert set(N['PUNCH']) | {'postcard', 'penletter', 'gags', 'paper'} == N['NO_REFILL']
+    assert set(N['PUNCH']) | {'postcard', 'penletter', 'gags', 'paper', 'lyricmat'} == N['NO_REFILL']
 
 
 def _branch(tmp_path):

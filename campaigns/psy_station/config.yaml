@@ -172,7 +172,8 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
-  style_quota: {triptake: 1, mind: 1, spirit: 2, holo: 1}     # 2026-12-20: one slot a day for the mind explainer (a reservation and a cap); the other styles fill the rest
+  stand_in: {gags: lyricmat}           # no hand-made lyric film left: the one that stages itself takes the slot
+  style_quota: {gags: 1, medium: 1, tale: 1, triptake: 1, mind: 1, spirit: 1, tripintro: 1, holo: 2, harmo: 1}   # 2026-12-24 (Dylan): the day's lyric film, from zoom.into.art, in one of harmo's two slots. 2026-12-23 (Dylan: "Yes switch it all on"). Was {triptake: 1, mind: 1, spirit: 2, tripintro: 2, holo: 2, harmo: 2}     # 2026-12-23 (Dylan: "they kind of all just feel the same"): five with the two dolls, five without. 2026-12-20: one slot a day for the mind explainer (a reservation and a cap); the other styles fill the rest
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

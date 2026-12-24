@@ -89,8 +89,17 @@ class Film:
             z = (2.0 + .06 * u) if first else 1.62 + .35 * turn; lk = (.95 * math.cos(t * 3.2), .1) if first else (lerp(-.9, 0, turn), 0)
             with p.at(540, 2180 if first else 1960 + 300 * turn, 0, z): sleeper(p, t, lk, brow=turn * .8, lid=1 if not first and 1.5 < u < 1.62 else 0)
             return p, .9
-        if t < c[2]: return self.card(['HE DOES', 'NOT KNOW', 'WE ARE HERE.'], t, size=152)[0], 0
-        if t < c[4]: return self.card(['HE IS NOT', 'LOOKING', 'AT YOU.'], t)[0], 0
+        if t < c[2]:                                     # he comes up from under the card to see who is talking
+            u = t - c[1]; p = self.card(['HE DOES', 'NOT KNOW', 'WE ARE HERE.'], t, size=152, y=820)[0]; up = out(ramp(u, .45, .75)) * (1 - ease(ramp(u, 1.62, 1.86))); lk = (-.9, -.7) if u < .95 else (.9, -.7) if u < 1.25 else (0, 0)
+            with p.at(560, 2560 - 520 * up, 0, 1.0): sleeper(p, t, lk, brow=.8 * (u > 1.25), arms='none')
+            return p, .2
+        if t < c[4]:                                     # the card says he is not looking. The card is
+            u = t - c[3]; p = self.card(['HE IS NOT', 'LOOKING', 'AT YOU.'], t)[0]; op = out(ramp(u, .5, .66)); x = 540 - k.width('LOOKING', F, 176) / 2; lk = (-.9, -.3) if u < .85 else (.9, .3) if u < 1.12 else (0, 0); sh = 1 if 1.42 < u < 1.52 else 0
+            for i, ch in enumerate('LOOKING'):
+                w = k.width(ch, F, 176)
+                if ch == 'O' and op > 0: X, Y = x + w / 2, 930 + 176 * .3 - 176 * .34 - 6; q = 1 + .10 * (u > 1.12); p.oval(X, Y, w * .46, 68 * q * op * (1 - .93 * sh)).both(g(1), g(.045), 12); sh or p.oval(X + 11 * lk[0], Y + 22 * lk[1], 17 * q, 23 * q * op).fill(g(.045))
+                x += w
+            return p, .2
         if t < c[5]:
             p = Pen(g(.2)); u = t - c[4]
             with p.at(540, 1000 + 2850, 0, 5.2 + .5 * u): sleeper(p, t, (0, 0), lid=1 if .62 < u < .76 else 0, brow=.4)

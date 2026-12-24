@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Full Ride \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "every skater leaves, one machine stays\n\ud83c\udfa7 Full Ride \u2013 @close__quarters #satisfying #oddlysatisfying #iceskating #icerink #simulation",
+  "channel_id": "17841475752719438",
+  "cover_at_ms": 10000,
+  "created_at": "2026-12-24T09:12:37.274538+00:00",
+  "first_comment": "music: Full Ride \u00b7 @close__quarters \u00b7 EDUCATION (2026)",
+  "id": "igo-ecd355e4-4498-44d8-bc44-895b259969dd",
+  "scheduled_for": "2026-12-25T13:37:20-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/f1f754f6-a3ad-4d23-ada2-6a8c42dc60f5.mp4",
+  "video_volume": null
+}

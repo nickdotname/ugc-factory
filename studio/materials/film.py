@@ -10,18 +10,18 @@ FONTS = os.path.join(os.path.dirname(os.path.dirname(HERE)), 'fonts')
 _read = lambda *p: open(os.path.join(HERE, *p), encoding='utf-8').read()
 
 class Pass:
-    def __init__(s, frag, w, h, n=1, dtype='f2'):
+    def __init__(s, frag, w, h, n=1, dtype='f2', like=None):
         c = gl.context(); s.w, s.h = w, h
         try: s.prog = c.program(vertex_shader=gl.VERT.replace('330', '430'), fragment_shader='#version 430\n' + frag)
         except Exception as e:
             L = frag.split('\n'); m = re.findall(r'0:(\d+)', str(e))[:4]; raise SystemExit(str(e)[:1500] + '\n' + '\n'.join('%s: %s' % (i, L[int(i) - 2][:300]) for i in m if int(i) - 2 < len(L)))
-        b = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4')); s.vao = c.vertex_array(s.prog, [(b, '2f', 'p')]); s.tex = [c.texture((w, h), 4, dtype=dtype) for _ in range(n)]; s.fbo = c.framebuffer(color_attachments=s.tex)
+        b = c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], 'f4')); s.vao = c.vertex_array(s.prog, [(b, '2f', 'p')]); s.tex = like.tex if like else [c.texture((w, h), 4, dtype=dtype) for _ in range(n)]; s.fbo = like.fbo if like else c.framebuffer(color_attachments=s.tex)
         for t in s.tex: t.filter = (9728, 9728); t.repeat_x = t.repeat_y = False
     def __call__(s, u, tex):
         for k, v in u.items():
             if k in s.prog:
                 m = s.prog[k]
-                if isinstance(v, np.ndarray): m.write(v.astype('f4').tobytes())
+                if isinstance(v, np.ndarray): m.write((v[:m.array_length] if v.ndim > 1 and k[:2] == 'uP' else v).astype('f4').tobytes())     # uP*: the driver keeps only the slots a scene uses
                 else: m.value = v
         for i, (k, t) in enumerate(tex.items()):
             if k in s.prog: t.use(i); s.prog[k].value = i
@@ -30,12 +30,12 @@ class Pass:
 
 class Mat:
     """One material: its look (mats/<name>.glsl has a WORLD part for the scene pass and a LOOK part)."""
-    def __init__(s, name, ss=1.):
+    def __init__(s, name, ss=1., props='', defs2='', like=None):
         src = _read('mats', name + '.glsl'); defs, rest = src.split('//== WORLD'); world, look = rest.split('//== LOOK'); world, after = (world.split('//== AFTER') + [''])[:2]; s.name = name; seam = _read('seam.glsl'); w, h = int(W * ss), int(H * ss)
-        com = '#define %s\n' % name.upper() + defs
-        sc = _read('scene.glsl').replace('//MASK', seam).replace('//WORLD', world).replace('//AFTER', after)
+        com = '#define %s\n' % name.upper() + defs2 + defs
+        sc = _read('scene.glsl').replace('//MASK', seam).replace('//WORLD', world).replace('//PROPS', props).replace('//AFTER', after)
         d = '\n'.join(l for l in (('' if 'define STEP' in defs else '#define STEP .92'), ('' if 'define FAR' in defs else '#define FAR 30.'), ('' if 'define LOCAL' in defs + world else '#define LOCAL(p,h) (p+vec3(0,0,uS))')) if l) + '\n'
-        s.cone = Pass(com + d + '#define CONE\n' + sc, w // 8, h // 8, 3, 'f4'); s.geo = Pass(com + d + sc, w, h, 3, 'f4'); s.look = Pass(com + _read('look.glsl').replace('//MASK', seam) + look, w, h)
+        s.cone = Pass(com + d + '#define CONE\n' + sc, w // 8, h // 8, 3, 'f4', like and like.cone); s.geo = Pass(com + d + sc, w, h, 3, 'f4', like and like.geo); s.look = like.look if like else Pass(com + _read('look.glsl').replace('//MASK', seam) + look, w, h)
     def draw(s, u, tex):
         c = s.cone(dict(u, uConeOn=0., uR=(s.cone.w, s.cone.h)), tex); g = s.geo(dict(u, uR=(s.geo.w, s.geo.h)), dict(tex, uCone=c[0])); return s.look(dict(u, uR=(s.look.w, s.look.h)), dict(tex, gN=g[0], gL=g[1], gS=g[2]))[0]
 
@@ -73,7 +73,7 @@ class Words:
                 k *= 1 + .05 * beat * p['big']
                 if e: w = e / .12; r += 40 * w * (-1) ** n; k *= max(.02, 1 - w * w)          # they come up from below and shrink away on the spot: the credit above stays clear
                 h, w_ = p['im'].shape; k = min(k, (s.CW - 120) / (w_ - 40)); x = min(max(x, 60 - s.PX + (w_ - 40) * k / 2), s.CW - s.PX - 60 - (w_ - 40) * k / 2); x += s.PX; y += s.PY; M = cv2.getRotationMatrix2D((w_ / 2, h / 2), r, k); M[0, 2] += x - w_ / 2; M[1, 2] += y - h / 2; wa = cv2.warpAffine(p['im'], M, (s.CW, s.CH), flags=cv2.INTER_AREA if k < .5 else cv2.INTER_LINEAR); np.maximum(m, wa, out=m); g[wa > 40] = 255 if p['big'] else 90; any_ = True
-        if not any_: return None
+        if not any_ or m.max() < 128: return None
         b = (m > 127).astype(np.uint8); fr = m.astype(np.float32) / 255 - .5; d = cv2.distanceTransform(1 - b, cv2.DIST_L2, 5) - cv2.distanceTransform(b, cv2.DIST_L2, 5); d = np.where(np.abs(d) <= 1.01, -fr, d - np.sign(d) * .5); d = cv2.GaussianBlur(d, (0, 0), 1.1); g = cv2.dilate(g, np.ones((25, 25), np.uint8))
         return np.stack([d, g / 255.], -1).astype('f4')
 

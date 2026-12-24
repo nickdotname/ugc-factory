@@ -15,9 +15,9 @@ from __future__ import annotations
 from datetime import datetime
 from enum import Enum
 from pathlib import Path
-from typing import ClassVar
+from typing import Any, ClassVar
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, SerializerFunctionWrapHandler, model_serializer
 
 from src.platforms import Service
 
@@ -340,6 +340,17 @@ class HistoryEntry(Model):
     variants: dict[str, dict[str, str]] = Field(default_factory=dict)
     #: See ``QueueItem.caption_knobs``: what the caption was given (the kw A/B), for studio/learn.py.
     caption_knobs: dict[str, str] = Field(default_factory=dict)
+    #: The ids in ``post_ids`` that were handed to Buffer as trial reels (a
+    #: direct post's outbox file says it instead). Written only when there are
+    #: any, so no other campaign's history file changes.
+    trial_post_ids: tuple[str, ...] = ()
+
+    @model_serializer(mode="wrap")
+    def _without_empty_trials(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        out: dict[str, Any] = handler(self)
+        if not out.get("trial_post_ids"):
+            out.pop("trial_post_ids", None)
+        return out
 
 
 class History(Model):

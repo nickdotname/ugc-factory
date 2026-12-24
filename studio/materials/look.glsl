@@ -28,7 +28,8 @@ vec3 part(float id,float ex){
   if(id<4.5) return hex(0x9a5426); if(id<5.5) return hex(0xfbeecb); if(id<6.5) return hex(0xffc21c); if(id<7.5) return hex(0x2b62b5); if(id<8.5) return ex>.5?hex(0xfff6e4):hex(0xe8362f); if(id<9.5) return hex(0xef9b78); if(id<10.5) return hex(0xf0627a);
   if(id<11.2) return hex(0xffcfae); if(id<11.7) return hex(0xf0ab88); if(id<12.2) return hex(0x7a4522); if(id<12.7) return hex(0xf9b292); if(id<13.5) return hex(0x54141f); if(id<14.5) return hex(0x74893a); if(id<15.5) return hex(0x5b6e2a); if(id<16.5) return hex(0xfffbf2);
   if(id<17.5) return hex(0x2a2b3a); if(id<18.5) return ex>.5?hex(0xffffff):hex(0xf4f1e6); if(id<19.5) return hex(0xd8dbe2);
-  if(id<20.5) return hex(0xe8412f); if(id<22.2) return hex(0xffffff); if(id<22.7) return hex(0xb8321f); if(id<23.2) return hex(0xfffdf5); if(id<23.7) return vec3(1.); if(id<24.5) return hex(0x17101c); if(id<25.5) return hex(0x3c0d18); if(id<26.5) return hex(0xfffaf0); if(id<27.5) return hex(0x2a1410); return vec3(.5); }
+  if(id<20.5) return hex(0xe8412f); if(id<22.2) return hex(0xffffff); if(id<22.7) return hex(0xb8321f); if(id<23.2) return hex(0xfffdf5); if(id<23.7) return vec3(1.); if(id<24.5) return hex(0x17101c); if(id<25.5) return hex(0x3c0d18); if(id<26.5) return hex(0xfffaf0); if(id<27.5) return hex(0x2a1410);
+  if(id<28.2) return hex(0xff8a2a); if(id<28.8) return hex(0xf5b52e); if(id<29.2) return hex(0x8f5cf0); if(id<29.8) return hex(0x43b04a); if(id<30.5) return hex(0x6fd0f5); return vec3(.5); }
 vec3 paint(float id,float ex){ vec3 c=part(id,ex); return uPhoK>0.&&id<20.?mix(c,PHO,uPhoK):c; }
 vec3 tone(vec3 c){ c=max(c,0.); c=c*(1.+c*.12)/(1.+c*.35); return pow(c*1.16,vec3(1./2.2)); }
 // an edge between parts, how sure (0-1), looking w pixels away

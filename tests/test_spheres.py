@@ -4,6 +4,7 @@ import pytest, yaml
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for p in ('studio', os.path.join('studio', 'mathviz'), os.path.join('studio', 'spheres')): sys.path.insert(0, os.path.join(REPO, p))
+OWN_FOLDER = 'spheres'          # tests/conftest.py: its own stage.py, not another format's
 HOME = {'burst': 'physics_sims', 'freeze': 'illusions'}
 
 

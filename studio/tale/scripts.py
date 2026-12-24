@@ -10,8 +10,15 @@ VOICES = {
     'foxes': dict(narrator='MATTHEW'),
     'safety': dict(crew='CHRIS'),
     'socks': dict(host='ED', dennis='WARREN'),
+    'theatre': dict(hero='LAWRENCE', prompter='HOLLIS'),
+    'bus': dict(speaker='CHRIS', man='WARREN', kid='SORREL'),
+    'hands': dict(dad='DREW'),
+    'weather': dict(forecaster='JESSE'),
+    'cave': dict(elder='HOLLIS'),
+    'xray': dict(officer='ED', man='MATTHEW'),
 }
-MOOD = {'guide': 'plain', 'aisle': 'plain', 'foxes': 'plain', 'safety': 'plain', 'socks': 'plain'}
+PITCH = {('bus', 'kid'): 1.24}                      # there is no child in the cast: a warm voice, played a little faster and higher
+MOOD = {}                                           # a mood of studio/eleven.py for one story; 'plain' when it is not named here
 
 S = {
     # a museum's audio guide; oil paint, white walls, vermilion. The paint leaks. The last exhibit is you.
@@ -60,5 +67,65 @@ S = {
         ('host', 'Well. Ask it what it wants.', 1.5),
         ('dennis', "It wants to know who's moving it.", 3.4),
         ('host', "We'll be right back.", 1.8)],
+    # a toy theatre of cut card, sticks and all; blush, berry, sage. The hero has forgotten his words. So has whoever has the book.
+    'theatre': [
+        ('hero', 'My love! I have crossed the sea to... Line?', .45),
+        ('prompter', 'To tell you something.', .35),
+        ('hero', 'To tell you something! Line?', .5),
+        ('prompter', 'I was never a prince.', .9),
+        ('hero', "That's not in the play.", .5),
+        ('prompter', "That's not in the play, he says, and looks up.", 1.2),
+        ('hero', "Who's there?", .6),
+        ('prompter', "Who's there, he asks. And nobody answers, because...", 1.7),
+        ('prompter', 'Line?', 2.6)],
+    # a bus ride in plasticine; lemon, powder blue, pink. It stops everywhere you have been.
+    'bus': [
+        ('speaker', 'Next stop. Market Street.', .5),
+        ('speaker', "Next stop. The thing you said at your sister's wedding.", 1.1),
+        ('man', 'Can we skip that one?', .45),
+        ('speaker', 'This bus stops everywhere.', 1.9),
+        ('kid', 'Excuse me. Are you me?', .7),
+        ('man', 'Yes. At forty.', .7),
+        ('kid', 'Do we go to space?', 1.0),
+        ('man', 'We have a bus pass.', .9),
+        ('kid', 'Wow.', 3.0)],
+    # hand shadows on a bedroom wall; lamplight and umber. The third one is not his.
+    'hands': [
+        ('dad', 'This is a rabbit.', .7),
+        ('dad', 'This is a dog.', .8),
+        ('dad', 'This is a bird.', 1.0),
+        ('dad', "I'm not doing that one.", 1.7),
+        ('dad', "Hang on. It's making something.", 1.6),
+        ('dad', "It's making me.", 1.4),
+        ('dad', "That's actually really good.", 2.0)],
+    # a weather board with magnets; mint, lemon, white enamel. The country is one man.
+    'weather': [
+        ('forecaster', 'Good evening. Here is the weather for Greg.', .5),
+        ('forecaster', 'A band of doubt, moving in from the left.', .8),
+        ('forecaster', 'Bright spells around lunch.', .7),
+        ('forecaster', 'And over here, a girl on a bicycle. She has been stationary since nineteen ninety-eight.', 1.0),
+        ('forecaster', 'Tonight it clears, and Greg can see for miles.', 2.0),
+        ('forecaster', 'Tomorrow, much the same.', .7),
+        ('forecaster', "But he'll notice a bird.", 2.2)],
+    # red earth and charcoal on a cave wall, by firelight. Whatever they draw, comes.
+    'cave': [
+        ('elder', 'We drew a deer. The deer came.', .8),
+        ('elder', 'We drew the rain. The rain came.', .9),
+        ('elder', 'Gruk drew himself with more hair.', .8),
+        ('elder', 'We are all very happy for Gruk.', .9),
+        ('elder', 'Then we drew somebody far away, looking at this wall.', 2.6),
+        ('elder', 'You came.', 2.4)],
+    # a bag on the airport's screen; white, amber, steel. The scanner sees what is really in it.
+    'xray': [
+        ('officer', 'Laptop. Shoes. Is this your bag, sir?', .4),
+        ('man', 'Yes.', .5),
+        ('officer', "There's some dread in here.", .6),
+        ('man', 'Is that all right?', .5),
+        ('officer', "Under a hundred millilitres. That's fine.", .8),
+        ('officer', "What's this?", .5),
+        ('man', "That's a summer.", .9),
+        ('officer', "It's still running.", 2.3),
+        ('officer', 'Did you pack this bag yourself?', .9),
+        ('man', 'My mother helped.', 2.4)],
 }
-NAMES = ['guide', 'aisle', 'cards', 'foxes', 'safety', 'socks']
+NAMES = ['guide', 'aisle', 'cards', 'foxes', 'safety', 'socks', 'theatre', 'bus', 'hands', 'weather', 'cave', 'xray']

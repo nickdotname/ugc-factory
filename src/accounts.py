@@ -94,11 +94,13 @@ class AccountConfig(StrictModel):
     #: Direct Instagram only: the account's username. Its public figures (views, likes, comments) are read by it when the
     #: account's own token may not read insights (``InstagramPublisher.read_publicly``).
     handle: str | None = Field(default=None, pattern=r"^[A-Za-z0-9._]{1,30}$")
-    #: Direct Instagram only: publish every post as a trial reel.
+    #: Instagram only: publish every post as a trial reel.
     trial_reels: bool = False
-    #: Direct Instagram only: Instagram has given this account trial reels, so the videos the trial lane marks
+    #: Instagram only: Instagram has given this account trial reels, so the videos the trial lane marks
     #: (studio/nightly.yaml ``trial:``, the recipe's plan.trial) go out as trials. Off, they post as normal reels.
     #: Instagram hands the feature out account by account and the API does not report it: the operator says which.
+    #: A trial Instagram refuses is posted as a normal reel on a direct account, and not posted at all on a Buffer one
+    #: (Buffer hears the refusal at the slot, hours after we handed the post over, and leaves it in `error`).
     trial_lane: bool = False
     trial_graduation: TrialGraduation = TrialGraduation.MANUAL
     #: Which key slot opens this account. Several accounts under one Buffer
@@ -160,13 +162,13 @@ class AccountConfig(StrictModel):
                 f"account {self.name!r}: provider youtube can only post to "
                 f"the youtube network, not {self.network.value}"
             )
-        if self.trial_lane and self.provider is not Provider.INSTAGRAM:
-            raise ValueError(f"account {self.name!r}: trial_lane needs provider: instagram")
-        if self.trial_reels and self.provider is not Provider.INSTAGRAM:
-            raise ValueError(
-                f"account {self.name!r}: trial_reels needs provider: instagram "
-                f"— Buffer cannot publish a trial reel"
-            )
+        # Both routes can send one: Instagram's own API, and since late 2026 Buffer's (trialReelGraduationStrategy).
+        for key in ("trial_lane", "trial_reels"):
+            if getattr(self, key) and (self.network is not Service.INSTAGRAM or self.post_type is not PostType.REEL):
+                raise ValueError(
+                    f"account {self.name!r}: {key} needs network: instagram and "
+                    f"post_type: reel — only an Instagram Reel can be a trial"
+                )
         return self
 
     @field_validator("api_key_secret", "channel_id_secret")

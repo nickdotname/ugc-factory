@@ -69,7 +69,7 @@ def test_the_renderer_draws_from_the_same_menu_and_six_bar_topics_are_always_24_
     assert seen == set(MT.LIVE)                                                    # every live topic comes up; the retired one never
 
 
-def test_nightly_asks_for_a_topic_before_its_first_render_and_keeps_three_nights_apart():
+def test_nightly_asks_for_a_topic_before_its_first_render_and_keeps_a_week_apart():
     old = {'topic': ['integral', 'fourier', 'derivative', 'zeta', 'fold', 'sci8'], 'beats': ['44', '24']}
     menu, odds = N['math_menu'](old, {'topic': {'fourier': 3.0}, 'beats': {'44': 1.0, '24': 2.0}})
     assert set(menu['topic']) == set(MT.TOPICS) - {t for t in ('shapes', 'roll') if not MT.TOPICS[t]} and menu['beats'] == ['44', '24']
@@ -77,9 +77,9 @@ def test_nightly_asks_for_a_topic_before_its_first_render_and_keeps_three_nights
     assert N['SUBJECT']['math'] == 'topic'
     L = {'retired': {'knob:topic': ['derivative']}}
     w = N['window_of']({'per_night': 3}, menu, L, 'topic')
-    assert w == 9                                                                  # three nights of three, and still 10 topics fresh
+    assert w == 16                                                                 # a week would be 21: as many as leave three topics fresh for tonight
     recent, got = [], []
-    for night in range(12):                                                        # twelve nights of three: never a topic twice inside nine videos
+    for night in range(12):                                                        # twelve nights of three: never a topic twice inside sixteen videos
         tonight = []
         for j in range(3):
             kn = N['freshen']('math', menu, {'topic': 'fourier'}, recent[-w:] + tonight, L, random.Random(night * 10 + j), first=not tonight)
@@ -100,15 +100,15 @@ def test_a_topic_comes_back_as_a_different_video():
     assert N['own_fresh']({'topic': list(MT.TOPICS)}, {'topic': 'ulam'}, past, {}, random.Random(1)) == {'topic': 'ulam'}           # menu not recorded yet
 
 
-def test_the_page_makes_and_books_two_a_night_beside_the_3d_one():
+def test_the_page_makes_and_books_one_a_night_beside_the_3d_one():
     import yaml
     with open(os.path.join(STUDIO, 'nightly.yaml'), encoding='utf-8') as fh:
         t = next(x for x in yaml.safe_load(fh)['targets'] if x.get('campaign') == 'toon_edits' and x.get('style') == 'math')
     with open(os.path.join(REPO, 'campaigns', 'toon_edits', 'config.yaml'), encoding='utf-8') as fh:
         cfg = yaml.safe_load(fh)
-    assert t['per_night'] == cfg['selection']['style_quota']['math'] == 2 and cfg['selection']['style_quota']['math3d'] == 1 and cfg['posting']['posts_per_day'] == 3
+    assert t['per_night'] == cfg['selection']['style_quota']['math'] == 1 and cfg['selection']['style_quota']['math3d'] == 1 and cfg['posting']['posts_per_day'] == 3
     assert 'derivative' in t['retire']['topic']
-    assert len(MT.LIVE) >= 12                                                      # what 3 a night rests on
+    assert len(MT.LIVE) >= 12                                                      # enough that a topic never comes back within days
     from src.cli import BANK_KNOBS
     assert 'topic' in BANK_KNOBS
 

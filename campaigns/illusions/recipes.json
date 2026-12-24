@@ -374,6 +374,28 @@
     "56",
     "62"
    ]
+  },
+  "freeze": {
+   "form": [
+    "globe",
+    "doughnut",
+    "rings"
+   ],
+   "change": [
+    "colour",
+    "size"
+   ],
+   "palette": [
+    "coral",
+    "leaf",
+    "plum",
+    "sand",
+    "sea"
+   ],
+   "way": [
+    "-1",
+    "1"
+   ]
   }
  },
  "nightly": [
@@ -7908,6 +7930,376 @@
    },
    "lyrics_proven": true,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_illusion_770370.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 770370,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "stair",
+    "palette": "acid",
+    "ask": "sure",
+    "phase": "secs",
+    "stage": "void",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s08_illusion_805572.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "illusion",
+   "seed": 805572,
+   "window": [
+    176.13,
+    189.22
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "secs",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s01_illusion_93055.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 93055,
+   "window": [
+    7.87,
+    26.22
+   ],
+   "plan": {
+    "question": "arriving / or leaving? | one walk, / two ways to see it",
+    "flipto": "both",
+    "seconds": 16.8,
+    "flip_at": 4.4,
+    "second_flip_at": 9.37,
+    "closer_at": 13.57
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "both",
+    "credit": "tag",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.69,
+    "bass": 0.72,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_illusion_134039.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 134039,
+   "window": [
+    86.65,
+    93.51
+   ],
+   "plan": {
+    "question": "which way / does it face? | the dots do not say. / you decide",
+    "flipto": "away",
+    "seconds": 15.43,
+    "flip_at": 4.4,
+    "second_flip_at": null,
+    "closer_at": 11.27
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "away",
+    "credit": "tag",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_lift_628442.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "lift",
+   "seed": 628442,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "mint",
+    "floor": "checker",
+    "way": "left",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s10_hollow_656928.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "hollow",
+   "seed": 656928,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.368,
+    "t1": 243.835,
+    "turns": 4,
+    "turn_s": 4.364,
+    "s_per_frame": 1.34,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "terracotta",
+    "way": "right",
+    "ask": "turn",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_spinodd_632184.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "spinodd",
+   "seed": 632184,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "t0": 103.256,
+    "t1": 110.123,
+    "turns": 3,
+    "toys": 128,
+    "line": "Over 110 flamingos.\nOne turns the wrong way.",
+    "answer": [
+     812,
+     723
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "flamingo",
+    "water": "peach",
+    "field": "wave",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s06_freeze_909726.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "freeze",
+   "seed": 909726,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 130.3684,
+    "land": 8.73,
+    "balls": 514,
+    "spin": 0.34,
+    "cycle": 1.9,
+    "free": 13.1,
+    "lift": 4.1,
+    "trial": true
+   },
+   "knobs": {
+    "form": "rings",
+    "change": "colour",
+    "palette": "plum",
+    "way": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s09_turbine_271763.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "turbine",
+   "seed": 271763,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.82,
+    "land": 12.53,
+    "steps": 14,
+    "swap": 6.0,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "dusk",
+    "rotor": "three",
+    "yaw": "62",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s01_turbine_64722.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "turbine",
+   "seed": 64722,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "t0": 12.08,
+    "land": 12.03,
+    "steps": 13,
+    "swap": 6.03,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "sea",
+    "rotor": "three",
+    "yaw": "62",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -8022,6 +8414,12 @@
     "day": 2.0,
     "peach": 1.0,
     "night": 1.0
+   }
+  },
+  "freeze": {
+   "change": {
+    "colour": 3.0,
+    "size": 1.0
    }
   }
  },
@@ -8395,6 +8793,73 @@
     "56",
     "62"
    ]
+  },
+  "freeze": {
+   "form": [
+    "globe",
+    "doughnut",
+    "rings"
+   ],
+   "change": [
+    "colour",
+    "size"
+   ],
+   "palette": [
+    "coral",
+    "leaf",
+    "plum",
+    "sand",
+    "sea"
+   ],
+   "way": [
+    "-1",
+    "1"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "illusion": null,
+   "depth": null,
+   "angle": null,
+   "ghost": 4,
+   "still": null,
+   "lift": null,
+   "hollow": null,
+   "spinodd": null,
+   "freeze": null,
+   "turbine": null
+  },
+  "subjects": {
+   "sides": 2,
+   "illusion": null,
+   "depth": null,
+   "angle": null,
+   "ghost": 4,
+   "still": null,
+   "lift": null,
+   "hollow": 4,
+   "spinodd": 3,
+   "freeze": 0,
+   "turbine": 5
+  },
+  "extra": [
+   "freeze",
+   "ghost",
+   "hollow",
+   "illusion",
+   "lift",
+   "spinodd",
+   "turbine"
+  ],
+  "winners": [
+   "angle",
+   "depth",
+   "illusion",
+   "lift",
+   "still"
+  ]
  }
 }

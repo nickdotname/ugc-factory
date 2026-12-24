@@ -11,9 +11,9 @@ def test_the_page_posts_the_theory_styles_and_the_crowd():
     import yaml
     cfg = yaml.safe_load((REPO / 'studio' / 'nightly.yaml').read_text())
     live = {t['style']: t['per_night'] for t in cfg['targets'] if t['campaign'] == 'vintage_archive' and t.get('per_night') and not t.get('paused')}
-    assert live == {'feel': 1, 'bassspot': 1, 'spots': 1, 'crowd': 1, 'surround': 1}
+    assert live == {'spots': 1, 'crowd': 1, 'surround': 1}
     conf = yaml.safe_load((REPO / 'campaigns' / 'vintage_archive' / 'config.yaml').read_text())
-    assert conf['selection']['style_quota'] == {'crowd': 1, 'spots': 1, 'surround': 1, 'feel': 1, 'bassspot': 1} and conf['posting']['posts_per_day'] == 3
+    assert conf['selection']['style_quota'] == {'crowd': 1, 'spots': 1, 'surround': 1} and conf['posting']['posts_per_day'] == 3
 
 
 def test_the_bass_field_beam_runs_down_the_middle():

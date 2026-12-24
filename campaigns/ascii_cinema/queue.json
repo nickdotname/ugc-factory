@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-12-23T12:09:19.507792Z",
+  "generated_at": "2026-12-24T11:43:37.101939Z",
   "items": [
     {
-      "id": "f0b623b9-a471-4353-bfec-434485c98b4a",
-      "scheduled_for": "2026-12-23T12:05:00-05:00",
-      "rendered_at": "2026-12-23T09:34:47.044482Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-23/f0b623b9-a471-4353-bfec-434485c98b4a.mp4",
-      "caption": "real footage, every pixel swapped for a character\n🎧 Suspended – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "id": "de13c488-fa0f-4625-9ddc-f74a0c4f2e2a",
+      "scheduled_for": "2026-12-24T12:05:00-05:00",
+      "rendered_at": "2026-12-24T09:33:50.709099Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-24/de13c488-fa0f-4625-9ddc-f74a0c4f2e2a.mp4",
+      "caption": "Vermeer's Woman with a Water Pitcher, sorted by colour, in ASCII\nthen every mark goes home\n[ascii animation] [code art] [text art] [creative coding]\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.687,
-        "anchor_y": 0.534,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.646,
+        "anchor_y": 0.66,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -33,46 +33,48 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 9000,
       "posts": [
         {
           "account": "cinema_ig",
           "network": "instagram",
-          "status": "cancelled",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: cover scene=lighthouse is retired in studio/nightly.yaml",
-          "scheduled_for": null
+          "buffer_post_id": "igo-d23b6f59-f043-43e7-9d14-792ebb49ac9d",
+          "last_error": null,
+          "scheduled_for": "2026-12-24T12:05:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "cancelled",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "30514ae2-d90b-4714-9e81-6f1069fb21b4",
-      "scheduled_for": "2026-12-23T15:45:00-05:00",
-      "rendered_at": "2026-12-23T09:34:47.044482Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-23/30514ae2-d90b-4714-9e81-6f1069fb21b4.mp4",
-      "caption": "every frame of the footage, typed out\n🎧 Subway Maintenance – @close__quarters #asciiart #textmode #terminal #publicdomain #film",
+      "id": "29629ed1-5fbc-473a-ace2-72b014a85106",
+      "scheduled_for": "2026-12-24T15:45:00-05:00",
+      "rendered_at": "2026-12-24T09:33:50.709099Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-24/29629ed1-5fbc-473a-ace2-72b014a85106.mp4",
+      "caption": "ten thousand swaps, in ASCII\nThe Scream, put back one mark at a time\n[ascii animation] [code art] [text art] [creative coding]\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.481,
-        "anchor_y": 0.303,
+        "anchor_x": 0.73,
+        "anchor_y": 0.519,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -86,18 +88,20 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Subway Maintenance by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
+      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "cinema_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-4686f58e-3477-442d-a39e-ba183789b2ca",
+          "buffer_post_id": "igo-1d9a8a39-0be9-4a1a-a16f-3013dee76ae6",
           "last_error": null,
-          "scheduled_for": "2026-12-23T12:05:00-05:00"
+          "scheduled_for": "2026-12-24T15:45:00-05:00"
         }
       ],
       "captions": {},

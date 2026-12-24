@@ -44,7 +44,8 @@ moving render to 08:30 UTC, after studio).
   comment never fails the post). Each post makes two commits: `publishing <id>` (the claim, pushed before
   Instagram is asked to publish) and `published <id>` (the result). A post left at `publishing` is asked about,
   never sent again.
-- @the.loose.change (`nickdotname_ig`) still posts through **Buffer** (`BUFFER_API_KEY_2`).
+- @the.loose.change (`nickdotname_ig`) still posts through **Buffer** (`BUFFER_API_KEY`). Buffer sends trial reels too: the show
+  (`post_file.yml`) is a regular reel, everything the nightly makes there is a trial ([[learning]]).
 - Slots: `upcoming_slots` per campaign; `topup` refuses minutes another campaign or the network already holds
   on the same account (`publisher.scheduled_slots`), so two posts never land on one minute.
   A day is full at `posts_per_day` posts for the account (lineup posts with an `at:` are exempt).

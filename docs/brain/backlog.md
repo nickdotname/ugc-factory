@@ -146,3 +146,4 @@ In order of expected return:
 The Almanac's list (almanac.com, birth-month-flowers-and-their-meanings): April daisy or sweet pea; May lily of the valley or hawthorn; June rose or honeysuckle;
 July larkspur or water lily; August poppy or gladiolus; September aster or morning glory; October marigold or cosmos; November chrysanthemum. The engine is
 studio/coverviz/bloom.py. Post each month's in the two weeks before the month begins.
+- retro `carts`, the sequel to `lane` (2026-12-23): **ONE MORE LANE 2: PARKING**. Same city, seen the morning after. The 48 lanes are empty, the one resident has a car, and the button now says "add parking". Every lot needs a road to it, every road needs a lot; the last lot goes where his house is. "Parking: 11,000. People: 0. Still no spaces near the entrance."

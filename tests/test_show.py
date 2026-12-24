@@ -14,8 +14,11 @@ KEY = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())  # noqa: E731
 SAY = lambda line: line.replace("{n}", "three hundred and twelve").replace("{m}", "three hundred and eleven")  # noqa: E731
 
 
+DAYS = EP.E
+
+
 def shots(day):
-    for para in EP.E[day]:
+    for para in DAYS[day]:
         if para[0] == "song":
             for _, x in para[2] if isinstance(para[2], list) else [(0, para[2])]:
                 yield None, x
@@ -23,18 +26,18 @@ def shots(day):
             yield from para
 
 
-@pytest.mark.parametrize("day", sorted(EP.E))
+@pytest.mark.parametrize("day", sorted(DAYS))
 def test_an_episode_is_whole(day):
     votes = [x["vote"] for _, x in shots(day) if "vote" in x]
-    assert votes == ["A", "B", "how"] and len(EP.VOTE[day]) == 2
+    assert votes == (["A", "B", "how"] if day < 3 else ["ask", "how"]) and len(EP.VOTE[day]) == len(votes) - 1
     moments = {m["id"]: m["slug"] for m in json.loads(Path(ROOT, "studio/punchlines.json").read_text(encoding="utf-8"))["moments"]}
-    songs = [para for para in EP.E[day] if para[0] == "song"]
+    songs = [para for para in DAYS[day] if para[0] == "song"]
     assert len(songs) == 1 and all(i in moments for i in songs[0][1])
     words = sum(len(line.split()) for line, _ in shots(day) if line)
     assert 180 <= words <= 235, "about a minute of telling"
 
 
-@pytest.mark.parametrize("day", sorted(EP.E))
+@pytest.mark.parametrize("day", sorted(DAYS))
 def test_every_cue_is_a_word_of_its_line(day):
     for line, x in shots(day):
         if line is None:
@@ -50,7 +53,7 @@ def test_every_cue_is_a_word_of_its_line(day):
                 assert c == "{n}" or spoken.count(KEY(word)) == int(nth or 1), ("said twice: word#2 is the second time", line, c)
 
 
-@pytest.mark.parametrize("day", sorted(EP.E))
+@pytest.mark.parametrize("day", sorted(DAYS))
 def test_the_page_can_draw_every_shot(day):
     for _, x in shots(day):
         if "prop" in x:
@@ -68,3 +71,15 @@ def test_the_day_opens_on_the_count_it_was_left_at():
     assert SV.fill("{m}", 340) == str(EP.WAS[2])
     SV.DAY = 1
     assert SV.fill("{m}", 312) == "311"
+
+
+@pytest.mark.parametrize("day", sorted(d for d in EP.E if d >= 3))
+def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import show_video as SV
+    SV.DAY = day
+    said = [SV.say(line, 312) for line, _ in shots(day) if line]
+    top = " ".join(said[:3])
+    assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
+    assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
+    assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]

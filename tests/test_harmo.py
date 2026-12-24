@@ -29,7 +29,8 @@ def test_pendulums_swing_on_the_beat_and_run_down(HV):
         x0, y0 = v.pen(np.linspace(0, v.spb * 2, 200)); x1, y1 = v.pen(np.linspace(v.t_end + v.lead - v.spb * 2, v.t_end + v.lead, 200))
         r0 = np.hypot(x0 - HV.CX, y0 - HV.CY).max(); r1 = np.hypot(x1 - HV.CX, y1 - HV.CY).max()
         assert r1 < 0.2 * r0                                                                 # it comes to rest near the middle
-        assert r0 <= HV.R * 1.01
+        assert np.abs(x0 - HV.CX).max() <= HV.R * 1.01 and np.abs(y0 - HV.CY).max() <= HV.RY * 1.01            # an oval since 2026-12-21, taller than wide
+        assert y0.min() >= 250 and y0.max() <= 1500                                           # and inside Instagram's safe area
 
 
 def test_frames_and_loop(HV):

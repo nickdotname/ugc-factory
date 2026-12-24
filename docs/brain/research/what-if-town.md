@@ -294,3 +294,64 @@ before dialling up — `intro: none` is the old premise-from-frame-0 cover, unto
 to 0, if the intro wins we raise it. Pills and the premise only appear once the card clears (`i >= intro_end`, 1 s), so
 the first second is the card alone. Caption is still the premise (unchanged). Check 3-4 nights of `render-lowpoly_stories-*`
 view/retention before changing the weight.
+
+## 10. The town with one law (2026-12-23): what the viral ones do, second by second, and style `townlaw`
+
+Dylan, the fourth time: "I think we need to still improve what if town these are still sub par compared to what actually goes viral."
+
+**What was watched and what was not.** Chrome was not connected and the video sites are closed to a cloud session, so the big
+"In this town" videos themselves were NOT watched: their views, lengths and plots come from pages about them. Two reels Dylan
+uploaded were stepped through a frame a second; the "1 trillion times heavier" reel was measured on 12-16 (styles.md, escalate).
+
+| video | views | length | what is known |
+|---|---|---|---|
+| larpniverse, everybody goes out partying except me (Nov 13) | 112.9M on Dec 18 | ~75 s | one rule, one exception, a kid practising alone, a breath ("huss") on every bounce that people repeat, he wins, a one-line answer |
+| Gneef, You get 1,000,000 steps | 36.9M | - | a number everybody has, running down |
+| synelite1, In this town everybody huss | 27.0M | - | the same chant, somebody else's story |
+| Gneef, Old Souls | 17M | ~172 s | one rule about a birthday |
+| everyone is playing GTA 6 except me | 13.9M | - | everybody, except me |
+| larpniverse, Showers cost millions | 12.5M | - | a price on something daily |
+| bellhollow.stories, missing posters | 10.7M | - | the horror version |
+| PetersGang, Angel Boys vs Demon Girls | 9M | 90-100 s | - |
+| BloxyRiddles, Walking alone is deadly | 8.0M | - | - |
+| "1 trillion times heavier" (sent by Dylan) | 47K likes | 48 s | one question, a counter always climbing, a bigger physical reaction every 5-8 s |
+| nightadvisory, Mom caught me (uploaded by Dylan) | unknown | 100 s | WATCHED: first person, 5 places, 11 cuts, big acting (Mom fills the frame, eyes, arms up), a joke on every line, saturated night light, ends on a choice |
+| puffinontt, From the Start (uploaded by Dylan) | unknown | 54 s | WATCHED: ~14 places in 50 s, whips between them, the last picture is the first |
+
+Sources: [atlascloud](https://www.atlascloud.ai/blog/tips/huss-huss-huss) (view counts, Dec 18),
+[slapclip](https://slapclip.com/blog/huss-huss-huss-meme-explained) (the plot), [Know Your Meme](https://knowyourmeme.com/memes/huss-huss-huss-in-this-town-everybody-goes-out-partying-except-me),
+[fableclip](https://fableclip.com/blog/how-to-make-in-this-town-roblox-videos) (rule, roll call, "but me", the town watching, the flip),
+[townrule](https://townrule.com/guides/in-this-world-roblox-stories/). The craft numbers (a cut every 1-2 s, ~3.5 words a second) are one
+tool maker's, unsourced: [tryclico](https://tryclico.com/blog/how-to-make-roblox-story-videos).
+
+**Ours that morning** (`complain`, 22.3 s, 73 words, 3.3 a second): two linked rules (complaints raise gravity, kind words lower it);
+people standing on one street in most shots, a kitchen, the sky; nothing breaks for good; faces small and calm; the last line
+("beautiful view") is a mood, and the last picture is not the first.
+
+**The five differences, by weight, and what closed them**
+1. *The idea.* Theirs: a rule you could repeat to a friend, and who it is unfair to. Ours needed explaining. Now: "every jump goes twice
+   as high as your last one", shown on six beats while it is said, then somebody gets the hiccups.
+2. *Escalation with a cost to everybody.* Now: a ceiling, the doctor's ceiling, a crater, the whole town in the air, the Moon.
+3. *Roll call and places.* Now: 19 shots, 11 settings, 1.8 s a shot; Mom on a rope, a basketball team at 0:0 in year 12.
+4. *A sound people repeat.* Now: "Hic!", on the beat, four times, always meaning the same thing.
+5. *Acting, and a last line that lands.* Now: faces with whites, brows and mouths, squash and stretch, held reactions; Blue's 0 is over
+   his head from the first second; "Wait for me!", 1 ft, "Hic!", cut to the first hop.
+Not closed: their length (60-100 s) and their characters' familiarity; whether it is watched, which only posting tells.
+
+**Premises weighed**
+| premise | verdict |
+|---|---|
+| every jump is twice your last one + the hiccups | **made**: understood in a second, doubles past anything you would guess, lands on beats, loops |
+| blow out a candle, a star goes out; the last star is the sun | written (`candles`): the best twist, quieter pictures |
+| give back double what you borrow | written (`pencil`): two stubborn brothers |
+| a yawn is a year's sleep | written (`yawn`): yawns really do spread to the viewer |
+| when people clap for you, you grow | written (`clap`): undone by an insult |
+| a sneeze swaps two people | funny, hard to follow without knowing the faces |
+| your shadow is an hour late | a picture, not a story |
+| secrets get heavy | near a weight counter: out |
+| laugh and you float | we have two gravity stories |
+| everybody gets one million steps | is somebody else's video |
+| doors open somewhere else on Tuesdays | no stakes, no end |
+| whoever is last to leave a room stops existing | dark, needs a second sentence |
+
+**The rules for writing one** are at the top of studio/townlaw_stories.py.

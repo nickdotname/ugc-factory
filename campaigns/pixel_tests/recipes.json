@@ -72,6 +72,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "level": [
+    "one",
+    "three"
    ]
   },
   "sides": {
@@ -3625,6 +3629,327 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s07_timing_874168.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "timing",
+   "seed": 874168,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "keep the beat",
+    "source": "stems",
+    "hits": [],
+    "final": 678,
+    "traps": [],
+    "levels": [
+     3.934,
+     7.869,
+     13.77
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "blackout",
+    "palette": "crystal",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_tests8_160018.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "tests8",
+   "seed": 160018,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "tap",
+    "world": "cave",
+    "crt": "false",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_tests8_122332.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "tests8",
+   "seed": 122332,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "cave",
+    "crt": "false",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s02_oddone_178078.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 178078,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "G6",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "wave",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_oddone_915177.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 915177,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "E3, F9, I2"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "palette": "arcade",
+    "level": "three",
+    "credit": "persistent",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s02_oddone_190709.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 190709,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "G2, B8, E2"
+   },
+   "knobs": {
+    "kind": "spin",
+    "palette": "forest",
+    "level": "three",
+    "credit": "none",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_oddone_8003.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 8003,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "E9"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "field": "wave",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s05_kickgame_341338.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "kickgame",
+   "seed": 341338,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "project",
+    "hits": [
+     15,
+     74,
+     88,
+     103,
+     118,
+     133,
+     147,
+     162,
+     192,
+     206,
+     221,
+     251,
+     265,
+     280,
+     310,
+     324,
+     339
+    ],
+    "final": 369,
+    "traps": [
+     214,
+     243,
+     273,
+     302,
+     332,
+     361
+    ],
+    "levels": [
+     0.0,
+     2.351,
+     6.285
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "fuse",
+    "crowd": "robots",
+    "speed": "rush",
+    "palette": "aurora",
+    "duo": "none",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -3657,11 +3982,15 @@
    "kind": {
     "arrows": 2.0,
     "clocks": 2.0,
-    "bars": 0.0,
+    "bars": 1.0,
     "records": 2.0,
     "spin": 2.0,
     "moonwalk": 1.0,
     "nod": 1.0
+   },
+   "level": {
+    "one": 2.0,
+    "three": 1.0
    }
   },
   "sides": {
@@ -3743,6 +4072,10 @@
    "endcard": [
     "on",
     "off"
+   ],
+   "level": [
+    "one",
+    "three"
    ]
   },
   "sides": {
@@ -3837,5 +4170,32 @@
     "critters"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "timing": null,
+   "tests8": null,
+   "oddone": null,
+   "kickgame": null
+  },
+  "subjects": {
+   "sides": 2,
+   "timing": 3,
+   "tests8": null,
+   "oddone": null,
+   "kickgame": 4
+  },
+  "extra": [
+   "kickgame",
+   "oddone",
+   "tests8",
+   "timing"
+  ],
+  "winners": [
+   "oddone",
+   "tests8"
+  ]
  }
 }

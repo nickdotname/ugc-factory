@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-23T12:10:31.052800Z",
+  "generated_at": "2026-12-24T11:42:52.718242Z",
   "items": [
     {
-      "id": "1d6971e8-d64d-414e-ad5b-08dc6af2ac6a",
-      "scheduled_for": "2026-12-23T12:38:00-05:00",
-      "rendered_at": "2026-12-23T09:34:34.398303Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-23/1d6971e8-d64d-414e-ad5b-08dc6af2ac6a.mp4",
-      "caption": "the compression eats the cut and keeps the motion\n🎧 Evil Close Quarters – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
+      "id": "1cf1a0af-1ad8-423e-97de-5f75c725756d",
+      "scheduled_for": "2026-12-24T12:38:00-05:00",
+      "rendered_at": "2026-12-24T09:35:09.695797Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-24/1cf1a0af-1ad8-423e-97de-5f75c725756d.mp4",
+      "caption": "this is what one wrong byte does\nno effects: a JPEG, changed and opened again\n🎧 Evil Close Quarters – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.268,
-        "anchor_y": 0.736,
+        "anchor_x": 0.513,
+        "anchor_y": 0.542,
         "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 3000,
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "glitch_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-d42dcd14-c5f8-4aa6-aab6-f510f6db5e9f",
+          "buffer_post_id": "igo-f62ea135-10b2-4e3a-96e0-7e926479a4c1",
           "last_error": null,
-          "scheduled_for": "2026-12-23T18:08:00-05:00"
+          "scheduled_for": "2026-12-24T12:38:00-05:00"
         }
       ],
       "captions": {},
@@ -55,49 +55,51 @@
       "last_error": null
     },
     {
-      "id": "532264ac-3c82-45c6-bbcf-f9110a2a5a5d",
-      "scheduled_for": "2026-12-23T18:08:00-05:00",
-      "rendered_at": "2026-12-23T12:02:26.142939Z",
-      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-23/532264ac-3c82-45c6-bbcf-f9110a2a5a5d.mp4",
-      "caption": "the picture is fine. the file is not\nall of it put back at the end\n🎧 Evil Close Quarters – @close__quarters #glitchart #databending #glitch #digitalart #creativecoding",
+      "id": "a677fafb-bd82-4654-b4c6-cdc1852656c6",
+      "scheduled_for": "2026-12-24T18:08:00-05:00",
+      "rendered_at": "2026-12-24T09:35:09.695797Z",
+      "video_url": "https://factory.nickbenak.com/v/render-glitch_archive-2026-12-24/a677fafb-bd82-4654-b4c6-cdc1852656c6.mp4",
+      "caption": "the last frame melts into the first. it never ends.\ndatamosh · glitch art · glitch effect · video art\n🎧 Hair of the Dog – @close__quarters #datamosh #glitchart #glitchtransition #transition #experimentalvideo",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.258,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.719,
+        "anchor_y": 0.36,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "evil_close_quarters",
+      "creative": "hair_of_the_dog",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
+      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 3000,
       "posts": [
         {
           "account": "glitch_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-e5524a81-fd5c-4038-9357-efedd7983287",
+          "buffer_post_id": "igo-f105022a-e4fb-4df3-bcfd-394f96e891b8",
           "last_error": null,
-          "scheduled_for": "2026-12-23T12:38:00-05:00"
+          "scheduled_for": "2026-12-24T18:08:00-05:00"
         }
       ],
       "captions": {},

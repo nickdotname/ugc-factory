@@ -65,7 +65,7 @@ def _booked(outbox: Path, creative: str, hook: str, pid: str, status: str, when:
 
 def test_the_real_rule_is_nightlys() -> None:
     subject, nights = cli._studio_subjects()
-    assert subject["ascii"] == "scene" and subject["math"] == "topic" and nights == 3
+    assert subject["ascii"] == "scene" and subject["math"] == "topic" and nights == 7
 
 
 def test_a_subject_shown_or_queued_in_the_window_is_held_back(tmp_path, monkeypatch) -> None:

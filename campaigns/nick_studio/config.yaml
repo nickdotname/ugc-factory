@@ -55,7 +55,9 @@ accounts:
 posting:
   posts_per_day: 1 # 2026-12-22: the daily show (studio/show, sent by post_file.yml) is the page's other post; 2 before. 2026-12-16: + 1 pick a side in 3D (sprouts, garage, rooftop; Dylan: "it could be the loose change even").              # type videos median ~20 since Nov 20; one a day while the account is checked (3 before)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
-  end_hour: 23
+  end_hour: 22               # one post a day goes out mid-window: 17:30 (18:00 until 2026-12-23, too near the show)
+  keep_clear_at: "20:00"      # the daily show's time (post_file.yml): nothing here within two hours of it, before or after
+  keep_clear_min: 120
   max_buffer_queue: 10
   buffer_share: 4          # of the ten posts Buffer holds for the channel: the memes (closequarters) have six
   max_backlog_days: 1

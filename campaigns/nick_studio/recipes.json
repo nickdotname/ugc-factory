@@ -3754,6 +3754,130 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s06_sides_35374.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "sides",
+   "seed": 35374,
+   "window": [
+    135.21,
+    141.76
+   ],
+   "plan": {
+    "caption": "Prologue: Before: pick a side.",
+    "window": [
+     136.91,
+     165.28
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      65
+     ],
+     [
+      "left",
+      65,
+      196
+     ],
+     [
+      "right",
+      196,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      458
+     ],
+     [
+      "swap1",
+      458,
+      524
+     ],
+     [
+      "count",
+      524,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": 3.3,
+     "bass": -1.6
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "sprouts",
+    "palette": "ember",
+    "egg": "right",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 1.06,
+    "drums": 0.7,
+    "bass": 0.43,
+    "other": 0.2
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_skit_985396.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "skit",
+   "seed": 985396,
+   "window": [
+    101.437,
+    111.51
+   ],
+   "plan": {
+    "t0": 101.437,
+    "t1": 111.51,
+    "hit": 106.597,
+    "moment": "notta-problem.1",
+    "line": "and now I'm just mourning something that I've never even had.",
+    "explicit": true,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "notta-problem.1",
+    "script": "notta-problem.1#1",
+    "room": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4065,9 +4189,10 @@
     "sprouts"
    ],
    "palette": [
-    "dusk",
-    "mint",
-    "sodium"
+    "candy",
+    "ember",
+    "royal",
+    "siren"
    ],
    "egg": [
     "right",
@@ -4099,5 +4224,22 @@
     "yellow"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "skit": null,
+   "type": 3
+  },
+  "subjects": {
+   "sides": 2,
+   "skit": 1,
+   "type": 3
+  },
+  "extra": [
+   "sides"
+  ],
+  "winners": []
  }
 }

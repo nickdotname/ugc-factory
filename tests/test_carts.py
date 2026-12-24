@@ -24,7 +24,7 @@ def test_it_plays(name, beat):
 def test_a_loop_that_closes_itself():
     for name in GAMES:
         G = importlib.import_module("carts." + name).Game
-        if name in ("park", "hold"):
+        if name in ("park", "hold", "trip"):
             clock = kit.Clock([k * .5 for k in range(120)], 0, G.TICKS); g = G(clock, 3, "x"); a, z = g.draw(0, 0), g.draw(clock.beat(clock.n - 1), clock.n - 1)
             assert G.FADE == 0 and (np.abs(a.astype(int) - z).max(2) > 60).mean() < .16, name
 
@@ -35,6 +35,10 @@ def test_a_fast_song_counts_every_second_beat():
 
 def test_a_long_title_takes_turns_with_the_band():
     s = "Won't Be the Same Again - Close Quarters"; assert [kit.credit(s, 27, b) for b in (0, 4)] == s.split(' - ') and kit.credit('Talk - Close Quarters', 27, 9) == 'Talk - Close Quarters'
+
+
+def test_the_last_frames_are_kept():
+    assert "'-shortest'" not in (REPO / "studio" / "carts_video.py").read_text(encoding="utf-8")      # the sound ends a hair early, and it cut up to 4 frames off the loop
 
 
 def test_wired_and_paused():

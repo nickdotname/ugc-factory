@@ -83,8 +83,8 @@ SHOWS_FOOTAGE = {'nyclight', 'unmosh', 'touch', 'glitch', 'cinema', 'nyc', 'toon
 VISUAL['collage'] = 'collage_video.py'
 NO_SURROUND = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind'}      # the drums and the bass never play through a stretch long enough (studio/surround_video.py exits 3)
 NO_CROWD = {'epilogue-dismissal', 'passage-waiting', 'recess-rewind', 'notta-problem', 'subway-maintenance'}      # no 48-beat stretch any of the crowd games fits (studio/crowd_video.py exits 3)
-STORY = {'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
-WHOLE = {'drops', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'touch', 'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit', 'cane', 'hollow', 'spinodd', 'boss', 'onenight', 'flight'}   # styles choreographed to a fixed number of beats: never cut shorter
+STORY = {'townlaw', 'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
+WHOLE = {'townlaw', 'drops', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'touch', 'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit', 'cane', 'hollow', 'spinodd', 'boss', 'onenight', 'flight'}   # styles choreographed to a fixed number of beats: never cut shorter
 EXPLORE = 0.1         # share of videos whose look is left entirely to chance (0.2 until 2026-11-26: with retirement now automatic, less re-testing of known losers)
 # Cosmetic knobs held at one value so the posts go to what can be learned at 2-5 posts a night: subject x cut x hook.
 # Set 2026-11-26 for two weeks (the review found 1,565 option weights all within 0.87-1.13: a dozen knobs varying at once
@@ -116,10 +116,14 @@ PRIOR = {'ascii': {'layout': {'code': [0, 3, 0.7], 'clean': [0, 3, 0.35]}},
                                'motion': [0, 3, 0.6]}}}   # 2026-12-13 trial: a shape hidden in the noise, seen only in motion
 sys.path.insert(0, HERE); import hook as _hook
 import mv_lib as _mv               # the band's own posted videos, whole (the mv style only plays where one covers the stretch)
+import lyricmat_video as _lyricmat    # which songs have a verse Dylan has checked and a stuff it has not been seen in
 import paper_video as _paper            # which songs have paper gags written, and for which stretch (no Blender needed to ask)
+import look as _look                     # the colour a finished video reads as, for its recipe
 import used as _used                    # footage an account has already shown: never twice (studio/used.py)
 import math_topics as _mt          # the math style's topics as plain data: the fresh-subject rule sees a topic the night it is added
+sys.path.append(REPO); from src import variety as _variety      # how often a style and a subject may come round, shared with booking (src/cli.py)
 import sync_check as _sync          # the lyric sync gate: a stretch carries lyrics only where its words measure as on time
+import songcard as _songcard          # the small card with the song on it over the last seconds (off until nightly.yaml says so)
 VISUAL['retro'] = 'retro_video.py'
 VISUAL['fluid'] = 'fluid_video.py'    # wind-tunnel sims for the physics account (lattice Boltzmann; every gust a kick)
 VISUAL['vintage'] = 'vintage_video.py'   # vintage.media.archive: films from before 1931 as old prints (footage theme silent)
@@ -185,12 +189,15 @@ VISUAL['wash'] = 'wash_video.py'   # digital.petri.dish (2026-12-22, paused targ
 VISUAL['rink'] = 'rink_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): an ice resurfacer closes a skated-up rink, one lap in at a time
 VISUAL['turbine'] = 'turbine_video.py'   # rotation.illusions (2026-12-22, paused target until Dylan has seen the sample): a wind turbine in silhouette: facing you, or facing away
 VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused target until Dylan has seen the sample): four robot vacuums, one messy room, first to 100%
+VISUAL['mower'] = 'mower_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a long lawn, stripes left behind
+VISUAL['plow'] = 'plow_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a snowed-in lot or a street grid
 VISUAL['smash'] = 'smash_video.py'   # physics.bounce.lab (2026-12-22, paused target until Dylan has seen the sample): a ball breaks one glass floor on every hit, down to a gold one
 VISUAL['mystery'] = 'mystery_video.py'   # fourier.reveal (2026-12-22, paused target until Dylan has seen the sample): one line drawn by 160 circles; what is it, before it closes
 VISUAL['blocks'] = 'blocks_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the sample): two blocks and a wall count out pi, 3, 31, 314, ...
 VISUAL['doubling'] = 'doubling_video.py'   # math.explainer (2026-12-22, paused target until Dylan has seen the samples): +50,000 or x2, 100 blocks x2 or one x3: the hopeless side wins on a bar line
 VISUAL['freeze'] = 'freeze_video.py'   # rotation.illusions (2026-12-23, paused target until Dylan has seen the sample): hundreds of balls that never stop changing colour and seem to stop when they turn; on the drop the camera turns with them
 VISUAL['burst'] = 'burst_video.py'   # physics.bounce.lab (2026-12-23, paused target until Dylan has seen the sample): twice the balls every time into one tank of glass, until it bursts on the drop
+VISUAL['medium'] = 'medium_video.py'   # psychedelic.station (2026-12-23, paused target until Dylan has seen the samples): every video a trip in another physical medium (studio/media/)
 WHOLE |= {'doubling'}
 VISUAL['turn'] = 'turn_video.py'   # psychedelic.station, math.explainer (2026-12-23, paused targets until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in (studio/turn/scripts.py)
 WHOLE |= {'turn'}
@@ -220,6 +227,7 @@ VISUAL['brick'] = 'brick_video.py'    # retro.vibes.arcade (paused page): a pixe
 VISUAL['feel'] = 'feel_video.py'      # sonic.dancer (2026-12-18): which beat do you feel? two neon dancers, every beat vs every other beat
 VISUAL['under'] = 'under_video.py'; VISUAL['people'] = 'people_video.py'      # earth.data.live in 3D (2026-12-22): earthquakes at their true depth; where half of a country lives
 VISUAL['insides'] = 'insides_video.py'; WHOLE |= {'insides'}      # retro.vibes.arcade (2026-12-22, paused until Dylan has seen the sample): why the aliens speed up, on a machine of our own with its front open
+VISUAL['inside'] = 'inside_video.py'     # nostalgia.hub.vhs, 2026-12-23: a paper plane through worlds inside toys, Blender Cycles (studio/inside/), one camera, ends where it starts
 VISUAL['jump'] = 'jump_video.py'     # retro.vibes.arcade, 2026-12-23: an original game where every jump is ten times as high as the last (animkit/skills/jump)
 VISUAL['corner'] = 'corner_video.py'; VISUAL['claw'] = 'claw_video.py'      # 2026-12-22 (studio/suspense_video.py): will it hit the corner (nostalgia) / will it hold on (retro arcade)
 VISUAL['held'] = 'held_video.py'; WHOLE |= {'held'}      # nyc.daily.aesthetic (2026-12-22, paused until Dylan has seen the sample): a whole subway line in 20 seconds, held at one stop with the song
@@ -231,7 +239,9 @@ VISUAL['surround'] = 'surround_video.py'  # sonic.dancer (2026-12-22, paused unt
 VISUAL['spots'] = 'spots_video.py'; WHOLE |= {'spots'}      # sonic.dancer (2026-12-22, paused until Dylan has seen the samples): one camera flight through a 3D place, the sound worked out from its walls at every point (studio/spots/)
 VISUAL['bassspot'] = 'bassspot_video.py'  # sonic.dancer (2026-12-18): where's the best spot for bass? the song's bass note as a room heat map, the bass rising as they walk
 VISUAL['blox'] = 'blox_video.py'    # what.if.town, rebuilt (2026-12-19): an 'in this town' story in a Roblox-like world (three.js, studio/animkit/skills/blox), voiced by Kokoro
+VISUAL['townlaw'] = 'townlaw_video.py'   # what.if.town (2026-12-23, paused target until Dylan has seen the sample): one rule, a whole town living with it (studio/townlaw_stories.py)
 VISUAL['lyricworld'] = 'lyricworld_video.py'   # what.if.town / the band page (2026-12-19, paused target until Dylan has seen the sample): the song's lyrics built into the blox town, a new staging every line (studio/animkit/skills/blox/lyrics.html)
+VISUAL['lyricmat'] = 'lyricmat_video.py'   # zoom.into.art (2026-12-23): a lyric film that stages itself in one of nine stuffs, on days without a hand-made one (`stands_in_for: gags`)
 VISUAL['paper'] = 'paper_video.py'    # psychedelic.station (2026-12-22, paused target until Dylan has seen the sample): lyric gags in cut paper, Blender; only songs with a script in studio/paper/songs/
 NEEDS_WORDS = {'lyricworld', 'bandtake'}   # a picture style made of the lyrics: only stretches whose timing is proven (its renderer exits 3 on any other)
 VISUAL['onetake'] = 'onetake_video.py'   # close__quarters (trial reels) + the.loose.change (2026-12-19, paused until Dylan has seen the sample): one camera move through a chain of 3D worlds, a stunt on every downbeat, the duo performing in each (three.js, studio/animkit/skills/blox/onetake.html)
@@ -239,7 +249,7 @@ VISUAL['tubes'] = 'tubes_video.py'   # physics.bounce.lab (2026-12-19): the marb
 VISUAL['cs'] = 'cs_video.py'  # algorithm.races (live 2026-12-17): CS explainers drawn with cairo (studio/csviz/)
 VISUAL['mazedash'] = 'mazedash_video.py'  # algorithm.races (live 2026-12-23): four rules run up one maze ahead of the lava
 WHOLE |= {'mazedash'}
-VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}      # retro.vibes.arcade (2026-12-23, paused target until Dylan has seen the samples): six invented 2D games, each from another machine (studio/carts/)
+VISUAL['carts'] = 'carts_video.py'; WHOLE |= {'carts'}      # retro.vibes.arcade (2026-12-23, paused target until Dylan has seen the samples): twelve invented games, each from another machine (studio/carts/)
 VISUAL['fight'] = 'fight_video.py'  # algorithm.races (2026-12-20, paused target until Dylan has seen the samples): algorithms fight for one arena (studio/fight_sim.py)
 VISUAL['race2'] = 'race2_video.py'  # algorithm.races: two newer races, pi (4 ways to 3.14159) and primes (trial division vs the sieve)
 VISUAL['hose'] = 'hose_video.py'    # rubberhose.radio: our own 1930s rubber-hose band (a drum and a horn player), drawn in code, on the beat
@@ -256,7 +266,7 @@ VISUAL['duel'] = 'duel_video.py'    # earth.data.live: "does your state have mor
 VISUAL['familiar'] = 'familiar_video.py'  # retro.vibes.arcade (2026-12-17, Dylan: "good enough to post"): one held PS2 vista (rooftop at dusk), a nostalgia line
 VISUAL['memory'] = 'nostalgia_video.py'   # nostalgia.hub.vhs (2026-12-18, Dylan: "go for it"): Muse's nap and POV day-arc formats in the PS2-look suburb
 VISUAL['tripintro'] = 'tripintro_video.py'  # psychedelic.station (2026-12-18, Dylan: "psych trip is amazing and ready to be posted"): a whole trip in the life-sim look (studio/animkit/skills/sims/trip.html)
-VISUAL['arcade3d'] = 'arcade3d_video.py'  # retro.vibes.arcade (2026-12-18, Dylan: "these are all great"): PS2-era game scenes from the vendored MIT templates (studio/animkit/), our own jokes
+VISUAL['arcade3d'] = 'arcade3d_video.py'  # retro.vibes.arcade: every video another 3D game of 1995-2006 that never existed (studio/animkit/skills/worlds, 2026-12-23; the two template scenes of 12-18 are gone)
 VISUAL['nycroute'] = 'nycroute_video.py'  # nyc.daily.aesthetic (2026-12-18): a 3D map, a route to a New York spot, a hook line (studio/animkit/)
 VISUAL['listen'] = 'listen_video.py'  # retro.vibes.arcade (2026-12-16, paused target until Dylan has seen the sample): the song on every retro device, PS2 sets in Blender, the audio processed per device
 # 2026-12-20 (Dylan: "The other account styles need to be separate renders in their own styles ... Roblox characters are only for
@@ -319,15 +329,24 @@ def thompson(options, stats, r, retired=()):
         if v > top: best, top = o, v
     return best
 
+# A new style: add it on lines of its own (as mazedash and freeze do below), not inside the long
+# lines: every branch that touched those met every other one there (2026-12-23). Booking reads both forms (src/variety.py read_subjects).
 # The knob that says what a video is about, for each style. The learner would happily show a winning subject night
 # after night (math posted Fourier four times running), so whatever the knobs come out as, a video's subject is never
 # one the account showed in its last REPEAT_NIGHTS nights (see freshen).
-SUBJECT = {'drops': 'place', 'paper': 'gags', 'seek': 'set', 'unsent_her': 'script', 'unsent_him': 'script', 'unsent_date': 'script', 'unsent_college': 'script', 'edit_her': 'script', 'edit_him': 'script', 'edit_date': 'script', 'edit_college': 'script', 'bytes': 'photo', 'under': 'place', 'people': 'land', 'corner': 'room', 'claw': 'prize', 'nycdata': 'topic', 'slice': 'block', 'penletter': 'letter', 'bytes': 'photo', 'places': 'order', 'crowd': 'game', 'surround': 'game', 'drain': 'route', 'sign_her': 'sign', 'sign_him': 'sign', 'sign_date': 'sign', 'sign_college': 'sign', 'nyclight': 'closer', 'unmosh': 'line', 'sinksort': 'lineup', 'downhill': 'first', 'dominoes': 'palette', 'fits': 'host', 'timing': 'test', 'marblerace': 'palette', 'mazerun': 'lineup', 'duel': 'pair', 'track': 'subject', 'flight': 'work', 'onenight': 'choice', 'boss': 'boss', 'cane': 'roll', 'spinodd': 'thing', 'hollow': 'paint', 'skit': 'moment', 'bandtake': 'open', 'receipt': 'moment', 'detail': 'work', 'math3d': 'topic', 'pentip': 'work', 'portrait': 'work', 'touch': 'clip', 'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
+SUBJECT = {'townlaw': 'story', 'drops': 'place', 'paper': 'gags', 'seek': 'set', 'unsent_her': 'script', 'unsent_him': 'script', 'unsent_date': 'script', 'unsent_college': 'script', 'edit_her': 'script', 'edit_him': 'script', 'edit_date': 'script', 'edit_college': 'script', 'bytes': 'photo', 'under': 'place', 'people': 'land', 'corner': 'room', 'claw': 'prize', 'nycdata': 'topic', 'slice': 'block', 'penletter': 'letter', 'bytes': 'photo', 'places': 'order', 'crowd': 'game', 'surround': 'game', 'drain': 'route', 'sign_her': 'sign', 'sign_him': 'sign', 'sign_date': 'sign', 'sign_college': 'sign', 'nyclight': 'closer', 'unmosh': 'line', 'sinksort': 'lineup', 'downhill': 'first', 'dominoes': 'palette', 'fits': 'host', 'timing': 'test', 'marblerace': 'palette', 'mazerun': 'lineup', 'duel': 'pair', 'track': 'subject', 'flight': 'work', 'onenight': 'choice', 'boss': 'boss', 'cane': 'roll', 'spinodd': 'thing', 'hollow': 'paint', 'skit': 'moment', 'bandtake': 'open', 'receipt': 'moment', 'detail': 'work', 'math3d': 'topic', 'pentip': 'work', 'portrait': 'work', 'touch': 'clip', 'spirit': 'script', 'holo': 'figure', 'kickgame': 'device', 'triptake': 'open', 'memorytake': 'open', 'arcadetake': 'open', 'mind': 'topic', 'fight': 'lineup', 'lyricworld': 'open', 'onetake': 'open', 'blox': 'story', 'tubes': 'palette', 'feel': 'ask', 'bassspot': 'room', 'memory': 'script', 'tripintro': 'message', 'arcade3d': 'skill', 'nycroute': 'place', 'cs': 'topic', 'postcard': 'lead', 'spot': 'work', 'race2': 'topic', 'hose': 'stage', 'harmo': 'ratio', 'morph': 'country', 'math': 'topic', 'physics': 'scene', 'ascii': 'scene', 'psy': 'field', 'liminal': 'place',
            'retro': 'theme', 'cursor': 'world', 'fluid': 'vessel', 'growth': 'look',
-           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'skill', 'nycroute': 'place', 'tripintro': 'message'}
+           'type': 'layout', 'band': 'wall', 'lofi': 'theme', 'collage': 'palette', 'vintage': 'tint', 'tinycode': 'program', 'alife': 'start', 'scene': 'place', 'illusion': 'shape', 'race': 'topic', 'familiar': 'line', 'tests8': 'test', 'notes': 'line', 'notes_her': 'line', 'notes_him': 'line', 'zoom': 'work', 'notes_date': 'line', 'notes_college': 'line', 'lowpoly': 'story', 'reveal': 'country', 'stopit': 'thing', 'marble': 'animal', 'planet': 'world', 'escalate': 'story', 'nycfeel': 'format', 'sides': 'script', 'breakdown': 'ask', 'ghost': 'script', 'still': 'cast', 'lift': 'palette', 'oddone': 'kind', 'smoke': 'palette', 'stare': 'scene', 'ebru': 'pattern', 'measure': 'kind', 'hue': 'kind', 'angle': 'orient', 'depth': 'shape', 'turing': 'pattern', 'cover': 'scene', 'cover_band': 'scene', 'cover_ascii': 'scene', 'dream': 'scene', 'artplay': 'play', 'strings': 'palette', 'bauhaus': 'look', 'sandart': 'scene', 'listen': 'first', 'arcade3d': 'world', 'nycroute': 'place', 'tripintro': 'message'}
 SUBJECT.update(spots='place', wash='floor', rink='ice', turbine='scene', vacuum='room', smash='palette', mystery='thing', blocks='palette')      # 2026-12-22, the one-thing-to-wait-for formats
 SUBJECT.update(doubling='question')
-REPEAT_NIGHTS = 3                                     # a subject is not shown again on an account for this many nights
+SUBJECT['brick'] = 'palette'      # 2026-12-23: three green brick games in twelve days; the palette is what tells two of them apart
+# 2026-12-23: a trip's subject is its plot (20, five a place), not the toast in its corner: `message` lists only the place that was drawn, so the
+# menu nightly saw was the last video's place's three lines; asked for those, a trip in another place drew its own ("Pop quiz" three nights
+# running, both dinners in one night, one finished video thrown away). trip_menu gives every plot and trip_place its place.
+SUBJECT['tripintro'] = 'plot'
+# What else a viewer sees at once, for styles whose subject has few options: moved off the style's last videos the same way (rotate).
+ALSO = {'holo': ['open', 'grade'], 'harmo': ['palette'], 'arcadetake': ['light']}
+REPEAT_NIGHTS = 7                                     # a subject is not shown again on an account for this many nights (2026-12-23, Dylan: "reposting the same thing way too much"; was 3)
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
 # ("nothing unseen on this account can open the video") and the page ran out of posts. glitch_video.py never re-shows a
@@ -346,12 +365,102 @@ REPEAT_NIGHTS = 3                                     # a subject is not shown a
 BANKED = {'notes': ('lines.txt', 'n'), 'notes_her': ('her.txt', 'h'), 'notes_him': ('him.txt', 'm'), 'notes_date': ('date.txt', 'd'), 'notes_college': ('college.txt', 'c')}   # bank file, id letter
 
 
-def window_of(t, menu, learned, sub):
-    """How many of the account's latest videos count as recent for its subject: REPEAT_NIGHTS nights of per_night, but
+def window_of(t, menu, learned, sub, nights=REPEAT_NIGHTS):
+    """How many of the account's latest videos count as recent for its subject: `nights` nights of per_night (REPEAT_NIGHTS, or
+    a week for a style nobody is being shown: run_target), but
     never so many that no subject is left fresh for a whole night (2026-11-28 review: a short menu cut tiny_code,
     algo_races, nyc, rocket and toons to one video a night). Keeps at least per_night live options out of it."""
     live = [o for o in (menu.get(sub) or []) if o not in set((learned.get('retired') or {}).get('knob:%s' % sub, ()))]
-    return min(max(1, t['per_night']) * REPEAT_NIGHTS, max(0, len(live) - max(1, t['per_night'])))
+    return min(max(1, t['per_night']) * nights, max(0, len(live) - max(1, t['per_night'])))
+
+
+def live_subjects(style, menu, learned, retire=None):
+    """The subjects a style can still be asked for on this page: on its menu, not retired (by the learner or by hand)."""
+    sub = SUBJECT.get(style)
+    gone = set((learned.get('retired') or {}).get('knob:%s' % sub, ())) | {str(o) for o in (retire or {}).get(sub) or ()}
+    return [o for o in (menu.get(sub) or []) if o not in gone]
+
+
+def style_menu(rec, style):
+    """(menu, odds) of one style: what its renderer offers now, with the menus a renderer cannot record whole filled in."""
+    menu, odds = offered(rec, style), (rec.get('odds') or {}).get(style)
+    if style == 'math': menu, odds = math_menu(menu, odds)         # every live topic of studio/math_topics.py, before its first render
+    if style == 'spirit': menu, odds = spirit_menu(menu, odds)     # every spirit script, weighted by depth, before its first render
+    if style == 'tripintro': menu = trip_menu(menu)                # every plot of every place
+    if style == 'held': menu = dict(menu, night=sorted(held_nights() - {(e.get('knobs') or {}).get('night') for e in rec.get('nightly', []) if e.get('style') == 'held'}))   # only the films not made yet
+    if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
+    if style in CLEAN:                                             # every room of studio/cleanrooms.py, before the renderer has recorded its new menu
+        import cleanrooms as _cl
+        menu = _cl.menu_of(style, menu)
+    name = SUBJECT.get(style); w = (odds or {}).get(name) or {}
+    if name in menu and any(w.get(o, 1) > 0 for o in menu[name]): menu = dict(menu, **{name: [o for o in menu[name] if w.get(o, 1) > 0]})   # a subject at 0 is not a fresh one
+    return menu, odds
+
+
+ONCE = {'insides', 'held'}      # made for one song, once a story: never asked for an extra one
+
+
+def tonight_counts(targets, rec, history, posts, learned, today):
+    """How many videos each style of one page (its nightly.yaml `targets`) makes tonight (`counts`), with what booking needs to do
+    the same (`allowed`, `subjects`, `extra`, `winners`: src/cli.py _varied_quota). per_night, less what is over a style's weekly
+    allowance, the freed slots given to the page's other styles, never fewer in all (src/variety.py spread). `history`: the
+    page's history entries; `posts`: its part of cqdash/data.json, for who is a winner. A style with two targets on the page
+    keeps its numbers."""
+    act = [t for t in targets if not t.get('paused')]; names = [t['style'] for t in act]
+    styles = {(e.get('creative'), e.get('clip')): e['style'] for e in rec.get('nightly', []) if e.get('clip')}
+    day = datetime.date.fromisoformat(today); first = _variety.since(day); seen = {}
+    for h in history:
+        st = styles.get((h.get('creative'), h.get('hook')))
+        if st and str(h.get('timestamp') or '')[:10] >= first: seen[st] = seen.get(st, 0) + 1
+    live = {}
+    for t in act:
+        if SUBJECT.get(t['style']) and t['style'] not in BANKED: live[t['style']] = (SUBJECT[t['style']], live_subjects(t['style'], style_menu(rec, t['style'])[0], learned, t.get('retire')))
+    views = _variety.latest_views(posts, rec.get('nightly', []), live, day)
+    wins = {st for st in names if _variety.winner(views.get(st, []), [v for s2, vs in views.items() if s2 != st for v in vs])}
+    rows = {}
+    for t in act:
+        st = t['style']
+        if names.count(st) > 1: continue
+        ready = None                                         # how many it can still make: a film made once, or subjects kept off the page for weeks (REPEAT_DAYS)
+        if st in REPEAT_DAYS: ready = len(set(live.get(st, ('', ()))[1]) - set(shown_within(rec.get('nightly', []), st, SUBJECT[st], today, REPEAT_DAYS[st]))) if live.get(st, ('', ()))[1] else None
+        if st == 'insides': ready = int(insides_ok('evil-close-quarters', rec.get('nightly', [])))
+        if st == 'held': ready = int(held_ok('subway-maintenance', rec.get('nightly', [])))
+        free = st in wins or len(views.get(st, [])) < _variety.COUNTED
+        rows[st] = _variety.Style(base=int(t.get('per_night') or 0), seen=seen.get(st, 0), allowed=_variety.allowance(len(live.get(st, ('', ()))[1]), t.get('weekly'), free),
+                                  subjects=None if st in wins else len(live.get(st, ('', ()))[1]),      # a new format keeps its slots, but takes others' only as far as it has something new to show
+                                  hard=t.get('weekly') is not None, extra=st not in NO_REFILL and st not in ONCE and st not in REPEAT_DAYS, stock=ready)
+    return dict(counts=_variety.spread(rows), allowed={k: v.allowed for k, v in rows.items()}, subjects={k: v.subjects for k, v in rows.items()}, extra=sorted(k for k, v in rows.items() if v.extra and v.base), winners=sorted(wins))
+
+
+def rotate(style, menu, kn, entries, learned, r):
+    """kn with the style's ALSO knobs moved off what its last videos showed: the option seen longest ago is always free."""
+    for name in ALSO.get(style, ()):
+        opts = list(menu.get(name) or [])
+        if len(opts) < 2: continue
+        used = [str(v) for v in ((e.get('knobs') or {}).get(name) for e in entries if e.get('style') == style) if v is not None][-(len(opts) - 1):]
+        fresh = [o for o in opts if o not in used]
+        if fresh and kn.get(name) not in fresh: kn = dict(kn, **{name: thompson(fresh, (learned.get('stats') or {}).get('knob:' + name) or {}, r, (learned.get('retired') or {}).get('knob:' + name) or ())})
+    return kn
+
+
+def trip_plots():
+    """{plot: the place it happens in} for every trip (studio/animkit/specs.py)."""
+    from animkit import specs
+    return {p['name']: place for place, ps in specs.TRIP_PLOTS.items() for p in ps}
+
+
+def trip_menu(menu):
+    """The trip's menu with every plot on it, and without `message`, whose options are only the last drawn place's: the renderer picks the line."""
+    return dict({k: v for k, v in menu.items() if k != 'message'}, plot=sorted(trip_plots()))
+
+
+def trip_place(kn, menu, recent, learned, r):
+    """kn for one trip: its place is its plot's, and not the place of the trip before it while another place has a fresh plot."""
+    where = trip_plots(); last = next((where[p] for p in reversed(recent) if p in where), None)
+    gone = set((learned.get('retired') or {}).get('knob:plot', ()))
+    other = [p for p in menu['plot'] if p not in recent and p not in gone and where[p] != last]
+    if other and where.get(kn.get('plot')) == last: kn = dict(kn, plot=thompson(other, (learned.get('stats') or {}).get('knob:plot') or {}, r))
+    return dict(kn, place=where[kn['plot']]) if kn.get('plot') in where else kn
 
 
 def fresh_line(style, recent, r):
@@ -403,11 +512,19 @@ def gags_ok(slug, past):
     return any(v.get('live') and '%s/%s' % (slug, v['key']) not in gags_shown(past) for v in vs)
 
 
+def lyricmat_shown(past):
+    """What the self-staging lyric films of a page were made of, in order."""
+    return [{k: (e.get('knobs') or {}).get(k) for k in ('verse', 'mat')} for e in past if e.get('style') == 'lyricmat']
+
+
+def held_nights():
+    """The nights of held_video.NIGHTS that are live (one marked `soon=True` waits until Dylan has seen a sample)."""
+    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: return set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
+
+
 def held_ok(slug, past):
     """`held` is Subway Maintenance only, and each night in held_video.NIGHTS is one film: nothing once every one has been made."""
-    if slug != 'subway-maintenance': return False
-    with open(os.path.join(HERE, 'held_video.py'), encoding='utf-8') as fh: nights = set(re.findall(r"^(?:NIGHTS = \{|          )'(\w+)': dict\(line=", fh.read(), re.M))
-    return bool(nights - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
+    return slug == 'subway-maintenance' and bool(held_nights() - {(e.get('knobs') or {}).get('night') for e in past if e.get('style') == 'held'})
 
 
 def penletter_ok(slug, past):
@@ -787,7 +904,7 @@ SOLO = {k: '1' for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THR
 # target with `audio: instrumental` gets its song with the vocal taken out: after the render, its sound is replaced
 # by the song's Drums + Bass + Other stems over the same stretch (the renderer's own window, from its plan), levelled.
 # Styles that speak over the music keep their own mix.
-SPEAKS = {'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit', 'turn'}   # mind: its narrated half (knob voice); spirit: every line voiced
+SPEAKS = {'townlaw', 'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit', 'turn'}   # mind: its narrated half (knob voice); spirit: every line voiced
 # 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
 # mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
 # losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
@@ -824,7 +941,7 @@ def instrumental(out, song_dir):
 # stare (2026-12-19): the card's band (y 36-56 %) would sit on the dot for the last 2.2 s, right where the afterimage is.
 # 2026-12-21: illusion, measure and satisfy too. The band crossed the turning shape, the measured answer or the healed dish for
 # the whole last act (a third of a 5.9 s walker), and it broke their seamless loops; all three already name the song at the foot.
-OWN_CREDIT = {'drops', 'spots', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'duel', 'track', 'race', 'race2', 'tests8', 'oddone', 'flight', 'defrag', 'brick', 'harmo', 'onenight', 'boss', 'touch', 'illusion', 'measure', 'satisfy', 'cane', 'hollow', 'spinodd', 'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue', 'artplay', 'math', 'spot', 'zoom', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
+OWN_CREDIT = {'arcade3d', 'townlaw', 'drops', 'spots', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'duel', 'track', 'race', 'race2', 'tests8', 'oddone', 'flight', 'defrag', 'brick', 'harmo', 'onenight', 'boss', 'touch', 'illusion', 'measure', 'satisfy', 'cane', 'hollow', 'spinodd', 'punch_her', 'punch_him', 'punch_date', 'punch_college', 'spirit', 'holo', 'kickgame', 'memorytake', 'mind', 'fight', 'lyricworld', 'onetake', 'notes', 'notes_her', 'notes_him', 'notes_date', 'notes_college', 'blox', 'feel', 'bassspot', 'memory', 'lowpoly', 'cs', 'breakdown', 'cutout', 'lyric', 'type', 'mv', 'stare', 'hue', 'artplay', 'math', 'spot', 'zoom', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit'}   # hue (Dylan 2026-12-19): the card covered its payoff   # notes pages (Dylan 2026-12-19): no song card at the end, "too much ... doesn't look like the actual content"
 
 
 # 2026-12-22, read off the published videos: the band also sat on stopit's red outline (the thing you pause on), the full vessel of the
@@ -835,13 +952,17 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='nig
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
+CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= set(CLEAN); OWN_CREDIT |= set(CLEAN); SUBJECT.update(mower='room', plow='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
+WHOLE |= {'inside'}; OWN_CREDIT |= {'inside'}; SUBJECT.update(inside='route')      # 2026-12-23, nostalgia.hub.vhs: every way through is on a beat, its last frame is its first (studio/inside_video.py)
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
+WHOLE |= {'clones', 'rhymes', 'gags', 'lyricmat'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags', 'lyricmat'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'bandworlds'}; OWN_CREDIT |= {'bandworlds'}; SUBJECT.update(bandworlds='opens')      # 2026-12-23, close__quarters: whole bars, its last one turns back into frame 0
 WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SUBJECT.update(songcity='sky')      # 2026-12-22, dylancantor23: its parts come in on bar lines, its sound is stems and master
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
+WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
@@ -935,6 +1056,8 @@ def render(job, solo=False):
     kn, extra = job[5]
     env.update(extra)
     if kn: env['CQ_KNOBS'] = json.dumps(kn)
+    card = _songcard.pick(env, style, seed, kn); quality = (env['CQ_CRF'], env['CQ_MAXRATE'], env['CQ_BUFSIZE'], env['CQ_PRESET'])      # the small card at the end (studio/songcard.py; off until nightly.yaml `songcard: live`)
+    if card == 'on': env.update(_songcard.FIRST_PASS, CQ_SONGCARD='on')
     if solo: env.update(SOLO)
     own = VISUAL.get(style) or LYRIC.get(style)
     cmd = [sys.executable, os.path.join(HERE, own), song_dir, str(seed), out] if own else [sys.executable, os.path.join(HERE, 'lyric_video.py'), song_dir, style, str(seed), out]
@@ -943,7 +1066,8 @@ def render(job, solo=False):
         print('skip ' + os.path.basename(out) + '  ' + (r.stdout.strip().splitlines() or [''])[-1], flush=True); return None
     if os.path.exists(out[:-4] + '.wav'): os.remove(out[:-4] + '.wav')
     if ok and env.get('CQ_AUDIO') == 'instrumental' and style not in OWN_SOUND: vocal_or_not(out, song_dir, seed, kn)
-    if ok and style not in OWN_CREDIT: end_credit(out, song_dir, seed, kn)
+    carded = bool(ok) and _songcard.finish(out, song_dir, style, card, quality)
+    if ok and style not in OWN_CREDIT and not carded: end_credit(out, song_dir, seed, kn)      # never the band and the card both
     sig = {-9: 'killed: out of memory?', -11: 'crashed: segmentation fault', -6: 'aborted'}.get(r.returncode, 'signal %d' % -r.returncode if r.returncode < 0 else '')
     why = '' if ok else '\n   exit %s%s  knobs %s %s\n%s' % (r.returncode, ' (%s)' % sig if sig else '', json.dumps(kn), json.dumps(extra), (r.stderr.strip()[:2000] if r.returncode < 0 else (r.stderr.strip() or r.stdout.strip())[-600:]))
     print(('ok   ' if ok else 'FAIL ') + os.path.basename(out) + why, flush=True)
@@ -1027,7 +1151,7 @@ def prove_clip(camp, style, folder, done, rec):
 
 
 REFILL = 2            # other stretches tried when a renderer refuses the one it was given (exit SKIP)
-NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags', 'paper'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
+NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags', 'paper', 'lyricmat'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
 
 
 def spares(cands, picked, refused):
@@ -1085,6 +1209,18 @@ def push_recipes(camp, style, run=None, tries=4):
     return False
 
 
+PLANNED = {}      # campaign -> tonight_counts, worked out when its first target runs
+
+
+def page_plan(camp):
+    """tonight_counts from the page's own files."""
+    def read(name, empty, folder=os.path.join('campaigns', camp)):
+        p = os.path.join(REPO, folder, name)
+        if not os.path.exists(p): return empty
+        with open(p, encoding='utf-8') as fh: return json.load(fh)
+    return tonight_counts([t for t in cfg['targets'] if t['campaign'] == camp], read('recipes.json', {}), read('history.json', {}).get('entries') or [], [p for p in read('data.json', {}, 'cqdash').get('posts') or [] if p.get('campaign') == camp], LEARNED.get(camp) or {}, today)
+
+
 def run_target(t):
     """Render one nightly.yaml target's videos and ingest them into their libraries."""
     global failed
@@ -1097,17 +1233,25 @@ def run_target(t):
         print('skip', camp, '(own runner: publish.yml starts studio.yml with campaign=%s at 06:45)' % camp); return
     cdir = os.path.join(REPO, 'campaigns', camp)
     if not os.path.exists(os.path.join(cdir, 'config.yaml')): print('skip', camp, '(no such campaign)'); return
+    if not PROOF and not a.count and camp not in PLANNED:      # the page's styles share out tonight's videos once, before any is made
+        try: PLANNED[camp] = page_plan(camp)
+        except Exception as e: PLANNED[camp] = {'counts': {}}; print('::warning::%s: no variety plan (%s: %s); per_night as written' % (camp, type(e).__name__, e), flush=True)
+    if not PROOF and not a.count and PLANNED[camp]['counts'].get(style, t['per_night']) != t['per_night']:
+        print('%s %s: %d tonight, not %d (variety: src/variety.py spread)' % (camp, style, PLANNED[camp]['counts'][style], t['per_night']), flush=True); t = dict(t, per_night=PLANNED[camp]['counts'][style])
     ccfg = yaml.safe_load(open(os.path.join(cdir, 'config.yaml'))).get('creatives') or []
     creatives = {c['name'] for c in ccfg}
     # The drop folder `ugc ingest` reads for a creative is its library's name without "assets-"
     # (src/config.py creative_library_key): a fresh library (-v2) has a fresh folder.
     folder = {c['name']: (c.get('assets_release') or '').removeprefix('assets-') or '%s-%s' % (camp, c['name']) for c in ccfg}
     recp = os.path.join(cdir, 'recipes.json'); rec = json.load(open(recp)) if os.path.exists(recp) else {'clips': {}}
+    if (PLANNED.get(camp) or {}).get('allowed'): rec['variety'] = dict(date=today, allowed=PLANNED[camp]['allowed'], subjects=PLANNED[camp]['subjects'], extra=PLANNED[camp]['extra'], winners=PLANNED[camp]['winners'])      # booking spreads the day's slots by the same numbers (src/cli.py _varied_quota)
     if 'archive' in rec and not rec.get('since'):         # the libraries were started afresh: posts queued from now on are from the new ones
         rec['since'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     made = [v for c in rec.get('clips', {}).values() if isinstance(c, dict) for v in c.values() if isinstance(v, dict) and 'seed' in v] + rec.get('nightly', [])
     seeds = {m['seed'] for m in made}; uses = {}
     for m in made: uses[(m.get('song'), m.get('section'))] = uses.get((m.get('song'), m.get('section')), 0) + 1
+    if t.get('stands_in_for') == 'gags' and any(gags_ok(s, rec.get('nightly', [])) for s in os.listdir(os.path.join(HERE, 'songs')) if s.replace('-', '_') in creatives):
+        print('skip', camp, style, '(a hand-made film is left for tomorrow)'); return
     cands = []; LV = {}; HOOK = {}
     for slug in sorted(os.listdir(os.path.join(HERE, 'songs'))):
         sd = os.path.join(HERE, 'songs', slug); cr = slug.replace('-', '_')
@@ -1122,6 +1266,7 @@ def run_target(t):
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
         if style == 'insides' and not insides_ok(slug, rec.get('nightly', [])): continue
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue
+        if style == 'lyricmat' and not _lyricmat.choose(slug, 0, lyricmat_shown(rec.get('nightly', []))): continue
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
         if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
         if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
@@ -1160,11 +1305,8 @@ def run_target(t):
     # do (2026-12-22: a stare or a colour proof under a calm song gets shown, under a busy one it does not; nightly.yaml).
     for cr, w in (t.get('songs') or {}).items():
         if cr in wsong: wsong[cr] *= float(w)
-    menu = offered(rec, style)                                # every knob this style's renderer offers now (not ones it dropped)
-    odds = (rec.get('odds') or {}).get(style)
-    if style == 'math': menu, odds = math_menu(menu, odds)   # every live topic of studio/math_topics.py, before its first render
-    if style == 'spirit': menu, odds = spirit_menu(menu, odds)   # every spirit script, weighted by depth, before its first render
-    if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
+    menu, odds = style_menu(rec, style)                       # every knob this style's renderer offers now (not ones it dropped)
+    rest = REPEAT_NIGHTS if style in (PLANNED.get(camp) or {}).get('winners', ()) else _variety.REST_DAYS   # a subject rests a week, or as before where people are being shown the style, so the learner goes on leaning on what works there
     if style == 'postcard':                                   # every moment that may lead, before the renderer has recorded its menu (2026-12-19: the menu had no `lead`, so nothing kept leads fresh)
         import postcard_plan as _pp
         menu = dict(menu, lead=_pp.leads()); pc_hist = _pp.history_of(rec.get('nightly', []))
@@ -1190,6 +1332,7 @@ def run_target(t):
             if c not in picked and per_song.get(c[0], 0) < lap: picked.append(c); per_song[c[0]] = per_song.get(c[0], 0) + 1
     jobs, meta, tonight, used_cands = [], [], [], []         # used_cands: the stretch each job took, job for job
     tonight_knobs = []                                        # every knob set tonight, for `cap:`
+    tonight_all = []                                          # every knob set tonight, for `rotate`
     tonight_moments = []                                      # punch styles: the lines picked tonight
     sib_scenes = sibling_scenes(camp, today) if SUBJECT.get(style) == 'scene' else []   # scenes a linked ASCII page just showed
     shown = os.path.join(cdir, 'shown.json')                 # footage shown before recipes kept the record (filled once by hand, from the posted videos)
@@ -1199,13 +1342,14 @@ def run_target(t):
         seed = rng.randrange(1000, 10 ** 6)
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=odds)
-        extra = dict(extra, CQ_USED=used_path)
+        extra = dict(extra, CQ_USED=used_path, **_songcard.env(cfg, camp, style))
         if style == 'gags': extra = dict(extra, CQ_GAG_SHOWN=json.dumps(gags_shown(rec.get('nightly', []))))
+        if style == 'lyricmat': extra = dict(extra, CQ_LYRICMAT_SHOWN=json.dumps(lyricmat_shown(rec.get('nightly', []))))
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
         extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
-        window = window_of(t, menu, L, sub)                      # never so wide that nothing is left fresh for a whole night
+        window = window_of(t, menu, L, sub, rest)                      # never so wide that nothing is left fresh for a whole night
         recent = (past[-window:] if window else []) + tonight + sib_scenes
         if style in REPEAT_DAYS:                                 # nothing shown in the last 60 days, and the class takes turns
             recent = shown_within(rec.get('nightly', []), style, sub, today, REPEAT_DAYS[style]) + recent
@@ -1214,7 +1358,13 @@ def run_target(t):
             if style == 'reveal': recent = recent + same_kind(reveal_shapes(), menu.get(sub) or [], recent)
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight, odds=odds)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
+        kn = rotate(style, menu, kn, rec.get('nightly', []) + [dict(style=style, knobs=k) for k in tonight_all], L, random.Random(seed + 7))
+        if style == 'tripintro': kn = trip_place(kn, menu, recent, L, random.Random(seed + 8))
         if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
+        if style in CLEAN:                                         # who races: never a line-up this room had within a week, and another winner than last time
+            import cleanrooms as _cl
+            kn = _cl.fresh(style, kn, rec.get('nightly', []) + [dict(style=style, knobs=k, date=today) for k in tonight_all], today, seed + 9)
+            if kn is None: continue
         if style in BANKED: kn = dict(kn, **{sub: fresh_line(style, recent, random.Random(seed + 3))})
         if style in PUNCH:                                        # the line is the subject: one of this song's, fresh on the page (punch_moment)
             past_m = [(e.get('knobs') or {}).get('moment') for e in rec.get('nightly', []) if e.get('style') == style]
@@ -1244,6 +1394,7 @@ def run_target(t):
             pc_plan = _pp.plan(seed, kn, pc_hist); kn = dict(kn, lead=pc_plan['lead'])
             pc_hist = pc_hist + [['tonight', pc_plan['shots']]]
         if sub in kn: tonight.append(kn[sub])
+        tonight_all.append(kn)
         if style == 'reveal':                                    # "No. 045" on screen: one past every drawing the page has made
             done_n = [e for e in rec.get('nightly', []) if e.get('style') == style]
             extra = dict(extra, CQ_SERIES=str(max([len(done_n)] + [int(e.get('series') or 0) for e in done_n]) + len(jobs) + 1))
@@ -1295,7 +1446,7 @@ def run_target(t):
         for k, (job, m, ok) in refill(skipped, cands, used_cands, another, attempt).items(): jobs[k], meta[k], oks[k] = job, m, ok
     done = set()
     sub = SUBJECT.get(style)
-    w = window_of(t, menu, L, sub) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
+    w = window_of(t, menu, L, sub, rest) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
     drawn = ([(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style][-w:] if w else []) + sib_scenes
     for (cr, slug, sid, cut, how), job, ok in zip(meta, jobs, oks):
         out = job[3]
@@ -1317,8 +1468,8 @@ def run_target(t):
             rec.setdefault('offers', {}).setdefault(style, {})[name] = list(opts)
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
-        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
-        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
+        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper', 'lyricmat')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
+        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, colour=_look.colour(out), playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if PROOF: return prove_clip(camp, style, folder, done, rec)
     if not a.no_ingest:
         for cr in sorted(done):

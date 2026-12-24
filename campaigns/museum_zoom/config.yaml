@@ -168,7 +168,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
-  style_quota: {gags: 1, artplay: 1}   # 2026-12-23: the lyric films moved here.   # 2026-12-22 new formats live (Dylan). 2026-12-08; spot 2026-12-16
+  style_quota: {artplay: 2}   # 2026-12-24 (Dylan): the lyric films moved to psychedelic.station. 2026-12-23: the lyric films moved here.   # 2026-12-22 new formats live (Dylan). 2026-12-08; spot 2026-12-16
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

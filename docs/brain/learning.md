@@ -55,6 +55,15 @@ place, take it off the `trial` list. Instagram offers trial reels account by acc
 a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item); the two band accounts post
 trials only and never fall back.
 
+**Through Buffer (@the.loose.change, 2026-12-23).** While the daily show runs, only the show is on that page's grid: every
+nick_studio target has `trial: true`, and `trial_lane: true` on `nickdotname_ig` sends them as trials with Buffer's
+`trialReelGraduationStrategy: manual` (`automatic` would let Instagram put a good one on the grid). Nothing falls back:
+if Buffer refuses it, or keeps it without the trial setting, the post is not made; if Instagram refuses it at its slot
+(the page lost trial reels; Instagram asks a professional account for about 200 followers), Buffer leaves it in `error`. To look: run the **diagnose**
+workflow with campaign `nick_studio` (read-only; run on 2026-12-23, the live schema had it all): a trial reads `TRIAL (manual)`, a refusal shows Instagram's words, and the last
+line says whether Buffer's schema still has what we send. history.json keeps the ids in `trial_post_ids`, for the learner and
+the dashboard. `posting.keep_clear_at` keeps these posts more than two hours from the show's 20:00.
+
 ## Knobs inside an experiment (2026-12-16)
 The experiment board compares styles; a style marked `experiment: true` in `studio/nightly.yaml` also gets a table of its
 own knobs (`learn.py knob_table`, the second table in `studio/EXPERIMENTS.md`, keys `style/knob=value/lane` in
@@ -65,6 +74,23 @@ and `retired` where learn.py has stopped choosing it. Built for the breakdown's 
 or leave it to learn.py's own rule, which already works on every knob. New values start at equal odds (the renderer
 draws `mode` and the new looks with no weights), so each gets posts before the learner leans.
 
+## Variety: no page looks the same day after day (2026-12-23)
+Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by the nightly choice and by booking; `scripts/sameness.py` measures.
+
+1. **A style's week.** A subject (`SUBJECT`) rests seven days, so a style gets as many posts in seven days as it has subjects: two scenes, two posts.
+   `weekly: N` on a target in `studio/nightly.yaml` sets the number by hand (harmo, holo). Not held to it: a **winner** (its last ten counted
+   posts have a median past 800, or twice the rest of its page's and past 300), whose subjects also rest a week (three days until 2026-12-23), and a style with fewer than three counted posts.
+2. **Whose slot it becomes.** `spread`: a freed slot goes to the page's style with the most left to show, at most one extra a style; still short, slots go
+   back to the styles that gave them up, the least over first; a `weekly:` style again only when nothing else is left. The night's total never drops. Films that are made
+   once (`ONCE`, `NO_REFILL`) never get an extra one. The log says `retro_arcade boss: 2 tonight, not 1`.
+3. **The subject** is one the page has not shown for a week as far as the menu allows, else the one seen longest ago. `ALSO` names what
+   else is seen at once (the statue's world, the pen's palette, the time of day) and takes turns the same way.
+4. **Render** spreads the day's quota by the same numbers (nightly leaves them in recipes.json, `variety`), counts what is already waiting
+   as part of the day, and picks clips whose subject has rested first (`_varied_quota`, `_rested` in `src/cli.py`).
+5. **Booking** gives each slot the waiting clip least like the posts on either side of it (`clash`): same subject or same company
+   (`cast:` on a target, e.g. the two dolls), then the same colour (`colour` in the recipe, six frames, `studio/look.py`), then the same style. It only
+   chooses the order: with nothing else waiting, the clip goes out.
+
 ## Two takes of one question (2026-12-23)
 math.explainer's `doubling` posts sand and blocks in two takes, knob `take`: `still` (a fixed eye that only pulls back) and `flying` (a
 travelling camera, ants, crowds). Dylan: "We'll just test out the different ones". `dice: {take: {still: 1, flying: 1}}` on the target in
@@ -73,3 +99,23 @@ compare median views, skip rate and watch time (as a share of the video's length
 blocks, trials with trials. Then drop the loser with `retire: {take: [...]}` and its weight at 0 in `dice`, or take the `dice` line out and let the learner lean. If they
 are level, keep both. Only two of the five questions have takes and the style makes at most one video a night, so 6 of each takes about a month. The sand post
 made on 2026-12-23 (Suspended, `slate`) has no `take` on record: it is a still one. Pond, dominoes and penny have one take and record none.
+
+## The song card against without (2026-12-23; off until `songcard: live`)
+`knob:songcard` (`on` | `off`, one in three `on`) is rolled on the video's seed, recorded only on videos that could have had the card, and kept off
+the menu, so nightly does not lean on it before there is something to know. **Read it at about 15 `on` posts a page**: views, watch and skip in `knob:songcard`
+(LEARNED.md), and whether bio taps and Spotify's active listeners moved, which no per-post figure shows. A page's own style against itself, trials with trials.
+
+What the older ways of naming the song did, 2026-12-23, each post against the median of its own page, style and lane: **nothing measurable**.
+`credit` persistent / end / both / none: 1.00 / 1.00 / 1.00 / 1.02 of the median views (643 posts), watch 0.99 to 1.01, skipped 46 to 51%.
+`endcard` (the big band over the middle) on 0.97, off 1.04 (255 posts), watch 1.01 against 0.99. No Reel reports follows, so none of it says what the credit did for the band.
+`tag` is too new for numbers.
+
+## Page health (2026-12-23)
+[[HEALTH]] says every morning which pages grow, improve, slip or are stuck, and lists under "Stop making these" the live formats with 8 posts in three weeks and
+no post past 450 views. **The daily experiments review reads it first** and gives those slots to the page's best approved format, or to an approved one not tried there
+yet (never above posts_per_day, never a page's only format, and count a rebuilt format from its rebuild). Two weeks stuck with a new line-up: say so to Dylan
+with a proposal (a different idea, or resting the page). Why: [[reviews/2026-12-23-page-health]].
+
+## A right result that looks wrong (2026-12-24)
+The vacuum race that passed 484K views in 15 hours had 34 likes on "Tf. Nearest dirt was done first": its floor looked clean for 2-3 s while one crumb was left. A close finish gets argued
+about, so **keep it close and show the proof after the end**: light up what the loser missed, never before. And draw exactly what is counted (the old track was painted a little wider than the counted one).
