@@ -1,0 +1,3 @@
+blender: total 211 s for 4
+sheet out/s_elephant.png {'toy': 'elephant', 'way': 'left', 'place': 'veranda'} n 472 land 236 {'truth': 'left', 'turn_beats': 8, 'caption': 'the same shadow for both ways', 'lift': 0.7}
+wall 252s cores 4 Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
