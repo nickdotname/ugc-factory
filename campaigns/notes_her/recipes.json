@@ -3129,6 +3129,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_edit_her_223166.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "edit_her",
+   "seed": 223166,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "caption": "budget for tonight",
+    "page": "her",
+    "t0": 2.0637,
+    "t1": 17.6637,
+    "hit": 11.308,
+    "trial": true
+   },
+   "knobs": {
+    "script": "her1",
+    "look": "citrus",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
