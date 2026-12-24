@@ -40,16 +40,16 @@
         {
           "account": "fourier_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b0cd7081-1dd3-44b9-8a7e-faaaf1890c75",
           "last_error": null,
           "scheduled_for": "2026-12-25T16:32:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
