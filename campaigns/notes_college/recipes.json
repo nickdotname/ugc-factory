@@ -2581,6 +2581,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_unsent_college_914774.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "unsent_college",
+   "seed": 914774,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "did you eat my leftovers",
+    "page": "college",
+    "t0": 34.9514,
+    "t1": 49.08473333333333,
+    "hit": 8.863
+   },
+   "knobs": {
+    "script": "college1",
+    "look": "sky",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
