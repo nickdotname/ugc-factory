@@ -45,6 +45,12 @@ PIECES = {
     'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
     # 2026-12-22: birth flowers, one a month, grown line by line (bloom.py). Weight 8 in its own month, else 0
     'narcissus': ('narcissus', False, 8), 'snowdrop': ('snowdrop', False, 0), 'violet': ('violet', False, 0), 'daffodil': ('daffodil', False, 0),
+    # ---- 2026-12-23: fourteen new places and events (scenery.py). OFF until Dylan has seen the sheet: to switch them on, give each a
+    # weight of 8 here and take the marked line out of cover_ascii's `retire` in nightly.yaml. @ascii.terminal.dreams only.
+    'stormsea': ('stormsea', False, 0), 'waterfall': ('waterfall', False, 0), 'nightmarket': ('nightmarket', False, 0), 'whale': ('whale', False, 0), 'escalator': ('escalator', False, 0),
+    'snowglobe': ('snowglobe', False, 0), 'campfire': ('campfire', False, 0), 'merrygoround': ('merrygoround', False, 0), 'planewindow': ('planewindow', False, 0), 'balloons': ('balloons', False, 0),
+    'volcano': ('volcano', False, 0), 'coaster': ('coaster', False, 0), 'tornado': ('tornado', False, 0), 'bowling': ('bowling', False, 0),
+    # ----
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,

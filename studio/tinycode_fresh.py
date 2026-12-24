@@ -88,8 +88,9 @@ for j in range(15):
 u, v = meshgrid(g, -g)
 w = 2*pi * (B//1 + clip(3*(B % 1), 0, 1))
 F = C = 0 * u
-for x, y, n, s in GEARS:
-    z = u - x + 1j * (v - y)
+G = (24, -.3-.36j), (12, .557-.36j)
+for n, o in *G, (16, -.3+.592j):
+    z, s = u + 1j*v - o, 1 if n > 20 else -1
     r, a = abs(z), angle(z)
     R = n/42 + .02*tanh(3*cos(n*a + s*w))
     o = cos(5*a + 5*s*w/n) > .55 - r
@@ -155,7 +156,8 @@ for _ in range(50):
     x, y, z = u*s, 8 + (v-1)*s, s + 2*t
     h = sin(x//1*9 + z//1*7) * 99 % 1
     e = abs(x%1 - .5)
-    h = (1+6*h*h)*(maximum(e, abs(z%1-.5)) < .36)
+    h = 1 + 6*h*h
+    h *= maximum(e, abs(z%1 - .5)) < .36
     s = s + where(y < h, 0, .02 + .034*s)
 w = sin(x*9//1 + y*5//1*5 + z*9//1*3)*99 % 1
 w = (w > .7-.2*k)*(y*5 % 1 < .6)*(y < h-.2)
@@ -233,9 +235,7 @@ LOOKS = {
     'stay': [((255, 90, 60), (255, 190, 70), (255, 250, 220))],
     'life': [((255, 255, 240), (255, 200, 60), (240, 60, 110), (80, 20, 140)), ((240, 255, 250), (60, 240, 180), (20, 110, 200), (30, 20, 110))],
 }
-# Names a program reads that are plain data (told on the status line, like t and k).
-DATA = {'GEARS': ((-.3, -.36, 24, 1), (.557, -.36, 12, -1), (-.3, .592, 16, -1))}
-AHEAD = {'tree': .6, 'snowflake': .6, 'maze': .5, 'snake': .4, 'pottery': .5, 'face': 1.0, 'life': 0.0, 'stay': 0.0}
+AHEAD = {'tree': .6, 'snowflake': .6, 'maze': .5, 'snake': .4, 'pottery': .5, 'face': 2.0, 'life': 0.0, 'stay': 0.0}
 NOUNS = {'tree': 'tree', 'snowflake': 'snowflake', 'lightning': 'storm', 'starlings': 'flock', 'silk': 'cloth', 'gears': 'machine',
          'maze': 'maze', 'snake': 'game', 'piano': 'piano', 'road': 'road', 'metropolis': 'city', 'pottery': 'vase', 'face': 'face',
          'pendulums': 'wave'}

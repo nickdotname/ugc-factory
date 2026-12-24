@@ -311,10 +311,10 @@ NS = {k: getattr(np, k) for k in ('arange', 'sqrt', 'sin', 'cos', 'exp', 'hypot'
 NS['round'] = round
 NS['range'] = range
 # ---- 2026-12-23: sixteen new subjects (studio/tinycode_fresh.py). OFF until Dylan has seen the sheet: weight 0 here and
-# on the `retire` list in nightly.yaml. They read a few more numpy names, plain data (GEARS), B and s.
+# on the `retire` list in nightly.yaml. They read a few more numpy names, B (beats) and s (notes).
 PROGRAMS.update(FRESH.PROGRAMS); AHEAD.update(FRESH.AHEAD); NOUNS.update(FRESH.NOUNS)
 NS.update({k: getattr(np, k) for k in ('array', 'sign', 'angle', 'histogram2d', 'gradient', 'indices', 'zeros', 'ones', 'kron', 'maximum', 'roll')})
-NS.update(FRESH.DATA, int=int, sum=sum)
+NS.update(int=int, sum=sum)
 
 
 def notes(song_dir, t0, n, count=28, low=48, back=60):
@@ -479,7 +479,7 @@ class Video:
         out[cy:cy + S, x0:x0 + S] = self.canvas(i)
         im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
         d.text((40, 290), '%d lines of python. this is all of it.' % len(self.lines), font=self.f_head, fill=(235, 236, 242), anchor='lm')
-        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running'), font=self.f_ui,
+        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running' if self.notes is None else 's = the song, note by note'), font=self.f_ui,
                fill=(126, 231, 135) if (i // 15) % 2 == 0 else (80, 160, 95), anchor='lm')
         d.text((930, 1442), 't = %5.2f   k = %.2f' % (i / FPS + self.ahead, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
         d.text((40, 1478), self.credit, font=self.f_credit, fill=(225, 225, 232), anchor='lm')
