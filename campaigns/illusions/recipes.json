@@ -8226,6 +8226,80 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s09_turbine_271763.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "turbine",
+   "seed": 271763,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.82,
+    "land": 12.53,
+    "steps": 14,
+    "swap": 6.0,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "dusk",
+    "rotor": "three",
+    "yaw": "62",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s01_turbine_64722.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "turbine",
+   "seed": 64722,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "t0": 12.08,
+    "land": 12.03,
+    "steps": 13,
+    "swap": 6.03,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "sea",
+    "rotor": "three",
+    "yaw": "62",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
