@@ -1,0 +1,46 @@
+# Samples of rotation.illusions' photographed formats (shadowplay, mirrorshape), on pushes to rot3d-try only; results go to anim-try-out (rot3d/).
+name: rot3d-try
+on:
+  push:
+    branches: [rot3d-try]
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: reveal, style: shadowplay, knobs: '{"toy":"horse","way":"left"}', song: talk, win: '60,82', frames: ''}
+          - {n: mirror, style: mirrorshape, knobs: '{"pair":"love"}', song: talk, win: '60,82', frames: ''}
+          - {n: s_dancer, style: shadowplay, knobs: '{"toy":"dancer","way":"right"}', song: talk, win: '60,82', frames: '0,290'}
+          - {n: s_elephant, style: shadowplay, knobs: '{"toy":"elephant","way":"left"}', song: talk, win: '60,82', frames: '0,290'}
+          - {n: s_birds, style: shadowplay, knobs: '{"toy":"birds","way":"right"}', song: talk, win: '60,82', frames: '0,290'}
+          - {n: s_round, style: mirrorshape, knobs: '{"pair":"round"}', song: talk, win: '60,82', frames: '0,320'}
+          - {n: s_home, style: mirrorshape, knobs: '{"pair":"home"}', song: talk, win: '60,82', frames: '0,320'}
+          - {n: s_word, style: mirrorshape, knobs: '{"pair":"word"}', song: talk, win: '60,82', frames: '0,320'}
+          - {n: s_coins, style: mirrorshape, knobs: '{"pair":"coins"}', song: talk, win: '60,82', frames: '0,320'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: render
+        env: {GH_TOKEN: '${{ github.token }}', CQ_KNOBS: '${{ matrix.knobs }}', CQ_WINDOW: '${{ matrix.win }}', FR: '${{ matrix.frames }}', N: '${{ matrix.n }}', S: '${{ matrix.style }}', SONG: '${{ matrix.song }}'}
+        run: |
+          (sudo timeout 90 apt-get update -qq && sudo timeout 180 apt-get install -y -qq ffmpeg libegl1 libgl1 libxkbcommon0 libsm6 libxi6 libxxf86vm1 libxfixes3 libxrender1) >/dev/null 2>&1 || echo "apt is down"
+          pip install -q -r studio/requirements.txt "bpy>=4.2,<5"
+          mkdir -p out; export CQ_SHOTS=$RUNNER_TEMP/shots; SECONDS=0
+          if [ -n "$FR" ]; then python -W ignore studio/${S}_video.py studio/songs/$SONG 5 out/$N.png --frames $FR | tee out/$N.txt
+          else python -W ignore studio/${S}_video.py studio/songs/$SONG 5 out/$N.mp4 | tee out/$N.txt; fi
+          echo "wall ${SECONDS}s cores $(nproc) $(lscpu | grep 'Model name')" | tee -a out/$N.txt
+          for f in lit dim room a000 b000; do [ -f $CQ_SHOTS/$f.png ] && cp $CQ_SHOTS/$f.png out/${N}_$f.png; done
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch anim-try-out "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "$RUNNER_TEMP/o"
+            mkdir -p "$RUNNER_TEMP/o/rot3d" && cp out/* "$RUNNER_TEMP/o/rot3d/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "rot3d samples ($N)" && git push -q origin anim-try-out) && break
+            sleep $((RANDOM % 15 + i * 3))
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: 'shots-${{ matrix.n }}', path: '${{ runner.temp }}/shots', retention-days: 3}
