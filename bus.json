@@ -1,1 +1,1 @@
-{"knobs": {"story": "bus"}, "menu": {"story": ["guide", "aisle", "cards", "foxes", "safety", "socks", "theatre", "bus", "hands", "weather", "cave", "xray"]}, "weights": {}, "plan": {"t0": 83.655, "t1": 113.667, "dur": 30.01, "hit": 11.5, "levels": {"all": -14.2, "song": -18.9}}}
+{"knobs": {"story": "bus"}, "menu": {"story": ["guide", "aisle", "cards", "foxes", "safety", "socks", "theatre", "bus", "hands", "weather", "cave", "xray"]}, "weights": {}, "plan": {"t0": 105.157, "t1": 128.966, "dur": 23.81, "hit": 7.85, "levels": {"all": -14.4, "song": -19.1}}}

@@ -1,2 +1,7 @@
-sound {'all': -14.2, 'song': -18.9}
-done /home/runner/work/ugc-factory/ugc-factory/out/bus.mp4 bus 30.0 s of film in 444 s
+characters: {'bus': 204}
+eleven: Chris read 110 characters for 44 credits
+eleven: Warren read 58 characters for 23 credits
+eleven: Sorrel read 48 characters for 19 credits
+bus 14.4 s
+sound {'all': -14.4, 'song': -19.1}
+done /home/runner/work/ugc-factory/ugc-factory/out/bus.mp4 bus 23.8 s of film in 376 s
