@@ -6639,6 +6639,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s01_under_959731.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "under",
+   "seed": 959731,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "place": "tonga",
+    "quakes": 18811,
+    "deepest": 701,
+    "t0": 7.74,
+    "t1": 32.34
+   },
+   "knobs": {
+    "place": "tonga",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
