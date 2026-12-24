@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24 (14:30, Dylan: "These are all great!"): **live**: `shadowplay` and `mirrorshape` (rotation.illusions, 4 a week each, one of the dot videos' slots and ghost's), `stunt` (ascii.cinema.tty, 1 of 3), `follow` and oddone's `choir` (8bit.tests, oddone 5 -> 4). The three earth films are single films, posted by hand at 17:00 ET: the text message 12-25, New York and Pangea 12-26, the sea 12-27; their targets stay paused. Corrected before posting: about 7,500 miles (was 7,000), "early dinosaurs" (was "the first dinosaurs").
 - 2026-12-24 (Dylan: "the earth over time w dinosaurs even or Pangea stuff", "sea level rising instead of going lower"): **`rise`** and **`pangea`** for earth.data.live, **both paused until he has seen the samples**. [[styles]]
 - 2026-12-24 (Dylan: "more of the 3D earth videos abt topics like texts etc w the new improved graphics"): **`journeys`** for earth.data.live, **paused until he has seen the sample**: a text from New York to Tokyo, followed from the hand to the sea floor to the planet, with a clock that stops at 0.072 s. Stills for two more topics (a bottle on a real buoy's track, Saharan dust). [[styles]]
 - 2026-12-24 (13:46, Dylan: "And yes to all of those"): **live**: Vacuum League, the mower and the plow (algorithm.races: sinksort and downhill off; race2 2 -> 1) and `missed` (8bit.tests, in the last slot of tests8). Posts a day unchanged. `bodybeat` waits for the two posts booked by hand (12-25, 12-26 18:00).

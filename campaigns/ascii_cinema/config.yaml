@@ -163,6 +163,7 @@ funnel:
 
 selection:
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
+  style_quota: {stunt: 1}    # 2026-12-24 (Dylan: "These are all great!"): one real stunt a day, the rest `cover`
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
   hook_cooldown_days: 10     # a video is not reposted for ten days
