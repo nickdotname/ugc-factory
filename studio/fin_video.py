@@ -207,7 +207,7 @@ class Fin(V.Video):
         """The first film's places, seen by a camera of their own."""
         P, Q = (WORLD[STAGES[k][0]] for k in (max(0, j - 1), j)); e = ease(u); g = lambda k: lerp(P[k], Q[k], e); y, h, el, az = g(3), g(4), g(5), rad(g(6) + 2.5 * S(b * .3)); D_ = 7.6; look_ = v3(0, y, 0); ro = look_ + D_ * v3(C(el) * C(az), S(el), C(el) * S(az)); z = unit(look_ - ro)
         x = unit(np.cross(z, v3(0, 1, 0))); w0, w1 = P[2], Q[2]; wl = Q[2]
-        if u < 1 and w0 != w1: hi, lo = 2.2, -.6; c = lambda w: min(max(w, lo), hi); wl = lerp(c(w0), c(w1), e) if max(w0, w1) > -3 else w1
+        if u < 1 and w0 != w1: c = lambda w: max(w, -2.9); wl = lerp(c(w0), c(w1), e) if max(w0, w1) > -3 else w1
         gr = [lerp(P[1].get(k, 0), Q[1].get(k, 0), smooth(0, 1, u)) for k in KINDS]; li = [lerp(np.array(a, float), np.array(c, float), e) for a, c in zip(LIGHT[P[0]], LIGHT[Q[0]])]; run = sum(0 if b < s else (min(b, s1) - s) * WORLD[STAGES[k][0]][7] for k, (s, s1) in enumerate(zip([-40] + STARTS[1:], STARTS[1:] + [99])))
         self.shade = g(8); self.blur = g(9); return dict(uRo=ro, uX=x, uY=np.cross(x, z), uZ=z, uF=h / D_, uBS=(0, -60, 0, .1), uA=np.tile([0, -60, 0, .01], (N, 1)), uB=np.tile([.01, 0, 0, .01], (N, 1)), uN=np.tile([0, 0, 1, 0], (N, 1)), uQ=np.tile([1e4, .01, 1, 0], (N, 1)), uSun=unit(li[0]), uSunC=li[1], uSky=li[2], uGnd=li[3], uFog=li[4], uFogD=float(li[5]), uWl=float(wl), uT=i / FPS, uScr=float(run), uGy=0.,
                     uKick=0., uW0=P[0], uW1=Q[0], uWipe=float(12 * u ** 1.6 + .01 if u < 1 else 99), uMix=float(u if u < 1 else 9.)), np.array(gr, 'f4')
