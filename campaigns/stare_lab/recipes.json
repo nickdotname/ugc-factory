@@ -4008,6 +4008,78 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s07-s09_stare_931413.mp4",
+   "song": "prologue",
+   "section": "s07-s09",
+   "style": "stare",
+   "seed": 931413,
+   "window": [
+    148.5,
+    209.24
+   ],
+   "plan": {
+    "t0": 148.5,
+    "t1": 209.2,
+    "switch": 51.7
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "parrot",
+    "length": "long",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.66,
+    "bass": 0.57,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01-s03_stare_892500.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01-s03",
+   "style": "stare",
+   "seed": 892500,
+   "window": [
+    0.36,
+    52.98
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 13.493,
+    "switch": 8.63
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "lighthouse",
+    "length": "short",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.38,
+    "bass": 0.69,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_33.mp4"
   }
  ],
  "odds": {
@@ -4245,5 +4317,24 @@
     "off"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "stare": 10,
+   "hue": 3,
+   "measure": 7
+  },
+  "subjects": {
+   "stare": 10,
+   "hue": 3,
+   "measure": 7
+  },
+  "extra": [
+   "hue",
+   "measure",
+   "stare"
+  ],
+  "winners": []
  }
 }
