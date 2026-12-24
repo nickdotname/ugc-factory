@@ -6775,6 +6775,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_drain_843951.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "drain",
+   "seed": 843951,
+   "window": [
+    181.34,
+    224.45
+   ],
+   "plan": {
+    "route": "atlantic",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 181.877,
+    "t1": 209.377
+   },
+   "knobs": {
+    "route": "atlantic",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.11,
+    "drums": 0.1,
+    "bass": 0.42,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
