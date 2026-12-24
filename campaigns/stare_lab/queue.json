@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:32:42.736890Z",
+  "generated_at": "2026-12-24T11:43:19.684179Z",
   "items": [
     {
       "id": "30682ea0-1a28-4199-9a8e-c723feb5b004",
@@ -758,6 +758,51 @@
         "kw": "brackets"
       },
       "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c409fb61-2f24-4888-91fd-4624f2641c65",
+      "scheduled_for": "2026-12-25T12:37:00-05:00",
+      "rendered_at": "2026-12-24T11:43:19.684179Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-24/c409fb61-2f24-4888-91fd-4624f2641c65.mp4",
+      "caption": "a colour is a guess your brain makes\nconfetti illusion · color illusion · same color illusion · optical illusion\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_33.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.43,
+        "anchor_y": 0.415,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 4000,
       "posts": [],
       "captions": {},
       "titles": {},
