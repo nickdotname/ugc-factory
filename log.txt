@@ -1,0 +1,25 @@
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+4
+0 / 537
+90 / 537
+180 / 537
+270 / 537
+360 / 537
+450 / 537
+done out/sample.mp4 {'work': 'impression'}
+
+real	1m57.078s
+user	4m1.301s
+sys	0m19.757s
