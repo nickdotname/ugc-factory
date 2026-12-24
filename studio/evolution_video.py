@@ -36,7 +36,7 @@ KINDS = ['rim', 'sea', 'fern', 'trunk', 'branch', 'acacia', 'grass', 'dino', 'ro
 LIGHT = {0: ((-.35, .85, .45), (1.1, 1.15, 1.05), (.70, .78, .72), (.55, .62, .55), (1.65, 1.75, 1.60), .012), 1: ((.15, .95, .35), (1.6, 1.62, 1.35), (.25, .40, .45), (.22, .26, .22), (.05, .32, .42), .045),
          2: ((-.62, .42, .58), (2.35, 1.62, 1.02), (.42, .50, .62), (.22, .17, .13), (.93, .72, .56), .022), 3: ((-.30, .72, .52), (1.95, 1.85, 1.20), (.30, .42, .28), (.13, .13, .07), (.52, .68, .42), .040),
          4: ((-.55, .62, .30), (1.15, 1.50, 2.20), (.26, .38, .64), (.07, .10, .13), (.07, .14, .24), .030), 5: ((-.25, .80, .50), (2.10, 1.98, 1.25), (.40, .54, .32), (.17, .24, .09), (.66, .82, .48), .030),
-         6: ((.10, .66, .70), (2.05, 1.72, 1.08), (.40, .45, .36), (.22, .19, .10), (.80, .78, .52), .028), 7: ((.25, .52, .75), (2.35, 1.72, 1.02), (.42, .48, .58), (.32, .23, .12), (.94, .78, .56), .018),
+         6: ((.10, .66, .70), (2.05, 1.72, 1.08), (.40, .45, .36), (.22, .19, .10), (.80, .78, .52), .028), 7: ((-.70, .20, -.69), (2.90, 1.62, .74), (.26, .22, .26), (.15, .09, .05), (1.02, .60, .30), .030),
          8: ((-.30, .62, -1.0), (2.7, 2.05, 1.35), (.95, .92, .92), (.52, .42, .34), (.92, .86, .78), .004)}
 v3 = lambda *a: np.array(a, np.float64)
 unit = lambda v: v / max(np.linalg.norm(v), 1e-9)
@@ -220,7 +220,7 @@ def ape(b, w):
         for j in range(2, 7): p.col[LB + 7 * l + j] = (*skin, .01)
     p.v.update(iris=(.34, .19, .08), pup=.52, hs=.15, wet=.12, mouth=.20, lid=.95 if .9 < b % 4 < 1.05 else .18); return p
 
-SKIN, SKIN2 = (.110, .060, .038), (.235, .128, .080)
+SHADE = (.080, .054, .042)                                           # the early human is an outline against the sun, all of it in this
 def biped(p, b, hip, chest, neck, headc, foot, arms, r, stand=False):
     """An upright body: the same bones, stood up. arms: per side (elbow, wrist, hand direction)."""
     mid = lerp(hip, chest, .5); pts = [neck, lerp(neck, chest, .5), chest + v3(0, .06, 0), lerp(chest, mid, .5), mid, lerp(mid, hip, .5), hip + v3(0, .05, 0), hip - v3(0, .08, 0)]; p.chain(SP, pts, r['back'], f=1.38, k=.10); p.bone(CH, chest + v3(-.02, .10, r['sh']), chest + v3(-.02, .10, -r['sh']), r['shr'], k=.12); p.bone(HP, hip + v3(0, -.04, .10), hip + v3(0, -.04, -.10), r['hip'], k=.10); p.bone(HA + 4, headc - v3(.05, .10, 0), neck, r['neck'], k=.08)
@@ -234,29 +234,33 @@ def human_head(p, H, fw, up, skin, brow, chin, eye, hair, look=0.):
     for j, (x, y, z, r) in enumerate(hair['at']): p.bone(HA + 1 + j, p.P(x, y, z), p.P(x - .06, y - hair.get('drop', .0), -z), r, col=hair['col'], fur=hair['fur'], k=.04)
 
 def erectus(b, w):
-    p = Pose(SKIN, k=.08); ph = b / 2.; bob = .03 * S(b * 2 * PI - .6); tw = .10 * S(ph * 2 * PI); hip, chest = v3(0, 1.45 + bob, 0), v3(.06, 2.04 + bob, 0); neck = chest + v3(.02, .26, 0); H = v3(.12, 2.60 + bob, 0); ft = []
+    """One body in one dark tone against a low sun: a walking outline, not a costume. The wrap at the waist is a guess and is as dark as the rest."""
+    p = Pose(SHADE, k=.08); ph = b / 2.; bob = .03 * S(b * 2 * PI - .6); hip, chest = v3(0, 1.51 + bob, 0), v3(.06, 2.10 + bob, 0); neck = chest + v3(.02, .26, 0); H = v3(.12, 2.66 + bob, 0); ft = []
     for q in (0., .5): x, y = gait(ph + q, .6, 1.05, .20); ft.append(v3(x + .02, .10 + y, .13 if q == 0 else -.13))
     arms = []
     for s in (1, -1):
-        g = -.55 * S(ph * 2 * PI + .2) * s; a = chest + v3(-.02, .09, .35 * s); m = a + rotz(v3(.02, -.47, .07 * s), g * .7); e = m + rotz(v3(.10, -.42, -.01 * s), g + .28); arms.append((m, e, unit(e - m)))
-    biped(p, b, hip, chest, neck, H, ft, arms, dict(back=[.105, .15, .205, .20, .175, .18, .19, .16], sh=.27, shr=.135, hip=.165, neck=.098, arm=.092, leg=.135)); turn = .55 * smooth(1.4, 2., b % 4) * (1 - smooth(3.3, 3.8, b % 4)); fw = unit(v3(1, .04, .18 + turn))
-    human_head(p, H, fw, v3(0, 1, 0), SKIN, .056, .0, (.176, -.002, .074, .036), dict(col=(.018, .013, .011), fur=.035, at=[(-.045, .085, .05, .175), (-.10, .02, .07, .180), (-.13, -.09, .05, .15)]), look=.15 * S(b * PI)); hide = (.42, .33, .235)
-    for i in (*range(SP + 1, SP + 7), CH, HP): p.col[i] = (*hide, .03); p.m[i, 0] = .8; p.r[i] *= 1.12 if i < HP else .8            # a hide, tied at the waist and over a shoulder: a guess
-    for l in (2, 3): i = LB + 7 * l; p.col[i] = (*hide, .03); p.m[i, 0] = .8; p.r[i] = (.150, .165); p.k[i] = .14; p.B[i] = lerp(p.A[i], p.B[i], .80); p.r[i + 1] = (.098, .070)
-    p.bone(TF + 1, hip + v3(0, .02, 0), hip + v3(.02, -.40, 0), .205, .255, f=1.25, col=hide, fur=.03, cloth=.8, k=.05); p.bone(TF, hip + v3(0, .13, .12), hip + v3(0, .13, -.12), .15, col=(.16, .10, .06), fur=.0, cloth=.8, k=.02)
-    p.bone(DF, hip + v3(.13, .12, -.14), chest + v3(.06, .15, .22), .10, .085, f=.7, n=v3(1, 0, 0), col=hide, fur=.03, cloth=.8, k=.04); p.bone(DF + 1, hip + v3(-.12, .12, -.12), chest + v3(-.10, .15, .22), .10, .085, f=.7, n=v3(1, 0, 0), col=hide, fur=.03, cloth=.8, k=.04)
+        g = -.40 * S(ph * 2 * PI + .2) * s; a = chest + v3(-.02, .09, .32 * s); m = a + rotz(v3(.0, -.47, .06 * s), g * .8); e = m + rotz(v3(.07, -.42, -.01 * s), g + .12); arms.append((m, e, unit(e - m)))
+    biped(p, b, hip, chest, neck, H, ft, arms, dict(back=[.105, .15, .205, .20, .170, .17, .18, .15], sh=.25, shr=.130, hip=.160, neck=.098, arm=.090, leg=.135)); fw = unit(v3(1, .04, .05 + .10 * S(b * PI / 4)))
+    human_head(p, H, fw, v3(0, 1, 0), SHADE, .056, .0, (.176, -.002, .074, .036), dict(col=SHADE, fur=.03, at=[(-.045, .085, .05, .170), (-.10, .02, .07, .175), (-.13, -.09, .05, .145)]), look=0.)
+    p.bone(TF + 1, hip + v3(0, .02, 0), hip + v3(.01, -.30, 0), .195, .225, f=1.2, col=SHADE, fur=.02, cloth=.8, k=.06)
     for l in (0, 1): e, hd = arms[l][1], arms[l][2]; h_ = e + hd * .13; p.digits(l, h_, [h_ + hd * .10 + v3(.035 * (j - 1), -.0, 0) + rotz(hd, 1.2) * .03 for j in range(4)], .026, .020, k=.025)
-    p.v.update(iris=(.24, .13, .06), pup=.46, hs=.85, wet=.07, mouth=.128, lid=.95 if .8 < b % 4 < .95 else .22); return p
+    p.v.update(iris=(.05, .03, .02), pup=.46, hs=0., wet=.05, mouth=0., lid=.6); return p
 
 HOOD, DENIM, SHOE = (.86, .50, .10), (.13, .19, .32), (.86, .86, .84)
 PHONE = (.118, .21, .014)                                               # half sizes: the glass is 9:16
 def person(b, w):
-    p = Pose(SKIN2, k=.08); sw = .035 * S(b * PI / 2); br = .012 * S(b * PI); hip, chest = v3(sw * .6, 1.50, sw), v3(-.02 + sw, 2.07 + br, sw * .6); neck = chest + v3(.06, .25, 0); H = v3(.15 + sw, 2.60 + br, sw * .4); ft = [v3(.02, .115, .17), v3(-.04, .115, -.16)]
+    """Nobody in particular, so it is whoever is watching: hood up, sleeves over the hands, seen from behind (TURN). No skin, no hair, no face anywhere."""
+    p = Pose(HOOD, k=.08); sw = .035 * S(b * PI / 2); br = .012 * S(b * PI); hip, chest = v3(sw * .6, 1.50, sw), v3(-.02 + sw, 2.07 + br, sw * .6); neck = chest + v3(.06, .25, 0); H = v3(.15 + sw, 2.60 + br, sw * .4); ft = [v3(.02, .115, .17), v3(-.04, .115, -.16)]
     pc = v3(.70 + sw * .8, 2.12 + br + .02 * pulse(b) * (b % 2 < 1), .02); nf = unit(v3(-.72, .62, 0)); up = unit(v3(0, 1, 0) - nf * nf[1]); rt = np.cross(up, nf); p.phone = (pc, rt, up, nf); arms = []; go = smooth(49.6, 51.2, b)              # at the end the thumbs let go of the glass
     for s in (1, -1):
-        a = chest + v3(-.02, .09, .35 * s); e = pc - up * (.215 if s > 0 else .20) + v3(-.03, -.03, .105 * s) - nf * .02; m, e = knee(a, e, .50, .50, v3(-.35, -1, .45 * s)); arms.append((m, e, unit(pc - up * .08 + v3(0, 0, .10 * s) - e)))
+        a = chest + v3(-.02, .09, .35 * s); e = pc - up * (.215 if s > 0 else .20) + v3(-.03, -.03, .185 * s) - nf * .10; m, e = knee(a, e, .50, .50, v3(-.35, -1, .45 * s)); arms.append((m, e, unit(pc - up * .08 + v3(0, 0, .10 * s) - e)))
     biped(p, b, hip, chest, neck, H, ft, arms, dict(back=[.125, .185, .235, .235, .225, .22, .215, .18], sh=.27, shr=.165, hip=.20, neck=.105, arm=.125, leg=.165, ll=(.665, .655))); fw = unit(pc + up * .05 - H + v3(0, .10, 0))
-    human_head(p, H, fw, unit(v3(.35, 1, 0)), SKIN2, .034, .010, (.176, -.002, .074, .037), dict(col=(.060, .040, .032), fur=.045, at=[(-.02, .14, .05, .165), (-.10, .06, .07, .180), (-.13, -.05, .05, .15)]), look=0.); p.gaze = unit(pc - H)
+    p.head(H, fw, unit(v3(.35, 1, 0)), (.272, .10), (.0, .16, .12, .05), (0., 0., .02, .0), jaw=(.05, .17, .13, .13), look=0.); Q = p.P; p.E[:, 3] = 0.; p.gaze = unit(pc - H)
+    for q in (*range(HD, NS + 1), EA, EA + 1): p.col[q] = (*HOOD, 0.); p.m[q, 0] = 1.
+    p.bone(NS, Q(.10, -.03, .02), Q(.10, -.03, -.02), .185, col=(.012, .010, .010), cloth=1., k=.02)                                     # the shadow inside the hood
+    p.bone(HA, Q(.09, .165, .07), Q(.09, .165, -.07), .105, col=HOOD, cloth=1., k=.09)                                                     # its edge: over the brow and down both sides
+    for q, s in ((HA + 1, 1), (HA + 2, -1)): p.bone(q, Q(.08, .14, .13 * s), Q(.05, -.19, .16 * s), .095, .090, col=HOOD, cloth=1., k=.09)
+    p.bone(HA + 3, Q(-.08, .06, 0), Q(-.24, -.06, 0), .22, .13, col=HOOD, cloth=1., k=.12); p.col[HA + 4] = (*HOOD, 0.); p.m[HA + 4, 0] = 1.; p.r[HA + 4] = (.20, .19)      # its point, and the cloth round the neck
     for i in (*range(SP, SP + 6), CH): p.col[i, :3] = HOOD; p.m[i, 0] = 1.
     p.col[SP + 6, :3] = HOOD; p.m[SP + 6, 0] = 1.; p.r[SP + 5] = (.228, .235); p.r[SP + 6] = (.235, .225); p.B[SP + 6] = hip - v3(0, .02, 0); p.col[HP, :3] = DENIM; p.m[HP, 0] = 1.
     p.bone(DF, neck + v3(-.20, .02, .11), neck + v3(-.20, .02, -.11), .115, col=HOOD, cloth=1., k=.10); p.bone(DF + 1, neck + v3(-.10, .06, .16), neck + v3(.04, -.02, .12), .075, .05, col=HOOD, cloth=1., k=.09); p.bone(TF, neck + v3(-.10, .06, -.16), neck + v3(.04, -.02, -.12), .075, .05, col=HOOD, cloth=1., k=.09); p.bone(TF + 1, hip + v3(.20, .26, .10), hip + v3(.20, .26, -.10), .105, col=tuple(.93 * x for x in HOOD), cloth=1., k=.05)
@@ -265,13 +269,20 @@ def person(b, w):
         if l < 2: p.col[i:i + 2, :3] = HOOD; p.m[i:i + 2, 0] = 1.; p.r[i + 1] = (.112, .088); q = p.B[i + 1]; g = arms[l][2]; s = 1 if l == 0 else -1
         else: p.col[i:i + 2, :3] = DENIM; p.m[i:i + 2, 0] = 1.; p.r[i + 1] = (.125, .098); p.col[i + 2:i + 7, :3] = SHOE; p.m[i + 2:i + 7, 0] = .6; p.r[i + 2] = (.085, .082); p.r[i + 3:i + 7] = (.062, .058); p.k[i + 2:i + 7] = .05
         if l < 2:
-            pal = pc - up * .11 + rt * 0 + v3(0, 0, (.125 + .06 * go) * s) - nf * (.035 + .05 * go); p.bone(i + 2, q, pal, .058, .055, k=.04)
-            for j in range(3): a = pal + up * (.045 * (j - .4)); p.bone(i + 3 + j, a, pc + up * (-.10 + .055 * j) + v3(0, 0, .055 * s) - nf * .045, .026, .021, k=.02)
-            t = .5 + .5 * S(b * PI * 2) if l == 0 else .15; p.bone(i + 6, pal + nf * .035 * (1 - go), pc + up * (-.145 + .10 * t) + v3(0, 0, (.055 + .13 * go) * s) + nf * (.036 - .06 * go), .029, .022, k=.02)
-    p.v.update(iris=(.22, .12, .06), pup=.44, hs=.9, wet=.08, mouth=.128, lid=.95 if 1.6 < b % 4 < 1.75 else .34); return p
+            pal = pc - up * .11 + v3(0, 0, (.175 + .06 * go) * s) - nf * (.060 + .05 * go); p.bone(i + 2, q, pal, .092, .080, k=.05); p.m[i + 2:i + 7, 0] = 1.; CUFF = tuple(.86 * x for x in HOOD)      # the sleeve goes on over the hand
+            for j in range(3): a = pal + up * (.045 * (j - .4)); p.bone(i + 3 + j, a, pc + up * (-.09 + .05 * j) + v3(0, 0, .085 * s) - nf * .070, .050, .042, k=.06, col=CUFF, cloth=1.)
+            t = .5 + .5 * S(b * PI * 2) if l == 0 else .15; p.bone(i + 6, pal + nf * .035 * (1 - go), pc + up * (-.150 + .08 * t) + v3(0, 0, (.092 + .13 * go) * s) + nf * (.036 - .06 * go), .040, .032, k=.05, col=CUFF, cloth=1.)
+    p.v.update(wet=0.); return p
 
 POSES = dict(cell=cell, colony=colony, worm=worm, fish=fish, lobefin=lobefin, crawl=crawl, land=land, mammal=mammal, primate=primate, ape=ape, erectus=erectus, person=person)
 SPEED = dict(cell=0, colony=0, worm=.12, fish=.55, lobefin=.45, crawl=.45, land=.40, mammal=.50, primate=0, ape=.44, erectus=.87, person=0)        # ground per beat: what the feet do
+
+
+def turned(p, a):
+    """The whole pose, turned on its heel."""
+    c, s = C(a), S(a); R = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]).T
+    for k in ('A', 'B', 'n', 'gaze', 'up', 'fw', 'hp'): setattr(p, k, getattr(p, k) @ R)
+    p.E[:, :3] = p.E[:, :3] @ R; p.phone = p.phone and (*(q @ R for q in p.phone),); return p
 
 
 def blend(p, q, u):
@@ -327,7 +338,7 @@ class Video(Base):
         b = self.beat(i); j, u = self.stage(b); w = self.run[i]; q = POSES[self.keys[j]](b, w)
         if j == 1: q = colony(b, w); c = cell(b, w); return (blend(c.fill(), colony(b, w, 0.).fill(), u) if u < 1 else q.fill()), j, u
         q.fill(); q.grow = 1.
-        return (q if u >= 1 else blend(POSES[self.keys[j - 1]](b, w).fill(), q, u)), j, u
+        p = q if u >= 1 else blend(POSES[self.keys[j - 1]](b, w).fill(), q, u); return (turned(p, PI / 2 * smooth(42.8, 45.1, b)) if j == 11 else p), j, u      # the last one turns to the window: we only ever see a back
 
     def camera(self, i, pose):
         b = self.beat(i); j, u = self.stage(b); P, Q = (PLACE[self.keys[k]] for k in (max(0, j - 1), j)); y, h, el = (lerp(P[k], Q[k], ease(u)) for k in (3, 4, 5)); az = math.radians(24 + 27 * max(0, b) / 44. + (2 * S(b * .4)))
@@ -335,8 +346,8 @@ class Video(Base):
         D = 7.6; F = h / D; L = v3(.22 * smooth(4, 8, b) * (1 - smooth(34, 40, b)), y, 0); ro = L + D * v3(C(el) * C(az), S(el), C(el) * S(az)); z = unit(L - ro); ro = ro + v3(0, 0, 0); up = v3(0, 1, 0)
         e = min(1., (b - 48.6) / 3.1)
         if e > 0 and pose.phone:                                         # round behind them, over the shoulder and into the phone
-            pc, rt, pu, nf = pose.phone; F = lerp(F, .85, ease(e)); dist = PHONE[1] / F; a = ease(min(1, e / .80)); az2 = az + (math.radians(180) - az) * ease(min(1, e / .72)); end = pc + nf * (dist + PHONE[2]); near = ease(e) ** 1.0; k = ease(max(0, (e - .10) / .90)); lk = lerp(L, pc, ease(min(1, e / .55)))
-            el2 = lerp(el, math.atan2(nf[1], -nf[0]), a); R = math.exp(lerp(math.log(D), math.log(dist + PHONE[2]), k)); ro = lk + R * v3(C(el2) * C(az2), S(el2), C(el2) * S(az2)) + v3(0, .10, .62) * max(0., S(PI * e)) ** 1.35 * min(1, 1.6 * e); z = unit(lk - ro); up = unit(lerp(v3(0, 1, 0), pu, a))
+            pc, rt, pu, nf = pose.phone; F = lerp(F, .85, ease(e)); dist = PHONE[1] / F; a = ease(min(1, e / .80)); az2 = az + (math.atan2(nf[2], nf[0]) - az) * ease(min(1, e / .72)); end = pc + nf * (dist + PHONE[2]); near = ease(e) ** 1.0; k = ease(max(0, (e - .10) / .90)); lk = lerp(L, pc, ease(min(1, e / .55)))
+            el2 = lerp(el, math.atan2(nf[1], math.hypot(nf[0], nf[2])), a); R = math.exp(lerp(math.log(D), math.log(dist + PHONE[2]), k)); ro = lk + R * v3(C(el2) * C(az2), S(el2), C(el2) * S(az2)) + v3(.62, .10, 0) * max(0., S(PI * e)) ** 1.35 * min(1, 1.6 * e); z = unit(lk - ro); up = unit(lerp(v3(0, 1, 0), pu, a))
         x = unit(np.cross(z, up)); return ro, x, np.cross(x, z), z, F, e
 
     def beasts(self, b):
@@ -437,28 +448,29 @@ class Video(Base):
         x, y = (i * 37) % 64, (i * 53) % 64; return self._g[y:y + H, x:x + W]
 
     # ------------------------------------------------------------- the words
-    def years(self, i):
-        b = self.beat(i); j, u = self.stage(b); a, c = STAGES[max(0, j - 1)][1], STAGES[j][1]
-        if u >= 1 or a == c: y = c
-        else: y = math.exp(lerp(math.log(a), math.log(max(c, 40.)), u))
+    def years(self, y):
         if y < 1: return 'today', ''
-        if u < 1: s = 10 ** max(0, int(math.floor(math.log10(y))) - 2); y = round(y / s) * s
-        if y >= 1e9: return ('about %.2f billion' % (y / 1e9) if u < 1 else 'about 4 billion'), 'years ago'
-        if y >= 1e6: return 'about %s million' % (('%.1f' % (y / 1e6)) if y < 1e7 and y % 1e6 else '%d' % round(y / 1e6)), 'years ago'
+        if y >= 1e9: return 'about %.3g billion' % (y / 1e9), 'years ago'
+        if y >= 1e6: return 'about %.3g million' % (y / 1e6), 'years ago'
         return 'about {:,}'.format(int(y)), 'years ago'
+
+    def label(self, i):
+        """The stage whose date and name are up, and how strongly: a number only ever stands beside the animal it belongs to, so both are gone while it changes."""
+        j, u = self.stage(self.beat(i)); q = max(0, j - 1)
+        if u >= 1 or j == 0 or STAGES[q][1:3] == STAGES[j][1:3]: return j, 1.
+        return (q, 1 - u / .14) if u < .14 else (j, max(0., (u - .86) / .14))
 
     def words(self, img, i, al=1.):
         if al <= .01: return img
-        b = self.beat(i); j, u = self.stage(b); lay = Image.new('L', (W, H)); d = ImageDraw.Draw(lay); a, c = self.years(i); T = lambda t, y, s, f=HEAD, k=1.: d.multiline_text((W / 2, y), t, font=fit(t, f, s, 900), fill=int(255 * al * k), anchor='mm', align='center', spacing=4)
+        b = self.beat(i); j, k = self.label(i); lay = Image.new('L', (W, H)); d = ImageDraw.Draw(lay); a, c = self.years(STAGES[j][1]); T = lambda t, y, s, f=HEAD, k=1.: d.multiline_text((W / 2, y), t, font=fit(t, f, s, 900), fill=int(255 * al * k), anchor='mm', align='center', spacing=4)
         h = LINE if b < 6 else LAST if b >= 45 else 'still your\ngrandparent.' if 32.4 <= b < 38.5 else None
         if h: g = min(smooth(0, .4, b - {LINE: -9, LAST: 45}.get(h, 32.4)), 1 - smooth(5.4, 6, b) if h == LINE else 1 - smooth(38, 38.5, b) if h != LAST else 1); T(h, 300, 96, k=g)
-        T(a, 1322, 78); 
-        if c: T(c, 1386, 44)
-        w = STAGES[j][2] if u > .5 else STAGES[max(0, j - 1)][2]; k = 1 if u >= 1 or w == STAGES[max(0, j - 1)][2] == STAGES[j][2] else max(0, 1 - u / .12, (u - .85) / .15)      # no name beside a year it does not belong to
-        T(w if c else 'you', 1386 if not c else 1438, 32 if c else 44, BODY, min(1, k)); T(NOTE, 1500, 25, BODY, .82); T(self.credit, 1538, 25, MONO, .9)
+        T(a, 1296, 80, k=k); T(c or STAGES[j][2], 1364 if c else 1376, 46 if c else 62, k=k)
+        if c: T(STAGES[j][2], 1428, 50, k=k)
+        T(NOTE, 1496, 38); T(self.credit, 1548, 28, MONO, .9)
         m = np.asarray(lay, np.float32) / 255; o = img.astype(np.float32)
-        for y0, y1 in ((190, 420), (1250, 1575)):
-            q = m[y0:y1]; s = np.clip(cv2.GaussianBlur(q, (0, 0), 14) * 1.6, 0, 1) * .55 + cv2.GaussianBlur(q, (0, 0), 3) * .55; r = o[y0:y1] * (1 - np.clip(s, 0, .85))[..., None]; o[y0:y1] = r * (1 - q[..., None]) + np.array([255, 253, 246], np.float32) * q[..., None]
+        for y0, y1 in ((190, 420), (1220, 1600)):
+            q = m[y0:y1]; s = np.clip(cv2.GaussianBlur(q, (0, 0), 14) * 1.6, 0, 1) * .62 + cv2.GaussianBlur(q, (0, 0), 3) * .65; r = o[y0:y1] * (1 - np.clip(s, 0, .85))[..., None]; o[y0:y1] = r * (1 - q[..., None]) + np.array([255, 253, 246], np.float32) * q[..., None]
         return o.astype(np.uint8)
 
     def frame(self, i):

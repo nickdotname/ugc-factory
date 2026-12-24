@@ -52,7 +52,8 @@ vec3 far(int w, vec3 d){ float y = d.y; vec2 q = vec2(atan(d.z, d.x), y*1.15);
     vec3 M = normalize(vec3(-.80,.34,-.50)); float m = length(d-M); c += vec3(.55,.68,.95)*(.20*exp(-m*5.)) ; c = mix(c, vec3(1.0,1.0,.94)*(.84+.24*fb2((d-M).xy*22.)), smoothstep(.092,.086,m)); float hl = .10+.16*fb2(vec2(q.x*7.,2.)); return mix(c, vec3(.016,.045,.07), smoothstep(hl+.02,hl-.02,y)); }
   if(w==5){ vec3 c = bokeh(q, 6., vec3(.05,.19,.06), vec3(.86,.95,.44), .95); return mix(c, vec3(.93,.98,.80), .5*smoothstep(.15,.7,y)); }
   if(w==6){ vec3 c = bokeh(q+5., 5., vec3(.09,.16,.06), vec3(.92,.84,.42), .8); return mix(c, vec3(.98,.92,.70), .5*exp(-pow((y-.18)*2.6,2.))); }
-  if(w==7){ vec3 c = mix(vec3(1.,.78,.44), vec3(.32,.56,.80), sat(y*1.9)); float cl = fb2(vec2(q.x*2.4, y*8.+4.)); c = mix(c, vec3(1.,.94,.82), smoothstep(.48,.78,cl)*.6); float hl = .03+.10*exp(-pow((q.x+2.45)*2.6,2.))+.02*vn2(vec2(q.x*9.,2.)); return mix(c, vec3(.62,.56,.60), smoothstep(hl+.004,hl-.004,y)*.7); }
+  if(w==7){ vec3 c = mix(vec3(1.25,.62,.24), vec3(.34,.30,.46), sat(y*1.9)); vec3 M = normalize(vec3(-.70,.115,-.70)); float m = length(d-M); c += vec3(.95,.46,.14)*exp(-m*4.2); float cl = fb2(vec2(q.x*2.4, y*8.+4.)); c = mix(c, vec3(1.15,.66,.42), smoothstep(.48,.78,cl)*.45); c = mix(c, vec3(1.9,1.45,.80), smoothstep(.112,.106,m));      // a low sun, straight behind whoever walks here
+    float hl = .03+.05*exp(-pow((q.x+2.75)*2.6,2.))+.02*vn2(vec2(q.x*9.,2.)); return mix(c, vec3(.52,.27,.17), smoothstep(hl+.004,hl-.004,y)*.85); }
   return vec3(.92,.86,.78); }
 vec3 sky(vec3 d){ float e = sat((uMix*1.5 - (d.y*.5+.35))*3.); if(uW0==uW1 || e <= 0.) return far(uW0, d); if(e >= 1.) return far(uW1, d); return mix(far(uW0,d), far(uW1,d), e); }
 
