@@ -303,13 +303,18 @@
     "evil-close-quarters.4",
     "fixation.1",
     "fixation.2",
-    "fixation.3"
+    "fixation.3",
+    "wont-be-the-same-again.1",
+    "wont-be-the-same-again.2",
+    "wont-be-the-same-again.3"
    ],
    "setup": [
     "evil-close-quarters.2#1",
     "evil-close-quarters.2#2",
     "fixation.3#1",
-    "fixation.3#2"
+    "fixation.3#2",
+    "wont-be-the-same-again.2#1",
+    "wont-be-the-same-again.2#2"
    ],
    "kind": [
     "pov",
@@ -3001,6 +3006,52 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_punch_him_194689.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "punch_him",
+   "seed": 194689,
+   "window": [
+    110.343,
+    115.95
+   ],
+   "plan": {
+    "caption": "she said i'm bad at texting",
+    "kind": "statement",
+    "t0": 110.343,
+    "t1": 115.95,
+    "cue": 2.14,
+    "hit": 112.483,
+    "moment": "wont-be-the-same-again.2",
+    "line": "I'm too busy rhyming too busy rizzing,",
+    "explicit": true,
+    "page": "him"
+   },
+   "knobs": {
+    "moment": "wont-be-the-same-again.2",
+    "setup": "wont-be-the-same-again.2#2",
+    "kind": "statement",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
@@ -3178,13 +3229,13 @@
   },
   "punch_him": {
    "moment": [
-    "fixation.1",
-    "fixation.2",
-    "fixation.3"
+    "wont-be-the-same-again.1",
+    "wont-be-the-same-again.2",
+    "wont-be-the-same-again.3"
    ],
    "setup": [
-    "fixation.3#1",
-    "fixation.3#2"
+    "wont-be-the-same-again.2#1",
+    "wont-be-the-same-again.2#2"
    ],
    "kind": [
     "pov",
@@ -3363,5 +3414,29 @@
     "dark": 1.0
    }
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "notes_him": 2,
+   "punch_him": null,
+   "sign_him": null,
+   "unsent_him": null,
+   "edit_him": null
+  },
+  "subjects": {
+   "notes_him": 0,
+   "punch_him": 0,
+   "sign_him": 14,
+   "unsent_him": 5,
+   "edit_him": 4
+  },
+  "extra": [
+   "edit_him",
+   "notes_him",
+   "sign_him",
+   "unsent_him"
+  ],
+  "winners": []
  }
 }
