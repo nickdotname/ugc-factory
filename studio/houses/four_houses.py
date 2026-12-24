@@ -237,7 +237,7 @@ class Hall(Home):
         d = s.t * 7.4; L = s.seg
         for i, o in enumerate(s.h): at(o, T(0, (i * L - d) % (s.n * L) - 7.5, 0))
         for i, l in enumerate(s.li): l.location = (0, (i * 2 * L - d) % (8 * L) - 4, 3.7)
-        for i, o in enumerate(s.sg): at(o, T(0, (i * 8.4 + 4.5 - d) % 25.2 - 5.5, 3.25))
+        for i, o in enumerate(s.sg): at(o, T(0, (i * 8.4 + 4.5 - d) % 25.2 - 5.5, 2.80))
         a = s.t * 14.5; b = abs(math.sin(a)); s.p1.pose(.10 * math.sin(a * .5), 0, .10 * b, lean=.16, tilt=.08 * math.sin(a), squash=1 - .05 * b, L=(-.11, -.40, .40), R_=(.11, -.40, .42), hl='fist', hr_='fist', hp=-.18, hr=.12 * math.sin(a), hy=.35 * math.sin(s.t * 5), lid=1, brow=.8, tilt_b=-1, mouth=(.45 + .2 * b, 1, -.9), look=(math.sin(s.t * 5), 0))
         for i, l in enumerate(s.p1.legs): sd = (-1, 1)[i]; at(l, s.p1.W @ T(sd * .13, 0, .45 + .07 * max(0, math.sin(a + i * math.pi))) @ R('y', sd * .30) @ R('x', .75 * math.sin(a + i * math.pi)))       # knees together
         for i, o in enumerate(s.sw): k = (s.t * 2.2 + i / 5) % 1; q = s.p1.H @ np.array([(.45 + .35 * k) * (-1) ** i, .1 + .5 * k, .45 + .5 * k - .7 * k * k, 1]); at(o, T(*q[:3]) @ S(1 - .5 * k))
