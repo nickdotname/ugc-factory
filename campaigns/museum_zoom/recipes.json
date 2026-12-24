@@ -911,6 +911,11 @@
     "proverbs8",
     "proverbs9"
    ]
+  },
+  "gags": {
+   "verse": [
+    "neon"
+   ]
   }
  },
  "nightly": [
@@ -4050,6 +4055,42 @@
     "nga:45867"
    ],
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s02_gags_532194.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "gags",
+   "seed": 532194,
+   "window": [
+    148.87,
+    161.97
+   ],
+   "plan": {
+    "t0": 148.87,
+    "t1": 161.97,
+    "route": [
+     "neon"
+    ],
+    "stunts": [],
+    "what": "gags"
+   },
+   "knobs": {
+    "verse": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -4982,6 +5023,32 @@
     "proverbs8",
     "proverbs9"
    ]
+  },
+  "gags": {
+   "verse": [
+    "neon"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "gags": null,
+   "lyricmat": null,
+   "spot": null,
+   "zoom": 267,
+   "artplay": 3
+  },
+  "subjects": {
+   "gags": 0,
+   "lyricmat": 0,
+   "spot": 100,
+   "zoom": 267,
+   "artplay": 3
+  },
+  "extra": [
+   "artplay"
+  ],
+  "winners": []
  }
 }
