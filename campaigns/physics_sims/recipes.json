@@ -8648,6 +8648,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s10_physics_286693.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "physics",
+   "seed": 286693,
+   "window": [
+    230.63,
+    237.18
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "sunset",
+    "trail": "long",
+    "hook": "ask",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.63,
+    "bass": 0.51,
+    "other": 0.97
+   },
+   "lyrics_proven": true,
+   "clip": "hook_33.mp4"
   }
  ],
  "odds": {
