@@ -479,6 +479,12 @@ targets:
     experiment: true
     per_night: 1
     join: 30
+  - campaign: pixel_tests     # studio/follow_video.py (2026-12-24, after a reel Dylan sent): who swallowed the disco ball? Twelve clay creatures
+    style: follow              # change formation on the beat. Paused until Dylan has seen the sample; when live it takes one of the page's
+    paused: true               # slots (config.yaml's style_quota); posts_per_day stays as it is.
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: pixel_tests     # studio/timing_video.py: three sound-led tests after the kick game (keep the beat, who stops playing, pause on the snare).
     style: timing              # Paused until Dylan has seen the samples; when live, two of tests8's four slots; stays 7.
     experiment: true
@@ -1224,7 +1230,8 @@ targets:
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
-    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 1}, level: {one: 2, three: 1}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
+    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 1, choir: 0}, level: {one: 2, three: 1}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
+    # 2026-12-24 `choir` (eighty singing monsters, one with its mouth shut / late / on the wrong part) at 0 until Dylan has seen the sample; then 2.
     # 2026-12-23 (Dylan: "everyone's saying 8bit tests off the beat is too easy"): level three = LEVEL 1, 2, 3 in one video. 0 until he
     # has seen the samples. To turn it on: `level: {one: 2, three: 1}` and `bars: 1` (bars then always come with the levels).
     per_night: 5            # 2026-12-24 experiments: 4 -> 5, tests8's slot (oddone winning 2,569 vs 813, 3.16x, n=12, 11 of 12 past 800; tests8 losing 0.08x, n=62). 4 from: "comment the square" line (no engagement bait). He saw the sample. 2026-12-23 Muse builder: 3 -> 4 (tests8's slot)
