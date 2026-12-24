@@ -2493,6 +2493,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_notes_college_561631.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "notes_college",
+   "seed": 561631,
+   "window": [
+    46.05,
+    54.05
+   ],
+   "plan": {
+    "caption": "who's in the group chat called \"bio???\":",
+    "kind": "list"
+   },
+   "knobs": {
+    "line": "c189",
+    "kind": "list",
+    "look": "mint",
+    "ink": "black",
+    "face": "tall",
+    "set": "card",
+    "duo": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal bright",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.35,
+    "bass": 0.25,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -2671,7 +2708,6 @@
     "c158",
     "c159",
     "c160",
-    "c161",
     "c162",
     "c163",
     "c164",
@@ -2828,5 +2864,26 @@
     "lilac"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "notes_college": null,
+   "punch_college": null,
+   "unsent_college": null,
+   "edit_college": null
+  },
+  "subjects": {
+   "notes_college": 0,
+   "punch_college": 0,
+   "unsent_college": 5,
+   "edit_college": 4
+  },
+  "extra": [
+   "edit_college",
+   "notes_college",
+   "unsent_college"
+  ],
+  "winners": []
  }
 }
