@@ -332,7 +332,7 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1
         r = random.Random(seed)
-        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[0 if p in FRESH.PROGRAMS else 2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet', 'city', 'eye', 'cat', 'sunrise') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
+        self.prog = K.pick('program', sorted(PROGRAMS), r, weights=[2 if p in FRESH.PROGRAMS else 2 if p in ('tunnel', 'rose', 'metaballs', 'plasma', 'attractor', 'tiles', 'seeds', 'julia', 'voronoi', 'kaleido', 'flow', 'sort', 'heart', 'mandelbrot', 'lace', 'planet', 'truchet', 'city', 'eye', 'cat', 'sunrise') else 1 for p in sorted(PROGRAMS)])   # the dense, fast ones x2 (review 2026-11-26); the satisfying two x2 (2026-12-02)
         self.pal = K.pick('palette', sorted(PALETTES), r)
         self.look = None
         if self.prog in FRESH.LOOKS:                    # its own colours; the palette knob is not on the record, as it does nothing here

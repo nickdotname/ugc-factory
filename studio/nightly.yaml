@@ -851,11 +851,9 @@ targets:
     # 2026-12-22: birth flowers (studio/coverviz/bloom.py), one a month, live 2026-12-22. To switch a month on: take its flower out of
     # `retire` here and give it a weight in studio/cover_video.py PIECES in the two weeks before the month begins, and put it back after.
     # narcissus is on for December (Dylan 2026-12-22: "They're good to be posted"); on 12-31 it goes back in and snowdrop comes out.
-    # ==== NEW SCENES, OFF UNTIL DYLAN HAS SEEN THEM (2026-12-23): the second line of this list. To switch them on, delete that line's
-    # names and give each a weight of 8 in studio/cover_video.py PIECES. ====
-    retire: {scene: [record, earthrise, dragon, nighttrain, snowdrop, violet, daffodil,
-                     stormsea, waterfall, nightmarket, whale, escalator, snowglobe, campfire, merrygoround, planewindow, balloons, volcano, coaster, tornado, bowling]}
-    per_night: 3               # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
+    # 2026-12-23: fourteen new scenes live (Dylan saw the sheet: "the other videos etc are perfect").
+    retire: {scene: [record, earthrise, dragon, nighttrain, snowdrop, violet, daffodil]}
+    per_night: 5               # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -954,10 +952,8 @@ targets:
     # tiles 1,775 / metaballs 1,490. knot and sunflower (n=2) stay in the learner's hands.
     # layout wide (2026-12-21): the picture at the phone's full width with the program under it, instead of a small square on black.
     # Waits for Dylan's yes: take `layout` out of this line to turn it on.
-    # ==== NEW PROGRAMS, OFF UNTIL DYLAN HAS SEEN THEM (2026-12-23): the second line of this list (studio/tinycode_fresh.py). To switch
-    # them on, delete that line's names and turn their weight from 0 to 2 in studio/tinycode_video.py (`0 if p in FRESH.PROGRAMS`). ====
-    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph,
-                       tree, snowflake, lightning, starlings, silk, pendulums, gears, maze, snake, piano, road, metropolis, pottery, face, stay, life], layout: [wide]}
+    # 2026-12-23: sixteen new programs live (studio/tinycode_fresh.py; Dylan saw the sheet: "the other videos etc are perfect").
+    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph], layout: [wide]}
     # Three of the five a night are the winners (no program twice in a night: mix_for keeps a group's pick off tonight's
     # and, where it can, the window's programs); the other two are the learner's (attractor, rose, knot, sunflower...).
     # 2026-12-14: six new programs of the two kinds that win (dense: julia, voronoi, kaleido, flow; a process that ends:
@@ -996,8 +992,7 @@ targets:
     # sorted by colour puts itself back together) wait for Dylan's yes: take them out here and give them a weight in PIECES.
     # 2026-12-22 (docs/brain/reviews/2026-12-22-format-grades.md): the paintings that only breathe go (125 at the median, 9 posts since 12-08,
     # 74% skipped); the same eight are live as sorted_, where the painting puts itself back together. Same page, same two a night.
-    retire: {scene: [starry_night, great_wave, wheat_cypresses, scream, fuji_red, irises, water_lilies, water_pitcher, blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil,
-                     stormsea, waterfall, nightmarket, whale, escalator, snowglobe, campfire, merrygoround, planewindow, balloons, volcano, coaster, tornado, bowling]}   # the second line: terminal's own (2026-12-23), never here
+    retire: {scene: [starry_night, great_wave, wheat_cypresses, scream, fuji_red, irises, water_lilies, water_pitcher, blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil]}   # the second line: terminal's own (2026-12-23), never here
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)

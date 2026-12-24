@@ -45,11 +45,10 @@ PIECES = {
     'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
     # 2026-12-22: birth flowers, one a month, grown line by line (bloom.py). Weight 8 in its own month, else 0
     'narcissus': ('narcissus', False, 8), 'snowdrop': ('snowdrop', False, 0), 'violet': ('violet', False, 0), 'daffodil': ('daffodil', False, 0),
-    # ---- 2026-12-23: fourteen new places and events (scenery.py). OFF until Dylan has seen the sheet: to switch them on, give each a
-    # weight of 8 here and take the marked line out of cover_ascii's `retire` in nightly.yaml. @ascii.terminal.dreams only.
-    'stormsea': ('stormsea', False, 0), 'waterfall': ('waterfall', False, 0), 'nightmarket': ('nightmarket', False, 0), 'whale': ('whale', False, 0), 'escalator': ('escalator', False, 0),
-    'snowglobe': ('snowglobe', False, 0), 'campfire': ('campfire', False, 0), 'merrygoround': ('merrygoround', False, 0), 'planewindow': ('planewindow', False, 0), 'balloons': ('balloons', False, 0),
-    'volcano': ('volcano', False, 0), 'coaster': ('coaster', False, 0), 'tornado': ('tornado', False, 0), 'bowling': ('bowling', False, 0),
+    # ---- 2026-12-23: fourteen new places and events (scenery.py). Live since 2026-12-23. @ascii.terminal.dreams only.
+    'stormsea': ('stormsea', False, 8), 'waterfall': ('waterfall', False, 8), 'nightmarket': ('nightmarket', False, 8), 'whale': ('whale', False, 8), 'escalator': ('escalator', False, 8),
+    'snowglobe': ('snowglobe', False, 8), 'campfire': ('campfire', False, 8), 'merrygoround': ('merrygoround', False, 8), 'planewindow': ('planewindow', False, 8), 'balloons': ('balloons', False, 8),
+    'volcano': ('volcano', False, 8), 'coaster': ('coaster', False, 8), 'tornado': ('tornado', False, 8), 'bowling': ('bowling', False, 8),
     # ----
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),

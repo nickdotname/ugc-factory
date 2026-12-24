@@ -16,9 +16,9 @@ with open(os.path.join(STUDIO, 'nightly.yaml'), encoding='utf-8') as fh: TARGETS
 retired = lambda c, s, knob: set(next(t for t in TARGETS if t['campaign'] == c and t['style'] == s)['retire'][knob])
 
 
-def test_off_until_dylan_has_seen_them():
-    assert len(F.PROGRAMS) == 16 and set(F.PROGRAMS) <= retired('tiny_code', 'tinycode', 'program')
-    assert set(SCENES) <= retired('ascii_art', 'cover_ascii', 'scene') and all(CV.PIECES[s][2] == 0 for s in SCENES)
+def test_live_since_dylan_saw_them():
+    assert len(F.PROGRAMS) == 16 and not set(F.PROGRAMS) & retired('tiny_code', 'tinycode', 'program')
+    assert not set(SCENES) & retired('ascii_art', 'cover_ascii', 'scene') and all(CV.PIECES[s][2] == 8 for s in SCENES)
 
 
 def test_the_other_ascii_page_never_gets_them():
