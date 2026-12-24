@@ -10,7 +10,7 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 | 8bit.tests | **growing** | 81% | 9% | 1368 | – | – | 240 |  |
 | tiny.code.loops | **growing** | 77% | 84% | 1087 | 57% | 5.4 s | 305 |  |
 | rotation.illusions | **growing** | 60% | 82% | 1372 | 41% | 8.4 s | 299 |  |
-| algorithm.races | **growing** | 58% | 46% | 1379 | – | – | 65 |  |
+| algorithm.races | **growing** | 56% | 46% | 1344 | – | – | 65 |  |
 | earth.data.live | **growing** | 52% | 28% | 528 | 43% | 7.0 s | 237 |  |
 | ascii.terminal.dreams | **improving** | 47% | 29% | 421 | 70% | 3.6 s | 612 | was 29% |
 | what.if.town | **improving** | 20% | 8% | 159 | – | – | 370 | was 8% |
