@@ -1136,6 +1136,15 @@ A crowd of followers in a hall was drawn on 2026-12-23 and scrapped the same day
 **A vote still open:** write both days in `BOTH[day]`, look at stills (`show_video.py SONG 3A x.mp4 --voices ... --frames auto`), then `WON[day] = ('A', votes, votes of the other)`. Without WON nothing can be read or rendered. Day 3: song for A evil-close-quarters, for B subway-maintenance; `CAPTION[3]`. Set `WAS[day + 1]` to the {n} that was used. Money after day 3: -$770, either way.
 
 
+## quest (@retro.vibes.arcade, 2026-12-23, the arcade show; a SAMPLE, not live, posts nothing)
+`studio/quest_video.py DAY OUT.mp4 [--frames auto|dense|t,t --sheet x.png]`, episodes in `studio/quest/episodes.py`, page `studio/animkit/skills/quest/` on `worlds/kit.js`. Two guys (red Santa hat, blue elf hat; **no names on this page**) are stuck in a 1998 game nobody has ever finished: 30 levels, one an episode, three lives, and a lost game goes back to level one. **The cheat codes are songs: the level does what the line says** (day 1: "Can't go outside it be freezing" turns the lava to ice). Ends on a scoreboard and A or B in the comments. The craft is the clay show's ([[#show]]); the plot, voice and look are not.
+**The narrator** is in the story: the woman on the game's help line, bored since 1998, paid by the minute; `CALL $` runs in the HUD and the bill is on the scoreboard (`minutes` x $2.99). ElevenLabs Sorrel, mood `bored` (`cast.PAGES['quest']`, live=False), ~460 credits an episode.
+**Look:** 360 px, 15-bit, faceted (`low()` and `horn()` rebuild kit.js people with few corners), scanlines, text box with her portrait. Not blox, not clay.
+**An episode:** (1) read the votes on Instagram; (2) write `E[n]`: a `punchlines.json` line that can be taken literally is the turn; (3) a new level = `<level>.js` with `setting`, `weather`, `after` and one `AT.<shot>` a sentence (`AT.desk`, `AT.paid` are shared); (4) workflow **quest**, step `read`, `voices` = Kokoro names (free) for timing, then `eleven` once when the words are final; copy `voice/dayN-<name>` from branch `quest-out` to `studio/quest/voice/dayN`; (5) `--frames dense`, look; (6) step `render` (branch `quest-out`, `dayN.mp4`). Before a merge a push to `arcade-show-try` with "quest: day 1 render" as its message does the same.
+**Where it goes:** `NEXT` in episodes.py (levels 2-6). The secret for level six: nobody finished the game because nobody finished making it; keep it.
+**Traps:** the `font:` shorthand resets `font-variant-ligatures`, so Pixelify's "fi" came back as "A" (Fixation, floor): set it after; a gold chain under the chin reads as a mouth; the text box hides y 1290-1476, so whatever matters stands above it.
+
+
 ## The voiced story pages, 2026-12-22: voice, writing, picture
 **Voice:** [[narration]], "The storytellers". **Writing**, from what works in `show` and in the scouted reels, for both pages: one narrator; the changed world on
 frame 0; every sentence its own picture; a plan, and the plan is what goes wrong; a turn nobody saw; the last line is the thing you would ask about, never an

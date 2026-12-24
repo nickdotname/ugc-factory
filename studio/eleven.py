@@ -21,7 +21,7 @@ BRANCH = 'voice-cache'
 LOCAL = os.path.expanduser(os.environ.get('CQ_VOICE_CACHE') or '~/.cache/cq-voices')
 # a mood: a direction said before every line (v4 has no speed setting, but it follows one: [quickly] measured +25%), and
 # settings on top of the voice's own
-MOODS = {'plain': ('', {}), 'brisk': ('[quickly] ', {}), 'wry': ('[quickly, deadpan] ', {}), 'close': ('[softly] ', {}), 'lively': ('', dict(stability=.3))}
+MOODS = {'plain': ('', {}), 'brisk': ('[quickly] ', {}), 'wry': ('[quickly, deadpan] ', {}), 'bored': ('[quickly, bored, deadpan] ', {}), 'close': ('[softly] ', {}), 'lively': ('', dict(stability=.3))}
 
 
 LATE = .06                                       # ElevenLabs' word starts sit this far behind the sound (186 words of the show against a transcriber: median +0.085 s)

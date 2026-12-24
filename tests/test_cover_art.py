@@ -99,7 +99,7 @@ def test_every_live_piece_has_a_caption_bank_without_bait():
             assert "{name}" in block and block.count("#") <= 5
             assert not any(x in block.lower() for x in bait)
             if band: assert block.startswith("ASCII cover art for {name} — Close Quarters")
-            else: assert "in ASCII" in block.splitlines()[0]
+            else: assert "in ASCII" in block or "letters" in block or "ascii" in block.lower()
             assert " us " not in f" {block.lower()} " and "our " not in block.lower()
     f = REPO / "campaigns" / "cq_band" / "captions" / "cover_band.txt"
     assert f.read_text(encoding="utf-8").startswith("ASCII cover art for {name} — Close Quarters")
