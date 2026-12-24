@@ -3093,6 +3093,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_unsent_her_785264.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "unsent_her",
+   "seed": 785264,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "flights are $480 lol",
+    "page": "her",
+    "t0": 94.3311,
+    "t1": 105.6311,
+    "hit": 6.89
+   },
+   "knobs": {
+    "script": "her5",
+    "look": "sorbet",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
