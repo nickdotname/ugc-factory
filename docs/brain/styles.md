@@ -1308,7 +1308,7 @@ robot goes on miming; three rounds; needs three audible stems), **catch** (a thi
 `studio/follow_video.py` + `studio/shaders/chum.glsl`, after a reel Dylan sent. WATCH WHO EATS THE DISCO BALL: a clay hippo (or toad) swallows it,
 joins eleven that look the same, they change formation on the bars; WHO ATE IT? with 1-12, never answered; then all of them look away and all of
 them burp glitter. Real 3D, ray-marched through gl.py; the crowd is one picture drawn twelve times, so nothing can give one away and a frame is cheap.
-- **Fair by rule** (`dance`): no two closer than 118 px, nobody faster than 1,250 px/s, and the one travels at least 2,300 px. tests/test_follow.py.
+- **Fair by rule** (`dance`): no two closer than 138 px (at 118 they hid each other: a tracker on the finished picture lost the one), nobody faster than 1,250 px/s, and the one travels at least 2,300 px. tests/test_follow.py.
 - Knobs: thing (SUBJECT: disco, chilli), cast (hippo, toad), room. A new thing = a branch in `obj` and in `THINGS`; a new cast = colours in
   `CASTS` and a `uCast` branch.
 ## detail (zoom.into.art, paused, 2026-12-21)

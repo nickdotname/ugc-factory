@@ -23,7 +23,7 @@ def test_the_one_can_be_followed_to_the_answer(bpm):
         assert sorted(v.steps[0][2]) == grid == sorted(v.steps[-1][3])                 # all twelve, on the numbered places
         now = was = v.spots(F.INTRO)[0]
         for f in range(int(F.INTRO * g * 30), int((F.INTRO + F.DANCE) * g * 30) + 2):
-            S = v.spots(f / 30 / g); assert min(math.dist(a, b) for i, a in enumerate(S) for b in S[:i]) > .95 * F.NEAR; aim = (2 * now[0] - was[0], 2 * now[1] - was[1]); was, now = now, min(S, key=lambda p: math.dist(p, aim))
+            S = v.spots(f / 30 / g); assert min(F.apart(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(S) for b in S[:i]) > .95 * F.NEAR; aim = (2 * now[0] - was[0], 2 * now[1] - was[1]); was, now = now, min(S, key=lambda p: math.dist(p, aim))
         assert math.dist(now, v.steps[-1][3][0]) < 1
 
 

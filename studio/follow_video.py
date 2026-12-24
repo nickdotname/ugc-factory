@@ -22,8 +22,8 @@ W, H, FPS, N = 1080, 1920, 30, 12
 THINGS = {'disco': ('THE DISCO BALL', 0.), 'chilli': ('THE HOT CHILLI', 1.)}
 CASTS = {'hippo': (0., (.70, .60, .95), (.98, .82, .93)), 'toad': (1., (.46, .78, .40), (.98, .92, .66))}
 ROOMS = {'butter': ((255, 214, 110), (244, 168, 74)), 'coral': ((255, 170, 150), (228, 104, 104)), 'sky': ((168, 214, 250), (92, 150, 224))}
-CX, CY, HX, HY = 540, 1015, 350, 412                 # the dance floor on the screen: its middle and half its size
-NEAR, FAST = 118., 1250.                            # pixels, and pixels a second
+CX, CY, HX, HY = 540, 1015, 380, 425                 # the dance floor on the screen: its middle and half its size
+NEAR, FAST = 138., 1250.                            # pixels (`apart`), and pixels a second
 INTRO, DANCE, ASK, END = 8, 24, 8, 8                # beats
 STEPS = [(4, 'go'), (2, 'go'), (2, 'swap'), (2, 'go'), (2, 'swap'), (2, 'go'), (1, 'swap'), (1, 'swap'), (1, 'swap'), (1, 'swap'), (1, 'swap'), (1, 'swap'), (4, 'home')]
 
@@ -34,6 +34,11 @@ def shapes():
     rows = lambda ns, dx=.84, sh=0.: [((c - (n - 1) / 2) * dx + (sh if r % 2 else -sh), -1 + 2 * r / (len(ns) - 1)) for r, n in enumerate(ns) for c in range(n)]
     ring = [(math.sin(2 * math.pi * k / 9), -math.cos(2 * math.pi * k / 9)) for k in range(9)] + [(.38 * math.sin(2 * math.pi * k / 3 + .5), -.36 * math.cos(2 * math.pi * k / 3 + .5)) for k in range(3)]
     return {'grid': rows([3, 3, 3, 3], .9), 'ring': ring, 'diamond': rows([1, 2, 3, 3, 2, 1], .9), 'brick': rows([3, 3, 3, 3], .8, .2), 'glass': rows([3, 2, 1, 1, 2, 3], .9), 'tree': rows([1, 2, 2, 3, 4], .66), 'cross': [(x, y) for x in (-.33, .33) for y in (-1, -.6, .6, 1)] + [(x, 0) for x in (-1, -.36, .36, 1)]}
+
+
+def apart(dx, dy):
+    """How far apart two look: one in front hides more of one behind it than of one beside it."""
+    return math.hypot(dx, dy / 1.1)
 
 
 def at(p): return CX + HX * p[0], CY + HY * p[1]
@@ -50,7 +55,7 @@ def dance(g, seed):
     import numpy as np; from scipy.optimize import linear_sum_assignment
     r = random.Random(seed * 613 + 9); nr = np.random.default_rng(seed * 7 + 1); S = {k: [at(p) for p in v] for k, v in shapes().items()}; names = [k for k in S if k != 'grid']
     def fair(a, b, way, sec):
-        P = np.array([[path(p, q, way, u) for p, q in zip(a, b)] for u in np.linspace(0, 1, 25)]); d = np.hypot(*(P[:, :, None] - P[:, None]).transpose(3, 0, 1, 2)); d[:, range(N), range(N)] = 9e9
+        P = np.array([[path(p, q, way, u) for p, q in zip(a, b)] for u in np.linspace(0, 1, 25)]); d = P[:, :, None] - P[:, None]; d = np.hypot(d[..., 0], d[..., 1] / 1.1); d[:, range(N), range(N)] = 9e9
         return d.min() >= NEAR and np.hypot(*np.diff(P, axis=0).transpose(2, 0, 1)).max() * 24 / sec <= FAST
     for _ in range(60):
         order = r.sample(names, 3 + 1); now = list(S['grid']); r.shuffle(now); out = []; b = 0; k = 0; moved = 0; good = True
@@ -152,11 +157,11 @@ class Video:
         for _ in range(int(26 * k)):
             a = r.uniform(-2.7, -.45); v = r.uniform(120, 330) * k; q = min(1, u * r.uniform(.8, 1.3)); px, py = x + math.cos(a) * v * q, y + math.sin(a) * v * q + (260 * k * q * q if self.thing == 'disco' else -60 * k * q); z = (1 - q) * (13 if self.thing == 'disco' else 30) * k + 1; col = r.choice(((255, 90, 160), (90, 210, 255), (255, 230, 90), (150, 255, 150), (255, 255, 255))) if self.thing == 'disco' else (255, 250, 245)
             if self.thing == 'disco': t = u * 9 + r.random() * 6; cv2.fillConvexPoly(c, np.array([(px + z * math.cos(t + d), py + z * math.sin(t + d) * .7) for d in (0, 1.57, 3.14, 4.71)], np.int32), col, cv2.LINE_AA)
-            elif 0 < px < W - 1 and 0 < py < H - 1: s = int(z * 1.4) + 2; x0, y0 = max(0, int(px) - s), max(0, int(py) - s); d = c[y0:int(py) + s, x0:int(px) + s]; yy, xx = np.mgrid[y0:y0 + d.shape[0], x0:x0 + d.shape[1]]; m = np.clip(1 - np.hypot(xx - px, yy - py) / s, 0, 1)[..., None] * .75 * (1 - q); d *= 1 - m; d += m * np.array(col, np.float32)
+            elif 0 < px < W - 1 and 0 < py < H - 1: s = int(z * 1.4) + 2; x0, y0 = max(0, int(px) - s), max(0, int(py) - s); d = c[y0:int(py) + s, x0:int(px) + s]; yy, xx = np.mgrid[y0:y0 + d.shape[0], x0:x0 + d.shape[1]]; m = np.clip(1 - np.hypot(xx - px, yy - py) / s, 0, 1)[..., None] * .75 * (1 - q) * min(1, 5 * q); d *= 1 - m; d += m * np.array(col, np.float32)
 
     def frame(self, i):
         np = self.np; b = self.beat(i); c = self.bg.copy(); e = b - INTRO - DANCE - ASK; home = self.steps[0][2]; u = min(1., max(0., (b - 5.1) / 1.4)); u = u * u * (3 - 2 * u)
-        size = lambda y: 1.0 + .17 * (y - CY) / HY                                  # a little bigger towards the front
+        size = lambda y: .82 + .12 * (y - CY) / HY                                  # a little bigger towards the front
         if b < INTRO:                                                                # the one alone, then it takes its place while the others drop in
             hx, hy = home[0]; x = 540 + (hx - 540) * u; y = 1010 + (hy - 1010) * u; k = 1.; crowd, hop = self.crowd_pose(b); r = random.Random(self.seed + 4)
             if b >= 5.1:
@@ -176,7 +181,7 @@ class Video:
             p, hop = self.crowd_pose(b); a = self.draw(self.far, **p); S = self.spots(b)
             for x, y in sorted(S, key=lambda q: q[1]): s = size(y); self.shadow(c, x, y + 118 * s, (96 - 18 * hop) * s, .42 - .12 * hop); self.put(c, a, x, y - 26 * hop * s, s)
             if e < 0 and b >= INTRO + DANCE or 0 <= e < 7.6:
-                for j, (x, y) in enumerate(self.grid): s = size(y); self.text(c, str(j + 1), y + 104 * s, 62, (255, 226, 96), x=x)
+                for j, (x, y) in enumerate(self.grid): s = size(y); self.text(c, str(j + 1), y + 108 * s, 56, (255, 226, 96), x=x)
             if 0 <= e and 4. <= e < 6.6:
                 for j, (x, y) in enumerate(self.grid): self.glitter(c, x, y - 12, (e - 4.) / 2.6, .62, 40 + j)
         T, _ = THINGS[self.thing]
