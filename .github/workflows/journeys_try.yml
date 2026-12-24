@@ -6,7 +6,6 @@ on:
     branches: [journeys-try]
 permissions:
   contents: write
-concurrency: journeys-try
 jobs:
   make:
     runs-on: ubuntu-latest
@@ -20,6 +19,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/out"; read -r what song seed topic < studio/journeys_try.txt
           if [ "$what" = data ]; then pip install -q numpy "opencv-python-headless<4.12" rasterio; python scripts/build_journeys.py "$RUNNER_TEMP/dl" "$RUNNER_TEMP/out"; exit; fi
+          if [ "$what" = data2 ]; then pip install -q "numpy<2.3" "opencv-python-headless<4.12" rasterio scikit-image scipy netCDF4 pygplates; python scripts/build_journeys2.py "$RUNNER_TEMP/dl" "$RUNNER_TEMP/out" $song $seed $topic; exit; fi
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
           pip install -q -r requirements.txt -r studio/requirements.txt; bash studio/animkit/setup.sh
           export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome); nproc; time CQ_PRESET=medium CQ_CRF=19 CQ_KNOBS="{\"topic\":\"$topic\"}" python studio/journeys_video.py "studio/songs/$song" "$seed" "$RUNNER_TEMP/out/$topic.mp4"
