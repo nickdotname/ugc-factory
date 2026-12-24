@@ -5,15 +5,14 @@ from New York to Tokyo crosses, 40 pixels a degree, and the whole world's city l
     python scripts/build_journeys.py DOWNLOAD_DIR OUT_DIR        (numpy, opencv, rasterio)
 
   relief   NOAA NCEI ETOPO 2022, 60 arc-seconds, ice surface (US government work, public domain)
-  lights   NASA Earth Observatory, Black Marble 2016, 3 km (NASA imagery, no copyright; credit NASA)"""
+  lights   NASA Black Marble 2016 (Suomi NPP VIIRS) from NASA GIBS (NASA imagery, free to use; credit NASA)"""
 import os, sys, urllib.request
 import cv2, numpy as np
 
 os.environ['OPENCV_IO_MAX_IMAGE_PIXELS'] = str(2 ** 34); OFF = 11000
 TEXT = (120.0, 300.0, 15.0, 63.0, 40)                 # west, east (degrees east, past the date line), south, north, pixels a degree
 ETOPO = 'https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif'
-LIGHTS = ['https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_3km_gray.jpg', 'https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144897/BlackMarble_2016_3km_gray.jpg',
-          'https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg', 'https://eoimages.gsfc.nasa.gov/images/imagerecords/144000/144897/BlackMarble_2016_3km.jpg']
+GIBS = 'https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=VIIRS_Black_Marble&STYLES=&FORMAT=image/jpeg&SRS=EPSG:4326&TIME=2016-01-01&BBOX=%g,%g,%g,%g&WIDTH=%d&HEIGHT=%d'
 
 
 def get(url, path):
@@ -35,17 +34,14 @@ def strip(im, box):
 def main():
     import rasterio
     dl, out = sys.argv[1:3]; os.makedirs(dl, exist_ok=True); os.makedirs(out, exist_ok=True)
-    for i, u in enumerate(LIGHTS):
-        try: p = get(u, os.path.join(dl, 'lights%d.jpg' % i))
-        except Exception as e: print('no', u, e, flush=True); continue
-        im = cv2.imread(p)
-        if im is not None: break
-    else: sys.exit('no night lights')
-    g = im.astype(np.float32); print('lights', g.shape, g.mean(), g.max())
-    # land and sea are painted dark blue in the colour picture: what is warm or bright is light
-    v = np.clip(g[..., 2] - .55 * g[..., 0] if 'gray' not in u else g[..., 2], 0, 255)
-    cv2.imwrite(os.path.join(out, 'text_lights.webp'), np.clip(strip(v, TEXT), 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 80])
-    cv2.imwrite(os.path.join(out, 'world_lights.webp'), cv2.resize(v, (4096, 2048), interpolation=cv2.INTER_AREA).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 75])
+    w, e, so, n, q = TEXT
+    def lights(name, a, b, c, d, W, H):
+        im = cv2.imread(get(GIBS % (a, c, b, d, W, H), os.path.join(dl, name + '.jpg')))
+        if im is None: print(open(os.path.join(dl, name + '.jpg'), 'rb').read(500)); sys.exit('no night lights')
+        g = im.astype(np.float32); print(name, g.shape, g.reshape(-1, 3).mean(0), g.max(), flush=True); return np.clip(g[..., 2] - .55 * g[..., 0], 0, 255)      # land and sea are painted dark blue: what is warm or bright is light
+    L = np.concatenate([lights('l0', w, 180, so, n, int((180 - w) * q), int((n - so) * q)), lights('l1', -180, e - 360, so, n, int((e - 180) * q), int((n - so) * q))], 1)
+    cv2.imwrite(os.path.join(out, 'text_lights.webp'), np.clip(L * 2.2, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 80])
+    cv2.imwrite(os.path.join(out, 'world_lights.webp'), np.clip(lights('lw', -180, 180, -90, 90, 4096, 2048) * 2.2, 0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 75])
     with rasterio.open(get(ETOPO, os.path.join(dl, 'etopo.tif'))) as f: z = f.read(1).astype(np.float32)
     print('relief', z.shape, z.min(), z.max()); s = strip(z, TEXT)
     cv2.imwrite(os.path.join(out, 'text.jp2'), np.clip(np.round(s + OFF), 0, 65535).astype(np.uint16), [cv2.IMWRITE_JPEG2000_COMPRESSION_X1000, 90])
