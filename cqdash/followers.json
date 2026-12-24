@@ -2097,6 +2097,11 @@
 "followers": 91,
 "follows": 50,
 "media": 65
+},
+"2026-12-24": {
+"followers": 93,
+"follows": 50,
+"media": 65
 }
 },
 "nyc_ig": {
@@ -2722,6 +2727,11 @@
 "followers": 65,
 "follows": 50,
 "media": 77
+},
+"2026-12-24": {
+"followers": 115,
+"follows": 50,
+"media": 82
 }
 },
 "retro_ig": {
@@ -3093,6 +3103,11 @@
 "followers": 240,
 "follows": 117,
 "media": 79
+},
+"2026-12-24": {
+"followers": 247,
+"follows": 117,
+"media": 84
 }
 },
 "tinycode_ig": {
@@ -3604,5 +3619,5 @@
 }
 }
 },
-"updated": "2026-12-24T16:40:48.089368Z"
+"updated": "2026-12-24T19:41:01.605538Z"
 }

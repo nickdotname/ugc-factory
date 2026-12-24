@@ -55,3 +55,8 @@ def test_one_a_night_and_enough_captions():
     import yaml
     T = {t['style']: t for t in yaml.safe_load((REPO / 'studio' / 'nightly.yaml').read_text())['targets'] if t['campaign'] == 'vintage_archive'}; assert T['accel']['per_night'] == T['unhear']['per_night'] == 1
     for s in ('accel', 'unhear'): assert (REPO / 'campaigns' / 'vintage_archive' / 'captions' / (s + '.txt')).read_text().count('---') >= 3
+
+
+def test_nothing_swaps_or_covers_the_trick():
+    src = (REPO / 'studio' / 'nightly.py').read_text()
+    for n in ('WHOLE', 'OWN_CREDIT', 'OWN_SOUND'): assert n + " |= {'accel', 'unhear'}" in src

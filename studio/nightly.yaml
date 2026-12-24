@@ -460,6 +460,24 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: earth_data     # studio/rise_video.py (2026-12-24): drain the other way round, the sea up to the most it could be
+    style: rise              # Both paused until Dylan has seen the samples; then track's or duel's slots, posts a day stay as they are.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: earth_data     # studio/pangea_video.py (2026-12-24): a pin on New York while the globe runs back to Pangea and home
+    style: pangea
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
+  - campaign: earth_data     # studio/journeys_video.py (2026-12-24): a text from New York to Tokyo, followed from the hand to the sea floor to the planet
+    style: journeys          # Paused until Dylan has seen the sample; then one of track's slots (style_quota in config.yaml), posts a day stay as they are.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: earth_data     # studio/people_video.py (2026-12-22): how few squares hold half of a country
     style: people            # Paused until Dylan has seen the samples; then one of duel's slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
@@ -486,6 +504,10 @@ targets:
     dice: {miss: {stage: 1, drums: 0}, count: {'4': 2, '5': 2, '3': 1}}
     per_night: 1
     join: 27
+  - campaign: pixel_tests     # studio/follow_video.py (2026-12-24, after a reel Dylan sent): who swallowed the disco ball? Twelve clay creatures
+    style: follow              # change formation on the beat. Paused until Dylan has seen the sample; when live it takes one of the page's
+    paused: false            # live 2026-12-24: Dylan saw the sample ("These are all great!")
+    join: 24
   - campaign: pixel_tests     # studio/timing_video.py: three sound-led tests after the kick game (keep the beat, who stops playing, pause on the snare).
     style: timing              # Paused until Dylan has seen the samples; when live, two of tests8's four slots; stays 7.
     experiment: true
@@ -1016,6 +1038,13 @@ targets:
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
+  - campaign: ascii_cinema  # studio/stunt_video.py (2026-12-24): "they really did this", real stunts of 1920s films in moving ASCII, landing on the drop
+    style: stunt            # Paused until Dylan has seen the sample. When it goes live: 1 a day in one of `cover`'s two slots (cover per_night 1),
+    paused: false            # live 2026-12-24: Dylan saw the sample ("These are all great!")
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)
     style: alife
     retire: {start: [seeds, rain]}                   # only `ring` starts now (docs/brain/reviews/2026-11-26). The warm-up (CQ_WARMUP, 90 steps before
@@ -1182,6 +1211,22 @@ targets:
     experiment: true
     per_night: 1
     join: 26
+  - campaign: illusions     # studio/shadowplay_video.py (2026-12-24): a real-looking toy turns behind a sunlit paper screen (which way?); the screen lifts on the drop
+    style: shadowplay
+    paused: false            # live 2026-12-24: Dylan saw the sample ("These are all great!")
+    trial: true
+    experiment: true
+    per_night: 1    # Blender Cycles, 16 min a video on the runner (mirrorshape 24): switch on one of the two, or both and drop two dot shapes
+    weekly: 4                # about one a night between the two (16 and 24 minutes to draw)
+    join: 24
+  - campaign: illusions     # studio/mirrorshape_video.py (2026-12-24): one block on a table is a circle, in the mirror a square; half a turn swaps them; then the camera moves off
+    style: mirrorshape
+    paused: false            # live 2026-12-24: Dylan saw the sample ("These are all great!")
+    trial: true
+    experiment: true
+    per_night: 1
+    weekly: 4                # about one a night between the two (16 and 24 minutes to draw)
+    join: 24
   - campaign: illusions     # studio/turbine_video.py (2026-12-22): a wind turbine in silhouette: facing you, or facing away
     style: turbine
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
@@ -1250,10 +1295,11 @@ targets:
     join: 30
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
-    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 1}, level: {one: 2, three: 1}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
+    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 1, choir: 2}, level: {one: 2, three: 1}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
+    # 2026-12-24 `choir` (eighty singing monsters, one with its mouth shut / late / on the wrong part) at 0 until Dylan has seen the sample; then 2.
     # 2026-12-23 (Dylan: "everyone's saying 8bit tests off the beat is too easy"): level three = LEVEL 1, 2, 3 in one video. 0 until he
     # has seen the samples. To turn it on: `level: {one: 2, three: 1}` and `bars: 1` (bars then always come with the levels).
-    per_night: 5            # 2026-12-24 experiments: 4 -> 5, tests8's slot (oddone winning 2,569 vs 813, 3.16x, n=12, 11 of 12 past 800; tests8 losing 0.08x, n=62). 4 from: "comment the square" line (no engagement bait). He saw the sample. 2026-12-23 Muse builder: 3 -> 4 (tests8's slot)
+    per_night: 4             # 2026-12-24: one slot to `follow`; its new kind `choir` is live (Dylan)
     # 2026-12-22 Muse builder: 2 -> 3. 8bit.tests' per-post views are readable now: oddone 2,282 median (n=11, none under 405) with
     # 88,282 / 40,274 / 20,066 / 14,793, the page's four biggest; tests8 1,287 on its last 10. posts_per_day 7 -> 8.
     join: 16

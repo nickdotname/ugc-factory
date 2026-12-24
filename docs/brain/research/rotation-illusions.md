@@ -96,3 +96,7 @@ on-screen line shrinks to fit the safe width.
   ring (test on a phone first).
 - Per-kind caption banks: `src/cli.py` BANK_KNOBS is only `("scene",)`; adding `kind` would let
   `captions/illusion-feet.txt` etc. carry questions true of one kind. Shared code, so left for the operator.
+
+## Built 2026-12-24 (paused)
+
+`shadowplay` and `mirrorshape`: the same ambiguity as something filmed, with a reveal on the drop ([[styles]]).

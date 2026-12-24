@@ -14,7 +14,7 @@ KEY = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())  # noqa: E731
 SAY = lambda line: line.replace("{n}", "three hundred and twelve").replace("{m}", "three hundred and eleven")  # noqa: E731
 
 
-DAYS = {**{str(d): e for d, e in EP.E.items()}, **{"%d%s" % (d, s): e for d, b in EP.BOTH.items() for s, e in b.items()}}
+DAYS = EP.E
 
 
 def shots(day):
@@ -29,7 +29,7 @@ def shots(day):
 @pytest.mark.parametrize("day", sorted(DAYS))
 def test_an_episode_is_whole(day):
     votes = [x["vote"] for _, x in shots(day) if "vote" in x]
-    assert votes == ["A", "B", "how"] and len(EP.VOTE[int(day.rstrip("AB"))]) == 2
+    assert votes == (["A", "B", "how"] if day < 3 else ["ask", "how"]) and len(EP.VOTE[day]) == len(votes) - 1
     moments = {m["id"]: m["slug"] for m in json.loads(Path(ROOT, "studio/punchlines.json").read_text(encoding="utf-8"))["moments"]}
     songs = [para for para in DAYS[day] if para[0] == "song"]
     assert len(songs) == 1 and all(i in moments for i in songs[0][1])
@@ -73,17 +73,57 @@ def test_the_day_opens_on_the_count_it_was_left_at():
     assert SV.fill("{m}", 312) == "311"
 
 
-def test_a_day_with_an_open_vote_speaks_plainly():
+@pytest.mark.parametrize("day", sorted(d for d in EP.E if d >= 3))
+def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     pytest.importorskip("numpy"); pytest.importorskip("soundfile")
     import show_video as SV
-    for day, both in EP.BOTH.items():
-        SV.DAY = day
-        for side in both.values():
-            told = " ".join(SV.say(line, 312) for para in side if para[0] != "song" for line, _ in para)
-            assert not re.search(r"[{}]", told) and "thousand followers" in told and "seat" not in told
+    SV.DAY = day
+    said = [SV.say(line, 312) for line, _ in shots(day) if line]
+    top = " ".join(said[:3])
+    assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
+    assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
+    assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]
 
 
-def test_a_day_is_not_rendered_before_its_vote_is_read():
-    for day, (side, w, l) in EP.WON.items():
-        assert side in EP.BOTH[day] and w > l >= 0 and EP.E[day] is EP.BOTH[day][side]
-    assert all(day in EP.WON or day not in EP.E for day in EP.BOTH)
+def test_a_short_or_torn_picture_is_caught(tmp_path):
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import shutil, subprocess
+    if not shutil.which("ffmpeg"):
+        pytest.skip("no ffmpeg")
+    import show_video as SV
+    make = lambda name, vf: subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=0x0d0e12:s=108x192:r=30:d=1", "-vf", vf, "-pix_fmt", "yuv420p", str(tmp_path / name)], check=True)  # noqa: E731
+    make("ok.mp4", "null"); make("torn.mp4", "drawbox=y=150:h=42:color=black:t=fill:enable='between(n,10,12)'")
+    assert SV.faults(str(tmp_path / "ok.mp4"), 30) == ""
+    assert "30 of 40" in SV.faults(str(tmp_path / "ok.mp4"), 40)
+    assert "torn" in SV.faults(str(tmp_path / "torn.mp4"), 30)
+
+
+def test_a_bad_stretch_is_drawn_again_in_halves(tmp_path, monkeypatch):
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import types
+    import show_video as SV
+    asked = []
+
+    def run(cmd, **_):
+        if cmd[0] == sys.executable:
+            sp = json.loads(Path(cmd[2]).read_text(encoding="utf-8")); asked.append((round(sp["from"] * 30), round(sp["span"] * 30))); Path(sp["out"]).write_text("x")
+        return types.SimpleNamespace(stdout="", stderr="")
+    monkeypatch.setattr(SV.subprocess, "run", run); monkeypatch.setattr(SV, "faults", lambda path, want: "torn" if want == 50 and len(asked) == 1 else "")
+    SV.draw_part(dict(dur=200 / 30), 1, str(tmp_path))
+    assert asked == [(50, 50), (50, 25), (75, 25)]
+
+
+def test_a_song_that_starts_too_late_gets_a_lead_in_on_the_beat(tmp_path, monkeypatch):
+    np = pytest.importorskip("numpy"); sf = pytest.importorskip("soundfile")
+    import show_video as SV
+    sr, beats = 8000, [.3 + .5 * k for k in range(80)]
+    y = np.zeros(sr * 40)
+    for b in beats:
+        y[int(b * sr):int(b * sr) + 40] = .5
+    sf.write(str(tmp_path / "master.wav"), y, sr)
+    monkeypatch.setattr(SV.VO, "stems_of", lambda d: None)
+    f, stems, start = SV.lead_in(str(tmp_path), -7.0, 30.0, str(tmp_path), beats)
+    z = sf.read(f)[0]; on = np.nonzero(np.diff((z > .2).astype(int)) == 1)[0] / sr
+    assert start == 0 and stems is None and len(z) / sr >= 30
+    assert np.allclose(np.diff(on), .5, atol=.01) and min(abs(on - 7.3)) < .01
+    assert SV.lead_in(str(tmp_path), 3.0, 30.0, str(tmp_path), beats)[2] == 3.0

@@ -74,7 +74,7 @@ jobs:
       # story page, or retro.vibes.arcade's `listen` (studio/listen/render.py).
       - name: Install Blender (bpy)
         run: |
-          if grep -qE "style: (inside|lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper)" studio/nightly.yaml; then
+          if grep -qE "style: (inside|lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper|shadowplay|mirrorshape)" studio/nightly.yaml; then
             pip install -q "bpy>=4.2,<5"
           else echo "no low-poly page tonight"; fi
 
@@ -83,7 +83,7 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (townlaw|jump|drops|spots|songcity|held|insides|gags|slice|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
+          if grep -qE "style: (townlaw|jump|drops|journeys|rise|pangea|spots|songcity|held|insides|gags|slice|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
 
