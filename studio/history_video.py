@@ -21,7 +21,7 @@ import history_stories as H
 W, HT, FPS, SR = 1080, 1920, 30, 48000
 SCALE = float(os.environ.get('CQ_HISTORY_SCALE') or .6)
 FREE = 'am_puck'                                 # Kokoro, when the paid voice does not come
-DROPS = {'talk': 17.09, 'wont-be-the-same-again': 27.64, 'fixation': 60.06, 'myth-of-sisyphus': 40.04, 'prologue': 69.28}                          # the downbeat where the song comes in, measured in its stems (drums and bass +10 dB, nobody sings for 6 s after it)
+DROPS = {'talk': 17.09, 'wont-be-the-same-again': 27.64, 'fixation': 60.06, 'myth-of-sisyphus': 40.04, 'prologue': 69.28, 'suspended': 80.05, 'hair-of-the-dog': 70.92, 'notta-problem': 63.07}                          # the downbeat where the song comes in, measured in its stems (drums and bass +10 dB, nobody sings for 6 s after it)
 QUIET_UNTIL = {'talk': 1.35}                     # the first note
 
 

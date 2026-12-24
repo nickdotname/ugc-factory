@@ -215,7 +215,7 @@ class Hook(Night):
     """The payoff first: both armies, one party, the horse as big as the city. The captain asks you the question."""
     last = False
     def build(s):
-        s.city(); lamp('AREA', (-3.4, -8.6, 4.4), (-.7, -3.7, 1.4), '#ffd8b0', 430, 2.6); s.rim = lamp('AREA', (3.6, -1.4, 3.6), (-.7, -3.7, 1.7), '#5fe0ee', 420, 1.8); lamp('SUN', (-4, -5, 7), (0, 0, 0), '#8fc8f0', 1.1, .05); lamp('AREA', (0, -3, 9), (0, 5, 3), '#ffc890', 1500, 6); s.h = Horse(); s.cap = captain(); s.sp = Speakers(); g = Geo()
+        s.city(); lamp('AREA', (-3.4, -8.6, 4.4), (-.7, -3.7, 1.4), '#ffd8b0', 430, 2.6); s.rim = lamp('AREA', (3.6, -1.4, 3.6), (-.7, -3.7, 1.7), '#5fe0ee', 420, 1.8); lamp('SUN', (-4, -5, 7), (0, 0, 0), '#8fc8f0', 1.1, .05); lamp('AREA', (-5, -6, 15), (0, 5, 3), '#ffc890', 2300, 6); s.h = Horse(); s.cap = captain(); s.sp = Speakers(); g = Geo()
         for sd, x in ((-1, -5.0), (1, 6.3)):
             for j in range(2): g.add(rbox(2.5, 1.5, 2.1, .10), 'wood', '#8a5428', T(x, 6.2, 1.05 + 2.12 * j)); M = T(x, 5.02, 1.05 + 2.12 * j) @ R('x', math.pi / 2); s.sp.add(M, .82); housing(g, M, .82)
         g.obj('stacks'); s.cr = Crowd(trojans() + greeks(), box_spots(120, -6.8, 7.2, -1.9, 5.4, seed=14, gap=.92, avoid=((-6.4, -3.6, 3.9, 7), (4.9, 7.7, 3.9, 7), (-5.6, -4.4, 1.2, 2.4), (4.4, 5.6, 1.2, 2.4))), face=(0, -40)); s.beams = Beams([(-6.5, 11, 3), (-2.6, 12, .5), (2.6, 12, .5), (6.8, 11, 3)], ['#ffb45a', '#5fe0ee', '#ff7a4a'], 36, 2.8); s.conf = Confetti(620, ((-6, 6), (-5, 9), (0, 13)), size=.075); s.bd = [(dylan(), -.6), (nick(), .9)]
