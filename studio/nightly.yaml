@@ -1163,6 +1163,20 @@ targets:
     experiment: true
     per_night: 1
     join: 26
+  - campaign: illusions     # studio/shadowplay_video.py (2026-12-24): a real-looking toy turns behind a sunlit paper screen (which way?); the screen lifts on the drop
+    style: shadowplay
+    paused: true    # until Dylan has seen the sample
+    trial: true
+    experiment: true
+    per_night: 1    # Blender Cycles: see docs/brain/styles.md for what one costs; meant to take turns with mirrorshape, in a dots slot
+    join: 24
+  - campaign: illusions     # studio/mirrorshape_video.py (2026-12-24): one block on a table is a circle, in the mirror a square; half a turn swaps them; then the camera moves off
+    style: mirrorshape
+    paused: true    # until Dylan has seen the sample
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: illusions     # studio/turbine_video.py (2026-12-22): a wind turbine in silhouette: facing you, or facing away
     style: turbine
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
