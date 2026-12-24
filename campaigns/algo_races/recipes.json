@@ -4250,6 +4250,51 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_downhill_989935.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "downhill",
+   "seed": 989935,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "land": 599463916,
+    "winner": "adam",
+    "steps": 168,
+    "runner_up": [
+     "rmsprop",
+     178
+    ],
+    "lead_changes": 4,
+    "stuck": [
+     "gd",
+     "momentum"
+    ],
+    "t0": 151.066,
+    "t1": 169.066
+   },
+   "knobs": {
+    "palette": "arcade",
+    "peak": "ice",
+    "first": "adam",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
