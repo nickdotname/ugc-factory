@@ -6613,6 +6613,38 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s03_math3d_732457.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "math3d",
+   "seed": 732457,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "t0": 50.817,
+    "t1": 64.787
+   },
+   "knobs": {
+    "topic": "hexcut",
+    "look": "ink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -6972,5 +7004,29 @@
     "slate"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "math3d": null,
+   "math": 19,
+   "toon": null,
+   "blocks": null,
+   "doubling": null
+  },
+  "subjects": {
+   "math3d": 9,
+   "math": 19,
+   "toon": 0,
+   "blocks": 4,
+   "doubling": 2
+  },
+  "extra": [
+   "blocks",
+   "doubling",
+   "math",
+   "math3d"
+  ],
+  "winners": []
  }
 }
