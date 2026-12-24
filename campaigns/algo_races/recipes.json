@@ -4143,6 +4143,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_mazerun_668133.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "mazerun",
+   "seed": 668133,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "lineup": [
+     "dfs",
+     "both",
+     "astar",
+     "greedy"
+    ],
+    "order": [
+     "astar",
+     "greedy",
+     "both",
+     "dfs"
+    ],
+    "steps": {
+     "dfs": 128,
+     "both": 94,
+     "astar": 84,
+     "greedy": 85
+    },
+    "lead_changes": 5,
+    "t0": 166.494,
+    "t1": 184.494,
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "dfs-both-astar-greedy",
+    "palette": "neon",
+    "size": "17",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
