@@ -1080,6 +1080,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: petri_dish     # studio/creature_video.py (2026-12-24): one creature, a day a video; it eats whatever the top comment says (studio/creature.py)
+    style: creature          # Paused until Dylan has seen day 1. When it goes live: creature: 1 first in style_quota, and take a slot from the weakest
+    paused: true             # format of the week; posts_per_day stays. Not a trial: the profile has to show the days in order. Every day somebody hands
+    first: true              # in the top comment: python studio/creature.py feed "...". `first` (booked before the backlog) works once #662 is merged.
+    trial: false
+    per_night: 1
+    join: 24
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: illusion
