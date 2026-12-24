@@ -1889,6 +1889,41 @@
       "trial_post_ids": [
         "6b2ce12bfbf01ead7300f989"
       ]
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-24T09:36:07.397956Z",
+      "item_id": "c1440f08-2db8-4e56-b0c8-fd615f1db16a",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "lesson 1 of 15: Prologue: Before, set in type.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "title": null,
+      "creative": "prologue",
+      "captions": {
+        "instagram": "lesson 1 of 15: Prologue: Before, set in type.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.726,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
