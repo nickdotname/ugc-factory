@@ -3658,6 +3658,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05-s06_onenight_420174.mp4",
+   "song": "notta-problem",
+   "section": "s05-s06",
+   "style": "onenight",
+   "seed": 420174,
+   "window": [
+    101.28,
+    137.59
+   ],
+   "plan": {
+    "t0": 101.28,
+    "t1": 143.07999999999998
+   },
+   "knobs": {
+    "choice": "wake",
+    "duo": "elf",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.77,
+    "bass": 0.46,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "menu": {
