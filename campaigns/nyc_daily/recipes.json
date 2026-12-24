@@ -344,6 +344,42 @@
     "L",
     "7"
    ]
+  },
+  "slice": {
+   "block": [
+    "astoria",
+    "bensonhurst",
+    "east-village",
+    "fordham",
+    "jackson-heights"
+   ],
+   "time": [
+    "golden",
+    "day",
+    "dusk",
+    "snow"
+   ],
+   "item": [
+    "slice",
+    "bagel",
+    "pretzel"
+   ],
+   "first": [
+    "cab",
+    "awning",
+    "rats",
+    "stickball",
+    "couch",
+    "hydrant",
+    "inflatable",
+    "dutch"
+   ],
+   "hook": [
+    "noticed",
+    "holding",
+    "phone",
+    "again"
+   ]
   }
  },
  "nightly": [
@@ -3752,6 +3788,54 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "fixation",
+   "file": "fixation_s01_slice_470061.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "slice",
+   "seed": 470061,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "inflatable",
+     "dutch",
+     "awning",
+     "hydrant",
+     "train",
+     "tank",
+     "laundry",
+     "cab",
+     "stickball"
+    ],
+    "block": "jackson-heights",
+    "t0": 12.087,
+    "t1": 34.591
+   },
+   "knobs": {
+    "block": "jackson-heights",
+    "time": "golden",
+    "item": "slice",
+    "first": "inflatable",
+    "hook": "again",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -3798,6 +3882,13 @@
    },
    "format": {
     "montage": 1.0
+   }
+  },
+  "slice": {
+   "item": {
+    "slice": 3.0,
+    "bagel": 1.0,
+    "pretzel": 1.0
    }
   }
  },
@@ -4054,6 +4145,42 @@
    "night": [
     "L",
     "7"
+   ]
+  },
+  "slice": {
+   "block": [
+    "astoria",
+    "bensonhurst",
+    "east-village",
+    "fordham",
+    "jackson-heights"
+   ],
+   "time": [
+    "golden",
+    "day",
+    "dusk",
+    "snow"
+   ],
+   "item": [
+    "slice",
+    "bagel",
+    "pretzel"
+   ],
+   "first": [
+    "cab",
+    "awning",
+    "rats",
+    "stickball",
+    "couch",
+    "hydrant",
+    "inflatable",
+    "dutch"
+   ],
+   "hook": [
+    "noticed",
+    "holding",
+    "phone",
+    "again"
    ]
   }
  },
