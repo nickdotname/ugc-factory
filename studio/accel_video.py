@@ -33,7 +33,7 @@ class Show:
         self.page = TP.Page(self.song['title'])
 
     def sound(self):
-        s = self.stems(); self.source = s.source; y, self.log = R.make(s.parts, self.beats, self.clock, self.cuts); self.dry = y; self.parts = s.parts; three = R.SND.finish(np.vstack([y] * 3), -12.); n = len(y); return three[n:2 * n]      # the limiter too goes round the seam
+        s = self.stems(); self.source = s.source; y, self.log = R.make(s.parts, self.beats, self.clock, self.cuts); self.dry = y; y = y * .5 / np.abs(y).max(); self.parts = s.parts; three = R.SND.finish(np.vstack([y] * 3), -12.); n = len(y); return three[n:2 * n]      # the limiter too goes round the seam
 
     def words(self, t):
         C = [(0, self.cuts[0] + 1.2, HOOK[self.say]), (self.cuts[1], self.cuts[2], ['wait for', 'top speed']), (self.cuts[2] + .9, self.cuts[4], ['still speeding up']), (self.cuts[4], self.cuts[5], ['there is', 'no top speed']), (self.cuts[5] + .6, self.cuts[7], ["can't be", 'much longer']), (self.cuts[7], self.cuts[8], ['it is no faster', 'than when it started']), (self.cuts[8], self.dur, ['the tortoise', 'kept up'])]
@@ -62,7 +62,7 @@ class Show:
     def frame(self, i):
         import filmset as G, lands as L, riders as C
         if self.G is None: sc = .4 if os.environ.get('CQ_TRICKS_SMALL') else .8; self.G = G.Stage((int(W * sc) // 2 * 2, int(H * sc) // 2 * 2), n=int(os.environ.get('CQ_TRICKS_N', 6)), out=(W, H))
-        t = i / FPS; s = next(x for x in self.shots if t < x['b'] - 1e-9); sky, st = self.land(s['land']); bridge = s['land'] in OPEN
+        t = i / FPS; s = next(x for x in self.shots if t + .5 / FPS < x['b'] or x is self.shots[-1]); sky, st = self.land(s['land']); bridge = s['land'] in OPEN
         def film(q):
             tt = t + (q - .5) * .55 / FPS; ph = float(self.clock.phase(s['k'], tt)) if tt >= 0 or s['a'] else float(self.clock.phase(s['k'], tt)); go = ph * L.BEAT; bpm = float(self.clock.bpm(s['k'], tt)); k, g = G.Kit(), G.Kit(); hd = C.handcar(k, ph, go / .31, bpm / 110, t, scared=min(1, max(0, (bpm - 95) / 90))); ty = .06 if bridge else -.20
             tx = {'low': 1.25, 'front': 1.7, 'chase': .9, 'face': .2}.get(s['cam'], .15) + .05 * math.sin(t * .8); tz = 1.26 if bridge else 1.65; C.tortoise(k, G.T(tx, ty, tz) @ G.Sc(.95), t, look=(.6 if s['cam'] in ('low', 'open') else 0.) * math.sin(t * .9))

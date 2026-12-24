@@ -132,11 +132,11 @@ class Show:
         import filmset as G, riders as C
         if self.G is None: sc = .4 if os.environ.get('CQ_TRICKS_SMALL') else .8; self.G = G.Stage((int(W * sc) // 2 * 2, int(H * sc) // 2 * 2), n=int(os.environ.get('CQ_TRICKS_N', 6)), out=(W, H)); self.set = self.build(); self.pts = self.stars()
         if self.lev is None: self.sound()
-        t = i / FPS; s = next(x for x in self.shots if t < x['b'] - 1e-9 or x is self.shots[-1]); si = self.shots.index(s); lv = self.lev[:, min(self.n - 1, i)]; e = 5 * self.sec; inn = t >= e; beat = float(np.interp(t - e, self.beats, np.arange(len(self.beats)))) if inn else (t % self.sec) / self.sec * self.nb; loud = float(lv.mean())
+        t = i / FPS; s = next(x for x in self.shots if t + .5 / FPS < x['b'] or x is self.shots[-1]); si = self.shots.index(s); lv = self.lev[:, min(self.n - 1, i)]; e = 5 * self.sec; inn = t >= e; beat = float(np.interp(t - e, self.beats, np.arange(len(self.beats)))) if inn else (t % self.sec) / self.sec * self.nb; loud = float(lv.mean())
         sky = dict(top=G.hexc('070d30'), hor=G.hexc('2f4a8a'), low=G.hexc('2f4a8a'), sun=(.9, .5, -.4), suncol=(.5, .6, .9), sunr=.03, stars=1.0, key=np.array(G.hexc('a8c4ff')) * 1.15, key_dir=(.45, .72, .55), amb=np.array(G.hexc('4a6ad0')) * .75, amb2=np.array(G.hexc('28408a')) * .55, fog=.00032, sparkle=1., expo=1.22, cut=.85, reach=7., aur=[max(.13, float(v) ** 1.2) for v in lv], aurc=[tuple(np.array(G.hexc(CURT[int(j * len(CURT) / BANDS)])) * .85) for j in range(BANDS)], aurw=.70, aurg=1.0 if s['cam'] != 'hut' else .35)
         glow_col = sum(np.array(c) * v for c, v in zip(sky['aurc'], lv)) / BANDS; sky['amb'] = np.array(sky['amb']) + glow_col * .8
         def film(q):
-            tt = t + (q - .5) * .5 / FPS; k, g = G.Kit(), G.Kit(); bt = beat + (q - .5) * .5 / FPS / self.spb; hit = math.exp(-5 * (bt % 1)); A = k.add
+            tt = t + (q - .5) * .5 / FPS; k, g = G.Kit(), G.Kit(); bt = beat + (q - .5) * .5 / FPS / self.spb; fr = bt % 1; hit = max(math.exp(-5 * fr), float(sm(.80, 1, fr))); A = k.add
             # dish, on the beat in the song
             ya = .5 + .25 * math.sin(tt * .5) + (.5 * math.sin(bt * math.pi / 4) if inn else 0); D = G.T(-3.4, 4.1, -5.2) @ G.Ry(ya) @ G.Rx(.75 + (.12 * hit if inn else 0)); A('dish', D @ G.Sc(2.1, 2.1, 2.1), G.hexc('eceae4'), rough=.4); [A('rod', D @ G.rod((1.9 * math.cos(a), .66, 1.9 * math.sin(a)), (0, 2.2, 0), .035), G.hexc('c8423a')) for a in (0, 2.09, 4.19)]; A('ball', D @ G.T(0, 2.2, 0) @ G.Sc(.16), G.hexc('ffd24a'), emit=.4 + 5 * loud); A('ball', G.T(-3.4, 3.95, -5.2) @ G.Sc(.32), G.hexc('2a2c3c'))
             # the receiver on the desk: a lamp a tone
