@@ -1,4 +1,4 @@
-"""eye.trick.lab's `afterglow`: the picture to stare at really asks the eye for the true colours, the film really is grey, and it is wired and paused."""
+"""eye.trick.lab's `afterglow`: the picture to stare at really asks the eye for the true colours, the film really is grey, and it is wired."""
 import ast, os, sys
 import pytest, yaml
 
@@ -9,10 +9,10 @@ def _rd(*p):
     with open(os.path.join(REPO, *p), encoding='utf-8') as fh: return fh.read()
 
 
-def test_wired_paused_and_captioned():
+def test_wired_live_and_captioned():
     src = _rd('studio', 'nightly.py'); assert "VISUAL['afterglow'] = 'afterglow_video.py'" in src and "afterglow='place'" in src and "OWN_SOUND |= {'afterglow'}" in src
     mine = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'afterglow']
-    assert len(mine) == 1 and mine[0]['campaign'] == 'stare_lab' and mine[0]['paused'] is True
+    assert len(mine) == 1 and mine[0]['campaign'] == 'stare_lab' and mine[0]['paused'] is False
     assert '|afterglow)' in _rd('.github', 'workflows', 'studio.yml') and yaml.safe_load(_rd('campaigns', 'stare_lab', 'keywords.yaml'))['afterglow']
     blocks = _rd('campaigns', 'stare_lab', 'captions', 'afterglow.txt').strip().split('\n---\n'); assert len(blocks) >= 4
     for b in blocks: hook, credit = b.strip().split('\n'); assert not any(w in hook for w in ('comment', 'tag', 'share', 'longer')) and credit.startswith('\U0001f3a7 {name} \u2013 @close__quarters #')
