@@ -83,3 +83,31 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
     assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
     assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]
+
+
+def test_a_short_or_torn_picture_is_caught(tmp_path):
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import shutil, subprocess
+    if not shutil.which("ffmpeg"):
+        pytest.skip("no ffmpeg")
+    import show_video as SV
+    make = lambda name, vf: subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=0x0d0e12:s=108x192:r=30:d=1", "-vf", vf, "-pix_fmt", "yuv420p", str(tmp_path / name)], check=True)  # noqa: E731
+    make("ok.mp4", "null"); make("torn.mp4", "drawbox=y=150:h=42:color=black:t=fill:enable='between(n,10,12)'")
+    assert SV.faults(str(tmp_path / "ok.mp4"), 30) == ""
+    assert "30 of 40" in SV.faults(str(tmp_path / "ok.mp4"), 40)
+    assert "torn" in SV.faults(str(tmp_path / "torn.mp4"), 30)
+
+
+def test_a_bad_stretch_is_drawn_again_in_halves(tmp_path, monkeypatch):
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import types
+    import show_video as SV
+    asked = []
+
+    def run(cmd, **_):
+        if cmd[0] == sys.executable:
+            sp = json.loads(Path(cmd[2]).read_text()); asked.append((round(sp["from"] * 30), round(sp["span"] * 30))); Path(sp["out"]).write_text("x")
+        return types.SimpleNamespace(stdout="", stderr="")
+    monkeypatch.setattr(SV.subprocess, "run", run); monkeypatch.setattr(SV, "faults", lambda path, want: "torn" if want == 50 and len(asked) == 1 else "")
+    SV.draw_part(dict(dur=200 / 30), 1, str(tmp_path))
+    assert asked == [(50, 50), (50, 25), (75, 25)]

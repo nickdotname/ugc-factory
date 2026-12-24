@@ -87,6 +87,41 @@ def phrase_rows(W, end):
     rows[-1]['t1'] = round(end, 3); return rows
 
 
+PARTS = int(os.environ.get('CQ_PARTS', 4))      # more, smaller parts need less room: a frame waiting to be encoded is about 8 MB on disk
+
+
+def draw_part(sp, k, tmp):
+    """Part k of PARTS of the picture, every frame counted. 2026-12-24: the renderer lost the last 211 frames of day 3 and tore three others,
+    and said nothing; so each stretch is checked (all its frames there, no frame torn black at the bottom)."""
+    F = round(sp['dur'] * 30); return stretch(sp, F * k // PARTS, F * (k + 1) // PARTS, tmp)
+
+
+def stretch(sp, f0, f1, tmp, again=2):
+    """Frames f0 to f1 as a video. The runner tore the same three frames at every try, and another cut did not: so what is not whole is drawn
+    again as two halves, not once more."""
+    raw, out, sj = (os.path.join(tmp, 'f%d-%d.%s' % (f0, f1, e)) for e in ('raw.mp4', 'mp4', 'json'))
+    json.dump(dict(sp, out=raw, span=(f1 - f0) / 30, **{'from': f0 / 30}), open(sj, 'w'), ensure_ascii=False)
+    rr = subprocess.run([sys.executable, BUILD, sj], env=PT.chrome_env(), capture_output=True, text=True); why = 'nothing drawn: ' + rr.stdout[-900:] + rr.stderr[-900:]
+    if os.path.exists(raw):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-frames:v', str(f1 - f0), '-an', '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', out], check=True)
+        os.remove(raw); why = faults(out, f1 - f0)
+    print('frames %d-%d: %s' % (f0, f1, why or 'whole'), flush=True)
+    if not why: return out
+    if not again: sys.exit('frames %d-%d could not be drawn whole' % (f0, f1))
+    m = (f0 + f1) // 2; return join([stretch(sp, f0, m, tmp, again - 1), stretch(sp, m, f1, tmp, again - 1)], out)
+
+
+def join(ps, out):
+    lst = out + '.txt'; open(lst, 'w').write(''.join("file '%s'\n" % p for p in ps)); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out], check=True); return out
+
+
+def faults(path, want):
+    """What is wrong with a drawn part, or ''. The darkest set is #0d0e12, so a bottom edge of pure black is a torn frame."""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'crop=iw:16:0:ih-16,scale=32:1:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True)
+    low = np.frombuffer(r.stdout, 'uint8').reshape(-1, 32).max(1); torn = np.nonzero(low < 6)[0]
+    return '%d of %d frames' % (len(low), want) if len(low) != want else 'torn frames %s' % torn[:8].tolist() if len(torn) else ''
+
+
 def main():
     global DAY
     song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
@@ -131,8 +166,11 @@ def main():
         files = sorted(os.path.join(snaps, f) for f in os.listdir(snaps) if f.endswith('.png')) if os.path.isdir(snaps) else []
         if files: PT.OT.sheet(files, [os.path.basename(f).split('-at-')[-1][:-4] for f in files], arg('--sheet', out[:-4] + '.png'))
         return
-    rr = subprocess.run([sys.executable, BUILD, sj], env=PT.chrome_env(), capture_output=True, text=True)
-    if not os.path.exists(vid): sys.exit('show scene failed:\n%s%s' % (rr.stdout[-2000:], rr.stderr[-2000:]))
+    if '--part' in sys.argv: shutil.copy(draw_part(sp, int(arg('--part')), tmp), out); shutil.rmtree(tmp, ignore_errors=True); return          # 0..PARTS-1: only the picture of that part
+    ps = [os.path.join(os.path.abspath(arg('--join')), 'part%d.mp4' % k) for k in range(PARTS)] if '--join' in sys.argv else [draw_part(sp, k, tmp) for k in range(PARTS)]
+    join(ps, vid)
+    why = faults(vid, round(dur * 30))
+    if why: sys.exit('the joined picture is not whole: ' + why)
     clip, mix = os.path.join(tmp, 's.wav'), os.path.join(tmp, 'm.m4a')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % song0, '-t', '%.3f' % dur, '-i', PT.master_of(song_dir), '-af', 'afade=t=out:st=%.2f:d=0.7' % (dur - .7), clip], check=True)
     talk = [(0.0, hit - .12), (send, dur)] if hit else [(0.0, dur)]
