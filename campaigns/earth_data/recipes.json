@@ -6815,6 +6815,70 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_fits_580579.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "fits",
+   "seed": 580579,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 123.2922,
+    "t1": 149.2346,
+    "host": "australia",
+    "pieces": [
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Japan",
+     "Norway",
+     "Germany",
+     "Poland",
+     "Romania",
+     "United Kingdom",
+     "Greece",
+     "Iceland",
+     "Portugal"
+    ],
+    "landings": [
+     79,
+     153,
+     228,
+     303,
+     380,
+     421,
+     457,
+     495,
+     536,
+     579,
+     620,
+     658,
+     698
+    ]
+   },
+   "knobs": {
+    "host": "australia",
+    "inks": "pop",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
