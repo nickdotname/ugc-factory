@@ -3667,6 +3667,72 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_tests8_160018.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "tests8",
+   "seed": 160018,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "tests8",
+    "test": "tap",
+    "world": "cave",
+    "crt": "false",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_tests8_122332.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "tests8",
+   "seed": 122332,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "topic": "tests8",
+    "test": "pause",
+    "world": "cave",
+    "crt": "false",
+    "opener": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
