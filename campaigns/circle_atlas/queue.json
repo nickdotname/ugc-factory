@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T09:33:10.237049Z",
+  "generated_at": "2026-12-24T11:32:40.704148Z",
   "items": [
     {
       "id": "c28175b8-89d6-4b1e-b1ce-8eab9ce14ec0",
@@ -36,6 +36,96 @@
       "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d173c66f-ba8c-4cc0-a654-7b4f1d0b37c1",
+      "scheduled_for": "2026-12-24T16:32:00-05:00",
+      "rendered_at": "2026-12-24T11:32:40.704148Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-24/d173c66f-ba8c-4cc0-a654-7b4f1d0b37c1.mp4",
+      "caption": "the circles know what it is before you do\n🎧 Subway Maintenance – @close__quarters #math #fourier #epicycles #puzzle #mathart",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.481,
+        "anchor_y": 0.34,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3e296d88-b71c-48a6-9120-19116a7f949b",
+      "scheduled_for": "2026-12-24T20:12:00-05:00",
+      "rendered_at": "2026-12-24T11:32:40.704148Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-24/3e296d88-b71c-48a6-9120-19116a7f949b.mp4",
+      "caption": "there isn't one straight line in the machine\n[fourier series] [epicycles] [math animation] [maps]\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.607,
+        "anchor_y": 0.475,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 11500,
       "posts": [],
       "captions": {},
       "titles": {},
