@@ -563,3 +563,4 @@ When you index a grid by frames, use the real hop: 5 ms at 22,050 Hz is 110.25 s
 
 - **A black block over a whole three.js frame** (2026-12-23, terra/drops.html): one NaN pixel, spread by the bloom. `pow()` of a number a hair under zero is NaN in GLSL: clamp the base, and clamp what goes into the bloom.
 - **`timeout` round a renderer that starts Chrome** (2026-12-23) stops Python only; Chrome and npx go on and hold the job until its own limit. Give the job a short `timeout-minutes` instead.
+- **three.js `ShaderPass` copies its uniforms, and a render target's texture cannot be copied: it becomes null and the picture is black, with no error** (2026-12-24, journey_kit.js). Set such textures on `pass.uniforms` after making the pass.

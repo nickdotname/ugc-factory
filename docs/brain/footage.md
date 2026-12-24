@@ -172,3 +172,5 @@ pieces in studio/mv/cache/).
 `studio/stunts/<key>.mp4`: five short pieces of four silent films (1920-1928) for ascii.cinema.tty's `stunt`, 3 MB in all, kept in the repo
 because a cloud session cannot upload release assets. Each is three grey pictures stacked: the film, the person, the danger. Which
 copy, its licence and dates: [[styles]], "Stunts".
+## The ground under `journeys` (2026-12-24)
+`studio/data/journeys`, made by `scripts/build_journeys.py` (workflow `journeys-try`): a strip 120 E to 60 W, 15 to 63 N at 40 pixels a degree from NOAA ETOPO 2022 (public domain) and NASA Black Marble 2016 city lights through NASA GIBS (free to use, credit NASA); `world_lights.webp`, the whole world's; `buoy.json`, NOAA Global Drifter Program buoy 300234060018400 (US government data).

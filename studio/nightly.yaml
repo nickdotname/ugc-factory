@@ -460,6 +460,12 @@ targets:
     experiment: true
     per_night: 1
     join: 20
+  - campaign: earth_data     # studio/journeys_video.py (2026-12-24): a text from New York to Tokyo, followed from the hand to the sea floor to the planet
+    style: journeys          # Paused until Dylan has seen the sample; then one of track's slots (style_quota in config.yaml), posts a day stay as they are.
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: earth_data     # studio/people_video.py (2026-12-22): how few squares hold half of a country
     style: people            # Paused until Dylan has seen the samples; then one of duel's slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
