@@ -1,0 +1,24 @@
+# Find and cut the pre-1931 stunts for the `stunt` format (a cloud session cannot reach the archives). Pushes to
+# stunts-try only; results go to the branch stunts-out. Nothing is posted.
+name: stunts-try
+on:
+  push:
+    branches: [stunts-try]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg
+          pip install -q numpy opencv-python-headless
+          mkdir -p out && python -u stunts_job.py out
+      - run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir o && cd o && git init -q -b stunts-out && cp -r ../out/. . && git add -A && git commit -qm "stunts: ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" stunts-out
