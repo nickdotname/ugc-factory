@@ -480,7 +480,7 @@ class Video:
         out[cy:cy + S, x0:x0 + S] = self.canvas(i)
         im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
         d.text((40, 290), '%d lines of python. this is all of it.' % len(self.lines), font=self.f_head, fill=(235, 236, 242), anchor='lm')
-        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running' if self.notes is None else 's = the song, note by note'), font=self.f_ui,
+        d.text((40, 1442), '%s.py · %d chars · %s' % (self.prog, len(self.code), 'running' if self.notes is None else 's = song'), font=self.f_ui,
                fill=(126, 231, 135) if (i // 15) % 2 == 0 else (80, 160, 95), anchor='lm')
         d.text((930, 1442), 't = %5.2f   k = %.2f' % (i / FPS + self.ahead, self.kick[i]), font=self.f_ui, fill=(120, 124, 136), anchor='rm')
         d.text((40, 1478), self.credit, font=self.f_credit, fill=(225, 225, 232), anchor='lm')
