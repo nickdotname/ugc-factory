@@ -3618,6 +3618,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_corner_23474.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "corner",
+   "seed": 23474,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 105.8917,
+    "t1": 122.32169999999999,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "tl",
+    "land": 13.8304,
+    "what": "friday night, 2003"
+   },
+   "knobs": {
+    "room": "basement",
+    "corner": "tl",
+    "line": "friday night, 2003",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "menu": {
