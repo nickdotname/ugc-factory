@@ -6741,6 +6741,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_people_347738.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "people",
+   "seed": 347738,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "land": "japan",
+    "squares": 110,
+    "share": 3.517,
+    "t0": 105.805,
+    "t1": 127.105
+   },
+   "knobs": {
+    "land": "japan",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
