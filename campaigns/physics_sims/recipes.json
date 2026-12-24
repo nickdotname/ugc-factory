@@ -8685,6 +8685,42 @@
    },
    "lyrics_proven": true,
    "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s08_fluid_407611.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "fluid",
+   "seed": 407611,
+   "window": [
+    177.75,
+    188.66
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a lab flask to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "flask",
+    "paint": "candy",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.66,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_34.mp4"
   }
  ],
  "odds": {
