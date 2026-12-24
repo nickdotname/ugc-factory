@@ -6879,6 +6879,136 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_duel_82534.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "duel",
+   "seed": 82534,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "pair": "truck_stops",
+    "mode": "duel",
+    "reveal": 398,
+    "winner": "pilot",
+    "tally": [
+     14,
+     25
+    ],
+    "seconds": 17.17,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "truck_stops",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_duel_702730.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "duel",
+   "seed": 702730,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "pair": "lighthouses_volcanoes",
+    "mode": "duel",
+    "reveal": 415,
+    "winner": "lighthouses",
+    "tally": [
+     33,
+     11
+    ],
+    "seconds": 17.47,
+    "source": "Lighthouses: OpenStreetMap (ODbL); Volcanoes: OpenStreetMap (ODbL), 2026"
+   },
+   "knobs": {
+    "pair": "lighthouses_volcanoes",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_duel_121624.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "duel",
+   "seed": 121624,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "pair": "dollar2",
+    "mode": "duel",
+    "reveal": 453,
+    "winner": "dollar_general",
+    "tally": [
+     40,
+     9
+    ],
+    "seconds": 18.33,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "dollar2",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
