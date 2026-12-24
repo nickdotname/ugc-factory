@@ -8187,6 +8187,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s02_ascii_543696.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "ascii",
+   "seed": 543696,
+   "window": [
+    27.33,
+    38.24
+   ],
+   "plan": {
+    "looks": {
+     "hoops_paint": "blue",
+     "hoops_wall": "brick",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    },
+    "trial": true
+   },
+   "knobs": {
+    "scene": "hoops",
+    "pixel_cuts": "none",
+    "pixel_sky": "night",
+    "pixel_weather": "rain",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
@@ -8451,5 +8492,25 @@
     "filter"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": 2,
+   "ascii": 5,
+   "cover_ascii": null
+  },
+  "subjects": {
+   "sides": 2,
+   "ascii": 5,
+   "cover_ascii": null
+  },
+  "extra": [
+   "ascii",
+   "cover_ascii"
+  ],
+  "winners": [
+   "cover_ascii"
+  ]
  }
 }
