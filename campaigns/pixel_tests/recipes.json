@@ -3625,6 +3625,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s07_timing_874168.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "timing",
+   "seed": 874168,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "keep the beat",
+    "source": "stems",
+    "hits": [],
+    "final": 678,
+    "traps": [],
+    "levels": [
+     3.934,
+     7.869,
+     13.77
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "blackout",
+    "palette": "crystal",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3837,5 +3879,32 @@
     "critters"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "timing": null,
+   "tests8": null,
+   "oddone": null,
+   "kickgame": null
+  },
+  "subjects": {
+   "sides": 2,
+   "timing": 3,
+   "tests8": null,
+   "oddone": null,
+   "kickgame": 4
+  },
+  "extra": [
+   "kickgame",
+   "oddone",
+   "tests8",
+   "timing"
+  ],
+  "winners": [
+   "oddone",
+   "tests8"
+  ]
  }
 }
