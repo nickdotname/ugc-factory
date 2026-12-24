@@ -3165,6 +3165,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_edit_him_564976.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "edit_him",
+   "seed": 564976,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "what i'm gonna tell her",
+    "page": "him",
+    "t0": 59.8473,
+    "t1": 74.78063333333333,
+    "hit": 10.768
+   },
+   "knobs": {
+    "script": "him3",
+    "look": "meadow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
