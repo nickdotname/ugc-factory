@@ -68,210 +68,210 @@ hifi: fixation 106.4-121.1 s separated, -20.6 dB left over
  ],
  "song beats against onsets, ms": 11.7
 }
-frame 0 7 s
-frame 60 55 s
-frame 120 99 s
-frame 180 174 s
-frame 240 222 s
-frame 300 266 s
-frame 360 316 s
-frame 420 365 s
-frame 480 414 s
-frame 540 464 s
-frame 600 513 s
+frame 0 4 s
+frame 60 64 s
+frame 120 120 s
+frame 180 216 s
+frame 240 276 s
+frame 300 331 s
+frame 360 391 s
+frame 420 450 s
+frame 480 509 s
+frame 540 569 s
+frame 600 628 s
 done /home/runner/work/ugc-factory/ugc-factory/out/unhear_fixation.mp4 {'line': '107.8', 'hook': '0'} 22.0 s
 
-real	10m55.532s
-user	32m29.199s
-sys	0m22.005s
-hifi: talk 39.6-62.0 s separated, -22.9 dB left over
+real	13m22.613s
+user	40m17.719s
+sys	0m27.188s
+hifi: talk 39.6-62.0 s separated, -23.3 dB left over
 {
  "LUFS, true peak": [
-  -9.6,
+  -12.3,
   -1.6
  ],
  "stems": "hifi",
  "drums: second 10 s against the first, difference in dB (the same = very negative)": -180.0,
  "step at the loop against the largest step near it": [
   0.0074,
-  0.3737
+  0.386
  ],
  "second, tempo followed (planned), multiple measured, tempo measured / multiple, its strength against the strongest": [
   [
    0,
    133,
    2,
-   138.2,
+   135.5,
    1.0
   ],
   [
    1,
    143,
-   1,
-   144.0,
+   2,
+   141.5,
    1.0
   ],
   [
    2,
    153,
    1,
-   159.5,
+   157.5,
    1.0
   ],
   [
    3,
    164,
    1,
-   170.5,
+   167.0,
    1.0
   ],
   [
    4,
    176,
    1,
-   176.5,
+   176.0,
    1.0
   ],
   [
    5,
    94,
-   4,
-   94.2,
+   2,
+   93.5,
    1.0
   ],
   [
    6,
    101,
    2,
-   98.2,
+   98.0,
    1.0
   ],
   [
    7,
    108,
    2,
-   108.8,
+   109.0,
    1.0
   ],
   [
    8,
    116,
    2,
-   118.2,
+   118.0,
    1.0
   ],
   [
    9,
    124,
    2,
-   125.0,
+   125.2,
    1.0
   ],
   [
    10,
    133,
    2,
-   136.5,
+   134.8,
    1.0
   ],
   [
    11,
    143,
    2,
-   142.5,
+   142.0,
    1.0
   ],
   [
    12,
    153,
    1,
-   153.5,
+   154.5,
    1.0
   ],
   [
    13,
    164,
    1,
-   170.5,
+   167.5,
    1.0
   ],
   [
    14,
    176,
    1,
-   179.0,
+   177.5,
    1.0
   ],
   [
    15,
    94,
    2,
-   94.5,
+   93.5,
    1.0
   ],
   [
    16,
    101,
    2,
-   98.2,
+   98.0,
    1.0
   ],
   [
    17,
    108,
    2,
-   109.8,
+   109.5,
    1.0
   ],
   [
    18,
    116,
-   1,
-   109.5,
+   2,
+   118.5,
    1.0
   ],
   [
    19,
    124,
    1,
-   121.5,
+   123.0,
    1.0
   ]
  ],
- "worst tempo error %": 5.6,
+ "worst tempo error %": 3.0,
  "beats seen against onsets heard through a phone (350 Hz - 8 kHz): median, 90th percentile, offset ms": [
   1.1,
-  4.5,
-  -0.0
+  3.9,
+  0.1
  ],
  "through a phone: dB lost; loudness by 2 s, dB": [
   -14.4,
   [
-   0.5,
-   0.6,
-   -0.1,
-   -1.4,
-   -0.0,
-   0.3,
-   0.5,
+   1.0,
    0.4,
+   -0.2,
+   -1.3,
+   -0.3,
+   0.9,
+   0.3,
+   0.1,
    -1.2,
-   -0.0
+   -0.3
   ]
  ]
 }
 frame 0 2 s
-frame 60 68 s
-frame 120 110 s
-frame 180 178 s
-frame 240 244 s
-frame 300 301 s
-frame 360 355 s
-frame 420 417 s
-frame 480 472 s
-frame 540 514 s
+frame 60 80 s
+frame 120 128 s
+frame 180 213 s
+frame 240 294 s
+frame 300 364 s
+frame 360 431 s
+frame 420 508 s
+frame 480 576 s
+frame 540 628 s
 done /home/runner/work/ugc-factory/ugc-factory/out/accel_talk.mp4 {'route': 'grand', 'hook': '0'} 20.0 s
 
-real	11m9.391s
-user	32m42.541s
-sys	0m27.408s
+real	13m33.199s
+user	40m27.188s
+sys	0m30.500s
