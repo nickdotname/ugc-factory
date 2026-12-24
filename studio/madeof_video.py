@@ -132,7 +132,7 @@ class Video(Drop):
     def write(self, j, pct):
         """Jar j's label: its colour, and its share once that is known."""
         if self.wrote[j] == pct: return
-        self.wrote[j] = pct; box, mx, my, tw, th, a, g = self.clean[j]; im = Image.new('L', (tw, th), 0); d = ImageDraw.Draw(im); nm = self.names[j].split(' ')
+        self.wrote[j] = pct; box, mx, my, tw, th, a, g = self.clean[j]; im = Image.new('L', (tw, th), 0); d = ImageDraw.Draw(im); nm = self.names[j].replace('-', '- ').split(' ')
         nm = [self.names[j]] if len(self.names[j]) < 9 else [' '.join(nm[:-1]), nm[-1]] if len(nm) > 1 else nm
         s = min(fit(q, HAND, 112 if len(nm) == 1 else 88, tw - 64).size for q in nm); y = 74 if len(nm) == 1 else 56
         if len(nm) == 1: y = 84
