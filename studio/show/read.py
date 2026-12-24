@@ -27,7 +27,7 @@ try:
         for k in range(takes):
             torch.manual_seed(7 + 100 * k + i); w, sr = say(text, k); y = tidy(np.asarray(w[0], 'float32').reshape(-1), sr); f = 'out/%s_%02d.wav' % (TAG, i); sf.write(f + '.t.wav', y, sr)
             ws = [(x.word.strip(), round(x.start, 3), round(x.end, 3)) for s in asr.transcribe(f + '.t.wav', word_timestamps=True, language='en')[0] for x in s.words]; os.remove(f + '.t.wav')
-            ok = difflib.SequenceMatcher(None, norm(text), norm(' '.join(x[0] for x in ws))).ratio(); p = f0(y, sr); rate = n / (len(y) / sr); sc = 6 * ok - (ok < .97) - .5 * abs(rate - 3.7) + .7 * min(1.2, np.log2(p[2] / p[0]))
+            ok = difflib.SequenceMatcher(None, norm(text), norm(' '.join(x[0] for x in ws))).ratio(); p = f0(y, sr); rate = n / (len(y) / sr); sc = 6 * ok - (ok < .97) - .5 * (ok < .995) - .5 * abs(rate - 3.7) + .7 * min(1.2, np.log2(p[2] / p[0]))
             log('%d.%d  heard %.2f  %.2f words/s  pitch %s  = %.2f   %s' % (i, k, ok, rate, p, sc, ' '.join(x[0] for x in ws)))
             if best is None or sc > best[0]: best = (sc, y, ws, k)
         sf.write(f, best[1], sr); json.dump(dict(lines=lines, wav=os.path.basename(f), heard=best[2], take=best[3]), open('out/%s_%02d.json' % (TAG, i), 'w'))

@@ -136,7 +136,7 @@ E[3] = [
      ("No.", dict(dm=[('s', '7:12 PM', -9), ('r', 'so the room is saved??', -9), ('l', 'no', 0)], hold=.35)),
      ("He bills them ten dollars a ball. For the drool.", dict(cam='prop', prop='ticket:DOG DROOL;$120', hold=.3))],
     [("So that's day three.", dict(cam='two', cast=DUO('slump', 'slump'))),
-     ("Still {n} followers. Negative seven hundred and seventy dollars. And a dozen wet pickleballs,", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$770;MONEY;#e8503a|12;WET BALLS;#5fae52', cues=['still', 'negative', 'dozen'])),
+     ("Still {n} followers. Negative seven hundred and seventy dollars. And a dozen wet pickleballs,", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$770;MONEY;#e8503a|12;PICKLEBALLS;#5fae52', cues=['still', 'negative', 'dozen'])),
      ("which nobody wants back.", dict(cam='dogs', prop='dogs:balls', set='sea', hold=.4))],
     [("But tomorrow is Christmas.", dict(cam='two', cast=DUO('hopeful', 'hopeful'), **_XMAS)),
      ("So what do they give Gary, to save the room?", dict(cam='choirV', prop='gift:', vote='ask', hold=.1)),
