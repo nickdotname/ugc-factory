@@ -50,7 +50,7 @@ NEXT = {
 # explains his plan for forty minutes until \"talk so much they call me Mr. Yap\" hurts his feelings (needs a boss we already know).
 CAPTION = {1: """Two guys are stuck in a 1998 video game nobody has ever finished. Level 1 of 30. Two lives left.
 
-You pick tomorrow, in the comments:
+You pick what happens next, in the comments:
 A) bring him a towel
 B) steal the key
 
