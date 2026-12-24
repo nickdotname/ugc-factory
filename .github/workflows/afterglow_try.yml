@@ -1,12 +1,14 @@
-# Samples of the afterglow style (studio/afterglow_video.py) for review. Runs only on pushes to afterglow-try; results are run artifacts.
+# Samples of the afterglow style (studio/afterglow_video.py) for review. Runs only on pushes to afterglow-try; results go to the branch afterglow-out.
 name: afterglow-try
 on:
   push:
     branches: [afterglow-try]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
   make:
+    if: "!contains(github.event.head_commit.message, '[publish only]')"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -35,3 +37,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "${{ matrix.id }}", path: out, retention-days: 7}
+  publish:
+    needs: make
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out, merge-multiple: true, github-token: "${{ github.token }}", run-id: "${{ contains(github.event.head_commit.message, '[publish only]') && '51670095030' || github.run_id }}"}
+      - run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch afterglow-out "$url" o || { mkdir o; git -C o init -q -b afterglow-out; git -C o remote add origin "$url"; }
+          cp out/* o/; cd o; git add -A; git commit -qm "afterglow samples"; git push -q origin afterglow-out
