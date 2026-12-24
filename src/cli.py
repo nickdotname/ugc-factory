@@ -3570,7 +3570,14 @@ def _debut_styles(config: CampaignConfig, history: History, waiting: Container[s
         styles.get(e.creative, {}).get(hook)
         for e in history.entries if e.item_id not in waiting for hook in entry_hooks(e)
     }
-    return [s for s, n in (config.selection.style_quota or {}).items() if n > 0 and s in live and s not in shown]
+    serial = _serial_styles(config)
+    return [s for s, n in (config.selection.style_quota or {}).items() if n > 0 and s in live and (s in serial or s not in shown)]
+
+
+def _serial_styles(config: CampaignConfig) -> set[str]:
+    """Styles told in order, one a day (`first: true` on the target: the Vacuum League). Each new one goes ahead of the backlog as a new
+    style's first does, because the next is not even made until this one is posted (studio/vacuumleague.py)."""
+    return {str(t.get("style")) for t in _nightly_targets(config.slug) if t.get("first") and not t.get("paused")}
 
 
 def _debuts_to_make(
@@ -3584,7 +3591,11 @@ def _debuts_to_make(
         styles.get(name, {}).get(hook)
         for name, clips in hooks.items() for hook in clips if hook not in retired.get(name, {})
     }
-    return [s for s in _debut_styles(config, history) if s in stock][:MAX_DEBUTS]
+    used = {(e.creative, hook) for e in history.entries for hook in entry_hooks(e)}
+    unmade = {styles.get(name, {}).get(hook) for name, clips in hooks.items() for hook in clips
+              if (name, hook) not in used and hook not in retired.get(name, {})}
+    serial = _serial_styles(config)
+    return [s for s in _debut_styles(config, history) if s in (unmade if s in serial else stock)][:MAX_DEBUTS]
 
 
 def _quota_turn(config: CampaignConfig, today: datetime) -> CampaignConfig:

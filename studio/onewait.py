@@ -72,7 +72,7 @@ class Base:
         lo, hi = self.SECS[0] * FPS, self.SECS[1] * FPS
         ends = [f for b, f in B if b % 4 == 0 and lo <= f + self.AFTER * FPS <= hi]   # the bar line the wait ends on; AFTER seconds after it
         if not ends or len(B) < 12: print('not rendered: %.1f s has no bar line to land on (%s)' % (t1 - t0, self.slug)); sys.exit(3)
-        self.land = ends[-1]; self.n = min(a['n'], self.land + self.AFTER * FPS + TAIL)
+        self.land = ends[-1]; self.n = min(a['n'], self.land + int(self.AFTER * FPS) + TAIL)
         if self.n - self.land < 30: print('not rendered: nothing after the bar line'); sys.exit(3)
         self.t1 = t0 + self.n / FPS
         self.B = [f for _, f in B if f < self.n]; self.bars = [f for b, f in B if b % 4 == 0 and f < self.n]
