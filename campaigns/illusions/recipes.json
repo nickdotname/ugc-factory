@@ -7908,6 +7908,148 @@
    },
    "lyrics_proven": true,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_illusion_770370.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 770370,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "stair",
+    "palette": "acid",
+    "ask": "sure",
+    "phase": "secs",
+    "stage": "void",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s08_illusion_805572.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "illusion",
+   "seed": 805572,
+   "window": [
+    176.13,
+    189.22
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "candy",
+    "phase": "secs",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s01_illusion_93055.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 93055,
+   "window": [
+    7.87,
+    26.22
+   ],
+   "plan": {
+    "question": "arriving / or leaving? | one walk, / two ways to see it",
+    "flipto": "both",
+    "seconds": 16.8,
+    "flip_at": 4.4,
+    "second_flip_at": 9.37,
+    "closer_at": 13.57
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "both",
+    "credit": "tag",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.69,
+    "bass": 0.72,
+    "other": 0.51
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_illusion_134039.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 134039,
+   "window": [
+    86.65,
+    93.51
+   ],
+   "plan": {
+    "question": "which way / does it face? | the dots do not say. / you decide",
+    "flipto": "away",
+    "seconds": 15.43,
+    "flip_at": 4.4,
+    "second_flip_at": null,
+    "closer_at": 11.27
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "away",
+    "credit": "tag",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
@@ -8396,5 +8538,50 @@
     "62"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "illusion": null,
+   "depth": null,
+   "angle": null,
+   "ghost": 4,
+   "still": null,
+   "lift": null,
+   "hollow": null,
+   "spinodd": null,
+   "freeze": null,
+   "turbine": null
+  },
+  "subjects": {
+   "sides": 2,
+   "illusion": null,
+   "depth": null,
+   "angle": null,
+   "ghost": 4,
+   "still": null,
+   "lift": null,
+   "hollow": 4,
+   "spinodd": 3,
+   "freeze": 0,
+   "turbine": 5
+  },
+  "extra": [
+   "freeze",
+   "ghost",
+   "hollow",
+   "illusion",
+   "lift",
+   "spinodd",
+   "turbine"
+  ],
+  "winners": [
+   "angle",
+   "depth",
+   "illusion",
+   "lift",
+   "still"
+  ]
  }
 }
