@@ -298,6 +298,21 @@
     "vocals",
     "instrumental"
    ]
+  },
+  "drops": {
+   "place": [
+    "alps",
+    "montana",
+    "bohemia",
+    "africa",
+    "pennsylvania"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
   }
  },
  "nightly": [
@@ -6673,6 +6688,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_drops_915103.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "drops",
+   "seed": 915103,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "place": "montana",
+    "apart": 180,
+    "km": [
+     1927.1173232286142,
+     2811.9,
+     5606.8
+    ],
+    "ends": [
+     [
+      46.25,
+      -124.06
+     ],
+     [
+      56.935,
+      -92.74
+     ],
+     [
+      29.11,
+      -89.265
+     ]
+    ],
+    "t0": 53.011,
+    "t1": 74.011
+   },
+   "knobs": {
+    "place": "montana",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -7075,6 +7143,21 @@
    "route": [
     "pacific",
     "atlantic"
+   ],
+   "audio": [
+    "vocals",
+    "vocals",
+    "vocals",
+    "instrumental"
+   ]
+  },
+  "drops": {
+   "place": [
+    "alps",
+    "montana",
+    "bohemia",
+    "africa",
+    "pennsylvania"
    ],
    "audio": [
     "vocals",
