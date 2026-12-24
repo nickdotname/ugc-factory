@@ -31,7 +31,23 @@
     "mandelbrot",
     "planet",
     "sunrise",
-    "truchet"
+    "truchet",
+    "face",
+    "gears",
+    "life",
+    "lightning",
+    "maze",
+    "metropolis",
+    "pendulums",
+    "piano",
+    "pottery",
+    "road",
+    "silk",
+    "snake",
+    "snowflake",
+    "starlings",
+    "stay",
+    "tree"
    ],
    "palette": [
     "acid",
@@ -5453,6 +5469,150 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s06_tinycode_760485.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 760485,
+   "window": [
+    135.21,
+    143.94
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "seeds",
+    "palette": "neon",
+    "glow": "0.6",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "songcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.94,
+    "drums": 0.67,
+    "bass": 0.55,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_tinycode_616221.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "tinycode",
+   "seed": 616221,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "plasma",
+    "palette": "acid",
+    "glow": "1.0",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_tinycode_442395.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "tinycode",
+   "seed": 442395,
+   "window": [
+    82.61,
+    89.12
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "julia",
+    "palette": "ice",
+    "glow": "1.5",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.79,
+    "bass": 0.79,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s06_tinycode_635771.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 635771,
+   "window": [
+    108.45,
+    114.6
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "heart",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.73,
+    "bass": 0.45,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -5462,28 +5622,44 @@
     "cat": 2.0,
     "city": 2.0,
     "eye": 2.0,
+    "face": 2.0,
     "flow": 2.0,
     "galaxy": 1.0,
+    "gears": 2.0,
     "heart": 2.0,
     "interference": 1.0,
     "julia": 2.0,
     "kaleido": 2.0,
     "knot": 1.0,
     "lace": 2.0,
+    "life": 2.0,
+    "lightning": 2.0,
     "lissajous": 1.0,
     "mandelbrot": 2.0,
+    "maze": 2.0,
     "metaballs": 2.0,
+    "metropolis": 2.0,
     "orbits": 1.0,
+    "pendulums": 2.0,
+    "piano": 2.0,
     "planet": 2.0,
     "plasma": 2.0,
+    "pottery": 2.0,
     "ridges": 1.0,
+    "road": 2.0,
     "rose": 2.0,
     "seeds": 2.0,
+    "silk": 2.0,
+    "snake": 2.0,
+    "snowflake": 2.0,
     "sort": 2.0,
     "spirograph": 1.0,
+    "starlings": 2.0,
+    "stay": 2.0,
     "sunflower": 1.0,
     "sunrise": 2.0,
     "tiles": 2.0,
+    "tree": 2.0,
     "truchet": 2.0,
     "tunnel": 2.0,
     "voronoi": 2.0
@@ -5536,28 +5712,44 @@
     "cat",
     "city",
     "eye",
+    "face",
     "flow",
     "galaxy",
+    "gears",
     "heart",
     "interference",
     "julia",
     "kaleido",
     "knot",
     "lace",
+    "life",
+    "lightning",
     "lissajous",
     "mandelbrot",
+    "maze",
     "metaballs",
+    "metropolis",
     "orbits",
+    "pendulums",
+    "piano",
     "planet",
     "plasma",
+    "pottery",
     "ridges",
+    "road",
     "rose",
     "seeds",
+    "silk",
+    "snake",
+    "snowflake",
     "sort",
     "spirograph",
+    "starlings",
+    "stay",
     "sunflower",
     "sunrise",
     "tiles",
+    "tree",
     "truchet",
     "tunnel",
     "voronoi"
@@ -5580,9 +5772,8 @@
    ],
    "opener": [
     "none",
-    "peek",
-    "fast",
-    "live"
+    "live",
+    "fast"
    ],
    "credit": [
     "persistent",
