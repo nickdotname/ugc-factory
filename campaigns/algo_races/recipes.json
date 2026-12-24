@@ -306,6 +306,21 @@
     "middle",
     "right"
    ]
+  },
+  "mazedash": {
+   "winner": [
+    "coin",
+    "dfs",
+    "greedy",
+    "left",
+    "right"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "ice",
+    "jungle"
+   ]
   }
  },
  "nightly": [
@@ -4068,6 +4083,430 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_race2_550088.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "race2",
+   "seed": 550088,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "1.0",
+    "glow": "1.0",
+    "chip": "tag",
+    "credit": "tag",
+    "lanes": "shuffled",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_race2_439731.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "race2",
+   "seed": 439731,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "mono",
+    "font": "poppins",
+    "grid": "none",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "persistent",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_mazerun_668133.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "mazerun",
+   "seed": 668133,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "lineup": [
+     "dfs",
+     "both",
+     "astar",
+     "greedy"
+    ],
+    "order": [
+     "astar",
+     "greedy",
+     "both",
+     "dfs"
+    ],
+    "steps": {
+     "dfs": 128,
+     "both": 94,
+     "astar": 84,
+     "greedy": 85
+    },
+    "lead_changes": 5,
+    "t0": 166.494,
+    "t1": 184.494,
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "dfs-both-astar-greedy",
+    "palette": "neon",
+    "size": "17",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_sinksort_758726.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "sinksort",
+   "seed": 758726,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "lineup": [
+     "insertion",
+     "selection",
+     "heap",
+     "cocktail"
+    ],
+    "order": [
+     "insertion",
+     "heap",
+     "selection",
+     "cocktail"
+    ],
+    "steps": {
+     "insertion": 175,
+     "selection": 206,
+     "heap": 195,
+     "cocktail": 225
+    },
+    "budget": 211,
+    "lead_changes": 22,
+    "t0": 109.923,
+    "t1": 127.923,
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "insertion-selection-heap-cocktail",
+    "palette": "arcade",
+    "bars": "20",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_downhill_989935.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "downhill",
+   "seed": 989935,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "land": 599463916,
+    "winner": "adam",
+    "steps": 168,
+    "runner_up": [
+     "rmsprop",
+     178
+    ],
+    "lead_changes": 4,
+    "stuck": [
+     "gd",
+     "momentum"
+    ],
+    "t0": 151.066,
+    "t1": 169.066
+   },
+   "knobs": {
+    "palette": "arcade",
+    "peak": "ice",
+    "first": "adam",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_fight_702484.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "fight",
+   "seed": 702484,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.88262605042016,
+    "t1": 142.21723262032086,
+    "beats": 32,
+    "land": 28,
+    "rounds": 7977,
+    "lineup": [
+     "dfs",
+     "open",
+     "astar",
+     "voronoi"
+    ],
+    "winner": "astar",
+    "shares": {
+     "dfs": 0.2336,
+     "open": 0.252,
+     "astar": 0.2861,
+     "voronoi": 0.1434
+    }
+   },
+   "knobs": {
+    "lineup": "dfs-open-astar-voronoi",
+    "shape": "rocks",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_fight_974634.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "fight",
+   "seed": 974634,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 87.6372,
+    "t1": 105.2086,
+    "beats": 41,
+    "land": 36,
+    "rounds": 23615,
+    "lineup": [
+     "open",
+     "wall",
+     "frontier"
+    ],
+    "winner": "wall",
+    "shares": {
+     "open": 0.2531,
+     "wall": 0.6112,
+     "frontier": 0.1358
+    }
+   },
+   "knobs": {
+    "lineup": "open-wall-frontier",
+    "shape": "maze",
+    "start": "corners",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_mazedash_921293.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 921293,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "greedy",
+     "coin"
+    ],
+    "t0": 139.925,
+    "t1": 156.541,
+    "land": 413,
+    "rows": 22,
+    "steps": {
+     "left": 67,
+     "right": 55,
+     "greedy": 54,
+     "coin": null
+    },
+    "order": [
+     "greedy",
+     "right"
+    ],
+    "caught": [
+     "coin",
+     "left"
+    ],
+    "lead_changes": 12,
+    "trial": true
+   },
+   "knobs": {
+    "winner": "greedy",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_vacuum_80658.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "vacuum",
+   "seed": 80658,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "t0": 130.4,
+    "land": 15.53,
+    "winner": "rows",
+    "steps": 406,
+    "at_the_line": {
+     "rows": 1.0,
+     "bounce": 0.791,
+     "nearest": 0.981,
+     "spiral": 0.826
+    },
+    "trial": true
+   },
+   "knobs": {
+    "room": "kitchen",
+    "palette": "arcade",
+    "order": "rows-bounce-nearest-spiral",
+    "dock": "middle",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -4474,6 +4913,62 @@
     "middle",
     "right"
    ]
+  },
+  "mazedash": {
+   "winner": [
+    "coin",
+    "dfs",
+    "greedy",
+    "left",
+    "right"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "ice",
+    "jungle"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": 2,
+   "race2": null,
+   "cs": 3,
+   "mazerun": null,
+   "sinksort": null,
+   "downhill": null,
+   "fight": null,
+   "race": null,
+   "mazedash": null,
+   "vacuum": null
+  },
+  "subjects": {
+   "sides": 2,
+   "race2": null,
+   "cs": 3,
+   "mazerun": 6,
+   "sinksort": 6,
+   "downhill": 4,
+   "fight": null,
+   "race": null,
+   "mazedash": 0,
+   "vacuum": 6
+  },
+  "extra": [
+   "downhill",
+   "fight",
+   "mazedash",
+   "mazerun",
+   "race2",
+   "sinksort",
+   "vacuum"
+  ],
+  "winners": [
+   "fight",
+   "race",
+   "race2"
+  ]
  }
 }

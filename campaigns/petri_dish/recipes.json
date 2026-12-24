@@ -7635,6 +7635,416 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s02_satisfy_971847.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "satisfy",
+   "seed": 971847,
+   "window": [
+    31.47,
+    45.23
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": 5.65,
+    "turn_s": 6.115,
+    "disturb_at": 1.063,
+    "settle": 0.04,
+    "turns": 2.0,
+    "taken": 276482,
+    "poured": 0,
+    "line": "slowly, then all at once",
+    "s_per_frame": 0.895
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "acts": "two",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.66,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_satisfy_44944.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "satisfy",
+   "seed": 44944,
+   "window": [
+    181.63,
+    195.67
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 3.51,
+    "disturb_at": 0.702,
+    "settle": 0.447,
+    "turns": 3.5,
+    "taken": 244236,
+    "poured": 0,
+    "seconds": 12.3,
+    "worst_at": 1.73,
+    "full_at": 9.1,
+    "hold_from": 10.3,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will the lines line up again?",
+    "s_per_frame": 0.878
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.22,
+    "drums": 0.21,
+    "bass": 0.47,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s06_satisfy_826736.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "satisfy",
+   "seed": 826736,
+   "window": [
+    108.45,
+    119.22
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "comb",
+    "disturb": "swirl",
+    "pattern": "petals",
+    "act2": null,
+    "turn_s": 6.154,
+    "disturb_at": 1.598,
+    "settle": 0.04,
+    "turns": 1.5,
+    "taken": 0,
+    "poured": 0,
+    "line": "",
+    "s_per_frame": 0.893,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "pink",
+    "disturb": "swirl",
+    "pattern": "petals",
+    "acts": "one",
+    "line": "none",
+    "opener": "none",
+    "credit": "tag",
+    "songcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.26,
+    "drums": 0.77,
+    "bass": 0.49,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_satisfy_314111.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "satisfy",
+   "seed": 314111,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "material": "lagoon",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "star",
+    "act2": null,
+    "turn_s": 3.529,
+    "disturb_at": 0.498,
+    "settle": 0.55,
+    "turns": 12.5,
+    "taken": 243765,
+    "poured": 0,
+    "seconds": 44.13,
+    "worst_at": 1.6,
+    "full_at": 40.7,
+    "hold_from": 42.13,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "will the lines line up again?",
+    "s_per_frame": 0.528
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "long",
+    "material": "lagoon",
+    "disturb": "scoop",
+    "pattern": "star",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_turing_434415.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "turing",
+   "seed": 434415,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "spots",
+    "palette": "chalk",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_sandart_215302.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "sandart",
+   "seed": 215302,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "palette": "rainbow",
+    "pitch": 64.0,
+    "drag": 69,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.157,
+    "done": 10.859,
+    "line": "one comb, four strokes, every\nstripe bent the same way",
+    "s_per_frame": 0.66,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "rainbow",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_sandart_759143.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "sandart",
+   "seed": 759143,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "palette": "pastel",
+    "pitch": 72.0,
+    "drag": 71,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.141,
+    "done": 6.8,
+    "line": "stripes in, herringbone out",
+    "s_per_frame": 0.599,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "pastel",
+    "line": "top",
+    "opener": "none",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_wash_219469.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "wash",
+   "seed": 219469,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.12,
+    "land": 13.97,
+    "rows": 10,
+    "row_s": 1.44,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "waves",
+    "colours": "terracotta",
+    "line": "3",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_rink_903224.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "rink",
+   "seed": 903224,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.98,
+    "land": 14.53,
+    "drive_px": 8613,
+    "px_s": 572,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "night",
+    "tracks": "loops",
+    "line": "2",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -8123,5 +8533,42 @@
     "3"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "alife": 1,
+   "satisfy": null,
+   "turing": null,
+   "ebru": 6,
+   "sandart": null,
+   "soapfilm": null,
+   "wash": null,
+   "rink": null
+  },
+  "subjects": {
+   "sides": 2,
+   "alife": 1,
+   "satisfy": null,
+   "turing": null,
+   "ebru": 6,
+   "sandart": null,
+   "soapfilm": 0,
+   "wash": 5,
+   "rink": 5
+  },
+  "extra": [
+   "rink",
+   "sandart",
+   "satisfy",
+   "turing",
+   "wash"
+  ],
+  "winners": [
+   "sandart",
+   "satisfy",
+   "turing"
+  ]
  }
 }

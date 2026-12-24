@@ -22213,6 +22213,147 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s03_bandworlds_638799.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "bandworlds",
+   "seed": 638799,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     60.43,
+     69.61
+    ],
+    "materials": [
+     "thread",
+     "oil",
+     "real",
+     "neon",
+     "clay",
+     "glass"
+    ],
+    "people": [
+     "b"
+    ],
+    "own_credit": true,
+    "footage": [
+     "fullride_b1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "dance",
+    "opens": "thread",
+    "pal": "0",
+    "walk": "orbit",
+    "drop": "middle",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "fullride_b1"
+   ],
+   "segments": [
+    [
+     "fullride_b1",
+     60.43,
+     69.61
+    ]
+   ],
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s07_breakdown_435328.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "breakdown",
+   "seed": 435328,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "Talk, taken down to one part.",
+    "window": [
+     142.99,
+     164.63
+    ],
+    "parts": [
+     "VOCALS",
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "project",
+    "mode": "strip",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      3.93
+     ],
+     [
+      "NO VOCALS",
+      3.93,
+      7.87
+     ],
+     [
+      "BASS + DRUMS",
+      7.87,
+      11.8
+     ],
+     [
+      "BASS",
+      11.8,
+      15.73
+     ],
+     [
+      "FULL MIX",
+      15.73,
+      21.6
+     ]
+    ],
+    "lift_db": {
+     "G1": -3.3,
+     "G2": -1.6,
+     "G3": 7.2
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "coral",
+    "look": "stage",
+    "order": "bass-drums-vocals",
+    "mode": "strip",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22517,6 +22658,34 @@
     "arcs",
     "straight"
    ]
+  },
+  "bandworlds": {
+   "take": [
+    "dance"
+   ],
+   "opens": [
+    "oil",
+    "glass",
+    "thread",
+    "clay",
+    "paper",
+    "neon",
+    "wood"
+   ],
+   "pal": [
+    "0",
+    "1",
+    "2"
+   ],
+   "walk": [
+    "sway",
+    "orbit",
+    "push"
+   ],
+   "drop": [
+    "late",
+    "middle"
+   ]
   }
  },
  "odds": {
@@ -22606,6 +22775,11 @@
    "thread": {
     "arcs": 2.0,
     "straight": 1.0
+   }
+  },
+  "bandworlds": {
+   "take": {
+    "dance": 1.0
    }
   }
  },
@@ -22909,6 +23083,64 @@
     "arcs",
     "straight"
    ]
+  },
+  "bandworlds": {
+   "take": [
+    "dance"
+   ],
+   "opens": [
+    "oil",
+    "glass",
+    "thread",
+    "clay",
+    "paper",
+    "neon",
+    "wood"
+   ],
+   "pal": [
+    "0",
+    "1",
+    "2"
+   ],
+   "walk": [
+    "sway",
+    "orbit",
+    "push"
+   ],
+   "drop": [
+    "late",
+    "middle"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "band": 8,
+   "lofi": 4,
+   "cursor": 3,
+   "cutout": null,
+   "mv": null,
+   "gags": null,
+   "rhymes": null,
+   "bandworlds": null,
+   "breakdown": null
+  },
+  "subjects": {
+   "band": 8,
+   "lofi": 4,
+   "cursor": 3,
+   "cutout": 0,
+   "mv": 0,
+   "gags": 0,
+   "rhymes": 1,
+   "bandworlds": 0,
+   "breakdown": 3
+  },
+  "extra": [
+   "bandworlds",
+   "breakdown"
+  ],
+  "winners": []
  }
 }

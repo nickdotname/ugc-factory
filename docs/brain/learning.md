@@ -79,7 +79,7 @@ Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by
 
 1. **A style's week.** A subject (`SUBJECT`) rests seven days, so a style gets as many posts in seven days as it has subjects: two scenes, two posts.
    `weekly: N` on a target in `studio/nightly.yaml` sets the number by hand (harmo, holo). Not held to it: a **winner** (its last ten counted
-   posts have a median past 800, or twice the rest of its page's and past 300), whose subjects rest three days as before, and a style with fewer than three counted posts.
+   posts have a median past 800, or twice the rest of its page's and past 300), whose subjects also rest a week (three days until 2026-12-23), and a style with fewer than three counted posts.
 2. **Whose slot it becomes.** `spread`: a freed slot goes to the page's style with the most left to show, at most one extra a style; still short, slots go
    back to the styles that gave them up, the least over first; a `weekly:` style again only when nothing else is left. The night's total never drops. Films that are made
    once (`ONCE`, `NO_REFILL`) never get an extra one. The log says `retro_arcade boss: 2 tonight, not 1`.
@@ -115,3 +115,7 @@ What the older ways of naming the song did, 2026-12-23, each post against the me
 no post past 450 views. **The daily experiments review reads it first** and gives those slots to the page's best approved format, or to an approved one not tried there
 yet (never above posts_per_day, never a page's only format, and count a rebuilt format from its rebuild). Two weeks stuck with a new line-up: say so to Dylan
 with a proposal (a different idea, or resting the page). Why: [[reviews/2026-12-23-page-health]].
+
+## A right result that looks wrong (2026-12-24)
+The vacuum race that passed 484K views in 15 hours had 34 likes on "Tf. Nearest dirt was done first": its floor looked clean for 2-3 s while one crumb was left. A close finish gets argued
+about, so **keep it close and show the proof after the end**: light up what the loser missed, never before. And draw exactly what is counted (the old track was painted a little wider than the counted one).

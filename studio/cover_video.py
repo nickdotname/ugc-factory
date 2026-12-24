@@ -45,6 +45,11 @@ PIECES = {
     'cube': ('cube', False, 8), 'glass': ('glass', False, 8), 'launch': ('launch', False, 8),
     # 2026-12-22: birth flowers, one a month, grown line by line (bloom.py). Weight 8 in its own month, else 0
     'narcissus': ('narcissus', False, 8), 'snowdrop': ('snowdrop', False, 0), 'violet': ('violet', False, 0), 'daffodil': ('daffodil', False, 0),
+    # ---- 2026-12-23: fourteen new places and events (scenery.py). Live since 2026-12-23. @ascii.terminal.dreams only.
+    'stormsea': ('stormsea', False, 8), 'waterfall': ('waterfall', False, 8), 'nightmarket': ('nightmarket', False, 8), 'whale': ('whale', False, 8), 'escalator': ('escalator', False, 8),
+    'snowglobe': ('snowglobe', False, 8), 'campfire': ('campfire', False, 8), 'merrygoround': ('merrygoround', False, 8), 'planewindow': ('planewindow', False, 8), 'balloons': ('balloons', False, 8),
+    'volcano': ('volcano', False, 8), 'coaster': ('coaster', False, 8), 'tornado': ('tornado', False, 8), 'bowling': ('bowling', False, 8),
+    # ----
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
     'nighttrain': ('nighttrain', False, 8),
     # 2026-12-21: the paintings moved from picture.py (77 x 32 letters on black: murk on a phone) to brush.py: the dot grid,

@@ -66,7 +66,7 @@ accounts:
   names: [ascii_ig]
 
 posting:
-  posts_per_day: 5 # 2026-12-21 VOLUME TEST (Dylan: "do all"): half volume for 7 days, back to 10 on 2026-12-28 unless views per post rise enough to beat the lost posts. Was 10: 2026-12-18 experiments: + 1 cover_ascii (1.87x, n=21). Was 9: 2026-12-17 experiments: + 1 cover_ascii (winning, 1.32x). Was 8: 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 5 + 2 trial reels a day (the trial lane on cover_ascii's unproven scenes)
+  posts_per_day: 5 # 2026-12-23 (late): 5 again, 14 new scenes are in. Same evening 3 until there are more scenes (13 in turn came back every 2-3 days; Dylan: "reposting the same thing way too much"). Was 5: 2026-12-21 VOLUME TEST (Dylan: "do all"): half volume for 7 days, back to 10 on 2026-12-28 unless views per post rise enough to beat the lost posts. Was 10: 2026-12-18 experiments: + 1 cover_ascii (1.87x, n=21). Was 9: 2026-12-17 experiments: + 1 cover_ascii (winning, 1.32x). Was 8: 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 5 + 2 trial reels a day (the trial lane on cover_ascii's unproven scenes)
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 10   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)

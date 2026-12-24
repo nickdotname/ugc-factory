@@ -65,7 +65,7 @@ accounts:
   names: [tinycode_ig]
 
 posting:
-  posts_per_day: 9 # 2026-12-19 experiments: the retired pick-a-side slot goes to tinycode (8 a night, winning 1.81x). 2026-12-16: + 1 bauhaus (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 5 + 2 trial reels a day (the trial lane: studio/nightly.yaml `trial:`). 5 from the 2026-12-06 review (median ~1,480, +19 followers): 3 until 12-06, 5 until docs/brain/reviews/2026-11-26
+  posts_per_day: 5 # 2026-12-23: 5 until the new programs are in (69% of ten days' posts showed a program again within a week; Dylan: "we cannot just continue to repost the same stuff"). Was 9: 2026-12-19 experiments: the retired pick-a-side slot goes to tinycode (8 a night, winning 1.81x). 2026-12-16: + 1 bauhaus (new format, Dylan saw the sample). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 2026-12-15: 5 + 2 trial reels a day (the trial lane: studio/nightly.yaml `trial:`). 5 from the 2026-12-06 review (median ~1,480, +19 followers): 3 until 12-06, 5 until docs/brain/reviews/2026-11-26
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
   max_buffer_queue: 18   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)

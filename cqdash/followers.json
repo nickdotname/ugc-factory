@@ -115,6 +115,11 @@
 "followers": 614,
 "follows": 626,
 "media": 108
+},
+"2026-12-24": {
+"followers": 612,
+"follows": 626,
+"media": 111
 }
 },
 "cinema_ig": {
@@ -237,6 +242,11 @@
 "followers": 156,
 "follows": 99,
 "media": 62
+},
+"2026-12-24": {
+"followers": 160,
+"follows": 99,
+"media": 63
 }
 },
 "close_quarters_ig": {
@@ -351,6 +361,11 @@
 "media": 51
 },
 "2026-12-23": {
+"followers": 312,
+"follows": 3,
+"media": 51
+},
+"2026-12-24": {
 "followers": 312,
 "follows": 3,
 "media": 51
@@ -725,6 +740,11 @@
 "followers": 3024,
 "follows": 4437,
 "media": 118
+},
+"2026-12-24": {
+"followers": 3025,
+"follows": 4437,
+"media": 118
 }
 },
 "earth_ig": {
@@ -842,6 +862,11 @@
 "followers": 224,
 "follows": 291,
 "media": 188
+},
+"2026-12-24": {
+"followers": 237,
+"follows": 291,
+"media": 194
 }
 },
 "eyetrick_ig": {
@@ -1086,6 +1111,11 @@
 "followers": 53,
 "follows": 23,
 "media": 53
+},
+"2026-12-24": {
+"followers": 58,
+"follows": 23,
+"media": 55
 }
 },
 "glitch_ig": {
@@ -1203,6 +1233,11 @@
 "followers": 160,
 "follows": 182,
 "media": 54
+},
+"2026-12-24": {
+"followers": 164,
+"follows": 182,
+"media": 56
 }
 },
 "her_ig": {
@@ -1315,6 +1350,11 @@
 "followers": 151,
 "follows": 52,
 "media": 63
+},
+"2026-12-24": {
+"followers": 151,
+"follows": 52,
+"media": 66
 }
 },
 "him_ig": {
@@ -1432,6 +1472,11 @@
 "followers": 69,
 "follows": 53,
 "media": 67
+},
+"2026-12-24": {
+"followers": 69,
+"follows": 53,
+"media": 70
 }
 },
 "illusions_ig": {
@@ -1549,6 +1594,11 @@
 "followers": 299,
 "follows": 256,
 "media": 140
+},
+"2026-12-24": {
+"followers": 295,
+"follows": 256,
+"media": 143
 }
 },
 "lowpoly_ig": {
@@ -1793,6 +1843,11 @@
 "followers": 274,
 "follows": 35,
 "media": 743
+},
+"2026-12-24": {
+"followers": 276,
+"follows": 35,
+"media": 744
 }
 },
 "nostalgia_ig": {
@@ -1910,6 +1965,11 @@
 "followers": 126,
 "follows": 45,
 "media": 110
+},
+"2026-12-24": {
+"followers": 127,
+"follows": 45,
+"media": 114
 }
 },
 "notes_ig": {
@@ -2159,6 +2219,11 @@
 "followers": 23,
 "follows": 9,
 "media": 58
+},
+"2026-12-24": {
+"followers": 23,
+"follows": 9,
+"media": 60
 }
 },
 "petri_ig": {
@@ -2281,6 +2346,11 @@
 "followers": 524,
 "follows": 279,
 "media": 107
+},
+"2026-12-24": {
+"followers": 541,
+"follows": 278,
+"media": 110
 }
 },
 "physics_ig": {
@@ -2398,6 +2468,11 @@
 "followers": 476,
 "follows": 625,
 "media": 129
+},
+"2026-12-24": {
+"followers": 638,
+"follows": 624,
+"media": 131
 }
 },
 "psychedelic_station_ig": {
@@ -2515,6 +2590,11 @@
 "followers": 92,
 "follows": 68,
 "media": 121
+},
+"2026-12-24": {
+"followers": 94,
+"follows": 68,
+"media": 128
 }
 },
 "races_ig": {
@@ -2759,6 +2839,11 @@
 "followers": 29,
 "follows": 28,
 "media": 73
+},
+"2026-12-24": {
+"followers": 29,
+"follows": 28,
+"media": 77
 }
 },
 "rocket_ig": {
@@ -2874,6 +2959,11 @@
 },
 "2026-12-23": {
 "followers": 62,
+"follows": 35,
+"media": 30
+},
+"2026-12-24": {
+"followers": 65,
 "follows": 35,
 "media": 30
 }
@@ -3379,6 +3469,11 @@
 "followers": 182,
 "follows": 81,
 "media": 10
+},
+"2026-12-24": {
+"followers": 184,
+"follows": 81,
+"media": 12
 }
 },
 "zoom_ig": {
@@ -3509,5 +3604,5 @@
 }
 }
 },
-"updated": "2026-12-24T01:27:17.426959Z"
+"updated": "2026-12-24T16:40:48.089368Z"
 }

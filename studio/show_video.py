@@ -22,7 +22,7 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
@@ -31,7 +31,12 @@ def shot(x, t0, t1, n):
 KEY = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
 
 
-def fill(s, n): return s.replace('{n}', format(n, ',')).replace('{m}', format(was(n), ',')) if isinstance(s, str) else s
+def facts(n): w = EP.WON.get(DAY, ('A', 2, 1)); return {'{n}': n, '{m}': was(n), '{w}': w[1], '{l}': w[2]}
+
+
+def fill(s, n):
+    for k, v in facts(n).items() if isinstance(s, str) else (): s = s.replace(k, format(v, ','))
+    return s
 
 
 def was(n): return EP.WAS.get(DAY, n - 1)
@@ -39,7 +44,8 @@ def was(n): return EP.WAS.get(DAY, n - 1)
 
 def say(s, n):
     """What the narrator reads: numbers as words."""
-    return s.replace('{n}', words_of(n)).replace('{m}', words_of(was(n)))
+    for k, v in facts(n).items(): s = s.replace(k, words_of(v))
+    return s
 
 
 def words_of(n):
@@ -82,7 +88,8 @@ def phrase_rows(W, end):
 
 def main():
     global DAY
-    song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
+    song_dir, day, out = sys.argv[1], int(sys.argv[2].rstrip('AB')), os.path.abspath(sys.argv[3]); side = sys.argv[2][-1]; ep = EP.BOTH[day][side] if side in 'AB' else EP.E.get(day) or sys.exit('day %d: the vote is not in WON yet (studio/show/episodes.py); stills: %dA or %dB' % (day, day, day)); n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
+    if side in 'AB' and '--frames' not in sys.argv and '--script' not in sys.argv: sys.exit('only the day the vote chose is rendered: set WON[%d]' % day)
     if '--script' in sys.argv: json.dump([[say(l, n) for l, _ in para] for para in ep if para[0] != 'song'], open(out, 'w'), indent=1); print(out); return
     V = {tuple(v['lines']): v for v in json.load(open(os.path.join(vdir, 'read.json')))}
     M = {m['id']: m for m in json.load(open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8'))['moments']}; tmp = tempfile.mkdtemp(prefix='show-')

@@ -1168,5 +1168,18 @@
     "none"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "rocket": null
+  },
+  "subjects": {
+   "rocket": 0
+  },
+  "extra": [
+   "rocket"
+  ],
+  "winners": []
  }
 }

@@ -24384,6 +24384,207 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s01_sides_479437.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "sides",
+   "seed": 479437,
+   "window": [
+    18.63,
+    24.78
+   ],
+   "plan": {
+    "caption": "Suspended: pick a side.",
+    "window": [
+     107.74,
+     132.36
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      46
+     ],
+     [
+      "left",
+      46,
+      185
+     ],
+     [
+      "right",
+      185,
+      323
+     ],
+     [
+      "swap2",
+      323,
+      415
+     ],
+     [
+      "swap1",
+      415,
+      462
+     ],
+     [
+      "count",
+      462,
+      508
+     ],
+     [
+      "all",
+      508,
+      738
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.5,
+     "bass": 9.5
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "tape",
+    "palette": "avocado",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.86,
+    "bass": 0.38,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s02_songcity_726547.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "songcity",
+   "seed": 726547,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 117.821,
+    "t1": 139.64,
+    "tracks": 38,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 9
+     },
+     {
+      "q": "BASS",
+      "bar": 4,
+      "n": 5
+     }
+    ],
+    "allbar": 7,
+    "bar": 2.18183,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "night",
+    "lap": "right",
+    "ask": "wait",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_breakdown_625263.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 625263,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "Silver and Gold, the voice over each part.",
+    "window": [
+     77.52,
+     99.33
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "swap",
+    "sections": [
+     [
+      "VOCALS + DRUMS",
+      0.0,
+      6.5
+     ],
+     [
+      "VOCALS + BASS",
+      6.5,
+      13.07
+     ],
+     [
+      "FULL MIX",
+      13.07,
+      21.8
+     ]
+    ],
+    "lift_db": {
+     "G0": 3.2,
+     "G1": -2.0
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "sodium",
+    "look": "foamroom",
+    "order": "drums-bass-vocals",
+    "mode": "swap",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -24567,6 +24768,22 @@
     "solo",
     "swap"
    ]
+  },
+  "songcity": {
+   "sky": [
+    "night",
+    "gold",
+    "snow"
+   ],
+   "lap": [
+    "left",
+    "right"
+   ],
+   "ask": [
+    "track",
+    "song",
+    "wait"
+   ]
   }
  },
  "odds": {
@@ -24678,9 +24895,9 @@
     "sprouts"
    ],
    "palette": [
-    "lamp",
-    "rose",
-    "violet"
+    "avocado",
+    "disco",
+    "harvest"
    ],
    "egg": [
     "right",
@@ -24736,6 +24953,45 @@
     "solo",
     "swap"
    ]
+  },
+  "songcity": {
+   "sky": [
+    "night",
+    "gold",
+    "snow"
+   ],
+   "lap": [
+    "left",
+    "right"
+   ],
+   "ask": [
+    "track",
+    "song",
+    "wait"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "producer": null,
+   "sides": 2,
+   "songcity": null,
+   "breakdown": null,
+   "mv": null
+  },
+  "subjects": {
+   "producer": 0,
+   "sides": 2,
+   "songcity": 0,
+   "breakdown": 3,
+   "mv": 0
+  },
+  "extra": [
+   "breakdown",
+   "sides",
+   "songcity"
+  ],
+  "winners": []
  }
 }
