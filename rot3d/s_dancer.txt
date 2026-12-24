@@ -1,3 +1,3 @@
-blender: total 155 s for 4
+blender: total 199 s for 4
 sheet out/s_dancer.png {'toy': 'dancer', 'way': 'right', 'place': 'dresser'} n 472 land 236 {'truth': 'right', 'turn_beats': 8, 'caption': 'the same shadow for both ways', 'lift': 0.7}
-wall 191s cores 4 Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+wall 244s cores 4 Model name:                              AMD EPYC 7763 64-Core Processor
