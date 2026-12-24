@@ -2965,7 +2965,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-156d2497-4e37-4955-a553-6c9c12b4dae0": {
       "post_id": "igo-156d2497-4e37-4955-a553-6c9c12b4dae0",
@@ -2975,7 +2975,76 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 9.0,
+          "value": 10.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 8.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.316,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.3088,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 75.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "nyc_ig",
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
+    },
+    "igo-20606c19-eada-4a64-8eec-1028b81dabd7": {
+      "post_id": "igo-20606c19-eada-4a64-8eec-1028b81dabd7",
+      "service": "instagram",
+      "sent_at": "2026-12-16T23:16:48.265271Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 11.0,
           "unit": "count"
         },
         {
@@ -2987,75 +3056,6 @@
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "comments",
-          "name": "Comments",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "shares",
-          "name": "Shares",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "saves",
-          "name": "Saves",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "averageTimeWatched",
-          "name": "Avg. Watch Time (sec)",
-          "value": 2.295,
-          "unit": "count"
-        },
-        {
-          "type": "totalTimeWatched",
-          "name": "Watch Time (min)",
-          "value": 0.2678166666666667,
-          "unit": "count"
-        },
-        {
-          "type": "skipRate",
-          "name": "Skip Rate (%)",
-          "value": 71.4,
-          "unit": "count"
-        },
-        {
-          "type": "reposts",
-          "name": "Reposts",
-          "value": 0.0,
-          "unit": "count"
-        }
-      ],
-      "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
-    },
-    "igo-20606c19-eada-4a64-8eec-1028b81dabd7": {
-      "post_id": "igo-20606c19-eada-4a64-8eec-1028b81dabd7",
-      "service": "instagram",
-      "sent_at": "2026-12-16T23:16:48.265271Z",
-      "metrics": [
-        {
-          "type": "views",
-          "name": "Views",
-          "value": 10.0,
-          "unit": "count"
-        },
-        {
-          "type": "reach",
-          "name": "Reach",
-          "value": 6.0,
-          "unit": "count"
-        },
-        {
-          "type": "reactions",
-          "name": "Reactions",
           "value": 0.0,
           "unit": "count"
         },
@@ -3080,19 +3080,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.168,
+          "value": 4.017,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 0.48636666666666667,
+          "value": 0.5357000000000001,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 85.7,
+          "value": 87.5,
           "unit": "count"
         },
         {
@@ -3103,7 +3103,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-6ef3c847-87d6-444a-8f08-937600683ced": {
       "post_id": "igo-6ef3c847-87d6-444a-8f08-937600683ced",
@@ -3172,7 +3172,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-2fa094a4-1156-4fdf-8dec-e404a91beb32": {
       "post_id": "igo-2fa094a4-1156-4fdf-8dec-e404a91beb32",
@@ -3182,7 +3182,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 103.0,
+          "value": 104.0,
           "unit": "count"
         },
         {
@@ -3230,7 +3230,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 49.4,
+          "value": 48.9,
           "unit": "count"
         },
         {
@@ -3241,7 +3241,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-cc1d082b-036d-468a-8e91-b59390933737": {
       "post_id": "igo-cc1d082b-036d-468a-8e91-b59390933737",
@@ -3251,7 +3251,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 7.0,
+          "value": 8.0,
           "unit": "count"
         },
         {
@@ -3299,7 +3299,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 75.0,
+          "value": 60.0,
           "unit": "count"
         },
         {
@@ -3310,7 +3310,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-7775eb4b-ff45-41ca-a901-13479f03cce1": {
       "post_id": "igo-7775eb4b-ff45-41ca-a901-13479f03cce1",
@@ -3379,7 +3379,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-a87f0286-f78a-4333-b0a8-92e422eeb193": {
       "post_id": "igo-a87f0286-f78a-4333-b0a8-92e422eeb193",
@@ -3389,7 +3389,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 3.0,
+          "value": 4.0,
           "unit": "count"
         },
         {
@@ -3437,7 +3437,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 50.0,
+          "value": 33.3,
           "unit": "count"
         },
         {
@@ -3448,7 +3448,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-eed8d6d2-521c-45cc-932f-0955f6f7042b": {
       "post_id": "igo-eed8d6d2-521c-45cc-932f-0955f6f7042b",
@@ -3458,13 +3458,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 25.0,
+          "value": 27.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 17.0,
+          "value": 18.0,
           "unit": "count"
         },
         {
@@ -3494,19 +3494,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.492,
+          "value": 3.685,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1.0477166666666666,
+          "value": 1.1671,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 66.7,
+          "value": 68.4,
           "unit": "count"
         },
         {
@@ -3517,7 +3517,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-460da40a-dd02-4fcb-8601-4509d63b4f0b": {
       "post_id": "igo-460da40a-dd02-4fcb-8601-4509d63b4f0b",
@@ -3527,7 +3527,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 3.0,
+          "value": 4.0,
           "unit": "count"
         },
         {
@@ -3575,7 +3575,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 33.3,
+          "value": 25.0,
           "unit": "count"
         },
         {
@@ -3586,7 +3586,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-19126be0-3f65-4817-ad8d-64c86bde529e": {
       "post_id": "igo-19126be0-3f65-4817-ad8d-64c86bde529e",
@@ -3596,7 +3596,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2.0,
+          "value": 3.0,
           "unit": "count"
         },
         {
@@ -3644,7 +3644,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 50.0,
+          "value": 33.3,
           "unit": "count"
         },
         {
@@ -3655,7 +3655,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-368c3dd0-ac61-4f58-9f9a-eb462003a10b": {
       "post_id": "igo-368c3dd0-ac61-4f58-9f9a-eb462003a10b",
@@ -3665,13 +3665,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 72.0,
+          "value": 73.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 59.0,
+          "value": 60.0,
           "unit": "count"
         },
         {
@@ -3713,7 +3713,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 60.0,
+          "value": 60.7,
           "unit": "count"
         },
         {
@@ -3724,7 +3724,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-5c44866e-04ac-4d57-8aff-f4bc7b3d85f6": {
       "post_id": "igo-5c44866e-04ac-4d57-8aff-f4bc7b3d85f6",
@@ -3734,7 +3734,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 10.0,
+          "value": 11.0,
           "unit": "count"
         },
         {
@@ -3782,7 +3782,7 @@
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 44.4,
+          "value": 40.0,
           "unit": "count"
         },
         {
@@ -3793,219 +3793,12 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
     "igo-25a9f943-0be9-4917-896b-8b80f80047c5": {
       "post_id": "igo-25a9f943-0be9-4917-896b-8b80f80047c5",
       "service": "instagram",
       "sent_at": "2026-12-22T17:46:29.918591Z",
-      "metrics": [
-        {
-          "type": "views",
-          "name": "Views",
-          "value": 3.0,
-          "unit": "count"
-        },
-        {
-          "type": "reach",
-          "name": "Reach",
-          "value": 2.0,
-          "unit": "count"
-        },
-        {
-          "type": "reactions",
-          "name": "Reactions",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "comments",
-          "name": "Comments",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "shares",
-          "name": "Shares",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "saves",
-          "name": "Saves",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "averageTimeWatched",
-          "name": "Avg. Watch Time (sec)",
-          "value": 3.176,
-          "unit": "count"
-        },
-        {
-          "type": "totalTimeWatched",
-          "name": "Watch Time (min)",
-          "value": 0.10588333333333334,
-          "unit": "count"
-        },
-        {
-          "type": "skipRate",
-          "name": "Skip Rate (%)",
-          "value": 100.0,
-          "unit": "count"
-        },
-        {
-          "type": "reposts",
-          "name": "Reposts",
-          "value": 0.0,
-          "unit": "count"
-        }
-      ],
-      "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
-    },
-    "igo-d9614a4b-52bf-482c-bd98-840c35e032c2": {
-      "post_id": "igo-d9614a4b-52bf-482c-bd98-840c35e032c2",
-      "service": "instagram",
-      "sent_at": "2026-12-22T21:26:22.890926Z",
-      "metrics": [
-        {
-          "type": "views",
-          "name": "Views",
-          "value": 19.0,
-          "unit": "count"
-        },
-        {
-          "type": "reach",
-          "name": "Reach",
-          "value": 15.0,
-          "unit": "count"
-        },
-        {
-          "type": "reactions",
-          "name": "Reactions",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "comments",
-          "name": "Comments",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "shares",
-          "name": "Shares",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "saves",
-          "name": "Saves",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "averageTimeWatched",
-          "name": "Avg. Watch Time (sec)",
-          "value": 4.745,
-          "unit": "count"
-        },
-        {
-          "type": "totalTimeWatched",
-          "name": "Watch Time (min)",
-          "value": 1.18625,
-          "unit": "count"
-        },
-        {
-          "type": "skipRate",
-          "name": "Skip Rate (%)",
-          "value": 73.3,
-          "unit": "count"
-        },
-        {
-          "type": "reposts",
-          "name": "Reposts",
-          "value": 0.0,
-          "unit": "count"
-        }
-      ],
-      "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
-    },
-    "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7": {
-      "post_id": "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7",
-      "service": "instagram",
-      "sent_at": "2026-12-23T01:06:31.298738Z",
-      "metrics": [
-        {
-          "type": "views",
-          "name": "Views",
-          "value": 14.0,
-          "unit": "count"
-        },
-        {
-          "type": "reach",
-          "name": "Reach",
-          "value": 8.0,
-          "unit": "count"
-        },
-        {
-          "type": "reactions",
-          "name": "Reactions",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "comments",
-          "name": "Comments",
-          "value": 1.0,
-          "unit": "count"
-        },
-        {
-          "type": "shares",
-          "name": "Shares",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "saves",
-          "name": "Saves",
-          "value": 0.0,
-          "unit": "count"
-        },
-        {
-          "type": "averageTimeWatched",
-          "name": "Avg. Watch Time (sec)",
-          "value": 4.437,
-          "unit": "count"
-        },
-        {
-          "type": "totalTimeWatched",
-          "name": "Watch Time (min)",
-          "value": 0.5916833333333333,
-          "unit": "count"
-        },
-        {
-          "type": "skipRate",
-          "name": "Skip Rate (%)",
-          "value": 75.0,
-          "unit": "count"
-        },
-        {
-          "type": "reposts",
-          "name": "Reposts",
-          "value": 0.0,
-          "unit": "count"
-        }
-      ],
-      "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
-    },
-    "igo-42aaaa79-775e-4c8a-85f2-fe774b813f70": {
-      "post_id": "igo-42aaaa79-775e-4c8a-85f2-fe774b813f70",
-      "service": "instagram",
-      "sent_at": "2026-12-23T17:46:30.696768Z",
       "metrics": [
         {
           "type": "views",
@@ -4016,13 +3809,13 @@
         {
           "type": "reach",
           "name": "Reach",
-          "value": 4.0,
+          "value": 3.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 2.0,
+          "value": 1.0,
           "unit": "count"
         },
         {
@@ -4046,13 +3839,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.786,
+          "value": 2.493,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 0.18578333333333336,
+          "value": 0.12468333333333334,
           "unit": "count"
         },
         {
@@ -4069,17 +3862,86 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     },
-    "igo-6a3d0941-55a1-47c8-ae46-17dc425bbbf0": {
-      "post_id": "igo-6a3d0941-55a1-47c8-ae46-17dc425bbbf0",
+    "igo-d9614a4b-52bf-482c-bd98-840c35e032c2": {
+      "post_id": "igo-d9614a4b-52bf-482c-bd98-840c35e032c2",
       "service": "instagram",
-      "sent_at": "2026-12-23T23:16:27.480073Z",
+      "sent_at": "2026-12-22T21:26:22.890926Z",
       "metrics": [
         {
           "type": "views",
           "name": "Views",
-          "value": 10.0,
+          "value": 21.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 16.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 4.502,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 1.2007666666666668,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 75.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "nyc_ig",
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
+    },
+    "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7": {
+      "post_id": "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7",
+      "service": "instagram",
+      "sent_at": "2026-12-23T01:06:31.298738Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 16.0,
           "unit": "count"
         },
         {
@@ -4115,19 +3977,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.799,
+          "value": 3.948,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 0.4199,
+          "value": 0.65805,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 55.6,
+          "value": 60.0,
           "unit": "count"
         },
         {
@@ -4138,7 +4000,214 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T15:52:28.103674Z"
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
+    },
+    "igo-42aaaa79-775e-4c8a-85f2-fe774b813f70": {
+      "post_id": "igo-42aaaa79-775e-4c8a-85f2-fe774b813f70",
+      "service": "instagram",
+      "sent_at": "2026-12-23T17:46:30.696768Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 9.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 7.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 2.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.017,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.23536666666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 85.7,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "nyc_ig",
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
+    },
+    "igo-6a3d0941-55a1-47c8-ae46-17dc425bbbf0": {
+      "post_id": "igo-6a3d0941-55a1-47c8-ae46-17dc425bbbf0",
+      "service": "instagram",
+      "sent_at": "2026-12-23T23:16:27.480073Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 16.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 12.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 2.709,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 0.54195,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 50.0,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "nyc_ig",
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
+    },
+    "igo-760d4124-b31d-4156-98eb-7c3acb374d66": {
+      "post_id": "igo-760d4124-b31d-4156-98eb-7c3acb374d66",
+      "service": "instagram",
+      "sent_at": "2026-12-24T17:47:11.135155Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 192.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 122.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 7.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 18.457,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 37.22346666666667,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 29.1,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 1.0,
+          "unit": "count"
+        }
+      ],
+      "account": "nyc_ig",
+      "fetched_at": "2026-12-24T18:53:41.235212Z"
     }
   }
 }
