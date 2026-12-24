@@ -23,7 +23,7 @@ def test_the_one_setting_turns_it_off():
 def test_only_the_listed_pages_and_styles_with_a_place():
     assert S.env(LIVE, 'petri_dish', 'satisfy')['CQ_SONGCARD_SHARE']
     assert S.env(LIVE, 'stare_lab', 'hue') == {} and S.env(LIVE, 'notes_her', 'notes_her') == {}
-    for style in ('ghost', 'lift', 'spinodd', 'tests8', 'kickgame', 'timing'):      # an answer or a game is still up at the end
+    for style in ('ghost', 'lift', 'spinodd', 'tests8', 'kickgame', 'timing', 'bodybeat'):      # an answer or a game is still up at the end
         assert S.env(LIVE, 'illusions', style) == {} and S.pick({'CQ_SONGCARD_SHARE': '1'}, style, 1) is None
     made = {(t['campaign'], t['style']) for t in CFG['targets']}
     for camp in CFG['songcard']['campaigns']: assert any((camp, s) in made for s in S.SPOTS), camp

@@ -116,7 +116,7 @@ def title(c, s, x, y, sc, top=(255, 255, 255), bottom=None, align='c', ink=INK, 
     H, W = h + 2 * o + 2, w + 2 * o + 2
     big = np.zeros((H, W), bool); big[o:o + h, o:o + w] = m
     out = cv2.dilate(big.astype(np.uint8), np.ones((2 * o + 1, 2 * o + 1), np.uint8)).astype(bool)
-    shadow = roll(out, o, 0) | out
+    shadow = out.copy(); shadow[o:] |= out[:-o]            # not rolled: at sc 6 and up it came out again on top as a thin line
     X0, Y0 = x - o, y - o
     def put(mask, col):
         ys, xs = np.nonzero(mask); ys = ys + Y0; xs = xs + X0

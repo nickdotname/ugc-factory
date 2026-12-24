@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24 (a "to the beat" reel Dylan sent): **bodybeat**, a rhythm game you play with your cheeks, eyes, eyebrows or toes, for @8bit.tests (`studio/bodybeat_video.py`). Paused until he has seen the samples; posts a day unchanged. Notes are timed from attacks in the finished mix, not from the stems.
 - 2026-12-24 (484K views in 15 hours on @algorithm.races, Dylan: "Yeah sure" to more): **the clean-up races**. `vacuum` twice a day (`mazerun`'s slot; posts a day still 9) with six messier homes (kids, party, pets, salon, workshop, flour), a sixth plan ("dirtiest first") and an ending that shows what each loser missed. New, **paused until Dylan has seen the samples**: `mower` (stripes) and `plow` (snow). 24 places, every race listed in `studio/cleanraces.json`. [[styles]], [[learning]]
 - 2026-12-24 (09:24, Dylan: yes to moving them): **the lyric films (`gags`, `lyricmat`) go out on @psychedelic.station**, one a day, regular posts, in one of `harmo`'s two slots (still 10 a day). @zoom.into.art, where the first one did not do well and no post has passed 200 views, goes back to painting games (artplay 2). Tonight's knitted film (19:30 ET) moved with them.
 - 2026-12-23: **the arcade show, episode 1** (`quest`, retro.vibes.arcade; Dylan: "make the new retro arcade one"): a sample, `live: false`, in no nightly target. Two guys stuck in a 1998 game, songs as cheat codes, told by its help line. Workflow `quest`. [[styles]]

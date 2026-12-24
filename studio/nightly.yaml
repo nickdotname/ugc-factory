@@ -479,6 +479,13 @@ targets:
     experiment: true
     per_night: 1
     join: 30
+  - campaign: pixel_tests     # studio/bodybeat_video.py (2026-12-24, after a reel Dylan sent): a rhythm game played with your cheeks, eyes,
+    style: bodybeat            # eyebrows or toes. Paused until Dylan has seen the samples; when live it takes one of tests8's two
+    paused: true               # slots (per_night there 2 -> 1, and config.yaml's style_quota); posts_per_day stays 8.
+    experiment: true
+    dice: {body: {cheeks: 3, eyes: 2, brows: 2, toes: 1}}
+    per_night: 1
+    join: 16
   - campaign: pixel_tests     # studio/timing_video.py: three sound-led tests after the kick game (keep the beat, who stops playing, pause on the snare).
     style: timing              # Paused until Dylan has seen the samples; when live, two of tests8's four slots; stays 7.
     experiment: true

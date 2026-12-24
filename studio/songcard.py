@@ -48,7 +48,7 @@ SPOTS = {
     'bauhaus':  FOOT,
 }
 # No place, on purpose: ghost (the last hidden word IS the song's title), lift (its closing line is the reveal), spinodd (six seconds, toys
-# everywhere), kickgame, tests8 and timing (still being played, or answered, at the end), freeze (not looked at yet).
+# everywhere), kickgame, tests8, timing and bodybeat (still being played, or answered, at the end), freeze (not looked at yet).
 
 LEFT = {'tinycode': 36}                                                         # its text starts at the left edge
 # A title on a plain ground, wider than the card: the rows (y) that fade into the ground's own colour while the card is up.

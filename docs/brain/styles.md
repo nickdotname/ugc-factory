@@ -1300,6 +1300,16 @@ piece is allowed (coast wiggles). Knobs: host (subject), inks.
 **blackout** (the song and lights go out for 1, 2, 3 bars; keep tapping), **band** (one of four stems drops out on a downbeat, its
 robot goes on miming; three rounds; needs three audible stems), **catch** (a thief at a window only on real snares, 4 / 3
 / 2 frames, a cat on the kicks from level 3). Ends on a question, never an answer. Its sound is its own (OWN_SOUND).
+## bodybeat (8bit.tests, 2026-12-24, paused)
+`studio/bodybeat_video.py`, after a reel Dylan sent: a rhythm game played with a part of your own body. Knob `body` (SUBJECT), in order of how
+funny and doable: **cheeks** (a peach whose cheeks each have a face, an orchard), **eyes** (a frog, flies), **brows** (a circus strongman), **toes**
+(torn socks at the end of a bed). Left lane = your own left (faces as in a mirror). Four levels in about 20 s: turn about, doubles, both and
+off-beats, then SORRY (every attack there is, sixteenths, 5-8 notes a second); one bar of rest that loops into frame 0.
+- **Timing**: stems say which hits there are, `mix_attacks` says when, from the finished mix (a stem's attack can be 20-40 ms off). A hit with a
+  rival attack within 47 ms is left out: nobody could say which one is the beat. Picture against sound in the finished file: about 8.5 ms at the
+  median, 17 at most, which is half a frame at 30 fps. The sound is cut to the sample with soundfile: an ffmpeg seek in the .ogg was 10 ms off.
+- Four songs have a stretch clear enough (`BODYBEAT` in nightly.py): Talk, Hair of the Dog, Full Ride, Suspended. The rest exit 3.
+- A new part = a `body_<name>(canvas, l, r)`, a row in `BODIES` and a branch in `Stage`. Captions: `campaigns/pixel_tests/captions/bodybeat.txt`.
 ## detail (zoom.into.art, paused, 2026-12-21)
 `studio/detail_video.py`, words and coordinates in `studio/detail/works.json` (each work with the page its facts were checked on). A famous painting fills frame 0 under a claim ("there is a skull hidden in this painting"); the camera flies to 3-4 stops, landing on bar lines, one line each; then the whole work with artist, date and museum; loops. ~14-17 s. Why not `zoom`: its spots are picked by computer (a face, the busiest patch), so the hook promised something that was not there. The Ambassadors has a `turn: skull`: an affine squeeze along the smear's own axis (6.4 to 1), animated. Pictures: public-domain files from Wikimedia Commons, up to 8,000 px, put in the art-library release as `detail_<key>.jpg` by the art job (`python studio/art.py details`), which must run once before the target is un-paused. To add a painting: a row in works.json; say only what the source says; look at the crop of every stop. Knob: work.
 ## flight (zoom.into.art, paused, 2026-12-21)
