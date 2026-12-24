@@ -24,8 +24,9 @@ def chord(y):
 
 
 def tones(n, pcs):
-    e = edges(n); mid = np.sqrt(e[1:] * e[:-1]); mid[0] = max(mid[0], 330.) ; notes = np.array([440 * 2 ** ((m - 69) / 12) for m in range(48, 116) if m % 12 in pcs]); out = []       # the lowest is kept where a phone still plays it
-    for m in mid: q = [f for f in notes if f not in out]; out.append(min(q, key=lambda f: abs(math.log(f / m))))
+    e = edges(n); mid = np.sqrt(e[1:] * e[:-1]); mid[0] = max(mid[0], 330.) ; notes = np.array([440 * 2 ** ((m - 69) / 12) for m in range(48, 121) if m % 12 in pcs]); out = []       # the lowest is kept where a phone still plays it
+    for m in mid:                                                                             # always upwards; where the chord has no note left in a band, its own middle
+        q = [f for f in notes if not out or f > out[-1] * 1.01]; f = min(q, key=lambda f: abs(math.log(f / m))) if q else m; out.append(f if abs(math.log(f / m)) < .35 or len(out) == 0 else max(m, out[-1] * 1.06))
     return np.array(out)
 
 
@@ -34,6 +35,6 @@ def bands(v, n, smooth=32.):
     e = edges(n); lp = sg.butter(2, smooth, fs=SR, output='sos'); return np.stack([np.maximum(0, sg.sosfiltfilt(lp, np.abs(sg.sosfiltfilt(sg.butter(4, [a, b], 'band', fs=SR, output='sos'), v)))) for a, b in zip(e[:-1], e[1:])])
 
 
-def garble(v, n, pcs, smooth=32.):
-    """v (mono) -> (the whistles, the bands' levels, the tones in Hz)."""
-    E = bands(v, n, smooth); f = tones(n, pcs); t = np.arange(len(v)) / SR; tilt = np.sqrt(edges(n)[1:] / edges(n)[1]) ** .35; y = sum(g * e * np.sin(2 * np.pi * q * t + k * 2.4) for k, (g, e, q) in enumerate(zip(tilt, E, f))); return y, E, f
+def garble(v, n, pcs, smooth=32., hiss=0):
+    """v (mono) -> (the whistles, the bands' levels, the tones in Hz). hiss: how many of the top bands are noise, for the s and the t."""
+    E = bands(v, n, smooth); f = tones(n, pcs); t = np.arange(len(v)) / SR; tilt = np.sqrt(edges(n)[1:] / edges(n)[1]) ** .35; rng = np.random.default_rng(3); ed = edges(n); car = [np.sin(2 * np.pi * q * t + k * 2.4) if k < n - hiss else 1.6 * SND.band(rng.normal(0, 1, len(v)), 'band', [ed[k], ed[k + 1]]) / math.sqrt((ed[k + 1] - ed[k]) / (SR / 2)) * .7 for k, q in enumerate(f)]; y = sum(g * e * c for g, e, c in zip(tilt, E, car)); return y, E, f
