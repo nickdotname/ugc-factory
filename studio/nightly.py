@@ -82,6 +82,7 @@ NEEDS_PROJECT = {'physics', 'songcity'}
 SHOWS_FOOTAGE = {'nyclight', 'unmosh', 'touch', 'glitch', 'cinema', 'nyc', 'toon', 'zoom', 'artplay', 'rocket', 'retro', 'lofi', 'bandworlds', 'mv', 'spot', 'years', 'nycfeel', 'detail', 'flight'}   # styles whose hits come from the song's Ableton project (project_hits.json)
 VISUAL['collage'] = 'collage_video.py'
 NO_SURROUND = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind'}      # the drums and the bass never play through a stretch long enough (studio/surround_video.py exits 3)
+LOOSE_GRID = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind', 'silver-and-gold'}      # drums a median 14 ms or more off the beat grid (measured 2026-12-24): nothing that must land on the grid itself (studio/missed_video.py)
 NO_CROWD = {'epilogue-dismissal', 'passage-waiting', 'recess-rewind', 'notta-problem', 'subway-maintenance'}      # no 48-beat stretch any of the crowd games fits (studio/crowd_video.py exits 3)
 STORY = {'townlaw', 'lowpoly', 'blox'}   # a premise, 3-5 steps and a payoff need 10-20 s: never the 6-9 s loop (2026-12-01: 2 of 4 posted stories were cut before their payoff)
 WHOLE = {'townlaw', 'drops', 'paper', 'seek', 'unsent_her', 'unsent_him', 'unsent_date', 'unsent_college', 'edit_her', 'edit_him', 'edit_date', 'edit_college', 'bytes', 'under', 'people', 'corner', 'claw', 'nycdata', 'slice', 'penletter', 'bytes', 'places', 'crowd', 'surround', 'drain', 'sign_her', 'sign_him', 'sign_date', 'sign_college', 'nyclight', 'unmosh', 'sinksort', 'downhill', 'dominoes', 'fits', 'timing', 'marblerace', 'mazerun', 'touch', 'spirit', 'holo', 'kickgame', 'triptake', 'memorytake', 'arcadetake', 'mind', 'fight', 'lyricworld', 'onetake', 'blox', 'memory', 'postcard', 'sandart', 'soapfilm', 'math', 'race', 'race2', 'tests8', 'stare', 'ebru', 'measure', 'hue', 'angle', 'depth', 'turing', 'planet', 'escalate', 'nycfeel', 'breakdown', 'ghost', 'still', 'lift', 'oddone', 'reveal', 'defrag', 'harmo', 'track', 'morph', 'brick', 'duel', 'hose', 'spot', 'years', 'listen', 'familiar', 'cs', 'arcade3d', 'nycroute', 'tripintro', 'feel', 'bassspot', 'tubes', 'detail', 'math3d', 'pentip', 'portrait', 'bandtake', 'receipt', 'skit', 'cane', 'hollow', 'spinodd', 'boss', 'onenight', 'flight'}   # styles choreographed to a fixed number of beats: never cut shorter
@@ -189,6 +190,7 @@ VISUAL['wash'] = 'wash_video.py'   # digital.petri.dish (2026-12-22, paused targ
 VISUAL['rink'] = 'rink_video.py'   # digital.petri.dish (2026-12-22, paused target until Dylan has seen the sample): an ice resurfacer closes a skated-up rink, one lap in at a time
 VISUAL['turbine'] = 'turbine_video.py'   # rotation.illusions (2026-12-22, paused target until Dylan has seen the sample): a wind turbine in silhouette: facing you, or facing away
 VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused target until Dylan has seen the sample): four robot vacuums, one messy room, first to 100%
+VISUAL['league'] = 'league_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen day 1): Vacuum League, the same four vacuums, a table, a final (studio/vacuumleague.py)
 VISUAL['mower'] = 'mower_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a long lawn, stripes left behind
 VISUAL['plow'] = 'plow_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a snowed-in lot or a street grid
 VISUAL['smash'] = 'smash_video.py'   # physics.bounce.lab (2026-12-22, paused target until Dylan has seen the sample): a ball breaks one glass floor on every hit, down to a gold one
@@ -288,6 +290,7 @@ VISUAL['downhill'] = 'downhill_video.py'      # algorithm.races (2026-12-21, pau
 VISUAL['dominoes'] = 'dominoes_video.py'      # physics.bounce.lab (2026-12-21, paused): 2,000 dominoes to zero, a loop let go on every hit
 VISUAL['fits'] = 'fits_video.py'              # earth.data.live (2026-12-21, paused): what fits inside Africa, countries flown over the globe at true size
 VISUAL['timing'] = 'timing_video.py'          # 8bit.tests (2026-12-21, paused): keep the beat / who stops playing / pause on the snare
+VISUAL['missed'] = 'missed_video.py'          # 8bit.tests (2026-12-24, paused until Dylan has seen the sample): a shell game on the beat, and the sofa (duck, chicken, canoe) you did not see; the replay shows it
 VISUAL['marblerace'] = 'marblerace_video.py'  # physics.bounce.lab (2026-12-21, paused target until Dylan has seen the sample): six marbles down a course whose spinners and bumpers run on the beat
 VISUAL['holo'] = 'holo_video.py'      # psychedelic.station (live 2026-12-20): an iridescent ornate figure, worlds dissolving behind it on the bars (studio/animkit/skills/sims/holo.html)
 
@@ -397,7 +400,7 @@ def style_menu(rec, style):
     return menu, odds
 
 
-ONCE = {'insides', 'held'}      # made for one song, once a story: never asked for an extra one
+ONCE = {'insides', 'held', 'league'}      # made for one song, once a story: never asked for an extra one
 
 
 def tonight_counts(targets, rec, history, posts, learned, today):
@@ -952,7 +955,7 @@ OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='nig
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
-CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= set(CLEAN); OWN_CREDIT |= set(CLEAN); SUBJECT.update(mower='room', plow='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
+CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= {*CLEAN, 'league'}; OWN_CREDIT |= {*CLEAN, 'league'}; SUBJECT.update(mower='room', plow='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
 WHOLE |= {'inside'}; OWN_CREDIT |= {'inside'}; SUBJECT.update(inside='route')      # 2026-12-23, nostalgia.hub.vhs: every way through is on a beat, its last frame is its first (studio/inside_video.py)
@@ -963,6 +966,7 @@ WHOLE |= {'songcity'}; OWN_CREDIT |= {'songcity'}; OWN_SOUND |= {'songcity'}; SU
 WHOLE |= {'freeze'}; OWN_CREDIT |= {'freeze'}; SUBJECT.update(freeze='form')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      # 2026-12-23, planned in whole beats to the song's drop (studio/spheres/drop.py)
 WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first
+WHOLE |= {'missed'}; OWN_CREDIT |= {'missed'}; OWN_SOUND |= {'missed'}; SUBJECT.update(missed='act')      # 2026-12-24, 8bit.tests: whole bars; its drums version makes its own sound
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
@@ -1247,6 +1251,12 @@ def run_target(t):
     if (PLANNED.get(camp) or {}).get('allowed'): rec['variety'] = dict(date=today, allowed=PLANNED[camp]['allowed'], subjects=PLANNED[camp]['subjects'], extra=PLANNED[camp]['extra'], winners=PLANNED[camp]['winners'])      # booking spreads the day's slots by the same numbers (src/cli.py _varied_quota)
     if 'archive' in rec and not rec.get('since'):         # the libraries were started afresh: posts queued from now on are from the new ones
         rec['since'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    league = None
+    if style == 'league' and not PROOF:                    # one race at a time: the next is not made before the last was posted (studio/vacuumleague.py)
+        import vacuumleague as _vl
+        league = _vl.coming(_vl.sync(REPO, camp, rec.get('nightly', [])))
+        if league is None: print('   league: the last race is not posted yet, so no new one tonight', flush=True); return
+        t = dict(t, per_night=1)
     made = [v for c in rec.get('clips', {}).values() if isinstance(c, dict) for v in c.values() if isinstance(v, dict) and 'seed' in v] + rec.get('nightly', [])
     seeds = {m['seed'] for m in made}; uses = {}
     for m in made: uses[(m.get('song'), m.get('section'))] = uses.get((m.get('song'), m.get('section')), 0) + 1
@@ -1261,6 +1271,7 @@ def run_target(t):
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         if style == 'crowd' and slug in NO_CROWD: continue
+        if style == 'missed' and slug in LOOSE_GRID: continue
         if style == 'surround' and slug in NO_SURROUND: continue
         gags = _paper.gag_stretch(slug) if style == 'paper' else None
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
@@ -1343,6 +1354,7 @@ def run_target(t):
         while seed in seeds: seed = rng.randrange(1000, 10 ** 6)
         kn, extra, how = choose(style, menu, L, seed, frozen_for(style, t, today), odds=odds)
         extra = dict(extra, CQ_USED=used_path, **_songcard.env(cfg, camp, style))
+        if league: extra = dict(extra, CQ_LEAGUE=json.dumps(league))
         if style == 'gags': extra = dict(extra, CQ_GAG_SHOWN=json.dumps(gags_shown(rec.get('nightly', []))))
         if style == 'lyricmat': extra = dict(extra, CQ_LYRICMAT_SHOWN=json.dumps(lyricmat_shown(rec.get('nightly', []))))
         if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
@@ -1351,6 +1363,7 @@ def run_target(t):
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
         window = window_of(t, menu, L, sub, rest)                      # never so wide that nothing is left fresh for a whole night
         recent = (past[-window:] if window else []) + tonight + sib_scenes
+        if style == 'vacuum': recent = recent + shown_within(rec.get('nightly', []), 'league', 'room', today, 2)      # not the league's room of the day
         if style in REPEAT_DAYS:                                 # nothing shown in the last 60 days, and the class takes turns
             recent = shown_within(rec.get('nightly', []), style, sub, today, REPEAT_DAYS[style]) + recent
             if not [o for o in (menu.get(sub) or []) if o not in recent]:
@@ -1483,6 +1496,7 @@ def run_target(t):
                 for e in rec['nightly']:
                     if e.get('creative') == cr and e.get('date') == today and e.get('file') in named: e['clip'] = named[e['file']]
     json.dump(rec, open(recp, 'w'), indent=1)
+    if league and not a.no_ingest: _vl.sync(REPO, camp, rec['nightly'])       # tonight's race goes into league.json; if this run dies first, the next one reads it off recipes.json
     if done and not a.no_ingest: push_recipes(camp, style)
 
 
