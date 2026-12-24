@@ -31243,7 +31243,7 @@ No posts with numbers yet.
 
 **section**
 - myth_of_sisyphus/s04: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s04: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s04: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -31267,9 +31267,9 @@ No posts with numbers yet.
 
 **caption**
 - wearing the matching set for absolutely no one is self care: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- be so serious: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - my therapist said stop going back. my ex said come over. guess who's m: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he's not my type but it's 1:30 and i'm not picky: weight 1.04 — 1 post, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
+- be so serious: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he likes my posts like he hasn't seen everything already: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - no because why is this me: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
 - literally me: weight 1.00 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -31300,7 +31300,7 @@ No posts with numbers yet.
 
 **knob:line**
 - d057: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d045: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d045: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d033: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d024: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d050: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -32412,7 +32412,7 @@ No posts with numbers yet.
 
 **section**
 - myth_of_sisyphus/s04: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s04: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s04: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -32436,9 +32436,9 @@ No posts with numbers yet.
 
 **caption**
 - wearing the matching set for absolutely no one is self care: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- be so serious: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - my therapist said stop going back. my ex said come over. guess who's m: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he's not my type but it's 1:30 and i'm not picky: weight 1.04 — 1 post, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
+- be so serious: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he likes my posts like he hasn't seen everything already: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - no because why is this me: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
 - literally me: weight 1.00 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -32469,7 +32469,7 @@ No posts with numbers yet.
 
 **knob:line**
 - d057: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d045: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d045: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d033: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d024: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d050: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -32934,7 +32934,7 @@ No posts with numbers yet.
 
 **section**
 - myth_of_sisyphus/s04: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s04: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s04: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -32958,9 +32958,9 @@ No posts with numbers yet.
 
 **caption**
 - wearing the matching set for absolutely no one is self care: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- be so serious: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - my therapist said stop going back. my ex said come over. guess who's m: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he's not my type but it's 1:30 and i'm not picky: weight 1.04 — 1 post, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
+- be so serious: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he likes my posts like he hasn't seen everything already: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - no because why is this me: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
 - literally me: weight 1.00 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -32991,7 +32991,7 @@ No posts with numbers yet.
 
 **knob:line**
 - d057: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d045: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d045: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d033: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d024: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d050: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -33352,7 +33352,7 @@ No posts with numbers yet.
 
 **section**
 - myth_of_sisyphus/s04: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s04: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s04: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -33376,9 +33376,9 @@ No posts with numbers yet.
 
 **caption**
 - wearing the matching set for absolutely no one is self care: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- be so serious: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - my therapist said stop going back. my ex said come over. guess who's m: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he's not my type but it's 1:30 and i'm not picky: weight 1.04 — 1 post, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
+- be so serious: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he likes my posts like he hasn't seen everything already: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - no because why is this me: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
 - literally me: weight 1.00 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -33409,7 +33409,7 @@ No posts with numbers yet.
 
 **knob:line**
 - d057: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d045: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d045: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d033: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d024: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d050: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -33770,7 +33770,7 @@ No posts with numbers yet.
 
 **section**
 - myth_of_sisyphus/s04: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- talk/s04: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- talk/s04: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - talk/s01: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - wont_be_the_same_again/s07: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s02: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -33794,9 +33794,9 @@ No posts with numbers yet.
 
 **caption**
 - wearing the matching set for absolutely no one is self care: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- be so serious: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - my therapist said stop going back. my ex said come over. guess who's m: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he's not my type but it's 1:30 and i'm not picky: weight 1.04 — 1 post, 154 views, 0.0s watched, 0 shares+saves per 1,000 views
+- be so serious: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - he likes my posts like he hasn't seen everything already: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - no because why is this me: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
 - literally me: weight 1.00 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
@@ -33827,7 +33827,7 @@ No posts with numbers yet.
 
 **knob:line**
 - d057: weight 1.07 — 1 post, 125 views, 0.0s watched, 0 shares+saves per 1,000 views
-- d045: weight 1.05 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
+- d045: weight 1.04 — 1 post, 164 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d033: weight 1.04 — 1 post, 146 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d024: weight 1.01 — 1 post, 142 views, 0.0s watched, 0 shares+saves per 1,000 views
 - d050: weight 1.00 — 1 post, 135 views, 0.0s watched, 0 shares+saves per 1,000 views
