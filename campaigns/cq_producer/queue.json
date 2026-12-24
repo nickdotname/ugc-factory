@@ -95,18 +95,18 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-25T12:30:00-05:00"
         }
       ],
       "captions": {
         "instagram": "the same 20 seconds of Talk, with everything but one part taken away\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -205,10 +205,10 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style producer is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -216,7 +216,7 @@
         "instagram": "four stems. one song\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -260,10 +260,10 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style producer is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -271,7 +271,7 @@
         "instagram": "hear one part alone, then the whole song\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -425,10 +425,10 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
-          "last_error": null,
+          "last_error": "not booked: style producer is dropped (per_night 0 in studio/nightly.yaml)",
           "scheduled_for": null
         }
       ],
@@ -436,7 +436,7 @@
         "instagram": "the moment it all plays together\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
