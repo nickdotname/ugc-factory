@@ -22277,6 +22277,83 @@
     ]
    ],
    "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s07_breakdown_435328.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "breakdown",
+   "seed": 435328,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "caption": "Talk, taken down to one part.",
+    "window": [
+     142.99,
+     164.63
+    ],
+    "parts": [
+     "VOCALS",
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "project",
+    "mode": "strip",
+    "sections": [
+     [
+      "FULL MIX",
+      0.0,
+      3.93
+     ],
+     [
+      "NO VOCALS",
+      3.93,
+      7.87
+     ],
+     [
+      "BASS + DRUMS",
+      7.87,
+      11.8
+     ],
+     [
+      "BASS",
+      11.8,
+      15.73
+     ],
+     [
+      "FULL MIX",
+      15.73,
+      21.6
+     ]
+    ],
+    "lift_db": {
+     "G1": -3.3,
+     "G2": -1.6,
+     "G3": 7.2
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "coral",
+    "look": "stage",
+    "order": "bass-drums-vocals",
+    "mode": "strip",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
