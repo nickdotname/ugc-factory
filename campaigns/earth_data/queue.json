@@ -95,16 +95,16 @@
         {
           "account": "earth_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-0db7500e-0cec-47e4-aa8b-8f4d75d68f37",
           "last_error": null,
           "scheduled_for": "2026-12-25T14:47:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

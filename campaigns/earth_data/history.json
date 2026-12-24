@@ -6610,8 +6610,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-0db7500e-0cec-47e4-aa8b-8f4d75d68f37",
+      "post_ids": {
+        "earth_ig": "igo-0db7500e-0cec-47e4-aa8b-8f4d75d68f37"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
