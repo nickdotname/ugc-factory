@@ -1,0 +1,13 @@
+ ok mind-alice         7c062d9b9084 narrator n 35  heard 1.00  0.26 s/word  hole 0.24  -15.5 dB  
+ ok mind-alice         7dc7257e0e8c narrator n 42  heard 0.98  0.28 s/word  hole 0.20  -14.6 dB    | Things feel too big, too small, too far. Most common in children. Size is worked out, not just seen. Areas that build your body and space map. Breakfast: the cup seems miles away. Often tied to migraine. Or infections, like glandular fever.  | Things feel too big, too small, too far, most common in children. Size is worked out, not just seen. Areas that build your body and space map. Breakfast, the cup sinks miles away, often tied to migraine or infections like glandular fever.
+ ok mind-alice         c97dfb9d04e0 narrator n 38  heard 1.00  0.29 s/word  hole 0.16  -15.2 dB  
+ ok mind-alice         d29cc5de0ce1 narrator n 25  heard 1.00  0.30 s/word  hole 0.20  -16.6 dB  
+ ok mind-bonnet        f2fd9ac62fc6 narrator n 39  heard 0.99  0.27 s/word  hole 0.16  -15.7 dB  
+ ok mind-bonnet        57302e2c819a narrator n 42  heard 1.00  0.31 s/word  hole 0.38  -16.5 dB  
+ ok mind-bonnet        c5d953254563 narrator n 38  heard 1.00  0.24 s/word  hole 0.20  -15.4 dB  
+ ok mind-bonnet        b8e955f03241 narrator n 32  heard 0.99  0.29 s/word  hole 0.28  -15.9 dB  
+ ok mind-nde           16aebf65091a narrator n 41  heard 1.00  0.27 s/word  hole 0.34  -16.0 dB  
+ ok mind-nde           3a9a00feab41 narrator n 39  heard 1.00  0.27 s/word  hole 0.16  -15.9 dB  
+ ok mind-nde           46c72c4ca7f8 narrator n 37  heard 1.00  0.29 s/word  hole 0.24  -15.1 dB  
+ ok mind-nde           bb1e3bf19fe7 narrator n 28  heard 1.00  0.23 s/word  hole 0.20  -16.1 dB  
+0 to look at
