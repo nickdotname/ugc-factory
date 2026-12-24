@@ -560,6 +560,12 @@ targets:
     per_night: 1
     trial_share: 0
     join: 20
+  - campaign: museum_zoom     # studio/madeof_video.py (2026-12-24): what a famous picture is made of, one colour a bar into its own jar, whole again on the drop
+    style: madeof
+    paused: true               # until Dylan has seen the sample; then it takes one of artplay's two slots (posts_per_day stays)
+    experiment: true
+    per_night: 1
+    join: 30
   - campaign: museum_zoom     # studio/flight_video.py: a painting cut into planes, one unbroken camera path, a bird leading (review 2026-12-21)
     style: flight
     paused: true               # until Dylan has seen a sample; one painting so far (Bruegel's Hunters), so at most one a week until there are more
