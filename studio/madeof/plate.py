@@ -125,13 +125,13 @@ u = d.cross(Vector((0, 0, 1))).normalized(); v = u.cross(d)
 def slab(a0, a1, b0, b1): obj('g', [tuple(c + u * p + v * q) for p, q in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))], [(0, 1, 2, 3)], fm).visible_camera = False
 ww, wh = .52, .60
 slab(-6, -ww, -6, 6); slab(ww, 6, -6, 6); slab(-ww, ww, wh, 6); slab(-ww, ww, -6, -wh)
-slab(-.022, .022, -wh, wh); slab(-ww, ww, .17, .205); slab(-ww, ww, -.23, -.195)
+slab(-.022, .022, -wh, wh); slab(-ww, ww, .33, .36); slab(-ww, ww, -.40, -.37)
 sl = bpy.data.lights.new('sun', 'SUN'); sl.energy = R['sp']; sl.color = R['sun']; sl.angle = .010; so = bpy.data.objects.new('sun', sl); so.rotation_euler = (-d).to_track_quat('Z', 'Y').to_euler(); C.objects.link(so)
 def area(at, to, sx, sy, p, col):
     a = bpy.data.lights.new('a', 'AREA'); a.shape = 'RECTANGLE'; a.size = sx; a.size_y = sy; a.energy = p; a.color = col
     o = bpy.data.objects.new('a', a); o.location = at; o.rotation_euler = (Vector(at) - Vector(to)).to_track_quat('Z', 'Y').to_euler(); C.objects.link(o)
-area((-1.5, -.9, 1.25), (0, .1, .4), .9, 1.5, R['fill'], R['sky']); area((1.6, -1.6, 1.3), (0, 0, .4), 1.2, 1.2, R['fill'] * .22, (1, .9, .78))
-wd = bpy.data.worlds.new('w'); S.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = (*R['sky'], 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .10
+area((-1.5, -.9, 1.25), (0, .1, .4), .9, 1.5, R['fill'], R['sky']); area((-.9, -1.9, .95), (0, -.15, .15), .8, .8, R['fill'] * .95, (1, .90, .78)); area((1.6, -1.6, 1.3), (0, 0, .4), 1.2, 1.2, R['fill'] * .3, (1, .9, .78))
+wd = bpy.data.worlds.new('w'); S.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[0].default_value = (*R['sky'], 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .22
 # ---- camera
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); C.objects.link(co); S.camera = co; co.location = (0, G.CAM_Y, G.CAM_Z); co.rotation_euler = (math.pi / 2, 0, 0)
 cam.sensor_fit = 'VERTICAL'; cam.sensor_height = 36; cam.lens = 36 * G.F / G.H; cam.shift_y = -(G.H / 2 - G.VC) / G.H

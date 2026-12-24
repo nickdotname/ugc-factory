@@ -28,10 +28,10 @@ static int place(int i, const float *p, const float *q, float mx, float u, float
             return 0;
         }
         float s = (u - k) / (1 - k), f = s * (.45f + .55f * s);          // and falls
-        o[0] = nx + (q[0] - nx) * s; o[1] = ny + (q[1] - ny) * s; o[2] = top + (q[2] - top) * f; return 1;
+        o[0] = nx + (q[0] - nx) * s; o[1] = ny + (q[1] - ny) * s; o[2] = top + (q[2] - top) * f; return o[2] < g[7];
     }
     const float k = .20f;
-    if (u < k) { float s = u / k; o[0] = q[0] + (nx - q[0]) * ss(s); o[1] = q[1] + (ny - q[1]) * ss(s); o[2] = q[2] + (top - q[2]) * s; return 1; }
+    if (u < k) { float s = u / k; o[0] = q[0] + (nx - q[0]) * ss(s); o[1] = q[1] + (ny - q[1]) * ss(s); o[2] = q[2] + (top - q[2]) * s; return o[2] < g[7]; }
     float s = (u - k) / (1 - k); s = 1 - powf(1 - s, 1.7f);
     float bx = (a - .5f) * .75f, bz = .12f + .42f * c, by = -.42f * b;
     o[0] = bez(nx, nx + bx * .5f, p[0] + bx * .55f, p[0], s); o[1] = bez(ny, jy + by, p[1] - .22f - .25f * e, p[1], s); o[2] = bez(top, top + bz, p[2] + .10f * sv + .12f * (e - .3f), p[2], s);

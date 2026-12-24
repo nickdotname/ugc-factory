@@ -8,7 +8,7 @@ import json, os, re, sys, time, urllib.parse, urllib.request
 import cv2, numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); LONG = 1800
-UA = {'User-Agent': 'python-urllib/3 (art scans; github actions)'}
+UA = {'User-Agent': 'art-library-fetch/1.0 python-urllib/3'}      # the client name studio/detail/fetch.py uses; a bare python-urllib is refused (403)
 
 
 def get(url, raw=False):
@@ -16,7 +16,8 @@ def get(url, raw=False):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r: b = r.read(); return b if raw else json.loads(b)
         except Exception as e:
-            print('  retry', k, e, flush=True); time.sleep(4 * (k + 1))
+            print('  retry', k, e, getattr(e, 'headers', {}).get('Retry-After'), (e.read()[:200] if hasattr(e, 'read') and k == 0 else ''), flush=True)
+            if getattr(e, 'code', 0) == 403: return None; time.sleep(4 * (k + 1))
     return None
 
 
