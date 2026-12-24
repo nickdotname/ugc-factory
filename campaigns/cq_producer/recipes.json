@@ -24470,6 +24470,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s02_songcity_726547.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "songcity",
+   "seed": 726547,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "t0": 117.821,
+    "t1": 139.64,
+    "tracks": 38,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 9
+     },
+     {
+      "q": "BASS",
+      "bar": 4,
+      "n": 5
+     }
+    ],
+    "allbar": 7,
+    "bar": 2.18183,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "night",
+    "lap": "right",
+    "ask": "wait",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -24653,6 +24703,22 @@
     "solo",
     "swap"
    ]
+  },
+  "songcity": {
+   "sky": [
+    "night",
+    "gold",
+    "snow"
+   ],
+   "lap": [
+    "left",
+    "right"
+   ],
+   "ask": [
+    "track",
+    "song",
+    "wait"
+   ]
   }
  },
  "odds": {
@@ -24821,6 +24887,22 @@
     "room",
     "solo",
     "swap"
+   ]
+  },
+  "songcity": {
+   "sky": [
+    "night",
+    "gold",
+    "snow"
+   ],
+   "lap": [
+    "left",
+    "right"
+   ],
+   "ask": [
+    "track",
+    "song",
+    "wait"
    ]
   }
  },
