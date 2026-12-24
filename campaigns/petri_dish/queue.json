@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:33:41.239967Z",
+  "generated_at": "2026-12-24T11:45:04.889043Z",
   "items": [
     {
       "id": "7db2b956-1d4e-45fe-b341-451ac387021e",
@@ -496,6 +496,96 @@
         "kw": "none"
       },
       "cover_at_ms": 25500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6d871cf2-c674-4e4e-aab5-7b5aba5b3f70",
+      "scheduled_for": "2026-12-25T13:37:20-05:00",
+      "rendered_at": "2026-12-24T11:45:04.889043Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/6d871cf2-c674-4e4e-aab5-7b5aba5b3f70.mp4",
+      "caption": "watch the spot where it got hurt\nsatisfying · relaxing video · 3d simulation · creative coding\n🎧 Full Ride – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.381,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Full Ride by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ad6e1e80-5a25-44f9-8504-0a00e0d34eae",
+      "scheduled_for": "2026-12-25T14:50:40-05:00",
+      "rendered_at": "2026-12-24T11:45:04.889043Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/ad6e1e80-5a25-44f9-8504-0a00e0d34eae.mp4",
+      "caption": "scooped, swirled or poured: the dish always comes back\n🎧 Myth of Sisyphus – @close__quarters #satisfying #oddlysatisfying #satisfyingvideos #generativeart #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.64,
+        "anchor_y": 0.311,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 7000,
       "posts": [],
       "captions": {},
       "titles": {},
