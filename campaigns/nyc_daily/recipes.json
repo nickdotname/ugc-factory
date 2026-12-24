@@ -3683,6 +3683,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_nycdata_529191.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "nycdata",
+   "seed": 529191,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 47.678,
+    "t1": 67.078,
+    "what": "nye"
+   },
+   "knobs": {
+    "topic": "nye",
+    "palette": "ember",
+    "turn": "right",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "odds": {
@@ -3986,5 +4020,27 @@
     "L"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "nycroute": null,
+   "nycdata": null,
+   "held": null,
+   "slice": null,
+   "postcard": 10
+  },
+  "subjects": {
+   "nycroute": 4,
+   "nycdata": 4,
+   "held": 1,
+   "slice": 0,
+   "postcard": 10
+  },
+  "extra": [
+   "nycdata",
+   "slice"
+  ],
+  "winners": []
  }
 }
