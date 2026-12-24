@@ -6680,6 +6680,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "full_ride",
+   "file": "full-ride_s01_blocks_854293.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "blocks",
+   "seed": 854293,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.58,
+    "land": 17.3,
+    "clicks": [
+     3,
+     31,
+     314,
+     3141
+    ]
+   },
+   "knobs": {
+    "palette": "chalk",
+    "wall": "right",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
