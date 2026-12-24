@@ -7850,6 +7850,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_turing_434415.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "turing",
+   "seed": 434415,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "spots",
+    "palette": "chalk",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
