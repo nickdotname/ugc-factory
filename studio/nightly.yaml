@@ -375,8 +375,8 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo
     experiment: true
-    per_night: 2               # 2026-12-23: 1 -> 2, no dolls in it (see tripintro)
-    weekly: 14                 # set by hand, above its three ratios: the page needs half its posts without the dolls
+    per_night: 1               # 2026-12-24: one slot to the day's lyric film (gags). 2026-12-23: 1 -> 2, no dolls in it (see tripintro)
+    weekly: 7                  # set by hand, above its three ratios: the page needs half its posts without the dolls
     join: 20
   - campaign: psy_station     # studio/mind_video.py (2026-12-20): a captioned brain-science explainer told as a day with a clock
     cast: {look: {sims: dolls}}
@@ -519,12 +519,12 @@ targets:
     experiment: true
     per_night: 1
     join: 18
-  - campaign: museum_zoom     # @zoom.into.art, 2026-12-23 (Dylan: "maybe we should do zoom into art"): the lyric films, a verse of our songs acted out in
+  - campaign: psy_station     # 2026-12-24 (Dylan): the lyric films moved to @psychedelic.station; @zoom.into.art never passed 200 views. 2026-12-23 (Dylan: "maybe we should do zoom into art"): the lyric films, a verse of our songs acted out in
     style: gags               # one hand-made material each (studio/gags.json: oil paint, stained glass, woodblock, a Greek vase, banknote, neon...). One a
     per_night: 1              # day, each posts once, always a regular post ("not trial reels")
     trial_share: 0
     join: 20
-  - campaign: museum_zoom     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
+  - campaign: psy_station     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
     style: lyricmat           # dry. Made only when no hand-made film is left (stands_in_for) and posted in its slot (selection.stand_in in
     paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     stands_in_for: gags
@@ -1286,7 +1286,7 @@ targets:
     join: 12
   - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
     style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
-    per_night: 1   # 2026-12-23: one game beside the day's lyric film. Was 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
+    per_night: 2   # 2026-12-24: the lyric film's slot is back with the games. 1 from 2026-12-23: one game beside the day's lyric film. Was 2   # 2026-12-22: one slot to seek. Was 3   : 2026-12-22 experiments: winning 1.72x (147.5 median vs 86, n=10): 2 -> 3, posts_per_day 4 -> 5.
     retire: {play: [puzzle]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
     join: 15
   - campaign: notes_date     # @situationship.notes
