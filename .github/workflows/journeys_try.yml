@@ -1,5 +1,5 @@
 # Samples of earth.data.live's `journeys` (studio/journeys_video.py), and the data under it. Runs only on pushes to journeys-try; results go to the
-# branch journeys-out. TRY (studio/journeys_try.txt): `data`, or `video SONG SEED TOPIC`.
+# branch journeys-out. TRY (studio/journeys_try.txt): `data`, or `journeys SONG SEED TOPIC`, `rise SONG SEED rise`, `pangea SONG SEED pangea`.
 name: journeys-try
 on:
   push:
@@ -20,12 +20,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/out"; read -r what song seed topic < studio/journeys_try.txt
           if [ "$what" = data ]; then pip install -q numpy "opencv-python-headless<4.12" rasterio; python scripts/build_journeys.py "$RUNNER_TEMP/dl" "$RUNNER_TEMP/out"; exit; fi
           if [ "$what" = data2 ]; then pip install -q "numpy<2.3" "opencv-python-headless<4.12" rasterio scikit-image scipy netCDF4 pygplates; python scripts/build_journeys2.py "$RUNNER_TEMP/dl" "$RUNNER_TEMP/out" $song $seed $topic; exit; fi
-          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri mesa-vulkan-drivers
           pip install -q -r requirements.txt -r studio/requirements.txt; bash studio/animkit/setup.sh
-          export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome); nproc; time CQ_PRESET=medium CQ_CRF=19 CQ_KNOBS="{\"topic\":\"$topic\"}" python studio/journeys_video.py "studio/songs/$song" "$seed" "$RUNNER_TEMP/out/$topic.mp4"
+          export HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome); nproc; time CQ_PRESET=medium CQ_CRF=19 CQ_KNOBS="{\"topic\":\"$topic\"}" python studio/${what}_video.py "studio/songs/$song" "$seed" "$RUNNER_TEMP/out/$topic.mp4"
       - name: publish to journeys-out
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           git clone -q --depth 1 --branch journeys-out "$url" "$RUNNER_TEMP/o" || { mkdir "$RUNNER_TEMP/o"; cd "$RUNNER_TEMP/o"; git init -q -b journeys-out; git remote add origin "$url"; }
-          cp -r "$RUNNER_TEMP/out/." "$RUNNER_TEMP/o/"; cd "$RUNNER_TEMP/o"; git add -A; git commit -qm "journeys samples"; git push -q origin journeys-out
+          cp -r "$RUNNER_TEMP/out/." "$RUNNER_TEMP/o/"; cd "$RUNNER_TEMP/o"; git add -A; git commit -qm "journeys samples"; for i in 1 2 3 4 5; do git push -q origin journeys-out && break; sleep $((i * 3)); git pull -q --rebase origin journeys-out; done

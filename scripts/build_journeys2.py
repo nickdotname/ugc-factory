@@ -8,14 +8,21 @@
   pangea   Scotese & Wright (2018) PALEOMAP PaleoDEMs, 6 arc-minutes, every 5 million years, CC BY 4.0, doi 10.5281/zenodo.5460860; New York's old places
            from the PALEOMAP rotation model that comes with them (pyGPlates)
   bottle   NOAA Global Drifter Program, 6-hourly quality-controlled buoy positions (US government data)"""
-import csv, glob, io, json, os, re, sys, urllib.parse, urllib.request, zipfile
+import csv, glob, io, json, os, re, subprocess, sys, urllib.parse, urllib.request, zipfile
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_journeys import get
 OFF = 11000
 RISE = {'newyork': (40.70, -74.02), 'miami': (25.80, -80.25), 'holland': (52.30, 4.75), 'bangladesh': (23.10, 90.35)}; HALF = (32, 300)
-ZEN = 'https://zenodo.org/records/5460860/files/%s?download=1'
+ZEN = ('https://zenodo.org/records/5460860/files/%s?download=1', 'https://www.earthbyte.org/webdav/ftp/Data_Collections/Scotese_Wright_2018_PaleoDEM/%s')
 ERD = 'https://erddap.aoml.noaa.gov/gdp/erddap/tabledap/drifter_6hour_qc.csv?'
+def fetch(name, path):
+    for u in ZEN:
+        r = subprocess.run(['curl', '-sSfL', '--retry', '2', '-o', path, u % name]); print(u % name, r.returncode, flush=True)      # says it is curl: Zenodo turns away a script that calls itself a browser
+        if not r.returncode: return path
+    raise SystemExit('no ' + name)
+
+
 jp2 = lambda p, z, q: cv2.imwrite(p, np.clip(np.round(z), 0, 65535).astype(np.uint16), [cv2.IMWRITE_JPEG2000_COMPRESSION_X1000, q])
 
 
@@ -34,7 +41,7 @@ def rise(dl, out):
 
 def pangea(dl, out):
     import netCDF4
-    z = zipfile.ZipFile(get(ZEN % 'Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip', os.path.join(dl, 'dem.zip'))); names = [n for n in z.namelist() if n.endswith('.nc') and '__MACOSX' not in n]; print(names[:8], len(names)); got = {}
+    z = zipfile.ZipFile(fetch('Scotese_Wright_2018_Maps_1-88_6minX6min_PaleoDEMS_nc.zip', os.path.join(dl, 'dem.zip'))); names = [n for n in z.namelist() if n.endswith('.nc') and '__MACOSX' not in n]; print(names[:8], len(names)); got = {}
     for n in names:
         m = re.findall(r'(\d+(?:\.\d+)?)\s*Ma', n)
         if not m or float(m[-1]) > 251: continue
@@ -42,7 +49,7 @@ def pangea(dl, out):
         a = cv2.resize(a, (1800, 900), interpolation=cv2.INTER_AREA); age = float(m[-1]); jp2(os.path.join(out, 'ma_%05.1f.jp2' % age), a + OFF, 60); got[age] = [float(a.min()), float(a.max())]
     print(json.dumps(got))
     import pygplates
-    z = zipfile.ZipFile(get(ZEN % 'Scotese_PaleoAtlas_v3.zip', os.path.join(dl, 'atlas.zip'))); z.extractall(os.path.join(dl, 'atlas')); f = [p for p in glob.glob(os.path.join(dl, 'atlas', '**', '*'), recursive=True) if '__MACOSX' not in p]; print('\n'.join(p[len(dl):] for p in f if not p.endswith(('.jpg', '.png', '.nc')))[:3500])
+    z = zipfile.ZipFile(fetch('Scotese_PaleoAtlas_v3.zip', os.path.join(dl, 'atlas.zip'))); z.extractall(os.path.join(dl, 'atlas')); f = [p for p in glob.glob(os.path.join(dl, 'atlas', '**', '*'), recursive=True) if '__MACOSX' not in p]; print('\n'.join(p[len(dl):] for p in f if not p.endswith(('.jpg', '.png', '.nc')))[:3500])
     rot = next(p for p in f if p.lower().endswith('.rot')); R = pygplates.RotationModel(rot); pol = [p for p in f if 'olygon' in p and p.lower().endswith(('.gpml', '.gpmlz', '.shp'))]; print(rot, pol); pid = 101; pt = pygplates.PointOnSphere(40.7, -74.0)
     for p in pol:
         try: r = pygplates.PlatePartitioner(p, R).partition_point(pt); pid = r.get_feature().get_reconstruction_plate_id() if r else pid; print('plate', p, pid)
@@ -51,7 +58,7 @@ def pangea(dl, out):
 
 
 def bottle(dl, out):
-    ask = lambda q: list(csv.DictReader(io.StringIO(urllib.request.urlopen(ERD + urllib.parse.quote(q, safe='=&,()<>:"'), timeout=600).read().decode())))[1:]
+    ask = lambda q: list(csv.DictReader(io.StringIO(urllib.request.urlopen(ERD + urllib.parse.quote(q, safe='=&,()'), timeout=600).read().decode())))[1:]
     rows = ask('ID,start_lon,start_lat,end_lon,end_lat,start_date,end_date&distinct()'); f = lambda v: float(v) if v not in ('', 'NaN') else 999.; print(len(rows), rows[:1]); c = {}
     for r in rows:
         if -76 < f(r['start_lon']) < -62 and 33 < f(r['start_lat']) < 43 and -13 < f(r['end_lon']) < 6 and 48 < f(r['end_lat']) < 66: c[r['ID']] = r

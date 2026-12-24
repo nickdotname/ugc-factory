@@ -1,0 +1,8 @@
+{
+  "text": {
+    "title": "you text someone<br>in Tokyo.",
+    "says": [[0.95, 1.95, "this is where it goes"], [2.05, 2.8, "a data center, somewhere"], [2.95, 4.0, "across the country"], [4.5, 5.2, "down to the sea floor"], [5.2, 5.95, "the cable is about as thick<br>as a garden hose"], [6.35, 7.4, "about 7,000 miles"], [7.75, 8.3, "up a beach in Japan"], [9.25, 10.1, "all that took<br>0.07 seconds."]],
+    "unit": "seconds, one way",
+    "credit": "One typical route; yours may differ. Time: measured network delay, without the phones, towers and app. ETOPO 2022 (NOAA), lights: NASA"
+  }
+}
