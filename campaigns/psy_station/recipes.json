@@ -10484,6 +10484,83 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s03-s04_holo_77917.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "holo",
+   "seed": 77917,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 68.237,
+    "t1": 89.876,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "solar",
+    "pace": "bar",
+    "open": "burst",
+    "q": "on",
+    "ask": "What if there is no self, only a model of one?",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_holo_909728.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "holo",
+   "seed": 909728,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.813,
+    "t1": 59.847,
+    "figure": "sage",
+    "trial": true
+   },
+   "knobs": {
+    "figure": "sage",
+    "grade": "acid",
+    "pace": "beat2",
+    "open": "pyramid",
+    "q": "on",
+    "ask": "Is consciousness computable?",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
