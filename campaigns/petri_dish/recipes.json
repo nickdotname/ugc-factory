@@ -8417,6 +8417,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_rink_125849.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "rink",
+   "seed": 125849,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "t0": 104.43,
+    "land": 15.97,
+    "drive_px": 8613,
+    "px_s": 522,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "rose",
+    "tracks": "hearts",
+    "line": "3",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
