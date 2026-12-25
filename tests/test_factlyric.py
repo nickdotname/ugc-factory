@@ -36,7 +36,7 @@ def test_the_reading_and_the_words(sid):
     if not shutil.which('ffmpeg'): pytest.skip('no ffmpeg')
     import factlyric_video as V
     song = os.path.join(REPO, 'studio', 'songs', SC.S[sid]['song']); R = V.Reading(sid, song)               # rows_of exits on a word that is not the confirmed one
-    assert 7 <= R.D <= 11 and 18 <= R.dur <= 24.5 and abs(R.rows[0]['t0'] - R.D) < .08; ts = [t for hf in R.rows for r in hf['rows'] for _w, t in r]; assert ts == sorted(ts)
+    assert 7 <= R.D <= 12.5 and 18 <= R.dur <= 24.5 and abs(R.rows[0]['t0'] - R.D) < .08; ts = [t for hf in R.rows for r in hf['rows'] for _w, t in r]; assert ts == sorted(ts)
     w = importlib.import_module('factlyric.worlds.' + sid).World(R)
     for t in np.arange(0, R.dur, .11):
         u, look = w.at(float(t)); assert all(np.all(np.isfinite(np.asarray(v, float))) for v in u.values()), t

@@ -60,7 +60,7 @@ float map(vec3 p){
   // tears: the snail's and the owner's
   if(uTear.x>.01){ vec3 a=uSn.xyz; for(int i=0;i<6;i++){ float t=fract(uT*1.7+float(i)*.167),sg=mod(float(i),2.)*2.-1.; vec3 c=a+uSn.w*(vec3(.90+sg*(.22+.55*t),.80+1.1*t-2.4*t*t,.42+.5*t)); hit(d,length(p-c)-.085*uTear.x*smoothstep(0.,.1,t)*smoothstep(1.,.8,t),14.); }
     float L=uTear.y; vec3 c0=vec3(1.02,1.10,1.68),c1=c0+vec3(.40,-.42,.62)*L; hit(d,min(cap2(p,c0,c1,.08,.13),cap2(p,c1,c1+vec3(.22,-1.75,.05)*sat(L*2.-1.),.13,.18))*.9,14.); }
-  hit(d,words(p),90.); return d; }
+  { vec3 q9=gQ; float t9=gTag,w=words(p); if(w>=d){ gQ=q9; gTag=t9; } hit(d,w,90.); } return d; }
 vec3 sky(vec3 d){ vec3 c=mix(vec3(.30,.16,.62),vec3(.62,.55,1.05),sat(d.y*.6+.5)); float s=smoothstep(.82,.90,dot(d,normalize(vec3(.50,.66,.56))))+.35*smoothstep(.92,.96,dot(d,normalize(vec3(-.75,.35,.56)))); return c+s*(1.-smoothstep(.12,.3,gRough))*vec3(4.8,4.4,4.0); }
 vec3 back(vec3 d){ vec3 c=mix(vec3(.34,.16,.80),vec3(.13,.06,.44),sat(d.y*1.5+.35)); vec2 u=vec2(atan(d.x,-d.z),d.y)*14.; vec2 i=floor(u); vec2 f=fract(u)-.5-(vec2(h21(i),h21(i+7.))-.5)*.6; float st=smoothstep(.10,.03,length(f))*step(.80,h21(i+3.))*(.7+.3*sin(uT*2.+h21(i)*20.)); return c+vec3(1.,.9,.6)*st*.8*step(.02,d.y+.15); }
 void mat(vec3 p,inout vec3 n,float id,vec3 rd,out Mat m){

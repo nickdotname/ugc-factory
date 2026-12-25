@@ -35,6 +35,15 @@ factlyric-mites:
 factlyric-tears:
   - [tear ducts, why your nose runs, body facts, 3d animation]
   - [crying, weird body facts, science animation, lyrics]
+factlyric-brain:
+  - [brain facts, cerebrospinal fluid, human body, 3d animation]
+  - [neuroscience, weird body facts, science animation, lyrics]
+factlyric-voice:
+  - [vocal cords, how your voice works, body facts, 3d animation]
+  - [vocal folds, weird body facts, science animation, lyrics]
+factlyric-thoughts:
+  - [cochlea, inner ear, body facts, 3d animation]
+  - [otoacoustic emissions, weird body facts, science animation, lyrics]
 turn:
   - [how old is sunlight, inside the sun, space facts, science animation]
   - [sunlight, speed of light, sun core, space explained]

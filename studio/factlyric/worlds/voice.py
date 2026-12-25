@@ -39,7 +39,7 @@ float map(vec3 p){
   if(uSpit<1.) for(int i=0;i<6;i++){ float f=float(i),a=.5+f*.43+.2*h11(f),T=uSpit*1.0; vec3 c=vec3(cos(a)*2.6*T,.5+sin(a)*3.0*T-4.5*T*T,1.1+1.8*T*h11(f+4.)); hit(d,length(p-c)-.09*(1.-.6*T)*smoothstep(0.,.08,T)*smoothstep(1.,.8,T),22.); }
   // a poker face
   if(uCards>.02) for(int j=0;j<2;j++){ float sg=j==0?-1.:1.; vec3 c=vec3(sg*(.92+uL.x*.5),-.62-2.6*(1.-uCards),1.95); vec3 q0=p-c; float bd=length(q0)-1.05; if(bd>.3){ d=min(d,bd); continue; } for(int i=0;i<2;i++){ vec3 q=q0-vec3(0,0,.09*float(i)); q.y+=.55; q.xy=rot((float(i)-.5)*.42)*q.xy; q.y-=.55; q.yz=rot(.12)*q.yz; float x=box(q,vec3(.38,.54,.028),.02); hit(d,x*.9,30.); if(gWant&&gId==30.&&abs(x*.9-d)<1e-5) { gQ=q; gTag=float(i)+2.*float(j); } } }
-  hit(d,words(p),90.); return d; }
+  { vec3 q9=gQ; float t9=gTag,w=words(p); if(w>=d){ gQ=q9; gTag=t9; } hit(d,w,90.); } return d; }
 vec3 sky(vec3 d){ vec3 c=mix(vec3(.45,.20,.55),vec3(1.,.95,1.05),sat(d.y*.6+.5)); float s=smoothstep(.82,.90,dot(d,normalize(vec3(-.50,.66,.56))))+.35*smoothstep(.92,.96,dot(d,normalize(vec3(.75,.35,.56)))); return (c+s*(1.-smoothstep(.12,.3,gRough))*4.8)*mix(vec3(1.),vec3(.35,.5,.95),uBlue); }
 vec3 back(vec3 d){ return vec3(.25,.05,.35); }
 void mat(vec3 p,inout vec3 n,float id,vec3 rd,out Mat m){

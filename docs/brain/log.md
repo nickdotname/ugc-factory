@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: three more **factlyric** films, target still **paused**: `brain` (Fixation), `voice` (Subway Maintenance), `thoughts` (Won't Be the Same Again). 58 credits for `brain`; the page's daily cap refused the other two, so they have the free voice until `factlyric_read.py voice thoughts` is run on another day. [[styles]], [[research/factlyric]].
 - 2026-12-24: **factlyric** for psychedelic.station, **paused** until Dylan has seen the samples, trial reels: a true, slightly gross fact about your body told dead straight, whose last sentence runs into the hook, then the same place acts the lyrics out. `mites` (Fixation) and `tears` (Won't Be the Same Again); voice Sawyer, 138 credits once, none at night. [[styles]], [[research/factlyric]].
 - 2026-12-24 (17:27, Dylan on the sample: "These are both good"): **live**: `afterglow` on eye.trick.lab, one a day in one of `stare`'s two slots, as a trial reel.
 - 2026-12-24: `afterglow` for eye.trick.lab, **paused** until Dylan has seen the sample: stare's best idea in real 3D places. A frozen carousel (bay, reef, two mills) in the wrong colours, the count on the dot, and on the song's drop it starts to move in black and white and is seen in colour. The inducer is computed and checked with an adaptation model (`studio/stare/adapt.py`); [[styles]].
