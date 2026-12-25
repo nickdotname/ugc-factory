@@ -375,7 +375,7 @@ def test_a_crash_in_a_refill_is_still_a_crash():
 
 
 def test_planned_stretches_are_not_refilled():
-    assert set(N['PUNCH']) | {'postcard', 'penletter', 'gags', 'paper', 'lyricmat'} == N['NO_REFILL']
+    assert set(N['PUNCH']) | {'postcard', 'penletter', 'gags', 'paper', 'lyricmat', 'factlyric'} == N['NO_REFILL']
 
 
 def _branch(tmp_path):

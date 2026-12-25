@@ -1494,7 +1494,7 @@ One take, about 20 to 23 s: a pigeon takes a man's food while he is on his phone
 - **Words** come from `lyrics.words` only; `rows_of` stops the render when a row is not the confirmed text. "fuck" is printed f***.
 - **Voice**: Sawyer (cast.py `factlyric`), read once by `studio/factlyric_read.py` on Actions, kept in the repo; nothing is bought at night.
 - **Add one**: check the fact, write the script with `src`; push to `factlyric-try` with a commit message starting `read` for the voice (branch `factlyric-out`); write `worlds/<name>.py` (`map`, `mat`, `sky`, `back`, `after`, `at(t)`), its name in `DRAWN`, `captions/factlyric-<name>.txt`, a keywords line. Look with `CQ_FACT_SIZE=270x480 CQ_FACT_SUB=1 ... --frames auto`; any other push to `factlyric-try` draws the films.
-- **Traps**: a world without water must send `uWater=-99` (0 is a sea through the ground). A bounding shape's short distance draws false half shadows: use the exact one while `gExact`.
+- **Traps**: a world without water must send `uWater=-99` (0 is a sea through the ground). A bounding shape's short distance draws false half shadows: use the exact one while `gExact`. `pow(x,2.)` of a negative number and a `smoothstep` with its edges swapped are undefined: they came out as dotted lines and bands on the ground (`sq`, `fall`).
 
 ## medium: a trip in another material every time (2026-12-23, paused on psychedelic.station)
 `studio/medium_video.py`, one module and shader per world in `studio/media/`. Knob `scene` is the subject, so the page never shows the same world twice inside three nights; each world has a second knob for its palette.

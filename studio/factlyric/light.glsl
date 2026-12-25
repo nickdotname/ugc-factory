@@ -16,7 +16,7 @@ vec3 lit(vec3 p,vec3 rd,float id){
 vec3 after(vec3 c,vec3 o,vec3 rd,float t);
 vec3 back(vec3 rd);
 vec4 view(vec3 o,vec3 d){
-  float t=.02,x=1.; int i=0; for(;i<STEPS;i++){ x=map(o+d*t); if(x<.0012*t||t>uFar) break; t+=x*STRIDE; }
+  float t=.02,x=1.; int i=0; for(;i<STEPS;i++){ x=map(o+d*t); if(x<.0012*t*(1.+.0008*float(i*i))||t>uFar) break; t+=x*STRIDE; }
   if(t>uFar) return vec4(back(d),uFar); gWant=true; vec3 p=o+d*t; map(p); gWant=false; vec3 c=lit(p,d,gId); return vec4(mix(back(d),c,exp(-pow(t*uFogK,2.))),t); }
 #ifndef OWN_MAIN
 void main(){ vec3 o,d; ray(o,d); vec4 v=view(o,d);

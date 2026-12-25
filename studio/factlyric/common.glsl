@@ -5,6 +5,8 @@ uniform sampler2D uWords; uniform vec4 uRowA[6], uRowB[6]; uniform int uRows; un
 #define PI 3.14159265
 #define sat(x) clamp(x,0.,1.)
 float gId=0., gRough=0.; bool gWant=false, gExact=false; vec3 gQ=vec3(0); float gTag=0.;       // what was hit, the point in its own space, a number of its own
+float sq(float x){ return x*x; }                                       // never pow(x,2.): of a negative number it is not a number
+float fall(float a,float b,float x){ x=sat((a-x)/(a-b)); return x*x*(3.-2.*x); }      // 1 below b, 0 above a (smoothstep the wrong way round is undefined)
 float h11(float p){ p=fract(p*.1031); p*=p+33.33; p*=p+p; return fract(p); }
 float h21(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
 float h31(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }

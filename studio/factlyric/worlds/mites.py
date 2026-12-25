@@ -4,12 +4,12 @@ import numpy as np
 from . import ease, keys, hop, spring
 
 GLSL = r'''
-#define STEPS 110
+#define STEPS 160
 #define STRIDE .82
 uniform vec4 uA[4], uB[4], uC[4]; uniform float uNight, uFrost, uRed, uCrowd, uTails, uBeat, uHopN, uBreath, uCold;
 // height of the skin without its pores; the lashes stand on a ridge
 float land(vec2 q){ float h=1.25*smoothstep(.2,-2.2,q.y)-.05*max(q.y-4.,0.); h+=.10*sin(q.x*.83+1.)*sin(q.y*.71)+.05*sin(q.x*1.9+q.y*1.3); return h+uBreath*(.55+.45*cos(q.x*.35)); }
-float pore(float r,float R){ return .20*exp(-pow((r-R*1.35)/(R*.40),2.))-1.5*smoothstep(R*1.15,R*.15,r); }
+float pore(float r,float R){ return .20*exp(-sq((r-R*1.35)/(R*.40)))-1.5*fall(R*1.15,R*.15,r); }
 float gPart=0.; vec3 gM=vec3(0);
 // one animal standing in its pore, head up. q: its own space, feet at 0, three high. a: arms (angle, wave, phase, talk) c: horns, squint, hue, squash
 float mite(vec3 q,vec4 a,vec4 c){
@@ -25,7 +25,7 @@ float mite(vec3 q,vec4 a,vec4 c){
 vec3 bend(vec3 q,vec2 l){ float y=max(q.y,0.)/3.; q.xz-=l*y*y*1.6; return q; }
 const float CELL=4.6;
 // the words come down on threads, as spiders do
-float threads(vec3 p){ p-=uPanel; float d=1e3; if(uRows==0) return d; if(abs(p.z)>1.) return abs(p.z)-.8; for(int i=0;i<uRows;i++){ vec4 A=uRowA[i],B=uRowB[i]; if(B.x<.02) continue; float y=A.z+(1.-B.x)*7.; d=min(d,max(length(vec2(abs(p.x)-B.y/100.*A.w*.72,p.z))-.016,y+.2*A.w-p.y)); } return d*.9; }
+float threads(vec3 p){ p-=uPanel; float d=1e3; if(uRows==0) return d; if(abs(p.z)>1.&&!gExact) return abs(p.z)-.8; for(int i=0;i<uRows;i++){ vec4 A=uRowA[i],B=uRowB[i]; if(B.x<.02) continue; float y=A.z+(1.-B.x)*7.; d=min(d,max(length(vec2(abs(p.x)-B.y/100.*A.w*.72,p.z))-.016,y+.2*A.w-p.y)); } return d*.9; }
 float map(vec3 p){
   float g=land(p.xz),d=1e3; vec2 id=floor(p.xz/CELL+.5),q=p.xz-id*CELL; float cut=0.; bool lash=id.y<-.5&&p.y>-3.;
   // the crowd: one animal in every cell away from the stage
@@ -101,8 +101,8 @@ class World:
         if t > self.out:
             k = spring(t - self.out - .08, 9, 14); x, y, z, s, yw, tk, horn = -1.95, -3.0 + 2.8 * k + (.5 * hop((q + .5) % 1) if hold else 0), 1.5, .74, .25, 0, 0
             k = ease(t, self.talk - .22, self.talk + .12)
-            if self.talk - .22 <= t < self.fill + .3: x, y, z = -1.95 + k * .93, -.2 + k * 1.60 + 1.0 * hop(k), 1.5 + k * .82; s = .74 - .20 * k; yw = .25 - .75 * k; tk = (.55 + .45 * np.sin(t * 24)) * (k > .9); horn = .98 * min(1, max(0, spring(t - self.demon + .06, 10, 18)))
-            if t >= self.fill + .3: k = ease(t, self.fill + .3, self.fill + .62); x, y, z, s, horn = -1.02 - .93 * k, 1.4 + hop(k) - 1.6 * k + (.45 * bounce if k >= 1 else 0), 2.32 - .82 * k, .54 + .2 * k, 0.
+            if self.talk - .22 <= t < self.fill + .3: x, y, z = -1.95 + k * .98, -.2 + k * 1.95 + 1.0 * hop(k), 1.5 + k * 1.05; s = .74 - .20 * k; yw = .25 - .75 * k; tk = (.55 + .45 * np.sin(t * 24)) * (k > .9); horn = .98 * min(1, max(0, spring(t - self.demon + .06, 10, 18)))
+            if t >= self.fill + .3: k = ease(t, self.fill + .3, self.fill + .62); x, y, z, s, horn = -.97 - .98 * k, 1.75 + hop(k) - 1.95 * k + (.45 * bounce if k >= 1 else 0), 2.55 - 1.05 * k, .54 + .2 * k, 0.
             if t >= self.cant: y = -.2 - 2.9 * ease(t, self.cant - .05, self.cant + .4)
             A[1] = x, y, z, 0; B[1] = .12 * np.sin(np.pi * (n + q)), .0, tk, yw; C[1] = horn * .98, squint, .5 + .6 * np.sin(np.pi * (n + q)), s
         for j in (2, 3):                                             # two who jump into the void, one a beat in turn
@@ -115,6 +115,6 @@ class World:
         near = ease(t, self.day, self.harm); br = .30 * np.sin((t - self.still) * 2 * np.pi / 1.35) * ease(t, self.still, self.still + .3) * (1 - ease(t, self.cant - .1, self.cant + .3)); day = 1 - dark
         lamp = 0 if t < D else 1.55 * (1 - loop); key = np.array([-.52, .62, .58]) * day + np.array([.50, .66, -.38]) * dark
         u = dict(uCam=cam, uTgt=tgt, uFov=2.55, uRoll=0., uA=A, uB=B, uC=C, uNight=dark, uFrost=frost, uRed=red, uCrowd=(ease(t, self.out - .05, self.out + .55) * (1 - ease(t, self.cant, self.cant + .5))), uTails=ease(t, .3, 1.0) * (1 - ease(t, self.off, self.off + .15)) if t < D else 0., uBeat=q if t > D else 0., uHopN=float(n % 2), uBreath=br, uCold=cold * (1 - loop),
-                 uPanel=(0, 3.35, -.9), uFromTop=7., uPanelYaw=0., uDeep=.17, uKey=key / np.linalg.norm(key), uKeyC=np.array([1.40, 1.20, 1.00]) * day + np.array([.27, .46, 1.05]) * dark, uFillC=np.array([.34, .24, .22]) * day + np.array([.060, .085, .20]) * dark + np.array([.10, .16, .24]) * frost,
+                 uPanel=(cam[0] + (tgt[0] - cam[0]) * (cam[2] + .9) / (cam[2] - tgt[2]), 3.35, -.9), uFromTop=7., uPanelYaw=0., uDeep=.17, uKey=key / np.linalg.norm(key), uKeyC=np.array([1.40, 1.20, 1.00]) * day + np.array([.27, .46, 1.05]) * dark, uFillC=np.array([.34, .24, .22]) * day + np.array([.060, .085, .20]) * dark + np.array([.10, .16, .24]) * frost,
                  uRimC=np.array([.5, .28, .2]) * day + np.array([.12, .22, .60]) * dark, uLampC=np.array([1., .62, .22]) * (1 - red) * (1 - frost) + np.array([1.2, .10, .04]) * red + np.array([.45, .8, 1.1]) * frost, uLamp=(0, 5.2, 3.2, lamp), uFar=46., uFogK=.030, uWater=-99.)
         d = float(np.linalg.norm(cam - np.array([0, 1.2, 2.4]))); return u, dict(dof=1.15, focus=d, near=1.6, far=1.6 + 3.2 * near, gain=1.0, sat=1.10)
