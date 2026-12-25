@@ -54,6 +54,8 @@ What `breakfast` added, for the next one:
 - A held prop is not hidden by `hide:` (it hangs on the hand). Give it `{in: '', at: [0, -9, 0]}`.
 - "the 3D picture is blank: 1 colours" on a busy machine: run the same stills again before looking for a mistake.
 
+- `broom` (Won't Be the Same Again, 75.64 to 101.35): led by the song, see [[song-story]].
+
 ## The next one
 **The Uber** (Subway Maintenance, 54.75 to 67.9, up to "simply bluffing"). Night, the back seat, street lamps going over a face. Red in his best shirt leans between
 the front seats and tells the driver, a woman of sixty with a thermos, how well it is going: "Got a full platter, yeah I'm eating from the best plate. I'm the main
