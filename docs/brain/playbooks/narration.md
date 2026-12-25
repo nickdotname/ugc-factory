@@ -46,7 +46,9 @@ a WHOLE story (a narrator never changes halfway) and still reads every other voi
    file that never downloaded) raises `voice.VoiceUnavailable`. The renderer catches it and renders the silent video
    with `voice=off` recorded; the nightly job never fails for a voice.
 4. **Disclosure.** `voice.disclosure()` → `voice: ai narration`. Meta asks realistic AI-made voice to be labelled, so
-   the publisher appends that line to the caption of every narrated post (the clip's record says `voice: on`).
+   the booking step marks every narrated post with that line, and since 2026-12-25 the publisher takes the line out and
+   sets Instagram's own AI label instead (`is_ai_generated`), which is what the rule asks for; a caption line never
+   counted, and unlabelled posts are not recommended since 2026-12-02. Hand-booked films: `ai_voice: yes` in post_file.yml.
    Statement, not an ask: it is not engagement bait.
 
 ## The knob
