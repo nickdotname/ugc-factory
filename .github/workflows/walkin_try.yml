@@ -1,16 +1,17 @@
 # The walk into a painting (studio/walkin). Runs only on pushes to walkin-try; the commit message says what:
-# "stills 0,45,75 50 16" (frames, scale %, samples) or "film 75 16". Results: branch walkin-out (stills/, walkin.mp4). Nothing is posted.
+# "stills 0,45,75 50 16" (frames, scale %, samples), "film 100 12", or "patch RUN 84-150 100 12" (redraws those frames over an earlier film run's, two days at most). Results: branch walkin-out (stills/, walkin.mp4). Nothing is posted.
 name: walkin-try
 on:
   push:
     branches: [walkin-try]
 permissions:
   contents: write
+  actions: read
 concurrency: {group: walkin-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}"}
+    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,6 +26,7 @@ jobs:
           w = os.environ['M'].split('\n')[0].split(); n = round(film.DUR * 30)
           if w[0] == 'stills' and re.fullmatch(r'[\d,]+', w[1]): f = [int(x) for x in w[1].split(',')]; k = min(6, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]; what = 'stills'; w = w[2:]
           elif w[0] == 'film': k = 14; jobs = [','.join(map(str, range(i, n, k))) for i in range(k)]; what = 'film'; w = w[1:]
+          elif w[0] == 'patch' and w[1].isdigit() and re.fullmatch(r'\d+-\d+', w[2]): a, b = map(int, w[2].split('-')); f = list(range(a, b + 1)); k = min(14, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]; what = 'film'; print('old=' + w[1]); w = w[3:]
           else: jobs = []; what = 'none'
           num = [x for x in w if re.fullmatch(r'\d+', x)] + ['50', '16']
           print('what=' + what); print('jobs=' + json.dumps(jobs)); print('scale=' + num[0]); print('spp=' + (num[1]))
@@ -67,6 +69,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
+      - if: needs.plan.outputs.old != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true, run-id: "${{ needs.plan.outputs.old }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         with: {pattern: "frames-*", path: frames, merge-multiple: true}
       - env: {T: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}"}

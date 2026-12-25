@@ -145,7 +145,7 @@ def garden():
     for _ in range(9000):
         if len(out) >= 88: break
         x, z = r.uniform(-5.1, -1.85), r.uniform(1.75, 5.55); far = min(math.hypot(x - w[0], z - w[1]) for w in way); add(x, z, r.uniform(.5, 1.0) + min(1.35, far * r.uniform(.2, .8)), r.uniform(.24, .41), .55)
-    return out
+    return [(k, *q) for k, q in enumerate(out) if not (q[0] > -2.6 and q[1] < 2.34)]     # the door swings there; k: its number, which decides its looks
 
 
 # ---- the two rooms ----------------------------------------------------------------------------------------------------
@@ -195,7 +195,7 @@ def build(S):
     for i, (tx, sz) in enumerate((('The Bedroom', .050), ('Vincent van Gogh, 1889', .036), ('Music: Myth of Sisyphus, Close Quarters', .030))):
         cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = sz; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((-.085, (.122, .062, -.015)[i], z - .014)); cu_.materials.append(plain('ink2', (.03, .028, .026), .9)); S.hall.append(o)
     # flowers
-    S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 0 if z < 2.35 and x > -2.75 else 3 if h > .8 else 2) for i, (x, z, h, s) in enumerate(garden())]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (1.0, .35, 3.1), .5, .37, 8, 0)
+    S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 0 if z < 2.35 and x > -2.75 else 3 if h > .8 else 2) for i, x, z, h, s in garden()]; S.no = [q[0] for q in garden()]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (1.0, .35, 3.1), .5, .37, 8, 0)
     # light
     def area(n, at, to, size, power, col): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = size; l.energy = power; l.color = col; o = bpy.data.objects.new(n, l); S.col.objects.link(o); o.location = V(at); o.rotation_euler = (Vector(V(to)) - Vector(V(at))).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False; l.spread = math.radians(130); return l
     S.lamp = {'sun': (area('sun', (x0 + .06, 1.65, 3.15), (-1.5, .85, 3.0), (1.7, 1.4), 1, (1, .74, .36)), 120), 'top': (area('top', (-3.3, 2.7, 3.3), (-3.3, 0, 3.3), (2.6, 3.4), 1, (1, .90, .72)), 52), 'key': (area('key', (-.9, 2.3, 1.6), (.5, .4, 4.2), (.9, .7), 1, (1, .94, .82)), 90), 'spot': (area('spot', (.2, 3.6, -.9), (.2, 1.5, 1.5), (.5, .3), 1, (1, .88, .70)), 95), 'front': (area('front', (-1.75, 2.35, 2.3), (-3.9, 1.1, 3.5), (.8, .8), 1, (1, .90, .70)), 95)}
@@ -244,7 +244,7 @@ def pose(S, i, kicks):
     th = math.radians(M.door(t)); S.door.rotation_euler = (0, 0, th)
     dx, dy, dz, rot = M.chair(t); m = Matrix.Translation(V((dx, dy, dz))) @ Matrix.Translation(V((-1.0, 0, 2.45))) @ Matrix.Rotation(rot, 4, 'Z') @ Matrix.Translation(-Vector(V((-1.0, 0, 2.45))))
     for o in S.G['chair1']: o.matrix_world = m
-    for k, f in enumerate(S.fl):
+    for k, f in zip(S.no, S.fl):
         r = random.Random(k); d = math.hypot(f.base[0] - eye[0], f.base[2] - eye[2]); g = M.spring(t - M.DROP + .09 - .035 * max(0, d - .8) - r.uniform(0, .05)); sway = np.array([math.sin(t * 1.77 * 2 + k * 1.3), 0, math.cos(t * 1.77 * 2 + k * 2.1)]) * .022
         aside = np.array([f.base[0] - eye[0], 0, f.base[2] - eye[2]]); aside = aside / (np.linalg.norm(aside) + 1e-6) * .16 * M.ss(1.0, .35, d) if d < 1.0 else np.zeros(3); head = f.base + [0, f.h - .05 * nod * g - .10 * (1 - g), 0] + sway * (.4 + g) + aside
         away = np.array([-1.0, .05 - .35 * (1 - min(1, g)), .35 * math.sin(k * 7.7)]); us = eye - np.array([0, .10, 0]) - head; us /= np.linalg.norm(us); a0 = math.atan2(away[2], away[0]); a1 = math.atan2(us[2], us[0]); da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi; a = a0 + da * g; el = away[1] * (1 - g) + us[1] * g - .26 * nod * g; f.put(head, np.array([math.cos(a), el, math.sin(a)]), .22 + .78 * max(0, min(1.12, g)))
