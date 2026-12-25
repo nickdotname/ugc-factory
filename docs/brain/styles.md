@@ -341,7 +341,7 @@ up all in your bed", it goes under the red blanket, and the camera steps back to
 - **What may be said.** The left door led to the guest room kept for Gauguin (Wikipedia, Bedroom in Arles); "white walls with a decoration of great yellow
   sunflowers": to Theo, 9 September 1888 (letter 677; webexhibits.org/vangogh/letter/18/534.htm). The room we show is imagined from that line.
 - **Sound.** The song is behind the door: low-passed until it opens, whole from the drums, shut in again at the end, so the loop has no seam. Steps, hinge, chair, leaves are synthesised.
-- **Drawing it.** `walkin_try.yml` (push to branch `walkin-try`, message `stills 0,45 60 12` or `film 100 12`): bake once, 14 machines, one join, results on `walkin-out`. Nothing is posted.
+- **Drawing it.** `walkin_try.yml` (push to branch `walkin-try`, message `stills 0,45 60 12` `film 100 12`, or `patch RUN 84-150 100 12` to redraw a stretch of an earlier film): bake once, 14 machines, one join, results on `walkin-out`. Nothing is posted.
 - **A second painting** is a new file like `bedroom.py` (outlines, planes, stroke sources) and a new `film.py`; `paint.py`, the slab, cloth, scan and hall code stay. A room with a clear floor works; a portrait does not.
 
 ## zoom (zoom.into.art)
