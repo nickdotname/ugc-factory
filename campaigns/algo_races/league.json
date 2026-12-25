@@ -1,0 +1,27 @@
+{
+ "races": [
+  {
+   "season": 1,
+   "day": 1,
+   "room": "salon",
+   "dock": "right",
+   "cells": {
+    "rows": 1699,
+    "greedy": 1703,
+    "bounce": 1145,
+    "spiral": 1133
+   },
+   "points": {
+    "rows": 2,
+    "greedy": 3,
+    "bounce": 1,
+    "spiral": 0
+   },
+   "file": "prologue_s09_league_658510.mp4",
+   "creative": "prologue",
+   "clip": "hook_12.mp4",
+   "made": "2026-12-25",
+   "posted": null
+  }
+ ]
+}
