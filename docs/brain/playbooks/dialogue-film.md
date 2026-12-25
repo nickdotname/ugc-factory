@@ -21,7 +21,7 @@ Every time in it is a second of the song. `{86.7: 0, 87.2: 12}` anywhere is a va
 | key | what it is |
 |---|---|
 | `song, from, to, verse, says, lines` | which song, the film's seconds, the sung part, who says it (`{86.0: red}`; two people: more entries), words in each subtitle |
-| `music, room, sounds` | `wall` / `full` / `bed` (no voice) / `hum` (almost away); rain and a fridge's hum; single sounds `[second, name, loudness, left..right]` |
+| `music, room, sounds` | `wall` / `full` / `bed` (no voice) / `radio` (no voice, small and thin) / `hum` (almost away); `rain`, `wind` and a fridge's `hum`; single sounds `[second, name, loudness, left..right]` |
 | `cast` | clothes, skin, hair (`cut`: long, tuft, bun, curlers), `hat`, `coat`, `robe`, `beard`, `wet`, `size` |
 | `sets` | a list of pieces with places: floor, wall (`holes` for doors), window (rain), door, fridge, counter, table, chair, lamps, props, and the lights `spot`, `glow`, `air` |
 | `shots` | `at`, `set`, `cam`, `act`, `props`, `hide`, `light` |
@@ -30,7 +30,7 @@ Every time in it is a second of the song. `{86.7: 0, 87.2: 12}` anywhere is a va
 - `act.<who>`: `at`, `ry`, `pose` (stand, kneel, one, floor, chair), `lean`, `twist`, `nod` (+ is down), `turn`, `cock`, `shrug`, `sob`, `mood`, `gaze`, `tears`
   (`[side, from, to]`), `tremble`, `open` (the mouth, when nobody sings). Hands: `lh`/`rh` a point in the room, `lb`/`rb` a point on their own body;
   `lhand`/`rhand`: fist, open, point.
-- `mood`: plain, cry, plead, angry, proud, crack, tired, shut, deadpan, hopeful, soft, startled, frown. `{91.0: angry, 92.3: crack}` turns one into the other.
+- `mood`: plain, cry, plead, angry, proud, crack, tired, shut, deadpan, hopeful, soft, startled, frown, worn, wary, glad; made for the demon: grumpy, offended, munch, touched. `{91.0: angry, 92.3: crack}` turns one into the other.
 - The frame is narrow: at `fov` 45 and 3 m you see 1.4 m across. A head is 0.85 m wide. Move the camera back before you turn the lamp up.
 
 ## Look, then render
@@ -39,15 +39,22 @@ Every time in it is a second of the song. `{86.7: 0, 87.2: 12}` anywhere is a va
 The whole film: push to `dialogue-try` with the commit message `video door`; it lands on branch `dialogue-out`. Captions: `dialogue-<name>.txt`
 in the campaign's `captions/` (four blocks or more, no asks).
 
-## The next two
-**The breakfast** (Fixation, 96.7 to 109.3). Seven in the morning, grey light, a table for two. Red sits over a bowl he has not touched, circles under his
-eyes; on his shoulder, the size of a sugar bowl, sits a small demon in a cardigan, eating toast. Cold open: an alarm clock at 6:59, three quick
-looks at a kitchen where everything is set out twice, and the second place has a tiny plate. He explains it to Blue across the table, low and reasonable,
-the way people explain a cousin: "They only visit me when I'm sleeping, talking to me on my shoulder like damn it's a demon"; the demon nods, wipes its mouth,
-and mouths a word or two along. Blue butters his bread and does not look up. "Can't go outside, it be freezing": Red is at the window with his coat on, hand on
-the latch, and cannot. Blue comes, wraps one scarf round him, then, without a word, a very small one round the demon. He could see it all along. True
-feeling: somebody is staying in with him. Last shot: the clock, 6:59. New pieces: a clock and toast; the demon is a cast member with `size: .2`.
+## The films
+- `door` (Won't Be the Same Again, 82.4 to 104.6): the white door is the fridge.
+- `breakfast` (Fixation, 92.9 to 116.1): seven in the morning, a table for two and a third, tiny plate. The demon on Red's shoulder is somebody Blue cannot see,
+  until he ties it a scarf. The last picture is a fresh slice on the tiny plate and four claws on the edge of the table: the first one again.
 
+What `breakfast` added, for the next one:
+- **A small demon**: `kind: imp` in the cast, `size: .25`. It has a person's joints, so poses, moods and hands work as they do for people. `seat: red` puts it on
+  somebody's shoulder (`spot`: where, in his own chest's metres; write that person first in `act`), `pose: perch`, `chew: 1`, `only: arm` for a hand from under a table.
+- `scarf:` in the cast is its colour, `scarf: {113.0: 0, 113.5: 1}` in `act` winds it round; `band` is the same scarf still over somebody's hands.
+- Pieces: `morning` (a window by day, snow), `front` (the house from outside, frost, a breath on the glass), `snow`, `toast` (`bites` 0 to 3), plate, knife, butter, jam, clock, radio, toaster.
+- `music: radio` is the band on a kitchen wireless. After the last confirmed word use `bed`, `wall` or `radio`: the singer goes on with words nobody has confirmed.
+- Faces to the camera in the turn: people at a window, seen from outside, all look at us. A table is set for the camera with chairs at 40 and -40 degrees.
+- A held prop is not hidden by `hide:` (it hangs on the hand). Give it `{in: '', at: [0, -9, 0]}`.
+- "the 3D picture is blank: 1 colours" on a busy machine: run the same stills again before looking for a mistake.
+
+## The next one
 **The Uber** (Subway Maintenance, 54.75 to 67.9, up to "simply bluffing"). Night, the back seat, street lamps going over a face. Red in his best shirt leans between
 the front seats and tells the driver, a woman of sixty with a thermos, how well it is going: "Got a full platter, yeah I'm eating from the best plate. I'm the main
 show". Cold open: he walks out of a restaurant backwards, waving, grinning; the door shuts and the grin stays a second too long. In the car the shots tighten with every

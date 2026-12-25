@@ -116,7 +116,7 @@ def spec(d, song_dir, seed):
     return sp
 
 
-# ---- sound: the song, seen from the room. music: {second: how}: 'wall' (no voice, dull, as if from next door), 'full', 'hum' (almost away)
+# ---- sound: the song, seen from the room. music: {second: how}: 'wall' (no voice, dull, as if from next door), 'full', 'hum' (almost away), 'radio' (no voice, small and thin)
 def sound(d, song_dir, tmp):
     import numpy as np, sfx, wave
     a, b = float(d['from']), float(d['to']); SR = 48000; N = int((b - a) * SR)
@@ -124,6 +124,7 @@ def sound(d, song_dir, tmp):
         y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.3f' % a, '-t', '%.3f' % (b - a), '-i', os.path.join(song_dir, p), '-af', af, '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'float32').reshape(-1, 2); return np.pad(y, ((0, max(0, N - len(y))), (0, 0)))[:N]
     full = read('master.ogg'); bed = sum(read('stems/%s.ogg' % s) for s in ('Drums', 'Bass', 'Other')); g = float((bed * full).sum() / max(1e-9, (bed * bed).sum())); g = min(max(g, .8), 2.2)      # the stems were made quieter than the record
     dull = sum(read('stems/%s.ogg' % s, 'lowpass=f=520:p=2,highpass=f=45') for s in ('Drums', 'Bass', 'Other')) * g * 1.25; kinds = {'full': full, 'bed': bed * g, 'wall': dull, 'hum': dull * .06}
+    if 'radio' in d['music'].values(): kinds['radio'] = sum(read('stems/%s.ogg' % s, 'highpass=f=280:p=2,lowpass=f=2600:p=2,pan=stereo|c0=.5*c0+.5*c1|c1=.5*c0+.5*c1') for s in ('Drums', 'Bass', 'Other')) * g * 1.35      # a small speaker on the kitchen counter
     keys = sorted((float(t), k) for t, k in d['music'].items()); y = np.zeros((N, 2)); r = int(.05 * SR)
     for (t, k), nxt in zip(keys, keys[1:] + [(b, None)]):
         i, j = int((t - a) * SR), int((nxt[0] - a) * SR); env = np.zeros(N); env[max(0, i):j] = 1; env = np.convolve(env, np.ones(r) / r, 'same') if i > 0 or j < N else env; y += kinds[k] * env[:, None]
@@ -149,6 +150,19 @@ def foley(d, N, SR, a):
         if k == 'clink': n = s(.7); return .6 * tone(2350, n, .16) + .35 * tone(3710, n, .1) + .2 * tone(5230, n, .06)
         if k == 'slide': n = s(.9); return 1.2 * low(rng.uniform(-1, 1, n), 1100) * np.sin(np.pi * np.arange(n) / n) ** 2 * .5
         if k == 'pour': n = s(.9); q = low(rng.uniform(-1, 1, n), 1800) * np.sin(np.pi * np.arange(n) / n); return q * (1 + .5 * np.sin(2 * np.pi * 17 * np.arange(n) / SR))
+        if k == 'claws': n = s(.4); x = np.zeros(n)                                                      # four small nails on a table top
+        if k == 'claws':
+            for i, q in enumerate((0, .055, .1, .16)): c = tone(1500 + 130 * i, s(.05), .006) + .8 * tone(420, s(.05), .012); x[s(q):s(q) + len(c)] += c * (.8 + .1 * i)
+            return x
+        if k == 'plate': n = s(.6); return .5 * tone(1710, n, .07) + .4 * tone(2930, n, .05) + .25 * tone(4480, n, .035)
+        if k == 'scratch': n = s(.4); return 1.3 * low(rng.uniform(-1, 1, n), 3000) * np.sin(np.pi * np.arange(n) / n) ** 2 * .3
+        if k == 'scrape': n = s(.3); x = rng.uniform(-1, 1, n); return (x - low(x, 1800)) * np.sin(np.pi * np.arange(n) / n) ** 1.5 * .35     # a knife over toast
+        if k == 'cloth': n = s(.55); return 1.5 * low(rng.uniform(-1, 1, n), 700) * np.sin(np.pi * np.arange(n) / n) ** 2
+        if k == 'tok': n = s(.25); return .9 * tone(610, n, .03) + .6 * tone(930, n, .018) + .5 * tone(300, n, .035)                    # a knuckle on a head, and it is hollow
+        if k == 'crunch':
+            n = s(.28); x = np.zeros(n)
+            for q in np.sort(rng.uniform(0, .17, 16)): i = s(q); m = s(.03); x[i:i + m] += rng.uniform(-1, 1, m) * env(m, .0004, .006) * rng.uniform(.4, 1)
+            return low(x, 5200) * 1.3
         raise KeyError('no sound called %r' % k)
     for e in d.get('sounds') or []:
         t, k, g = float(e[0]), e[1], float(e[2]) if len(e) > 2 else .5; pan = float(e[3]) if len(e) > 3 else 0; c = make(k) * g; i = int((t - a) * SR)
@@ -157,6 +171,7 @@ def foley(d, N, SR, a):
     for k, (t0, t1, g) in (d.get('room') or {}).items():
         i, j = max(0, int((t0 - a) * SR)), min(N, int((t1 - a) * SR)); n = j - i; e = np.minimum(1, np.minimum(np.arange(n), np.arange(n)[::-1]) / (SR * .04))
         if k == 'rain': x = np.stack([low(rng.uniform(-1, 1, n), 2600) + .5 * low(rng.uniform(-1, 1, n), 400) for _ in range(2)], 1) * .5
+        elif k == 'wind': q = np.arange(n) / SR; x = np.stack([low(rng.uniform(-1, 1, n), 420) * (1 + .5 * np.sin(2 * np.pi * .31 * q + p)) for p in (0, 1.1)], 1) * 1.6
         else: q = np.arange(n) / SR; x = (sum(np.sin(2 * np.pi * f * q) * v for f, v in ((60, .5), (120, 1), (180, .3), (240, .4), (361, .12))) * .4)[:, None].repeat(2, 1)
         y[i:j] += x * (g * e)[:, None]
     return y
