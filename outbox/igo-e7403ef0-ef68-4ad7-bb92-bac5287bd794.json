@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Fixation \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "one loop, redrawn thirty times a second\n\ud83c\udfa7 Fixation \u2013 @close__quarters #creativecoding #mathart #python #geometricart #bauhaus",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-25T09:19:38.271593+00:00",
+  "first_comment": "\ud83c\udfa7 the song is Fixation by @close__quarters, from their album EDUCATION",
+  "id": "igo-e7403ef0-ef68-4ad7-bb92-bac5287bd794",
+  "scheduled_for": "2026-12-26T12:55:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-24/5a5ed2ec-2088-48f0-824e-d3b947d1f3d0.mp4",
+  "video_volume": null
+}
