@@ -4507,6 +4507,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_race2_784562.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "race2",
+   "seed": 784562,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "24",
+    "theme": "mono",
+    "font": "inter",
+    "grid": "dots",
+    "shake": "1.3",
+    "glow": "0.6",
+    "chip": "pill",
+    "credit": "persistent",
+    "lanes": "fixed",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -4931,7 +4969,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "race2": null,
@@ -4942,7 +4980,10 @@
    "fight": null,
    "race": null,
    "mazedash": null,
-   "vacuum": null
+   "vacuum": null,
+   "league": null,
+   "mower": null,
+   "plow": null
   },
   "subjects": {
    "sides": 2,
@@ -4953,16 +4994,18 @@
    "downhill": 4,
    "fight": null,
    "race": null,
-   "mazedash": 0,
-   "vacuum": 6
+   "mazedash": 5,
+   "vacuum": 12,
+   "league": 0,
+   "mower": 6,
+   "plow": 6
   },
   "extra": [
-   "downhill",
    "fight",
    "mazedash",
-   "mazerun",
+   "mower",
+   "plow",
    "race2",
-   "sinksort",
    "vacuum"
   ],
   "winners": [
