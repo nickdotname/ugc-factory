@@ -1,5 +1,5 @@
 # The maths films of `proof3d` (studio/proof3d_video.py) are hours of Cycles, so they are drawn here in parts. Runs only on pushes to the
-# proof3d-try branch; the first line of the commit message says what: "stills 0,3.5,12" (seconds), "film" (all of it) or
+# proof3d-try branch; the first line of the commit message says what: "stills 0,3.5,12" (seconds), "film" (all of it), "draft" (all of it, small and rough, to watch the motion) or
 # "again RUN_ID 120-180,400-410" (these pictures anew, the rest from that run). Results: branch proof3d-out. Nothing is posted.
 name: proof3d-try
 on:
@@ -20,7 +20,8 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re
-          w = os.environ['M'].split('\n')[0].split(); mode = w[0] if w and w[0] in ('stills', 'film', 'again') else 'none'; base = ''; N = 582; k = 14
+          w = os.environ['M'].split('\n')[0].split(); mode = w[0] if w and w[0] in ('stills', 'film', 'draft', 'again') else 'none'; base = ''; N = 582; k = 28
+          if mode == 'draft': k = 6
           if mode == 'stills': fr = sorted({round(float(x) * 30) for x in w[1].split(',')}); k = min(4, len(fr))
           elif mode == 'again': base = str(int(w[1])); fr = sorted({i for r in w[2].split(',') for i in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1)}); k = min(k, len(fr))
           else: fr = list(range(N))
@@ -33,7 +34,7 @@ jobs:
     timeout-minutes: 175
     strategy:
       fail-fast: false
-      max-parallel: 7         # leave runners to publishing and the other work
+      max-parallel: 12        # leave runners to publishing and the other work
       matrix: {part: "${{ fromJson(needs.plan.outputs.parts) }}"}
     steps:
       - uses: actions/checkout@v4
@@ -42,8 +43,8 @@ jobs:
       - run: |
           bash scripts/apt_install.sh libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3
           pip install -q "bpy==5.3.1" numpy
-      - env: {PART: "${{ matrix.part }}"}
-        run: python studio/proof3d/scene.py out --pictures "$PART" --w 1080 --samples 56 2>&1 | grep -v Fra
+      - env: {PART: "${{ matrix.part }}", SIZE: "${{ needs.plan.outputs.mode == 'draft' && '--w 360 --samples 6' || '--w 1080 --samples 56' }}"}
+        run: python studio/proof3d/scene.py out --pictures "$PART" $SIZE 2>&1 | grep -v Fra
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: "part${{ strategy.job-index }}", path: out, retention-days: 3, compression-level: 0}
@@ -66,7 +67,7 @@ jobs:
         run: |
           [ -d base ] && cp -rn base/. frames/ || true; mkdir -p out; bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" scipy soundfile pillow opencv-python-headless
           if [ "$MODE" = stills ]; then for f in frames/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "out/$(basename "$f" .png).jpg"; done
-          else python studio/proof3d_video.py studio/songs/myth-of-sisyphus 1 out/wheels.mp4; python studio/proof3d_video.py studio/songs/myth-of-sisyphus 1 out/wheels.jpg --frames auto; fi
+          else python studio/proof3d_video.py studio/songs/myth-of-sisyphus 1 out/wheels.mp4; python studio/proof3d_video.py studio/songs/myth-of-sisyphus 1 out/wheels.jpg --frames auto; fi; [ "$MODE" = draft ] && for f in out/wheels.*; do mv "$f" "${f/wheels/draft}"; done || true
       - env: {T: "${{ github.token }}"}
         run: |
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"; U="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"

@@ -136,7 +136,7 @@ class Scene:
         self.tail = bpy.data.objects.new('tail', None); self.s.collection.objects.link(self.tail); self.tail.parent = f; self.tail.location = (-.72, .10, .02)
         for s in (-1, 1): o = ball('tf', .42, M['fish'], self.tail, (-.30, 0, .24 * s), (1.05, .22, .60)); o.rotation_euler = (0, .62 * s, 0)
         o = ball('dorsal', .36, M['fish'], f, (-.12, .02, .70), (1.15, .22, .75)); o.rotation_euler = (0, -.35, 0); self.fins = []
-        for s in (-1, 1): o = ball('fin', .28, M['fish'], f, (.02, -.62 if s < 0 else .62, -.22), (.95, .26, .55)); self.fins.append((o, s))
+        for s in (-1, 1): o = ball('fin', .28, M['fish'], f, (-.10, -.80 if s < 0 else .74, -.20), (.95, .26, .55)); self.fins.append((o, s))
         self.eyes = []; lidm = mat('lid', '#f0640c', .3, .8, .2)
         for s, at in ((-1, (.30, -.56, .26)), (1, (.74, -.12, .28))):                          # both look out of the bowl at us
             e = bpy.data.objects.new('eye', None); self.s.collection.objects.link(e); e.parent = f; e.location = at; ball('ew', .27, M['white'], e); pu = bpy.data.objects.new('pu', None); self.s.collection.objects.link(pu); pu.parent = e; ball('ep', .165, M['black'], pu, (0, -.165, 0), (1, .7, 1)); ball('eg', .05, mat('spark', '#ffffff', .2, 0, emit=3), pu, (-.06, -.275, .07), seg=16)
