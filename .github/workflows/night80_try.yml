@@ -63,16 +63,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - uses: actions/download-artifact@v4
-        if: needs.list.outputs.from == ''
-        with: {pattern: "plates-*", path: plates}
-      - uses: actions/download-artifact@v4
         if: needs.list.outputs.from != ''
         with: {pattern: "plates-*", path: plates, run-id: "${{ needs.list.outputs.from }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        if: needs.list.outputs.one == '1'
+        with: {pattern: "plates-*", path: fresh}
       - name: film
         run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" pillow scipy soundfile librosa
-          mkdir -p small; for d in plates/plates-*; do mv "$d" "plates/${d#plates/plates-}"; done
+          mkdir -p small plates fresh; for d in fresh/plates-*; do [ -d "$d" ] && rm -rf "plates/${d#fresh/}" && mv "$d" plates/; done; for d in plates/plates-*; do mv "$d" "plates/${d#plates/plates-}"; done
           python - <<'E' 2>&1 | tee small/film.txt
           import json, os, subprocess, sys, time
           j = json.load(open('studio/night80/try.json')); f = j['film']; a = time.time()

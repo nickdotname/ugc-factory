@@ -212,7 +212,7 @@ class Scene:
     def sky_row(self, d, spans, lit=.08, m='far', order=None, scale=1.0, style=None):
         """Towers placed by where they are on screen: spans of (left, right, how high as a slope) at distance d."""
         for a, b, sl in spans:
-            xa, xb = (self.cam_at.x + u * self.fov / 2 * d for u in (a, b)); self.tower((xa + xb) / 2, self.cam_at.y + d, xb - xa, self.cam_at.z + sl * d, min(40, (xb - xa)), lit, order, style, m, scale)
+            xa, xb = (self.cam_at.x + u * self.fov / 2 * d for u in (a, b)); self.tower((xa + xb) / 2, self.cam_at.y + d, xb - xa, self.cam_at.z + sl * d, min(40, (xb - xa)), lit, order, style, m, scale, bay=1.5, floor=2.7)
 
     def walkup(self, x0, x1, y, h, m='brick', lit=.12, floor=3.3, bay=2.6, dp=10, trim='trim', escape=None, group=None, order=None, z0=0.0, sills=True, frames=True, lit_from=0.0):
         """A near brick building facing us: sills, lintels, window frames, a cornice, perhaps a fire escape."""
