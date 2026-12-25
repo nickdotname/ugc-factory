@@ -171,6 +171,18 @@
     "queue",
     "flats"
    ]
+  },
+  "accel": {
+   "route": [
+    "grand",
+    "coast",
+    "night",
+    "spring"
+   ],
+   "hook": [
+    "0",
+    "1"
+   ]
   }
  },
  "nightly": [
@@ -2173,6 +2185,61 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_accel_580956.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "accel",
+   "seed": 580956,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "route": "night",
+    "lands": [
+     "shroom",
+     "clouds",
+     "pines",
+     "meadow",
+     "city",
+     "sea",
+     "blossom",
+     "mesa",
+     "pines"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 128.73,
+    "t1": 145.923
+   },
+   "knobs": {
+    "route": "night",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
@@ -2287,6 +2354,18 @@
    "place": [
     "queue",
     "flats"
+   ]
+  },
+  "accel": {
+   "route": [
+    "grand",
+    "coast",
+    "night",
+    "spring"
+   ],
+   "hook": [
+    "0",
+    "1"
    ]
   }
  },
