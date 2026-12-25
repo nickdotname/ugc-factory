@@ -1,0 +1,41 @@
+   45 s  ready
+   92 s  0.0  heard 0.99  3.46 words/s  pitch [94, 137, 210]  = 6.12   Day 4. This bound has 27 days to save their practice room. They need a thousand followers, or Gary, their landlord, makes it a pickleball court.
+  127 s  0.1  heard 1.00  3.74 words/s  pitch [96, 134, 216]  = 6.80   Day 4. This band has 27 days to save their practice room, they need a thousand followers, or Gary, their landlord, makes it a pickleball court.
+  167 s  0.2  heard 1.00  3.39 words/s  pitch [95, 143, 216]  = 6.68   Day four, this band has 27 days to save their practice room. They need a thousand followers, or Gary, their landlord, makes it a pickleball court.
+  207 s  0.3  heard 1.00  3.31 words/s  pitch [97, 167, 238]  = 6.64   Day 4. This band has 27 days to save their practice room. They need a thousand followers or Gary, their landlord, makes it a pickleball court.
+  229 s  5.0  heard 1.00  3.82 words/s  pitch [100, 120, 161]  = 6.42   Gary says it's the best Christmas of his life. So the room is saved? No.
+  250 s  5.1  heard 1.00  4.13 words/s  pitch [116, 190, 221]  = 6.43   Gary says it's the best Christmas of his life, so the room is saved? No.
+  270 s  5.2  heard 1.00  4.18 words/s  pitch [100, 137, 229]  = 6.60   Gary says it's the best Christmas of his life, so the room is saved? No.
+  289 s  5.3  heard 1.00  5.07 words/s  pitch [116, 158, 199]  = 5.86   Gary says it's the best Christmas of his life, so the room is saved? No.
+   30 s  ready
+  105 s  1.0  heard 0.99  3.84 words/s  pitch [94, 140, 212]  = 6.18   picked his Christmas present. The top comment said, A kayak. So Gary gets a kayak. Maybe he forgets about pickleball. But they forgot the paddle.
+  164 s  1.1  heard 1.00  3.59 words/s  pitch [108, 152, 219]  = 6.66   you picked his Christmas present. The top comment said, a kayak. So Gary gets a kayak. Maybe he forgets about pickleball, but they forgot the paddle.
+  220 s  1.2  heard 1.00  3.85 words/s  pitch [104, 160, 222]  = 6.69   You picked his Christmas present. The top comment said, A kayak. So Gary gets a kayak. Maybe he forgets about pickleball. But they forgot the paddle.
+  273 s  1.3  heard 1.00  4.12 words/s  pitch [107, 198, 257]  = 6.63   you picked his Christmas present. The top comment said, a kayak. So Gary gets a kayak, maybe he forgets about pickleball, but they forgot the paddle.
+  325 s  6.0  heard 1.00  4.06 words/s  pitch [125, 165, 236]  = 6.46   He still wants his pickleball court, but for now, he needs somewhere to park a kayak and he charges them $50 for the parking.
+  381 s  6.1  heard 1.00  3.68 words/s  pitch [128, 189, 243]  = 6.64   He still wants his pickleball court, but for now he needs somewhere to park a kayak, and he charges them $50 for the parking.
+  437 s  6.2  heard 1.00  3.63 words/s  pitch [90, 150, 240]  = 6.80   he still wants his pickleball court, but for now he needs somewhere to park a kayak and he charges them $50 for the parking.
+  491 s  6.3  heard 1.00  3.80 words/s  pitch [104, 183, 251]  = 6.79   He still wants his pickleball court, but for now, he needs somewhere to park a kayak and he charges them $50 for the parking.
+   35 s  ready
+   71 s  2.0  heard 1.00  3.64 words/s  pitch [90, 119, 175]  = 6.64   Luckily, Gary owns a paddle, a pickleball paddle, so off he goes. An hour later, he is a mile away.
+   97 s  2.1  heard 1.00  3.99 words/s  pitch [87, 117, 152]  = 6.42   Luckily, Gary owns a paddle. A pickleball paddle. So off he goes. An hour later, he is a mile away.
+  124 s  2.2  heard 1.00  3.52 words/s  pitch [90, 117, 218]  = 6.75   Luckily, Gary owns a paddle, a pickleball paddle, so off he goes. An hour later, he is a mile away.
+  150 s  2.3  heard 0.98  3.58 words/s  pitch [82, 108, 125]  = 5.74   Luckily, Gary owns a paddle, a thickleball paddle, so off he goes. An hour later, he is a mile away.
+  178 s  7.0  heard 1.00  3.89 words/s  pitch [110, 170, 237]  = 6.68   So that's day 4, still 312 followers, negative $820, and a kayak where the drums go.
+  204 s  7.1  heard 1.00  4.42 words/s  pitch [89, 116, 228]  = 6.48   So that's day four, still 312 followers, negative $820, and a kayak where the drums go.
+  230 s  7.2  heard 1.00  4.29 words/s  pitch [116, 181, 225]  = 6.38   So that's day 4, still 312 followers, negative $820, and a kayak where the drums go.
+  255 s  7.3  heard 1.00  4.47 words/s  pitch [91, 182, 238]  = 6.46   So that's day 4, still 312 followers, negative $820, and a kayak where the drums go.
+   40 s  ready
+   82 s  3.0  heard 1.00  3.42 words/s  pitch [111, 121, 206]  = 6.48   The band texts him. Gary says he is not lost. Then he asks if whales bite.
+  113 s  3.1  heard 0.99  3.48 words/s  pitch [98, 145, 201]  = 6.06   The band text him, Gary says he is not lost, then he asks if whales bite.
+  140 s  3.2  heard 1.00  3.92 words/s  pitch [136, 185, 242]  = 6.47   The band texts him. Gary says he is not lost. Then he asks if whales bite.
+  165 s  3.3  heard 0.96  4.66 words/s  pitch [151, 195, 238]  = 4.26   The band text him. Gary says he has not lost, then he asks if whales bite.
+  208 s  8.0  heard 1.00  3.51 words/s  pitch [87, 162, 216]  = 6.74   Being nice did not work, so tomorrow they try being scary. What is Gary secretly scared of? You decide. The top comment is what happens.
+  254 s  8.1  heard 1.00  3.38 words/s  pitch [116, 176, 225]  = 6.51   Being nice did not work. So tomorrow, they try being scary. What is Gary secretly scared of? You decide. The top comment is what happens.
+  297 s  8.2  heard 0.98  3.65 words/s  pitch [95, 191, 236]  = 6.17   Being nice did not work, so tomorrow, they try being scary. What is Gary secretly scared of? You decide. The talk comment is what happens.
+  338 s  8.3  heard 1.00  3.78 words/s  pitch [90, 166, 242]  = 6.80   Being nice did not work, so tomorrow they try being scary. What is Gary secretly scared of? You decide. The top comment is what happens.
+   33 s  ready
+   89 s  4.0  heard 0.96  4.21 words/s  pitch [103, 127, 192]  = 4.64   So they send their 12 dogs, long story, and the dogs tell him all the way home.
+  128 s  4.1  heard 0.98  4.56 words/s  pitch [104, 197, 259]  = 5.77   So they send their 12 dogs, long story, and the dogs tow them all the way home.
+  167 s  4.2  heard 1.00  4.47 words/s  pitch [100, 133, 217]  = 6.40   so they send their 12 dogs. Long story, and the dogs tow him all the way home.
+  206 s  4.3  heard 0.95  4.38 words/s  pitch [132, 158, 213]  = 4.35   So they send our 12 dogs, long story, and the dogs tow him all the way home.
