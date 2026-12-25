@@ -1,0 +1,76 @@
+# Samples of the night80 style (studio/night80_video.py) for review. Runs only on pushes to night80-try; results go to the branch night80-try-out.
+# studio/night80/try.json: {"w":, "h":, "spp":, "seed":, "places": [...], "opts": {}, "film": {"song":, "window":} or null}
+name: night80-try
+on:
+  push:
+    branches: [night80-try]
+permissions:
+  contents: write
+concurrency: {group: night80-try, cancel-in-progress: false}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {places: "${{ steps.l.outputs.places }}", film: "${{ steps.l.outputs.film }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio/night80, fetch-depth: 1}
+      - id: l
+        run: python3 -c 'import json;j=json.load(open("studio/night80/try.json"));print("places="+json.dumps(j["places"]));print("film="+("1" if j.get("film") else ""))' >> "$GITHUB_OUTPUT"
+  place:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {place: "${{ fromJson(needs.list.outputs.places) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3
+          pip install -q "bpy>=4.2,<5" "opencv-python-headless>=4.8,<4.12" "numpy<2.3" pillow
+      - name: render
+        env: {P: "${{ matrix.place }}"}
+        run: |
+          mkdir -p out/$P small; python - <<'E' 2>&1 | grep -v "^Fra:\|^Saved\|^ Time\|^$" | tee small/$P.txt
+          import json, os, subprocess, sys
+          j = json.load(open('studio/night80/try.json')); p = os.environ['P']; o = j.get('opts', {}).get(p, {})
+          r = subprocess.run([sys.executable, 'studio/night80/render.py', p, str(j['seed']), 'out/' + p, str(j['w']), str(j['h']), str(j['spp']), json.dumps(o)]); print('exit', r.returncode, os.cpu_count(), 'cpus')
+          E
+          python studio/night80/plates.py pack out/$P && python studio/night80/plates.py small out/$P small/$P
+      - uses: actions/upload-artifact@v4
+        with: {name: "plates-${{ matrix.place }}", path: "out/${{ matrix.place }}", retention-days: 3}
+      - &publish
+        name: publish to night80-try-out
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for k in 1 2 3 4 5 6 7 8; do rm -rf "$RUNNER_TEMP/o"; mkdir "$RUNNER_TEMP/o"; cd "$RUNNER_TEMP/o"; git init -q -b night80-try-out; git remote add origin "$url"; git fetch -q --depth 1 origin night80-try-out && git reset -q --hard FETCH_HEAD
+            cp -r "$GITHUB_WORKSPACE/small/." .; git add -A; git commit -qm "night80 samples"; git push -q origin night80-try-out && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
+  film:
+    needs: [list, place]
+    if: needs.list.outputs.film == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "plates-*", path: plates}
+      - name: film
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" pillow scipy soundfile librosa
+          mkdir -p small; for d in plates/plates-*; do mv "$d" "plates/${d#plates/plates-}"; done
+          python - <<'E' 2>&1 | tee small/film.txt
+          import json, os, subprocess, sys, time
+          j = json.load(open('studio/night80/try.json')); f = j['film']; a = time.time()
+          e = dict(os.environ, CQ_WINDOW=f['window'], CQ_KNOBS=json.dumps(f.get('knobs', {})), CQ_NIGHT80_PLATES='plates', CQ_PRESET='slow', CQ_CRF='17', CQ_MAXRATE='16M', CQ_BUFSIZE='32M')
+          r = subprocess.run([sys.executable, '-u', 'studio/night80_video.py', 'studio/songs/' + f['song'], str(j['seed']), 'small/sample.mp4'], env=e); print('exit', r.returncode, round(time.time() - a), 's')
+          E
+      - *publish
