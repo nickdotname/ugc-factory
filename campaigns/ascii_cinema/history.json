@@ -2880,8 +2880,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-03317ba5-7658-4ef3-be18-9059b620a0ee",
+      "post_ids": {
+        "cinema_ig": "igo-03317ba5-7658-4ef3-be18-9059b620a0ee"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
