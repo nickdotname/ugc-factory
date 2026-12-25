@@ -66,11 +66,11 @@ accounts:
   names: [races_ig]
 
 posting:
-  posts_per_day: 9 # 2026-12-23 experiments: + 1 race2 (winning 4.66x, n=7). 2026-12-22 experiments: + 1 race2 (winning 9.52x, n=6). 2026-12-20: + 1 fight (algorithms fight for one arena; Dylan saw the samples: "These are strong"), its slot reserved by selection.style_quota. 2026-12-17: + 1 cs (CS explainers; Dylan: "this all looks ready"). 2026-12-16: + 1 race2 (pi / primes; Dylan saw the samples). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 5 until docs/brain/reviews/2026-11-26
+  posts_per_day: 10 # 2026-12-25 experiments: + 1 race2 (winning 4.25x, n=7). 2026-12-23 experiments: + 1 race2 (winning 4.66x, n=7). 2026-12-22 experiments: + 1 race2 (winning 9.52x, n=6). 2026-12-20: + 1 fight (algorithms fight for one arena; Dylan saw the samples: "These are strong"), its slot reserved by selection.style_quota. 2026-12-17: + 1 cs (CS explainers; Dylan: "this all looks ready"). 2026-12-16: + 1 race2 (pi / primes; Dylan saw the samples). # 2026-12-16: + 1 pick a side (style `sides`, Dylan saw the samples: "Once this is all ready I want the accounts to start posting these formats today").            # 5 until docs/brain/reviews/2026-11-26
   cover_at_sec: 4          # 2026-12-22, was 3: race and race2 were still behind their countdown's "1"; at 5 a winner can be in. the grid cover: the race with its title on, not the empty first frame
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
-  max_buffer_queue: 18   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
+  max_buffer_queue: 20   # 2026-12-21: 2 x posts_per_day. At 10 an account with more than ~8 a day never got its full day booked (physics/petri/illusions posted 6-9 of 12-13)
   max_backlog_days: 1
   # Keeps these posts off the minute another campaign uses on the same
   # accounts.
@@ -174,7 +174,7 @@ selection:
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
   # 2026-12-20: fight goes live with one slot a day of its own (and no more); the ordinary selector fills the rest.
-  style_quota: {league: 1, fight: 2, mower: 1, plow: 1, race2: 1, vacuum: 2, mazedash: 1}   # 2026-12-24: mazerun's slot to vacuum's second.   # 2026-12-22 new formats live (Dylan). race2 2026-12-22 experiments
+  style_quota: {league: 1, fight: 2, mower: 1, plow: 1, race2: 2, vacuum: 2, mazedash: 1}   # 2026-12-25 experiments: race2 2 (winning 4.25x). 2026-12-24: mazerun's slot to vacuum's second.   # 2026-12-22 new formats live (Dylan). race2 2026-12-22 experiments
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.

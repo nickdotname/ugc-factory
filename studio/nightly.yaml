@@ -424,7 +424,7 @@ targets:
   - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
     style: race2
     experiment: true
-    per_night: 1             # 2026-12-24: one slot to the plow race
+    per_night: 2             # 2026-12-25 experiments: winning 4.25x (1,628 vs 383, n=7; 6 of 7 past 800): +1, posts_per_day 9 -> 10. 1 from 2026-12-24: one slot to the plow race
     join: 20
   - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
     style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
