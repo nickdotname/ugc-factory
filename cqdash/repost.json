@@ -8,8 +8,8 @@
    "what": "office",
    "posted": "2026-12-23T22:58:02.609583Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/ce4c60de-1cf2-43cb-b493-457630b4c50e.mp4",
-   "score": 5433.5,
-   "views": 543346
+   "score": 5448.6,
+   "views": 544858
   },
   {
    "handle": "digital.petri.dish",
@@ -48,6 +48,16 @@
    "saves": 5
   },
   {
+   "handle": "algorithm.races",
+   "song": "Passage (Waiting)",
+   "style": "fight",
+   "what": "voronoi-wall-open-levy · circle · cross",
+   "posted": "2026-12-24T00:21:46.441887Z",
+   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/edffe84f-3204-4310-ade7-bb8fb9af7078.mp4",
+   "score": 242.7,
+   "views": 24274
+  },
+  {
    "handle": "psychedelic.station",
    "song": "Notta Problem",
    "style": "tripintro",
@@ -58,16 +68,6 @@
    "views": 1673,
    "shares": 22,
    "saves": 10
-  },
-  {
-   "handle": "algorithm.races",
-   "song": "Passage (Waiting)",
-   "style": "fight",
-   "what": "voronoi-wall-open-levy · circle · cross",
-   "posted": "2026-12-24T00:21:46.441887Z",
-   "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/edffe84f-3204-4310-ade7-bb8fb9af7078.mp4",
-   "score": 212.1,
-   "views": 21208
   },
   {
    "handle": "psychedelic.station",
