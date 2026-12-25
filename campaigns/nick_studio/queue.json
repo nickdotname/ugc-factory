@@ -36,12 +36,22 @@
       "first_comment": "🎧 Notta Problem by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-26T17:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "sound off, you can still read it. sound on is better.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
