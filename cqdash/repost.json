@@ -51,27 +51,27 @@
   },
   {
    "handle": "ascii.terminal.dreams",
-   "song": "Evil Close Quarters",
-   "style": "cover_ascii",
-   "what": "station",
-   "posted": "2026-12-24T17:51:59.598294Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/b745a4c3-6ca0-49f8-821c-eda70a0a95cb.mp4",
-   "score": 70.6,
-   "views": 1456,
-   "shares": 0,
-   "saves": 14
-  },
-  {
-   "handle": "ascii.terminal.dreams",
    "song": "Passage (Waiting)",
    "style": "cover_ascii",
    "what": "tunnel",
    "posted": "2026-12-25T00:32:19.234852Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/bd34625e-011f-4836-9360-5be20d61289e.mp4",
-   "score": 70.5,
-   "views": 645,
-   "shares": 5,
-   "saves": 6
+   "score": 84.1,
+   "views": 809,
+   "shares": 6,
+   "saves": 7
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Evil Close Quarters",
+   "style": "cover_ascii",
+   "what": "station",
+   "posted": "2026-12-24T17:51:59.598294Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/b745a4c3-6ca0-49f8-821c-eda70a0a95cb.mp4",
+   "score": 70.9,
+   "views": 1493,
+   "shares": 0,
+   "saves": 14
   },
   {
    "handle": "tiny.code.loops",
