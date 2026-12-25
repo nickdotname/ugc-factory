@@ -4351,6 +4351,64 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_timing_621083.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "timing",
+   "seed": 621083,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "caption": "pause on the snare",
+    "source": "stems",
+    "hits": [
+     63,
+     132,
+     241,
+     292,
+     333,
+     367,
+     384,
+     436
+    ],
+    "final": 544,
+    "traps": [
+     350,
+     395,
+     407,
+     447,
+     459,
+     470
+    ],
+    "levels": [
+     2.102,
+     6.684,
+     11.295
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "catch",
+    "palette": "crystal",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
