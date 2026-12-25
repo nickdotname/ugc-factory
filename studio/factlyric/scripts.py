@@ -9,7 +9,7 @@ The world of the same name is studio/factlyric/worlds/<name>.py. Nothing is said
 
 S = {
     'mites': dict(
-        song='fixation', sung=96.72, end=109.55,
+        song='fixation', sung=96.72, end=109.55, clear=.36,
         lines=['Right now, tiny animals are living in your face.', 'They have eight legs.', 'All day they hide, head down, in your eyelashes.', 'Mostly harmless.', 'When the light goes off, they come out.'],
         hook="They only visit me when I'm sleeping", rows=[['They only', 'visit me when', "I'm sleeping,"], ['talking to me', 'on my shoulder'], ['like damn', "it's a demon."], ["Fillin' the void", 'like a heathen,'], ["don't even know", "what's the reason."],
               ['Stuck in my', 'own head'], ["like it's", 'treason,'], ["still thinkin'", 'bout stress'], ["while I'm", 'breathing.'], ["Can't go outside,", 'it be freezing']],

@@ -118,7 +118,7 @@ def _drawn(tmp_path, seed, **env):
 
 def test_two_takes_half_and_half_and_one_question(tmp_path):
     import json
-    t = next(t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'doubling'); assert t['dice'] == {'take': {'still': 1, 'flying': 1}} and t['per_night'] == 1
+    t = next(t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'doubling'); assert t['dice'] == {'take': {'still': 1, 'flying': 1}} and t['per_night'] == 0
     dice = dict(CQ_DICE=json.dumps(t['dice']))                             # as nightly.py sends it: it takes `take` out of the learner's picks and the renderer tosses
     for q in ('sand', 'blocks'):
         got = _drawn(tmp_path, range(1000, 1400), CQ_KNOBS=json.dumps({'question': q}), **dice); still = sum(k['knobs']['take'] == 'still' for _, k in got); assert 160 < still < 240, (q, still)
