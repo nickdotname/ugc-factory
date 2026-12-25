@@ -36,10 +36,20 @@
       "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-26T18:15:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,7 +89,17 @@
       "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nyc_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
