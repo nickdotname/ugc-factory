@@ -1,0 +1,13 @@
+frame 0 of 558
+frame 60 of 558
+frame 120 of 558
+frame 180 of 558
+frame 240 of 558
+frame 300 of 558
+frame 360 of 558
+frame 420 of 558
+frame 480 of 558
+frame 540 of 558
+done /home/runner/work/ugc-factory/ugc-factory/out/films/glass.mp4 18.6 s
+opener glass: 2.50 s, the switch at 57.07 in the song, 19.9 s in all; put in front in 48 s
+753 seconds in all

@@ -1,0 +1,1 @@
+{"knobs": {"opener": "glass", "verse": "glass"}, "menu": {"opener": ["none", "glass", "phone", "balloon", "dominoes"], "verse": ["glass"]}, "weights": {"opener": {"none": 0.0, "glass": 1.0, "phone": 1.0, "balloon": 1.0, "dominoes": 0.0}}, "plan": {"t0": 54.567, "t1": 74.5, "opener": {"name": "glass", "secs": 2.5, "switch": 57.067}}}
