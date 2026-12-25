@@ -8261,6 +8261,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_turing_680529.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "turing",
+   "seed": 680529,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "coral",
+    "palette": "reef",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
