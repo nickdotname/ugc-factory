@@ -8,13 +8,13 @@ posts wait in `outbox/yto-*.json` beside Instagram's and the same `publish.yml` 
 Read this before the first channel; several steps take days and the quota numbers disagree between sources.
 
 - **One Cloud project, one OAuth client.** APIs & Services → enable **YouTube Data API v3** → Credentials →
-  OAuth client ID, type **Desktop app**. Its client id and secret become the GitHub secrets `YT_CLIENT_ID` and
-  `YT_CLIENT_SECRET`, shared by every channel.
-- **OAuth consent screen and the API audit.** Until the project passes Google's **API Services Audit**, every
-  video uploaded through it is **locked to private** whatever `privacyStatus` says, and a "Testing" consent screen
-  revokes refresh tokens after seven days. Publish the consent screen, then submit the *YouTube API Services -
-  Audit and Quota Extension Form* (linked from the Data API quota page in the Cloud Console). Expect questions and
-  a wait of days to weeks. Submit it on day one; nothing public ships before it clears.
+  OAuth client ID, type **Web application** (section 2). Its client id and secret end up as the GitHub secrets
+  `YT_CLIENT_ID` and `YT_CLIENT_SECRET`, shared by every channel. The project is `close-quarters-518816`.
+- **Consent screen: published, not "Testing".** A Testing screen ends refresh tokens after seven days. It needs a home
+  page, a privacy page (`connect.closequarters.vip/connect/privacy`, in `cqconnect/worker.js`) and the domain. Google
+  shows "Google hasn't verified this app" to whoever connects a channel: that is us, so Advanced → continue is fine.
+- **Public uploads.** Google dropped the rule that locked uploads from unaudited projects to private on 2026-11-02 (read
+  2026-12-25). If a public upload still lands private, that rule is why: submit the *Audit and Quota Extension Form*.
 - **Quota.** The cached docs say 10,000 units a day per project, 1,600 per upload (six uploads); later reports say
   uploads got a bucket of their own around 100 a day. **The figures conflict: read them in the Cloud Console
   (APIs & Services → YouTube Data API v3 → Quotas) and ask for more on the same form.** The publisher keeps its own
@@ -23,8 +23,11 @@ Read this before the first channel; several steps take days and the quota number
   `quota_exhausted`; the post waits for the next run.
 - **Brand Account channels under one Google login.** youtube.com → avatar → Switch account → View all channels →
   Create a channel. Each is picked in the consent chooser, so each needs its own refresh token (`YT_REFRESH_TOKEN_n`).
-- **Phone-verify every channel** (youtube.com/verify, one phone can verify two channels a year). Unverified channels
-  are capped at about 10 uploads a day and cannot upload over 15 minutes; verification lifts both.
+- **Verification, once.** One phone number verifies two channels a year, so only @algorithmraces is verified (phone and
+  ID, 2026-12-25): YouTube asked for that before a second channel could be made. The rest stay unverified: fewer uploads a
+  day and nothing over 15 minutes, which Shorts never need.
+- **Handles take no dots** (@algorithmraces). The create form's picture picker cannot be filled from a script; Studio →
+  Customization → Profile can.
 - **Shorts are detected, not declared:** vertical (or square) and under three minutes. Our renders are 1080x1920 and
   under 60s. No `#Shorts` needed, but it does no harm.
 - **Scopes:** `youtube.upload` (the insert) and `youtube.readonly` (the figures). Watch time needs the YouTube
@@ -33,19 +36,20 @@ Read this before the first channel; several steps take days and the quota number
 
 ## 1. The channel (operator, ~10 min)
 1. Create the Brand Account channel under the band's Google login; handle, picture, description linking the band.
-2. Phone-verify it. Settings → Channel → Feature eligibility must show "Intermediate features" on.
+2. No verification (see section 0).
 3. In YouTube Studio → Settings → Upload defaults: nothing needed; the publisher sends title, description, tags,
    category 10 (Music), public, not made for kids, on every upload.
 
-## 2. The token (operator's laptop, never CI)
-```
-export YT_CLIENT_ID=... YT_CLIENT_SECRET=...     # from the Cloud Console; not in chat, not in the repo
-python scripts/yt_connect.py 3                   # the next free slot, 1-16
-```
-A browser opens; **pick the channel, not the login's own channel**, in the chooser. The script stores the refresh
-token as the GitHub secret `YT_REFRESH_TOKEN_3` through `gh` (or, with `--no-gh`, into a 0600 file for
-`gh secret set ... <` and deletion). It prints only the channel id and title. If Google returns no refresh token,
-revoke the app at myaccount.google.com/permissions and run it again (`prompt=consent` is already set).
+## 2. The token (from any phone)
+1. Add the channel to `cqconnect/youtube.json` (id, name, next free `YT_REFRESH_TOKEN_n`, 1-30) and merge it.
+2. Dylan opens **connect.closequarters.vip/connect/yt**, taps the channel, picks the same channel on Google's list, ticks
+   both boxes, Continue. A wrong pick is refused and nothing is kept.
+3. The `connect` job (every 15 minutes) saves the token, and the client id and secret, as GitHub secrets.
+
+The worker `cq-connect` needs `YT_CLIENT_ID` and `YT_CLIENT_SECRET` (Cloudflare → Settings → Variables and Secrets, as
+secrets, pasted by the operator). The OAuth client is type **Web application**, redirect
+`https://connect.closequarters.vip/connect/yt/callback`. `scripts/yt_connect.py` is the old laptop way and still works
+with a Desktop client.
 
 ## 3. The repo (PR)
 1. `accounts.yaml`:
@@ -64,7 +68,7 @@ revoke the app at myaccount.google.com/permissions and run it again (`prompt=con
 3. The campaign: `accounts: allow [rotation_yt]` and a `title:` on every description record (the hook line);
    the song credit goes in the description, the first comment is appended to it (Shorts have no first-comment API).
 4. Workflows that build publishers (`publish.yml`, `topup.yml`, `metrics.yml`) need the env lines
-   `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_1` … `YT_REFRESH_TOKEN_16` (and `YT_DAILY_UPLOADS` to change
+   `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_1` … `YT_REFRESH_TOKEN_30` (and `YT_DAILY_UPLOADS` to change
    the cap). Like the `IG_TOKEN_n` slots, they are named once and never edited per account.
 5. Update [[accounts]] and [[log]].
 
@@ -75,6 +79,6 @@ revoke the app at myaccount.google.com/permissions and run it again (`prompt=con
 - Log events: `youtube_post_published`, `quota_exhausted` (the ledger said no), `youtube_quota_refused` (YouTube
   said no: `quotaExceeded` or `uploadLimitExceeded`; the post waits), `youtube_reauth_needed` (names the secret to
   refill with `yt_connect.py`; the channel is skipped until then).
-- Private uploads on a public setting mean the audit has not cleared. Nothing in the repo fixes that.
+- Private uploads on a public setting mean Google still wants the audit. Nothing in the repo fixes that.
 - Figures: `videos.list part=statistics` → views, reactions (likes), comments, into the same `PostMetrics` the
   Instagram posts use. No watch time yet.
