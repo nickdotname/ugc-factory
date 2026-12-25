@@ -288,7 +288,13 @@
     "kitchen",
     "living",
     "office",
-    "studio"
+    "studio",
+    "flour",
+    "kids",
+    "party",
+    "pets",
+    "salon",
+    "workshop"
    ],
    "palette": [
     "arcade",
@@ -305,6 +311,16 @@
     "left",
     "middle",
     "right"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "mazedash": {
@@ -4700,6 +4716,98 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_vacuum_229083.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "vacuum",
+   "seed": 229083,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 47.66,
+    "land": 12.57,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 448,
+    "at_the_line": {
+     "spiral": 0.726,
+     "rows": 0.994,
+     "greedy": 1.0,
+     "bounce": 0.797
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "hall",
+    "palette": "arcade",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s07_vacuum_696411.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "vacuum",
+   "seed": 696411,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 148.5,
+    "land": 14.6,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 385,
+    "at_the_line": {
+     "rows": 1.0,
+     "bounce": 0.671,
+     "nearest": 0.989,
+     "greedy": 0.999
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "flour",
+    "palette": "candy",
+    "winner": "rows",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -5084,11 +5192,17 @@
   "vacuum": {
    "room": [
     "bedroom",
+    "flour",
     "hall",
+    "kids",
     "kitchen",
     "living",
     "office",
-    "studio"
+    "party",
+    "pets",
+    "salon",
+    "studio",
+    "workshop"
    ],
    "palette": [
     "arcade",
@@ -5105,6 +5219,16 @@
     "left",
     "middle",
     "right"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "mazedash": {
