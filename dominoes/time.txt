@@ -1,1 +1,1 @@
-230 seconds at 26% and 5 samples
+2896 seconds at 66% and 18 samples
