@@ -82,5 +82,6 @@ class Guest:
         for q in self.lid: q.rotation_euler = (a, 0, 0)
 
     def hide(self, off):
+        off = bool(off)
         def go(o): o.hide_render = off; [go(c) for c in o.children]
         go(self.root)

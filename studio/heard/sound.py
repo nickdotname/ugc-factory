@@ -27,14 +27,17 @@ def room(x, rt=.32, wet=.10, seed=2):
     return x + wet * np.stack([signal.fftconvolve(x.mean(1), ir[:, k])[:len(x)] for k in (0, 1)], 1)
 
 
-def attacks(x, g, thr=.16, gap=.07):
-    """Where hits start (s) and how strong they are: the 2 ms envelope's rises, moved back to a quarter of the way up."""
-    m = np.abs(x).max(1); k = int(.002 * SR); e = np.sqrt(np.convolve(m ** 2, np.ones(k) / k, 'same')); h = int(.001 * SR); e = e[::h]; top = np.percentile(e, 99.7); d = np.zeros(len(e)); d[10:] = e[10:] - e[:-10]; pk, _ = signal.find_peaks(d, height=thr * top, distance=int(gap * 1000)); out = []
+def attacks(x, g, thr=.2, gap=.09):
+    """Where hits start (s) and how strong they are. Found where the 12 ms envelope climbs by half or more (a long kick's own ripple does not),
+    timed on the 1 ms envelope: the last moment before the top at which it was still under a quarter of the way up."""
+    m = np.abs(x).max(1); h = int(.001 * SR); env = lambda sec: np.sqrt(np.convolve(m ** 2, np.ones(int(sec * SR)) / int(sec * SR), 'same'))[::h]; e, w = env(.0015), env(.012); top = np.percentile(w, 99.5); out = []
+    before = np.array([w[max(0, i - 30):i + 1].min() for i in range(len(w))]); rise = w - before; pk, _ = signal.find_peaks(rise, height=thr * top, distance=int(gap * 1000))
     for p in pk:
-        a, b = max(0, p - 25), min(len(e), p + 30); seg = e[a:b]; i = int(np.argmax(seg)); lo = seg[:i + 1].min(); j = i
+        if w[p] < 1.5 * before[p]: continue
+        a, b = max(0, p - 30), min(len(e), p + 14); seg = e[a:b]; j = i = int(np.argmax(seg)); lo = seg[:i + 1].min()
         while j > 0 and seg[j] > lo + .25 * (seg[i] - lo): j -= 1
-        t = (a + j) / 1000; out.append((t, float(seg[i] / top)))
-    st = np.array([(t, np.argmin(np.abs(g - t)), s) for t, s in out]).reshape(-1, 3); return [dict(t=round(float(t), 4), step=int(i), off=round(float((t - g[int(i)]) * 1000), 1), s=round(float(s), 2)) for t, i, s in st]
+        t = (a + j) / 1000; k = int(np.argmin(np.abs(g - t))); out.append(dict(t=round(t, 4), step=k, off=round(float(t - g[k]) * 1000, 1), s=round(float(w[p] / top), 2)))
+    return out
 
 
 def circle(out, stems):
@@ -42,7 +45,7 @@ def circle(out, stems):
     def part(p): f = glob.glob(p); assert f, p; x = sf.read(f[0], always_2d=True)[0]; x = np.pad(x, ((0, max(0, a + n - len(x))), (0, 0))); return x[a:a + n]
     drums = part(stems + '/Drums.flac'); names = sorted(glob.glob(stems + '/kit/*.flac')); print('@@ kit', [os.path.basename(x) for x in names]); kit = {k: part(stems + '/kit/*(%s)*' % k) for k in ('kick', 'snare', 'hh')}; rest = {os.path.basename(x): part(x) for x in names}
     tot = sum(rest.values()); q = float((tot * drums).sum() / (tot ** 2).sum()); kit = {k: v * q for k, v in kit.items()}; print('@@ kit adds up to the drums: %.1f dB left over, gain %.3f' % (db(np.sqrt(((drums - tot * q) ** 2).mean())) - db(np.sqrt((drums ** 2).mean())), q))
-    H = {k: attacks(v, g) for k, v in kit.items()}; json.dump(H, open(out + '/circle_attacks.json', 'w'))
+    H = {k: attacks(v, g) for k, v in kit.items()}; json.dump(H, open(out + '/circle_hits.json', 'w'))
     for k, v in H.items():
         rows = {}; [rows.setdefault(h['step'] // 16, {}).__setitem__(h['step'] % 16, h['s']) for h in v]; print('@@', k, 'median off %.1f ms' % np.median([abs(h['off']) for h in v]))
         for b in sorted(rows): print('@@  ', b, ''.join('.' if i not in rows[b] else 'X' if rows[b][i] > .5 else 'x' if rows[b][i] > .25 else '-' for i in range(16)))

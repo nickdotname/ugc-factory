@@ -3,18 +3,19 @@ for circle, the hits measured in the separated drums (circle_hits.json, written 
 import json, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); SONGS = os.path.join(os.path.dirname(HERE), 'songs'); FPS = 30
-FILMS = dict(places=dict(song='talk', bar=33, bars=10), circle=dict(song='hair-of-the-dog', bar=17, bars=12))
+# beat: where the film starts, counted in song.json's beats. circle starts 2.5 beats into a bar of that grid: the snares sit on its 7th and
+# 15th sixteenth, so the song's real bar (kick on one, snare on two and four) starts there.
+FILMS = dict(places=dict(song='talk', beat=33 * 4, bars=10), circle=dict(song='hair-of-the-dog', beat=16 * 4 + 2.5, bars=12))
 
 
 def grid(film):
     """t0 in the song, and the film's own time of every sixteenth (bars*16 + 1 of them)."""
-    f = FILMS[film]; bt = np.array(json.load(open(os.path.join(SONGS, f['song'], 'song.json')))['beat_times']); b = bt[f['bar'] * 4:f['bar'] * 4 + f['bars'] * 4 + 1]
-    return float(b[0]), np.interp(np.arange(f['bars'] * 16 + 1) / 4, np.arange(len(b)), b - b[0])
+    f = FILMS[film]; bt = np.array(json.load(open(os.path.join(SONGS, f['song'], 'song.json')))['beat_times']); g = np.interp(f['beat'] + np.arange(f['bars'] * 16 + 1) / 4, np.arange(len(bt)), bt); return float(g[0]), g - g[0]
 
 
 FRAMES = {k: int(round(grid(k)[1][-1] * FPS)) for k in FILMS}
 
 
 def hits():
-    """circle: [(film time, bar, step, strength)] for kick, snare and hat."""
-    p = os.path.join(HERE, 'circle_hits.json'); return json.load(open(p)) if os.path.exists(p) else None
+    """circle: {kick|snare|hh: [{t: film time, step: sixteenth, off: ms from the grid, s: strength}]}, as measured in the separated drums."""
+    return json.load(open(os.path.join(HERE, 'circle_hits.json')))
