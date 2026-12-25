@@ -110,7 +110,6 @@ class Flower:
         for j in range(self.SB + 4 - 1):
             for i in range(self.SA): a, b = n + j * self.SA + i, n + j * self.SA + (i + 1) % self.SA; F.append((a, b, b + self.SA, a + self.SA)); which.append(2); uv += [(x * .06, y * .09) for x, y in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
         n += self.SA * (self.SB + 4); self.lf = [(r.uniform(.25, .82), r.uniform(0, 6.28), r.uniform(.8, 1.25)) for _ in range(leaves)]; self.LU, self.LV = 5, 8
-        if name == 'sleep': self.lf = [(.60, 2.5, 1.0), (.57, -.1, 1.05)]
         for _l in range(leaves):
             for v in range(self.LV - 1):
                 for u in range(self.LU - 1): a = n + v * self.LU + u; F.append((a, a + 1, a + 1 + self.LU, a + self.LU)); which.append(2); uv += [(x * .10 + _l * .3, y * .14) for x, y in ((u, v), (u + 1, v), (u + 1, v + 1), (u, v + 1))]
@@ -192,11 +191,11 @@ def build(S):
     font = bpy.data.fonts.load(os.path.join(HERE, '..', '..', 'fonts', 'Inter-Bold.otf')); ink = plain('ink', (.93, .90, .82), .8, 0, .75)
     for i, tx in enumerate(('in the real painting,', 'this door is shut')):
         cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = (.150, .190)[i]; cu_.align_x = 'CENTER'; cu_.extrude = .004; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((.2045, (2.36, 2.135)[i], z - .006)); cu_.materials.append(ink); S.hall.append(o)
-    S.hall.append(S.box('card', -.02, .43, .015, .195, z - .012, z, plain('card', (.80, .77, .70), .9, 0, .35)))
-    for i, (tx, sz) in enumerate((('The Bedroom', .040), ('Vincent van Gogh, 1889', .030), ('Music: Myth of Sisyphus, Close Quarters', .0215))):
-        cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = sz; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((0, (.143, .095, .045)[i], z - .014)); cu_.materials.append(plain('ink2', (.03, .028, .026), .9)); S.hall.append(o)
+    S.hall.append(S.box('card', -.11, .52, -.045, .185, z - .012, z, plain('card', (.80, .77, .70), .9, 0, .35)))
+    for i, (tx, sz) in enumerate((('The Bedroom', .050), ('Vincent van Gogh, 1889', .036), ('♪ Myth of Sisyphus, Close Quarters', .0315))):
+        cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = sz; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((-.085, (.122, .062, -.015)[i], z - .014)); cu_.materials.append(plain('ink2', (.03, .028, .026), .9)); S.hall.append(o)
     # flowers
-    S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 3 if h > .8 else 2) for i, (x, z, h, s) in enumerate(garden())]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (1.0, .35, 3.1), .5, .37, 8, 2)
+    S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 0 if z < 2.35 and x > -2.75 else 3 if h > .8 else 2) for i, (x, z, h, s) in enumerate(garden())]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (1.0, .35, 3.1), .5, .37, 8, 0)
     S.hand = [Flower(S, 'hand', (.8, .7, 3.5), .2, .001, 9, 0)][:0]
     # light
     def area(n, at, to, size, power, col): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = size; l.energy = power; l.color = col; o = bpy.data.objects.new(n, l); S.col.objects.link(o); o.location = V(at); o.rotation_euler = (Vector(V(to)) - Vector(V(at))).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False; l.spread = math.radians(130); return l

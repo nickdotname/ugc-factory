@@ -1,7 +1,8 @@
 """What happens when: `at(t)` gives every moving thing at film second t. Pure numbers (numpy), so the tests can read it."""
 import math
 import numpy as np
-import bedroom as R
+if __package__: from . import bedroom as R
+else: import bedroom as R
 
 SONG, T0 = 'myth-of-sisyphus', 34.951                      # the song second the film starts on (a bar line), and it ends on one
 DUR = 17.70; BEATS = [5.332, 5.770, 6.236, 6.667, 7.099, 7.507, 7.977, 8.416, 8.863, 9.321, 9.742, 10.183, 10.616, 11.065, 11.535, 11.944, 12.369, 12.812, 13.264]      # song.json's, from the drums on

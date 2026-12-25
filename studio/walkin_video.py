@@ -16,8 +16,8 @@ real painting. Knob: painting. It belongs to one stretch of one song: on another
 import json, os, subprocess, sys, tempfile
 import numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, 'walkin'))
-import film as M
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from walkin import bedroom, film as M
 
 SR, FPS, W, H = 48000, 30, 1080, 1920; N = round(M.DUR * FPS)
 
@@ -83,7 +83,6 @@ def draw(tmp, frames, scale, spp):
     """Bakes the room's paint once and draws the frames asked for."""
     import art
     scan, tex = os.path.join(tmp, 'scan.jpg'), os.path.join(tmp, 'tex')
-    import bedroom
     with open(scan, 'wb') as f: f.write(art.download(bedroom.ASSET))
     subprocess.run([sys.executable, os.path.join(HERE, 'walkin', 'bake.py'), scan, tex], check=True); subprocess.run([sys.executable, os.path.join(HERE, 'walkin', 'render.py'), tex, os.path.join(tmp, 'f'), '--frames', ','.join(map(str, frames)), '--scale', str(scale), '--spp', str(spp)], check=True); return os.path.join(tmp, 'f')
 
