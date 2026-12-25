@@ -63,8 +63,8 @@ def video(seed, o):
     S.lamp('shop', (-2.2, -.15, 1.9), 420, kind='AREA', aim=(-2.2, -9, -.8), sx=10, sy=2.2)
     S.walkup(3.9, 13, .2, 40, 'brick', .34, 3.4, 2.3, escape=0); S.walkup(-22, -8.4, .6, 13.4, 'brick2', .3, 3.3, 2.5, escape=3)
     S.roof('ink', -14, -8.6, .6, 13.4, 8, 1.6)
-    S.walkup(-15.5, -4.2, 14, 21.5, 'brick2', .13, 3.2, 2.2); S.roof('brick2', -12, -4.6, 14, 21.5, 8, 2.0); S.tank('ink', -6.6, 18, 21.5, 1.9, 3.4, 3.2)
-    S.walkup(-3.4, 1.6, 24, 16.5, 'brick', .16, 3.2, 2.1); S.roof('brick', -3, 1.4, 24, 16.5, 8, 1.6)
+    S.walkup(-15.5, -4.2, 14, 21.5, 'brick2', .2, 3.2, 2.2, lit_from=11.5); S.roof('brick2', -12, -4.6, 14, 21.5, 8, 2.0); S.tank('ink', -6.6, 18, 21.5, 1.9, 3.4, 3.2)
+    S.walkup(-3.4, 1.6, 24, 16.5, 'brick', .25, 3.2, 2.1, lit_from=11.5); S.roof('brick', -3, 1.4, 24, 16.5, 8, 1.6)
     far_city(S, gap=.22)
     S.post(-8.9, -2.0, 8.2, -2.2, 'lamps', 900); S.car(-6.6, -1.5 - 2.4, -1); S.box('iron', 3.5, -1.9, .16, 3.95, -1.5, 1.2)
     S.anchor = dict(walk=[(1.25, -1.35, .16), (6.2, -1.35, .16)], pose='side', drive=[(24, -11.5, 0), (-24, -11.5, 0)], glow=(-2.2, 0, 2))
@@ -125,7 +125,7 @@ def laundry(seed, o):
 
 def stairs(seed, o):
     """A payphone at the foot of a long outdoor stair, a lamp at every landing."""
-    S = Scene(seed, (-.6, -17, 1.9), .60, far=190, near=24, shift=.20, top=1.0); paints(S, .9); r = S.r
+    S = Scene(seed, (-.6, -17, 1.9), .60, far=260, near=24, shift=.20, top=1.0); paints(S, .9); r = S.r
     S.box('road', -60, -40, -.2, 60, 0, 0); S.box('walk', -60, 0, -.2, 60, 2, .15)
     y, z = 2.0, .15; W = 1.9
     for f in range(5):
@@ -154,7 +154,7 @@ def stairs(seed, o):
     g = S.glow('booth', 'booth', CREAM, 16); S.box(g, bx + .1, by + .1, 2.36, bx + .88, by + .85, 2.41); g = S.glow('phone', 'booth', AMBER, 5); S.box('iron', bx - .05, by - .12, 2.44, bx + 1.03, by - .08, 2.64); S.text(g, 'PHONE', (bx + .49, by - .13, 2.54), .2, 'BarlowCondensed-Bold.ttf', .005, gap=1.3)
     S.glow('haze', 'booth', AMBER, .55); S.quad('haze', (bx + .04, by + .945, .62), (bx + .94, by + .945, .62), (bx + .94, by + .945, 2.36), (bx + .04, by + .945, 2.36))
     S.lamp('booth', (bx + .5, by + .45, 2.2), 7, .25, WARM); S.lamp('booth', (bx + .5, by - .6, 1.9), 60, .4, WARM)
-    S.anchor = dict(walk=[(-3.4, -.35, 0), (-.3, 1.2, .15)], pose='side', glow=(bx + .5, by, 1.5))
+    S.anchor = dict(walk=[(.15, 6.5, 2.53), (.15, 9.6, 3.4)], pose='back', glow=(bx + .5, by, 1.5))
     return S
 
 
@@ -278,7 +278,7 @@ def bus_car(S):
 
 def city(seed, o):
     """The whole city from a rooftop. Every window knows when it comes on: a wave running from the far end to us."""
-    S = Scene(seed, (0, 0, 92), .60, far=1050, near=190, shift=.035, top=.62, low=(54, 76, 186), high=(13, 18, 68)); paints(S, 1.0); r = S.r
+    S = Scene(seed, (0, 0, 92), .60, far=1050, near=190, shift=.035, top=.62, low=(54, 76, 186), high=(13, 18, 68)); paints(S, 1.0); r = S.r; S.pane = (.62, .52)
     S.mat('ground', (16, 18, 32), .9, .1); S.box('ground', -4000, 60, -1, 4000, 9000, 0); wave = lambda y: max(0, min(1, 1 - (y - 150) / 2300))
     rows = [150, 200, 262, 335, 420, 520, 640, 790, 970, 1190, 1450, 1760, 2150]
     for j, y in enumerate(rows):
@@ -289,7 +289,7 @@ def city(seed, o):
                 w = r.uniform(20, 38) * max(1, sc * .8); mid = s * (x + w / 2); near = math.exp(-((mid / y - .02) / .17) ** 2) * min(1, max(0, (y - 380) / 420)); tall = near * r.uniform(.25, 1.0) ** 1.2 * .47 * y
                 h = r.uniform(18, 42) + 30 * r.random() ** 3 + (30 * sc * r.random() if y > 700 else 0) + tall; h = min(h, 60 + max(0, y - 280) * .5)
                 o_ = lambda a, b, y=y: max(0, min(1, wave(y) * .84 + r.uniform(0, .16)))
-                S.tower(mid, y, w * .92, h, dep, .36, o_, 'flat' if h < 62 else None, 'far', max(1.0, sc * .8), bay=2.5, floor=3.9)
+                S.tower(mid, y, w * .92, h, dep, .44, o_, 'flat' if h < 62 else None, 'far', max(1.0, sc * .8), bay=2.5, floor=3.9)
                 if h < 62 and y < 700: S.roof('far', mid - w * .45, mid + w * .45, y, h, dep, 1.8, 1.25)
                 x += w + (r.uniform(.5, 2) if r.random() < .72 else 10) * max(1, sc * .8)
     for k in range(110):                                                             # the avenue: lamps on both kerbs, cars between them
@@ -306,7 +306,7 @@ def city(seed, o):
     for a, h in ((3.05, 1.15), (3.5, .8)): S.disc('ink', (a, y - 1, z), .13, 'z', 12, .13, h); S.disc('ink', (a, y - 1, z + h), .2, 'z', 12, .03, .18)
     S.beam('ink', (2.45, y - .9, z), (2.45, y - .9, z + 3.3), .045)
     for k in range(5): S.beam('ink', (2.45 - .62 + k * .08, y - .9, z + 2.4 + k * .2), (2.45 + .62 - k * .08, y - .9, z + 2.4 + k * .2), .025)
-    S.anchor = dict(walk=[(.75, y - 1.3, z), (.95, y - 1.3, z)], pose='back', still=True, glow=(0, 900, 60))
+    S.anchor = dict(walk=[(-.05, y - 1.3, z), (.15, y - 1.3, z)], pose='back', still=True, glow=(0, 900, 60))
     return S
 
 

@@ -21,7 +21,7 @@ import knobs as K
 import plates
 
 W, H, FPS = 1080, 1920, 30
-PW, PH, SPP = 1134, 2016, 96                    # a plate is 5% larger than the screen: the camera drifts inside it
+PW, PH, SPP = 1134, 2016, 48                    # a plate is 5% larger than the screen: the camera drifts inside it
 WALK = ['video', 'laundry', 'stairs', 'drivein', 'motel', 'bus']           # the way home; then the city, then their window
 WEATHER = ['rain', 'mist', 'snow', 'clear']
 STEP = 1.37                                       # metres a stride (two steps) covers, at the figure's leg swing

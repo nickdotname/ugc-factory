@@ -28,7 +28,7 @@ class Scene:
         self.cam.location = cam; self.cam.rotation_euler = (math.pi / 2 + look, 0, 0)
         c.sensor_fit = 'VERTICAL'; c.sensor_height = 36.0; c.lens = 36.0 / (fov_w * 16 / 9); c.shift_y = shift; c.clip_end = 20000; c.clip_start = .05
         self.near, self.far, self.low, self.high, self.top = near, far, lin(*low), lin(*high), top
-        self.q = {}; self.mats = {}; self.groups = {}; self.lamps = []; self.anchor = {}; self.ambient = ambient
+        self.q = {}; self.mats = {}; self.groups = {}; self.lamps = []; self.anchor = {}; self.ambient = ambient; self.pane = (.5, .42)
         self._fog = self._fog_group(); self._world(ambient)
 
     # ---- fog, inside every material, so it is right at every edge and in every reflection
@@ -157,10 +157,10 @@ class Scene:
 
     def window(self, a, b, c, d, bright, order, white=0.0): self.quad(self._winmat(), a, b, c, d, (bright, bright * order, bright * white, 1))
 
-    def windows(self, x0, x1, z0, z1, y, floor=3.2, bay=2.2, lit=.1, size=(.5, .42), order=None, side=None, bright=(.25, 1.1)):
+    def windows(self, x0, x1, z0, z1, y, floor=3.2, bay=2.2, lit=.1, size=None, order=None, side=None, bright=(.25, 1.1)):
         """A grid of far windows on a wall facing us (side: on the wall x = side, running in y from x0 to x1). Offices
         light in runs, flats one by one."""
-        r = self.r; nx, nz = max(1, int((x1 - x0) / bay)), max(1, int((z1 - z0) / floor)); bx = (x1 - x0) / nx; run = 0
+        r = self.r; size = size or self.pane; nx, nz = max(1, int((x1 - x0) / bay)), max(1, int((z1 - z0) / floor)); bx = (x1 - x0) / nx; run = 0
         for j in range(nz):
             for i in range(nx):
                 if run > 0: on = True; run -= 1
@@ -214,7 +214,7 @@ class Scene:
         for a, b, sl in spans:
             xa, xb = (self.cam_at.x + u * self.fov / 2 * d for u in (a, b)); self.tower((xa + xb) / 2, self.cam_at.y + d, xb - xa, self.cam_at.z + sl * d, min(40, (xb - xa)), lit, order, style, m, scale)
 
-    def walkup(self, x0, x1, y, h, m='brick', lit=.12, floor=3.3, bay=2.6, dp=10, trim='trim', escape=None, group=None, order=None, z0=0.0, sills=True, frames=True):
+    def walkup(self, x0, x1, y, h, m='brick', lit=.12, floor=3.3, bay=2.6, dp=10, trim='trim', escape=None, group=None, order=None, z0=0.0, sills=True, frames=True, lit_from=0.0):
         """A near brick building facing us: sills, lintels, window frames, a cornice, perhaps a fire escape."""
         self.box(m, x0, y, z0, x1, y + dp, h); r = self.r
         self.box(trim, x0 - .3, y - .55, h - .7, x1 + .3, y + .2, h); self.box(trim, x0 - .15, y - .3, h - 1.1, x1 + .15, y + .1, h - .7)
@@ -225,7 +225,7 @@ class Scene:
             for i in range(nx):
                 cx, zb = x0 + .3 + (i + .5) * bx, z0 + 1.1 + j * floor; w, wh = .52, 1.75
                 if sills: self.box(trim, cx - w - .15, y - .16, zb - .16, cx + w + .15, y, zb); self.box(trim, cx - w - .12, y - .12, zb + wh, cx + w + .12, y, zb + wh + .24)
-                on = r.random() < lit
+                on = r.random() < lit and zb >= lit_from
                 if on: self.window((cx - w, y - .02, zb), (cx + w, y - .02, zb), (cx + w, y - .02, zb + wh), (cx - w, y - .02, zb + wh), r.uniform(.5, 1.3), order(cx, zb) if order else r.random(), r.random() ** 2)
                 else: self.quad('pane', (cx - w, y - .02, zb), (cx + w, y - .02, zb), (cx + w, y - .02, zb + wh), (cx - w, y - .02, zb + wh))
                 if frames:
