@@ -59,6 +59,9 @@ PAGES = {
     'quest': dict(account='retro.vibes.arcade', live=False, night=700, model='eleven_v4', mood='bored', roles=dict(narrator=SORREL)),
     # the same page's narrator, so the same voice; switch it on together with `trip`
     'mind': dict(account='psychedelic.station', live=False, night=400, model='eleven_v4_turbo', mood='plain', roles=dict(narrator=MATTHEW), trial=dict(narrator=HOLLIS)),
+    # "How do you record a song without electricity?" (studio/soundbuild_stories.py): about 950 characters a film. A suggestion, nothing bought yet: calm and
+    # ordinary, a man at a bench. No other page has him as its narrator (he is a father and a teacher in `trip`). Asked for only with CQ_SOUNDBUILD_READER=eleven
+    'soundbuild': dict(account='sonic.dancer', live=False, night=1000, model='eleven_v4_turbo', mood='plain', roles=dict(n=JESSE)),
 }
 # Not here, on purpose: spirit (three voices in one conversation, the being's voice changes with the being: Kokoro has twelve
 # free ones), the dog / men in suits / mayor of blox (one line each, Kokoro), eye.trick.lab's hue (silent, its knob is off).
