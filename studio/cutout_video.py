@@ -158,6 +158,9 @@ class Video:
         self.T0, self.T1 = facing_start(self.T0, self.T1)
         self.opener = COLD.ask(seed); self.sung = []
         if self.opener != 'none':                            # the switch is on a word, and only words the band has confirmed are printed
+            if LV.SHOW_LYRICS and not w and COLD.hook(LV.SLUG, self.T0, self.T1) is None:      # no line worth quoting in this stretch: go to one the footage covers
+                far = [h - .05 for h in COLD.hooks(LV.SLUG) if all(LV.present(h + d) for d in np.arange(0, 8, .25))]
+                if far: self.T0 = random.Random(seed).choice(far); self.T1 = self.T0 + 16
             self.sung = confirmed_words(self.T0, self.T1) if LV.SHOW_LYRICS else []
             if not self.sung or self.sung[0][0] > self.T1 - 5: self.opener = COLD.drop('no confirmed words in this stretch')
             else:
@@ -180,7 +183,7 @@ class Video:
         beats = [b for b in LV.BEATS if self.T0 - 2 <= b <= self.T1 + 2]
         self.beats = np.array(beats or [self.T0]); spb = float(np.median(np.diff(self.beats))) if len(self.beats) > 2 else 0.5
         self.spb = spb
-        if self.opener != 'none': self.beats = np.array([self.T0 if 0 < b - self.T0 < .12 else b for b in self.beats])      # a beat just after the switch is the switch: its colour stood for one frame
+        if self.opener != 'none': self.beats = np.array([self.T0 - 1e-4 if 0 <= b - self.T0 < .12 else b for b in self.beats])      # a beat just after the switch is the switch: its colour stood for one frame
         # the bars: which staging, who, which tint for each
         self.plan = []; bar = 0; t = self.T0
         kinds = ['big', 'echo', 'grid', 'duo']
@@ -387,7 +390,7 @@ class Video:
         json.dump(dict(K.record(), plan=dict(hook=self.hook, window=[round(self.T0, 2), round(self.T1, 2)], scenes=[s['kind'] for s in self.plan],
                                               people=sorted({s['who'] for s in self.plan}), **LV.footage_record()), **LV.used_record()), open(out[:-4] + '.json', 'w'))
         if self.opener != 'none':
-            g = self.glass; rows = [' '.join(w for w, _ in g[2])] if g else []; rows = rows[0].split(' ') if rows and len(rows[0]) > 7 and len(rows[0].split(' ')) == 2 else rows
+            g = self.glass; rows = [' '.join(w for w, _ in g[2])] if g else []; rows = COLD.two_rows(rows[0]) if rows else rows
             word = COLD.Word(rows, ANTON, H * (WORD_Y - .04), COLD.info('glass')['hit'], max(.42, g[1] - self.T0 - .14)) if g else None
             COLD.put(out, LV.SONG_DIR, self.opener, self.T0, self.T0, word=word, tail_fade=.5)
         print('done', out, K.record()['knobs'])

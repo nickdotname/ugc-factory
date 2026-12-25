@@ -92,3 +92,7 @@ def test_lyricmat_opens_on_the_whole_first_card():
     W = [("I'm", 0.), ("the", .16), ("main", .30), ("show,", .60), ("yeah,", .84), ("I", .96), ("show", 1.12), ("up", 1.34), ("late", 2.0)]
     a, b = (stage.Stage(list(W), {8}, 2.0, .4, 6.0, 3, lead=x) for x in (True, False)); assert a.first == b.first > 1
     assert all(t < 0 for _, t in a.words[:a.first]) and a.words[a.first:] == b.words[b.first:] and b.words[1][1] == .16
+
+
+def test_glass_words_are_tall():
+    assert J.two_rows("I'M CRYING") == ["I'M", "CRYING"] and J.two_rows("ARC DE TRIOMPHE") == ["ARC DE", "TRIOMPHE"] and J.two_rows("SO MUCH") == ["SO MUCH"] and J.hooks("wont-be-the-same-again") == [86.71]

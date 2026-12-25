@@ -150,8 +150,20 @@ def onset(song_dir, t):
 
 def hook(slug, a, b, need=7.0):
     """The start of the first line worth quoting between a and b that leaves `need` seconds of film (`hooks` in lyrics_confirmed.json, picked by hand), or None."""
+    return next((h for h in hooks(slug) if a - .1 <= h <= b - need), None)
+
+
+def hooks(slug):
+    """Every line of a song picked as worth quoting: when each starts."""
     import lyrics as LY
-    return next((h for e in LY.confirmed(slug) for h in e.get('hooks') or () if a - .1 <= h <= b - need), None)
+    return [h for e in LY.confirmed(slug) for h in e.get('hooks') or ()]
+
+
+def two_rows(tx):
+    """A phrase as one row, or as the two most even ones when it is long: a word made of glass needs to be tall."""
+    w = tx.split(' ')
+    if len(tx) <= 7 or len(w) < 2: return [tx]
+    k = min(range(1, len(w)), key=lambda k: max(len(' '.join(w[:k])), len(' '.join(w[k:])))); return [' '.join(w[:k]), ' '.join(w[k:])]
 
 
 def film_frames(path, first):
