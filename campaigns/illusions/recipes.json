@@ -8300,6 +8300,190 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_illusion_363470.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 363470,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "fish",
+    "palette": "candy",
+    "ask": "flip",
+    "phase": "pct",
+    "stage": "void",
+    "credit": "both",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_illusion_351382.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 351382,
+   "window": [
+    40.83,
+    47.85
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "secs",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.8,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "fixation",
+   "file": "fixation_s03_illusion_621246.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "illusion",
+   "seed": 621246,
+   "window": [
+    105.05,
+    113.04
+   ],
+   "plan": {
+    "question": "is this walker / coming or going? | no dot moved differently. / only the hint did",
+    "flipto": "away",
+    "seconds": 15.97,
+    "flip_at": 4.6,
+    "second_flip_at": null,
+    "closer_at": 13.07,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "acid",
+    "flipto": "away",
+    "credit": "tag",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s05_illusion_229541.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 229541,
+   "window": [
+    104.93,
+    111.48
+   ],
+   "plan": {
+    "question": "is it coming / or going? | it never turned round. / your brain did",
+    "flipto": "both",
+    "seconds": 15.27,
+    "flip_at": 4.17,
+    "second_flip_at": 8.0,
+    "closer_at": 11.27
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "both",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.77,
+    "bass": 0.75,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_illusion_781493.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 781493,
+   "window": [
+    143.39,
+    150.27
+   ],
+   "plan": {
+    "question": "is it walking / at you or away? | 15 dots, no depth. / you add the rest",
+    "flipto": "away",
+    "seconds": 16.03,
+    "flip_at": 4.57,
+    "second_flip_at": null,
+    "closer_at": 12.57,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "away",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.64,
+    "bass": 0.94,
+    "other": 0.23
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
@@ -8818,7 +9002,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": null,
    "illusion": null,
@@ -8830,6 +9014,8 @@
    "hollow": null,
    "spinodd": null,
    "freeze": null,
+   "shadowplay": 4,
+   "mirrorshape": 4,
    "turbine": null
   },
   "subjects": {
@@ -8842,15 +9028,18 @@
    "lift": null,
    "hollow": 4,
    "spinodd": 3,
-   "freeze": 0,
+   "freeze": 3,
+   "shadowplay": 0,
+   "mirrorshape": 0,
    "turbine": 5
   },
   "extra": [
    "freeze",
-   "ghost",
    "hollow",
    "illusion",
    "lift",
+   "mirrorshape",
+   "shadowplay",
    "spinodd",
    "turbine"
   ],
