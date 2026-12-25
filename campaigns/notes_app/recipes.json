@@ -97,7 +97,37 @@
     "n092",
     "n093",
     "n094",
-    "n095"
+    "n095",
+    "n160",
+    "n161",
+    "n162",
+    "n163",
+    "n164",
+    "n165",
+    "n166",
+    "n167",
+    "n168",
+    "n169",
+    "n170",
+    "n171",
+    "n172",
+    "n173",
+    "n174",
+    "n175",
+    "n176",
+    "n177",
+    "n178",
+    "n179",
+    "n180",
+    "n181",
+    "n182",
+    "n183",
+    "n184",
+    "n185",
+    "n186",
+    "n187",
+    "n188",
+    "n189"
    ],
    "look": [
     "dusk",
@@ -106,7 +136,8 @@
     "sunset",
     "notes",
     "berry",
-    "peach"
+    "peach",
+    "violet"
    ],
    "ink": [
     "white",
@@ -114,7 +145,8 @@
    ],
    "face": [
     "round",
-    "tall"
+    "tall",
+    "plain"
    ],
    "kind": [
     "song",
@@ -145,6 +177,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   }
  },
@@ -2462,32 +2497,104 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_notes_410297.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "notes",
+   "seed": 410297,
+   "window": [
+    23.21,
+    31.21
+   ],
+   "plan": {
+    "caption": "it says the same thing",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "n161",
+    "kind": "two-beat",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.76,
+    "bass": 0.31,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_notes_569322.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "notes",
+   "seed": 569322,
+   "window": [
+    41.19,
+    47.7
+   ],
+   "plan": {
+    "caption": "enjoy your meal",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "n182",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.61,
+    "bass": 0.51,
+    "other": 0.78
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
   "notes": {
    "look": {
-    "berry": 2.0,
-    "dusk": 3.0,
-    "orchid": 3.0,
-    "peach": 2.0
+    "violet": 1.0
    },
    "reveal": {
     "beat": 3.0,
     "none": 1.0
    },
    "ink": {
-    "black": 1.0,
-    "white": 3.0
+    "white": 1.0
    },
    "face": {
-    "round": 3.0,
-    "tall": 1.0
+    "plain": 1.0
    },
    "set": {
-    "card": 2.0,
+    "card": 1.0,
     "poster": 0.0,
-    "block": 1.0
+    "block": 0.0
    },
    "paper": {
     "white": 3.0,
@@ -2504,34 +2611,36 @@
  "offers": {
   "notes": {
    "line": [
-    "n007",
-    "n013",
-    "n016",
-    "n020",
-    "n023",
-    "n025",
-    "n028",
-    "n031",
-    "n032",
-    "n037",
-    "n040",
-    "n042",
-    "n048",
-    "n052",
-    "n055",
-    "n061",
-    "n062",
-    "n063",
-    "n067",
-    "n077",
-    "n078",
-    "n080",
-    "n087",
-    "n088",
-    "n092",
-    "n093",
-    "n094",
-    "n095"
+    "n160",
+    "n161",
+    "n162",
+    "n163",
+    "n164",
+    "n165",
+    "n166",
+    "n167",
+    "n168",
+    "n169",
+    "n170",
+    "n171",
+    "n172",
+    "n173",
+    "n174",
+    "n175",
+    "n176",
+    "n177",
+    "n178",
+    "n179",
+    "n180",
+    "n181",
+    "n182",
+    "n183",
+    "n184",
+    "n185",
+    "n186",
+    "n187",
+    "n188",
+    "n189"
    ],
    "kind": [
     "song",
@@ -2541,22 +2650,17 @@
     "two-beat"
    ],
    "look": [
-    "berry",
-    "dusk",
-    "orchid",
-    "peach"
+    "violet"
    ],
    "reveal": [
     "beat",
     "none"
    ],
    "ink": [
-    "black",
     "white"
    ],
    "face": [
-    "round",
-    "tall"
+    "plain"
    ],
    "set": [
     "card",
@@ -2576,7 +2680,23 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-25",
+  "allowed": {
+   "notes": null
+  },
+  "subjects": {
+   "notes": 0
+  },
+  "extra": [
+   "notes"
+  ],
+  "winners": []
  }
 }
