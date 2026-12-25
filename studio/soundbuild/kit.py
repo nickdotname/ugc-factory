@@ -245,7 +245,7 @@ def room(expo=0.0, sunny=1.0, back=True, top=True, beams=(1.5, 0, 4.5), turn=2.2
     sc = bpy.context.scene; sc.view_settings.exposure = expo; bl.sky('interior', .24, turn); way = bl.toward((-78, 37)); bl.sun(way, 5.6 * sunny, '#ffdca6', .9); beams and bl.window_shadow(way, beams, (5.2, 6.4), .55, 30, 3, 2); bl.area((-15, -5, 13), (0, 0, 2), (9, 11), 5200, '#e4eeff'); bl.area((9, -13, 11), (0, 0, 3), (10, 8), 900, '#ffd9ae')
     if top: bl.boards(46, 17, 5, bl.wood('beech', .5, 13.0), 0.0, 1.5, .9, .02); bl.box((46, .5, 2.2), (0, -7.1, -1.4), bl.wood('oak', .5, 13.0), .05)
     if not back: return
-    w = bl.plaster(WALL, 18.0); fr = bl.paint('#d9d2c4', .5, .1); bl.box((90, .5, 60), (0, 19, 14), w, 0); r = np.random.default_rng(8); oak = bl.wood('walnut', .55, 12.0)
+    w = bl.plaster(WALL, 18.0); fr = bl.paint('#d9d2c4', .5, .1); bl.box((200, .5, 60), (0, 19, 14), w, 0); r = np.random.default_rng(8); oak = bl.wood('walnut', .55, 12.0)
     g = glow('#eaf3ff', 5.0); x0, x1, z0, z1 = -13.5, -4.0, 5.5, 20.0; bl.box((x1 - x0, .1, z1 - z0), ((x0 + x1) / 2, 18.7, (z0 + z1) / 2), g, 0)
     for k in range(3): bl.box((.45, .6, z1 - z0 + 1), (x0 + (x1 - x0) * k / 2, 18.4, (z0 + z1) / 2), fr, .04)
     for k in range(4): bl.box((x1 - x0 + 1, .6, .45), ((x0 + x1) / 2, 18.4, z0 + (z1 - z0) * k / 3), fr, .04)

@@ -47,7 +47,9 @@ class Sheet(Shot):
     def frame(s, t, u):
         z = 2.9 - 1.5 * (1 - step(t, -.2, .9)); M = T(0, 0, z) @ R('x', .10 * math.sin(t * .9)) @ R('y', .03 * math.sin(t * 1.3)); s.paper_move(s.d, M, 1.25)
         for h, sd in zip(s.h, (1, -1)): h.hold(M @ aim((sd * 1.36, -.12, .02), (-sd * .96, .25, -.12), (0, .15, 1)))
-        s.look((.5 * math.sin(u), -8.2 + 1.0 * u, 7.0 - .6 * u), (0, .1, 2.75), 5.5 - .9 * u, (0, -.4, 2.95), .09)
+        a, b = s.cue()                           # the singing gets a picture of its own: down among the sawdust
+        if a <= t < b - .35: k = (t - a) / (b - a); s.look((-1.6 + .8 * k, -5.2, 4.35 - .1 * k), (0, .05, 3.12), 2.5 - .3 * k, (0, -.25, 2.95), .035)
+        else: s.look((.5 * math.sin(u), -8.2 + 1.0 * u, 7.0 - .6 * u), (0, .1, 2.75), 5.5 - .9 * u, (0, -.4, 2.95), .09)
 
 
 class Glue(Shot):
@@ -171,7 +173,9 @@ class Horn(Machine):
     parts = 'horn crank dust'
     def build(s): Machine.build(s); s.h = [Hand('cup', 'r', bend=(2, -3)), Hand('tips', bend=(0, -4))]
     def frame(s, t, u):
-        a = s.word('horn', else_=.12) + .45; k = step(t, -.3, a); tr = .8 * max(0, t - a - .3); s.run(tr, .9, g=1.1 * k); L = T(.5 * (1 - k), -.9 * (1 - k), 3.2 * (1 - k)); s.hn.at(T(0, 0, HZ + .14) @ L); away = step(t, a + .1, a + .7); M = np.array(s.hn.e.matrix_world); s.h[0].hold(M @ aim((.55 + 3.2 * away, -.15 - 1.2 * away, 2.1 - 1.0 * away), (-.80, .58, .16), (.1, -.1, 1), .4)); s.h[1].hold(aim(s.c.grip(-tr, .9)[:3, 3] + V3(.1, 0, .1), (-.93, .30, -.12), (.05, .1, 1), .15 * math.sin(tr * TAU))); s.look((-7.4 + 2.2 * u, -23 + 1.5 * u, 8.6), (.3, -1.2, 6.0), 12.4 - 1.0 * u, (-.6, -3, 7.5), .13)
+        a = s.word('horn', else_=.12) + .45; k = step(t, -.3, a); tr = .8 * max(0, t - a - .3); s.run(tr, .9, g=1.1 * k); L = T(.5 * (1 - k), -.9 * (1 - k), 3.2 * (1 - k)); s.hn.at(T(0, 0, HZ + .14) @ L); away = step(t, a + .1, a + .7); M = np.array(s.hn.e.matrix_world); s.h[0].hold(M @ aim((.55 + 3.2 * away, -.15 - 1.2 * away, 2.1 - 1.0 * away), (-.80, .58, .16), (.1, -.1, 1), .4)); s.h[1].hold(aim(s.c.grip(-tr, .9)[:3, 3] + V3(.1, 0, .1), (-.93, .30, -.12), (.05, .1, 1), .15 * math.sin(tr * TAU))); c, _ = s.cue()
+        if t < c: s.look((-7.4 + 2.2 * u, -23 + 1.5 * u, 8.6), (.3, -1.2, 6.0), 12.4 - 1.0 * u, (-.6, -3, 7.5), .13)
+        else: k = (t - c) / max(.1, s.b - s.a - c); s.look((-9.6 + 1.2 * k, -11.5, 9.4 - .3 * k), (-.75, -3.2, 8.0), 8.4 - .7 * k, (-1.4, -4.4, 8.6), .07)          # beside its mouth
 class Wobble(Machine):
     parts = 'horn crank'
     def build(s): Machine.build(s); s.h = Hand('tips', bend=(0, -4))
