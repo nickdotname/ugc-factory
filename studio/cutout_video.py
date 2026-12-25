@@ -18,6 +18,8 @@ space, water, old archive film), cut on the bar with a whip pan and graded to th
 print; soft, blurred and darkened like a shallow focus) so the cut-out stays the thing you look at.
 Movement: each beat sends the cut-out to a new spot, angle and size on a spring (it overshoots and settles), the
 kick squashes it, each bar slides it in from a side, and the camera drifts like it's handheld.
+Cold open (opener, paused): 2.5 s of a small event in front, whose thing becomes this film on the first word (studio/openers3d); only over
+confirmed words (lyrics.py), and with `glass` the first words are the broken glass.
 Knobs (studio/knobs.py): stage (which of the four it leans on), palette, trip, outline, words, bg, tone.
 A `short` cut from nightly (6-9 s, CQ_LOOP=1, CQ_LYRICS=none: no words, the footage carries) loops: its last 9
 frames fade into frame 0 (lofi_video.looped).
@@ -32,6 +34,7 @@ sys.path.insert(0, os.path.join(HERE, 'mathviz')); sys.path.insert(0, HERE)
 import knobs as K
 import hook as _hook
 import footage
+from openers3d import join as COLD
 from glitch_video import Clips              # library footage, cut on bar lines and cropped to the frame
 import lofi_video as LV                     # the footage, its timing, the lyrics and fonts (it reads the same argv)
 import lofi_lib as LIB
@@ -138,6 +141,13 @@ def phrases(lines, t0, t1, chars=15, most=4):
     return [(p[0][1], e, p) for p, e in zip(out, ends)]
 
 
+def confirmed_words(t0, t1):
+    """The words the band has confirmed between t0 and t1, in the shape the film draws: [(start, end, [(WORD, time)])]. Empty when none are."""
+    import lyrics as LY
+    W_ = LY.words(LV.SONG_DIR, t0, t1); up = lambda w: w.strip(',.?!"').upper()
+    return [(a, b, [(up(w), t) for w, t in ws if up(w)]) for a, b, ws in LY.cards(W_, t1, most=4, wide=17)] if W_ else []
+
+
 class Video:
     def __init__(self, seed):
         for c in LIB.clips_for(LV.SLUG): LV.CLIPS.setdefault(c['who'], []).append((c['id'], c['offset'], c['frames'], c['fps']))
@@ -146,7 +156,17 @@ class Video:
         T0, T1 = (float(x) for x in w.split(',')) if w else (first + 1, first + 16)
         self.T0, self.T1 = LV.fresh_window(*LV.fit_window(T0, T1, seed))     # fewer seconds this account has shown already
         self.T0, self.T1 = facing_start(self.T0, self.T1)
-        r = random.Random(seed); self.r = r
+        self.opener = COLD.ask(seed); self.sung = []
+        if self.opener != 'none':                            # the switch is on a word, and only words the band has confirmed are printed
+            if LV.SHOW_LYRICS and not w and COLD.hook(LV.SLUG, self.T0, self.T1) is None:      # no line worth quoting in this stretch: go to one the footage covers
+                far = [h - .05 for h in COLD.hooks(LV.SLUG) if all(LV.present(h + d) for d in np.arange(0, 8, .25))]
+                if far: self.T0 = random.Random(seed).choice(far); self.T1 = self.T0 + 16
+            self.sung = confirmed_words(self.T0, self.T1) if LV.SHOW_LYRICS else []
+            if not self.sung or self.sung[0][0] > self.T1 - 5: self.opener = COLD.drop('no confirmed words in this stretch')
+            else:
+                h = COLD.hook(LV.SLUG, self.T0, self.T1); self.sung = [p for p in self.sung if h is None or p[0] >= h - .1]      # from its most quotable line on
+                self.T0 = COLD.onset(LV.SONG_DIR, self.sung[0][0]); self.T1 = min(self.T1, self.sung[-1][1] + .4, self.T0 + 24.4 - COLD.secs(self.opener))
+        COLD.fine(self.opener); r = random.Random(seed); self.r = r
         self.stage = K.pick('stage', ['mix', 'big', 'echo', 'grid', 'duo'], r, weights=[3, 1, 1, 1, 1])
         self.pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
         self.trip = K.pick('trip', ['none', 'melt', 'glitch', 'split'], r, weights=[4, 2, 2, 2])
@@ -158,10 +178,12 @@ class Video:
         hooks = [h for h in HOOKS if not (outside and 'living room' in h)]          # every opening line is true of the footage under it
         self.hook = os.environ.get('CQ_HOOK') or K.pick('hook', hooks + ['none'], r)
         if self.hook == 'none': self.hook = ''
+        if self.opener != 'none': self.hook = ''; K.CHOSEN['hook'] = 'none'; self.words = K.CHOSEN['words'] = 'line'      # the opener is the opening
         self.moves = random.Random(seed * 7919)          # where each beat sends the cut-out (drawn per beat, below)
         beats = [b for b in LV.BEATS if self.T0 - 2 <= b <= self.T1 + 2]
         self.beats = np.array(beats or [self.T0]); spb = float(np.median(np.diff(self.beats))) if len(self.beats) > 2 else 0.5
         self.spb = spb
+        if self.opener != 'none': self.beats = np.array([self.T0 - 1e-4 if 0 <= b - self.T0 < .12 else b for b in self.beats])      # a beat just after the switch is the switch: its colour stood for one frame
         # the bars: which staging, who, which tint for each
         self.plan = []; bar = 0; t = self.T0
         kinds = ['big', 'echo', 'grid', 'duo']
@@ -177,6 +199,8 @@ class Video:
         # word timings inside the window
         self.wordlist = [(t, wd) for _, ws in LV.LINES for wd, t in ws if self.T0 <= t < self.T1] if self.words == 'big' else []
         self.phrases = phrases(LV.LINES, self.T0, self.T1) if self.words == 'line' else []
+        if self.opener != 'none': self.phrases = [p for p in self.sung if p[0] < self.T1]
+        self.glass = self.phrases.pop(0) if self.opener == 'glass' else None        # those are drawn by the opener, in glass
         y, sr = None, None
         self.kick = np.zeros(int((self.T1 - self.T0) * FPS) + 2); self.snare = np.zeros_like(self.kick); self.bass = np.zeros_like(self.kick)
         try:
@@ -365,6 +389,11 @@ class Video:
         os.replace(tmp, out)
         json.dump(dict(K.record(), plan=dict(hook=self.hook, window=[round(self.T0, 2), round(self.T1, 2)], scenes=[s['kind'] for s in self.plan],
                                               people=sorted({s['who'] for s in self.plan}), **LV.footage_record()), **LV.used_record()), open(out[:-4] + '.json', 'w'))
+        if self.opener != 'none':
+            g = self.glass; rows = [' '.join(w for w, _ in g[2])] if g else []; rows = COLD.two_rows(rows[0]) if rows else rows
+            gap = g[1] - self.T0 - .01 if g else 0; hold = max(.3, gap - .16)      # whole while it is sung, gone when the next words come up
+            word = COLD.Word(rows, ANTON, H * (WORD_Y - .04), COLD.info('glass')['hit'], hold, gap - hold) if g else None
+            COLD.put(out, LV.SONG_DIR, self.opener, self.T0, self.T0, word=word, tail_fade=.5)
         print('done', out, K.record()['knobs'])
 
 

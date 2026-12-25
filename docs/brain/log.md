@@ -1,6 +1,9 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25 (08:58, Dylan said yes): the cold openers are on for half of the lyric videos (`cold_open` in nightly.yaml).
+- 2026-12-25: **cold openers finished for `gags`** (still paused): a hook line and the opener that suits it on all eleven live verses, the film plays on the phone or in the balloon up to the switch, glass words are gone before the next ones, a missing clip or hook means a plain film, one line in nightly.yaml switches it on, dominoes at 0. [[styles]]
+- 2026-12-24: **cold openers** for the lyric films, **paused** until Dylan has seen the samples (knob `opener` on cutout, gags, lyricmat; `studio/openers3d/`): a cat and a glass, a phone on a cab's roof, a balloon and a cactus, dominoes, each turning into the film on its first sung word, the song muffled until then; [[styles]].
 - 2026-12-25 (09:05, Dylan: "we don't need to include that"): "voice: ai narration" no longer shows in captions; Instagram's own AI label is set on those posts instead (`is_ai_generated`), hand-booked voiced films too (`ai_voice`).
 - 2026-12-25: two nightly bugs: 8bit's `follow` had no per_night (crash, never made; now 1), and the ascii scenes imported the wrong `paint` (renamed asciipaint).
 - 2026-12-25: the 06:45 studio never started (every runner was busy with film renders); started by hand at 08:25 UTC; publish.yml catches up at 07:15/07:45/08:15 from now on (traps.md).
