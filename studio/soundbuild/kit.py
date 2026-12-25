@@ -11,7 +11,7 @@ from bl import Mat, srgb
 from mathutils import Matrix, Vector
 
 TAU = math.tau; V3 = lambda *a: np.array(a, float)
-RED, NAVY, CREAM, COPPER, WAX, ASH = '#8e2f22', '#2c3a5a', '#d9c39a', '#c9764a', '#b9651b', 'ash'
+RED, NAVY, CREAM, COPPER, WAX, WALL = '#8e2f22', '#2c3a5a', '#c08a4c', '#c9764a', '#a4530f', '#5f6673'
 
 
 def T(x=0, y=0, z=0): m = np.eye(4); m[:3, 3] = x, y, z; return m
@@ -125,8 +125,8 @@ def wax(col=WAX, groove=None):
 def leather(col=CREAM): return once(('leather', col), lambda: _leather(col))
 def _leather(col):
     m = Mat('leather'); v = m.coords(shift=False); a = m.noise(v, 1.1, 5, .62); b = m.noise(v, 26, 4, .7); vo = m('ShaderNodeTexVoronoi', dict(feature='DISTANCE_TO_EDGE'), Vector=v, Scale=11.0, Randomness=1.0).outputs['Distance']; c = srgb(col)
-    wr = m.noise(v, 3.2, 5, .55, 1.6); base = m.mix(m.ramp(a, (.40, 0.0), (.70, .55)), c, srgb('#8a6a42')); base = m.mix(m.ramp(m.noise(v, 2.1, 6, .7), (.56, 0.0), (.68, .5)), base, srgb('#4e3a28'))
-    h = m.math('ADD', m.math('MULTIPLY', m.ramp(vo, (0.0, 0.0), (.16, 1.0)), .3), m.math('ADD', m.math('MULTIPLY', b, .35), m.math('MULTIPLY', wr, 1.6))); m.set(Base_Color=base, Roughness=.82, Sheen_Weight=.25, Sheen_Roughness=.5, Specular_IOR_Level=.3, Normal=m.bump(h, .55, .05)); return m
+    wr = m.noise(v, 3.2, 5, .55, 1.6); base = m.mix(m.ramp(a, (.40, 0.0), (.70, .55)), c, srgb('#8a5a2c')); base = m.mix(m.ramp(m.noise(v, 2.1, 6, .7), (.58, 0.0), (.72, .45)), base, srgb('#5a3a20'))
+    h = m.math('ADD', m.math('MULTIPLY', m.ramp(vo, (0.0, 0.0), (.16, 1.0)), .3), m.math('ADD', m.math('MULTIPLY', b, .35), m.math('MULTIPLY', wr, .7))); m.set(Base_Color=base, Roughness=.82, Sheen_Weight=.25, Sheen_Roughness=.5, Specular_IOR_Level=.3, Normal=m.bump(h, .55, .05)); return m
 
 
 def cloth(col=NAVY, scale=7.0): return once(('cloth', col), lambda: _cloth(col, scale))
@@ -205,12 +205,25 @@ def glove_mesh(pose, h=.055):
     f = np.where(P[..., 1] < -.75, np.maximum(f, -.75 - P[..., 1]), f); v, F = nets(f, lo, h); return v, F, pinch
 
 
+def seam_lines(pose, v):
+    """Where the leather is sewn: down the side of every finger, and three darts on the back of the hand."""
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(v)); [kd.insert(p, i) for i, p in enumerate(v)]; kd.balance(); bs, _ = bones(pose); out = []
+    def onto(P): return np.array([np.array(kd.find(p)[0]) for p in P])
+    def soft(P): Q = P.copy(); [Q.__setitem__(slice(1, -1), (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4) for _ in range(4)]; return Q
+    for i in range(5):
+        b = [q for q in bs if q[0] == i]; P = [b[0][1]] + [q[2] for q in b]; tip = P[-1] + unit(P[-1] - P[-2]) * b[-1][4]; P = rounded(P + [tip], 7); d = unit(np.gradient(P, axis=0))
+        for sd in ((-1,) if i == 4 else (-1, 1)): side = unit(np.cross(d, unit(np.cross(V3(sd, 0, 0), d)) if i < 4 else V3(0, 0, sd))); side = np.where((side * V3(sd, 0, 0)).sum(1, keepdims=True) < 0, -side, side) if i < 4 else side; r = np.linspace(b[0][3], b[-1][4] * .2, len(P))[:, None] * (1.0 if i < 4 else 1); out.append(soft(onto(P + side * r)))
+    for x0, x1 in ((-.62, -.45), (-.02, .0), (.58, .42)): y = np.linspace(2.35, .55, 16); out.append(soft(onto(np.stack([np.linspace(x0, x1, 16), y, np.full(16, .7)], 1))))
+    return out
+
+
 _G = {}
 class Hand:
     """A glove and its sleeve. side 'r' or 'l'. hold(M): the pinch point goes to M's origin, fingers along M's +Y, palm to its -Z."""
     def __init__(s, pose='pinch', side='r', cuff=RED, sleeve=NAVY, bend=(0, 0), arm=9.0):
         if pose not in _G: _G[pose] = glove_mesh(pose)
-        v, f, pinch = _G[pose]; k = 1 if side == 'r' else -1; F = V3(k, 1, 1); s.pinch = pinch * F; s.g = Group(); g = put((v * F, f if k > 0 else f[:, ::-1]), leather(), sharp=0, name='glove'); m = g.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = 3; s.g.add(g)
+        v, f, pinch = _G[pose]; seams = seam_lines(pose, v); k = 1 if side == 'r' else -1; F = V3(k, 1, 1); s.pinch = pinch * F; s.g = Group(); g = put((v * F, f if k > 0 else f[:, ::-1]), leather(), sharp=0, name='glove'); m = g.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = 3; s.g.add(g); s.g.add(put([tube(q * F, .026, 6) for q in seams], bl.plain('#4a2a14', .8), sharp=0, name='seams'))
         a = np.linspace(0, TAU, 60, endpoint=False); y = np.linspace(-1.75, -.35, 26); rib = 1 + .018 * np.sin(a * 30)[None]; rr = (.90 + .05 * np.cos((y + 1.0) * 2.2))[:, None] * rib; s.g.add(put((np.stack([rr * np.cos(a), np.broadcast_to(y[:, None], rr.shape), rr * .76 * np.sin(a)], -1).reshape(-1, 3), grid(26, 60, True)[:, ::-1]), cloth(cuff, 14.0), sharp=0, name='cuff'))
         n = 90; y = -1.45 - np.linspace(0, arm, n); r = np.random.default_rng(4); w = np.linspace(0, 1, n); base = 1.02 + .55 * w ** .8; ph = r.uniform(0, TAU, 9); fold = sum(.045 * np.sin(y[:, None] * (1.9 + .7 * i) + (1 + i % 3) * a[None] * (1 if i % 2 else -1) + ph[i]) / (1 + .25 * i) for i in range(6)); fold += .05 * np.exp(-((np.abs(y + 1.75)[:, None]) / .12) ** 2)
         rr = base[:, None] + fold * (np.minimum(1, w * 9)[:, None] + .15); drop = np.stack([bend[0] * w ** 1.6, bend[1] * w ** 1.6], 1); rim = np.stack([.90 * np.cos(a), np.full(60, -1.75), .72 * np.sin(a)], -1)
@@ -229,13 +242,13 @@ def aim(p, d, up=(0, 0, 1), roll=0.0):
 # ---- the room --------------------------------------------------------------------------------------------------------------------
 def room(expo=0.0, sunny=1.0, back=True, top=True, warm=True, turn=2.2):
     """A bench at z 0 in front of a wall, a window at the left. Light comes from there, late in the morning."""
-    sc = bpy.context.scene; sc.view_settings.exposure = expo; bl.sky('interior', .32, turn); way = bl.toward((-118, 34)); bl.sun(way, 4.2 * sunny, '#ffe2b4', 1.6); bl.area((-15, -5, 13), (0, 0, 2), (9, 11), 5200, '#e4eeff'); bl.area((9, -13, 11), (0, 0, 3), (10, 8), 900, '#ffd9ae')
+    sc = bpy.context.scene; sc.view_settings.exposure = expo; bl.sky('interior', .24, turn); way = bl.toward((-118, 34)); bl.sun(way, 5.6 * sunny, '#ffdca6', 1.2); bl.area((-15, -5, 13), (0, 0, 2), (9, 11), 5200, '#e4eeff'); bl.area((9, -13, 11), (0, 0, 3), (10, 8), 900, '#ffd9ae')
     if top: bl.boards(46, 17, 5, bl.wood('beech', .5, 13.0), 0.0, 1.5, .9, .02); bl.box((46, .5, 2.2), (0, -7.1, -1.4), bl.wood('oak', .5, 13.0), .05)
     if not back: return
-    w = bl.plaster('#d8cdb8', 18.0); bl.box((90, .5, 60), (0, 19, 14), w, 0); r = np.random.default_rng(8); oak = bl.wood('walnut', .55, 12.0)
+    w = bl.plaster(WALL, 18.0); fr = bl.paint('#d9d2c4', .5, .1); bl.box((90, .5, 60), (0, 19, 14), w, 0); r = np.random.default_rng(8); oak = bl.wood('walnut', .55, 12.0)
     g = glow('#eaf3ff', 5.0); x0, x1, z0, z1 = -13.5, -4.0, 5.5, 20.0; bl.box((x1 - x0, .1, z1 - z0), ((x0 + x1) / 2, 18.7, (z0 + z1) / 2), g, 0)
-    for k in range(3): bl.box((.45, .6, z1 - z0 + 1), (x0 + (x1 - x0) * k / 2, 18.4, (z0 + z1) / 2), w, .04)
-    for k in range(4): bl.box((x1 - x0 + 1, .6, .45), ((x0 + x1) / 2, 18.4, z0 + (z1 - z0) * k / 3), w, .04)
+    for k in range(3): bl.box((.45, .6, z1 - z0 + 1), (x0 + (x1 - x0) * k / 2, 18.4, (z0 + z1) / 2), fr, .04)
+    for k in range(4): bl.box((x1 - x0 + 1, .6, .45), ((x0 + x1) / 2, 18.4, z0 + (z1 - z0) * k / 3), fr, .04)
     for z in (7.2, 12.4): bl.box((15, 3, .45), (8.5, 17, z), oak, .04)
     for z in (7.45, 12.65):
         x = 1.8

@@ -22,17 +22,17 @@ class Drum:
             L = up; tip = [(.0, -L), (.05, -L + .03), (.075, -L + .08), (.07, -L + .15)] if blunt else [(.0, -L), (.012, -L + .02), (.05, -L + .24)]
             s.nd.add(put(lathe(tip + [(.062, -.22), (.062, -.02), (0, 0)], 24), steel(.14, '#d5d2cb'))); s.nd.add(put(lathe(rounded([(0, .02), (.20, .015), (.15, -.05), (.075, -.10), (.0, -.12)], 5), 28), bl.plain('#7a3d14', .12, Coat_Weight=1.0)))
         s.k = grains; r_ = np.random.default_rng(5); s.gr = None
-        if grains: q = s.R * .86 * np.sqrt(r_.random(grains)); b = r_.uniform(0, TAU, grains); s.gp = np.stack([q * np.cos(b), q * np.sin(b)], 1); s.gs = r_.uniform(.018, .042, grains); s.gh = r_.uniform(.3, 1.0, grains); s.gf = r_.uniform(5, 9, grains); s.gq = r_.random(grains); s.cube = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (0, 1.2)], float) * r_.uniform(.6, 1.4, (grains, 1, 3)); f = np.array([(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]); s.gr = Live(((s.cube * .03).reshape(-1, 3), (f[None] + np.arange(grains)[:, None, None] * 8).reshape(-1, 4)), bl.plain('#8a4a1c', .8), 'dust'); s.g.add(s.gr.o)
+        if grains: q = s.R * .86 * np.sqrt(r_.random(grains)); b = r_.uniform(0, TAU, grains); s.gp = np.stack([q * np.cos(b), q * np.sin(b)], 1); s.gs = r_.uniform(.35, .85, grains); s.gh = r_.uniform(.3, 1.0, grains); s.gf = r_.uniform(5, 9, grains); s.gq = r_.random(grains); s.cube = np.array([[x, y, z] for x in (-1, 1) for y in (-1, 1) for z in (0, 1.2)], float) * r_.uniform(.6, 1.4, (grains, 1, 3)); f = np.array([(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]); s.gr = Live(((s.cube * .03).reshape(-1, 3), (f[None] + np.arange(grains)[:, None, None] * 8).reshape(-1, 4)), bl.plain('#6a3412', .8), 'dust'); s.g.add(s.gr.o)
     def shape(s, x, y, dip, trem, t): r = np.hypot(x, y) / s.R; r = np.minimum(1, r); return dip * (1 - r * r) ** 1.5 + trem * (1 - r * r) * np.cos(r * 7.5 - t * 40) * .8
     def frame(s, M, dip=0.0, trem=0.0, t=0.0, env=0.0):
         """dip: how far the middle (and the needle) has moved; trem: the ripple of the paper."""
         s.g.at(M); v = s.xy.copy(); v[:, 2] = s.shape(v[:, 0], v[:, 1], dip, trem, t); s.p.set(v); s.nd.e.matrix_basis = Matrix.Translation((0, 0, dip + trem * .8 * math.cos(t * 40)))
-        if s.gr is not None: h = s.shape(s.gp[:, 0], s.gp[:, 1], dip, trem, t) + env * s.gh * .75 * np.abs(np.sin(math.pi * (t * s.gf + s.gq))); s.gr.set((s.cube * s.gs[:, None, None] + np.concatenate([s.gp, h[:, None] + .012], 1)[:, None]).reshape(-1, 3))
+        if s.gr is not None: h = s.shape(s.gp[:, 0], s.gp[:, 1], dip, trem, t) + env * s.gh * .75 * np.abs(np.sin(math.pi * (t * s.gf + s.gq))); s.gr.set((s.cube * .026 * s.gs[:, None, None] + np.concatenate([s.gp, h[:, None] + .012], 1)[:, None]).reshape(-1, 3))
 
 
 def stand(z, y=2.6, side=.0):
-    """The arm that holds the drum still over the wax."""
-    iron = enamel(); put([tube([[side, y, .3], [side, y, z + .1]], .15, 16), disc(.55, .5, .08, 32)], iron, T(0, 0, 0)); put(disc(.55, .4, .08, 32), iron, T(side, y, .2)); put(tube([[side, y, z], [0, 1.25, z]], .11, 14), steel()); put(disc(.28, .42, .05, 28), copper(), T(side, y, z)); put(disc(.13, .3, .03, 16), steel(), T(side + .33, y, z) @ R('y', math.pi / 2))
+    """The arm that holds the drum still over the wax. -> its upper part, which slides up the post"""
+    iron = enamel(); put(tube([[side, y, .3], [side, y, z + 1.3]], .13, 16), steel(.2)); put([disc(.55, .4, .08, 32), (lambda q: (q[0] + V3(0, 0, .5), q[1]))(disc(.24, .8, .05, 28))], iron, T(side, y, .2)); g = Group(); g.add(put(tube([[side, y, z], [0, 1.25, z]], .11, 14), steel())); g.add(put(disc(.28, .46, .05, 28), copper(), T(side, y, z))); g.add(put(disc(.13, .3, .03, 16), steel(), T(side + .33, y, z) @ R('y', math.pi / 2))); return g
 
 
 class Strip:
@@ -40,7 +40,7 @@ class Strip:
     def __init__(s, wave, length=15.0, w=1.25, h=.42, z=.9, rail=True, n=2600):
         s.z = z + h; s.L = length; s.x = np.linspace(0, length, n); s.w = np.interp(s.x, np.linspace(0, length, len(wave)), wave); s.y = np.concatenate([[-w / 2, -w / 2], np.linspace(-w / 2 + .05, -.17, 4), np.linspace(-.13, .13, 21), np.linspace(.17, w / 2 - .05, 4), [w / 2, w / 2]]); s.k = len(s.y); r = np.random.default_rng(2)
         s.base = np.zeros((n, s.k)); s.base[:, 0] = s.base[:, -1] = -h; s.base[:, 1] = s.base[:, -2] = -.04; s.base[:, 2:-2] += .006 * np.sin(s.x * 1.7)[:, None]; s.m = Live((s.at(-1), grid(n, s.k)[:, ::-1]), wax(), 'strip'); v = s.at(-1); s.end = put([(np.vstack([v[i * s.k:(i + 1) * s.k], [[s.x[i], 0, -h]]]), np.array([[j, j + 1, s.k, s.k] for j in range(s.k - 1)])) for i in (0, n - 1)], wax(), sharp=0); s.end.parent = s.m.o
-        if rail: b = bl.wood('oak', .5, 9.0); bl.box((24, 2.1, z - .12), (0, 0, (z - .12) / 2), b, .05); [bl.box((24, .22, .34), (0, sd * (w / 2 + .17), z + .02), b, .04) for sd in (-1, 1)]
+        if rail: b = bl.wood('walnut', .45, 9.0); bl.box((24, 2.1, z - .12), (0, 0, (z - .12) / 2), b, .05); [bl.box((24, .22, .34), (0, sd * (w / 2 + .17), z + .02), b, .04) for sd in (-1, 1)]
     def at(s, upto, z=0.0):
         """Vertices when everything up to x = upto has been cut."""
         cut = np.clip((upto - s.x) / .06, 0, 1); d = (.035 + .105 * s.w) * cut; g = np.maximum(0, d[:, None] - np.abs(s.y)[None] * 1.05); lip = .022 * cut[:, None] * np.exp(-((np.abs(s.y)[None] - d[:, None] - .02) / .025) ** 2) * (np.abs(s.y)[None] < .3); z_ = s.base - g + lip; return np.stack([np.broadcast_to(s.x[:, None], z_.shape), np.broadcast_to(s.y[None], z_.shape), z_], -1).reshape(-1, 3)
@@ -51,7 +51,7 @@ def groove_picture(wave, turns=TURNS, w=4096, h=2048, mess=False):
     """The cylinder's skin unrolled: how deep the needle went (round it: across; along it: up). wave: 0-1 depth, one row of samples a turn."""
     u = (np.arange(w) + .5) / w; v = (np.arange(h) + .5) / h * turns; W = np.asarray(wave, 'f4'); n = len(W) / turns; f = lambda t: np.interp((np.clip(t, 0, turns - .001) * n), np.arange(len(W)), W); out = np.zeros((h, w), 'f4')
     if mess:                                     # ten turns in the same place
-        d = np.abs(v - 12)[:, None]; depth = np.max([.34 + .56 * f(k + u) for k in range(12)], 0); return np.clip(depth[None] - d * .9, 0, 1) + (d < .9) * .18 * np.random.default_rng(1).random((h, w)).astype('f4') * (np.clip(depth[None] - d * .9, 0, 1) > 0)
+        d = np.abs(v - 12)[:, None]; F = np.stack([f(k + u) for k in range(12)]); edge = .55 + 1.15 * F.max(0); rag = np.random.default_rng(1).random((h // 8, w // 8)).astype('f4').repeat(8, 0).repeat(8, 1); return np.clip((edge[None] - d) * 1.5, 0, 1) * (.45 + .35 * np.sin(v[:, None] * 9 + F.sum(0)[None] * 5) ** 2 + .35 * rag) * (d < 2.2)
     for k in range(-1, turns + 1): t = k + u; a = max(0, int((k - .5) / turns * h)); b = min(h, int((k + 1.6) / turns * h) + 1); out[a:b] = np.maximum(out[a:b], np.clip((.16 + .30 * f(t))[None] - np.abs(v[a:b, None] - t[None]), 0, 1) * ((t >= 0) & (t < turns))[None])
     return out / .46
 
@@ -109,7 +109,7 @@ class Governor:
     """Two balls on arms: they swing out with speed and lift a plate against a leather pad."""
     H = 3.0
     def __init__(s, M, scale=1.0, base=True):
-        s.M = np.asarray(M) @ S(scale); s.g = Group(); s.g.add(put([tube([[0, 0, 0], [0, 0, s.H + .3]], .09, 20), disc(.26, .3, .05, 28)], steel(.18))); s.g.add(put(screw(.24, .30, .9, .09), copper(.2), T(0, 0, .2))); s.g.add(put([disc(.24, .22, .04, 28)], copper(), T(0, 0, s.H)))
+        s.M = np.asarray(M) @ S(scale); s.g = Group(); s.g.add(put([tube([[0, 0, 0], [0, 0, s.H + .3]], .09, 20), disc(.26, .3, .05, 28)], steel(.18))); s.g.add(put(screw(.22, .16, .9, .07), copper(.2), T(0, 0, .2))); s.g.add(put([disc(.24, .22, .04, 28)], copper(), T(0, 0, s.H)))
         s.arm = [put([tube([[0, 0, 0], [1.05, 0, 0]], .055, 10), (lambda b: (b[0] + V3(1.25, 0, 0), b[1]))(lathe([(.34 * math.sin(a), -.34 * math.cos(a)) for a in np.linspace(0, math.pi, 22)], 40))], copper(.13)) for _ in range(2)]; s.link = [put(tube([[0, 0, 0], [1, 0, 0]], .04, 8), steel()) for _ in range(2)]; s.g.add(*s.arm); s.g.add(*s.link); s.col = put([disc(.20, .34, .04, 28), (lambda d: (d[0] - V3(0, 0, .12), d[1]))(disc(.66, .09, .03, 48))], steel(.16)); s.g.add(s.col)
         s.pad = Group(); s.pad.add(put(bl_box(.5, .42, .22), leather('#8a4f28'), T(.52, 0, .11))); s.pad.add(put([bl_box(1.9, .26, .10)], enamel(), T(1.2, 0, .27)))
     def frame(s, turn, out, wear=0.0):
