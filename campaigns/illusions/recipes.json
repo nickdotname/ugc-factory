@@ -396,6 +396,21 @@
     "-1",
     "1"
    ]
+  },
+  "shadowplay": {
+   "toy": [
+    "horse",
+    "dancer",
+    "elephant",
+    "birds"
+   ],
+   "way": [
+    "right",
+    "left"
+   ],
+   "place": [
+    "dresser"
+   ]
   }
  },
  "nightly": [
@@ -8637,6 +8652,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_shadowplay_360836.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "shadowplay",
+   "seed": 360836,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "t0": 165.78822592592593,
+    "land": 5.93,
+    "truth": "left",
+    "turn_beats": 8,
+    "caption": "the same shadow for both ways",
+    "lift": 2.9,
+    "trial": true
+   },
+   "knobs": {
+    "toy": "dancer",
+    "way": "left",
+    "place": "dresser",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_29.mp4"
   }
  ],
  "odds": {
@@ -9151,6 +9204,21 @@
    "way": [
     "-1",
     "1"
+   ]
+  },
+  "shadowplay": {
+   "toy": [
+    "horse",
+    "dancer",
+    "elephant",
+    "birds"
+   ],
+   "way": [
+    "right",
+    "left"
+   ],
+   "place": [
+    "dresser"
    ]
   }
  },
