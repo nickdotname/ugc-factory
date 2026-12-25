@@ -160,7 +160,9 @@ class Video:
         if self.opener != 'none':                            # the switch is on a word, and only words the band has confirmed are printed
             self.sung = confirmed_words(self.T0, self.T1) if LV.SHOW_LYRICS else []
             if not self.sung or self.sung[0][0] > self.T1 - 5: self.opener = COLD.drop('no confirmed words in this stretch')
-            else: self.T0 = COLD.onset(LV.SONG_DIR, self.sung[0][0]); self.T1 = min(self.T1, self.sung[-1][1] + .4, self.T0 + 24.4 - COLD.secs(self.opener))
+            else:
+                h = COLD.hook(LV.SLUG, self.T0, self.T1); self.sung = [p for p in self.sung if h is None or p[0] >= h - .1]      # from its most quotable line on
+                self.T0 = COLD.onset(LV.SONG_DIR, self.sung[0][0]); self.T1 = min(self.T1, self.sung[-1][1] + .4, self.T0 + 24.4 - COLD.secs(self.opener))
         COLD.fine(self.opener); r = random.Random(seed); self.r = r
         self.stage = K.pick('stage', ['mix', 'big', 'echo', 'grid', 'duo'], r, weights=[3, 1, 1, 1, 1])
         self.pal = PALETTES[K.pick('palette', sorted(PALETTES), r)]
@@ -178,6 +180,7 @@ class Video:
         beats = [b for b in LV.BEATS if self.T0 - 2 <= b <= self.T1 + 2]
         self.beats = np.array(beats or [self.T0]); spb = float(np.median(np.diff(self.beats))) if len(self.beats) > 2 else 0.5
         self.spb = spb
+        if self.opener != 'none': self.beats = np.array([self.T0 if 0 < b - self.T0 < .12 else b for b in self.beats])      # a beat just after the switch is the switch: its colour stood for one frame
         # the bars: which staging, who, which tint for each
         self.plan = []; bar = 0; t = self.T0
         kinds = ['big', 'echo', 'grid', 'duo']
@@ -385,7 +388,7 @@ class Video:
                                               people=sorted({s['who'] for s in self.plan}), **LV.footage_record()), **LV.used_record()), open(out[:-4] + '.json', 'w'))
         if self.opener != 'none':
             g = self.glass; rows = [' '.join(w for w, _ in g[2])] if g else []; rows = rows[0].split(' ') if rows and len(rows[0]) > 7 and len(rows[0].split(' ')) == 2 else rows
-            word = COLD.Word(rows, ANTON, H * WORD_Y, COLD.info('glass')['hit'], max(.5, g[1] - self.T0 - .05)) if g else None
+            word = COLD.Word(rows, ANTON, H * (WORD_Y - .04), COLD.info('glass')['hit'], max(.42, g[1] - self.T0 - .14)) if g else None
             COLD.put(out, LV.SONG_DIR, self.opener, self.T0, self.T0, word=word, tail_fade=.5)
         print('done', out, K.record()['knobs'])
 

@@ -25,7 +25,7 @@ def muffled(name, y):
     """`y` (n, 2): the song's last seconds before the switch. Comes back as heard in the scene."""
     n = len(y); u = np.arange(n)[:, None] / n; mono = np.repeat(y.mean(1, keepdims=True), 2, 1); full = rms(y)
     if name == 'phone':                                          # a phone's speaker, on a roof in the wind, nearer as it falls
-        z = band(mono, 520, 3600, 2); z = np.tanh(z / (rms(z) * 1.6)); z = band(z, 480, 5200, 2); z = z / rms(z) * full * .30 * (1 + 1.1 * np.clip((u - .66) / .34, 0, 1) ** 2)
+        z = band(mono, 520, 3600, 2); z = np.tanh(z / (rms(z) * 1.6)); z = band(z, 480, 5200, 2); z = z / rms(z) * full * .30 * (1 + .5 * np.clip((u - .66) / .34, 0, 1) ** 2)
     elif name == 'balloon':                                      # shut in the rubber: it opens a little with every stroke
         a, b = band(mono, None, 260, 4), band(mono, None, 850, 3); z = a * (1 - u) + b * u; z = z / rms(z) * full * (.34 + .22 * u)
     elif name == 'dominoes': z = room(band(mono, None, 520, 3), 1.6, 900, .9); z = z / rms(z) * full * (.30 + .22 * u)
@@ -67,7 +67,7 @@ def effects(name, pre, n):
         r = band(noise(pre, 1), 40, 420); r = r / np.abs(r).max(); g = band(noise(pre, 2), 500, 2400); g = g / np.abs(g).max(); s = np.arange(len(r)) / SR; put(o, 0, r * (.8 + .2 * np.sin(2 * np.pi * .8 * s)), .20); put(o, 0, g * (.55 + .45 * np.sin(2 * np.pi * .55 * s + 1)) ** 2, .07)
         for k, (a, b) in enumerate(((-2.55, -2.15), (-1.85, -1.40), (-1.18, -.86))):
             m = int((b - a) * SR); y = band(noise(b - a, 5 + k), 1100, 5200) * hump(m, .8); put(o, T(a), y / np.abs(y).max(), .17); put(o, T(b), ping(1420, .012, .1) + .6 * ping(2900, .008, .1), .16)
-        put(o, T(-.84), ping(760, .02, .2) + .7 * ping(2050, .012, .2), .34); w = band(noise(.8, 8), 250, 1500) * np.linspace(0, 1, int(.8 * SR)) ** 2.4; put(o, T(-.80), w / np.abs(w).max(), .30)
+        put(o, T(-.84), ping(760, .02, .2) + .7 * ping(2050, .012, .2), .34); w = band(noise(.8, 8), 250, 1500) * np.linspace(0, 1, int(.8 * SR)) ** 2.4; put(o, T(-.80), w / np.abs(w).max(), .17)
         t = np.arange(int(.4 * SR)) / SR; put(o, T(0), np.sin(2 * np.pi * (52 * t + 60 * .03 * (1 - np.exp(-t / .03)))) * np.exp(-t / .09), .45); put(o, T(0), ping(3100, .01, .1), .12)
     elif name == 'balloon':
         for k, a in enumerate((-2.46, -1.86, -1.26, -.66, -.14)):                                                          # a stroke of air, then the rubber complains, higher each time
@@ -93,6 +93,6 @@ def mix(name, song, pre, tail_fade=.03):
     """song: (n, 2) of the master from `pre` seconds before the switch to the film's end. The whole sound of the video."""
     k = int(round(pre * SR)); y = song.astype(np.float64).copy(); f = int(.008 * SR); z = muffled(name, y[:k + f].copy()); up = np.linspace(0, 1, f)[:, None]; y[:k] = z[:k]; y[k:k + f] = z[k:k + f] * (1 - up) + y[k:k + f] * up
     a = int(.05 * SR); y[:a] *= np.linspace(0, 1, a)[:, None]; m = int(tail_fade * SR); y[-m:] *= np.linspace(1, 0, m)[:, None]
-    fx = effects(name, pre, len(y)); y = y + fx; p = np.abs(y).max(); c = .97
-    if p > c: over = np.abs(y) > .8; y[over] = np.sign(y[over]) * (.8 + (c - .8) * np.tanh((np.abs(y[over]) - .8) / (c - .8)))      # only the peaks bend
+    fx = effects(name, pre, len(y)); h = int(.07 * SR); fx[k - h:k] *= np.linspace(1, .12, h)[:, None]; y[k - h:k] *= np.linspace(1, .12, h)[:, None]; y = y + fx      # a held breath, 70 ms, and then all of it
+    e = k + int(.6 * SR); c, z = .86, y[:e]; over = np.abs(z) > .66; z[over] = np.sign(z[over]) * (.66 + (c - .66) * np.tanh((np.abs(z[over]) - .66) / (c - .66)))      # only the peaks bend, and only while the noises are there
     return y

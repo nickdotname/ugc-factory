@@ -60,10 +60,10 @@ def paper(a): return (np.clip(a, 0, 1) ** (1 / 2.2) * 255 + .5).astype(np.uint8)
 class Clip:
     def __init__(s, name):
         d = os.path.join(CLIPS, name); s.name, s.i = name, info(name); s.way = WAY[name]; s.pre, s.tail, s.deb = (s.i[k] for k in ('pre', 'tail', 'debris'))
-        s.a = read(os.path.join(d, 'a.mp4')); s.m = read(os.path.join(d, 'm.mp4')) if s.way != 'splash' else []; s.d = read(os.path.join(d, 'd.mp4')) if s.deb else []; s.n = s.pre + max(s.tail, s.deb); s.hit = s.i.get('hit') or [.5, .5]
+        s.a = read(os.path.join(d, 'a.mp4')); s.m = read(os.path.join(d, 'm.mp4')) if s.way != 'splash' else []; s.d = [cv2.medianBlur(x, 3) for x in read(os.path.join(d, 'd.mp4'))] if s.deb else []; s.n = s.pre + max(s.tail, s.deb); s.hit = s.i.get('hit') or [.5, .5]
         if len(s.a) != s.pre + s.tail or len(s.d) != s.deb: sys.exit('opener %s: its clip is not whole (%d, %d)' % (name, len(s.a), len(s.d)))
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); hx, hy = s.hit[0] * W, s.hit[1] * H; th = np.arctan2(yy - hy, xx - hx); q = random.Random(5); s.far = np.hypot(xx - hx, yy - hy)
-        s.rag = 1 + sum(a * np.sin(f * th + q.uniform(0, 6.28)) for f, a in ((3, .10), (7, .09), (13, .07), (23, .045), (41, .03)))
+        s.rag = 1 + sum(a * np.sin(f * th + q.uniform(0, 6.28)) for f, a in ((3, .07), (7, .05), (13, .04), (29, .03), (53, .02)))
 
     def screen(s, k, film):
         """The film as light from the screen, eight moments of this frame together."""
@@ -76,7 +76,7 @@ class Clip:
 
     def hole(s, k):
         """1 where the film is, `k` frames after the switch (0 = the switch): out from where it broke, with a torn edge."""
-        R = (520, 1080, 1750, 2600)[min(k, 3)]; return np.clip((R * s.rag - s.far) / (26 + 30 * k) + .5, 0, 1)[..., None].astype(np.float32)
+        R = (860, 1500, 2300, 3200)[min(k, 3)]; return np.clip((R * s.rag - s.far) / (26 + 30 * k) + .5, 0, 1)[..., None].astype(np.float32)
 
     def frame(s, k, film):
         """Frame k of the video; film: the film's own picture for it (its first one until the switch). BGR uint8."""
@@ -89,7 +89,8 @@ class Clip:
         j = k - s.pre; o = film
         if j < min(s.tail, 4): h = s.hole(j); e = np.clip(1 - np.abs(h - .5) * 2, 0, 1); o = np.clip(big(s.a[k]) * (1 - h) + film * h + (55 if s.way == 'splash' else 0) * e, 0, 255).astype(np.uint8)
         if j < s.deb:
-            d = s.d[j]; w = d.shape[1] // 2; c, al = big(d[:, :w]).astype(np.float32), big(d[:, w:])[..., :1].astype(np.float32) / 255; o = np.clip(o * (1 - al) + c, 0, 255).astype(np.uint8)
+            d = s.d[j]; w = d.shape[1] // 2; go = 1 - ease((j - s.deb * .45) / (s.deb * .55))      # gone before the next words;
+            c, al = big(d[:, :w]).astype(np.float32), big(d[:, w:])[..., :1].astype(np.float32) / 255; o = np.clip(o * (1 - al * go) + c * go, 0, 255).astype(np.uint8)
         return o
 
 
@@ -99,7 +100,7 @@ class Word:
         from PIL import Image, ImageDraw, ImageFont
         lay = Image.new('L', (W, H)); d = ImageDraw.Draw(lay); sizes = []
         for r in rows:
-            z = 420; f = ImageFont.truetype(font, z); z = int(z * min(1, W * .86 / f.getlength(r))); sizes.append(z)
+            z = 420; f = ImageFont.truetype(font, z); z = int(z * min(1, W * .74 / f.getlength(r))); sizes.append(z)
         tot = sum(sizes) * 1.02; yy = y - tot / 2
         for r, z in zip(rows, sizes): d.text((W / 2, yy + z * .51), r, font=ImageFont.truetype(font, z), fill=255, anchor='mm'); yy += z * 1.02
         m = np.asarray(lay); q = np.random.default_rng(seed); ys, xs = np.nonzero(m > 128); pick = q.choice(len(ys), 46, replace=False); P = np.stack([xs[pick], ys[pick]], 1).astype(np.float32); gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); D = np.full((H, W), 1e9, np.float32); L = np.zeros((H, W), np.int32)
@@ -147,6 +148,12 @@ def onset(song_dir, t):
     k = [i for i in range(1, len(e)) if t - .06 <= at[i] <= t + .12 and e[i] >= .3 * top > e[i - 1]]; return round(float(at[k[0]]), 3) if k else t
 
 
+def hook(slug, a, b, need=7.0):
+    """The start of the first line worth quoting between a and b that leaves `need` seconds of film (`hooks` in lyrics_confirmed.json, picked by hand), or None."""
+    import lyrics as LY
+    return next((h for e in LY.confirmed(slug) for h in e.get('hooks') or () if a - .1 <= h <= b - need), None)
+
+
 def film_frames(path, first):
     """The film's pictures from frame `first` on, one at a time."""
     c = cv2.VideoCapture(path); k = 0
@@ -176,9 +183,9 @@ def put(out, song_dir, name, t0, first, word=None, tail_fade=.03, stills=None):
     if n / FPS >= LONGEST: drop('%.1f s with it' % (n / FPS)); note(out, opener=None); return False
     src = film_frames(out, max(0, f0 - 1)); held = next(src); tmp = tempfile.mkdtemp(prefix='opener-'); wav, new = os.path.join(tmp, 's.wav'), out[:-4] + '.open.mp4'; got = {}
     if stills is None:
-        import wave
+        from scipy.io import wavfile                             # not `wave`: a renderer's folder on the path has one of its own
         y = S.mix(name, song(song_dir, sw - c.pre / FPS, sw + (total - f0) / FPS), c.pre / FPS, tail_fade)
-        with wave.open(wav, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(S.SR); w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
+        wavfile.write(wav, S.SR, (np.clip(y, -1, 1) * 32767).astype('<i2'))
         env = lambda k, d: (_Q.get(k) if _Q else os.environ.get(k)) or d; enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wav, '-c:v', 'libx264', '-crf', env('CQ_CRF', '18'), '-preset', os.environ.get('CQ_PRESET', 'medium'), '-maxrate', env('CQ_MAXRATE', '16M'), '-bufsize', env('CQ_BUFSIZE', '32M'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', new], stdin=subprocess.PIPE)
     for k in range(n):
         if k > c.pre or (k == c.pre and f0 > 0):                       # until then the film stands on the frame before its first word
@@ -187,7 +194,7 @@ def put(out, song_dir, name, t0, first, word=None, tail_fade=.03, stills=None):
         if stills is not None and k not in stills: 
             if k > max(stills): break
             continue
-        base = held if word is None or k < c.pre else word.draw(held, (k - c.pre) / FPS); o = c.frame(k, base) if k < c.n else base
+        o = c.frame(k, held) if k < c.n else held; o = word.draw(o, (k - c.pre) / FPS) if word is not None and k >= c.pre else o
         if stills is not None: got[k] = o
         else: enc.stdin.write(np.ascontiguousarray(o).tobytes())
     if stills is not None: return got

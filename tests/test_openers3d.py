@@ -29,6 +29,7 @@ def test_clip_is_whole(name):
     c = J.Clip(name); w, h = c.a[0].shape[1], c.a[0].shape[0]; assert abs(w / h - 9 / 16) < .01 and w >= 700
     if c.way == "screen":
         assert len(i["quads"]) == i["pre"]; q = np.array(i["quads"][-1][4])[:, :2]      # at the end the screen has come to fill the picture, near enough to be let go
+        Q = np.array(i["quads"])[:, :, :, :2]; A = .5 * np.abs(sum(Q[..., k, 0] * Q[..., (k + 1) % 4, 1] - Q[..., (k + 1) % 4, 0] * Q[..., k, 1] for k in range(4))); A = A.ravel(); assert (A[1:] / A[:-1]).max() < 1.25 and (A[1:] / A[:-1]).min() > .8      # it never jumps between two moments
         assert np.abs(q - [[0, 0], [1, 0], [1, 1], [0, 1]]).max() < .12
     if c.way != "splash": assert len(c.m) >= i["pre"]
 
@@ -75,3 +76,11 @@ def test_put(film, monkeypatch):
 def test_too_long_goes_out_plain(film, monkeypatch):
     monkeypatch.setitem(K.CHOSEN, "opener", "balloon"); p = film(700); was = os.path.getsize(p); assert not J.put(p, SONG, "balloon", 54.7, 54.75)
     assert os.path.getsize(p) == was and json.load(open(p[:-4] + ".json"))["knobs"]["opener"] == "none" and K.CHOSEN["opener"] == "none"
+
+
+def test_the_switch_is_on_a_line_worth_quoting():
+    import lyrics as LY
+    assert J.hook("subway-maintenance", 54.7, 69.9) == 59.59 and J.hook("subway-maintenance", 60, 69.9) is None and J.hook("talk", 0, 200) is None
+    for slug, es in json.load(open(LY.FILE, encoding="utf-8"))["songs"].items():
+        for e in es:
+            for h in e.get("hooks") or (): assert any(abs(w[1] - h) < .02 for w in LY.right(e, LY.heard(os.path.join(S, "songs", slug)))), (slug, h)      # on the start of a confirmed word

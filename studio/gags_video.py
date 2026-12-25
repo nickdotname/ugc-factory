@@ -29,8 +29,9 @@ def words_of(song_dir, t0, t1):
 
 
 def cold(song_dir, out, opener, v):
-    """A cold open in front of the finished film (studio/openers3d, knob `opener`): it switches into it on the verse's first word."""
-    if opener != 'none' and os.path.exists(out): COLD.put(out, song_dir, opener, v['t0'], v['t0'] + words_of(song_dir, v['t0'], v['t1'])[0][1])
+    """A cold open in front of the finished film (studio/openers3d, knob `opener`): it switches into it on the verse's first word,
+    or where its line worth quoting starts (`hook`, song seconds, on the verse in gags.json)."""
+    if opener != 'none' and os.path.exists(out): COLD.put(out, song_dir, opener, v['t0'], v.get('hook') or v['t0'] + words_of(song_dir, v['t0'], v['t1'])[0][1])
 
 
 def main():

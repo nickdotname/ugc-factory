@@ -67,7 +67,7 @@ def main():
     d = n / FPS; r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-ss', '%.3f' % t0, '-t', '%.3f' % d, '-i', PT.master_of(song_dir), '-map', '0:v', '-map', '1:a', '-af', 'afade=t=in:d=0.012,afade=t=out:st=%.3f:d=0.03' % (d - .035), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-600:])
     with open(out[:-4] + '.json', 'w') as fh: json.dump(dict(K.record(), plan=dict(t0=t0, t1=round(t0 + d, 3), story=m.story)), fh, ensure_ascii=False)
-    os.remove(vid); os.rmdir(tmp); COLD.put(out, song_dir, opener, t0, t0 + words[0][1]); print('done', out, '%.1f s' % d)
+    os.remove(vid); os.rmdir(tmp); COLD.put(out, song_dir, opener, t0, COLD.hook(slug, t0, t0 + d) or t0 + words[0][1]); print('done', out, '%.1f s' % d)
 
 
 if __name__ == '__main__': main()
