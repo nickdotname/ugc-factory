@@ -3241,6 +3241,108 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_arcadetake_476278.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "arcadetake",
+   "seed": 476278,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 0.3602,
+    "t1": 17.8842,
+    "route": [
+     "court",
+     "bedroom",
+     "stoop",
+     "diner",
+     "store"
+    ],
+    "stunts": [
+     "push",
+     "loop",
+     "roll",
+     "orbit"
+    ]
+   },
+   "knobs": {
+    "open": "court",
+    "pace": "five",
+    "light": "snow",
+    "grade": "sa",
+    "tag": "levels",
+    "duo": "santa",
+    "audio": "instrumental",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_arcadetake_706685.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "arcadetake",
+   "seed": 706685,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "t0": 53.0112,
+    "t1": 72.73920000000001,
+    "route": [
+     "stoop",
+     "park",
+     "court",
+     "diner",
+     "store"
+    ],
+    "stunts": [
+     "whip",
+     "roll",
+     "loop",
+     "push"
+    ]
+   },
+   "knobs": {
+    "open": "stoop",
+    "pace": "five",
+    "light": "night",
+    "grade": "vc",
+    "tag": "take",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "offers": {
