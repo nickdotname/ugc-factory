@@ -1,0 +1,7 @@
+Time: 00:18.53 (Saving: 00:00.01)
+Time: 00:10.76 (Saving: 00:00.01)
+Time: 00:11.75 (Saving: 00:00.01)
+Time: 00:12.46 (Saving: 00:00.01)
+Time: 00:00.40 (Saving: 00:00.00)
+night80 home 540x960 3 lights 54 s
+exit 0 4 cpus
