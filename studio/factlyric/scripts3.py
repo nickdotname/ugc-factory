@@ -3,7 +3,7 @@
 S = {
     # the last spoken sentence is finished by "Walk to the Uber": everything sung is about HER evening, and the last lines are the next man's
     'mantis': dict(
-        song='subway-maintenance', sung=54.72, end=64.42, clear=.16, gaps=[.40, .55, .80, .09],
+        song='subway-maintenance', sung=54.72, end=64.42, clear=.30, gaps=[.40, .50, .58, .09],
         lines=['On a mantis date, the girl sometimes eats the guy.', 'She starts with his head.', 'The rest of him stays on the date.', "And when she's done, she'll just..."],
         hook='Walk to the Uber, talking about the next date', rows=[['Walk to', 'the Uber,'], ['talking about', 'the next date.'], ['Got a', 'full platter,'], ["yeah I'm eating", 'from the best plate.'], ["I'm the", 'main show,'], ['yeah I show up', 'to the set late.'], ['Take your', 'girl home'], ["while you're just", 'tryna get laid.']],
         fact='In some mantis species the female eats some of the males that come to mate, often head first, and a male without a head can still go on mating.',
