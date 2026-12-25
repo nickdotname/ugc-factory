@@ -1306,7 +1306,7 @@ targets:
     join: 24
   - campaign: algo_races     # studio/beatvac_video.py (2026-12-25, Dylan: "make some vacuums on beat"): the vacuum race run by the song
     style: beatvac           # Paused until Dylan has seen the samples. When it goes live: 1 a day as trials, style_quota beatvac: 1 out of vacuum's 2,
-    paused: true             # so posts_per_day stays 9. About a minute and a half a video, and two more for the stems of a `parts` one
+    paused: true             # so posts_per_day stays 9. On a runner about 50 s a `push` video, 2.5 min a `parts` one with its stems
     trial: true
     experiment: true
     per_night: 1
