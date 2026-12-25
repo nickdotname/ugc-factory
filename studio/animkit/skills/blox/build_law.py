@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """The town-law kit (law.html, style `townlaw`, 2026-12-23): one rule, a whole town living with it, one unlucky kid.
 The renderer, canvas textures and avatars are story.html's shared kit (between `kit:begin` and `kit:end`), copied in;
-the staged actions the stories call by name are law_actions.js."""
+the staged actions the stories call by name are law_actions.js, and mayor_kit.js for the days of "the comments are the mayor"
+(style `mayor`: its places are only built when SPEC.mayor is set)."""
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent
@@ -16,7 +17,7 @@ def page():
     a, b = story.index('// ---- kit:begin'), story.index('// ---- kit:end')
     html = (HERE / 'law.html').read_text(encoding='utf-8')
     if html.count(KIT) != 1 or html.count(ACTS) != 1: sys.exit('law.html: a marker is missing')
-    return html.replace(KIT, story[story.index('\n', a) + 1:b]).replace(ACTS, (HERE / 'law_actions.js').read_text(encoding='utf-8'))
+    return html.replace(KIT, story[story.index('\n', a) + 1:b]).replace(ACTS, ''.join((HERE / f).read_text(encoding='utf-8') for f in ('law_actions.js', 'mayor_kit.js')))
 
 
 if __name__ == '__main__':

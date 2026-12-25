@@ -25,6 +25,7 @@ Playbooks (step by step):
 - [[add-account]]: a new Instagram account, from signup to its first post
 - [[add-song]]: a new song (with or without vocals)
 - [[new-format]]: a new video style
+- [[mayor-day]]: the next day of "the comments are the mayor" (@what.if.town), from a comment to a film in under an hour
 - [[health-check]]: is everything posting? what to look at, in order
 - [[add-youtube-channel]]: a YouTube channel posting Shorts through the direct publisher
 - [[spotify-canvas]]: Spotify Canvas loops for the 15 tracks (the workflow, then the upload steps)

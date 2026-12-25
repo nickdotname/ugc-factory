@@ -46,8 +46,8 @@ def said(b): return b[3].get('say') or BV.clean(b[1])
 
 
 def build(story, tmp, speak, per):
-    """-> (spec for law.html, [(wav, offset, seconds)], [(sound, at, gain)], [(quiet from, to)]). per: seconds a song beat."""
-    beats, cue, stop, again = L.STORIES[story]['beats'], L.STORIES[story].get('cue'), None, None; t = .1; shots, words, voices, hud, sounds, hush = [], [], [], [], [], []
+    """story: a name in STORIES, or a story itself. -> (spec for law.html, [(wav, offset, seconds)], [(sound, at, gain)], [(quiet from, to)]). per: seconds a song beat."""
+    st = story if isinstance(story, dict) else L.STORIES[story]; beats, cue, stop, again = st['beats'], st.get('cue'), None, None; t = .1; shots, words, voices, hud, sounds, hush, cards = [], [], [], [], [], [], []
     for k, b in enumerate(beats):
         who, text, shs, x = b
         if x.get('mute'): d, ws = 0.0, []
@@ -78,6 +78,7 @@ def build(story, tmp, speak, per):
             z = a + (end - z0) * share; q = {n: (round(at(v) - a, 3) if n in ('ev', 'hic') else v) for n, v in data.items()}
             shots.append(dict(q, do=do, t0=a, t1=z)); a = z
         if 'hud' in x: (small, big), v = x['hud']; hud.append(dict(t0=round(at(v), 3), t1=end, a=small, b=big))
+        if 'card' in x: cards.append(dict(t0=round(t, 3), t1=end, lines=x['card']))
         sounds += [(s[0], round(max(0, at(s[1])), 3)) + tuple(s[2:]) for s in x.get('sfx') or []]
         if x.get('hush'): hush.append((t - .05, end))
         t = end
@@ -88,14 +89,16 @@ def build(story, tmp, speak, per):
             for i in range(n): hud.insert(i, dict(t0=0 if i == 0 else round(s['hops'][i - 1] + .06, 3), t1=round(s['hops'][i] + .06, 3) if i < n - 1 else s['t1'], a=L.J(i + 1)[0][0], b=L.J(i + 1)[0][1], **({'still': 1} if i == 0 else {})))
             sounds += [('boing', max(0, h - .4), .25 + .1 * i) for i, h in enumerate(s['hops'])] + [('thud', h, .2 + .12 * i) for i, h in enumerate(s['hops'])]
         s['t0'], s['t1'] = round(s['t0'], 3), round(s['t1'], 3)
+    if st.get('day') and words: words[0]['t0'] = 0.0                                  # the first picture has its words on it
     words = BV.phrases(words)                       # up to three words at a time, except a line that has to be read in one
     for w in words:
         if 'all' in w: w['g'] = 'line%d' % w.pop('all')
     if cue:                                         # the window of the song follows from the story: its stop is the record's stop
         sp = dict(quiet=[round(stop + c - cue[0], 3) for c in cue], song_t0=round(cue[0] - stop, 3)); left = int(cue[1] - cue[0]) if len(cue) > 1 else 0
-        if L.STORIES[story].get('count', True): hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
+        if st.get('count', True): hud += [dict(t0=round(sp['quiet'][1] - n - (0 if n > 1 else 0), 3), t1=round(sp['quiet'][1] - n + 1, 3), a='NO DRUMS', b='0:%02d' % n) for n in range(left, 0, -1)]
     else: sp = {}
     if again is not None: sp['again'] = again
+    if cards: sp['cards'] = cards
     return dict(sp, shots=shots, words=words, hud=hud, dur=round(t, 2)), voices, sounds, hush
 
 
@@ -127,19 +130,24 @@ def crowd_of(wav, tmp):
     return out if r.returncode == 0 else wav
 
 
-def main():
+def main(stories=None, style='townlaw', reader=None, extra=None):
+    """stories, style: another book told with this kit (mayor_video.py). reader(story): a speak() for lines that were read once and are kept in
+    the repo, or None. extra(story, spec): what else its page needs."""
+    if stories is not None: L.STORIES = stories
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3])
     song = json.load(open(os.path.join(song_dir, 'song.json'))); per = 60 / float(song['tempo'])
     w = os.environ.get('CQ_WINDOW'); t0 = float(w.split(',')[0]) if w else 40.0
     off = float(song.get('offset_sec') or 0) - LEAD; t0 = max(0.0, off + round((t0 - off) / per) * per)      # a beat of the song falls on LEAD
     slug = os.path.basename(os.path.normpath(song_dir)); 
     asked = json.loads(os.environ.get('CQ_KNOBS') or '{}').get('story'); menu = READY(slug) or ([asked] if asked in L.STORIES else [])
-    if not menu: print('townlaw: no story left for %s' % slug, file=sys.stderr); sys.exit(3)
+    if not menu: print(style + ': no story left for %s' % slug, file=sys.stderr); sys.exit(3)
     story = asked if asked in L.STORIES else K.pick('story', menu, random.Random(seed * 7919 + 77)); K.CHOSEN['story'] = story; st = L.STORIES[story]
-    if st.get('song', slug) != slug: sys.exit('townlaw: %s is told with %s only' % (story, st['song']))
+    if st.get('song', slug) != slug: sys.exit(style + ': %s is told with %s only' % (story, st['song']))
     tmp = tempfile.mkdtemp(prefix='townlaw-')
     speak, still = None, '--frames' in sys.argv
-    if not still and K.pick('voice', ['on'], random.Random(1)) == 'on':
+    kept = reader(st) if reader else None
+    if kept: speak = kept                           # read once, timed to the word: the stills are where the film has them
+    elif not still and K.pick('voice', ['on'], random.Random(1)) == 'on':
         try:
             import voice
             if not voice.book('townlaw', [(b[0], said(b), VOICES[b[0]], SPEED[b[0]]) for b in st['beats'] if not b[3].get('mute')]):
@@ -154,6 +162,7 @@ def main():
     if 'song_t0' in sp and st.get('thin'): sp.update(thin=1, bass=loudness_of(song_dir, 'Bass', sp['song_t0'], sp['dur']))
     if 'song_t0' in sp: t0 = sp.pop('song_t0'); sp['drums'] = [(round(t - t0, 3), k, v) for t, k, v in drum_hits(song_dir, t0 - 1, t0 + sp['dur'] + .5)]
     sp.update(seed=seed, scale=float(os.environ.get('CQ_BLOX_SCALE') or 1), credit='♪ %s — %s' % (song.get('title', ''), song.get('artist', 'Close Quarters')))
+    if extra: extra(st, sp)
     if os.environ.get('CQ_BENCH'): sp['bench'] = [float(x) for x in os.environ['CQ_BENCH'].split(',')]
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json'); json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     env = dict(os.environ)
@@ -195,7 +204,7 @@ def main():
     r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-preset', 'medium', '-pix_fmt', 'yuv420p',
                         '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-800:])
-    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, words=len(sp['words']), reader=voice.engine() if voices else 'none', shots=[(s['do'], s['t0'], s['t1']) for s in sp['shots']])), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
+    rec = K.record(); json.dump(dict(rec, plan=dict(t0=t0, t1=t0 + sp['dur'], story=story, words=len(sp['words']), reader='kept' if kept else voice.engine() if voices else 'none', shots=[(s['do'], s['t0'], s['t1']) for s in sp['shots']])), open(out[:-4] + '.json', 'w'), ensure_ascii=False)
     shutil.rmtree(tmp, ignore_errors=True); print('done', out, rec['knobs'], '%.1f s' % sp['dur'])
 
 
