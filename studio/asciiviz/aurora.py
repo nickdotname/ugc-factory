@@ -2,8 +2,8 @@
 and the lake below shows them back, broken up by the water; stars twinkle on the hi-hats."""
 import math
 import numpy as np
-import paint as P
-from paint import E
+import asciipaint as P
+from asciipaint import E
 
 FILE = 'aurora.py'
 # ----

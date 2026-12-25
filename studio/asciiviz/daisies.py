@@ -2,8 +2,8 @@
 wind, nearer ones bigger; fireflies drift over the grass and flash on the snare."""
 import math
 import numpy as np
-import paint as P
-from paint import E
+import asciipaint as P
+from asciipaint import E
 
 FILE = 'daisies.py'
 # ----
