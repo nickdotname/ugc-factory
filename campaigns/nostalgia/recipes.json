@@ -3863,6 +3863,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03-s04_onenight_770876.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03-s04",
+   "style": "onenight",
+   "seed": 770876,
+   "window": [
+    86.36,
+    131.05
+   ],
+   "plan": {
+    "t0": 86.36,
+    "t1": 128.323
+   },
+   "knobs": {
+    "choice": "night",
+    "duo": "elf",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "menu": {
