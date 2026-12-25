@@ -1,4 +1,4 @@
-hifi: full-ride 49.8-71.9 s separated, -18.3 dB left over
+hifi: full-ride 49.8-71.9 s separated, -18.8 dB left over
 sound -13.0 LUFS
 0 / 603
 90 / 603
@@ -9,6 +9,6 @@ sound -13.0 LUFS
 540 / 603
 done out/b.mp4 {'music': 'parts', 'room': 'rehearsal', 'winner': 'greedy', 'lineup': 'edges+greedy+nearest+spiral'} {'winner': 'greedy', 'second': 'edges', 'dock': 'right', 'dice': 167, 'steps': 400, 'at_the_line': {'greedy': 1.0, 'edges': 0.999, 'nearest': 0.958, 'spiral': 0.72}, 'missed': 1, 'music': 'parts', 'stop': 0, 'pushes': 45, 'parts': {'greedy': 'drums', 'edges': 'keys', 'nearest': 'bass', 'spiral': 'vocals'}}
 
-real	2m15.920s
-user	3m24.915s
-sys	0m32.220s
+real	2m45.862s
+user	4m18.309s
+sys	0m36.313s

@@ -8,6 +8,6 @@ sound -13.0 LUFS
 540 / 599
 done out/a.mp4 {'music': 'push', 'room': 'kitchen', 'winner': 'edges', 'lineup': 'bounce+edges+greedy+nearest'} {'winner': 'edges', 'second': 'greedy', 'dock': 'left', 'dice': 748, 'steps': 395, 'at_the_line': {'bounce': 0.518, 'edges': 1.0, 'greedy': 0.999, 'nearest': 0.97}, 'missed': 2, 'music': 'push', 'stop': 2.68, 'pushes': 31}
 
-real	0m45.768s
-user	1m5.040s
-sys	0m6.190s
+real	0m55.508s
+user	1m20.871s
+sys	0m7.258s
