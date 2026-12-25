@@ -186,6 +186,7 @@ class Video(Base):
         hard = cv2.resize(self.solid.astype(np.uint8), (TW, TH), interpolation=cv2.INTER_NEAREST) > 0; same = cv2.GaussianBlur(np.abs(a.astype(np.float32) - b).max(2), (0, 0), 2) < 12; same = cv2.morphologyEx((hard & same).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)) > 0
         self.dirty[same & hard] = self.clean[same & hard]                     # the furniture never changes; the floor showing in the corners of a round table does
         with open(os.path.join(ART, self.room + '.json')) as fh: self.crumbs = json.load(fh)
+        self.plain_to_see()
         # whose every pixel is: its own cell, or the cell the crumb over it lies in (a crumb goes whole, with the count, never cut in half)
         yy, xx = np.mgrid[0:TH, 0:TW]; own = np.minimum((yy / CELL).astype(np.int32), GH - 1) * GW + np.minimum((xx / CELL).astype(np.int32), GW - 1)
         F = np.argwhere(self.floor); far = np.argwhere(~self.floor); near = F[np.argmin(((far[:, None] - F[None]) ** 2).sum(2), 1)]; self.to = np.arange(GW * GH); self.to[far[:, 0] * GW + far[:, 1]] = near[:, 0] * GW + near[:, 1]      # a corner nobody can reach (never counted) goes with the floor beside it
@@ -198,6 +199,20 @@ class Video(Base):
         u = np.hypot(*np.mgrid[-110:111, -110:111]) / 110; self.pool = (np.clip(1 - u, 0, 1) ** 1.7)[..., None].astype(np.float32)
         m = np.zeros((TH, TW), np.uint8); im = Image.fromarray(m); ImageDraw.Draw(im).rounded_rectangle((0, 0, TW - 1, TH - 1), 20, fill=255); self.corner = np.asarray(im).astype(np.float32)[..., None] / 255
         bg = np.empty((H, W, 3), np.float32); bg[:] = BACK[self.room]; v = np.hypot((np.arange(W)[None] - W / 2) / W, (np.arange(H)[:, None] - H * .5) / H); self.bg = np.clip(bg * (1.45 - 1.1 * v[..., None]), 0, 255).astype(np.uint8)
+
+    def plain_to_see(self):
+        """Where the race is decided (the winner's last spot, the ones the runner-up misses) the mess is a whole loop or a whole popcorn, not a grain:
+        a floor that looks done at 99% is what people argued with under the first race. The same bit lies there for all four, from frame 0."""
+        L = self.crumbs; big = [c for c in L if c[2] > .62 and (self.room == 'kitchen' or c[3:] == [255, 232, 180])]; free = [c for c in big if all(o is c or math.hypot(o[0] - c[0], o[1] - c[1]) > o[2] + c[2] + .1 for o in L) and 1.5 < c[0] < GW - 1.5 and 1.5 < c[1] < GH - 1.5]
+        cut = lambda c: self.dirty[int(c[1] * CELL) - 14:int(c[1] * CELL) + 15, int(c[0] * CELL) - 14:int(c[0] * CELL) + 15]; free = sorted(free, key=lambda c: -float(cut(c).mean()))[:12]; r = random.Random(self.seed)
+        P, E = self.runs[self.win][0], int(self.dist[self.land - 1] * self.end)
+        for left, spots in (V.missed(self.floor, P, E), self.over[self.second]):
+            for sx, sy, *_ in spots:
+                cells = np.argwhere(left); cells = cells[np.abs(cells - (sy, sx)).max(1) <= 4]
+                if any(any(int(c[0]) == x and int(c[1]) == y for y, x in cells) for c in big): continue
+                y, x = cells[np.argmin(np.hypot(*(cells - (sy, sx)).T))]; c = r.choice(free); q = cut(c).copy(); X0, Y0 = int((x + .5) * CELL) - 14, int((y + .5) * CELL) - 14; yy, xx = np.mgrid[-14:15, -14:15]; m = np.clip(c[2] * CELL + .8 - np.hypot(xx, yy), 0, 1)[..., None]
+                sh = cv2.warpAffine(cv2.GaussianBlur(m[..., 0].astype(np.float32), (0, 0), 1.6), np.float32([[1, 0, 2], [0, 1, 2.5]]), (29, 29))[..., None]; a, b, d, e = max(0, Y0), min(TH, Y0 + 29), max(0, X0), min(TW, X0 + 29); k = np.s_[a - Y0:b - Y0, d - X0:e - X0]
+                D = self.dirty[a:b, d:e]; D[:] = D * (1 - .45 * sh[k]) * (1 - m[k]) + q[k] * m[k]; L.append([x + .5, y + .5, c[2], *c[3:]])
 
     def rewind(self):
         self.done = [np.zeros(GW * GH, bool) for _ in range(4)]; self.hot = [np.zeros((GH, GW), np.float32) for _ in range(4)]; self.sw = [0] * 4; self.dir = [-math.pi / 2] * 4; self.fly = [[] for _ in range(4)]; self.dim = [1.0] * 4; self.at_i = -1
