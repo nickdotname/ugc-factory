@@ -1955,8 +1955,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "6b2e6afd2b0a871074d1216d",
+      "post_ids": {
+        "nickdotname_ig": "6b2e6afd2b0a871074d1216d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

@@ -40,9 +40,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b2e6afd2b0a871074d1216d",
           "last_error": null,
           "scheduled_for": "2026-12-26T17:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "sound off, you can still read it. sound on is better.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
