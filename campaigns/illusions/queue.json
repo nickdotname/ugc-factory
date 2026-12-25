@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:35:11.512647Z",
+  "generated_at": "2026-12-25T11:58:13.694729Z",
   "items": [
     {
       "id": "f97a596b-ce3e-4cc7-be1b-73ff60d74592",
@@ -259,6 +259,186 @@
         "kw": "line"
       },
       "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "73a6c58e-de29-4f9b-a8ff-ada80a9deb7a",
+      "scheduled_for": "2026-12-25T19:40:00-05:00",
+      "rendered_at": "2026-12-25T11:58:13.694729Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-25/73a6c58e-de29-4f9b-a8ff-ada80a9deb7a.mp4",
+      "caption": "a flat shadow keeps the outline and throws the depth away\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #perception #mindtricks #shadow",
+      "title": null,
+      "parts": {
+        "hook": "hook_29.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.711,
+        "anchor_y": 0.544,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "55f57c84-79ad-4a72-a7b0-5717b251165e",
+      "scheduled_for": "2026-12-25T20:53:20-05:00",
+      "rendered_at": "2026-12-25T11:58:13.694729Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-25/55f57c84-79ad-4a72-a7b0-5717b251165e.mp4",
+      "caption": "nothing is swapped. it is one block and an ordinary mirror\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #perception #mindtricks #mirror",
+      "title": null,
+      "parts": {
+        "hook": "hook_30.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.581,
+        "anchor_y": 0.295,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Evil Close Quarters, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 5500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "08d228f0-c213-4a27-9127-5ed23b423d05",
+      "scheduled_for": "2026-12-25T22:06:40-05:00",
+      "rendered_at": "2026-12-25T11:58:13.694729Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-25/08d228f0-c213-4a27-9127-5ed23b423d05.mp4",
+      "caption": "nothing about the balls changes when they turn. only where they fall on your eye\noptical illusion · motion silencing · perception · rotation illusion\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "parts": {
+        "hook": "hook_28.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.319,
+        "anchor_y": 0.615,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a12610a3-1579-493d-b611-ba66d8e0cebe",
+      "scheduled_for": "2026-12-26T12:20:00-05:00",
+      "rendered_at": "2026-12-25T11:58:13.694729Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-25/a12610a3-1579-493d-b611-ba66d8e0cebe.mp4",
+      "caption": "people saw this in windmills more than 160 years ago\n🎧 Fixation – @close__quarters #opticalillusion #illusion #perception #windturbine #mindtricks",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.307,
+        "anchor_y": 0.658,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "fixation",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Fixation — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 9000,
       "posts": [],
       "captions": {},
       "titles": {},
