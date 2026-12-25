@@ -1404,6 +1404,13 @@ targets:
     per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
+  - campaign: lowpoly_stories     # @what.if.town, 2026-12-25 (Dylan, of a reel where a song's lyrics are what blocky people say to each other:
+    style: dialogue               # "some like this"): a verse acted as the dialogue of a small film (studio/dialogue_video.py, one script a film in
+    # studio/dialogue/). Paused until Dylan has seen the sample. Going live: take one of blox's two slots here and in
+    # campaigns/lowpoly_stories/config.yaml style_quota (posts a day stay the same). One film is one post: with no script left for a song it draws nothing.
+    paused: true
+    per_night: 1
+    join: 44                      # the script sets the length (18-26 s) and which seconds of the song
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-23 (Dylan, the fourth time: "still sub par compared to what actually goes viral"):
     style: townlaw                # one rule, a roll call of people living with it, one kid it goes wrong for, a loop (studio/townlaw_video.py,
     # stories in studio/townlaw_stories.py). Paused until Dylan has seen the sample. Going live: take one of blox's two slots here and in
