@@ -60,7 +60,7 @@ ACCOUNTS = {
     'lowpoly_ig': ('17841466172284190', 'what.if.town'),
     'date_ig': ('17841480776357296', 'situationship.notes'),
     'zoom_ig': ('17841412150686933', 'zoom.into.art'),
-    'toon_ig': ('17841465424467444', 'math.explainer'),
+    'toon_ig': ('17841465424467444', 'how.does.that'),
 }
 # Accounts with no Facebook Page (Unified login) have a token of their own, in the slot accounts.yaml names; the rest
 # share IG_TOKEN, except the two Pages Adrianne owns (eyetrick_ig, fourier_ig), read with their Page token from
@@ -204,7 +204,7 @@ VOICE = {   # how each page talks; anything missing is a page posting short musi
     'races_ig': 'an algorithm race page', 'tests8_ig': 'an 8-bit quiz page', 'notes_ig': 'a notes-app thoughts page',
     'her_ig': 'a notes-app feelings page', 'him_ig': 'a notes-app thoughts page', 'fourier_ig': 'a Fourier drawing page',
     'eyetrick_ig': 'an eye trick page', 'college_ig': 'a college thoughts notes page', 'lowpoly_ig': 'a low-poly what-if stories page',
-    'date_ig': 'a dating thoughts notes page', 'zoom_ig': 'an art zoom page', 'toon_ig': 'an old cartoon page',
+    'date_ig': 'a dating thoughts notes page', 'zoom_ig': 'an art zoom page', 'toon_ig': 'a page of odd, true explainers that turn into a song',
 }
 _bait = re.compile(r"\b(follow|like|comment|tag|share|save|subscribe|dm|link in bio|check out)\b", re.I)
 
