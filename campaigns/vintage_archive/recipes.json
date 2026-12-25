@@ -2104,6 +2104,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_surround_254065.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "surround",
+   "seed": 254065,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 85.923,
+    "t1": 113.352,
+    "speakers": 19,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "few",
+      3.429,
+      9
+     ],
+     [
+      "two",
+      6.857,
+      2
+     ],
+     [
+      "all",
+      8.571,
+      19
+     ],
+     [
+      "two",
+      13.714,
+      2
+     ],
+     [
+      "orbit",
+      15.429,
+      19
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "game": "count",
+    "look": "nightswim",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
