@@ -127,7 +127,7 @@ def sound(plan, song_dir, wavs, out):
         if i in wavs: y, r = sf.read(wavs[i], dtype='float64'); from scipy import signal as Z; y = level(Z.resample_poly(y, SR, r), -18.5); a = int(at * SR); y = y[:N - a]; talk[a:a + len(y)] += y; q = a - d; q > 0 and duck.__setitem__(slice(q, q + len(y)), .36)
     s = int(.06 * SR); duck = np.convolve(np.pad(duck, s, 'edge'), np.ones(2 * s + 1) / (2 * s + 1), 'valid'); mix[d:] += pay * duck[:, None]; mach[d:] += level(wax[:, 0], -18)
     for name, at, g in plan['fx']: y = foley(name) * g * .16; a = int(at * SR); y = y[:N - a]; mix[a:a + len(y)] += y[:, None]
-    mix += talk[:, None]; mix = mix[:int(plan['dur'] * SR)]; f = int(.35 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]; w = out[:-4] + '.wav'; sf.write(w, np.tanh(mix * .9), SR); sfx.master(w, out, lufs=-14.0); os.remove(w)
+    mix += talk[:, None]; mix = mix[:int(plan['dur'] * SR)]; f = int(.35 * SR); mix[-f:] *= np.linspace(1, 0, f)[:, None]; w = out[:-4] + '.wav'; sf.write(w, np.tanh(mix * .9), SR); sfx.master(w, out, lufs=-14.0, ceiling=.70); os.remove(w)
     hop = SR // FPS; e = np.sqrt([(mach[k * hop:(k + 1) * hop] ** 2).mean() for k in range(plan['n'])]); return np.clip(e / .16, 0, 1.4), lead
 
 

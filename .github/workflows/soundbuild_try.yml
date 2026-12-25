@@ -86,7 +86,7 @@ jobs:
         with: {name: "drawn-${{ matrix.part }}", path: out, retention-days: 3}
   out:
     needs: [ask, draw]
-    if: always() && needs.ask.result == 'success' && needs.draw.result != 'failure'
+    if: always() && needs.ask.result == 'success'      # a part failed: what there is goes out as parts, to look at
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -107,7 +107,7 @@ jobs:
           for p in $(find before -name 'part*.mp4' 2>/dev/null); do [ -e drawn/$(basename $p) ] || cp $p drawn/; done
           if ls drawn/part*.mp4 >/dev/null 2>&1; then
             command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
-            CQ_KNOBS="{\"story\":\"$N\"}" python studio/soundbuild_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan
+            if [ "$(ls drawn/part*.mp4 | wc -l)" -lt 8 ]; then for p in drawn/part*.mp4; do cp $p out/$N-$(basename $p); done; else CQ_KNOBS="{\"story\":\"$N\"}" python studio/soundbuild_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan; fi
           fi
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"

@@ -87,14 +87,14 @@ class Hole(Cut):
 
 class Rail(Shot):
     """The drum on its arm, a ribbon of wax under it on a wooden rail, a hand that pulls."""
-    hmax = 1e9; n0 = 1.2                                     # how much of the ribbon is through when the singing starts
-    def build(s): room(-.02); stand(RAIL + .42 + .62, 2.4); s.d = Drum(grains=0); n = 26000; s.st = Strip(np.clip(np.interp(np.linspace(0, len(s.fine) * .09, n), np.arange(len(s.fine)), s.fine), 0, 1)); s.h = Hand('pinch', bend=(1, -2)); s.pull(0)
+    n0 = 2.2                                # how much of the ribbon is through when the singing starts
+    def build(s): room(-.02); stand(RAIL + .42 + .62, 2.4); s.d = Drum(grains=0); n = 26000; s.st = Strip(np.clip(np.interp(np.linspace(0, len(s.fine) * .05, n), np.arange(len(s.fine)), s.fine), 0, 1)); s.h = Hand('pinch', bend=(1, -2)); s.pull(0)
     def pull(s, x, cut=True):
         """x: how much ribbon has gone past the needle."""
-        L = s.st.L; s.st.m.set(s.st.shape(np.clip((s.st.x - (L - x)) / .06, 0, 1))); at(s.st.m.o, T(x - L, 0, s.st.z)); hx = min(x, s.hmax + .0 * x) if x < s.st.L else x; s.h.hold(T(hx + .02, 0, s.st.z - .10) @ aim((0, 0, 0), (-.93, .22, -.30), (0, .1, 1))); return float(np.interp(L - x + .1, s.st.x, s.st.depth)) if x < L else 0
+        L = s.st.L; s.st.m.set(s.st.shape(np.clip((s.st.x - (L - x)) / .06, 0, 1) * np.clip((L - s.n0 - s.st.x) / .06, 0, 1))); at(s.st.m.o, T(x - L, 0, s.st.z)); s.h.hold(T(x + .02, 0, s.st.z - .10) @ aim((0, 0, 0), (-.93, .22, -.30), (0, .1, 1))); return float(np.interp(L - x + .1, s.st.x, s.st.depth)) if x < L else 0
 class Slide(Rail):
     """The groove comes out from under the needle."""
-    def frame(s, t, u): a, b = s.cue(); x = 1.0 + .5 * step(t, 0, a) + 5.6 * s.singing(t); q = s.pull(x); s.d.frame(T(0, 0, s.st.z + .62 - .13), .13 - q, .03 * s.e, t); s.look((3.6 - .5 * u, -6.6 + .6 * u, 7.8 - .6 * u), (1.45 + .15 * u, -.05, 1.6), 5.0 - 1.1 * u, (1.0, 0, 1.4), .06)
+    def frame(s, t, u): a, b = s.cue(); x = 1.75 + .45 * step(t, 0, a) + 5.6 * s.singing(t); q = s.pull(x); s.d.frame(T(0, 0, s.st.z + .62 - .13), .13 - q, .03 * s.e, t); s.look((3.6 - .5 * u, -6.6 + .6 * u, 7.8 - .6 * u), (1.45 + .15 * u, -.05, 1.6), 5.0 - 1.1 * u, (1.0, 0, 1.4), .06)
 class Out(Rail):
     """And there is no more of it."""
     def frame(s, t, u): x = s.st.L - 1.2 + 4.4 * t; end = max(0, x - s.st.L); s.pull(x); k = step(end, 0, .15); s.d.frame(T(0, 0, s.st.z + .55), -.22 * k + .10 * k * math.exp(-3 * t) * math.sin(t * 26), 0, t); s.look((-3.8 + .6 * u, -8.4, 4.6), (.3, 0, 1.5), 5.4, (0, -.1, 1.5), .08)
@@ -188,7 +188,7 @@ class Balls(Machine):
     parts = 'horn drive'
     def build(s): Machine.build(s, .02); s.gv = Governor(T(-1.0, -5.2, .1), 1.75); bl.box((5.6, 2.6, .35), (.1, -5.2, .12), bl.wood('walnut', .45, 6.0), .08); put([tube([[2.45, -5.2, .2], [2.45, -5.2, 4.1]], .13, 14)], steel()); s.gv.pad.add(put(disc(.16, .3, .04, 20), copper(), T(1.97, 0, .27))); s.acc = 0.0
     def frame(s, t, u):
-        a = s.word('fast', else_=.35); b = s.word('brake', else_=.62); sp = lambda x: 1.0 + 1.5 * step(x, a - .5, b - .1) - .95 * step(x, b, b + .7); q = np.linspace(0, max(t, 1e-3), 60); tr = float(np.trapezoid([sp(x) for x in q], q)); v = sp(t); out = np.clip((v - .75) / 1.75, 0, 1); s.c.frame(-tr, .8, TURNS + 1); s.paper_move(s.d, T(0, 0, HZ)); s.dr.frame(-tr, .8 + tr * .3); s.gv.frame(tr * 1.0, float(out)); s.look((-4.8 + 1.4 * u, -17.5, 6.4 - .4 * u), (-.55, -5.2, 3.9), 6.4 - .7 * u, (-1, -5.9, 3.9), .085)
+        a = s.word('fast', else_=.35); b = s.word('brake', else_=.62); sp = lambda x: 1.0 + 1.5 * step(x, a - .5, b - .1) - .95 * step(x, b, b + .7); q = np.linspace(0, max(t, 1e-3), 60); y = np.array([sp(x) for x in q]); tr = float(((y[1:] + y[:-1]) / 2 * np.diff(q)).sum()); v = sp(t); out = np.clip((v - .75) / 1.75, 0, 1); s.c.frame(-tr, .8, TURNS + 1); s.paper_move(s.d, T(0, 0, HZ)); s.dr.frame(-tr, .8 + tr * .3); s.gv.frame(tr * 1.0, float(out)); s.look((-4.8 + 1.4 * u, -17.5, 6.4 - .4 * u), (-.55, -5.2, 3.9), 6.4 - .7 * u, (-1, -5.9, 3.9), .085)
 class Shave(Shot):
     """A blade, a long curl, a clean cylinder."""
     def build(s):

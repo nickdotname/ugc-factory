@@ -244,6 +244,7 @@ VISUAL['places'] = 'places_video.py'      # sonic.dancer (2026-12-22): the same 
 VISUAL['crowd'] = 'crowd_video.py'        # sonic.dancer (2026-12-22): four games for your body on one crowd (pick a side, freeze, catch the wave, get low), each with a running joke
 VISUAL['accel'] = 'accel_video.py'        # sonic.dancer (2026-12-24, paused until Dylan has seen the sample): the song's own drums as a beat that never stops speeding up (Risset), a handcar, a tortoise
 VISUAL['unhear'] = 'unhear_video.py'      # sonic.dancer (2026-12-24, paused until Dylan has seen the sample): a confirmed line as tones and hiss, then sung, then the same sound again
+VISUAL['soundbuild'] = 'soundbuild_video.py'   # sonic.dancer (2026-12-25, paused, per_night 0): a machine built part by part in Cycles and our song in it; a film is hours of Cycles, so soundbuild_try.yml makes it once over eight jobs
 NO_ACCEL = {'epilogue-dismissal', 'notta-problem', 'passage-waiting', 'recess-rewind', 'subway-maintenance'}      # no steady bar of drums with bass after it (studio/accel_video.py exits 3)
 HAS_LINE = {'fixation', 'subway-maintenance', 'wont-be-the-same-again'}      # songs with confirmed words (studio/unhear_video.py); add a song here when Dylan confirms lines of it
 VISUAL['surround'] = 'surround_video.py'  # sonic.dancer (2026-12-22, paused until Dylan has seen the sample): the same song on 2 speakers, then up to 20, through measured ears (headphones)
@@ -967,6 +968,7 @@ OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinyc
 OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
 WHOLE |= {'accel', 'unhear'}; OWN_CREDIT |= {'accel', 'unhear'}; OWN_SOUND |= {'accel', 'unhear'}; SUBJECT.update(accel='route', unhear='line')      # 2026-12-24, sonic.dancer: the sound is the trick, never swapped, cut or carded
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
+WHOLE |= {'soundbuild'}; SPEAKS |= {'soundbuild'}; OWN_CREDIT |= {'soundbuild'}; OWN_SOUND |= {'soundbuild'}; SUBJECT.update(soundbuild='story')      # 2026-12-25, sonic.dancer: a narrated film with its own mix of the song
 
 
 CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= {*CLEAN, 'league'}; OWN_CREDIT |= {*CLEAN, 'league'}; SUBJECT.update(mower='room', plow='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
