@@ -57,7 +57,7 @@ def find_worker() -> tuple[str, str]:
     """(account, worker): the one worker holding the connect page's KV store, whatever it is called in Cloudflare."""
     ids = [a['id'] for a in call('GET', '/accounts') or []]
     found = []
-    for i in dict.fromkeys(ids + [ACCOUNT]):
+    for i in ids or [ACCOUNT]:
         for w in call('GET', '/accounts/%s/workers/scripts' % i) or []:
             held = (call('GET', '/accounts/%s/workers/scripts/%s/settings' % (i, w['id'])) or {}).get('bindings') or []
             if any(x.get('name') == STORE for x in held): found.append((i, w['id']))
