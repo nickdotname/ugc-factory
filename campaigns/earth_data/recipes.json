@@ -7358,6 +7358,136 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_duel_162544.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "duel",
+   "seed": 162544,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "pair": "groceries",
+    "mode": "duel",
+    "reveal": 423,
+    "winner": "whole_foods",
+    "tally": [
+     21,
+     22
+    ],
+    "seconds": 17.63,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "groceries",
+    "palette": "night",
+    "order": "sweep",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_duel_314773.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "duel",
+   "seed": 314773,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "pair": "corner",
+    "mode": "duel",
+    "reveal": 439,
+    "winner": "seven_eleven",
+    "tally": [
+     27,
+     20
+    ],
+    "seconds": 17.9,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "corner",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s04_duel_406104.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "duel",
+   "seed": 406104,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "pair": "most_costco",
+    "mode": "most",
+    "reveal": 365,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 17.2,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "most_costco",
+    "palette": "night",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
