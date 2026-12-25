@@ -9395,13 +9395,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 82.0,
+          "value": 83.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 60.0,
+          "value": 61.0,
           "unit": "count"
         },
         {
@@ -9431,19 +9431,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.0840000000000005,
+          "value": 4.033,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 4.0840000000000005,
+          "value": 4.100750000000001,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 65.0,
+          "value": 65.6,
           "unit": "count"
         },
         {
@@ -9454,7 +9454,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-1c18818b-61de-4951-8a6a-75eccbd8b063": {
       "post_id": "igo-1c18818b-61de-4951-8a6a-75eccbd8b063",
@@ -9523,7 +9523,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-ae2a3c9f-943a-48d5-8ce3-151617af4e42": {
       "post_id": "igo-ae2a3c9f-943a-48d5-8ce3-151617af4e42",
@@ -9533,13 +9533,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 59.0,
+          "value": 60.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 47.0,
+          "value": 48.0,
           "unit": "count"
         },
         {
@@ -9569,19 +9569,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.853,
+          "value": 4.772,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 3.882716666666667,
+          "value": 3.8971333333333336,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 54.2,
+          "value": 55.1,
           "unit": "count"
         },
         {
@@ -9592,7 +9592,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-b6e54e3a-d147-46d4-9712-ee5cdd83d57d": {
       "post_id": "igo-b6e54e3a-d147-46d4-9712-ee5cdd83d57d",
@@ -9661,7 +9661,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-ca927055-9c3c-4fab-a8b6-d8cdc00550f3": {
       "post_id": "igo-ca927055-9c3c-4fab-a8b6-d8cdc00550f3",
@@ -9730,7 +9730,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-45c91d2d-9ae3-41fc-b56d-527a34af561f": {
       "post_id": "igo-45c91d2d-9ae3-41fc-b56d-527a34af561f",
@@ -9740,13 +9740,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 25.0,
+          "value": 26.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 43.0,
+          "value": 44.0,
           "unit": "count"
         },
         {
@@ -9776,19 +9776,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.449,
+          "value": 5.2540000000000004,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1.9073333333333333,
+          "value": 1.9266500000000002,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 33.3,
+          "value": 36.4,
           "unit": "count"
         },
         {
@@ -9799,7 +9799,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-3f175757-f971-4fb9-bfcd-70e3003bcbfe": {
       "post_id": "igo-3f175757-f971-4fb9-bfcd-70e3003bcbfe",
@@ -9809,13 +9809,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 62.0,
+          "value": 63.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 85.0,
+          "value": 86.0,
           "unit": "count"
         },
         {
@@ -9845,19 +9845,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 1.708,
+          "value": 1.716,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1.5657833333333333,
+          "value": 1.6017666666666668,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 89.1,
+          "value": 89.3,
           "unit": "count"
         },
         {
@@ -9868,7 +9868,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-d9fd632d-8b38-4c00-8c4e-69bc5e787d12": {
       "post_id": "igo-d9fd632d-8b38-4c00-8c4e-69bc5e787d12",
@@ -9937,7 +9937,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-5540cb13-a28a-4926-abcf-904e7607a0b2": {
       "post_id": "igo-5540cb13-a28a-4926-abcf-904e7607a0b2",
@@ -9947,13 +9947,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 148.0,
+          "value": 149.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 118.0,
+          "value": 119.0,
           "unit": "count"
         },
         {
@@ -9983,19 +9983,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.674,
+          "value": 3.649,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 7.594333333333334,
+          "value": 7.603383333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 71.8,
+          "value": 72.0,
           "unit": "count"
         },
         {
@@ -10006,7 +10006,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-e86b14fb-5e73-4f0e-89ea-f62c26cc10a7": {
       "post_id": "igo-e86b14fb-5e73-4f0e-89ea-f62c26cc10a7",
@@ -10075,7 +10075,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-ca9c59fe-3beb-4f9c-9234-c9fed82c3ef9": {
       "post_id": "igo-ca9c59fe-3beb-4f9c-9234-c9fed82c3ef9",
@@ -10144,7 +10144,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-217dd303-a304-45ce-91c3-b801cca31d8a": {
       "post_id": "igo-217dd303-a304-45ce-91c3-b801cca31d8a",
@@ -10213,7 +10213,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-9327b131-6703-4148-a145-595b4000abd0": {
       "post_id": "igo-9327b131-6703-4148-a145-595b4000abd0",
@@ -10282,7 +10282,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-91ed9812-de9f-4874-a981-13e3c84c9e2a": {
       "post_id": "igo-91ed9812-de9f-4874-a981-13e3c84c9e2a",
@@ -10351,7 +10351,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-06632739-5bda-4000-b9bb-67a6804cc4e3": {
       "post_id": "igo-06632739-5bda-4000-b9bb-67a6804cc4e3",
@@ -10361,13 +10361,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1412.0,
+          "value": 1413.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1160.0,
+          "value": 1161.0,
           "unit": "count"
         },
         {
@@ -10397,13 +10397,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.406000000000001,
+          "value": 7.402,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 142.08655000000002,
+          "value": 142.13573333333335,
           "unit": "count"
         },
         {
@@ -10420,7 +10420,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-a5f31831-f7e1-40de-91ef-94d3e2fb2be7": {
       "post_id": "igo-a5f31831-f7e1-40de-91ef-94d3e2fb2be7",
@@ -10489,7 +10489,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-95d7ada7-77bc-4650-94e8-21b4145045c5": {
       "post_id": "igo-95d7ada7-77bc-4650-94e8-21b4145045c5",
@@ -10558,7 +10558,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-4cb94466-c203-40af-8c5b-3611a7588695": {
       "post_id": "igo-4cb94466-c203-40af-8c5b-3611a7588695",
@@ -10627,7 +10627,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-d0faadad-5297-45ce-944a-faab2602412b": {
       "post_id": "igo-d0faadad-5297-45ce-944a-faab2602412b",
@@ -10696,7 +10696,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-5473ecae-d787-4425-b4e0-17ec9b297766": {
       "post_id": "igo-5473ecae-d787-4425-b4e0-17ec9b297766",
@@ -10706,13 +10706,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 207.0,
+          "value": 208.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 176.0,
+          "value": 177.0,
           "unit": "count"
         },
         {
@@ -10742,19 +10742,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.549,
+          "value": 4.527,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 13.874600000000001,
+          "value": 13.884233333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 57.4,
+          "value": 57.6,
           "unit": "count"
         },
         {
@@ -10765,7 +10765,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-ab024cd7-45c4-4c9c-8822-2cb97061576b": {
       "post_id": "igo-ab024cd7-45c4-4c9c-8822-2cb97061576b",
@@ -10834,7 +10834,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-8e268a94-0ac9-45ae-b0eb-b99e4ec453f8": {
       "post_id": "igo-8e268a94-0ac9-45ae-b0eb-b99e4ec453f8",
@@ -10903,7 +10903,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-f68e41b2-8d34-4ca9-9d93-17bc11fd95a8": {
       "post_id": "igo-f68e41b2-8d34-4ca9-9d93-17bc11fd95a8",
@@ -10972,7 +10972,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-216e702b-ff49-4151-a96f-77759dc16868": {
       "post_id": "igo-216e702b-ff49-4151-a96f-77759dc16868",
@@ -11041,7 +11041,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-8a2295aa-80b2-4cf3-a1cf-12c50dd317fe": {
       "post_id": "igo-8a2295aa-80b2-4cf3-a1cf-12c50dd317fe",
@@ -11110,7 +11110,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-505ea75d-1e4f-466a-ab6c-646de95625b7": {
       "post_id": "igo-505ea75d-1e4f-466a-ab6c-646de95625b7",
@@ -11120,13 +11120,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 138.0,
+          "value": 139.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 114.0,
+          "value": 115.0,
           "unit": "count"
         },
         {
@@ -11156,19 +11156,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.5680000000000005,
+          "value": 6.539,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 12.80945,
+          "value": 12.8603,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 51.3,
+          "value": 50.8,
           "unit": "count"
         },
         {
@@ -11179,7 +11179,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-53e29f04-df2d-4652-9cfa-139e1e6b02ce": {
       "post_id": "igo-53e29f04-df2d-4652-9cfa-139e1e6b02ce",
@@ -11189,13 +11189,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 127.0,
+          "value": 128.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 114.0,
+          "value": 115.0,
           "unit": "count"
         },
         {
@@ -11225,19 +11225,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 2.741,
+          "value": 2.732,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 5.3924,
+          "value": 5.4184833333333335,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 72.9,
+          "value": 73.1,
           "unit": "count"
         },
         {
@@ -11248,7 +11248,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-0aee2abd-00ac-4247-8f0c-60a34b96876b": {
       "post_id": "igo-0aee2abd-00ac-4247-8f0c-60a34b96876b",
@@ -11317,7 +11317,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-6a88f3d0-8686-428f-abe5-460aab7d3653": {
       "post_id": "igo-6a88f3d0-8686-428f-abe5-460aab7d3653",
@@ -11327,13 +11327,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 512.0,
+          "value": 514.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 455.0,
+          "value": 456.0,
           "unit": "count"
         },
         {
@@ -11363,19 +11363,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.8340000000000005,
+          "value": 4.832,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 36.49936666666667,
+          "value": 36.56245,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 49.4,
+          "value": 49.3,
           "unit": "count"
         },
         {
@@ -11386,7 +11386,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-77b643df-2115-4278-ae35-da9625f9295d": {
       "post_id": "igo-77b643df-2115-4278-ae35-da9625f9295d",
@@ -11396,13 +11396,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 133.0,
+          "value": 135.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 113.0,
+          "value": 114.0,
           "unit": "count"
         },
         {
@@ -11432,19 +11432,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.112,
+          "value": 3.091,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 6.1207,
+          "value": 6.130966666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 71.2,
+          "value": 71.4,
           "unit": "count"
         },
         {
@@ -11455,7 +11455,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-63592685-f478-4130-b67b-134758738c27": {
       "post_id": "igo-63592685-f478-4130-b67b-134758738c27",
@@ -11465,13 +11465,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 192.0,
+          "value": 193.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 165.0,
+          "value": 166.0,
           "unit": "count"
         },
         {
@@ -11501,19 +11501,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.354,
+          "value": 6.319,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 17.476,
+          "value": 17.483800000000002,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 58.2,
+          "value": 58.4,
           "unit": "count"
         },
         {
@@ -11524,7 +11524,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-74d54615-df1e-4606-8783-771dda63de32": {
       "post_id": "igo-74d54615-df1e-4606-8783-771dda63de32",
@@ -11534,13 +11534,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 131.0,
+          "value": 132.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 111.0,
+          "value": 112.0,
           "unit": "count"
         },
         {
@@ -11570,19 +11570,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 10.459,
+          "value": 10.39,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 19.523766666666667,
+          "value": 19.568033333333336,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 43.8,
+          "value": 44.2,
           "unit": "count"
         },
         {
@@ -11593,7 +11593,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-550ff36d-9cde-48db-abc3-eea378dba768": {
       "post_id": "igo-550ff36d-9cde-48db-abc3-eea378dba768",
@@ -11603,13 +11603,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 143.0,
+          "value": 144.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 118.0,
+          "value": 119.0,
           "unit": "count"
         },
         {
@@ -11639,19 +11639,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.101,
+          "value": 4.077,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 8.477383333333334,
+          "value": 8.494916666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 70.2,
+          "value": 70.4,
           "unit": "count"
         },
         {
@@ -11662,7 +11662,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-4ab68687-1b97-4664-8103-c311e148481a": {
       "post_id": "igo-4ab68687-1b97-4664-8103-c311e148481a",
@@ -11731,7 +11731,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-56c94c90-f1ea-4135-8f21-405293a5e223": {
       "post_id": "igo-56c94c90-f1ea-4135-8f21-405293a5e223",
@@ -11800,7 +11800,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-b58e0cba-7491-40db-ac40-ed9659f62f36": {
       "post_id": "igo-b58e0cba-7491-40db-ac40-ed9659f62f36",
@@ -11869,7 +11869,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-684a8424-716c-48ee-92ba-1b958a069040": {
       "post_id": "igo-684a8424-716c-48ee-92ba-1b958a069040",
@@ -11879,7 +11879,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1304.0,
+          "value": 1306.0,
           "unit": "count"
         },
         {
@@ -11915,13 +11915,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.222,
+          "value": 8.211,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 151.43281666666667,
+          "value": 151.49836666666667,
           "unit": "count"
         },
         {
@@ -11938,7 +11938,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-48a63ec5-841e-4fab-a832-25a938f1add5": {
       "post_id": "igo-48a63ec5-841e-4fab-a832-25a938f1add5",
@@ -11954,7 +11954,7 @@
         {
           "type": "reach",
           "name": "Reach",
-          "value": 168.0,
+          "value": 169.0,
           "unit": "count"
         },
         {
@@ -12007,7 +12007,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-50539d9b-fc41-4ae9-a133-7fe0e69a2d9b": {
       "post_id": "igo-50539d9b-fc41-4ae9-a133-7fe0e69a2d9b",
@@ -12076,7 +12076,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-db265509-68a3-47f0-8584-c973d0889a72": {
       "post_id": "igo-db265509-68a3-47f0-8584-c973d0889a72",
@@ -12086,13 +12086,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 158.0,
+          "value": 159.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 131.0,
+          "value": 132.0,
           "unit": "count"
         },
         {
@@ -12122,19 +12122,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 9.904,
+          "value": 9.838000000000001,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 22.61495,
+          "value": 22.628433333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 50.7,
+          "value": 51.1,
           "unit": "count"
         },
         {
@@ -12145,7 +12145,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-85f8a94d-67c1-456b-ad56-ef60cdf64347": {
       "post_id": "igo-85f8a94d-67c1-456b-ad56-ef60cdf64347",
@@ -12155,13 +12155,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 222.0,
+          "value": 223.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 187.0,
+          "value": 188.0,
           "unit": "count"
         },
         {
@@ -12191,19 +12191,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.0520000000000005,
+          "value": 5.035,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 16.084666666666667,
+          "value": 16.11505,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 61.8,
+          "value": 62.0,
           "unit": "count"
         },
         {
@@ -12214,7 +12214,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-39a6e255-6b16-4f15-89ef-dca8e829239c": {
       "post_id": "igo-39a6e255-6b16-4f15-89ef-dca8e829239c",
@@ -12224,13 +12224,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1843.0,
+          "value": 1846.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1406.0,
+          "value": 1408.0,
           "unit": "count"
         },
         {
@@ -12260,13 +12260,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 9.108,
+          "value": 9.096,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 215.869,
+          "value": 215.89221666666668,
           "unit": "count"
         },
         {
@@ -12283,7 +12283,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-1af98b0b-5ba9-43aa-ad7f-d02bb593be5a": {
       "post_id": "igo-1af98b0b-5ba9-43aa-ad7f-d02bb593be5a",
@@ -12293,13 +12293,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1443.0,
+          "value": 1444.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1162.0,
+          "value": 1164.0,
           "unit": "count"
         },
         {
@@ -12329,13 +12329,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 18.908,
+          "value": 18.893,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 372.1795333333333,
+          "value": 372.1924666666667,
           "unit": "count"
         },
         {
@@ -12352,7 +12352,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-8b60e278-6831-4993-9ba1-9f49a74c99c1": {
       "post_id": "igo-8b60e278-6831-4993-9ba1-9f49a74c99c1",
@@ -12362,19 +12362,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1328.0,
+          "value": 1337.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1063.0,
+          "value": 1069.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 54.0,
+          "value": 55.0,
           "unit": "count"
         },
         {
@@ -12398,19 +12398,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 21.732,
+          "value": 21.628,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 387.9259,
+          "value": 388.95661666666666,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 31.0,
+          "value": 30.8,
           "unit": "count"
         },
         {
@@ -12421,7 +12421,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-dac11547-5122-4b9b-9721-6cf76b0d47ea": {
       "post_id": "igo-dac11547-5122-4b9b-9721-6cf76b0d47ea",
@@ -12431,19 +12431,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 718.0,
+          "value": 778.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 565.0,
+          "value": 623.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 24.0,
+          "value": 28.0,
           "unit": "count"
         },
         {
@@ -12467,19 +12467,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 18.289,
+          "value": 18.196,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 179.54218333333336,
+          "value": 195.31051666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 31.7,
+          "value": 32.7,
           "unit": "count"
         },
         {
@@ -12490,7 +12490,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-e63936d5-9bc3-4ff8-b299-67ebbc24c93b": {
       "post_id": "igo-e63936d5-9bc3-4ff8-b299-67ebbc24c93b",
@@ -12500,19 +12500,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 947.0,
+          "value": 1126.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 831.0,
+          "value": 966.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 25.0,
+          "value": 31.0,
           "unit": "count"
         },
         {
@@ -12530,36 +12530,36 @@
         {
           "type": "saves",
           "name": "Saves",
-          "value": 1.0,
+          "value": 2.0,
           "unit": "count"
         },
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.316,
+          "value": 5.523,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 73.89795000000001,
+          "value": 89.56781666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 47.0,
+          "value": 45.3,
           "unit": "count"
         },
         {
           "type": "reposts",
           "name": "Reposts",
-          "value": 1.0,
+          "value": 2.0,
           "unit": "count"
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-1c89c083-e290-4094-8963-9a8c46fa1f9c": {
       "post_id": "igo-1c89c083-e290-4094-8963-9a8c46fa1f9c",
@@ -12569,13 +12569,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1272.0,
+          "value": 1286.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1038.0,
+          "value": 1044.0,
           "unit": "count"
         },
         {
@@ -12605,19 +12605,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.357,
+          "value": 7.336,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 130.34818333333334,
+          "value": 131.32006666666666,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 50.8,
+          "value": 50.9,
           "unit": "count"
         },
         {
@@ -12628,7 +12628,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-12bad884-6ede-49dd-917e-bcc970868cbf": {
       "post_id": "igo-12bad884-6ede-49dd-917e-bcc970868cbf",
@@ -12638,19 +12638,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 384.0,
+          "value": 467.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 315.0,
+          "value": 372.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 11.0,
+          "value": 15.0,
           "unit": "count"
         },
         {
@@ -12674,19 +12674,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.67,
+          "value": 7.558,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 35.79821666666667,
+          "value": 48.374500000000005,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 45.2,
+          "value": 45.0,
           "unit": "count"
         },
         {
@@ -12697,7 +12697,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-974deb7d-198a-4325-b69c-9439c2f3595e": {
       "post_id": "igo-974deb7d-198a-4325-b69c-9439c2f3595e",
@@ -12707,13 +12707,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 86.0,
+          "value": 107.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 69.0,
+          "value": 86.0,
           "unit": "count"
         },
         {
@@ -12743,19 +12743,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.5020000000000002,
+          "value": 3.444,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 4.027333333333334,
+          "value": 4.937733333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 66.2,
+          "value": 68.5,
           "unit": "count"
         },
         {
@@ -12766,7 +12766,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     },
     "igo-c6f06d6a-2be8-4e21-944a-3eaefc66e583": {
       "post_id": "igo-c6f06d6a-2be8-4e21-944a-3eaefc66e583",
@@ -12776,13 +12776,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1331.0,
+          "value": 1337.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1107.0,
+          "value": 1110.0,
           "unit": "count"
         },
         {
@@ -12812,19 +12812,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 35.174,
+          "value": 35.025,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 650.1477166666667,
+          "value": 650.3145166666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 28.9,
+          "value": 29.1,
           "unit": "count"
         },
         {
@@ -12835,7 +12835,7 @@
         }
       ],
       "account": "psychedelic_station_ig",
-      "fetched_at": "2026-12-25T12:56:26.045294Z"
+      "fetched_at": "2026-12-25T15:59:39.608431Z"
     }
   }
 }

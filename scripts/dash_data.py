@@ -10,7 +10,8 @@ Run by the publish job every 15 minutes. Reads only what the repository already 
   campaigns/*/history.json     which song and clip each post was, and which lineup entry if any
   campaigns/*/posts.json       each post's numbers (views, reach, likes, comments, shares, saves, watch time)
   campaigns/*/recipes.json     what each studio video is (its style and the knobs that say what it is about)
-and, once a day, each account's profile picture and follower count from Instagram (with the IG_TOKEN* secrets in the
+The page itself loads the small files scripts/dash_pages.py writes beside it (cqdash/d/); data.json is for the other jobs.
+And, once a day, each account's profile picture and follower count from Instagram (with the IG_TOKEN* secrets in the
 environment; the counts are kept for 90 days in cqdash/followers.json), and the bio-link taps from link/worker.js.
 """
 from pathlib import Path
@@ -301,7 +302,10 @@ def main(out):
                 r['status'] = 'published' if r['due'] and r['due'] < now else 'scheduled'
                 if r['status'] == 'published': r['posted'] = r['posted'] or r['due']
         for pid, p in (load(os.path.join(cdir, 'posts.json'), {}).get('posts') or {}).items():
-            r = row(pid); r['account'] = r['account'] or p.get('account'); r['campaign'] = r['campaign'] or camp
+            r = row(pid); r['account'] = r['account'] or p.get('account')
+            # Clubs' cache also holds every page it once posted to, so being in it does not make a post Clubs' own: 20 of
+            # our posts whose lineup entry was gone were left off the dashboard as Clubs' until 2026-12-25.
+            if camp not in NOT_CQ: r['campaign'] = r['campaign'] or camp
             r['posted'] = r['posted'] or iso(p.get('sent_at')); r['status'] = 'published'
             # One post can sit in several campaigns' caches: an account handed from a paused campaign to a live one
             # (fourier.reveal: fourier_reveal -> circle_atlas) is still read once a day for the paused one, and that
@@ -315,7 +319,7 @@ def main(out):
                 k = METRICS.get(m.get('type'))
                 if k and m.get('value') is not None and (newer or k not in r['m']): r['m'][k] = round(float(m['value']), 2)
 
-    for f in glob.glob(os.path.join(ROOT, 'outbox', 'igo-*.json')):
+    for f in [f for kind in ('igo', 'yto', 'tto') for f in glob.glob(os.path.join(ROOT, 'outbox', kind + '-*.json'))]:
         d = load(f, {})
         if not d.get('id'): continue
         r = row(d['id'])
@@ -327,14 +331,30 @@ def main(out):
         if not r['campaign']: r['campaign'] = campaign_of_account.get(r['account'])
         if not r['song'] and d.get('audio_name'):                        # posts from before history kept their song
             r['song'] = str(d['audio_name']).split(' – ')[0]
+        if d.get('video_id'): r['link'] = 'https://www.youtube.com/shorts/%s' % d['video_id']
         if r['status'] == 'failed': r['error'] = str(d.get('error') or d.get('last_error') or '')[:200] or None
 
-    rows = []
+    # YouTube and TikTok pages: an account of accounts.yaml posted to directly (`provider:`). The old Buffer channels were
+    # the Clubs app's and stay out.
+    extra = [dict(name=a['name'], handle=a.get('handle') or a['name'], network=a['network'], url=a.get('url')) for a in accounts
+             if a.get('network') in ('youtube', 'tiktok') and a.get('provider') not in (None, 'buffer') and a['name'] not in HANDLES]
+    others = {a['name'] for a in extra}
+    old_channels = {a['name'] for a in accounts if a.get('network') in ('youtube', 'tiktok')} - others
+    rows = []; ever = []                                                      # the last 60 days (data.json); every post counted
+    left = dict(before=[0, 0], old_channels=[0, 0], no_numbers=0)             # what the all-time total leaves out: [posts, views]
     since = datetime.now(timezone.utc).timestamp() - 60 * 86400
     for r in posts.values():
-        if r['account'] not in HANDLES or not r['status']: continue          # the Instagram accounts only (not old Buffer TikTok/YouTube)
-        if r['campaign'] in NOT_CQ: continue                                 # Close Quarters only: not the Clubs app's posts
-        if r['account'] in OURS_ONLY and not r['song']: continue            # posts from before the account was ours
+        if not r['status'] or r['campaign'] in NOT_CQ: continue              # Close Quarters only: not the Clubs app's posts
+        out_views = r['m'].get('views') if r['status'] == 'published' else None
+        if r['account'] in old_channels and r['song'] and r['status'] == 'published':
+            left['old_channels'][0] += 1; left['old_channels'][1] += int(out_views or 0)
+        if r['account'] not in HANDLES and r['account'] not in others: continue      # not old Buffer TikTok/YouTube
+        if r['account'] in OURS_ONLY and not r['song']:                      # posts from before the account was ours
+            if r['status'] == 'published': left['before'][0] += 1; left['before'][1] += int(out_views or 0)
+            continue
+        if r['status'] == 'published' and out_views is None: left['no_numbers'] += 1
+        ever.append(r)
+        if r['account'] not in HANDLES: continue                             # data.json stays the Instagram pages: other jobs read it
         when = r['posted'] or r['due']
         if when and datetime.fromisoformat(when.replace('Z', '+00:00')).timestamp() < since: continue
         r['handle'] = HANDLES.get(r['account'], r['account'])
@@ -370,6 +390,14 @@ def main(out):
         data['repost'] = repost_list.write(rows, os.path.dirname(os.path.abspath(out)))
     except Exception as exc:
         print('::warning::repost list skipped: %r' % (exc,))
+    link = {r['id']: r.pop('link') for r in ever if 'link' in r}
+    try:                                         # the small files the page itself loads (cqdash/d/)
+        import dash_links, dash_pages
+        folder = os.path.dirname(os.path.abspath(out))
+        dash_links.fetch(ROOT, folder, accounts, ever)
+        dash_pages.write(folder, [dict(r, link=link.get(r['id'])) for r in ever], data['accounts'], extra, old.get('posts') or [], left)
+    except Exception as exc:
+        print('::warning::dashboard pages skipped: %r' % (exc,))
     if json.dumps(hist, sort_keys=True) != before:
         with open(log_path + '.tmp', 'w') as f: json.dump(dict(updated=data['generated'], accounts=hist), f, indent=0, sort_keys=True)
         os.replace(log_path + '.tmp', log_path)

@@ -26,7 +26,7 @@ targets:
     paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     require: [world]           # the clips of the two old scenes have no such knob: never booked again
     experiment: true
-    per_night: 1               # 2026-12-23: one slot to jump. Was 2
+    per_night: 0               # 2026-12-25 Muse builder: the new worlds read 4 / 83 / 17 / 67 / 14 / 5 / 125 (median 17, n=7 since 12-22, watch 1.4-3.7 s), the page's floor; its slot to brick. 1 from 2026-12-23: one slot to jump. Was 2
     join: 22                   # 32 beats, 12-22 s
   - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -424,7 +424,7 @@ targets:
   - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
     style: race2
     experiment: true
-    per_night: 1             # 2026-12-24: one slot to the plow race
+    per_night: 2             # 2026-12-25 experiments: winning 4.25x (1,628 vs 383, n=7; 6 of 7 past 800): +1, posts_per_day 9 -> 10. 1 from 2026-12-24: one slot to the plow race
     join: 20
   - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
     style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
@@ -663,7 +663,7 @@ targets:
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: brick
     experiment: true
-    per_night: 2   # 2026-12-24 experiments: winning 1.45x (136 vs 94, n=7): +1, posts_per_day 7 -> 8. Was 1
+    per_night: 3   # 2026-12-25 Muse builder: arcade3d's slot (brick 118-147 on all 8 since 12-20, the page's steadiest). 2 from 2026-12-24 experiments: winning 1.45x (136 vs 94, n=7): +1, posts_per_day 7 -> 8. Was 1
     join: 20
   - campaign: retro_arcade     # studio/listen_video.py: the song on every retro device (PS2 sets in Blender, the audio processed per device)
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
@@ -850,7 +850,9 @@ targets:
   - campaign: physics_sims  # "can you stop this?" (studio/stopit_video.py): our own low-poly street, a thing thrown through a red line on a beat
     style: stopit
     trial: true                # 2026-12-16 (Dylan: "trial reels are incredibly important to our network"): every post of this style goes to non-followers first
-    retire: {thing: [car]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
+    retire: {thing: [car], world: [neon, moon]}     # 2026-12-06 review: car n=3 median 177 against bollard 745
+    # 2026-12-25 Muse builder: the dark worlds lose. neon 112 / 126 / 132 and moon 149 (n=4, watch 2.6-4.9 s) against the
+    # default street's 1,106-1,429 on 7 of its last 8 and town's 1,258; snow 116 (n=1) stays on trial, loop/three undecided.
     # 2026-12-21 review: 22 things (was 4), five worlds to drive through, and `mode: three` (a new thing each time round).
     # 2026-12-22: the punch-in opener passed 800 on 6 of 7, count 2 of 5, none 3 of 5 and the older posts without one 1 of 8 (p = 0.03).
     dice: {opener: {punch: 3, none: 1, count: 1}}
@@ -1092,7 +1094,10 @@ targets:
     # scores barely split them (sand 0.63, foam 0.58 in weights.json), so foam kept 4 of the last 6. Two a night are sand
     # scooped on the classic rings (the cell every breakout came from), one is pink; the fourth is the learner's (new
     # patterns, layered sands, stamp/poke). Index-wise: video 0-1 sand/scoop/rings, 2 pink/petals, 3 free/star.
-    mix: {scene: {groove: 4}, pattern: {rings: 2, petals: 1, star: 1}, material: {sand: 2, pink: 1}, disturb: {scoop: 2}}
+    # 2026-12-25 Muse builder: since 12-22 sand scooped on rings did 48,897 / 25,368 / 35,023 / 50,334 / 44,811 (5 of 5 over
+    # 25,000); pink scooped 20,009 / 27,840; every swirl 2,555-10,024 (pink swirl median ~2,560, n=4); the free slot's
+    # mint/petals 2,343. All four are scooped now, three sand on rings, one pink on rings (was sand 2, pink 1, scoop 2).
+    mix: {scene: {groove: 4}, pattern: {rings: 4}, material: {sand: 3, pink: 1}, disturb: {scoop: 4}}
     # 2026-12-14 audit (21 days): every groove cell 2,259-12,603 median (scoop/sand 12,603, n=2), sisyphus 2,181-2,265,
     # ferro 450 (n=3, 58% skipped): ferro is off, so the fourth slot is groove or sisyphus.
     # black: 2026-12-21, n=12: median 2,314, 1 over 3,300, against sand's 8 of 10 (median 8,415): too dark on a phone
@@ -1338,7 +1343,7 @@ targets:
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
     style: notes
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
-    paused: true               # 2026-12-21: page restricted by Instagram (campaigns/notes_app/config.yaml)
+    paused: false              # 2026-12-25: Dylan checked Account Status: features, removals and recommendation all clear (only a monetization note). Paused 2026-12-21: page restricted by Instagram
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
     join: 12
     retire: {look: [dusk, orchid, peach, berry, notes], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
