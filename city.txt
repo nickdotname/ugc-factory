@@ -1,8 +1,8 @@
-Time: 00:30.52 (Saving: 00:00.02)
-Time: 00:16.13 (Saving: 00:00.02)
-Time: 00:23.33 (Saving: 00:00.02)
-Time: 00:14.71 (Saving: 00:00.01)
-Time: 00:19.30 (Saving: 00:00.01)
-Time: 00:00.81 (Saving: 00:00.01)
-night80 city 540x960 3 lights 105 s
+Time: 03:10.97 (Saving: 00:00.10)
+Time: 01:11.82 (Saving: 00:00.09)
+Time: 01:42.51 (Saving: 00:00.09)
+Time: 01:26.28 (Saving: 00:00.06)
+Time: 02:00.26 (Saving: 00:00.07)
+Time: 00:03.19 (Saving: 00:00.06)
+night80 city 1134x2016 3 lights 576 s
 exit 0 4 cpus
