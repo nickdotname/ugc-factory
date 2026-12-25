@@ -6,7 +6,7 @@ on:
     branches: [walkin-try]
 permissions:
   contents: write
-concurrency: {group: walkin-try, cancel-in-progress: true}
+concurrency: {group: walkin-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -54,11 +54,11 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: tex, path: tex}
       - run: |
-          bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy "bpy>=4.2,<5"
           python3 studio/walkin/render.py tex frames --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} | grep -E "@@|Error|error"
       - uses: actions/upload-artifact@v4
-        with: {name: "frames-${{ strategy.job-index }}", path: frames, retention-days: 2}
+        with: {name: "frames-${{ strategy.job-index }}", path: frames, retention-days: 2, if-no-files-found: error}
   join:
     needs: [plan, draw]
     runs-on: ubuntu-latest
@@ -78,4 +78,9 @@ jobs:
           import cv2, glob, os
           for f in glob.glob('frames/*.png'): cv2.imwrite('out/stills/' + os.path.basename(f)[:-4] + '.jpg', cv2.imread(f), [cv2.IMWRITE_JPEG_QUALITY, 92])"; fi
           url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          cd out; git init -q -b walkin-out; git add -A; git commit -qm "walkin $WHAT"; git push -q --force "$url" walkin-out
+          for i in 1 2 3 4 5; do
+            rm -rf o; git clone -q --depth 1 --branch walkin-out "$url" o 2>/dev/null || { git init -q -b walkin-out o; git -C o remote add origin "$url"; }
+            cp -r out/. o/; git -C o add -A; git -C o commit -qm "walkin $WHAT" || exit 0
+            git -C o push -q origin walkin-out && exit 0
+            sleep $((i * 5))
+          done; exit 1

@@ -176,8 +176,8 @@ def build(S):
     wz0, wz1, wy0, wy1 = 2.25, 4.05, .85, 2.35; W('fw', (x0, z0), (x1, z0)); W('bw', (x1, z1), (x0, z1)); W('w0', (x0, z1), (x0, wz1)); W('w1', (x0, wz0), (x0, z0)); W('w2', (x0, wz1), (x0, wz0), 0, wy0); W('w3', (x0, wz1), (x0, wz0), wy1, 2.75)
     W('e0', (x1, z0), (x1, R.D0)); W('e1', (x1, R.D1), (x1, z1)); W('e2', (x1, R.D0), (x1, R.D1), R.DH, 2.75); S.quad('fc', [(x0, 2.75, z0), (x1, 2.75, z0), (x1, 2.75, z1), (x0, 2.75, z1)], [(0, 0), (4, 0), (4, 5), (0, 5)], S.mat('ceil2', None, glow=.95, lit=.25, bump=.5))
     for k in range(5): S.box('beam', x0, x1, 2.60, 2.76, 1.9 + .85 * k, 2.05 + .85 * k, S.mat('s_table', None, glow=.9, lit=.5), 1.0)
-    for n, z in (('d0', R.D0 - .05), ('d1', R.D1 + .05)): S.box(n, x1 - .03, x1 + .01, 0, R.DH + .1, z - .05, z + .05, S.mat('leaf', None))
-    S.box('d2', x1 - .03, x1 + .01, R.DH, R.DH + .1, R.D0 - .1, R.D1 + .1, S.mat('leaf', None)); cu = lambda x, y: (x / R.W, 1 - y / R.H)
+    for n, z in (('d0', R.D0 - .05), ('d1', R.D1 + .05)): S.box(n, x1 - .03, x1 + .01, 0, R.DH + .1, z - .05, z + .05, S.mat('leaf0', None))
+    S.box('d2', x1 - .03, x1 + .01, R.DH, R.DH + .1, R.D0 - .1, R.D1 + .1, S.mat('leaf0', None)); cu = lambda x, y: (x / R.W, 1 - y / R.H)
     S.win = S.mat('scan', None, own=1.25, bump=0); S.quad('window', [(x0 - .02, wy0, wz0), (x0 - .02, wy0, wz1), (x0 - .02, wy1, wz1), (x0 - .02, wy1, wz0)], [cu(359, 338), cu(585, 334), cu(580, 2), cu(348, 2)], S.win)
     # out here: the wall it hangs on, its frame, what is written there
     z = 1.5; L, Rr, T, Bm = [(R.CX * -1) / R.F * z, (R.W - R.CX) / R.F * z, R.EYE + R.CY / R.F * z, R.EYE - (R.H - R.CY) / R.F * z]; S.hall = []; g = plain('hall', (.080, .074, .066), .9); far = 9
@@ -188,7 +188,10 @@ def build(S):
         k = .014; o = S.box('lip', a + (wd - k if b == L else 0), b - (wd - k if a == Rr else 0), c + (wd - k if d == Bm else 0), d - (wd - k if c == T else 0), z - pr * .55, z + .03, dark); S.hall.append(o)
     font = bpy.data.fonts.load(os.path.join(HERE, '..', '..', 'fonts', 'Fraunces.ttf')); ink = plain('ink', (.93, .90, .82), .8, 0, .75)
     for i, tx in enumerate(('in the real painting,', 'this door is shut')):
-        cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = (.170, .205)[i]; cu_.align_x = 'CENTER'; cu_.extrude = .004; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((.2045, (2.52, 2.30)[i], z - .006)); cu_.materials.append(ink); S.hall.append(o)
+        cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = (.170, .205)[i]; cu_.align_x = 'CENTER'; cu_.extrude = .004; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((.2045, (2.36, 2.135)[i], z - .006)); cu_.materials.append(ink); S.hall.append(o)
+    S.hall.append(S.box('card', -.02, .43, .015, .195, z - .012, z, plain('card', (.80, .77, .70), .9, 0, .35)))
+    for i, (tx, sz) in enumerate((('The Bedroom', .040), ('Vincent van Gogh, 1889', .030), ('Music: Myth of Sisyphus, Close Quarters', .0215))):
+        cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = sz; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((0, (.143, .095, .045)[i], z - .014)); cu_.materials.append(plain('ink2', (.03, .028, .026), .9)); S.hall.append(o)
     # flowers
     S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 3 if h > .8 else 2) for i, (x, z, h, s) in enumerate(garden())]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (.95, .72, 3.2), .5, .37, 8, 0)
     S.hand = [Flower(S, 'hand', (.8, .7, 3.5), .2, .001, 9, 0)][:0]
@@ -228,7 +231,7 @@ class Cloth:
 def pose(S, i, kicks):
     t = i / FPS; eye, tgt, tan, w = M.camera(t); s = S.s
     if s.camera is None: c = bpy.data.cameras.new('c'); s.camera = bpy.data.objects.new('c', c); S.col.objects.link(s.camera); c.sensor_fit = 'HORIZONTAL'; c.clip_start = .02
-    cam = s.camera; c = cam.data; c.sensor_width = 36; c.lens = 18 / tan; sq = Quaternion((math.sqrt(.5), math.sqrt(.5), 0, 0)); look = (Vector(V(tgt)) - Vector(V(eye))).to_track_quat('-Z', 'Y'); cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = sq.slerp(look, w); cam.location = V(eye); c.shift_x, c.shift_y = .2045 / 1.5 / (2 * tan) * (1 - w), -.40 / 1.5 / (2 * tan) * (1 - w)
+    cam = s.camera; c = cam.data; c.sensor_width = 36; c.lens = 18 / tan; sq = Quaternion((math.sqrt(.5), math.sqrt(.5), 0, 0)); look = (Vector(V(tgt)) - Vector(V(eye))).to_track_quat('-Z', 'Y'); cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = sq.slerp(look, w); cam.location = V(eye); c.shift_x, c.shift_y = .2045 / 1.5 / (2 * tan) * (1 - w), -.66 / 1.5 / (2 * tan) * (1 - w)
     ins = M.inside(t); S.val['exact'].default_value = M.exact(t); S.val['near'].default_value = M.near(t); S.val['inside'].default_value = ins
     for o in S.hall: o.hide_render = bool(eye[2] > 1.52)
     nod = M.nod(t, kicks); after = M.ss(M.DROP - .05, M.DROP + .12, t) * (1 - M.ss(12.6, 13, t))
