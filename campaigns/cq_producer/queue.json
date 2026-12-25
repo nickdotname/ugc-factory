@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c25eb79b-75ad-44de-9840-d1438a72a4b6",
           "last_error": null,
           "scheduled_for": "2026-12-26T12:30:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "Prologue: Before with the power cut, then the drums come back on, then the bass, then all of it\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
