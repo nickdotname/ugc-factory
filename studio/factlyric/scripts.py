@@ -27,3 +27,7 @@ S = {
              ('tears that do not run down your face dribble into your nose', 'https://www.sciencefocus.com/the-human-body/why-do-we-get-a-runny-nose-after-we-cry')]),
 }
 DRAWN = ['mites', 'tears']
+
+# the third pair: scripts3.py
+from . import scripts3 as _3
+S.update(_3.S); DRAWN += _3.DRAWN

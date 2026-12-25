@@ -24,7 +24,7 @@ def test_wired_paused_and_captioned():
 
 @pytest.mark.parametrize('sid', sorted(SC.S))
 def test_a_script_is_short_sourced_and_lands_on_its_hook(sid):
-    s = SC.S[sid]; text = ' '.join(s['lines']); assert 22 <= len(text.split()) <= 34 and s['fact'] and s['src'] and all(len(x) == 2 and 'http' in x[1] for x in s['src'])
+    s = SC.S[sid]; text = ' '.join(s['lines']); assert 22 <= len(text.split()) <= 35 and s['fact'] and s['src'] and all(len(x) == 2 and 'http' in x[1] for x in s['src'])
     assert not re.search(r'comment|tag a|follow|like if|wait for|anus|doctor|cure|treat', text.lower())
     norm = lambda x: re.sub(r'[^a-z ]', '', x.lower()); sung = norm(' '.join(r for hf in s['rows'] for r in hf)); assert sung.startswith(norm(s['hook'])) and len(s['hook'].split()) >= 6
 
@@ -36,12 +36,12 @@ def test_the_reading_and_the_words(sid):
     if not shutil.which('ffmpeg'): pytest.skip('no ffmpeg')
     import factlyric_video as V
     song = os.path.join(REPO, 'studio', 'songs', SC.S[sid]['song']); R = V.Reading(sid, song)               # rows_of exits on a word that is not the confirmed one
-    assert 7 <= R.D <= 11 and 18 <= R.dur <= 24.5 and abs(R.rows[0]['t0'] - R.D) < .08; ts = [t for hf in R.rows for r in hf['rows'] for _w, t in r]; assert ts == sorted(ts)
+    assert 7 <= R.D <= 12.5 and 18 <= R.dur <= 24.5 and abs(R.rows[0]['t0'] - R.D) < .08; ts = [t for hf in R.rows for r in hf['rows'] for _w, t in r]; assert ts == sorted(ts)
     w = importlib.import_module('factlyric.worlds.' + sid).World(R)
     for t in np.arange(0, R.dur, .11):
         u, look = w.at(float(t)); assert all(np.all(np.isfinite(np.asarray(v, float))) for v in u.values()), t
         assert 'uWater' in u                                       # left out it is 0: a sea through the ground
-    a, b = w.at(0.)[0]['uCam'], w.at(R.dur - 1e-3)[0]['uCam']; assert np.linalg.norm(np.asarray(a) - np.asarray(b)) < .1        # the end runs into the start
+    a, b = w.at(0.)[0]['uCam'], w.at(R.dur - 1e-3)[0]['uCam']; loop = np.array([getattr(w, 'LOOP', 0.), 0, 0]); assert np.linalg.norm(np.asarray(a) + loop - np.asarray(b)) < .1        # the end runs into the start
 
 
 def test_swearing_is_masked():

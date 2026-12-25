@@ -204,7 +204,7 @@ def main():
     scr, words = Screen(world, R), T.Words(R.captions(), 1330); print('%s %.2f s, the song at %.2f (%.2f in it)' % (sid, R.dur, R.D, S['sung']), flush=True)
 
     def picture(t):
-        img = scr.draw(t); words.draw(img, t); words.put(img, words.plate(credit, 34, SMALL), W / 2, 1476, .85, shade=.45); return np.clip(img, 0, 255).astype(np.uint8)
+        img = scr.draw(t); words.draw(img, t); words.put(img, words.plate(credit, 34, SMALL), W / 2, getattr(world, 'CREDIT', 1476), .85, shade=.75 if hasattr(world, 'CREDIT') else .45); return np.clip(img, 0, 255).astype(np.uint8)
     if '--frames' in a:
         x = a[a.index('--frames') + 1]; ts = [R.dur * (i + .02) / 24 for i in range(24)] if x == 'auto' else [min(float(q), R.dur - .02) for q in x.split(',')]; th = []
         for t in ts: im = cv2.resize(picture(t), (270, 480) if len(ts) > 8 else (360, 640) if len(ts) > 2 else (720, 1280), interpolation=cv2.INTER_AREA); cv2.putText(im, '%.1f' % t, (6, 16), 0, .45, (255, 255, 255), 1, cv2.LINE_AA); th.append(im)
