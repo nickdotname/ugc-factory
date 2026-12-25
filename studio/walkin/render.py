@@ -192,7 +192,7 @@ def build(S):
     for i, tx in enumerate(('in the real painting,', 'this door is shut')):
         cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = (.150, .190)[i]; cu_.align_x = 'CENTER'; cu_.extrude = .004; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((.2045, (2.36, 2.135)[i], z - .006)); cu_.materials.append(ink); S.hall.append(o)
     S.hall.append(S.box('card', -.11, .52, -.045, .185, z - .012, z, plain('card', (.80, .77, .70), .9, 0, .35)))
-    for i, (tx, sz) in enumerate((('The Bedroom', .050), ('Vincent van Gogh, 1889', .036), ('♪ Myth of Sisyphus, Close Quarters', .0315))):
+    for i, (tx, sz) in enumerate((('The Bedroom', .050), ('Vincent van Gogh, 1889', .036), ('Music: Myth of Sisyphus, Close Quarters', .030))):
         cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = sz; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((-.085, (.122, .062, -.015)[i], z - .014)); cu_.materials.append(plain('ink2', (.03, .028, .026), .9)); S.hall.append(o)
     # flowers
     S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 0 if z < 2.35 and x > -2.75 else 3 if h > .8 else 2) for i, (x, z, h, s) in enumerate(garden())]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (1.0, .35, 3.1), .5, .37, 8, 0)
@@ -200,7 +200,9 @@ def build(S):
     # light
     def area(n, at, to, size, power, col): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = size; l.energy = power; l.color = col; o = bpy.data.objects.new(n, l); S.col.objects.link(o); o.location = V(at); o.rotation_euler = (Vector(V(to)) - Vector(V(at))).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False; l.spread = math.radians(130); return l
     S.lamp = {'sun': (area('sun', (x0 + .06, 1.65, 3.15), (-1.5, .85, 3.0), (1.7, 1.4), 1, (1, .74, .36)), 120), 'top': (area('top', (-3.3, 2.7, 3.3), (-3.3, 0, 3.3), (2.6, 3.4), 1, (1, .90, .72)), 52), 'key': (area('key', (-.9, 2.3, 1.6), (.5, .4, 4.2), (.9, .7), 1, (1, .94, .82)), 90), 'spot': (area('spot', (.2, 3.6, -.9), (.2, 1.5, 1.5), (.5, .3), 1, (1, .88, .70)), 95), 'front': (area('front', (-1.75, 2.35, 2.3), (-3.9, 1.1, 3.5), (.8, .8), 1, (1, .90, .70)), 95)}
-    for k in ('key', 'top'): pass
+    c = bpy.data.collections.new('hall'); so = next(o for o in S.col.objects if o.data is S.lamp['spot'][0])        # the gallery's lamp lights the wall and the frame, never the picture: that keeps the scan's own light
+    for o in S.hall: c.objects.link(o)
+    so.light_linking.receiver_collection = c
     S.G = G
 
 
@@ -228,7 +230,7 @@ class Cloth:
         if self.up: g = np.exp(-((s - .40) / .17) ** 2 - ((q - .30) / .26) ** 2); y = y + (.13 + .16 * lump + .012 * breath) * g; x = x - .05 * np.exp(-((s - .42) / .2) ** 2) * (q < 0) * np.minimum(1, hang * 8)
         return np.stack([x, y, z], -1).reshape(-1, 3), np.stack([q * wide / 1.45, s * 2.2 / 1.6], -1).reshape(-1, 2)
 
-    def put(self, *a): self.o.data.vertices.foreach_set('co', B(self.shape(*a)[0]).ravel()); self.o.data.update()
+    def put(self, *a): v = self.shape(*a)[0]; self.o.data.vertices.foreach_set('co', B(v).ravel()); self.o.data.attributes['rest'].data.foreach_set('vector', np.asarray(v, 'f4').ravel()); self.o.data.update()
 
 
 def pose(S, i, kicks):
@@ -249,7 +251,7 @@ def pose(S, i, kicks):
         away = np.array([-1.0, .05 - .35 * (1 - min(1, g)), .35 * math.sin(k * 7.7)]); us = eye - np.array([0, .10, 0]) - head; us /= np.linalg.norm(us); a0 = math.atan2(away[2], away[0]); a1 = math.atan2(us[2], us[0]); da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi; a = a0 + da * g; el = away[1] * (1 - g) + us[1] * g - .26 * nod * g; f.put(head, np.array([math.cos(a), el, math.sin(a)]), .22 + .78 * max(0, min(1.12, g)))
     out, look_ = M.peek(t); hd = np.array([-1.80, 1.12, 3.58]) * (1 - out) + np.array([-1.27, 1.33, 3.30]) * out; hd[1] += .02 * math.sin(t * 5.2) * out; ax = np.array([.9, -.15, -.55]) * (1 - look_) + (eye * [1, 1, 0] + [0, 0, .2] - hd) / 3.4 * look_; ax = ax / np.linalg.norm(ax); ti = .30 * math.sin((t if t < M.DUR / 2 else t - M.DUR) * 7) * out; S.peek.put(hd, ax + np.array([0, .25 * ti, 0]), .75 + .25 * out, ti, mid=np.array([-1.78, .85, 3.52])); S.peek.o.hide_render = bool(out < .001)
     lift, hid = M.sleeper(t); hd = np.array([.93, .90, 4.02]) * (1 - lift) + np.array([.86, 1.00, 3.90]) * lift; hd = hd * (1 - hid) + np.array([.98, .52, 3.25]) * hid; ax = np.array([-.30, .95, -.40]) * (1 - lift) + (eye - hd) * lift; ax /= np.linalg.norm(ax); ax = ax * (1 - hid) + np.array([0, .3, 1.0]) * hid
-    S.sleep.put(hd, ax, (.55 + .45 * lift) * (1 - .85 * hid), .1 * math.sin(t * 2), mid=np.array([.97, .50, 3.62])); S.sleep.o.hide_render = bool(hid > .98)
+    S.sleep.put(hd, ax, (.55 + .45 * lift) * (1 - .85 * hid), .1 * math.sin(t * 2), mid=np.array([.95, .30, 3.86])); S.sleep.o.hide_render = bool(hid > .98)
     S.cloth[1].put(hid if t > 8 else 1.0, math.sin(t * 3.4))
 
 
