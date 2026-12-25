@@ -48,7 +48,8 @@
     "records",
     "spin",
     "moonwalk",
-    "nod"
+    "nod",
+    "choir"
    ],
    "field": [
     "wave",
@@ -4409,6 +4410,148 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_oddone_939816.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 939816,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "caption": "one guy is moonwalking",
+    "answer": "E8"
+   },
+   "knobs": {
+    "kind": "moonwalk",
+    "field": "wave",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "end",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_oddone_818721.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "oddone",
+   "seed": 818721,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "caption": "one arrow spins the wrong way",
+    "answer": "B9, C4, H8"
+   },
+   "knobs": {
+    "kind": "arrows",
+    "palette": "forest",
+    "level": "three",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_oddone_128790.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 128790,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "B2"
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "scatter",
+    "palette": "neon",
+    "level": "one",
+    "credit": "end",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s09_oddone_534856.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "oddone",
+   "seed": 534856,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "caption": "one of these is off the beat",
+    "answer": "D5, G9, C12"
+   },
+   "knobs": {
+    "kind": "bars",
+    "palette": "forest",
+    "level": "three",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -4445,7 +4588,8 @@
     "records": 2.0,
     "spin": 2.0,
     "moonwalk": 1.0,
-    "nod": 1.0
+    "nod": 1.0,
+    "choir": 2.0
    },
    "level": {
     "one": 2.0,
@@ -4518,7 +4662,8 @@
     "records",
     "spin",
     "moonwalk",
-    "nod"
+    "nod",
+    "choir"
    ],
    "field": [
     "wave",
