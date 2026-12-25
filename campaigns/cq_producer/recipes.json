@@ -24695,6 +24695,64 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s06_breakdown_756536.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "breakdown",
+   "seed": 756536,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "Suspended, one part first.",
+    "window": [
+     112.36,
+     126.2
+    ],
+    "parts": [
+     "DRUMS"
+    ],
+    "hits": "project",
+    "mode": "solo",
+    "sections": [
+     [
+      "DRUMS",
+      0.0,
+      7.7
+     ],
+     [
+      "FULL MIX",
+      7.7,
+      13.8
+     ]
+    ],
+    "lift_db": {
+     "G0": -0.9
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "sodium",
+    "look": "garage",
+    "order": "drums-bass-vocals",
+    "mode": "solo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
