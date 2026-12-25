@@ -3386,7 +3386,7 @@
      ],
      "20-35s": [
       9,
-      5.77,
+      5.76,
       0.453
      ],
      "over 35s": [
@@ -5870,7 +5870,7 @@
      ],
      "wont_be_the_same_again": [
       21,
-      10.49,
+      10.48,
       0.463
      ],
      "fixation": [
@@ -8785,7 +8785,7 @@
      ],
      "tight": [
       40,
-      24.64,
+      24.63,
       0.461
      ],
      "full": [
@@ -11633,7 +11633,7 @@
     "knob:caption": {
      "montserrat": [
       16,
-      6.12,
+      6.11,
       0.528
      ],
      "inter": [
@@ -18935,7 +18935,7 @@
      ],
      "it's not luck. it's the algorithm": [
       4,
-      2.61,
+      2.6,
       0.482
      ],
      "a computer science lecture in 20 seconds, no slides": [
@@ -24301,7 +24301,7 @@
      ],
      "every tine drags the stripes the same distance. the chevrons do the rest": [
       1,
-      0.85,
+      0.84,
       0.489
      ],
      "made in code: a heightfield, a comb and a lot of turns": [
@@ -24781,7 +24781,7 @@
      ],
      "counter": [
       12,
-      11.23,
+      11.22,
       0.734
      ]
     },
@@ -33414,7 +33414,7 @@
     "opening line": {
      "without": [
       56,
-      32.05,
+      32.04,
       0.519
      ]
     },
@@ -35724,7 +35724,7 @@
      ],
      "20-35s": [
       42,
-      27.13,
+      27.12,
       0.503
      ],
      "under 10s": [
@@ -35957,7 +35957,7 @@
     "knob:crt": {
      "true": [
       41,
-      25.1,
+      25.09,
       0.387
      ],
      "false": [
@@ -45898,7 +45898,7 @@
     "knob:opener": {
      "none": [
       26,
-      17.62,
+      17.61,
       0.529
      ],
      "peek": [
@@ -50463,7 +50463,7 @@
     "knob:opener": {
      "punch": [
       8,
-      5.15,
+      5.14,
       0.421
      ],
      "typed": [
@@ -68546,7 +68546,7 @@
     "knob:flip": {
      "false": [
       27,
-      20.76,
+      20.75,
       0.523
      ],
      "true": [
