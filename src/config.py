@@ -717,7 +717,7 @@ INSTAGRAM_TOKEN_SLOTS: tuple[str, ...] = (
 #: under one Google login need one each). The Cloud project's client id and
 #: secret are shared by every slot and have fixed names of their own.
 YOUTUBE_TOKEN_SLOTS: tuple[str, ...] = tuple(
-    f"YT_REFRESH_TOKEN_{n}" for n in range(1, 17)
+    f"YT_REFRESH_TOKEN_{n}" for n in range(1, 31)
 )
 YOUTUBE_CLIENT_ID_SECRET = "YT_CLIENT_ID"
 YOUTUBE_CLIENT_SECRET_SECRET = "YT_CLIENT_SECRET"

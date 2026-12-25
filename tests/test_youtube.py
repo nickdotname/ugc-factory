@@ -528,7 +528,7 @@ def _account(**kw) -> AccountConfig:
 def test_accounts_accept_a_youtube_provider_on_its_slots():
     account = _account()
     assert account.provider is Provider.YOUTUBE and account.provider in DIRECT_PROVIDERS
-    assert YOUTUBE_TOKEN_SLOTS[0] == "YT_REFRESH_TOKEN_1" and len(YOUTUBE_TOKEN_SLOTS) == 16
+    assert YOUTUBE_TOKEN_SLOTS[0] == "YT_REFRESH_TOKEN_1" and len(YOUTUBE_TOKEN_SLOTS) == 30
     with pytest.raises(ValueError, match="api_key_secret must be one of"):
         _account(api_key_secret="IG_TOKEN")
     with pytest.raises(ValueError, match="provider youtube can only post to"):

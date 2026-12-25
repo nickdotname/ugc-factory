@@ -32,6 +32,26 @@ def secret_for(ig_id: str, username: str) -> str | None:
     return slots.get(username.lower())
 
 
+def set_secret(name: str, value: str) -> None:
+    subprocess.run(['gh', 'secret', 'set', name, '--repo', REPO], input=value.encode(), check=True,
+                   env=dict(os.environ, GH_TOKEN=os.environ['SECRETS_PAT']), stdout=subprocess.DEVNULL)
+
+
+def youtube_secret(channel_id: str) -> str | None:
+    rows = json.loads((ROOT / 'cqconnect' / 'youtube.json').read_text())['channels']
+    name = next((c.get('secret') for c in rows if c['id'] == channel_id), None)
+    return name if name and re.fullmatch(r'YT_REFRESH_TOKEN_\d+', name) else None
+
+
+def save_youtube(p: dict) -> None:
+    """One channel's refresh token, and the shared client id and secret it was made with."""
+    name = youtube_secret(str(p.get('channel_id')))
+    if not name: print('a YouTube channel that is not in cqconnect/youtube.json: dropped'); return
+    mask(p['client_secret'])
+    set_secret('YT_CLIENT_ID', p['client_id']); set_secret('YT_CLIENT_SECRET', p['client_secret']); set_secret(name, p['token'])
+    print('YouTube %s -> %s saved' % (p['channel_id'], name))
+
+
 def main() -> int:
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -49,10 +69,11 @@ def main() -> int:
         except Exception as exc:
             print('item %s: cannot decrypt (%s)' % (it.get('id'), type(exc).__name__)); continue
         mask(p['token']); mask(p['proof'])
-        name = secret_for(str(p['ig_id']), p['username'])
-        if name and re.fullmatch(r'IG_TOKEN_\d+', name):
-            subprocess.run(['gh', 'secret', 'set', name, '--repo', REPO], input=p['token'].encode(), check=True,
-                           env=dict(os.environ, GH_TOKEN=os.environ['SECRETS_PAT']), stdout=subprocess.DEVNULL)
+        youtube = p.get('kind') == 'youtube'
+        name = None if youtube else secret_for(str(p['ig_id']), p['username'])
+        if youtube: save_youtube(p)
+        elif name and re.fullmatch(r'IG_TOKEN_\d+', name):
+            set_secret(name, p['token'])
             print('@%s -> %s saved (%s host)' % (p['username'], name, p.get('host')))
         elif name == 'IG_TOKEN':
             print('@%s shares IG_TOKEN with 16 other pages; a one-account login would cut them off: dropped' % p['username'])
