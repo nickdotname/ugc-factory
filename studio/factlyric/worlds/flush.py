@@ -36,9 +36,9 @@ float map(vec3 p){
   if(p.y<=6.6&&!gExact) d=min(d,max(7.05-p.y,.05)); else if(p.y>4.5) { vec3 q=p-vec3(.42,7.66,-.70); float bd=box(q-vec3(0,1.4,0),vec3(1.25,1.6,.7),.1); if(bd>.4&&!gExact) d=min(d,bd); else {
     hit(d,box(q,vec3(1.12,.07,.50),.05),10.); hit(d,cap2(vec3(abs(q.x)-.8,q.yz),vec3(0,-.05,-.3),vec3(0,-.38,-.5),.05,.05),7.);
     vec3 c=q-vec3(0,.50,.02); hit(d,max(cyl(c,.40+.05*c.y,.44,.05),-cyl(c-vec3(0,.12,0),.33,.44,.03)),11.);
-    vec3 b=q-vec3(0,.25,.02); b.xy=rot(.10+uBrush.w)*b.xy; b.y/=uBrush.z; float h=cap2(b,vec3(0,0,0),vec3(0,.75,0),.12,.12); h=smin(h,cap2(b,vec3(0,.95,.02),vec3(0,1.75,.02),.20,.21),.22); hit(d,h*.9,12.); hit(d,box(b-vec3(0,2.13,.02),vec3(.17,.33,.09),.08),12.);
-    { vec3 r=b-vec3(0,2.13,.22); vec3 g=r; g.xy=mod(g.xy+.045,.09)-.045; float br=max(length(g.xy)-.036,abs(r.z)-.15); br=max(br,max(abs(r.x)-.135,abs(r.y)-.27)); hit(d,br*.7,13.); if(gWant&&gId==13.) gQ=r; }
-    vec3 e=vec3(abs(b.x)-.155,b.y-1.52,b.z-.20); hit(d,length(e)-.155,14.); if(gWant&&gId==14.) gQ=vec3(b.x-sign(b.x)*.155,e.yz); hit(d,lids(e,.155,uBrush.x,uBrush.y)*.9,15.); { float mx=clamp(b.x,-.09,.09); hit(d,length(vec3(b.x-mx,b.y-1.17-.06*sin(b.x*38.+uT*9.)*uBrush.w*6.,b.z-.225))-.026,16.); }
+    vec3 b=q-vec3(0,.25,.02); b.xy=rot(.10+uBrush.w)*b.xy; b.y/=uBrush.z; float hw=.17+.13*smoothstep(.45,1.0,b.y); hit(d,box(b-vec3(0,.95,0),vec3(hw,.95,.12),.10)*.85,12.); hit(d,box(b-vec3(0,2.12,0),vec3(.24,.42,.10),.09),12.); hit(d,box(b-vec3(0,.98,.09),vec3(.30,.045,.06),.04),11.);
+    { vec3 r=b-vec3(0,2.13,.22); vec3 g=r; g.xy=mod(g.xy+.05,.10)-.05; float br=max(length(g.xy)-.041,abs(r.z)-.17); br=max(br,max(abs(r.x)-.20,abs(r.y)-.35)); hit(d,br*.7,13.); if(gWant&&gId==13.) gQ=r; }
+    vec3 e=vec3(abs(b.x)-.135,b.y-1.50,b.z-.075); hit(d,length(e)-.125,14.); if(gWant&&gId==14.) gQ=vec3(b.x-sign(b.x)*.135,e.yz); hit(d,max(lids(e,.115,uBrush.x,uBrush.y),-e.z-.02)*.9,15.); { float mx=clamp(b.x,-.13,.13); hit(d,length(vec3(b.x-mx,b.y-1.20-.05*sin(b.x*34.+uT*9.)*uBrush.w*9.,b.z-.125))-.026,16.); }
     // what comes down
     if(uFall>0.) for(int i=0;i<12;i++){ float f=float(i); vec2 u=vec2((h11(f+2.)-.5)*1.9,.10+.34*h11(f+5.)); float ld=.10; if(abs(u.x)<.42) ld=.96; if(i==3){ u=vec2(-.17,.12); ld=2.56; } if(i==7){ u=vec2(-.30,.22); ld=2.05; } if(i==9){ u=vec2(-.62,.3); ld=.10; } float k=uFall*1.5-h11(f+9.)*.75; float y=ld+max(0.,1.-k)*3.4; if(k<.0) continue; float sq_=k>1.?1.+.8*exp(-(k-1.)*14.):.8; hit(d,ell(q-vec3(u.x,y,u.y),vec3(.075*sq_,.075/sq_,.075*sq_))*.8,17.); }
   } }
@@ -60,11 +60,11 @@ void mat(vec3 p,inout vec3 n,float id,vec3 rd,out Mat m){
   if(id<8.5){ m.alb=vec3(.97,.95,.92); m.gloss=.15; m.rough=.7; m.sss=.5; m.inner=vec3(.6,.55,.5); return; }
   if(id<9.5){ float y=(p.y-1.72)/1.28; float f=fract(y),k=floor(y+.5); float big=smoothstep(.030,.018,abs(y-k)*1.28); float small=smoothstep(.016,.008,abs(fract(y*12.+.5)-.5)/12.*1.28)*step(p.x,-1.72); float x=p.x+1.62; float dg=1e3; int c=int(k); if(c>=1&&c<=5) dg=digit(vec2(x-.02,(y-k)*1.28+.27)/1.05,c); float ink=max(max(big,small),smoothstep(.038,.026,dg)); m.alb=mix(vec3(1.,.74,.04),vec3(.02,.02,.03),ink); if(k>4.5&&big>.5) m.alb=vec3(.9,.04,.06); m.gloss=1.; m.rough=.12; return; }
   if(id<10.5){ m.alb=vec3(.98,.98,.97); m.gloss=1.5; m.rough=.08; return; }
-  if(id<11.5){ m.alb=vec3(.10,.32,.95); m.gloss=1.5; m.rough=.06; m.sss=.5; m.inner=vec3(.05,.25,.9); return; }
-  if(id<12.5||id>14.5&&id<15.5){ m.alb=vec3(1.,.42,.02); m.gloss=1.5; m.rough=.07; m.sss=.7; m.inner=vec3(1.,.30,.02); return; }
-  if(id<13.5){ m.alb=mix(vec3(.96,.97,1.),vec3(.15,.55,1.),step(abs(gQ.y),.10)); m.gloss=.4; m.rough=.4; return; }
+  if(id<11.5){ m.alb=vec3(1.,.62,.02); m.gloss=1.5; m.rough=.06; m.sss=.5; m.inner=vec3(1.,.45,.02); return; }
+  if(id<12.5||id>14.5&&id<15.5){ m.alb=vec3(.03,.16,.92); m.gloss=1.5; m.rough=.07; m.sss=.5; m.inner=vec3(.03,.18,.95); return; }
+  if(id<13.5){ m.alb=mix(vec3(.96,.97,1.),vec3(.98,.12,.32),step(abs(gQ.y),.15)); m.gloss=.4; m.rough=.4; return; }
   if(id<14.5){ eye(gQ,vec2(-.10,uBrush.x>.5?.75:.1),vec3(.10,.07,.05),.45,m); return; }
-  if(id<16.5){ m.alb=vec3(.30,.03,.02); return; }
+  if(id<16.5){ m.alb=vec3(.01,.02,.12); return; }
   if(id<17.5){ m.alb=vec3(.72,.98,.06); m.gloss=2.2; m.rough=.04; m.sss=1.; m.inner=vec3(.6,.95,.02); m.glow=vec3(.22,.34,.0); return; }
   if(id<18.5){ m.alb=vec3(.34,.12,.015); m.gloss=2.4; m.rough=.04; m.sss=.7; m.inner=vec3(.75,.28,.03); m.glow=vec3(.10,.035,.0); if(gQ.y>1.0) m.alb=vec3(.85,.65,.2); if(abs(gQ.y+.36)<.28&&length(gQ.xz)>.30){ float st=smoothstep(.02,.0,abs(abs(gQ.y+.36)-.20)-.02); m.alb=mix(vec3(.96,.93,.82),vec3(.85,.06,.10),st); m.gloss=.4; m.rough=.4; m.glow=vec3(0); } return; }
   if(id<19.5){ m.alb=vec3(1.,.62,.05); m.gloss=2.; m.rough=.04; m.sss=1.; m.inner=vec3(1.,.5,.03); m.glow=vec3(.45,.22,.01); return; }
@@ -103,8 +103,8 @@ class World:
             o = 0.
             for a in self.says:
                 x = t - a + .05
-                if 0 < x < .5: o = max(o, min(1, x / .06) * np.exp(-max(0, x - .06) * 5.5))
-            th = .12 + .95 * o
+                if 0 < x < .5: o = max(o, min(1, x / .06) * np.exp(-max(0, x - .06) * 4.))
+            th = .46 + .52 * o
         clamp = ease(t, self.trying - .04, self.trying + .06); give = ease(t, self.get, self.another + .02)
         shake = clamp * (1 - give) if t > self.trying else 0.
         if clamp > 0: th = th * (1 - clamp) + clamp * (.02 + 1.30 * give + .05 * abs(np.sin(t * 24)) * (1 - give) * ease(t, self.trying + .25, self.get))
@@ -125,7 +125,7 @@ class World:
         # the cloud: seen, not seen, dyed again and up to just under five feet
         top = float(keys(t, [(self.cloud - .10, 1.3), (self.cloud + .55, 4.3), (self.cant, 4.6), (self.it, 4.7), (self.five, 7.0), (self.secs + .35, RIM + 4.86 * FT), (self.things, RIM + 4.86 * FT)])); vis = ease(t, self.cloud - .10, self.cloud) * (1 - .90 * ease(t, self.cant - .02, self.cant + .22) * (1 - ease(t, self.it, self.it + .30))) * (1 - ease(t, self.lands + .2, self.things + .4)); foot = float(keys(t, [(self.it, 0.), (self.secs, 3.2), (self.lands, 5.0)]))
         fall = max(0., (t - self.then - .10) / 1.0)
-        cringe = ease(t, self.lands + .10, self.lands + .22); bl = .75 * ease(t, self.five, self.eight) + .35 * (1 - ease(t, self.five, self.eight)); bup = bl * (1 - cringe) - .25 * cringe; blo = -.9 * (1 - cringe) - .12 * cringe; bst = 1 + .06 * ease(t, self.five, self.eight) - .13 * cringe + .03 * cringe * np.sin(t * 40) * np.exp(-max(0, t - self.lands - .1) * 3); btl = .10 * cringe * np.sin(t * 31) * np.exp(-max(0, t - self.lands - .1) * 2.5)
+        cringe = ease(t, self.lands + .10, self.lands + .22); bl = .75 * ease(t, self.five, self.eight) + .35 * (1 - ease(t, self.five, self.eight)); bup = bl * (1 - cringe) + .10 * cringe; blo = -.9 * (1 - cringe) - .18 * cringe; bst = 1 + .06 * ease(t, self.five, self.eight) - .13 * cringe + .03 * cringe * np.sin(t * 40) * np.exp(-max(0, t - self.lands - .1) * 3); btl = .10 * cringe * np.sin(t * 31) * np.exp(-max(0, t - self.lands - .1) * 2.5)
         # the bottle
         bk = ease(t, self.trying - .42, self.trying + .02); bx = 3.6 - 1.95 * bk; by = 4.35 + .10 * np.sin(t * 5); tilt = .25 - .15 * bk; nud = clamp * (1 - give); bx -= .14 * nud * abs(np.sin((t - self.trying) * 11)); pour = ease(t, self.another - .16, self.another + .10); tilt = -tilt - 1.75 * pour
         by -= .10 * pour; bx += .20 * pour; away = ease(t, e - .42, e - .12); bx += 4.2 * away; stream = ease(t, self.another + .06, self.another + .22) * (1 - ease(t, e - .46, e - .36)); ca, sa = np.cos(tilt), np.sin(tilt); nx, ny = bx + 1.12 * sa, by + 1.12 * ca
