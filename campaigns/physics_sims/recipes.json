@@ -9049,6 +9049,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_37.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s07_physics_207785.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "physics",
+   "seed": 207785,
+   "window": [
+    151.31,
+    157.21
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "ice",
+    "trail": "short",
+    "hook": "none",
+    "duo": "elf",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.24,
+    "drums": 0.82,
+    "bass": 0.72,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
