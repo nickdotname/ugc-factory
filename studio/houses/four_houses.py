@@ -47,7 +47,7 @@ class Above(Home):
             if (abs(x) < 11.5 and -11 < y < 16) or abs(y + 11.5) < 1.6 or (abs(x) < 7 and y < -10) or abs(y - 2.4) < 1.7 or (abs(x) < 1.6): continue
             tree(g, x, y, r.uniform(1.4, 2.6), ('#5fae4e', '#7cc05a', '#4a9a58')[r.integers(3)])
         beach(g_ := Geo(), True); [palm2(g_, *q) for q in ((-4.7, .6, 4.4, -.3), (4.6, 1.6, 5.0, .25), (4.9, -3.2, 3.6, .3))]; rock(g_, -4.4, -4.5, .6); g.merge(g_, at_spot('A') @ T(0, 1.2, 0))
-        t = treehouse(Geo()); [pine(t, x, y, h) for x, y, h in ((-4.6, 3.8, 3.4), (4.4, 4.6, 4.2), (-4.8, -3.6, 2.4), (4.7, -3.8, 2.8), (3.2, -5.0, 1.9), (-4.9, .2, 3))]; post(t, -2.0, -3.4, 'LIFT', z=1.3, w=1.7); g.merge(t, at_spot('B', sc=.74) @ T(0, .8, 0))
+        t = treehouse(Geo()); [pine(t, x, y, h) for x, y, h in ((-4.6, 3.8, 3.4), (4.4, 4.6, 4.2), (-4.8, -3.6, 2.4), (4.7, -3.8, 2.8), (3.2, -5.0, 1.9), (-4.9, .2, 3))]; post(t, -2.0, -3.4, 'ELEVATOR', z=1.3, w=2.3, size=.38); g.merge(t, at_spot('B', sc=.74) @ T(0, .8, 0))
         if not af:
             m = mansion(Geo()); [fac(m, blob(.7, 8, 6, .06), 'flat', '#4a8a4a', T(x, -4.6, .5)) for x in (-5, -3.6, 3.6, 5)]; bx(m, -.9, .9, -6, -3.6, 0, .05, 'flat', '#f0dcc0'); g.merge(m, at_spot('C', sc=.74) @ T(0, .6, 0))
         else:
@@ -167,7 +167,7 @@ class Wood(Home):
             pine(g, x, y, r.uniform(5, 11), ('#3f8a58', '#5a9f6a', '#74b088')[min(2, int(d / 12))])
         for _ in range(26): q = r.uniform(0, TAU); d = r.uniform(2.6, 6); fac(g, con(.03, 0, .5, 4), 'flat', '#5a9a3c', T(d * math.cos(q), d * math.sin(q) - 1, -.05), .2)
         for x, y, h in ((-2.9, -2.2, .5), (-2.55, -2.5, .34), (2.7, -1.7, .42)): g.add(tube([[x, y, 0], [x, y, h]], .07, 8), 'vinyl', WHITE); g.add(lathe(smooth([(h * .75, h), (h * .55, h * 1.45), (0, h * 1.7)], 4), 18), 'vinyl', '#e0402a', T(x, y, 0)); [g.add(ball(.06, 8, 6), 'vinyl', WHITE, T(x + .5 * h * math.cos(k), y + .5 * h * math.sin(k), h * 1.42)) for k in (3.6, 4.7, 5.6)]
-        s.sg = Geo(); post(s.sg, -2.0, -2.0, 'LIFT', w=1.75, h=.75, z=2.0, size=.62, yaw=.12); fac(s.sg, (np.array([[-.22, -.07, 0], [.22, -.07, 0], [0, -.07, .36]], float), np.array([[0, 1, 2, 2]])), 'flat', '#3f9a4b', T(-2.0, -2.0, 2.42) @ R('z', .12)); post(s.sg, -2.0, -2.03, '1 PERSON MAX', w=1.45, h=.26, z=1.42, size=.18, yaw=.12); g.obj('forest'); s.sign = s.sg.obj('sign'); level('glow:tree:3', 1.5)
+        s.sg = Geo(); post(s.sg, -2.0, -2.0, 'ELEVATOR', w=2.2, h=.75, z=2.0, size=.37, yaw=.12); fac(s.sg, (np.array([[-.22, -.07, 0], [.22, -.07, 0], [0, -.07, .36]], float), np.array([[0, 1, 2, 2]])), 'flat', '#3f9a4b', T(-2.0, -2.0, 2.42) @ R('z', .12)); post(s.sg, -2.0, -2.03, '1 PERSON MAX', w=1.45, h=.26, z=1.42, size=.18, yaw=.12); g.obj('forest'); s.sign = s.sg.obj('sign'); level('glow:tree:3', 1.5)
     def ride(s, z, climb, turn=1.0, lid=.40, tear=0.0, nod=0.0): M = T(0, -1.62, z) @ S(1.10); s.sl.frame(M, climb, turn, lid, tear, nod); return M
 
 

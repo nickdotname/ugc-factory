@@ -57,7 +57,7 @@ PAGES = {
     'history': dict(account='what.if.town', live=False, night=500, model='eleven_v4_turbo', mood='brisk', roles=dict(n=LAWRENCE)),
     # "pick one, each has a catch" (studio/houses_stories.py): about 330 characters a film. A suggestion, nothing bought yet: dry, because the picture makes the joke.
     # Asked for only with CQ_HOUSES_READER=eleven
-    'houses': dict(account='what.if.town', live=False, night=500, model='eleven_v4_turbo', mood='plain', roles=dict(n=CHRIS)),
+    'houses': dict(account='what.if.town', live=False, night=500, model='eleven_v4', mood='plain', roles=dict(n=CHRIS)),
     # the stories that each have their own world (studio/tale/scripts.py VOICES has the casts): read once by studio/tale/read.py, kept in the repo, nothing is bought at night
     'tale': dict(account='psychedelic.station', live=False, night=1200, model='eleven_v4', mood='plain',
                  roles=dict(narrator=MATTHEW, guide=HOLLIS, woman=SORREL, ranger=SAWYER, crew=CHRIS, host=ED, dennis=WARREN)),

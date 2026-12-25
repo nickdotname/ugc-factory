@@ -3,11 +3,11 @@
 # the whatif-history-try branch; the commit message says what: "voice troy", "stills troy 0,1.4,2.9 .4" (or auto), "video troy",
 # or "mend troy 51486242418 0,3": draws again only the parts of that run that failed, takes the rest from it, and joins
 # ("mend troy <run>,<run> none": draws nothing, only joins what those runs drew).
-# A film is about 1,000 Cycles frames, so `video` splits it over eight jobs. Results: branch history-out.
+# A film is about 1,000 Cycles frames, so `video` splits it over eight jobs. Results: branch houses-out.
 name: history-try
 on:
   push:
-    branches: [whatif-history-try]
+    branches: [houses-voice-try]
 permissions:
   contents: write
   actions: read                                    # mend: the parts of an earlier run
@@ -60,7 +60,8 @@ jobs:
         if: steps.a.outputs.mode != 'mend'
         env:
           ELEVENLABS_API_KEY: ${{ steps.a.outputs.script == 'history' && secrets.ELEVENLABS_API_KEY || '' }}
-          CQ_ELEVEN_PAGES: history
+          CQ_ELEVEN_PAGES: history,houses
+          CQ_HOUSES_READER: eleven
           CQ_NEED_ELEVEN: "1"
         run: |                                     # stills do not need the voice: without it the words are timed by a guess, and nothing is bought for them
           export CQ_KNOBS='{"story":"${{ steps.a.outputs.story }}"}'; S=""; [ "${{ steps.a.outputs.mode }}" = stills ] && S="--silent"
@@ -111,7 +112,7 @@ jobs:
         with: {pattern: "drawn-*", path: drawn, merge-multiple: true}
       - if: needs.ask.outputs.mode == 'mend'
         run: for r in $(echo "${{ needs.ask.outputs.run }}" | tr , ' '); do gh run download "$r" -p 'drawn-*' -D "before/$r"; done
-      - name: publish to history-out
+      - name: publish to houses-out
         run: |
           mkdir -p out; N=${{ needs.ask.outputs.story }}; cp plan/plan.json out/$N-plan.json; cp plan/sound.m4a out/$N-sound.m4a 2>/dev/null || true; cp drawn/*.jpg out/ 2>/dev/null || true
           mkdir -p drawn; for p in $(find before -name 'part*.mp4' 2>/dev/null); do [ -e drawn/$(basename $p) ] || cp $p drawn/; done
@@ -123,8 +124,8 @@ jobs:
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
           for i in 1 2 3 4 5; do
-            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch history-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b history-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
-            cp out/* "$RUNNER_TEMP/o/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "history samples" && git push -q origin history-out) && exit 0
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch houses-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b houses-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
+            cp out/* "$RUNNER_TEMP/o/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "history samples" && git push -q origin houses-out) && exit 0
             sleep $((i * 5))
           done
           exit 1
