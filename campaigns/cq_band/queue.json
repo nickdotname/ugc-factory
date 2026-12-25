@@ -40,9 +40,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-15992649-4546-4097-865f-79750ff5ceee",
           "last_error": null,
           "scheduled_for": "2026-12-26T18:20:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "Full Ride, in oil, glass, thread, clay, paper and light\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
