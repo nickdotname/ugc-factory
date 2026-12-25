@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:37:00.195439Z",
+  "generated_at": "2026-12-25T11:58:09.161360Z",
   "items": [
     {
       "id": "0a2f38fe-e31a-4344-87ac-3005a1098f81",
@@ -476,6 +476,96 @@
       "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 3500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3952d15b-6c8d-4260-bce5-2e9a3c50f0a0",
+      "scheduled_for": "2026-12-26T12:35:00-05:00",
+      "rendered_at": "2026-12-25T11:58:09.161360Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-25/3952d15b-6c8d-4260-bce5-2e9a3c50f0a0.mp4",
+      "caption": "you already have a guess. hold it until the map fills in\n[us map] [states] [map of the united states] [data visualization]\n🎧 Talk – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.342,
+        "anchor_y": 0.383,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9fdf93d2-77dd-4f6f-91d4-d946ea052e48",
+      "scheduled_for": "2026-12-26T13:35:00-05:00",
+      "rendered_at": "2026-12-25T11:58:09.161360Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-25/9fdf93d2-77dd-4f6f-91d4-d946ea052e48.mp4",
+      "caption": "the coasts don't always agree with each other\n[united states map] [every state] [maps] [data map]\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.558,
+        "anchor_y": 0.262,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 9500,
       "posts": [],
       "captions": {},
       "titles": {},
