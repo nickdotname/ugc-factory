@@ -208,7 +208,7 @@ class Scene:
         for q, e, tall in self.text:
             on = q['t0'] <= t < q['t1']; hide = not on
             for c in e.children: c.hide_render = hide
-            if on: a = t - q['t0']; s = 1 if q.get('still') else 1 - .75 * math.exp(-a * 16) * math.cos(a * 22); out = ease(t, q['t1'] - .10, q['t1']) if not q.get('cut') else 0; e.scale = (s * (1 - .9 * out),) * 3; e.location = (q.get('x', 0), q.get('y', -.6), q['z'] + tall * s + .16 * max(0, jolt)); e.rotation_euler = (0, 0, 0)
+            if on: a = t - q['t0']; s = 1 if q.get('still') else 1 - .75 * math.exp(-a * 16) * math.cos(a * 22); out = ease(t, q['t1'] - .10, q['t1']) if not q.get('cut') else 0; e.scale = (s * (1 - .9 * out),) * 3; e.location = (q.get('x', 0), q.get('y', -.6), q['z'] + tall * s + .16 * max(0, jolt)); e.rotation_euler = (0, (0 if not q.get('still') else sum(.050 * (1 if k % 2 else -1) * min(1, k / 3) * (1 - math.exp(-14 * (t - h)) * math.cos(20 * (t - h))) - (.050 * (1 if (k - 1) % 2 else -1) * min(1, (k - 1) / 3) if k > 1 else 0) * (1 - math.exp(-14 * (t - h)) * math.cos(20 * (t - h))) for k, h in enumerate(F.thuds) if k and t > h)), 0)          # every slam knocks the question the other way
         self.look(t, X)
 
     def make_road(self, t, X):
