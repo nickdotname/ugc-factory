@@ -29,7 +29,7 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1 espeak-ng
-          pip install -q "numpy<2.3" scipy soundfile; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
+          pip install -q "numpy<2.3" scipy soundfile; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"; pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
       - env: {ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}", N: "${{ join(fromJSON(needs.plan.outputs.names), ' ') }}"}
         run: python3 studio/factlyric_read.py --out out/reads $N
       - env: {T: "${{ github.token }}"}
