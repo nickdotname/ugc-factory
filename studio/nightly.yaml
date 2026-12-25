@@ -1329,15 +1329,17 @@ targets:
     join: 16
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
     style: notes
+    require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
     paused: true               # 2026-12-21: page restricted by Instagram (campaigns/notes_app/config.yaml)
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
     join: 12
-    retire: {look: [notes], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
+    retire: {look: [dusk, orchid, peach, berry, notes], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
   - campaign: notes_her     # crying.in.trader.joes: girl's-voice text page (studio/text_her_video.py)
     style: notes_her
+    require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
     per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
-    retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
+    retire: {look: [rainbow, citrus, blush, sorbet], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: toon_edits     # @rubberhose.radio
     style: toon
     retire: {frame: [fit], caption: [none]}          # 2026-11-28: fit is a third of the screen blur; caption none left frame 0 blank (a cream flash)
@@ -1395,10 +1397,11 @@ targets:
     join: 15
   - campaign: notes_date     # @situationship.notes
     style: notes_date          # back 2026-12-18 (Dylan: "situation notes unlocked trials"); paused 2026-11-26 for weak reach
+    require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
     trial_share: 0.5           # half the cards go out as trial reels (to non-followers first)
     per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
-    retire: {reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
+    retire: {look: [sunset, flamingo, ember, mauve], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: lowpoly_stories     # @what.if.town
     style: lowpoly
     trial_share: 0.5          # 2026-12-16: what.if.town has trial reels (200 followers); half the stories go to non-followers first
@@ -1439,14 +1442,16 @@ targets:
     join: 26                      # 15 until 2026-12-16: the story now visits all four worlds (~24 s)
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
+    require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
     per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
-    retire: {look: [paper], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
+    retire: {look: [mint, sky, tangerine, lilac, paper], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
+    require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
     per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
-    retire: {look: [asphalt], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
+    retire: {look: [meadow, lagoon, reef, cobalt, asphalt], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
   # 2026-12-21 (Dylan: "make the song the punchline"): a setup on the page's card, the sung line answers it on a cue
   # (studio/punchline_video.py; moments and setups in studio/punchlines.json; nightly picks a line the page has not posted).
   # Paused until Dylan has seen the samples. The renderer sets its own window (the line ~2-4 s in, 1.5 s after it).

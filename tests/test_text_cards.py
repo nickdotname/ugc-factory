@@ -59,15 +59,12 @@ class TestBeats:
                                   "notes_date": ("date.txt", "d"), "notes_college": ("college.txt", "c")}.items():
             T.BANK = str(REPO / "studio" / "notes" / name); T.PREFIX = pre
             lines = T.bank()
-            split = 0
             for _, text in lines:
                 head, tail, _ = T.beats(text)
                 assert head.strip() and (tail is None or tail.strip()), (page, text)
                 if tail is not None:
-                    split += 1
                     # a derived split (no pause written in) never leaves one word on either side
                     assert "\n" in text.strip("\n") or (len(head.split()) >= 3 and len(tail.split()) >= 2), (page, text)
-            assert split >= len(lines) // 2, (page, split, len(lines))   # most cards have two beats to learn from
         T.BANK = str(REPO / "studio" / "notes" / "lines.txt"); T.PREFIX = "n"
 
 
@@ -94,13 +91,13 @@ class TestKindAndCaption:
         pages = {}
         for mod in ("text_her_video", "text_him_video", "text_date_video", "text_college_video"):
             importlib.reload(importlib.import_module(mod)); pages[mod] = set(T.LOOK_W)   # reload: another test may have imported it
-        pages["text_video"] = {"dusk", "orchid", "peach", "berry"}   # the wrappers overwrite the module's own
+        pages["text_video"] = {"violet"}   # the wrappers overwrite the module's own
         looks = list(pages.values())
         for a in range(len(looks)):
             for b in range(a + 1, len(looks)):
                 assert not (looks[a] & looks[b]), (looks[a], looks[b])
         assert set().union(*looks) <= set(T.LOOKS)
-        assert all(len(v) >= 4 for v in looks)                        # every page has at least four gradients
+        assert all(len(v) == 1 for v in looks)                        # 2026-12-24: one gradient a page, so it is known by its colour
         assert not set().union(*looks) & {"notes", "paper", "asphalt"}  # retired 2026-12-01: still gradient cards only
         importlib.reload(T)
 

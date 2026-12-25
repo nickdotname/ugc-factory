@@ -43,11 +43,11 @@ HANDLE = 'moth.ate.my.notes'            # the page (kept for the wrappers; never
 # Which looks, inks and faces a page uses, with weights. The voice wrappers (text_her_video.py, ...) set their own
 # before running; no look is shared between two pages (docs/brain/reviews/2026-11-26/notes.md §9.6), and every page
 # has at least four gradients.
-LOOK_W = {'dusk': 3, 'orchid': 3, 'peach': 2, 'berry': 2}
-INK_W = {'white': 3, 'black': 1}
-FACE_W = {'round': 3, 'tall': 1}
+LOOK_W = {'violet': 1}
+INK_W = {'white': 1}
+FACE_W = {'plain': 1}
 FACES = {'round': ('Figtree.ttf', 800, 96, 1.18), 'tall': ('BarlowCondensed-Medium.ttf', None, 122, 1.10),
-         'strong': ('Montserrat-ExtraBold.ttf', None, 104, 1.16)}   # file, weight, size, line pitch
+         'plain': ('Figtree.ttf', 800, 84, 1.2), 'strong': ('Montserrat-ExtraBold.ttf', None, 104, 1.16)}   # file, weight, size, line pitch
 BLOCK_SQUEEZE, BLOCK_PITCH = 0.675, 0.95       # the block setting: how narrow the face is drawn, and the row pitch in font sizes (1.31 ascenders)
 GAP = 0.55                              # the space between setup and payoff, in rows
 # Gradients as a few soft blobs of colour: (x, y, colour), x and y in 0..1 of the frame. Drawn once per card.
@@ -78,8 +78,15 @@ LOOKS = {
     'sky': [(0.5, -0.1, (120, 190, 250)), (0.0, 0.35, (150, 170, 250)), (1.05, 0.5, (110, 210, 240)), (0.3, 0.85, (170, 160, 240)), (0.9, 1.1, (130, 200, 250))],
     'tangerine': [(0.3, -0.1, (250, 150, 60)), (1.0, 0.2, (250, 190, 80)), (0.0, 0.6, (246, 120, 60)), (0.9, 0.8, (250, 170, 70)), (0.4, 1.1, (240, 100, 70))],
     'lilac': [(0.5, -0.1, (190, 160, 250)), (0.0, 0.35, (170, 140, 240)), (1.05, 0.5, (220, 160, 240)), (0.3, 0.85, (200, 150, 250)), (0.9, 1.1, (240, 170, 220))],
+    # 2026-12-24: ONE gradient per page, every post, so a page is known by its colour (@mrn1che); as bright as Instagram's own create mode
+    'violet': [(0, 0, (140, 80, 255)), (1, 0, (215, 60, 240)), (0.4, 0.5, (110, 60, 255)), (1, 0.6, (200, 0, 240)), (0, 1, (0, 130, 255)), (1, 1, (150, 0, 220))],
+    'spectrum': [(0, 0, (250, 215, 0)), (1, 0, (40, 200, 150)), (0, 0.45, (255, 120, 0)), (0.6, 0.6, (255, 60, 60)), (0, 1, (255, 0, 90)), (1, 1, (130, 70, 220))],
+    'fuchsia': [(0, 0, (255, 20, 110)), (1, 0.1, (255, 60, 170)), (0.5, 0.55, (255, 60, 190)), (0, 1, (255, 120, 225)), (1, 1, (170, 0, 255))],
+    'lawn': [(0, 0, (160, 190, 0)), (1, 0, (0, 215, 110)), (0.4, 0.45, (0, 205, 110)), (1, 0.6, (60, 180, 255)), (0, 1, (40, 200, 190)), (1, 1, (60, 170, 255))],
+    'sunup': [(0, 0, (255, 25, 95)), (0.6, 0, (255, 60, 50)), (0, 0.55, (255, 95, 20)), (1, 0.45, (255, 205, 60)), (0.3, 1, (255, 120, 0)), (1, 1, (255, 160, 30))],
 }
-BLACK_OK = {'peach', 'sunset', 'lagoon', 'rainbow', 'citrus', 'meadow', 'blush', 'sorbet', 'reef', 'flamingo', 'mint', 'sky', 'tangerine', 'lilac'}   # black text only where the gradient is light enough to carry it
+VIVID = {'violet', 'spectrum', 'fuchsia', 'lawn', 'sunup'}     # blended tighter than the older looks
+BLACK_OK = {'spectrum', 'fuchsia', 'lawn', 'sunup', 'peach', 'sunset', 'lagoon', 'rainbow', 'citrus', 'meadow', 'blush', 'sorbet', 'reef', 'flamingo', 'mint', 'sky', 'tangerine', 'lilac'}   # black text only where the gradient is light enough to carry it
 SHADOW = 0.30                           # how dark the soft halo under white text is
 KINDS = ('song', 'friend', 'self', 'list', 'two-beat')
 SONG_RE = re.compile(r"\b(songs?|playlists?|album|music|speakers?|headphones|earbuds|aux|volume|lyrics?|chorus|the sound|this sound|on repeat|sing(s|ing)?|tracks?|melody|concert|setlist|loop)\b")
@@ -92,6 +99,12 @@ def bank():
     """[(id, text)] in file order; ids are n001, n002, ... so they stay put as long as new lines go at the end."""
     blocks = open(BANK, encoding='utf-8').read().split('\n---\n')[1:]
     return [('%s%03d' % (PREFIX, k + 1), b.strip('\n')) for k, b in enumerate(blocks) if b.strip()]
+
+
+def captions():
+    """{line id: what the post's caption opens with} (studio/notes/captions.json)."""
+    try: return json.load(open(os.path.join(HERE, 'notes', 'captions.json'), encoding='utf-8'))
+    except (OSError, ValueError): return {}
 
 
 def unused(lines):
@@ -229,7 +242,7 @@ class Video:
         # OFF (weight 0) until he has seen the samples.
         # 2026-12-17: 'block' (the brat look) ON, two of every three cards (Dylan: "I haven't seen any of the new brat style
         # font... I want to start seeing all the new stuff being posted"); 'lime' is the brat cover's own green.
-        self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[2, 0, 1])   # 2026-12-20 Dylan: brat is an experiment, not a replacement: 1 in 3 (2 in 3 since 12-17)
+        self.set = K.pick('set', ['card', 'poster', 'block'], random.Random(seed * 31 + 7), weights=[1, 0, 0])   # 2026-12-24 Dylan: every page like the plain cards he saw. Before: 2026-12-20 Dylan: brat is an experiment, not a replacement: 1 in 3 (2 in 3 since 12-17)
         # the duo (studio/duo.py, 2026-12-19): the network's two drawn characters as one small sticker under the thought,
         # the only picture on the card. Its own dice; four cards in five. Not on the poster setting (its words fill the band).
         self.duo = K.pick('duo', ['sticker', 'none'], random.Random(seed * 7919 + 19), weights=[0, 1])   # off (Dylan 2026-12-01: plain cards, no extras); CQ_KNOBS can still draw it
@@ -240,7 +253,8 @@ class Video:
         self.written = '\n' in self.text.strip('\n') or ' / ' in self.text   # a pause the writer put in: the payoff goes under a gap
         self.t1 = min(t1, t0 + MAX_SEC['roster' if self.roster else 'one' if self.tail is None else 'two'])
         self.n = int(round((self.t1 - t0) * FPS))
-        self.caption = caption_of(self.text)
+        self.caption = captions().get(self.line) or caption_of(self.text)      # a throwaway, not the card said again
+        K.MENU['tone'] = ['own']; K.CHOSEN['tone'] = 'own'                     # nightly.yaml `require: [tone]` retires the stock made before 2026-12-24
         self.card = None
 
     def layout(self):
@@ -287,8 +301,10 @@ class Video:
         yy, xx = np.mgrid[0:gh, 0:gw].astype(np.float32); u = xx / (gw - 1); v = yy / (gh - 1)
         num = np.zeros((gh, gw, 3), np.float32); den = np.zeros((gh, gw, 1), np.float32)
         for bx, by, c in LOOKS[self.look]:
-            w = 1.0 / (((u - bx) ** 2 + ((v - by) * 1.3) ** 2) + 0.12) ** 2.0
+            soft, power = (0.035, 1.5) if self.look in VIVID else (0.12, 2.0)
+            w = 1.0 / (((u - bx) ** 2 + ((v - by) * 1.3) ** 2) + soft) ** power
             num += w[..., None] * np.array(c, np.float32); den += w[..., None]
+        if self.look in VIVID: num, den = cv2.GaussianBlur(num / den, (0, 0), 6), 1.0
         g = cv2.resize(num / den, (W, H), interpolation=cv2.INTER_CUBIC)
         return g + np.random.default_rng(7).normal(0, 1.0, (H, W, 1)).astype(np.float32)
 
