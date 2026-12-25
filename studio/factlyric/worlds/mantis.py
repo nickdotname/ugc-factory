@@ -130,8 +130,8 @@ class World:
         seat = np.array([-1.22, -.42, 0.]); a, b = self.shell, self.on; w = 0.
         if t < a: return seat, w
         if t < b - .16: q = keys(t, [(a, seat), (a + .22, (-1.25, -.72, 1.35)), (self.D + .02, (-.75, -.74, 2.2)), (b - .16, (.55, -.74, 2.35))]); return q, ease(t, a + .1, a + .3)
-        if t < self.arr: x = self.ride(t); k = ease(t, b - .16, b + .10); q = np.array([x - .15, -.60, 2.35]) * k + np.array([.55 + (t - b + .16) * 3, -.74, 2.35]) * (1 - k); q[1] += .75 * hop(np.clip((t - b + .16) / .26, 0, 1)) + .05 * abs(np.sin(t * 15)) * k; return q, 0.
-        k = np.clip((t - self.arr) / (self.sit - self.arr), 0, 1); u = np.array([self.ride(self.arr) - .15, -.60, 2.35]); v = seat + np.array([N * P, 0, 0]); q = u + (v - u) * (k * k * (3 - 2 * k)); q[1] += 1.0 * hop(k); return q, 0.
+        if t < self.arr: x = self.ride(t); k = ease(t, b - .16, b + .10); q = np.array([x - .15, -.60, 2.35]) * k + np.array([.55 + (t - b + .16) * 3, -.74, 2.35]) * (1 - k); q[1] += .32 * hop(np.clip((t - b + .16) / .26, 0, 1)) + .05 * abs(np.sin(t * 15)) * k; return q, 0.
+        k = np.clip((t - self.arr) / (self.sit - self.arr), 0, 1); u = np.array([self.ride(self.arr) - .15, -.60, 2.35]); v = seat + np.array([N * P, 0, 0]); q = u + (v - u) * (k * k * (3 - 2 * k)); q[1] += .55 * hop(k); return q, 0.
 
     def at(self, t):
         R = self.R; D, e = self.D, R.dur; since, to, n = R.beat(t); q = since / max(since + to, 1e-3); on = t > D; beat = np.exp(-since * 8) if on else 0; end = ease(t, self.laid - .10, e - .04)
@@ -169,10 +169,10 @@ class World:
         x = p[0] if riding or t < self.on else N * P; fo = 0.
         if t > D - .2: fo = keys(t, [(D - .2, 0.), (self.on, self.ride(self.on))])
         if t > self.on: fo = self.ride(t)
-        if t > self.arr - .5: k = ease(t, self.arr - .5, self.sit); fo = self.ride(min(t, self.arr)) * (1 - k) + N * P * k
+        if t > self.arr - .5: k = ease(t, self.arr - .25, self.sit + .30); fo = self.ride(min(t, self.arr)) * (1 - k) + N * P * k
         F = np.array([float(fo), 0, 0]); two = ((.45, 1.15, 8.3), (.02, .42, 0)); a1 = self.sit + .15
         cam = keys(t, [(0, two[0]), (self.she, (.40, 1.05, 7.9)), (b - .05, (1.3, .95, 7.2)), (self.rest + .1, (1.3, .85, 7.5)), (self.when, (1.1, .9, 7.6)), (self.done, (.45, 1.1, 8.3)), (D, (.8, 1.1, 10.2)), (self.talk - .05, (.2, 1.3, 9.8)), (self.next - .10, (-6.0, 2.3, 6.4)), (self.got - .2, (-5.7, 2.2, 6.5)), (self.plat + .05, (2.4, 1.5, 9.0)), (self.plate, (1.7, 1.3, 8.6)), (self.arr - .1, (.4, 1.2, 9.6)), (a1, (-.35, 1.0, 9.2)), (self.take, (.25, 1.1, 8.8)), (self.laid, (.55, 1.1, 8.5)), (e - .03, two[0])])
-        tgt = keys(t, [(0, two[1]), (self.she, (.05, .42, 0)), (b - .05, (.18, .42, 0)), (self.rest + .1, (.04, .38, 0)), (self.when, (.02, .38, 0)), (self.done, (.02, .34, 0)), (D, (.0, .85, 1.)), (self.talk - .05, (.25, 1.05, 2.)), (self.next - .10, (1.16, 1.40, 2.83)), (self.got - .2, (1.3, 1.40, 2.83)), (self.plat + .05, (.35, 1.05, 2.2)), (self.plate, (.35, 1.0, 2.2)), (self.arr - .1, (.1, 1.0, 1.)), (a1, (.02, .92, 0)), (self.laid, (.02, .85, 0)), (e - .03, two[1])])
+        tgt = keys(t, [(0, two[1]), (self.she, (-.06, .42, 0)), (b - .05, (.08, .42, 0)), (self.rest + .1, (.04, .38, 0)), (self.when, (.02, .38, 0)), (self.done, (.02, .34, 0)), (D, (.0, .85, 1.)), (self.talk - .05, (.25, 1.05, 2.)), (self.next - .10, (1.16, 1.40, 2.83)), (self.got - .2, (1.3, 1.40, 2.83)), (self.plat + .05, (.35, 1.05, 2.2)), (self.plate, (.35, 1.0, 2.2)), (self.arr - .1, (.1, 1.0, 1.)), (a1, (.02, .92, 0)), (self.laid, (.02, .85, 0)), (e - .03, two[1])])
         cam = cam + F + np.array([0, 0, -.10 * beat * (1 - end)]); tgt = tgt + F; f = tgt - cam; f = f / np.linalg.norm(f); c = -f
         dp = 5.0; hz = np.array([f[0], 0, f[2]]); hz /= np.linalg.norm(hz); pan = cam + hz * dp; pan[1] = cam[1] + dp * np.tan(np.arcsin(f[1]) + np.arctan(.28 / 2.5)); yaw = np.arctan2(c[0], c[2])
         spot = ease(t, self.show2 - .02, self.show2 + .05) * (1 - ease(t, self.take + .1, self.laid - .2)); cx = 0. if t < D else (N * P if t > self.arr - .3 else float(p[0]))

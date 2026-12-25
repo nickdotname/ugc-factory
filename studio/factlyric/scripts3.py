@@ -12,7 +12,7 @@ S = {
              ('how often differs a lot between species, up to about 46% of mating attempts in one, never in some; well-fed females hardly do it', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3338837')]),
     # the toilet sings it: "every night I'm sitting here" is simply true of a toilet
     'flush': dict(
-        song='wont-be-the-same-again', sung=92.9, end=99.08, clear=.24, gaps=[.25, .30, .38, .42, .22, .09],
+        song='wont-be-the-same-again', sung=92.9, end=99.08, clear=.42, gaps=[.25, .30, .38, .42, .22, .09],
         lines=['When a toilet flushes, a cloud comes out.', "You can't see it.", 'It can climb almost five feet in eight seconds.', 'Then some of it lands on things.', 'So we asked the toilet.', 'It said...'],
         hook="I don't care, I don't give a fuck, I don't care", rows=[["I don't", 'care,'], ["I don't give", 'a fuck,'], ["I don't", "care, it's just"], ['every night', "I'm sitting here"], ['trying not to', 'get another beer']],
         fact='A flush throws tiny drops, too small to see, into the air above the bowl: 1.5 m up within 8 seconds in a laser test of a public toilet without a lid. The largest settle on surfaces within seconds.',
