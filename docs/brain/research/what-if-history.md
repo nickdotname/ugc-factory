@@ -53,7 +53,7 @@ Also scripted: `vinyl`, `wall`, `snare`, `apple` (Newton: it builds for a year, 
 - `said()` takes the first word that contains the letters: ask for SIDE, not ONE, when the line also says "one guy".
 - `python studio/history_video.py ... --frames` runs on two cores in 2-6 s a still at scale .25 with `CQ_BPY` set to a Python that has bpy: look at every shot at its start, its middle and its end before the runners draw anything.
 - Look at the finished film frame by frame in numbers, not only at its sheet: in `pisa` a wall came out pure black for the last six frames of one part, on that runner only (the same frames drawn again were fine). The share of near-black pixels jumped by a third from one frame to the next; `mend` the part.
-- The try workflow draws four parts at a time (`max-parallel`).
+- The try workflow draws four parts at a time (`max-parallel`): about 48 minutes a film from the push, 2.3 to 2.6 runner-hours.
 
 ## How ours is built
 - Voice: one excited narrator (Lawrence, page `history` in studio/cast.py), ~400 characters a film.
