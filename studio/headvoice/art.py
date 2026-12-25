@@ -148,7 +148,7 @@ def player(p, t, x, y, s, c, a, say=(0., 1.), rings=0., seed=0, body=True, blink
                 p.soft(F).clip(); ck = a['cheek']; [glow(p, sx * hw * .58 + fx, hh * .36, hw * .42, '#F2566A', .55 * ck, hw * .30) for sx in (-1, 1)]
                 if c.get('hat'): p.box(-hw * 1.2, -hh * 1.2, hw * 2.4, hh * .72 + hh * .12).fill('#7A2C5E', .38)
                 if c['who'] in ('red', 'blue'): r = k.rnd(4); [p.oval(q * hw * .74 + fx * .8, hh * (.52 + .40 * v * (1 - .5 * q * q)), 3, 3).fill('#6B3F4F', .5) for q, v in zip(r.uniform(-1, 1, 40), r.rand(40)) if abs(q) > .4 or v > .66]
-            p.soft(F).line(INK, 9); him = c['who'] in ('red', 'blue'); bl = 1. if blink and (t + 1.9 + seed * 1.37) % 3.9 < .12 else a['lid']; er = {1: 43, 0: 33}[him] + 5 * max(0, a['brow']) * him; gap = 50 if him else hw * .42
+            p.soft(F).line(INK, 9); him = c['who'] in ('red', 'blue'); bl = 1. if blink and not a['gape'] and (t + 1.9 + seed * 1.37) % 3.9 < .12 else a['lid']; er = {1: 43, 0: 33}[him] + 5 * max(0, a['brow']) * him; gap = 50 if him else hw * .42
             for sx in (-1, 1):
                 q = 1 - .24 * T * sx; X = sx * gap * (1 - .12 * abs(T)) + fx; eye(p, X, -4, er, (a['lx'], a['ly']), max(bl, a.get('wink', 0) * (sx > 0)), a['low'], a['pupil'], rings if him else 0, t + sx * .1, sk, q)
                 by = -er - 22 - 22 * a['brow'] - (7 * sx * a['side']); inner = 20 * a['knit']; hx = c['hc'] if not g else '#B9AFC6'
