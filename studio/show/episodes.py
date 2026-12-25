@@ -11,7 +11,9 @@ one less, so the story's new follower lands on the true number), and the next ep
 
 An episode is paragraphs, each read in one breath (that is what makes it sound told, not assembled): [(words, shot), ...].
 shot: cam, cast {who: (act, x, z, yaw)}, prop, set, stamp (text, colour, word it lands on), hold (seconds after), cues (words that
-pop the prop's parts), dm [(by, text, word or seconds)], look, vote, count (the meter changes on this word)."""
+pop the prop's parts), dm [(by, text, word or seconds)], look, vote, count (the meter changes on this word), go {who: (x, z)}
+(walks there during the shot), move (the camera travels this far during it), mic / paddle [who holds one]. The song's shot may be
+a list [(seconds after the first word, shot), ...]."""
 GOAL, DAYS = 1000, 30
 P = lambda act, x, z=0, yaw=0: (act, x, z, yaw)
 DUO = lambda r, b: dict(red=P(r, -.47, 0, .2), blue=P(b, .47, 0, -.2))
@@ -52,4 +54,96 @@ E = {1: [
      ("A, play a show in the laundromat downstairs.", dict(cam='prop', prop='laundromat:', vote='A')),
      ("Or B, get Gary to sing on the next song.", dict(cam='garyV', set='plum', cast=dict(gary=P('freeze', 0)), vote='B')),
      ("You decide.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.1))]]}
-VOTE = {1: ('a show in the laundromat', 'Gary on the next song')}
+# Day 2 (2026-12-23). Day 1's comments held one vote, for B, and the show says so. The song's own words are the plot: Gary sings "make
+# new friends", and they come. Second look: the dog of day 1, its flyer still on, walks in during the song; one dog ends up on Gary's head.
+_ROOM = lambda r, g, b: dict(red=P(r, -.80, .1, .2), gary=P(g, 0, .3), blue=P(b, .80, .1, -.2))
+_T2 = [('s', '9:12 PM', -9)]
+E[2] = [
+    [("This is Close Quarters.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 2', 'red', 0))),
+     ("They have twenty-nine days to hit a thousand followers,", dict(cam='two', cast=DUO('hopeful', 'hopeful'), set='coral', stamp=('29 DAYS', 'yellow', 'twenty'))),
+     ("or Gary turns their practice room into a pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.75, .55, .3)), go=dict(gary=(.3, .55)), hold=.1))],
+    [("Yesterday, you voted. And the votes are in.", dict(cam='prop', prop='ballot:', cues=['votes'])),
+     ("There was one.", dict(cam='two', set='coral', cast=DUO('freeze', 'freeze'), stamp=('1 VOTE', 'yellow', 'one'), hold=.3)),
+     ("So, in a landslide, Gary is on the next song.", dict(cam='prop', prop='board:1;GARY;#5fae52|0;LAUNDROMAT;#e8503a', cues=['so', 'landslide'], hold=.1))],
+    [("Gary says he does not sing.", dict(cam='garyX', set='plum', cast=dict(gary=P('refuse', 0)))),
+     ("He says it into his own microphone.", dict(cam='gary', set='sea', cast=dict(gary=P('speak', 0)), mic=['gary'], stamp=('HIS OWN MIC', 'yellow', 'own'), hold=.3))],
+    [("They have negative fifty dollars,", dict(cam='two', set='coral', cast=DUO('shrug', 'slump'), stamp=('-$50', 'red', 'negative'))),
+     ("so the recording booth is Nick, holding a blanket.", dict(cam='booth', prop='blanket:', cast=dict(blue=P('hold', 0, -.1)), hold=.2))],
+    [("Dylan hits record.", dict(cam='redX', cast=dict(red=P('point', -.47, 0, .1)))),
+     ("And Gary sings.", dict(cam='gary', set='plum', cast=dict(gary=P('mic', 0)), mic=['gary'], move=(0, 0, -.7)))],
+    ('song', ('silver-and-gold.2',), [
+        (0, dict(cam='garyX', set='plum', cast=dict(gary=P('sing', 0)), mic=['gary'], sing=1)),
+        (2.1, dict(cam='room', prop='pack:0', cast=_ROOM('look', 'sing', 'look'), mic=['gary'], sing=1)),
+        (4.3, dict(cam='room', prop='pack:1', set='coral', cast=_ROOM('jam', 'sing', 'jam'), mic=['gary'], sing=1, move=(0, 0, -.8))),
+        (6.4, dict(cam='garyX', set='sea', cast=dict(gary=P('sing', 0)), mic=['gary'], sing=1, move=(.3, 0, -.3)))]),
+    [("It turns out, Gary is incredible.", dict(cam='two', cast=DUO('hopeful', 'hopeful'))),
+     ("Then he goes for the high note.", dict(cam='garyX', set='plum', cast=dict(gary=P('high', 0)), mic=['gary'], move=(0, 0, -.5))),
+     ("Nobody can hear it.", dict(cam='room', prop='pack:0', set='sea', cast=_ROOM('blank', 'high', 'shrug'), mic=['gary'], hold=.55))],
+    [("Nobody, except dogs.", dict(cam='prop', prop='dog:alert', hold=.3)),
+     ("Every dog in the neighborhood.", dict(cam='run', prop='run:', hold=.25))],
+    [("Twelve dogs. One practice room.", dict(cam='room', prop='pack:12', cast=_ROOM('freeze', 'freeze', 'freeze'), stamp=('12 DOGS', 'red', 'twelve'), hold=.45)),
+     ("And they love him.", dict(cam='roomX', prop='pack:12', set='coral', cast=_ROOM('look', 'glad', 'look'), hold=.2))],
+    [("But the building has a rule. No dogs. Fifty dollars each.", dict(cam='prop', prop='sign:NO DOGS;$50 EACH')),
+     ("It's Gary's rule.", dict(cam='garyX', set='plum', cast=dict(gary=P('freeze', 0)), hold=.35)),
+     ("And Gary can't fine Gary. So he fines them.", dict(cam='prop', prop='ticket:12 DOGS;$600', hold=.3))],
+    [("That night, he texts them.", dict(dm=_T2 + [('l', '...', 'texts')], hold=.2)),
+     ("Best day of my life.", dict(dm=_T2 + [('l', 'best day of my life', 0)], hold=.3)),
+     ("So, they can keep the room?", dict(cam='two', cast=DUO('hopeful', 'hopeful'), set='coral', hold=.1)),
+     ("No.", dict(dm=_T2 + [('l', 'best day of my life', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 0)], hold=.35))],
+    [("So that's day two.", dict(cam='two', cast=DUO('slump', 'slump'))),
+     ("Still {n} followers. Negative six hundred and fifty dollars. And twelve new fans,", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$650;MONEY;#e8503a|12;NEW FANS;#5fae52', cues=['still', 'negative', 'twelve#2'])),
+     ("who are all dogs.", dict(cam='dogs', prop='dogs:', set='sea', hold=.45))],
+    [("Tomorrow, they get one move.", dict(cam='two', cast=DUO('talk', 'arms'))),
+     ("A, start a choir with twelve dogs.", dict(cam='choirV', prop='choir:', vote='A')),
+     ("Or B, play Gary at pickleball. Winner keeps the room.", dict(cam='courtV', prop='court:', cast=dict(red=P('proud', -.68, .35, .35), gary=P('proud', .42, .35, -.35)), paddle=['red'], vote='B')),
+     ("You decide. Last time, it only took one vote.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.0))]]
+VOTE = {1: ('a show in the laundromat', 'Gary on the next song'), 2: ('a choir of twelve dogs', 'play Gary for the room'), 3: ('What do they give Gary for Christmas?',)}
+WAS = {2: 312}      # @close__quarters' count when the day opens ({m}); without an entry, one less than {n}
+WAS[3] = 312
+
+
+# From day 3 (Dylan, 2026-12-24): somebody who has never seen the show must be able to follow it, so the stakes are said again at the top, ONE
+# clear thing happens, and the end is one open question whose top comment is what happens tomorrow (VOTE[day] = the question alone; the shots
+# are vote='ask' and vote='how'). Never say how many voted unless somebody has counted strangers.
+_XMAS = dict(set='night', snow=1)
+E[3] = [
+    [("This is Close Quarters.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 3', 'red', 0))),
+     ("They have twenty-eight days to hit a thousand followers,", dict(cam='two', cast=DUO('hopeful', 'hopeful'), set='coral', stamp=('28 DAYS', 'yellow', 'twenty'))),
+     ("or Gary, their landlord, turns their practice room into a pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.75, .55, .3)), go=dict(gary=(.3, .55)), hold=.1))],
+    [("Right now, they have {n}. Same as yesterday.", dict(cam='prop', prop='page:{n}', hold=.1)),
+     ("But yesterday, Gary sang a note only dogs can hear.", dict(cam='garyX', set='sea', cast=dict(gary=P('high', 0)), mic=['gary'], move=(0, 0, -.4))),
+     ("So now they also have twelve dogs.", dict(cam='room', prop='pack:12', cast=_ROOM('freeze', 'arms', 'shrug'), stamp=('12 DOGS', 'red', 'twelve'), hold=.2))],
+    [("It's Christmas Eve. So Dylan has a plan.", dict(cam='redX', cast=dict(red=P('idea', -.47, 0, .1)), **_XMAS)),
+     ("A choir of twelve dogs.", dict(cam='choir', prop='choir:xmas', set='plum', hold=.1)),
+     ("They sing at every door, and everyone who likes it follows the band.", dict(cam='two', set='coral', cast=DUO('talk', 'nod'))),
+     ("Nick writes all the parts. They all say woof.", dict(cam='blueX', cast=dict(blue=P('talk', .47, 0, -.1)), stamp=('WOOF', 'yellow', 'woof'), hold=.15))],
+    [("The first door is Gary's.", dict(cam='prop', prop='door:', **_XMAS)),
+     ("And the dogs are perfect. Nobody barks.", dict(cam='choir', prop='choir:xmas', move=(0, 0, -1.2), **_XMAS)),
+     ("Gary almost cries.", dict(cam='garyX', cast=dict(gary=P('glad', 0)), hold=.15, **_XMAS)),
+     ("And then the band starts to play.", dict(cam='two', cast=DUO('jam', 'jam'), **_XMAS))],
+    ('song', ('evil-close-quarters.1',), [
+        (0, dict(cam='choir', prop='choir:xmas', sing=1, move=(0, 0, -.6), **_XMAS)),
+        (1.5, dict(cam='propX', prop='dog:alert', sing=1, **_XMAS)),
+        (2.45, dict(cam='run', prop='run:', sing=1, **_XMAS)),
+        (4.0, dict(cam='two', cast=DUO('freeze', 'look'), sing=1, **_XMAS))], 28.95),
+    [("There is one word in that song that every dog knows.", dict(cam='two', set='coral', cast=DUO('look', 'freeze'))),
+     ("Play.", dict(cam='prop', prop='dog:alert', set='coral', stamp=('PLAY', 'yellow', 'play'), hold=.4))],
+    [("The dogs run straight past Gary, into his house,", dict(cam='run', prop='run:', set='plum')),
+     ("and come back with a ball each.", dict(cam='dogs', prop='dogs:balls', set='sun', hold=.15)),
+     ("His pickleballs. Every one he owns.", dict(cam='garyX', set='plum', cast=dict(gary=P('freeze', 0)), hold=.35))],
+    [("And you cannot have a pickleball court without a ball.", dict(cam='court', prop='court:noball', cast=dict(gary=P('sulk', 0, .4)))),
+     ("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), hold=.1)),
+     ("No.", dict(dm=[('s', '7:12 PM', -9), ('r', 'so the room is saved??', -9), ('l', 'no', 0)], hold=.35)),
+     ("He bills them ten dollars a ball. For the drool.", dict(cam='prop', prop='ticket:DOG DROOL;$120', hold=.3))],
+    [("So that's day three.", dict(cam='two', cast=DUO('slump', 'slump'))),
+     ("Still {n} followers. Negative seven hundred and seventy dollars. And a dozen wet pickleballs,", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$770;MONEY;#e8503a|12;PICKLEBALLS;#5fae52', cues=['still', 'negative', 'dozen'])),
+     ("which nobody wants back.", dict(cam='dogs', prop='dogs:balls', set='sea', hold=.4))],
+    [("But tomorrow is Christmas.", dict(cam='two', cast=DUO('hopeful', 'hopeful'), **_XMAS)),
+     ("So what do they give Gary, to save the room?", dict(cam='choirV', prop='gift:', vote='ask', hold=.1)),
+     ("You decide. The top comment is what happens.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.2))]]
+CAPTION = {3: """Follow @close__quarters. They need 1,000 followers in 28 days or Gary, their landlord, turns their practice room into a pickleball court.
+
+Day 3. Tomorrow is Christmas. What do they give Gary to save the room?
+The top comment is what happens.
+
+🎧 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""}      # {name}: post_file.py fills it

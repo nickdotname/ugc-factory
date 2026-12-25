@@ -1,50 +1,52 @@
 {
-  "generated_at": "2026-12-23T12:09:38.449400Z",
+  "generated_at": "2026-12-24T11:44:03.344556Z",
   "items": [
     {
-      "id": "d154980a-0b3c-4e5b-b06a-fa11161b86a4",
-      "scheduled_for": "2026-12-23T12:35:00-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/d154980a-0b3c-4e5b-b06a-fa11161b86a4.mp4",
-      "caption": "the longest mountain range on earth is under water\nthis is what it looks like without the water\n🎧 Hair of the Dog – @close__quarters #earth #ocean #geography #maps #dataviz",
+      "id": "86e9e967-f273-4fa7-97ee-a9a0354541da",
+      "scheduled_for": "2026-12-24T12:35:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/86e9e967-f273-4fa7-97ee-a9a0354541da.mp4",
+      "caption": "about two hundred metres apart. completely different ends\n[river map] [drainage basin] [where rivers go] [3d map]\n🎧 Recess (Rewind) – @close__quarters #maps #watershed #geography #rivers #nature",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.356,
-        "anchor_y": 0.728,
+        "anchor_x": 0.321,
+        "anchor_y": 0.638,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 12500,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-78c837e3-2e25-43cc-b15c-0a8e5d46f8a7",
+          "buffer_post_id": "igo-7b83cf6c-196a-445e-9646-be4bdc209cbe",
           "last_error": null,
-          "scheduled_for": "2026-12-24T12:35:00-05:00"
+          "scheduled_for": "2026-12-25T12:35:00-05:00"
         }
       ],
       "captions": {},
@@ -55,31 +57,31 @@
       "last_error": null
     },
     {
-      "id": "d69baf89-67d1-4f86-b71e-b2c0c43d1d46",
-      "scheduled_for": "2026-12-23T13:48:20-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/d69baf89-67d1-4f86-b71e-b2c0c43d1d46.mp4",
-      "caption": "you are standing on the lid\n🎧 Suspended – @close__quarters #science #platetectonics #dataviz #map",
+      "id": "a6880f3a-a30a-433c-81a5-cc5331a1c87c",
+      "scheduled_for": "2026-12-24T13:41:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/a6880f3a-a30a-433c-81a5-cc5331a1c87c.mp4",
+      "caption": "your guess about where it goes next is probably wrong\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.599,
-        "anchor_y": 0.748,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.366,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "suspended",
       "overlay": null,
@@ -88,16 +90,16 @@
       "variants": {},
       "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 4000,
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-fcc9a378-503a-418c-8fec-d97ccecd3971",
+          "buffer_post_id": "igo-0db7500e-0cec-47e4-aa8b-8f4d75d68f37",
           "last_error": null,
-          "scheduled_for": "2026-12-24T13:48:20-05:00"
+          "scheduled_for": "2026-12-25T14:47:00-05:00"
         }
       ],
       "captions": {},
@@ -108,183 +110,24 @@
       "last_error": null
     },
     {
-      "id": "66d4a6fb-5e71-41a1-b19e-be898d417436",
-      "scheduled_for": "2026-12-23T15:01:40-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/66d4a6fb-5e71-41a1-b19e-be898d417436.mp4",
-      "caption": "one line, drawn on the planet\n🎧 Silver and Gold – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "id": "012d1ed3-3e60-4ff1-8374-ffe5a81eb56f",
+      "scheduled_for": "2026-12-24T14:47:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/012d1ed3-3e60-4ff1-8374-ffe5a81eb56f.mp4",
+      "caption": "nobody drew this. somebody measured it\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_17.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.725,
-        "anchor_y": 0.332,
+        "anchor_x": 0.464,
+        "anchor_y": 0.301,
         "rotate_deg": 0.0,
         "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Silver and Gold by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8d490d10-5e8a-4cfe-8311-15e52081d021",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T16:15:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9921db0c-764a-4a13-a49e-f37ab0a9cb78",
-      "scheduled_for": "2026-12-23T16:15:00-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/9921db0c-764a-4a13-a49e-f37ab0a9cb78.mp4",
-      "caption": "the planet is the paper\n🎧 Subway Maintenance – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.305,
-        "anchor_y": 0.55,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "subway_maintenance",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2e908824-b8b5-40dd-837f-fdcb4c973294",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T17:28:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "91b17b4c-e974-4163-8580-1e5fdd713d40",
-      "scheduled_for": "2026-12-23T17:28:20-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/91b17b4c-e974-4163-8580-1e5fdd713d40.mp4",
-      "caption": "you live somewhere under this line\n🎧 Hair of the Dog – @close__quarters #dataviz #datavisualization #earth #space #maps",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.55,
-        "anchor_y": 0.725,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "earth_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-fa015d90-4613-44b5-ac17-1c5589174d05",
-          "last_error": null,
-          "scheduled_for": "2026-12-24T18:41:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "288764e8-49fc-40f0-8b63-dfe918368a63",
-      "scheduled_for": "2026-12-23T18:41:40-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/288764e8-49fc-40f0-8b63-dfe918368a63.mp4",
-      "caption": "keep your eye on the count, not the colours\n[united states map] [every state] [maps] [data map]\n🎧 Recess (Rewind) – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.495,
-        "anchor_y": 0.648,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -299,19 +142,17 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10500,
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-fc24c19f-7fc3-45b5-b94f-099f92e4963a",
+          "buffer_post_id": "igo-93bfb8e0-1216-492c-b3c8-07514a53ce6d",
           "last_error": null,
-          "scheduled_for": "2026-12-24T19:55:00-05:00"
+          "scheduled_for": "2026-12-25T16:59:00-05:00"
         }
       ],
       "captions": {},
@@ -322,11 +163,117 @@
       "last_error": null
     },
     {
-      "id": "5efa4c98-91e5-49f3-8ef0-e795ce84e2cd",
-      "scheduled_for": "2026-12-23T19:55:00-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/5efa4c98-91e5-49f3-8ef0-e795ce84e2cd.mp4",
-      "caption": "two things, fifty states, no ties\n[us map] [states] [map of the united states] [data visualization]\n🎧 Suspended – @close__quarters #dataviz #maps #usa #mapping #datavisualization",
+      "id": "9c1ca2d3-28fd-4e98-aa1a-7c136e91a024",
+      "scheduled_for": "2026-12-24T15:53:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/9c1ca2d3-28fd-4e98-aa1a-7c136e91a024.mp4",
+      "caption": "the ground is only the top of it\n🎧 Suspended – @close__quarters #earth #geology #earthquake #dataviz",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.562,
+        "anchor_y": 0.636,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 14500,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-0529bd40-5eae-4e2c-b377-fee1c76a61ab",
+          "last_error": null,
+          "scheduled_for": "2026-12-25T19:11:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d2cac26c-a0a5-4fe9-8d4a-fb0dc6a8fd83",
+      "scheduled_for": "2026-12-24T16:59:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/d2cac26c-a0a5-4fe9-8d4a-fb0dc6a8fd83.mp4",
+      "caption": "data you can listen to\n🎧 Passage (Waiting) – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.279,
+        "anchor_y": 0.53,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-0c7baed6-3790-4c0a-a358-912e3dbc982e",
+          "last_error": null,
+          "scheduled_for": "2026-12-25T13:41:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3c767681-d428-49e9-b86e-8cbf84535211",
+      "scheduled_for": "2026-12-24T18:05:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/3c767681-d428-49e9-b86e-8cbf84535211.mp4",
+      "caption": "the sun on the globe is where the sun really was\n🎧 Epilogue: Dismissal – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
         "hook": "hook_09.mp4",
@@ -336,10 +283,10 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.511,
-        "anchor_y": 0.656,
+        "anchor_x": 0.344,
+        "anchor_y": 0.715,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -348,25 +295,23 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "suspended",
+      "creative": "epilogue_dismissal",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 12500,
+      "first_comment": "song: Epilogue: Dismissal by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 10000,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-447ff466-75d5-4cb5-85db-032f7c38de2e",
+          "buffer_post_id": "igo-e54b290b-2db0-4c32-b51d-4837a5ab4301",
           "last_error": null,
-          "scheduled_for": "2026-12-24T21:08:20-05:00"
+          "scheduled_for": "2026-12-25T15:53:00-05:00"
         }
       ],
       "captions": {},
@@ -377,23 +322,129 @@
       "last_error": null
     },
     {
-      "id": "6c13421f-8f30-4146-ad5f-97c188a3efd7",
-      "scheduled_for": "2026-12-23T21:08:20-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/6c13421f-8f30-4146-ad5f-97c188a3efd7.mp4",
-      "caption": "true size, one country at a time\ncountry size comparison · true size map · geography · maps\n🎧 Suspended – @close__quarters #maps #geography #truesize #dataviz #earth",
+      "id": "1f4739a4-cb21-40c6-b79c-c5dcb0a14a86",
+      "scheduled_for": "2026-12-24T19:11:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/1f4739a4-cb21-40c6-b79c-c5dcb0a14a86.mp4",
+      "caption": "open data, drawn to a song\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_14.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.33,
-        "anchor_y": 0.515,
+        "anchor_x": 0.581,
+        "anchor_y": 0.375,
         "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 12500,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-d6b6c2a6-4e62-444d-aed3-5bd29045b169",
+          "last_error": null,
+          "scheduled_for": "2026-12-25T18:05:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "3120b14d-3e6e-46a2-b86f-cc7f67d2fd1a",
+      "scheduled_for": "2026-12-24T20:17:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/3120b14d-3e6e-46a2-b86f-cc7f67d2fd1a.mp4",
+      "caption": "every dot is real. sound on.\n🎧 Recess (Rewind) – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.683,
+        "anchor_y": 0.472,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Recess (Rewind) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 12500,
+      "posts": [
+        {
+          "account": "earth_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-fb286e79-dcf6-4b04-9d72-6efc04149fb5",
+          "last_error": null,
+          "scheduled_for": "2026-12-25T20:17:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "45929e68-4d38-421a-bd9c-8ac62ad1a3c6",
+      "scheduled_for": "2026-12-24T21:23:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/45929e68-4d38-421a-bd9c-8ac62ad1a3c6.mp4",
+      "caption": "real data, taken the morning this was made\n🎧 Suspended – @close__quarters #dataviz #datavisualization #earth #space #maps",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.413,
+        "anchor_y": 0.315,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -408,20 +459,18 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 13500,
+      "first_comment": "song: Suspended by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-16c0c55d-95f9-4e75-b9f3-bd93b59f2114",
+          "buffer_post_id": "igo-7ff3d656-2c61-42df-bfda-43cfc95243f6",
           "last_error": null,
-          "scheduled_for": "2026-12-23T21:23:00-05:00"
+          "scheduled_for": "2026-12-25T21:23:00-05:00"
         }
       ],
       "captions": {},
@@ -432,22 +481,22 @@
       "last_error": null
     },
     {
-      "id": "d1298288-a0d8-4a7a-aaf7-30f7929c2ae6",
-      "scheduled_for": "2026-12-23T22:21:40-05:00",
-      "rendered_at": "2026-12-23T09:34:08.129831Z",
-      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-23/d1298288-a0d8-4a7a-aaf7-30f7929c2ae6.mp4",
-      "caption": "a country is mostly a few cities and a lot of quiet\n🎧 Fixation – @close__quarters #geography #maps #population #dataviz",
+      "id": "33f83745-fc55-43b4-9e32-ea4bca5852c4",
+      "scheduled_for": "2026-12-24T22:29:00-05:00",
+      "rendered_at": "2026-12-24T09:34:46.345445Z",
+      "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-24/33f83745-fc55-43b4-9e32-ea4bca5852c4.mp4",
+      "caption": "what is up there, what is flying, what is shaking\n🎧 Myth of Sisyphus – @close__quarters #dataviz #datavisualization #earth #space #maps",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.621,
-        "anchor_y": 0.525,
+        "anchor_x": 0.632,
+        "anchor_y": 0.417,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -456,25 +505,25 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "fixation",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Fixation by @close__quarters, off the album EDUCATION",
+      "first_comment": "track: Myth of Sisyphus. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 9500,
+      "cover_at_ms": 10500,
       "posts": [
         {
           "account": "earth_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-1a16d98d-bb13-4fc6-9a7e-873d7f00c552",
+          "buffer_post_id": "igo-2dd4349a-bb4f-4e82-9ed7-2735a160930b",
           "last_error": null,
-          "scheduled_for": "2026-12-24T15:01:40-05:00"
+          "scheduled_for": "2026-12-24T22:35:00-05:00"
         }
       ],
       "captions": {},

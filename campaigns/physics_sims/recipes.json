@@ -364,6 +364,39 @@
     "kick",
     "both"
    ]
+  },
+  "burst": {
+   "balls": [
+    "baubles",
+    "beachballs",
+    "gumballs",
+    "poolballs"
+   ],
+   "palette": [
+    "candy",
+    "lagoon",
+    "mint",
+    "sunset",
+    "violet"
+   ],
+   "run": [
+    "steps",
+    "pillars",
+    "towers"
+   ],
+   "count": [
+    "4096",
+    "8192"
+   ],
+   "side": [
+    "-1",
+    "1"
+   ],
+   "line": [
+    "twice as many, every time.\nwhen does the glass break?",
+    "it doubles every time.\nhow many can the glass hold?",
+    "same glass. double the balls.\nwatch the front"
+   ]
   }
  },
  "nightly": [
@@ -8590,6 +8623,374 @@
    },
    "lyrics_proven": true,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s03_dominoes_493787.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "dominoes",
+   "seed": 493787,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "total": 2000,
+    "hits": [
+     82,
+     106,
+     131,
+     139,
+     156,
+     164,
+     213,
+     237,
+     262,
+     270,
+     286,
+     294,
+     377,
+     393,
+     401,
+     417,
+     426,
+     474,
+     499,
+     507,
+     517
+    ],
+    "zero": 523,
+    "land": 524,
+    "t0": 71.459,
+    "t1": 91.626
+   },
+   "knobs": {
+    "palette": "heat",
+    "total": "2000",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s10_physics_286693.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "physics",
+   "seed": 286693,
+   "window": [
+    230.63,
+    237.18
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "kick",
+    "palette": "sunset",
+    "trail": "long",
+    "hook": "ask",
+    "duo": "santa",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.63,
+    "bass": 0.51,
+    "other": 0.97
+   },
+   "lyrics_proven": true,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s08_fluid_407611.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "fluid",
+   "seed": 407611,
+   "window": [
+    177.75,
+    188.66
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a lab flask to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "flask",
+    "paint": "candy",
+    "opener": "typed",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.66,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_stopit_831737.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 831737,
+   "window": [
+    132.51,
+    139.53
+   ],
+   "plan": {
+    "things": [
+     "tv",
+     "sofa"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "tv",
+    "sky": "golden",
+    "ask": "timing",
+    "duo": "none",
+    "world": "neon",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.52,
+    "drums": 0.85,
+    "bass": 0.16,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s02_stopit_892787.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 892787,
+   "window": [
+    29.17,
+    47.63
+   ],
+   "plan": {
+    "things": [
+     "piano"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "piano",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "town",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.33,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "talk",
+   "file": "talk_s01_stopit_230586.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 230586,
+   "window": [
+    23.69,
+    31.56
+   ],
+   "plan": {
+    "things": [
+     "donut"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "donut",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "town",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.94,
+    "bass": 0.79,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_stopit_21733.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "stopit",
+   "seed": 21733,
+   "window": [
+    165.25,
+    172.11
+   ],
+   "plan": {
+    "things": [
+     "dumbbell"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "dumbbell",
+    "sky": "overcast",
+    "ask": "timing",
+    "duo": "elf",
+    "world": "snow",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.75,
+    "bass": 0.24,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s07_burst_124134.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "burst",
+   "seed": 124134,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 148.9139,
+    "land": 7.63,
+    "balls": 8192,
+    "first": 64,
+    "load": 236898.3,
+    "lift": 3.2,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "beachballs",
+    "palette": "candy",
+    "run": "pillars",
+    "count": "8192",
+    "side": "1",
+    "line": "same glass. double the balls.\nwatch the front",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s05_smash_250120.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "smash",
+   "seed": 250120,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "t0": 104.64,
+    "land": 12.63,
+    "floors": 31,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ice",
+    "hits": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_36.mp4"
   }
  ],
  "odds": {
@@ -8785,6 +9186,12 @@
    "total": {
     "2000": 3.0,
     "1500": 1.0
+   }
+  },
+  "burst": {
+   "count": {
+    "4096": 1.0,
+    "8192": 2.0
    }
   }
  },
@@ -9144,6 +9551,81 @@
     "kick",
     "both"
    ]
+  },
+  "burst": {
+   "balls": [
+    "baubles",
+    "beachballs",
+    "gumballs",
+    "poolballs"
+   ],
+   "palette": [
+    "candy",
+    "lagoon",
+    "mint",
+    "sunset",
+    "violet"
+   ],
+   "run": [
+    "steps",
+    "pillars",
+    "towers"
+   ],
+   "count": [
+    "4096",
+    "8192"
+   ],
+   "side": [
+    "-1",
+    "1"
+   ],
+   "line": [
+    "twice as many, every time.\nwhen does the glass break?",
+    "it doubles every time.\nhow many can the glass hold?",
+    "same glass. double the balls.\nwatch the front"
+   ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "sides": null,
+   "tubes": 3,
+   "strings": 4,
+   "dominoes": null,
+   "physics": null,
+   "fluid": null,
+   "stopit": null,
+   "marble": 10,
+   "smoke": 3,
+   "burst": null,
+   "smash": null
+  },
+  "subjects": {
+   "sides": 2,
+   "tubes": 3,
+   "strings": 4,
+   "dominoes": 3,
+   "physics": null,
+   "fluid": null,
+   "stopit": null,
+   "marble": 10,
+   "smoke": 3,
+   "burst": 0,
+   "smash": 4
+  },
+  "extra": [
+   "burst",
+   "dominoes",
+   "fluid",
+   "physics",
+   "smash",
+   "stopit"
+  ],
+  "winners": [
+   "fluid",
+   "physics",
+   "stopit"
+  ]
  }
 }

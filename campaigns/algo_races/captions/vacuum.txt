@@ -16,3 +16,15 @@ every robot covers one tile a step. count the wasted ones
 ---
 the winner is not the busiest one
 🎧 {name} – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation
+
+---
+one crumb is still a dirty floor
+🎧 {name} – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation
+
+---
+99% clean is a different thing from done
+🎧 {name} – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation
+
+---
+the messier the room, the more the plan shows
+🎧 {name} – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation

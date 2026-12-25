@@ -303,13 +303,18 @@
     "evil-close-quarters.4",
     "fixation.1",
     "fixation.2",
-    "fixation.3"
+    "fixation.3",
+    "wont-be-the-same-again.1",
+    "wont-be-the-same-again.2",
+    "wont-be-the-same-again.3"
    ],
    "setup": [
     "evil-close-quarters.2#1",
     "evil-close-quarters.2#2",
     "fixation.3#1",
-    "fixation.3#2"
+    "fixation.3#2",
+    "wont-be-the-same-again.2#1",
+    "wont-be-the-same-again.2#2"
    ],
    "kind": [
     "pov",
@@ -3001,6 +3006,200 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_punch_him_194689.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "punch_him",
+   "seed": 194689,
+   "window": [
+    110.343,
+    115.95
+   ],
+   "plan": {
+    "caption": "she said i'm bad at texting",
+    "kind": "statement",
+    "t0": 110.343,
+    "t1": 115.95,
+    "cue": 2.14,
+    "hit": 112.483,
+    "moment": "wont-be-the-same-again.2",
+    "line": "I'm too busy rhyming too busy rizzing,",
+    "explicit": true,
+    "page": "him"
+   },
+   "knobs": {
+    "moment": "wont-be-the-same-again.2",
+    "setup": "wont-be-the-same-again.2#2",
+    "kind": "statement",
+    "look": "cobalt",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "react": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_sign_him_499953.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "sign_him",
+   "seed": 499953,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "caption": "how to kickflip:",
+    "sting": "like that but you fall",
+    "scene": "deck",
+    "page": "him",
+    "t0": 22.86,
+    "t1": 29.614,
+    "hit": 2.1333333333333333,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "him2",
+    "hue": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_sign_him_884123.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "sign_him",
+   "seed": 884123,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "i stretched for this",
+    "sting": "still needed the ambulance",
+    "scene": "deck",
+    "page": "him",
+    "t0": 53.0112,
+    "t1": 59.5969,
+    "hit": 2.3333333333333335,
+    "trial": true
+   },
+   "knobs": {
+    "sign": "him8",
+    "hue": "pink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_unsent_him_801627.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "unsent_him",
+   "seed": 801627,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "where are you",
+    "page": "him",
+    "t0": 78.0074,
+    "t1": 89.40740000000001,
+    "hit": 7.024,
+    "trial": true
+   },
+   "knobs": {
+    "script": "him5",
+    "look": "cobalt",
+    "mode": "dark",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_edit_him_564976.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "edit_him",
+   "seed": 564976,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "what i'm gonna tell her",
+    "page": "him",
+    "t0": 59.8473,
+    "t1": 74.78063333333333,
+    "hit": 10.768
+   },
+   "knobs": {
+    "script": "him3",
+    "look": "meadow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -3178,13 +3377,13 @@
   },
   "punch_him": {
    "moment": [
-    "fixation.1",
-    "fixation.2",
-    "fixation.3"
+    "wont-be-the-same-again.1",
+    "wont-be-the-same-again.2",
+    "wont-be-the-same-again.3"
    ],
    "setup": [
-    "fixation.3#1",
-    "fixation.3#2"
+    "wont-be-the-same-again.2#1",
+    "wont-be-the-same-again.2#2"
    ],
    "kind": [
     "pov",
@@ -3363,5 +3562,29 @@
     "dark": 1.0
    }
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "notes_him": 2,
+   "punch_him": null,
+   "sign_him": null,
+   "unsent_him": null,
+   "edit_him": null
+  },
+  "subjects": {
+   "notes_him": 0,
+   "punch_him": 0,
+   "sign_him": 14,
+   "unsent_him": 5,
+   "edit_him": 4
+  },
+  "extra": [
+   "edit_him",
+   "notes_him",
+   "sign_him",
+   "unsent_him"
+  ],
+  "winners": []
  }
 }

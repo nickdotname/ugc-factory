@@ -3503,6 +3503,335 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "da6a2687e2156b043b1ad24d0709af55cb1e08e28bb859f6c036db7d39512996",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "7338cf4e-e36e-48f9-a03d-94881171194f",
+      "hook": "hook_13.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the fastest rule is not the one that looks fastest\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #maze #pathfinding #coding",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.428,
+        "anchor_y": 0.262,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-857fdaa8-f33d-4df0-8bcc-71f233be0322",
+      "post_ids": {
+        "races_ig": "igo-857fdaa8-f33d-4df0-8bcc-71f233be0322"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "6b27cbc55b5bae082e1e1c003ce0f157db5f3cf09884f323059a9b4ac285ffcd",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "52058f34-ddfa-4304-a1ed-b9ed9685c357",
+      "hook": "hook_19.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you'll know who's losing by halfway\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #simulation",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.511,
+        "anchor_y": 0.587,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-2a04c6c1-691c-4080-a5ea-391dcf0e58a4",
+      "post_ids": {
+        "races_ig": "igo-2a04c6c1-691c-4080-a5ea-391dcf0e58a4"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "f8205242-cceb-4fe7-9f2e-82a394db19ed",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every algorithm gets exactly one cell per tick\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #simulation",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.419,
+        "anchor_y": 0.317,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-f63a36f3-d855-4474-96db-46edb2eb368a",
+      "post_ids": {
+        "races_ig": "igo-f63a36f3-d855-4474-96db-46edb2eb368a"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "e26456cada776f4d71f6c697672d7f0a232d65af5938b57dd4e915527376f5f5",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "53b0b98f-61ee-4739-9f7b-97310ccf4538",
+      "hook": "hook_16.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one step each per tick. the plan is the only difference\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #maze #programming",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.415,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-0e4c3668-b1ba-42b2-9923-ab2039e209a1",
+      "post_ids": {
+        "races_ig": "igo-0e4c3668-b1ba-42b2-9923-ab2039e209a1"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "b0eb2fcbbbb8827c05c2071bcf49574dbdaa6eb75090ac4db0163410365973f1",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "b8f82012-cdea-4e6a-be67-7250f8be9d90",
+      "hook": "hook_17.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same numbers, same steps, very different exits\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #simulation #programming",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.679,
+        "anchor_y": 0.605,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-a4bdbb48-7016-481d-8daa-68a46ffd5a7a",
+      "post_ids": {
+        "races_ig": "igo-a4bdbb48-7016-481d-8daa-68a46ffd5a7a"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "88e9d05637dcada464a6dbf686e1de8e3e6354b41c500f9f3a875d1e6993bc01",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "43bfbc84-4af1-4d26-975d-d36597e52c87",
+      "hook": "hook_18.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "same height, same moment, different ideas\n🎧 Won't Be the Same Again – @close__quarters #algorithms #machinelearning #coding #simulation #computerscience",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.548,
+        "anchor_y": 0.358,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-af685db9-b5e5-4da9-9cb8-dd92d52cbba3",
+      "post_ids": {
+        "races_ig": "igo-af685db9-b5e5-4da9-9cb8-dd92d52cbba3"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "00a33c87-5610-4faf-9c7b-6a7961200118",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "pick one before the first step\n🎧 Notta Problem – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.43,
+        "anchor_y": 0.393,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-22221313-f053-4611-a5a6-e16a4de28efe",
+      "post_ids": {
+        "races_ig": "igo-22221313-f053-4611-a5a6-e16a4de28efe"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "5b729c43aa10886906271dee4c9c6a7e420746d2eecfd2202c5514d032345754",
+      "timestamp": "2026-12-24T09:36:03.995503Z",
+      "item_id": "cd649641-b951-4925-b6bb-ff270dd7c12a",
+      "hook": "hook_15.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "they get the same number of steps. watch what they do with them\n🎧 Won't Be the Same Again – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.275,
+        "anchor_y": 0.581,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "b8a115bf0eccb1f976ee66b9b1c73d5215d6e1820a5f356c5a39501de34feb43",
+      "timestamp": "2026-12-24T11:33:58.317563Z",
+      "item_id": "0737f563-ec33-425b-915c-7416b9ef7262",
+      "hook": "hook_20.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a random turn is a plan too. a slow one\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.585,
+        "anchor_y": 0.548,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }

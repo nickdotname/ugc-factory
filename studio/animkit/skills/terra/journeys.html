@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Poppins';font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2) format('woff2')}
+*{margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#02040a}canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas><canvas id="o" width="1080" height="1920"></canvas>
+<script type="module">
+// earth.data.live's films that follow one thing (2026-12-24): studio/journeys_video.py, rise_video.py and pangea_video.py write the spec, journey_kit.js
+// is the camera, the light and the ground they share, spec.film names the film's own scenes. Any frame in any order. The picture and the words end on
+// one flat canvas (#o), which studio/animkit/skills/spots/shoot.mjs takes straight out of the page.
+const S = __SPEC__, { Kit } = await import(new URL('./data/journey_kit.js', location.href).href), K = await Kit(S), film = await (await import(new URL('./data/' + S.film, location.href).href)).default(K, S);
+window.shoot = async (i, q) => { film.draw(i); const b = await new Promise((r) => document.getElementById('o').toBlob(r, q ? 'image/png' : 'image/jpeg', .96)); await fetch('/shot/' + i, { method: 'POST', body: b }); };
+film.draw(0); window.__ready = true;
+</script></body></html>

@@ -63,15 +63,16 @@ def relief(hm, k=1.0, light=(-0.55, -0.65)):
 
 class Base:
     STYLE, SECS = '', (10, 16)
+    AFTER = 2                              # seconds on screen after the bar line the wait ends on
 
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.song_dir, self.seed, self.t0 = song_dir, seed, t0
         a = self.a = audio.load(self.slug, t0, min(t1, t0 + self.SECS[1] + 6))
         B = [(b, int(round(f))) for b, f in a['beats'] if 0 <= f < a['n']]
         lo, hi = self.SECS[0] * FPS, self.SECS[1] * FPS
-        ends = [f for b, f in B if b % 4 == 0 and lo <= f + 2 * FPS <= hi]            # the bar line the wait ends on; two seconds after it
+        ends = [f for b, f in B if b % 4 == 0 and lo <= f + self.AFTER * FPS <= hi]   # the bar line the wait ends on; AFTER seconds after it
         if not ends or len(B) < 12: print('not rendered: %.1f s has no bar line to land on (%s)' % (t1 - t0, self.slug)); sys.exit(3)
-        self.land = ends[-1]; self.n = min(a['n'], self.land + 2 * FPS + TAIL)
+        self.land = ends[-1]; self.n = min(a['n'], self.land + int(self.AFTER * FPS) + TAIL)
         if self.n - self.land < 30: print('not rendered: nothing after the bar line'); sys.exit(3)
         self.t1 = t0 + self.n / FPS
         self.B = [f for _, f in B if f < self.n]; self.bars = [f for b, f in B if b % 4 == 0 and f < self.n]

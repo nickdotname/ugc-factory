@@ -74,7 +74,7 @@ jobs:
       # story page, or retro.vibes.arcade's `listen` (studio/listen/render.py).
       - name: Install Blender (bpy)
         run: |
-          if grep -qE "style: (inside|lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper)" studio/nightly.yaml; then
+          if grep -qE "style: (inside|lowpoly|listen|nycfeel|postcard|familiar|arcadetake|paper|shadowplay|mirrorshape|afterglow)" studio/nightly.yaml; then
             pip install -q "bpy>=4.2,<5"
           else echo "no low-poly page tonight"; fi
 
@@ -83,7 +83,7 @@ jobs:
       - name: Install the animation kit
         continue-on-error: true
         run: |
-          if grep -qE "style: (townlaw|jump|drops|spots|songcity|held|insides|gags|slice|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
+          if grep -qE "style: (townlaw|jump|drops|journeys|rise|pangea|spots|songcity|held|insides|gags|slice|under|people|corner|claw|drain|math3d|arcade3d|nycroute|tripintro|memory|tubes|blox|onetake|lyricworld|mind|triptake|memorytake|spirit|holo|sinksort|mazerun|downhill|dominoes|bandtake|receipt|skit|onenight|boss|familiar)" studio/nightly.yaml; then
             bash studio/animkit/setup.sh && echo "HYPERFRAMES_BROWSER_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
           else echo "no animkit page tonight"; fi
 
@@ -157,7 +157,7 @@ jobs:
         id: separator
         continue-on-error: true
         run: |
-          if grep -qE "style: (breakdown|sides|clones|crowd|songcity|surround)" studio/nightly.yaml; then
+          if grep -qE "style: (breakdown|sides|clones|crowd|songcity|surround|accel|unhear)" studio/nightly.yaml; then
             python -m venv "$HOME/.sep"
             "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
             "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
@@ -210,7 +210,9 @@ jobs:
 
       # Never allowed to stop the videos being made: it reports what it could not read and carries on.
       - name: Read the numbers
-        run: python studio/learn.py || echo "::warning::the learning step failed and was skipped"
+        run: |
+          python studio/learn.py || echo "::warning::the learning step failed and was skipped"
+          python scripts/page_health.py --write || echo "::warning::docs/brain/HEALTH.md was not refreshed"
 
       - name: Render and add to the libraries
         env:
@@ -226,7 +228,8 @@ jobs:
           git config user.email "ugc-factory@users.noreply.github.com"
           # a stats file that is not valid JSON (conflict markers, 2026-12-23) stays out: the last good one is put back
           for f in studio/weights.json studio/clicks.json studio/experiments.json; do [ ! -f "$f" ] || python -c "import json,sys; json.load(open(sys.argv[1]))" "$f" || git checkout -q HEAD -- "$f" || rm -f "$f"; done
-          git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md studio/clicks.json studio/EXPERIMENTS.md studio/experiments.json 2>/dev/null || git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md
+          git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md studio/clicks.json studio/EXPERIMENTS.md studio/experiments.json docs/brain/HEALTH.md 2>/dev/null || git add campaigns/*/recipes.json studio/weights.json studio/LEARNED.md
+          git add campaigns/*/league.json 2>/dev/null || true      # the Vacuum League's table (studio/vacuumleague.py)
           # no early exit: a commit nightly.py made and could not push goes out here too
           git diff --cached --quiet || git commit -q -m "studio: new videos [skip ci]"
           # The stats files are rewritten whole each run, so on a clash this run's copy wins

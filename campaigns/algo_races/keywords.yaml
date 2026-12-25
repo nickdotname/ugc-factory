@@ -31,6 +31,15 @@ downhill:
 vacuum:
   - [robot vacuum, coverage algorithm, algorithms, computer science]
   - [robotics, algorithm race, simulation, coding]
+league:
+  - [robot vacuum, robot race, coverage algorithm, algorithms]
+  - [robotics, algorithm race, simulation, coding]
+mower:
+  - [lawn mower, lawn stripes, coverage algorithm, algorithms]
+  - [mowing, algorithm race, simulation, coding]
+plow:
+  - [snow plow, snow removal, coverage algorithm, algorithms]
+  - [snow plowing, algorithm race, simulation, coding]
 mazedash:
   - [maze solving algorithms, pathfinding, algorithms, computer science]
   - [algorithm race, maze, simulation, coding]

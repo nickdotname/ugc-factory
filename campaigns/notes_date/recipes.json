@@ -252,11 +252,16 @@
     "talk.2",
     "myth-of-sisyphus.2",
     "myth-of-sisyphus.3",
-    "myth-of-sisyphus.4"
+    "myth-of-sisyphus.4",
+    "notta-problem.1",
+    "notta-problem.2",
+    "notta-problem.3"
    ],
    "setup": [
     "talk.2#1",
-    "myth-of-sisyphus.2#1"
+    "myth-of-sisyphus.2#1",
+    "notta-problem.2#1",
+    "notta-problem.2#2"
    ],
    "kind": [
     "pov",
@@ -1157,6 +1162,162 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_notes_date_900245.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "notes_date",
+   "seed": 900245,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "his apartment, rated:",
+    "kind": "list",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d197",
+    "kind": "list",
+    "look": "mauve",
+    "ink": "white",
+    "face": "round",
+    "set": "card",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_punch_date_153177.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "punch_date",
+   "seed": 153177,
+   "window": [
+    138.259,
+    144.78
+   ],
+   "plan": {
+    "caption": "we've been texting for a week",
+    "kind": "statement",
+    "t0": 138.259,
+    "t1": 144.78,
+    "cue": 2.14,
+    "hit": 140.399,
+    "moment": "notta-problem.2",
+    "line": "oh, we've never even touched, and now my stomach's in my chest,",
+    "explicit": true,
+    "page": "date",
+    "trial": true
+   },
+   "knobs": {
+    "moment": "notta-problem.2",
+    "setup": "notta-problem.2#2",
+    "kind": "statement",
+    "look": "flamingo",
+    "ink": "white",
+    "face": "strong",
+    "set": "card",
+    "react": "punch",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.85,
+    "bass": 0.3,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_unsent_date_402308.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "unsent_date",
+   "seed": 402308,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "caption": "you left an earring here",
+    "page": "date",
+    "t0": 185.04748518518517,
+    "t1": 196.91415185185184,
+    "hit": 7.407
+   },
+   "knobs": {
+    "script": "date5",
+    "look": "flamingo",
+    "mode": "light",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_edit_date_441957.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "edit_date",
+   "seed": 441957,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "caption": "rules for seeing him",
+    "page": "date",
+    "t0": 78.3809,
+    "t1": 93.1809,
+    "hit": 11.111
+   },
+   "knobs": {
+    "script": "date2",
+    "look": "mauve",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink bright",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -1225,7 +1386,6 @@
     "d131",
     "d132",
     "d133",
-    "d134",
     "d135",
     "d136",
     "d137",
@@ -1336,12 +1496,13 @@
   },
   "punch_date": {
    "moment": [
-    "myth-of-sisyphus.2",
-    "myth-of-sisyphus.3",
-    "myth-of-sisyphus.4"
+    "notta-problem.1",
+    "notta-problem.2",
+    "notta-problem.3"
    ],
    "setup": [
-    "myth-of-sisyphus.2#1"
+    "notta-problem.2#1",
+    "notta-problem.2#2"
    ],
    "kind": [
     "pov",
@@ -1471,5 +1632,26 @@
     "dark": 1.0
    }
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "notes_date": null,
+   "punch_date": null,
+   "unsent_date": null,
+   "edit_date": null
+  },
+  "subjects": {
+   "notes_date": 0,
+   "punch_date": 0,
+   "unsent_date": 5,
+   "edit_date": 4
+  },
+  "extra": [
+   "edit_date",
+   "notes_date",
+   "unsent_date"
+  ],
+  "winners": []
  }
 }

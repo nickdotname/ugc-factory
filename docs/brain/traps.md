@@ -4,6 +4,7 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
 
 ## Meta / Instagram accounts
 
+- 2026-12-24, the show, two faults in one file that looked finished. (1) **It had no ending:** the band's line comes at 23.8 s of the song but at 30.8 s of the episode, so the music had to start 7 s before the song does; ffmpeg took the negative `-ss` silently, the singing was 7 s off its lyrics and `-shortest` cut the picture to the short sound. `lead_in()` in studio/show_video.py fills those seconds on the beat, and the finished file's frames are counted. (2) **Three torn frames** (black at the bottom) from HyperFrames, exit 0, at the same place on the runner every time and not in another cut on another machine: a stretch that `faults()` finds is drawn again in halves.
 - **An account must be Creator (professional) and linked to a Facebook Page before the API can see it.** Signing up
   isn't enough. `business_discovery` finds any professional account (handy for its id); `me/accounts` only shows
   Pages the app was granted.
@@ -565,3 +566,4 @@ When you index a grid by frames, use the real hop: 5 ms at 22,050 Hz is 110.25 s
 - **`timeout` round a renderer that starts Chrome** (2026-12-23) stops Python only; Chrome and npx go on and hold the job until its own limit. Give the job a short `timeout-minutes` instead.
 - 2026-12-23 · **A three.js film came out black under its captions**, sound and length right: `samples` on EffectComposer's own render targets; the picture is thrown away after it is resolved and GTAOPass blends over nothing. Draw into a multisampled target of your own and copy it in. shoot.mjs now refuses a blank picture. [[direct-capture]]
 - 2026-12-23 · **A script that does `git add -A` in a worktree whose branch was merged elsewhere commits the old tree** and undoes hundreds of files. Stage your own files by name, and look at `git diff --stat origin/main...HEAD` before every push.
+- **three.js `ShaderPass` copies its uniforms, and a render target's texture cannot be copied: it becomes null and the picture is black, with no error** (2026-12-24, journey_kit.js). Set such textures on `pass.uniforms` after making the pass.

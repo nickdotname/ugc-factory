@@ -20,20 +20,30 @@ def face_ink(f, k=1., what=None):
     """The lines of the face as a mask, thick in the middle, from the landmarks: brows, eyes, nose, mouth."""
     h, w = f.a.shape; m = np.zeros((h * 1, w * 1), np.uint8)
     if f.face is None: return m.astype(np.float32)
-    F = f.face; u = f.hr / 45. * k
+    F = f.face; u = f.hr / 45. * k; dark = getattr(f, 'shades', False)
     for n, ix in LINES.items():
-        if what and n not in what: continue
+        if (what and n not in what) or (dark and n[:3] in ('lid', 'low', 'bro')): continue
         W_ = FACE_W[n] * u
         if W_ <= 0: continue
         p = smooth_line(line_of(F, ix)); t = np.linspace(0, 1, len(p)); th = W_ * (.45 + .55 * np.sin(math.pi * t) ** .6)
         for a, b, z in zip(p, p[1:], th): cv2.line(m, tuple(int(v * 16) for v in a), tuple(int(v * 16) for v in b), 255, max(1, int(round(z * 2.0))), cv2.LINE_AA, 4)
     for up, lo in (('lid_l', 'low_l'), ('lid_r', 'low_r')):                    # the irises, only as open as the eye is
-        if what and 'iris' not in what: continue
+        if (what and 'iris' not in what) or dark: continue
         a, b = F[LINES[up]], F[LINES[lo]]; c = (a.mean(0) + b.mean(0)) / 2; op = np.linalg.norm(a[4] - b[4]); wd = np.linalg.norm(a[0] - a[-1])
         if op > .13 * wd: e = np.zeros_like(m); cv2.fillPoly(e, [np.vstack([a, b[::-1]]).astype(np.int32)], 255); i = np.zeros_like(m); cv2.circle(i, tuple(int(v * 16) for v in c), int(wd * .2 * 16), 255, -1, cv2.LINE_AA, 4); m = np.maximum(m, np.minimum(e, i))
     if not what or 'mouth' in what:                                               # an open mouth is dark inside, a closed one is one thin line
         o = np.zeros_like(m); cv2.fillPoly(o, [np.vstack([F[LINES['mouth']], F[LINES['mouth2']][::-1]]).astype(np.int32)], 215, cv2.LINE_AA); m = np.maximum(m, o)
-    return m.astype(np.float32) / 255 * f.a
+    m = m.astype(np.float32) / 255 * f.a; z = lenses(f); return m if z is None else np.maximum(m, z[0] * (1 - .8 * z[1]))
+
+
+def lenses(f):
+    """The sunglasses he has on: two round dark lenses and the bridge, where his eyes are. (mask, a glint)"""
+    h, w = f.a.shape; m = np.zeros((h, w), np.uint8); g = np.zeros((h, w), np.uint8)
+    if f.face is None or not getattr(f, 'shades', False): return None
+    F = f.face; c = [(F[33] + F[133]) / 2, (F[362] + F[263]) / 2]; ax = F[263] - F[33]; L = np.linalg.norm(ax) + 1e-6; ang = math.degrees(math.atan2(ax[1], ax[0])); hh = np.linalg.norm(F[10] - F[152]); q = lambda v: tuple(int(x * 16) for x in v); dn = np.array([-ax[1], ax[0]]) / L * hh * .02
+    for e, (i, o) in zip(c, ((133, 33), (362, 263))):
+        wd = np.linalg.norm(F[i] - F[o]); cv2.ellipse(m, q(e + dn), q((max(wd * .84, hh * .06), hh * .115)), ang, 0, 360, 255, -1, cv2.LINE_AA, 4); cv2.ellipse(g, q(e + dn - ax / L * wd * .25 - dn * 2), q((max(wd * .22, 2), hh * .022)), ang - 25, 0, 360, 255, -1, cv2.LINE_AA, 4)
+    cv2.line(m, q(c[0]), q(c[1]), 255, max(2, int(hh * .022)), cv2.LINE_AA, 4); return m.astype(np.float32) / 255 * f.a, g.astype(np.float32) / 255 * f.a
 
 
 def dress(f, wear):
@@ -43,6 +53,8 @@ def dress(f, wear):
         t = blur((f.kind == z).astype(np.float32), 1.6); q = f.kind == z
         if q.sum() < 80: continue
         l = im.mean(-1); g = np.clip(l / max(.05, float(np.median(l[q]))), 0, 2.4)[..., None]; g = g ** .75; new = np.clip(np.array(c, np.float32) * (.25 + .75 * g), 0, 1); im = im * (1 - k * t[..., None]) + new * k * t[..., None]
+    z = lenses(f)
+    if z is not None: im = im * (1 - .93 * z[0][..., None]) + np.array([.10, .07, .10]) * .93 * z[0][..., None]; im = im * (1 - .5 * z[1][..., None]) + np.array([.85, .70, .62]) * .5 * z[1][..., None]
     f.img = im.astype(np.float32); return f
 
 
@@ -82,7 +94,7 @@ def flow(f, P, turn=0.):
 
 
 # ---------------------------------------------------------------- thick oil paint
-def oil(f, sat=1.45, warm=(1.06, 1., .93), light=(-.55, -.75, .55), big=1., field=None):
+def oil(f, sat=1.45, warm=(1.06, 1., .93), light=(-.55, -.75, .55), big=1., field=None, tight=False):
     h, w = f.a.shape; src = filled(f); soft = blur(src, 5); fine = blur(src, 1.4); rgb = np.ascontiguousarray(blur(src, 9) * .8).astype(np.float32); H = np.zeros((h, w), np.float32); cov = np.zeros((h, w), np.float32); reg = np.where(f.a > .5, f.kind, 0).astype(np.int32)
     if len(f.M) > 1: ov = oval(f); reg = np.where((ov > 0) & (reg == SKIN), 20, reg).astype(np.int32)
     face = len(f.M) > 1; seq = [(24, None, 46, 15, soft, 0), (15, 9 if face else None, 27, 8.5, soft, 1)] + ([(11, 5.6, 17, 4.6, fine, 2)] if face else [(13, None, 24, 6, fine, 2)])
@@ -90,10 +102,11 @@ def oil(f, sat=1.45, warm=(1.06, 1., .93), light=(-.55, -.75, .55), big=1., fiel
         P = f.points(gap * big, fn, salt)
         if salt == 2:
             det = np.abs(blur(src.mean(-1), 2) - blur(src.mean(-1), 9)); P = P[(look(f, P[:, 0], P[:, 1], det) > .018) | (look(f, P[:, 0], P[:, 1], f.fine) > .5)]
+        if tight: P = P[look(f, P[:, 0], P[:, 1], reg) > 0]
         if not len(P): continue
         r = P[:, 4:8]; c = look(f, P[:, 0], P[:, 1], im); c = rich(c, sat) * warm; c = c * (1 + .22 * (r[:, 2:3] - .5)) + (r[:, [0, 1, 3]] - .5) * .055; g = c.mean(-1, keepdims=True); c = np.clip((c - .42) * 1.16 + .44, .015, 1); c[:, 2] += .05 * (g[:, 0] < .25); c[:, 0] += .03 * (g[:, 0] > .6)
         a = (flow(f, P) if field is None else look(f, P[:, 0], P[:, 1], field)) + (r[:, 0] - .5) * (.5 if salt else .8); q = P[:, 3] * big * (1.25 if face else 1); fc = look(f, P[:, 0], P[:, 1], f.fine)
-        S = np.column_stack([P[:, 0], P[:, 1], a, hl * q * (.8 + .4 * r[:, 3]), hw * q * (.8 + .4 * r[:, 1]), r[:, 2], (r[:, 1] - .5) * .5 * (1 - .7 * fc)]).astype(np.float32); o = np.argsort(r[:, 3]); strokes(rgb, H, cov, S[o], c[o].astype(np.float32), reg, np.where((fc[o] > .4) | np.isin(look(f, P[o, 0], P[o, 1], reg), [SKIN, 20]), look(f, P[o, 0], P[o, 1], reg), -1).astype(np.int32), 0)
+        S = np.column_stack([P[:, 0], P[:, 1], a, hl * q * (.8 + .4 * r[:, 3]), hw * q * (.8 + .4 * r[:, 1]), r[:, 2], (r[:, 1] - .5) * .5 * (1 - .7 * fc)]).astype(np.float32); o = np.argsort(r[:, 3]); strokes(rgb, H, cov, S[o], c[o].astype(np.float32), reg, np.where((fc[o] > .4) | np.isin(look(f, P[o, 0], P[o, 1], reg), [SKIN, 20]), look(f, P[o, 0], P[o, 1], reg), look(f, P[o, 0], P[o, 1], (reg > 0).astype(np.int32) * reg) if tight else -1).astype(np.int32), 0)
     if face: fine_ = np.maximum(f.fine, blur(oval(f, 1.12), 7)); k = (.5 * fine_)[..., None]; q = np.clip((rich(blur(src, 1.1), 1.25) - .42) * 1.12 + .44, 0, 1) * warm; rgb = rgb * (1 - k) + q * k; H *= 1 - .5 * fine_; ink = face_ink(f, .62) * .35; rgb = rgb * (1 - ink[..., None]) + np.array([.16, .07, .08]) * ink[..., None]
     d, s = lamp(blur(H, .7), light, 1.15); k = .52 + .75 * d; out = rgb * k[..., None] + .34 * (s ** 26)[..., None] * [1, .96, .86]
     A = np.clip(np.maximum(cov * ss(.0, .06, blur(f.a, 5)) * (blur(f.a, 5) > .2), f.a * .98), 0, 1); return np.clip(out, 0, 1), blur(A.astype(np.float32), .8)
@@ -108,14 +121,16 @@ def floss(c, k=.55):
 def thread(f, sat=1.4, light=(-.6, -.6, .5), k=.45, gap=(8.5, 5.2), field=None, long=1.):
     h, w = f.a.shape; src = filled(f, 4); soft = blur(src, 1.8); rgb = np.ascontiguousarray(blur(src, 8) * .5).astype(np.float32); H = np.zeros((h, w), np.float32); cov = np.zeros((h, w), np.float32); reg = np.where(f.a > .5, f.kind, 0).astype(np.int32); face = len(f.M) > 1
     for salt in ((2, 0, 1) if face else (0, 1)):
-        P = f.carpet(gap[0]) if salt == 2 else f.points(gap[0] * (1.15 if salt == 0 else 1), gap[1] if face else None, salt); r = P[:, 4:8]; kd = look(f, P[:, 0], P[:, 1], reg); c = floss(rich(look(f, P[:, 0], P[:, 1], soft), sat, 1.08), k) * (.90 + .2 * r[:, 2:3])
+        P = f.carpet(gap[0]) if salt == 2 else f.points(gap[0] * (1.15 if salt == 0 else 1), gap[1] if face else None, salt)
+        if not face: P = P[look(f, P[:, 0], P[:, 1], reg) > 0]                        # a letter's stitches stay on the letter
+        r = P[:, 4:8]; kd = look(f, P[:, 0], P[:, 1], reg); c = floss(rich(look(f, P[:, 0], P[:, 1], soft), sat, 1.08), k) * (.90 + .2 * r[:, 2:3])
         tilt = np.select([kd == HAIR, kd == TOP, kd == JACKET, kd == LEGS, kd == SKIN], [.5, 1.05, .75, .35, 1.25], .6) if face else 0; base = P[:, 2] + tilt if field is None else look(f, P[:, 0], P[:, 1], field); a = np.where(kd == HAIR, flow(f, P) + np.sin(P[:, 0] * .05) * .5, base) if face else base; a = a + (r[:, 0] - .5) * .22; fc = look(f, P[:, 0], P[:, 1], f.fine)
         S = np.column_stack([P[:, 0], P[:, 1], a, np.where(fc > .5, 7.5, 17 * long) * (.8 + .5 * r[:, 3]), np.where(fc > .5, 2.0, 3.0), r[:, 2], np.zeros(len(P))]).astype(np.float32); o = np.argsort(r[:, 1]); strokes(rgb, H, cov, S[o], c[o].astype(np.float32), reg, kd[o].astype(np.int32), 1)
     if face:                                                                     # the face's lines and the seams in dark thread
         L = []; u = f.hr / 45.
         if f.face is not None:
             for n, ix in LINES.items():
-                if FACE_W[n] < .25: continue
+                if FACE_W[n] < .25 or (getattr(f, 'shades', False) and n[:3] in ('lid', 'low', 'bro')): continue
                 p = smooth_line(line_of(f.face, ix), 5); L += [(*((a + b) / 2), math.atan2(*(b - a)[::-1]), np.linalg.norm(b - a) * .5 + 2.2, 2.3 * u ** .5 * (.35 + .65 * FACE_W[n]), i * .37 % 1, 0) for i, (a, b) in enumerate(zip(p, p[1:]))]
         if L: L = np.array(L, np.float32); strokes(rgb, H, cov, L, np.tile(np.array([[.17, .09, .10]], np.float32), (len(L), 1)), reg, np.full(len(L), -1, np.int32), 1)
         i = face_ink(f, .8, ['iris', 'mouth']); rgb = rgb * (1 - i[..., None]) + np.array([.12, .07, .08]) * i[..., None]

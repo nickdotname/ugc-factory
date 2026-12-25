@@ -4008,6 +4008,218 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s07-s09_stare_931413.mp4",
+   "song": "prologue",
+   "section": "s07-s09",
+   "style": "stare",
+   "seed": 931413,
+   "window": [
+    148.5,
+    209.24
+   ],
+   "plan": {
+    "t0": 148.5,
+    "t1": 209.2,
+    "switch": 51.7
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "parrot",
+    "length": "long",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.66,
+    "bass": 0.57,
+    "other": 0.29
+   },
+   "lyrics_proven": true,
+   "clip": "hook_32.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01-s03_stare_892500.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01-s03",
+   "style": "stare",
+   "seed": 892500,
+   "window": [
+    0.36,
+    52.98
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 13.493,
+    "switch": 8.63
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "lighthouse",
+    "length": "short",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.38,
+    "bass": 0.69,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "prologue",
+   "file": "prologue_s03_hue_297507.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "hue",
+   "seed": 297507,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "confetti",
+    "set": "gm_grey",
+    "page": "light",
+    "flip": "true",
+    "stripe": "12",
+    "voice": "off",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_hue_3564.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "hue",
+   "seed": 3564,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "munker",
+    "set": "rb_violet",
+    "page": "dark",
+    "flip": "false",
+    "stripe": "12",
+    "shape": "square",
+    "grid": "two",
+    "voice": "off",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_34.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_measure_402016.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "measure",
+   "seed": 402016,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "grey",
+    "palette": "chalk",
+    "flip": "false",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-24",
+   "creative": "suspended",
+   "file": "suspended_s03_measure_719576.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "measure",
+   "seed": 719576,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mullerlyer",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
@@ -4159,9 +4371,14 @@
     "munker"
    ],
    "set": [
-    "cobalt",
-    "crimson",
-    "emerald"
+    "gm_white",
+    "ob_yellow",
+    "om_teal",
+    "rb_violet",
+    "rc_pink",
+    "rg_gold",
+    "yb_green",
+    "yb_red"
    ],
    "page": [
     "dark",
@@ -4245,5 +4462,24 @@
     "off"
    ]
   }
+ },
+ "variety": {
+  "date": "2026-12-24",
+  "allowed": {
+   "stare": 10,
+   "hue": 3,
+   "measure": 7
+  },
+  "subjects": {
+   "stare": 10,
+   "hue": 3,
+   "measure": 7
+  },
+  "extra": [
+   "hue",
+   "measure",
+   "stare"
+  ],
+  "winners": []
  }
 }
