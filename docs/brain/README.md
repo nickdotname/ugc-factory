@@ -26,6 +26,7 @@ Playbooks (step by step):
 - [[add-song]]: a new song (with or without vocals)
 - [[new-format]]: a new video style
 - [[dialogue-film]]: a verse acted as the dialogue of a small film (@what.if.town): the next film is a script file
+- [[song-story]]: a film the song leads: one spoken line, then only the song (@what.if.town, `led: song`)
 - [[health-check]]: is everything posting? what to look at, in order
 - [[add-youtube-channel]]: a YouTube channel posting Shorts through the direct publisher
 - [[spotify-canvas]]: Spotify Canvas loops for the 15 tracks (the workflow, then the upload steps)
