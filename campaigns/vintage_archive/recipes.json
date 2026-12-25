@@ -129,7 +129,8 @@
     "ring",
     "nap",
     "switch",
-    "late"
+    "late",
+    "stuck"
    ],
    "palette": [
     "duo",
@@ -2066,6 +2067,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_crowd_152557.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "crowd",
+   "seed": 152557,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "t0": 109.923,
+    "t1": 130.494,
+    "game": "down",
+    "joke": "ring",
+    "trial": true
+   },
+   "knobs": {
+    "game": "down",
+    "joke": "ring",
+    "palette": "lagoon",
+    "venue": "hills",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -2138,8 +2176,8 @@
     "down"
    ],
    "joke": [
+    "stuck",
     "late",
-    "nap",
     "ring"
    ],
    "palette": [
@@ -2235,29 +2273,33 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "years": null,
    "feel": 4,
    "bassspot": 3,
-   "crowd": null,
-   "surround": null,
-   "spots": null
+   "crowd": 3,
+   "surround": 3,
+   "accel": null,
+   "unhear": null,
+   "spots": 3
   },
   "subjects": {
    "years": 0,
    "feel": 4,
    "bassspot": 3,
    "crowd": 4,
-   "surround": 0,
-   "spots": 0
+   "surround": 3,
+   "accel": 0,
+   "unhear": 0,
+   "spots": 2
   },
   "extra": [
-   "bassspot",
+   "accel",
    "crowd",
-   "feel",
    "spots",
-   "surround"
+   "surround",
+   "unhear"
   ],
   "winners": []
  }
