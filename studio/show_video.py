@@ -111,8 +111,26 @@ def stretch(sp, f0, f1, tmp, again=2):
         os.remove(raw); why = faults(out, f1 - f0)
     print('frames %d-%d: %s' % (f0, f1, why or 'whole'), flush=True)
     if not why: return out
+    if not again and mend(out): print('frames %d-%d: the torn pose is held over' % (f0, f1), flush=True); return out
     if not again: sys.exit('frames %d-%d could not be drawn whole' % (f0, f1))
     m = (f0 + f1) // 2; return join([stretch(sp, f0, m, tmp, again - 1), stretch(sp, m, f1, tmp, again - 1)], out)
+
+
+def torn(path):
+    """The numbers of the frames that are black at the bottom, and how many frames there are. The darkest set is #0d0e12."""
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'crop=iw:16:0:ih-16,scale=32:1:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True)
+    low = np.frombuffer(r.stdout, 'uint8').reshape(-1, 32).max(1); return np.nonzero(low < 6)[0].tolist(), len(low)
+
+
+def mend(path):
+    """The runner tears the same pose at every try (day 3: frames 1715-1717, day 4: 1296-1297). When that is all that is wrong, the pose
+    beside it is held for those frames, a tenth of a second at most, which clay that moves in steps does not show."""
+    bad, n = torn(path)
+    if not bad or len(bad) > 3 or bad[-1] - bad[0] != len(bad) - 1: return False
+    keep = bad[0] - 1 if bad[0] else bad[-1] + 1; tmp = path + '.m.mp4'
+    if keep >= n: return False
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-filter_complex', '[0:v]split[a][b];[a][b]freezeframes=first=%d:last=%d:replace=%d' % (bad[0], bad[-1], keep), '-c:v', 'libx264', '-crf', '14', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-r', '30', tmp], check=True)
+    os.replace(tmp, path); return torn(path) == ([], n)
 
 
 def join(ps, out):
@@ -134,9 +152,7 @@ def lead_in(song_dir, song0, dur, tmp, beats):
 
 def faults(path, want):
     """What is wrong with a drawn part, or ''. The darkest set is #0d0e12, so a bottom edge of pure black is a torn frame."""
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf', 'crop=iw:16:0:ih-16,scale=32:1:flags=area,format=gray', '-f', 'rawvideo', '-'], capture_output=True, check=True)
-    low = np.frombuffer(r.stdout, 'uint8').reshape(-1, 32).max(1); torn = np.nonzero(low < 6)[0]
-    return '%d of %d frames' % (len(low), want) if len(low) != want else 'torn frames %s' % torn[:8].tolist() if len(torn) else ''
+    bad, n = torn(path); return '%d of %d frames' % (n, want) if n != want else 'torn frames %s' % bad[:8] if bad else ''
 
 
 def main():
