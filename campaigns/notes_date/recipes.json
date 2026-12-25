@@ -201,7 +201,47 @@
     "d197",
     "d198",
     "d199",
-    "d200"
+    "d200",
+    "d201",
+    "d202",
+    "d203",
+    "d204",
+    "d205",
+    "d206",
+    "d207",
+    "d208",
+    "d209",
+    "d210",
+    "d211",
+    "d212",
+    "d213",
+    "d214",
+    "d215",
+    "d216",
+    "d217",
+    "d218",
+    "d219",
+    "d220",
+    "d221",
+    "d222",
+    "d223",
+    "d224",
+    "d225",
+    "d226",
+    "d227",
+    "d228",
+    "d229",
+    "d230",
+    "d231",
+    "d232",
+    "d233",
+    "d234",
+    "d235",
+    "d236",
+    "d237",
+    "d238",
+    "d239",
+    "d240"
    ],
    "look": [
     "dusk",
@@ -210,7 +250,8 @@
     "sunset",
     "ember",
     "flamingo",
-    "mauve"
+    "mauve",
+    "fuchsia"
    ],
    "ink": [
     "black",
@@ -218,7 +259,8 @@
    ],
    "face": [
     "round",
-    "strong"
+    "strong",
+    "plain"
    ],
    "kind": [
     "song",
@@ -245,6 +287,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_date": {
@@ -1318,140 +1363,129 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_notes_date_818718.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "notes_date",
+   "seed": 818718,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "caption": "nobody tell them",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d206",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s02_notes_date_959200.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "notes_date",
+   "seed": 959200,
+   "window": [
+    32.99,
+    40.68
+   ],
+   "plan": {
+    "caption": "so chill",
+    "kind": "two-beat",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d207",
+    "kind": "two-beat",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.8,
+    "bass": 0.43,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
   "notes_date": {
    "line": [
-    "d028",
-    "d066",
-    "d071",
-    "d072",
-    "d073",
-    "d074",
-    "d075",
-    "d076",
-    "d078",
-    "d079",
-    "d080",
-    "d081",
-    "d082",
-    "d083",
-    "d084",
-    "d085",
-    "d086",
-    "d087",
-    "d088",
-    "d089",
-    "d090",
-    "d091",
-    "d092",
-    "d093",
-    "d094",
-    "d095",
-    "d096",
-    "d097",
-    "d098",
-    "d099",
-    "d100",
-    "d101",
-    "d102",
-    "d103",
-    "d104",
-    "d105",
-    "d106",
-    "d107",
-    "d108",
-    "d109",
-    "d110",
-    "d111",
-    "d113",
-    "d114",
-    "d115",
-    "d116",
-    "d117",
-    "d118",
-    "d119",
-    "d120",
-    "d121",
-    "d122",
-    "d123",
-    "d124",
-    "d125",
-    "d126",
-    "d127",
-    "d128",
-    "d129",
-    "d130",
-    "d131",
-    "d132",
-    "d133",
-    "d135",
-    "d136",
-    "d137",
-    "d138",
-    "d139",
-    "d140",
-    "d141",
-    "d142",
-    "d143",
-    "d144",
-    "d145",
-    "d146",
-    "d147",
-    "d148",
-    "d149",
-    "d150",
-    "d151",
-    "d152",
-    "d153",
-    "d154",
-    "d155",
-    "d156",
-    "d157",
-    "d158",
-    "d159",
-    "d160",
-    "d161",
-    "d162",
-    "d163",
-    "d164",
-    "d165",
-    "d166",
-    "d167",
-    "d168",
-    "d169",
-    "d170",
-    "d171",
-    "d172",
-    "d173",
-    "d174",
-    "d175",
-    "d176",
-    "d177",
-    "d178",
-    "d179",
-    "d180",
-    "d181",
-    "d182",
-    "d183",
-    "d184",
-    "d185",
-    "d186",
-    "d187",
-    "d188",
-    "d189",
-    "d190",
-    "d191",
-    "d192",
-    "d193",
-    "d194",
-    "d195",
-    "d196",
-    "d197",
-    "d198",
-    "d199",
-    "d200"
+    "d201",
+    "d202",
+    "d203",
+    "d204",
+    "d205",
+    "d206",
+    "d207",
+    "d208",
+    "d209",
+    "d210",
+    "d211",
+    "d212",
+    "d213",
+    "d214",
+    "d215",
+    "d216",
+    "d217",
+    "d218",
+    "d219",
+    "d220",
+    "d221",
+    "d222",
+    "d223",
+    "d224",
+    "d225",
+    "d226",
+    "d227",
+    "d228",
+    "d229",
+    "d230",
+    "d231",
+    "d232",
+    "d233",
+    "d234",
+    "d235",
+    "d236",
+    "d237",
+    "d238",
+    "d239",
+    "d240"
    ],
    "kind": [
     "song",
@@ -1461,18 +1495,14 @@
     "two-beat"
    ],
    "look": [
-    "ember",
-    "flamingo",
-    "mauve",
-    "sunset"
+    "fuchsia"
    ],
    "ink": [
     "black",
     "white"
    ],
    "face": [
-    "round",
-    "strong"
+    "plain"
    ],
    "set": [
     "card",
@@ -1492,6 +1522,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_date": {
@@ -1572,23 +1605,19 @@
  "odds": {
   "notes_date": {
    "look": {
-    "ember": 2.0,
-    "flamingo": 2.0,
-    "mauve": 2.0,
-    "sunset": 3.0
+    "fuchsia": 1.0
    },
    "ink": {
     "black": 1.0,
-    "white": 3.0
+    "white": 2.0
    },
    "face": {
-    "round": 2.0,
-    "strong": 2.0
+    "plain": 1.0
    },
    "set": {
-    "card": 2.0,
+    "card": 1.0,
     "poster": 0.0,
-    "block": 1.0
+    "block": 0.0
    },
    "paper": {
     "white": 3.0,
@@ -1634,23 +1663,23 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "notes_date": null,
    "punch_date": null,
+   "sign_date": null,
    "unsent_date": null,
    "edit_date": null
   },
   "subjects": {
    "notes_date": 0,
    "punch_date": 0,
+   "sign_date": 0,
    "unsent_date": 5,
    "edit_date": 4
   },
   "extra": [
-   "edit_date",
-   "notes_date",
-   "unsent_date"
+   "notes_date"
   ],
   "winners": []
  }
