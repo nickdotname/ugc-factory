@@ -27,3 +27,38 @@ def test_a_known_channel_is_saved_and_a_stranger_is_dropped(monkeypatch):
     assert saved == {}
     cp.save_youtube(dict(item, channel_id=CHANNELS[0]['id']))
     assert saved == {'YT_CLIENT_ID': 'i', 'YT_CLIENT_SECRET': 's', CHANNELS[0]['secret']: 't'}
+
+
+def _fake_cloudflare(monkeypatch, drop_policy=False):
+    import cloudflare_setup as cf
+    app = dict(id='A', aud='x', domain=cf.DASHBOARD, session_duration='24h', name='dashboard', type='self_hosted',
+               policies=[dict(id='P', precedence=1, name='two people', decision='allow', include=[{'email': {'email': 'a'}}])])
+    calls = []
+
+    def call(method, path, body=None, kind='application/json'):
+        calls.append((method, path, body))
+        if path == '/accounts': return [dict(id='acc')]
+        if path.endswith('/workers/scripts'): return [dict(id=cf.WORKER)]
+        if path.endswith('/access/apps'): return [app]
+        if path.endswith('/access/apps/A'):
+            if method == 'PUT':
+                sent = json.loads(body); app.update(session_duration=sent['session_duration'])
+                assert sent['policies'] == [{'id': 'P', 'precedence': 1}] and 'aud' not in sent
+                if drop_policy: app['policies'] = []
+            return json.loads(json.dumps(app))
+        return None
+    monkeypatch.setattr(cf, 'call', call)
+    monkeypatch.setenv('CLOUDFLARE_API_TOKEN', 't'); monkeypatch.setenv('YT_CLIENT_SECRET', 'hush')
+    return cf, app, calls
+
+
+def test_the_cloudflare_job_deploys_and_lengthens_the_sign_in(monkeypatch, capsys):
+    cf, app, calls = _fake_cloudflare(monkeypatch)
+    assert cf.main() == 0 and app['session_duration'] == cf.MONTH
+    assert any(p.endswith('/content') and b'connect/yt' in b for _, p, b in calls if b)
+    assert 'hush' not in capsys.readouterr().out
+
+
+def test_a_lost_sign_in_rule_fails_the_job(monkeypatch):
+    cf, _, _ = _fake_cloudflare(monkeypatch, drop_policy=True)
+    assert cf.main() == 1

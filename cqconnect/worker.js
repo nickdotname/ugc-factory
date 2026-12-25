@@ -13,10 +13,10 @@
 //
 // YouTube works the same way (added 2026-12-25): /connect/yt lists the channels of cqconnect/youtube.json with a
 // button each; Google's consent page asks which channel; the refresh token is sealed for GitHub exactly as above,
-// with the client id and secret beside it, so those are pasted once (here) and nowhere else.
+// with the client id and secret beside it. .github/workflows/cloudflare.yml deploys this file and sets that secret.
 //
 // Bindings: KV namespace CONNECT_KV. Secrets: META_APP_SECRET (the app's secret, Settings > Basic),
-// YT_CLIENT_ID and YT_CLIENT_SECRET (Google Cloud project "Close Quarters", OAuth client of type Web application,
+// YT_CLIENT_SECRET (Google Cloud project "Close Quarters", OAuth client of type Web application,
 // redirect URI https://connect.closequarters.vip/connect/yt/callback).
 // Nothing secret lives in this file; the repo is public.
 
@@ -86,6 +86,8 @@ async function hold(payload, env) {
   await env.CONNECT_KV.put('item:' + crypto.randomUUID(), JSON.stringify({ ...sealed, proofHash }), { expirationTtl: HOLD_SECONDS });
 }
 
+// Google's name for the app: public, it is in every sign-in link.
+const YT_CLIENT_ID = '825180767024-4uh032uho7f26oeu2obcl336slgiphiq.apps.googleusercontent.com';
 const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
 
 async function ytChannels() {
@@ -94,7 +96,7 @@ async function ytChannels() {
 }
 
 function ytLogin(env, origin, id) {
-  const q = new URLSearchParams({ client_id: env.YT_CLIENT_ID, redirect_uri: `${origin}/connect/yt/callback`,
+  const q = new URLSearchParams({ client_id: YT_CLIENT_ID, redirect_uri: `${origin}/connect/yt/callback`,
     response_type: 'code', scope: YT_SCOPES, access_type: 'offline', prompt: 'select_account consent', state: id });
   return 'https://accounts.google.com/o/oauth2/v2/auth?' + q;
 }
@@ -105,7 +107,7 @@ async function ytCallback(url, env) {
   const want = known.find((c) => c.id === url.searchParams.get('state'));
   if (!want) return page('Not connected', '<p>Open the list again and tap a channel there.</p>', 400);
   const ex = await getJSON('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({
-    code: url.searchParams.get('code') || '', client_id: env.YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET,
+    code: url.searchParams.get('code') || '', client_id: YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET,
     redirect_uri: `${url.origin}/connect/yt/callback`, grant_type: 'authorization_code' }) });
   if (!ex.ok || !ex.body.refresh_token) {
     return page('Not connected', `<p>Google gave no lasting permission (${esc(ex.body.error || ex.status)}). Tap the channel again.</p>`, 400);
@@ -122,7 +124,7 @@ async function ytCallback(url, env) {
       + `Nothing was kept.</p><p><a class="b" href="/connect/yt">Back to the list</a></p>`, 400);
   }
   await hold({ kind: 'youtube', token: ex.body.refresh_token, channel_id: got.id, title: got.snippet?.title || '',
-    client_id: env.YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET }, env);
+    client_id: YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET }, env);
   await env.CONNECT_KV.put('ytdone:' + got.id, '1');
   return page('Connected \u2713', `<p><b>${esc(want.name)}</b> is connected.</p><p><a class="b" href="/connect/yt">Next channel</a></p>`);
 }
@@ -163,7 +165,7 @@ export default {
     }
 
     if (path === '/connect/yt') {
-      if (!env.YT_CLIENT_ID || !env.YT_CLIENT_SECRET) return page('Not ready yet', '<p>The Google login key is not set.</p>', 503);
+      if (!env.YT_CLIENT_SECRET) return page('Not ready yet', '<p>The Google login key is not set.</p>', 503);
       const rows = await Promise.all((await ytChannels()).map(async (c) => {
         const done = await env.CONNECT_KV.get('ytdone:' + c.id);
         return `<p>${done ? '\u2713 ' + esc(c.name) + ` <a href="${esc(ytLogin(env, url.origin, c.id))}">again</a>`

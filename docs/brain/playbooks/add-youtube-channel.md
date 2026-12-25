@@ -46,8 +46,9 @@ Read this before the first channel; several steps take days and the quota number
    both boxes, Continue. A wrong pick is refused and nothing is kept.
 3. The `connect` job (every 15 minutes) saves the token, and the client id and secret, as GitHub secrets.
 
-The worker `cq-connect` needs `YT_CLIENT_ID` and `YT_CLIENT_SECRET` (Cloudflare → Settings → Variables and Secrets, as
-secrets, pasted by the operator). The OAuth client is type **Web application**, redirect
+The worker `cq-connect` needs the secret `YT_CLIENT_SECRET`. The operator pastes it once as a GitHub secret; the
+`cloudflare` workflow (dispatch) deploys `cqconnect/worker.js` and hands it over. That job needs the GitHub secret
+`CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit; Access: Apps and Policies: Edit). The OAuth client is type **Web application**, redirect
 `https://connect.closequarters.vip/connect/yt/callback`. `scripts/yt_connect.py` is the old laptop way and still works
 with a Desktop client.
 

@@ -26,7 +26,8 @@ Back to [[README]].
   `raw.githubusercontent.com` main, and refuses any request without Cloudflare Access's JWT header. It serves
   only `index.html` and `data.json`; the page gets `d/` from GitHub itself.
 - **Access:** Cloudflare Zero Trust application "dashboard" with policy "Dylan and Nick only" (email allow-list,
-  One-time PIN login). The emails live only in that policy, never in this public repo. The workers.dev URL is off.
+  One-time PIN login). The emails live only in that policy, never in this public repo. The workers.dev URL is off. A
+  sign-in lasts a month (`cloudflare` workflow, Dylan 2026-12-25: "easier to get into").
 - **States:** a booked post past its slot shows "posting now" for up to 30 minutes (the 5-minute publisher, then
   Instagram's processing), then "overdue". Rendered videos with no slot yet ("pending") are listed apart under
   "Ready, waiting for a free slot", with no time: their render-time slot may have gone to another video. Buffer
