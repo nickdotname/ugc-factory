@@ -1,6 +1,6 @@
 # Samples of the style heard (studio/heard_video.py). Runs only on pushes to heard-try; the commit message says what:
 #   "stills circle 0,45,75 50 16"  (film, frames, scale %, samples) | "film circle 70 16" | "patch circle RUN 84-150 70 16" (those frames again, over an earlier run's)
-#   "stems hair-of-the-dog 30.35 50.64"  (the four stems, and the drums taken apart; an artifact kept one day)
+#   "sound hair-of-the-dog 28 54"  (separates that stretch, takes the drums apart and mixes the circle's sound; the parts stay on the machine, only the mix leaves it)
 # Pictures land on branch heard-out (stills/, <film>.mp4 without sound). At most four machines at once. Nothing is posted.
 name: heard-try
 on:
@@ -19,9 +19,9 @@ jobs:
       - id: p
         env: {M: "${{ github.event.head_commit.message }}"}
         run: python3 studio/heard/plan.py "$M" >> "$GITHUB_OUTPUT"
-  stems:
+  sound:
     needs: plan
-    if: needs.plan.outputs.what == 'stems'
+    if: needs.plan.outputs.what == 'sound'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env: {SLUG: "${{ needs.plan.outputs.film }}", A: "${{ needs.plan.outputs.a }}", B: "${{ needs.plan.outputs.b }}"}
@@ -29,12 +29,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: |
-          bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q "audio-separator[cpu]" soundfile numpy
-          python3 studio/hifi.py "$SLUG" "$A" "$B" out
-          audio-separator "out/$SLUG/Drums.flac" -m MDX23C-DrumSep-aufr33-jarredou.ckpt --output_dir "out/$SLUG/kit" --output_format FLAC; ls -R out
-      - uses: actions/upload-artifact@v4
-        with: {name: stems, path: out, retention-days: 1}
+      - uses: actions/cache@v4
+        id: c
+        with: {path: parts, key: "heard-parts-${{ needs.plan.outputs.film }}-${{ needs.plan.outputs.a }}-${{ needs.plan.outputs.b }}"}
+      - run: bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q numpy scipy soundfile
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          python3 -m venv sep; sep/bin/pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; sep/bin/pip install -q "audio-separator[cpu]"
+          CQ_SEPARATOR=$PWD/sep/bin/audio-separator python3 studio/hifi.py "$SLUG" "$A" "$B" parts
+          sep/bin/audio-separator "parts/$SLUG/Drums.flac" -m MDX23C-DrumSep-aufr33-jarredou.ckpt --output_dir "parts/$SLUG/kit" --output_format FLAC; ls -R parts
+      - run: set -o pipefail; mkdir -p out; python3 studio/heard/sound.py circle out "parts/$SLUG" | tee out/circle_sound.log
+      - env: {T: "${{ github.token }}", WHAT: sound, FILM: circle}
+        run: bash studio/heard/publish.sh
   draw:
     needs: plan
     if: needs.plan.outputs.what == 'stills' || needs.plan.outputs.what == 'film'
