@@ -4420,6 +4420,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_stunt_880198.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "stunt",
+   "seed": 880198,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 157.6343,
+    "land": 3.33,
+    "stunt": "house",
+    "film": "One Week",
+    "year": 1920,
+    "page": "https://archive.org/details/one_week_1920",
+    "again": 8.6,
+    "lift": 10.4,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "house",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
