@@ -328,6 +328,22 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 ## toon (rubberhose.radio)
 `studio/toon_video.py`: pre-1931 cartoons (footage theme `toons`, no Steamboat Willie, Barnacle Bill, Fiddlesticks, Accordion Joe) cut on the beat with a wash (bw, cream, pop, ink), punch, stutter, frame (tv or full; `fit` off 2026-11-28) and a caption (sung words, or our line; the line holds the top until the first sung word, so frame 0 always has words; `none` off 2026-11-28). Clip choice is vintage_video's Plan, but since 2026-11-28 every second the account has shown (CQ_USED, film time: a film's clips share its key) counts as unusable and an opener with no drawing in it (Canny edges < 4 %) is refused: the old Plan opened every video on one of the same three shots, two of five posted videos on a blank frame. `campaigns/toon_edits/shown.json` holds those three. Knobs: pace, punch, stutter, wash, frame, caption. **2026-12-08, frame `card`** (4 in 6): the whole 4:3 drawing, 1000 x 750 in a black rule on cream paper (or the pop colour, changing on each cut), the sung word under it; `full` (1 in 6) fills the phone but shows 42% of the drawing's width.
 
+## walkin (zoom.into.art; built 2026-12-25, target paused until Dylan has seen the sample)
+`studio/walkin_video.py` + `studio/walkin/`. A famous painting hangs on a wall with one thing wrong in it ("in the real painting, this door is
+shut": it is ajar, and a sunflower is leaning out). The camera goes through the frame, the picture is a room made of its own strokes, through the
+door is a room full of sunflowers with their backs to us, on the drums they all turn round, one of them is in the bed when the song sings "tucked
+up all in your bed", it goes under the red blanket, and the camera steps back to the painting. 17.7 s, Myth of Sisyphus from 34.951 s, bar to bar, loops.
+- **Exact from one place.** `bedroom.py` holds the eye (horizon, vanishing point, height) read off the floor lines, and every outline. Each thing is cut
+  along its painted outline and stands on the floor where its feet meet it. Every surface can show the scan projected from that eye; `film.exact(t)` is 1
+  while the camera is there, so frame 0 is the scan (door and flower aside).
+- **New canvas is his, not a model's.** `paint.py` quilts patches of the scan (Efros and Freeman 2001) over walls, floor and cloth he did not show;
+  contours are drawn with a bristle brush in his colours. The petals are strokes over the chair's yellow, in three mixes (gold, the bed's ochre, the chair's lemon).
+- **What may be said.** The left door led to the guest room kept for Gauguin (Wikipedia, Bedroom in Arles); "white walls with a decoration of great yellow
+  sunflowers": to Theo, 9 September 1888 (letter 677; webexhibits.org/vangogh/letter/18/534.htm). The room we show is imagined from that line.
+- **Sound.** The song is behind the door: low-passed until it opens, whole from the drums, shut in again at the end, so the loop has no seam. Steps, hinge, chair, leaves are synthesised.
+- **Drawing it.** `walkin_try.yml` (push to branch `walkin-try`, message `stills 0,45 60 12` `film 100 12`, or `patch RUN 84-150 100 12` to redraw a stretch of an earlier film): bake once, 14 machines, one join, results on `walkin-out`. Nothing is posted.
+- **A second painting** is a new file like `bedroom.py` (outlines, planes, stroke sources) and a new `film.py`; `paint.py`, the slab, cloth, scan and hall code stay. A room with a clear floor works; a portrait does not.
+
 ## zoom (zoom.into.art)
 `studio/zoom_video.py`: a CC0 museum work (studio/art.py) on a wall, then a dive into one detail (a small face, else the busiest patch) on a bar line or beat 1-2.2 s in (2026-11-28; it was the first bar after 30 % of the clip, ~6 s of a still print), a second detail with `tour=two`, a pull-out at the end for the loop. The hook says where to look and is true of the picture. A work the account has shown (CQ_USED, or any earlier zoom video in recipes.json) is never shown again. Knobs: work, dive, mark, wall, tour, hook, **build** (2026-12-02, own dice, [[research/satisfying-artsy]]): none, or tiles: the work starts as 20 scattered pieces (4 x 5, 5 x 4 on a wide one) that snap home one after another with a small overshoot and a white edge, farthest from the detail first and the piece holding the detail last, ~2 s; a white flash round the work when it is whole, the gilt frame only then, and the dive on the first beat 0.3 s later (by 3.2 s). **2026-12-21:** at most 12 s, two stops 3 : 1.
 
