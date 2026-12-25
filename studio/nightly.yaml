@@ -636,6 +636,12 @@ targets:
     experiment: true
     per_night: 1
     join: 30
+  - campaign: vintage_archive     # @sonic.dancer, 2026-12-25 (Dylan, on a reel of a pump built step by step: "can we make some stuff like this"): how do you record a song without electricity?
+    style: soundbuild            # studio/soundbuild_video.py. Never made by the nightly (hours of Cycles over eight jobs: push `video phonograph .6` to soundbuild-try), posted once
+    # by hand. Paused until Dylan has seen episode 1 and its voice is read; posts a day stay the same.
+    paused: true
+    per_night: 0
+    join: 20
   - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
     style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
     experiment: true

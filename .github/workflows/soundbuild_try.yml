@@ -1,0 +1,120 @@
+# Voice and timing, stills or a finished sample of sonic.dancer's `soundbuild` films (studio/soundbuild_video.py), for review. Runs only on
+# pushes to the soundbuild-try branch; the first line of the commit message says what:
+#   voice phonograph | stills phonograph auto .4 | video phonograph .6 | mend phonograph <run>[,<run>] 3,7 .6 (draws only those parts, the rest from those runs; "none" only joins)
+# The free voice only: nothing is ever bought here. A film is about 2,000 Cycles frames in eight parts, four at a time. Results: branch soundbuild-out.
+name: soundbuild-try
+on:
+  push:
+    branches: [soundbuild-try]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: soundbuild-try
+  cancel-in-progress: false
+env:
+  GITHUB_TOKEN: ${{ github.token }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      mode: ${{ steps.a.outputs.mode }}
+      story: ${{ steps.a.outputs.story }}
+      what: ${{ steps.a.outputs.what }}
+      scale: ${{ steps.a.outputs.scale }}
+      song: ${{ steps.a.outputs.song }}
+      parts: ${{ steps.a.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: a
+        env: {ASK: "${{ github.event.head_commit.message }}"}
+        run: |
+          read -r MODE STORY A2 A3 A4 REST <<< "$(printf '%s' "$ASK" | head -1)"
+          [[ "$MODE" =~ ^(voice|stills|video|mend)$ && "$STORY" =~ ^[a-z]+$ && "${A2:-auto}" =~ ^[0-9.,:a-z]+$ && "${A3:-.4}" =~ ^([0-9.,]+|none)$ && "${A4:-.6}" =~ ^[0-9.]+$ ]] || exit 1
+          PARTS='[0]'; WHAT=${A2:-auto}; SCALE=${A3:-.4}
+          [ "$MODE" = video ] && { PARTS='[0,1,2,3,4,5,6,7]'; SCALE=${A2:-.6}; }
+          [ "$MODE" = mend ] && { PARTS="[${A3/none/}]"; SCALE=${A4:-.6}; }
+          SONG=$(cd studio && python -c "import soundbuild_stories as s,sys;print(s.STORIES[sys.argv[1]]['song'])" "$STORY")
+          { echo "mode=$MODE"; echo "story=$STORY"; echo "what=$WHAT"; echo "scale=$SCALE"; echo "song=$SONG"; echo "parts=$PARTS"; } >> "$GITHUB_OUTPUT"
+      - if: steps.a.outputs.mode == 'mend'
+        env: {RUNS: "${{ steps.a.outputs.what }}"}
+        run: gh run download "${RUNS%%,*}" -n plan -D plan
+      - name: setup
+        if: steps.a.outputs.mode != 'mend'
+        run: |
+          command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          sudo apt-get install -y -qq espeak-ng >/dev/null || true; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
+          pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+      - name: voice, timing, sound
+        if: steps.a.outputs.mode != 'mend'
+        run: CQ_KNOBS='{"story":"${{ steps.a.outputs.story }}"}' python studio/soundbuild_video.py studio/songs/${{ steps.a.outputs.song }} 1 X --plan plan
+      - uses: actions/upload-artifact@v4
+        with: {name: plan, path: plan, retention-days: 3}
+  draw:
+    needs: ask
+    if: needs.ask.outputs.mode != 'voice' && needs.ask.outputs.parts != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: ${{ fromJSON(needs.ask.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: plan}
+      - name: setup
+        run: |
+          pip install -q -r requirements.txt -r studio/requirements.txt "bpy>=4.2,<5" imageio-ffmpeg
+          command -v ffmpeg || sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg
+          python -c 'import bpy, cv2, soundfile' || bash scripts/apt_install.sh libsndfile1 libegl1 libgl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+      - name: draw
+        env: {CQ_SB_SCALE: "${{ needs.ask.outputs.scale }}", WHAT: "${{ needs.ask.outputs.what }}"}
+        run: |
+          mkdir -p out; export CQ_KNOBS='{"story":"${{ needs.ask.outputs.story }}"}'; S=studio/songs/${{ needs.ask.outputs.song }}
+          if [ "${{ needs.ask.outputs.mode }}" = stills ]; then python studio/soundbuild_video.py $S 1 out/${{ needs.ask.outputs.story }}-stills.jpg --frames "$WHAT" --with plan
+          else python studio/soundbuild_video.py $S 1 X --draw plan ${{ matrix.part }} 8 && cp plan/part*.mp4 out/; fi
+      - uses: actions/upload-artifact@v4
+        with: {name: "drawn-${{ matrix.part }}", path: out, retention-days: 3}
+  out:
+    needs: [ask, draw]
+    if: always() && needs.ask.result == 'success'      # a part failed: what there is goes out as parts, to look at
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: plan, path: plan}
+      - uses: actions/download-artifact@v4
+        if: needs.ask.outputs.mode != 'voice' && needs.ask.outputs.parts != '[]'
+        with: {pattern: "drawn-*", path: drawn, merge-multiple: true}
+      - if: needs.ask.outputs.mode == 'mend'
+        env: {RUNS: "${{ needs.ask.outputs.what }}"}
+        run: for r in $(echo "$RUNS" | tr , ' '); do gh run download "$r" -p 'drawn-*' -D "before/$r"; done
+      - name: publish to soundbuild-out
+        run: |
+          mkdir -p out drawn; N=${{ needs.ask.outputs.story }}; cp plan/plan.json out/$N-plan.json; cp plan/line.npz out/$N-line.npz; cp plan/sound.m4a out/$N-sound.m4a; cp drawn/*.jpg out/ 2>/dev/null || true
+          for p in $(find before -name 'part*.mp4' 2>/dev/null); do [ -e drawn/$(basename $p) ] || cp $p drawn/; done
+          if ls drawn/part*.mp4 >/dev/null 2>&1; then
+            command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
+            if [ "$(ls drawn/part*.mp4 | wc -l)" -lt 8 ]; then for p in drawn/part*.mp4; do cp $p out/$N-$(basename $p); done; else CQ_KNOBS="{\"story\":\"$N\"}" python studio/soundbuild_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan; fi
+            [ -e out/$N.mp4 ] && ffmpeg -v error -y -i out/$N.mp4 -vf scale=540:-2 -crf 27 -preset veryfast -c:a copy out/$N-small.mp4; find out -size +95M -delete      # GitHub takes 100 MB a file
+          fi
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch soundbuild-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b soundbuild-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
+            cp out/* "$RUNNER_TEMP/o/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "soundbuild samples" && git push -q origin soundbuild-out) && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
