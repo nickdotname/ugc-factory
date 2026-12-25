@@ -20,8 +20,8 @@ CREDIT = {k: '%s / close quarters' % json.load(open(os.path.join(T.SONGS, f['son
 def words(film):
     """(from, to, the words, y of the middle)."""
     B = T.grid(film)[1][::16]
-    if film == 'places': return [(-1, B[2] - .25, 'the bathroom\nat a party', 330), (B[2] + .35, B[4] - .35, 'the line for it', 330), (B[4] + .05, B[6] - .35, 'the kitchen', 330), (B[6] + .02, B[7] + .9, 'front row', 330), (B[8] + .55, 99, 'which room\nare you?', 330)]
-    return [(-1, B[2] - .12, 'the kick makes\na triangle', 330), (B[2] + .02, B[4] - .12, 'the snare\ncuts it', 330), (B[4] + .02, B[5] - .12, 'hats go round', 330), (B[5] + .02, B[7] - .1, 'now everybody', 330), (B[9] + .02, 99, 'still hear\nthe triangle?', 330)]
+    if film == 'places': return [(-1, B[2] - .25, 'the bathroom\nat a party', 330), (B[2] + .35, B[4] - .35, 'the line for it', 330), (B[4] + .05, B[6] - .35, 'the kitchen', 330), (B[6] + .02, B[7] - .2, 'front row', 330), (B[8] + .55, 99, 'which room\nare you?', 330)]
+    return [(-1, B[2] - .12, 'the kick makes\na triangle', 330), (B[2] + .02, B[4] - .12, 'the snare\ncuts it', 330), (B[4] + .02, B[5] - .12, 'hats go round', 330), (B[5] + .02, B[7] - .1, 'now everybody', 330), (B[9] + .02, 99, 'still hear\nthe triangle?', 292)]
 
 
 def label(s, size, shadow=.72):
@@ -78,7 +78,7 @@ def main():
     if '--frames' in opt:
         fr = [int(x) for x in opt['--frames'].split(',')]; cv2.imwrite(out, np.hstack([cv2.resize(F.frame(im, f / FPS), (405, 720), interpolation=cv2.INTER_AREA) for f, im in drawn(film, opt.get('--raw'), fr)])); return
     d = tempfile.mkdtemp(); w = opt.get('--sound') or sound(film, d); n = T.FRAMES[film]
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', w, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', os.environ.get('CQ_CRF', '18'), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '256k', '-t', '%.4f' % (n / FPS), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', w, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', os.environ.get('CQ_CRF', '18'), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:a', 'aac', '-b:a', '320k', '-t', '%.4f' % (n / FPS), '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     for f, im in drawn(film, opt.get('--raw')): p.stdin.write(F.frame(im, f / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0; B = T.grid(film)[1][::16]
     json.dump(dict(style='heard', song=slug, seed=int(seed), knobs=dict(film=film), window=[round(T.grid(film)[0], 3), round(T.grid(film)[0] + B[-1], 3)], words=[x[2].replace('\n', ' ') for x in words(film)]), open(os.path.splitext(out)[0] + '.json', 'w'))
