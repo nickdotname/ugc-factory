@@ -41,7 +41,7 @@ def sound(song_dir, out):
     """The song from start to end; before the landing it is lifted a little and the wheel knocks on every second beat; from the landing it is alone."""
     import soundfile as sf
     _s, F, t0 = clock(song_dir); n = int(F.dur * SR); y = T.pcm(os.path.join(song_dir, 'master.ogg'), t0, F.dur + .1, 2)[:n].copy(); t = np.arange(n) / SR; i = int((F.D - .02) * SR); r = np.random.RandomState(5)
-    a, b = T.loud(y[:i]), T.loud(y[i:]); up = 10 ** (min(6., max(0, b - 5.5 - a)) / 20); y *= np.interp(t, [0, F.D - .05, F.D - .012], [up, up, 1])[:, None]; fx = np.zeros((n, 2), 'f4')
+    a, b = T.loud(y[:i]), T.loud(y[i:]); up = 10 ** (min(3., max(0, b - 5.5 - a)) / 20); y *= np.interp(t, [0, F.D - .05, F.D - .012], [up, up, 1])[:, None]; fx = np.zeros((n, 2), 'f4')
     for k, h in enumerate(F.thuds):
         for q, g, late in ((knock(r, 1.), .30 if k < len(F.thuds) - 1 else .22, 0), (slop(r), .10, .03)):
             j = int((h + late) * SR); m = min(len(q), n - j); fx[j:j + m] += (q[:m] * g)[:, None]
@@ -70,7 +70,7 @@ def main():
     miss = [q for q in range(n) if not os.path.exists(os.path.join(fr, '%05d.png' % q))]
     if miss: sys.exit('missing pictures: %s' % miss[:20])
     wav = os.path.join(tmp, 'mix.wav'); lv = sound(song_dir, wav); print('sound', lv)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(fr, '%05d.png'), '-i', c, '-i', wav, '-filter_complex', '[0]scale=1080:1920:flags=lanczos,noise=alls=3:allf=t[a];[a][1]overlay=0:0,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-frames:v', str(n), '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-maxrate', '16M', '-bufsize', '32M',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', os.path.join(fr, '%05d.png'), '-i', c, '-i', wav, '-filter_complex', '[0]scale=1080:1920:flags=lanczos,noise=alls=3:allf=t[a];[a][1]overlay=0:0:format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]', '-map', '[v]', '-map', '2:a', '-frames:v', str(n), '-c:v', 'libx264', '-crf', '16', '-preset', 'slow', '-maxrate', '16M', '-bufsize', '32M',
                     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '256k', '-movflags', '+faststart', out], check=True)
     with open(out[:-4] + '.json', 'w', encoding='utf-8') as f: json.dump(dict(knobs=dict(topic='wheels'), plan=dict(t0=round(t0, 3), t1=round(t0 + F.dur, 3), drop=round(F.D, 3), dur=F.dur, levels=lv)), f)
     print('done', out, F.dur)

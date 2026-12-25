@@ -216,7 +216,7 @@ class Scene:
         cup = lambda k: -1 - k                                         # flat layers lower down
         for y, z in ((-Z, cup(4.6) - 2), (-Z, cup(3.15)), (-Z, cup(3.15)), (-Z, cup(1.55)), (-Z, cup(1.55)), (-Z, g - .24), (-Z, g - .24), (-Z, g - .05), (-Z + .015, g - .02), (-Z + .05, g), (Z - .05, g), (Z, g - .05), (Z, g - 5)): rows.append(np.stack([xs, np.full(n, y), np.broadcast_to(z, n)], -1))
         mats = np.repeat([3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 1], n - 1); me = self.slab.data; fill(me, np.concatenate(rows), [grid(13, n, False)], 38, mats)
-        n0, n1, k = F.mix(t); deep = (1 - k) * (W.rim(n0, math.pi / n0) if n0 else 1) + k * (W.rim(n1, math.pi / n1) if n1 else 1) - 1 if t > F.D else 0; d = np.clip((-1 - g) / max(deep, .02) / .9, 0, 1) if t > F.D - .02 else np.zeros(n)          # 1/2 where the road is 45% of the way down: the red of the corners
+        n0, n1, k = F.mix(t); deep = (1 - k) * (W.rim(n0, math.pi / n0) if n0 else 1) + k * (W.rim(n1, math.pi / n1) if n1 else 1) - 1 if t > F.D else 0; d = np.clip((-1 - g) / max(deep, .02) / .9, 0, 1) if t > F.D else np.zeros(n)          # 1/2 where the road is 45% of the way down: the red of the corners
         at = me.attributes.get('dip') or me.attributes.new('dip', 'FLOAT', 'POINT'); at.data.foreach_set('value', np.tile(d, 13).astype('f4'))
 
     def make_trail(self, t, X):
@@ -238,7 +238,7 @@ class Scene:
 
 def words(F):
     D = F.D; m = [t for _n, t in F.parts]; Z = 4.35
-    return [dict(rows=[("why don't", .92), ('square wheels', .94), ('work?', 1.15)], t0=0, t1=D - .02, z=Z, still=True, cut=True), dict(rows=[('wrong', 1.75), ('road.', 1.75)], t0=D, t1=D + 6 * F.beat, z=Z), dict(rows=[('every corner', 1.05), ('gets a dip', 1.05)], t0=D + 6 * F.beat, t1=m[1], z=Z),
+    return [dict(rows=[("why don't", .92), ('square wheels', .94), ('work?', 1.15)], t0=0, t1=D, z=Z, still=True, cut=True), dict(rows=[('wrong', 1.75), ('road.', 1.75)], t0=D, t1=D + 6 * F.beat, z=Z), dict(rows=[('every corner', 1.05), ('gets a dip', 1.05)], t0=D + 6 * F.beat, t1=m[1], z=Z),
             dict(rows=[('5 sides', 1.6)], t0=m[1], t1=m[2], z=Z), dict(rows=[('6 sides', 1.6)], t0=m[2], t1=m[3], z=Z), dict(rows=[('8 sides', 1.6)], t0=m[3], t1=m[4], z=Z), dict(rows=[('round is for', 1.10), ('flat roads.', 1.25)], t0=m[4], t1=F.dur - .3, z=Z)]
 
 
