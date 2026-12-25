@@ -51,10 +51,10 @@ vec3 back(vec3 d){ return mix(vec3(.4,.7,.6),vec3(.01,.03,.06),uNight); }
 void eye(vec3 q0,vec2 look,vec3 ic,float pu,out Mat m){ vec3 q=normalize(q0),g=normalize(vec3(look,1.4)); float a=acos(clamp(dot(q,g),-1.,1.)); m=Mat(vec3(.95,.95,.93),.55,.02,.2,vec3(0),vec3(.4,.35,.35)); m.alb=mix(m.alb,ic*(1.-.6*smoothstep(.52,.62,a)),smoothstep(.62,.59,a)); m.alb=mix(m.alb,vec3(.006),smoothstep(pu+.03,pu,a)); m.glow=m.alb*.10*(1.+uNight); }
 void mat(vec3 p,inout vec3 n,float id,vec3 rd,out Mat m){
   m=Mat(vec3(.5),1.,.3,0.,vec3(0),vec3(0));
-  if(id>89.){ float face=smoothstep(.02,.07,gQ.z); m.alb=mix(vec3(.92,.01,.20),vec3(1.,.97,.95),face); m.gloss=1.; m.rough=.08; m.glow=mix(vec3(.16,.0,.03),mix(vec3(.95,.90,.86),vec3(1.0,.62,.80),uNight),face)*(1.+.5*exp(-uRowB[int(gTag)].w*7.)); return; }
+  if(id>89.){ float face=smoothstep(.24,.29,gQ.z); m.alb=mix(mix(vec3(.80,.01,.14),vec3(.92,.01,.20),uNight),vec3(1.,.97,.95),face); m.gloss=mix(.15,1.,face); m.rough=.08; m.glow=mix(vec3(.16,.0,.03),mix(vec3(.62,.58,.55),vec3(1.0,.62,.80),uNight),face)*(1.+.5*exp(-uRowB[int(gTag)].w*7.)); return; }
   if(id<1.5||id>5.5&&id<6.5){ m.alb=vec3(.86,.87,.88); m.gloss=2.; m.rough=.05; m.sss=.35; m.inner=vec3(.35,.38,.40); if(inner(p)<.08&&id<1.5) m.alb*=mix(1.,.78,sat(1.6-p.y)); return; }
   if(id<2.5){ vec2 u=gQ.xy; float r=length(u*vec2(1.,.85)),a=atan(u.y,u.x); float sp=.5+.5*sin(a*3.+r*17.-uT*13.+1.2*vn(vec3(u*5.,uT*2.))); float fo=smoothstep(.62,.95,sp)*uSwirl*smoothstep(.04,.2,r)+uFoam*smoothstep(.25,.7,vn(vec3(u*9.,uT))); vec3 w=mix(vec3(.02,.42,.62),vec3(.10,.78,.88),sat(.4+r)); w=mix(w,vec3(1.,.62,.08),uTint); m.alb=mix(w,vec3(.93,.99,1.),sat(fo)); m.alb=mix(m.alb,vec3(.0,.06,.12),uSwirl*smoothstep(.17,.03,r)); m.gloss=1.8; m.rough=.04; m.sss=.5; m.inner=w; m.glow=m.alb*.12; return; }
-  if(id<4.5){ m.alb=vec3(.98,.10,.32); if(id>3.5&&gQ.y<.02) m.alb=vec3(.70,.02,.13); m.gloss=1.5; m.rough=.07; m.sss=.5; m.inner=vec3(.95,.10,.32); return; }
+  if(id<4.5){ m.alb=vec3(.98,.10,.32); if(id>3.5&&gQ.y<.02) m.alb=vec3(.70,.02,.13); m.gloss=1.5; m.rough=.07; m.sss=.5; m.inner=vec3(.95,.10,.32); if(id>3.5&&gQ.y<.02) m.gloss=.25; return; }
   if(id<5.5){ eye(gQ,uLook.xy,vec3(.20,.50,.95),.36,m); return; }
   if(id<7.5){ m.alb=vec3(.42,.46,.50); m.gloss=4.; m.rough=.04; return; }
   if(id<8.5){ m.alb=vec3(.97,.95,.92); m.gloss=.15; m.rough=.7; m.sss=.5; m.inner=vec3(.6,.55,.5); return; }
@@ -136,7 +136,7 @@ class World:
         dp = 5.0; hz = np.array([f[0], 0, f[2]]); hz /= np.linalg.norm(hz); pan = cam + hz * dp; pan[1] = cam[1] + dp * np.tan(np.arcsin(f[1]) + np.arctan(.29 / 2.5)); yaw = np.arctan2(-f[0], -f[2])
         key = np.array([-.44, .62, .65]) * (1 - night) + np.array([.55, .55, .62]) * night
         u = dict(uCam=cam, uTgt=tgt, uFov=2.5, uRoll=0., uLook=(gx, gy, up, lo), uMouthA=(th, 0, 0, 0), uCloud=(top, vis, foot, 0), uBot=(bx, by, 1.10, 1. if self.trying - .45 < t < e - .1 else 0), uBrush=(bup, blo, bst, btl), uPour=(tilt, stream, nx, ny), uNight=night, uSwirl=swirl, uLever=lever, uFall=fall if self.then < t < self.toilet else 0., uTint=tint, uShake=shake, uFoam=.6 * ease(t, self.another + .2, self.another + .45) * (1 - end),
-                 uPanel=pan, uPanelYaw=yaw, uDeep=.20, uFromTop=2.4, uWater=-99., uChop=0., uSea=(0, 0, 0), uKey=key / np.linalg.norm(key), uKeyC=np.array([.92, .85, .75]) * (1 - night) + np.array([.22, .36, .72]) * night, uFillC=np.array([.15, .19, .20]) * (1 - night) + np.array([.045, .075, .17]) * night, uRimC=np.array([.18, .30, .26]) * (1 - night) + np.array([.05, .12, .30]) * night,
+                 uPanel=pan, uPanelYaw=yaw, uDeep=.32, uFromTop=2.4, uWater=-99., uChop=0., uSea=(0, 0, 0), uKey=key / np.linalg.norm(key), uKeyC=np.array([.92, .85, .75]) * (1 - night) + np.array([.22, .36, .72]) * night, uFillC=np.array([.15, .19, .20]) * (1 - night) + np.array([.045, .075, .17]) * night, uRimC=np.array([.18, .30, .26]) * (1 - night) + np.array([.05, .12, .30]) * night,
                  uLampC=(1., .55, .75), uLamp=(pan[0], pan[1] + .4, pan[2] - .4, 1.0 * night), uFar=40., uFogK=.004)
         d = float(np.linalg.norm(cam - tgt)); shelf = ease(t, self.secs, self.lands) * (1 - ease(t, self.so, self.asked)) if t < D else 0
-        return u, dict(dof=.8, focus=d, near=2.5 + 5 * (1 if on else 0), far=2.4 - 1.4 * shelf, gain=.82 + .10 * night, sat=1.12)
+        return u, dict(dof=.8, focus=d, near=2.5 + 5 * (1 if on else 0), far=2.4 - 1.4 * shelf, gain=.82 + .10 * night - .13 * (1 - night) * ease(t, self.said, D) * (1 - end), sat=1.12)
