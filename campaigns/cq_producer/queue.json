@@ -95,9 +95,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e908f48d-1400-4ef6-b4e1-a79fd14bf836",
           "last_error": null,
           "scheduled_for": "2026-12-26T19:50:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "the same 20 seconds of Myth of Sisyphus, with everything but one part taken away\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
