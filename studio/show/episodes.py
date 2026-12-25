@@ -163,7 +163,7 @@ E[4] = [
      ("So Gary gets a kayak.", dict(cam='carry', prop='kayak:gift', cast=dict(red=P('carry', -.62, .1, .12), blue=P('carry', .62, .1, -.12)), **_XMAS)),
      ("Maybe he forgets about pickleball.", dict(cam='garyX', cast=dict(gary=P('glad', 0)), **_XMAS)),
      ("But they forgot the paddle.", dict(cam='two', set='coral', cast=DUO('freeze', 'look')))],
-    [("Luckily, Gary owns a paddle. A pickleball paddle.", dict(cam='gary', set='plum', cast=dict(gary=P('proud', 0)), stamp=('WRONG PADDLE', 'yellow', 'pickleball'))),
+    [("Luckily, Gary owns a paddle. A pickleball paddle.", dict(cam='two', set='plum', cast=dict(gary=P('proud', 0)), stamp=('WRONG PADDLE', 'yellow', 'pickleball'))),
      ("So off he goes.", dict(_RIVER('row', '', x=-.5, to=.4, yaw=-.75), cam='riverX')),
      ("An hour later, he is a mile away.", dict(_RIVER('row', 'mile', x=-.75, to=.55, yaw=-.75)))],
     ('song', ('hair-of-the-dog.2',), [
@@ -172,7 +172,7 @@ E[4] = [
     [("The band texts him. Gary says he is not lost.", dict(dm=[('s', '4:40 PM', -9), ('r', 'gary where are you', 'texts'), ('l', 'not lost', 'not')])),
      ("Then he asks if whales bite.", dict(_RIVER('freeze', 'whale', x=-.2, yaw=-1.0), hold=.4))],
     [("So they send their twelve dogs. Long story.", dict(cam='room', prop='pack:12', set='coral', cast=dict(red=P('point', -.8, .1, .2), blue=P('nod', .8, .1, -.2)), stamp=('12 DOGS', 'red', 'twelve'))),
-     ("And the dogs tow him all the way home.", dict(_RIVER('glad', 'dogs', x=-.72, yaw=-.45), cam='riverW', hold=.2))],
+     ("And the dogs tow him all the way home.", dict(_RIVER('glad', 'dogs', x=-.48, yaw=-.75), cam='riverW', hold=.2))],
     [("Gary says it's the best Christmas of his life.", dict(cam='garyX', set='night', snow=1, cast=dict(gary=P('glad', 0)))),
      ("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), hold=.1)),
      ("No.", dict(dm=[('s', '8:15 PM', -9), ('l', 'best christmas of my life', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 0)], hold=.35))],
