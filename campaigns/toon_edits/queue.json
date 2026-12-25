@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-12-24T11:43:11.957633Z",
+  "generated_at": "2026-12-25T09:34:50.446905Z",
   "items": [
-    {
-      "id": "d8df84ad-f03f-42d2-9ab4-82a62a428d56",
-      "scheduled_for": "2026-12-24T12:08:00-05:00",
-      "rendered_at": "2026-12-24T09:33:18.255507Z",
-      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-24/d8df84ad-f03f-42d2-9ab4-82a62a428d56.mp4",
-      "caption": "no algebra until the last second\n🎧 Suspended – @close__quarters #math #geometry #3danimation #mathvisualization #stem",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.511,
-        "anchor_y": 0.695,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "toon_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d3baac4b-9a2c-442c-82e8-9f5c73d8d700",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T17:38:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "3c84dd43-b108-4936-8cf9-f8e25d75b940",
       "scheduled_for": "2026-12-24T15:48:00-05:00",
@@ -108,109 +55,44 @@
       "last_error": null
     },
     {
-      "id": "edde4e07-dba4-4297-bd3d-23ab285da08f",
-      "scheduled_for": "2026-12-24T19:28:00-05:00",
-      "rendered_at": "2026-12-24T09:33:18.255507Z",
-      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-24/edde4e07-dba4-4297-bd3d-23ab285da08f.mp4",
-      "caption": "every number on screen is computed or sourced\n🎧 Prologue: Before – @close__quarters #math #mathematics #mathvisualization #learnmath #stem",
+      "id": "4343eef6-b922-4114-9078-a0d59357b904",
+      "scheduled_for": "2026-12-25T17:38:00-05:00",
+      "rendered_at": "2026-12-25T09:34:50.446905Z",
+      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-25/4343eef6-b922-4114-9078-a0d59357b904.mp4",
+      "caption": "see it first, then read the formula\n🎧 Subway Maintenance – @close__quarters #math #geometry #3danimation #mathvisualization #stem",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_03.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.509,
-        "anchor_y": 0.462,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.358,
+        "anchor_y": 0.468,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Prologue: Before. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "toon_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style math is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9edc1642-8afb-4032-88bb-39c798f22fa1",
-      "scheduled_for": "2026-12-25T12:08:00-05:00",
-      "rendered_at": "2026-12-24T11:33:54.856542Z",
-      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-24/9edc1642-8afb-4032-88bb-39c798f22fa1.mp4",
-      "caption": "Galperin worked out why in 2003\ndigits of pi · block collision puzzle · math explained · elastic collisions\n🎧 Full Ride – @close__quarters #math #pi #physics #mathfacts #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.466,
-        "anchor_y": 0.674,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "full_ride",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 11500,
-      "posts": [
-        {
-          "account": "toon_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style blocks is dropped (per_night 0 in studio/nightly.yaml)",
-          "scheduled_for": null
-        }
-      ],
+      "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "cancelled",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
