@@ -43,8 +43,10 @@ class Pigeon:
 
 
 class Ferry:
-    """Myth of Sisyphus, from five bars before its band stops (beat 253) to two bars after it comes back (beat 285): loud, eight bars of almost nothing, loud."""
-    SONG, BEAT0, BEATS = 'myth-of-sisyphus', 233, 60; SPB = (130.293 - 104.239) / 60; N = int(round(BEATS * SPB * FPS)); STOP, DROP = 20, 52
+    """Myth of Sisyphus, from five bars before its band stops (beat 253) to two bars after it comes back (beat 285): loud, eight bars of almost nothing, loud.
+    Measured on the drum stem: the loud part sits on 135.70 bpm (coherence .996); the band is cut at 113.15 s (beat 20.1), its fill starts at 126.06 (49.4) and it lands at 127.20 (51.9).
+    song.json's beats wander in the quiet part, so the film keeps the drums' own grid."""
+    SONG, BEAT0, BEATS = 'myth-of-sisyphus', 233, 60; SPB = 60 / 135.70; N = int(round(BEATS * SPB * FPS)); STOP, DROP = 20, 52
     EVENTS = dict(catch=1, catch2=11, catch3=18, stop=20, photo=44, drop=52)
     MUTE = []
 

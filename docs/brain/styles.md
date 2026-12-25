@@ -333,7 +333,7 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 - **pigeon** (Talk, beats 28-76, 23.6 s): the pigeon of Dylan's word game Birdbrain stands on his ledge and a balloon takes his bagel. On the drop (2.0 s) he goes after it, one
   take: Brooklyn Bridge, a cab roof, Washington Square Arch, the Flatiron, the Empire State. At the Chrysler he bites the balloon by mistake (the song stops for half a beat, pop), the bagel
   bounces off a blimp and rings a spike of Liberty's crown. He takes it home, puts it down, and the next balloon comes by: frame 0. No game UI, name or address in the picture.
-- **ferry** (Myth of Sisyphus, beats 233-293, 26.1 s): every tourist runs to one rail, the boat leans, back they run, and the regular reads his paper, plumb, and catches his coffee without
+- **ferry** (Myth of Sisyphus, from 104.24 s, 26.5 s): every tourist runs to one rail, the boat leans, back they run, and the regular reads his paper, plumb, and catches his coffee without
   looking. The band stops, they go in, nobody is looking: he takes one photograph of Liberty. The pigeon saw. The band comes back with the skyline's lights and he is reading.
 - **The character.** `from nycmore.bird import Pigeon; p = Pigeon(); p.pose(fly=1, wing=.3, open=.95, yaw=20, beak=.4, eyes=((10, 0), (-20, 8)))`, then place `p.root` (feet at 0, beak +x, 1.6 long).
   Every feather is laid again per pose. Keep what makes him him: eyes on top looking two ways, orange beak, green over purple neck, slate blue, coral legs, no thoughts.

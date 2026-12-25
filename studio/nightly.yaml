@@ -975,6 +975,12 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: nyc_daily     # studio/nycmore_video.py (2026-12-25): the Birdbrain pigeon after his bagel round the landmarks; the Staten Island Ferry's regular
+    style: nycmore           # hours on one machine: drawn by .github/workflows/nycmore_try.yml and booked by hand, never by the nightly run
+    paused: true             # until Dylan has seen the samples; posts_per_day unchanged
+    experiment: true
+    per_night: 0
+    join: 28
   - campaign: nyc_daily     # studio/held_video.py (2026-12-22): the whole L train in 20 seconds as a model cut open; at Bedford Av it is held and the song stops with it
     style: held             # live 2026-12-22 (Dylan: yes). Subway Maintenance only; one film a night of held_video.NIGHTS, each made once (nightly.held_ok).
     experiment: true
