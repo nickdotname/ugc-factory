@@ -2574,6 +2574,83 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s03_notes_44409.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "notes",
+   "seed": 44409,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "caption": "its whatever",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n175",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_notes_182533.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "notes",
+   "seed": 182533,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "pick one",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "n170",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -2612,7 +2689,6 @@
   "notes": {
    "line": [
     "n160",
-    "n161",
     "n162",
     "n163",
     "n164",
@@ -2633,7 +2709,6 @@
     "n179",
     "n180",
     "n181",
-    "n182",
     "n183",
     "n184",
     "n185",
