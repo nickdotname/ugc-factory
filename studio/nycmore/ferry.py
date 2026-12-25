@@ -132,9 +132,8 @@ class Set:
         """The plan below, softened over a third of a second, so nobody turns round or starts to run between two pictures."""
         now = self.plan(q, b)
         if now is None: return None
-        W = [(w, self.plan(q, min(max(b + d, 0), BEATS - 1e-6))) for d, w in zip(np.linspace(-.42, .42, 13), np.hanning(15)[1:-1])]; W = [(w, d) for w, d in W if d is not None]; t = sum(w for w, _ in W); av = lambda f: sum(w * np.asarray(f(d), float) for w, d in W) / t; P = [(w, d['phone']) for w, d in W if d['phone'] is not None]
-        near = lambda d: now['turn'] + (d['turn'] - now['turn'] + 180) % 360 - 180 if abs(abs((d['turn'] - now['turn'] + 180) % 360 - 180) - 180) > 40 else d['turn']      # a half turn always goes the same way round
-        go = float(av(lambda d: d.get('step') is not None)); return dict(at=av(lambda d: d['at']), turn=float(av(near)), lean=float(av(lambda d: d['lean'])), side=float(av(lambda d: d.get('side', 0))), hop=float(av(lambda d: d.get('hop', 0))), step=b * 1.35 + q['ph'], stride=float(av(lambda d: d.get('stride', 0) if d.get('step') is not None else 0)), hands=av(lambda d: d['hands']), head=av(lambda d: d['head']), wow=float(av(lambda d: d['wow'])), phone=sum(w * np.asarray(p, float) for w, p in P) / sum(w for w, _ in P) if P and go < .5 else None)
+        W = [(w, self.plan(q, min(max(b + d, 0), BEATS - 1e-6))) for d, w in zip(np.linspace(-.62, .62, 17), np.hanning(19)[1:-1])]; W = [(w, d) for w, d in W if d is not None]; t = sum(w for w, _ in W); av = lambda f: sum(w * np.asarray(f(d), float) for w, d in W) / t; P = [(w, d['phone']) for w, d in W if d['phone'] is not None]
+        go = float(av(lambda d: d.get('step') is not None)); return dict(at=av(lambda d: d['at']), turn=float(av(lambda d: d['turn'])), lean=float(av(lambda d: d['lean'])), side=float(av(lambda d: d.get('side', 0))), hop=float(av(lambda d: d.get('hop', 0))), step=b * 1.35 + q['ph'], stride=float(av(lambda d: d.get('stride', 0) if d.get('step') is not None else 0)), hands=av(lambda d: d['hands']), head=av(lambda d: d['head']), wow=float(av(lambda d: d['wow'])), phone=sum(w * np.asarray(p, float) for w, p in P) / sum(w for w, _ in P) if P and go < .5 else None)
 
     def plan(self, q, b):
         """Where one of them is and what they are doing."""
@@ -147,7 +146,7 @@ class Set:
         elif b < 50: return self.leave(q, b)
         else:
             if b < q['back']: return None
-            u = ease(b, q['back'], q['back'] + 2.3 * q['fast']); x0 = 2.1 if q['pal'] > -.2 else -1.9; X = lerp(x0, -q['x'], u); y = lerp(-5.6, q['y'], ease(b, q['back'], q['back'] + 1.7)); v = -1.2 if u < .97 else 0; run = u < .97; pack = not run; s = -1
+            u = ease(b, q['back'] + .75, q['back'] + .75 + 1.75 * q['fast']); x0 = 2.1 if q['pal'] > -.2 else -1.9; X = lerp(x0, -q['x'], u); y = lerp(-5.6, q['y'], ease(b, q['back'], q['back'] + 1.7)); v = -1.2 if u < .97 else 0; run = u < .97; pack = not run; s = -1
         R = roll(b)
         if run: d = 180 if v < 0 else 0; d = d if b < 50 else (math.degrees(math.atan2(q['y'] + 5.6, -q['x'] - (2.1 if q['pal'] > -.2 else -1.9))) if b < q['back'] + 1.5 else 180); st = b * 1.35 + ph; return dict(at=(X, y, 0), turn=d + 8 * math.sin(6 * ph), lean=.26, side=0, step=st, stride=.34, hop=.05 * abs(math.sin(2 * math.pi * st)), hands=((.34, .22 + .05 * math.sin(6.28 * st), 1.38 + .12 * math.sin(6.28 * st)), (.36, -.20, 1.34 - .12 * math.sin(6.28 * st))) if q['arm'] < .6 else ((.28 * math.sin(6.28 * st) + .1, .28, .98), (-.28 * math.sin(6.28 * st) + .1, -.28, .98)), head=(0, 4), wow=.9, phone=None)
         jig = .05 * abs(math.sin(math.pi * (b + ph))); sg = 1 if s < 0 else -1; d = (180 if s < 0 else 0) + (-22 if s < 0 else 22) * (y > .5) + 14 * q['pal']; up = .06 * math.sin(b * 2 + 7 * ph); h = (.40, .07, 1.50 + up); return dict(at=(X, y, 0), turn=d, lean=.10 + .16 * abs(ROLL(b)), step=None, hop=jig, hands=(h, (.40, -.07, 1.50 + up)) if q['arm'] < .72 else ((.30, .52, 1.68 + up), (.12, -.30, .9)), head=(10 * math.sin(b + 9 * ph), 8), wow=.9 if q['pal'] > 0 else .5, phone=(.45, 0, 1.60 + up) if q['arm'] < .72 else None)

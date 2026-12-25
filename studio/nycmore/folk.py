@@ -86,7 +86,7 @@ class Person:
     def put(self, at=(0, 0, 0), turn=0.0, lean=0.0, side=0.0, hands=None, step=None, stride=.30, head=(0, 0), hop=0.0, wow=.3, sit=None, twist=0.0, phone=None):
         """at: where his feet are; turn: the way he faces (degrees from x); lean forward, side to his left (radians); hands: ((x, y, z), ...) left and right, his own frame; step: phase of a run in turns, None standing."""
         q = Quaternion((0, 0, 1), math.radians(turn)) @ Quaternion((1, 0, 0), -side) @ Quaternion((0, 1, 0), lean); self.root.location = Vector(at) + Vector((0, 0, hop)); self.root.rotation_mode = 'QUATERNION'; self.root.rotation_quaternion = q; self.q = q; w = self.wide; self.body.rotation_euler = (0, 0, twist)
-        self.head.rotation_euler = Euler((0, -math.radians(head[1]), math.radians(head[0])), 'XYZ'); self.mouth.scale = (.45, .75 + .3 * wow, .22 + .9 * wow); hands = hands or ((.10, .30, .70), (.10, -.30, .70)); L = []; feet = []
+        self.head.rotation_euler = Euler((0, -math.radians(head[1]), math.radians(head[0])), 'XYZ'); self.mouth.scale = (.45, .75 + .3 * wow, .22 + .9 * wow); hands = ((.10, .30, .70), (.10, -.30, .70)) if hands is None else hands; L = []; feet = []
         for i, s in enumerate((1, -1)): sh = np.array([0, s * .215 * w, 1.20]); a = rz(twist); sh = a @ sh; h = np.array(hands[i], float); j, h = bend(sh, h, .27, .27, a @ np.array([-.35, s * .9, -.75])); L.append(limb(sh, j, h, [.072, .070, .062, .056, .054])); feet.append(h)
         for i, s in enumerate((1, -1)):
             hip = np.array([0, s * .095 * w, .70])
