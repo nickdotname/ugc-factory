@@ -40,7 +40,7 @@
         {
           "account": "date_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
@@ -49,7 +49,7 @@
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -93,7 +93,7 @@
         {
           "account": "date_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "cancelled",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
@@ -102,7 +102,7 @@
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
