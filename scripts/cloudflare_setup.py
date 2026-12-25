@@ -15,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 API = 'https://api.cloudflare.com/client/v4'
 WORKER, DASHBOARD, MONTH = 'cq-connect', 'dashboard.closequarters.vip', '730h'
+ACCOUNT = 'b98caccd9777a9ee5057d4005016ba3d'      # an id, not a secret: it is in every Cloudflare check link on this repo
 READ_ONLY = {'id', 'uid', 'aud', 'created_at', 'updated_at'}
 
 
@@ -53,8 +54,13 @@ def longer_app(app: dict) -> dict:
 
 
 def account() -> str:
-    for a in call('GET', '/accounts') or []:
-        if any(s.get('id') == WORKER for s in call('GET', '/accounts/%s/workers/scripts' % a['id']) or []): return a['id']
+    """The account that holds the worker. A token without "Account Settings: Read" lists no accounts, so the known one is asked too."""
+    ids = [a['id'] for a in call('GET', '/accounts') or []]
+    print('accounts the token lists: %d' % len(ids))
+    for i in dict.fromkeys(ids + [ACCOUNT]):
+        names = [w.get('id') for w in call('GET', '/accounts/%s/workers/scripts' % i) or []]
+        if WORKER in names: return i
+        print('an account with %d workers: %s' % (len(names), ', '.join(sorted(map(str, names)))))
     raise SystemExit('no worker called %s in any account this token can see' % WORKER)
 
 
