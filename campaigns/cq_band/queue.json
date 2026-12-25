@@ -1,57 +1,47 @@
 {
-  "generated_at": "2026-12-24T11:44:34.116586Z",
+  "generated_at": "2026-12-25T09:37:34.517875Z",
   "items": [
     {
-      "id": "b44b53ed-8087-4475-a26b-35c26684760d",
-      "scheduled_for": "2026-12-24T18:20:00-05:00",
-      "rendered_at": "2026-12-24T09:35:55.543113Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-24/b44b53ed-8087-4475-a26b-35c26684760d.mp4",
-      "caption": "Full Ride, in oil, glass, thread, clay, paper and light\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband",
+      "id": "e4550ee7-bd9b-4834-a27d-b3f09d58cd88",
+      "scheduled_for": "2026-12-25T18:20:00-05:00",
+      "rendered_at": "2026-12-25T09:37:34.517875Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-25/e4550ee7-bd9b-4834-a27d-b3f09d58cd88.mp4",
+      "caption": "every part of Silver and Gold soloed in front of a crowd that only answers what is playing\nSilver and Gold – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems",
       "title": null,
       "parts": {
-        "hook": "hook_30.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.681,
-        "anchor_y": 0.63,
+        "anchor_x": 0.303,
+        "anchor_y": 0.599,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "full_ride",
+      "creative": "silver_and_gold",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Full Ride, one of the 15 songs on EDUCATION",
+      "first_comment": "Silver and Gold is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-15992649-4546-4097-865f-79750ff5ceee",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T18:20:00-05:00"
-        }
-      ],
+      "cover_at_ms": 13000,
+      "posts": [],
       "captions": {
-        "instagram": "Full Ride, in oil, glass, thread, clay, paper and light\nFull Ride – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Full Ride — Close Quarters · EDUCATION"
+        "instagram": "every part of Silver and Gold soloed in front of a crowd that only answers what is playing\nSilver and Gold – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
