@@ -56,7 +56,7 @@ def sounds_pisa(plan):
     out += [('bell', d, 1.0), ('boom', d, .9), ('cheer', d + .05, .6)] + [('bell', t, .55) for t in beats_in(plan, s('ring'), every=2)[1:]]
     b = s('town'); out += [('creak', b['t0'] + .05, .8), ('cheer', b['t0'] + .1, .8)] + [('thud', t, .5) for t in beats_in(plan, b)[2:]]
     b = s('today'); out += [('chime', b['t0'] + .1, .25), ('click', said(plan, 'today', 'PHOTO', 1.6), .8)]
-    b = s('nose'); out += [('pop', b['t0'] + .42 * (b['t1'] - b['t0']), .8), ('creak', b['t1'] - .28, .7)]
+    b = s('nose'); out += [('pop', b['t0'] + .42 * (b['t1'] - b['t0']), .8), ('creak', b['t1'] - .45, .7)]
     h = s('again')['hit']; return out + [('creak', s('again')['t0'], .8), ('boom', h, .9), ('bell', h, .6), ('cheer', h, .8)]
 
 
