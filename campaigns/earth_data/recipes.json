@@ -7135,6 +7135,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_under_745015.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "under",
+   "seed": 745015,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "place": "banda",
+    "quakes": 13345,
+    "deepest": 676,
+    "t0": 0.421,
+    "t1": 22.154,
+    "trial": true
+   },
+   "knobs": {
+    "place": "banda",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
