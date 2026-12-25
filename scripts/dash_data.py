@@ -182,13 +182,21 @@ def followers(hist, name, today):
     return out
 
 
+TAPS_EVERY = timedelta(hours=3)
+
+
 def taps(old):
     """{account: {link, taps7, taps, tap_last}}: each account's bio-link path and its last 7 days of taps, from
     link/worker.js's /stats (no secret needed). When the worker cannot be read, each account keeps what the last
-    data.json said."""
+    data.json said. Asked every TAPS_EVERY only: one answer costs the worker 22 KV lists, and at a run every 5 minutes
+    that ate Cloudflare's 1,000 free lists a day before breakfast, for every worker on the account (2026-12-22 to 25)."""
     prev = {a.get('name'): a for a in old.get('accounts') or []}
-    out = {name: {f: (prev.get(name) or {}).get(f) for f in ('taps7', 'taps', 'tap_last', 'listens7')} | {'link': '/' + k}
-           for k, name in LINKS.items()}
+    out = {name: {f: (prev.get(name) or {}).get(f) for f in ('taps7', 'taps', 'tap_last', 'listens7', 'taps_ig', 'taps_at') if f in (prev.get(name) or {}) or f != 'taps_ig'}
+           | {'link': '/' + k} for k, name in LINKS.items()}
+    now = datetime.now(timezone.utc)
+    asked = max((str(r['taps_at']) for r in out.values() if r.get('taps_at')), default=None)
+    if asked and now - datetime.fromisoformat(asked) < TAPS_EVERY: return out
+    for r in out.values(): r['taps_at'] = now.isoformat(timespec='seconds')
     site = os.path.join(ROOT, 'site.yaml')
     if not os.path.exists(site): return out
     try:
