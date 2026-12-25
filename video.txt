@@ -1,0 +1,9 @@
+Time: 00:45.73 (Saving: 00:00.02)
+Time: 00:37.91 (Saving: 00:00.02)
+Time: 00:28.77 (Saving: 00:00.02)
+Time: 00:30.62 (Saving: 00:00.02)
+Time: 00:23.94 (Saving: 00:00.02)
+Time: 00:31.12 (Saving: 00:00.02)
+Time: 00:00.74 (Saving: 00:00.01)
+night80 video 540x960 5 lights 199 s
+exit 0 4 cpus
