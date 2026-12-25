@@ -782,10 +782,15 @@ class TestEndCard:
         ))
         length = renderer.probe(with_card).duration_sec
         # Identical early on (including the first pass of the looped clip)...
-        assert frame_bytes(plain, 1.0) == frame_bytes(with_card, 1.0)
-        assert frame_bytes(plain, 3.5) == frame_bytes(with_card, 3.5)
+        # (a plain post copies the clip and a carded one is encoded: the same picture, not the same bytes)
+        def apart(at: float) -> int:
+            one, two = frame_bytes(plain, at), frame_bytes(with_card, at)
+            assert one and len(one) == len(two)
+            return max(abs(x - y) for x, y in zip(one, two))
+
+        assert apart(1.0) <= 6 and apart(3.5) <= 6
         # ...and different in the last second, where the card is drawn.
-        assert frame_bytes(plain, length - 0.4) != frame_bytes(with_card, length - 0.4)
+        assert apart(length - 0.4) > 20
 
 
 class TestSilentAccountAlert:

@@ -61,7 +61,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 75         # 60 until 2026-12-19: stare's long form runs 60-63 s (Instagram Reels take 90)

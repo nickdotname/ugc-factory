@@ -567,3 +567,9 @@ When you index a grid by frames, use the real hop: 5 ms at 22,050 Hz is 110.25 s
 - **three.js `ShaderPass` copies its uniforms, and a render target's texture cannot be copied: it becomes null and the picture is black, with no error** (2026-12-24, journey_kit.js). Set such textures on `pass.uniforms` after making the pass.
 - **Hand-started renders can starve the clock** (2026-12-25): GitHub gives the account a fixed number of runners at once. Several film renders of 8-14 jobs held them all, so publish runs waited 27 minutes, the 06:45 one was cancelled in the queue and the nightly studio never started. Keep film renders to 6 jobs at once and none queued from 06:30 to 07:00 UTC; publish.yml now also starts the studio at 07:15, 07:45 or 08:15 when no run exists since 06:40.
 - **The dashboard froze and crashed** (2026-12-25): Posted drew every post at once (2,715 `<video>`, 77,000 elements) and made a new `Intl.DateTimeFormat` for every post for every day in the list, over 100,000 of them; the 5-minute refresh and every return to the tab threw it all away and drew it again. A failed refresh wiped the page. And 879 of 2,639 posted videos had already been deleted with their release, so tapping them opened a black player. The rules that prevent it are in [[dashboard]].
+
+## Cloudflare's 1,000 KV lists a day are for the whole account (2026-12-25)
+The dashboard's 5-minute run asked the link worker for `/stats`, 22 lists each: the allowance was gone hours after midnight
+UTC, `/connect/pickup` then answered 500 all day (tokens waited until the next day) and bio taps stood still. Now taps are
+asked for every 3 hours (`TAPS_EVERY`), and the connect worker also names waiting items in one key it can read without a list.
+The connect worker's name in Cloudflare is not `cq-connect`; `scripts/cloudflare_setup.py` finds it by its store.

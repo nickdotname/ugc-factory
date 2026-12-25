@@ -83,6 +83,12 @@ class Treatment:
         ratio = long_side / short_side
         return (math.cos(theta) + ratio * math.sin(theta)) - 1.0
 
+    @property
+    def leaves_picture_alone(self) -> bool:
+        """Nothing here changes a pixel or a frame time (every cosmetic knob at 0)."""
+        return not (self.zoom or self.rotate_deg or self.brightness or self.hue_deg or self.grain or self.mirror
+                    or self.trim_start) and self.saturation == 1.0 and self.speed == 1.0
+
     def video_filters(self, width: int, height: int, fps: int) -> str:
         """The filter chain, in the only order that composes correctly.
 

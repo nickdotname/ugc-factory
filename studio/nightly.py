@@ -1024,7 +1024,7 @@ def end_credit(out, song_dir, seed, forced=None):
                       "drawtext=fontfile=%s:textfile=%s:fontcolor=0xffd84a:fontsize=h*0.022:x=(w-tw)/2:y=h*0.505:%s"
                       ) % (st, fm, t3, a, fb, t1, fs, a, fm, t2, a)
                 tmp = out[:-4] + '.card.mp4'
-                r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', vf, '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '21'), '-preset', 'veryfast',
+                r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', vf, '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '16'), '-preset', 'medium',
                                     '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart', tmp], capture_output=True, text=True)
                 for f in (t1, t2, t3): os.remove(f)
                 if r.returncode == 0 and os.path.exists(tmp): os.replace(tmp, out); done = True
@@ -1073,9 +1073,13 @@ def render(job, solo=False):
     # finished video is recorded and ingested; the skipped ones come back the next night.
     if past_budget():
         print('   skip %s: past the night\'s %s-minute budget' % (os.path.basename(out), os.environ.get('CQ_BUDGET_MIN')), flush=True); return None
-    # Moving colour fields fall apart into blocks at a low bitrate, and Instagram re-encodes whatever it is given,
-    # so they get the most room; the flat-colour desktop and waveform styles need less.
-    crf, cap, buf = ('23', '6M', '12M') if style in VISUAL else ('24', '4M', '8M')
+    # Moving colour fields fall apart into blocks at a low bitrate, and Instagram re-encodes whatever it is given. The cap
+    # was 6M (4M for the flat styles) until 2026-12-25, when Dylan saw our busy videos "a little more pixely" than others':
+    # quality now sets the size and the cap only stops a runaway, lower for a long video so it stays under the
+    # 100 MB a post may weigh. The post step passes the file through untouched when it can (src/render.py).
+    crf, most = ('17', 20) if style in VISUAL else ('18', 14)
+    most = max(6, min(most, int(92 * 8 / max(1.0, float(t1) - float(t0)))))
+    cap, buf = '%dM' % most, '%dM' % (2 * most)
     env = dict(os.environ, PYTHONFAULTHANDLER='1', CQ_WINDOW='%s,%s' % (t0, t1), CQ_CRF=os.environ.get('CQ_CRF', crf), CQ_PRESET=os.environ.get('CQ_PRESET', 'medium'),
                CQ_MAXRATE=os.environ.get('CQ_MAXRATE', cap), CQ_BUFSIZE=os.environ.get('CQ_BUFSIZE', buf))
     if len(job) > 6 and not job[6]: env['CQ_LYRICS'] = 'none'
