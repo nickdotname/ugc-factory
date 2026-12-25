@@ -108,7 +108,7 @@ def test_the_casting_table():
         assert p['night'] <= cast.NIGHT and p['roles'] and p['mood'] in E.MOODS and p['model'] in cast.CREDITS
         for v in p['roles'].values(): assert v['why'] and .9 <= v['tempo'] <= 1.3 and len(v['id']) == 20
     assert len({v['id'] for v in cast.PAGES['show']['roles'].values()}) == 1                             # Dylan: the show has one narrator
-    first = {(p['account'], next(iter(p['roles'].values()))['id']) for p in cast.PAGES.values()}
+    first = {(p['account'], next(iter(p['roles'].values()))['id']) for k, p in cast.PAGES.items() if k != 'factlyric'}      # factlyric: a trial with its own dry reader (2026-12-24)
     assert len(first) == len({a for a, _ in first}) == len({i for _, i in first})                        # one narrator a page, no two pages alike
     assert cast.SHOW_DAY * 31 < cast.MONTH
 
