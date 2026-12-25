@@ -1,0 +1,56 @@
+# The two New York films (studio/nycmore). Runs only on pushes to nycmore-try; the first words of the commit message say what:
+# "stills pigeon 0,45,75 50 16" (film, frames, scale %, samples), "film ferry 100 24", or "patch RUN pigeon 84-150 100 24" (redraws those frames over an earlier
+# film run's, two days at most). At most five machines. Results: branch nycmore-out (stills/, pigeon.mp4, ferry.mp4). Nothing is posted.
+name: nycmore-try
+on:
+  push:
+    branches: [nycmore-try]
+permissions:
+  contents: write
+  actions: read
+concurrency: {group: nycmore-try, cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {what: "${{ steps.p.outputs.what }}", film: "${{ steps.p.outputs.film }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: python3 studio/nycmore/plan.py >> "$GITHUB_OUTPUT"
+  draw:
+    needs: plan
+    if: needs.plan.outputs.what != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: {frames: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q numpy pillow "bpy==5.3.1" || pip install -q numpy pillow "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/
+          python3 studio/nycmore/render.py ${{ needs.plan.outputs.film }} frames --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} | grep -E "@@|Error|error"
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ strategy.job-index }}", path: frames, retention-days: 2, if-no-files-found: error}
+  join:
+    needs: [plan, draw]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - if: needs.plan.outputs.old != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true, run-id: "${{ needs.plan.outputs.old }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true}
+      - uses: actions/upload-artifact@v4
+        with: {name: frames-all, path: frames, retention-days: 2}
+      - env: {T: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", FILM: "${{ needs.plan.outputs.film }}"}
+        run: bash studio/nycmore/publish.sh

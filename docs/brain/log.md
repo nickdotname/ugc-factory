@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25 (Dylan: "the Staten Island ferry and a pigeon flying around the landmarks", "a good connection to bird brain too"): **`nycmore`** for @nyc.daily.aesthetic, **paused** until he has seen the samples: two 3D films, `pigeon` (the hero of his game Birdbrain, now a reusable 3D character, `studio/nycmore/bird.py`) and `ferry`. Posts a day unchanged. [[styles]]
 - 2026-12-25: **sharper uploads** (Dylan: "a little more pixely than others on our more intense videos"): the nightly renders were held to 6 Mbit/s (4 for flat styles) at CRF 23, then encoded again at CRF 21 veryfast in the post step, then by Instagram. Now CRF 17 with a 20M ceiling, and the post step copies the picture when nothing changes it.
 - 2026-12-25: taps read every 3 h instead of every 5 min, and token pickup no longer needs a KV list ([[traps]]).
 - 2026-12-25: **`cloudflare` workflow** (dispatch only): deploys the connect worker, gives it YT_CLIENT_SECRET, and keeps a dashboard sign-in for a month, so nobody has to sign in to Cloudflare for it.
