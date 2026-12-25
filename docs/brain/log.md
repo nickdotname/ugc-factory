@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: `seesound` for @how.does.that, **paused** until Dylan has seen the sample (after the pedals-and-oscilloscope reel he sent; explanations belong on this page, he said): one guitar take, one box, a scope drawn from the very sound you hear. First film `late`: chorus, echo and reverb are a copy that comes late. [[styles]]
 - 2026-12-25 (Dylan: "look into rotation"): @rotation.illusions has two outcomes, ~170 or 1,200-2,500 views; the share that gets past the first audience fell from 16 of 18 (12-18/19) to 12 of 34 since 12-20. Those that pass are skipped less (37% v 43%) and watched longer (9.5 s v 6.7 s). The old spinning shapes had filled most slots; the new formats start posting 12-25/26, `lift` 1 -> 2, `illusion` 2 -> 1. Look again 12-29.
 - 2026-12-25 (09:49, Dylan): cartoons are exempt from the AI label, so narrated animations carry neither the caption line nor the label; `ai_voice` is only for a film that looks real.
 - 2026-12-25 (08:58, Dylan said yes): the cold openers are on for half of the lyric videos (`cold_open` in nightly.yaml).
