@@ -33,7 +33,7 @@ jobs:
         with: {python-version: "3.13"}
       - run: |
           set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
-          pip install -q numpy "bpy==5.3.1" || pip install -q numpy "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/
+          pip install -q numpy pillow "bpy==5.3.1" || pip install -q numpy pillow "bpy==5.3.1" --extra-index-url https://download.blender.org/pypi/
           python3 studio/nycmore/render.py ${{ needs.plan.outputs.film }} frames --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} | grep -E "@@|Error|error"
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ strategy.job-index }}", path: frames, retention-days: 2, if-no-files-found: error}
