@@ -8,7 +8,7 @@ import timing as T
 G0, G = T.grid('places'); BAR = G[::16]; DUR = G[-1]; N = T.FRAMES['places']
 CX = -.7                                                                # the middle of the living room
 # seconds, where the lens is, what it looks at, field of view (up and down)
-KEYS = [(0.00, .52, .12, 1.52, -.16, 3.4, 1.12, 74), (1.60, .42, .62, 1.52, -.02, 3.4, 1.18, 73), (BAR[2] - .25, .20, 1.72, 1.52, .08, 3.6, 1.34, 72), (BAR[2] + .55, .12, 3.00, 1.55, .12, 6.0, 1.42, 74), (BAR[3], .12, 5.15, 1.56, .10, 9.0, 1.42, 76),
+KEYS = [(0.00, .62, .10, 1.52, -.34, 3.4, 1.10, 74), (1.60, .54, .50, 1.52, -.28, 3.4, 1.14, 73), (BAR[2] - .25, .20, 1.72, 1.52, .08, 3.6, 1.34, 72), (BAR[2] + .55, .12, 3.00, 1.55, .12, 6.0, 1.42, 74), (BAR[3], .12, 5.15, 1.56, .10, 9.0, 1.42, 76),
         (BAR[4], .08, 8.35, 1.56, -.25, 12.0, 1.36, 76), (BAR[5], -.28, 10.45, 1.56, -.62, 14.0, 1.40, 74), (BAR[6], CX, 13.00, 1.62, CX, 18.0, 1.62, 76), (BAR[6] + 1.0, CX, 14.75, 1.70, CX, 19.0, 1.62, 77), (BAR[7] + .5, CX + .06, 15.55, 1.72, CX, 19.2, 1.60, 74), (BAR[8] + .6, CX + .12, 16.05, 1.68, CX, 19.2, 1.50, 70), (BAR[9] + .3, CX + .05, 16.95, 1.52, CX - .02, 19.2, 1.36, 68), (DUR, CX, 17.35, 1.46, CX - .04, 19.2, 1.32, 67)]
 
 
@@ -27,7 +27,7 @@ nod = lambda t, ph=0.0: .5 + .5 * math.cos(2 * math.pi * (beat(t) + ph))        
 class Film:
     def __init__(self, spp, scale):
         import kit as K, people as P
-        self.K, self.P = K, P; P.forget(); self.s = K.start(spp, scale, '#0b0a14', .25, 'AgX - Punchy', .25); self.cam = K.Camera(); self.path = camera(); self.guests = []; self.bath(); self.hall(); self.kitchen(); self.living()
+        self.K, self.P = K, P; P.forget(); self.s = K.start(spp, scale, '#0b0a14', .25, 'AgX - Punchy', .25); self.cam = K.Camera(); self.path = camera(); self.fill = K.area((0, 0, 0), (0, 1, 0), .5, '#ffe9d2', 5); self.guests = []; self.bath(); self.hall(); self.kitchen(); self.living()
 
     def guest(self, *a, **k): kind = k.pop('kind', 'stand'); g = self.P.Guest(*a, **k); g.kind = kind; g.i = len(self.guests); self.guests.append(g); return g
 
@@ -43,7 +43,7 @@ class Film:
         for z in (.52, 1.50): K.rbox((.62, .062, .72), (.4435, 0, z), m('door2', '#e8a02a', .28, coat=.6), .03, self.dr)
         for sy in (-1, 1): K.ball(.036, (.80, sy * .075, 1.02), chrome, self.dr); K.Tube([(.80, 0, 1.02), (.80, sy * .06, 1.02)], .014, chrome, 4, 10, self.dr)
         self.tow = K.rbox((.36, .05, .62), (.40, -.05, 1.50), m('towel', '#4a63e0', .95, bump=.5), .024, self.dr)
-        tub = K.empty((-.86, 1.72, 0)); self.tub = tub; K.lathe([(.27, .16), (.335, .20), (.375, .34), (.40, .52), (.425, .57), (.432, .60), (.41, .62), (.385, .60), (.36, .50), (.33, .34), (.26, .30), (.02, .295)], white, parent=tub, scale=(.92, 1.98, 1), n=56)
+        tub = K.empty((-.84, 2.20, 0)); self.tub = tub; K.lathe([(.27, .16), (.335, .20), (.375, .34), (.40, .52), (.425, .57), (.432, .60), (.41, .62), (.385, .60), (.36, .50), (.33, .34), (.26, .30), (.02, .295)], white, parent=tub, scale=(.92, 1.98, 1), n=56)
         for sx in (-1, 1):
             for sy in (-1, 1): K.Tube([(sx * .22, sy * .50, .20), (sx * .29, sy * .58, .10), (sx * .27, sy * .60, .02)], [.035, .045, .03], m('brass', '#e0aa45', .2, metal=1), 8, 12, tub)
         r = random.Random(4); foam = m('foam', '#ffffff', .5, sss=.3)
@@ -54,7 +54,7 @@ class Film:
         K.rbox((.50, .62, .16), (1.10, 1.95, .84), white, .06); K.lathe([(.16, 0), (.20, .02)], m('hole', '#cfd8d6', .1, coat=1), (1.07, 1.95, .913), 28, scale=(.9, 1.2, 1)); K.lathe([(.14, 0), (.09, .1), (.08, .6), (.12, .78)], white, (1.15, 1.95, 0), 28); K.Tube([(1.29, 1.95, .92), (1.27, 1.95, 1.13), (1.17, 1.95, 1.16), (1.12, 1.95, 1.08)], .018, chrome, 14, 12)
         K.rbox((.03, .66, .86), (1.335, 1.95, 1.72), trim, .012); K.plane((1.317, 1.65, 1.32), (0, .60, 0), (0, 0, .80), m('mirror', '#f2f6f6', .02, metal=1)); self.cup = K.empty((1.02, 2.20, .925)); K.lathe([(.032, 0), (.038, .10), (.034, .10), (.028, .01)], m('mug', '#ffc91f', .2, coat=1), parent=self.cup, n=20); [K.Tube([(0, 0, .02), (x, -.01, .19)], .008, m('br' + c, c, .3), 4, 8, self.cup) for x, c in ((.035, '#1f5fd6'), (-.03, '#e23d2e'))]
         K.lathe([(.055, 0), (.055, .10)], m('paper', '#fffaf2', .9), (1.27, 2.92, .74), 24, rot=(math.pi / 2, 0, 0)); K.plane((1.215, 2.82, .38), (0, .10, 0), (0, 0, .36), m('paper2', '#fffaf2', .9)); K.lathe([(.17, .0), (.13, .12), (.15, .36), (.21, .43), (.22, .455), (.05, .46)], white, (1.02, 2.92, 0), 32, scale=(1.2, .95, 1)); K.rbox((.20, .42, .36), (1.24, 2.92, .64), white, .05)
-        K.lathe([(.36, 0), (.38, .012), (.35, .022)], m('mat', '#ffc91f', .95, bump=.6), (.42, 1.75, .002), 40, scale=(.9, 1.3, 1)); K.lathe([(.16, 0), (.17, -.05), (.10, -.10), (.02, -.12)][::-1], m('lamp', '#fff4dd', .4, glow=3), (.05, 1.75, 2.55), 28); K.area((.05, 1.6, 2.38), (.05, 1.7, 0), .7, '#fff0dc', 34); K.area((.3, -.9, 2.2), (-.3, 2.2, .8), .8, '#ffd9d2', 14)
+        K.lathe([(.36, 0), (.38, .012), (.35, .022)], m('mat', '#ffc91f', .95, bump=.6), (.45, 2.35, .002), 40, scale=(.9, 1.3, 1)); K.lathe([(.16, 0), (.17, -.05), (.10, -.10), (.02, -.12)][::-1], m('lamp', '#fff4dd', .4, glow=3), (.05, 1.75, 2.55), 28); K.area((.05, 1.6, 2.38), (.05, 1.7, 0), .7, '#fff0dc', 34); K.area((.3, -.9, 2.2), (-.3, 2.2, .8), .8, '#ffd9d2', 14)
 
     def hall(self):
         K = self.K; m = K.mat; w = m('wallpaper', '#d5402b', .75, tex='stripe', col2='#e8613a', size=.14); d = m('panel', '#7c1f26', .4, coat=.4); x0, x1, y0, y1, h = -.78, .98, 3.5, 8.45, 2.6; fl = m('boards', '#9a5a2c', .3, coat=.4, tex='planks', col2='#4a2714', size=.11, grout=.05); K.plane((x0, 3.4, 0), (0, y1 - 3.4, 0), (x1 - x0, 0, 0), fl); K.plane((x0, 3.4, h), (x1 - x0, 0, 0), (0, y1 - 3.4, 0), m('hceil', '#f1c9a0', .8))
@@ -128,12 +128,12 @@ class Film:
         for x, y, z, r in ((-.62, .05, 1.22, .24), (.62, .02, 1.30, .27), (-.78, .38, .92, .17)): K.Tube([(x, y, .02), (x, y, z)], .011, ch, 4, 8, e); q = K.empty((x, y, z), e); K.lathe([(r, 0), (r * .5, .016), (.05, .03), (.012, .05)], gold, parent=q, n=40); self.cym.append(q)
 
     def set(self, f):
-        t = f / 30; K = self.K; c = self.path[f]; self.cam.set(c[:3], c[3:6], c[6]); b = beat(t); eye = c[:3]; two = math.pi * 2; self.dr.rotation_euler[2] = door(t) * 1.60
+        t = f / 30; K = self.K; c = self.path[f]; self.cam.set(c[:3], c[3:6], c[6]); self.fill.rotation_mode = 'QUATERNION'; self.fill.location = c[:3] + np.array([0, -.15, .45]); self.fill.rotation_quaternion = self.cam.o.rotation_quaternion; b = beat(t); eye = c[:3]; two = math.pi * 2; self.dr.rotation_euler[2] = door(t) * 1.60
         tb = float(np.interp(t, [BAR[6] + .35, BAR[8] + 1.3], [0, 1])); inroom = c[1] > 9.0                          # the bathtub has gone ahead
-        for kid in (self.tub,): kid.location = (CX + 3.3 - 7.4 * tb, 17.75, 1.80 + .05 * math.cos(two * b) + .03 * math.sin(two * b / 4)) if inroom else (-.86, 1.72, 0); kid.rotation_euler = (.03 * math.sin(two * b / 4), .07 * math.sin(two * b / 2), -1.15 + .25 * math.sin(two * b / 8)) if inroom else (0, 0, 0); kid.scale = (1, 1, 1)
+        for kid in (self.tub,): kid.location = (CX + 3.3 - 7.4 * tb, 17.75, 1.80 + .05 * math.cos(two * b) + .03 * math.sin(two * b / 4)) if inroom else (-.84, 2.20, 0); kid.rotation_euler = (.03 * math.sin(two * b / 4), .07 * math.sin(two * b / 2), -1.15 + .25 * math.sin(two * b / 8)) if inroom else (0, 0, 0); kid.scale = (1, 1, 1)
         hop = max(0, math.sin(two * b)) ** 2 * .010 if not inroom else 0; self.duck.location[2] = .635 + hop; self.duck.rotation_euler[2] = .5 + .10 * math.sin(two * b / 2); self.cup.location[2] = .925 + hop * .6; self.disc.rotation_euler[1] = -t * .85
         for g in self.guests:
-            y = 1.72 if g.kind == 'tub' and not inroom else 17.7 if g.kind == 'tub' else g.at[1]; near = -1.2 < y - eye[1] < (30 if y > 13 else 9); g.hide(not near or (y > 13 and eye[1] < 5.0))
+            y = 2.6 if g.kind == 'tub' and not inroom else 17.7 if g.kind == 'tub' else g.at[1]; near = -1.2 < y - eye[1] < (30 if y > 13 else 9); g.hide(not near or (y > 13 and eye[1] < 5.0))
             if not near: continue
             self.act(g, t, b, eye, inroom)
         self.cath.rotation_euler = (.12 * math.sin(two * b / 2), 0, .10 * math.sin(two * b / 4)); w = math.sin(two * b / 4); self.tail.set([(.1, .28, .05), (.25, .2, .0), (.3 + .03 * w, .0, -.1), (.26 + .13 * w, -.05, -.25)], [.03, .028, .024, .02]); [q.__setattr__('rotation_euler', (.10 * math.cos(two * (b + .1 * i)), .06 * math.sin(two * b), 0)) for i, q in enumerate(self.cym)]

@@ -87,12 +87,12 @@ def rbox(size, at, m, r=.03, parent=None, seg=3, rot=None):
     return o
 
 
-def lathe(prof, m, at=(0, 0, 0), n=40, parent=None, scale=(1, 1, 1), sub=0, rot=None):
+def lathe(prof, m, at=(0, 0, 0), n=40, parent=None, scale=(1, 1, 1), sub=0, rot=None, caps=(True, True)):
     """prof: (radius, height) from bottom to top."""
     v, f = [], []; k = len(prof)
     for r, h in prof: v += [(max(r, 1e-4) * math.cos(2 * math.pi * i / n), max(r, 1e-4) * math.sin(2 * math.pi * i / n), h) for i in range(n)]
     for j in range(k - 1): f += [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for i in range(n)]
-    f += [tuple(range(n))[::-1], tuple((k - 1) * n + i for i in range(n))]; o = mesh(v, f, m, None, True, parent, at); o.scale = scale
+    f += [tuple(range(n))[::-1]] * caps[0] + [tuple((k - 1) * n + i for i in range(n))] * caps[1]; o = mesh(v, f, m, None, True, parent, at); o.scale = scale
     if rot: o.rotation_euler = rot
     if sub: s = o.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = sub
     return o

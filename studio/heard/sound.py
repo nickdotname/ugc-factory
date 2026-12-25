@@ -36,8 +36,8 @@ def attacks(x, g, thr=.2, gap=.09):
         if w[p] < 1.5 * before[p]: continue
         a, b = max(0, p - 30), min(len(e), p + 14); seg = e[a:b]; j = i = int(np.argmax(seg)); lo = seg[:i + 1].min()
         while j > 0 and seg[j] > lo + .25 * (seg[i] - lo): j -= 1
-        t = (a + j) / 1000; k = int(np.argmin(np.abs(g - t))); out.append(dict(t=round(t, 4), step=k, off=round(float(t - g[k]) * 1000, 1), s=round(float(w[p] / top), 2)))
-    return out
+        t = (a + j) * h / SR; k = int(np.argmin(np.abs(g - t))); out.append(dict(t=round(t, 4), step=k, off=round(float(t - g[k]) * 1000, 1), s=round(float(w[p] / top), 2)))
+    return [x for x in out if x['t'] < g[-1] - .03]
 
 
 def circle(out, stems):
