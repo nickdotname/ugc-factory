@@ -3321,6 +3321,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_notes_him_100595.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "notes_him",
+   "seed": 100595,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "caption": "he runs track",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m279",
+    "kind": "friend",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_notes_him_583543.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "notes_him",
+   "seed": 583543,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "caption": "its up here somewhere",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m259",
+    "kind": "self",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -3331,13 +3407,11 @@
     "m243",
     "m244",
     "m245",
-    "m246",
     "m247",
     "m248",
     "m249",
     "m250",
     "m251",
-    "m252",
     "m253",
     "m254",
     "m255",
