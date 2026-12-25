@@ -9086,6 +9086,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_fluid_791185.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "fluid",
+   "seed": 791185,
+   "window": [
+    31.99,
+    45.74
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a guitar to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "guitar",
+    "paint": "candy",
+    "opener": "typed",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.29,
+    "bass": 0.15,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
