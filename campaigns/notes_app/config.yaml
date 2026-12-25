@@ -77,7 +77,7 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: true     # 2026-12-21: Instagram restricted @moth.ate.my.notes (code 25, "User access is restricted"); no attempts until Dylan says so. Set to false to post again (and the nightly target with it). 
+  paused: false    # 2026-12-25: back on at 2 a day (Dylan: Account Status clear, only the monetization 'Established presence' note). 2026-12-21: Instagram restricted @moth.ate.my.notes (code 25, "User access is restricted"); no attempts until Dylan says so. Set to false to post again (and the nightly target with it). 
   dry_run: false
 
 video:

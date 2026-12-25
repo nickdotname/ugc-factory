@@ -1337,7 +1337,7 @@ targets:
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
     style: notes
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
-    paused: true               # 2026-12-21: page restricted by Instagram (campaigns/notes_app/config.yaml)
+    paused: false              # 2026-12-25: Dylan checked Account Status: features, removals and recommendation all clear (only a monetization note). Paused 2026-12-21: page restricted by Instagram
     per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
     join: 12
     retire: {look: [dusk, orchid, peach, berry, notes], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
