@@ -168,7 +168,7 @@ selection:
   performance_statistic: mean
   # false = post ONLY what lineup.yaml spells out.
   auto_fill: true
-  style_quota: {carts: 1, arcade3d: 1, jump: 1, boss: 1, claw: 1, insides: 1, arcadetake: 1, brick: 2}   # 2026-12-24 experiments: brick 2 (winning 1.45x). 2026-12-23 (Dylan: "Yes switch it all on"). Was {insides: 1, arcadetake: 1, brick: 1, listen: 1, claw: 1, boss: 1, jump: 1, familiar: 1, arcade3d: 1}   # 2026-12-23: jump live; arcade3d 2 -> 1 (paused until its five new worlds are seen), familiar back in its slot. 2026-12-22 new formats live (Dylan). 2026-12-17: listen 2 a day. 2026-12-16: brick and listen, one each; the old AI clips are never booked again
+  style_quota: {carts: 1, jump: 1, boss: 1, claw: 1, insides: 1, arcadetake: 1, brick: 3}   # 2026-12-25 Muse builder: arcade3d (median 17, n=7) off, its slot to brick. 2026-12-24 experiments: brick 2 (winning 1.45x). 2026-12-23 (Dylan: "Yes switch it all on"). Was {insides: 1, arcadetake: 1, brick: 1, listen: 1, claw: 1, boss: 1, jump: 1, familiar: 1, arcade3d: 1}   # 2026-12-23: jump live; arcade3d 2 -> 1 (paused until its five new worlds are seen), familiar back in its slot. 2026-12-22 new formats live (Dylan). 2026-12-17: listen 2 a day. 2026-12-16: brick and listen, one each; the old AI clips are never booked again
 
 # Legacy single-channel binding. Fan-out posts through accounts.yaml; this
 # only decides which network's limits captions are checked against first.
