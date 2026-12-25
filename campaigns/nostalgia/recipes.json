@@ -3762,6 +3762,67 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_inside_412672.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "inside",
+   "seed": 412672,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.3531,
+    "t1": 137.39476666666667,
+    "route": [
+     "bedroom",
+     "play",
+     "globe",
+     "weather",
+     "tank",
+     "bedroom"
+    ],
+    "seen": {
+     "1 play": [
+      1.75,
+      2.375
+     ],
+     "2 globe": [
+      5.0,
+      6.125
+     ],
+     "3 weather": [
+      7.125,
+      7.667
+     ],
+     "4 tank": [
+      9.958,
+      10.625
+     ]
+    },
+    "line": "where the toys go when you grow up",
+    "trial": true
+   },
+   "knobs": {
+    "route": "play",
+    "hunt": "sock",
+    "words": "home",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "menu": {
@@ -4322,7 +4383,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "defrag": null,
@@ -4338,7 +4399,7 @@
    "sides": 2,
    "defrag": 0,
    "liminal": 5,
-   "inside": 0,
+   "inside": 7,
    "corner": 3,
    "onenight": 3,
    "memory": 17,
