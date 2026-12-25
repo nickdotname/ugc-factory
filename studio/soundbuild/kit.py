@@ -240,9 +240,9 @@ def aim(p, d, up=(0, 0, 1), roll=0.0):
 
 
 # ---- the room --------------------------------------------------------------------------------------------------------------------
-def room(expo=0.0, sunny=1.0, back=True, top=True, warm=True, turn=2.2):
+def room(expo=0.0, sunny=1.0, back=True, top=True, beams=(1.5, 0, 4.5), turn=2.2):
     """A bench at z 0 in front of a wall, a window at the left. Light comes from there, late in the morning."""
-    sc = bpy.context.scene; sc.view_settings.exposure = expo; bl.sky('interior', .24, turn); way = bl.toward((-118, 34)); bl.sun(way, 5.6 * sunny, '#ffdca6', 1.2); bl.area((-15, -5, 13), (0, 0, 2), (9, 11), 5200, '#e4eeff'); bl.area((9, -13, 11), (0, 0, 3), (10, 8), 900, '#ffd9ae')
+    sc = bpy.context.scene; sc.view_settings.exposure = expo; bl.sky('interior', .24, turn); way = bl.toward((-118, 34)); bl.sun(way, 5.6 * sunny, '#ffdca6', .9); beams and bl.window_shadow(way, beams, (5.2, 6.4), .55, 30, 3, 2); bl.area((-15, -5, 13), (0, 0, 2), (9, 11), 5200, '#e4eeff'); bl.area((9, -13, 11), (0, 0, 3), (10, 8), 900, '#ffd9ae')
     if top: bl.boards(46, 17, 5, bl.wood('beech', .5, 13.0), 0.0, 1.5, .9, .02); bl.box((46, .5, 2.2), (0, -7.1, -1.4), bl.wood('oak', .5, 13.0), .05)
     if not back: return
     w = bl.plaster(WALL, 18.0); fr = bl.paint('#d9d2c4', .5, .1); bl.box((90, .5, 60), (0, 19, 14), w, 0); r = np.random.default_rng(8); oak = bl.wood('walnut', .55, 12.0)

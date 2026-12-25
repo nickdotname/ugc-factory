@@ -192,10 +192,11 @@ class Balls(Machine):
 class Shave(Shot):
     """A blade, a long curl, a clean cylinder."""
     def build(s):
-        room(-.02); bed(); s.c = Cylinder(groove_picture(s.rows), crank=False); s.h = Hand('tips', bend=(1, -3)); s.bl = Group(); s.bl.add(put(bl_box(.95, .10, .62, .03), steel(.12, '#dcd9d2'), T(0, 0, .28))); w = bl.wood('walnut', .4, 5.0); s.bl.add(put(lathe(rounded([(0, 0), (.20, .02), (.27, .5), (.22, 1.4), (.0, 1.5)], 5), 28), w, T(0, -.02, .55), lay=w)); s.clean = Live(s.band(-1.0), wax(), 'clean'); a = np.linspace(0, 26, 260); s.ca = a; s.cu = Live(tube(s.curl(1.0), .03, 6), wax('#d8963c'), 'curl')
+        room(-.02); bed(); s.c = Cylinder(groove_picture(s.rows), crank=False); s.h = Hand('tips', bend=(1, -3)); s.bl = Group(); s.bl.add(put(bl_box(.95, .10, .62, .03), steel(.12, '#dcd9d2'), T(0, 0, .28))); w = bl.wood('walnut', .4, 5.0); s.bl.add(put(lathe(rounded([(0, 0), (.20, .02), (.27, .5), (.22, 1.4), (.0, 1.5)], 5), 28), w, T(0, -.02, .55), lay=w)); s.clean = Live(s.band(-1.0), wax(), 'clean'); a = np.linspace(0, 26, 260); s.ca = a; s.cu = Live(s.ribbon(1.0), wax('#d8963c'), 'curl')
     def band(s, x): n = 24; a = np.linspace(0, TAU, 160, endpoint=False); X = np.linspace(-LC / 2 + .02, max(-LC / 2 + .03, x), n)[:, None]; r = RC + .004; return np.stack([X * np.ones_like(a), r * np.sin(a)[None] * np.ones_like(X), r * np.cos(a)[None] * np.ones_like(X)], -1).reshape(-1, 3), grid(n, 160, True)
-    def curl(s, k): a = s.ca * k; r = .30 + .10 * np.sin(a * .37) + .006 * a; return np.stack([.12 * np.sin(a * .21) + .012 * a, -.30 - .055 * a * (1 + .02 * a) + r * np.cos(a) * .55, .05 - .010 * a * a * .30 + r * np.sin(a)], 1)
-    def frame(s, t, u): x = mix(-LC / 2 + .5, LC / 2 - .35, min(1, .08 + 1.0 * u)); tr = 1.4 * t; s.c.frame(-tr, 0, TURNS + 1); s.clean.set(s.band(float(x) + .35)[0]); at(s.clean.o, T(0, 0, Z0)); an = -.95; p = V3(x, RC * math.sin(an) * 1.0, Z0 + RC * math.cos(an)); M = T(*p) @ R('x', .95); s.bl.at(M); s.h.hold(M @ aim((.0, -.05, 1.15), (-.55, .62, -.55), (.1, .4, 1))); s.cu.set(tube(s.curl(.25 + .75 * min(1, t * .6)), .03, 6)[0]); at(s.cu.o, T(*p)); s.look((-4.4 + 1.0 * u, -11.0, 6.4), (.1, -1.0, 3.2), 6.0 - .4 * u, (0, -1.4, 3.5), .07)
+    def ribbon(s, k): c = s.curl(k); w = .23; v = np.stack([c - V3(w, 0, 0), c + V3(w, 0, 0), c + V3(w, .02, .02), c + V3(-w, .02, .02)], 1); return v.reshape(-1, 3), grid(len(c), 4, True)
+    def curl(s, k): a = s.ca * k; r = .34 + .10 * np.sin(a * .37) + .012 * a; return np.stack([.12 * np.sin(a * .21) + .012 * a, -.30 - .055 * a * (1 + .02 * a) + r * np.cos(a) * .55, .05 - .010 * a * a * .30 + r * np.sin(a)], 1)
+    def frame(s, t, u): x = mix(-LC / 2 + .5, LC / 2 - .35, min(1, .08 + 1.0 * u)); tr = 1.4 * t; s.c.frame(-tr, 0, TURNS + 1); s.clean.set(s.band(float(x) + .35)[0]); at(s.clean.o, T(0, 0, Z0)); an = -.95; p = V3(x, RC * math.sin(an) * 1.0, Z0 + RC * math.cos(an)); M = T(*p) @ R('x', .95); s.bl.at(M); s.h.hold(M @ aim((.0, -.05, 1.15), (-.55, .62, -.55), (.1, .4, 1))); s.cu.set(s.ribbon(.25 + .75 * min(1, t * .6))[0]); at(s.cu.o, T(*p)); s.look((-4.4 + 1.0 * u, -11.0, 6.4), (.1, -1.0, 3.2), 6.0 - .4 * u, (0, -1.4, 3.5), .07)
 
 
 def guitar():
@@ -252,14 +253,14 @@ class Light(Soot):
     """The sheet lies flat and a line of light goes over it."""
     def build(s):
         room(-.55, .35); s.m = s.soot(s.picture()); n, m = 60, 160; x = np.linspace(-4.6, 4.6, m); y = np.linspace(-2.6, 2.6, n); X, Y = np.meshgrid(x, y); Z = .05 + .30 * np.clip((np.abs(X) - 3.7) / .9, 0, 1) ** 2 + .02 * np.sin(X * 1.3 + Y); o = put((np.stack([X, Y, Z], -1).reshape(-1, 3), grid(n, m)), s.m, sharp=0); uv = np.stack(np.meshgrid(np.linspace(0, 1, m), np.linspace(0, .82, n)), -1).reshape(-1, 2); ix = np.empty(len(o.data.loops), 'i4'); o.data.loops.foreach_get('vertex_index', ix); o.data.uv_layers.new(name='UVMap').data.foreach_set('uv', uv[ix].astype('f4').ravel())
-        s.bar = Group(); d = once('blk', lambda: bl.metal('#25262a', .4)); s.bar.add(put(bl_box(.9, 7.4, .5, .08), d, T(0, 0, 1.9))); [s.bar.add(put(bl_box(.5, .5, 1.9, .06), d, T(0, sd * 3.5, .95))) for sd in (-1, 1)]; s.bar.add(put(bl_box(.10, 6.0, .04, .01), glow('#cfe4ff', 14.0), T(0, 0, 1.63))); l = bpy.data.lights.new('bar', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = .06, 5.6; l.energy = 420; l.spread = .5; l.color = srgb('#d4e6ff')[:3]; o = bpy.data.objects.new('bar', l); bpy.context.collection.objects.link(o); s.bar.add(o, M=T(0, 0, 1.60))
-    def frame(s, t, u): x = mix(-3.6, 3.2, ease(u * .96 + .02)); s.bar.at(T(float(x), 0, 0)); s.look((-1.6 + 1.6 * u, -8.8, 7.6), (.2 * u - .1, -.1, .6), 6.6 - .5 * u, (float(x) * .6, -.4, .1), .07)
+        s.bar = Group(); d = once('blk', lambda: bl.metal('#25262a', .4)); s.bar.add(put(bl_box(.42, 7.4, .36, .08), d, T(0, 0, 1.32))); [s.bar.add(put(bl_box(.42, .5, 1.3, .06), d, T(0, sd * 3.5, .65))) for sd in (-1, 1)]; s.bar.add(put(bl_box(.05, 6.4, .10, .01), glow('#cfe4ff', 16.0), T(.235, 0, 1.16))); l = bpy.data.lights.new('bar', 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = .05, 6.2; l.energy = 650; l.spread = .9; l.color = srgb('#d4e6ff')[:3]; o = bpy.data.objects.new('bar', l); bpy.context.collection.objects.link(o); s.bar.add(o, M=T(.30, 0, 1.12) @ R('y', -.45))
+    def frame(s, t, u): x = mix(-3.6, 3.2, ease(u * .96 + .02)); s.bar.at(T(float(x), 0, 0)); s.look((3.6 - 1.0 * u, -8.2, 6.6), (.3 * u - .1, -.1, .5), 6.0 - .5 * u, (float(x) * .6, -.4, .1), .07)
 
 
 class Last(Play):
     """The whole machine at the window, late sun, running."""
     def build(s): Machine.build(s, .0, sunny=1.25)
-    def frame(s, t, u): s.roll(); s.look((5.0 - 3.6 * u, -21.5 - 3.0 * u, 8.0 - .6 * u), (.6, -.6, 5.9), 11.6 + 2.0 * u - .10 * s.kick(), (-1, -4, 7), .13)
+    def frame(s, t, u): s.roll(); s.look((5.0 - 3.6 * u, -21.5 - 3.0 * u, 8.0 - .6 * u), (.1, -.6, 5.9), 11.6 + 2.0 * u - .10 * s.kick(), (-1, -4, 7), .13)
 
 
 SHOTS = dict(plug=Plug, sheet=Sheet, glue=Glue, hole=Hole, slide=Slide, hills=Cut, out=Out, wrap=Wrap, over=Over, screw=Screw, spiral=Spiral, blunt=Blunt, ride=Ride, sings=Sings, horn=Horn, wobble=Wobble, weight=Weight, faster=Faster, balls=Balls, shave=Shave, band=Band, go=Go,

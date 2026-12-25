@@ -39,6 +39,7 @@ def lay_out(story, per, read):
         if x.get('drop'): drop = a
         for e in ev:
             if e[0] == 'say':
+                if drop is None and cues and cues[-1]['shot'] == name: t -= .40          # he starts over the last breath of the line
                 at = t if drop is None or end is None else a + .30; d, ws = read(i, e[1]); src = e[1].split(); voices.append((i, round(at, 3), round(d, 3))); i += 1
                 for k, w in enumerate(ws): words.append(dict(w=src[k] if len(src) == len(ws) else w[0], t0=round(at + w[1], 3), t1=round(at + w[2], 3), b=n))
                 if end is None: t = at + (ws[-1][2] if ws else d) + .16
