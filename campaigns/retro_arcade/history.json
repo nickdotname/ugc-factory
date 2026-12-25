@@ -2810,8 +2810,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-ac1b49f1-4c9a-4a7b-acd3-649d55b322fb",
+      "post_ids": {
+        "retro_ig": "igo-ac1b49f1-4c9a-4a7b-acd3-649d55b322fb"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
