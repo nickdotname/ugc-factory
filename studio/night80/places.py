@@ -45,8 +45,8 @@ def video(seed, o):
     S.glow('tubes', 'shop', CREAM, 15)
     for y in (1.6, 4.0, 6.0):
         for a in (-6.4, -3.6, -.8, 1.6): S.box('tubes', a - .75, y - .06, zt - .16, a + .75, y + .06, zt - .1)
-    shelves(S, x0 + .4, x1 - .4, 6.85, .3, 2.75, 5); shelves(S, -6.9, -3.4, 3.7, .3, 1.75, 3); shelves(S, -2.6, .3, 3.7, .3, 1.75, 3)
-    S.box('wood', 1.0, 2.6, .2, 2.9, 3.2, 1.2); S.box('dark', 1.35, 2.8, 1.2, 1.85, 3.1, 1.5); S.person('ink', 2.35, 3.5, .2, 1.72, 'stand', face=-1); S.person('ink', -4.6, 4.6, .2, 1.68, 'stand')
+    shelves(S, x0 + .4, .55, 6.85, .3, 2.75, 5); shelves(S, -6.9, -3.4, 3.7, .3, 1.75, 3); shelves(S, -2.6, .3, 3.7, .3, 1.75, 3)
+    S.box('wood', -2.4, 2.4, .2, -.5, 3.0, 1.2); S.box('dark', -2.2, 2.6, 1.2, -1.75, 2.9, 1.5); S.person('ink', -1.2, 3.2, .2, 1.72, 'stand', face=-1); S.person('ink', -4.6, 4.6, .2, 1.68, 'stand')
     S.box('ink', -.2, 1.0, 2.5, .75, 1.7, 3.2); g = S.glow('crt', 'tv', (1, .72, .45), 5); S.quad(g, (-.12, .98, 2.58), (.67, .98, 2.58), (.67, .98, 3.12), (-.12, .98, 3.12))
     S.beam('ink', (.27, 1.3, 3.2), (.27, 1.3, zt), .07)
     for a in (x0 + .02, -5.45, -3.3, -1.15, .75, 1.95, x1 - .06): S.box('ink', a - .04, -.02, .6, a + .04, .1, zt)
@@ -59,14 +59,15 @@ def video(seed, o):
     for a in (-5.2, .8): S.beam('iron', (a, 2.2, 5.7), (a, 2.2, 7.2), .12); S.beam('iron', (a, 2.2, 7.0), (a, 4.5, 5.7), .08)
     S.box('iron', -6.1, 2.1, 6.3, 1.7, 2.2, 6.4); S.box('iron', -6.1, 2.1, 7.5, 1.7, 2.2, 7.6); S.text('sign', o.get('word', 'VIDEO'), (-2.2, 1.95, 7.05), 2.5, 'Poppins-Bold.ttf', .06, gap=1.25)
     S.lamp('sign', (-2.2, .8, 7.0), 110, .5, AMBER)
+    for q in (-5.4, -2.0, 1.6): S.lamp('shop', (q, 1.6, 2.9), 9, .5, WARM); S.lamp('shop', (q, 5.4, 2.9), 5, .5, WARM)
     S.lamp('shop', (-2.2, -.15, 1.9), 420, kind='AREA', aim=(-2.2, -9, -.8), sx=10, sy=2.2)
-    S.walkup(3.9, 13, .2, 40, 'brick', .20, 3.4, 2.3, escape=0); S.walkup(-22, -8.4, .6, 13.4, 'brick2', .2, 3.3, 2.5, escape=3)
+    S.walkup(3.9, 13, .2, 40, 'brick', .34, 3.4, 2.3, escape=0); S.walkup(-22, -8.4, .6, 13.4, 'brick2', .3, 3.3, 2.5, escape=3)
     S.roof('ink', -14, -8.6, .6, 13.4, 8, 1.6)
     S.walkup(-15.5, -4.2, 14, 21.5, 'brick2', .13, 3.2, 2.2); S.roof('brick2', -12, -4.6, 14, 21.5, 8, 2.0); S.tank('ink', -6.6, 18, 21.5, 1.9, 3.4, 3.2)
     S.walkup(-3.4, 1.6, 24, 16.5, 'brick', .16, 3.2, 2.1); S.roof('brick', -3, 1.4, 24, 16.5, 8, 1.6)
     far_city(S, gap=.22)
     S.post(-8.9, -2.0, 8.2, -2.2, 'lamps', 900); S.car(-6.6, -1.5 - 2.4, -1); S.box('iron', 3.5, -1.9, .16, 3.95, -1.5, 1.2)
-    S.anchor = dict(walk=[(-.4, -1.35, .16), (4.6, -1.35, .16)], pose='side', drive=[(24, -11.5, 0), (-24, -11.5, 0)], glow=(-2.2, 0, 2))
+    S.anchor = dict(walk=[(1.25, -1.35, .16), (6.2, -1.35, .16)], pose='side', drive=[(24, -11.5, 0), (-24, -11.5, 0)], glow=(-2.2, 0, 2))
     return S
 
 
@@ -124,7 +125,7 @@ def laundry(seed, o):
 
 def stairs(seed, o):
     """A payphone at the foot of a long outdoor stair, a lamp at every landing."""
-    S = Scene(seed, (-.6, -17, 1.9), .60, far=95, near=26, shift=.20, top=1.0); paints(S, .9); r = S.r
+    S = Scene(seed, (-.6, -17, 1.9), .60, far=190, near=24, shift=.20, top=1.0); paints(S, .9); r = S.r
     S.box('road', -60, -40, -.2, 60, 0, 0); S.box('walk', -60, 0, -.2, 60, 2, .15)
     y, z = 2.0, .15; W = 1.9
     for f in range(5):
@@ -208,7 +209,7 @@ def motel(seed, o):
     for f in (0, 1):
         for k in range(7):
             a, z = x0 + .55 + k * 3.35, .02 + f * 3.35; S.box('tape4', a, -.04, z, a + .92, 0, z + 2.1); S.box('trim', a - .07, -.06, z, a, 0, z + 2.17); S.box('trim', a + .92, -.06, z, a + .99, 0, z + 2.17)
-            on = r.random() < .3; q = ((a + 1.35, -.03, z + .8), (a + 2.75, -.03, z + .8), (a + 2.75, -.03, z + 2.0), (a + 1.35, -.03, z + 2.0))
+            on = r.random() < .3 or (f, k) == (1, 5); q = ((a + 1.35, -.03, z + .8), (a + 2.75, -.03, z + .8), (a + 2.75, -.03, z + 2.0), (a + 1.35, -.03, z + 2.0))
             if on: S.window(*q, .8, r.random(), .2)
             else: S.quad('pane', *q)
             S.box('trim', a + 1.27, -.08, z + .7, a + 2.83, 0, z + .8); S.box('ink', a + 2.02, -.06, z + .8, a + 2.08, 0, z + 2.0)
@@ -220,7 +221,7 @@ def motel(seed, o):
     S.lamp('sign', (mx, 2.2, 17), 170, 1.2, AMBER)
     for x, y, h, l in ((5.8, 12, 19.5, 1.3), (8.2, 14, 15.6, -.8), (-13.2, 12, 14.5, -1.0), (-6.8, -30.5, 9.0, -.7), (11.5, -6, 15.2, 1.2)): S.palm(x, y, h, 'ink', l)
     far_city(S, gap=.12, lit=.12, k=.86)
-    S.anchor = dict(walk=[(-10.2, -1.05, 3.35), (-3.0, -1.05, 3.35)], pose='side', glow=(-3, 0, 3), water=[(p[0], p[1], .16) for p in pts[::3]])
+    S.anchor = dict(walk=[(2.75, -1.05, 3.35), (7.6, -1.05, 3.35)], pose='side', glow=(-3, 0, 3), water=[(p[0], p[1], .16) for p in pts[::3]])
     return S
 
 
@@ -299,7 +300,7 @@ def city(seed, o):
                 xx, yy = s * r.uniform(1.6, 4.6), y + r.uniform(0, 3)
                 for e in (-.75, .75): S.window((xx + e - q * .6, yy, .8), (xx + e + q * .6, yy, .8), (xx + e + q * .6, yy, .8 + q), (xx + e - q * .6, yy, .8 + q), 1.6, wave(y) * .84, .8 if s < 0 else 0)
     S.glow('avenue', 'avenue', AMBER, .012); S.quad('avenue', (-6.8, 120, .3), (6.8, 120, .3), (6.8, 5000, .3), (-6.8, 5000, .3))
-    z = 92 - 3.75; y = 14.0; S.box('ink', -40, 2, 0, 40, y, z); S.box('trim', -40, y - .35, z, 40, y, z + .85); S.box('conc', -40, y - .45, z + .85, 40, y + .1, z + .97)          # a flat roof, a parapet
+    z = 92 - 3.75; y = 14.0; S.box('road', -40, 2, 0, 40, y, z); S.box('trim', -40, y - .35, z, 40, y, z + .34); S.box('walk', -40, y - .45, z + .34, 40, y + .1, z + .44)          # a flat roof, a parapet
     S.box('brick2', -6, y - 4.2, z, -2.35, y - .6, z + 2.55); S.box('trim', -6, y - 4.4, z + 2.55, -2.15, y - .4, z + 2.72); S.tank('ink', -3.0, y - 2.4, z + 2.7, .85, 1.7, 1.3)          # the stair head
     g = S.glow('bulb', 'door', CREAM, 20); S.box(g, -2.33, y - 2.7, z + 2.0, -2.2, y - 2.5, z + 2.2); S.lamp('door', (-1.9, y - 2.6, z + 2.05), 26, .1)
     for a, h in ((3.05, 1.15), (3.5, .8)): S.disc('ink', (a, y - 1, z), .13, 'z', 12, .13, h); S.disc('ink', (a, y - 1, z + h), .2, 'z', 12, .03, .18)
@@ -343,7 +344,7 @@ def home(seed, o):
     for k in (-2, -1, 1, 2): S.quad('winback', (k * 3.1 - .9, -.03, .9), (k * 3.1 + .9, -.03, .9), (k * 3.1 + .9, -.03, 2.9), (k * 3.1 - .9, -.03, 2.9)); S.box('trim', k * 3.1 - 1.05, -.2, .7, k * 3.1 + 1.05, 0, .9)
     S.tank('ink', 4.6, 5, H + .3, 1.6, 3, 2.4); S.box('ink', -6.5, 3, H, -3.2, 8, H + 2.8); S.beam('ink', (-1, 4, H), (-1, 4, H + 5), .08)
     for k in range(4): S.beam('ink', (-1.8 + k * .15, 4, H + 3 + k * .4), (-.2 - k * .15, 4, H + 3 + k * .4), .05)
-    S.walkup(-30, -9.9, 2, 22, 'brick2', .05); S.walkup(10.0, 30, 3, 15, 'brick2', .05); far_city(S, gap=.6, lit=.10, k=.95)
+    S.box('brick2', -90, 13, 0, 90, 14, 7); S.walkup(-30, -9.9, 2, 22, 'brick2', .05); S.walkup(10.0, 30, 3, 15, 'brick2', .05); far_city(S, gap=.6, lit=.10, k=.95)
     S.post(-7.4, -3.4, 7.4, 1.9, 'lamps', 800); S.car(4.8, -5.4, 1); S.car(-1.2, -5.6, -1) if o.get('two') else None
     S.anchor = dict(wins=wins, cells=cells, mine=cells.index(mine), walk=[(-4.6, -2.3, .15), (-.4, -2.3, .15)], pose='side', glow=(0, 0, 2))
     return S

@@ -72,8 +72,8 @@ class Video:
         self.t0 = max(0.0, audio.time_of_beat(song, self.shots[0][1])); self.t1 = audio.time_of_beat(song, self.shots[-1][2]); a = self.a = audio.load(self.slug, self.t0, self.t1); self.n = a['n']
         self.fr = [(p, int(round((audio.time_of_beat(song, b0) - self.t0) * FPS)), int(round((audio.time_of_beat(song, b1) - self.t0) * FPS))) for p, b0, b1 in self.shots]; self.fr[-1] = (*self.fr[-1][:2], self.n)
         self.spb = 60 / song['tempo']; self.beat = np.array([f for _, f in a['beats']]); self.beats_at = lambda i: i / FPS / self.spb
-        self.credit = '♪ %s · %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
-        self.font = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Figtree.ttf'), 27)
+        self.credit = '%s · %s' % (song.get('title', self.slug).lower(), song.get('artist', 'Close Quarters').lower())
+        self.font = ImageFont.truetype(os.path.join(REPO, 'fonts', 'Figtree.ttf'), 27); self.note_font = ImageFont.truetype(os.path.join(REPO, 'fonts', 'DejaVuSansMono-Bold.ttf'), 27)
         self.hits = sorted((f, k, s) for f, k, s in ((x * FPS, k, s) for x, k, s in a['hit_times'])); self.sounds(a)
         self.size = (540, 960) if os.environ.get('CQ_NIGHT80_SMALL') else (PW, PH); self.cache = {}; self.made = 0.0
         rng = np.random.default_rng(seed); self.grain = [cv2.GaussianBlur(rng.normal(0, 1, (H, W)).astype(np.float32), (0, 0), .7) for _ in range(5)]
@@ -140,15 +140,15 @@ class Video:
     def lift(self, i, a, b):
         """How much of the city is lit: every drum hit wakes the next districts, all of it by the last quarter."""
         if not hasattr(self, '_lift'):
-            c = next((x, y) for q, x, y in self.fr if q == 'city'); hs = [(f, s) for f, k, s in self.hits if c[0] - 1 <= f < c[0] + .74 * (c[1] - c[0]) and k != 'hat'] or [(c[0], 1)]; tot = sum(s for _, s in hs); y = np.full(self.n, .035)
+            c = next((x, y) for q, x, y in self.fr if q == 'city'); hs = [(f, s) for f, k, s in self.hits if c[0] - 1 <= f < c[0] + .74 * (c[1] - c[0]) and s > .45] or [(c[0], 1)]; tot = sum(s for _, s in hs); y = np.full(self.n, .004)
             for f, s in hs: k = np.arange(self.n) - f; y += (.99 * s / tot) * np.clip(k / 4.0, 0, 1) * (k >= 0)
-            self._lift = np.minimum(1.02, y)
+            self._lift = np.minimum(1.02, np.clip(y, 0, None) ** .62)
         return float(self._lift[i])
 
     def flats(self, p, i, a, b):
         """Which windows of the last block are lit: {cell: level}. Ours is the last, and never goes out."""
         cells = p.plan['cells']; mine = p.plan['mine']; r = random.Random(self.seed + 5); order = [k for k in range(len(cells)) if k != mine]; r.shuffle(order); dark = set(order[:int(len(order) * .34)]); order = order[int(len(order) * .34):]
-        hs = [f for f, k, s in self.hits if a - 1 <= f < a + .66 * (b - a) and k != 'hat'] or [a + (b - a) * .1 * k for k in range(1, 7)]; per = len(order) / len(hs); lv = np.zeros(len(cells), np.float32); lv[mine] = 1.0
+        hs = [f for f, k, s in self.hits if a - 1 <= f < a + .66 * (b - a) and s > .45] or [a + (b - a) * .1 * k for k in range(1, 7)]; per = len(order) / len(hs); lv = np.zeros(len(cells), np.float32); lv[mine] = 1.0
         for k, c in enumerate(order): f = hs[min(len(hs) - 1, int(k / per))]; lv[c] = 1.0 - smooth((i - f) / 3.0)
         return lv
 
@@ -165,18 +165,18 @@ class Video:
         if name == 'laundry': self.tumble(p, s, i)
         if name == 'motel': self.pool(p, s, i)
         if p.mover is not None: self.bus(p, s, i, a, b, glow)
-        self.walker(p, s, glow, i, a, b); self.wet(p, s, i); self.air(p, s, glow, i, name)
+        self.walker(p, s, glow, i, a, b, 'double'); self.wet(p, s, i); self.walker(p, s, glow, i, a, b, 'body'); self.air(p, s, glow, i, name)
         hot = np.minimum(np.maximum(cv2.resize(s, (w // 4, h // 4), interpolation=cv2.INTER_AREA) - .45, 0), 5)
         bl = cv2.GaussianBlur(hot, (0, 0), 2.2 * px) * .16 + cv2.resize(cv2.GaussianBlur(cv2.resize(hot, (w // 16, h // 16), interpolation=cv2.INTER_AREA), (0, 0), 3.2 * px), (w // 4, h // 4), interpolation=cv2.INTER_LINEAR) * .12
         s += cv2.resize(bl, (w, h), interpolation=cv2.INTER_LINEAR)
         z = 1.0 + .034 * (u if name != 'home' else 1 - u) ; dx = (.5 - u) * .010 * w * (1 if len(name) % 2 else -1)                              # the camera barely moves
         sc = w / W / z; M = np.array([[sc, 0, w / 2 - W / 2 * sc + dx * .8], [0, sc, h / 2 - H / 2 * sc]], np.float32); s = cv2.warpAffine(s, M, (W, H), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         o = self.tab[(np.clip(s, 0, 7.99) * 8191.8).astype(np.int32)]; g = self.grain[i % 5] if i % 2 else self.grain[i % 5][:, ::-1]; o += (g * (2.1 + 1.6 * np.clip(o.mean(-1) / 90, 0, 1)))[..., None]
-        im = Image.fromarray(np.clip(o + .5, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA'); d.text((84, 1500), self.credit, font=self.font, fill=(236, 226, 214, 175), anchor='ls'); return np.asarray(im)
+        im = Image.fromarray(np.clip(o + .5, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA'); d.text((84, 1500), '♪', font=self.note_font, fill=(236, 226, 214, 175), anchor='ls'); d.text((110, 1500), self.credit, font=self.font, fill=(236, 226, 214, 175), anchor='ls'); return np.asarray(im)
 
     def window_mask(self, p, i, a, b):
         """The block's windows, each at its own level; ours turns from a lamp to the slow flicker of a television."""
-        lv = self.flats(p, i, a, b); m = np.ones((p.h, p.w), np.float32) * .95; x0 = min(q[0][0] for q in p.plan['wins']); x1 = max(q[1][0] for q in p.plan['wins']); y0 = min(q[0][1] for q in p.plan['wins']); y1 = max(q[1][1] for q in p.plan['wins'])
+        lv = self.flats(p, i, a, b); m = np.full((p.h, p.w), .95 - .75 * smooth((i - a) / (b - a) * 1.6), np.float32); x0 = min(q[0][0] for q in p.plan['wins']); x1 = max(q[1][0] for q in p.plan['wins']); y0 = min(q[0][1] for q in p.plan['wins']); y1 = max(q[1][1] for q in p.plan['wins'])
         m[int(y0 * p.h) - 3:int(y1 * p.h) + 3, int(x0 * p.w) - 3:int(x1 * p.w) + 3] = 0
         for (q0, q1), v in zip(p.plan['wins'], lv):
             if v > 0: m[int(q0[1] * p.h) - 2:int(q1[1] * p.h) + 3, int(q0[0] * p.w) - 2:int(q1[0] * p.w) + 3] = v
@@ -184,17 +184,17 @@ class Video:
         for (q0, q1), v in zip(p.plan['wins'], lv): col.setdefault(q0[0], [q1[0], []])[1].append(float(v))
         y = int(np.argmax(p.ground.max(1) > .5)); xs, vs = [], []
         for x, (x2, q) in sorted(col.items()): xs.append((x + x2) / 2 * p.w); vs.append(.95 * float(np.mean(q)) ** .7)
-        m[y:] = np.interp(np.arange(p.w), xs, vs, left=.9, right=.9).astype(np.float32); return m
+        m[y:] = np.interp(np.arange(p.w), xs, vs, left=vs[0], right=vs[-1]).astype(np.float32); return m
 
     def tumble(self, p, s, i):
         """The wash going round behind the lit doors."""
         r = random.Random(4)
         for k, (cx, cy, m, _) in enumerate(p.plan['drums']):
             cx, cy, R = cx * p.w, cy * p.h, .33 * m * p.h; a0 = i / FPS * 2 * math.pi / (self.spb * 4) + k; x0, x1, y0, y1 = int(cx - R - 2), int(cx + R + 3), int(cy - R - 2), int(cy + R + 3); k_ = np.zeros((y1 - y0, x1 - x0), np.uint8)
-            for j in range(3):
-                q = a0 + j * 2.1 + .5 * math.sin(a0 + j); ax, ay = cx + math.cos(q) * R * .52 - x0, cy + abs(math.sin(q * .5)) * R * .3 + math.sin(q) * R * .45 - y0
-                cv2.ellipse(k_, (int(ax * 16), int(ay * 16)), (int(R * .42 * 16), int(R * .27 * 16)), math.degrees(q), 0, 360, 255, -1, cv2.LINE_AA, 4)
-            s[y0:y1, x0:x1] *= (1 - .72 * k_.astype(np.float32) / 255)[..., None]
+            for j in range(4):
+                q = a0 + j * 1.35 + .7 * math.sin(a0 * .7 + j * 2 + k); ax, ay = cx + math.cos(q) * R * .52 - x0, cy + abs(math.sin(q * .5)) * R * .3 + math.sin(q) * R * .45 - y0
+                cv2.ellipse(k_, (int(ax * 16), int(ay * 16)), (int(R * (.2 + .13 * ((j * 3 + k) % 4)) * 16), int(R * (.14 + .07 * ((j + k) % 3)) * 16)), math.degrees(q), 0, 360, 255, -1, cv2.LINE_AA, 4)
+            s[y0:y1, x0:x1] *= (1 - .5 * k_.astype(np.float32) / 255)[..., None]
 
     def pool(self, p, s, i):
         """Light through moving water: thin bright lines that wander over the pool's floor."""
@@ -205,27 +205,27 @@ class Video:
         for k, (a, f) in enumerate(((.3, 1.5), (1.45, 1.8), (2.4, 1.3))): c += np.abs(np.sin((X * math.cos(a) + Y * math.sin(a)) * f + t * (1 if k % 2 else -1) + 1.2 * np.sin(X * .7 * f + k)))
         c = np.clip(1 - c / 1.25, 0, 1) ** 1.5; s[y0:y1] *= (1 + m * (1.9 * c - .18))[..., None]
 
-    def stamp(self, p, s, glow, polys, at, face, dist, height, light=None, mirror=True, dim=1.0):
+    def stamp(self, p, s, glow, polys, at, face, dist, height, light=None, part='body', dim=1.0):
         """A flat figure into the picture: near-black, a thin warm edge on the side the light is, its dark double in the wet."""
         fx, fy, k = at; k *= height; x0, x1 = int(fx - .42 * k) - 3, int(fx + .42 * k) + 4; y0, y1 = int(fy - 1.06 * k) - 3, int(fy + .05 * k) + 4
         if x0 < 0 or x1 > p.w or y0 < 0 or y1 >= p.h: return
         S = 4; m = np.zeros(((y1 - y0) * S, (x1 - x0) * S), np.uint8)
         for q in polys: cv2.fillPoly(m, [np.array([[((fx + face * a * k) - x0) * S * 16, ((fy - c * k) - y0) * S * 16] for a, c in q], np.int32)], 255, cv2.LINE_AA, 4)
         m = cv2.resize(m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; vis = np.clip((p.depth[y0:y1, x0:x1] - dist) * 2 + 1.2, 0, 1)
-        if mirror:                                                    # the double: longer, softer, broken by the ripples
-            hh = min(p.h - y1 + 6, int((y1 - y0) * 1.25)); f = cv2.resize(m[::-1], (x1 - x0, int((y1 - y0) * 1.25)))[:hh]; f = cv2.GaussianBlur(f, (0, 0), max(.8, .018 * k)); ya = int(fy) - int(.045 * k); g = p.ground[ya:ya + hh, x0:x1]; f = f[:g.shape[0]] * g * np.linspace(.80, .25, g.shape[0], dtype=np.float32)[:, None]; s[ya:ya + g.shape[0], x0:x1] *= (1 - f)[..., None]
+        if part == 'double':                                                    # the double: longer, softer, broken by the ripples
+            hh = min(p.h - y1 + 6, int((y1 - y0) * 1.25)); f = cv2.resize(m[::-1], (x1 - x0, int((y1 - y0) * 1.25)))[:hh]; f = cv2.GaussianBlur(f, (0, 0), max(.8, .018 * k)); ya = int(fy) - int(.045 * k); g = p.ground[ya:ya + hh, x0:x1]; f = f[:g.shape[0]] * g * np.linspace(.80, .25, g.shape[0], dtype=np.float32)[:, None]; s[ya:ya + g.shape[0], x0:x1] *= (1 - f)[..., None]; return
         m = m * vis; lx, ly = light or (0, -1); e = max(1.0, .016 * k); sh = cv2.warpAffine(m, np.float32([[1, 0, -lx * e], [0, 1, -ly * e]]), (m.shape[1], m.shape[0])); rim = np.clip(m - sh, 0, 1); lum = glow[min(glow.shape[0] - 1, int((fy - .55 * k) / 8)), min(glow.shape[1] - 1, max(0, int(fx / 8)))]
         body = np.array([.0045, .005, .011], np.float32) + lum * .012; s[y0:y1, x0:x1] = s[y0:y1, x0:x1] * (1 - m)[..., None] + (body * m[..., None] + rim[..., None] * np.minimum(lum * 1.5 + .012, .9)) * dim
 
-    def walker(self, p, s, glow, i, a, b):
+    def walker(self, p, s, glow, i, a, b, part):
         from figure import figure
         t = (i - a) / FPS; phase = self.beats_at(i) / 4 % 1; A = p.plan
-        if p.name == 'home': return self.arrive(p, s, i, a, b, glow, figure)
+        if p.name == 'home': return self.arrive(p, s, i, a, b, glow, figure, part)
         if not A.get('walk_w'): return
         (x0, y0, z0), (x1, y1, z1) = A['walk_w']; L = math.dist((x0, y0, z0), (x1, y1, z1)); v = STEP / (4 * self.spb); d = 0 if A.get('still') else min(L, v * t); q = d / L; x, y, z = x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, z0 + (z1 - z0) * q
         if p.name == 'stairs': z = self.tread(y)
         at = p.at(x, y, z); g = A['glow']; lx, ly = g[0] * p.w - at[0], g[1] * p.h - at[1] + .5 * at[2]; n = math.hypot(lx, ly) or 1; dist = math.dist((x, y, z), p.cam[:3])
-        self.stamp(p, s, glow, figure('stand' if A.get('still') and A['pose'] != 'back' else A['pose'], 0 if A.get('still') else phase), at, 1 if x1 >= x0 else -1, dist, 1.76, (lx / n, ly / n), mirror=z < .4)
+        self.stamp(p, s, glow, figure('stand' if A.get('still') and A['pose'] != 'back' else A['pose'], 0 if A.get('still') else phase), at, 1 if x1 >= x0 else -1, dist, 1.76, (lx / n, ly / n), part)
 
     @staticmethod
     def tread(y):
@@ -233,12 +233,12 @@ class Video:
         if y > 2: z += .17 * min(14, math.floor((y - 2) / .31) + 1)
         return z
 
-    def arrive(self, p, s, i, a, b, glow, figure):
+    def arrive(self, p, s, i, a, b, glow, figure, part):
         """They cross to the front door on the pavement; near the end somebody stands at the last lit window."""
         u = (i - a) / (b - a); (q0, q1) = p.plan['wins'][p.plan['mine']]; x0, x1, y0, y1 = q0[0] * p.w, q1[0] * p.w, q0[1] * p.h, q1[1] * p.h; k = smooth((u - .60) / .12)
         (ax, ay, az), (bx, by, bz) = p.plan['walk_w']; t = (i - a) / FPS; d = min(1, STEP / (4 * self.spb) * t / math.dist((ax, ay), (bx, by))); out = 1 - smooth((u - .44) / .05)
-        if out > 0: at = p.at(ax + (bx - ax) * d, ay, az); self.stamp(p, s, glow, figure('side', self.beats_at(i) / 4 % 1), at, 1, math.dist((ax, ay, az), p.cam[:3]), 1.76, (.6, -.7))
-        if k > 0:                                                   # head and shoulders, dark against their own light
+        if out > 0: at = p.at(ax + (bx - ax) * d, ay, az); self.stamp(p, s, glow, figure('side', self.beats_at(i) / 4 % 1), at, 1, math.dist((ax, ay, az), p.cam[:3]), 1.76, (.6, -.7), part)
+        if k > 0 and part == 'body':                                                   # head and shoulders, dark against their own light
             sc = (y1 - y0) / .62; fx = x0 + (x1 - x0) * (1.12 - .58 * k); m = np.zeros((p.h, 1), np.uint8); X0, X1, Y0, Y1 = int(x0) + 1, int(x1), int(y0), int(y1); m = np.zeros(((Y1 - Y0) * 4, (X1 - X0) * 4), np.uint8)
             for q in figure('back', 0, False): cv2.fillPoly(m, [np.array([[(fx + c * sc - X0) * 64, (y1 - (e - .47) * sc - Y0) * 64] for c, e in q], np.int32)], 255, cv2.LINE_AA, 4)
             m = cv2.resize(m, (X1 - X0, Y1 - Y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; s[Y0:Y1, X0:X1] *= (1 - .97 * m)[..., None]
@@ -254,8 +254,8 @@ class Video:
         """The road's reflections slide as rain does: rows of ground pushed sideways by slow noise."""
         y0 = int(np.argmax(p.ground.max(1) > .5)) if not hasattr(p, 'gy') else p.gy; p.gy = y0; h, w = p.h, p.w
         if y0 <= 0 or h - y0 < 20: return
-        yy, xx = np.mgrid[y0:h, 0:w].astype(np.float32); t = i / FPS; k = (yy - y0) / (h - y0); f = 1080 / w; amp = (.7 + 3.6 * k) / f * p.ground[y0:] * (1.25 if self.weather == 'rain' else .8)
-        mx = xx + amp * (np.sin(yy * f * .19 / (.5 + k) + 3.1 * t) + .6 * np.sin(yy * f * .083 - 2.0 * t + xx * f * .009)); my = yy + amp * .5 * np.sin(xx * f * .031 + 1.7 * t); s[y0:] = cv2.remap(s, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        yy, xx = np.mgrid[y0:h, 0:w].astype(np.float32); t = i / FPS; k = (yy - y0) / (h - y0); f = 1080 / w; amp = (.6 + 2.0 * k) / f * p.ground[y0:] * (1.25 if self.weather == 'rain' else .8)
+        mx = xx + amp * (np.sin(yy * f * .16 / (.5 + k) + 3.1 * t + xx * f * .013) + .8 * np.sin(yy * f * .071 - 2.0 * t + xx * f * .009)); my = yy + amp * .5 * np.sin(xx * f * .031 + 1.7 * t); s[y0:] = cv2.remap(s, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
     def air(self, p, s, glow, i, name):
         """Weather in the air, lit by whatever is near it."""
