@@ -8484,6 +8484,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_lift_81966.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "lift",
+   "seed": 81966,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "paper",
+    "floor": "checker",
+    "way": "left",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
