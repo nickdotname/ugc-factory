@@ -51,7 +51,7 @@ def lean(t, t0, dur, rest):
     u = (t - t0) / dur; return 0 if u <= 0 else min(rest, rest * (.12 * u + .88 * u ** 2.6))
 
 
-FALL = math.radians(58)                                         # how far the slab has come when it fills the picture
+FALL = math.radians(30)                                         # how far the slab has come when it fills the picture
 
 
 def free(k, q, h, front):
@@ -73,7 +73,7 @@ def pose(t):
         R = spin('Z', a) @ spin('Y', q); p.rotation_quaternion = R; front = (Matrix.Translation(p.location) @ R.to_matrix().to_4x4(), (Vector((1, 0, 0)), -h * .17))
     O['s'].rotation_euler = (f, 0, 0)
     # the camera is down on the floor boards by the small ones, comes round to the front of the slab, and looks up as it comes down
-    c = Vector((0, -.012, .25 + SH / 2)); R = Matrix.Rotation(f, 4, 'X'); c = R @ c; n = R @ Vector((0, -1, 0)); v = ease((t + 1.25) / 1.25); w = 13.5
+    c = Vector((0, -.012, .25 + SH / 2)); R = Matrix.Rotation(f, 4, 'X'); c = R @ c; n = R @ Vector((0, -1, 0)); v = ease((t + 1.25) / 1.25); w = 12.5      # the camera has to stay above the floor boards when it looks up at the slab
     e0 = Vector((ramp(t, (-2.7, -15), (-1.1, -9.5)), ramp(t, (-2.7, -24), (-1.1, -24)), ramp(t, (-2.7, 13.0), (-1.1, 8.0)))); l0 = Vector((ramp(t, (-2.7, -8.3), (-1.7, -6.2), (-1.1, -2.6)), 7, ramp(t, (-2.7, 3.6), (-1.1, 6.4)))); e1 = c + n * w
     O['cam'].look(e0.lerp(e1, v), l0.lerp(c, min(1, v * 1.2)), lerp(ramp(t, (-2.7, 14.2), (-1.8, 14.6), (-1.1, 17.0)), SW * .985, v ** 1.6), c if t > -1.2 else l0, .10)
 
