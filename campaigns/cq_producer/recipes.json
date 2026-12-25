@@ -24585,6 +24585,174 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s04_songcity_267321.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "songcity",
+   "seed": 267321,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 75.609,
+    "t1": 95.281,
+    "tracks": 33,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 8
+     },
+     {
+      "q": "BASS",
+      "bar": 3,
+      "n": 12
+     },
+     {
+      "q": "MELODY",
+      "bar": 5,
+      "n": 4
+     }
+    ],
+    "allbar": 7,
+    "bar": 1.9672,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "snow",
+    "lap": "left",
+    "ask": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s01_songcity_226188.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "songcity",
+   "seed": 226188,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 75.609,
+    "t1": 95.281,
+    "tracks": 33,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 8
+     },
+     {
+      "q": "BASS",
+      "bar": 3,
+      "n": 12
+     },
+     {
+      "q": "MELODY",
+      "bar": 5,
+      "n": 4
+     }
+    ],
+    "allbar": 7,
+    "bar": 1.9672,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "gold",
+    "lap": "left",
+    "ask": "track",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s06_breakdown_756536.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "breakdown",
+   "seed": 756536,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "Suspended, one part first.",
+    "window": [
+     112.36,
+     126.2
+    ],
+    "parts": [
+     "DRUMS"
+    ],
+    "hits": "project",
+    "mode": "solo",
+    "sections": [
+     [
+      "DRUMS",
+      0.0,
+      7.7
+     ],
+     [
+      "FULL MIX",
+      7.7,
+      13.8
+     ]
+    ],
+    "lift_db": {
+     "G0": -0.9
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "sodium",
+    "look": "garage",
+    "order": "drums-bass-vocals",
+    "mode": "solo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -24972,7 +25140,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "producer": null,
    "sides": 2,
@@ -24983,8 +25151,8 @@
   "subjects": {
    "producer": 0,
    "sides": 2,
-   "songcity": 0,
-   "breakdown": 3,
+   "songcity": 3,
+   "breakdown": null,
    "mv": 0
   },
   "extra": [
@@ -24992,6 +25160,8 @@
    "sides",
    "songcity"
   ],
-  "winners": []
+  "winners": [
+   "breakdown"
+  ]
  }
 }

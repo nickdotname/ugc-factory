@@ -122,6 +122,20 @@ jobs:
           YT_REFRESH_TOKEN_14: ${{ secrets.YT_REFRESH_TOKEN_14 }}
           YT_REFRESH_TOKEN_15: ${{ secrets.YT_REFRESH_TOKEN_15 }}
           YT_REFRESH_TOKEN_16: ${{ secrets.YT_REFRESH_TOKEN_16 }}
+          YT_REFRESH_TOKEN_17: ${{ secrets.YT_REFRESH_TOKEN_17 }}
+          YT_REFRESH_TOKEN_18: ${{ secrets.YT_REFRESH_TOKEN_18 }}
+          YT_REFRESH_TOKEN_19: ${{ secrets.YT_REFRESH_TOKEN_19 }}
+          YT_REFRESH_TOKEN_20: ${{ secrets.YT_REFRESH_TOKEN_20 }}
+          YT_REFRESH_TOKEN_21: ${{ secrets.YT_REFRESH_TOKEN_21 }}
+          YT_REFRESH_TOKEN_22: ${{ secrets.YT_REFRESH_TOKEN_22 }}
+          YT_REFRESH_TOKEN_23: ${{ secrets.YT_REFRESH_TOKEN_23 }}
+          YT_REFRESH_TOKEN_24: ${{ secrets.YT_REFRESH_TOKEN_24 }}
+          YT_REFRESH_TOKEN_25: ${{ secrets.YT_REFRESH_TOKEN_25 }}
+          YT_REFRESH_TOKEN_26: ${{ secrets.YT_REFRESH_TOKEN_26 }}
+          YT_REFRESH_TOKEN_27: ${{ secrets.YT_REFRESH_TOKEN_27 }}
+          YT_REFRESH_TOKEN_28: ${{ secrets.YT_REFRESH_TOKEN_28 }}
+          YT_REFRESH_TOKEN_29: ${{ secrets.YT_REFRESH_TOKEN_29 }}
+          YT_REFRESH_TOKEN_30: ${{ secrets.YT_REFRESH_TOKEN_30 }}
           YT_DAILY_UPLOADS: "100"
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

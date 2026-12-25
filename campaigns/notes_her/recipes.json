@@ -175,7 +175,47 @@
     "h170",
     "h171",
     "h172",
-    "h173"
+    "h173",
+    "h174",
+    "h175",
+    "h176",
+    "h177",
+    "h178",
+    "h179",
+    "h180",
+    "h181",
+    "h182",
+    "h183",
+    "h184",
+    "h185",
+    "h186",
+    "h187",
+    "h188",
+    "h189",
+    "h190",
+    "h191",
+    "h192",
+    "h193",
+    "h194",
+    "h195",
+    "h196",
+    "h197",
+    "h198",
+    "h199",
+    "h200",
+    "h201",
+    "h202",
+    "h203",
+    "h204",
+    "h205",
+    "h206",
+    "h207",
+    "h208",
+    "h209",
+    "h210",
+    "h211",
+    "h212",
+    "h213"
    ],
    "look": [
     "citrus",
@@ -184,7 +224,8 @@
     "orchid",
     "rainbow",
     "blush",
-    "sorbet"
+    "sorbet",
+    "spectrum"
    ],
    "ink": [
     "black",
@@ -192,7 +233,8 @@
    ],
    "face": [
     "round",
-    "strong"
+    "strong",
+    "plain"
    ],
    "kind": [
     "song",
@@ -223,6 +265,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_her": {
@@ -3165,32 +3210,106 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_notes_her_720395.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "notes_her",
+   "seed": 720395,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "or anyone",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h200",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s03_notes_her_29738.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "notes_her",
+   "seed": 29738,
+   "window": [
+    69.69,
+    84.96
+   ],
+   "plan": {
+    "caption": "dont take it personally",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h207",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.59,
+    "bass": 0.75,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
   "notes_her": {
    "look": {
-    "blush": 2.0,
-    "citrus": 2.0,
-    "rainbow": 3.0,
-    "sorbet": 2.0
+    "spectrum": 1.0
    },
    "ink": {
-    "black": 2.0,
-    "white": 3.0
+    "black": 1.0,
+    "white": 1.0
    },
    "face": {
-    "round": 2.0,
-    "strong": 3.0
+    "plain": 1.0
    },
    "reveal": {
     "beat": 3.0,
     "none": 1.0
    },
    "set": {
-    "card": 2.0,
+    "card": 1.0,
     "poster": 0.0,
-    "block": 1.0
+    "block": 0.0
    },
    "paper": {
     "white": 3.0,
@@ -3256,98 +3375,46 @@
  "offers": {
   "notes_her": {
    "line": [
-    "h081",
-    "h082",
-    "h084",
-    "h085",
-    "h086",
-    "h087",
-    "h088",
-    "h089",
-    "h090",
-    "h091",
-    "h092",
-    "h093",
-    "h094",
-    "h095",
-    "h096",
-    "h097",
-    "h098",
-    "h099",
-    "h100",
-    "h101",
-    "h102",
-    "h103",
-    "h104",
-    "h105",
-    "h106",
-    "h107",
-    "h108",
-    "h109",
-    "h110",
-    "h111",
-    "h112",
-    "h113",
-    "h114",
-    "h115",
-    "h116",
-    "h117",
-    "h118",
-    "h119",
-    "h120",
-    "h121",
-    "h122",
-    "h123",
-    "h124",
-    "h125",
-    "h126",
-    "h127",
-    "h128",
-    "h129",
-    "h130",
-    "h131",
-    "h132",
-    "h133",
-    "h134",
-    "h135",
-    "h136",
-    "h137",
-    "h138",
-    "h139",
-    "h140",
-    "h141",
-    "h142",
-    "h143",
-    "h144",
-    "h145",
-    "h146",
-    "h147",
-    "h148",
-    "h149",
-    "h150",
-    "h151",
-    "h152",
-    "h153",
-    "h154",
-    "h155",
-    "h156",
-    "h157",
-    "h158",
-    "h159",
-    "h160",
-    "h161",
-    "h162",
-    "h163",
-    "h164",
-    "h165",
-    "h166",
-    "h167",
-    "h168",
-    "h169",
-    "h170",
-    "h171",
-    "h172",
-    "h173"
+    "h174",
+    "h175",
+    "h176",
+    "h177",
+    "h178",
+    "h179",
+    "h180",
+    "h181",
+    "h182",
+    "h183",
+    "h184",
+    "h185",
+    "h186",
+    "h187",
+    "h188",
+    "h189",
+    "h190",
+    "h191",
+    "h192",
+    "h193",
+    "h194",
+    "h195",
+    "h196",
+    "h197",
+    "h198",
+    "h199",
+    "h200",
+    "h201",
+    "h202",
+    "h203",
+    "h204",
+    "h205",
+    "h206",
+    "h207",
+    "h208",
+    "h209",
+    "h210",
+    "h211",
+    "h212",
+    "h213"
    ],
    "kind": [
     "song",
@@ -3357,18 +3424,14 @@
     "two-beat"
    ],
    "look": [
-    "blush",
-    "citrus",
-    "rainbow",
-    "sorbet"
+    "spectrum"
    ],
    "ink": [
     "black",
     "white"
    ],
    "face": [
-    "round",
-    "strong"
+    "plain"
    ],
    "reveal": [
     "beat",
@@ -3392,6 +3455,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_her": {
@@ -3504,9 +3570,9 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
-   "notes_her": 2,
+   "notes_her": null,
    "punch_her": null,
    "penletter": null,
    "sign_her": null,
@@ -3522,10 +3588,7 @@
    "edit_her": 4
   },
   "extra": [
-   "edit_her",
-   "notes_her",
-   "sign_her",
-   "unsent_her"
+   "notes_her"
   ],
   "winners": []
  }

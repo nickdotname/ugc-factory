@@ -97,9 +97,10 @@ E[2] = [
      ("A, start a choir with twelve dogs.", dict(cam='choirV', prop='choir:', vote='A')),
      ("Or B, play Gary at pickleball. Winner keeps the room.", dict(cam='courtV', prop='court:', cast=dict(red=P('proud', -.68, .35, .35), gary=P('proud', .42, .35, -.35)), paddle=['red'], vote='B')),
      ("You decide. Last time, it only took one vote.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.0))]]
-VOTE = {1: ('a show in the laundromat', 'Gary on the next song'), 2: ('a choir of twelve dogs', 'play Gary for the room'), 3: ('What do they give Gary for Christmas?',)}
+VOTE = {1: ('a show in the laundromat', 'Gary on the next song'), 2: ('a choir of twelve dogs', 'play Gary for the room'), 3: ('What do they give Gary for Christmas?',), 4: ('What is Gary secretly scared of?',)}
 WAS = {2: 312}      # @close__quarters' count when the day opens ({m}); without an entry, one less than {n}
 WAS[3] = 312
+WAS[4] = 312
 
 
 # From day 3 (Dylan, 2026-12-24): somebody who has never seen the show must be able to follow it, so the stakes are said again at the top, ONE
@@ -147,3 +148,45 @@ Day 3. Tomorrow is Christmas. What do they give Gary to save the room?
 The top comment is what happens.
 
 🎧 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""}      # {name}: post_file.py fills it
+
+
+# Day 4 (2026-12-25). Day 3's top comment was "a kayak". A gift that is taken literally: no paddle, but Gary owns one kind of paddle. The song
+# (Hair of the Dog) runs from its own first second to its line about the mile, so the band's line has to come before 23.3 s of the episode.
+# From here on nobody is named but Gary: "this band", the red hat and the blue one.
+_RIVER = lambda act, v='', **b: dict(cam='river', prop='river:' + v, set='sky', cast=dict(gary=P(act, 0)), boat=b)
+E[4] = [
+    [("Day four.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 4', 'red', 0))),
+     ("This band has twenty-seven days", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), stamp=('27 DAYS', 'yellow', 'twenty'))),
+     ("to save their practice room.", dict(cam='twoV', set='sea', cast=DUO('freeze', 'freeze'), stamp=('SAVE THE ROOM', 'white', 'save'))),
+     ("They need a thousand followers, or Gary, their landlord, makes it a pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.75, .55, .3)), go=dict(gary=(.3, .55))))],
+    [("You picked his Christmas present. The top comment said, a kayak.", dict(cam='prop', prop='comment:a kayak', cues=['top', 'kayak'])),
+     ("So Gary gets a kayak.", dict(cam='carry', prop='kayak:gift', cast=dict(red=P('carry', -.62, .1, .12), blue=P('carry', .62, .1, -.12)), **_XMAS)),
+     ("Maybe he forgets about pickleball.", dict(cam='garyX', cast=dict(gary=P('glad', 0)), **_XMAS)),
+     ("But they forgot the paddle.", dict(cam='two', set='coral', cast=DUO('freeze', 'look')))],
+    [("Luckily, Gary owns a paddle. A pickleball paddle.", dict(cam='gary', set='plum', cast=dict(gary=P('proud', 0)), stamp=('WRONG PADDLE', 'yellow', 'pickleball'))),
+     ("So off he goes.", dict(_RIVER('row', '', x=-.5, to=.4, yaw=-.75), cam='riverX')),
+     ("An hour later, he is a mile away.", dict(_RIVER('row', 'mile', x=-.75, to=.55, yaw=-.75)))],
+    ('song', ('hair-of-the-dog.2',), [
+        (0, dict(_RIVER('row', 'mile', x=.1, spin=1.9, yaw=-.7), sing=1)),
+        (1.35, dict(_RIVER('shrug', '', x=0, yaw=-1.15), cam='riverX', sing=1))], 25.85),
+    [("The band texts him. Gary says he is not lost.", dict(dm=[('s', '4:40 PM', -9), ('r', 'gary where are you', 'texts'), ('l', 'not lost', 'not')])),
+     ("Then he asks if whales bite.", dict(_RIVER('freeze', 'whale', x=-.2, yaw=-1.0), hold=.4))],
+    [("So they send their twelve dogs. Long story.", dict(cam='room', prop='pack:12', set='coral', cast=dict(red=P('point', -.8, .1, .2), blue=P('nod', .8, .1, -.2)), stamp=('12 DOGS', 'red', 'twelve'))),
+     ("And the dogs tow him all the way home.", dict(_RIVER('glad', 'dogs', x=-.72, yaw=-.45), cam='riverW', hold=.2))],
+    [("Gary says it's the best Christmas of his life.", dict(cam='garyX', set='night', snow=1, cast=dict(gary=P('glad', 0)))),
+     ("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), hold=.1)),
+     ("No.", dict(dm=[('s', '8:15 PM', -9), ('l', 'best christmas of my life', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 0)], hold=.35))],
+    [("He still wants his pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', 0, .55, .1)))),
+     ("But for now, he needs somewhere to park a kayak.", dict(cam='parked', prop='parked:', set='sun', cast=dict(red=P('slump', -.72, .15, .2), blue=P('look', .72, .15, -.2)), hold=.3)),
+     ("And he charges them fifty dollars. For the parking.", dict(cam='prop', prop='ticket:KAYAK PARKING;$50', hold=.25))],
+    [("So that's day four.", dict(cam='two', cast=DUO('slump', 'slump'))),
+     ("Still {n} followers. Negative eight hundred and twenty dollars. And a kayak where the drums go.", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$820;MONEY;#e8503a|1;KAYAK;#5fae52', cues=['still', 'negative', 'kayak'], hold=.2))],
+    [("Being nice did not work. So tomorrow, they try being scary.", dict(cam='two', set='plum', cast=DUO('idea', 'nod'))),
+     ("What is Gary secretly scared of?", dict(cam='garyV', set='sea', cast=dict(gary=P('freeze', 0)), vote='ask', hold=.1)),
+     ("You decide. The top comment is what happens.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.2))]]
+CAPTION[4] = """Follow @close__quarters. They need 1,000 followers in 27 days or Gary, their landlord, turns their practice room into a pickleball court.
+
+Day 4. The top comment said to give him a kayak. He still wants the court. What is Gary secretly scared of?
+The top comment is what happens.
+
+\U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""

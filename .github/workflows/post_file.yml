@@ -10,6 +10,7 @@ on:
       song: {description: 'song slug (studio/songs/<slug>)', required: true, default: talk}
       caption: {description: 'caption; {name} = the song title, \n = new line', required: true}
       at: {description: 'when to post, ISO with zone (blank = now)', required: false, default: ''}
+      ai_voice: {description: 'yes when it LOOKS REAL and an AI voice speaks (adds the AI label); cartoons are exempt', required: false, default: ''}
       log: {description: 'repo path of a json list to add the post to (studio/show/posts.json for the show)', required: false, default: ''}
       replace: {description: 'id of a post Buffer still holds that this one replaces', required: false, default: ''}
 permissions:
@@ -33,8 +34,8 @@ jobs:
           git show "FETCH_HEAD:${{ inputs.path }}" > "$RUNNER_TEMP/v.mp4"
           ls -la "$RUNNER_TEMP/v.mp4"
       - name: Hold the post
-        env: {CAPTION: "${{ inputs.caption }}", AT: "${{ inputs.at }}", REPLACE: "${{ inputs.replace }}", LOG: "${{ inputs.log }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
-        run: python studio/post_file.py --campaign "${{ inputs.campaign }}" --video "$RUNNER_TEMP/v.mp4" --song "${{ inputs.song }}" --caption "$CAPTION" --at "$AT" --log "$LOG" --replace "$REPLACE"
+        env: {CAPTION: "${{ inputs.caption }}", AT: "${{ inputs.at }}", REPLACE: "${{ inputs.replace }}", AI_VOICE: "${{ inputs.ai_voice }}", LOG: "${{ inputs.log }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
+        run: python studio/post_file.py --campaign "${{ inputs.campaign }}" --video "$RUNNER_TEMP/v.mp4" --song "${{ inputs.song }}" --caption "$CAPTION" --at "$AT" --log "$LOG" --replace "$REPLACE" --ai-voice "$AI_VOICE"
       - name: Record it
         run: |
           git config user.name  "ugc-factory"

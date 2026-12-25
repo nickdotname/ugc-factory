@@ -5,8 +5,8 @@ jellyfish, a macaw...: studio/retro/prompts.json "subjects", themes subject-...)
 throws sparks off the bright letters. The code in the panel is the typesetter itself: that is what draws this."""
 import os, sys
 import numpy as np, cv2
-import paint as P
-from paint import E
+import asciipaint as P
+from asciipaint import E
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))

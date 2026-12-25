@@ -2,9 +2,20 @@
 
 Back to [[README]].
 
-- **What:** `cqdash/index.html` (one page) reading `cqdash/data.json`. Tabs: Up next (queued posts by day, with
-  QUEUED / uploading / late states), Posted (published posts and their numbers), Accounts (per-account totals,
-  followers, bio-link taps and winning knobs). Account profile pictures on every row.
+- **What:** `cqdash/index.html` (one page, rebuilt 2026-12-25). Pages (all-time views, today / 7 / 30 days, a row per page,
+  tap for its posts), Blew up, Posted, Up next; a platform switch over all of it. It loads `cqdash/d/*.json`
+  (`scripts/dash_pages.py`), a screen at a time, straight from raw.githubusercontent.com, so no Worker deploy is needed.
+- **All time** = the newest views figure of every post of ours ever recorded in `campaigns/*/posts.json`, once per post,
+  by account (a renamed page keeps its posts). Not in it, and said on the page: posts without numbers, the.loose.change
+  before it was ours, the old Buffer TikTok/YouTube channels, posts made by hand in the app, Clubs.
+- **Today / 7 / 30 days** = how much the total grew, from `cqdash/views.json` (back-filled to 2026-11-22 from old
+  data.json commits). A post whose first numbers come over 2 days late has them moved to the day it went out.
+- **YouTube and TikTok** read "not connected yet" until `accounts.yaml` has an account with that `network` and a direct
+  `provider:`; then it appears by itself (`handle:` is its name on the page, optional `url:` its address). They are in `d/` only: `data.json` stays Instagram's.
+- **Rules that keep it from crashing an iPhone:** no `<video>` until one is tapped and only one ever; 20 rows at a time;
+  pictures 108 px wide; one `Intl.DateTimeFormat` per format, never per row; a refresh touches only rows that changed.
+- **Post links and pictures** (`scripts/dash_links.py`): 40 posts a run, most watched first, 8 s at most. Until a post has
+  its link the row opens the page on Instagram instead.
 - **Data:** `scripts/dash_data.py`, run by `publish.yml` every 5 minutes; it rewrites `data.json` only when
   something changed (so "updated N min ago" can be older than 5 min on a quiet night). It knows each account's
   handle (`HANDLES`), its bio-link path (`LINKS`, the table in `link/README.md`), which knobs say what a video is
@@ -13,9 +24,10 @@ Back to [[README]].
   token, else business_discovery by handle through one of ours), falling back to `campaigns/*/brand/profile.jpg`.
 - **Serving:** Cloudflare Worker `cq-dashboard` on the `closequarters.vip` zone serves the page and data from
   `raw.githubusercontent.com` main, and refuses any request without Cloudflare Access's JWT header. It serves
-  only `index.html` and `data.json`: anything the page shows has to be in `data.json`.
+  only `index.html` and `data.json`; the page gets `d/` from GitHub itself.
 - **Access:** Cloudflare Zero Trust application "dashboard" with policy "Dylan and Nick only" (email allow-list,
-  One-time PIN login). The emails live only in that policy, never in this public repo. The workers.dev URL is off.
+  One-time PIN login). The emails live only in that policy, never in this public repo. The workers.dev URL is off. A
+  sign-in lasts a month (`cloudflare` workflow, Dylan 2026-12-25: "easier to get into").
 - **States:** a booked post past its slot shows "posting now" for up to 30 minutes (the 5-minute publisher, then
   Instagram's processing), then "overdue". Rendered videos with no slot yet ("pending") are listed apart under
   "Ready, waiting for a free slot", with no time: their render-time slot may have gone to another video. Buffer

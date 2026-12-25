@@ -21,6 +21,11 @@ Every cell moves on the song's beat, so the odd one is odd against the music:
   spin     eighty Dylans turn on the spot, a quarter a beat; one turns the other way
   moonwalk eighty Nicks walk to the beat; one is moonwalking (his standing foot slides forwards)
   nod      everybody nods yes on the beat; one shakes his head no
+2026-12-24 (a screenshot Dylan sent: 99 chewing faces, one with its mouth shut), kind `choir`, with its own knob `slip`:
+  choir    eighty little monsters sing the song: mouths open on the real syllables (the words' measured starts and the voice's own attacks)
+           shut   each sings its own half of them; one never opens its mouth
+           late   they all sing together; one is a beat behind
+           part   the yellow ones sing the voice, the blue ones the drums; one blue one sings the yellow part
 Drawn small (360 x 640) and shown at three times the size, in our 5 x 7 pixel font, like the rest of the page.
   whole video   the claim ("ONE ARROW SPINS THE WRONG WAY") and "FIND IT BEFORE IT LOOPS"
 tests/test_oddone.py checks that exactly one cell differs from the rule, that no frame gives it away, and that the last
@@ -57,6 +62,8 @@ COLS, ROWS, CELL = 8, 10, 36
 GX, GY = 54, 180                                  # the grid's top-left corner
 KINDS = ['arrows', 'clocks', 'bars', 'records', 'spin', 'moonwalk', 'nod']
 PEOPLE = ('spin', 'moonwalk', 'nod')
+SLIPS = {'shut': ('ONE OF THEM KEEPS', 'ITS MOUTH SHUT'), 'late': ('ONE OF THEM SINGS', 'A BEAT LATE'), 'part': ('ONE BLUE ONE SINGS', 'THE YELLOW PART')}
+CHOIR = [(255, 206, 74), (84, 156, 255), (255, 112, 140), (110, 220, 150)]     # yellow and blue first: `part` uses only those
 FIELDS = ['wave', 'swirl', 'rows', 'scatter']
 PALETTES = {'neon': ((10, 14, 34), [(90, 220, 255), (255, 90, 140), (120, 255, 150), (255, 210, 80), (180, 120, 255)]),
             'paper': ((232, 226, 210), [(34, 30, 28)]),
@@ -125,6 +132,22 @@ def person(c, x, y, who, face=0, step=None, hop=0, nod=0, shake=0, mirror=1):
         box(-6, hy - 3, 12, 2, (150, 214, 255)); bx(-1, hy - 11, 3, 3, WHITE)
 
 
+def singer(c, x, y, col, look, m):
+    """A little monster about 28 canvas pixels across. look: 0 horns, 1 a tuft, 2 round ears. m: 0 its mouth is shut .. 1 wide open."""
+    lo = tuple(int(v * .66) for v in col); hi = tuple(int(v + (255 - v) * .45) for v in col)
+    def b(x0, y0, w, h, q): c[y + y0:y + y0 + h, x + x0:x + x0 + w] = q
+    if look == 0: [b(s, -17, 3, 5, WHITE) for s in (-10, 7)]
+    elif look == 1: [b(s, -17 + abs(s + 1) // 2, 2, 5, lo) for s in (-5, -1, 3)]
+    else: [b(s, -16, 7, 7, lo) for s in (-13, 6)]
+    for k, w in enumerate((8, 11, 13)): b(-w, -13 + k, 2 * w, 28 - 2 * k, col)
+    b(-9, -12, 14, 2, hi); b(-11, 13, 22, 2, lo); [b(s, 14, 6, 3, lo) for s in (-9, 3)]
+    for s in (-8, 2): b(s, -8, 6, 6, WHITE); b(s + 2, -6 if m < .5 else -8, 3, 4, DARK)
+    h = int(round(10 * m))
+    if h < 2: b(-6, 4, 12, 2, DARK); return
+    b(-7, 1, 14, h + 1, DARK); b(-6, h + 2, 12, 1, DARK); b(-4, 1, 3, 2, WHITE); b(1, 1, 3, 2, WHITE)
+    if h > 6: b(-4, h - 1, 8, 3, (240, 90, 110))
+
+
 def name_of(r, c):
     return 'ABCDEFGHIJ'[c] + str(r + 1)
 
@@ -181,9 +204,11 @@ class Video:
     def __init__(self, song_dir, seed, t0, t1):
         self.slug = os.path.basename(os.path.normpath(song_dir)); self.t0, self.t1 = t0, t1; self.seed = seed
         r = random.Random(seed); song = json.load(open(os.path.join(song_dir, 'song.json')))
-        self.kind = K.pick('kind', KINDS, r); self.field = K.pick('field', FIELDS, r); self.palette = K.pick('palette', sorted(PALETTES), r)
+        self.kind = K.pick('kind', KINDS + (['choir'] if K.FORCED.get('kind') == 'choir' or K.DICE.get('kind', {}).get('choir') else []), r)      # off the menu until nightly.yaml's dice ask for it: the other kinds come out as before
+        self.field = K.pick('field', FIELDS, r); self.palette = K.pick('palette', sorted(PALETTES), r)
         if self.kind in ('spin', 'moonwalk') and self.field == 'rows': self.field = 'scatter'      # a whole row alike gives him away at a glance
         self.level = K.pick('level', LEVELS, random.Random(seed * 31 + 23), weights=[1, 0])                # its own dice: the other knobs come out as before
+        if self.kind == 'choir': self.level = K.CHOSEN['level'] = 'one'; K.drop('field')
         if self.kind == 'bars' and K.WEIGHTS['level']['three'] > 0 and self.level == 'one': self.level = K.CHOSEN['level'] = 'three'      # one bar half a beat late is too easy alone: with levels on, bars always has them
         if self.level == 'three' and self.plan_levels(song, seed, t0, t1): return
         if self.level == 'three': self.level = K.CHOSEN['level'] = 'one'                                 # too short a stretch for three levels
@@ -207,7 +232,9 @@ class Video:
             self.bg = {'spin': (16, 58, 62), 'moonwalk': (38, 22, 58), 'nod': (30, 34, 70)}[self.kind]; rs = random.Random(seed + 5)
             self.who = [[{'spin': 'red', 'moonwalk': 'blue'}.get(self.kind) or rs.choice(['red', 'blue']) for _c in range(COLS)] for _r in range(ROWS)]
         self.ink = (40, 36, 34) if sum(self.bg) > 380 else (236, 236, 244); self.dim = tuple(int(b + (i - b) * 0.45) for b, i in zip(self.bg, self.ink))
-        self.caption = '%s %s' % tuple(x.lower() for x in CLAIM[self.kind])
+        self.claim = CLAIM.get(self.kind)
+        if self.kind == 'choir': self.plan_choir(song_dir, song)
+        self.caption = '%s %s' % tuple(x.lower() for x in self.claim)
 
     def plan_levels(self, song, seed, t0, t1):
         """Three levels over whole bars, from a downbeat of the song's measured beat map. False where four bars do not fit."""
@@ -279,6 +306,46 @@ class Video:
             w = math.sin(2 * math.pi * (b / 2 + (L.phase[r][q] if L.n > 1 else .25 * (r % 2)))); sway = int(round(1.4 * math.sin(2 * math.pi * (b / 4 + L.phase[q][r % L.cols])))) if L.n == 3 else 0
             person(c, x + sway, y, who, 0, nod=0 if odd else int(round(1.4 + 1.4 * w)), shake=int(round(2.4 * w)) if odd else 0, hop=int(round(2 * max(0.0, math.sin(math.pi * min(1.0, u / .5))))) if L.n == 3 and here else 0)
 
+    # ---- the choir
+    def plan_choir(self, song_dir, song):
+        """When mouths open: `tune` is [(first frame, last frame)], one per syllable the voice really sings here, `drum` the same for the kick
+        and snare. Where hardly anybody sings, all of them do the drums (and `part` becomes `shut`)."""
+        r = random.Random(self.seed + 29); slip = K.pick('slip', list(SLIPS), r); a = audio.load(self.slug, self.t0, self.t1); env = a['vocals']; at = []
+        p = os.path.join(song_dir, 'lines.json')
+        if os.path.exists(p):
+            lines = json.load(open(p)); lines = lines if isinstance(lines, list) else lines.get('lines', []); words = [w[1] - self.t0 for L in lines for w in (L[1] if isinstance(L, list) and len(L) > 1 and isinstance(L[1], list) else L.get('words', []) if isinstance(L, dict) else []) if len(w) > 1]; at = [w for w in words if 0 <= w < self.n / FPS]
+        y, sr = audio.stretch(song_dir, 'Vocals', self.t0, self.t1, float(song.get('stems_start_sec') or 0)); hits, _ = audio.onsets(y, sr); loud = lambda t: env[min(len(env) - 1, int(t * FPS) + 1)]
+        at = [t for t in at if loud(t) > .12]; at += [float(t) for t in hits if loud(t) > .25 and all(abs(t - q) > .11 for q in at)]
+        def spans(ts, sung):
+            out = []
+            for t in sorted(ts):
+                f = int(round(t * FPS))
+                if f >= self.n - 3 or f < 1 or (out and f - out[-1][0] < 4): continue
+                if out: out[-1][1] = min(out[-1][1], f - 2)
+                e = f + 2
+                while e < min(self.n - 2, f + (12 if sung else 5)) and (not sung or env[min(e, len(env) - 1)] > .18): e += 1
+                out.append([f, e])
+            return out
+        self.tune, self.drum = spans(at, True), spans([t for t, k, s in a['hit_times'] if k != 'hat' and s > .3], False); self.sung = len(self.tune) >= 1.2 * self.n / FPS
+        if not self.sung:
+            self.tune = self.drum
+            if slip == 'part': slip = K.CHOSEN['slip'] = 'shut'
+        if len(self.tune) < 10: print('not rendered: %d notes to sing' % len(self.tune)); sys.exit(3)
+        self.slip = slip; self.claim = SLIPS[slip]; self.lag = int(round(self.spb)); inks = CHOIR[:2] if slip == 'part' else CHOIR; self.look = [[r.randrange(3) for _c in range(COLS)] for _r in range(ROWS)]; self.col = [[r.choice(inks) for _c in range(COLS)] for _r in range(ROWS)]; self.halves = [[tuple(sorted(r.sample(range(4), 2))) for _c in range(COLS)] for _r in range(ROWS)]
+        if slip == 'part': self.col[self.odd[0]][self.odd[1]] = CHOIR[1]
+        if self.palette == 'paper': self.bg = (232, 226, 210)
+
+    def mouth(self, r, c, i):
+        """0..1, how far cell (r, c)'s mouth is open on frame i."""
+        odd = (r, c) == self.odd; notes = self.tune
+        if self.slip == 'shut':
+            if odd: return 0.
+        elif self.slip == 'part' and self.col[r][c] == CHOIR[1] and not odd: notes = self.drum
+        i = (i - (self.lag if self.slip == 'late' and odd else 0)) % self.n
+        for k, (a, b) in enumerate(notes):
+            if a <= i <= b: return 0. if self.slip == 'shut' and k % 4 not in self.halves[r][c] else .6 if i in (a, b) else 1.
+        return 0.
+
     # the rule every cell follows, and the one that breaks it
     def beat(self, i):
         return (i - self.first) / self.spb
@@ -306,6 +373,7 @@ class Video:
             h = int(round(5 + 23 * self.jump(r, col, i))); c[y + 14 - h:y + 14, x - 10:x + 10] = colour; c[y + 15:y + 16, x - 13:x + 13] = self.dim
             return
         if self.kind in PEOPLE: return self.somebody(c, x, y + 17, r, col, i)
+        if self.kind == 'choir': return singer(c, x, y + 1 - (1 if self.beat(i) % 1 < .3 else 0), colour, self.look[r][col], self.mouth(r, col, i))
         self.dial(c, x, y, math.radians(self.angle(r, col, i)), colour)
 
     def dial(self, c, x, y, th, colour, k=1.0):
@@ -342,10 +410,11 @@ class Video:
     def small(self, i):
         if self.level == 'three': return self.level_frame(i)
         c = np.empty((LH, LW, 3), np.uint8); c[:] = self.bg
-        l1, l2 = CLAIM[self.kind]
+        l1, l2 = self.claim
         text(c, l1, LW // 2, 64, 3, self.ink); text(c, l2, LW // 2, 94, 3, self.ink); text(c, SUB, LW // 2, 126, 2, self.dim)
-        for q in range(COLS): text(c, 'ABCDEFGHIJ'[q], GX + q * CELL + CELL // 2, GY - 16, 1, self.dim)
-        for r in range(ROWS): text(c, str(r + 1), GX - 12, GY + r * CELL + CELL // 2 - 3, 1, self.dim, 'r')
+        big = 2 if self.kind == 'choir' else 1; lab = tuple(int(b + (i - b) * .72) for b, i in zip(self.bg, self.ink)) if big == 2 else self.dim      # the choir's rows and columns are named large enough for a phone
+        for q in range(COLS): text(c, 'ABCDEFGHIJ'[q], GX + q * CELL + CELL // 2, GY - (22 if big == 2 else 16), big, lab)
+        for r in range(ROWS): text(c, str(r + 1), GX - (8 if big == 2 else 12), GY + r * CELL + CELL // 2 - (6 if big == 2 else 3), big, lab, 'r')
         for r in range(ROWS):
             for q in range(COLS):
                 self.cell(c, r, q, i, self.col[r][q])                    # the odd one is drawn exactly like the rest: nothing marks it, ever

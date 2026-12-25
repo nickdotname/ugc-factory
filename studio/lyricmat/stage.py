@@ -31,11 +31,13 @@ class Scene:
 
 class Stage:
     WORDS_AT, WORDS_Y = 3.6, 262
-    def __init__(s, words, line_ends, bar, first_bar, dur, seed, world='own', camera='sweeping', deck=0):
+    def __init__(s, words, line_ends, bar, first_bar, dur, seed, world='own', camera='sweeping', deck=0, lead=False):
         words = [(w, -.12 if i == 0 and t < .15 else t) for i, (w, t) in enumerate(words)]      # the first word is there on frame 0
         s.words, s.BAR, s.DUR, s.BEAT = words, bar, dur, bar / 4; s.beat0 = first_bar % s.BEAT; s.SPEED = 3.25; s.ends = line_ends; rng = s.rng = random.Random('%s/%s' % (seed, deck)); s.camera_name = camera
         E = [0.] + [b for b in (first_bar + k * bar for k in range(-1, 40)) if .55 * bar < b < dur - .55 * bar] + [dur]; s.shots = [Scene(i, a, b) for i, (a, b) in enumerate(zip(E, E[1:]))]
         s.cards_ = s.lay(); s.cast_gags(rng, world); s.path(rng)
+        if lead:                                                   # after a cold open the whole first card stands there at the switch, to be read at once
+            for i in range(s.first): s.words[i] = (s.words[i][0], -.12)
         s.swap = sorted(rng.sample(range(1, max(3, len(s.shots) - 1)), 2)); s.vary = [rng.random() for _ in range(40)]
 
     # ---- the words ------------------------------------------------------------------------------------------------------------------------
@@ -52,7 +54,7 @@ class Stage:
         for b in range(1, n + 1): best[b] = min((best[a][0] + cost(a, b), a) for a in range(max(0, b - 6), b))
         groups, b = [], n
         while b: a = best[b][1]; groups.insert(0, list(range(a, b))); b = a
-        out = []; ways = ['pop', 'slam', 'side', 'drop']; way0 = s.rng.randrange(4)
+        s.first = len(groups[0]); out = []; ways = ['pop', 'slam', 'side', 'drop']; way0 = s.rng.randrange(4)
         for g, idx in enumerate(groups):
             tx = {i: clean(W[i][0]) for i in idx}; key = [i for i in idx if (Gg.find(W[i][0]) or {}).get('p', 0) >= 1.1 or tx[i].startswith(('#', '@'))]
             key = [i for i in key if tx[i].lower() not in WEAK] or key

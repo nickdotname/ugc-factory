@@ -9,7 +9,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--campaign', required=True); ap.add_argument('--video', required=True)
-ap.add_argument('--song', required=True); ap.add_argument('--caption', required=True); ap.add_argument('--at', default='', help='ISO time with zone, blank = now'); ap.add_argument('--log', default='', help='a json list this post is added to'); ap.add_argument('--replace', default='', help='a post Buffer still holds that this one takes the place of'); a = ap.parse_args()
+ap.add_argument('--song', required=True); ap.add_argument('--caption', required=True); ap.add_argument('--ai-voice', default='', help="yes = an AI voice speaks in it: Instagram's AI label goes on"); ap.add_argument('--at', default='', help='ISO time with zone, blank = now'); ap.add_argument('--log', default='', help='a json list this post is added to'); ap.add_argument('--replace', default='', help='a post Buffer still holds that this one takes the place of'); a = ap.parse_args()
 cfg = yaml.safe_load(open(os.path.join(REPO, 'campaigns', a.campaign, 'config.yaml')))
 name = ((cfg.get('accounts') or {}).get('names') or [None])[0]
 if not name: sys.exit('campaign has no account')
@@ -45,7 +45,7 @@ if acct.get('provider') not in ('instagram', 'youtube'):          # this account
     logged(r.post_id); print('Buffer holds', r.post_id, 'for', name, 'at', r.scheduled_for); sys.exit()
 pid = 'igo-' + str(uuid.uuid4())
 item = dict(id=pid, channel_id=str(acct['channel_id']), status='queued', video_url='%s/%s/%s' % (base, tag, nm),
-            caption=text, first_comment=None, share_to_feed=True,
+            caption=text, ai_voice=a.ai_voice.strip().lower() in ('yes', 'true', '1'), first_comment=None, share_to_feed=True,
             trial=bool(acct.get('trial_reels')), trial_graduation=acct.get('trial_graduation') if acct.get('trial_reels') else None,
             audio_id=None, audio_volume=None, video_volume=None, audio_name='%s – Close Quarters' % title,
             scheduled_for=at.isoformat(), created_at=now.isoformat(), attempts=0)

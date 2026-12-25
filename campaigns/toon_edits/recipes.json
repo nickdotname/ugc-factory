@@ -6773,6 +6773,38 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_math3d_844652.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "math3d",
+   "seed": 844652,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "t0": 45.45,
+    "t1": 59.32
+   },
+   "knobs": {
+    "topic": "waves",
+    "look": "ink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -6870,7 +6902,6 @@
   "math3d": {
    "look": {
     "ink": 3.0,
-    "cream": 2.0,
     "plum": 2.0
    }
   },
@@ -7117,7 +7148,6 @@
    ],
    "look": [
     "ink",
-    "cream",
     "plum"
    ]
   },
@@ -7158,9 +7188,9 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
-   "math3d": null,
+   "math3d": 2,
    "math": 19,
    "toon": null,
    "blocks": null,
@@ -7171,12 +7201,9 @@
    "math": 19,
    "toon": 0,
    "blocks": 4,
-   "doubling": 2
+   "doubling": 5
   },
   "extra": [
-   "blocks",
-   "doubling",
-   "math",
    "math3d"
   ],
   "winners": []

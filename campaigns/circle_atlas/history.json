@@ -2364,6 +2364,115 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
+      "buffer_post_id": "igo-3564301d-4320-4aeb-b8be-e734595054a8",
+      "post_ids": {
+        "fourier_ig": "igo-3564301d-4320-4aeb-b8be-e734595054a8"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-25T09:33:42.904254Z",
+      "item_id": "78c612ed-3bad-4dda-abdc-764b23fa38d4",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one line, never lifted on purpose\nhow far back did you need to be\n🎧 Full Ride – @close__quarters #fourier #math #portrait #mathvisualization #guesswho",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.256,
+        "anchor_y": 0.626,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-ac1d600d-5093-4210-a7ce-3e8dd492dffa",
+      "post_ids": {
+        "fourier_ig": "igo-ac1d600d-5093-4210-a7ce-3e8dd492dffa"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-25T11:57:53.044078Z",
+      "item_id": "d2335fbf-d11a-42e9-9e7a-4893628478b3",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "160 circles, one pen, no lifting\n🎧 Subway Maintenance – @close__quarters #math #fourier #epicycles #puzzle #mathart",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.254,
+        "anchor_y": 0.413,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-14658085-e089-4e6a-8925-2cab956e848c",
+      "post_ids": {
+        "fourier_ig": "igo-14658085-e089-4e6a-8925-2cab956e848c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-25T11:57:53.044078Z",
+      "item_id": "e8923c10-f616-4e26-b771-e755ae3cdbbf",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the faint line behind the drawing is the real outline. the circles have to earn it\n🎧 Talk – @close__quarters #geography #maps #fourier #mathart #guessthecountry",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.687,
+        "anchor_y": 0.391,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
       "buffer_post_id": null,
       "post_ids": {},
       "overlay": null,

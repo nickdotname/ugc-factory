@@ -71,9 +71,26 @@ jobs:
           git config --global user.name ugc-factory; git config --global user.email "ugc-factory@users.noreply.github.com"
           git fetch -q --depth 1 origin show-days; git checkout -q -f FETCH_HEAD
           mkdir -p voice && rm -rf "voice/day$DAY" && cp -r "$RUNNER_TEMP/day$DAY" voice/ && git add -f voice && git commit -q -m "show day $DAY, read" && git push -q origin HEAD:show-days
-  render:
+  draw:          # the picture in four parts at once, each checked frame by frame (studio/show_video.py draw_part)
     needs: plan
     if: needs.plan.outputs.step == 'render'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3]}}
+    env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt segno
+          bash studio/animkit/setup.sh
+          mkdir -p out && python studio/show_video.py "studio/songs/$SONG" "$DAY" "$PWD/out/part${{ matrix.part }}.mp4" --voices "studio/show/voice/day$DAY" --n "$N" --part ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.part }}", path: out}
+  render:
+    needs: [plan, draw]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env: {DAY: "${{ needs.plan.outputs.day }}", N: "${{ needs.plan.outputs.n }}", SONG: "${{ needs.plan.outputs.song }}"}
@@ -84,8 +101,8 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core libsndfile1 libegl1 libgl1 libgl1-mesa-dri
           pip install -q -r requirements.txt -r studio/requirements.txt segno
-      - run: gh run download 51654283146 -D got && cp got/*/part[0-2].mp4 parts/ && ls -la parts
-        env: {GH_TOKEN: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", merge-multiple: true, path: parts}
       - run: mkdir -p out && python studio/show_video.py "studio/songs/$SONG" "$DAY" "$PWD/out/day$DAY.mp4" --voices "studio/show/voice/day$DAY" --n "$N" --join parts
       - name: Put it on show-days
         run: |

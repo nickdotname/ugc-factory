@@ -3,230 +3,375 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0b14">
-<title>Close Quarters · dashboard</title>
+<meta name="theme-color" content="#14201d">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Close Quarters dashboard</title>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
 <style>
-:root{--bg:#0d0b14;--panel:#17141f;--panel2:#1f1b2a;--line:#2b2638;--fg:#f2eff8;--muted:#9a93ab;--dim:#6b6479;
---a:#ffd166;--b:#2ec4b6;--c:#ff6392;--d:#5ac8ff;--ok:#6be38a;--warn:#ffb347;--bad:#ff5c5c;--r:14px}
-*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-header{position:sticky;top:0;z-index:5;background:rgba(13,11,20,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 0}
-.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
-h1{font-size:17px;margin:0;letter-spacing:.2px}h1 span{color:var(--muted);font-weight:500}
-.upd{font-size:12px;color:var(--dim)}
-nav{display:flex;gap:4px;margin:10px 0 0}nav button{flex:1;background:none;border:0;color:var(--muted);font:600 14px inherit;padding:10px 4px 12px;border-bottom:2px solid transparent;cursor:pointer}
-nav button.on{color:var(--fg);border-color:var(--a)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:6px 11px;font-size:13px;cursor:pointer;white-space:nowrap}
-.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-main{padding:12px 14px calc(40px + env(safe-area-inset-bottom));max-width:980px;margin:0 auto}
-.day{margin:18px 0 8px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;display:flex;justify-content:space-between}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:8px 0;display:grid;grid-template-columns:64px 1fr;gap:12px}
-.thumb{width:64px;height:112px;border-radius:10px;background:var(--panel2);overflow:hidden;position:relative;cursor:pointer;border:0;padding:0}
-.thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.thumb:after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-shadow:0 1px 6px #000}
-.row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.time{font-weight:700;font-variant-numeric:tabular-nums}
-.acc{font-size:13px;color:var(--fg);background:var(--panel2);border-radius:99px;padding:2px 9px 2px 2px;display:inline-flex;align-items:center;gap:6px}
-.pfp{width:24px;height:24px;border-radius:50%;object-fit:cover;flex:none;background:var(--line);display:inline-block}
-.pfp.big{width:40px;height:40px}.chip .pfp{width:18px;height:18px;margin:-2px 6px -2px -5px;vertical-align:middle}
-.ahead{display:flex;align-items:center;gap:10px;margin-bottom:2px}
-.thumb .pfp{position:absolute;left:4px;bottom:4px;width:22px;height:22px;border:2px solid var(--panel);z-index:1}
-.st{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;text-transform:uppercase;letter-spacing:.5px}
-.st.queued,.st.scheduled,.st.claimed{background:#2a2540;color:var(--d)}.st.published{background:#1d3324;color:var(--ok)}
-.st.uploading{background:#173040;color:var(--d);animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.45}}
-.st.failed{background:#3d1d24;color:var(--bad)}.st.cancelled{background:#2b2830;color:var(--dim)}.st.late{background:#3a2c14;color:var(--warn)}.st.waiting{background:#2b2830;color:var(--dim)}
-.thumb.still{background-size:cover;background-position:center;cursor:default}.thumb.still:after{content:none}
-.err{margin-top:4px;color:var(--bad);font-size:12px}.bad{color:var(--bad)}.as{color:var(--dim)}
-.note{font-size:12px;color:var(--dim);margin:-2px 0 6px}.more{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font:inherit;cursor:pointer}
-.warnline{margin-top:8px;font-size:12px;font-weight:700;color:var(--warn)}.warnline.bad{color:var(--bad)}
-.kpi .d{font-size:12px;font-weight:700;color:var(--ok);margin-left:4px}.kpi .d.neg{color:var(--bad)}.kpi .d.flat{color:var(--dim)}
-.song{margin-top:4px;font-weight:600}.what{color:var(--muted);font-size:13px}
-.cap{margin-top:6px;color:var(--muted);font-size:13px;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cap.open{-webkit-line-clamp:unset}
-.nums{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.nums b{color:var(--fg);font-weight:700}.nums .hot b{color:var(--a)}
-.tag{font-size:11px;color:var(--a);border:1px solid #4a3f22;border-radius:6px;padding:1px 6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
-.acard{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer}
-.acard h3{margin:0 0 2px;font-size:15px}.acard .sub{font-size:12px;color:var(--dim)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 8px}.kpi{background:var(--panel2);border-radius:10px;padding:8px}
-.kpi b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.kpi span{font-size:11px;color:var(--muted)}
-.spark{width:100%;height:40px;display:block}
-.next{font-size:13px;color:var(--muted);margin-top:6px}.next b{color:var(--fg)}
-.sort{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin:4px 0}
-.sort select{background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit}
-.empty{color:var(--dim);text-align:center;padding:40px 0}
-.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}
-#player{position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
-#player.on{display:flex}#player video{max-height:88vh;max-width:100%;border-radius:12px}
-#player .x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;font-size:28px;color:#fff;background:none;border:0;cursor:pointer}
-@media (min-width:700px){.card{grid-template-columns:80px 1fr}.thumb{width:80px;height:142px}}
+/* A blackboard for an album called EDUCATION: slate green, chalk white, one stick of yellow for views. */
+@font-face{font-family:Num;src:url(data:font/woff2;base64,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) format("woff2");font-weight:500;font-display:block}
+:root{--board:#14201d;--raise:#1c2b27;--press:#263933;--rule:#2d413b;--chalk:#f0f2ea;--dust:#a9b8b0;--yellow:#bd9730;--red:#ff9a86;
+--bar:calc(58px + env(safe-area-inset-bottom));--num:Num,"Avenir Next Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--board);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--board);color:var(--chalk);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;padding-bottom:var(--bar)}
+button,select{font:inherit;color:inherit}button{background:none;border:0;padding:0;text-align:left;cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--chalk);outline-offset:2px;border-radius:6px}
+[hidden]{display:none!important}
+h2{font-size:18px;font-weight:650;margin:0}
+.dim{color:var(--dust)}.sm{font-size:14px}.red{color:var(--red)}
+.num{font-family:var(--num);font-weight:500;letter-spacing:.2px}
+header{position:sticky;top:0;z-index:5;background:var(--board);padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px;font-size:14px}
+.top b{font-size:16px;font-weight:650}
+.nets{display:grid;grid-template-columns:.7fr 1.2fr 1fr 1fr;margin-top:6px;border-bottom:1px solid var(--rule)}
+.nets button{min-height:44px;text-align:center;color:var(--dust);font-size:15px;border-bottom:3px solid transparent;margin-bottom:-1px}
+.nets button[aria-pressed=true]{color:var(--chalk);border-color:var(--chalk);font-weight:650}
+#oops{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 16px;padding:4px 0;font-size:14px;color:var(--red)}
+#oops button{min-height:44px;padding:0 4px;text-decoration:underline}
+main{padding:0 16px 32px;max-width:1160px;margin:0 auto}
+.hero{padding:18px 0 4px}
+.hero .big{font-size:clamp(64px,21vw,104px);line-height:.95;display:block;font-variant-numeric:tabular-nums}
+.spans{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 0;gap:8px}
+.spans div span{display:block;font-size:14px;color:var(--dust)}.spans .num{font-size:30px;line-height:1.1;color:var(--chalk)}
+.chart{margin:20px 0 4px;touch-action:pan-y}.chart svg{display:block;width:100%;height:96px;overflow:visible}
+.chart rect{fill:var(--yellow)}.chart.pick rect{opacity:.4}.chart.pick rect.on{opacity:1}
+.read{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--dust);margin-top:6px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 4px;min-height:44px}
+.head>button,.head>a{min-height:44px;display:flex;align-items:center;color:var(--dust);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+select{background:var(--raise);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:0 10px;font-size:16px;max-width:56vw}
+.pfp{width:44px;height:44px;border-radius:50%;background:var(--press);flex:none;object-fit:cover;display:block}
+.page{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;padding:14px 0;border-top:1px solid var(--rule);content-visibility:auto;contain-intrinsic-size:auto 112px}
+.page:active,.post:active{background:var(--raise)}
+.page .pfp{grid-row:1/3}
+.page .who{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page .tot{font-size:28px;line-height:1;text-align:right}
+.page .wk{font-size:14px;color:var(--dust);text-align:right;white-space:nowrap}
+.page .fol{font-size:14px;color:var(--dust)}
+.page .foot{grid-column:2/4;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:var(--dust);margin-top:6px}
+.page .foot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spark{width:96px;height:26px;display:block;overflow:visible}.spark polyline{fill:none;stroke:var(--yellow);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.post{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--rule);content-visibility:auto;contain-intrinsic-size:auto 150px}
+.pic{width:64px;height:114px;border-radius:6px;background:var(--press);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pic img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .pfp{width:36px;height:36px;opacity:.75}
+.pic i{position:absolute;right:5px;bottom:5px;width:24px;height:24px;border-radius:50%;background:rgba(10,18,16,.78)}
+.pic i:after{content:"";position:absolute;left:9px;top:7px;border:5px solid transparent;border-left:8px solid var(--chalk);border-right:0}
+.post .v{font-size:28px;line-height:1.05}.post .v small{font:14px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--dust);margin-left:5px;letter-spacing:0}
+.post .line{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--dust);margin-top:4px}.facts b{color:var(--chalk);font-weight:600}
+.post .go{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--dust);text-underline-offset:3px;margin-bottom:-10px}
+.post.short .pic{height:64px}.post.short{contain-intrinsic-size:auto 92px}
+.more{display:block;width:100%;min-height:48px;margin-top:8px;border:1px solid var(--rule);border-radius:8px;text-align:center}
+.day{margin:22px 0 6px;font-size:15px;font-weight:650;display:flex;justify-content:space-between}
+.warn{display:block;width:100%;min-height:44px;padding:10px 0;font-size:15px;color:var(--red)}
+.none{padding:36px 0;max-width:34em}.none h2{margin-bottom:8px;font-size:22px}
+.pick4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 8px}
+.pick4 button{min-height:44px;border-radius:8px;background:var(--raise);text-align:center;font-size:15px;color:var(--dust)}
+.pick4 button[aria-pressed=true]{background:var(--chalk);color:var(--board);font-weight:650}
+.ident{display:flex;gap:14px;align-items:center;padding:10px 0 0}.ident .pfp{width:60px;height:60px}.ident h1{font-size:21px;margin:0;overflow-wrap:anywhere;line-height:1.2}
+.ident a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--dust)}
+.back{min-height:44px;display:inline-flex;align-items:center;color:var(--dust);font-size:15px}
+.back:before{content:"";width:9px;height:9px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:0 9px 0 3px}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 16px;margin:18px 0 0;padding:14px 0 0;border-top:1px solid var(--rule)}
+.kv span{display:block;font-size:14px;color:var(--dust)}.kv b{font-weight:600}
+details{margin-top:28px;border-top:1px solid var(--rule);font-size:15px;color:var(--dust)}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;color:var(--chalk)}details li{margin:6px 0}details ul{padding-left:18px;margin:0 0 12px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--raise);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}
+nav a{min-height:57px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--dust);font-size:15px}
+nav a[aria-current]{color:var(--chalk);font-weight:650;box-shadow:inset 0 3px var(--chalk)}
+#player{position:fixed;inset:0;z-index:20;background:rgba(8,14,12,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(56px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+#player .box{flex:0 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+#player video{max-width:100%;max-height:74vh;border-radius:8px;background:#000;display:block}
+#player .x{position:absolute;top:calc(6px + env(safe-area-inset-top));right:10px;min-height:44px;padding:0 12px;font-size:16px}
+#player a{min-height:44px;display:flex;align-items:center}#player p{max-width:26em;text-align:center;margin:0}
+@media (min-width:900px){
+ body{padding-bottom:0}header{padding-left:32px;padding-right:32px}.top,.nets{max-width:1096px;margin-left:auto;margin-right:auto}.nets{max-width:1096px;grid-template-columns:repeat(4,130px)}
+ main{padding:0 32px 60px}nav{top:calc(45px + env(safe-area-inset-top));bottom:auto;left:auto;right:max(32px,calc(50vw - 548px));background:none;border:0;grid-template-columns:repeat(4,104px)}nav a{min-height:44px}nav a[aria-current]{box-shadow:none}
+ #home:not([hidden]){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 56px;align-items:start}#home .left{grid-column:1}#home .side{grid-column:2;grid-row:1/3}#home .soon{grid-column:1;grid-row:2}#home .left{grid-row:1}
+ #home .pages,#home .fine{grid-column:1/3}.chart svg{height:130px}
+ .page{grid-template-columns:44px minmax(150px,1.3fr) 110px 150px 96px minmax(0,1.6fr);gap:0 20px;padding:10px 0;contain-intrinsic-size:auto 66px}.page .pfp{grid-row:1/3}
+ .page .who{grid-column:2;grid-row:1}.page .fol{grid-column:2;grid-row:2}.page .tot{grid-column:3;grid-row:1/3}.page .wk{grid-column:4;grid-row:1/3}
+ .page .foot{display:contents}.page .spark{grid-column:5;grid-row:1/3}.page .foot span{grid-column:6;grid-row:1/3;font-size:14px;color:var(--dust)}
+ .page:hover,.more:hover{background:var(--raise)}
+ .wide{max-width:760px}
+}
+@media (prefers-reduced-motion:no-preference){.more,.pick4 button{transition:background .12s}}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><h1>Close Quarters <span>· dashboard</span></h1><div class="upd" id="upd">loading…</div></div>
-  <nav><button data-tab="next" class="on">Up next</button><button data-tab="posted">Posted</button><button data-tab="accounts">Accounts</button></nav>
-  <div class="chips" id="chips"></div>
+  <div class="top"><b>Close Quarters</b><span class="dim" id="upd" role="status">Loading</span></div>
+  <div class="nets" id="nets" role="group" aria-label="Platform">
+    <button data-net="all">All</button><button data-net="instagram">Instagram</button><button data-net="youtube">YouTube</button><button data-net="tiktok">TikTok</button></div>
 </header>
-<main id="main"><div class="empty">loading…</div></main>
-<div id="player"><button class="x" aria-label="close">×</button><video controls playsinline></video></div>
+<div id="oops" hidden><span></span><button data-retry>Try again</button></div>
+<main>
+  <section id="home">
+    <div class="left"><div id="hero"></div><div id="chart"></div><div id="warns"></div></div>
+    <div class="pages" id="pagesbox" hidden><div class="head"><h2 id="pagesh">Pages</h2><select id="order" aria-label="Order pages by"><option value="total">Most views, all time</option><option value="week">Most views, 7 days</option><option value="today">Most views, today</option><option value="followers">Most followers</option><option value="handle">Name</option></select></div>
+      <div id="pages"></div><button class="more" id="allpages" data-allpages></button></div>
+    <div class="side" id="side" hidden><div class="head"><h2>Biggest this week</h2><a href="#/top">See more</a></div><div id="blew"></div></div>
+    <div class="soon" id="soonbox" hidden><div class="head"><h2>Going out next</h2><a href="#/next">See all</a></div><div id="soon"></div></div>
+    <div class="fine" id="fine" hidden><details id="counted"><summary>What the all-time number counts</summary><ul></ul></details></div>
+  </section>
+  <section id="view" class="wide" hidden></section>
+</main>
+<nav aria-label="Sections"><a href="#/">Pages</a><a href="#/top">Blew up</a><a href="#/latest">Posted</a><a href="#/next">Up next</a></nav>
+<div id="player" role="dialog" aria-modal="true" aria-label="Video" hidden><button class="x" data-close>Close</button><div class="box"></div><p hidden></p><a target="_blank" rel="noopener noreferrer"></a></div>
 <script>
-const $ = s => document.querySelector(s);
-const S = {tab: 'next', acc: localStorage.getItem('cq.acc') || 'all', sort: 'newest', data: null, spares: false};
-const TZ = 'America/New_York';
-const fmt = (d, o) => new Intl.DateTimeFormat('en-US', Object.assign({timeZone: TZ}, o)).format(d);
-const dayKey = d => fmt(d, {year: 'numeric', month: '2-digit', day: '2-digit'});
-const n = v => v == null ? '–' : v >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? Math.round(v / 1e3) + 'k' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : String(Math.round(v));
-const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const PF = {};                                   // account -> its profile picture (a data: URL from data.json)
-const av = (name, cls) => PF[name] && /^data:image\//.test(PF[name]) ? `<img class="pfp ${cls || ''}" src="${PF[name]}" alt="">` : `<span class="pfp ${cls || ''}"></span>`;
-function dayLabel(d) {
-  const t = dayKey(new Date()), k = dayKey(d), tm = dayKey(new Date(Date.now() + 864e5)), ys = dayKey(new Date(Date.now() - 864e5));
-  return k === t ? 'Today' : k === tm ? 'Tomorrow' : k === ys ? 'Yesterday' : fmt(d, {weekday: 'long', month: 'short', day: 'numeric'});
+'use strict';
+// The sign-in worker serves this page and data.json only; the small files come straight from the public repository.
+const LIVE = 'https://raw.githubusercontent.com/nickdotname/ugc-factory/main/cqdash/';
+const BASE = location.hostname === 'dashboard.closequarters.vip' ? LIVE : '';
+const NAMES = {instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok'}, STEP = 20, FIRST = 10;
+const $ = (s, el) => (el || document).querySelector(s), $$ = (s, el) => [...(el || document).querySelectorAll(s)];
+const store = {get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode, or full */ } }};
+const arr = v => Array.isArray(v) ? v : [], num = v => typeof v === 'number' && isFinite(v) ? v : null;
+const S = {sum: null, acc: {}, net: NAMES[store.get('cq.net')] ? store.get('cq.net') : 'all', order: store.get('cq.order') || 'total', cache: new Map(), at: 0, shown: STEP, sort: 'best', span: 'week', only: 'all', ready: false, homeY: 0, route: '', turn: 0};
+
+// ---- words and numbers (one formatter each: making one per row is what froze the old page)
+const TZ = 'America/New_York', dtf = o => new Intl.DateTimeFormat('en-US', {timeZone: TZ, ...o});
+const F = {key: dtf({year: 'numeric', month: '2-digit', day: '2-digit'}), time: dtf({hour: 'numeric', minute: '2-digit'}), day: dtf({weekday: 'long', month: 'short', day: 'numeric'}), short: dtf({month: 'short', day: 'numeric'}), utc: new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric'}), full: new Intl.NumberFormat('en-US')};
+const full = v => num(v) == null ? '–' : F.full.format(Math.round(v));
+const n = v => num(v) == null ? '–' : v < 1e4 ? full(v) : v < 999500 ? (v < 99950 ? (v / 1e3).toFixed(1) : Math.round(v / 1e3)) + 'K' : (v / 1e6).toFixed(2) + 'M';
+const plural = (v, one, many) => full(v) + ' ' + (v === 1 ? one : many || one + 's');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const web = u => /^https:\/\//.test(u || '') ? u : '';
+const date = iso => { const d = new Date(iso || NaN); return isNaN(d) ? null : d; };
+const key = d => F.key.format(d);
+function dayName(d) { const k = key(d), off = x => key(new Date(Date.now() + x * 864e5)); return k === off(0) ? 'Today' : k === off(1) ? 'Tomorrow' : k === off(-1) ? 'Yesterday' : F.day.format(d); }
+function ago(iso) { const d = date(iso); if (!d) return ''; const s = (Date.now() - d) / 1e3; return s < 90 ? 'just now' : s < 5400 ? Math.round(s / 60) + ' min ago' : s < 129600 ? Math.round(s / 3600) + ' h ago' : s < 6e5 ? Math.round(s / 86400) + ' days ago' : F.short.format(d); }
+
+// ---- loading: small files, kept in memory, never a blank page
+async function get(file) {
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 20000);
+  try { const r = await fetch(BASE + 'd/' + file, {cache: 'no-cache', signal: stop.signal}); if (!r.ok) throw new Error(r.status); return await r.json(); } finally { clearTimeout(t); }
 }
-function ago(iso) { const s = (Date.now() - new Date(iso)) / 1e3; return s < 90 ? 'just now' : s < 5400 ? Math.round(s / 60) + ' min ago' : s < 129600 ? Math.round(s / 3600) + ' h ago' : Math.round(s / 86400) + ' d ago'; }
-async function load() {
-  try {
-    const r = await fetch('data.json?t=' + Date.now(), {cache: 'no-store'}); S.data = await r.json();
-    S.data.posts.forEach(p => { p.t = new Date(p.posted || p.due || 0); });
-    S.data.accounts.forEach(a => { PF[a.name] = a.pfp; });
-    $('#upd').textContent = 'updated ' + ago(S.data.generated); chips(); draw();
-  } catch (e) { $('#main').innerHTML = '<div class="empty">Could not load the data. Pull to refresh.</div>'; }
+async function part(file) {              // a list's file: again only when the summary has moved on
+  const have = S.cache.get(file), v = S.sum && S.sum.generated;
+  if (have && have.v === v) return have.data;
+  try { const data = await get(file); S.cache.delete(file); S.cache.set(file, {v, data}); if (S.cache.size > 6) S.cache.delete(S.cache.keys().next().value); oops(''); return data; }
+  catch (e) { oops('Some of this could not be loaded.'); return have ? have.data : null; }
 }
-function chips() {
-  const accs = [{name: 'all', handle: 'All accounts'}].concat(S.data.accounts);
-  $('#chips').innerHTML = accs.map(a => `<button class="chip ${S.acc === a.name ? 'on' : ''}" data-acc="${a.name}">${a.name === 'all' ? a.handle : av(a.name) + '@' + esc(a.handle)}</button>`).join('');
+function oops(text) { $('#oops').hidden = !text; $('#oops span').textContent = text; }
+function take(sum) { if (!sum || !Array.isArray(sum.accounts)) throw new Error('empty'); S.sum = sum; S.acc = Object.fromEntries(sum.accounts.map(a => [a.name, a])); }
+let busy = false;
+async function refresh() {
+  if (busy) return; busy = true;
+  try { const old = S.sum && S.sum.generated; const sum = await get('summary.json'); take(sum); S.at = Date.now(); store.set('cq.last', JSON.stringify(sum)); oops(''); if (old !== sum.generated) await draw(); }
+  catch (e) { oops(S.sum ? 'Could not refresh. These are the last numbers loaded.' : 'The numbers could not be loaded.'); }
+  finally { busy = false; stamp(); }
 }
-const mine = p => S.acc === 'all' || p.account === S.acc;
-// Booked into a slot (the Instagram outbox, or Buffer): these go out at their time.
-const BOOKED = ['queued', 'scheduled', 'claimed', 'held', 'publishing'];
-const booked = p => BOOKED.includes(p.status);
-// 'pending' is a rendered video not booked yet. Its time is only the slot it was made for: if another video took that
-// minute it waits for the next free one, so it is listed apart, with no time, and never counts as late.
-const spare = p => p.status === 'pending';
-const GRACE = 30 * 60e3;        // the publisher runs every 5 minutes and Instagram takes a few more to process a reel
-function state(p) {
-  if (p.status === 'publishing') return ['uploading', 'posting now'];
-  if (booked(p) && p.due) {
-    const past = Date.now() - new Date(p.due);
-    if (past > GRACE) return ['late', 'overdue'];
-    if (past >= 0) return ['uploading', 'posting now'];
-    return [p.status, p.via ? 'on buffer' : 'scheduled'];
+function stamp() { $('#upd').textContent = S.sum ? 'Updated ' + ago(S.sum.generated) : 'Not loaded'; }
+
+// ---- drawing: a row is only touched when what it says changed, so a refresh never moves the page or stops a tap
+function rows(el, items, id, html) {
+  const have = new Map([...el.children].map(c => [c.dataset.k, c])); let at = el.firstElementChild;
+  for (const it of items) {
+    let h; const k = String(id(it)); try { h = html(it); } catch (e) { continue; }       // one odd row never takes the list down
+    let c = have.get(k);
+    if (!c || c._h !== h) { const t = document.createElement('template'); t.innerHTML = h.trim(); const nu = t.content.firstElementChild; nu.dataset.k = k; nu._h = h; if (c) { if (at === c) at = nu; c.replaceWith(nu); } c = nu; }
+    have.delete(k);
+    if (c === at) at = at.nextElementSibling; else el.insertBefore(c, at);
   }
-  if (spare(p)) return ['waiting', 'ready · no slot yet'];
-  if (p.status === 'published' && p.via === 'buffer') return ['published', 'sent to buffer'];
-  return [p.status, p.status];
+  have.forEach(c => c.remove());
 }
-function numbers(p) {
-  const m = p.m || {}; const rate = m.views ? ((m.shares || 0) + (m.saves || 0)) / Math.max(m.reach || m.views, 1) : null;
-  if (m.views == null) return `<div class="nums"><span>${p.status === 'failed' ? 'never went out' : Date.now() - p.t < 6 * 36e5 ? 'numbers come in within a few hours' : 'no numbers yet'}</span></div>`;
-  return `<div class="nums"><span class="hot"><b>${n(m.views)}</b> views</span>
-    ${m.likes != null ? `<span><b>${n(m.likes)}</b> likes</span>` : ''}${m.comments != null ? `<span><b>${n(m.comments)}</b> comments</span>` : ''}
-    ${m.shares != null ? `<span><b>${n(m.shares)}</b> sends</span>` : ''}${m.saves != null ? `<span><b>${n(m.saves)}</b> saves</span>` : ''}
-    ${m.watch != null ? `<span><b>${m.watch.toFixed(1)}s</b> avg watch</span>` : ''}${rate != null ? `<span><b>${(rate * 100).toFixed(1)}%</b> sent/saved</span>` : ''}
-    ${p.mt ? `<span class="as">as of ${ago(p.mt)}</span>` : ''}</div>`;
+function put(el, html) { if (el._h !== html) { el.innerHTML = html; el._h = html; } }
+const inNet = x => S.net === 'all' || x.network === S.net;
+const accs = () => S.sum.accounts.filter(inNet), ofNet = p => S.acc[p.a] && inNet(S.acc[p.a]);
+const pfp = a => a && a.pic ? `<img class="pfp" loading="lazy" decoding="async" width="44" height="44" alt="" src="${BASE}d/a/${encodeURIComponent(a.name)}.jpg?v=${esc(a.pic)}">` : '<span class="pfp"></span>';
+function spark(days) {
+  const v = arr(days).slice(-15, -1).map(x => num(x) || 0); if (v.length < 2) return '<i class="spark"></i>';
+  const mx = Math.max(1, ...v);
+  return `<svg class="spark" viewBox="0 0 96 26" aria-hidden="true"><polyline points="${v.map((x, i) => (2 + i * 92 / (v.length - 1)).toFixed(1) + ',' + (24 - x / mx * 22).toFixed(1)).join(' ')}"/></svg>`;
 }
-function card(p, showNums, noTime) {
-  const [st, label] = state(p);
-  const what = [p.what, p.style && p.style !== p.what ? p.style : null].filter(Boolean).join(' · ');
-  const thumb = p.video ? `<button class="thumb" data-v="${esc(p.video)}"><video src="${esc(p.video)}#t=1" preload="none" muted playsinline></video>${av(p.account)}</button>`
-    : p.image ? `<div class="thumb still" style="background-image:url('${esc(p.image)}')">${av(p.account)}</div>` : `<div class="thumb still">${av(p.account)}</div>`;
-  return `<div class="card">${thumb}
-    <div>
-      <div class="row1">${noTime ? '' : `<span class="time">${fmt(p.t, {hour: 'numeric', minute: '2-digit'})}</span>`}
-        <span class="acc">${av(p.account)}@${esc(p.handle)}</span><span class="st ${st}">${esc(label)}</span>
-        ${p.trial ? '<span class="tag">trial</span>' : ''}${p.lineup ? '<span class="tag">hand-picked</span>' : ''}</div>
-      <div class="song">${esc(p.song || (p.caption || '').split('\n')[0].slice(0, 60))}</div>
-      ${what ? `<div class="what">${esc(what)}</div>` : ''}
-      ${p.error ? `<div class="err">${esc(p.error)}</div>` : ''}
-      <div class="cap">${esc(p.caption)}</div>
-      ${showNums ? numbers(p) : ''}
-    </div></div>`;
+const followers = a => num(a.followers) == null ? 'not known' : `${full(a.followers)}${a.followers_7d ? ` (${a.followers_7d > 0 ? '+' : '−'}${full(Math.abs(a.followers_7d))} in a week)` : ''}`;
+const label = p => [p.song, String(p.what || '').replace(/ · /g, ', ').replace(/_/g, ' ')].filter(Boolean).join(', ') || p.cap || 'Untitled';
+function pageRow(a) {
+  const best = a.best && a.best.m ? `Best: ${n(a.best.m.views)}, ${esc(label(a.best))}` : a.posts ? 'No numbers yet' : 'Nothing posted yet';
+  return `<button class="page" data-page="${esc(a.name)}">${pfp(a)}<span class="who">${esc(a.handle)}</span><span class="tot num">${a.counted ? n(a.total) : '–'}</span>
+    <span class="fol">${num(a.followers) == null ? '' : plural(a.followers, 'follower')}</span><span class="wk">${a.counted ? '+' + n(a.week) + ' in 7 days' : 'no numbers yet'}</span>
+    <span class="foot">${spark(a.days)}<span>${best}</span></span></button>`;
 }
-function grouped(list, showNums) {
-  let out = '', last = '';
-  for (const p of list) { const k = dayKey(p.t); if (k !== last) { out += `<div class="day"><span>${dayLabel(p.t)}</span><span>${list.filter(q => dayKey(q.t) === k).length}</span></div>`; last = k; } out += card(p, showNums); }
-  return out || '<div class="empty">Nothing here.</div>';
+function facts(p) {
+  const m = p.m || {}, f = [];
+  if (num(m.watch) != null) f.push(`<span><b>${m.watch.toFixed(1)} s</b> watched</span>`);
+  if (num(m.skip) != null) f.push(`<span><b>${Math.round(m.skip)}%</b> skipped</span>`);
+  for (const [k, one, many] of [['shares', 'send', 'sends'], ['saves', 'save', 'saves'], ['likes', 'like', 'likes'], ['comments', 'comment', 'comments']]) if (m[k]) f.push(`<span><b>${n(m[k])}</b> ${m[k] === 1 ? one : many}</span>`);
+  return f.length ? `<div class="facts">${f.join('')}</div>` : '';
 }
-function drawNext() {
-  const list = S.data.posts.filter(p => mine(p) && booked(p)).sort((a, b) => a.t - b.t);
-  const spares = S.data.posts.filter(p => mine(p) && spare(p)).sort((a, b) => a.t - b.t);
-  const late = list.filter(p => state(p)[0] === 'late').length;
-  let out = `<div class="sort">${list.length} booked · times in New York${late ? ` · <b class="bad">${late} overdue</b>` : ''}</div>` + grouped(list, false);
-  if (spares.length) out += `<div class="day"><span>Ready, waiting for a free slot</span><span>${spares.length}</span></div>
-    <div class="note">Rendered videos with no slot yet. They are booked as slots free up, so they have no time.</div>
-    ${S.spares ? spares.map(p => card(p, false, true)).join('') : `<button class="more" data-more="1">show ${spares.length}</button>`}`;
-  return out;
+function outLink(p) {
+  const a = S.acc[p.a] || {}, on = NAMES[a.network] || 'Instagram';
+  if (web(p.link)) return {url: p.link, text: 'Open on ' + on};
+  const url = web(a.url) || (a.network === 'instagram' ? `https://www.instagram.com/${encodeURIComponent(a.handle)}/` : '');
+  return url ? {url, text: `Open the page on ${on}`} : null;
 }
-function drawPosted() {
-  let list = S.data.posts.filter(p => mine(p) && (p.status === 'published' || p.status === 'failed'));
-  const key = {views: p => p.m.views || 0, sends: p => p.m.shares || 0, comments: p => p.m.comments || 0, saves: p => p.m.saves || 0, watch: p => p.m.watch || 0};
-  if (S.sort === 'newest') list.sort((a, b) => b.t - a.t); else list.sort((a, b) => key[S.sort](b) - key[S.sort](a));
-  const wk = list.filter(p => p.status === 'published' && Date.now() - p.t < 7 * 864e5), had = wk.filter(p => p.m.views != null);
-  const sum = k => had.length ? n(had.reduce((s, p) => s + (p.m[k] || 0), 0)) : '–';
-  const failed = list.filter(p => p.status === 'failed' && Date.now() - p.t < 7 * 864e5).length;
-  const head = `<div class="totals"><div class="kpi"><b>${wk.length}</b><span>posts, 7 days</span></div><div class="kpi"><b>${sum('views')}</b><span>views</span></div>
-    <div class="kpi"><b>${sum('shares')}</b><span>sends</span></div><div class="kpi"><b>${sum('comments')}</b><span>comments</span></div></div>
-    <div class="sort">${had.length < wk.length ? `numbers for ${had.length} of ${wk.length} posts so far · ` : ''}${failed ? `<b class="bad">${failed} failed</b> · ` : ''}Sort <select id="sort">${['newest', 'views', 'sends', 'comments', 'saves', 'watch'].map(k => `<option ${S.sort === k ? 'selected' : ''}>${k}</option>`).join('')}</select></div>`;
-  return head + (S.sort === 'newest' ? grouped(list, true) : list.map(p => card(p, true)).join('') || '<div class="empty">Nothing yet.</div>');
+function picture(p) {
+  const inside = p.pic ? `<img class="cover" loading="lazy" decoding="async" width="64" height="114" alt="" src="${BASE}d/t/${encodeURIComponent(p.id)}.jpg">` : pfp(S.acc[p.a]);
+  return web(p.video) ? `<button class="pic" data-play="${esc(p.id)}" aria-label="Play this video">${inside}<i></i></button>` : `<div class="pic">${inside}</div>`;
 }
-function spark(vals) {
-  const w = 240, h = 40, mx = Math.max(1, ...vals), st = w / Math.max(1, vals.length - 1);
-  const pts = vals.map((v, i) => `${(i * st).toFixed(1)},${(h - 3 - (v / mx) * (h - 8)).toFixed(1)}`).join(' ');
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--a)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+const OPEN = new Map();                  // posts on screen, by id: what the player opens
+function postRow(p, o) {
+  o = o || {}; const a = S.acc[p.a] || {}, m = p.m || {}, d = date(p.t), l = outLink(p); OPEN.set(p.id, p);
+  const who = o.one ? '' : `<div class="line">${esc(a.handle || p.a)}</div>`;
+  const tags = [p.trial && 'trial reel', p.pick && 'hand-picked'].filter(Boolean).join(', ');
+  const age = d ? (o.time ? F.time.format(d) : ago(p.t)) : '';
+  const head = p.st === 'failed' ? '<div class="red">Did not go out</div>' : num(m.views) != null ? `<div class="v num">${full(m.views)}<small>views</small></div>` : `<div>${d && Date.now() - d < 6 * 36e5 ? 'Numbers come within a few hours' : 'No numbers yet'}</div>`;
+  return `<div class="post">${picture(p)}<div>${head}${who}<div class="line dim sm">${esc(label(p))}</div>
+    <div class="dim sm">${[age, tags].filter(Boolean).join(', ')}</div>${p.err ? `<div class="red sm">${esc(p.err)}</div>` : ''}${facts(p)}
+    ${l && p.st !== 'failed' && !o.brief ? `<a class="go" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.text)}</a>` : ''}</div></div>`;
 }
-function drawAccounts() {
-  const days = [...Array(14)].map((_, i) => dayKey(new Date(Date.now() - (13 - i) * 864e5)));
-  return '<div class="grid">' + S.data.accounts.map(a => {
-    const ps = S.data.posts.filter(p => p.account === a.name);
-    const pub = ps.filter(p => p.status === 'published'), wk = pub.filter(p => Date.now() - p.t < 7 * 864e5), had = wk.filter(p => p.m.views != null);
-    const views = had.map(p => p.m.views).sort((x, y) => x - y), med = views.length ? views[Math.floor(views.length / 2)] : null;
-    const best = pub.filter(p => p.m.views).sort((x, y) => y.m.views - x.m.views)[0];
-    const lined = ps.filter(booked).sort((x, y) => x.t - y.t), nxt = lined[0], ready = ps.filter(spare).length;
-    const last = pub.slice().sort((x, y) => y.t - x.t)[0];
-    const late = lined.filter(p => state(p)[0] === 'late').length, failed = ps.filter(p => p.status === 'failed' && Date.now() - p.t < 7 * 864e5).length;
-    const per = days.map(k => pub.filter(p => dayKey(p.t) === k).reduce((s, p) => s + (p.m.views || 0), 0));
-    // Instagram answered no insights for a whole day: every post published in the last 24 h is without numbers, and the
-    // oldest went out over 6 h ago, so the 3-hourly metrics run has had its turn. Buffer's accounts are read once a day: left out.
-    const day = pub.filter(p => !p.via && Date.now() - p.t < 864e5);
-    const denied = day.length && day.some(p => Date.now() - p.t > 6 * 36e5) && !day.some(p => p.m.views != null);
-    // followers: today's count and the change since the row 7 days back (or the oldest row the log has within the week)
-    const d7 = a.followers_7d, span = a.followers_since ? Math.floor((Date.now() - new Date(a.followers_since + 'T00:00:00Z')) / 864e5) : null;
-    const delta = d7 == null ? '' : `<span class="d ${d7 < 0 ? 'neg' : d7 ? '' : 'flat'}">${d7 > 0 ? '+' : ''}${d7}</span>`;
-    const fn = v => v == null ? '–' : v < 1e4 ? String(v) : n(v);
-    return `<div class="acard" data-acc="${a.name}"><div class="ahead">${av(a.name, 'big')}<div><h3>@${esc(a.handle)}</h3><div class="sub">${lined.length} booked${ready ? ` · ${ready} ready` : ''} · ${pub.length} posted (60 days)${a.link ? ` · bio ${esc(a.link)}` : ''}</div></div></div>
-      ${late || failed ? `<div class="warnline">${late ? `${late} overdue` : ''}${late && failed ? ' · ' : ''}${failed ? `${failed} failed this week` : ''}</div>` : ''}
-      ${denied ? `<div class="warnline bad">insights denied · no numbers on ${day.length} post${day.length > 1 ? 's' : ''} in 24 h</div>` : ''}
-      ${a.bio_tracked === false ? `<div class="warnline">bio link is not counted: set it to listen.closequarters.vip${esc(a.link)}</div>` : ''}
-      <div class="kpis"><div class="kpi"><b>${wk.length}</b><span>posts 7d</span></div><div class="kpi"><b>${had.length ? n(had.reduce((s, p) => s + p.m.views, 0)) : '–'}</b><span>views 7d</span></div><div class="kpi"><b>${n(med)}</b><span>median views</span></div></div>
-      ${a.followers != null || a.taps7 != null ? `<div class="kpis"><div class="kpi"><b>${fn(a.followers)}${delta}</b><span>followers${span ? ` · ${Math.min(span, 7)}d` : ''}</span></div>
-        <div class="kpi"><b>${a.taps7 != null ? a.taps7 : '–'}</b><span>bio taps 7d${a.taps_ig != null ? ` (${a.taps_ig} in Instagram)` : ''}${a.tap_last ? ` · last ${ago(a.tap_last)}` : a.taps7 != null ? ' · none yet' : ''}${a.listens7 && Object.keys(a.listens7).length ? ` · then ${Object.entries(a.listens7).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${v} ${esc(k)}`).join(', ')}` : ''}</span></div>
-        <div class="kpi"><b>${fn(a.media)}</b><span>posts on grid</span></div></div>` : ''}
-      ${spark(per)}<div class="next">${nxt ? `next: <b>${dayLabel(nxt.t)} ${fmt(nxt.t, {hour: 'numeric', minute: '2-digit'})}</b> · ${esc(nxt.song || '')}` : ready ? `nothing booked yet · <b>${ready} ready</b>, booked at the next top-up` : 'nothing booked'}</div>
-      <div class="next">${last ? `last post: <b>${ago(last.posted || last.due)}</b>` : 'nothing posted yet'}${a.numbers_at ? ` · numbers as of ${ago(a.numbers_at)}` : had.length < wk.length ? ' · numbers not in yet' : ''}</div>
-      ${best ? `<div class="next">best: <b>${n(best.m.views)}</b> views · ${esc(best.song || '')}${best.what ? ' · ' + esc(best.what) : ''}</div>` : ''}</div>`;
-  }).join('') + '</div>';
+function nextRow(p, noTime) {
+  const a = S.acc[p.a] || {}, d = date(p.t), past = d ? Date.now() - d : 0; OPEN.set(p.id, p);
+  const say = noTime ? 'Ready, no time yet' : !d ? 'No time' : past > 18e5 ? `<span class="red">Overdue since ${F.time.format(d)}</span>` : past >= 0 || p.st === 'publishing' ? 'Posting now' : F.time.format(d);
+  return `<div class="post short">${picture(p)}<div><div><b>${say}</b></div><div class="line">${esc(a.handle || p.a)}</div><div class="line dim sm">${esc(label(p))}</div></div></div>`;
 }
-function draw() {
-  if (!S.data) return;
-  $('#main').innerHTML = S.tab === 'next' ? drawNext() : S.tab === 'posted' ? drawPosted() : drawAccounts();
-  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab));
+const pid = p => p.id;
+
+function drawHome() {
+  const list = accs(), sum = k => list.reduce((s, a) => s + (num(a[k]) || 0), 0), some = list.length > 0;
+  $('#side').hidden = $('#soonbox').hidden = $('#fine').hidden = $('#pagesbox').hidden = $('#chart').hidden = $('#warns').hidden = !some;
+  if (!some) { put($('#hero'), notYet()); return; }
+  const got = list.some(a => a.counted);
+  put($('#hero'), `<div class="hero"><span class="big num">${got ? full(sum('total')) : '–'}</span><span class="dim">views, all time${S.net === 'all' ? '' : ' on ' + NAMES[S.net]}</span>
+    <div class="spans"><div><span>Today</span><b class="num">${got ? '+' + n(sum('today')) : '–'}</b></div><div><span>7 days</span><b class="num">${got ? '+' + n(sum('week')) : '–'}</b></div><div><span>30 days</span><b class="num">${got ? '+' + n(sum('month')) : '–'}</b></div></div></div>`);
+  drawChart($('#chart'), list);
+  const late = arr(S.sum.next).filter(p => ofNet(p) && date(p.t) && Date.now() - date(p.t) > 18e5).length, failed = sum('failed7'), blind = list.filter(a => a.denied);
+  put($('#warns'), (late ? '<a class="warn" href="#/next">Some posts are overdue. See up next</a>' : '') + (failed ? `<a class="warn" href="#/latest/failed">${plural(failed, 'post')} did not go out this week</a>` : '') + blind.map(a => `<a class="warn" href="#/page/${esc(a.name)}">Instagram gives no numbers for ${esc(a.handle)} today</a>`).join(''));
+  rows($('#blew'), arr(S.sum.blew).filter(ofNet).sort((a, b) => (b.m || {}).views - (a.m || {}).views).slice(0, 3), pid, p => postRow(p, {brief: 1}));
+  rows($('#soon'), arr(S.sum.next).filter(ofNet).slice(0, 2), pid, p => nextRow(p));
+  $('#pagesh').textContent = plural(list.length, 'page');
+  const by = S.order, v = a => a.counted || by === 'followers' ? num(a[by]) || 0 : -1;
+  const sorted = [...list].sort((a, b) => by === 'handle' ? String(a.handle).localeCompare(String(b.handle)) : v(b) - v(a));
+  rows($('#pages'), S.allPages ? sorted : sorted.slice(0, FIRST), a => a.name, pageRow);
+  $('#allpages').hidden = S.allPages || sorted.length <= FIRST; $('#allpages').textContent = `Show all ${sorted.length} pages`;
+  const c = S.sum.not_counted || {}, b = arr(c.before), o = arr(c.old_channels), li = [`The newest number Instagram gave us for each of ${plural(sum('counted'), 'post')}, added up, since ${esc(dayOf(S.sum.first))}. Pages that changed their name keep all their posts.`, 'Today, 7 days and 30 days are how much those totals grew, in New York days, today so far included. Numbers are read every 3 hours. If a post’s first numbers came days late, they count on the day it went out.'];
+  if (c.no_numbers) li.push(`Not counted: ${plural(c.no_numbers, 'post')} with no numbers from Instagram${S.net === 'all' ? '' : ' (all platforms)'}.`);
+  if (b[0]) li.push(`Not counted: ${plural(b[0], 'post')} on the.loose.change that were not made here, most from before it was a Close Quarters page (${full(b[1])} views).`);
+  if (o[0]) li.push(`Not counted: ${plural(o[0], 'post')} on the old TikTok and YouTube channels (${full(o[1])} views).`);
+  li.push('Not counted: anything posted by hand in the app, and the Clubs app’s posts.');
+  put($('#counted ul'), li.map(x => `<li>${x}</li>`).join(''));
 }
+const dayOf = s => { const d = date((s || '') + 'T12:00:00Z'); return d ? F.utc.format(d) : 'the start'; };
+const notYet = () => `<div class="none"><h2>${NAMES[S.net]} is not connected yet</h2><p class="dim">No ${NAMES[S.net]} channel posts from here so far, so there are no numbers to show. Each channel appears here by itself once it is added.</p></div>`;
+function drawChart(el, list) {
+  const len = Math.max(0, ...list.map(a => arr(a.days).length)), sums = [...Array(len)].map((_, i) => { const v = list.map(a => num(arr(a.days)[i])).filter(x => x != null); return v.length ? v.reduce((s, x) => s + x, 0) : null; });
+  if (!sums.some(v => v)) { put(el, ''); return; }
+  const mx = Math.max(...sums.map(v => v || 0)), W = 300, H = 96, w = W / len, name = i => dayOf(new Date(date(S.sum.day + 'T12:00:00Z') - (len - 1 - i) * 864e5).toISOString().slice(0, 10)), top = sums.indexOf(mx);
+  const rest = `<span>Each day, last ${len} days</span><span>Top: ${n(mx)}, ${name(top)}</span>`;
+  const h = `<div class="chart" tabindex="0" role="img" aria-label="Views each day, last ${len} days. Most: ${full(mx)} on ${name(top)}. Use the arrow keys to read each day."><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${sums.map((v, i) => { const y = v ? Math.max(2, v / mx * H) : 0; return `<rect x="${(i * w + w * .12).toFixed(2)}" width="${(w * .76).toFixed(2)}" y="${(H - y).toFixed(2)}" height="${y.toFixed(2)}"/>`; }).join('')}</svg></div><div class="read">${rest}</div>`;
+  if (el._h === h) return; put(el, h);
+  const c = $('.chart', el), r = $('.read', el), bars = $$('rect', el); let cur = len - 1;
+  const show = i => { cur = Math.max(0, Math.min(len - 1, i)); c.classList.add('pick'); bars.forEach((b, j) => b.classList.toggle('on', j === cur)); r.innerHTML = `<span>${name(cur)}${cur === len - 1 ? ', so far' : ''}</span><span>${sums[cur] == null ? 'not known' : full(sums[cur]) + ' views'}</span>`; };
+  const hide = () => { c.classList.remove('pick'); r.innerHTML = rest; };
+  const at = e => { const b = c.getBoundingClientRect(); show(Math.floor((e.clientX - b.left) / b.width * len)); };
+  c.addEventListener('pointerdown', at); c.addEventListener('pointermove', at); c.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+  c.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); show(cur + (e.key === 'ArrowLeft' ? -1 : 1)); } }); c.addEventListener('blur', hide);
+}
+
+// ---- the other screens: a frame drawn once, its list filled STEP rows at a time
+function frame(id, html) { const v = $('#view'); if (v.dataset.id !== id) { v.dataset.id = id; v.innerHTML = html; } return v; }
+function paged(v, items, html, empty) {
+  const list = $('.list', v), more = $('.more', v), left = items.length - S.shown;
+  rows(list, items.slice(0, S.shown), x => x.id || x.k, html); more.hidden = left <= 0; more.textContent = `Show ${Math.min(STEP, left)} more`;
+  $('.empty', v).textContent = items.length ? '' : empty;
+}
+const LIST = '<div class="list"></div><p class="empty dim">Loading</p><button class="more" data-more hidden></button>';
+const pressed = (v, attr, val) => $$(`[data-${attr}]`, v).forEach(b => b.setAttribute('aria-pressed', b.dataset[attr] === val));
+function gone(v, data) { if (!data) $('.empty', v).textContent = 'This list could not be loaded. Tap Try again at the top.'; return !data; }
+const SPANS = {day: '24 hours', week: '7 days', month: '30 days', all: 'All time'};
+async function drawTop(turn) {
+  const v = frame('top', `<div class="head"><h2>What blew up</h2></div><div class="pick4">${Object.entries(SPANS).map(([k, t]) => `<button data-span="${k}">${t}</button>`).join('')}</div><p class="dim sm why"></p>${LIST}`);
+  pressed(v, 'span', S.span); $('.why', v).textContent = S.span === 'all' ? 'The most watched posts ever.' : `The most watched posts of those that went out in the last ${SPANS[S.span]}.`;
+  const d = await part('top.json'); if (turn !== S.turn || gone(v, d)) return;
+  const nets = S.net === 'all' ? Object.keys(NAMES) : [S.net], ids = nets.flatMap(k => arr(((d.lists || {})[k] || {})[S.span]));
+  paged(v, ids.map(i => (d.posts || {})[i]).filter(Boolean).sort((a, b) => ((b.m || {}).views || 0) - ((a.m || {}).views || 0)), p => postRow(p), 'Nothing with numbers in this time yet.');
+}
+async function drawLatest(turn) {
+  const v = frame('latest', `<div class="head"><h2>Posted</h2><select data-only aria-label="Show"><option value="all">Everything</option><option value="failed">Did not go out</option></select></div>${LIST}`);
+  $('[data-only]', v).value = S.only; const d = await part('latest.json'); if (turn !== S.turn || gone(v, d)) return;
+  paged(v, days(arr(d.posts).filter(p => ofNet(p) && (S.only === 'all' || p.st === 'failed'))), x => x.day ? dayRow(x) : postRow(x, {time: 1}), S.only === 'failed' ? 'Everything went out.' : 'Nothing posted yet.');
+}
+function days(list) { const out = [], c = {}; let last; for (const p of list) { const d = date(p.t); if (!d) continue; const k = key(d); if (k !== last) { out.push(c[k] = {k: 'day' + k, day: dayName(d), n: 0}); last = k; } c[k].n++; out.push(p); } return out; }
+const dayRow = x => `<div class="day"><span>${esc(x.day)}</span><span class="dim">${plural(x.n, 'post')}</span></div>`;
+async function drawNext(turn) {
+  const v = frame('next', `<div class="head"><h2>Up next</h2><span class="dim sm">New York time</span></div>${LIST}`), d = await part('next.json'); if (turn !== S.turn || gone(v, d)) return;
+  const list = days(arr(d.posts).filter(ofNet)), ready = arr(d.ready).filter(ofNet);
+  if (ready.length) { list.push({k: 'ready', day: 'Ready, waiting for a free time', n: ready.length}); ready.forEach(p => list.push({...p, wait: 1})); }
+  paged(v, list, x => x.day ? dayRow(x) : nextRow(x, x.wait), 'Nothing is booked right now.');
+}
+const SORTS = {best: ['Best first', p => (p.m || {}).views], new: ['Newest first', p => +date(p.t)], watch: ['Longest watched', p => (p.m || {}).watch], skip: ['Least skipped', p => num((p.m || {}).skip) == null ? null : -p.m.skip], shares: ['Most sent', p => (p.m || {}).shares]};
+async function drawPage(turn, name) {
+  const a = S.acc[name], v = frame('page/' + name, `<button class="back" data-back>All pages</button><div class="who"></div><div class="nums"></div><div class="line30"></div><div class="extra"></div>
+    <div class="head"><h2>Posts</h2><select data-sort aria-label="Order posts by">${Object.entries(SORTS).map(([k, s]) => `<option value="${k}">${s[0]}</option>`).join('')}</select></div>${LIST}`);
+  if (!a) { $('.empty', v).textContent = 'This page is not here any more.'; return; }
+  const url = web(a.url) || (a.network === 'instagram' ? `https://www.instagram.com/${encodeURIComponent(a.handle)}/` : '');
+  put($('.who', v), `<div class="ident">${pfp(a)}<div><h1>${esc(a.handle)}</h1>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open on ${NAMES[a.network] || 'the web'}</a>` : ''}</div></div>`);
+  put($('.nums', v), `<div class="hero"><span class="big num">${a.counted ? full(a.total) : '–'}</span><span class="dim">views, all time, ${plural(a.posts || 0, 'post')}</span><div class="spans">${[['Today', 'today'], ['7 days', 'week'], ['30 days', 'month']].map(([t, k]) => `<div><span>${t}</span><b class="num">${a.counted ? '+' + n(a[k]) : '–'}</b></div>`).join('')}</div></div>`);
+  drawChart($('.line30', v), [a]);
+  const kv = [['Followers', followers(a)], ['Typical post this week', num(a.median7) == null ? 'no numbers yet' : full(a.median7) + ' views'], ['Booked', `${plural(a.booked || 0, 'post')}${a.ready ? `, ${full(a.ready)} ready` : ''}`], ['Bio link', num(a.taps7) == null ? 'not known' : plural(a.taps7, 'tap') + ' in 7 days']];
+  put($('.extra', v), `<div class="kv">${kv.map(([k, x]) => `<div><span>${k}</span><b>${esc(x)}</b></div>`).join('')}</div>${a.failed7 ? `<p class="red sm">${plural(a.failed7, 'post')} did not go out this week.</p>` : ''}${a.denied ? '<p class="red sm">Instagram gave no numbers for any post of the last 24 hours.</p>' : ''}${a.bio_off ? `<p class="dim sm">Taps are not counted: the bio should link to listen.closequarters.vip${esc(a.bio_off)}</p>` : ''}`);
+  $('[data-sort]', v).value = S.sort;
+  const d = await part('p/' + encodeURIComponent(name) + '.json'); if (turn !== S.turn || gone(v, d)) return;
+  const by = SORTS[S.sort][1], val = p => num(by(p)) == null ? -Infinity : by(p);
+  paged(v, arr(d.posts).slice().sort((x, y) => val(y) - val(x) || 0), p => postRow(p, {one: 1}), 'Nothing posted yet.');
+}
+
+async function draw() {
+  if (!S.sum) return;
+  const turn = ++S.turn, [, where = '', arg = ''] = (location.hash || '#/').split('/'), home = !['top', 'latest', 'next', 'page'].includes(where);
+  $$('[data-net]').forEach(b => b.setAttribute('aria-pressed', b.dataset.net === S.net));
+  $$('nav a').forEach(a => { const on = a.getAttribute('href') === (home || where === 'page' ? '#/' : '#/' + where); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#home').hidden = !home; $('#view').hidden = home;
+  if (home) { $('#view').replaceChildren(); $('#view').dataset.id = ''; drawHome(); return; }
+  if (where !== 'page' && !accs().length) { $('#view').dataset.id = 'none'; $('#view').innerHTML = notYet(); return; }
+  await (where === 'top' ? drawTop(turn) : where === 'latest' ? drawLatest(turn) : where === 'next' ? drawNext(turn) : drawPage(turn, decodeURIComponent(arg)));
+}
+async function go() {                    // a new screen
+  const was = S.route, now = location.hash || '#/'; if (/^(#\/)?$/.test(was)) S.homeY = scrollY;
+  S.route = now; S.shown = STEP; S.sort = 'best'; if (now.startsWith('#/latest')) S.only = now.endsWith('/failed') ? 'failed' : 'all'; OPEN.clear();
+  const p = draw(); scrollTo(0, now === '#/' && was ? S.homeY : 0); await p;
+}
+
+// ---- one video at a time: made when tapped, thrown away when closed
+let from = null;
+function play(p, el) {
+  const box = $('#player'), v = document.createElement('video'), l = outLink(p), a = $('a', box), say = $('p', box); shut(); from = el;
+  Object.assign(v, {controls: true, playsInline: true, autoplay: true, preload: 'metadata', src: p.video}); say.hidden = true;
+  v.addEventListener('error', () => { if (!v.isConnected) return; v.remove(); say.hidden = false; say.textContent = 'This video file is no longer kept here. Old files are cleared out.'; }, {once: true});
+  $('.box', box).replaceChildren(v); a.hidden = !l; if (l) { a.href = l.url; a.textContent = l.text; } box.hidden = false; document.body.style.overflow = 'hidden'; $('.x', box).focus(); v.play().catch(() => {});
+}
+function shut() { const box = $('#player'), v = $('video', box); if (v) { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } box.hidden = true; document.body.style.overflow = ''; if (from && from.isConnected) from.focus({preventScroll: true}); from = null; }
+
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-tab],[data-acc],[data-v],[data-more],.cap,#player .x');
-  if (!t) return;
-  if (t.dataset.more) { S.spares = true; draw(); return; }
-  if (t.dataset.tab) { S.tab = t.dataset.tab; draw(); scrollTo(0, 0); }
-  else if (t.dataset.acc) { S.acc = t.dataset.acc; localStorage.setItem('cq.acc', S.acc); if (t.classList.contains('acard')) S.tab = 'posted'; chips(); draw(); scrollTo(0, 0); }
-  else if (t.dataset.v) { const v = $('#player video'); v.src = t.dataset.v; $('#player').classList.add('on'); v.play().catch(() => {}); }
-  else if (t.classList.contains('cap')) t.classList.toggle('open');
-  else { const v = $('#player video'); v.pause(); v.removeAttribute('src'); $('#player').classList.remove('on'); }
+  const t = e.target.closest('[data-net],[data-page],[data-play],[data-close],[data-more],[data-span],[data-back],[data-retry],[data-allpages]');
+  if (!t) { if (e.target.id === 'player') shut(); return; }
+  const d = t.dataset;
+  if (d.net) { S.net = d.net; S.shown = STEP; store.set('cq.net', d.net); if (location.hash.startsWith('#/page/')) location.hash = '#/'; else { draw(); scrollTo(0, 0); } }
+  else if (d.page) location.hash = '#/page/' + encodeURIComponent(d.page);
+  else if (d.play) { const p = OPEN.get(d.play); if (p) play(p, t); }
+  else if ('close' in d) shut();
+  else if ('more' in d) { S.shown += STEP; draw(); }
+  else if (d.span) { S.span = d.span; S.shown = STEP; draw(); }
+  else if ('allpages' in d) { S.allPages = true; drawHome(); }
+  else if ('back' in d) location.hash = '#/';
+  else if ('retry' in d) { S.cache.clear(); refresh().then(draw); }
 });
-document.addEventListener('change', e => { if (e.target.id === 'sort') { S.sort = e.target.value; draw(); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
-setInterval(load, 5 * 60e3); load();
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'order') { S.order = t.value; store.set('cq.order', t.value); drawHome(); }
+  else if ('sort' in t.dataset) { S.sort = t.value; S.shown = STEP; draw(); } else if ('only' in t.dataset) { S.only = t.value; S.shown = STEP; draw(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#player').hidden) shut(); });
+document.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG') i.style.visibility = 'hidden'; }, true);     // no broken-picture marks
+addEventListener('hashchange', go);
+addEventListener('unhandledrejection', () => oops('Something on this screen did not load.'));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - S.at > 6e4) refresh(); });
+setInterval(() => { stamp(); if (!document.hidden && Date.now() - S.at > 5 * 6e4) refresh(); }, 6e4);
+if (!$(`#order option[value="${CSS.escape(S.order)}"]`)) S.order = 'total'; $('#order').value = S.order;
+try { take(JSON.parse(store.get('cq.last'))); stamp(); } catch (e) { S.sum = null; }          // last time's numbers at once, then the new ones
+go(); refresh();
 </script>
 </body>
 </html>

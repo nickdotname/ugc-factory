@@ -10,7 +10,8 @@ Run by the publish job every 15 minutes. Reads only what the repository already 
   campaigns/*/history.json     which song and clip each post was, and which lineup entry if any
   campaigns/*/posts.json       each post's numbers (views, reach, likes, comments, shares, saves, watch time)
   campaigns/*/recipes.json     what each studio video is (its style and the knobs that say what it is about)
-and, once a day, each account's profile picture and follower count from Instagram (with the IG_TOKEN* secrets in the
+The page itself loads the small files scripts/dash_pages.py writes beside it (cqdash/d/); data.json is for the other jobs.
+And, once a day, each account's profile picture and follower count from Instagram (with the IG_TOKEN* secrets in the
 environment; the counts are kept for 90 days in cqdash/followers.json), and the bio-link taps from link/worker.js.
 """
 from pathlib import Path
@@ -26,7 +27,7 @@ HANDLES = {'close_quarters_ig': 'close__quarters', 'dylancantor23_ig': 'dylancan
            'retro_ig': 'retro.vibes.arcade', 'rocket_ig': 'rocket.league.lit', 'nickdotname_ig': 'the.loose.change',
            'vintage_ig': 'sonic.dancer', 'nyc_ig': 'nyc.daily.aesthetic', 'tinycode_ig': 'tiny.code.loops',
            'cinema_ig': 'ascii.cinema.tty', 'petri_ig': 'digital.petri.dish',
-           'illusions_ig': 'rotation.illusions', 'races_ig': 'algorithm.races', 'tests8_ig': '8bit.tests', 'notes_ig': 'moth.ate.my.notes', 'toon_ig': 'math.explainer', 'zoom_ig': 'zoom.into.art', 'date_ig': 'situationship.notes', 'lowpoly_ig': 'what.if.town', 'college_ig': 'dining.hall.philosopher', 'eyetrick_ig': 'eye.trick.lab', 'fourier_ig': 'fourier.reveal', 'her_ig': 'crying.in.trader.joes', 'him_ig': 'grip.tape.thoughts'}
+           'illusions_ig': 'rotation.illusions', 'races_ig': 'algorithm.races', 'tests8_ig': '8bit.tests', 'notes_ig': 'moth.ate.my.notes', 'toon_ig': 'how.does.that', 'zoom_ig': 'zoom.into.art', 'date_ig': 'situationship.notes', 'lowpoly_ig': 'what.if.town', 'college_ig': 'dining.hall.philosopher', 'eyetrick_ig': 'eye.trick.lab', 'fourier_ig': 'fourier.reveal', 'her_ig': 'crying.in.trader.joes', 'him_ig': 'grip.tape.thoughts'}
 # Each account's bio link: its path on link/worker.js (the table in link/README.md; studio/learn.py's LINK_NAMES is the same)
 LINKS = {'cq': 'close_quarters_ig', 'dc': 'dylancantor23_ig', 'psy': 'psychedelic_station_ig', 'nostalgia': 'nostalgia_ig',
          'math': 'math_ig', 'glitch': 'glitch_ig', 'ascii': 'ascii_ig', 'physics': 'physics_ig', 'earth': 'earth_ig',
@@ -41,10 +42,11 @@ OURS_ONLY = {'nickdotname_ig'}
 METRICS = {'views': 'views', 'reach': 'reach', 'reactions': 'likes', 'comments': 'comments', 'shares': 'shares',
            'saves': 'saves', 'averageTimeWatched': 'watch', 'skipRate': 'skip', 'follows': 'follows', 'profileVisits': 'visits'}
 # the knobs that say what a studio video is about, per style (same idea as studio/nightly.py's SUBJECT)
-WHAT = {'townlaw': ['story'], 'tale': ['story'], 'carts': ['play'], 'drops': ['place'], 'spots': ['place'], 'songcity': ['sky'], 'paper': ['gags'], 'seek': ['set'], 'unsent_her': ['script'], 'unsent_him': ['script'], 'unsent_date': ['script'], 'unsent_college': ['script'], 'edit_her': ['script'], 'edit_him': ['script'], 'edit_date': ['script'], 'edit_college': ['script'], 'bytes': ['photo'], 'under': ['place'], 'people': ['land'], 'corner': ['room', 'corner'], 'claw': ['prize', 'line'], 'nycdata': ['topic', 'palette'], 'slice': ['block', 'time', 'item', 'first'], 'penletter': ['letter'], 'bytes': ['photo'], 'places': ['order', 'ask'], 'crowd': ['game', 'joke', 'venue', 'palette'], 'surround': ['game', 'look', 'duo'], 'drain': ['route'], 'nyclight': ['order', 'closer', 'face'], 'unmosh': ['source', 'line'], 'sign_her': ['sign', 'hue'], 'sign_him': ['sign', 'hue'], 'sign_date': ['sign', 'hue'], 'sign_college': ['sign', 'hue'], 'sinksort': ['lineup'], 'downhill': ['first', 'peak'], 'dominoes': ['palette', 'total'], 'fits': ['host'], 'timing': ['test'], 'marblerace': ['palette', 'first'], 'mazerun': ['lineup', 'size'], 'flight': ['work'], 'onenight': ['choice', 'duo'], 'boss': ['boss'], 'cane': ['roll', 'clay'], 'hollow': ['paint', 'way', 'ask'], 'spinodd': ['thing', 'water', 'field'], 'skit': ['moment', 'room'], 'receipt': ['moment', 'night'], 'bandtake': ['open', 'palette', 'pace'], 'detail': ['work'], 'math3d': ['topic', 'look'], 'pentip': ['work', 'ink'], 'portrait': ['work'], 'touch': ['clip'], 'punch_her': ['moment', 'react', 'kind'], 'punch_him': ['moment', 'react', 'kind'], 'punch_date': ['moment', 'react', 'kind'], 'punch_college': ['moment', 'react', 'kind'], 'spirit': ['script', 'being', 'place', 'spirit', 'spiritvoice'], 'holo': ['figure', 'grade', 'pace', 'q'], 'kickgame': ['device', 'crowd', 'speed'], 'triptake': ['open', 'pace', 'duo', 'message'], 'memorytake': ['open', 'pace', 'line'], 'arcadetake': ['open', 'pace', 'tag'], 'mind': ['topic', 'kind', 'pace', 'voice', 'look'], 'fight': ['lineup', 'shape', 'start'], 'lyricworld': ['open', 'palette', 'light'], 'onetake': ['open', 'palette', 'pace', 'look'], 'blox': ['story'], 'tubes': ['palette', 'turns', 'duo'], 'feel': ['ask', 'moves', 'accent'], 'bassspot': ['room', 'ask'], 'memory': ['format', 'script'], 'tripintro': ['plot', 'message', 'wallpaper'], 'arcade3d': ['skill', 'title', 'message'], 'nycroute': ['place', 'hook'], 'cs': ['topic', 'duo'], 'familiar': ['set', 'light', 'line'], 'listen': ['first', 'mode'], 'years': ['tint', 'gate'], 'spot': ['count'], 'hose': ['stage', 'tint'], 'duel': ['pair', 'order'], 'race2': ['topic', 'duo'], 'race': ['topic', 'duo'], 'notes': ['set', 'duo'], 'notes_her': ['set', 'duo'], 'notes_him': ['set', 'duo'], 'notes_date': ['set', 'duo'], 'notes_college': ['set', 'duo'], 'defrag': ['look'], 'harmo': ['ratio'], 'track': ['subject', 'palette', 'ink'], 'morph': ['country'], 'brick': ['order', 'palette'], 'math': ['topic', 'subject', 'lineup', 'maze', 'side', 'legs', 'turn', 'darts', 'crowd', 'spot', 'start', 'rival', 'curve', 'rows', 'centre', 'proof'], 'physics': ['scene', 'rule', 'duo'], 'fluid': ['scene', 'vessel', 'obstacle', 'view'], 'ascii': ['scene'],
+WHAT = {'madeof': ['work'], 'rise': ['film'], 'pangea': ['film'], 'journeys': ['topic'], 'follow': ['thing', 'cast'], 'shadowplay': ['toy'], 'mirrorshape': ['pair'], 'afterglow': ['place'], 'missed': ['act', 'change', 'miss'], 'townlaw': ['story'], 'tale': ['story'], 'carts': ['play'], 'drops': ['place'], 'spots': ['place'], 'songcity': ['sky'], 'paper': ['gags'], 'seek': ['set'], 'unsent_her': ['script'], 'unsent_him': ['script'], 'unsent_date': ['script'], 'unsent_college': ['script'], 'edit_her': ['script'], 'edit_him': ['script'], 'edit_date': ['script'], 'edit_college': ['script'], 'bytes': ['photo'], 'under': ['place'], 'people': ['land'], 'corner': ['room', 'corner'], 'claw': ['prize', 'line'], 'nycdata': ['topic', 'palette'], 'slice': ['block', 'time', 'item', 'first'], 'penletter': ['letter'], 'bytes': ['photo'], 'places': ['order', 'ask'], 'crowd': ['game', 'joke', 'venue', 'palette'], 'surround': ['game', 'look', 'duo'], 'drain': ['route'], 'nyclight': ['order', 'closer', 'face'], 'unmosh': ['source', 'line'], 'sign_her': ['sign', 'hue'], 'sign_him': ['sign', 'hue'], 'sign_date': ['sign', 'hue'], 'sign_college': ['sign', 'hue'], 'sinksort': ['lineup'], 'downhill': ['first', 'peak'], 'dominoes': ['palette', 'total'], 'fits': ['host'], 'timing': ['test'], 'marblerace': ['palette', 'first'], 'mazerun': ['lineup', 'size'], 'flight': ['work'], 'onenight': ['choice', 'duo'], 'boss': ['boss'], 'cane': ['roll', 'clay'], 'hollow': ['paint', 'way', 'ask'], 'spinodd': ['thing', 'water', 'field'], 'skit': ['moment', 'room'], 'receipt': ['moment', 'night'], 'bandtake': ['open', 'palette', 'pace'], 'detail': ['work'], 'math3d': ['topic', 'look'], 'pentip': ['work', 'ink'], 'portrait': ['work'], 'touch': ['clip'], 'punch_her': ['moment', 'react', 'kind'], 'punch_him': ['moment', 'react', 'kind'], 'punch_date': ['moment', 'react', 'kind'], 'punch_college': ['moment', 'react', 'kind'], 'spirit': ['script', 'being', 'place', 'spirit', 'spiritvoice'], 'holo': ['figure', 'grade', 'pace', 'q'], 'kickgame': ['device', 'crowd', 'speed'], 'triptake': ['open', 'pace', 'duo', 'message'], 'memorytake': ['open', 'pace', 'line'], 'arcadetake': ['open', 'pace', 'tag'], 'mind': ['topic', 'kind', 'pace', 'voice', 'look'], 'fight': ['lineup', 'shape', 'start'], 'lyricworld': ['open', 'palette', 'light'], 'onetake': ['open', 'palette', 'pace', 'look'], 'blox': ['story'], 'tubes': ['palette', 'turns', 'duo'], 'feel': ['ask', 'moves', 'accent'], 'bassspot': ['room', 'ask'], 'memory': ['format', 'script'], 'tripintro': ['plot', 'message', 'wallpaper'], 'arcade3d': ['skill', 'title', 'message'], 'nycroute': ['place', 'hook'], 'cs': ['topic', 'duo'], 'familiar': ['set', 'light', 'line'], 'listen': ['first', 'mode'], 'years': ['tint', 'gate'], 'spot': ['count'], 'hose': ['stage', 'tint'], 'duel': ['pair', 'order'], 'race2': ['topic', 'duo'], 'race': ['topic', 'duo'], 'notes': ['set', 'duo'], 'notes_her': ['set', 'duo'], 'notes_him': ['set', 'duo'], 'notes_date': ['set', 'duo'], 'notes_college': ['set', 'duo'], 'defrag': ['look'], 'harmo': ['ratio'], 'track': ['subject', 'palette', 'ink'], 'morph': ['country'], 'brick': ['order', 'palette'], 'math': ['topic', 'subject', 'lineup', 'maze', 'side', 'legs', 'turn', 'darts', 'crowd', 'spot', 'start', 'rival', 'curve', 'rows', 'centre', 'proof'], 'physics': ['scene', 'rule', 'duo'], 'fluid': ['scene', 'vessel', 'obstacle', 'view'], 'ascii': ['scene'],
         'psy': ['field'], 'collage': ['palette'], 'liminal': ['place'], 'earth': ['scene', 'place', 'region', 'group', 'basin', 'span'], 'glitch': ['source'],
         'retro': ['theme', 'hook'], 'rocket': ['format'], 'type': ['layout'], 'band': ['wall'], 'producer': ['layout'],
-        'lofi': ['theme', 'pop'], 'cursor': ['world'], 'growth': ['look'], 'vintage': ['tint', 'trip'], 'nyc': ['kind'], 'cutout': ['stage', 'bg'], 'mv': ['frame', 'words'], 'tinycode': ['program', 'layout'], 'cinema': ['look', 'cell'], 'alife': ['start', 'palette'], 'satisfy': ['scene', 'disturb', 'material', 'pattern'], 'sandart': ['scene', 'palette', 'figure'], 'soapfilm': ['puff', 'drain'], 'scene': ['scene', 'place'], 'illusion': ['kind', 'shape'], 'reveal': ['country'], 'stare': ['kind', 'scene'], 'ebru': ['pattern', 'palette'], 'measure': ['kind', 'palette'], 'hue': ['kind', 'set'], 'angle': ['kind', 'orient'], 'depth': ['shape', 'texture'], 'turing': ['pattern', 'palette'], 'stopit': ['thing', 'world', 'mode', 'duo'], 'marble': ['animal', 'board'], 'strings': ['palette', 'ask', 'duo'], 'bauhaus': ['look', 'palette'], 'planet': ['world', 'sky'], 'escalate': ['story', 'set'], 'postcard': ['lead', 'line', 'shots'], 'nycfeel': ['format', 'hood', 'event', 'borough', 'caption', 'mission', 'talk', 'item', 'lead', 'time', 'line'], 'sides': ['pair', 'palette'], 'breakdown': ['look', 'order', 'ask'], 'ghost': ['script', 'tone'], 'still': ['cast', 'tone'], 'lift': ['palette', 'floor'], 'oddone': ['kind', 'level', 'field'], 'smoke': ['palette', 'snow'], 'cover': ['scene'], 'cover_band': ['scene'], 'cover_ascii': ['scene'], 'dream': ['scene'], 'artplay': ['play']}
+        'lofi': ['theme', 'pop'], 'cursor': ['world'], 'growth': ['look'], 'vintage': ['tint', 'trip'], 'nyc': ['kind'], 'cutout': ['stage', 'bg'], 'mv': ['frame', 'words'], 'tinycode': ['program', 'layout'], 'cinema': ['look', 'cell'], 'alife': ['start', 'palette'], 'satisfy': ['scene', 'disturb', 'material', 'pattern'], 'sandart': ['scene', 'palette', 'figure'], 'soapfilm': ['puff', 'drain'], 'scene': ['scene', 'place'], 'illusion': ['kind', 'shape'], 'reveal': ['country'], 'stare': ['kind', 'scene'], 'ebru': ['pattern', 'palette'], 'measure': ['kind', 'palette'], 'hue': ['kind', 'set'], 'angle': ['kind', 'orient'], 'depth': ['shape', 'texture'], 'turing': ['pattern', 'palette'], 'stopit': ['thing', 'world', 'mode', 'duo'], 'marble': ['animal', 'board'], 'strings': ['palette', 'ask', 'duo'], 'bauhaus': ['look', 'palette'], 'planet': ['world', 'sky'], 'escalate': ['story', 'set'], 'postcard': ['lead', 'line', 'shots'], 'nycfeel': ['format', 'hood', 'event', 'borough', 'caption', 'mission', 'talk', 'item', 'lead', 'time', 'line'], 'sides': ['pair', 'palette'], 'breakdown': ['look', 'order', 'ask'], 'ghost': ['script', 'tone'], 'still': ['cast', 'tone'], 'lift': ['palette', 'floor'], 'oddone': ['kind', 'slip', 'level', 'field'], 'smoke': ['palette', 'snow'], 'cover': ['scene'], 'cover_band': ['scene'], 'cover_ascii': ['scene'], 'dream': ['scene'], 'artplay': ['play']}
+WHAT.update(accel=['route', 'hook'], unhear=['line', 'hook'])      # 2026-12-24, sonic.dancer
 WHAT['inside'] = ['route', 'hunt']
 WHAT['jump'] = ['start', 'beyond', 'hero']
 WHAT.update(held=['night'])      # 2026-12-22, studio/held_video.py
@@ -54,10 +56,11 @@ WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_vide
 WHAT.update(turn=['script'])   # 2026-12-23, studio/turn_video.py
 WHAT.update(medium=['scene'])   # 2026-12-23, studio/medium_video.py
 WHAT.update(doubling=['question', 'take', 'look'])   # 2026-12-22, studio/doubling_video.py
+WHAT.update(stunt=['stunt'])   # 2026-12-24, studio/stunt_video.py
 WHAT.update(freeze=['form', 'change', 'palette'])   # 2026-12-23, studio/freeze_video.py
 WHAT.update(burst=['balls', 'palette', 'run'])   # 2026-12-23, studio/burst_video.py
 WHAT.update(insides=['story'])      # 2026-12-22, studio/insides_video.py
-WHAT.update(wash=['floor', 'colours'], rink=['ice', 'tracks'], turbine=['scene', 'rotor'], vacuum=['room', 'winner'], mower=['room', 'winner'], plow=['room', 'winner'], smash=['palette', 'hits'], mystery=['thing', 'palette'], blocks=['palette', 'wall'])   # 2026-12-22, studio/onewait.py
+WHAT.update(wash=['floor', 'colours'], rink=['ice', 'tracks'], turbine=['scene', 'rotor'], vacuum=['room', 'winner'], mower=['room', 'winner'], league=['room'], plow=['room', 'winner'], smash=['palette', 'hits'], mystery=['thing', 'palette'], blocks=['palette', 'wall'])   # 2026-12-22, studio/onewait.py
 
 
 def read_yaml(path):
@@ -299,7 +302,10 @@ def main(out):
                 r['status'] = 'published' if r['due'] and r['due'] < now else 'scheduled'
                 if r['status'] == 'published': r['posted'] = r['posted'] or r['due']
         for pid, p in (load(os.path.join(cdir, 'posts.json'), {}).get('posts') or {}).items():
-            r = row(pid); r['account'] = r['account'] or p.get('account'); r['campaign'] = r['campaign'] or camp
+            r = row(pid); r['account'] = r['account'] or p.get('account')
+            # Clubs' cache also holds every page it once posted to, so being in it does not make a post Clubs' own: 20 of
+            # our posts whose lineup entry was gone were left off the dashboard as Clubs' until 2026-12-25.
+            if camp not in NOT_CQ: r['campaign'] = r['campaign'] or camp
             r['posted'] = r['posted'] or iso(p.get('sent_at')); r['status'] = 'published'
             # One post can sit in several campaigns' caches: an account handed from a paused campaign to a live one
             # (fourier.reveal: fourier_reveal -> circle_atlas) is still read once a day for the paused one, and that
@@ -313,7 +319,7 @@ def main(out):
                 k = METRICS.get(m.get('type'))
                 if k and m.get('value') is not None and (newer or k not in r['m']): r['m'][k] = round(float(m['value']), 2)
 
-    for f in glob.glob(os.path.join(ROOT, 'outbox', 'igo-*.json')):
+    for f in [f for kind in ('igo', 'yto', 'tto') for f in glob.glob(os.path.join(ROOT, 'outbox', kind + '-*.json'))]:
         d = load(f, {})
         if not d.get('id'): continue
         r = row(d['id'])
@@ -325,14 +331,30 @@ def main(out):
         if not r['campaign']: r['campaign'] = campaign_of_account.get(r['account'])
         if not r['song'] and d.get('audio_name'):                        # posts from before history kept their song
             r['song'] = str(d['audio_name']).split(' – ')[0]
+        if d.get('video_id'): r['link'] = 'https://www.youtube.com/shorts/%s' % d['video_id']
         if r['status'] == 'failed': r['error'] = str(d.get('error') or d.get('last_error') or '')[:200] or None
 
-    rows = []
+    # YouTube and TikTok pages: an account of accounts.yaml posted to directly (`provider:`). The old Buffer channels were
+    # the Clubs app's and stay out.
+    extra = [dict(name=a['name'], handle=a.get('handle') or a['name'], network=a['network'], url=a.get('url')) for a in accounts
+             if a.get('network') in ('youtube', 'tiktok') and a.get('provider') not in (None, 'buffer') and a['name'] not in HANDLES]
+    others = {a['name'] for a in extra}
+    old_channels = {a['name'] for a in accounts if a.get('network') in ('youtube', 'tiktok')} - others
+    rows = []; ever = []                                                      # the last 60 days (data.json); every post counted
+    left = dict(before=[0, 0], old_channels=[0, 0], no_numbers=0)             # what the all-time total leaves out: [posts, views]
     since = datetime.now(timezone.utc).timestamp() - 60 * 86400
     for r in posts.values():
-        if r['account'] not in HANDLES or not r['status']: continue          # the Instagram accounts only (not old Buffer TikTok/YouTube)
-        if r['campaign'] in NOT_CQ: continue                                 # Close Quarters only: not the Clubs app's posts
-        if r['account'] in OURS_ONLY and not r['song']: continue            # posts from before the account was ours
+        if not r['status'] or r['campaign'] in NOT_CQ: continue              # Close Quarters only: not the Clubs app's posts
+        out_views = r['m'].get('views') if r['status'] == 'published' else None
+        if r['account'] in old_channels and r['song'] and r['status'] == 'published':
+            left['old_channels'][0] += 1; left['old_channels'][1] += int(out_views or 0)
+        if r['account'] not in HANDLES and r['account'] not in others: continue      # not old Buffer TikTok/YouTube
+        if r['account'] in OURS_ONLY and not r['song']:                      # posts from before the account was ours
+            if r['status'] == 'published': left['before'][0] += 1; left['before'][1] += int(out_views or 0)
+            continue
+        if r['status'] == 'published' and out_views is None: left['no_numbers'] += 1
+        ever.append(r)
+        if r['account'] not in HANDLES: continue                             # data.json stays the Instagram pages: other jobs read it
         when = r['posted'] or r['due']
         if when and datetime.fromisoformat(when.replace('Z', '+00:00')).timestamp() < since: continue
         r['handle'] = HANDLES.get(r['account'], r['account'])
@@ -368,6 +390,14 @@ def main(out):
         data['repost'] = repost_list.write(rows, os.path.dirname(os.path.abspath(out)))
     except Exception as exc:
         print('::warning::repost list skipped: %r' % (exc,))
+    link = {r['id']: r.pop('link') for r in ever if 'link' in r}
+    try:                                         # the small files the page itself loads (cqdash/d/)
+        import dash_links, dash_pages
+        folder = os.path.dirname(os.path.abspath(out))
+        dash_links.fetch(ROOT, folder, accounts, ever)
+        dash_pages.write(folder, [dict(r, link=link.get(r['id'])) for r in ever], data['accounts'], extra, old.get('posts') or [], left)
+    except Exception as exc:
+        print('::warning::dashboard pages skipped: %r' % (exc,))
     if json.dumps(hist, sort_keys=True) != before:
         with open(log_path + '.tmp', 'w') as f: json.dump(dict(updated=data['generated'], accounts=hist), f, indent=0, sort_keys=True)
         os.replace(log_path + '.tmp', log_path)

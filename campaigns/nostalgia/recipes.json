@@ -3762,6 +3762,211 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_inside_412672.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "inside",
+   "seed": 412672,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.3531,
+    "t1": 137.39476666666667,
+    "route": [
+     "bedroom",
+     "play",
+     "globe",
+     "weather",
+     "tank",
+     "bedroom"
+    ],
+    "seen": {
+     "1 play": [
+      1.75,
+      2.375
+     ],
+     "2 globe": [
+      5.0,
+      6.125
+     ],
+     "3 weather": [
+      7.125,
+      7.667
+     ],
+     "4 tank": [
+      9.958,
+      10.625
+     ]
+    },
+    "line": "where the toys go when you grow up",
+    "trial": true
+   },
+   "knobs": {
+    "route": "play",
+    "hunt": "sock",
+    "words": "home",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_corner_160873.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "corner",
+   "seed": 160873,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.1239,
+    "t1": 87.6949,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "br",
+    "land": 13.9714,
+    "what": "don't blink"
+   },
+   "knobs": {
+    "room": "bedroom",
+    "corner": "br",
+    "line": "don't blink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03-s04_onenight_770876.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03-s04",
+   "style": "onenight",
+   "seed": 770876,
+   "window": [
+    86.36,
+    131.05
+   ],
+   "plan": {
+    "t0": 86.36,
+    "t1": 128.323
+   },
+   "knobs": {
+    "choice": "night",
+    "duo": "elf",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.81,
+    "bass": 0.51,
+    "other": 0.31
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_memory_117468.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "memory",
+   "seed": 117468,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 76.42,
+    "t1": 100.42
+   },
+   "knobs": {
+    "script": "sunday",
+    "format": "dayarc",
+    "credit": "end",
+    "duo": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_memory_973276.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "memory",
+   "seed": 973276,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "t0": 53.01,
+    "t1": 77.00999999999999,
+    "trial": true
+   },
+   "knobs": {
+    "script": "firstday",
+    "format": "dayarc",
+    "credit": "none",
+    "duo": "none",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "menu": {
@@ -4173,7 +4378,7 @@
   },
   "memory": {
    "format": [
-    "nap"
+    "dayarc"
    ],
    "script": [
     "3A",
@@ -4322,7 +4527,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "defrag": null,
@@ -4338,7 +4543,7 @@
    "sides": 2,
    "defrag": 0,
    "liminal": 5,
-   "inside": 0,
+   "inside": 7,
    "corner": 3,
    "onenight": 3,
    "memory": 17,

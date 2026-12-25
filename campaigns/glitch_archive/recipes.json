@@ -3343,6 +3343,114 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_bytes_680182.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "bytes",
+   "seed": 680182,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "t0": 185.05,
+    "t1": 198.38,
+    "photo": "great_wave",
+    "title": "The Great Wave off Kanagawa",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 571636,
+    "edits": [
+     [
+      258843,
+      247,
+      190
+     ],
+     [
+      412142,
+      161,
+      26
+     ],
+     [
+      190370,
+      162,
+      228
+     ],
+     [
+      325579,
+      203,
+      8
+     ],
+     [
+      139528,
+      187,
+      240
+     ],
+     [
+      272479,
+      7,
+      132
+     ],
+     [
+      103948,
+      53,
+      184
+     ],
+     [
+      217715,
+      120,
+      68
+     ],
+     [
+      369246,
+      219,
+      56
+     ],
+     [
+      73730,
+      227,
+      162
+     ],
+     [
+      174287,
+      70,
+      178
+     ],
+     [
+      44520,
+      42,
+      222
+     ],
+     [
+      131613,
+      133,
+      214
+     ],
+     [
+      253830,
+      235,
+      144
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "great_wave",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -3535,7 +3643,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": null,
    "glitch": null,

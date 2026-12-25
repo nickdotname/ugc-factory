@@ -163,7 +163,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {illusion: 3, freeze: 1, turbine: 1, ghost: 1, lift: 1, hollow: 1, spinodd: 1}   # 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-22 new formats live (Dylan). 2026-12-14: the two trial styles get one slot each and no more
+  style_quota: {illusion: 1, shadowplay: 1, mirrorshape: 1, freeze: 1, turbine: 1, lift: 2, hollow: 1, spinodd: 1}   # 2026-12-23 new formats live (Dylan: "Yes yes yes").   # 2026-12-22 new formats live (Dylan). 2026-12-14: the two trial styles get one slot each and no more
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

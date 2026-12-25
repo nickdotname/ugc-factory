@@ -3836,6 +3836,122 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_nycdata_519854.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "nycdata",
+   "seed": 519854,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.311,
+    "t1": 22.711,
+    "what": "rats",
+    "trial": true
+   },
+   "knobs": {
+    "topic": "rats",
+    "palette": "toxic",
+    "turn": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_held_575137.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "held",
+   "seed": 575137,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "t0": 70.119,
+    "t1": 91.452,
+    "what": "7",
+    "song": "subway-maintenance"
+   },
+   "knobs": {
+    "night": "7",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_slice_553228.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "slice",
+   "seed": 553228,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "hydrant",
+     "rats",
+     "cab",
+     "dutch",
+     "train",
+     "tank",
+     "laundry",
+     "stickball",
+     "couch"
+    ],
+    "block": "fordham",
+    "t0": 26.973,
+    "t1": 46.41
+   },
+   "knobs": {
+    "block": "fordham",
+    "time": "day",
+    "item": "slice",
+    "first": "hydrant",
+    "hook": "noticed",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -4185,7 +4301,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "nycroute": null,
    "nycdata": null,
@@ -4197,7 +4313,7 @@
    "nycroute": 4,
    "nycdata": 4,
    "held": 1,
-   "slice": 0,
+   "slice": 5,
    "postcard": 10
   },
   "extra": [

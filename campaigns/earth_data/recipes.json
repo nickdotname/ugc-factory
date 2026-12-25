@@ -7009,6 +7009,485 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_track_508587.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "track",
+   "seed": 508587,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "where the noon sun is straight overhead",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": -52.56,
+    "lap_frames": 320.43,
+    "seconds": 12.8
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s06_track_617104.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "track",
+   "seed": 617104,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "one day of the space station",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 24 Dec 2026, 12:50 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0"
+    },
+    "lon0": -50.58,
+    "lap_frames": 23.08,
+    "seconds": 14.1,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "iss",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_track_340612.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "track",
+   "seed": 340612,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 24 Dec 2026, 12:50 UTC",
+    "facts": {
+     "n": "39.1\u00b0",
+     "s": "39.2\u00b0",
+     "n2": "39.1\u00b0"
+    },
+    "lon0": 137.65,
+    "lap_frames": 316.74,
+    "seconds": 12.9
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "michibiki",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_under_745015.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "under",
+   "seed": 745015,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "place": "banda",
+    "quakes": 13345,
+    "deepest": 676,
+    "t0": 0.421,
+    "t1": 22.154,
+    "trial": true
+   },
+   "knobs": {
+    "place": "banda",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_drops_250345.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "drops",
+   "seed": 250345,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "place": "africa",
+    "apart": 212,
+    "km": [
+     1670.5,
+     3129.8,
+     5223.5
+    ],
+    "ends": [
+     [
+      13.077,
+      14.527
+     ],
+     [
+      -6.069,
+      12.465
+     ],
+     [
+      31.444,
+      30.385
+     ]
+    ],
+    "t0": 35.57,
+    "t1": 57.003,
+    "trial": true
+   },
+   "knobs": {
+    "place": "africa",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_people_272886.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "people",
+   "seed": 272886,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "land": "france",
+    "squares": 785,
+    "share": 3.633,
+    "t0": 17.83,
+    "t1": 39.763
+   },
+   "knobs": {
+    "land": "france",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_drain_725946.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "drain",
+   "seed": 725946,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "route": "pacific",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 2.064,
+    "t1": 29.63
+   },
+   "knobs": {
+    "route": "pacific",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_fits_940958.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "fits",
+   "seed": 940958,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 90.2995,
+    "t1": 115.4119,
+    "host": "africa",
+    "pieces": [
+     "China",
+     "India",
+     "Argentina",
+     "Mexico",
+     "Peru",
+     "France",
+     "Spain",
+     "Japan",
+     "Germany",
+     "Italy",
+     "United Kingdom"
+    ],
+    "landings": [
+     99,
+     201,
+     309,
+     414,
+     520,
+     545,
+     571,
+     599,
+     624,
+     650,
+     676
+    ]
+   },
+   "knobs": {
+    "host": "africa",
+    "inks": "pop",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_duel_162544.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "duel",
+   "seed": 162544,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "pair": "groceries",
+    "mode": "duel",
+    "reveal": 423,
+    "winner": "whole_foods",
+    "tally": [
+     21,
+     22
+    ],
+    "seconds": 17.63,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "groceries",
+    "palette": "night",
+    "order": "sweep",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_duel_314773.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "duel",
+   "seed": 314773,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "pair": "corner",
+    "mode": "duel",
+    "reveal": 439,
+    "winner": "seven_eleven",
+    "tally": [
+     27,
+     20
+    ],
+    "seconds": 17.9,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "corner",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s04_duel_406104.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "duel",
+   "seed": 406104,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "pair": "most_costco",
+    "mode": "most",
+    "reveal": 365,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 17.2,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "most_costco",
+    "palette": "night",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -7436,7 +7915,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "track": null,
@@ -7452,7 +7931,7 @@
    "sides": 2,
    "track": null,
    "under": 4,
-   "drops": 0,
+   "drops": 5,
    "people": 9,
    "drain": 2,
    "fits": 4,

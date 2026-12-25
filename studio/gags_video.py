@@ -11,7 +11,7 @@ import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import knobs as K, pagetake as PT
 BUILD = os.path.join(HERE, 'animkit', 'skills', 'gags', 'build_gags.py')
-with open(os.path.join(HERE, 'gags.json'), encoding='utf-8') as _fh: VERSES = json.load(_fh)      # {slug: [{key, live, t0, t1, last, engine}]}
+with open(os.path.join(HERE, 'gags.json'), encoding='utf-8') as _fh: VERSES = json.load(_fh)      # {slug: [{key, live, t0, t1, last, engine, hook, hook_line, opener}]}
 
 
 def verse_of(slug):
@@ -27,16 +27,36 @@ def words_of(song_dir, t0, t1):
     return [[w, round(s - t0, 3)] for _end, ws in lines for w, s in ws if t0 <= s < t1]
 
 
+def opener_of(seed, v):
+    """The cold open for this film (studio/openers3d): the knob says whether, the verse which (`opener` in gags.json: the event that suits it).
+    A verse without a `hook` (the start of its line worth quoting, song seconds: the switch lands on it) goes out plain, and so does one whose clip is missing."""
+    from openers3d import join as COLD                    # here, not at the top: asking which verse is next (tests/test_gags.py) needs no numpy
+    o = COLD.ask(seed)
+    if o == 'none': return o
+    if not v.get('hook'): return COLD.drop('no hook on %s in gags.json' % v['key'])
+    if v.get('opener') in COLD.NAMES and 'opener' not in K.FORCED and COLD.ready(v['opener']): o = K.CHOSEN['opener'] = v['opener']
+    return COLD.fine(o)
+
+
+def cold(song_dir, out, opener, v):
+    if opener != 'none' and os.path.exists(out):
+        from openers3d import join as COLD
+        COLD.put(out, song_dir, opener, v['t0'], v['hook'])
+
+
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); slug = os.path.basename(os.path.normpath(song_dir)); v = verse_of(slug)
     if not v: print('no verse left to stage in', slug); sys.exit(3)
+    looking = '--frames' in sys.argv
     if v.get('engine'):                                  # a verse in another material has a renderer of its own (gags_<engine>.py: main(song_dir, seed, out, verse))
-        import importlib; return importlib.import_module('gags_' + v['engine']).main(song_dir, seed, out, v)
+        import importlib; opener = opener_of(seed, v) if not looking else 'none'; importlib.import_module('gags_' + v['engine']).main(song_dir, seed, out, v)
+        return cold(song_dir, out, opener, v)
     song = PT.song_of(song_dir); t0 = v['t0']; dur = round(v['t1'] - t0, 3); words = [w for w in words_of(song_dir, t0, v['t1'])]
     n = next(i for i, (w, _s) in enumerate(words) if re.sub(r'\W', '', w) == v['last']); words = words[:n + 1]
     sp = dict(song=v['key'], dur=dur, words=words, beats=[round(b - t0, 3) for b in song['beat_times'] if t0 - .5 <= b < v['t1']], credit='♪ %s · @close__quarters' % song['title'])
     K.pick('verse', [v['key']], __import__('random').Random(seed))
-    PT.run_html('gags', BUILD, sp, dict(scenes=[dict(name=v['key'], t0=0, t1=dur)], start=t0, dur=dur, beats=sp['beats']), song_dir, out, dict(what='gags'))
+    opener = opener_of(seed, v) if not looking else 'none'
+    PT.run_html('gags', BUILD, sp, dict(scenes=[dict(name=v['key'], t0=0, t1=dur)], start=t0, dur=dur, beats=sp['beats']), song_dir, out, dict(what='gags')); cold(song_dir, out, opener, v)
 
 
 if __name__ == '__main__': main()

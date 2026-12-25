@@ -3784,8 +3784,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9135c419-5b64-4e14-a623-bab6c4a18687",
+      "post_ids": {
+        "eyetrick_ig": "igo-9135c419-5b64-4e14-a623-bab6c4a18687"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -3819,8 +3821,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-13f7e774-6843-4df0-9e68-02d3fbc13c33",
+      "post_ids": {
+        "eyetrick_ig": "igo-13f7e774-6843-4df0-9e68-02d3fbc13c33"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -3961,8 +3965,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-91f21a22-6575-4b7a-a21a-54a39fd0694d",
+      "post_ids": {
+        "eyetrick_ig": "igo-91f21a22-6575-4b7a-a21a-54a39fd0694d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4214,8 +4220,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b64a8d71-5985-4627-94c9-c0721c07dce3",
+      "post_ids": {
+        "eyetrick_ig": "igo-b64a8d71-5985-4627-94c9-c0721c07dce3"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4284,8 +4292,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-404ba94c-cae5-4d63-9e20-7ec5bc5ab2e3",
+      "post_ids": {
+        "eyetrick_ig": "igo-404ba94c-cae5-4d63-9e20-7ec5bc5ab2e3"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -4501,6 +4511,251 @@
       "variants": {},
       "caption_knobs": {
         "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "88e9d05637dcada464a6dbf686e1de8e3e6354b41c500f9f3a875d1e6993bc01",
+      "timestamp": "2026-12-25T09:36:10.537719Z",
+      "item_id": "f1023cc9-45d4-46bf-8531-db630e046d8f",
+      "hook": "hook_18.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "one of the oldest tricks in perception science, checked on the frame\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.356,
+        "anchor_y": 0.293,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-25T09:36:10.537719Z",
+      "item_id": "1f0d1b49-fbe3-4075-8c6b-cf7b750217c6",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you can put your finger over the rest and check\n🎧 Silver and Gold – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
+      "title": null,
+      "creative": "silver_and_gold",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.332,
+        "anchor_y": 0.301,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "b0eb2fcbbbb8827c05c2071bcf49574dbdaa6eb75090ac4db0163410365973f1",
+      "timestamp": "2026-12-25T09:36:10.537719Z",
+      "item_id": "9e6b4900-329b-4252-9176-57a565e2a37a",
+      "hook": "hook_17.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you were sure. so was everyone\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.26,
+        "anchor_y": 0.493,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "6b27cbc55b5bae082e1e1c003ce0f157db5f3cf09884f323059a9b4ac285ffcd",
+      "timestamp": "2026-12-25T11:59:30.224441Z",
+      "item_id": "0589d1b6-1984-494e-ad63-07ee0719de51",
+      "hook": "hook_19.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every pixel after the drop is a grey one\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #afterimage #illusion #perception #blender3d",
+      "title": null,
+      "creative": "myth_of_sisyphus",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.44,
+        "anchor_y": 0.311,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "13fdcd6e4aeabf795e74e5761a969bb3eee8b0ed8875bc46cb60b1632b71b421",
+      "timestamp": "2026-12-25T11:59:30.224441Z",
+      "item_id": "2b3ffd91-214d-47ef-adef-4fb55419b0db",
+      "hook": "hook_34.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "no tricks in the file. the last picture has no colour in it\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.334,
+        "anchor_y": 0.734,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "6c9e4fe653a28739e06111f5ec9e7884b0346c14abb0da9eebad44f38c8e9973",
+      "timestamp": "2026-12-25T11:59:30.224441Z",
+      "item_id": "acf69de7-2c42-4644-b402-0d586f769bc2",
+      "hook": "hook_35.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "put the two side by side and they vanish into each other\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "prologue",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.326,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "6c9e4fe653a28739e06111f5ec9e7884b0346c14abb0da9eebad44f38c8e9973",
+      "timestamp": "2026-12-25T12:03:22.881720Z",
+      "item_id": "8a18bfc0-5238-48ba-a949-0e6c9617c439",
+      "hook": "hook_35.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the codes are pulled from this exact frame\n🎧 Epilogue: Dismissal – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "creative": "epilogue_dismissal",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.348,
+        "anchor_y": 0.736,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
       }
     }
   ]

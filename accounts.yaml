@@ -461,7 +461,7 @@ accounts:
 
   # @rubberhose.radio: 1930 cartoons cut on the beat (studio/toon_video.py; footage theme toons). Its own token (IG_TOKEN_7, from connect.closequarters.vip; never expires).
   - name: toon_ig
-    handle: "math.explainer"
+    handle: "how.does.that"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram
@@ -551,9 +551,9 @@ accounts:
 
   # ── YouTube (direct) ─────────────────────────────────────────────────
   # Channels posted to through YouTube's own API (src/publishers/youtube.py), held in
-  # outbox/yto-*.json until their slot. One refresh token per channel in YT_REFRESH_TOKEN_1..16
-  # (scripts/yt_connect.py fills a slot); YT_CLIENT_ID / YT_CLIENT_SECRET are shared. Nothing is
-  # public until Google's API audit clears: docs/brain/playbooks/add-youtube-channel.md.
+  # outbox/yto-*.json until their slot. One refresh token per channel in YT_REFRESH_TOKEN_1..30
+  # (connect.closequarters.vip/connect/yt fills a slot from cqconnect/youtube.json); the client id and
+  # secret are shared: docs/brain/playbooks/add-youtube-channel.md.
   # - name: rotation_yt
   #   network: youtube
   #   provider: youtube

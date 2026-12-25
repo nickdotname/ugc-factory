@@ -79,7 +79,8 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     import show_video as SV
     SV.DAY = day
     said = [SV.say(line, 312) for line, _ in shots(day) if line]
-    top = " ".join(said[:3])
+    top = " ".join(said[:len(EP.E[day][0])])
+    assert SV.words_of(31 - day) + " days" in " ".join(said[:2])
     assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
     assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
     assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]
@@ -96,3 +97,34 @@ def test_a_short_or_torn_picture_is_caught(tmp_path):
     assert SV.faults(str(tmp_path / "ok.mp4"), 30) == ""
     assert "30 of 40" in SV.faults(str(tmp_path / "ok.mp4"), 40)
     assert "torn" in SV.faults(str(tmp_path / "torn.mp4"), 30)
+
+
+def test_a_bad_stretch_is_drawn_again_in_halves(tmp_path, monkeypatch):
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import types
+    import show_video as SV
+    asked = []
+
+    def run(cmd, **_):
+        if cmd[0] == sys.executable:
+            sp = json.loads(Path(cmd[2]).read_text(encoding="utf-8")); asked.append((round(sp["from"] * 30), round(sp["span"] * 30))); Path(sp["out"]).write_text("x")
+        return types.SimpleNamespace(stdout="", stderr="")
+    monkeypatch.setattr(SV.subprocess, "run", run); monkeypatch.setattr(SV, "faults", lambda path, want: "torn" if want == 50 and len(asked) == 1 else "")
+    SV.draw_part(dict(dur=200 / 30), 1, str(tmp_path))
+    assert asked == [(50, 50), (50, 25), (75, 25)]
+
+
+def test_a_song_that_starts_too_late_gets_a_lead_in_on_the_beat(tmp_path, monkeypatch):
+    np = pytest.importorskip("numpy"); sf = pytest.importorskip("soundfile")
+    import show_video as SV
+    sr, beats = 8000, [.3 + .5 * k for k in range(80)]
+    y = np.zeros(sr * 40)
+    for b in beats:
+        y[int(b * sr):int(b * sr) + 40] = .5
+    sf.write(str(tmp_path / "master.wav"), y, sr)
+    monkeypatch.setattr(SV.VO, "stems_of", lambda d: None)
+    f, stems, start = SV.lead_in(str(tmp_path), -7.0, 30.0, str(tmp_path), beats)
+    z = sf.read(f)[0]; on = np.nonzero(np.diff((z > .2).astype(int)) == 1)[0] / sr
+    assert start == 0 and stems is None and len(z) / sr >= 30
+    assert np.allclose(np.diff(on), .5, atol=.01) and min(abs(on - 7.3)) < .01
+    assert SV.lead_in(str(tmp_path), 3.0, 30.0, str(tmp_path), beats)[2] == 3.0

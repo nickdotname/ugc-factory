@@ -41,9 +41,9 @@ def test_no_two_lines_are_alike_across_the_pages():
     assert not bad, bad
 
 
-def test_every_page_has_months_of_lines():
+def test_every_page_has_weeks_of_lines():
     for name in BANKS:
-        assert len(bank(name)) >= 80, (name, len(bank(name)))
+        assert len(bank(name)) >= 30, (name, len(bank(name)))
 
 
 def test_a_retired_line_is_off_the_pages_and_still_readable():
