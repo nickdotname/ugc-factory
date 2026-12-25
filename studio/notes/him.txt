@@ -4,6 +4,9 @@
 # suggestive is fine (flirting, dating, nights out), nothing explicit, no real people, no jokes about anyone's religion, race or body, no "tag someone", no numbers
 # presented as facts. Add new blocks at the END so the ids (m001, m002, ...) of the old ones do not move; a retired
 # line leaves its block empty (a blank line between two ---) for the same reason. No questions put to the viewer.
+# 2026-12-24 (Dylan: "sounding like human kids around my age, 16-28"): every line before this day is retired. A line is about the
+# READER's own life (texting, phones, friends, being tired), typed like a text (js, lowkey, no full stops, run-ons), a confession or
+# a brag, NOT a joke with a setup and a twist and not an anecdote. Its caption is in captions.json. docs/brain/reviews/2026-12-24-notes-voice.md
 ---
 
 ---
@@ -107,7 +110,15 @@
 ---
 
 ---
-i don't cuddle. unless it's cold. or you're warm. or it's tuesday
+
+---
+
+---
+
+---
+
+---
+
 ---
 
 ---
@@ -155,7 +166,7 @@ i don't cuddle. unless it's cold. or you're warm. or it's tuesday
 ---
 
 ---
-nothing humbles you like a pebble the size of a grain of rice
+
 ---
 
 ---
@@ -185,7 +196,7 @@ nothing humbles you like a pebble the size of a grain of rice
 ---
 
 ---
-taking a slam and saying "i'm good" while lying completely still
+
 ---
 
 ---
@@ -199,9 +210,7 @@ taking a slam and saying "i'm good" while lying completely still
 ---
 
 ---
-she said "it's me or the board"
 
-anyway the board has new bearings
 ---
 
 ---
@@ -227,7 +236,7 @@ anyway the board has new bearings
 ---
 
 ---
-you film every slam and none of the lands. i've seen your camera roll. i know what you are
+
 ---
 
 ---
@@ -239,327 +248,330 @@ you film every slam and none of the lands. i've seen your camera roll. i know wh
 ---
 
 ---
-every session has:
 
-1. the one who's actually good
-2. the one filming
-3. the one who's "warming up" (hour 3)
-4. a guy eating
-5. somebody's girlfriend, landing it first try
 ---
-the 5 guys in every skate crew:
 
-1. no car
-2. car, no gas
-3. owes everyone $12
-4. always "5 minutes away"
-5. hasn't skated since march. still comes
 ---
-where it hurts:
 
-1. ankle: tuesday
-2. elbow: the ledge
-3. ass: also the ledge
-4. pride: her whole friend group was there
-5. neck: don't worry about it
 ---
-excuses i've heard today:
 
-1. "wind"
-2. "these aren't my shoes"
-3. "that crack wasn't there"
-4. "i was looking at her"
-5. "i landed it before you got here"
 ---
-types of slam:
 
-1. the runout
-2. the slide
-3. the sit
-4. the silent one
-5. the one where a lady comes out of her house
 ---
-the boys, by how they say i love you:
 
-1. "you eat yet"
-2. "text me when you're home, idiot"
-3. slaps your car twice
-4. gives you his old trucks
-5. "that was kinda sick"
 ---
-things she's found in my bed:
 
-1. a bearing
-2. grip tape
-3. the other bearing
-4. half a burrito
-5. my mom's screwdriver
 ---
-who drove, who paid, who bled:
 
-1. brian
-2. nobody
-3. brian
 ---
-she stayed over and said my mattress is "on the floor" like i didn't know
+
 ---
-cleaned my room because she's coming over. found a bearing, $12 and an earring i can't explain
+
 ---
-she took my hoodie, my wax and my good lighter. she can have my last name
+
 ---
-told her i'm good with my hands and then dropped her phone down a storm drain
+
 ---
-she said "you're all sweaty" and i said "yeah" and she said "no i like it" and i haven't known peace since
+
 ---
-took my shirt off to skate. nobody looked. put it back on
+
 ---
-rolled my ankle trying to impress her and she had to drive me home. so it worked
+
 ---
-tried to kiss her with my helmet on
+
 ---
-bailed so hard my phone called my mom. we talked for a bit
+
 ---
-asked the er nurse out with my wrist facing the wrong way. she said "sir"
+
 ---
-doctor said no skating for six weeks. anyway see you tomorrow
+
 ---
-i have a bruise on my ass shaped like ohio and she asked to see it. best slam of my life
+
 ---
-she asked my body count and i said "of boards"
+
 ---
-we were making out and i said "hold on is that rain"
+
 ---
-my roommate walked in on us and asked if i'd seen the skate tool
+
 ---
-her dad asked what i do and i said "mostly ledges"
+
 ---
-a gas station burrito, a curb, and her, sitting down next to me like that's normal
+
 ---
-$14 in my account and i'm at the shop like "just looking"
+
 ---
-the only belt i own is a shoelace
+
 ---
-she lives at the bottom of a hill. eleven minutes to get there. nobody asks how i get home
+
 ---
-hit a pebble in front of the whole bus stop. bowed
+
 ---
-a car full of girls yelled something at me and i'm choosing to believe it was nice
+
 ---
-an old lady watched me miss it nine times and said "almost". i'd die for her
+
 ---
-a kid at the park asked if i'm somebody's dad
+
 ---
-a 9 year old did it first try and told me "you got this sir"
+
 ---
-we used to skate till the lights went off. now we skate till brian's back goes out
+
 ---
-his girl came to watch. he's been tying his shoe for 20 minutes
+
 ---
-bro's car smells like wet shoes and a vanilla tree. best talks of my life happened in there
+
 ---
-we don't do feelings. he just handed me half his sandwich
+
 ---
-"you good"
 
-"yeah"
+---
 
-that was the whole talk. it helped
 ---
-homie got dumped so we took him to a ten stair
+
 ---
-he's been quiet since she left so i keep falling on purpose
+
 ---
-told the boys about her and they said "does she skate" and i said no and they said "that's ok" really gently
+
 ---
-she texted "thinking about you" at 2pm on a wednesday and i ate shit immediately
+
 ---
-she texted "come over" and i've never pushed that fast in my life. slammed on her driveway
+
 ---
-she said "you're shaking" and i had to tell her it's from the ledge
+
 ---
-my back's covered in scratches. it was a hedge
 
-it was a hedge, mom
 ---
-she puts her ice cold feet on me at 3am. i took it like a man. i screamed
+
 ---
-said i'd be 10 minutes. landed it at minute 94. she's asleep in the car. i'm telling her anyway
+
 ---
-she filmed me land it. vertical. thumb over half of it. i'm marrying her
+
 ---
-typed for 20 minutes
 
-sent "lol nice"
 ---
-she left me on read so i learned tre flips
+
 ---
-my ex still has my board. i don't want her back. the wheels were new
+
 ---
-told her i could fix the sink. i don't know how to fix a sink. i'm under the sink
+
 ---
-told the barber "same as last time". he's never met me
+
 ---
-got a real job. they asked about the elbow
+
 ---
-told my boss it's a family thing. it stopped raining
+
 ---
-worked 6 hours, skated 5, ate a potato
+
 ---
-somebody waxed the curb at my job and i respect it. it was me
+
 ---
-if i get knocked out tell everyone i landed it first
+
 ---
-said "one more" at 6. it's dark. we're using brian's headlights
+
 ---
-spent my rent on trucks and she still came over. we had rice
+
 ---
-wore the shoes without the hole for her. she noticed. she said "oh, the nice ones"
+
 ---
-bro met my girl for ten minutes and told her about the time i cried at the car wash
+
 ---
-there's one loose bolt somewhere in my bed and we find it every time
+
 ---
-you land it every time i'm in the bathroom
+
 ---
-bro you've said "last try" in three different months
+
 ---
-you owe me for tacos, grip tape and that drive to your ex's
+
 ---
-you fell off your board standing still. in line. at the store
+
 ---
-you clapped when i fell. i think about that
+
 ---
-picked you up from the er twice and you still skip my songs
+
 ---
-homie moved away in june and his old deck's still in my trunk. not ready to talk about it
+
 ---
-nine years of friendship and today i found out he has a sister
+
 ---
-known him since 7th grade. don't know his last name. he's in my phone as "truck"
+
 ---
-asked how his dad's doing. he said "good" and we both looked at the road for a while
+
 ---
-he said "i love you man" and i said "thank you"
+
 ---
-the boys helped me move. nobody measured the couch. the couch lives outside now
+
 ---
-four of us in a two person tent. nobody slept. kyle was warm
+
 ---
-hotel room, two beds, five guys. i got the bathtub. best sleep of my year
+
 ---
-drove three hours to a skatepark and it was a tennis court
+
 ---
-got kicked out by a guy who then asked us to do one more
+
 ---
-the security guard's getting divorced so on thursdays we skate somewhere else
+
 ---
-a cop pulled up, watched me miss it, shook his head and left
+
 ---
-a dog chased me two blocks and that's how i learned to go fast
+
 ---
-there's been gravel in my elbow since 2021. it's mine now
+
 ---
-my knee clicks on the stairs and she calls it my ringtone
+
 ---
-peeled my sock off and everybody got quiet
+
 ---
-iced my ankle with frozen corn, then ate the corn
+
 ---
-she kissed the scab. i'm never letting it heal
+
 ---
-she put a bandaid on my shin in just her underwear and i've been hurt on purpose four times since
+
 ---
-she bit my shoulder right where i slammed on it. i said thank you
+
 ---
-she said "be quiet, my roommate's home" and then her bed broke. this is why mine's on the floor
+
 ---
-she said "take your shoes off" and i had to think about it. it was a hot day
+
 ---
-she said "leave the socks on" and i don't know if that's hot or if it's the smell
+
 ---
-lasted two minutes. asked if she wanted to see a kickflip
+
 ---
-she said "again?" and i sat up so fast i pulled my hamstring
+
 ---
-i couldn't get the bra off so she did it with one hand, looking at her phone
+
 ---
-she said "you smell like outside" and got closer
+
 ---
-hickey at thanksgiving. told my grandma it's from skating. she said "what trick"
+
 ---
-met her parents with a black eye. told them i fell. i did fall
+
 ---
-her dad shook my hand, felt the scabs and nodded
+
 ---
-taught her little brother to ollie. her mom made me a plate. i live there now
+
 ---
-she beat me at pool, paid for the beers and drove. i held her purse. best night of my life
+
 ---
-made her dinner. she said "what is it". i said "chicken". she said "okay"
+
 ---
-bought a second pillow. that's basically a ring
+
 ---
-washed my sheets and now i'm just sitting here waiting for somebody to notice
+
 ---
-i own one towel. she asked which one's for guests. i turned it around
+
 ---
-there's one bottle in my shower. she smelled it and asked if it's for floors
+
 ---
-my roommate cut my hair. she's coming over in an hour. i own a hat
+
 ---
-she said she likes my handwriting. it was a grocery list. it said "eggs"
+
 ---
-she laughed so hard she hit me and i'd like to be hit again
+
 ---
-my ex came to the park with a guy who longboards. i've never felt better
+
 ---
-saw her at the gas station with wet hair and paid for the wrong pump
+
 ---
-she said happy birthday and i said "you too"
+
 ---
-called in sick and ran into my boss at the skatepark. he was learning to drop in. we've never discussed it
+
 ---
-my mom came to watch once. she brought orange slices. i'm 24. everybody had one
+
 ---
-left a bearing in my jeans. my mom said the dryer sounded "athletic"
+
 ---
-my dad watched me skate for ten minutes and said "so you just do that". yeah dad
+
 ---
-told a kid he'd get it next time and he did and i had to go sit in my car
+
 ---
-$6 till friday. that's two burritos or one burrito and some confidence
+
 ---
-she steals the blanket so i sleep in my jacket. never been happier or colder
+
 ---
-her cat hates everybody. it sat on my board. i'm in
+sorry for sending 14 reels in a row i was thinking about you bro
 ---
-what's in my car:
+she said wyd and i said nun wbu
 
-1. three boards
-2. one shoe
-3. her hair ties
-4. a chicken sandwich from another time
-5. "don't open that"
+i had a whole day to tell her about why am i so weird
+---
+i dont miss her i js think about her every time i do anything
+---
+known this guy 6 years and i just found out he has a sister
+---
+my friends will leave me on delivered for 4 days but like my reel in 2 seconds
+---
+me and the boys have been "leaving in 5" since 7:30
+---
+i wanna text her but i also wanna be chill so ive been holding my phone for an hour
 ---
-how the boys comfort you:
+bro said "im outside" and he was not outside
+---
+she said im funny so now im nervous every time i say something
+---
+i dont have a favorite person
 
-1. "damn"
-2. "that's crazy"
-3. food
-4. "her dog was weird anyway"
-5. stay till 4am and never bring it up
+(its her)
+---
+i act like i dont care and then i check who saw it
+---
+we didnt even do anything last night and it was the best night of the year
+---
+my mom calls me and i say "nothing" and thats the whole call and she loves it
+---
+i can remember every lyric to a song from 2014 but not what she told me yesterday
+---
+bro is going through it and he told me by sending a song at 2am with no text
+---
+im fine until someone asks if im good
+---
+i was gonna say something and then i didnt and now its been 8 months
+---
+she laughed at my story and ive been useless all day
 ---
-why she left, according to the boys:
+im not lost im just not telling anyone im lost
+---
+me and my dad talk about the car for 40 minutes and thats how we say it
+---
+the boys said "we should do this more" and i havent seen them since august
+---
+i got a haircut and nobody said anything so i guess im just ugly now
+---
+i tell my friends "text me when you get home" and then i fall asleep
+---
+i saw her at the store and hid. i like her. i hid
+---
+every time i say im not going out bro just says "ok so 9"
+---
+i want a girl who gets in my car and doesnt ask where we're going
 
-1. timing
-2. the distance (6 blocks)
-3. the mattress
-4. the mattress
-5. the mattress
+i dont know where we're going
 ---
-a year with a girl who doesn't skate:
+nobody checks on the funny friend
 
-jan: "what's that one called"
-mar: "was that a heelflip"
-jun: "you're popping too late"
-dec: she's better than me
+its ok im good tho
+---
+i listen to the song she likes and i dont even like it
+---
+i said "drive safe" and what i meant was a lot more than that
+---
+my love language is making fun of you for 3 hours
+---
+bro got a girlfriend and now i gotta make a reservation to see him
+---
+im 22 and i still text my friends "can you play"
+---
+i typed so much and then i just put "haha yeah"
+---
+i had one good conversation this week and it was with a guy at the gas station
+---
+im so tired of being chill i wanna be weird about somebody
+---
+she said "you'd like my dad" and i havent slept
+---
+i keep my phone on silent and then get mad nobody called
+---
+we've been friends for 10 years and never once said anything nice to each other
+---
+i dont get jealous i js get quiet and learn everything about him
+---
+i be saying im busy and im on the floor
