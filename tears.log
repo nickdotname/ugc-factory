@@ -1,26 +1,15 @@
-sync_check: studio/songs/wont-be-the-same-again: No module named 'librosa'
-Traceback (most recent call last):
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/factlyric_video.py", line 227, in <module>
-    if __name__ == '__main__': main()
-                               ^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/factlyric_video.py", line 201, in main
-    sid = K.pick('script', ids, rng); S = SC.S[sid]; R = Reading(sid, song_dir); world = importlib.import_module('factlyric.worlds.' + sid).World(R); tmp = tempfile.mkdtemp(prefix='factlyric-')
-                                                         ^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/factlyric_video.py", line 47, in __init__
-    self.beats = [b - self.off for b in self.song['beat_times'] if -2 < b - self.off < self.dur + 2]; self.rows = rows_of(sid, song_dir, self.off)
-                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/factlyric_video.py", line 73, in rows_of
-    s = SC.S[sid]; got = lyrics.words(song_dir, s['sung'] - .1, s['end'] + .3); it = iter(got); out = []
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/lyrics.py", line 57, in words
-    slug = os.path.basename(os.path.normpath(song_dir)); H = heard(song_dir); C = confirmed(slug, path); out = [w for e in C for w in right(e, H)]
-                                                             ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/lyrics.py", line 25, in heard
-    for i, (_, ws) in enumerate(sync_check.load_lines(song_dir, None)):
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/sync_check.py", line 232, in load_lines
-    ok = trusted_lines(song_dir, path); v = vocal(song_dir); end = v['dur'] - 0.3 if v else 1e9
-                                            ^^^^^^^^^^^^^^^
-  File "/home/runner/work/ugc-factory/ugc-factory/studio/sync_check.py", line 61, in vocal
-    import soundfile as sf, librosa
-ModuleNotFoundError: No module named 'librosa'
+tears 22.73 s, the song at 10.42 (86.72 in it)
+sound {'voice': -14.8, 'song': -12.4, 'peak': 0.76}
+picture 0 of 682, 12 s
+picture 60 of 682, 88 s
+picture 120 of 682, 166 s
+picture 180 of 682, 226 s
+picture 240 of 682, 286 s
+picture 300 of 682, 361 s
+picture 360 of 682, 515 s
+picture 420 of 682, 705 s
+picture 480 of 682, 911 s
+picture 540 of 682, 1043 s
+picture 600 of 682, 1140 s
+picture 660 of 682, 1245 s
+done /home/runner/work/ugc-factory/ugc-factory/out/tears.mp4 22.7 s, drawn in 1285 s
