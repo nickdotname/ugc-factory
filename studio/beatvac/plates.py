@@ -278,17 +278,6 @@ def robot(col, top):
     cyl(*O, 3.02, .1, 1.1, dark, .3); cyl(*O, 2.86, .5, 1.5, shell, .3); ring(*O, 2.42, .15, 1.5, glow); cyl(*O, 2.2, 1.2, 1.62, c, .12)
     box(22.4, 24.0, 3.2, .42, .4, 1.25, dark, .18)
     if top == 'plain': cyl(24, 27.35, 1.02, 1.6, 2.2, dark, .2); cyl(24, 27.35, .62, 2.2, 2.3, mat((90, 96, 112), .2, 1), .05)
-    elif top == 'drums':
-        cyl(*O, 1.7, 1.6, 2.1, mat((246, 242, 232), .5), .06); ring(*O, 1.76, .16, 2.12, mat((220, 222, 230), .12, 1))
-        for s in (-1, 1): rod((24 - s * 1.5, 28.6, 2.4), (24 + s * .8, 26.0, 2.4), .15, mat((150, 92, 48), .5)); ball(24 + s * .8, 26.0, 2.4, .26, mat((150, 92, 48), .5))
-    elif top == 'bass':
-        cyl(*O, 1.8, 1.6, 1.8, dark, .05); ring(*O, 1.62, .2, 1.85, mat((60, 60, 70), .6)); cyl(*O, 1.4, 1.7, 1.95, mat((40, 40, 48), .7), .05); ring(*O, .95, .06, 1.98, mat((150, 154, 166), .2, 1)); ball(*O, 1.85, .62, mat((220, 222, 230), .15, 1), (1, 1, .5))
-    elif top == 'keys':
-        box(22.45, 25.9, 3.1, 2.3, 1.6, 1.85, mat((248, 246, 240), .2, coat=1), .1)
-        for j in range(1, 5): box(22.45 + j * .62 - .03, 25.95, .06, 2.2, 1.8, 1.88, dark, .01)
-        for j in (1, 2, 4): box(22.45 + j * .62 - .19, 25.9, .38, 1.35, 1.84, 2.1, dark, .05)
-    elif top == 'vocals':
-        m = mat((206, 210, 220), .3, 1, bump=1, bscale=9); rod((24, 27.4, 2.3), (24, 28.9, 2.2), .42, dark); ball(24, 26.5, 2.3, 1.02, m); ring(24, 27.25, .72, .12, 2.3, mat((220, 222, 230), .1, 1)).rotation_euler = (math.pi / 2, 0, 0)
 
 
 def camera(w, h, unit, scale=1.0, room=True):
@@ -307,7 +296,7 @@ def shot(path, fmt='JPEG'): s = bpy.context.scene; s.render.image_settings.file_
 if __name__ == '__main__':
     what = sys.argv[1]; sc = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0; out = os.environ.get('OUT', HERE)
     if what == 'robots':
-        for name, col, top in (('blue', (40, 140, 255), 'plain'), ('pink', (255, 56, 120), 'plain'), ('green', (40, 206, 110), 'plain'), ('orange', (255, 146, 26), 'plain'), ('drums', (255, 66, 84), 'drums'), ('bass', (150, 92, 255), 'bass'), ('keys', (32, 214, 190), 'keys'), ('vocals', (255, 188, 36), 'vocals')):
+        for name, col, top in (('blue', (40, 140, 255), 'plain'), ('pink', (255, 56, 120), 'plain'), ('green', (40, 206, 110), 'plain'), ('orange', (255, 146, 26), 'plain')):
             fresh(); robot(col, top); area((-6, 7, 16), 9, 900, (255, 250, 244), (0, 0, 0)); area((7, -5, 14), 9, 350, (220, 232, 255), (0, 0, 0)); world((255, 255, 255), .42); camera(7, 7, 40, sc, False); s = bpy.context.scene; s.render.film_transparent = True; s.render.image_settings.color_mode = 'RGBA'; shot(os.path.join(out, 'robot_%s.png' % name), 'PNG')
     else:
         for dirty in (False, True):
