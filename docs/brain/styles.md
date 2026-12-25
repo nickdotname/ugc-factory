@@ -1629,7 +1629,8 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
 `studio/subway3d_video.py` + `studio/subway3d/` (Blender, Cycles). The rules every New Yorker knows, played by clay-like passengers in a car of our own.
 **#1, never get in the empty car** (25.0 s, Subway Maintenance): frame 0 is a face flat against the window of a packed car, under the rule. He sees the next car empty; behind him
 everybody shakes their head on the beat; the doors open, he pops out like a cork, runs, and the doors shut on the bass drop (84.119 s in the song). Three bars of bliss, two sniffs, and the
-reason: a fish in a shirt and tie on his way to work. The train is held and the song stops dead; the fish pats the seat beside him; then the announcement is the singer alone,
-small and tinny, "that station is", the band comes back on "under" as the closed station goes by, and on "maintenance" his face meets the first window from the other side.
+reason: a fish in a shirt and tie on his way to work. The train is held and the song stops dead; the fish pats the seat beside him; then the song comes back and is
+the announcement, "that station is under", the closed station goes by, and on "maintenance" his face meets the first window from the other side.
 - The words stand on the car's amber sign, each when it is sung; the sign tells the story with the sound off (next stop: fresh air / being held momentarily / that station is / under maintenance).
+- The record is never filtered, stretched or remixed; the train's stop is the only cut. Our own noises sit under it.
 - Hours of Cycles, so the nightly cannot make it: `.github/workflows/subway_try.yml`, at most six machines, booked by hand. How to make the next one: [[playbooks/subway-rules]].

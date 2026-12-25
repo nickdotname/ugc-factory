@@ -6,9 +6,8 @@ played out by clay-like passengers in a train of our own. Rule 1: never get in t
     python studio/subway3d_video.py SONG_DIR SEED MIX.wav --sound
     python studio/subway3d_video.py SONG_DIR SEED SHEET.jpg --frames auto | 0,120,300        (from CQ_FRAMES; it draws nothing itself)
 
-The train is the song's transport (90.00 a minute, nine bars, studio/subway3d/film.py has the clock): heard through a wall of coats in the packed car,
-all of it when the empty car's doors shut on the bass drop (84.119 s in the song), dead when the train is held, and then the voice in the ceiling is the
-singer: "that station is under maintenance" (105.452 s; the words confirmed by Dylan, 2026-12-23), with the band back on "under", as the train
+The train is the song's transport (90.00 a minute, nine bars, studio/subway3d/film.py has the clock): the record itself, unfiltered and at its own speed,
+its bass drop (84.119 s in the song) under the empty car's doors shutting, dead when the train is held, and then the announcement is the singer: "that station is under maintenance" (105.452 s; the words confirmed by Dylan, 2026-12-23), as the train
 runs through the closed station. The people and the car: studio/subway3d (Blender, Cycles), drawn in parts by .github/workflows/subway_try.yml; the
 nightly cannot. Belongs to one song; on another it exits 3."""
 import json, os, subprocess, sys, tempfile
@@ -24,26 +23,19 @@ RULE = ('nyc rule #1:', 'never get in', 'the empty car')
 def sound(song_dir, out):
     import soundfile as sf
     n = int(F.DUR * SR); S = lambda s: int(round(s * SR)); t = np.arange(n) / SR; mix = np.zeros((n, 2)); fx = np.zeros((n, 2)); r = np.random.RandomState(7); m = os.path.join(song_dir, 'master.ogg')
-    a = T.pcm(m, DROP - F.SHUT, F.STOP, 2)[:S(F.STOP)].astype(float); ref = float(np.sqrt(np.mean(a[S(F.SHUT):] ** 2))); at = t[:len(a)]
-    x = lambda *k: np.interp(at, *zip(*k))[:, None]
-    ir = r.normal(0, 1, (S(1.6), 2)) * np.exp(-np.arange(S(1.6)) / SR * 4.2)[:, None]; from_ = T.low(a, 500, 2, 'high')[:S(F.OPEN)]; from scipy.signal import fftconvolve
-    wet = np.stack([fftconvolve(from_[:, j], ir[:, j])[:len(a)] for j in (0, 1)], 1); wet = np.vstack([wet, np.zeros((len(a) - len(wet), 2))]) if len(wet) < len(a) else wet; wet *= ref / (np.sqrt(np.mean(wet[:S(F.OPEN)] ** 2)) + 1e-9)
-    coats, door = T.low(a, 420, 2), T.low(T.low(a, 2600, 2), 160, 1, 'high'); v0, v1 = F.BAR, 1.5 * F.BAR
-    mix[:len(a)] = coats * x((0, .75), (v0 - .02, .75), (v0 + .05, .2), (v1 - .04, .2), (v1 + .02, .75), (F.OPEN, .75), (F.OPEN + .4, .3), (F.SHUT - .02, .3), (F.SHUT, 0)) + wet * x((v0 - .04, 0), (v0 + .10, .40), (v1 - .1, .40), (v1 + .05, .0)) + door * x((0, .16), (v0, .16), (v0 + .05, .30), (v1 - .02, .30), (v1 + .02, .16), (F.OPEN, .16), (F.OPEN + .4, .5), (F.SHUT - .30, .6), (F.SHUT - .03, .12), (F.SHUT, 0)) + a * x((F.SHUT - .008, 0), (F.SHUT, 1), (F.STOP - .006, 1), (F.STOP, 0))
+    a = T.pcm(m, DROP - F.SHUT, F.STOP, 2)[:S(F.STOP)].astype(float); ref = float(np.sqrt(np.mean(a[S(F.SHUT):] ** 2))); f = S(.006); a[-f:] *= np.linspace(1, 0, f)[:, None]; mix[:len(a)] = a      # the record as it is; the train only stops it
     tt = lambda d: np.arange(S(d)) / SR
     def put(at_, y, k, pan=0.):
         i = max(0, S(at_)); y = np.asarray(y)[:n - i]; k = k * ref
         if y.ndim == 1: fx[i:i + len(y), 0] += y * k * min(1, 1 - pan); fx[i:i + len(y), 1] += y * k * min(1, 1 + pan)
         else: fx[i:i + len(y)] += y * k
     def nz(d, lo, hi): y = T.low(T.low(r.normal(0, 1, S(d)), hi, 2), lo, 2, 'high'); return y / np.abs(y).max()
-    # the voice in the ceiling: the singer alone, small and tin, with the car round it
-    V = T.pcm(os.path.join(song_dir, 'stems', 'Vocals.ogg'), LINE, F.GO - F.PA + .02, 2).astype(float).mean(1); V = T.low(T.low(V, 3300, 3), 480, 3, 'high'); V = np.tanh(V / (np.abs(V).max() + 1e-9) * 3.2) * .55; k = S(.021); E = V.copy(); E[k:] += .34 * V[:-k]; k = S(.057); E[k:] += .20 * V[:-k]; q = np.ones(len(E)); q[:S(.01)] = np.linspace(0, 1, S(.01)); q[-S(.03):] = np.linspace(1, 0, S(.03)); put(F.PA, E * q, 2.5)
-    c = T.pcm(m, LINE + F.GO - F.PA, F.DUR - F.GO + .01, 2)[:n - S(F.GO)].astype(float); f = S(.004); c[:f] *= np.linspace(0, 1, f)[:, None]; i = S(F.GO); mix[i:i + len(c)] += c * np.interp(np.arange(len(c)) / SR + F.GO, [F.SPLAT + .02, F.SPLAT + .10], [1, 0])[:, None]; mix[i:i + len(c)] += (T.low(c, 420, 2) * .75 + T.low(T.low(c, 2600, 2), 160, 1, 'high') * .16) * np.interp(np.arange(len(c)) / SR + F.GO, [F.SPLAT + .02, F.SPLAT + .10], [0, 1])[:, None]
+    c = T.pcm(m, LINE, F.DUR - F.PA + .01, 2)[:n - S(F.PA)].astype(float); f = S(.004); c[:f] *= np.linspace(0, 1, f)[:, None]; i = S(F.PA); mix[i:i + len(c)] += c      # the announcement is the record: "that station is under maintenance"
     # wheels: a rail joint on every beat, and the rumble
     for b in range(int(F.DUR / B)):
         q = b * B
         if F.STOP - .1 < q < F.GO - .1: continue
-        k = .42 if q < F.OPEN else 0 if q < F.SHUT else .13
+        k = .24 if q < F.OPEN else 0 if q < F.SHUT else .13
         for d in (0, .115): u = tt(.12); put(q + d, (np.sin(2 * np.pi * 88 * u + 3 * np.exp(-u * 60)) * np.exp(-u * 34) + .30 * nz(.12, 900, 4200) * np.exp(-u * 60)) * (1 if not d else .7), k)
     run = T.low(r.normal(0, 1, (n, 2)), 170, 2); run /= np.sqrt(np.mean(run ** 2)); fx += run * ref * np.interp(t, [0, F.OPEN - .5, F.OPEN, F.SHUT, F.SHUT + .5, F.STOP - .5, F.STOP, F.GO - .5, F.GO, F.DUR], [.16, .16, .0, 0, .05, .05, 0, 0, .10, .10])[:, None]
     # skin on glass, and off it
@@ -74,7 +66,7 @@ def sound(song_dir, out):
     # through the closed station: every column a breath of air. Then his face
     for j in range(5): u = tt(.24); put(F.GO + .02 + j * B / 2, nz(.24, 250, 1800) * np.sin(np.pi * u / .24) ** 2, .30, .4)
     u = tt(.25); put(F.SPLAT, np.sin(2 * np.pi * 105 * u + 4 * np.exp(-u * 40)) * np.exp(-u * 20) + .7 * nz(.25, 300, 2200) * np.exp(-u * 40), 1.3); squeak(F.SPLAT + .38, .36, 900, 480, .20)
-    y = mix + fx; y *= np.interp(t, [0, .008, F.DUR - .02, F.DUR - .001], [0, 1, 1, .0])[:, None]; y *= 10 ** ((-12.0 - T.loud(y)) / 20); y = np.tanh(y * .95) / .95 * .92; sf.write(out, y, SR)
+    y = mix + fx * np.interp(t, [F.STOP - .02, F.STOP, F.PA - .05, F.PA], [.55, 1.1, 1.1, .55])[:, None]; y *= np.interp(t, [0, .008, F.DUR - .02, F.DUR - .001], [0, 1, 1, .0])[:, None]; y *= 10 ** ((-13.0 - T.loud(y)) / 20); y *= min(1, .89 / np.abs(y).max()); sf.write(out, y, SR)
     p = lambda a_, b_: round(T.loud(y[S(a_):S(b_)]), 1); return dict(coats=p(0, F.OPEN), song=p(F.SHUT, F.STOP), held=p(F.STOP + .3, F.PA - .5), ceiling=p(F.PA, F.GO), back=p(F.GO, F.DUR), whole=p(0, F.DUR), peak=round(float(np.abs(y).max()), 2))
 
 
