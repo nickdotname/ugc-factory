@@ -3904,6 +3904,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_slice_553228.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "slice",
+   "seed": 553228,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "hydrant",
+     "rats",
+     "cab",
+     "dutch",
+     "train",
+     "tank",
+     "laundry",
+     "stickball",
+     "couch"
+    ],
+    "block": "fordham",
+    "t0": 26.973,
+    "t1": 46.41
+   },
+   "knobs": {
+    "block": "fordham",
+    "time": "day",
+    "item": "slice",
+    "first": "hydrant",
+    "hook": "noticed",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
