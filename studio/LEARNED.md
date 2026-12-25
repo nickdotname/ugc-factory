@@ -6956,7 +6956,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -12798,7 +12797,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -14303,7 +14301,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -14474,7 +14471,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -14645,7 +14641,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -14816,7 +14811,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -14987,7 +14981,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -15158,9 +15151,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
+- silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
 
 **length**
 - under 10s: weight 1.05 — 58 posts, 209 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -15328,9 +15321,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
+- silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
 
 **length**
 - under 10s: weight 1.05 — 58 posts, 209 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -15498,9 +15491,9 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
+- silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
 
 **length**
 - under 10s: weight 1.05 — 58 posts, 209 views, 4.7s watched, 1 shares+saves per 1,000 views
@@ -19160,7 +19153,6 @@ Each post is ranked on completion (25%), sends per reach (25%), follows and prof
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
@@ -25178,7 +25170,6 @@ No posts with numbers yet.
 - prologue/s03: weight 1.04 — 2 posts, 1047 views, 6.5s watched, 0 shares+saves per 1,000 views
 - notta_problem/s05: weight 1.04 — 3 posts, 261 views, 6.3s watched, 1 shares+saves per 1,000 views
 - myth_of_sisyphus/s03: weight 1.04 — 2 posts, 1129 views, 7.3s watched, 4 shares+saves per 1,000 views
-- evil_close_quarters/s04: weight 1.04 — 2 posts, 192 views, 6.8s watched, 5 shares+saves per 1,000 views
 - evil_close_quarters/s01: weight 1.04 — 2 posts, 304 views, 6.2s watched, 0 shares+saves per 1,000 views
 - subway_maintenance/s01: weight 1.03 — 2 posts, 1240 views, 7.4s watched, 0 shares+saves per 1,000 views
 - silver_and_gold/s03: weight 1.03 — 2 posts, 782 views, 5.9s watched, 1 shares+saves per 1,000 views
