@@ -91,10 +91,10 @@ class Rail(Shot):
     def build(s): room(-.02); stand(RAIL + .42 + .62, 2.4); s.d = Drum(grains=0); n = 26000; s.st = Strip(np.clip(np.interp(np.linspace(0, len(s.fine) * .09, n), np.arange(len(s.fine)), s.fine), 0, 1)); s.h = Hand('pinch', bend=(1, -2)); s.pull(0)
     def pull(s, x, cut=True):
         """x: how much ribbon has gone past the needle."""
-        L = s.st.L; s.st.frame(x - L, L if False else 0) if False else None; v = s.st.at(1e9 if False else -1); xs = s.st.x; done = np.clip((xs - (L - x)) / .06, 0, 1) * (xs > L - x) ; d = (.035 + .105 * s.st.w) * done; y = np.abs(s.st.y)[None]; g = np.maximum(0, d[:, None] - y * 1.05); lip = .022 * done[:, None] * np.exp(-((y - d[:, None] - .02) / .025) ** 2) * (y < .3); v = v.reshape(len(xs), s.st.k, 3); v[..., 2] += lip - g; s.st.m.set(v.reshape(-1, 3)); at(s.st.m.o, T(x - L, 0, s.st.z)); hx = min(x, s.hmax + .0 * x) if x < s.st.L else x; s.h.hold(T(hx + .02, 0, s.st.z - .10) @ aim((0, 0, 0), (-.93, .22, -.30), (0, .1, 1))); return float(np.interp(L - x, xs, d)) if x < L else 0
+        L = s.st.L; s.st.m.set(s.st.shape(np.clip((s.st.x - (L - x)) / .06, 0, 1))); at(s.st.m.o, T(x - L, 0, s.st.z)); hx = min(x, s.hmax + .0 * x) if x < s.st.L else x; s.h.hold(T(hx + .02, 0, s.st.z - .10) @ aim((0, 0, 0), (-.93, .22, -.30), (0, .1, 1))); return float(np.interp(L - x + .1, s.st.x, s.st.depth)) if x < L else 0
 class Slide(Rail):
     """The groove comes out from under the needle."""
-    def frame(s, t, u): a, b = s.cue(); x = 1.0 + .5 * step(t, 0, a) + 5.6 * s.singing(t); s.pull(x); s.paper_move(s.d, T(0, 0, s.st.z + .62 - .07)); s.look((3.4 - .6 * u, -8.0 + .8 * u, 6.8 - 1.0 * u), (1.15 + .2 * u, -.05, 1.5), 5.4 - 1.0 * u, (1.0, 0, 1.4), .07)
+    def frame(s, t, u): a, b = s.cue(); x = 1.0 + .5 * step(t, 0, a) + 5.6 * s.singing(t); q = s.pull(x); s.d.frame(T(0, 0, s.st.z + .62 - .13), .13 - q, .03 * s.e, t); s.look((3.6 - .5 * u, -6.6 + .6 * u, 7.8 - .6 * u), (1.45 + .15 * u, -.05, 1.6), 5.0 - 1.1 * u, (1.0, 0, 1.4), .06)
 class Out(Rail):
     """And there is no more of it."""
     def frame(s, t, u): x = s.st.L - 1.2 + 4.4 * t; end = max(0, x - s.st.L); s.pull(x); k = step(end, 0, .15); s.d.frame(T(0, 0, s.st.z + .55), -.22 * k + .10 * k * math.exp(-3 * t) * math.sin(t * 26), 0, t); s.look((-3.8 + .6 * u, -8.4, 4.6), (.3, 0, 1.5), 5.4, (0, -.1, 1.5), .08)
@@ -135,9 +135,9 @@ class Spiral(Round):
 
 class Blunt(Shot):
     """The sharp one out, a round one in; back to the start."""
-    def build(s): room(-.02); bed(); s.c = Cylinder(groove_picture(s.rows)); s.d = Drum(blunt=True); s.sd = stand(HZ + .0); s.h = Hand('tips', bend=(2, -3)); s.old = Group(); s.old.add(put(lathe([(0, -.62), (.012, -.60), (.05, -.38), (.062, -.22), (.062, 0), (0, .01)], 24), steel(.14, '#d5d2cb')))
+    def build(s): room(-.02); bed(); s.c = Cylinder(groove_picture(s.rows)); s.d = Drum(blunt=True); s.sd = stand(HZ, up=3.4); s.h = Hand('tips', bend=(2, -3)); s.old = Group(); s.old.add(put(lathe([(0, -.62), (.012, -.60), (.05, -.38), (.062, -.22), (.062, 0), (0, .01)], 24), steel(.14, '#d5d2cb')))
     def frame(s, t, u):
-        a = s.word('needle', else_=.35); b = s.word('start', else_=.75); c = s.word('turn', else_=.93); k = step(t, 0, a + .1); lift = 1.05 * (1 - step(t, b - .1, b + .35)); M = T(0, 0, HZ + lift); s.sd.at(T(0, 0, lift)); s.d.frame(M, 0, 0, t); w = 1 - k; s.d.nd.e.matrix_basis = Matrix.Translation((.9 * w, -1.0 * w, -.62 * w)); q = step(t, a + .2, a + .8); s.h.hold(M @ aim((.9 * w + 2.2 * q, -1.0 * w - 1.4 * q, -.62 * w - .33 - .1 * q), (-.72, .62, -.10), (.3, .1, 1), .2)); at(s.old.e, T(-2.05, -2.2, .56) @ R('z', .5) @ R('y', math.pi / 2)); back = step(t, a + .3, b + .1); tr = 1.2 * max(0, t - c); s.c.frame(1.0 * back * 3 - tr, mix(-1.35, 1.45, back) - tr * LC / TURNS, 27); s.look((-3.4 + .7 * u, -8.4, 5.9), (.0, -.2, 4.5), 5.0 - .2 * u, (0, -.4, 4.5), .06)
+        a = s.word('needle', else_=.35); b = s.word('start', else_=.75); c = s.word('turn', else_=.93); k = step(t, 0, a + .1); lift = 2.5 * (1 - step(t, b - .1, b + .35)); M = T(0, 0, HZ + lift); s.sd.at(T(0, 0, lift)); s.d.frame(M, 0, 0, t); w = 1 - k; s.d.nd.e.matrix_basis = Matrix.Translation((.9 * w, -1.0 * w, -.62 * w)); q = step(t, a + .2, a + .8); s.h.hold(M @ aim((.9 * w + 2.2 * q, -1.0 * w - 1.4 * q, -.62 * w - .33 - .1 * q), (-.90, .38, .10), (-.05, -.35, -1), .1)); at(s.old.e, T(-2.05, -2.2, .56) @ R('z', .5) @ R('y', math.pi / 2)); back = step(t, a + .3, b + .1); tr = 1.2 * max(0, t - c); s.c.frame(1.0 * back * 3 - tr, mix(-1.35, 1.45, back) - tr * LC / TURNS, 27); s.look((-3.4 + .7 * u, -8.4, 5.9), (.15, -.2, 5.2 - .6 * step(t, b - .1, b + .4)), 6.0 - .7 * u, (0, -.4, 5.2), .07)
 
 
 class Ride(Cut):
@@ -179,7 +179,7 @@ class Wobble(Machine):
 class Weight(Machine):
     parts = 'horn drive'
     def build(s): Machine.build(s); s.h = [Hand('cup', 'r', bend=(3, -2))]
-    def frame(s, t, u): a = s.word('turn', else_=.4); f = max(0, t - a + .1); dr = .16 * f + .30 * f * f; tr = dr * 2.1; s.run(tr, .9, drop=.7 + dr); q = step(t, a - .05, a + .5); p = V3(s.dr.px + 1.05 + 1.5 * q, GY - .25 - .5 * q, s.dr.pz - 2.85 + .1 * math.sin(t * 5)); s.h[0].hold(aim(p, (-.80, .55, .12), (.05, -.2, 1), .5)); s.look((9.0 - 1.6 * u, -19, 7.2), (3.0, 1.0, 5.4), 11.0 - .5 * u, (4, 1.5, 6), .12)
+    def frame(s, t, u): a = s.word('turn', else_=.4); f = max(0, t - a + .1); dr = .16 * f + .30 * f * f; tr = dr * 2.1; s.run(tr, .9, drop=.7 + dr); q = step(t, a - .05, a + .5); p = V3(s.dr.px + .75 + 2.2 * q, GY - .60 - .5 * q, s.dr.pz - 3.3 + .06 * math.sin(t * 5)); s.h[0].hold(aim(p, (-.80, .55, .12), (.05, -.2, 1), .5)); s.look((9.0 - 1.6 * u, -19, 7.2), (3.7, 1.0, 5.6), 10.6 - .5 * u, (4, 1.5, 6), .12)
 class Faster(Machine):
     parts = 'horn drive dust'
     def frame(s, t, u): g = math.log(1.55); tr = .8 * (math.exp(g * t) - 1) / g; s.run(tr, 1.3, drop=1.0 + tr * .42, g=1.5); sh = .010 + .05 * u ** 2; s.look((-5.4 + 1.2 * u, -17 + 1.6 * u, 4.4 + 1.2 * u), (1.6, 0, 4.7), 10.4 - 2.4 * u, (1, 0, 4), .10, sh)
@@ -217,7 +217,7 @@ class Go(Machine):
     parts = 'horn drive gov'
     def build(s): Machine.build(s); s.h = [Hand('cup', 'r', bend=(3, -2)), Hand('flat', 'r', bend=(3, -2))]
     def frame(s, t, u):
-        a = s.word('go', else_=.55); f = max(0, t - a - .12); s.run(1.6 * f * f, .9, drop=.7 + .8 * f * f, out=.05 + .4 * f); q = t > a + .06; s.h[0].hide(q); s.h[1].hide(not q); p = V3(s.dr.px + 1.02 + 1.2 * step(t, a + .05, a + .6), GY - .30, s.dr.pz - 2.8); [h.hold(aim(p, (-.80, .55, .12), (.05, -.2, 1), .5)) for h in s.h]; s.look((9.2 - .5 * u, -12.5, 7.8), (4.6, 1.4, 6.6), 6.0 - .3 * u, (5.4, 1.2, 6.6), .09)
+        a = s.word('go', else_=.55); f = max(0, t - a - .12); s.run(1.6 * f * f, .9, drop=.7 + .8 * f * f, out=.05 + .4 * f); q = t > a + .06; s.h[0].hide(q); s.h[1].hide(not q); p = V3(s.dr.px + .75 + 1.6 * step(t, a + .05, a + .6), GY - .60, s.dr.pz - 3.3 - .3 * step(t, a + .05, a + .4)); [h.hold(aim(p, (-.80, .55, .12), (.05, -.2, 1), .5)) for h in s.h]; s.look((9.2 - .5 * u, -12.5, 7.8), (5.7, 1.4, 6.5), 6.0 - .3 * u, (5.7, 1.0, 6.6), .09)
 
 
 # ---- the song -----------------------------------------------------------------------------------------------------------------------

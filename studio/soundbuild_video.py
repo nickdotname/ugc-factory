@@ -192,7 +192,7 @@ def finish(raw, i, plan, cards):
     for a, z, L in cards['words']:
         if a - 1e-6 <= t < z: lay(x, L, 1452); break
     for a, z, L in cards['cards']:
-        if a <= t < z: lay(x, L, 430, min(1, (t - a) / .12))
+        if a <= t < z: lay(x, L, 330, min(1, (t - a) / .12))
     if t >= plan['drop']: lay(x, cards['credit'], 1560, min(1, (t - plan['drop']) / .3))
     return np.clip(x, 0, 255).astype('u1')
 

@@ -30,20 +30,23 @@ class Drum:
         if s.gr is not None: h = s.shape(s.gp[:, 0], s.gp[:, 1], dip, trem, t) + env * s.gh * .75 * np.abs(np.sin(math.pi * (t * s.gf + s.gq))); s.gr.set((s.cube * .026 * s.gs[:, None, None] + np.concatenate([s.gp, h[:, None] + .012], 1)[:, None]).reshape(-1, 3))
 
 
-def stand(z, y=2.6, side=.0):
+def stand(z, y=2.6, side=.0, up=1.3):
     """The arm that holds the drum still over the wax. -> its upper part, which slides up the post"""
-    iron = enamel(); put(tube([[side, y, .3], [side, y, z + 1.3]], .13, 16), steel(.2)); put([disc(.55, .4, .08, 32), (lambda q: (q[0] + V3(0, 0, .5), q[1]))(disc(.24, .8, .05, 28))], iron, T(side, y, .2)); g = Group(); g.add(put(tube([[side, y, z], [0, 1.25, z]], .11, 14), steel())); g.add(put(disc(.28, .46, .05, 28), copper(), T(side, y, z))); g.add(put(disc(.13, .3, .03, 16), steel(), T(side + .33, y, z) @ R('y', math.pi / 2))); return g
+    iron = enamel(); put(tube([[side, y, .3], [side, y, z + up]], .13, 16), steel(.2)); put([disc(.55, .4, .08, 32), (lambda q: (q[0] + V3(0, 0, .5), q[1]))(disc(.24, .8, .05, 28))], iron, T(side, y, .2)); g = Group(); g.add(put(tube([[side, y, z], [0, 1.25, z]], .11, 14), steel())); g.add(put(disc(.28, .46, .05, 28), copper(), T(side, y, z))); g.add(put(disc(.13, .3, .03, 16), steel(), T(side + .33, y, z) @ R('y', math.pi / 2))); return g
 
 
 class Strip:
     """A ribbon of wax on a wooden rail, with the groove the needle has cut in it so far (x runs with the wax). wave: 0-1 depth per sample along it."""
     def __init__(s, wave, length=15.0, w=1.25, h=.42, z=.9, rail=True, n=2600):
-        s.z = z + h; s.L = length; s.x = np.linspace(0, length, n); s.w = np.interp(s.x, np.linspace(0, length, len(wave)), wave); s.y = np.concatenate([[-w / 2, -w / 2], np.linspace(-w / 2 + .05, -.17, 4), np.linspace(-.13, .13, 21), np.linspace(.17, w / 2 - .05, 4), [w / 2, w / 2]]); s.k = len(s.y); r = np.random.default_rng(2)
+        s.z = z + h; s.L = length; s.x = np.linspace(0, length, n); s.w = np.interp(s.x, np.linspace(0, length, len(wave)), wave); s.y = np.concatenate([[-w / 2, -w / 2], np.linspace(-w / 2 + .05, -.32, 4), np.linspace(-.27, .27, 31), np.linspace(.32, w / 2 - .05, 4), [w / 2, w / 2]]); s.k = len(s.y); r = np.random.default_rng(2)
         s.base = np.zeros((n, s.k)); s.base[:, 0] = s.base[:, -1] = -h; s.base[:, 1] = s.base[:, -2] = -.04; s.base[:, 2:-2] += .006 * np.sin(s.x * 1.7)[:, None]; s.m = Live((s.at(-1), grid(n, s.k)[:, ::-1]), wax(), 'strip'); v = s.at(-1); s.end = put([(np.vstack([v[i * s.k:(i + 1) * s.k], [[s.x[i], 0, -h]]]), np.array([[j, j + 1, s.k, s.k] for j in range(s.k - 1)])) for i in (0, n - 1)], wax(), sharp=0); s.end.parent = s.m.o
         if rail: b = bl.wood('walnut', .45, 9.0); bl.box((24, 2.1, z - .12), (0, 0, (z - .12) / 2), b, .05); [bl.box((24, .22, .34), (0, sd * (w / 2 + .17), z + .02), b, .04) for sd in (-1, 1)]
     def at(s, upto, z=0.0):
         """Vertices when everything up to x = upto has been cut."""
-        cut = np.clip((upto - s.x) / .06, 0, 1); d = (.035 + .105 * s.w) * cut; g = np.maximum(0, d[:, None] - np.abs(s.y)[None] * 1.05); lip = .022 * cut[:, None] * np.exp(-((np.abs(s.y)[None] - d[:, None] - .02) / .025) ** 2) * (np.abs(s.y)[None] < .3); z_ = s.base - g + lip; return np.stack([np.broadcast_to(s.x[:, None], z_.shape), np.broadcast_to(s.y[None], z_.shape), z_], -1).reshape(-1, 3)
+        return s.shape(np.clip((upto - s.x) / .06, 0, 1))
+    def shape(s, cut):
+        """cut: 0-1 for every place along it, how far it has been under the needle."""
+        d = s.depth = (.05 + .20 * s.w) * cut; g = np.maximum(0, d[:, None] - np.abs(s.y)[None] * 1.05); lip = .03 * cut[:, None] * np.exp(-((np.abs(s.y)[None] - d[:, None] - .02) / .025) ** 2) * (np.abs(s.y)[None] < .45); z_ = s.base - g + lip; return np.stack([np.broadcast_to(s.x[:, None], z_.shape), np.broadcast_to(s.y[None], z_.shape), z_], -1).reshape(-1, 3)
     def frame(s, x, upto): s.m.set(s.at(upto)); at(s.m.o, T(x, 0, s.z))
 
 
@@ -51,7 +54,7 @@ def groove_picture(wave, turns=TURNS, w=4096, h=2048, mess=False):
     """The cylinder's skin unrolled: how deep the needle went (round it: across; along it: up). wave: 0-1 depth, one row of samples a turn."""
     u = (np.arange(w) + .5) / w; v = (np.arange(h) + .5) / h * turns; W = np.asarray(wave, 'f4'); n = len(W) / turns; f = lambda t: np.interp((np.clip(t, 0, turns - .001) * n), np.arange(len(W)), W); out = np.zeros((h, w), 'f4')
     if mess:                                     # ten turns in the same place
-        d = np.abs(v - 12)[:, None]; F = np.stack([f(k + u) for k in range(12)]); edge = .55 + 1.15 * F.max(0); rag = np.random.default_rng(1).random((h // 8, w // 8)).astype('f4').repeat(8, 0).repeat(8, 1); return np.clip((edge[None] - d) * 1.5, 0, 1) * (.45 + .35 * np.sin(v[:, None] * 9 + F.sum(0)[None] * 5) ** 2 + .35 * rag) * (d < 2.2)
+        d = np.abs(v - 12)[:, None]; F = np.stack([f(k + u) for k in range(12)]); E = .15 + 1.25 * F; lines = np.max([np.clip(1 - np.abs(d - e[None]) / .10, 0, 1) for e in E], 0); return np.clip(np.clip((E.max(0)[None] + .1 - d) * 3, 0, 1) * .30 + .70 * lines, 0, 1).astype('f4')
     for k in range(-1, turns + 1): t = k + u; a = max(0, int((k - .5) / turns * h)); b = min(h, int((k + 1.6) / turns * h) + 1); out[a:b] = np.maximum(out[a:b], np.clip((.16 + .30 * f(t))[None] - np.abs(v[a:b, None] - t[None]), 0, 1) * ((t >= 0) & (t < turns))[None])
     return out / .46
 

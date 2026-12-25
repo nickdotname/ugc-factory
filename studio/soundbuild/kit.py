@@ -223,7 +223,7 @@ class Hand:
     """A glove and its sleeve. side 'r' or 'l'. hold(M): the pinch point goes to M's origin, fingers along M's +Y, palm to its -Z."""
     def __init__(s, pose='pinch', side='r', cuff=RED, sleeve=NAVY, bend=(0, 0), arm=9.0):
         if pose not in _G: _G[pose] = glove_mesh(pose)
-        v, f, pinch = _G[pose]; seams = seam_lines(pose, v); k = 1 if side == 'r' else -1; F = V3(k, 1, 1); s.pinch = pinch * F; s.g = Group(); g = put((v * F, f if k > 0 else f[:, ::-1]), leather(), sharp=0, name='glove'); m = g.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = 3; s.g.add(g); s.g.add(put([tube(q * F, .026, 6) for q in seams], bl.plain('#4a2a14', .8), sharp=0, name='seams'))
+        v, f, pinch = _G[pose]; seams = seam_lines(pose, v); k = 1 if side == 'r' else -1; F = V3(k, 1, 1); s.pinch = pinch * F; s.g = Group(); g = put((v * F, f if k > 0 else f[:, ::-1]), leather(), sharp=0, name='glove'); m = g.modifiers.new('s', 'SMOOTH'); m.factor = .5; m.iterations = 3; s.g.add(g); s.g.add(put([tube(q * F, .015, 6) for q in seams], bl.plain('#4a2a14', .8), sharp=0, name='seams'))
         a = np.linspace(0, TAU, 60, endpoint=False); y = np.linspace(-1.75, -.35, 26); rib = 1 + .018 * np.sin(a * 30)[None]; rr = (.90 + .05 * np.cos((y + 1.0) * 2.2))[:, None] * rib; s.g.add(put((np.stack([rr * np.cos(a), np.broadcast_to(y[:, None], rr.shape), rr * .76 * np.sin(a)], -1).reshape(-1, 3), grid(26, 60, True)[:, ::-1]), cloth(cuff, 14.0), sharp=0, name='cuff'))
         n = 90; y = -1.45 - np.linspace(0, arm, n); r = np.random.default_rng(4); w = np.linspace(0, 1, n); base = 1.02 + .55 * w ** .8; ph = r.uniform(0, TAU, 9); fold = sum(.045 * np.sin(y[:, None] * (1.9 + .7 * i) + (1 + i % 3) * a[None] * (1 if i % 2 else -1) + ph[i]) / (1 + .25 * i) for i in range(6)); fold += .05 * np.exp(-((np.abs(y + 1.75)[:, None]) / .12) ** 2)
         rr = base[:, None] + fold * (np.minimum(1, w * 9)[:, None] + .15); drop = np.stack([bend[0] * w ** 1.6, bend[1] * w ** 1.6], 1); rim = np.stack([.90 * np.cos(a), np.full(60, -1.75), .72 * np.sin(a)], -1)
@@ -242,7 +242,7 @@ def aim(p, d, up=(0, 0, 1), roll=0.0):
 # ---- the room --------------------------------------------------------------------------------------------------------------------
 def room(expo=0.0, sunny=1.0, back=True, top=True, beams=(1.5, 0, 4.5), turn=2.2):
     """A bench at z 0 in front of a wall, a window at the left. Light comes from there, late in the morning."""
-    sc = bpy.context.scene; sc.view_settings.exposure = expo; bl.sky('interior', .24, turn); way = bl.toward((-118, 34)); bl.sun(way, 5.6 * sunny, '#ffdca6', .9); beams and bl.window_shadow(way, beams, (5.2, 6.4), .55, 30, 3, 2); bl.area((-15, -5, 13), (0, 0, 2), (9, 11), 5200, '#e4eeff'); bl.area((9, -13, 11), (0, 0, 3), (10, 8), 900, '#ffd9ae')
+    sc = bpy.context.scene; sc.view_settings.exposure = expo; bl.sky('interior', .24, turn); way = bl.toward((-78, 37)); bl.sun(way, 5.6 * sunny, '#ffdca6', .9); beams and bl.window_shadow(way, beams, (5.2, 6.4), .55, 30, 3, 2); bl.area((-15, -5, 13), (0, 0, 2), (9, 11), 5200, '#e4eeff'); bl.area((9, -13, 11), (0, 0, 3), (10, 8), 900, '#ffd9ae')
     if top: bl.boards(46, 17, 5, bl.wood('beech', .5, 13.0), 0.0, 1.5, .9, .02); bl.box((46, .5, 2.2), (0, -7.1, -1.4), bl.wood('oak', .5, 13.0), .05)
     if not back: return
     w = bl.plaster(WALL, 18.0); fr = bl.paint('#d9d2c4', .5, .1); bl.box((90, .5, 60), (0, 19, 14), w, 0); r = np.random.default_rng(8); oak = bl.wood('walnut', .55, 12.0)
