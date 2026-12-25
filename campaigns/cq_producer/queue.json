@@ -146,12 +146,22 @@
       "first_comment": "Prologue: Before – @close__quarters. one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 7000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-26T12:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "Prologue: Before with the power cut, then the drums come back on, then the bass, then all of it\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -191,7 +201,17 @@
       "first_comment": "🎧 Silver and Gold by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 13000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "Silver and Gold, taken apart: the drums alone, then the bass, then the voice, then all of it back\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
       },
@@ -236,7 +256,17 @@
       "first_comment": "Suspended – @close__quarters. one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 14500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "only move when your side is lit. the sound decides who goes\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
@@ -281,7 +311,17 @@
       "first_comment": "🎧 Myth of Sisyphus by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "you never get to hear a song this way: Myth of Sisyphus, one instrument at a time\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
@@ -326,7 +366,17 @@
       "first_comment": "Talk – @close__quarters. one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 13000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "two halves, one song, and one that never stops\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
@@ -371,7 +421,17 @@
       "first_comment": "🎧 Notta Problem by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "dylancantor23_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "Notta Problem, one part at a time\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
