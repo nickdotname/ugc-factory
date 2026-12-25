@@ -1,0 +1,39 @@
+# Samples of the on-beat vacuum race (studio/beatvac_video.py) with full-quality stems. Only on pushes to beatvac-try; the films go to beatvac-out.
+name: beatvac-try
+on:
+  push:
+    branches: [beatvac-try]
+permissions:
+  contents: write
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          python -m venv "$HOME/.sep"
+          "$HOME/.sep/bin/pip" install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          "$HOME/.sep/bin/pip" install -q "audio-separator[cpu]"
+          echo "CQ_SEPARATOR=$HOME/.sep/bin/audio-separator" >> "$GITHUB_ENV"; echo "CQ_SEP_MODELS=$HOME/.sep-models" >> "$GITHUB_ENV"; mkdir -p "$HOME/.sep-models"
+      - uses: actions/cache@v4
+        with: {path: ~/.sep-models, key: sep-htdemucs_ft-v1}
+      - name: render
+        env: {CQ_PRESET: medium}
+        run: |
+          mkdir -p out
+          { time CQ_WINDOW=28.6,50 CQ_KNOBS='{"music":"push","room":"kitchen","winner":"edges","lineup":"bounce+edges+greedy+nearest"}' python studio/beatvac_video.py studio/songs/subway-maintenance 5 out/a.mp4 ; } 2>&1 | tee out/a.log
+          { time CQ_WINDOW=50.7,72.2 CQ_KNOBS='{"music":"parts","room":"rehearsal"}' python studio/beatvac_video.py studio/songs/full-ride 1 out/b.mp4 ; } 2>&1 | tee out/b.log
+          ls -la out
+      - name: publish
+        if: always()
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git clone -q --depth 1 --branch beatvac-out "$U" o || { mkdir o && git -C o init -q -b beatvac-out && git -C o remote add origin "$U"; }
+          cp out/a.* out/b.* o/ && cd o && git add -A && git commit -qm "beatvac samples ${{ github.run_id }}" && git push -q origin beatvac-out
