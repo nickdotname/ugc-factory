@@ -10446,6 +10446,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01-s03_spirit_463613.mp4",
+   "song": "silver-and-gold",
+   "section": "s01-s03",
+   "style": "spirit",
+   "seed": 463613,
+   "window": [
+    28.0,
+    91.21
+   ],
+   "plan": {
+    "t0": 28.0,
+    "t1": 80.59,
+    "script": "swap",
+    "trial": true
+   },
+   "knobs": {
+    "script": "swap",
+    "being": "moon",
+    "place": "desert",
+    "spirit": "silver",
+    "spiritvoice": "emma",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.6,
+    "bass": 0.7,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
