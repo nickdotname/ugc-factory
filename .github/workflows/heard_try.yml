@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - id: p
         env: {M: "${{ github.event.head_commit.message }}"}
-        run: python3 studio/heard/plan.py "$M" >> "$GITHUB_OUTPUT"
+        run: pip install -q numpy; python3 studio/heard/plan.py "$M" >> "$GITHUB_OUTPUT"
   sound:
     needs: plan
     if: needs.plan.outputs.what == 'sound'

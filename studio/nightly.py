@@ -965,6 +965,7 @@ OWN_CREDIT = {'arcade3d', 'townlaw', 'drops', 'spots', 'paper', 'seek', 'unsent_
 # `credit` knob, studio/credit.py), and the caption and first comment always do.
 OWN_CREDIT |= {'stopit', 'physics', 'fluid', 'sandart', 'ebru', 'turing', 'tinycode', 'depth', 'angle', 'lift', 'ghost', 'glitch', 'sides'}      # glitch and sides 2026-12-22: over the melt, and over "did the dog stop?", the question the whole game ends on
 OWN_CREDIT |= {'held'}; OWN_SOUND |= {'held', 'spots'}; SUBJECT.update(held='night')      # 2026-12-22: it stops the song itself, so its sound is never swapped
+VISUAL['heard'] = 'heard_video.py'; WHOLE |= {'heard'}; OWN_CREDIT |= {'heard'}; OWN_SOUND |= {'heard'}; SUBJECT.update(heard='film')      # 2026-12-25, sonic.dancer: a walk or a turning table; the sound is made with the picture, never swapped
 WHOLE |= {'accel', 'unhear'}; OWN_CREDIT |= {'accel', 'unhear'}; OWN_SOUND |= {'accel', 'unhear'}; SUBJECT.update(accel='route', unhear='line')      # 2026-12-24, sonic.dancer: the sound is the trick, never swapped, cut or carded
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 

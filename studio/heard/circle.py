@@ -14,6 +14,8 @@ at = lambda step, r=R, z=0.0: np.array([r * math.sin(TAU * step / 16), r * math.
 def pattern(H=None):
     """Each bar's three kicks and two snares, as (step in the bar, film time); and the hats."""
     H = H or T.hits(); K, S = [], []
+    for h in H['kick']:
+        if h['off'] > 15: h['t'] = float(G[h['step']]) + .003             # two kicks of 36 whose soft start is found 30 ms late: the project has them on the grid like the rest
     for b in range(BARS):
         k = [(h['step'] - 16 * b, h['t'], h['s']) for h in H['kick'] if 0 <= h['step'] - 16 * b < 16]; s = [(h['step'] - 16 * b, h['t']) for h in H['snare'] if h['step'] - 16 * b in (4, 12)]
         third = [x for x in k if x[0] > 8]; K.append([next(x[:2] for x in k if x[0] == 0), next(x[:2] for x in k if x[0] == 6), max(third, key=lambda x: x[2])[:2]]); S.append(s)

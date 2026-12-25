@@ -12,7 +12,7 @@ def plan(msg, length=None):
     o['film'] = w[1]; r = w[2:]
     if w[0] == 'stills' and r and re.fullmatch(r'[\d,]+', r[0]): f = [int(x) for x in r[0].split(',') if x]; r = r[1:]
     elif w[0] == 'film': n = length(w[1]); f = list(range(n))
-    elif w[0] == 'patch' and len(r) > 1 and r[0].isdigit() and re.fullmatch(r'\d+-\d+', r[1]): o['old'] = r[0]; a, b = map(int, r[1].split('-')); f = list(range(a, b + 1)); r = r[2:]
+    elif w[0] == 'patch' and len(r) > 1 and r[0].isdigit() and re.fullmatch(r'\d+-\d+(,\d+-\d+)*', r[1]): o['old'] = r[0]; f = [i for q in r[1].split(',') for i in range(int(q.split('-')[0]), int(q.split('-')[1]) + 1)]; r = r[2:]
     else: return o
     k = min(k, len(f)); o['jobs'] = json.dumps([','.join(map(str, f[i::k])) for i in range(k)]); o['what'] = 'stills' if w[0] == 'stills' else 'film'
     if len(r) > 0 and r[0].isdigit(): o['scale'] = r[0]
