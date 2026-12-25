@@ -3121,6 +3121,86 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_jump_189045.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "jump",
+   "seed": 189045,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "t0": 71.1239,
+    "t1": 90.88990000000001,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, farm, gumballs: one button. 10x higher every time"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "morning",
+    "start": "farm",
+    "beyond": "gumballs",
+    "line": "one button.\n10x higher every time",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_jump_151818.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "jump",
+   "seed": 151818,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "t0": 70.1623,
+    "t1": 87.0623,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "pig, market, levels: how high does this game go?"
+   },
+   "knobs": {
+    "hero": "pig",
+    "light": "dusk",
+    "start": "market",
+    "beyond": "levels",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "offers": {
