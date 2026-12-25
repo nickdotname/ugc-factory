@@ -916,6 +916,19 @@
    "verse": [
     "neon"
    ]
+  },
+  "madeof": {
+   "work": [
+    "starry",
+    "impression",
+    "monalisa",
+    "pearl",
+    "poppies",
+    "sunflowers",
+    "milkmaid",
+    "wave",
+    "bedroom"
+   ]
   }
  },
  "nightly": [
@@ -4128,6 +4141,47 @@
     "nga:72328"
    ],
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s03-s04_madeof_67460.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "madeof",
+   "seed": 67460,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 72.171,
+    "land": 13.77,
+    "work": "monalisa",
+    "grains": 360636,
+    "shares": {
+     "near-black": 38.1,
+     "pale green": 18.3,
+     "dark green": 13.0,
+     "brown": 23.7,
+     "gold": 6.9
+    },
+    "lift": 3.3
+   },
+   "knobs": {
+    "work": "monalisa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -5065,26 +5119,38 @@
    "verse": [
     "neon"
    ]
+  },
+  "madeof": {
+   "work": [
+    "starry",
+    "impression",
+    "monalisa",
+    "pearl",
+    "poppies",
+    "sunflowers",
+    "milkmaid",
+    "wave",
+    "bedroom"
+   ]
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
-   "gags": null,
-   "lyricmat": null,
+   "madeof": null,
    "spot": null,
    "zoom": 267,
    "artplay": 3
   },
   "subjects": {
-   "gags": 0,
-   "lyricmat": 0,
+   "madeof": 0,
    "spot": 100,
    "zoom": 267,
    "artplay": 3
   },
   "extra": [
-   "artplay"
+   "artplay",
+   "madeof"
   ],
   "winners": []
  }
