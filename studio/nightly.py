@@ -989,6 +989,7 @@ WHOLE |= {'follow'}; OWN_CREDIT |= {'follow'}; OWN_SOUND |= {'follow'}; SUBJECT.
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
 WHOLE |= {'rise', 'pangea'}; OWN_CREDIT |= {'rise', 'pangea'}; OWN_SOUND |= {'rise', 'pangea'}; SUBJECT.update(rise='film', pangea='film')
+VISUAL['proof3d'] = 'proof3d_video.py'; WHOLE |= {'proof3d'}; OWN_CREDIT |= {'proof3d'}; OWN_SOUND |= {'proof3d'}; SUBJECT.update(proof3d='topic')      # 2026-12-25, how.does.that (paused): drawn by proof3d_try.yml, never by the nightly
 WHOLE |= {'journeys'}; OWN_CREDIT |= {'journeys'}; OWN_SOUND |= {'journeys'}; SUBJECT.update(journeys='topic')
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
