@@ -337,6 +337,11 @@
     "ice",
     "jungle"
    ]
+  },
+  "league": {
+   "room": [
+    "salon"
+   ]
   }
  },
  "nightly": [
@@ -4808,6 +4813,57 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s09_league_658510.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "league",
+   "seed": 658510,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.82,
+    "land": 12.53,
+    "steps": 448,
+    "winner": "greedy",
+    "league": {
+     "season": 1,
+     "day": 1,
+     "room": "salon",
+     "dock": "right",
+     "cells": {
+      "rows": 1699,
+      "greedy": 1703,
+      "bounce": 1145,
+      "spiral": 1133
+     },
+     "points": {
+      "rows": 2,
+      "greedy": 3,
+      "bounce": 1,
+      "spiral": 0
+     }
+    }
+   },
+   "knobs": {
+    "room": "salon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -5244,6 +5300,11 @@
     "candy",
     "ice",
     "jungle"
+   ]
+  },
+  "league": {
+   "room": [
+    "salon"
    ]
   }
  },
