@@ -243,6 +243,15 @@
     "on",
     "off"
    ]
+  },
+  "stunt": {
+   "stunt": [
+    "bridge",
+    "clock",
+    "house",
+    "tie",
+    "wall"
+   ]
   }
  },
  "nightly": [
@@ -4285,6 +4294,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s02_stunt_631976.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "stunt",
+   "seed": 631976,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "t0": 30.8168,
+    "land": 4.6,
+    "stunt": "wall",
+    "film": "Steamboat Bill, Jr.",
+    "year": 1928,
+    "page": "https://archive.org/details/steamboat_bill_ipod",
+    "again": 10.77,
+    "lift": 9.0,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "wall",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -4563,6 +4610,15 @@
    "endcard": [
     "on",
     "off"
+   ]
+  },
+  "stunt": {
+   "stunt": [
+    "bridge",
+    "clock",
+    "house",
+    "tie",
+    "wall"
    ]
   }
  },
