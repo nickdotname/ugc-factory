@@ -71,7 +71,7 @@ def build(story, tmp, speak, per):
         for i, w in enumerate(ws):
             e = ws[i + 1][1] if i + 1 < len(ws) else max(w[2], min(d, last) + .05) + (.25 if x.get('big') else 0)
             words.append(dict(t0=round(t + w[1], 3), t1=round(t + e, 3), w=(src[i] if len(src) == len(ws) else w[0]).upper().strip('.,'), k=int(re.sub(r"[^a-z0-9']", '', w[0].lower()) in keys), c='' if who == 'n' else who,
-                              stop=int((src[i] if len(src) == len(ws) else w[0])[-1:] in '.,?!:'), **({'big': 1} if x.get('big') else {}), **({'all': k} if x.get('whole') else {})))
+                              stop=int((src[i] if len(src) == len(ws) else w[0])[-1:] in '.,?!:'), **({'big': 1} if x.get('big') else {}), **({'up': 1} if i >= x.get('up', 99) else {}), **({'all': k} if x.get('whole') else {})))
         end = t + last + GAP + x.get('hold', 0); end = max(end, stop + x['until']) if 'until' in x else end; a = z0 = cut
         if not shs: shots[-1].update(t1=end, hic=round(t - shots[-1]['t0'], 3))                    # the shot before goes on through this beat
         for do, share, data in shs:
@@ -81,7 +81,7 @@ def build(story, tmp, speak, per):
         if 'card' in x: cards.append(dict(t0=round(t, 3), t1=end, lines=x['card']))
         sounds += [(s[0], round(max(0, at(s[1])), 3)) + tuple(s[2:]) for s in x.get('sfx') or []]
         if x.get('hush'): hush.append((t - .05, end))
-        if 'dip' in x: hush.append((t + x['dip'][0], t + x['dip'][1]))      # the song held down for a moment before something lands
+        if 'dip' in x: hush.append((t + x['dip'][0], t + x['dip'][1], .3))      # the song held down for a moment before something lands
         t = end
     shots[0]['t0'] = 0.0
     for s in shots:
@@ -183,7 +183,7 @@ def main(stories=None, style='townlaw', reader=None, extra=None):
         r = subprocess.run(['node', shoot, page, vid, '--dur', '%.3f' % sp['dur'], '--pages', os.environ.get('CQ_PAGES', '2')], env=env, stderr=subprocess.PIPE, text=True)
         if r.returncode or not os.path.exists(vid): sys.exit('townlaw scene failed:\n' + r.stderr[-2500:])
     import sfx
-    wav = os.path.join(tmp, 'song.wav'); quiet = ''.join(",volume='if(between(t,%.2f,%.2f),.45,1)':eval=frame" % q for q in hush)
+    wav = os.path.join(tmp, 'song.wav'); quiet = ''.join(",volume='if(between(t,%.2f,%.2f),%.2f,1)':eval=frame" % (q + (.45,))[:3] for q in hush)
     if len(sp.get('quiet') or []) > 1: quiet += ",volume='if(between(t,%.3f,%.3f),.62,1)':eval=frame" % (sp['quiet'][0] + .12, sp['quiet'][1] - .02)      # 4 dB under while the drums are away, so that their coming back is a landing
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % t0, '-t', '%.3f' % sp['dur'], '-i', os.path.join(song_dir, 'master.ogg'), '-af', 'afade=t=in:d=0.03' + quiet, wav], check=True)
     audio = wav
