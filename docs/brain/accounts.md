@@ -35,7 +35,7 @@ Nick's older Buffer channels (not Close Quarters).
 
 **2026-12-21 pipeline review**: digital.petri.dish 9 (satisfy 5, sandart, soapfilm, turing, ebru 1 each), rotation.illusions 9
 (illusion 4, depth, angle, ghost, still, lift 1 each), physics.bounce.lab 9 (stopit 4, physics 4, tubes 1): one every 73 minutes,
-the most that spreads evenly with room for a late post. moth.ate.my.notes paused (restricted by Instagram).
+the most that spreads evenly with room for a late post. moth.ate.my.notes back on 2026-12-25 at 2 a day after the 12-20 restriction cleared.
 
 **2026-12-21 winners review** ([[reviews/2026-12-21-winners]]): this review changed no page's daily count. Built and paused: `cane` for digital.petri.dish, `hollow` and `spinodd` for rotation.illusions.
 
