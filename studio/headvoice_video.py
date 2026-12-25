@@ -148,11 +148,11 @@ class Film:
         g = dict(PAINTED); extra = {}
         for x, name, n in s.gran:
             if x <= T < x + n or name == 'gone' and T >= x: extra = GRAN[name]((T - x) / n, T); g.update({q: v for q, v in extra.items() if q in REST or q == 'wink'})
-        say = {w_: s.R.mouth(w_, T) for w_ in ('red', 'blue', 'priest')}; say['gran'] = extra.get('say', (0., 1.)); talk = {w_: say[w_][0] for w_ in ('red', 'blue', 'priest')}; P = {w_: s.pose(w_, T) for w_ in ('red', 'blue', 'priest')}
+        say = {w_: s.R.mouth(w_, T) for w_ in ('red', 'blue', 'priest')}; say['gran'] = extra.get('say', (0., 1.)); P = {w_: s.pose(w_, T) for w_ in ('red', 'blue', 'priest')}; say.update({w_: (max(say[w_][0], P[w_]['gape']), lerp(say[w_][1], .95, P[w_]['gape'])) for w_ in P if P[w_].get('gape')}); talk = {w_: say[w_][0] for w_ in ('red', 'blue', 'priest')}
         for w_ in P: P[w_]['brow'] = P[w_].get('brow', 0) + .22 * talk[w_]; P[w_]['dy'] = P[w_].get('dy', 0) - 5 * talk[w_]
         if real: k0 = k1 = 0.; w = 1.; fl = {}; kk = 0.
         return dict(t=t, cam=tuple(c), trip=k0, trip1=k1, wave=w, swell=0. if real else lev * (.35 + .65 * kk), soft=o.get('soft', 0) if o.get('focus') != 'gran' else max(o.get('soft', 0), 9 * dm), far=o.get('far', 0), focus=o.get('focus', 'pair'), red=P['red'], blue=P['blue'], pri=P['priest'],
-                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')), lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, pews=bool(o.get('pews')))
+                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')), lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, clear=bool(o.get('clear')), pews=bool(o.get('pews')))
 
     def draw(s, T):
         img = Q.paint(s.state(T)); p = Pen(); s.print(p, T); img = k.over(img, p.layer()); return (np.clip(img * k.paper(3, .020, .010), 0, 1) * 255).astype(np.uint8)

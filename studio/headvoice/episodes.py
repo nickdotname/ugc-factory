@@ -8,9 +8,9 @@ WHEN something happens is written as an anchor: 'L9' the ninth line begins (from
   lines     (who, words, how it is read, seconds of silence after). who: priest, red, blue (aloud or whispered), inner (the voice, never seen)
   hit       the moment the song's swell (`swell`, seconds in the song) lands on
   shots     (when, [(when, (x, y, zoom, roll))...], options). The camera glides between its places. options: far, soft (blur behind, in front),
-            focus='gran', dim, real=True (what everybody else sees: no trip at all), pews, priest
+            focus='gran', dim, clear (no petal over Red's face), real=True (what everybody else sees: no trip at all), pews, priest
   trip      (when, how far 0..1, how long the change takes to cross the room)
-  act       (when, who, {what changes}): turn, tilt, dx, dy, lx, ly (the look), lid, low, brow, knit, mood, pupil, sweat, cup, plead, side, cheek (art.REST)
+  act       (when, who, {what changes}): turn, tilt, dx, dy, lx, ly (the look), lid, low, brow, knit, mood, pupil, sweat, cup, plead, side, cheek, gape (a mouth held open) (art.REST)
   gran      (when, what, seconds). what: a name in GRAN (headvoice_video.py): shake, nod, laugh, wink, gasp, eyeroll, gone, proud, look
   room      (when, {breath, bow, grow, shake, petals}, seconds the change takes)
   hold      (from, to): time stops for everything but grandma
@@ -55,7 +55,7 @@ E[1] = dict(
         ('L8-.12', [('L8-.12', (700, 1090, 1.72, 1.5)), ('L9-.25', (700, 1090, 1.84, 2.5))], dict(far=7)),
         ('L9-.25', [('L9-.25', (540, 1040, 1.36, 0)), ('L9:just-.15', (540, 1030, 1.42, 0)), ('L9:say+.45', GRAN1), ('L10-.05', GRAN1)], dict(focus='gran', dim=('L9:just', 'L9.end+.1'))),
         ('L10-.05', [('L10-.05', IN), ('L11-.15', (560, 975, 1.12, 0))], dict(real=True, pews=True)),
-        ('L11-.15', [('L11-.15', (350, 1090, 1.50, 0)), ('L11.end', (350, 1075, 2.02, 2.5))], dict(far=8)),
+        ('L11-.15', [('L11-.15', (350, 1090, 1.50, 0)), ('L11.end', (350, 1075, 2.02, 2.5))], dict(far=8, clear=True)),
         ('L11.end+.3', [('L11.end+.3', (540, 830, 1.40, 0)), ('end', (540, 822, 1.46, 0))], dict(focus='gran', soft=5, card=True))],
     trip=[('L1.end+.55', .24, 1.6), ('L5+.05', .56, 1.3), ('L9+.05', .80, 1.2), ('L9:just', .88, 1.0), ('L11-.2', 1., .01)],
     room=[('L1.end+.55', dict(breath=.75), .8), ('L3', dict(breath=1.), .5), ('L11', dict(breath=.8, grow=.5, petals=1.), 1.)],
@@ -79,7 +79,7 @@ E[1] = dict(
         ('L9:just-.2', 'red', dict(mood=.6, knit=0, brow=.6)), ('L9:just-.1', 'blue', dict(mood=.6, knit=0, brow=.6)),
         ('L10-.3', 'priest', dict(turn=-.6, lx=-.7, mood=.6, lid=.3, tilt=-7, brow=.5)), ('L10-.3', 'red', dict(ly=0, lx=0, mood=.55, brow=.3, pupil=1., dx=0)), ('L10-.3', 'blue', dict(ly=0, lx=0, mood=.75, brow=.3, pupil=1., low=.1)),
         ('L10.end', 'blue', dict(turn=.5, lx=.9)), ('L11-.3', 'red', dict(turn=0, lx=0, ly=.05, brow=.5, knit=.8, mood=-.4, dx=0, side=0, lid=.02, pupil=.6)), ('L11-.1', 'blue', dict(turn=-.6, lx=-.9, mood=-.4)),
-        ('L11:what-.12', 'red', dict(plead=1., brow=1.3, pupil=.05, lid=0., knit=.9, tilt=-4, dy=-10))],
+        ('L11:what-.12', 'red', dict(plead=1., brow=1.3, pupil=.05, lid=0., knit=.9, tilt=-4, dy=-10)), ('L11:what+.05', 'red', dict(gape=1.)), ('L11.end+.3', 'red', dict(gape=0.))],
     caption="my brother and i are tripping at grandma's funeral and nobody can know")
 
 
