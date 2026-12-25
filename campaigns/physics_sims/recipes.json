@@ -9329,6 +9329,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s05_smash_388823.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "smash",
+   "seed": 388823,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "t0": 93.56,
+    "land": 12.63,
+    "floors": 34,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "lime",
+    "hits": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
