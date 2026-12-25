@@ -38,13 +38,13 @@ S.update({
         src=[('housed inside the skull, "a hard barrier between the brain and the outside world"; "it floats in cerebrospinal fluid"; it "doesn\'t have pain receptors". Read as pain only: that it cannot feel a touch was not found, so it is not said', 'https://www.brainfacts.org/thinking-sensing-and-behaving/pain/2021/why-doesnt-the-brain-have-nociceptors-020321'),
              ('99% water, with sodium and chloride (so: salt water); its net weight in the fluid is that of 25 to 50 g', 'https://en.wikipedia.org/wiki/Cerebrospinal_fluid')]),
     'voice': dict(
-        song='subway-maintenance', sung=59.56, end=67.9, gaps=[.55, .60, .65, .09],
+        song='subway-maintenance', sung=59.56, end=67.9, clear=.37, gaps=[.55, .60, .65, .09],
         lines=['There are two wet flaps in your throat.', 'They slap together over a hundred times a second.', 'Every word you ever said is chopped air.', 'And you think you do the talking.'],
         hook="I'm the main show, yeah I show up to the set late", rows=[["I'm the", 'main show,'], ['yeah I show up', 'to the set', 'late.'], ['Take your', 'girl home'], ["while you're just", 'tryna get laid.'], ["Yeah I'm", 'talking out', 'of nothing.'], ["I'm down in", 'the dumps'], ["while I'm", 'simply bluffing.']],
         fact='The voice is two vocal folds closing on the breath, about 110 times a second in men and 180 to 220 in women: each closing cuts the column of air and lets out a pulse; tongue and lips make words of the buzz.',
         src=[('"110 cycles per second (men)", "180 to 220 (women)"; "closure of the vocal folds cuts off the air column and releases a pulse of air"; the pulses are "really just a buzzy sound"; the articulators "produce recognizable words"', 'https://voicefoundation.org/health-science/voice-disorders/anatomy-physiology-of-voice-production/understanding-voice-production/')]),
     'thoughts': dict(
-        song='wont-be-the-same-again', sung=81.62, end=91.0, gaps=[.45, .45, .50, .50, .09],
+        song='wont-be-the-same-again', sung=81.62, end=91.0, clear=.39, gaps=[.45, .45, .50, .50, .09],
         lines=['There is a snail in your ear.', "That's its real name.", 'It is full of water and tiny hairs.', 'And in many ears, it hums.', 'All by itself, for nobody. So now...'],
         hook="I'm stuck awake at night, can't even listen to my thoughts anymore", rows=[["I'm stuck", 'awake', 'at night,'], ["can't even", 'listen to'], ['my thoughts', 'anymore'], ["I'm", 'crying,'], ['cause we', 'could have been'], ['so much', 'more.'], ['Baby girl', 'you threw', 'it away']],
         fact='The part of the ear that hears is the cochlea, Greek for snail: a coil filled with a watery liquid and rows of hair cells. In about a third to a half of people it gives off a faint sound of its own that a sensitive microphone in the ear can pick up.',
