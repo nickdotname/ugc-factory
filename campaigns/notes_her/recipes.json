@@ -3288,6 +3288,83 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_notes_her_406319.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "notes_her",
+   "seed": 406319,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "caption": "please",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h184",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_notes_her_407220.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "notes_her",
+   "seed": 407220,
+   "window": [
+    181.63,
+    199.18
+   ],
+   "plan": {
+    "caption": "happy birthday tho",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h177",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.21,
+    "drums": 0.18,
+    "bass": 0.43,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -3401,14 +3478,12 @@
     "h197",
     "h198",
     "h199",
-    "h200",
     "h201",
     "h202",
     "h203",
     "h204",
     "h205",
     "h206",
-    "h207",
     "h208",
     "h209",
     "h210",
