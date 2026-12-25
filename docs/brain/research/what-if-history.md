@@ -24,18 +24,17 @@ music ... like it becomes important to the plot".
 | The snare before fire | a rock on two and four | fire is a mistake of the drummer's, and nobody looks at the drummer | script |
 | Newton's apple was the drop | it builds for a year | everything lands at once, at the same speed | script |
 | The Mona Lisa is listening to something | she only smiles in the chorus | the whole museum leans in | idea |
-| The moon landing where nobody can hear the drop | no air, no sound | they feel it through the boots | idea (invented crew only) |
+| **The first moon landing was a rave** | no air, no sound: they feel it through the boots | the footprints are not theirs: somebody raved there first | film 4 (invented crew only) |
+| **The Tower of Pisa leans because of the bass** | a party a floor, until one guy pushes the bass to one side | nobody there is posing for a photo: they are holding it up | film 3 |
 | The Silk Road was a sample trade | every town adds a sound | it comes home a different song | idea |
 | Printing: the first book was a tour poster | everybody can read by Friday | nobody can spell the band | idea |
 | The Colosseum had a sound check | thumbs up, thumbs down for the mix | the lions want more low end | idea |
 | The Titanic's band had an amp | - | people died there: **not made** | no |
 
-## Five more to pick from (scripts written in studio/history_stories.py, nothing drawn, no voice bought)
+## Three more to pick from (scripts written in studio/history_stories.py, nothing drawn, no voice bought)
 1. **What if Stonehenge was a drum kit?!** (`stonehenge`, Talk) They drag the stones for miles and nobody asks why. One guy taps one and it rings. So they stand them in a circle: snare, tom, tom, bigger tom, and fifteen hundred years of sound check follow while the sheep fold their ears down. Midsummer, sunrise, one stick in the air: the drop, and the whole hill jumps. Today nobody knows what it was for. The sheep know.
-2. **What if the first moon landing was a rave?!** (`moon`, Suspended) An invented crew turns the speaker all the way up: nothing, there is no air. So they put their boots on the cone and feel it. One jump lasts a bar. Down on Earth somebody plugs in the radio: the drop, and the whole planet jumps in slow motion. They fly home and leave the footprints, all of them on the beat.
-3. **What if the Tower of Pisa leans because of the bass?!** (`pisa`, Hair of the Dog) A floor, a party, straight. Another floor, a bigger party, straight. On floor three somebody moves the bass to one side. They stop for a hundred years to think about it, then build the rest crooked the other way. Then all seven bells at once: the drop, and the town runs over to hold it up. They are still doing it, for the photo.
-4. **What if goats found coffee and the drop?!** (`goats`, Notta Problem) The old legend of the herder and his dancing goats, told as a legend. One very calm goat eats one red berry: an ear moves, a foot, all its feet. Goats tell everybody. The hill goes quiet, too quiet, and then forty goats on two legs. Today you need two cups to answer an email. The goats need one.
-5. **What if they shipped a giraffe to China for the high notes?!** (`giraffe`, Talk) The palace choir has lows and mids and no highs, so the biggest ships in the world go looking and come home with a giraffe (one really came, in 1414). It does not fit the door, then not the room. The court leans in, it opens its mouth, and out comes the lowest note anybody ever heard: the drop. They order a taller one. (The emperor is never shown.)
+2. **What if goats found coffee and the drop?!** (`goats`, Notta Problem) The old legend of the herder and his dancing goats, told as a legend. One very calm goat eats one red berry: an ear moves, a foot, all its feet. Goats tell everybody. The hill goes quiet, too quiet, and then forty goats on two legs. Today you need two cups to answer an email. The goats need one.
+3. **What if they shipped a giraffe to China for the high notes?!** (`giraffe`, Talk) The palace choir has lows and mids and no highs, so the biggest ships in the world go looking and come home with a giraffe (one really came, in 1414). It does not fit the door, then not the room. The court leans in, it opens its mouth, and out comes the lowest note anybody ever heard: the drop. They order a taller one. (The emperor is never shown.)
 
 Also scripted: `vinyl`, `wall`, `snare`, `apple` (Newton: it builds for a year, then everything lands at once). A `true` line that says "check" has not been checked yet: check it before staging.
 
@@ -45,6 +44,16 @@ Also scripted: `vinyl`, `wall`, `snare`, `apple` (Newton: it builds for a year, 
 3. Push to `whatif-history-try`, first line of the commit message: `stills <story> auto .5` (buys nothing), look, then `voice <story>` (one paid read, kept for good on `voice-cache`; changed words are bought again), then `video <story>`. Results: branch `history-out`.
 4. A part failed? `mend <story> <run id> <parts>` draws only those and joins them with the rest; `mend <story> <run id>,<run id> none` only joins (artifacts live three days).
 5. It stays off (`paused`, `per_night: 0`, `live=False`): a film goes out by hand after Dylan has seen it.
+
+## Films 3 and 4 (2026-12-24): what was learnt
+- `pisa` (studio/history/pisa.py): one man in a yellow cap in every shot and every century carries the plot without a word of explanation. The tower is eight floors that bend one by one (`Pisa.frame(root, lean, bend, k)`), and its lit arches are the level meter.
+- `moon` (studio/history/moon.py): the title turns on its own word: "the FIRST moon landing" at the start, "somebody raved here FIRST" at the end, over the same picture with one helmet open.
+- An Italian workman with a red cap and a moustache is somebody else's character: hence the yellow felt cap, the beard and the apron. A round planet with little people standing straight out of it looks like a virus: they stand upright instead.
+- A cone needs its box 1.4 radii behind it (`cabinet`, `cab`), or the box's front hides it whenever the kick is at rest.
+- `said()` takes the first word that contains the letters: ask for SIDE, not ONE, when the line also says "one guy".
+- `python studio/history_video.py ... --frames` runs on two cores in 2-6 s a still at scale .25 with `CQ_BPY` set to a Python that has bpy: look at every shot at its start, its middle and its end before the runners draw anything.
+- Look at the finished film frame by frame in numbers, not only at its sheet: in `pisa` a wall came out pure black for the last six frames of one part, on that runner only (the same frames drawn again were fine). The share of near-black pixels jumped by a third from one frame to the next; `mend` the part.
+- The try workflow draws four parts at a time (`max-parallel`): about 48 minutes a film from the push, 2.3 to 2.6 runner-hours.
 
 ## How ours is built
 - Voice: one excited narrator (Lawrence, page `history` in studio/cast.py), ~400 characters a film.
