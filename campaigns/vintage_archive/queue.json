@@ -36,7 +36,17 @@
       "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 15500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -79,7 +89,17 @@
       "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 16500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -122,7 +142,17 @@
       "first_comment": "🎧 Won't Be the Same Again – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -165,10 +195,20 @@
       "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 17500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-26T16:20:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -208,7 +248,17 @@
       "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
       "cover_at_ms": 5500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "vintage_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
