@@ -110,6 +110,7 @@
  "bauhaus": "flat geometric motion graphics, with the few lines of code that draw them on screen",
  "blocks": "two blocks and a wall whose collisions count out the digits of pi",
  "doubling": "one side that looks obviously bigger against one that keeps doubling, and the doubling side ends up winning",
+ "proof3d": "a goldfish in a bowl rides a toy cart with square wheels: on a flat road every corner is a slam, on a road of small humps, one dip for each corner, the axle stays level and the water goes still; then 5, 6 and 8 sides, and a round wheel, whose road is flat. Rendered in Blender by us",
  "math3d": "one maths idea shown as a solid 3D object turning in the light",
  "spots": "one camera flight through a place while a song plays, heard from wherever the camera is",
  "surround": "the same song played on two speakers and then on up to twenty around your head; made for headphones",
