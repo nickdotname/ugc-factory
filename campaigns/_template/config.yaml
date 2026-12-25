@@ -37,7 +37,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 23
+  crf: 17
   preset: veryfast
   min_duration_sec: 5         # cannot go below 5 — Instagram Reels floor
   max_duration_sec: 90        # cannot go above 90 — Instagram Reels ceiling

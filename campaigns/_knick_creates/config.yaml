@@ -29,7 +29,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 23
+  crf: 17
   preset: veryfast
   min_duration_sec: 5         # SPEC §4.3 — Reels-tab eligibility floor
   max_duration_sec: 90
