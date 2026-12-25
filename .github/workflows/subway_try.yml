@@ -23,7 +23,7 @@ jobs:
           w = os.environ['M'].split('\n')[0].split(); mode = w[0] if w and w[0] in ('stills', 'film', 'draft', 'again') else 'none'; base = ''; N = 750; k = 36
           if mode == 'draft': k = 6
           if mode == 'stills': fr = sorted({min(N - 1, round(float(x) * 30)) for x in w[1].split(',')}); k = min(4, len(fr))
-          elif mode == 'again': base = str(int(w[1])); fr = sorted({i for r in w[2].split(',') for i in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1)}); k = min(24, -(-len(fr) // 12))
+          elif mode == 'again': base = str(int(w[1])); fr = sorted({i for r in w[2].split(',') for i in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1)}); k = min(36, -(-len(fr) // 12))
           else: fr = list(range(0, N, 2 if mode == 'draft' else 1))
           print('mode=' + mode); print('base=' + base); print('parts=' + json.dumps([','.join(map(str, fr[i::k] if mode == 'stills' else fr[i * len(fr) // k:(i + 1) * len(fr) // k])) for i in range(k)] if mode != 'none' else []))
           P

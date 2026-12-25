@@ -79,8 +79,9 @@ class Person:
     def hat(self, HW):
         k = self.hatk; bv, bf = ball_vf(40)
         if k in ('beanie', 'pompom'):
-            v, f = ball_vf(64); b = v * HEAD * 1.075; b = np.where(b[:, 2:] < .222, np.c_[b[:, :2], np.full(len(b), .222)], b); b[:, 2] = np.where(b[:, 2] > .222, .222 + (b[:, 2] - .222) * 2.05, b[:, 2]); an = np.arctan2(b[:, 1], b[:, 0]); b[:, :2] *= (1 + .022 * np.sin(an * 22))[:, None]; a = np.linspace(0, TAU, 210); r = HEAD * 1.03 * math.sqrt(1 - (.200 / HEAD[2]) ** 2); self.put('hat', 'hat', HW(b + [0, .012, 0]), f); v, f = tube_vf(np.stack([r[0] * 1.03 * np.cos(a), r[1] * 1.03 * np.sin(a) + .012, np.full(len(a), .243)], 1), .040 + .0055 * np.sin(a * 26), 14, False); self.put('roll', 'glove', HW(v), f)
-            if k == 'pompom': self.put('pom', 'hat', HW(bv * (1 + .10 * np.sin(bv[:, :1] * 19) * np.sin(bv[:, 1:2] * 17 + 1) * np.sin(bv[:, 2:] * 18))* .082 + [0, .01, .475]), bf)
+            v, f = ball_vf(64); b = v * HEAD * 1.075; low = b[:, 2] < .222; q = math.sqrt(1 - (.222 / HEAD[2] / 1.075) ** 2); m = np.linalg.norm(b[:, :2] / HEAD[:2] / 1.075, axis=1); b[low, :2] *= (np.minimum(m[low], q) / np.maximum(m[low], 1e-6))[:, None]; b[low, 2] = .222;      # below the brim the cap is a flat lid as wide as its own edge
+            b[:, 2] = np.where(b[:, 2] > .222, .222 + (b[:, 2] - .222) * 2.05, b[:, 2]); an = np.arctan2(b[:, 1], b[:, 0]); b[:, :2] *= (1 + .022 * np.sin(an * 22))[:, None]; a = np.linspace(0, TAU, 210); r = HEAD * 1.03 * math.sqrt(1 - (.200 / HEAD[2]) ** 2); self.put('hat', 'hat', HW(b + [0, .012, 0]), f); v, f = tube_vf(np.stack([r[0] * 1.03 * np.cos(a), r[1] * 1.03 * np.sin(a) + .012, np.full(len(a), .243)], 1), .040 + .0055 * np.sin(a * 26), 14, False); self.put('roll', 'glove', HW(v), f)
+            if k == 'pompom': self.put('pom', 'hat', HW(ball_vf(96)[0] * (1 + .07 * np.sin(ball_vf(96)[0] @ [23., 9, 4]) * np.sin(ball_vf(96)[0] @ [-7., 21, 6] + 1) + .05 * np.sin(ball_vf(96)[0] @ [5., -8, 26]))[:, None] * .085 + [0, .01, .475]), ball_vf(96)[1])
         elif k == 'cap':
             v, f = ball_vf(48); b = v * HEAD * 1.06; b[:, 2] = np.maximum(b[:, 2], .13); self.put('hat', 'hat', HW(b), f); v = bv * [.19, .17, .022] + [0, -.25, .150]; self.put('roll', 'hat', HW(v), bf)
         elif k == 'phones':

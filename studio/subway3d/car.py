@@ -30,7 +30,7 @@ def led(rows, on=None, W=75, H=21, k=8):
                 if on is None or n < on: a[y:y + 7, x:x + 5] = [[q == '1' for q in row] for row in FONT[c]]
                 x += 6
             x += 6; n += 1
-    yy, xx = np.mgrid[0:H * k, 0:W * k]; r = np.hypot((xx % k) - (k - 1) / 2, (yy % k) - (k - 1) / 2); dot = np.clip((k * .50 - r) * 1.2, 0, 1); return (np.kron(a, np.ones((k, k))) * dot + dot * .03)[..., None] * np.array([1., .58, .06]) + np.array([.004, .004, .006])
+    yy, xx = np.mgrid[0:H * k, 0:W * k]; r = np.hypot((xx % k) - (k - 1) / 2, (yy % k) - (k - 1) / 2); dot = np.clip((k * .50 - r) * 1.2, 0, 1); return (np.kron(a, np.ones((k, k))) * dot + dot * .03)[..., None] * np.array([1., .47, .02]) + np.array([.004, .004, .006])
 
 
 class Car:
@@ -81,7 +81,8 @@ class Car:
             for i in range(5): t, z, bg, ink = ads[(i + (sx < 0) * 2 + 3) % 5]; P('R' if sx > 0 else 'L', sheet('ad' + tag, .74, .25, G('ad%s' % t[0]) or picture('ad%s' % t[0], paper(t, [int(s * .82) for s in z], bg, ink, 640, 216), 0.), (sx * (HW_ - .012), 3.04 + i * .90, 2.03), -sx * math.pi / 2))
         self.sign = None
         if full:
-            self.led = picture('led' + tag, led(['NEXT STOP:', 'FRESH AIR']), 3.2, .3); self.sign = bpy.data.objects.new('sign', None); bpy.context.scene.collection.objects.link(self.sign); self.sign.parent = self.root
+            self.led = picture('led' + tag, led(['NEXT STOP:', 'FRESH AIR']), 2.0, 1.); b = self.led.node_tree.nodes['Principled BSDF']; b.inputs['Coat Weight'].default_value = 0; b.inputs['Specular IOR Level'].default_value = 0;      # a mat screen: a shine would wash the words out
+            self.sign = bpy.data.objects.new('sign', None); bpy.context.scene.collection.objects.link(self.sign); self.sign.parent = self.root
             for o in [box('ledbox', (1.62, .09, .52), m['rub'], (0, 0, 0), .03), sheet('ledface', 1.54, .431, self.led, (0, -.052, 0))] + [rod('ledrod', (x, 0, .2), (x, 0, .6), .015, m['steel']) for x in (-.6, .6)]: o.parent = self.sign; self.parts['S'].append(o)
         self.lights = []
         for y in (1.2, 3.4, 5.6, 7.8): l = bpy.data.lights.new('in' + tag, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = 1.5, 1.9; o = bpy.data.objects.new('in' + tag, l); bpy.context.scene.collection.objects.link(o); o.parent = self.root; o.location = (0, y, TOP - .06); o.visible_camera = False; self.lights.append(o)
@@ -102,7 +103,7 @@ class Car:
             for o in v: o.hide_render = True
         for o in self.lights: o.hide_render = True
 
-    def say(self, rows, on=None, at=(0, 4.6, 2.02), rz=0.): picture('led' + self.tag, led(rows, on), 3.2); self.sign.location = at; self.sign.rotation_euler = (0, 0, rz)
+    def say(self, rows, on=None, at=(0, 4.6, 2.02), rz=0.): picture('led' + self.tag, led(rows, on), 2.0); self.sign.location = at; self.sign.rotation_euler = (0, 0, rz)
 
 
 class Outside:
