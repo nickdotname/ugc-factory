@@ -110,6 +110,7 @@
  "bauhaus": "flat geometric motion graphics, with the few lines of code that draw them on screen",
  "blocks": "two blocks and a wall whose collisions count out the digits of pi",
  "doubling": "one side that looks obviously bigger against one that keeps doubling, and the doubling side ends up winning",
+ "seesound": "a guitar goes through a red box with a knob that sets how late a copy of it plays, and an oscilloscope draws both: flanger, chorus, slapback, echo, then thousands of copies: reverb. Our own code and Blender",
  "math3d": "one maths idea shown as a solid 3D object turning in the light",
  "spots": "one camera flight through a place while a song plays, heard from wherever the camera is",
  "surround": "the same song played on two speakers and then on up to twenty around your head; made for headphones",
