@@ -1,4 +1,5 @@
-"""The passengers: an egg of a head with big wet eyes on a quilted coat. Nobody real and nobody's portrait: skins are candy colours.
+"""The passengers: an egg of a head with big wet eyes on a quilted coat. Nobody real and nobody's portrait: skins are candy colours (never a
+human one), lips a darker shade of the same, so that nobody is a kind of person.
 Every part is worked out in the world for every picture, so a face can be pushed flat against a pane (`glass`)."""
 import math
 import numpy as np
@@ -14,7 +15,7 @@ def surf(x, z):
 
 
 class Person:
-    def __init__(self, name, skin='#ffa38c', coat='#2b5cff', hat='pompom', hatc='#ffc928', trousers='#23264a', boots='#5a2c1a', eye='#3a2415', size=1., quilts=5, stripe=None):
+    def __init__(self, name, skin='#ff9cc8', coat='#2b5cff', hat='pompom', hatc='#ffc928', trousers='#23264a', boots='#5a2c1a', eye='#3a2415', size=1., quilts=5, stripe=None):
         self.name, self.size, self.q, self.skin, self.hatk = name, size, quilts, lin(skin), hat; M = lambda k, c, **w: mat(name + k, c, **w)
         self.m = dict(face=M('face', skin, rough=.38, coat=.35), skin=M('skin', skin, rough=.38, coat=.35), coat=M('coat', coat, rough=.32, coat=.35, bump=.12, scale=35), hat=M('hat', hatc, rough=.75, coat=0, bump=.5, scale=120), leg=M('leg', trousers, rough=.7, coat=0), boot=M('boot', boots, rough=.3, coat=.6), glove=M('glove', hatc, rough=.7, coat=0, bump=.3, scale=140), white=M('white', '#fffdf6', rough=.08, coat=1), iris=M('iris', eye, rough=.1, coat=1), black=M('black', '#07060c', rough=.06, coat=1), spark=M('spark', '#ffffff', emit=2.5), brow=M('brow', '#3b1d2b', rough=.6, coat=0), lip=M('lip', '#c2374b', rough=.3, coat=.6), mouth=M('mouth', '#4a0d22', rough=.4), tongue=M('tongue', '#ff6f86', rough=.25, coat=.7), teeth=M('teeth', '#ffffff', rough=.15, coat=.8), sweat=M('sweat', '#9fe6ff', rough=.04, coat=1), collar=M('collar', hatc, rough=.7, coat=0, bump=.3, scale=140))
         t = self.m['face'].node_tree; g = t.nodes.new('ShaderNodeAttribute'); g.attribute_name = 'pale'; x = self.mix = t.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; t.links.new(g.outputs['Fac'], x.inputs[0]); t.links.new(x.outputs[2], t.nodes['Principled BSDF'].inputs['Base Color']); self.o = {}
@@ -52,7 +53,9 @@ class Person:
         v, f = ball_vf(64); b = v * HEAD; low = np.clip(-b[:, 2] / HEAD[2], 0, 1); b[:, 0] *= 1 + .06 * low - .10 * np.clip(b[:, 2] / HEAD[2], 0, 1) ** 2
         for x in (-1, 1): g = np.exp(-(((b - [x * .15, -.17, -.09]) / [.10, .13, .09]) ** 2).sum(1)); b = b + g[:, None] * np.array([x * .075, -.06, 0]) * p['puff'] + g[:, None] * np.array([x * .012, -.018, .008]) * max(0, p['smile'])
         if p['open'] > .02: jaw = np.clip((-b[:, 2] - .05) / .25, 0, 1) * (b[:, 1] < .1); b[:, 2] -= jaw * .07 * p['open']
-        self.put('head', 'skin', HW(b), f); base = np.array(self.skin) * (1 - p['green']) + np.array(lin('#86c53a')) * p['green']; tint(self.m['skin'], tuple(base)); self.mix.inputs[6].default_value = tuple(base); self.mix.inputs[7].default_value = tuple(base * .62 + np.array([1, .86, .74, 1]) * .38)
+        self.put('head', 'skin', HW(b), f); sick = [np.array(self.skin), np.array(lin('#f4e65a')), np.array(lin('#86c53a'))]; gr = p['green']; base = sick[0] * (1 - gr / .4) + sick[1] * gr / .4 if gr < .4 else sick[1] * (1 - (gr - .4) / .6) + sick[2] * (gr - .4) / .6      # by way of yellow: straight across would be brown
+        tint(self.m['skin'], tuple(base)); tint(self.m['lip'], tuple(base * [.50, .32, .40, 1]));      # lips are the skin's own colour, darker
+        self.mix.inputs[6].default_value = tuple(base); self.mix.inputs[7].default_value = tuple(base * .62 + np.array([1, .86, .74, 1]) * .38)
         for x in (-1, 1): self.put('ear' + 'lr'[x > 0], 'skin', HW(bv * [.045, .035, .070] + [x * .262, .01, -.01]), bf)
         self.put('nose', 'skin', HW(bv * [.062, .070, .052] * (1 + .10 * p['puff']) + [0, surf(0, -.035) - .030, -.035]), bf)
         for i, k in enumerate('lr'):

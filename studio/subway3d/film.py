@@ -22,7 +22,7 @@ class Film:
         for n, size in (('key', .9), ('rim', .7), ('fill', 1.4)): l = bpy.data.lights.new(n, 'AREA'); l.size = size; o = bpy.data.objects.new(n, l); s.collection.objects.link(o); o.visible_camera = False; self.lamps[n] = o
         self.B = car.Car(0, 'B'); self.A = None; self.out = car.Outside(); self.plat = None; P = people.Person
         self.hero = P('hero'); self.fish = people.Fish()
-        self.crowd = [P('c0', '#b8a2ff', '#1d1b26', 'bun', '#4b2a63', eye='#1c3a2a'), P('c1', '#8fd8c4', '#5b1f33', 'phones', '#ff4f6d'), P('c2', '#ffd08a', '#22242e', 'brim', '#c23a52', size=.93, eye='#22405a'), P('c3', '#9cc8ff', '#3c4a2c', 'cap', '#e8e2d0'), P('c4', '#ffb3c8', '#191a22', 'curl', '#a4472a', size=.97), P('c5', '#d8e07a', '#2b2f52', 'pompom', '#ff8a3c', size=.9), P('c6', '#c9b09a', '#17171d', 'phones', '#35c9ff', size=1.05), P('c7', '#f3a27a', '#403048', 'beanie', '#2fae7a', size=1.04)]
+        self.crowd = [P('c0', '#b8a2ff', '#1d1b26', 'bun', '#4b2a63', eye='#1c3a2a'), P('c1', '#8fd8c4', '#5b1f33', 'phones', '#ff4f6d'), P('c2', '#ffe45c', '#22242e', 'brim', '#c23a52', size=.93, eye='#22405a'), P('c3', '#9cc8ff', '#3c4a2c', 'cap', '#e8e2d0'), P('c4', '#8fe3ff', '#191a22', 'curl', '#a4472a', size=.97), P('c5', '#d8e07a', '#2b2f52', 'pompom', '#ff8a3c', size=.9), P('c6', '#aebbd6', '#17171d', 'phones', '#35c9ff', size=1.05), P('c7', '#ff9a4d', '#403048', 'beanie', '#2fae7a', size=1.04)]
         self.fog = K.obj('fog', K.mist('fog')); K.fill(self.fog.data, [(-1, 0, -1), (1, 0, -1), (1, 0, 1), (-1, 0, 1)], [[(0, 1, 2, 3)]]); self.fog.visible_shadow = False
 
     def look(self, at, to, fov, focus=None, f=.6, roll=0., up=None):
@@ -117,7 +117,7 @@ class Film:
     def s_lurch(self, t, u, b, r, mv):
         """Out. He runs at us with everything he has, and the train has other plans."""
         self.B.show('', lamps=1.0 - .3 * K.ease(t, STOP - .1, STOP), warm=.1, sway=.1 * math.sin(t * 2)); self.B.say(['NEXT STOP:', 'FRESH AIR'], None, *self.SIGN); self.out.show(mv * 9); ph = u / (BEAT / 2) * math.pi; s1, s2 = math.sin(ph), -math.sin(ph); go = min(1, u / (2 * BEAT)); wv = math.sin(ph * 2)
-        self.hero.draw(at=(-.20 - .14 * go, 4.6 - 1.35 * go, .06 * abs(s1)), rot=(.18, .06 * s1, .05), head=(-.10, .05 * s2, 0), lid=(1.35, 1.35), low=(-1.2, -1.2), gaze=(0, .05), pupil=.7, brow=(1.2, -1.2), smile=-.7, open=.8, wide=1.05, green=.25, sweat=t, lf=(-.12, -.30 * s1, .12 * max(0, math.cos(ph))), rf=(.12, -.30 * s2, .12 * max(0, -math.cos(ph))), lh=(-.45, -.15 + .1 * wv, 1.42 + .10 * wv), rh=(.45, -.15 - .1 * wv, 1.42 - .10 * wv))
+        self.hero.draw(at=(-.20 - .14 * go, 4.6 - 1.35 * go, .06 * abs(s1)), rot=(.18, .06 * s1, .05), head=(-.10, .05 * s2, 0), lid=(1.35, 1.35), low=(-1.2, -1.2), gaze=(0, .05), pupil=.7, brow=(1.2, -1.2), smile=-.7, open=.8, wide=1.05, sweat=t, lf=(-.12, -.30 * s1, .12 * max(0, math.cos(ph))), rf=(.12, -.30 * s2, .12 * max(0, -math.cos(ph))), lh=(-.45, -.15 + .1 * wv, 1.42 + .10 * wv), rh=(.45, -.15 - .1 * wv, 1.42 - .10 * wv))
         self.him2(t, turn=-.35, gaze=-.3); p, q, f = self.CAM; self.look((p[0] + r, p[1], p[2] + r), q, f, (-.2, 3.6, 1.3), 3.0); self.stage(t, 1.)
 
     def him2(self, t, **kw): m = min(1, max(0, (t - SCOOT) / .3)); self.fish.draw((1.15, 3.78 + .42 * K.ease(m, 0, 1), .455 + .07 * math.sin(math.pi * m)), **dict(dict(rz=-math.pi / 2 - .35, turn=-.35, gaze=-.55, t=t, mouth=.18, s=1.12), **kw))
@@ -130,7 +130,7 @@ class Film:
     CAM = ((-.22, .98, 1.18), (.44, 4.4, 1.38), 56)
     def s_held(self, t, u, b, r, mv):
         jolt = K.ring(u, 4.5, 17); self.B.show('', lamps=.62, warm=.25, sway=.45 * jolt); self.B.say(['BEING HELD', 'MOMENTARILY'], None, *self.SIGN); self.out.show(mv * 9); g = K.ease(u, .3, 2.6); pat = sum(math.sin(math.pi * min(1, max(0, (t - k) / .22))) for k in PATS)
-        yw = float(K.keys(u, (.95, 0), (1.15, .75), (1.95, .75), (2.12, 0))); self.two(t, rot=(.20 * jolt, 0, .12), head=(.05, .04 * jolt, yw), rh=(.075 + .17 * math.sin(yw), -.40 + .06 * yw, 1.185), green=.25 + .55 * g, puff=1.0 * K.ease(u, .15, .4) + .12 * math.sin(t * 23) * g, lid=[1.25 - .15 * g] * 2, low=[-1.1] * 2, gaze=(float(K.keys(u, (.75, 0), (.95, .95), (2.0, .95), (2.15, 0))), 0), pupil=.8, brow=(.8, -.9), smile=-.35, wide=.45, sweat=t)
+        yw = float(K.keys(u, (.95, 0), (1.15, .75), (1.95, .75), (2.12, 0))); self.two(t, rot=(.20 * jolt, 0, .12), head=(.05, .04 * jolt, yw), rh=(.075 + .17 * math.sin(yw), -.40 + .06 * yw, 1.185), green=.4 * K.ease(u, .15, .40) + .4 * g, puff=1.0 * K.ease(u, .15, .4) + .12 * math.sin(t * 23) * g, lid=[1.25 - .15 * g] * 2, low=[-1.1] * 2, gaze=(float(K.keys(u, (.75, 0), (.95, .95), (2.0, .95), (2.15, 0))), 0), pupil=.8, brow=(.8, -.9), smile=-.35, wide=.45, sweat=t)
         self.him2(t, blink=max(0, 1 - abs(u - 1.45) / .08), pat=pat)
         p, q, f = self.CAM; self.look((p[0], p[1] + .06 * u, p[2] + .02 * jolt), q, f, (-.2, 3.3, 1.3), 3.0, roll=.035 * jolt); self.stage(t, .85)
 
