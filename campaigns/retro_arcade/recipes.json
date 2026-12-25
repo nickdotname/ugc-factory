@@ -3201,6 +3201,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_claw_600104.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "claw",
+   "seed": 600104,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 17.8839,
+    "t1": 36.0599,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "red",
+    "land": 15.7763,
+    "what": "three coins. will it hold on?",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "red",
+    "line": "three coins. will it hold on?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
