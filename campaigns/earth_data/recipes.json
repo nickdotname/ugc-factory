@@ -7258,6 +7258,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_drain_725946.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "drain",
+   "seed": 725946,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "route": "pacific",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 2.064,
+    "t1": 29.63
+   },
+   "knobs": {
+    "route": "pacific",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
