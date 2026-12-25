@@ -1,0 +1,39 @@
+# Samples of the style factlyric (studio/factlyric_video.py). Runs only on pushes to factlyric-try; the commit message says what: "read" makes the
+# voice (ElevenLabs behind studio/eleven.py's guard), anything else draws the films. Results: branch factlyric-out. Nothing is posted.
+name: factlyric-try
+on:
+  push:
+    branches: [factlyric-try]
+permissions:
+  contents: write
+concurrency: factlyric-try
+jobs:
+  read:
+    if: startsWith(github.event.head_commit.message, 'read')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg); pip install -q numpy soundfile
+      - env: {ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}"}
+        run: python3 studio/factlyric_read.py --out out/reads
+      - env: {T: "${{ github.token }}"}
+        run: bash studio/factlyric/publish.sh
+  film:
+    if: ${{ !startsWith(github.event.head_commit.message, 'read') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy: {fail-fast: false, max-parallel: 2, matrix: {script: [mites, tears]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+      - run: |
+          mkdir -p out; song=$(python3 -c "import sys; sys.path.insert(0,'studio'); from factlyric.scripts import S; print(S['${{ matrix.script }}']['song'])")
+          CQ_CRF=17 CQ_KNOBS='{"script":"${{ matrix.script }}"}' python3 studio/factlyric_video.py studio/songs/$song 1 out/${{ matrix.script }}.mp4 2>&1 | tee out/${{ matrix.script }}.log
+      - if: always()
+        env: {T: "${{ github.token }}"}
+        run: bash studio/factlyric/publish.sh
