@@ -10267,6 +10267,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_triptake_468789.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "triptake",
+   "seed": 468789,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "t0": 75.3342,
+    "t1": 99.3322,
+    "route": [
+     "classroom",
+     "bedroom",
+     "home",
+     "dinner",
+     "funeral",
+     "street"
+    ],
+    "stunts": [
+     "push",
+     "roll",
+     "loop",
+     "orbit",
+     "whip"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "classroom",
+    "pace": "six",
+    "duo": "santa",
+    "message": "Anyone in here? / the model says yes",
+    "wallpaper": "sky",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
