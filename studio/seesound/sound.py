@@ -106,8 +106,13 @@ def build(slug_dir):
     for e, v in zip(edges[1:-1], lv[1:]): q = S(e - .06, .12); gain = gain * (1 - q) + v * q
     mix = raw * 10 ** (gain / 20)[:, None]
     m, _ = sf.read(os.path.join(slug_dir, 'master.ogg') if not os.environ.get('CQ_MASTER') else os.environ['CQ_MASTER'], always_2d=True); m = m[:n] * S(T_BAND - .006, .005)[:, None]
-    out = mix * (1 - S(T_BAND - .02, .018))[:, None]; pk = np.abs(out).max(); band = m; end = (1 - S(T_END - .010, .009))[:, None]
+    out = mix * (1 - S(T_BAND - .02, .018))[:, None]; pk = np.abs(out).max(); out *= min(1, .84 / pk); band = m; end = (1 - S(T_END - .010, .009))[:, None]
     return dict(dry=g, wet=W, gain=10 ** (gain / 20), mix=(out + band) * end, band=band, t=t, peak=pk)
+
+
+def mark(s):
+    """The guitar's loudness in 64 steps: which recording this is. The pictures carry it, so they are never put under another one."""
+    return [round(float(np.sqrt(np.mean(q ** 2))), 4) for q in np.array_split(s['dry'], 64)]
 
 
 if __name__ == '__main__':

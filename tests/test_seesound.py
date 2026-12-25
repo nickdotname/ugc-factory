@@ -40,7 +40,11 @@ def test_the_copies_are_counted_right():
 
 def test_the_end_is_the_record_untouched(snd):
     m, _ = sf.read(os.path.join(SONG, 'master.ogg'), always_2d=True); a, b = int((S.T_BAND + .01) * S.SR), int((S.T_END - .02) * S.SR); assert np.abs(snd['mix'][a:b] - m[a:b]).max() < 1e-9 and S.T_END - S.T_BAND > 5
-    assert np.abs(snd['mix']).max() < .98
+    assert np.abs(snd['mix']).max() < .98 and np.abs(snd['mix'][:a]).max() < .85
+
+
+def test_pictures_of_another_guitar_are_refused(snd):
+    other = dict(dry=np.roll(snd['dry'], S.SR)); assert not np.allclose(S.mark(snd), S.mark(other), atol=2e-3)
 
 
 def test_words_stay_long_enough_and_it_is_paused():

@@ -77,7 +77,9 @@ def main():
             for j in [j for j, q in enumerate(ids) if q == i]: im.paste(Image.fromarray((np.clip(K.on(p, i / FPS), 0, 1) * 255).astype('u1')).resize((270, 480), Image.LANCZOS), (j % c * 270, j // c * 480))
         im.save(out, quality=90); return
     import soundfile as sf
-    s = S.build(song); wav = os.path.join(tempfile.mkdtemp(prefix='seesound-'), 'mix.wav'); sf.write(wav, s['mix'], S.SR, subtype='PCM_24')
+    s = S.build(song); j = json.load(open(os.environ.get('CQ_SCOPE', os.path.join(HERE, 'seesound', 'data', 'film.json'))))
+    if not np.allclose(j.get('mark', [0]), S.mark(s), atol=2e-3): sys.exit('the scope was drawn from another guitar than this one: set CQ_GUITAR for scope.py and for this alike')
+    wav = os.path.join(tempfile.mkdtemp(prefix='seesound-'), 'mix.wav'); sf.write(wav, s['mix'], S.SR, subtype='PCM_24')
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wav, '-vf', 'noise=alls=3:allf=t,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-maxrate', '18M', '-bufsize', '36M', '-c:a', 'aac', '-b:a', '320k', '-movflags', '+faststart', out], stdin=subprocess.PIPE); n = 0
     for i, q in grab(film): p.stdin.write((np.clip(K.on(q, i / FPS), 0, 1) * 255 + .5).astype('u1').tobytes()); n += 1
     p.stdin.close(); p.wait(); assert n == N, '%d pictures, not %d' % (n, N)
