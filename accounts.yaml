@@ -461,7 +461,7 @@ accounts:
 
   # @rubberhose.radio: 1930 cartoons cut on the beat (studio/toon_video.py; footage theme toons). Its own token (IG_TOKEN_7, from connect.closequarters.vip; never expires).
   - name: toon_ig
-    handle: "math.explainer"
+    handle: "how.does.that"
     trial_lane: true           # 2026-12-19 Dylan: "all the accounts that can" post trial reels; a refused trial posts as a normal reel
     network: instagram
     provider: instagram

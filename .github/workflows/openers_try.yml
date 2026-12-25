@@ -1,4 +1,5 @@
 # Draws the cold openers' clips (studio/openers3d) in Blender and leaves them on the openers-out branch, one folder each.
+# With [film] in the pushed commit's message it renders whole `gags` films instead, the nightly's way with the knob switched on, into films/.
 # Runs on pushes to the openers-try branch only; nothing here posts or touches the library.
 name: openers-try
 on:
@@ -8,13 +9,14 @@ permissions:
   contents: write
 jobs:
   draw:
+    if: ${{ !contains(github.event.head_commit.message, '[film]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 170
     strategy:
       fail-fast: false
       max-parallel: 2
       matrix:
-        name: [dominoes]
+        name: [glass, phone, balloon, dominoes]
     env: {SIZE: '66', SPP: '18'}
     steps:
       - uses: actions/checkout@v4
@@ -37,5 +39,41 @@ jobs:
           for i in 1 2 3 4 5 6; do
             rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch openers-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
             cp -r out/. "$RUNNER_TEMP/o/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "opener ${{ matrix.name }}" && git push -q origin openers-out) && break
+            sleep $((i * 5))
+          done
+  film:
+    if: ${{ contains(github.event.head_commit.message, '[film]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {song: myth-of-sisyphus, verse: glass}
+          - {song: evil-close-quarters, verse: manuscript}
+    env:
+      CQ_GAG_VERSE: ${{ matrix.verse }}
+      CQ_DICE: '{"opener": {"none": 0, "glass": 1, "phone": 1, "balloon": 1, "dominoes": 0}}'
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip, cache-dependency-path: studio/requirements.txt}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: film
+        run: |
+          mkdir -p out/films; s=$(date +%s)
+          python studio/gags_video.py studio/songs/${{ matrix.song }} 4242 out/films/${{ matrix.verse }}.mp4 2>&1 | tail -20 | tee out/films/${{ matrix.verse }}.txt
+          echo "$(( $(date +%s) - s )) seconds in all" | tee -a out/films/${{ matrix.verse }}.txt
+          test -s out/films/${{ matrix.verse }}.mp4
+      - name: publish to the openers-out branch
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch openers-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            cp -r out/. "$RUNNER_TEMP/o/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "film ${{ matrix.verse }}" && git push -q origin openers-out) && break
             sleep $((i * 5))
           done
