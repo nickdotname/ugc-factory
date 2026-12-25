@@ -1,0 +1,16 @@
+Time: 00:27.42 (Saving: 00:00.01)
+Time: 00:19.68 (Saving: 00:00.01)
+Time: 00:14.45 (Saving: 00:00.02)
+Time: 00:18.20 (Saving: 00:00.01)
+Time: 00:18.16 (Saving: 00:00.01)
+Time: 00:18.13 (Saving: 00:00.01)
+Time: 00:18.49 (Saving: 00:00.01)
+Time: 00:18.20 (Saving: 00:00.01)
+Time: 00:18.14 (Saving: 00:00.01)
+Time: 00:18.26 (Saving: 00:00.01)
+Time: 00:19.18 (Saving: 00:00.01)
+Time: 00:23.19 (Saving: 00:00.01)
+Time: 00:19.65 (Saving: 00:00.01)
+Time: 00:00.56 (Saving: 00:00.01)
+night80 motel 540x960 12 lights 252 s
+exit 0 4 cpus
