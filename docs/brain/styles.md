@@ -1155,6 +1155,14 @@ How it works:
 - `--sound` makes only the sound; `CQ_SPOTS_WORK=dir` keeps the light for the next try; `CQ_QUICK=1` is the rough light and sound; `CQ_SUB=1` one sample a pixel; `CQ_PARTS=x.npz` keeps music, people and near sounds apart for measuring.
 - A new place: `<place>.js`, an entry in `scenes.PLACES`, one joke that only shows the second time round.
 
+## heard (sonic.dancer; built 2026-12-25, target paused until Dylan has seen the samples)
+`studio/heard_video.py` + `studio/heard/`. Dylan: simple and direct, anyone gets it in a second; explanations go to @how.does.that. Two to five plain words at a time, no narrator, Blender (Cycles).
+- **places** (Talk from 67.74 s, ten bars, 19.7 s): a bathroom with a man asleep in the bath > the line for it > the kitchen > the front row, one walk. The song's own break falls in the kitchen and its drop on the living-room doorway. The man in the bath crowd-surfs past at the end. `places.py` is the flat, the guests and the camera; `people.py` the toy people (eyes that follow the lens); `kit.py` materials, tubes, lights.
+- **Its sound** (`places_sound.py`): studio/spots' ray tracer through the flat's walls and the opening door, then pushed further than life: bathroom only the thump, hall a boxy echo, kitchen the words without the bass; from the doorway on the master itself (one gain).
+- **circle** (Hair of the Dog from 29.72 s, twelve bars, 20.3 s): a bar is one turn of a table with sixteen pegs. Kick 1-2, snare 3-4, all drums 5, the record from bar 6. The triangle's third corner moves because the song's third kick does; every bar leaves its own triangle in a turning tower, which folds back to frame 0.
+- **Its hits** are measured in separated drums (`sound.py`, htdemucs_ft, then a drum separator) and kept in `circle_hits.json`. song.json's bar line is half a bar and an eighth out for this song: the snares showed it. The parts never leave the runner; only the mix does. Talk's bar line is a beat out as well.
+- **Drawing**: push to `heard-try` (`stills places 0,60 60 16`, `film circle 64 18 x2`, `patch ...`, `sound SLUG T0 T1`); results on `heard-out`; then `heard_video.py SONG 1 out.mp4 --raw places-raw.mp4 --sound places.wav`. About 40 s a frame.
+
 ## places (sonic.dancer, live 2026-12-22)
 `studio/places_video.py`. After a reel Dylan sent (@vrtonung, one song through five headphones, 19K likes): the song never stops and every two bars you hear it from somewhere else: a phone's speaker, the car outside, next door at 2 am, the club bathroom, someone else's earbuds, under water, and last the studio (the pay-off, loudest). Places instead of brands. The line on screen is the filter's own response; the sound is an equaliser, a decaying-noise room, width and drive, and the frame says "simulated". Every place keeps 250-900 Hz so it is heard on a phone. Knobs: `order` (subject), `ask` (last line).
 
