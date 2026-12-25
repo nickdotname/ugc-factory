@@ -2847,6 +2847,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-25T09:35:54.560356Z",
+      "item_id": "ade67937-91d9-4e73-aa96-321f2cb8805f",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "🎧 Evil Close Quarters – @close__quarters #girlhumor #thoughts #relatable",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.35,
+        "anchor_y": 0.572,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-1d47296e-42da-4f84-9dbb-8f378ba67504",
+      "post_ids": {
+        "her_ig": "igo-1d47296e-42da-4f84-9dbb-8f378ba67504"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e667f8ba6384cd25e4f8679ba1e82729a4729428f9c8d7decedf71c6e8ac8874",
+      "timestamp": "2026-12-25T11:57:57.799999Z",
+      "item_id": "cd2b78d1-c6bd-42d4-8e74-83fb12b07a15",
+      "hook": "hook_06.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "or anyone\n🎧 Passage (Waiting) – @close__quarters #girlhumor #thoughts #relatable",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.679,
+        "anchor_y": 0.642,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-ebbf96d4-3243-47e6-ada7-e2b973e06934",
+      "post_ids": {
+        "her_ig": "igo-ebbf96d4-3243-47e6-ada7-e2b973e06934"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

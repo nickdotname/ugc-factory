@@ -5613,6 +5613,231 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "full_ride",
+   "file": "full-ride_s03_bauhaus_106820.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "bauhaus",
+   "seed": 106820,
+   "window": [
+    56.17,
+    62.29
+   ],
+   "plan": {
+    "look": "blocks",
+    "palette": "neon",
+    "chars": 140,
+    "lines": 5,
+    "beats": [
+     0.845,
+     16.806
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "blocks",
+    "palette": "neon",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.55,
+    "drums": 0.71,
+    "bass": 0.9,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_bauhaus_537698.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "bauhaus",
+   "seed": 537698,
+   "window": [
+    82.55,
+    97.36
+   ],
+   "plan": {
+    "look": "symbols",
+    "palette": "neon",
+    "chars": 135,
+    "lines": 4,
+    "beats": [
+     0.257,
+     40.127
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "symbols",
+    "palette": "neon",
+    "credit": "end",
+    "songcard": "off",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.72,
+    "bass": 0.67,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "full_ride",
+   "file": "full-ride_s02_tinycode_735868.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 735868,
+   "window": [
+    31.47,
+    39.11
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "tiles",
+    "palette": "ice",
+    "glow": "0.6",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s02_tinycode_513154.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 513154,
+   "window": [
+    27.33,
+    36.06
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "metaballs",
+    "palette": "ice",
+    "glow": "0.6",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "yellow dark",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_tinycode_952846.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "tinycode",
+   "seed": 952846,
+   "window": [
+    164.75,
+    171.77
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "flow",
+    "palette": "sunset",
+    "glow": "0.6",
+    "trail": "0.8",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.76,
+    "bass": 0.23,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_tinycode_338103.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "tinycode",
+   "seed": 338103,
+   "window": [
+    135.61,
+    144.18
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "sort",
+    "palette": "neon",
+    "glow": "0.6",
+    "trail": "0.8",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.6,
+    "bass": 0.77,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -5865,16 +6090,16 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": 22
+   "tinycode": 38
   },
   "subjects": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": 22
+   "tinycode": 38
   },
   "extra": [
    "bauhaus",

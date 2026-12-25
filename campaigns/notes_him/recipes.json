@@ -242,7 +242,47 @@
     "m237",
     "m238",
     "m239",
-    "m240"
+    "m240",
+    "m241",
+    "m242",
+    "m243",
+    "m244",
+    "m245",
+    "m246",
+    "m247",
+    "m248",
+    "m249",
+    "m250",
+    "m251",
+    "m252",
+    "m253",
+    "m254",
+    "m255",
+    "m256",
+    "m257",
+    "m258",
+    "m259",
+    "m260",
+    "m261",
+    "m262",
+    "m263",
+    "m264",
+    "m265",
+    "m266",
+    "m267",
+    "m268",
+    "m269",
+    "m270",
+    "m271",
+    "m272",
+    "m273",
+    "m274",
+    "m275",
+    "m276",
+    "m277",
+    "m278",
+    "m279",
+    "m280"
    ],
    "look": [
     "citrus",
@@ -253,7 +293,8 @@
     "asphalt",
     "lagoon",
     "cobalt",
-    "reef"
+    "reef",
+    "sunup"
    ],
    "ink": [
     "black",
@@ -262,7 +303,8 @@
    "face": [
     "round",
     "strong",
-    "tall"
+    "tall",
+    "plain"
    ],
    "kind": [
     "song",
@@ -293,6 +335,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_him": {
@@ -3200,134 +3245,127 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_notes_him_744886.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "notes_him",
+   "seed": 744886,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "its 9",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m246",
+    "kind": "friend",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_notes_him_134614.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "notes_him",
+   "seed": 134614,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "caption": "we just drove around",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m252",
+    "kind": "self",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
   "notes_him": {
    "line": [
-    "m117",
-    "m118",
-    "m119",
-    "m120",
-    "m121",
-    "m122",
-    "m123",
-    "m124",
-    "m125",
-    "m126",
-    "m127",
-    "m128",
-    "m129",
-    "m130",
-    "m131",
-    "m132",
-    "m133",
-    "m134",
-    "m135",
-    "m136",
-    "m137",
-    "m138",
-    "m139",
-    "m140",
-    "m141",
-    "m142",
-    "m143",
-    "m144",
-    "m145",
-    "m146",
-    "m147",
-    "m148",
-    "m149",
-    "m150",
-    "m151",
-    "m152",
-    "m153",
-    "m154",
-    "m155",
-    "m156",
-    "m157",
-    "m158",
-    "m159",
-    "m160",
-    "m162",
-    "m163",
-    "m164",
-    "m165",
-    "m166",
-    "m167",
-    "m168",
-    "m169",
-    "m170",
-    "m171",
-    "m172",
-    "m173",
-    "m174",
-    "m175",
-    "m176",
-    "m177",
-    "m178",
-    "m179",
-    "m180",
-    "m181",
-    "m182",
-    "m183",
-    "m184",
-    "m185",
-    "m186",
-    "m187",
-    "m188",
-    "m189",
-    "m190",
-    "m191",
-    "m192",
-    "m193",
-    "m194",
-    "m195",
-    "m196",
-    "m197",
-    "m198",
-    "m199",
-    "m200",
-    "m201",
-    "m202",
-    "m203",
-    "m204",
-    "m205",
-    "m206",
-    "m207",
-    "m208",
-    "m209",
-    "m210",
-    "m211",
-    "m212",
-    "m213",
-    "m214",
-    "m215",
-    "m216",
-    "m217",
-    "m218",
-    "m219",
-    "m220",
-    "m221",
-    "m222",
-    "m223",
-    "m224",
-    "m225",
-    "m226",
-    "m227",
-    "m228",
-    "m229",
-    "m230",
-    "m231",
-    "m232",
-    "m233",
-    "m234",
-    "m235",
-    "m236",
-    "m237",
-    "m238",
-    "m239",
-    "m240"
+    "m241",
+    "m242",
+    "m243",
+    "m244",
+    "m245",
+    "m246",
+    "m247",
+    "m248",
+    "m249",
+    "m250",
+    "m251",
+    "m252",
+    "m253",
+    "m254",
+    "m255",
+    "m256",
+    "m257",
+    "m258",
+    "m259",
+    "m260",
+    "m261",
+    "m262",
+    "m263",
+    "m264",
+    "m265",
+    "m266",
+    "m267",
+    "m268",
+    "m269",
+    "m270",
+    "m271",
+    "m272",
+    "m273",
+    "m274",
+    "m275",
+    "m276",
+    "m277",
+    "m278",
+    "m279",
+    "m280"
    ],
    "kind": [
     "song",
@@ -3337,19 +3375,14 @@
     "two-beat"
    ],
    "look": [
-    "cobalt",
-    "lagoon",
-    "meadow",
-    "reef"
+    "sunup"
    ],
    "ink": [
     "black",
     "white"
    ],
    "face": [
-    "round",
-    "strong",
-    "tall"
+    "plain"
    ],
    "reveal": [
     "beat",
@@ -3373,6 +3406,9 @@
    "duo": [
     "sticker",
     "none"
+   ],
+   "tone": [
+    "own"
    ]
   },
   "punch_him": {
@@ -3483,28 +3519,23 @@
  "odds": {
   "notes_him": {
    "look": {
-    "cobalt": 2.0,
-    "lagoon": 2.0,
-    "meadow": 2.0,
-    "reef": 2.0
+    "sunup": 1.0
    },
    "ink": {
-    "black": 1.0,
-    "white": 3.0
+    "black": 2.0,
+    "white": 1.0
    },
    "face": {
-    "round": 1.0,
-    "strong": 3.0,
-    "tall": 2.0
+    "plain": 1.0
    },
    "reveal": {
     "beat": 3.0,
     "none": 1.0
    },
    "set": {
-    "card": 2.0,
+    "card": 1.0,
     "poster": 0.0,
-    "block": 1.0
+    "block": 0.0
    },
    "paper": {
     "white": 3.0,
@@ -3564,9 +3595,9 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
-   "notes_him": 2,
+   "notes_him": null,
    "punch_him": null,
    "sign_him": null,
    "unsent_him": null,
@@ -3580,10 +3611,7 @@
    "edit_him": 4
   },
   "extra": [
-   "edit_him",
-   "notes_him",
-   "sign_him",
-   "unsent_him"
+   "notes_him"
   ],
   "winners": []
  }

@@ -513,6 +513,7 @@ targets:
   - campaign: pixel_tests     # studio/follow_video.py (2026-12-24, after a reel Dylan sent): who swallowed the disco ball? Twelve clay creatures
     style: follow              # change formation on the beat. Paused until Dylan has seen the sample; when live it takes one of the page's
     paused: false            # live 2026-12-24: Dylan saw the sample ("These are all great!")
+    per_night: 1             # was missing: the night of 2026-12-25 crashed here (KeyError) and follow had never been made
     join: 24
   - campaign: pixel_tests     # studio/timing_video.py: three sound-led tests after the kick game (keep the beat, who stops playing, pause on the snare).
     style: timing              # Paused until Dylan has seen the samples; when live, two of tests8's four slots; stays 7.

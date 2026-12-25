@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Talk \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "you can argue with it. it won't change\n\ud83c\udfa7 Talk \u2013 @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+  "channel_id": "17841449601538478",
+  "cover_at_ms": 2500,
+  "created_at": "2026-12-25T09:07:26.369923+00:00",
+  "first_comment": "song: Talk by @close__quarters, off the album EDUCATION",
+  "id": "igo-7cb04ca3-c180-4d4b-b935-924fe841c491",
+  "scheduled_for": "2026-12-26T13:33:20-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-23/3d39c592-80d7-43cd-a91e-02d63232e2f1.mp4",
+  "video_volume": null
+}

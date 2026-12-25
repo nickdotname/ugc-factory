@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Suspended \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "short code, long stare\ncreative coding \u00b7 generative art \u00b7 python \u00b7 numpy\n\ud83c\udfa7 Suspended \u2013 @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 3500,
+  "created_at": "2026-12-25T09:19:48.958013+00:00",
+  "first_comment": "this one is set to Suspended by @close__quarters, off EDUCATION",
+  "id": "igo-bc99b885-23ae-47fb-b2c7-c6ef235f17cd",
+  "scheduled_for": "2026-12-26T19:31:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-24/96b696a9-8797-4b01-b5be-72f61c0fc069.mp4",
+  "video_volume": null
+}

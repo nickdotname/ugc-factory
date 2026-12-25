@@ -3878,6 +3878,130 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s03_sides_431831.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "sides",
+   "seed": 431831,
+   "window": [
+    73.93,
+    84.84
+   ],
+   "plan": {
+    "caption": "Prologue: Before: pick a side.",
+    "window": [
+     86.73,
+     115.1
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      65
+     ],
+     [
+      "left",
+      65,
+      196
+     ],
+     [
+      "right",
+      196,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      458
+     ],
+     [
+      "swap1",
+      458,
+      524
+     ],
+     [
+      "count",
+      524,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "drums": 2.0,
+     "bass": 1.1
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "rooftop",
+    "palette": "amber",
+    "egg": "left",
+    "script": "go",
+    "game": "parts",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.61,
+    "drums": 0.63,
+    "bass": 0.72,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_skit_471401.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "skit",
+   "seed": 471401,
+   "window": [
+    101.437,
+    111.51
+   ],
+   "plan": {
+    "t0": 101.437,
+    "t1": 111.51,
+    "hit": 106.597,
+    "moment": "notta-problem.1",
+    "line": "and now I'm just mourning something that I've never even had.",
+    "explicit": true,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "notta-problem.1",
+    "script": "notta-problem.1#1",
+    "room": "pink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4189,10 +4313,9 @@
     "sprouts"
    ],
    "palette": [
-    "candy",
-    "ember",
-    "royal",
-    "siren"
+    "amber",
+    "lime",
+    "neon"
    ],
    "egg": [
     "right",
@@ -4226,7 +4349,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": null,
    "skit": null,

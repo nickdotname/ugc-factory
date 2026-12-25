@@ -67,7 +67,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-5bf950b8-6630-498f-a92f-018a7dff8ff2": {
       "post_id": "igo-5bf950b8-6630-498f-a92f-018a7dff8ff2",
@@ -77,13 +77,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 178.0,
+          "value": 179.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 157.0,
+          "value": 158.0,
           "unit": "count"
         },
         {
@@ -113,19 +113,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.277,
+          "value": 3.279,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 8.631450000000001,
+          "value": 8.689483333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 65.0,
+          "value": 64.6,
           "unit": "count"
         },
         {
@@ -136,7 +136,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-269080de-3fcb-41fe-990e-8057e046f951": {
       "post_id": "igo-269080de-3fcb-41fe-990e-8057e046f951",
@@ -146,13 +146,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 16.0,
+          "value": 17.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 14.0,
+          "value": 15.0,
           "unit": "count"
         },
         {
@@ -182,19 +182,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.496,
+          "value": 5.5360000000000005,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1.2825833333333334,
+          "value": 1.38415,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 71.4,
+          "value": 66.7,
           "unit": "count"
         },
         {
@@ -205,7 +205,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-5bf6dadb-f4e3-462b-855c-d9bde1543892": {
       "post_id": "igo-5bf6dadb-f4e3-462b-855c-d9bde1543892",
@@ -274,7 +274,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-c084e4fc-43a0-4d2b-8c8c-24167b3cc3e1": {
       "post_id": "igo-c084e4fc-43a0-4d2b-8c8c-24167b3cc3e1",
@@ -343,7 +343,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-b98f1e9d-a14e-46b5-aa85-d190b26d95ea": {
       "post_id": "igo-b98f1e9d-a14e-46b5-aa85-d190b26d95ea",
@@ -353,13 +353,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 12.0,
+          "value": 13.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 10.0,
+          "value": 11.0,
           "unit": "count"
         },
         {
@@ -389,19 +389,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.846,
+          "value": 4.853,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 0.8886000000000001,
+          "value": 0.9706166666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 63.6,
+          "value": 58.3,
           "unit": "count"
         },
         {
@@ -412,7 +412,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-19f86428-453e-44dc-9ab1-d143a6615f9c": {
       "post_id": "igo-19f86428-453e-44dc-9ab1-d143a6615f9c",
@@ -481,7 +481,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-78a9205c-f7d0-4a0e-a5dd-415ff5be8a8e": {
       "post_id": "igo-78a9205c-f7d0-4a0e-a5dd-415ff5be8a8e",
@@ -550,7 +550,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-9e83a972-a719-4764-ab3d-2f6f0758943b": {
       "post_id": "igo-9e83a972-a719-4764-ab3d-2f6f0758943b",
@@ -560,13 +560,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 13.0,
+          "value": 15.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 11.0,
+          "value": 12.0,
           "unit": "count"
         },
         {
@@ -596,19 +596,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 1.778,
+          "value": 2.23,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 0.3261,
+          "value": 0.44615000000000005,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 81.8,
+          "value": 75.0,
           "unit": "count"
         },
         {
@@ -619,7 +619,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-581b4499-5928-4401-a6a5-9f8284b9fd43": {
       "post_id": "igo-581b4499-5928-4401-a6a5-9f8284b9fd43",
@@ -688,7 +688,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-5b9ab952-e7cd-4426-90ba-563bcd22aa04": {
       "post_id": "igo-5b9ab952-e7cd-4426-90ba-563bcd22aa04",
@@ -757,7 +757,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-650fa4ab-27b2-4c49-88cf-8102b3b1dab2": {
       "post_id": "igo-650fa4ab-27b2-4c49-88cf-8102b3b1dab2",
@@ -826,7 +826,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-549e690f-0d13-4cae-b948-af967dc9e67c": {
       "post_id": "igo-549e690f-0d13-4cae-b948-af967dc9e67c",
@@ -895,7 +895,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-dc1ddb23-211b-4aaf-ab91-b4296cca9cdc": {
       "post_id": "igo-dc1ddb23-211b-4aaf-ab91-b4296cca9cdc",
@@ -964,7 +964,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-4f1301fe-e8f3-4a98-8843-3c04ea0ab005": {
       "post_id": "igo-4f1301fe-e8f3-4a98-8843-3c04ea0ab005",
@@ -1033,7 +1033,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-4f777bcf-cf89-4254-9714-7d71f3a79d56": {
       "post_id": "igo-4f777bcf-cf89-4254-9714-7d71f3a79d56",
@@ -1102,7 +1102,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-6fdc4d36-8fee-4bff-adb3-b0510c63a282": {
       "post_id": "igo-6fdc4d36-8fee-4bff-adb3-b0510c63a282",
@@ -1171,7 +1171,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-f4bfb16a-4402-4977-9266-0d1207b6a8fb": {
       "post_id": "igo-f4bfb16a-4402-4977-9266-0d1207b6a8fb",
@@ -1240,7 +1240,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-51768a3f-0a9f-4f53-b71a-93694db8af65": {
       "post_id": "igo-51768a3f-0a9f-4f53-b71a-93694db8af65",
@@ -1309,7 +1309,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-36cae1e9-1150-46c9-9617-d2bf099b9dbc": {
       "post_id": "igo-36cae1e9-1150-46c9-9617-d2bf099b9dbc",
@@ -1378,7 +1378,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-628f9a22-50fb-43f2-bf46-f4750fbef68f": {
       "post_id": "igo-628f9a22-50fb-43f2-bf46-f4750fbef68f",
@@ -1447,7 +1447,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-e6e1e8c4-ab1f-40be-9352-938a1b1d79cd": {
       "post_id": "igo-e6e1e8c4-ab1f-40be-9352-938a1b1d79cd",
@@ -1516,7 +1516,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-5740bb0a-6e49-4b6a-8ad7-aa2ffdf64eec": {
       "post_id": "igo-5740bb0a-6e49-4b6a-8ad7-aa2ffdf64eec",
@@ -1585,7 +1585,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-600e9459-64d7-4888-9a62-758806b3c15d": {
       "post_id": "igo-600e9459-64d7-4888-9a62-758806b3c15d",
@@ -1654,7 +1654,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-eac25d68-3604-4db9-8522-22df0341e71d": {
       "post_id": "igo-eac25d68-3604-4db9-8522-22df0341e71d",
@@ -1723,7 +1723,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-04135e3a-f5d9-4d14-8e6d-e1250f5cc298": {
       "post_id": "igo-04135e3a-f5d9-4d14-8e6d-e1250f5cc298",
@@ -1792,7 +1792,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-bd6cbf5d-91bb-4936-a4a3-aee0fb58ab52": {
       "post_id": "igo-bd6cbf5d-91bb-4936-a4a3-aee0fb58ab52",
@@ -1861,7 +1861,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-71b6b105-3ea5-48b9-9a69-1e7e4b2ded6d": {
       "post_id": "igo-71b6b105-3ea5-48b9-9a69-1e7e4b2ded6d",
@@ -1930,7 +1930,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-c2c564ef-606c-4723-928f-e70cfc18e9d6": {
       "post_id": "igo-c2c564ef-606c-4723-928f-e70cfc18e9d6",
@@ -1999,7 +1999,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-35ac8c9d-0bc7-4c16-ac6e-53eec7634268": {
       "post_id": "igo-35ac8c9d-0bc7-4c16-ac6e-53eec7634268",
@@ -2068,7 +2068,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-657c0a25-c9e0-400e-8416-2264311b1c58": {
       "post_id": "igo-657c0a25-c9e0-400e-8416-2264311b1c58",
@@ -2137,7 +2137,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-a855180d-a7f0-446c-8a14-9b28e7bae040": {
       "post_id": "igo-a855180d-a7f0-446c-8a14-9b28e7bae040",
@@ -2206,7 +2206,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-d8de9629-e20b-4303-aaa0-95d12b544c27": {
       "post_id": "igo-d8de9629-e20b-4303-aaa0-95d12b544c27",
@@ -2275,7 +2275,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-3107eedf-e296-4d8c-bee2-79da53e43913": {
       "post_id": "igo-3107eedf-e296-4d8c-bee2-79da53e43913",
@@ -2344,7 +2344,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-8ec54279-5e2a-4cd3-9285-21ab71a51410": {
       "post_id": "igo-8ec54279-5e2a-4cd3-9285-21ab71a51410",
@@ -2413,7 +2413,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-a95735fc-c8d7-4151-9b4b-2df2f5cc9ce3": {
       "post_id": "igo-a95735fc-c8d7-4151-9b4b-2df2f5cc9ce3",
@@ -2482,7 +2482,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-102b98e6-30c6-4545-bc3a-7343e27bbb85": {
       "post_id": "igo-102b98e6-30c6-4545-bc3a-7343e27bbb85",
@@ -2551,7 +2551,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-dfa0bdc0-c0b1-4119-82f4-a377f5c08fff": {
       "post_id": "igo-dfa0bdc0-c0b1-4119-82f4-a377f5c08fff",
@@ -2620,7 +2620,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-dc650fda-da42-4d63-a766-5bcd35c81fb5": {
       "post_id": "igo-dc650fda-da42-4d63-a766-5bcd35c81fb5",
@@ -2630,13 +2630,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 121.0,
+          "value": 122.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 111.0,
+          "value": 112.0,
           "unit": "count"
         },
         {
@@ -2666,19 +2666,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 9.628,
+          "value": 9.655,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 18.1338,
+          "value": 18.344866666666668,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 44.2,
+          "value": 43.9,
           "unit": "count"
         },
         {
@@ -2689,7 +2689,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-a447182a-e612-475f-a5d0-4e8e2b55e7c7": {
       "post_id": "igo-a447182a-e612-475f-a5d0-4e8e2b55e7c7",
@@ -2758,7 +2758,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-2c376d16-14aa-40e9-896b-d3c6a2589a92": {
       "post_id": "igo-2c376d16-14aa-40e9-896b-d3c6a2589a92",
@@ -2827,7 +2827,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-fa8f0007-40e3-4621-8cc2-3c9b101b31c5": {
       "post_id": "igo-fa8f0007-40e3-4621-8cc2-3c9b101b31c5",
@@ -2896,7 +2896,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T07:21:22.110873Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-a014301a-f647-4021-a366-6bb0f12b75c1": {
       "post_id": "igo-a014301a-f647-4021-a366-6bb0f12b75c1",
@@ -2965,7 +2965,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-24T21:53:13.327055Z"
+      "fetched_at": "2026-12-25T07:36:30.285033Z"
     },
     "igo-156d2497-4e37-4955-a553-6c9c12b4dae0": {
       "post_id": "igo-156d2497-4e37-4955-a553-6c9c12b4dae0",
@@ -3034,7 +3034,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-20606c19-eada-4a64-8eec-1028b81dabd7": {
       "post_id": "igo-20606c19-eada-4a64-8eec-1028b81dabd7",
@@ -3103,7 +3103,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-6ef3c847-87d6-444a-8f08-937600683ced": {
       "post_id": "igo-6ef3c847-87d6-444a-8f08-937600683ced",
@@ -3172,7 +3172,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-2fa094a4-1156-4fdf-8dec-e404a91beb32": {
       "post_id": "igo-2fa094a4-1156-4fdf-8dec-e404a91beb32",
@@ -3241,7 +3241,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-cc1d082b-036d-468a-8e91-b59390933737": {
       "post_id": "igo-cc1d082b-036d-468a-8e91-b59390933737",
@@ -3310,7 +3310,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-7775eb4b-ff45-41ca-a901-13479f03cce1": {
       "post_id": "igo-7775eb4b-ff45-41ca-a901-13479f03cce1",
@@ -3379,7 +3379,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-a87f0286-f78a-4333-b0a8-92e422eeb193": {
       "post_id": "igo-a87f0286-f78a-4333-b0a8-92e422eeb193",
@@ -3448,7 +3448,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-eed8d6d2-521c-45cc-932f-0955f6f7042b": {
       "post_id": "igo-eed8d6d2-521c-45cc-932f-0955f6f7042b",
@@ -3517,7 +3517,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-460da40a-dd02-4fcb-8601-4509d63b4f0b": {
       "post_id": "igo-460da40a-dd02-4fcb-8601-4509d63b4f0b",
@@ -3586,7 +3586,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-19126be0-3f65-4817-ad8d-64c86bde529e": {
       "post_id": "igo-19126be0-3f65-4817-ad8d-64c86bde529e",
@@ -3655,7 +3655,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-368c3dd0-ac61-4f58-9f9a-eb462003a10b": {
       "post_id": "igo-368c3dd0-ac61-4f58-9f9a-eb462003a10b",
@@ -3724,7 +3724,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-5c44866e-04ac-4d57-8aff-f4bc7b3d85f6": {
       "post_id": "igo-5c44866e-04ac-4d57-8aff-f4bc7b3d85f6",
@@ -3793,7 +3793,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-25a9f943-0be9-4917-896b-8b80f80047c5": {
       "post_id": "igo-25a9f943-0be9-4917-896b-8b80f80047c5",
@@ -3862,7 +3862,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-d9614a4b-52bf-482c-bd98-840c35e032c2": {
       "post_id": "igo-d9614a4b-52bf-482c-bd98-840c35e032c2",
@@ -3931,7 +3931,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7": {
       "post_id": "igo-5d4a37d7-788f-45c4-ae30-a4517d10b7a7",
@@ -4000,7 +4000,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-42aaaa79-775e-4c8a-85f2-fe774b813f70": {
       "post_id": "igo-42aaaa79-775e-4c8a-85f2-fe774b813f70",
@@ -4069,7 +4069,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-6a3d0941-55a1-47c8-ae46-17dc425bbbf0": {
       "post_id": "igo-6a3d0941-55a1-47c8-ae46-17dc425bbbf0",
@@ -4138,7 +4138,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-760d4124-b31d-4156-98eb-7c3acb374d66": {
       "post_id": "igo-760d4124-b31d-4156-98eb-7c3acb374d66",
@@ -4148,19 +4148,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 230.0,
+          "value": 245.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 161.0,
+          "value": 170.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 10.0,
+          "value": 11.0,
           "unit": "count"
         },
         {
@@ -4184,19 +4184,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 17.565,
+          "value": 17.744,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 47.13411666666667,
+          "value": 50.27575,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 32.9,
+          "value": 34.1,
           "unit": "count"
         },
         {
@@ -4207,7 +4207,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     },
     "igo-2c9d6140-3906-47bd-8d18-3987dd3a4ba8": {
       "post_id": "igo-2c9d6140-3906-47bd-8d18-3987dd3a4ba8",
@@ -4217,13 +4217,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 141.0,
+          "value": 142.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 114.0,
+          "value": 115.0,
           "unit": "count"
         },
         {
@@ -4253,19 +4253,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.404,
+          "value": 8.336,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 15.829133333333335,
+          "value": 15.8397,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 51.3,
+          "value": 51.8,
           "unit": "count"
         },
         {
@@ -4276,7 +4276,7 @@
         }
       ],
       "account": "nyc_ig",
-      "fetched_at": "2026-12-25T03:51:12.600734Z"
+      "fetched_at": "2026-12-25T12:51:37.851065Z"
     }
   }
 }

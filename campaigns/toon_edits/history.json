@@ -2305,8 +2305,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-d3baac4b-9a2c-442c-82e8-9f5c73d8d700",
+      "post_ids": {
+        "toon_ig": "igo-d3baac4b-9a2c-442c-82e8-9f5c73d8d700"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
@@ -2412,6 +2414,39 @@
       "caption_knobs": {
         "kw": "line"
       }
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-25T09:34:50.446905Z",
+      "item_id": "4343eef6-b922-4114-9078-a0d59357b904",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "see it first, then read the formula\n🎧 Subway Maintenance – @close__quarters #math #geometry #3danimation #mathvisualization #stem",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.358,
+        "anchor_y": 0.468,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

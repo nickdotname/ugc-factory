@@ -916,6 +916,19 @@
    "verse": [
     "neon"
    ]
+  },
+  "madeof": {
+   "work": [
+    "starry",
+    "impression",
+    "monalisa",
+    "pearl",
+    "poppies",
+    "sunflowers",
+    "milkmaid",
+    "wave",
+    "bedroom"
+   ]
   }
  },
  "nightly": [
@@ -4128,6 +4141,83 @@
     "nga:72328"
    ],
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s03-s04_madeof_67460.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "madeof",
+   "seed": 67460,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "t0": 72.171,
+    "land": 13.77,
+    "work": "monalisa",
+    "grains": 360636,
+    "shares": {
+     "near-black": 38.1,
+     "pale green": 18.3,
+     "dark green": 13.0,
+     "brown": 23.7,
+     "gold": 6.9
+    },
+    "lift": 3.3
+   },
+   "knobs": {
+    "work": "monalisa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_artplay_33781.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "artplay",
+   "seed": 33781,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "play": "restyle",
+    "hook": "one painting, five ways"
+   },
+   "knobs": {
+    "play": "restyle",
+    "work": "aic:60812",
+    "opener": "punch",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "aic:60812"
+   ],
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -5065,26 +5155,38 @@
    "verse": [
     "neon"
    ]
+  },
+  "madeof": {
+   "work": [
+    "starry",
+    "impression",
+    "monalisa",
+    "pearl",
+    "poppies",
+    "sunflowers",
+    "milkmaid",
+    "wave",
+    "bedroom"
+   ]
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
-   "gags": null,
-   "lyricmat": null,
+   "madeof": null,
    "spot": null,
    "zoom": 267,
    "artplay": 3
   },
   "subjects": {
-   "gags": 0,
-   "lyricmat": 0,
+   "madeof": 0,
    "spot": 100,
    "zoom": 267,
    "artplay": 3
   },
   "extra": [
-   "artplay"
+   "artplay",
+   "madeof"
   ],
   "winners": []
  }

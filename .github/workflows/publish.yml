@@ -215,7 +215,14 @@ jobs:
           }
           gh() { if [ "$1 $2" = "workflow run" ]; then for i in 1 2 3 4 5; do recent "$3" && return 0; command gh "$@" && return 0; sleep $(( i * 15 )); done; return 1; else command gh "$@"; fi; }
           case "$slot" in
-            06:45) gh workflow run studio.yml --ref main                         # 1:45am New York: tonight's new videos
+            # 07:15 to 08:15 catch up when the 06:45 run was lost (2026-12-25: hand-started film renders held every runner,
+            # the 06:45 publish run was cancelled in the queue and the night's studio never started)
+            06:45|07:15|07:45|08:15)
+                   if [ "$slot" != "06:45" ]; then
+                     made=$(command gh api -X GET "repos/${GITHUB_REPOSITORY}/actions/workflows/studio.yml/runs" -f per_page=1 -f created=">=$(date -u +%Y-%m-%d)T06:40:00Z" --jq '.total_count' 2>/dev/null || echo 1)
+                     [ "${made:-1}" -eq 0 ] || exit 0
+                   fi
+                   gh workflow run studio.yml --ref main                         # 1:45am New York: tonight's new videos
                    # the heavy pages on runners of their own (nightly.yaml own_runner); each campaign is its own concurrency group
                    for c in $(python3 -c "import yaml;print(' '.join(yaml.safe_load(open('studio/nightly.yaml')).get('own_runner') or []))"); do
                      for i in 1 2 3; do command gh workflow run studio.yml --ref main -f campaign="$c" && break; sleep $(( i * 15 )); done

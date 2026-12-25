@@ -129,7 +129,8 @@
     "ring",
     "nap",
     "switch",
-    "late"
+    "late",
+    "stuck"
    ],
    "palette": [
     "duo",
@@ -169,6 +170,31 @@
    "place": [
     "queue",
     "flats"
+   ]
+  },
+  "accel": {
+   "route": [
+    "grand",
+    "coast",
+    "night",
+    "spring"
+   ],
+   "hook": [
+    "0",
+    "1"
+   ]
+  },
+  "unhear": {
+   "line": [
+    "55.6",
+    "58.0",
+    "60.4",
+    "64.5",
+    "66.0"
+   ],
+   "hook": [
+    "0",
+    "1"
    ]
   }
  },
@@ -2066,6 +2092,293 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_crowd_152557.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "crowd",
+   "seed": 152557,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "t0": 109.923,
+    "t1": 130.494,
+    "game": "down",
+    "joke": "ring",
+    "trial": true
+   },
+   "knobs": {
+    "game": "down",
+    "joke": "ring",
+    "palette": "lagoon",
+    "venue": "hills",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_surround_254065.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "surround",
+   "seed": 254065,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "t0": 85.923,
+    "t1": 113.352,
+    "speakers": 19,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "few",
+      3.429,
+      9
+     ],
+     [
+      "two",
+      6.857,
+      2
+     ],
+     [
+      "all",
+      8.571,
+      19
+     ],
+     [
+      "two",
+      13.714,
+      2
+     ],
+     [
+      "orbit",
+      15.429,
+      19
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "game": "count",
+    "look": "nightswim",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_accel_580956.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "accel",
+   "seed": 580956,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "route": "night",
+    "lands": [
+     "shroom",
+     "clouds",
+     "pines",
+     "meadow",
+     "city",
+     "sea",
+     "blossom",
+     "mesa",
+     "pines"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 128.73,
+    "t1": 145.923
+   },
+   "knobs": {
+    "route": "night",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_unhear_487060.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "unhear",
+   "seed": 487060,
+   "window": [
+    92.6,
+    118.77
+   ],
+   "plan": {
+    "line": "talking about the next date",
+    "t0": 55.45,
+    "t1": 71.45
+   },
+   "knobs": {
+    "line": "55.6",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.54,
+    "bass": 0.49,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_spots_375293.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "spots",
+   "seed": 375293,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 26.973,
+    "t1": 48.945,
+    "place": "flats",
+    "spots": [
+     0.0,
+     0.385,
+     0.538,
+     0.846
+    ],
+    "sound": {
+     "lufs": -13.9,
+     "peak": -1.5,
+     "true_level_db": [
+      -56.5,
+      -50.9,
+      -48.6,
+      -40.7,
+      -36.4,
+      -34.8,
+      -29.2,
+      -24.7,
+      -24.4,
+      -17.0,
+      -17.0,
+      -17.5,
+      -0.8,
+      -0.7,
+      -0.9,
+      -1.0,
+      -0.0,
+      -0.1,
+      1.3,
+      0.5,
+      -1.3,
+      -21.7,
+      -46.7
+     ],
+     "heard_level_db": [
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -9.9,
+      -8.4,
+      -8.3,
+      -5.8,
+      -5.8,
+      -5.9,
+      -0.3,
+      -0.2,
+      -0.3,
+      -0.3,
+      -0.0,
+      -0.0,
+      0.4,
+      0.2,
+      -0.5,
+      -7.4,
+      -10.0
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "flats",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "offers": {
@@ -2138,8 +2451,8 @@
     "down"
    ],
    "joke": [
+    "stuck",
     "late",
-    "nap",
     "ring"
    ],
    "palette": [
@@ -2180,6 +2493,31 @@
    "place": [
     "queue",
     "flats"
+   ]
+  },
+  "accel": {
+   "route": [
+    "grand",
+    "coast",
+    "night",
+    "spring"
+   ],
+   "hook": [
+    "0",
+    "1"
+   ]
+  },
+  "unhear": {
+   "line": [
+    "55.6",
+    "58.0",
+    "60.4",
+    "64.5",
+    "66.0"
+   ],
+   "hook": [
+    "0",
+    "1"
    ]
   }
  },
@@ -2235,29 +2573,33 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "years": null,
    "feel": 4,
    "bassspot": 3,
-   "crowd": null,
-   "surround": null,
-   "spots": null
+   "crowd": 3,
+   "surround": 3,
+   "accel": null,
+   "unhear": null,
+   "spots": 3
   },
   "subjects": {
    "years": 0,
    "feel": 4,
    "bassspot": 3,
    "crowd": 4,
-   "surround": 0,
-   "spots": 0
+   "surround": 3,
+   "accel": 0,
+   "unhear": 0,
+   "spots": 2
   },
   "extra": [
-   "bassspot",
+   "accel",
    "crowd",
-   "feel",
    "spots",
-   "surround"
+   "surround",
+   "unhear"
   ],
   "winners": []
  }
