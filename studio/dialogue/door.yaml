@@ -1,0 +1,230 @@
+# THE DOOR (Won't Be the Same Again, 2026-12-25). Night, rain. A man in a wet coat hammers on a white door and the whole landing hears it.
+# He says it all to that door, dead serious. On "another beer" the door opens, and it is the fridge. His flatmate has been standing there
+# with a bowl of dry cereal the whole time. He passes the milk, leaves the beer, shuts it, and leans his head on it: the first picture again.
+# Feeling: he does not take the beer. Joke: the one. Seconds are seconds of the song; {t: v, t: v} is a value that moves.
+song: wont-be-the-same-again
+from: 82.4
+to: 104.6
+verse: [86.65, 98.8]
+says: {86.0: red}
+lines: [2, 8, 6, 8, 3, 5, 3, 7, 6]           # words in each subtitle
+music: {82.4: wall, 86.6: full, 98.86: hum, 102.62: wall}
+room: {rain: [82.4, 104.6, .10], hum: [97.55, 102.6, .11]}
+sounds:
+  - [82.494, pound, .9]
+  - [82.923, pound, .8]
+  - [83.351, far, .9]
+  - [83.40, latch, .35, -.5]
+  - [83.78, far, .9]
+  - [83.95, latch, .35, .5]
+  - [90.62, pound, .35]
+  - [95.2, slide, .4]
+  - [97.55, seal, .8]
+  - [100.05, clink, .10]
+  - [102.55, shut, .9]
+  - [103.6, pound, .3]
+
+cast:
+  red: {shirt: '#b8302a', coat: '#2b3140', pants: '#2a2f3d', skin: '#eec7a4', hat: santa, hair: '#4a2a18', wet: true, shoes: '#17181c'}
+  blue: {shirt: '#dfe6ee', robe: '#2f6fb8', pants: '#8fa6c4', stripes: '#9fbbe0', skin: '#dcae84', hat: elf, hair: '#3a2418', shoes: '#c8b79a'}
+  gran: {shirt: '#c79ab8', robe: '#8a5a86', pants: '#c79ab8', skin: '#b98258', hair: '#c9c6c4', cut: curlers, brow: '#8f8a88', shoes: '#d8a0b4'}
+  man: {shirt: '#e4e0d4', pants: '#5b6a52', skin: '#8f5d3c', hair: '#1c1412', beard: '#1c1412', bare: true, shoes: '#3a3a3a'}
+  kid: {shirt: '#7fb8a0', stripes: '#e8efe2', pants: '#7fb8a0', size: .74, skin: '#f0d0b0', hair: '#a5582a', cut: tuft, shoes: '#e8efe2'}
+
+sets:
+  kitchen:
+    - air: {name: air, up: '#5f7fc0', down: '#4a3a34', power: .5}
+    - floor: {size: [8, 9], at: [0, 0, 2.6], a: '#5d6a70', b: '#a9a89a', rep: 2, rough: .32}
+    - wall: {name: back, size: [7, 4.6], at: [0, 0, -1.5], color: '#7d8f86'}
+    - wall: {name: right, size: [9, 4.6], at: [3.3, 0, 2.6], ry: -90, color: '#7d8f86'}
+    - wall: {name: left, size: [9, 4.6], at: [-3.3, 0, 2.6], ry: 90, color: '#7d8f86'}
+    - window: {name: win, at: [3.24, 2.65, 1.0], ry: -90, size: [2.3, 2.1]}
+    - box: {size: [7, .1, 9], at: [0, 4.66, 2.6], color: '#8f948c'}
+    - fridge: {name: fridge, at: [0, 0, 0]}
+    - counter: {name: c1, at: [2.1, 0, -.98], w: 2.3, sink: true}
+    - counter: {name: c2, at: [-2.1, 0, -.98], w: 2.3, upper: true}
+    - bottle: {name: e1, at: [1.3, 1.6, -.8], s: .8}
+    - bottle: {name: e2, at: [1.62, 1.6, -.95], s: .8, rot: [0, 40, 0]}
+    - bottle: {name: beer, at: [-.13, 1.735, -.42], rot: [0, -20, 0], s: .72}
+    - milk: {name: milk, at: [.38, 1.735, -.82], s: .8, level: [0, -.2, 0], rot: [0, -12, 0]}
+    - box: {size: [.5, .16, .36], at: [.25, 1.11, -.7], color: '#c9b48c'}
+    - box: {size: [.34, .3, .34], at: [-.38, 1.18, -.75], color: '#e9e4d6'}
+    - bowl: {name: bowl, in: blue.l, level: [0, .12, 0], color: '#e9dcc0'}
+    - spoon: {name: spoon, in: blue.r, off: [0, -.06, .12], rot: [-20, 0, 0]}
+    - photo: {name: snap, at: [0, -9, 0], s: .8}
+    - puddle: {at: [.1, 0, 1.0]}
+    - spot: {name: moon, at: [3.0, 4.2, 2.6], to: [0, 1.7, .5], color: '#8fb4ff', power: 26, angle: 40}
+    - spot: {name: hall, at: [-2.9, 3.0, 4.6], to: [0, 1.9, .5], color: '#ffa45c', power: 20, angle: 32}
+    - spot: {name: cold, at: [0, 3.05, -.62], to: [.1, 1.2, 1.6], color: '#d9ecff', power: 6, angle: 66, soft: .9, lit: 0}
+    - glow: {name: fill, at: [0, 2.0, -.35], color: '#d9ecff', power: .7, reach: 5, lit: 0}
+    - glow: {name: key, at: [-1.4, 2.6, -.2], color: '#ffd9b4', power: 2.2, reach: 6, lit: 0}
+  landing:
+    - air: {up: '#6a7fb0', down: '#4a3528', power: .5}
+    - floor: {size: [4, 16], at: [0, 0, -1], wood: '#6e4a30', rep: 3, rough: .4}
+    - teddy: {name: teddy, at: [0, -9, 0], level: [0, -.1, .12]}
+    - toothbrush: {name: brush, at: [0, -9, 0], off: [0, -.1, .12], rot: [80, 0, 0]}
+    - runner: {size: [1.5, 15], at: [0, .01, -1], color: '#6a2626', rep: 5}
+    - wall: {size: [15, 4.6], at: [-1.9, 0, -1], ry: 90, color: '#a8925f', wains: '#4a3a2e', bare: true, holes: [[1.2, 1.78, 3.34], [4.0, 1.78, 3.34]]}
+    - wall: {size: [15, 4.6], at: [1.9, 0, -1], ry: -90, color: '#a8925f', wains: '#4a3a2e', bare: true, holes: [[-2.6, 1.78, 3.34]]}
+    - door: {name: d1, at: [-1.95, 0, -2.2], ry: 90, number: '4', room: '#ffb060'}
+    - door: {name: d2, at: [1.95, 0, -3.6], ry: -90, number: '6', room: '#ffb870'}
+    - door: {name: d3, at: [-1.95, 0, -5.0], ry: 90, number: '7', room: '#ffc890'}
+    - spot: {name: s1, at: [-4.0, 3.1, -2.4], to: [0, .8, -2.1], color: '#ffd2a0', power: 34, angle: 40, lit: 0}
+    - spot: {name: s2, at: [4.0, 3.1, -3.9], to: [0, .8, -3.5], color: '#ffd2a0', power: 34, angle: 40, lit: 0}
+    - spot: {name: s3, at: [-4.0, 3.1, -5.3], to: [0, .8, -4.9], color: '#ffd2a0', power: 34, angle: 40, lit: 0}
+    - wall: {size: [4, 4.6], at: [0, 0, -7], color: '#a8925f', wains: '#4a3a2e', bare: true}
+    - box: {size: [4, .1, 16], at: [0, 4.65, -1], color: '#6f6248'}
+    - door: {name: end, at: [0, 0, -6.9], number: '9', gap: '#bcd6ff'}
+    - sconce: {at: [-1.72, 3.0, -4.6], k: 2}
+    - sconce: {at: [1.72, 3.0, -1.6], k: 2}
+    - spot: {name: top, at: [0, 4.4, -2.4], to: [0, 0, -5.2], color: '#ffb870', power: 24, angle: 60}
+    - spot: {name: us, at: [.4, 3.4, -6.5], to: [0, 1.7, -3], color: '#ffe8d8', power: 12, angle: 55, lit: 0}
+    - wall: {size: [4, 4.6], at: [0, 0, 6], ry: 180, color: '#a8925f', wains: '#4a3a2e', bare: true}
+
+shots:
+  # 1  cold open: the fist, the wet face, a white door
+  - at: 82.4
+    set: kitchen
+    cam: {from: [-2.5, 2.3, .16], to: [0, {82.4: 2.38, 83.4: 2.34}, .54], fov: 50, hand: 2.2, focus: red, jolt: {82.49: 0, 82.5: 1, 82.62: 0, 82.92: 0, 82.93: 1, 83.05: 0}}
+    act:
+      red: &door
+        at: [0, 0, 1.34]
+        ry: 180
+        lean: {82.4: 12, 82.5: 17, 82.75: 11, 82.93: 17, 83.2: 12, 83.36: 17}
+        turn: 38
+        nod: -3
+        mood: cry
+        sob: 1
+        tremble: 1
+        open: {82.4: .55, 82.9: .3, 83.3: .6}
+        gaze: [-.5, .1]
+        lh: {82.4: [.34, 2.72, .52], 82.5: [.34, 2.62, .17], 82.72: [.34, 2.76, .62], 82.93: [.34, 2.62, .17], 83.15: [.34, 2.76, .62], 83.36: [.34, 2.62, .17]}
+        rh: [-.5, 1.72, .17]
+        rhand: open
+        tears: [[1, 81.6, 83.2], [-1, 82.5, 83.9]]
+    props: {fridge: {shake: {82.49: 0, 82.5: 1, 82.75: 0, 82.92: 0, 82.93: 1, 83.2: 0}}, key: {lit: .7}}
+  # 2  the landing: doors open one by one
+  - at: 83.35
+    set: landing
+    light: 1.15
+    cam: {from: [{83.35: .2, 84.75: .05}, 2.35, {83.35: 4.4, 84.75: 3.7}], to: [0, 1.95, -4], fov: 50, hand: 1.2, focus: 7, blur: .5}
+    act:
+      gran: {at: [{83.3: -2.6, 83.7: -1.05}, 0, -2.15], ry: {83.5: 90, 83.85: 165}, turn: {83.8: 0, 84.1: 15}, mood: {83.4: startled, 84.4: frown}, lb: [-.3, .5, .4], rb: [.3, .3, .42]}
+      man: {at: [{83.85: 2.6, 84.2: 1.15}, 0, -3.6], ry: {84.0: -90, 84.4: -160}, mood: frown, rb: [.12, 1.05, .5], lean: 6}
+      kid: {at: [{84.2: -2.6, 84.5: -1.1}, 0, -4.9], ry: {84.3: 90, 84.6: 140}, mood: startled, lb: [-.12, .4, .42]}
+    props: {d1: {open: {83.2: 0, 83.5: 78}}, s1: {lit: {83.3: 0, 83.5: 1}}, d2: {open: {83.8: 0, 84.1: 78}}, s2: {lit: {83.8: 0, 84.05: 1}}, d3: {open: {84.2: 0, 84.5: 78}}, s3: {lit: {84.2: 0, 84.45: 1}}, end: {shake: {83.36: 1, 83.6: 0, 83.77: 0, 83.78: 1, 84.0: 0, 84.63: 0, 84.64: 1, 84.9: 0}}}
+  # 2b what the last door sees
+  - at: 84.05
+    set: landing
+    light: 1.15
+    cam: {from: [{84.05: .1, 84.95: .05}, 2.15, {84.05: -6.55, 84.95: -6.3}], to: [0, 1.8, -2.5], fov: 62, hand: 1.2, focus: man, blur: .6}
+    act:
+      gran: {at: [-.12, 0, -2.0], ry: 176, nod: 3, mood: {84.0: startled, 84.6: frown}, lb: [-.3, .5, .4], rb: [.3, .3, .42]}
+      man: {at: [{83.85: 2.6, 84.25: .72}, 0, -3.3], ry: {84.0: -90, 84.35: -172}, mood: frown, lb: [-.1, .92, .5], lean: 5}
+      kid: {at: [{84.25: -2.6, 84.6: -.44}, 0, -4.2], ry: {84.4: 90, 84.7: 165}, nod: -10, mood: {84.5: startled, 84.9: hopeful}, lb: [-.12, .4, .42]}
+    props: {d1: {open: 78}, s1: {lit: 1}, d2: {open: {83.8: 0, 84.05: 78}}, s2: {lit: {83.8: 0, 84.0: 1}}, d3: {open: {84.15: 0, 84.4: 78}}, s3: {lit: {84.15: 0, 84.35: 1}}, us: {lit: 1}, teddy: {in: kid.l}, brush: {in: man.l}}
+  # 3  a crying close-up
+  - at: 84.95
+    set: kitchen
+    cam: {from: [-1.15, 2.1, -.62], to: [.12, 2.3, .4], fov: {84.75: 52, 86.55: 48}, hand: 1.3, focus: red}
+    hide: [fridge, back, c1, c2, e1, e2, beer, milk]
+    act:
+      red: {at: [0, 0, 1.0], ry: 180, lean: 17, nod: {84.75: 4, 85.6: 12, 86.4: 2}, cock: 5, mood: {84.75: cry, 85.4: shut, 86.3: cry}, sob: 1, tremble: 1, open: {84.8: .5, 85.3: .15, 86.0: .15, 86.45: .3}, gaze: [.1, -.2], lh: [.34, 2.7, .15], rh: [-.5, 1.6, .17], rhand: open, tears: [[-1, 84.7, 86.0], [1, 85.0, 86.5]]}
+    props: &tight {key: {lit: 1}}
+  # 4  "I'm crying,": everybody listens at the last door
+  - at: 86.55
+    set: kitchen
+    cam: {from: [-1.0, 2.25, -.95], to: [0, 2.36, .55], fov: 50, hand: 1.2, focus: red}
+    hide: [fridge, back, c1, c2, e1, e2, beer, milk]
+    act:
+      red: {at: [0, 0, 1.05], ry: 180, lean: {86.55: 12, 88.1: 8}, nod: {86.55: 6, 87.0: -4, 88.1: -8}, cock: 4, twist: 8, mood: {86.6: cry, 88.0: plead}, sob: .8, tremble: .5, gaze: [.15, .1], lh: {86.6: [.55, 2.75, .15], 88.0: [.5, 2.2, .16]}, rh: [-.5, 1.55, .17], rhand: open, lhand: open, shrug: .5, tears: [[-1, 86.6, 88.1], [1, 86.0, 87.4]]}
+    props: *tight
+  # 5  "we could have been so much more": the photo in his wet hand
+  - at: 87.95
+    set: kitchen
+    cam: {from: [-.95, 2.55, .98], to: [-.08, {87.95: 1.82, 89.45: 1.86}, .42], fov: 44, hand: 1.3}
+    act:
+      red: {at: [0, 0, 1.2], ry: 180, lean: 3, nod: 22, mood: plead, sob: .7, rh: [-.02, 1.62, .5], rpole: [.8, -1, -.2], rhand: fist}
+    props: {snap: {at: [-.1, 1.9, .42], rot: {87.95: [-36, -58, 3], 88.6: [-38, -56, -2], 89.45: [-35, -58, 2]}}, key: {lit: .8}, hall: {lit: .7}}
+    hide: [c1, c2, e1, e2, beer, milk]
+  # 6  "Baby girl you threw it away": he points at the door
+  - at: 89.45
+    set: kitchen
+    cam: {from: [{89.45: -2.5, 91.0: -2.3}, 2.05, .5], to: [0, 2.12, .72], fov: 50, hand: 1.4, focus: red}
+    act:
+      red: {at: [0, 0, 1.4], ry: 180, lean: {89.45: 2, 89.9: 9, 90.6: 4, 90.8: 12}, turn: 26, nod: -2, mood: {89.45: plead, 89.9: angry}, sob: .4, rh: {89.45: [-.4, 1.5, .85], 89.85: [-.25, 1.95, .3], 90.25: [-.42, 1.95, .75], 90.55: [-.25, 1.95, .28], 90.9: [-.42, 1.6, .8]}, rhand: point, lb: [-.7, .1, .25], shrug: .6, gaze: [-.3, .05], tears: [[1, 88.8, 90.4], [-1, 89, 90.8]]}
+    props: {key: {lit: .8}}
+    hide: [c1, c2, e1, e2, beer, milk]
+  # 7  "and you'll be regretting that for your life": what the door sees. Somebody stands behind him, out of focus
+  - at: 91.0
+    set: kitchen
+    cam: {from: [.16, 2.3, {91.0: -1.05, 92.9: -.85}], to: [.08, 2.36, .8], fov: 57, hand: 1.5, focus: red, blur: 1.5}
+    hide: [fridge, back, c1, c2, e1, e2, beer, milk]
+    act:
+      red: {at: [-.08, 0, 1.12], ry: 180, lean: {91.0: 9, 91.5: 13, 92.8: 7}, nod: {91.0: -4, 91.5: 2, 92.0: -4, 92.45: 3}, cock: -4, mood: {91.0: angry, 92.3: crack}, sob: .5, tremble: {91.0: .2, 92.5: 1}, gaze: [0, 0], rh: {91.0: [-.5, 1.9, .5], 91.45: [-.33, 2.0, .16], 91.8: [-.5, 1.95, .5], 92.05: [-.33, 2.0, .16], 92.5: [-.5, 1.6, .6]}, rhand: point, tears: [[-1, 91.2, 92.8], [1, 90.4, 92.2]]}
+      blue: &waits {at: [1.12, 0, 3.4], ry: 200, mood: deadpan, lb: [-.18, .42, .52], rb: [.3, .3, .42], lhand: open}
+    props: {key: {lit: 1}, spoon: {in: blue.r}}
+  # 8  "I don't care,": his back to it, arms folded. Nearly convincing
+  - at: 92.85
+    set: kitchen
+    cam: {from: [.1, 2.15, 3.3], to: [-.18, 2.15, .4], fov: 40, hand: 1.2, focus: red}
+    act:
+      red: {at: [-.18, 0, .42], ry: {92.85: 12, 93.4: 4}, nod: -9, turn: {92.85: 20, 93.3: 32}, mood: proud, gaze: [.5, .1], lb: [.2, .56, .4], rb: [-.2, .28, .42], lpole: [-1, -.6, 0], rpole: [1, -.6, 0], sob: .2, tears: [[-1, 92.0, 94.4]]}
+    props: {hall: {lit: 1.2}}
+    hide: [c1, c2, e1, e2, beer, milk]
+  # 9  "I don't give a fuck,": louder than he needs to be
+  - at: 93.5
+    set: kitchen
+    cam: {from: [-.4, 2.05, 3.05], to: [-.15, 2.15, .5], fov: 50, hand: 2, focus: red}
+    act:
+      red: {at: [-.15, 0, .5], ry: -8, lean: {93.5: -2, 94.1: 9}, nod: {93.5: -4, 94.3: -10}, turn: {93.5: 14, 94.1: -6}, mood: {93.6: angry, 94.5: crack}, gaze: [0, .1], lb: {93.5: [.1, .4, .44], 93.95: [-.5, 1.12, .62], 94.4: [-.52, .9, .62]}, rb: {93.5: [-.1, .34, .46], 93.95: [.5, 1.12, .62], 94.4: [.52, .9, .62]}, lhand: open, rhand: open, shrug: 1, sob: .4, tears: [[1, 93.4, 94.8]]}
+    props: {hall: {lit: 1.2}}
+    hide: [c1, c2, e1, e2, beer, milk]
+  # 10 "I don't care,": nobody believes this one
+  - at: 94.6
+    set: kitchen
+    cam: {from: [-.3, 2.42, 2.1], to: [-.15, 2.45, .5], fov: {94.6: 48, 95.3: 43}, hand: 1, focus: red, blur: 1.3}
+    act:
+      red: {at: [-.15, 0, .42], ry: -4, nod: {94.6: 0, 95.2: 9}, cock: 6, mood: crack, tremble: 1.6, gaze: [0, {94.7: .2, 95.2: -.5}], sob: 1, tears: [[-1, 94.3, 95.6], [1, 93.9, 95.2]]}
+    props: {hall: {lit: 1.1}}
+    hide: [c1, c2, e1, e2, beer, milk]
+  # 11 "it's just every night I'm sitting here": down the door he goes
+  - at: 95.3
+    set: kitchen
+    cam: {from: [-.5, {95.3: 1.9, 96.5: 1.45}, 3.5], to: [-.12, {95.3: 2.0, 96.5: 1.12}, .5], fov: 43, hand: 1.1, focus: red}
+    act:
+      red: {at: [-.12, 0, .42], ry: -6, hip: {95.35: 1.02, 96.45: .3}, feet: {95.35: [[-.25, 0, .15], [.25, 0, .1]], 96.45: [[-.32, 0, .86], [.29, 0, .7]]}, lean: {95.35: 0, 96.45: 5}, nod: {95.35: 8, 96.2: 2, 96.6: -4}, mood: {95.4: crack, 96.4: tired}, gaze: [0, .1], lb: [-.6, .1, .35], rb: [.6, .1, .35], lhand: open, rhand: open, sob: .5, tears: [[1, 95.4, 97.0]]}
+    props: {hall: {lit: 1.2}}
+    hide: [c1, c2, e1, e2, beer, milk]
+  # 12 "trying not": the hand that goes up to the handle
+  - at: 96.68
+    set: kitchen
+    cam: {from: [{96.68: -1.0, 97.7: -.85}, 1.75, 2.55], to: [.2, {96.68: 1.4, 97.7: 1.62}, .5], fov: 47, hand: 1, focus: red}
+    act:
+      red: {at: [-.1, 0, .5], ry: -22, pose: floor, lean: 4, nod: {96.7: -8, 97.4: -14}, turn: {96.8: 6, 97.5: 30}, cock: -5, mood: {96.8: tired, 97.6: plead}, gaze: {96.8: [0, .1], 97.3: [.7, .6]}, lb: [-.5, .1, .4], rh: {96.9: [.6, .8, .75], 97.5: [.7, 1.66, .3]}, rpole: [1, -.6, .4], rhand: open, sob: .5, tears: [[-1, 96.4, 97.9]]}
+    props: {hall: {lit: 1.2}}
+    hide: [c1, c2, e1, e2, beer, milk]
+  # 13 "to get another beer": it opens, and it is the fridge
+  - at: 97.68
+    set: kitchen
+    cam: {from: [.06, 2.2, -1.32], to: [{97.68: .02, 98.9: -.02}, 2.1, .9], fov: 64, hand: .9, focus: {98.3: 2.3, 98.6: .9, 98.9: .9, 99.2: 2.3}, blur: 1.1}
+    hide: [back, c1, c2]
+    act:
+      red: {at: [.04, 0, 1.5], ry: 180, pose: kneel, lean: {97.7: 2, 98.6: 9}, nod: {97.7: 0, 98.6: 5}, mood: {97.8: plead, 98.6: tired}, gaze: {97.8: [0, .1], 98.3: [.3, -.5]}, lh: {97.7: [.72, 1.75, .3], 98.3: [.5, 1.2, .8]}, rb: [.62, 0, .3], sob: .4, tears: [[1, 97.6, 99.3]]}
+      blue: {<<: *waits, at: [1.0, 0, 2.7], ry: 195}
+    props: {fridge: {open: {97.66: 0, 98.2: 112}}, cold: {lit: {97.68: 0, 97.95: 1}}, fill: {lit: {97.68: 0, 97.95: 1}}}
+  # 14 the whole kitchen: the one with the cereal has been waiting for the milk
+  - at: 99.35
+    set: kitchen
+    cam: {from: [.35, 1.9, 7.7], to: [{99.35: .22, 102.4: .26}, 1.72, .4], fov: {99.35: 47, 102.4: 45}, hand: .5, focus: 7.0, blur: .5}
+    act:
+      red: {at: [-.55, 0, 1.05], ry: {99.4: 150, 100.8: 146, 101.5: 98}, turn: {101.0: 0, 101.6: -22}, pose: kneel, lean: {99.4: 6, 100.5: 13, 101.2: 3}, nod: {99.4: 6, 101.4: 8, 102.0: 16}, mood: tired, lh: {99.8: [.1, 1.2, .9], 100.3: [.04, 1.95, -.02], 100.62: [.04, 1.95, -.02], 100.95: [.36, 1.95, -.2], 101.6: [.5, 2.02, 1.35]}, lhand: open, rb: [.62, 0, .3], sob: .3, tears: [[1, 100.6, 102.6]]}
+      blue: {at: [1.32, 0, .85], ry: -48, mood: deadpan, turn: {99.4: 0, 99.7: 24, 100.2: 24, 100.5: 0, 101.3: 0, 101.6: -20}, nod: {101.5: 0, 101.8: 12, 102.1: 4}, gaze: {99.6: [0, 0], 101.5: [-.4, -.4]}, lb: {101.5: [-.18, .42, .52], 101.9: [-.3, .4, .66]}, rb: [.3, .3, .42], lhand: open}
+    props: {fridge: {open: 112}, cold: {lit: 1}, fill: {lit: 1}, hall: {lit: 1}, beer: {at: [.02, 1.735, -.5]}, snap: {at: [.35, .03, 1.9], rot: [-90, 20, 0]}, milk: {in: {101.04: '', 101.05: red.l}, off: [0, -.45, .12]}}
+  # 15 it shuts: the first picture again
+  - at: 102.55
+    set: kitchen
+    cam: {from: [-2.5, 2.3, .16], to: [0, 2.38, .54], fov: 50, hand: 1.4, focus: red}
+    act:
+      red: {<<: *door, lean: {102.55: 8, 103.1: 17, 104.2: 14}, nod: {102.6: 0, 103.1: 8, 104.2: -4}, mood: {102.6: tired, 103.2: shut, 104.4: cry}, open: {103.9: .1, 104.6: .55}, lh: {102.55: [.34, 2.2, .16], 103.6: [.34, 2.3, .16], 104.1: [.34, 2.6, .3], 104.55: [.34, 2.72, .52]}, tears: [[1, 103.2, 105.6]]}
+    props: {cold: {lit: {102.55: .5, 102.62: 0}}, fill: {lit: {102.55: .6, 102.62: 0}}, key: {lit: .7}}
