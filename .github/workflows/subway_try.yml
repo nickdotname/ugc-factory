@@ -1,0 +1,84 @@
+# The rules of the subway (`subwayrules`, studio/subway3d_video.py) are hours of Cycles, so they are drawn here in parts, never more than six machines at once.
+# Runs only on pushes to the subway-try branch; the first line of the commit message says what: "stills 0,3.5,12" (seconds), "draft" (the whole film, small),
+# "film" (all of it) or "again RUN_ID 120-180,400-410" (these pictures anew, the rest from that run). Results: branch subway-out. Nothing is posted.
+name: subway-try
+on:
+  push:
+    branches: [subway-try]
+permissions:
+  contents: read
+concurrency:
+  group: subway-try
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {parts: "${{ steps.p.outputs.parts }}", mode: "${{ steps.p.outputs.mode }}", base: "${{ steps.p.outputs.base }}"}
+    steps:
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os
+          w = os.environ['M'].split('\n')[0].split(); mode = w[0] if w and w[0] in ('stills', 'film', 'draft', 'again') else 'none'; base = ''; N = 750; k = 36
+          if mode == 'draft': k = 6
+          if mode == 'stills': fr = sorted({min(N - 1, round(float(x) * 30)) for x in w[1].split(',')}); k = min(4, len(fr))
+          elif mode == 'again': base = str(int(w[1])); fr = sorted({i for r in w[2].split(',') for i in range(int(r.split('-')[0]), int(r.split('-')[-1]) + 1)}); k = min(24, -(-len(fr) // 12))
+          else: fr = list(range(0, N, 2 if mode == 'draft' else 1))
+          print('mode=' + mode); print('base=' + base); print('parts=' + json.dumps([','.join(map(str, fr[i::k] if mode == 'stills' else fr[i * len(fr) // k:(i + 1) * len(fr) // k])) for i in range(k)] if mode != 'none' else []))
+          P
+  render:
+    needs: plan
+    if: needs.plan.outputs.mode != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6         # leave runners to publishing and the other work
+      matrix: {part: "${{ fromJson(needs.plan.outputs.parts) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: |
+          bash scripts/apt_install.sh libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3
+          pip install -q "bpy==5.3.1" numpy pillow
+      - env: {PART: "${{ matrix.part }}", SIZE: "${{ needs.plan.outputs.mode == 'draft' && '--w 270 --samples 6' || '--w 810 --samples 24' }}"}
+        run: python studio/subway3d/film.py out --pictures "$PART" $SIZE 2>&1 | grep -v Fra
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "part${{ strategy.job-index }}", path: out, retention-days: 3, compression-level: 0}
+  finish:
+    needs: [plan, render]
+    if: ${{ !cancelled() && needs.plan.outputs.mode != 'none' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part*", path: frames, merge-multiple: true}
+      - if: needs.plan.outputs.base != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "part*", path: base, merge-multiple: true, run-id: "${{ needs.plan.outputs.base }}", github-token: "${{ github.token }}"}
+      - env: {MODE: "${{ needs.plan.outputs.mode }}", CQ_FRAMES: frames}
+        run: |
+          [ -d base ] && cp -rn base/. frames/ || true; mkdir -p out; bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" scipy soundfile pillow opencv-python-headless
+          if [ "$MODE" = draft ]; then python - <<'P'
+          import os, shutil
+          for i in range(1, 750, 2):
+              if os.path.exists('frames/%05d.png' % (i - 1)) and not os.path.exists('frames/%05d.png' % i): shutil.copy('frames/%05d.png' % (i - 1), 'frames/%05d.png' % i)
+          P
+          fi
+          if [ "$MODE" = stills ]; then for f in frames/*.png; do ffmpeg -v error -y -i "$f" -q:v 2 "out/$(basename "$f" .png).jpg"; done
+          else n=film; [ "$MODE" = draft ] && n=draft; python studio/subway3d_video.py studio/songs/subway-maintenance 1 out/$n.mp4; python studio/subway3d_video.py studio/songs/subway-maintenance 1 out/$n.jpg --frames auto; fi
+      - env: {T: "${{ github.token }}"}
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"; U="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"
+          for i in 1 2 3 4 5; do
+            rm -rf o; git clone -q --depth 1 --branch subway-out "$U" o 2>/dev/null || { git init -q -b subway-out o; git -C o remote add origin "$U"; }
+            cp out/* o/ && (cd o && git add -A && git commit -qm "subway samples" && git push -q origin subway-out) && break
+            sleep $((i * 5))
+          done
