@@ -3018,6 +3018,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_arcade3d_778267.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "arcade3d",
+   "seed": 778267,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "t0": 52.9763,
+    "t1": 67.512,
+    "route": [
+     "pause"
+    ],
+    "stunts": [],
+    "what": "pause (terracotta): what they do when you press pause"
+   },
+   "knobs": {
+    "world": "pause",
+    "look": "a",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
@@ -3466,7 +3504,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "arcade3d": null,
    "boss": null,
@@ -3480,12 +3518,12 @@
    "arcadetake": null
   },
   "subjects": {
-   "arcade3d": 0,
+   "arcade3d": 5,
    "boss": 5,
-   "jump": 0,
-   "claw": 0,
+   "jump": 4,
+   "claw": 2,
    "carts": 0,
-   "insides": 0,
+   "insides": 1,
    "familiar": 6,
    "brick": 3,
    "listen": 6,
