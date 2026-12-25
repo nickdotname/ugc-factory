@@ -492,8 +492,11 @@ class InstagramPublisher(Publisher):
     # ------------------------------------------------------------ publishing
 
     def _container_params(self, item: Mapping[str, Any]) -> dict[str, Any]:
-        text, voiced = split_ai_label(item.get("caption") or "")
-        voiced = voiced or bool(item.get("ai_voice"))
+        # The line only marks a narrated clip. Every narrated style is a cartoon or animation, which Instagram's rule
+        # exempts as clearly stylized (Dylan, 2026-12-25), so the line comes out and no label goes on. ``ai_voice`` is
+        # for a film that looks real and has an AI voice: that one is labelled.
+        text, _ = split_ai_label(item.get("caption") or "")
+        voiced = bool(item.get("ai_voice"))
         params: dict[str, Any] = {
             "media_type": "REELS",
             "video_url": item["video_url"],
