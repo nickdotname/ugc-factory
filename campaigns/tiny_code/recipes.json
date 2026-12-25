@@ -5613,6 +5613,89 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "full_ride",
+   "file": "full-ride_s03_bauhaus_106820.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "bauhaus",
+   "seed": 106820,
+   "window": [
+    56.17,
+    62.29
+   ],
+   "plan": {
+    "look": "blocks",
+    "palette": "neon",
+    "chars": 140,
+    "lines": 5,
+    "beats": [
+     0.845,
+     16.806
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "blocks",
+    "palette": "neon",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.55,
+    "drums": 0.71,
+    "bass": 0.9,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_bauhaus_537698.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "bauhaus",
+   "seed": 537698,
+   "window": [
+    82.55,
+    97.36
+   ],
+   "plan": {
+    "look": "symbols",
+    "palette": "neon",
+    "chars": 135,
+    "lines": 4,
+    "beats": [
+     0.257,
+     40.127
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "symbols",
+    "palette": "neon",
+    "credit": "end",
+    "songcard": "off",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.72,
+    "bass": 0.67,
+    "other": 0.58
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -5865,16 +5948,16 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": 22
+   "tinycode": 38
   },
   "subjects": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": 22
+   "tinycode": 38
   },
   "extra": [
    "bauhaus",
