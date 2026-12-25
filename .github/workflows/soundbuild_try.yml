@@ -108,6 +108,7 @@ jobs:
           if ls drawn/part*.mp4 >/dev/null 2>&1; then
             command -v ffmpeg || { pip install -q imageio-ffmpeg && sudo ln -s "$(python -c 'import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())')" /usr/local/bin/ffmpeg; }; pip install -q -r requirements.txt -r studio/requirements.txt; cp drawn/part*.mp4 plan/
             if [ "$(ls drawn/part*.mp4 | wc -l)" -lt 8 ]; then for p in drawn/part*.mp4; do cp $p out/$N-$(basename $p); done; else CQ_KNOBS="{\"story\":\"$N\"}" python studio/soundbuild_video.py studio/songs/${{ needs.ask.outputs.song }} 1 out/$N.mp4 --join plan; fi
+            [ -e out/$N.mp4 ] && ffmpeg -v error -y -i out/$N.mp4 -vf scale=540:-2 -crf 27 -preset veryfast -c:a copy out/$N-small.mp4; find out -size +95M -delete      # GitHub takes 100 MB a file
           fi
           git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"

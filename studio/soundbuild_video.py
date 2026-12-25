@@ -187,7 +187,7 @@ def finish(raw, i, plan, cards):
     """Up to size, a breath of grain, a soft edge, the words."""
     import cv2
     t = i / FPS; x = cv2.resize(raw, (W, HT), interpolation=cv2.INTER_CUBIC).astype('f4'); x += (x - cv2.GaussianBlur(x, (0, 0), 1.7)) * .55
-    if 'g' not in _G: g = np.random.default_rng(3).standard_normal((HT + 64, W + 64)).astype('f4'); g = cv2.GaussianBlur(g, (0, 0), .8); _G['g'] = g / g.std() * 2.2; yy, xx = np.mgrid[0:HT, 0:W]; _G['v'] = (1 - .20 * np.clip(np.hypot((xx - W / 2) / W, (yy - HT / 2) / HT) - .32, 0, 1) ** 1.4 * 2).astype('f4')[..., None]
+    if 'g' not in _G: g = np.random.default_rng(3).standard_normal((HT + 64, W + 64)).astype('f4'); g = cv2.GaussianBlur(g, (0, 0), .8); _G['g'] = g / g.std() * 1.5; yy, xx = np.mgrid[0:HT, 0:W]; _G['v'] = (1 - .20 * np.clip(np.hypot((xx - W / 2) / W, (yy - HT / 2) / HT) - .32, 0, 1) ** 1.4 * 2).astype('f4')[..., None]
     r = np.random.default_rng(i); a, b = r.integers(0, 64, 2); x = x * _G['v'] + _G['g'][a:a + HT, b:b + W, None]
     for a, z, L in cards['words']:
         if a - 1e-6 <= t < z: lay(x, L, 1452); break
@@ -205,7 +205,7 @@ def draw(d, frames, scale=SCALE):
 
 def encode(d, frames, out, plan):
     import cv2
-    cards = cards_of(plan); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, HT), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '17'), '-preset', 'medium', '-pix_fmt', 'yuv420p', '-g', '24', out], stdin=subprocess.PIPE)
+    cards = cards_of(plan); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, HT), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', os.environ.get('CQ_CRF', '18'), '-maxrate', '6.6M', '-bufsize', '9M', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-g', '24', out], stdin=subprocess.PIPE)
     for i in frames: p.stdin.write(finish(cv2.imread(os.path.join(d, 'raw', '%05d.png' % i))[..., ::-1], i, plan, cards).tobytes())
     p.stdin.close()
     if p.wait(): sys.exit('soundbuild: ffmpeg failed')
