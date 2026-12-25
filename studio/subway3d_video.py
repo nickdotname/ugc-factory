@@ -82,7 +82,7 @@ def plates(title):
     """The rule (up to the doors) and the song's name, as clear pictures of the film's size."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     f = lambda k, s: ImageFont.truetype(os.path.join(os.path.dirname(HERE), 'fonts', k), s); out = []
-    for rows in ([(RULE[0], f('Inter-Bold.otf', 54), 268, (255, 210, 48)), (RULE[1], f('Inter-Bold.otf', 92), 352, (255, 255, 255)), (RULE[2], f('Inter-Bold.otf', 92), 452, (255, 255, 255))], [(title, f('Inter-SemiBold.otf', 34), 1476, (255, 255, 255))]):
+    for rows in ([(RULE[0], f('Inter-Bold.otf', 54), 196, (255, 210, 48)), (RULE[1], f('Inter-Bold.otf', 92), 280, (255, 255, 255)), (RULE[2], f('Inter-Bold.otf', 92), 380, (255, 255, 255))], [(title, f('Inter-SemiBold.otf', 34), 1476, (255, 255, 255))]):
         sh = Image.new('RGBA', (1080, 1920)); d = ImageDraw.Draw(sh); [d.text((540, y + 3), s, font=k, fill=(8, 6, 20, 235), anchor='mm', stroke_width=3, stroke_fill=(8, 6, 20, 235)) for s, k, y, _c in rows]; im = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)), sh.filter(ImageFilter.GaussianBlur(3))); d = ImageDraw.Draw(im); [d.text((540, y), s, font=k, fill=c + (255,), anchor='mm') for s, k, y, c in rows]; out.append(im)
     return out
 
