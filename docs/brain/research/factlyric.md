@@ -18,6 +18,23 @@ Links: reading.ac.uk/news/2022/Research-News/Secret-lives-of-skin-mites-in-our-f
 **Never say:** that the mites have no anus (the 2022 genome paper refuted it).
 **Ours, not the fact's:** colours, big eyes and faces on the mites; pipes and steel drains outside the face.
 
+## The third pair: an animal and an everyday thing (read 2026-12-25)
+| film | said | source |
+|---|---|---|
+| mantis | the girl *sometimes* eats the guy | PBS NewsHour: "in about a quarter of the encounters where a male approaches a female, he gets eaten"; PMC3338837: it differs a lot between species, and some never do it |
+| mantis | she starts with his head | UC ANR Bug Squad: "She'll bite the head off of her mate and eat it"; PBS: females use the head bite they use on prey |
+| mantis | the rest of him stays on the date | PBS: "some males are able to mount a female and initiate mating even after getting their heads completely bitten off"; UC ANR: "the mating process continues unabated" |
+| flush | a cloud comes out, you can't see it | University of Colorado Boulder, 2022: "tiny water droplets, invisible to the naked eye" |
+| flush | it *can* climb almost five feet in eight seconds | the same: 4.9 feet above the toilet within 8 seconds, measured on a public toilet without a lid; Popular Science gives the same height |
+| flush | some of it lands on things | the same: "the largest droplets tend to settle onto surfaces within seconds" |
+
+Links: pbs.org/newshour/science/praying-mantis-hanky-panky-is-way-weirder-than-you-think · ucanr.edu/blog/bug-squad/article/yes-it-happens-sexual-cannibalism-praying-mantids · pmc.ncbi.nlm.nih.gov/articles/PMC3338837 · colorado.edu/today/2022/12/08/cu-scientists-shine-light-what-comes-when-you-flush · popsci.com/health/how-gross-is-it-to-leave-a-toothbrush-exposed-bathroom-toilet
+
+**Never say:** that a mantis always eats him; that flushing makes anybody ill or that the toothbrush is dirty from it (Popular Science: no evidence of harm; most of what lives on it comes from the mouth); that shutting the lid stops the cloud (a 2024 study found no difference).
+**Ours, not the fact's:** the restaurant, the beetle, the plate of bow ties; the cloud is dyed so that it can be seen; the toothbrush.
+
+The six pairs these two were picked from (only the two drawn are checked): mantis -> "Walk to the Uber, talking about the next date"; flush -> "I don't care ... every night I'm sitting here"; a bowerbird's decorated house -> "talking about the next date"; a cuckoo chick and the other eggs -> "you threw it away and you'll be regretting that for your life"; a wood frog that freezes solid for the winter -> "Can't go outside, it be freezing"; the things in a mattress that eat your skin -> "Got a full platter, yeah I'm eating from the best plate".
+
 ## The next six (hook first)
 **None of these facts has been looked up yet**: they are from memory and need a source before a word is read out.
 

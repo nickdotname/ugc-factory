@@ -109,6 +109,8 @@ P, N, FLOOR = 7.0, 3, -2.3
 class World:
     FONT, WIDE, BIG, LEAD, DROPS, CREDIT, GLSL = 'Montserrat-ExtraBold.ttf', 1.90, .40, 1.10, True, 176, GLSL
 
+    LOOP = N * P                      # the last frame is the first one, three tables further on
+
     def __init__(self, R):
         self.R = R; W = R.word; s = R.sung; D = self.D = R.D; e = R.dur
         self.girl, self.eats, self.guy, self.she, self.head, self.rest, self.stays, self.when, self.done, self.shell = W(0, 'girl'), W(0, 'eats'), W(0, 'guy'), W(1, 'She'), W(1, 'head'), W(2, 'rest'), W(2, 'stays'), W(3, 'And'), W(3, 'done'), W(3, "she'll")

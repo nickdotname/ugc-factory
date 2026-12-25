@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: **factlyric** leaves the body: `mantis` (Subway Maintenance: the rest of him stays on the date, then she'll just *walk to the Uber, talking about the next date*) and `flush` (Won't Be the Same Again: we asked the toilet, it said *I don't care*). Free voice (the page's daily cap was spent). Still paused ([[research/factlyric]]).
 - 2026-12-24: **factlyric** for psychedelic.station, **paused** until Dylan has seen the samples, trial reels: a true, slightly gross fact about your body told dead straight, whose last sentence runs into the hook, then the same place acts the lyrics out. `mites` (Fixation) and `tears` (Won't Be the Same Again); voice Sawyer, 138 credits once, none at night. [[styles]], [[research/factlyric]].
 - 2026-12-24 (22:50, Dylan): maths on @how.does.that must be far better than the 2D cards ("like the more recent content or the 3D content ... even better"): the flat `math` stays off, tomorrow's flat Ulam post is cancelled, new maths explainers are built in 3D like tears/mites.
 - 2026-12-24 (22:27, Dylan): **math.explainer is now @how.does.that**: explainers in general that end in a lyric (`factlyric`: tears, mites; machine builds), booked by hand, plus math3d at most twice a week. `math`, `blocks`, `doubling` off there. Same Instagram id, token and link path (`/toon`).
