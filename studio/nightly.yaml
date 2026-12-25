@@ -573,6 +573,12 @@ targets:
     experiment: true
     per_night: 1
     join: 28
+  - campaign: museum_zoom     # studio/walkin_video.py (2026-12-25): step inside a famous painting, through the door the painter kept shut
+    style: walkin              # hours on one machine: drawn by .github/workflows/walkin_try.yml and booked by hand, never by the nightly run
+    paused: true               # until Dylan has seen the sample; posts_per_day unchanged
+    experiment: true
+    per_night: 0
+    join: 18
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
     experiment: true
