@@ -10561,6 +10561,37 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s06_gags_502481.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "gags",
+   "seed": 502481,
+   "window": [
+    104.95,
+    124.63
+   ],
+   "plan": {
+    "t0": 104.95,
+    "t1": 124.63
+   },
+   "knobs": {
+    "verse": "woodblock",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -11159,6 +11190,11 @@
     "leaf",
     "tea",
     "vermilion"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "woodblock"
    ]
   }
  },
@@ -11892,6 +11928,11 @@
     "leaf",
     "tea",
     "vermilion"
+   ]
+  },
+  "gags": {
+   "verse": [
+    "woodblock"
    ]
   }
  },
