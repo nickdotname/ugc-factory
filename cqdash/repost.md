@@ -6,8 +6,8 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Suspended | 57213 | 5 | 6 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-22/f8ee6d8b-7c40-4eec-85a5-f5eecf641af7.mp4) |
-| 2 | digital.petri.dish | Notta Problem | 54363 | 2 | 2 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-22/63a616ea-4bdb-49f3-a460-3efbf75ecee2.mp4) |
+| 1 | digital.petri.dish | Suspended | 67227 | 5 | 7 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-22/f8ee6d8b-7c40-4eec-85a5-f5eecf641af7.mp4) |
+| 2 | digital.petri.dish | Notta Problem | 55693 | 2 | 3 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-22/63a616ea-4bdb-49f3-a460-3efbf75ecee2.mp4) |
 | 3 | psychedelic.station | Myth of Sisyphus | 467 | 21 | 0 | - | tripintro program · Focus -100 / the board is breathing · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/47d71517-917e-427f-ab81-cb9f95393d6c.mp4) |
 | 4 | psychedelic.station | Notta Problem | 1286 | 8 | 6 | - | tripintro selfmodel · Social -50 / pass the potatoes · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/b8fbcebe-405c-4856-9513-1fc3c635e3db.mp4) |
 | 5 | ascii.terminal.dreams | Passage (Waiting) | 1185 | 6 | 7 | - | cover_ascii tunnel | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/bd34625e-011f-4836-9360-5be20d61289e.mp4) |
