@@ -2286,6 +2286,99 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_spots_375293.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "spots",
+   "seed": 375293,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 26.973,
+    "t1": 48.945,
+    "place": "flats",
+    "spots": [
+     0.0,
+     0.385,
+     0.538,
+     0.846
+    ],
+    "sound": {
+     "lufs": -13.9,
+     "peak": -1.5,
+     "true_level_db": [
+      -56.5,
+      -50.9,
+      -48.6,
+      -40.7,
+      -36.4,
+      -34.8,
+      -29.2,
+      -24.7,
+      -24.4,
+      -17.0,
+      -17.0,
+      -17.5,
+      -0.8,
+      -0.7,
+      -0.9,
+      -1.0,
+      -0.0,
+      -0.1,
+      1.3,
+      0.5,
+      -1.3,
+      -21.7,
+      -46.7
+     ],
+     "heard_level_db": [
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -9.9,
+      -8.4,
+      -8.3,
+      -5.8,
+      -5.8,
+      -5.9,
+      -0.3,
+      -0.2,
+      -0.3,
+      -0.3,
+      -0.0,
+      -0.0,
+      0.4,
+      0.2,
+      -0.5,
+      -7.4,
+      -10.0
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "flats",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_01.mp4"
   }
  ],
  "offers": {
