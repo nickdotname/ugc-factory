@@ -185,7 +185,7 @@ def groups(words):
         if g and g['b'] == w['b'] and g['w'][-1][-1] not in '.?!,' and len(' '.join(g['w'] + [w['w']])) <= 17 and len(g['w']) < 3: g['w'].append(w['w']); g['t1'] = w['t1']
         else: out.append(dict(w=[w['w']], t0=w['t0'], t1=w['t1'], b=w['b']))
     for a, b in zip(out, out[1:]): a['t1'] = b['t0'] if b['t0'] - a['t1'] < .5 else a['t1'] + .25
-    if out: out[-1]['t1'] += .3
+    if out: out[-1]['t1'] += .3; out[0]['t0'] = 0.0 if out[0]['t0'] < .5 else out[0]['t0']      # the question's first words are there on frame 0
     return [dict(t=' '.join(g['w']), t0=g['t0'], t1=g['t1']) for g in out]
 
 
@@ -250,8 +250,9 @@ def sheet(d, plan, ts, out, scale):
     fr = [min(plan['n'] - 1, int(round(t * FPS))) for t in ts]; draw(d, sorted(set(fr)), scale); cards = cards_of(plan); ims = [cv2.resize(finish(cv2.imread(os.path.join(d, 'raw', '%05d.png' % i))[..., ::-1], i, plan, cards), (360, 640), interpolation=cv2.INTER_AREA) for i in fr]; k = min(6, len(ims)); ims += [np.zeros_like(ims[0])] * (-len(ims) % k); cv2.imwrite(out, np.vstack([np.hstack(ims[j:j + k]) for j in range(0, len(ims), k)])[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 88])
 
 
+TAGS = 'h264_metadata=matrix_coefficients=6:colour_primaries=1:transfer_characteristics=1:video_full_range_flag=0'      # what ffmpeg made of our RGB (601 numbers, limited range), written down so that a player does not guess 709
 def join(parts, wav, out, dur):
-    l = out + '.txt'; open(l, 'w').write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts)); r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', l, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-t', '%.3f' % dur, '-movflags', '+faststart', out]); os.remove(l)
+    l = out + '.txt'; open(l, 'w').write(''.join("file '%s'\n" % os.path.abspath(p) for p in parts)); r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', l, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-bsf:v', TAGS, '-c:a', 'copy', '-t', '%.3f' % dur, '-movflags', '+faststart', out]); os.remove(l)
     if r.returncode: sys.exit('soundbuild: could not join the parts')
 
 

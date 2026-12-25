@@ -19,7 +19,7 @@ def test_the_plan(st):
     on = lambda t: abs((t - p['drop']) / PER - round((t - p['drop']) / PER)) < .05
     assert all(on(s['t0']) for s in q if s['t0'] >= p['drop']) and round((p['open'] - p['drop']) / PER) % 8 == 0 and p['open'] == pytest.approx(q[-1]['t0'], abs=.01)      # the record opens on a phrase, where the last look begins
     assert all(c['t1'] <= p['drop'] and c['stage'] in X.STAGES for c in p['cues']) and max(s['t1'] - s['t0'] for s in q) < 8.5
-    assert not [w for w in p['words'] if w['t1'] > p['dur']]
+    assert not [w for w in p['words'] if w['t1'] > p['dur']] and X.groups(p['words'])[0]['t0'] == 0
 
 
 @pytest.mark.parametrize('st', FILMS)
