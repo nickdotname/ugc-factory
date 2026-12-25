@@ -6,16 +6,19 @@ import math, os, random
 import bpy
 from bpy_extras.object_utils import world_to_camera_view
 from mathutils import Vector
+from figure import ell, figure
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 WARM, AMBER, CREAM, RED = (1.0, .38, .10), (1.0, .33, .065), (1.0, .50, .20), (1.0, .06, .02)
+
+LAMP = 8.0                    # the paints are nearly black, so a lamp has to be strong to leave a pool
 
 
 def lin(r, g, b): return tuple((c / 255 / 12.92) if c / 255 <= .04045 else ((c / 255 + .055) / 1.055) ** 2.4 for c in (r, g, b))
 
 
 class Scene:
-    def __init__(self, seed, cam, fov_w, far=260.0, near=30.0, low=(50, 72, 178), high=(15, 20, 74), top=.62, shift=.0, look=0.0, ambient=1.0):
+    def __init__(self, seed, cam, fov_w, far=260.0, near=30.0, low=(50, 72, 178), high=(15, 20, 74), top=.62, shift=.0, look=0.0, ambient=2.6):
         """cam: where the eye is; it looks along +y. fov_w: metres across the frame at 1 m away. far: how fast the fog
         closes (metres past `near`). low/high: the fog's colour at the horizon and overhead (sRGB). shift: how much of
         the frame lies above the horizon (0 = half)."""
@@ -66,7 +69,7 @@ class Scene:
         bg = nt.nodes.new('ShaderNodeBackground'); nt.links.new(self._sky(nt, sep.outputs['Z']), bg.inputs['Color'])
         lp = nt.nodes.new('ShaderNodeLightPath'); seen = self._math(nt, 'MAXIMUM', lp.outputs['Is Camera Ray'], lp.outputs['Is Glossy Ray'])
         self.sky_on = nt.nodes.new('ShaderNodeValue'); self.sky_on.outputs[0].default_value = 1.0
-        st = self._math(nt, 'MULTIPLY', self._math(nt, 'MAXIMUM', seen, amb), self.sky_on.outputs[0]); nt.links.new(st, bg.inputs['Strength'])
+        st = self._math(nt, 'MULTIPLY', self._math(nt, 'MAXIMUM', seen, self._math(nt, 'MULTIPLY', self._math(nt, 'SUBTRACT', 1.0, seen), amb)), self.sky_on.outputs[0]); nt.links.new(st, bg.inputs['Strength'])
         out = nt.nodes.new('ShaderNodeOutputWorld'); nt.links.new(bg.outputs[0], out.inputs[0])
 
     def _finish(self, m, sh):
@@ -106,7 +109,7 @@ class Scene:
         self._finish(m, e.outputs[0]); self.mats['win'] = m; self.groups.setdefault('win', []).append((e.inputs[1], 1.0)); return 'win'
 
     def lamp(self, group, at, power, size=.15, rgb=WARM, kind='POINT', aim=None, spot=1.6, sx=None, sy=None):
-        l = bpy.data.lights.new(group, kind); l.energy = power; l.color = rgb
+        power *= LAMP; l = bpy.data.lights.new(group, kind); l.energy = power; l.color = rgb
         if kind == 'AREA': l.shape = 'RECTANGLE'; l.size = sx; l.size_y = sy
         else: l.shadow_soft_size = size
         if kind == 'SPOT': l.spot_size = spot; l.spot_blend = .7
@@ -149,7 +152,7 @@ class Scene:
 
     def window(self, a, b, c, d, bright, order, white=0.0): self.quad(self._winmat(), a, b, c, d, (bright, bright * order, bright * white, 1))
 
-    def windows(self, x0, x1, z0, z1, y, floor=3.2, bay=2.2, lit=.1, size=(.55, .5), order=None, side=None, bright=(.25, 1.1)):
+    def windows(self, x0, x1, z0, z1, y, floor=3.2, bay=2.2, lit=.1, size=(.5, .42), order=None, side=None, bright=(.25, 1.1)):
         """A grid of far windows on a wall facing us (side: on the wall x = side, running in y from x0 to x1). Offices
         light in runs, flats one by one."""
         r = self.r; nx, nz = max(1, int((x1 - x0) / bay)), max(1, int((z1 - z0) / floor)); bx = (x1 - x0) / nx; run = 0
@@ -195,7 +198,7 @@ class Scene:
         for k, (f, top) in enumerate(cuts):
             ww, t = w * f, h * top; self.box(m, x - ww / 2, y + (1 - f) * dp / 3, z if k else z0, x + ww / 2, y + dp, t)
             self.box(m, x - ww / 2 - .25 * scale, y + (1 - f) * dp / 3 - .25 * scale, t - .1, x + ww / 2 + .25 * scale, y + dp, t + .5 * scale)
-            if lit: self.windows(x - ww / 2 + ww * .04, x + ww / 2 - ww * .04, max(z, 2), t - 1.5, y + (1 - f) * dp / 3, floor * scale, bay * scale, lit, order=order)
+            if lit: self.windows(x - ww / 2 + ww * .04, x + ww / 2 - ww * .04, max(z, 2), t - 1.5, y + (1 - f) * dp / 3, floor * scale ** .7, bay * scale ** .7, lit, order=order)
             z = t
         if style == 'spire': self.beam(m, (x, y + dp / 2, h), (x, y + dp / 2, h * 1.16), .012 * h * .6)
         elif style in ('flat', 'step') and r.random() < .7: self.roof(m, x - ww / 2, x + ww / 2, y, h, dp, 1.0, scale)
@@ -260,7 +263,7 @@ class Scene:
 
     def car_back(self, x, y, m='car', w=1.75, tail=None, z=0.0, h=1.34):
         """The same saloon seen from behind."""
-        prof = [(-.5, .3), (-.5, .88), (-.40, .92), (-.33, h), (.33, h), (.40, .92), (.5, .88), (.5, .3)]
+        prof = [(-.5, .3), (-.5, .86), (-.43, .92), (-.365, h), (.365, h), (.43, .92), (.5, .86), (.5, .3)]
         a = [(x + p * w, y - 2.2 if q < 1 else y - 1.1, z + q) for p, q in prof]; b = [(x + p * w, y + 2.2 if q < 1 else y + .9, z + q) for p, q in prof]
         self.poly(m, a[:3] + a[5:]); self.quad(m, a[2], a[3], a[4], a[5]); self.quad('pane', *[(p[0] * .97 + x * .03, p[1] - .02, p[2] - (.05 if k in (1, 2) else -.04)) for k, p in enumerate((a[2], a[3], a[4], a[5]))])
         for k in range(len(a)): self.quad(m, a[k], a[(k + 1) % len(a)], b[(k + 1) % len(a)], b[k])
@@ -299,38 +302,3 @@ class Scene:
         """Where a point of the world is on the picture (0..1 from the top left), and how much of the frame's height a metre is there."""
         a = world_to_camera_view(self.s, self.cam, Vector(p)); b = world_to_camera_view(self.s, self.cam, Vector(p) + Vector((0, 0, 1)))
         return [round(a.x, 5), round(1 - a.y, 5), round(b.y - a.y, 5), round((Vector(p) - self.cam_at).length, 2)]
-
-
-def ell(cx, cz, rx, rz, n=18, rot=0.0):
-    c, s = math.cos(rot), math.sin(rot); return [(cx + rx * math.cos(a) * c - rz * math.sin(a) * s, cz + rx * math.cos(a) * s + rz * math.sin(a) * c) for a in (2 * math.pi * k / n for k in range(n))]
-
-
-def limb(a, b, w0, w1):
-    dx, dz = b[0] - a[0], b[1] - a[1]; L = math.hypot(dx, dz) or 1; nx, nz = -dz / L, dx / L
-    return [(a[0] + nx * w0, a[1] + nz * w0), (b[0] + nx * w1, b[1] + nz * w1), (b[0] - nx * w1, b[1] - nz * w1), (a[0] - nx * w0, a[1] - nz * w0)]
-
-
-def figure(pose='side', phase=0.0, tape=True):
-    """Our walker as flat shapes, height 1, facing +x: a long coat, a woolly hat, a video tape under the arm. phase: one
-    whole stride (two steps) is 0..1. `side` walks across, `back` walks away, `stand` waits."""
-    P = []; tau = 2 * math.pi; walk = 0 if pose == 'stand' else 1; hip = .50 + .008 * walk * math.cos(2 * tau * phase)
-    if pose in ('side', 'stand'):
-        for k, off in ((0, 0.0), (1, .5)):
-            a = tau * (phase + off); th = walk * .42 * math.sin(a); kn = walk * max(0, .75 * math.sin(a + 1.15)) * (.5 + .5 * math.cos(a) > .12) + (.03 if not walk else 0)
-            if not walk: th = .05 if k else -.05
-            K = (math.sin(th) * .24, hip - math.cos(th) * .24); F = (K[0] + math.sin(th - kn) * .245, K[1] - math.cos(th - kn) * .235); low = min(0, F[1] - .012); F = (F[0], F[1] - low * 0)
-            P += [limb((0, hip), K, .046, .036), limb(K, F, .034, .022), [(F[0] - .025, F[1] + .012), (F[0] + .012, F[1] + .022), (F[0] + .075, F[1] - .004), (F[0] + .078, F[1] - .022), (F[0] - .028, F[1] - .022)], ell(*K, .036, .036, 10)]
-        sw = walk * .035 * math.sin(tau * phase * 2 + .6)
-        P.append([(-.055, .80), (.045, .81), (.075, .72), (.072, .58), (.098, .44), (.118 + sw * .5, .30), (-.105 - sw, .285), (-.088, .44), (-.075, .60), (-.082, .72)])
-        ar = walk * .33 * math.sin(tau * (phase + .5)); E = (.0 + math.sin(ar) * .15, .77 - math.cos(ar) * .15); Hn = (E[0] + math.sin(ar + .35) * .14, E[1] - math.cos(ar + .35) * .13)
-        P += [limb((0, .775), E, .036, .028), limb(E, Hn, .028, .02)]
-        if tape: P.append([(-.01, .60), (.115, .615), (.112, .665), (-.013, .652)])
-        P += [[(-.03, .79), (.032, .79), (.03, .86), (-.028, .86)], ell(.012, .905, .049, .058), [(.055, .915), (.074, .895), (.052, .888)], ell(.006, .935, .056, .042, 16, .1), [(-.054, .915), (.066, .925), (.064, .95), (-.055, .943)], ell(-.01, .985, .017, .015, 8), [(-.045, .80), (.045, .80), (.052, .835), (-.052, .835)]]
-    else:
-        for s, off in ((-1, 0.0), (1, .5)):
-            up = .055 * max(0, math.sin(tau * (phase + off))); P += [limb((s * .042, hip), (s * .046, .25 + up * .5), .046, .036), limb((s * .046, .25 + up * .5), (s * .044, .02 + up), .036, .024), [(s * .044 - .03, up), (s * .044 + .03, up), (s * .044 + .026, up + .035), (s * .044 - .026, up + .035)]]
-        sw = .012 * math.sin(tau * phase)
-        P += [[(-.105, .79), (-.045, .83), (.045, .83), (.105, .79), (.098, .62), (.115 + sw, .30), (-.115 + sw, .30), (-.098, .62)], limb((-.10, .775), (-.135, .52 + sw), .032, .022), limb((.10, .775), (.128, .60), .032, .024)]
-        if tape: P.append([(.085, .565), (.155, .565), (.155, .60), (.085, .60)])
-        P += [[(-.03, .80), (.03, .80), (.03, .87), (-.03, .87)], ell(0, .91, .048, .058), ell(0, .937, .054, .042), [(-.057, .905), (.057, .905), (.057, .94), (-.057, .94)], ell(0, .985, .017, .015, 8), [(-.052, .80), (.052, .80), (.055, .84), (-.055, .84)]]
-    return P

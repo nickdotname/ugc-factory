@@ -28,8 +28,6 @@ def only(S, group):
             v = p if g == group else 0.0
             if hasattr(ob, 'energy'): ob.energy = v
             else: ob.default_value = v
-    for o in S.s.objects:
-        if o.type == 'LIGHT': o.hide_render = o.data.energy == 0
     S.fog_em.inputs['Strength'].default_value = 0.0 if group else 1.0; S.sky_on.outputs[0].default_value = 0.0 if group else 1.0
 
 
@@ -55,6 +53,8 @@ def main(place, seed, out, w, h, spp, opts, want=None):
     for k, v in S.anchor.items():
         pt = lambda p: S.at(p); A[k] = pt(v) if isinstance(v, tuple) and len(v) == 3 and all(isinstance(x, (int, float)) for x in v) else [pt(p) if isinstance(p, tuple) and isinstance(p[0], (int, float)) and len(p) == 3 else [pt(q) for q in p] if isinstance(p, list) else p for p in v] if isinstance(v, list) else v
     A['groups'] = sorted(S.groups); A['horizon'] = S.at((S.cam_at.x, S.cam_at.y + 5000, S.cam_at.z))[1]
+    if 'walk' in S.anchor: A['walk_w'] = [list(q) for q in S.anchor['walk']]
+    A['cam'] = [*S.cam_at, S.fov, S.cam.data.shift_y]
     if keep('base'): S.s.cycles.diffuse_bounces = 1; only(S, None); shoot(S, os.path.join(out, 'base.exr')); S.s.cycles.diffuse_bounces = 3
     for g in S.groups:
         if not keep(g): continue
