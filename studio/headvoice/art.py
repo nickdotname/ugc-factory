@@ -81,7 +81,7 @@ BLUE = dict(who='blue', hw=122, hh=132, skin='#EFAF86', hc='#C9822E', coat='#3C4
 PRIEST = dict(who='priest', hw=112, hh=140, skin='#D9A98C', hc='#CFC8DA', coat='#2B2540', shirt='#2B2540', nose='hook', collar=1)
 GRAN = dict(who='gran', hw=116, hh=122, skin='#F6BFA6', hc='#F1ECF8', coat='#7A5BA6', shirt='#7A5BA6', nose='round', specs=1, lips='#C9304F')
 
-REST = dict(turn=0., tilt=0., dx=0., dy=0., lx=0., ly=0., lid=.12, low=0., brow=0., knit=0., mood=0., pupil=.5, sweat=0., cup=0., plead=0., side=0., cheek=.35, puff=0.)
+REST = dict(turn=0., tilt=0., dx=0., dy=0., lx=0., ly=0., lid=.12, low=0., brow=0., knit=0., mood=0., pupil=.5, sweat=0., cup=0., plead=0., side=0., cheek=.35, puff=0., gape=0.)
 
 
 def curls(p, hw, hh, c, front, sway=0.):
@@ -163,7 +163,7 @@ def player(p, t, x, y, s, c, a, say=(0., 1.), rings=0., seed=0, body=True, blink
             else: p.soft([(n - 6, 4), (n + 30, 40), (n + 2, 62)], False).line(INK, 8)
             o, w = say; my = hh * .66; mx = fx * 1.2 + 22 * a['side']
             if c.get('lips') and o < .07: q = 12 * a['mood']; w = 33; p.soft([(mx - w, my - q), (mx - 11, my - 9 + q * .2), (mx, my - 5 + q * .3), (mx + 11, my - 9 + q * .2), (mx + w, my - q), (mx, my + 13 + q * .6)]).both(c['lips'], INK, 6); p.soft([(mx - w, my - q), (mx, my + q * .55 + 2), (mx + w, my - q)], False).line(INK, 5)
-            else: mouth(p, mx, my, 38, o, w, a['mood'], a['side'])
+            else: mouth(p, mx, my, 38 * (1 + .25 * a['gape']), o, w, a['mood'], a['side'])
             if g: p.soft([(mx - 46, my - 20), (mx - 50, my - 4)], False).line(INK, 5, .4); p.soft([(mx + 46, my - 20), (mx + 50, my - 4)], False).line(INK, 5, .4); curls(p, hw, hh, c['hc'], True, fx * .35); [ball(p, sx * (hw + 10) - fx * .5, hh * .42, 13, '#FFF6DF', 6) for sx in (-1, 1)]
             if c.get('hat'):
                 solid(p, [(-hw - 10, hh * .02), (-hw - 6, -hh * .6), (0, -hh * .95), (hw + 6, -hh * .6), (hw + 10, hh * .02), (hw * .80 + fx * .4, -hh * .36), (hw * .3 + fx * .5, -hh * .47), (-hw * .2 + fx * .5, -hh * .39), (-hw * .72 + fx * .4, -hh * .44)], c['hc'], 8, -14, -8, .3); hat(p, c['hat'], hw, t, -hh * .60, fx * .28, hatsway)

@@ -174,14 +174,18 @@ def paint(s):
     rim = (warm * (.42 + .25 * lift) * (1 - .6 * kk) + (bgr('#7CF0E0') * .5 + bgr('#FF9BD0') * .5) * .62 * kk) * (1 - .5 * s['dim'])
     img = lay(img, G, 1.02 + .06 * s['lamp'], warm * .30, .55, Z, far * .5 if s['focus'] != 'gran' else 0)
     pl = look(cam, FLOW); flowers(pl, t, s['flowers']); Lb = np.clip(L * .55 + .52, 0, 1.25); img = lay(img, pl.layer(), Lb, rim * .7, .5, Z, far * .8)
-    if s['priest']: pr = look(cam, PRI); player(pr, t, 940, 960, .62, PRIEST, s['pri'], s['say']['priest'], 0, seed=5, blink=not s['frozen']); img = lay(img, pr.layer(), Lb, rim * .7, .5, Z, far * .7)
+    if s['priest']: pr = look(cam, PRI); player(pr, t, 948, 896, .68, PRIEST, s['pri'], s['say']['priest'], 0, seed=5, blink=not s['frozen']); img = lay(img, pr.layer(), Lb, rim * .7, .5, Z, far * .7)
     if far > .6 and s['focus'] != 'gran': img = img * .90
     img = img + beam * .16; img = lay(img, F, np.clip(Lb + .08, 0, 1.2) * (1 - .5 * s['dim']), rim, .6, cam[2], soft, 1.)
     if s['pews']: pw = look(cam, PEW); pews(pw, t); c, al = pw.layer(); q_ = blur(np.dstack([c, al]), 13); rr = big(np.clip(quarter(q_[..., 3]) - shift(quarter(q_[..., 3]), 0, 5), 0, 1)); img = img * (1 - q_[..., 3:]) + q_[..., :3] + rr[..., None] * rim * .5
     if s['flowers'].get('petals'):                                                         # petals going up past them, some near the lens
+        mh = matrix(cam, FIG); hx, hy = mh[0] @ (345, 1130, 1), mh[1] @ (345, 1130, 1)          # `clear`: none of them crosses Red's face
         for near_ in (0, 1):
             fp = Pen(); rn = k.rnd(21 + near_); n_ = 9 if near_ else 16; al = s['flowers']['petals']
-            for i in range(n_): bx, by, sp, ro, sz = rn.rand(5); X = bx * W + 50 * sin(t * .9 + ro * 9); Y = H + 160 - ((by * 2300 + (120 + 120 * sp) * (1 + near_) * t) % 2300); z_ = (.55 + .5 * sz) * (2.1 if near_ else 1.); fp.at(X, Y, ro * 360 + 50 * t * (sp - .5), z_, z_ * (.45 + .55 * abs(sin(t * 1.1 + ro * 7)))).__enter__(); solid(fp, [(0, -46), (30, -10), (18, 34), (0, 46), (-18, 34), (-30, -10)], ('#FFC2D2', '#FFDB94', '#BFECDD', '#FFFDF2')[i % 4], 6); fp.c.restore()
+            for i in range(n_):
+                bx, by, sp, ro, sz = rn.rand(5); X = bx * W + 50 * sin(t * .9 + ro * 9); Y = H + 160 - ((by * 2300 + (120 + 120 * sp) * (1 + near_) * t) % 2300); z_ = (.55 + .5 * sz) * (2.1 if near_ else 1.) * (1 if not s.get('clear') else clamp((math.hypot(X - hx, (Y - hy) * .8) - (205 + 60 * near_) * cam[2] * .88) / 90))
+                if z_ < .02: continue
+                fp.at(X, Y, ro * 360 + 50 * t * (sp - .5), z_, z_ * (.45 + .55 * abs(sin(t * 1.1 + ro * 7)))).__enter__(); solid(fp, [(0, -46), (30, -10), (18, 34), (0, 46), (-18, 34), (-30, -10)], ('#FFC2D2', '#FFDB94', '#BFECDD', '#FFFDF2')[i % 4], 6); fp.c.restore()
             c_, a_ = fp.layer(); q_ = blur(np.dstack([c_, a_]), 9 if near_ else 0) * al * (1 - .8 * s['dim']); img = img * (1 - q_[..., 3:]) + q_[..., :3]
     # dust, then the grade
     D = np.zeros((H // 4, W // 4, 3), 'f4'); rn = k.rnd(11); z = cam[2]
