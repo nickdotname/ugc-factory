@@ -1,0 +1,8 @@
+Time: 00:34.92 (Saving: 00:00.02)
+Time: 00:14.42 (Saving: 00:00.02)
+Time: 00:25.41 (Saving: 00:00.02)
+Time: 00:00.63 (Saving: 00:00.01)
+Time: 00:07.01 (Saving: 00:00.01)
+Time: 00:06.49 (Saving: 00:00.01)
+night80 bus 540x960 2 lights 89 s
+exit 0 4 cpus
