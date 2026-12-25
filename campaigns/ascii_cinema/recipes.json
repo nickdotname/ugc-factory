@@ -4197,6 +4197,94 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_cover_360369.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "cover",
+   "seed": 360369,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "window": [
+     65.62,
+     78.95
+    ],
+    "piece": "sorted_water_lilies",
+    "band": false,
+    "trial": false,
+    "title": "Bridge over a Pond of Water Lilies",
+    "artist": "Claude Monet",
+    "year": "1899",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Bridge_over_a_Pond_of_Water_Lilies_MET_DT1854.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_water_lilies",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s03_cover_113475.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "cover",
+   "seed": 113475,
+   "window": [
+    60.07,
+    72.38
+   ],
+   "plan": {
+    "window": [
+     60.07,
+     72.38
+    ],
+    "piece": "sorted_great_wave",
+    "band": false,
+    "trial": false,
+    "title": "The Great Wave off Kanagawa",
+    "artist": "Katsushika Hokusai",
+    "year": "c. 1831",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_great_wave",
+    "opener": "print",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.63,
+    "bass": 0.36,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -4479,19 +4567,22 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": null,
    "cinema": null,
-   "cover": null
+   "cover": 11,
+   "stunt": null
   },
   "subjects": {
    "sides": 2,
    "cinema": 0,
-   "cover": 11
+   "cover": 11,
+   "stunt": 0
   },
   "extra": [
-   "cover"
+   "cover",
+   "stunt"
   ],
   "winners": []
  }
