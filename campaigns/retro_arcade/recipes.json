@@ -3056,6 +3056,71 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_boss_146612.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "boss",
+   "seed": 146612,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "t0": 104.4288,
+    "t1": 123.21279999999999
+   },
+   "knobs": {
+    "boss": "printer",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_boss_718741.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "boss",
+   "seed": 718741,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 88.5551,
+    "t1": 105.0581,
+    "trial": true
+   },
+   "knobs": {
+    "boss": "microwave",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
