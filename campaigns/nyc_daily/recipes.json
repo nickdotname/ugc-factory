@@ -3836,6 +3836,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_nycdata_519854.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "nycdata",
+   "seed": 519854,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.311,
+    "t1": 22.711,
+    "what": "rats",
+    "trial": true
+   },
+   "knobs": {
+    "topic": "rats",
+    "palette": "toxic",
+    "turn": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -4185,7 +4220,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "nycroute": null,
    "nycdata": null,
@@ -4197,7 +4232,7 @@
    "nycroute": 4,
    "nycdata": 4,
    "held": 1,
-   "slice": 0,
+   "slice": 5,
    "postcard": 10
   },
   "extra": [
