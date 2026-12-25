@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T11:43:33.294600Z",
+  "generated_at": "2026-12-25T09:35:19.550132Z",
   "items": [
     {
       "id": "598b1b58-1010-4eda-bbf2-5fda94a61c54",
@@ -373,114 +373,6 @@
       "last_error": null
     },
     {
-      "id": "a900e756-79ef-4101-b051-9a5f8825f349",
-      "scheduled_for": "2026-12-24T12:50:00-05:00",
-      "rendered_at": "2026-12-24T09:35:07.626761Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-24/a900e756-79ef-4101-b051-9a5f8825f349.mp4",
-      "caption": "match point, decided by the drummer\n🎧 Won't Be the Same Again – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.43,
-        "anchor_y": 0.515,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "wont_be_the_same_again",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Won't Be the Same Again · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-051a7f75-55f0-4c53-9cbd-60f09619d841",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T12:50:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "bedfa4c9-84cf-4ac7-9b9c-abfdd6a91b55",
-      "scheduled_for": "2026-12-24T15:02:00-05:00",
-      "rendered_at": "2026-12-24T09:35:07.626761Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-24/bedfa4c9-84cf-4ac7-9b9c-abfdd6a91b55.mp4",
-      "caption": "what a black hole does to a python file, in ASCII\nthe nearest letters go first, the corners hold on longest\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.656,
-        "anchor_y": 0.63,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e064e9a9-d62b-4763-ab51-9bf60e9ce797",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T15:02:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "199049e6-7b66-4813-b81f-fc96d154a677",
       "scheduled_for": "2026-12-24T17:14:00-05:00",
       "rendered_at": "2026-12-23T12:04:06.580747Z",
@@ -693,24 +585,24 @@
       "last_error": null
     },
     {
-      "id": "a2eaef89-a56a-4c74-ad18-7aca8aab27e1",
+      "id": "8195e3d3-ba58-4449-a1f0-a2ec7d2c2e25",
       "scheduled_for": "2026-12-25T15:02:00-05:00",
-      "rendered_at": "2026-12-24T09:35:07.626761Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-24/a2eaef89-a56a-4c74-ad18-7aca8aab27e1.mp4",
-      "caption": "every side comes home, in ASCII\nwatch the moves run out\n🎧 Passage (Waiting) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "rendered_at": "2026-12-25T09:35:19.550132Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-25/8195e3d3-ba58-4449-a1f0-a2ec7d2c2e25.mp4",
+      "caption": "nobody drew the light. it's just where the letters are thin\nredrawn in about sixty lines of numpy, the code is underneath\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_09.mp4",
+        "hook": "hook_18.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.654,
-        "anchor_y": 0.326,
+        "anchor_x": 0.652,
+        "anchor_y": 0.458,
         "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -719,28 +611,18 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "passage_waiting",
+      "creative": "talk",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Passage (Waiting) – @close__quarters (EDUCATION, out now)",
+      "first_comment": "♪ Talk — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-45d7bbc6-6b0e-4e8e-b3c2-8ff83a62e943",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T19:26:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -852,11 +734,11 @@
       "last_error": null
     },
     {
-      "id": "c5894d58-d103-4f30-8a8b-bb71d5909ed3",
+      "id": "e3ffb53c-ab5c-4114-ae90-f0726d1124e4",
       "scheduled_for": "2026-12-25T21:38:00-05:00",
-      "rendered_at": "2026-12-24T11:33:27.620053Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-24/c5894d58-d103-4f30-8a8b-bb71d5909ed3.mp4",
-      "caption": "the shot goes up on one hit and drops on the next\n🎧 Prologue: Before – @close__quarters #pixelart #voxelart #creativecoding #generativeart #python",
+      "rendered_at": "2026-12-25T09:35:19.550132Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-25/e3ffb53c-ab5c-4114-ae90-f0726d1124e4.mp4",
+      "caption": "the letters don't move. they get swapped, thirty times a second\nevery line of the court runs to one vanishing point; the code is underneath\n🎧 Recess (Rewind) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
         "hook": "hook_17.mp4",
@@ -866,42 +748,30 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.417,
-        "anchor_y": 0.528,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.677,
+        "anchor_y": 0.358,
+        "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "recess_rewind",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Prologue: Before – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5074832f-f0be-4e3f-8f3c-d4c77c121cd3",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T17:14:00-05:00"
-        }
-      ],
+      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
