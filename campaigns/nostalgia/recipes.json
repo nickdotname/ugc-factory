@@ -3896,6 +3896,77 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_memory_117468.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "memory",
+   "seed": 117468,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 76.42,
+    "t1": 100.42
+   },
+   "knobs": {
+    "script": "sunday",
+    "format": "dayarc",
+    "credit": "end",
+    "duo": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_memory_973276.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "memory",
+   "seed": 973276,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "t0": 53.01,
+    "t1": 77.00999999999999,
+    "trial": true
+   },
+   "knobs": {
+    "script": "firstday",
+    "format": "dayarc",
+    "credit": "none",
+    "duo": "none",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "menu": {
@@ -4307,7 +4378,7 @@
   },
   "memory": {
    "format": [
-    "nap"
+    "dayarc"
    ],
    "script": [
     "3A",
