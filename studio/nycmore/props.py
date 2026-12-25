@@ -69,13 +69,15 @@ def home(K, x0=0.0, y0=0.0, z=24.0, turn=135.0):
     H.box((-.5, 0, -.52), (1.2, 26, .22), rose); H.box((-.55, 0, -1.02), (1.0, 26, .18), cream)
     for y in np.arange(-12.8, 12.9, .52): H.box((-.10, y, -.84), (.42, .28, .32), cream)
     B.box((-.85, 0, -1.04), (.36, 26, .75), brick); B.box((-5.2, 0, -1.35), (8, 25.4, .3), '#4a3048')
-    # the tank
-    W.lathe((-6.2, 6.2, 3.1), [(1.95, 0), (2.0, .1), (1.92, 4.0), (1.9, 4.1)], '#b87a48', 40); W.lathe((-6.2, 6.2, 7.2), [(2.2, 0), (.12, 1.35), (.10, 1.7), (0.02, 1.75)], '#5b3157', 28)
-    for q in (.5, 1.5, 2.5, 3.5): I.lathe((-6.2, 6.2, 3.1 + q), [(2.0, 0), (2.05, .03), (2.05, .09), (2.0, .12)], '#3a2440', 40)
-    for a in range(4): c, s = (1.45 if a % 2 else -1.45), (1.45 if a > 1 else -1.45); I.box((-6.2 + c, 6.2 + s, -1.1), (.2, .2, 4.2), '#3a2440')
-    for s in (-1, 1):
-        for q in (0, 1): I.tube([(-6.2 - 1.45, 6.2 + s * 1.45, q * 1.9 - 1), (-6.2 + 1.45, 6.2 + s * 1.45, q * 1.9 + .9)], .05, '#3a2440', 5); I.tube([(-6.2 + s * 1.45, 6.2 - 1.45, q * 1.9 - 1), (-6.2 + s * 1.45, 6.2 + 1.45, q * 1.9 + .9)], .05, '#3a2440', 5)
-    I.box((-6.2, 6.2, 2.95), (4.1, 4.1, .18), '#3a2440'); B.box((-4.2, -5.0, -1.1), (1.5, 2.2, 3.4), '#a8604e'); H.box((-4.2, -5.0, 2.3), (1.9, 2.6, .32), cream); [B.box((-4.2, -5.0 + s * .5, 2.6), (.6, .6, .7), '#4a2b3e') for s in (-1, 1)]
+    # two tanks: one behind the ledge, one on a lower roof over the street, in the picture as he stands
+    for tx, ty, tz in ((-6.2, -9.5, 0.0), (17.0, -13.5, -7.2)):
+        W.lathe((tx, ty, tz + 3.1), [(1.95, 0), (2.0, .1), (1.92, 4.0), (1.9, 4.1)], '#b87a48', 40); W.lathe((tx, ty, tz + 7.2), [(2.2, 0), (.12, 1.35), (.10, 1.7), (0.02, 1.75)], '#5b3157', 28)
+        for q in (.5, 1.5, 2.5, 3.5): I.lathe((tx, ty, tz + 3.1 + q), [(2.0, 0), (2.05, .03), (2.05, .09), (2.0, .12)], '#3a2440', 40)
+        for a in range(4): I.box((tx + (1.45 if a % 2 else -1.45), ty + (1.45 if a > 1 else -1.45), tz - 1.1), (.2, .2, 4.2), '#3a2440')
+        for s in (-1, 1):
+            for q in (0, 1): I.tube([(tx - 1.45, ty + s * 1.45, tz + q * 1.9 - 1), (tx + 1.45, ty + s * 1.45, tz + q * 1.9 + .9)], .05, '#3a2440', 5); I.tube([(tx + s * 1.45, ty - 1.45, tz + q * 1.9 - 1), (tx + s * 1.45, ty + 1.45, tz + q * 1.9 + .9)], .05, '#3a2440', 5)
+        I.box((tx, ty, tz + 2.95), (4.1, 4.1, .18), '#3a2440')
+    B.box((17.0, -13.5, -z), (11, 11, z - 8.3), brick); H.box((17.0, -13.5, -8.3), (11.6, 11.6, .4), cream); B.box((-4.2, -5.0, -1.1), (1.5, 2.2, 3.4), '#a8604e'); H.box((-4.2, -5.0, 2.3), (1.9, 2.6, .32), cream); [B.box((-4.2, -5.0 + s * .5, 2.6), (.6, .6, .7), '#4a2b3e') for s in (-1, 1)]
     I.tube([(-3.2, -8.2, -1), (-3.2, -8.2, 6.2)], .05, '#3a2440', 6); [I.tube([(-3.2, -8.2 - w, h), (-3.2, -8.2 + w, h)], .035, '#3a2440', 5) for w, h in ((1.0, 5.9), (.75, 5.2), (.5, 4.6))]
     M = Matrix.Translation((x0, y0, z)) @ Matrix.Rotation(math.radians(turn), 4, 'Z')
     m = Mat('ledge-brick'); c = m.attr('col'); br = m('ShaderNodeTexBrick', dict(offset=.5), Vector=m.uv(), Scale=1.0, Color1=(1, 1, 1, 1), Color2=(.62, .55, .62, 1), Mortar=(.42, .36, .46, 1)); br.inputs['Mortar Size'].default_value = .018; br.inputs['Brick Width'].default_value = .62; br.inputs['Row Height'].default_value = .21; m.set(Base_Color=m.mix(1.0, c, br.outputs[0], 'MULTIPLY'), Roughness=.8, Normal=m.bump(m.math('ADD', m.math('SUBTRACT', 1.0, br.outputs['Fac']), m.math('MULTIPLY', m.noise(m.pos(), 9, 5), .4)), .6, .03)); brk = m.done()

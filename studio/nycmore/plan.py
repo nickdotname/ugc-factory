@@ -1,6 +1,7 @@
 """What a push to nycmore-try asks for (its message, in $M), as outputs for the workflow."""
 import json, os, re
-N = {'pigeon': 708, 'ferry': 0}
+from times import FILMS
+N = {k: f.N for k, f in FILMS.items()}; N['turn'] = 8
 
 
 def plan(msg, n=N):

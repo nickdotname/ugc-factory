@@ -12,12 +12,14 @@ rnd = np.random.RandomState
 
 
 # ---- walls -----------------------------------------------------------------------------------------------------------------
-def wall_mat(name='wall', lit=.34, glow=3.0, rough=.85):
-    """Every house in town. uv in metres; w0 window spacing, w1 storey, w2 how wide the glass is (0 none .. 1 all), w3 a number of its own."""
+def wall_mat(name='wall', lit=.34, glow=3.0, rough=.85, level=None):
+    """Every house in town. uv in metres; w0 window spacing, w1 storey, w2 how wide the glass is (0 none .. 1 all), w3 a number of its own. level (a socket maker): only houses whose number is under it have their lights on."""
     m = Mat(name); uv = m('ShaderNodeSeparateXYZ', Vector=m.uv()); px, fh, gl, sd = [m.attr('w%d' % i, 'Fac') for i in range(4)]; c = m.attr('col'); M = m.math; a = M('DIVIDE', uv.outputs[0], M('MAXIMUM', px, .1)); b = M('DIVIDE', uv.outputs[1], M('MAXIMUM', fh, .1)); fx, fy = M('ABSOLUTE', M('SUBTRACT', M('FRACT', a), .5)), M('SUBTRACT', M('FRACT', b), .52)
     on = M('GREATER_THAN', gl, .02); hx = M('MULTIPLY', gl, .5); hy = M('ADD', .20, M('MULTIPLY', gl, .26)); win = M('MULTIPLY', M('MULTIPLY', M('LESS_THAN', fx, hx), M('LESS_THAN', M('ABSOLUTE', fy), hy)), on)
     ring = M('MULTIPLY', M('MULTIPLY', M('LESS_THAN', fx, M('ADD', hx, .055)), M('LESS_THAN', M('ABSOLUTE', fy), M('ADD', hy, .05))), on); sill = M('MULTIPLY', M('SUBTRACT', ring, win), on); bar = M('MULTIPLY', win, M('LESS_THAN', M('ABSOLUTE', M('ADD', fy, 0.0)), .022)); bar = M('MAXIMUM', bar, M('MULTIPLY', win, M('LESS_THAN', fx, .018)))
-    cell = m('ShaderNodeCombineXYZ', X=M('FLOOR', a), Y=M('FLOOR', b), Z=M('MULTIPLY', sd, 97.0)).outputs[0]; w = m('ShaderNodeTexWhiteNoise', Vector=cell); r1 = w.outputs[0]; r3 = m('ShaderNodeSeparateXYZ', Vector=w.outputs[1]); light = M('MULTIPLY', M('LESS_THAN', r1, lit), win); blind = M('MULTIPLY', win, M('MULTIPLY', M('LESS_THAN', r3.outputs[1], .45), M('GREATER_THAN', fy, M('SUBTRACT', .3, M('MULTIPLY', r3.outputs[2], .5)))))
+    cell = m('ShaderNodeCombineXYZ', X=M('FLOOR', a), Y=M('FLOOR', b), Z=M('MULTIPLY', sd, 97.0)).outputs[0]; w = m('ShaderNodeTexWhiteNoise', Vector=cell); r1 = w.outputs[0]; r3 = m('ShaderNodeSeparateXYZ', Vector=w.outputs[1]); light = M('MULTIPLY', M('LESS_THAN', r1, lit), win)
+    if level: light = M('MULTIPLY', light, M('LESS_THAN', sd, level(m)))
+    blind = M('MULTIPLY', win, M('MULTIPLY', M('LESS_THAN', r3.outputs[1], .45), M('GREATER_THAN', fy, M('SUBTRACT', .3, M('MULTIPLY', r3.outputs[2], .5)))))
     P = m.pos(); big = m.noise(P, .05, 5); fine = m.noise(P, 1.3, 6, .7); br = m('ShaderNodeTexBrick', dict(offset=.5), Vector=m.uv(), Scale=1.0, Color1=(1, 1, 1, 1), Color2=(.80, .76, .76, 1), Mortar=(.62, .58, .6, 1)); br.inputs['Mortar Size'].default_value = .012; br.inputs['Brick Width'].default_value = .42; br.inputs['Row Height'].default_value = .14
     stone = m.mix(1.0, c, m.ramp(big, (.3, .74), (.7, 1.12)), 'MULTIPLY'); stone = m.mix(.45, stone, m.mix(1.0, stone, m.ramp(fine, (.3, .6), (.7, 1.15)), 'MULTIPLY')); stone = m.mix(.7, stone, m.mix(1.0, stone, br.outputs[0], 'MULTIPLY')); low = m('ShaderNodeMapRange', Value=uv.outputs[1], i1=0.0, i2=6.0, i3=.78, i4=1.0).outputs[0]; stone = m.mix(1.0, stone, m('ShaderNodeCombineColor', Red=low, Green=low, Blue=low).outputs[0], 'MULTIPLY')
     stone = m.mix(M('MULTIPLY', sill, .42), stone, '#ffe6d0'); glass = m.mix(blind, '#2b2140', '#b99aa0'); col = m.mix(win, stone, glass); col = m.mix(bar, col, '#6d5570'); warm = m.mix(r3.outputs[0], '#ffb347', '#ffe3a3'); room = m.ramp(fy, (.0, .55), (.42, 1.0)); e = m.mix(1.0, warm, room, 'MULTIPLY')
@@ -156,7 +158,7 @@ def empire(K, x, y, s=.55):
         for sx, sy, n, L in ((0, 1, wx, wx), (0, -1, wx, wx), (1, 0, wy, wy), (-1, 0, wy, wy)):      # the limestone piers that carry the eye up
             for q in np.arange(-L / 2 + .3, L / 2 + .1, 5.5): D.box(((q if sy else sx * wx / 2), (q if sx else sy * wy / 2), z0), (1.15, 1.15, z1 - z0 + .5), p)
     stage(118, 57, 0, 25); stage(96, 50, 25, 80); stage(82, 46, 80, 112); stage(60, 44, 112, 272); stage(52, 38, 272, 300); stage(42, 31, 300, 320)
-    H.prism([(-30, -9), (30, -9), (30, 9), (-30, 9)], 112, 290, c, W(.46, .77)); D.box((0, 0, 320), (36, 27, 5), p); D.box((0, 0, 325), (24, 20, 6), p)
+    H.prism([(-30.7, -9), (30.7, -9), (30.7, 9), (-30.7, 9)], 112, 290, c, W(.46, .77)); D.box((0, 0, 320), (36, 27, 5), p); D.box((0, 0, 325), (24, 20, 6), p)
     G.lathe((0, 0, 331), [(6.8, 0), (6.6, 34), (5.6, 36), (5.6, 40), (4.4, 42), (4.2, 46), (2.6, 49), (.9, 52)], '#ffd9a0', 24)
     for a in range(4):
         t = a * math.pi / 2; q = [(6 * math.cos(t), 6 * math.sin(t)), (11 * math.cos(t), 11 * math.sin(t))]
