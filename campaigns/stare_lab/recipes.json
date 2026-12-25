@@ -4396,6 +4396,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_35.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_measure_166304.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "measure",
+   "seed": 166304,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cafewall",
+    "palette": "chalk",
+    "flip": "false",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
