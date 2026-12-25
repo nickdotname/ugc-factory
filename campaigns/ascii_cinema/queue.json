@@ -1,65 +1,12 @@
 {
-  "generated_at": "2026-12-25T12:01:56.781018Z",
+  "generated_at": "2026-12-25T21:24:10.070783Z",
   "items": [
     {
-      "id": "4f099cb3-67f4-4c9f-ac10-d5b3cee6fc0b",
-      "scheduled_for": "2026-12-25T12:05:00-05:00",
-      "rendered_at": "2026-12-25T11:57:52.744576Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-25/4f099cb3-67f4-4c9f-ac10-d5b3cee6fc0b.mp4",
-      "caption": "a real house front, one open window, one nail in the ground to stand on\nSteamboat Bill, Jr., 1928, in ASCII\n🎧 Suspended – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.719,
-        "anchor_y": 0.356,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Suspended by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1935b149-3e4d-459d-a078-2b113c61aa64",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T12:05:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0fd94ec1-cc12-4d90-b603-3b675f9522d5",
-      "scheduled_for": "2026-12-25T15:45:00-05:00",
-      "rendered_at": "2026-12-25T11:57:52.744576Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-25/0fd94ec1-cc12-4d90-b603-3b675f9522d5.mp4",
-      "caption": "Monet's water lilies, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "id": "646c83cd-5393-4a29-8f7c-69ea3a04ce7e",
+      "scheduled_for": "2026-12-25T19:25:00-05:00",
+      "rendered_at": "2026-12-25T21:24:10.070783Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-25/646c83cd-5393-4a29-8f7c-69ea3a04ce7e.mp4",
+      "caption": "a real house pulled onto a real railway line\nOne Week, 1920, in ASCII\n🎧 Myth of Sisyphus – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
       "title": null,
       "parts": {
         "hook": "hook_04.mp4",
@@ -69,9 +16,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.346,
-        "anchor_y": 0.493,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.325,
+        "anchor_y": 0.275,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
@@ -81,85 +28,108 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "myth_of_sisyphus",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c8df8821-54fb-4da0-bd13-ae8d1b363888",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T15:45:00-05:00"
-        }
-      ],
+      "first_comment": "song: Myth of Sisyphus by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "b1856c26-a847-4c5b-9d2a-d51652e308e6",
-      "scheduled_for": "2026-12-25T19:25:00-05:00",
-      "rendered_at": "2026-12-25T11:57:52.744576Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-25/b1856c26-a847-4c5b-9d2a-d51652e308e6.mp4",
-      "caption": "a painting sorted by colour, in ASCII\nsame marks at the start and at the end: The Great Wave off Kanagawa\n[ascii animation] [code art] [text art] [creative coding]\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "id": "ba0f859e-4b9c-4882-a9fa-b4386922a466",
+      "scheduled_for": "2026-12-26T12:05:00-05:00",
+      "rendered_at": "2026-12-25T21:24:10.070783Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-25/ba0f859e-4b9c-4882-a9fa-b4386922a466.mp4",
+      "caption": "Wheat Field with Cypresses, sorted by colour, in ASCII\nthen every mark goes home\nascii animation · code art · text art · creative coding\n🎧 Suspended – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.707,
-        "anchor_y": 0.626,
+        "anchor_x": 0.272,
+        "anchor_y": 0.744,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Suspended — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6f6e4e0c-2fdc-47d5-a429-427f90e14ce3",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T19:25:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "604a975d-4b93-4151-b0dc-fc80692aea07",
+      "scheduled_for": "2026-12-26T15:45:00-05:00",
+      "rendered_at": "2026-12-25T21:24:10.070783Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-25/604a975d-4b93-4151-b0dc-fc80692aea07.mp4",
+      "caption": "Red Fuji from its own palette, in ASCII\nnothing added, nothing taken away\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.264,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
