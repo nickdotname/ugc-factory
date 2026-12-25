@@ -5521,7 +5521,7 @@
      ],
      "hold": [
       14,
-      5.26,
+      5.27,
       0.479
      ],
      "story": [
@@ -10879,7 +10879,7 @@
      ],
      "your family computer in 2001 if it had taste": [
       8,
-      3.56,
+      3.57,
       0.478
      ],
      "lesson 13 of 15. class is in session.": [
@@ -13672,7 +13672,7 @@
      ],
      "notta_problem": [
       24,
-      16.23,
+      16.24,
       0.497
      ],
      "subway_maintenance": [
@@ -14678,7 +14678,7 @@
     "knob:cut": {
      "tight": [
       53,
-      33.47,
+      33.48,
       0.48
      ],
      "short": [
@@ -20179,7 +20179,7 @@
      ],
      "wont_be_the_same_again": [
       10,
-      6.41,
+      6.42,
       0.582
      ],
      "silver_and_gold": [
@@ -26825,7 +26825,7 @@
     "knob:phase": {
      "pct": [
       72,
-      46.9,
+      46.91,
       0.527
      ],
      "secs": [
@@ -28875,7 +28875,7 @@
      "suspended/s05": 1.0,
      "talk/s01": 0.98,
      "fixation/s03": 0.98,
-     "evil_close_quarters/s04": 1.03,
+     "evil_close_quarters/s04": 1.04,
      "epilogue_dismissal/s05": 0.98,
      "prologue/s03": 1.04,
      "talk/s07": 1.0,
@@ -33729,7 +33729,7 @@
     "opening line": {
      "without": [
       86,
-      58.04,
+      58.05,
       0.54
      ]
     },
@@ -43562,7 +43562,7 @@
      ],
      "under 10s": [
       54,
-      38.59,
+      38.6,
       0.574
      ]
     },
@@ -60836,7 +60836,7 @@
      ],
      "myth_of_sisyphus": [
       2,
-      1.24,
+      1.25,
       0.505
      ],
      "fixation": [
@@ -62965,7 +62965,7 @@
      ],
      "notta_problem": [
       7,
-      4.25,
+      4.26,
       0.494
      ],
      "full_ride": [
