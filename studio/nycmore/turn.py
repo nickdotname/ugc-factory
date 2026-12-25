@@ -8,7 +8,7 @@ from .bird import Pigeon, flap
 
 class Set:
     def __init__(self, spp=48, scale=60):
-        self.s, S = bl.setup('sunset', spp, scale, exposure=.55, clouds=False); s = self.s; s.render.resolution_x, s.render.resolution_y = 1200, 1200; s.render.use_motion_blur = False; self.b = Pigeon(); bl.HAZE['tree'] = None
+        self.s, S = bl.setup('sunset', spp, scale, exposure=0.0, clouds=False); s = self.s; s.render.resolution_x, s.render.resolution_y = 1200, 1200; s.render.use_motion_blur = False; self.b = Pigeon(); bl.HAZE['tree'] = None
         n = 48; prof = [(-9, 0), (3, 0)] + [(3 + 2.2 * math.sin(a), 2.2 - 2.2 * math.cos(a)) for a in [k * math.pi / 2 / 14 for k in range(1, 15)]] + [(5.2, 9)]; v = [(x, y, z) for y, z in prof for x in (-14, 14)]; f = [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(len(prof) - 1)]; bl.mesh('sweep', v, f, bl.plain('sweep', '#f6b394', .9, noise=.05), smooth=True)
         H = bl.Heap(); H.lathe((0, 0, -.16), [(.98, 0), (1.0, .02), (1.0, .14), (.97, .16), (.001, .16)], '#e6bda6', 72); H.make('plinth', bl.plain('plinth', '#ffffff', .6, vert=True, noise=.1))
         for o in bpy.data.objects:
@@ -18,6 +18,6 @@ class Set:
 
     def frame(self, i):
         a = -30 + 45 * i
-        if i == 7: w, l, o = flap(.10); self.b.pose(fly=1.0, wing=w, lag=l, open=o, tail=.6, beak=.5, legs=.7); self.b.root.location = (0, 0, .12)
+        if i == 7: w, l, o = flap(.19); self.b.pose(fly=1.0, wing=w, lag=l, open=o, tail=.6, beak=.5, legs=.7); self.b.root.location = (0, 0, .12)
         else: self.b.pose(lid=.24); self.b.root.location = (0, 0, 0)
         self.b.root.rotation_euler = (0, 0, math.radians(a))
