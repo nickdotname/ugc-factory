@@ -67,9 +67,9 @@ def test_old_animated_and_retired_knobs_are_not_honoured(slug):
 
 
 @pytest.mark.parametrize("slug", sorted(PAGES))
-def test_each_page_has_four_gradients_of_its_own(slug):
+def test_each_page_has_one_gradient_of_its_own(slug):
     M = page(PAGES[slug])
-    assert len(M.LOOK_W) >= 4 and set(M.LOOK_W) <= set(M.LOOKS) and not set(M.LOOK_W) & RETIRED_LOOKS
+    assert len(M.LOOK_W) == 1 and set(M.LOOK_W) <= set(M.LOOKS) and not set(M.LOOK_W) & RETIRED_LOOKS
     assert all(w > 0 for w in M.INK_W.values()) and set(M.FACE_W) <= set(M.FACES)
 
 

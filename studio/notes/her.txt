@@ -4,6 +4,9 @@
 # suggestive is fine (flirting, dating, nights out), nothing explicit, no real people, no jokes about anyone's religion, race or body, no "tag someone", no numbers
 # presented as facts. Add new blocks at the END so the ids (h001, h002, ...) of the old ones do not move; a retired
 # line leaves its block empty (a blank line between two ---) for the same reason. h046-h070 moved out 2026-11-26.
+# 2026-12-24 (Dylan: "sounding like human kids around my age, 16-28"): every line before this day is retired. A line is about the
+# READER's own life (texting, phones, friends, being tired), typed like a text (js, lowkey, no full stops, run-ons), a confession or
+# a brag, NOT a joke with a setup and a twist and not an anecdote. Its caption is in captions.json. docs/brain/reviews/2026-12-24-notes-voice.md
 ---
 
 ---
@@ -11,7 +14,9 @@
 ---
 
 ---
-the way i'll get ready for 2 hours to sit in a car and say "i'm tired"
+
+---
+
 ---
 
 ---
@@ -69,7 +74,7 @@ the way i'll get ready for 2 hours to sit in a car and say "i'm tired"
 ---
 
 ---
-i'll be in my bag one minute and in my bed eating cereal for dinner the next
+
 ---
 
 ---
@@ -145,9 +150,9 @@ i'll be in my bag one minute and in my bed eating cereal for dinner the next
 ---
 
 ---
-you're the friend who says "two minutes away" while still choosing earrings. i love you. hurry up
+
 ---
-we went in for one thing. you're holding a plant, i'm holding a candle, neither of us has the one thing
+
 ---
 
 ---
@@ -165,231 +170,268 @@ we went in for one thing. you're holding a plant, i'm holding a candle, neither 
 ---
 
 ---
-every girls trip has:
 
-1. the one with the itinerary
-2. the one who's "fine with anything" (isn't)
-3. nine pairs of underwear for two nights
-4. crying, but fun
-5. the one we lost
 ---
-who you are in the bathroom at the bar:
 
-1. crying
-2. holding her hair
-3. "you're so much prettier than her"
-4. peeing with the door open, still talking
-5. a stranger. she's in the group chat now
 ---
-five things i told my hairdresser:
 
-1. everything
-2. his full name
-3. what he's like in bed
-4. what he's not like in bed
-5. "just a trim"
 ---
-don't let me text him this week. i'm ovulating. i'd text a lamp post
+
 ---
-horny and tired. tired won
+
 ---
-been stalking his ex so long that i miss her
+
 ---
-the thing in my nightstand has never once asked me "wyd"
+
 ---
-he said "did you?" like a waiter checking on the table
+
 ---
-faked it once and now he's confident. that's on me
+
 ---
-cried in the frozen aisle and a man reached around me for the dumplings. fair enough
+
 ---
-the cashier asked if i had any fun plans tonight and we both looked at my one chicken breast
+
 ---
-told my uber driver the whole thing. he thinks i should leave him too
+
 ---
-my best friend, seven weeks after the breakup: "he was ugly btw"
 
-seven weeks she held that in
 ---
-told my hairdresser what i did. she gave me bangs. i think it was a punishment
+
 ---
-cut my own bangs at 1am. don't come over. come over
+
 ---
-took an everything shower and he cancelled. my legs are so soft and it's for nobody
+
 ---
-got my period on his mom's white couch. i live there now. i can't get up
+
 ---
-heating pad on the front, heating pad on the back. i'm a panini
+
 ---
-cried at a commercial about gutters. checked the app. yeah. two days
+
 ---
-he asked for a pic so i sent him my credit score. he said "damn"
+
 ---
-took 94 photos. my eyes are closed in the only good one but my ass looks great so it's going up
+
 ---
-a drunk girl in the bathroom said i deserve better and fixed my strap. i think about her daily
+
 ---
-wrote him a paragraph and sent it to you first. you said "take out the part about his mom"
+
 ---
-saw him with her and said "omg hi!!" in a voice i've never used before
+
 ---
-he owns a bed frame, a second towel and a plant. i called my mom
+
 ---
-eating shredded cheese over the sink in the dark like something that lives in the woods
+
 ---
-thank you for holding my hair, my phone and what happened with the groomsman
+
 ---
-"let's be good tonight" i said, to you, of all people
+
 ---
-i don't kiss on the first date. anyway he left at 9
+
 ---
-my therapist said "and how did that make you feel" and i said "hot"
+
 ---
-found a chin hair in the car mirror at a red light and missed the whole green
+
 ---
-you said "wear something casual" and you're in heels. i'm in my dad's 5k shirt
+
 ---
-we are not splitting fries. you said that last time and i watched you
+
 ---
-you've had your coat on for 40 minutes. are we leaving or not
+
 ---
-i know you're mad because you used a period
+
 ---
-you told me not to text him while you were texting him
+
 ---
-we went to pee together and came back with a plan
+
 ---
-you cried, i cried, the waiter came over to ask about dessert. we got the dessert
+
 ---
-peed with the door open mid sentence and you didn't even blink. we're married
+
 ---
-if i die, clear my phone. not the photos. the searches
+
 ---
-my search history this week: "can you pull a muscle kissing"
+
 ---
-got a uti from a man with a podcast
+
 ---
-the gyno asked if there's any chance i'm pregnant and i laughed so hard she put her pen down
+
 ---
-"scoot down." i scooted. "little more." we did this six times
+
 ---
-my pap smear is the most action i've had since october and she called me sweetie
+
 ---
-a tampon rolled out of my bag to his feet. he picked it up and said "i think this is your chapstick"
+
 ---
-my bra's been off since 4 and someone just knocked
+
 ---
-took my bra off through my sleeve at a red light. the bus saw
+
 ---
-one boob is having a better day than the other
+
 ---
-shaved one leg and got tired. if he's on my left we're fine
+
 ---
-it's laundry day so i'm in bikini bottoms. it's december. i'm at work
+
 ---
-my good underwear and my period keep finding each other
+
 ---
-cramps so bad i'm on the bathroom floor. somebody signed the bottom of this sink
+
 ---
-bled through my jeans at brunch and four women stood up like it was a drill
+
 ---
-googled my symptoms. it's either stress or i'm a horse
+
 ---
-on the phone with my mom for an hour. she told me who died. i didn't know any of them
+
 ---
-my mom had a dream about me and won't say what happened in it
+
 ---
-told my mom about a guy once in 2022 and she still asks how he is
+
 ---
-my sister borrowed my top, looked better in it, and told someone it was hers
+
 ---
-he said "you look tired" and that was 45 minutes of makeup
+
 ---
-he liked her bikini pic from 2019. i only know because i was down there too
+
 ---
-he has one fork. i ate with it while he watched
+
 ---
-his sheets came in the bag with the comforter. in 2017
+
 ---
-there's no trash can in his bathroom. i carried it home in my purse like evidence
+
 ---
-i think his shampoo is also for his car
+
 ---
-he fell asleep with his hand on my boob like he was saving his page
+
 ---
-he said "i'm close" and he meant the uber
+
 ---
-said left. he went right. said my left
+
 ---
-he asked what i'm into and i said "being asleep by ten"
+
 ---
-horny at 2pm on a wednesday in a meeting about fonts
+
 ---
-the hot guy at my gym asked if i was using this and i said "no, you" and went home
+
 ---
-a hot dad smiled at me in the cereal aisle. he had a wedding ring and the good granola
+
 ---
-i've had a crush on my pharmacist for two years. he knows everything that's wrong with me
+
 ---
-the stamp from the bar won't wash off and my grandma's funeral is at 11
+
 ---
-drunk me ordered a lamp. it came today. it's beautiful. she has taste
+
 ---
-drunk me put the pizza back in the box, the box in the oven and herself in the bath
+
 ---
-woke up with a stranger's jacket, one of my shoes and a whole roast chicken. so i'm up a chicken
+
 ---
-hungover on the train across from a baby and we keep looking at each other like we know
+
 ---
-my card declined on a coffee and the girl behind me went "oh i got her". i'm naming a kid after that voice
+
 ---
-went in for toothpaste. $86. no toothpaste
+
 ---
-returned a dress i wore three times. the lady smelled it. we looked at each other
+
 ---
-started crying with the clay mask on. it's cracking. i look like a vase
+
 ---
-my fake tan came off on him. there's a whole handprint. he has work
+
 ---
-lost a press on in his bed. he's gonna find it in march and think it's a bug
+
 ---
-my hair looked so good today and the only person i talked to was a dentist
+
 ---
-tiny dress, 19 degrees, can't feel my legs. two people said i look good. worth it
+
 ---
-you broke up with him sunday and you're wearing his hoodie. i can see the strings
+
 ---
-you zoomed in on her for so long you liked it. it's over. we're moving
+
 ---
-seven voice notes from you and the first one just says "ok so". i'm getting in bed for this
+
 ---
-things in my purse at 3am:
 
-1. one heel
-2. a lime
-3. somebody's vape
-4. a business card. "rick"
-5. not my keys
 ---
-how i know you're drunk:
 
-1. you're british
-2. you love me
-3. you love the bartender
-4. you're barefoot
-5. "i'm not even drunk"
 ---
-my body this week:
 
-mon: hot
-tue: hot
-wed: has my face always been this big
-thu: don't look at me
-fri: oh. period
+---
+i dont even wanna go out i js wanna get ready and have someone see it
+---
+i need a girls night but like the kind where we all lay on one bed and go on our phones
+---
+a girl in the bathroom said she loved my top and i think thats gonna hold me till spring
+---
+everyone needs to stop having birthdays for like a month i am so broke
+---
+i look so good today and im literally just going to the dentist
+---
+me saying im on my way from inside the shower
 ---
-men i've loved for one stop on the train:
+i say "no yeah its fine" and then think about it for a year
+---
+i need to cry but like im waiting for a good day to do it
+---
+every picture i look good in my friend has one eye closed so i just have to live with that
+---
+the way i tell my mom everything and then get mad that she knows
+---
+i need everyone to be nice to me for like 2 days i have a cramp
+---
+why do i get so confident at 1am. who is she. where does she go
+---
+i wanna be mysterious so bad but then someone asks me one question
+---
+i did my makeup and nothing happened
+---
+im not crying because of that im crying because of that and like 9 other things
+---
+my best friend is typing for a really long time and i already know im gonna be on her side
+---
+i bought it for the trip
 
-1. book
-2. forearms
-3. gave a lady his seat
-4. the lady was his wife
+theres no trip
+---
+i love when a girl says "wait i have to tell you something" and pulls out a chair
+---
+i dont have a type i js like whoever is mean in a funny way
+---
+im being so brave about my outfit not looking how it looked in my head
+---
+i miss my friends and im literally with them. like i miss them for later
+---
+someone said i seem like i have it together and i didnt correct them
+---
+my roommate asked if im ok and i was just thinking
+---
+i am a very chill person until someone says "calm down"
+---
+my hair was perfect yesterday when i stayed home
+---
+i will plan an entire new life every sunday night and be the same girl on monday
+---
+i need a hug but not from anyone i know
+---
+im such a good friend and such a bad texter i know its confusing
+---
+i put on jeans today so nobody can say i did nothing
+---
+the way i can feel when my friend is mad even from her punctuation
+---
+sometimes i just sit in my car for a bit because nobody can ask me anything in there
+---
+i said i was full and then i saw what she got
+---
+me and my sister havent talked in 2 weeks but if you're mean to her its over for you
+---
+im not ignoring you im ignoring everyone
+---
+i keep taking pictures of the sky like its gonna look different this time
+---
+i got one nice text today so im actually doing amazing
+---
+i wish i could watch myself get ready from outside the window like a movie
+---
+my whole personality is needing a little treat
+---
+i was gonna go to the gym but then i laid down to think about it
+---
+im at that age where half my friends are getting engaged and i lost my debit card again

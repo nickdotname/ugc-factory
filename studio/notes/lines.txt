@@ -4,11 +4,10 @@
 # nothing explicit, no real people. A used line is not used again until every line has been (campaigns/notes_app/
 # recipes.json remembers). Add new blocks at the END so the ids (n001, n002, ...) of the old ones do not move; a retired
 # line leaves its block empty (a blank line between two ---) for the same reason.
+# 2026-12-24 (Dylan: "sounding like human kids around my age, 16-28"): every line before this day is retired. A line is about the
+# READER's own life (texting, phones, friends, being tired), typed like a text (js, lowkey, no full stops, run-ons), a confession or
+# a brag, NOT a joke with a setup and a twist and not an anecdote. Its caption is in captions.json. docs/brain/reviews/2026-12-24-notes-voice.md
 ---
-i'm not ghosting you i read it, replied in my head, and moved on with my life
----
-my toxic trait is thinking a 20 minute nap will fix a 4 year problem
----
 
 ---
 
@@ -23,15 +22,15 @@ my toxic trait is thinking a 20 minute nap will fix a 4 year problem
 ---
 
 ---
-if i send you a song at 2am that is the most serious thing i will ever do
+
 ---
-the group chat has been silent for 3 days. somebody did something
+
 ---
-i said "no worries!" and i have never had more worries
+
 ---
 
 ---
-opened my laptop to do one assignment and reorganized my whole life instead
+
 ---
 
 ---
@@ -45,11 +44,9 @@ opened my laptop to do one assignment and reorganized my whole life instead
 ---
 
 ---
-we don't talk anymore but i still know when their rent is due
+
 ---
-"u up?"
 
-no. and neither is my self respect apparently because i replied
 ---
 
 ---
@@ -59,7 +56,7 @@ no. and neither is my self respect apparently because i replied
 ---
 
 ---
-not me rehearsing an argument in the shower with someone who is asleep
+
 ---
 
 ---
@@ -75,23 +72,17 @@ not me rehearsing an argument in the shower with someone who is asleep
 ---
 
 ---
-forget heartbreak
 
-have you ever submitted the assignment
+---
 
-and then seen the typo in the first sentence
 ---
-breakups are bad but
 
-have you ever said "you too"
+---
 
-to the waiter who said enjoy your meal
 ---
-nothing humbles you like
 
-waving back at someone
+---
 
-who was waving at the person behind you
 ---
 
 ---
@@ -99,19 +90,15 @@ who was waving at the person behind you
 ---
 
 ---
-"we should catch up soon"
 
-we both know we won't
 ---
 
 ---
 
 ---
-"are you mad at me"
 
-no.
+---
 
-(yes. find out why.)
 ---
 
 ---
@@ -133,9 +120,9 @@ no.
 ---
 
 ---
-the syllabus said "participation 20%" and i took that personally
+
 ---
-nothing bonds two strangers like a professor saying "pair up"
+
 ---
 
 ---
@@ -159,7 +146,7 @@ nothing bonds two strangers like a professor saying "pair up"
 ---
 
 ---
-crazy how they can't text back but can watch my story in 4 seconds
+
 ---
 
 ---
@@ -173,7 +160,7 @@ crazy how they can't text back but can watch my story in 4 seconds
 ---
 
 ---
-they hit me with "haha" and i have been thinking about it since tuesday
+
 ---
 
 ---
@@ -181,9 +168,7 @@ they hit me with "haha" and i have been thinking about it since tuesday
 ---
 
 ---
-i typed it. i deleted it. i typed it again
 
-the moth ate it
 ---
 
 ---
@@ -201,7 +186,7 @@ the moth ate it
 ---
 
 ---
-we said we'd leave at 10. it's 11:40 and you're taking a photo of the cat again
+
 ---
 
 ---
@@ -217,161 +202,190 @@ we said we'd leave at 10. it's 11:40 and you're taking a photo of the cat again
 ---
 
 ---
-note to self: you told the deli guy "see you tomorrow". you have to go tomorrow
+
 ---
-note from 3:12am: "the horse was the landlord." no idea. feels important
+
 ---
-eggs, the good bread, apologize to dan
+
 ---
-draft of a text to my landlord: hey. hi. hello. hey so
+
 ---
-to bring up with my therapist: the dream. the other dream. that she moved the chair
+
 ---
-told my therapist i'm doing good. she wrote for a really long time
+
 ---
-found a list that says "do it tomorrow". it's from march
+
 ---
-i have a note called "funny" and all it says is "soup guy"
+
 ---
-my password hint is "you know". i don't
+
 ---
-wrote a whole script for the phone call. she said "hi!" and that wasn't in it
+
 ---
-practiced my order the whole line. he asked if i wanted it toasted. i left
+
 ---
-said "love you, bye" to the dentist's office. looking for a new dentist
+
 ---
-he held the door from so far away that i had to run
+
 ---
-said goodbye to someone and then we walked the same way. four blocks. i went into a bank
+
 ---
-talked to a guy for 20 minutes. he knows my sister. i don't know his name. he knows i don't
+
 ---
-waved at a baby. nothing. been thinking about it
+
 ---
-someone said "we were just talking about you" and then changed the subject
+
 ---
-my boss wrote "can we chat" with a smiley. which half of that is real
+
 ---
-"got a sec?" at 4:52 on a friday. i've packed my desk
+
 ---
-reread it nine times before i sent it. now i'm rereading it as him
+
 ---
-said "sounds good" to something that did not sound good
+
 ---
-wrote "no rush!" about something i needed monday
+
 ---
-you left me a voicemail on the 4th. i'm scared of it
+
 ---
-you said "we need to talk" and eleven minutes later "it's about the trip"
+
 ---
-you always text "home" and i always act like i wasn't up
+
 ---
-you sent me a picture of a dog that looks like me. you were right
+
 ---
-you still have my book and i still have your jacket and nobody's asking
+
 ---
-you're the only one who'd know what i mean by "the tuesday thing"
+
 ---
-some nights i just check what time it is where you live
+
 ---
-my dad signs his texts. "goodnight. dad"
+
 ---
-my mom sent me a picture of my old room. no words. ok
+
 ---
-my mom says bye three times before she hangs up. i've started doing it
+
 ---
-found my grandma's handwriting on a soup container. so now i keep an empty soup container
+
 ---
-my brother sent me a meme from 2014. i think that was him asking how i am
+
 ---
-six alarms. the 7:10 one is labeled "please"
+
 ---
-slept nine hours and i feel like i was dug up
+
 ---
-lay down at 4 to rest my eyes. it's a different day and the couch is on my face
+
 ---
-up at 3am about something i said to a substitute teacher
+
 ---
-i don't even like being up this late. i'm just not done being mad
+
 ---
-opened the fridge to think
+
 ---
-dinner was crackers, standing. i went to wash the plate. there was no plate
+
 ---
-cleaned the whole apartment so i wouldn't have to open one email. it said "thanks!"
+
 ---
-got ready, sat on the bed in my shoes for an hour, took the shoes off
+
 ---
-been about to shower since the sun was up
+
 ---
-bought a journal. wrote the date. that's the journal
+
 ---
-61 tabs open and one of them is playing something
+
 ---
-i own one nice pen and i'm saving it. for what
+
 ---
-there's a moth living in here. his name's gary. we're not discussing the sweater
+
 ---
-my notes from the meeting: "circle back (?)" and a drawing of a boat
+
 ---
-i'm really good in an emergency. it's the other days
+
 ---
-it did hurt my feelings actually
 
-(sent: "all good!!")
 ---
-typed "are you ok" and deleted it because then you'd ask me
+
 ---
-screen time's up 40% and my phone told me like it was proud
+
 ---
-i'd tell you about my day but it'd take one minute and then you'd be worried
+
 ---
-apologized to a chair. meant it
+
 ---
-the plant was supposed to be impossible to kill
+
 ---
-bought one ticket. the guy said "just one?" and i said "for now". for now?
+
 ---
-ran into someone i was avoiding while avoiding someone else
+
 ---
-to do:
 
-1. laundry
-2. call mom
-3. dry the laundry
-4. laundry again, it smells
-5. call mom
 ---
-notes i found and can't explain:
 
-1. "ask about the goat"
-2. "not him"
-3. "$40, tony"
-4. "happy"
 ---
-people i've argued with in the shower:
 
-1. my boss
-2. my boss again
-3. a girl from 6th grade
-4. she won
 ---
-how i answer the phone:
 
-1. watch it ring
-2. wait
-3. text "hey what's up, just saw this"
 ---
-things i'll say at 2am but not at 2pm:
+sometimes someone doesnt put lol at the end and thats my whole day gone
+---
+i'll reread a text like 9 times after i already sent it
 
-1. i miss you
-2. i think it was my fault
-3. do you want to open a bakery
+what am i looking for
+---
+every time i say im going to bed early something in me goes no
 ---
-my last four searches:
+i miss people i could literally just text
+---
+i said im almost there and then i sat back down
+---
+i remember something weird i said in 8th grade like every other day
+---
+i cant tell if im tired or sad or just hungry
+---
+i wanna be alone but in the same room as someone
+---
+i wave back at people who werent waving at me and then i have to move
+---
+i practice what im gonna say and then they say "hey" and its over
+---
+im not good at small talk i will tell you something insane or nothing
+---
+why does everyone else seem like they got the email
+---
+i keep checking if they saw it like its gonna say something different
+---
+i think my phone is listening to me and its the only one
+---
+i will think about it for 3 weeks and then decide in the car
+---
+i say "its whatever" about the things that are the least whatever
+---
+im either 40 minutes early or i forgot
+---
+i feel like im forgetting something but like in general
+---
+someone was nice to me today and i almost told them everything
+---
+i have 11 alarms and they're all scared of me
+---
+do you ever just stand in the kitchen
+---
+i cant relax because im thinking about how i should be relaxing
+---
+i said "you too" to the waiter and im thinking about moving
+---
+i dont even know who im mad at i js woke up with it
+---
+im gonna start doing things
 
-1. is it normal
-2. is it normal after 25
-3. how long do moths live
-4. do moths get lonely
+tomorrow tho
+---
+i'd be so much better at yesterday if i could do it now
+---
+my screen time went down because i lost my phone
+---
+i hope everyone i used to be friends with is doing good and also thinks about me a little
+---
+i get home and i need like an hour before im a person
+---
+i laugh when im nervous so im having a great time apparently

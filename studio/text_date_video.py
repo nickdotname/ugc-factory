@@ -15,9 +15,9 @@ T.BANK = os.path.join(HERE, 'notes', 'date.txt')
 T.RECIPES = os.path.join(T.REPO, 'campaigns', 'notes_date', 'recipes.json')
 T.PREFIX = 'd'
 T.HANDLE = 'situationship.notes'
-T.LOOK_W = {'sunset': 3, 'flamingo': 2, 'ember': 2, 'mauve': 2}
-T.INK_W = {'white': 3, 'black': 1}
-T.FACE_W = {'round': 2, 'strong': 2}
+T.LOOK_W = {'fuchsia': 1}      # one gradient, every post (2026-12-24)
+T.INK_W = {'white': 2, 'black': 1}
+T.FACE_W = {'plain': 1}
 
 if __name__ == '__main__':
     T.run()
