@@ -2,6 +2,7 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-25: two nightly bugs: 8bit's `follow` had no per_night (crash, never made; now 1), and the ascii scenes imported the wrong `paint` (renamed asciipaint).
+- 2026-12-25: the 06:45 studio never started (every runner was busy with film renders); started by hand at 08:25 UTC; publish.yml catches up at 07:15/07:45/08:15 from now on (traps.md).
 - 2026-12-24 (23:06, Dylan said yes): **the five notes pages rewritten**: every old line (580 jokes with a twist) moved to `studio/notes/retired.txt`; 190 new ones about the reader's own life, typed like a text; one gradient per page; a throwaway caption per line (`studio/notes/captions.json`); the older stock is retired by `require: [tone]`. Why: [[reviews/2026-12-24-notes-voice]].
 - 2026-12-24 (22:50, Dylan): maths on @how.does.that must be far better than the 2D cards ("like the more recent content or the 3D content ... even better"): the flat `math` stays off, tomorrow's flat Ulam post is cancelled, new maths explainers are built in 3D like tears/mites.
 - 2026-12-24 (22:27, Dylan): **math.explainer is now @how.does.that**: explainers in general that end in a lyric (`factlyric`: tears, mites; machine builds), booked by hand, plus math3d at most twice a week. `math`, `blocks`, `doubling` off there. Same Instagram id, token and link path (`/toon`).
