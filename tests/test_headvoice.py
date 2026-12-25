@@ -35,6 +35,10 @@ def test_grandma_says_no_while_the_world_stands_still(V):
     p, q = F.state(at + .3), F.state(at + long * .8); assert p['t'] == q['t'] and p['red'].get('turn') == q['red'].get('turn') and p['cam'] == q['cam']
 
 
+def test_the_last_what_is_held_open(V):
+    F = film(V, 'ep1', EP.E[1]); w = F.at('L11:what'); assert all(F.state(w + .25 + .1 * i)['say']['red'][0] > .95 for i in range(6)) and F.shots[-1][0] > w + .75
+
+
 @pytest.mark.parametrize('name,d', ALL)
 def test_it_draws(V, name, d):
     F = film(V, name, d)
