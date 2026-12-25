@@ -79,7 +79,8 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     import show_video as SV
     SV.DAY = day
     said = [SV.say(line, 312) for line, _ in shots(day) if line]
-    top = " ".join(said[:3])
+    top = " ".join(said[:len(EP.E[day][0])])
+    assert SV.words_of(31 - day) + " days" in " ".join(said[:2])
     assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
     assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
     assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]
@@ -127,3 +128,21 @@ def test_a_song_that_starts_too_late_gets_a_lead_in_on_the_beat(tmp_path, monkey
     assert start == 0 and stems is None and len(z) / sr >= 30
     assert np.allclose(np.diff(on), .5, atol=.01) and min(abs(on - 7.3)) < .01
     assert SV.lead_in(str(tmp_path), 3.0, 30.0, str(tmp_path), beats)[2] == 3.0
+
+
+def test_a_pose_the_runner_always_tears_is_held_over(tmp_path):
+    pytest.importorskip("numpy"); pytest.importorskip("soundfile")
+    import shutil, subprocess
+    if not shutil.which("ffmpeg"):
+        pytest.skip("no ffmpeg")
+    import show_video as SV
+
+    def make(name, when):
+        subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=0x0d0e12:s=108x192:r=30:d=1", "-vf",
+                        "drawbox=y=150:h=42:color=black:t=fill:enable='%s'" % when, "-pix_fmt", "yuv420p", str(tmp_path / name)], check=True)
+        return str(tmp_path / name)
+    for when in ("between(n,10,11)", "lt(n,2)", "gte(n,28)"):
+        f = make("a.mp4", when); assert SV.torn(f)[0]
+        assert SV.mend(f) and SV.faults(f, 30) == ""
+        os.remove(f)
+    assert not SV.mend(make("b.mp4", "between(n,5,20)")), "half a second is not one pose"
