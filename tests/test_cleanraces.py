@@ -45,7 +45,7 @@ def test_what_was_missed_is_only_shown_when_the_race_is_over():
 def test_wired_and_no_more_posts():
     T = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['campaign'] == 'algo_races']; by = {t['style']: t for t in T}
     assert by['vacuum']['per_night'] == 2 and not by['vacuum'].get('paused') and by['mazerun']['per_night'] == 0
-    q = yaml.safe_load(_rd('campaigns', 'algo_races', 'config.yaml')); assert sum(q['selection']['style_quota'].values()) == q['posting']['posts_per_day'] == 9 and q['selection']['style_quota']['vacuum'] == 2
+    q = yaml.safe_load(_rd('campaigns', 'algo_races', 'config.yaml')); assert sum(q['selection']['style_quota'].values()) == q['posting']['posts_per_day'] == 10 and q['selection']['style_quota']['vacuum'] == 2
     for s in ('mower', 'plow'):
         assert by[s]['trial'] and by[s]['per_night'] == 1 and "VISUAL['%s'] = '%s_video.py'" % (s, s) in _rd('studio', 'nightly.py')
         if by[s].get('paused'): assert s not in q['selection']['style_quota']
