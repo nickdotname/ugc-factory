@@ -342,6 +342,29 @@
    "room": [
     "salon"
    ]
+  },
+  "mower": {
+   "room": [
+    "campsite",
+    "cottage",
+    "garden",
+    "orchard",
+    "playground",
+    "pool"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+spiral"
+   ]
   }
  },
  "nightly": [
@@ -4864,6 +4887,52 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s08_mower_50744.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "mower",
+   "seed": 50744,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 168.4,
+    "land": 14.33,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "left",
+    "steps": 552,
+    "at_the_line": {
+     "bounce": 0.571,
+     "nearest": 0.989,
+     "spiral": 0.52,
+     "greedy": 1.0
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "campsite",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -5305,6 +5374,29 @@
   "league": {
    "room": [
     "salon"
+   ]
+  },
+  "mower": {
+   "room": [
+    "campsite",
+    "cottage",
+    "garden",
+    "orchard",
+    "playground",
+    "pool"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+greedy+nearest+spiral"
    ]
   }
  },
