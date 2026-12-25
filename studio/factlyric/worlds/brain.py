@@ -6,7 +6,7 @@ from . import ease, keys, hop, spring
 GLSL = r'''
 #define STEPS 170
 #define STRIDE .86
-uniform vec4 uBr, uWorry, uFinger, uHands; uniform vec3 uSq; uniform vec2 uLook, uGaze; uniform float uLidA, uBars, uShut, uTight, uFlat, uCold, uBub, uMouth, uFace, uFaceLid, uSnork, uDent, uBeat, uTip;
+uniform vec4 uBr, uWorry, uFinger, uHands; uniform vec3 uSq; uniform vec2 uLook, uGaze; uniform float uLidA, uBars, uShut, uTight, uFlat, uCold, uBub, uMouth, uFace, uFaceLid, uSnork, uDent, uBeat, uTip, uDark;
 const vec3 WC=vec3(0.,1.2,0.);
 float skull(vec3 p){ float f=ell(p-vec3(0,.2,0),vec3(2.65,3.6,2.5)); f=smin(f,ell(p-vec3(0,-2.05,.35),vec3(1.95,1.55,1.95)),.8); vec3 s=vec3(abs(p.x),p.yz); f=smin(f,length(s-vec3(1.30,-1.75,1.25))-.85,.5); return f; }
 float cave(vec3 p){ return ell(p-vec3(0,1.2,0),vec3(2.12,2.42,2.1)); }
@@ -64,13 +64,13 @@ void mat(vec3 p,inout vec3 n,float id,vec3 rd,out Mat m){
   if(id<13.5){ m.alb=vec3(.20,.03,.55); m.glow=vec3(.10,.0,.30); m.gloss=1.5; m.rough=.08; return; }
   if(id<14.5){ m.alb=vec3(.45,.85,.95); m.gloss=2.; m.rough=.03; m.glow=vec3(.05,.22,.28); return; }
   if(id<15.5){ m.alb=mix(vec3(1.,.72,.03),vec3(.95,.12,.10),step(.78,gQ.y)); m.gloss=1.2; m.rough=.08; m.glow=m.alb*.12; return; }
-  if(id>20.5&&id<21.5){ eye(gQ,uGaze,vec3(.10,.55,.85),m); m.glow=m.alb*.10; return; }
+  if(id>20.5&&id<21.5){ eye(gQ,uGaze,vec3(.10,.55,.85),m); m.glow=m.alb*(.10+.42*uDark); return; }
   float g=id<20.5?gTag:0.; vec3 pk=vec3(1.,.24,.46); if(id>21.5&&id<22.5) pk=vec3(1.,.32,.52); m.alb=mix(pk,vec3(.50,.01,.14),g*.9); m.alb=mix(m.alb,vec3(1.,.22,.30),uTight*.45*(1.-g)); m.alb=mix(m.alb,vec3(.62,.50,1.),uCold*.45); if(id>22.5&&id<23.5) m.alb=vec3(.40,.02,.14);
   if(id<20.5){ float ck=smoothstep(.20,.05,length((vec2(abs(gQ.x),gQ.y)-vec2(.62,-.24))*vec2(1.,1.3)))*step(.3,gQ.z); m.alb=mix(m.alb,vec3(1.,.12,.30),ck*.55); }
-  m.gloss=1.3; m.rough=.12; m.sss=.9; m.inner=vec3(1.,.12,.32); m.glow=m.alb*vec3(.10,.07,.10); }
+  m.alb*=1.-.62*uDark; m.gloss=1.3; m.rough=.12; m.sss=.9; m.inner=vec3(1.,.12,.32)*(1.-.7*uDark); m.glow=m.alb*vec3(.10,.07,.10); }
 vec3 after(vec3 c,vec3 o,vec3 rd,float t){
   vec3 p=o+rd*t; bool inside=cave(p)<.06&&p.y<3.1; float tw=(2.5-o.z)/min(rd.z,-1e-3); vec2 w=(o+rd*tw).xy-WC.xy; bool win=rd.z<0.&&tw>0.&&length(w)<1.52&&tw<t+.1;
-  if(inside){ float dep=win?max(t-tw,0.):1.2; float k=exp(-dep*.23); vec3 sea=mix(vec3(.004,.05,.085),vec3(.01,.17,.23),sat((p.y+.8)*.32)); float ca=pow(.5+.5*sin(p.x*5.+uT*1.7+2.*sin(p.z*3.+uT)+2.*vn(p*2.+uT*.6)),6.); c=mix(sea,c*mix(vec3(.75,.92,1.),vec3(1.),k),k)+vec3(.02,.09,.10)*ca*sat(p.y*.3); }
+  if(inside){ float dep=win?max(t-tw,0.):1.2; float k=exp(-dep*.23); vec3 sea=mix(vec3(.004,.05,.085),vec3(.01,.17,.23),sat((p.y+.8)*.32))*(1.-.85*uDark); float ca=pow(.5+.5*sin(p.x*5.+uT*1.7+2.*sin(p.z*3.+uT)+2.*vn(p*2.+uT*.6)),6.); c=mix(sea,c*mix(vec3(.75,.92,1.),vec3(1.),k),k)+vec3(.02,.09,.10)*ca*sat(p.y*.3)*(1.-uDark); }
   if(win&&inside){ float r=length(w)/1.5; float a=dot(w,normalize(vec2(-.6,1.))); float st=smoothstep(.72,.80,a)*smoothstep(1.16,1.08,a)*smoothstep(1.0,.9,r)+.6*smoothstep(1.20,1.22,a)*smoothstep(1.30,1.28,a)*smoothstep(1.0,.94,r); float far=smoothstep(3.,9.,o.z-2.5); c+=vec3(.55,.75,.85)*(st*.34*far+.18*pow(r,8.)*far); }
   if(uCold>.01){ float mo=0.; for(int k=0;k<6;k++){ float z=6.+float(k)*1.9; if(z>t) break; vec3 q=o+rd*z; vec2 u=vec2(q.x+.3*sin(uT*.9+float(k)*2.),q.y+uT*(2.4+.4*float(k)))/1.25; vec2 i=floor(u); vec2 f=fract(u)-.5-(vec2(h21(i+float(k)*7.),h21(i+31.+float(k)))-.5)*.7; float rr=.10*mix(.45,1.,h21(i+5.)); mo+=smoothstep(rr,rr*.5,length(f))*step(.42,h21(i+9.)); } c=mix(c,vec3(1.05,1.1,1.15),sat(mo)*uCold*.92); }
   return c; }
@@ -84,13 +84,13 @@ class World:
         self.R = R; W = R.word; s = R.sung; D = R.D; self.float_, self.salt, self.dark, self.poke, self.no, self.pain, self.so, self.lump, self.never = W(1, 'It'), W(1, 'salt'), W(1, 'dark'), W(2, 'Poke'), W(2, 'No'), W(2, 'pain'), W(3, 'So'), W(3, 'lump'), W(3, 'never')
         self.head, self.like, self.treason, self.still, self.stress, self.whil, self.breath, self.cant, self.out, self.it, self.frz = s('head'), s('like'), s('treason'), s('still'), s('stress'), s('while'), s('breathing'), s("can't"), s('outside'), s('it'), s('freezing')
         self.hit = self.poke + .34; self.gone = self.so - .06; e = R.dur
-        self.sfx = [('room', 0, D), ('trickle', .1, self.so)] + [('pop', self.float_ + .16 * i, .35) for i in range(7)] + [('squelch', self.hit - .04, 1.4), ('squelch', self.hit + .50, .9), ('squelch', self.hit + 1.2, 1.1), ('whoosh', self.lump, .5), ('squelch', D + .05, 1.0), ('click', self.like + .02, 1.3), ('click', self.like + .12, .9), ('whoosh', self.cant, .5), ('click', e - .52, 1.4), ('whoosh', e - .3, .5)]
+        self.sfx = [('room', 0, D), ('trickle', .1, self.so)] + [('pop', self.float_ + .16 * i, .35) for i in range(7)] + [('squelch', self.hit - .04, 1.4), ('squelch', self.hit + .50, .9), ('squelch', self.hit + 1.2, 1.1), ('whoosh', self.lump, .5), ('squelch', D + .05, 1.0), ('click', self.dark, 1.2), ('click', self.poke - .24, 1.2), ('click', self.like + .02, 1.3), ('click', self.like + .12, .9), ('whoosh', self.cant, .5), ('click', e - .52, 1.4), ('whoosh', e - .3, .5)]
 
     def at(self, t):
-        R = self.R; D, e = R.D, R.dur; since, to, n = R.beat(t); q = since / max(since + to, 1e-3); on = t > D; loop = ease(t, e - .46, e - .02); beat = np.exp(-since * 8) if on else 0
-        cam = keys(t, [(0, (.42, 1.45, 5.0)), (self.float_, (-.10, 1.30, 5.15)), (self.dark, (-.45, 1.05, 5.25)), (self.poke, (-.2, 1.25, 5.3)), (self.so, (-.1, 1.3, 5.35)), (self.never, (0, .6, 12.6)), (D + .1, (0, -.2, 15.8)), (self.treason, (.5, .2, 15.2)), (self.still, (-.5, .1, 15.0)), (self.breath, (.3, -.1, 15.2)), (self.cant - .30, (.2, .0, 15.4)), (self.cant + .22, (.5, 7.2, 17.6)), (self.frz, (.2, 6.9, 17.4)), (e - .46, (0, 4.8, 15.8)), (e - .16, (.1, 1.9, 8.6)), (e, (.42, 1.45, 5.0))])
-        tgt = keys(t, [(0, (.02, 1.02, .9)), (self.so, (.02, .98, .9)), (self.never, (0, -.35, .6)), (D + .1, (0, -.95, .6)), (self.cant - .30, (0, -.95, .6)), (self.cant + .22, (0, .62, .3)), (self.frz, (0, .55, .3)), (e - .46, (0, -.4, .4)), (e - .16, (.02, .9, .8)), (e, (.02, 1.02, .9))])
-        fov = float(keys(t, [(0, 1.92), (self.so, 1.95), (D, 2.5), (e - .46, 2.5), (e, 1.92)])); cam = cam + np.array([0, 0, -.28 * beat * (1 - loop)])
+        R = self.R; D, e = R.D, R.dur; since, to, n = R.beat(t); q = since / max(since + to, 1e-3); on = t > D; loop = ease(t, e - .46, e - .05); beat = np.exp(-since * 8) if on else 0
+        cam = keys(t, [(0, (.42, 1.45, 5.0)), (self.float_, (-.10, 1.30, 5.15)), (self.dark, (-.45, 1.05, 5.25)), (self.poke, (-.2, 1.25, 5.3)), (self.so, (-.1, 1.3, 5.35)), (self.never, (0, .6, 12.6)), (D + .1, (0, -.2, 15.8)), (self.treason, (.5, .2, 15.2)), (self.still, (-.5, .1, 15.0)), (self.breath, (.3, -.1, 15.2)), (self.cant - .30, (.2, .0, 15.4)), (self.cant + .22, (.5, 7.2, 17.6)), (self.frz, (.2, 6.9, 17.4)), (e - .46, (0, 4.8, 15.8)), (e - .20, (.1, 1.9, 8.6)), (e - .05, (.42, 1.45, 5.0))])
+        tgt = keys(t, [(0, (.02, 1.02, .9)), (self.so, (.02, .98, .9)), (self.never, (0, -.35, .6)), (D + .1, (0, -.95, .6)), (self.cant - .30, (0, -.95, .6)), (self.cant + .22, (0, .62, .3)), (self.frz, (0, .55, .3)), (e - .46, (0, -.4, .4)), (e - .20, (.02, .9, .8)), (e - .05, (.02, 1.02, .9))])
+        fov = float(keys(t, [(0, 1.92), (self.so, 1.95), (D, 2.5), (e - .46, 2.5), (e - .05, 1.92)])); cam = cam + np.array([0, 0, -.28 * beat * (1 - loop)])
         # where the brain is and how it is squeezed
         bx, by, bz = .05 * np.sin(t * .9), 1.16 + .07 * np.sin(t * 1.7), .25; roll = .05 * np.sin(t * 1.1); sq = np.ones(3); flat = 0.; up, lo = .52, -.62; gx, gy = .15 * np.sin(t * .8), .05; mouth = .0
         if t < .5: gy = .05; up = .52 + .25 * (1 - ease(t, 0, .4))
@@ -112,10 +112,10 @@ class World:
             if cold > .1: bx += .045 * np.sin(t * 62) * cold; mouth = .8; up, lo = .55, -.55
         if loop > 0: up, lo, gx, gy, mouth = [a * (1 - loop) + b * loop for a, b in zip((up, lo, gx, gy, mouth), (.77, -.62, 0, .05, 0))]
         if on and (t * .47) % 1 > .97: fl = -.12
-        lamp = np.array([.1 + .5 * np.sin(t * .5) * (t < self.so), 2.45, 2.15]); k = .74 - .20 * ease(t, self.salt, self.dark + .1) * (1 - ease(t, self.poke - .3, self.poke)); snd = lid / 1.75
+        lamp = np.array([.1 + .5 * np.sin(t * .5) * (t < self.so), 2.45, 2.15]); dk = ease(t, self.dark - .05, self.dark + .12) * (1 - ease(t, self.poke - .28, self.poke - .16)); k = .74 * (1 - .93 * dk); snd = lid / 1.75
         key = np.array([-.50, .64, .58]); key = key / np.linalg.norm(key)
         u = dict(uCam=cam, uTgt=tgt, uFov=fov, uRoll=.05 * np.sin(t * .8) * (1 - loop) * (not on), uBr=(bx, by, bz, roll), uSq=sq, uFlat=flat, uLook=(up, lo), uGaze=(gx if t < self.so or on and fgy == 0 else fgx, gy if fgy == 0 else fgy), uMouth=mouth, uDent=dent, uFinger=(*fx, fing), uBars=bars, uHands=(bx * .3, hy + .15, 2.44, hands), uWorry=(t * 4.2, 0, 0, worry), uTight=tight,
-                 uBub=bub, uSnork=snork, uLidA=lid, uCold=cold, uFace=fmouth, uFaceLid=fl, uPanel=(0, -2.75 + 1.75 * ease(t, self.cant - .22, self.cant + .22), 3.9), uPanelYaw=.05 * np.sin(t * 1.6), uDeep=.20, uFromTop=0., uWater=-99., uChop=0., uSea=(0, 0, 0),
+                 uBub=bub, uSnork=snork, uDark=dk, uLidA=lid, uCold=cold, uFace=fmouth, uFaceLid=fl, uPanel=(0, -2.75 + 1.75 * ease(t, self.cant - .22, self.cant + .22), 3.9), uPanelYaw=.05 * np.sin(t * 1.6), uDeep=.20, uFromTop=0., uWater=-99., uChop=0., uSea=(0, 0, 0),
                  uKey=key, uKeyC=(1.22, 1.14, 1.02), uFillC=(.26, .30, .34), uRimC=(.22, .30, .36), uLampC=(1.05, .96, .88), uLamp=(*lamp, 1.45 * k + .3 * snd), uFar=48., uFogK=.002)
         d = float(np.linalg.norm(cam - np.array([0, 1.2, 1.3])))
         return u, dict(dof=.55 if t < self.so else .25, focus=d, near=2.2, far=2.6 + 4 * on, gain=1., sat=1.22)

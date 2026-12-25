@@ -31,7 +31,7 @@ DRAWN = ['mites', 'tears']
 # the second three (2026-12-25). `gaps`: the silence after each line, where the picture has something to do in it
 S.update({
     'brain': dict(
-        song='fixation', sung=103.5, end=111.22, clear=1.9, gaps=[.70, .80, 1.70, .09],
+        song='fixation', sung=103.5, end=111.22, clear=1.9, gaps=[.75, 1.0, 1.70, .09],
         lines=['Your brain has never seen daylight.', 'It floats in salt water, in the dark.', 'Poke it. No pain.', 'So you are a wet lump that has never been outside.'],
         hook="Stuck in my own head like it's treason", rows=[['Stuck in my', 'own head'], ["like it's", 'treason,'], ["still thinkin'", 'bout stress'], ["while I'm", 'breathing.'], ["Can't go", 'outside,'], ['it be', 'freezing']],
         fact='The brain sits inside the skull, a hard barrier to the outside, afloat in a clear watery fluid with sodium and chloride in it, and has no pain receptors of its own.',
