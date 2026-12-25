@@ -1,11 +1,12 @@
-Time: 00:50.89 (Saving: 00:00.03)
-Time: 00:30.76 (Saving: 00:00.03)
-Time: 00:37.51 (Saving: 00:00.03)
-Time: 00:40.82 (Saving: 00:00.03)
-Time: 00:40.25 (Saving: 00:00.02)
-Time: 00:40.67 (Saving: 00:00.02)
-Time: 00:40.74 (Saving: 00:00.02)
-Time: 00:38.07 (Saving: 00:00.02)
-Time: 00:00.80 (Saving: 00:00.02)
-night80 laundry 540x960 7 lights 321 s
+Time: 00:50.14 (Saving: 00:00.03)
+Time: 00:23.60 (Saving: 00:00.03)
+Time: 00:35.09 (Saving: 00:00.03)
+Time: 00:36.89 (Saving: 00:00.02)
+Time: 00:40.48 (Saving: 00:00.02)
+Time: 00:40.07 (Saving: 00:00.02)
+Time: 00:40.71 (Saving: 00:00.02)
+Time: 00:40.52 (Saving: 00:00.02)
+Time: 00:36.57 (Saving: 00:00.02)
+Time: 00:00.80 (Saving: 00:00.01)
+night80 laundry 540x960 7 lights 345 s
 exit 0 4 cpus
