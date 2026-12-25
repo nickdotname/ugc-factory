@@ -1,0 +1,81 @@
+# The walk into a painting (studio/walkin). Runs only on pushes to walkin-try; the commit message says what:
+# "stills 0,45,75 50 16" (frames, scale %, samples) or "film 75 16". Results: branch walkin-out (stills/, walkin.mp4). Nothing is posted.
+name: walkin-try
+on:
+  push:
+    branches: [walkin-try]
+permissions:
+  contents: write
+concurrency: {group: walkin-try, cancel-in-progress: true}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          pip install -q numpy
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os, re, sys
+          sys.path.insert(0, 'studio/walkin'); import film
+          w = os.environ['M'].split('\n')[0].split(); n = round(film.DUR * 30)
+          if w[0] == 'stills' and re.fullmatch(r'[\d,]+', w[1]): f = [int(x) for x in w[1].split(',')]; k = min(6, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]; what = 'stills'; w = w[2:]
+          elif w[0] == 'film': k = 14; jobs = [','.join(map(str, range(i, n, k))) for i in range(k)]; what = 'film'; w = w[1:]
+          else: jobs = []; what = 'none'
+          num = [x for x in w if re.fullmatch(r'\d+', x)] + ['50', '16']
+          print('what=' + what); print('jobs=' + json.dumps(jobs)); print('scale=' + num[0]); print('spp=' + (num[1]))
+          P
+      - uses: actions/cache@v4
+        id: c
+        with: {path: tex, key: "walkin-tex-${{ hashFiles('studio/walkin/bake.py', 'studio/walkin/paint.py', 'studio/walkin/bedroom.py') }}"}
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12"
+          curl -sSfL --retry 4 -o scan.jpg "https://github.com/$GITHUB_REPOSITORY/releases/download/art-library/aic_28560.jpg"
+          python3 studio/walkin/bake.py scan.jpg tex
+      - uses: actions/upload-artifact@v4
+        with: {name: tex, path: tex, retention-days: 2}
+  draw:
+    needs: plan
+    if: needs.plan.outputs.what != 'none'
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix: {frames: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: tex, path: tex}
+      - run: |
+          bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy "bpy>=4.2,<5"
+          python3 studio/walkin/render.py tex frames --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} | grep -E "@@|Error|error"
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ strategy.job-index }}", path: frames, retention-days: 2}
+  join:
+    needs: [plan, draw]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true}
+      - env: {T: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy soundfile pillow
+          mkdir -p out
+          if [ "$WHAT" = film ]; then python3 studio/walkin_video.py studio/songs/myth-of-sisyphus 1 out/walkin.mp4 --join frames
+          else mkdir -p out/stills; python3 -c "
+          import cv2, glob, os
+          for f in glob.glob('frames/*.png'): cv2.imwrite('out/stills/' + os.path.basename(f)[:-4] + '.jpg', cv2.imread(f), [cv2.IMWRITE_JPEG_QUALITY, 92])"; fi
+          url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cd out; git init -q -b walkin-out; git add -A; git commit -qm "walkin $WHAT"; git push -q --force "$url" walkin-out
