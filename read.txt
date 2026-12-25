@@ -1,0 +1,4 @@
+eleven: Sorrel read 112 characters for 45 credits
+broom 1 2.17 s [('Some', np.float64(0.098), np.float64(0.318)), ('of', np.float64(0.338), np.float64(0.478)), ('us', np.float64(0.498), np.float64(0.638)), ('are', np.float64(0.658), np.float64(0.878)), ('trying', np.float64(0.898), np.float64(1.278)), ('to', np.float64(1.338), np.float64(1.518)), ('SLEEP!', np.float64(1.538), np.float64(2.159))]
+broom 2 2.27 s [('SOME', np.float64(0.047), np.float64(0.347)), ('of', np.float64(0.367), np.float64(0.507)), ('us', np.float64(0.527), np.float64(0.747)), ('are', np.float64(0.767), np.float64(0.987)), ('trying', np.float64(1.007), np.float64(1.387)), ('to', np.float64(1.407), np.float64(1.547)), ('sleep!', np.float64(1.567), 2.266)]
+credits 45
