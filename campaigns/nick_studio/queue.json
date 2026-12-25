@@ -1,57 +1,47 @@
 {
-  "generated_at": "2026-12-24T11:42:50.828874Z",
+  "generated_at": "2026-12-25T09:36:41.002888Z",
   "items": [
     {
-      "id": "c1440f08-2db8-4e56-b0c8-fd615f1db16a",
-      "scheduled_for": "2026-12-24T17:30:00-05:00",
-      "rendered_at": "2026-12-24T09:36:07.397956Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-24/c1440f08-2db8-4e56-b0c8-fd615f1db16a.mp4",
-      "caption": "lesson 1 of 15: Prologue: Before, set in type.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
+      "id": "764c29bb-5224-466c-b54f-6fab855db475",
+      "scheduled_for": "2026-12-25T17:30:00-05:00",
+      "rendered_at": "2026-12-25T09:36:41.002888Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-25/764c29bb-5224-466c-b54f-6fab855db475.mp4",
+      "caption": "sound off, you can still read it. sound on is better.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.",
       "title": null,
       "parts": {
-        "hook": "hook_06.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.511,
-        "anchor_y": 0.726,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.497,
+        "anchor_y": 0.744,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "prologue",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Prologue: Before, from the album EDUCATION by @close__quarters",
+      "first_comment": "🎧 Notta Problem by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 7500,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b2d1973f4651c6202fc6507",
-          "last_error": null,
-          "scheduled_for": "2026-12-25T17:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {
-        "instagram": "lesson 1 of 15: Prologue: Before, set in type.\nPrologue: Before by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
+        "instagram": "sound off, you can still read it. sound on is better.\nNotta Problem by Close Quarters, from the album EDUCATION (out now). kinetic type lyric video.\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
