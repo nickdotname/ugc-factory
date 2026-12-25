@@ -70,6 +70,10 @@ jobs:
           path: studio/models
           key: salient-u2netp-v1
 
+      # The rendered places of nostalgia.hub.vhs' night80 (night80_plates.yml makes them); without them it makes nothing.
+      - uses: actions/cache/restore@v4
+        with: {path: ~/.cache/night80, key: "night80-${{ hashFiles('studio/night80/*.py') }}"}
+
       # Blender as a Python module, only on nights that render a Blender page (it is a large download): the low-poly
       # story page, or retro.vibes.arcade's `listen` (studio/listen/render.py).
       - name: Install Blender (bpy)

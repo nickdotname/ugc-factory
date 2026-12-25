@@ -707,6 +707,12 @@ targets:
     experiment: true
     per_night: 1
     join: 22
+  - campaign: nostalgia     # studio/night80_video.py (2026-12-25, after a reel Dylan sent): cobalt night, one warm light a picture, a walk home; the song runs the lights
+    style: night80          # Paused until Dylan has seen the sample. Before switching on: run night80_plates.yml once (the places, ~2 runner-hours an edition); without plates it makes nothing
+    paused: true
+    experiment: true
+    per_night: 1
+    join: 22
   - campaign: nostalgia     # studio/corner_video.py (2026-12-22): a screensaver logo on a bedroom television, the duo on the rug: will it hit the corner?
     style: corner           # Paused until Dylan has seen the sample; then it takes memorytake's slot.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes

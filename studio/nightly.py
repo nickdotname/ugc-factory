@@ -973,6 +973,7 @@ CLEAN = ('vacuum', 'mower', 'plow'); WHOLE |= {*CLEAN, 'league'}; OWN_CREDIT |= 
 WHOLE |= {'stunt'}; OWN_CREDIT |= {'stunt'}; SUBJECT.update(stunt='stunt')      # 2026-12-24, ascii.cinema.tty (studio/stunt_video.py): planned in whole bars to the song's drop
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
+VISUAL['night80'] = 'night80_video.py'; WHOLE |= {'night80'}; OWN_CREDIT |= {'night80'}; SUBJECT.update(night80='first')      # 2026-12-25, nostalgia.hub.vhs (paused until Dylan has seen the sample): a walk home through places at night, the song runs the lights; whole bars to the lift
 WHOLE |= {'inside'}; OWN_CREDIT |= {'inside'}; SUBJECT.update(inside='route')      # 2026-12-23, nostalgia.hub.vhs: every way through is on a beat, its last frame is its first (studio/inside_video.py)
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
 WHOLE |= {'clones', 'rhymes', 'gags', 'lyricmat'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags', 'lyricmat'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
