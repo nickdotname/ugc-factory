@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-12-24T11:43:05.086104Z",
+  "generated_at": "2026-12-25T09:34:02.399537Z",
   "items": [
-    {
-      "id": "106a8834-28ec-4337-9117-a78750380291",
-      "scheduled_for": "2026-12-23T17:42:00-05:00",
-      "rendered_at": "2026-12-23T12:02:10.518281Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-23/106a8834-28ec-4337-9117-a78750380291.mp4",
-      "caption": "your guess is allowed to change halfway\n🎧 Epilogue: Dismissal – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.385,
-        "anchor_y": 0.35,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-61e8d705-fe6b-4416-bd41-cd43d97a01ea",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T17:42:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "dfcb7b95-a7fc-44c6-bb7e-8e3084ed847a",
       "scheduled_for": "2026-12-24T12:12:00-05:00",
@@ -108,64 +55,11 @@
       "last_error": null
     },
     {
-      "id": "7b5de89e-5cbd-4eee-8b11-52988943f1b6",
-      "scheduled_for": "2026-12-24T17:42:00-05:00",
-      "rendered_at": "2026-12-24T09:34:41.805110Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-24/7b5de89e-5cbd-4eee-8b11-52988943f1b6.mp4",
-      "caption": "a verse you can read at 60 mph\n\n🎧 Prologue: Before – @close__quarters #animation #art #lyricvideo #musicvideo",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.309,
-        "anchor_y": 0.254,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: style gags is no longer made for museum_zoom",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "46053aa1-5edf-4bf7-8454-c65e168e4df9",
+      "id": "0cd3eadf-957c-4974-a4bf-0907d97482e3",
       "scheduled_for": "2026-12-25T12:12:00-05:00",
-      "rendered_at": "2026-12-24T09:34:41.805110Z",
-      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-24/46053aa1-5edf-4bf7-8454-c65e168e4df9.mp4",
-      "caption": "the third one is the one you miss\n🎧 Recess (Rewind) – @close__quarters #arthistory #hiddenobjects #museum #paintings #bruegel",
+      "rendered_at": "2026-12-25T09:34:02.399537Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-25/0cd3eadf-957c-4974-a4bf-0907d97482e3.mp4",
+      "caption": "watch the last jar\n🎧 Talk – @close__quarters #arthistory #painting #colour #art #museum",
       "title": null,
       "parts": {
         "hook": "hook_07.mp4",
@@ -175,8 +69,51 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.495,
-        "anchor_y": 0.379,
+        "anchor_x": 0.613,
+        "anchor_y": 0.415,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Talk, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5b642388-d976-4185-85ab-3c6ea4db8296",
+      "scheduled_for": "2026-12-25T17:42:00-05:00",
+      "rendered_at": "2026-12-25T09:34:02.399537Z",
+      "video_url": "https://factory.nickbenak.com/v/render-museum_zoom-2026-12-25/5b642388-d976-4185-85ab-3c6ea4db8296.mp4",
+      "caption": "two paintings trade colours on the drop\n🎧 Recess (Rewind) – @close__quarters #arthistory #museum #artgame #paintings #publicdomain",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.291,
+        "anchor_y": 0.283,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -192,23 +129,13 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Recess (Rewind) – @close__quarters (EDUCATION, out now)",
+      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 11000,
-      "posts": [
-        {
-          "account": "zoom_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6330fcbd-4329-4fb0-9e5a-59038165df3e",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T12:12:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
