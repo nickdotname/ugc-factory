@@ -14,7 +14,7 @@ def lin(h):
 
 
 def start(spp, scale, world='#101018', strength=.35, look=None, exposure=0.0, bounces=3):
-    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .02; c.adaptive_min_samples = max(6, spp // 2)
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.device = 'CPU'; c.samples = spp; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; c.adaptive_min_samples = max(6, spp // 2)
     c.use_denoising = True; c.denoiser = 'OPENIMAGEDENOISE'; c.max_bounces = max(bounces, 6); c.diffuse_bounces = bounces; c.glossy_bounces = 3; c.transmission_bounces = 6; c.transparent_max_bounces = 6; c.sample_clamp_indirect = 3; c.sample_clamp_direct = 12; c.caustics_reflective = False; c.caustics_refractive = False; c.blur_glossy = 1.0; c.use_light_tree = True; c.seed = 7
     r = s.render; r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, scale; r.fps = FPS; r.use_persistent_data = True; r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGB'; r.use_motion_blur = False
     s.view_settings.view_transform = 'AgX'; s.view_settings.exposure = exposure
