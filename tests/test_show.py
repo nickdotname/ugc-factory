@@ -79,7 +79,8 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     import show_video as SV
     SV.DAY = day
     said = [SV.say(line, 312) for line, _ in shots(day) if line]
-    top = " ".join(said[:3])
+    top = " ".join(said[:len(EP.E[day][0])])
+    assert SV.words_of(31 - day) + " days" in " ".join(said[:2])
     assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
     assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
     assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]
