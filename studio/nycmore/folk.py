@@ -92,7 +92,7 @@ class Person:
             hip = np.array([0, s * .095 * w, .70])
             if sit is not None: ft = np.array([sit[0], s * .13, sit[1]]); k, ft = bend(np.array([.02, s * .11, .70]), ft, .40, .42, (1, s * .1, .6)); hip = np.array([-.02, s * .11, .70])
             elif step is None: ft = np.array([.01, s * .11 * w, .06])
-            else: p = 2 * math.pi * (step + .5 * i); ft = np.array([math.sin(p) * stride, s * .085, .06 + max(0, math.cos(p)) * .20])
+            else: p = 2 * math.pi * (step + .5 * i); ft = np.array([math.sin(p) * stride, s * (.11 * w - .07 * stride), .06 + max(0, math.cos(p)) * .60 * stride])
             k, ft = (k, ft) if sit is not None else bend(hip, ft, .33, .33, (1, 0, .1)); L.append(limb(hip, k, ft, [.105, .098, .083, .072, .066])); feet.append(ft)
         L += [BALL * [.056, .046, .060] + feet[0], BALL * [.056, .046, .060] + feet[1]] + [BALL * [.125, .058, .052] + feet[i] + [.045, 0, -.012] for i in (2, 3)]; self.limbs.data.vertices.foreach_set('co', np.concatenate(L).astype('f4').ravel()); self.limbs.data.update(); self.hand = feet[:2]
         if self.phone: self.phone.hide_render = phone is None; self.phone.location = np.array(phone if phone is not None else (0, 0, 0)); return

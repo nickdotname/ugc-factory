@@ -86,7 +86,23 @@ def goal(b):
 def unit(v): v = np.asarray(v, float); return v / (np.linalg.norm(v) + 1e-9)
 
 
+SOFT = [(3.95, 4.75), (26.3, 27.6), (31.4, 32.75), (34.4, 37.0), (39.8, 41.1), (42.8, 44.45)]      # where he turns hard: his body takes about a third of a second to follow
+
+
 def bird_state(b):
+    """plan() below; inside SOFT his body, wings-open, legs and tail are eased, so nothing about him snaps from one picture to the next."""
+    p, q, k = plan(b); w = max(ease(b, a, a + .22) * (1 - ease(b, c - .22, c)) for a, c in SOFT)
+    if w <= 0: return p, q, k
+    S = [(g, plan(min(max(b + d, 0), BEATS - 1e-6))) for d, g in zip(np.linspace(-.42, .42, 13), np.hanning(15)[1:-1])]; t = sum(g for g, _ in S); a = np.zeros(4)
+    for g, (_, r, _) in S: v = np.array(r); a += g * v * (1 if v @ np.array(q) >= 0 else -1)
+    r = Quaternion(a / np.linalg.norm(a)); r = r if r.dot(q) >= 0 else -r; k = dict(k)
+    for f in ('open', 'tail', 'fly', 'legs', 'yaw', 'pitch', 'tailup'):
+        x = lambda d: d['fly'] if f == 'legs' and d.get('legs') is None else d.get(f, 0.0)
+        N = [(g, x(d)) for (g, (_, _, d)), e in zip(S, np.linspace(-.42, .42, 13)) if abs(e) < .22]; m = sum(g * v for g, v in N) / sum(g for g, _ in N); k[f] = float(lerp(x(k), m, w))
+    return p, q.slerp(r, w), k
+
+
+def plan(b):
     """Everything about him at a beat: place, rotation, and the pose for Pigeon.pose."""
     p = PATH(b).copy(); h = heading(b); k = dict(fly=1.0, open=1.0, tail=.35, beak=0.0, eyes=((26, 12), (-40, -8)), lid=.20); v = vel(b); sp = np.linalg.norm(v) / SPB; pit = math.atan2(v[2], np.hypot(v[0], v[1]) + 1e-6); a = (heading(b + .25) - heading(b - .25)); turn = float(np.cross(np.append(h, 0), np.append(a, 0))[2]); bank = np.clip(-turn * 1.5, -.95, .95); air = 1.0
     ph = b * 2 - .04; amp = 1.0
@@ -102,11 +118,11 @@ def bird_state(b):
     elif 43.1 < b < 44.2: x = ease(b, 43.2, 44.1); k.update(fly=1 - x, legs=1 - ease(b, 43.2, 43.8), tail=.9, tailup=-.5 * bump(b, 43.2, 44.4), open=1 - .4 * ease(b, 43.95, 44.2), wing=lerp(w, .7, x)); pit = lerp(pit, .75, bump(b, 43.1, 44.2)); bank *= 1 - x
     elif 35.6 < b < 40.5:                                        # on her crown
         g = b - 36; y = ease(b, 35.9, 36.7); z = ease(b, 39.0, 39.8); on = y * (1 - z); k.update(fly=1 - on, legs=1 - on, tail=.6 * (1 - on), open=max(1 - ease(b, 36.6, 36.95), ease(b, 38.6, 39.0)), wing=lerp(.8, w, max(1 - y, z)), lag=l * max(1 - y, z)); pit = lerp(pit * .4 + .5 * bump(b, 35.7, 36.8), 0, on); bank *= 1 - on
-        tug = Curve([(37.1, 0), (37.55, 1), (37.95, 1), (38.08, .72), (38.42, 1), (38.55, .66), (38.95, 1), (39.3, .7), (40.2, .0)], True)(b) if 37.1 < b < 40.2 else 0.0; k['neck'] = (.24 * tug, .02 + .06 * tug - .06 * bump(b, 36.7, 37.2), .04 * tug); k['pitch'] = 6 * tug; k['beak'] = Curve([(35.6, 1), (36.6, .8), (37.0, 0), (37.3, 0), (37.5, 1), (37.62, .42), (40.4, .42)], True)(b); k['yaw'] = 4 * tug - 62 * bump(b, 36.72, 37.4); k['eyes'] = ((18, 6 + 18 * tug), (-38, -10)); k['lid'] = .12 + .7 * bump(b, 36.9, 37.2); k['ruffle'] = .5 * bump(b, 36.7, 37.3)
+        tug = Curve([(37.1, 0), (37.55, 1), (37.95, 1), (38.08, .72), (38.42, 1), (38.55, .66), (38.95, 1), (39.3, .7), (40.2, .0)], True)(b) if 37.1 < b < 40.2 else 0.0; k['neck'] = (.24 * tug, .02 + .06 * tug - .06 * bump(b, 36.7, 37.2), .04 * tug); k['pitch'] = 6 * tug; k['beak'] = Curve([(35.6, 0), (36.1, .9), (36.6, .8), (37.0, 0), (37.3, 0), (37.5, 1), (37.62, .42), (40.4, .42)], True)(b); k['yaw'] = 4 * tug - 62 * bump(b, 36.72, 37.4); k['eyes'] = ((18, 6 + 18 * tug), (-38, -10)); k['lid'] = .12 + .7 * bump(b, 36.9, 37.2); k['ruffle'] = .5 * bump(b, 36.7, 37.3)
         if k['open'] < .02: k['wing'] = 0
     elif 26.4 < b < 29.9:                                        # at the Chrysler: hovering, and the wrong bite
-        pit = lerp(pit, .62, ease(b, 26.6, 27.4) * (1 - ease(b, 29.0, 29.5))); q = ease(b, 26.8, 27.5) * (1 - ease(b, 28.9, 29.4)); k.update(tail=lerp(.35, .95, q), legs=lerp(1, .35, q)); r = Curve([(26.4, 0), (27.3, 0), (27.72, 1), (28.0, 1), (28.12, .85), (28.6, 0), (29.9, 0)], True)(b); k['neck'] = (.10 * r, .16 * r, 0); k['pitch'] = lerp(0, -22, q) + 34 * r; k['beak'] = Curve([(26.4, 0), (27.2, .2), (27.7, 1), (27.93, 1), (28.0, .1), (28.7, .1), (28.95, .9), (29.4, .7), (29.9, .2)], True)(b); k['eyes'] = ((lerp(20, 30, q), 10), (-36, 6)); c = ease(b, 28.12, 28.3) * (1 - ease(b, 28.8, 28.95)); k['yaw'] = -72 * c - 16 * q; k['lid'] = .12 + .85 * bump(b, 28.42, 28.64); k['big'] = 1 + .16 * bump(b, 27.98, 28.5); k['ruffle'] = .8 * bump(b, 27.98, 28.5); bank *= 1 - q; k['pitch'] = lerp(k['pitch'], -58, ease(b, 28.72, 28.95) * (1 - ease(b, 29.3, 29.7)))
-        if b > 29.2: x = ease(b, 29.2, 29.8); k['open'] = lerp(k['open'], .34, x); k['wing'] = lerp(k['wing'], .1, x); k['lag'] *= 1 - x; k['tail'] = .1
+        pit = lerp(pit, .62, ease(b, 26.6, 27.4) * (1 - ease(b, 29.0, 29.5))); q = ease(b, 26.8, 27.5) * (1 - ease(b, 28.9, 29.4)); k.update(tail=lerp(.35, .95, q), legs=lerp(1, .35, q)); r = Curve([(26.4, 0), (27.3, 0), (27.72, 1), (28.0, 1), (28.12, .85), (28.6, 0), (29.9, 0)], True)(b); k['neck'] = (.10 * r, .16 * r, 0); k['pitch'] = lerp(0, -22, q) + 34 * r; k['beak'] = Curve([(26.4, 0), (27.2, .2), (27.7, 1), (27.93, 1), (28.0, .1), (28.7, .1), (28.95, .9), (29.4, .7), (29.9, .2)], True)(b); k['eyes'] = ((lerp(20, 30, q), 10), (-36, 6)); c = ease(b, 28.08, 28.42) * (1 - ease(b, 28.68, 29.02)); k['yaw'] = -72 * c - 16 * q; k['lid'] = .12 + .85 * bump(b, 28.42, 28.64); k['big'] = 1 + .16 * bump(b, 27.98, 28.5); k['ruffle'] = .8 * bump(b, 27.98, 28.5); bank *= 1 - q; k['pitch'] = lerp(k['pitch'], -58, ease(b, 28.72, 28.95) * (1 - ease(b, 29.3, 29.7)))
+        if b > 29.2: x = ease(b, 29.2, 29.8); k['open'] = lerp(k['open'], .34, x); k['wing'] = lerp(k['wing'], .1, x); k['lag'] *= 1 - x; k['tail'] = lerp(k['tail'], .1, x)
     elif 29.9 <= b < 32.6: x = 1 - ease(b, 31.5, 32.1); k.update(open=lerp(1.0, .34, x), wing=lerp(w, .1 + .04 * math.sin(b * 14), x), lag=l * (1 - x), tail=lerp(.9, .08, x), beak=.35 * x, legs=lerp(.25, 1, x)); pit = max(pit, -1.25); 
     if 13.5 < b < 14.5: x = bump(b, 13.55, 14.4); k['legs'] = 1 - .95 * x; k['open'] = lerp(k['open'], .85, x); k['wing'] = lerp(k['wing'], .75, x); pit = lerp(pit, .15, x); k['tail'] = .8 * x + .3; k['puff'] = -.10 * pulse(b - 13.95, .1, 6)
     if 18.2 < b < 21.6: q = ease(b, 18.4, 19) * (1 - ease(b, 21, 21.5)); k['eyes'] = ((lerp(26, 34, q), lerp(12, 22, q)), (-40, lerp(-8, -14, q))); k['beak'] = .55 * bump(b, 19.8, 20.7); k['lid'] = .2 + .3 * q

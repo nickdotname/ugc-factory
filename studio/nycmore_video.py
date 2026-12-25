@@ -31,9 +31,9 @@ def loud(y):
 def sound(M, song_dir, out):
     import soundfile as sf
     SR = 48000; bt = json.load(open(os.path.join(song_dir, 'song.json')))['beat_times']; t0 = bt[M.BEAT0]; n = int(round(M.N / FPS * SR)); p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % t0, '-t', '%.4f' % (n / SR + .2), '-i', os.path.join(song_dir, 'master.ogg'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-    y = np.frombuffer(p, 'f4').reshape(-1, 2)[:n].astype(float); y = M.mix(y, SR) if hasattr(M, 'mix') else y; y *= 10 ** ((-9.9 - loud(y)) / 20); t = np.arange(n) / SR
-    for a, b in M.MUTE: g = np.interp(t, [a * M.SPB - .012, a * M.SPB, b * M.SPB - .004, b * M.SPB], [1, 0, 0, 1]); y *= g[:, None]
-    fo = M.noises(n); f = int(.005 * SR); m = y + fo; m[:f] *= np.linspace(0, 1, f)[:, None]; m[-f:] *= np.linspace(1, 0, f)[:, None]; m = np.tanh(m * 1.05) * .875; sf.write(out, m, SR); return dict(t0=t0, lufs=round(loud(m), 1), peak_db=round(20 * np.log10(np.abs(m).max()), 1))
+    # The song is left alone: one constant gain, no gaps, no limiter. The noises go in the room above it and are what gives way.
+    y = np.frombuffer(p, 'f4').reshape(-1, 2)[:n].astype(float); y *= min(10 ** ((-11.5 - loud(y)) / 20), .84 / np.abs(y).max()); fo = np.tanh(M.noises(n) * .9); fo = np.clip(fo, -.875 - np.minimum(y, 0), .875 - np.maximum(y, 0))
+    m = y + fo; f = int(.005 * SR); m[:f] *= np.linspace(0, 1, f)[:, None]; m[-f:] *= np.linspace(1, 0, f)[:, None]; sf.write(out, m, SR); return dict(t0=t0, lufs=round(loud(m), 1), song=round(loud(y), 1), peak_db=round(float(20 * np.log10(np.abs(m).max())), 1))
 
 
 def finish(img, i):

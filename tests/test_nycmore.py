@@ -23,12 +23,22 @@ def test_every_beat_of_the_film_is_a_beat_of_the_song(name):
 def test_the_big_moments_are_on_beats():
     P, F = T.Pigeon.EVENTS, T.Ferry.EVENTS
     assert all(float(P[k]).is_integer() for k in ('drop', 'tower', 'tower2', 'cab', 'arch', 'flatiron', 'pop', 'blimp', 'ring')) and P['drop'] % 4 == P['pop'] % 4 == P['ring'] % 4 == 0
-    assert F['stop'] % 4 == F['drop'] % 4 == F['photo'] % 4 == 0 and T.Pigeon.MUTE == [(27.5, 28.0)]      # the song stops for half a beat, once
+    assert F['stop'] % 4 == F['drop'] % 4 == F['photo'] % 4 == 0
 
 
 @pytest.mark.parametrize('name', sorted(T.FILMS))
 def test_the_noises_fit_and_stay_under_the_song(name):
     pytest.importorskip('scipy'); n = 48000 * 27; y = T.FILMS[name].noises(n); assert y.shape == (n, 2) and np.isfinite(y).all() and .2 < np.abs(y).max() < 2.5
+
+
+def test_the_song_is_left_alone(tmp_path):
+    pytest.importorskip('scipy'); sf = pytest.importorskip('soundfile'); import shutil, subprocess
+    if not shutil.which('ffmpeg'): pytest.skip('ffmpeg')
+    import nycmore_video as V
+    class Quiet(T.Pigeon): noises = staticmethod(lambda n: np.zeros((n, 2)))
+    d = os.path.join(REPO, 'studio', 'songs', 'talk'); i = V.sound(Quiet, d, str(tmp_path / 'a.wav')); y, sr = sf.read(tmp_path / 'a.wav')
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % i['t0'], '-i', d + '/master.ogg', '-t', '%.4f' % (len(y) / sr), '-ac', '2', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout; o = np.frombuffer(p, 'f4').reshape(-1, 2)[:len(y)]
+    n = min(len(y), len(o)) - 1000; a, b = y[1000:n].ravel(), o[1000:n].ravel(); g = (a @ b) / (b @ b); assert np.abs(a - g * b).max() < 2e-3          # the master times one number, nothing else
 
 
 def test_what_a_push_asks_for():

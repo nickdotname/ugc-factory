@@ -129,6 +129,14 @@ class Set:
         P = bl.Heap(); P.box((0, 0, -.075), (.014, .080, .155), '#2a2436'); Q = bl.Heap(); Q.quad([(-.0082, -.035, -.068), (-.0082, .035, -.068), (-.0082, .035, .070), (-.0082, -.035, .070)], '#bfe0ff'); self.phone = P.make('hisphone', self.K.gloss); self.phone.parent = self.he.root; g = Q.make('screen', self.K.glow); g.parent = self.phone
 
     def tourist(self, q, b):
+        """The plan below, softened over a third of a second, so nobody turns round or starts to run between two pictures."""
+        now = self.plan(q, b)
+        if now is None: return None
+        W = [(w, self.plan(q, min(max(b + d, 0), BEATS - 1e-6))) for d, w in zip(np.linspace(-.42, .42, 13), np.hanning(15)[1:-1])]; W = [(w, d) for w, d in W if d is not None]; t = sum(w for w, _ in W); av = lambda f: sum(w * np.asarray(f(d), float) for w, d in W) / t; P = [(w, d['phone']) for w, d in W if d['phone'] is not None]
+        near = lambda d: now['turn'] + (d['turn'] - now['turn'] + 180) % 360 - 180 if abs(abs((d['turn'] - now['turn'] + 180) % 360 - 180) - 180) > 40 else d['turn']      # a half turn always goes the same way round
+        go = float(av(lambda d: d.get('step') is not None)); return dict(at=av(lambda d: d['at']), turn=float(av(near)), lean=float(av(lambda d: d['lean'])), side=float(av(lambda d: d.get('side', 0))), hop=float(av(lambda d: d.get('hop', 0))), step=b * 1.35 + q['ph'], stride=float(av(lambda d: d.get('stride', 0) if d.get('step') is not None else 0)), hands=av(lambda d: d['hands']), head=av(lambda d: d['head']), wow=float(av(lambda d: d['wow'])), phone=sum(w * np.asarray(p, float) for w, p in P) / sum(w for w, _ in P) if P and go < .5 else None)
+
+    def plan(self, q, b):
         """Where one of them is and what they are doing."""
         k = b if b < 50 else b - 60; ph = q['ph']
         def side(x):
@@ -148,11 +156,16 @@ class Set:
         """The band has stopped, it is cold: arms round themselves, in they go, past us."""
         a = q['out']; d = 3.4 + 1.2 * (1 - q['fast']) + (0 if q['front'] else 1.0); u = (b - a) / d
         if u >= 1: return None
-        s = SIDE(min(20, a + q['late'] * .8)); p0 = np.array([q['x'] * s, q['y']]); g = 1 if (p0[0] + .3 * q['pal']) > 0 else -1; way = Curve([(0, (*p0,)), (.45, (g * 1.95, min(p0[1], -.6))), (1, (g * 1.75, -6.4))]); e = u * u * (3 - 2 * u) * .4 + u * .6; p = way(e); v = way(min(1, e + .02)) - way(max(0, e - .02)); st = b * .9 + q['ph']; t = ease(b, a, a + .7); d0 = 180 if s < 0 else 0; d1 = math.degrees(math.atan2(v[1], v[0])); d1 = d0 + ((d1 - d0 + 180) % 360 - 180)
+        s = SIDE(min(20, a + q['late'] * .8)); p0 = np.array([q['x'] * s, q['y']]); g = 1 if (p0[0] + .3 * q['pal']) > 0 else -1; way = Curve([(0, (*p0,)), (.45, (g * 1.95, min(p0[1], -.6))), (1, (g * 1.75, -6.4))]); e = u * u * (3 - 2 * u) * .4 + u * .6; p = way(e); v = way(min(1, e + .02)) - way(max(0, e - .02)); st = b * 1.35 + q['ph']; t = ease(b, a, a + .7); d0 = 180 if s < 0 else 0; d1 = math.degrees(math.atan2(v[1], v[0])); d1 = d0 + ((d1 - d0 + 180) % 360 - 180)
         return dict(at=(p[0], p[1], 0), turn=lerp(d0, d1, t), lean=.10, step=st, stride=.20, hop=.02 * abs(math.sin(2 * math.pi * st)), hands=((.21, -.10, 1.05), (.23, .10, 1.00)), head=(4 * math.sin(b * 25), -10), wow=.05, phone=None, side=.02 * math.sin(b * 30))
 
     # ---- one picture ---------------------------------------------------------------------------------------------------------
     def regular(self, b):
+        """act() below, softened over a fifth of a second."""
+        n = self.act(b); W = [(w, self.act(min(max(b + d, 0), BEATS - 1e-6))) for d, w in zip(np.linspace(-.26, .26, 9), np.hanning(11)[1:-1])]; t = sum(w for w, _ in W); av = lambda f: sum(w * np.asarray(f(d), float) for w, d in W) / t; P = [(w, d[4][0]) for w, d in W if d[4][0] is not None]
+        q = dict(n[0], hands=av(lambda d: d[0]['hands']), head=av(lambda d: d[0]['head'])); f = dict(look=av(lambda d: d[1]['look']), lid=n[1]['lid'], brow=float(av(lambda d: d[1]['brow'])), smile=float(av(lambda d: d[1]['smile']))); cq = Quaternion(av(lambda d: tuple(d[3][1]))).normalized(); return q, f, av(lambda d: d[2]), (av(lambda d: d[3][0]), cq), (None if n[4][0] is None else sum(w * np.asarray(p, float) for w, p in P) / sum(w for w, _ in P), n[4][1])
+
+    def act(self, b):
         """His pose at a beat: arguments for put(), for act(), the paper's vertices, the cup, the phone."""
         R = roll(b); h = PAPER(b); tw = TWIST(b); lap = ease(-h, .45, 1.0); cx = CUP(b); sip = ease(b, 12.7, 13.3) * (1 - ease(b, 15.9, 16.6)); breathe = .004 * math.sin(b * 1.1)
         plumb = R * .92; q = dict(at=(0, 0, 0), turn=-90, lean=-.05 + .05 * lap, side=-plumb, sit=(.47, .06), twist=-1.12 * tw)

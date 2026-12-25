@@ -331,7 +331,7 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 ## nycmore (nyc.daily.aesthetic; built 2026-12-25, target paused until Dylan has seen the samples)
 `studio/nycmore_video.py` + `studio/nycmore/`: finished 3D films of New York (Blender, Cycles), each made for one stretch of one song and booked by hand. Knob: `film`.
 - **pigeon** (Talk, beats 28-76, 23.6 s): the pigeon of Dylan's word game Birdbrain stands on his ledge and a balloon takes his bagel. On the drop (2.0 s) he goes after it, one
-  take: Brooklyn Bridge, a cab roof, Washington Square Arch, the Flatiron, the Empire State. At the Chrysler he bites the balloon by mistake (the song stops for half a beat, pop), the bagel
+  take: Brooklyn Bridge, a cab roof, Washington Square Arch, the Flatiron, the Empire State. At the Chrysler he bites the balloon by mistake (pop, on the beat), the bagel
   bounces off a blimp and rings a spike of Liberty's crown. He takes it home, puts it down, and the next balloon comes by: frame 0. No game UI, name or address in the picture.
 - **ferry** (Myth of Sisyphus, from 104.24 s, 26.5 s): every tourist runs to one rail, the boat leans, back they run, and the regular reads his paper, plumb, and catches his coffee without
   looking. The band stops, they go in, nobody is looking: he takes one photograph of Liberty. The pigeon saw. The band comes back with the skyline's lights and he is reading.
@@ -340,6 +340,7 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
   Turntable: `nycmore_try` with `stills turn 0,1,2,3,4,5,6,7`.
 - **Parts to reuse**: `landmarks.py` (Brooklyn Bridge, the Arch, Flatiron, Empire State, Chrysler, Liberty from their real measures), `sculpt.py` (distance fields to a mesh), `city.py`, `props.py`,
   `folk.py` (small round people), `noises.py` (wings, coo, pop, ferry horn, all synthesised), `bl.py` (haze that is part of the sky: no volume, no noise).
+- **The song is left alone**: one constant gain, no gaps, no limiter (tested); the noises sit in the room above it.
 - **Rules kept**: he never flies at a building and nothing hits one; no real brands (the cab, the cup and the paper are made up); the ride is free (since 1997), as the paper says.
 - **Drawing it.** Push to branch `nycmore-try`: `stills pigeon 0,45 50 12`, `film ferry 75 18`, or `patch RUN pigeon 84-150 75 18` (redraws a stretch over an earlier run). Five machines at most; results on `nycmore-out`.
 

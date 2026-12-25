@@ -39,7 +39,6 @@ class Pigeon:
     @staticmethod
     def words(im, i): return text(im, ['talk / close quarters'], 1500, 30, .62)
 
-    MUTE = [(27.5, 28.0)]                                          # the half beat before the pop: only his wings and the rubber
 
 
 class Ferry:
@@ -48,8 +47,6 @@ class Ferry:
     song.json's beats wander in the quiet part, so the film keeps the drums' own grid."""
     SONG, BEAT0, BEATS = 'myth-of-sisyphus', 233, 60; SPB = 60 / 135.70; N = int(round(BEATS * SPB * FPS)); STOP, DROP = 20, 52
     EVENTS = dict(catch=1, catch2=11, catch3=18, stop=20, photo=44, drop=52)
-    MUTE = []
-
     @staticmethod
     def words(im, i):
         b = i / FPS / Ferry.SPB; a = min(1, max(0, (9.2 - b) / .7)); im = text(im, ['he takes this ferry', 'every day.'], 330, 74, a) if a > 0 else im
