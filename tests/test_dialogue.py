@@ -35,7 +35,7 @@ def test_wired_and_paused():
 
 @pytest.mark.parametrize('name', NAMES)
 def test_the_words_are_the_confirmed_ones(name):
-    d = D.load(name); W = LY.words(SONG(d), d['verse'][0], d['verse'][1] + .3); subs = D.subtitles(d, W); text = ' '.join(s['text'] for s in subs)
+    pytest.importorskip('numpy'); d = D.load(name); W = LY.words(SONG(d), d['verse'][0], d['verse'][1] + .3); subs = D.subtitles(d, W); text = ' '.join(s['text'] for s in subs)
     assert any(text == D.printed(' '.join(e['text'].split())) for e in LY.confirmed(d['song'])) or d.get('part')            # the whole stretch, word for word
     assert not re.search(r'fuck|shit', text, re.I) and all(a['t1'] <= b['t0'] + .001 for a, b in zip(subs, subs[1:])) and all(s['t1'] - s['t0'] > .4 for s in subs)
     assert D.shots(d)[0]['t0'] == d['from'] and 3 <= W[0][1] - d['from'] <= 5 and 18 <= d['to'] - d['from'] <= 26        # nothing is said before the first line
