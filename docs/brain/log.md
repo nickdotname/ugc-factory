@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: **sharper uploads** (Dylan: "a little more pixely than others on our more intense videos"): the nightly renders were held to 6 Mbit/s (4 for flat styles) at CRF 23, then encoded again at CRF 21 veryfast in the post step, then by Instagram. Now CRF 17 with a 20M ceiling, and the post step copies the picture when nothing changes it.
 - 2026-12-25: taps read every 3 h instead of every 5 min, and token pickup no longer needs a KV list ([[traps]]).
 - 2026-12-25: **`cloudflare` workflow** (dispatch only): deploys the connect worker, gives it YT_CLIENT_SECRET, and keeps a dashboard sign-in for a month, so nobody has to sign in to Cloudflare for it.
 - 2026-12-25: **YouTube setup** (Dylan: "let's completely set up all the YouTube stuff first"): the band's own Google login, Cloud project and first channel @algorithmraces; the connect page also does YouTube (`/connect/yt`, list in `cqconnect/youtube.json`), token slots 17-30, a privacy page. Nothing posts until a channel is connected and in accounts.yaml.

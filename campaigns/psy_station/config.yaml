@@ -84,7 +84,7 @@ video:
   width: 1080
   height: 1920
   fps: 30
-  crf: 21
+  crf: 17
   preset: veryfast
   min_duration_sec: 5
   max_duration_sec: 90     # 2026-12-20: the mind explainers run 70-88 s (Instagram's ceiling is 90, src/platforms.py). Was 60
