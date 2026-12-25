@@ -365,6 +365,36 @@
    "lineup": [
     "bounce+greedy+nearest+spiral"
    ]
+  },
+  "plow": {
+   "room": [
+    "fuel",
+    "parking",
+    "school",
+    "shop",
+    "square",
+    "streets"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
+   ]
   }
  },
  "nightly": [
@@ -4933,6 +4963,52 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s04_plow_101137.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "plow",
+   "seed": 101137,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 77.7,
+    "land": 14.13,
+    "winner": "greedy",
+    "second": "edges",
+    "dock": "right",
+    "steps": 416,
+    "at_the_line": {
+     "nearest": 0.989,
+     "edges": 0.999,
+     "greedy": 1.0,
+     "spiral": 0.599
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "fuel",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "edges+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -5397,6 +5473,36 @@
    ],
    "lineup": [
     "bounce+greedy+nearest+spiral"
+   ]
+  },
+  "plow": {
+   "room": [
+    "fuel",
+    "parking",
+    "school",
+    "shop",
+    "square",
+    "streets"
+   ],
+   "palette": [
+    "arcade",
+    "candy",
+    "neon"
+   ],
+   "winner": [
+    "edges",
+    "greedy",
+    "rows"
+   ],
+   "lineup": [
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   }
  },
