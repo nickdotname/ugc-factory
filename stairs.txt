@@ -1,11 +1,11 @@
-Time: 00:24.43 (Saving: 00:00.02)
-Time: 00:14.77 (Saving: 00:00.01)
-Time: 00:14.47 (Saving: 00:00.01)
-Time: 00:15.06 (Saving: 00:00.01)
-Time: 00:14.76 (Saving: 00:00.01)
-Time: 00:14.71 (Saving: 00:00.01)
-Time: 00:13.04 (Saving: 00:00.02)
-Time: 00:18.40 (Saving: 00:00.01)
-Time: 00:00.47 (Saving: 00:00.01)
-night80 stairs 540x960 7 lights 130 s
+Time: 00:35.10 (Saving: 00:00.02)
+Time: 00:21.46 (Saving: 00:00.02)
+Time: 00:21.10 (Saving: 00:00.02)
+Time: 00:21.15 (Saving: 00:00.02)
+Time: 00:20.83 (Saving: 00:00.01)
+Time: 00:20.80 (Saving: 00:00.01)
+Time: 00:19.64 (Saving: 00:00.02)
+Time: 00:25.83 (Saving: 00:00.02)
+Time: 00:00.73 (Saving: 00:00.01)
+night80 stairs 540x960 7 lights 187 s
 exit 0 4 cpus
