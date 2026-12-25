@@ -38,7 +38,9 @@ def _fake_cloudflare(monkeypatch, drop_policy=False):
     def call(method, path, body=None, kind='application/json'):
         calls.append((method, path, body))
         if path == '/accounts': return [dict(id='acc')]
-        if path.endswith('/workers/scripts'): return [dict(id=cf.WORKER)]
+        if path.endswith('/workers/scripts'): return [dict(id='other'), dict(id='page')]
+        if path.endswith('/other/settings'): return dict(bindings=[])
+        if path.endswith('/page/settings'): return dict(bindings=[dict(name=n) for n in (cf.STORE, 'META_APP_SECRET', 'YT_CLIENT_SECRET')])
         if path.endswith('/access/apps'): return [app]
         if path.endswith('/access/apps/A'):
             if method == 'PUT':
@@ -55,7 +57,7 @@ def _fake_cloudflare(monkeypatch, drop_policy=False):
 def test_the_cloudflare_job_deploys_and_lengthens_the_sign_in(monkeypatch, capsys):
     cf, app, calls = _fake_cloudflare(monkeypatch)
     assert cf.main() == 0 and app['session_duration'] == cf.MONTH
-    assert any(p.endswith('/content') and b'connect/yt' in b for _, p, b in calls if b)
+    assert any(p.endswith('/page/content') and b'connect/yt' in b for _, p, b in calls if b)
     assert 'hush' not in capsys.readouterr().out
 
 
