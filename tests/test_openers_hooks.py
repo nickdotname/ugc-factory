@@ -5,8 +5,11 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = os.path.
 NAMES = ("glass", "phone", "balloon", "dominoes")
 
 
-def secs(name):
-    with open(os.path.join(S, "openers3d", "clips", name, "clip.json")) as fh: return json.load(fh)["pre"] / 30
+def load(*path):
+    with open(os.path.join(S, *path), encoding="utf-8") as fh: return json.load(fh)
+
+
+def secs(name): return load("openers3d", "clips", name, "clip.json")["pre"] / 30
 
 
 def test_nightly_has_the_knob_and_it_is_off():
@@ -18,18 +21,18 @@ def test_nightly_has_the_knob_and_it_is_off():
     for t in T: d = t["dice"]["opener"]; assert d["none"] >= sum(v for k, v in d.items() if k != "none")
 
 
-GAGS = [(slug, v) for slug, vs in json.load(open(os.path.join(S, "gags.json"), encoding="utf-8")).items() for v in vs if v.get("live")]
+GAGS = [(slug, v) for slug, vs in load("gags.json").items() for v in vs if v.get("live")]
 OFF_GRID = {"manuscript": 157.10}      # song.json has no beats: the drum hit measured on the stem
 
 
 @pytest.mark.parametrize("slug,v", GAGS, ids=[v["key"] for _, v in GAGS])
 def test_every_live_gags_verse_has_its_hook(slug, v):
     """The line the switch lands on: words of the live verse (Dylan has passed those), as they are sung there, on a beat, with enough film after it."""
-    song = os.path.join(S, "songs", slug); W = [w for _, ws in json.load(open(os.path.join(song, "lines.json"), encoding="utf-8")) for w in ws]
+    W = [w for _, ws in load("songs", slug, "lines.json") for w in ws]
     norm = lambda x: "".join(c for c in x.lower() if c.isalnum()); h = v["hook"]; line = [norm(w) for w in v["hook_line"].split()]
     k = next(i for i, (_, t) in enumerate(W) if abs(t - h) < .015); assert [norm(w) for w, _ in W[k:k + len(line)]] == line and len(line) >= 5
     last = next(t for w, t in W if t >= h and norm(w) == norm(v["last"]))
     assert v["t0"] <= h and W[k + len(line) - 1][1] <= last and v["t1"] - h >= 7      # inside the film, all of the line, 7 s left
-    beats = [OFF_GRID[v["key"]]] if v["key"] in OFF_GRID else json.load(open(os.path.join(song, "song.json"), encoding="utf-8"))["beat_times"]
+    beats = [OFF_GRID[v["key"]]] if v["key"] in OFF_GRID else load("songs", slug, "song.json")["beat_times"]
     assert min(abs(b - h) for b in beats) <= .10
     assert v["opener"] in NAMES and v["opener"] != "dominoes" and secs(v["opener"]) + v["t1"] - h < 25.0 - .2

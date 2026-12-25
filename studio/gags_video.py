@@ -10,7 +10,6 @@ song plays the verses written for it (studio/gags.json); the words' times come f
 import json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import knobs as K, pagetake as PT
-from openers3d import join as COLD
 BUILD = os.path.join(HERE, 'animkit', 'skills', 'gags', 'build_gags.py')
 with open(os.path.join(HERE, 'gags.json'), encoding='utf-8') as _fh: VERSES = json.load(_fh)      # {slug: [{key, live, t0, t1, last, engine, hook, hook_line, opener}]}
 
@@ -31,6 +30,7 @@ def words_of(song_dir, t0, t1):
 def opener_of(seed, v):
     """The cold open for this film (studio/openers3d): the knob says whether, the verse which (`opener` in gags.json: the event that suits it).
     A verse without a `hook` (the start of its line worth quoting, song seconds: the switch lands on it) goes out plain, and so does one whose clip is missing."""
+    from openers3d import join as COLD                    # here, not at the top: asking which verse is next (tests/test_gags.py) needs no numpy
     o = COLD.ask(seed)
     if o == 'none': return o
     if not v.get('hook'): return COLD.drop('no hook on %s in gags.json' % v['key'])
@@ -39,7 +39,9 @@ def opener_of(seed, v):
 
 
 def cold(song_dir, out, opener, v):
-    if opener != 'none' and os.path.exists(out): COLD.put(out, song_dir, opener, v['t0'], v['hook'])
+    if opener != 'none' and os.path.exists(out):
+        from openers3d import join as COLD
+        COLD.put(out, song_dir, opener, v['t0'], v['hook'])
 
 
 def main():
