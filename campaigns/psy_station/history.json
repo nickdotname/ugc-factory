@@ -5969,6 +5969,39 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "e26456cada776f4d71f6c697672d7f0a232d65af5938b57dd4e915527376f5f5",
+      "timestamp": "2026-12-25T11:58:26.881338Z",
+      "item_id": "c1cd279e-e931-4564-bbd0-01eb992114fc",
+      "hook": "hook_16.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "he talks so much it became the sea\n\n🎧 Talk – @close__quarters #animation #art #lyricvideo #musicvideo",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.334,
+        "anchor_y": 0.413,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
