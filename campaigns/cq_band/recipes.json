@@ -22354,6 +22354,92 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_bandworlds_258804.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "bandworlds",
+   "seed": 258804,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     85.73,
+     99.45
+    ],
+    "materials": [
+     "clay",
+     "glass",
+     "thread",
+     "neon",
+     "oil",
+     "thread",
+     "oil",
+     "clay",
+     "real",
+     "glass",
+     "wood",
+     "neon"
+    ],
+    "shots": [
+     "pla_b",
+     "pla_g",
+     "pla_h",
+     "pla_i",
+     "pla_j",
+     "pla_k",
+     "pla_l",
+     "pla_m",
+     "pla_j",
+     "pla_o",
+     "pla_p",
+     "pla_q"
+    ],
+    "people": [
+     "a",
+     "b"
+    ],
+    "own_credit": true,
+    "footage": [
+     "montage"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "film",
+    "opens": "clay",
+    "pal": "2",
+    "walk": "push",
+    "drop": "middle",
+    "words": "sung",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "mv:montage"
+   ],
+   "segments": [
+    [
+     "mv:montage",
+     85.73,
+     99.45
+    ]
+   ],
+   "clip": "hook_50.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22661,7 +22747,8 @@
   },
   "bandworlds": {
    "take": [
-    "dance"
+    "dance",
+    "film"
    ],
    "opens": [
     "oil",
@@ -22685,6 +22772,10 @@
    "drop": [
     "late",
     "middle"
+   ],
+   "words": [
+    "none",
+    "sung"
    ]
   }
  },
@@ -22779,7 +22870,12 @@
   },
   "bandworlds": {
    "take": {
-    "dance": 1.0
+    "dance": 1.0,
+    "film": 1.0
+   },
+   "words": {
+    "none": 0.0,
+    "sung": 1.0
    }
   }
  },
@@ -23086,7 +23182,8 @@
   },
   "bandworlds": {
    "take": [
-    "dance"
+    "dance",
+    "film"
    ],
    "opens": [
     "oil",
@@ -23110,11 +23207,15 @@
    "drop": [
     "late",
     "middle"
+   ],
+   "words": [
+    "none",
+    "sung"
    ]
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "band": 8,
    "lofi": 4,
@@ -23134,7 +23235,7 @@
    "mv": 0,
    "gags": 0,
    "rhymes": 1,
-   "bandworlds": 0,
+   "bandworlds": 7,
    "breakdown": 3
   },
   "extra": [
