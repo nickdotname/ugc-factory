@@ -1,2 +1,2 @@
-done small/sample.mp4 617 frames, plates 0 s, film 210 s {'weather': 'rain', 'first': 'video'} [('video', 0, 77), ('laundry', 77, 129), ('stairs', 129, 206), ('drivein', 206, 283), ('motel', 283, 334), ('bus', 334, 411), ('city', 411, 514), ('home', 514, 617)]
-exit 0 226 s
+done small/sample.mp4 617 frames, plates 0 s, film 128 s {'edition': 'a', 'weather': 'rain', 'first': 'video'} [('video', 0, 77), ('laundry', 77, 129), ('stairs', 129, 206), ('drivein', 206, 283), ('motel', 283, 334), ('bus', 334, 411), ('city', 411, 514), ('home', 514, 617)]
+exit 0 141 s
