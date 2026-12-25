@@ -139,11 +139,11 @@ def pose(t):
     # the head follows the glass, and leans over to see it land
     e = HEAD.to_euler(); O['head'].rotation_euler = (e.x + ramp(t, (-2.0, 0), (-1.85, -.10), (-1.7, 0), (-1.35, 0), (-1.2, -.13), (-1.05, 0), (-.8, .04), (-.35, .30)), e.y + ramp(t, (-1.4, 0), (-1.2, .10), (-1.0, 0)), e.z); O['head'].location = HEAD.to_translation() + Vector((ramp(t, (-.9, 0), (-.35, -.25)), 0, ramp(t, (-.9, 0), (-.35, -.08))))
     for o in O['sh']:
-        u = max(0.0, t); v, w, p0 = o['v'], o['w'], o['p']; k = (1 - math.exp(-1.6 * u)) / 1.6
+        u = max(0.0, t + .028) if t > -.001 else 0.0; v, w, p0 = o['v'], o['w'], o['p']; k = (1 - math.exp(-1.6 * u)) / 1.6
         o.location = (x + p0[0] + v[0] * k, p0[1] + v[1] * k, FLOOR + max(.03, p0[2] + v[2] * k - 30 * u * u)); o.rotation_euler = (w[0] * u, w[1] * u, w[2] * u)
         if 'st' in o: o.scale = (1, 1, o['st'])
     # the camera is at the height of the table, then drops with the glass, a little behind it
-    zc = .95 if t < OFF - .10 else ramp(t, (OFF - .10, .95), (-.03, FLOOR + 1.0)) ; at = (lerp(1.12, -.95, ease((t + 1.05) / .9)), 0, zc - .25); O['cam'].look((-1.2, -11.5, zc + lerp(1.4, 3.4, ease((t + .45) / .45))), at, ramp(t, (-2.5, 4.4), (-1.2, 4.1), (0, 3.7)), None, .075)
+    zc = .85 if t < OFF - .10 else ramp(t, (OFF - .10, .85), (-.03, FLOOR + 1.0)) ; at = (lerp(1.02, -.95, ease((t + 1.05) / .9)), 0, zc - .25); O['cam'].look((-1.2, -11.5, zc + lerp(1.4, 3.4, ease((t + .45) / .45))), at, ramp(t, (-2.5, 4.05), (-1.2, 3.8), (0, 3.7)), None, .075)
 
 
 def deform(t):

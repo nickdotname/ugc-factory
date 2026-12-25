@@ -31,6 +31,7 @@ def choose(slug, seed, shown, forced=None):
 def main():
     song_dir, seed, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); slug = os.path.basename(os.path.normpath(song_dir)); rng = random.Random(seed)
     import cv2, numpy as np, knobs as K, pagetake as PT
+    from openers3d import join as COLD
     from lyricmat import film as F, stage as S, verses as V
     from materials.film import credit
     shown = json.loads(os.environ.get('CQ_LYRICMAT_SHOWN') or '[]'); got = choose(slug, seed, shown, K.FORCED)
@@ -38,6 +39,7 @@ def main():
     v, mat = got; mine = [x['key'] for x in V.load()]
     K.FORCED.update(verse=v['key'], mat=mat); K.pick('verse', mine, rng); K.pick('mat', MATS, rng)
     world = K.pick('world', S.WORLDS, rng); camera = K.pick('camera', CAMERAS, rng); deck = int(K.pick('deck', [str(i) for i in range(6)], rng))
+    opener = COLD.fine(COLD.ask(seed))                                              # a cold open in front (studio/openers3d); none until nightly.yaml `dice:` says otherwise
     with open(os.path.join(song_dir, 'lines.json'), encoding='utf-8') as fh: L = json.load(fh)
     with open(os.path.join(song_dir, 'song.json'), encoding='utf-8') as fh: song = json.load(fh)
     t0, dur = v['t0'], v['dur']; n = int(round(dur * FPS)); words, ends = [], set()
@@ -65,7 +67,7 @@ def main():
     d = n / FPS; r = subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-ss', '%.3f' % t0, '-t', '%.3f' % d, '-i', PT.master_of(song_dir), '-map', '0:v', '-map', '1:a', '-af', 'afade=t=in:d=0.012,afade=t=out:st=%.3f:d=0.03' % (d - .035), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], capture_output=True, text=True)
     if r.returncode: sys.exit('mux failed: ' + r.stderr[-600:])
     with open(out[:-4] + '.json', 'w') as fh: json.dump(dict(K.record(), plan=dict(t0=t0, t1=round(t0 + d, 3), story=m.story)), fh, ensure_ascii=False)
-    os.remove(vid); os.rmdir(tmp); print('done', out, '%.1f s' % d)
+    os.remove(vid); os.rmdir(tmp); COLD.put(out, song_dir, opener, t0, t0 + words[0][1]); print('done', out, '%.1f s' % d)
 
 
 if __name__ == '__main__': main()

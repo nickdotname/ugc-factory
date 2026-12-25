@@ -27,9 +27,12 @@ def main():
     want = [int(x) for x in arg('--frames', '').split(',') if x] or list(range(last)); s.render.use_motion_blur = True; s.render.motion_blur_shutter = getattr(S, 'SHUTTER', .5); s.render.motion_blur_position = 'CENTER'
     # what flies past the camera in the last frames of the set and after it is only there from the switch on
     move = [o for o in R['move']] + [cam.o]
+    was = {}
     for f2 in range(2 * (min(want) - 2), 2 * (max(want) + 2) + 1):
         f = f2 / 2; S.pose((f - PRE) / FPS)
         for o in move:
+            if o.rotation_mode == 'QUATERNION':                  # q and -q are the same turn, but halfway between their keys there is none: a domino flashed black (2026-12-24)
+                q = o.rotation_quaternion.copy(); q = -q if o in was and q.dot(was[o]) < 0 else q; o.rotation_quaternion = q; was[o] = q
             o.keyframe_insert('location', frame=f); o.keyframe_insert('scale', frame=f); o.keyframe_insert('rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler', frame=f)
         cam.c.keyframe_insert('lens', frame=f); cam.c.dof.keyframe_insert('focus_distance', frame=f); cam.c.dof.keyframe_insert('aperture_fstop', frame=f)
     for q in list(bpy.data.actions):

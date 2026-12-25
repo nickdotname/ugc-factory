@@ -85,7 +85,7 @@ def slope(x): return math.atan((roof(x + .02) - roof(x - .02)) / .04)
 
 def lying(t):
     """On the roof: it slides in three goes (the car turns, straightens, turns harder), swinging its tail round."""
-    x = ramp(t, (-2.65, 2.25), (-2.15, 1.55), (-1.85, 1.42), (-1.40, .62), (-1.18, .50), (-.86, -.12)); y = ramp(t, (-2.65, .35), (-1.4, -.05), (-.8, -.15)); a = ramp(t, (-2.65, math.radians(74)), (-2.0, math.radians(56)), (-1.3, math.radians(98)), (-.86, math.radians(84)))
+    x = ramp(t, (-2.65, 1.95), (-2.15, 1.38), (-1.85, 1.26), (-1.40, .58), (-1.18, .48), (-.86, -.12)); y = ramp(t, (-2.65, .35), (-1.4, -.05), (-.8, -.15)); a = ramp(t, (-2.65, math.radians(74)), (-2.0, math.radians(56)), (-1.3, math.radians(98)), (-.86, math.radians(84)))
     j = .010 * math.sin(t * 61) * (t < -.86); hx = max(x, .02); return Vector((x, y, roof(hx) + PT / 2 + .012 + abs(j))), spin('Y', -slope(max(x, .05))) @ spin('Z', a - math.pi / 2 + 0.0) @ spin('X', j)
 
 
@@ -97,11 +97,11 @@ def pose(t):
     end = (-FACE).to_track_quat('-Z', 'Y')                      # its +z towards the camera, its top up
     p, q = lying(min(t, k))
     if t > k:                                                   # over the edge: it drops, and turns once on the way so that it arrives screen first
-        u = (t - k) / -k; v = u * u * (3 - 2 * u) * .5 + u * .5; p = p.lerp(at, u) + Vector((0, 0, 1.0 * 4 * u * (1 - u) * .28)); q = q.slerp(end, ease(u * 1.12)); q = q @ spin('X', math.tau * 0 + .5 * math.sin(u * math.pi) * (1 - u)) @ spin('Z', .55 * math.sin(math.pi * min(1, u * 1.1)) * (1 - u))
+        u = (t - k) / -k; v = u * u * (3 - 2 * u) * .5 + u * .5; p = p.lerp(at, u) + Vector((-.42 * math.sin(math.pi * min(1, u * 1.25)) ** 1.0, 0, 4 * u * (1 - u) * .34)); q = q.slerp(end, ease(u * 1.12)); q = q @ spin('X', math.tau * 0 + .5 * math.sin(u * math.pi) * (1 - u)) @ spin('Z', .55 * math.sin(math.pi * min(1, u * 1.1)) * (1 - u))
     b.location = p; b.rotation_quaternion = q
     for o, y in O['st']: o.location.y = y - 95 * (t + 1.3)
     # the camera hangs outside the car at the height of the roof, then dives with the phone and ends square in front of its screen
     n = q @ Vector((0, 0, 1)); u = ease((t + .95) / .95); eye0 = Vector((-5.4, -2.6, 2.75)) + Vector((.012 * math.sin(t * 23), .01 * math.sin(t * 31), .016 * math.sin(t * 27))); look0 = Vector((1.5, .25, .25)).lerp(p, .25 + .4 * ease((t + 2) / 1.2))
     c = p + n * PT / 2; e1 = at + FACE * (PT / 2 + 2.6 * lerp(1, .55, u)); w1 = SW / 1.0
-    eye = eye0.lerp(e1, u); look = look0.lerp(c, min(1, u * 1.35)); wide = lerp(ramp(t, (-2.6, 2.75), (-1.0, 2.3)), w1 * .985, u ** 2.0)
+    eye = eye0.lerp(e1, u); look = look0.lerp(c, min(1, u * 1.35)); wide = lerp(ramp(t, (-2.6, 2.45), (-1.0, 2.15)), w1 * .985, u ** 2.0)
     O['cam'].look(eye, look, wide, c, lerp(.05, .012, u))

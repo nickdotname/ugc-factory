@@ -941,7 +941,7 @@ def instrumental(out, song_dir):
     st = voice.stems_of(song_dir); meta = out[:-4] + '.json'
     if not st or not os.path.exists(meta): return False
     plan = (json.load(open(meta)).get('plan') or {}); t0 = plan.get('t0')
-    if t0 is None: return False
+    if t0 is None or plan.get('opener'): return False      # a cold open (studio/openers3d) has a sound of its own, and a word to switch on
     d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout or 0)
     if d <= 0: return False
     tmp = out[:-4] + '.inst.mp4'; cmd = ['ffmpeg', '-v', 'error', '-y', '-i', out]

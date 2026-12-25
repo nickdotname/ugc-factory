@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 def spec(name):
     with open(os.path.join(HERE, 'scenes', name + '.py')) as fh: s = fh.read()
-    names, vals = re.search(r'^PRE, TAIL, DEBRIS, SHUTTER = (.*)$', s, re.M).group(0).split(' = '); return dict(zip(('pre', 'tail', 'debris'), (int(x) for x in vals.split(', ')[:3])))
+    v = re.search(r'^PRE, TAIL, DEBRIS, SHUTTER = (\d+), (\d+), (\d+),', s, re.M); return dict(zip(('pre', 'tail', 'debris'), map(int, v.groups())))
 
 
 def pack(frames, out, crf):

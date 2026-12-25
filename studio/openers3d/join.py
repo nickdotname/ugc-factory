@@ -27,6 +27,15 @@ def drop(why):
     print('no opener: ' + why, flush=True); K.CHOSEN['opener'] = 'none'; return 'none'
 
 
+_Q = {}
+
+
+def fine(name):
+    """The film is encoded twice when something goes in front of it: the first time nearly without loss (call it before the film is written)."""
+    if name != 'none': _Q.update({k: os.environ.get(k) for k in ('CQ_CRF', 'CQ_MAXRATE', 'CQ_BUFSIZE')}); os.environ.update(CQ_CRF='12', CQ_MAXRATE='80M', CQ_BUFSIZE='160M')
+    return name
+
+
 def info(name):
     with open(os.path.join(CLIPS, name, 'clip.json')) as fh: return json.load(fh)
 
@@ -127,6 +136,17 @@ def song(song_dir, a, b):
     r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % max(0, a), '-t', '%.4f' % (b - max(0, a)), '-i', PT.master_of(song_dir), '-f', 'f32le', '-ac', '2', '-ar', '48000', '-'], capture_output=True); y = np.frombuffer(r.stdout, np.float32).reshape(-1, 2); n = int(round((b - a) * 48000)); pad = int(round(max(0, -a) * 48000)); o = np.zeros((n, 2), np.float32); m = min(len(y), n - pad); o[pad:pad + m] = y[:m]; return o
 
 
+def onset(song_dir, t):
+    """When the word heard at `t` really starts: where the voice alone rises (lines.json can be a few frames early). `t` itself without a stem."""
+    p = next((os.path.join(song_dir, 'stems', 'Vocals' + e) for e in ('.ogg', '.flac', '.wav') if os.path.exists(os.path.join(song_dir, 'stems', 'Vocals' + e))), None)
+    if not p or t < .3: return t
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % (t - .2), '-t', '0.5', '-i', p, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], capture_output=True); y = np.frombuffer(r.stdout, np.float32)
+    if len(y) < 7000: return t
+    e = np.sqrt(np.convolve(y ** 2, np.ones(160) / 160, 'same'))[::80]; at = t - .2 + np.arange(len(e)) * .005; top = e[(at > t - .06) & (at < t + .16)].max()      # every 5 ms
+    if top < .01: return t
+    k = [i for i in range(1, len(e)) if t - .06 <= at[i] <= t + .12 and e[i] >= .3 * top > e[i - 1]]; return round(float(at[k[0]]), 3) if k else t
+
+
 def film_frames(path, first):
     """The film's pictures from frame `first` on, one at a time."""
     c = cv2.VideoCapture(path); k = 0
@@ -137,21 +157,31 @@ def film_frames(path, first):
         k += 1
 
 
+def note(out, **plan):
+    """The record beside the film: what is in front of it, and where in the song it now starts. opener=None: it went out plain after all."""
+    meta = out[:-4] + '.json'
+    if not os.path.exists(meta): return
+    with open(meta) as fh: r = json.load(fh)
+    if plan.get('opener') is None: r.setdefault('knobs', {})['opener'] = 'none'
+    else: r['plan'] = dict(r.get('plan') or {}, **plan)
+    with open(meta, 'w') as fh: json.dump(r, fh, ensure_ascii=False)
+
+
 def put(out, song_dir, name, t0, first, word=None, tail_fade=.03, stills=None):
     """The opener in front of the film `out` (written over), and the record beside it brought up to date. `word`: a Word for the splash.
     stills: frame numbers -> returns the pictures and writes nothing."""
     if name == 'none': return False
     from openers3d import sound as S
-    c = Clip(name); cap = cv2.VideoCapture(out); total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); f0 = max(0, int(round((first - t0) * FPS))); sw = t0 + f0 / FPS; n = c.pre + total - f0
-    if n / FPS >= LONGEST: drop('%.1f s with it' % (n / FPS)); return False
-    src = film_frames(out, f0); held = next(src); tmp = tempfile.mkdtemp(prefix='opener-'); wav, new = os.path.join(tmp, 's.wav'), out[:-4] + '.open.mp4'; got = {}
+    c = Clip(name); cap = cv2.VideoCapture(out); total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); first = onset(song_dir, first); f0 = max(0, int(round((first - t0) * FPS))); sw = t0 + f0 / FPS; n = c.pre + total - f0
+    if n / FPS >= LONGEST: drop('%.1f s with it' % (n / FPS)); note(out, opener=None); return False
+    src = film_frames(out, max(0, f0 - 1)); held = next(src); tmp = tempfile.mkdtemp(prefix='opener-'); wav, new = os.path.join(tmp, 's.wav'), out[:-4] + '.open.mp4'; got = {}
     if stills is None:
         import wave
         y = S.mix(name, song(song_dir, sw - c.pre / FPS, sw + (total - f0) / FPS), c.pre / FPS, tail_fade)
         with wave.open(wav, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(S.SR); w.writeframes((np.clip(y, -1, 1) * 32767).astype('<i2').tobytes())
-        env = os.environ.get; enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wav, '-c:v', 'libx264', '-crf', env('CQ_CRF', '18'), '-preset', env('CQ_PRESET', 'medium'), '-maxrate', env('CQ_MAXRATE', '16M'), '-bufsize', env('CQ_BUFSIZE', '32M'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', new], stdin=subprocess.PIPE)
+        env = lambda k, d: (_Q.get(k) if _Q else os.environ.get(k)) or d; enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wav, '-c:v', 'libx264', '-crf', env('CQ_CRF', '18'), '-preset', os.environ.get('CQ_PRESET', 'medium'), '-maxrate', env('CQ_MAXRATE', '16M'), '-bufsize', env('CQ_BUFSIZE', '32M'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', new], stdin=subprocess.PIPE)
     for k in range(n):
-        if k > c.pre:
+        if k > c.pre or (k == c.pre and f0 > 0):                       # until then the film stands on the frame before its first word
             f = next(src, None)
             if f is not None: held = f
         if stills is not None and k not in stills: 
@@ -163,9 +193,6 @@ def put(out, song_dir, name, t0, first, word=None, tail_fade=.03, stills=None):
     if stills is not None: return got
     enc.stdin.close()
     if enc.wait(): sys.exit('opener: encode failed')
-    os.replace(new, out); os.remove(wav); os.rmdir(tmp); meta = out[:-4] + '.json'
-    if os.path.exists(meta):
-        with open(meta) as fh: r = json.load(fh)
-        r['plan'] = dict(r.get('plan') or {}, t0=round(sw - c.pre / FPS, 3), t1=round(sw + (total - f0) / FPS, 3), opener=dict(name=name, secs=round(c.pre / FPS, 3), switch=round(sw, 3)))
-        with open(meta, 'w') as fh: json.dump(r, fh, ensure_ascii=False)
+    os.replace(new, out); os.remove(wav); os.rmdir(tmp)
+    note(out, t0=round(sw - c.pre / FPS, 3), t1=round(sw + (total - f0) / FPS, 3), opener=dict(name=name, secs=round(c.pre / FPS, 3), switch=round(sw, 3)))
     print('opener %s: %.2f s, the switch at %.2f in the song, %.1f s in all' % (name, c.pre / FPS, sw, n / FPS), flush=True); return True
