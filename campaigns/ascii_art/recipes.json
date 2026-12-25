@@ -8447,6 +8447,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_ascii_792137.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 792137,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "looks": {
+     "bridge_season": "summer",
+     "bridge_roof": "green",
+     "pixel_camera": "right",
+     "pixel_zoom": "wide"
+    },
+    "trial": true
+   },
+   "knobs": {
+    "scene": "bridge",
+    "pixel_cuts": "bars",
+    "pixel_sky": "dusk",
+    "pixel_weather": "rain",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -8741,23 +8782,21 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "ascii": 5,
-   "cover_ascii": null
+   "cover_ascii": 30
   },
   "subjects": {
    "sides": 2,
    "ascii": 5,
-   "cover_ascii": null
+   "cover_ascii": 30
   },
   "extra": [
    "ascii",
    "cover_ascii"
   ],
-  "winners": [
-   "cover_ascii"
-  ]
+  "winners": []
  }
 }
