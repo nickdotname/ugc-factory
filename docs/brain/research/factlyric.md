@@ -18,6 +18,21 @@ Links: reading.ac.uk/news/2022/Research-News/Secret-lives-of-skin-mites-in-our-f
 **Never say:** that the mites have no anus (the 2022 genome paper refuted it).
 **Ours, not the fact's:** colours, big eyes and faces on the mites; pipes and steel drains outside the face.
 
+## The second three (read 2026-12-25, ten lookups)
+| film | said | source |
+|---|---|---|
+| brain | never seen daylight; in the dark | BrainFacts: in the skull, "a hard barrier between the brain and the outside world" |
+| brain | floats in salt water | BrainFacts: "floats in cerebrospinal fluid"; Wikipedia: 99% water, with sodium and chloride |
+| brain | poke it, no pain | BrainFacts: the brain "doesn't have pain receptors". That it cannot feel a *touch* was not found, so it is not said |
+| voice | two flaps, over a hundred slaps a second | Voice Foundation: 110 cycles a second in men, 180 to 220 in women. Some low voices are under 100 |
+| voice | every word is chopped air | Voice Foundation: closing "cuts off the air column and releases a pulse of air"; tongue and lips make the words |
+| thoughts | a snail in your ear, its real name; water; tiny hairs | Wikipedia, Cochlea: "Greek for snail", "filled with a watery liquid", four rows of hair cells |
+| thoughts | in many ears it hums, all by itself | Wikipedia, Otoacoustic emission: about 35-50% of people have at least one, "without external stimulation", heard with a sensitive microphone; PMC10514821 |
+
+Links: brainfacts.org/thinking-sensing-and-behaving/pain/2021/why-doesnt-the-brain-have-nociceptors-020321 · en.wikipedia.org/wiki/Cerebrospinal_fluid · voicefoundation.org (Understanding voice production) · en.wikipedia.org/wiki/Cochlea · en.wikipedia.org/wiki/Otoacoustic_emission · pmc.ncbi.nlm.nih.gov/articles/PMC10514821
+
+**Ours, not the fact's:** the porthole, the lid, faces, the stage, the snail being a snail; the claps are slowed to about four a second; that the ear's hum keeps anyone awake is the song's joke (most people never notice theirs).
+
 ## The next six (hook first)
 **None of these facts has been looked up yet**: they are from memory and need a source before a word is read out.
 
@@ -30,4 +45,4 @@ Links: reading.ac.uk/news/2022/Research-News/Secret-lives-of-skin-mites-in-our-f
 | "Got a full platter, yeah I'm eating from the best plate" | Subway Maintenance, about 57 s, confirmed | the tiny animals in your mattress eat the skin you shed | "They have never once been hungry." (sung as them) |
 | "and now my stomach's in my chest" | Notta Problem, 141.7 s, **needs confirming** (a machine heard it) | your stomach makes acid strong enough to digest itself, and grows a new lining every few days to stop that | "It has one job. Stay down there." |
 
-Draw first: the brain, then the mattress. Both have one place, a body to act with, and the hook is a joke as well as a line.
+The first and the third are drawn (above; the third with another fact). Next: the mattress. Both have one place, a body to act with, and the hook is a joke as well as a line.

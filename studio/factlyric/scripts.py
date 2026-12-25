@@ -27,3 +27,29 @@ S = {
              ('tears that do not run down your face dribble into your nose', 'https://www.sciencefocus.com/the-human-body/why-do-we-get-a-runny-nose-after-we-cry')]),
 }
 DRAWN = ['mites', 'tears']
+
+# the second three (2026-12-25). `gaps`: the silence after each line, where the picture has something to do in it
+S.update({
+    'brain': dict(
+        song='fixation', sung=103.5, end=111.22, clear=1.9, gaps=[.75, 1.0, 1.70, .09],
+        lines=['Your brain has never seen daylight.', 'It floats in salt water, in the dark.', 'Poke it. No pain.', 'So you are a wet lump that has never been outside.'],
+        hook="Stuck in my own head like it's treason", rows=[['Stuck in my', 'own head'], ["like it's", 'treason,'], ["still thinkin'", 'bout stress'], ["while I'm", 'breathing.'], ["Can't go", 'outside,'], ['it be', 'freezing']],
+        fact='The brain sits inside the skull, a hard barrier to the outside, afloat in a clear watery fluid with sodium and chloride in it, and has no pain receptors of its own.',
+        src=[('housed inside the skull, "a hard barrier between the brain and the outside world"; "it floats in cerebrospinal fluid"; it "doesn\'t have pain receptors". Read as pain only: that it cannot feel a touch was not found, so it is not said', 'https://www.brainfacts.org/thinking-sensing-and-behaving/pain/2021/why-doesnt-the-brain-have-nociceptors-020321'),
+             ('99% water, with sodium and chloride (so: salt water); its net weight in the fluid is that of 25 to 50 g', 'https://en.wikipedia.org/wiki/Cerebrospinal_fluid')]),
+    'voice': dict(
+        song='subway-maintenance', sung=59.56, end=67.9, clear=.24, gaps=[.55, .60, .65, .09],
+        lines=['There are two wet flaps in your throat.', 'They slap together over a hundred times a second.', 'Every word you ever said is chopped air.', 'And you think you do the talking.'],
+        hook="I'm the main show, yeah I show up to the set late", rows=[["I'm the", 'main show,'], ['yeah I show up', 'to the set', 'late.'], ['Take your', 'girl home'], ["while you're just", 'tryna get laid.'], ["Yeah I'm", 'talking out', 'of nothing.'], ["I'm down in", 'the dumps'], ["while I'm", 'simply bluffing.']],
+        fact='The voice is two vocal folds closing on the breath, about 110 times a second in men and 180 to 220 in women: each closing cuts the column of air and lets out a pulse; tongue and lips make words of the buzz.',
+        src=[('"110 cycles per second (men)", "180 to 220 (women)"; "closure of the vocal folds cuts off the air column and releases a pulse of air"; the pulses are "really just a buzzy sound"; the articulators "produce recognizable words"', 'https://voicefoundation.org/health-science/voice-disorders/anatomy-physiology-of-voice-production/understanding-voice-production/')]),
+    'thoughts': dict(
+        song='wont-be-the-same-again', sung=81.62, end=91.0, clear=.24, gaps=[.45, .45, .50, .50, .09],
+        lines=['There is a snail in your ear.', "That's its real name.", 'It is full of water and tiny hairs.', 'And in many ears, it hums.', 'All by itself, for nobody. So now...'],
+        hook="I'm stuck awake at night, can't even listen to my thoughts anymore", rows=[["I'm stuck", 'awake', 'at night,'], ["can't even", 'listen to'], ['my thoughts', 'anymore'], ["I'm", 'crying,'], ['cause we', 'could have been'], ['so much', 'more.'], ['Baby girl', 'you threw', 'it away']],
+        fact='The part of the ear that hears is the cochlea, Greek for snail: a coil filled with a watery liquid and rows of hair cells. In about a third to a half of people it gives off a faint sound of its own that a sensitive microphone in the ear can pick up.',
+        src=[('"cochlea is Greek for snail"; "filled with a watery liquid"; hair cells in four rows; "a healthy cochlea generates and amplifies sound"', 'https://en.wikipedia.org/wiki/Cochlea'),
+             ('spontaneous emissions: "without external stimulation", "measurable with sensitive microphones"; "at least one can be detected in approximately 35-50% of the population" (so: many ears, not all). Most people never notice theirs: the sleeplessness is the song\'s, not the fact\'s', 'https://en.wikipedia.org/wiki/Otoacoustic_emission'),
+             ('"sound signals from the inner ear that are not evoked by external stimuli"', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10514821/')]),
+})
+DRAWN += ['brain', 'voice', 'thoughts']

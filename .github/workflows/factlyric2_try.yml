@@ -1,0 +1,58 @@
+# Samples of the second three of style factlyric (brain, voice, thoughts). Runs only on pushes to factlyric-2-try; the commit message says what:
+# "read NAMES" makes the voices (ElevenLabs behind studio/eleven.py's guard, else the free voice), "free NAMES" the free voice alone, a little slower, "film NAMES" draws. Results: branch factlyric-2-out. Nothing is posted.
+name: factlyric-2-try
+on:
+  push:
+    branches: [factlyric-2-try]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {what: "${{ steps.p.outputs.what }}", names: "${{ steps.p.outputs.names }}"}
+    steps:
+      - id: p
+        env: {M: "${{ github.event.head_commit.message }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os
+          w = os.environ['M'].split('\n')[0].split(); print('what=' + (w[0] if w[0] in ('read', 'free', 'film') else 'none')); print('names=' + json.dumps([x for x in w[1:] if x in ('brain', 'voice', 'thoughts')]))
+          P
+  read:
+    needs: plan
+    if: needs.plan.outputs.what == 'read' || needs.plan.outputs.what == 'free'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 espeak-ng
+          pip install -q "numpy<2.3" scipy soundfile; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"; pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
+      - env: {ELEVENLABS_API_KEY: "${{ secrets.ELEVENLABS_API_KEY }}", GITHUB_TOKEN: "${{ github.token }}", N: "${{ join(fromJSON(needs.plan.outputs.names), ' ') }}"}
+        run: python3 studio/${{ needs.plan.outputs.what == 'free' && 'factlyric/free.py' || 'factlyric_read.py' }} --out out/reads $N
+      - env: {T: "${{ github.token }}"}
+        run: sed 's/factlyric-out/factlyric-2-out/g' studio/factlyric/publish.sh > /tmp/p.sh && bash /tmp/p.sh
+  film:
+    needs: plan
+    if: needs.plan.outputs.what == 'film'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {script: "${{ fromJSON(needs.plan.outputs.names) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
+      - run: |
+          set -o pipefail; mkdir -p out; song=$(python3 -c "import sys; sys.path.insert(0,'studio'); from factlyric.scripts import S; print(S['${{ matrix.script }}']['song'])")
+          CQ_CRF=17 CQ_KNOBS='{"script":"${{ matrix.script }}"}' python3 studio/factlyric_video.py studio/songs/$song 1 out/${{ matrix.script }}.mp4 2>&1 | tee out/${{ matrix.script }}.log
+      - if: always()
+        env: {T: "${{ github.token }}"}
+        run: sed 's/factlyric-out/factlyric-2-out/g' studio/factlyric/publish.sh > /tmp/p.sh && bash /tmp/p.sh
