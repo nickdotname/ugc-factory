@@ -110,6 +110,7 @@ class Flower:
         for j in range(self.SB + 4 - 1):
             for i in range(self.SA): a, b = n + j * self.SA + i, n + j * self.SA + (i + 1) % self.SA; F.append((a, b, b + self.SA, a + self.SA)); which.append(2); uv += [(x * .06, y * .09) for x, y in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))]
         n += self.SA * (self.SB + 4); self.lf = [(r.uniform(.25, .82), r.uniform(0, 6.28), r.uniform(.8, 1.25)) for _ in range(leaves)]; self.LU, self.LV = 5, 8
+        if name == 'sleep': self.lf = [(.60, 2.5, 1.0), (.57, -.1, 1.05)]
         for _l in range(leaves):
             for v in range(self.LV - 1):
                 for u in range(self.LU - 1): a = n + v * self.LU + u; F.append((a, a + 1, a + 1 + self.LU, a + self.LU)); which.append(2); uv += [(x * .10 + _l * .3, y * .14) for x, y in ((u, v), (u + 1, v), (u + 1, v + 1), (u, v + 1))]
@@ -154,6 +155,8 @@ def build(S):
     q('back', R.BL, R.BR, 0, C, S.mat('back', 'exact')); q('right', R.BR, R.RP, 0, C, S.mat('right', 'exact')); q('right2', R.RP, (R.RP[0], 1.5), 0, C, S.mat('right2', 'exact'), 0, (R.RP[1] - 1.5) / (R.RP[1] + .6)); lm = S.mat('left', 'exact'); w = R.BL[1] + .6; u = lambda z: (z + .6) / w; X = R.LX
     q('left0', (X, 1.5), (X, R.D0), 0, C, lm, u(1.5), u(R.D0)); q('left1', (X, R.D1), R.BL, 0, C, lm, u(R.D1), 1); q('left2', (X, R.D0), (X, R.D1), R.DH, C, lm, u(R.D0), u(R.D1)); f = S.mat('floor', 'exact'); fu = lambda x, z: ((x + 6) / 8.2, (z + .6) / 7.0)
     P = [(-6, 1.5), (2.2, 1.5), (2.2, 6.4), (-6, 6.4)]; S.quad('floor', [(x, 0, z) for x, z in P], [fu(x, z) for x, z in P], f); S.quad('ceil', [(X, C, 1.5), (2.2, C, 1.5), (2.2, C, 5.6), (X, C, 5.6)], [(0, 0), (3, 0), (3, 4), (0, 4)], S.mat('ceil', 'exact'))
+    # the end of the room nearest to us, seen only from inside (it would stand in front of the wall the picture hangs on)
+    c1 = u(1.5); Z = -.6; S.front = [q('left3', (X, Z), (X, 1.5), 0, C, lm, 0, c1), q('right3', (R.RP[0], 1.5), (R.RP[0], Z), 0, C, S.mat('right2', 'exact'), (R.RP[1] - 1.5) / (R.RP[1] + .6), 1), q('near', (R.RP[0], Z), (X, Z), 0, C, S.mat('s_wall', None), 0, 3), S.quad('floor3', [(X, 0, Z), (2.2, 0, Z), (2.2, 0, 1.5), (X, 0, 1.5)], [fu(X, Z), fu(2.2, Z), fu(2.2, 1.5), fu(X, 1.5)], f), S.quad('ceil3', [(X, C, Z), (2.2, C, Z), (2.2, C, 1.5), (X, C, 1.5)], [(0, 2), (3, 2), (3, 0), (0, 0)], S.mat('ceil', 'exact'))]
     G = {}
     for grp, items in (('chair1', R.C1), ('chair2', R.C2), ('table', R.TABLE), ('things', R.THINGS), ('walled', R.WALLED), ('righted', R.RIGHTED), ('towel', R.TOWEL), ('bed', R.BED), ('pillows', R.PILLOWS)):
         G[grp] = []
@@ -164,7 +167,7 @@ def build(S):
             else: n, p, pl, th, pf, sd = it
             front, scan, mix = {'rail': ('s_rail', 'near', 1), 'p1': ('cream', 'always', .45), 'p2': ('cream', 'always', .45), 'towel': (None, 'always', 1), 'seat': ('s_rush', 'always', .8)}.get(n, (None, 'always', 1)); G[grp].append(S.slab(grp + '-' + n, p, pl, th, pf, sd, scan, front, mix, uvs=1.5 if n in ('p1', 'p2') else 1.1))
     # the bed: a sheet and the red blanket, both with folds; the lump is somebody
-    S.cloth = [Cloth(S, 'sheet', 'cream', 0, .985, .13, .0), Cloth(S, 'blanket', 'red', .01, .60, .17, .075)]
+    S.cloth = [Cloth(S, 'sheet', 'cream', 0, .985, .10, .0), Cloth(S, 'blanket', 'red', .004, .60, .27, .10)]
     # the door, its frame's thickness, and the light behind it
     d = S.mat('door', None); e = S.mat('s_door', None); D = R.D1 - R.D0; p = np.array([(0, 0, 0), (0, 0, D), (0, R.DH, D), (0, R.DH, 0), (-.04, 0, 0), (-.04, 0, D), (-.04, R.DH, D), (-.04, R.DH, 0)]); a = [(0, 0), (1, 0), (1, 1), (0, 1)]
     S.door = S.mesh('door', p, [(0, 1, 2, 3), (4, 5, 6, 7), (1, 5, 6, 2), (3, 2, 6, 7), (0, 4, 7, 3)], a + a + [(0, 0), (.04, 0), (.04, 2), (0, 2)] * 1 + [(0, 0), (0, 1), (.04, 1), (.04, 0)] + [(0, 0), (.04, 0), (.04, 2), (0, 2)], [d, e], [0, 0, 1, 1, 1]); S.door.location = V((X - .004, 0, R.D0 + .004))
@@ -193,7 +196,7 @@ def build(S):
     for i, (tx, sz) in enumerate((('The Bedroom', .040), ('Vincent van Gogh, 1889', .030), ('Music: Myth of Sisyphus, Close Quarters', .0215))):
         cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = sz; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((0, (.143, .095, .045)[i], z - .014)); cu_.materials.append(plain('ink2', (.03, .028, .026), .9)); S.hall.append(o)
     # flowers
-    S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 3 if h > .8 else 2) for i, (x, z, h, s) in enumerate(garden())]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (.95, .72, 3.2), .5, .37, 8, 0)
+    S.fl = [Flower(S, 'f%d' % i, (x, 0, z), h, s, 100 + i, 3 if h > .8 else 2) for i, (x, z, h, s) in enumerate(garden())]; S.peek = Flower(S, 'peek', (-1.92, .35, 3.62), 1.0, .30, 7, 2); S.sleep = Flower(S, 'sleep', (1.0, .50, 3.1), .5, .37, 8, 2)
     S.hand = [Flower(S, 'hand', (.8, .7, 3.5), .2, .001, 9, 0)][:0]
     # light
     def area(n, at, to, size, power, col): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = size; l.energy = power; l.color = col; o = bpy.data.objects.new(n, l); S.col.objects.link(o); o.location = V(at); o.rotation_euler = (Vector(V(to)) - Vector(V(at))).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False; l.spread = math.radians(130); return l
@@ -222,6 +225,7 @@ class Cloth:
         fold = sum(k * np.sin(f1 * s * 3.1 + f2 * q * 2 + ph) for f1, f2, ph, k in self.wv) / 5; e = np.clip(q / .16, 0, 1); y = .66 + self.up + .05 * np.sqrt(np.clip(1 - (1 - e) ** 2, 0, 1)) + .016 * fold * (.4 + .6 * e); hang = np.clip(-q, 0, 1); y = y - hang * 1.12 * (1 + .10 * np.sin(s * 23) * (self.up > 0))
         x = p[..., 0] - np.where(q < 0, .030 + self.up * .7 + .022 * np.sin(s * 31 + 2 * q) * np.minimum(1, hang * 6), 0); z = p[..., 1]
         hem = np.clip((self.s1 - s) / .05, 0, 1) if self.up else 1; y = y - (1 - hem) * self.up * .8
+        if not self.up: y = y - .07 * np.clip((.58 - s) / .05, 0, 1)
         if self.up: g = np.exp(-((s - .40) / .17) ** 2 - ((q - .30) / .26) ** 2); y = y + (.13 + .16 * lump + .012 * breath) * g; x = x - .05 * np.exp(-((s - .42) / .2) ** 2) * (q < 0) * np.minimum(1, hang * 8)
         return np.stack([x, y, z], -1).reshape(-1, 3), np.stack([q * wide / 1.45, s * 2.2 / 1.6], -1).reshape(-1, 2)
 
@@ -234,18 +238,19 @@ def pose(S, i, kicks):
     cam = s.camera; c = cam.data; c.sensor_width = 36; c.lens = 18 / tan; sq = Quaternion((math.sqrt(.5), math.sqrt(.5), 0, 0)); look = (Vector(V(tgt)) - Vector(V(eye))).to_track_quat('-Z', 'Y'); cam.rotation_mode = 'QUATERNION'; cam.rotation_quaternion = sq.slerp(look, w); cam.location = V(eye); c.shift_x, c.shift_y = .2045 / 1.5 / (2 * tan) * (1 - w), -.66 / 1.5 / (2 * tan) * (1 - w)
     ins = M.inside(t); S.val['exact'].default_value = M.exact(t); S.val['near'].default_value = M.near(t); S.val['inside'].default_value = ins
     for o in S.hall: o.hide_render = bool(eye[2] > 1.52)
+    for o in S.front: o.hide_render = bool(eye[2] <= 1.6)
     nod = M.nod(t, kicks); after = M.ss(M.DROP - .05, M.DROP + .12, t) * (1 - M.ss(12.6, 13, t))
     S.lamp['sun'][0].energy = 70 + 120 * after * (1 + .10 * nod); S.lamp['top'][0].energy = S.lamp['top'][1] * (.25 + .75 * after); S.lamp['front'][0].energy = max(.01, 95 * after); S.lamp['key'][0].energy = S.lamp['key'][1] * ins; S.lamp['spot'][0].energy = S.lamp['spot'][1]
     th = math.radians(M.door(t)); S.door.rotation_euler = (0, 0, th)
     dx, dy, dz, rot = M.chair(t); m = Matrix.Translation(V((dx, dy, dz))) @ Matrix.Translation(V((-1.0, 0, 2.45))) @ Matrix.Rotation(rot, 4, 'Z') @ Matrix.Translation(-Vector(V((-1.0, 0, 2.45))))
     for o in S.G['chair1']: o.matrix_world = m
     for k, f in enumerate(S.fl):
-        r = random.Random(k); d = math.hypot(f.base[0] - eye[0], f.base[2] - eye[2]); g = M.spring(t - M.DROP - .02 - .055 * max(0, d - .8) - r.uniform(0, .05)); sway = np.array([math.sin(t * 1.77 * 2 + k * 1.3), 0, math.cos(t * 1.77 * 2 + k * 2.1)]) * .022
+        r = random.Random(k); d = math.hypot(f.base[0] - eye[0], f.base[2] - eye[2]); g = M.spring(t - M.DROP + .09 - .035 * max(0, d - .8) - r.uniform(0, .05)); sway = np.array([math.sin(t * 1.77 * 2 + k * 1.3), 0, math.cos(t * 1.77 * 2 + k * 2.1)]) * .022
         aside = np.array([f.base[0] - eye[0], 0, f.base[2] - eye[2]]); aside = aside / (np.linalg.norm(aside) + 1e-6) * .16 * M.ss(1.0, .35, d) if d < 1.0 else np.zeros(3); head = f.base + [0, f.h - .05 * nod * g - .10 * (1 - g), 0] + sway * (.4 + g) + aside
         away = np.array([-1.0, .05 - .35 * (1 - min(1, g)), .35 * math.sin(k * 7.7)]); us = eye - np.array([0, .10, 0]) - head; us /= np.linalg.norm(us); a0 = math.atan2(away[2], away[0]); a1 = math.atan2(us[2], us[0]); da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi; a = a0 + da * g; el = away[1] * (1 - g) + us[1] * g - .26 * nod * g; f.put(head, np.array([math.cos(a), el, math.sin(a)]), .22 + .78 * max(0, min(1.12, g)))
     out, look_ = M.peek(t); hd = np.array([-1.80, 1.12, 3.58]) * (1 - out) + np.array([-1.27, 1.33, 3.30]) * out; hd[1] += .02 * math.sin(t * 5.2) * out; ax = np.array([.9, -.15, -.55]) * (1 - look_) + (eye * [1, 1, 0] + [0, 0, .2] - hd) / 3.4 * look_; ax = ax / np.linalg.norm(ax); ti = .30 * math.sin((t if t < 9 else t - M.DUR) * 7) * out; S.peek.put(hd, ax + np.array([0, .25 * ti, 0]), .75 + .25 * out, ti, mid=np.array([-1.78, .85, 3.52])); S.peek.o.hide_render = bool(out < .001)
     lift, hid = M.sleeper(t); hd = np.array([.93, .90, 4.02]) * (1 - lift) + np.array([.86, 1.00, 3.90]) * lift; hd = hd * (1 - hid) + np.array([.98, .66, 3.30]) * hid; ax = np.array([-.30, .95, -.40]) * (1 - lift) + (eye - hd) * lift; ax /= np.linalg.norm(ax); ax = ax * (1 - hid) + np.array([0, .3, 1.0]) * hid
-    S.sleep.put(hd, ax, (.55 + .45 * lift) * (1 - .85 * hid), .1 * math.sin(t * 2), mid=np.array([.95, .74, 3.5])); S.sleep.o.hide_render = bool(hid > .98)
+    S.sleep.put(hd, ax, (.55 + .45 * lift) * (1 - .85 * hid), .1 * math.sin(t * 2), mid=np.array([.97, .66, 3.45])); S.sleep.o.hide_render = bool(hid > .98)
     S.cloth[1].put(hid if t > 9 else 1.0, math.sin(t * 3.4))
 
 

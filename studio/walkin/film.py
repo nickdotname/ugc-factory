@@ -58,7 +58,7 @@ def sleeper(t):
     return ss(BED - .42, BED + .02, t) * (1 - ss(HIDE - .30, HIDE, t)), 1 - ss(9, 9.1, t) * (1 - ss(HIDE - .12, HIDE + .38, t))
 
 
-def spring(x): return 0 if x <= 0 else 1 - math.exp(-6.5 * x) * math.cos(11 * x)
+def spring(x): return 0 if x <= 0 else 1 - math.exp(-7.5 * x) * math.cos(12 * x)
 
 
 def nod(t, kicks): return sum(math.exp(-(t - k) * 9) * min(1, (t - k) / .035) for k in kicks if 0 < t - k < .6)
