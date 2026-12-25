@@ -7143,8 +7143,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-7aa34e87-7177-4d5b-b0b6-e45d8a59540a",
+      "post_ids": {
+        "earth_ig": "igo-7aa34e87-7177-4d5b-b0b6-e45d8a59540a"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
