@@ -84,3 +84,11 @@ def test_the_switch_is_on_a_line_worth_quoting():
     for slug, es in json.load(open(LY.FILE, encoding="utf-8"))["songs"].items():
         for e in es:
             for h in e.get("hooks") or (): assert any(abs(w[1] - h) < .02 for w in LY.right(e, LY.heard(os.path.join(S, "songs", slug)))), (slug, h)      # on the start of a confirmed word
+
+
+def test_lyricmat_opens_on_the_whole_first_card():
+    """After a cold open the first card is there to be read at once; without one the words come as they are sung."""
+    from lyricmat import stage
+    W = [("I'm", 0.), ("the", .16), ("main", .30), ("show,", .60), ("yeah,", .84), ("I", .96), ("show", 1.12), ("up", 1.34), ("late", 2.0)]
+    a, b = (stage.Stage(list(W), {8}, 2.0, .4, 6.0, 3, lead=x) for x in (True, False)); assert a.first == b.first > 1
+    assert all(t < 0 for _, t in a.words[:a.first]) and a.words[a.first:] == b.words[b.first:] and b.words[1][1] == .16

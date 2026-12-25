@@ -115,7 +115,7 @@ class Word:
 
     def draw(s, img, t):
         """t: seconds since the switch."""
-        if t > s.hold + .5: return img
+        if t > s.hold + .3: return img
         o = img.astype(np.float32); sh = np.zeros((H, W), np.float32); todo = []
         for p in s.p:
             u = min(1, max(0, (t + .034 - p['lag']) / .12)); u = 1 - (1 - u) ** 2.4; x0, y0, x1, y1 = p['box']; c = p['c']
@@ -124,10 +124,10 @@ class Word:
             M = cv2.getRotationMatrix2D((float((x1 - x0) / 2), float((y1 - y0) / 2)), ang, k); hw = int((x1 - x0 + y1 - y0) * k * .75) + 4; M[:, 2] += (hw - (x1 - x0) / 2, hw - (y1 - y0) / 2); cx, cy = int(round(pos[0])), int(round(pos[1])); X0, Y0, X1, Y1 = max(0, cx - hw), max(0, cy - hw), min(W, cx + hw), min(H, cy + hw)
             if X1 <= X0 or Y1 <= Y0: continue
             cut = (slice(Y0 - cy + hw, Y1 - cy + hw), slice(X0 - cx + hw, X1 - cx + hw)); w = {n: cv2.warpAffine(p[n].astype(np.float32), M, (2 * hw, 2 * hw), flags=cv2.INTER_LINEAR)[cut] for n in ('a', 'nx', 'ny', 'shine', 'dark', 'streak')}; todo.append(((X0, Y0, X1, Y1), w)); np.maximum(sh[Y0:Y1, X0:X1], w['a'], out=sh[Y0:Y1, X0:X1])
-        halo = cv2.GaussianBlur(cv2.dilate(sh, np.ones((17, 17), np.uint8)), (0, 0), 9); halo = np.roll(halo, 7, 0); o *= 1 - .62 * halo[..., None]; src = img
+        halo = cv2.GaussianBlur(cv2.dilate(sh, np.ones((17, 17), np.uint8)), (0, 0), 9); halo = np.roll(halo, 7, 0) * (1 - ease((t - s.hold - .04) / .26)); o *= 1 - .62 * halo[..., None]; src = img; gone = 1 - ease((t - s.hold - .04) / .26)      # the next words are up by then: the pieces thin out as they drop
         for (X0, Y0, X1, Y1), w in todo:
             gy, gx = np.mgrid[Y0:Y1, X0:X1].astype(np.float32); r = cv2.remap(src, np.clip(gx + w['nx'] * 60, 0, W - 1), np.clip(gy + w['ny'] * 60, 0, H - 1), cv2.INTER_LINEAR).astype(np.float32)
-            g = r * .34 + np.float32([252, 250, 240]) * .60 + 120 * w['shine'][..., None] - np.float32([70, 90, 130]) * w['dark'][..., None] * 1.5 + 34 * w['streak'][..., None]; a = w['a'][..., None]; o[Y0:Y1, X0:X1] = o[Y0:Y1, X0:X1] * (1 - a) + g * a
+            g = r * .34 + np.float32([252, 250, 240]) * .60 + 120 * w['shine'][..., None] - np.float32([70, 90, 130]) * w['dark'][..., None] * 1.5 + 34 * w['streak'][..., None]; a = w['a'][..., None] * gone; o[Y0:Y1, X0:X1] = o[Y0:Y1, X0:X1] * (1 - a) + g * a
         return np.clip(o, 0, 255).astype(np.uint8)
 
 
