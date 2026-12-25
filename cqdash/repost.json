@@ -44,10 +44,22 @@
    "what": "station",
    "posted": "2026-12-24T17:51:59.598294Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/b745a4c3-6ca0-49f8-821c-eda70a0a95cb.mp4",
-   "score": 65.4,
-   "views": 1336,
+   "score": 70.2,
+   "views": 1424,
    "shares": 0,
-   "saves": 13
+   "saves": 14
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Passage (Waiting)",
+   "style": "cover_ascii",
+   "what": "tunnel",
+   "posted": "2026-12-25T00:32:19.234852Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/bd34625e-011f-4836-9360-5be20d61289e.mp4",
+   "score": 61.1,
+   "views": 507,
+   "shares": 5,
+   "saves": 4
   },
   {
    "handle": "tiny.code.loops",
@@ -84,18 +96,6 @@
    "views": 160,
    "shares": 4,
    "saves": 0
-  },
-  {
-   "handle": "ascii.cinema.tty",
-   "song": "Suspended",
-   "style": "cover",
-   "what": "sorted_water_pitcher",
-   "posted": "2026-12-24T17:07:04.228351Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-24/de13c488-fa0f-4625-9ddc-f74a0c4f2e2a.mp4",
-   "score": 31.7,
-   "views": 1171,
-   "shares": 0,
-   "saves": 5
   }
  ]
 }
