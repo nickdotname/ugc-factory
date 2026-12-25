@@ -4545,6 +4545,106 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_fight_79521.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "fight",
+   "seed": 79521,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 26.0634,
+    "t1": 44.223,
+    "beats": 32,
+    "land": 28,
+    "rounds": 12228,
+    "lineup": [
+     "frontier",
+     "levy",
+     "walk"
+    ],
+    "winner": "levy",
+    "shares": {
+     "frontier": 0.3209,
+     "levy": 0.3859,
+     "walk": 0.2913
+    }
+   },
+   "knobs": {
+    "lineup": "frontier-levy-walk",
+    "shape": "circle",
+    "start": "corners",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s06_fight_731193.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "fight",
+   "seed": 731193,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 128.1866,
+    "t1": 145.6412,
+    "beats": 32,
+    "land": 28,
+    "rounds": 7239,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "walk",
+     "levy"
+    ],
+    "winner": "levy",
+    "shares": {
+     "bfs": 0.1714,
+     "dfs": 0.1767,
+     "spiral": 0.2062,
+     "walk": 0.1554,
+     "levy": 0.2283
+    }
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-walk-levy",
+    "shape": "maze",
+    "start": "corners",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
