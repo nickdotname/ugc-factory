@@ -10227,6 +10227,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s07_tripintro_522273.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "tripintro",
+   "seed": 522273,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 139.48,
+    "t1": 154.48
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "breathing",
+    "message": "Fun +1000 / reality: loading...",
+    "wallpaper": "mustard",
+    "flavor": "tunnel",
+    "angle": "low",
+    "duo": "santa",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -10532,7 +10572,10 @@
     "grace",
     "seconds",
     "prediction",
-    "selfmodel"
+    "selfmodel",
+    "haunted",
+    "lamp",
+    "oven"
    ],
    "acts": [
     "one",
@@ -11219,9 +11262,16 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / family dinner in 5 min",
-    "Social -50 / pass the potatoes",
-    "Family dinner / the roast is staring"
+    "You take a huge hit / off to the DMT realm",
+    "Fun +1000 / reality: loading...",
+    "Third eye: OPEN / please do not disturb",
+    "You close your eyes / and the room melts",
+    "You hear colours / Fun: maxed out",
+    "Reality -50 / vibes +500",
+    "The walls breathe / just a little",
+    "Leaving the body / back in 3 minutes",
+    "Mind: expanding / please wait...",
+    "Ego: deleted / vibes: immaculate"
    ],
    "wallpaper": [
     "teal",
@@ -11261,11 +11311,11 @@
     "jesters"
    ],
    "plot": [
-    "gravy",
-    "grace",
-    "seconds",
-    "prediction",
-    "selfmodel"
+    "breathing",
+    "haunted",
+    "lamp",
+    "oven",
+    "second"
    ],
    "acts": [
     "one",
@@ -11542,16 +11592,18 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": null,
    "tripintro": 20,
-   "triptake": null,
+   "triptake": 5,
    "medium": null,
-   "harmo": 14,
-   "mind": null,
+   "harmo": 7,
+   "mind": 32,
    "spirit": null,
    "holo": 14,
+   "gags": null,
+   "lyricmat": null,
    "psy": 9,
    "tale": null
   },
@@ -11559,11 +11611,13 @@
    "sides": 2,
    "tripintro": 20,
    "triptake": 5,
-   "medium": 0,
+   "medium": 6,
    "harmo": 3,
    "mind": 32,
    "spirit": 17,
    "holo": 3,
+   "gags": 0,
+   "lyricmat": 0,
    "psy": 9,
    "tale": 0
   },
