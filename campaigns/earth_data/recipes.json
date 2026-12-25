@@ -7224,6 +7224,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s02_people_272886.mp4",
+   "song": "recess-rewind",
+   "section": "s02",
+   "style": "people",
+   "seed": 272886,
+   "window": [
+    17.83,
+    35.57
+   ],
+   "plan": {
+    "land": "france",
+    "squares": 785,
+    "share": 3.633,
+    "t0": 17.83,
+    "t1": 39.763
+   },
+   "knobs": {
+    "land": "france",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
