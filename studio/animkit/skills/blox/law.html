@@ -398,7 +398,7 @@ function renderAt(t) { NOW = t; let k = shots.findIndex((s) => t < s.t1); if (k 
   dome.position.y = stars.position.y = camera.position.y; bokeh.uniforms.focus.value = CAM.f; bokeh.uniforms.aperture.value = CAM.ap; comp.render();
   const ws = SPEC.words || [], w = ws.find((x) => t >= x.t0 && t < x.t1);
   elW.innerHTML = w ? ws.filter((x) => x.g === w.g).map((x) => { const a = t - x.t0; return `<span class="${x.c || (x.k ? 'k' : '')}" style="${`transform:scale(${(a >= 0 ? 1 + .2 * Math.max(0, 1 - a / .12) : 1).toFixed(3)})`}">${x.w}</span>`; }).join(' ') : '';
-  elW.style.fontSize = w && w.big ? '190px' : '';
+  elW.style.fontSize = w && (w.big || w.up) ? '190px' : ''; elW.style.top = w && w.up ? '262px' : '';      // up: over the head, for a close-up whose lower half is busy
   const h = (SPEC.hud || []).find((x) => t >= x.t0 && t < x.t1); if (h) { const a = t - h.t0; elH.innerHTML = `<small>${h.a}</small>${h.b}`; elH.style.fontSize = h.b.length > 10 ? '112px' : ''; elH.style.transform = `scale(${(h.still ? 1 : 1 + (h.b.length > 10 ? .12 : .35) * Math.max(0, 1 - a / .14)).toFixed(3)})`; } else elH.innerHTML = ''; drawTags(!!h);
   const cd = (SPEC.cards || []).find((x) => t >= x.t0 && t < x.t1);      // the end card: lines that arrive one after the other, a leading * is yellow
   document.getElementById('card').innerHTML = cd ? cd.lines.map((l, i) => { const a = t - cd.t0 - i * (cd.step ?? .16); return a < 0 ? '' : `<div class="${l[0] === '*' ? 'y' : ''}" style="transform:scale(${(1 + .3 * Math.max(0, 1 - a / .13)).toFixed(3)})">${l.replace('*', '')}</div>`; }).join('') : '';
