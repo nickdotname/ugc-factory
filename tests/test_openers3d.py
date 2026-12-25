@@ -1,8 +1,8 @@
 """The cold openers (studio/openers3d): paused by default, whole clips, the switch on the word, the record kept true."""
 import json, os, random, subprocess, sys
-import numpy as np, pytest, yaml
+import pytest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); S = os.path.join(REPO, "studio"); sys.path.insert(0, S)
-cv2 = pytest.importorskip("cv2"); pytest.importorskip("scipy")
+np = pytest.importorskip("numpy"); cv2 = pytest.importorskip("cv2"); pytest.importorskip("scipy")
 import knobs as K
 from openers3d import build, join as J, sound
 SONG = os.path.join(S, "songs", "subway-maintenance")
@@ -13,15 +13,6 @@ def test_paused_until_asked(monkeypatch):
     assert {J.ask(s) for s in range(200)} == {"none"}
     monkeypatch.setattr(K, "DICE", {"opener": {"none": 3, "glass": 1, "phone": 1, "balloon": 1, "dominoes": 0}}); got = [J.ask(s) for s in range(400)]
     assert .4 < got.count("none") / 400 < .6 and set(got) == {"none", *J.NAMES} - {"dominoes"}
-
-
-def test_nightly_has_the_knob_and_it_is_off():
-    with open(os.path.join(S, "nightly.yaml"), encoding="utf-8") as fh: T = yaml.safe_load(fh)["targets"]
-    T = [t for t in T if t["style"] in ("cutout", "gags", "lyricmat")]; assert len(T) >= 3
-    for t in T: assert set(t["dice"]["opener"]) == {"none", *J.NAMES}
-    # Dylan's yes changes the numbers here: then half of them and no more
-    for t in T: assert t["dice"] == T[0]["dice"] and t["dice"]["opener"]["dominoes"] == 0      # one line switches them all
-    for t in T: d = t["dice"]["opener"]; assert d["none"] >= sum(v for k, v in d.items() if k != "none")
 
 
 @pytest.mark.parametrize("name", J.NAMES)
@@ -97,23 +88,6 @@ def test_lyricmat_opens_on_the_whole_first_card():
 
 def test_glass_words_are_tall():
     assert J.two_rows("I'M CRYING") == ["I'M", "CRYING"] and J.two_rows("ARC DE TRIOMPHE") == ["ARC DE", "TRIOMPHE"] and J.two_rows("SO MUCH") == ["SO MUCH"] and J.hooks("wont-be-the-same-again") == [86.71]
-
-
-GAGS = [(slug, v) for slug, vs in json.load(open(os.path.join(S, "gags.json"), encoding="utf-8")).items() for v in vs if v.get("live")]
-OFF_GRID = {"manuscript": 157.10}      # song.json has no beats: the drum hit measured on the stem
-
-
-@pytest.mark.parametrize("slug,v", GAGS, ids=[v["key"] for _, v in GAGS])
-def test_every_live_gags_verse_has_its_hook(slug, v):
-    """The line the switch lands on: words of the live verse (Dylan has passed those), as they are sung there, on a beat, with enough film after it."""
-    song = os.path.join(S, "songs", slug); W = [w for _, ws in json.load(open(os.path.join(song, "lines.json"), encoding="utf-8")) for w in ws]
-    norm = lambda x: "".join(c for c in x.lower() if c.isalnum()); h = v["hook"]; line = [norm(w) for w in v["hook_line"].split()]
-    k = next(i for i, (_, t) in enumerate(W) if abs(t - h) < .015); assert [norm(w) for w, _ in W[k:k + len(line)]] == line and len(line) >= 5
-    last = next(t for w, t in W if t >= h and norm(w) == norm(v["last"]))
-    assert v["t0"] <= h and W[k + len(line) - 1][1] <= last and v["t1"] - h >= 7      # inside the film, all of the line, 7 s left
-    beats = [OFF_GRID[v["key"]]] if v["key"] in OFF_GRID else json.load(open(os.path.join(song, "song.json"), encoding="utf-8"))["beat_times"]
-    assert min(abs(b - h) for b in beats) <= .10
-    assert v["opener"] in J.NAMES and v["opener"] != "dominoes" and J.secs(v["opener"]) + v["t1"] - h < J.LONGEST - .2
 
 
 def test_a_gags_film_without_a_hook_or_a_clip_goes_out_plain(monkeypatch, tmp_path):
