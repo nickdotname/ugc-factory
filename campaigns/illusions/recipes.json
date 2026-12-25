@@ -8556,6 +8556,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_spinodd_846195.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "spinodd",
+   "seed": 846195,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "t0": 185.047,
+    "t1": 190.981,
+    "turns": 2,
+    "toys": 128,
+    "line": "Over 110 ducks.\nOne turns the wrong way.",
+    "answer": [
+     198,
+     839
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "duck",
+    "water": "day",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
