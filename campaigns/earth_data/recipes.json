@@ -7170,6 +7170,60 @@
    },
    "lyrics_proven": false,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_drops_250345.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "drops",
+   "seed": 250345,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "place": "africa",
+    "apart": 212,
+    "km": [
+     1670.5,
+     3129.8,
+     5223.5
+    ],
+    "ends": [
+     [
+      13.077,
+      14.527
+     ],
+     [
+      -6.069,
+      12.465
+     ],
+     [
+      31.444,
+      30.385
+     ]
+    ],
+    "t0": 35.57,
+    "t1": 57.003,
+    "trial": true
+   },
+   "knobs": {
+    "place": "africa",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
