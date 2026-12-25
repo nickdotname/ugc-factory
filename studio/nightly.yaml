@@ -129,7 +129,7 @@ targets:
     # opener (2026-12-24, studio/openers3d): a cold open in front. Paused until Dylan has seen the samples. THIS ONE LINE is the switch for all the
     # lyric films (cutout, gags twice, lyricmat). His yes: {none: 3, glass: 1, phone: 1, balloon: 1, dominoes: 0}, so half get one and half do
     # not and learn.py can compare their skip rates. dominoes stays 0: the weakest, its film is seen too early and nothing is at stake.
-    dice: &cold_open {opener: {none: 1, glass: 0, phone: 0, balloon: 0, dominoes: 0}}
+    dice: &cold_open {opener: {none: 3, glass: 1, phone: 1, balloon: 1, dominoes: 0}}   # live 2026-12-25 (Dylan said yes): half the lyric videos
     join: 20
   - campaign: cq_band       # close__quarters: the band's own posted music video, a stretch of it upright with the words (studio/mv_video.py), as trial reels
     style: mv
