@@ -1,0 +1,41 @@
+# Draws the cold openers' clips (studio/openers3d) in Blender and leaves them on the openers-out branch, one folder each.
+# Runs on pushes to the openers-try branch only; nothing here posts or touches the library.
+name: openers-try
+on:
+  push:
+    branches: [openers-try]
+permissions:
+  contents: write
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        name: [glass, phone, balloon, dominoes]
+    env: {SIZE: '26', SPP: '5'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libsm6 libxi6 libxkbcommon0 libxxf86vm1 libxfixes3 libxrender1
+          pip install -q "bpy>=4.2,<5" "numpy<2" "opencv-python-headless<4.11"
+      - name: draw
+        run: |
+          s=$(date +%s)
+          timeout 9600 python studio/openers3d/build.py ${{ matrix.name }} --size $SIZE --samples $SPP --out out 2>&1 | tail -15
+          echo "$(( $(date +%s) - s )) seconds at $SIZE% and $SPP samples" | tee out/${{ matrix.name }}/time.txt
+          test -s out/${{ matrix.name }}/clip.json
+      - name: publish to the openers-out branch
+        run: |
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5 6; do
+            rm -rf "$RUNNER_TEMP/o" && git clone -q --depth 1 --branch openers-out "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "$RUNNER_TEMP/o"
+            cp -r out/. "$RUNNER_TEMP/o/"; (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "opener ${{ matrix.name }}" && git push -q origin openers-out) && break
+            sleep $((i * 5))
+          done
