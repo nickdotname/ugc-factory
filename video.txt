@@ -1,10 +1,10 @@
-Time: 03:32.08 (Saving: 00:00.08)
-Time: 03:00.07 (Saving: 00:00.08)
-Time: 02:10.29 (Saving: 00:00.06)
-Time: 02:10.98 (Saving: 00:00.07)
-Time: 01:05.19 (Saving: 00:00.07)
-Time: 01:40.73 (Saving: 00:00.08)
-Time: 02:22.56 (Saving: 00:00.07)
-Time: 00:02.42 (Saving: 00:00.05)
-night80 video 1134x2016 5 lights 965 s
+Time: 03:40.12 (Saving: 00:00.08)
+Time: 03:03.74 (Saving: 00:00.08)
+Time: 02:12.81 (Saving: 00:00.06)
+Time: 02:13.52 (Saving: 00:00.08)
+Time: 01:09.19 (Saving: 00:00.08)
+Time: 01:45.65 (Saving: 00:00.07)
+Time: 02:24.71 (Saving: 00:00.07)
+Time: 00:02.47 (Saving: 00:00.05)
+night80 video 1134x2016 5 lights 993 s
 exit 0 4 cpus
