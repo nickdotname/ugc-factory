@@ -1,7 +1,7 @@
-Time: 00:29.25 (Saving: 00:00.02)
-Time: 00:22.39 (Saving: 00:00.02)
-Time: 00:24.50 (Saving: 00:00.02)
-Time: 00:20.39 (Saving: 00:00.02)
-Time: 00:00.64 (Saving: 00:00.02)
-night80 drivein 540x960 3 lights 97 s
+Time: 01:30.00 (Saving: 00:00.05)
+Time: 01:08.49 (Saving: 00:00.05)
+Time: 01:19.29 (Saving: 00:00.03)
+Time: 01:00.30 (Saving: 00:00.03)
+Time: 00:01.53 (Saving: 00:00.03)
+night80 drivein 1134x2016 3 lights 300 s
 exit 0 4 cpus
