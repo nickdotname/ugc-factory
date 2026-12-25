@@ -55,6 +55,7 @@ class Place:
         self.mover = [rd('mover_base'), rd('mover_light')] if 'mover_base' in ns else None
         cx, cy, cz, fov, sh = self.plan['cam']; v, u = np.mgrid[0:self.h, 0:self.w].astype(np.float32); u = ((u + .5) / self.w - .5) * fov; v = ((.5 - (v + .5) / self.h) + sh) * fov * 16 / 9
         far = self.depth / np.sqrt(u * u + v * v + 1); self.y = cy + far; self.z = cz + far * v; self.cam = (cx, cy, cz, fov, sh)
+        g = (self.z < .35).astype(np.float32); e = max(3, int(self.w / 1080 * 9)) * 2 + 1; self.ripple = cv2.GaussianBlur(cv2.erode(g, np.ones((1, e), np.uint8)), (0, 0), self.w / 400)          # what the rain may push about: never a post or a wheel standing in it
         self.ground = cv2.GaussianBlur((self.z < .35).astype(np.float32), (0, 0), self.w / 540)
         if self.mirror is not None: g = self.ground[..., None] > .5; w = np.where(g, self.mirror, w)
         br = np.minimum(w[..., 0], 3.0); on = br > .004; self.order = np.where(on, np.clip(w[..., 1] / np.maximum(w[..., 0], 1e-4), 0, 1), 0).astype(np.float32); wh = np.where(on, np.clip(w[..., 2] / np.maximum(w[..., 0], 1e-4), 0, 1), 0)[..., None]
@@ -219,6 +220,7 @@ class Video:
 
     def stamp(self, p, s, glow, polys, at, face, dist, height, light=None, part='body', dim=1.0):
         """A flat figure into the picture: near-black, a thin warm edge on the side the light is, its dark double in the wet."""
+        lo = min(z for q in polys for _, z in q); polys = [[(a, z - lo) for a, z in q] for q in polys]          # the lower foot is always on the ground
         fx, fy, k = at; k *= height; x0, x1 = int(fx - .42 * k) - 3, int(fx + .42 * k) + 4; y0, y1 = int(fy - 1.06 * k) - 3, int(fy + .05 * k) + 4
         if x0 < 0 or x1 > p.w or y0 < 0 or y1 >= p.h: return
         S = 4; m = np.zeros(((y1 - y0) * S, (x1 - x0) * S), np.uint8)
@@ -227,7 +229,7 @@ class Video:
         if part == 'double':                                                    # the double: longer, softer, broken by the ripples
             hh = min(p.h - y1 + 6, int((y1 - y0) * 1.25)); f = cv2.resize(m[::-1], (x1 - x0, int((y1 - y0) * 1.25)))[:hh]; f = cv2.GaussianBlur(f, (0, 0), max(.8, .018 * k)); ya = int(fy) - int(.045 * k); g = p.ground[ya:ya + hh, x0:x1]; f = f[:g.shape[0]] * g * np.linspace(.80, .25, g.shape[0], dtype=np.float32)[:, None]; s[ya:ya + g.shape[0], x0:x1] *= (1 - f)[..., None]; return
         m = m * vis; lx, ly = light or (0, -1); e = max(1.0, .016 * k); sh = cv2.warpAffine(m, np.float32([[1, 0, -lx * e], [0, 1, -ly * e]]), (m.shape[1], m.shape[0])); rim = np.clip(m - sh, 0, 1); lum = glow[min(glow.shape[0] - 1, int((fy - .55 * k) / 8)), min(glow.shape[1] - 1, max(0, int(fx / 8)))]
-        body = np.array([.0045, .005, .011], np.float32) + lum * .004; s[y0:y1, x0:x1] = s[y0:y1, x0:x1] * (1 - m)[..., None] + (body * m[..., None] + rim[..., None] * np.minimum(lum * 1.5 + .012, .9)) * dim
+        body = np.array([.0045, .005, .011], np.float32) + lum * .004; s[y0:y1, x0:x1] = s[y0:y1, x0:x1] * (1 - m)[..., None] + (body * m[..., None] + rim[..., None] * np.minimum(lum * .9 + .008, .30)) * dim
 
     def walker(self, p, s, glow, i, a, b, part):
         from figure import figure
@@ -265,7 +267,7 @@ class Video:
         """The road's reflections slide as rain does: rows of ground pushed sideways by slow noise."""
         y0 = int(np.argmax(p.ground.max(1) > .5)) if not hasattr(p, 'gy') else p.gy; p.gy = y0; h, w = p.h, p.w
         if y0 <= 0 or h - y0 < 20: return
-        yy, xx = np.mgrid[y0:h, 0:w].astype(np.float32); t = i / FPS; k = (yy - y0) / (h - y0); f = 1080 / w; amp = (.6 + 2.0 * k) / f * p.ground[y0:] * (1.25 if self.weather == 'rain' else .8)
+        yy, xx = np.mgrid[y0:h, 0:w].astype(np.float32); t = i / FPS; k = (yy - y0) / (h - y0); f = 1080 / w; amp = (.6 + 2.0 * k) / f * p.ripple[y0:] * (1.25 if self.weather == 'rain' else .8)
         mx = xx + amp * (np.sin(yy * f * .16 / (.5 + k) + 3.1 * t + xx * f * .013) + .8 * np.sin(yy * f * .071 - 2.0 * t + xx * f * .009)); my = yy + amp * .5 * np.sin(xx * f * .031 + 1.7 * t); s[y0:] = cv2.remap(s, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
 
     def air(self, p, s, glow, i, name):
