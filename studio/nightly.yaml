@@ -1304,6 +1304,13 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: algo_races     # studio/beatvac_video.py (2026-12-25, Dylan: "make some vacuums on beat"): the vacuum race run by the song
+    style: beatvac           # Paused until Dylan has seen the samples. When it goes live: 1 a day as trials, style_quota beatvac: 1 out of vacuum's 2,
+    paused: true             # so posts_per_day stays 9. About a minute and a half a video, and two more for the stems of a `parts` one
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
     style: tests8
     retire: {test: [flashes, read, beat, cups, code]}                  # the pre-rebuild tests: still on recipes.json's menu, so nightly could force them; the renderer has five
