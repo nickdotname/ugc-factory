@@ -55,7 +55,7 @@ class Place:
         self.mover = [rd('mover_base'), rd('mover_light')] if 'mover_base' in ns else None
         cx, cy, cz, fov, sh = self.plan['cam']; v, u = np.mgrid[0:self.h, 0:self.w].astype(np.float32); u = ((u + .5) / self.w - .5) * fov; v = ((.5 - (v + .5) / self.h) + sh) * fov * 16 / 9
         far = self.depth / np.sqrt(u * u + v * v + 1); self.y = cy + far; self.z = cz + far * v; self.cam = (cx, cy, cz, fov, sh)
-        g = (self.z < .35).astype(np.float32); e = max(3, int(self.w / 1080 * 9)) * 2 + 1; self.ripple = cv2.GaussianBlur(cv2.erode(g, np.ones((1, e), np.uint8)), (0, 0), self.w / 400)          # what the rain may push about: never a post or a wheel standing in it
+        g = (self.z < .06).astype(np.float32); e = max(3, int(self.w / 1080 * 9)) * 2 + 1; self.ripple = cv2.GaussianBlur(cv2.erode(g, np.ones((1, e), np.uint8)), (0, 0), self.w / 400)          # what the rain may push about: never a post or a wheel standing in it
         self.ground = cv2.GaussianBlur((self.z < .35).astype(np.float32), (0, 0), self.w / 540)
         if self.mirror is not None: g = self.ground[..., None] > .5; w = np.where(g, self.mirror, w)
         br = np.minimum(w[..., 0], 3.0); on = br > .004; self.order = np.where(on, np.clip(w[..., 1] / np.maximum(w[..., 0], 1e-4), 0, 1), 0).astype(np.float32); wh = np.where(on, np.clip(w[..., 2] / np.maximum(w[..., 0], 1e-4), 0, 1), 0)[..., None]
