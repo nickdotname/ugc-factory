@@ -35,6 +35,16 @@ def test_every_shot_is_staged(st):
     for n, x, *_ in B.STORIES[st]['shots']: assert re.search(r'\b%s=' % n, table), n; [X.foley(f[1]) for f in x.get('fx', ())]
 
 
+def test_another_reading_moves_no_cut():
+    """A voice 15% slower with its own pauses: same shots, same song, every line starts where it did, and letters stay close to the words."""
+    p = json.loads(json.dumps(lay('phonograph'))); r = np.random.default_rng(2); reads = []
+    for i, at, dur in p['voices']:
+        ws = [w for w in p['words'] if at - .01 <= w['t0'] < at + dur + .01]; j = r.uniform(0, .04, len(ws)); reads.append((dur * 1.15 + .1, [(w['w'], (w['t0'] - at) * 1.15 + .05 + q, (w['t1'] - at) * 1.15 + .05 + q) for w, q in zip(ws, j)]))
+    n, tempo, off = X.refit(p, reads); assert all(n[k] == p[k] for k in ('shots', 'cues', 'fx', 'drop', 'dur', 'n')) and len(n['voices']) == len(p['voices'])
+    assert all(1 < t < 1.3 for t in tempo.values()) and max(off.values()) < .12 and len(n['words']) == len(p['words'])
+    with pytest.raises(SystemExit): X.refit(p, [(3 * d, [(w, 3 * a, 3 * b) for w, a, b in ws]) for d, ws in reads])
+
+
 def test_the_stages_sound_like_the_stages():
     """Paper alone is far quieter than with the horn; the weight runs away and the brake ends at the right speed; a cylinder has no deep bass and no air."""
     sr = X.SR; r = np.random.default_rng(1); t = np.arange(sr * 4) / sr; v = np.sin(2 * np.pi * 220 * t) + .4 * np.sin(2 * np.pi * 1300 * t) + .05 * r.standard_normal(len(t)); rms = lambda y: 20 * np.log10(np.sqrt((y ** 2).mean()))

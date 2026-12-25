@@ -4,6 +4,7 @@
     python studio/soundbuild_video.py SONG_DIR SEED X --plan DIR [--silent]          voice, timing, sound: DIR/plan.json + sound.m4a
     python studio/soundbuild_video.py SONG_DIR SEED X --draw DIR PART PARTS          that part of the frames -> DIR/partNN.mp4
     python studio/soundbuild_video.py SONG_DIR SEED OUT.mp4 --join DIR               parts + sound -> the film
+    python studio/soundbuild_video.py SONG_DIR SEED OUT.mp4 --revoice FILM.mp4 PLAN.json    another reading in a finished film: no picture is drawn, no cut moves
     python studio/soundbuild_video.py SONG_DIR SEED SHEET.jpg --frames 1.0,4.2 [--with DIR]      stills; auto = one a shot, sheet:0.3 = at 30% of that shot
 
 After a reel Dylan sent (2026-12-24): a small problem, you are the one who solves it, every fix makes the next problem, the machine stands there at
@@ -152,6 +153,29 @@ def make_plan(song_dir, seed, story, d, voiced=True):
     json.dump(plan, open(os.path.join(d, 'plan.json'), 'w')); return plan
 
 
+def refit(plan, reads):
+    """Another reading laid into a finished film: every line starts where the old one did and is stretched (at most a fifth slower, 1.3 x faster) to end where
+    it ended, so cuts, song and pictures stay. reads[i] = (seconds, words). -> the new plan, {line: tempo}, {line: worst seconds between a word and its letters}"""
+    p = json.loads(json.dumps(plan)); tempo, off = {}, {}; walls = sorted([c['t0'] for c in p['cues']] + [v[1] for v in p['voices']] + [p['dur']]); words, voices = [], []
+    for i, at, dur in plan['voices']:
+        old = [w for w in plan['words'] if at - .01 <= w['t0'] < at + dur + .01]; d, ws = reads[i]; a, z = old[0]['t0'], old[-1]['t1']; r = min(1.3, max(.8, (ws[-1][2] - ws[0][1]) / (z - a))); s = max(0.0, a - ws[0][1] / r); end = s + ws[-1][2] / r; wall = next(w for w in walls if w > at + .01)
+        if end > wall + .15: sys.exit('soundbuild: line %d of the new reading ends %.2f s after the next thing starts; read it faster' % (i, end - wall))
+        new = [dict(w=w[0], t0=round(s + w[1] / r, 3), t1=round(s + w[2] / r, 3), b=old[0]['b']) for w in ws]; tempo[i] = round(r, 3); voices.append((i, round(s, 3), round(d / r, 3))); words += new
+        off[i] = round(max(abs(x['t0'] - y['t0']) for x, y in zip(new, old)), 3) if len(new) == len(old) else None
+    p.update(voices=voices, words=words); return p, tempo, off
+
+
+def revoice(song_dir, story, film, plan, out):
+    """FILM with its voice read again (CQ_SOUNDBUILD_READER=eleven: by studio/cast.py's page `soundbuild`). The picture is copied as it is."""
+    import voice
+    st = B.STORIES[story]; d = tempfile.mkdtemp(prefix='soundbuild-'); lines = [e[1] for _, _, *ev in st['shots'] for e in ev if e[0] == 'say']; assert len(lines) == len(plan['voices']), 'the script has changed since this film'
+    if os.environ.get('CQ_SOUNDBUILD_READER') == 'eleven' and not voice.book('soundbuild', [('n', l, st['voice'], st['speed']) for l in lines]): sys.exit('soundbuild: the paid voice did not come')
+    clips = [voice.speak(l, voice=st['voice'], speed=st['speed'], out_wav=os.path.join(d, 'say%02d.wav' % i)) for i, l in enumerate(lines)]; p, tempo, off = refit(plan, [c[1:] for c in clips])
+    wavs = {i: voice.faster(c, tempo[i], os.path.join(d, 'fit%02d.wav' % i))[0] for i, c in enumerate(clips)}; m = os.path.join(d, 'sound.m4a'); sound(p, song_dir, wavs, m); p['reader'] = voice.engine(); join([film], m, out, p['dur']); shutil.rmtree(d, ignore_errors=True)
+    for i, l in enumerate(lines): print('%2d  tempo %.2f  letters off by %s s  %s' % (i, tempo[i], off[i], l))
+    return p
+
+
 # ---- words on the picture --------------------------------------------------------------------------------------------------------
 def groups(words):
     """Two or three words at a time, never across a full stop or a shot."""
@@ -236,6 +260,7 @@ def main():
     if B.STORIES[story]['song'] != os.path.basename(os.path.normpath(song_dir)): print('soundbuild: %s belongs to the song %s' % (story, B.STORIES[story]['song'])); sys.exit(3)
     if mode == '--plan': p = make_plan(song_dir, seed, story, a[1], voiced='--silent' not in a); print(json.dumps({k: p[k] for k in ('dur', 'drop', 'open', 'n', 'reader')})); print('\n'.join('%-8s %6.2f %5.2f' % (q['shot'], q['t0'], q['t1'] - q['t0']) for q in p['shots'])); return
     if mode == '--draw': d, i, n = a[1], int(a[2]), int(a[3]); plan = json.load(open(os.path.join(d, 'plan.json'))); fr = shares(plan['n'], n)[i]; draw(d, fr); encode(d, fr, os.path.join(d, 'part%02d.mp4' % i), plan); return
+    if mode == '--revoice': json.dump(revoice(song_dir, story, a[1], json.load(open(a[2])), out), open(out[:-4] + '-plan.json', 'w')); return
     d = a[1] if mode == '--join' else tempfile.mkdtemp(prefix='soundbuild-')
     if mode == '--frames':
         if '--with' in a: q = a[a.index('--with') + 1]; [shutil.copy(os.path.join(q, f), d) for f in ('plan.json', 'line.npz')]
