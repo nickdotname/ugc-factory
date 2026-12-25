@@ -5,10 +5,17 @@
 # jokes about anyone's religion, race or body, no "tag someone", no numbers presented as facts. Add new blocks at
 # the END so the ids (c001, c002, ...) of the old ones do not move; a retired line leaves its block empty (a blank
 # line between two ---) for the same reason. Deadpan dorm observation over hookup jokes.
+# 2026-12-24 (Dylan: "sounding like human kids around my age, 16-28"): every line before this day is retired. A line is about the
+# READER's own life (texting, phones, friends, being tired), typed like a text (js, lowkey, no full stops, run-ons), a confession or
+# a brag, NOT a joke with a setup and a twist and not an anecdote. Its caption is in captions.json. docs/brain/reviews/2026-12-24-notes-voice.md
 ---
 
 ---
-my roommate put a sock on the door and i've been in the library for 6 hours
+
+---
+
+---
+
 ---
 
 ---
@@ -46,13 +53,17 @@ my roommate put a sock on the door and i've been in the library for 6 hours
 ---
 
 ---
-my ex is in my 9am lecture and i've never been more awake
+
+---
+
+---
+
 ---
 
 ---
 
 ---
-my roommate's boyfriend has been "visiting" since september
+
 ---
 
 ---
@@ -70,7 +81,7 @@ my roommate's boyfriend has been "visiting" since september
 ---
 
 ---
-my roommate and i shared a hookup without knowing and now we're closer than ever
+
 ---
 
 ---
@@ -78,7 +89,7 @@ my roommate and i shared a hookup without knowing and now we're closer than ever
 ---
 
 ---
-he lives in the dorm across the quad and i know exactly how many steps it is at 3am
+
 ---
 
 ---
@@ -112,7 +123,7 @@ he lives in the dorm across the quad and i know exactly how many steps it is at 
 ---
 
 ---
-you've been "at the library" since 4. the library closed at 2. i can see your location. hi
+
 ---
 
 ---
@@ -124,344 +135,346 @@ you've been "at the library" since 4. the library closed at 2. i can see your lo
 ---
 
 ---
-my roommate's alarm is my alarm. i have never set one. we are both late
+
 ---
 
 ---
 
 ---
-the 5 people in every group project:
 
-1. does it
-2. formats it
-3. "looks good!"
-4. joined from a car
-5. we have never met him. he got an a
 ---
-every floor has:
 
-1. the guy with a rice cooker business
-2. the couple. we all know the couple
-3. someone learning one song on guitar
-4. a girl who has never been seen in daylight
-5. the smell
 ---
-your roommate is one of these:
 
-1. asleep
-2. "do you care if he stays over"
-3. on the phone with her mom since august
-4. eating your cereal, making eye contact
-5. gone. just gone. her stuff's still here
 ---
-seats in every lecture:
 
-front: knows the professor's dog's name
-middle: online shopping
-aisle: leaving in 10
-back: asleep, hot
-floor: it's the final
 ---
-who's in the library at 2am:
 
-1. crying, working
-2. crying, not working
-3. on a date?
-4. chip guy
-5. a man in a suit. no one knows
 ---
-people at every house party:
 
-1. dj nobody asked for
-2. girl looking for her jacket
-3. two people breaking up on the stairs
-4. guy guarding the good drinks
-5. whoever lives here, sweeping
 ---
-the 5 emails i send:
 
-1. "hi professor, hope you're well!"
-2. "sorry, attached now"
-3. "sorry, the right one now"
-4. "just following up!"
-5. "per the syllabus" (i lost)
 ---
-dining hall food groups:
 
-1. the one good thing (gone)
-2. beige
-3. beige, but yesterday's
-4. cereal for dinner
-5. a cookie in each pocket
 ---
-sunday, by the hour:
 
-11am: today i lock in
-1pm: brunch
-4pm: nap
-9pm: opened the laptop
-11:40pm: professor. my grandmother
 ---
-end of the semester. 4 swipes left, 9 days to go. i'm living like a castaway
+
 ---
-the dining hall says one piece of fruit to go. i have a banana in each sleeve
+
 ---
-my roommate's been eating my peanut butter with a spoon. i know because it's my spoon
+
 ---
-fire alarm at 3am and now i know what everyone sleeps in and who they sleep with
+
 ---
-the professor said "any questions" at 4:49. class ends at 4:50. someone had one
+
 ---
-11 weeks in and i'm still writing "hi professor" because it's too late to ask
+
 ---
-the exam was open note. my notes say "important!!" and nothing else
+
 ---
-found my notes from the week i was hungover. it's just the date
+
 ---
-got a 52. the average was 41. i'm basically gifted
+
 ---
-i don't believe in much but i believe in the curve
+
 ---
-the dryer took $4 and gave me back the same wet jeans. i wore them. i was late
+
 ---
-someone took my wet laundry out of the machine and folded it. i'm in love with a stranger on floor 2
+
 ---
-lights off, both in bed, and that's when my roommate asks if i believe in aliens
+
 ---
-the walls are so thin i said bless you and he said thank you
+
 ---
-heard my neighbor get dumped through the wall and we both cried
+
 ---
-my neighbor's been practicing her presentation all night. i could give it. i'd get an a
+
 ---
-two grown adults in a twin xl. neither of us slept. one of us fell off
+
 ---
-he had the bottom bunk. his roommate had headphones. i had regrets
+
 ---
-he said his roommate was gone for the weekend
 
-his roommate said hi
 ---
-called my mom to ask how long chicken lasts in the fridge and she said "throw it out" before i told her how long
+
 ---
-facetimed my dad to show him the check engine light and he just breathed for a while
+
 ---
-eating cereal out of a mug because the bowls are a science project
+
 ---
-one pan. four roommates. it's seen everything. nobody knows whose it is
+
 ---
-nobody will buy the toilet paper. there's a stack of dining hall napkins on the tank now
+
 ---
-our fridge has a shelf for each of us and a fifth shelf nobody talks about
+
 ---
-someone wrote "do not eat" on their leftovers and someone else wrote "ok" and ate them
+
 ---
-a freshman in the elevator asked what year i am and said "oh wow"
+
 ---
-senior year is going out at 10 and being home by 10:45 with fries
+
 ---
-my advisor looked at my transcript and said "huh"
+
 ---
-switched my major again. my dad said "ok bud" and went out to the garage
+
 ---
-4,212 unread emails and one of them is definitely important
+
 ---
-went to the "mandatory fun" floor meeting for the pizza. there was a worksheet
+
 ---
-was crying on a bench when the campus tour walked by and the guide said "and this is our quad"
+
 ---
-cleaned my room for parents weekend and found out it has a rug
+
 ---
-the only person i know with printing money left is a guy i ghosted. the paper's due at noon
+
 ---
-ghosted a guy in may. he's my ta in the fall
+
 ---
-he was so cute until he raised his hand
+
 ---
-someone was in my seat today. they're not assigned. i almost went home
+
 ---
-ran into my professor buying frozen pizza and wine. we nodded. we're equals now
+
 ---
-the girl in front of me in lecture is online shopping and i need her to go back to the green one
+
 ---
-submitted it at 11:59 as "final FINAL use this one (3)"
 
-wrong one
 ---
-i'm 300 words short so every "because" is now "due to the fact that"
+
 ---
-napped at 4. woke up at 9. no idea which 9
+
 ---
-dinner was a granola bar and a handful of someone's birthday cake. i don't know whose birthday
+
 ---
-went to one club meeting for the free food and now i'm the treasurer
+
 ---
-split a $9 pitcher five ways and then one of us got a $64 parking ticket
+
 ---
-got dressed up for a party that was six guys and a ping pong table
+
 ---
-the party had one light, one bathroom and a man named goose
+
 ---
-lost her at the party. found her in the kitchen making the host a quesadilla
+
 ---
-my going out top has been to more classes than i have
+
 ---
-my roommate met my mom once and now they text. about me
+
 ---
-moved off campus. we have mice. we named them. rent went up
+
 ---
-our landlord fixed the heat by dropping off a blanket
+
 ---
-linkedin says i'm a "student leader". it's 2pm and i'm in bed with a pop tart
+
 ---
-i have a final in a class i'd describe as "the one in the basement"
+
 ---
-found out today my class has a textbook
+
 ---
-the quiet floor has one guy eating chips one at a time
+
 ---
-you have a 9am and you just said "one more game". it's 4
+
 ---
-you said "i'll pay you back" in september. it's $7. i think about it when you laugh
+
 ---
-you wore the shower shoes to class. the professor looked. we all looked
+
 ---
-you emailed the professor from bed with one eye open and called him mom
+
 ---
-you've been "outlining" for three hours. it says "intro"
+
 ---
-my roommate and i haven't spoken since tuesday. it's about a spoon
+
 ---
-my roommate said "no offense" and then described me perfectly
+
 ---
-caught my roommate practicing "hi, how are you" in the mirror. i've done that. we'll never discuss it
+
 ---
-my roommate's mom sends food. i've never met this woman. i'd fight for her
+
 ---
-my roommate sleeps with one foot hanging off the top bunk. every night i say hi to the foot
+
 ---
-i stayed over and had to climb down past his roommate. he said "watch the third step"
+
 ---
-sexiled to the laundry room. there's three of us down here. somebody brought snacks
+
 ---
-hooked up with the guy down the hall so now i take the stairs. i live on 9
+
 ---
-saw him naked saturday. today he gave a presentation on soil. i asked a question
+
 ---
-paid for condoms with dining dollars and the lady said "good for you, hon"
+
 ---
-he has a poster of a mountain over his bed. he's never been. he told me during
+
 ---
-the dining hall chicken was pink so i had cereal. the milk was also pink
+
 ---
-they had good mac and cheese once, in october. people still talk about it
+
 ---
-the soup today is called "soup"
+
 ---
-walked out of the dining hall with 11 cookies in a hat. told everyone it's for the floor
+
 ---
-ate dinner at 4:30 with a guy from stats and an old man auditing latin. best table on campus
+
 ---
-there's a girl crying in the salad line and she's still getting croutons
+
 ---
-the lady who swipes my card calls me baby. that's my whole support system
+
 ---
-the professor cried a little during the poem and forty people looked at their laptops
+
 ---
-the professor said "as you all read" and it got so quiet
+
 ---
-got called on. said "i agree with her". nobody had talked yet
+
 ---
-the professor joined class from his car. he was late to it too
+
 ---
-been in the wrong lecture since august. i'm passing
+
 ---
-borrowed his pen in week 1. it's week 15. i know his mother's name now
+
 ---
-stretched my arms and now i'm leading the discussion
+
 ---
-wrote "see above" on page one
+
 ---
-the paper is 2,000 words. i have 340 and a quote. it's a long quote
+
 ---
-made the periods size 14. it's five pages now
+
 ---
-turned in a blank document and got a 70
+
 ---
-the study group met for four hours. we know everything about megan
+
 ---
-got to the exam and people had rulers. why do people have rulers
+
 ---
-he turned in the exam after 11 minutes. he's either a genius or he's me
+
 ---
-told my mom i got a b. didn't say what it was before the curve
+
 ---
-my advisor asked what i want to do after this and i said "lunch"
+
 ---
-i'm one credit short. it's bowling. i have to come back in the fall for bowling
+
 ---
-$212 for the textbook. opened it once to check it was the right one. it wasn't
+
 ---
-sold my textbook back for $9 and ate it
+
 ---
-my bank sent me a notification that just says "hey"
+
 ---
-the bank lobby has free coffee. i've been twice today. they know
+
 ---
-one of my three jobs is telling tour groups i'm not tired
+
 ---
-donated plasma with two guys from econ. we did the homework
+
 ---
-someone left a hair on the shower wall shaped like an s. that was august. we named him steve
+
 ---
-3am, communal bathroom, two of us brushing our teeth. she nodded. i nodded. never seen her since
+
 ---
-there's a girl on 4 who plays one song when she gets dumped. it's playing
+
 ---
-someone microwaved fish at midnight. there's a meeting now, a sign, and a suspect
+
 ---
-the ra knocked and nine people got in my closet. "it's just me" i said, sweating
+
 ---
-came home for break and there's a treadmill in my room. i sleep under it
+
 ---
-home for break and my mom asked who taught me to eat that fast
+
 ---
-my little brother has my room now. he knocks on it when i'm in there. to be funny
+
 ---
-packed for break. laundry, more laundry and one textbook i'm taking on a trip
+
 ---
-my dad helped me move in, looked around the room, said "well", and hugged me too long
+
 ---
-the floor group chat has 60 people and one of them is my ex and one of them is the ra
+
 ---
-skipped class to study for that class
+
 ---
-the kid next to me has been drawing the same horse since september. it's really good now
+
 ---
-my gpa, by month:
+"the exam is open note"
 
-september: undefeated
-october: fine
-november: don't
-december: "is there any extra credit"
+ok well i dont have notes
+---
+me and the guy i sit next to have never spoken but if he switches seats im dropping the class
+---
+i have never learned anything in a 9am i just go there and be there
+---
+finals ended a week ago and i still wake up scared
+---
+ive been home 4 days and my mom already asked what my plan is
 ---
-who's in the group chat called "bio???":
+lowkey getting a coffee so i can say i did something today
+---
+nobody understands how tired i am from doing nothing all day
+---
+my roommate went home and i thought id love it
 
-1. me
-2. 84 people
-3. one guy who knows the answers
-4. he left
+i dont love it
+---
+the professor said "as you all know" and we all looked at each other
+---
+i open the assignment. i look at it. i close the assignment. thats a study session
+---
+im paying this much money to teach myself on youtube
 ---
-why i missed class:
+every time i do well on something i did not study for i learn the wrong lesson
+---
+i miss my dorm which is crazy because i hated that place
+---
+me in the library for 5 hours
 
-1. sick
-2. "sick"
-3. it was windy
-4. i was on my way and saw a dog
+(1 hour)
+---
+my group project has 4 people and by that i mean me
+---
+i told my mom im eating good and i was holding a pop tart when i said it
+---
+the way i will walk across campus fast like i have somewhere to be
+---
+im a senior and i still dont know where that building is
 ---
-things i've eaten off that textbook:
+i emailed my professor "no worries if not" and there are so many worries
+---
+nothing humbles you like seeing someone you know when you're carrying laundry
+---
+i keep saying next semester is gonna be different and im starting to think its me
+---
+my sleep schedule is just whenever
+---
+i didnt skip i js didnt go
+---
+everyone is getting internships and i got a parking ticket
+---
+i have 3 assignments due so im gonna clean my whole room
+---
+nobody told me the hard part of college was making dinner every single day
+---
+i raised my hand to go to the bathroom. im 21
+---
+someone sat in my seat today. there are no assigned seats. but like. thats my seat
+---
+the way we all pack up at :48 like its a race
+---
+i love when the professor cancels class it feels like he loves me
+---
+my friends from home are all in different schools and we are still planning the same trip since 11th grade
+---
+i did the reading and nobody else did so now i have to act like i didnt
+---
+im not behind im just not where everyone else is
+---
+i only know like 6 people here but i wave at 40
+---
+i got a B and called my mom like i won something
+---
+one more episode and then ill start
 
-1. pizza
-2. soup (once)
-3. someone's birthday cake
-4. it was $212. it's a plate
+its due at midnight
+---
+i changed my major again dont tell my dad
+---
+we did "one drink" on a wednesday and now its friday
+---
+i used to be the smart kid like where did he go
+---
+its winter break and im bored and in january ill say i miss being bored

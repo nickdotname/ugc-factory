@@ -16,9 +16,9 @@ T.BANK = os.path.join(HERE, 'notes', 'him.txt')
 T.RECIPES = os.path.join(T.REPO, 'campaigns', 'notes_him', 'recipes.json')
 T.PREFIX = 'm'
 T.HANDLE = 'grip.tape.thoughts'
-T.LOOK_W = {'meadow': 2, 'lagoon': 2, 'reef': 2, 'cobalt': 2}
-T.INK_W = {'white': 3, 'black': 1}
-T.FACE_W = {'strong': 3, 'tall': 2, 'round': 1}
+T.LOOK_W = {'sunup': 1}      # one gradient, every post (2026-12-24)
+T.INK_W = {'white': 1, 'black': 2}
+T.FACE_W = {'plain': 1}
 
 if __name__ == '__main__':
     T.run()
