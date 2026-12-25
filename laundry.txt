@@ -1,0 +1,11 @@
+Time: 00:28.48 (Saving: 00:00.01)
+Time: 00:16.89 (Saving: 00:00.02)
+Time: 00:18.58 (Saving: 00:00.01)
+Time: 00:20.14 (Saving: 00:00.01)
+Time: 00:20.13 (Saving: 00:00.01)
+Time: 00:20.28 (Saving: 00:00.01)
+Time: 00:20.13 (Saving: 00:00.01)
+Time: 00:22.15 (Saving: 00:00.01)
+Time: 00:00.49 (Saving: 00:00.00)
+night80 laundry 540x960 7 lights 168 s
+exit 0 4 cpus
