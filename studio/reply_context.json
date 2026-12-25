@@ -110,6 +110,7 @@
  "bauhaus": "flat geometric motion graphics, with the few lines of code that draw them on screen",
  "blocks": "two blocks and a wall whose collisions count out the digits of pi",
  "doubling": "one side that looks obviously bigger against one that keeps doubling, and the doubling side ends up winning",
+ "seesound": "one real guitar take from the song goes through a red box with a knob that sets how late a copy of it plays; an oscilloscope draws the guitar in gold and its copy in teal: a few ms is a flanger, 20 a chorus, 107 a slapback, 857 an echo, 8,192 copies a reverb, then the band comes in. The effects are our own code, the picture was made in Blender by us",
  "math3d": "one maths idea shown as a solid 3D object turning in the light",
  "spots": "one camera flight through a place while a song plays, heard from wherever the camera is",
  "surround": "the same song played on two speakers and then on up to twenty around your head; made for headphones",

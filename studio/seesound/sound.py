@@ -18,7 +18,7 @@ SLAP, ECHO, HOOK_ECHO = BEAT / 4, 2 * BEAT, .75 * BEAT
 COPIES = 8192; DOUBLINGS = 13; HALL_LEN, RT60 = 3.0, 3.6
 # the knob: (seconds, ms); in between it moves smoothly on a log scale
 KNOB = [(0, 20.), (.80, 20.), (.92, HOOK_ECHO * 1e3), (2.45, HOOK_ECHO * 1e3), (3.35, .1), (T_FLANGE, .1), (T_FLANGE + .55, 1.), (T_FLANGE + 1.55, 6.), (T_FLANGE + 2.65, .8), (T_CHORUS - .12, 4.),
-        (T_CHORUS + .45, 20.), (T_SLAP - .02, 20.), (T_SLAP + .42, SLAP * 1e3), (T_ECHO - .02, SLAP * 1e3), (T_ECHO + .50, ECHO * 1e3), (T_END, ECHO * 1e3)]
+        (T_CHORUS + .45, 20.), (T_SLAP - .02, 20.), (T_SLAP + .42, SLAP * 1e3), (T_ECHO - .02, SLAP * 1e3), (T_ECHO + .50, ECHO * 1e3), (T_END - 1.7, ECHO * 1e3), (T_END - .25, 20.), (T_END, 20.)]      # under the band it turns home, to where the film begins
 
 
 def smooth(t, a, b):

@@ -87,7 +87,7 @@ def path(o, pts):
 
 # the eye: (film second, where it stands, what it looks at, lens). One take: it never cuts.
 EYE = [(0., (.55, -6.5, 3.35), (.02, -.05, 1.86), 50), (1.7, (.25, -6.2, 3.15), (0, .05, 1.82), 50), (3.5, (-.35, -5.8, 2.95), (0, .3, 1.88), 50), (5.4, (-.75, -5.2, 2.8), (0, .5, 1.92), 50), (7.3, (-1.05, -4.75, 2.6), (.0, .05, 1.76), 50), (9.9, (.80, -4.75, 2.7), (.0, .05, 1.76), 50),
-       (11.6, (1.35, -5.0, 2.8), (0, .2, 1.80), 50), (14.2, (.35, -4.85, 2.65), (0, .1, 1.76), 50), (17.0, (-.85, -4.95, 2.7), (0, .15, 1.78), 50), (19.6, (-.35, -5.0, 2.65), (0, .3, 1.84), 50), (21.4, (.10, -4.9, 2.7), (0, .3, 1.88), 50), (23.6, (.12, -4.0, 2.4), (0, .8, 1.94), 50), (25.8, (.02, -2.75, 2.1), (0, 1.15, 2.02), 50), (27.35, (0, -2.45, 2.04), (0, 1.15, 2.03), 50),
+       (11.6, (1.35, -5.0, 2.8), (0, .2, 1.80), 50), (14.2, (.45, -4.4, 2.5), (0, .1, 1.73), 50), (17.0, (-.85, -4.95, 2.7), (0, .15, 1.78), 50), (19.6, (-.35, -5.0, 2.65), (0, .3, 1.84), 50), (21.4, (.10, -4.9, 2.7), (0, .3, 1.88), 50), (23.6, (.12, -4.0, 2.4), (0, .8, 1.94), 50), (25.8, (.02, -2.75, 2.1), (0, 1.15, 2.02), 50), (27.35, (0, -2.45, 2.04), (0, 1.15, 2.03), 50),
        (28.25, (-.35, -6.1, 3.0), (0, .1, 1.84), 50), (31.0, (.15, -6.4, 3.2), (0, -.02, 1.84), 50), (S.T_END, (.55, -6.5, 3.35), (.02, -.05, 1.86), 50)]
 
 
@@ -196,7 +196,7 @@ class Desk:
         i = min(int(t * 30 + 1e-6), self.film['n'] - 1); img = bpy.data.images.load(os.path.join(self.data, 'glass', '%05d.png' % (i + 1))); old = self.tex.image; self.tex.image = img
         if old: bpy.data.images.remove(old)
         for inp, k in zip(self.lamps, ('gold', 'teal')): inp.default_value = .25 + 9 * self.film[k][i]
-        open_ = sm(t, S.T_BAND - .03, S.T_BAND + .75) * (1 - sm(t, S.T_END - 1.6, S.T_END)); self.sun.energy = 1.2 + 6.5 * open_; self.sky.default_value = 1.5 + 1.0 * open_
+        open_ = sm(t, S.T_BAND - .03, S.T_BAND + .75) * (1 - sm(t, S.T_END - 2.2, S.T_END - .6)); self.sun.energy = 1.2 + 6.5 * open_; self.sky.default_value = 1.5 + 1.0 * open_
         for f, q in ((0, t - 1 / 60), (1, t + 1 / 60)):
             q = min(max(q, 0), S.T_END - 1e-4); z, rx, ry, rz = box_pose(q); R = self.red; R.location = PED + Vector((.10 * z, -.05 * z, z)); R.rotation_euler = (rx, ry, rz); a = self.turn(float(S.knob(q))); self.k.rotation_euler = (0, 0, -a); n = max(0., min(13., (q - S.T_HALL) / S.BEAT + 1)) if q > S.T_HALL - S.BEAT else 0.
             n = 13 * sm(q, S.HOOK[2] - .1, S.HOOK[2] + .25) * (1 - sm(q, 2.6, 3.3)) if q < 5 else n * (1 - sm(q, S.T_BAND + 1, S.T_BAND + 2)); self.c.rotation_euler = (0, 0, math.radians(150 - 300 * n / 13)); p, l, lens = eye(q); self.cam.location = p; self.cam.rotation_euler = (Vector(l) - Vector(p)).to_track_quat('-Z', 'Y').to_euler()

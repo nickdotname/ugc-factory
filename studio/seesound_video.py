@@ -44,7 +44,7 @@ def layer(lines, size=128, y=330, font=FONT):
 
 class Words:
     def __init__(self):
-        self.L = [(a, b, layer(l, 128 if len(l) == 1 else 112)) for a, b, l in SAY]; self.L.append((NOTE[0], NOTE[1], layer([[(NOTE[2], WHITE)]], 38, 1470, SMALL))); a, b, c = CREDIT; self.L.append((a, b, layer([[(l, WHITE)] for l in c.split('\n')], 58, 340, SMALL)))
+        self.L = [(a, b, layer(l, 128 if len(l) == 1 else 112)) for a, b, l in SAY]; self.L.append((NOTE[0], NOTE[1], layer([[(NOTE[2], WHITE)]], 38, 432, SMALL))); a, b, c = CREDIT; self.L.append((a, b, layer([[(l, WHITE)] for l in c.split('\n')], 58, 340, SMALL)))
 
     def on(self, pic, t):
         """pic: h x w x 3, 0..1 sRGB. A word is whole on its first picture (it lands with the sound) and leaves in 60 ms."""
