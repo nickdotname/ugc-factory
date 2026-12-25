@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:36:10.537719Z",
+  "generated_at": "2026-12-25T11:59:30.224441Z",
   "items": [
     {
       "id": "c09d7ce0-d72f-4c87-ac90-9ff3780e0ffe",
@@ -678,6 +678,141 @@
         "kw": "none"
       },
       "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0589d1b6-1984-494e-ad63-07ee0719de51",
+      "scheduled_for": "2026-12-25T19:57:00-05:00",
+      "rendered_at": "2026-12-25T11:59:30.224441Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-25/0589d1b6-1984-494e-ad63-07ee0719de51.mp4",
+      "caption": "every pixel after the drop is a grey one\ncolor afterimage · stare at the dot · optical illusion · negative afterimage\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #afterimage #illusion #perception #blender3d",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.44,
+        "anchor_y": 0.311,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Myth of Sisyphus · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2b3ffd91-214d-47ef-adef-4fb55419b0db",
+      "scheduled_for": "2026-12-25T21:47:00-05:00",
+      "rendered_at": "2026-12-25T11:59:30.224441Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-25/2b3ffd91-214d-47ef-adef-4fb55419b0db.mp4",
+      "caption": "no tricks in the file. the last picture has no colour in it\ncolor illusion · afterimage · stare at the dot · optical illusion\n🎧 Prologue: Before – @close__quarters #illusion #opticalillusion #afterimage #perception #brain",
+      "title": null,
+      "parts": {
+        "hook": "hook_34.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.334,
+        "anchor_y": 0.734,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 36000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "acf69de7-2c42-4644-b402-0d586f769bc2",
+      "scheduled_for": "2026-12-26T12:37:00-05:00",
+      "rendered_at": "2026-12-25T11:59:30.224441Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-25/acf69de7-2c42-4644-b402-0d586f769bc2.mp4",
+      "caption": "put the two side by side and they vanish into each other\n[munker illusion] [color illusion] [same color illusion] [optical illusion]\n🎧 Prologue: Before – @close__quarters #colorillusion #opticalillusion #illusion #perception #color",
+      "title": null,
+      "parts": {
+        "hook": "hook_35.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.326,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Prologue: Before by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 3500,
       "posts": [],
       "captions": {},
       "titles": {},
