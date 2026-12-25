@@ -534,6 +534,7 @@ targets:
     style: math3d
     experiment: true
     per_night: 1
+    weekly: 2                # 2026-12-24 (Dylan: "keep some occasional math content too")
     join: 18
   - campaign: circle_atlas     # @fourier.reveal: riding the pen tip out of 700 circles to a face (studio/pentip_video.py, 2026-12-21)
     style: pentip
@@ -765,7 +766,7 @@ targets:
     style: math               # but we ultimately want ... higher quality 3D"): the 2D math renderer until math3d (studio/zd/ep_sphere.py) renders nightly
     experiment: true
     retire: {topic: [derivative]}
-    per_night: 1   # 2026-12-22: one slot to blocks. Was 2               : 2026-12-19 (was 2): 19 live topics (studio/math_topics.py), so 3 a night never repeats one inside the 3-night window
+    per_night: 0   # 2026-12-24: the page is @how.does.that now, explainers that end in the song; math stays as math3d, a few a week. Was 1   # 2026-12-22: one slot to blocks. Was 2               : 2026-12-19 (was 2): 19 live topics (studio/math_topics.py), so 3 a night never repeats one inside the 3-night window
     join: 40
   - campaign: math_time     # Math In Time: math explainers moving to the music (topic and look are knobs)
     style: math
@@ -1349,7 +1350,7 @@ targets:
     style: blocks
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-24: the page is @how.does.that now, explainers that end in the song; math stays as math3d, a few a week. Was 1
     join: 24
   - campaign: toon_edits     # studio/doubling_video.py (2026-12-22): an obvious side against a hopeless one, every grain and block counted
     style: doubling
@@ -1360,7 +1361,7 @@ targets:
     # sand and blocks come in two takes (Dylan, the same day: "the still ones are also fine to post. We'll just test out the different ones").
     # `dice` keeps it an even toss whatever the learner thinks, until docs/brain/learning.md "Two takes of one question" is decided.
     dice: {take: {still: 1, flying: 1}}
-    per_night: 1
+    per_night: 0   # 2026-12-24: the page is @how.does.that now, explainers that end in the song; math stays as math3d, a few a week. Was 1
     join: 24
   - campaign: psy_station     # studio/tale_video.py (2026-12-23, Dylan: "they kind of all just feel the same"): twelve short stories, each with its own medium,
     style: tale               # palette, cast and voice (oil paint, three-ink print, silent film, counting book, safety card, sock puppets, toy theatre, plasticine, hand shadows, weather board, cave wall, airport x-ray).

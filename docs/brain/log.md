@@ -2,6 +2,8 @@
 
 Back to [[README]]. Newest first; one line per change worth remembering.
 - 2026-12-24: **cold openers** for the lyric films, **paused** until Dylan has seen the samples (knob `opener` on cutout, gags, lyricmat; `studio/openers3d/`): a cat and a glass, a phone on a cab's roof, a balloon and a cactus, dominoes, each turning into the film on its first sung word, the song muffled until then; [[styles]].
+- 2026-12-24 (22:27, Dylan): **math.explainer is now @how.does.that**: explainers in general that end in a lyric (`factlyric`: tears, mites; machine builds), booked by hand, plus math3d at most twice a week. `math`, `blocks`, `doubling` off there. Same Instagram id, token and link path (`/toon`).
+- 2026-12-24 (21:18): what.if.town, Sun 12-27 17:00 ET: the Pisa film booked twice for a minute; igo-d1e1f5da (six frames with a black wall) cancelled, igo-efc78431 (repaired) goes out.
 - 2026-12-24 (17:27, Dylan on the sample: "These are both good"): **live**: `afterglow` on eye.trick.lab, one a day in one of `stare`'s two slots, as a trial reel.
 - 2026-12-24: `afterglow` for eye.trick.lab, **paused** until Dylan has seen the sample: stare's best idea in real 3D places. A frozen carousel (bay, reef, two mills) in the wrong colours, the count on the dot, and on the song's drop it starts to move in black and white and is seen in colour. The inducer is computed and checked with an adaptation model (`studio/stare/adapt.py`); [[styles]].
 - 2026-12-24: `studio/reply_context.json` now describes 114 styles (52 added), so replies know what the new formats show; puzzle entries never give the answer. `madeof` test follows its live target.
