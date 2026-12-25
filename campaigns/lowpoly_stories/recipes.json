@@ -3915,6 +3915,54 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s10_onetake_755109.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "onetake",
+   "seed": 755109,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.3684,
+    "t1": 248.18640000000002,
+    "route": [
+     "globe",
+     "moon",
+     "reef",
+     "rooftop",
+     "street"
+    ],
+    "stunts": [
+     "loop",
+     "whip",
+     "push",
+     "orbit"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "globe",
+    "palette": "neon",
+    "pace": "five",
+    "look": "blox",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -4150,17 +4198,17 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
-   "onetake": null,
+   "onetake": 10,
    "lowpoly": 36,
-   "blox": 17,
+   "blox": 29,
    "planet": 6
   },
   "subjects": {
    "onetake": 10,
    "lowpoly": 36,
-   "blox": 17,
+   "blox": 29,
    "planet": 6
   },
   "extra": [
