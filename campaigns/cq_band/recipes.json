@@ -22440,6 +22440,76 @@
     ]
    ],
    "clip": "hook_50.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_breakdown_455732.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "breakdown",
+   "seed": 455732,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "Silver and Gold, one part at a time.",
+    "window": [
+     73.11,
+     94.93
+    ],
+    "parts": [
+     "DRUMS",
+     "BASS"
+    ],
+    "hits": "stems",
+    "mode": "breakdown",
+    "sections": [
+     [
+      "FULL",
+      0.0,
+      2.23
+     ],
+     [
+      "DRUMS",
+      2.23,
+      8.77
+     ],
+     [
+      "BASS",
+      8.77,
+      15.27
+     ],
+     [
+      "FULL",
+      15.27,
+      21.8
+     ]
+    ],
+    "lift_db": {
+     "DRUMS": 10.0,
+     "BASS": 0.3
+    }
+   },
+   "knobs": {
+    "ask": "apart",
+    "accent": "dusk",
+    "look": "stage",
+    "order": "drums-bass-vocals",
+    "mode": "breakdown",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
