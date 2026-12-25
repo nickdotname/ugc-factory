@@ -8294,6 +8294,92 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_sandart_210516.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "sandart",
+   "seed": 210516,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "palette": "rainbow",
+    "pitch": 72.0,
+    "drag": 78,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.453,
+    "done": 10.563,
+    "line": "stripes in, herringbone out",
+    "s_per_frame": 0.373,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "rainbow",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "none",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_sandart_541659.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "sandart",
+   "seed": 541659,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "palette": "pastel",
+    "figure": "rosette",
+    "swing_s": 0.882,
+    "drawn_s": 16.7,
+    "line": "a swinging funnel of coloured sand",
+    "s_per_frame": 0.315,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pendulum",
+    "palette": "pastel",
+    "figure": "rosette",
+    "line": "top",
+    "opener": "none",
+    "credit": "end",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
