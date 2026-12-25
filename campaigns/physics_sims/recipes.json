@@ -8991,6 +8991,64 @@
    },
    "lyrics_proven": false,
    "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s06_dominoes_152319.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "dominoes",
+   "seed": 152319,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "total": 2000,
+    "hits": [
+     66,
+     106,
+     115,
+     131,
+     139,
+     155,
+     163,
+     237,
+     246,
+     262,
+     270,
+     286,
+     295,
+     344,
+     377,
+     393,
+     418,
+     475,
+     499,
+     507,
+     517
+    ],
+    "zero": 523,
+    "land": 524,
+    "t0": 128.187,
+    "t1": 148.353
+   },
+   "knobs": {
+    "palette": "ocean",
+    "total": "2000",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_37.mp4"
   }
  ],
  "odds": {
@@ -9587,7 +9645,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": null,
    "tubes": 3,
@@ -9611,7 +9669,7 @@
    "stopit": null,
    "marble": 10,
    "smoke": 3,
-   "burst": 0,
+   "burst": 4,
    "smash": 4
   },
   "extra": [
