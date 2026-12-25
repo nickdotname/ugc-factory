@@ -4220,6 +4220,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "prologue",
+   "file": "prologue_s08-s09_stare_649741.mp4",
+   "song": "prologue",
+   "section": "s08-s09",
+   "style": "stare",
+   "seed": 649741,
+   "window": [
+    168.4,
+    209.24
+   ],
+   "plan": {
+    "t0": 168.4,
+    "t1": 228.833,
+    "switch": 51.43,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "tulips",
+    "length": "long",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.67,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_34.mp4"
   }
  ],
  "odds": {
@@ -4464,18 +4501,21 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "stare": 10,
-   "hue": 3,
+   "afterglow": null,
+   "hue": 2,
    "measure": 7
   },
   "subjects": {
    "stare": 10,
-   "hue": 3,
+   "afterglow": 0,
+   "hue": 2,
    "measure": 7
   },
   "extra": [
+   "afterglow",
    "hue",
    "measure",
    "stare"
