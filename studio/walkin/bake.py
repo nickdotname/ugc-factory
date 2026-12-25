@@ -84,9 +84,9 @@ def bake(scan, out):
     x0, x1, z0, z1 = -6.0, 2.2, -.6, 6.4; S = 520; n, w = int((z1 - z0) * S), int((x1 - x0) * S); X, Z = np.meshgrid(x0 + (np.arange(w) + .5) / S, z1 - (np.arange(n) + .5) / S); p = np.stack([X, 0 * X, Z], -1).astype('f4')
     c, k = lay(img, m, p); inside = (X > R.LX + .02); k &= inside & (Z < 3.6)
     q = tile(img, 'floor', n, w, 132, 16); A('floor', join(c, k, q, 26)); say('floor')
-    A('ceil', P.recolour(tile(img, 'wall2', 900, 900, 60, 17), (196, 176, 160), .7, .6)); A('red', tile(img, 'red', 1100, 1500, 84, 18)); A('cream', tile(img, 'cream', 1100, 1500, 90, 19)); say('cloth')
-    for i, (n, b) in enumerate((('bed', 110), ('head', 60), ('rail', 80), ('chair', 34), ('rush', 70), ('table', 36), ('green', 60), ('lime', 80), ('dark', 18), ('wall', 70), ('door', 60), ('white', 70))): A('s_' + n, tile(img, n, 800, 800, b, 30 + i))
-    say('stuffs')
+    A('ceil', P.recolour(tile(img, 'wall2', 900, 900, 60, 17), (196, 176, 160), .7, .6)); A('red', tile(img, 'red', 1100, 1500, 84, 18)); A('cream', tile(img, 'cream', 1100, 1500, 64, 19)); say('cloth')
+    for i, (n, b) in enumerate((('bed', 110), ('head', 60), ('chair', 34), ('rush', 70), ('table', 36), ('green', 60), ('lime', 80), ('dark', 18), ('wall', 70), ('door', 60), ('white', 70))): A('s_' + n, tile(img, n, 800, 800, b, 30 + i))
+    A('s_rail', P.recolour(cv2.imread(os.path.join(out, 's_head.jpg')).astype('f4'), (38, 142, 172), 1.0, .9)); say('stuffs')
     w = cv2.imread(os.path.join(out, 'cream.jpg')).astype('f4'); A('pale', P.recolour(w, (196, 226, 232), .8, .55)); g = cv2.imread(os.path.join(out, 's_green.jpg')).astype('f4'); A('leaf0', P.recolour(g, (56, 118, 82), 1.0, .9)); A('leaf1', P.recolour(g, (74, 120, 60), 1.0, .8)); w = cv2.imread(os.path.join(out, 's_white.jpg')).astype('f4'); A('ceil2', P.recolour(w, (176, 206, 202), .8, .6))
     petals(img, out); say('petals')
 

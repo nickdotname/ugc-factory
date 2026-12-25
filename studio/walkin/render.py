@@ -169,8 +169,8 @@ def build(S):
     d = S.mat('door', None); e = S.mat('s_door', None); D = R.D1 - R.D0; p = np.array([(0, 0, 0), (0, 0, D), (0, R.DH, D), (0, R.DH, 0), (-.04, 0, 0), (-.04, 0, D), (-.04, R.DH, D), (-.04, R.DH, 0)]); a = [(0, 0), (1, 0), (1, 1), (0, 1)]
     S.door = S.mesh('door', p, [(0, 1, 2, 3), (4, 5, 6, 7), (1, 5, 6, 2), (3, 2, 6, 7), (0, 4, 7, 3)], a + a + [(0, 0), (.04, 0), (.04, 2), (0, 2)] * 1 + [(0, 0), (0, 1), (.04, 1), (.04, 0)] + [(0, 0), (.04, 0), (.04, 2), (0, 2)], [d, e], [0, 0, 1, 1, 1]); S.door.location = V((X - .004, 0, R.D0 + .004))
     knob = S.mat('s_chair', None); import bmesh; bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=14, v_segments=9, radius=.032); me = bpy.data.meshes.new('knob'); bm.to_mesh(me); bm.free(); me.uv_layers.new(name='uv'); me.materials.append(knob); k = bpy.data.objects.new('knob', me); S.col.objects.link(k); k.parent = S.door; k.location = V((.045, .98, D - .07))
-    for z in (R.D0, R.D1): S.quad('jamb%.1f' % z, [(X, 0, z), (X - .12, 0, z), (X - .12, R.DH, z), (X, R.DH, z)], [(0, 0), (.12, 0), (.12, 2), (0, 2)], S.mat('pale', None))
-    S.quad('jambt', [(X, R.DH, R.D0), (X, R.DH, R.D1), (X - .12, R.DH, R.D1), (X - .12, R.DH, R.D0)], [(0, 0), (1, 0), (1, .12), (0, .12)], S.mat('pale', None))
+    for z in (R.D0, R.D1): S.quad('jamb%.1f' % z, [(X, 0, z), (X - .12, 0, z), (X - .12, R.DH, z), (X, R.DH, z)], [(0, 0), (.12, 0), (.12, 2), (0, 2)], S.mat('pale', None, glow=.8, lit=.45))
+    S.quad('jambt', [(X, R.DH, R.D0), (X, R.DH, R.D1), (X - .12, R.DH, R.D1), (X - .12, R.DH, R.D0)], [(0, 0), (1, 0), (1, .12), (0, .12)], S.mat('pale', None, glow=.8, lit=.45))
     # his friend's room: white walls, one window, and them
     pale = S.mat('pale', None, bump=.5); x0, x1, z0, z1 = -5.45, X - .12, 1.5, 5.95; W = lambda n, a, b, h0=0, h1=2.75: q(n, a, b, h0, h1, pale, a[0] + a[1], a[0] + a[1] + math.hypot(b[0] - a[0], b[1] - a[1]), 1.0)
     wz0, wz1, wy0, wy1 = 2.25, 4.05, .85, 2.35; W('fw', (x0, z0), (x1, z0)); W('bw', (x1, z1), (x0, z1)); W('w0', (x0, z1), (x0, wz1)); W('w1', (x0, wz0), (x0, z0)); W('w2', (x0, wz1), (x0, wz0), 0, wy0); W('w3', (x0, wz1), (x0, wz0), wy1, 2.75)
@@ -186,9 +186,9 @@ def build(S):
     for (a, b, c, d) in ((L - wd, L, Bm - wd, T + wd), (Rr, Rr + wd, Bm - wd, T + wd), (L, Rr, T, T + wd), (L, Rr, Bm - wd, Bm)):
         o = S.box('frame', a, b, c, d, z - pr, z + .02, gold); m = o.modifiers.new('b', 'BEVEL'); m.width = .022; m.segments = 4; S.hall.append(o)
         k = .014; o = S.box('lip', a + (wd - k if b == L else 0), b - (wd - k if a == Rr else 0), c + (wd - k if d == Bm else 0), d - (wd - k if c == T else 0), z - pr * .55, z + .03, dark); S.hall.append(o)
-    font = bpy.data.fonts.load(os.path.join(HERE, '..', '..', 'fonts', 'Fraunces.ttf')); ink = plain('ink', (.93, .90, .82), .8, 0, .75)
+    font = bpy.data.fonts.load(os.path.join(HERE, '..', '..', 'fonts', 'Inter-Bold.otf')); ink = plain('ink', (.93, .90, .82), .8, 0, .75)
     for i, tx in enumerate(('in the real painting,', 'this door is shut')):
-        cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = (.170, .205)[i]; cu_.align_x = 'CENTER'; cu_.extrude = .004; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((.2045, (2.36, 2.135)[i], z - .006)); cu_.materials.append(ink); S.hall.append(o)
+        cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = (.150, .190)[i]; cu_.align_x = 'CENTER'; cu_.extrude = .004; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((.2045, (2.36, 2.135)[i], z - .006)); cu_.materials.append(ink); S.hall.append(o)
     S.hall.append(S.box('card', -.02, .43, .015, .195, z - .012, z, plain('card', (.80, .77, .70), .9, 0, .35)))
     for i, (tx, sz) in enumerate((('The Bedroom', .040), ('Vincent van Gogh, 1889', .030), ('Music: Myth of Sisyphus, Close Quarters', .0215))):
         cu_ = bpy.data.curves.new('t', 'FONT'); cu_.body = tx; cu_.font = font; cu_.size = sz; o = bpy.data.objects.new('t', cu_); S.col.objects.link(o); o.rotation_euler = (math.pi / 2, 0, 0); o.location = V((0, (.143, .095, .045)[i], z - .014)); cu_.materials.append(plain('ink2', (.03, .028, .026), .9)); S.hall.append(o)
@@ -197,7 +197,7 @@ def build(S):
     S.hand = [Flower(S, 'hand', (.8, .7, 3.5), .2, .001, 9, 0)][:0]
     # light
     def area(n, at, to, size, power, col): l = bpy.data.lights.new(n, 'AREA'); l.shape = 'RECTANGLE'; l.size, l.size_y = size; l.energy = power; l.color = col; o = bpy.data.objects.new(n, l); S.col.objects.link(o); o.location = V(at); o.rotation_euler = (Vector(V(to)) - Vector(V(at))).to_track_quat('-Z', 'Y').to_euler(); o.visible_camera = False; l.spread = math.radians(130); return l
-    S.lamp = {'sun': (area('sun', (x0 + .06, 1.65, 3.15), (-1.5, .85, 3.0), (1.7, 1.4), 1, (1, .74, .36)), 120), 'top': (area('top', (-3.3, 2.7, 3.3), (-3.3, 0, 3.3), (2.6, 3.4), 1, (1, .90, .72)), 26), 'key': (area('key', (-.9, 2.3, 1.6), (.5, .4, 4.2), (.9, .7), 1, (1, .94, .82)), 90), 'spot': (area('spot', (.2, 3.6, -.9), (.2, 1.5, 1.5), (.5, .3), 1, (1, .88, .70)), 95)}
+    S.lamp = {'sun': (area('sun', (x0 + .06, 1.65, 3.15), (-1.5, .85, 3.0), (1.7, 1.4), 1, (1, .74, .36)), 120), 'top': (area('top', (-3.3, 2.7, 3.3), (-3.3, 0, 3.3), (2.6, 3.4), 1, (1, .90, .72)), 52), 'key': (area('key', (-.9, 2.3, 1.6), (.5, .4, 4.2), (.9, .7), 1, (1, .94, .82)), 90), 'spot': (area('spot', (.2, 3.6, -.9), (.2, 1.5, 1.5), (.5, .3), 1, (1, .88, .70)), 95), 'front': (area('front', (-1.75, 2.35, 2.3), (-3.9, 1.1, 3.5), (.8, .8), 1, (1, .90, .70)), 95)}
     for k in ('key', 'top'): pass
     S.G = G
 
@@ -235,7 +235,7 @@ def pose(S, i, kicks):
     ins = M.inside(t); S.val['exact'].default_value = M.exact(t); S.val['near'].default_value = M.near(t); S.val['inside'].default_value = ins
     for o in S.hall: o.hide_render = bool(eye[2] > 1.52)
     nod = M.nod(t, kicks); after = M.ss(M.DROP - .05, M.DROP + .12, t) * (1 - M.ss(12.6, 13, t))
-    S.lamp['sun'][0].energy = 70 + 120 * after * (1 + .10 * nod); S.lamp['top'][0].energy = S.lamp['top'][1] * (.25 + .75 * after); S.lamp['key'][0].energy = S.lamp['key'][1] * ins; S.lamp['spot'][0].energy = S.lamp['spot'][1]
+    S.lamp['sun'][0].energy = 70 + 120 * after * (1 + .10 * nod); S.lamp['top'][0].energy = S.lamp['top'][1] * (.25 + .75 * after); S.lamp['front'][0].energy = max(.01, 95 * after); S.lamp['key'][0].energy = S.lamp['key'][1] * ins; S.lamp['spot'][0].energy = S.lamp['spot'][1]
     th = math.radians(M.door(t)); S.door.rotation_euler = (0, 0, th)
     dx, dy, dz, rot = M.chair(t); m = Matrix.Translation(V((dx, dy, dz))) @ Matrix.Translation(V((-1.0, 0, 2.45))) @ Matrix.Rotation(rot, 4, 'Z') @ Matrix.Translation(-Vector(V((-1.0, 0, 2.45))))
     for o in S.G['chair1']: o.matrix_world = m
