@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: `headvoice` for psychedelic.station, **paused** until Dylan has seen it: "voice in our heads", episode 1 of a daily series whose next film is the top comment. The Wrong Tea's drawing (PR #658) with a new plot, acting faces, a lit room with a camera; an episode is data. How day 2 is made: [[headvoice]].
 - 2026-12-24 (17:27, Dylan on the sample: "These are both good"): **live**: `afterglow` on eye.trick.lab, one a day in one of `stare`'s two slots, as a trial reel.
 - 2026-12-24: `afterglow` for eye.trick.lab, **paused** until Dylan has seen the sample: stare's best idea in real 3D places. A frozen carousel (bay, reef, two mills) in the wrong colours, the count on the dot, and on the song's drop it starts to move in black and white and is seen in colour. The inducer is computed and checked with an adaptation model (`studio/stare/adapt.py`); [[styles]].
 - 2026-12-24: `studio/reply_context.json` now describes 114 styles (52 added), so replies know what the new formats show; puzzle entries never give the answer. `madeof` test follows its live target.

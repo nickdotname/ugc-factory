@@ -991,6 +991,7 @@ OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/
 WHOLE |= {'rise', 'pangea'}; OWN_CREDIT |= {'rise', 'pangea'}; OWN_SOUND |= {'rise', 'pangea'}; SUBJECT.update(rise='film', pangea='film')
 WHOLE |= {'journeys'}; OWN_CREDIT |= {'journeys'}; OWN_SOUND |= {'journeys'}; SUBJECT.update(journeys='topic')
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
+VISUAL['headvoice'] = 'headvoice_video.py'; WHOLE |= {'headvoice'}; OWN_CREDIT |= {'headvoice'}; OWN_SOUND |= {'headvoice'}; SUBJECT.update(headvoice='ep'); SPEAKS |= {'headvoice'}      # 2026-12-25, psychedelic.station (paused until Dylan has seen episode 1): voice in our heads; the song's swell lands on the joke
 END_CARD_MIN = 9.0     # seconds: on a 6-9 s loop the card's 2.2 s was up to a third of the video (4 until 2026-12-21)
 
 

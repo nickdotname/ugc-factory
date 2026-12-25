@@ -35,6 +35,7 @@ ASKED |= {'carts'}      # 2026-12-23: the game is being played on frame 0
 NATIVE = {'peek', 'fast', 'live'}                                               # drawn by the renderer itself (tinycode)
 ASKED |= {'mower', 'plow', 'league'}      # 2026-12-24: driving on frame 0, one line, a bar line to wait for
 ASKED |= {'stunt'}      # 2026-12-24: the moment before, on frame 0, one line, the song's drop to wait for
+ASKED |= {'headvoice'}      # 2026-12-25: the premise in seven words on frame 0
 ASKED |= {'mazedash'}      # 2026-12-23: running from frame 0
 
 

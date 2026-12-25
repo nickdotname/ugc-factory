@@ -1,0 +1,102 @@
+"""VOICE IN OUR HEADS, the daily series of @psychedelic.station. An episode is data: the renderer (studio/headvoice_video.py) knows nothing about the plot.
+
+The premise (approved by Dylan 2026-12-24): two brothers are tripping at grandma's funeral, at the microphone, and nobody can know. A kind voice speaks
+inside both their heads. The top comment is what happens next: "grandma was ______" is read out loud the next day, and grandma and the room react.
+Red (Santa hat) is Dylan, Blue (elf hat) is Nick (studio/duo.py). The joke of the whole series: only the viewer sees what grandma's portrait does.
+
+WHEN something happens is written as an anchor: 'L9' the ninth line begins (from 0), 'L9.end' it ends, 'L9:just' that word is said, each with +/- seconds.
+  lines     (who, words, how it is read, seconds of silence after). who: priest, red, blue (aloud or whispered), inner (the voice, never seen)
+  hit       the moment the song's swell (`swell`, seconds in the song) lands on
+  shots     (when, [(when, (x, y, zoom, roll))...], options). The camera glides between its places. options: far, soft (blur behind, in front),
+            focus='gran', dim, real=True (what everybody else sees: no trip at all), pews, priest
+  trip      (when, how far 0..1, how long the change takes to cross the room)
+  act       (when, who, {what changes}): turn, tilt, dx, dy, lx, ly (the look), lid, low, brow, knit, mood, pupil, sweat, cup, plead, side, cheek (art.REST)
+  gran      (when, what, seconds). what: a name in GRAN (headvoice_video.py): shake, nod, laugh, wink, gasp, eyeroll, gone, proud, look
+  room      (when, {breath, bow, grow, shake, petals}, seconds the change takes)
+  hold      (from, to): time stops for everything but grandma
+  say       words printed big: (from, to, rows, sizes)
+
+Rules: never a drug, a dose or anybody taking anything; no sign of a real religion; grandma is loved and always right; the priest is kind;
+the only thing ever asked for is the top comment. Day 2 is `aloud()` below: see docs/brain/headvoice.md."""
+SONG, SWELL = 'wont-be-the-same-again', 27.04                # its long quiet beginning; the band comes in here
+
+WIDE, IN = (540, 960, 1.0, 0), (540, 985, 1.07, 0)
+PAIR, RED1, BLUE1 = (540, 1120, 1.42, 0), (372, 1105, 1.80, 0), (712, 1080, 1.72, 0)
+GRAN1, GRAN2 = (540, 752, 2.08, 0), (540, 744, 2.2, 0)
+
+HOOK = ("tripping at", "grandma's funeral.", 'nobody can know.')
+END = ('grandma was', 'top comment gets read', 'out loud tomorrow')
+
+E = {}
+E[1] = dict(
+    song=SONG, swell=SWELL, hit='L9.end+.30', tail=3.1, hook='L1',
+    lines=[
+        ('priest', 'And now... a few words from her grandsons.', '[solemn, gentle, in a quiet church]', .35),
+        ('red', 'Grandma was...', '[nervous, speaking up at a microphone]', 2.55),
+        ('blue', 'Say something.', '[whispering, urgent]', .22),
+        ('red', 'The flowers are breathing.', '[whispering, scared and amazed]', .40),
+        ('blue', 'Say something ELSE.', '[whispering through his teeth]', .75),
+        ('inner', 'Hello.', '[very close and calm, almost a whisper, warm, slow]', 1.15),
+        ('blue', 'Did you hear that?', '[whispering, frozen]', .18),
+        ('red', "It's in my head.", '[whispering]', .30),
+        ('blue', "It's in mine too.", '[whispering, more scared]', .60),
+        ('inner', 'I can help. Just say what I say.', '[very close and calm, slow, friendly]', 3.15),
+        ('priest', 'Take your time, boys.', '[kindly, from across the room]', .50),
+        ('red', 'Grandma was WHAT?', '[whispering, desperate]', .35)],
+    shots=[
+        ('0', [('0', WIDE), ('L1-.1', IN)], dict(pews=True)),
+        ('L1-.12', [('L1-.12', (400, 1090, 1.50, 0)), ('L1.end+.75', (385, 1100, 1.62, -1.2))], dict(far=5)),
+        ('L1.end+.75', [('L1.end+.75', (105, 1040, 2.35, 0)), ('L2-.1', (85, 1050, 2.85, 2))], dict(soft=6)),
+        ('L2-.1', [('L2-.1', (560, 1110, 1.44, 0)), ('L3-.05', (560, 1110, 1.50, 0))], dict(far=4)),
+        ('L3-.05', [('L3-.05', (300, 1090, 1.45, -1.5)), ('L4-.1', (320, 1100, 1.62, -2.5))], dict(far=2)),
+        ('L4-.1', [('L4-.1', (585, 1105, 1.50, 1)), ('L5-.35', (610, 1105, 1.60, 1.5))], dict(far=4)),
+        ('L5-.35', [('L5-.35', (540, 930, 1.08, 0)), ('L6-.1', (540, 960, 1.24, 0))], dict(pews=True)),
+        ('L6-.1', [('L6-.1', PAIR), ('L8-.12', (540, 1110, 1.56, 1.5))], dict(far=5)),
+        ('L8-.12', [('L8-.12', (700, 1090, 1.72, 1.5)), ('L9-.25', (700, 1090, 1.84, 2.5))], dict(far=7)),
+        ('L9-.25', [('L9-.25', (540, 1040, 1.36, 0)), ('L9:just-.15', (540, 1030, 1.42, 0)), ('L9:say+.45', GRAN1), ('L10-.05', GRAN1)], dict(focus='gran', dim=('L9:just', 'L9.end+.1'))),
+        ('L10-.05', [('L10-.05', IN), ('L11-.15', (560, 975, 1.12, 0))], dict(real=True, pews=True)),
+        ('L11-.15', [('L11-.15', (350, 1090, 1.50, 0)), ('L11.end', (350, 1075, 2.02, 2.5))], dict(far=8)),
+        ('L11.end+.3', [('L11.end+.3', (540, 830, 1.40, 0)), ('end', (540, 822, 1.46, 0))], dict(focus='gran', soft=5, card=True))],
+    trip=[('L1.end+.55', .24, 1.6), ('L5+.05', .56, 1.3), ('L9+.05', .80, 1.2), ('L9:just', .88, 1.0), ('L11-.2', 1., .01)],
+    room=[('L1.end+.55', dict(breath=.75), .8), ('L3', dict(breath=1.), .5), ('L11', dict(breath=.8, grow=.5, petals=1.), 1.)],
+    gran=[('L9.end+.28', 'shake', 2.75), ('L11.end+1.9', 'wink', .7)],
+    hold=[('L9.end+.12', 'L10-.05')],
+    act=[
+        ('0', 'red', dict(lid=.0, pupil=1., mood=.35, sweat=0., ly=-.05, low=.0)), ('0', 'blue', dict(lid=.0, pupil=.9, mood=.45, side=.15)),
+        ('0', 'priest', dict(turn=-.35, lx=-.35, ly=.1, mood=.55, lid=.34, tilt=-2, brow=.35)), ('L0:grandsons', 'priest', dict(turn=-.8, lx=-.8, tilt=-5, brow=.4)),
+        ('L0:grandsons+.1', 'red', dict(turn=.55, lx=.9, mood=-.1)), ('L0:grandsons+.2', 'blue', dict(turn=-.55, lx=-.9, mood=-.1)),
+        ('L1-.35', 'red', dict(turn=0, lx=0, ly=.25, dy=10, dx=22, mood=.1, brow=.45, lid=.06, sweat=.6)), ('L1-.2', 'blue', dict(turn=-.3, lx=-.6, mood=.35, brow=.3)),
+        ('L1.end+.02', 'red', dict(lx=.1, ly=-.1, mood=-.35, brow=.6, knit=.5, sweat=1.)), ('L1.end+.42', 'red', dict(turn=-.75, lx=-1., ly=.2, brow=.9, knit=.2, lid=0., pupil=.1, mood=-.1, cheek=.2)),
+        ('L2-.25', 'blue', dict(turn=-.7, lx=-1., cup=1., side=-.5, mood=-.2, knit=.5, dx=-16, tilt=-5, brow=.1, lid=.14)), ('L2-.2', 'red', dict(turn=-.7, lx=-1., pupil=.1)),
+        ('L3-.2', 'red', dict(turn=-.45, lx=-.95, ly=.15, side=.5, tilt=5, dx=14, brow=1., knit=.35, pupil=1.)), ('L3:breathing', 'red', dict(turn=.1, lx=.7, ly=.0, tilt=7)),
+        ('L4-.2', 'blue', dict(turn=.05, lx=-.9, mood=.8, side=-.3, knit=.9, brow=-.2, low=.22, lid=.2, tilt=0, dx=-6)), ('L4-.1', 'red', dict(turn=.25, lx=.8, mood=-.4, side=0, tilt=0, dx=0, cup=0)),
+        ('L4.end+.2', 'blue', dict(cup=0., low=0.)), ('L4.end+.25', 'red', dict(turn=0, lx=0, mood=.3, brow=.2, knit=0)),
+        ('L5+.12', 'red', dict(brow=1.2, lid=0., pupil=.0, ly=-.7, lx=.15, mood=-.2, dy=-14, knit=0, sweat=1.)), ('L5+.18', 'blue', dict(brow=1.2, lid=0., pupil=.0, ly=-.7, lx=-.1, mood=-.2, dy=-14, knit=0, side=0, turn=0, sweat=.8)),
+        ('L5.end+.45', 'red', dict(lx=.9, ly=0, dy=0)), ('L5.end+.45', 'blue', dict(lx=-.9, ly=0, dy=0)),
+        ('L6-.15', 'blue', dict(turn=-.65, lx=-.8, pupil=.3, knit=.5, brow=.7, mood=-.35, side=-.2)), ('L6', 'red', dict(turn=.6, lx=.8, knit=.4, brow=.8, mood=-.3)),
+        ('L7-.1', 'red', dict(ly=-.55, turn=.35, lx=.4, tilt=4, pupil=.7, low=.1)), ('L8-.2', 'blue', dict(turn=-.25, lx=-.2, ly=-.6, brow=1.1, knit=.6, pupil=.2, sweat=1., mood=-.55)), ('L8.end', 'blue', dict(lx=-.9, ly=0)),
+        ('L9', 'red', dict(turn=0, lx=0, ly=-.8, tilt=0, brow=.9, knit=.45, mood=.1, pupil=.9, low=0)), ('L9+.1', 'blue', dict(turn=0, lx=0, ly=-.8, tilt=0, brow=.9, knit=.45, mood=.1, pupil=.9)),
+        ('L9:just-.2', 'red', dict(mood=.6, knit=0, brow=.6)), ('L9:just-.1', 'blue', dict(mood=.6, knit=0, brow=.6)),
+        ('L10-.3', 'priest', dict(turn=-.6, lx=-.7, mood=.6, lid=.3, tilt=-7, brow=.5)), ('L10-.3', 'red', dict(ly=0, lx=0, mood=.55, brow=.3, pupil=1., dx=0)), ('L10-.3', 'blue', dict(ly=0, lx=0, mood=.75, brow=.3, pupil=1., low=.1)),
+        ('L10.end', 'blue', dict(turn=.5, lx=.9)), ('L11-.3', 'red', dict(turn=0, lx=0, ly=.05, brow=.5, knit=.8, mood=-.4, dx=0, side=0, lid=.02, pupil=.6)), ('L11-.1', 'blue', dict(turn=-.6, lx=-.9, mood=-.4)),
+        ('L11:what-.12', 'red', dict(plead=1., brow=1.3, pupil=.05, lid=0., knit=.9, tilt=-4, dy=-10))],
+    caption="my brother and i are tripping at grandma's funeral and nobody can know")
+
+
+def aloud(words, says='shake', does=None, react="She heard that.", more='Keep going.', act=('grow', 1.)):
+    """Day 2 and every day after: yesterday's top comment, read out at the microphone, then what grandma and the room do about it.
+    words: the comment as it finishes "Grandma was ..." (its own words, trimmed; no name, no @). says: what the portrait does (GRAN). act: the room."""
+    w = words.strip().rstrip('.!'); return dict(
+        song=SONG, swell=SWELL, hit='L1.end+.25', tail=3.1, hook='L1', hooks=('you said it.', 'he has to read it', 'out loud.'), end=('grandma was also', 'top comment gets read', 'out loud tomorrow'),
+        lines=[('inner', 'Just say what I say.', '[very close and calm, slow, friendly]', .45), ('red', 'Grandma was... %s.' % w, '[nervous, reading aloud at a microphone, then regretting it]', 3.0),
+               ('blue', react, '[whispering, frozen]', .35), ('inner', more, '[very close and calm, delighted]', .7), ('priest', 'Beautiful.', '[moved, kindly]', .5)],
+        shots=[('0', [('0', WIDE), ('L1-.1', IN)], dict(pews=True)), ('L1-.1', [('L1-.1', (400, 1090, 1.50, 0)), ('L1.end', (380, 1095, 1.76, -1.5))], dict(far=6)),
+               ('L1.end', [('L1.end', GRAN1), ('L2-.1', GRAN2)], dict(focus='gran', soft=6, dim=('L1.end-.1', 'L1.end+.2'))), ('L2-.1', [('L2-.1', PAIR), ('L3-.2', (560, 1110, 1.56, 1.5))], dict(far=5)),
+               ('L3-.2', [('L3-.2', (540, 930, 1.08, 0)), ('L4-.1', (540, 960, 1.24, 0))], dict(pews=True)), ('L4-.1', [('L4-.1', IN), ('L4.end+.3', (560, 975, 1.12, 0))], dict(real=True, pews=True)),
+               ('L4.end+.3', [('L4.end+.3', (540, 830, 1.40, 0)), ('end', (540, 822, 1.46, 0))], dict(focus='gran', soft=5, card=True))],
+        trip=[('0', .5, .01), ('L1.end+.2', .85, 1.2), ('L3', 1., 1.2)], room=[('0', dict(breath=.7), .1), ('L1.end+.4', dict([act]), 1.2)], gran=[('L1.end+.25', says, 2.6), ('L4.end+1.7', 'wink', .7)] + list(does or []), hold=[],
+        act=[('0', 'red', dict(lid=0., pupil=.8, mood=.2, ly=-.5, brow=.6, sweat=.8)), ('0', 'blue', dict(lid=0., pupil=.8, mood=.3, ly=-.5, brow=.6)), ('0', 'priest', dict(turn=-.6, lx=-.6, mood=.4, lid=.25)),
+             ('L1-.3', 'red', dict(ly=.4, dy=8, dx=22, knit=.4, mood=0.)), ('L1-.1', 'blue', dict(turn=-.5, lx=-.8, ly=0)), ('L1.end-.1', 'red', dict(brow=1.2, knit=.8, ly=0, mood=-.6, pupil=.1, dy=0)), ('L1.end', 'blue', dict(brow=1.2, pupil=.1, mood=-.4)),
+             ('L2-.2', 'blue', dict(cup=1., side=-.4, tilt=-5, dx=-14, knit=.6)), ('L2', 'red', dict(turn=.6, lx=.8)), ('L2.end+.2', 'blue', dict(cup=0., tilt=0, dx=0, side=0)), ('L3+.1', 'red', dict(turn=0, lx=0, ly=-.7, mood=-.2)), ('L3+.1', 'blue', dict(turn=0, lx=0, ly=-.7)),
+             ('L4-.3', 'red', dict(ly=0, mood=.6, knit=0, pupil=1.)), ('L4-.3', 'blue', dict(ly=0, mood=.7, knit=0, pupil=1.)), ('L4-.2', 'priest', dict(mood=.8, tilt=-7, lid=.4))],
+        caption='yesterday you finished the sentence. today he had to read it out loud')

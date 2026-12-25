@@ -29,6 +29,7 @@ Playbooks (step by step):
 - [[add-youtube-channel]]: a YouTube channel posting Shorts through the direct publisher
 - [[spotify-canvas]]: Spotify Canvas loops for the 15 tracks (the workflow, then the upload steps)
 - [[narration]]: the AI narration on what.if.town (voice, ducking, disclosure)
+- [[headvoice]]: "voice in our heads", psychedelic.station's comment-driven series: how it is built and how day 2 is made
 - [[voices]]: the ElevenLabs voices: who speaks on which page, what they cost, how to switch a page on
 - [[operator-checklist-2026-11-27]]: the hand steps left after the 2026-11-26 review (tokens, audio pages, link worker, Google)
 
