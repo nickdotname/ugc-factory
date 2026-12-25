@@ -1,0 +1,7 @@
+Time: 00:15.65 (Saving: 00:00.01)
+Time: 00:11.89 (Saving: 00:00.01)
+Time: 00:13.54 (Saving: 00:00.01)
+Time: 00:10.76 (Saving: 00:00.01)
+Time: 00:00.41 (Saving: 00:00.01)
+night80 drivein 540x960 3 lights 52 s
+exit 0 4 cpus
