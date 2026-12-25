@@ -7009,6 +7009,132 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_track_508587.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "track",
+   "seed": 508587,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "where the noon sun is straight overhead",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": -52.56,
+    "lap_frames": 320.43,
+    "seconds": 12.8
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s06_track_617104.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "track",
+   "seed": 617104,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "one day of the space station",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 24 Dec 2026, 12:50 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0"
+    },
+    "lon0": -50.58,
+    "lap_frames": 23.08,
+    "seconds": 14.1,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "iss",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_track_340612.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "track",
+   "seed": 340612,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 24 Dec 2026, 12:50 UTC",
+    "facts": {
+     "n": "39.1\u00b0",
+     "s": "39.2\u00b0",
+     "n2": "39.1\u00b0"
+    },
+    "lon0": 137.65,
+    "lap_frames": 316.74,
+    "seconds": 12.9
+   },
+   "knobs": {
+    "palette": "paper",
+    "ink": "rainbow",
+    "subject": "michibiki",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -7436,7 +7562,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "allowed": {
    "sides": 2,
    "track": null,
@@ -7452,7 +7578,7 @@
    "sides": 2,
    "track": null,
    "under": 4,
-   "drops": 0,
+   "drops": 5,
    "people": 9,
    "drain": 2,
    "fits": 4,
