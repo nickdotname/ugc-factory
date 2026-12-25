@@ -7298,6 +7298,66 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_fits_940958.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "fits",
+   "seed": 940958,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "t0": 90.2995,
+    "t1": 115.4119,
+    "host": "africa",
+    "pieces": [
+     "China",
+     "India",
+     "Argentina",
+     "Mexico",
+     "Peru",
+     "France",
+     "Spain",
+     "Japan",
+     "Germany",
+     "Italy",
+     "United Kingdom"
+    ],
+    "landings": [
+     99,
+     201,
+     309,
+     414,
+     520,
+     545,
+     571,
+     599,
+     624,
+     650,
+     676
+    ]
+   },
+   "knobs": {
+    "host": "africa",
+    "inks": "pop",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
