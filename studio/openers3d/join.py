@@ -4,10 +4,11 @@
     name = join.ask(seed)                        # the knob `opener`: none, or one of NAMES ('none' for everybody until nightly.yaml `dice:` says otherwise)
     join.put(out, song_dir, name, t0, first)     # out: the film's mp4, t0: where it starts in the song, first: when its first word is sung
 
-The film starts on its first sung word; whatever it had before that is cut. The opener's clip is in clips/<name>/ (drawn once by set3d.py; no
+The film starts on the word at `first`; whatever it had before that is cut. The opener's clip is in clips/<name>/ (drawn once by set3d.py; no
 opener depends on a song), and carries where the film shows: `m` (a screen or a skin), the screen's corners in every frame, what flies on after
-the switch (`d`, with alpha). Three ways in: a screen that comes to fill the picture (phone, dominoes), a skin that tears (balloon), a splash (glass)."""
-import json, math, os, random, subprocess, sys, tempfile
+the switch (`d`, with alpha). What the film had before that word runs on the screen, or inside the rubber, up to the switch. Three ways in: a screen that
+comes to fill the picture (phone, dominoes), a skin that tears (balloon), a splash (glass)."""
+import json, math, os, random, subprocess, sys, tempfile, time
 import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 import knobs as K
@@ -19,7 +20,16 @@ LIN = (np.arange(256, dtype=np.float32) / 255) ** 2.2
 
 def ask(seed):
     """The knob. Its own dice, so a film's other choices do not change with it. Weight 0 on every opener here: paused."""
-    return K.pick('opener', ('none',) + NAMES, random.Random(int(seed) * 31 + 5), weights=[1] + [0] * len(NAMES))
+    name = K.pick('opener', ('none',) + NAMES, random.Random(int(seed) * 31 + 5), weights=[1] + [0] * len(NAMES))
+    return name if name == 'none' or ready(name) else drop('the clip of %s is missing or not whole' % name)
+
+
+def ready(name):
+    """Its clip is here and whole (counted, not decoded): a film never waits for an opener or fails over one."""
+    try:
+        i = info(name); d = os.path.join(CLIPS, name); need = dict(a=i['pre'] + i['tail']); need.update(dict(d=i['debris']) if i['debris'] else {}, **({} if WAY[name] == 'splash' else dict(m=i['pre'])))
+        return all(int(cv2.VideoCapture(os.path.join(d, f + '.mp4')).get(cv2.CAP_PROP_FRAME_COUNT)) >= n for f, n in need.items()) and (WAY[name] != 'screen' or len(i['quads']) >= i['pre'])
+    except (OSError, ValueError, KeyError): return False
 
 
 def drop(why):
@@ -95,8 +105,9 @@ class Clip:
 
 
 class Word:
-    """The first words sung, in broken glass: the pieces come up from the smash, lock as the word, hold while it is sung and drop."""
-    def __init__(s, rows, font, y, hit, hold, seed=3):
+    """The first words sung, in broken glass: the pieces come up from the smash, lock as the word, hold while it is sung and drop.
+    hold: how long it stands, out: how long it takes to be gone after that. Nothing of it is left at hold + out, when the next words are up."""
+    def __init__(s, rows, font, y, hit, hold, out=.30, seed=3):
         from PIL import Image, ImageDraw, ImageFont
         lay = Image.new('L', (W, H)); d = ImageDraw.Draw(lay); sizes = []
         for r in rows:
@@ -105,7 +116,7 @@ class Word:
         for r, z in zip(rows, sizes): d.text((W / 2, yy + z * .51), r, font=ImageFont.truetype(font, z), fill=255, anchor='mm'); yy += z * 1.02
         m = np.asarray(lay); q = np.random.default_rng(seed); ys, xs = np.nonzero(m > 128); pick = q.choice(len(ys), 46, replace=False); P = np.stack([xs[pick], ys[pick]], 1).astype(np.float32); gy, gx = np.mgrid[0:H, 0:W].astype(np.float32); D = np.full((H, W), 1e9, np.float32); L = np.zeros((H, W), np.int32)
         for k, (px, py) in enumerate(P): e = (gx - px) ** 2 + (gy - py) ** 2; n = e < D; D[n] = e[n]; L[n] = k
-        s.p = []; s.hold = hold; s.hit = np.float32([hit[0] * W, hit[1] * H])
+        s.p = []; s.hold, s.out = hold, max(.07, out); s.hit = np.float32([hit[0] * W, hit[1] * H])
         for k in range(len(P)):
             a = ((L == k) & (m > 128)).astype(np.uint8)
             if a.sum() < 60: continue
@@ -115,19 +126,20 @@ class Word:
 
     def draw(s, img, t):
         """t: seconds since the switch."""
-        if t > s.hold + .3: return img
+        if t >= s.hold + s.out: return img
+        fast = .30 / s.out; left = 1 - ease((t - s.hold - .1 * s.out) / (.85 * s.out))      # a short gap before the next words: the same fall, quicker
         o = img.astype(np.float32); sh = np.zeros((H, W), np.float32); todo = []
         for p in s.p:
             u = min(1, max(0, (t + .034 - p['lag']) / .12)); u = 1 - (1 - u) ** 2.4; x0, y0, x1, y1 = p['box']; c = p['c']
-            pos = s.hit + (c - s.hit) * u; ang, k = p['spin'] * (1 - u), (1 - u) * p['far'] + 1.0; v = t - s.hold - p['fall'][3]
+            pos = s.hit + (c - s.hit) * u; ang, k = p['spin'] * (1 - u), (1 - u) * p['far'] + 1.0; v = (t - s.hold) * fast - p['fall'][3]
             if v > 0: pos = pos + np.float32([p['fall'][0] * v, p['fall'][1] * v * 4 + 5200 * v * v]); ang += p['fall'][2] * v * 3
             M = cv2.getRotationMatrix2D((float((x1 - x0) / 2), float((y1 - y0) / 2)), ang, k); hw = int((x1 - x0 + y1 - y0) * k * .75) + 4; M[:, 2] += (hw - (x1 - x0) / 2, hw - (y1 - y0) / 2); cx, cy = int(round(pos[0])), int(round(pos[1])); X0, Y0, X1, Y1 = max(0, cx - hw), max(0, cy - hw), min(W, cx + hw), min(H, cy + hw)
             if X1 <= X0 or Y1 <= Y0: continue
             cut = (slice(Y0 - cy + hw, Y1 - cy + hw), slice(X0 - cx + hw, X1 - cx + hw)); w = {n: cv2.warpAffine(p[n].astype(np.float32), M, (2 * hw, 2 * hw), flags=cv2.INTER_LINEAR)[cut] for n in ('a', 'nx', 'ny', 'shine', 'dark', 'streak')}; todo.append(((X0, Y0, X1, Y1), w)); np.maximum(sh[Y0:Y1, X0:X1], w['a'], out=sh[Y0:Y1, X0:X1])
-        halo = cv2.GaussianBlur(cv2.dilate(sh, np.ones((17, 17), np.uint8)), (0, 0), 9); halo = np.roll(halo, 7, 0) * (1 - ease((t - s.hold - .04) / .26)); o *= 1 - .62 * halo[..., None]; src = img; gone = 1 - ease((t - s.hold - .04) / .26)      # the next words are up by then: the pieces thin out as they drop
+        halo = cv2.GaussianBlur(cv2.dilate(sh, np.ones((17, 17), np.uint8)), (0, 0), 9); halo = np.roll(halo, 7, 0) * left; o *= 1 - .62 * halo[..., None]; src = img
         for (X0, Y0, X1, Y1), w in todo:
             gy, gx = np.mgrid[Y0:Y1, X0:X1].astype(np.float32); r = cv2.remap(src, np.clip(gx + w['nx'] * 60, 0, W - 1), np.clip(gy + w['ny'] * 60, 0, H - 1), cv2.INTER_LINEAR).astype(np.float32)
-            g = r * .34 + np.float32([252, 250, 240]) * .60 + 120 * w['shine'][..., None] - np.float32([70, 90, 130]) * w['dark'][..., None] * 1.5 + 34 * w['streak'][..., None]; a = w['a'][..., None] * gone; o[Y0:Y1, X0:X1] = o[Y0:Y1, X0:X1] * (1 - a) + g * a
+            g = r * .34 + np.float32([252, 250, 240]) * .60 + 120 * w['shine'][..., None] - np.float32([70, 90, 130]) * w['dark'][..., None] * 1.5 + 34 * w['streak'][..., None]; a = w['a'][..., None] * left; o[Y0:Y1, X0:X1] = o[Y0:Y1, X0:X1] * (1 - a) + g * a
         return np.clip(o, 0, 255).astype(np.uint8)
 
 
@@ -186,21 +198,32 @@ def note(out, **plan):
     with open(meta, 'w') as fh: json.dump(r, fh, ensure_ascii=False)
 
 
-def put(out, song_dir, name, t0, first, word=None, tail_fade=.03, stills=None):
+def put(out, song_dir, name, t0, first, **how):
+    """`_put`, and whatever goes wrong in it leaves the film as it was, plain and recorded as plain: a hand-made film is not lost over its opener."""
+    try: return _put(out, song_dir, name, t0, first, **how)
+    except (Exception, SystemExit) as e:
+        if how.get('stills') is not None: raise
+        drop('%s: %s' % (type(e).__name__, e)); note(out, opener=None); half = out[:-4] + '.open.mp4'
+        if os.path.exists(half): os.remove(half)
+        return False
+
+
+def _put(out, song_dir, name, t0, first, word=None, tail_fade=.03, stills=None):
     """The opener in front of the film `out` (written over), and the record beside it brought up to date. `word`: a Word for the splash.
     stills: frame numbers -> returns the pictures and writes nothing."""
     if name == 'none': return False
-    from openers3d import sound as S
+    from openers3d import sound as S; began = time.time()
     c = Clip(name); cap = cv2.VideoCapture(out); total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); first = onset(song_dir, first); f0 = max(0, int(round((first - t0) * FPS))); sw = t0 + f0 / FPS; n = c.pre + total - f0
     if n / FPS >= LONGEST: drop('%.1f s with it' % (n / FPS)); note(out, opener=None); return False
-    src = film_frames(out, max(0, f0 - 1)); held = next(src); tmp = tempfile.mkdtemp(prefix='opener-'); wav, new = os.path.join(tmp, 's.wav'), out[:-4] + '.open.mp4'; got = {}
+    lead = min(c.pre, f0); src = film_frames(out, f0 - lead); held = next(src);      # what comes before the line runs on the phone, or inside the balloon, up to the switch
+    tmp = tempfile.mkdtemp(prefix='opener-'); wav, new = os.path.join(tmp, 's.wav'), out[:-4] + '.open.mp4'; got = {}
     if stills is None:
         from scipy.io import wavfile                             # not `wave`: a renderer's folder on the path has one of its own
         y = S.mix(name, song(song_dir, sw - c.pre / FPS, sw + (total - f0) / FPS), c.pre / FPS, tail_fade)
         wavfile.write(wav, S.SR, (np.clip(y, -1, 1) * 32767).astype('<i2'))
         env = lambda k, d: (_Q.get(k) if _Q else os.environ.get(k)) or d; enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', wav, '-c:v', 'libx264', '-crf', env('CQ_CRF', '18'), '-preset', os.environ.get('CQ_PRESET', 'medium'), '-maxrate', env('CQ_MAXRATE', '16M'), '-bufsize', env('CQ_BUFSIZE', '32M'), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', new], stdin=subprocess.PIPE)
     for k in range(n):
-        if k > c.pre or (k == c.pre and f0 > 0):                       # until then the film stands on the frame before its first word
+        if k > c.pre - lead:                                           # until then the film stands on its first frame
             f = next(src, None)
             if f is not None: held = f
         if stills is not None and k not in stills: 
@@ -214,4 +237,4 @@ def put(out, song_dir, name, t0, first, word=None, tail_fade=.03, stills=None):
     if enc.wait(): sys.exit('opener: encode failed')
     os.replace(new, out); os.remove(wav); os.rmdir(tmp)
     note(out, t0=round(sw - c.pre / FPS, 3), t1=round(sw + (total - f0) / FPS, 3), opener=dict(name=name, secs=round(c.pre / FPS, 3), switch=round(sw, 3)))
-    print('opener %s: %.2f s, the switch at %.2f in the song, %.1f s in all' % (name, c.pre / FPS, sw, n / FPS), flush=True); return True
+    print('opener %s: %.2f s, the switch at %.2f in the song, %.1f s in all; put in front in %d s' % (name, c.pre / FPS, sw, n / FPS, time.time() - began), flush=True); return True

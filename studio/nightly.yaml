@@ -126,9 +126,10 @@ targets:
     # breakdown and sides on the two band pages (n=4): 33-48% skipped, 7-10 s, one of them 1,197 views. keep_stock fills a short day.
     per_night: 0   # 2026-12-18 Muse audit (Dylan: "go for it"): one post a day, the dance cutout (21 shares; people send performances, not interfaces)
     keep_stock: true
-    # opener (2026-12-24, studio/openers3d): a cold open in front. Paused until Dylan has seen the samples. His yes: {none: 4, glass: 1, phone: 1,
-    # balloon: 1, dominoes: 1}, so half get one and half do not and learn.py can compare their skip rates.
-    dice: {opener: {none: 1, glass: 0, phone: 0, balloon: 0, dominoes: 0}}
+    # opener (2026-12-24, studio/openers3d): a cold open in front. Paused until Dylan has seen the samples. THIS ONE LINE is the switch for all the
+    # lyric films (cutout, gags twice, lyricmat). His yes: {none: 3, glass: 1, phone: 1, balloon: 1, dominoes: 0}, so half get one and half do
+    # not and learn.py can compare their skip rates. dominoes stays 0: the weakest, its film is seen too early and nothing is at stake.
+    dice: &cold_open {opener: {none: 1, glass: 0, phone: 0, balloon: 0, dominoes: 0}}
     join: 20
   - campaign: cq_band       # close__quarters: the band's own posted music video, a stretch of it upright with the words (studio/mv_video.py), as trial reels
     style: mv
@@ -154,8 +155,8 @@ targets:
     style: gags               # phrase. Each verse posts once. 0 on this page since 2026-12-23 (Dylan: "I kinda would rather them be up on an
     per_night: 0              # account (not trial reels) but not close quarters"): the films wait for their own page (studio/gags.json)
     trial: true
-    # opener: paused, see the cutout target
-    dice: {opener: {none: 1, glass: 0, phone: 0, balloon: 0, dominoes: 0}}
+    # opener: paused, the switch is on the cutout target
+    dice: *cold_open
     join: 20
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/clones_video.py): the band's dance footage on the breakdown's structure:
     style: clones             # one of them per part of the song, shadows until their part is heard, a crowd of them when it is all back.
@@ -558,8 +559,8 @@ targets:
     style: gags               # one hand-made material each (studio/gags.json: oil paint, stained glass, woodblock, a Greek vase, banknote, neon...). One a
     per_night: 1              # day, each posts once, always a regular post ("not trial reels")
     trial_share: 0
-    # opener: paused, see the cutout target
-    dice: {opener: {none: 1, glass: 0, phone: 0, balloon: 0, dominoes: 0}}
+    # opener: paused, the switch is on the cutout target
+    dice: *cold_open
     join: 20
   - campaign: psy_station     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
     style: lyricmat           # dry. Made only when no hand-made film is left (stands_in_for) and posted in its slot (selection.stand_in in
@@ -567,8 +568,8 @@ targets:
     stands_in_for: gags
     per_night: 1
     trial_share: 0
-    # opener: paused, see the cutout target
-    dice: {opener: {none: 1, glass: 0, phone: 0, balloon: 0, dominoes: 0}}
+    # opener: paused, the switch is on the cutout target
+    dice: *cold_open
     join: 20
   - campaign: museum_zoom     # studio/madeof_video.py (2026-12-24): what a famous picture is made of, one colour a bar into its own jar, whole again on the drop
     style: madeof

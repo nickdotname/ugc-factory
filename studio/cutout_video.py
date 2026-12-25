@@ -391,7 +391,8 @@ class Video:
                                               people=sorted({s['who'] for s in self.plan}), **LV.footage_record()), **LV.used_record()), open(out[:-4] + '.json', 'w'))
         if self.opener != 'none':
             g = self.glass; rows = [' '.join(w for w, _ in g[2])] if g else []; rows = COLD.two_rows(rows[0]) if rows else rows
-            word = COLD.Word(rows, ANTON, H * (WORD_Y - .04), COLD.info('glass')['hit'], max(.42, g[1] - self.T0 - .14)) if g else None
+            gap = g[1] - self.T0 - .01 if g else 0; hold = max(.3, gap - .16)      # whole while it is sung, gone when the next words come up
+            word = COLD.Word(rows, ANTON, H * (WORD_Y - .04), COLD.info('glass')['hit'], hold, gap - hold) if g else None
             COLD.put(out, LV.SONG_DIR, self.opener, self.T0, self.T0, word=word, tail_fade=.5)
         print('done', out, K.record()['knobs'])
 

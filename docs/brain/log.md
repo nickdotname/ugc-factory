@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: **cold openers finished for `gags`** (still paused): a hook line and the opener that suits it on all eleven live verses, the film plays on the phone or in the balloon up to the switch, glass words are gone before the next ones, a missing clip or hook means a plain film, one line in nightly.yaml switches it on, dominoes at 0. [[styles]]
 - 2026-12-24: **cold openers** for the lyric films, **paused** until Dylan has seen the samples (knob `opener` on cutout, gags, lyricmat; `studio/openers3d/`): a cat and a glass, a phone on a cab's roof, a balloon and a cactus, dominoes, each turning into the film on its first sung word, the song muffled until then; [[styles]].
 - 2026-12-24 (23:06, Dylan said yes): **the five notes pages rewritten**: every old line (580 jokes with a twist) moved to `studio/notes/retired.txt`; 190 new ones about the reader's own life, typed like a text; one gradient per page; a throwaway caption per line (`studio/notes/captions.json`); the older stock is retired by `require: [tone]`. Why: [[reviews/2026-12-24-notes-voice]].
 - 2026-12-24 (22:50, Dylan): maths on @how.does.that must be far better than the 2D cards ("like the more recent content or the 3D content ... even better"): the flat `math` stays off, tomorrow's flat Ulam post is cancelled, new maths explainers are built in 3D like tears/mites.
