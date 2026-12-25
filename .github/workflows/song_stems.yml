@@ -1,0 +1,45 @@
+# Full-quality stems of the released songs (studio/stem_split.py), kept in the release `song-stems`: <slug>_<stem>.flac, <slug>_ogg.tar
+# (the same as small oggs) and <slug>_score.json. Runs by hand or on a push to stems-try; a song already there is skipped.
+name: song-stems
+on:
+  workflow_dispatch:
+    inputs:
+      songs: {description: 'JSON list of slugs', default: '["talk"]'}
+      again: {description: 'split again even if there', type: boolean, default: false}
+  push:
+    branches: [stems-try]
+permissions:
+  contents: write
+concurrency: {group: song-stems, cancel-in-progress: false}
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        slug: ${{ fromJson(inputs.songs || '["talk","full-ride","subway-maintenance","fixation","wont-be-the-same-again","evil-close-quarters","hair-of-the-dog","suspended","notta-problem","myth-of-sisyphus","silver-and-gold","epilogue-dismissal","passage-waiting","recess-rewind","prologue"]') }}
+    env: {GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}', SLUG: '${{ matrix.slug }}', AGAIN: '${{ inputs.again }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio, fetch-depth: 1}
+      - id: have
+        run: |
+          n=$(gh release view song-stems --json assets -q '.assets[].name' 2>/dev/null | grep -c "^${SLUG}_score.json$" || true)
+          [ "$n" = 1 ] && [ "$AGAIN" != true ] && echo skip=1 >> "$GITHUB_OUTPUT" || true
+      - if: steps.have.outputs.skip != '1'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - if: steps.have.outputs.skip != '1'
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android || true
+          which ffmpeg || (sudo timeout 90 apt-get update -qq && sudo timeout 180 apt-get install -y -qq ffmpeg) >/dev/null
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "audio-separator[cpu]==0.49.2" soundfile librosa scipy
+          python -u studio/stem_split.py "$SLUG" out 2>&1 | tr '\r' '\n' | grep -v "it/s\|s/it"
+          test -s out/score.json
+          mkdir up; for f in out/*.flac out/score.json; do mv "$f" "up/${SLUG}_$(basename "$f")"; done
+          tar -C out -cf "up/${SLUG}_ogg.tar" .
+          gh release view song-stems >/dev/null 2>&1 || gh release create song-stems --title "Song stems" --notes "Full-quality stems of the released EDUCATION songs. Made by studio/stem_split.py; scores in docs/brain/songs-truth.md" --latest=false || true
+          for i in 1 2 3; do gh release upload song-stems up/* --clobber && break; sleep 20; done
