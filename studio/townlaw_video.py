@@ -81,6 +81,7 @@ def build(story, tmp, speak, per):
         if 'card' in x: cards.append(dict(t0=round(t, 3), t1=end, lines=x['card']))
         sounds += [(s[0], round(max(0, at(s[1])), 3)) + tuple(s[2:]) for s in x.get('sfx') or []]
         if x.get('hush'): hush.append((t - .05, end))
+        if 'dip' in x: hush.append((t + x['dip'][0], t + x['dip'][1]))      # the song held down for a moment before something lands
         t = end
     shots[0]['t0'] = 0.0
     for s in shots:
