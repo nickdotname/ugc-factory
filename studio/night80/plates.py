@@ -27,7 +27,7 @@ def names(d): return sorted({os.path.splitext(os.path.basename(p))[0] for p in g
 def small(d, out, w=540):
     os.makedirs(out, exist_ok=True); shutil.copy(os.path.join(d, 'plan.json'), out)
     for n in names(d):
-        im = cv2.imread(os.path.join(d, n + '.png'), cv2.IMREAD_UNCHANGED); im = cv2.resize(im, (w, w * 16 // 9), interpolation=cv2.INTER_AREA); cv2.imwrite(os.path.join(out, n + '.webp'), (im / 257.0 + .5).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 92])
+        im = cv2.imread(os.path.join(d, n + '.png'), cv2.IMREAD_UNCHANGED); im = cv2.resize(im, (w, w * 16 // 9), interpolation=cv2.INTER_AREA); cv2.imwrite(os.path.join(out, n + '.png'), im) if n == 'depth' else cv2.imwrite(os.path.join(out, n + '.webp'), (im / 257.0 + .5).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 92])
 
 
 if __name__ == '__main__': {'pack': pack, 'small': small}[sys.argv[1]](*sys.argv[2:])

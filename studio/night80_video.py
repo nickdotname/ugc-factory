@@ -24,6 +24,8 @@ W, H, FPS = 1080, 1920, 30
 PW, PH, SPP = 1134, 2016, 48                    # a plate is 5% larger than the screen: the camera drifts inside it
 WALK = ['video', 'laundry', 'stairs', 'drivein', 'motel', 'bus']           # the way home; then the city, then their window
 WEATHER = ['rain', 'mist', 'snow', 'clear']
+EDITIONS = {'a': 3, 'b': 11, 'c': 29}              # three builds of every place: other skylines, other windows lit. Shared by every film, so the plates are made once
+BEST = {'wont-be-the-same-again': (12.21, 32.78)}   # its own long intro: warm chords, no voice, and drums and bass coming in 13.7 s later
 STEP = 1.37                                       # metres a stride (two steps) covers, at the figure's leg swing
 COOL, HOT = np.array([1, .37, .09], np.float32), np.array([1, .62, .32], np.float32)
 
@@ -34,11 +36,11 @@ def smooth(x): x = min(1.0, max(0.0, x)); return x * x * (3 - 2 * x)
 def plan(song, t0, t1, drums, bass, places):
     """Which place from which beat to which. Starts on a bar; the lift is the bar, past the middle, where drums and bass
     rise most over the two bars before it; the city gets two bars (one when the bars are long), the flats the rest."""
-    spb = 60 / song['tempo']; b0 = int(round(audio.beat_of_time(song, t0) / 4)) * 4; bars = max(6, int((t1 - t0) / (4 * spb) + .05)); long = 4 * spb > 2.4
+    spb = 60 / song['tempo']; b0 = max(0, int(round(audio.beat_of_time(song, t0) / 4)) * 4); snap = 2 if spb < .45 else 1; bars = max(6, int((t1 - t0) / (4 * spb) + .05)); long = 4 * spb > 2.4
     lev = [float(np.mean(drums[int(k * 4 * spb * FPS):int((k + 1) * 4 * spb * FPS)] ** 2) + np.mean(bass[int(k * 4 * spb * FPS):int((k + 1) * 4 * spb * FPS)] ** 2)) for k in range(bars)]
     tail = 2 if long else 4; lo, hi = max(2, int(bars * .5)), bars - (2 if long else 3)
     lift = max(range(lo, max(lo + 1, hi)), key=lambda k: math.log((np.mean(lev[k:k + 2]) + 1e-4) / (np.mean(lev[max(0, k - 2):k]) + 1e-4)) - .25 * abs(k - (bars - tail)))
-    n = min(len(places), max(4, int(lift * 4 * spb / 2.1))); beats = lift * 4; cuts = [round(beats * k / n / 2) * 2 for k in range(n + 1)]
+    n = min(len(places), max(3, int(lift * 4 * spb / 2.1))); beats = lift * 4; cuts = [round(beats * k / n / snap) * snap for k in range(n + 1)]
     out = [(places[k], b0 + cuts[k], b0 + cuts[k + 1]) for k in range(n)]; c = min(2, max(1, (bars - lift) // 2)) if not long else 1
     return out + [('city', b0 + beats, b0 + beats + 4 * c), ('home', b0 + beats + 4 * c, b0 + bars * 4)]
 
@@ -65,7 +67,7 @@ class Place:
 
 class Video:
     def __init__(self, song_dir, seed, t0, t1, small=False):
-        self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed; r = random.Random(seed)
+        self.slug = os.path.basename(os.path.normpath(song_dir)); self.seed = seed; r = random.Random(seed); t0, t1 = BEST.get(self.slug, (t0, t1)); home = os.path.expanduser('~/.cache/night80'); self.edition = K.pick('edition', [e for e in EDITIONS if os.path.isdir(os.path.join(home, e))] or ['a'], r)
         song = json.load(open(os.path.join(song_dir, 'song.json'))); pre = audio.load(self.slug, t0, t1)
         self.weather = K.pick('weather', WEATHER, r, [4, 2, 2, 2]); first = K.pick('first', WALK, r, [4, 2, 1, 2, 2, 1]); rest = [p for p in WALK if p != first]
         self.shots = plan(song, t0, t1, pre['drums'], pre['bass'], [first] + rest)
@@ -101,9 +103,12 @@ class Video:
 
     # ---- places
     def folder(self, name):
-        root = os.environ.get('CQ_NIGHT80_PLATES') or os.path.join('/tmp', 'night80-%d' % os.getpid()); d = os.path.join(root, name)
+        """The plates of a place: from CQ_NIGHT80_PLATES, else from the cache, else rendered now (about a quarter of an
+        hour a place on four cores). On a runner they come from night80_plates.yml; a night without them makes no film."""
+        root = os.environ.get('CQ_NIGHT80_PLATES') or os.path.join(os.path.expanduser('~/.cache/night80'), self.edition); d = os.path.join(root, name)
         if not os.path.exists(os.path.join(d, 'plan.json')):
-            t = time.time(); w, h = self.size; r = subprocess.run([sys.executable, os.path.join(HERE, 'night80', 'render.py'), name, str(self.seed % 9973), d, str(w), str(h), str(SPP if w > 600 else 32)], capture_output=True, text=True)
+            if os.environ.get('GITHUB_ACTIONS') and not os.environ.get('CQ_NIGHT80_BUILD'): print('no plates for %s/%s: run night80_plates.yml' % (self.edition, name)); sys.exit(3)
+            t = time.time(); w, h = self.size; r = subprocess.run([sys.executable, os.path.join(HERE, 'night80', 'render.py'), name, str(EDITIONS[self.edition]), d, str(w), str(h), str(SPP if w > 600 else 32)], capture_output=True, text=True)
             if r.returncode or not os.path.exists(os.path.join(d, 'plan.json')): sys.exit('%s did not render: %s' % (name, (r.stderr or r.stdout)[-600:]))
             plates.pack(d); self.made += time.time() - t; print('built %s in %.0f s' % (name, time.time() - t), flush=True)
         return d
@@ -134,7 +139,7 @@ class Video:
             elif g == 'vacancy': v = .35 + .75 * (math.sin(math.pi * bt) > -.2) * (.8 + .2 * note)
             elif g == 'avenue': v = smooth(self.lift(i, a, b) * 1.4 - .3) * (1 + .5 * drum)
             L[g] = v
-        if name == 'city': far = self.lift(i, a, b); gain = .95 + .45 * drum * smooth((i - a) / max(1, b - a) * 2 - .8)
+        if name == 'city': far = self.lift(i, a, b); gain = 1.7 + .9 * drum * smooth((i - a) / max(1, b - a) * 2 - .8)
         return L, far, gain
 
     def lift(self, i, a, b):
@@ -162,6 +167,7 @@ class Video:
         else: k = np.clip((far - p.order) * 26 + .5, 0, 1) * gain if far < 1 else np.float32(gain)
         warm += p.win * (k[..., None] if np.ndim(k) else k)
         s += warm; glow = cv2.GaussianBlur(cv2.resize(warm, (w // 8, h // 8), interpolation=cv2.INTER_AREA), (0, 0), 5)
+        if name == 'city': self.dawn(p, s, far, L.get('avenue', 0))
         if name == 'laundry': self.tumble(p, s, i)
         if name == 'motel': self.pool(p, s, i)
         if p.mover is not None: self.bus(p, s, i, a, b, glow)
@@ -185,6 +191,12 @@ class Video:
         y = int(np.argmax(p.ground.max(1) > .5)); xs, vs = [], []
         for x, (x2, q) in sorted(col.items()): xs.append((x + x2) / 2 * p.w); vs.append(.95 * float(np.mean(q)) ** .7)
         m[y:] = np.interp(np.arange(p.w), xs, vs, left=vs[0], right=vs[-1]).astype(np.float32); return m
+
+    def dawn(self, p, s, far, ave):
+        """What all those windows do to the haze over them: a low amber glow that comes up with the lift."""
+        if not hasattr(p, 'haze'):
+            v, u = np.mgrid[0:p.h, 0:p.w].astype(np.float32); hz = p.plan['horizon'] * p.h; e = np.exp(-((v - hz + .02 * p.h) / (.10 * p.h)) ** 2) * np.exp(-((u / p.w - .5) / .42) ** 2); p.haze = cv2.GaussianBlur(e * (1 - np.exp(-np.maximum(p.depth - 250, 0) / 900)), (0, 0), 1.2)[..., None] * np.array([.050, .019, .006], np.float32)
+        if far > .05: s += p.haze * float(smooth(far) * (.8 + .25 * min(1.5, ave)))
 
     def tumble(self, p, s, i):
         """The wash going round behind the lit doors."""
@@ -211,7 +223,7 @@ class Video:
         if x0 < 0 or x1 > p.w or y0 < 0 or y1 >= p.h: return
         S = 4; m = np.zeros(((y1 - y0) * S, (x1 - x0) * S), np.uint8)
         for q in polys: cv2.fillPoly(m, [np.array([[((fx + face * a * k) - x0) * S * 16, ((fy - c * k) - y0) * S * 16] for a, c in q], np.int32)], 255, cv2.LINE_AA, 4)
-        m = cv2.resize(m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; vis = np.clip((p.depth[y0:y1, x0:x1] - dist) * 2 + 1.2, 0, 1)
+        m = cv2.resize(m, (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA).astype(np.float32) / 255; vis = np.clip((p.depth[y0:y1, x0:x1] - dist) * 2 + 1.2, 0, 1) if p.name != 'stairs' else 1.0          # nothing stands in front of the stair, and its steps are too fine for the test
         if part == 'double':                                                    # the double: longer, softer, broken by the ripples
             hh = min(p.h - y1 + 6, int((y1 - y0) * 1.25)); f = cv2.resize(m[::-1], (x1 - x0, int((y1 - y0) * 1.25)))[:hh]; f = cv2.GaussianBlur(f, (0, 0), max(.8, .018 * k)); ya = int(fy) - int(.045 * k); g = p.ground[ya:ya + hh, x0:x1]; f = f[:g.shape[0]] * g * np.linspace(.80, .25, g.shape[0], dtype=np.float32)[:, None]; s[ya:ya + g.shape[0], x0:x1] *= (1 - f)[..., None]; return
         m = m * vis; lx, ly = light or (0, -1); e = max(1.0, .016 * k); sh = cv2.warpAffine(m, np.float32([[1, 0, -lx * e], [0, 1, -ly * e]]), (m.shape[1], m.shape[0])); rim = np.clip(m - sh, 0, 1); lum = glow[min(glow.shape[0] - 1, int((fy - .55 * k) / 8)), min(glow.shape[1] - 1, max(0, int(fx / 8)))]
@@ -229,9 +241,8 @@ class Video:
 
     @staticmethod
     def tread(y):
-        z = .15
-        if y > 2: z += .17 * min(14, math.floor((y - 2) / .31) + 1)
-        return z
+        """How high the stair is at y: fourteen steps, a landing, fourteen more."""
+        f, r = divmod(max(0.0, y - 2), 14 * .31 + 1.6); return .15 + .17 * (14 * f + (min(14, math.floor(r / .31) + 1) if y > 2 else 0))
 
     def arrive(self, p, s, i, a, b, glow, figure, part):
         """They cross to the front door on the pavement; near the end somebody stands at the last lit window."""
@@ -287,6 +298,14 @@ class Video:
             r = np.random.default_rng(self.seed + 9); self._cl = sum(cv2.resize(r.random((4 * 2 ** k, 8 * 2 ** k)).astype(np.float32), (540, 270), interpolation=cv2.INTER_CUBIC) / 2 ** k for k in range(4)); self._cl = (self._cl - self._cl.min()) / np.ptp(self._cl)
         o = int(i * .5) % 270; return self._cl[40:200, o:o + 270] * np.linspace(.2, 1, 160, dtype=np.float32)[:, None]
 
+    def sound(self, out):
+        """The stretch as it is on the record, brought to -13 LUFS under a -1 dB ceiling; no fades, so it runs into itself."""
+        src = ['-ss', '%.4f' % self.t0, '-t', '%.4f' % (self.n / FPS), '-i', os.path.join(audio.SONGS, self.slug, 'master.ogg')]
+        def loud(f): r = subprocess.run(['ffmpeg', '-hide_banner', *f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; return float(r[r.rindex('I:') + 2:].split()[0])
+        g = -13.0 - loud(src)
+        for _ in range(2):                                               # the ceiling takes a little back: once more with what it took
+            subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *src, '-af', 'volume=%.2fdB,alimiter=limit=0.86:level=false:attack=2:release=60,afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.02' % (g, self.n / FPS - .02), '-c:a', 'aac', '-b:a', '224k', '-ar', '44100', out], check=True); g += -13.0 - loud(['-i', out])
+
     def render(self, out):
         if '--frames' in sys.argv:
             fs = [min(int(x) % self.n, self.n - 1) for x in sys.argv[sys.argv.index('--frames') + 1].split(',')]; ims = [Image.fromarray(self.frame(f)).resize((540, 960), Image.LANCZOS) for f in fs]
@@ -297,7 +316,7 @@ class Video:
         p = subprocess.Popen(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', os.environ.get('CQ_PRESET', 'medium'), '-crf', os.environ.get('CQ_CRF', '18'),
                               '-maxrate', os.environ.get('CQ_MAXRATE', '14M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '28M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
         for i in range(self.n): p.stdin.write(self.frame(i).tobytes())
-        p.stdin.close(); p.wait(); aud = out[:-4] + '.m4a'; audio.audio_clip(self.slug, self.t0, self.t1, aud)
+        p.stdin.close(); p.wait(); aud = out[:-4] + '.m4a'; self.sound(aud)
         r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out]); os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         rec = K.record(); rec['pictures'] = 'modelled and rendered in Blender from primitives (studio/night80/)'; rec['plan'] = dict(shots=self.fr, window=[self.t0, self.t1], weather=self.weather)

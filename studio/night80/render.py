@@ -16,7 +16,7 @@ from kit import *
 def settle(S, w, h, spp):
     s = S.s; s.render.engine = 'CYCLES'; s.cycles.device = 'CPU'; s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100
     s.cycles.use_adaptive_sampling = True; s.cycles.adaptive_threshold = .04; s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'
-    s.cycles.max_bounces = 5; s.cycles.diffuse_bounces = 3; s.cycles.glossy_bounces = 3; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
+    s.cycles.max_bounces = 5; s.cycles.diffuse_bounces = 2; s.cycles.glossy_bounces = 2; s.cycles.caustics_reflective = s.cycles.caustics_refractive = False
     s.cycles.sample_clamp_indirect = 4.0; s.cycles.samples = spp; s.view_settings.view_transform = 'Raw' if hasattr(s, 'view_settings') else ''; s.render.use_persistent_data = True
     s.render.threads_mode = 'AUTO'; f = s.render.image_settings; f.file_format = 'OPEN_EXR'; f.color_mode = 'RGBA'; f.color_depth = '16'; f.exr_codec = 'ZIP'; s.cycles.pixel_filter_type = 'BLACKMAN_HARRIS'; s.cycles.filter_width = 1.4
 
@@ -55,12 +55,12 @@ def main(place, seed, out, w, h, spp, opts, want=None):
     A['groups'] = sorted(S.groups); A['horizon'] = S.at((S.cam_at.x, S.cam_at.y + 5000, S.cam_at.z))[1]
     if 'walk' in S.anchor: A['walk_w'] = [list(q) for q in S.anchor['walk']]
     A['cam'] = [*S.cam_at, S.fov, S.cam.data.shift_y]
-    if keep('base'): S.s.cycles.diffuse_bounces = 1; only(S, None); shoot(S, os.path.join(out, 'base.exr')); S.s.cycles.diffuse_bounces = 3
+    if keep('base'): S.s.cycles.diffuse_bounces = 1; only(S, None); shoot(S, os.path.join(out, 'base.exr')); S.s.cycles.diffuse_bounces = 2
     for g in S.groups:
         if not keep(g): continue
         only(S, g); S.s.cycles.samples = spp
-        if g == 'win': S.s.cycles.use_denoising = False; S.s.cycles.samples = max(24, spp // 2); S.s.cycles.glossy_bounces = S.s.cycles.diffuse_bounces = 0; shoot(S, os.path.join(out, 'win.exr')); S.s.cycles.use_denoising = True; S.s.cycles.glossy_bounces = 2; shoot(S, os.path.join(out, 'winr.exr')); S.s.cycles.glossy_bounces = S.s.cycles.diffuse_bounces = 3
-        else: shoot(S, os.path.join(out, 'l_%s.exr' % g))
+        if g == 'win': S.s.cycles.use_denoising = False; S.s.cycles.samples = max(24, spp // 2); S.s.cycles.glossy_bounces = S.s.cycles.diffuse_bounces = 0; shoot(S, os.path.join(out, 'win.exr')); S.s.cycles.use_denoising = True; S.s.cycles.glossy_bounces = 2; shoot(S, os.path.join(out, 'winr.exr')); S.s.cycles.glossy_bounces = S.s.cycles.diffuse_bounces = 2
+        else: S.s.cycles.samples = spp // 2 if g[:-1] in ('drum', 'door') else spp; shoot(S, os.path.join(out, 'l_%s.exr' % g))
     if keep('depth'): depth(S, os.path.join(out, 'depth.exr'), 8)
     if place in places.MOVERS and keep('mover'):                        # the thing that slides through, on nothing
         a, b = S.anchor['mover']; seen = S.at((0, a[1] - 1.2, 0)); M = places.Scene(seed, tuple(S.cam_at), S.fov, far=1e6, near=1e6, shift=S.cam.data.shift_y); places.paints(M); places.MOVERS[place](M); M.build(); settle(M, w, h, spp); M.s.render.film_transparent = True

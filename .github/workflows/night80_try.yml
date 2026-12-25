@@ -6,18 +6,20 @@ on:
     branches: [night80-try]
 permissions:
   contents: write
+  actions: read
 concurrency: {group: night80-try, cancel-in-progress: false}
 jobs:
   list:
     runs-on: ubuntu-latest
-    outputs: {places: "${{ steps.l.outputs.places }}", film: "${{ steps.l.outputs.film }}"}
+    outputs: {places: "${{ steps.l.outputs.places }}", film: "${{ steps.l.outputs.film }}", from: "${{ steps.l.outputs.from }}", one: "${{ steps.l.outputs.one }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio/night80, fetch-depth: 1}
       - id: l
-        run: python3 -c 'import json;j=json.load(open("studio/night80/try.json"));print("places="+json.dumps(j["places"]));print("film="+("1" if j.get("film") else ""))' >> "$GITHUB_OUTPUT"
+        run: python3 -c 'import json;j=json.load(open("studio/night80/try.json"));print("places="+json.dumps(j["places"] or ["none"]));print("one="+("1" if j["places"] else ""));print("from="+str(j.get("plates_run","")));print("film="+("1" if j.get("film") else ""))' >> "$GITHUB_OUTPUT"
   place:
     needs: list
+    if: needs.list.outputs.one == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
@@ -53,7 +55,7 @@ jobs:
             cp -r "$GITHUB_WORKSPACE/small/." .; git add -A; git commit -qm "night80 samples"; git push -q origin night80-try-out && exit 0; sleep $((RANDOM % 9 + 2)); done; exit 1
   film:
     needs: [list, place]
-    if: needs.list.outputs.film == '1'
+    if: always() && needs.list.outputs.film == '1' && needs.place.result != 'failure'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
@@ -61,7 +63,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - uses: actions/download-artifact@v4
+        if: needs.list.outputs.from == ''
         with: {pattern: "plates-*", path: plates}
+      - uses: actions/download-artifact@v4
+        if: needs.list.outputs.from != ''
+        with: {pattern: "plates-*", path: plates, run-id: "${{ needs.list.outputs.from }}", github-token: "${{ github.token }}"}
       - name: film
         run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1

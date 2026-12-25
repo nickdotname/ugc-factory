@@ -1,0 +1,64 @@
+# The places of night80 (studio/night80/), rendered once and kept in the Actions cache for studio.yml: about 2 runner-hours
+# an edition, three places at a time. Run by hand after a change in studio/night80/; the Sunday run finds the cache and
+# stops at once (reading it is also what keeps it from expiring).
+name: night80-plates
+on:
+  workflow_dispatch:
+    inputs:
+      editions: {description: "which builds of the places (a b c)", default: "a"}
+  schedule:
+    - cron: "23 12 * * 0"
+permissions:
+  contents: read
+concurrency: {group: night80-plates, cancel-in-progress: false}
+jobs:
+  list:
+    if: github.repository == 'nickdotname/ugc-factory'
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.l.outputs.jobs }}", on: "${{ steps.l.outputs.on }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        id: c
+        with: {path: ~/.cache/night80, key: "night80-${{ hashFiles('studio/night80/*.py') }}"}
+      - id: l
+        env: {ED: "${{ inputs.editions || '' }}", HIT: "${{ steps.c.outputs.cache-hit }}"}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os
+          ed = [e for e in os.environ['ED'].split() if e in ('a', 'b', 'c')]; go = bool(ed) and os.environ['HIT'] != 'true'      # nothing to do on Sundays, or when these places are already kept
+          print('on=' + ('1' if go else '')); print('jobs=' + json.dumps([{'e': e, 'p': p} for e in ed for p in 'video laundry stairs drivein motel bus city home'.split()] or [{'e': 'a', 'p': 'video'}]))
+          P
+  place:
+    needs: list
+    if: needs.list.outputs.on == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      max-parallel: 3
+      matrix: {j: "${{ fromJson(needs.list.outputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          bash scripts/apt_install.sh libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3
+          pip install -q "bpy>=4.2,<5" "opencv-python-headless>=4.8,<4.12" "numpy<2.3" pillow
+      - env: {E: "${{ matrix.j.e }}", P: "${{ matrix.j.p }}"}
+        run: |
+          seed=$(python3 -c "import re,os;print(re.search(r\"'%s': (\d+)\" % os.environ['E'], re.search(r'^EDITIONS = \{(.*?)\}', open('studio/night80_video.py').read(), re.M).group(1)).group(1))")
+          python studio/night80/render.py "$P" "$seed" "out/$P" 1134 2016 48 | tail -3 && python studio/night80/plates.py pack "out/$P"
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.j.e }}-${{ matrix.j.p }}", path: "out/${{ matrix.j.p }}", retention-days: 2}
+  keep:
+    needs: [list, place]
+    if: needs.list.outputs.on == '1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: got}
+      - run: |
+          for d in got/*; do n=$(basename "$d"); mkdir -p ~/.cache/night80/${n%%-*}; mv "$d" ~/.cache/night80/${n%%-*}/${n#*-}; done; du -sh ~/.cache/night80
+      - uses: actions/cache/save@v4
+        with: {path: ~/.cache/night80, key: "night80-${{ hashFiles('studio/night80/*.py') }}"}
