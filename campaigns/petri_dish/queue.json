@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T09:36:27.047649Z",
+  "generated_at": "2026-12-25T11:58:19.748804Z",
   "items": [
     {
       "id": "d45fdbae-c441-4a77-b0e2-a15ff5bd565f",
@@ -411,6 +411,141 @@
       "first_comment": "🎧 the song is Epilogue: Dismissal by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b2c79db6-2eeb-40da-b8fb-2d40345d74a8",
+      "scheduled_for": "2026-12-25T18:30:40-05:00",
+      "rendered_at": "2026-12-25T11:58:19.748804Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-25/b2c79db6-2eeb-40da-b8fb-2d40345d74a8.mp4",
+      "caption": "before and after, with nothing cut out\npressure washing · oddly satisfying · cleaning · simulation\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #pressurewashing #cleaning #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.677,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Recess (Rewind) by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "334f83df-5b3e-456d-89b6-33ca88944fb7",
+      "scheduled_for": "2026-12-25T19:44:00-05:00",
+      "rendered_at": "2026-12-25T11:58:19.748804Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-25/334f83df-5b3e-456d-89b6-33ca88944fb7.mp4",
+      "caption": "a night of skating, gone in a few laps\n🎧 Recess (Rewind) – @close__quarters #satisfying #oddlysatisfying #iceskating #icerink #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_18.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.538,
+        "anchor_y": 0.489,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Recess (Rewind) · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c0b52938-e331-4900-afb7-a14be1b381d5",
+      "scheduled_for": "2026-12-25T20:57:20-05:00",
+      "rendered_at": "2026-12-25T11:58:19.748804Z",
+      "video_url": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-25/c0b52938-e331-4900-afb7-a14be1b381d5.mp4",
+      "caption": "stripes in, herringbone out\n[satisfying sand] [sand combing] [creative coding]\n🎧 Recess (Rewind) – @close__quarters #sandart #satisfying #oddlysatisfying #colorsand #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.442,
+        "anchor_y": 0.277,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 2000,
       "posts": [],
       "captions": {},
       "titles": {},
