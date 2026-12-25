@@ -208,6 +208,9 @@ VISUAL['medium'] = 'medium_video.py'   # psychedelic.station (2026-12-23, paused
 WHOLE |= {'doubling'}
 VISUAL['turn'] = 'turn_video.py'   # psychedelic.station, math.explainer (2026-12-23, paused targets until Dylan has seen the samples): a true physics fact that turns on the viewer and comes back when the song comes in (studio/turn/scripts.py)
 WHOLE |= {'turn'}
+VISUAL['factlyric'] = 'factlyric_video.py'   # psychedelic.station (2026-12-24, paused target until Dylan has seen the samples): a true, slightly gross fact about your body whose last sentence runs into the hook (studio/factlyric/scripts.py)
+from factlyric.scripts import S as _FACTLYRIC, DRAWN as _FACTDRAWN    # which songs have one
+WHOLE |= {'factlyric'}
 VISUAL['tale'] = 'tale_video.py'   # psychedelic.station (2026-12-23, paused target until Dylan has seen the samples): short voiced stories, each in its own medium and cast (studio/tale/scripts.py)
 WHOLE |= {'tale'}
 WHOLE |= {'wash', 'rink', 'turbine', 'vacuum', 'smash', 'mystery', 'blocks'}      # planned in whole beats to a bar line (studio/onewait.py): never cut
@@ -566,7 +569,7 @@ def punch_moment(style, slug, past, learned, r):
 # 2026-12-19, fourier.reveal: "never repeat a subject within 60 days" (the 12-18 audit: reused subjects fell from 1,346
 # views to 133). REPEAT_NIGHTS is a count of videos; these styles also keep every subject of the last N days out, and
 # when none is left the video is skipped (freshen alone would bring back the one shown longest ago).
-REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'carts': 60, 'tale': 45}
+REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'factlyric': 60, 'carts': 60, 'tale': 45}
 
 
 def shown_within(entries, style, sub, today, days):
@@ -920,7 +923,7 @@ SOLO = {k: '1' for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THR
 # target with `audio: instrumental` gets its song with the vocal taken out: after the render, its sound is replaced
 # by the song's Drums + Bass + Other stems over the same stretch (the renderer's own window, from its plan), levelled.
 # Styles that speak over the music keep their own mix.
-SPEAKS = {'townlaw', 'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit', 'turn'}   # mind: its narrated half (knob voice); spirit: every line voiced
+SPEAKS = {'townlaw', 'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit', 'turn', 'factlyric'}   # mind: its narrated half (knob voice); spirit: every line voiced
 # 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
 # mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
 # losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
@@ -987,7 +990,7 @@ WHOLE |= {'missed'}; OWN_CREDIT |= {'missed'}; OWN_SOUND |= {'missed'}; SUBJECT.
 VISUAL['madeof'] = 'madeof_video.py'; WHOLE |= {'madeof'}; OWN_CREDIT |= {'madeof'}; SUBJECT.update(madeof='work')      # 2026-12-24, zoom.into.art (paused until Dylan has seen the sample): a famous picture poured into jars by colour, whole again on the drop
 WHOLE |= {'follow'}; OWN_CREDIT |= {'follow'}; OWN_SOUND |= {'follow'}; SUBJECT.update(follow='thing')      # 2026-12-24, 8bit.tests: whole bars; the gulp and the burps are in its mix
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
-OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
+OWN_CREDIT |= {'turn', 'factlyric'}; SUBJECT.update(turn='script', factlyric='script')      # 2026-12-23, studio/turn_video.py
 WHOLE |= {'rise', 'pangea'}; OWN_CREDIT |= {'rise', 'pangea'}; OWN_SOUND |= {'rise', 'pangea'}; SUBJECT.update(rise='film', pangea='film')
 WHOLE |= {'journeys'}; OWN_CREDIT |= {'journeys'}; OWN_SOUND |= {'journeys'}; SUBJECT.update(journeys='topic')
 OWN_CREDIT |= {'tale'}; SUBJECT.update(tale='story'); SPEAKS |= {'tale'}      # 2026-12-23, studio/tale_video.py
@@ -1176,7 +1179,7 @@ def prove_clip(camp, style, folder, done, rec):
 
 
 REFILL = 2            # other stretches tried when a renderer refuses the one it was given (exit SKIP)
-NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags', 'paper', 'lyricmat'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
+NO_REFILL = set(PUNCH) | {'postcard', 'penletter', 'gags', 'paper', 'lyricmat', 'factlyric'}   # what they show is planned for the one stretch (a song's own line, tonight's lead moment)
 
 
 def spares(cands, picked, refused):
@@ -1301,6 +1304,7 @@ def run_target(t):
         if style == 'paper' and (not gags or any(e.get('style') == 'paper' and e.get('song') == slug for e in rec.get('nightly', []))): continue      # written by hand per song, for one stretch of it: one film, shown once
         if style == 'insides' and not insides_ok(slug, rec.get('nightly', [])): continue
         if style == 'gags' and not gags_ok(slug, rec.get('nightly', [])): continue
+        if style == 'factlyric' and slug not in {_FACTLYRIC[x]['song'] for x in _FACTDRAWN}: continue
         if style == 'lyricmat' and not _lyricmat.choose(slug, 0, lyricmat_shown(rec.get('nightly', []))): continue
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
         if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
@@ -1505,7 +1509,7 @@ def run_target(t):
             rec.setdefault('offers', {}).setdefault(style, {})[name] = list(opts)
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
-        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper', 'lyricmat')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
+        win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper', 'lyricmat', 'factlyric')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
         rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, colour=_look.colour(out), playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if PROOF: return prove_clip(camp, style, folder, done, rec)
     if not a.no_ingest:

@@ -30,9 +30,9 @@ jobs:
         with: {python-version: "3.11"}
       - run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1 libegl1 libgl1 libgl1-mesa-dri
-          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile
+          pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" moderngl pillow scipy soundfile librosa
       - run: |
-          mkdir -p out; song=$(python3 -c "import sys; sys.path.insert(0,'studio'); from factlyric.scripts import S; print(S['${{ matrix.script }}']['song'])")
+          set -o pipefail; mkdir -p out; song=$(python3 -c "import sys; sys.path.insert(0,'studio'); from factlyric.scripts import S; print(S['${{ matrix.script }}']['song'])")
           CQ_CRF=17 CQ_KNOBS='{"script":"${{ matrix.script }}"}' python3 studio/factlyric_video.py studio/songs/$song 1 out/${{ matrix.script }}.mp4 2>&1 | tee out/${{ matrix.script }}.log
       - if: always()
         env: {T: "${{ github.token }}"}

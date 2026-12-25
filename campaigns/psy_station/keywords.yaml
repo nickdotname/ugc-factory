@@ -26,6 +26,15 @@ collage:
 tale:
   - [short animated story, surreal animation, absurd humor, animated short film]
   - [weird animation, surreal comedy, short story animation, trippy animation]
+factlyric:
+  - [body facts, weird facts, 3d animation, lyric video]
+  - [human body, gross facts, science animation, lyrics]
+factlyric-mites:
+  - [face mites, demodex, eyelash mites, 3d animation]
+  - [weird body facts, face mites, science animation, lyrics]
+factlyric-tears:
+  - [tear ducts, why your nose runs, body facts, 3d animation]
+  - [crying, weird body facts, science animation, lyrics]
 turn:
   - [how old is sunlight, inside the sun, space facts, science animation]
   - [sunlight, speed of light, sun core, space explained]

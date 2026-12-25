@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-24: **factlyric** for psychedelic.station, **paused** until Dylan has seen the samples, trial reels: a true, slightly gross fact about your body told dead straight, whose last sentence runs into the hook, then the same place acts the lyrics out. `mites` (Fixation) and `tears` (Won't Be the Same Again); voice Sawyer, 138 credits once, none at night. [[styles]], [[research/factlyric]].
 - 2026-12-24 (17:27, Dylan on the sample: "These are both good"): **live**: `afterglow` on eye.trick.lab, one a day in one of `stare`'s two slots, as a trial reel.
 - 2026-12-24: `afterglow` for eye.trick.lab, **paused** until Dylan has seen the sample: stare's best idea in real 3D places. A frozen carousel (bay, reef, two mills) in the wrong colours, the count on the dot, and on the song's drop it starts to move in black and white and is seen in colour. The inducer is computed and checked with an adaptation model (`studio/stare/adapt.py`); [[styles]].
 - 2026-12-24: `studio/reply_context.json` now describes 114 styles (52 added), so replies know what the new formats show; puzzle entries never give the answer. `madeof` test follows its live target.

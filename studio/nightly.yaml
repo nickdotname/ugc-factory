@@ -1367,6 +1367,13 @@ targets:
     per_night: 1
     join: 45
     dice: {script: {sun: 1}}
+  - campaign: psy_station     # studio/factlyric_video.py (2026-12-24, Dylan: "some that start as like information or something off putting that goes into
+    style: factlyric          # lyrics"): a deadpan true fact about your body whose last sentence runs into the hook. Paused until Dylan has seen the samples.
+    paused: true              # Two scripts = two videos (a script stays off the page for 60 days). No voice is bought at night. ~an hour on a runner.
+    experiment: true
+    trial: true               # tested as trial reels
+    per_night: 1
+    join: 25
   - campaign: toon_edits      # the same on math.explainer: script `slinky`
     style: turn
     paused: true              # until Dylan has seen the sample
