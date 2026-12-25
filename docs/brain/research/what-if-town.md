@@ -355,3 +355,13 @@ Not closed: their length (60-100 s) and their characters' familiarity; whether i
 | whoever is last to leave a room stops existing | dark, needs a second sentence |
 
 **The rules for writing one** are at the top of studio/townlaw_stories.py.
+
+**The record as the rule** (2026-12-23). Dylan: "make sure some of the in this town videos are very focused on the music etc like it becomes
+important to the plot". Measured first, written second:
+| moment | how clear it is | story |
+|---|---|---|
+| Myth of Sisyphus: no drums from 113.12 s, a roll at 126.04, the kit at 127.17 | the drum stem falls ~30 dB; below 120 Hz the mix falls ~20 dB | **drummer**, made |
+| Talk: the bass arrives at 15.1 s | the bass stem goes from about -70 to -30 dB | bass, written; weak on a phone speaker |
+| Talk: no voice from 98.6 to 102.3 s | digital silence in the stem, back loud | freeze, written |
+| Hair of the Dog: the voice ends at 119.9 s, the rest at about 121 | the song's own end | parts, written |
+| Passage (Waiting): no drums 84.2 to 93.4 s | the drums sit ~25 dB under the rest: nobody would hear them stop | dropped |

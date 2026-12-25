@@ -1412,6 +1412,13 @@ targets:
     per_night: 1
     join: 44                      # the renderer sets its own length (30-40 s) from where its window starts
     retire: {voice: ['off']}
+  - campaign: lowpoly_stories     # @what.if.town, 2026-12-24: "the comments are the mayor", a series; the top comment is the next day's law
+    style: mayor                  # (studio/mayor_video.py, days in studio/mayor_days.py). A day is made by hand from a real comment
+    # (docs/brain/playbooks/mayor-day.md), so this target stays paused: the night has nothing of its own to draw.
+    paused: true
+    per_night: 1
+    join: 44                      # the renderer sets its own length (26-32 s)
+    retire: {voice: ['off']}
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-19 (after a reel Dylan sent): the song's lyrics BUILT INTO the blox town, one
     style: lyricworld             # phrase a shot on the line starts: lit windows, a neon sign, the chalk board, a speech bubble, block letters
     # in the road, flowers on a hill, stars, a falling crate, then a pull-back over the town with every line still lit

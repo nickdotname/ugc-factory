@@ -1,10 +1,10 @@
 # Stills or a finished sample of what.if.town's town-law stories (studio/townlaw_video.py), for review. Runs only on pushes to the
-# whatif-law-try branch; the commit message says what: "stills hiccups 0,1.4,2.9" or "video hiccups" ("sound" = no picture; "free" after the story = the free voice, for
+# townlaw-try branch; the commit message says what: "stills hiccups 0,1.4,2.9" or "video hiccups" ("sound" = no picture; "free" after the story = the free voice, for
 # a day whose ElevenLabs limit is spent: the limit is never worked round). Results: branch law-out.
 name: law-try
 on:
   push:
-    branches: [whatif-law-try]
+    branches: [townlaw-try]
 permissions:
   contents: write
 concurrency:
@@ -13,7 +13,7 @@ concurrency:
 jobs:
   law:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 40
     env:
       ASK: ${{ github.event.head_commit.message }}
       GITHUB_TOKEN: ${{ github.token }}
@@ -39,22 +39,31 @@ jobs:
           read -r MODE STORY TIMES REST <<< "$(printf '%s' "$ASK" | head -1)"; mkdir -p out
           [[ "$STORY" =~ ^[a-z]+$ ]] || exit 1
           export CQ_KNOBS="{\"story\":\"$STORY\"}"
-          SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
+          [ "$MODE" = check ] || SONG=$(cd studio && python -c "import sys, townlaw_stories as L; print(L.STORIES[sys.argv[1]].get('song', 'talk'))" "$STORY")
           if [ "$TIMES" = free ]; then
             export CQ_ELEVEN_PAGES= CQ_NEED_ELEVEN=
             sudo apt-get install -y -qq espeak-ng >/dev/null; pip install -q "torch==2.6.0" --index-url https://download.pytorch.org/whl/cpu; pip install -q "kokoro>=0.9"
             pip uninstall -y -q spacy-curated-transformers curated-transformers curated-tokenizers || true
           fi
-          if [ "$MODE" = stills ]; then
+          if [ "$MODE" = check ]; then               # "check styles blox,spirit": the direct capture beside HyperFrames, for any page's styles
+            export CQ_SHOOT_CHECK=1 CQ_SHOOT_LOG="$PWD/out/check.txt" CQ_ELEVEN_PAGES= CQ_WINDOW=40,62; unset CQ_KNOBS
+            for S in ${TIMES//,/ }; do
+              [[ "$S" =~ ^[a-z0-9_]+$ ]] || continue; echo "== $S" | tee -a "$CQ_SHOOT_LOG"; F=--frames; grep -q -- "if '--snap' in" "studio/${S}_video.py" && F=--snap; T=2,7,12; [ "$S" = held ] && T=60,210,360
+              touch /tmp/mark; timeout 420 python "studio/${S}_video.py" studio/songs/talk 5 "$RUNNER_TEMP/x.png" "$F" "$T" 2>&1 | tail -6 | cut -c1-500 || true
+              P=$(find /tmp "$RUNNER_TEMP" -newer /tmp/mark -name 'frame-*-direct.png' 2>/dev/null | head -1); [ -n "$P" ] && montage $(find "$(dirname "$P")" -name 'frame-*.png' | sort | head -6) -resize 400x -tile 6x -geometry +4+4 "out/check-$S.jpg" || true
+            done
+          elif [ "$MODE" = bench ]; then
+            CQ_BENCH="$TIMES" timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames 0 | tee out/bench.txt
+          elif [ "$MODE" = stills ]; then
             [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
-            CQ_BLOX_SCALE=.5 timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
+            timeout 1500 python studio/townlaw_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
             D=$(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1); ls "$D" | head -60
             montage $(ls "$D"/frame-*.png | sort -V) -resize 400x -tile 6x -geometry +4+4 -quality 88 "out/$STORY-stills.jpg"
           elif [ "$MODE" = sound ]; then
             timeout 1200 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY-sound.m4a" --sound 2>&1 | tail -20
           else
             [ "$MODE" = preview ] && export CQ_BLOX_SCALE=.35
-            timeout 6000 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY.mp4" 2>&1 | tail -30
+            timeout 2100 python studio/townlaw_video.py "studio/songs/$SONG" 1 "out/$STORY.mp4" 2>&1 | tail -30
             ffmpeg -v error -y -i "out/$STORY.mp4" -vf "fps=2,scale=270:-2,tile=12x7" -frames:v 1 -q:v 4 "out/$STORY-sheet.jpg"
           fi
           ls -la out

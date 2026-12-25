@@ -1,0 +1,64 @@
+# Stills or a finished sample of "the comments are the mayor" (studio/mayor_video.py), for review. Runs only on pushes to the mayor-try branch;
+# the first line of the commit message says what: "stills ep1 0,1.4,2.9" (or "auto"), "preview ep1", "video ep1", "laws all", "sound ep1". Results: branch mayor-out
+# (small: take single files from it). A day with a kept read (studio/mayor_reads) buys nothing.
+name: mayor-try
+on:
+  push:
+    branches: [mayor-try]
+permissions:
+  contents: write
+concurrency:
+  group: mayor-try
+  cancel-in-progress: false
+jobs:
+  mayor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      ASK: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 imagemagick
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt
+          bash studio/animkit/setup.sh
+      - name: make
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          CQ_ELEVEN_PAGES: townlaw
+          CQ_NEED_VOICE: "1"
+          CQ_NEED_ELEVEN: "1"
+        run: |
+          read -r MODE STORY TIMES REST <<< "$(printf '%s' "$ASK" | head -1)"; mkdir -p out; T0=$(date +%s)
+          [[ "$STORY" =~ ^[a-z0-9]+$ ]] || exit 1
+          if [ "$MODE" = laws ]; then
+            timeout 1500 python studio/mayor_video.py laws | tee log.txt; montage $(awk '{print $2}' log.txt) -resize 400x -tile 6x -geometry +4+4 -quality 88 out/laws.jpg
+          else
+            export CQ_KNOBS="{\"story\":\"$STORY\"}"; SONG=$(cd studio && python -c "import sys, mayor_days as D; print(D.STORIES[sys.argv[1]]['song'])" "$STORY")
+            if [ "$MODE" = stills ]; then
+              TIMES=${TIMES:-auto}; [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
+              timeout 1500 python studio/mayor_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
+              montage $(ls $(grep -o '/tmp/townlaw-[^/]*/v.snaps' log.txt | head -1)/frame-*.png | sort -V) -resize 400x -tile 6x -geometry +4+4 -quality 88 "out/mayor-$STORY-stills.jpg"
+            elif [ "$MODE" = sound ]; then
+              timeout 1200 python studio/mayor_video.py "studio/songs/$SONG" 1 "out/mayor-$STORY-sound.m4a" --sound 2>&1 | tail -20
+            else
+              OUTN="mayor-$STORY"; [ "$MODE" = preview ] && export CQ_BLOX_SCALE=.4 && OUTN="$OUTN-preview"
+              timeout 2700 python studio/mayor_video.py "studio/songs/$SONG" 1 "out/$OUTN.mp4" 2>&1 | tail -30
+              ffmpeg -v error -y -i "out/$OUTN.mp4" -vf "fps=2,scale=270:-2,tile=10x6" -frames:v 1 -q:v 4 "out/$OUTN-sheet.jpg"
+            fi
+          fi
+          echo "made in $(( $(date +%s) - T0 )) s"; ls -la out
+      - name: publish to mayor-out
+        run: |
+          ls out/* >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch mayor-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b mayor-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
+            cp out/* "$RUNNER_TEMP/o/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "mayor samples" && git push -q origin mayor-out) && break
+            sleep $((i * 5))
+          done

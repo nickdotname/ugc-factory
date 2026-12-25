@@ -46,7 +46,7 @@ PAGES = {
     'blox': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN),
                  trial=dict(n=LAWRENCE, red=LAWRENCE, blue=WARREN)),
     # the same page and the same people as `blox`; `crowd` is one shout, layered into many by the renderer
-    'townlaw': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN, crowd=WARREN)),
+    'townlaw': dict(account='what.if.town', live=False, night=700, model='eleven_v4_turbo', mood='brisk', roles=dict(n=DREW, red=DREW, blue=WARREN, crowd=WARREN, mom=SORREL)),
     'trip': dict(account='psychedelic.station', live=False, night=500, model='eleven_v4_turbo', mood='plain',
                  roles=dict(INNER=MATTHEW, OUTER=MATTHEW, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE),
                  trial=dict(INNER=HOLLIS, OUTER=HOLLIS, AUNT=SORREL, MOM=SORREL, TEACHER=JESSE, DAD=JESSE)),

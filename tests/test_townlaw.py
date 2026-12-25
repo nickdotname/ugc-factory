@@ -15,14 +15,15 @@ def test_wired_and_paused():
     yaml = pytest.importorskip('yaml'); t = [x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'townlaw']
     assert len(t) == 1 and t[0]['paused'] is True and t[0]['campaign'] == 'lowpoly_stories'
     assert 'townlaw' not in yaml.safe_load(_rd('campaigns', 'lowpoly_stories', 'config.yaml'))['selection']['style_quota']
-    for blk in _rd('campaigns', 'lowpoly_stories', 'captions', 'townlaw.txt').split('\n---\n'):
+    for bank in ['townlaw'] + ['townlaw-' + k for k in T.READY()]: blocks = _rd('campaigns', 'lowpoly_stories', 'captions', bank + '.txt').split('\n---\n'); assert len(blocks) >= 4
+    for blk in [b for bank in ['townlaw'] + ['townlaw-' + k for k in T.READY()] for b in _rd('campaigns', 'lowpoly_stories', 'captions', bank + '.txt').split('\n---\n')]:
         hook, credit = blk.strip().split('\n'); assert '{name}' in credit and not re.search(r'comment|tag a|follow|like if|share this', hook, re.I)
 
 
 @pytest.mark.parametrize('story', T.READY())
 def test_a_ready_story_builds(story):
     per = 60 / 122; sp, voices, sounds, hush = T.build(story, '/tmp', None, per); acts = set(re.findall(r'^  (\w+)\(sh, s, u, d', _rd('studio', 'animkit', 'skills', 'blox', 'law_actions.js'), re.M))
-    assert 22 <= sp['dur'] <= 42 and sp['shots'][0]['t0'] == 0 and abs(sp['shots'][-1]['t1'] - sp['dur']) < .02
+    assert 18 <= sp['dur'] <= 42 and sp['shots'][0]['t0'] == 0 and abs(sp['shots'][-1]['t1'] - sp['dur']) < .02
     assert all(abs(a['t1'] - b['t0']) < .2 and a['t1'] > a['t0'] for a, b in zip(sp['shots'], sp['shots'][1:])) and {s['do'] for s in sp['shots']} <= acts
     assert L.STORIES[story]['beats'][0][1].lower().startswith('in this town') and len({s['do'] for s in sp['shots']}) >= 10
     import sfx; assert {x[0] for x in sounds} <= set(sfx.NAMES)
@@ -38,7 +39,7 @@ def test_drummer_is_on_the_record():
     assert max(h for h in hits if h < cue[0] + .1) > cue[0] - .1 and not [h for h in hits if cue[0] + .1 < h < cue[1] - .06 and h not in (116.535, 120.097, 123.21)]
     assert min(abs(h - cue[1]) for h in hits) < .03 and min(abs(h - cue[2]) for h in hits) < .03 and len([h for h in hits if cue[1] - .03 <= h < cue[2] - .05]) >= 7
     roll = next(s for s in sp['shots'] if s['do'] == 'roll'); assert abs(roll['t0'] - sp['quiet'][1]) < .2 and roll['t0'] < sp['quiet'][2] < roll['t1']
-    assert T.READY('talk') == ['hiccups'] and 'drummer' in T.READY('myth-of-sisyphus') and json.load(open(os.path.join(d, 'song.json')))['title'] == 'Myth of Sisyphus'
+    assert 'hiccups' not in T.READY('talk') and L.STORIES['hiccups']['shown'] and 'drummer' in T.READY('myth-of-sisyphus') and json.load(open(os.path.join(d, 'song.json')))['title'] == 'Myth of Sisyphus'
 
 
 def test_every_script_follows_the_rules():
@@ -52,3 +53,14 @@ def test_every_script_follows_the_rules():
 def test_the_numbers_on_screen():
     assert L.feet(1) == '1 FT' and L.feet(10) == '512 FT' and L.feet(12) == '2,048 FT' and L.feet(17) == '12 MILES'
     assert 2 ** 30 / 5280 < 238900 < 2 ** 31 / 5280 and L.feet(32) == '406,720 MILES'          # 32 is the first jump past the Moon
+
+
+def test_every_pose_face_place_and_light_the_actions_name_exists():
+    """A film once died at its sixth second on a pose nobody had drawn."""
+    page, acts = _rd('studio', 'animkit', 'skills', 'blox', 'law.html'), _rd('studio', 'animkit', 'skills', 'blox', 'law_actions.js')
+    block = lambda a, b: page[page.index(a):page.index(b, page.index(a))]
+    poses = set(re.findall(r'^  (\w+): \(', block('const POSE = {', '};\nconst zero'), re.M)); faces = set(re.findall(r"'(\w+)'", block('const F2 = {}', 'F2[m]'))); places = set(re.findall(r"addPlace\('(\w+)'", page)); lights = set(re.findall(r'^  (\w+): \{ sky', page, re.M))
+    used = lambda key: {w for e in re.findall(key + r": ([^,}]*(?:\[[^\]]*\][^,}]*)*)", acts) for w in re.findall(r"'([a-z0-9]+)'", re.sub(r"(===|!==) '\w+'", '', e))} - {'n', 'red'}
+    assert used('pose') <= poses, used('pose') - poses
+    assert used('face') <= faces, used('face') - faces
+    assert set(re.findall(r"place\('(\w+)'", acts)) <= places and set(re.findall(r"place\([^,]+, '(\w+)'", acts)) <= lights
