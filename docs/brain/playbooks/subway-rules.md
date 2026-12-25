@@ -19,7 +19,7 @@ city with four things to read and nobody to look at. So here: a face in frame 0,
 1. The rule in under seven words. Who breaks it, what it costs, and which change in the song is the joke (a stop, a return, a sung line that is the announcement). The record itself stays untouched: no filter, no stretch.
 2. Bars first, in `film.py`'s constants; then `CUTS`; then the shots. Only confirmed words on the sign ("that station is under maintenance").
 3. Stills on this machine: `python studio/subway3d/film.py OUT --at 0,4.4,17 --w 270 --samples 8` (4 s each, needs bpy).
-4. Push to `subway-try` with "draft" (all of it, small, 5 minutes), look at the motion, then "film" (two hours on six machines), then
+4. Push to `subway-try` with "draft" (all of it, small, 5 minutes), look at the motion, then "film" (two to two and a half hours on six machines), then
    "again RUN 300-329" for shots that need another go. Results on branch `subway-out`. Nothing is posted.
 
 ## Rules of the house for these
