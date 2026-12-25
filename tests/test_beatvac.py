@@ -61,3 +61,12 @@ def test_a_part_is_silent_exactly_while_its_machine_finds_nothing():
 
 def test_what_was_missed_is_only_lit_when_the_race_is_over():
     src = _rd('studio', 'beatvac_video.py'); assert 'if end and not won: g = self.left(j)' in src and 'near = end and j == self.second' in src and 'if near: self.rings' in src
+
+
+def test_the_bits_that_decide_it_can_be_seen():
+    """The winner's last spot and every spot the runner-up misses hold a whole loop, the same one in all four rooms."""
+    M, v = _video('push', 'kitchen', 'subway-maintenance', 28.6); np = M.np; big = {(int(y), int(x)) for x, y, s, *_ in v.crumbs if s > .62}
+    left = M.V.missed(v.floor, v.runs[v.win][0], int(v.dist[v.land - 1] * v.end))
+    for cells, spots in (left, v.over[v.second]):
+        assert spots
+        for x, y, *_ in spots: assert any(cells[c] for c in big if max(abs(c[0] - y), abs(c[1] - x)) <= 4)
