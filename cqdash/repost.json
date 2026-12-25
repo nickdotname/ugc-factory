@@ -8,8 +8,8 @@
    "what": "office",
    "posted": "2026-12-23T22:58:02.609583Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/ce4c60de-1cf2-43cb-b493-457630b4c50e.mp4",
-   "score": 5433.5,
-   "views": 543346
+   "score": 5448.6,
+   "views": 544858
   },
   {
    "handle": "digital.petri.dish",
@@ -18,8 +18,8 @@
    "what": "groove · scoop · sand",
    "posted": "2026-12-23T23:32:43.405851Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-21/315803f4-1f08-4ad4-bb8c-305fde51e4b8.mp4",
-   "score": 351.2,
-   "views": 34724,
+   "score": 353.1,
+   "views": 34912,
    "shares": 0,
    "saves": 1
   },
@@ -30,8 +30,8 @@
    "what": "groove · scoop · foam",
    "posted": "2026-12-23T17:27:46.162878Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-20/330f4318-fac1-4e1b-a8d1-4044de2e93e3.mp4",
-   "score": 314.6,
-   "views": 30660,
+   "score": 314.8,
+   "views": 30681,
    "shares": 0,
    "saves": 2
   },
@@ -42,22 +42,10 @@
    "what": "groove · scoop · pink",
    "posted": "2026-12-23T18:41:54.619849Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-21/78a7a91f-07ff-4ccc-a50a-4c42e1c62796.mp4",
-   "score": 293.2,
-   "views": 25719,
+   "score": 300.8,
+   "views": 26479,
    "shares": 2,
    "saves": 5
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Notta Problem",
-   "style": "tripintro",
-   "what": "number · Pop quiz: NOW / reality: optional · sky",
-   "posted": "2026-12-23T22:56:36.551218Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-22/128275c9-ad44-4872-86ec-be6d6ef60f37.mp4",
-   "score": 232.7,
-   "views": 1673,
-   "shares": 22,
-   "saves": 10
   },
   {
    "handle": "algorithm.races",
@@ -66,8 +54,20 @@
    "what": "voronoi-wall-open-levy · circle · cross",
    "posted": "2026-12-24T00:21:46.441887Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-23/edffe84f-3204-4310-ade7-bb8fb9af7078.mp4",
-   "score": 212.1,
-   "views": 21208
+   "score": 242.7,
+   "views": 24274
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Notta Problem",
+   "style": "tripintro",
+   "what": "number · Pop quiz: NOW / reality: optional · sky",
+   "posted": "2026-12-23T22:56:36.551218Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-22/128275c9-ad44-4872-86ec-be6d6ef60f37.mp4",
+   "score": 237.9,
+   "views": 1792,
+   "shares": 22,
+   "saves": 11
   },
   {
    "handle": "psychedelic.station",
@@ -76,8 +76,8 @@
    "what": "something · Ego: deleted / vibes: immaculate · mustard",
    "posted": "2026-12-23T18:31:40.862243Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-22/582397e1-2e30-4295-bc2b-b697b843b402.mp4",
-   "score": 144.9,
-   "views": 1294,
+   "score": 145.0,
+   "views": 1299,
    "shares": 14,
    "saves": 5
   },
@@ -88,8 +88,8 @@
    "what": "sort · editor",
    "posted": "2026-12-24T01:16:28.027526Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-22/a8c63824-5df4-4d5d-9f28-ce54b8eec73b.mp4",
-   "score": 122.5,
-   "views": 1855,
+   "score": 122.6,
+   "views": 1860,
    "shares": 4,
    "saves": 18
   }
