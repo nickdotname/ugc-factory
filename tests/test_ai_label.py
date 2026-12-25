@@ -1,4 +1,4 @@
-"""A narrated reel carries Instagram's own AI label, not a line in its caption (2026-12-25)."""
+"""The narration line never shows; only a realistic film with an AI voice gets Instagram's label (2026-12-25)."""
 from src.publishers import instagram as I
 
 
@@ -7,12 +7,12 @@ def _params(**item):
     return p._container_params({"video_url": "u", "caption": "a story\n#tag", **item})
 
 
-def test_the_line_becomes_the_label():
+def test_the_line_is_dropped_and_a_cartoon_is_not_labelled():
     p = _params(caption="a story\n#tag\n\nvoice: ai narration")
-    assert p["is_ai_generated"] == "true" and "narration" not in p["caption"] and p["caption"].startswith("a story")
+    assert "is_ai_generated" not in p and "narration" not in p["caption"] and p["caption"].startswith("a story")
 
 
-def test_a_hand_booked_voice_is_labelled_and_a_silent_one_is_not():
+def test_a_realistic_film_is_labelled_and_a_silent_one_is_not():
     assert _params(ai_voice=True)["is_ai_generated"] == "true"
     assert "is_ai_generated" not in _params() and _params()["caption"] == "a story\n#tag"
 
