@@ -83,9 +83,9 @@ def build(slug_dir):
     g = g * (1 - S(T_STOP1, .05) * (1 - S(T_HALL - .012, .012))) * (1 - S(T_STOP2 - .03, .06))
     # one copy, five delays: (its delay, when it is heard). Between far delays the old copy fades as the new one comes; small moves are one moving delay.
     d1 = (knob(np.minimum(t, T_SLAP - .02)) + drift(t)) / 1e3; moving = 1 - .72 * on(T_SLAP - .02, T_SLAP + .5, .08, .12)
-    wet = late(g, np.where(t < 3.3, .020 + drift(t) / 1e3, d1)) * (on(-1, HOOK[1], .01, .05) + on(T_COPY, T_SLAP + .10, .25, .12))
-    wet += .85 * late(g, np.full(n, HOOK_ECHO)) * on(HOOK[1], HOOK[2] + .02, .03, .08) + .85 * late(g, np.full(n, SLAP)) * on(T_SLAP + .12, T_ECHO + .3, .12, .15)
-    one = late(g, np.full(n, ECHO)) * on(T_ECHO + .30, T_BAND, .15, .13)
+    wet = late(g, np.where(t < 3.3, .020 + drift(t) / 1e3, d1)) * (on(-1, HOOK[1], .01, .05) + on(T_COPY, T_SLAP + .24, .25, .14))
+    wet += .85 * late(g, np.full(n, HOOK_ECHO)) * on(HOOK[1], HOOK[2] + .02, .03, .08) + .85 * late(g, np.full(n, SLAP)) * on(T_SLAP + .10, T_ECHO + .34, .14, .16)
+    one = late(g, np.full(n, ECHO)) * on(T_ECHO + .18, T_BAND, .16, .13)
     # the hall: groups of copies, each group as big as all before it, one a beat
     d, a, pan = taps(); K = round((HALL_LEN + .01) * SR); W = np.zeros((n, 2)); env = [S(T_HALL + k * BEAT - .05, .15) for k in range(DOUBLINGS)]
     power = [np.sum(a[:2 ** k] ** 2) for k in range(DOUBLINGS + 1)]; p = power[0] + sum(e * (power[k + 1] - power[k]) for k, e in enumerate(env)); level = (.85 + .75 * S(T_HALL, DOUBLINGS * BEAT)) / np.sqrt(p)

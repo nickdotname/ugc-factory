@@ -42,7 +42,7 @@ class Draw:
 
     def at(self, sig, t, sp, late=0.):
         """The stretch of a signal that ends `late` before the end of the glass."""
-        b = int(round((t - late) * S.SR)); n = max(16, int(sp * S.SR)); i = np.arange(b - n, b); ok = (i >= 0) & (i < len(sig)); o = np.zeros(n); o[ok] = sig[i[ok]]; return o
+        b = int(round((t - late) * S.SR)); n = max(16, int(sp * S.SR)); i = np.arange(b - n, b); ok = (i >= 0) & (i < len(sig)); o = np.zeros(n); o[ok] = sig[i[ok]]; L = round(8 * S.BAR * S.SR); j = i[i < 0]; o[i < 0] = self.g[np.clip(j + L - (882 if sig is self.wet else 0), 0, None)]; return o            # before the first note: the end of the same take (it goes round)
 
     def trig(self, t, sp):
         """Short spans end on a rising zero of the lowest note, so the picture stands still; at most 12 ms before now."""
@@ -102,7 +102,7 @@ def main(song, out, only=None):
         return
     import soundfile as sf
     sf.write(os.path.join(out, 'film.wav'), s['mix'], S.SR, subtype='PCM_24'); g, c = lamps(s); json.dump(dict(fps=FPS, n=N, gold=[round(float(v), 3) for v in g], teal=[round(float(v), 3) for v in c]), open(os.path.join(out, 'film.json'), 'w'))
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', '30', '-i', '-', '-c:v', 'libx264', '-crf', '10', '-preset', 'medium', '-pix_fmt', 'yuv444p', os.path.join(out, 'scope.mp4')], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', '30', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv444p', os.path.join(out, 'scope.mp4')], stdin=subprocess.PIPE)
     for i in range(N): p.stdin.write((np.clip(D.frame(i), 0, 1)[..., ::-1] * 255).astype('u1').tobytes())
     p.stdin.close(); p.wait()
 

@@ -43,7 +43,7 @@ jobs:
       - run: |
           bash scripts/apt_install.sh ffmpeg libegl1 libgl1 libgl1-mesa-dri libxi6 libxkbcommon0 libsm6 libxrender1 libxxf86vm1 libxfixes3
           pip install -q "bpy==5.3.1" numpy; mkdir -p data/glass out; cp studio/seesound/data/film.json data/; ffmpeg -v error -i studio/seesound/data/scope.mp4 data/glass/%05d.png
-      - env: {PART: "${{ matrix.part }}", SIZE: "${{ needs.plan.outputs.mode == 'draft' && '--w 324 --samples 8' || '--w 864 --samples 36' }}"}
+      - env: {PART: "${{ matrix.part }}", SIZE: "${{ needs.plan.outputs.mode == 'draft' && '--w 324 --samples 8' || '--w 864 --samples 24' }}"}
         run: time python studio/seesound/scene.py out --data data --pictures "$PART" $SIZE 2>&1 | grep -v Fra
       - if: always()
         uses: actions/upload-artifact@v4
