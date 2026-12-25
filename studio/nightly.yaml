@@ -1211,7 +1211,7 @@ targets:
     join: 16
   - campaign: illusions     # 2026-12-15: one ball, one path, two shadows (studio/lift_video.py), after a reel Dylan sent ("The only thing
     style: lift             # that ever changes is the shadow"): it rolls away, then floats up. He saw the sample.
-    per_night: 1
+    per_night: 2             # 2026-12-25: 2 (passes 1,000 views 5 of 6 times, skip 28-34%; illusion 26 of 50). Was 1
     join: 16
   - campaign: illusions     # 2026-12-21: the hollow-face illusion, a mask that turns one way and seems to turn back (studio/hollow_video.py)
     style: hollow           # paused until Dylan has seen the sample. When un-pausing: hollow: 1 in campaigns/illusions/config.yaml style_quota, from still's 1 (1,393, n=3)
