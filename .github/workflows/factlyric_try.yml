@@ -1,5 +1,5 @@
 # Samples of the style factlyric (studio/factlyric_video.py). Runs only on pushes to factlyric-try; the commit message says what: "read" makes the
-# voice (ElevenLabs behind studio/eleven.py's guard), anything else draws the films. Results: branch factlyric-out. Nothing is posted.
+# voice (ElevenLabs behind studio/eleven.py's guard), "mites" or "tears" first draws that film alone, anything else both. Results: branch factlyric-out. Nothing is posted.
 name: factlyric-try
 on:
   push:
@@ -23,7 +23,10 @@ jobs:
     if: ${{ !startsWith(github.event.head_commit.message, 'read') }}
     runs-on: ubuntu-latest
     timeout-minutes: 110
-    strategy: {fail-fast: false, max-parallel: 2, matrix: {script: [mites, tears]}}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {script: "${{ fromJSON(startsWith(github.event.head_commit.message, 'mites') && '[\"mites\"]' || startsWith(github.event.head_commit.message, 'tears') && '[\"tears\"]' || '[\"mites\",\"tears\"]') }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -52,7 +52,7 @@ void mat(vec3 p,inout vec3 n,float id,vec3 rd,out Mat m){
   if(id>89.){ vec3 a=uRed>.5?vec3(1.,.16,.07):mix(vec3(1.,.74,.26),vec3(.62,.90,1.),uFrost); float face=smoothstep(.02,.07,gQ.z); m.alb=a*a*.55; m.gloss=1.; m.rough=.12; m.glow=mix(a*a*.14,a*1.55,face)*(1.+.7*exp(-uRowB[int(gTag)].w*7.)); return; }
   if(id<2.){ float f=fbm(p*vec3(1.3,1.3,1.3)); vec3 q=p*7.; float l=abs(vn(q)-.5)+.6*abs(vn(q*2.1+4.)-.5); float e=.07; vec3 dn=vec3(vn(q*1.6+vec3(e*9.,0,0))-vn(q*1.6),0,vn(q*1.6+vec3(0,0,e*9.))-vn(q*1.6)); n=normalize(n-dn*.34);
     m.alb=mix(vec3(.90,.50,.36),vec3(.98,.66,.52),f); m.alb*=.66+.4*l; m.alb=mix(m.alb,vec3(.82,.28,.20),.45*smoothstep(.55,.8,vn(p*.6+3.))); float dp=smoothstep(-.25,-1.1,p.y-land(p.xz)); m.alb=mix(m.alb,vec3(.42,.08,.06),dp); m.gloss=.62; m.rough=.42; m.sss=1.; m.inner=vec3(.85,.16,.07)*(1.-.7*dp); m.alb=mix(m.alb,vec3(.86,.93,1.),uFrost*smoothstep(.35,.75,n.y*.7+.35*vn(p*5.)));  return; }
-  if(id<4.){ m.alb=mix(vec3(.050,.022,.014),vec3(.13,.055,.028),vn(vec3(atan(gQ.x,gQ.y)*4.,gQ.z*.35,1.))); m.gloss=.38; m.rough=.22; m.alb=mix(m.alb,vec3(.8,.9,1.),uFrost*sat(vn(p*4.)*1.5-.55+.3*n.y)); return; }
+  if(id<4.){ m.alb=mix(vec3(.050,.022,.014),vec3(.13,.055,.028),vn(vec3(atan(gQ.x,gQ.y)*4.,gQ.z*.35,1.))); m.gloss=.38; m.rough=.22; if(uFrost>.001){ vec3 w=p; w.xy=rot(.6)*w.xy; w.yz=rot(.5)*w.yz; float f=fbm(w*2.1+2.2*fbm(w*1.3+5.)); m.alb=mix(m.alb,mix(vec3(.24,.32,.44),vec3(.80,.90,1.),smoothstep(.30,.70,f+.12*n.z)),uFrost); m.gloss*=1.-.6*uFrost; } return; }
   float hh=gTag; bool hero=id>=49.; float base=gTag; int part=int((id-(hero?50.:5.))/10.);
   if(hero){ hh=base<.5?.1:base<1.5?.5:base<2.5?.3:.9; } vec3 q=gQ,c=HUE(hh);
   if(part==1){ m.alb=vec3(.012,.010,.014); m.gloss=1.5; m.rough=.02; return; } if(part==2){ m.alb=vec3(.85,.04,.02); m.glow=vec3(.5,.02,.01); m.gloss=1.3; m.rough=.1; return; }
@@ -65,7 +65,7 @@ vec3 after(vec3 c,vec3 o,vec3 rd,float t){
 
 
 class World:
-    FONT, WIDE, BIG, LEAD, GLSL = 'Montserrat-ExtraBold.ttf', 5.3, 1.35, 1.12, GLSL
+    FONT, WIDE, BIG, LEAD, GLSL = 'Montserrat-ExtraBold.ttf', 4.9, 1.35, 1.12, GLSL
 
     DROPS = True                                                    # the words come down on threads
 
