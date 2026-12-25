@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: second **dialogue** film, `breakfast` (Fixation, 23 s), target still **paused**: a small demon in a cardigan lives on Red's shoulder, Blue never looks up from his bread, and then there is a scarf for each of them. New: a demon cast member, scarves, a snowed-in window seen from outside, a kitchen radio for the cold open: [[dialogue-film]].
 - 2026-12-25: **dialogue** for what.if.town, **paused** until Dylan has seen the sample: a verse acted as the dialogue of a small film (after a reel Dylan sent). First film `door`, 22 s of Won't Be the Same Again. A film is one yaml (sets, cast, shots, acting), so the next verse needs no code: [[dialogue-film]].
 - 2026-12-24 (17:27, Dylan on the sample: "These are both good"): **live**: `afterglow` on eye.trick.lab, one a day in one of `stare`'s two slots, as a trial reel.
 - 2026-12-24: `afterglow` for eye.trick.lab, **paused** until Dylan has seen the sample: stare's best idea in real 3D places. A frozen carousel (bay, reef, two mills) in the wrong colours, the count on the dot, and on the song's drop it starts to move in black and white and is seen in colour. The inducer is computed and checked with an adaptation model (`studio/stare/adapt.py`); [[styles]].

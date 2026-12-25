@@ -52,9 +52,9 @@ def test_a_script_asks_only_for_what_the_page_can_do(name):
     for s in S:
         assert set(s.get('hide') or []) <= here[s['set']] and set(s.get('props') or {}) <= here[s['set']] and set(s['act']) <= set(d['cast'])
         assert not words(s['cam']['from']) + words(s['cam']['to']) + words(s['cam']['fov'])
-        for a in s['act'].values():
+        for who, a in s['act'].items():
             assert set(values(a.get('mood', 'plain'))) <= MOODS and set(values(a.get('pose', 'stand'))) <= POSES
-            assert not words({k: v for k, v in a.items() if k not in ('mood', 'pose', 'lhand', 'rhand')}) and {x for k in ('lhand', 'rhand') for x in values(a.get(k, 'fist'))} <= {'fist', 'open', 'point'}
+            assert not words({k: v for k, v in a.items() if k not in ('mood', 'pose', 'lhand', 'rhand', 'seat', 'only')}) and a.get('seat', who) in d['cast'] and a.get('only', 'arm') == 'arm' and {x for k in ('lhand', 'rhand') for x in values(a.get(k, 'fist'))} <= {'fist', 'open', 'point'}
 
 
 def test_a_signed_number_without_its_zero_is_a_number():
@@ -65,6 +65,22 @@ def test_the_mouth_sings_when_he_does():
     np = pytest.importorskip('numpy'); d = D.load('door'); W = LY.words(SONG(d), d['verse'][0], d['verse'][1] + .3); m = np.array(D.mouths(d, W, SONG(d))['red'])[:, 0]; f = lambda t: int((t - d['from']) * D.FPS)
     assert m[:f(86.5)].max() == 0 and m[f(99.6):].max() == 0 and m[f(86.7):f(98.4)].max() > .7 and (m[f(86.7):f(98.4)] > .15).mean() > .5
     assert D.shapes('beer')[0][1][0] == 0 and D.shapes('more')[0][1][0] == 0                             # lips meet on b and m
+
+
+def test_the_breakfast():
+    np = pytest.importorskip('numpy'); d = D.load('breakfast'); W = LY.words(SONG(d), d['verse'][0], d['verse'][1] + .3); T = D.mouths(d, W, SONG(d)); m = np.array(T['red'])[:, 0] + np.array(T['out'])[:, 0]; f = lambda t: int((t - d['from']) * D.FPS)      # out: the same man in his coat
+    assert np.array(T['out'])[f(107.9):f(109.3), 0].max() > .5 and m[:f(96.6)].max() == 0 and m[f(109.8):].max() == 0 and m[f(96.8):f(109)].max() > .7
+    # the singer goes on after the confirmed words, and sings before them: only the band may be heard there
+    keys = sorted(d['music'].items()); assert [k for _, k in keys] == ['radio', 'full', 'bed', 'radio'] and 96.5 < keys[1][0] < 96.75 and 109.2 < keys[2][0] < 109.39
+    S = D.shots(d); red = [s for s in S if s['set'] == 'kitchen' and 'imp' in s['act'] and s['act']['imp'].get('seat')]
+    for s in red: assert list(s['act']).index(s['act']['imp']['seat']) < list(s['act']).index('imp')            # who carries it is placed first
+    blue = [s['act']['blue'] for s in S if s['t1'] <= 108.7 and 'blue' in s['act']]; assert all(b['gaze'][1] < -.5 for b in blue)            # he does not look up before the turn
+    assert d['cast']['out']['scarf'] == d['cast']['imp']['scarf'] == d['cast']['red']['scarf']
+
+
+def test_every_sound_can_be_drawn():
+    np = pytest.importorskip('numpy')
+    for n in NAMES: d = D.load(n); y = D.foley(d, int((d['to'] - d['from']) * 48000), 48000, float(d['from'])); assert np.isfinite(y).all() and np.abs(y).max() > .05
 
 
 def test_no_borrowed_names():
