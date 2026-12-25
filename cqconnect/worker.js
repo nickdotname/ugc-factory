@@ -79,11 +79,26 @@ async function whoIs(token) {
   return null;
 }
 
+// The free plan allows 1,000 KV lists a day for the whole account and 100,000 reads, so the waiting items are also named
+// in one key: when a list is refused, pickup reads that instead.
+async function remember(id, env) {
+  const ids = JSON.parse(await env.CONNECT_KV.get('waiting') || '[]');
+  await env.CONNECT_KV.put('waiting', JSON.stringify([...ids.filter((x) => x !== id), id].slice(-60)), { expirationTtl: HOLD_SECONDS });
+}
+
+async function waiting(env) {
+  const ids = new Set(JSON.parse(await env.CONNECT_KV.get('waiting') || '[]'));
+  try { for (const k of (await env.CONNECT_KV.list({ prefix: 'item:' })).keys) ids.add(k.name.slice(5)); } catch (_) { /* the day's lists are used up */ }
+  return [...ids];
+}
+
 async function hold(payload, env) {
   const proof = b64(crypto.getRandomValues(new Uint8Array(24)));
   const sealed = await encryptForGitHub({ ...payload, proof, at: new Date().toISOString() });
   const proofHash = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(proof)));
-  await env.CONNECT_KV.put('item:' + crypto.randomUUID(), JSON.stringify({ ...sealed, proofHash }), { expirationTtl: HOLD_SECONDS });
+  const id = crypto.randomUUID();
+  await env.CONNECT_KV.put('item:' + id, JSON.stringify({ ...sealed, proofHash }), { expirationTtl: HOLD_SECONDS });
+  await remember(id, env);
 }
 
 // Google's name for the app: public, it is in every sign-in link.
@@ -142,6 +157,7 @@ async function keep(token, expected, env) {
   const sealed = await encryptForGitHub({ token: t, username: who.username, ig_id: who.ig_id, host: who.host, proof, at: new Date().toISOString() });
   const proofHash = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(proof)));
   await env.CONNECT_KV.put('item:' + id, JSON.stringify({ ...sealed, proofHash }), { expirationTtl: HOLD_SECONDS });
+  await remember(id, env);
   return page('Connected ✓', `<p><b>@${esc(who.username)}</b> is connected. GitHub picks the token up within a few minutes and saves it; `
     + `nobody sees it. You can close this page.</p>`);
 }
@@ -217,11 +233,10 @@ else fetch('/connect/save',{method:'POST',headers:{'content-type':'application/j
     }
 
     if (path === '/connect/pickup' && request.method === 'GET') {
-      const list = await env.CONNECT_KV.list({ prefix: 'item:' });
       const items = [];
-      for (const k of list.keys) {
-        const v = await env.CONNECT_KV.get(k.name);
-        if (v) { const { proofHash, ...sealed } = JSON.parse(v); items.push({ id: k.name.slice(5), ...sealed }); }
+      for (const id of await waiting(env)) {
+        const v = await env.CONNECT_KV.get('item:' + id);
+        if (v) { const { proofHash, ...sealed } = JSON.parse(v); items.push({ id, ...sealed }); }
       }
       return new Response(JSON.stringify({ items }), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }

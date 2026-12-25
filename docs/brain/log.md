@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: taps read every 3 h instead of every 5 min, and token pickup no longer needs a KV list ([[traps]]).
 - 2026-12-25: **`cloudflare` workflow** (dispatch only): deploys the connect worker, gives it YT_CLIENT_SECRET, and keeps a dashboard sign-in for a month, so nobody has to sign in to Cloudflare for it.
 - 2026-12-25: **YouTube setup** (Dylan: "let's completely set up all the YouTube stuff first"): the band's own Google login, Cloud project and first channel @algorithmraces; the connect page also does YouTube (`/connect/yt`, list in `cqconnect/youtube.json`), token slots 17-30, a privacy page. Nothing posts until a channel is connected and in accounts.yaml.
 - 2026-12-25: **experiments**: algorithm.races race2 1 -> 2 a night (winning 4.25x, n=7; posts_per_day 9 -> 10). earth.data.live duel (6.85x, n=12) held: 11 a day already fills the 11 h window. [[reviews/2026-12-25-experiments]]
