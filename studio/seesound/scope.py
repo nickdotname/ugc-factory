@@ -101,7 +101,7 @@ def main(song, out, only=None):
             cv2.imwrite(os.path.join(out, 's%04d.png' % i), (np.clip(p, 0, 1)[..., ::-1] * 255).astype('u1'))
         return
     import soundfile as sf
-    sf.write(os.path.join(out, 'film.wav'), s['mix'], S.SR, subtype='PCM_24'); g, c = lamps(s); json.dump(dict(fps=FPS, n=N, gold=[round(float(v), 3) for v in g], teal=[round(float(v), 3) for v in c]), open(os.path.join(out, 'film.json'), 'w'))
+    sf.write(os.path.join(out, 'film.wav'), s['mix'], S.SR, subtype='PCM_24'); g, c = lamps(s); json.dump(dict(mark=S.mark(s), fps=FPS, n=N, gold=[round(float(v), 3) for v in g], teal=[round(float(v), 3) for v in c]), open(os.path.join(out, 'film.json'), 'w'))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (W, H), '-r', '30', '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv444p', os.path.join(out, 'scope.mp4')], stdin=subprocess.PIPE)
     for i in range(N): p.stdin.write((np.clip(D.frame(i), 0, 1)[..., ::-1] * 255).astype('u1').tobytes())
     p.stdin.close(); p.wait()
