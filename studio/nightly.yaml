@@ -371,6 +371,12 @@ targets:
     experiment: true
     per_night: 1
     join: 26                  # it picks the bar line where the song lifts most and starts about 9 s before it
+  - campaign: psy_station     # studio/headvoice_video.py (2026-12-25): "voice in our heads", a daily series: the top comment is what happens next
+    style: headvoice          # (docs/brain/headvoice.md). Paused until Dylan has seen episode 1; and it stays out of the nightly while each episode
+    paused: true              # waits for a comment: the film is made by the workflow `headvoice` and booked by hand. posts_per_day stays.
+    experiment: true
+    per_night: 1
+    join: 35
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     audio: instrumental   # 2026-12-18 Muse audit: no rap vocals under calm pages (studio/nightly.py instrumental)
     style: harmo

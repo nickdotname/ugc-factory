@@ -1,0 +1,57 @@
+# One episode of `headvoice` (psychedelic.station, "voice in our heads"; studio/headvoice/episodes.py), made on GitHub. Nothing is posted.
+#   read    the conversation is read by the paid voices (about 260 credits; the same words are never paid twice): voice/epN on the branch headvoice-out
+#   render  the film and its sheet, from the reading in the repo: epN.mp4, epN.json, epN_sheet.jpg on headvoice-out
+# A push to headvoice-try does the same before a merge; its message says what: "headvoice: ep 1 render" | "headvoice: ep 2 read"
+name: headvoice
+on:
+  workflow_dispatch:
+    inputs:
+      ep: {description: "episode number", required: true}
+      step: {type: choice, options: [render, read], default: render}
+  push:
+    branches: [headvoice-try]
+permissions:
+  contents: write
+concurrency: headvoice
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: {MSG: "${{ github.event.head_commit.message }}", EP: "${{ inputs.ep }}", STEP: "${{ inputs.step }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: What is asked
+        run: |
+          if [ -z "$EP" ]; then
+            [[ "$MSG" =~ ^headvoice:\ ep\ ([0-9]+)\ (read|render) ]] || { echo "STEP=none" >> "$GITHUB_ENV"; exit 0; }
+            EP=${BASH_REMATCH[1]}; STEP=${BASH_REMATCH[2]}
+          fi
+          [[ "$EP" =~ ^[0-9]+$ ]] || exit 1
+          printf 'EP=%s\nSTEP=%s\n' "$EP" "$STEP" >> "$GITHUB_ENV"
+      - name: Set up
+        if: env.STEP != 'none'
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1 libcairo2
+          pip install -q -r requirements.txt -r studio/requirements.txt
+      - name: Read it
+        if: env.STEP == 'read'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python studio/headvoice/read.py "$EP"
+      - name: Render it
+        if: env.STEP == 'render'
+        run: |
+          mkdir -p out; S="studio/songs/$(python -c "import sys; sys.path.insert(0, 'studio'); from headvoice.episodes import E; print(E[$EP]['song'])")"
+          CQ_KNOBS="{\"ep\": \"$EP\"}" python studio/headvoice_video.py "$S" 1 "$PWD/out/ep$EP.mp4"
+          CQ_KNOBS="{\"ep\": \"$EP\"}" python studio/headvoice_video.py "$S" 1 "$PWD/out/ep${EP}_sheet.jpg" --frames auto
+      - name: Put it on headvoice-out
+        if: env.STEP != 'none'
+        run: |
+          git config --global user.name ugc-factory; git config --global user.email "ugc-factory@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; O="$RUNNER_TEMP/o"
+          git clone -q --depth 1 --branch headvoice-out "$U" "$O" 2>/dev/null || { mkdir -p "$O"; git -C "$O" init -q -b headvoice-out; git -C "$O" remote add origin "$U"; }
+          if [ "$STEP" = read ]; then mkdir -p "$O/voice/ep$EP"; cp studio/headvoice/voice/ep$EP/* "$O/voice/ep$EP/"; else cp out/* "$O/"; fi
+          git -C "$O" add -A; git -C "$O" diff --cached --quiet || { git -C "$O" commit -q -m "headvoice ep $EP, $STEP"; git -C "$O" push -q origin headvoice-out; }

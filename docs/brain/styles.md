@@ -1610,3 +1610,6 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
   With the same grey picture and the same 11 s, this inducer beats stare's plain opposite by 19 to 46% in the model on draft stills of our four places (untested on people).
 - The carousel repeats every quarter turn, so 72 pictures make any length; lagoon and reef are filmed at 15 a second and filled in by flow.
   On the runner: carousel 10 minutes, lagoon 17 (whole job).
+
+## headvoice (psychedelic.station, paused, 2026-12-25)
+`studio/headvoice_video.py` and `studio/headvoice/`: "voice in our heads", a comment-driven comedy series with the duo at grandma's funeral. One song (Won't Be the Same Again) whose swell lands on the joke; exit 3 for any other. Everything else: [[headvoice]].
