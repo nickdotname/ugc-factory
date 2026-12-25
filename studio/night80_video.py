@@ -146,7 +146,7 @@ class Video:
         """How much of the city is lit: every drum hit wakes the next districts, all of it by the last quarter."""
         if not hasattr(self, '_lift'):
             c = next((x, y) for q, x, y in self.fr if q == 'city'); hs = [(f, s) for f, k, s in self.hits if c[0] - 1 <= f < c[0] + .74 * (c[1] - c[0]) and s > .45] or [(c[0], 1)]; tot = sum(s for _, s in hs); y = np.full(self.n, .004)
-            for f, s in hs: k = np.arange(self.n) - f; y += (.99 * s / tot) * np.clip(k / 4.0, 0, 1) * (k >= 0)
+            for f, s in hs: k = np.arange(self.n) - f; y += (.99 * s / tot) * np.clip((k + 1) / 2.5, 0, 1)
             self._lift = np.minimum(1.02, np.clip(y, 0, None) ** .62)
         return float(self._lift[i])
 
@@ -154,7 +154,7 @@ class Video:
         """Which windows of the last block are lit: {cell: level}. Ours is the last, and never goes out."""
         cells = p.plan['cells']; mine = p.plan['mine']; r = random.Random(self.seed + 5); order = [k for k in range(len(cells)) if k != mine]; r.shuffle(order); dark = set(order[:int(len(order) * .34)]); order = order[int(len(order) * .34):]
         hs = [f for f, k, s in self.hits if a - 1 <= f < a + .66 * (b - a) and s > .45] or [a + (b - a) * .1 * k for k in range(1, 7)]; per = len(order) / len(hs); lv = np.zeros(len(cells), np.float32); lv[mine] = 1.0
-        for k, c in enumerate(order): f = hs[min(len(hs) - 1, int(k / per))]; lv[c] = 1.0 - smooth((i - f) / 3.0)
+        for k, c in enumerate(order): f = hs[min(len(hs) - 1, int(k / per))]; lv[c] = 1.0 - smooth((i - f + 1) / 2.5)
         return lv
 
     # ---- a frame
@@ -178,7 +178,7 @@ class Video:
         z = 1.0 + .034 * (u if name != 'home' else 1 - u) ; dx = (.5 - u) * .010 * w * (1 if len(name) % 2 else -1)                              # the camera barely moves
         sc = w / W / z; M = np.array([[sc, 0, w / 2 - W / 2 * sc + dx * .8], [0, sc, h / 2 - H / 2 * sc]], np.float32); s = cv2.warpAffine(s, M, (W, H), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
         o = self.tab[(np.clip(s, 0, 7.99) * 8191.8).astype(np.int32)]; g = self.grain[i % 5] if i % 2 else self.grain[i % 5][:, ::-1]; o += (g * (2.1 + 1.6 * np.clip(o.mean(-1) / 90, 0, 1)))[..., None]
-        im = Image.fromarray(np.clip(o + .5, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA'); d.text((84, 1500), '♪', font=self.note_font, fill=(236, 226, 214, 175), anchor='ls'); d.text((110, 1500), self.credit, font=self.font, fill=(236, 226, 214, 175), anchor='ls'); return np.asarray(im)
+        im = Image.fromarray(np.clip(o + .5, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im, 'RGBA'); d.text((84, 306), '♪', font=self.note_font, fill=(236, 226, 214, 150), anchor='ls'); d.text((110, 306), self.credit, font=self.font, fill=(236, 226, 214, 150), anchor='ls'); return np.asarray(im)
 
     def window_mask(self, p, i, a, b):
         """The block's windows, each at its own level; ours turns from a lamp to the slow flicker of a television."""
@@ -227,7 +227,7 @@ class Video:
         if part == 'double':                                                    # the double: longer, softer, broken by the ripples
             hh = min(p.h - y1 + 6, int((y1 - y0) * 1.25)); f = cv2.resize(m[::-1], (x1 - x0, int((y1 - y0) * 1.25)))[:hh]; f = cv2.GaussianBlur(f, (0, 0), max(.8, .018 * k)); ya = int(fy) - int(.045 * k); g = p.ground[ya:ya + hh, x0:x1]; f = f[:g.shape[0]] * g * np.linspace(.80, .25, g.shape[0], dtype=np.float32)[:, None]; s[ya:ya + g.shape[0], x0:x1] *= (1 - f)[..., None]; return
         m = m * vis; lx, ly = light or (0, -1); e = max(1.0, .016 * k); sh = cv2.warpAffine(m, np.float32([[1, 0, -lx * e], [0, 1, -ly * e]]), (m.shape[1], m.shape[0])); rim = np.clip(m - sh, 0, 1); lum = glow[min(glow.shape[0] - 1, int((fy - .55 * k) / 8)), min(glow.shape[1] - 1, max(0, int(fx / 8)))]
-        body = np.array([.0045, .005, .011], np.float32) + lum * .012; s[y0:y1, x0:x1] = s[y0:y1, x0:x1] * (1 - m)[..., None] + (body * m[..., None] + rim[..., None] * np.minimum(lum * 1.5 + .012, .9)) * dim
+        body = np.array([.0045, .005, .011], np.float32) + lum * .004; s[y0:y1, x0:x1] = s[y0:y1, x0:x1] * (1 - m)[..., None] + (body * m[..., None] + rim[..., None] * np.minimum(lum * 1.5 + .012, .9)) * dim
 
     def walker(self, p, s, glow, i, a, b, part):
         from figure import figure
@@ -317,7 +317,7 @@ class Video:
                               '-maxrate', os.environ.get('CQ_MAXRATE', '14M'), '-bufsize', os.environ.get('CQ_BUFSIZE', '28M'), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
         for i in range(self.n): p.stdin.write(self.frame(i).tobytes())
         p.stdin.close(); p.wait(); aud = out[:-4] + '.m4a'; self.sound(aud)
-        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-shortest', '-movflags', '+faststart', out]); os.remove(tmp); os.remove(aud)
+        r = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', tmp, '-i', aud, '-map', '0:v', '-map', '1:a', '-c', 'copy', '-movflags', '+faststart', out]); os.remove(tmp); os.remove(aud)
         if r.returncode: sys.exit('mux failed')
         rec = K.record(); rec['pictures'] = 'modelled and rendered in Blender from primitives (studio/night80/)'; rec['plan'] = dict(shots=self.fr, window=[self.t0, self.t1], weather=self.weather)
         json.dump(rec, open(out[:-4] + '.json', 'w')); print('done %s %d frames, plates %.0f s, film %.0f s' % (out, self.n, self.made, time.time() - a0 - self.made), rec['knobs'], self.fr)

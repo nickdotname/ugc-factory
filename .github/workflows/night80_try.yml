@@ -11,12 +11,12 @@ concurrency: {group: night80-try, cancel-in-progress: false}
 jobs:
   list:
     runs-on: ubuntu-latest
-    outputs: {places: "${{ steps.l.outputs.places }}", film: "${{ steps.l.outputs.film }}", from: "${{ steps.l.outputs.from }}", one: "${{ steps.l.outputs.one }}"}
+    outputs: {places: "${{ steps.l.outputs.places }}", film: "${{ steps.l.outputs.film }}", from: "${{ steps.l.outputs.from }}", one: "${{ steps.l.outputs.one }}", from2: "${{ steps.l.outputs.from2 }}"}
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: studio/night80, fetch-depth: 1}
       - id: l
-        run: python3 -c 'import json;j=json.load(open("studio/night80/try.json"));print("places="+json.dumps(j["places"] or ["none"]));print("one="+("1" if j["places"] else ""));print("from="+str(j.get("plates_run","")));print("film="+("1" if j.get("film") else ""))' >> "$GITHUB_OUTPUT"
+        run: python3 -c 'import json;j=json.load(open("studio/night80/try.json"));print("places="+json.dumps(j["places"] or ["none"]));print("one="+("1" if j["places"] else ""));print("from="+str(j.get("plates_run","")));print("from2="+str(j.get("plates_run2","")));print("film="+("1" if j.get("film") else ""))' >> "$GITHUB_OUTPUT"
   place:
     needs: list
     if: needs.list.outputs.one == '1'
@@ -65,6 +65,9 @@ jobs:
       - uses: actions/download-artifact@v4
         if: needs.list.outputs.from != ''
         with: {pattern: "plates-*", path: plates, run-id: "${{ needs.list.outputs.from }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        if: needs.list.outputs.from2 != ''
+        with: {pattern: "plates-*", path: fresh, run-id: "${{ needs.list.outputs.from2 }}", github-token: "${{ github.token }}"}
       - uses: actions/download-artifact@v4
         if: needs.list.outputs.one == '1'
         with: {pattern: "plates-*", path: fresh}
