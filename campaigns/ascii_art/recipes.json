@@ -8488,6 +8488,170 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_cover_ascii_963471.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "cover_ascii",
+   "seed": 963471,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "window": [
+     71.12,
+     85.24
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_cover_ascii_929172.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 929172,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "window": [
+     21.18,
+     36.12
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "full_ride",
+   "file": "full-ride_s02_cover_ascii_576117.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 576117,
+   "window": [
+    31.47,
+    39.11
+   ],
+   "plan": {
+    "window": [
+     31.47,
+     39.11
+    ],
+    "piece": "stormsea",
+    "band": false,
+    "trial": false,
+    "title": "Storm at Sea",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "stormsea",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_cover_ascii_508332.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 508332,
+   "window": [
+    59.53,
+    65.99
+   ],
+   "plan": {
+    "window": [
+     59.53,
+     65.99
+    ],
+    "piece": "whale",
+    "band": false,
+    "trial": false,
+    "title": "Whale",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "whale",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.68,
+    "bass": 0.39,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
