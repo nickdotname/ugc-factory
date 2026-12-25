@@ -48,7 +48,7 @@ WHAT = {'madeof': ['work'], 'rise': ['film'], 'pangea': ['film'], 'journeys': ['
 WHAT.update(accel=['route', 'hook'], unhear=['line', 'hook'])      # 2026-12-24, sonic.dancer
 WHAT['inside'] = ['route', 'hunt']
 WHAT['jump'] = ['start', 'beyond', 'hero']
-WHAT.update(held=['night'])      # 2026-12-22, studio/held_video.py
+WHAT.update(subwayrules=['rule']); WHAT.update(held=['night'])      # 2026-12-22, studio/held_video.py
 WHAT.update(gags=['verse'], lyricmat=['verse', 'mat'], clones=['ask', 'palette'], rhymes=['verse', 'look'])
 WHAT.update(bandworlds=['opens', 'walk'])      # 2026-12-23, studio/bandworlds_video.py
 WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_video.py

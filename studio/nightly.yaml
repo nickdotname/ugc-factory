@@ -980,6 +980,12 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: nyc_daily     # studio/subway3d_video.py (2026-12-25): the rules every New Yorker knows, played by clay-like passengers; #1: never get in the empty car
+    style: subwayrules      # hours of Cycles: drawn by .github/workflows/subway_try.yml and booked by hand, never by the nightly run
+    paused: true            # until Dylan has seen the sample; posts_per_day unchanged
+    experiment: true
+    per_night: 0
+    join: 24
   - campaign: nyc_daily     # studio/slice_video.py (2026-12-22): one take round a New York block after a stolen slice, a hand-over every two seconds;
     style: slice            # he never looks up from his phone. Live 2026-12-23: Dylan saw the Jackson Heights sample, "looking good". It has the
     paused: false           # postcards' slot (config.yaml style_quota). The block (SUBJECT) is never the same two nights running. ~10 min on a runner.

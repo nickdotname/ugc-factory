@@ -1624,3 +1624,12 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
   With the same grey picture and the same 11 s, this inducer beats stare's plain opposite by 19 to 46% in the model on draft stills of our four places (untested on people).
 - The carousel repeats every quarter turn, so 72 pictures make any length; lagoon and reef are filmed at 15 a second and filled in by flow.
   On the runner: carousel 10 minutes, lagoon 17 (whole job).
+
+## subwayrules (nyc.daily.aesthetic, paused, 2026-12-25)
+`studio/subway3d_video.py` + `studio/subway3d/` (Blender, Cycles). The rules every New Yorker knows, played by clay-like passengers in a car of our own.
+**#1, never get in the empty car** (25.0 s, Subway Maintenance): frame 0 is a face flat against the window of a packed car, under the rule. He sees the next car empty; behind him
+everybody shakes their head on the beat; the doors open, he pops out like a cork, runs, and the doors shut on the bass drop (84.119 s in the song). Three bars of bliss, two sniffs, and the
+reason: a fish in a shirt and tie on his way to work. The train is held and the song stops dead; the fish pats the seat beside him; then the announcement is the singer alone,
+small and tinny, "that station is", the band comes back on "under" as the closed station goes by, and on "maintenance" his face meets the first window from the other side.
+- The words stand on the car's amber sign, each when it is sung; the sign tells the story with the sound off (next stop: fresh air / being held momentarily / that station is / under maintenance).
+- Hours of Cycles, so the nightly cannot make it: `.github/workflows/subway_try.yml`, at most six machines, booked by hand. How to make the next one: [[playbooks/subway-rules]].

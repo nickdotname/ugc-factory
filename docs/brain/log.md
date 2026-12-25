@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25: **`subwayrules`** for @nyc.daily.aesthetic, **paused** until Dylan has seen the sample: rule #1, never get in the empty car. A face flat on the glass in frame 0, the doors shut on the drop, the held train stops the song, and the announcement is the singer. Kit for more rules in `studio/subway3d`; [[playbooks/subway-rules]].
 - 2026-12-25 (09:49, Dylan): cartoons are exempt from the AI label, so narrated animations carry neither the caption line nor the label; `ai_voice` is only for a film that looks real.
 - 2026-12-25 (08:58, Dylan said yes): the cold openers are on for half of the lyric videos (`cold_open` in nightly.yaml).
 - 2026-12-25: **cold openers finished for `gags`** (still paused): a hook line and the opener that suits it on all eleven live verses, the film plays on the phone or in the balloon up to the switch, glass words are gone before the next ones, a missing clip or hook means a plain film, one line in nightly.yaml switches it on, dominoes at 0. [[styles]]

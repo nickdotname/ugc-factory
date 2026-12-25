@@ -7,6 +7,7 @@ SUNG = dict(that=106.43, station=106.77, **{'is': 107.85}, under=108.19, mainten
 LINE = 105.452                                                                                       # the bar of the song that sits on PA (beat 158 of its grid)
 WORD = {k: PA + v - LINE for k, v in SUNG.items()}; SPLAT = PA + 109.97 - LINE                          # his face meets the glass on "te-NANCE"
 CUTS = [('glass', 0), ('vista', BAR), ('no', 1.5 * BAR), ('run', OPEN), ('bliss', SHUT), ('lie', 4 * BAR), ('nose', SNIFF), ('him', LOOK), ('lurch', 5.5 * BAR), ('held', STOP), ('sign', PA), ('gone', GO), ('back', SPLAT - .10)]
+PATS, SCOOT = [STOP + k * BEAT for k in (1.33, 1.67, 2.75, 3.08)], STOP + 2.1 * BEAT                      # "sit, sit"; he makes room; "sit, sit"
 def shot(t): return [c for c in CUTS if t >= c[1] - 1e-4][-1]
 
 
@@ -68,7 +69,7 @@ class Film:
     def s_no(self, t, u, b, r, mv):
         self.B.show('PS', lamps=.95, warm=.15, sway=.10 * math.sin(t * 2.2)); self.out.show(mv * 9); h = abs(math.sin(math.pi * b)); self.pack(t, 1, gaze=(0, 0))
         self.hero.draw(at=(-.10, .40, -.15 + .025 * h), head=(.02 - .05 * h, .06 * math.sin(math.pi * b), 0), lid=(1.25, 1.25), low=(-1.15, -1.15), gaze=(.25 * math.sin(u * 5), 0), pupil=1.4, brow=(1.1, -.2), smile=1.25, open=.55, wide=1.25, lh=(-.27, -.24, 1.02 + .03 * h), rh=(.27, -.24, 1.02 + .03 * h))
-        self.look((0 + r, -1.12 + .10 * u, 1.40 + r), (0, .3, 1.46), 47, (0, .35, 1.36), 4.5); self.light(key=((-.30, -.62, 1.80), (-.1, .2, 1.2), 11, '#ffeed2'), rim=((.9, .55, 2.15), (0, .3, 1.4), 9, '#9fd0ff'), fill=((.8, -1.2, 1.0), (0, .2, 1.3), 6, '#ffd08a'))
+        self.look((0 + r, -1.12 + .10 * u, 1.40 + r), (0, .3, 1.425), 47, (0, .35, 1.36), 4.5); self.light(key=((-.30, -.62, 1.80), (-.1, .2, 1.2), 11, '#ffeed2'), rim=((.9, .55, 2.15), (0, .3, 1.4), 9, '#9fd0ff'), fill=((.8, -1.2, 1.0), (0, .2, 1.3), 6, '#ffd08a'))
 
     # 4. out like a cork, and in next door
     def s_run(self, t, u, b, r, mv):
@@ -119,7 +120,7 @@ class Film:
         self.hero.draw(at=(-.20 - .14 * go, 4.6 - 1.35 * go, .06 * abs(s1)), rot=(.18, .06 * s1, .05), head=(-.10, .05 * s2, 0), lid=(1.35, 1.35), low=(-1.2, -1.2), gaze=(0, .05), pupil=.7, brow=(1.2, -1.2), smile=-.7, open=.8, wide=1.05, green=.25, sweat=t, lf=(-.12, -.30 * s1, .12 * max(0, math.cos(ph))), rf=(.12, -.30 * s2, .12 * max(0, -math.cos(ph))), lh=(-.45, -.15 + .1 * wv, 1.42 + .10 * wv), rh=(.45, -.15 - .1 * wv, 1.42 - .10 * wv))
         self.him2(t, turn=-.35, gaze=-.3); p, q, f = self.CAM; self.look((p[0] + r, p[1], p[2] + r), q, f, (-.2, 3.6, 1.3), 3.0); self.stage(t, 1.)
 
-    def him2(self, t, **kw): self.fish.draw((1.15, 3.78, .455), **dict(dict(rz=-math.pi / 2 - .35, turn=-.35, gaze=-.55, t=t, mouth=.18, s=1.12), **kw))
+    def him2(self, t, **kw): m = min(1, max(0, (t - SCOOT) / .3)); self.fish.draw((1.15, 3.78 + .42 * K.ease(m, 0, 1), .455 + .07 * math.sin(math.pi * m)), **dict(dict(rz=-math.pi / 2 - .35, turn=-.35, gaze=-.55, t=t, mouth=.18, s=1.12), **kw))
     SIGN = ((.12, 2.84, 2.05), -.19)
 
     def two(self, t, **kw):
@@ -128,7 +129,7 @@ class Film:
 
     CAM = ((-.22, .98, 1.18), (.44, 4.4, 1.38), 56)
     def s_held(self, t, u, b, r, mv):
-        jolt = K.ring(u, 4.5, 17); self.B.show('', lamps=.62, warm=.25, sway=.45 * jolt); self.B.say(['BEING HELD', 'MOMENTARILY'], None, *self.SIGN); self.out.show(mv * 9); g = K.ease(u, .3, 2.6); pat = sum(math.sin(math.pi * min(1, max(0, (u - k * BEAT) / .22))) for k in (1.67, 2.0, 2.67, 3.0))
+        jolt = K.ring(u, 4.5, 17); self.B.show('', lamps=.62, warm=.25, sway=.45 * jolt); self.B.say(['BEING HELD', 'MOMENTARILY'], None, *self.SIGN); self.out.show(mv * 9); g = K.ease(u, .3, 2.6); pat = sum(math.sin(math.pi * min(1, max(0, (t - k) / .22))) for k in PATS)
         yw = float(K.keys(u, (.95, 0), (1.15, .75), (1.95, .75), (2.12, 0))); self.two(t, rot=(.20 * jolt, 0, .12), head=(.05, .04 * jolt, yw), rh=(.075 + .17 * math.sin(yw), -.40 + .06 * yw, 1.185), green=.25 + .55 * g, puff=1.0 * K.ease(u, .15, .4) + .12 * math.sin(t * 23) * g, lid=[1.25 - .15 * g] * 2, low=[-1.1] * 2, gaze=(float(K.keys(u, (.75, 0), (.95, .95), (2.0, .95), (2.15, 0))), 0), pupil=.8, brow=(.8, -.9), smile=-.35, wide=.45, sweat=t)
         self.him2(t, blink=max(0, 1 - abs(u - 1.45) / .08), pat=pat)
         p, q, f = self.CAM; self.look((p[0], p[1] + .06 * u, p[2] + .02 * jolt), q, f, (-.2, 3.3, 1.3), 3.0, roll=.035 * jolt); self.stage(t, .85)

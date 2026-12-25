@@ -68,13 +68,13 @@ def sound(song_dir, out):
     # held: brakes, couplings, the hum of a train that does nothing
     u = tt(.5); put(F.STOP - .42, (np.sin(2 * np.pi * (1850 - 500 * u) * u) + .5 * np.sin(2 * np.pi * (2790 - 700 * u) * u)) * np.sin(np.pi * u / .5) ** 2, .16); u = tt(.5); put(F.STOP, np.sin(2 * np.pi * 70 * u + 6 * np.exp(-u * 40)) * np.exp(-u * 18), 1.5); put(F.STOP + .03, nz(.5, 2500, 9000) * np.exp(-u * 7), .5)
     d = F.GO - F.STOP; u = tt(d); hum = sum(k_ * np.sin(2 * np.pi * f_ * u + p_) for f_, k_, p_ in ((60, .5, 0), (120, .8, 1), (240, .55, 2), (360, .3, .4), (600, .12, 1.4))) + .22 * nz(d, 300, 2600); put(F.STOP, hum * np.minimum(1, np.minimum(u / .12, (d - u) / .05)), .10)
-    for j in (1.67, 2.0, 2.67, 3.0): u = tt(.12); put(F.STOP + j * B + .20, .8 * nz(.12, 250, 1500) * np.exp(-u * 45) + np.sin(2 * np.pi * 170 * u) * np.exp(-u * 40), .62, .4)
+    for j in F.PATS + [F.SCOOT + .12]: u = tt(.12); put(j + .18, .8 * nz(.12, 250, 1500) * np.exp(-u * 45) + np.sin(2 * np.pi * 170 * u) * np.exp(-u * 40), .62, .4)
     u = tt(.05); put(F.PA - .52, nz(.05, 900, 3000) * np.exp(-u * 60), .7); put(F.PA - .45, nz(.45, 700, 3200), .035)
     for d, f0 in ((0, 587), (.18, 440)): u = tt(.42); put(F.PA - .42 + d, T.low(np.sin(2 * np.pi * f0 * u) + .4 * np.sin(6 * np.pi * f0 * u), 2600) * np.exp(-u * 9), .30)
     # through the closed station: every column a breath of air. Then his face
     for j in range(5): u = tt(.24); put(F.GO + .02 + j * B / 2, nz(.24, 250, 1800) * np.sin(np.pi * u / .24) ** 2, .30, .4)
     u = tt(.25); put(F.SPLAT, np.sin(2 * np.pi * 105 * u + 4 * np.exp(-u * 40)) * np.exp(-u * 20) + .7 * nz(.25, 300, 2200) * np.exp(-u * 40), 1.3); squeak(F.SPLAT + .38, .36, 900, 480, .20)
-    y = mix + fx; y *= np.interp(t, [0, .008, F.DUR - .02, F.DUR - .001], [0, 1, 1, .0])[:, None]; y *= 10 ** ((-12.6 - T.loud(y)) / 20); y = np.tanh(y * .95) / .95 * .92; sf.write(out, y, SR)
+    y = mix + fx; y *= np.interp(t, [0, .008, F.DUR - .02, F.DUR - .001], [0, 1, 1, .0])[:, None]; y *= 10 ** ((-12.0 - T.loud(y)) / 20); y = np.tanh(y * .95) / .95 * .92; sf.write(out, y, SR)
     p = lambda a_, b_: round(T.loud(y[S(a_):S(b_)]), 1); return dict(coats=p(0, F.OPEN), song=p(F.SHUT, F.STOP), held=p(F.STOP + .3, F.PA - .5), ceiling=p(F.PA, F.GO), back=p(F.GO, F.DUR), whole=p(0, F.DUR), peak=round(float(np.abs(y).max()), 2))
 
 
@@ -82,7 +82,7 @@ def plates(title):
     """The rule (up to the doors) and the song's name, as clear pictures of the film's size."""
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     f = lambda k, s: ImageFont.truetype(os.path.join(os.path.dirname(HERE), 'fonts', k), s); out = []
-    for rows in ([(RULE[0], f('Inter-Bold.otf', 54), 196, (255, 210, 48)), (RULE[1], f('Inter-Bold.otf', 92), 280, (255, 255, 255)), (RULE[2], f('Inter-Bold.otf', 92), 380, (255, 255, 255))], [(title, f('Inter-SemiBold.otf', 34), 1476, (255, 255, 255))]):
+    for rows in ([(RULE[0], f('Inter-Bold.otf', 54), 196, (255, 210, 48)), (RULE[1], f('Inter-Bold.otf', 92), 280, (255, 255, 255)), (RULE[2], f('Inter-Bold.otf', 92), 380, (255, 255, 255))], [(title, f('Inter-SemiBold.otf', 34), 1532, (255, 255, 255))]):
         sh = Image.new('RGBA', (1080, 1920)); d = ImageDraw.Draw(sh); [d.text((540, y + 3), s, font=k, fill=(8, 6, 20, 235), anchor='mm', stroke_width=3, stroke_fill=(8, 6, 20, 235)) for s, k, y, _c in rows]; im = Image.alpha_composite(sh.filter(ImageFilter.GaussianBlur(9)), sh.filter(ImageFilter.GaussianBlur(3))); d = ImageDraw.Draw(im); [d.text((540, y), s, font=k, fill=c + (255,), anchor='mm') for s, k, y, c in rows]; out.append(im)
     return out
 

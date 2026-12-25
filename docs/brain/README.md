@@ -24,6 +24,7 @@ An Obsidian vault (open `docs/brain/` as a vault, or just read it on GitHub). Ev
 Playbooks (step by step):
 - [[add-account]]: a new Instagram account, from signup to its first post
 - [[add-song]]: a new song (with or without vocals)
+- [[subway-rules]]: the next rule of the subway (nyc.daily.aesthetic, 3D, booked by hand)
 - [[new-format]]: a new video style
 - [[health-check]]: is everything posting? what to look at, in order
 - [[add-youtube-channel]]: a YouTube channel posting Shorts through the direct publisher
