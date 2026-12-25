@@ -43,6 +43,11 @@ def join(a, k, b, e=14):
     w = np.clip((d - e * .8 - n * e * .35) / 3 + .5, 0, 1)[..., None]; return a * w + b * (1 - w)
 
 
+def plain(x):
+    """The strokes without the bare, worn spots of the canvas: they read as stains when they come back every hand's breadth."""
+    m = np.median(x.reshape(-1, 3), 0); d = x - m; f = np.clip((np.abs(d).max(-1, keepdims=True) - 16) / 22, 0, 1); f = cv2.GaussianBlur(cv2.dilate(f.astype('f4'), np.ones((5, 5), 'u1')), (0, 0), 2)[..., None]; return m + d * (1 - .8 * f)
+
+
 def grid(a, b, h):
     """Points of an upright wall from floor point a to b (x, z), h high, row 0 at the top."""
     L = np.hypot(b[0] - a[0], b[1] - a[1]); w, n = int(L * PX), int(h * PX); u, v = np.meshgrid((np.arange(w) + .5) / w, (np.arange(n) + .5) / n); return np.stack([a[0] + (b[0] - a[0]) * u, h * (1 - v), a[1] + (b[1] - a[1]) * u], -1)
@@ -84,7 +89,7 @@ def bake(scan, out):
     x0, x1, z0, z1 = -6.0, 2.2, -.6, 6.4; S = 520; n, w = int((z1 - z0) * S), int((x1 - x0) * S); X, Z = np.meshgrid(x0 + (np.arange(w) + .5) / S, z1 - (np.arange(n) + .5) / S); p = np.stack([X, 0 * X, Z], -1).astype('f4')
     c, k = lay(img, m, p); inside = (X > R.LX + .02); k &= inside & (Z < 3.6)
     q = tile(img, 'floor', n, w, 132, 16); A('floor', join(c, k, q, 26)); say('floor')
-    A('ceil', P.recolour(tile(img, 'wall2', 900, 900, 60, 17), (196, 176, 160), .7, .6)); A('red', tile(img, 'red', 1100, 1500, 84, 18)); A('cream', tile(img, 'cream', 1100, 1500, 64, 19)); say('cloth')
+    A('ceil', P.recolour(tile(img, 'wall2', 900, 900, 60, 17), (196, 176, 160), .7, .6)); A('red', plain(tile(img, 'red', 1100, 1500, 84, 18))); A('cream', tile(img, 'cream', 1100, 1500, 64, 19)); say('cloth')
     for i, (n, b) in enumerate((('bed', 110), ('head', 60), ('chair', 34), ('rush', 70), ('table', 36), ('green', 60), ('lime', 80), ('dark', 18), ('wall', 70), ('door', 60), ('white', 70))): A('s_' + n, tile(img, n, 800, 800, b, 30 + i))
     A('s_rail', P.recolour(cv2.imread(os.path.join(out, 's_head.jpg')).astype('f4'), (38, 142, 172), 1.0, .9)); say('stuffs')
     w = cv2.imread(os.path.join(out, 'cream.jpg')).astype('f4'); A('pale', P.recolour(w, (196, 226, 232), .8, .55)); g = cv2.imread(os.path.join(out, 's_green.jpg')).astype('f4'); A('leaf0', P.recolour(g, (56, 118, 82), 1.0, .9)); A('leaf1', P.recolour(g, (74, 120, 60), 1.0, .8)); w = cv2.imread(os.path.join(out, 's_white.jpg')).astype('f4'); A('ceil2', P.recolour(w, (176, 206, 202), .8, .6))
