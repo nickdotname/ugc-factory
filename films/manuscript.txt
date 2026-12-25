@@ -1,0 +1,9 @@
+frame 0 of 558
+frame 100 of 558
+frame 200 of 558
+frame 300 of 558
+frame 400 of 558
+frame 500 of 558
+done /home/runner/work/ugc-factory/ugc-factory/out/films/manuscript.mp4 18.6 s
+opener phone: 2.60 s, the switch at 157.20 in the song, 17.0 s in all; put in front in 62 s
+152 seconds in all
