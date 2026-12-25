@@ -9122,6 +9122,172 @@
    },
    "lyrics_proven": true,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_stopit_96355.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 96355,
+   "window": [
+    16.31,
+    23.07
+   ],
+   "plan": {
+    "things": [
+     "rocket"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "rocket",
+    "sky": "noon",
+    "ask": "timing",
+    "duo": "none",
+    "world": "snow",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.93,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_stopit_200298.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 200298,
+   "window": [
+    30.35,
+    47.25
+   ],
+   "plan": {
+    "things": [
+     "toilet",
+     "crate",
+     "piano",
+     "umbrella",
+     "chair"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "toilet",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "town",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.89,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_stopit_824126.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 824126,
+   "window": [
+    33.71,
+    44.24
+   ],
+   "plan": {
+    "things": [
+     "sofa"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "sofa",
+    "sky": "noon",
+    "ask": "timing",
+    "duo": "none",
+    "world": "snow",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.43,
+    "drums": 0.43,
+    "bass": 0.3,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "full_ride",
+   "file": "full-ride_s01_stopit_199096.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 199096,
+   "window": [
+    17.23,
+    27.93
+   ],
+   "plan": {
+    "things": [
+     "chair",
+     "tv",
+     "pumpkin"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "chair",
+    "sky": "noon",
+    "ask": "stop",
+    "duo": "elf",
+    "world": "snow",
+    "mode": "three",
+    "opener": "none",
+    "credit": "end",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.71,
+    "bass": 0.63,
+    "other": 0.49
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
