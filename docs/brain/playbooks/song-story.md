@@ -45,9 +45,9 @@ The bass leaves the record at 79.07 and is back at 84.2; the confirmed words run
 | 7 | 86.64 | **the whole band** "I'm crying" | light; she is, and laughing |
 | 7-8 | 87.35 | "we could have been so much more" | the house cut open: she dances with the broom, he with the coat stand, one above the other; the words are on the floor between them |
 | 9 | 89.35 | "Baby girl you threw it away" | she throws the broom away |
-| 10 | 90.6 | "and you'll be regretting that" | it hits the flower pot, which lands on "regretting"; she winces |
-| 11 | 92.93 | "I don't care, I don't ..., I don't care" | a shrug on "care"; both go wild; the whole town's windows light on the beat |
+| 10 | 90.86 | "and you'll be regretting that" | it hits the flower pot, which lands on "regretting"; she winces |
+| 11 | 92.93 | "I don't care, I don't ..., I don't care" | a shrug on "care"; both go wild; down through the house while the windows of the town light on the beat |
 | 12-14 | 95.57 | "every night I'm sitting here trying not to get another beer" | the man below them, dust on his head; the bottle walks towards him with every thump |
 | 14-15 | 98.9 | the band through a ceiling again | he reaches for a broom. Bang, bang: the first picture |
 
-Songs carry: 79.07 to 86.6 (7.5 s, silence into the voice alone) and 86.64 to 98.9 (12.3 s, the whole band). No talk after second 2.
+The song carries: 79.07 to 86.6 (7.5 s, silence into the voice alone) and 86.64 to 98.9 (12.3 s, the whole band). Nobody speaks after second 2.4.
