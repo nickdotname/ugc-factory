@@ -8771,6 +8771,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "fixation",
+   "file": "fixation_s02_turbine_780697.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "turbine",
+   "seed": 780697,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "t0": 80.3,
+    "land": 12.8,
+    "steps": 14,
+    "swap": 5.23,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "night",
+    "rotor": "three",
+    "yaw": "62",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
