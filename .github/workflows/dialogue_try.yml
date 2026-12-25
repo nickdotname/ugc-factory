@@ -1,0 +1,54 @@
+# Stills or a finished sample of a "verse as dialogue" film (studio/dialogue_video.py), for review. Runs only on pushes to the
+# dialogue-try branch; the first line of the commit message says what: "stills door 0,1.4,2.9" (or "auto") or "video door".
+# Results: branch dialogue-out (take single files from it).
+name: dialogue-try
+on:
+  push:
+    branches: [dialogue-try]
+permissions:
+  contents: write
+concurrency:
+  group: dialogue-try
+  cancel-in-progress: false
+jobs:
+  dialogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ASK: ${{ github.event.head_commit.message }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: setup
+        run: |
+          bash scripts/apt_install.sh ffmpeg fonts-liberation fonts-dejavu-core fonts-inter libsndfile1 imagemagick
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q -r requirements.txt -r studio/requirements.txt pyyaml
+          bash studio/animkit/setup.sh
+      - name: make
+        run: |
+          read -r MODE SCRIPT TIMES REST <<< "$(printf '%s' "$ASK" | head -1)"; mkdir -p out
+          [[ "$SCRIPT" =~ ^[a-z0-9_]+$ ]] || exit 1
+          export CQ_KNOBS="{\"script\":\"$SCRIPT\"}"
+          SONG=$(cd studio && python -c "import sys, dialogue_video as D; print(D.load(sys.argv[1])['song'])" "$SCRIPT")
+          if [ "$MODE" = stills ]; then
+            [[ "$TIMES" =~ ^[0-9.,a-z]+$ ]] || exit 1
+            timeout 1500 python studio/dialogue_video.py "studio/songs/$SONG" 1 X --frames "$TIMES" | tee log.txt
+            D=$(grep -o '/tmp/dialogue-[^/ ]*/snaps' log.txt | tail -1)
+            montage $(ls "$D"/frame-*.png | sort -V) -resize 400x -tile 6x -geometry +4+4 -quality 88 "out/$SCRIPT-stills.jpg"
+          else
+            time timeout 2100 python studio/dialogue_video.py "studio/songs/$SONG" 1 "out/$SCRIPT.mp4" 2>&1 | tail -20
+            ffmpeg -v error -y -i "out/$SCRIPT.mp4" -vf "fps=2,scale=270:-2,tile=9x5" -frames:v 1 -q:v 3 "out/$SCRIPT-sheet.jpg"
+          fi
+          ls -la out
+      - name: publish to dialogue-out
+        run: |
+          ls out/* >/dev/null 2>&1 || exit 1
+          git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5; do
+            rm -rf "$RUNNER_TEMP/o"; git clone -q --depth 1 --branch dialogue-out "$U" "$RUNNER_TEMP/o" 2>/dev/null || { mkdir -p "$RUNNER_TEMP/o" && git -C "$RUNNER_TEMP/o" init -q -b dialogue-out && git -C "$RUNNER_TEMP/o" remote add origin "$U"; }
+            cp out/* "$RUNNER_TEMP/o/" && (cd "$RUNNER_TEMP/o" && git add -A && git commit -qm "dialogue samples" && git push -q origin dialogue-out) && break
+            sleep $((i * 5))
+          done
