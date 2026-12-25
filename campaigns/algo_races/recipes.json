@@ -4645,6 +4645,61 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_mazedash_955672.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "mazedash",
+   "seed": 955672,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "lineup": [
+     "right",
+     "greedy",
+     "dfs",
+     "coin"
+    ],
+    "t0": 84.92,
+    "t1": 101.537,
+    "land": 413,
+    "rows": 21,
+    "steps": {
+     "right": 57,
+     "greedy": 68,
+     "dfs": 56,
+     "coin": null
+    },
+    "order": [
+     "dfs",
+     "right"
+    ],
+    "caught": [
+     "greedy",
+     "coin"
+    ],
+    "lead_changes": 7
+   },
+   "knobs": {
+    "winner": "dfs",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
