@@ -3,7 +3,7 @@
     python studio/night80/render.py PLACE SEED OUT_DIR W H SPP ['{"word": "VIDEO"}'] [group,group]
 
 base.npy: the blue hour alone, no lamp lit. l_<group>.npy: one group of lamps alone. win.npy: the far windows (R how
-bright, G/R when each comes on, B/R how white). depth.npy: metres / 1000. plan.json: where things are on screen. Light
+bright, G/R when each comes on, B/R how white); winr.npy: the same with their reflections, cleaned. depth.npy: metres / 1000. plan.json: where things are on screen. Light
 adds, so any mix of the lamps is a plain sum of these pictures: the song plays them afterwards for the price of a sum."""
 import json, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -59,7 +59,7 @@ def main(place, seed, out, w, h, spp, opts, want=None):
     for g in S.groups:
         if not keep(g): continue
         only(S, g); S.s.cycles.samples = spp
-        if g == 'win': S.s.cycles.use_denoising = False; S.s.cycles.samples = max(24, spp // 2); shoot(S, os.path.join(out, 'win.exr')); S.s.cycles.use_denoising = True
+        if g == 'win': S.s.cycles.use_denoising = False; S.s.cycles.samples = max(24, spp // 2); S.s.cycles.glossy_bounces = S.s.cycles.diffuse_bounces = 0; shoot(S, os.path.join(out, 'win.exr')); S.s.cycles.use_denoising = True; S.s.cycles.glossy_bounces = 2; shoot(S, os.path.join(out, 'winr.exr')); S.s.cycles.glossy_bounces = S.s.cycles.diffuse_bounces = 3
         else: shoot(S, os.path.join(out, 'l_%s.exr' % g))
     if keep('depth'): depth(S, os.path.join(out, 'depth.exr'), 8)
     if place in places.MOVERS and keep('mover'):                        # the thing that slides through, on nothing

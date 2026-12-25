@@ -48,13 +48,15 @@ class Place:
     def __init__(self, name, d, size):
         self.name, self.w, self.h = name, *size; rd = lambda n: plates.read(os.path.join(d, n), size)
         with open(os.path.join(d, 'plan.json')) as fh: self.plan = json.load(fh)
-        ns = plates.names(d); self.base = rd('base'); self.lights = {n[2:]: rd(n) for n in ns if n.startswith('l_')}; w = rd('win') if 'win' in ns else np.zeros((self.h, self.w, 3), np.float32)
-        br = np.minimum(w[..., 0], 3.0); on = br > .004; self.order = np.where(on, np.clip(w[..., 1] / np.maximum(w[..., 0], 1e-4), 0, 1), 0).astype(np.float32); wh = np.where(on, np.clip(w[..., 2] / np.maximum(w[..., 0], 1e-4), 0, 1), 0)[..., None]
-        self.win = (br[..., None] * (COOL * (1 - wh) + HOT * wh)).astype(np.float32); self.depth = rd('depth')[..., 0] * 1000
+        ns = plates.names(d); self.base = rd('base'); self.lights = {n[2:]: rd(n) for n in ns if n.startswith('l_')}; w = rd('win') if 'win' in ns else np.zeros((self.h, self.w, 3), np.float32); self.mirror = rd('winr') if 'winr' in ns else None
+        self.depth = rd('depth')[..., 0] * 1000
         self.mover = [rd('mover_base'), rd('mover_light')] if 'mover_base' in ns else None
         cx, cy, cz, fov, sh = self.plan['cam']; v, u = np.mgrid[0:self.h, 0:self.w].astype(np.float32); u = ((u + .5) / self.w - .5) * fov; v = ((.5 - (v + .5) / self.h) + sh) * fov * 16 / 9
         far = self.depth / np.sqrt(u * u + v * v + 1); self.y = cy + far; self.z = cz + far * v; self.cam = (cx, cy, cz, fov, sh)
         self.ground = cv2.GaussianBlur((self.z < .35).astype(np.float32), (0, 0), self.w / 540)
+        if self.mirror is not None: g = self.ground[..., None] > .5; w = np.where(g, self.mirror, w)
+        br = np.minimum(w[..., 0], 3.0); on = br > .004; self.order = np.where(on, np.clip(w[..., 1] / np.maximum(w[..., 0], 1e-4), 0, 1), 0).astype(np.float32); wh = np.where(on, np.clip(w[..., 2] / np.maximum(w[..., 0], 1e-4), 0, 1), 0)[..., None]
+        self.win = (br[..., None] * (COOL * (1 - wh) + HOT * wh)).astype(np.float32)
 
     def at(self, x, y, z):
         """A point of the world on the plate, in pixels, and pixels a metre there."""
@@ -161,6 +163,7 @@ class Video:
         warm += p.win * (k[..., None] if np.ndim(k) else k)
         s += warm; glow = cv2.GaussianBlur(cv2.resize(warm, (w // 8, h // 8), interpolation=cv2.INTER_AREA), (0, 0), 5)
         if name == 'laundry': self.tumble(p, s, i)
+        if name == 'motel': self.pool(p, s, i)
         if p.mover is not None: self.bus(p, s, i, a, b, glow)
         self.walker(p, s, glow, i, a, b); self.wet(p, s, i); self.air(p, s, glow, i, name)
         hot = np.minimum(np.maximum(cv2.resize(s, (w // 4, h // 4), interpolation=cv2.INTER_AREA) - .45, 0), 5)
@@ -177,7 +180,11 @@ class Video:
         m[int(y0 * p.h) - 3:int(y1 * p.h) + 3, int(x0 * p.w) - 3:int(x1 * p.w) + 3] = 0
         for (q0, q1), v in zip(p.plan['wins'], lv):
             if v > 0: m[int(q0[1] * p.h) - 2:int(q1[1] * p.h) + 3, int(q0[0] * p.w) - 2:int(q1[0] * p.w) + 3] = v
-        return m
+        col = {}                                                     # each column's streak in the road is as bright as what is left above it
+        for (q0, q1), v in zip(p.plan['wins'], lv): col.setdefault(q0[0], [q1[0], []])[1].append(float(v))
+        y = int(np.argmax(p.ground.max(1) > .5)); xs, vs = [], []
+        for x, (x2, q) in sorted(col.items()): xs.append((x + x2) / 2 * p.w); vs.append(.95 * float(np.mean(q)) ** .7)
+        m[y:] = np.interp(np.arange(p.w), xs, vs, left=.9, right=.9).astype(np.float32); return m
 
     def tumble(self, p, s, i):
         """The wash going round behind the lit doors."""
@@ -188,6 +195,15 @@ class Video:
                 q = a0 + j * 2.1 + .5 * math.sin(a0 + j); ax, ay = cx + math.cos(q) * R * .52 - x0, cy + abs(math.sin(q * .5)) * R * .3 + math.sin(q) * R * .45 - y0
                 cv2.ellipse(k_, (int(ax * 16), int(ay * 16)), (int(R * .42 * 16), int(R * .27 * 16)), math.degrees(q), 0, 360, 255, -1, cv2.LINE_AA, 4)
             s[y0:y1, x0:x1] *= (1 - .72 * k_.astype(np.float32) / 255)[..., None]
+
+    def pool(self, p, s, i):
+        """Light through moving water: thin bright lines that wander over the pool's floor."""
+        if not hasattr(p, 'pl'):
+            q = np.array([[a * p.w, b * p.h] for a, b, *_ in p.plan['water']], np.float32); m = np.zeros((p.h, p.w), np.uint8); cv2.fillPoly(m, [(q * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); y0, y1 = max(0, int(q[:, 1].min())), min(p.h, int(q[:, 1].max()) + 1)
+            v, u = np.mgrid[y0:y1, 0:p.w].astype(np.float32); cx, cy, cz, fov, sh = p.cam; d = np.maximum((cz - .16) / np.maximum(-((.5 - v / p.h) + sh) * fov * 16 / 9, 1e-3), 1); p.pl = (y0, y1, m[y0:y1].astype(np.float32) / 255, (u / p.w - .5) * fov * d, d)
+        y0, y1, m, X, Y = p.pl; t = i / FPS * .9; X = X + .5 * np.sin(Y * 1.1 + t); Y = Y + .5 * np.sin(X * 1.3 - t * .8); c = np.zeros_like(X)
+        for k, (a, f) in enumerate(((.3, 1.5), (1.45, 1.8), (2.4, 1.3))): c += np.abs(np.sin((X * math.cos(a) + Y * math.sin(a)) * f + t * (1 if k % 2 else -1) + 1.2 * np.sin(X * .7 * f + k)))
+        c = np.clip(1 - c / 1.25, 0, 1) ** 1.5; s[y0:y1] *= (1 + m * (1.9 * c - .18))[..., None]
 
     def stamp(self, p, s, glow, polys, at, face, dist, height, light=None, mirror=True, dim=1.0):
         """A flat figure into the picture: near-black, a thin warm edge on the side the light is, its dark double in the wet."""

@@ -93,12 +93,17 @@ class Scene:
             b.inputs['Specular IOR Level'].default_value = .55 + .4 * wet
         self._finish(m, b.outputs[0]); self.mats[name] = m; return name
 
-    def glow(self, name, group, rgb=WARM, power=3.0):
-        """Something that gives light, played by `group`."""
+    def glow(self, name, group, rgb=WARM, power=3.0, gloss=False):
+        """Something that gives light, played by `group`. gloss: it mirrors as well (a lit pool)."""
         if name in self.mats: return name
         m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
         e = nt.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = (*rgb, 1); e.inputs[1].default_value = power
-        self._finish(m, e.outputs[0]); self.mats[name] = m; self.groups.setdefault(group, []).append((e.inputs[1], power)); return name
+        sh = e.outputs[0]
+        if gloss:
+            b = nt.nodes.new('ShaderNodeBsdfPrincipled'); b.inputs['Base Color'].default_value = (.004, .012, .05, 1); b.inputs['Roughness'].default_value = .07; b.inputs['Specular IOR Level'].default_value = .7
+            n = nt.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = 1.1; nt.links.new(nt.nodes.new('ShaderNodeNewGeometry').outputs['Position'], n.inputs['Vector']); bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .12; bp.inputs['Distance'].default_value = .1; nt.links.new(n.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs[0], b.inputs['Normal'])
+            ad = nt.nodes.new('ShaderNodeAddShader'); nt.links.new(sh, ad.inputs[0]); nt.links.new(b.outputs[0], ad.inputs[1]); sh = ad.outputs[0]
+        self._finish(m, sh); self.mats[name] = m; self.groups.setdefault(group, []).append((e.inputs[1], power)); return name
 
     def _winmat(self):
         """Far windows carry (how bright, bright x when it comes on, bright x how white) in a colour attribute."""
@@ -276,10 +281,10 @@ class Scene:
         r = self.r; pts = [(x + lean * (k / 10) ** 2, y, h * k / 10) for k in range(11)]
         for k, (a, b) in enumerate(zip(pts, pts[1:])): self.beam(m, a, b, .34 - .016 * k)
         cx, cz = pts[-1][0], h
-        for k in range(17):
-            a = 2 * math.pi * k / 17 + r.uniform(-.1, .1); L = r.uniform(2.3, 3.3); up = r.uniform(.1, .9); prev = None
+        for k in range(23):
+            a = 2 * math.pi * k / 23 + r.uniform(-.1, .1); L = r.uniform(2.3, 3.3); up = r.uniform(.1, .9); prev = None
             for j in range(9):
-                t = j / 8; px, pz = cx + math.cos(a) * L * t, cz + up * math.sin(math.pi * t * .7) - 1.9 * t * t * (1.1 - .5 * up); py = y + math.sin(a) * L * t; wv = .42 * math.sin(math.pi * min(1, t * .9 + .08))
+                t = j / 8; px, pz = cx + math.cos(a) * L * t, cz + up * math.sin(math.pi * t * .7) - 1.9 * t * t * (1.1 - .5 * up); py = y + math.sin(a) * L * t; wv = .62 * math.sin(math.pi * min(1, t * .9 + .08))
                 q = ((px, py, pz + .03), (px, py, pz - wv - .02))
                 if prev: self.quad(m, prev[0], q[0], q[1], prev[1])
                 prev = q
