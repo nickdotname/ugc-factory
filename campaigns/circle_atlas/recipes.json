@@ -2433,6 +2433,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "talk",
+   "file": "talk_s05-s06_reveal_708133.mp4",
+   "song": "talk",
+   "section": "s05-s06",
+   "style": "reveal",
+   "seed": 708133,
+   "window": [
+    102.3,
+    140.08
+   ],
+   "plan": null,
+   "knobs": {
+    "country": "Delaware",
+    "palette": "blueprint",
+    "finish": "flood",
+    "length": "long",
+    "opener": "typed",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.87,
+    "bass": 0.78,
+    "other": 0.46
+   },
+   "lyrics_proven": true,
+   "series": 53,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
