@@ -11,7 +11,13 @@
 //   4. GitHub's "connect" job (scripts/connect_pickup.py) fetches /connect/pickup, decrypts with its private key,
 //      saves the token as the account's secret, and deletes the item with the proof that only decryption reveals.
 //
-// Bindings: KV namespace CONNECT_KV. Secrets: META_APP_SECRET (the app's secret, Settings > Basic).
+// YouTube works the same way (added 2026-12-25): /connect/yt lists the channels of cqconnect/youtube.json with a
+// button each; Google's consent page asks which channel; the refresh token is sealed for GitHub exactly as above,
+// with the client id and secret beside it, so those are pasted once (here) and nowhere else.
+//
+// Bindings: KV namespace CONNECT_KV. Secrets: META_APP_SECRET (the app's secret, Settings > Basic),
+// YT_CLIENT_ID and YT_CLIENT_SECRET (Google Cloud project "Close Quarters", OAuth client of type Web application,
+// redirect URI https://connect.closequarters.vip/connect/yt/callback).
 // Nothing secret lives in this file; the repo is public.
 
 const APP_ID = '1880800686386898';
@@ -73,6 +79,54 @@ async function whoIs(token) {
   return null;
 }
 
+async function hold(payload, env) {
+  const proof = b64(crypto.getRandomValues(new Uint8Array(24)));
+  const sealed = await encryptForGitHub({ ...payload, proof, at: new Date().toISOString() });
+  const proofHash = b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(proof)));
+  await env.CONNECT_KV.put('item:' + crypto.randomUUID(), JSON.stringify({ ...sealed, proofHash }), { expirationTtl: HOLD_SECONDS });
+}
+
+const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly';
+
+async function ytChannels() {
+  const r = await getJSON(REPO_RAW + 'cqconnect/youtube.json', { cf: { cacheTtl: 60 } });
+  return r.ok && Array.isArray(r.body.channels) ? r.body.channels : [];
+}
+
+function ytLogin(env, origin, id) {
+  const q = new URLSearchParams({ client_id: env.YT_CLIENT_ID, redirect_uri: `${origin}/connect/yt/callback`,
+    response_type: 'code', scope: YT_SCOPES, access_type: 'offline', prompt: 'select_account consent', state: id });
+  return 'https://accounts.google.com/o/oauth2/v2/auth?' + q;
+}
+
+async function ytCallback(url, env) {
+  if (url.searchParams.get('error')) return page('Not connected', `<p>${esc(url.searchParams.get('error'))}</p>`, 400);
+  const known = await ytChannels();
+  const want = known.find((c) => c.id === url.searchParams.get('state'));
+  if (!want) return page('Not connected', '<p>Open the list again and tap a channel there.</p>', 400);
+  const ex = await getJSON('https://oauth2.googleapis.com/token', { method: 'POST', body: new URLSearchParams({
+    code: url.searchParams.get('code') || '', client_id: env.YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET,
+    redirect_uri: `${url.origin}/connect/yt/callback`, grant_type: 'authorization_code' }) });
+  if (!ex.ok || !ex.body.refresh_token) {
+    return page('Not connected', `<p>Google gave no lasting permission (${esc(ex.body.error || ex.status)}). Tap the channel again.</p>`, 400);
+  }
+  if (!YT_SCOPES.split(' ').every((s) => String(ex.body.scope || '').split(' ').includes(s))) {
+    return page('Tick both boxes', `<p>Google asks for two permissions and both are needed. Tap <b>${esc(want.name)}</b> again and tick both.</p>`, 400);
+  }
+  const me = await getJSON('https://www.googleapis.com/youtube/v3/channels?part=id,snippet&mine=true',
+    { headers: { authorization: 'Bearer ' + ex.body.access_token } });
+  const got = me.ok && (me.body.items || [])[0];
+  if (!got) return page('Not connected', '<p>Google did not say which channel this is. Tap it again.</p>', 400);
+  if (got.id !== want.id) {
+    return page('Wrong channel', `<p>This button was for <b>${esc(want.name)}</b>, but you picked <b>${esc(got.snippet?.title)}</b>. `
+      + `Nothing was kept.</p><p><a class="b" href="/connect/yt">Back to the list</a></p>`, 400);
+  }
+  await hold({ kind: 'youtube', token: ex.body.refresh_token, channel_id: got.id, title: got.snippet?.title || '',
+    client_id: env.YT_CLIENT_ID, client_secret: env.YT_CLIENT_SECRET }, env);
+  await env.CONNECT_KV.put('ytdone:' + got.id, '1');
+  return page('Connected \u2713', `<p><b>${esc(want.name)}</b> is connected.</p><p><a class="b" href="/connect/yt">Next channel</a></p>`);
+}
+
 async function keep(token, expected, env) {
   const t = await longLived(token, env);
   const who = await whoIs(t);
@@ -95,6 +149,30 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '');
     const redirect = `${url.origin}/connect/callback`;
+
+    if (path === '/connect/privacy') {
+      return page('Privacy: Close Quarters Poster', `<p>Close Quarters Poster is the band Close Quarters' own tool. It uploads the band's own `
+        + `videos to the band's own YouTube channels, and reads those channels' names, view counts, likes and comment counts. Only the `
+        + `band uses it.</p><p>It uses YouTube API Services. By using it you agree to the `
+        + `<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; Google's privacy policy is at `
+        + `<a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>`
+        + `<p>The permission Google gives us is stored encrypted and used only for those uploads and figures. We do not collect data `
+        + `about viewers, and we do not sell or share anything. Access can be taken back at any time at `
+        + `<a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>, which makes the stored permission useless.</p>`
+        + `<p>Questions: message @close__quarters on Instagram.</p>`);
+    }
+
+    if (path === '/connect/yt') {
+      if (!env.YT_CLIENT_ID || !env.YT_CLIENT_SECRET) return page('Not ready yet', '<p>The Google login key is not set.</p>', 503);
+      const rows = await Promise.all((await ytChannels()).map(async (c) => {
+        const done = await env.CONNECT_KV.get('ytdone:' + c.id);
+        return `<p>${done ? '\u2713 ' + esc(c.name) + ` <a href="${esc(ytLogin(env, url.origin, c.id))}">again</a>`
+          : `<a class="b" href="${esc(ytLogin(env, url.origin, c.id))}">${esc(c.name)}</a>`}</p>`;
+      }));
+      return page('Connect YouTube', `<p>Tap a channel, pick the <b>same name</b> on Google's list, tick both boxes and tap Continue.</p>`
+        + (rows.join('') || '<p>No channels are listed yet.</p>'));
+    }
+    if (path === '/connect/yt/callback') return ytCallback(url, env);
 
     if (path === '/connect') {
       const u = (url.searchParams.get('u') || '').replace(/^@/, '').trim();
