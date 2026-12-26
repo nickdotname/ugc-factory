@@ -5838,6 +5838,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s04_bauhaus_973386.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "bauhaus",
+   "seed": 973386,
+   "window": [
+    74.57,
+    82.21
+   ],
+   "plan": {
+    "look": "routes",
+    "palette": "neon",
+    "chars": 122,
+    "lines": 4,
+    "beats": [
+     0.989,
+     20.874
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "routes",
+    "palette": "neon",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.78,
+    "bass": 0.65,
+    "other": 0.67
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -6090,23 +6131,24 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": 38
+   "tinycode": null
   },
   "subjects": {
    "sides": 2,
    "bauhaus": null,
-   "tinycode": 38
+   "tinycode": null
   },
   "extra": [
    "bauhaus",
    "tinycode"
   ],
   "winners": [
-   "bauhaus"
+   "bauhaus",
+   "tinycode"
   ]
  }
 }
