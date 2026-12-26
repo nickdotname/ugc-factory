@@ -61,7 +61,7 @@ def master_of(song_dir):
 def run_html(style, builder, sp, p, song_dir, out, extra=None):
     """Draws the take with HyperFrames (builder = the kit's build_<style>.py), or snapshots with --frames
     (auto = the middle of every hold and stunt, dense = two of each; --sheet OUT.png lays them out), then puts the
-    song under it and writes the record (knobs + plan t0/t1, which nightly's `audio: instrumental` needs)."""
+    song under it and writes the record (knobs + plan t0/t1)."""
     tmp = tempfile.mkdtemp(prefix=style + '-')
     vid = os.path.join(tmp, 'v.mp4'); sp['out'] = vid; sj = os.path.join(tmp, 'v.json')
     with open(sj, 'w') as f: json.dump(sp, f, ensure_ascii=False)

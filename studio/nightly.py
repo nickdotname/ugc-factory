@@ -746,7 +746,7 @@ def choose(style, menu, learned, seed, frozen=None, odds=None):
     st, ret = learned.get('stats') or {}, learned.get('retired') or {}
     kn = {}
     for name, opts in sorted(menu.items()):
-        if len(opts) < 2: continue
+        if len(opts) < 2 or name == 'audio': continue          # audio: the vocals experiment, off since 2026-12-26 (old records still list it)
         start, never = odds_prior((odds or {}).get(name))
         # Later beliefs win: renderer odds < hand prior < learned stats. (dict(a, **b, **c) raised on a key in both b and c:
         # ascii's 'clean' layout is in PRIOR and in its renderer odds, and studio died there on 2026-11-29.)
@@ -915,15 +915,14 @@ SET = dict(x.split('=', 1) for x in a.set.replace(' ', '').split(',') if '=' in 
 SKIP = 3              # a renderer's exit code for "no video in this stretch" (studio/physics_video.py)
 SOLO = {k: '1' for k in ('OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMBA_NUM_THREADS', 'OPENCV_FOR_THREADS_NUM')}
 
-# 2026-12-18 Muse audit: rap vocals (and their profanity) under calm content (illusions, data, facts, nostalgia, NYC)
-# made the reels unsendable and lost viewers before the payoff; the winners on those pages ran under instrumentals. A
-# target with `audio: instrumental` gets its song with the vocal taken out: after the render, its sound is replaced
-# by the song's Drums + Bass + Other stems over the same stretch (the renderer's own window, from its plan), levelled.
-# Styles that speak over the music keep their own mix.
+# Every video keeps the song's vocal. 2026-12-18 to 12-26 a target could ask for `audio: instrumental` and one of its videos
+# in four lost the vocal after the render; Dylan, 2026-12-26: "I think we honestly just turn that off". It is gone, for new
+# targets too (tests/test_vocals_stay.py). What still has none: stare and afterglow, whose own mix is the format, and the
+# three songs without a vocal. Styles that speak over the music, in their own mix:
 SPEAKS = {'townlaw', 'tripintro', 'lowpoly', 'zd', 'blox', 'mind', 'spirit', 'turn'}   # mind: its narrated half (knob voice); spirit: every line voiced
 # 2026-12-19: styles that make their own sound, whatever their target says. stare is ALWAYS instrumental (its renderer
 # mixes the stems itself, drums held low until the switch: the page's stare winner sat on a calm continuous sound, its
-# losers had a rap vocal under "hold still"), so the vocals/instrumental dice below never touch it.
+# losers had a rap vocal under "hold still").
 OWN_SOUND = {'penletter', 'skit', 'bandtake', 'receipt', 'touch', 'stare', 'lyricworld', 'kickgame', 'timing', 'punch_her', 'punch_him', 'punch_date', 'punch_college'}   # kickgame: its mix is the game (muffled between kicks)   # lyricworld (2026-12-19): the words on screen are the sung ones, so the vocal always stays in
 # Styles whose on-screen wording turns with each video instead of being learned: the renderer gets CQ_TURN (how many
 # videos of the style the account has made, tonight's included) and takes the next line of its bank, so a headline
@@ -934,23 +933,6 @@ TURNS = {'hue', 'stare'}
 def turn_env(style, made, tonight):
     """{'CQ_TURN': n} for a style whose lines turn: n counts the account's videos of the style so far."""
     return {'CQ_TURN': str(int(made) + int(tonight))} if style in TURNS else {}
-
-
-def instrumental(out, song_dir):
-    import voice
-    st = voice.stems_of(song_dir); meta = out[:-4] + '.json'
-    if not st or not os.path.exists(meta): return False
-    plan = (json.load(open(meta)).get('plan') or {}); t0 = plan.get('t0')
-    if t0 is None or plan.get('opener'): return False      # a cold open (studio/openers3d) has a sound of its own, and a word to switch on
-    d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout or 0)
-    if d <= 0: return False
-    tmp = out[:-4] + '.inst.mp4'; cmd = ['ffmpeg', '-v', 'error', '-y', '-i', out]
-    for n in ('Drums', 'Bass', 'Other'): cmd += ['-ss', '%.3f' % float(t0), '-t', '%.3f' % d, '-i', st[n]]
-    cmd += ['-filter_complex', '[1:a][2:a][3:a]amix=inputs=3:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=in:d=0.05,afade=t=out:st=%.2f:d=0.6[a]' % max(0, d - 0.6),
-            '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart', tmp]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode or not os.path.exists(tmp): print('   instrumental swap failed: ' + r.stderr.strip()[-300:], flush=True); return False
-    os.replace(tmp, out); return True
 
 
 # Styles that already put the song on screen at the end (or all through): end_credit leaves them alone.
@@ -1037,25 +1019,6 @@ def end_credit(out, song_dir, seed, forced=None):
         except (ValueError, OSError): pass
 
 
-def vocal_or_not(out, song_dir, seed, forced=None):
-    """2026-12-19 Dylan: "these new formats should almost always have vocal layers" (the trip with the singer in it was
-    "way better"). So `audio: instrumental` is now an experiment, not a rule: one video in four loses the vocal, and the
-    choice is recorded as the knob `audio` (vocals | instrumental) so learn.py can settle it from the posts."""
-    import random as _r
-    try:                                                         # a narrated clip (hue's `voice` knob) keeps its own mix
-        if (json.load(open(out[:-4] + '.json')).get('knobs') or {}).get('voice') == 'on': return
-    except (OSError, ValueError): pass
-    pick = (forced or {}).get('audio') or _r.Random('audio:%s' % seed).choice(['vocals', 'vocals', 'vocals', 'instrumental'])
-    done = pick == 'instrumental' and instrumental(out, song_dir)
-    meta = out[:-4] + '.json'
-    if os.path.exists(meta):
-        try:
-            m = json.load(open(meta)); m.setdefault('knobs', {})['audio'] = 'instrumental' if done else 'vocals'
-            m.setdefault('menu', {})['audio'] = ['vocals', 'vocals', 'vocals', 'instrumental']
-            json.dump(m, open(meta, 'w'), ensure_ascii=False)
-        except (ValueError, OSError): pass
-
-
 _STARTED = __import__('time').time()
 
 
@@ -1094,7 +1057,6 @@ def render(job, solo=False):
     if r.returncode == SKIP:                       # the renderer judged the stretch unusable (a ball with nothing to hit): not a failure
         print('skip ' + os.path.basename(out) + '  ' + (r.stdout.strip().splitlines() or [''])[-1], flush=True); return None
     if os.path.exists(out[:-4] + '.wav'): os.remove(out[:-4] + '.wav')
-    if ok and env.get('CQ_AUDIO') == 'instrumental' and style not in OWN_SOUND: vocal_or_not(out, song_dir, seed, kn)
     carded = bool(ok) and _songcard.finish(out, song_dir, style, card, quality)
     if ok and style not in OWN_CREDIT and not carded: end_credit(out, song_dir, seed, kn)      # never the band and the card both
     sig = {-9: 'killed: out of memory?', -11: 'crashed: segmentation fault', -6: 'aborted'}.get(r.returncode, 'signal %d' % -r.returncode if r.returncode < 0 else '')
@@ -1385,7 +1347,6 @@ def run_target(t):
         if league: extra = dict(extra, CQ_LEAGUE=json.dumps(league))
         if style == 'gags': extra = dict(extra, CQ_GAG_SHOWN=json.dumps(gags_shown(rec.get('nightly', []))))
         if style == 'lyricmat': extra = dict(extra, CQ_LYRICMAT_SHOWN=json.dumps(lyricmat_shown(rec.get('nightly', []))))
-        if t.get('audio') == 'instrumental' and style not in SPEAKS: extra = dict(extra, CQ_AUDIO='instrumental')
         extra = dict(extra, **turn_env(style, sum(1 for e in rec.get('nightly', []) if e.get('style') == style), len(jobs)))
         sub = SUBJECT.get(style)
         past = [(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style]
