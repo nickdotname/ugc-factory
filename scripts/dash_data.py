@@ -22,8 +22,9 @@ from datetime import datetime, timedelta, timezone
 import yaml
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# An account in accounts.yaml that is not here is off the dashboard, its posts too, while its files stay in the repo:
-# math_ig (@math.explainers), deleted on Instagram 2026-11-27, taken off 2026-12-26 (Dylan).
+# Pages taken off the dashboard, with their posts, while their files stay in the repo: math_ig is @math.explainers, deleted
+# on Instagram 2026-11-27 and taken off 2026-12-26 (Dylan). Every other direct Instagram account has to be in HANDLES.
+OFF = {'math_ig'}
 HANDLES = {'close_quarters_ig': 'close__quarters', 'dylancantor23_ig': 'dylancantor23', 'psychedelic_station_ig': 'psychedelic.station',
            'nostalgia_ig': 'nostalgia.hub.vhs', 'glitch_ig': 'glitch.archive.exe',
            'ascii_ig': 'ascii.terminal.dreams', 'physics_ig': 'physics.bounce.lab', 'earth_ig': 'earth.data.live',

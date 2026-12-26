@@ -19,7 +19,7 @@ Back to [[README]].
 - **Data:** `scripts/dash_data.py`, run by `publish.yml` every 5 minutes; it rewrites `data.json` only when
   something changed (so "updated N min ago" can be older than 5 min on a quiet night). It knows each account's
   handle (`HANDLES`), its bio-link path (`LINKS`, the table in `link/README.md`), which knobs say what a video is
-  about (`WHAT`; an account missing from `HANDLES`, like the deleted @math.explainers, is off the page), drops Clubs (`NOT_CQ`) and, for @the.loose.change, everything posted before it was a Close
+  about (`WHAT`; pages in `OFF`, like the deleted @math.explainers, are not shown), drops Clubs (`NOT_CQ`) and, for @the.loose.change, everything posted before it was a Close
   Quarters account (`OURS_ONLY`). The daily show there comes from its own log, `studio/show/posts.json`. Profile pictures and counts: one Graph call per account once a day (its own
   token, else business_discovery by handle through one of ours), falling back to `campaigns/*/brand/profile.jpg`.
 - **Serving:** Cloudflare Worker `cq-dashboard` on the `closequarters.vip` zone serves the page and data from

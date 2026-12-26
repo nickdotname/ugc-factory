@@ -69,7 +69,7 @@ def test_a_deleted_page_is_off_the_dashboard_with_its_posts(dash) -> None:
     """2026-12-26, Dylan: "let's remove math explainers from the dashboard". The account was deleted on Instagram; its
     files stay in the repo, and how.does.that (once called math.explainer) stays on the page."""
     mod, root = dash
-    assert "math_ig" not in mod.HANDLES and mod.HANDLES["toon_ig"] == "how.does.that"
+    assert mod.OFF == {"math_ig"} and "math_ig" not in mod.HANDLES and mod.HANDLES["toon_ig"] == "how.does.that"
     with (root / "accounts.yaml").open("a") as f:
         f.write("  - name: math_ig\n    handle: math.explainers\n    network: instagram\n    provider: instagram\n"
                 "    api_key_secret: IG_TOKEN\n    channel_id: '333'\n")
