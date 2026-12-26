@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:35:23.917166Z",
+  "generated_at": "2026-12-26T11:08:26.783973Z",
   "items": [
     {
       "id": "aa78c834-7ad0-4576-ba5c-bb6bf1ccc636",
@@ -599,6 +599,51 @@
         "kw": "brackets"
       },
       "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a9f4040a-5080-4f53-bdb9-5f567ec4a1bc",
+      "scheduled_for": "2026-12-27T17:19:00-05:00",
+      "rendered_at": "2026-12-26T11:08:26.783973Z",
+      "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-26/a9f4040a-5080-4f53-bdb9-5f567ec4a1bc.mp4",
+      "caption": "you'd scroll past this code. look what it makes\n🎧 Full Ride – @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.721,
+        "anchor_y": 0.34,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Full Ride. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 11500,
       "posts": [],
       "captions": {},
       "titles": {},
