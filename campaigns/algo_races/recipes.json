@@ -6034,6 +6034,60 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s07_mazedash_519542.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 519542,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "dfs",
+     "coin"
+    ],
+    "t0": 141.024,
+    "t1": 157.745,
+    "land": 414,
+    "rows": 21,
+    "steps": {
+     "left": 61,
+     "right": 60,
+     "dfs": null,
+     "coin": null
+    },
+    "order": [
+     "right",
+     "left"
+    ],
+    "caught": [
+     "coin"
+    ],
+    "lead_changes": 14
+   },
+   "knobs": {
+    "winner": "right",
+    "palette": "ice",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
