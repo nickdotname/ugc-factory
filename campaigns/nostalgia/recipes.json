@@ -4032,6 +4032,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_corner_928894.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "corner",
+   "seed": 928894,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.8135,
+    "t1": 55.8255,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "tr",
+    "land": 13.4119,
+    "what": "nobody move"
+   },
+   "knobs": {
+    "room": "attic",
+    "corner": "tr",
+    "line": "nobody move",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "menu": {
