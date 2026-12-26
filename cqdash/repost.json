@@ -32,8 +32,8 @@
    "what": "program · Focus -100 / the board is breathing · mustard",
    "posted": "2026-12-24T19:36:28.127781Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/47d71517-917e-427f-ab81-cb9f95393d6c.mp4",
-   "score": 178.0,
-   "views": 601,
+   "score": 178.1,
+   "views": 606,
    "shares": 21,
    "saves": 1
   },
@@ -45,7 +45,7 @@
    "posted": "2026-12-24T20:48:11.232390Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/b8fbcebe-405c-4856-9513-1fc3c635e3db.mp4",
    "score": 105.1,
-   "views": 1308,
+   "views": 1312,
    "shares": 8,
    "saves": 7
   },
@@ -60,6 +60,18 @@
    "views": 1279,
    "shares": 6,
    "saves": 7
+  },
+  {
+   "handle": "the.loose.change",
+   "song": "Evil Close Quarters",
+   "style": "show",
+   "what": null,
+   "posted": "2026-12-25T01:01:46.934000Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-24/090db9ee-7720-490a-b05d-2e249f94586c.mp4",
+   "score": 77.7,
+   "views": 171,
+   "shares": 9,
+   "saves": 1
   },
   {
    "handle": "ascii.terminal.dreams",
@@ -84,18 +96,6 @@
    "views": 1446,
    "shares": 0,
    "saves": 12
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Recess (Rewind)",
-   "style": "tinycode",
-   "what": "plasma",
-   "posted": "2026-12-25T00:06:28.184922Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-17/d36a3242-a199-409b-9544-d7c15f178503.mp4",
-   "score": 58.5,
-   "views": 1454,
-   "shares": 0,
-   "saves": 11
   }
  ]
 }
