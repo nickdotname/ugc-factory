@@ -95,9 +95,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e55800a3-c4cd-4e0d-80f4-cb33fa2f0e78",
           "last_error": null,
           "scheduled_for": "2026-12-27T19:50:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "only move when your side is lit. the sound decides who goes\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
