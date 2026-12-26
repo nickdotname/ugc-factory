@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-25T12:04:09.329245Z",
+  "generated_at": "2026-12-26T02:31:56.627808Z",
   "items": [
-    {
-      "id": "f89733bd-eb6d-43b0-9e37-69c88daec721",
-      "scheduled_for": "2026-12-19T15:48:04.615384-05:00",
-      "rendered_at": "2026-12-19T11:45:46.020170Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-19/f89733bd-eb6d-43b0-9e37-69c88daec721.mp4",
-      "caption": "solved backwards from the drums. watch it land\nescape the rings · bouncing ball · physics simulation · satisfying\n🎧 Full Ride – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.648,
-        "anchor_y": 0.458,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 2000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-4b2ee154-959b-40c3-a8ad-9591b3e48e74",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T20:58:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "cd11fbe7-3395-429a-ab45-6b30897715d6",
       "scheduled_for": "2026-12-20T14:57:18.461538-05:00",
@@ -277,61 +222,6 @@
       "last_error": null
     },
     {
-      "id": "5c212f38-1b49-49df-8ad2-f170f54f8fa1",
-      "scheduled_for": "2026-12-21T16:38:50.769230-05:00",
-      "rendered_at": "2026-12-21T09:39:50.904175Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-21/5c212f38-1b49-49df-8ad2-f170f54f8fa1.mp4",
-      "caption": "nothing here is footage: the street, the thing and the line are drawn\nsatisfying animation · low poly · loop · procedural animation\n🎧 Evil Close Quarters – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
-      "title": null,
-      "parts": {
-        "hook": "hook_29.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.615,
-        "anchor_y": 0.525,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Evil Close Quarters by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-18db6456-2644-4237-8855-5b6a31681393",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T19:45:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "b95a97ce-fb95-4581-9427-3764b0fac91a",
       "scheduled_for": "2026-12-22T13:38:20-05:00",
       "rendered_at": "2026-12-22T09:43:08.417037Z",
@@ -437,61 +327,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7f4ea604-f872-417a-b5d6-c3577d61b8ce",
-      "scheduled_for": "2026-12-22T17:18:20-05:00",
-      "rendered_at": "2026-12-22T09:43:08.417037Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-22/7f4ea604-f872-417a-b5d6-c3577d61b8ce.mp4",
-      "caption": "the outline is up before the thing is. see if you can guess it\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Hair of the Dog – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.323,
-        "anchor_y": 0.587,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "cancelled",
-          "attempts": 0,
-          "buffer_post_id": null,
-          "last_error": "not booked: stopit world=moon is retired in studio/nightly.yaml",
-          "scheduled_for": null
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "cancelled",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -662,336 +497,6 @@
       "last_error": null
     },
     {
-      "id": "472becef-1716-42e3-9118-df204beae9a7",
-      "scheduled_for": "2026-12-25T12:25:00-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/472becef-1716-42e3-9118-df204beae9a7.mp4",
-      "caption": "half as many only cracked it\n🎧 Notta Problem – @close__quarters #physics #satisfying #simulation #oddlysatisfying #marbles",
-      "title": null,
-      "parts": {
-        "hook": "hook_27.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.546,
-        "anchor_y": 0.299,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b3af4f47-5bc7-4cf9-b820-b89aabae54b2",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T17:18:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9c61e061-4a19-4462-9d8e-694b57ccee29",
-      "scheduled_for": "2026-12-25T13:38:20-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/9c61e061-4a19-4462-9d8e-694b57ccee29.mp4",
-      "caption": "it leaves every floor at the same speed\n🎧 Suspended – @close__quarters #physics #satisfying #simulation #oddlysatisfying #ball",
-      "title": null,
-      "parts": {
-        "hook": "hook_22.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.574,
-        "anchor_y": 0.566,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c2ce9996-a0b2-4cbc-b22e-e9386b5018bd",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T18:31:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ed1408b3-0087-4266-8e84-a49b963d9257",
-      "scheduled_for": "2026-12-25T14:51:40-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/ed1408b3-0087-4266-8e84-a49b963d9257.mp4",
-      "caption": "hands ready\n🎧 Full Ride – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.736,
-        "anchor_y": 0.403,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Full Ride by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 5500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-aa815cd7-a289-46f7-b052-581ad66dbb8d",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T19:45:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "58dc76cb-a366-402d-a9b6-1f0e4de1b280",
-      "scheduled_for": "2026-12-25T16:05:00-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/58dc76cb-a366-402d-a9b6-1f0e4de1b280.mp4",
-      "caption": "it looks slow until you try to stop it\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Myth of Sisyphus – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
-      "title": null,
-      "parts": {
-        "hook": "hook_24.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.546,
-        "anchor_y": 0.721,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-7f1963bd-32e7-49a0-9943-45397edd5593",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T12:25:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "59de898f-0040-4abc-b69c-44255496c79b",
-      "scheduled_for": "2026-12-25T17:18:20-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/59de898f-0040-4abc-b69c-44255496c79b.mp4",
-      "caption": "layer by layer, one bar a colour\npaint pour · satisfying · cellular automaton · simulation\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
-      "title": null,
-      "parts": {
-        "hook": "hook_26.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.681,
-        "anchor_y": 0.623,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c1a39554-01f4-44c0-b1db-6c275bc952dd",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T13:38:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e7e117a4-4c62-4e42-b131-8f23e85c2ec9",
-      "scheduled_for": "2026-12-25T18:31:40-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/e7e117a4-4c62-4e42-b131-8f23e85c2ec9.mp4",
-      "caption": "all of them down, then all of them up\n[dominoes] [domino run] [physics simulation] [satisfying]\n🎧 Prologue: Before – @close__quarters #dominoes #physics #simulation #satisfying #oddlysatisfying",
-      "title": null,
-      "parts": {
-        "hook": "hook_37.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.352,
-        "anchor_y": 0.534,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Prologue: Before by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 12000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bf9139ec-7454-4ea6-ab2e-4b91c50d78cc",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T20:58:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "750dff61-2188-4af4-af03-5f7005d14be5",
       "scheduled_for": "2026-12-25T19:45:00-05:00",
       "rendered_at": "2026-12-25T09:35:17.805600Z",
@@ -1047,24 +552,159 @@
       "last_error": null
     },
     {
-      "id": "6aaed88a-c900-43e2-b4ed-73b5b231a7de",
-      "scheduled_for": "2026-12-25T20:58:20-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/6aaed88a-c900-43e2-b4ed-73b5b231a7de.mp4",
-      "caption": "watching it doesn't help. listening does\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Hair of the Dog – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "id": "21ef8003-37c1-4d85-9dd8-46d7f00afed2",
+      "scheduled_for": "2026-12-25T22:11:40-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/21ef8003-37c1-4d85-9dd8-46d7f00afed2.mp4",
+      "caption": "the last load weighs as much as all the others together\n[physics simulation] [glass breaking simulation] [satisfying] [countdown]\n🎧 Notta Problem – @close__quarters #physics #satisfying #simulation #oddlysatisfying #marbles",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_29.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.523,
-        "anchor_y": 0.583,
+        "anchor_x": 0.63,
+        "anchor_y": 0.575,
         "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "eeb40bb8-c127-4d87-9a2f-eaf369536c33",
+      "scheduled_for": "2026-12-26T12:25:00-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/eeb40bb8-c127-4d87-9a2f-eaf369536c33.mp4",
+      "caption": "the distance to each floor is set by the gap between two hits\n[breaking glass] [oddly satisfying] [music visualizer] [simulation]\n🎧 Notta Problem – @close__quarters #physics #satisfying #simulation #oddlysatisfying #ball",
+      "title": null,
+      "parts": {
+        "hook": "hook_30.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.399,
+        "anchor_y": 0.397,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "949d4070-2446-47a1-b657-dc905de7ba53",
+      "scheduled_for": "2026-12-26T13:38:20-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/949d4070-2446-47a1-b657-dc905de7ba53.mp4",
+      "caption": "your pause button finally has a job\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Subway Maintenance – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_13.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.636,
+        "anchor_y": 0.338,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "da22dff1-4b95-4be9-913f-65325e9f8d18",
+      "scheduled_for": "2026-12-26T14:51:40-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/da22dff1-4b95-4be9-913f-65325e9f8d18.mp4",
+      "caption": "thumb ready before it lands on the line\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_24.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.352,
+        "anchor_y": 0.64,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -1073,51 +713,41 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
+      "first_comment": "song: Won't Be the Same Again by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "line"
       },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b7e63625-6ca6-4bb5-b4aa-e008b454b121",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T14:51:40-05:00"
-        }
-      ],
+      "cover_at_ms": 5000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "311b8241-d7b9-4c69-8b05-bce7fe1cdc86",
-      "scheduled_for": "2026-12-25T22:11:40-05:00",
-      "rendered_at": "2026-12-25T09:35:17.805600Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/311b8241-d7b9-4c69-8b05-bce7fe1cdc86.mp4",
-      "caption": "you'll be early. everybody's early\n🎧 Hair of the Dog – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "id": "0249abeb-0156-44b4-8f6f-1ae717658ccc",
+      "scheduled_for": "2026-12-26T16:05:00-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/0249abeb-0156-44b4-8f6f-1ae717658ccc.mp4",
+      "caption": "drawn in code, thrown on the beat\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Prologue: Before – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
       "title": null,
       "parts": {
-        "hook": "hook_10.mp4",
+        "hook": "hook_38.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.466,
-        "anchor_y": 0.644,
+        "anchor_x": 0.662,
+        "anchor_y": 0.411,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -1128,55 +758,90 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "hair_of_the_dog",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Hair of the Dog by @close__quarters, off the album EDUCATION",
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {
-        "kw": "none"
+        "kw": "brackets"
       },
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2302e751-d9ed-4d25-a1f8-39724b57f339",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T17:18:20-05:00"
-        }
-      ],
+      "cover_at_ms": 5000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "df1ce6cc-2c9e-45cd-91ff-c99cd7744992",
-      "scheduled_for": "2026-12-26T12:25:00-05:00",
-      "rendered_at": "2026-12-25T11:59:41.482228Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/df1ce6cc-2c9e-45cd-91ff-c99cd7744992.mp4",
-      "caption": "physics doing what physics does\n🎧 Talk – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "id": "9c29f54e-a89c-4b65-acf2-dfacf38ec929",
+      "scheduled_for": "2026-12-26T17:18:20-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/9c29f54e-a89c-4b65-acf2-dfacf38ec929.mp4",
+      "caption": "count it in like a drummer\n[low poly] [3d animation] [satisfying loop] [perfect timing]\n🎧 Full Ride – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
       "title": null,
       "parts": {
-        "hook": "hook_22.mp4",
+        "hook": "hook_13.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.432,
-        "anchor_y": 0.266,
+        "anchor_x": 0.485,
+        "anchor_y": 0.689,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ed8a81d4-1a76-4c64-a798-b2bcc07362bc",
+      "scheduled_for": "2026-12-26T18:31:40-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/ed8a81d4-1a76-4c64-a798-b2bcc07362bc.mp4",
+      "caption": "exactly as much paint as it holds. watch the last drop.\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Talk – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_25.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.252,
+        "anchor_y": 0.587,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -1188,45 +853,37 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
+      "first_comment": "song: Talk by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
       "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0088486a-e1b5-4771-9873-f078b3c12b88",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T16:05:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "7a94a93b-c187-4d59-9649-71f0190ad5df",
-      "scheduled_for": "2026-12-26T13:38:20-05:00",
-      "rendered_at": "2026-12-25T11:59:41.482228Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-25/7a94a93b-c187-4d59-9649-71f0190ad5df.mp4",
-      "caption": "computed frame by frame\n🎧 Myth of Sisyphus – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "id": "49efe4a7-8aa0-49df-92cf-0f18700a0a68",
+      "scheduled_for": "2026-12-26T19:45:00-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/49efe4a7-8aa0-49df-92cf-0f18700a0a68.mp4",
+      "caption": "every cell falls, slides or spreads. that's the whole rule.\n[paint pour] [satisfying] [cellular automaton] [simulation]\n🎧 Notta Problem – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
       "title": null,
       "parts": {
-        "hook": "hook_20.mp4",
+        "hook": "hook_28.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.528,
-        "anchor_y": 0.55,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.575,
+        "anchor_y": 0.368,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -1236,28 +893,65 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "notta_problem",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-06b9f9e3-2182-4f60-9a60-82c8bca0ec3e",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T18:31:40-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8ff65525-6ab9-4af5-8113-083c09dd86a3",
+      "scheduled_for": "2026-12-26T20:58:20-05:00",
+      "rendered_at": "2026-12-26T02:31:56.627808Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/8ff65525-6ab9-4af5-8113-083c09dd86a3.mp4",
+      "caption": "gravity does the work. the beat picks the walls\n🎧 Suspended – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "title": null,
+      "parts": {
+        "hook": "hook_23.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.662,
+        "anchor_y": 0.717,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
