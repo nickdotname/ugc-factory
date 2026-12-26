@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T02:33:14.642569Z",
+  "generated_at": "2026-12-26T03:44:12.429049Z",
   "items": [
     {
       "id": "c09d7ce0-d72f-4c87-ac90-9ff3780e0ffe",
@@ -446,6 +446,51 @@
       "first_comment": "this one is set to Epilogue: Dismissal by @close__quarters, off EDUCATION",
       "caption_knobs": {
         "kw": "line"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "e1a64267-4eb3-4c8e-bb82-1a3ff15ccb89",
+      "scheduled_for": "2026-12-26T21:47:00-05:00",
+      "rendered_at": "2026-12-26T03:44:12.429049Z",
+      "video_url": "https://factory.nickbenak.com/v/render-stare_lab-2026-12-26/e1a64267-4eb3-4c8e-bb82-1a3ff15ccb89.mp4",
+      "caption": "you'd bet money on the wrong one\n[muller lyer illusion] [geometric illusion] [optical illusion] [perception]\n🎧 Suspended – @close__quarters #opticalillusion #illusion #perception #brain #geometry",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.544,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Suspended by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
       },
       "cover_at_ms": 4000,
       "posts": [],
