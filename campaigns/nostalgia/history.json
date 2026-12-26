@@ -3747,6 +3747,39 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-26T11:09:42.061952Z",
+      "item_id": "e700142a-b0a0-407e-991a-8307ddd3f68e",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the seat next to you is empty. not in the window\n🎧 Talk – @close__quarters #nostalgia #dreamcore #liminalspace #lowpoly",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.66,
+        "anchor_y": 0.475,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
