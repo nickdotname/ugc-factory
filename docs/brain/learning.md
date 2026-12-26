@@ -91,6 +91,15 @@ Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by
    (`cast:` on a target, e.g. the two dolls), then the same colour (`colour` in the recipe, six frames, `studio/look.py`), then the same style. It only
    chooses the order: with nothing else waiting, the clip goes out.
 
+6. **Copies are a week apart** (2026-12-26). A subject's hold shrinks when a style has few subjects, so what *looks* like the same video has a rule
+   of its own: nightly keeps a print of every video (`print` in recipes.json: eight 9 x 16 frames, `studio/look.py`), and booking never puts two clips of
+   one style and subject whose prints match (`src/lookalike.py`, `COPY`) within seven days of each other on a page. Nothing else waiting: the slot stays open. A
+   booked post that breaks the rule is moved to a week after its twin by the next top-up (`_space_booked`), or cancelled when its render would be deleted first;
+   posts made by hand are never moved. `copies_apart: N` on a target in `studio/nightly.yaml` sets another number of days for one style (digital.petri.dish's
+   `satisfy`: 1, its sand dish is the same picture every time and is shown every time). `studio/prints.json` holds the prints of clips rendered before the rule; it can go after 2027-01-20.
+7. **A subject that comes back wears something else**: `NEW_LOOK` in `studio/nightly.py` names the knob (palette, arena, paint) that must differ from the last
+   times the page showed that subject. Give a new style a line there when it has such a knob.
+
 ## Two takes of one question (2026-12-23)
 math.explainer's `doubling` posts sand and blocks in two takes, knob `take`: `still` (a fixed eye that only pulls back) and `flying` (a
 travelling camera, ants, crowds). Dylan: "We'll just test out the different ones". `dice: {take: {still: 1, flying: 1}}` on the target in

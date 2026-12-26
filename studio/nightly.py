@@ -363,6 +363,7 @@ SUBJECT['brick'] = 'palette'      # 2026-12-23: three green brick games in twelv
 SUBJECT['tripintro'] = 'plot'
 # What else a viewer sees at once, for styles whose subject has few options: moved off the style's last videos the same way (rotate).
 ALSO = {'holo': ['open', 'grade'], 'harmo': ['palette'], 'arcadetake': ['light']}
+PRINT_DAYS = 24                                       # how long a video's print stays in recipes.json: the 14 days its render lives, a week, and some
 REPEAT_NIGHTS = 7                                     # a subject is not shown again on an account for this many nights (2026-12-23, Dylan: "reposting the same thing way too much"; was 3)
 # glitch is not in SUBJECT (2026-12-09): its subject was `source`, and with nyc offering no clips and band capped to 1 in 4,
 # the only source fresh after a space night was rocket, whose clips glitch.archive had shown in full: four nights skipped
@@ -532,6 +533,37 @@ def gags_ok(slug, past):
 def lyricmat_shown(past):
     """What the self-staging lyric films of a page were made of, in order."""
     return [{k: (e.get('knobs') or {}).get(k) for k in ('verse', 'mat')} for e in past if e.get('style') == 'lyricmat']
+
+
+# What a subject comes back in: the knob that changes what a viewer sees at once takes another value than the last times the
+# page showed that subject, so its return is not the same video over (2026-12-26, Dylan, after the L train went out twice in
+# two days: a returning idea has to look different). Booking keeps apart by a week what still looks the same (src/lookalike.py).
+NEW_LOOK = {'kickgame': ['palette', 'crowd'], 'oddone': ['palette'], 'timing': ['palette'], 'tinycode': ['palette'], 'bauhaus': ['palette'], 'track': ['palette'], 'fits': ['inks'],
+            'fluid': ['paint'], 'race2': ['theme'], 'fight': ['shape'], 'hue': ['set', 'page'], 'illusion': ['palette'], 'sandart': ['palette'], 'sides': ['palette']}
+RETURNS = {'illusion': 'kind'}      # what comes back, where it is not the style's SUBJECT (the window and the walker have no shape)
+
+
+def new_look(style, menu, kn, entries, learned, r, odds=None):
+    """kn with the style's NEW_LOOK knobs moved off what this same subject last wore. Nothing changes for a subject the page has not shown."""
+    sub = RETURNS.get(style, SUBJECT.get(style))
+    if style not in NEW_LOOK or not kn.get(sub): return kn
+    before = [e.get('knobs') or {} for e in entries if e.get('style') == style and str((e.get('knobs') or {}).get(sub)) == str(kn[sub])]
+    for name in NEW_LOOK[style]:
+        w = (odds or {}).get(name) or {}; opts = [o for o in menu.get(name) or [] if w.get(o, 1) > 0]
+        if len(opts) < 2: continue
+        used = [str(b[name]) for b in before if b.get(name) is not None][-(len(opts) - 1):]
+        fresh = [o for o in opts if o not in used]
+        if used and fresh and kn.get(name) not in fresh: kn = dict(kn, **{name: thompson(fresh, (learned.get('stats') or {}).get('knob:' + name) or {}, r, (learned.get('retired') or {}).get('knob:' + name) or ())})
+    return kn
+
+
+def last_one(style, menu, kn, rec):
+    """kn asking for the one subject left when style_menu has cut the menu down to it. choose() and freshen() pass over a knob with one
+    option, so nothing was asked and the renderer rolled its own dice over every subject it has: `held` had only the 7 left on 2026-12-24
+    and drew the L again, which went out two days after the first."""
+    sub = SUBJECT.get(style); left = list(menu.get(sub) or [])
+    if len(left) != 1 or kn.get(sub) == left[0] or set(left) == set(offered(rec, style).get(sub) or ()): return kn
+    return dict(kn, **{sub: left[0]})
 
 
 def held_nights():
@@ -1362,7 +1394,9 @@ def run_target(t):
             if style == 'reveal': recent = recent + same_kind(reveal_shapes(), menu.get(sub) or [], recent)
         kn = freshen(style, menu, kn, recent, L, random.Random(seed + 2), first=not tonight, odds=odds)
         if kn is None: continue                                 # nothing fresh left tonight: one video fewer, not a repeat
+        kn = last_one(style, menu, kn, rec)
         kn = rotate(style, menu, kn, rec.get('nightly', []) + [dict(style=style, knobs=k) for k in tonight_all], L, random.Random(seed + 7))
+        kn = new_look(style, menu, kn, rec.get('nightly', []) + [dict(style=style, knobs=k) for k in tonight_all], L, random.Random(seed + 10), odds)
         if style == 'tripintro': kn = trip_place(kn, menu, recent, L, random.Random(seed + 8))
         if style == 'math': kn = own_fresh(menu, kn, rec.get('nightly', []) + [dict(style='math', knobs=k) for k in tonight_knobs], L, random.Random(seed + 3))
         if style in CLEAN:                                         # who races: never a line-up this room had within a week, and another winner than last time
@@ -1450,7 +1484,8 @@ def run_target(t):
         for k, (job, m, ok) in refill(skipped, cands, used_cands, another, attempt).items(): jobs[k], meta[k], oks[k] = job, m, ok
     done = set()
     sub = SUBJECT.get(style)
-    w = window_of(t, menu, L, sub, rest) if sub else 0                         # the subjects actually drawn: the window, then tonight's as they are kept
+    w = len(rec.get('nightly', [])) if style == 'held' else window_of(t, menu, L, sub, rest) if sub else 0      # a film made once: any earlier one is a repeat
+    # the subjects actually drawn: the window, then tonight's as they are kept
     drawn = ([(e.get('knobs') or {}).get(sub) for e in rec.get('nightly', []) if e.get('style') == style][-w:] if w else []) + sib_scenes
     for (cr, slug, sid, cut, how), job, ok in zip(meta, jobs, oks):
         out = job[3]
@@ -1473,7 +1508,7 @@ def run_target(t):
         for name, w in (r.get('weights') or {}).items():                  # the renderer's own odds, latest wins (choose() starts from them)
             rec.setdefault('odds', {}).setdefault(style, {})[name] = w
         win_rec = [(r.get('plan') or {})['t0'], (r.get('plan') or {})['t1']] if (style in PUNCH or style in ('penletter', 'gags', 'paper', 'lyricmat')) and (r.get('plan') or {}).get('t0') is not None else list(job[4])   # a punch video cuts its own window
-        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, colour=_look.colour(out), playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
+        rec.setdefault('nightly', []).append(dict(date=today, creative=cr, file=os.path.basename(out), song=slug, section=sid, style=style, seed=job[2], window=win_rec, plan=lane(t, r.get('plan'), kn), knobs=kn, chosen=how, colour=_look.colour(out), print=_look.print_of(out), playing=playing(LV.get(slug, {}), job[4]), lyrics_proven=bool(job[6]), **({'series': r['series']} if r.get('series') else {}), **_used.of_recipe(r))); done.add(cr)
     if PROOF: return prove_clip(camp, style, folder, done, rec)
     if not a.no_ingest:
         for cr in sorted(done):
@@ -1486,6 +1521,9 @@ def run_target(t):
                 named = {row['asset'].split('__', 1)[-1]: row.get('target') for row in json.load(open(rep))}
                 for e in rec['nightly']:
                     if e.get('creative') == cr and e.get('date') == today and e.get('file') in named: e['clip'] = named[e['file']]
+    old = (datetime.date.fromisoformat(today) - datetime.timedelta(days=PRINT_DAYS)).isoformat()
+    for e in rec.get('nightly', []):
+        if str(e.get('date') or '') < old: e.pop('print', None)          # too old to be booked, or to be a week-old twin of what is: it is 2 KB
     json.dump(rec, open(recp, 'w'), indent=1)
     if league and not a.no_ingest: _vl.sync(REPO, camp, rec['nightly'])       # tonight's race goes into league.json; if this run dies first, the next one reads it off recipes.json
     if done and not a.no_ingest: push_recipes(camp, style)
