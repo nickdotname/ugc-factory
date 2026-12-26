@@ -5114,7 +5114,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 3049.0,
+          "value": 3050.0,
           "unit": "count"
         },
         {
@@ -5150,13 +5150,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.011,
+          "value": 7.008,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 247.156,
+          "value": 247.18200000000002,
           "unit": "count"
         },
         {
@@ -5173,7 +5173,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-e74312b1-22cb-4212-8177-82bccafc4433": {
       "post_id": "igo-e74312b1-22cb-4212-8177-82bccafc4433",
@@ -5252,13 +5252,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 273.0,
+          "value": 275.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 242.0,
+          "value": 243.0,
           "unit": "count"
         },
         {
@@ -5288,19 +5288,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 3.7030000000000003,
+          "value": 3.698,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 14.8757,
+          "value": 14.918700000000001,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 69.8,
+          "value": 70.0,
           "unit": "count"
         },
         {
@@ -5311,7 +5311,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-cc105446-51ea-4abf-add8-01b3b2dfcdd4": {
       "post_id": "igo-cc105446-51ea-4abf-add8-01b3b2dfcdd4",
@@ -5321,13 +5321,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 371.0,
+          "value": 372.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 315.0,
+          "value": 316.0,
           "unit": "count"
         },
         {
@@ -5357,19 +5357,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.079,
+          "value": 4.072,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 21.758916666666668,
+          "value": 21.78525,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 65.6,
+          "value": 65.7,
           "unit": "count"
         },
         {
@@ -5380,7 +5380,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-b5fe9c9c-e7e2-4c15-8544-32e0299cf571": {
       "post_id": "igo-b5fe9c9c-e7e2-4c15-8544-32e0299cf571",
@@ -5449,7 +5449,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-edbfe1a5-8f49-47cf-912c-107b56486443": {
       "post_id": "igo-edbfe1a5-8f49-47cf-912c-107b56486443",
@@ -5518,7 +5518,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-72bbe30b-7ebd-475c-9599-59fb55bd72dd": {
       "post_id": "igo-72bbe30b-7ebd-475c-9599-59fb55bd72dd",
@@ -5528,7 +5528,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 16668.0,
+          "value": 16670.0,
           "unit": "count"
         },
         {
@@ -5564,13 +5564,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.117,
+          "value": 7.1160000000000005,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1713.6755,
+          "value": 1713.7235666666668,
           "unit": "count"
         },
         {
@@ -5587,7 +5587,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-be349d48-0b4c-4989-8e48-bb514f430a01": {
       "post_id": "igo-be349d48-0b4c-4989-8e48-bb514f430a01",
@@ -5656,7 +5656,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-07f8e2d1-5626-48cf-9325-7abd70383904": {
       "post_id": "igo-07f8e2d1-5626-48cf-9325-7abd70383904",
@@ -5666,13 +5666,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1710.0,
+          "value": 1714.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1542.0,
+          "value": 1543.0,
           "unit": "count"
         },
         {
@@ -5702,19 +5702,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.812,
+          "value": 5.807,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 145.99688333333333,
+          "value": 146.06148333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 36.5,
+          "value": 36.6,
           "unit": "count"
         },
         {
@@ -5725,7 +5725,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-42d5fb84-caaf-4002-93da-2a7a80b65c05": {
       "post_id": "igo-42d5fb84-caaf-4002-93da-2a7a80b65c05",
@@ -5735,13 +5735,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2410.0,
+          "value": 2411.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1946.0,
+          "value": 1947.0,
           "unit": "count"
         },
         {
@@ -5771,13 +5771,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.1770000000000005,
+          "value": 7.174,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 231.35505,
+          "value": 231.36605,
           "unit": "count"
         },
         {
@@ -5794,7 +5794,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-563054ed-01bd-4577-8518-736bdf0d44ff": {
       "post_id": "igo-563054ed-01bd-4577-8518-736bdf0d44ff",
@@ -5804,13 +5804,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1123.0,
+          "value": 1124.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1648.0,
+          "value": 1650.0,
           "unit": "count"
         },
         {
@@ -5840,13 +5840,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 11.006,
+          "value": 10.996,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 174.0855,
+          "value": 174.11605,
           "unit": "count"
         },
         {
@@ -5863,7 +5863,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-8601e717-f32c-4d05-96d8-a7d54d116ebb": {
       "post_id": "igo-8601e717-f32c-4d05-96d8-a7d54d116ebb",
@@ -5932,7 +5932,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-73c8cf30-9cad-4247-8923-58054e547574": {
       "post_id": "igo-73c8cf30-9cad-4247-8923-58054e547574",
@@ -5942,7 +5942,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1614.0,
+          "value": 1615.0,
           "unit": "count"
         },
         {
@@ -5978,13 +5978,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.476,
+          "value": 6.473,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 134.27831666666668,
+          "value": 134.31578333333334,
           "unit": "count"
         },
         {
@@ -6001,7 +6001,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-0ea17a19-6736-4aab-a0ab-22f0c2f87423": {
       "post_id": "igo-0ea17a19-6736-4aab-a0ab-22f0c2f87423",
@@ -6011,13 +6011,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1332.0,
+          "value": 1333.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1090.0,
+          "value": 1093.0,
           "unit": "count"
         },
         {
@@ -6047,19 +6047,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.663,
+          "value": 6.668,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 117.94846666666668,
+          "value": 118.24716666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 44.3,
+          "value": 44.4,
           "unit": "count"
         },
         {
@@ -6070,7 +6070,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-01b51b5b-50bb-4687-b09e-1cfa75278ad5": {
       "post_id": "igo-01b51b5b-50bb-4687-b09e-1cfa75278ad5",
@@ -6080,7 +6080,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 11613.0,
+          "value": 11614.0,
           "unit": "count"
         },
         {
@@ -6116,13 +6116,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.643,
+          "value": 6.642,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1035.0109,
+          "value": 1035.0497833333334,
           "unit": "count"
         },
         {
@@ -6139,7 +6139,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-540711a0-4c57-488b-82ba-36fc2429a760": {
       "post_id": "igo-540711a0-4c57-488b-82ba-36fc2429a760",
@@ -6208,7 +6208,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-af8b56b9-8709-4033-80db-85e36bc04b83": {
       "post_id": "igo-af8b56b9-8709-4033-80db-85e36bc04b83",
@@ -6218,13 +6218,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 277.0,
+          "value": 278.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1637.0,
+          "value": 1639.0,
           "unit": "count"
         },
         {
@@ -6254,19 +6254,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.0360000000000005,
+          "value": 6.011,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 20.925966666666667,
+          "value": 20.938583333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 35.1,
+          "value": 35.4,
           "unit": "count"
         },
         {
@@ -6277,7 +6277,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-0d2e6b7a-37aa-4019-ad1e-0a03a93939be": {
       "post_id": "igo-0d2e6b7a-37aa-4019-ad1e-0a03a93939be",
@@ -6346,7 +6346,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-0f1fced6-c54c-46d6-abca-a53906ae2562": {
       "post_id": "igo-0f1fced6-c54c-46d6-abca-a53906ae2562",
@@ -6415,7 +6415,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-5a9b8b6d-2438-4a13-9cad-a6722278614f": {
       "post_id": "igo-5a9b8b6d-2438-4a13-9cad-a6722278614f",
@@ -6484,7 +6484,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-a121fa55-3105-4130-974d-0b8f376bbc43": {
       "post_id": "igo-a121fa55-3105-4130-974d-0b8f376bbc43",
@@ -6494,13 +6494,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2329.0,
+          "value": 2330.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1707.0,
+          "value": 1709.0,
           "unit": "count"
         },
         {
@@ -6530,19 +6530,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.291,
+          "value": 7.288,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 212.19208333333336,
+          "value": 212.21845000000002,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 39.7,
+          "value": 39.8,
           "unit": "count"
         },
         {
@@ -6553,7 +6553,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-9babd8d5-ac24-4d53-a95d-30a0301f0a1c": {
       "post_id": "igo-9babd8d5-ac24-4d53-a95d-30a0301f0a1c",
@@ -6622,7 +6622,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-9ba4d097-57a5-4f46-877f-9d65edb64e42": {
       "post_id": "igo-9ba4d097-57a5-4f46-877f-9d65edb64e42",
@@ -6691,7 +6691,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-6e7601e3-2b9d-447e-92f8-2756c1ae8665": {
       "post_id": "igo-6e7601e3-2b9d-447e-92f8-2756c1ae8665",
@@ -6701,13 +6701,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 4439.0,
+          "value": 4440.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 3113.0,
+          "value": 3114.0,
           "unit": "count"
         },
         {
@@ -6737,13 +6737,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.152000000000001,
+          "value": 8.151,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 419.5958,
+          "value": 419.6602833333333,
           "unit": "count"
         },
         {
@@ -6760,7 +6760,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-aec384b3-61a7-4900-98a7-76b1e774c2df": {
       "post_id": "igo-aec384b3-61a7-4900-98a7-76b1e774c2df",
@@ -6770,7 +6770,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2295.0,
+          "value": 2296.0,
           "unit": "count"
         },
         {
@@ -6812,7 +6812,7 @@
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 199.31276666666668,
+          "value": 199.43736666666666,
           "unit": "count"
         },
         {
@@ -6829,7 +6829,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-fa4e8e89-37ae-435a-bc70-f28c810b94f0": {
       "post_id": "igo-fa4e8e89-37ae-435a-bc70-f28c810b94f0",
@@ -6839,13 +6839,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2536.0,
+          "value": 2537.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1990.0,
+          "value": 1991.0,
           "unit": "count"
         },
         {
@@ -6875,13 +6875,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.58,
+          "value": 6.577,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 215.62606666666667,
+          "value": 215.63425,
           "unit": "count"
         },
         {
@@ -6898,7 +6898,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-446aff4d-980b-4ec6-9c74-cff5267e1647": {
       "post_id": "igo-446aff4d-980b-4ec6-9c74-cff5267e1647",
@@ -6967,7 +6967,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-47c2a872-21f5-4aa5-90da-732a251b7594": {
       "post_id": "igo-47c2a872-21f5-4aa5-90da-732a251b7594",
@@ -6977,7 +6977,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 5322.0,
+          "value": 5323.0,
           "unit": "count"
         },
         {
@@ -7013,19 +7013,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.295,
+          "value": 8.293000000000001,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 592.8394833333333,
+          "value": 592.85225,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 31.9,
+          "value": 32.0,
           "unit": "count"
         },
         {
@@ -7036,7 +7036,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-5d7ee6e2-8312-435e-b006-fafb5766bbc8": {
       "post_id": "igo-5d7ee6e2-8312-435e-b006-fafb5766bbc8",
@@ -7105,7 +7105,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-3f0ff742-c800-4926-a1bc-d797875b3e1f": {
       "post_id": "igo-3f0ff742-c800-4926-a1bc-d797875b3e1f",
@@ -7174,7 +7174,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-2603683a-5677-407f-827a-40a390f51013": {
       "post_id": "igo-2603683a-5677-407f-827a-40a390f51013",
@@ -7243,7 +7243,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-c2ef93be-c130-47bb-8009-2bf1c741c9f4": {
       "post_id": "igo-c2ef93be-c130-47bb-8009-2bf1c741c9f4",
@@ -7253,7 +7253,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2044.0,
+          "value": 2045.0,
           "unit": "count"
         },
         {
@@ -7289,13 +7289,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.1080000000000005,
+          "value": 7.104,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 203.06816666666668,
+          "value": 203.07785,
           "unit": "count"
         },
         {
@@ -7312,7 +7312,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-1e7b97c8-27cf-421b-89da-f200ffe4c40d": {
       "post_id": "igo-1e7b97c8-27cf-421b-89da-f200ffe4c40d",
@@ -7381,7 +7381,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-36347230-9305-4d96-9cfb-76480f74e0ce": {
       "post_id": "igo-36347230-9305-4d96-9cfb-76480f74e0ce",
@@ -7397,7 +7397,7 @@
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1772.0,
+          "value": 1775.0,
           "unit": "count"
         },
         {
@@ -7427,13 +7427,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 5.375,
+          "value": 5.3740000000000006,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 160.4531166666667,
+          "value": 160.51153333333335,
           "unit": "count"
         },
         {
@@ -7450,7 +7450,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-9481cf9a-c3af-4b7b-8a0b-9692a6272e87": {
       "post_id": "igo-9481cf9a-c3af-4b7b-8a0b-9692a6272e87",
@@ -7519,7 +7519,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-4ffeba38-756f-4f4c-92e0-a5d26e421541": {
       "post_id": "igo-4ffeba38-756f-4f4c-92e0-a5d26e421541",
@@ -7529,7 +7529,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 5414.0,
+          "value": 5418.0,
           "unit": "count"
         },
         {
@@ -7565,13 +7565,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.665,
+          "value": 6.663,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 508.46905000000004,
+          "value": 508.5544666666667,
           "unit": "count"
         },
         {
@@ -7588,7 +7588,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-c17b4319-8735-402e-b211-cecadbd06892": {
       "post_id": "igo-c17b4319-8735-402e-b211-cecadbd06892",
@@ -7657,7 +7657,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-9db3b7bb-85d0-40cd-871f-6fb2a6ef8e2a": {
       "post_id": "igo-9db3b7bb-85d0-40cd-871f-6fb2a6ef8e2a",
@@ -7726,7 +7726,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-b192699a-ed71-4748-8aae-a09cc9750d09": {
       "post_id": "igo-b192699a-ed71-4748-8aae-a09cc9750d09",
@@ -7736,13 +7736,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 20011.0,
+          "value": 20012.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 15337.0,
+          "value": 15338.0,
           "unit": "count"
         },
         {
@@ -7778,7 +7778,7 @@
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1708.00105,
+          "value": 1708.0609666666667,
           "unit": "count"
         },
         {
@@ -7795,7 +7795,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-0437c11b-7692-4fee-97eb-01406102295a": {
       "post_id": "igo-0437c11b-7692-4fee-97eb-01406102295a",
@@ -7864,7 +7864,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-2f182620-1903-4b5c-9372-1d75e946e0c4": {
       "post_id": "igo-2f182620-1903-4b5c-9372-1d75e946e0c4",
@@ -7933,7 +7933,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-d69cec39-a0b1-4c8f-8875-54324265c820": {
       "post_id": "igo-d69cec39-a0b1-4c8f-8875-54324265c820",
@@ -7943,19 +7943,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 49447.0,
+          "value": 49612.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 43925.0,
+          "value": 44065.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 242.0,
+          "value": 243.0,
           "unit": "count"
         },
         {
@@ -7985,7 +7985,7 @@
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 11198.773350000001,
+          "value": 11234.423216666668,
           "unit": "count"
         },
         {
@@ -8002,7 +8002,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-d1e454f6-df6f-42ad-ac67-a8449adcf805": {
       "post_id": "igo-d1e454f6-df6f-42ad-ac67-a8449adcf805",
@@ -8018,7 +8018,7 @@
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1499.0,
+          "value": 1500.0,
           "unit": "count"
         },
         {
@@ -8048,19 +8048,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.853,
+          "value": 8.849,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 217.79743333333334,
+          "value": 217.84233333333336,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 19.5,
+          "value": 19.6,
           "unit": "count"
         },
         {
@@ -8071,7 +8071,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-72c7019a-e409-4221-a9e5-c63af0af56fc": {
       "post_id": "igo-72c7019a-e409-4221-a9e5-c63af0af56fc",
@@ -8081,13 +8081,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2257.0,
+          "value": 2260.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1920.0,
+          "value": 1922.0,
           "unit": "count"
         },
         {
@@ -8117,13 +8117,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.479000000000001,
+          "value": 8.471,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 270.22631666666666,
+          "value": 270.2418333333333,
           "unit": "count"
         },
         {
@@ -8140,7 +8140,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-17bf2bc8-1ac0-4e9b-8ff9-baaa8ea2ab5c": {
       "post_id": "igo-17bf2bc8-1ac0-4e9b-8ff9-baaa8ea2ab5c",
@@ -8150,13 +8150,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 25706.0,
+          "value": 25755.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 21855.0,
+          "value": 21898.0,
           "unit": "count"
         },
         {
@@ -8186,13 +8186,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.651,
+          "value": 7.6530000000000005,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 2769.645,
+          "value": 2776.1087166666666,
           "unit": "count"
         },
         {
@@ -8209,7 +8209,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-630267ec-4f97-437e-b62d-32058db028c5": {
       "post_id": "igo-630267ec-4f97-437e-b62d-32058db028c5",
@@ -8278,7 +8278,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-6aa84c05-89c7-423b-86df-e27bf171305f": {
       "post_id": "igo-6aa84c05-89c7-423b-86df-e27bf171305f",
@@ -8288,19 +8288,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 28601.0,
+          "value": 28870.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 25859.0,
+          "value": 26221.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 288.0,
+          "value": 291.0,
           "unit": "count"
         },
         {
@@ -8324,30 +8324,30 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 13.588000000000001,
+          "value": 13.572000000000001,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 5854.203733333334,
+          "value": 5907.116066666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 26.1,
+          "value": 26.2,
           "unit": "count"
         },
         {
           "type": "reposts",
           "name": "Reposts",
-          "value": 3.0,
+          "value": 4.0,
           "unit": "count"
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-a67834f1-22cf-42f8-988f-2bc20df43694": {
       "post_id": "igo-a67834f1-22cf-42f8-988f-2bc20df43694",
@@ -8357,13 +8357,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 30831.0,
+          "value": 30841.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 24192.0,
+          "value": 24198.0,
           "unit": "count"
         },
         {
@@ -8399,7 +8399,7 @@
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 3890.916016666667,
+          "value": 3892.1674833333336,
           "unit": "count"
         },
         {
@@ -8416,7 +8416,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-68a45a94-5c3c-4773-b6d3-b45f8398bcfe": {
       "post_id": "igo-68a45a94-5c3c-4773-b6d3-b45f8398bcfe",
@@ -8485,7 +8485,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-c63bfae8-f2c4-4795-9390-d1bf6bf396de": {
       "post_id": "igo-c63bfae8-f2c4-4795-9390-d1bf6bf396de",
@@ -8554,7 +8554,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-473fbe85-863a-4c58-a8da-2010e4fba0a4": {
       "post_id": "igo-473fbe85-863a-4c58-a8da-2010e4fba0a4",
@@ -8564,7 +8564,7 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 10057.0,
+          "value": 10064.0,
           "unit": "count"
         },
         {
@@ -8600,19 +8600,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 6.656000000000001,
+          "value": 6.6530000000000005,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 1015.3998833333334,
+          "value": 1015.4932166666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 34.0,
+          "value": 34.1,
           "unit": "count"
         },
         {
@@ -8623,7 +8623,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-1b2b02da-84c9-452b-95a2-8eac0e5282a0": {
       "post_id": "igo-1b2b02da-84c9-452b-95a2-8eac0e5282a0",
@@ -8633,13 +8633,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 35064.0,
+          "value": 35085.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 29595.0,
+          "value": 29604.0,
           "unit": "count"
         },
         {
@@ -8669,13 +8669,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.445,
+          "value": 7.4430000000000005,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 3814.75,
+          "value": 3816.1094000000003,
           "unit": "count"
         },
         {
@@ -8692,7 +8692,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-c186aa55-b40b-4f40-a275-2fd762727e17": {
       "post_id": "igo-c186aa55-b40b-4f40-a275-2fd762727e17",
@@ -8761,7 +8761,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-3a4b1104-0699-4da7-9732-960cbab1cedb": {
       "post_id": "igo-3a4b1104-0699-4da7-9732-960cbab1cedb",
@@ -8771,13 +8771,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2562.0,
+          "value": 2566.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 2202.0,
+          "value": 2204.0,
           "unit": "count"
         },
         {
@@ -8807,13 +8807,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.047,
+          "value": 8.044,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 296.4261,
+          "value": 296.85228333333333,
           "unit": "count"
         },
         {
@@ -8830,7 +8830,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-acf7deea-0f56-4657-8c6e-0a5f1a58a4ae": {
       "post_id": "igo-acf7deea-0f56-4657-8c6e-0a5f1a58a4ae",
@@ -8840,13 +8840,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2578.0,
+          "value": 2584.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1992.0,
+          "value": 1996.0,
           "unit": "count"
         },
         {
@@ -8876,19 +8876,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.227,
+          "value": 8.216,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 269.7202833333333,
+          "value": 269.92665,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 29.6,
+          "value": 29.7,
           "unit": "count"
         },
         {
@@ -8899,7 +8899,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-32e6746c-0f3c-4f4a-9359-cb13c4207a62": {
       "post_id": "igo-32e6746c-0f3c-4f4a-9359-cb13c4207a62",
@@ -8909,13 +8909,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1027.0,
+          "value": 1031.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 868.0,
+          "value": 876.0,
           "unit": "count"
         },
         {
@@ -8945,19 +8945,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.48,
+          "value": 7.4510000000000005,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 108.46441666666666,
+          "value": 108.66483333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 30.0,
+          "value": 30.2,
           "unit": "count"
         },
         {
@@ -8968,7 +8968,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-19b8cc48-ed10-46ff-838e-71ece69ff549": {
       "post_id": "igo-19b8cc48-ed10-46ff-838e-71ece69ff549",
@@ -8978,19 +8978,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 68101.0,
+          "value": 68334.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 58668.0,
+          "value": 58872.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 218.0,
+          "value": 220.0,
           "unit": "count"
         },
         {
@@ -9014,13 +9014,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.74,
+          "value": 8.741,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 8414.641666666666,
+          "value": 8444.500983333333,
           "unit": "count"
         },
         {
@@ -9037,7 +9037,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-3095f34c-bac1-4f45-8119-3538a7fcd522": {
       "post_id": "igo-3095f34c-bac1-4f45-8119-3538a7fcd522",
@@ -9047,13 +9047,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2460.0,
+          "value": 2472.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 2115.0,
+          "value": 2130.0,
           "unit": "count"
         },
         {
@@ -9083,13 +9083,13 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 15.671000000000001,
+          "value": 15.656,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 554.50045,
+          "value": 557.90905,
           "unit": "count"
         },
         {
@@ -9106,7 +9106,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-b869ecca-dd38-4034-be25-4c53cafb87e8": {
       "post_id": "igo-b869ecca-dd38-4034-be25-4c53cafb87e8",
@@ -9116,13 +9116,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 244.0,
+          "value": 247.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 212.0,
+          "value": 215.0,
           "unit": "count"
         },
         {
@@ -9152,19 +9152,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.908,
+          "value": 4.934,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 17.342083333333335,
+          "value": 17.68075,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 61.8,
+          "value": 61.4,
           "unit": "count"
         },
         {
@@ -9175,7 +9175,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-9f9a4886-3367-4562-84d2-f4edc05ba12c": {
       "post_id": "igo-9f9a4886-3367-4562-84d2-f4edc05ba12c",
@@ -9185,19 +9185,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 56093.0,
+          "value": 56449.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 42056.0,
+          "value": 42225.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 155.0,
+          "value": 157.0,
           "unit": "count"
         },
         {
@@ -9227,7 +9227,7 @@
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 4806.734833333334,
+          "value": 4841.95585,
           "unit": "count"
         },
         {
@@ -9244,7 +9244,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-ecd355e4-4498-44d8-bc44-895b259969dd": {
       "post_id": "igo-ecd355e4-4498-44d8-bc44-895b259969dd",
@@ -9254,19 +9254,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 5617.0,
+          "value": 6115.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 4259.0,
+          "value": 5255.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 13.0,
+          "value": 14.0,
           "unit": "count"
         },
         {
@@ -9290,19 +9290,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 8.557,
+          "value": 8.58,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 602.4638666666667,
+          "value": 746.9127333333333,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 32.6,
+          "value": 37.4,
           "unit": "count"
         },
         {
@@ -9313,7 +9313,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-8ec68934-6d89-4464-bead-17728a4eee1f": {
       "post_id": "igo-8ec68934-6d89-4464-bead-17728a4eee1f",
@@ -9323,13 +9323,13 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 2022.0,
+          "value": 2027.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 1877.0,
+          "value": 1882.0,
           "unit": "count"
         },
         {
@@ -9359,19 +9359,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.354,
+          "value": 4.353,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 135.34963333333334,
+          "value": 135.91643333333334,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 56.7,
+          "value": 56.8,
           "unit": "count"
         },
         {
@@ -9382,7 +9382,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-c9ba305b-187c-46af-afef-f515ce01bab5": {
       "post_id": "igo-c9ba305b-187c-46af-afef-f515ce01bab5",
@@ -9392,19 +9392,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 1014.0,
+          "value": 2429.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 143.0,
+          "value": 2006.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 3.0,
+          "value": 4.0,
           "unit": "count"
         },
         {
@@ -9416,7 +9416,7 @@
         {
           "type": "shares",
           "name": "Shares",
-          "value": 0.0,
+          "value": 1.0,
           "unit": "count"
         },
         {
@@ -9428,19 +9428,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 4.17,
+          "value": 5.456,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 9.869950000000001,
+          "value": 182.5362166666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 10.8,
+          "value": 51.2,
           "unit": "count"
         },
         {
@@ -9451,7 +9451,7 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     },
     "igo-f098d96e-063f-4cd8-8335-679e4f3969f6": {
       "post_id": "igo-f098d96e-063f-4cd8-8335-679e4f3969f6",
@@ -9461,19 +9461,19 @@
         {
           "type": "views",
           "name": "Views",
-          "value": 3508.0,
+          "value": 4162.0,
           "unit": "count"
         },
         {
           "type": "reach",
           "name": "Reach",
-          "value": 2748.0,
+          "value": 3391.0,
           "unit": "count"
         },
         {
           "type": "reactions",
           "name": "Reactions",
-          "value": 13.0,
+          "value": 16.0,
           "unit": "count"
         },
         {
@@ -9497,19 +9497,19 @@
         {
           "type": "averageTimeWatched",
           "name": "Avg. Watch Time (sec)",
-          "value": 7.625,
+          "value": 7.343,
           "unit": "count"
         },
         {
           "type": "totalTimeWatched",
           "name": "Watch Time (min)",
-          "value": 346.83583333333337,
+          "value": 413.2214666666667,
           "unit": "count"
         },
         {
           "type": "skipRate",
           "name": "Skip Rate (%)",
-          "value": 31.1,
+          "value": 33.4,
           "unit": "count"
         },
         {
@@ -9520,7 +9520,145 @@
         }
       ],
       "account": "petri_ig",
-      "fetched_at": "2026-12-25T21:52:14.179160Z"
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
+    },
+    "igo-a7971689-8058-4e93-99b5-9cc494aa5b75": {
+      "post_id": "igo-a7971689-8058-4e93-99b5-9cc494aa5b75",
+      "service": "instagram",
+      "sent_at": "2026-12-25T23:32:36.070035Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 2191.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 1614.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 4.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 6.535,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 173.0821,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 44.9,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "petri_ig",
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
+    },
+    "igo-636eaa79-aa4a-4d22-ab69-3c890a6fce76": {
+      "post_id": "igo-636eaa79-aa4a-4d22-ab69-3c890a6fce76",
+      "service": "instagram",
+      "sent_at": "2026-12-25T22:21:43.770997Z",
+      "metrics": [
+        {
+          "type": "views",
+          "name": "Views",
+          "value": 5818.0,
+          "unit": "count"
+        },
+        {
+          "type": "reach",
+          "name": "Reach",
+          "value": 3732.0,
+          "unit": "count"
+        },
+        {
+          "type": "reactions",
+          "name": "Reactions",
+          "value": 15.0,
+          "unit": "count"
+        },
+        {
+          "type": "comments",
+          "name": "Comments",
+          "value": 1.0,
+          "unit": "count"
+        },
+        {
+          "type": "shares",
+          "name": "Shares",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "saves",
+          "name": "Saves",
+          "value": 0.0,
+          "unit": "count"
+        },
+        {
+          "type": "averageTimeWatched",
+          "name": "Avg. Watch Time (sec)",
+          "value": 9.788,
+          "unit": "count"
+        },
+        {
+          "type": "totalTimeWatched",
+          "name": "Watch Time (min)",
+          "value": 617.17735,
+          "unit": "count"
+        },
+        {
+          "type": "skipRate",
+          "name": "Skip Rate (%)",
+          "value": 21.5,
+          "unit": "count"
+        },
+        {
+          "type": "reposts",
+          "name": "Reposts",
+          "value": 0.0,
+          "unit": "count"
+        }
+      ],
+      "account": "petri_ig",
+      "fetched_at": "2026-12-26T00:53:50.991196Z"
     }
   }
 }
