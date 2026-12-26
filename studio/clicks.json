@@ -39,7 +39,10 @@
   "petri": 2,
   "toon": 2
  },
- "2026-12-26": {},
+ "2026-12-26": {
+  "direct": 1,
+  "illusions": 1
+ },
  "last": {
   "8bit": {
    "app": "browser",
@@ -71,7 +74,7 @@
   },
   "direct": {
    "app": "browser",
-   "at": "2026-12-25T20:53:50.131Z"
+   "at": "2026-12-26T03:33:25.959Z"
   },
   "earth": {
    "app": "browser",
@@ -91,7 +94,7 @@
   },
   "illusions": {
    "app": "browser",
-   "at": "2026-12-18T20:36:05.323Z"
+   "at": "2026-12-26T02:50:01.334Z"
   },
   "lowpoly": {
    "app": "browser",
@@ -144,8 +147,9 @@
   "ascii": 10,
   "cinema": 2,
   "college": 1,
-  "direct": 20,
+  "direct": 21,
   "earth": 1,
+  "illusions": 1,
   "lowpoly": 3,
   "other": 9,
   "petri": 9,

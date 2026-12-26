@@ -9,7 +9,7 @@ has to differ there by more than luck too, also against the page's other posts o
 
 | page | style | lane | posts | median views | sent on | others | ratio | sends/1k | verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| algo_races | cs (new) | normal | 5 | 237.0 | 2 of 5 | 1036.5 | 0.23x | 0.0 | **level** |
+| algo_races | cs (new) | normal | 5 | 239.0 | 2 of 5 | 1036.5 | 0.23x | 0.0 | **level** |
 | algo_races | downhill (new) | normal | 2 | 1459.0 | 2 of 2 | 855.5 | 1.71x | 0.0 | **running** |
 | algo_races | fight (new) | normal | 6 | 1740.5 | 5 of 6 | 855.5 | 2.03x | 0.0 | **level** |
 | algo_races | mazerun (new) | normal | 2 | 855.5 | 1 of 2 | 1036.5 | 0.83x | 0.0 | **running** |
@@ -17,19 +17,19 @@ has to differ there by more than luck too, also against the page's other posts o
 | algo_races | race2 (new) | normal | 8 | 1606.0 | 7 of 8 | 855.5 | 1.88x | 0.0 | **winning** |
 | algo_races | sides (new) | normal | 4 | 172.5 | 0 of 4 | 1036.5 | 0.17x | 0.0 | **running** |
 | algo_races | sinksort (new) | normal | 2 | 1036.5 | 1 of 2 | 855.5 | 1.21x | 0.0 | **running** |
-| algo_races | vacuum (new) | normal | 1 | 547858.0 | 1 of 1 | 946.0 | 579.13x | 0.0 | **running** |
+| algo_races | vacuum (new) | normal | 1 | 547933.0 | 1 of 1 | 946.0 | 579.21x | 0.0 | **running** |
 | ascii_art | ascii | normal | 75 | 218.0 | 7 of 75 | 465.0 | 0.47x | 2.43 | **losing** |
-| ascii_art | ascii | trial | 10 | 218.5 | 1 of 10 | 453.5 | 0.48x | 0.52 | **level** |
+| ascii_art | ascii | trial | 10 | 218.5 | 1 of 10 | 454.0 | 0.48x | 0.52 | **level** |
 | ascii_art | cover_ascii (new) | normal | 38 | 465.0 | 13 of 38 | 218.0 | 2.13x | 5.31 | **winning** |
-| ascii_art | cover_ascii (new) | trial | 27 | 495.0 | 7 of 27 | 315.25 | 1.57x | 1.72 | **level** |
-| ascii_art | sides (new) | trial | 3 | 412.0 | 1 of 3 | 356.75 | 1.15x | 0.0 | **running** |
+| ascii_art | cover_ascii (new) | trial | 27 | 496.0 | 7 of 27 | 315.25 | 1.57x | 1.71 | **level** |
+| ascii_art | sides (new) | trial | 3 | 412.0 | 1 of 3 | 357.25 | 1.15x | 0.0 | **running** |
 | ascii_cinema | cinema | normal | 37 | 91.0 | 0 of 37 | 133.0 | 0.68x | 0.45 | **level** |
 | ascii_cinema | cover (new) | normal | 26 | 131.0 | 2 of 26 | 113.0 | 1.16x | 0.59 | **level** |
 | ascii_cinema | sides (new) | normal | 2 | 135.0 | 0 of 2 | 111.0 | 1.22x | 0.0 | **running** |
-| circle_atlas | morph (new) | normal | 6 | 157.5 | 0 of 6 | 523.75 | 0.30x | 0.0 | **level** |
-| circle_atlas | mystery (new) | normal | 1 | 135.0 | 0 of 1 | 173.0 | 0.78x | 0.0 | **running** |
-| circle_atlas | pentip (new) | normal | 2 | 874.5 | 1 of 2 | 165.25 | 5.29x | 0.0 | **running** |
-| circle_atlas | reveal | normal | 49 | 173.0 | 4 of 49 | 516.0 | 0.34x | 0.19 | **level** |
+| circle_atlas | morph (new) | normal | 6 | 158.5 | 0 of 6 | 525.0 | 0.30x | 0.0 | **level** |
+| circle_atlas | mystery (new) | normal | 1 | 136.0 | 0 of 1 | 174.0 | 0.78x | 0.0 | **running** |
+| circle_atlas | pentip (new) | normal | 2 | 876.0 | 1 of 2 | 166.25 | 5.27x | 0.0 | **running** |
+| circle_atlas | reveal | normal | 49 | 174.0 | 4 of 49 | 517.25 | 0.34x | 0.19 | **level** |
 | cq_band | band | trial | 37 | 104.0 | 0 of 37 | 112.0 | 0.93x | 2.91 | **level** |
 | cq_band | cover_band (new) | trial | 3 | 117.0 | 0 of 3 | 109.0 | 1.07x | 0.0 | **running** |
 | cq_band | cursor | trial | 20 | 119.0 | 0 of 20 | 109.0 | 1.09x | 0.42 | **level** |
@@ -182,27 +182,27 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 
 | page | style | knob | value | lane | posts | median views | style | ratio | verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| algo_races | cs | topic | bigo | normal | 2 | 1683.0 | 237.0 | 7.10x | **running** |
-| algo_races | cs | topic | bsearch | normal | 2 | 161.0 | 237.0 | 0.68x | **running** |
-| algo_races | cs | topic | memory | normal | 1 | 237.0 | 237.0 | 1.00x | **running** |
+| algo_races | cs | topic | bigo | normal | 2 | 1683.0 | 239.0 | 7.04x | **running** |
+| algo_races | cs | topic | bsearch | normal | 2 | 161.0 | 239.0 | 0.67x | **running** |
+| algo_races | cs | topic | memory | normal | 1 | 239.0 | 239.0 | 1.00x | **running** |
 | algo_races | downhill | first | momentum | normal | 1 | 1593.0 | 1459.0 | 1.09x | **running** |
 | algo_races | downhill | first | rmsprop | normal | 1 | 1325.0 | 1459.0 | 0.91x | **running** |
-| algo_races | fight | kw | brackets | normal | 1 | 2061.0 | 1740.5 | 1.18x | **running** |
-| algo_races | fight | kw | line | normal | 1 | 27156.0 | 1740.5 | 15.60x | **running** |
+| algo_races | fight | kw | brackets | normal | 1 | 2063.0 | 1740.5 | 1.19x | **running** |
+| algo_races | fight | kw | line | normal | 1 | 27172.0 | 1740.5 | 15.61x | **running** |
 | algo_races | fight | lineup | bfs-dfs-spiral-frontier | normal | 1 | 1666.0 | 1740.5 | 0.96x | **running** |
 | algo_races | fight | lineup | bfs-dfs-spiral-walk-levy | normal | 1 | 1724.0 | 1740.5 | 0.99x | **running** |
 | algo_races | fight | lineup | frontier-levy-voronoi-astar-open | normal | 1 | 205.0 | 1740.5 | 0.12x | **running** |
 | algo_races | fight | lineup | spiral-walk-astar-frontier | normal | 1 | 1757.0 | 1740.5 | 1.01x | **running** |
-| algo_races | fight | lineup | voronoi-wall-open-levy | normal | 1 | 27156.0 | 1740.5 | 15.60x | **running** |
-| algo_races | fight | lineup | wall-levy-bfs-dfs | normal | 1 | 2061.0 | 1740.5 | 1.18x | **running** |
+| algo_races | fight | lineup | voronoi-wall-open-levy | normal | 1 | 27172.0 | 1740.5 | 15.61x | **running** |
+| algo_races | fight | lineup | wall-levy-bfs-dfs | normal | 1 | 2063.0 | 1740.5 | 1.19x | **running** |
 | algo_races | fight | palette | arcade | normal | 3 | 1724.0 | 1740.5 | 0.99x | **running** |
 | algo_races | fight | palette | candy | normal | 2 | 1711.5 | 1740.5 | 0.98x | **running** |
-| algo_races | fight | palette | neon | normal | 1 | 2061.0 | 1740.5 | 1.18x | **running** |
-| algo_races | fight | shape | circle | normal | 2 | 14456.5 | 1740.5 | 8.31x | **running** |
+| algo_races | fight | palette | neon | normal | 1 | 2063.0 | 1740.5 | 1.19x | **running** |
+| algo_races | fight | shape | circle | normal | 2 | 14464.5 | 1740.5 | 8.31x | **running** |
 | algo_races | fight | shape | ring | normal | 1 | 205.0 | 1740.5 | 0.12x | **running** |
 | algo_races | fight | shape | rocks | normal | 3 | 1724.0 | 1740.5 | 0.99x | **running** |
 | algo_races | fight | start | corners | normal | 3 | 1666.0 | 1740.5 | 0.96x | **running** |
-| algo_races | fight | start | cross | normal | 2 | 14440.0 | 1740.5 | 8.30x | **running** |
+| algo_races | fight | start | cross | normal | 2 | 14448.0 | 1740.5 | 8.30x | **running** |
 | algo_races | fight | start | scatter | normal | 1 | 1757.0 | 1740.5 | 1.01x | **running** |
 | algo_races | mazerun | lineup | bfs-dfs-astar-greedy | normal | 1 | 1493.0 | 855.5 | 1.75x | **running** |
 | algo_races | mazerun | lineup | bfs-dfs-wall-both | normal | 1 | 218.0 | 855.5 | 0.25x | **running** |
@@ -216,49 +216,49 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | algo_races | race2 | chip | tag | normal | 3 | 1584.0 | 1606.0 | 0.99x | **running** |
 | algo_races | race2 | duo | elf | normal | 1 | 1713.0 | 1606.0 | 1.07x | **running** |
 | algo_races | race2 | duo | none | normal | 2 | 1656.0 | 1606.0 | 1.03x | **running** |
-| algo_races | race2 | duo | santa | normal | 1 | 1434.0 | 1606.0 | 0.89x | **running** |
+| algo_races | race2 | duo | santa | normal | 1 | 1435.0 | 1606.0 | 0.89x | **running** |
 | algo_races | race2 | endcard | off | normal | 3 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | endcard | on | normal | 1 | 1628.0 | 1606.0 | 1.01x | **running** |
 | algo_races | race2 | font | inter | normal | 3 | 1628.0 | 1606.0 | 1.01x | **running** |
-| algo_races | race2 | font | montserrat | normal | 2 | 1509.0 | 1606.0 | 0.94x | **running** |
+| algo_races | race2 | font | montserrat | normal | 2 | 1509.5 | 1606.0 | 0.94x | **running** |
 | algo_races | race2 | font | poppins | normal | 3 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | glow | 0.6 | normal | 5 | 1584.0 | 1606.0 | 0.99x | **level** |
 | algo_races | race2 | glow | 1.0 | normal | 3 | 1628.0 | 1606.0 | 1.01x | **running** |
-| algo_races | race2 | grid | dots | normal | 6 | 1531.0 | 1606.0 | 0.95x | **level** |
+| algo_races | race2 | grid | dots | normal | 6 | 1531.5 | 1606.0 | 0.95x | **level** |
 | algo_races | race2 | grid | none | normal | 2 | 1634.0 | 1606.0 | 1.02x | **running** |
 | algo_races | race2 | kw | brackets | normal | 2 | 1500.5 | 1606.0 | 0.93x | **running** |
 | algo_races | race2 | kw | line | normal | 3 | 1584.0 | 1606.0 | 0.99x | **running** |
-| algo_races | race2 | kw | none | normal | 1 | 1434.0 | 1606.0 | 0.89x | **running** |
+| algo_races | race2 | kw | none | normal | 1 | 1435.0 | 1606.0 | 0.89x | **running** |
 | algo_races | race2 | shake | 0.6 | normal | 1 | 1699.0 | 1606.0 | 1.06x | **running** |
-| algo_races | race2 | shake | 1.0 | normal | 6 | 1509.0 | 1606.0 | 0.94x | **level** |
+| algo_races | race2 | shake | 1.0 | normal | 6 | 1509.5 | 1606.0 | 0.94x | **level** |
 | algo_races | race2 | shake | 1.3 | normal | 1 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | theme | chalk | normal | 3 | 1317.0 | 1606.0 | 0.82x | **running** |
 | algo_races | race2 | theme | mono | normal | 3 | 1628.0 | 1606.0 | 1.01x | **running** |
 | algo_races | race2 | theme | paper | normal | 1 | 1584.0 | 1606.0 | 0.99x | **running** |
 | algo_races | race2 | theme | synth | normal | 1 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | topic | pi | normal | 4 | 1691.5 | 1606.0 | 1.05x | **running** |
-| algo_races | race2 | topic | primes | normal | 4 | 1509.0 | 1606.0 | 0.94x | **running** |
+| algo_races | race2 | topic | primes | normal | 4 | 1509.5 | 1606.0 | 0.94x | **running** |
 | algo_races | sinksort | bars | 20 | normal | 1 | 672.0 | 1036.5 | 0.65x | **running** |
 | algo_races | sinksort | bars | 24 | normal | 1 | 1401.0 | 1036.5 | 1.35x | **running** |
 | algo_races | sinksort | lineup | bubble-insertion-heap-selection | normal | 1 | 1401.0 | 1036.5 | 1.35x | **running** |
 | algo_races | sinksort | lineup | quick-heap-shell-insertion | normal | 1 | 672.0 | 1036.5 | 0.65x | **running** |
 | algo_races | sinksort | palette | candy | normal | 1 | 1401.0 | 1036.5 | 1.35x | **running** |
 | algo_races | sinksort | palette | neon | normal | 1 | 672.0 | 1036.5 | 0.65x | **running** |
-| circle_atlas | morph | country | Chile | normal | 1 | 154.0 | 157.5 | 0.98x | **running** |
-| circle_atlas | morph | country | Italy | normal | 1 | 187.0 | 157.5 | 1.19x | **running** |
-| circle_atlas | morph | country | Mexico | normal | 1 | 161.0 | 157.5 | 1.02x | **running** |
-| circle_atlas | morph | country | Norway | normal | 1 | 152.0 | 157.5 | 0.97x | **running** |
-| circle_atlas | morph | country | Portugal | normal | 1 | 150.0 | 157.5 | 0.95x | **running** |
-| circle_atlas | morph | country | Turkey | normal | 1 | 164.0 | 157.5 | 1.04x | **running** |
-| circle_atlas | morph | credit | both | normal | 1 | 161.0 | 157.5 | 1.02x | **running** |
-| circle_atlas | morph | credit | end | normal | 3 | 152.0 | 157.5 | 0.97x | **running** |
-| circle_atlas | morph | credit | none | normal | 2 | 170.5 | 157.5 | 1.08x | **running** |
-| circle_atlas | morph | palette | chalk | normal | 2 | 174.0 | 157.5 | 1.10x | **running** |
-| circle_atlas | morph | palette | night | normal | 4 | 153.0 | 157.5 | 0.97x | **running** |
-| circle_atlas | pentip | ink | mint | normal | 1 | 227.0 | 874.5 | 0.26x | **running** |
-| circle_atlas | pentip | ink | rose | normal | 1 | 1522.0 | 874.5 | 1.74x | **running** |
-| circle_atlas | pentip | work | nga:565 | normal | 1 | 1522.0 | 874.5 | 1.74x | **running** |
-| circle_atlas | pentip | work | nga:69391 | normal | 1 | 227.0 | 874.5 | 0.26x | **running** |
+| circle_atlas | morph | country | Chile | normal | 1 | 155.0 | 158.5 | 0.98x | **running** |
+| circle_atlas | morph | country | Italy | normal | 1 | 189.0 | 158.5 | 1.19x | **running** |
+| circle_atlas | morph | country | Mexico | normal | 1 | 162.0 | 158.5 | 1.02x | **running** |
+| circle_atlas | morph | country | Norway | normal | 1 | 153.0 | 158.5 | 0.97x | **running** |
+| circle_atlas | morph | country | Portugal | normal | 1 | 151.0 | 158.5 | 0.95x | **running** |
+| circle_atlas | morph | country | Turkey | normal | 1 | 165.0 | 158.5 | 1.04x | **running** |
+| circle_atlas | morph | credit | both | normal | 1 | 162.0 | 158.5 | 1.02x | **running** |
+| circle_atlas | morph | credit | end | normal | 3 | 153.0 | 158.5 | 0.97x | **running** |
+| circle_atlas | morph | credit | none | normal | 2 | 172.0 | 158.5 | 1.09x | **running** |
+| circle_atlas | morph | palette | chalk | normal | 2 | 175.5 | 158.5 | 1.11x | **running** |
+| circle_atlas | morph | palette | night | normal | 4 | 154.0 | 158.5 | 0.97x | **running** |
+| circle_atlas | pentip | ink | mint | normal | 1 | 229.0 | 876.0 | 0.26x | **running** |
+| circle_atlas | pentip | ink | rose | normal | 1 | 1523.0 | 876.0 | 1.74x | **running** |
+| circle_atlas | pentip | work | nga:565 | normal | 1 | 1523.0 | 876.0 | 1.74x | **running** |
+| circle_atlas | pentip | work | nga:69391 | normal | 1 | 229.0 | 876.0 | 0.26x | **running** |
 | cq_producer | breakdown | accent | coral | trial | 1 | 130.0 | 1211.0 | 0.11x | **running** |
 | cq_producer | breakdown | accent | ember | trial | 1 | 1211.0 | 1211.0 | 1.00x | **running** |
 | cq_producer | breakdown | accent | ice | trial | 1 | 1358.0 | 1211.0 | 1.12x | **running** |
