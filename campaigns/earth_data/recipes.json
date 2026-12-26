@@ -7831,6 +7831,135 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s09_duel_785795.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "duel",
+   "seed": 785795,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "pair": "chicken2",
+    "mode": "duel",
+    "reveal": 442,
+    "winner": "kfc",
+    "tally": [
+     37,
+     13
+    ],
+    "seconds": 19.43,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "chicken2",
+    "palette": "paper",
+    "order": "shuffle",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01_duel_230942.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "duel",
+   "seed": 230942,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "pair": "chicken",
+    "mode": "duel",
+    "reveal": 519,
+    "winner": "chick_fil_a",
+    "tally": [
+     29,
+     20
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "chicken",
+    "palette": "night",
+    "order": "suspense",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s03_duel_862230.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "duel",
+   "seed": 862230,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "pair": "most_waffle_house",
+    "mode": "most",
+    "reveal": 493,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "most_waffle_house",
+    "palette": "paper",
+    "credit": "tag",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
