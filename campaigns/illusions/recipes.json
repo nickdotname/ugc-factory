@@ -9259,6 +9259,185 @@
    },
    "lyrics_proven": false,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_illusion_383097.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "illusion",
+   "seed": 383097,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "cloud",
+    "shape": "teapot",
+    "palette": "acid",
+    "ask": "which",
+    "phase": "pct",
+    "stage": "void",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s02_illusion_209182.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "illusion",
+   "seed": 209182,
+   "window": [
+    27.33,
+    36.06
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ames",
+    "palette": "acid",
+    "phase": "secs",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s04_illusion_595673.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 595673,
+   "window": [
+    75.67,
+    83.31
+   ],
+   "plan": {
+    "question": "towards you / or away from you? | nothing changed / but the hint",
+    "flipto": "both",
+    "seconds": 16.8,
+    "flip_at": 4.27,
+    "second_flip_at": 8.83,
+    "closer_at": 13.03,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "both",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.73,
+    "bass": 0.67,
+    "other": 0.73
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_illusion_53273.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 53273,
+   "window": [
+    103.65,
+    116.98
+   ],
+   "plan": {
+    "question": "walking towards you / or away? | same 15 dots. / you choose",
+    "flipto": "away",
+    "seconds": 16.0,
+    "flip_at": 4.47,
+    "second_flip_at": null,
+    "closer_at": 12.47
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "acid",
+    "flipto": "away",
+    "credit": "tag",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.43,
+    "bass": 0.4,
+    "other": 0.66
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_illusion_618420.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "illusion",
+   "seed": 618420,
+   "window": [
+    42.31,
+    56.02
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "axis",
+    "palette": "acid",
+    "phase": "secs",
+    "credit": "tag",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.38,
+    "bass": 0.86,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
@@ -9816,6 +9995,7 @@
    "hollow": null,
    "spinodd": null,
    "freeze": null,
+   "finespin": null,
    "shadowplay": 4,
    "mirrorshape": 4,
    "turbine": null
@@ -9831,11 +10011,13 @@
    "hollow": 4,
    "spinodd": 3,
    "freeze": 3,
+   "finespin": 0,
    "shadowplay": 4,
    "mirrorshape": 5,
    "turbine": 5
   },
   "extra": [
+   "finespin",
    "freeze",
    "hollow",
    "illusion",
