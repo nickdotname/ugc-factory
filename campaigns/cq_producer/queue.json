@@ -205,9 +205,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-ffcb69ad-a8e2-4239-b920-29e17cc19996",
           "last_error": null,
           "scheduled_for": "2026-12-27T12:30:00-05:00"
         }
@@ -216,7 +216,7 @@
         "instagram": "two halves, one song, and one that never stops\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
