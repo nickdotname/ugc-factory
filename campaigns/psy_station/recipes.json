@@ -11138,6 +11138,83 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02-s03_spirit_500262.mp4",
+   "song": "subway-maintenance",
+   "section": "s02-s03",
+   "style": "spirit",
+   "seed": 500262,
+   "window": [
+    43.42,
+    85.59
+   ],
+   "plan": {
+    "t0": 43.42,
+    "t1": 94.62,
+    "script": "giants",
+    "trial": true
+   },
+   "knobs": {
+    "script": "giants",
+    "being": "moon",
+    "place": "forest",
+    "spirit": "silver",
+    "spiritvoice": "emma",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.61,
+    "bass": 0.29,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01-s05_spirit_93057.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01-s05",
+   "style": "spirit",
+   "seed": 93057,
+   "window": [
+    0.36,
+    88.56
+   ],
+   "plan": {
+    "t0": 0.36,
+    "t1": 59.52,
+    "script": "lastsecond",
+    "trial": true
+   },
+   "knobs": {
+    "script": "lastsecond",
+    "being": "tv",
+    "place": "room",
+    "spirit": "rose",
+    "spiritvoice": "echo",
+    "paper": "rose",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.68,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -11628,7 +11705,8 @@
     "cyan",
     "lime",
     "silver",
-    "gold"
+    "gold",
+    "rose"
    ],
    "spiritvoice": [
     "emma",
@@ -11948,12 +12026,12 @@
    },
    "place": {
     "room": 1.0,
-    "forest": 2.0,
-    "desert": 0.3,
-    "rooftop": 0.7,
-    "lake": 7.0,
-    "cave": 1.0,
-    "beach": 1.0
+    "forest": 6.0,
+    "desert": 4.0,
+    "rooftop": 2.0,
+    "lake": 1.0,
+    "cave": 2.0,
+    "beach": 3.0
    }
   },
   "gags": {
@@ -12390,12 +12468,13 @@
     "valve"
    ],
    "spirit": [
-    "lime",
-    "teal"
+    "cyan",
+    "rose",
+    "violet"
    ],
    "spiritvoice": [
-    "daniel",
-    "echo"
+    "echo",
+    "nicole"
    ],
    "paper": [
     "teal",
