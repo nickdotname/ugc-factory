@@ -24753,6 +24753,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s05_songcity_373230.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "songcity",
+   "seed": 373230,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "t0": 137.458,
+    "t1": 159.276,
+    "tracks": 38,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 9
+     },
+     {
+      "q": "BASS",
+      "bar": 4,
+      "n": 5
+     }
+    ],
+    "allbar": 7,
+    "bar": 2.18183,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "night",
+    "lap": "right",
+    "ask": "track",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -25140,7 +25190,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "producer": null,
    "sides": 2,
