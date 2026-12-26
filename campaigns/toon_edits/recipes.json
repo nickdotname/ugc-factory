@@ -6805,6 +6805,38 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_math3d_872350.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "math3d",
+   "seed": 872350,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 48.945,
+    "t1": 62.285
+   },
+   "knobs": {
+    "topic": "third",
+    "look": "ink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -6902,6 +6934,7 @@
   "math3d": {
    "look": {
     "ink": 3.0,
+    "cream": 2.0,
     "plum": 2.0
    }
   },
@@ -7148,6 +7181,7 @@
    ],
    "look": [
     "ink",
+    "cream",
     "plum"
    ]
   },
@@ -7188,7 +7222,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "math3d": 2,
    "math": 19,
