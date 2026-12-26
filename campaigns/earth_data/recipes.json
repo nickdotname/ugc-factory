@@ -8244,6 +8244,60 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s07_fits_543552.mp4",
+   "song": "evil-close-quarters",
+   "section": "s07",
+   "style": "fits",
+   "seed": 543552,
+   "window": [
+    141.4,
+    163.05
+   ],
+   "plan": {
+    "t0": 142.08452222222223,
+    "t1": 164.30674444444446,
+    "host": "usa",
+    "pieces": [
+     "Mexico",
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Germany",
+     "Poland",
+     "United Kingdom"
+    ],
+    "landings": [
+     89,
+     178,
+     267,
+     356,
+     444,
+     489,
+     533,
+     578
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "host": "usa",
+    "inks": "cool",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.9,
+    "drums": 0.8,
+    "bass": 0.58,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
