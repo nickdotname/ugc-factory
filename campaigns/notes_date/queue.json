@@ -36,10 +36,20 @@
       "first_comment": "🎧 Notta Problem – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 5000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "date_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-94c90521-a4e9-4e28-80e8-037a12ca09f1",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T12:04:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,10 +89,20 @@
       "first_comment": "the sound is Fixation, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "date_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-b105f198-fdfa-4cc1-a25e-4e603f0e7fae",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T17:34:00-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

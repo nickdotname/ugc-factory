@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Talk \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "every frame is this program, run again\n[code art] [generative art] [python art] [math art]\n\ud83c\udfa7 Talk \u2013 @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-26T04:27:16.704764+00:00",
+  "first_comment": "\ud83c\udfa7 the song is Talk by @close__quarters, from their album EDUCATION",
+  "id": "igo-9d83882b-d435-47ee-9351-dcfa04d26840",
+  "scheduled_for": "2026-12-28T21:43:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-21/7551dbef-670c-4538-ad7f-aa693da92524.mp4",
+  "video_volume": null
+}

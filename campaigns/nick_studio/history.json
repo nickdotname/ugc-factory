@@ -2032,12 +2032,17 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "6b2f40121190b2fe84de662d",
+      "post_ids": {
+        "nickdotname_ig": "6b2f40121190b2fe84de662d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
-      "caption_knobs": {}
+      "caption_knobs": {},
+      "trial_post_ids": [
+        "6b2f40121190b2fe84de662d"
+      ]
     }
   ]
 }

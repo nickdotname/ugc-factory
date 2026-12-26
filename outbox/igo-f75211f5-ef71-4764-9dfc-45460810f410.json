@@ -1,0 +1,19 @@
+{
+  "ai_voice": false,
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Prologue: Before \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "the comments pick what moves in next",
+  "channel_id": "17841466172284190",
+  "created_at": "2026-12-26T04:17:36.992785+00:00",
+  "first_comment": null,
+  "id": "igo-f75211f5-ef71-4764-9dfc-45460810f410",
+  "scheduled_for": "2026-12-28T02:09:00+00:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "video_url": "https://factory.nickbenak.com/v/render-tries-2026-12-26/a9ab7219-4147-435a-b0c7-0cc15c47ce35.mp4",
+  "video_volume": null
+}

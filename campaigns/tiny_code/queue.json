@@ -42,16 +42,16 @@
         {
           "account": "tinycode_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-9d83882b-d435-47ee-9351-dcfa04d26840",
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-28T21:43:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

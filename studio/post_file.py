@@ -9,7 +9,7 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 ap = argparse.ArgumentParser(); ap.add_argument('--campaign', required=True); ap.add_argument('--video', required=True)
-ap.add_argument('--song', required=True); ap.add_argument('--caption', required=True); ap.add_argument('--ai-voice', default='', help="yes = an AI voice speaks in it: Instagram's AI label goes on"); ap.add_argument('--at', default='', help='ISO time with zone, blank = now'); ap.add_argument('--log', default='', help='a json list this post is added to'); ap.add_argument('--trial', default='', help='yes = a trial reel, on an account that has them (trial_lane)'); ap.add_argument('--replace', default='', help='a post Buffer still holds that this one takes the place of'); a = ap.parse_args()
+ap.add_argument('--song', required=True); ap.add_argument('--caption', required=True); ap.add_argument('--ai-voice', default='', help="yes = an AI voice speaks in it: Instagram's AI label goes on"); ap.add_argument('--at', default='', help='ISO time with zone, blank = now'); ap.add_argument('--log', default='', help='a json list this post is added to'); ap.add_argument('--trial', default='', help='yes = a trial reel, on an account that has them (trial_lane)'); ap.add_argument('--made', default='', help="the file's name where it was made (band/bandtake_talk.mp4): its style goes on the post, for the comment replies"); ap.add_argument('--replace', default='', help='a post Buffer still holds that this one takes the place of'); a = ap.parse_args()
 cfg = yaml.safe_load(open(os.path.join(REPO, 'campaigns', a.campaign, 'config.yaml')))
 name = ((cfg.get('accounts') or {}).get('names') or [None])[0]
 if not name: sys.exit('campaign has no account')
@@ -51,5 +51,8 @@ item = dict(id=pid, channel_id=str(acct['channel_id']), status='queued', video_u
             trial=trial, trial_graduation=acct.get('trial_graduation') if trial else None,
             audio_id=None, audio_volume=None, video_volume=None, audio_name='%s – Close Quarters' % title,
             scheduled_for=at.isoformat(), created_at=now.isoformat(), attempts=0)
+sys.path.insert(0, HERE); import reply_facts
+style = reply_facts.style_of(a.made, reply_facts.read(os.path.join(HERE, 'reply_context.json'), {}))
+if style: item['style'] = style
 json.dump(item, open(os.path.join(REPO, 'outbox', pid + '.json'), 'w'), indent=2, sort_keys=True)
 logged(pid); print('held', pid, 'for', name)
