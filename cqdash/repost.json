@@ -2,6 +2,18 @@
  "day": "2026-12-25",
  "posts": [
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Silver and Gold",
+   "style": "cover_ascii",
+   "what": "burn",
+   "posted": "2026-12-25T20:09:57.986725Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/957489f8-eca5-43f4-8f9f-f65b5de10960.mp4",
+   "score": 65.6,
+   "views": 1763,
+   "shares": 1,
+   "saves": 10
+  },
+  {
    "handle": "psychedelic.station",
    "song": "Talk",
    "style": "tripintro",
@@ -12,18 +24,6 @@
    "views": 545,
    "shares": 6,
    "saves": 3
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Silver and Gold",
-   "style": "cover_ascii",
-   "what": "burn",
-   "posted": "2026-12-25T20:09:57.986725Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/957489f8-eca5-43f4-8f9f-f65b5de10960.mp4",
-   "score": 65.4,
-   "views": 1737,
-   "shares": 1,
-   "saves": 10
   },
   {
    "handle": "digital.petri.dish",
@@ -62,6 +62,18 @@
    "saves": 4
   },
   {
+   "handle": "ascii.terminal.dreams",
+   "song": "Passage (Waiting)",
+   "style": "cover_ascii",
+   "what": "donut",
+   "posted": "2026-12-25T22:17:29.419175Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/8743fd3c-6b7d-4664-b2f2-cebbdfde4b2f.mp4",
+   "score": 43.8,
+   "views": 1181,
+   "shares": 0,
+   "saves": 8
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Hair of the Dog",
    "style": "satisfy",
@@ -84,18 +96,6 @@
    "views": 375,
    "shares": 3,
    "saves": 2
-  },
-  {
-   "handle": "digital.petri.dish",
-   "song": "Silver and Gold",
-   "style": "turing",
-   "what": "maze · chalk",
-   "posted": "2026-12-25T21:08:10.778367Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/99363e7c-a31d-4eae-a27b-02803adf1d53.mp4",
-   "score": 32.3,
-   "views": 2429,
-   "shares": 1,
-   "saves": 0
   }
  ]
 }
