@@ -7618,6 +7618,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_under_942793.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "under",
+   "seed": 942793,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "place": "japan_deep",
+    "quakes": 13307,
+    "deepest": 645,
+    "t0": 0.36,
+    "t1": 28.427
+   },
+   "knobs": {
+    "place": "japan_deep",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
