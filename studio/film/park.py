@@ -197,11 +197,19 @@ def giant(W, disc):
 
 def arrive(W, disc, k, R):
     """Where the needle touched: light comes down, a ring runs out, sparks, and somebody is there."""
-    a, r = SPOTS[k]; g = W.group(at(a, r, .36), parent=disc); t0 = UP[k]; gl = W.mat('#fff0b0', 'plastic', glow=12); u = lambda t: t + W.t0 - t0
-    c = W.lathe([(1.0, 0), (.55, 14)], glare(W, '#fff0c0', .75), parent=g); W.move(c, lambda t: dict(sq3=(max(1e-3, R * .5 * smooth((u(t) + .28) / .2) * (1 - smooth((u(t) - .25) / .5))),) * 2 + (1,), hide=not -.28 < u(t) < .75))
+    a, r = SPOTS[k]; g = W.group(at(a, r, .36), parent=disc); t0 = UP[k]; gl = W.mat('#fff0b0', 'plastic', glow=3.5); u = lambda t: t + W.t0 - t0
+    c = W.lathe([(1.0, 0), (.55, 14)], glare(W, '#fff0c0', .5), parent=g); W.move(c, lambda t: dict(sq3=(max(1e-3, R * .36 * smooth((u(t) + .28) / .2) * (1 - smooth((u(t) - .05) / .4))),) * 2 + (1,), hide=not -.28 < u(t) < .45))
     for d, w in ((0, .05), (.14, .03)): q = W.ring(1, w, gl, parent=g, n=80, k=8); W.move(q, lambda t, d=d: dict(scale=max(.01, R * 1.5 * smooth((u(t) - d) / .8)), hide=not 0 < u(t) - d < .8))
     for j in range(46):
         q, v, vz, s = W.r.uniform(0, TAU), W.r.uniform(.5, 1.5) * R, W.r.uniform(3, 8), W.r.uniform(.035, .08); o = W.ball(s, W.mat(['#ffe28a', '#ff9ae0', '#8dfff0'][j % 3], 'plastic', glow=12), parent=g, sub=2); W.move(o, lambda t, q=q, v=v, vz=vz: (lambda x: dict(dx=v * x * math.cos(q), dy=v * x * math.sin(q), dz=vz * x - 4.2 * x * x, scale=max(.01, 1 - x / 1.5), hide=not 0 < x < 1.45))(u(t) - .05))
+
+
+def skywhale(W):
+    """Up from behind the trees and over the park, a village on its back, stars coming off it."""
+    def pos(u): e = min(u, 9) / 2.7; return Vector((6.6 - 8.0 * e, -1.2 + 2.6 * e, 2.6 + 5.0 * smooth(u / 1.25) + .22 * math.sin(u * 2.2)))
+    U = lambda t: t + W.t0 - UP['whale']; path = lambda t: (lambda u: dict(loc=pos(max(0, u)), rot=(0, -.50 * (1 - smooth(u / 1.3)) + .05 * math.sin(u * 2.2), 2.95), hide=u < 0))(U(t)); n0 = len(W.col.objects); b = whale(W, None, path, .22); [setattr(o, 'parent', b) for o in list(W.col.objects)[n0:] if o.parent is None and o is not b.parent and o.name != b.parent.name]
+    for k in range(40):
+        b0 = .06 * k; q = pos(b0) + Vector((2.0 + W.r.uniform(-.5, .5), W.r.uniform(-.6, .6), W.r.uniform(-.7, .5))); o = W.ball(W.r.uniform(.035, .085), W.mat(['#ffe28a', '#ff9ae0', '#8dfff0'][k % 3], 'plastic', glow=9), sub=2); W.move(o, lambda t, q=q, b0=b0: (lambda x: dict(loc=q + Vector((0, 0, -.7 * x)), scale=max(.01, 1 - x / 1.5), hide=not 0 < x < 1.5))(U(t) - b0))
 
 
 # ---- the place ---------------------------------------------------------------------------------------------------------------
@@ -247,7 +255,7 @@ def town(W, S, o):
             W.cyl(.03, .8, pole, p, parent=disc, n=8); W.ball(.11, W.mat(['#ffb84a', '#ff7ab8', '#7de8ff'][k % 3], 'plastic', glow=6), (p[0], p[1], p[2] + .88), sub=2, parent=disc)
             if k % 3 == 0: W.lamp((p[0], p[1], 1.3), 18, '#ffb45e', .1, disc)
     for k in range(12): q = r.uniform(0, TAU); R = [3.55, 6.15, 8.45][k % 3]; imp(W, W.group(at(q, R, .34), (0, 0, q + PI / 2), 1, disc), (0, 0, 0), k, 1.0, k % 4 == 0)
-    serpent(W, disc); watcher(W, disc); jelly(W, disc); spirit(W, disc); giant(W, disc); needle(W, disc) if vw in ('dive', 'serpent', 'jelly', 'wide') else None; [arrive(W, disc, k, q) for k, q in (('lighthouse', 1.5), ('jelly', 2.3), ('house', 2.6), ('wheel', 2.8))]; n0 = len(W.col.objects); b = whale(W, disc); reparent_last(W, n0, b)
+    serpent(W, disc); watcher(W, disc); jelly(W, disc); spirit(W, disc); giant(W, disc); needle(W, disc) if vw in ('dive', 'serpent', 'jelly', 'wide') else None; [arrive(W, disc, k, q) for k, q in (('lighthouse', 1.5), ('jelly', 2.3), ('house', 2.6), ('wheel', 2.8))]; skywhale(W) if vw == 'wide' else (lambda n0: reparent_last(W, n0, whale(W, disc)))(len(W.col.objects))
     W.dome([(-1, '#1a1040'), (-.10, '#4a2a80'), (.02, '#7a4aa8'), (.12, '#3f3f98'), (.30, '#1d2a70'), (.6, '#101848'), (1, '#080c2c')], 220, (0, 0, 0), .9)
     mo = W.group((30, 165, 74), (.45, .35, 0)); W.ball(19, W.mat('#ffeccb', 'card', glow=.95, scale=.04), parent=mo, sub=5); W.lathe([(25 + 1.3 * k, .02 * (k % 2)) for k in range(12)], W.mat('#d9b8ff', 'plastic', glow=.75), parent=mo, n=120)                             # the moon has grooves too
     aurora(W, 185, .1, 2.6, 18, 62, '#4dffc0', 9, .4); aurora(W, 175, .9, 3.6, 30, 55, '#c07bff', 11, 2.1); aurora(W, 180, -3.0, -.4, 14, 50, '#4dd8ff', 9, 1.0)

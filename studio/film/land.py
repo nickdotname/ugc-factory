@@ -67,8 +67,8 @@ def glare(W, col, a):
     L(mu.outputs[0], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); L(mx.outputs[0], nt.nodes['Material Output'].inputs[0]); return m
 
 
-def whale(W, disc):
-    a, r = SPOTS['whale']; g = W.group((0, 0, 0), parent=disc); b = W.group(parent=g); sk, be, dk = W.mat('#4f8fd0', 'felt'), W.mat('#dfe9ee', 'felt'), W.mat('#14202c', 'candy')
+def whale(W, disc, path=None, glow=0.0):
+    a, r = SPOTS['whale']; g = W.group((0, 0, 0), parent=disc); b = W.group(parent=g); sk, be, dk = W.mat('#4f8fd0', 'felt', glow=glow), W.mat('#dfe9ee', 'felt', glow=glow), W.mat('#14202c', 'candy')
     W.ball(1, sk, (0, 0, 0), (2.0, .95, .88), parent=b, sub=5); W.ball(1, be, (.12, 0, -.2), (1.86, .88, .74), parent=b, sub=5); W.ball(1, sk, (-1.6, 0, .12), (1.1, .46, .42), (0, .18, 0), b, 4)
     tail = W.group((-2.5, 0, .32), parent=b)
     for s in (-1, 1): W.ball(1, sk, (-.36, s * .46, .1), (.38, .66, .09), (0, .2, s * .6), tail)
@@ -78,6 +78,7 @@ def whale(W, disc):
     W.ball(.55, W.mat('#6aa35a', 'felt'), (-.1, 0, .72), (1.3, .9, .28), parent=b); tree(W, b, -.35, .1, .82, .55, '#4f8a4c'); tree(W, b, .1, -.18, .84, .42, '#79ad5c')
     from worlds import house
     house(W, .3, .12, .82, .42, '#f4e7cd', '#d8433b', -.5)
+    if path: g.parent = None; W.move(g, path); return b
     def path(t):
         u = t + W.t0 - UP['whale']; s = 1 - smooth((t + W.t0 - DOWN) / .5); v = max(0, u); ang = a - .10 * v; z = -2.2 + 5.0 * back(v / 1.5) * s + .18 * math.sin(v * 1.8) - 3 * (1 - s); return dict(loc=at(ang, r - .2, z), rot=(0, -.75 * (1 - smooth(v / 1.7)) + .06 * math.sin(v * 1.8), ang - PI / 2), hide=u < 0 or s < .02)
     W.move(g, path); drops = W.mat('#7fd4ea', 'candy')

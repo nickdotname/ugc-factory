@@ -2,7 +2,7 @@
 
 A film is a module with plan() -> dict(dur, shots=[dict(t0, t1, make, **o)]) and FPS. make(W, S, o) builds one shot's set with the
 model shop of `inside` (studio/inside/kit.py) and returns cam(t) -> (place, looks at, degrees tall, roll), t from the shot's start.
-job: film; frames: a list (a contact sheet comes out) or part: "2/6" (that sixth of the film as a clip); w: width; spp: samples."""
+job: film; frames: a list (a contact sheet comes out) or part: "2/6" (that sixth of the film as a clip) or span: [105, 134] (those pictures again, over the parts); w: width; spp: samples."""
 import importlib, json, math, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), 'inside')]
 import bpy
@@ -67,6 +67,7 @@ def pose(moves, t):
 def main(job, out):
     J = json.loads(job); F = importlib.import_module(J['film']); P = F.plan(); fps = F.FPS; n = int(round(P['dur'] * fps)); w, spp = J.get('w', 540), J.get('spp', 10); sheet = J.get('frames')
     if sheet: want = sorted(sheet)
+    elif 'span' in J: want = list(range(*J['span']))                                               # pictures drawn again: finish.py lays them over the parts
     else:
         a, of = map(int, J['part'].split('/')); keep = [f for f in range(n) if not J.get('shots') or any(P['shots'][k]['t0'] <= f / fps < P['shots'][k]['t1'] for k in J['shots'])]; m = len(keep); want = keep[m * a // of:m * (a + 1) // of]
     name = J.get('name', J['film']); files = []; took = []; t00 = time.time()
@@ -87,9 +88,9 @@ def main(job, out):
         s.save(os.path.join(out, name + '.jpg'), quality=90)
     elif files:
         lst = os.path.join(out, 'l.txt'); open(lst, 'w').write(''.join("file '%s'\nduration %.6f\n" % (os.path.abspath(p), 1 / fps) for p in files))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', str(fps), '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(fps), '-frames:v', str(len(files)), '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', os.path.join(out, '%s_p%s.mp4' % (name, J['part'].split('/')[0]))], check=True); os.remove(lst)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', str(fps), '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(fps), '-frames:v', str(len(files)), '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', os.path.join(out, '%s_%s.mp4' % (name, 'f%d-%d' % tuple(J['span']) if 'span' in J else 'p' + J['part'].split('/')[0]))], check=True); os.remove(lst)
     for p in files: os.remove(p)
-    open(os.path.join(out, name + '_%s.txt' % J.get('part', 'x').split('/')[0]), 'w').write('%s: %d pictures in %.0f s (%s)\n' % (name, len(files), time.time() - t00, ' '.join(took[:12])))
+    open(os.path.join(out, name + '_%s.txt' % ('f%d' % J['span'][0] if 'span' in J else J.get('part', 'x').split('/')[0])), 'w').write('%s: %d pictures in %.0f s (%s)\n' % (name, len(files), time.time() - t00, ' '.join(took[:12])))
 
 
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2])

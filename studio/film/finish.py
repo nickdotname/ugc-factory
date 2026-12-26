@@ -96,7 +96,7 @@ def card(s, style):
     if style == 'toy':
         z = 104
         while max(F('BagelFatOne-Regular.ttf', z).getlength(l) for l in L) > 900: z -= 4
-        f = F('BagelFatOne-Regular.ttf', z); sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, 300 + 112 * k), l, font=f, fill=255, anchor='mm', stroke_width=12) for k, l in enumerate(L)]; im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im); [d.text((W / 2, 300 + 112 * k), l, font=f, fill=(255, 246, 226, 255), anchor='mm') for k, l in enumerate(L)]
+        f = F('BagelFatOne-Regular.ttf', z); sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, 232 + 110 * k), l, font=f, fill=255, anchor='mm', stroke_width=12) for k, l in enumerate(L)]; im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im); [d.text((W / 2, 232 + 110 * k), l, font=f, fill=(255, 246, 226, 255), anchor='mm') for k, l in enumerate(L)]
     elif style == 'sign':                                                                       # a station sign: black enamel, a white line, white letters
         f = F('Inter-Bold.otf', 70); w = f.getlength(s); x0, y0, x1, y1 = W / 2 - w / 2 - 44, 1290, W / 2 + w / 2 + 44, 1424; d.rounded_rectangle([x0 + 5, y0 + 8, x1 + 5, y1 + 8], 10, fill=(0, 0, 0, 90)); d.rounded_rectangle([x0, y0, x1, y1], 10, fill=(18, 19, 22, 250)); d.rectangle([x0, y0 + 16, x1, y0 + 20], fill=(255, 255, 255, 255)); d.text((W / 2, (y0 + y1) / 2 + 9), s, font=f, fill=(255, 255, 255, 255), anchor='mm')
     else:
@@ -130,6 +130,9 @@ def main():
     name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name); FPS = M.FPS; y, C, title = globals()[name](P, M); LENS = Lens(C, title, getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
     o = wave.open(tmp, 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y, -1, 1) * 32000).astype('<i2').tobytes()); o.close()
     ps = sorted(glob.glob(os.path.join(parts, name + '_p*.mp4')), key=lambda p: int(re.search(r'_p(\d+)\.', p)[1])); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', ps[0]]).decode().strip().split(','))
+    fix = {}                                                                                      # pictures drawn again (NAME_f105-134.mp4) take the place of the first ones
+    for p in sorted(glob.glob(os.path.join(parts, name + '_f*-*.mp4')), key=os.path.getmtime):
+        a = int(re.search(r'_f(\d+)-', p)[1]); raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']); fix.update({a + k: raw[k * w * h * 3:(k + 1) * w * h * 3] for k in range(len(raw) // (w * h * 3))})
     def frames():
         i = 0
         for p in ps:
@@ -137,7 +140,7 @@ def main():
             while True:
                 b = q.stdout.read(w * h * 3)
                 if len(b) < w * h * 3: break
-                yield i, b, (h, w, 3); i += 1
+                yield i, fix.get(i, b), (h, w, 3); i += 1
     e = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', tmp, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '224k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     with Pool(os.cpu_count()) as pool:
         for b in pool.imap(_one, frames(), 2): e.stdin.write(b)
