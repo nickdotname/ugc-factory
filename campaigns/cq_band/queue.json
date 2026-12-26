@@ -40,9 +40,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-293b05d8-50a6-444f-9bf7-b8c7da5f2fcb",
           "last_error": null,
           "scheduled_for": "2026-12-27T18:20:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "every part of Silver and Gold soloed in front of a crowd that only answers what is playing\nSilver and Gold – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
