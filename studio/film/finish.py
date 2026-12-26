@@ -1,6 +1,6 @@
 """Puts a film of studio/film/ together: the drawn parts, the lens, the words, the narrator and the song.
     python studio/film/finish.py land|sea|ear PARTS_DIR OUT.mp4 [--frames 0,40]      (numpy, Pillow, ffmpeg only: bpy is not needed)"""
-import glob, json, math, os, re, subprocess, sys, types, wave
+import glob, itertools, json, math, os, re, subprocess, sys, types, wave
 from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -39,11 +39,17 @@ def say(words, fix=None):
     """Captions of up to four words, timed by what was heard; the written words are shown, not the recogniser's."""
     C = []
     for t, L, hw in words:
-        n, m = len(L), len(hw); at = lambda i: hw[min(m - 1, int(round(i * (m - 1) / max(1, n - 1))))]; i = 0; row = []
-        while i < n:
-            row.append(i); stop = re.search(r'[.,?!]$', L[i]) or len(row) >= 4 or len(' '.join(L[j] for j in row)) > 17
-            if stop or i == n - 1: C.append([t + at(row[0])[1], t + at(row[-1])[2] + .12, ' '.join(L[j] for j in row)]); row = []
-            i += 1
+        n, m = len(L), len(hw); at = lambda i: hw[min(m - 1, int(round(i * (m - 1) / max(1, n - 1))))]; ph, row = [], []
+        for i in range(n):
+            row.append(i)
+            if re.search(r'[.,?!]$', L[i]) or i == n - 1: ph.append(row); row = []
+        j = 0
+        while j < len(ph) - 1:                                                                    # "two, five, eight, zero," stays together; no line of one short word
+            if len(' '.join(L[k] for k in ph[j] + ph[j + 1])) <= 20 and not re.search(r'[.?!]$', L[ph[j][-1]]): ph[j] += ph.pop(j + 1)
+            else: j += 1
+        for row in ph:                                                                            # a long phrase in even pieces
+            q = max(1, math.ceil(len(' '.join(L[k] for k in row)) / 21)); best = min(itertools.combinations(range(1, len(row)), q - 1), key=lambda c: max(len(' '.join(L[k] for k in row[x:y])) for x, y in zip((0,) + c, c + (len(row),)))) if q > 1 else ()
+            for x, y in zip((0,) + best, best + (len(row),)): C.append([t + at(row[x])[1], t + at(row[y - 1])[2] + .12, ' '.join(L[k] for k in row[x:y])])
     for a, b in zip(C, C[1:]): a[1] = min(max(a[1], min(b[0], a[1] + .5)), b[0])
     return C
 
