@@ -1672,6 +1672,83 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s07_notes_date_29199.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "notes_date",
+   "seed": 29199,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "caption": "bro",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d238",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_notes_date_622122.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "notes_date",
+   "seed": 622122,
+   "window": [
+    53.37,
+    66.89
+   ],
+   "plan": {
+    "caption": "im not normal",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "d209",
+    "kind": "two-beat",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.89,
+    "bass": 0.9,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -1704,9 +1781,7 @@
     "d230",
     "d231",
     "d232",
-    "d234",
     "d235",
-    "d236",
     "d237",
     "d238",
     "d239",
