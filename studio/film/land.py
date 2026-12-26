@@ -41,7 +41,7 @@ def cottage(W, disc, a, r, s, wall, roof, name, lit=True):
     for k in range(3):
         p = W.ball(.1 + .035 * k, W.mat('#fff4f4', 'felt', glow=.35), (.36, .22, 2.2), sub=3, parent=g); W.move(p, lambda t, k=k: (lambda u: dict(dz=u * 1.3, dx=.25 * math.sin(u * 3), scale=.4 + .9 * u if u < .8 else max(0, (1 - u) * 5) * 1.12))(((t + W.t0) * .35 + k / 3) % 1))
     post = W.group((.98, -.95, 0), (0, 0, -.12), 1, g); W.box((.07, .07, .92), wood, (-.36, 0, .46), bev=.015, parent=post); W.box((.07, .07, .92), wood, (.36, 0, .46), bev=.015, parent=post); W.box((.92, .06, .4), cream, (0, -.03, .74), bev=.03, parent=post)
-    if name: W.words(name, .2, W.mat('#3b2418', 'card'), (0, -.075, .74), font=FONT, parent=post, depth=.02)
+    if name: W.words(name, .27, W.mat('#3b2418', 'card'), (0, -.068, .74), font=FONT, parent=post, depth=.008)
     for k in range(7): W.ball(.10 + .03 * (k % 3), W.mat(['#4f8a4c', '#6aa35a', '#3f7547'][k % 3], 'felt'), (-.95 + .02 * (k % 2), -.45 + .16 * k, .14), sub=2, parent=g)
     return g
 
@@ -80,7 +80,7 @@ def whale(W, disc):
     house(W, .3, .12, .82, .42, '#f4e7cd', '#d8433b', -.5)
     def path(t):
         u = t + W.t0 - UP['whale']; s = 1 - smooth((t + W.t0 - DOWN) / .5); v = max(0, u); ang = a - .10 * v; z = -2.2 + 5.0 * back(v / 1.5) * s + .18 * math.sin(v * 1.8) - 3 * (1 - s); return dict(loc=at(ang, r - .2, z), rot=(0, -.75 * (1 - smooth(v / 1.7)) + .06 * math.sin(v * 1.8), ang - PI / 2), hide=u < 0 or s < .02)
-    W.move(g, path); drops = W.mat('#1a1622', 'candy')
+    W.move(g, path); drops = W.mat('#7fd4ea', 'candy')
     for k in range(34):
         q, w, sz = W.r.uniform(0, TAU), W.r.uniform(1.2, 3.0), W.r.uniform(.05, .17); o = W.ball(sz, drops, at(a, r, .2), sub=2, parent=disc)
         W.move(o, lambda t, q=q, w=w, vz=W.r.uniform(3, 6.4): (lambda u: dict(dx=math.cos(q) * w * u, dy=math.sin(q) * w * u, dz=vz * u - 5 * u * u, hide=u <= 0 or vz * u - 5 * u * u < -.4))(t + W.t0 - UP['whale'] - .12))
@@ -143,7 +143,7 @@ def needle(W, disc):
 def town(W, S, o):
     W.turn = lambda g: .035 * g; r = random.Random(11); disc = W.group(); W.move(disc, lambda t: dict(rz=W.turn(t + W.t0))); vin = W.mat('#15121c', 'candy'); W.t0 = o['t0']
     prof = [(0, -.55), (11.6, -.55), (12.0, -.3), (12.0, .02), (11.8, .10)] + [(11.8 - .1 * k, .10 + .035 * (k % 2)) for k in range(26)] + [(9.15, .06), (0, .06)]; W.lathe(prof, vin, parent=disc, n=160)
-    gr = W.mat('#6fb04e', 'felt', scale=.35); W.lathe([(2.35, .06), (2.4, .26), (2.6, .32), (9.0, .32), (9.25, .22), (9.32, .06)], gr, parent=disc, n=120); path = W.mat('#d9c08f', 'card')
+    gr = W.mat('#7cc253', 'felt', scale=.35); W.lathe([(2.35, .06), (2.4, .26), (2.6, .32), (9.0, .32), (9.25, .22), (9.32, .06)], gr, parent=disc, n=120); path = W.mat('#d9c08f', 'card')
     for R in (3.55, 6.15, 8.45): W.lathe([(R - .2, .32), (R - .18, .345), (R + .18, .345), (R + .2, .32)], path, parent=disc, n=120)
     for k in range(6): q = TAU * k / 6 + .3; W.box((6.4, .3, .05), path, at(q, 5.8, .322), (0, 0, q), .02, disc)
     W.lathe([(0, .2), (2.2, .2), (2.3, .16), (2.32, .05)], W.mat('#ff7a3d', 'card'), parent=disc, n=80); W.lathe([(1.5, .205), (1.54, .215), (1.58, .205)], W.mat('#fff2da', 'card'), parent=disc, n=80); W.words('SIDE A', .62, W.mat('#fff2da', 'card'), (0, -.9, .215), (0, 0, 0), .02, FONT, disc); W.words('close quarters', .27, W.mat('#fff2da', 'card'), (0, .95, .215), (0, 0, 0), .02, FONT, disc)
@@ -173,7 +173,7 @@ def town(W, S, o):
         W.move(c, lambda t, v=r.uniform(.1, .4): dict(dx=v * (t + W.t0)))
     st = W.mat('#ffffff', 'plastic', glow=9)
     for k in range(120): q, e = r.uniform(0, TAU), r.uniform(.35, 1.35); W.ball(r.uniform(.12, .3), st, (200 * math.cos(q) * math.cos(e), 200 * math.sin(q) * math.cos(e), 200 * math.sin(e)), sub=1)
-    W.sun(26, -48, 4.6, '#ffc08a', 3); W.sun(58, 130, 1.5, '#a9a6ff', 10); S.exposure = .15; S.fog = ('#f59a7a', .0035); D = o['dur']; vw = o['view']
+    W.sun(30, -52, 3.4, '#ffc794', 3); W.sun(58, 130, .8, '#a9a6ff', 10); S.exposure = 0; S.fog = ('#f59a7a', .0035); D = o['dur']; vw = o['view']
     P = lambda k, dz=0.0: (lambda g: Vector(at(SPOTS[k][0] + W.turn(g), SPOTS[k][1], dz)))
     def cam(t):
         g = t + W.t0; u = t / D; e = smooth(u)

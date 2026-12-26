@@ -17,6 +17,8 @@ class Set:
 
     def dress(self):
         """Haze by distance on every surface (cheap: no volume), and rippling light on whatever faces up."""
+        for o in bpy.data.objects:                                                               # the painted sky is a shell round everything: it must not shade the sun
+            if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('sky'): o.visible_shadow = False
         for m in bpy.data.materials:
             if not m.use_nodes or m.get('nofog') or m.name.startswith('sky'): continue
             nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
@@ -24,11 +26,11 @@ class Set:
             src = out.inputs[0].links[0].from_socket
             if self.caustic:
                 ge = N('ShaderNodeNewGeometry'); se = N('ShaderNodeSeparateXYZ'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, .25); L(ge.outputs['Position'], mp.inputs[0]); L(ge.outputs['Normal'], se.inputs[0]); prod = None
-                for sc_ in (1.25, 1.9):
-                    v = N('ShaderNodeTexVoronoi'); v.voronoi_dimensions = '4D'; v.feature = 'SMOOTH_F1'; v.inputs['Scale'].default_value = sc_; v.inputs['Smoothness'].default_value = .25; L(mp.outputs[0], v.inputs['Vector']); self._w.append((v.inputs['W'], .55 * sc_)); p = N('ShaderNodeMath'); p.operation = 'POWER'; p.inputs[1].default_value = 3.2; L(v.outputs['Distance'], p.inputs[0])
+                for sc_ in (.62, .97):                                                        # bright lines where two slow noises cross their middle (a tenth of the cost of voronoi)
+                    v = N('ShaderNodeTexNoise'); v.noise_dimensions = '4D'; v.inputs['Scale'].default_value = sc_; v.inputs['Detail'].default_value = 0; v.inputs['Distortion'].default_value = .6; L(mp.outputs[0], v.inputs['Vector']); self._w.append((v.inputs['W'], .42 * sc_)); q = N('ShaderNodeMath'); q.operation = 'SUBTRACT'; q.inputs[1].default_value = .5; L(v.outputs[0], q.inputs[0]); q2 = N('ShaderNodeMath'); q2.operation = 'ABSOLUTE'; L(q.outputs[0], q2.inputs[0]); q3 = N('ShaderNodeMath'); q3.operation = 'MULTIPLY_ADD'; q3.use_clamp = True; q3.inputs[1].default_value = -5.5; q3.inputs[2].default_value = 1; L(q2.outputs[0], q3.inputs[0]); p = N('ShaderNodeMath'); p.operation = 'POWER'; p.inputs[1].default_value = 3; L(q3.outputs[0], p.inputs[0])
                     if prod is None: prod = p.outputs[0]
-                    else: a = N('ShaderNodeMath'); a.operation = 'MULTIPLY'; L(prod, a.inputs[0]); L(p.outputs[0], a.inputs[1]); prod = a.outputs[0]
-                up = N('ShaderNodeMath'); up.operation = 'MAXIMUM'; up.inputs[1].default_value = 0; L(se.outputs['Z'], up.inputs[0]); a = N('ShaderNodeMath'); a.operation = 'MULTIPLY'; L(prod, a.inputs[0]); L(up.outputs[0], a.inputs[1]); b = N('ShaderNodeMath'); b.operation = 'MULTIPLY'; b.inputs[1].default_value = 9 * self.caustic; L(a.outputs[0], b.inputs[0])
+                    else: a = N('ShaderNodeMath'); a.operation = 'ADD'; L(prod, a.inputs[0]); L(p.outputs[0], a.inputs[1]); prod = a.outputs[0]
+                up = N('ShaderNodeMath'); up.operation = 'MAXIMUM'; up.inputs[1].default_value = 0; L(se.outputs['Z'], up.inputs[0]); a = N('ShaderNodeMath'); a.operation = 'MULTIPLY'; L(prod, a.inputs[0]); L(up.outputs[0], a.inputs[1]); b = N('ShaderNodeMath'); b.operation = 'MULTIPLY'; b.inputs[1].default_value = 1.1 * self.caustic; L(a.outputs[0], b.inputs[0])
                 em = N('ShaderNodeEmission'); em.inputs[0].default_value = (.55, 1, .95, 1); L(b.outputs[0], em.inputs[1]); ad = N('ShaderNodeAddShader'); L(src, ad.inputs[0]); L(em.outputs[0], ad.inputs[1]); src = ad.outputs[0]
             if self.fog:
                 (r, g, b_), dens = kit.lin(self.fog[0]), self.fog[1]; cd = N('ShaderNodeCameraData'); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = -dens; ex = N('ShaderNodeMath'); ex.operation = 'EXPONENT'; em = N('ShaderNodeEmission'); em.inputs[0].default_value = (r, g, b_, 1); lp = N('ShaderNodeLightPath'); mx = N('ShaderNodeMixShader'); sb = N('ShaderNodeMath'); sb.operation = 'SUBTRACT'; sb.inputs[0].default_value = 1; ca = N('ShaderNodeMath'); ca.operation = 'MULTIPLY'
@@ -66,7 +68,7 @@ def main(job, out):
     if sheet: want = sorted(sheet)
     else:
         a, of = map(int, J['part'].split('/')); keep = [f for f in range(n) if not J.get('shots') or any(P['shots'][k]['t0'] <= f / fps < P['shots'][k]['t1'] for k in J['shots'])]; m = len(keep); want = keep[m * a // of:m * (a + 1) // of]
-    name = J.get('name', J['film']); files = []; t00 = time.time()
+    name = J.get('name', J['film']); files = []; took = []; t00 = time.time()
     for k, sh in enumerate(P['shots']):
         fr = [f for f in want if sh['t0'] - 1e-6 <= f / fps < sh['t1'] - 1e-6]
         if not fr: continue
@@ -76,7 +78,7 @@ def main(job, out):
             t = f / fps - sh['t0']; tic = time.time(); pose(W.moves, t); S.ripple(t + sh['t0']); [fn(t) for fn in S.each]; v = view(t); p, look, fov = Vector(v[0]), Vector(v[1]), v[2]; roll = v[3] if len(v) > 3 else 0
             q = (look - p).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), roll); cam.location = p; cam.rotation_quaternion = q; cd.lens = 12 / math.tan(math.radians(fov) / 2); cd.dof.use_dof = S.dof is not None
             if S.dof: cd.dof.focus_distance = (Vector(S.dof[0](t) if callable(S.dof[0]) else S.dof[0]) - p).length; cd.dof.aperture_fstop = S.dof[1]
-            path = os.path.join(out, '%s_%05d.png' % (name, f)); sc.render.filepath = path; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); files.append(path); print('frame %d (%.2f s) %.1f s' % (f, f / fps, time.time() - tic), flush=True)
+            path = os.path.join(out, '%s_%05d.png' % (name, f)); sc.render.filepath = path; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); files.append(path); took.append('%d:%.0f' % (f, time.time() - tic)); print('frame %d (%.2f s) %.1f s' % (f, f / fps, time.time() - tic), flush=True)
     if sheet:
         from PIL import Image
         ims = [Image.open(p).convert('RGB') for p in files]; c = min(6, len(ims)); s = Image.new('RGB', (w * c, w * 16 // 9 * ((len(ims) + c - 1) // c)))
@@ -86,7 +88,7 @@ def main(job, out):
         lst = os.path.join(out, 'l.txt'); open(lst, 'w').write(''.join("file '%s'\nduration %.6f\n" % (os.path.abspath(p), 1 / fps) for p in files))
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', str(fps), '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(fps), '-frames:v', str(len(files)), '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', os.path.join(out, '%s_p%s.mp4' % (name, J['part'].split('/')[0]))], check=True); os.remove(lst)
     for p in files: os.remove(p)
-    open(os.path.join(out, name + '_%s.txt' % J.get('part', 'x').split('/')[0]), 'w').write('%s: %d pictures in %.0f s\n' % (name, len(files), time.time() - t00))
+    open(os.path.join(out, name + '_%s.txt' % J.get('part', 'x').split('/')[0]), 'w').write('%s: %d pictures in %.0f s (%s)\n' % (name, len(files), time.time() - t00, ' '.join(took[:12])))
 
 
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2])
