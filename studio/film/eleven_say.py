@@ -1,6 +1,6 @@
 """The voiceovers of the lands, in ElevenLabs (Dylan, 2026-12-26: "maybe include a voice over using eleven labs").
 
-    python studio/film/eleven_say.py park OUTDIR        -> park_00.ogg ... + park.json [{line, wav, heard: [[word, start, end]]}]
+    python studio/film/eleven_say.py park OUTDIR        -> park_00.ogg ... + park.json [{line, wav, sec}]
 
 Needs the key, so it runs on a runner (film-samples.yml, "say": ["park"] in try.json). One take a script, bought once and kept on
 voice-cache; exits 3 and says why when nothing could be bought."""
@@ -12,12 +12,23 @@ SAY = {
 }
 
 
+def cut(y, words, lines, sr=48000):
+    """The take cut into its lines: each new line starts after the last silence before the time ElevenLabs gives its first word
+    (those times run up to half a second late on short lines, never early)."""
+    import re
+    import numpy as np
+    h = sr // 100; e = np.sqrt(np.convolve(y ** 2, np.ones(2 * h) / (2 * h), 'same'))[::h]; d = [(a, b) for a, b in np.flatnonzero(np.diff(np.r_[0, (e < .006).astype(int), 0])).reshape(-1, 2) if b - a > 8]; k = 0; at = []
+    for l in lines[:-1]: k += len([x for x in l.split() if re.search(r'\w', x)]); t = words[k][1] * 100; at.append([q for q in d if sum(q) / 2 < t - 2][-1])
+    assert len(set(at)) == len(lines) - 1, 'two lines ended in one silence'
+    a = [int(np.argmax(e > .006))] + [b for _, b in at]; z = [q for q, _ in at] + [len(e) - int(np.argmax(e[::-1] > .006))]; return [y[max(0, (p - 3) * h):(q + 6) * h] for p, q in zip(a, z)]
+
+
 def main(name, out):
     import cast, eleven, soundfile as sf
     S = SAY[name]; pg = cast.PAGES['film']; os.makedirs(out, exist_ok=True); keep = []
-    try: got = eleven.read_lines(S['lines'], pg['roles'][S['role']], S['mood'], 'film', model=pg['model'])
+    try: y, w = eleven.raw(eleven.script(S['lines'], S['mood']), pg['roles'][S['role']], S['mood'], 'film', model=pg['model']); got = cut(y, w, S['lines'])
     except eleven.Unavailable as exc: print('::warning::%s was not read: %s' % (name, exc)); sys.exit(3)
-    for i, (l, (y, w)) in enumerate(zip(S['lines'], got)): f = '%s_%02d.ogg' % (name, i); sf.write(os.path.join(out, f), y, 48000); keep.append(dict(line=l, wav=f, sec=round(len(y) / 48000, 3), heard=w)); print('%.2f s  %s' % (len(y) / 48000, l))
+    for i, (l, y) in enumerate(zip(S['lines'], got)): f = '%s_%02d.ogg' % (name, i); sf.write(os.path.join(out, f), y, 48000); keep.append(dict(line=l, wav=f, sec=round(len(y) / 48000, 3))); print('%.2f s  %s' % (len(y) / 48000, l))
     json.dump(keep, open(os.path.join(out, name + '.json'), 'w'))
 
 

@@ -63,13 +63,31 @@ def land(P, M):
     return y, [(a, b, s, 'toy') for a, b, s in T], 'Prologue: Before'
 
 
+def spoken(name, st):
+    """An ElevenLabs reading (eleven_say.py), each line at its time: [(from, sound, seconds)]."""
+    d = json.load(open(os.path.join(HERE, 'voice', name + '.json'))); out = []
+    for x, t in zip(d, st): v = load(os.path.join(HERE, 'voice', x['wav']), 0, 20); k = np.nonzero(np.abs(v).max(1) > 1e-3)[0]; v = v[:k[-1] + 1]; out.append((t, v / np.sqrt((v ** 2).mean()) * .15, len(v) / SR))
+    return out
+
+
+def under(slug, a, D, V, low=.27):
+    """The song below a voice: the singing steps out while it talks, the band ducks."""
+    g = np.zeros(int(D * SR), np.float32)
+    for t, v, L in V: g[int(max(0, t - .12) * SR):int((t + L + .12) * SR)] = 1
+    for i, j in np.flatnonzero(np.diff(np.r_[1, g, 1])).reshape(-1, 2):                             # a breath between two lines is no place for half a sung word
+        if j - i < .9 * SR: g[i:j] = 1
+    k = int(.09 * SR); g = np.convolve(g, np.ones(k) / k, 'same')[:, None]; p = os.path.join(STUDIO, 'songs', slug, 'stems'); y = sum(load(os.path.join(p, s + '.ogg'), a, D) for s in ('Drums', 'Bass', 'Other')) * (1 - (1 - low) * g) + load(os.path.join(p, 'Vocals.ogg'), a, D) * (1 - g)
+    for t, v, _ in V: put(y, v, t)
+    return y.astype(np.float32)
+
+
 def park(P, M):
-    B = M.BAR; T = [(.05, B, 'you name a ride\na creature moves in')]
-    for k, (ask, who, up) in enumerate((('roller coaster', 'a sea serpent', B + .35), ('a night light', 'a sleepy dragon', M.UP['lighthouse']), ('a carousel', 'a jellyfish', M.UP['jelly']), ('swings', 'a forest spirit', M.UP['house']), ('a ferris wheel', 'a gentle giant', M.UP['wheel']))): a = B * (k + 1); T += [(a, up + .18, '“%s”' % ask), (up + .18, a + B, '“%s”\n%s' % (ask, who))]
-    T += [(6 * B, 7.15 * B, 'a new one\nevery day'), (7.2 * B, 9 * B, 'what moves in\nnext?')]; D = P['dur']; y = song('prologue', M.T0, D); n = int(.05 * SR); y[:n] *= np.linspace(0, 1, n)[:, None]; y[-n * 4:] *= np.linspace(1, 0, n * 4)[:, None]
+    B = M.BAR; ask = {1: .86, 2: .66, 3: .66, 4: .66, 5: .70}; V = spoken('park', [.10] + [B * k + .06 for k in range(1, 6)] + [6 * B + .10, 7.18 * B]); T = [(.05, B, 'you name a ride\nsomething moves in')]
+    for k, a, b in ((1, 'roller coaster?', 'that\u2019s a sea serpent'), (2, 'night light?', 'the dragon\u2019s mostly asleep'), (3, 'carousel?', 'she glows for free'), (4, 'swings?', 'just mind the antlers'), (5, 'ferris wheel?', 'he turns it by hand')): T += [(B * k, B * k + ask[k], a), (B * k + ask[k], B * (k + 1), a + '\n' + b)]
+    T += [(6 * B + .06, 6 * B + 1.32, 'nobody asked\nfor the whale'), (6 * B + 1.32, 7.15 * B, 'he just\nlikes it here'), (7.17 * B, 9 * B, 'what moves in\nnext?')]; D = P['dur']; y = under('prologue', M.T0, D, V); n = int(.05 * SR); y[:n] *= np.linspace(0, 1, n)[:, None]; y[-n * 2:] *= np.linspace(1, 0, n * 2)[:, None]
     for k, t in enumerate(sorted(v for q, v in M.UP.items() if q in ('lighthouse', 'jelly', 'house', 'wheel', 'whale'))):        # it lands: a soft thump, then sparkles going up
-        u = np.arange(int(.5 * SR)) / SR; put(y, (np.sin(math.tau * (58 * u + 6 * (1 - np.exp(-30 * u)))) * np.exp(-9 * u))[:, None] * np.ones((1, 2)), t, .5)
-        for j in range(7): v = np.arange(int(.35 * SR)) / SR; f = 1318.5 * 2 ** ((0, 3, 7, 10, 12, 15, 19)[j] / 12); put(y, (np.sin(math.tau * f * v) * np.exp(-13 * v))[:, None] * np.array([[.6 + .4 * (j % 2), 1 - .4 * (j % 2)]]), t + .05 * j, .05)
+        u = np.arange(int(.5 * SR)) / SR; put(y, (np.sin(math.tau * (58 * u + 6 * (1 - np.exp(-30 * u)))) * np.exp(-9 * u))[:, None] * np.ones((1, 2)), t, .4)
+        for j in range(7): v = np.arange(int(.35 * SR)) / SR; f = 1318.5 * 2 ** ((0, 3, 7, 10, 12, 15, 19)[j] / 12); put(y, (np.sin(math.tau * f * v) * np.exp(-13 * v))[:, None] * np.array([[.6 + .4 * (j % 2), 1 - .4 * (j % 2)]]), t + .05 * j, .035)
     return y, [(a, b, s, 'toy') for a, b, s in T], 'Prologue: Before'
 
 
@@ -94,9 +112,12 @@ def ear(P, M):
 def card(s, style):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); L = s.split('\n')
     if style == 'toy':
-        z = 104
-        while max(F('BagelFatOne-Regular.ttf', z).getlength(l) for l in L) > 900: z -= 4
-        f = F('BagelFatOne-Regular.ttf', z); sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, 232 + 110 * k), l, font=f, fill=255, anchor='mm', stroke_width=12) for k, l in enumerate(L)]; im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im); [d.text((W / 2, 232 + 110 * k), l, font=f, fill=(255, 246, 226, 255), anchor='mm') for k, l in enumerate(L)]
+        fs = []
+        for l in L:                                                                              # each line fits by itself: the ask stays put when the answer comes in under it
+            z = 104
+            while F('BagelFatOne-Regular.ttf', z).getlength(l) > 900: z -= 2
+            fs.append(F('BagelFatOne-Regular.ttf', z))
+        ys = [232 + 110 * k for k in range(len(L))]; sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, y), l, font=f, fill=255, anchor='mm', stroke_width=12) for y, l, f in zip(ys, L, fs)]; im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im); [d.text((W / 2, y), l, font=f, fill=(255, 246, 226, 255), anchor='mm') for y, l, f in zip(ys, L, fs)]
     elif style == 'sign':                                                                       # a station sign: black enamel, a white line, white letters
         f = F('Inter-Bold.otf', 70); w = f.getlength(s); x0, y0, x1, y1 = W / 2 - w / 2 - 44, 1290, W / 2 + w / 2 + 44, 1424; d.rounded_rectangle([x0 + 5, y0 + 8, x1 + 5, y1 + 8], 10, fill=(0, 0, 0, 90)); d.rounded_rectangle([x0, y0, x1, y1], 10, fill=(18, 19, 22, 250)); d.rectangle([x0, y0 + 16, x1, y0 + 20], fill=(255, 255, 255, 255)); d.text((W / 2, (y0 + y1) / 2 + 9), s, font=f, fill=(255, 255, 255, 255), anchor='mm')
     else:
