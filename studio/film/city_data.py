@@ -11,7 +11,7 @@ UA = {'User-Agent': 'ugc-factory (map data for a drawn film)'}
 R = dict(
     harbor=dict(box=(40.622, -74.095, 40.735, -73.970), near=[(40.630, -74.090, 40.650, -74.068), (40.630, -74.045, 40.645, -74.015)], tall=90, nj=True),
     queens=dict(box=(40.752, -73.945, 40.796, -73.852), near=[(40.758, -73.935, 40.792, -73.858)], tall=60, nj=False),
-    midtown=dict(box=(40.728, -74.032, 40.795, -73.938), near=[(40.735, -74.015, 40.785, -73.955)], tall=90, nj=True))
+    midtown=dict(box=(40.698, -74.045, 40.800, -73.925), near=[(40.706, -74.018, 40.788, -73.950)], tall=80, nj=True))
 
 
 def get(url, data=None, tries=3, wait=240):
