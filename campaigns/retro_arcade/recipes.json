@@ -4013,6 +4013,86 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_jump_11588.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "jump",
+   "seed": 11588,
+   "window": [
+    130.4,
+    149.97
+   ],
+   "plan": {
+    "t0": 130.4943,
+    "t1": 149.9233,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, market, levels: one button. 10x higher every time"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "dusk",
+    "start": "market",
+    "beyond": "levels",
+    "line": "one button.\n10x higher every time",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.63,
+    "drums": 0.7,
+    "bass": 0.66,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s05_jump_908005.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "jump",
+   "seed": 908005,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "t0": 103.6464,
+    "t1": 125.3024,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, farm, giant: how high does this game go?"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "morning",
+    "start": "farm",
+    "beyond": "giant",
+    "line": "how high does\nthis game go?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "offers": {
