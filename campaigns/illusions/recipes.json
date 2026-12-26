@@ -9093,6 +9093,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s01_freeze_319244.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "freeze",
+   "seed": 319244,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "t0": 13.8938,
+    "land": 9.23,
+    "balls": 459,
+    "spin": 0.34,
+    "cycle": 1.9,
+    "free": 13.83,
+    "lift": 12.3,
+    "trial": true
+   },
+   "knobs": {
+    "form": "globe",
+    "change": "size",
+    "palette": "coral",
+    "way": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
