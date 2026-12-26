@@ -5706,6 +5706,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_timing_18911.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "timing",
+   "seed": 18911,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "caption": "keep the beat",
+    "source": "stems",
+    "hits": [],
+    "final": 790,
+    "traps": [],
+    "levels": [
+     4.584,
+     9.167,
+     16.043
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "blackout",
+    "palette": "crystal",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
