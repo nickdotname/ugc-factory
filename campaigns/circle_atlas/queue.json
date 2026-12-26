@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:33:12.421338Z",
+  "generated_at": "2026-12-26T11:23:42.957198Z",
   "items": [
     {
       "id": "6a4fab86-37b8-47fe-8d40-b47c8dcaf5ca",
@@ -36,6 +36,96 @@
       "first_comment": "♪ Full Ride — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 3000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5a6ce28e-15f4-4c26-8b05-23558a68ef85",
+      "scheduled_for": "2026-12-26T16:32:00-05:00",
+      "rendered_at": "2026-12-26T11:23:42.957198Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-26/5a6ce28e-15f4-4c26-8b05-23558a68ef85.mp4",
+      "caption": "a Fourier series with a secret\nfourier drawing · one line drawing · drawing with circles · puzzle\n🎧 Hair of the Dog – @close__quarters #math #fourier #epicycles #puzzle #mathart",
+      "title": null,
+      "parts": {
+        "hook": "hook_02.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.493,
+        "anchor_y": 0.538,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Hair of the Dog by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "58da9957-3750-498d-b2cc-16c2cd56d186",
+      "scheduled_for": "2026-12-26T20:12:00-05:00",
+      "rendered_at": "2026-12-26T11:23:42.957198Z",
+      "video_url": "https://factory.nickbenak.com/v/render-circle_atlas-2026-12-26/58da9957-3750-498d-b2cc-16c2cd56d186.mp4",
+      "caption": "it's all wheels on wheels\n🎧 Silver and Gold – @close__quarters #geography #maps #fourier #mathart #countries",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.444,
+        "anchor_y": 0.479,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Silver and Gold – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 8500,
       "posts": [],
       "captions": {},
       "titles": {},
