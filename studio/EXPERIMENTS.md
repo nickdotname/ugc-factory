@@ -103,7 +103,7 @@ has to differ there by more than luck too, also against the page's other posts o
 | notes_him | notes_him | normal | 67 | 162.0 | 0 of 67 | None | - | 0.0 | **running** |
 | notes_him | punch_him (new) | normal | 1 | 170.0 | 0 of 1 | 162.0 | 1.05x | 0.0 | **running** |
 | notes_him | sign_him (new) | normal | 1 | 144.0 | 0 of 1 | 162.0 | 0.89x | 0.0 | **running** |
-| nyc_daily | held (new) | normal | 1 | 264.0 | 0 of 1 | 16.0 | 16.50x | 5.46 | **running** |
+| nyc_daily | held (new) | normal | 1 | 267.0 | 0 of 1 | 16.0 | 16.69x | 5.41 | **running** |
 | nyc_daily | nyc | normal | 44 | 90.0 | 0 of 44 | 11.0 | 8.18x | 0.76 | **winning** |
 | nyc_daily | nycdata (new) | normal | 1 | 142.0 | 0 of 1 | 16.0 | 8.88x | 0.0 | **running** |
 | nyc_daily | nycfeel (new) | normal | 1 | 12.0 | 0 of 1 | 16.0 | 0.75x | 0.0 | **running** |
@@ -111,17 +111,17 @@ has to differ there by more than luck too, also against the page's other posts o
 | nyc_daily | postcard (new) | normal | 9 | 16.0 | 0 of 9 | 48.0 | 0.33x | 1.95 | **losing** |
 | nyc_daily | sides (new) | normal | 1 | 8.0 | 0 of 1 | 16.0 | 0.50x | 0.0 | **running** |
 | petri_dish | alife | normal | 33 | 203.0 | 3 of 33 | 1636.0 | 0.12x | 0.95 | **losing** |
-| petri_dish | ebru (new) | normal | 3 | 1332.0 | 2 of 3 | 1636.0 | 0.81x | 0.0 | **running** |
+| petri_dish | ebru (new) | normal | 3 | 1333.0 | 2 of 3 | 1636.0 | 0.81x | 0.0 | **running** |
 | petri_dish | ebru (new) | trial | 2 | 609.5 | 0 of 2 | 2195.5 | 0.28x | 0.0 | **running** |
-| petri_dish | sandart (new) | normal | 1 | 1614.0 | 1 of 1 | 1484.0 | 1.09x | 0.0 | **running** |
+| petri_dish | sandart (new) | normal | 1 | 1615.0 | 1 of 1 | 1484.5 | 1.09x | 0.0 | **running** |
 | petri_dish | sandart (new) | trial | 3 | 2505.0 | 3 of 3 | 1495.0 | 1.68x | 0.0 | **running** |
-| petri_dish | satisfy | normal | 70 | 2578.5 | 67 of 70 | 1332.0 | 1.94x | 0.02 | **winning** |
+| petri_dish | satisfy | normal | 70 | 2581.5 | 67 of 70 | 1333.0 | 1.94x | 0.02 | **winning** |
 | petri_dish | satisfy | trial | 9 | 3033.0 | 9 of 9 | 1495.0 | 2.03x | 0.02 | **winning** |
-| petri_dish | sides (new) | normal | 1 | 1123.0 | 1 of 1 | 1484.0 | 0.76x | 0.0 | **running** |
+| petri_dish | sides (new) | normal | 1 | 1124.0 | 1 of 1 | 1484.5 | 0.76x | 0.0 | **running** |
 | petri_dish | sides (new) | trial | 1 | 2261.0 | 1 of 1 | 1886.0 | 1.20x | 0.0 | **running** |
-| petri_dish | soapfilm (new) | normal | 1 | 315.0 | 0 of 1 | 1484.0 | 0.21x | 0.0 | **running** |
+| petri_dish | soapfilm (new) | normal | 1 | 315.0 | 0 of 1 | 1484.5 | 0.21x | 0.0 | **running** |
 | petri_dish | soapfilm (new) | trial | 3 | 1104.0 | 2 of 3 | 2195.5 | 0.50x | 0.0 | **running** |
-| petri_dish | turing (new) | normal | 3 | 1636.0 | 2 of 3 | 1332.0 | 1.23x | 0.0 | **running** |
+| petri_dish | turing (new) | normal | 3 | 1636.0 | 2 of 3 | 1333.0 | 1.23x | 0.0 | **running** |
 | petri_dish | turing (new) | trial | 3 | 1886.0 | 2 of 3 | 1804.5 | 1.05x | 0.0 | **running** |
 | physics_sims | dominoes (new) | normal | 1 | 133.0 | 0 of 1 | 178.5 | 0.75x | 0.0 | **running** |
 | physics_sims | fluid | normal | 65 | 165.0 | 12 of 65 | 192.0 | 0.86x | 0.9 | **level** |
@@ -138,7 +138,7 @@ has to differ there by more than luck too, also against the page's other posts o
 | physics_sims | stopit | trial | 19 | 1193.0 | 13 of 19 | 153.0 | 7.80x | 0.1 | **winning** |
 | physics_sims | strings (new) | trial | 6 | 160.5 | 1 of 6 | 217.25 | 0.74x | 0.0 | **level** |
 | physics_sims | tubes (new) | trial | 4 | 119.5 | 0 of 4 | 224.75 | 0.53x | 0.0 | **running** |
-| pixel_tests | kickgame (new) | normal | 2 | 15008.5 | 2 of 2 | 1475.5 | 10.17x | 0.0 | **running** |
+| pixel_tests | kickgame (new) | normal | 2 | 15010.0 | 2 of 2 | 1475.5 | 10.17x | 0.0 | **running** |
 | pixel_tests | kickgame (new) | trial | 1 | 1440.0 | 1 of 1 | 1359.0 | 1.06x | 0.0 | **running** |
 | pixel_tests | oddone (new) | normal | 16 | 2352.0 | 15 of 16 | 1475.5 | 1.59x | 0.0 | **winning** |
 | pixel_tests | sides (new) | normal | 2 | 1475.5 | 2 of 2 | 2352.0 | 0.63x | 0.0 | **running** |
@@ -151,8 +151,8 @@ has to differ there by more than luck too, also against the page's other posts o
 | psy_station | mind (new) | normal | 3 | 132.0 | 1 of 3 | 177.75 | 0.74x | 2.98 | **running** |
 | psy_station | psy | normal | 71 | 51.0 | 0 of 71 | 177.75 | 0.29x | 8.42 | **level** |
 | psy_station | sides (new) | normal | 2 | 283.0 | 0 of 2 | 139.75 | 2.03x | 0.0 | **running** |
-| psy_station | spirit (new) | normal | 3 | 817.0 | 2 of 3 | 139.75 | 5.85x | 5.55 | **running** |
-| psy_station | tripintro (new) | normal | 13 | 208.0 | 3 of 13 | 139.75 | 1.49x | 10.83 | **level** |
+| psy_station | spirit (new) | normal | 3 | 819.0 | 2 of 3 | 139.75 | 5.86x | 5.55 | **running** |
+| psy_station | tripintro (new) | normal | 13 | 208.0 | 3 of 13 | 139.75 | 1.49x | 10.79 | **level** |
 | psy_station | triptake (new) | normal | 3 | 223.0 | 1 of 3 | 139.75 | 1.60x | 2.42 | **running** |
 | retro_arcade | arcade3d (new) | normal | 9 | 67.0 | 0 of 9 | 120.0 | 0.56x | 0.0 | **losing** |
 | retro_arcade | arcadetake (new) | normal | 3 | 117.0 | 0 of 3 | 120.0 | 0.97x | 2.95 | **running** |
@@ -168,7 +168,7 @@ has to differ there by more than luck too, also against the page's other posts o
 | tiny_code | bauhaus (new) | trial | 7 | 980.0 | 5 of 7 | 904.5 | 1.08x | 1.41 | **level** |
 | tiny_code | sides (new) | trial | 3 | 660.0 | 1 of 3 | 1064.5 | 0.62x | 0.0 | **running** |
 | tiny_code | tinycode | normal | 97 | 965.0 | 51 of 97 | None | - | 1.73 | **running** |
-| tiny_code | tinycode | trial | 25 | 1149.0 | 16 of 25 | 820.0 | 1.40x | 3.38 | **level** |
+| tiny_code | tinycode | trial | 25 | 1149.0 | 16 of 25 | 820.0 | 1.40x | 3.37 | **level** |
 | toon_edits | math (new) | normal | 13 | 225.0 | 1 of 13 | None | - | 0.0 | **running** |
 | toon_edits | math3d (new) | normal | 1 | 239.0 | 0 of 1 | 225.0 | 1.06x | 0.0 | **running** |
 | vintage_archive | bassspot (new) | normal | 5 | 166.0 | 0 of 5 | 171.0 | 0.97x | 0.0 | **level** |
@@ -445,54 +445,54 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | psy_station | harmo | ratio | 1:2 | normal | 2 | 324.5 | 147.5 | 2.20x | **running** |
 | psy_station | harmo | ratio | 1:3 | normal | 2 | 139.0 | 147.5 | 0.94x | **running** |
 | psy_station | mind | look | sims | normal | 2 | 130.0 | 132.0 | 0.98x | **running** |
-| psy_station | mind | look | stick | normal | 1 | 1342.0 | 132.0 | 10.17x | **running** |
-| psy_station | mind | pace | calm | normal | 2 | 737.0 | 132.0 | 5.58x | **running** |
+| psy_station | mind | look | stick | normal | 1 | 1345.0 | 132.0 | 10.19x | **running** |
+| psy_station | mind | pace | calm | normal | 2 | 738.5 | 132.0 | 5.59x | **running** |
 | psy_station | mind | pace | snap | normal | 1 | 128.0 | 132.0 | 0.97x | **running** |
-| psy_station | mind | topic | anesthesia | normal | 1 | 1342.0 | 132.0 | 10.17x | **running** |
+| psy_station | mind | topic | anesthesia | normal | 1 | 1345.0 | 132.0 | 10.19x | **running** |
 | psy_station | mind | topic | dejavu | normal | 1 | 128.0 | 132.0 | 0.97x | **running** |
 | psy_station | mind | topic | flicker | normal | 1 | 132.0 | 132.0 | 1.00x | **running** |
 | psy_station | mind | voice | off | normal | 1 | 132.0 | 132.0 | 1.00x | **running** |
-| psy_station | mind | voice | on | normal | 2 | 735.0 | 132.0 | 5.57x | **running** |
+| psy_station | mind | voice | on | normal | 2 | 736.5 | 132.0 | 5.58x | **running** |
 | psy_station | tripintro | angle | close | normal | 5 | 356.0 | 208.0 | 1.71x | **winning** |
 | psy_station | tripintro | angle | game | normal | 5 | 193.0 | 208.0 | 0.93x | **level** |
 | psy_station | tripintro | angle | low | normal | 3 | 208.0 | 208.0 | 1.00x | **running** |
 | psy_station | tripintro | duo | elf | normal | 5 | 179.0 | 208.0 | 0.86x | **level** |
-| psy_station | tripintro | duo | none | normal | 4 | 405.0 | 208.0 | 1.95x | **running** |
-| psy_station | tripintro | duo | santa | normal | 4 | 757.5 | 208.0 | 3.64x | **running** |
+| psy_station | tripintro | duo | none | normal | 4 | 407.5 | 208.0 | 1.96x | **running** |
+| psy_station | tripintro | duo | santa | normal | 4 | 758.0 | 208.0 | 3.64x | **running** |
 | psy_station | tripintro | endcard | off | normal | 4 | 145.5 | 208.0 | 0.70x | **running** |
 | psy_station | tripintro | endcard | on | normal | 9 | 356.0 | 208.0 | 1.71x | **winning** |
 | psy_station | tripintro | entities | jesters | normal | 5 | 209.0 | 208.0 | 1.00x | **level** |
 | psy_station | tripintro | entities | place | normal | 5 | 193.0 | 208.0 | 0.93x | **level** |
 | psy_station | tripintro | flavor | mandala | normal | 4 | 186.0 | 208.0 | 0.89x | **running** |
-| psy_station | tripintro | flavor | realm | normal | 2 | 1033.0 | 208.0 | 4.97x | **running** |
+| psy_station | tripintro | flavor | realm | normal | 2 | 1035.5 | 208.0 | 4.98x | **running** |
 | psy_station | tripintro | flavor | tunnel | normal | 7 | 209.0 | 208.0 | 1.00x | **level** |
-| psy_station | tripintro | message | Ego: deleted / vibes: immaculate | normal | 1 | 1307.0 | 208.0 | 6.28x | **running** |
-| psy_station | tripintro | message | Focus -100 / the board is breathing | normal | 1 | 601.0 | 208.0 | 2.89x | **running** |
+| psy_station | tripintro | message | Ego: deleted / vibes: immaculate | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
+| psy_station | tripintro | message | Focus -100 / the board is breathing | normal | 1 | 606.0 | 208.0 | 2.91x | **running** |
 | psy_station | tripintro | message | Mood: Inappropriate / grandma: awake? | normal | 2 | 208.5 | 208.0 | 1.00x | **running** |
 | psy_station | tripintro | message | Pop quiz: NOW / reality: optional | normal | 3 | 144.0 | 208.0 | 0.69x | **running** |
-| psy_station | tripintro | message | Social -50 / pass the potatoes | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
+| psy_station | tripintro | message | Social -50 / pass the potatoes | normal | 1 | 1312.0 | 208.0 | 6.31x | **running** |
 | psy_station | tripintro | message | Third eye: OPEN / please do not disturb | normal | 1 | 179.0 | 208.0 | 0.86x | **running** |
 | psy_station | tripintro | message | You hear colours / Fun: maxed out | normal | 1 | 152.0 | 208.0 | 0.73x | **running** |
 | psy_station | tripintro | message | You take a huge hit / at grandma's funeral | normal | 2 | 274.5 | 208.0 | 1.32x | **running** |
 | psy_station | tripintro | message | You take a huge hit / before the math test | normal | 1 | 135.0 | 208.0 | 0.65x | **running** |
 | psy_station | tripintro | place | classroom | normal | 5 | 144.0 | 208.0 | 0.69x | **level** |
-| psy_station | tripintro | place | dinner | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
+| psy_station | tripintro | place | dinner | normal | 1 | 1312.0 | 208.0 | 6.31x | **running** |
 | psy_station | tripintro | place | funeral | normal | 4 | 208.5 | 208.0 | 1.00x | **running** |
 | psy_station | tripintro | place | home | normal | 3 | 179.0 | 208.0 | 0.86x | **running** |
 | psy_station | tripintro | plot | attendance | normal | 1 | 139.0 | 208.0 | 0.67x | **running** |
 | psy_station | tripintro | plot | breathing | normal | 1 | 152.0 | 208.0 | 0.73x | **running** |
 | psy_station | tripintro | plot | eulogy | normal | 1 | 193.0 | 208.0 | 0.93x | **running** |
 | psy_station | tripintro | plot | hymn | normal | 1 | 209.0 | 208.0 | 1.00x | **running** |
-| psy_station | tripintro | plot | number | normal | 1 | 1858.0 | 208.0 | 8.93x | **running** |
-| psy_station | tripintro | plot | program | normal | 1 | 601.0 | 208.0 | 2.89x | **running** |
+| psy_station | tripintro | plot | number | normal | 1 | 1863.0 | 208.0 | 8.96x | **running** |
+| psy_station | tripintro | plot | program | normal | 1 | 606.0 | 208.0 | 2.91x | **running** |
 | psy_station | tripintro | plot | question14 | normal | 2 | 139.5 | 208.0 | 0.67x | **running** |
-| psy_station | tripintro | plot | selfmodel | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
-| psy_station | tripintro | plot | something | normal | 1 | 1307.0 | 208.0 | 6.28x | **running** |
-| psy_station | tripintro | talk | off | normal | 2 | 996.5 | 208.0 | 4.79x | **running** |
+| psy_station | tripintro | plot | selfmodel | normal | 1 | 1312.0 | 208.0 | 6.31x | **running** |
+| psy_station | tripintro | plot | something | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
+| psy_station | tripintro | talk | off | normal | 2 | 999.0 | 208.0 | 4.80x | **running** |
 | psy_station | tripintro | talk | on | normal | 11 | 208.0 | 208.0 | 1.00x | **level** |
 | psy_station | tripintro | voice | off | normal | 2 | 193.5 | 208.0 | 0.93x | **running** |
 | psy_station | tripintro | voice | on | normal | 11 | 209.0 | 208.0 | 1.00x | **level** |
-| psy_station | tripintro | wallpaper | mustard | normal | 6 | 478.5 | 208.0 | 2.30x | **winning** |
+| psy_station | tripintro | wallpaper | mustard | normal | 6 | 481.0 | 208.0 | 2.31x | **winning** |
 | psy_station | tripintro | wallpaper | sky | normal | 4 | 193.5 | 208.0 | 0.93x | **running** |
 | psy_station | tripintro | wallpaper | teal | normal | 3 | 193.0 | 208.0 | 0.93x | **running** |
 | retro_arcade | arcade3d | audio | instrumental | normal | 4 | 104.5 | 67.0 | 1.56x | **running** |
