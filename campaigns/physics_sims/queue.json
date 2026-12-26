@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:09:40.760685Z",
+  "generated_at": "2026-12-26T11:34:29.108180Z",
   "items": [
     {
       "id": "cd11fbe7-3395-429a-ab45-6b30897715d6",
@@ -1080,6 +1080,51 @@
         "kw": "none"
       },
       "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "fb26692b-aafd-48d1-8dd2-c2fe2953b236",
+      "scheduled_for": "2026-12-27T14:51:40-05:00",
+      "rendered_at": "2026-12-26T11:34:29.108180Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/fb26692b-aafd-48d1-8dd2-c2fe2953b236.mp4",
+      "caption": "it stops at 100%. not a drop over.\n🎧 Silver and Gold – @close__quarters #satisfying #paintpour #simulation #cellularautomaton #oddlysatisfying",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.254,
+        "anchor_y": 0.493,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "silver_and_gold",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Silver and Gold by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6000,
       "posts": [],
       "captions": {},
       "titles": {},
