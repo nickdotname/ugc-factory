@@ -1594,6 +1594,84 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "fixation",
+   "file": "fixation_s01_notes_date_489624.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "notes_date",
+   "seed": 489624,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "caption": "this sucks",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d234",
+    "kind": "self",
+    "look": "fuchsia",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_notes_date_795889.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "notes_date",
+   "seed": 795889,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "caption": "he does this",
+    "kind": "friend",
+    "trial": true
+   },
+   "knobs": {
+    "line": "d236",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1615,10 +1693,8 @@
     "d216",
     "d217",
     "d218",
-    "d219",
     "d221",
     "d222",
-    "d223",
     "d224",
     "d225",
     "d226",
