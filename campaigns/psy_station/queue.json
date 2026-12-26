@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:35:32.863286Z",
+  "generated_at": "2026-12-26T11:09:04.085499Z",
   "items": [
     {
       "id": "d3ef3727-a767-4811-bd6e-6c48d51a53a8",
@@ -574,6 +574,49 @@
       "first_comment": "🎧 the song is Evil Close Quarters by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "eddff5ae-9a3b-4320-893c-438725b775cd",
+      "scheduled_for": "2026-12-27T15:41:00-05:00",
+      "rendered_at": "2026-12-26T11:09:04.085499Z",
+      "video_url": "https://factory.nickbenak.com/v/render-psy_station-2026-12-26/eddff5ae-9a3b-4320-893c-438725b775cd.mp4",
+      "caption": "has anybody ever noticed their last second?\n🎧 Epilogue: Dismissal – @close__quarters #psychedelicart #trippy #animation #philosophy\n\nvoice: ai narration",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.566,
+        "anchor_y": 0.699,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {},
+      "cover_at_ms": 16000,
       "posts": [],
       "captions": {},
       "titles": {},
