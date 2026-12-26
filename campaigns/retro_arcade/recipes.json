@@ -4237,6 +4237,58 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s06_arcadetake_56524.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "arcadetake",
+   "seed": 56524,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "t0": 119.3841,
+    "t1": 142.99110000000002,
+    "route": [
+     "court",
+     "stoop",
+     "bedroom",
+     "park",
+     "store",
+     "rooftop"
+    ],
+    "stunts": [
+     "roll",
+     "whip",
+     "push",
+     "loop",
+     "orbit"
+    ]
+   },
+   "knobs": {
+    "open": "court",
+    "pace": "six",
+    "light": "snow",
+    "grade": "sa",
+    "tag": "take",
+    "duo": "santa",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "offers": {
