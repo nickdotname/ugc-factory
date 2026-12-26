@@ -190,3 +190,47 @@ Day 4. The top comment said to give him a kayak. He still wants the court. What 
 The top comment is what happens.
 
 \U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
+
+
+# Day 5 (2026-12-26). Day 4's top comment on "What is Gary secretly scared of?" was "he's scared of pickle ball". So the man who wants a
+# pickleball court is scared of pickleball: one ball, and he screams day 2's high note, which only dogs can hear; day 3's twelve dogs come and
+# each brings him a ball; he hides behind day 4's kayak. Why he wants the court is the question for day 6. New prop: ball; a comment on two lines.
+WAS[5] = 312
+VOTE[5] = ('Why does Gary want a pickleball court?',)
+_T5 = [('s', '9:26 PM', -9), ('r', 'gary why do you want a court', -9)]
+E[5] = [
+    [("Day five.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 5', 'red', 0))),
+     ("This band has twenty-six days", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), stamp=('26 DAYS', 'yellow', 'twenty'))),
+     ("to save their practice room.", dict(cam='twoV', set='sea', cast=DUO('freeze', 'freeze'), stamp=('SAVE THE ROOM', 'white', 'save'))),
+     ("They need a thousand followers, or Gary, their landlord, makes it a pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.75, .55, .3)), go=dict(gary=(.3, .55))))],
+    [("Yesterday, they gave Gary a kayak. He still wants the court.", dict(cam='parked', prop='parked:', set='sun', cast=dict(red=P('slump', -.72, .15, .2), blue=P('look', .72, .15, -.2)))),
+     ("So today, they try being scary. And you told them what he is scared of.", dict(cam='two', set='plum', cast=DUO('idea', 'nod')))],
+    [("The top comment said, he's scared of pickleball.", dict(cam='prop', prop="comment:he's scared of;pickle ball", cues=['top', "he's"], hold=.15)),
+     ("Gary. The man who wants a pickleball court.", dict(cam='two', set='coral', cast=DUO('freeze', 'look'), hold=.15))],
+    [("So they test it. With one ball.", dict(cam='prop', prop='ball:', set='sky', hold=.1)),
+     ("And Gary screams.", dict(cam='garyX', set='plum', cast=dict(gary=P('high', 0)), move=(0, 0, -.4))),
+     ("It's his high note. The one only dogs can hear.", dict(cam='two', set='sea', cast=dict(gary=P('high', 0)), stamp=('ONLY DOGS', 'yellow', 'only'), hold=.1))],
+    [("So all twelve dogs come running.", dict(cam='run', prop='run:', stamp=('12 DOGS', 'red', 'twelve'))),
+     ("And every one of them brings him a ball.", dict(cam='dogs', prop='dogs:balls', set='sun', hold=.1))],
+    ('song', ('myth-of-sisyphus.1',), [
+        (0, dict(cam='garyX', set='plum', cast=dict(gary=P('freeze', 0)), sing=1, move=(0, 0, -.3))),
+        (1.3, dict(cam='dogs', prop='dogs:balls', set='coral', sing=1)),
+        (2.5, dict(cam='parked', prop='parked:', set='sea', cast=dict(gary=P('freeze', .34, -.35, 0)), sing=1))]),
+    [("Gary hides behind his kayak for two hours.", dict(cam='parked', prop='parked:', set='night', cast=dict(gary=P('freeze', .34, -.35, 0)), stamp=('2 HOURS', 'yellow', 'two'))),
+     ("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), hold=.1)),
+     ("No.", dict(dm=[('s', '9:20 PM', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 0)], hold=.35))],
+    [("He is terrified of pickleball. And he still wants the court.", dict(cam='court', prop='court:', cast=dict(gary=P('sulk', 0, .4)))),
+     ("They ask him why. Gary types for eleven minutes.", dict(dm=[('s', '9:26 PM', -9), ('r', 'gary why do you want a court', 'ask'), ('l', '...', 'types')], hold=.35)),
+     ("No reason.", dict(dm=_T5 + [('l', 'no reason', 0)], hold=.4))],
+    [("Then he fines them sixty dollars. For the scream.", dict(cam='prop', prop='ticket:ONE SCREAM;$60', hold=.25)),
+     ("So that's day five.", dict(cam='two', cast=DUO('slump', 'slump'))),
+     ("Still {n} followers. Negative eight hundred and eighty dollars. And one very strange secret.", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$880;MONEY;#e8503a|1;SECRET;#5fae52', cues=['still', 'negative', 'one'], hold=.2))],
+    [("Tomorrow, they find out what it is.", dict(cam='two', set='plum', cast=DUO('idea', 'nod'))),
+     ("Why does Gary want a pickleball court?", dict(cam='garyV', set='sea', cast=dict(gary=P('arms', 0)), vote='ask', hold=.1)),
+     ("You decide. The top comment is what happens.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.2))]]
+CAPTION[5] = """Follow @close__quarters. They need 1,000 followers in 26 days or Gary, their landlord, turns their practice room into a pickleball court.
+
+Day 5. The top comment said he's scared of pickleball. He is. He still wants the court. Why does Gary want a pickleball court?
+The top comment is what happens.
+
+\U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
