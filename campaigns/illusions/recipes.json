@@ -9505,6 +9505,47 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_spinodd_348427.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "spinodd",
+   "seed": 348427,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "t0": 139.784,
+    "t1": 147.784,
+    "turns": 3,
+    "toys": 128,
+    "line": "One of these flamingos\nis turning the wrong way.",
+    "answer": [
+     603,
+     1079
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "flamingo",
+    "water": "day",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
