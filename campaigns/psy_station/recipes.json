@@ -10856,6 +10856,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_holo_790917.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "holo",
+   "seed": 790917,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 150.592,
+    "t1": 171.3,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "pearl",
+    "pace": "bar",
+    "open": "ocean",
+    "q": "on",
+    "ask": "What if reality is just a projection of numbers?",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_holo_112123.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "holo",
+   "seed": 112123,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 48.81,
+    "t1": 71.148,
+    "figure": "duo"
+   },
+   "knobs": {
+    "figure": "duo",
+    "grade": "solar",
+    "pace": "twobar",
+    "open": "temple",
+    "q": "on",
+    "ask": "What if there is no self, only a model of one?",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
