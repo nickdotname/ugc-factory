@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-d7527f7a-3f7d-464e-ae91-09a855e348e0",
           "last_error": null,
           "scheduled_for": "2026-12-28T16:10:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "Silver and Gold, taken apart: the drums alone, then the bass, then the voice, then all of it back\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
