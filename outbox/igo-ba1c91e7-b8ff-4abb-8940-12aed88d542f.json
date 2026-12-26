@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Subway Maintenance \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "you could type this in under two minutes\n\ud83c\udfa7 Subway Maintenance \u2013 @close__quarters #creativecoding #generativeart #python #numpy #codeart",
+  "channel_id": "17841456251449087",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-26T01:26:04.066271+00:00",
+  "first_comment": "\ud83c\udfa7 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
+  "id": "igo-ba1c91e7-b8ff-4abb-8940-12aed88d542f",
+  "scheduled_for": "2026-12-27T17:19:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/71051096-4ffe-43f7-aa83-f6555e829965.mp4",
+  "video_volume": null
+}

@@ -5273,8 +5273,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-ba1c91e7-b8ff-4abb-8940-12aed88d542f",
+      "post_ids": {
+        "tinycode_ig": "igo-ba1c91e7-b8ff-4abb-8940-12aed88d542f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
