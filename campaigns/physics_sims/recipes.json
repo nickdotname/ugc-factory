@@ -9473,6 +9473,167 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s05_stopit_715405.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 715405,
+   "window": [
+    133.41,
+    141.98
+   ],
+   "plan": {
+    "things": [
+     "snowman"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "snowman",
+    "sky": "noon",
+    "ask": "stop",
+    "duo": "elf",
+    "world": "desert",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.73,
+    "bass": 0.68,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_stopit_376363.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "stopit",
+   "seed": 376363,
+   "window": [
+    23.21,
+    31.21
+   ],
+   "plan": {
+    "things": [
+     "cactus"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cactus",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "snow",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.76,
+    "bass": 0.31,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s02_stopit_756931.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "stopit",
+   "seed": 756931,
+   "window": [
+    27.33,
+    36.06
+   ],
+   "plan": {
+    "things": [
+     "cake",
+     "piano"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cake",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "snow",
+    "mode": "three",
+    "opener": "count",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.04,
+    "drums": 0.06,
+    "bass": 0.11,
+    "other": 0.21
+   },
+   "lyrics_proven": false,
+   "clip": "hook_38.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s04_stopit_493686.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "stopit",
+   "seed": 493686,
+   "window": [
+    75.67,
+    83.31
+   ],
+   "plan": {
+    "things": [
+     "fridge"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "fridge",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "none",
+    "world": "snow",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.73,
+    "bass": 0.67,
+    "other": 0.73
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
