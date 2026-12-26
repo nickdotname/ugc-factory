@@ -10670,6 +10670,53 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_harmo_564292.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "harmo",
+   "seed": 564292,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "caption": "let the pendulums run down",
+    "freqs": [
+     0.71613,
+     0.71613,
+     0.72504,
+     0.75179
+    ],
+    "phases": [
+     0.0,
+     0.541,
+     1.571,
+     -1.03
+    ],
+    "damping": 0.004852,
+    "seconds": 14.4
+   },
+   "knobs": {
+    "ratio": "1:1",
+    "palette": "ice",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
