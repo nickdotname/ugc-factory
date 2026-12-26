@@ -80,13 +80,13 @@ def train(t):
     """Where its nose is: over the water, then waiting in Bay Ridge, then over the water again just where it began."""
     a, b, c, d, e, f, g = ST
     if t < b - .1: return 283 + 1.3 * t
-    if t < f: return 34 + .8 * (t - b) + 9 * max(0, t - (c - .5)) ** 2
+    if t < g + 1.25: return 34 + .8 * (t - b) + 9 * max(0, t - (c - .5)) ** 2 * (t < d + 1)
     u = DUR - t; return 283 - 1.3 * u - 9 * max(0, u - .3) ** 2
 
 
 def charted(t):
     """How much of the picture is the map: it melts in as the camera climbs."""
-    return smooth((camera(t)[3] - math.log(90)) / math.log(700 / 90))
+    return smooth((camera(t)[3] - math.log(45)) / math.log(300 / 45))
 
 
 _m = [k / FPS for k in range(int(DUR * FPS)) if charted(k / FPS) >= .999]; MAP = (_m[0], _m[-1])           # nothing of the city is seen in between: those pictures are not drawn
