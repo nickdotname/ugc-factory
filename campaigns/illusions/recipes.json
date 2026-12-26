@@ -424,7 +424,8 @@
    ],
    "place": [
     "studio",
-    "morning"
+    "morning",
+    "evening"
    ]
   },
   "finespin": {
@@ -9689,6 +9690,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_mirrorshape_379599.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "mirrorshape",
+   "seed": 379599,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "t0": 35.5701,
+    "land": 8.37,
+    "pair": [
+     [
+      "circle",
+      "square"
+     ],
+     [
+      "circle",
+      "square"
+     ],
+     [
+      "circle",
+      "square"
+     ]
+    ],
+    "outlines": [
+     {
+      "camera": 0.9983636066110293,
+      "mirror": 1.0,
+      "turned_camera": 0.9758975387835441,
+      "turned_mirror": 0.9793357212634322
+     },
+     {
+      "camera": 0.9983636066110293,
+      "mirror": 1.0,
+      "turned_camera": 0.9910826981394968,
+      "turned_mirror": 0.9891743299407665
+     },
+     {
+      "camera": 0.9983636066110293,
+      "mirror": 1.0,
+      "turned_camera": 0.9758866940315908,
+      "turned_mirror": 0.9793098058625473
+     }
+    ],
+    "caption": "one block, two shapes",
+    "lift": -0.7,
+    "trial": true
+   },
+   "knobs": {
+    "pair": "coins",
+    "place": "evening",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
@@ -10236,7 +10306,7 @@
     "coins"
    ],
    "place": [
-    "morning"
+    "evening"
    ]
   },
   "finespin": {
