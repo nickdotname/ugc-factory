@@ -6,32 +6,32 @@
  },
  "quakes.json": {
   "source": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_month.geojson",
-  "taken": "2026-12-25T12:41:42Z",
-  "records": 2475
+  "taken": "2026-12-26T12:05:41Z",
+  "records": 2469
  },
  "flights.json": {
   "source": "adsb.lol",
-  "taken": "2026-12-25T12:47:27Z",
-  "records": 4527
+  "taken": "2026-12-26T12:11:23Z",
+  "records": 5344
  },
  "fires.json": {
   "source": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_24h.csv",
-  "taken": "2026-12-25T12:47:27Z",
-  "records": 5508
+  "taken": "2026-12-26T12:11:24Z",
+  "records": 4431
  },
  "aurora.json": {
   "source": "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
-  "taken": "2026-12-25T12:47:28Z",
+  "taken": "2026-12-26T12:11:24Z",
   "records": 65160
  },
  "fireballs.json": {
   "source": "https://ssd-api.jpl.nasa.gov/fireball.api?req-loc=true",
-  "taken": "2026-12-25T12:47:28Z",
+  "taken": "2026-12-26T12:11:24Z",
   "records": 888
  },
  "storms.json": {
   "source": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.last3years.list.v04r01.csv",
-  "taken": "2026-12-25T12:47:32Z",
-  "records": 252
+  "taken": "2026-12-26T12:11:26Z",
+  "records": 251
  }
 }
