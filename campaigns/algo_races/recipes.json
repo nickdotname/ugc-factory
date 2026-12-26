@@ -369,7 +369,8 @@
    "winner": [
     "edges",
     "greedy",
-    "rows"
+    "rows",
+    "nearest"
    ],
    "lineup": [
     "bounce+greedy+nearest+spiral",
@@ -5766,6 +5767,52 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s03_mower_934224.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "mower",
+   "seed": 934224,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "t0": 50.1,
+    "land": 14.57,
+    "winner": "nearest",
+    "second": "greedy",
+    "dock": "left",
+    "steps": 512,
+    "at_the_line": {
+     "nearest": 1.0,
+     "spiral": 0.807,
+     "greedy": 0.999,
+     "bounce": 0.62
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "garden",
+    "palette": "arcade",
+    "winner": "nearest",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -6227,13 +6274,11 @@
    "winner": [
     "edges",
     "greedy",
+    "nearest",
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
-    "bounce+nearest+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "bounce+greedy+nearest+spiral"
    ]
   },
   "plow": {
