@@ -2,6 +2,18 @@
  "day": "2026-12-25",
  "posts": [
   {
+   "handle": "psychedelic.station",
+   "song": "Talk",
+   "style": "tripintro",
+   "what": "gravy · Family dinner / the roast is staring · sky",
+   "posted": "2026-12-25T22:06:31.022168Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/a86df430-f676-483a-b4cb-63022551594a.mp4",
+   "score": 97.1,
+   "views": 1312,
+   "shares": 8,
+   "saves": 5
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Prologue: Before",
    "style": "satisfy",
@@ -24,18 +36,6 @@
    "views": 1763,
    "shares": 1,
    "saves": 10
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Talk",
-   "style": "tripintro",
-   "what": "gravy · Family dinner / the roast is staring · sky",
-   "posted": "2026-12-25T22:06:31.022168Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/a86df430-f676-483a-b4cb-63022551594a.mp4",
-   "score": 65.5,
-   "views": 545,
-   "shares": 6,
-   "saves": 3
   },
   {
    "handle": "digital.petri.dish",
@@ -62,6 +62,18 @@
    "saves": 4
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Notta Problem",
+   "style": "spirit",
+   "what": "mathgod · frog · beach · teal · daniel",
+   "posted": "2026-12-25T17:35:39.474868Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4",
+   "score": 45.2,
+   "views": 516,
+   "shares": 3,
+   "saves": 4
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Passage (Waiting)",
    "style": "cover_ascii",
@@ -84,18 +96,6 @@
    "views": 4198,
    "shares": 0,
    "saves": 0
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Notta Problem",
-   "style": "spirit",
-   "what": "mathgod · frog · beach · teal · daniel",
-   "posted": "2026-12-25T17:35:39.474868Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4",
-   "score": 35.8,
-   "views": 375,
-   "shares": 3,
-   "saves": 2
   }
  ]
 }
