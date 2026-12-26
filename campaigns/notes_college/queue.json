@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-12-26T03:44:04.461214Z",
+  "generated_at": "2026-12-26T09:34:27.021044Z",
   "items": [
-    {
-      "id": "c70d3719-8650-4e96-996d-6c7b8c1788b1",
-      "scheduled_for": "2026-12-26T12:22:00-05:00",
-      "rendered_at": "2026-12-26T03:44:04.461214Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-26/c70d3719-8650-4e96-996d-6c7b8c1788b1.mp4",
-      "caption": "if u see him tell him i said hi\n🎧 Passage (Waiting) – @close__quarters #dormlife #collegelife #relatable",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.626,
-        "anchor_y": 0.328,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2615bb59-f661-43ba-b71c-8fd2cca63bbb",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T17:52:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "8c3957db-f6c1-4938-a7fc-ff2c77d7aa68",
       "scheduled_for": "2026-12-26T17:52:00-05:00",
