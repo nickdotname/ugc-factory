@@ -26,7 +26,7 @@ def line(a, z, px):
     t = .16 + 1.7 * px; e = np.zeros(z.shape, bool)
     for ax in (0, 1):
         for s in (-1, 1): e |= (np.roll(z, s, ax) - z) > t
-    e[0] = e[-1] = e[:, 0] = e[:, -1] = False; a = a.copy(); a[e] = a[e] * .34 + np.array(INK) * .30; return a
+    e[0] = e[-1] = e[:, 0] = e[:, -1] = False; e &= a.min(-1) < 170; a = a.copy(); a[e] = a[e] * .34 + np.array(INK) * .30; return a
 
 
 def letters(s, k=1):
