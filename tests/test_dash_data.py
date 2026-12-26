@@ -65,6 +65,28 @@ def test_song_falls_back_to_the_sound_name(dash) -> None:
     assert row["status"] == "published"
 
 
+def test_a_deleted_page_is_off_the_dashboard_with_its_posts(dash) -> None:
+    """2026-12-26, Dylan: "let's remove math explainers from the dashboard". The account was deleted on Instagram; its
+    files stay in the repo, and how.does.that (once called math.explainer) stays on the page."""
+    mod, root = dash
+    assert "math_ig" not in mod.HANDLES and mod.HANDLES["toon_ig"] == "how.does.that"
+    with (root / "accounts.yaml").open("a") as f:
+        f.write("  - name: math_ig\n    handle: math.explainers\n    network: instagram\n    provider: instagram\n"
+                "    api_key_secret: IG_TOKEN\n    channel_id: '333'\n")
+    camp = root / "campaigns" / "math_time"
+    camp.mkdir()
+    (camp / "config.yaml").write_text(
+        "creatives:\n  - name: talk\n    title: Talk\naccounts:\n  mode: allow\n  names: [math_ig]\n")
+    outbox(root, "igo-a", status="published", published_at="2026-12-23T15:00:00Z", audio_name="Talk – Close Quarters")
+    outbox(root, "igo-m", channel_id="333", status="published", published_at="2026-12-23T15:00:00Z", audio_name="Talk – Close Quarters")
+    data = build(mod, root)
+    assert [r["id"] for r in data["posts"]] == ["igo-a"]
+    assert "math_ig" not in {a["name"] for a in data["accounts"]}
+    summary = json.loads((root / "d" / "summary.json").read_text())
+    assert "math_ig" not in {a["name"] for a in summary["accounts"]}
+    assert summary["not_counted"]["no_numbers"] == 1                    # igo-a's: the deleted page's is not in the count either
+
+
 def test_a_failed_post_keeps_its_reason(dash) -> None:
     mod, root = dash
     outbox(root, "igo-f", status="failed", scheduled_for="2026-11-23T15:00:00Z", error="video too long")
@@ -191,7 +213,7 @@ def test_bio_link_taps_per_account(dash, monkeypatch: pytest.MonkeyPatch) -> Non
     accs = {a["name"]: a for a in build(mod, root)["accounts"]}
     assert accs["nyc_ig"]["link"] == "/nyc" and accs["nyc_ig"]["taps7"] == 4
     assert accs["nyc_ig"]["taps"] == [1, 0, 0, 0, 0, 0, 3] and accs["nyc_ig"]["tap_last"] == "2026-11-26T12:00:00.000Z"
-    assert accs["math_ig"]["taps7"] == 0 and accs["math_ig"]["tap_last"] is None
+    assert accs["earth_ig"]["taps7"] == 0 and accs["earth_ig"]["tap_last"] is None
     # the worker unreachable: the last numbers stand rather than vanish
     graph(mod, monkeypatch, {}, None)
     outbox(root, "igo-b")
