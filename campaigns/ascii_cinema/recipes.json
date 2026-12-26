@@ -4502,6 +4502,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s02_stunt_115889.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s02",
+   "style": "stunt",
+   "seed": 115889,
+   "window": [
+    17.88,
+    35.51
+   ],
+   "plan": {
+    "t0": 19.5918,
+    "land": 3.3,
+    "stunt": "bridge",
+    "film": "The General",
+    "year": 1926,
+    "page": "https://archive.org/details/the_general_ipod",
+    "again": 8.83,
+    "lift": 11.1,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "bridge",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.39,
+    "bass": 0.7,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
