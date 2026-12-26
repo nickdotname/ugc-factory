@@ -8071,8 +8071,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-f08c6790-bd8c-47b6-b861-24551c5c2871",
+      "post_ids": {
+        "illusions_ig": "igo-f08c6790-bd8c-47b6-b861-24551c5c2871"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
