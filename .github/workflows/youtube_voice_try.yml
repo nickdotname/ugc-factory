@@ -1,0 +1,24 @@
+# The YouTube channel's narration, one directed piece at a time (studio/youtube/read.py). Runs only on pushes to youtube-voice-try; the readings land on voice-cache. Posts nothing.
+name: youtube-voice-try
+on:
+  push:
+    branches: [youtube-voice-try]
+permissions:
+  contents: write
+concurrency: youtube-voice-try
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: studio}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python studio/youtube/read.py studio/youtube/pieces.json out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: youtube-voice, path: out}
