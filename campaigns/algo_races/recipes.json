@@ -393,7 +393,8 @@
    "winner": [
     "edges",
     "greedy",
-    "rows"
+    "rows",
+    "nearest"
    ],
    "lineup": [
     "bounce+edges+greedy+nearest",
@@ -403,7 +404,8 @@
     "bounce+greedy+rows+spiral",
     "edges+greedy+nearest+spiral",
     "edges+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "greedy+nearest+rows+spiral",
+    "bounce+nearest+rows+spiral"
    ]
   }
  },
@@ -5392,6 +5394,52 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01_plow_589442.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "plow",
+   "seed": 589442,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "t0": 23.4,
+    "land": 13.37,
+    "winner": "nearest",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 535,
+    "at_the_line": {
+     "rows": 0.995,
+     "bounce": 0.628,
+     "spiral": 0.575,
+     "nearest": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "streets",
+    "palette": "arcade",
+    "winner": "nearest",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -5879,17 +5927,10 @@
    "winner": [
     "edges",
     "greedy",
-    "rows"
+    "nearest"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "bounce+nearest+rows+spiral"
    ]
   }
  },
