@@ -329,7 +329,8 @@
     "bounce+greedy+nearest+spiral",
     "bounce+edges+greedy+nearest",
     "bounce+edges+greedy+spiral",
-    "edges+greedy+nearest+spiral"
+    "edges+greedy+nearest+spiral",
+    "bounce+nearest+rows+spiral"
    ]
   },
   "mazedash": {
@@ -6088,6 +6089,98 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s06_vacuum_684666.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "vacuum",
+   "seed": 684666,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "t0": 108.16,
+    "land": 13.43,
+    "winner": "edges",
+    "second": "greedy",
+    "dock": "right",
+    "steps": 378,
+    "at_the_line": {
+     "rows": 0.972,
+     "greedy": 0.996,
+     "edges": 1.0,
+     "bounce": 0.759
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "studio",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "bounce+edges+greedy+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_vacuum_819714.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "vacuum",
+   "seed": 819714,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.35,
+    "land": 14.03,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "right",
+    "steps": 458,
+    "at_the_line": {
+     "spiral": 0.673,
+     "nearest": 0.996,
+     "bounce": 0.6,
+     "rows": 1.0
+    },
+    "missed": 4,
+    "trial": true
+   },
+   "knobs": {
+    "room": "living",
+    "palette": "neon",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -6507,8 +6600,8 @@
    ],
    "lineup": [
     "bounce+greedy+nearest+rows",
-    "bounce+greedy+nearest+spiral",
     "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   },
