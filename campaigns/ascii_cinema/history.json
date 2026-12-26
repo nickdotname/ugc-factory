@@ -3098,8 +3098,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-3f456e83-302d-456a-9cf2-791cf5852cdc",
+      "post_ids": {
+        "cinema_ig": "igo-3f456e83-302d-456a-9cf2-791cf5852cdc"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
