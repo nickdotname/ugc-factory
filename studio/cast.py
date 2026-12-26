@@ -57,6 +57,8 @@ PAGES = {
                  roles=dict(narrator=MATTHEW, guide=HOLLIS, woman=SORREL, ranger=SAWYER, crew=CHRIS, host=ED, dennis=WARREN)),
     # the arcade show (studio/quest): the woman on the game's help line, bored since 1998; read once an episode by studio/quest/read.py, never at night
     'quest': dict(account='retro.vibes.arcade', live=False, night=700, model='eleven_v4', mood='bored', roles=dict(narrator=SORREL)),
+    # the magical lands (studio/film/eleven_say.py), read once an episode on a runner, never at night: each in its page's own voice
+    'film': dict(account='what.if.town', live=False, night=700, model='eleven_v4', mood='brisk', roles=dict(park=DREW, tape=ED)),
     # the same page's narrator, so the same voice; switch it on together with `trip`
     'mind': dict(account='psychedelic.station', live=False, night=400, model='eleven_v4_turbo', mood='plain', roles=dict(narrator=MATTHEW), trial=dict(narrator=HOLLIS)),
 }
