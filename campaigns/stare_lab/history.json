@@ -4520,8 +4520,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-835547c8-deca-479e-b907-64ec430bc27f",
+      "post_ids": {
+        "eyetrick_ig": "igo-835547c8-deca-479e-b907-64ec430bc27f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
