@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:46:43.315860Z",
+  "generated_at": "2026-12-26T09:34:35.059110Z",
   "items": [
     {
       "id": "cd11fbe7-3395-429a-ab45-6b30897715d6",
@@ -552,22 +552,67 @@
       "last_error": null
     },
     {
-      "id": "e8c29be0-6f2d-4074-ac46-9fcf6fd06d03",
+      "id": "f382dd55-c6dc-49b0-9091-16f631d96831",
       "scheduled_for": "2026-12-26T12:25:00-05:00",
-      "rendered_at": "2026-12-26T03:46:43.315860Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/e8c29be0-6f2d-4074-ac46-9fcf6fd06d03.mp4",
-      "caption": "one ball, one song, zero luck\n🎧 Myth of Sisyphus – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
+      "rendered_at": "2026-12-26T09:34:35.059110Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/f382dd55-c6dc-49b0-9091-16f631d96831.mp4",
+      "caption": "thousands of balls, and every touch between them worked out\nphysics simulation · glass breaking simulation · satisfying · countdown\n🎧 Notta Problem – @close__quarters #physics #satisfying #simulation #oddlysatisfying #marbles",
       "title": null,
       "parts": {
-        "hook": "hook_21.mp4",
+        "hook": "hook_31.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.558,
-        "anchor_y": 0.305,
+        "anchor_x": 0.597,
+        "anchor_y": 0.632,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "notta_problem",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Notta Problem by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1bb8368b-9de8-40d8-8ddb-e1383382dff3",
+      "scheduled_for": "2026-12-26T13:38:20-05:00",
+      "rendered_at": "2026-12-26T09:34:35.059110Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/1bb8368b-9de8-40d8-8ddb-e1383382dff3.mp4",
+      "caption": "three knocks for the gold one\nbreaking glass · oddly satisfying · music visualizer · simulation\n🎧 Won't Be the Same Again – @close__quarters #physics #satisfying #simulation #oddlysatisfying #ball",
+      "title": null,
+      "parts": {
+        "hook": "hook_28.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.644,
+        "anchor_y": 0.368,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -576,83 +621,22 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Myth of Sisyphus by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2f5f44f9-9f38-4abf-ac8e-8ff472967d7a",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T20:58:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "120709b7-dd59-4174-afe7-79d182dfd3f7",
-      "scheduled_for": "2026-12-26T13:38:20-05:00",
-      "rendered_at": "2026-12-26T03:46:43.315860Z",
-      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/120709b7-dd59-4174-afe7-79d182dfd3f7.mp4",
-      "caption": "the ball plays the song\n🎧 Prologue: Before – @close__quarters #satisfying #physics #simulation #oddlysatisfying #bouncingball",
-      "title": null,
-      "parts": {
-        "hook": "hook_29.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.256,
-        "anchor_y": 0.293,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "prologue",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "physics_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-74b29d77-65ca-4cfe-bbba-14b4a383d821",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T22:11:40-05:00"
-        }
-      ],
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -870,6 +854,51 @@
       "last_error": null
     },
     {
+      "id": "4090060e-0248-445c-a2aa-91bbd905de7a",
+      "scheduled_for": "2026-12-26T19:45:00-05:00",
+      "rendered_at": "2026-12-26T09:34:35.059110Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/4090060e-0248-445c-a2aa-91bbd905de7a.mp4",
+      "caption": "you had it. you were one frame off\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Hair of the Dog – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.423,
+        "anchor_y": 0.509,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
       "id": "8ff65525-6ab9-4af5-8113-083c09dd86a3",
       "scheduled_for": "2026-12-26T20:58:20-05:00",
       "rendered_at": "2026-12-26T02:31:56.627808Z",
@@ -917,6 +946,96 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "73080e4d-c41b-42f9-bcda-83b223e50744",
+      "scheduled_for": "2026-12-26T22:11:40-05:00",
+      "rendered_at": "2026-12-26T09:34:35.059110Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/73080e4d-c41b-42f9-bcda-83b223e50744.mp4",
+      "caption": "you'd swear you pressed it in time\nlow poly · 3d animation · satisfying loop · perfect timing\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_26.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.293,
+        "anchor_y": 0.697,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Won't Be the Same Again by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "577bb971-5277-4885-96f8-75f788947bf6",
+      "scheduled_for": "2026-12-27T12:25:00-05:00",
+      "rendered_at": "2026-12-26T09:34:35.059110Z",
+      "video_url": "https://factory.nickbenak.com/v/render-physics_sims-2026-12-26/577bb971-5277-4885-96f8-75f788947bf6.mp4",
+      "caption": "you can hear when to do it\n🎧 Won't Be the Same Again – @close__quarters #timing #reflexes #satisfying #simulation #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_27.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.468,
+        "anchor_y": 0.656,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
