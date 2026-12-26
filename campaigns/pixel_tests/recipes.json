@@ -6324,6 +6324,59 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_timing_535046.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "timing",
+   "seed": 535046,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "caption": "pause on the snare",
+    "source": "stems",
+    "hits": [
+     89,
+     169,
+     248,
+     291,
+     344,
+     367,
+     383,
+     400,
+     424,
+     468
+    ],
+    "final": 563,
+    "traps": [],
+    "levels": [
+     2.917,
+     6.887,
+     11.476
+    ],
+    "half_time": true
+   },
+   "knobs": {
+    "test": "catch",
+    "palette": "crystal",
+    "crowd": "round",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
