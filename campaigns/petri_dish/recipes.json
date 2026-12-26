@@ -8796,6 +8796,43 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_wash_367969.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "wash",
+   "seed": 367969,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.06,
+    "land": 13.93,
+    "rows": 10,
+    "row_s": 1.44,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "hexes",
+    "colours": "lisbon",
+    "line": "3",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
