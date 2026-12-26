@@ -2379,6 +2379,69 @@
    },
    "lyrics_proven": true,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_surround_11386.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "surround",
+   "seed": 11386,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 48.945,
+    "t1": 72.607,
+    "speakers": 20,
+    "source": "stems",
+    "notes": "heard",
+    "sections": [
+     [
+      "two",
+      0.0,
+      2
+     ],
+     [
+      "walk",
+      3.38,
+      3
+     ],
+     [
+      "walk2",
+      8.451,
+      7
+     ],
+     [
+      "two",
+      13.521,
+      2
+     ],
+     [
+      "orbit",
+      15.211,
+      20
+     ]
+    ]
+   },
+   "knobs": {
+    "game": "circle",
+    "look": "sleepless",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -2573,7 +2636,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "years": null,
    "feel": 4,
@@ -2590,8 +2653,8 @@
    "bassspot": 3,
    "crowd": 4,
    "surround": 3,
-   "accel": 0,
-   "unhear": 0,
+   "accel": 4,
+   "unhear": 5,
    "spots": 2
   },
   "extra": [
