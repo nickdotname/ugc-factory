@@ -320,7 +320,13 @@
    "lineup": [
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "greedy+nearest+rows+spiral",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral",
+    "bounce+greedy+nearest+spiral"
    ]
   },
   "mazedash": {
@@ -5244,6 +5250,98 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s03_vacuum_271418.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "vacuum",
+   "seed": 271418,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 69.4,
+    "land": 12.97,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 405,
+    "at_the_line": {
+     "spiral": 0.763,
+     "edges": 1.0,
+     "rows": 0.997,
+     "nearest": 0.987
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "pets",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "edges+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_vacuum_818352.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "vacuum",
+   "seed": 818352,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 22.92,
+    "land": 11.87,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "right",
+    "steps": 359,
+    "at_the_line": {
+     "rows": 0.999,
+     "greedy": 1.0,
+     "spiral": 0.667,
+     "bounce": 0.663
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "bedroom",
+    "palette": "arcade",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -5663,6 +5761,7 @@
    ],
    "lineup": [
     "bounce+greedy+nearest+rows",
+    "bounce+greedy+nearest+spiral",
     "bounce+greedy+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
