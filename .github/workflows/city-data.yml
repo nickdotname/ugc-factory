@@ -1,0 +1,27 @@
+# The real New York as small files for the city films (studio/film/city_data.py: NYC Open Data and OpenStreetMap). Runs when that
+# file changes on a branch and commits studio/film/citydata/ to the same branch. Posts nothing, queues nothing.
+name: city-data
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["studio/film/city_data.py"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: {REF: "${{ github.ref_name }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          pip install -q shapely pillow
+          python -u studio/film/city_data.py studio/film/citydata 2>&1 | tee city.log || true
+          git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f studio/film/citydata || true
+          git diff --cached --quiet && exit 1
+          git commit -qm "city data [skip ci]"
+          for i in 1 2 3 4 5; do git push -q origin "HEAD:refs/heads/$REF" && exit 0; git pull -q --rebase origin "$REF"; sleep 5; done; exit 1
