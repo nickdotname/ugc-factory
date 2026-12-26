@@ -82,9 +82,9 @@ def under(slug, a, D, V, low=.27):
 
 
 def park(P, M):
-    B = M.BAR; ask = {1: .86, 2: .66, 3: .66, 4: .66, 5: .70}; V = spoken('park', [.10] + [B * k + .06 for k in range(1, 6)] + [6 * B + .10, 7.18 * B]); T = [(.05, B, 'you name a ride\nsomething moves in')]
-    for k, a, b in ((1, 'roller coaster?', 'that\u2019s a sea serpent'), (2, 'night light?', 'the dragon\u2019s mostly asleep'), (3, 'carousel?', 'she glows for free'), (4, 'swings?', 'just mind the antlers'), (5, 'ferris wheel?', 'he turns it by hand')): T += [(B * k, B * k + ask[k], a), (B * k + ask[k], B * (k + 1), a + '\n' + b)]
-    T += [(6 * B + .06, 6 * B + 1.32, 'nobody asked\nfor the whale'), (6 * B + 1.32, 7.15 * B, 'he just\nlikes it here'), (7.17 * B, 9 * B, 'what moves in\nnext?')]; D = P['dur']; y = under('prologue', M.T0, D, V); n = int(.05 * SR); y[:n] *= np.linspace(0, 1, n)[:, None]; y[-n * 2:] *= np.linspace(1, 0, n * 2)[:, None]
+    B = M.BAR; ask = {1: .86, 2: .66, 3: .66, 4: .66, 5: .70}; st = [.10] + [B * k + .06 for k in range(1, 6)] + [6 * B + .06, 7.17 * B]; V = spoken('park', st); V[0], V[-1] = spoken('park2', [st[0], st[-1]]); T = [(.05, B, 'you comment a ride\nsomething moves in')]
+    for k, a, b in ((1, 'roller coaster', 'that\u2019s a sea serpent'), (2, 'night light', 'the dragon\u2019s mostly asleep'), (3, 'carousel', 'she glows for free'), (4, 'swings', 'just mind the antlers'), (5, 'ferris wheel', 'he turns it by hand')): T += [(B * k, B * k + ask[k], '>' + a), (B * k + ask[k], B * (k + 1), '>' + a + '\n' + b)]
+    T += [(6 * B + .06, 6 * B + 1.32, 'nobody asked\nfor the whale'), (6 * B + 1.32, 7.15 * B, 'he just\nlikes it here'), (7.16 * B, 9 * B, 'the comments pick\nwhat moves in next\n>...')]; D = P['dur']; y = under('prologue', M.T0, D, V); n = int(.05 * SR); y[:n] *= np.linspace(0, 1, n)[:, None]; y[-n * 2:] *= np.linspace(1, 0, n * 2)[:, None]
     for k, t in enumerate(sorted(v for q, v in M.UP.items() if q in ('lighthouse', 'jelly', 'house', 'wheel', 'whale'))):        # it lands: a soft thump, then sparkles going up
         u = np.arange(int(.5 * SR)) / SR; put(y, (np.sin(math.tau * (58 * u + 6 * (1 - np.exp(-30 * u)))) * np.exp(-9 * u))[:, None] * np.ones((1, 2)), t, .4)
         for j in range(7): v = np.arange(int(.35 * SR)) / SR; f = 1318.5 * 2 ** ((0, 3, 7, 10, 12, 15, 19)[j] / 12); put(y, (np.sin(math.tau * f * v) * np.exp(-13 * v))[:, None] * np.array([[.6 + .4 * (j % 2), 1 - .4 * (j % 2)]]), t + .05 * j, .035)
@@ -112,12 +112,19 @@ def ear(P, M):
 def card(s, style):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); L = s.split('\n')
     if style == 'toy':
-        fs = []
+        fs = []; bub = [l[0] == '>' for l in L]; L = [l.lstrip('>') for l in L]                     # ">text" is a viewer's comment: a speech bubble, never with a name on it
         for l in L:                                                                              # each line fits by itself: the ask stays put when the answer comes in under it
             z = 104
             while F('BagelFatOne-Regular.ttf', z).getlength(l) > 900: z -= 2
             fs.append(F('BagelFatOne-Regular.ttf', z))
-        ys = [232 + 110 * k for k in range(len(L))]; sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, y), l, font=f, fill=255, anchor='mm', stroke_width=12) for y, l, f in zip(ys, L, fs)]; im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im); [d.text((W / 2, y), l, font=f, fill=(255, 246, 226, 255), anchor='mm') for y, l, f in zip(ys, L, fs)]
+        ys = [196 if bub[0] else 232]; [ys.append(ys[-1] + (142 if p else 134 if q else 110)) for p, q in zip(bub, bub[1:])]; sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, y), l, font=f, fill=255, anchor='mm', stroke_width=12) for y, l, f, q in zip(ys, L, fs, bub) if not q]
+        for y, l, f, q in zip(ys, L, fs, bub):
+            if q: w = f.getlength(l) / 2 + 52; e.rounded_rectangle([W / 2 - w, y - 62, W / 2 + w, y + 78], 62, fill=255)
+        im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im)
+        for y, l, f, q in zip(ys, L, fs, bub):
+            if q: w = f.getlength(l) / 2 + 52; d.polygon([(W / 2 - w + 34, y + 30), (W / 2 - w + 110, y + 60), (W / 2 - w - 6, y + 96)], fill=(255, 255, 255, 255)); d.rounded_rectangle([W / 2 - w, y - 68, W / 2 + w, y + 68], 62, fill=(255, 255, 255, 255))
+            if l == '...': [d.ellipse([W / 2 + 46 * k - 14, y - 14, W / 2 + 46 * k + 14, y + 14], fill=(120, 96, 150, 255)) for k in (-1, 0, 1)]
+            else: d.text((W / 2, y), l, font=f, fill=(52, 26, 84, 255) if q else (255, 246, 226, 255), anchor='mm')
     elif style == 'sign':                                                                       # a station sign: black enamel, a white line, white letters
         f = F('Inter-Bold.otf', 70); w = f.getlength(s); x0, y0, x1, y1 = W / 2 - w / 2 - 44, 1290, W / 2 + w / 2 + 44, 1424; d.rounded_rectangle([x0 + 5, y0 + 8, x1 + 5, y1 + 8], 10, fill=(0, 0, 0, 90)); d.rounded_rectangle([x0, y0, x1, y1], 10, fill=(18, 19, 22, 250)); d.rectangle([x0, y0 + 16, x1, y0 + 20], fill=(255, 255, 255, 255)); d.text((W / 2, (y0 + y1) / 2 + 9), s, font=f, fill=(255, 255, 255, 255), anchor='mm')
     else:
