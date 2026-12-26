@@ -1,30 +1,46 @@
 [
  {
-  "name": "2a",
-  "text": "[relieved, brightening] So let's light the torch, and see what's REALLY happening. [easy, showing a friend] Your voice spreads out in every direction, hits the rock, and bounces back. If there's one big wall far away, you get one copy... a moment later. That's an echo."
+  "name": "4a",
+  "text": "[wide-eyed] Now let's go somewhere with a LOT more walls. [hushed, awed] This is Hagia Sophia... in Istanbul."
  },
  {
-  "name": "2b",
-  "text": "[intrigued] But with walls ALL around you, you get thousands of copies, so close together that your brain can't count them. All it hears is one long fade... [satisfied] and THAT'S reverb."
+  "name": "4b",
+  "text": "[reverent] It opened in the year five thirty-seven, and a sound in here takes about ELEVEN seconds to die away. In a modern concert hall, it's usually less than two."
  },
  {
-  "name": "2c",
-  "text": "[low, like a secret] And that's useful in the dark. Listen to the same clap, in two different tunnels."
+  "name": "4c",
+  "text": "[loud, speaking across a huge hall] I can say about thirty words in eleven seconds, so right now you're hearing this word on top of the last thirty, [giving up, laughing] which makes this a TERRIBLE place for a speech."
  },
  {
-  "name": "2d",
-  "text": "[pleased] You can hear which one opens up into something BIG. [fascinated] One researcher, Yegor Reznikoff, thinks that's how people found their way through caves, and that they painted where it rang the most. [wry, holding back a laugh] When another team measured five caves in Spain, they called that second idea \"statistically weak but tenable,\" which is a scientist's way of saying... maybe."
+  "name": "4d",
+  "text": "[softly, enchanted] But listen to what happens when you SING. Fast notes turn to mud. Slow notes... hang around long enough to overlap, so a single voice starts making chords with itself."
  },
  {
-  "name": "3a",
-  "text": "[impressed] Over two thousand years ago, Aristotle gets surprisingly close. He says an echo is AIR bouncing back at you, like a ball off a wall. [working it out] And if you time how long the ball takes to come back... you can work out how far away the wall is."
+  "name": "4e",
+  "text": "[storytelling] A team at Stanford thinks that's why the chant sung in here was so slow, and they wanted to HEAR it. [deflated] But in 2010 the building was a museum, and singing wasn't allowed. [sly] They could only record something that WASN'T music, so they had a guard... pop a balloon."
  },
  {
-  "name": "3b",
-  "text": "[clear, steady] Distance equals speed, times time, divided by two, because the sound goes there AND back. And sound moves at about eleven hundred feet per second. [eager, daring you] So let's try one, and listen for the gap."
+  "name": "4f",
+  "text": "[amazed] And a few years later, a choir on a stage in California sang INSIDE Hagia Sophia, because somehow, the whole building was in that pop. [teasing] To see how, we need a few more pieces."
  },
  {
-  "name": "3c",
-  "text": "[casual] That was half a second, which puts the wall about two hundred and eighty feet away. [it clicks] So an echo... is really a RULER. [amused, admiring] Isaac Newton even used it the other way around. He knew his wall was two hundred and eight feet away, so he timed the echo with two small pendulums, to check his number for the speed of sound."
+  "name": "5a",
+  "text": "[gossiping] The first piece comes from a really BAD lecture hall. It's 1895, it's brand new, and when it's empty a loud sound hangs around for more than five seconds. So Harvard hands the problem to a young physics professor, named Wallace Sabine."
+ },
+ {
+  "name": "5b",
+  "text": "[quiet, late at night] All he has is an organ pipe, a timer, and his own ears, so he works after midnight, and stops whenever a streetcar comes within two blocks. [mischievous] Then he borrows the seat cushions, from a theater on campus."
+ },
+ {
+  "name": "5c",
+  "text": "[counting it off] With no cushions, the sound lasts five point six seconds. With one on every seat, it drops to two, [thrilled] and with even MORE, it's one point one."
+ },
+ {
+  "name": "5d",
+  "text": "[confident] And it all fits in ONE equation. T is how long the reverb lasts, V is the size of the room, and A is how much soft stuff is in it."
+ },
+ {
+  "name": "5e",
+  "text": "[explaining, lively] So if you double the room, the reverb lasts twice as long, and if you double the soft stuff, it lasts half as long. [impressed] That means you can work out how a room will sound BEFORE you build it. [comic timing, dry] The catch is that people are soft too. Sabine had to throw out more than three THOUSAND measurements... because he hadn't written down what he was wearing."
  }
 ]
