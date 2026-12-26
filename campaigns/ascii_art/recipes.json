@@ -8652,6 +8652,42 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_ascii_1631.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "ascii",
+   "seed": 1631,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "galaxy",
+    "ramp": "classic",
+    "palette": "reef",
+    "layout": "clean",
+    "sparks": "1.0",
+    "credit": "both",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -8946,21 +8982,23 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": 2,
    "ascii": 5,
-   "cover_ascii": 30
+   "cover_ascii": null
   },
   "subjects": {
    "sides": 2,
    "ascii": 5,
-   "cover_ascii": 30
+   "cover_ascii": null
   },
   "extra": [
    "ascii",
    "cover_ascii"
   ],
-  "winners": []
+  "winners": [
+   "cover_ascii"
+  ]
  }
 }
