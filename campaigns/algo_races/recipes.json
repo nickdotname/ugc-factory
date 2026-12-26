@@ -6235,6 +6235,52 @@
    },
    "lyrics_proven": true,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01_plow_536159.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "plow",
+   "seed": 536159,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.58,
+    "land": 14.27,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "left",
+    "steps": 458,
+    "at_the_line": {
+     "nearest": 0.994,
+     "rows": 1.0,
+     "greedy": 0.997,
+     "spiral": 0.782
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "square",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -6724,12 +6770,13 @@
     "neon"
    ],
    "winner": [
-    "edges",
-    "greedy"
+    "greedy",
+    "rows"
    ],
    "lineup": [
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
     "greedy+nearest+rows+spiral"
    ]
   }
