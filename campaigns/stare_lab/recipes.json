@@ -181,6 +181,22 @@
    "audio": [
     "instrumental"
    ]
+  },
+  "stillswim": {
+   "palette": [
+    "dusk",
+    "lagoon",
+    "reef"
+   ],
+   "shoal": [
+    "chase",
+    "lanes",
+    "meet",
+    "one",
+    "pair",
+    "ring",
+    "ten"
+   ]
   }
  },
  "nightly": [
@@ -4504,6 +4520,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s06_stillswim_536185.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "stillswim",
+   "seed": 536185,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "t0": 108.16,
+    "land": 11.9,
+    "hz": 2.5,
+    "rim": 7,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "dusk",
+    "shoal": "one",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
@@ -4757,6 +4808,22 @@
    ],
    "audio": [
     "instrumental"
+   ]
+  },
+  "stillswim": {
+   "palette": [
+    "dusk",
+    "lagoon",
+    "reef"
+   ],
+   "shoal": [
+    "chase",
+    "lanes",
+    "meet",
+    "one",
+    "pair",
+    "ring",
+    "ten"
    ]
   }
  },
