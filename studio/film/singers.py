@@ -71,11 +71,11 @@ def stump(W, b, m):
 
 
 def hive(W, b, m):
-    M = lambda c: W.mat(c, 'matte'); [W.ring(r, .15, M(['#f6b93a', '#ffce5c'][j % 2]), (0, 0, .15 + .21 * j), parent=b, n=26, k=10) for j, r in enumerate((.36, .42, .40, .30, .17))]; W.cyl(.36, 1.0, M('#e8a62e'), parent=b, n=18); W.ball(.10, M('#ffce5c'), (0, 0, 1.16), sub=2, parent=b)
+    M = lambda c: W.mat(c, 'matte'); [W.ring(r, .125, M(['#ffd24e', '#d98a2a'][j % 2]), (0, 0, .13 + .23 * j), parent=b, n=26, k=10) for j, r in enumerate((.38, .43, .40, .32, .20, .07))]; W.cyl(.36, 1.0, M('#b86a20'), parent=b, n=18)
     for k in range(4):
-        g = W.group(parent=b); W.ball(.085, M('#ffe04a'), (0, 0, 0), (1.4, 1, 1), sub=2, parent=g); W.ball(.088, M('#2a2036'), (.02, 0, 0), (.35, 1, 1), sub=2, parent=g); [W.ball(.07, M('#eef6ff'), (0, s * .07, .08), (.7, 1, .3), sub=1, parent=g) for s in (-1, 1)]
+        g = W.group(parent=b); W.ball(.12, M('#ffe04a'), (0, 0, 0), (1.4, 1, 1), sub=2, parent=g); W.ball(.124, M('#2a2036'), (.02, 0, 0), (.35, 1, 1), sub=2, parent=g); [W.ball(.10, M('#eef6ff'), (0, s * .10, .11), (.7, 1, .3), sub=1, parent=g) for s in (-1, 1)]
         W.move(g, lambda t, k=k: dict(dx=.78 * math.cos(t * 2.6 + k * 1.6), dy=.55 * math.sin(t * 2.6 + k * 1.6), dz=1.0 + .3 * math.sin(t * 3 + k * 2), rz=t * 2.6 + k * 1.6 + PI / 2))
-    eyes(W, b, .92, .115, -.44, .19); m((0, -.56, .46), .15); return 1.7
+    eyes(W, b, .84, .115, -.50, .19); m((0, -.58, .42), .14); return 1.75
 
 
 def balloon(W, b, m):
@@ -88,8 +88,8 @@ def balloon(W, b, m):
 
 def bell(W, b, m):
     """Silver: it swings on its word."""
-    s = W.mat('#dfe4f6', 'matte', glow=.12); M = lambda c: W.mat(c, 'matte'); [W.box((.09, .12, 1.62), M('#8a5a3a'), (x, .12, .81), bev=.02, parent=b) for x in (-.60, .60)]; W.box((1.36, .14, .13), M('#a8744a'), (0, .12, 1.62), bev=.02, parent=b); g = W.group((0, .02, 1.50), parent=b)
-    W.lathe([(0, 0), (.17, -.04), (.27, -.24), (.32, -.62), (.45, -.94), (.50, -1.04), (.44, -1.06), (0, -.98)], s, parent=g, n=26); W.ring(.46, .035, W.mat('#a9b2d8', 'matte'), (0, 0, -.98), parent=g, n=28, k=6); W.ball(.12, W.mat('#a9b2d8', 'matte'), (0, 0, -1.12), sub=2, parent=g); eyes(W, g, -.42, .115, -.30, .17); m((0, -.40, -.74), .12, g)
+    s = W.mat('#dfe4f6', 'matte', glow=.12); M = lambda c: W.mat(c, 'matte'); [W.box((.09, .12, 1.62), M('#8a5a3a'), (x, .12, .81), bev=.02, parent=b) for x in (-.60, .60)]; W.box((1.36, .14, .13), M('#a8744a'), (0, .12, 1.62), bev=.02, parent=b); g = W.group((0, .06, 1.52), (-.50, 0, 0), parent=b)
+    W.lathe([(0, 0), (.13, -.03), (.21, -.16), (.25, -.48), (.33, -.74), (.52, -.96), (.54, -1.03), (.46, -1.03), (.30, -.80), (0, -.70)], s, parent=g, n=28); W.ring(.50, .055, W.mat('#8f9ad0', 'matte'), (0, 0, -.98), parent=g, n=28, k=8); W.ring(.255, .03, W.mat('#8f9ad0', 'matte'), (0, 0, -.44), parent=g, n=24, k=6); W.ball(.15, W.mat('#ffd75e', 'matte'), (0, -.02, -1.08), sub=3, parent=g); eyes(W, g, -.30, .10, -.25, .125); m((0, -.33, -.62), .10, g)
     W.move(g, lambda t: dict(ry=.34 * math.sin((t - m.at) * 9) * m.open(t))); return 2.05
 
 
@@ -138,7 +138,7 @@ def dragon(W, x, y):
     for k in range(n):
         u = k / (n - 1); a = -1.9 + u * 5.2; r = .62 - .04 * u; W.ball(.30 - .22 * u ** 1.4, c, (r * math.cos(a), r * .85 * math.sin(a), .26 - .12 * u), sub=3, parent=g)
         if 1 < k < 18: W.cone(.08, .20, l, (r * math.cos(a), r * .85 * math.sin(a), .48 - .22 * u), parent=g, n=4)
-    W.ball(.30, c, (.0, -.62, .34), (1.25, .95, .85), sub=3, parent=g); W.ball(.20, c, (-.30, -.68, .28), (1.1, .9, .75), sub=3, parent=g); [W.cone(.06, .24, l, (.14 + s * .10, -.52, .54), (.2, .4, 0), g, 6) for s in (-1, 1)]; eyes(W, g, .50, .10, -.82, .13, x=-.04, shut=True)
+    W.ball(.30, c, (.0, -.62, .34), (1.25, .95, .85), sub=3, parent=g); W.ball(.20, c, (-.30, -.68, .28), (1.1, .9, .75), sub=3, parent=g); [W.cone(.09, .34, W.mat('#fff0c8', 'matte'), (.12 + s * .16, -.46, .52), (-.3, .3 + s * .3, 0), g, 6) for s in (-1, 1)]; [W.ball(.035, M('#7a2a4a'), (-.42 + s * .06, -.80, .38), sub=1, parent=g) for s in (-1, 1)]; eyes(W, g, .50, .10, -.82, .13, x=-.04, shut=True)
     w = W.group((.42, -.05, .42), parent=g); W.flat([(0, 0), (.62, .34), (.50, .02), (.62, -.22), (.30, -.16)], .04, M('#ff9a8a'), (0, 0, .10), (0, -.35, .2), parent=w, bev=.005); W.move(w, lambda t: dict(ry=-.18 * math.sin(t * 1.6))); W.move(g, lambda t: dict(sq=1 + .05 * math.sin(t * 1.6)))
     for k in range(3): p = W.ring(.10, .035, M('#f4f2ff'), (x - .55, y - .70, .4), parent=None, n=14, k=6); W.move(p, lambda t, k=k: (lambda u: dict(dz=1.3 * u, dx=-.2 * u, scale=max(.01, .4 + 1.3 * u) * (1 - u ** 3)))((t * .4 + k / 3) % 1))
 

@@ -20,7 +20,7 @@ B = J['beats']; BAR = lambda k: B[4 * k]; WORDS = J['words']; HOLE = WORDS[-1][1
 GAP = .52; ROWS = (4.1, -1.7); X0, DX = -2.55, 1.16
 spot = lambda i: (X0 + DX * (i % 7), ROWS[i // 7] + (WORDS[i][2] - 59.6) * GAP * .5, 0)
 POND, ROCKS, FIRE = (-2.1, -7.3), (2.5, -7.0), (.4, 1.15)
-RIVER = lambda x: -4.72 + .42 * math.sin(x * .9 + .6); DUCKS = [.45 + .56 * k for k in range(5)]
+RIVER = lambda x: -4.72 + .42 * math.sin(x * .9 + .6); DUCKS = [.50 + .65 * k for k in range(5)]
 hits = lambda n: J[n]
 
 
@@ -47,7 +47,7 @@ def text(t): return next((r for a, b, r in TEXT if a <= t < b), [])
 def look(t):
     """(x, y on the ground, how tall the picture is)."""
     wx = lambda i: spot(i)[0]
-    K = [(0, (0, -.6, 21.0)), (BAR(1) - .35, (0, -.75, 20.2)), (BAR(1) + .25, (1.55, RIVER(1.6) + .30, 7.2)), (BAR(2) - .25, (1.40, RIVER(1.6) + .30, 6.9)), (BAR(2) + .25, (POND[0] + .25, POND[1] + .35, 7.8)), (BAR(3) - .25, (POND[0] + .4, POND[1] + .35, 7.4)), (BAR(3) + .3, (ROCKS[0] - .3, ROCKS[1] + .45, 7.8)), (BAR(4) - .55, (ROCKS[0] - .3, ROCKS[1] + .45, 7.5)),
+    K = [(0, (0, -.6, 21.0)), (BAR(1) - .35, (0, -.75, 20.2)), (BAR(1) + .25, (1.75, RIVER(1.6) - .35, 6.8)), (BAR(2) - .25, (1.65, RIVER(1.6) - .35, 6.5)), (BAR(2) + .25, (POND[0] + .25, POND[1] + .35, 7.8)), (BAR(3) - .25, (POND[0] + .4, POND[1] + .35, 7.4)), (BAR(3) + .3, (ROCKS[0] - .3, ROCKS[1] + .45, 7.8)), (BAR(4) - .55, (ROCKS[0] - .3, ROCKS[1] + .45, 7.5)),
          (WORDS[0][1] - .02, (wx(0) + .35, ROWS[0] + .15, 7.6)), (WORDS[6][1] + .1, (wx(6) - .25, ROWS[0] + .15, 7.6)), (WORDS[6][1] + .55, (wx(6) - .25, ROWS[0] + .15, 7.6)), (WORDS[7][1] - .05, (wx(7) + .35, ROWS[1] + .3, 7.6)), (WORDS[12][1], (wx(12) + .1, ROWS[1] + .15, 7.3)), (HOLE + .2, (wx(13) - .1, ROWS[1] + .05, 6.6)), (17.95, (wx(13) - .1, ROWS[1] + .05, 6.0)), (19.3, (0, -.6, 20.6)), (DUR + .1, (0, -.6, 21.2))]
     for (a, p), (b, q) in zip(K, K[1:]):
         if t <= b: u = (t - a) / (b - a); u = u if a >= WORDS[0][1] - .1 and b <= WORDS[6][1] + .2 or a >= WORDS[7][1] - .1 and b <= HOLE else smooth(u); return tuple(x + (y - x) * u for x, y in zip(p, q))
@@ -176,9 +176,8 @@ def town(W, S, o):
         """What is written over the picture: [(place in the town, text, look)]."""
         out = [((spot(i)[0], spot(i)[1], W.tall[i] + .30), WORDS[i][0], ('silver' if WORDS[i][0] == 'silver' else 'tag') if t < WORDS[i + 1][1] - .02 else 'old') for i in range(13) if WORDS[i][1] - .02 <= t < (WORDS[i + 1][1] + .9 if i != 6 else WORDS[6][1] + 1.0)]
         if HOLE - .05 <= t < 18.5: out.append(((*spot(13)[:2], 2.1), '...', 'hole'))
-        if t >= 19.1: out.append(((*spot(13)[:2], 2.2), '?', 'hole'))
-        for a, x, y, q in ((19.5, -2.0, 1.6, 'a whale?'), (20.2, 2.3, 1.5, 'my dog?')):
-            if t >= a: out.append(((x, y, 1.2), q, 'ask'))
+        for a, z, q in ((19.0, 19.95, 'a whale?'), (19.95, 20.9, 'my dog?'), (20.9, 99, 'a ghost?')):                # what people might ask for, over the empty cabin
+            if a <= t < z: out.append(((*spot(13)[:2], 2.0), q, 'ask'))
         return out
     S.tags = tags
     def cam(t): x, y, h = look(t); c = Vector((x, y, 0)); return c + Vector((0, -CE, SE)) * 60, c, -h

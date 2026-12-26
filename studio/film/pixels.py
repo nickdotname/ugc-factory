@@ -50,7 +50,7 @@ def plate(a, x0, y0, x1, y1, fill, edge, glow=None):
 LOOK = dict(ask=((255, 252, 238), (20, 16, 40), None, (72, 44, 106)), tag=((214, 112, 38), (255, 224, 140), (255, 176, 72), (255, 250, 232)), silver=((120, 132, 176), (236, 240, 255), (190, 204, 244), (255, 255, 255)), old=((150, 82, 44), (226, 168, 96), None, (255, 236, 200)), hole=((255, 252, 238), (20, 16, 40), None, (72, 44, 106)))
 def tag(a, x, y, s, look, k=2):
     """A name plate whose bottom middle is at (x, y)."""
-    f, e, g, t = LOOK[look]; m = letters(s, k); h, w = m.shape; p = 3 * k // 2 + 1; x0, y0 = int(round(x - w / 2 - p)), int(round(y - h - 2 * p)); plate(a, x0, y0, x0 + w + 2 * p, y0 + h + 2 * p, f, e, g)
+    f, e, g, t = LOOK[look]; m = letters(s, k); h, w = m.shape; p = 3 * k // 2 + 1; x0, y0 = int(round(x - w / 2 - p)), int(round(y - h - 2 * p)); x0 = min(x0, a.shape[1] - 8 - w - 2 * p) if look == 'ask' else x0; plate(a, x0, y0, x0 + w + 2 * p, y0 + h + 2 * p, f, e, g)
     if look in ('hole', 'ask'): [a.__setitem__((slice(y0 + h + 2 * p - 1 + j, y0 + h + 2 * p + j), slice(int(x) - 3 + j, int(x) + 4 - j)), f if j else f) for j in range(4)]
     if look == 'tag' and k > 1: stamp(a, m, x0 + p + 1, y0 + p + 1, (132, 58, 26))
     stamp(a, m, x0 + p, y0 + p, t)
