@@ -11040,6 +11040,104 @@
    },
    "lyrics_proven": false,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01-s02_mind_212142.mp4",
+   "song": "silver-and-gold",
+   "section": "s01-s02",
+   "style": "mind",
+   "seed": 212142,
+   "window": [
+    28.0,
+    75.35
+   ],
+   "plan": {
+    "t0": 28.0,
+    "t1": 112.162,
+    "topic": "mescaline",
+    "kind": "drug",
+    "sources": [
+     "AIRFA AMENDMENTS 1994",
+     "BLAKE \u00b7 MARRIAGE OF HEAVEN AND HELL",
+     "BRESSLOFF 2001 \u00b7 PHIL TRANS R SOC B",
+     "EL-SEEDI 2005 \u00b7 J ETHNOPHARMACOL",
+     "HEFFTER 1897",
+     "HUXLEY 1954",
+     "HUXLEY 1954 \u00b7 THE DOORS OF PERCEPTION",
+     "JOHNSON 2008 \u00b7 J PSYCHOPHARMACOL",
+     "KL\u00dcVER 1928 \u00b7 MESCAL",
+     "NICHOLS 2016 \u00b7 PHARMACOL REV",
+     "SET AND SETTING \u00b7 JOHNSON 2008",
+     "UN CONVENTION 1971"
+    ]
+   },
+   "knobs": {
+    "kind": "drug",
+    "topic": "mescaline",
+    "pace": "snap",
+    "voice": "on",
+    "look": "stick",
+    "reader": "free",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.56,
+    "drums": 0.55,
+    "bass": 0.67,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01-s04_mind_713661.mp4",
+   "song": "full-ride",
+   "section": "s01-s04",
+   "style": "mind",
+   "seed": 713661,
+   "window": [
+    7.58,
+    95.63
+   ],
+   "plan": {
+    "t0": 7.58,
+    "t1": 79.161,
+    "topic": "sunsneeze",
+    "kind": "mystery",
+    "sources": [
+     "ARISTOTELIAN PROBLEMS",
+     "BACON \u00b7 SYLVA SYLVARUM",
+     "BREITENBACH 1993 \u00b7 MIL MED",
+     "COLLIE 1978",
+     "ERIKSSON 2010 \u00b7 PLOS GENETICS",
+     "LANGER 2010 \u00b7 PLOS ONE",
+     "SONGU & CINGI 2009"
+    ]
+   },
+   "knobs": {
+    "kind": "mystery",
+    "topic": "sunsneeze",
+    "pace": "snap",
+    "voice": "off",
+    "look": "stick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.7,
+    "bass": 0.68,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
