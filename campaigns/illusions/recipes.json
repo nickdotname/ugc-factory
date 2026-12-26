@@ -9438,6 +9438,73 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s04_lift_995806.mp4",
+   "song": "recess-rewind",
+   "section": "s04",
+   "style": "lift",
+   "seed": 995806,
+   "window": [
+    53.01,
+    70.16
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "stone",
+    "floor": "grid",
+    "way": "left",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.66,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_lift_288957.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "lift",
+   "seed": 288957,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "mint",
+    "floor": "grid",
+    "way": "right",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
