@@ -25,6 +25,7 @@ ASKED |= {'songcity', 'held'}      # 2026-12-22: the clock runs from frame 0
 ASKED |= {'medium'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'afterglow'}      # 2026-12-24: the instruction and the count on frame 0, the switch to wait for
 ASKED |= {'shadowplay', 'mirrorshape'}      # 2026-12-24: the question or the two shapes on frame 0, the song's drop to wait for
+ASKED |= {'finespin', 'stillswim'}      # 2026-12-26: a line on frame 0 and bar lines to wait for
 ASKED |= {'freeze'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'burst'}      # 2026-12-23: moving on frame 0, one line, the song's drop to wait for
 ASKED |= {'insides'}      # 2026-12-22: the machine is running on frame 0

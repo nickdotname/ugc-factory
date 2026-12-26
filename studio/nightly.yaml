@@ -893,7 +893,7 @@ targets:
     # `retire` here and give it a weight in studio/cover_video.py PIECES in the two weeks before the month begins, and put it back after.
     # narcissus is on for December (Dylan 2026-12-22: "They're good to be posted"); on 12-31 it goes back in and snowdrop comes out.
     # 2026-12-23: fourteen new scenes live (Dylan saw the sheet: "the other videos etc are perfect").
-    retire: {scene: [record, earthrise, dragon, nighttrain, snowdrop, violet, daffodil]}
+    retire: {scene: [countdown, record, earthrise, dragon, nighttrain, snowdrop, violet, daffodil]}
     per_night: 5               # 2026-12-20 Muse builder: ascii's last slot (209 vs 366 median since 12-10). 9 from 2026-12-18 experiments: winning wider (398 vs ascii 213, 1.87x, n=21), +1; trial_share stays 0.25. 7 from 2026-12-17 experiments: winning (277 median vs ascii 210, 1.32x, n=17), +1; trial_share stays 0.25. 6 from 2026-12-15: 4 + the trial lane's 2. 4 from the 2026-12-14 audit (3 until 12-14, 2 until 2026-12-09)
     join: 16
   - campaign: earth_data    # the real planet on the beat: satellites, airliners, earthquakes (studio/earthdata.py fetches them daily)
@@ -989,7 +989,9 @@ targets:
     # layout wide (2026-12-21): the picture at the phone's full width with the program under it, instead of a small square on black.
     # Waits for Dylan's yes: take `layout` out of this line to turn it on.
     # 2026-12-23: sixteen new programs live (studio/tinycode_fresh.py; Dylan saw the sheet: "the other videos etc are perfect").
-    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph], layout: [wide]}
+    # 2026-12-26 (docs/brain/reviews/2026-12-26-slowing-pages.md): knot, rose, sunflower, heart and symbols passed 450 views on 3 of 15 since
+    # 12-14, every other program on 49 of 58. One thin line on black: what the retired ones above were too.
+    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph, knot, rose, sunflower, heart, symbols], layout: [wide]}
     # Three of the five a night are the winners (no program twice in a night: mix_for keeps a group's pick off tonight's
     # and, where it can, the window's programs); the other two are the learner's (attractor, rose, knot, sunflower...).
     # 2026-12-14: six new programs of the two kinds that win (dense: julia, voronoi, kaleido, flow; a process that ends:
@@ -1029,7 +1031,7 @@ targets:
     # 2026-12-22 (docs/brain/reviews/2026-12-22-format-grades.md): the paintings that only breathe go (125 at the median, 9 posts since 12-08,
     # 74% skipped); the same eight are live as sorted_, where the painting puts itself back together. Same page, same two a night.
     retire: {scene: [starry_night, great_wave, wheat_cypresses, scream, fuji_red, irises, water_lilies, water_pitcher, blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil,
-                     stormsea, waterfall, nightmarket, whale, escalator, snowglobe, campfire, merrygoround, planewindow, balloons, volcano, coaster, tornado, bowling]}   # the second line: terminal's own (2026-12-23), never here
+                     stormsea, waterfall, nightmarket, whale, escalator, snowglobe, campfire, merrygoround, planewindow, balloons, volcano, coaster, tornado, bowling, countdown]}   # the second line: terminal's own (2026-12-23), never here
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
     per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
@@ -1204,6 +1206,14 @@ targets:
   - campaign: illusions     # studio/freeze_video.py (2026-12-23): hundreds of balls that never stop changing colour and seem to stop when they turn; on the drop the camera turns with them
     style: freeze
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
+  - campaign: illusions     # studio/finespin_video.py (2026-12-26): something you know at once made of 50,000 fine white points, turning; which way is up to you
+    style: finespin
+    retire: {thing: [duck, goblet]}      # not heads: Dylan has not seen them
+    paused: false            # live 2026-12-26: Dylan saw the sample ("These are all fire!!", "Yes, all of it")
     trial: true
     experiment: true
     per_night: 1
@@ -1562,6 +1572,13 @@ targets:
     songs: {prologue: 3, epilogue_dismissal: 3}
     per_night: 1               # 2026-12-24: one slot to `afterglow`. Was 2:               # 2026-12-21 Muse builder: since 12-15 the colour stare did 1,462-1,642 on 5 of 8 posts (median ~1,464) against hue's 149-243 on 6 of its last 7 (median 162): a hue slot comes here. Was 1: at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
     join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
+  - campaign: stare_lab        # studio/stillswim_video.py (2026-12-26): fish that seem to swim for ever, and not one outline moves (the perpetual motion illusion)
+    style: stillswim
+    paused: false            # live 2026-12-26: Dylan saw the sample ("These are all fire!!", "Yes, all of it")
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 26
   - campaign: stare_lab        # studio/afterglow_video.py (2026-12-24): the 3D successor of stare's colour kind: a frozen place in the wrong colours, on the drop it moves in black and white and you see it in colour
     style: afterglow
     paused: false              # live 2026-12-24: Dylan saw the sample ("These are both good"); a stare slot

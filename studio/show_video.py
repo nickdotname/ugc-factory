@@ -12,6 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import pagetake as PT, voice as VO
 from show import episodes as EP
+if '--book' in sys.argv:          # another set of stories told with the same kit: studio/<book>/episodes.py
+    import importlib; EP = importlib.import_module(sys.argv[sys.argv.index('--book') + 1] + '.episodes')
 from receipt_video import sung_words
 import sync_check as SC
 
@@ -23,7 +25,7 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow', 'boat'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow', 'boat', 'broom'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
@@ -191,7 +193,7 @@ def main():
     import segno
     qr = [''.join('1' if c else '0' for c in r) for r in segno.make('https://closequarters.vip', error='m', micro=False).matrix]
     sp = dict(beats=beats, shots=shots, sung=sung, sungEnd=send, hit=hit or 0, dur=dur, title=song['title'], seed=7, qr=qr, credit='\u266a %s / close quarters' % song['title'].lower(),
-              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE[day], voteT=[votes.get('ask', votes.get('A')), votes.get('B', 1e9), votes['how']]), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
+              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE.get(day), voteT=[votes.get('ask', votes.get('A')), votes.get('B', 1e9), votes['how']] if 'how' in votes else None, **getattr(EP, 'SHOW', {}).get(day, {})), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
     vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json'); sp['out'] = vid; json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     print('show: day %d, %.1f s, the band at %.1f-%.1f' % (day, dur, hit or 0, send), flush=True)
     if '--frames' in sys.argv:

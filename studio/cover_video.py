@@ -48,6 +48,7 @@ PIECES = {
     # ---- 2026-12-23: fourteen new places and events (scenery.py). Live since 2026-12-23. @ascii.terminal.dreams only.
     'stormsea': ('stormsea', False, 8), 'waterfall': ('waterfall', False, 8), 'nightmarket': ('nightmarket', False, 8), 'whale': ('whale', False, 8), 'escalator': ('escalator', False, 8),
     'snowglobe': ('snowglobe', False, 8), 'campfire': ('campfire', False, 8), 'merrygoround': ('merrygoround', False, 8), 'planewindow': ('planewindow', False, 8), 'balloons': ('balloons', False, 8),
+    'countdown': ('countdown', False, 0),      # 2026-12-26: New Year's Eve, 5 4 3 2 1 and the year in fireworks; by name only, Dec 30 to Jan 1
     'volcano': ('volcano', False, 8), 'coaster': ('coaster', False, 8), 'tornado': ('tornado', False, 8), 'bowling': ('bowling', False, 8),
     # ----
     # 2026-12-13: a cozy scene (after @terrydjo.arts / @shanef3d) — a night-train window, a winter town sliding past, the warm car below
