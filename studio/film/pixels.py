@@ -56,10 +56,30 @@ def tag(a, x, y, s, look, k=2):
     stamp(a, m, x0 + p, y0 + p, t)
 
 
+WHO = [(232, 90, 110), (70, 150, 220), (240, 160, 60), (90, 180, 110), (170, 110, 210), (60, 170, 180)]
+def comment(a, x, y, s, k=2):
+    """Somebody's comment, the way the app shows one: a round picture of nobody, the words, a small heart. Its bottom middle is at (x, y)."""
+    H, W = a.shape[:2]; m = letters(s, k); h, w = m.shape; d = h + 2; p = 2 * k + 1; tw = p + d + 2 * k + w + (0 if k == 1 else 2 * k + 9) + p; hh = h + 2 * p; x0 = int(round(min(max(4, x - tw / 2), W - 4 - tw))); y0 = int(round(y - hh - 3)); plate(a, x0, y0, x0 + tw, y0 + hh, (255, 252, 238), INK)
+    for j in range(4): xx = int(min(max(x, x0 + 8), x0 + tw - 9)); yy = y0 + hh - 1 + j; 0 <= yy < H and a.__setitem__((yy, slice(max(0, xx - 3 + j), max(0, xx + 4 - j))), (255, 252, 238))
+    c = WHO[sum(map(ord, s)) % len(WHO)]; yy, xx = np.mgrid[0:d, 0:d]; r = (d - 1) / 2; disc = np.hypot(yy - r, xx - r) <= r + .3; stamp(a, disc, x0 + p, y0 + p - 1, c); stamp(a, disc & ((np.hypot(yy - r * .72, xx - r) <= r * .38) | (np.hypot((yy - d) * 1.1, xx - r) <= r * .75)), x0 + p, y0 + p - 1, (255, 244, 224)); stamp(a, m, x0 + p + d + 2 * k, y0 + p, (60, 38, 92))
+    if k > 1: q = np.array([[ch == '#' for ch in r_] for r_ in ('.##.##.', '#######', '#######', '.#####.', '..###..', '...#...')]); stamp(a, q, x0 + tw - p - 7, y0 + p + (h - 6) // 2, (232, 70, 96))
+    return hh + 3
+
+
+def cover(a, k, t, dry=()):
+    """Snow: the greens go white from the top of the hills down, in dots, and flakes fall."""
+    H, W = a.shape[:2]; r = np.random.default_rng(5); n = r.random((H // 5 + 2, W // 5 + 2)); n = np.kron(n, np.ones((5, 5)))[:H, :W]; n = (n + np.roll(n, 2, 0) + np.roll(n, 3, 1)) / 3 * .8 + .2 * r.random((H, W)); g = (a[..., 1] > a[..., 0] + 12) & (a[..., 1] > a[..., 2] + 6); v = a.mean(-1); yy, xx = np.mgrid[0:H, 0:W]
+    for x_, y_, r_ in dry: g &= np.hypot(xx - x_, yy - y_) > r_
+    on = g & (n < k * .80 + .05 * (k > 0)); a[on] = np.where((v[on] > 105)[:, None], (255, 252, 246), np.where((v[on] > 68)[:, None], (208, 214, 236), (148, 152, 190)))
+    f = r.random((230, 4)); x = (f[:, 0] * W + 9 * np.sin(t * 1.6 + f[:, 2] * 9)) % W; y = (f[:, 1] * H + t * (46 + 40 * f[:, 3])) % H; z = 1 + (f[:, 3] > .55).astype(int)
+    for i in range(int(230 * min(1, k * 2))): a[int(y[i]):int(y[i]) + z[i], int(x[i]):int(x[i]) + z[i]] = (255, 255, 255)
+
+
 def words(a, rows, y=52, k=2):
     """The caption: rows of (text, bubble?), the first at y."""
     W = a.shape[1]
-    for s, bub in rows:
+    for s, bub, *lit in rows:
+        if bub: y += comment(a, W / 2, y + 7 * k + 11, s, k) + 6; continue
         kk = k
         while letters(s, kk).shape[1] > W - 26 and kk > 1: kk -= 1
         m = letters(s, kk); h, w = m.shape; x = (W - w) // 2
@@ -72,9 +92,11 @@ def words(a, rows, y=52, k=2):
             for i in range(-1, 2):
                 for j in range(-1, 2): q = np.zeros_like(o); q[kk + i * kk if kk + i * kk >= 0 else 0:][:h, kk + j * kk:][:, :w] |= m; o |= q
             stamp(a, o, x - kk, y - kk, INK); stamp(a, o, x - kk, y - kk + 1, INK); stamp(a, m, x, y, (255, 240, 176)); y += h + 6
+            if lit:
+                q = m.copy(); q[:, :len(' '.join(s.split()[:lit[0]])) * 6 * kk] = False; stamp(a, q, x, y - h - 6, (150, 158, 196))
     return a
 
 
-def picture(rgb, z, px, tags=(), rows=()):
+def picture(rgb, z, px, tags=(), rows=(), snow=0, t=0, dry=()):
     """rgb and distance of one drawn frame -> its pixels. tags: (x, y, text, look, size)."""
-    a = flatten(line(np.asarray(rgb, np.float32), z, px)); [tag(a, *q) for q in tags]; words(a, rows); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    a = flatten(line(np.asarray(rgb, np.float32), z, px)); snow and cover(a, snow, t, dry); [comment(a, q[0], q[1], q[2], q[4]) if q[3] in ('comment', 'was') else tag(a, *q) for q in tags]; words(a, rows); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))

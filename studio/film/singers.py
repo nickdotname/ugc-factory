@@ -132,16 +132,16 @@ def ducks(W, xs, f, at, arrive, B):
         W.move(b, lambda t, k=k: (lambda u: dict(dz=.24 * math.sin(math.pi * u) if u < 1 else 0, rz=.10 * math.sin(t * 2 + k)))(min(1, max([0] + [q for q in [t - a - .09 * k for a in B] if q >= 0][-1:]) / .30)))
 
 
-def dragon(W, x, y):
+def dragon(W, x, y, come, at=0):
     """Curled up asleep in the grass, a smoke ring now and then."""
-    M = lambda c: W.mat(c, 'matte'); g = W.group((x, y, 0)); c, l = M('#d8587a'), M('#ffd0a8'); n = 22
+    M = lambda c: W.mat(c, 'matte'); g = W.group((x, y, 0)); come(g); c, l = M('#d8587a'), M('#ffd0a8'); n = 22
     for k in range(n):
         u = k / (n - 1); a = -1.9 + u * 5.2; r = .62 - .04 * u; W.ball(.30 - .22 * u ** 1.4, c, (r * math.cos(a), r * .85 * math.sin(a), .26 - .12 * u), sub=3, parent=g)
         if 1 < k < 18: W.cone(.08, .20, l, (r * math.cos(a), r * .85 * math.sin(a), .48 - .22 * u), parent=g, n=4)
     W.ball(.30, c, (.0, -.62, .34), (1.25, .95, .85), sub=3, parent=g); W.ball(.20, c, (-.30, -.68, .28), (1.1, .9, .75), sub=3, parent=g); [W.cone(.09, .34, W.mat('#fff0c8', 'matte'), (.12 + s * .16, -.46, .52), (-.3, .3 + s * .3, 0), g, 6) for s in (-1, 1)]; [W.ball(.035, M('#7a2a4a'), (-.42 + s * .06, -.80, .38), sub=1, parent=g) for s in (-1, 1)]; eyes(W, g, .50, .10, -.82, .13, x=-.04, shut=True)
     w = W.group((.42, -.05, .42), parent=g); W.flat([(0, 0), (.62, .34), (.50, .02), (.62, -.22), (.30, -.16)], .04, M('#ff9a8a'), (0, 0, .10), (0, -.35, .2), parent=w, bev=.005); W.move(w, lambda t: dict(ry=-.18 * math.sin(t * 1.6))); W.move(g, lambda t: dict(sq=1 + .05 * math.sin(t * 1.6)))
-    for k in range(3): p = W.ring(.10, .035, M('#f4f2ff'), (x - .55, y - .70, .4), parent=None, n=14, k=6); W.move(p, lambda t, k=k: (lambda u: dict(dz=1.3 * u, dx=-.2 * u, scale=max(.01, .4 + 1.3 * u) * (1 - u ** 3)))((t * .4 + k / 3) % 1))
+    for k in range(3): p = W.ring(.10, .035, M('#f4f2ff'), (x - .55, y - .70, .4), parent=None, n=14, k=6); W.move(p, lambda t, k=k: (lambda u: dict(dz=1.3 * u, dx=-.2 * u, scale=max(.01, .4 + 1.3 * u) * (1 - u ** 3), hide=t < at + .3))((t * .4 + k / 3) % 1))
 
 
-def sheep(W, x, y, k):
-    M = lambda c: W.mat(c, 'matte'); g = W.group((x, y, 0), (0, 0, .3 - .5 * (k % 2))); [W.ball(.17, M('#fffaf0'), (.17 * math.cos(a * 1.05), .11 * math.sin(a * 1.05), .30 + .05 * (a % 2)), sub=2, parent=g) for a in range(6)]; W.ball(.17, M('#fffaf0'), (0, 0, .42), sub=2, parent=g); W.ball(.13, M('#4a4060'), (-.02, -.22, .36), (1, .8, 1.1), sub=2, parent=g); eyes(W, g, .43, .045, -.30, .06, x=-.02); [W.cyl(.03, .18, M('#4a4060'), (a, c, 0), parent=g, n=5) for a in (-.12, .12) for c in (-.08, .08)]; W.hop(g, .14, 2, k)
+def sheep(W, x, y, k, come):
+    M = lambda c: W.mat(c, 'matte'); g = W.group((x, y, 0), (0, 0, .3 - .5 * (k % 2))); come(g); [W.ball(.17, M('#fffaf0'), (.17 * math.cos(a * 1.05), .11 * math.sin(a * 1.05), .30 + .05 * (a % 2)), sub=2, parent=g) for a in range(6)]; W.ball(.17, M('#fffaf0'), (0, 0, .42), sub=2, parent=g); W.ball(.13, M('#4a4060'), (-.02, -.22, .36), (1, .8, 1.1), sub=2, parent=g); eyes(W, g, .43, .045, -.30, .06, x=-.02); [W.cyl(.03, .18, M('#4a4060'), (a, c, 0), parent=g, n=5) for a in (-.12, .12) for c in (-.08, .08)]; W.hop(g, .14, 2, k)
