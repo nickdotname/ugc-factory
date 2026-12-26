@@ -3343,6 +3343,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_boss_53099.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "boss",
+   "seed": 53099,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "t0": 87.3335,
+    "t1": 105.8425,
+    "trial": true
+   },
+   "knobs": {
+    "boss": "clock",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "offers": {
@@ -3791,7 +3824,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "arcade3d": null,
    "boss": null,
@@ -3802,7 +3835,7 @@
    "familiar": 6,
    "brick": 3,
    "listen": 6,
-   "arcadetake": null
+   "arcadetake": 6
   },
   "subjects": {
    "arcade3d": 5,
@@ -3817,7 +3850,6 @@
    "arcadetake": 6
   },
   "extra": [
-   "arcade3d",
    "arcadetake",
    "boss",
    "brick",
