@@ -4091,6 +4091,84 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s03-s04_blox_565553.mp4",
+   "song": "prologue",
+   "section": "s03-s04",
+   "style": "blox",
+   "seed": 565553,
+   "window": [
+    69.4,
+    104.49
+   ],
+   "plan": {
+    "t0": 69.4,
+    "t1": 94.53,
+    "story": "sound",
+    "words": 78,
+    "reader": "eleven",
+    "narrator": "eleven",
+    "trial": true
+   },
+   "knobs": {
+    "story": "sound",
+    "voice": "on",
+    "reader": "eleven",
+    "light": "gold",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.64,
+    "bass": 0.66,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02-s03_blox_893128.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02-s03",
+   "style": "blox",
+   "seed": 893128,
+   "window": [
+    33.78,
+    77.49
+   ],
+   "plan": {
+    "t0": 33.78,
+    "t1": 65.46000000000001,
+    "story": "slow",
+    "words": 112,
+    "reader": "eleven",
+    "narrator": "eleven",
+    "trial": true
+   },
+   "knobs": {
+    "story": "slow",
+    "voice": "on",
+    "reader": "eleven",
+    "light": "gold",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.73,
+    "bass": 0.72,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
