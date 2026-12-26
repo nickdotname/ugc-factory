@@ -580,3 +580,7 @@ The connect worker's name in Cloudflare is not `cq-connect`; `scripts/cloudflare
 however strong the sun was. `studio/film/draw.py` now sets `visible_shadow = False` on anything whose material starts with `sky`
 (look in `material_slots`: the shop links materials to the object, `data.materials` is empty). Two 4D smooth voronois on every
 material for light on the sea floor cost 230 s a picture; two plain noises cost 24.
+
+## A film part that takes longer than 75 minutes is lost
+`film-samples.yml` stops a drawing after 75 minutes and the pictures of that part are gone (the phone film, part 3 of 8: 117 pictures at 37 s). Look at the seconds per picture in a stills job first and cut
+the film into parts of an hour at most, or ask for `span` jobs.

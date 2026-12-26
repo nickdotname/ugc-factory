@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-26 (04:15 UTC, Dylan: "Yes yes"): **magical land, episode one**, booked by hand on what.if.town as a trial reel for Sun 12-27, 21:09 ET. Voice by ElevenLabs. Dylan before that: "it needs to be clear that commenting is what controls it". A second, pixel version for the.loose.change (`studio/film/village.py`) is in pictures. [[styles]]
 - 2026-12-26 (Dylan sent five reels): new formats from references. `graph` (tiny.code.loops, "representing music with math") and `finger` (8bit.tests, back and forth on the song's beat, then the song) each approved and booked by hand for Sat 12-26, 20:37 and 20:48 ET; `studio/film/` holds three Blender films for what.if.town, nyc.daily.aesthetic and how.does.that, samples only. [[styles]]
 - 2026-12-25: **sharper uploads** (Dylan: "a little more pixely than others on our more intense videos"): the nightly renders were held to 6 Mbit/s (4 for flat styles) at CRF 23, then encoded again at CRF 21 veryfast in the post step, then by Instagram. Now CRF 17 with a 20M ceiling, and the post step copies the picture when nothing changes it.
 - 2026-12-25: taps read every 3 h instead of every 5 min, and token pickup no longer needs a KV list ([[traps]]).
