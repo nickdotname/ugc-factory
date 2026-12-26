@@ -3441,6 +3441,83 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_notes_her_133579.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "notes_her",
+   "seed": 133579,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "next week tho",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h199",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_notes_her_683111.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "notes_her",
+   "seed": 683111,
+   "window": [
+    168.55,
+    175.41
+   ],
+   "plan": {
+    "caption": "maybe thursday",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "h181",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -3540,7 +3617,6 @@
     "h185",
     "h186",
     "h187",
-    "h188",
     "h189",
     "h190",
     "h191",
@@ -3553,7 +3629,6 @@
     "h198",
     "h199",
     "h201",
-    "h202",
     "h203",
     "h204",
     "h205",
