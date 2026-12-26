@@ -3397,6 +3397,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_notes_him_338529.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "notes_him",
+   "seed": 338529,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "caption": "he was in the shower",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m248",
+    "kind": "friend",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_notes_him_847948.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "notes_him",
+   "seed": 847948,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "caption": "i got u",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "m255",
+    "kind": "song",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
@@ -3418,7 +3494,6 @@
     "m256",
     "m257",
     "m258",
-    "m259",
     "m260",
     "m261",
     "m262",
@@ -3438,7 +3513,6 @@
     "m276",
     "m277",
     "m278",
-    "m279",
     "m280"
    ],
    "kind": [
@@ -3669,7 +3743,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "notes_him": null,
    "punch_him": null,
