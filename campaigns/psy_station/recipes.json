@@ -10932,6 +10932,38 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "fixation",
+   "file": "fixation_s03_gags_746454.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "gags",
+   "seed": 746454,
+   "window": [
+    80.58,
+    92.4
+   ],
+   "plan": {
+    "t0": 80.58,
+    "t1": 92.4
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "bakery",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.84,
+    "bass": 0.74,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -11539,7 +11571,15 @@
   },
   "gags": {
    "verse": [
-    "woodblock"
+    "woodblock",
+    "bakery"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   }
  },
@@ -11735,6 +11775,15 @@
     "lake": 7.0,
     "cave": 1.0,
     "beach": 1.0
+   }
+  },
+  "gags": {
+   "opener": {
+    "none": 3.0,
+    "glass": 1.0,
+    "phone": 1.0,
+    "balloon": 1.0,
+    "dominoes": 0.0
    }
   }
  },
@@ -12275,7 +12324,14 @@
   },
   "gags": {
    "verse": [
-    "woodblock"
+    "bakery"
+   ],
+   "opener": [
+    "none",
+    "glass",
+    "phone",
+    "balloon",
+    "dominoes"
    ]
   }
  },
