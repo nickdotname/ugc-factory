@@ -1518,6 +1518,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_01.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_notes_date_932762.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "notes_date",
+   "seed": 932762,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "caption": "just a little",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "d219",
+    "kind": "friend",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s01_notes_date_26872.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "notes_date",
+   "seed": 26872,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "caption": "what did he mean",
+    "kind": "song"
+   },
+   "knobs": {
+    "line": "d223",
+    "kind": "song",
+    "look": "fuchsia",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink mid",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -1540,7 +1616,6 @@
     "d217",
     "d218",
     "d219",
-    "d220",
     "d221",
     "d222",
     "d223",
@@ -1553,7 +1628,6 @@
     "d230",
     "d231",
     "d232",
-    "d233",
     "d234",
     "d235",
     "d236",
@@ -1738,7 +1812,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "notes_date": null,
    "punch_date": null,
