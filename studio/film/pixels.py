@@ -47,11 +47,11 @@ def plate(a, x0, y0, x1, y1, fill, edge, glow=None):
     c = lambda q: (xx >= x0 + q) & (xx < x1 - q) & (yy >= y0 + q) & (yy < y1 - q); cut = lambda q: ~(((xx < x0 + q + 2) | (xx >= x1 - q - 2)) & ((yy < y0 + q + 2) | (yy >= y1 - q - 2)) & ((np.minimum(xx - x0 - q, x1 - q - 1 - xx) + np.minimum(yy - y0 - q, y1 - q - 1 - yy)) < 2)); a[c(0) & cut(0)] = edge; a[c(1) & cut(1)] = fill
 
 
-LOOK = dict(tag=((214, 112, 38), (255, 224, 140), (255, 176, 72), (255, 250, 232)), silver=((120, 132, 176), (236, 240, 255), (190, 204, 244), (255, 255, 255)), old=((150, 82, 44), (226, 168, 96), None, (255, 236, 200)), hole=((255, 252, 238), (20, 16, 40), None, (72, 44, 106)))
+LOOK = dict(ask=((255, 252, 238), (20, 16, 40), None, (72, 44, 106)), tag=((214, 112, 38), (255, 224, 140), (255, 176, 72), (255, 250, 232)), silver=((120, 132, 176), (236, 240, 255), (190, 204, 244), (255, 255, 255)), old=((150, 82, 44), (226, 168, 96), None, (255, 236, 200)), hole=((255, 252, 238), (20, 16, 40), None, (72, 44, 106)))
 def tag(a, x, y, s, look, k=2):
     """A name plate whose bottom middle is at (x, y)."""
     f, e, g, t = LOOK[look]; m = letters(s, k); h, w = m.shape; p = 3 * k // 2 + 1; x0, y0 = int(round(x - w / 2 - p)), int(round(y - h - 2 * p)); plate(a, x0, y0, x0 + w + 2 * p, y0 + h + 2 * p, f, e, g)
-    if look == 'hole': [a.__setitem__((slice(y0 + h + 2 * p - 1 + j, y0 + h + 2 * p + j), slice(int(x) - 3 + j, int(x) + 4 - j)), f if j else f) for j in range(4)]
+    if look in ('hole', 'ask'): [a.__setitem__((slice(y0 + h + 2 * p - 1 + j, y0 + h + 2 * p + j), slice(int(x) - 3 + j, int(x) + 4 - j)), f if j else f) for j in range(4)]
     if look == 'tag' and k > 1: stamp(a, m, x0 + p + 1, y0 + p + 1, (132, 58, 26))
     stamp(a, m, x0 + p, y0 + p, t)
 

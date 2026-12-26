@@ -80,7 +80,7 @@ def pixel_art(F, sc, S, cam, out):
     def go(path, t, v):
         zf = os.path.join(out, 'z_%04d.png' % sc.frame_current); z = np.asarray(Image.open(zf)).astype(np.float32); z = z[..., 0] if z.ndim == 3 else z; os.remove(zf); z = 40 + 50 * z / 65535.0; W, H = sc.render.resolution_x, sc.render.resolution_y; tg = []
         for p, s, k in (S.tags(t) if hasattr(S, 'tags') else ()):
-            big = 1 if k == 'old' or -v[2] > 12 else 2; c = see(sc, cam, Vector(p)); tg.append((c.x * W, (1 - c.y) * H, s, k, big))
+            big = 2 if k == 'ask' else 1 if k == 'old' or -v[2] > 12 else 2; c = see(sc, cam, Vector(p)); tg.append((c.x * W, (1 - c.y) * H, s, k, big))
         pixels.picture(Image.open(path).convert('RGB'), z, -v[2] / H, tg, F.text(t)).save(path)
         if t < .1: print('distance %.1f to %.1f' % (z.min(), z.max()), flush=True)
     return go
