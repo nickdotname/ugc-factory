@@ -7780,6 +7780,57 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_fits_607258.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "fits",
+   "seed": 607258,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 59.8473,
+    "t1": 79.212,
+    "host": "brazil",
+    "pieces": [
+     "India",
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Germany"
+    ],
+    "landings": [
+     99,
+     199,
+     299,
+     396,
+     448,
+     497
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "host": "brazil",
+    "inks": "cool",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
