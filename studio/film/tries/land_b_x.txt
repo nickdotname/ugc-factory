@@ -1,1 +1,1 @@
-land_b: 6 pictures in 132 s
+land_b: 5 pictures in 103 s
