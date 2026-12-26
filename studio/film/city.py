@@ -163,7 +163,7 @@ def train(W, way, s, letter, col, ink, cars=8, side=-.21, back=False):
         for y in (-.45, .45): W.box((.14, .34, .03), roof, (0, y, .352), bev=.01, parent=g)
         if k == 0:
             y = -LEN / 2 + .03; W.box((.284, .01, .25), dk, (0, y - .003, .18), bev=.004, parent=g); W.box((.09, .008, .19), st, (0, y - .010, .16), bev=.004, parent=g); W.box((.055, .006, .07), lit, (0, y - .016, .215), bev=0, parent=g); W.box((.07, .006, .07), W.mat('#3a4a5a', 'candy'), (-.095, y - .012, .215), bev=.003, parent=g)
-            W.cyl(.040, .006, glowing(col, col, 1.6), (.095, y - .010, .215), (PI / 2, 0, 0), bev=0, parent=g, n=32); W.words(letter, .062, flat(ink), (.095, y - .0185, .2145), depth=.002, font=os.path.join(HERE, '..', 'fonts', 'Montserrat-Black.ttf') if os.path.exists(os.path.join(HERE, '..', 'fonts', 'Montserrat-Black.ttf')) else None, parent=g)
+            W.cyl(.040, .006, glowing(col, col, 1.6), (.095, y - .010, .215), (PI / 2, 0, 0), bev=0, parent=g, n=32); W.words(letter, .062, flat(ink), (.095, y - .0185, .2145), depth=.002, font=os.path.join(HERE, '..', '..', 'fonts', 'Montserrat-ExtraBold.ttf'), parent=g)
             W.box((.15, .006, .03), glowing('#ffb040', '#ff9a30', 2.0), (0, y - .012, .292), bev=0, parent=g)
             for q in (-1, 1): W.ball(.020, glowing('#ffffff', '#fff2d0', 28), (q * .10, y - .012, .085), (1, .4, 1), parent=g, sub=2); W.ball(.012, glowing('#ff5040', '#ff3020', 6), (q * .045, y - .012, .085), (1, .4, 1), parent=g, sub=2)
 
@@ -196,7 +196,7 @@ def lga(W, S, o):
     """The N past its last stop, down 19th Avenue, a plane coming in over it."""
     C = City(W, 'queens'); dusk(W, S, (10, 262, 3.2)); C.ground(); C.roads(); C.houses()
     ap = [(C.pts(l), dict(runway=5.0, taxiway=1.8).get(k, 0), .09) for k, w, l in C.d['aero'] if k in ('runway', 'taxiway')]; W.put(ribbons(ap), flat('#4a4a56', .9)); [W.put(ribbons([(p, .10, .11)]), glowing('#fff', '#ffe8b0', 3)) for p, w, z in ap if w == 5.0]; term = [[l] for k, w, l in C.d['aero'] if k == 'apron']; term and C.slab(term, .08, flat('#8a8488', .9), .05)
-    way = Way([C.at(*p) for p in ((40.7702, -73.9178), (40.7758, -73.9119), (40.7801, -73.9068), (40.7776, -73.8935), (40.7746, -73.8868), (40.7739, -73.8800))], 1.15, 14); viaduct(W, way, 0, way.len); s = way.len * .47; train(W, way, s, 'N', '#fccc0a', '#101010', 8, side=.21, back=True)
+    way = Way([C.at(*p) for p in ((40.7702, -73.9178), (40.7758, -73.9119), (40.7807, -73.9068), (40.7735, -73.8872), (40.7735, -73.8840))], 1.15, 14); viaduct(W, way, 0, way.len); s = way.len * .47; train(W, way, s, 'N', '#fccc0a', '#101010', 8, side=.21, back=True)
     p = way.at(s); f = way.head(s); r = f.cross(Vector((0, 0, 1))).normalized(); c = p - f * 4.0 + r * 2.2 + Vector((0, 0, 2.6)); look = way.at(s + 12) + Vector((0, 0, 1.2)); q = way.at(s + 13) + r * -3.2 + Vector((0, 0, 6.4)); plane(W, q, (-.10, .06, math.atan2(-f.x, f.y) + .35), 1.5); print('train', p, 'heading', f, flush=True)
     return lambda t: (c, look, 58, 0)
 
