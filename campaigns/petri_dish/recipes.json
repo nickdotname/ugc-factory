@@ -8833,6 +8833,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_rink_135524.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "rink",
+   "seed": 135524,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 76.42,
+    "land": 14.63,
+    "drive_px": 8613,
+    "px_s": 569,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "pond",
+    "tracks": "loops",
+    "line": "1",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
