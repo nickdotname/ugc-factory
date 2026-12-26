@@ -10717,6 +10717,107 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05-s08_mind_11967.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05-s08",
+   "style": "mind",
+   "seed": 11967,
+   "window": [
+    127.0,
+    224.45
+   ],
+   "plan": {
+    "t0": 127.0,
+    "t1": 199.866,
+    "topic": "mathgod",
+    "kind": "mind",
+    "sources": [
+     "DIRAC 1931 \u00b7 ANDERSON 1932",
+     "HAMMING 1980 \u00b7 AMER MATH MONTHLY",
+     "LE VERRIER 1846 \u00b7 NEPTUNE",
+     "NEWTON 1687 \u00b7 PRINCIPIA",
+     "TEGMARK 2008 \u00b7 FOUND PHYS",
+     "WIGNER 1960 \u00b7 COMM PURE APPL MATH"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "mathgod",
+    "pace": "snap",
+    "voice": "off",
+    "look": "stick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.39,
+    "drums": 0.45,
+    "bass": 0.33,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09-s11_mind_493383.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09-s11",
+   "style": "mind",
+   "seed": 493383,
+   "window": [
+    184.5,
+    236.81
+   ],
+   "plan": {
+    "t0": 99.862,
+    "t1": 172.659,
+    "topic": "lsd",
+    "kind": "drug",
+    "sources": [
+     "5-HT2B CRYSTAL STRUCTURE \u00b7 WACKER 2017",
+     "ALBERT HOFMANN \u00b7 BASEL 1943",
+     "DEA 2013",
+     "FMRI \u00b7 CARHART-HARRIS 2016 \u00b7 PNAS",
+     "HPPD \u00b7 DSM-5",
+     "JOHNSON 2008 \u00b7 J PSYCHOPHARMACOL",
+     "KAELEN 2015 \u00b7 PSYCHOPHARMACOLOGY",
+     "PASSIE 2008 \u00b7 CNS NEUROSCI THER",
+     "PRELLER 2017 \u00b7 CURRENT BIOLOGY",
+     "SAFETY GUIDELINES \u00b7 JOHNSON 2008",
+     "SET AND SETTING \u00b7 JOHNSON 2008",
+     "TAGLIAZUCCHI 2016 \u00b7 CURRENT BIOLOGY",
+     "TRACERS \u00b7 DUBOIS & VANRULLEN 2011",
+     "UN CONVENTION 1971"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "drug",
+    "topic": "lsd",
+    "pace": "snap",
+    "voice": "on",
+    "look": "stick",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.64,
+    "bass": 0.77,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
