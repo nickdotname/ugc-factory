@@ -5165,6 +5165,41 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "ae4f6bfd7322ac51f2d6359d63f0a8122ee9f65cfbed466f6b089cf0cae41254",
+      "timestamp": "2026-12-26T11:07:08.040908Z",
+      "item_id": "8e493806-c48c-41de-8f7a-07e37695cae1",
+      "hook": "hook_27.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the same 20 seconds of Evil Close Quarters, with everything but one part taken away\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "creative": "evil_close_quarters",
+      "captions": {
+        "instagram": "the same 20 seconds of Evil Close Quarters, with everything but one part taken away\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.732,
+        "anchor_y": 0.726,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
