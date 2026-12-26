@@ -2072,12 +2072,17 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "6b2fbc59b240e18b87f1fdde",
+      "post_ids": {
+        "nickdotname_ig": "6b2fbc59b240e18b87f1fdde"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
-      "caption_knobs": {}
+      "caption_knobs": {},
+      "trial_post_ids": [
+        "6b2fbc59b240e18b87f1fdde"
+      ]
     },
     {
       "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
