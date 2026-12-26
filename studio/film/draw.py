@@ -64,8 +64,30 @@ def pose(moves, t):
         o.location, o.rotation_euler, o.scale = L, R, [max(1e-4, x) for x in S]
 
 
+def ortho(cam, cd, tall, h):
+    """Seen without perspective, `tall` high; the camera only ever stands on whole pixels, so that nothing crawls while it glides."""
+    cd.type = 'ORTHO'; cd.ortho_scale = tall; px = tall / h; q = cam.rotation_quaternion; r, u, b = (q @ Vector(a) for a in ((1, 0, 0), (0, 1, 0), (0, 0, 1))); p = cam.location; cam.location = r * round(p.dot(r) / px) * px + u * round(p.dot(u) / px) * px + b * p.dot(b)
+
+
+def pixel_art(F, sc, S, cam, out):
+    """The film wants pixels (F.PIX wide): each picture comes with how far everything is, and pixels.py does the rest."""
+    import numpy as np, pixels
+    from PIL import Image
+    from bpy_extras.object_utils import world_to_camera_view as see
+    vl = sc.view_layers[0]; vl.use_pass_z = True; sc.use_nodes = True; nt = sc.node_tree; N = nt.nodes; rl = next(n for n in N if n.type == 'R_LAYERS'); fo = N.new('CompositorNodeOutputFile'); fo.base_path = out; fo.format.file_format = 'OPEN_EXR'; fo.format.color_depth = '32'; fo.format.color_mode = 'RGB'; fo.file_slots[0].path = 'z_'; mr = N.new('CompositorNodeMapRange'); mr.inputs[1].default_value, mr.inputs[2].default_value = 40, 90; nt.links.new(rl.outputs['Depth'], mr.inputs[0]); fo.format.file_format = 'PNG'; fo.format.color_mode = 'BW'; fo.format.color_depth = '16'; nt.links.new(mr.outputs[0], fo.inputs[0])
+    try: fo.format.color_management = 'OVERRIDE'; fo.format.view_settings.view_transform = 'Raw'
+    except Exception as e: print('raw depth:', e)
+    def go(path, t, v):
+        zf = os.path.join(out, 'z_%04d.png' % sc.frame_current); z = np.asarray(Image.open(zf)).astype(np.float32); z = z[..., 0] if z.ndim == 3 else z; os.remove(zf); z = 40 + 50 * z / 65535.0; W, H = sc.render.resolution_x, sc.render.resolution_y; tg = []
+        for p, s, k in (S.tags(t) if hasattr(S, 'tags') else ()):
+            big = 1 if k == 'old' or -v[2] > 12 else 2; c = see(sc, cam, Vector(p)); tg.append((c.x * W, (1 - c.y) * H, s, k, big))
+        pixels.picture(Image.open(path).convert('RGB'), z, -v[2] / H, tg, F.text(t)).save(path)
+        if t < .1: print('distance %.1f to %.1f' % (z.min(), z.max()), flush=True)
+    return go
+
+
 def main(job, out):
-    J = json.loads(job); F = importlib.import_module(J['film']); P = F.plan(); fps = F.FPS; n = int(round(P['dur'] * fps)); w, spp = J.get('w', 540), J.get('spp', 10); sheet = J.get('frames')
+    J = json.loads(job); F = importlib.import_module(J['film']); P = F.plan(); fps = F.FPS; n = int(round(P['dur'] * fps)); w, spp = getattr(F, 'PIX', J.get('w', 540)), J.get('spp', 10); sheet = J.get('frames')
     if sheet: want = sorted(sheet)
     elif 'span' in J: want = list(range(*J['span']))                                               # pictures drawn again: finish.py lays them over the parts
     else:
@@ -75,12 +97,12 @@ def main(job, out):
         fr = [f for f in want if sh['t0'] - 1e-6 <= f / fps < sh['t1'] - 1e-6]
         if not fr: continue
         sc, cam, cd = scene(w, spp, sh.get('bg', ('#0a1018', .3))); W = kit.World(sh.get('seed', k + 1)); W.phase = P.get('phase', W.phase); W.beat = P.get('beat', W.beat); W.t0 = sh['t0']; S = Set(sc, W); tic = time.time()
-        view = sh['make'](W, S, dict(sh, dur=sh['t1'] - sh['t0'], plan=P)); S.dress(); sc.view_settings.exposure = S.exposure or 0.0; print('built %s %d %s in %.1f s, %d things' % (name, k, sh['make'].__name__, time.time() - tic, len(bpy.data.objects)), flush=True)
+        view = sh['make'](W, S, dict(sh, dur=sh['t1'] - sh['t0'], plan=P)); S.dress(); sc.view_settings.exposure = S.exposure or 0.0; pix = pixel_art(F, sc, S, cam, out) if hasattr(F, 'PIX') else None; print('built %s %d %s in %.1f s, %d things' % (name, k, sh['make'].__name__, time.time() - tic, len(bpy.data.objects)), flush=True)
         for f in fr:
             t = f / fps - sh['t0']; tic = time.time(); pose(W.moves, t); S.ripple(t + sh['t0']); [fn(t) for fn in S.each]; v = view(t); p, look, fov = Vector(v[0]), Vector(v[1]), v[2]; roll = v[3] if len(v) > 3 else 0
-            q = (look - p).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), roll); cam.location = p; cam.rotation_quaternion = q; cd.lens = 12 / math.tan(math.radians(fov) / 2); cd.dof.use_dof = S.dof is not None
+            q = (look - p).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), roll); cam.location = p; cam.rotation_quaternion = q; ortho(cam, cd, -fov, w * 16 // 9) if fov < 0 else setattr(cd, 'lens', 12 / math.tan(math.radians(fov) / 2)); cd.dof.use_dof = S.dof is not None
             if S.dof: cd.dof.focus_distance = (Vector(S.dof[0](t) if callable(S.dof[0]) else S.dof[0]) - p).length; cd.dof.aperture_fstop = S.dof[1]
-            path = os.path.join(out, '%s_%05d.png' % (name, f)); sc.render.filepath = path; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); files.append(path); took.append('%d:%.0f' % (f, time.time() - tic)); print('frame %d (%.2f s) %.1f s' % (f, f / fps, time.time() - tic), flush=True)
+            path = os.path.join(out, '%s_%05d.png' % (name, f)); sc.render.filepath = path; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); pix and pix(path, t, v); files.append(path); took.append('%d:%.0f' % (f, time.time() - tic)); print('frame %d (%.2f s) %.1f s' % (f, f / fps, time.time() - tic), flush=True)
     if sheet:
         from PIL import Image
         ims = [Image.open(p).convert('RGB') for p in files]; c = min(6, len(ims)); s = Image.new('RGB', (w * c, w * 16 // 9 * ((len(ims) + c - 1) // c)))
