@@ -3967,6 +3967,71 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_inside_805973.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "inside",
+   "seed": 805973,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.0637,
+    "t1": 15.5637,
+    "route": [
+     "bedroom",
+     "tank",
+     "space",
+     "play",
+     "weather",
+     "bedroom"
+    ],
+    "seen": {
+     "1 tank": [
+      1.833,
+      2.458
+     ],
+     "2 space": [
+      4.542,
+      4.708
+     ],
+     "3 play": [
+      7.125,
+      7.75
+     ],
+     "4 weather": [
+      9.667,
+      10.208
+     ],
+     "5 bedroom": [
+      12.25,
+      12.375
+     ]
+    },
+    "line": "one red sock is hiding in every toy",
+    "trial": true
+   },
+   "knobs": {
+    "route": "tank",
+    "hunt": "sock",
+    "words": "hunt",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "menu": {
@@ -4527,7 +4592,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": 2,
    "defrag": null,
