@@ -1,12 +1,13 @@
 """The YouTube channel's narrator (Drew, ElevenLabs v4), directed line by line: python studio/youtube/read.py studio/youtube/pieces.json OUT
 Runs on a runner only (it has the key). Every reading is kept on voice-cache under the page `youtube`, so a push never buys the same piece twice.
-CAP is a hard ceiling for all of today's pieces together, retakes included; studio/eleven.py's own limits (month, day, the show's share) still hold."""
+CAP is a hard ceiling for the whole script over all days, retakes included, and TODAY one for this UTC day; studio/eleven.py's own limits (month, day, the show's share) still hold."""
 import base64, hashlib, json, os, sys, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import cast, eleven as E
 
-CAP, RATE = 500, {'eleven_v4': .40, 'eleven_v4_turbo': .20}
-cast.PAGES['youtube'] = dict(account='youtube', live=False, night=760, model='eleven_v4', mood='plain', roles={})
+CAP, TODAY, RATE = 2665, 1365, {      # Dylan's yes, 2026-12-26: the cave (365) and about 2,300 for the rest
+    'eleven_v4': .40, 'eleven_v4_turbo': .20}
+cast.PAGES['youtube'] = dict(account='youtube', live=False, night=3200, model='eleven_v4', mood='plain', roles={})
 
 
 def one(p, out):
@@ -14,8 +15,8 @@ def one(p, out):
     k = hashlib.sha256(json.dumps([text, v['id'], m, st, p.get('take', 0)], sort_keys=True).encode()).hexdigest()[:20]
     rec = E.store().find(k)
     if not rec:
-        n = int(-(-len(text) * RATE[m] // 1)); had = E.store().spent(E.today(), 'youtube')
-        if had + n > CAP: print('STOP %s: %d spent, needs %d, cap %d' % (p['name'], had, n, CAP), flush=True); return
+        n = int(-(-len(text) * RATE[m] // 1)); had = E.store().spent(E.today(), 'youtube'); al_ = sum(int(q.split('.')[-2]) for q in E.store().list() if q.split('/')[2].startswith('youtube.'))
+        if al_ + n > CAP or had + n > TODAY: print('STOP %s: %d spent (%d today), needs %d' % (p['name'], al_, had, n), flush=True); return
         E.guard('youtube', E.cost(text, m))
         body = dict(text=text, model_id=m, voice_settings=st, seed=int(k[:7], 16))
         try: r, h = E._http('%s/v1/text-to-speech/%s/with-timestamps?output_format=mp3_44100_128' % (E.API, v['id']), body, {'xi-api-key': E._key()}, timeout=180)
