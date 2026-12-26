@@ -8,10 +8,10 @@
    "what": "gravy · Family dinner / the roast is staring · sky",
    "posted": "2026-12-25T22:06:31.022168Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/a86df430-f676-483a-b4cb-63022551594a.mp4",
-   "score": 97.2,
-   "views": 1324,
-   "shares": 8,
-   "saves": 5
+   "score": 117.3,
+   "views": 1329,
+   "shares": 10,
+   "saves": 6
   },
   {
    "handle": "digital.petri.dish",
@@ -20,8 +20,32 @@
    "what": "groove · scoop · clay · star",
    "posted": "2026-12-25T22:21:43.770997Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/acc6f71c-437a-4ddc-8896-45c38b88db63.mp4",
-   "score": 82.6,
-   "views": 8257,
+   "score": 84.5,
+   "views": 8446,
+   "shares": 0,
+   "saves": 0
+  },
+  {
+   "handle": "ascii.terminal.dreams",
+   "song": "Epilogue: Dismissal",
+   "style": "cover_ascii",
+   "what": "saturn",
+   "posted": "2026-12-26T02:41:45.227981Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/ed00a49d-caac-447e-aaa9-b09aac76a03f.mp4",
+   "score": 77.0,
+   "views": 1301,
+   "shares": 3,
+   "saves": 10
+  },
+  {
+   "handle": "digital.petri.dish",
+   "song": "Full Ride",
+   "style": "rink",
+   "what": "day · chaos",
+   "posted": "2026-12-25T18:45:03.861662Z",
+   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/f1f754f6-a3ad-4d23-ada2-6a8c42dc60f5.mp4",
+   "score": 67.1,
+   "views": 6712,
    "shares": 0,
    "saves": 0
   },
@@ -32,22 +56,34 @@
    "what": "burn",
    "posted": "2026-12-25T20:09:57.986725Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/957489f8-eca5-43f4-8f9f-f65b5de10960.mp4",
-   "score": 65.7,
-   "views": 1771,
+   "score": 65.8,
+   "views": 1780,
    "shares": 1,
    "saves": 10
   },
   {
-   "handle": "digital.petri.dish",
-   "song": "Full Ride",
-   "style": "rink",
-   "what": "day · chaos",
-   "posted": "2026-12-25T18:45:03.861662Z",
-   "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/f1f754f6-a3ad-4d23-ada2-6a8c42dc60f5.mp4",
-   "score": 65.2,
-   "views": 6523,
+   "handle": "tiny.code.loops",
+   "song": "Won't Be the Same Again",
+   "style": "tinycode",
+   "what": "city · editor",
+   "posted": "2026-12-25T20:10:45.221358Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4",
+   "score": 62.7,
+   "views": 1072,
    "shares": 0,
-   "saves": 0
+   "saves": 13
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Notta Problem",
+   "style": "spirit",
+   "what": "mathgod · frog · beach · teal · daniel",
+   "posted": "2026-12-25T17:35:39.474868Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4",
+   "score": 58.9,
+   "views": 687,
+   "shares": 4,
+   "saves": 5
   },
   {
    "handle": "tiny.code.loops",
@@ -58,42 +94,6 @@
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/1748a09e-4303-4c93-83d8-713c76d12ac1.mp4",
    "score": 54.7,
    "views": 1473,
-   "shares": 3,
-   "saves": 4
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Hair of the Dog",
-   "style": "bauhaus",
-   "what": "pack · bauhaus",
-   "posted": "2026-12-25T17:59:12.390775Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/38196f6e-5ae4-41f1-bf00-8808e3312c1c.mp4",
-   "score": 54.0,
-   "views": 1395,
-   "shares": 0,
-   "saves": 10
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Won't Be the Same Again",
-   "style": "tinycode",
-   "what": "city · editor",
-   "posted": "2026-12-25T20:10:45.221358Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4",
-   "score": 53.6,
-   "views": 960,
-   "shares": 0,
-   "saves": 11
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Notta Problem",
-   "style": "spirit",
-   "what": "mathgod · frog · beach · teal · daniel",
-   "posted": "2026-12-25T17:35:39.474868Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4",
-   "score": 46.3,
-   "views": 632,
    "shares": 3,
    "saves": 4
   }
