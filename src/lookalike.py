@@ -67,8 +67,8 @@ def distance(a: str, b: str) -> float | None:
     fa, fb = _frames(a), _frames(b)
     if not fa or not fb:
         return None
-    table = [[sum(map(abs, map(int.__sub__, x, y))) / _FRAME for y in fb] for x in fa]
-    near = (sum(min(row) for row in table) + sum(min(col) for col in zip(*table))) / (2 * FRAMES)
+    table: list[list[float]] = [[sum(abs(p - q) for p, q in zip(x, y)) / _FRAME for y in fb] for x in fa]
+    near: float = (sum(min(row) for row in table) + sum(min(col) for col in zip(*table))) / (2 * FRAMES)
     return near / ((_detail(a) + _detail(b)) / 2 + 4)
 
 
