@@ -199,7 +199,7 @@ def arrive(W, disc, k, R):
     """Where the needle touched: light comes down, a ring runs out, sparks, and somebody is there."""
     a, r = SPOTS[k]; g = W.group(at(a, r, .36), parent=disc); t0 = UP[k]; gl = W.mat('#fff0b0', 'plastic', glow=3.5); u = lambda t: t + W.t0 - t0
     c = W.lathe([(1.0, 0), (.55, 14)], glare(W, '#fff0c0', .5), parent=g); W.move(c, lambda t: dict(sq3=(max(1e-3, R * .36 * smooth((u(t) + .28) / .2) * (1 - smooth((u(t) - .05) / .4))),) * 2 + (1,), hide=not -.28 < u(t) < .45))
-    for d, w in ((0, .05), (.14, .03)): q = W.ring(1, w, gl, parent=g, n=80, k=8); W.move(q, lambda t, d=d: dict(scale=max(.01, R * 1.5 * smooth((u(t) - d) / .8)), hide=not 0 < u(t) - d < .8))
+    for d, w in ((0, .05), (.14, .03)): q = W.ring(1, w, gl, parent=g, n=80, k=8); q.visible_diffuse = q.visible_glossy = False; W.move(q, lambda t, d=d: dict(scale=max(.01, R * 1.5 * smooth((u(t) - d) / .8)), hide=not 0 < u(t) - d < .8))
     for j in range(46):
         q, v, vz, s = W.r.uniform(0, TAU), W.r.uniform(.5, 1.5) * R, W.r.uniform(3, 8), W.r.uniform(.035, .08); o = W.ball(s, W.mat(['#ffe28a', '#ff9ae0', '#8dfff0'][j % 3], 'plastic', glow=12), parent=g, sub=2); W.move(o, lambda t, q=q, v=v, vz=vz: (lambda x: dict(dx=v * x * math.cos(q), dy=v * x * math.sin(q), dz=vz * x - 4.2 * x * x, scale=max(.01, 1 - x / 1.5), hide=not 0 < x < 1.45))(u(t) - .05))
 
