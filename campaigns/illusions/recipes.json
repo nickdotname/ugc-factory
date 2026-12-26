@@ -8986,6 +8986,72 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_lift_217493.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "lift",
+   "seed": 217493,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "night",
+    "floor": "checker",
+    "way": "right",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s02_lift_757428.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "lift",
+   "seed": 757428,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "rose",
+    "floor": "grid",
+    "way": "right",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
