@@ -4458,6 +4458,50 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_cover_969836.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "cover",
+   "seed": 969836,
+   "window": [
+    139.61,
+    149.81
+   ],
+   "plan": {
+    "window": [
+     139.61,
+     149.81
+    ],
+    "piece": "sorted_irises",
+    "band": false,
+    "trial": false,
+    "title": "Irises",
+    "artist": "Vincent van Gogh",
+    "year": "1890",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:VanGogh-Irises_3.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_irises",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.83,
+    "bass": 0.15,
+    "other": 0.5
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -4749,7 +4793,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": null,
    "cinema": null,
