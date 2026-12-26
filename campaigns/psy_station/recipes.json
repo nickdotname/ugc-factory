@@ -10636,6 +10636,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_medium_18686.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "medium",
+   "seed": 18686,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "t0": 34.9514,
+    "land": 8.87,
+    "scene": "kitchen",
+    "lift": -1.6
+   },
+   "knobs": {
+    "scene": "kitchen",
+    "paper": "peach",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -11234,6 +11268,11 @@
     "leaf",
     "tea",
     "vermilion"
+   ],
+   "paper": [
+    "avocado",
+    "harvest",
+    "peach"
    ]
   },
   "gags": {
@@ -11965,6 +12004,11 @@
     "leaf",
     "tea",
     "vermilion"
+   ],
+   "paper": [
+    "avocado",
+    "harvest",
+    "peach"
    ]
   },
   "gags": {
