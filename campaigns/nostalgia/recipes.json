@@ -4175,6 +4175,66 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_inside_108197.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "inside",
+   "seed": 108197,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "t0": 87.3335,
+    "t1": 101.37516666666667,
+    "route": [
+     "bedroom",
+     "space",
+     "globe",
+     "weather",
+     "tank",
+     "bedroom"
+    ],
+    "seen": {
+     "1 space": [
+      2.25,
+      2.667
+     ],
+     "2 globe": [
+      4.667,
+      5.25
+     ],
+     "3 weather": [
+      7.25,
+      7.292
+     ],
+     "4 tank": [
+      9.958,
+      10.542
+     ]
+    },
+    "line": "where the toys go when you grow up"
+   },
+   "knobs": {
+    "route": "space",
+    "hunt": "duck",
+    "words": "home",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "menu": {
