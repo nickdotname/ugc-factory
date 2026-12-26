@@ -24,7 +24,7 @@ class Eye:
 
 def drawn(t):
     """How much of the line stands on the map: (from, to) of the plan, and what is left of it."""
-    a = FL.ST[3]; b = FL.ST[4]; u = FL.smooth((t - a - .55) / 1.3); v = FL.smooth((t - b - .15) / 1.0); return 471 * u, v
+    b = FL.ST[4]; u = 1; v = FL.smooth((t - b - .15) / 1.0); return 471 * u, v
 
 
 def chart(t):
@@ -62,8 +62,8 @@ def pin(im, x, y, s, dx, dy, z=1.0):
 def names(im, t, k):
     """What is written on the map itself."""
     c, way, *_ = world(); e = Eye(t); a = FL.ST[3]; d = ImageDraw.Draw(im)
-    for s, la, lo in (('STATEN ISLAND', 40.6325, -74.0800), ('BROOKLYN', 40.6440, -74.0100), ('UPPER BAY', 40.6640, -74.0430), ('THE NARROWS', 40.6195, -74.0480)): x, y = e(c.at(la, lo))[0]; d.text((x, y), s, font=F(FAT, 27), fill=(176, 190, 232), anchor='mm', stroke_width=4, stroke_fill=(14, 22, 52))
-    pin(im, *e(way.at(24))[0], 'BAY RIDGE', -30, 120, back((t - a - .5) / .3)); pin(im, *e(way.at(471))[0], 'ST GEORGE', 70, -110, back((t - a - 1.6) / .3))
+    for s, la, lo in (('STATEN ISLAND', 40.6300, -74.0735), ('BROOKLYN', 40.6235, -74.0245), ('UPPER BAY', 40.6640, -74.0430), ('THE NARROWS', 40.6195, -74.0480)): x, y = e(c.at(la, lo))[0]; d.text((x, y), s, font=F(FAT, 27), fill=(176, 190, 232), anchor='mm', stroke_width=4, stroke_fill=(14, 22, 52))
+    pin(im, *e(way.at(24))[0], 'BAY RIDGE', -30, 120, back((t - a - 1.2) / .3)); pin(im, *e(way.at(471))[0], 'ST GEORGE', 70, -110, back((t - a - 1.45) / .3))
 
 
 @functools.lru_cache(256)
