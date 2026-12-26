@@ -4470,8 +4470,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-15d38405-278c-4eec-9ce0-c86191b5d358",
+      "post_ids": {
+        "tests8_ig": "igo-15d38405-278c-4eec-9ce0-c86191b5d358"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
