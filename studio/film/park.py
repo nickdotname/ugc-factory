@@ -125,7 +125,7 @@ def watcher(W, disc):
     for k in range(n):
         u = k / (n - 1); p, d = co(u), (co(u + .01) - co(u - .01)).normalized(); rr = .33 * min(1, .22 + 1.9 * u); c = W.group(p, (0, -math.asin(d.z), math.atan2(d.y, d.x)), 1, g); W.ball(1, sk, (0, 0, 0), (.33, rr, rr), parent=c, sub=3); W.ball(1, be, (0, 0, -.08), (.32, rr * .84, rr * .84), parent=c, sub=3); W.flat([(-.14, 0), (.12, 0), (-.12, .24)], .05, fn, (0, 0, rr * .9), (PI / 2, 0, 0), .015, c) if k % 2 == 0 else None; W.move(c, lambda t, k=k: dict(sq=1 + .03 * math.sin((t + W.t0) * 1.44 - k * .12)))
     H = W.group(co(1) + Vector((.32, -.46, .34)), (0, .10, -PI / 2 + .25), .98, g); face(W, H, sk, be, fn, 1.0); W.move(H, lambda t: dict(dz=.05 * math.sin((t + W.t0) * 1.44), rz=.10 * math.sin((t + W.t0) * .9)))
-    for sx in (-1, 1): w_ = W.group(co(.90) + Vector((sx * .22, .22, .0)), (0, 0, sx * .2), 1, g); W.flat([(0, 0), (sx * .5, .75), (sx * 1.45, 1.05), (sx * 1.25, .55), (sx * 1.30, .15), (sx * .85, .18), (sx * .70, -.15), (sx * .35, .02)], .06, fn, parent=w_, bev=.025); W.move(w_, lambda t, sx=sx: dict(rz=sx * .12 * math.sin((t + W.t0) * 1.44)))
+    for sx in (-1, 1): w_ = W.group(co(1) + Vector((sx * .22, .30, -.28)), (0, 0, sx * .2), 1, g); W.flat([(0, 0), (sx * .5, .75), (sx * 1.45, 1.05), (sx * 1.25, .55), (sx * 1.30, .15), (sx * .85, .18), (sx * .70, -.15), (sx * .35, .02)], .06, fn, parent=w_, bev=.025); W.move(w_, lambda t, sx=sx: dict(rz=sx * .12 * math.sin((t + W.t0) * 1.44)))
     W.move(g, lambda t: dict(scale=grow('lighthouse', t + W.t0)))
 
 
@@ -218,7 +218,7 @@ def aurora(W, r0, a0, a1, z, h, col, amp, k0):
 
 
 def town(W, S, o):
-    W.turn = lambda g: .035 * g; vw = o['view']; r = random.Random(11); disc = W.group(); W.move(disc, lambda t: dict(rz=W.turn(t + W.t0))); W.t0 = o['t0']; W.lead = {'serpent': -PI / 2 + .25, 'jelly': .3, 'house': PI - .2, 'wheel': -.2, 'lighthouse': PI, 'wide': -PI / 2 - .1}.get(vw, -PI / 2 + 1.1) - .62 * W.t0; vin = W.mat('#1c1838', 'plastic')
+    W.turn = lambda g: .035 * g; vw = o['view']; r = random.Random(11); disc = W.group(); W.move(disc, lambda t: dict(rz=W.turn(t + W.t0))); W.t0 = o['t0']; W.lead = {'serpent': -PI / 2 - .05, 'jelly': .3, 'house': PI - .2, 'wheel': -.2, 'lighthouse': PI, 'wide': -PI / 2 - .1}.get(vw, -PI / 2 + 1.1) - .62 * W.t0; vin = W.mat('#1c1838', 'plastic')
     W.lathe([(0, -.55), (11.6, -.55), (12.0, -.3), (12.0, .02), (11.8, .10)] + [(11.8 - .1 * k, .10 + .035 * (k % 2)) for k in range(26)] + [(9.15, .06), (0, .06)], vin, parent=disc, n=160); W.ring(11.95, .05, W.mat('#8f7bff', 'plastic', glow=3), (0, 0, -.12), parent=disc, n=160, k=8)
     W.lathe([(2.35, .06), (2.4, .26), (2.6, .32), (9.0, .32), (9.25, .22), (9.32, .06)], W.mat('#3f8f7c', 'felt', scale=.35), parent=disc, n=120); path = W.mat('#b9a8e8', 'card', glow=.05); edge = W.mat('#6ff0e0', 'plastic', glow=2.2)
     for R in (3.55, 6.15, 8.45): W.lathe([(R - .24, .32), (R - .22, .345), (R + .22, .345), (R + .24, .32)], path, parent=disc, n=120); [W.ring(R + q * .27, .018, edge, (0, 0, .34), parent=disc, n=140, k=6) for q in (-1, 1)]

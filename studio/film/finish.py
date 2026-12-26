@@ -57,6 +57,16 @@ def land(P, M):
     return y, [(a, b, s, 'toy') for a, b, s in T], 'Prologue: Before'
 
 
+def park(P, M):
+    B = M.BAR; T = [(.05, B, 'you name a ride\na creature moves in')]
+    for k, (ask, who, up) in enumerate((('roller coaster', 'a sea serpent', B + .35), ('a night light', 'a sleepy dragon', M.UP['lighthouse']), ('a carousel', 'a jellyfish', M.UP['jelly']), ('swings', 'a forest spirit', M.UP['house']), ('a ferris wheel', 'a gentle giant', M.UP['wheel']))): a = B * (k + 1); T += [(a, up + .18, '“%s”' % ask), (up + .18, a + B, '“%s”\n%s' % (ask, who))]
+    T += [(6 * B, 7.15 * B, 'a new one\nevery day'), (7.2 * B, 9 * B, 'what moves in\nnext?')]; D = P['dur']; y = song('prologue', M.T0, D); n = int(.05 * SR); y[:n] *= np.linspace(0, 1, n)[:, None]; y[-n * 4:] *= np.linspace(1, 0, n * 4)[:, None]
+    for k, t in enumerate(sorted(v for q, v in M.UP.items() if q in ('lighthouse', 'jelly', 'house', 'wheel', 'whale'))):        # it lands: a soft thump, then sparkles going up
+        u = np.arange(int(.5 * SR)) / SR; put(y, (np.sin(math.tau * (58 * u + 6 * (1 - np.exp(-30 * u)))) * np.exp(-9 * u))[:, None] * np.ones((1, 2)), t, .5)
+        for j in range(7): v = np.arange(int(.35 * SR)) / SR; f = 1318.5 * 2 ** ((0, 3, 7, 10, 12, 15, 19)[j] / 12); put(y, (np.sin(math.tau * f * v) * np.exp(-13 * v))[:, None] * np.array([[.6 + .4 * (j % 2), 1 - .4 * (j % 2)]]), t + .05 * j, .05)
+    return y, [(a, b, s, 'toy') for a, b, s in T], 'Prologue: Before'
+
+
 def sea(P, M):
     D = P['dur']; v, w = read(0, 6, P['st']); y = np.zeros((int(D * SR), 2), np.float32); s0 = M.LYRIC[0] - P['lyric']; end = P['lyric']; m = song('subway-maintenance', s0, D, False); wet = lowpass(m, 420) * 1.5; dry = P['shots']; t = np.arange(len(m)) / SR; c = [x['t0'] for x in P['shots']]
     k = ((t > c[1]) & (t < c[2]) | (t > c[3])).astype(np.float32); q = 1200; k = np.convolve(np.pad(k, q, 'edge'), np.ones(q) / q, 'same')[q:-q][:, None]; bed = (m * (1 - k) + wet * k); duck = np.where(t < end - .2, .34, 0.)[:, None]; duck = np.where((t < .0)[:, None], 1, duck); y += (bed * duck).astype(np.float32); full = song('subway-maintenance', s0, D); up = np.clip((t - (end - .2)) / .15, 0, 1)[:, None]; y += (full * up).astype(np.float32)
@@ -78,7 +88,9 @@ def ear(P, M):
 def card(s, style):
     im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); L = s.split('\n')
     if style == 'toy':
-        f = F('BagelFatOne-Regular.ttf', 104); sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, 300 + 112 * k), l, font=f, fill=255, anchor='mm', stroke_width=12) for k, l in enumerate(L)]; im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im); [d.text((W / 2, 300 + 112 * k), l, font=f, fill=(255, 246, 226, 255), anchor='mm') for k, l in enumerate(L)]
+        z = 104
+        while max(F('BagelFatOne-Regular.ttf', z).getlength(l) for l in L) > 900: z -= 4
+        f = F('BagelFatOne-Regular.ttf', z); sh = Image.new('L', (W, H)); e = ImageDraw.Draw(sh); [e.text((W / 2, 300 + 112 * k), l, font=f, fill=255, anchor='mm', stroke_width=12) for k, l in enumerate(L)]; im.paste((44, 18, 52, 255), (0, 0), sh.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * .62))); d = ImageDraw.Draw(im); [d.text((W / 2, 300 + 112 * k), l, font=f, fill=(255, 246, 226, 255), anchor='mm') for k, l in enumerate(L)]
     elif style == 'sign':                                                                       # a station sign: black enamel, a white line, white letters
         f = F('Inter-Bold.otf', 70); w = f.getlength(s); x0, y0, x1, y1 = W / 2 - w / 2 - 44, 1290, W / 2 + w / 2 + 44, 1424; d.rounded_rectangle([x0 + 5, y0 + 8, x1 + 5, y1 + 8], 10, fill=(0, 0, 0, 90)); d.rounded_rectangle([x0, y0, x1, y1], 10, fill=(18, 19, 22, 250)); d.rectangle([x0, y0 + 16, x1, y0 + 20], fill=(255, 255, 255, 255)); d.text((W / 2, (y0 + y1) / 2 + 9), s, font=f, fill=(255, 255, 255, 255), anchor='mm')
     else:

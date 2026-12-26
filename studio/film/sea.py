@@ -116,7 +116,7 @@ def kelp(W, parent, x, y, z, h, col='#4f7a3a'):
 
 def sea(W, S, dens=.075, beams=True, floor=True, at=(0, 0)):
     """Under water: teal haze, light from above, rippling light, a bare sand floor, beams and drifting specks."""
-    S.fog = ('#0f6f86', dens); S.caustic = .5; W.dome([(-1, '#063a4a'), (0, '#0f6f86'), (.35, '#2aa3b4'), (1, '#b8f3ee')], 120, (0, 0, 0), .8); W.sun(72, 20, 3.4, '#c8fff2', 6); W.sun(20, 200, .5, '#4fc0d8', 20); r = W.r
+    S.fog = ('#0f6f86', dens); S.caustic = .5; W.dome([(-1, '#063a4a'), (0, '#0f6f86'), (.35, '#2aa3b4'), (1, '#b8f3ee')], 120, (0, 0, 0), .8); W.sun(72, 20, 2.3, '#d8fff6', 6); W.sun(20, 200, .5, '#4fc0d8', 20); r = W.r
     if floor: W.sheet(90, 90, W.mat('#d8c496', 'snow', scale=.6), h=lambda x, y: .10 * math.sin(x * 1.7 + .6 * math.sin(y * .7)) + .05 * math.sin(y * 2.3 + x) + .22 * math.sin(x * .23) * math.cos(y * .19), n=150)
     if beams:
         m = glare(W, '#c9fff4', .13)
@@ -164,7 +164,7 @@ def ride(W, S, o):
 def barge(W, S, o):
     """Sunset, a barge stacked with cars, and one goes over the side."""
     import numpy as np, bpy
-    D = o['dur']; W.dome([(-1, '#e58a5c'), (-.02, '#f3a96c'), (.08, '#f2b98a'), (.25, '#c98a9c'), (.6, '#6a6fa8'), (1, '#3b4a86')], 260, (0, 0, 0), .9); W.ball(9, W.mat('#fff0c8', 'plastic', glow=9), (-90, 215, 26)); W.sun(13, 157 + 40, 4.2, '#ffc08a', 2); W.sun(55, -30, .9, '#a9b6ff', 12)
+    D = o['dur']; W.dome([(-1, '#e58a5c'), (-.02, '#f3a96c'), (.08, '#f2b98a'), (.25, '#c98a9c'), (.6, '#6a6fa8'), (1, '#3b4a86')], 260, (0, 0, 0), .9); W.ball(9, W.mat('#fff0c8', 'plastic', glow=9), (-90, 215, 26)); W.sun(13, 157 + 40, 4.2, '#ffc08a', 2); W.sun(48, -30, 2.4, '#ffd0b0', 12)
     n, size = 130, 90.0; wm = W.mat('#1d5a6e', 'candy'); wm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .12; me = W.sheet(size, size, wm, h=lambda x, y: 0.0, n=n).data; co = np.zeros(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); X, Y = co[:, 0].copy(), co[:, 1].copy(); [setattr(p, 'use_smooth', True) for p in me.polygons]; R = [(W.r.uniform(-.5, .5), W.r.uniform(.25, 2.6), W.r.uniform(0, 6)) for _ in range(11)]; hit = D * .46
     def h(x, y, t): 
         z = 0
@@ -185,10 +185,10 @@ def barge(W, S, o):
     W.move(f, fall); ld = W.group((-1.15, -.6, 1.15), parent=b); ye = W.mat('#f2b233', 'plastic'); W.box((1.5, 1.3, .8), ye, (0, 0, .55), bev=.1, parent=ld); W.box((.8, 1.1, .9), W.mat('#22303a', 'candy'), (-.2, 0, 1.35), bev=.08, parent=ld); W.box((.95, 1.25, .1), ye, (-.2, 0, 1.85), bev=.04, parent=ld); W.box((.18, 2.2, .9), ye, (1.05, 0, .5), bev=.05, parent=ld); [W.cyl(.36, .26, W.mat('#17171b', 'felt'), (sx * .5, y * .7 + .13, .22), (PI / 2, 0, 0), parent=ld, n=20) for sx in (-1, 1) for y in (-1, 1)]; W.move(ld, lambda t: dict(dx=1.05 * smooth((t - .2) / max(.1, go - .2))))
     foam = W.mat('#fbf6f0', 'snow'); r = W.r
     for k in range(190):
-        q, w, vz = r.uniform(0, TAU), r.uniform(.5, 3.4), r.uniform(3, 10.5) * r.uniform(.6, 1); s = r.uniform(.05, .24); d = W.ball(s, foam, (5.2, .6, .2), sub=1); W.move(d, lambda t, q=q, w=w, vz=vz: (lambda u: dict(dx=(.7 + w * u) * math.cos(q), dy=(1.6 + w * u) * math.sin(q), dz=vz * u - 4.9 * u * u, scale=max(.02, 1 - .35 * u), hide=u <= 0 or vz * u - 4.9 * u * u < -.5))(t - hit + .02 * (w % 1)))
+        q, w, vz = r.uniform(0, TAU), r.uniform(.5, 3.4), r.uniform(3, 10.5) * r.uniform(.6, 1); s = r.uniform(.05, .24); d = W.ball(s, foam, (5.2, .6, .2), sub=2); W.move(d, lambda t, q=q, w=w, vz=vz: (lambda u: dict(dx=(.7 + w * u) * math.cos(q), dy=(1.6 + w * u) * math.sin(q), dz=vz * u - 4.9 * u * u, scale=max(.02, 1 - .35 * u), hide=u <= 0 or vz * u - 4.9 * u * u < -.5))(t - hit + .02 * (w % 1)))
     for k in range(5): y = -7 + 4 * k; W.ball(.5, W.mat('#efe3d8', 'snow'), (r.uniform(-60, 60), 150, r.uniform(28, 60)), (22, 4, 3.2), sub=2)
     for k in range(4): bird(W, (-6 + 3.2 * k, 14 + 3 * k, 11 + 1.3 * k), k)
-    S.exposure = .1; S.fog = ('#f0a874', .004)
+    S.exposure = .35; S.fog = ('#f0a874', .004)
     def cam(t): e = smooth(t / D); sh = .05 * math.exp(-3 * max(0, t - hit)) * (t > hit); return (14.2 - 1.5 * e, -11.6 + 1.0 * e, 2.1 + .5 * e + sh * math.sin(t * 40)), (2.6 + .8 * e, .9, 2.6 - .5 * e), 52
     return cam
 
@@ -240,8 +240,8 @@ def line(W, S, o):
     """A whole train of them, on time for ever."""
     D = o['dur']; sea(W, S, .034, at=(0, 6)); r = W.r
     for k in range(5): g = car(W, None, (1.6 - .25 * k, 1.5 + 9.7 * k, .5), (0, .02 * (-1) ** k, .025 * k), 1.0, True); grown(W, g, r, 30 if k < 2 else 12)
-    pl = W.group((-3.0, 2.2, 0)); W.cyl(.06, 2.9, W.mat('#6d7672', 'tin'), (-.95, 0, 0), parent=pl); W.cyl(.06, 2.9, W.mat('#6d7672', 'tin'), (.95, 0, 0), parent=pl); W.box((2.5, .09, .72), W.mat('#14181c', 'candy'), (0, 0, 2.7), bev=.03, parent=pl); W.box((2.5, .1, .035), W.mat('#f7f3e8', 'paper'), (0, -.01, 2.95), bev=.005, parent=pl); W.words('Atlantic Ocean', .30, W.mat('#f7f7f2', 'plastic', glow=.8), (0, -.06, 2.66), font=SIGN, parent=pl, depth=.01); mussels(W, pl, [(-.95, -.05, .5, 0, -1, 0), (.95, -.05, 1.0, 0, -1, 0), (1.1, 0, 3.05, 0, 0, 1)], .7)
-    for k in range(6): f = fish(W, None, (-3.9 + .1 * (k % 2), -.6 + 1.05 * k, .95 + .1 * (k % 3)), .1, .5, [1, 3, 0, 5, 2, 4][k], .0, ['hat', 'phones', 'tie', 'glasses', 'hat paper', ''][k], .7, k); W.move(f, lambda t, k=k: dict(dz=.06 * math.sin(t * 2 + k), rz=.08 * math.sin(t + k)))
+    pl = W.group((-2.0, 2.4, 0)); W.cyl(.06, 2.9, W.mat('#6d7672', 'tin'), (-.95, 0, 0), parent=pl); W.cyl(.06, 2.9, W.mat('#6d7672', 'tin'), (.95, 0, 0), parent=pl); W.box((2.5, .09, .72), W.mat('#14181c', 'candy'), (0, 0, 2.7), bev=.03, parent=pl); W.box((2.5, .1, .035), W.mat('#f7f3e8', 'paper'), (0, -.01, 2.95), bev=.005, parent=pl); W.words('Atlantic Ocean', .30, W.mat('#f7f7f2', 'plastic', glow=.8), (0, -.06, 2.66), font=SIGN, parent=pl, depth=.01); mussels(W, pl, [(-.95, -.05, .5, 0, -1, 0), (.95, -.05, 1.0, 0, -1, 0), (1.1, 0, 3.05, 0, 0, 1)], .7)
+    for k in range(6): f = fish(W, None, (-3.0 + .1 * (k % 2), -.4 + 1.05 * k, .95 + .1 * (k % 3)), .1, .5, [1, 3, 0, 5, 2, 4][k], .0, ['hat', 'phones', 'tie', 'glasses', 'hat paper', ''][k], .7, k); W.move(f, lambda t, k=k: dict(dz=.06 * math.sin(t * 2 + k), rz=.08 * math.sin(t + k)))
     school(W, None, [(-9, 14, 4), (-2, 13, 4.6), (4, 8, 4.0), (5, 0, 4.4), (0, -8, 5)], 26, .34, 0, 2.0, 1.2); [kelp(W, None, r.uniform(-8, -4.5), r.uniform(1, 20), 0, r.uniform(1, 2.5)) for _ in range(10)]; S.exposure = .5
     return lambda t: ((-2.9 + .4 * smooth(t / D), -5.6 + 1.0 * smooth(t / D), 1.75 + .15 * t / D), (-.8, 6.0, 1.75), 58, .01 * math.sin(t))
 

@@ -146,13 +146,13 @@ def dial(W, S, o):
     W.box((60, .3, 30), W.mat('#2f97a3', 'wall'), (0, 7, 4)); W.box((60, 40, .3), W.mat('#7a4a30', 'wood'), (0, 0, -2.6)); g = W.group(); ph, K = old(W, g); dg = []
     for k, (s, a) in enumerate(zip('2580', tm)): q = W.words(s, .44, ink, (-.27 + .18 * k, .70, .256), (0, 0, 0), .006, SIGN, ph); W.move(q, lambda t, a=a: dict(hide=t < a or t > tx - .1)); r = W.box((.31, .25, .05), W.mat('#ffd257', 'plastic', glow=6), (0, 0, 0), bev=.05, parent=K[s]); W.move(K[s], lambda t, a=a: dict(dz=-.06 * math.exp(-((t - a) / .08) ** 2))); W.move(r, lambda t, a=a: dict(hide=not (a - .03 < t < a + .85)))
     for k, (s, y, z) in enumerate((('1 message', .90, .125), ('Silver', .72, .19), ('and Gold', .53, .19))): q = W.words(s, z, ink, (0, y, .256), (0, 0, 0), .006, SIGN, ph); W.move(q, lambda t, k=k: dict(hide=t < tx + .12 * k))
-    W.move(g, lambda t: (lambda u, v: dict(loc=(.55 * u, .3 * u, .1 + .5 * u + .04 * math.sin(t * 2) + .03 * math.sin(t * 60) * (tx < t < tx + .5)), rot=(PI / 2 - .32 + .10 * u - .05 * v, -.55 * u, -.12 + .06 * math.sin(t * 1.1) - .35 * u)))(smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)), smooth((t - hung) / .5)))
-    sp = W.group((-3.6, 1.6, .1), (0, 0, .55)); W.box((2.2, 1.5, 3.6), W.mat('#4a2f22', 'wood'), bev=.10, parent=sp); W.box((2.0, .1, 3.4), W.mat('#1d1a20', 'felt'), (0, -.74, 0), bev=.04, parent=sp)
+    W.move(g, lambda t: (lambda u, v: dict(loc=(.75 * u, .3 * u, .1 + .5 * u + .04 * math.sin(t * 2) + .03 * math.sin(t * 60) * (tx < t < tx + .5)), rot=(PI / 2 - .32 + .10 * u - .05 * v, -.55 * u, -.12 + .06 * math.sin(t * 1.1) - .35 * u)))(smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)), smooth((t - hung) / .5)))
+    sp = W.group((-2.15, 1.5, .1), (0, 0, .55), .8); W.box((2.2, 1.5, 3.6), W.mat('#4a2f22', 'wood'), bev=.10, parent=sp); W.box((2.0, .1, 3.4), W.mat('#1d1a20', 'felt'), (0, -.74, 0), bev=.04, parent=sp)
     for z, r in ((-.62, .78), (.95, .42)): W.ring(r, .08, W.mat('#c9ccd1', 'metal'), (0, -.80, z), (PI / 2, 0, 0), sp, 48, 10); c = W.ball(r * .92, W.mat('#3b3a44', 'felt'), (0, -.76, z), (1, .3, 1), parent=sp); W.move(c, lambda t: dict(dy=-.09 * abs(math.sin((t + W.t0) * TAU * 110.54 / 120))))
-    W.move(sp, lambda t: dict(dx=-3.4 * (1 - smooth((t - held + .15) / .6) * (1 - smooth((t - hung) / .5)))))
-    for k, c in enumerate(COL[:5]): rb = ribbon(W, [(-2.7, .5, .5 - .35 * k), (-1.9, -.2, .9 - .2 * k), (-1.0, -.2, .9 - .1 * k), (-.1, .1, 1.35)], c, .035, 2.6); W.move(rb, lambda t, k=k: dict(dz=.05 * math.sin(t * 5 + k), hide=not (held + .45 + .04 * k < t < hung)))
+    W.move(sp, lambda t: dict(dx=-4.2 * (1 - smooth((t - held + .15) / .6) * (1 - smooth((t - hung) / .5)))))
+    for k, c in enumerate(COL[:5]): rb = ribbon(W, [(-1.75, .7, .9 - .32 * k), (-1.25, .1, 1.2 - .22 * k), (-.6, -.1, 1.1 - .1 * k), (.12, .2, 1.45)], c, .035, 2.6); W.move(rb, lambda t, k=k: dict(dz=.05 * math.sin(t * 5 + k), hide=not (held + .45 + .04 * k < t < hung)))
     W.lamp((-3, -5, 5), 520, '#ffd9a8', 1.2); W.lamp((4, -3, 2), 220, '#ff9f7a', 1.2); W.sun(45, -30, 1.4, '#ffe6c8', 6); S.exposure = .45
-    return lambda t: ((.35 - .3 * smooth(t / D), -6.4 + .5 * smooth(t / 2.5) - .5 * smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)) + 1.1 * smooth((t - hung) / .8), .55), (-.45 * smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)), 0, .12 + .25 * smooth((t - hung) / .8)), 40, 0)
+    return lambda t: ((.35 - .3 * smooth(t / D), -6.4 + .5 * smooth(t / 2.5) - 2.0 * smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)) + 1.1 * smooth((t - hung) / .8), .55), (-.62 * smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)), 0, .12 + .25 * smooth((t - hung) / .8)), 40, 0)
 
 
 def answer(W, S, o):
@@ -160,7 +160,7 @@ def answer(W, S, o):
     P = o['plan']; D = o['dur']; T = W.t0; e = P['end'] - T; night(W); d, H, ST, pl = board(W); r = W.r; sv, gd = W.mat('#dfe8ff', 'plastic', glow=9), W.mat('#ffc83d', 'plastic', glow=9); ss, gs = e + (76.17 - LYRIC), e + (78.35 - LYRIC)
     W.box((40, 40, .1), W.mat('#0c1238', 'felt'), (0, 0, -.3)); ph = phone(W, None, (0, -3.42, .3), (0, 0, 0), 1.05, '#2c3a9a', 1.0)
     for k in range(3): g = W.ring(.18 + .15 * k, .018, W.mat('#8fd0ff', 'plastic', glow=5), (0, 0, .09), parent=ph); W.move(g, lambda t, k=k: dict(scale=1 + .14 * math.sin(t * 7 - k)))
-    up = lambda i, j, z=.1: (lambda q: (q[0] * .62, q[1] * .62 + 1.3, z))(pl(i, j))
+    up = lambda i, j, z=.1: (lambda q: (q[0] * .53, q[1] * .60 + 1.3, z))(pl(i, j))
     for k, (i, j, v) in enumerate(d['stars']):
         for m, w0, w1 in ((W.mat('#cfd8ff', 'plastic', glow=5), -9, ss), (sv if k % 2 else gd, ss, 99)): q = W.ball(.05 + .05 * v, m, up(i, j), sub=2); W.move(q, lambda t, k=k, w0=w0, w1=w1: dict(scale=1 + .3 * math.sin(t * 6 + k), hide=not (w0 + (.004 * k if w0 > 0 else 0) <= t < w1 + .004 * k)))
     for n_, (a, b) in enumerate(d['pairs']):
