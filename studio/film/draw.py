@@ -18,7 +18,7 @@ class Set:
     def dress(self):
         """Haze by distance on every surface (cheap: no volume), and rippling light on whatever faces up."""
         for o in bpy.data.objects:                                                               # the painted sky is a shell round everything: it must not shade the sun
-            if o.type == 'MESH' and o.data.materials and o.data.materials[0] and o.data.materials[0].name.startswith('sky'): o.visible_shadow = False
+            if any(x.material and x.material.name.startswith('sky') for x in o.material_slots): o.visible_shadow = False
         for m in bpy.data.materials:
             if not m.use_nodes or m.get('nofog') or m.name.startswith('sky'): continue
             nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
@@ -59,6 +59,7 @@ def pose(moves, t):
             d = fn(t); L = list(d.get('loc', L)); R = list(d.get('rot', R)); q = d.get('sq', 1); k = d.get('scale', 1)
             for i, a in enumerate('xyz'): L[i] += d.get('d' + a, 0); R[i] += d.get('r' + a, 0)
             S = [S[0] * k / math.sqrt(q), S[1] * k / math.sqrt(q), S[2] * k * q]
+            if 'sq3' in d: S = [a * b for a, b in zip(s, d['sq3'])]
             if 'hide' in d: o.hide_render = bool(d['hide']); [setattr(c, 'hide_render', bool(d['hide'])) for c in o.children_recursive]
         o.location, o.rotation_euler, o.scale = L, R, [max(1e-4, x) for x in S]
 
