@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-12-26T02:31:07.996837Z",
+  "generated_at": "2026-12-26T03:44:17.750237Z",
   "items": [
-    {
-      "id": "2d82add4-6222-42fa-992d-020d03d48e3e",
-      "scheduled_for": "2026-12-26T12:40:00-05:00",
-      "rendered_at": "2026-12-26T02:31:07.996837Z",
-      "video_url": "https://factory.nickbenak.com/v/render-vintage_archive-2026-12-26/2d82add4-6222-42fa-992d-020d03d48e3e.mp4",
-      "caption": "one take, one song, every wall in the way\n🎧 Hair of the Dog – @close__quarters #spatialaudio #sounddesign #3danimation #audio",
-      "title": null,
-      "parts": {
-        "hook": "hook_01.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.283,
-        "anchor_y": 0.454,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "hair_of_the_dog",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Hair of the Dog – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "vintage_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-78f12b74-8e18-4c55-8fea-6b44fdcef505",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T16:20:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "fa02b105-ae46-427b-8703-4b25a2d51eb5",
       "scheduled_for": "2026-12-26T16:20:00-05:00",
