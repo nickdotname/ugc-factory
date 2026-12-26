@@ -9759,6 +9759,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_turbine_189797.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "turbine",
+   "seed": 189797,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "t0": 87.33,
+    "land": 11.73,
+    "steps": 18,
+    "swap": 5.23,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "field",
+    "rotor": "mill",
+    "yaw": "62",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
