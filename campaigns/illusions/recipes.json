@@ -9222,6 +9222,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_turbine_146417.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "turbine",
+   "seed": 146417,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "t0": 104.43,
+    "land": 12.07,
+    "steps": 13,
+    "swap": 5.47,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "snow",
+    "rotor": "three",
+    "yaw": "62",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {

@@ -10,7 +10,7 @@ cut hidden in its fastest moment and a sub-frame motion blur. The duo (red shirt
 studio/duo.py) are PS2 box people built like the rooftop's sitter, dancing on the beat in every place. Lettering: the
 song's title as a pixel neon sign in the store, the diner and over the rooftop parapet, the title block at the top in
 listen's type (TITLE / BY CLOSE QUARTERS / a line), the place's name popping in on each landing like a GTA district,
-the small credit line. The plain song (the page's `audio: instrumental` may swap the vocal out); nightly's end card.
+the small credit line. The plain song, vocal and all; nightly's end card.
 
     python3.11 studio/arcadetake_video.py SONG_DIR SEED OUT.mp4               (CQ_WINDOW="t0,t1")
     python3.11 studio/arcadetake_video.py SONG_DIR SEED SHEET.png --frames 20,140,250 (or auto)

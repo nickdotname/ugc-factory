@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-26 (Dylan: "I think we honestly just turn that off"): **the vocal stays in every video**. The 12-18 experiment that took it out of one video in four on seven pages (`audio: instrumental`) is removed from `nightly.py` and all 38 targets that asked for it; stare and afterglow keep their own vocal-free mix. Videos booked before this are left as they are ([[styles]]).
 - 2026-12-25 (Dylan: "I don't see the new loose change post on for today on the dashboard"): **the show is on the dashboard**. Its episodes go to Buffer by hand, so only `studio/show/posts.json` knew them, and days 1 to 3 were dropped as the old account's posts for having no song. `dash_data.py` reads that log; `post_file.py` writes the song and campaign into it.
 - 2026-12-25 (Dylan: "We only have 5 videos prepared for Sunday and only 3 for Monday"): **a top-up can fill more days**: `topup.yml` has a `days` input (1 = tomorrow, what every scheduled run does; up to 4). Days filled ahead stay full, so the nightly runs add nothing on top of them.
 - 2026-12-25: **sharper uploads** (Dylan: "a little more pixely than others on our more intense videos"): the nightly renders were held to 6 Mbit/s (4 for flat styles) at CRF 23, then encoded again at CRF 21 veryfast in the post step, then by Instagram. Now CRF 17 with a 20M ceiling, and the post step copies the picture when nothing changes it.
