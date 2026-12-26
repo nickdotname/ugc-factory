@@ -207,7 +207,7 @@ E[5] = [
      ("So today, they try being scary. And you told them what he is scared of.", dict(cam='two', set='plum', cast=DUO('idea', 'nod')))],
     [("The top comment said, he's scared of pickleball.", dict(cam='prop', prop="comment:he's scared of;pickle ball", cues=['top', "he's"], hold=.15)),
      ("Gary. The man who wants a pickleball court.", dict(cam='two', set='coral', cast=DUO('freeze', 'look'), hold=.15))],
-    [("So they test it. With one ball.", dict(cam='prop', prop='ball:', set='sky', stamp=('1 BALL', 'white', 'one'))),
+    [("So they test it. With one ball.", dict(cam='prop', prop='ball:', set='sky', hold=.1)),
      ("And Gary screams.", dict(cam='garyX', set='plum', cast=dict(gary=P('high', 0)), move=(0, 0, -.4))),
      ("It's his high note. The one only dogs can hear.", dict(cam='two', set='sea', cast=dict(gary=P('high', 0)), stamp=('ONLY DOGS', 'yellow', 'only'), hold=.1))],
     [("So all twelve dogs come running.", dict(cam='run', prop='run:', stamp=('12 DOGS', 'red', 'twelve'))),
