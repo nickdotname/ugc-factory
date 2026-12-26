@@ -8,8 +8,8 @@
    "what": "gravy · Family dinner / the roast is staring · sky",
    "posted": "2026-12-25T22:06:31.022168Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/a86df430-f676-483a-b4cb-63022551594a.mp4",
-   "score": 117.3,
-   "views": 1333,
+   "score": 117.4,
+   "views": 1340,
    "shares": 10,
    "saves": 6
   },
@@ -56,8 +56,8 @@
    "what": "city · editor",
    "posted": "2026-12-25T20:10:45.221358Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4",
-   "score": 67.5,
-   "views": 1155,
+   "score": 68.0,
+   "views": 1196,
    "shares": 0,
    "saves": 14
   },
@@ -74,6 +74,18 @@
    "saves": 10
   },
   {
+   "handle": "tiny.code.loops",
+   "song": "Hair of the Dog",
+   "style": "bauhaus",
+   "what": "pack · bauhaus",
+   "posted": "2026-12-25T17:59:12.390775Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/38196f6e-5ae4-41f1-bf00-8808e3312c1c.mp4",
+   "score": 63.4,
+   "views": 1542,
+   "shares": 0,
+   "saves": 12
+  },
+  {
    "handle": "psychedelic.station",
    "song": "Notta Problem",
    "style": "spirit",
@@ -81,21 +93,9 @@
    "posted": "2026-12-25T17:35:39.474868Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4",
    "score": 63.2,
-   "views": 723,
+   "views": 725,
    "shares": 4,
    "saves": 6
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Hair of the Dog",
-   "style": "bauhaus",
-   "what": "pack · bauhaus",
-   "posted": "2026-12-25T17:59:12.390775Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/38196f6e-5ae4-41f1-bf00-8808e3312c1c.mp4",
-   "score": 63.0,
-   "views": 1502,
-   "shares": 0,
-   "saves": 12
   }
  ]
 }
