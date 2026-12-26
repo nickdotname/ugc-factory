@@ -148,13 +148,15 @@ def card(s, style):
     return im
 
 
+GLOW = dict(sea=.12, ear=.26)                                                                          # bright films glow less: at .8 the sand and the little phone's screen burned out
 class Lens:
+    glow = .8
     def __init__(self, C, title, extra=None):
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); q = np.hypot((xx / W - .5) * .9, yy / H - .5); self.v = (1 - .34 * np.clip(q - .32, 0, 1) ** 1.4)[..., None]; self.C = [(a, b, card(s, st), st) for a, b, s, st in C]; self.extra = extra; r = np.random.default_rng(1); self.g = [np.asarray(Image.fromarray(r.normal(128, 9, (H // 2, W // 2)).clip(0, 255).astype(np.uint8)).resize((W, H), Image.BILINEAR), np.float32)[..., None] - 128 for _ in range(4)]
         cr = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(cr); o = dict(anchor='ls', fill=(255, 255, 255, 225), stroke_width=3, stroke_fill=(10, 10, 20, 130)); d.text((80, 1585), '♪', font=F('LiberationSans-Regular.ttf', 34), **o); d.text((112, 1585), title + ' · @close__quarters', font=F('Inter-Bold.otf', 30), **o); self.cr = cr
 
     def __call__(self, a, f, t):
-        im = Image.fromarray(a).resize((W, H), Image.LANCZOS); s = np.asarray(im.resize((W // 4, H // 4), Image.BOX), np.float32); hot = np.clip(s.max(-1, keepdims=True) - 205, 0, 50) / 50; bl = Image.fromarray((s * hot).astype(np.uint8)).filter(ImageFilter.GaussianBlur(11)).resize((W, H), Image.BICUBIC); x = np.asarray(im, np.float32); lo = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), np.float32); x = x + .5 * (x - lo) + np.asarray(bl, np.float32) * .8; x = x * self.v + self.g[f % 4] * .32
+        im = Image.fromarray(a).resize((W, H), Image.LANCZOS); s = np.asarray(im.resize((W // 4, H // 4), Image.BOX), np.float32); hot = np.clip(s.max(-1, keepdims=True) - 205, 0, 50) / 50; bl = Image.fromarray((s * hot).astype(np.uint8)).filter(ImageFilter.GaussianBlur(11)).resize((W, H), Image.BICUBIC); x = np.asarray(im, np.float32); lo = np.asarray(im.filter(ImageFilter.GaussianBlur(1.6)), np.float32); x = x + .5 * (x - lo) + np.asarray(bl, np.float32) * self.glow; x = x * self.v + self.g[f % 4] * .32
         im = Image.fromarray(np.clip(x, 0, 255).astype(np.uint8)).convert('RGBA'); im.alpha_composite(self.cr)
         if self.extra: self.extra(im, t)
         for a_, b_, c, st in self.C:
@@ -181,7 +183,7 @@ def _one(x): return LENS(np.frombuffer(x[1], np.uint8).reshape(x[2]), x[0], x[0]
 
 def main():
     global LENS, FPS
-    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name); FPS = M.FPS; y, C, title = globals()[name](P, M); LENS = Pixels(title) if hasattr(M, 'PIX') else Lens(C, title, getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
+    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name); FPS = M.FPS; y, C, title = globals()[name](P, M); Lens.glow = GLOW.get(name, .8); LENS = Pixels(title) if hasattr(M, 'PIX') else Lens(C, title, getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
     o = wave.open(tmp, 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y, -1, 1) * 32000).astype('<i2').tobytes()); o.close()
     ps = sorted(glob.glob(os.path.join(parts, name + '_p*.mp4')), key=lambda p: int(re.search(r'_p(\d+)\.', p)[1])); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', ps[0]]).decode().strip().split(','))
     fix = {}                                                                                      # pictures drawn again (NAME_f105-134.mp4) take the place of the first ones; the shorter span is the later one
