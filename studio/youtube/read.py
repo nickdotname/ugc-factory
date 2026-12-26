@@ -18,7 +18,7 @@ def one(p, out):
         if had + n > CAP: print('STOP %s: %d spent, needs %d, cap %d' % (p['name'], had, n, CAP), flush=True); return
         E.guard('youtube', E.cost(text, m))
         body = dict(text=text, model_id=m, voice_settings=st, seed=int(k[:7], 16))
-        try: r, h = E._http('%s/v1/text-to-speech/%s/with-timestamps?output_format=mp3_44100_192' % (E.API, v['id']), body, {'xi-api-key': E._key()}, timeout=180)
+        try: r, h = E._http('%s/v1/text-to-speech/%s/with-timestamps?output_format=mp3_44100_128' % (E.API, v['id']), body, {'xi-api-key': E._key()}, timeout=180)
         except urllib.error.HTTPError as e: print('REFUSED %s: %d %s' % (p['name'], e.code, e.read()[:200].decode('utf8', 'replace').replace(E._key(), '***')), flush=True); return
         paid = int(float(h.get('character-cost') or n)); al = r.get('alignment') or r.get('normalized_alignment') or {}
         rec = dict(text=text, voice=v['name'], id=v['id'], model=m, settings=st, credits=paid, words=E.words_of(al) if al else [], audio=r['audio_base64'])
