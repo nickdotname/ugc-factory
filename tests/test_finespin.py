@@ -1,6 +1,7 @@
 """finespin (rotation.illusions, studio/finespin_video.py): one clock turns it, the lighting never touches that, and the words name the way the lit half goes."""
 import os, sys
-import numpy as np, pytest
+import pytest
+np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('PIL'); pytest.importorskip('librosa'); pytest.importorskip('soundfile')
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'studio'))
 import finespin_video as F
 

@@ -1,7 +1,8 @@
 """stillswim (eye.trick.lab, studio/stillswim_video.py): not one outline moves, the light goes round under three times a second, and what is left in
 the picture (its motion energy) points the way the words and the bars say."""
 import os, sys
-import cv2, numpy as np, pytest
+import pytest
+np = pytest.importorskip('numpy'); cv2 = pytest.importorskip('cv2'); pytest.importorskip('PIL'); pytest.importorskip('librosa'); pytest.importorskip('soundfile')
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'studio'))
 import stillswim_video as S
 
