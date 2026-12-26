@@ -5225,6 +5225,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_kickgame_770468.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "kickgame",
+   "seed": 770468,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     17,
+     92,
+     114,
+     131,
+     154,
+     188,
+     205,
+     223,
+     245,
+     257,
+     268,
+     280,
+     291,
+     314,
+     337,
+     349,
+     360,
+     372,
+     383,
+     406
+    ],
+    "final": 429,
+    "traps": [
+     420
+    ],
+    "levels": [
+     0.0,
+     2.732,
+     7.306
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "switch",
+    "crowd": "robots",
+    "speed": "rush",
+    "palette": "aurora",
+    "duo": "elf",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
