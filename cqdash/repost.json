@@ -50,6 +50,18 @@
    "saves": 0
   },
   {
+   "handle": "tiny.code.loops",
+   "song": "Won't Be the Same Again",
+   "style": "tinycode",
+   "what": "city · editor",
+   "posted": "2026-12-25T20:10:45.221358Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4",
+   "score": 67.5,
+   "views": 1155,
+   "shares": 0,
+   "saves": 14
+  },
+  {
    "handle": "ascii.terminal.dreams",
    "song": "Silver and Gold",
    "style": "cover_ascii",
@@ -75,27 +87,15 @@
   },
   {
    "handle": "tiny.code.loops",
-   "song": "Won't Be the Same Again",
-   "style": "tinycode",
-   "what": "city · editor",
-   "posted": "2026-12-25T20:10:45.221358Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4",
-   "score": 62.7,
-   "views": 1072,
+   "song": "Hair of the Dog",
+   "style": "bauhaus",
+   "what": "pack · bauhaus",
+   "posted": "2026-12-25T17:59:12.390775Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/38196f6e-5ae4-41f1-bf00-8808e3312c1c.mp4",
+   "score": 63.0,
+   "views": 1502,
    "shares": 0,
-   "saves": 13
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Myth of Sisyphus",
-   "style": "tinycode",
-   "what": "planet · editor",
-   "posted": "2026-12-25T22:24:35.505207Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/1748a09e-4303-4c93-83d8-713c76d12ac1.mp4",
-   "score": 54.7,
-   "views": 1473,
-   "shares": 3,
-   "saves": 4
+   "saves": 12
   }
  ]
 }
