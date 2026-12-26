@@ -422,7 +422,8 @@
     "coins"
    ],
    "place": [
-    "studio"
+    "studio",
+    "morning"
    ]
   }
  },
@@ -9172,6 +9173,55 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_mirrorshape_681605.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "mirrorshape",
+   "seed": 681605,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.88262605042016,
+    "land": 6.87,
+    "pair": [
+     [
+      "circle",
+      "square"
+     ]
+    ],
+    "outlines": [
+     {
+      "camera": 0.9983636066110293,
+      "mirror": 1.0,
+      "turned_camera": 0.9910826981394968,
+      "turned_mirror": 0.9891743299407665
+     }
+    ],
+    "caption": "one block, two shapes",
+    "lift": -0.0,
+    "trial": true
+   },
+   "knobs": {
+    "pair": "round",
+    "place": "morning",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
@@ -9712,7 +9762,7 @@
     "coins"
    ],
    "place": [
-    "studio"
+    "morning"
    ]
   }
  },
