@@ -7213,8 +7213,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-88a90b42-b1a2-4a2f-9559-a616e17b0938",
+      "post_ids": {
+        "earth_ig": "igo-88a90b42-b1a2-4a2f-9559-a616e17b0938"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
