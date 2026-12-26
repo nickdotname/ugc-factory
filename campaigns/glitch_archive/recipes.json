@@ -3451,6 +3451,164 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_bytes_739717.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "bytes",
+   "seed": 739717,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 48.95,
+    "t1": 62.47,
+    "photo": "irises",
+    "title": "Irises",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "bytes": 758142,
+    "edits": [
+     [
+      421699,
+      34,
+      247
+     ],
+     [
+      575522,
+      251,
+      134
+     ],
+     [
+      321074,
+      47,
+      147
+     ],
+     [
+      489614,
+      201,
+      98
+     ],
+     [
+      223206,
+      67,
+      146
+     ],
+     [
+      417218,
+      115,
+      60
+     ],
+     [
+      153916,
+      251,
+      28
+     ],
+     [
+      346147,
+      179,
+      229
+     ],
+     [
+      544313,
+      81,
+      172
+     ],
+     [
+      111053,
+      159,
+      207
+     ],
+     [
+      293753,
+      223,
+      170
+     ],
+     [
+      70125,
+      108,
+      225
+     ],
+     [
+      211211,
+      205,
+      36
+     ],
+     [
+      370311,
+      140,
+      205
+     ],
+     [
+      44918,
+      69,
+      165
+     ],
+     [
+      338038,
+      108,
+      214
+     ],
+     [
+      107944,
+      54,
+      117
+     ],
+     [
+      218707,
+      121,
+      36
+     ],
+     [
+      35958,
+      56,
+      157
+     ],
+     [
+      242522,
+      72,
+      58
+     ],
+     [
+      47395,
+      171,
+      21
+     ],
+     [
+      198816,
+      248,
+      22
+     ],
+     [
+      75105,
+      105,
+      69
+     ],
+     [
+      83528,
+      68,
+      160
+     ]
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "photo": "irises",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -3643,12 +3801,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": null,
    "glitch": null,
    "touch": null,
-   "bytes": null
+   "bytes": 7
   },
   "subjects": {
    "sides": 2,
