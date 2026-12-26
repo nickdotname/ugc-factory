@@ -2043,6 +2043,41 @@
       "trial_post_ids": [
         "6b2f40121190b2fe84de662d"
       ]
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-26T09:33:17.278612Z",
+      "item_id": "a2e468d1-9c8b-493d-b080-4a9cbcac1332",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "band practice, more or less\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
+      "title": null,
+      "creative": "notta_problem",
+      "captions": {
+        "instagram": "band practice, more or less\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.719,
+        "anchor_y": 0.256,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
