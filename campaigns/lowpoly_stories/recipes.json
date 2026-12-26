@@ -4041,6 +4041,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s06_onetake_536302.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "onetake",
+   "seed": 536302,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 128.1866,
+    "t1": 152.1866,
+    "route": [
+     "desert",
+     "rooftop",
+     "moon",
+     "subway",
+     "reef",
+     "stage"
+    ],
+    "stunts": [
+     "whip",
+     "roll",
+     "push",
+     "loop",
+     "orbit"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "desert",
+    "palette": "neon",
+    "pace": "six",
+    "look": "blox",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -4276,7 +4326,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "onetake": 10,
    "lowpoly": 36,
