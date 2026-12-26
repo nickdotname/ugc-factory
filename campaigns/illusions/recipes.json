@@ -9546,6 +9546,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_freeze_814411.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "freeze",
+   "seed": 814411,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 66.7829,
+    "land": 10.67,
+    "balls": 534,
+    "spin": 0.34,
+    "cycle": 1.9,
+    "free": 15.27,
+    "lift": -2.2,
+    "trial": true
+   },
+   "knobs": {
+    "form": "rings",
+    "change": "colour",
+    "palette": "leaf",
+    "way": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
