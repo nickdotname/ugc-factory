@@ -2651,6 +2651,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_notes_792826.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "notes",
+   "seed": 792826,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "caption": "not today specifically",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n177",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s03_notes_752063.mp4",
+   "song": "evil-close-quarters",
+   "section": "s03",
+   "style": "notes",
+   "seed": 752063,
+   "window": [
+    65.57,
+    74.46
+   ],
+   "plan": {
+    "caption": "gonna eat and find out",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n166",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.66,
+    "drums": 0.94,
+    "bass": 0.68,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -2697,12 +2773,10 @@
     "n167",
     "n168",
     "n169",
-    "n170",
     "n171",
     "n172",
     "n173",
     "n174",
-    "n175",
     "n176",
     "n177",
     "n178",
@@ -2762,7 +2836,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "notes": null
   },
