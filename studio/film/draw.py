@@ -18,7 +18,7 @@ class Set:
     def dress(self):
         """Haze by distance on every surface (cheap: no volume), and rippling light on whatever faces up."""
         for m in bpy.data.materials:
-            if not m.use_nodes or m.get('nofog'): continue
+            if not m.use_nodes or m.get('nofog') or m.name.startswith('sky'): continue
             nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
             if not out or not out.inputs[0].links: continue
             src = out.inputs[0].links[0].from_socket
@@ -43,9 +43,7 @@ def scene(w, spp, bg):
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
     if hasattr(cy, 'denoising_quality'): cy.denoising_quality = 'BALANCED'; cy.denoising_prefilter = 'FAST'
     cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 0; cy.transparent_max_bounces = 16; cy.use_light_tree = True; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.use_animated_seed = False
-    sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, w * 16 // 9, 100; im = sc.render.image_settings; im.file_format = 'PNG'; im.color_mode = 'RGB'; im.compression = 5; sc.view_settings.view_transform = 'AgX'
-    try: sc.view_settings.look = 'AgX - Punchy'
-    except Exception: pass
+    sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, w * 16 // 9, 100; im = sc.render.image_settings; im.file_format = 'PNG'; im.color_mode = 'RGB'; im.compression = 5; sc.view_settings.view_transform = 'Khronos PBR Neutral'      # keeps the paint's own colours (AgX greyed them)
     sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; b = sc.world.node_tree.nodes['Background']; b.inputs[0].default_value = (*kit.lin(bg[0]), 1); b.inputs[1].default_value = bg[1]
     cd = bpy.data.cameras.new('cam'); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_start = .02; cd.clip_end = 600; cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'; return sc, cam, cd
 
