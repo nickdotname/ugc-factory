@@ -855,6 +855,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-26T02:34:33.044029Z",
+      "item_id": "934bc834-4c10-46ce-89c8-e6ec3599ffbf",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "just a little\n🎧 Subway Maintenance – @close__quarters #situationship #mixedsignals #relatable",
+      "title": null,
+      "creative": "subway_maintenance",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.691,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-cf9759a1-7906-4bed-bb80-d64c3c83eeea",
+      "post_ids": {
+        "date_ig": "igo-cf9759a1-7906-4bed-bb80-d64c3c83eeea"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "49cb002bead6a3b57cd36ab82425badc05966ab3672d3895219efa0a7bbd62b3",
+      "timestamp": "2026-12-26T02:34:33.044029Z",
+      "item_id": "51eaa4f4-2105-4cb0-9c2d-28a9ec209875",
+      "hook": "hook_01.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "heart attack over nothing\n🎧 Hair of the Dog – @close__quarters #talkingstage #relatable #datinghumor",
+      "title": null,
+      "creative": "hair_of_the_dog",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.568,
+        "anchor_y": 0.548,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-00e715d4-31b9-48e7-82f6-9f0183067f57",
+      "post_ids": {
+        "date_ig": "igo-00e715d4-31b9-48e7-82f6-9f0183067f57"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }

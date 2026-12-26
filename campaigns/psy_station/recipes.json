@@ -10818,6 +10818,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05-s07_spirit_26133.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05-s07",
+   "style": "spirit",
+   "seed": 26133,
+   "window": [
+    127.0,
+    181.99
+   ],
+   "plan": {
+    "t0": 127.0,
+    "t1": 180.84,
+    "script": "stopped",
+    "trial": true
+   },
+   "knobs": {
+    "script": "stopped",
+    "being": "frog",
+    "place": "lake",
+    "spirit": "lime",
+    "spiritvoice": "echo",
+    "voice": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.72,
+    "bass": 0.26,
+    "other": 0.54
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -11615,12 +11653,12 @@
    },
    "place": {
     "room": 1.0,
-    "forest": 1.0,
-    "desert": 3.0,
-    "rooftop": 5.0,
-    "lake": 3.0,
-    "cave": 0.3,
-    "beach": 4.0
+    "forest": 2.0,
+    "desert": 0.3,
+    "rooftop": 0.7,
+    "lake": 7.0,
+    "cave": 1.0,
+    "beach": 1.0
    }
   }
  },
@@ -12048,12 +12086,12 @@
     "valve"
    ],
    "spirit": [
-    "silver",
-    "gold"
+    "lime",
+    "teal"
    ],
    "spiritvoice": [
-    "nicole",
-    "emma"
+    "daniel",
+    "echo"
    ],
    "paper": [
     "teal",

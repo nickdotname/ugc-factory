@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-25T12:02:03.604685Z",
+  "generated_at": "2026-12-26T02:33:24.386959Z",
   "items": [
     {
-      "id": "4db1d852-a6c9-4eb5-92c9-7ae495b807da",
-      "scheduled_for": "2026-12-25T12:32:00-05:00",
-      "rendered_at": "2026-12-25T09:37:57.718589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-25/4db1d852-a6c9-4eb5-92c9-7ae495b807da.mp4",
-      "caption": "somebody left the lights on in all four\n🎧 Notta Problem – @close__quarters #nostalgia #dreamcore #liminalspace #lowpoly",
+      "id": "2260c2d1-8f5e-4e25-bea4-ac477d6a3142",
+      "scheduled_for": "2026-12-26T12:32:00-05:00",
+      "rendered_at": "2026-12-26T02:33:24.386959Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-26/2260c2d1-8f5e-4e25-bea4-ac477d6a3142.mp4",
+      "caption": "you were small enough to fit in there once\n🎧 Passage (Waiting) – @close__quarters #nostalgia #childhoodmemories #diorama #corememory",
       "title": null,
       "parts": {
-        "hook": "hook_14.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.55,
-        "anchor_y": 0.375,
+        "anchor_x": 0.295,
+        "anchor_y": 0.56,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
-      "cover_at_ms": 19500,
+      "cover_at_ms": 7500,
       "posts": [
         {
           "account": "nostalgia_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-cbd11fde-1d7d-4be4-9c2d-c624afa63459",
+          "buffer_post_id": "igo-bd9f2574-c228-4dc4-99ca-d08691f3ae05",
           "last_error": null,
-          "scheduled_for": "2026-12-26T19:08:00-05:00"
+          "scheduled_for": "2026-12-27T19:08:00-05:00"
         }
       ],
       "captions": {},
@@ -55,75 +55,22 @@
       "last_error": null
     },
     {
-      "id": "799fe058-db7d-4705-b208-0b31f8c8a0cd",
-      "scheduled_for": "2026-12-25T14:44:00-05:00",
-      "rendered_at": "2026-12-25T09:37:57.718589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-25/799fe058-db7d-4705-b208-0b31f8c8a0cd.mp4",
-      "caption": "nobody told us it was the last summer\n🎧 Epilogue: Dismissal – @close__quarters #nostalgic #y2k #memories #ps2aesthetic",
+      "id": "efe5a6bf-3e43-4658-b43e-13f0d451fd99",
+      "scheduled_for": "2026-12-26T14:44:00-05:00",
+      "rendered_at": "2026-12-26T02:33:24.386959Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-26/efe5a6bf-3e43-4658-b43e-13f0d451fd99.mp4",
+      "caption": "everything stopped for this\n🎧 Passage (Waiting) – @close__quarters #2000skid #nostalgic #throwback #crttv",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.513,
-        "anchor_y": 0.383,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6f55600b-30d4-40bf-a58e-a5886eb9ee99",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T12:32:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "1c4f39b4-c14d-4085-a723-028d417aa213",
-      "scheduled_for": "2026-12-25T16:56:00-05:00",
-      "rendered_at": "2026-12-25T09:37:57.718589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-25/1c4f39b4-c14d-4085-a723-028d417aa213.mp4",
-      "caption": "september 2003 felt like it would last forever\n🎧 Passage (Waiting) – @close__quarters #nostalgia #2000s #childhood #ps2",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.691,
-        "anchor_y": 0.556,
+        "anchor_x": 0.47,
+        "anchor_y": 0.262,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -139,18 +86,18 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 9000,
+      "cover_at_ms": 9500,
       "posts": [
         {
           "account": "nostalgia_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-75df50d2-7c07-4f7a-a6d8-ed6779c2044d",
+          "buffer_post_id": "igo-f90235e1-ba0f-452f-ab5a-3c41374f8f9c",
           "last_error": null,
-          "scheduled_for": "2026-12-27T16:56:00-05:00"
+          "scheduled_for": "2026-12-28T12:32:00-05:00"
         }
       ],
       "captions": {},
@@ -161,24 +108,130 @@
       "last_error": null
     },
     {
-      "id": "8df313e3-c963-4d54-a8ff-ec169c3417ad",
-      "scheduled_for": "2026-12-25T19:08:00-05:00",
-      "rendered_at": "2026-12-25T09:37:57.718589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-25/8df313e3-c963-4d54-a8ff-ec169c3417ad.mp4",
-      "caption": "the paper plane you threw in third grade is still going\n🎧 Epilogue: Dismissal – @close__quarters #nostalgia #paperplane #childhoodmemories #3danimation",
+      "id": "40ba695d-8387-4090-a91b-3c0a4317e502",
+      "scheduled_for": "2026-12-26T16:56:00-05:00",
+      "rendered_at": "2026-12-26T02:33:24.386959Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-26/40ba695d-8387-4090-a91b-3c0a4317e502.mp4",
+      "caption": "you get one night back\n🎧 Talk – @close__quarters #nostalgia #dreamcore #liminalspace #lowpoly",
       "title": null,
       "parts": {
-        "hook": "hook_12.mp4",
+        "hook": "hook_07.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.323,
-        "anchor_y": 0.57,
+        "anchor_x": 0.723,
+        "anchor_y": 0.581,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Talk · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 12500,
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-c283ec0a-3f14-4eea-a1f8-b585c6c3d1be",
+          "last_error": null,
+          "scheduled_for": "2026-12-27T21:20:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "ed6aca3f-ca93-471b-8539-618f318a5bb4",
+      "scheduled_for": "2026-12-26T19:08:00-05:00",
+      "rendered_at": "2026-12-26T02:33:24.386959Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-26/ed6aca3f-ca93-471b-8539-618f318a5bb4.mp4",
+      "caption": "you can still smell the carpet\n🎧 Recess (Rewind) – @close__quarters #2000skids #nostalgiacore #childhoodmemories #lowpoly",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.548,
+        "anchor_y": 0.715,
         "rotate_deg": 0.0,
         "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Recess (Rewind). band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
+      "posts": [
+        {
+          "account": "nostalgia_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-bdd208fd-bd70-44f3-8cdb-6a544d303ecc",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T14:44:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "6a772855-15d4-425d-bfd2-bd853046cb0c",
+      "scheduled_for": "2026-12-26T21:20:00-05:00",
+      "rendered_at": "2026-12-26T02:33:24.386959Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-26/6a772855-15d4-425d-bfd2-bd853046cb0c.mp4",
+      "caption": "summer ended. it still felt endless\n🎧 Passage (Waiting) – @close__quarters #childhood #2000s #liminal #nostalgia",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.389,
+        "anchor_y": 0.691,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -187,76 +240,23 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "epilogue_dismissal",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 2500,
+      "cover_at_ms": 5000,
       "posts": [
         {
           "account": "nostalgia_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-12310e58-d455-4fbf-9364-4b211cfead48",
+          "buffer_post_id": "igo-54a334a5-5375-4a2a-b0fc-119b349a53bc",
           "last_error": null,
-          "scheduled_for": "2026-12-27T14:44:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "ffb7e205-fadf-468d-8d18-f6788f64f77e",
-      "scheduled_for": "2026-12-25T21:20:00-05:00",
-      "rendered_at": "2026-12-25T09:37:57.718589Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nostalgia-2026-12-25/ffb7e205-fadf-468d-8d18-f6788f64f77e.mp4",
-      "caption": "there was nothing on and it was the best night ever\n🎧 Epilogue: Dismissal – @close__quarters #childhood #early2000s #nostalgia #corememory",
-      "title": null,
-      "parts": {
-        "hook": "hook_13.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.43,
-        "anchor_y": 0.621,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Epilogue: Dismissal · @close__quarters · EDUCATION (2026)",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "nostalgia_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2a4bc4e9-776e-4806-aa60-459f4edc6282",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T16:56:00-05:00"
+          "scheduled_for": "2026-12-28T16:56:00-05:00"
         }
       ],
       "captions": {},

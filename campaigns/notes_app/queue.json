@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-25T21:23:49.549823Z",
+  "generated_at": "2026-12-26T02:35:29.456964Z",
   "items": [
     {
-      "id": "d5a94a42-7fe0-4292-9cd5-7a8b38894ffe",
-      "scheduled_for": "2026-12-25T18:11:00-05:00",
-      "rendered_at": "2026-12-25T21:23:49.549823Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-25/d5a94a42-7fe0-4292-9cd5-7a8b38894ffe.mp4",
-      "caption": "pick one\n🎧 Passage (Waiting) – @close__quarters #notesapp #thoughts #relatable #vibes",
+      "id": "d33d0104-0a92-4bd4-911c-99594ac335b1",
+      "scheduled_for": "2026-12-26T12:41:00-05:00",
+      "rendered_at": "2026-12-26T02:35:29.456964Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-26/d33d0104-0a92-4bd4-911c-99594ac335b1.mp4",
+      "caption": "not today specifically\n🎧 Passage (Waiting) – @close__quarters #notesapp #latenightthoughts #relatable",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.509,
-        "anchor_y": 0.66,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.689,
+        "anchor_y": 0.532,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
       "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "the sound is Passage (Waiting), by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 4000,
+      "cover_at_ms": 5000,
       "posts": [
         {
           "account": "notes_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-1c395fd7-e961-4304-a326-29de3518cd5d",
+          "buffer_post_id": "igo-387751bb-747c-4b4e-99fc-f879ad3afb7d",
           "last_error": null,
-          "scheduled_for": "2026-12-26T12:41:00-05:00"
+          "scheduled_for": "2026-12-27T12:41:00-05:00"
         }
       ],
       "captions": {},
@@ -55,22 +55,22 @@
       "last_error": null
     },
     {
-      "id": "c75d5fb1-e1b7-4be5-a88d-329517b99900",
-      "scheduled_for": "2026-12-26T12:41:00-05:00",
-      "rendered_at": "2026-12-25T21:23:49.549823Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-25/c75d5fb1-e1b7-4be5-a88d-329517b99900.mp4",
-      "caption": "its whatever\n🎧 Prologue: Before – @close__quarters #notesapp #relatable #thoughts #latenight",
+      "id": "ea884ee6-fb2d-4d66-972d-952f170cf798",
+      "scheduled_for": "2026-12-26T18:11:00-05:00",
+      "rendered_at": "2026-12-26T02:35:29.456964Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-26/ea884ee6-fb2d-4d66-972d-952f170cf798.mp4",
+      "caption": "gonna eat and find out\n🎧 Evil Close Quarters – @close__quarters #relatable #overthinking #mood",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.264,
-        "anchor_y": 0.403,
+        "anchor_x": 0.591,
+        "anchor_y": 0.479,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -79,14 +79,14 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "evil_close_quarters",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
       "cover_at_ms": 4000,
       "posts": [
@@ -95,9 +95,9 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-c5963b21-57b0-4d88-85aa-59ee1cd51832",
+          "buffer_post_id": "igo-4e079229-cc8b-42b9-83de-3c026a8e1ef5",
           "last_error": null,
-          "scheduled_for": "2026-12-26T18:11:00-05:00"
+          "scheduled_for": "2026-12-27T18:11:00-05:00"
         }
       ],
       "captions": {},

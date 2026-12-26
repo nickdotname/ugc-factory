@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-25T21:26:22.808776Z",
+  "generated_at": "2026-12-26T02:34:33.044029Z",
   "items": [
     {
-      "id": "80d6cbe4-c828-408d-b9a8-f76e13a85c14",
-      "scheduled_for": "2026-12-25T17:34:00-05:00",
-      "rendered_at": "2026-12-25T21:26:22.808776Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-25/80d6cbe4-c828-408d-b9a8-f76e13a85c14.mp4",
-      "caption": "just wondering\n🎧 Prologue: Before – @close__quarters #situationship #relatable #mood",
+      "id": "934bc834-4c10-46ce-89c8-e6ec3599ffbf",
+      "scheduled_for": "2026-12-26T12:04:00-05:00",
+      "rendered_at": "2026-12-26T02:34:33.044029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-26/934bc834-4c10-46ce-89c8-e6ec3599ffbf.mp4",
+      "caption": "just a little\n🎧 Subway Maintenance – @close__quarters #situationship #mixedsignals #relatable",
       "title": null,
       "parts": {
         "hook": "hook_02.mp4",
@@ -16,9 +16,9 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.566,
-        "anchor_y": 0.687,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.328,
+        "anchor_y": 0.691,
+        "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -26,25 +26,25 @@
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "prologue",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Prologue: Before — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 3500,
+      "cover_at_ms": 4000,
       "posts": [
         {
           "account": "date_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-75549b4d-b9ea-4867-9418-05764a665ef8",
+          "buffer_post_id": "igo-cf9759a1-7906-4bed-bb80-d64c3c83eeea",
           "last_error": null,
-          "scheduled_for": "2026-12-26T12:04:00-05:00"
+          "scheduled_for": "2026-12-27T12:04:00-05:00"
         }
       ],
       "captions": {},
@@ -55,22 +55,22 @@
       "last_error": null
     },
     {
-      "id": "15efc509-6067-4029-b22d-0820287906ab",
-      "scheduled_for": "2026-12-26T12:04:00-05:00",
-      "rendered_at": "2026-12-25T21:26:22.808776Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-25/15efc509-6067-4029-b22d-0820287906ab.mp4",
-      "caption": "so chill\n🎧 Suspended – @close__quarters #situationship #talkingstage #relatable",
+      "id": "51eaa4f4-2105-4cb0-9c2d-28a9ec209875",
+      "scheduled_for": "2026-12-26T17:34:00-05:00",
+      "rendered_at": "2026-12-26T02:34:33.044029Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_date-2026-12-26/51eaa4f4-2105-4cb0-9c2d-28a9ec209875.mp4",
+      "caption": "heart attack over nothing\n🎧 Hair of the Dog – @close__quarters #talkingstage #relatable #datinghumor",
       "title": null,
       "parts": {
-        "hook": "hook_02.mp4",
+        "hook": "hook_01.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.456,
-        "anchor_y": 0.715,
+        "anchor_x": 0.568,
+        "anchor_y": 0.548,
         "rotate_deg": -0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -81,23 +81,23 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "suspended",
+      "creative": "hair_of_the_dog",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Suspended – @close__quarters (EDUCATION, out now)",
+      "first_comment": "♪ Hair of the Dog — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 4500,
+      "cover_at_ms": 5000,
       "posts": [
         {
           "account": "date_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-33c6b8d8-59bc-4a33-87ee-34f0532e7ac9",
+          "buffer_post_id": "igo-00e715d4-31b9-48e7-82f6-9f0183067f57",
           "last_error": null,
-          "scheduled_for": "2026-12-26T17:34:00-05:00"
+          "scheduled_for": "2026-12-27T17:34:00-05:00"
         }
       ],
       "captions": {},

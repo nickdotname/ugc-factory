@@ -3668,6 +3668,38 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_boss_818201.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "boss",
+   "seed": 818201,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.1381,
+    "t1": 74.18010000000001
+   },
+   "knobs": {
+    "boss": "cart",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {

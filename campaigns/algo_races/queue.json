@@ -1,23 +1,78 @@
 {
-  "generated_at": "2026-12-25T12:02:04.982030Z",
+  "generated_at": "2026-12-26T02:31:20.474187Z",
   "items": [
     {
-      "id": "aaae334f-26f3-430d-b949-4876f0d56c37",
-      "scheduled_for": "2026-12-25T12:26:00-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/aaae334f-26f3-430d-b949-4876f0d56c37.mp4",
-      "caption": "four vacuums, seven rooms, one table\n[robot vacuum] [robot race] [coverage algorithm] [algorithms]\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "id": "be105066-035c-4b58-8113-29505b7256c0",
+      "scheduled_for": "2026-12-25T22:20:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/be105066-035c-4b58-8113-29505b7256c0.mp4",
+      "caption": "they can't see the whole board. you can\n🎧 Subway Maintenance – @close__quarters #algorithms #computerscience #coding #programming #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_12.mp4",
+        "hook": "hook_06.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.621,
-        "anchor_y": 0.748,
+        "anchor_x": 0.336,
+        "anchor_y": 0.275,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-ddb66de1-909f-4f0d-843c-e076066d57a7",
+          "last_error": null,
+          "scheduled_for": "2026-12-27T19:02:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "af1871bf-de91-4bf0-8ec7-c2a781980911",
+      "scheduled_for": "2026-12-26T12:26:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/af1871bf-de91-4bf0-8ec7-c2a781980911.mp4",
+      "caption": "it's a land grab with manners\n[algorithm visualization] [territory simulation] [computer science] [algorithms]\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_15.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.744,
+        "anchor_y": 0.415,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
@@ -44,9 +99,9 @@
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-c502d321-9be4-4a81-99a4-12780d759028",
+          "buffer_post_id": "igo-5146afe7-b59d-4a01-aa6d-f4b9e72c056d",
           "last_error": null,
-          "scheduled_for": "2026-12-26T14:52:40-05:00"
+          "scheduled_for": "2026-12-27T21:14:00-05:00"
         }
       ],
       "captions": {},
@@ -57,464 +112,24 @@
       "last_error": null
     },
     {
-      "id": "6aee8fbe-df1d-49bb-8d55-75b071ecaa54",
-      "scheduled_for": "2026-12-25T13:39:20-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4",
-      "caption": "long grass forgives nothing\n[mowing] [algorithm race] [simulation] [coding]\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #lawnmower #lawnstripes #simulation",
+      "id": "9091bf4e-3d50-427b-bbf8-2b8100465699",
+      "scheduled_for": "2026-12-26T13:32:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4",
+      "caption": "same mower, same grass, a different idea of mowing\nmowing · algorithm race · simulation · coding\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #lawnmower #lawnstripes #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_13.mp4",
+        "hook": "hook_21.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.574,
-        "anchor_y": 0.477,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5c09a3f8-cc9a-4a8e-8fad-fafb967c789d",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T16:06:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "77c16ae2-f881-4d32-a0d6-c4b14e2fa01d",
-      "scheduled_for": "2026-12-25T14:52:40-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4",
-      "caption": "same plow, same snow, a different idea of a route\n[snow plow] [snow removal] [coverage algorithm] [algorithms]\n🎧 Talk – @close__quarters #algorithms #computerscience #snowplow #snowremoval #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.375,
-        "anchor_y": 0.728,
+        "anchor_x": 0.66,
+        "anchor_y": 0.258,
         "rotate_deg": 0.0,
         "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-967811f7-3135-4b4b-84bb-a8d224169757",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T17:19:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "8de14e79-e605-40a9-b2c9-ddadc8b80513",
-      "scheduled_for": "2026-12-25T16:06:00-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/8de14e79-e605-40a9-b2c9-ddadc8b80513.mp4",
-      "caption": "which strategy would you have picked?\n[algorithm visualization] [territory simulation] [computer science] [algorithms]\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_15.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.264,
-        "anchor_y": 0.393,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-cf12f93c-4b3b-4f14-a9ce-398cbe33b65b",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T18:32:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "67348f2b-7c0e-4fe3-ad81-291f6f2636f0",
-      "scheduled_for": "2026-12-25T17:19:20-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/67348f2b-7c0e-4fe3-ad81-291f6f2636f0.mp4",
-      "caption": "the one in the lead early isn't always the one at the end\nalgorithm visualization · territory simulation · computer science · algorithms\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #coding #programming #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.597,
-        "anchor_y": 0.364,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-2ddbd555-91c0-4bac-b818-17bf059a27f6",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T20:59:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "e802bee4-4709-427f-8df9-6f66d2733e69",
-      "scheduled_for": "2026-12-25T18:32:40-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/e802bee4-4709-427f-8df9-6f66d2733e69.mp4",
-      "caption": "they're all right. they're just not all early\npi · calculating pi · archimedes · math visualization\n🎧 Notta Problem – @close__quarters #algorithms #math #pi #computerscience #coding",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.577,
-        "anchor_y": 0.279,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-3bc8a250-525a-4d2c-bb7f-c268bf9a64b5",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T12:26:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0295de51-77cd-462a-9f3e-05696e6ea0bd",
-      "scheduled_for": "2026-12-25T19:46:00-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4",
-      "caption": "the plan matters more than the motor\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_17.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.321,
-        "anchor_y": 0.662,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Notta Problem, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 9500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-acd12c41-6a85-4ab1-92b5-542a26ab2300",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T19:46:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "12fa06e3-3bb1-40dd-855a-881d41f6fb93",
-      "scheduled_for": "2026-12-25T20:59:20-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/12fa06e3-3bb1-40dd-855a-881d41f6fb93.mp4",
-      "caption": "one crumb is still a dirty floor\nrobotics · algorithm race · simulation · coding\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_11.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.646,
-        "anchor_y": 0.732,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "prologue",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5219f537-51ff-4bef-a18e-a58d65f13d85",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T13:32:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f9765a5d-8309-400f-8961-686b51be6909",
-      "scheduled_for": "2026-12-25T22:12:40-05:00",
-      "rendered_at": "2026-12-25T09:34:00.097975Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/f9765a5d-8309-400f-8961-686b51be6909.mp4",
-      "caption": "one hand on the wall is a real way through a maze\n🎧 Notta Problem – @close__quarters #algorithms #mazesolver #computerscience #simulation #coding",
-      "title": null,
-      "parts": {
-        "hook": "hook_16.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.407,
-        "anchor_y": 0.313,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Notta Problem. band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9b7451a6-bb42-4826-9dbb-818cd01997d3",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T14:38:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "d5b639df-f2d2-4a59-8fd1-6f058926af18",
-      "scheduled_for": "2026-12-26T12:26:00-05:00",
-      "rendered_at": "2026-12-25T11:57:54.857750Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/d5b639df-f2d2-4a59-8fd1-6f058926af18.mp4",
-      "caption": "they start together. that's the last time they're together\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.287,
-        "anchor_y": 0.287,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
         "grain": 0.0,
@@ -528,18 +143,20 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Won't Be the Same Again, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 11000,
+      "first_comment": "this one is set to Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
       "posts": [
         {
           "account": "races_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-4bfddbc2-0d8e-451e-abe6-8a30f94c68ea",
+          "buffer_post_id": "igo-8539a966-d00a-4128-9e4d-6bf6e793f94e",
           "last_error": null,
-          "scheduled_for": "2026-12-27T15:44:00-05:00"
+          "scheduled_for": "2026-12-27T17:56:00-05:00"
         }
       ],
       "captions": {},
@@ -550,22 +167,242 @@
       "last_error": null
     },
     {
-      "id": "549b5f18-96bb-4cef-8f8c-08db41c528b2",
-      "scheduled_for": "2026-12-26T13:39:20-05:00",
-      "rendered_at": "2026-12-25T11:57:54.857750Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/549b5f18-96bb-4cef-8f8c-08db41c528b2.mp4",
-      "caption": "your phone runs one of these every day\n🎧 Notta Problem – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "id": "d2aa50d2-7418-4fde-8448-a7126a2c04be",
+      "scheduled_for": "2026-12-26T14:38:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/d2aa50d2-7418-4fde-8448-a7126a2c04be.mp4",
+      "caption": "one missed patch is all it takes\n[snow plow] [snow removal] [coverage algorithm] [algorithms]\n🎧 Talk – @close__quarters #algorithms #computerscience #snowplow #snowremoval #simulation",
       "title": null,
       "parts": {
-        "hook": "hook_08.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.509,
-        "anchor_y": 0.721,
+        "anchor_x": 0.632,
+        "anchor_y": 0.307,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Talk. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 2500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-d5bef0d5-79b1-4a16-83b0-3f5d62283b65",
+          "last_error": null,
+          "scheduled_for": "2026-12-27T20:08:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7aebbc56-a06c-44b4-9779-22f8d5732317",
+      "scheduled_for": "2026-12-26T15:44:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7aebbc56-a06c-44b4-9779-22f8d5732317.mp4",
+      "caption": "one of these is still getting warmed up\ndigits of pi · pi approximation · infinite series · math\n🎧 Subway Maintenance – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "parts": {
+        "hook": "hook_05.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.407,
+        "anchor_y": 0.295,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-749923cd-2d8d-4348-be2d-aa397646e700",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T12:26:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "b04a8387-7aea-4f8f-bbbf-980813a2f0a5",
+      "scheduled_for": "2026-12-26T16:50:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/b04a8387-7aea-4f8f-bbbf-980813a2f0a5.mp4",
+      "caption": "your money is on the wrong one\nprimes · trial division · computer science · algorithm visualization\n🎧 Prologue: Before – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.299,
+        "anchor_y": 0.448,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-435761d5-7263-44c3-b744-554e2b972973",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T14:38:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5362152e-4a6d-4a10-a58c-ff03d4d50273",
+      "scheduled_for": "2026-12-26T17:56:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5362152e-4a6d-4a10-a58c-ff03d4d50273.mp4",
+      "caption": "every robot covers one tile a step. count the wasted ones\n[robot vacuum] [coverage algorithm] [algorithms] [computer science]\n🎧 Subway Maintenance – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.53,
+        "anchor_y": 0.372,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 7500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-385da24e-9731-43e1-a315-a82f02b28a1e",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T13:32:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c9a3f268-4715-41cb-b9b0-de813a740c84",
+      "scheduled_for": "2026-12-26T19:02:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/c9a3f268-4715-41cb-b9b0-de813a740c84.mp4",
+      "caption": "99% clean is a different thing from done\nrobotics · algorithm race · simulation · coding\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.381,
+        "anchor_y": 0.44,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -576,23 +413,133 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "notta_problem",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Notta Problem by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
+      "first_comment": "the sound is Prologue: Before, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 9500,
       "posts": [
         {
           "account": "races_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-007c688e-3de6-4515-903d-be1cec3031ed",
+          "buffer_post_id": "igo-35d2bc6e-24a5-49ed-93c7-15742c8ce56b",
           "last_error": null,
-          "scheduled_for": "2026-12-27T16:50:00-05:00"
+          "scheduled_for": "2026-12-28T15:44:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "5674818b-912d-4510-b31e-1ab2d5893e93",
+      "scheduled_for": "2026-12-26T20:08:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/5674818b-912d-4510-b31e-1ab2d5893e93.mp4",
+      "caption": "four ideas about which way to turn\n[algorithm race] [maze] [simulation] [coding]\n🎧 Prologue: Before – @close__quarters #algorithms #computerscience #maze #pathfinding #coding",
+      "title": null,
+      "parts": {
+        "hook": "hook_16.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.442,
+        "anchor_y": 0.487,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-25b18415-58b7-41c0-834c-034ebc50d420",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T16:50:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "d3e05839-8d82-432c-90ac-73d8249fb794",
+      "scheduled_for": "2026-12-26T21:14:00-05:00",
+      "rendered_at": "2026-12-26T02:31:20.474187Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/d3e05839-8d82-432c-90ac-73d8249fb794.mp4",
+      "caption": "the slow one is still correct. just slow\n🎧 Won't Be the Same Again – @close__quarters #algorithms #computerscience #coding #programming #datastructures",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.56,
+        "anchor_y": 0.415,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Won't Be the Same Again. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 10500,
+      "posts": [
+        {
+          "account": "races_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-72fff05a-decf-4852-8164-9991c31ccf7c",
+          "last_error": null,
+          "scheduled_for": "2026-12-28T17:56:00-05:00"
         }
       ],
       "captions": {},

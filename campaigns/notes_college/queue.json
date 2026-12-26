@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-25T21:24:05.214067Z",
+  "generated_at": "2026-12-26T02:33:44.232200Z",
   "items": [
     {
-      "id": "f88773a4-a080-40ef-bcb6-89c0edf09bce",
-      "scheduled_for": "2026-12-25T17:52:00-05:00",
-      "rendered_at": "2026-12-25T21:24:05.214067Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-25/f88773a4-a080-40ef-bcb6-89c0edf09bce.mp4",
-      "caption": "the carpet and everything\n🎧 Evil Close Quarters – @close__quarters #collegelife #relatable #thoughts",
+      "id": "486ae803-31a2-4e4f-a118-338248cbae8d",
+      "scheduled_for": "2026-12-26T12:22:00-05:00",
+      "rendered_at": "2026-12-26T02:33:44.232200Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-26/486ae803-31a2-4e4f-a118-338248cbae8d.mp4",
+      "caption": "please\n🎧 Passage (Waiting) – @close__quarters #dormlife #collegelife #relatable",
       "title": null,
       "parts": {
         "hook": "hook_05.mp4",
@@ -16,12 +16,65 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.397,
-        "anchor_y": 0.691,
+        "anchor_x": 0.577,
+        "anchor_y": 0.677,
         "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [
+        {
+          "account": "college_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-31bcd546-052d-4062-8872-6ad3473f968f",
+          "last_error": null,
+          "scheduled_for": "2026-12-27T17:52:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "21160e32-3fa3-489b-ac9a-8ac0bec5d640",
+      "scheduled_for": "2026-12-26T17:52:00-05:00",
+      "rendered_at": "2026-12-26T02:33:44.232200Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-26/21160e32-3fa3-489b-ac9a-8ac0bec5d640.mp4",
+      "caption": "too late to ask\n🎧 Evil Close Quarters – @close__quarters #college #relatable #studentlife",
+      "title": null,
+      "parts": {
+        "hook": "hook_06.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.393,
+        "anchor_y": 0.509,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -35,69 +88,16 @@
       "variants": {},
       "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
+      "cover_at_ms": 4000,
       "posts": [
         {
           "account": "college_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-8ab0c59e-5fd9-4ed5-b96a-e43fd45f57e9",
+          "buffer_post_id": "igo-388e1df1-1a4a-44b7-8846-5e12bd152045",
           "last_error": null,
-          "scheduled_for": "2026-12-26T17:52:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "9a275a0d-6094-4ef1-a50f-2c61ecfc235a",
-      "scheduled_for": "2026-12-26T12:22:00-05:00",
-      "rendered_at": "2026-12-25T21:24:05.214067Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-25/9a275a0d-6094-4ef1-a50f-2c61ecfc235a.mp4",
-      "caption": "its over right\n🎧 Passage (Waiting) – @close__quarters #college #collegelife #relatable",
-      "title": null,
-      "parts": {
-        "hook": "hook_04.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.374,
-        "anchor_y": 0.587,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "passage_waiting",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "track: Passage (Waiting). band: @close__quarters. album: EDUCATION, out now",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-df98a2d9-969a-4fac-978b-264a6a887be1",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T12:22:00-05:00"
+          "scheduled_for": "2026-12-28T12:22:00-05:00"
         }
       ],
       "captions": {},

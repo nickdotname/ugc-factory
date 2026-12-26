@@ -3473,6 +3473,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s06_notes_him_457638.mp4",
+   "song": "recess-rewind",
+   "section": "s06",
+   "style": "notes_him",
+   "seed": 457638,
+   "window": [
+    87.33,
+    104.43
+   ],
+   "plan": {
+    "caption": "anybody",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m275",
+    "kind": "self",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.67,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_notes_him_638538.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "notes_him",
+   "seed": 638538,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "caption": "nun",
+    "kind": "two-beat"
+   },
+   "knobs": {
+    "line": "m242",
+    "kind": "two-beat",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
@@ -3484,13 +3560,11 @@
     "m244",
     "m245",
     "m247",
-    "m248",
     "m249",
     "m250",
     "m251",
     "m253",
     "m254",
-    "m255",
     "m256",
     "m257",
     "m258",

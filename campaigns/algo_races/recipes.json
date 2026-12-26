@@ -5440,6 +5440,237 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s10_race2_369641.mp4",
+   "song": "evil-close-quarters",
+   "section": "s10",
+   "style": "race2",
+   "seed": 369641,
+   "window": [
+    205.82,
+    227.94
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "44",
+    "theme": "mono",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "tag",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.63,
+    "bass": 0.74,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_race2_681799.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "race2",
+   "seed": 681799,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "midnight",
+    "font": "poppins",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "pill",
+    "credit": "persistent",
+    "lanes": "shuffled",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_fight_401214.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "fight",
+   "seed": 401214,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.3311,
+    "t1": 112.6922,
+    "beats": 45,
+    "land": 40,
+    "rounds": 11165,
+    "lineup": [
+     "voronoi",
+     "wall",
+     "open",
+     "levy"
+    ],
+    "winner": "levy",
+    "shares": {
+     "voronoi": 0.2066,
+     "wall": 0.2256,
+     "open": 0.2103,
+     "levy": 0.3575
+    }
+   },
+   "knobs": {
+    "lineup": "voronoi-wall-open-levy",
+    "shape": "circle",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s01_fight_669426.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "fight",
+   "seed": 669426,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "t0": 7.7399,
+    "t1": 25.0476,
+    "beats": 45,
+    "land": 40,
+    "rounds": 11756,
+    "lineup": [
+     "spiral",
+     "walk",
+     "astar",
+     "frontier"
+    ],
+    "winner": "frontier",
+    "shares": {
+     "spiral": 0.1751,
+     "walk": 0.2647,
+     "astar": 0.2663,
+     "frontier": 0.2939
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "spiral-walk-astar-frontier",
+    "shape": "square",
+    "start": "cross",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_mazedash_773244.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 773244,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "dfs",
+     "coin"
+    ],
+    "t0": 105.892,
+    "t1": 122.424,
+    "land": 415,
+    "rows": 22,
+    "steps": {
+     "left": 66,
+     "right": null,
+     "dfs": 67,
+     "coin": null
+    },
+    "order": [
+     "left",
+     "dfs"
+    ],
+    "caught": [
+     "coin",
+     "right"
+    ],
+    "lead_changes": 10
+   },
+   "knobs": {
+    "winner": "left",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {

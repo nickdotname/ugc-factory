@@ -77,6 +77,11 @@
    "level": [
     "one",
     "three"
+   ],
+   "slip": [
+    "shut",
+    "late",
+    "part"
    ]
   },
   "sides": {
@@ -5293,6 +5298,606 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s06_missed_877340.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "missed",
+   "seed": 877340,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "caption": "dont lose the fish",
+    "t0": 128.187,
+    "t1": 163.096,
+    "starts_at": 2,
+    "answer": 4,
+    "count": 4,
+    "swaps": [
+     [
+      3.273,
+      {
+       "1": 2,
+       "2": 1
+      },
+      1
+     ],
+     [
+      4.364,
+      {
+       "1": 4,
+       "4": 1
+      },
+      1
+     ],
+     [
+      5.455,
+      {
+       "3": 2,
+       "2": 3
+      },
+      1
+     ],
+     [
+      6.545,
+      {
+       "4": 1,
+       "1": 4
+      },
+      1
+     ],
+     [
+      7.091,
+      {
+       "1": 3,
+       "3": 1
+      },
+      2
+     ],
+     [
+      7.636,
+      {
+       "2": 3,
+       "3": 2
+      },
+      2
+     ],
+     [
+      8.182,
+      {
+       "3": 4,
+       "4": 3
+      },
+      2
+     ],
+     [
+      8.727,
+      {
+       "4": 1,
+       "1": 4
+      },
+      2
+     ],
+     [
+      9.273,
+      {
+       "3": 1,
+       "1": 3
+      },
+      2
+     ],
+     [
+      9.818,
+      {
+       "1": 4,
+       "4": 1
+      },
+      2
+     ],
+     [
+      10.364,
+      {
+       "2": 3,
+       "3": 2
+      },
+      2
+     ],
+     [
+      10.909,
+      {
+       "4": 3,
+       "3": 4
+      },
+      2
+     ],
+     [
+      11.455,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.0,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      12.545,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.091,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      13.636,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      14.182,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      14.727,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      15.273,
+      {
+       "1": 2,
+       "2": 1,
+       "3": 4,
+       "4": 3
+      },
+      3
+     ],
+     [
+      15.545,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ],
+     [
+      15.818,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.091,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      16.364,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      16.636,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      16.909,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      17.182,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      17.455,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      17.727,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      18.0,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      18.273,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ],
+     [
+      18.545,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      18.818,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ],
+     [
+      19.091,
+      {
+       "3": 4,
+       "4": 3
+      },
+      4
+     ],
+     [
+      19.364,
+      {
+       "1": 2,
+       "2": 1
+      },
+      4
+     ],
+     [
+      19.636,
+      {
+       "2": 3,
+       "3": 2
+      },
+      4
+     ]
+    ],
+    "question": [
+     19.636,
+     24.0
+    ],
+    "replay": [
+     24.0,
+     30.545
+    ],
+    "seen": [
+     8.291,
+     19.418
+    ],
+    "no_drums": null
+   },
+   "knobs": {
+    "act": "canoe",
+    "change": "meadow-beach",
+    "holder": "cups",
+    "treat": "fish",
+    "count": "4",
+    "miss": "stage",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s02_follow_135400.mp4",
+   "song": "subway-maintenance",
+   "section": "s02",
+   "style": "follow",
+   "seed": 135400,
+   "window": [
+    43.42,
+    65.99
+   ],
+   "plan": {
+    "caption": "who ate the disco ball",
+    "t0": 45.45,
+    "t1": 77.45,
+    "answer": 3,
+    "moves": [
+     8.0,
+     9.333,
+     10.667,
+     12.0,
+     13.333,
+     14.667,
+     15.333,
+     16.0,
+     16.667,
+     17.333,
+     18.0,
+     18.667,
+     21.333
+    ],
+    "question": [
+     21.333,
+     26.667
+    ]
+   },
+   "knobs": {
+    "thing": "disco",
+    "cast": "hippo",
+    "room": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.48,
+    "bass": 0.27,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_timing_18911.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "timing",
+   "seed": 18911,
+   "window": [
+    101.28,
+    123.57
+   ],
+   "plan": {
+    "caption": "keep the beat",
+    "source": "stems",
+    "hits": [],
+    "final": 790,
+    "traps": [],
+    "levels": [
+     4.584,
+     9.167,
+     16.043
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "blackout",
+    "palette": "crystal",
+    "crowd": "robots",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.75,
+    "bass": 0.55,
+    "other": 0.36
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s02_oddone_257931.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 257931,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "D5",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "swirl",
+    "palette": "forest",
+    "level": "one",
+    "credit": "persistent",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_oddone_520047.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "oddone",
+   "seed": 520047,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "one of them keeps its mouth shut",
+    "answer": "E4",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "choir",
+    "palette": "forest",
+    "level": "one",
+    "slip": "shut",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_oddone_465889.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 465889,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "caption": "one arrow spins the wrong way",
+    "answer": "C3"
+   },
+   "knobs": {
+    "kind": "arrows",
+    "field": "rows",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_oddone_878503.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 878503,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "B7, H5, C2"
+   },
+   "knobs": {
+    "kind": "spin",
+    "palette": "arcade",
+    "level": "three",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -5432,6 +6037,11 @@
    "level": [
     "one",
     "three"
+   ],
+   "slip": [
+    "shut",
+    "late",
+    "part"
    ]
   },
   "sides": {
@@ -5591,7 +6201,7 @@
   "subjects": {
    "sides": 2,
    "missed": 4,
-   "follow": 0,
+   "follow": 2,
    "timing": 3,
    "tests8": null,
    "oddone": null,

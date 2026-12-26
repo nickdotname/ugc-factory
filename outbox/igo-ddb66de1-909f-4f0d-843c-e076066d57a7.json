@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Subway Maintenance \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "they can't see the whole board. you can\n\ud83c\udfa7 Subway Maintenance \u2013 @close__quarters #algorithms #computerscience #coding #programming #simulation",
+  "channel_id": "17841454673847359",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-26T02:39:12.616278+00:00",
+  "first_comment": "track: Subway Maintenance. band: @close__quarters. album: EDUCATION, out now",
+  "id": "igo-ddb66de1-909f-4f0d-843c-e076066d57a7",
+  "scheduled_for": "2026-12-27T19:02:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/be105066-035c-4b58-8113-29505b7256c0.mp4",
+  "video_volume": null
+}

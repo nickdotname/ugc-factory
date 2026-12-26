@@ -2772,6 +2772,76 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "7e9557c2d28f6c597ad624b9f1212205cdb4296d03daa6a37ab55a4660fc3e36",
+      "timestamp": "2026-12-26T02:33:42.131021Z",
+      "item_id": "026e542c-33dc-4f58-8eb8-6634a4508080",
+      "hook": "hook_03.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every new yorker has walked past at least four of these\n🎧 Suspended – @close__quarters #newyorkcity #nyclife #animation #pigeons",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.644,
+        "anchor_y": 0.393,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": "igo-f9baa175-3e01-4a40-bdb8-cb95f1940aed",
+      "post_ids": {
+        "nyc_ig": "igo-f9baa175-3e01-4a40-bdb8-cb95f1940aed"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "a4252ef478b30e9bd383b1e86137cf33e81564897af5386e5f7ce0e3cd231bf4",
+      "timestamp": "2026-12-26T02:33:42.131021Z",
+      "item_id": "27deae32-3fef-4e87-8b6a-acceb3698a6d",
+      "hook": "hook_02.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the data is public. the attitude is ours\n🎧 Suspended – @close__quarters #nyc #newyork #dataviz #nycfacts",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.466,
+        "anchor_y": 0.325,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": "igo-2d3c5bb3-67d8-4b27-be03-44f6ab20d09c",
+      "post_ids": {
+        "nyc_ig": "igo-2d3c5bb3-67d8-4b27-be03-44f6ab20d09c"
+      },
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
