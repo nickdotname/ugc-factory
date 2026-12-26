@@ -4691,6 +4691,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_37.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_measure_878355.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "measure",
+   "seed": 878355,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "ebbinghaus",
+    "palette": "chalk",
+    "flip": "true",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
