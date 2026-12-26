@@ -35,31 +35,30 @@ def times():
     return st, t, w
 
 
-HERO = (282.6, .34, 3.7, 4.6, 32.3, 3, 45)          # the first picture and the last
+HERO = (282.6, .30, 3.39, 4.6, 32.3, 7, 45)          # the first picture and the last
 ST, END, SEC = times(); DUR = round(END * FPS) / FPS
 
 
-STUB = (110.0, 114.6); BOATS = (((352, 62, 0), 75), ((432, -16, 0), 60), ((196, 24, 0), 250))
+STUB = (110.0, 114.6); BOATS = (((243, 62, 0), 262), ((432, -16, 0), 60), ((150, 95, 0), 250))
 a_, b_, c_, d_, e_, f_, g_ = ST
 UP, DOWN = d_ + .10, f_ - .25                                                                        # leaves the island for the map; leaves the map for the park
 
 
 def built(t, s):
-    """How far the stretch at s has come up out of the water, 0 to 1."""
+    """How far the stretch at s has come up out of the water, 0 to 1: always a little ahead of whoever flies along it."""
     if t < b_ - .12: return 1
-    if t < d_ + 2: a, u = 52, (t - (c_ - .55)) / (SEC[2] + .1); z = 471
-    else: a, u = 52, (t - (g_ + .25)) / (DUR - g_ - .85); z = 471
-    front = a + (z + 40 - a) * (.35 * max(0, u) + .65 * max(0, u) ** 2) if u > 0 else 0; return min(1, max(0, (front - s) / 40))
+    t0 = c_ - .60 if t < f_ else g_ + .20
+    return min(1, max(0, (min(camera(t)[0] + 95, 52 + 330 * (t - t0)) - s) / 45)) if t > t0 else 0
 
 
 def keys():
     """(second, s, o, z, distance, az, el, fov)"""
     a, b, c, d, e, f, g = ST; h = DUR
-    return [(0, *HERO), (b - .55, HERO[0] + 2, HERO[1], HERO[2], 4.9, 29, 4, 45),
-            (b + .35, 30, 0, 3.0, 7.0, 322, 17, 52), (c - .55, 36, 0, 3.0, 6.6, 314, 14, 52),
+    return [(0, *HERO), (b - .55, HERO[0] + 2, HERO[1], HERO[2], 4.9, 30, 7.5, 45),
+            (b + .35, 33, 0, 3.3, 7.6, 313, 17, 52), (c - .55, 38, 0, 3.4, 7.0, 310, 14, 52),
             (c + SEC[2] - .35, 452, 0, 2.4, 13, 268, 13, 56), (UP, 462, 0, 2.0, 26, 285, 22, 50),
             (UP + 1.5, 290, -30, 0, 2300, 352, 54.5, 29.5), (DOWN - .25, 262, -30, 0, 2050, 366, 54.5, 29.5),
-            (f + .75, 118, 0, .5, 17, 335, 34, 46), (g + SEC[6] * .42, 122, 0, .4, 12, 322, 27, 46),
+            (f + .75, 112.3, 0, .9, 13.5, 338, 33, 46), (g + SEC[6] * .42, 112.3, 0, 1.0, 9.5, 322, 26, 46),
             (h, *HERO[:4], HERO[4] + 360, *HERO[5:])]
 
 
@@ -68,7 +67,7 @@ def camera(t, K=None):
     K = np.array(K or keys(), float); T = K[:, 0]; V = K[:, 1:].copy(); V[:, 3] = np.log(V[:, 3]); m = np.zeros_like(V); d = np.diff(V, axis=0) / np.diff(T)[:, None]
     for i in range(1, len(T) - 1):                                                                # (Fritsch-Carlson: no overshoot)
         h0, h1 = T[i] - T[i - 1], T[i + 1] - T[i]; w1, w2 = 2 * h1 + h0, h1 + 2 * h0; ok = d[i - 1] * d[i] > 0; m[i] = np.where(ok, (w1 + w2) / (w1 / np.where(ok, d[i - 1], 1) + w2 / np.where(ok, d[i], 1)), 0)
-    m[0] = m[-1] = d[0]; t = min(max(t, 0), T[-1]); i = min(len(T) - 2, max(0, int(np.searchsorted(T, t, 'right')) - 1)); h = T[i + 1] - T[i]; u = (t - T[i]) / h
+    m[0] = m[-1] = d[0] * .8; t = min(max(t, 0), T[-1]); i = min(len(T) - 2, max(0, int(np.searchsorted(T, t, 'right')) - 1)); h = T[i + 1] - T[i]; u = (t - T[i]) / h
     return V[i] * (2 * u ** 3 - 3 * u ** 2 + 1) + m[i] * h * (u ** 3 - 2 * u ** 2 + u) + V[i + 1] * (3 * u ** 2 - 2 * u ** 3) + m[i + 1] * h * (u ** 3 - u ** 2)
 
 
@@ -81,7 +80,7 @@ def train(t):
     """Where its nose is: over the water, then waiting in Bay Ridge, then over the water again just where it began."""
     a, b, c, d, e, f, g = ST
     if t < b - .1: return 283 + 1.3 * t
-    if t < f: return 27 + 9 * max(0, t - (c - .4)) ** 2
+    if t < f: return 34 + .8 * (t - b) + 9 * max(0, t - (c - .5)) ** 2
     u = DUR - t; return 283 - 1.3 * u - 9 * u * u
 
 

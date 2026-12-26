@@ -37,11 +37,11 @@ class City:
     def ground(self, land='#6a5a5c', park='#3f5a34'):
         W = self.W; W.put(quad(4000), sea(), (0, 0, -.25)); self.slab(self.d['land'], .0, flat(land, .9), .4); self.d['parks'] and self.slab(self.d['parks'], .04, flat(park, .95), .06); self.d['piers'] and self.slab(self.d['piers'], .02, flat('#7a6a64', .9), .3)
 
-    def roads(self, near=None, lamps=1.0):
+    def roads(self, near=None, lamps=1.0, big=('#7c675c', .32)):
         """Streets as ribbons, warmer and wider for the bigger ones."""
         wide = dict(motorway=2.4, trunk=2.2, primary=1.9, secondary=1.6, tertiary=1.3, residential=.9); by = {}
         for c, br, l in self.d['roads']: by.setdefault('big' if c in ('motorway', 'trunk', 'primary') else 'small', []).append((self.pts(l), wide.get(c, 1), 1.0 if br else .07))
-        for k, rows in by.items(): self.W.put(ribbons(rows), glowing('#6a5a58' if k == 'small' else '#7c675c', '#ffb468', (.10 if k == 'small' else .32) * lamps), (0, 0, 0))
+        for k, rows in by.items(): self.W.put(ribbons(rows), glowing('#6a5a58' if k == 'small' else big[0], '#ffb468', (.10 if k == 'small' else big[1]) * lamps), (0, 0, 0))
 
     def houses(self, keep=lambda x, y, h: True, glass=90, dim=1.0):
         me = bpy.data.meshes.new('houses'); V, F, uv, col, ids = [], [], [], [], []; r = self.W.r

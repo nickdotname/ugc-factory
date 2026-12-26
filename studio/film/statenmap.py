@@ -77,7 +77,7 @@ def boxed(words, k, u):
 
 
 def foot(im, title):
-    d = ImageDraw.Draw(im); o = dict(anchor='mm', fill=(255, 255, 255, 235), stroke_width=3, stroke_fill=(10, 10, 20, 150)); d.text((540, 1512), 'Shown above ground so you can see it: the plan was a tunnel', font=F(INTER, 28), **o); d.text((540, 1553), 'Map data © OpenStreetMap contributors, NYC Open Data', font=F(INTER, 22), **o); d.text((540, 1592), title + ' · @close__quarters', font=F(INTER, 26), **o)
+    d = ImageDraw.Draw(im); o = dict(anchor='mm', fill=(255, 255, 255, 235), stroke_width=3, stroke_fill=(10, 10, 20, 150)); d.text((540, 1556), 'Shown above ground so you can see it: the plan was a tunnel', font=F(INTER, 28), **o); d.text((540, 1592), 'Map data © OpenStreetMap contributors, NYC Open Data', font=F(INTER, 22), **o); d.text((540, 1628), title + ' · @close__quarters', font=F(INTER, 26), **o)
 
 
 def over(im, t, R, title):
@@ -92,12 +92,12 @@ def over(im, t, R, title):
     elif D + .75 < t < E: rows, t0 = (('10,400 FEET', 170, YEL), ('THE 1923 PLAN', 100, WHT)), D + .75
     elif E <= t < FL.DOWN + .1: v = drawn(t)[1]; rows, t0 = (((('10,400 FEET', 170, YEL), ('THE 1923 PLAN', 100, WHT)), -9) if v < .5 else ((('150 FEET', 210, YEL), ('DUG BY 1925', 100, WHT)), E + .65))
     elif FL.DOWN + .35 < t < K - .1: rows, t0 = (('STOPPED.', 206, RED), ('1925', 110, WHT)), max(FL.DOWN + .35, G + S[5] - .34)
-    if rows and t >= t0: lay(im, big(rows), 400, 1 if t0 < 0 else .55 + .45 * back((t - t0) / .22))
-    if FL.DUR - .28 < t: lay(im, big(first), 400, .55 + .45 * back((t - FL.DUR + .28) / .26))                     # it runs back into the question
+    if rows and t >= t0: lay(im, big(rows), 375 if rows is first else 400, 1 if t0 < 0 else .55 + .45 * back((t - t0) / .22))
+    if FL.DUR - .28 < t: lay(im, big(first), 375, .55 + .45 * back((t - FL.DUR + .28) / .26))                     # it runs back into the question
     if K - .05 < t < K + S[6] * .55:                                                                # the piece that is still there
-        c, way, *_ = world(); x, y = Eye(t)([way.at(sum(FL.STUB) / 2)], 1.2)[0]; pin(im, x, y, '150 FEET, STILL HERE', 0, -230, back((t - K + .05) / .3))
+        c, way, *_ = world(); x, y = Eye(t)([way.at(sum(FL.STUB) / 2)], .95)[0]; pin(im, x, y, '150 FEET, STILL HERE', 0, -300, back((t - K + .05) / .3))
     for p, q, r, j, u in R:
-        if p <= t < q: lay(im, boxed(r, j, round(u, 2)), 1330); break
+        if p <= t < q: lay(im, boxed(r, j, round(u, 2)), 1450); break
     foot(im, title)
 
 
