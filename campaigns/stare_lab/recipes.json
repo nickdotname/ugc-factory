@@ -4555,6 +4555,104 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_afterglow_859315.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "afterglow",
+   "seed": 859315,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 79.1086,
+    "land": 10.57,
+    "stare": 10.6,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": -0.6,
+    "model": {
+     "at 0 s": {
+      "chroma": 23.3,
+      "right": 0.962,
+      "off": 2.4
+     },
+     "at 1.6 s": {
+      "chroma": 15.2,
+      "right": 0.938,
+      "off": 3.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "carousel",
+    "line": "1",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s02_afterglow_691025.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "afterglow",
+   "seed": 691025,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "t0": 29.2784,
+    "land": 10.77,
+    "stare": 10.8,
+    "caption": "black and white; the colours are an afterimage",
+    "lift": 9.0,
+    "model": {
+     "at 0 s": {
+      "chroma": 18.9,
+      "right": 0.98,
+      "off": 4.3
+     },
+     "at 1.6 s": {
+      "chroma": 12.5,
+      "right": 0.978,
+      "off": 5.0
+     }
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "twin",
+    "line": "2",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
