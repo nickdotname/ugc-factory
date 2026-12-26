@@ -190,7 +190,12 @@
     "58.0",
     "60.4",
     "64.5",
-    "66.0"
+    "66.0",
+    "78.5",
+    "80.2",
+    "81.7",
+    "83.1",
+    "87.4"
    ],
    "hook": [
     "0",
@@ -2497,6 +2502,74 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_unhear_630978.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "unhear",
+   "seed": 630978,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "line": "yeah I show up to the set late",
+    "t0": 60.116,
+    "t1": 76.116,
+    "trial": true
+   },
+   "knobs": {
+    "line": "60.4",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_unhear_829801.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "unhear",
+   "seed": 829801,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "line": "cause we could have been so much more",
+    "t0": 87.209,
+    "t1": 97.494,
+    "trial": true
+   },
+   "knobs": {
+    "line": "87.4",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
@@ -2627,11 +2700,11 @@
   },
   "unhear": {
    "line": [
-    "55.6",
-    "58.0",
-    "60.4",
-    "64.5",
-    "66.0"
+    "78.5",
+    "80.2",
+    "81.7",
+    "83.1",
+    "87.4"
    ],
    "hook": [
     "0",
