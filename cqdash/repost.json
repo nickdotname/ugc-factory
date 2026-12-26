@@ -8,10 +8,10 @@
    "what": "gravy · Family dinner / the roast is staring · sky",
    "posted": "2026-12-25T22:06:31.022168Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/a86df430-f676-483a-b4cb-63022551594a.mp4",
-   "score": 97.2,
-   "views": 1324,
-   "shares": 8,
-   "saves": 5
+   "score": 117.3,
+   "views": 1329,
+   "shares": 10,
+   "saves": 6
   },
   {
    "handle": "digital.petri.dish",
@@ -62,6 +62,18 @@
    "saves": 10
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Notta Problem",
+   "style": "spirit",
+   "what": "mathgod · frog · beach · teal · daniel",
+   "posted": "2026-12-25T17:35:39.474868Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4",
+   "score": 58.9,
+   "views": 687,
+   "shares": 4,
+   "saves": 5
+  },
+  {
    "handle": "tiny.code.loops",
    "song": "Myth of Sisyphus",
    "style": "tinycode",
@@ -84,18 +96,6 @@
    "views": 1395,
    "shares": 0,
    "saves": 10
-  },
-  {
-   "handle": "tiny.code.loops",
-   "song": "Won't Be the Same Again",
-   "style": "tinycode",
-   "what": "city · editor",
-   "posted": "2026-12-25T20:10:45.221358Z",
-   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4",
-   "score": 53.6,
-   "views": 960,
-   "shares": 0,
-   "saves": 11
   }
  ]
 }
