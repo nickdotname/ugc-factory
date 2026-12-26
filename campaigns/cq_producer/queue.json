@@ -1,190 +1,25 @@
 {
-  "generated_at": "2026-12-25T12:02:26.724598Z",
+  "generated_at": "2026-12-26T02:31:28.623402Z",
   "items": [
     {
-      "id": "8d7f46a4-d581-4025-8399-68f2bf4ad7f2",
-      "scheduled_for": "2026-12-24T16:10:00-05:00",
-      "rendered_at": "2026-12-24T09:33:59.453087Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-24/8d7f46a4-d581-4025-8399-68f2bf4ad7f2.mp4",
-      "caption": "Silver and Gold, taken apart: the drums alone, then the bass, then the voice, then all of it back\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "id": "01b00c6d-b030-4951-877b-26af0d8c1656",
+      "scheduled_for": "2026-12-26T12:30:00-05:00",
+      "rendered_at": "2026-12-26T02:31:28.623402Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-26/01b00c6d-b030-4951-877b-26af0d8c1656.mp4",
+      "caption": "the same 20 seconds of Suspended, with everything but one part taken away\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_09.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.336,
-        "anchor_y": 0.732,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Silver and Gold by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-d7527f7a-3f7d-464e-ae91-09a855e348e0",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T16:10:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Silver and Gold, taken apart: the drums alone, then the bass, then the voice, then all of it back\nSilver and Gold – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "080b6141-edcd-4f45-bbc0-f45ab02a86f4",
-      "scheduled_for": "2026-12-24T19:50:00-05:00",
-      "rendered_at": "2026-12-24T09:33:59.453087Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-24/080b6141-edcd-4f45-bbc0-f45ab02a86f4.mp4",
-      "caption": "only move when your side is lit. the sound decides who goes\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.311,
-        "anchor_y": 0.497,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Suspended – @close__quarters. one of the 15 songs on EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 14500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e55800a3-c4cd-4e0d-80f4-cb33fa2f0e78",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T19:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "only move when your side is lit. the sound decides who goes\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "61a972ea-d9bc-4c76-8541-d7fd9d1b3f04",
-      "scheduled_for": "2026-12-25T12:30:00-05:00",
-      "rendered_at": "2026-12-24T11:32:55.725666Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-24/61a972ea-d9bc-4c76-8541-d7fd9d1b3f04.mp4",
-      "caption": "you never get to hear a song this way: Myth of Sisyphus, one instrument at a time\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_05.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.393,
-        "anchor_y": 0.305,
+        "anchor_x": 0.75,
+        "anchor_y": 0.662,
         "rotate_deg": -0.0,
         "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Myth of Sisyphus by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-e27a4a11-60ca-4e6b-8333-a1252212355a",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T16:10:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "you never get to hear a song this way: Myth of Sisyphus, one instrument at a time\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "7d62ea4e-579b-4a4b-9204-70001c37e6c9",
-      "scheduled_for": "2026-12-25T16:10:00-05:00",
-      "rendered_at": "2026-12-24T11:32:55.725666Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-24/7d62ea4e-579b-4a4b-9204-70001c37e6c9.mp4",
-      "caption": "two halves, one song, and one that never stops\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.275,
-        "anchor_y": 0.332,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -193,140 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "talk",
+      "creative": "suspended",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Talk – @close__quarters. one of the 15 songs on EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ffcb69ad-a8e2-4239-b920-29e17cc19996",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T12:30:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "two halves, one song, and one that never stops\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #jam #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "675b92e1-6af4-45f5-b808-6d3509608ed1",
-      "scheduled_for": "2026-12-25T19:50:00-05:00",
-      "rendered_at": "2026-12-24T11:43:04.813641Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-24/675b92e1-6af4-45f5-b808-6d3509608ed1.mp4",
-      "caption": "Notta Problem, one part at a time\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.517,
-        "anchor_y": 0.381,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Notta Problem by @close__quarters, off EDUCATION",
+      "first_comment": "Suspended – @close__quarters. one of the 15 songs on EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-5797f031-39c2-4341-a9ef-ba9f14974e10",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T12:30:00-05:00"
-        }
-      ],
+      "posts": [],
       "captions": {
-        "instagram": "Notta Problem, one part at a time\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
+        "instagram": "the same 20 seconds of Suspended, with everything but one part taken away\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "2e8a96e9-9a1e-44e0-81b8-b7cdf936e9ec",
-      "scheduled_for": "2026-12-26T12:30:00-05:00",
-      "rendered_at": "2026-12-25T09:33:59.376748Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-25/2e8a96e9-9a1e-44e0-81b8-b7cdf936e9ec.mp4",
-      "caption": "the whole session of Talk as a city. every building is a track, every window is a hit\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_10.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.628,
-        "anchor_y": 0.272,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Talk – @close__quarters. one of the 15 songs on EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 6500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-8293202c-c971-4b50-9112-13bafd9b7664",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T19:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the whole session of Talk as a city. every building is a track, every window is a hit\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
