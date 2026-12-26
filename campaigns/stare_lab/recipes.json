@@ -4430,6 +4430,80 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s01-s02_stare_662661.mp4",
+   "song": "prologue",
+   "section": "s01-s02",
+   "style": "stare",
+   "seed": 662661,
+   "window": [
+    7.52,
+    58.37
+   ],
+   "plan": {
+    "t0": 7.52,
+    "t1": 21.42,
+    "switch": 9.4,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "autumn",
+    "length": "short",
+    "credit": "end",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.08,
+    "drums": 0.05,
+    "bass": 0.28,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_36.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07-s09_stare_729102.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07-s09",
+   "style": "stare",
+   "seed": 729102,
+   "window": [
+    105.89,
+    158.56
+   ],
+   "plan": {
+    "t0": 105.89,
+    "t1": 165.657,
+    "switch": 50.77,
+    "trial": true
+   },
+   "knobs": {
+    "kind": "colour",
+    "scene": "sunset",
+    "length": "long",
+    "credit": "tag",
+    "audio": "instrumental",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.5,
+    "bass": 0.52,
+    "other": 0.71
+   },
+   "lyrics_proven": false,
+   "clip": "hook_36.mp4"
   }
  ],
  "odds": {
@@ -4687,16 +4761,18 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
-   "stare": 10,
+   "stare": null,
+   "stillswim": null,
    "afterglow": null,
    "hue": 2,
    "measure": 7
   },
   "subjects": {
-   "stare": 10,
-   "afterglow": 0,
+   "stare": null,
+   "stillswim": 0,
+   "afterglow": 4,
    "hue": 2,
    "measure": 7
   },
@@ -4704,8 +4780,11 @@
    "afterglow",
    "hue",
    "measure",
-   "stare"
+   "stare",
+   "stillswim"
   ],
-  "winners": []
+  "winners": [
+   "stare"
+  ]
  }
 }
