@@ -3004,6 +3004,83 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_notes_college_378640.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "notes_college",
+   "seed": 378640,
+   "window": [
+    198.81,
+    204.74
+   ],
+   "plan": {
+    "caption": "who was that",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "c225",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.64,
+    "bass": 0.84,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_notes_college_619372.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "notes_college",
+   "seed": 619372,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "caption": "again??",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c217",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -3098,7 +3175,6 @@
     "c213",
     "c214",
     "c215",
-    "c216",
     "c217",
     "c218",
     "c219",
@@ -3112,7 +3188,6 @@
     "c227",
     "c228",
     "c229",
-    "c230",
     "c231"
    ],
    "kind": [
