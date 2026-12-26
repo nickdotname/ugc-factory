@@ -4708,6 +4708,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_stunt_55167.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "stunt",
+   "seed": 55167,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "t0": 3.8255,
+    "land": 3.4,
+    "stunt": "clock",
+    "film": "Safety Last!",
+    "year": 1923,
+    "page": "https://archive.org/details/safety-last-1923-silent-film-noir-comedy-short",
+    "again": 8.93,
+    "lift": -0.1,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "clock",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
