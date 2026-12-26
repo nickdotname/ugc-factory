@@ -5082,6 +5082,149 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_oddone_630234.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "oddone",
+   "seed": 630234,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "caption": "one clock runs backwards",
+    "answer": "B8, F9, B2"
+   },
+   "knobs": {
+    "kind": "clocks",
+    "palette": "forest",
+    "level": "three",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s05_oddone_886228.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 886228,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "D2"
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "wave",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "tag",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_oddone_222420.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "oddone",
+   "seed": 222420,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "everyone nods yes one says no",
+    "answer": "B4"
+   },
+   "knobs": {
+    "kind": "nod",
+    "field": "wave",
+    "palette": "neon",
+    "level": "one",
+    "credit": "end",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s04_oddone_258140.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "oddone",
+   "seed": 258140,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "caption": "one of these is off the beat",
+    "answer": "D3, D6, H9",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "bars",
+    "palette": "paper",
+    "level": "three",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
