@@ -5898,6 +5898,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_kickgame_944935.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "kickgame",
+   "seed": 944935,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     13,
+     69,
+     90,
+     119,
+     145,
+     165,
+     186,
+     205,
+     233,
+     245,
+     254,
+     285,
+     304,
+     364,
+     378
+    ],
+    "final": 386,
+    "traps": [
+     193,
+     220,
+     273,
+     326,
+     343,
+     353
+    ],
+    "levels": [
+     0.0,
+     2.121,
+     5.671
+    ],
+    "half_time": false,
+    "trial": true
+   },
+   "knobs": {
+    "device": "needle",
+    "crowd": "critters",
+    "speed": "rush",
+    "palette": "night",
+    "duo": "none",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
