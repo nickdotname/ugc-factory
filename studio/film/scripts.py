@@ -20,4 +20,9 @@ EAR = ["How does your phone know what song this is?", "It doesn't know the words
 READ = dict(subway=SUBWAY, ear=EAR)
 # the subway film's second cut has a map in it (2,580 cars off New Jersey, Delaware, Maryland, Virginia, South Carolina and Georgia: atlasobscura.com, "Sea Trains")
 MAP = ["Put them on a map, and you get one line. New Jersey, all the way to Georgia."]
-if __name__ == '__main__': json.dump([[p] for p in MAP] if 'map' in sys.argv[2:] else [[p] for k in ('subway', 'ear') for p in READ[k]], open(sys.argv[1], 'w'))
+# the subway to Staten Island (city.py): the R ends in Bay Ridge; the tunnel was to be 10,400 feet; work began 14 April 1923, about 150 feet were dug, it stopped in 1925 after the
+# mayor (Hylan) and the governor (Smith) fought over it, and it lies under Owl's Head Park still (en.wikipedia.org, "Staten Island Tunnel"; heyridge.com, "The Time They (Almost) Built a Subway to Staten Island")
+STATEN = ["What if the subway went to Staten Island?", "The R already goes to Bay Ridge. So keep going.", "Two miles, under the bay, straight to the ferry.",
+          "In 1923, the city actually started digging.", "They got a hundred and fifty feet.", "Then the mayor and the governor got into a fight, and it stopped.", "The tunnel is still down there. Which makes you wonder."]
+SETS = dict(map=MAP, staten=STATEN)
+if __name__ == '__main__': json.dump([[p] for k in sys.argv[2:] if k in SETS for p in SETS[k]] or [[p] for k in ('subway', 'ear') for p in READ[k]], open(sys.argv[1], 'w'))
