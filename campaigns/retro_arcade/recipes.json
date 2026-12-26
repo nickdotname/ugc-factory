@@ -3700,6 +3700,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_jump_519096.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "jump",
+   "seed": 519096,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "t0": 39.8135,
+    "t1": 58.796499999999995,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "frog, beach, gumballs: jump 8 breaks the game"
+   },
+   "knobs": {
+    "hero": "frog",
+    "light": "day",
+    "start": "beach",
+    "beyond": "gumballs",
+    "line": "jump 8 breaks the game",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {
