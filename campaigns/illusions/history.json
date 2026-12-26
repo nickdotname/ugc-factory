@@ -8824,6 +8824,109 @@
       "caption_knobs": {
         "kw": "none"
       }
+    },
+    {
+      "tuple_hash": "819ce7b860039d63289a091d2840b6e4355bb52a9d6ecbc4111bfbfa22e349ec",
+      "timestamp": "2026-12-26T11:08:13.631525Z",
+      "item_id": "8359fba4-7be2-465a-81c0-12b102078ce1",
+      "hook": "hook_25.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "fifty thousand points and no front or back. your eyes pick one\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.342,
+        "anchor_y": 0.372,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "d565a8161d572a1641684aaeaaf5e24dea574a6b4ee1cfd96368afc81244b276",
+      "timestamp": "2026-12-26T11:08:13.631525Z",
+      "item_id": "dbf3e368-7eca-4f73-8bcb-6a538a2de009",
+      "hook": "hook_12.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "a shadow has no front and no back. both answers fit it\n🎧 Full Ride – @close__quarters #opticalillusion #illusion #perception #mindtricks #shadow",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.289,
+        "anchor_y": 0.262,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "line"
+      }
+    },
+    {
+      "tuple_hash": "98eb223f9316278302bf358002406f5b6238d93cf4076775fc75eb796cf94a94",
+      "timestamp": "2026-12-26T11:08:13.631525Z",
+      "item_id": "541bb547-9da0-45c7-8d1f-a478c7a534e4",
+      "hook": "hook_26.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "it only works from one spot in the room\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #perception #mindtricks #mirror",
+      "title": null,
+      "creative": "recess_rewind",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.628,
+        "anchor_y": 0.548,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
     }
   ]
 }
