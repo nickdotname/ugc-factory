@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:47:34.836776Z",
+  "generated_at": "2026-12-26T09:33:06.550338Z",
   "items": [
     {
       "id": "3c84dd43-b108-4936-8cf9-f8e25d75b940",
@@ -89,6 +89,49 @@
       "first_comment": "🎧 the song is Subway Maintenance by @close__quarters, from their album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "8519df3d-70da-4e3c-8f11-e1898e2bcd8a",
+      "scheduled_for": "2026-12-26T17:38:00-05:00",
+      "rendered_at": "2026-12-26T09:33:06.550338Z",
+      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-26/8519df3d-70da-4e3c-8f11-e1898e2bcd8a.mp4",
+      "caption": "some proofs you can hold in your hand\n🎧 Hair of the Dog – @close__quarters #math #geometry #3danimation #mathvisualization #stem",
+      "title": null,
+      "parts": {
+        "hook": "hook_03.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.587,
+        "anchor_y": 0.456,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
       "posts": [],
       "captions": {},
       "titles": {},
