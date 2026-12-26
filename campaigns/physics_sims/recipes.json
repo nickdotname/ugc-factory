@@ -9675,6 +9675,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_smash_160373.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "smash",
+   "seed": 160373,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.3,
+    "land": 12.03,
+    "floors": 25,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ember",
+    "hits": "kick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_30.mp4"
   }
  ],
  "odds": {
