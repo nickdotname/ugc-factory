@@ -7960,6 +7960,129 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s03_track_578496.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "track",
+   "seed": 578496,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "caption": "where the noon sun is straight overhead",
+    "source": "worked out from the sun's position (Astronomical Almanac formula)",
+    "facts": {},
+    "lon0": -8.14,
+    "lap_frames": 327.27,
+    "seconds": 13.13
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "sun",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_track_817688.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "track",
+   "seed": 817688,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "caption": "where magnetic north has been since 1590",
+    "source": "data: NOAA NCEI, model positions 1590 to 2025",
+    "facts": {
+     "y0": 1590,
+     "y1": 2025,
+     "km": "4,500"
+    },
+    "lon0": -125.06,
+    "lap_frames": 322.22,
+    "seconds": 12.67
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "pole",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_track_524391.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "track",
+   "seed": 524391,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "one day of the Hubble telescope",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "28.5\u00b0",
+     "s": "28.5\u00b0",
+     "n2": "28.5\u00b0"
+    },
+    "lon0": -41.1,
+    "lap_frames": 16.28,
+    "seconds": 10.17,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "hubble",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
