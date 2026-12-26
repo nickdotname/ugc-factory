@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-26T02:33:53.842494Z",
+  "generated_at": "2026-12-26T03:45:43.121767Z",
   "items": [
     {
-      "id": "0237d531-0506-4d44-b2d5-60405452710f",
+      "id": "9e11ad9a-5d86-4734-9802-0c09fd8e4004",
       "scheduled_for": "2026-12-26T12:05:00-05:00",
-      "rendered_at": "2026-12-26T02:33:53.842494Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-26/0237d531-0506-4d44-b2d5-60405452710f.mp4",
-      "caption": "they sent a real engine onto a burning bridge in Oregon and filmed it with six cameras\nThe General, 1926, in ASCII\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
+      "rendered_at": "2026-12-26T03:45:43.121767Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-26/9e11ad9a-5d86-4734-9802-0c09fd8e4004.mp4",
+      "caption": "he clears the track by throwing one beam at the other\nBuster Keaton, 1926, drawn in letters\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.636,
-        "anchor_y": 0.681,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.719,
+        "anchor_y": 0.532,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -33,78 +33,58 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "song: Epilogue: Dismissal by @close__quarters, off the album EDUCATION",
+      "first_comment": "♪ Epilogue: Dismissal — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b75fced8-ecf6-49e7-b95c-171ad7cb514d",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T12:05:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "e126cc91-1713-403d-9c84-55e0fd79438b",
+      "id": "c106842b-f96b-4216-8eb1-eac19ed7103b",
       "scheduled_for": "2026-12-26T15:45:00-05:00",
-      "rendered_at": "2026-12-26T02:33:53.842494Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-26/e126cc91-1713-403d-9c84-55e0fd79438b.mp4",
-      "caption": "Irises, sorted by colour, in ASCII\nthen every mark goes home\n[ascii animation] [code art] [text art] [creative coding]\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "rendered_at": "2026-12-26T03:45:43.121767Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-26/c106842b-f96b-4216-8eb1-eac19ed7103b.mp4",
+      "caption": "Starry Night Over the Rhône, sorted by colour, in ASCII\nthen every mark goes home\n🎧 Passage (Waiting) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_05.mp4",
+        "hook": "hook_02.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.538,
-        "anchor_y": 0.411,
+        "anchor_x": 0.572,
+        "anchor_y": 0.493,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": 0.0
+        "music_tilt_db": -0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Myth of Sisyphus – @close__quarters (EDUCATION, out now)",
+      "first_comment": "song: Passage (Waiting) by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "cinema_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-bebfe85c-4098-4bb9-961d-b23e9727ee12",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T15:45:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
