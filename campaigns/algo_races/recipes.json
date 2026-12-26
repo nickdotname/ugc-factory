@@ -5616,6 +5616,61 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_mazedash_773244.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "mazedash",
+   "seed": 773244,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "right",
+     "dfs",
+     "coin"
+    ],
+    "t0": 105.892,
+    "t1": 122.424,
+    "land": 415,
+    "rows": 22,
+    "steps": {
+     "left": 66,
+     "right": null,
+     "dfs": 67,
+     "coin": null
+    },
+    "order": [
+     "left",
+     "dfs"
+    ],
+    "caught": [
+     "coin",
+     "right"
+    ],
+    "lead_changes": 10
+   },
+   "knobs": {
+    "winner": "left",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
