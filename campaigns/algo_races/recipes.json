@@ -5813,6 +5813,52 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s02_plow_81337.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "plow",
+   "seed": 81337,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "t0": 28.88,
+    "land": 14.23,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "left",
+    "steps": 416,
+    "at_the_line": {
+     "nearest": 0.982,
+     "greedy": 1.0,
+     "bounce": 0.536,
+     "rows": 0.999
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "school",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
   }
  ],
  "odds": {
@@ -6297,11 +6343,12 @@
    ],
    "winner": [
     "edges",
-    "greedy",
-    "nearest"
+    "greedy"
    ],
    "lineup": [
-    "bounce+nearest+rows+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   }
  },
