@@ -22510,6 +22510,79 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "fixation",
+   "file": "fixation_fixation_b1-0_bandworlds_917340.mp4",
+   "song": "fixation",
+   "section": "fixation_b1-0",
+   "style": "bandworlds",
+   "seed": 917340,
+   "window": [
+    92.55,
+    108.55
+   ],
+   "plan": {
+    "caption": "",
+    "window": [
+     97.11,
+     109.11
+    ],
+    "materials": [
+     "paper",
+     "neon",
+     "oil",
+     "real",
+     "thread",
+     "clay"
+    ],
+    "people": [
+     "b",
+     "a"
+    ],
+    "own_credit": true,
+    "footage": [
+     "fixation_b1",
+     "fixation_a1"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "take": "dance",
+    "opens": "paper",
+    "pal": "0",
+    "walk": "orbit",
+    "drop": "middle",
+    "words": "sung",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.87,
+    "bass": 0.72,
+    "other": 0.52
+   },
+   "lyrics_proven": true,
+   "footage": [
+    "fixation_a1",
+    "fixation_b1"
+   ],
+   "segments": [
+    [
+     "fixation_b1",
+     97.11,
+     109.11
+    ],
+    [
+     "fixation_a1",
+     71.11,
+     83.11
+    ]
+   ],
+   "clip": "hook_31.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
@@ -22940,8 +23013,7 @@
   },
   "bandworlds": {
    "take": {
-    "dance": 1.0,
-    "film": 1.0
+    "dance": 1.0
    },
    "words": {
     "none": 0.0,
@@ -23252,8 +23324,7 @@
   },
   "bandworlds": {
    "take": [
-    "dance",
-    "film"
+    "dance"
    ],
    "opens": [
     "oil",
@@ -23285,7 +23356,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "band": 8,
    "lofi": 4,
