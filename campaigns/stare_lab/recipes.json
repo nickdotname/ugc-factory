@@ -4653,6 +4653,44 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s04_hue_548266.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "hue",
+   "seed": 548266,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "kind": "munker",
+    "set": "yb_green",
+    "page": "dark",
+    "flip": "false",
+    "stripe": "14",
+    "shape": "sphere",
+    "grid": "two",
+    "voice": "off",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_37.mp4"
   }
  ],
  "odds": {
@@ -4804,11 +4842,14 @@
     "munker"
    ],
    "set": [
-    "gm_grey",
-    "ob_grey",
-    "rc_grey",
-    "rg_grey",
-    "yb_grey"
+    "gm_white",
+    "ob_yellow",
+    "om_teal",
+    "rb_violet",
+    "rc_pink",
+    "rg_gold",
+    "yb_green",
+    "yb_red"
    ],
    "page": [
     "dark",
