@@ -8,99 +8,99 @@
      22
     ],
     "n": 5,
-    "views": 236.0,
+    "views": 237.0,
     "over": 2,
     "sends": 0.0,
     "done": null,
     "score": 0.532,
     "first": 7,
-    "base_views": 1079.0,
-    "ratio": 0.22,
+    "base_views": 1035.5,
+    "ratio": 0.23,
     "verdict": "level",
     "new": true
    },
    "downhill/normal": {
     "peers": [
-     5,
-     8
+     8,
+     11
     ],
-    "n": 1,
-    "views": 1323.0,
-    "over": 1,
+    "n": 2,
+    "views": 1457.0,
+    "over": 2,
     "sends": 0.0,
     "done": null,
-    "score": 0.473,
+    "score": 0.544,
     "first": 3,
-    "base_views": 530.0,
-    "ratio": 2.5,
+    "base_views": 854.0,
+    "ratio": 1.71,
     "verdict": "running",
     "new": true
    },
    "fight/normal": {
     "peers": [
-     9,
-     16
+     13,
+     20
     ],
     "n": 6,
     "views": 1740.5,
     "over": 5,
     "sends": 0.0,
     "done": null,
-    "score": 0.705,
+    "score": 0.711,
     "first": 4,
-    "base_views": 383.0,
-    "ratio": 4.54,
+    "base_views": 854.0,
+    "ratio": 2.04,
     "verdict": "level",
     "new": true
    },
    "mazerun/normal": {
     "peers": [
-     7,
-     9
+     10,
+     12
     ],
-    "n": 1,
-    "views": 215.0,
-    "over": 0,
+    "n": 2,
+    "views": 854.0,
+    "over": 1,
     "sends": 0.0,
     "done": null,
-    "score": 0.342,
+    "score": 0.425,
     "first": 3,
-    "base_views": 530.0,
-    "ratio": 0.41,
+    "base_views": 1035.5,
+    "ratio": 0.82,
     "verdict": "running",
     "new": true
    },
    "race/normal": {
     "peers": [
-     15,
-     26
+     19,
+     30
     ],
     "n": 55,
     "views": 530.0,
     "over": 23,
     "sends": 0.0,
     "done": null,
-    "score": 0.473,
+    "score": 0.471,
     "first": 31,
-    "base_views": 932.0,
-    "ratio": 0.57,
-    "verdict": "level",
+    "base_views": 1035.5,
+    "ratio": 0.51,
+    "verdict": "losing",
     "new": false
    },
    "race2/normal": {
     "peers": [
-     11,
-     25
+     19,
+     35
     ],
-    "n": 7,
-    "views": 1628.0,
-    "over": 6,
+    "n": 8,
+    "views": 1606.0,
+    "over": 7,
     "sends": 0.0,
     "done": null,
-    "score": 0.605,
+    "score": 0.595,
     "first": 8,
-    "base_views": 383.0,
-    "ratio": 4.25,
+    "base_views": 854.0,
+    "ratio": 1.88,
     "verdict": "winning",
     "new": true
    },
@@ -114,74 +114,90 @@
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.314,
+    "score": 0.309,
     "first": 9,
-    "base_views": 1079.0,
-    "ratio": 0.16,
+    "base_views": 1035.5,
+    "ratio": 0.17,
     "verdict": "running",
     "new": true
    },
    "sinksort/normal": {
     "peers": [
-     5,
-     8
+     12,
+     15
     ],
-    "n": 1,
-    "views": 671.0,
-    "over": 0,
+    "n": 2,
+    "views": 1035.5,
+    "over": 1,
     "sends": 0.0,
     "done": null,
-    "score": 0.46,
+    "score": 0.468,
     "first": 3,
-    "base_views": 530.0,
-    "ratio": 1.27,
+    "base_views": 854.0,
+    "ratio": 1.21,
     "verdict": "running",
     "new": true
    },
    "vacuum/normal": {
     "peers": [
-     4,
-     6
+     7,
+     9
     ],
     "n": 1,
-    "views": 547137.0,
+    "views": 547448.0,
     "over": 1,
     "sends": 0.0,
     "done": null,
-    "score": 0.812,
+    "score": 0.814,
     "first": 2,
-    "base_views": 530.0,
-    "ratio": 1032.33,
+    "base_views": 944.75,
+    "ratio": 579.46,
     "verdict": "running",
     "new": true
    },
    "cs/topic=bigo/normal": {
     "n": 2,
     "views": 1683.0,
-    "base": 236.0,
-    "ratio": 7.13,
+    "base": 237.0,
+    "ratio": 7.1,
     "retired": false,
     "verdict": "running"
    },
    "cs/topic=bsearch/normal": {
     "n": 2,
     "views": 160.5,
-    "base": 236.0,
+    "base": 237.0,
     "ratio": 0.68,
     "retired": false,
     "verdict": "running"
    },
    "cs/topic=memory/normal": {
     "n": 1,
-    "views": 236.0,
-    "base": 236.0,
+    "views": 237.0,
+    "base": 237.0,
     "ratio": 1.0,
+    "retired": false,
+    "verdict": "running"
+   },
+   "downhill/first=momentum/normal": {
+    "n": 1,
+    "views": 1590.0,
+    "base": 1457.0,
+    "ratio": 1.09,
+    "retired": false,
+    "verdict": "running"
+   },
+   "downhill/first=rmsprop/normal": {
+    "n": 1,
+    "views": 1324.0,
+    "base": 1457.0,
+    "ratio": 0.91,
     "retired": false,
     "verdict": "running"
    },
    "fight/kw=brackets/normal": {
     "n": 1,
-    "views": 2057.0,
+    "views": 2058.0,
     "base": 1740.5,
     "ratio": 1.18,
     "retired": false,
@@ -189,9 +205,9 @@
    },
    "fight/kw=line/normal": {
     "n": 1,
-    "views": 27031.0,
+    "views": 27124.0,
     "base": 1740.5,
-    "ratio": 15.53,
+    "ratio": 15.58,
     "retired": false,
     "verdict": "running"
    },
@@ -229,15 +245,15 @@
    },
    "fight/lineup=voronoi-wall-open-levy/normal": {
     "n": 1,
-    "views": 27031.0,
+    "views": 27124.0,
     "base": 1740.5,
-    "ratio": 15.53,
+    "ratio": 15.58,
     "retired": false,
     "verdict": "running"
    },
    "fight/lineup=wall-levy-bfs-dfs/normal": {
     "n": 1,
-    "views": 2057.0,
+    "views": 2058.0,
     "base": 1740.5,
     "ratio": 1.18,
     "retired": false,
@@ -261,7 +277,7 @@
    },
    "fight/palette=neon/normal": {
     "n": 1,
-    "views": 2057.0,
+    "views": 2058.0,
     "base": 1740.5,
     "ratio": 1.18,
     "retired": false,
@@ -269,9 +285,9 @@
    },
    "fight/shape=circle/normal": {
     "n": 2,
-    "views": 14394.0,
+    "views": 14440.5,
     "base": 1740.5,
-    "ratio": 8.27,
+    "ratio": 8.3,
     "retired": false,
     "verdict": "running"
    },
@@ -301,9 +317,9 @@
    },
    "fight/start=cross/normal": {
     "n": 2,
-    "views": 14377.5,
+    "views": 14424.0,
     "base": 1740.5,
-    "ratio": 8.26,
+    "ratio": 8.29,
     "retired": false,
     "verdict": "running"
    },
@@ -315,211 +331,323 @@
     "retired": false,
     "verdict": "running"
    },
-   "race2/beats=24/normal": {
-    "n": 4,
-    "views": 1641.5,
-    "base": 1628.0,
-    "ratio": 1.01,
+   "mazerun/lineup=bfs-dfs-astar-greedy/normal": {
+    "n": 1,
+    "views": 1491.0,
+    "base": 854.0,
+    "ratio": 1.75,
     "retired": false,
     "verdict": "running"
+   },
+   "mazerun/lineup=bfs-dfs-wall-both/normal": {
+    "n": 1,
+    "views": 217.0,
+    "base": 854.0,
+    "ratio": 0.25,
+    "retired": false,
+    "verdict": "running"
+   },
+   "mazerun/palette=candy/normal": {
+    "n": 1,
+    "views": 1491.0,
+    "base": 854.0,
+    "ratio": 1.75,
+    "retired": false,
+    "verdict": "running"
+   },
+   "mazerun/palette=neon/normal": {
+    "n": 1,
+    "views": 217.0,
+    "base": 854.0,
+    "ratio": 0.25,
+    "retired": false,
+    "verdict": "running"
+   },
+   "mazerun/size=17/normal": {
+    "n": 1,
+    "views": 1491.0,
+    "base": 854.0,
+    "ratio": 1.75,
+    "retired": false,
+    "verdict": "running"
+   },
+   "mazerun/size=21/normal": {
+    "n": 1,
+    "views": 217.0,
+    "base": 854.0,
+    "ratio": 0.25,
+    "retired": false,
+    "verdict": "running"
+   },
+   "race2/beats=24/normal": {
+    "n": 5,
+    "views": 1584.0,
+    "base": 1606.0,
+    "ratio": 0.99,
+    "retired": false,
+    "verdict": "level"
    },
    "race2/beats=44/normal": {
     "n": 3,
     "views": 1628.0,
-    "base": 1628.0,
-    "ratio": 1.0,
+    "base": 1606.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "running"
    },
    "race2/chip=pill/normal": {
     "n": 5,
     "views": 1628.0,
-    "base": 1628.0,
-    "ratio": 1.0,
+    "base": 1606.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "level"
    },
    "race2/chip=tag/normal": {
-    "n": 2,
-    "views": 1641.5,
-    "base": 1628.0,
-    "ratio": 1.01,
+    "n": 3,
+    "views": 1584.0,
+    "base": 1606.0,
+    "ratio": 0.99,
     "retired": false,
     "verdict": "running"
    },
    "race2/duo=elf/normal": {
     "n": 1,
-    "views": 1711.0,
-    "base": 1628.0,
-    "ratio": 1.05,
+    "views": 1712.0,
+    "base": 1606.0,
+    "ratio": 1.07,
     "retired": false,
     "verdict": "running"
    },
    "race2/duo=none/normal": {
     "n": 2,
     "views": 1656.0,
-    "base": 1628.0,
-    "ratio": 1.02,
+    "base": 1606.0,
+    "ratio": 1.03,
+    "retired": false,
+    "verdict": "running"
+   },
+   "race2/duo=santa/normal": {
+    "n": 1,
+    "views": 1433.0,
+    "base": 1606.0,
+    "ratio": 0.89,
     "retired": false,
     "verdict": "running"
    },
    "race2/endcard=off/normal": {
     "n": 3,
     "views": 1684.0,
-    "base": 1628.0,
-    "ratio": 1.03,
+    "base": 1606.0,
+    "ratio": 1.05,
     "retired": false,
     "verdict": "running"
    },
    "race2/endcard=on/normal": {
     "n": 1,
     "views": 1628.0,
-    "base": 1628.0,
-    "ratio": 1.0,
+    "base": 1606.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "running"
    },
    "race2/font=inter/normal": {
     "n": 3,
     "views": 1628.0,
-    "base": 1628.0,
-    "ratio": 1.0,
+    "base": 1606.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "running"
    },
    "race2/font=montserrat/normal": {
-    "n": 1,
-    "views": 1584.0,
-    "base": 1628.0,
-    "ratio": 0.97,
+    "n": 2,
+    "views": 1508.5,
+    "base": 1606.0,
+    "ratio": 0.94,
     "retired": false,
     "verdict": "running"
    },
    "race2/font=poppins/normal": {
     "n": 3,
     "views": 1684.0,
-    "base": 1628.0,
-    "ratio": 1.03,
+    "base": 1606.0,
+    "ratio": 1.05,
     "retired": false,
     "verdict": "running"
    },
    "race2/glow=0.6/normal": {
     "n": 5,
     "views": 1584.0,
-    "base": 1628.0,
-    "ratio": 0.97,
+    "base": 1606.0,
+    "ratio": 0.99,
     "retired": false,
     "verdict": "level"
    },
    "race2/glow=1.0/normal": {
-    "n": 2,
-    "views": 1656.0,
-    "base": 1628.0,
-    "ratio": 1.02,
+    "n": 3,
+    "views": 1628.0,
+    "base": 1606.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "running"
    },
    "race2/grid=dots/normal": {
-    "n": 5,
-    "views": 1628.0,
-    "base": 1628.0,
-    "ratio": 1.0,
+    "n": 6,
+    "views": 1530.5,
+    "base": 1606.0,
+    "ratio": 0.95,
     "retired": false,
     "verdict": "level"
    },
    "race2/grid=none/normal": {
     "n": 2,
     "views": 1634.0,
-    "base": 1628.0,
-    "ratio": 1.0,
+    "base": 1606.0,
+    "ratio": 1.02,
     "retired": false,
     "verdict": "running"
    },
    "race2/kw=brackets/normal": {
     "n": 2,
     "views": 1500.5,
-    "base": 1628.0,
-    "ratio": 0.92,
+    "base": 1606.0,
+    "ratio": 0.93,
     "retired": false,
     "verdict": "running"
    },
    "race2/kw=line/normal": {
     "n": 3,
     "views": 1584.0,
-    "base": 1628.0,
-    "ratio": 0.97,
+    "base": 1606.0,
+    "ratio": 0.99,
+    "retired": false,
+    "verdict": "running"
+   },
+   "race2/kw=none/normal": {
+    "n": 1,
+    "views": 1433.0,
+    "base": 1606.0,
+    "ratio": 0.89,
     "retired": false,
     "verdict": "running"
    },
    "race2/shake=0.6/normal": {
     "n": 1,
     "views": 1699.0,
-    "base": 1628.0,
-    "ratio": 1.04,
+    "base": 1606.0,
+    "ratio": 1.06,
     "retired": false,
     "verdict": "running"
    },
    "race2/shake=1.0/normal": {
-    "n": 5,
-    "views": 1584.0,
-    "base": 1628.0,
-    "ratio": 0.97,
+    "n": 6,
+    "views": 1508.5,
+    "base": 1606.0,
+    "ratio": 0.94,
     "retired": false,
     "verdict": "level"
    },
    "race2/shake=1.3/normal": {
     "n": 1,
     "views": 1684.0,
-    "base": 1628.0,
-    "ratio": 1.03,
+    "base": 1606.0,
+    "ratio": 1.05,
     "retired": false,
     "verdict": "running"
    },
    "race2/theme=chalk/normal": {
     "n": 3,
     "views": 1317.0,
-    "base": 1628.0,
-    "ratio": 0.81,
+    "base": 1606.0,
+    "ratio": 0.82,
     "retired": false,
     "verdict": "running"
    },
    "race2/theme=mono/normal": {
-    "n": 2,
-    "views": 1663.5,
-    "base": 1628.0,
-    "ratio": 1.02,
+    "n": 3,
+    "views": 1628.0,
+    "base": 1606.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "running"
    },
    "race2/theme=paper/normal": {
     "n": 1,
     "views": 1584.0,
-    "base": 1628.0,
-    "ratio": 0.97,
+    "base": 1606.0,
+    "ratio": 0.99,
     "retired": false,
     "verdict": "running"
    },
    "race2/theme=synth/normal": {
     "n": 1,
     "views": 1684.0,
-    "base": 1628.0,
-    "ratio": 1.03,
+    "base": 1606.0,
+    "ratio": 1.05,
     "retired": false,
     "verdict": "running"
    },
    "race2/topic=pi/normal": {
     "n": 4,
     "views": 1691.5,
-    "base": 1628.0,
-    "ratio": 1.04,
+    "base": 1606.0,
+    "ratio": 1.05,
     "retired": false,
     "verdict": "running"
    },
    "race2/topic=primes/normal": {
-    "n": 3,
-    "views": 1584.0,
-    "base": 1628.0,
-    "ratio": 0.97,
+    "n": 4,
+    "views": 1508.5,
+    "base": 1606.0,
+    "ratio": 0.94,
+    "retired": false,
+    "verdict": "running"
+   },
+   "sinksort/bars=20/normal": {
+    "n": 1,
+    "views": 671.0,
+    "base": 1035.5,
+    "ratio": 0.65,
+    "retired": false,
+    "verdict": "running"
+   },
+   "sinksort/bars=24/normal": {
+    "n": 1,
+    "views": 1400.0,
+    "base": 1035.5,
+    "ratio": 1.35,
+    "retired": false,
+    "verdict": "running"
+   },
+   "sinksort/lineup=bubble-insertion-heap-selection/normal": {
+    "n": 1,
+    "views": 1400.0,
+    "base": 1035.5,
+    "ratio": 1.35,
+    "retired": false,
+    "verdict": "running"
+   },
+   "sinksort/lineup=quick-heap-shell-insertion/normal": {
+    "n": 1,
+    "views": 671.0,
+    "base": 1035.5,
+    "ratio": 0.65,
+    "retired": false,
+    "verdict": "running"
+   },
+   "sinksort/palette=candy/normal": {
+    "n": 1,
+    "views": 1400.0,
+    "base": 1035.5,
+    "ratio": 1.35,
+    "retired": false,
+    "verdict": "running"
+   },
+   "sinksort/palette=neon/normal": {
+    "n": 1,
+    "views": 671.0,
+    "base": 1035.5,
+    "ratio": 0.65,
     "retired": false,
     "verdict": "running"
    }
@@ -535,7 +663,7 @@
     "over": 7,
     "sends": 2.43,
     "done": 0.21771494518176576,
-    "score": 0.468,
+    "score": 0.467,
     "first": 33,
     "base_views": 465.0,
     "ratio": 0.47,
@@ -552,10 +680,10 @@
     "over": 1,
     "sends": 0.52,
     "done": 0.21489441461713582,
-    "score": 0.364,
+    "score": 0.362,
     "first": 33,
-    "base_views": 435.0,
-    "ratio": 0.5,
+    "base_views": 444.25,
+    "ratio": 0.49,
     "verdict": "level",
     "new": false
    },
@@ -564,12 +692,12 @@
      0,
      10
     ],
-    "n": 36,
+    "n": 38,
     "views": 465.0,
-    "over": 12,
-    "sends": 5.45,
+    "over": 13,
+    "sends": 5.32,
     "done": 0.30141031859606837,
-    "score": 0.567,
+    "score": 0.566,
     "first": 16,
     "base_views": 218.0,
     "ratio": 2.13,
@@ -581,15 +709,15 @@
      2,
      13
     ],
-    "n": 25,
-    "views": 458.0,
+    "n": 26,
+    "views": 476.5,
     "over": 7,
-    "sends": 1.78,
-    "done": 0.36221470836855435,
-    "score": 0.552,
+    "sends": 1.71,
+    "done": 0.40191359605683896,
+    "score": 0.55,
     "first": 16,
     "base_views": 315.25,
-    "ratio": 1.45,
+    "ratio": 1.51,
     "verdict": "level",
     "new": true
    },
@@ -605,8 +733,8 @@
     "done": 0.5347019122609673,
     "score": 0.525,
     "first": 9,
-    "base_views": 338.25,
-    "ratio": 1.22,
+    "base_views": 347.5,
+    "ratio": 1.19,
     "verdict": "running",
     "new": true
    }
@@ -622,9 +750,9 @@
     "over": 0,
     "sends": 0.45,
     "done": 0.21746547522339557,
-    "score": 0.444,
+    "score": 0.44,
     "first": 31,
-    "base_views": 132.25,
+    "base_views": 132.75,
     "ratio": 0.69,
     "verdict": "level",
     "new": false
@@ -634,15 +762,15 @@
      0,
      3
     ],
-    "n": 25,
-    "views": 130.0,
-    "over": 1,
-    "sends": 0.62,
-    "done": 0.26893939393939426,
-    "score": 0.573,
+    "n": 26,
+    "views": 131.0,
+    "over": 2,
+    "sends": 0.59,
+    "done": 0.27380122971784027,
+    "score": 0.576,
     "first": 16,
     "base_views": 112.75,
-    "ratio": 1.15,
+    "ratio": 1.16,
     "verdict": "level",
     "new": true
    },
@@ -656,10 +784,10 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.33268062120189057,
-    "score": 0.627,
+    "score": 0.621,
     "first": 9,
-    "base_views": 110.5,
-    "ratio": 1.22,
+    "base_views": 111.0,
+    "ratio": 1.21,
     "verdict": "running",
     "new": true
    }
@@ -675,11 +803,28 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.2724515944157319,
-    "score": 0.37,
+    "score": 0.372,
     "first": 8,
     "base_views": 173.0,
     "ratio": 0.91,
     "verdict": "level",
+    "new": true
+   },
+   "mystery/normal": {
+    "peers": [
+     0,
+     2
+    ],
+    "n": 1,
+    "views": 134.0,
+    "over": 0,
+    "sends": 0.0,
+    "done": 0.293385392742306,
+    "score": 0.337,
+    "first": 2,
+    "base_views": 165.25,
+    "ratio": 0.81,
+    "verdict": "running",
     "new": true
    },
    "pentip/normal": {
@@ -692,7 +837,7 @@
     "over": 1,
     "sends": 0.0,
     "done": 0.35371276122721207,
-    "score": 0.569,
+    "score": 0.572,
     "first": 3,
     "base_views": 165.25,
     "ratio": 9.21,
@@ -702,14 +847,14 @@
    "reveal/normal": {
     "peers": [
      1,
-     7
+     8
     ],
     "n": 49,
     "views": 173.0,
     "over": 4,
     "sends": 0.19,
     "done": 0.533944153577661,
-    "score": 0.515,
+    "score": 0.517,
     "first": 29,
     "base_views": 157.5,
     "ratio": 1.1,
@@ -862,12 +1007,12 @@
      0,
      62
     ],
-    "n": 28,
-    "views": 107.5,
+    "n": 29,
+    "views": 107.0,
     "over": 0,
-    "sends": 3.48,
-    "done": 0.23333060747663548,
-    "score": 0.509,
+    "sends": 3.36,
+    "done": 0.23841121495327097,
+    "score": 0.508,
     "first": 32,
     "base_views": 112.0,
     "ratio": 0.96,
@@ -930,17 +1075,17 @@
    "breakdown/trial": {
     "peers": [
      0,
-     8
+     10
     ],
     "n": 3,
     "views": 1211.0,
     "over": 2,
     "sends": 0.33,
     "done": 0.43085614950021733,
-    "score": 0.784,
+    "score": 0.782,
     "first": 8,
-    "base_views": 63.0,
-    "ratio": 19.22,
+    "base_views": 63.5,
+    "ratio": 19.07,
     "verdict": "running",
     "new": true
    },
@@ -954,44 +1099,44 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.2165,
-    "score": 0.462,
+    "score": 0.459,
     "first": 26,
-    "base_views": 111.0,
-    "ratio": 0.55,
+    "base_views": 113.5,
+    "ratio": 0.54,
     "verdict": "level",
     "new": false
    },
    "producer/trial": {
     "peers": [
-     1,
-     14
+     2,
+     16
     ],
-    "n": 79,
-    "views": 63.0,
+    "n": 80,
+    "views": 63.5,
     "over": 0,
-    "sends": 0.46,
-    "done": 0.24721161191749422,
-    "score": 0.493,
+    "sends": 0.82,
+    "done": 0.24967853323147438,
+    "score": 0.492,
     "first": 33,
-    "base_views": 111.0,
-    "ratio": 0.57,
-    "verdict": "level",
+    "base_views": 113.5,
+    "ratio": 0.56,
+    "verdict": "losing",
     "new": false
    },
    "sides/trial": {
     "peers": [
      2,
-     19
+     20
     ],
-    "n": 3,
-    "views": 111.0,
+    "n": 4,
+    "views": 113.5,
     "over": 0,
     "sends": 0.0,
-    "done": 0.8590284142988087,
-    "score": 0.721,
+    "done": 0.7526616479439039,
+    "score": 0.712,
     "first": 9,
-    "base_views": 63.0,
-    "ratio": 1.76,
+    "base_views": 63.5,
+    "ratio": 1.79,
     "verdict": "running",
     "new": true
    },
@@ -1013,17 +1158,17 @@
    },
    "breakdown/accent=ice/trial": {
     "n": 1,
-    "views": 1348.0,
+    "views": 1353.0,
     "base": 1211.0,
-    "ratio": 1.11,
+    "ratio": 1.12,
     "retired": false,
     "verdict": "running"
    },
    "breakdown/ask=apart/trial": {
     "n": 1,
-    "views": 1348.0,
+    "views": 1353.0,
     "base": 1211.0,
-    "ratio": 1.11,
+    "ratio": 1.12,
     "retired": false,
     "verdict": "running"
    },
@@ -1077,9 +1222,9 @@
    },
    "breakdown/mode=room/trial": {
     "n": 1,
-    "views": 1348.0,
+    "views": 1353.0,
     "base": 1211.0,
-    "ratio": 1.11,
+    "ratio": 1.12,
     "retired": false,
     "verdict": "running"
    }
@@ -1087,15 +1232,15 @@
   "earth_data": {
    "drain/normal": {
     "peers": [
-     3,
-     7
+     5,
+     11
     ],
     "n": 1,
     "views": 157.0,
     "over": 0,
     "sends": 0.0,
     "done": 0.4684023141967067,
-    "score": 0.514,
+    "score": 0.515,
     "first": 2,
     "base_views": 202.0,
     "ratio": 0.78,
@@ -1104,18 +1249,18 @@
    },
    "duel/normal": {
     "peers": [
-     11,
-     33
+     13,
+     36
     ],
-    "n": 12,
-    "views": 1314.5,
+    "n": 13,
+    "views": 1298.0,
     "over": 9,
-    "sends": 0.21,
-    "done": 0.403898194537541,
-    "score": 0.559,
+    "sends": 0.2,
+    "done": 0.40386151797603204,
+    "score": 0.542,
     "first": 8,
     "base_views": 192.0,
-    "ratio": 6.85,
+    "ratio": 6.76,
     "verdict": "winning",
     "new": true
    },
@@ -1129,9 +1274,9 @@
     "over": 1,
     "sends": 0.87,
     "done": 0.5693208848279608,
-    "score": 0.531,
+    "score": 0.538,
     "first": 8,
-    "base_views": 1706.0,
+    "base_views": 1717.0,
     "ratio": 0.45,
     "verdict": "running",
     "new": true
@@ -1148,25 +1293,42 @@
     "done": 0.4746027131782947,
     "score": 0.482,
     "first": 33,
-    "base_views": 758.25,
+    "base_views": 750.0,
     "ratio": 0.24,
     "verdict": "losing",
     "new": false
    },
    "fits/normal": {
     "peers": [
-     3,
-     6
+     5,
+     10
     ],
     "n": 2,
     "views": 168.0,
     "over": 0,
     "sends": 0.0,
     "done": 0.3544197021993648,
-    "score": 0.383,
+    "score": 0.384,
     "first": 3,
-    "base_views": 758.25,
+    "base_views": 750.0,
     "ratio": 0.22,
+    "verdict": "running",
+    "new": true
+   },
+   "people/normal": {
+    "peers": [
+     3,
+     9
+    ],
+    "n": 1,
+    "views": 163.0,
+    "over": 0,
+    "sends": 31.5,
+    "done": 0.2365623948873192,
+    "score": 0.481,
+    "first": 2,
+    "base_views": 202.0,
+    "ratio": 0.81,
     "verdict": "running",
     "new": true
    },
@@ -1180,9 +1342,9 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.996335877862598,
-    "score": 0.634,
+    "score": 0.633,
     "first": 9,
-    "base_views": 748.25,
+    "base_views": 740.0,
     "ratio": 0.27,
     "verdict": "level",
     "new": true
@@ -1190,14 +1352,14 @@
    "track/normal": {
     "peers": [
      10,
-     36
+     38
     ],
-    "n": 10,
+    "n": 12,
     "views": 1754.0,
-    "over": 10,
-    "sends": 0.87,
+    "over": 12,
+    "sends": 0.73,
     "done": 0.41452205833945593,
-    "score": 0.608,
+    "score": 0.6,
     "first": 8,
     "base_views": 192.0,
     "ratio": 9.14,
@@ -1209,29 +1371,29 @@
      1,
      2
     ],
-    "n": 7,
-    "views": 1706.0,
-    "over": 7,
-    "sends": 0.28,
-    "done": 0.49773114010209885,
+    "n": 8,
+    "views": 1717.0,
+    "over": 8,
+    "sends": 0.24,
+    "done": 0.43721508461415626,
     "score": 0.491,
     "first": 8,
     "base_views": 775.0,
-    "ratio": 2.2,
+    "ratio": 2.22,
     "verdict": "level",
     "new": true
    },
    "under/normal": {
     "peers": [
-     3,
-     7
+     5,
+     11
     ],
     "n": 1,
     "views": 148.0,
     "over": 0,
     "sends": 0.0,
     "done": 0.5371284865112025,
-    "score": 0.531,
+    "score": 0.532,
     "first": 2,
     "base_views": 202.0,
     "ratio": 0.73,
@@ -1239,18 +1401,18 @@
     "new": true
    },
    "duel/credit=both/normal": {
-    "n": 1,
-    "views": 122.0,
-    "base": 1314.5,
-    "ratio": 0.09,
+    "n": 2,
+    "views": 129.0,
+    "base": 1298.0,
+    "ratio": 0.1,
     "retired": false,
     "verdict": "running"
    },
    "duel/credit=end/normal": {
     "n": 4,
     "views": 1798.5,
-    "base": 1314.5,
-    "ratio": 1.37,
+    "base": 1298.0,
+    "ratio": 1.39,
     "retired": false,
     "verdict": "running"
    },
@@ -1264,9 +1426,9 @@
    },
    "duel/credit=none/normal": {
     "n": 2,
-    "views": 699.5,
-    "base": 1314.5,
-    "ratio": 0.53,
+    "views": 702.0,
+    "base": 1298.0,
+    "ratio": 0.54,
     "retired": false,
     "verdict": "running"
    },
@@ -1281,80 +1443,80 @@
    "duel/credit=persistent/normal": {
     "n": 5,
     "views": 1298.0,
-    "base": 1314.5,
-    "ratio": 0.99,
+    "base": 1298.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "level"
    },
    "duel/endcard=off/normal": {
     "n": 1,
-    "views": 3305.0,
-    "base": 1314.5,
-    "ratio": 2.51,
+    "views": 3306.0,
+    "base": 1298.0,
+    "ratio": 2.55,
     "retired": false,
     "verdict": "running"
    },
    "duel/endcard=on/normal": {
     "n": 5,
     "views": 1331.0,
-    "base": 1314.5,
-    "ratio": 1.01,
+    "base": 1298.0,
+    "ratio": 1.03,
     "retired": false,
     "verdict": "level"
    },
    "duel/kw=brackets/normal": {
-    "n": 3,
-    "views": 1260.0,
-    "base": 1314.5,
-    "ratio": 0.96,
+    "n": 4,
+    "views": 698.0,
+    "base": 1298.0,
+    "ratio": 0.54,
     "retired": false,
     "verdict": "running"
    },
    "duel/kw=line/normal": {
     "n": 4,
     "views": 1341.5,
-    "base": 1314.5,
-    "ratio": 1.02,
+    "base": 1298.0,
+    "ratio": 1.03,
     "retired": false,
     "verdict": "running"
    },
    "duel/kw=none/normal": {
     "n": 3,
     "views": 2107.0,
-    "base": 1314.5,
-    "ratio": 1.6,
+    "base": 1298.0,
+    "ratio": 1.62,
     "retired": false,
     "verdict": "running"
    },
    "duel/order=shuffle/normal": {
     "n": 7,
-    "views": 1278.0,
-    "base": 1314.5,
-    "ratio": 0.97,
+    "views": 1283.0,
+    "base": 1298.0,
+    "ratio": 0.99,
     "retired": false,
     "verdict": "level"
    },
    "duel/order=suspense/normal": {
-    "n": 2,
-    "views": 2706.0,
-    "base": 1314.5,
-    "ratio": 2.06,
+    "n": 3,
+    "views": 2107.0,
+    "base": 1298.0,
+    "ratio": 1.62,
     "retired": false,
     "verdict": "running"
    },
    "duel/order=sweep/normal": {
     "n": 3,
     "views": 1410.0,
-    "base": 1314.5,
-    "ratio": 1.07,
+    "base": 1298.0,
+    "ratio": 1.09,
     "retired": false,
     "verdict": "running"
    },
    "duel/pair=big_box/normal": {
     "n": 3,
     "views": 1490.0,
-    "base": 1314.5,
-    "ratio": 1.13,
+    "base": 1298.0,
+    "ratio": 1.15,
     "retired": false,
     "verdict": "running"
    },
@@ -1369,15 +1531,15 @@
    "duel/pair=burgers2/normal": {
     "n": 1,
     "views": 1298.0,
-    "base": 1314.5,
-    "ratio": 0.99,
+    "base": 1298.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "duel/pair=dollar/normal": {
     "n": 2,
     "views": 328.5,
-    "base": 1314.5,
+    "base": 1298.0,
     "ratio": 0.25,
     "retired": false,
     "verdict": "running"
@@ -1393,40 +1555,48 @@
    "duel/pair=pharmacy/normal": {
     "n": 1,
     "views": 1352.0,
-    "base": 1314.5,
-    "ratio": 1.03,
+    "base": 1298.0,
+    "ratio": 1.04,
     "retired": false,
     "verdict": "running"
    },
    "duel/pair=pizza/normal": {
     "n": 2,
-    "views": 1344.0,
-    "base": 1314.5,
-    "ratio": 1.02,
+    "views": 1346.5,
+    "base": 1298.0,
+    "ratio": 1.04,
     "retired": false,
     "verdict": "running"
    },
    "duel/pair=quakes_tornadoes/normal": {
     "n": 2,
     "views": 1683.5,
-    "base": 1314.5,
-    "ratio": 1.28,
+    "base": 1298.0,
+    "ratio": 1.3,
     "retired": false,
     "verdict": "running"
    },
    "duel/pair=warehouse/normal": {
     "n": 1,
     "views": 122.0,
-    "base": 1314.5,
+    "base": 1298.0,
     "ratio": 0.09,
+    "retired": false,
+    "verdict": "running"
+   },
+   "duel/pair=wings/normal": {
+    "n": 1,
+    "views": 136.0,
+    "base": 1298.0,
+    "ratio": 0.1,
     "retired": false,
     "verdict": "running"
    },
    "duel/palette=night/normal": {
     "n": 1,
     "views": 1260.0,
-    "base": 1314.5,
-    "ratio": 0.96,
+    "base": 1298.0,
+    "ratio": 0.97,
     "retired": false,
     "verdict": "running"
    },
@@ -1439,9 +1609,9 @@
     "verdict": "running"
    },
    "duel/palette=paper/normal": {
-    "n": 11,
-    "views": 1331.0,
-    "base": 1314.5,
+    "n": 12,
+    "views": 1314.5,
+    "base": 1298.0,
     "ratio": 1.01,
     "retired": false,
     "verdict": "level"
@@ -1519,17 +1689,17 @@
     "verdict": "running"
    },
    "track/credit=both/normal": {
-    "n": 3,
-    "views": 1910.0,
+    "n": 4,
+    "views": 1820.5,
     "base": 1754.0,
-    "ratio": 1.09,
+    "ratio": 1.04,
     "retired": false,
     "verdict": "running"
    },
    "track/credit=both/trial": {
     "n": 1,
     "views": 1560.0,
-    "base": 1706.0,
+    "base": 1717.0,
     "ratio": 0.91,
     "retired": false,
     "verdict": "running"
@@ -1543,26 +1713,26 @@
     "verdict": "running"
    },
    "track/credit=end/trial": {
-    "n": 3,
-    "views": 1805.0,
-    "base": 1706.0,
-    "ratio": 1.06,
+    "n": 4,
+    "views": 1767.0,
+    "base": 1717.0,
+    "ratio": 1.03,
     "retired": false,
     "verdict": "running"
    },
    "track/credit=none/normal": {
-    "n": 3,
-    "views": 1835.0,
+    "n": 4,
+    "views": 1885.5,
     "base": 1754.0,
-    "ratio": 1.05,
+    "ratio": 1.07,
     "retired": false,
     "verdict": "running"
    },
    "track/credit=none/trial": {
     "n": 1,
     "views": 2031.0,
-    "base": 1706.0,
-    "ratio": 1.19,
+    "base": 1717.0,
+    "ratio": 1.18,
     "retired": false,
     "verdict": "running"
    },
@@ -1577,8 +1747,8 @@
    "track/credit=persistent/trial": {
     "n": 2,
     "views": 1673.5,
-    "base": 1706.0,
-    "ratio": 0.98,
+    "base": 1717.0,
+    "ratio": 0.97,
     "retired": false,
     "verdict": "running"
    },
@@ -1599,98 +1769,130 @@
     "verdict": "running"
    },
    "track/ink=rainbow/normal": {
-    "n": 5,
-    "views": 1777.0,
+    "n": 6,
+    "views": 1713.0,
     "base": 1754.0,
-    "ratio": 1.01,
+    "ratio": 0.98,
     "retired": false,
     "verdict": "level"
    },
    "track/ink=rainbow/trial": {
-    "n": 4,
-    "views": 1673.5,
-    "base": 1706.0,
+    "n": 5,
+    "views": 1685.0,
+    "base": 1717.0,
     "ratio": 0.98,
     "retired": false,
-    "verdict": "running"
+    "verdict": "level"
    },
    "track/ink=single/normal": {
-    "n": 5,
-    "views": 1731.0,
+    "n": 6,
+    "views": 1783.0,
     "base": 1754.0,
-    "ratio": 0.99,
+    "ratio": 1.02,
     "retired": false,
     "verdict": "level"
    },
    "track/ink=single/trial": {
     "n": 3,
     "views": 2031.0,
-    "base": 1706.0,
-    "ratio": 1.19,
+    "base": 1717.0,
+    "ratio": 1.18,
     "retired": false,
     "verdict": "running"
    },
    "track/palette=blueprint/normal": {
     "n": 1,
-    "views": 3554.0,
+    "views": 3589.0,
     "base": 1754.0,
-    "ratio": 2.03,
+    "ratio": 2.05,
     "retired": false,
     "verdict": "running"
    },
    "track/palette=blueprint/trial": {
-    "n": 2,
-    "views": 1858.0,
-    "base": 1706.0,
-    "ratio": 1.09,
+    "n": 3,
+    "views": 1728.0,
+    "base": 1717.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "running"
    },
    "track/palette=night/normal": {
-    "n": 1,
-    "views": 1671.0,
+    "n": 2,
+    "views": 1803.5,
     "base": 1754.0,
-    "ratio": 0.95,
+    "ratio": 1.03,
     "retired": false,
     "verdict": "running"
    },
    "track/palette=night/trial": {
     "n": 1,
     "views": 1560.0,
-    "base": 1706.0,
+    "base": 1717.0,
     "ratio": 0.91,
     "retired": false,
     "verdict": "running"
    },
    "track/palette=paper/normal": {
-    "n": 8,
-    "views": 1754.0,
+    "n": 9,
+    "views": 1731.0,
     "base": 1754.0,
-    "ratio": 1.0,
+    "ratio": 0.99,
     "retired": false,
     "verdict": "level"
    },
    "track/palette=paper/trial": {
     "n": 4,
-    "views": 1755.5,
-    "base": 1706.0,
-    "ratio": 1.03,
+    "views": 1756.0,
+    "base": 1717.0,
+    "ratio": 1.02,
+    "retired": false,
+    "verdict": "running"
+   },
+   "track/subject=iss/normal": {
+    "n": 1,
+    "views": 3589.0,
+    "base": 1754.0,
+    "ratio": 2.05,
+    "retired": false,
+    "verdict": "running"
+   },
+   "track/subject=landsat/normal": {
+    "n": 1,
+    "views": 1936.0,
+    "base": 1754.0,
+    "ratio": 1.1,
     "retired": false,
     "verdict": "running"
    },
    "track/subject=michibiki/trial": {
     "n": 1,
     "views": 1662.0,
-    "base": 1706.0,
+    "base": 1717.0,
     "ratio": 0.97,
+    "retired": false,
+    "verdict": "running"
+   },
+   "track/subject=stations/trial": {
+    "n": 1,
+    "views": 1728.0,
+    "base": 1717.0,
+    "ratio": 1.01,
     "retired": false,
     "verdict": "running"
    },
    "track/subject=sun/trial": {
     "n": 2,
     "views": 1622.5,
-    "base": 1706.0,
-    "ratio": 0.95,
+    "base": 1717.0,
+    "ratio": 0.94,
+    "retired": false,
+    "verdict": "running"
+   },
+   "track/subject=tiangong/normal": {
+    "n": 1,
+    "views": 1542.0,
+    "base": 1754.0,
+    "ratio": 0.88,
     "retired": false,
     "verdict": "running"
    }
@@ -1699,14 +1901,14 @@
    "bytes/normal": {
     "peers": [
      0,
-     2
+     3
     ],
     "n": 2,
     "views": 835.5,
     "over": 1,
     "sends": 0.0,
     "done": 0.3185694764353558,
-    "score": 0.615,
+    "score": 0.614,
     "first": 2,
     "base_views": 84.5,
     "ratio": 9.89,
@@ -1715,15 +1917,15 @@
    },
    "glitch/normal": {
     "peers": [
-     0,
-     3
+     1,
+     6
     ],
-    "n": 49,
+    "n": 50,
     "views": 91.0,
     "over": 1,
-    "sends": 2.21,
-    "done": 0.28435544430538195,
-    "score": 0.491,
+    "sends": 2.17,
+    "done": 0.28830964397679515,
+    "score": 0.492,
     "first": 33,
     "base_views": 84.5,
     "ratio": 1.08,
@@ -1740,7 +1942,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.34869746894891773,
-    "score": 0.515,
+    "score": 0.514,
     "first": 9,
     "base_views": 91.0,
     "ratio": 0.93,
@@ -1750,17 +1952,17 @@
    "touch/normal": {
     "peers": [
      1,
-     3
+     4
     ],
     "n": 2,
-    "views": 70.5,
+    "views": 71.0,
     "over": 0,
     "sends": 6.25,
-    "done": 0.30097567812837045,
-    "score": 0.589,
+    "done": 0.2910112653169825,
+    "score": 0.578,
     "first": 3,
     "base_views": 91.0,
-    "ratio": 0.77,
+    "ratio": 0.78,
     "verdict": "running",
     "new": true
    },
@@ -1794,7 +1996,7 @@
     "done": 0.2946745562130178,
     "score": 0.31,
     "first": 10,
-    "base_views": 1687.25,
+    "base_views": 1694.5,
     "ratio": 0.15,
     "verdict": "running",
     "new": true
@@ -1809,10 +2011,10 @@
     "over": 3,
     "sends": 0.0,
     "done": 0.33015991311029924,
-    "score": 0.346,
+    "score": 0.342,
     "first": 10,
-    "base_views": 260.0,
-    "ratio": 5.02,
+    "base_views": 830.0,
+    "ratio": 1.57,
     "verdict": "running",
     "new": true
    },
@@ -1826,9 +2028,9 @@
     "over": 2,
     "sends": 0.0,
     "done": 0.439678150767111,
-    "score": 0.418,
+    "score": 0.416,
     "first": 10,
-    "base_views": 1559.25,
+    "base_views": 1566.5,
     "ratio": 1.06,
     "verdict": "running",
     "new": true
@@ -1843,41 +2045,41 @@
     "over": 2,
     "sends": 0.22,
     "done": 0.5132170647541807,
-    "score": 0.477,
+    "score": 0.475,
     "first": 10,
-    "base_views": 260.0,
-    "ratio": 3.19,
+    "base_views": 916.5,
+    "ratio": 0.91,
     "verdict": "running",
     "new": true
    },
    "ghost/trial": {
     "peers": [
-     11,
-     20
+     12,
+     21
     ],
-    "n": 5,
-    "views": 175.0,
+    "n": 6,
+    "views": 166.5,
     "over": 2,
     "sends": 0.0,
-    "done": 0.4908296943231441,
-    "score": 0.485,
+    "done": 0.4643862202814168,
+    "score": 0.477,
     "first": 10,
-    "base_views": 830.0,
-    "ratio": 0.21,
+    "base_views": 916.5,
+    "ratio": 0.18,
     "verdict": "level",
     "new": true
    },
    "illusion/normal": {
     "peers": [
-     9,
-     13
+     10,
+     14
     ],
-    "n": 131,
-    "views": 1736.0,
+    "n": 132,
+    "views": 1735.0,
     "over": 91,
     "sends": 0.22,
-    "done": 0.7801152737752164,
-    "score": 0.507,
+    "done": 0.7786859240233575,
+    "score": 0.506,
     "first": 31,
     "base_views": 1526.0,
     "ratio": 1.14,
@@ -1887,35 +2089,35 @@
    "illusion/trial": {
     "peers": [
      9,
-     16
+     17
     ],
-    "n": 9,
-    "views": 260.0,
-    "over": 4,
-    "sends": 0.1,
-    "done": 0.8979669631512066,
+    "n": 10,
+    "views": 916.5,
+    "over": 5,
+    "sends": 0.09,
+    "done": 0.8953840051358127,
     "score": 0.584,
     "first": 31,
     "base_views": 830.0,
-    "ratio": 0.31,
+    "ratio": 1.1,
     "verdict": "level",
     "new": false
    },
    "lift/normal": {
     "peers": [
      16,
-     33
+     34
     ],
-    "n": 4,
-    "views": 1720.5,
-    "over": 3,
+    "n": 5,
+    "views": 1756.0,
+    "over": 4,
     "sends": 0.0,
-    "done": 0.7246154367132007,
-    "score": 0.517,
+    "done": 0.6970407593523172,
+    "score": 0.535,
     "first": 10,
     "base_views": 1526.0,
-    "ratio": 1.13,
-    "verdict": "running",
+    "ratio": 1.15,
+    "verdict": "level",
     "new": true
    },
    "lift/trial": {
@@ -1928,10 +2130,10 @@
     "over": 1,
     "sends": 0.0,
     "done": 0.6805936073059361,
-    "score": 0.602,
+    "score": 0.608,
     "first": 10,
-    "base_views": 545.0,
-    "ratio": 3.21,
+    "base_views": 873.25,
+    "ratio": 2.0,
     "verdict": "running",
     "new": true
    },
@@ -1945,7 +2147,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.28714963346269945,
-    "score": 0.25,
+    "score": 0.249,
     "first": 9,
     "base_views": 1654.0,
     "ratio": 0.11,
@@ -1962,10 +2164,10 @@
     "over": 1,
     "sends": 0.0,
     "done": 1.1689614935822648,
-    "score": 0.662,
+    "score": 0.658,
     "first": 9,
-    "base_views": 545.0,
-    "ratio": 2.5,
+    "base_views": 873.25,
+    "ratio": 1.56,
     "verdict": "running",
     "new": true
    },
@@ -1979,9 +2181,9 @@
     "over": 3,
     "sends": 0.59,
     "done": 0.4605561277033982,
-    "score": 0.514,
+    "score": 0.512,
     "first": 10,
-    "base_views": 1687.25,
+    "base_views": 1694.5,
     "ratio": 0.83,
     "verdict": "running",
     "new": true
@@ -1996,10 +2198,10 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.3404789053591792,
-    "score": 0.269,
+    "score": 0.265,
     "first": 10,
-    "base_views": 545.0,
-    "ratio": 0.28,
+    "base_views": 873.25,
+    "ratio": 0.17,
     "verdict": "running",
     "new": true
    }
@@ -2025,17 +2227,17 @@
    "blox/trial": {
     "peers": [
      0,
-     1
+     2
     ],
     "n": 3,
     "views": 1542.0,
     "over": 2,
     "sends": 0.0,
     "done": null,
-    "score": 0.8,
+    "score": 0.829,
     "first": 5,
-    "base_views": 110.0,
-    "ratio": 14.02,
+    "base_views": 101.75,
+    "ratio": 15.15,
     "verdict": "running",
     "new": true
    },
@@ -2066,10 +2268,10 @@
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.433,
+    "score": 0.5,
     "first": 30,
-    "base_views": 826.0,
-    "ratio": 0.18,
+    "base_views": 110.0,
+    "ratio": 1.38,
     "verdict": "running",
     "new": false
    },
@@ -2092,18 +2294,18 @@
    },
    "onetake/trial": {
     "peers": [
-     0,
-     1
+     2,
+     3
     ],
-    "n": 1,
-    "views": 127.0,
+    "n": 2,
+    "views": 93.5,
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.467,
+    "score": 0.293,
     "first": 5,
     "base_views": 826.0,
-    "ratio": 0.15,
+    "ratio": 0.11,
     "verdict": "running",
     "new": true
    },
@@ -2134,10 +2336,10 @@
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.1,
+    "score": 0.214,
     "first": 10,
-    "base_views": 1542.0,
-    "ratio": 0.07,
+    "base_views": 817.75,
+    "ratio": 0.13,
     "verdict": "running",
     "new": true
    }
@@ -2148,12 +2350,12 @@
      0,
      22
     ],
-    "n": 23,
+    "n": 25,
     "views": 146.0,
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.533,
+    "score": 0.54,
     "first": 16,
     "base_views": 88.0,
     "ratio": 1.66,
@@ -2163,14 +2365,14 @@
    "detail/normal": {
     "peers": [
      0,
-     6
+     7
     ],
     "n": 1,
     "views": 125.0,
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.419,
+    "score": 0.411,
     "first": 3,
     "base_views": 133.0,
     "ratio": 0.94,
@@ -2187,7 +2389,7 @@
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.29,
+    "score": 0.286,
     "first": 8,
     "base_views": 139.5,
     "ratio": 0.31,
@@ -2204,7 +2406,7 @@
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.518,
+    "score": 0.514,
     "first": 30,
     "base_views": 94.5,
     "ratio": 1.41,
@@ -2288,8 +2490,8 @@
     "views": 22.0,
     "base": 43.0,
     "ratio": 0.51,
-    "retired": true,
-    "verdict": "retired"
+    "retired": false,
+    "verdict": "running"
    },
    "spot/frame=gilt/normal": {
     "n": 4,
@@ -2406,6 +2608,23 @@
     "verdict": "running",
     "new": true
    },
+   "skit/trial": {
+    "peers": [
+     0,
+     0
+    ],
+    "n": 1,
+    "views": 150.0,
+    "over": 0,
+    "sends": 0.0,
+    "done": 0.45368807703762504,
+    "score": 0.5,
+    "first": 3,
+    "base_views": null,
+    "ratio": null,
+    "verdict": "running",
+    "new": true
+   },
    "type/normal": {
     "peers": [
      0,
@@ -2425,20 +2644,37 @@
    }
   },
   "nostalgia": {
+   "corner/normal": {
+    "peers": [
+     0,
+     5
+    ],
+    "n": 1,
+    "views": 161.0,
+    "over": 0,
+    "sends": 0.0,
+    "done": 0.28726142920550385,
+    "score": 0.604,
+    "first": 2,
+    "base_views": 134.0,
+    "ratio": 1.2,
+    "verdict": "running",
+    "new": true
+   },
    "defrag/normal": {
     "peers": [
      0,
-     17
+     19
     ],
     "n": 11,
     "views": 155.0,
     "over": 0,
     "sends": 4.81,
     "done": 0.21401617250673838,
-    "score": 0.517,
+    "score": 0.512,
     "first": 8,
-    "base_views": 52.0,
-    "ratio": 2.98,
+    "base_views": 93.0,
+    "ratio": 1.67,
     "verdict": "winning",
     "new": true
    },
@@ -2452,10 +2688,10 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.25743598025574743,
-    "score": 0.497,
+    "score": 0.492,
     "first": 16,
-    "base_views": 125.0,
-    "ratio": 0.38,
+    "base_views": 139.5,
+    "ratio": 0.34,
     "verdict": "losing",
     "new": true
    },
@@ -2469,27 +2705,27 @@
     "over": 0,
     "sends": 0.14,
     "done": 0.1984615384615384,
-    "score": 0.471,
+    "score": 0.467,
     "first": 33,
-    "base_views": 125.0,
-    "ratio": 0.23,
+    "base_views": 139.5,
+    "ratio": 0.21,
     "verdict": "losing",
     "new": false
    },
    "memory/normal": {
     "peers": [
      0,
-     11
+     13
     ],
-    "n": 7,
-    "views": 125.0,
+    "n": 8,
+    "views": 134.0,
     "over": 0,
-    "sends": 1.17,
-    "done": 0.26189283925888834,
-    "score": 0.528,
+    "sends": 1.02,
+    "done": 0.2560203871870555,
+    "score": 0.532,
     "first": 6,
-    "base_views": 52.0,
-    "ratio": 2.4,
+    "base_views": 98.5,
+    "ratio": 1.36,
     "verdict": "winning",
     "new": true
    },
@@ -2505,25 +2741,25 @@
     "done": 0.29434164077185376,
     "score": 0.626,
     "first": 4,
-    "base_views": 52.0,
-    "ratio": 3.0,
+    "base_views": 93.0,
+    "ratio": 1.68,
     "verdict": "running",
     "new": true
    },
    "onenight/normal": {
     "peers": [
      0,
-     5
+     7
     ],
-    "n": 1,
-    "views": 129.0,
+    "n": 2,
+    "views": 145.0,
     "over": 0,
     "sends": 0.0,
-    "done": 0.27397970687711387,
-    "score": 0.6,
+    "done": 0.2724487330571505,
+    "score": 0.616,
     "first": 3,
-    "base_views": 88.5,
-    "ratio": 1.46,
+    "base_views": 93.0,
+    "ratio": 1.56,
     "verdict": "running",
     "new": true
    },
@@ -2537,10 +2773,10 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.83573883161512,
-    "score": 0.647,
+    "score": 0.642,
     "first": 9,
-    "base_views": 125.0,
-    "ratio": 0.42,
+    "base_views": 139.5,
+    "ratio": 0.37,
     "verdict": "running",
     "new": true
    },
@@ -2666,8 +2902,8 @@
      0,
      0
     ],
-    "n": 46,
-    "views": 138.5,
+    "n": 47,
+    "views": 138.0,
     "over": 1,
     "sends": 0.0,
     "done": null,
@@ -2755,8 +2991,8 @@
      0,
      2
     ],
-    "n": 63,
-    "views": 132.0,
+    "n": 64,
+    "views": 132.5,
     "over": 1,
     "sends": 0.0,
     "done": null,
@@ -2770,16 +3006,16 @@
    "punch_her/normal": {
     "peers": [
      0,
-     2
+     3
     ],
     "n": 1,
-    "views": 117.0,
+    "views": 118.0,
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.138,
+    "score": 0.142,
     "first": 3,
-    "base_views": 132.0,
+    "base_views": 132.5,
     "ratio": 0.89,
     "verdict": "running",
     "new": true
@@ -2787,16 +3023,16 @@
    "sign_her/normal": {
     "peers": [
      0,
-     2
+     3
     ],
     "n": 1,
     "views": 28.0,
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.109,
+    "score": 0.111,
     "first": 3,
-    "base_views": 132.0,
+    "base_views": 132.5,
     "ratio": 0.21,
     "verdict": "running",
     "new": true
@@ -2859,17 +3095,17 @@
    "held/normal": {
     "peers": [
      0,
-     1
+     2
     ],
     "n": 1,
-    "views": 245.0,
+    "views": 258.0,
     "over": 0,
-    "sends": 5.88,
-    "done": 0.8885327991987982,
+    "sends": 5.56,
+    "done": 0.8627441161742614,
     "score": 0.905,
     "first": 2,
     "base_views": 16.0,
-    "ratio": 15.31,
+    "ratio": 16.12,
     "verdict": "running",
     "new": true
    },
@@ -2883,12 +3119,29 @@
     "over": 0,
     "sends": 0.76,
     "done": 0.316025362865331,
-    "score": 0.516,
+    "score": 0.514,
     "first": 32,
     "base_views": 11.0,
     "ratio": 8.18,
     "verdict": "winning",
     "new": false
+   },
+   "nycdata/normal": {
+    "peers": [
+     0,
+     1
+    ],
+    "n": 1,
+    "views": 142.0,
+    "over": 0,
+    "sends": 0.0,
+    "done": 0.37465168539325844,
+    "score": 0.599,
+    "first": 2,
+    "base_views": 16.0,
+    "ratio": 8.88,
+    "verdict": "running",
+    "new": true
    },
    "nycfeel/normal": {
     "peers": [
@@ -2900,7 +3153,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.34089347079037813,
-    "score": 0.434,
+    "score": 0.431,
     "first": 8,
     "base_views": 16.0,
     "ratio": 0.75,
@@ -2917,7 +3170,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.21486880466472305,
-    "score": 0.378,
+    "score": 0.376,
     "first": 6,
     "base_views": 53.0,
     "ratio": 0.11,
@@ -2934,7 +3187,7 @@
     "over": 0,
     "sends": 1.95,
     "done": 0.18424242424242432,
-    "score": 0.434,
+    "score": 0.432,
     "first": 8,
     "base_views": 48.0,
     "ratio": 0.33,
@@ -2951,7 +3204,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.5375140607424074,
-    "score": 0.478,
+    "score": 0.479,
     "first": 9,
     "base_views": 16.0,
     "ratio": 0.5,
@@ -2987,8 +3240,8 @@
     "views": 16.5,
     "base": 6.0,
     "ratio": 2.75,
-    "retired": true,
-    "verdict": "retired"
+    "retired": false,
+    "verdict": "running"
    },
    "nycroute/place=Astor Place/normal": {
     "n": 1,
@@ -3156,7 +3409,7 @@
     "done": 0.28809679529103993,
     "score": 0.389,
     "first": 31,
-    "base_views": 1633.0,
+    "base_views": 1636.0,
     "ratio": 0.12,
     "verdict": "losing",
     "new": false
@@ -3167,13 +3420,13 @@
      23
     ],
     "n": 3,
-    "views": 1330.0,
+    "views": 1331.0,
     "over": 2,
     "sends": 0.0,
     "done": 0.38403458213256497,
-    "score": 0.404,
+    "score": 0.405,
     "first": 10,
-    "base_views": 1633.0,
+    "base_views": 1636.0,
     "ratio": 0.81,
     "verdict": "running",
     "new": true
@@ -3190,8 +3443,8 @@
     "done": 0.2476577216989515,
     "score": 0.271,
     "first": 10,
-    "base_views": 2318.0,
-    "ratio": 0.26,
+    "base_views": 2195.5,
+    "ratio": 0.28,
     "verdict": "running",
     "new": true
    },
@@ -3207,7 +3460,7 @@
     "done": 0.42802379378717753,
     "score": 0.431,
     "first": 8,
-    "base_views": 1481.5,
+    "base_views": 1483.5,
     "ratio": 1.09,
     "verdict": "running",
     "new": true
@@ -3218,14 +3471,14 @@
      13
     ],
     "n": 3,
-    "views": 2498.0,
+    "views": 2505.0,
     "over": 3,
     "sends": 0.0,
-    "done": 0.32635983263598334,
-    "score": 0.467,
+    "done": 0.32624028690974305,
+    "score": 0.454,
     "first": 8,
-    "base_views": 1621.0,
-    "ratio": 1.54,
+    "base_views": 1495.0,
+    "ratio": 1.68,
     "verdict": "running",
     "new": true
    },
@@ -3234,14 +3487,14 @@
      9,
      19
     ],
-    "n": 69,
-    "views": 2579.0,
-    "over": 66,
+    "n": 70,
+    "views": 2578.5,
+    "over": 67,
     "sends": 0.02,
-    "done": 0.4790960451977397,
-    "score": 0.564,
+    "done": 0.4784281015130486,
+    "score": 0.563,
     "first": 22,
-    "base_views": 1330.0,
+    "base_views": 1331.0,
     "ratio": 1.94,
     "verdict": "winning",
     "new": false
@@ -3249,18 +3502,18 @@
    "satisfy/trial": {
     "peers": [
      6,
-     9
+     10
     ],
-    "n": 7,
+    "n": 9,
     "views": 3033.0,
-    "over": 7,
+    "over": 9,
     "sends": 0.02,
     "done": 0.5919037199124724,
-    "score": 0.671,
+    "score": 0.668,
     "first": 22,
-    "base_views": 1621.0,
-    "ratio": 1.87,
-    "verdict": "level",
+    "base_views": 1495.0,
+    "ratio": 2.03,
+    "verdict": "winning",
     "new": false
    },
    "sides/normal": {
@@ -3269,13 +3522,13 @@
      14
     ],
     "n": 1,
-    "views": 1120.0,
+    "views": 1123.0,
     "over": 1,
     "sends": 0.0,
-    "done": 0.9161666666666667,
+    "done": 0.9171666666666667,
     "score": 0.62,
     "first": 9,
-    "base_views": 1481.5,
+    "base_views": 1483.5,
     "ratio": 0.76,
     "verdict": "running",
     "new": true
@@ -3290,10 +3543,10 @@
     "over": 1,
     "sends": 0.0,
     "done": 0.866,
-    "score": 0.621,
+    "score": 0.611,
     "first": 9,
-    "base_views": 2138.0,
-    "ratio": 1.06,
+    "base_views": 1886.0,
+    "ratio": 1.2,
     "verdict": "running",
     "new": true
    },
@@ -3303,31 +3556,31 @@
      13
     ],
     "n": 1,
-    "views": 312.0,
+    "views": 313.0,
     "over": 0,
     "sends": 0.0,
-    "done": 0.1363559679460143,
+    "done": 0.13606073386756637,
     "score": 0.272,
     "first": 8,
-    "base_views": 1481.5,
+    "base_views": 1483.5,
     "ratio": 0.21,
     "verdict": "running",
     "new": true
    },
    "soapfilm/trial": {
     "peers": [
-     11,
-     13
+     12,
+     14
     ],
     "n": 3,
     "views": 1104.0,
     "over": 2,
     "sends": 0.0,
     "done": 0.1987396784006954,
-    "score": 0.313,
+    "score": 0.31,
     "first": 8,
-    "base_views": 2318.0,
-    "ratio": 0.48,
+    "base_views": 2195.5,
+    "ratio": 0.5,
     "verdict": "running",
     "new": true
    },
@@ -3337,46 +3590,46 @@
      24
     ],
     "n": 3,
-    "views": 1633.0,
+    "views": 1636.0,
     "over": 2,
     "sends": 0.0,
-    "done": 0.2577211394302848,
-    "score": 0.401,
+    "done": 0.25742128935532227,
+    "score": 0.4,
     "first": 10,
-    "base_views": 1330.0,
+    "base_views": 1331.0,
     "ratio": 1.23,
     "verdict": "running",
     "new": true
    },
    "turing/trial": {
     "peers": [
-     8,
-     10
+     15,
+     18
     ],
-    "n": 2,
-    "views": 2138.0,
+    "n": 3,
+    "views": 1886.0,
     "over": 2,
     "sends": 0.0,
-    "done": 0.32830481931978767,
-    "score": 0.403,
+    "done": 0.3175863615971289,
+    "score": 0.348,
     "first": 10,
-    "base_views": 1801.0,
-    "ratio": 1.19,
+    "base_views": 1804.5,
+    "ratio": 1.05,
     "verdict": "running",
     "new": true
    },
    "sandart/credit=end/trial": {
     "n": 1,
     "views": 2268.0,
-    "base": 2498.0,
+    "base": 2505.0,
     "ratio": 0.91,
     "retired": false,
     "verdict": "running"
    },
    "sandart/credit=none/trial": {
     "n": 1,
-    "views": 2498.0,
-    "base": 2498.0,
+    "views": 2505.0,
+    "base": 2505.0,
     "ratio": 1.0,
     "retired": false,
     "verdict": "running"
@@ -3384,31 +3637,31 @@
    "sandart/credit=persistent/trial": {
     "n": 1,
     "views": 3319.0,
-    "base": 2498.0,
-    "ratio": 1.33,
+    "base": 2505.0,
+    "ratio": 1.32,
     "retired": false,
     "verdict": "running"
    },
    "sandart/endcard=off/trial": {
     "n": 1,
     "views": 3319.0,
-    "base": 2498.0,
-    "ratio": 1.33,
+    "base": 2505.0,
+    "ratio": 1.32,
     "retired": false,
     "verdict": "running"
    },
    "sandart/endcard=on/trial": {
     "n": 2,
-    "views": 2383.0,
-    "base": 2498.0,
+    "views": 2386.5,
+    "base": 2505.0,
     "ratio": 0.95,
     "retired": false,
     "verdict": "running"
    },
    "sandart/kw=brackets/trial": {
     "n": 1,
-    "views": 2498.0,
-    "base": 2498.0,
+    "views": 2505.0,
+    "base": 2505.0,
     "ratio": 1.0,
     "retired": false,
     "verdict": "running"
@@ -3416,15 +3669,15 @@
    "sandart/kw=line/trial": {
     "n": 2,
     "views": 2793.5,
-    "base": 2498.0,
+    "base": 2505.0,
     "ratio": 1.12,
     "retired": false,
     "verdict": "running"
    },
    "sandart/line=none/trial": {
     "n": 1,
-    "views": 2498.0,
-    "base": 2498.0,
+    "views": 2505.0,
+    "base": 2505.0,
     "ratio": 1.0,
     "retired": false,
     "verdict": "running"
@@ -3432,7 +3685,7 @@
    "sandart/line=top/trial": {
     "n": 2,
     "views": 2793.5,
-    "base": 2498.0,
+    "base": 2505.0,
     "ratio": 1.12,
     "retired": false,
     "verdict": "running"
@@ -3440,15 +3693,15 @@
    "sandart/opener=none/trial": {
     "n": 1,
     "views": 2268.0,
-    "base": 2498.0,
+    "base": 2505.0,
     "ratio": 0.91,
     "retired": false,
     "verdict": "running"
    },
    "sandart/opener=punch/trial": {
     "n": 2,
-    "views": 2908.5,
-    "base": 2498.0,
+    "views": 2912.0,
+    "base": 2505.0,
     "ratio": 1.16,
     "retired": false,
     "verdict": "running"
@@ -3456,23 +3709,23 @@
    "sandart/palette=desert/trial": {
     "n": 1,
     "views": 3319.0,
-    "base": 2498.0,
-    "ratio": 1.33,
+    "base": 2505.0,
+    "ratio": 1.32,
     "retired": false,
     "verdict": "running"
    },
    "sandart/palette=pastel/trial": {
     "n": 1,
     "views": 2268.0,
-    "base": 2498.0,
+    "base": 2505.0,
     "ratio": 0.91,
     "retired": false,
     "verdict": "running"
    },
    "sandart/palette=rainbow/trial": {
     "n": 1,
-    "views": 2498.0,
-    "base": 2498.0,
+    "views": 2505.0,
+    "base": 2505.0,
     "ratio": 1.0,
     "retired": false,
     "verdict": "running"
@@ -3595,15 +3848,15 @@
    },
    "fluid/trial": {
     "peers": [
-     12,
-     36
+     14,
+     40
     ],
     "n": 4,
     "views": 1318.5,
     "over": 3,
     "sends": 0.0,
     "done": 0.5699052679989796,
-    "score": 0.628,
+    "score": 0.635,
     "first": 32,
     "base_views": 153.0,
     "ratio": 8.62,
@@ -3616,11 +3869,11 @@
      14
     ],
     "n": 2,
-    "views": 163.5,
+    "views": 164.0,
     "over": 0,
     "sends": 0.0,
-    "done": 0.6496136022626173,
-    "score": 0.47,
+    "done": 0.6480115786538484,
+    "score": 0.468,
     "first": 11,
     "base_views": 192.0,
     "ratio": 0.85,
@@ -3637,7 +3890,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.44771796793410573,
-    "score": 0.442,
+    "score": 0.445,
     "first": 11,
     "base_views": 224.75,
     "ratio": 0.65,
@@ -3663,15 +3916,15 @@
    },
    "physics/trial": {
     "peers": [
-     2,
-     5
+     4,
+     10
     ],
     "n": 1,
     "views": 175.0,
     "over": 0,
     "sends": 0.0,
     "done": 0.8050406504065039,
-    "score": 0.68,
+    "score": 0.684,
     "first": 33,
     "base_views": 160.5,
     "ratio": 1.09,
@@ -3688,10 +3941,27 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.8358576522533885,
-    "score": 0.612,
+    "score": 0.613,
     "first": 9,
     "base_views": 153.0,
     "ratio": 1.89,
+    "verdict": "running",
+    "new": true
+   },
+   "smash/trial": {
+    "peers": [
+     3,
+     8
+    ],
+    "n": 1,
+    "views": 1048.0,
+    "over": 1,
+    "sends": 0.0,
+    "done": 0.24129763130792978,
+    "score": 0.44,
+    "first": 2,
+    "base_views": 160.5,
+    "ratio": 6.53,
     "verdict": "running",
     "new": true
    },
@@ -3722,7 +3992,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.35064287022261753,
-    "score": 0.345,
+    "score": 0.349,
     "first": 11,
     "base_views": 224.75,
     "ratio": 0.52,
@@ -3748,18 +4018,18 @@
    },
    "stopit/trial": {
     "peers": [
-     4,
-     27
+     5,
+     28
     ],
-    "n": 15,
-    "views": 1245.0,
-    "over": 12,
-    "sends": 0.12,
-    "done": 0.3711091234347046,
-    "score": 0.505,
+    "n": 19,
+    "views": 1193.0,
+    "over": 13,
+    "sends": 0.1,
+    "done": 0.3847294938917973,
+    "score": 0.502,
     "first": 29,
     "base_views": 153.0,
-    "ratio": 8.14,
+    "ratio": 7.8,
     "verdict": "winning",
     "new": false
    },
@@ -3773,7 +4043,7 @@
     "over": 1,
     "sends": 0.0,
     "done": 0.5582125536324011,
-    "score": 0.57,
+    "score": 0.573,
     "first": 8,
     "base_views": 217.25,
     "ratio": 0.74,
@@ -3790,7 +4060,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.24729750554698543,
-    "score": 0.388,
+    "score": 0.394,
     "first": 6,
     "base_views": 224.75,
     "ratio": 0.53,
@@ -3929,18 +4199,18 @@
   "pixel_tests": {
    "kickgame/normal": {
     "peers": [
-     12,
-     14
+     15,
+     18
     ],
     "n": 2,
-    "views": 14982.0,
+    "views": 15005.0,
     "over": 2,
     "sends": 0.0,
     "done": null,
-    "score": 0.938,
+    "score": 0.941,
     "first": 4,
     "base_views": 1475.5,
-    "ratio": 10.15,
+    "ratio": 10.17,
     "verdict": "running",
     "new": true
    },
@@ -3963,18 +4233,18 @@
    },
    "oddone/normal": {
     "peers": [
-     15,
-     22
+     16,
+     24
     ],
-    "n": 14,
-    "views": 2459.0,
-    "over": 13,
+    "n": 16,
+    "views": 2352.0,
+    "over": 15,
     "sends": 0.0,
     "done": null,
-    "score": 0.821,
+    "score": 0.822,
     "first": 10,
     "base_views": 1475.5,
-    "ratio": 1.67,
+    "ratio": 1.59,
     "verdict": "winning",
     "new": true
    },
@@ -3988,27 +4258,27 @@
     "over": 2,
     "sends": 0.0,
     "done": null,
-    "score": 0.802,
+    "score": 0.793,
     "first": 9,
-    "base_views": 2459.0,
-    "ratio": 0.6,
+    "base_views": 2352.0,
+    "ratio": 0.63,
     "verdict": "running",
     "new": true
    },
    "tests8/normal": {
     "peers": [
-     18,
-     19
+     20,
+     21
     ],
-    "n": 63,
+    "n": 65,
     "views": 153.0,
-    "over": 14,
+    "over": 15,
     "sends": 0.0,
     "done": null,
-    "score": 0.402,
+    "score": 0.395,
     "first": 31,
-    "base_views": 2459.0,
-    "ratio": 0.06,
+    "base_views": 2352.0,
+    "ratio": 0.07,
     "verdict": "losing",
     "new": false
    },
@@ -4031,18 +4301,18 @@
    },
    "timing/normal": {
     "peers": [
-     4,
-     4
+     6,
+     7
     ],
     "n": 1,
     "views": 1350.0,
     "over": 1,
     "sends": 0.0,
     "done": null,
-    "score": 0.681,
+    "score": 0.673,
     "first": 2,
-    "base_views": 1967.25,
-    "ratio": 0.69,
+    "base_views": 1913.75,
+    "ratio": 0.71,
     "verdict": "running",
     "new": true
    }
@@ -4058,10 +4328,10 @@
     "over": 0,
     "sends": 3.62,
     "done": 0.1311450501205763,
-    "score": 0.418,
+    "score": 0.411,
     "first": 33,
-    "base_views": 161.0,
-    "ratio": 0.48,
+    "base_views": 177.75,
+    "ratio": 0.44,
     "verdict": "level",
     "new": false
    },
@@ -4074,45 +4344,45 @@
     "views": 147.5,
     "over": 1,
     "sends": 0.0,
-    "done": 0.2893006092787024,
-    "score": 0.64,
+    "done": 0.28924326982916104,
+    "score": 0.63,
     "first": 8,
-    "base_views": 152.0,
-    "ratio": 0.97,
+    "base_views": 170.0,
+    "ratio": 0.87,
     "verdict": "level",
     "new": true
    },
    "holo/normal": {
     "peers": [
-     3,
-     18
+     5,
+     19
     ],
     "n": 2,
     "views": 106.5,
     "over": 0,
     "sends": 0.0,
     "done": 0.1227937587233533,
-    "score": 0.366,
+    "score": 0.359,
     "first": 4,
-    "base_views": 161.0,
-    "ratio": 0.66,
+    "base_views": 177.75,
+    "ratio": 0.6,
     "verdict": "running",
     "new": true
    },
    "mind/normal": {
     "peers": [
-     1,
-     14
+     6,
+     20
     ],
-    "n": 2,
-    "views": 129.5,
-    "over": 0,
-    "sends": 4.5,
-    "done": 0.1615529701331829,
-    "score": 0.573,
+    "n": 3,
+    "views": 132.0,
+    "over": 1,
+    "sends": 2.98,
+    "done": 0.2342728297632469,
+    "score": 0.616,
     "first": 4,
-    "base_views": 161.0,
-    "ratio": 0.8,
+    "base_views": 177.75,
+    "ratio": 0.74,
     "verdict": "running",
     "new": true
    },
@@ -4126,10 +4396,10 @@
     "over": 0,
     "sends": 8.42,
     "done": 0.18643274853801162,
-    "score": 0.454,
+    "score": 0.447,
     "first": 33,
-    "base_views": 161.0,
-    "ratio": 0.32,
+    "base_views": 177.75,
+    "ratio": 0.29,
     "verdict": "level",
     "new": false
    },
@@ -4143,69 +4413,69 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.9872133628485481,
-    "score": 0.71,
+    "score": 0.704,
     "first": 9,
-    "base_views": 138.5,
-    "ratio": 2.04,
+    "base_views": 139.75,
+    "ratio": 2.03,
     "verdict": "running",
     "new": true
    },
    "spirit/normal": {
     "peers": [
-     2,
-     8
+     5,
+     11
     ],
     "n": 3,
-    "views": 718.0,
-    "over": 1,
-    "sends": 5.68,
-    "done": 0.2440974952263282,
-    "score": 0.711,
+    "views": 816.0,
+    "over": 2,
+    "sends": 5.55,
+    "done": 0.24249129506907785,
+    "score": 0.702,
     "first": 4,
-    "base_views": 138.5,
-    "ratio": 5.18,
+    "base_views": 139.75,
+    "ratio": 5.84,
     "verdict": "running",
     "new": true
    },
    "tripintro/normal": {
     "peers": [
-     2,
-     19
+     5,
+     21
     ],
-    "n": 12,
-    "views": 199.5,
-    "over": 2,
-    "sends": 13.1,
-    "done": 0.28797293418614445,
-    "score": 0.7,
+    "n": 13,
+    "views": 208.0,
+    "over": 3,
+    "sends": 10.85,
+    "done": 0.29175946547884174,
+    "score": 0.706,
     "first": 6,
-    "base_views": 138.5,
-    "ratio": 1.44,
+    "base_views": 139.75,
+    "ratio": 1.49,
     "verdict": "level",
     "new": true
    },
    "triptake/normal": {
     "peers": [
-     3,
-     20
+     6,
+     22
     ],
-    "n": 2,
-    "views": 174.5,
-    "over": 0,
-    "sends": 2.67,
-    "done": 0.18561662739333143,
-    "score": 0.565,
+    "n": 3,
+    "views": 223.0,
+    "over": 1,
+    "sends": 2.42,
+    "done": 0.2193899782135076,
+    "score": 0.613,
     "first": 4,
-    "base_views": 138.5,
-    "ratio": 1.26,
+    "base_views": 139.75,
+    "ratio": 1.6,
     "verdict": "running",
     "new": true
    },
    "harmo/credit=both/normal": {
     "n": 3,
-    "views": 512.0,
+    "views": 514.0,
     "base": 147.5,
-    "ratio": 3.47,
+    "ratio": 3.48,
     "retired": false,
     "verdict": "running"
    },
@@ -4235,7 +4505,7 @@
    },
    "harmo/endcard=on/normal": {
     "n": 2,
-    "views": 318.0,
+    "views": 319.0,
     "base": 147.5,
     "ratio": 2.16,
     "retired": false,
@@ -4251,9 +4521,9 @@
    },
    "harmo/palette=neon/normal": {
     "n": 3,
-    "views": 512.0,
+    "views": 514.0,
     "base": 147.5,
-    "ratio": 3.47,
+    "ratio": 3.48,
     "retired": false,
     "verdict": "running"
    },
@@ -4267,17 +4537,17 @@
    },
    "harmo/ratio=1:1/normal": {
     "n": 2,
-    "views": 776.5,
+    "views": 777.0,
     "base": 147.5,
-    "ratio": 5.26,
+    "ratio": 5.27,
     "retired": false,
     "verdict": "running"
    },
    "harmo/ratio=1:2/normal": {
     "n": 2,
-    "views": 323.5,
+    "views": 324.5,
     "base": 147.5,
-    "ratio": 2.19,
+    "ratio": 2.2,
     "retired": false,
     "verdict": "running"
    },
@@ -4289,363 +4559,411 @@
     "retired": false,
     "verdict": "running"
    },
-   "mind/pace=calm/normal": {
+   "mind/look=sims/normal": {
+    "n": 2,
+    "views": 130.0,
+    "base": 132.0,
+    "ratio": 0.98,
+    "retired": false,
+    "verdict": "running"
+   },
+   "mind/look=stick/normal": {
     "n": 1,
-    "views": 131.0,
-    "base": 129.5,
-    "ratio": 1.01,
+    "views": 1341.0,
+    "base": 132.0,
+    "ratio": 10.16,
+    "retired": false,
+    "verdict": "running"
+   },
+   "mind/pace=calm/normal": {
+    "n": 2,
+    "views": 736.5,
+    "base": 132.0,
+    "ratio": 5.58,
     "retired": false,
     "verdict": "running"
    },
    "mind/pace=snap/normal": {
     "n": 1,
     "views": 128.0,
-    "base": 129.5,
-    "ratio": 0.99,
+    "base": 132.0,
+    "ratio": 0.97,
+    "retired": false,
+    "verdict": "running"
+   },
+   "mind/topic=anesthesia/normal": {
+    "n": 1,
+    "views": 1341.0,
+    "base": 132.0,
+    "ratio": 10.16,
     "retired": false,
     "verdict": "running"
    },
    "mind/topic=dejavu/normal": {
     "n": 1,
     "views": 128.0,
-    "base": 129.5,
-    "ratio": 0.99,
+    "base": 132.0,
+    "ratio": 0.97,
     "retired": false,
     "verdict": "running"
    },
    "mind/topic=flicker/normal": {
     "n": 1,
-    "views": 131.0,
-    "base": 129.5,
-    "ratio": 1.01,
+    "views": 132.0,
+    "base": 132.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "mind/voice=off/normal": {
     "n": 1,
-    "views": 131.0,
-    "base": 129.5,
-    "ratio": 1.01,
+    "views": 132.0,
+    "base": 132.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "mind/voice=on/normal": {
-    "n": 1,
-    "views": 128.0,
-    "base": 129.5,
-    "ratio": 0.99,
+    "n": 2,
+    "views": 734.5,
+    "base": 132.0,
+    "ratio": 5.56,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/angle=close/normal": {
     "n": 5,
     "views": 356.0,
-    "base": 199.5,
-    "ratio": 1.78,
+    "base": 208.0,
+    "ratio": 1.71,
     "retired": false,
     "verdict": "winning"
    },
    "tripintro/angle=game/normal": {
     "n": 5,
-    "views": 192.0,
-    "base": 199.5,
-    "ratio": 0.96,
+    "views": 193.0,
+    "base": 208.0,
+    "ratio": 0.93,
     "retired": false,
     "verdict": "level"
    },
    "tripintro/angle=low/normal": {
-    "n": 2,
-    "views": 172.5,
-    "base": 199.5,
-    "ratio": 0.86,
+    "n": 3,
+    "views": 208.0,
+    "base": 208.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/duo=elf/normal": {
     "n": 5,
     "views": 179.0,
-    "base": 199.5,
-    "ratio": 0.9,
+    "base": 208.0,
+    "ratio": 0.86,
     "retired": false,
     "verdict": "level"
    },
    "tripintro/duo=none/normal": {
-    "n": 3,
-    "views": 209.0,
-    "base": 199.5,
-    "ratio": 1.05,
+    "n": 4,
+    "views": 402.5,
+    "base": 208.0,
+    "ratio": 1.94,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/duo=santa/normal": {
     "n": 4,
-    "views": 755.5,
-    "base": 199.5,
-    "ratio": 3.79,
+    "views": 757.5,
+    "base": 208.0,
+    "ratio": 3.64,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/endcard=off/normal": {
     "n": 4,
-    "views": 145.0,
-    "base": 199.5,
-    "ratio": 0.73,
+    "views": 145.5,
+    "base": 208.0,
+    "ratio": 0.7,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/endcard=on/normal": {
-    "n": 8,
-    "views": 282.5,
-    "base": 199.5,
-    "ratio": 1.42,
+    "n": 9,
+    "views": 356.0,
+    "base": 208.0,
+    "ratio": 1.71,
     "retired": false,
     "verdict": "winning"
    },
    "tripintro/entities=jesters/normal": {
     "n": 5,
     "views": 209.0,
-    "base": 199.5,
-    "ratio": 1.05,
+    "base": 208.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "level"
    },
    "tripintro/entities=place/normal": {
-    "n": 4,
-    "views": 167.5,
-    "base": 199.5,
-    "ratio": 0.84,
+    "n": 5,
+    "views": 193.0,
+    "base": 208.0,
+    "ratio": 0.93,
     "retired": false,
-    "verdict": "running"
+    "verdict": "level"
    },
    "tripintro/flavor=mandala/normal": {
     "n": 4,
-    "views": 185.5,
-    "base": 199.5,
-    "ratio": 0.93,
+    "views": 186.0,
+    "base": 208.0,
+    "ratio": 0.89,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/flavor=realm/normal": {
     "n": 2,
-    "views": 1025.0,
-    "base": 199.5,
-    "ratio": 5.14,
+    "views": 1030.5,
+    "base": 208.0,
+    "ratio": 4.95,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/flavor=tunnel/normal": {
-    "n": 6,
-    "views": 180.5,
-    "base": 199.5,
-    "ratio": 0.9,
+    "n": 7,
+    "views": 209.0,
+    "base": 208.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "level"
    },
    "tripintro/message=Ego: deleted / vibes: immaculate/normal": {
     "n": 1,
-    "views": 1304.0,
-    "base": 199.5,
-    "ratio": 6.54,
+    "views": 1307.0,
+    "base": 208.0,
+    "ratio": 6.28,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/message=Focus -100 / the board is breathing/normal": {
     "n": 1,
-    "views": 384.0,
-    "base": 199.5,
-    "ratio": 1.92,
+    "views": 596.0,
+    "base": 208.0,
+    "ratio": 2.87,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/message=Mood: Inappropriate / grandma: awake?/normal": {
     "n": 2,
-    "views": 208.0,
-    "base": 199.5,
-    "ratio": 1.04,
+    "views": 208.5,
+    "base": 208.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/message=Pop quiz: NOW / reality: optional/normal": {
     "n": 3,
-    "views": 143.0,
-    "base": 199.5,
-    "ratio": 0.72,
+    "views": 144.0,
+    "base": 208.0,
+    "ratio": 0.69,
+    "retired": false,
+    "verdict": "running"
+   },
+   "tripintro/message=Social -50 / pass the potatoes/normal": {
+    "n": 1,
+    "views": 1295.0,
+    "base": 208.0,
+    "ratio": 6.23,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/message=Third eye: OPEN / please do not disturb/normal": {
     "n": 1,
     "views": 179.0,
-    "base": 199.5,
-    "ratio": 0.9,
+    "base": 208.0,
+    "ratio": 0.86,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/message=You hear colours / Fun: maxed out/normal": {
     "n": 1,
     "views": 152.0,
-    "base": 199.5,
-    "ratio": 0.76,
+    "base": 208.0,
+    "ratio": 0.73,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/message=You take a huge hit / at grandma's funeral/normal": {
     "n": 2,
-    "views": 274.0,
-    "base": 199.5,
-    "ratio": 1.37,
+    "views": 274.5,
+    "base": 208.0,
+    "ratio": 1.32,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/message=You take a huge hit / before the math test/normal": {
     "n": 1,
-    "views": 133.0,
-    "base": 199.5,
-    "ratio": 0.67,
+    "views": 135.0,
+    "base": 208.0,
+    "ratio": 0.65,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/place=classroom/normal": {
     "n": 5,
-    "views": 143.0,
-    "base": 199.5,
-    "ratio": 0.72,
+    "views": 144.0,
+    "base": 208.0,
+    "ratio": 0.69,
     "retired": false,
     "verdict": "level"
    },
+   "tripintro/place=dinner/normal": {
+    "n": 1,
+    "views": 1295.0,
+    "base": 208.0,
+    "ratio": 6.23,
+    "retired": false,
+    "verdict": "running"
+   },
    "tripintro/place=funeral/normal": {
     "n": 4,
-    "views": 208.0,
-    "base": 199.5,
-    "ratio": 1.04,
+    "views": 208.5,
+    "base": 208.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/place=home/normal": {
     "n": 3,
     "views": 179.0,
-    "base": 199.5,
-    "ratio": 0.9,
+    "base": 208.0,
+    "ratio": 0.86,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=attendance/normal": {
     "n": 1,
-    "views": 138.0,
-    "base": 199.5,
-    "ratio": 0.69,
+    "views": 139.0,
+    "base": 208.0,
+    "ratio": 0.67,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=breathing/normal": {
     "n": 1,
     "views": 152.0,
-    "base": 199.5,
-    "ratio": 0.76,
+    "base": 208.0,
+    "ratio": 0.73,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=eulogy/normal": {
     "n": 1,
-    "views": 192.0,
-    "base": 199.5,
-    "ratio": 0.96,
+    "views": 193.0,
+    "base": 208.0,
+    "ratio": 0.93,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=hymn/normal": {
     "n": 1,
     "views": 209.0,
-    "base": 199.5,
-    "ratio": 1.05,
+    "base": 208.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=number/normal": {
     "n": 1,
-    "views": 1843.0,
-    "base": 199.5,
-    "ratio": 9.24,
+    "views": 1853.0,
+    "base": 208.0,
+    "ratio": 8.91,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=program/normal": {
     "n": 1,
-    "views": 384.0,
-    "base": 199.5,
-    "ratio": 1.92,
+    "views": 596.0,
+    "base": 208.0,
+    "ratio": 2.87,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=question14/normal": {
     "n": 2,
-    "views": 138.0,
-    "base": 199.5,
-    "ratio": 0.69,
+    "views": 139.5,
+    "base": 208.0,
+    "ratio": 0.67,
+    "retired": false,
+    "verdict": "running"
+   },
+   "tripintro/plot=selfmodel/normal": {
+    "n": 1,
+    "views": 1295.0,
+    "base": 208.0,
+    "ratio": 6.23,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/plot=something/normal": {
     "n": 1,
-    "views": 1304.0,
-    "base": 199.5,
-    "ratio": 6.54,
+    "views": 1307.0,
+    "base": 208.0,
+    "ratio": 6.28,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/talk=off/normal": {
     "n": 2,
-    "views": 988.0,
-    "base": 199.5,
-    "ratio": 4.95,
+    "views": 994.0,
+    "base": 208.0,
+    "ratio": 4.78,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/talk=on/normal": {
-    "n": 10,
-    "views": 199.5,
-    "base": 199.5,
+    "n": 11,
+    "views": 208.0,
+    "base": 208.0,
     "ratio": 1.0,
     "retired": false,
     "verdict": "level"
    },
    "tripintro/voice=off/normal": {
     "n": 2,
-    "views": 193.0,
-    "base": 199.5,
-    "ratio": 0.97,
+    "views": 193.5,
+    "base": 208.0,
+    "ratio": 0.93,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/voice=on/normal": {
-    "n": 10,
-    "views": 200.5,
-    "base": 199.5,
-    "ratio": 1.01,
+    "n": 11,
+    "views": 209.0,
+    "base": 208.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "level"
    },
    "tripintro/wallpaper=mustard/normal": {
-    "n": 5,
-    "views": 356.0,
-    "base": 199.5,
-    "ratio": 1.78,
+    "n": 6,
+    "views": 476.0,
+    "base": 208.0,
+    "ratio": 2.29,
     "retired": false,
     "verdict": "winning"
    },
    "tripintro/wallpaper=sky/normal": {
     "n": 4,
-    "views": 193.0,
-    "base": 199.5,
-    "ratio": 0.97,
+    "views": 193.5,
+    "base": 208.0,
+    "ratio": 0.93,
     "retired": false,
     "verdict": "running"
    },
    "tripintro/wallpaper=teal/normal": {
     "n": 3,
-    "views": 192.0,
-    "base": 199.5,
-    "ratio": 0.96,
+    "views": 193.0,
+    "base": 208.0,
+    "ratio": 0.93,
     "retired": false,
     "verdict": "running"
    }
@@ -4654,14 +4972,14 @@
    "arcade3d/normal": {
     "peers": [
      0,
-     22
+     24
     ],
     "n": 9,
     "views": 67.0,
     "over": 0,
     "sends": 0.0,
     "done": 0.15256588072122057,
-    "score": 0.424,
+    "score": 0.421,
     "first": 6,
     "base_views": 120.0,
     "ratio": 0.56,
@@ -4671,17 +4989,34 @@
    "arcadetake/normal": {
     "peers": [
      0,
-     19
+     20
     ],
-    "n": 2,
-    "views": 86.5,
+    "n": 3,
+    "views": 116.0,
     "over": 0,
-    "sends": 4.42,
-    "done": 0.14802758853838738,
-    "score": 0.445,
+    "sends": 2.95,
+    "done": 0.1581591818586038,
+    "score": 0.505,
     "first": 4,
     "base_views": 120.0,
-    "ratio": 0.72,
+    "ratio": 0.97,
+    "verdict": "running",
+    "new": true
+   },
+   "boss/normal": {
+    "peers": [
+     0,
+     4
+    ],
+    "n": 1,
+    "views": 124.0,
+    "over": 0,
+    "sends": 0.0,
+    "done": 0.2181465308102863,
+    "score": 0.564,
+    "first": 3,
+    "base_views": 118.0,
+    "ratio": 1.05,
     "verdict": "running",
     "new": true
    },
@@ -4697,9 +5032,9 @@
     "done": 0.3178049657491404,
     "score": 0.662,
     "first": 8,
-    "base_views": 86.5,
-    "ratio": 1.57,
-    "verdict": "winning",
+    "base_views": 116.0,
+    "ratio": 1.17,
+    "verdict": "level",
     "new": true
    },
    "familiar/normal": {
@@ -4712,28 +5047,28 @@
     "over": 0,
     "sends": 1.75,
     "done": 0.13996169805298436,
-    "score": 0.516,
+    "score": 0.514,
     "first": 7,
-    "base_views": 86.5,
-    "ratio": 1.39,
-    "verdict": "winning",
+    "base_views": 116.0,
+    "ratio": 1.03,
+    "verdict": "level",
     "new": true
    },
    "listen/normal": {
     "peers": [
      0,
-     25
+     27
     ],
     "n": 13,
     "views": 120.0,
     "over": 0,
     "sends": 2.62,
     "done": 0.1969188944268238,
-    "score": 0.517,
+    "score": 0.511,
     "first": 8,
-    "base_views": 86.5,
-    "ratio": 1.39,
-    "verdict": "winning",
+    "base_views": 116.0,
+    "ratio": 1.03,
+    "verdict": "level",
     "new": true
    },
    "retro/normal": {
@@ -4746,7 +5081,7 @@
     "over": 0,
     "sends": 0.0,
     "done": 0.1912893982808024,
-    "score": 0.457,
+    "score": 0.454,
     "first": 32,
     "base_views": 120.0,
     "ratio": 0.47,
@@ -5291,22 +5626,22 @@
      21,
      51
     ],
-    "n": 33,
-    "views": 1512.0,
+    "n": 35,
+    "views": 1469.0,
     "over": 18,
     "sends": 0.14,
     "done": 0.4432098765432098,
-    "score": 0.561,
+    "score": 0.558,
     "first": 26,
     "base_views": 182.0,
-    "ratio": 8.31,
+    "ratio": 8.07,
     "verdict": "level",
     "new": false
    },
    "measure/normal": {
     "peers": [
      10,
-     28
+     30
     ],
     "n": 9,
     "views": 169.0,
@@ -5315,7 +5650,7 @@
     "done": 0.2981256890848952,
     "score": 0.409,
     "first": 10,
-    "base_views": 853.5,
+    "base_views": 832.0,
     "ratio": 0.2,
     "verdict": "level",
     "new": true
@@ -5332,8 +5667,8 @@
     "done": 0.4407015590200444,
     "score": 0.475,
     "first": 29,
-    "base_views": 840.5,
-    "ratio": 0.23,
+    "base_views": 819.0,
+    "ratio": 0.24,
     "verdict": "level",
     "new": false
    }
@@ -5342,16 +5677,16 @@
    "bauhaus/trial": {
     "peers": [
      14,
-     22
+     23
     ],
     "n": 7,
     "views": 980.0,
     "over": 5,
     "sends": 1.41,
     "done": 0.6915254237288138,
-    "score": 0.468,
+    "score": 0.473,
     "first": 8,
-    "base_views": 906.5,
+    "base_views": 904.5,
     "ratio": 1.08,
     "verdict": "level",
     "new": true
@@ -5366,9 +5701,9 @@
     "over": 1,
     "sends": 0.0,
     "done": 0.9384839650145753,
-    "score": 0.539,
+    "score": 0.545,
     "first": 9,
-    "base_views": 1066.5,
+    "base_views": 1064.5,
     "ratio": 0.62,
     "verdict": "running",
     "new": true
@@ -5378,11 +5713,11 @@
      0,
      0
     ],
-    "n": 93,
-    "views": 1122.0,
-    "over": 50,
+    "n": 96,
+    "views": 1043.5,
+    "over": 51,
     "sends": 1.75,
-    "done": 0.3707040572792365,
+    "done": 0.3665759893588589,
     "score": 0.5,
     "first": 32,
     "base_views": null,
@@ -5395,15 +5730,15 @@
      6,
      10
     ],
-    "n": 24,
-    "views": 1153.0,
+    "n": 25,
+    "views": 1149.0,
     "over": 16,
-    "sends": 3.52,
-    "done": 0.4925793670229408,
-    "score": 0.505,
+    "sends": 3.38,
+    "done": 0.4902841429880845,
+    "score": 0.502,
     "first": 32,
     "base_views": 820.0,
-    "ratio": 1.41,
+    "ratio": 1.4,
     "verdict": "level",
     "new": false
    },
@@ -5518,12 +5853,12 @@
      0,
      1
     ],
-    "n": 12,
-    "views": 280.5,
+    "n": 13,
+    "views": 225.0,
     "over": 1,
     "sends": 0.0,
     "done": null,
-    "score": 0.506,
+    "score": 0.504,
     "first": 6,
     "base_views": null,
     "ratio": null,
@@ -5533,289 +5868,297 @@
    "math3d/normal": {
     "peers": [
      0,
-     2
+     3
     ],
     "n": 1,
-    "views": 194.0,
+    "views": 239.0,
     "over": 0,
     "sends": 0.0,
     "done": null,
-    "score": 0.433,
+    "score": 0.446,
     "first": 3,
-    "base_views": 280.5,
-    "ratio": 0.69,
+    "base_views": 225.0,
+    "ratio": 1.06,
     "verdict": "running",
     "new": true
    },
    "math/beats=24/normal": {
     "n": 4,
     "views": 145.5,
-    "base": 280.5,
-    "ratio": 0.52,
+    "base": 225.0,
+    "ratio": 0.65,
     "retired": false,
     "verdict": "running"
    },
    "math/beats=44/normal": {
     "n": 1,
     "views": 137.0,
-    "base": 280.5,
-    "ratio": 0.49,
+    "base": 225.0,
+    "ratio": 0.61,
     "retired": false,
     "verdict": "running"
    },
    "math/chip=pill/normal": {
     "n": 4,
     "views": 432.0,
-    "base": 280.5,
-    "ratio": 1.54,
+    "base": 225.0,
+    "ratio": 1.92,
     "retired": false,
     "verdict": "running"
    },
    "math/chip=tag/normal": {
-    "n": 6,
-    "views": 150.0,
-    "base": 280.5,
-    "ratio": 0.53,
+    "n": 7,
+    "views": 152.0,
+    "base": 225.0,
+    "ratio": 0.68,
     "retired": false,
-    "verdict": "losing"
+    "verdict": "level"
    },
    "math/endcard=off/normal": {
     "n": 3,
     "views": 137.0,
-    "base": 280.5,
-    "ratio": 0.49,
+    "base": 225.0,
+    "ratio": 0.61,
     "retired": false,
     "verdict": "running"
    },
    "math/endcard=on/normal": {
     "n": 8,
     "views": 280.5,
-    "base": 280.5,
-    "ratio": 1.0,
+    "base": 225.0,
+    "ratio": 1.25,
     "retired": false,
     "verdict": "level"
    },
    "math/font=inter/normal": {
-    "n": 5,
-    "views": 409.0,
-    "base": 280.5,
-    "ratio": 1.46,
+    "n": 6,
+    "views": 317.0,
+    "base": 225.0,
+    "ratio": 1.41,
     "retired": false,
     "verdict": "winning"
    },
    "math/font=montserrat/normal": {
     "n": 2,
     "views": 851.0,
-    "base": 280.5,
-    "ratio": 3.03,
+    "base": 225.0,
+    "ratio": 3.78,
     "retired": false,
     "verdict": "running"
    },
    "math/font=poppins/normal": {
     "n": 3,
     "views": 148.0,
-    "base": 280.5,
-    "ratio": 0.53,
+    "base": 225.0,
+    "ratio": 0.66,
     "retired": false,
     "verdict": "running"
    },
    "math/glow=0.6/normal": {
     "n": 5,
     "views": 420.0,
-    "base": 280.5,
-    "ratio": 1.5,
+    "base": 225.0,
+    "ratio": 1.87,
     "retired": false,
     "verdict": "winning"
    },
    "math/glow=1.0/normal": {
-    "n": 5,
-    "views": 409.0,
-    "base": 280.5,
-    "ratio": 1.46,
+    "n": 6,
+    "views": 317.0,
+    "base": 225.0,
+    "ratio": 1.41,
     "retired": false,
     "verdict": "winning"
    },
    "math/grid=dots/normal": {
-    "n": 5,
-    "views": 148.0,
-    "base": 280.5,
-    "ratio": 0.53,
+    "n": 6,
+    "views": 186.5,
+    "base": 225.0,
+    "ratio": 0.83,
     "retired": false,
-    "verdict": "losing"
+    "verdict": "level"
    },
    "math/grid=grid/normal": {
     "n": 2,
     "views": 842.5,
-    "base": 280.5,
-    "ratio": 3.0,
+    "base": 225.0,
+    "ratio": 3.74,
     "retired": false,
     "verdict": "running"
    },
    "math/grid=none/normal": {
     "n": 3,
     "views": 409.0,
-    "base": 280.5,
-    "ratio": 1.46,
+    "base": 225.0,
+    "ratio": 1.82,
     "retired": false,
     "verdict": "running"
    },
    "math/shake=0.6/normal": {
     "n": 4,
     "views": 150.0,
-    "base": 280.5,
-    "ratio": 0.53,
+    "base": 225.0,
+    "ratio": 0.67,
     "retired": false,
     "verdict": "running"
    },
    "math/shake=1.0/normal": {
-    "n": 1,
-    "views": 437.0,
-    "base": 280.5,
-    "ratio": 1.56,
+    "n": 2,
+    "views": 331.0,
+    "base": 225.0,
+    "ratio": 1.47,
     "retired": false,
     "verdict": "running"
    },
    "math/shake=1.3/normal": {
     "n": 5,
     "views": 427.0,
-    "base": 280.5,
-    "ratio": 1.52,
+    "base": 225.0,
+    "ratio": 1.9,
     "retired": false,
     "verdict": "winning"
    },
    "math/theme=chalk/normal": {
     "n": 3,
     "views": 427.0,
-    "base": 280.5,
-    "ratio": 1.52,
+    "base": 225.0,
+    "ratio": 1.9,
     "retired": false,
     "verdict": "running"
    },
    "math/theme=midnight/normal": {
     "n": 2,
     "views": 147.5,
-    "base": 280.5,
-    "ratio": 0.53,
+    "base": 225.0,
+    "ratio": 0.66,
     "retired": false,
     "verdict": "running"
    },
    "math/theme=mono/normal": {
     "n": 2,
     "views": 284.0,
-    "base": 280.5,
-    "ratio": 1.01,
+    "base": 225.0,
+    "ratio": 1.26,
     "retired": false,
     "verdict": "running"
    },
    "math/theme=paper/normal": {
-    "n": 2,
-    "views": 423.0,
-    "base": 280.5,
-    "ratio": 1.51,
+    "n": 3,
+    "views": 409.0,
+    "base": 225.0,
+    "ratio": 1.82,
     "retired": false,
     "verdict": "running"
    },
    "math/theme=synth/normal": {
     "n": 1,
     "views": 488.0,
-    "base": 280.5,
-    "ratio": 1.74,
+    "base": 225.0,
+    "ratio": 2.17,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=basel/normal": {
     "n": 1,
     "views": 427.0,
-    "base": 280.5,
-    "ratio": 1.52,
+    "base": 225.0,
+    "ratio": 1.9,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=bezier/normal": {
     "n": 1,
     "views": 420.0,
-    "base": 280.5,
-    "ratio": 1.5,
+    "base": 225.0,
+    "ratio": 1.87,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=euler/normal": {
     "n": 1,
     "views": 488.0,
-    "base": 280.5,
-    "ratio": 1.74,
+    "base": 225.0,
+    "ratio": 2.17,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=fold/normal": {
     "n": 1,
     "views": 137.0,
-    "base": 280.5,
-    "ratio": 0.49,
+    "base": 225.0,
+    "ratio": 0.61,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=fourier/normal": {
     "n": 1,
     "views": 437.0,
-    "base": 280.5,
-    "ratio": 1.56,
+    "base": 225.0,
+    "ratio": 1.94,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=integral/normal": {
     "n": 1,
     "views": 143.0,
-    "base": 280.5,
-    "ratio": 0.51,
+    "base": 225.0,
+    "ratio": 0.64,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=mandel/normal": {
     "n": 1,
     "views": 409.0,
-    "base": 280.5,
-    "ratio": 1.46,
+    "base": 225.0,
+    "ratio": 1.82,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=nines/normal": {
     "n": 1,
     "views": 144.0,
-    "base": 280.5,
-    "ratio": 0.51,
+    "base": 225.0,
+    "ratio": 0.64,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=odds/normal": {
     "n": 1,
     "views": 152.0,
-    "base": 280.5,
-    "ratio": 0.54,
+    "base": 225.0,
+    "ratio": 0.68,
+    "retired": false,
+    "verdict": "running"
+   },
+   "math/topic=pythag/normal": {
+    "n": 1,
+    "views": 225.0,
+    "base": 225.0,
+    "ratio": 1.0,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=sci8/normal": {
     "n": 1,
     "views": 129.0,
-    "base": 280.5,
-    "ratio": 0.46,
+    "base": 225.0,
+    "ratio": 0.57,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=sunflower/normal": {
     "n": 1,
     "views": 1265.0,
-    "base": 280.5,
-    "ratio": 4.51,
+    "base": 225.0,
+    "ratio": 5.62,
     "retired": false,
     "verdict": "running"
    },
    "math/topic=zeta/normal": {
     "n": 1,
     "views": 148.0,
-    "base": 280.5,
-    "ratio": 0.53,
+    "base": 225.0,
+    "ratio": 0.66,
     "retired": false,
     "verdict": "running"
    }
@@ -5824,14 +6167,14 @@
    "bassspot/normal": {
     "peers": [
      0,
-     8
+     9
     ],
     "n": 5,
     "views": 166.0,
     "over": 0,
     "sends": 0.0,
     "done": 0.3201429499675114,
-    "score": 0.358,
+    "score": 0.35,
     "first": 6,
     "base_views": 171.0,
     "ratio": 0.97,
@@ -5841,18 +6184,35 @@
    "feel/normal": {
     "peers": [
      0,
-     5
+     6
     ],
     "n": 8,
     "views": 171.0,
     "over": 0,
     "sends": 1.06,
     "done": 0.47139829044210224,
-    "score": 0.589,
+    "score": 0.593,
     "first": 6,
     "base_views": 166.0,
     "ratio": 1.03,
     "verdict": "level",
+    "new": true
+   },
+   "spots/normal": {
+    "peers": [
+     0,
+     2
+    ],
+    "n": 1,
+    "views": 515.0,
+    "over": 0,
+    "sends": 0.0,
+    "done": 0.4297020898176967,
+    "score": 0.506,
+    "first": 1,
+    "base_views": 168.5,
+    "ratio": 3.06,
+    "verdict": "running",
     "new": true
    }
   }

@@ -2774,6 +2774,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_notes_college_806739.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "notes_college",
+   "seed": 806739,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "caption": "its over right",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c195",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_notes_college_381641.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "notes_college",
+   "seed": 381641,
+   "window": [
+    86.93,
+    95.82
+   ],
+   "plan": {
+    "caption": "the carpet and everything",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "c204",
+    "kind": "self",
+    "look": "lawn",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "green mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.66,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2852,7 +2928,6 @@
    "line": [
     "c192",
     "c193",
-    "c194",
     "c195",
     "c196",
     "c197",
@@ -2863,7 +2938,6 @@
     "c202",
     "c203",
     "c204",
-    "c205",
     "c206",
     "c207",
     "c208",

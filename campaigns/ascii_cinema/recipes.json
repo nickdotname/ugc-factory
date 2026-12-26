@@ -4332,6 +4332,132 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_cover_90437.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "cover",
+   "seed": 90437,
+   "window": [
+    58.23,
+    74.02
+   ],
+   "plan": {
+    "window": [
+     58.23,
+     72.27
+    ],
+    "piece": "sorted_fuji_red",
+    "band": false,
+    "trial": false,
+    "title": "Fine Wind, Clear Morning (Red Fuji)",
+    "artist": "Katsushika Hokusai",
+    "year": "early 1830s",
+    "source": "The Cleveland Museum of Art",
+    "licence": "CC0 (Cleveland Museum of Art Open Access)",
+    "page": "https://clevelandart.org/art/1930.189"
+   },
+   "knobs": {
+    "scene": "sorted_fuji_red",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.68,
+    "bass": 0.8,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "suspended",
+   "file": "suspended_s06_cover_857778.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "cover",
+   "seed": 857778,
+   "window": [
+    108.45,
+    116.14
+   ],
+   "plan": {
+    "window": [
+     108.45,
+     116.14
+    ],
+    "piece": "sorted_wheat_cypresses",
+    "band": false,
+    "trial": true,
+    "title": "Wheat Field with Cypresses",
+    "artist": "Vincent van Gogh",
+    "year": "1889",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Wheat-Field-with-Cypresses-(1889)-Vincent-van-Gogh-Met.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_wheat_cypresses",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "yellow mid",
+   "playing": {
+    "vocals": 0.36,
+    "drums": 0.74,
+    "bass": 0.47,
+    "other": 0.83
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-25",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_stunt_880198.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "stunt",
+   "seed": 880198,
+   "window": [
+    149.34,
+    172.11
+   ],
+   "plan": {
+    "t0": 157.6343,
+    "land": 3.33,
+    "stunt": "house",
+    "film": "One Week",
+    "year": 1920,
+    "page": "https://archive.org/details/one_week_1920",
+    "again": 8.6,
+    "lift": 10.4,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "house",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.66,
+    "bass": 0.32,
+    "other": 0.54
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -4627,19 +4753,21 @@
   "allowed": {
    "sides": null,
    "cinema": null,
-   "cover": 11,
+   "cover": null,
    "stunt": null
   },
   "subjects": {
    "sides": 2,
    "cinema": 0,
-   "cover": 11,
-   "stunt": 0
+   "cover": null,
+   "stunt": 5
   },
   "extra": [
    "cover",
    "stunt"
   ],
-  "winners": []
+  "winners": [
+   "cover"
+  ]
  }
 }

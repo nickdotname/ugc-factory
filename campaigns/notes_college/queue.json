@@ -1,32 +1,85 @@
 {
-  "generated_at": "2026-12-25T12:03:11.214864Z",
+  "generated_at": "2026-12-25T21:24:05.214067Z",
   "items": [
     {
-      "id": "7452b903-78b0-461e-9876-8760bc1f2445",
-      "scheduled_for": "2026-12-25T12:22:00-05:00",
-      "rendered_at": "2026-12-25T11:58:17.928168Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-25/7452b903-78b0-461e-9876-8760bc1f2445.mp4",
-      "caption": "present\n🎧 Passage (Waiting) – @close__quarters #collegelife #relatable #thoughts",
+      "id": "f88773a4-a080-40ef-bcb6-89c0edf09bce",
+      "scheduled_for": "2026-12-25T17:52:00-05:00",
+      "rendered_at": "2026-12-25T21:24:05.214067Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-25/f88773a4-a080-40ef-bcb6-89c0edf09bce.mp4",
+      "caption": "the carpet and everything\n🎧 Evil Close Quarters – @close__quarters #collegelife #relatable #thoughts",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_05.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.362,
-        "anchor_y": 0.264,
+        "anchor_x": 0.397,
+        "anchor_y": 0.691,
         "rotate_deg": 0.0,
         "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "music: Evil Close Quarters · @close__quarters · EDUCATION (2026)",
+      "caption_knobs": {},
+      "cover_at_ms": 5000,
+      "posts": [
+        {
+          "account": "college_ig",
+          "network": "instagram",
+          "status": "pushed",
+          "attempts": 0,
+          "buffer_post_id": "igo-8ab0c59e-5fd9-4ed5-b96a-e43fd45f57e9",
+          "last_error": null,
+          "scheduled_for": "2026-12-26T17:52:00-05:00"
+        }
+      ],
+      "captions": {},
+      "titles": {},
+      "status": "pushed",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "9a275a0d-6094-4ef1-a50f-2c61ecfc235a",
+      "scheduled_for": "2026-12-26T12:22:00-05:00",
+      "rendered_at": "2026-12-25T21:24:05.214067Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-25/9a275a0d-6094-4ef1-a50f-2c61ecfc235a.mp4",
+      "caption": "its over right\n🎧 Passage (Waiting) – @close__quarters #college #collegelife #relatable",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.374,
+        "anchor_y": 0.587,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
       "creative": "passage_waiting",
       "overlay": null,
@@ -40,69 +93,16 @@
         {
           "account": "college_ig",
           "network": "instagram",
-          "status": "pushed",
+          "status": "pending",
           "attempts": 0,
-          "buffer_post_id": "igo-5fa33aa0-f9cc-464d-8831-db17b6d0438f",
+          "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": "2026-12-25T17:52:00-05:00"
+          "scheduled_for": null
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "76c2fb18-deb9-401b-9a47-517073e7f3e3",
-      "scheduled_for": "2026-12-25T17:52:00-05:00",
-      "rendered_at": "2026-12-25T11:58:17.928168Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_college-2026-12-25/76c2fb18-deb9-401b-9a47-517073e7f3e3.mp4",
-      "caption": "long day\n🎧 Fixation – @close__quarters #college #collegelife #relatable",
-      "title": null,
-      "parts": {
-        "hook": "hook_03.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.566,
-        "anchor_y": 0.317,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "fixation",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Fixation by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "college_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b987a351-8b6a-42ce-8556-ce3153834adb",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T12:22:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null

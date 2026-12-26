@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-25T15:58:15.492577Z",
+  "generated_at": "2026-12-25T21:23:49.549823Z",
   "items": [
     {
-      "id": "dec03d8d-0d22-43a6-a445-f6ae394f46d9",
-      "scheduled_for": "2026-12-25T12:41:00-05:00",
-      "rendered_at": "2026-12-25T15:58:15.492577Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-25/dec03d8d-0d22-43a6-a445-f6ae394f46d9.mp4",
-      "caption": "enjoy your meal\n🎧 Silver and Gold – @close__quarters #notesapp #thoughts #relatable #vibes",
+      "id": "d5a94a42-7fe0-4292-9cd5-7a8b38894ffe",
+      "scheduled_for": "2026-12-25T18:11:00-05:00",
+      "rendered_at": "2026-12-25T21:23:49.549823Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-25/d5a94a42-7fe0-4292-9cd5-7a8b38894ffe.mp4",
+      "caption": "pick one\n🎧 Passage (Waiting) – @close__quarters #notesapp #thoughts #relatable #vibes",
       "title": null,
       "parts": {
         "hook": "hook_03.mp4",
@@ -16,35 +16,35 @@
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.483,
-        "anchor_y": 0.354,
+        "anchor_x": 0.509,
+        "anchor_y": 0.66,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": 0.0,
+        "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "passage_waiting",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this one is set to Silver and Gold by @close__quarters, off EDUCATION",
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 3500,
+      "cover_at_ms": 4000,
       "posts": [
         {
           "account": "notes_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-a1f2154b-bccf-4a0c-b77c-c956f5318e58",
+          "buffer_post_id": "igo-1c395fd7-e961-4304-a326-29de3518cd5d",
           "last_error": null,
-          "scheduled_for": "2026-12-25T12:41:00-05:00"
+          "scheduled_for": "2026-12-26T12:41:00-05:00"
         }
       ],
       "captions": {},
@@ -55,49 +55,49 @@
       "last_error": null
     },
     {
-      "id": "5d1eef55-5e40-419d-be17-efb0d3945a98",
-      "scheduled_for": "2026-12-25T18:11:00-05:00",
-      "rendered_at": "2026-12-25T15:58:15.492577Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-25/5d1eef55-5e40-419d-be17-efb0d3945a98.mp4",
-      "caption": "it says the same thing\n🎧 Subway Maintenance – @close__quarters #notesapp #relatable #thoughts #latenight",
+      "id": "c75d5fb1-e1b7-4be5-a88d-329517b99900",
+      "scheduled_for": "2026-12-26T12:41:00-05:00",
+      "rendered_at": "2026-12-25T21:23:49.549823Z",
+      "video_url": "https://factory.nickbenak.com/v/render-notes_app-2026-12-25/c75d5fb1-e1b7-4be5-a88d-329517b99900.mp4",
+      "caption": "its whatever\n🎧 Prologue: Before – @close__quarters #notesapp #relatable #thoughts #latenight",
       "title": null,
       "parts": {
-        "hook": "hook_04.mp4",
+        "hook": "hook_08.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.611,
-        "anchor_y": 0.581,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.264,
+        "anchor_y": 0.403,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
-        "music_tilt_db": -0.0
+        "music_tilt_db": 0.0
       },
-      "creative": "subway_maintenance",
+      "creative": "prologue",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
+      "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 4500,
+      "cover_at_ms": 4000,
       "posts": [
         {
           "account": "notes_ig",
           "network": "instagram",
           "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": "igo-00431f49-66d4-40ea-a7da-60e678cbf43e",
+          "buffer_post_id": "igo-c5963b21-57b0-4d88-85aa-59ee1cd51832",
           "last_error": null,
-          "scheduled_for": "2026-12-25T18:11:00-05:00"
+          "scheduled_for": "2026-12-26T18:11:00-05:00"
         }
       ],
       "captions": {},

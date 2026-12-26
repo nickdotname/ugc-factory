@@ -1034,6 +1034,11 @@
 "followers": 85,
 "follows": 25,
 "media": 91
+},
+"2026-12-25": {
+"followers": 87,
+"follows": 25,
+"media": 95
 }
 },
 "fourier_ig": {
@@ -3365,6 +3370,11 @@
 "followers": 311,
 "follows": 264,
 "media": 96
+},
+"2026-12-25": {
+"followers": 320,
+"follows": 265,
+"media": 101
 }
 },
 "toon_ig": {
@@ -3764,5 +3774,5 @@
 }
 }
 },
-"updated": "2026-12-25T20:07:44.108665Z"
+"updated": "2026-12-25T23:37:53.004933Z"
 }
