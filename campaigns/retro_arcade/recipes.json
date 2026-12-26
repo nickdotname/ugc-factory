@@ -3881,6 +3881,106 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_arcadetake_835028.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "arcadetake",
+   "seed": 835028,
+   "window": [
+    108.66,
+    131.05
+   ],
+   "plan": {
+    "t0": 109.9229,
+    "t1": 127.0659,
+    "route": [
+     "diner",
+     "store",
+     "court",
+     "stoop",
+     "rooftop"
+    ],
+    "stunts": [
+     "push",
+     "whip",
+     "orbit",
+     "roll"
+    ]
+   },
+   "knobs": {
+    "open": "diner",
+    "pace": "five",
+    "light": "night",
+    "grade": "sa",
+    "tag": "take",
+    "duo": "elf",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.54,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s07_arcadetake_764290.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "arcadetake",
+   "seed": 764290,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 141.0235,
+    "t1": 160.6955,
+    "route": [
+     "bedroom",
+     "park",
+     "diner",
+     "stoop",
+     "rooftop"
+    ],
+    "stunts": [
+     "whip",
+     "push",
+     "orbit",
+     "loop"
+    ]
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "five",
+    "light": "golden",
+    "grade": "vc",
+    "tag": "take",
+    "duo": "elf",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "offers": {
