@@ -8890,8 +8890,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-2fe15b3d-a6e3-49ff-97be-527079d5d95f",
+      "post_ids": {
+        "illusions_ig": "igo-2fe15b3d-a6e3-49ff-97be-527079d5d95f"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
