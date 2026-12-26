@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Myth of Sisyphus \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "the winner is not the busiest one\n\ud83c\udfa7 Myth of Sisyphus \u2013 @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+  "channel_id": "17841454673847359",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-26T18:52:16.530914+00:00",
+  "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
+  "id": "igo-970f0437-babc-4872-8f30-1ecada029704",
+  "scheduled_for": "2026-12-27T19:02:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/a2058678-9428-4497-9fc0-e455f720b78a.mp4",
+  "video_volume": null
+}
