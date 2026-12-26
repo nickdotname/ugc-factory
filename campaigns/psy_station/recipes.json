@@ -10964,6 +10964,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_tripintro_925260.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "tripintro",
+   "seed": 925260,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "t0": 25.72,
+    "t1": 40.72
+   },
+   "knobs": {
+    "place": "funeral",
+    "plot": "hymn",
+    "message": "You take a huge hit / at grandma's funeral",
+    "wallpaper": "mustard",
+    "flavor": "realm",
+    "angle": "close",
+    "entities": "place",
+    "duo": "none",
+    "talk": "off",
+    "voice": "on",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_25.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -11991,9 +12032,9 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / family dinner in 5 min",
-    "Social -50 / pass the potatoes",
-    "Family dinner / the roast is staring"
+    "You take a huge hit / at grandma's funeral",
+    "Mood: Inappropriate / grandma: awake?",
+    "Respect -100 / vibes +100"
    ],
    "wallpaper": [
     "teal",
@@ -12033,11 +12074,11 @@
     "jesters"
    ],
    "plot": [
-    "gravy",
-    "grace",
-    "seconds",
-    "prediction",
-    "selfmodel"
+    "eulogy",
+    "casket",
+    "hymn",
+    "replay",
+    "gone"
    ],
    "acts": [
     "one",
