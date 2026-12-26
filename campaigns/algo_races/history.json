@@ -4303,8 +4303,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-5146afe7-b59d-4a01-aa6d-f4b9e72c056d",
+      "post_ids": {
+        "races_ig": "igo-5146afe7-b59d-4a01-aa6d-f4b9e72c056d"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
