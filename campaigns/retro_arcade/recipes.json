@@ -4093,6 +4093,46 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_claw_465017.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "claw",
+   "seed": 465017,
+   "window": [
+    150.76,
+    164.83
+   ],
+   "plan": {
+    "t0": 151.0657,
+    "t1": 168.8947,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "blue",
+    "land": 15.4286,
+    "what": "please. just this once",
+    "trial": true
+   },
+   "knobs": {
+    "prize": "blue",
+    "line": "please. just this once",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.52,
+    "other": 0.28
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "offers": {
