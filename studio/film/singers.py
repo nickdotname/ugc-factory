@@ -70,12 +70,12 @@ def stump(W, b, m):
     m((0, -.60, .38), .11); return 1.6
 
 
-def hive(W, b, m):
-    M = lambda c: W.mat(c, 'matte'); [W.ring(r, .125, M(['#ffd24e', '#d98a2a'][j % 2]), (0, 0, .13 + .23 * j), parent=b, n=26, k=10) for j, r in enumerate((.38, .43, .40, .32, .20, .07))]; W.cyl(.36, 1.0, M('#b86a20'), parent=b, n=18)
-    for k in range(4):
-        g = W.group(parent=b); W.ball(.12, M('#ffe04a'), (0, 0, 0), (1.4, 1, 1), sub=2, parent=g); W.ball(.124, M('#2a2036'), (.02, 0, 0), (.35, 1, 1), sub=2, parent=g); [W.ball(.10, M('#eef6ff'), (0, s * .10, .11), (.7, 1, .3), sub=1, parent=g) for s in (-1, 1)]
-        W.move(g, lambda t, k=k: dict(dx=.78 * math.cos(t * 2.6 + k * 1.6), dy=.55 * math.sin(t * 2.6 + k * 1.6), dz=1.0 + .3 * math.sin(t * 3 + k * 2), rz=t * 2.6 + k * 1.6 + PI / 2))
-    eyes(W, b, .84, .115, -.50, .19); m((0, -.58, .42), .14); return 1.75
+def gramophone(W, b, m):
+    """Its horn is its mouth."""
+    M = lambda c: W.mat(c, 'matte'); W.box((.86, .62, .50), M('#b8683a'), (0, .0, .27), bev=.04, parent=b); W.box((.94, .70, .08), M('#7a3f2a'), (0, 0, .05), bev=.02, parent=b); d = W.cyl(.29, .05, M('#2a2036'), (-.05, .02, .52), parent=b, n=22); W.cyl(.10, .06, M('#ff7a6a'), (-.05, .02, .525), parent=b, n=14); W.wire([(.43, 0, .30), (.56, 0, .30), (.56, 0, .46)], .03, M('#ffd75e'), parent=b)
+    W.wire([(.30, .16, .52), (.34, .26, .80), (.12, .24, .98)], .055, M('#c98a2a'), parent=b); g = W.group((.02, .22, .92), (.62, 0, 0), parent=b); W.lathe([(0, -.02), (.07, 0), (.09, .16), (.16, .34), (.32, .50), (.52, .58), (.55, .60), (.52, .62)], M('#ffcf5a'), parent=g, n=26); W.lathe([(.52, .62), (.30, .53), (.14, .36), (0, .30)], M('#d98a2a'), parent=g, n=26)
+    for k in range(8): a = k * TAU / 8; W.ball(.07, M('#fff0b0'), (.52 * math.cos(a), .52 * math.sin(a), .60), (1, 1, .5), sub=2, parent=g)
+    eyes(W, b, .36, .125, -.33, .20); m((0, 0, .52), .19, g); return 1.95
 
 
 def balloon(W, b, m):
@@ -121,7 +121,7 @@ def cabin(W, b, m):
     W.cyl(.09, .42, M('#6c6894'), (.27, .20, 1.0), parent=b, n=8); W.box((.26, .04, .44), M('#2e2a58'), (0, -.36, .24), bev=.01, parent=b); eyes(W, b, .86, .11, -.40, .17, shut=True, col='#2e2a58'); return 1.75
 
 
-ALL = [mushroom, chick, penguins, teapot, castle, cactus, stump, hive, balloon, bell, pumpkin, octopus, cat, cabin]
+ALL = [mushroom, chick, penguins, teapot, castle, cactus, stump, gramophone, balloon, bell, pumpkin, octopus, cat, cabin]
 
 
 def ducks(W, xs, f, at, arrive, B):

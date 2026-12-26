@@ -47,7 +47,7 @@ def text(t): return next((r for a, b, r in TEXT if a <= t < b), [])
 def look(t):
     """(x, y on the ground, how tall the picture is)."""
     wx = lambda i: spot(i)[0]
-    K = [(0, (0, -.6, 21.0)), (BAR(1) - .35, (0, -.75, 20.2)), (BAR(1) + .25, (1.75, RIVER(1.6) - .35, 6.8)), (BAR(2) - .25, (1.65, RIVER(1.6) - .35, 6.5)), (BAR(2) + .25, (POND[0] + .25, POND[1] + .35, 7.8)), (BAR(3) - .25, (POND[0] + .4, POND[1] + .35, 7.4)), (BAR(3) + .3, (ROCKS[0] - .3, ROCKS[1] + .45, 7.8)), (BAR(4) - .55, (ROCKS[0] - .3, ROCKS[1] + .45, 7.5)),
+    K = [(0, (0, -.6, 21.0)), (BAR(1) - .35, (0, -.75, 20.2)), (BAR(1) + .25, (1.75, RIVER(1.6) - .95, 6.9)), (BAR(2) - .25, (1.65, RIVER(1.6) - .90, 6.6)), (BAR(2) + .25, (POND[0] + .25, POND[1] + .35, 7.8)), (BAR(3) - .25, (POND[0] + .4, POND[1] + .35, 7.4)), (BAR(3) + .3, (ROCKS[0] - .3, ROCKS[1] + .45, 7.8)), (BAR(4) - .55, (ROCKS[0] - .3, ROCKS[1] + .45, 7.5)),
          (WORDS[0][1] - .02, (wx(0) + .35, ROWS[0] + .15, 7.6)), (WORDS[6][1] + .1, (wx(6) - .25, ROWS[0] + .15, 7.6)), (WORDS[6][1] + .55, (wx(6) - .25, ROWS[0] + .15, 7.6)), (WORDS[7][1] - .05, (wx(7) + .35, ROWS[1] + .3, 7.6)), (WORDS[12][1], (wx(12) + .1, ROWS[1] + .15, 7.3)), (HOLE + .2, (wx(13) - .1, ROWS[1] + .05, 6.6)), (17.95, (wx(13) - .1, ROWS[1] + .05, 6.0)), (19.3, (0, -.6, 20.6)), (DUR + .1, (0, -.6, 21.2))]
     for (a, p), (b, q) in zip(K, K[1:]):
         if t <= b: u = (t - a) / (b - a); u = u if a >= WORDS[0][1] - .1 and b <= WORDS[6][1] + .2 or a >= WORDS[7][1] - .1 and b <= HOLE else smooth(u); return tuple(x + (y - x) * u for x, y in zip(p, q))
