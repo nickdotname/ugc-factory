@@ -6127,8 +6127,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-9aad99b2-5373-4c8f-aafd-74f0c76e95db",
+      "post_ids": {
+        "tinycode_ig": "igo-9aad99b2-5373-4c8f-aafd-74f0c76e95db"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
