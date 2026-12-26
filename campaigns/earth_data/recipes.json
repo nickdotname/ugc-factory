@@ -7706,6 +7706,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_people_354182.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "people",
+   "seed": 354182,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "land": "australia",
+    "squares": 27,
+    "share": 0.126,
+    "t0": 22.86,
+    "t1": 49.927
+   },
+   "knobs": {
+    "land": "australia",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
