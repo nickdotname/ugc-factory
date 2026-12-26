@@ -24,6 +24,8 @@ COL = dict(flute=(64, 224, 208), bass=(255, 158, 61), kick=(255, 84, 112), hats=
 NAME = dict(flute='flute', bass='bass', kick='kick', hats='hi-hats', voice='the voice')
 ORDER = ['flute', 'bass', 'kick', 'hats', 'voice']
 BG = (10, 11, 15)
+VB = -8                             # the voice alone sings the two bars before the drop, so the song's name is not heard before the reveal
+HOOK = 'representing music with math'                      # Dylan, 2026-12-26: about the idea, never the song; the name comes at the drop, as it is sung
 
 
 # ---- sound ---------------------------------------------------------------------------------------------------------------
@@ -181,7 +183,7 @@ class Film:
         s, T = self.s, self.s.T; n = int(self.dur * SR) + SR; y = np.zeros((n, 2)); self.solo = {}
         def put(x, t, g=1.0): i = int(round(t * SR)); m = min(len(x), n - i); y[i:i + m] += (x[:m] if x.ndim == 2 else x[:m, None]) * g
         fade = lambda x: x * np.minimum(1, np.minimum(np.arange(len(x)), len(x) - np.arange(len(x))) / 250)
-        rms = lambda x: np.sqrt((x ** 2).mean()) + 1e-9; v = s.part('voice', 0, 8); vg = .16 / rms(v)
+        rms = lambda x: np.sqrt((x ** 2).mean()) + 1e-9; v = s.part('voice', VB, VB + 8); vg = .16 / rms(v)
         for i, k in enumerate(self.order): x = v * vg if k == 'voice' else s.part(k, 0, 8); self.solo[k] = x; put(fade(x) * {'flute': 1.15, 'bass': 1.15, 'kick': 1.0, 'hats': 1.0, 'voice': 1.15}[k], i * self.seg)
         mix = sum(s.part(k, -8, -1) * g for k, g in dict(flute=.55, bass=.75, kick=.85, hats=.6).items()); m = int(7 * T * SR); vv = s.part('voice', -8, -1)[:m] * vg * .75; put(fade(np.tanh(mix[:m] + vv)), self.t_all)
         real = load(next(os.path.join(s.dir, 'master' + e) for e in ('.ogg', '.flac', '.wav') if os.path.exists(os.path.join(s.dir, 'master' + e))), s.t0 - .012, self.dur - self.t_drop + .012); e = np.ones(len(real)); q = int(.35 * SR); e[-q:] = np.linspace(1, 0, q) ** 1.5; e[:200] = np.linspace(0, 1, 200); put(real * e[:, None], self.t_drop - .012)
@@ -219,14 +221,14 @@ class Film:
         def dot(x, y, c, r): d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255)); g.ellipse([x / 4 - r * .75, y / 4 - r * .75, x / 4 + r * .75, y / 4 + r * .75], fill=c)
         X0, X1 = 0, W; i = int(t / self.seg + 1e-6); ease = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0., min(1., u)))
         if t < self.t_all:
-            k = self.order[i]; u = t - i * self.seg; bt = u / T; c = COL[k]; Y0, Y1 = 450, 1130; sc = 210 + 20 * ease(bt); bx = bt - 3.1 - .0 * bt; self.grid(d, bx, sc, X0, Y0, X1, Y1)
-            ax = X0 + (0 - bx) * sc
+            k = self.order[i]; u = t - i * self.seg; c = COL[k]; vb = VB if k == 'voice' else 0; bt = u / T + vb; bl = u / T; Y0, Y1 = 450, 1130; sc = 210 + 20 * ease(bl); bx = bt - 3.1; self.grid(d, bx, sc, X0, Y0, X1, Y1)
+            ax = X0 + (vb - bx) * sc
             if ax > -4: d.line([(ax, Y0 - 30), (ax, Y1 + 30)], fill=(235, 238, 245), width=4)
             d.line([(max(0, ax - 700), Y1), (W, Y1)], fill=(235, 238, 245), width=4)
             for m in range(0, 9):
-                x = X0 + (m - bx) * sc
+                x = X0 + (m + vb - bx) * sc
                 if 0 < x < W: d.text((x + 8, Y1 + 34), str(m), font=font('r', 30), fill=(120, 126, 142), anchor='ls')
-            p = [q for q in self.line(k, max(bx, 0), sc, X0 + max(0, -bx) * sc, Y0 + 30, X1, Y1 - 30, bt)]; p = p or [(ax, Y1)]
+            p = [q for q in self.line(k, max(bx, vb), sc, X0 + max(0, vb - bx) * sc, Y0 + 30, X1, Y1 - 30, bt)]; p = p or [(ax, Y1)]
             if k in ('kick', 'hats'): g.polygon([(x / 4, y / 4) for x, y in p + [(p[-1][0], Y1), (p[0][0], Y1)]], fill=tuple(v // 7 for v in c)) if len(p) > 2 and k == 'kick' else None
             fu = self.line(k, max(bx, bt), sc, X0 + (bt - bx) * sc, Y0 + 30, X1, Y1 - 30, bt + 9); d.line(fu, fill=tuple(int(v * .26) + 6 for v in c), width=4, joint='curve')
             stroke(p, c, 9); hit = self.loud[min(f, self.n)]; dot(*p[-1], c, 15 + 9 * hit)
@@ -234,11 +236,12 @@ class Film:
                 nb = [x for x in self.s.n[k] if x[0] <= bt + 1e-3 and x[0] >= 0]
                 if nb: n = int(nb[-1][1]); d.text((p[-1][0], p[-1][1] - 62), 'n = %d' % n, font=font('i', 46), fill=c, anchor='ms')
             if k == 'voice':
+                last = -999
                 for a, e, w in self.words:
-                    if 0 <= a + .3 and a <= bt: x = X0 + ((a + min(e, bt)) / 2 - bx) * sc; wd = font('i', 52).getlength(w) / 2 / sc; q = self.y[k][(self.b >= (a + min(e, bt)) / 2 - wd) & (self.b <= min(bt, (a + min(e, bt)) / 2 + wd))]; d.text((x, Y1 - 30 - (Y1 - Y0 - 60) * (q.max() if len(q) else .5) - 34), w, font=font('i', 52), fill=(255, 255, 255), anchor='ms')
-            wr = ease((bt + (1.1 if i == 0 else .15)) / 1.6); d.text((W / 2, 372), NAME[k], font=font('i', 76), fill=c, anchor='ms'); d.text((W - 80, 330), '%d/6' % (i + 1), font=font('r', 60), fill=(150, 156, 172), anchor='rs')
+                    if vb <= a + .3 and a <= bt and (vb or a < 8): x = X0 + ((a + min(e, bt)) / 2 - bx) * sc; wd = font('i', 52).getlength(w) / 2 / sc; q = self.y[k][(self.b >= (a + min(e, bt)) / 2 - wd) & (self.b <= min(bt, (a + min(e, bt)) / 2 + wd))]; lft = x - wd * sc; ok = lft > last; last = x + wd * sc + 14 if ok else last; ok and d.text((x, Y1 - 30 - (Y1 - Y0 - 60) * (q.max() if len(q) else .5) - 34), w, font=font('i', 52), fill=(255, 255, 255), anchor='ms')
+            wr = ease((bl + (1.1 if i == 0 else .15)) / 1.6); d.text((W / 2, 372), NAME[k], font=font('i', 76), fill=c, anchor='ms'); d.text((W - 80, 372), '%d/6' % (i + 1), font=font('r', 60), fill=(150, 156, 172), anchor='rs')
             size = {'flute': 54, 'bass': 62, 'kick': 58, 'hats': 58, 'voice': 66}[k]; y = 1275
-            draw_formula(d, EQ[k][0], size, W / 2, y + 0, c, wr, 'c'); draw_formula(d, EQ[k][1], int(size * .78), W / 2, y + (124 if k == 'voice' else 104), (176, 182, 198), ease((bt - .8) / 1.6), 'c')
+            draw_formula(d, EQ[k][0], size, W / 2, y + 0, c, wr, 'c'); draw_formula(d, EQ[k][1], int(size * .78), W / 2, y + (124 if k == 'voice' else 104), (176, 182, 198), ease((bl - .8) / 1.6), 'c')
             x = self.solo[k]; a = int(u * SR); s = x[max(0, a - 900):a + 900:3]; s = np.pad(s, (0, max(0, 600 - len(s)))); q = max(.12, np.abs(x).max()); pts = [(90 + j * 900 / 600, 1490 - 62 * float(v) / q) for j, v in enumerate(s[:600])]; d.line([(90, 1490), (990, 1490)], fill=(34, 37, 47), width=2); stroke(pts, c, 4, .6)
         else:
             u = t - self.t_all; bt = u / T - 8; drop = t >= self.t_drop - 1e-6; gap = self.t_gap <= t < self.t_drop; z = ease((bt + 8) / 2); Y0, Y1 = 400, 1130; sc = 200 - 60 * z; bx = (bt if not gap else -1) - 4.6 * (210 / sc) * .72; kd = 0.0
@@ -256,13 +259,21 @@ class Film:
                         if ws <= now:
                             mid = (ws + min(we, now)) / 2; x = X0 + (mid - bx) * sc; wd = font('i', 50).getlength(tx); q = self.y[k][(self.b >= mid - wd / 2 / sc) & (self.b <= min(now, mid + wd / 2 / sc))]
                             if x > -200 and x - wd / 2 > last: d.text((x, Y1 - hgt * (a + (e - a) * (q.max() if len(q) else .5)) - 22), tx, font=font('i', 50), fill=(255, 255, 255), anchor='ms', stroke_width=5, stroke_fill=BG); last = x + wd / 2 + 12
-            d.text((W - 80, 330), '6/6', font=font('r', 60), fill=(150, 156, 172), anchor='rs')
-            tt = 'all of it' if not drop else 'and the real one'; d.text((W / 2 - 40, 330), tt, font=font('i', 70), fill=(240, 242, 248), anchor='ms') if not gap else None
+            d.text((W - 80, 372), '6/6', font=font('r', 56), fill=(150, 156, 172), anchor='rs') if not drop else None
+            d.text((W / 2, 372), 'all of it', font=font('i', 76), fill=(240, 242, 248), anchor='ms') if not gap and not drop else None
             for j, k in enumerate(self.order):
                 y = 1232 + 68 * j; c = COL[k] if not gap else tuple(v // 3 for v in COL[k]); r = 9; d.ellipse([86 - r, y - 12 - r, 86 + r, y - 12 + r], fill=c); draw_formula(d, EQ[k][0], 41 if k != 'voice' else 36, 122, y, c)
-            if drop and bang > .02: g.rectangle([0, 0, W, H], fill=tuple(int(34 * bang) for _ in range(3))); [stroke(self.line(k, bx, sc, X0, Y1 - (Y1 - Y0) * lane[k][1], X1, Y1 - (Y1 - Y0) * lane[k][0], now), COL[k], 7, 1) for k in ORDER]
-        title = self.s.song['title']; d.text((80, 224), title, font=font('b', 58), fill=(245, 246, 250), anchor='ls'); d.text((80 + font('b', 58).getlength(title) + 18, 224), 'in five equations', font=font('i', 54), fill=(150, 156, 172), anchor='ls')
-        d.text((80, 1575), '♪', font=ImageFont.truetype(os.path.join(REPO, 'fonts', 'LiberationSans-Regular.ttf'), 34), fill=(150, 156, 172), anchor='ls'); d.text((110, 1575), '%s · @close__quarters' % title, font=font('s', 30), fill=(150, 156, 172), anchor='ls')
+            if drop and bang > .02: g.rectangle([0, 0, W, H], fill=tuple(int(16 * bang) for _ in range(3))); [stroke(self.line(k, bx, sc, X0, Y1 - (Y1 - Y0) * lane[k][1], X1, Y1 - (Y1 - Y0) * lane[k][0], now), COL[k], 7, 1) for k in ORDER]
+        title = self.s.song['title']; now = (t - self.t_drop) / T
+        if now < -1e-6: d.text((W / 2, 236), HOOK, font=font('b', 60), fill=(245, 246, 250), anchor='ms'); cr = '@close__quarters'
+        else:                                                                                    # the reveal: each word of the title as it is sung
+            ws = title.split(); F = font('b', 104); x = W / 2 - F.getlength(title) / 2; said = [a for a, _, _ in self.words if a > -.3][:len(ws)]; cr = title + ' · @close__quarters'
+            for j, w in enumerate(ws):
+                q = min(1, (now - (said[j] if j < len(said) else j * .5)) * T / .16)
+                if q > 0: z = ImageFont.truetype(F.path, int(104 * (1.35 - .35 * q))); d.text((x + F.getlength(w) / 2, 262), w, font=z, fill=(255, 255, 255), anchor='ms'); g.text(((x + F.getlength(w) / 2) / 4, 262 / 4), w, font=font('b', 26), fill=(150, 130, 220), anchor='ms')
+                x += F.getlength(w + ' ')
+            q = min(1, max(0, now - 2.2)); d.text((W / 2, 336), 'Close Quarters', font=font('i', 56), fill=tuple(int(10 + 180 * q) for _ in range(3)), anchor='ms') if q > 0 else None
+        d.text((80, 1575), '♪', font=ImageFont.truetype(os.path.join(REPO, 'fonts', 'LiberationSans-Regular.ttf'), 34), fill=(150, 156, 172), anchor='ls'); d.text((110, 1575), cr, font=font('s', 30), fill=(150, 156, 172), anchor='ls')
         a = np.asarray(im, np.float32); b1 = np.asarray(gl.filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR), np.float32); b2 = np.asarray(gl.resize((W // 16, H // 16), Image.BOX).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BICUBIC), np.float32)
         return np.clip(a + b1 * .55 + b2 * 1.0, 0, 255).astype(np.uint8)
 
