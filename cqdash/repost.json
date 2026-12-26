@@ -68,10 +68,22 @@
    "what": "pack · bauhaus",
    "posted": "2026-12-25T17:59:12.390775Z",
    "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/38196f6e-5ae4-41f1-bf00-8808e3312c1c.mp4",
-   "score": 51.8,
-   "views": 1179,
+   "score": 54.0,
+   "views": 1395,
    "shares": 0,
    "saves": 10
+  },
+  {
+   "handle": "tiny.code.loops",
+   "song": "Won't Be the Same Again",
+   "style": "tinycode",
+   "what": "city · editor",
+   "posted": "2026-12-25T20:10:45.221358Z",
+   "video": "https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4",
+   "score": 53.6,
+   "views": 960,
+   "shares": 0,
+   "saves": 11
   },
   {
    "handle": "psychedelic.station",
@@ -84,18 +96,6 @@
    "views": 632,
    "shares": 3,
    "saves": 4
-  },
-  {
-   "handle": "ascii.terminal.dreams",
-   "song": "Passage (Waiting)",
-   "style": "cover_ascii",
-   "what": "donut",
-   "posted": "2026-12-25T22:17:29.419175Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/8743fd3c-6b7d-4664-b2f2-cebbdfde4b2f.mp4",
-   "score": 44.7,
-   "views": 1271,
-   "shares": 0,
-   "saves": 8
   }
  ]
 }
