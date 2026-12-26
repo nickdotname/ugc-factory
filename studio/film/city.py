@@ -153,17 +153,17 @@ def viaduct(W, way, s0, s1, land=lambda s: 0.0):
 
 def train(W, way, s, letter, col, ink, cars=8, side=-.21, back=False):
     """A silver train, its nose at distance s, running down the line (back: up the line). Cars 18 metres long."""
-    st, dk, roof, lit = flat('#c8ccd2', .32, .75), flat('#20242c', .25), flat('#8c9096', .5, .5), glowing('#fff0c8', '#ffe0a0', 2.2); LEN = 1.84; d = -1 if not back else 1
+    st, dk, roof, lit = flat('#c8ccd2', .32, .75), flat('#20242c', .25), flat('#8c9096', .5, .5), glowing('#e8c890', '#ffd890', 1.0); LEN = 1.84; d = -1 if not back else 1
     for k in range(cars):
         c = s + d * (LEN / 2 + k * LEN); a, b = way.at(c - LEN * .4), way.at(c + LEN * .4); f = (b - a).normalized() * (-d); p = way.at(c); r = way.head(c).cross(Vector((0, 0, 1))).normalized(); g = W.group(p + r * side + Vector((0, 0, .05)), (0, 0, math.atan2(f.x, -f.y)), 1)      # faces -y
         W.box((.30, LEN - .06, .27), st, (0, 0, .175), bev=.03, parent=g); W.box((.24, LEN - .10, .05), roof, (0, 0, .325), bev=.02, parent=g); W.box((.26, LEN - .16, .05), dk, (0, 0, .02), bev=.01, parent=g)
         for q in (-1, 1):
-            W.box((.004, LEN - .10, .022), dk, (q * .151, 0, .10), bev=0, parent=g)
+            W.box((.004, LEN - .10, .014), dk, (q * .151, 0, .128), bev=0, parent=g); [W.box((.006, LEN - .10, .008), st, (q * .1515, 0, .055 + .017 * j), bev=0, parent=g) for j in range(4)]
             for j in range(4): y = -.66 + .44 * j; W.box((.004, .12, .20), roof, (q * .1512, y, .165), bev=0, parent=g); W.box((.004, .085, .08), lit, (q * .1525, y, .215), bev=0, parent=g); j < 3 and W.box((.004, .24, .09), lit, (q * .152, y + .22, .215), bev=0, parent=g)
         for y in (-.45, .45): W.box((.14, .34, .03), roof, (0, y, .352), bev=.01, parent=g)
         if k == 0:
-            y = -LEN / 2 + .03; W.box((.284, .01, .25), dk, (0, y - .003, .18), bev=.004, parent=g); W.box((.09, .008, .19), st, (0, y - .010, .16), bev=.004, parent=g); W.box((.055, .006, .07), lit, (0, y - .016, .215), bev=0, parent=g); W.box((.07, .006, .07), W.mat('#3a4a5a', 'candy'), (-.095, y - .012, .215), bev=.003, parent=g)
-            W.cyl(.040, .006, glowing(col, col, 1.6), (.095, y - .010, .215), (PI / 2, 0, 0), bev=0, parent=g, n=32); W.words(letter, .062, flat(ink), (.095, y - .0185, .2145), depth=.002, font=os.path.join(HERE, '..', '..', 'fonts', 'Montserrat-ExtraBold.ttf'), parent=g)
+            y = -LEN / 2 + .03; W.box((.284, .01, .25), dk, (0, y - .003, .18), bev=.004, parent=g); W.box((.09, .008, .19), st, (0, y - .010, .16), bev=.004, parent=g); W.box((.055, .006, .07), W.mat('#4a5a6a', 'candy'), (0, y - .016, .215), bev=0, parent=g); W.box((.07, .006, .07), W.mat('#3a4a5a', 'candy'), (-.095, y - .012, .215), bev=.003, parent=g)
+            W.cyl(.040, .006, glowing(col, col, .45), (.095, y - .010, .215), (PI / 2, 0, 0), bev=0, parent=g, n=32); W.words(letter, .100, flat(ink), (.095, y - .0185, .2145), depth=.002, font=os.path.join(HERE, '..', '..', 'fonts', 'Montserrat-ExtraBold.ttf'), parent=g)
             W.box((.15, .006, .03), glowing('#ffb040', '#ff9a30', 2.0), (0, y - .012, .292), bev=0, parent=g)
             for q in (-1, 1): W.ball(.020, glowing('#ffffff', '#fff2d0', 28), (q * .10, y - .012, .085), (1, .4, 1), parent=g, sub=2); W.ball(.012, glowing('#ff5040', '#ff3020', 6), (q * .045, y - .012, .085), (1, .4, 1), parent=g, sub=2)
 
@@ -203,10 +203,10 @@ def lga(W, S, o):
 
 def dome(W, S, o):
     """Fuller's dome: river to river, 21st Street to 64th."""
-    C = City(W, 'midtown'); dusk(W, S, (15, 300, 4.4), ('#cfa0a4', .0007)); C.ground(); C.roads(lamps=1.2); C.houses(); x, y = C.at(40.7541, -73.9845); R = 150.0
+    C = City(W, 'midtown'); dusk(W, S, (17, 312, 5.4), ('#cfa0a4', .0005)); C.ground(); C.roads(lamps=1.2); C.houses(); x, y = C.at(40.7541, -73.9845); R = 150.0
     import bmesh
     bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=R); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -2], context='VERTS'); [setattr(v.co, 'z', max(0, v.co.z) * .92) for v in bm.verts]; E = [(e.verts[0].co.copy(), e.verts[1].co.copy()) for e in bm.edges if e.verts[0].co.z + e.verts[1].co.z > .1]; me = bpy.data.meshes.new('skin'); [setattr(q, 'smooth', True) for q in bm.faces]; bm.to_mesh(me); bm.free(); me.materials.append(None)
-    skin, nt, I = new('skin'); skin['nofog'] = 1; L = nt.links.new; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .06; gl.inputs[0].default_value = (1, .93, .88, 1); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .16; mx = nt.nodes.new('ShaderNodeMixShader'); L(lw.outputs['Fresnel'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], nt.nodes['Material Output'].inputs[0]); k = W.put(me, skin, (x, y, 0)); k.visible_shadow = False
+    skin, nt, I = new('skin'); skin['nofog'] = 1; L = nt.links.new; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeEmission'); gl.inputs[0].default_value = (1, .74, .62, 1); gl.inputs[1].default_value = .8; lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .16; mx = nt.nodes.new('ShaderNodeMixShader'); L(lw.outputs['Fresnel'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], nt.nodes['Material Output'].inputs[0]); k = W.put(me, skin, (x, y, 0)); k.visible_shadow = False
     cu = bpy.data.curves.new('ribs', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .34; cu.bevel_resolution = 0
     for a, b in E: sp = cu.splines.new('POLY'); sp.points.add(1); sp.points[0].co = (*a, 1); sp.points[1].co = (*b, 1)
     w = W.put(cu, glowing('#f4ece4', '#ffd8b0', .25), (x, y, 0)); w.visible_shadow = False

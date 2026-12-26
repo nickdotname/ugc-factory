@@ -1,1 +1,1 @@
-{"read": [], "jobs": [{"film": "city", "name": "city0", "frames": [24], "w": 720, "spp": 32}, {"film": "city", "name": "city1", "frames": [72], "w": 720, "spp": 32}, {"film": "city", "name": "city2", "frames": [120], "w": 720, "spp": 32}]}
+{"read": [], "jobs": [{"film": "city", "name": "city0", "frames": [24], "w": 1080, "spp": 48}, {"film": "city", "name": "city1", "frames": [72], "w": 1080, "spp": 48}, {"film": "city", "name": "city2", "frames": [120], "w": 1080, "spp": 48}]}
