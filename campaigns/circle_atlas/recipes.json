@@ -2502,6 +2502,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01_pentip_847301.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "pentip",
+   "seed": 847301,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "t0": 7.691,
+    "t1": 21.45,
+    "trial": true
+   },
+   "knobs": {
+    "work": "nga:53104",
+    "ink": "fire",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
@@ -2976,10 +3009,10 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "morph": 24,
-   "pentip": null,
+   "pentip": 5,
    "reveal": 159,
    "mystery": null
   },
