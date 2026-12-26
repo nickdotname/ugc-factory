@@ -93,5 +93,5 @@ def flight(W, S, o):
         me = W.lathe([(.42, -.05), (.50, -.05), (.50, .05), (.42, .05), (.42, -.05)], hot, (0, -(b - a) / 2 + (b - a) * k / (n - 1)  , .30), (math.pi / 2, 0, 0), parent=g, n=40)
     for k in range(7): u = math.pi * k / 6; W.box((.045, b - a, .045), hot, (.46 * math.cos(u), 0, .30 + .46 * math.sin(u)), bev=0, parent=g)
     W.move(g, lambda t: dict(hide=not FL.hole(t)))
-    for (s, side, up), az in FL.BOATS: p, f = way.at(s), way.head(s); r = f.cross(Vector((0, 0, 1))); v = p + r * side; g = ferry(W, (v.x, v.y, -.2), az); W.move(g, lambda t, az=az: dict(dx=.7 * t * math.sin(math.radians(az)), dy=.7 * t * math.cos(math.radians(az))))
+    for (s, side, up), az in FL.BOATS: p, f = way.at(s), way.head(s); r = f.cross(Vector((0, 0, 1))); v = p + r * side; g = ferry(W, (v.x, v.y, -.2), az); W.move(g, lambda t, az=az: (lambda u: dict(dx=.7 * u * math.sin(math.radians(az)), dy=.7 * u * math.cos(math.radians(az))))(t if t < FL.MAP[0] else t - FL.DUR))
     way2 = FL.Path([C.at(*p) for p in FL.LINE]); return lambda t: FL.view(way2, t)
