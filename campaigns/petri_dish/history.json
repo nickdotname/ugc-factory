@@ -6613,8 +6613,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-bbbc101f-ccc7-4958-a736-8fa9cbb52ab3",
+      "post_ids": {
+        "petri_ig": "igo-bbbc101f-ccc7-4958-a736-8fa9cbb52ab3"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
