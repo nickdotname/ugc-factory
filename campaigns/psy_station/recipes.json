@@ -11215,6 +11215,78 @@
    },
    "lyrics_proven": false,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_holo_698272.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "holo",
+   "seed": 698272,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 24.116,
+    "t1": 45.449,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "acid",
+    "pace": "bar",
+    "open": "rainbow",
+    "q": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_holo_879489.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "holo",
+   "seed": 879489,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "t0": 29.536,
+    "t1": 51.348,
+    "figure": "sage"
+   },
+   "knobs": {
+    "figure": "sage",
+    "grade": "pearl",
+    "pace": "bar",
+    "open": "eye",
+    "q": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
