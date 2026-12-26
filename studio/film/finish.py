@@ -130,8 +130,8 @@ def main():
     name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name); FPS = M.FPS; y, C, title = globals()[name](P, M); LENS = Lens(C, title, getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
     o = wave.open(tmp, 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y, -1, 1) * 32000).astype('<i2').tobytes()); o.close()
     ps = sorted(glob.glob(os.path.join(parts, name + '_p*.mp4')), key=lambda p: int(re.search(r'_p(\d+)\.', p)[1])); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', ps[0]]).decode().strip().split(','))
-    fix = {}                                                                                      # pictures drawn again (NAME_f105-134.mp4) take the place of the first ones
-    for p in sorted(glob.glob(os.path.join(parts, name + '_f*-*.mp4')), key=os.path.getmtime):
+    fix = {}                                                                                      # pictures drawn again (NAME_f105-134.mp4) take the place of the first ones; the shorter span is the later one
+    for p in sorted(glob.glob(os.path.join(parts, name + '_f*-*.mp4')), key=lambda p: -np.ptp([int(x) for x in re.search(r'_f(\d+)-(\d+)', p).groups()])):
         a = int(re.search(r'_f(\d+)-', p)[1]); raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', p, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']); fix.update({a + k: raw[k * w * h * 3:(k + 1) * w * h * 3] for k in range(len(raw) // (w * h * 3))})
     def frames():
         i = 0
