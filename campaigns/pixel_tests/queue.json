@@ -36,10 +36,20 @@
       "first_comment": "🎧 Subway Maintenance – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 18000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-28T19:25:30-05:00"
+        }
+      ],
       "captions": {},
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -79,7 +89,17 @@
       "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 20500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -122,7 +142,17 @@
       "first_comment": "song: Epilogue: Dismissal by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -165,7 +195,17 @@
       "first_comment": "🎧 Passage (Waiting) – @close__quarters (EDUCATION, out now)",
       "caption_knobs": {},
       "cover_at_ms": 6500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -261,7 +301,17 @@
       "first_comment": "this one is set to Myth of Sisyphus by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 8000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -304,7 +354,17 @@
       "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -349,7 +409,17 @@
         "kw": "brackets"
       },
       "cover_at_ms": 15000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
@@ -392,7 +462,17 @@
       "first_comment": "this one is set to Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 9000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "tests8_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {},
       "titles": {},
       "status": "pending",
