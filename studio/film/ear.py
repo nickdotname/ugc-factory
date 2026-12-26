@@ -62,11 +62,11 @@ def cafe(W, S, o):
     sp = W.group((-1.25, 1.35, 0), (0, 0, .42)); W.box((1.25, .7, 1.75), W.mat('#e2574c', 'candy'), (0, 0, .9), bev=.12, parent=sp); cone = []
     for z, r in ((.62, .43), (1.35, .24)): W.ring(r, .05, W.mat('#f4efe4', 'plastic'), (0, -.36, z), (PI / 2, 0, 0), sp, 40, 10); c = W.ball(r * .9, W.mat('#2b2735', 'felt'), (0, -.35, z), (1, .3, 1), parent=sp); W.move(c, lambda t: dict(dy=-.05 * abs(math.sin((t + W.t0) * TAU * 110.54 / 120)))) 
     for k, c in enumerate(COL):                                                                                               # the ribbons: out of the speaker, over the table, into the phone
-        a = k / 6 - .5; g = W.group(); ribbon(W, [(-1.05 + .25 * a, .95, .7 + .22 * k), (-.7 + 1.5 * a, .45 - .4 * abs(a), 1.7 + .30 * k), (.1 + 1.3 * a, -.2, 1.55 + .24 * (k % 3)), (.02 + .5 * a, -.7, .8), (.0 + .25 * a, -.80, .15)], c, .032, 2.6).parent = g; W.move(g, lambda t, k=k: dict(dx=.05 * math.sin(t * 3 + k), dz=.05 * math.sin(t * 4.1 + k * 1.3)))
+        a = k / 6 - .5; g = W.group(); ribbon(W, [(-1.08 + .16 * a, 1.02, (.62 if k % 2 else 1.35) + .10 * a), (-.7 + 1.5 * a, .45 - .4 * abs(a), 1.6 + .26 * k), (.1 + 1.3 * a, -.2, 1.55 + .24 * (k % 3)), (.02 + .5 * a, -.7, .8), (.0 + .25 * a, -.80, .15)], c, .032, 2.6).parent = g; W.move(g, lambda t, k=k: dict(dx=.05 * math.sin(t * 3 + k), dz=.05 * math.sin(t * 4.1 + k * 1.3)))
     def bounce(t, a, sx): u = t - a; v = u / .42; b = max(0, u - .42); return dict(loc=(sx * 2.6 * (1 - v), -1.6 * (1 - v) - .72 * v, 2.9 * (1 - v) + .55 * v + .8 * math.sin(PI * v)) if v < 1 else (-sx * 2.3 * b, -.72 - 1.2 * b, .55 + 3.4 * b - 4.6 * b * b), rot=(.3 * u, sx * 1.6 * u, sx * .8 * u), hide=u < 0 or b > 1.25)
     wd = W.group(); f = W.mat('#fff2da', 'candy'); W.words('la la la', .62, f, (0, 0, 0), (PI / 2.6, 0, 0), .14, os.path.join(REPO, 'fonts', 'BagelFatOne-Regular.ttf'), wd); W.move(wd, lambda t: bounce(t, t1, 1)); gt = W.group(); guitar(W, gt, (0, 0, -.6), .62); W.move(gt, lambda t: bounce(t, t2, -1))
     for x, y, z, p in ((-3, -3, 4.5, 260), (3.2, .5, 3.6, 120)): W.lamp((x, y, z), p, '#ffcf9a', .7)
-    W.area((-3.4, 10, 3), (0, 0, .4), 4.0, 420, '#ffd9a0'); [W.ball(.22, W.mat('#ffcf8a', 'plastic', glow=9), (-5 + 2.6 * k, 8.8, 5.4 - .3 * (k % 2))) for k in range(5)]; S.exposure = .1; S.dof = ((0, -.75, .3), 1.6)
+    W.area((-3.4, 9.5, 3), (0, 0, .4), 4.0, 900, '#ffd9a0'); W.area((1.5, -5.5, 6.5), (0, 0, .4), 3.0, 420, '#fff0dc'); [W.ball(.22, W.mat('#ffcf8a', 'plastic', glow=9), (-5 + 2.6 * k, 8.8, 5.4 - .3 * (k % 2))) for k in range(5)]; S.exposure = .35; S.dof = ((0, -.75, .3), 2.2)
     return lambda t: ((.35 - .25 * smooth(t / D), -5.6 + .9 * smooth(t / D), 3.5 - .3 * smooth(t / D)), (0, .1, .72), 48, 0)
 
 
@@ -103,13 +103,13 @@ def links(W, D, pl, z, col, when, r=.02, glow=5, parent=None, only=None):
 
 def stars(W, S, o):
     """The same points with the city gone: a sky. Then pairs, and one pair measured."""
-    P = o['plan']; D_ = o['dur']; T = W.t0; night(W); d, H, ST, pl = board(W); t1 = at(P, 4, 'joins') - T; t2 = at(P, 4, 'two') - T; t3 = at(P, 4, 'time') - T; t4 = at(P, 4, "that's") - T; W.box((40, 30, .1), W.mat('#0c1238', 'felt'), (0, 0, -.3)); r = W.r
+    P = o['plan']; D_ = o['dur']; T = W.t0; night(W); d, H, ST, pl = board(W, scale=(.112, .30)); t1 = at(P, 4, 'joins') - T; t2 = at(P, 4, 'two') - T; t3 = at(P, 4, 'time') - T; t4 = at(P, 4, "that's") - T; W.box((40, 30, .1), W.mat('#0c1238', 'felt'), (0, 0, -.3)); r = W.r
     for k, (i, j, v) in enumerate(d['stars']): q = W.ball(.055 + .075 * v, W.mat('#fff1c0' if k % 3 else '#cfe2ff', 'plastic', glow=14), pl(i, j, .1), sub=2); W.move(q, lambda t, k=k: dict(scale=1 + .22 * math.sin(t * 5 + k * 1.7)))
     for k in range(130): W.ball(r.uniform(.008, .02), W.mat('#8fa0e0', 'plastic', glow=1.6), (r.uniform(-8, 8), r.uniform(-9, 9), 0), sub=1)
     n = len(d['pairs']); links(W, d, pl, .1, '#7fb4ff', lambda k: t1 + 1.1 * k / n)
     mid = min(range(n), key=lambda k: abs(d['stars'][d['pairs'][k][0]][0] - NT * .42) + abs(d['stars'][d['pairs'][k][0]][1] - NF * .5) - .8 * (d['stars'][d['pairs'][k][1]][0] - d['stars'][d['pairs'][k][0]][0])); a, b = [Vector(pl(*d['stars'][q][:2], .14)) for q in d['pairs'][mid]]; links(W, d, pl, .15, '#ffd257', lambda k: t2, .035, 12, only={mid})
     for q, c in ((a, 0), (b, .25)): g = W.ring(.24, .03, W.mat('#ffd257', 'plastic', glow=10), q); W.move(g, lambda t, c=c: dict(scale=max(0, back((t - t2 - c) / .35))))
-    lo = min(a.y, b.y) - .62; br = W.group((a.x, lo, .16)); L = b.x - a.x; gold = W.mat('#ffd257', 'plastic', glow=8); W.box((L, .045, .045), gold, (L / 2, 0, 0), bev=.005, parent=br); [W.box((.045, .24, .045), gold, (x, 0, 0), bev=.005, parent=br) for x in (0, L)]; W.words('%.1f s' % ((b.x - a.x) / .20 * 5.6 / NT), .34, gold, (L / 2, -.32, 0), (0, 0, 0), .02, SIGN, br); W.move(br, lambda t: dict(sq3=(1, max(1e-3, back((t - t3) / .35)), 1)))
+    lo = min(a.y, b.y) - .62; br = W.group((a.x, lo, .16)); L = b.x - a.x; gold = W.mat('#ffd257', 'plastic', glow=8); W.box((L, .045, .045), gold, (L / 2, 0, 0), bev=.005, parent=br); [W.box((.045, .24, .045), gold, (x, 0, 0), bev=.005, parent=br) for x in (0, L)]; W.words('%.1f s' % ((b.x - a.x) / .112 * 5.6 / NT), .34, gold, (L / 2, -.32, 0), (0, 0, 0), .02, SIGN, br); W.move(br, lambda t: dict(sq3=(1, max(1e-3, back((t - t3) / .35)), 1), hide=t < t3))
     c = (a + b) / 2; S.exposure = 0
     def cam(t): u = smooth((t - t2 + .35) / .9) * (1 - .9 * smooth((t - t4 + .1) / .8)); p = Vector((0, -2.6 + 1.6 * smooth(t / 1.6), 9.4 + .5 * smooth(t / D_))); return p.lerp(Vector((c.x, c.y - 1.4, 4.4)), u), Vector((0, .1, 0)).lerp(Vector((c.x, c.y - .25, 0)), u), 52, 0
     return cam
@@ -129,7 +129,7 @@ def skies(W, S, o):
         p, q = [Vector(((d['stars'][x][0] - 21.5) * .066, 0, (d['stars'][x][1] - 12.5) * .068)) for x in (a, b)]; g = W.group(p, (0, -math.atan2(q.z - p.z, q.x - p.x), 0), parent=me); L = (q - p).length; W.box((L, .018, .018), go, (L / 2, 0, 0), bev=.002, parent=g, seg=1)
     for i, j, v in d['stars']: W.ball(.035, go, ((i - 21.5) * .066, 0, (j - 12.5) * .068), sub=1, parent=me)
     W.move(me, lambda t: dict(dx=mv(t) + .10 * math.sin(t * 9) * (1 - smooth((t - hit + .5) / .4)), dy=.24 * smooth((t - hit) / .2))); fl = W.box((3.3, .02, 2.15), W.mat('#ffd257', 'plastic', glow=5), (3.4 * goal, .06, 0), bev=.06); W.move(fl, lambda t: dict(sq3=(1 + .03 * math.sin(t * 8), 1, 1 + .05 * math.sin(t * 8)), hide=t < hit + .1)); W.sun(30, 20, 1.6, '#cfd8ff', 8); S.exposure = 0
-    return lambda t: ((mv(t) - .5 * (1 - smooth(t / hit)), -7.0 + 1.6 * smooth((t - hit + .4) / .9), .35), (mv(t) + .2 * (1 - smooth(t / hit)), 0, 0), 50, 0)
+    return lambda t: ((mv(t) - .5 * (1 - smooth(t / hit)), -9.4 + 2.6 * smooth((t - hit + .4) / .9), .35), (mv(t) + .2 * (1 - smooth(t / hit)), 0, 0), 50, 0)
 
 
 def old(W, parent=None):
@@ -151,14 +151,14 @@ def dial(W, S, o):
     for z, r in ((-.62, .78), (.95, .42)): W.ring(r, .08, W.mat('#c9ccd1', 'metal'), (0, -.80, z), (PI / 2, 0, 0), sp, 48, 10); c = W.ball(r * .92, W.mat('#3b3a44', 'felt'), (0, -.76, z), (1, .3, 1), parent=sp); W.move(c, lambda t: dict(dy=-.09 * abs(math.sin((t + W.t0) * TAU * 110.54 / 120))))
     W.move(sp, lambda t: dict(dx=-3.4 * (1 - smooth((t - held + .15) / .6) * (1 - smooth((t - hung) / .5)))))
     for k, c in enumerate(COL[:5]): rb = ribbon(W, [(-2.7, .5, .5 - .35 * k), (-1.9, -.2, .9 - .2 * k), (-1.0, -.2, .9 - .1 * k), (-.1, .1, 1.35)], c, .035, 2.6); W.move(rb, lambda t, k=k: dict(dz=.05 * math.sin(t * 5 + k), hide=not (held + .45 + .04 * k < t < hung)))
-    W.lamp((-3, -5, 5), 520, '#ffd9a8', 1.2); W.lamp((4, -3, 2), 220, '#ff9f7a', 1.2); W.sun(45, -30, 1.4, '#ffe6c8', 6); S.exposure = .05
+    W.lamp((-3, -5, 5), 520, '#ffd9a8', 1.2); W.lamp((4, -3, 2), 220, '#ff9f7a', 1.2); W.sun(45, -30, 1.4, '#ffe6c8', 6); S.exposure = .45
     return lambda t: ((.35 - .3 * smooth(t / D), -6.4 + .5 * smooth(t / 2.5) - .5 * smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)) + 1.1 * smooth((t - hung) / .8), .55), (-.45 * smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)), 0, .12 + .25 * smooth((t - hung) / .8)), 40, 0)
 
 
 def answer(W, S, o):
     """So, what's this one? The sky answers when the line is sung."""
     P = o['plan']; D = o['dur']; T = W.t0; e = P['end'] - T; night(W); d, H, ST, pl = board(W); r = W.r; sv, gd = W.mat('#dfe8ff', 'plastic', glow=9), W.mat('#ffc83d', 'plastic', glow=9); ss, gs = e + (76.17 - LYRIC), e + (78.35 - LYRIC)
-    W.box((40, 40, .1), W.mat('#0c1238', 'felt'), (0, 0, -.3)); ph = phone(W, None, (0, -3.5, .3), (0, 0, 0), 1.25, '#2c3a9a', 1.0)
+    W.box((40, 40, .1), W.mat('#0c1238', 'felt'), (0, 0, -.3)); ph = phone(W, None, (0, -3.25, .3), (0, 0, 0), 1.25, '#2c3a9a', 1.0)
     for k in range(3): g = W.ring(.18 + .15 * k, .018, W.mat('#8fd0ff', 'plastic', glow=5), (0, 0, .09), parent=ph); W.move(g, lambda t, k=k: dict(scale=1 + .14 * math.sin(t * 7 - k)))
     up = lambda i, j, z=.1: (lambda q: (q[0] * .62, q[1] * .62 + 1.3, z))(pl(i, j))
     for k, (i, j, v) in enumerate(d['stars']):
