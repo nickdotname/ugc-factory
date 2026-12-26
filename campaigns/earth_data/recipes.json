@@ -8298,6 +8298,133 @@
    },
    "lyrics_proven": true,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s06_duel_362595.mp4",
+   "song": "talk",
+   "section": "s06",
+   "style": "duel",
+   "seed": 362595,
+   "window": [
+    117.82,
+    140.08
+   ],
+   "plan": {
+    "pair": "bowls",
+    "mode": "duel",
+    "reveal": 519,
+    "winner": "chipotle",
+    "tally": [
+     8,
+     42
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "bowls",
+    "palette": "paper",
+    "order": "sweep",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red bright",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.88,
+    "bass": 0.78,
+    "other": 0.41
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s02_duel_231291.mp4",
+   "song": "silver-and-gold",
+   "section": "s02",
+   "style": "duel",
+   "seed": 231291,
+   "window": [
+    50.6,
+    75.35
+   ],
+   "plan": {
+    "pair": "cheap_groceries",
+    "mode": "duel",
+    "reveal": 480,
+    "winner": "aldi",
+    "tally": [
+     36,
+     9
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "cheap_groceries",
+    "palette": "paper",
+    "order": "suspense",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.55,
+    "bass": 0.84,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01_duel_332298.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "duel",
+   "seed": 332298,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": {
+    "pair": "diners2",
+    "mode": "duel",
+    "reveal": 519,
+    "winner": "ihop",
+    "tally": [
+     36,
+     12
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "diners2",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
