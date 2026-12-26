@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Subway Maintenance \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "you: the 5:29 local. them: the 5:31 express\n\ud83c\udfa7 Subway Maintenance \u2013 @close__quarters #nyc #newyork #7train #queens",
+  "channel_id": "17841417506734646",
+  "cover_at_ms": 4500,
+  "created_at": "2026-12-26T01:18:41.306557+00:00",
+  "first_comment": "the sound is Subway Maintenance, by @close__quarters. album: EDUCATION",
+  "id": "igo-95728183-d695-47a7-90d5-06f9de029edb",
+  "scheduled_for": "2026-12-27T12:45:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-nyc_daily-2026-12-25/bdb565f5-a275-437b-9002-36b1bf0f8fa3.mp4",
+  "video_volume": null
+}
