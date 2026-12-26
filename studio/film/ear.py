@@ -53,7 +53,7 @@ def guitar(W, parent=None, loc=(0, 0, 0), s=1.0):
 # ---- the shots -----------------------------------------------------------------------------------------------------------
 def cafe(W, S, o):
     """A cafe table: the song comes over as ribbons, the phone lies there. Words and a guitar bounce off it."""
-    P = o['plan']; D = o['dur']; t1, t2 = at(P, 1, 'words') - .35, at(P, 1, 'guitar') - .35; tb = W.mat('#a8683c', 'wood'); W.cyl(2.7, .16, tb, (0, 0, -.16), n=80, bev=.05); W.cyl(.16, 3, W.mat('#2b2320', 'metal'), (0, 0, -3.1)); W.sheet(60, 60, W.mat('#5a3a30', 'wood'), (0, 0, -3.1)); W.box((40, .3, 14), W.mat('#d98a6a', 'wall'), (0, 11, 3)); W.box((5.4, .2, 4.2), W.mat('#ffdca0', 'plastic', glow=1.6), (-3.4, 10.75, 3.0), bev=.02)
+    P = o['plan']; D = o['dur']; t1, t2 = at(P, 1, 'words') - .35, at(P, 1, 'guitar') - .35; tb = W.mat('#a8683c', 'wood'); W.cyl(2.7, .16, tb, (0, 0, -.16), n=80, bev=.05); W.cyl(.16, 3, W.mat('#2b2320', 'metal'), (0, 0, -3.1)); W.sheet(60, 60, W.mat('#5a3a30', 'wood'), (0, 0, -3.1)); W.box((40, .3, 14), W.mat('#3f9c98', 'wall'), (0, 11, 3)); W.box((5.4, .2, 4.2), W.mat('#ffdca0', 'plastic', glow=1.6), (-3.4, 10.75, 3.0), bev=.02)
     for x in (-6.1, -3.4, -.7): W.box((.16, .3, 4.4), W.mat('#5b3a26', 'wood'), (x, 10.7, 3.0), parent=None)
     for z in (.9, 5.1): W.box((5.6, .3, .16), W.mat('#5b3a26', 'wood'), (-3.4, 10.7, z))
     ph = phone(W, None, (0, -.75, .07), (0, 0, .12), 1.0, '#2c3a9a', 1.0); W.move(ph, lambda t: dict(dz=.05 * max(math.exp(-9 * (t - t1 - .42)) if t > t1 + .42 else 0, math.exp(-9 * (t - t2 - .42)) if t > t2 + .42 else 0)))
@@ -143,7 +143,7 @@ def old(W, parent=None):
 def dial(W, S, o):
     """2002: ring a number, hold the phone up, and get a text."""
     P = o['plan']; D = o['dur']; T = W.t0; ink = W.mat('#26331a', 'plastic'); dl = next((x for x in P['words'][6] if x[0].startswith('2580')), (0, 2.6, 3.8)); tm = [P['st'][6] + dl[1] + (dl[2] - dl[1]) * k / 4 + .06 - T for k in range(4)]; held = at(P, 6, 'held', 4.2) - T; hung = at(P, 6, 'hung', 6.8) - T; tx = at(P, 6, 'texted', 7.2) - T
-    W.box((60, .3, 30), W.mat('#c9603f', 'wall'), (0, 7, 4)); W.box((60, 40, .3), W.mat('#7a4a30', 'wood'), (0, 0, -2.6)); g = W.group(); ph, K = old(W, g); dg = []
+    W.box((60, .3, 30), W.mat('#2f97a3', 'wall'), (0, 7, 4)); W.box((60, 40, .3), W.mat('#7a4a30', 'wood'), (0, 0, -2.6)); g = W.group(); ph, K = old(W, g); dg = []
     for k, (s, a) in enumerate(zip('2580', tm)): q = W.words(s, .44, ink, (-.27 + .18 * k, .70, .256), (0, 0, 0), .006, SIGN, ph); W.move(q, lambda t, a=a: dict(hide=t < a or t > tx - .1)); r = W.box((.31, .25, .05), W.mat('#ffd257', 'plastic', glow=6), (0, 0, 0), bev=.05, parent=K[s]); W.move(K[s], lambda t, a=a: dict(dz=-.06 * math.exp(-((t - a) / .08) ** 2))); W.move(r, lambda t, a=a: dict(hide=not (a - .03 < t < a + .85)))
     for k, (s, y, z) in enumerate((('1 message', .90, .125), ('Silver', .72, .19), ('and Gold', .53, .19))): q = W.words(s, z, ink, (0, y, .256), (0, 0, 0), .006, SIGN, ph); W.move(q, lambda t, k=k: dict(hide=t < tx + .12 * k))
     W.move(g, lambda t: (lambda u, v: dict(loc=(.55 * u, .3 * u, .1 + .5 * u + .04 * math.sin(t * 2) + .03 * math.sin(t * 60) * (tx < t < tx + .5)), rot=(PI / 2 - .32 + .10 * u - .05 * v, -.55 * u, -.12 + .06 * math.sin(t * 1.1) - .35 * u)))(smooth((t - held) / .6) * (1 - smooth((t - hung) / .5)), smooth((t - hung) / .5)))
@@ -158,7 +158,7 @@ def dial(W, S, o):
 def answer(W, S, o):
     """So, what's this one? The sky answers when the line is sung."""
     P = o['plan']; D = o['dur']; T = W.t0; e = P['end'] - T; night(W); d, H, ST, pl = board(W); r = W.r; sv, gd = W.mat('#dfe8ff', 'plastic', glow=9), W.mat('#ffc83d', 'plastic', glow=9); ss, gs = e + (76.17 - LYRIC), e + (78.35 - LYRIC)
-    W.box((40, 40, .1), W.mat('#0c1238', 'felt'), (0, 0, -.3)); ph = phone(W, None, (0, -3.25, .3), (0, 0, 0), 1.25, '#2c3a9a', 1.0)
+    W.box((40, 40, .1), W.mat('#0c1238', 'felt'), (0, 0, -.3)); ph = phone(W, None, (0, -3.42, .3), (0, 0, 0), 1.05, '#2c3a9a', 1.0)
     for k in range(3): g = W.ring(.18 + .15 * k, .018, W.mat('#8fd0ff', 'plastic', glow=5), (0, 0, .09), parent=ph); W.move(g, lambda t, k=k: dict(scale=1 + .14 * math.sin(t * 7 - k)))
     up = lambda i, j, z=.1: (lambda q: (q[0] * .62, q[1] * .62 + 1.3, z))(pl(i, j))
     for k, (i, j, v) in enumerate(d['stars']):
