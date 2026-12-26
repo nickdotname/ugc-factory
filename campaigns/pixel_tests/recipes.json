@@ -205,6 +205,21 @@
     "stage",
     "drums"
    ]
+  },
+  "follow": {
+   "thing": [
+    "disco",
+    "chilli"
+   ],
+   "cast": [
+    "hippo",
+    "toad"
+   ],
+   "room": [
+    "butter",
+    "coral",
+    "sky"
+   ]
   }
  },
  "nightly": [
@@ -4971,6 +4986,60 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_follow_222021.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "follow",
+   "seed": 222021,
+   "window": [
+    86.36,
+    109.31
+   ],
+   "plan": {
+    "caption": "who ate the hot chilli",
+    "t0": 87.637,
+    "t1": 108.209,
+    "answer": 1,
+    "moves": [
+     5.143,
+     6.0,
+     6.857,
+     7.714,
+     8.571,
+     9.429,
+     9.857,
+     10.286,
+     10.714,
+     11.143,
+     11.571,
+     12.0,
+     13.714
+    ],
+    "question": [
+     13.714,
+     17.143
+    ]
+   },
+   "knobs": {
+    "thing": "chilli",
+    "cast": "toad",
+    "room": "butter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.81,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -5237,6 +5306,21 @@
    "miss": [
     "stage",
     "drums"
+   ]
+  },
+  "follow": {
+   "thing": [
+    "disco",
+    "chilli"
+   ],
+   "cast": [
+    "hippo",
+    "toad"
+   ],
+   "room": [
+    "butter",
+    "coral",
+    "sky"
    ]
   }
  },
