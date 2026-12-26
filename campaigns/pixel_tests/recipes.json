@@ -6377,6 +6377,149 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_oddone_88789.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 88789,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "one guy is moonwalking",
+    "answer": "D2"
+   },
+   "knobs": {
+    "kind": "moonwalk",
+    "field": "rows",
+    "palette": "paper",
+    "level": "one",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s07_oddone_202988.mp4",
+   "song": "recess-rewind",
+   "section": "s07",
+   "style": "oddone",
+   "seed": 202988,
+   "window": [
+    104.43,
+    121.78
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "G7, F3, D7",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "spin",
+    "palette": "forest",
+    "level": "three",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.84,
+    "bass": 0.62,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_oddone_682060.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 682060,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "caption": "one of these is off the beat",
+    "answer": "E3, D8, I12"
+   },
+   "knobs": {
+    "kind": "bars",
+    "palette": "forest",
+    "level": "three",
+    "credit": "none",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s01_oddone_55449.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "oddone",
+   "seed": 55449,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "caption": "one blue one sings the yellow part",
+    "answer": "B9"
+   },
+   "knobs": {
+    "kind": "choir",
+    "palette": "paper",
+    "level": "one",
+    "slip": "part",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
