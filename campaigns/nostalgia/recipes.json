@@ -4308,6 +4308,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_memory_106225.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "memory",
+   "seed": 106225,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 121.78,
+    "t1": 142.18
+   },
+   "knobs": {
+    "script": "alone",
+    "format": "nap",
+    "credit": "end",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_memory_348344.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "memory",
+   "seed": 348344,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "t0": 165.08,
+    "t1": 189.08,
+    "trial": true
+   },
+   "knobs": {
+    "script": "grandma",
+    "format": "dayarc",
+    "credit": "end",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "menu": {
