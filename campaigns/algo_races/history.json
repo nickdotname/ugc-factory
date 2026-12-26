@@ -5173,6 +5173,111 @@
       "caption_knobs": {
         "kw": "brackets"
       }
+    },
+    {
+      "tuple_hash": "fe91b0e15ead7d6c4e7263b7d77c4863e967ff23077f7207a76d051a3dd39ba9",
+      "timestamp": "2026-12-26T11:08:32.358640Z",
+      "item_id": "93a4e185-3784-4057-b6e6-fd9061399d77",
+      "hook": "hook_09.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "some of these ideas are over 2,000 years old\n🎧 Passage (Waiting) – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "creative": "passage_waiting",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.523,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-26T11:08:32.358640Z",
+      "item_id": "a1a47be1-71e3-4300-a028-0cb9164d6edf",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the plan matters more than the motor\n🎧 Suspended – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "creative": "suspended",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.315,
+        "anchor_y": 0.566,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "brackets"
+      }
+    },
+    {
+      "tuple_hash": "4321edd8881a9b22f4ade7604be99899022ac143e29ae9cb27fe955df54575bc",
+      "timestamp": "2026-12-26T11:08:32.358640Z",
+      "item_id": "0f103695-bcc7-477d-8f7f-b53896655293",
+      "hook": "hook_10.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "every dead end costs the same. some rules pay it more often\n🎧 Talk – @close__quarters #algorithms #mazesolver #computerscience #simulation #coding",
+      "title": null,
+      "creative": "talk",
+      "captions": {},
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.317,
+        "anchor_y": 0.262,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {
+        "kw": "none"
+      }
     }
   ]
 }

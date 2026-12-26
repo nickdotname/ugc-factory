@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T09:33:50.719772Z",
+  "generated_at": "2026-12-26T11:08:32.358640Z",
   "items": [
     {
       "id": "2e1e8d27-98af-466e-b278-95ccfc852c2d",
@@ -591,6 +591,141 @@
         "kw": "brackets"
       },
       "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "93a4e185-3784-4057-b6e6-fd9061399d77",
+      "scheduled_for": "2026-12-27T14:38:00-05:00",
+      "rendered_at": "2026-12-26T11:08:32.358640Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/93a4e185-3784-4057-b6e6-fd9061399d77.mp4",
+      "caption": "some of these ideas are over 2,000 years old\n🎧 Passage (Waiting) – @close__quarters #algorithms #math #pi #computerscience #coding",
+      "title": null,
+      "parts": {
+        "hook": "hook_09.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.266,
+        "anchor_y": 0.523,
+        "rotate_deg": 0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Passage (Waiting) by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a1a47be1-71e3-4300-a028-0cb9164d6edf",
+      "scheduled_for": "2026-12-27T15:44:00-05:00",
+      "rendered_at": "2026-12-26T11:08:32.358640Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/a1a47be1-71e3-4300-a028-0cb9164d6edf.mp4",
+      "caption": "the plan matters more than the motor\n[robot vacuum] [coverage algorithm] [algorithms] [computer science]\n🎧 Suspended – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.315,
+        "anchor_y": 0.566,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "suspended",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Suspended. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "0f103695-bcc7-477d-8f7f-b53896655293",
+      "scheduled_for": "2026-12-27T16:50:00-05:00",
+      "rendered_at": "2026-12-26T11:08:32.358640Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/0f103695-bcc7-477d-8f7f-b53896655293.mp4",
+      "caption": "every dead end costs the same. some rules pay it more often\n🎧 Talk – @close__quarters #algorithms #mazesolver #computerscience #simulation #coding",
+      "title": null,
+      "parts": {
+        "hook": "hook_10.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.317,
+        "anchor_y": 0.262,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Talk, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 6500,
       "posts": [],
       "captions": {},
       "titles": {},
