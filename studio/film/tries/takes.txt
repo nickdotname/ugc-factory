@@ -1,5 +1,29 @@
-   34 s  ready
-   78 s  0.0  heard 1.00  4.50 words/s  pitch [119, 149, 187]  = 6.06   Put them on a map and you get one line. New Jersey all the way to Georgia.
-  106 s  0.1  heard 0.98  4.76 words/s  pitch [100, 131, 233]  = 5.71   Put them on a map and you get one mine. New Jersey all the way to Georgia.
-  139 s  0.2  heard 1.00  3.91 words/s  pitch [103, 143, 226]  = 6.69   Put them on a map and you get one line. New Jersey all the way to Georgia.
-  168 s  0.3  heard 1.00  4.71 words/s  pitch [102, 150, 220]  = 6.27   Put them on a map and you get one line. New Jersey all the way to Georgia.
+   41 s  ready
+   70 s  0.0  heard 1.00  4.54 words/s  pitch [131, 152, 212]  = 6.07   What if the subway went to Staten Island?
+   87 s  0.1  heard 1.00  4.78 words/s  pitch [129, 182, 220]  = 6.00   What if the subway went to Staten Island?
+  105 s  0.2  heard 1.00  4.33 words/s  pitch [100, 125, 205]  = 6.41   What if the subway went to Staten Island?
+  123 s  0.3  heard 1.00  4.67 words/s  pitch [119, 192, 257]  = 6.29   What if the subway went to Staten Island?
+  146 s  1.0  heard 1.00  3.57 words/s  pitch [141, 183, 232]  = 6.44   The R already goes to Bay Ridge, so keep going.
+  165 s  1.1  heard 1.00  4.69 words/s  pitch [109, 165, 198]  = 6.11   The R already goes to Bay Ridge, so keep going.
+  189 s  1.2  heard 0.97  3.01 words/s  pitch [106, 113, 130]  = 5.20   Um, the R already goes to Bay Ridge, so keep going!
+  208 s  1.3  heard 1.00  4.47 words/s  pitch [183, 267, 295]  = 6.10   The R already goes to Bay Ridge, so keep going!
+  229 s  2.0  heard 1.00  3.84 words/s  pitch [103, 139, 186]  = 6.53   two miles under the bay, straight to the ferry.
+  248 s  2.1  heard 1.00  4.43 words/s  pitch [95, 192, 217]  = 6.47   two miles under the bay, straight to the ferry.
+  269 s  2.2  heard 1.00  3.94 words/s  pitch [79, 141, 216]  = 6.72   two miles under the bay, straight to the ferry.
+  290 s  2.3  heard 1.00  3.33 words/s  pitch [111, 212, 250]  = 6.63   two miles under the bay, straight to the ferry.
+  312 s  3.0  heard 1.00  2.33 words/s  pitch [94, 137, 214]  = 6.14   In 1923, the city actually started digging.
+  333 s  3.1  heard 1.00  2.72 words/s  pitch [128, 175, 191]  = 5.91   In 1923, the city actually started digging.
+  353 s  3.2  heard 1.00  2.48 words/s  pitch [115, 162, 212]  = 6.01   In 1923, the city actually started digging.
+  374 s  3.3  heard 1.00  2.53 words/s  pitch [126, 229, 281]  = 6.23   In 1923, the city actually started digging.
+  388 s  4.0  heard 0.93  4.84 words/s  pitch [111, 152, 207]  = 4.13   They got 150 feet.
+  404 s  4.1  heard 0.93  4.62 words/s  pitch [112, 191, 242]  = 4.39   They got 150 feet.
+  420 s  4.2  heard 0.93  4.44 words/s  pitch [142, 174, 223]  = 4.15   They got 150 feet.
+  436 s  4.3  heard 0.93  4.49 words/s  pitch [138, 206, 263]  = 4.33   They got 150 feet.
+  460 s  5.0  heard 1.00  4.34 words/s  pitch [114, 136, 188]  = 6.19   Then the mayor and the governor got into a fight and it stopped.
+  482 s  5.1  heard 1.00  4.73 words/s  pitch [129, 161, 192]  = 5.89   Then the mayor and the governor got into a fight, and it stopped.
+  503 s  5.2  heard 1.00  5.03 words/s  pitch [103, 142, 193]  = 5.97   Then the mayor and the governor got into a fight and it stopped.
+  524 s  5.3  heard 1.00  5.59 words/s  pitch [100, 193, 270]  = 5.90   Then the mayor and the governor got into a fight, and it stopped.
+  545 s  6.0  heard 1.00  3.97 words/s  pitch [105, 181, 225]  = 6.63   the tunnel is still down there, which makes you wonder.
+  566 s  6.1  heard 1.00  3.97 words/s  pitch [93, 202, 238]  = 6.70   The tunnel is still down there, which makes you wonder.
+  584 s  6.2  heard 1.00  4.99 words/s  pitch [110, 128, 190]  = 5.91   The tunnel is still down there, which makes you wonder.
+  603 s  6.3  heard 1.00  4.64 words/s  pitch [112, 180, 278]  = 6.37   The tunnel is still down there, which makes you wonder.
