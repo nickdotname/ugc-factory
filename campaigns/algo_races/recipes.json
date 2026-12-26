@@ -369,7 +369,11 @@
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+spiral"
+    "bounce+greedy+nearest+spiral",
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "plow": {
@@ -5342,6 +5346,52 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_mower_520308.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "mower",
+   "seed": 520308,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "t0": 42.02,
+    "land": 13.03,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 573,
+    "at_the_line": {
+     "spiral": 0.658,
+     "rows": 1.0,
+     "nearest": 0.992,
+     "greedy": 0.999
+    },
+    "missed": 1,
+    "trial": true
+   },
+   "knobs": {
+    "room": "orchard",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
@@ -5806,7 +5856,10 @@
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "bounce+nearest+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "plow": {
