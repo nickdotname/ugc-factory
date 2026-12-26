@@ -9634,6 +9634,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_burst_705939.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "burst",
+   "seed": 705939,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 143.36314553093965,
+    "land": 8.03,
+    "balls": 8192,
+    "first": 64,
+    "load": 288871.3,
+    "lift": -0.8,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "gumballs",
+    "palette": "lagoon",
+    "run": "pillars",
+    "count": "8192",
+    "side": "-1",
+    "line": "twice as many, every time.\nwhen does the glass break?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_29.mp4"
   }
  ],
  "odds": {
