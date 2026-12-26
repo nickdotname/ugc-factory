@@ -133,6 +133,28 @@ def sea(P, M):
     n = int(.4 * SR); y[-n:] *= np.linspace(1, 0, n)[:, None]; C = [(a, b_, s, 'sign') for a, b_, s in say(w)]; return y, C, 'Subway Maintenance'
 
 
+def sea2(P, M):
+    """The second cut, closer to what minutemapnyc does (nyc.py): the question from the first picture, a big number, and a map in it.
+    Dylan: "the subway one had more references. This whole account is good nyc inspo"."""
+    import nyc
+    c = [x['t0'] for x in P['shots']]; d = json.load(open(os.path.join(HERE, 'voicemap', 'read.json')))[0]; v = load(os.path.join(HERE, 'voicemap', d['wav']), 0, 20); k = np.nonzero(np.abs(v).max(1) > 1e-3)[0]; v = v[:k[-1] + 2000]; at = c[5]; m = round((len(v) / SR + .55) * M.FPS) / M.FPS
+    Q = dict(P, dur=P['dur'] + m, lyric=P['lyric'] + m, st=P['st'][:5] + [P['st'][5] + m], shots=[dict(x, t0=x['t0'] + m * (i >= 5), t1=x['t1'] + m * (i >= 5)) for i, x in enumerate(P['shots'])]); y, _, title = sea(Q, M); y *= .94; put(y, v / np.abs(v).max(), at + .15, .76)
+    _, w = read(0, 6, Q['st']); R = []                                                              # every word: (from, to, the row it is in, its place)
+    for t, L, hw in w + [(at + .15, ' '.join(d['lines']).split(), d['heard'])]:
+        i = 0
+        for a, b, s in say([(t, L, hw)]):
+            r = s.split(); T = [t + hw[min(len(hw) - 1, int(round((i + j) * (len(hw) - 1) / max(1, len(L) - 1))))][1] for j in range(len(r))] + [b]; i += len(r); R += [(T[j], T[j + 1], tuple(r), j) for j in range(len(r))]
+    stops = [x['t0'] / Q['dur'] for x in Q['shots'][1:]] + [at / Q['dur']]; n3 = next(a for a, b, r, j in R if r[j].lower() == 'more') if any(r[j].lower() == 'more' for _, _, r, j in R) else c[2] + 4.2; A = (('WHAT IF FISH', 118, nyc.WHT), ('TOOK THE SUBWAY?', 150, nyc.YEL)); B = (('REALLY.', 150, nyc.YEL),)
+    big = [(-1, c[1] + .02, A), (c[1] + .02, c[2], B), (n3, c[3], (('2,500+ CARS.', 150, nyc.YEL), ('ON PURPOSE.', 104, nyc.WHT))), (at + m * .62, at + m, (('6 STATES.', 150, nyc.YEL), ('ONE LINE.', 104, nyc.WHT))), (Q['st'][5] + .3, Q['lyric'] - .1, (('NEVER DELAYED.', 130, nyc.YEL),))]
+    def over(im, t):
+        nyc.line(im, min(1, t / Q['dur']), stops)
+        for a, b, rows in big:
+            if a <= t < b: nyc.lay(im, nyc.big(rows), 385, 1 if a < 0 else .55 + .45 * nyc.back((t - a) / .22))
+        for a, b, r, j in R:
+            if a <= t < b and t < Q['lyric']: nyc.lay(im, nyc.spoken(r, j), 1470); break
+    k0 = int(round(at * M.FPS)); return y, [], title, over, (k0, int(round(m * M.FPS)), lambda u: nyc.chart(u))
+
+
 def ear(P, M):
     D = P['dur']; v, w = read(6, 8, P['st']); t = np.arange(int(D * SR)) / SR; y = song('silver-and-gold', P['song0'], D, True); g = np.interp(t, [a for a, _ in P['level']], [b for _, b in P['level']])[:, None]; y = (y * g).astype(np.float32)
     for a, x in v: put(y, x / np.abs(x).max(), a, .80)
@@ -198,7 +220,7 @@ def _one(x): return LENS(np.frombuffer(x[1], np.uint8).reshape(x[2]), x[0], x[0]
 
 def main():
     global LENS, FPS
-    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name); FPS = M.FPS; y, C, title = globals()[name](P, M); Lens.glow = GLOW.get(name, .8); LENS = Pixels(title) if hasattr(M, 'PIX') else Lens(C, title, getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
+    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name.rstrip('2')); FPS = M.FPS; y, C, title, *more = globals()[name](P, M); over = more[0] if more else None; put_in = more[1] if more else None; name = name.rstrip('2'); Lens.glow = GLOW.get(name, .8); LENS = Pixels(title) if hasattr(M, 'PIX') else Lens(C, title, over or getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
     o = wave.open(tmp, 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y, -1, 1) * 32000).astype('<i2').tobytes()); o.close()
     ps = sorted(glob.glob(os.path.join(parts, name + '_p*.mp4')), key=lambda p: int(re.search(r'_p(\d+)\.', p)[1])); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', ps[0]]).decode().strip().split(','))
     fix = {}                                                                                      # pictures drawn again (NAME_f105-134.mp4) take the place of the first ones; the shorter span is the later one
@@ -211,7 +233,8 @@ def main():
             while True:
                 b = q.stdout.read(w * h * 3)
                 if len(b) < w * h * 3: break
-                yield i, fix.get(i, b), (h, w, 3); i += 1
+                if put_in and i == put_in[0]: yield from ((i + j, put_in[2](j / put_in[1]).tobytes(), (H, W, 3)) for j in range(put_in[1]))
+                yield i + (put_in[1] if put_in and i >= put_in[0] else 0), fix.get(i, b), (h, w, 3); i += 1
     e = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % (W, H), '-r', str(FPS), '-i', '-', '-i', tmp, '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-maxrate', '12M', '-bufsize', '24M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '224k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
     with Pool(os.cpu_count()) as pool:
         for b in pool.imap(_one, frames(), 2): e.stdin.write(b)
