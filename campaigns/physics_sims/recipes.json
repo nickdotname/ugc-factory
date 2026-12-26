@@ -9979,6 +9979,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_burst_407300.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "burst",
+   "seed": 407300,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 83.7979,
+    "land": 8.0,
+    "balls": 8192,
+    "first": 64,
+    "load": 259884.4,
+    "lift": -6.8,
+    "trial": true
+   },
+   "knobs": {
+    "balls": "baubles",
+    "palette": "candy",
+    "run": "towers",
+    "count": "8192",
+    "side": "1",
+    "line": "same glass. double the balls.\nwatch the front",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_31.mp4"
   }
  ],
  "odds": {
