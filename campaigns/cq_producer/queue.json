@@ -40,9 +40,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-c782d772-e55b-4019-b472-fac9e665c8aa",
           "last_error": null,
           "scheduled_for": "2026-12-26T16:10:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the same 20 seconds of Suspended, with everything but one part taken away\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
