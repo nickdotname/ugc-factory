@@ -3456,6 +3456,111 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_brick_337810.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "brick",
+   "seed": 337810,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.77
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "zigzag",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s06_brick_871777.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "brick",
+   "seed": 871777,
+   "window": [
+    108.16,
+    159.25
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 35,
+    "seconds": 15.53
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "persistent",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.1,
+    "drums": 0.46,
+    "bass": 0.38,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_brick_358437.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "brick",
+   "seed": 358437,
+   "window": [
+    42.02,
+    65.37
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.9
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "scatter",
+    "credit": "both",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.4,
+    "bass": 0.83,
+    "other": 0.64
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
