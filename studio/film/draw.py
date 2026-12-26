@@ -110,7 +110,7 @@ def main(job, out):
         s.save(os.path.join(out, name + '.jpg'), quality=90)
     elif files:
         lst = os.path.join(out, 'l.txt'); open(lst, 'w').write(''.join("file '%s'\nduration %.6f\n" % (os.path.abspath(p), 1 / fps) for p in files))
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', str(fps), '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(fps), '-frames:v', str(len(files)), '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', os.path.join(out, '%s_%s.mp4' % (name, 'f%d-%d' % tuple(J['span']) if 'span' in J else 'p' + J['part'].split('/')[0]))], check=True); os.remove(lst)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', str(fps), '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(fps), '-frames:v', str(len(files)), '-c:v', 'libx264', '-crf', '2' if pix else '13', '-preset', 'slow', '-pix_fmt', 'yuv444p' if pix else 'yuv420p', os.path.join(out, '%s_%s.mp4' % (name, 'f%d-%d' % tuple(J['span']) if 'span' in J else 'p' + J['part'].split('/')[0]))], check=True); os.remove(lst)
     for p in files: os.remove(p)
     open(os.path.join(out, name + '_%s.txt' % ('f%d' % J['span'][0] if 'span' in J else J.get('part', 'x').split('/')[0])), 'w').write('%s: %d pictures in %.0f s (%s)\n' % (name, len(files), time.time() - t00, ' '.join(took[:12])))
 

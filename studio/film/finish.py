@@ -91,6 +91,22 @@ def park(P, M):
     return y, [(a, b, s, 'toy') for a, b, s in T], 'Prologue: Before'
 
 
+def village(P, M):
+    """The song moves in piece by piece, the way the village does: the keys, then the frog (bass), then the rocks (drums), then every house its word. The last word is left out, and everything waits for it."""
+    D = P['dur']; T0 = M.J['song0']; w = [x[1] for x in M.J['words']]; gold = w[-1]; back = 16.6; p = os.path.join(STUDIO, 'songs', 'silver-and-gold', 'stems'); S = {k: load(os.path.join(p, k + '.ogg'), T0, D) for k in ('Drums', 'Bass', 'Other', 'Vocals')}; t = np.arange(int(D * SR)) / SR; on = lambda a, b=1e9, r=.05: (np.clip((t - a) / r, 0, 1) * np.clip((b - t) / r, 0, 1))[:, None]
+    V = spoken('village', [.10, 2.35, 4.50, 5.42, 14.62, 16.02]) if os.path.exists(os.path.join(HERE, 'voice', 'village.json')) else []; g = np.zeros(len(t), np.float32)
+    for a, v, L in V: g[int(max(0, a - .10) * SR):int((a + L + .10) * SR)] = 1
+    k = int(.08 * SR); g = np.convolve(g, np.ones(k) / k, 'same')[:, None]; hush = 1 - on(gold - .01, back, .04); duck = (1 - .55 * g) * hush
+    y = S['Other'] * (1.2 + 2.2 * on(-1, 2.6, .4)) * duck + S['Bass'] * on(2.20) * 1.25 * duck + S['Drums'] * on(4.40) * 2.4 * duck + S['Vocals'] * on(w[0] - .06, gold - .03) * 1.35
+    echo = S['Other'][int((gold - .5) * SR):int(gold * SR)]                      # what was sounding rings out over the empty house
+    for j in range(1, 5): put(y, lowpass(echo, 1500 / j) * np.hanning(len(echo))[:, None], gold - .12 + .27 * j, .5 * .55 ** j)
+    r = np.random.default_rng(3)
+    for a in np.arange(gold + .35, back - .2, .42):                                                 # crickets, very small, while it waits
+        for j in range(3): u = np.arange(int(.035 * SR)) / SR; put(y, (np.sin(math.tau * 4300 * u) * np.sin(math.pi * u / .035))[:, None] * np.array([[.4 + .6 * r.random(), .4 + .6 * r.random()]]), a + .05 * j, .018)
+    for a, v, _ in V: put(y, v, a, .85)
+    y *= 1.35; n = int(.35 * SR); y[-n:] *= np.linspace(1, 0, n)[:, None]; return y.astype(np.float32), [], 'Silver and Gold'
+
+
 def sea(P, M):
     D = P['dur']; v, w = read(0, 6, P['st']); y = np.zeros((int(D * SR), 2), np.float32); s0 = M.LYRIC[0] - P['lyric']; end = P['lyric']; m = song('subway-maintenance', s0, D, False); wet = lowpass(m, 420) * 1.5; dry = P['shots']; t = np.arange(len(m)) / SR; c = [x['t0'] for x in P['shots']]
     k = ((t > c[1]) & (t < c[2]) | (t > c[3])).astype(np.float32); q = 1200; k = np.convolve(np.pad(k, q, 'edge'), np.ones(q) / q, 'same')[q:-q][:, None]; bed = (m * (1 - k) + wet * k); duck = np.where(t < end - .2, .34, 0.)[:, None]; duck = np.where((t < .0)[:, None], 1, duck); y += (bed * duck).astype(np.float32); full = song('subway-maintenance', s0, D); up = np.clip((t - (end - .2)) / .15, 0, 1)[:, None]; y += (full * up).astype(np.float32)
@@ -149,13 +165,23 @@ class Lens:
         return np.asarray(im.convert('RGB'))
 
 
+class Pixels:
+    """A pixel film (its words are in the pictures already): four times as big, nothing smoothed, and the song in its letters."""
+    def __init__(self, title):
+        import pixels as X; m = X.letters(title + ' / @close__quarters'); self.b = np.zeros((480, 270), bool); X.stamp(self.b, m, 20, 396, True); self.o = np.zeros_like(self.b)
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1): self.o |= np.roll(self.b, (i, j), (0, 1))
+        self.ink = X.INK
+    def __call__(self, a, f, t): a = a.copy(); a[self.o] = self.ink; a[self.b] = (255, 252, 238); return a.repeat(4, 0).repeat(4, 1)
+
+
 LENS = None; FPS = 24
 def _one(x): return LENS(np.frombuffer(x[1], np.uint8).reshape(x[2]), x[0], x[0] / FPS).tobytes()
 
 
 def main():
     global LENS, FPS
-    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name); FPS = M.FPS; y, C, title = globals()[name](P, M); LENS = Lens(C, title, getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
+    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name); FPS = M.FPS; y, C, title = globals()[name](P, M); LENS = Pixels(title) if hasattr(M, 'PIX') else Lens(C, title, getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
     o = wave.open(tmp, 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y, -1, 1) * 32000).astype('<i2').tobytes()); o.close()
     ps = sorted(glob.glob(os.path.join(parts, name + '_p*.mp4')), key=lambda p: int(re.search(r'_p(\d+)\.', p)[1])); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', ps[0]]).decode().strip().split(','))
     fix = {}                                                                                      # pictures drawn again (NAME_f105-134.mp4) take the place of the first ones; the shorter span is the later one

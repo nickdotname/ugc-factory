@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'mathviz'))
 from pixel import G
-G = dict(G); G["’"] = G["'"]
+G = dict(G); G["’"] = G["'"]; G['@'] = '.###.#...##.####.#.##.####.....####'; G['_'] = '.' * 30 + '#####'
 PAL = '''1a2c36 1f463f 28604a 387a50 4f9a56 74b863 a6d678 d6ee9c  141430 20224e 2c3b78 3563a8 4591c4 6fc0d8 aee6e6  2a1a44 482a6a 6c428e 9864b4 c896d6  54203a 86303f bf453f e46c46 f49a54 ffcc66 fff0a4
 3a2632 5a3a38 805240 a87448 d0a062 ecce94  b84c76 e6869e ffbcc6  46466a 6a6c90 9498b4 c2c6da eceef6 fffcee'''.split()
 PAL = np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in PAL], np.float32); INK = (20, 16, 40)
