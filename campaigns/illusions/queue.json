@@ -1,188 +1,23 @@
 {
-  "generated_at": "2026-12-26T02:32:01.451606Z",
+  "generated_at": "2026-12-26T03:46:16.125421Z",
   "items": [
     {
-      "id": "1a47c192-f9fa-41f2-a9a2-9a993a762cd7",
-      "scheduled_for": "2026-12-25T22:06:40-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/1a47c192-f9fa-41f2-a9a2-9a993a762cd7.mp4",
-      "caption": "your first answer was a guess\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
-      "title": null,
-      "parts": {
-        "hook": "hook_18.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.44,
-        "anchor_y": 0.336,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "recess_rewind",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Recess (Rewind), by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9cbda650-8548-443b-979a-7531f1988a20",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T13:33:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "52125429-2fda-4bf8-8112-8572442f0678",
+      "id": "54bcaf46-b366-426a-bf64-1fe2f63485a5",
       "scheduled_for": "2026-12-26T12:20:00-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/52125429-2fda-4bf8-8112-8572442f0678.mp4",
-      "caption": "the shadow is the same picture whichever way the toy turns\noptical illusion · shadow · which way does it turn · perception\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #perception #mindtricks #shadow",
+      "rendered_at": "2026-12-26T03:46:16.125421Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/54bcaf46-b366-426a-bf64-1fe2f63485a5.mp4",
+      "caption": "your eyes ask the shadow where the ball is. the shadow is lying half the time\n🎧 Suspended – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser",
       "title": null,
       "parts": {
-        "hook": "hook_15.mp4",
+        "hook": "hook_13.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.354,
-        "anchor_y": 0.334,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Myth of Sisyphus by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-9bc546c3-0b5b-4c16-85ef-544a43781331",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T14:46:40-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "303bf3ae-3a8d-421f-a67c-31cc7cb34447",
-      "scheduled_for": "2026-12-26T13:33:20-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/303bf3ae-3a8d-421f-a67c-31cc7cb34447.mp4",
-      "caption": "move your head a little and both shapes fall apart\n[mirror trick] [impossible object] [visual illusion] [maths]\n🎧 Notta Problem – @close__quarters #opticalillusion #illusion #perception #mindtricks #mirror",
-      "title": null,
-      "parts": {
-        "hook": "hook_25.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.383,
-        "anchor_y": 0.47,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "notta_problem",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Notta Problem — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-16ca6c6f-c2f5-4cfd-8041-ddaa2568a0a9",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T17:13:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "0fa56036-9708-4582-af5c-c05e3b17b3ee",
-      "scheduled_for": "2026-12-26T14:46:40-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/0fa56036-9708-4582-af5c-c05e3b17b3ee.mp4",
-      "caption": "for the middle part you were turning too\noptical illusion · motion silencing · perception · rotation illusion\n🎧 Suspended – @close__quarters #opticalillusion #illusion #perception #neuroscience #mindtricks",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.297,
-        "anchor_y": 0.64,
+        "anchor_x": 0.623,
+        "anchor_y": 0.307,
         "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -199,46 +34,34 @@
       "lineup_id": null,
       "variants": {},
       "first_comment": "the sound is Suspended, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 7000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-65b00b84-182f-4c0a-a900-cb365afe6a31",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T16:00:00-05:00"
-        }
-      ],
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "6e57c1dd-0723-4d9a-98a9-a2f3234aaf81",
-      "scheduled_for": "2026-12-26T16:00:00-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/6e57c1dd-0723-4d9a-98a9-a2f3234aaf81.mp4",
-      "caption": "the blades never change direction. your reading of them does\n[optical illusion] [windmill illusion] [silhouette illusion] [perception]\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #illusion #perception #windturbine #mindtricks",
+      "id": "de459ba6-ad52-4b9e-8c87-67633c404e7e",
+      "scheduled_for": "2026-12-26T13:33:20-05:00",
+      "rendered_at": "2026-12-26T03:46:16.125421Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/de459ba6-ad52-4b9e-8c87-67633c404e7e.mp4",
+      "caption": "the loop starts again before most people see it\n🎧 Recess (Rewind) – @close__quarters #opticalillusion #puzzle #brainteaser #spottheodd #creativecoding",
       "title": null,
       "parts": {
-        "hook": "hook_21.mp4",
+        "hook": "hook_20.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.409,
-        "anchor_y": 0.53,
-        "rotate_deg": -0.0,
+        "anchor_x": 0.548,
+        "anchor_y": 0.675,
+        "rotate_deg": 0.0,
         "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -255,23 +78,103 @@
       "variants": {},
       "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
-        "kw": "brackets"
+        "kw": "none"
       },
-      "cover_at_ms": 8500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-ac35e559-7110-454d-9bdc-73d6792b18df",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T18:26:40-05:00"
-        }
-      ],
+      "cover_at_ms": 4500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "73ced91c-ab98-40b4-ac69-d62c78b331e3",
+      "scheduled_for": "2026-12-26T14:46:40-05:00",
+      "rendered_at": "2026-12-26T03:46:16.125421Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/73ced91c-ab98-40b4-ac69-d62c78b331e3.mp4",
+      "caption": "one hint and it walks away. another and it comes back\n🎧 Won't Be the Same Again – @close__quarters #opticalillusion #illusion #biologicalmotion #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_26.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.415,
+        "anchor_y": 0.517,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Won't Be the Same Again — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1ac93805-bad0-4345-9207-e314b31caaae",
+      "scheduled_for": "2026-12-26T16:00:00-05:00",
+      "rendered_at": "2026-12-26T03:46:16.125421Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/1ac93805-bad0-4345-9207-e314b31caaae.mp4",
+      "caption": "it's flat. you know it's flat\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
+      "title": null,
+      "parts": {
+        "hook": "hook_12.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.348,
+        "anchor_y": 0.593,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "myth_of_sisyphus",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 4000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -330,132 +233,24 @@
       "last_error": null
     },
     {
-      "id": "ab0a30ad-118c-4de3-89ed-851a14e893f7",
+      "id": "05b18d3c-f35b-4d08-96ed-16d008d8d85b",
       "scheduled_for": "2026-12-26T18:26:40-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/ab0a30ad-118c-4de3-89ed-851a14e893f7.mp4",
-      "caption": "one path. two shadows. two completely different journeys\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #depthperception #creativecoding #brainteaser",
+      "rendered_at": "2026-12-26T03:46:16.125421Z",
+      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/05b18d3c-f35b-4d08-96ed-16d008d8d85b.mp4",
+      "caption": "if you look away it might be the other one when you come back\n[spinning illusion] [bistable illusion] [ambiguous rotation] [optical illusion]\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #illusion #mindtrick #perception #brainteaser",
       "title": null,
       "parts": {
-        "hook": "hook_13.mp4",
+        "hook": "hook_26.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.601,
-        "anchor_y": 0.436,
+        "anchor_x": 0.377,
+        "anchor_y": 0.417,
         "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-29445ffd-90a7-43c6-b35d-e50796509af9",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T19:40:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "32b3ada0-3f57-46dd-aec3-7167e925b11f",
-      "scheduled_for": "2026-12-26T19:40:00-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/32b3ada0-3f57-46dd-aec3-7167e925b11f.mp4",
-      "caption": "the ball and the face are one piece. they never turn different ways\nhollow face illusion · mask illusion · optical illusion · perception\n🎧 Myth of Sisyphus – @close__quarters #opticalillusion #illusion #hollowface #perception #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_14.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.464,
-        "anchor_y": 0.301,
-        "rotate_deg": 0.0,
         "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "song: Myth of Sisyphus by @close__quarters, off the album EDUCATION",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 10000,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-47ffe561-3a46-43e9-add0-1976bb85efe0",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T20:53:20-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "3433f11c-5ceb-4ad1-a84a-4440b5e67f46",
-      "scheduled_for": "2026-12-26T20:53:20-05:00",
-      "rendered_at": "2026-12-26T02:32:01.451606Z",
-      "video_url": "https://factory.nickbenak.com/v/render-illusions-2026-12-26/3433f11c-5ceb-4ad1-a84a-4440b5e67f46.mp4",
-      "caption": "it is in there. it never stops turning\n[find the difference] [optical puzzle] [perception] [brain teaser]\n🎧 Evil Close Quarters – @close__quarters #opticalillusion #puzzle #brainteaser #spottheodd #creativecoding",
-      "title": null,
-      "parts": {
-        "hook": "hook_27.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.525,
-        "anchor_y": 0.609,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
         "grain": 0.0,
@@ -469,25 +264,15 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "first_comment": "song: Evil Close Quarters by @close__quarters, off the album EDUCATION",
       "caption_knobs": {
         "kw": "brackets"
       },
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "illusions_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-db703326-da02-4240-8c47-d64fc8e69e58",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T22:06:40-05:00"
-        }
-      ],
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
