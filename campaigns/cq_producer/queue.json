@@ -150,9 +150,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-e27a4a11-60ca-4e6b-8333-a1252212355a",
           "last_error": null,
           "scheduled_for": "2026-12-27T16:10:00-05:00"
         }
@@ -161,7 +161,7 @@
         "instagram": "you never get to hear a song this way: Myth of Sisyphus, one instrument at a time\nMyth of Sisyphus – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
