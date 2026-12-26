@@ -8083,6 +8083,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s07_under_713929.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "under",
+   "seed": 713929,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "place": "andes",
+    "quakes": 6149,
+    "deepest": 627,
+    "t0": 150.005,
+    "t1": 167.471
+   },
+   "knobs": {
+    "place": "andes",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_21.mp4"
   }
  ],
  "odds": {
