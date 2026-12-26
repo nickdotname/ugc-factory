@@ -36,12 +36,22 @@
       "first_comment": "this is Notta Problem, from the album EDUCATION by @close__quarters",
       "caption_knobs": {},
       "cover_at_ms": 4000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-29T17:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "band practice, more or less\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -81,7 +91,17 @@
       "first_comment": "🎧 Prologue: Before by @close__quarters, off EDUCATION",
       "caption_knobs": {},
       "cover_at_ms": 11000,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "pending",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": null
+        }
+      ],
       "captions": {
         "instagram": "only move when your side is lit. the sound decides who goes\nPrologue: Before – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
