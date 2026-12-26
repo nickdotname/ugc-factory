@@ -3549,13 +3549,88 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_notes_him_278820.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "notes_him",
+   "seed": 278820,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "great guy",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "m274",
+    "kind": "self",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_notes_him_644485.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "notes_him",
+   "seed": 644485,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "caption": "its different",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "m243",
+    "kind": "friend",
+    "look": "sunup",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "offers": {
   "notes_him": {
    "line": [
     "m241",
-    "m242",
     "m243",
     "m244",
     "m245",
@@ -3583,7 +3658,6 @@
     "m272",
     "m273",
     "m274",
-    "m275",
     "m276",
     "m277",
     "m278",
