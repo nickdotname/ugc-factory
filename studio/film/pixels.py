@@ -99,4 +99,4 @@ def words(a, rows, y=52, k=2):
 
 def picture(rgb, z, px, tags=(), rows=(), snow=0, t=0, dry=()):
     """rgb and distance of one drawn frame -> its pixels. tags: (x, y, text, look, size)."""
-    a = flatten(line(np.asarray(rgb, np.float32), z, px)); snow and cover(a, snow, t, dry); [comment(a, q[0], q[1], q[2], q[4]) if q[3] in ('comment', 'was') else tag(a, *q) for q in tags]; words(a, rows); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    a = flatten(line(np.asarray(rgb, np.float32), z, px)); snow and cover(a, snow, t, dry); [comment(a, q[0], q[1], q[2], q[4]) if q[3] in ('comment', 'was') else tag(a, *q) for q in tags if q[3] != 'was' or 26 < q[0] < a.shape[1] - 26]; words(a, rows); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))

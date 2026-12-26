@@ -193,7 +193,7 @@ def town(W, S, o):
         for i in range(now + 1):
             if not wide and t < 18.4: out.append(((*spot(i)[:2], W.tall[i] + (.75 if i == now and t < HOLE + .2 else .30)), ASKED[i], 'comment' if i == now and t < HOLE + .2 else 'was'))
         if HOLE - .05 <= t < 18.5: out.append(((*spot(13)[:2], 1.35), '...', 'comment'))
-        for a, z, x, y, q in ((FLOCK_IN, DRAGON_IN, -2.6, 2.0, 'some sheep'), (DRAGON_IN, SNOW_IN, 3.1, 2.1, 'a dragon'), (SNOW_IN, 99, .3, -3.5, 'make it snow')):
+        for a, z, x, y, q in ((FLOCK_IN, DRAGON_IN, -2.6, 2.0, 'some sheep'), (DRAGON_IN, SNOW_IN, 3.1, 2.1, 'a dragon'), (SNOW_IN, 99, 0, 5.8, 'make it snow')):
             if t >= a - .25: out.append(((x, y, .4), q, 'comment' if t < z - .25 else 'was'))
         return out
     S.tags = tags; S.dry = [((POND[0], POND[1] + .5, 0), 1.75), ((*spot(5)[:2], .9), .75)]                       # green ones that the snow leaves alone
