@@ -97,16 +97,16 @@
         {
           "account": "races_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8d7be0c7-49ba-460c-8d26-5c93f8dd69bc",
           "last_error": null,
           "scheduled_for": "2026-12-28T21:14:00-05:00"
         }
       ],
       "captions": {},
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
