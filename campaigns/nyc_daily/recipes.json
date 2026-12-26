@@ -3986,6 +3986,103 @@
    },
    "lyrics_proven": false,
    "clip": "hook_02.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s02_slice_204416.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "slice",
+   "seed": 204416,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "stickball",
+     "couch",
+     "rats",
+     "cab",
+     "hydrant",
+     "tank",
+     "laundry",
+     "dutch",
+     "inflatable"
+    ],
+    "block": "east-village",
+    "t0": 29.278,
+    "t1": 47.355
+   },
+   "knobs": {
+    "block": "east-village",
+    "time": "snow",
+    "item": "pretzel",
+    "first": "stickball",
+    "hook": "again",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_slice_68352.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "slice",
+   "seed": 68352,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "couch",
+     "hydrant",
+     "rats",
+     "cab",
+     "train",
+     "tank",
+     "laundry",
+     "inflatable",
+     "dutch"
+    ],
+    "block": "astoria",
+    "t0": 128.12,
+    "t1": 147.937,
+    "trial": true
+   },
+   "knobs": {
+    "block": "astoria",
+    "time": "snow",
+    "item": "bagel",
+    "first": "couch",
+    "hook": "phone",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
