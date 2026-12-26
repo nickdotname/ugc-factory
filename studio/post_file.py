@@ -27,7 +27,7 @@ text = a.caption.replace('\\n', '\n').replace('{name}', title)
 def logged(pid):
     if not a.log: return
     p = os.path.join(REPO, a.log); L = [x for x in (json.load(open(p)) if os.path.exists(p) else []) if x['id'] != a.replace.strip()]
-    L.append(dict(id=pid, account=name, due=at.isoformat(), video='%s/%s/%s' % (base, tag, nm), caption=text))
+    L.append(dict(id=pid, account=name, campaign=a.campaign, song=title, due=at.isoformat(), video='%s/%s/%s' % (base, tag, nm), caption=text))
     json.dump(L, open(p, 'w'), indent=1, ensure_ascii=False)
 
 

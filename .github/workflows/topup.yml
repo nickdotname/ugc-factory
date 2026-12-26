@@ -14,6 +14,10 @@ on:
         description: plan the pushes without contacting Buffer
         type: boolean
         default: true
+      days:
+        description: how many days after today to fill on the Instagram accounts (1 = tomorrow, as every scheduled run; at most 4)
+        required: false
+        default: "1"
   # No cron: publish.yml's clock dispatches this at 4am, 10am and 4pm New York. A cron here as well ran two top-ups
   # at once (2026-11-26 08:56 and 09:01 UTC), and both booked the same videos.
 
@@ -140,9 +144,10 @@ jobs:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          TOPUP_DAYS: ${{ inputs.days }}
         run: |
           git config user.name  "ugc-factory"
           git config user.email "ugc-factory@users.noreply.github.com"
           python -m src.cli topup \
-            --campaign "${{ matrix.campaign }}" \
+            --campaign "${{ matrix.campaign }}" --days "${TOPUP_DAYS:-1}" \
             ${{ inputs.dry_run == true && '--dry-run' || '' }}

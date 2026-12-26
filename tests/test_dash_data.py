@@ -271,3 +271,29 @@ def test_the_newest_read_wins_when_two_campaigns_cache_one_post(dash) -> None:
     assert row["mt"] == "2026-12-23T18:00:00Z"
     assert row["m"]["views"] == 500.0 and row["m"]["reach"] == 400.0
     assert row["m"]["skip"] == 40.0          # a figure only the older copy has still shows
+
+
+def test_the_daily_show_is_on_the_dashboard_before_and_after_it_goes_out(dash) -> None:
+    """Dylan, 2026-12-25: "I don't see the new loose change post on for today on the dashboard". An episode goes to Buffer
+    by hand, so only its log knows it; days 1 to 3 had numbers but no song, and were dropped as the old account's posts."""
+    mod, root = dash
+    show = root / "studio" / "show"
+    show.mkdir(parents=True)
+    said = "Day 4.\n\n\U0001f3a7 Hair of the Dog by @close__quarters, off EDUCATION #claymation"
+    (show / "posts.json").write_text(json.dumps([
+        dict(id="buf-3", account="nickdotname_ig", due="2026-12-25T01:00:00+00:00", video="https://e.test/3.mp4", caption=said),
+        dict(id="buf-4", account="nickdotname_ig", due="2099-01-01T01:00:00+00:00", video="https://e.test/4.mp4", caption=said),
+        dict(id="buf-5", account="nickdotname_ig", campaign="nick_studio", song="Talk", due="2099-01-02T01:00:00+00:00",
+             video="https://e.test/5.mp4", caption="no song named"),
+    ]))
+    (root / "campaigns" / "nyc_daily" / "posts.json").write_text(json.dumps({"posts": {
+        "buf-3": dict(account="nickdotname_ig", sent_at="2026-12-25T01:01:46Z", fetched_at="2026-12-25T07:00:00Z",
+                      metrics=[dict(type="views", value=171)]),
+        "old": dict(account="nickdotname_ig", sent_at="2026-10-01T01:00:00Z", metrics=[]),       # before it was our page
+    }}))
+    rows = {r["id"]: r for r in build(mod, root)["posts"]}
+    assert set(rows) == {"buf-3", "buf-4", "buf-5"}
+    assert rows["buf-3"]["status"] == "published" and rows["buf-3"]["m"]["views"] == 171
+    assert rows["buf-3"]["posted"].startswith("2026-12-25T01:01:46") and rows["buf-3"]["song"] == "Hair of the Dog"
+    assert rows["buf-4"]["status"] == "scheduled" and rows["buf-4"]["posted"] is None
+    assert rows["buf-4"]["campaign"] == "nick_studio" and rows["buf-5"]["song"] == "Talk"
