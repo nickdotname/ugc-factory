@@ -5879,6 +5879,183 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s01_tinycode_198466.mp4",
+   "song": "full-ride",
+   "section": "s01",
+   "style": "tinycode",
+   "seed": 198466,
+   "window": [
+    7.58,
+    29.27
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "seeds",
+    "palette": "ice",
+    "glow": "1.5",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.67,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_tinycode_361599.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "tinycode",
+   "seed": 361599,
+   "window": [
+    40.83,
+    47.85
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "metaballs",
+    "palette": "acid",
+    "glow": "0.6",
+    "trail": "0.55",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.8,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s04_tinycode_891616.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s04",
+   "style": "tinycode",
+   "seed": 891616,
+   "window": [
+    116.89,
+    125.46
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "sort",
+    "palette": "ice",
+    "glow": "1.0",
+    "trail": "0.0",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.8,
+    "bass": 0.53,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_tinycode_481499.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "tinycode",
+   "seed": 481499,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "program": "voronoi",
+    "palette": "acid",
+    "glow": "0.6",
+    "trail": "0.8",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s05_tinycode_541657.mp4",
+   "song": "notta-problem",
+   "section": "s05",
+   "style": "tinycode",
+   "seed": 541657,
+   "window": [
+    110.27,
+    121.73
+   ],
+   "plan": null,
+   "knobs": {
+    "program": "road",
+    "layout": "editor",
+    "opener": "live",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.66,
+    "bass": 0.77,
+    "other": 0.38
+   },
+   "lyrics_proven": true,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
