@@ -9052,6 +9052,47 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s05_spinodd_946817.mp4",
+   "song": "recess-rewind",
+   "section": "s05",
+   "style": "spinodd",
+   "seed": 946817,
+   "window": [
+    70.16,
+    87.33
+   ],
+   "plan": {
+    "t0": 70.162,
+    "t1": 78.162,
+    "turns": 3,
+    "toys": 128,
+    "line": "They all turn the same way.\nOne does not.",
+    "answer": [
+     874,
+     1314
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "boat",
+    "water": "day",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "teal mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.58,
+    "bass": 0.7,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
