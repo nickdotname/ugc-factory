@@ -70,6 +70,21 @@ def spoken(name, st):
     return out
 
 
+def tight(v, gap=.13):
+    """The same line with its pauses cut to `gap` seconds, so that it fits between two beats."""
+    h = SR // 100; n = len(v) // h; q = np.sqrt((v[:n * h] ** 2).mean(1).reshape(n, h).mean(1)); low = q < q.max() * .05; keep = np.ones(n, bool); r = 0
+    for i in range(n): r = r + 1 if low[i] else 0; keep[i] = r <= gap * 100
+    out = []; i = 0
+    while i < n:
+        j = i
+        while j < n and keep[j]: j += 1
+        c = v[i * h:j * h].copy(); m = min(len(c) // 2, 220)
+        if m: c[:m] *= np.linspace(0, 1, m)[:, None]; c[-m:] *= np.linspace(1, 0, m)[:, None]
+        out.append(c); i = j
+        while i < n and not keep[i]: i += 1
+    y = np.vstack(out); return y[:np.flatnonzero(np.abs(y).max(1) > .04 * np.abs(y).max())[-1] + SR // 50]
+
+
 def under(slug, a, D, V, low=.27):
     """The song below a voice: the singing steps out while it talks, the band ducks."""
     g = np.zeros(int(D * SR), np.float32)
@@ -94,7 +109,7 @@ def park(P, M):
 def village(P, M):
     """The song moves in piece by piece, the way the village does: far away at first, then the ducks (the soft pads), the frog (bass), the rocks (drums), then everyone a word. The last word is left out, and everything waits for it."""
     D = P['dur']; T0 = M.J['song0']; w = [x[1] for x in M.J['words']]; gold = w[-1]; back = 18.8; q = M.IN; p = os.path.join(STUDIO, 'songs', 'silver-and-gold', 'stems'); S = {k: load(os.path.join(p, k + '.ogg'), T0, D) for k in ('Drums', 'Bass', 'Other', 'Vocals')}; t = np.arange(int(D * SR)) / SR; on = lambda a, b=1e9, r=.05: (np.clip((t - a) / r, 0, 1) * np.clip((b - t) / r, 0, 1))[:, None]
-    V = spoken('village', [.08, q + .10, 2 * q + .12, 3 * q + .06, 3 * q + 1.10, 16.86, 18.26]) if os.path.exists(os.path.join(HERE, 'voice', 'village.json')) else []; g = np.zeros(len(t), np.float32)
+    V = spoken('village', [.06, q + .14, 2 * q + .10, 3 * q - .20, 3 * q + 1.08, 16.86, 18.26]) if os.path.exists(os.path.join(HERE, 'voice', 'village.json')) else []; V = [(a, tight(v[int(.25 * SR):] if k == 4 else v, .07 if k == 3 else .13)) for k, (a, v, _) in enumerate(V)]; V = [(a, v, len(v) / SR) for a, v in V]; g = np.zeros(len(t), np.float32)          # "everyone gets one word" has to be over when the first one sings
     for a, v, L in V: g[int(max(0, a - .10) * SR):int((a + L + .10) * SR)] = 1
     k = int(.08 * SR); g = np.convolve(g, np.ones(k) / k, 'same')[:, None]; hush = 1 - on(gold - .01, back, .04); duck = (1 - .55 * g) * hush
     y = lowpass(sum(S.values()), 300) * on(-1, q + .05, .3) * 1.1 * (1 - .4 * g) + S['Other'] * on(q - .02) * (1.2 + 2.6 * on(-1, 2 * q + .2, .4)) * duck + S['Bass'] * on(2 * q) * 1.25 * duck + S['Drums'] * on(3 * q) * 2.4 * duck + S['Vocals'] * on(w[0] - .06, gold - .03) * 1.35
