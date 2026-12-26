@@ -18,4 +18,6 @@ EAR = ["How does your phone know what song this is?", "It doesn't know the words
        "In 2002, in Britain, you had to call it. You dialed two, five, eight, zero, held your phone up to the speaker, and thirty seconds later, it hung up and texted you the name.",
        "So, what's this one?"]
 READ = dict(subway=SUBWAY, ear=EAR)
-if __name__ == '__main__': json.dump([[p] for k in ('subway', 'ear') for p in READ[k]], open(sys.argv[1], 'w'))
+# the subway film's second cut has a map in it (2,580 cars off New Jersey, Delaware, Maryland, Virginia, South Carolina and Georgia: atlasobscura.com, "Sea Trains")
+MAP = ["Put them on a map, and you get one line. New Jersey, all the way to Georgia."]
+if __name__ == '__main__': json.dump([[p] for p in MAP] if 'map' in sys.argv[2:] else [[p] for k in ('subway', 'ear') for p in READ[k]], open(sys.argv[1], 'w'))

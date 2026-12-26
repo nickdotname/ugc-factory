@@ -33,7 +33,7 @@ jobs:
         run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q -r studio/requirements.txt
-          python studio/film/scripts.py script.json
+          python studio/film/scripts.py script.json $(python3 -c "import json; print(json.load(open('studio/film/try.json')).get('set', ''))")
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
           SCRIPT=script.json python -u studio/show/read.py chatter "$PART"
@@ -89,10 +89,10 @@ jobs:
         with: {path: "/tmp/a"}
       - run: |
           pip install -q soundfile
-          if ls /tmp/a/voice-* >/dev/null 2>&1; then mkdir -p studio/film/voice; python studio/show/gather.py /tmp/a studio/film/voice; mkdir -p studio/film/tries; cat /tmp/a/voice-*/*.txt > studio/film/tries/takes.txt; fi
+          if ls /tmp/a/voice-* >/dev/null 2>&1; then V=studio/film/voice$(python3 -c "import json; print(json.load(open('studio/film/try.json')).get('set', ''))"); mkdir -p $V; python studio/show/gather.py /tmp/a $V; mkdir -p studio/film/tries; cat /tmp/a/voice-*/*.txt > studio/film/tries/takes.txt; fi
           if [ -d /tmp/a/say ]; then mkdir -p studio/film/voice; cp /tmp/a/say/* studio/film/voice/; fi
           for d in /tmp/a/draw-*; do [ -d "$d" ] && mkdir -p studio/film/tries && cp "$d"/*.{jpg,mp4,txt} studio/film/tries/ 2>/dev/null || true; done
           git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f studio/film/voice studio/film/tries 2>/dev/null || git add -f studio/film/tries
+          git add -f studio/film/voice* studio/film/tries 2>/dev/null || git add -f studio/film/tries
           git commit -qm "film samples [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git push -q origin "HEAD:refs/heads/$REF" && exit 0; git pull -q --rebase origin "$REF"; sleep 5; done; exit 1
