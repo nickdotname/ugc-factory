@@ -4235,6 +4235,47 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_corner_763345.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "corner",
+   "seed": 763345,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "t0": 138.539,
+    "t1": 154.48499999999999,
+    "route": [
+     "corner"
+    ],
+    "stunts": [],
+    "corner": "br",
+    "land": 13.3456,
+    "what": "will it hit the corner?",
+    "trial": true
+   },
+   "knobs": {
+    "room": "basement",
+    "corner": "br",
+    "line": "will it hit the corner?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "menu": {
