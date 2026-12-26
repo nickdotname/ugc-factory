@@ -1,6 +1,6 @@
 # Page health
 
-Back to [[README]]. Written by `scripts/page_health.py` on 2026-12-25; do not edit. Why these limits: [[reviews/2026-12-23-page-health]].
+Back to [[README]]. Written by `scripts/page_health.py` on 2026-12-26; do not edit. Why these limits: [[reviews/2026-12-23-page-health]].
 
 A post **passes** at 450 views. This week = the last 7 counted days, before = the two weeks before that.
 
@@ -8,15 +8,15 @@ A post **passes** at 450 views. This week = the last 7 counted days, before = th
 |---|---|---|---|---|---|---|---|---|
 | digital.petri.dish | **growing** | 93% | 83% | 2359 | 33% | 6.7 s | 549 |  |
 | 8bit.tests | **growing** | 88% | 17% | 1391 | – | – | 245 |  |
-| tiny.code.loops | **growing** | 70% | 83% | 1051 | 57% | 5.3 s | 311 |  |
-| algorithm.races | **growing** | 60% | 52% | 1324 | – | – | 108 |  |
+| tiny.code.loops | **growing** | 70% | 83% | 1051 | 57% | 5.3 s | 320 |  |
+| algorithm.races | **growing** | 60% | 52% | 1325 | – | – | 108 |  |
 | earth.data.live | **growing** | 56% | 28% | 883 | 42% | 7.6 s | 234 |  |
 | rotation.illusions | **growing** | 56% | 74% | 1350 | 37% | 8.7 s | 294 |  |
 | ascii.terminal.dreams | **growing** | 51% | 30% | 458 | 71% | 3.7 s | 611 |  |
 | what.if.town | **improving** | 33% | 6% | 194 | – | – | 373 | was 6% |
 | psychedelic.station | **improving** | 15% | 0% | 144 | 60% | 5.0 s | 102 | was 0% |
 | physics.bounce.lab | **mixed** | 44% | 33% | 191 | 59% | 4.3 s | 651 | some formats pass, some never do |
-| eye.trick.lab | **slipping** | 32% | 64% | 195 | 45% | 7.7 s | 85 | was 64% |
+| eye.trick.lab | **slipping** | 32% | 64% | 195 | 45% | 7.7 s | 87 | was 64% |
 | fourier.reveal | **held back** | 12% | 4% | 164 | 46% | 6.6 s | 60 | people stay (46% skip, 7 s) and it still stops early: look at Account Status on the phone |
 | sonic.dancer | **held back** | 0% | – | 168 | 33% | 10.3 s | 184 | people stay (33% skip, 10 s) and it still stops early: look at Account Status on the phone |
 | nyc.daily.aesthetic | **hardly shown** | 0% | 0% | 11 | 66% | 3.9 s | 23 | less than the usual first test audience, so not about the videos alone: look at Account Status on the phone |

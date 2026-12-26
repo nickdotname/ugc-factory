@@ -9,27 +9,27 @@ has to differ there by more than luck too, also against the page's other posts o
 
 | page | style | lane | posts | median views | sent on | others | ratio | sends/1k | verdict |
 |---|---|---|---|---|---|---|---|---|---|
-| algo_races | cs (new) | normal | 5 | 237.0 | 2 of 5 | 1035.5 | 0.23x | 0.0 | **level** |
-| algo_races | downhill (new) | normal | 2 | 1457.0 | 2 of 2 | 854.0 | 1.71x | 0.0 | **running** |
-| algo_races | fight (new) | normal | 6 | 1740.5 | 5 of 6 | 854.0 | 2.04x | 0.0 | **level** |
-| algo_races | mazerun (new) | normal | 2 | 854.0 | 1 of 2 | 1035.5 | 0.82x | 0.0 | **running** |
-| algo_races | race | normal | 55 | 530.0 | 23 of 55 | 1035.5 | 0.51x | 0.0 | **losing** |
-| algo_races | race2 (new) | normal | 8 | 1606.0 | 7 of 8 | 854.0 | 1.88x | 0.0 | **winning** |
-| algo_races | sides (new) | normal | 4 | 172.5 | 0 of 4 | 1035.5 | 0.17x | 0.0 | **running** |
-| algo_races | sinksort (new) | normal | 2 | 1035.5 | 1 of 2 | 854.0 | 1.21x | 0.0 | **running** |
-| algo_races | vacuum (new) | normal | 1 | 547448.0 | 1 of 1 | 944.75 | 579.46x | 0.0 | **running** |
+| algo_races | cs (new) | normal | 5 | 237.0 | 2 of 5 | 1036.5 | 0.23x | 0.0 | **level** |
+| algo_races | downhill (new) | normal | 2 | 1459.0 | 2 of 2 | 855.5 | 1.71x | 0.0 | **running** |
+| algo_races | fight (new) | normal | 6 | 1740.5 | 5 of 6 | 855.5 | 2.03x | 0.0 | **level** |
+| algo_races | mazerun (new) | normal | 2 | 855.5 | 1 of 2 | 1036.5 | 0.83x | 0.0 | **running** |
+| algo_races | race | normal | 55 | 530.0 | 23 of 55 | 1036.5 | 0.51x | 0.0 | **losing** |
+| algo_races | race2 (new) | normal | 8 | 1606.0 | 7 of 8 | 855.5 | 1.88x | 0.0 | **winning** |
+| algo_races | sides (new) | normal | 4 | 172.5 | 0 of 4 | 1036.5 | 0.17x | 0.0 | **running** |
+| algo_races | sinksort (new) | normal | 2 | 1036.5 | 1 of 2 | 855.5 | 1.21x | 0.0 | **running** |
+| algo_races | vacuum (new) | normal | 1 | 547858.0 | 1 of 1 | 946.0 | 579.13x | 0.0 | **running** |
 | ascii_art | ascii | normal | 75 | 218.0 | 7 of 75 | 465.0 | 0.47x | 2.43 | **losing** |
-| ascii_art | ascii | trial | 10 | 218.5 | 1 of 10 | 444.25 | 0.49x | 0.52 | **level** |
-| ascii_art | cover_ascii (new) | normal | 38 | 465.0 | 13 of 38 | 218.0 | 2.13x | 5.32 | **winning** |
-| ascii_art | cover_ascii (new) | trial | 26 | 476.5 | 7 of 26 | 315.25 | 1.51x | 1.71 | **level** |
-| ascii_art | sides (new) | trial | 3 | 412.0 | 1 of 3 | 347.5 | 1.19x | 0.0 | **running** |
-| ascii_cinema | cinema | normal | 37 | 91.0 | 0 of 37 | 132.75 | 0.69x | 0.45 | **level** |
-| ascii_cinema | cover (new) | normal | 26 | 131.0 | 2 of 26 | 112.75 | 1.16x | 0.59 | **level** |
-| ascii_cinema | sides (new) | normal | 2 | 134.5 | 0 of 2 | 111.0 | 1.21x | 0.0 | **running** |
-| circle_atlas | morph (new) | normal | 6 | 157.5 | 0 of 6 | 173.0 | 0.91x | 0.0 | **level** |
-| circle_atlas | mystery (new) | normal | 1 | 134.0 | 0 of 1 | 165.25 | 0.81x | 0.0 | **running** |
-| circle_atlas | pentip (new) | normal | 1 | 1522.0 | 1 of 1 | 165.25 | 9.21x | 0.0 | **running** |
-| circle_atlas | reveal | normal | 49 | 173.0 | 4 of 49 | 157.5 | 1.10x | 0.19 | **level** |
+| ascii_art | ascii | trial | 10 | 218.5 | 1 of 10 | 453.5 | 0.48x | 0.52 | **level** |
+| ascii_art | cover_ascii (new) | normal | 38 | 465.0 | 13 of 38 | 218.0 | 2.13x | 5.31 | **winning** |
+| ascii_art | cover_ascii (new) | trial | 27 | 495.0 | 7 of 27 | 315.25 | 1.57x | 1.72 | **level** |
+| ascii_art | sides (new) | trial | 3 | 412.0 | 1 of 3 | 356.75 | 1.15x | 0.0 | **running** |
+| ascii_cinema | cinema | normal | 37 | 91.0 | 0 of 37 | 133.0 | 0.68x | 0.45 | **level** |
+| ascii_cinema | cover (new) | normal | 26 | 131.0 | 2 of 26 | 113.0 | 1.16x | 0.59 | **level** |
+| ascii_cinema | sides (new) | normal | 2 | 135.0 | 0 of 2 | 111.0 | 1.22x | 0.0 | **running** |
+| circle_atlas | morph (new) | normal | 6 | 157.5 | 0 of 6 | 523.75 | 0.30x | 0.0 | **level** |
+| circle_atlas | mystery (new) | normal | 1 | 135.0 | 0 of 1 | 173.0 | 0.78x | 0.0 | **running** |
+| circle_atlas | pentip (new) | normal | 2 | 874.5 | 1 of 2 | 165.25 | 5.29x | 0.0 | **running** |
+| circle_atlas | reveal | normal | 49 | 173.0 | 4 of 49 | 516.0 | 0.34x | 0.19 | **level** |
 | cq_band | band | trial | 37 | 104.0 | 0 of 37 | 112.0 | 0.93x | 2.91 | **level** |
 | cq_band | cover_band (new) | trial | 3 | 117.0 | 0 of 3 | 109.0 | 1.07x | 0.0 | **running** |
 | cq_band | cursor | trial | 20 | 119.0 | 0 of 20 | 109.0 | 1.09x | 0.42 | **level** |
@@ -41,41 +41,41 @@ has to differ there by more than luck too, also against the page's other posts o
 | cq_producer | mv | trial | 9 | 61.0 | 0 of 9 | 113.5 | 0.54x | 0.0 | **level** |
 | cq_producer | producer | trial | 80 | 63.5 | 0 of 80 | 113.5 | 0.56x | 0.82 | **losing** |
 | cq_producer | sides (new) | trial | 4 | 113.5 | 0 of 4 | 63.5 | 1.79x | 0.0 | **running** |
-| earth_data | drain (new) | normal | 1 | 157.0 | 0 of 1 | 202.0 | 0.78x | 0.0 | **running** |
-| earth_data | duel (new) | normal | 13 | 1298.0 | 9 of 13 | 192.0 | 6.76x | 0.2 | **winning** |
-| earth_data | duel (new) | trial | 2 | 775.0 | 1 of 2 | 1717.0 | 0.45x | 0.87 | **running** |
-| earth_data | earth | normal | 124 | 182.0 | 18 of 124 | 750.0 | 0.24x | 0.4 | **losing** |
-| earth_data | fits (new) | normal | 2 | 168.0 | 0 of 2 | 750.0 | 0.22x | 0.0 | **running** |
-| earth_data | people (new) | normal | 1 | 163.0 | 0 of 1 | 202.0 | 0.81x | 31.5 | **running** |
-| earth_data | sides (new) | normal | 5 | 202.0 | 0 of 5 | 740.0 | 0.27x | 0.0 | **level** |
-| earth_data | track (new) | normal | 12 | 1754.0 | 12 of 12 | 192.0 | 9.14x | 0.73 | **winning** |
-| earth_data | track (new) | trial | 8 | 1717.0 | 8 of 8 | 775.0 | 2.22x | 0.24 | **level** |
-| earth_data | under (new) | normal | 1 | 148.0 | 0 of 1 | 202.0 | 0.73x | 0.0 | **running** |
-| glitch_archive | bytes (new) | normal | 2 | 835.5 | 1 of 2 | 84.5 | 9.89x | 0.0 | **running** |
-| glitch_archive | glitch | normal | 50 | 91.0 | 1 of 50 | 84.5 | 1.08x | 2.17 | **level** |
-| glitch_archive | sides (new) | normal | 2 | 84.5 | 0 of 2 | 91.0 | 0.93x | 0.0 | **running** |
+| earth_data | drain (new) | normal | 1 | 159.0 | 0 of 1 | 203.0 | 0.78x | 0.0 | **running** |
+| earth_data | duel (new) | normal | 14 | 1314.5 | 10 of 14 | 192.5 | 6.83x | 0.18 | **winning** |
+| earth_data | duel (new) | trial | 2 | 775.0 | 1 of 2 | 1718.0 | 0.45x | 0.87 | **running** |
+| earth_data | earth | normal | 124 | 182.0 | 18 of 124 | 758.75 | 0.24x | 0.4 | **losing** |
+| earth_data | fits (new) | normal | 2 | 170.0 | 0 of 2 | 758.75 | 0.22x | 0.0 | **running** |
+| earth_data | people (new) | normal | 1 | 163.0 | 0 of 1 | 203.0 | 0.80x | 31.5 | **running** |
+| earth_data | sides (new) | normal | 5 | 203.0 | 0 of 5 | 748.25 | 0.27x | 0.0 | **level** |
+| earth_data | track (new) | normal | 12 | 1754.0 | 12 of 12 | 192.5 | 9.11x | 0.73 | **winning** |
+| earth_data | track (new) | trial | 8 | 1718.0 | 8 of 8 | 775.0 | 2.22x | 0.24 | **level** |
+| earth_data | under (new) | normal | 1 | 151.0 | 0 of 1 | 203.0 | 0.74x | 0.0 | **running** |
+| glitch_archive | bytes (new) | normal | 2 | 837.5 | 1 of 2 | 85.5 | 9.80x | 0.0 | **running** |
+| glitch_archive | glitch | normal | 50 | 91.0 | 1 of 50 | 85.5 | 1.06x | 2.17 | **level** |
+| glitch_archive | sides (new) | normal | 2 | 85.5 | 0 of 2 | 91.0 | 0.94x | 0.0 | **running** |
 | glitch_archive | touch (new) | normal | 2 | 71.0 | 0 of 2 | 91.0 | 0.78x | 6.25 | **running** |
 | illusions | angle (new) | normal | 3 | 255.0 | 1 of 3 | 1694.5 | 0.15x | 0.0 | **running** |
 | illusions | angle (new) | trial | 4 | 1304.5 | 3 of 4 | 830.0 | 1.57x | 0.0 | **running** |
 | illusions | depth (new) | normal | 2 | 1654.0 | 2 of 2 | 1566.5 | 1.06x | 0.0 | **running** |
-| illusions | depth (new) | trial | 4 | 830.0 | 2 of 4 | 916.5 | 0.91x | 0.22 | **running** |
-| illusions | ghost (new) | trial | 6 | 166.5 | 2 of 6 | 916.5 | 0.18x | 0.0 | **level** |
+| illusions | depth (new) | trial | 4 | 830.0 | 2 of 4 | 1304.5 | 0.64x | 0.22 | **running** |
+| illusions | ghost (new) | trial | 6 | 166.5 | 2 of 6 | 1304.5 | 0.13x | 0.0 | **level** |
 | illusions | illusion | normal | 132 | 1735.0 | 91 of 132 | 1526.0 | 1.14x | 0.22 | **level** |
-| illusions | illusion | trial | 10 | 916.5 | 5 of 10 | 830.0 | 1.10x | 0.09 | **level** |
+| illusions | illusion | trial | 11 | 1573.0 | 6 of 11 | 830.0 | 1.90x | 0.08 | **level** |
 | illusions | lift (new) | normal | 5 | 1756.0 | 4 of 5 | 1526.0 | 1.15x | 0.0 | **level** |
-| illusions | lift (new) | trial | 1 | 1750.0 | 1 of 1 | 873.25 | 2.00x | 0.0 | **running** |
+| illusions | lift (new) | trial | 1 | 1750.0 | 1 of 1 | 1067.25 | 1.64x | 0.0 | **running** |
 | illusions | sides (new) | normal | 1 | 180.0 | 0 of 1 | 1654.0 | 0.11x | 0.0 | **running** |
-| illusions | sides (new) | trial | 1 | 1365.0 | 1 of 1 | 873.25 | 1.56x | 0.0 | **running** |
+| illusions | sides (new) | trial | 1 | 1365.0 | 1 of 1 | 1067.25 | 1.28x | 0.0 | **running** |
 | illusions | still (new) | normal | 3 | 1398.0 | 3 of 3 | 1694.5 | 0.83x | 0.59 | **running** |
-| illusions | still (new) | trial | 1 | 152.0 | 0 of 1 | 873.25 | 0.17x | 0.0 | **running** |
+| illusions | still (new) | trial | 1 | 152.0 | 0 of 1 | 1067.25 | 0.14x | 0.0 | **running** |
 | lowpoly_stories | blox (new) | normal | 5 | 172.0 | 1 of 5 | 199.0 | 0.86x | 0.0 | **level** |
-| lowpoly_stories | blox (new) | trial | 3 | 1542.0 | 2 of 3 | 101.75 | 15.15x | 0.0 | **running** |
+| lowpoly_stories | blox (new) | trial | 3 | 1542.0 | 2 of 3 | 102.0 | 15.12x | 0.0 | **running** |
 | lowpoly_stories | lowpoly | normal | 48 | 199.0 | 2 of 48 | 172.0 | 1.16x | 0.0 | **level** |
 | lowpoly_stories | lowpoly | trial | 1 | 152.0 | 0 of 1 | 110.0 | 1.38x | 0.0 | **running** |
 | lowpoly_stories | onetake (new) | normal | 1 | 156.0 | 0 of 1 | 185.5 | 0.84x | 0.0 | **running** |
-| lowpoly_stories | onetake (new) | trial | 2 | 93.5 | 0 of 2 | 826.0 | 0.11x | 0.0 | **running** |
+| lowpoly_stories | onetake (new) | trial | 2 | 94.0 | 0 of 2 | 826.0 | 0.11x | 0.0 | **running** |
 | lowpoly_stories | planet (new) | normal | 1 | 139.0 | 0 of 1 | 185.5 | 0.75x | 0.0 | **running** |
-| lowpoly_stories | planet (new) | trial | 2 | 110.0 | 0 of 2 | 817.75 | 0.13x | 0.0 | **running** |
+| lowpoly_stories | planet (new) | trial | 2 | 110.0 | 0 of 2 | 818.0 | 0.13x | 0.0 | **running** |
 | museum_zoom | artplay (new) | normal | 25 | 146.0 | 0 of 25 | 88.0 | 1.66x | 0.0 | **winning** |
 | museum_zoom | detail (new) | normal | 1 | 125.0 | 0 of 1 | 133.0 | 0.94x | 0.0 | **running** |
 | museum_zoom | spot (new) | normal | 7 | 43.0 | 0 of 7 | 139.5 | 0.31x | 0.0 | **losing** |
@@ -100,10 +100,10 @@ has to differ there by more than luck too, also against the page's other posts o
 | notes_her | notes_her | normal | 64 | 132.5 | 1 of 64 | None | - | 0.0 | **running** |
 | notes_her | punch_her (new) | normal | 1 | 118.0 | 0 of 1 | 132.5 | 0.89x | 0.0 | **running** |
 | notes_her | sign_her (new) | normal | 1 | 28.0 | 0 of 1 | 132.5 | 0.21x | 0.0 | **running** |
-| notes_him | notes_him | normal | 66 | 162.0 | 0 of 66 | None | - | 0.0 | **running** |
+| notes_him | notes_him | normal | 67 | 162.0 | 0 of 67 | None | - | 0.0 | **running** |
 | notes_him | punch_him (new) | normal | 1 | 170.0 | 0 of 1 | 162.0 | 1.05x | 0.0 | **running** |
 | notes_him | sign_him (new) | normal | 1 | 144.0 | 0 of 1 | 162.0 | 0.89x | 0.0 | **running** |
-| nyc_daily | held (new) | normal | 1 | 258.0 | 0 of 1 | 16.0 | 16.12x | 5.56 | **running** |
+| nyc_daily | held (new) | normal | 1 | 264.0 | 0 of 1 | 16.0 | 16.50x | 5.46 | **running** |
 | nyc_daily | nyc | normal | 44 | 90.0 | 0 of 44 | 11.0 | 8.18x | 0.76 | **winning** |
 | nyc_daily | nycdata (new) | normal | 1 | 142.0 | 0 of 1 | 16.0 | 8.88x | 0.0 | **running** |
 | nyc_daily | nycfeel (new) | normal | 1 | 12.0 | 0 of 1 | 16.0 | 0.75x | 0.0 | **running** |
@@ -111,21 +111,21 @@ has to differ there by more than luck too, also against the page's other posts o
 | nyc_daily | postcard (new) | normal | 9 | 16.0 | 0 of 9 | 48.0 | 0.33x | 1.95 | **losing** |
 | nyc_daily | sides (new) | normal | 1 | 8.0 | 0 of 1 | 16.0 | 0.50x | 0.0 | **running** |
 | petri_dish | alife | normal | 33 | 203.0 | 3 of 33 | 1636.0 | 0.12x | 0.95 | **losing** |
-| petri_dish | ebru (new) | normal | 3 | 1331.0 | 2 of 3 | 1636.0 | 0.81x | 0.0 | **running** |
+| petri_dish | ebru (new) | normal | 3 | 1332.0 | 2 of 3 | 1636.0 | 0.81x | 0.0 | **running** |
 | petri_dish | ebru (new) | trial | 2 | 609.5 | 0 of 2 | 2195.5 | 0.28x | 0.0 | **running** |
-| petri_dish | sandart (new) | normal | 1 | 1614.0 | 1 of 1 | 1483.5 | 1.09x | 0.0 | **running** |
+| petri_dish | sandart (new) | normal | 1 | 1614.0 | 1 of 1 | 1484.0 | 1.09x | 0.0 | **running** |
 | petri_dish | sandart (new) | trial | 3 | 2505.0 | 3 of 3 | 1495.0 | 1.68x | 0.0 | **running** |
-| petri_dish | satisfy | normal | 70 | 2578.5 | 67 of 70 | 1331.0 | 1.94x | 0.02 | **winning** |
+| petri_dish | satisfy | normal | 70 | 2578.5 | 67 of 70 | 1332.0 | 1.94x | 0.02 | **winning** |
 | petri_dish | satisfy | trial | 9 | 3033.0 | 9 of 9 | 1495.0 | 2.03x | 0.02 | **winning** |
-| petri_dish | sides (new) | normal | 1 | 1123.0 | 1 of 1 | 1483.5 | 0.76x | 0.0 | **running** |
+| petri_dish | sides (new) | normal | 1 | 1123.0 | 1 of 1 | 1484.0 | 0.76x | 0.0 | **running** |
 | petri_dish | sides (new) | trial | 1 | 2261.0 | 1 of 1 | 1886.0 | 1.20x | 0.0 | **running** |
-| petri_dish | soapfilm (new) | normal | 1 | 313.0 | 0 of 1 | 1483.5 | 0.21x | 0.0 | **running** |
+| petri_dish | soapfilm (new) | normal | 1 | 315.0 | 0 of 1 | 1484.0 | 0.21x | 0.0 | **running** |
 | petri_dish | soapfilm (new) | trial | 3 | 1104.0 | 2 of 3 | 2195.5 | 0.50x | 0.0 | **running** |
-| petri_dish | turing (new) | normal | 3 | 1636.0 | 2 of 3 | 1331.0 | 1.23x | 0.0 | **running** |
+| petri_dish | turing (new) | normal | 3 | 1636.0 | 2 of 3 | 1332.0 | 1.23x | 0.0 | **running** |
 | petri_dish | turing (new) | trial | 3 | 1886.0 | 2 of 3 | 1804.5 | 1.05x | 0.0 | **running** |
 | physics_sims | dominoes (new) | normal | 1 | 133.0 | 0 of 1 | 178.5 | 0.75x | 0.0 | **running** |
 | physics_sims | fluid | normal | 65 | 165.0 | 12 of 65 | 192.0 | 0.86x | 0.9 | **level** |
-| physics_sims | fluid | trial | 4 | 1318.5 | 3 of 4 | 153.0 | 8.62x | 0.0 | **running** |
+| physics_sims | fluid | trial | 5 | 1249.0 | 3 of 5 | 153.0 | 8.16x | 0.0 | **level** |
 | physics_sims | marble (new) | normal | 2 | 164.0 | 0 of 2 | 192.0 | 0.85x | 0.0 | **running** |
 | physics_sims | marble (new) | trial | 6 | 145.5 | 0 of 6 | 224.75 | 0.65x | 0.0 | **level** |
 | physics_sims | physics | normal | 42 | 192.0 | 11 of 42 | 165.0 | 1.16x | 1.07 | **level** |
@@ -138,7 +138,7 @@ has to differ there by more than luck too, also against the page's other posts o
 | physics_sims | stopit | trial | 19 | 1193.0 | 13 of 19 | 153.0 | 7.80x | 0.1 | **winning** |
 | physics_sims | strings (new) | trial | 6 | 160.5 | 1 of 6 | 217.25 | 0.74x | 0.0 | **level** |
 | physics_sims | tubes (new) | trial | 4 | 119.5 | 0 of 4 | 224.75 | 0.53x | 0.0 | **running** |
-| pixel_tests | kickgame (new) | normal | 2 | 15005.0 | 2 of 2 | 1475.5 | 10.17x | 0.0 | **running** |
+| pixel_tests | kickgame (new) | normal | 2 | 15008.5 | 2 of 2 | 1475.5 | 10.17x | 0.0 | **running** |
 | pixel_tests | kickgame (new) | trial | 1 | 1440.0 | 1 of 1 | 1359.0 | 1.06x | 0.0 | **running** |
 | pixel_tests | oddone (new) | normal | 16 | 2352.0 | 15 of 16 | 1475.5 | 1.59x | 0.0 | **winning** |
 | pixel_tests | sides (new) | normal | 2 | 1475.5 | 2 of 2 | 2352.0 | 0.63x | 0.0 | **running** |
@@ -151,8 +151,8 @@ has to differ there by more than luck too, also against the page's other posts o
 | psy_station | mind (new) | normal | 3 | 132.0 | 1 of 3 | 177.75 | 0.74x | 2.98 | **running** |
 | psy_station | psy | normal | 71 | 51.0 | 0 of 71 | 177.75 | 0.29x | 8.42 | **level** |
 | psy_station | sides (new) | normal | 2 | 283.0 | 0 of 2 | 139.75 | 2.03x | 0.0 | **running** |
-| psy_station | spirit (new) | normal | 3 | 816.0 | 2 of 3 | 139.75 | 5.84x | 5.55 | **running** |
-| psy_station | tripintro (new) | normal | 13 | 208.0 | 3 of 13 | 139.75 | 1.49x | 10.85 | **level** |
+| psy_station | spirit (new) | normal | 3 | 817.0 | 2 of 3 | 139.75 | 5.85x | 5.55 | **running** |
+| psy_station | tripintro (new) | normal | 13 | 208.0 | 3 of 13 | 139.75 | 1.49x | 10.83 | **level** |
 | psy_station | triptake (new) | normal | 3 | 223.0 | 1 of 3 | 139.75 | 1.60x | 2.42 | **running** |
 | retro_arcade | arcade3d (new) | normal | 9 | 67.0 | 0 of 9 | 120.0 | 0.56x | 0.0 | **losing** |
 | retro_arcade | arcadetake (new) | normal | 3 | 116.0 | 0 of 3 | 120.0 | 0.97x | 2.95 | **running** |
@@ -167,13 +167,13 @@ has to differ there by more than luck too, also against the page's other posts o
 | stare_lab | stare | normal | 47 | 195.0 | 21 of 47 | 819.0 | 0.24x | 0.13 | **level** |
 | tiny_code | bauhaus (new) | trial | 7 | 980.0 | 5 of 7 | 904.5 | 1.08x | 1.41 | **level** |
 | tiny_code | sides (new) | trial | 3 | 660.0 | 1 of 3 | 1064.5 | 0.62x | 0.0 | **running** |
-| tiny_code | tinycode | normal | 96 | 1043.5 | 51 of 96 | None | - | 1.75 | **running** |
+| tiny_code | tinycode | normal | 97 | 965.0 | 51 of 97 | None | - | 1.73 | **running** |
 | tiny_code | tinycode | trial | 25 | 1149.0 | 16 of 25 | 820.0 | 1.40x | 3.38 | **level** |
 | toon_edits | math (new) | normal | 13 | 225.0 | 1 of 13 | None | - | 0.0 | **running** |
 | toon_edits | math3d (new) | normal | 1 | 239.0 | 0 of 1 | 225.0 | 1.06x | 0.0 | **running** |
 | vintage_archive | bassspot (new) | normal | 5 | 166.0 | 0 of 5 | 171.0 | 0.97x | 0.0 | **level** |
 | vintage_archive | feel (new) | normal | 8 | 171.0 | 0 of 8 | 166.0 | 1.03x | 1.06 | **level** |
-| vintage_archive | spots (new) | normal | 1 | 515.0 | 0 of 1 | 168.5 | 3.06x | 0.0 | **running** |
+| vintage_archive | spots (new) | normal | 1 | 525.0 | 0 of 1 | 168.5 | 3.12x | 0.0 | **running** |
 
 ## Knobs inside the experiments
 
@@ -183,67 +183,67 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | page | style | knob | value | lane | posts | median views | style | ratio | verdict |
 |---|---|---|---|---|---|---|---|---|---|
 | algo_races | cs | topic | bigo | normal | 2 | 1683.0 | 237.0 | 7.10x | **running** |
-| algo_races | cs | topic | bsearch | normal | 2 | 160.5 | 237.0 | 0.68x | **running** |
+| algo_races | cs | topic | bsearch | normal | 2 | 161.0 | 237.0 | 0.68x | **running** |
 | algo_races | cs | topic | memory | normal | 1 | 237.0 | 237.0 | 1.00x | **running** |
-| algo_races | downhill | first | momentum | normal | 1 | 1590.0 | 1457.0 | 1.09x | **running** |
-| algo_races | downhill | first | rmsprop | normal | 1 | 1324.0 | 1457.0 | 0.91x | **running** |
-| algo_races | fight | kw | brackets | normal | 1 | 2058.0 | 1740.5 | 1.18x | **running** |
-| algo_races | fight | kw | line | normal | 1 | 27124.0 | 1740.5 | 15.58x | **running** |
-| algo_races | fight | lineup | bfs-dfs-spiral-frontier | normal | 1 | 1665.0 | 1740.5 | 0.96x | **running** |
+| algo_races | downhill | first | momentum | normal | 1 | 1593.0 | 1459.0 | 1.09x | **running** |
+| algo_races | downhill | first | rmsprop | normal | 1 | 1325.0 | 1459.0 | 0.91x | **running** |
+| algo_races | fight | kw | brackets | normal | 1 | 2061.0 | 1740.5 | 1.18x | **running** |
+| algo_races | fight | kw | line | normal | 1 | 27156.0 | 1740.5 | 15.60x | **running** |
+| algo_races | fight | lineup | bfs-dfs-spiral-frontier | normal | 1 | 1666.0 | 1740.5 | 0.96x | **running** |
 | algo_races | fight | lineup | bfs-dfs-spiral-walk-levy | normal | 1 | 1724.0 | 1740.5 | 0.99x | **running** |
 | algo_races | fight | lineup | frontier-levy-voronoi-astar-open | normal | 1 | 205.0 | 1740.5 | 0.12x | **running** |
 | algo_races | fight | lineup | spiral-walk-astar-frontier | normal | 1 | 1757.0 | 1740.5 | 1.01x | **running** |
-| algo_races | fight | lineup | voronoi-wall-open-levy | normal | 1 | 27124.0 | 1740.5 | 15.58x | **running** |
-| algo_races | fight | lineup | wall-levy-bfs-dfs | normal | 1 | 2058.0 | 1740.5 | 1.18x | **running** |
+| algo_races | fight | lineup | voronoi-wall-open-levy | normal | 1 | 27156.0 | 1740.5 | 15.60x | **running** |
+| algo_races | fight | lineup | wall-levy-bfs-dfs | normal | 1 | 2061.0 | 1740.5 | 1.18x | **running** |
 | algo_races | fight | palette | arcade | normal | 3 | 1724.0 | 1740.5 | 0.99x | **running** |
-| algo_races | fight | palette | candy | normal | 2 | 1711.0 | 1740.5 | 0.98x | **running** |
-| algo_races | fight | palette | neon | normal | 1 | 2058.0 | 1740.5 | 1.18x | **running** |
-| algo_races | fight | shape | circle | normal | 2 | 14440.5 | 1740.5 | 8.30x | **running** |
+| algo_races | fight | palette | candy | normal | 2 | 1711.5 | 1740.5 | 0.98x | **running** |
+| algo_races | fight | palette | neon | normal | 1 | 2061.0 | 1740.5 | 1.18x | **running** |
+| algo_races | fight | shape | circle | normal | 2 | 14456.5 | 1740.5 | 8.31x | **running** |
 | algo_races | fight | shape | ring | normal | 1 | 205.0 | 1740.5 | 0.12x | **running** |
 | algo_races | fight | shape | rocks | normal | 3 | 1724.0 | 1740.5 | 0.99x | **running** |
-| algo_races | fight | start | corners | normal | 3 | 1665.0 | 1740.5 | 0.96x | **running** |
-| algo_races | fight | start | cross | normal | 2 | 14424.0 | 1740.5 | 8.29x | **running** |
+| algo_races | fight | start | corners | normal | 3 | 1666.0 | 1740.5 | 0.96x | **running** |
+| algo_races | fight | start | cross | normal | 2 | 14440.0 | 1740.5 | 8.30x | **running** |
 | algo_races | fight | start | scatter | normal | 1 | 1757.0 | 1740.5 | 1.01x | **running** |
-| algo_races | mazerun | lineup | bfs-dfs-astar-greedy | normal | 1 | 1491.0 | 854.0 | 1.75x | **running** |
-| algo_races | mazerun | lineup | bfs-dfs-wall-both | normal | 1 | 217.0 | 854.0 | 0.25x | **running** |
-| algo_races | mazerun | palette | candy | normal | 1 | 1491.0 | 854.0 | 1.75x | **running** |
-| algo_races | mazerun | palette | neon | normal | 1 | 217.0 | 854.0 | 0.25x | **running** |
-| algo_races | mazerun | size | 17 | normal | 1 | 1491.0 | 854.0 | 1.75x | **running** |
-| algo_races | mazerun | size | 21 | normal | 1 | 217.0 | 854.0 | 0.25x | **running** |
+| algo_races | mazerun | lineup | bfs-dfs-astar-greedy | normal | 1 | 1493.0 | 855.5 | 1.75x | **running** |
+| algo_races | mazerun | lineup | bfs-dfs-wall-both | normal | 1 | 218.0 | 855.5 | 0.25x | **running** |
+| algo_races | mazerun | palette | candy | normal | 1 | 1493.0 | 855.5 | 1.75x | **running** |
+| algo_races | mazerun | palette | neon | normal | 1 | 218.0 | 855.5 | 0.25x | **running** |
+| algo_races | mazerun | size | 17 | normal | 1 | 1493.0 | 855.5 | 1.75x | **running** |
+| algo_races | mazerun | size | 21 | normal | 1 | 218.0 | 855.5 | 0.25x | **running** |
 | algo_races | race2 | beats | 24 | normal | 5 | 1584.0 | 1606.0 | 0.99x | **level** |
 | algo_races | race2 | beats | 44 | normal | 3 | 1628.0 | 1606.0 | 1.01x | **running** |
 | algo_races | race2 | chip | pill | normal | 5 | 1628.0 | 1606.0 | 1.01x | **level** |
 | algo_races | race2 | chip | tag | normal | 3 | 1584.0 | 1606.0 | 0.99x | **running** |
-| algo_races | race2 | duo | elf | normal | 1 | 1712.0 | 1606.0 | 1.07x | **running** |
+| algo_races | race2 | duo | elf | normal | 1 | 1713.0 | 1606.0 | 1.07x | **running** |
 | algo_races | race2 | duo | none | normal | 2 | 1656.0 | 1606.0 | 1.03x | **running** |
-| algo_races | race2 | duo | santa | normal | 1 | 1433.0 | 1606.0 | 0.89x | **running** |
+| algo_races | race2 | duo | santa | normal | 1 | 1434.0 | 1606.0 | 0.89x | **running** |
 | algo_races | race2 | endcard | off | normal | 3 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | endcard | on | normal | 1 | 1628.0 | 1606.0 | 1.01x | **running** |
 | algo_races | race2 | font | inter | normal | 3 | 1628.0 | 1606.0 | 1.01x | **running** |
-| algo_races | race2 | font | montserrat | normal | 2 | 1508.5 | 1606.0 | 0.94x | **running** |
+| algo_races | race2 | font | montserrat | normal | 2 | 1509.0 | 1606.0 | 0.94x | **running** |
 | algo_races | race2 | font | poppins | normal | 3 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | glow | 0.6 | normal | 5 | 1584.0 | 1606.0 | 0.99x | **level** |
 | algo_races | race2 | glow | 1.0 | normal | 3 | 1628.0 | 1606.0 | 1.01x | **running** |
-| algo_races | race2 | grid | dots | normal | 6 | 1530.5 | 1606.0 | 0.95x | **level** |
+| algo_races | race2 | grid | dots | normal | 6 | 1531.0 | 1606.0 | 0.95x | **level** |
 | algo_races | race2 | grid | none | normal | 2 | 1634.0 | 1606.0 | 1.02x | **running** |
 | algo_races | race2 | kw | brackets | normal | 2 | 1500.5 | 1606.0 | 0.93x | **running** |
 | algo_races | race2 | kw | line | normal | 3 | 1584.0 | 1606.0 | 0.99x | **running** |
-| algo_races | race2 | kw | none | normal | 1 | 1433.0 | 1606.0 | 0.89x | **running** |
+| algo_races | race2 | kw | none | normal | 1 | 1434.0 | 1606.0 | 0.89x | **running** |
 | algo_races | race2 | shake | 0.6 | normal | 1 | 1699.0 | 1606.0 | 1.06x | **running** |
-| algo_races | race2 | shake | 1.0 | normal | 6 | 1508.5 | 1606.0 | 0.94x | **level** |
+| algo_races | race2 | shake | 1.0 | normal | 6 | 1509.0 | 1606.0 | 0.94x | **level** |
 | algo_races | race2 | shake | 1.3 | normal | 1 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | theme | chalk | normal | 3 | 1317.0 | 1606.0 | 0.82x | **running** |
 | algo_races | race2 | theme | mono | normal | 3 | 1628.0 | 1606.0 | 1.01x | **running** |
 | algo_races | race2 | theme | paper | normal | 1 | 1584.0 | 1606.0 | 0.99x | **running** |
 | algo_races | race2 | theme | synth | normal | 1 | 1684.0 | 1606.0 | 1.05x | **running** |
 | algo_races | race2 | topic | pi | normal | 4 | 1691.5 | 1606.0 | 1.05x | **running** |
-| algo_races | race2 | topic | primes | normal | 4 | 1508.5 | 1606.0 | 0.94x | **running** |
-| algo_races | sinksort | bars | 20 | normal | 1 | 671.0 | 1035.5 | 0.65x | **running** |
-| algo_races | sinksort | bars | 24 | normal | 1 | 1400.0 | 1035.5 | 1.35x | **running** |
-| algo_races | sinksort | lineup | bubble-insertion-heap-selection | normal | 1 | 1400.0 | 1035.5 | 1.35x | **running** |
-| algo_races | sinksort | lineup | quick-heap-shell-insertion | normal | 1 | 671.0 | 1035.5 | 0.65x | **running** |
-| algo_races | sinksort | palette | candy | normal | 1 | 1400.0 | 1035.5 | 1.35x | **running** |
-| algo_races | sinksort | palette | neon | normal | 1 | 671.0 | 1035.5 | 0.65x | **running** |
+| algo_races | race2 | topic | primes | normal | 4 | 1509.0 | 1606.0 | 0.94x | **running** |
+| algo_races | sinksort | bars | 20 | normal | 1 | 672.0 | 1036.5 | 0.65x | **running** |
+| algo_races | sinksort | bars | 24 | normal | 1 | 1401.0 | 1036.5 | 1.35x | **running** |
+| algo_races | sinksort | lineup | bubble-insertion-heap-selection | normal | 1 | 1401.0 | 1036.5 | 1.35x | **running** |
+| algo_races | sinksort | lineup | quick-heap-shell-insertion | normal | 1 | 672.0 | 1036.5 | 0.65x | **running** |
+| algo_races | sinksort | palette | candy | normal | 1 | 1401.0 | 1036.5 | 1.35x | **running** |
+| algo_races | sinksort | palette | neon | normal | 1 | 672.0 | 1036.5 | 0.65x | **running** |
 | circle_atlas | morph | country | Chile | normal | 1 | 154.0 | 157.5 | 0.98x | **running** |
 | circle_atlas | morph | country | Italy | normal | 1 | 187.0 | 157.5 | 1.19x | **running** |
 | circle_atlas | morph | country | Mexico | normal | 1 | 161.0 | 157.5 | 1.02x | **running** |
@@ -255,81 +255,87 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | circle_atlas | morph | credit | none | normal | 2 | 170.5 | 157.5 | 1.08x | **running** |
 | circle_atlas | morph | palette | chalk | normal | 2 | 174.0 | 157.5 | 1.10x | **running** |
 | circle_atlas | morph | palette | night | normal | 4 | 153.0 | 157.5 | 0.97x | **running** |
+| circle_atlas | pentip | ink | mint | normal | 1 | 227.0 | 874.5 | 0.26x | **running** |
+| circle_atlas | pentip | ink | rose | normal | 1 | 1522.0 | 874.5 | 1.74x | **running** |
+| circle_atlas | pentip | work | nga:565 | normal | 1 | 1522.0 | 874.5 | 1.74x | **running** |
+| circle_atlas | pentip | work | nga:69391 | normal | 1 | 227.0 | 874.5 | 0.26x | **running** |
 | cq_producer | breakdown | accent | coral | trial | 1 | 130.0 | 1211.0 | 0.11x | **running** |
 | cq_producer | breakdown | accent | ember | trial | 1 | 1211.0 | 1211.0 | 1.00x | **running** |
-| cq_producer | breakdown | accent | ice | trial | 1 | 1353.0 | 1211.0 | 1.12x | **running** |
-| cq_producer | breakdown | ask | apart | trial | 1 | 1353.0 | 1211.0 | 1.12x | **running** |
+| cq_producer | breakdown | accent | ice | trial | 1 | 1358.0 | 1211.0 | 1.12x | **running** |
+| cq_producer | breakdown | ask | apart | trial | 1 | 1358.0 | 1211.0 | 1.12x | **running** |
 | cq_producer | breakdown | ask | moving | trial | 1 | 1211.0 | 1211.0 | 1.00x | **running** |
 | cq_producer | breakdown | ask | nod | trial | 1 | 130.0 | 1211.0 | 0.11x | **running** |
 | cq_producer | breakdown | look | garage | trial | 1 | 130.0 | 1211.0 | 0.11x | **running** |
 | cq_producer | breakdown | look | rooftop | trial | 1 | 1211.0 | 1211.0 | 1.00x | **running** |
 | cq_producer | breakdown | mode | breakdown | trial | 1 | 1211.0 | 1211.0 | 1.00x | **running** |
 | cq_producer | breakdown | mode | filter | trial | 1 | 130.0 | 1211.0 | 0.11x | **running** |
-| cq_producer | breakdown | mode | room | trial | 1 | 1353.0 | 1211.0 | 1.12x | **running** |
-| earth_data | duel | credit | both | normal | 2 | 129.0 | 1298.0 | 0.10x | **running** |
-| earth_data | duel | credit | end | normal | 4 | 1798.5 | 1298.0 | 1.39x | **running** |
+| cq_producer | breakdown | mode | room | trial | 1 | 1358.0 | 1211.0 | 1.12x | **running** |
+| earth_data | duel | credit | both | normal | 2 | 129.0 | 1314.5 | 0.10x | **running** |
+| earth_data | duel | credit | end | normal | 4 | 1799.0 | 1314.5 | 1.37x | **running** |
 | earth_data | duel | credit | end | trial | 1 | 164.0 | 775.0 | 0.21x | **running** |
-| earth_data | duel | credit | none | normal | 2 | 702.0 | 1298.0 | 0.54x | **running** |
+| earth_data | duel | credit | none | normal | 2 | 702.0 | 1314.5 | 0.53x | **running** |
 | earth_data | duel | credit | none | trial | 1 | 1386.0 | 775.0 | 1.79x | **running** |
-| earth_data | duel | credit | persistent | normal | 5 | 1298.0 | 1298.0 | 1.00x | **level** |
-| earth_data | duel | endcard | off | normal | 1 | 3306.0 | 1298.0 | 2.55x | **running** |
-| earth_data | duel | endcard | on | normal | 5 | 1331.0 | 1298.0 | 1.03x | **level** |
-| earth_data | duel | kw | brackets | normal | 4 | 698.0 | 1298.0 | 0.54x | **running** |
-| earth_data | duel | kw | line | normal | 4 | 1341.5 | 1298.0 | 1.03x | **running** |
-| earth_data | duel | kw | none | normal | 3 | 2107.0 | 1298.0 | 1.62x | **running** |
-| earth_data | duel | order | shuffle | normal | 7 | 1283.0 | 1298.0 | 0.99x | **level** |
-| earth_data | duel | order | suspense | normal | 3 | 2107.0 | 1298.0 | 1.62x | **running** |
-| earth_data | duel | order | sweep | normal | 3 | 1410.0 | 1298.0 | 1.09x | **running** |
-| earth_data | duel | pair | big_box | normal | 3 | 1490.0 | 1298.0 | 1.15x | **running** |
+| earth_data | duel | credit | persistent | normal | 5 | 1298.0 | 1314.5 | 0.99x | **level** |
+| earth_data | duel | credit | tag | normal | 1 | 1424.0 | 1314.5 | 1.08x | **running** |
+| earth_data | duel | endcard | off | normal | 1 | 3306.0 | 1314.5 | 2.52x | **running** |
+| earth_data | duel | endcard | on | normal | 5 | 1331.0 | 1314.5 | 1.01x | **level** |
+| earth_data | duel | kw | brackets | normal | 5 | 1260.0 | 1314.5 | 0.96x | **level** |
+| earth_data | duel | kw | line | normal | 4 | 1342.0 | 1314.5 | 1.02x | **running** |
+| earth_data | duel | kw | none | normal | 3 | 2107.0 | 1314.5 | 1.60x | **running** |
+| earth_data | duel | order | shuffle | normal | 7 | 1283.0 | 1314.5 | 0.98x | **level** |
+| earth_data | duel | order | suspense | normal | 3 | 2107.0 | 1314.5 | 1.60x | **running** |
+| earth_data | duel | order | sweep | normal | 4 | 1417.0 | 1314.5 | 1.08x | **running** |
+| earth_data | duel | pair | big_box | normal | 3 | 1491.0 | 1314.5 | 1.13x | **running** |
 | earth_data | duel | pair | big_box | trial | 1 | 1386.0 | 775.0 | 1.79x | **running** |
-| earth_data | duel | pair | burgers2 | normal | 1 | 1298.0 | 1298.0 | 1.00x | **running** |
-| earth_data | duel | pair | dollar | normal | 2 | 328.5 | 1298.0 | 0.25x | **running** |
+| earth_data | duel | pair | burgers2 | normal | 1 | 1298.0 | 1314.5 | 0.99x | **running** |
+| earth_data | duel | pair | car_parts | normal | 1 | 1424.0 | 1314.5 | 1.08x | **running** |
+| earth_data | duel | pair | dollar | normal | 2 | 328.5 | 1314.5 | 0.25x | **running** |
 | earth_data | duel | pair | national_parks | trial | 1 | 164.0 | 775.0 | 0.21x | **running** |
-| earth_data | duel | pair | pharmacy | normal | 1 | 1352.0 | 1298.0 | 1.04x | **running** |
-| earth_data | duel | pair | pizza | normal | 2 | 1346.5 | 1298.0 | 1.04x | **running** |
-| earth_data | duel | pair | quakes_tornadoes | normal | 2 | 1683.5 | 1298.0 | 1.30x | **running** |
-| earth_data | duel | pair | warehouse | normal | 1 | 122.0 | 1298.0 | 0.09x | **running** |
-| earth_data | duel | pair | wings | normal | 1 | 136.0 | 1298.0 | 0.10x | **running** |
-| earth_data | duel | palette | night | normal | 1 | 1260.0 | 1298.0 | 0.97x | **running** |
+| earth_data | duel | pair | pharmacy | normal | 1 | 1353.0 | 1314.5 | 1.03x | **running** |
+| earth_data | duel | pair | pizza | normal | 2 | 1346.5 | 1314.5 | 1.02x | **running** |
+| earth_data | duel | pair | quakes_tornadoes | normal | 2 | 1683.5 | 1314.5 | 1.28x | **running** |
+| earth_data | duel | pair | warehouse | normal | 1 | 122.0 | 1314.5 | 0.09x | **running** |
+| earth_data | duel | pair | wings | normal | 1 | 136.0 | 1314.5 | 0.10x | **running** |
+| earth_data | duel | palette | night | normal | 1 | 1260.0 | 1314.5 | 0.96x | **running** |
 | earth_data | duel | palette | night | trial | 1 | 164.0 | 775.0 | 0.21x | **running** |
-| earth_data | duel | palette | paper | normal | 12 | 1314.5 | 1298.0 | 1.01x | **level** |
+| earth_data | duel | palette | paper | normal | 13 | 1331.0 | 1314.5 | 1.01x | **level** |
 | earth_data | duel | palette | paper | trial | 1 | 1386.0 | 775.0 | 1.79x | **running** |
-| earth_data | fits | audio | instrumental | normal | 1 | 153.0 | 168.0 | 0.91x | **running** |
-| earth_data | fits | audio | vocals | normal | 1 | 183.0 | 168.0 | 1.09x | **running** |
-| earth_data | fits | host | brazil | normal | 1 | 153.0 | 168.0 | 0.91x | **running** |
-| earth_data | fits | host | usa | normal | 1 | 183.0 | 168.0 | 1.09x | **running** |
-| earth_data | fits | inks | cool | normal | 1 | 183.0 | 168.0 | 1.09x | **running** |
-| earth_data | fits | inks | pop | normal | 1 | 153.0 | 168.0 | 0.91x | **running** |
-| earth_data | fits | kw | line | normal | 1 | 183.0 | 168.0 | 1.09x | **running** |
-| earth_data | fits | kw | none | normal | 1 | 153.0 | 168.0 | 0.91x | **running** |
+| earth_data | fits | audio | instrumental | normal | 1 | 155.0 | 170.0 | 0.91x | **running** |
+| earth_data | fits | audio | vocals | normal | 1 | 185.0 | 170.0 | 1.09x | **running** |
+| earth_data | fits | host | brazil | normal | 1 | 155.0 | 170.0 | 0.91x | **running** |
+| earth_data | fits | host | usa | normal | 1 | 185.0 | 170.0 | 1.09x | **running** |
+| earth_data | fits | inks | cool | normal | 1 | 185.0 | 170.0 | 1.09x | **running** |
+| earth_data | fits | inks | pop | normal | 1 | 155.0 | 170.0 | 0.91x | **running** |
+| earth_data | fits | kw | line | normal | 1 | 185.0 | 170.0 | 1.09x | **running** |
+| earth_data | fits | kw | none | normal | 1 | 155.0 | 170.0 | 0.91x | **running** |
 | earth_data | track | credit | both | normal | 4 | 1820.5 | 1754.0 | 1.04x | **running** |
-| earth_data | track | credit | both | trial | 1 | 1560.0 | 1717.0 | 0.91x | **running** |
+| earth_data | track | credit | both | trial | 1 | 1560.0 | 1718.0 | 0.91x | **running** |
 | earth_data | track | credit | end | normal | 2 | 1635.0 | 1754.0 | 0.93x | **running** |
-| earth_data | track | credit | end | trial | 4 | 1767.0 | 1717.0 | 1.03x | **running** |
-| earth_data | track | credit | none | normal | 4 | 1885.5 | 1754.0 | 1.07x | **running** |
-| earth_data | track | credit | none | trial | 1 | 2031.0 | 1717.0 | 1.18x | **running** |
-| earth_data | track | credit | persistent | normal | 2 | 1724.0 | 1754.0 | 0.98x | **running** |
-| earth_data | track | credit | persistent | trial | 2 | 1673.5 | 1717.0 | 0.97x | **running** |
+| earth_data | track | credit | end | trial | 4 | 1768.0 | 1718.0 | 1.03x | **running** |
+| earth_data | track | credit | none | normal | 4 | 1886.0 | 1754.0 | 1.08x | **running** |
+| earth_data | track | credit | none | trial | 1 | 2031.0 | 1718.0 | 1.18x | **running** |
+| earth_data | track | credit | persistent | normal | 2 | 1724.5 | 1754.0 | 0.98x | **running** |
+| earth_data | track | credit | persistent | trial | 2 | 1673.5 | 1718.0 | 0.97x | **running** |
 | earth_data | track | endcard | off | normal | 1 | 1835.0 | 1754.0 | 1.05x | **running** |
 | earth_data | track | endcard | on | normal | 4 | 1635.0 | 1754.0 | 0.93x | **running** |
 | earth_data | track | ink | rainbow | normal | 6 | 1713.0 | 1754.0 | 0.98x | **level** |
-| earth_data | track | ink | rainbow | trial | 5 | 1685.0 | 1717.0 | 0.98x | **level** |
+| earth_data | track | ink | rainbow | trial | 5 | 1685.0 | 1718.0 | 0.98x | **level** |
 | earth_data | track | ink | single | normal | 6 | 1783.0 | 1754.0 | 1.02x | **level** |
-| earth_data | track | ink | single | trial | 3 | 2031.0 | 1717.0 | 1.18x | **running** |
-| earth_data | track | palette | blueprint | normal | 1 | 3589.0 | 1754.0 | 2.05x | **running** |
-| earth_data | track | palette | blueprint | trial | 3 | 1728.0 | 1717.0 | 1.01x | **running** |
-| earth_data | track | palette | night | normal | 2 | 1803.5 | 1754.0 | 1.03x | **running** |
-| earth_data | track | palette | night | trial | 1 | 1560.0 | 1717.0 | 0.91x | **running** |
+| earth_data | track | ink | single | trial | 3 | 2031.0 | 1718.0 | 1.18x | **running** |
+| earth_data | track | palette | blueprint | normal | 1 | 3596.0 | 1754.0 | 2.05x | **running** |
+| earth_data | track | palette | blueprint | trial | 3 | 1730.0 | 1718.0 | 1.01x | **running** |
+| earth_data | track | palette | night | normal | 2 | 1804.5 | 1754.0 | 1.03x | **running** |
+| earth_data | track | palette | night | trial | 1 | 1560.0 | 1718.0 | 0.91x | **running** |
 | earth_data | track | palette | paper | normal | 9 | 1731.0 | 1754.0 | 0.99x | **level** |
-| earth_data | track | palette | paper | trial | 4 | 1756.0 | 1717.0 | 1.02x | **running** |
-| earth_data | track | subject | iss | normal | 1 | 3589.0 | 1754.0 | 2.05x | **running** |
-| earth_data | track | subject | landsat | normal | 1 | 1936.0 | 1754.0 | 1.10x | **running** |
-| earth_data | track | subject | michibiki | trial | 1 | 1662.0 | 1717.0 | 0.97x | **running** |
-| earth_data | track | subject | stations | trial | 1 | 1728.0 | 1717.0 | 1.01x | **running** |
-| earth_data | track | subject | sun | trial | 2 | 1622.5 | 1717.0 | 0.94x | **running** |
-| earth_data | track | subject | tiangong | normal | 1 | 1542.0 | 1754.0 | 0.88x | **running** |
-| glitch_archive | bytes | photo | blue_marble | normal | 1 | 1520.0 | 835.5 | 1.82x | **running** |
-| glitch_archive | bytes | photo | scream | normal | 1 | 151.0 | 835.5 | 0.18x | **running** |
+| earth_data | track | palette | paper | trial | 4 | 1756.0 | 1718.0 | 1.02x | **running** |
+| earth_data | track | subject | iss | normal | 1 | 3596.0 | 1754.0 | 2.05x | **running** |
+| earth_data | track | subject | landsat | normal | 1 | 1937.0 | 1754.0 | 1.10x | **running** |
+| earth_data | track | subject | michibiki | trial | 1 | 1662.0 | 1718.0 | 0.97x | **running** |
+| earth_data | track | subject | stations | trial | 1 | 1730.0 | 1718.0 | 1.01x | **running** |
+| earth_data | track | subject | sun | trial | 2 | 1622.5 | 1718.0 | 0.94x | **running** |
+| earth_data | track | subject | tiangong | normal | 1 | 1544.0 | 1754.0 | 0.88x | **running** |
+| glitch_archive | bytes | photo | blue_marble | normal | 1 | 1523.0 | 837.5 | 1.82x | **running** |
+| glitch_archive | bytes | photo | scream | normal | 1 | 152.0 | 837.5 | 0.18x | **running** |
 | museum_zoom | spot | count | 3 | normal | 1 | 115.0 | 43.0 | 2.67x | **running** |
 | museum_zoom | spot | count | 5 | normal | 6 | 37.0 | 43.0 | 0.86x | **level** |
 | museum_zoom | spot | credit | both | normal | 3 | 31.0 | 43.0 | 0.72x | **retired** |
@@ -355,7 +361,7 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | nostalgia | defrag | credit | both | normal | 5 | 6.0 | 155.0 | 0.04x | **losing** |
 | nostalgia | defrag | credit | end | normal | 1 | 155.0 | 155.0 | 1.00x | **running** |
 | nostalgia | defrag | credit | none | normal | 1 | 160.0 | 155.0 | 1.03x | **running** |
-| nostalgia | defrag | credit | persistent | normal | 4 | 98.0 | 155.0 | 0.63x | **running** |
+| nostalgia | defrag | credit | persistent | normal | 4 | 98.5 | 155.0 | 0.64x | **running** |
 | nostalgia | defrag | endcard | off | normal | 2 | 5.0 | 155.0 | 0.03x | **running** |
 | nostalgia | defrag | endcard | on | normal | 4 | 83.0 | 155.0 | 0.54x | **running** |
 | nostalgia | defrag | files | few | normal | 5 | 6.0 | 155.0 | 0.04x | **losing** |
@@ -439,54 +445,54 @@ thresholds as above; `retired` = learn.py stopped choosing it.
 | psy_station | harmo | ratio | 1:2 | normal | 2 | 324.5 | 147.5 | 2.20x | **running** |
 | psy_station | harmo | ratio | 1:3 | normal | 2 | 139.0 | 147.5 | 0.94x | **running** |
 | psy_station | mind | look | sims | normal | 2 | 130.0 | 132.0 | 0.98x | **running** |
-| psy_station | mind | look | stick | normal | 1 | 1341.0 | 132.0 | 10.16x | **running** |
-| psy_station | mind | pace | calm | normal | 2 | 736.5 | 132.0 | 5.58x | **running** |
+| psy_station | mind | look | stick | normal | 1 | 1342.0 | 132.0 | 10.17x | **running** |
+| psy_station | mind | pace | calm | normal | 2 | 737.0 | 132.0 | 5.58x | **running** |
 | psy_station | mind | pace | snap | normal | 1 | 128.0 | 132.0 | 0.97x | **running** |
-| psy_station | mind | topic | anesthesia | normal | 1 | 1341.0 | 132.0 | 10.16x | **running** |
+| psy_station | mind | topic | anesthesia | normal | 1 | 1342.0 | 132.0 | 10.17x | **running** |
 | psy_station | mind | topic | dejavu | normal | 1 | 128.0 | 132.0 | 0.97x | **running** |
 | psy_station | mind | topic | flicker | normal | 1 | 132.0 | 132.0 | 1.00x | **running** |
 | psy_station | mind | voice | off | normal | 1 | 132.0 | 132.0 | 1.00x | **running** |
-| psy_station | mind | voice | on | normal | 2 | 734.5 | 132.0 | 5.56x | **running** |
+| psy_station | mind | voice | on | normal | 2 | 735.0 | 132.0 | 5.57x | **running** |
 | psy_station | tripintro | angle | close | normal | 5 | 356.0 | 208.0 | 1.71x | **winning** |
 | psy_station | tripintro | angle | game | normal | 5 | 193.0 | 208.0 | 0.93x | **level** |
 | psy_station | tripintro | angle | low | normal | 3 | 208.0 | 208.0 | 1.00x | **running** |
 | psy_station | tripintro | duo | elf | normal | 5 | 179.0 | 208.0 | 0.86x | **level** |
-| psy_station | tripintro | duo | none | normal | 4 | 402.5 | 208.0 | 1.94x | **running** |
+| psy_station | tripintro | duo | none | normal | 4 | 405.0 | 208.0 | 1.95x | **running** |
 | psy_station | tripintro | duo | santa | normal | 4 | 757.5 | 208.0 | 3.64x | **running** |
 | psy_station | tripintro | endcard | off | normal | 4 | 145.5 | 208.0 | 0.70x | **running** |
 | psy_station | tripintro | endcard | on | normal | 9 | 356.0 | 208.0 | 1.71x | **winning** |
 | psy_station | tripintro | entities | jesters | normal | 5 | 209.0 | 208.0 | 1.00x | **level** |
 | psy_station | tripintro | entities | place | normal | 5 | 193.0 | 208.0 | 0.93x | **level** |
 | psy_station | tripintro | flavor | mandala | normal | 4 | 186.0 | 208.0 | 0.89x | **running** |
-| psy_station | tripintro | flavor | realm | normal | 2 | 1030.5 | 208.0 | 4.95x | **running** |
+| psy_station | tripintro | flavor | realm | normal | 2 | 1033.0 | 208.0 | 4.97x | **running** |
 | psy_station | tripintro | flavor | tunnel | normal | 7 | 209.0 | 208.0 | 1.00x | **level** |
 | psy_station | tripintro | message | Ego: deleted / vibes: immaculate | normal | 1 | 1307.0 | 208.0 | 6.28x | **running** |
-| psy_station | tripintro | message | Focus -100 / the board is breathing | normal | 1 | 596.0 | 208.0 | 2.87x | **running** |
+| psy_station | tripintro | message | Focus -100 / the board is breathing | normal | 1 | 601.0 | 208.0 | 2.89x | **running** |
 | psy_station | tripintro | message | Mood: Inappropriate / grandma: awake? | normal | 2 | 208.5 | 208.0 | 1.00x | **running** |
 | psy_station | tripintro | message | Pop quiz: NOW / reality: optional | normal | 3 | 144.0 | 208.0 | 0.69x | **running** |
-| psy_station | tripintro | message | Social -50 / pass the potatoes | normal | 1 | 1295.0 | 208.0 | 6.23x | **running** |
+| psy_station | tripintro | message | Social -50 / pass the potatoes | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
 | psy_station | tripintro | message | Third eye: OPEN / please do not disturb | normal | 1 | 179.0 | 208.0 | 0.86x | **running** |
 | psy_station | tripintro | message | You hear colours / Fun: maxed out | normal | 1 | 152.0 | 208.0 | 0.73x | **running** |
 | psy_station | tripintro | message | You take a huge hit / at grandma's funeral | normal | 2 | 274.5 | 208.0 | 1.32x | **running** |
 | psy_station | tripintro | message | You take a huge hit / before the math test | normal | 1 | 135.0 | 208.0 | 0.65x | **running** |
 | psy_station | tripintro | place | classroom | normal | 5 | 144.0 | 208.0 | 0.69x | **level** |
-| psy_station | tripintro | place | dinner | normal | 1 | 1295.0 | 208.0 | 6.23x | **running** |
+| psy_station | tripintro | place | dinner | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
 | psy_station | tripintro | place | funeral | normal | 4 | 208.5 | 208.0 | 1.00x | **running** |
 | psy_station | tripintro | place | home | normal | 3 | 179.0 | 208.0 | 0.86x | **running** |
 | psy_station | tripintro | plot | attendance | normal | 1 | 139.0 | 208.0 | 0.67x | **running** |
 | psy_station | tripintro | plot | breathing | normal | 1 | 152.0 | 208.0 | 0.73x | **running** |
 | psy_station | tripintro | plot | eulogy | normal | 1 | 193.0 | 208.0 | 0.93x | **running** |
 | psy_station | tripintro | plot | hymn | normal | 1 | 209.0 | 208.0 | 1.00x | **running** |
-| psy_station | tripintro | plot | number | normal | 1 | 1853.0 | 208.0 | 8.91x | **running** |
-| psy_station | tripintro | plot | program | normal | 1 | 596.0 | 208.0 | 2.87x | **running** |
+| psy_station | tripintro | plot | number | normal | 1 | 1858.0 | 208.0 | 8.93x | **running** |
+| psy_station | tripintro | plot | program | normal | 1 | 601.0 | 208.0 | 2.89x | **running** |
 | psy_station | tripintro | plot | question14 | normal | 2 | 139.5 | 208.0 | 0.67x | **running** |
-| psy_station | tripintro | plot | selfmodel | normal | 1 | 1295.0 | 208.0 | 6.23x | **running** |
+| psy_station | tripintro | plot | selfmodel | normal | 1 | 1308.0 | 208.0 | 6.29x | **running** |
 | psy_station | tripintro | plot | something | normal | 1 | 1307.0 | 208.0 | 6.28x | **running** |
-| psy_station | tripintro | talk | off | normal | 2 | 994.0 | 208.0 | 4.78x | **running** |
+| psy_station | tripintro | talk | off | normal | 2 | 996.5 | 208.0 | 4.79x | **running** |
 | psy_station | tripintro | talk | on | normal | 11 | 208.0 | 208.0 | 1.00x | **level** |
 | psy_station | tripintro | voice | off | normal | 2 | 193.5 | 208.0 | 0.93x | **running** |
 | psy_station | tripintro | voice | on | normal | 11 | 209.0 | 208.0 | 1.00x | **level** |
-| psy_station | tripintro | wallpaper | mustard | normal | 6 | 476.0 | 208.0 | 2.29x | **winning** |
+| psy_station | tripintro | wallpaper | mustard | normal | 6 | 478.5 | 208.0 | 2.30x | **winning** |
 | psy_station | tripintro | wallpaper | sky | normal | 4 | 193.5 | 208.0 | 0.93x | **running** |
 | psy_station | tripintro | wallpaper | teal | normal | 3 | 193.0 | 208.0 | 0.93x | **running** |
 | retro_arcade | arcade3d | audio | instrumental | normal | 4 | 104.5 | 67.0 | 1.56x | **running** |
