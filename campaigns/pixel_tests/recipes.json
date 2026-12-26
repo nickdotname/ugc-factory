@@ -77,6 +77,11 @@
    "level": [
     "one",
     "three"
+   ],
+   "slip": [
+    "shut",
+    "late",
+    "part"
    ]
   },
   "sides": {
@@ -5748,6 +5753,151 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s02_oddone_257931.mp4",
+   "song": "prologue",
+   "section": "s02",
+   "style": "oddone",
+   "seed": 257931,
+   "window": [
+    27.04,
+    58.37
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "D5",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "spin",
+    "field": "swirl",
+    "palette": "forest",
+    "level": "one",
+    "credit": "persistent",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.03,
+    "drums": 0.06,
+    "bass": 0.46,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_oddone_520047.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "oddone",
+   "seed": 520047,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "one of them keeps its mouth shut",
+    "answer": "E4",
+    "trial": true
+   },
+   "knobs": {
+    "kind": "choir",
+    "palette": "forest",
+    "level": "one",
+    "slip": "shut",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_oddone_465889.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "oddone",
+   "seed": 465889,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "caption": "one arrow spins the wrong way",
+    "answer": "C3"
+   },
+   "knobs": {
+    "kind": "arrows",
+    "field": "rows",
+    "palette": "arcade",
+    "level": "one",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_oddone_878503.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "oddone",
+   "seed": 878503,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "caption": "one guy turns the wrong way",
+    "answer": "B7, H5, C2"
+   },
+   "knobs": {
+    "kind": "spin",
+    "palette": "arcade",
+    "level": "three",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -5887,6 +6037,11 @@
    "level": [
     "one",
     "three"
+   ],
+   "slip": [
+    "shut",
+    "late",
+    "part"
    ]
   },
   "sides": {
