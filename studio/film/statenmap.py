@@ -94,7 +94,7 @@ def over(im, t, R, title):
     elif FL.DOWN + .35 < t < K - .1: rows, t0 = (('STOPPED.', 206, RED), ('1925', 110, WHT)), max(FL.DOWN + .35, G + S[5] - .34)
     if rows and t >= t0: lay(im, big(rows), 375 if rows is first else 400, 1 if t0 < 0 else .55 + .45 * back((t - t0) / .22))
     if FL.DUR - .28 < t: lay(im, big(first), 375, .55 + .45 * back((t - FL.DUR + .28) / .26))                     # it runs back into the question
-    if K - .05 < t < K + S[6] * .55:                                                                # the piece that is still there
+    if K - .05 < t < K + 1.24:                                                                # the piece that is still there
         c, way, *_ = world(); x, y = Eye(t)([way.at(sum(FL.STUB) / 2)], .95)[0]; pin(im, x, y, '150 FEET, STILL HERE', 0, -300, back((t - K + .05) / .3))
     for p, q, r, j, u in R:
         if p <= t < q: lay(im, boxed(r, j, round(u, 2)), 1450); break

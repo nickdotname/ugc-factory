@@ -176,7 +176,7 @@ def staten(P, M):
             at = lambda j: a + hw[min(len(hw) - 1, int(round(j * (len(hw) - 1) / max(1, len(L) - 1))))][1]; T = [at(i + j) for j in range(len(r))] + [at(i + len(r)) if i + len(r) < len(L) else a + hw[-1][2] + .22]; i += len(r); R += [(T[j], T[j + 1], tuple(r), j, (T[j] - T[0]) / max(.1, T[-1] - T[0]) + (j + 1) / len(r) * .0) for j in range(len(r))]
     def whoosh(at, n_, g, f=900):
         n = int(n_ * SR); u = np.arange(n) / n; put(y, (lowpass(noise(n, int(at * 10)), f) * (np.sin(math.pi * u ** 1.4) ** 2)[:, None]).astype(np.float32), max(0, at), g)
-    whoosh(A[1] - .75, 1.1, 1.0); whoosh(A[2] - .5, 2.4, .8, 700); whoosh(FL.UP - .1, 1.5, 1.1, 1200); whoosh(FL.DOWN - .3, 1.3, 1.1, 1000); whoosh(A[6] + FL.SEC[6] * .42 - .1, 1.7, 1.0, 900)
+    whoosh(A[1] - .75, 1.1, 1.0); whoosh(A[2] - .5, 2.4, .8, 700); whoosh(FL.UP - .1, 1.5, 1.1, 1200); whoosh(FL.DOWN - .3, 1.3, 1.1, 1000); whoosh(A[6] + 1.12, 1.5, 1.0, 900)
     n = int(1.2 * SR); u = np.arange(n) / SR; boom = lambda at, g: put(y, (np.sin(math.tau * (52 * u + 26 * (1 - np.exp(-u * 9)) / 9)) * np.exp(-u * 4.2))[:, None] * np.ones((1, 2), np.float32), at, g); boom(A[3] + .75, .5); boom(A[4] + .65, .7); boom(max(FL.DOWN + .35, A[5] + FL.SEC[5] - .34), .7)
     return y.astype(np.float32), [], 'Subway Maintenance', lambda im, t: SM.over(im, t, R, 'Subway Maintenance'), None
 
