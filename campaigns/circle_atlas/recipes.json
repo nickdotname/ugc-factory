@@ -2569,6 +2569,40 @@
    "lyrics_proven": false,
    "series": 54,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02_mystery_377670.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02",
+   "style": "mystery",
+   "seed": 377670,
+   "window": [
+    25.8,
+    48.27
+   ],
+   "plan": {
+    "t0": 25.8,
+    "land": 13.0,
+    "circles": 160,
+    "max_error_px": 2.4
+   },
+   "knobs": {
+    "thing": "trex",
+    "palette": "plum",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.79,
+    "drums": 0.91,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": true,
+   "clip": "hook_02.mp4"
   }
  ],
  "offers": {
