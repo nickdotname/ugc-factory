@@ -4218,6 +4218,88 @@
     "aic:60812"
    ],
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_madeof_467250.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "madeof",
+   "seed": 467250,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "t0": 123.3531,
+    "land": 12.43,
+    "work": "starry",
+    "grains": 359916,
+    "shares": {
+     "near-black": 27.4,
+     "deep blue": 25.8,
+     "mid blue": 28.7,
+     "pale grey": 14.0,
+     "yellow": 4.1
+    },
+    "lift": -2.4
+   },
+   "knobs": {
+    "work": "starry",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_madeof_25393.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "madeof",
+   "seed": 25393,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "t0": 157.4661,
+    "land": 10.77,
+    "work": "milkmaid",
+    "grains": 360612,
+    "shares": {
+     "near-black": 22.9,
+     "brown": 29.2,
+     "pale grey": 37.1,
+     "blue": 8.5,
+     "yellow": 2.3
+    },
+    "lift": 6.5
+   },
+   "knobs": {
+    "work": "milkmaid",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -5171,7 +5253,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "madeof": null,
    "spot": null,
@@ -5179,7 +5261,7 @@
    "artplay": 3
   },
   "subjects": {
-   "madeof": 0,
+   "madeof": 9,
    "spot": 100,
    "zoom": 267,
    "artplay": 3
