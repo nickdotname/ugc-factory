@@ -7488,6 +7488,136 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_track_969609.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "track",
+   "seed": 969609,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "caption": "one day of a satellite that maps the Earth",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "81.8\u00b0",
+     "s": "81.8\u00b0",
+     "n2": "81.8\u00b0"
+    },
+    "lon0": -65.09,
+    "lap_frames": 24.9,
+    "seconds": 13.9,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "landsat",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s05_track_940617.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s05",
+   "style": "track",
+   "seed": 940617,
+   "window": [
+    71.12,
+    88.56
+   ],
+   "plan": {
+    "caption": "where Tiangong goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "41.4\u00b0",
+     "s": "41.4\u00b0",
+     "n2": "41.4\u00b0"
+    },
+    "lon0": 47.93,
+    "lap_frames": 26.47,
+    "seconds": 15.57
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "rainbow",
+    "subject": "tiangong",
+    "credit": "end",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.47,
+    "bass": 0.66,
+    "other": 0.47
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_track_553735.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "track",
+   "seed": 553735,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "caption": "ISS vs Tiangong, one full day",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "41.4\u00b0"
+    },
+    "lon0": 90.7,
+    "lap_frames": 22.22,
+    "seconds": 13.47
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "single",
+    "subject": "stations",
+    "credit": "none",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
@@ -7915,7 +8045,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": 2,
    "track": null,
