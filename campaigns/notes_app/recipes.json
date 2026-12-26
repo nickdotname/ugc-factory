@@ -2727,6 +2727,83 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_notes_550247.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "notes",
+   "seed": 550247,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "caption": "still seen",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "n172",
+    "kind": "friend",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_notes_537015.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "notes",
+   "seed": 537015,
+   "window": [
+    104.55,
+    113.44
+   ],
+   "plan": {
+    "caption": "are they mad",
+    "kind": "self",
+    "trial": true
+   },
+   "knobs": {
+    "line": "n160",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.62,
+    "bass": 0.78,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
@@ -2769,7 +2846,6 @@
     "n163",
     "n164",
     "n165",
-    "n166",
     "n167",
     "n168",
     "n169",
@@ -2778,7 +2854,6 @@
     "n173",
     "n174",
     "n176",
-    "n177",
     "n178",
     "n179",
     "n180",
