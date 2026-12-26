@@ -3417,6 +3417,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_claw_600662.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "claw",
+   "seed": 600662,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "t0": 138.539,
+    "t1": 157.05399999999997,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "blue",
+    "land": 16.1146,
+    "what": "three coins. will it hold on?"
+   },
+   "knobs": {
+    "prize": "blue",
+    "line": "three coins. will it hold on?",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "offers": {
