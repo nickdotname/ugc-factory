@@ -378,7 +378,15 @@
     "bounce+greedy+nearest+rows",
     "bounce+greedy+rows+spiral",
     "bounce+nearest+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "greedy+nearest+rows+spiral",
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
    ]
   },
   "plow": {
@@ -6181,6 +6189,52 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s04_mower_970232.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "mower",
+   "seed": 970232,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 73.1,
+    "land": 14.47,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 367,
+    "at_the_line": {
+     "rows": 0.995,
+     "spiral": 0.599,
+     "edges": 1.0,
+     "nearest": 0.979
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "cottage",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "edges+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -6642,11 +6696,17 @@
    "winner": [
     "edges",
     "greedy",
-    "nearest",
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+spiral"
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+rows",
+    "bounce+edges+greedy+spiral",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+nearest+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
    ]
   },
   "plow": {
