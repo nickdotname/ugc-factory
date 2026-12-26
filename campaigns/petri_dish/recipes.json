@@ -8454,6 +8454,227 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_satisfy_521804.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "satisfy",
+   "seed": 521804,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 3.529,
+    "disturb_at": 1.303,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 244086,
+    "poured": 0,
+    "line": "every scratch smooths out eventually",
+    "s_per_frame": 0.553,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "none",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "acts": "one",
+    "line": "top",
+    "opener": "sweep",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s10_satisfy_871489.mp4",
+   "song": "recess-rewind",
+   "section": "s10",
+   "style": "satisfy",
+   "seed": 871489,
+   "window": [
+    156.06,
+    173.54
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 5.34,
+    "disturb_at": 1.049,
+    "settle": 0.55,
+    "turns": 8.25,
+    "taken": 276206,
+    "poured": 0,
+    "seconds": 44.07,
+    "worst_at": 2.57,
+    "full_at": 40.43,
+    "hold_from": 42.07,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "can it fill the crater back in?",
+    "s_per_frame": 0.409
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "long",
+    "material": "sand",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.45,
+    "bass": 0.69,
+    "other": 0.62
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_satisfy_427921.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 427921,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 3.32,
+    "disturb_at": 0.887,
+    "settle": 0.525,
+    "turns": 4.0,
+    "taken": 244838,
+    "poured": 0,
+    "seconds": 13.27,
+    "worst_at": 1.57,
+    "full_at": 10.27,
+    "hold_from": 11.27,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "does it get back to 100%?",
+    "s_per_frame": 0.595
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "short",
+    "material": "sand",
+    "bar": "comb",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s04_satisfy_708558.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "satisfy",
+   "seed": 708558,
+   "window": [
+    77.99,
+    91.76
+   ],
+   "plan": {
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "act2": null,
+    "turn_s": 3.934,
+    "disturb_at": 1.558,
+    "settle": 0.55,
+    "turns": 11.0,
+    "taken": 275632,
+    "poured": 0,
+    "seconds": 43.27,
+    "worst_at": 2.6,
+    "full_at": 38.6,
+    "hold_from": 41.27,
+    "left_at_end": 0.0,
+    "line": "",
+    "question": "is the damage permanent?",
+    "s_per_frame": 0.402
+   },
+   "knobs": {
+    "scene": "groove",
+    "progress": "counter",
+    "length": "long",
+    "material": "pink",
+    "bar": "tines",
+    "disturb": "scoop",
+    "pattern": "rings",
+    "credit": "none",
+    "songcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "playing": {
+    "vocals": 0.32,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -8944,7 +9165,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": null,
    "alife": 1,
