@@ -215,7 +215,7 @@ E[5] = [
     [("Gary texts them. Is there a whale downstairs.", dict(dm=[('s', '12:04 AM', -9), ('l', 'is there a whale downstairs', 'whale')])),
      ("They say, what whale.", dict(dm=[('s', '12:04 AM', -9), ('l', 'is there a whale downstairs', -9), ('r', 'what whale', 'what')], hold=.25))],
     [("Then their twelve dogs start singing along.", dict(cam='choir', prop='choir:', set='plum', stamp=('12 DOGS', 'red', 'twelve'))),
-     ("So now Gary thinks there are thirteen whales.", dict(cam='garyX', set='sea', cast=dict(gary=P('freeze', 0)), stamp=('13 WHALES', 'yellow', 'thirteen'), hold=.35))],
+     ("So now Gary thinks there are thirteen whales.", dict(cam='two', set='sea', cast=dict(gary=P('freeze', 0)), stamp=('13 WHALES', 'yellow', 'thirteen'), hold=.35))],
     [("By morning, he will not go near that room.", dict(cam='gary', set='plum', cast=dict(gary=P('refuse', 0)))),
      ("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), hold=.1)),
      ("No.", dict(dm=[('s', '9:15 AM', -9), ('l', 'not going in there', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 0)], hold=.35))],
