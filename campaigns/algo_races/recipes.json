@@ -326,7 +326,10 @@
     "bounce+edges+rows+spiral",
     "edges+greedy+rows+spiral",
     "edges+nearest+rows+spiral",
-    "bounce+greedy+nearest+spiral"
+    "bounce+greedy+nearest+spiral",
+    "bounce+edges+greedy+nearest",
+    "bounce+edges+greedy+spiral",
+    "edges+greedy+nearest+spiral"
    ]
   },
   "mazedash": {
@@ -5671,6 +5674,98 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_vacuum_340610.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "vacuum",
+   "seed": 340610,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "t0": 77.14,
+    "land": 14.33,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "left",
+    "steps": 411,
+    "at_the_line": {
+     "spiral": 0.769,
+     "bounce": 0.534,
+     "edges": 1.0,
+     "rows": 0.994
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "party",
+    "palette": "arcade",
+    "winner": "edges",
+    "lineup": "bounce+edges+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s03_vacuum_920401.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "vacuum",
+   "seed": 920401,
+   "window": [
+    51.26,
+    73.75
+   ],
+   "plan": {
+    "t0": 51.26,
+    "land": 13.37,
+    "winner": "greedy",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 393,
+    "at_the_line": {
+     "nearest": 0.987,
+     "greedy": 1.0,
+     "spiral": 0.514,
+     "rows": 0.988
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "kids",
+    "palette": "neon",
+    "winner": "greedy",
+    "lineup": "greedy+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
