@@ -9401,6 +9401,78 @@
    },
    "lyrics_proven": true,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_fluid_811663.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "fluid",
+   "seed": 811663,
+   "window": [
+    56.89,
+    63.77
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a light bulb to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bulb",
+    "paint": "sunset",
+    "opener": "none",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.91,
+    "bass": 0.15,
+    "other": 0.34
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s03-s04_fluid_593418.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "fluid",
+   "seed": 593418,
+   "window": [
+    67.89,
+    75.76
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a bottle to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bottle",
+    "paint": "sunset",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.85,
+    "bass": 0.81,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
