@@ -164,6 +164,23 @@ def sea2(P, M):
     k0 = int(round(at * M.FPS)); return y, [], title, over, (k0, int(round(m * M.FPS)), lambda u: nyc.chart(u))
 
 
+def staten(P, M):
+    """One flight over the harbour (staten.py): the reference's whooshes, its boxed words, the map that the city turns into."""
+    import flight as FL, statenmap as SM
+    D = P['dur']; d = json.load(open(os.path.join(HERE, 'voicestaten', 'read.json'))); A = FL.ST; m = song('subway-maintenance', M.SONG0, D); t = np.arange(len(m)) / SR; talk = np.zeros(len(m), np.float32); R = []
+    for a, w in zip(A, FL.SEC): talk[int(max(0, a - .12) * SR):int((a + w + .10) * SR)] = 1
+    q = int(.16 * SR); talk = np.convolve(np.pad(talk, q, 'edge'), np.ones(q) / q, 'same')[q:-q]; y = (m * (.72 - .43 * talk)[:, None]).astype(np.float32)
+    for x, a in zip(d, A):
+        v = load(os.path.join(HERE, 'voicestaten', x['wav']), 0, 30); k = np.nonzero(np.abs(v).max(1) > 1e-3)[0]; v = v[:k[-1] + 2000]; put(y, v / np.abs(v).max(), a, .84); L = ' '.join(x['lines']).split(); hw = x['heard']; i = 0; Q = [r for _, _, r in say([(a, L, hw)])]
+        for r in (q.split() for q in Q):
+            at = lambda j: a + hw[min(len(hw) - 1, int(round(j * (len(hw) - 1) / max(1, len(L) - 1))))][1]; T = [at(i + j) for j in range(len(r))] + [at(i + len(r)) if i + len(r) < len(L) else a + hw[-1][2] + .22]; i += len(r); R += [(T[j], T[j + 1], tuple(r), j, (T[j] - T[0]) / max(.1, T[-1] - T[0]) + (j + 1) / len(r) * .0) for j in range(len(r))]
+    def whoosh(at, n_, g, f=900):
+        n = int(n_ * SR); u = np.arange(n) / n; put(y, (lowpass(noise(n, int(at * 10)), f) * (np.sin(math.pi * u ** 1.4) ** 2)[:, None]).astype(np.float32), max(0, at), g)
+    whoosh(A[1] - .75, 1.1, 1.0); whoosh(A[2] - .5, 2.4, .8, 700); whoosh(FL.UP - .1, 1.5, 1.1, 1200); whoosh(FL.DOWN - .3, 1.3, 1.1, 1000); whoosh(A[6] + FL.SEC[6] * .42 - .1, 1.7, 1.0, 900)
+    n = int(1.2 * SR); u = np.arange(n) / SR; boom = lambda at, g: put(y, (np.sin(math.tau * (52 * u + 26 * (1 - np.exp(-u * 9)) / 9)) * np.exp(-u * 4.2))[:, None] * np.ones((1, 2), np.float32), at, g); boom(A[3] + .75, .5); boom(A[4] + .65, .7); boom(max(FL.DOWN + .35, A[5] + FL.SEC[5] * .62), .7)
+    return y.astype(np.float32), [], 'Subway Maintenance', lambda im, t: SM.over(im, t, R, 'Subway Maintenance')
+
+
 def ear(P, M):
     D = P['dur']; v, w = read(6, 8, P['st']); t = np.arange(int(D * SR)) / SR; y = song('silver-and-gold', P['song0'], D, True); g = np.interp(t, [a for a, _ in P['level']], [b for _, b in P['level']])[:, None]; y = (y * g).astype(np.float32)
     for a, x in v: put(y, x / np.abs(x).max(), a, .80)
@@ -194,7 +211,7 @@ def card(s, style):
     return im
 
 
-GLOW = dict(sea=.12, ear=.26)                                                                          # bright films glow less: at .8 the sand and the little phone's screen burned out
+GLOW = dict(sea=.12, ear=.26, staten=.3)                                                                          # bright films glow less: at .8 the sand and the little phone's screen burned out
 class Lens:
     glow = .8
     def __init__(self, C, title, extra=None):
@@ -229,7 +246,7 @@ def _one(x): return LENS(np.frombuffer(x[1], np.uint8).reshape(x[2]), x[0], x[0]
 
 def main():
     global LENS, FPS
-    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name.rstrip('2')); FPS = M.FPS; y, C, title, *more = globals()[name](P, M); over = more[0] if more else None; put_in = more[1] if more else None; name = name.rstrip('2'); Lens.glow = GLOW.get(name, .8); LENS = Pixels(title) if hasattr(M, 'PIX') else Lens(C, title, over or getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
+    name, parts, out = sys.argv[1], sys.argv[2], os.path.abspath(sys.argv[3]); M, P = film(name.rstrip('2')); FPS = M.FPS; y, C, title, *more = globals()[name](P, M); over = more[0] if more else None; put_in = more[1] if more else None; name = name.rstrip('2'); Lens.glow = GLOW.get(name, .8); LENS = Pixels(title) if hasattr(M, 'PIX') else Lens(C, title, over or getattr(M, 'overlay', None) and (lambda im, t: M.overlay(im, t, P))); setattr(LENS, 'cr', Image.new('RGBA', (W, H))) if name == 'staten' else None; tmp = out[:-4] + '.wav'; pk = np.abs(y).max(); y = np.tanh(y * 1.05) if pk > 1 else y
     o = wave.open(tmp, 'wb'); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((np.clip(y, -1, 1) * 32000).astype('<i2').tobytes()); o.close()
     ps = sorted(glob.glob(os.path.join(parts, name + '_p*.mp4')), key=lambda p: int(re.search(r'_p(\d+)\.', p)[1])); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', ps[0]]).decode().strip().split(','))
     fix = {}                                                                                      # pictures drawn again (NAME_f105-134.mp4) take the place of the first ones; the shorter span is the later one

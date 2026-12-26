@@ -1,1 +1,1 @@
-{"set": "staten", "read": ["0/1"], "jobs": []}
+{"jobs": [{"film": "staten", "name": "st0", "frames": [0, 46, 54, 62, 100], "w": 720, "spp": 20}, {"film": "staten", "name": "st1", "frames": [130, 142, 158, 176, 196], "w": 720, "spp": 20}, {"film": "staten", "name": "st2", "frames": [208, 216, 224, 338, 346], "w": 720, "spp": 20}, {"film": "staten", "name": "st3", "frames": [372, 404, 424, 440, 456], "w": 720, "spp": 20}, {"film": "staten", "name": "st4", "frames": [464, 470, 476, 483], "w": 720, "spp": 20}]}

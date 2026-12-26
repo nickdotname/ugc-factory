@@ -129,8 +129,11 @@ class Way:
     def head(self, s): a, b = self.at(max(0, s - .3)), self.at(min(self.len, s + .3)); return (b - a).normalized()
 
 
-def viaduct(W, way, s0, s1, land=lambda s: 0.0):
-    """Steel el: two tracks on ties, girders, legs, a walk and a rail on either side."""
+def steelwork(): return (('tie', flat('#7a5038', .9)), ('rail', flat('#d8c0b0', .3, 1)), ('steel', flat('#5a6a72', .55, .4)), ('walk', flat('#a89c94', .9)))
+
+
+def viaduct(W, way, s0, s1, land=lambda s: 0.0, parent=None, mats=None):
+    """Steel el: two tracks on ties, girders, legs, a walk and a rail on either side. (parent: a stretch that can move; mats: paints shared by many.)"""
     boxes = dict(tie=[], rail=[], steel=[], walk=[]); up = Vector((0, 0, 1))
     def bar(k, c, f, l, w, h): r = f.cross(up if abs(f.z) < .9 else Vector((1, 0, 0))).normalized(); q = r.cross(f).normalized(); boxes[k].append([c + f * (a * l / 2) + r * (b * w / 2) + q * (d * h / 2) for a in (-1, 1) for b in (-1, 1) for d in (-1, 1)])
     s = s0
@@ -147,15 +150,20 @@ def viaduct(W, way, s0, s1, land=lambda s: 0.0):
         for x in (-.42, .42): bar('steel', p + r * x - up * (.2 + h / 2), up, h, .10, .10); bar('steel', Vector((p.x, p.y, g + .1)) + r * x, up, .5, .26, .26)
         for a in (-1, 1): d = (r * a * .84 - up * min(.9, h * .8)); bar('steel', p - up * (.35 + min(.9, h * .8) / 2), d.normalized(), d.length, .035, .035)
         s += 2.2
-    for k, m in (('tie', flat('#7a5038', .9)), ('rail', flat('#d8c0b0', .3, 1)), ('steel', flat('#5a6a72', .55, .4)), ('walk', flat('#a89c94', .9))):
-        V = [v for b in boxes[k] for v in b]; F = [tuple(8 * i + j for j in q) for i in range(len(boxes[k])) for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]; me = bpy.data.meshes.new(k); me.from_pydata([tuple(v) for v in V], [], F); me.materials.append(None); W.put(me, m)
+    for k, m in (mats or steelwork()):
+        V = [v for b in boxes[k] for v in b]; F = [tuple(8 * i + j for j in q) for i in range(len(boxes[k])) for q in ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))]; me = bpy.data.meshes.new(k); me.from_pydata([tuple(v) for v in V], [], F); me.materials.append(None); W.put(me, m, parent=parent)
+
+
+def put_car(way, c, LEN, side, d):
+    a, b = way.at(c - LEN * .4), way.at(c + LEN * .4); f = (b - a).normalized() * (-d); r = way.head(c).cross(Vector((0, 0, 1))).normalized(); return way.at(c) + r * side + Vector((0, 0, .05)), (0, 0, math.atan2(f.x, -f.y))
 
 
 def train(W, way, s, letter, col, ink, cars=8, side=-.21, back=False):
-    """A silver train, its nose at distance s, running down the line (back: up the line). Cars 18 metres long."""
+    """A silver train, its nose at distance s (or s(t), when it runs), going down the line (back: up the line). Cars 18 metres long."""
     st, dk, roof, lit = flat('#c8ccd2', .32, .75), flat('#20242c', .25), flat('#8c9096', .5, .5), glowing('#e8c890', '#ffd890', 1.0); LEN = 1.84; d = -1 if not back else 1
     for k in range(cars):
-        c = s + d * (LEN / 2 + k * LEN); a, b = way.at(c - LEN * .4), way.at(c + LEN * .4); f = (b - a).normalized() * (-d); p = way.at(c); r = way.head(c).cross(Vector((0, 0, 1))).normalized(); g = W.group(p + r * side + Vector((0, 0, .05)), (0, 0, math.atan2(f.x, -f.y)), 1)      # faces -y
+        stand = lambda n, k=k: put_car(way, n + d * (LEN / 2 + k * LEN), LEN, side, d); q0 = stand(s(0) if callable(s) else s); g = W.group(q0[0], q0[1], 1)      # faces -y
+        if callable(s): W.move(g, lambda t, stand=stand: dict(zip(('loc', 'rot'), stand(s(t)))))
         W.box((.30, LEN - .06, .27), st, (0, 0, .175), bev=.03, parent=g); W.box((.24, LEN - .10, .05), roof, (0, 0, .325), bev=.02, parent=g); W.box((.26, LEN - .16, .05), dk, (0, 0, .02), bev=.01, parent=g)
         for q in (-1, 1):
             W.box((.004, LEN - .10, .014), dk, (q * .151, 0, .128), bev=0, parent=g); [W.box((.006, LEN - .10, .008), st, (q * .1515, 0, .055 + .017 * j), bev=0, parent=g) for j in range(4)]

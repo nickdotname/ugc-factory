@@ -13,7 +13,7 @@ smooth = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0.0, min(1.0, u)))
 
 class Set:
     """What a shot can ask of the picture: haze, light on the sea floor, things to do each frame."""
-    def __init__(self, sc, W): self.sc, self.W, self.fog, self.caustic, self.each, self.exposure, self.dof, self._w = sc, W, None, 0.0, [], None, None, []
+    def __init__(self, sc, W): self.sc, self.W, self.fog, self.caustic, self.each, self.exposure, self.dof, self.blur, self._w = sc, W, None, 0.0, [], None, None, False, []
 
     def dress(self):
         """Haze by distance on every surface (cheap: no volume), and rippling light on whatever faces up."""
@@ -64,6 +64,21 @@ def pose(moves, t):
         o.location, o.rotation_euler, o.scale = L, R, [max(1e-4, x) for x in S]
 
 
+def smear(sc, cam, moves, view, t, h):
+    """Half a picture's worth of movement in the picture (S.blur): where the camera and whatever moves stood a moment before and after."""
+    sc.render.use_motion_blur = True; sc.render.motion_blur_shutter = 1.0; seen = {}
+    for fr, q in ((0, t - h), (2, t + h)):
+        q = max(0, q); pose(moves, q); v = view(q); d = Vector(v[1]) - Vector(v[0]); cam.location = Vector(v[0]); cam.rotation_quaternion = d.to_track_quat('-Z', 'Y')
+        for o in [cam] + [m[0] for m in moves]:
+            now = (o.location.copy(), (o.rotation_quaternion if o is cam else o.rotation_euler).copy())
+            if fr == 0: seen[o.name] = now; o.animation_data and o.animation_data_clear()
+            elif o.name in seen and (seen[o.name][0] - now[0]).length > 1e-4 or o is cam:
+                w = 'rotation_quaternion' if o is cam else 'rotation_euler'; a = seen.pop(o.name)
+                for g, (l, r) in ((0, a), (2, now)): o.location = l; setattr(o, w, r); o.keyframe_insert('location', frame=g); o.keyframe_insert(w, frame=g)
+                for c in o.animation_data.action.fcurves: [setattr(k, 'interpolation', 'LINEAR') for k in c.keyframe_points]
+    pose([m for m in moves if not m[0].animation_data], t); sc.frame_set(1)
+
+
 def ortho(cam, cd, tall, h):
     """Seen without perspective, `tall` high; the camera only ever stands on whole pixels, so that nothing crawls while it glides."""
     cd.type = 'ORTHO'; cd.ortho_scale = tall; px = tall / h; q = cam.rotation_quaternion; r, u, b = (q @ Vector(a) for a in ((1, 0, 0), (0, 1, 0), (0, 0, 1))); p = cam.location; cam.location = r * round(p.dot(r) / px) * px + u * round(p.dot(u) / px) * px + b * p.dot(b)
@@ -92,6 +107,7 @@ def main(job, out):
     elif 'span' in J: want = list(range(*J['span']))                                               # pictures drawn again: finish.py lays them over the parts
     else:
         a, of = map(int, J['part'].split('/')); keep = [f for f in range(n) if not J.get('shots') or any(P['shots'][k]['t0'] <= f / fps < P['shots'][k]['t1'] for k in J['shots'])]; m = len(keep); want = keep[m * a // of:m * (a + 1) // of]
+        if P.get('skip'): real = [f for f in keep if not P['skip'][0] <= f / fps <= P['skip'][1]]; m = len(real); lo, hi = real[m * a // of] if a else keep[0], real[m * (a + 1) // of] if a + 1 < of else keep[-1] + 1; want = [f for f in keep if lo <= f < hi]      # an even share of what is really drawn
     name = J.get('name', J['film']); files = []; took = []; t00 = time.time()
     for k, sh in enumerate(P['shots']):
         fr = [f for f in want if sh['t0'] - 1e-6 <= f / fps < sh['t1'] - 1e-6]
@@ -99,10 +115,14 @@ def main(job, out):
         sc, cam, cd = scene(w, spp, sh.get('bg', ('#0a1018', .3))); W = kit.World(sh.get('seed', k + 1)); W.phase = P.get('phase', W.phase); W.beat = P.get('beat', W.beat); W.t0 = sh['t0']; S = Set(sc, W); tic = time.time()
         view = sh['make'](W, S, dict(sh, dur=sh['t1'] - sh['t0'], plan=P)); S.dress(); sc.view_settings.exposure = S.exposure or 0.0; pix = pixel_art(F, sc, S, cam, out) if hasattr(F, 'PIX') else None; print('built %s %d %s in %.1f s, %d things' % (name, k, sh['make'].__name__, time.time() - tic, len(bpy.data.objects)), flush=True)
         for f in fr:
-            t = f / fps - sh['t0']; tic = time.time(); pose(W.moves, t); S.ripple(t + sh['t0']); [fn(t) for fn in S.each]; v = view(t); p, look, fov = Vector(v[0]), Vector(v[1]), v[2]; roll = v[3] if len(v) > 3 else 0
-            q = (look - p).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), roll); cam.location = p; cam.rotation_quaternion = q; ortho(cam, cd, -fov, w * 16 // 9) if fov < 0 else setattr(cd, 'lens', 12 / math.tan(math.radians(fov) / 2)); cd.dof.use_dof = S.dof is not None
+            t = f / fps - sh['t0']; tic = time.time(); [m[0].animation_data and m[0].animation_data_clear() for m in W.moves] if S.blur else None; pose(W.moves, t); S.ripple(t + sh['t0']); [fn(t) for fn in S.each]; v = view(t); p, look, fov = Vector(v[0]), Vector(v[1]), v[2]; roll = v[3] if len(v) > 3 else 0
+            q = (look - p).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), roll); cam.location = p; cam.rotation_quaternion = q; S.blur and smear(sc, cam, W.moves, view, t, .5 / fps); ortho(cam, cd, -fov, w * 16 // 9) if fov < 0 else setattr(cd, 'lens', 12 / math.tan(math.radians(fov) / 2)); cd.dof.use_dof = S.dof is not None
             if S.dof: cd.dof.focus_distance = (Vector(S.dof[0](t) if callable(S.dof[0]) else S.dof[0]) - p).length; cd.dof.aperture_fstop = S.dof[1]
-            path = os.path.join(out, '%s_%05d.png' % (name, f)); sc.render.filepath = path; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); pix and pix(path, t, v); files.append(path); took.append('%d:%.0f' % (f, time.time() - tic)); print('frame %d (%.2f s) %.1f s' % (f, f / fps, time.time() - tic), flush=True)
+            path = os.path.join(out, '%s_%05d.png' % (name, f)); sc.render.filepath = path
+            if P.get('skip') and P['skip'][0] <= f / fps <= P['skip'][1]:                         # the film draws these some other way (a map)
+                from PIL import Image
+                Image.new('RGB', (w, w * 16 // 9)).save(path); files.append(path); continue
+            bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); pix and pix(path, t, v); files.append(path); took.append('%d:%.0f' % (f, time.time() - tic)); print('frame %d (%.2f s) %.1f s' % (f, f / fps, time.time() - tic), flush=True)
     if sheet:
         from PIL import Image
         ims = [Image.open(p).convert('RGB') for p in files]; c = min(6, len(ims)); s = Image.new('RGB', (w * c, w * 16 // 9 * ((len(ims) + c - 1) // c)))
