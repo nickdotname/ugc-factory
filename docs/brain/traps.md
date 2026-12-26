@@ -27,6 +27,9 @@ Back to [[README]]. The older Clubs-era traps are in `CONTEXT.md` §7 and `HANDO
 - **"Opt in to future accounts" isn't enough for a brand-new Page:** `me/accounts` didn't list Tiny Code until
   Generate Access Token was run again and the new Page and account were ticked; then refresh `IG_TOKEN`.
 
+## Repeats
+- 2026-12-24, the L train rendered two nights running and posted twice in two days. Two holes, one after the other. (1) **A menu of one is never asked for:** `held` had the L made and only the 7 left; `choose()` and `freshen()` pass over a knob with a single option, so the renderer was asked for nothing, rolled its own dice over both films and drew the L. `last_one()` in nightly.py now asks by name, and a film `held` has ever made is dropped if it is drawn again. (2) **The booking hold shrinks with the menu:** with two subjects a subject's hold is (2 - 1) / posts a day, so a day, not `REPEAT_NIGHTS`. The hold stays (pages with short menus would post nothing), and what looks the same has its own week (`src/lookalike.py`).
+
 ## Queue and posting
 
 - **Render before studio = an empty day a day later.** Render is demand-driven; it used to run before the nightly
