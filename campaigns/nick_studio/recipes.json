@@ -4002,6 +4002,92 @@
    },
    "lyrics_proven": false,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s05_sides_673148.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "sides",
+   "seed": 673148,
+   "window": [
+    109.85,
+    116.4
+   ],
+   "plan": {
+    "caption": "Prologue: Before: pick a side.",
+    "window": [
+     130.37,
+     158.73
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      65
+     ],
+     [
+      "left",
+      65,
+      196
+     ],
+     [
+      "right",
+      196,
+      327
+     ],
+     [
+      "swap2",
+      327,
+      458
+     ],
+     [
+      "swap1",
+      458,
+      524
+     ],
+     [
+      "count",
+      524,
+      589
+     ],
+     [
+      "all",
+      589,
+      850
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "left",
+    "hits": "project",
+    "lift_db": {
+     "drums": 2.5,
+     "bass": -0.9
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "sprouts",
+    "palette": "candy",
+    "egg": "left",
+    "script": "choose",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.74,
+    "other": 0.14
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4313,9 +4399,10 @@
     "sprouts"
    ],
    "palette": [
-    "amber",
-    "lime",
-    "neon"
+    "candy",
+    "ember",
+    "royal",
+    "siren"
    ],
    "egg": [
     "right",
@@ -4349,7 +4436,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": null,
    "skit": null,
