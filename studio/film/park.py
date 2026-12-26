@@ -12,7 +12,7 @@ import land
 from land import smooth, back, at, glare, cottage, needle, whale, reparent_last, BAR, T0, FONT, PI
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 24
 SPOTS = dict(home=(-PI / 2, 5.0), lighthouse=(-PI / 2 + 1.15, 7.9), whale=(-PI / 2 - .95, 10.9), jelly=(-PI / 2 - .62, 5.6), wheel=(PI / 2, 6.0), house=(-PI / 2 + .58, 6.6)); land.SPOTS.clear(); land.SPOTS.update(SPOTS, cat=SPOTS['house'])
-UP = dict(lighthouse=2 * BAR - .1, serpent=-9, jelly=3 * BAR + .3, house=4 * BAR + .3, wheel=5 * BAR + .3, whale=6 * BAR + .2, cat=4 * BAR + .3); land.UP.clear(); land.UP.update(UP); DOWN = land.DOWN = 99.0
+UP = dict(lighthouse=2 * BAR + .28, serpent=-9, jelly=3 * BAR + .3, house=4 * BAR + .3, wheel=5 * BAR + .3, whale=6 * BAR + .2, cat=4 * BAR + .3); land.UP.clear(); land.UP.update(UP); DOWN = land.DOWN = 99.0
 
 
 def plan():
@@ -84,7 +84,7 @@ def nook(W, disc, a, r, s, col, name):
 # ---- the rides ---------------------------------------------------------------------------------------------------------------
 def track(a):
     """The coaster runs round the rim, over the sea of the groove."""
-    r = 10.35 + .35 * math.sin(3 * a + 1); z = 1.75 + 1.05 * math.sin(3 * a + .4) + .55 * math.sin(5 * a + 2.0); return Vector(at(a, r, z))
+    r = 10.35 + .35 * math.sin(3 * a + 1); z = 1.75 - .90 * math.cos(a + PI / 2) + .42 * math.sin(5 * a + 2.0); return Vector(at(a, r, z))
 
 
 def serpent(W, disc):
@@ -125,7 +125,7 @@ def watcher(W, disc):
     for k in range(n):
         u = k / (n - 1); p, d = co(u), (co(u + .01) - co(u - .01)).normalized(); rr = .33 * min(1, .22 + 1.9 * u); c = W.group(p, (0, -math.asin(d.z), math.atan2(d.y, d.x)), 1, g); W.ball(1, sk, (0, 0, 0), (.33, rr, rr), parent=c, sub=3); W.ball(1, be, (0, 0, -.08), (.32, rr * .84, rr * .84), parent=c, sub=3); W.flat([(-.14, 0), (.12, 0), (-.12, .24)], .05, fn, (0, 0, rr * .9), (PI / 2, 0, 0), .015, c) if k % 2 == 0 else None; W.move(c, lambda t, k=k: dict(sq=1 + .03 * math.sin((t + W.t0) * 1.44 - k * .12)))
     H = W.group(co(1) + Vector((.32, -.46, .34)), (0, .10, -PI / 2 + .25), .98, g); face(W, H, sk, be, fn, 1.0); W.move(H, lambda t: dict(dz=.05 * math.sin((t + W.t0) * 1.44), rz=.10 * math.sin((t + W.t0) * .9)))
-    for sx in (-1, 1): w_ = W.group(co(.86) + Vector((sx * .5, .3, .1)), (0, 0, sx * .2), 1, g); W.flat([(0, 0), (sx * .5, .75), (sx * 1.45, 1.05), (sx * 1.25, .55), (sx * 1.30, .15), (sx * .85, .18), (sx * .70, -.15), (sx * .35, .02)], .06, fn, parent=w_, bev=.025); W.move(w_, lambda t, sx=sx: dict(rz=sx * .12 * math.sin((t + W.t0) * 1.44)))
+    for sx in (-1, 1): w_ = W.group(co(.90) + Vector((sx * .22, .22, .0)), (0, 0, sx * .2), 1, g); W.flat([(0, 0), (sx * .5, .75), (sx * 1.45, 1.05), (sx * 1.25, .55), (sx * 1.30, .15), (sx * .85, .18), (sx * .70, -.15), (sx * .35, .02)], .06, fn, parent=w_, bev=.025); W.move(w_, lambda t, sx=sx: dict(rz=sx * .12 * math.sin((t + W.t0) * 1.44)))
     W.move(g, lambda t: dict(scale=grow('lighthouse', t + W.t0)))
 
 
@@ -146,7 +146,7 @@ def jelly(W, disc):
     a, r = SPOTS['jelly']; g = W.group(at(a, r, .3), (0, 0, a + PI / 2), 1, disc); b = W.group((0, 0, 3.6), parent=g); W.move(b, lambda t: dict(dz=.22 * math.sin((t + W.t0) * 1.44), sq=1 + .05 * math.sin((t + W.t0) * 2.88)))
     pr = [(1.75 * math.sin(q), 1.35 * math.cos(q)) for q in [PI / 2 * j / 14 for j in range(15)]] + [(1.66, -.16), (1.50, -.06)]; W.lathe(pr, veil(W, '#ff7ad0', .20, 1.5), parent=b, n=64); W.lathe([(1.15 * math.sin(q), .85 * math.cos(q)) for q in [PI / 2 * j / 10 for j in range(11)]], veil(W, '#ffd0f0', .30, 1.7), (0, 0, .08), parent=b, n=48); W.ball(.30, W.mat('#ffe3a0', 'plastic', glow=4), (0, .5, .62), sub=3, parent=b)
     f = W.group((0, 0, 0), parent=b); [eye(W, f, (sx * .55, -1.50, .42), .26, '#8d5bff', (sx * -.12, -.15), None, sx, 1.4) for sx in (-1, 1)]; W.wire([(-.20, -1.70, .12), (0, -1.74, .02), (.20, -1.70, .12)], .035, W.mat('#5a1048', 'candy'), parent=f)
-    sp = W.group(parent=b); W.move(sp, lambda t: dict(rz=(t + W.t0) * .72)); gd = W.mat('#ffd257', 'metal'); W.ring(1.55, .07, gd, (0, 0, -.10), parent=sp); W.ring(1.62, .05, gd, (0, 0, -2.62), parent=sp)
+    sp = W.group(parent=b); W.move(sp, lambda t: dict(rz=(t + W.t0) * 1.25)); gd = W.mat('#ffd257', 'metal'); W.ring(1.55, .07, gd, (0, 0, -.10), parent=sp); W.ring(1.62, .05, gd, (0, 0, -2.62), parent=sp)
     for k in range(24): q = TAU * k / 24; W.ball(.065, W.mat(['#ffd257', '#7df5ff', '#ffffff'][k % 3], 'plastic', glow=11), (1.62 * math.cos(q), 1.62 * math.sin(q), -.12), sub=2, parent=sp)
     for k in range(8):
         q = TAU * k / 8; c = W.group((1.42 * math.cos(q), 1.42 * math.sin(q), 0), (0, 0, q + PI / 2), 1, sp); W.wire([(0, 0, -.1), (.07, .04, -.8), (-.07, -.03, -1.6), (.05, .02, -2.3), (0, 0, -2.75)], .045, W.mat('#ff9ae0', 'plastic', glow=.9), parent=c)
@@ -170,13 +170,13 @@ def spirit(W, disc):
         P = [(sx * .20, .02, .42), (sx * .50, .05, .95), (sx * 1.05, .0, 1.35), (sx * 1.65, -.10, 1.55), (sx * 2.15, -.20, 2.00)]; W.wire(P, .085, gd, parent=H)
         for (x, y, z), (dx, dy, dz) in (((sx * .50, .05, .95), (sx * -.12, -.05, .85)), ((sx * 1.05, 0, 1.35), (sx * .10, -.10, .95)), ((sx * 1.55, -.08, 1.52), (sx * .12, .15, .80)), ((sx * 1.55, -.08, 1.52), (sx * .75, -.35, .10)), ((sx * .85, .02, 1.22), (sx * .25, -.80, .18))): W.wire([(x, y, z), (x + dx * .5 + sx * .10, y + dy * .5, z + dz * .5), (x + dx, y + dy, z + dz)], .055, gd, parent=H); W.ball(.075, W.mat(['#8dfff0', '#ff9ae0', '#ffe28a'][len(tips) % 3], 'plastic', glow=9), (x + dx, y + dy, z + dz), sub=2, parent=H); tips.append(1)
         for k, (x, y, z, L) in enumerate(((sx * 1.05, -.05, 1.32, 2.55), (sx * 1.62, -.12, 1.50, 2.75), (sx * 2.30, -.43, 1.62, 2.65), (sx * 1.10, -.78, 1.38, 2.6))):                                   # a swing on every branch
-            q = W.group((x, y, z), parent=H); c = W.mat('#ffe9b0', 'metal'); [W.cyl(.014, L, c, (dx, 0, -L), parent=q, n=6) for dx in (-.16, .16)]; W.box((.46, .26, .06), W.mat(COLS[(k + (sx > 0) * 3) % 7], 'candy'), (0, 0, -L), bev=.02, parent=q); imp(W, q, (0, 0, -L + .02), k * 2 + (sx > 0), .92, True); W.move(q, lambda t, k=k, sx=sx: dict(rx=.42 * math.sin((t + W.t0) * 2.88 / 1.5 + k * 1.1 + sx), ry=.06 * math.sin(t * 2 + k)))
+            q = W.group((x, y, z), parent=H); c = W.mat('#ffe9b0', 'metal'); [W.cyl(.014, L, c, (dx, 0, -L), parent=q, n=6) for dx in (-.16, .16)]; W.box((.46, .26, .06), W.mat(COLS[(k + (sx > 0) * 3) % 7], 'candy'), (0, 0, -L), bev=.02, parent=q); imp(W, q, (0, 0, -L + .02), k * 2 + (sx > 0), .92, True); W.move(q, lambda t, k=k, sx=sx: dict(rx=.55 * math.sin((t + W.t0) * 2.88 + k * 1.1 + sx), ry=.06 * math.sin(t * 2 + k)))
     W.lamp((-.5, -2.6, 3.4), 170, '#d8ffe0', .6, g); W.lamp((0, -1.6, 4.4), 110, '#ffe9b0', .4, g); [imp(W, g, (x, y, 0), k + 3, 1.05, k == 0) for k, (x, y) in enumerate(((2.3, -1.6), (-2.6, -1.9), (-3.1, -1.5)))]; W.move(g, lambda t: dict(scale=grow('house', t + W.t0)))
 
 
 def giant(W, disc):
     """The Wheel, and who turns it."""
-    a, r = SPOTS['wheel']; g = W.group(at(a, r, .3), (0, 0, a - PI / 2), 1, disc); wt, R = W.mat('#ffe7b0', 'metal'), 2.45; Z = R + .85; wv = .55; hub = (0, 0, Z); spin = W.group(hub, parent=g); W.move(spin, lambda t: dict(ry=(t + W.t0) * wv)); W.move(g, lambda t: dict(scale=grow('wheel', t + W.t0)))
+    a, r = SPOTS['wheel']; g = W.group(at(a, r, .3), (0, 0, a - PI / 2), 1, disc); wt, R = W.mat('#ffe7b0', 'metal'), 2.45; Z = R + .85; wv = 1.05; hub = (0, 0, Z); spin = W.group(hub, parent=g); W.move(spin, lambda t: dict(ry=(t + W.t0) * wv)); W.move(g, lambda t: dict(scale=grow('wheel', t + W.t0)))
     for y in (-.28, .28):
         W.ring(R, .055, wt, (0, y, 0), (PI / 2, 0, 0), spin); W.ring(R * .80, .03, wt, (0, y, 0), (PI / 2, 0, 0), spin)
         for k in range(16): W.wire([(R * .80 * math.cos(TAU * k / 16), y, R * .80 * math.sin(TAU * k / 16)), (R * math.cos(TAU * (k + .5) / 16), y, R * math.sin(TAU * (k + .5) / 16))], .022, wt, parent=spin, smooth=False)
@@ -195,6 +195,15 @@ def giant(W, disc):
     W.lamp((0, -2.2, R + 1.4), 330, '#ffb0c8', .6, g); W.lamp((0, -.2, 1.0), 90, '#7de8ff', .5, g); [imp(W, g, (x, -1.9 - .3 * (k % 2), 0), k + 1, 1.05, k == 2) for k, x in enumerate((-1.5, -.8, 1.2, 1.9))]
 
 
+def arrive(W, disc, k, R):
+    """Where the needle touched: light comes down, a ring runs out, sparks, and somebody is there."""
+    a, r = SPOTS[k]; g = W.group(at(a, r, .36), parent=disc); t0 = UP[k]; gl = W.mat('#fff0b0', 'plastic', glow=12); u = lambda t: t + W.t0 - t0
+    c = W.lathe([(1.0, 0), (.55, 14)], glare(W, '#fff0c0', .75), parent=g); W.move(c, lambda t: dict(sq3=(max(1e-3, R * .5 * smooth((u(t) + .28) / .2) * (1 - smooth((u(t) - .25) / .5))),) * 2 + (1,), hide=not -.28 < u(t) < .75))
+    for d, w in ((0, .05), (.14, .03)): q = W.ring(1, w, gl, parent=g, n=80, k=8); W.move(q, lambda t, d=d: dict(scale=max(.01, R * 1.5 * smooth((u(t) - d) / .8)), hide=not 0 < u(t) - d < .8))
+    for j in range(46):
+        q, v, vz, s = W.r.uniform(0, TAU), W.r.uniform(.5, 1.5) * R, W.r.uniform(3, 8), W.r.uniform(.035, .08); o = W.ball(s, W.mat(['#ffe28a', '#ff9ae0', '#8dfff0'][j % 3], 'plastic', glow=12), parent=g, sub=2); W.move(o, lambda t, q=q, v=v, vz=vz: (lambda x: dict(dx=v * x * math.cos(q), dy=v * x * math.sin(q), dz=vz * x - 4.2 * x * x, scale=max(.01, 1 - x / 1.5), hide=not 0 < x < 1.45))(u(t) - .05))
+
+
 # ---- the place ---------------------------------------------------------------------------------------------------------------
 def aurora(W, r0, a0, a1, z, h, col, amp, k0):
     import bpy, bmesh
@@ -209,14 +218,15 @@ def aurora(W, r0, a0, a1, z, h, col, amp, k0):
 
 
 def town(W, S, o):
-    W.turn = lambda g: .035 * g; vw = o['view']; r = random.Random(11); disc = W.group(); W.move(disc, lambda t: dict(rz=W.turn(t + W.t0))); W.t0 = o['t0']; W.lead = {'serpent': -PI / 2 + .25, 'jelly': .3, 'house': PI - .2, 'wheel': -.2, 'lighthouse': PI, 'wide': -PI / 2 - .1}.get(vw, -PI / 2 + 1.1) - .62 * W.t0; vin = W.mat('#1c1838', 'candy')
+    W.turn = lambda g: .035 * g; vw = o['view']; r = random.Random(11); disc = W.group(); W.move(disc, lambda t: dict(rz=W.turn(t + W.t0))); W.t0 = o['t0']; W.lead = {'serpent': -PI / 2 + .25, 'jelly': .3, 'house': PI - .2, 'wheel': -.2, 'lighthouse': PI, 'wide': -PI / 2 - .1}.get(vw, -PI / 2 + 1.1) - .62 * W.t0; vin = W.mat('#1c1838', 'plastic')
     W.lathe([(0, -.55), (11.6, -.55), (12.0, -.3), (12.0, .02), (11.8, .10)] + [(11.8 - .1 * k, .10 + .035 * (k % 2)) for k in range(26)] + [(9.15, .06), (0, .06)], vin, parent=disc, n=160); W.ring(11.95, .05, W.mat('#8f7bff', 'plastic', glow=3), (0, 0, -.12), parent=disc, n=160, k=8)
     W.lathe([(2.35, .06), (2.4, .26), (2.6, .32), (9.0, .32), (9.25, .22), (9.32, .06)], W.mat('#3f8f7c', 'felt', scale=.35), parent=disc, n=120); path = W.mat('#b9a8e8', 'card', glow=.05); edge = W.mat('#6ff0e0', 'plastic', glow=2.2)
     for R in (3.55, 6.15, 8.45): W.lathe([(R - .24, .32), (R - .22, .345), (R + .22, .345), (R + .24, .32)], path, parent=disc, n=120); [W.ring(R + q * .27, .018, edge, (0, 0, .34), parent=disc, n=140, k=6) for q in (-1, 1)]
     for k in range(6): q = TAU * k / 6 + .3; W.box((6.4, .34, .05), path, at(q, 5.8, .322), (0, 0, q), .02, disc)
     W.lathe([(0, .2), (2.2, .2), (2.3, .16), (2.32, .05)], W.mat('#ff5f9a', 'card', glow=.10), parent=disc, n=80); W.lathe([(1.5, .205), (1.54, .215), (1.58, .205)], W.mat('#fff2da', 'card', glow=.8), parent=disc, n=80); W.words('SIDE A', .62, W.mat('#fff2da', 'card', glow=.8), (0, -.9, .215), (0, 0, 0), .02, FONT, disc); W.words('close quarters', .27, W.mat('#fff2da', 'card', glow=.8), (0, .95, .215), (0, 0, 0), .02, FONT, disc)
-    W.cyl(.12, 1.5, W.mat('#d9d6e2', 'metal'), (0, 0, .2), parent=disc); W.ball(.30, W.mat('#8dfff0', 'plastic', glow=9), (0, 0, 1.9), parent=disc); W.lamp((0, 0, 2.1), 160, '#8dfff0', .3, disc)
-    nook(W, disc, *SPOTS['home'], 1.25, '#e8407a', 'your name'); hs = [(-PI / 2 + .30, 4.75, .95, '#6b5cff'), (-PI / 2 - .30, 4.55, .9, '#19b7a4'), (-PI / 2 - .62, 8.1, .8, '#ff8a3c'), (.75, 7.2, 1.0, '#e8407a'), (PI - .85, 7.3, 1.0, '#6b5cff'), (PI + .2, 4.8, 1.0, '#ff8a3c'), (PI - .25, 7.2, .9, '#19b7a4'), (.05, 4.7, 1.0, '#6b5cff')]
+    if vw != 'wheel': W.cyl(.12, 1.5, W.mat('#d9d6e2', 'metal'), (0, 0, .2), parent=disc); W.ball(.30, W.mat('#8dfff0', 'plastic', glow=9), (0, 0, 1.9), parent=disc)
+    W.lamp((0, 0, 2.1), 160, '#8dfff0', .3, disc)
+    nook(W, disc, *SPOTS['home'], 1.25, '#e8407a', 'your name'); hs = [(-PI / 2 + .30, 4.75, .95, '#6b5cff'), (-PI / 2 - .30, 4.55, .9, '#19b7a4'), (.75, 7.2, 1.0, '#e8407a'), (PI - .85, 7.3, 1.0, '#6b5cff'), (PI + .2, 4.8, 1.0, '#ff8a3c'), (PI - .25, 7.2, .9, '#19b7a4'), (.05, 4.7, 1.0, '#6b5cff')]
     for k, (q, rr, s, c) in enumerate(hs): nook(W, disc, q, rr, s, c, '')
     taken = [(at(*SPOTS[k]), q) for k, q in dict(home=1.5, lighthouse=1.6, jelly=2.7, wheel=3.4, house=3.0).items()] + [(at(q, rr), 1.2) for q, rr, _, _ in hs]; n = 0; tries = 0
     while n < 84 and tries < 4000:
@@ -226,9 +236,9 @@ def town(W, S, o):
         if n % 2 or low: [shroom(W, disc, p[0] + .28 * j * math.cos(q * 9 + j), p[1] + .28 * j * math.sin(q * 9 + j), .3, r.uniform(.28, .6) * (1 if low else 1.9) / (1 + .5 * j), n + j, not low) for j in range(3)]
         else: pine(W, disc, p[0], p[1], .3, r.uniform(.8, 1.35), r.choice(['#2f7f86', '#3a5fa8', '#5a4aa0', '#2f8f6a']))
         n += 1
-    for k in range(110): q, rr = r.uniform(0, TAU), r.uniform(2.6, 9.1); W.ball(r.uniform(.022, .05), W.mat(['#7dffe0', '#ff9ae0', '#ffe28a', '#9ab8ff'][k % 4], 'plastic', glow=5), at(q, rr, .36), sub=1, parent=disc)
+    for k in range(110): q, rr = r.uniform(0, TAU), r.uniform(2.6, 9.1); W.ball(r.uniform(.022, .05), W.mat(['#7dffe0', '#ff9ae0', '#ffe28a', '#9ab8ff'][k % 4], 'plastic', glow=5), at(q, rr, .36), sub=2, parent=disc)
     ff = W.mat('#ffe98a', 'plastic', glow=14)
-    for k in range(120): q, rr, zz = r.uniform(0, TAU), r.uniform(1, 11), r.uniform(.5, 4.2); f = W.ball(.026, ff, at(q, rr, zz), sub=1, parent=disc); W.move(f, lambda t, k=k: dict(dx=.3 * math.sin((t + W.t0) * .8 + k), dy=.3 * math.cos((t + W.t0) * .7 + k * 2), dz=.2 * math.sin((t + W.t0) * 1.1 + k), scale=max(.05, .6 + .7 * math.sin((t + W.t0) * 3 + k * 1.7))))
+    for k in range(120): q, rr, zz = r.uniform(0, TAU), r.uniform(1, 11), r.uniform(.5, 4.2); f = W.ball(.026, ff, at(q, rr, zz), sub=2, parent=disc); W.move(f, lambda t, k=k: dict(dx=.3 * math.sin((t + W.t0) * .8 + k), dy=.3 * math.cos((t + W.t0) * .7 + k * 2), dz=.2 * math.sin((t + W.t0) * 1.1 + k), scale=max(.05, .6 + .7 * math.sin((t + W.t0) * 3 + k * 1.7))))
     pole = W.mat('#3b3366', 'metal')
     for R, m in ((3.55, 6), (6.15, 10), (8.45, 14)):
         for k in range(m):
@@ -237,7 +247,7 @@ def town(W, S, o):
             W.cyl(.03, .8, pole, p, parent=disc, n=8); W.ball(.11, W.mat(['#ffb84a', '#ff7ab8', '#7de8ff'][k % 3], 'plastic', glow=6), (p[0], p[1], p[2] + .88), sub=2, parent=disc)
             if k % 3 == 0: W.lamp((p[0], p[1], 1.3), 18, '#ffb45e', .1, disc)
     for k in range(12): q = r.uniform(0, TAU); R = [3.55, 6.15, 8.45][k % 3]; imp(W, W.group(at(q, R, .34), (0, 0, q + PI / 2), 1, disc), (0, 0, 0), k, 1.0, k % 4 == 0)
-    serpent(W, disc); watcher(W, disc); jelly(W, disc); spirit(W, disc); giant(W, disc); needle(W, disc) if vw in ('dive', 'serpent', 'jelly', 'wide') else None; n0 = len(W.col.objects); b = whale(W, disc); reparent_last(W, n0, b)
+    serpent(W, disc); watcher(W, disc); jelly(W, disc); spirit(W, disc); giant(W, disc); needle(W, disc) if vw in ('dive', 'serpent', 'jelly', 'wide') else None; [arrive(W, disc, k, q) for k, q in (('lighthouse', 1.5), ('jelly', 2.3), ('house', 2.6), ('wheel', 2.8))]; n0 = len(W.col.objects); b = whale(W, disc); reparent_last(W, n0, b)
     W.dome([(-1, '#1a1040'), (-.10, '#4a2a80'), (.02, '#7a4aa8'), (.12, '#3f3f98'), (.30, '#1d2a70'), (.6, '#101848'), (1, '#080c2c')], 220, (0, 0, 0), .9)
     mo = W.group((30, 165, 74), (.45, .35, 0)); W.ball(19, W.mat('#ffeccb', 'card', glow=.95, scale=.04), parent=mo, sub=5); W.lathe([(25 + 1.3 * k, .02 * (k % 2)) for k in range(12)], W.mat('#d9b8ff', 'plastic', glow=.75), parent=mo, n=120)                             # the moon has grooves too
     aurora(W, 185, .1, 2.6, 18, 62, '#4dffc0', 9, .4); aurora(W, 175, .9, 3.6, 30, 55, '#c07bff', 11, 2.1); aurora(W, 180, -3.0, -.4, 14, 50, '#4dd8ff', 9, 1.0)
@@ -250,10 +260,10 @@ def town(W, S, o):
     def cam(t):
         g = t + W.t0; e = smooth(t / D)
         if vw == 'dive':
-            q = -PI / 2 - .5 + .45 * e; h = P('home', .9)(g); far = Vector((math.cos(q) * 9, math.sin(q) * 9, 27)); a = SPOTS['home'][0] + W.turn(g); near = h + Vector((math.cos(a), math.sin(a), 0)) * 4.6 + Vector((.6, 0, 1.0)); return far.lerp(near, e ** 1.25), Vector((0, 0, 0)).lerp(h + Vector((.25, 0, 0)), e), 48 - 6 * e, -.25 * (1 - e)
-        if vw == 'serpent': a = -PI / 2 + .52 + W.turn(g); p = track(a - W.turn(g)); rot = Vector((math.cos(a), math.sin(a), 0)); return rot * (15.4 - .8 * e) + Vector((-1.0 * math.sin(a) * 2.6, 1.0 * math.cos(a) * 2.6, 2.6)), rot * 10.0 + Vector((0, 0, 1.9)), 54, .05
+            q = -PI / 2 - .5 + .45 * e; h = P('home', .9)(g); far = Vector((math.cos(q) * 9, math.sin(q) * 9, 27)); a = SPOTS['home'][0] + W.turn(g); near = h + Vector((math.cos(a), math.sin(a), 0)) * 5.4 + Vector((.7, 0, 1.0)); return far.lerp(near, e ** 1.25), Vector((0, 0, 0)).lerp(h + Vector((.45, 0, .1)), e), 48 - 6 * e, -.25 * (1 - e)
+        if vw == 'serpent': a = -PI / 2 + .52 + W.turn(g); p = track(a - W.turn(g)); rot = Vector((math.cos(a), math.sin(a), 0)); return rot * (15.4 - .8 * e) + Vector((-1.0 * math.sin(a) * 2.6, 1.0 * math.cos(a) * 2.6, 2.6)), rot * 10.0 + Vector((0, 0, 1.55)), 54, .05
         k = vw
         if k in ('lighthouse', 'jelly', 'house', 'wheel'):
             a = SPOTS[k][0] + W.turn(g); h = P(k)(g); out, side = Vector((math.cos(a), math.sin(a), 0)), Vector((-math.sin(a), math.cos(a), 0)); d, z, tz, fv, sd = dict(lighthouse=(9.2, 2.6, 3.1, 46, -2.4), jelly=(8.8, 2.3, 2.7, 50, -2.6), house=(9.6, 2.3, 2.7, 50, -1.9), wheel=(10.6, 2.3, 3.5, 52, 1.3))[k]; out = -out if k == 'wheel' else out; return h + out * (d + .5 - 1.1 * e) + side * (sd * (1 - .5 * e)) + Vector((0, 0, z + .3 * e)), h + Vector((0, 0, tz)), fv
-        q = -PI / 2 - .30 + .62 * e; return Vector((22.0 * math.cos(q), 22.0 * math.sin(q), 8.6 - .8 * e)), Vector((0, 0, 3.7)), 50
+        q = -PI / 2 - .34 + .40 * smooth(t / (D * .75)); p = Vector((21.5 * math.cos(q), 21.5 * math.sin(q), 8.4)); z = smooth((t - D * .60) / (D * .34)); a = SPOTS['home'][0] + W.turn(g); o_ = Vector((math.cos(a), math.sin(a), 0)); h = P('home', 0)(g); rr = 21.5 + (9.9 - 21.5) * z; near = o_ * rr + Vector((.75 * z, 0, 2.05 + 6.35 * (1 - z) ** .8 if z < 1 else 2.05)); return p.lerp(near, smooth(z * 1.6)), Vector((0, 0, 3.7)).lerp(h + Vector((.42, 0, 1.25)), z), 50 - 4 * z
     return cam
