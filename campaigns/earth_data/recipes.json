@@ -7652,6 +7652,60 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_drops_953372.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "drops",
+   "seed": 953372,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "place": "pennsylvania",
+    "apart": 180,
+    "km": [
+     439.3,
+     956.6,
+     3705.7
+    ],
+    "ends": [
+     [
+      39.569,
+      -76.098
+     ],
+     [
+      46.815,
+      -71.194
+     ],
+     [
+      29.11,
+      -89.265
+     ]
+    ],
+    "t0": 54.712,
+    "t1": 83.312,
+    "trial": true
+   },
+   "knobs": {
+    "place": "pennsylvania",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
