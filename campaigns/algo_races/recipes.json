@@ -5515,6 +5515,107 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_fight_401214.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "fight",
+   "seed": 401214,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "t0": 94.3311,
+    "t1": 112.6922,
+    "beats": 45,
+    "land": 40,
+    "rounds": 11165,
+    "lineup": [
+     "voronoi",
+     "wall",
+     "open",
+     "levy"
+    ],
+    "winner": "levy",
+    "shares": {
+     "voronoi": 0.2066,
+     "wall": 0.2256,
+     "open": 0.2103,
+     "levy": 0.3575
+    }
+   },
+   "knobs": {
+    "lineup": "voronoi-wall-open-levy",
+    "shape": "circle",
+    "start": "scatter",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s01_fight_669426.mp4",
+   "song": "suspended",
+   "section": "s01",
+   "style": "fight",
+   "seed": 669426,
+   "window": [
+    7.04,
+    29.53
+   ],
+   "plan": {
+    "t0": 7.7399,
+    "t1": 25.0476,
+    "beats": 45,
+    "land": 40,
+    "rounds": 11756,
+    "lineup": [
+     "spiral",
+     "walk",
+     "astar",
+     "frontier"
+    ],
+    "winner": "frontier",
+    "shares": {
+     "spiral": 0.1751,
+     "walk": 0.2647,
+     "astar": 0.2663,
+     "frontier": 0.2939
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "spiral-walk-astar-frontier",
+    "shape": "square",
+    "start": "cross",
+    "palette": "neon",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.58,
+    "drums": 0.76,
+    "bass": 0.32,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
