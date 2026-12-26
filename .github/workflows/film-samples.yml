@@ -1,0 +1,79 @@
+# Samples of the film formats (studio/film/) for review. Reads studio/film/try.json: {"read": true} has the free narrator read
+# studio/film/scripts.py; {"jobs": [...]} draws parts of a film in Blender. What comes out is committed to the same branch under
+# studio/film/tries/ (runs of a branch only, never main). Posts nothing, queues nothing.
+name: film-samples
+on:
+  push:
+    branches-ignore: [main]
+    paths: ["studio/film/try.json"]
+permissions:
+  contents: write
+concurrency: {group: "film-samples-${{ github.ref }}", cancel-in-progress: false}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}", read: "${{ steps.p.outputs.read }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json; d = json.load(open('studio/film/try.json')); print('jobs=' + json.dumps(d.get('jobs', []))); print('read=' + json.dumps(d.get('read', [])))
+          PY
+  read:
+    needs: plan
+    if: needs.plan.outputs.read != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy: {fail-fast: false, max-parallel: 4, matrix: {part: "${{ fromJSON(needs.plan.outputs.read) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env: {PART: "${{ matrix.part }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r studio/requirements.txt
+          python studio/film/scripts.py script.json
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          SCRIPT=script.json python -u studio/show/read.py chatter "$PART"
+      - uses: actions/upload-artifact@v4
+        with: {name: "voice-${{ strategy.job-index }}", path: out}
+  draw:
+    needs: plan
+    if: needs.plan.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy: {fail-fast: false, max-parallel: 8, matrix: {job: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - env: {JOB: "${{ toJSON(matrix.job) }}"}
+        run: |
+          bash scripts/apt_install.sh ffmpeg
+          sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri >/dev/null
+          pip install -q numpy pillow "bpy>=4.2,<5"
+          mkdir -p out; python -u studio/film/draw.py "$JOB" out 2>&1 | tail -60; ls -la out
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "draw-${{ strategy.job-index }}", path: out}
+  keep:
+    needs: [plan, read, draw]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {REF: "${{ github.ref_name }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: "/tmp/a"}
+      - run: |
+          pip install -q soundfile
+          if ls /tmp/a/voice-* >/dev/null 2>&1; then mkdir -p studio/film/voice; python studio/show/gather.py /tmp/a studio/film/voice; mkdir -p studio/film/tries; cat /tmp/a/voice-*/*.txt > studio/film/tries/takes.txt; fi
+          for d in /tmp/a/draw-*; do [ -d "$d" ] && mkdir -p studio/film/tries && cp "$d"/*.{jpg,mp4,txt} studio/film/tries/ 2>/dev/null; done
+          git config user.name cq-bot; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f studio/film/voice studio/film/tries 2>/dev/null || git add -f studio/film/tries
+          git commit -qm "film samples [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git push -q origin "HEAD:refs/heads/$REF" && exit 0; git pull -q --rebase origin "$REF"; sleep 5; done; exit 1
