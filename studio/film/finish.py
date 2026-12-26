@@ -177,8 +177,8 @@ def staten(P, M):
     def whoosh(at, n_, g, f=900):
         n = int(n_ * SR); u = np.arange(n) / n; put(y, (lowpass(noise(n, int(at * 10)), f) * (np.sin(math.pi * u ** 1.4) ** 2)[:, None]).astype(np.float32), max(0, at), g)
     whoosh(A[1] - .75, 1.1, 1.0); whoosh(A[2] - .5, 2.4, .8, 700); whoosh(FL.UP - .1, 1.5, 1.1, 1200); whoosh(FL.DOWN - .3, 1.3, 1.1, 1000); whoosh(A[6] + FL.SEC[6] * .42 - .1, 1.7, 1.0, 900)
-    n = int(1.2 * SR); u = np.arange(n) / SR; boom = lambda at, g: put(y, (np.sin(math.tau * (52 * u + 26 * (1 - np.exp(-u * 9)) / 9)) * np.exp(-u * 4.2))[:, None] * np.ones((1, 2), np.float32), at, g); boom(A[3] + .75, .5); boom(A[4] + .65, .7); boom(max(FL.DOWN + .35, A[5] + FL.SEC[5] * .62), .7)
-    return y.astype(np.float32), [], 'Subway Maintenance', lambda im, t: SM.over(im, t, R, 'Subway Maintenance')
+    n = int(1.2 * SR); u = np.arange(n) / SR; boom = lambda at, g: put(y, (np.sin(math.tau * (52 * u + 26 * (1 - np.exp(-u * 9)) / 9)) * np.exp(-u * 4.2))[:, None] * np.ones((1, 2), np.float32), at, g); boom(A[3] + .75, .5); boom(A[4] + .65, .7); boom(max(FL.DOWN + .35, A[5] + FL.SEC[5] - .34), .7)
+    return y.astype(np.float32), [], 'Subway Maintenance', lambda im, t: SM.over(im, t, R, 'Subway Maintenance'), None
 
 
 def ear(P, M):

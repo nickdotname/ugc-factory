@@ -69,8 +69,8 @@ def names(im, t, k):
 @functools.lru_cache(256)
 def boxed(words, k, u):
     """What is said, as the reference sets it: chunky words in a black box, a thin line on top that fills up."""
-    s = ' '.join(words); z = 76
-    while F(FAT, z).getlength(s) > 860: z -= 2
+    s = ' '.join(words); z = 86
+    while F(FAT, z).getlength(s) > 880: z -= 2
     f = F(FAT, z); w = f.getlength(s); im = Image.new('RGBA', (W, 200)); d = ImageDraw.Draw(im); x0, x1 = W / 2 - w / 2 - 36, W / 2 + w / 2 + 36; d.rounded_rectangle([x0, 34, x1, 166], 24, fill=(8, 9, 14, 238)); d.rounded_rectangle([x0 + 26, 44, x1 - 26, 50], 3, fill=(255, 255, 255, 60)); d.rounded_rectangle([x0 + 26, 44, x0 + 26 + max(6, (x1 - x0 - 52) * u), 50], 3, fill=GOLD); x = W / 2 - w / 2
     for j, a in enumerate(words): d.text((x, 108), a, font=f, fill=GOLD if j == k else WHT, anchor='lm'); x += f.getlength(a + ' ')
     return im
@@ -86,12 +86,12 @@ def over(im, t, R, title):
     if a > 0: m = chart(t); m.putalpha(int(255 * a)); im.alpha_composite(m); a > .97 and names(im, t, a)
     if a > .3: sh = Image.linear_gradient('L').resize((W, 620)).transpose(Image.FLIP_TOP_BOTTOM); im.alpha_composite(Image.merge('RGBA', [Image.new('L', (W, 620), v) for v in (8, 14, 40)] + [sh.point(lambda v: int(v * .75 * a))]))
     rows = None; t0 = 0
-    first = (('WHAT IF THE SUBWAY WENT TO', 66, WHT), ('STATEN', 214, YEL), ('ISLAND?', 214, YEL))
+    first = (('WHAT IF THE SUBWAY WENT TO', 70, WHT), (' ', 22, WHT), ('STATEN', 214, YEL), ('ISLAND?', 214, YEL))
     if t < B - .45: rows, t0 = first, -9
     elif C + .1 < t < D - .1: rows, t0 = (('%.1f MILES' % (2.0 * FL.smooth((t - C - .1) / max(.8, S[2] * .55))), 176, YEL), ('UNDER THE BAY', 96, WHT)), C + .1
     elif D + .75 < t < E: rows, t0 = (('10,400 FEET', 170, YEL), ('THE 1923 PLAN', 100, WHT)), D + .75
     elif E <= t < FL.DOWN + .1: v = drawn(t)[1]; rows, t0 = (((('10,400 FEET', 170, YEL), ('THE 1923 PLAN', 100, WHT)), -9) if v < .5 else ((('150 FEET', 210, YEL), ('DUG BY 1925', 100, WHT)), E + .65))
-    elif FL.DOWN + .35 < t < K - .1: rows, t0 = (('STOPPED.', 206, RED), ('1925', 110, WHT)), max(FL.DOWN + .35, G + S[5] * .62)
+    elif FL.DOWN + .35 < t < K - .1: rows, t0 = (('STOPPED.', 206, RED), ('1925', 110, WHT)), max(FL.DOWN + .35, G + S[5] - .34)
     if rows and t >= t0: lay(im, big(rows), 400, 1 if t0 < 0 else .55 + .45 * back((t - t0) / .22))
     if FL.DUR - .28 < t: lay(im, big(first), 400, .55 + .45 * back((t - FL.DUR + .28) / .26))                     # it runs back into the question
     if K - .05 < t < K + S[6] * .55:                                                                # the piece that is still there
