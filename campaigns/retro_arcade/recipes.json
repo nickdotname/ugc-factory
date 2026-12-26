@@ -3740,6 +3740,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_claw_300417.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "claw",
+   "seed": 300417,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": {
+    "t0": 76.4169,
+    "t1": 95.1089,
+    "route": [
+     "claw"
+    ],
+    "stunts": [],
+    "prize": "red",
+    "land": 16.2917,
+    "what": "it's always the last coin"
+   },
+   "knobs": {
+    "prize": "red",
+    "line": "it's always the last coin",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "offers": {
