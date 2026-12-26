@@ -17,6 +17,8 @@ Back to [[README]] · see [[styles]], [[learning]].
 4. **Wire it in:** `VISUAL['<style>'] = '<style>_video.py'` (or `LYRIC` if it shows lyrics) in `studio/nightly.py`;
    a target in `studio/nightly.yaml` (`campaign`, `style`, `per_night`, `join`); its subject knob in
    `scripts/dash_data.py` `WHAT` (and `SUBJECT` once #75 is in).
+   One sentence on what a viewer sees in `studio/reply_context.json` (never the answer), or the comment replies know
+   only the caption; facts that differ from video to video go in `details()` in `studio/reply_facts.py`.
 5. **Try it now** after merge: `studio.yml` with `campaign=<c>` and `set=knob=value` to force a look, or
    `try.yml` to make and post one immediately.
 6. Update [[styles]] and [[log]].

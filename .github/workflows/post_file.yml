@@ -35,8 +35,8 @@ jobs:
           git show "FETCH_HEAD:${{ inputs.path }}" > "$RUNNER_TEMP/v.mp4"
           ls -la "$RUNNER_TEMP/v.mp4"
       - name: Hold the post
-        env: {CAPTION: "${{ inputs.caption }}", AT: "${{ inputs.at }}", REPLACE: "${{ inputs.replace }}", AI_VOICE: "${{ inputs.ai_voice }}", TRIAL: "${{ inputs.trial }}", LOG: "${{ inputs.log }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
-        run: python studio/post_file.py --campaign "${{ inputs.campaign }}" --video "$RUNNER_TEMP/v.mp4" --song "${{ inputs.song }}" --caption "$CAPTION" --at "$AT" --log "$LOG" --replace "$REPLACE" --ai-voice "$AI_VOICE" --trial "$TRIAL"
+        env: {CAPTION: "${{ inputs.caption }}", AT: "${{ inputs.at }}", REPLACE: "${{ inputs.replace }}", AI_VOICE: "${{ inputs.ai_voice }}", TRIAL: "${{ inputs.trial }}", MADE: "${{ inputs.path }}", LOG: "${{ inputs.log }}", BUFFER_API_KEY: "${{ secrets.BUFFER_API_KEY }}"}
+        run: python studio/post_file.py --campaign "${{ inputs.campaign }}" --video "$RUNNER_TEMP/v.mp4" --song "${{ inputs.song }}" --caption "$CAPTION" --at "$AT" --log "$LOG" --replace "$REPLACE" --ai-voice "$AI_VOICE" --trial "$TRIAL" --made "$MADE"
       - name: Record it
         run: |
           git config user.name  "ugc-factory"
