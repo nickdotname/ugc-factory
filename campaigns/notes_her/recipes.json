@@ -3365,6 +3365,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_notes_her_14724.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "notes_her",
+   "seed": 14724,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "caption": "it adds up",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h188",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "black",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s01_notes_her_423544.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s01",
+   "style": "notes_her",
+   "seed": 423544,
+   "window": [
+    58.39,
+    65.25
+   ],
+   "plan": {
+    "caption": "real jeans",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "h202",
+    "kind": "self",
+    "look": "spectrum",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.44,
+    "bass": 0.76,
+    "other": 0.6
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
@@ -3455,14 +3531,12 @@
     "h174",
     "h175",
     "h176",
-    "h177",
     "h178",
     "h179",
     "h180",
     "h181",
     "h182",
     "h183",
-    "h184",
     "h185",
     "h186",
     "h187",
@@ -3645,7 +3719,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "notes_her": null,
    "punch_her": null,
