@@ -1,57 +1,47 @@
 {
-  "generated_at": "2026-12-25T12:02:00.432991Z",
+  "generated_at": "2026-12-26T02:34:27.029436Z",
   "items": [
     {
-      "id": "e4550ee7-bd9b-4834-a27d-b3f09d58cd88",
-      "scheduled_for": "2026-12-25T18:20:00-05:00",
-      "rendered_at": "2026-12-25T09:37:34.517875Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-25/e4550ee7-bd9b-4834-a27d-b3f09d58cd88.mp4",
-      "caption": "every part of Silver and Gold soloed in front of a crowd that only answers what is playing\nSilver and Gold – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems",
+      "id": "0c27be2f-c739-48e3-8c69-59268e9ba920",
+      "scheduled_for": "2026-12-26T18:20:00-05:00",
+      "rendered_at": "2026-12-26T02:34:27.029436Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_band-2026-12-26/0c27be2f-c739-48e3-8c69-59268e9ba920.mp4",
+      "caption": "we danced to our own song and then it got out of hand\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband",
       "title": null,
       "parts": {
-        "hook": "hook_07.mp4",
+        "hook": "hook_50.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.303,
-        "anchor_y": 0.599,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
+        "anchor_x": 0.364,
+        "anchor_y": 0.485,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "silver_and_gold",
+      "creative": "wont_be_the_same_again",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "Silver and Gold is on EDUCATION, our album about college at NYU 🎧",
+      "first_comment": "🎧 Won't Be the Same Again, one of the 15 songs on EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 13000,
-      "posts": [
-        {
-          "account": "close_quarters_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-293b05d8-50a6-444f-9bf7-b8c7da5f2fcb",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T18:20:00-05:00"
-        }
-      ],
+      "cover_at_ms": 6000,
+      "posts": [],
       "captions": {
-        "instagram": "every part of Silver and Gold soloed in front of a crowd that only answers what is playing\nSilver and Gold – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Silver and Gold — Close Quarters · EDUCATION"
+        "instagram": "we danced to our own song and then it got out of hand\nWon't Be the Same Again – Close Quarters · EDUCATION out now #newmusic #psychedelichiphop #stopmotion #mixedmedia #indieband\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
