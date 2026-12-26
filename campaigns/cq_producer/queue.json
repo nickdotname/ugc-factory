@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T03:44:26.328678Z",
+  "generated_at": "2026-12-26T09:33:46.473492Z",
   "items": [
     {
       "id": "01b00c6d-b030-4951-877b-26af0d8c1656",
@@ -94,6 +94,96 @@
       ],
       "captions": {
         "instagram": "Talk with the power cut, then the drums come back on, then the bass, then all of it\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "417e137e-f6b0-41d7-85dc-e319a3f11efd",
+      "scheduled_for": "2026-12-26T19:50:00-05:00",
+      "rendered_at": "2026-12-26T09:33:46.473492Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-26/417e137e-f6b0-41d7-85dc-e319a3f11efd.mp4",
+      "caption": "what is actually making you move in Won't Be the Same Again. one part at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_19.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.277,
+        "anchor_y": 0.574,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [],
+      "captions": {
+        "instagram": "what is actually making you move in Won't Be the Same Again. one part at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "59c87533-5dc5-4da1-9577-87f734325955",
+      "scheduled_for": "2026-12-27T12:30:00-05:00",
+      "rendered_at": "2026-12-26T09:33:46.473492Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-26/59c87533-5dc5-4da1-9577-87f734325955.mp4",
+      "caption": "the whole session of Prologue: Before as a city. every building is a track, every window is a hit\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_17.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.362,
+        "anchor_y": 0.483,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "prologue",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Prologue: Before – @close__quarters. one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 13000,
+      "posts": [],
+      "captions": {
+        "instagram": "the whole session of Prologue: Before as a city. every building is a track, every window is a hit\nPrologue: Before – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",
