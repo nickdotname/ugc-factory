@@ -410,7 +410,8 @@
    ],
    "place": [
     "dresser",
-    "nursery"
+    "nursery",
+    "veranda"
    ]
   },
   "mirrorshape": {
@@ -9650,6 +9651,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "full_ride",
+   "file": "full-ride_s02_shadowplay_264473.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "shadowplay",
+   "seed": 264473,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "t0": 34.0621,
+    "land": 6.1,
+    "truth": "left",
+    "turn_beats": 8,
+    "caption": "the same shadow for both ways",
+    "lift": 5.0,
+    "trial": true
+   },
+   "knobs": {
+    "toy": "elephant",
+    "way": "left",
+    "place": "veranda",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -10185,7 +10224,7 @@
     "left"
    ],
    "place": [
-    "nursery"
+    "veranda"
    ]
   },
   "mirrorshape": {
