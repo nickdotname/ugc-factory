@@ -127,7 +127,8 @@
     "volcano",
     "coaster",
     "tornado",
-    "bowling"
+    "bowling",
+    "countdown"
    ],
    "opener": [
     "none",
@@ -8688,6 +8689,211 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s06_cover_ascii_198595.mp4",
+   "song": "passage-waiting",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 198595,
+   "window": [
+    94.33,
+    112.29
+   ],
+   "plan": {
+    "window": [
+     94.33,
+     109.27
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.2,
+    "bass": 0.7,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s04_cover_ascii_34084.mp4",
+   "song": "subway-maintenance",
+   "section": "s04",
+   "style": "cover_ascii",
+   "seed": 34084,
+   "window": [
+    97.71,
+    113.71
+   ],
+   "plan": {
+    "window": [
+     97.71,
+     111.04
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.54,
+    "bass": 0.5,
+    "other": 0.63
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s07_cover_ascii_881397.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "cover_ascii",
+   "seed": 881397,
+   "window": [
+    139.77,
+    147.64
+   ],
+   "plan": {
+    "window": [
+     139.77,
+     147.64
+    ],
+    "piece": "planewindow",
+    "band": false,
+    "trial": false,
+    "title": "Window Seat",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "planewindow",
+    "opener": "print",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.41,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.61
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_cover_ascii_580519.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "cover_ascii",
+   "seed": 580519,
+   "window": [
+    76.11,
+    89.14
+   ],
+   "plan": {
+    "window": [
+     76.11,
+     89.14
+    ],
+    "piece": "nightmarket",
+    "band": false,
+    "trial": false,
+    "title": "Night Market",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "nightmarket",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.7,
+    "bass": 0.82,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s06_cover_ascii_918947.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s06",
+   "style": "cover_ascii",
+   "seed": 918947,
+   "window": [
+    161.07,
+    171.6
+   ],
+   "plan": {
+    "window": [
+     161.07,
+     171.6
+    ],
+    "piece": "waterfall",
+    "band": false,
+    "trial": false,
+    "title": "Waterfall",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "waterfall",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.31,
+    "other": 0.52
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -8793,7 +8999,8 @@
     "volcano": 8.0,
     "coaster": 8.0,
     "tornado": 8.0,
-    "bowling": 8.0
+    "bowling": 8.0,
+    "countdown": 0.0
    }
   },
   "sides": {
@@ -8924,7 +9131,8 @@
     "volcano",
     "coaster",
     "tornado",
-    "bowling"
+    "bowling",
+    "countdown"
    ],
    "opener": [
     "none",
