@@ -3779,6 +3779,108 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_brick_356022.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "brick",
+   "seed": 356022,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 13.83
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "zigzag",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01_brick_228165.mp4",
+   "song": "talk",
+   "section": "s01",
+   "style": "brick",
+   "seed": 228165,
+   "window": [
+    23.4,
+    46.41
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 15.57
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "scatter",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.91,
+    "bass": 0.75,
+    "other": 0.57
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_brick_953113.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "brick",
+   "seed": 953113,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 14.2
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "end",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
