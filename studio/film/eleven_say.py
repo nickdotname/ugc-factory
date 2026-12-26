@@ -8,6 +8,8 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 
 SAY = {
+    # the.loose.change's village, read by the voice of the Gary show; Dylan saw these lines and said "Animate and record"
+    'village': dict(role='tape', mood='brisk', lines=['You comment who moves in. They join the song.', 'Some ducks? They just hum.', "A frog? That's the bass.", 'Some rocks? Drums.', 'And everyone gets one word.', "That one's empty.", 'The comments pick who sings it.']),
     'park2': dict(role='park', mood='brisk', lines=['You comment a ride. Something moves in.', 'The comments pick what moves in next.']),      # Dylan: "it needs to be clear that commenting is what controls it"
     'park': dict(role='park', mood='brisk', lines=['You name a ride. Something moves in.', "Roller coaster? That's a sea serpent.", "Night light? The dragon's mostly asleep.", 'Carousel? She glows for free.', 'Swings? Just mind the antlers.', 'Ferris wheel? He turns it by hand.', 'Nobody asked for the whale. He just likes it here.', 'So. What moves in next?']),
 }

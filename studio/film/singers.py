@@ -75,7 +75,7 @@ def gramophone(W, b, m):
     M = lambda c: W.mat(c, 'matte'); W.box((.86, .62, .50), M('#b8683a'), (0, .0, .27), bev=.04, parent=b); W.box((.94, .70, .08), M('#7a3f2a'), (0, 0, .05), bev=.02, parent=b); d = W.cyl(.29, .05, M('#2a2036'), (-.05, .02, .52), parent=b, n=22); W.cyl(.10, .06, M('#ff7a6a'), (-.05, .02, .525), parent=b, n=14); W.wire([(.43, 0, .30), (.56, 0, .30), (.56, 0, .46)], .03, M('#ffd75e'), parent=b)
     W.wire([(.30, .16, .52), (.34, .26, .80), (.12, .24, .98)], .055, M('#c98a2a'), parent=b); g = W.group((.02, .22, .92), (.62, 0, 0), parent=b); W.lathe([(0, -.02), (.07, 0), (.09, .16), (.16, .34), (.32, .50), (.52, .58), (.55, .60), (.52, .62)], M('#ffcf5a'), parent=g, n=26); W.lathe([(.52, .62), (.30, .53), (.14, .36), (0, .30)], M('#d98a2a'), parent=g, n=26)
     for k in range(8): a = k * TAU / 8; W.ball(.07, M('#fff0b0'), (.52 * math.cos(a), .52 * math.sin(a), .60), (1, 1, .5), sub=2, parent=g)
-    eyes(W, b, .36, .125, -.33, .20); m((0, 0, .52), .19, g); return 1.95
+    eyes(W, b, .36, .125, -.33, .20); m((0, 0, .50), .24, g, up=True); return 1.95
 
 
 def balloon(W, b, m):

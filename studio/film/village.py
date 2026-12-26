@@ -74,9 +74,9 @@ def tree(W, r, x, y, s=1.0):
 class Mouth:
     """Where resident i sings from: dark inside, lit and open on its word."""
     def __init__(self, W, i, b): self.W, self.i, self.b, self.at = W, i, b, WORDS[i][1]; self.open = lambda t: sung(i, t)
-    def __call__(self, p, r, g=None):
-        W, i, g = self.W, self.i, g or self.b; d = W.ball(r, W.mat('#3a1430', 'matte'), p, (1, .4, 1.15), sub=3, parent=g); l = W.ball(r * .9, W.mat('#ffd45e', 'matte', glow=4), (p[0], p[1] - r * .25, p[2]), (1, .4, 1.05), sub=3, parent=g)
-        W.move(d, lambda t: dict(sq3=(.8 + .6 * sung(i, t), 1, .65 + .8 * sung(i, t)))); W.move(l, lambda t: dict(sq3=(max(.01, sung(i, t) * 1.15),) * 3, hide=sung(i, t) < .04))
+    def __call__(self, p, r, g=None, up=False):
+        W, i, g = self.W, self.i, g or self.b; d = W.ball(r, W.mat('#3a1430', 'matte'), p, (1, 1, .4) if up else (1, .4, 1.15), sub=3, parent=g); l = W.ball(r * .9, W.mat('#ffd45e', 'matte', glow=4), (p[0], p[1], p[2] + r * .25) if up else (p[0], p[1] - r * .25, p[2]), (1, 1, .4) if up else (1, .4, 1.05), sub=3, parent=g)
+        W.move(d, lambda t: dict(sq3=(.8 + .6 * sung(i, t), .8 + .6 * sung(i, t) if up else 1, 1 if up else .65 + .8 * sung(i, t)))); W.move(l, lambda t: dict(sq3=(max(.01, sung(i, t) * 1.15),) * 3, hide=sung(i, t) < .04))
 
 
 def resident(W, i):
