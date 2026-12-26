@@ -57,9 +57,9 @@ def tag(a, x, y, s, look, k=2):
 
 
 WHO = [(232, 90, 110), (70, 150, 220), (240, 160, 60), (90, 180, 110), (170, 110, 210), (60, 170, 180)]
-def comment(a, x, y, s, k=2):
+def comment(a, x, y, s, k=2, top=0):
     """Somebody's comment, the way the app shows one: a round picture of nobody, the words, a small heart. Its bottom middle is at (x, y)."""
-    H, W = a.shape[:2]; m = letters(s, k); h, w = m.shape; d = h + 2; p = 2 * k + 1; tw = p + d + 2 * k + w + (0 if k == 1 else 2 * k + 9) + p; hh = h + 2 * p; x0 = int(round(min(max(4, x - tw / 2), W - 4 - tw))); y0 = int(round(y - hh - 3)); plate(a, x0, y0, x0 + tw, y0 + hh, (255, 252, 238), INK)
+    H, W = a.shape[:2]; m = letters(s, k); h, w = m.shape; d = h + 2; p = 2 * k + 1; tw = p + d + 2 * k + w + (0 if k == 1 else 2 * k + 9) + p; hh = h + 2 * p; x0 = int(round(min(max(4, x - tw / 2), W - 4 - tw))); y0 = max(top, int(round(y - hh - 3))); plate(a, x0, y0, x0 + tw, y0 + hh, (255, 252, 238), INK)
     for j in range(4): xx = int(min(max(x, x0 + 8), x0 + tw - 9)); yy = y0 + hh - 1 + j; 0 <= yy < H and a.__setitem__((yy, slice(max(0, xx - 3 + j), max(0, xx + 4 - j))), (255, 252, 238))
     c = WHO[sum(map(ord, s)) % len(WHO)]; yy, xx = np.mgrid[0:d, 0:d]; r = (d - 1) / 2; disc = np.hypot(yy - r, xx - r) <= r + .3; stamp(a, disc, x0 + p, y0 + p - 1, c); stamp(a, disc & ((np.hypot(yy - r * .72, xx - r) <= r * .38) | (np.hypot((yy - d) * 1.1, xx - r) <= r * .75)), x0 + p, y0 + p - 1, (255, 244, 224)); stamp(a, m, x0 + p + d + 2 * k, y0 + p, (60, 38, 92))
     if k > 1: q = np.array([[ch == '#' for ch in r_] for r_ in ('.##.##.', '#######', '#######', '.#####.', '..###..', '...#...')]); stamp(a, q, x0 + tw - p - 7, y0 + p + (h - 6) // 2, (232, 70, 96))
@@ -99,4 +99,4 @@ def words(a, rows, y=52, k=2):
 
 def picture(rgb, z, px, tags=(), rows=(), snow=0, t=0, dry=()):
     """rgb and distance of one drawn frame -> its pixels. tags: (x, y, text, look, size)."""
-    a = flatten(line(np.asarray(rgb, np.float32), z, px)); snow and cover(a, snow, t, dry); [comment(a, q[0], q[1], q[2], q[4]) if q[3] in ('comment', 'was') else tag(a, *q) for q in tags if q[3] != 'was' or 26 < q[0] < a.shape[1] - 26]; words(a, rows); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+    a = flatten(line(np.asarray(rgb, np.float32), z, px)); snow and cover(a, snow, t, dry); [comment(a, q[0], q[1], q[2], q[4], 102 if rows and not rows[0][1] else 0) if q[3] in ('comment', 'was') else tag(a, *q) for q in tags if q[3] != 'was' or 26 < q[0] < a.shape[1] - 26]; words(a, rows); return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))

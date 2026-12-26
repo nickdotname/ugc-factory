@@ -85,6 +85,11 @@ def tight(v, gap=.13):
     y = np.vstack(out); return y[:np.flatnonzero(np.abs(y).max(1) > .04 * np.abs(y).max())[-1] + SR // 50]
 
 
+def sentence(v):
+    """Only what comes before the first pause of a line."""
+    h = SR // 100; n = len(v) // h; q = np.sqrt((v[:n * h] ** 2).mean(1).reshape(n, h).mean(1)); low = q < q.max() * .05; k = next(i for i in range(15, n - 8) if low[i:i + 8].all()); return v[:(k + 2) * h]
+
+
 def under(slug, a, D, V, low=.27):
     """The song below a voice: the singing steps out while it talks, the band ducks."""
     g = np.zeros(int(D * SR), np.float32)
@@ -109,7 +114,8 @@ def park(P, M):
 def village(P, M):
     """The song moves in piece by piece, the way the village does: far away at first, then the ducks (the soft pads), the frog (bass), the rocks (drums), then everyone a word. The last word is left out, and everything waits for it."""
     D = P['dur']; T0 = M.J['song0']; w = [x[1] for x in M.J['words']]; gold = w[-1]; back = 18.8; q = M.IN; p = os.path.join(STUDIO, 'songs', 'silver-and-gold', 'stems'); S = {k: load(os.path.join(p, k + '.ogg'), T0, D) for k in ('Drums', 'Bass', 'Other', 'Vocals')}; t = np.arange(int(D * SR)) / SR; on = lambda a, b=1e9, r=.05: (np.clip((t - a) / r, 0, 1) * np.clip((b - t) / r, 0, 1))[:, None]
-    V = spoken('village', [.06, q + .14, 2 * q + .10, 3 * q - .20, 3 * q + 1.08, 16.86, 18.26]) if os.path.exists(os.path.join(HERE, 'voice', 'village.json')) else []; V = [(a, tight(v[int(.25 * SR):] if k == 4 else v, .07 if k == 3 else .13)) for k, (a, v, _) in enumerate(V)]; V = [(a, v, len(v) / SR) for a, v in V]; g = np.zeros(len(t), np.float32)          # "everyone gets one word" has to be over when the first one sings
+    V = spoken('village2', [.02, q + .14, 2 * q - .22, 2 * q + 1.42, 3 * q - .10, 3 * q + 1.00, 16.86, 18.26]) if os.path.exists(os.path.join(HERE, 'voice', 'village2.json')) else []
+    V = [(a, tight(sentence(v) if k == 3 else v, .07 if k in (2, 4) else .13)) for k, (a, v, _) in enumerate(V)]; V = [(a, v, len(v) / SR) for a, v in V]; g = np.zeros(len(t), np.float32)          # "every comment sings a word" has to be over when the first one sings
     for a, v, L in V: g[int(max(0, a - .10) * SR):int((a + L + .10) * SR)] = 1
     k = int(.08 * SR); g = np.convolve(g, np.ones(k) / k, 'same')[:, None]; hush = 1 - on(gold - .01, back, .04); duck = (1 - .55 * g) * hush
     y = lowpass(sum(S.values()), 300) * on(-1, q + .05, .3) * 1.1 * (1 - .4 * g) + S['Other'] * on(q - .02) * (1.2 + 2.6 * on(-1, 2 * q + .2, .4)) * duck + S['Bass'] * on(2 * q) * 1.25 * duck + S['Drums'] * on(3 * q) * 2.4 * duck + S['Vocals'] * on(w[0] - .06, gold - .03) * 1.35
@@ -118,6 +124,9 @@ def village(P, M):
     r = np.random.default_rng(3)
     for a in np.arange(gold + .35, back - .2, .42):                                                 # crickets, very small, while it waits
         for j in range(3): u = np.arange(int(.035 * SR)) / SR; put(y, (np.sin(math.tau * 4300 * u) * np.sin(math.pi * u / .035))[:, None] * np.array([[.4 + .6 * r.random(), .4 + .6 * r.random()]]), a + .05 * j, .018)
+    drop = [(M.DUCKS_IN + .12 * k, .22) for k in range(5)] + [(M.FROG_IN, 1.0), (M.CROWN_IN, .3)] + [(a, .7) for a in M.ROCKS_IN] + [(a - .02, .34) for a in w[:-1]] + [(M.FLOCK_IN + .1 * k, .25) for k in range(3)] + [(M.DRAGON_IN, .8)]
+    for a, f in drop: u = np.arange(int(.22 * SR)) / SR; put(y, (np.sin(math.tau * ((150 - 80 * f) * u + 7 * (1 - np.exp(-34 * u)))) * np.exp(-20 * u))[:, None] * np.ones((1, 2)), a, .16 + .20 * f)      # everybody lands with a soft thump
+    for j in range(9): u = np.arange(int(.5 * SR)) / SR; f = 1046.5 * 2 ** ((0, 2, 4, 7, 9, 12, 14, 16, 19)[j] / 12); put(y, (np.sin(math.tau * f * u) * np.exp(-9 * u))[:, None] * np.array([[.4 + .6 * (j % 2), 1 - .6 * (j % 2)]]), M.SNOW_IN + .07 * j, .035)
     for a, v, _ in V: put(y, v, a, .85)
     y *= 1.35; n = int(.35 * SR); y[-n:] *= np.linspace(1, 0, n)[:, None]; return y.astype(np.float32), [], 'Silver and Gold'
 

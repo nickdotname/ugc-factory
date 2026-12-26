@@ -1,1 +1,1 @@
-{"set": "map", "read": ["0/1"], "jobs": [{"film": "ideas", "name": "ideas", "frames": [24, 72, 120], "w": 720, "spp": 48}]}
+{"read": [], "jobs": [{"film": "village", "name": "village", "span": [314, 338], "spp": 20}, {"film": "village", "name": "village", "span": [480, 509], "spp": 20}, {"film": "village", "name": "village", "span": [509, 538], "spp": 20}]}
