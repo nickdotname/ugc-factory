@@ -1683,6 +1683,7 @@ def _topup_fanout(
     video rendered before fan-out existed still reach every account, and keeps
     the render job entirely unaware that accounts exist.
     """
+    days = int(getattr(args, "days", 1) or 1)
     campaign_dir = _campaign_dir(config.slug)
     queue_path = campaign_dir / "queue.json"
     history_path = campaign_dir / "history.json"
@@ -1788,6 +1789,8 @@ def _topup_fanout(
             max(account.max_buffer_queue, config.posting.max_buffer_queue)
             if account.provider is Provider.INSTAGRAM else account.max_buffer_queue
         )
+        if account.provider is Provider.INSTAGRAM and days > 1:       # the outbox has no limit of its own
+            depth_cap = max(depth_cap, (days + 1) * _slots_a_day(config))
         need = depth_needed(state.depth, depth_cap)
         # A channel two campaigns feed: this one stops at its own share of the
         # queue, so the other is not left reading "full" on every run.
@@ -1800,7 +1803,7 @@ def _topup_fanout(
         # the hold is measured from the slot each clip will go out at, not from now (_match_slots)
         booked_for: dict[str, datetime] = {}
         if account.provider is Provider.INSTAGRAM:
-            open_slots = _open_slots(config, account, publisher, channel, queue, clock.now(), alog)
+            open_slots = _open_slots(config, account, publisher, channel, queue, clock.now(), alog, days)
             to_push, booked_for = _match_slots(
                 ready, need, open_slots, account.name, config, load_history(history_path), clock.now(), alog,
             )
@@ -2201,10 +2204,11 @@ def _ramped(a_day: int, used_to: float, day: date) -> int:
 
 def _open_slots(
     config: CampaignConfig, account: AccountConfig, publisher: Publisher, channel: str, queue: Queue,
-    now: datetime, log: StructuredLogger,
+    now: datetime, log: StructuredLogger, days: int = 1,
 ) -> list[datetime]:
     """The account's slots from now to the end of tomorrow that nothing holds, an hour clear of everything it has posted
-    or booked, and never more than its day's posts on one day: what a top-up may fill, in order."""
+    or booked, and never more than its day's posts on one day: what a top-up may fill, in order. `days`: how many days
+    after today to fill (1 = tomorrow; more only when a top-up started by hand asks for it)."""
     local = now.astimezone(config.zone)
     midnight = local.replace(hour=0, minute=0, second=0, microsecond=0)
     direct = isinstance(publisher, InstagramPublisher)
@@ -2231,10 +2235,10 @@ def _open_slots(
     def cycle(t: datetime) -> date:
         return (t.astimezone(config.zone) - start).date()
     per_day = Counter(cycle(t) for t in taken)
-    last_day = local.date() + timedelta(days=1)
+    last_day = local.date() + timedelta(days=days)
     out: list[datetime] = []
     for slot in upcoming_slots(
-        now, 4 * a_day + 4, config.posting.start_hour, config.posting.end_hour, a_day, config.zone,
+        now, (3 + days) * a_day + 4, config.posting.start_hour, config.posting.end_hour, a_day, config.zone,
         offset_min=config.posting.slot_offset_min + account.slot_offset_min,
     ):
         if cycle(slot) > last_day:
@@ -5664,6 +5668,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     topup = sub.add_parser("topup", help="fill Buffer's queue to its cap")
     common(topup)
+    topup.add_argument("--days", type=int, default=1, choices=range(1, 5),
+                       help="how many days after today to fill on the Instagram accounts (1 = tomorrow)")
     topup.add_argument("--no-commit", action="store_true",
                        help="skip git commits (local testing only — removes the "
                             "crash-resume guarantee)")

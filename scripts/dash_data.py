@@ -10,12 +10,13 @@ Run by the publish job every 15 minutes. Reads only what the repository already 
   campaigns/*/history.json     which song and clip each post was, and which lineup entry if any
   campaigns/*/posts.json       each post's numbers (views, reach, likes, comments, shares, saves, watch time)
   campaigns/*/recipes.json     what each studio video is (its style and the knobs that say what it is about)
+  studio/show/posts.json       the daily show on the.loose.change: sent by hand through Buffer, so no campaign file names it
 The page itself loads the small files scripts/dash_pages.py writes beside it (cqdash/d/); data.json is for the other jobs.
 And, once a day, each account's profile picture and follower count from Instagram (with the IG_TOKEN* secrets in the
 environment; the counts are kept for 90 days in cqdash/followers.json), and the bio-link taps from link/worker.js.
 """
 from pathlib import Path
-import base64, glob, io, json, os, sys, urllib.parse, urllib.request
+import base64, glob, io, json, os, re, sys, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 
 import yaml
@@ -250,6 +251,18 @@ def main(out):
                                           style=None, lineup=None, status=None, due=None, posted=None, caption='', video=None,
                                           trial=None, m={}, mt=None, via=None, error=None, image=None))
 
+    # The daily show goes to Buffer by post_file.yml: no queue, no history and, unlike a post to a direct account, no
+    # outbox file. Its log is the only place that knows an episode before Buffer sends it, and its song after, and a
+    # post of an OURS_ONLY account without a song is left out below: days 1 to 4 were on no page until 2026-12-26.
+    for e in load(os.path.join(ROOT, 'studio', 'show', 'posts.json'), []):
+        if not e.get('id') or str(e['id']).startswith('igo-'): continue               # a direct account's post: outbox/ has it
+        said = re.search('\U0001f3a7 (.+?)(?: by| \u2013) @', e.get('caption') or '')
+        r = row(e['id']); r['account'] = e.get('account'); r['campaign'] = e.get('campaign') or 'nick_studio'; r['style'] = 'show'
+        r['song'] = e.get('song') or (said.group(1) if said else 'the show'); r['caption'] = e.get('caption') or ''; r['video'] = e.get('video')
+        r['due'] = iso(e.get('due')); r['via'] = 'buffer'
+        r['status'] = 'published' if r['due'] and r['due'] < now else 'scheduled'
+        if r['status'] == 'published': r['posted'] = r['due']
+
     for cdir in sorted(glob.glob(os.path.join(ROOT, 'campaigns', '*'))):
         camp = os.path.basename(cdir)
         if camp.startswith('_') or not os.path.exists(os.path.join(cdir, 'config.yaml')): continue
@@ -314,7 +327,8 @@ def main(out):
             # Clubs' cache also holds every page it once posted to, so being in it does not make a post Clubs' own: 20 of
             # our posts whose lineup entry was gone were left off the dashboard as Clubs' until 2026-12-25.
             if camp not in NOT_CQ: r['campaign'] = r['campaign'] or camp
-            r['posted'] = r['posted'] or iso(p.get('sent_at')); r['status'] = 'published'
+            sent = iso(p.get('sent_at'))
+            r['posted'] = (sent if r['style'] == 'show' else None) or r['posted'] or sent; r['status'] = 'published'
             # One post can sit in several campaigns' caches: an account handed from a paused campaign to a live one
             # (fourier.reveal: fourier_reveal -> circle_atlas) is still read once a day for the paused one, and that
             # older copy, loaded later in name order, hid the live campaign's 3-hourly numbers (2026-12-23). The

@@ -49,6 +49,7 @@ moving render to 08:30 UTC, after studio).
 - Slots: `upcoming_slots` per campaign; `topup` refuses minutes another campaign or the network already holds
   on the same account (`publisher.scheduled_slots`), so two posts never land on one minute.
   A day is full at `posts_per_day` posts for the account (lineup posts with an `at:` are exempt).
+  A top-up fills today and tomorrow. By hand, `days` (2 to 4) fills further ahead on the Instagram accounts: `gh workflow run topup.yml -f dry_run=false -f days=3`.
 - Posting windows are daytime (9–23 NY, per campaign). Nothing posts overnight by design.
 
 ## Failure handling worth knowing

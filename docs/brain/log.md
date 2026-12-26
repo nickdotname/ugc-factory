@@ -1,6 +1,8 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-25 (Dylan: "I don't see the new loose change post on for today on the dashboard"): **the show is on the dashboard**. Its episodes go to Buffer by hand, so only `studio/show/posts.json` knew them, and days 1 to 3 were dropped as the old account's posts for having no song. `dash_data.py` reads that log; `post_file.py` writes the song and campaign into it.
+- 2026-12-25 (Dylan: "We only have 5 videos prepared for Sunday and only 3 for Monday"): **a top-up can fill more days**: `topup.yml` has a `days` input (1 = tomorrow, what every scheduled run does; up to 4). Days filled ahead stay full, so the nightly runs add nothing on top of them.
 - 2026-12-25: **sharper uploads** (Dylan: "a little more pixely than others on our more intense videos"): the nightly renders were held to 6 Mbit/s (4 for flat styles) at CRF 23, then encoded again at CRF 21 veryfast in the post step, then by Instagram. Now CRF 17 with a 20M ceiling, and the post step copies the picture when nothing changes it.
 - 2026-12-25: taps read every 3 h instead of every 5 min, and token pickup no longer needs a KV list ([[traps]]).
 - 2026-12-25: **`cloudflare` workflow** (dispatch only): deploys the connect worker, gives it YT_CLIENT_SECRET, and keeps a dashboard sign-in for a month, so nobody has to sign in to Cloudflare for it.
