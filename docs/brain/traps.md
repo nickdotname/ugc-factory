@@ -584,3 +584,4 @@ material for light on the sea floor cost 230 s a picture; two plain noises cost 
 ## A film part that takes longer than 75 minutes is lost
 `film-samples.yml` stops a drawing after 75 minutes and the pictures of that part are gone (the phone film, part 3 of 8: 117 pictures at 37 s). Look at the seconds per picture in a stills job first and cut
 the film into parts of an hour at most, or ask for `span` jobs.
+- **A film's floor turned black for half a second** (subway fish, 2026-12-26): when every object sharing a paint with the floor was hidden at once, Blender stopped lighting that paint. Park things out of sight, never hide the last one; `finish.py` won't notice, so check the finished film for near-black areas.
