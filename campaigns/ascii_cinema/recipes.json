@@ -4540,6 +4540,50 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s03_cover_112925.mp4",
+   "song": "passage-waiting",
+   "section": "s03",
+   "style": "cover",
+   "seed": 112925,
+   "window": [
+    39.81,
+    58.14
+   ],
+   "plan": {
+    "window": [
+     39.81,
+     54.75
+    ],
+    "piece": "sorted_starry_night",
+    "band": false,
+    "trial": false,
+    "title": "Starry Night Over the Rh\u00f4ne",
+    "artist": "Vincent van Gogh",
+    "year": "1888",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_starry_night",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.84,
+    "other": 0.82
+   },
+   "lyrics_proven": false,
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
