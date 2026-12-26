@@ -8,6 +8,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 
 SAY = {
+    'park2': dict(role='park', mood='brisk', lines=['You comment a ride. Something moves in.', 'The comments pick what moves in next.']),      # Dylan: "it needs to be clear that commenting is what controls it"
     'park': dict(role='park', mood='brisk', lines=['You name a ride. Something moves in.', "Roller coaster? That's a sea serpent.", "Night light? The dragon's mostly asleep.", 'Carousel? She glows for free.', 'Swings? Just mind the antlers.', 'Ferris wheel? He turns it by hand.', 'Nobody asked for the whale. He just likes it here.', 'So. What moves in next?']),
 }
 
