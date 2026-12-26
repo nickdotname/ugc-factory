@@ -8117,6 +8117,59 @@
    },
    "lyrics_proven": true,
    "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s04_drops_272951.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "drops",
+   "seed": 272951,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "place": "bohemia",
+    "apart": 216,
+    "km": [
+     813.544099441569,
+     1134.0704631529295,
+     2309.0
+    ],
+    "ends": [
+     [
+      53.93,
+      14.28
+     ],
+     [
+      53.97,
+      8.6
+     ],
+     [
+      45.248,
+      29.698
+     ]
+    ],
+    "t0": 88.914,
+    "t1": 106.381,
+    "trial": true
+   },
+   "knobs": {
+    "place": "bohemia",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_22.mp4"
   }
  ],
  "odds": {
