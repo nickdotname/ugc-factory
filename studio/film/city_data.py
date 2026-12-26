@@ -9,8 +9,8 @@ from shapely.strtree import STRtree
 UA = {'User-Agent': 'ugc-factory (map data for a drawn film)'}
 # box: south, west, north, east; near: all houses in these boxes; tall: elsewhere only what is taller (feet); nj: OpenStreetMap's towers west of the Hudson
 R = dict(
-    harbor=dict(box=(40.622, -74.095, 40.735, -73.970), near=[(40.630, -74.090, 40.650, -74.068), (40.630, -74.045, 40.645, -74.015)], tall=90, nj=True),
-    queens=dict(box=(40.752, -73.945, 40.796, -73.852), near=[(40.758, -73.935, 40.792, -73.858)], tall=60, nj=False),
+    harbor=dict(box=(40.596, -74.110, 40.735, -73.965), near=[(40.620, -74.100, 40.650, -74.066), (40.622, -74.045, 40.650, -74.010)], tall=90, nj=True),
+    queens=dict(box=(40.732, -73.955, 40.822, -73.845), near=[(40.758, -73.935, 40.792, -73.858)], tall=60, nj=False),
     midtown=dict(box=(40.698, -74.045, 40.800, -73.925), near=[(40.706, -74.018, 40.788, -73.950)], tall=80, nj=True))
 
 
