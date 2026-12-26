@@ -8170,6 +8170,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s04_people_531712.mp4",
+   "song": "evil-close-quarters",
+   "section": "s04",
+   "style": "people",
+   "seed": 531712,
+   "window": [
+    77.14,
+    100.13
+   ],
+   "plan": {
+    "land": "uk",
+    "squares": 315,
+    "share": 4.598,
+    "t0": 78.381,
+    "t1": 102.081
+   },
+   "knobs": {
+    "land": "uk",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.82,
+    "bass": 0.57,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
