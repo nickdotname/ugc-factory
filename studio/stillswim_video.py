@@ -11,8 +11,8 @@ drift, without end, though not one edge moves. Which side is ahead sets the way 
 Order, on the song's bars: they swim; they swim backwards; they swell and shrink; on the drop the rims stop and a line stands at every nose,
 and nothing has moved; for the last bar it all starts again behind the same lines.
 Honest: the fish are drawn once (`self.M`), and nothing after that shifts them: tests/test_stillswim.py holds every outline to its pixel.
-Lightness goes round once a beat, 1.6 to 2.8 times a second, under the three flashes a second a screen should not pass.
-Knobs: palette, line."""
+Lightness goes round once a beat, 1.2 to 2.8 times a second, under the three flashes a second a screen should not pass.
+Knobs: shoal (how many and where, seven of them, so a week never shows the same one twice), palette, line."""
 import math, os, random, sys
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,9 +23,18 @@ SS = 3
 PALS = {'reef': ((74, 142, 158), [((150, 38, 10), (255, 214, 120)), ((112, 20, 84), (255, 190, 226)), ((20, 44, 120), (190, 232, 255)), ((104, 60, 0), (255, 244, 140))]),
         'dusk': ((140, 112, 158), [((60, 14, 110), (236, 206, 255)), ((140, 26, 40), (255, 206, 190)), ((10, 62, 110), (182, 240, 255)), ((110, 54, 0), (255, 232, 150))]),
         'lagoon': ((92, 150, 122), [((150, 44, 0), (255, 220, 150)), ((14, 60, 96), (196, 240, 255)), ((116, 14, 60), (255, 196, 214)), ((52, 70, 0), (240, 250, 150))])}
-LINES = ['none of these fish\nare moving', 'these fish have\nnot moved at all', 'not one fish here\nis moving']
+LINES = ['none of these fish\nare moving', 'nothing here\nis moving', 'not one fish here\nis moving']
 # where they are: x, y, half length, which way they face
 SHOAL = [(300, 590, 205, 1), (795, 640, 170, -1), (500, 880, 225, 1), (150, 1010, 112, -1), (900, 905, 125, 1), (320, 1185, 185, -1), (775, 1165, 215, 1), (560, 1375, 160, -1), (180, 1375, 110, 1), (905, 1400, 118, -1)]
+
+def rows(*rs): return [q for r in rs for q in r]
+SHOALS = {'ten': SHOAL,
+          'pair': [(500, 720, 330, 1), (580, 1200, 330, -1)],
+          'one': [(540, 950, 440, 1)],
+          'lanes': rows(*[[(x, 580 + 205 * k, 128, 1 if k % 2 else -1) for x in (205, 540, 875)] for k in range(5)]),
+          'ring': [(540 + 330 * math.cos(a), 950 + 350 * math.sin(a), 135, 1 if math.sin(a) < -.1 or (abs(math.sin(a)) <= .1 and math.cos(a) < 0) else -1) for a in [k * math.pi / 4 for k in range(8)]] + [(540, 950, 150, 1)],
+          'chase': [(640, 690, 290, 1), (250, 1000, 160, 1), (700, 1025, 150, 1), (250, 1270, 130, 1), (620, 1285, 120, 1), (920, 1265, 105, 1)],
+          'meet': [(270, 620, 180, 1), (810, 620, 180, -1), (270, 860, 180, 1), (810, 860, 180, -1), (270, 1100, 180, 1), (810, 1100, 180, -1), (270, 1340, 180, 1), (810, 1340, 180, -1)]}
 
 
 def fish(L, face):
@@ -44,12 +53,14 @@ class Video(Base):
     STYLE, SECS, AFTER = 'stillswim', (12, 17), 4.2
 
     def plan(self, r):
-        self.pal = K.pick('palette', sorted(PALS), r); self.line = K.pick('line', LINES, r); bg, cols = PALS[self.pal]; g = random.Random(self.seed)
+        self.pal = K.pick('palette', sorted(PALS), r); self.line = K.pick('line', LINES, r); shoal = K.pick('shoal', sorted(SHOALS), r); self.shoal = SHOALS[shoal]
+        if shoal == 'one': self.line = 'this fish is\nnot moving'; K.drop('line')
+        bg, cols = PALS[self.pal]; g = random.Random(self.seed)
         y, x = np.mgrid[0:H, 0:W].astype(np.float32); u = y / H; rays = .5 + .5 * np.sin((x + .55 * y) / 95 + 1.2 * np.sin((x + .5 * y) / 230))
         self.bg = np.float32(bg) * (1.10 - .22 * u + .05 * rays * (1 - u))[..., None]
         self.M = np.zeros((H, W), np.float32); self.eye = np.zeros((H, W, 2), np.float32); lo, hi = np.zeros((H, W, 3), np.float32), np.zeros((H, W, 3), np.float32); self.face = np.zeros((H, W), np.float32)
         self.rad = np.zeros((H, W, 2), np.float32); self.lag = np.zeros((H, W), np.float32); self.nose = []
-        for k, (cx, cy, L, f) in enumerate(SHOAL):
+        for k, (cx, cy, L, f) in enumerate(self.shoal):
             body, bands, e, er = fish(L, f); x0, y0, x1, y1 = [int(v) for v in (cx - L - 30, cy - L * .8, cx + L + 30, cy + L * .8)]; x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, W), min(y1, H)
             m = np.zeros(((y1 - y0) * SS, (x1 - x0) * SS), np.uint8); P = lambda p: np.round((p + [cx - x0, cy - y0]) * SS).astype(np.int32)
             for p in body: cv2.fillPoly(m, [P(p)], 255)
@@ -67,7 +78,7 @@ class Video(Base):
         self.dist = cv2.distanceTransform((self.M > .5).astype(np.uint8), cv2.DIST_L2, 5); self.rim = np.clip(RIM - self.dist + .5, 0, 1) * (self.M > 0)
         self.mid, self.amp = (lo + hi) / 2, (hi - lo) / 2
         b = [f for f in self.bars if f < self.land]; k = len(b); self.cut = [b[max(1, k // 2 - 1)], b[max(2, k // 2 + (k > 4))] if k > 3 else self.land]; nx = [f for f in self.bars if f > self.land + 50]; self.again = nx[0] if nx else self.n - 40
-        spb = float(np.median(np.diff(self.B))) / FPS; self.per = spb if 1.6 <= 1 / spb <= 2.8 else spb * 2 if 1 / spb > 2.8 else spb / 2
+        spb = float(np.median(np.diff(self.B))) / FPS; self.per = spb * 2 if 1 / spb > 2.8 else spb / 2 if 1 / spb < 1.2 else spb
         self.facts = dict(hz=round(1 / self.per, 2), rim=RIM)
 
     def drive(self, i):

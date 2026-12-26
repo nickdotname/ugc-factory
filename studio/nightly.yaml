@@ -1212,7 +1212,8 @@ targets:
     join: 26
   - campaign: illusions     # studio/finespin_video.py (2026-12-26): something you know at once made of 50,000 fine white points, turning; which way is up to you
     style: finespin
-    paused: true             # until Dylan has seen the sample
+    retire: {thing: [duck, goblet]}      # not heads: Dylan has not seen them
+    paused: false            # live 2026-12-26: Dylan saw the sample ("These are all fire!!", "Yes, all of it")
     trial: true
     experiment: true
     per_night: 1
@@ -1573,7 +1574,7 @@ targets:
     join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
   - campaign: stare_lab        # studio/stillswim_video.py (2026-12-26): fish that seem to swim for ever, and not one outline moves (the perpetual motion illusion)
     style: stillswim
-    paused: true             # until Dylan has seen the sample
+    paused: false            # live 2026-12-26: Dylan saw the sample ("These are all fire!!", "Yes, all of it")
     trial: true
     experiment: true
     per_night: 1

@@ -140,7 +140,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {stare: 1, afterglow: 1, hue: 2, measure: 2}   # 2026-12-24 afterglow live (Dylan)   # 2026-12-21 Muse builder: stare ~1,464 and measure 1,502-1,774 since 12-15 against hue 162 on its last 7: a hue slot each. 2026-12-18 experiments: a stare slot to hue (0.16x against 2.81x)   # 2026-12-14: measure back, one a day. 2026-12-06: the day's split
+  style_quota: {stare: 1, afterglow: 1, hue: 1, measure: 2, stillswim: 1}   # 2026-12-26 stillswim live (Dylan: "Yes, all of it") in one of hue's two slots (hue passed 450 views on 4 of 18 since 12-19)   # 2026-12-24 afterglow live (Dylan)   # 2026-12-21 Muse builder: stare ~1,464 and measure 1,502-1,774 since 12-15 against hue 162 on its last 7: a hue slot each. 2026-12-18 experiments: a stare slot to hue (0.16x against 2.81x)   # 2026-12-14: measure back, one a day. 2026-12-06: the day's split
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0

@@ -10,7 +10,7 @@ the reels that travel (2026-12: a mask, a duck, a glass, a sphere) do it with a 
 
 Order, on the song's bars: the question; the half nearest you lit, so it plainly turns one way; the other half lit, so it plainly turns the
 other; then all of it again. Honest: `angle` is one clock, never touched by the lighting; tests/test_finespin.py holds it to that.
-Knobs: thing (bust, duck, goblet), tint (white, ice, amber), line, way."""
+Knobs: thing (a head wearing one of WORN: seven, so a week never shows the same one twice; duck, goblet), tint (white, ice, amber), line, way."""
 import math, os, random, sys
 import numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,8 +32,28 @@ def torus(p, c, R, r, ax):
 def both(p): q = p.copy(); q[:, 0] = np.abs(q[:, 0]); return q
 
 
-def bust(p):
-    """Somebody listening: a head, a neck, shoulders, and big headphones. Nobody in particular. Looks along +z."""
+def headphones(p, m):
+    h = np.minimum(ell(m, (.335, .30, -.02), (.085, .165, .150)), torus(m, (.345, .30, -.02), .125, .045, 0))
+    return np.minimum(h, np.maximum(torus(p * np.float32([1, 1, .55]), (0, .36, -.011), .385, .030, 2), .34 - p[:, 1]))
+def disc(p, y, r, h):  # a flat round of radius r, half height h, about the head's axis
+    return np.maximum(np.hypot(p[:, 0], p[:, 2] + .04) - r, np.abs(p[:, 1] - y) - h)
+def tophat(p, m): return np.minimum(disc(p, .60, .47, .014), disc(p, .80, .285 + .04 * np.clip((p[:, 1] - .6) / .4, 0, 1), .20))
+def crown(p, m):
+    a = np.arctan2(p[:, 2] + .04, p[:, 0]); top = .70 + .13 * (1 - np.abs(((a * 7 / (2 * np.pi)) % 1) * 2 - 1) * 2)
+    return np.maximum(np.abs(np.hypot(p[:, 0], p[:, 2] + .04) - .315) - .014, np.maximum(.56 - p[:, 1], (p[:, 1] - top) * .5))
+def mohawk(p, m):
+    a = np.arctan2(p[:, 1] - .40, -(p[:, 2] + .04)); r = np.hypot(p[:, 1] - .40, p[:, 2] + .04); spike = .47 + .13 * np.abs(((a * 11 / np.pi) % 1) * 2 - 1)
+    return np.maximum(np.maximum(np.abs(p[:, 0]) - .035, (r - spike) * .5), np.maximum(.30 - r, np.maximum(-(a - .15), a - 2.55) * .3))
+def cat(p, m): return smin(cap(m, (.17, .62, -.02), (.255, .86, -.02), .115, .012), cap(m, (.17, .62, -.02), (.10, .66, -.02), .10, .09), .05)
+def helmet(p, m):
+    """A diver's or a spaceman's: a clear ball over the whole head, a ring at the collar, a light on each side."""
+    return np.minimum(np.minimum(np.abs(np.linalg.norm(p - np.float32([0, .36, .0]), axis=1) - .50) - .003, torus(p, (0, -.10, .0), .30, .045, 1)), ell(m, (.51, .40, 0), (.05, .09, .09)))
+def bun(p, m): return np.minimum(ell(p, (0, .86, -.10), (.165, .145, .165)), torus(p, (0, .735, -.09), .085, .028, 1))
+WORN = dict(headphones=headphones, tophat=tophat, crown=crown, mohawk=mohawk, cat=cat, helmet=helmet, bun=bun)
+
+
+def bust(p, wears='headphones'):
+    """Somebody: a head, a neck, shoulders, and what they wear. Nobody in particular. Looks along +z."""
     m = both(p)
     d = ell(p, (0, .40, -.04), (.285, .345, .335)); d = smin(d, ell(p, (0, .17, .075), (.195, .215, .215)), .12)      # skull, face
     d = smin(d, ell(p, (0, .035, .165), (.085, .065, .085)), .07)                                                      # chin
@@ -44,8 +64,7 @@ def bust(p):
     d = smin(d, cap(p, (0, .10, -.10), (0, -.30, -.09), .125, .145), .08)                                              # neck
     d = smin(d, cap(m, (.05, -.35, -.09), (.50, -.50, -.10), .14, .16), .14); d = smin(d, ell(p, (0, -.62, -.04), (.46, .34, .235)), .16)
     d = np.maximum(d, -.80 - p[:, 1])
-    h = np.minimum(ell(m, (.335, .30, -.02), (.085, .165, .150)), torus(m, (.345, .30, -.02), .125, .045, 0))           # cups
-    band = np.maximum(torus(p * np.float32([1, 1, .55]), (0, .36, -.011), .385, .030, 2), .34 - p[:, 1]); return np.minimum(d, np.minimum(h, band))
+    return np.minimum(d, WORN[wears](p, m))
 
 
 def duck(p):
@@ -72,7 +91,7 @@ def goblet(p):
     return np.minimum(g, np.maximum(np.abs(lev) * .95 - .004, r - rad))
 
 
-THINGS = {'bust': (bust, .03, 1.12), 'duck': (duck, .10, 1.12), 'goblet': (goblet, 0, 1.0)}
+THINGS = {**{k: (lambda p, k=k: bust(p, k), .03 - .11 * (k in ('tophat', 'bun', 'mohawk', 'helmet', 'cat')), 1.12 - .08 * (k in ('tophat', 'bun', 'mohawk', 'helmet'))) for k in WORN}, 'duck': (duck, .10, 1.12), 'goblet': (goblet, 0, 1.0)}
 
 
 def cloud(thing, n, rng):
