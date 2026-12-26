@@ -5189,6 +5189,61 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s05_mazedash_707488.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "mazedash",
+   "seed": 707488,
+   "window": [
+    104.64,
+    126.27
+   ],
+   "plan": {
+    "lineup": [
+     "left",
+     "greedy",
+     "dfs",
+     "coin"
+    ],
+    "t0": 106.368,
+    "t1": 124.368,
+    "land": 459,
+    "rows": 25,
+    "steps": {
+     "left": null,
+     "greedy": 57,
+     "dfs": null,
+     "coin": 56
+    },
+    "order": [
+     "coin",
+     "greedy"
+    ],
+    "caught": [
+     "dfs",
+     "left"
+    ],
+    "lead_changes": 9
+   },
+   "knobs": {
+    "winner": "coin",
+    "palette": "ice",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.77,
+    "bass": 0.61,
+    "other": 0.22
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
   }
  ],
  "odds": {
