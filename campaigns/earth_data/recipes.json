@@ -7740,6 +7740,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_drain_923362.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "drain",
+   "seed": 923362,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "route": "atlantic",
+    "dry": {
+     "0": 29.1,
+     "-125": 33.4,
+     "-3000": 46.5,
+     "-5500": 94.9,
+     "-6000": 99.3
+    },
+    "t0": 123.353,
+    "t1": 151.353
+   },
+   "knobs": {
+    "route": "atlantic",
+    "audio": "vocals",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
