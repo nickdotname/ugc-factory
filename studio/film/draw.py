@@ -1,0 +1,94 @@
+"""Draws a film of studio/film/ in Blender (Cycles, CPU).      python studio/film/draw.py '{"film": "sea", "frames": [0, 40]}' OUTDIR
+
+A film is a module with plan() -> dict(dur, shots=[dict(t0, t1, make, **o)]) and FPS. make(W, S, o) builds one shot's set with the
+model shop of `inside` (studio/inside/kit.py) and returns cam(t) -> (place, looks at, degrees tall, roll), t from the shot's start.
+job: film; frames: a list (a contact sheet comes out) or part: "2/6" (that sixth of the film as a clip); w: width; spp: samples."""
+import importlib, json, math, os, subprocess, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(os.path.dirname(HERE), 'inside')]
+import bpy
+from mathutils import Vector, Quaternion
+import kit
+smooth = lambda u: (lambda v: v * v * (3 - 2 * v))(max(0.0, min(1.0, u)))
+
+
+class Set:
+    """What a shot can ask of the picture: haze, light on the sea floor, things to do each frame."""
+    def __init__(self, sc, W): self.sc, self.W, self.fog, self.caustic, self.each, self.exposure, self.dof, self._w = sc, W, None, 0.0, [], None, None, []
+
+    def dress(self):
+        """Haze by distance on every surface (cheap: no volume), and rippling light on whatever faces up."""
+        for m in bpy.data.materials:
+            if not m.use_nodes or m.get('nofog'): continue
+            nt = m.node_tree; N, L = nt.nodes.new, nt.links.new; out = next((n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'), None)
+            if not out or not out.inputs[0].links: continue
+            src = out.inputs[0].links[0].from_socket
+            if self.caustic:
+                ge = N('ShaderNodeNewGeometry'); se = N('ShaderNodeSeparateXYZ'); mp = N('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1, 1, .25); L(ge.outputs['Position'], mp.inputs[0]); L(ge.outputs['Normal'], se.inputs[0]); prod = None
+                for sc_ in (1.25, 1.9):
+                    v = N('ShaderNodeTexVoronoi'); v.voronoi_dimensions = '4D'; v.feature = 'SMOOTH_F1'; v.inputs['Scale'].default_value = sc_; v.inputs['Smoothness'].default_value = .25; L(mp.outputs[0], v.inputs['Vector']); self._w.append((v.inputs['W'], .55 * sc_)); p = N('ShaderNodeMath'); p.operation = 'POWER'; p.inputs[1].default_value = 3.2; L(v.outputs['Distance'], p.inputs[0])
+                    if prod is None: prod = p.outputs[0]
+                    else: a = N('ShaderNodeMath'); a.operation = 'MULTIPLY'; L(prod, a.inputs[0]); L(p.outputs[0], a.inputs[1]); prod = a.outputs[0]
+                up = N('ShaderNodeMath'); up.operation = 'MAXIMUM'; up.inputs[1].default_value = 0; L(se.outputs['Z'], up.inputs[0]); a = N('ShaderNodeMath'); a.operation = 'MULTIPLY'; L(prod, a.inputs[0]); L(up.outputs[0], a.inputs[1]); b = N('ShaderNodeMath'); b.operation = 'MULTIPLY'; b.inputs[1].default_value = 9 * self.caustic; L(a.outputs[0], b.inputs[0])
+                em = N('ShaderNodeEmission'); em.inputs[0].default_value = (.55, 1, .95, 1); L(b.outputs[0], em.inputs[1]); ad = N('ShaderNodeAddShader'); L(src, ad.inputs[0]); L(em.outputs[0], ad.inputs[1]); src = ad.outputs[0]
+            if self.fog:
+                (r, g, b_), dens = kit.lin(self.fog[0]), self.fog[1]; cd = N('ShaderNodeCameraData'); mu = N('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = -dens; ex = N('ShaderNodeMath'); ex.operation = 'EXPONENT'; em = N('ShaderNodeEmission'); em.inputs[0].default_value = (r, g, b_, 1); lp = N('ShaderNodeLightPath'); mx = N('ShaderNodeMixShader'); sb = N('ShaderNodeMath'); sb.operation = 'SUBTRACT'; sb.inputs[0].default_value = 1; ca = N('ShaderNodeMath'); ca.operation = 'MULTIPLY'
+                L(cd.outputs['View Distance'], mu.inputs[0]); L(mu.outputs[0], ex.inputs[0]); L(ex.outputs[0], sb.inputs[1]); L(sb.outputs[0], ca.inputs[0]); L(lp.outputs['Is Camera Ray'], ca.inputs[1]); L(ca.outputs[0], mx.inputs[0]); L(src, mx.inputs[1]); L(em.outputs[0], mx.inputs[2]); src = mx.outputs[0]
+            L(src, out.inputs[0])
+
+    def ripple(self, t):
+        for s, k in self._w: s.default_value = t * k
+
+
+def scene(w, spp, bg):
+    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; cy = sc.cycles; cy.device = 'CPU'; cy.samples = spp; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'
+    if hasattr(cy, 'denoising_quality'): cy.denoising_quality = 'BALANCED'; cy.denoising_prefilter = 'FAST'
+    cy.max_bounces = 3; cy.diffuse_bounces = 2; cy.glossy_bounces = 2; cy.transmission_bounces = 0; cy.transparent_max_bounces = 16; cy.use_light_tree = True; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 4; cy.use_animated_seed = False
+    sc.render.use_persistent_data = True; sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, w * 16 // 9, 100; im = sc.render.image_settings; im.file_format = 'PNG'; im.color_mode = 'RGB'; im.compression = 5; sc.view_settings.view_transform = 'AgX'
+    try: sc.view_settings.look = 'AgX - Punchy'
+    except Exception: pass
+    sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; b = sc.world.node_tree.nodes['Background']; b.inputs[0].default_value = (*kit.lin(bg[0]), 1); b.inputs[1].default_value = bg[1]
+    cd = bpy.data.cameras.new('cam'); cd.sensor_fit = 'VERTICAL'; cd.sensor_height = 24; cd.clip_start = .02; cd.clip_end = 600; cam = bpy.data.objects.new('cam', cd); sc.collection.objects.link(cam); sc.camera = cam; cam.rotation_mode = 'QUATERNION'; return sc, cam, cd
+
+
+def pose(moves, t):
+    by = {}
+    for o, fn, l, r, s in moves: by.setdefault(o.name, (o, l, r, s, []))[4].append(fn)
+    for o, l, r, s, fns in by.values():
+        L, R, S = list(l), list(r), list(s)
+        for fn in fns:
+            d = fn(t); L = list(d.get('loc', L)); R = list(d.get('rot', R)); q = d.get('sq', 1); k = d.get('scale', 1)
+            for i, a in enumerate('xyz'): L[i] += d.get('d' + a, 0); R[i] += d.get('r' + a, 0)
+            S = [S[0] * k / math.sqrt(q), S[1] * k / math.sqrt(q), S[2] * k * q]
+            if 'hide' in d: o.hide_render = bool(d['hide']); [setattr(c, 'hide_render', bool(d['hide'])) for c in o.children_recursive]
+        o.location, o.rotation_euler, o.scale = L, R, [max(1e-4, x) for x in S]
+
+
+def main(job, out):
+    J = json.loads(job); F = importlib.import_module(J['film']); P = F.plan(); fps = F.FPS; n = int(round(P['dur'] * fps)); w, spp = J.get('w', 540), J.get('spp', 10); sheet = J.get('frames')
+    if sheet: want = sorted(sheet)
+    else:
+        a, of = map(int, J['part'].split('/')); keep = [f for f in range(n) if not J.get('shots') or any(P['shots'][k]['t0'] <= f / fps < P['shots'][k]['t1'] for k in J['shots'])]; m = len(keep); want = keep[m * a // of:m * (a + 1) // of]
+    name = J.get('name', J['film']); files = []; t00 = time.time()
+    for k, sh in enumerate(P['shots']):
+        fr = [f for f in want if sh['t0'] - 1e-6 <= f / fps < sh['t1'] - 1e-6]
+        if not fr: continue
+        sc, cam, cd = scene(w, spp, sh.get('bg', ('#0a1018', .3))); W = kit.World(sh.get('seed', k + 1)); W.phase = P.get('phase', W.phase); W.beat = P.get('beat', W.beat); W.t0 = sh['t0']; S = Set(sc, W); tic = time.time()
+        view = sh['make'](W, S, dict(sh, dur=sh['t1'] - sh['t0'], plan=P)); S.dress(); sc.view_settings.exposure = S.exposure or 0.0; print('built %s %d %s in %.1f s, %d things' % (name, k, sh['make'].__name__, time.time() - tic, len(bpy.data.objects)), flush=True)
+        for f in fr:
+            t = f / fps - sh['t0']; tic = time.time(); pose(W.moves, t); S.ripple(t + sh['t0']); [fn(t) for fn in S.each]; v = view(t); p, look, fov = Vector(v[0]), Vector(v[1]), v[2]; roll = v[3] if len(v) > 3 else 0
+            q = (look - p).to_track_quat('-Z', 'Y') @ Quaternion((0, 0, 1), roll); cam.location = p; cam.rotation_quaternion = q; cd.lens = 12 / math.tan(math.radians(fov) / 2); cd.dof.use_dof = S.dof is not None
+            if S.dof: cd.dof.focus_distance = (Vector(S.dof[0](t) if callable(S.dof[0]) else S.dof[0]) - p).length; cd.dof.aperture_fstop = S.dof[1]
+            path = os.path.join(out, '%s_%05d.png' % (name, f)); sc.render.filepath = path; bpy.context.view_layer.update(); bpy.ops.render.render(write_still=True); files.append(path); print('frame %d (%.2f s) %.1f s' % (f, f / fps, time.time() - tic), flush=True)
+    if sheet:
+        from PIL import Image
+        ims = [Image.open(p).convert('RGB') for p in files]; c = min(6, len(ims)); s = Image.new('RGB', (w * c, w * 16 // 9 * ((len(ims) + c - 1) // c)))
+        for i, m in enumerate(ims): s.paste(m, (w * (i % c), w * 16 // 9 * (i // c)))
+        s.save(os.path.join(out, name + '.jpg'), quality=90)
+    elif files:
+        lst = os.path.join(out, 'l.txt'); open(lst, 'w').write(''.join("file '%s'\nduration %.6f\n" % (os.path.abspath(p), 1 / fps) for p in files))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-r', str(fps), '-f', 'concat', '-safe', '0', '-i', lst, '-r', str(fps), '-frames:v', str(len(files)), '-c:v', 'libx264', '-crf', '13', '-preset', 'slow', '-pix_fmt', 'yuv420p', os.path.join(out, '%s_p%s.mp4' % (name, J['part'].split('/')[0]))], check=True); os.remove(lst)
+    for p in files: os.remove(p)
+    open(os.path.join(out, name + '_%s.txt' % J.get('part', 'x').split('/')[0]), 'w').write('%s: %d pictures in %.0f s\n' % (name, len(files), time.time() - t00))
+
+
+if __name__ == '__main__': main(sys.argv[1], sys.argv[2])
