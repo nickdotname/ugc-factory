@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Suspended \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "public data, set to a song\n\ud83c\udfa7 Suspended \u2013 @close__quarters #dataviz #datavisualization #earth #space #maps",
+  "channel_id": "17841434102536869",
+  "cover_at_ms": 14500,
+  "created_at": "2026-12-26T02:43:05.835689+00:00",
+  "first_comment": "song: Suspended by @close__quarters, off the album EDUCATION",
+  "id": "igo-58357582-5b53-4d34-a3a9-015b71e36c45",
+  "scheduled_for": "2026-12-27T21:35:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/4a96cc5a-1f93-4b7b-94f4-2281c0796039.mp4",
+  "video_volume": null
+}
