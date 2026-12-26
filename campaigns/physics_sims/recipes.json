@@ -10020,6 +10020,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_31.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_smash_457507.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "smash",
+   "seed": 457507,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 64.72,
+    "land": 12.63,
+    "floors": 34,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "hits": "kick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
   }
  ],
  "odds": {
