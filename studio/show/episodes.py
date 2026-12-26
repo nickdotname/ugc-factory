@@ -192,44 +192,47 @@ The top comment is what happens.
 \U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
 
 
-# Day 5 (2026-12-26). The words of day 4's one comment could not be read from here, so nothing in it says a comment asked for this: it follows
-# from day 4's own line, "he asks if whales bite". Every prop, act and camera is one the page already had.
+# Day 5 (2026-12-26). It goes on from day 4's last words ("they try being scary. What is Gary secretly scared of?") and answers them with what
+# Gary himself texted from the river. The kayak parked where the drums go and the twelve dogs of day 2 make the whale; "no whales" is his "no
+# dogs" rule again. The words of day 4's one comment could not be read from here, so nothing in it says a comment asked for this. No new props.
 WAS[5] = 312
 VOTE[5] = ('What should they trade Gary for the room?',)
 _MID = dict(set='night')
+_T5 = [('s', '12:04 AM', -9)]
 E[5] = [
     [("Day five.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 5', 'red', 0))),
      ("This band has twenty-six days", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), stamp=('26 DAYS', 'yellow', 'twenty'))),
      ("to save their practice room.", dict(cam='twoV', set='sea', cast=DUO('freeze', 'freeze'), stamp=('SAVE THE ROOM', 'white', 'save'))),
      ("They need a thousand followers, or Gary, their landlord, makes it a pickleball court.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.75, .55, .3)), go=dict(gary=(.3, .55))))],
-    [("They tried being nice. He kept the kayak.", dict(cam='parked', prop='parked:', set='sun', cast=dict(red=P('slump', -.72, .15, .2), blue=P('look', .72, .15, -.2)))),
-     ("So today, they try being scary.", dict(cam='two', set='plum', cast=DUO('idea', 'nod'))),
-     ("And yesterday, out on the river, Gary asked if whales bite.", dict(_RIVER('freeze', 'whale', x=-.2, yaw=-1.0), stamp=('WHALES', 'yellow', 'whales')))],
-    [("They cannot afford a whale.", dict(cam='two', set='coral', cast=DUO('shrug', 'slump'))),
-     ("So they slow down a guitar until it sounds like one.", dict(cam='prop', prop='speaker:')),
-     ("And at midnight, right under Gary's bedroom, they press play.", dict(cam='two', cast=DUO('point', 'freeze'), stamp=('MIDNIGHT', 'white', 'midnight'), **_MID))],
+    [("Yesterday, they gave Gary a kayak. Now it lives where the drums go.", dict(cam='parked', prop='parked:', set='sun', cast=dict(red=P('slump', -.72, .15, .2), blue=P('look', .72, .15, -.2)))),
+     ("So being nice did not work. Today, they try being scary.", dict(cam='two', set='plum', cast=DUO('idea', 'nod'))),
+     ("But what is Gary secretly scared of?", dict(cam='garyX', set='sea', cast=dict(gary=P('freeze', 0)), hold=.1))],
+    [("He already told them. Out on the river, he only had one question.", dict(_RIVER('freeze', 'whale', x=-.2, yaw=-1.0))),
+     ("Do whales bite.", dict(dm=[('s', '4:52 PM', -9), ('l', 'not lost', -9), ('l', 'do whales bite', 0)], hold=.3))],
+    [("They cannot afford a whale.", dict(cam='two', set='coral', cast=DUO('shrug', 'slump'), stamp=('-$820', 'red', 'afford'))),
+     ("But they have a kayak, and they have twelve dogs.", dict(cam='room', prop='pack:12', set='coral', cast=dict(red=P('point', -.8, .1, .2), blue=P('nod', .8, .1, -.2)), stamp=('12 DOGS', 'red', 'twelve'))),
+     ("And if twelve dogs howl into an empty kayak, it sounds exactly like a whale.", dict(cam='carry', prop='kayak:', set='sun', cast=dict(red=P('carry', -.62, .1, .12), blue=P('carry', .62, .1, -.12))))],
+    [("So at midnight, they carry it to Gary's door.", dict(cam='prop', prop='door:', stamp=('MIDNIGHT', 'white', 'midnight'), **_MID)),
+     ("The dogs howl. And the band plays along.", dict(cam='choir', prop='choir:', move=(0, 0, -.8), **_MID))],
     ('song', ('fixation.1',), [
         (0, dict(cam='garyX', cast=dict(gary=P('hearing', 0)), sing=1, **_MID)),
-        (1.5, dict(cam='propX', prop='speaker:', sing=1, **_MID)),
+        (1.5, dict(cam='two', cast=DUO('jam', 'jam'), sing=1, **_MID)),
         (2.7, dict(cam='garyX', set='plum', cast=dict(gary=P('freeze', 0)), sing=1, move=(0, 0, -.5)))]),
-    [("Gary texts them. Is there a whale downstairs.", dict(dm=[('s', '12:04 AM', -9), ('l', 'is there a whale downstairs', 'whale')])),
-     ("They say, what whale.", dict(dm=[('s', '12:04 AM', -9), ('l', 'is there a whale downstairs', -9), ('r', 'what whale', 'what')], hold=.25))],
-    [("Then their twelve dogs start singing along.", dict(cam='choir', prop='choir:', set='plum', stamp=('12 DOGS', 'red', 'twelve'))),
-     ("So now Gary thinks there are thirteen whales.", dict(cam='two', set='sea', cast=dict(gary=P('freeze', 0)), stamp=('13 WHALES', 'yellow', 'thirteen'), hold=.35))],
-    [("By morning, he will not go near that room.", dict(cam='gary', set='plum', cast=dict(gary=P('refuse', 0)))),
+    [("Gary texts them. Is there a whale outside.", dict(dm=_T5 + [('l', 'is there a whale outside', 'whale')])),
+     ("They say, what whale.", dict(dm=_T5 + [('l', 'is there a whale outside', -9), ('r', 'what whale', 'what')], hold=.3))],
+    [("By morning, he is too scared to come near the room.", dict(cam='gary', set='plum', cast=dict(gary=P('sulk', 0)))),
      ("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), hold=.1)),
      ("No.", dict(dm=[('s', '9:15 AM', -9), ('l', 'not going in there', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 0)], hold=.35))],
-    [("He hires a whale inspector.", dict(cam='prop', prop='sign:WHALE;INSPECTOR')),
-     ("The inspector is also Gary.", dict(cam='garyX', set='sun', cast=dict(gary=P('proud', 0)), hold=.3)),
-     ("And he charges them sixty dollars. For whale removal.", dict(cam='prop', prop='ticket:WHALE REMOVAL;$60', hold=.25))],
+    [("Because now the building has a new rule. No whales.", dict(cam='prop', prop='sign:NO WHALES;$60 EACH')),
+     ("So he fines them sixty dollars. For the whale.", dict(cam='prop', prop='ticket:1 WHALE;$60', hold=.3))],
     [("So that's day five.", dict(cam='two', cast=DUO('slump', 'slump'))),
-     ("Still {n} followers. Negative eight hundred and eighty dollars. And no whales.", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$880;MONEY;#e8503a|0;WHALES;#5fae52', cues=['still', 'negative', 'whales'], hold=.2))],
-    [("Nice did not work. Scary did not work. So tomorrow, they make a deal.", dict(cam='two', set='plum', cast=DUO('idea', 'nod'))),
+     ("Still {n} followers. Negative eight hundred and eighty dollars. And a fine for a whale they do not have.", dict(cam='prop', prop='board:{n};FOLLOWERS;#3a8fe0|-$880;MONEY;#e8503a|0;WHALES;#5fae52', cues=['still', 'negative', 'whale'], hold=.2))],
+    [("Nice did not work. Scary did not work. So tomorrow, they make him a deal.", dict(cam='two', set='plum', cast=DUO('idea', 'nod'))),
      ("What should they trade Gary for the room?", dict(cam='garyV', set='sea', cast=dict(gary=P('arms', 0)), vote='ask', hold=.1)),
      ("You decide. The top comment is what happens.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.2))]]
 CAPTION[5] = """Follow @close__quarters. They need 1,000 followers in 26 days or Gary, their landlord, turns their practice room into a pickleball court.
 
-Day 5. Gary is scared of whales. He still wants the court. What should they trade him for the room?
+Day 5. What is Gary secretly scared of? Whales. So twelve dogs howled into his kayak. He still wants the court. What should they trade him for the room?
 The top comment is what happens.
 
 \U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
