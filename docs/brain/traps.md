@@ -573,3 +573,10 @@ The dashboard's 5-minute run asked the link worker for `/stats`, 22 lists each: 
 UTC, `/connect/pickup` then answered 500 all day (tokens waited until the next day) and bio taps stood still. Now taps are
 asked for every 3 hours (`TAPS_EVERY`), and the connect worker also names waiting items in one key it can read without a list.
 The connect worker's name in Cloudflare is not `cq-connect`; `scripts/cloudflare_setup.py` finds it by its store.
+
+## A painted sky shades the sun (2026-12-26)
+
+`kit.World.dome` is a ball round the whole scene, so every sun lamp stood outside it and lit nothing: scenes came out dark and flat
+however strong the sun was. `studio/film/draw.py` now sets `visible_shadow = False` on anything whose material starts with `sky`
+(look in `material_slots`: the shop links materials to the object, `data.materials` is empty). Two 4D smooth voronois on every
+material for light on the sea floor cost 230 s a picture; two plain noises cost 24.
