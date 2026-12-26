@@ -40,9 +40,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b2f40121190b2fe84de662d",
           "last_error": null,
           "scheduled_for": "2026-12-28T17:30:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "the red hat asked\nNotta Problem – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
