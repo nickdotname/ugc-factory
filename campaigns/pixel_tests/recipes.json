@@ -6269,6 +6269,61 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_follow_519059.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "follow",
+   "seed": 519059,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "caption": "who ate the hot chilli",
+    "t0": 66.783,
+    "t1": 98.783,
+    "answer": 5,
+    "moves": [
+     8.0,
+     9.333,
+     10.667,
+     12.0,
+     13.333,
+     14.667,
+     15.333,
+     16.0,
+     16.667,
+     17.333,
+     18.0,
+     18.667,
+     21.333
+    ],
+    "question": [
+     21.333,
+     26.667
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "chilli",
+    "cast": "toad",
+    "room": "sky",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue bright",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
