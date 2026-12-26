@@ -2804,6 +2804,82 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_notes_612875.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "notes",
+   "seed": 612875,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "caption": "good thing the bus came",
+    "kind": "friend"
+   },
+   "knobs": {
+    "line": "n178",
+    "kind": "friend",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s09_notes_704292.mp4",
+   "song": "recess-rewind",
+   "section": "s09",
+   "style": "notes",
+   "seed": 704292,
+   "window": [
+    138.54,
+    156.06
+   ],
+   "plan": {
+    "caption": "its 2:40",
+    "kind": "self"
+   },
+   "knobs": {
+    "line": "n162",
+    "kind": "self",
+    "look": "violet",
+    "ink": "white",
+    "face": "plain",
+    "set": "card",
+    "duo": "none",
+    "tone": "own",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.7,
+    "bass": 0.64,
+    "other": 0.78
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
@@ -2841,7 +2917,6 @@
  "offers": {
   "notes": {
    "line": [
-    "n160",
     "n162",
     "n163",
     "n164",
@@ -2850,7 +2925,6 @@
     "n168",
     "n169",
     "n171",
-    "n172",
     "n173",
     "n174",
     "n176",
