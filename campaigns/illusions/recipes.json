@@ -425,6 +425,33 @@
     "studio",
     "morning"
    ]
+  },
+  "finespin": {
+   "thing": [
+    "bun",
+    "cat",
+    "crown",
+    "duck",
+    "goblet",
+    "headphones",
+    "helmet",
+    "mohawk",
+    "tophat"
+   ],
+   "tint": [
+    "white",
+    "ice",
+    "amber"
+   ],
+   "line": [
+    "can you reverse\nthis spin?",
+    "which way\nis it turning?",
+    "try to make it\nturn the other way"
+   ],
+   "way": [
+    "1",
+    "-1"
+   ]
   }
  },
  "nightly": [
@@ -9586,6 +9613,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_finespin_581395.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "finespin",
+   "seed": 581395,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "t0": 0.42,
+    "land": 12.07,
+    "points": 44294,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "cat",
+    "tint": "white",
+    "line": "try to make it\nturn the other way",
+    "way": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_25.mp4"
   }
  ],
  "odds": {
@@ -9706,6 +9770,13 @@
    "change": {
     "colour": 3.0,
     "size": 1.0
+   }
+  },
+  "finespin": {
+   "tint": {
+    "white": 3.0,
+    "ice": 1.0,
+    "amber": 1.0
    }
   }
  },
@@ -10127,6 +10198,33 @@
    ],
    "place": [
     "morning"
+   ]
+  },
+  "finespin": {
+   "thing": [
+    "bun",
+    "cat",
+    "crown",
+    "duck",
+    "goblet",
+    "headphones",
+    "helmet",
+    "mohawk",
+    "tophat"
+   ],
+   "tint": [
+    "white",
+    "ice",
+    "amber"
+   ],
+   "line": [
+    "can you reverse\nthis spin?",
+    "which way\nis it turning?",
+    "try to make it\nturn the other way"
+   ],
+   "way": [
+    "1",
+    "-1"
    ]
   }
  },
