@@ -78,7 +78,7 @@ def house(W, i, o):
     W.cyl(.04, 2.6, W.mat('#fff2d8' if not empty else '#8f8cb8', 'matte'), (.545, .06, 0), parent=g, n=8); fl = W.group((.545, .06, 2.55), parent=g); W.flat([(0, 0), (.50, -.17), (0, -.36)], .05, W.mat('#ffd75e' if gold else '#eef2ff', 'matte', glow=.25) if not empty else W.mat('#7c79a8', 'matte'), parent=fl, bev=.004); W.move(fl, lambda t: dict(rz=.35 * math.sin(t * 5 + i)))
     if not empty and i % 3 == 0:
         for k in range(4): p = W.ball(.10, W.mat('#e9e4f4', 'matte'), (-.3, .2, 1.1), sub=2, parent=g); W.move(p, lambda t, k=k: (lambda u: dict(dz=1.2 * u, dx=.3 * u, scale=max(.01, .5 + u) * (1 - u ** 3)))((t * .5 + k / 4) % 1))
-    if empty: W.box((.5, .05, .30), W.mat('#f2e2b8', 'matte'), (-.02, -.95, .30), (-.55, 0, .06), bev=.01, parent=g); W.words('?', .34, W.mat('#5a2a4a', 'matte'), (-.02, -1.0, .34), (math.pi / 2 - .55, 0, .06), parent=g); W.cyl(.03, .4, W.mat('#8a6a48', 'matte'), (-.02, -.90, 0), parent=g, n=6)
+    if empty: W.box((.74, .05, .52), W.mat('#fff2cc', 'matte', glow=.35), (-.02, -.98, .36), (-.55, 0, .06), bev=.01, parent=g); W.words('?', .66, W.mat('#5a2a4a', 'matte'), (-.02, -1.03, .40), (math.pi / 2 - .55, 0, .06), parent=g); W.cyl(.03, .4, W.mat('#8a6a48', 'matte'), (-.02, -.90, 0), parent=g, n=6)
     W.lampr = getattr(W, 'lampr', []); l = W.lamp((x, y - .9, .8), 0, '#ffd070', .12); W.lampr.append((l, lambda t: 42 * sung(i, t)))
 
 
