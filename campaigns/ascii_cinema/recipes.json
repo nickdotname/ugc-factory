@@ -183,7 +183,8 @@
     "volcano",
     "coaster",
     "tornado",
-    "bowling"
+    "bowling",
+    "countdown"
    ],
    "opener": [
     "none",
@@ -4622,6 +4623,91 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s06_cover_200675.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s06",
+   "style": "cover",
+   "seed": 200675,
+   "window": [
+    88.56,
+    105.89
+   ],
+   "plan": {
+    "window": [
+     88.56,
+     102.68
+    ],
+    "piece": "education",
+    "band": true,
+    "trial": false,
+    "title": "EDUCATION",
+    "artist": "Close Quarters",
+    "year": "2026",
+    "source": "Close Quarters (own artwork, via Spotify)",
+    "licence": "Own work (Close Quarters)",
+    "page": "https://open.spotify.com/album/79He5pOQsqaCvkb3B4il9Z"
+   },
+   "knobs": {
+    "scene": "education",
+    "opener": "none",
+    "endcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.63,
+    "other": 0.41
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_cover_646690.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "cover",
+   "seed": 646690,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "window": [
+     2.06,
+     17.0
+    ],
+    "piece": "balloons",
+    "band": false,
+    "trial": true,
+    "title": "Balloons",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "balloons",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "odds": {
@@ -4691,6 +4777,7 @@
     "merrygoround": 8.0,
     "planewindow": 8.0,
     "balloons": 8.0,
+    "countdown": 0.0,
     "volcano": 8.0,
     "coaster": 8.0,
     "tornado": 8.0,
@@ -4815,6 +4902,7 @@
     "merrygoround",
     "planewindow",
     "balloons",
+    "countdown",
     "volcano",
     "coaster",
     "tornado",
