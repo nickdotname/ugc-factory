@@ -315,9 +315,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-8293202c-c971-4b50-9112-13bafd9b7664",
           "last_error": null,
           "scheduled_for": "2026-12-28T19:50:00-05:00"
         }
@@ -326,7 +326,7 @@
         "instagram": "the whole session of Talk as a city. every building is a track, every window is a hit\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
