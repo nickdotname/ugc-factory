@@ -4276,6 +4276,38 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s01-s02_onenight_761788.mp4",
+   "song": "talk",
+   "section": "s01-s02",
+   "style": "onenight",
+   "seed": 761788,
+   "window": [
+    23.4,
+    68.23
+   ],
+   "plan": {
+    "t0": 23.4,
+    "t1": 65.243
+   },
+   "knobs": {
+    "choice": "wake",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.89,
+    "bass": 0.76,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "menu": {
