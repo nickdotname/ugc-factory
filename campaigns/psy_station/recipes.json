@@ -11005,6 +11005,41 @@
    },
    "lyrics_proven": true,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "notta_problem",
+   "file": "notta-problem_s07_medium_4710.mp4",
+   "song": "notta-problem",
+   "section": "s07",
+   "style": "medium",
+   "seed": 4710,
+   "window": [
+    138.4,
+    162.11
+   ],
+   "plan": {
+    "t0": 142.21723262032086,
+    "land": 9.17,
+    "scene": "dunes",
+    "lift": -0.8,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "dunes",
+    "sand": "rose",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.75,
+    "bass": 0.59,
+    "other": 0.32
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -11608,6 +11643,11 @@
     "avocado",
     "harvest",
     "peach"
+   ],
+   "sand": [
+    "apricot",
+    "rose",
+    "white"
    ]
   },
   "gags": {
@@ -12361,6 +12401,11 @@
     "avocado",
     "harvest",
     "peach"
+   ],
+   "sand": [
+    "apricot",
+    "rose",
+    "white"
    ]
   },
   "gags": {
