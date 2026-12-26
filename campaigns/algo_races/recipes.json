@@ -5086,6 +5086,109 @@
    },
    "lyrics_proven": true,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "prologue",
+   "file": "prologue_s10_fight_853274.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "fight",
+   "seed": 853274,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.3684,
+    "t1": 243.823,
+    "beats": 32,
+    "land": 28,
+    "rounds": 6385,
+    "lineup": [
+     "bfs",
+     "dfs",
+     "spiral",
+     "frontier"
+    ],
+    "winner": "spiral",
+    "shares": {
+     "bfs": 0.1689,
+     "dfs": 0.2324,
+     "spiral": 0.2325,
+     "frontier": 0.2078
+    },
+    "trial": true
+   },
+   "knobs": {
+    "lineup": "bfs-dfs-spiral-frontier",
+    "shape": "ring",
+    "start": "cross",
+    "palette": "candy",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_fight_231595.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "fight",
+   "seed": 231595,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 66.7829,
+    "t1": 84.7829,
+    "beats": 27,
+    "land": 24,
+    "rounds": 5721,
+    "lineup": [
+     "frontier",
+     "levy",
+     "voronoi",
+     "astar",
+     "open"
+    ],
+    "winner": "open",
+    "shares": {
+     "frontier": 0.1937,
+     "levy": 0.1686,
+     "voronoi": 0.1843,
+     "astar": 0.2257,
+     "open": 0.2277
+    }
+   },
+   "knobs": {
+    "lineup": "frontier-levy-voronoi-astar-open",
+    "shape": "circle",
+    "start": "cross",
+    "palette": "arcade",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
