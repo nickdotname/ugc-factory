@@ -208,7 +208,7 @@ def sand(W, S, o):
     W.move(g, drop); puff = W.mat('#d8c496', 'snow', scale=.6); r = W.r
     for k in range(80):
         a = r.uniform(-L / 2, L / 2); q = r.choice((-1, 1)); c, s = math.cos(1.05), math.sin(1.05); x, y = q * 1.2 * c - a * s + .6, q * 1.2 * s + a * c + 2.6; o_ = W.ball(r.uniform(.12, .42), puff, (x, y, .1), sub=2); v = r.uniform(.5, 2.0)
-        W.move(o_, lambda t, v=v, q=q, h=r.uniform(.3, 1.3): (lambda u: dict(dx=q * c * v * (1 - math.exp(-2.2 * u)), dy=q * s * v * (1 - math.exp(-2.2 * u)), dz=h * (1 - math.exp(-2.6 * u)) - .32 * u * u * .4, scale=max(.01, min(1, u * 6) * (1 - u / 2.6)), hide=u <= 0 or u > 2.5))(t - land_at + .05))
+        W.move(o_, lambda t, v=v, q=q, h=r.uniform(.3, 1.3): (lambda u: dict(dx=q * c * v * (1 - math.exp(-2.2 * u)), dy=q * s * v * (1 - math.exp(-2.2 * u)), dz=h * (1 - math.exp(-2.6 * u)) - .32 * u * u * .4, scale=max(.01, min(1, u * 6) * (1 - u / 2.6)), rz=0) if 0 < u < 2.5 else dict(dz=-6, scale=.01))(t - land_at + .05))      # parked under the sand, never hidden: hiding all of them at once turned the sand they share a paint with black
     for k in range(40): b = W.ball(r.uniform(.02, .07), W.mat('#e8fffb', 'clear'), (.6 + r.uniform(-1.5, 1.5), 2.6 + r.uniform(-3, 3), 0), sub=2); W.move(b, lambda t, a=r.uniform(0, 4), v=r.uniform(1.2, 2.4): dict(dz=(8.6 * max(0, 1 - a / land_at) + 1 + (t - a) * v) if t > a else -5))
     S.exposure = .5
     return lambda t: ((-3.6 + 1.0 * smooth(t / D), -7.0 + 1.3 * smooth(t / D), 1.15 + .25 * smooth(t / D)), (-.1 + .4 * smooth(t / D), .8, 1.35 + .5 * smooth((land_at - t) / land_at + .2)), 56, .01 * math.sin(t))
