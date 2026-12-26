@@ -83,14 +83,14 @@ has to differ there by more than luck too, also against the page's other posts o
 | nick_studio | sides (new) | normal | 2 | 146.0 | 0 of 2 | 25.0 | 5.84x | 0.0 | **running** |
 | nick_studio | skit (new) | trial | 1 | 150.0 | 0 of 1 | None | - | 0.0 | **running** |
 | nick_studio | type | normal | 42 | 25.0 | 0 of 42 | 146.0 | 0.17x | 0.79 | **losing** |
-| nostalgia | corner (new) | normal | 1 | 161.0 | 0 of 1 | 134.0 | 1.20x | 0.0 | **running** |
+| nostalgia | corner (new) | normal | 1 | 162.0 | 0 of 1 | 134.0 | 1.21x | 0.0 | **running** |
 | nostalgia | defrag (new) | normal | 11 | 155.0 | 0 of 11 | 93.0 | 1.67x | 4.81 | **winning** |
-| nostalgia | dream (new) | normal | 12 | 47.0 | 0 of 12 | 139.5 | 0.34x | 0.0 | **losing** |
-| nostalgia | liminal | normal | 39 | 29.0 | 0 of 39 | 139.5 | 0.21x | 0.14 | **losing** |
-| nostalgia | memory (new) | normal | 8 | 134.0 | 0 of 8 | 98.5 | 1.36x | 1.02 | **winning** |
+| nostalgia | dream (new) | normal | 12 | 47.0 | 0 of 12 | 139.75 | 0.34x | 0.0 | **losing** |
+| nostalgia | liminal | normal | 39 | 29.0 | 0 of 39 | 139.75 | 0.21x | 0.14 | **losing** |
+| nostalgia | memory (new) | normal | 8 | 134.0 | 0 of 8 | 98.75 | 1.36x | 1.02 | **winning** |
 | nostalgia | memorytake (new) | normal | 2 | 156.0 | 0 of 2 | 93.0 | 1.68x | 0.0 | **running** |
-| nostalgia | onenight (new) | normal | 2 | 145.0 | 0 of 2 | 93.0 | 1.56x | 0.0 | **running** |
-| nostalgia | sides (new) | normal | 3 | 52.0 | 0 of 3 | 139.5 | 0.37x | 0.0 | **running** |
+| nostalgia | onenight (new) | normal | 2 | 145.5 | 0 of 2 | 93.0 | 1.56x | 0.0 | **running** |
+| nostalgia | sides (new) | normal | 3 | 52.0 | 0 of 3 | 139.75 | 0.37x | 0.0 | **running** |
 | notes_app | notes | normal | 64 | 136.5 | 4 of 64 | None | - | 0.0 | **running** |
 | notes_college | notes_college | normal | 47 | 138.0 | 1 of 47 | None | - | 0.0 | **running** |
 | notes_college | notes_college | trial | 3 | 126.0 | 0 of 3 | None | - | 0.0 | **running** |
@@ -103,7 +103,7 @@ has to differ there by more than luck too, also against the page's other posts o
 | notes_him | notes_him | normal | 67 | 162.0 | 0 of 67 | None | - | 0.0 | **running** |
 | notes_him | punch_him (new) | normal | 1 | 170.0 | 0 of 1 | 162.0 | 1.05x | 0.0 | **running** |
 | notes_him | sign_him (new) | normal | 1 | 144.0 | 0 of 1 | 162.0 | 0.89x | 0.0 | **running** |
-| nyc_daily | held (new) | normal | 1 | 264.0 | 0 of 1 | 16.0 | 16.50x | 5.46 | **running** |
+| nyc_daily | held (new) | normal | 1 | 267.0 | 0 of 1 | 16.0 | 16.69x | 5.41 | **running** |
 | nyc_daily | nyc | normal | 44 | 90.0 | 0 of 44 | 11.0 | 8.18x | 0.76 | **winning** |
 | nyc_daily | nycdata (new) | normal | 1 | 142.0 | 0 of 1 | 16.0 | 8.88x | 0.0 | **running** |
 | nyc_daily | nycfeel (new) | normal | 1 | 12.0 | 0 of 1 | 16.0 | 0.75x | 0.0 | **running** |
@@ -111,17 +111,17 @@ has to differ there by more than luck too, also against the page's other posts o
 | nyc_daily | postcard (new) | normal | 9 | 16.0 | 0 of 9 | 48.0 | 0.33x | 1.95 | **losing** |
 | nyc_daily | sides (new) | normal | 1 | 8.0 | 0 of 1 | 16.0 | 0.50x | 0.0 | **running** |
 | petri_dish | alife | normal | 33 | 203.0 | 3 of 33 | 1636.0 | 0.12x | 0.95 | **losing** |
-| petri_dish | ebru (new) | normal | 3 | 1332.0 | 2 of 3 | 1636.0 | 0.81x | 0.0 | **running** |
+| petri_dish | ebru (new) | normal | 3 | 1333.0 | 2 of 3 | 1636.0 | 0.81x | 0.0 | **running** |
 | petri_dish | ebru (new) | trial | 2 | 609.5 | 0 of 2 | 2195.5 | 0.28x | 0.0 | **running** |
-| petri_dish | sandart (new) | normal | 1 | 1614.0 | 1 of 1 | 1484.0 | 1.09x | 0.0 | **running** |
+| petri_dish | sandart (new) | normal | 1 | 1615.0 | 1 of 1 | 1484.5 | 1.09x | 0.0 | **running** |
 | petri_dish | sandart (new) | trial | 3 | 2505.0 | 3 of 3 | 1495.0 | 1.68x | 0.0 | **running** |
-| petri_dish | satisfy | normal | 70 | 2578.5 | 67 of 70 | 1332.0 | 1.94x | 0.02 | **winning** |
+| petri_dish | satisfy | normal | 70 | 2581.5 | 67 of 70 | 1333.0 | 1.94x | 0.02 | **winning** |
 | petri_dish | satisfy | trial | 9 | 3033.0 | 9 of 9 | 1495.0 | 2.03x | 0.02 | **winning** |
-| petri_dish | sides (new) | normal | 1 | 1123.0 | 1 of 1 | 1484.0 | 0.76x | 0.0 | **running** |
+| petri_dish | sides (new) | normal | 1 | 1124.0 | 1 of 1 | 1484.5 | 0.76x | 0.0 | **running** |
 | petri_dish | sides (new) | trial | 1 | 2261.0 | 1 of 1 | 1886.0 | 1.20x | 0.0 | **running** |
-| petri_dish | soapfilm (new) | normal | 1 | 315.0 | 0 of 1 | 1484.0 | 0.21x | 0.0 | **running** |
+| petri_dish | soapfilm (new) | normal | 1 | 315.0 | 0 of 1 | 1484.5 | 0.21x | 0.0 | **running** |
 | petri_dish | soapfilm (new) | trial | 3 | 1104.0 | 2 of 3 | 2195.5 | 0.50x | 0.0 | **running** |
-| petri_dish | turing (new) | normal | 3 | 1636.0 | 2 of 3 | 1332.0 | 1.23x | 0.0 | **running** |
+| petri_dish | turing (new) | normal | 3 | 1636.0 | 2 of 3 | 1333.0 | 1.23x | 0.0 | **running** |
 | petri_dish | turing (new) | trial | 3 | 1886.0 | 2 of 3 | 1804.5 | 1.05x | 0.0 | **running** |
 | physics_sims | dominoes (new) | normal | 1 | 133.0 | 0 of 1 | 178.5 | 0.75x | 0.0 | **running** |
 | physics_sims | fluid | normal | 65 | 165.0 | 12 of 65 | 192.0 | 0.86x | 0.9 | **level** |
