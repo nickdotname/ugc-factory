@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Recess (Rewind) \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "a new snapshot every morning, from the same open sources\n\ud83c\udfa7 Recess (Rewind) \u2013 @close__quarters #dataviz #datavisualization #earth #space #maps",
+  "channel_id": "17841434102536869",
+  "cover_at_ms": 10000,
+  "created_at": "2026-12-26T18:56:40.564302+00:00",
+  "first_comment": "song: Recess (Rewind) by @close__quarters, off the album EDUCATION",
+  "id": "igo-d38aa905-8a65-497c-ba42-73e280200683",
+  "scheduled_for": "2026-12-28T20:35:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": false,
+  "trial_graduation": null,
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-earth_data-2026-12-26/ad19a6f6-1d98-41be-b8cc-f251098a44f7.mp4",
+  "video_volume": null
+}
