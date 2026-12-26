@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-24, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-25, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | digital.petri.dish | Suspended | 68334 | 5 | 7 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-22/f8ee6d8b-7c40-4eec-85a5-f5eecf641af7.mp4) |
-| 2 | digital.petri.dish | Notta Problem | 56449 | 2 | 3 | - | satisfy groove · scoop · sand | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-22/63a616ea-4bdb-49f3-a460-3efbf75ecee2.mp4) |
-| 3 | psychedelic.station | Myth of Sisyphus | 606 | 21 | 1 | - | tripintro program · Focus -100 / the board is breathing · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/47d71517-917e-427f-ab81-cb9f95393d6c.mp4) |
-| 4 | psychedelic.station | Notta Problem | 1312 | 8 | 7 | - | tripintro selfmodel · Social -50 / pass the potatoes · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/b8fbcebe-405c-4856-9513-1fc3c635e3db.mp4) |
-| 5 | ascii.terminal.dreams | Passage (Waiting) | 1279 | 6 | 7 | - | cover_ascii tunnel | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/bd34625e-011f-4836-9360-5be20d61289e.mp4) |
-| 6 | the.loose.change | Evil Close Quarters | 171 | 9 | 1 | - | show | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-24/090db9ee-7720-490a-b05d-2e249f94586c.mp4) |
-| 7 | ascii.terminal.dreams | Evil Close Quarters | 1556 | 0 | 14 | - | cover_ascii station | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-21/b745a4c3-6ca0-49f8-821c-eda70a0a95cb.mp4) |
-| 8 | tiny.code.loops | Silver and Gold | 1446 | 0 | 12 | - | tinycode voronoi · editor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-22/3328e160-361e-485a-8999-7ae242fba39b.mp4) |
+| 1 | psychedelic.station | Talk | 545 | 6 | 3 | - | tripintro gravy · Family dinner / the roast is staring · sky | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/a86df430-f676-483a-b4cb-63022551594a.mp4) |
+| 2 | ascii.terminal.dreams | Silver and Gold | 1737 | 1 | 10 | - | cover_ascii burn | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/957489f8-eca5-43f4-8f9f-f65b5de10960.mp4) |
+| 3 | digital.petri.dish | Full Ride | 6115 | 0 | 0 | - | rink day · chaos | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/f1f754f6-a3ad-4d23-ada2-6a8c42dc60f5.mp4) |
+| 4 | digital.petri.dish | Prologue: Before | 5818 | 0 | 0 | - | satisfy groove · scoop · clay · star | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/acc6f71c-437a-4ddc-8896-45c38b88db63.mp4) |
+| 5 | tiny.code.loops | Myth of Sisyphus | 1431 | 3 | 4 | - | tinycode planet · editor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/1748a09e-4303-4c93-83d8-713c76d12ac1.mp4) |
+| 6 | digital.petri.dish | Hair of the Dog | 4162 | 0 | 0 | - | satisfy groove · pour · azure · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/66779c60-5d1c-4ac6-bc1e-e203d4cf9d84.mp4) |
+| 7 | psychedelic.station | Notta Problem | 375 | 3 | 2 | - | spirit mathgod · frog · beach · teal · daniel | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4) |
+| 8 | digital.petri.dish | Silver and Gold | 2429 | 1 | 0 | - | turing maze · chalk | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/99363e7c-a31d-4eae-a27b-02803adf1d53.mp4) |
