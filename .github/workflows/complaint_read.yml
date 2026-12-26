@@ -1,5 +1,6 @@
 # One noise complaint (studio/complaints/episodes.py) read aloud by the show's narrator (Chatterbox's stock voice, studio/show/read.py),
-# several takes a paragraph, about 15 minutes. The reading is the run's artifact: python studio/show/gather.py DIR studio/complaints/voice/dayN.
+# several takes a paragraph, about 10 minutes, then kept in studio/complaints/voice/dayN on the branch it ran on.
+# A finished run can be kept again without reading: a push whose message says "keep complaint N run ID".
 name: complaint read
 on:
   workflow_dispatch:
@@ -8,11 +9,13 @@ on:
       only: {description: "only these paragraphs, from 0, e.g. 2-4", default: ""}
   push:
     branches: [claude/revive-pages-pkfist]
-    paths: [studio/complaints/episodes.py]
+    paths: [studio/complaints/episodes.py, .github/workflows/complaint_read.yml]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
   read:
+    if: ${{ !contains(github.event.head_commit.message, 'keep complaint') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5]}}
@@ -31,3 +34,20 @@ jobs:
           SCRIPT=day.json python -u studio/show/read.py chatter ${{ matrix.part }}/6
       - uses: actions/upload-artifact@v4
         with: {name: "voice-${{ matrix.part }}", path: out}
+  keep:
+    needs: read
+    if: ${{ always() && (needs.read.result == 'success' || needs.read.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: {DAY: "${{ inputs.day || '41' }}", MSG: "${{ github.event.head_commit.message }}", GH_TOKEN: "${{ github.token }}", REF: "${{ github.ref_name }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          RUN=$GITHUB_RUN_ID; if [[ "$MSG" =~ keep\ complaint\ ([0-9]+)\ run\ ([0-9]+) ]]; then DAY=${BASH_REMATCH[1]}; RUN=${BASH_REMATCH[2]}; fi
+          [[ "$DAY" =~ ^[0-9]+$ ]] || exit 1
+          pip install -q soundfile
+          gh run download "$RUN" -D "$RUNNER_TEMP/v" && python studio/show/gather.py "$RUNNER_TEMP/v" "studio/complaints/voice/day$DAY"
+          git config user.name ugc-factory; git config user.email "ugc-factory@users.noreply.github.com"
+          git add -f "studio/complaints/voice/day$DAY" && git commit -q -m "noise complaint $DAY, read [skip ci]" && git push -q origin "HEAD:$REF"
