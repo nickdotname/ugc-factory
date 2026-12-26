@@ -260,18 +260,18 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "pending",
+          "status": "claimed",
           "attempts": 0,
           "buffer_post_id": null,
           "last_error": null,
-          "scheduled_for": null
+          "scheduled_for": "2026-12-28T12:30:00-05:00"
         }
       ],
       "captions": {
         "instagram": "Notta Problem, one part at a time\nNotta Problem – @close__quarters · EDUCATION out now #producer #musicproducer #beatbreakdown #stems #newmusic\n\n🎧 Notta Problem — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
