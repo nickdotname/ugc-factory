@@ -92,12 +92,12 @@ def park(P, M):
 
 
 def village(P, M):
-    """The song moves in piece by piece, the way the village does: the keys, then the frog (bass), then the rocks (drums), then every house its word. The last word is left out, and everything waits for it."""
-    D = P['dur']; T0 = M.J['song0']; w = [x[1] for x in M.J['words']]; gold = w[-1]; back = 16.6; p = os.path.join(STUDIO, 'songs', 'silver-and-gold', 'stems'); S = {k: load(os.path.join(p, k + '.ogg'), T0, D) for k in ('Drums', 'Bass', 'Other', 'Vocals')}; t = np.arange(int(D * SR)) / SR; on = lambda a, b=1e9, r=.05: (np.clip((t - a) / r, 0, 1) * np.clip((b - t) / r, 0, 1))[:, None]
-    V = spoken('village', [.10, 2.35, 4.50, 5.42, 14.62, 16.02]) if os.path.exists(os.path.join(HERE, 'voice', 'village.json')) else []; g = np.zeros(len(t), np.float32)
+    """The song moves in piece by piece, the way the village does: far away at first, then the ducks (the soft pads), the frog (bass), the rocks (drums), then everyone a word. The last word is left out, and everything waits for it."""
+    D = P['dur']; T0 = M.J['song0']; w = [x[1] for x in M.J['words']]; gold = w[-1]; back = 18.8; q = M.IN; p = os.path.join(STUDIO, 'songs', 'silver-and-gold', 'stems'); S = {k: load(os.path.join(p, k + '.ogg'), T0, D) for k in ('Drums', 'Bass', 'Other', 'Vocals')}; t = np.arange(int(D * SR)) / SR; on = lambda a, b=1e9, r=.05: (np.clip((t - a) / r, 0, 1) * np.clip((b - t) / r, 0, 1))[:, None]
+    V = spoken('village', [.08, q + .10, 2 * q + .12, 3 * q + .06, 3 * q + 1.10, 16.86, 18.26]) if os.path.exists(os.path.join(HERE, 'voice', 'village.json')) else []; g = np.zeros(len(t), np.float32)
     for a, v, L in V: g[int(max(0, a - .10) * SR):int((a + L + .10) * SR)] = 1
     k = int(.08 * SR); g = np.convolve(g, np.ones(k) / k, 'same')[:, None]; hush = 1 - on(gold - .01, back, .04); duck = (1 - .55 * g) * hush
-    y = S['Other'] * (1.2 + 2.2 * on(-1, 2.6, .4)) * duck + S['Bass'] * on(2.20) * 1.25 * duck + S['Drums'] * on(4.40) * 2.4 * duck + S['Vocals'] * on(w[0] - .06, gold - .03) * 1.35
+    y = lowpass(sum(S.values()), 300) * on(-1, q + .05, .3) * 1.1 * (1 - .4 * g) + S['Other'] * on(q - .02) * (1.2 + 2.6 * on(-1, 2 * q + .2, .4)) * duck + S['Bass'] * on(2 * q) * 1.25 * duck + S['Drums'] * on(3 * q) * 2.4 * duck + S['Vocals'] * on(w[0] - .06, gold - .03) * 1.35
     echo = S['Other'][int((gold - .5) * SR):int(gold * SR)]                      # what was sounding rings out over the empty house
     for j in range(1, 5): put(y, lowpass(echo, 1500 / j) * np.hanning(len(echo))[:, None], gold - .12 + .27 * j, .5 * .55 ** j)
     r = np.random.default_rng(3)
