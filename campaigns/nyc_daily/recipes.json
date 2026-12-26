@@ -4117,6 +4117,102 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s05_slice_263577.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "slice",
+   "seed": 263577,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "stickball",
+     "couch",
+     "hydrant",
+     "dutch",
+     "train",
+     "tank",
+     "laundry",
+     "rats",
+     "cab"
+    ],
+    "block": "jackson-heights",
+    "t0": 93.894,
+    "t1": 111.971
+   },
+   "knobs": {
+    "block": "jackson-heights",
+    "time": "day",
+    "item": "slice",
+    "first": "stickball",
+    "hook": "holding",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_slice_245648.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "slice",
+   "seed": 245648,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "gags": [
+     "steal",
+     "dutch",
+     "inflatable",
+     "hydrant",
+     "couch",
+     "train",
+     "tank",
+     "laundry",
+     "awning",
+     "rats"
+    ],
+    "block": "bensonhurst",
+    "t0": 34.951,
+    "t1": 55.285
+   },
+   "knobs": {
+    "block": "bensonhurst",
+    "time": "snow",
+    "item": "slice",
+    "first": "dutch",
+    "hook": "holding",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
