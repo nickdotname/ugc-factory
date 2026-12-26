@@ -89,8 +89,8 @@ def walls(dim=1.0):
         return n.outputs[0]
     uv = N('ShaderNodeUVMap'); uv.uv_map = 'w'; s = N('ShaderNodeSeparateXYZ'); L(uv.outputs[0], s.inputs[0]); u, v = s.outputs[0], s.outputs[1]; fu, fv = ma('FRACT', u), ma('FRACT', v)
     win = ma('MULTIPLY', ma('LESS_THAN', ma('ABSOLUTE', ma('SUBTRACT', fu, .5)), .27), ma('LESS_THAN', ma('ABSOLUTE', ma('SUBTRACT', fv, .52)), .30)); cell = N('ShaderNodeCombineXYZ'); L(ma('FLOOR', u), cell.inputs[0]); L(ma('FLOOR', v), cell.inputs[1]); wn = N('ShaderNodeTexWhiteNoise'); wn.noise_dimensions = '2D'; L(cell.outputs[0], wn.inputs['Vector'])
-    at = N('ShaderNodeVertexColor'); at.layer_name = 'c'; lit = ma('MULTIPLY', win, ma('GREATER_THAN', wn.outputs[0], .60)); mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(win, mx.inputs[0]); L(at.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*lin('#2a3444'), 1); L(mx.outputs[2], I['Base Color'])
-    ra = N('ShaderNodeMix'); L(win, ra.inputs[0]); ra.inputs[2].default_value = .85; ra.inputs[3].default_value = .15; L(ra.outputs[0], I['Roughness']); cr = N('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position, e[1].position = .60, 1; e[0].color = (*lin('#ff9a48'), 1); e[1].color = (*lin('#ffe2a8'), 1); L(wn.outputs[0], cr.inputs[0]); L(cr.outputs[0], I['Emission Color']); L(ma('MULTIPLY', lit, 1.5 * dim), I['Emission Strength']); return m
+    at = N('ShaderNodeVertexColor'); at.layer_name = 'c'; lit = ma('MULTIPLY', win, ma('GREATER_THAN', wn.outputs[0], .76)); mx = N('ShaderNodeMix'); mx.data_type = 'RGBA'; L(win, mx.inputs[0]); L(at.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (*lin('#2a3444'), 1); L(mx.outputs[2], I['Base Color'])
+    ra = N('ShaderNodeMix'); L(win, ra.inputs[0]); ra.inputs[2].default_value = .85; ra.inputs[3].default_value = .15; L(ra.outputs[0], I['Roughness']); cr = N('ShaderNodeValToRGB'); e = cr.color_ramp.elements; e[0].position, e[1].position = .76, 1; e[0].color = (*lin('#ff9a48'), 1); e[1].color = (*lin('#ffe2a8'), 1); L(wn.outputs[0], cr.inputs[0]); L(cr.outputs[0], I['Emission Color']); L(ma('MULTIPLY', lit, 1.5 * dim), I['Emission Strength']); return m
 
 
 def roofs():
@@ -132,7 +132,7 @@ class Way:
 def viaduct(W, way, s0, s1, land=lambda s: 0.0):
     """Steel el: two tracks on ties, girders, legs, a walk and a rail on either side."""
     boxes = dict(tie=[], rail=[], steel=[], walk=[]); up = Vector((0, 0, 1))
-    def bar(k, c, f, l, w, h): r = f.cross(up).normalized(); q = r.cross(f).normalized(); boxes[k].append([c + f * (a * l / 2) + r * (b * w / 2) + q * (d * h / 2) for a in (-1, 1) for b in (-1, 1) for d in (-1, 1)])
+    def bar(k, c, f, l, w, h): r = f.cross(up if abs(f.z) < .9 else Vector((1, 0, 0))).normalized(); q = r.cross(f).normalized(); boxes[k].append([c + f * (a * l / 2) + r * (b * w / 2) + q * (d * h / 2) for a in (-1, 1) for b in (-1, 1) for d in (-1, 1)])
     s = s0
     while s < s1: f = way.head(s); p = way.at(s); bar('tie', p, f, .034, .84, .03); s += .075
     s = s0
@@ -168,7 +168,7 @@ def train(W, way, s, letter, col, ink, cars=8, side=-.21, back=False):
             for q in (-1, 1): W.ball(.020, glowing('#ffffff', '#fff2d0', 28), (q * .10, y - .012, .085), (1, .4, 1), parent=g, sub=2); W.ball(.012, glowing('#ff5040', '#ff3020', 6), (q * .045, y - .012, .085), (1, .4, 1), parent=g, sub=2)
 
 
-def dusk(W, S, sun=(9, 250, 3.2), fog=('#d59a92', .0011)):
+def dusk(W, S, sun=(13, 305, 4.2), fog=('#d8a49a', .0009)):
     """The reference's hour: a low warm sun, a pink haze, a violet top."""
     W.dome([(-1, '#6a5870'), (0, '#ffc79a'), (.05, '#f7ab8e'), (.16, '#cf8a9c'), (.38, '#8a78b0'), (1, '#4a5a9a')], 3000, (0, 0, 0), .9); W.sun(sun[0], sun[1], sun[2], '#ffb47c', 2.5); W.sun(50, sun[1] + 150, .55, '#9aa8ff', 30); S.fog = fog; S.exposure = .1
 
@@ -177,9 +177,9 @@ def dusk(W, S, sun=(9, 250, 3.2), fog=('#d59a92', .0011)):
 def staten(W, S, o):
     """The R, out of Bay Ridge and over the harbour to Staten Island, Manhattan behind it."""
     C = City(W, 'harbor'); dusk(W, S); C.ground(); C.roads(); C.houses()
-    way = Way([C.at(*p) for p in ((40.6345, -74.0216), (40.6395, -74.0300), (40.6462, -74.0420), (40.6470, -74.0580), (40.6441, -74.0722))], 2.6, 60); viaduct(W, way, 0, way.len); s = way.len * .66; train(W, way, s, 'R', '#fccc0a', '#101010', 9)
-    p = way.at(s + 1.5); f = way.head(s); r = f.cross(Vector((0, 0, 1))).normalized(); sd = 1 if (r.y < 0) else -1; c = p + f * 3.4 + r * sd * 3.6 + Vector((0, 0, 2.3)); look = way.at(s - 7) + Vector((0, 0, .6)); print('train', p, 'heading', f, flush=True)
-    return lambda t: (c + f * (-.25 * t), look, 52, 0)
+    way = Way([C.at(*p) for p in ((40.6345, -74.0216), (40.6395, -74.0300), (40.6462, -74.0420), (40.6470, -74.0580), (40.6441, -74.0722))], 2.6, 60); viaduct(W, way, 0, way.len); s = way.len * .60; train(W, way, s, 'R', '#fccc0a', '#101010', 9)
+    p = way.at(s); f = way.head(s); r = f.cross(Vector((0, 0, 1))).normalized(); r = r if r.y < 0 else -r; c = p + f * 2.1 + r * 3.7 + Vector((0, 0, 1.35)); v = Vector((*C.at(40.7080, -74.0120), 0)) - Vector((c.x, c.y, 0)); v.normalize(); a = -.12; v = Vector((v.x * math.cos(a) - v.y * math.sin(a), v.x * math.sin(a) + v.y * math.cos(a), -math.tan(math.radians(3))))
+    return lambda t: (c + f * (-.25 * t), c + v * 100, 45, 0)
 
 
 def plane(W, loc, rot, s=1.0, tail='#3a6ac8'):
@@ -194,20 +194,20 @@ def plane(W, loc, rot, s=1.0, tail='#3a6ac8'):
 
 def lga(W, S, o):
     """The N past its last stop, down 19th Avenue, a plane coming in over it."""
-    C = City(W, 'queens'); dusk(W, S, (10, 262, 3.2)); C.ground(); C.roads(); C.houses()
-    ap = [(C.pts(l), dict(runway=5.0, taxiway=1.8).get(k, 0), .09) for k, w, l in C.d['aero'] if k in ('runway', 'taxiway')]; W.put(ribbons(ap), flat('#4a4a56', .9)); [W.put(ribbons([(p, .10, .11)]), glowing('#fff', '#ffe8b0', 3)) for p, w, z in ap if w == 5.0]; term = [[l] for k, w, l in C.d['aero'] if k == 'apron']; term and C.slab(term, .08, flat('#8a8488', .9), .05)
-    way = Way([C.at(*p) for p in ((40.7702, -73.9178), (40.7758, -73.9119), (40.7807, -73.9068), (40.7735, -73.8872), (40.7735, -73.8840))], 1.15, 14); viaduct(W, way, 0, way.len); s = way.len * .47; train(W, way, s, 'N', '#fccc0a', '#101010', 8, side=.21, back=True)
-    p = way.at(s); f = way.head(s); r = f.cross(Vector((0, 0, 1))).normalized(); c = p - f * 4.0 + r * 2.2 + Vector((0, 0, 2.6)); look = way.at(s + 12) + Vector((0, 0, 1.2)); q = way.at(s + 13) + r * -3.2 + Vector((0, 0, 6.4)); plane(W, q, (-.10, .06, math.atan2(-f.x, f.y) + .35), 1.5); print('train', p, 'heading', f, flush=True)
-    return lambda t: (c, look, 58, 0)
+    C = City(W, 'queens'); dusk(W, S, (14, 290, 4.2)); C.ground(); C.roads(); C.houses()
+    ap = [(C.pts(l), dict(runway=5.0, taxiway=1.8).get(k, 0), .09) for k, w, l in C.d['aero'] if k in ('runway', 'taxiway')]; W.put(ribbons(ap), flat('#4a4a56', .9)); [W.put(ribbons([(p, .10, .11)]), glowing('#ffffff', '#ffe8b0', 3)) for p, w, z in ap if w == 5.0]; term = [[l] for k, w, l in C.d['aero'] if k == 'apron']; term and C.slab(term, .08, flat('#8a8488', .9), .05)
+    way = Way([C.at(*p) for p in ((40.7702, -73.9178), (40.7758, -73.9119), (40.7807, -73.9068), (40.7735, -73.8872), (40.7735, -73.8840))], 1.15, 14); viaduct(W, way, 0, way.len); s = way.len * .62; train(W, way, s, 'N', '#fccc0a', '#101010', 8, side=.21, back=True)
+    p = way.at(s); f = way.head(s); r = f.cross(Vector((0, 0, 1))).normalized(); c = p - f * 8.0 + r * 3.0 + Vector((0, 0, 3.9)); look = way.at(s + 18) + Vector((0, 0, .6)); q = way.at(s + 16) + r * -1.0 + Vector((0, 0, 9.5)); plane(W, q, (-.12, .08, math.atan2(-f.x, f.y) + .55), 1.6)
+    return lambda t: (c, look, 50, 0)
 
 
 def dome(W, S, o):
     """Fuller's dome: river to river, 21st Street to 64th."""
-    C = City(W, 'midtown'); dusk(W, S, (13, 245, 3.0), ('#c99aa4', .0007)); C.ground(); C.roads(lamps=1.4); C.houses(dim=1.3); x, y = C.at(40.7560, -73.9868); R = 150.0
+    C = City(W, 'midtown'); dusk(W, S, (15, 300, 4.4), ('#cfa0a4', .0007)); C.ground(); C.roads(lamps=1.2); C.houses(); x, y = C.at(40.7541, -73.9845); R = 150.0
     import bmesh
-    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=5, radius=R); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -2], context='VERTS'); [setattr(v.co, 'z', max(0, v.co.z) * .92) for v in bm.verts]; E = [(e.verts[0].co.copy(), e.verts[1].co.copy()) for e in bm.edges if e.verts[0].co.z + e.verts[1].co.z > .1]; me = bpy.data.meshes.new('skin'); [setattr(q, 'smooth', True) for q in bm.faces]; bm.to_mesh(me); bm.free(); me.materials.append(None)
-    skin, nt, I = new('skin'); L = nt.links.new; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .06; gl.inputs[0].default_value = (1, .93, .88, 1); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .30; mx = nt.nodes.new('ShaderNodeMixShader'); L(lw.outputs['Fresnel'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], nt.nodes['Material Output'].inputs[0]); k = W.put(me, skin, (x, y, 0)); k.visible_shadow = False
-    cu = bpy.data.curves.new('ribs', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .30; cu.bevel_resolution = 0
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=R); bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z < -2], context='VERTS'); [setattr(v.co, 'z', max(0, v.co.z) * .92) for v in bm.verts]; E = [(e.verts[0].co.copy(), e.verts[1].co.copy()) for e in bm.edges if e.verts[0].co.z + e.verts[1].co.z > .1]; me = bpy.data.meshes.new('skin'); [setattr(q, 'smooth', True) for q in bm.faces]; bm.to_mesh(me); bm.free(); me.materials.append(None)
+    skin, nt, I = new('skin'); skin['nofog'] = 1; L = nt.links.new; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); gl = nt.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value = .06; gl.inputs[0].default_value = (1, .93, .88, 1); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value = .16; mx = nt.nodes.new('ShaderNodeMixShader'); L(lw.outputs['Fresnel'], mx.inputs[0]); L(tr.outputs[0], mx.inputs[1]); L(gl.outputs[0], mx.inputs[2]); L(mx.outputs[0], nt.nodes['Material Output'].inputs[0]); k = W.put(me, skin, (x, y, 0)); k.visible_shadow = False
+    cu = bpy.data.curves.new('ribs', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .34; cu.bevel_resolution = 0
     for a, b in E: sp = cu.splines.new('POLY'); sp.points.add(1); sp.points[0].co = (*a, 1); sp.points[1].co = (*b, 1)
-    w = W.put(cu, glowing('#ffeedd', '#ffd0a0', .35), (x, y, 0)); w.visible_shadow = False
-    c = Vector((x - 90, y - 395, 175)); return lambda t: (c, (x, y + 10, 42), 58, 0)
+    w = W.put(cu, glowing('#f4ece4', '#ffd8b0', .25), (x, y, 0)); w.visible_shadow = False
+    c = Vector((x - 120, y - 420, 82)); return lambda t: (c, (x, y, 52), 64, 0)
