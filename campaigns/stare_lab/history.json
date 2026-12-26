@@ -4444,8 +4444,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-fd03f6e6-50e0-4399-8d1f-cf543c26ef51",
+      "post_ids": {
+        "eyetrick_ig": "igo-fd03f6e6-50e0-4399-8d1f-cf543c26ef51"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
