@@ -78,7 +78,7 @@ def house(W, i, o):
     W.cyl(.04, 2.6, W.mat('#fff2d8' if not empty else '#8f8cb8', 'matte'), (.545, .06, 0), parent=g, n=8); fl = W.group((.545, .06, 2.55), parent=g); W.flat([(0, 0), (.50, -.17), (0, -.36)], .05, W.mat('#ffd75e' if gold else '#eef2ff', 'matte', glow=.25) if not empty else W.mat('#7c79a8', 'matte'), parent=fl, bev=.004); W.move(fl, lambda t: dict(rz=.35 * math.sin(t * 5 + i)))
     if not empty and i % 3 == 0:
         for k in range(4): p = W.ball(.10, W.mat('#e9e4f4', 'matte'), (-.3, .2, 1.1), sub=2, parent=g); W.move(p, lambda t, k=k: (lambda u: dict(dz=1.2 * u, dx=.3 * u, scale=max(.01, .5 + u) * (1 - u ** 3)))((t * .5 + k / 4) % 1))
-    if empty: W.box((.5, .05, .30), W.mat('#f2e2b8', 'matte'), (-.02, -.95, .30), (-.55, 0, .06), bev=.01, parent=g); W.cyl(.03, .4, W.mat('#8a6a48', 'matte'), (-.02, -.90, 0), parent=g, n=6)
+    if empty: W.box((.5, .05, .30), W.mat('#f2e2b8', 'matte'), (-.02, -.95, .30), (-.55, 0, .06), bev=.01, parent=g); W.words('?', .34, W.mat('#5a2a4a', 'matte'), (-.02, -1.0, .34), (math.pi / 2 - .55, 0, .06), parent=g); W.cyl(.03, .4, W.mat('#8a6a48', 'matte'), (-.02, -.90, 0), parent=g, n=6)
     W.lampr = getattr(W, 'lampr', []); l = W.lamp((x, y - .9, .8), 0, '#ffd070', .12); W.lampr.append((l, lambda t: 42 * sung(i, t)))
 
 
@@ -124,7 +124,7 @@ def town(W, S, o):
         clef(W, yy, hedge[q]); [W.box((.09, 4 * GAP + .1, .34), W.mat('#a8794c', 'matte'), (4.86, yy, .17), bev=.02) for _ in (0,)]
     [house(W, i, o) for i in range(14)]; water = W.mat('#48bccb', 'matte', glow=.22)
     bank = [(-9, .55), (-6.2, .2), (-4.2, .75), (-1.8, .35), (.4, .7), (2.6, .25), (4.6, .65), (9, .3)]; f = lambda x: -4.72 + .42 * math.sin(x * .9 + .6); pts = [(x * .5 - 9, f(x * .5 - 9) + .42) for x in range(37)] + [(9 - x * .5, f(9 - x * .5) - .42) for x in range(37)]; W.flat(pts, .05, water, (0, 0, .03), (0, 0, 0), bev=0); W.flat([(a, b + (.16 if b > f(a) else -.16)) for a, b in pts], .02, W.mat('#d9c58a', 'matte'), (0, 0, .015), (0, 0, 0), bev=0)
-    pd = [((2.55 + .22 * math.sin(3 * a) + .12 * math.sin(5 * a)) * math.cos(a), (2.0 + .18 * math.sin(4 * a)) * math.sin(a)) for a in [TAU * k / 48 for k in range(48)]]; W.flat(pd, .05, water, (*POND, .03), (0, 0, 0), bev=0); W.flat([(a * 1.08, b * 1.10) for a, b in pd], .02, W.mat('#d9c58a', 'matte'), (*POND, .015), (0, 0, 0), bev=0); W.flat([(-.35, 0), (.35, 0), (.45, 1.6), (-.25, 1.6)], .05, water, (POND[0] + .5, POND[1] + 1.55, .05), (0, 0, 0), bev=0)
+    pd = [((2.55 + .22 * math.sin(3 * a) + .12 * math.sin(5 * a)) * math.cos(a), (2.0 + .18 * math.sin(4 * a)) * math.sin(a)) for a in [TAU * k / 48 for k in range(48)]]; W.flat(pd, .05, water, (*POND, .03), (0, 0, 0), bev=0); W.flat([(a * 1.08, b * 1.10) for a, b in pd], .02, W.mat('#d9c58a', 'matte'), (*POND, .015), (0, 0, 0), bev=0); W.flat([(-.5, -.1), (-.2, -.2), (.3, -.2), (.55, 0), (.75, .42), (.3, .6), (-.4, .6), (-.8, .4)], .05, water, (POND[0] + .5, POND[1] + 1.7, .035), (0, 0, 0), bev=0)
     for bx in (-.9, 3.4): [W.box((.17, 1.35, .10), W.mat('#a8794c', 'matte'), (bx + .19 * k, f(bx), .16), bev=.02) for k in range(5)]
     frog(W); rocks(W)
     for k in range(7): a = k * 2.4; q = 1.95 + .2 * (k % 2); W.lathe([(0, 0), (.24, 0), (.24, .03), (0, .04)], W.mat('#3fa860', 'matte'), (POND[0] + q * math.cos(a), POND[1] + .8 * q * math.sin(a), .05), n=12); k % 3 == 0 and W.ball(.10, W.mat('#ffb0d0', 'matte'), (POND[0] + q * math.cos(a), POND[1] + .8 * q * math.sin(a), .14), sub=2)
