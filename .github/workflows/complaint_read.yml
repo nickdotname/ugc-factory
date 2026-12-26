@@ -1,0 +1,33 @@
+# One noise complaint (studio/complaints/episodes.py) read aloud by the show's narrator (Chatterbox's stock voice, studio/show/read.py),
+# several takes a paragraph, about 15 minutes. The reading is the run's artifact: python studio/show/gather.py DIR studio/complaints/voice/dayN.
+name: complaint read
+on:
+  workflow_dispatch:
+    inputs:
+      day: {description: "complaint number in studio/complaints/episodes.py", required: true}
+      only: {description: "only these paragraphs, from 0, e.g. 2-4", default: ""}
+  push:
+    branches: [claude/revive-pages-pkfist]
+    paths: [studio/complaints/episodes.py]
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: {fail-fast: false, matrix: {part: [0, 1, 2, 3, 4, 5]}}
+    env: {DAY: "${{ inputs.day || '41' }}", ONLY: "${{ inputs.only }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          [[ "$DAY" =~ ^[0-9]+$ && "$ONLY" =~ ^[0-9-]*$ ]] || exit 1
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q -r studio/requirements.txt
+          python studio/show_video.py studio/songs/prologue "$DAY" "$PWD/day.json" --book complaints --script --n 312
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          SCRIPT=day.json python -u studio/show/read.py chatter ${{ matrix.part }}/6
+      - uses: actions/upload-artifact@v4
+        with: {name: "voice-${{ matrix.part }}", path: out}
