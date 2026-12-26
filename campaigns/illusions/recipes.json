@@ -409,7 +409,8 @@
     "left"
    ],
    "place": [
-    "dresser"
+    "dresser",
+    "nursery"
    ]
   },
   "mirrorshape": {
@@ -9133,6 +9134,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_shadowplay_760956.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "shadowplay",
+   "seed": 760956,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": {
+    "t0": 133.1777,
+    "land": 6.83,
+    "truth": "left",
+    "turn_beats": 8,
+    "caption": "the same shadow for both ways",
+    "lift": 5.0,
+    "trial": true
+   },
+   "knobs": {
+    "toy": "horse",
+    "way": "left",
+    "place": "nursery",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
   }
  ],
  "odds": {
@@ -9661,7 +9700,7 @@
     "left"
    ],
    "place": [
-    "dresser"
+    "nursery"
    ]
   },
   "mirrorshape": {
