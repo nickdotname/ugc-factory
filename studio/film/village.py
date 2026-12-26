@@ -82,8 +82,21 @@ def house(W, i, o):
     W.lampr = getattr(W, 'lampr', []); l = W.lamp((x, y - .9, .8), 0, '#ffd070', .12); W.lampr.append((l, lambda t: 42 * sung(i, t)))
 
 
+def arrive(W, g, x, y, at, s, col):
+    """It moves in: down from above, a squash, and a ring of drops (or dust) where it lands."""
+    def f(t):
+        u = (t - at) / .34 + 1
+        if u < 0: return dict(hide=True)
+        if u < 1: return dict(hide=False, dz=6.0 * (1 - u * u), sq=1.12)
+        v = t - at; return dict(hide=False, dz=.35 * abs(math.sin(11 * v)) * math.exp(-7 * v), sq=1 - .34 * math.exp(-9 * v) * math.cos(20 * v))
+    W.move(g, f)
+    for k in range(14):
+        a = k * TAU / 14 + .2; r = s * (1.0 + .5 * (k % 3)); q = W.ball(.10 + .05 * (k % 2), W.mat(col, 'matte', glow=.5), (x, y, .1), sub=1); W.move(q, lambda t, a=a, r=r: (lambda u: dict(dx=(s * .8 + r * u) * math.cos(a), dy=(s * .8 + r * u) * math.sin(a), dz=5.2 * u * (1 - u), hide=not 0 <= u < 1))((t - at) / .55))
+
+
+FROG_IN, ROCKS_IN = 2.29, (4.375, 4.52, 4.68)
 def frog(W):
-    x, y = POND; g = W.group((x, y - .1, .06)); b = W.group(parent=g); sk, be = W.mat('#6fd25a', 'matte'), W.mat('#f2f7b8', 'matte'); lv = lambda t: J['bassenv'][min(len(J['bassenv']) - 1, int(t * 24))] * (BAR(1) - .1 < t and not HOLE < t < BAR(7))
+    x, y = POND; g = W.group((x, y - .1, .06)); b = W.group(parent=g); sk, be = W.mat('#6fd25a', 'matte'), W.mat('#f2f7b8', 'matte'); arrive(W, g, x, y, FROG_IN, 1.6, '#dff8ff'); lv = lambda t: J['bassenv'][min(len(J['bassenv']) - 1, int(t * 24))] * (BAR(1) - .1 < t and not HOLE < t < BAR(7))
     W.lathe([(0, .0), (1.72, 0), (1.80, .05), (0, .07)], W.mat('#2f8f57', 'matte'), (x, y, .02), n=30); W.ball(1, sk, (0, .15, .62), (1.22, 1.02, .72), parent=b, sub=4); W.ball(1, be, (0, -.30, .48), (.96, .74, .50), parent=b, sub=4)
     for s in (-1, 1): W.ball(.36, sk, (s * .56, .10, 1.28), sub=3, parent=b); W.ball(.25, W.mat('#fff6c0', 'matte', glow=.4), (s * .56, -.10, 1.42), sub=3, parent=b); W.ball(.13, W.mat('#141026', 'matte'), (s * .56, -.27, 1.52), (1.5, 1, .8), sub=2, parent=b); W.ball(.42, sk, (s * 1.10, -.18, .28), (.9, 1.2, .62), sub=3, parent=b); [W.ball(.13, sk, (s * (1.0 + .18 * k), -.86, .10), sub=2, parent=b) for k in range(3)]; W.ball(.13, W.mat('#ff9aa8', 'matte'), (s * .84, -.52, .92), sub=2, parent=b)
     W.wire([(-.66, -.50, .96), (-.3, -.74, .90), (.3, -.74, .90), (.66, -.50, .96)], .05, W.mat('#1c4a2c', 'matte'), parent=b)
@@ -96,7 +109,7 @@ def frog(W):
 def rocks(W):
     x, y = ROCKS
     for n, (dx, dy, s, c, key) in enumerate(((-.95, .1, 1.0, '#b4b9d4', 'kick'), (.72, .35, .74, '#d0b8a4', 'snare'), (.35, -1.0, .50, '#9cc4c8', 'hat'))):
-        g = W.group((x + dx, y + dy, 0)); b = W.group(parent=g); m = W.mat(c, 'matte'); W.ball(s, m, (0, 0, s * .8), (1, .92, .92), rot=(.2, .3, n), sub=2, parent=b); W.ball(s * .72, W.mat('#5cab54', 'matte'), (0, .24 * s, s * 1.32), (.95, .85, .50), sub=3, parent=b); [W.ball(.09 * s, W.mat(['#ff9ac0', '#ffe28a'][k % 2], 'matte'), (.5 * s * math.cos(k * 2.1), .5 * s * math.sin(k * 2.1) + .24 * s, s * 1.66), sub=2, parent=b) for k in range(4)]
+        g = W.group((x + dx, y + dy, 0)); arrive(W, g, x + dx, y + dy, ROCKS_IN[n], s, '#e8d8b0'); b = W.group(parent=g); m = W.mat(c, 'matte'); W.ball(s, m, (0, 0, s * .8), (1, .92, .92), rot=(.2, .3, n), sub=2, parent=b); W.ball(s * .72, W.mat('#5cab54', 'matte'), (0, .24 * s, s * 1.32), (.95, .85, .50), sub=3, parent=b); [W.ball(.09 * s, W.mat(['#ff9ac0', '#ffe28a'][k % 2], 'matte'), (.5 * s * math.cos(k * 2.1), .5 * s * math.sin(k * 2.1) + .24 * s, s * 1.66), sub=2, parent=b) for k in range(4)]
         face(W, b, s * 1.20, s * .18, -s * .66, gap=s * .30); W.ball(s * .20, W.mat('#2a1c34', 'matte'), (0, -s * .86, s * .84), (1.5, .4, .75), sub=2, parent=b)
         on = lambda t, key=key: pulse(hits(key), t, .13) if (t > BAR(2) - .1 and not HOLE < t < BAR(7)) else 0
         W.move(b, lambda t, on=on, s=s: dict(sq=1 - .34 * on(t), dz=.0)); W.ball(s * .3, m, (-s * 1.02, -s * .2, s * .3), sub=2, parent=b); W.ball(s * .3, m, (s * 1.02, -s * .2, s * .3), sub=2, parent=b)
