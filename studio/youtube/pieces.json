@@ -1,8 +1,30 @@
 [
- {"name": "a1", "text": "[whispers, close, tense] It's forty thousand years ago... you're deep inside a cave... and your torch just went out. [exhales] You can't see a thing... so you call out, just to check if anyone's there."},
- {"name": "h1", "text": "[calling out into the dark, nervous] Hello? ... [shouting] HELLO?"},
- {"name": "b1", "text": "[whispers, frightened] And something... answers you. [stunned] In your own voice."},
- {"name": "c1", "text": "[warm, leaning in] Now remember, NOBODY has ever told you what an echo is. You have no idea that sound travels through the air, or that a wall of rock can throw it back at you. [spooked, hushed] So as far as you can tell... there's somebody inside the wall."},
- {"name": "d1", "text": "[curious storyteller] We'll never know what people back then made of that. But we DO know what people came up with later. [mischievous] In Old Norse, the word for echo means \"dwarf talk,\" because dwarfs were supposed to live inside the rocks. [awed, soft] In Japan, it was a mountain spirit, calling back to you. [tender, sad] And in the Greek myth, it was a nymph named Echo, who wasted away until her bones turned to stone... and the only thing left of her... was her voice."},
- {"name": "e1", "text": "[building excitement] It took THOUSANDS of years to figure out what that voice in the wall really is. And once people understood it, they started to FAKE it, which is why there's a fake room hidden inside a lot of the songs you love. [playful, quick] To see how it got there, we're going to need a women's bathroom that helped make a number one hit, a guy in a bar who wanted the sound of the Alps, [amazed] and an entire CHURCH... that fits inside a balloon."}
+ {
+  "name": "a1",
+  "text": "[whispers, close, tense] It's forty thousand years ago... you're deep inside a cave... and your torch just went out. [exhales] You can't see a thing... so you call out, just to check if anyone's there."
+ },
+ {
+  "name": "h1",
+  "text": "[calling out into the dark, nervous] Hello? ... [shouting] HELLO?"
+ },
+ {
+  "name": "b1",
+  "text": "[whispers, frightened] And something... answers you. [stunned] In your own voice."
+ },
+ {
+  "name": "c1",
+  "text": "[warm, leaning in] Now remember, NOBODY has ever told you what an echo is. You have no idea that sound travels through the air, or that a wall of rock can throw it back at you. [spooked, hushed] So as far as you can tell... there's somebody inside the wall."
+ },
+ {
+  "name": "d1",
+  "text": "[curious storyteller] We'll never know what people back then made of that. But we DO know what people came up with later. [mischievous] In Old Norse, the word for echo means \"dwarf talk,\" because dwarfs were supposed to live inside the rocks. [awed, soft] In Japan, it was a mountain spirit, calling back to you. [tender, sad] And in the Greek myth, it was a nymph named Echo, who wasted away until her bones turned to stone... and the only thing left of her... was her voice."
+ },
+ {
+  "name": "e1",
+  "text": "[building excitement] It took THOUSANDS of years to figure out what that voice in the wall really is. And once people understood it, they started to FAKE it, which is why there's a fake room hidden inside a lot of the songs you love. [playful, quick] To see how it got there, we're going to need a women's bathroom that helped make a number one hit, a guy in a bar who wanted the sound of the Alps, [amazed] and an entire CHURCH... that fits inside a balloon."
+ },
+ {
+  "name": "c2",
+  "text": "[conspiratorial, amused] Now remember, NOBODY has ever told you what an echo is. [animated, wide-eyed] You have no idea that sound travels through the air, or that a wall of rock can throw it back at YOU. [creeped out, slow] So as far as you can tell... there's SOMEBODY... inside the wall."
+ }
 ]
