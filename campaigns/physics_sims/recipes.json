@@ -9364,6 +9364,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_22.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "suspended",
+   "file": "suspended_s04_physics_443170.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "physics",
+   "seed": 443170,
+   "window": [
+    79.47,
+    85.62
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "rainbow",
+    "trail": "long",
+    "hook": "ask",
+    "duo": "elf",
+    "opener": "none",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.8,
+    "bass": 0.66,
+    "other": 0.68
+   },
+   "lyrics_proven": true,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
@@ -9960,12 +9997,12 @@
   }
  },
  "variety": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "allowed": {
    "sides": null,
    "tubes": 3,
    "strings": 4,
-   "dominoes": null,
+   "dominoes": 3,
    "physics": null,
    "fluid": null,
    "stopit": null,
