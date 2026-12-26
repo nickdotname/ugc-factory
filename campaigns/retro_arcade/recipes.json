@@ -3561,6 +3561,113 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s01_arcadetake_767792.mp4",
+   "song": "passage-waiting",
+   "section": "s01",
+   "style": "arcadetake",
+   "seed": 767792,
+   "window": [
+    2.06,
+    21.18
+   ],
+   "plan": {
+    "t0": 2.0637,
+    "t1": 22.8597,
+    "route": [
+     "store",
+     "bedroom",
+     "stoop",
+     "park",
+     "court",
+     "rooftop"
+    ],
+    "stunts": [
+     "push",
+     "whip",
+     "orbit",
+     "roll",
+     "loop"
+    ]
+   },
+   "knobs": {
+    "open": "store",
+    "pace": "six",
+    "light": "golden",
+    "grade": "sa",
+    "tag": "take",
+    "duo": "elf",
+    "audio": "vocals",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.73,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "talk",
+   "file": "talk_s04_arcadetake_192555.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "arcadetake",
+   "seed": 192555,
+   "window": [
+    77.7,
+    94.91
+   ],
+   "plan": {
+    "t0": 78.0727,
+    "t1": 101.67869999999999,
+    "route": [
+     "park",
+     "bedroom",
+     "stoop",
+     "store",
+     "court",
+     "rooftop"
+    ],
+    "stunts": [
+     "push",
+     "roll",
+     "loop",
+     "whip",
+     "orbit"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "park",
+    "pace": "six",
+    "light": "snow",
+    "grade": "cold",
+    "tag": "take",
+    "duo": "santa",
+    "audio": "vocals",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.82,
+    "bass": 0.69,
+    "other": 0.68
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "offers": {
