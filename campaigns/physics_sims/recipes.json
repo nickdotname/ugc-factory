@@ -9819,6 +9819,166 @@
    },
    "lyrics_proven": false,
    "clip": "hook_25.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s06_stopit_829696.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s06",
+   "style": "stopit",
+   "seed": 829696,
+   "window": [
+    152.55,
+    159.41
+   ],
+   "plan": {
+    "things": [
+     "duck"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "duck",
+    "sky": "noon",
+    "ask": "stop",
+    "duo": "elf",
+    "world": "desert",
+    "mode": "loop",
+    "opener": "count",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.79,
+    "bass": 0.51,
+    "other": 0.26
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s03_stopit_711428.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 711428,
+   "window": [
+    87.95,
+    96.52
+   ],
+   "plan": {
+    "things": [
+     "pumpkin"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "pumpkin",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "snow",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.74,
+    "drums": 0.84,
+    "bass": 0.48,
+    "other": 0.3
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_stopit_832205.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 832205,
+   "window": [
+    52.75,
+    61.2
+   ],
+   "plan": {
+    "things": [
+     "hydrant"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "hydrant",
+    "sky": "noon",
+    "ask": "timing",
+    "duo": "santa",
+    "world": "desert",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-26",
+   "creative": "fixation",
+   "file": "fixation_s03_stopit_406626.mp4",
+   "song": "fixation",
+   "section": "s03",
+   "style": "stopit",
+   "seed": 406626,
+   "window": [
+    103.81,
+    109.8
+   ],
+   "plan": {
+    "things": [
+     "bollard"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "bollard",
+    "sky": "overcast",
+    "ask": "stop",
+    "duo": "none",
+    "world": "town",
+    "mode": "loop",
+    "opener": "punch",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.87,
+    "bass": 0.81,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
