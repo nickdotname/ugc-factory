@@ -27,13 +27,25 @@
   },
   {
    "handle": "ascii.terminal.dreams",
+   "song": "Epilogue: Dismissal",
+   "style": "cover_ascii",
+   "what": "saturn",
+   "posted": "2026-12-26T02:41:45.227981Z",
+   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/ed00a49d-caac-447e-aaa9-b09aac76a03f.mp4",
+   "score": 77.0,
+   "views": 1301,
+   "shares": 3,
+   "saves": 10
+  },
+  {
+   "handle": "ascii.terminal.dreams",
    "song": "Silver and Gold",
    "style": "cover_ascii",
    "what": "burn",
    "posted": "2026-12-25T20:09:57.986725Z",
    "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/957489f8-eca5-43f4-8f9f-f65b5de10960.mp4",
-   "score": 65.7,
-   "views": 1771,
+   "score": 65.8,
+   "views": 1780,
    "shares": 1,
    "saves": 10
   },
@@ -84,18 +96,6 @@
    "views": 960,
    "shares": 0,
    "saves": 11
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Notta Problem",
-   "style": "spirit",
-   "what": "mathgod · frog · beach · teal · daniel",
-   "posted": "2026-12-25T17:35:39.474868Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4",
-   "score": 46.3,
-   "views": 632,
-   "shares": 3,
-   "saves": 4
   }
  ]
 }
