@@ -4439,6 +4439,113 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s02_brick_362949.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "brick",
+   "seed": 362949,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 28,
+    "seconds": 15.83,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "neon",
+    "order": "scatter",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNpjUGBiwI2UXNyMQ9wUDZgYFIUVnVQUDYUhaHOP5eE5lpfngMjFXV5H9ngf2RsDInd5leyIbb3hk9QR03ojtmSzmlGymlICE5AEIkEDhMkCiswIixSZBBSQpZiEHYXhUhARAUNhAbxOJQmR4a+gUvWgVo2kVnWgB0s2woxSEgX6SwDJI4KGUDdj9RecDfHgQPlr8SzLo7sjoP4qElF0VWdQVQd5sBDJNEWYwyBRYMiEJ75g4iaChgMXXx3mzRXmU6ojjuy0aC5XhzpYVV3RAeFCUAqEO14RPVJw+UvQ0AQlHRpQz18muP3Vpb6px3Jzt8XidvXmMlUlE+MpxSKO7uoCCogEBklsAoQSG3YpRWFhB3rnr0lV6ouq1Dd1gchJhZAQMDYyFEZ2oQBxkYI3HSoLOdLJX4KGzEAkoCYK8lcjwhnGJsZK8MSmiJHYFEn2F7RIpEN8GYlAPAXyF4YzjJD8JUBSpMCkFI1NFI1VlGC5UlDJVJACfwEAxY3E0w==",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s07_brick_14591.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "brick",
+   "seed": 14591,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 13.6
+   },
+   "knobs": {
+    "palette": "arcade",
+    "order": "zigzag",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNpjEGBkwI2UVFyNXVwFFRgZBIWUlJQEFYUEFQWBaIuN8xEb56tgcom543adphO6k07oNJ3UKhIUMUxTSypTSwKSqQr4DBfEY6+SEqpKQQZBQUa8TiUJofpLGZe/WiUCWyUDIf6C6hULIugvwrYrKdPSXy5gfwkKguJLEMVfPmB/WQROlYQh8SAiYwQPQna/kpEyreNLETO+rIwXWxlPhsWXkZCiIqlWCArilBI2FqRLOlREzl/WzkAfbYb5KxgkqahEyF/ERp+QspICI73yFyQdQv0FlHKUgvnLgFEJ6i8loL8E8McCsfEopGRAa39hyV9wBe3dFWB/KRkB/aVspEQ9qyGp1NiAPvGF7i+oMqT4It8uZWNBJaQUKGyCiC9gOhEUEiSldAUASZ54vw==",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s01_brick_268736.mp4",
+   "song": "notta-problem",
+   "section": "s01",
+   "style": "brick",
+   "seed": 268736,
+   "window": [
+    25.72,
+    46.33
+   ],
+   "plan": {
+    "caption": "one brick every beat",
+    "bricks": 21,
+    "seconds": 14.1,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "pocket",
+    "order": "scatter",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNq9lLFuhTAMRTFBnRts6A+EHQaYk4WubKywsTIyvk94f/wMFJEUhSK1RTpCSFeAD7Yjglz4IdFkoiG+B6NiQ5IpmOHjOW0MycjU6WNgkrGMugzyOuqYUhb726DA9/3N6InQjkKNUAjIcUMEf4PlVaxSuPDNq6W+pnGgsU3GKtTzs1GnQl0di4cfvOYoNsqK/tnL3y9kqQ3svyoE98/7+gVOhFaE3KxbvMjyatPHbLRepamor2KthOV13hRwIvSPqAJzs9ewMKXPVhoFmqeOvUppjhXi+RKBd/W4ZeLe/ULqJ5aSmgV3r7DJwKB0KwSnXxhc2C+O1iG8Yw5nr1Vqsctp+dDnm+PFY3P1cLgSAc/hfV5oec0cvY7DdrpEqxeFmlH7udH85tx4ATzOr5U=",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.31,
+    "bass": 0.15,
+    "other": 0.59
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "offers": {
