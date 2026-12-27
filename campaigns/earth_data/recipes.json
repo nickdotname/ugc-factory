@@ -8642,6 +8642,42 @@
    },
    "lyrics_proven": true,
    "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_people_951888.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "people",
+   "seed": 951888,
+   "window": [
+    162.4,
+    184.87
+   ],
+   "plan": {
+    "land": "usa",
+    "squares": 401,
+    "share": 2.224,
+    "t0": 162.825,
+    "t1": 186.525,
+    "trial": true
+   },
+   "knobs": {
+    "land": "usa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1MFy2jAQAFCJ/IBXTu72rrmDJfcMtuReC9iGXAueNr2lIYdOL51p/qTtF/QHszKGQpocOtMkGo1HDLK0z7uSEE+3M11Xtua2NvxLgsIYABGC3d9SBFIo8s9AwTihPMu+yexu5b6v3vz8+vb3Slx8ae4+uu2n8sdVdq0AeY4x14mMoHvrqS54KxX77vcKQAa7+eL/tEdcSiH26+9jEFJhnqgxqZGEkTKbZb1tzDqjRSaUse0Hty71wuFE+nB1RvMExrR/Xe0GcJ4WhEWSFsNcBiJWmJLWunMBSHh2Fzx0cbSo5wan7AImVvWyYdfG6coBadsuLbsqRxOvUGmm+SOkD13iPK32Ll4fsXMlGl/IBb1Lwp98DdBuSpoRRGwEmzX1bWM3rip0NZFkG9t6o515giSDKVcjHhce8PMiP3HRqSt4DdcZuxo9713F3tUW2I4kmtKxq7bV9OAifeIC71JxGnIpco/9+Qo1Uoqk4cVdsItK9C7Dp6ZzpcO6d+VY8IkjV3Oy2FV4iwx9JuxUHZVxN34V1+Ivl5AY7TcaxOyy73sXDF19u3Sbsp6pNOIEZe26tG3jPw67FLvMriZPXGGZzIhvS8odL6t8IRrSBqLnvA8fcQmI1WFibZfucyajLs7QuO3S3Vyad93BUaa5uSx/XTVb511xSIsVX/UHF982fjBwdOQC79K965Cvf2n3A76bBA==",
+   "playing": {
+    "vocals": 0.92,
+    "drums": 0.66,
+    "bass": 0.72,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_29.mp4"
   }
  ],
  "odds": {
