@@ -4169,6 +4169,55 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s08_onetake_208198.mp4",
+   "song": "recess-rewind",
+   "section": "s08",
+   "style": "onetake",
+   "seed": 208198,
+   "window": [
+    121.78,
+    138.54
+   ],
+   "plan": {
+    "t0": 121.7771,
+    "t1": 141.1601,
+    "route": [
+     "shrooms",
+     "rooftop",
+     "globe",
+     "reef",
+     "stage"
+    ],
+    "stunts": [
+     "roll",
+     "whip",
+     "loop",
+     "push"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "shrooms",
+    "palette": "neon",
+    "pace": "five",
+    "look": "trip",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.51,
+    "bass": 0.67,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -4404,7 +4453,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "onetake": 10,
    "lowpoly": 36,
