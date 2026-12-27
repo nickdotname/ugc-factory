@@ -36,12 +36,22 @@
       "first_comment": "this is Myth of Sisyphus, from the album EDUCATION by @close__quarters",
       "caption_knobs": {},
       "cover_at_ms": 2500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "nickdotname_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-28T17:30:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "creative differences\nMyth of Sisyphus – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
