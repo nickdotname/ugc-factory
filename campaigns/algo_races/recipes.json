@@ -330,7 +330,8 @@
     "bounce+edges+greedy+nearest",
     "bounce+edges+greedy+spiral",
     "edges+greedy+nearest+spiral",
-    "bounce+nearest+rows+spiral"
+    "bounce+nearest+rows+spiral",
+    "bounce+edges+nearest+spiral"
    ]
   },
   "mazedash": {
@@ -6513,6 +6514,100 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_vacuum_481197.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "vacuum",
+   "seed": 481197,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "t0": 33.42,
+    "land": 13.9,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "middle",
+    "steps": 367,
+    "at_the_line": {
+     "bounce": 0.662,
+     "edges": 1.0,
+     "rows": 0.967,
+     "nearest": 0.961
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "salon",
+    "palette": "neon",
+    "winner": "edges",
+    "lineup": "bounce+edges+nearest+rows",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrF1M9uEkEcB/DwBoIvoOALmJ3EB+gsMfFWdpYSr+xuMfZWGIh6LDsUvBgLO03bxBusrVdDB85GdvdebJdz/yTTsxfrzFLcaspBE+nkl99lZpLfZ77JJO4lE/PqPoAIqQihHEikAMipMAdyEChLAK1gu4rNkuyajuq17Z5ttqu4U0Fawfa/kvJL1qPYWFZUZCINmHmsQQizplgoLzvMonYJO7jSfuGIW0bB7tTsSknctQ0Nklds8AWTJrMrSEySfJiS9WD+qH9Vc1xw5iItxvpYy+PDjy5p0C6RLtxk4RGxW/6fLi12EUJj15rvfTaN564/OpSukWNqkO5O+OnduJwmky7GSEe6Bt+YdNWodI2nLkLfxa4i0m+6UNZo17BjR66+Y62F/McVbdi+59L3scvtkoW5lFtdx8zrX7v4mXCF4TkVrqxuTV24rOurtNEhU5deot1N0utI18mY4jczV3ASu1qMH5GF5xXQfRaG/tQ1uWDecOL1Y9fkNldViKwoL+FqEH5Gf3NtOpxf/XK5nzg/XbjrbRi5AidyBdLlh+PIxTndieaMXNZ65KpHeTnUXMUyL8sZDQf8gvV3b7j2uOx37joIj4Nrl5jQCyZTV8Av3f3YVd1QpWtj5irJjizHi1zeMBSuxt6lOO9OXVvIPfivLsUsCpeOlpVEMp16nEkrGU0FmgbsZ1t9hAQtDAe0XTSyRVQg54P8d3dbeVIWL4FfS1fvQxqAJQgVkZHISwHir4dKtNKPkKHruGJAFYmfEjytEwsb8hERXMqQlTpeh2JL7CWS/+L6CT0yNgY=",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_vacuum_250716.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "vacuum",
+   "seed": 250716,
+   "window": [
+    11.6,
+    34.43
+   ],
+   "plan": {
+    "t0": 11.6,
+    "land": 13.43,
+    "winner": "rows",
+    "second": "nearest",
+    "dock": "middle",
+    "steps": 473,
+    "at_the_line": {
+     "bounce": 0.791,
+     "spiral": 0.804,
+     "nearest": 0.998,
+     "rows": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "room": "workshop",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF0sFu0zAYB3D1DUj3AjTdE9TZgOtiF8qR2tFarvHXpFcWp+VME2cP0NjZvaTjjsTbYSddV8EqhICSWJ8UfbL1/31x55nTObbOPMwYYYyNvc6ZTwhlBIfEpx7mb1dqmmXTVT3N+JCqKK+jxNRyFkKsdLXO36/VrRIYcUI5NscE1Ox9GZajRIx4PknYkNaxqCNex5mCUIwyeVuW00wWmbAtvU1NS+o1mCSO03V6Xef58ai/tY658C9ddTk3tXWxICSMBywk1nVdiHjvyrRKDlwqn5ZSyp1rIbSu9OZ/uCa5mu9dQitpXEFs4+TLaudi1sUfXVJMeH4tA9G4SmHrhltXoRuXNq5vc63L9HQu+uAaSbVU6c4FaiHVYueCn1xGxJIfXQyoLprwSprwYqStK9aFsq6t2X5KFz9wyft0KQ9d2/pp18E95I0r2blq6ypMta7KupZV42L2iFO6mHXh1lVU1vVRJWBdWgqTU7UuvX3Sxd9YF0StCxrXQjcuiPeuSgTwb13dvgllWPhdv9N1EUKej676ro8Qv2RgJj5kJgMmOA84BBQ4y6mPX0MAwIYA0Yp6A4oQHmPP/GPf8y99ToBPRBnJ4IaAMG9afL4rvs5wMAOANPoS1XeCYgDzOdPbe72ZPbp6jvP3XOTB5boDhPqu2zOVe4haJ2Ke73q+wj66MFyU+y66sB37vPqEzq/wwA6kb5tocD6gL26gdX1AmGJKoHUhj5hrAK1rjLAZFoE/cX0HqI7SuA==",
+   "playing": {
+    "vocals": 0.62,
+    "drums": 0.67,
+    "bass": 0.78,
+    "other": 0.69
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -6931,10 +7026,7 @@
     "rows"
    ],
    "lineup": [
-    "bounce+greedy+nearest+rows",
-    "bounce+greedy+rows+spiral",
-    "bounce+nearest+rows+spiral",
-    "greedy+nearest+rows+spiral"
+    "bounce+nearest+rows+spiral"
    ]
   },
   "mazedash": {
