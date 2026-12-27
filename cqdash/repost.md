@@ -1,16 +1,16 @@
 # Repost by hand
 
-Yesterday's (2026-12-25, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
+Yesterday's (2026-12-26, New York) best network posts, ranked on follows, then shares, saves, profile visits, views. Rewritten by scripts/repost_list.py on every dashboard refresh.
 
 For each one you want: download the video (the link), post it from @close__quarters or @dylancantor23 as a **trial reel**, turn the clip's own sound to 0 and add the song from Instagram's music at the same part, so the reel carries the real track and its audio page. Caption: the song credit and up to 5 hashtags, no asks.
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | psychedelic.station | Talk | 1348 | 10 | 6 | - | tripintro gravy · Family dinner / the roast is staring · sky | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/a86df430-f676-483a-b4cb-63022551594a.mp4) |
-| 2 | ascii.terminal.dreams | Epilogue: Dismissal | 1486 | 5 | 10 | - | cover_ascii saturn | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-22/ed00a49d-caac-447e-aaa9-b09aac76a03f.mp4) |
-| 3 | digital.petri.dish | Prologue: Before | 8709 | 0 | 0 | - | satisfy groove · scoop · clay · star | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/acc6f71c-437a-4ddc-8896-45c38b88db63.mp4) |
-| 4 | tiny.code.loops | Hair of the Dog | 1597 | 0 | 14 | - | bauhaus pack · bauhaus | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/38196f6e-5ae4-41f1-bf00-8808e3312c1c.mp4) |
-| 5 | digital.petri.dish | Full Ride | 6949 | 0 | 0 | - | rink day · chaos | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/f1f754f6-a3ad-4d23-ada2-6a8c42dc60f5.mp4) |
-| 6 | tiny.code.loops | Won't Be the Same Again | 1204 | 0 | 14 | - | tinycode city · editor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-23/d3cf58fb-d87d-4906-b852-e42226a86723.mp4) |
-| 7 | ascii.terminal.dreams | Silver and Gold | 1792 | 1 | 10 | - | cover_ascii burn | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-23/957489f8-eca5-43f4-8f9f-f65b5de10960.mp4) |
-| 8 | psychedelic.station | Notta Problem | 728 | 4 | 6 | - | spirit mathgod · frog · beach · teal · daniel | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-23/0722ef6d-3078-495f-8659-9f1f798f8ec4.mp4) |
+| 1 | algorithm.races | Talk | 169283 |  |  | - | plow fuel · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4) |
+| 2 | algorithm.races | Prologue: Before | 79442 |  |  | - | mower campsite · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4) |
+| 3 | digital.petri.dish | Fixation | 59548 | 1 | 4 | - | satisfy groove · scoop · lilac · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/ddbd175d-8ade-4959-990c-ba25ff510744.mp4) |
+| 4 | algorithm.races | Won't Be the Same Again | 34300 |  |  | - | vacuum kitchen | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4) |
+| 5 | algorithm.races | Notta Problem | 26803 |  |  | - | vacuum hall · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4) |
+| 6 | digital.petri.dish | Hair of the Dog | 17368 | 0 | 4 | - | satisfy groove · scoop · cocoa · petals | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4) |
+| 7 | psychedelic.station | Epilogue: Dismissal | 1402 | 14 | 2 | - |  | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4) |
+| 8 | tiny.code.loops | Silver and Gold | 1590 | 1 | 14 | - | tinycode julia · editor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-24/9ac7cfce-730d-4d4f-a1ca-687f365b39a4.mp4) |
