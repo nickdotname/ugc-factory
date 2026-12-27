@@ -96,7 +96,10 @@ Why: [[reviews/2026-12-23-sameness]]. The rules are in `src/variety.py`, used by
    one style and subject whose prints match (`src/lookalike.py`, `COPY`) within seven days of each other on a page. Nothing else waiting: the slot stays open. A
    booked post that breaks the rule is moved to a week after its twin by the next top-up (`_space_booked`), or cancelled when its render would be deleted first;
    posts made by hand are never moved. `copies_apart: N` on a target in `studio/nightly.yaml` sets another number of days for one style (digital.petri.dish's
-   `satisfy`: 1, its sand dish is the same picture every time and is shown every time). `studio/prints.json` holds the prints of clips rendered before the rule; it can go after 2027-01-20.
+   `satisfy`: 1, its sand dish is the same picture every time and is shown every time), **for as long as it pays** (`_copy_wait`, 2026-12-27): when the
+   middle one of a video's last three showings that are at least a day and a half old drew under twice the page's usual (the median of its last 30 days), that
+   video waits the full week, and booked copies of it move at the next top-up. Each picture is judged by itself, so sand can go on while pink waits. It goes back to the
+   short wait when the last three pay again. The log says `copy_stopped_paying`. `studio/prints.json` holds the prints of clips rendered before the rule; it can go after 2027-01-20.
 7. **A subject that comes back wears something else**: `NEW_LOOK` in `studio/nightly.py` names the knob (palette, arena, paint) that must differ from the last
    times the page showed that subject. Give a new style a line there when it has such a knob.
 

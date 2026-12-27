@@ -26,6 +26,7 @@ from collections import Counter
 from dataclasses import dataclass, replace
 import os
 import re
+import statistics
 import sys
 import uuid
 from datetime import date, datetime, timedelta
@@ -2152,14 +2153,58 @@ def _copies_apart(config: CampaignConfig) -> dict[str, timedelta]:
             for t in _nightly_targets(config.slug) if t.get("copies_apart") is not None}
 
 
+#: How many of a video's own last showings say whether showing it again so soon still pays, how old a post is before its
+#: views say anything (scripts/page_health.py SETTLED), and how far back the page's usual views are read.
+_PAYS_SHOWINGS, _PAYS_AGE, _PAYS_MONTH = 3, timedelta(days=1.5), timedelta(days=30)
+#: A video people come back for beats the page's usual by this much; less, and it waits its week like every other.
+_PAYS_TIMES = 2.0
+
+
+def _copy_wait(
+    config: CampaignConfig, history: History, account: str, prints: Mapping[tuple[str, str], tuple[str, str]],
+    now: datetime, outbox_dir: Path, log: StructuredLogger,
+) -> Callable[[tuple[str, str]], timedelta]:
+    """What to ask how long a copy of a given print waits on this account: _COPY_SPACING, or the style's own `copies_apart`
+    for as long as it pays. It stops paying for a video when the middle one of its last three counted showings drew under
+    twice the page's usual views; that video then waits the full week, and every later showing is counted the same way, so
+    one that picks up again goes back to its short wait. (Dylan, 2026-12-26, on digital.petri.dish's sand: "If it works it
+    works. If it's not let's space it".) A video with fewer than three counted showings has the short wait."""
+    by_hand = _copies_apart(config)
+    if not by_hand:
+        return lambda look: _COPY_SPACING
+    views: dict[str, float] = {}
+    for pid, post in load_posts(posts_path(_campaign_dir(config.slug))).posts.items():
+        seen = post.value("views")
+        if seen is not None and post.account == account and post.sent_at and now - _PAYS_MONTH <= post.sent_at <= now - _PAYS_AGE:
+            views[pid] = seen
+    usual = statistics.median(views.values()) if views else 0.0
+    shown = [(look, views[pid]) for _, look, pid in _shown_prints(history, account, prints, now - _PAYS_MONTH, outbox_dir) if pid in views]
+    told: set[tuple[float, ...]] = set()
+
+    def wait(look: tuple[str, str]) -> timedelta:
+        short = by_hand.get(look[0].split(" ", 1)[0])
+        if short is None:
+            return _COPY_SPACING
+        last = [v for other, v in shown if _is_copy(look, other)][-_PAYS_SHOWINGS:]
+        if len(last) < _PAYS_SHOWINGS or statistics.median(last) >= _PAYS_TIMES * usual:
+            return short
+        if tuple(last) not in told:
+            told.add(tuple(last))
+            log.info("copy_stopped_paying", account=account, subject=look[0], views=last, usual=usual)
+        return _COPY_SPACING
+
+    return wait
+
+
 def _too_close(
-    apart: Mapping[str, timedelta], when: datetime, look: tuple[str, str] | None, others: Iterable[tuple[datetime, tuple[str, str]]],
+    wait: Callable[[tuple[str, str]], timedelta], when: datetime, look: tuple[str, str] | None,
+    others: Iterable[tuple[datetime, tuple[str, str]]],
 ) -> bool:
     """Whether a clip shown at `when` would look like one of `others` shown too short a time before or after it."""
     if not look:
         return False
-    wait = apart.get(look[0].split(" ", 1)[0], _COPY_SPACING)
-    return any(abs(when - t) < wait and _is_copy(look, other) for t, other in others)
+    near = [t for t, other in others if abs(when - t) < _COPY_SPACING and _is_copy(look, other)]
+    return bool(near) and min(abs(when - t) for t in near) < wait(look)
 
 
 def _is_copy(a: tuple[str, str] | None, b: tuple[str, str] | None) -> bool:
@@ -2199,9 +2244,10 @@ def _without_repeats(
     after their last post (2026-12-07: ascii.terminal.dreams 0 of 8 booked, glitch.archive.exe 0 of 2)."""
     subject, nights = _studio_subjects()
     subjects = _clip_subjects(config, subject) if subject and nights > 0 else {}
-    prints, apart = _clip_prints(config), _copies_apart(config)
+    prints = _clip_prints(config)
     if not subjects and not prints:
         return list(ready[:need])
+    wait = _copy_wait(config, history, account, prints, now, outbox_dir or REPO_ROOT / OUTBOX_DIR, log)
     # What looks like a video the account showed within a week waits the whole week, however few subjects the style has
     # (2026-12-26: the hold below had shrunk to a day for a style with two films, and the L train went out twice in two days).
     alike = [(t, look) for t, look, _ in _shown_prints(
@@ -2245,7 +2291,7 @@ def _without_repeats(
         seen = order.setdefault(style, [])
         look = prints.get((item.creative, hook))
         goes = at or now
-        if _too_close(apart, goes, look, alike):
+        if _too_close(wait, goes, look, alike):
             log.info("copy_held_back", item_id=item.id, subject=subj, slot=at.isoformat() if at else None)
             continue
         if subj and (blocked or (gap and subj in seen[-gap:])):
@@ -2393,12 +2439,13 @@ def _match_slots(
 
     # Never what looks like a video the account shows within a week of the slot, on either side of it (src/lookalike.py): a
     # subject's hold shrinks with a short menu, this does not, and it leaves the slot open when nothing else is waiting.
-    prints, apart = _clip_prints(config), _copies_apart(config)
+    prints = _clip_prints(config)
+    wait = _copy_wait(config, history, account, prints, now, outbox_dir or REPO_ROOT / OUTBOX_DIR, log)
     alike = [(t, look) for t, look, _ in _shown_prints(
         history, account, prints, now - _COPY_SPACING, outbox_dir or REPO_ROOT / OUTBOX_DIR)] if prints else []
 
     def copies(item: QueueItem, slot: datetime) -> bool:
-        return _too_close(apart, slot, prints.get((item.creative, hook_of(item))), alike)
+        return _too_close(wait, slot, prints.get((item.creative, hook_of(item))), alike)
 
     booked: dict[str, datetime] = {}
     for slot in slots:
@@ -2462,9 +2509,10 @@ def _space_booked(
     lineup entry) are never touched. Returns the outbox files it wrote."""
     if not isinstance(publisher, InstagramPublisher):
         return []
-    prints, apart = _clip_prints(config), _copies_apart(config)
+    prints = _clip_prints(config)
     if not prints:
         return []
+    wait = _copy_wait(config, history, account.name, prints, now, publisher.outbox.directory, log)
     pinned = {pid for e in history.entries if e.lineup_id for pid in e.post_ids.values()}
     rows = _shown_prints(history, account.name, prints, now - _COPY_SPACING, publisher.outbox.directory)
     taken = set(publisher.scheduled_slots(channel))
@@ -2481,7 +2529,7 @@ def _space_booked(
     touched: list[Path] = []
     for when, look, pid in rows:
         post = publisher.outbox.load(pid)
-        if not _too_close(apart, when, look, kept) or post is None or post.get("status") != "queued" or when < now + _MOVE_LEAD or pid in pinned:
+        if not _too_close(wait, when, look, kept) or post is None or post.get("status") != "queued" or when < now + _MOVE_LEAD or pid in pinned:
             kept.append((when, look))
             continue
         made = _RENDER_DAY.search(str(post.get("video_url") or ""))
@@ -2495,7 +2543,7 @@ def _space_booked(
             for d in range(1, RENDER_RETENTION_DAYS + 1)
             for m in sorted(range(-360, 361, 20), key=abs)
         )
-        new = next((o for o in options if o <= last and free(o) and not _too_close(apart, o, look, others)), None)
+        new = next((o for o in options if o <= last and free(o) and not _too_close(wait, o, look, others)), None)
         taken.discard(when)
         if new is None:
             post.update(status="cancelled", error="not posted: it looks like a video this page shows within a week")

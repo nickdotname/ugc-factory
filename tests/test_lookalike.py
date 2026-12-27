@@ -93,6 +93,46 @@ def test_a_style_may_have_its_own_wait(tmp_path, monkeypatch) -> None:
     assert _match(config, [_item("talk", "l2.mp4")], [NOW - DAY / 2, NOW], history, outbox) == [("l2.mp4", NOW)]
 
 
+def _page_with_showings(tmp_path, monkeypatch, copies: list[float], others: list[float]):
+    """The page showed its dish (l0, l1, ... all one picture) every other day with these views, and other videos with those."""
+    names = [f"l{k}.mp4" for k in range(len(copies))]
+    config = _with_prints(tmp_path, monkeypatch, {**{n: _film(1, k) for k, n in enumerate(names)}, "new.mp4": _film(1, 20)})
+    monkeypatch.setattr(cli, "_nightly_targets", lambda slug: [{"style": "held", "per_night": 1, "copies_apart": 1}])
+    outbox, entries, posts = tmp_path / "outbox", [], {}
+    rows = [(n, v, NOW - (2 * (len(copies) - k)) * DAY + DAY / 2) for k, (n, v) in enumerate(zip(names, copies))]
+    rows += [(f"other{k}.mp4", v, NOW - (3 + k) * DAY) for k, v in enumerate(others)]
+    for k, (clip, views, when) in enumerate(rows):
+        entries.append(_booked(outbox, "talk", clip, f"igo-{k}", "published", when))
+        posts[f"igo-{k}"] = {"post_id": f"igo-{k}", "service": "instagram", "account": "ascii_ig", "sent_at": when.isoformat(),
+                             "metrics": [{"type": "views", "name": "Views", "value": views}]}
+    (tmp_path / "campaigns" / "fix" / "posts.json").write_text(json.dumps({"posts": posts}), encoding="utf-8")
+    return config, History(entries=entries), outbox
+
+
+@pytest.mark.parametrize("copies,days", [
+    ([900, 60000, 2000, 50000], 0),       # the middle one of the last three is far over twice the usual: a day is enough
+    ([60000, 50000, 1000, 900, 60000], 6),       # it was good, the last three were not: a week from its last showing, 1.5 days ago
+    ([1000, 900], 0),                     # two showings say nothing yet
+])
+def test_a_short_wait_lasts_as_long_as_it_pays(tmp_path, monkeypatch, copies, days) -> None:
+    config, history, outbox = _page_with_showings(tmp_path, monkeypatch, copies, [1000] * 9)
+    slots = [NOW + k * DAY for k in range(9)]
+    got = _match(config, [_item("talk", "new.mp4")], slots, history, outbox)
+    assert got == [("new.mp4", NOW + days * DAY)]
+
+
+def test_a_showing_too_young_to_count_is_not_counted(tmp_path, monkeypatch) -> None:
+    config, history, outbox = _page_with_showings(tmp_path, monkeypatch, [60000, 50000, 40000], [1000] * 9)
+    path = tmp_path / "campaigns" / "fix" / "posts.json"
+    for k in (1, 2):                      # two more, a few hours old and hardly seen yet
+        history = History(entries=[*history.entries, _booked(outbox, "talk", "l0.mp4", f"igo-y{k}", "published", NOW - DAY - k * DAY / 8)])
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["posts"][f"igo-y{k}"] = {"post_id": f"igo-y{k}", "service": "instagram", "account": "ascii_ig",
+                                      "sent_at": (NOW - DAY - k * DAY / 8).isoformat(), "metrics": [{"type": "views", "name": "Views", "value": 5}]}
+        path.write_text(json.dumps(data), encoding="utf-8")
+    assert _match(config, [_item("talk", "new.mp4")], [NOW], history, outbox) == [("new.mp4", NOW)]
+
+
 def test_only_the_dish_has_its_own_wait() -> None:
     import yaml
     with open(cli.NIGHTLY_FILE, encoding="utf-8") as fh:

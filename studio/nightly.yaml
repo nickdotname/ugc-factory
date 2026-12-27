@@ -1076,7 +1076,9 @@ targets:
     # section's start (as illusion_video.py does), so `join` stays 30: it only bounds where a video may START, and a
     # long video is not a 45 s section. campaigns/petri_dish/config.yaml max_duration_sec is 60.
     # 2026-12-26: copies stay a week apart on every page (docs/brain/learning.md, Variety 6), a day apart here: the sand dish is one
-    # picture over and over and people are shown it every time (12-22 to 12-24: 25,938 / 35,167 / 68,566 / 56,624). Waits for Dylan's word.
+    # picture over and over and people are shown it every time (12-22 to 12-24: 25,938 / 35,167 / 68,566 / 56,624).
+    # Dylan, 12-26: "the sand can keep going. If it works it works. If it's not let's space it". So a dish whose last three showings stop beating twice
+    # the page's usual waits the week (src/cli.py _copy_wait): on 12-27 that is pink and foam, not sand.
     copies_apart: 1
     per_night: 4   # 2026-12-22: one slot to wash. Was 5   : 2026-12-21: was 9; the page posts 9 a day now (campaigns/petri_dish/config.yaml). 2026-12-20 experiments: still winning (2,568.5 vs 1,421, 1.81x, n=56; 5 posts since the raise, posts 1.5-3.7 days old 1,702-11,584), +1. 8 from 2026-12-19 experiments: still winning (2,565 vs 796, 3.22x, n=51; 4 posts since the raise, recent days 2,200-3,200), +1. 7 from 2026-12-18 experiments: still winning (2,565 vs 198, 12.95x, n=47), +1. 5 from 2026-12-17 experiments: winning (2,564 median vs the page's other styles 198, n=42), +1. 4 from 12-06; 2 from 2026-12-02 to 12-06
     join: 30
