@@ -152,7 +152,8 @@ targets:
     join: 20                # it takes its own 15-25 s of whole bars from where the stretch starts
   - campaign: cq_band       # close__quarters, 2026-12-22 (studio/gags_video.py, verses in studio/gags.json): a verse as staged cartoon jokes, one a
     style: gags               # phrase. Each verse posts once. 0 on this page since 2026-12-23 (Dylan: "I kinda would rather them be up on an
-    per_night: 0              # account (not trial reels) but not close quarters"): the films wait for their own page (studio/gags.json)
+    per_night: 1              # 2026-12-27 (Dylan: "the lyric videos ... should be on close quarters ... it should stick to one"): back here, as trials like all of this page. Was 0:
+    #             # account (not trial reels) but not close quarters"): the films wait for their own page (studio/gags.json)
     trial: true
     # opener: paused, the switch is on the cutout target
     dice: *cold_open
@@ -554,19 +555,12 @@ targets:
     experiment: true
     per_night: 1
     join: 18
-  - campaign: psy_station     # 2026-12-24 (Dylan): the lyric films moved to @psychedelic.station; @zoom.into.art never passed 200 views. 2026-12-23 (Dylan: "maybe we should do zoom into art"): the lyric films, a verse of our songs acted out in
-    style: gags               # one hand-made material each (studio/gags.json: oil paint, stained glass, woodblock, a Greek vase, banknote, neon...). One a
-    per_night: 1              # day, each posts once, always a regular post ("not trial reels")
-    trial_share: 0
-    # opener: paused, the switch is on the cutout target
-    dice: *cold_open
-    join: 20
-  - campaign: psy_station     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
+  - campaign: cq_band     # studio/lyricmat_video.py, 2026-12-23: the lyric film that stages itself in one of nine stuffs, so the page never runs
     style: lyricmat           # dry. Made only when no hand-made film is left (stands_in_for) and posted in its slot (selection.stand_in in
     paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     stands_in_for: gags
     per_night: 1
-    trial_share: 0
+    trial: true               # 2026-12-27 (Dylan: "the lyric videos ... should be on close quarters ... it should stick to one"): moved from psychedelic.station with gags
     # opener: paused, the switch is on the cutout target
     dice: *cold_open
     join: 20
@@ -648,14 +642,14 @@ targets:
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: a beat that never stops speeding up, on a handcar (studio/accel_video.py, 2026-12-24)
     style: accel
-    paused: false            # live 2026-12-24: Dylan listened ("Yeah these work")
+    paused: true             # 2026-12-27, Dylan: "It cant be too far from the original audio or it ruins it". Live 2026-12-24
     experiment: true
     per_night: 1
     weekly: 2                # 2026-12-27: shares the third slot with crowd and surround
     join: 30
   - campaign: vintage_archive     # @sonic.dancer: a sung line as tones and hiss, then sung, then the same sound (studio/unhear_video.py, 2026-12-24)
     style: unhear
-    paused: false            # live 2026-12-24: Dylan listened ("Yeah these work")
+    paused: true             # 2026-12-27: the same rule as accel: the song has to sound like the song. Live 2026-12-24
     experiment: true
     per_night: 0             # 2026-12-27: off (127, n=1): it has to be explained, and Dylan wants this page simple (explaining is @how.does.that's)
     join: 30
@@ -1371,7 +1365,7 @@ targets:
     join: 24
   - campaign: algo_races     # studio/harvest_video.py (2026-12-27): vacuum's race in a ripe field: wheat, corn, lavender, rapeseed, sunflowers, barley
     style: harvest           # Paused until Dylan has seen the sample. When it goes live: style_quota harvest: 1 and posts_per_day 9 -> 10 (campaigns/algo_races/config.yaml)
-    paused: true
+    paused: false            # live 2026-12-27: Dylan saw the sunflower field ("Sure to all of those")
     trial: true
     experiment: true
     per_night: 1
