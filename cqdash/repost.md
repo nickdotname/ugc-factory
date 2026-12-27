@@ -12,5 +12,5 @@ For each one you want: download the video (the link), post it from @close__quart
 | 4 | algorithm.races | Won't Be the Same Again | 39743 |  |  | - | vacuum kitchen | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4) |
 | 5 | algorithm.races | Notta Problem | 29158 |  |  | - | vacuum hall · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4) |
 | 6 | digital.petri.dish | Hair of the Dog | 17657 | 0 | 4 | - | satisfy groove · scoop · cocoa · petals | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4) |
-| 7 | psychedelic.station | Epilogue: Dismissal | 1407 | 14 | 2 | - |  | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4) |
-| 8 | psychedelic.station | Epilogue: Dismissal | 494 | 14 | 3 | - | tripintro grace · Family dinner / the roast is staring · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4) |
+| 7 | psychedelic.station | Epilogue: Dismissal | 628 | 14 | 4 | - | tripintro grace · Family dinner / the roast is staring · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4) |
+| 8 | psychedelic.station | Epilogue: Dismissal | 1408 | 14 | 2 | - |  | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4) |
