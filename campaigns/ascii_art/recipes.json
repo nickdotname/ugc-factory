@@ -8894,6 +8894,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s03-s04_ascii_166238.mp4",
+   "song": "talk",
+   "section": "s03-s04",
+   "style": "ascii",
+   "seed": 166238,
+   "window": [
+    67.6,
+    94.91
+   ],
+   "plan": {
+    "looks": {
+     "subway_band": "green",
+     "subway_stripe": "red",
+     "pixel_camera": "left",
+     "pixel_zoom": "near"
+    },
+    "trial": true
+   },
+   "knobs": {
+    "scene": "subway",
+    "pixel_cuts": "bars",
+    "pixel_sky": "night",
+    "pixel_weather": "rain",
+    "credit": "end",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqFlEFy2kAQRcEnYAYOgHrkfZBGB5DQaI+FRbYxOCHLlJNi7YpdlQPYi9w2/09LMsSVCjVFtUYj6Kf/f09m08nyaprMTWLN8irW1uTel3aytKwT9/l0sh9QzM1qnleplChSx++4imPzswl3BWq7mvtt1z1/DQ+N28xN3vh96H4cw6Hzd4Vbh3zb+ENT47JMZV2g9m2BZfmsk5VY/iO+hf3gkxgjuWQu7nMDtaCYmelsaoydsmA9wS2Jx1BzDSxoGwVYltZk6a9HN1WuLJU62JVF2yCSVY/jtjt/l7LOUnSrLDwQuw33x+5l5zapVAXu1ocQHoKtruUmdW3hKm/717LoCzbAFf90gFIu65QL/aN5O5zkXSvCwz1XLGJ9hmZIxEIxsSYjZmLlg9VN4mdOtSPdqFoeKJDWWdE9gRoKLqRt/P0O1MUeXN7vm576MbUVGLlT41bUOkrmol5nXMYODYPLDprqAfvGAr1Qm3ish4ID6be/9YoUEEjWQfuX0plRr7ajXmXUqw0BZtsH2VAvXNa3u+6pczBbdZ23dGO9L6jXhvaTKv2/XqMPTc+oeomIXfYsuMAxfQnYSWjCUa+rGCv9TRbkEp+f5+vLySBfEqEyl1cemzIqhdCRseh5w657hSfJyHwdGuSrez7iJThYFJ6EfC+7MV98CfsxX1bzdcEFs63UbOQyy14Uclnuc4d68dk+mFEygCiXArIWd/o2jw6cU7LilvlK5soi53qxRr50VoT3+YJGMV8N8wWWEt4LzFcM7NtSkPhWIcPF3DCqghoMZrNvXCYeU66Z2pJPab6Ik/yDK45BV98atuGiZ5xy2Tz4mzRi0ocQIrQDFy7hzAN9iBCpD2+/f1Qu9SH8oEQXPlz2PrSXeoFr1EsG11ERgojoDNSRcp6vONjhgWnMF6B+vxJETZivPUdrlvZtYGisLCa236Q6IU1eAKFoIQeNSqjtjoP9U4pbvm3qlsPQlQsQ1RzsgYO9XBD5xpO9XIz5Mu/zpWabnXENORqjZ/o5H8dj1OsPUL3w4g==",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.83,
+    "bass": 0.73,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
   }
  ],
  "odds": {
@@ -9190,7 +9232,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": 2,
    "ascii": 5,
