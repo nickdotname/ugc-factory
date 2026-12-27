@@ -1,61 +1,6 @@
 {
-  "generated_at": "2026-12-26T11:33:39.644167Z",
+  "generated_at": "2026-12-27T09:34:34.495727Z",
   "items": [
-    {
-      "id": "3be11e49-5fea-4651-b561-e9ac288fa201",
-      "scheduled_for": "2026-12-26T12:29:00-05:00",
-      "rendered_at": "2026-12-26T02:32:52.580856Z",
-      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-26/3be11e49-5fea-4651-b561-e9ac288fa201.mp4",
-      "caption": "in this town you get three no's. for your whole life\nwhat if · animated story · narrated story · story with a twist\n🎧 Evil Close Quarters – @close__quarters #inthistown #storytime #animation #whatif #shortstory\n\nvoice: ai narration",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.387,
-        "anchor_y": 0.705,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "evil_close_quarters",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Evil Close Quarters — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {
-        "kw": "line"
-      },
-      "cover_at_ms": 12500,
-      "posts": [
-        {
-          "account": "lowpoly_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-95d8b61c-3edf-4a2f-b8eb-4e87cd2b3629",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T19:49:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "7d9d110f-a78a-4b3b-bf53-2135f2c79318",
       "scheduled_for": "2026-12-26T16:09:00-05:00",
@@ -157,6 +102,49 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c53b3757-fce2-436a-985a-736a9b5b928f",
+      "scheduled_for": "2026-12-27T12:29:00-05:00",
+      "rendered_at": "2026-12-27T09:34:34.495727Z",
+      "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-27/c53b3757-fce2-436a-985a-736a9b5b928f.mp4",
+      "caption": "every time the beat drops, they land somewhere new\n🎧 Recess (Rewind) – @close__quarters #animation #oneshot #3danimation #musicvideo #blocky",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.505,
+        "anchor_y": 0.556,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "recess_rewind",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 the song is Recess (Rewind) by @close__quarters, from their album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9500,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
