@@ -10,6 +10,12 @@ Two brothers are tripping at grandma's funeral, at the microphone, and nobody ca
 - **Sound**: the song's own quiet beginning; `swell` (seconds in the song) lands on `hit`. It comes from a loudspeaker in the chapel at first and opens up with the trip.
 - **What grandma can do** (`GRAN`): shake, nod, laugh, wink, gasp, eyeroll, proud, look, gone (an empty frame). **What the room can do** (`room`): breath, bow, grow, shake, petals.
 
+**From day 2 on (Dylan, 2026-12-27: "it shouldn't just be about what they say, it should be more intense and better story/control"):** the top comment is
+what HAPPENS next, not a word in a sentence. Every film: the comment happens, something real goes wrong because of it (here his hat is really gone), a big
+moment on the drop (here the flight, `sky.py`), and a cliffhanger in the real room with the card "what do they do?". `aloud()` below is only the day 1 idea.
+Kit: `sky=True` shots, `arms=True`, `box=True` (the casket: `knocks`, `creak`), `steal`, `surf`. Two lines added to a finished reading can be read alone
+(a spare episode number holding just those lines) and joined, so the day's voice budget is not spent twice.
+
 ## Day 2 (under an hour)
 1. Read the comments of the last film. Take the most liked one that finishes "Grandma was ..." and is kind enough to grandma; never invent one, no user name. If nothing fits, wait a day.
 2. Look at it first, without voices, in two minutes: `python studio/headvoice_video.py studio/songs/wont-be-the-same-again 1 /tmp/s.jpg --frames auto --aloud "the comment's words" --gran proud`. Choose what grandma does by what is funniest against the words.

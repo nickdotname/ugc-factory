@@ -149,5 +149,3 @@ E[2] = dict(
          *[('L7.end+1.0', w, dict(ly=1., pupil=0., knit=.6, mood=-.8, sweat=1.)) for w in ('red', 'blue')], ('L7.end+1.0', 'priest', dict(ly=.9, lx=-.6, mood=-.7, brow=1.3)),
          ('L8+.1', 'blue', dict(lx=.9, ly=-.1, turn=.35)), ('L8.end', 'red', dict(lx=.9, ly=-.2, turn=.5)), ('L9.end', 'red', dict(turn=0, lx=0, ly=1.)), ('L9.end', 'blue', dict(turn=0, lx=0, ly=1.)), ('L9.end', 'priest', dict(ly=1.))],
     caption='grandma took his hat. now something is knocking')
-
-E[102] = dict(E[2], lines=E[2]['lines'][8:])      # only its last two lines are read; joined to voice/ep2 by hand
