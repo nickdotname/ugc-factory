@@ -409,6 +409,7 @@ targets:
     join: 20
   - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
     style: morph
+    # 0 of 6 past 200
     experiment: true
     per_night: 0
     join: 20
@@ -534,6 +535,13 @@ targets:
     experiment: true
     per_night: 1
     join: 18
+  - campaign: circle_atlas     # @fourier.reveal: ride one pen, find out it is one of 48 drawing the same map (studio/pens_video.py, 2026-12-27)
+    style: pens
+    paused: true               # until Dylan has seen the sample; then it takes reveal's slot two nights a week (reveal 4 of 51 past 800)
+    experiment: true
+    per_night: 1
+    weekly: 2                  # eight states to start from, one map
+    join: 18
   - campaign: circle_atlas     # @fourier.reveal: GUESS WHO, a public-domain portrait drawn by Fourier circles (studio/portrait_video.py; from PR #414)
     style: portrait
     paused: true               # until Dylan has seen a sample; then it takes `morph`'s slot (morph 151, n = 5, against reveal 170)
@@ -580,6 +588,12 @@ targets:
     experiment: true
     per_night: 1
     join: 28
+  - campaign: museum_zoom     # studio/walkin_video.py (2026-12-25): step inside a famous painting, through the door the painter kept shut
+    style: walkin              # hours on one machine: drawn by .github/workflows/walkin_try.yml and booked by hand, never by the nightly run
+    paused: true               # until Dylan has seen the sample; posts_per_day unchanged
+    experiment: true
+    per_night: 0
+    join: 18
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
     experiment: true
@@ -590,12 +604,12 @@ targets:
     style: seek
     paused: true   # 2026-12-23: the page is the lyric films and one painting game a day; live 12-22 to 12-23
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-27: retired, 82 views (n=1) and still booking from stock (cli._retired_clips: 0 also drops the stock)
     join: 24
   - campaign: museum_zoom     # studio/spot_video.py: spot the difference in a public-domain painting
     style: spot
     experiment: true
-    keep_stock: true
+    # keep_stock off 2026-12-27: median 38 over 6 posts, nothing left to post
     per_night: 0               # 2026-12-22: median 41 over 7 posts (artplay 146.5); its slot is `seek`'s once Dylan has seen that
     join: 20
   - campaign: vintage_archive     # studio/years_video.py: pre-1931 film, one year a cut. 2026-12-18: the page became sonic.dancer (music theory); retired, stock kept
@@ -771,7 +785,7 @@ targets:
     # 2026-11-27 (docs/brain/reviews/2026-11-26, archive.md 3): the renderer offers only space / rocket / nyc now; the old
     # sources stay retired here so the recorded menu never forces them. Duotone made a launch mud; accent rgb got views
     # with no keeps; main track 38 median over 5.
-    retire: {source: [water, nature, city, archive, mixed], tone: [duotone], accent: [rgb], main: [track]}   # band: on since 2026-12-08 (Dylan saw the samples)
+    retire: {source: [water, nature, city, archive, mixed, space], tone: [duotone], accent: [rgb], main: [track]}   # band: on since 2026-12-08 (Dylan saw the samples). space off 2026-12-27: 0 of 22 past 200 or so; rocket 1,587 and 599 in 7
     # 2026-12-07 (Dylan): source `band` (the Paris video, moshed into blocks, face-checked) at most 1 in every 4 videos
     cap: {source: {options: [band], every: 4}}
     per_night: 1   # 2026-12-22: one slot to bytes. Was 2               : 2026-12-19 experiments: winning (88 vs 23.5, n=42) and the retired pick-a-side slot was unfilled (2 a day, 1 rendered; the queue ran dry 12-19): +1. The band cap stays 1 in 4. 1 from 2026-12-06 review: median 82; 2 until 12-06, 5 until 2026-11-26
@@ -1464,7 +1478,8 @@ targets:
   - campaign: museum_zoom     # @zoom.into.art, 2026-12-08 (Dylan: reveal it, puzzle it, restyle it, put paintings together): studio/artplay_video.py
     style: artplay            # knob `play`: reveal, puzzle, restyle, swap; the learner finds which the page is for
     per_night: 1             # 2026-12-24: one slot to `madeof` (0 of 22 of these passed)
-    retire: {play: [puzzle]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
+    retire: {play: [puzzle, swap]}     # 2026-12-22: the jigsaw does 64 a post at the median (89, 39, 147, 30); reveal, swap and restyle do 139-193
+    # 2026-12-27: swap 110-119 on its last three; reveal 123-197 and restyle 133-163. None has left the test audience: `walkin` is the series
     join: 15
   - campaign: notes_date     # @situationship.notes
     style: notes_date          # back 2026-12-18 (Dylan: "situation notes unlocked trials"); paused 2026-11-26 for weak reach
@@ -1633,6 +1648,7 @@ targets:
   - campaign: circle_atlas     # @fourier.reveal (from 2026-11-26): countries drawn by Fourier circles (studio/reveal_video.py)
     style: reveal              # 2026-12-19: knob `length` long 3 : short 1. long = 30-45 s, circles doubling 1..256, ghost outline, error %, "No. 045"; hard subjects 3 : 1; countries and US states take turns; no subject twice in 60 days (nightly.py REPEAT_DAYS)
     per_night: 1   # 2026-12-22: one slot to mystery. Was 2               : short (the format until 2026-12-19): 3 circles for one bar, ~8-12 s
+    dice: {opener: {none: 1, typed: 0, punch: 0}}   # 2026-12-27: past 800 on 0 of 22 with a typed or punched opener, 4 of 29 without; this week's three hits (Connecticut, pentip, mystery) all start on the drawing
     join: 45                   # 24 until 2026-12-19. A long video needs 30-45 s; the renderer takes them from the stretch's start (reveal_video.py long_window), so a shorter stretch still makes one
   # @eye.trick.lab (from 2026-11-26) is the one eye-tricks page (docs/brain/reviews/2026-11-26). 2026-11-28: both posts so far
   # (stare, colour kind) did ~1,580 views and 9.5 s of watch, so stare takes two of the three a night; hue (the review's
@@ -1652,7 +1668,7 @@ targets:
     retire: {kind: [chaser, spiral]}   # 2026-12-06 review: chaser n=6 median 191, spiral n=5 155, against colour n=8 1,405. 2026-12-17 experiments: stare losing (198.5 vs hue 1,582.5, 0.13x, n=38)
     # 2026-12-22: the song decides. The colour stare under Prologue or Epilogue passed 800 on 13 of 16, under every other song on 4 of
     # 16 (Fisher p = 0.004; in December at the short hold 11 of 12 against 0 of 4). They are the album's two calm tracks.
-    songs: {prologue: 3, epilogue_dismissal: 3}
+    songs: {prologue: 8, epilogue_dismissal: 8}   # 2026-12-27: 18 of 27 past 800 under these two, 5 of 23 under every other song. Was 3
     per_night: 1               # 2026-12-24: one slot to `afterglow`. Was 2:               # 2026-12-21 Muse builder: since 12-15 the colour stare did 1,462-1,642 on 5 of 8 posts (median ~1,464) against hue's 149-243 on 6 of its last 7 (median 162): a hue slot comes here. Was 1: at most ~1 in 5 of the page's posts: 1 of 6 a night. 2026-12-18 experiments: losing (198.5 vs hue 1,595, 0.16x, n=40), a slot to hue. 2 from 2026-11-28, 1 from 2026-11-27
     join: 64                   # 24 until 2026-12-19: the long form takes 64 s from the stretch's start (the renderer reads on past a shorter stretch)
   - campaign: stare_lab        # studio/stillswim_video.py (2026-12-26): fish that seem to swim for ever, and not one outline moves (the perpetual motion illusion)
@@ -1678,7 +1694,8 @@ targets:
     # held ~3 s (two patches, the hex codes with '=' between), one payoff sentence; new knobs stripe, grid, a square
     # shape, six more colour sets. `voice` (Kokoro reads the question and the payoff) is off: to try it, add
     # `voice: {on: 1}` to mix: below once a narrated sample from Actions has been heard.
-    mix: {kind: {'munker|confetti': 1}}
+    # 2026-12-27: `mix: kind` is gone: the pair decides the kind (nightly.py HUE_SETS, hue_kind). A pair rests 8 days (REPEAT_DAYS): shown
+    # again inside a week it passed 800 on 4 of 14, new or rested on 12 of 13. 22 pairs now (13 before), so two or three a day never repeat.
     # 2026-12-22: the same two songs carry hue: 10 of 12 posts over 800, Passage 3 of 4, everything else 1 of 6 (small n, same way as stare).
     songs: {prologue: 2.5, epilogue_dismissal: 2.5, passage_waiting: 1.5}
     per_night: 3               # 2026-12-24 Muse builder: 2 -> 3, measure's slot (munker/confetti 1,500-1,860 on 4 of their last 8; measure 118-248 on its last 4). 2026-12-21 Muse builder: 4 -> 2 (median 162 on its last 7 since 12-15, five in a row under 250; the experiments' 1,595 is the 12-06..12-16 posts): one slot each to stare and measure. 4 from 2026-12-18 experiments: stare's slot (hue 1,595 vs 567 for the page's others, 2.81x, n=17). 3 from 2026-12-17 experiments: winning (1,582.5 median vs stare 198.5, n=16), +1. 2 from 12-06

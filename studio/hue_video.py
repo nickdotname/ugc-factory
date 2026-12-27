@@ -153,7 +153,12 @@ class Munker:
             'om_teal':   dict(a=(255, 140, 0), b=(236, 0, 200), t=(0, 226, 160)),      # green vs blue (Kitaoka's spirals)
             'rg_gold':   dict(a=(255, 40, 40), b=(0, 190, 80), t=(250, 200, 60)),      # orange vs lime
             'rb_violet': dict(a=(255, 36, 48), b=(24, 80, 255), t=(200, 70, 210)),     # hot pink vs purple
-            'yb_green':  dict(a=(255, 226, 0), b=(0, 64, 255), t=(60, 200, 110))}      # yellow-green vs teal
+            'yb_green':  dict(a=(255, 226, 0), b=(0, 64, 255), t=(60, 200, 110)),      # yellow-green vs teal
+            # 2026-12-27: four more: a pair rests 8 days between posts (nightly.py REPEAT_DAYS)
+            'gv_white':  dict(a=(0, 214, 90), b=(140, 40, 255), t=(222, 222, 222)),    # mint vs lilac
+            'ym_orange': dict(a=(255, 226, 0), b=(236, 0, 200), t=(255, 132, 84)),     # amber vs hot pink
+            'yv_pink':   dict(a=(255, 226, 0), b=(120, 40, 255), t=(244, 120, 150)),   # peach vs purple-pink
+            'cm_white':  dict(a=(0, 200, 255), b=(240, 0, 170), t=(222, 222, 222))}    # ice vs rose
     ask = 'same colour,\nor not?'
     W_STRIPE = 12
     # 2026-12-19: targets a side. six: 2 x 3 of 192 px; four: 2 x 2 of 232 px; two: 1 x 2 of 310 px (more stripes
@@ -218,7 +223,12 @@ class Confetti(Munker):
             'yb_grey':   dict(a=(255, 222, 0), b=(40, 70, 255), t=(196, 196, 196)),
             'gm_grey':   dict(a=(0, 214, 80), b=(236, 0, 214), t=(200, 200, 200)),
             'ob_grey':   dict(a=(255, 120, 0), b=(30, 90, 255), t=(198, 198, 198)),    # 2026-12-19
-            'rg_grey':   dict(a=(255, 40, 40), b=(0, 190, 80), t=(200, 200, 200))}
+            'rg_grey':   dict(a=(255, 40, 40), b=(0, 190, 80), t=(200, 200, 200)),
+            'ym_grey':   dict(a=(255, 226, 0), b=(236, 0, 200), t=(200, 200, 200)),    # 2026-12-27, five more
+            'cm_grey':   dict(a=(0, 200, 255), b=(240, 0, 170), t=(200, 200, 200)),
+            'gv_grey':   dict(a=(0, 214, 90), b=(140, 40, 255), t=(200, 200, 200)),
+            'om_grey':   dict(a=(255, 140, 0), b=(200, 0, 220), t=(200, 200, 200)),
+            'yv_grey':   dict(a=(255, 226, 0), b=(120, 40, 255), t=(198, 198, 198))}
     ask = 'what colour\nare the dots?'
     def __init__(s, r, flip, set_):
         s.c = s.SETS[set_]; s.flip = flip
