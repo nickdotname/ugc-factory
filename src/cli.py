@@ -5627,7 +5627,7 @@ def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
                 print(f"{name}: {state.depth} held, next due {state.next_due}")
             continue
         publisher.checkpoint = checkpoint
-        more = {"trial_first": _trial_first(accounts, env)} if isinstance(publisher, InstagramPublisher) else {}
+        more: dict[str, Any] = {"trial_first": _trial_first(accounts, env)} if isinstance(publisher, InstagramPublisher) else {}
         try:
             changed = publisher.publish_due(
                 channel_ids=set(names), send_next=bool(getattr(args, "now", False)),
