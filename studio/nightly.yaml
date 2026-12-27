@@ -1303,13 +1303,24 @@ targets:
     # 2026-12-21: memory, count and pause no longer tell the answer at the end (Dylan's rule for puzzles); shorter by it.
     per_night: 0             # 2026-12-24: its last slot to `missed` (posts_per_day unchanged)
     join: 30
+  - campaign: pixel_tests   # studio/oddscene_video.py (2026-12-27, Dylan: "keep odd one out and the other different tests a little more varied"):
+    style: oddscene         # Odd One Out in a place of its own each time: cats, washers, neighbors, sushi. Live once Dylan has said yes to the samples
+    experiment: true        # (this change is merged only then).
+    per_night: 1
+    join: 16
+  - campaign: pixel_tests   # studio/playtest_video.py (2026-12-27, likewise): who gets the drums? (a tangle of cables), one thing changes every blackout
+    style: playtest
+    experiment: true
+    per_night: 1
+    join: 16
   - campaign: pixel_tests   # 2026-12-15: one in the grid breaks the beat's rule (studio/oddone_video.py), after screenshots Dylan sent
     style: oddone           # (@looppuzzle, @mglitchlab). The answer is never shown and the video loops without a seam (his call); no
-    dice: {kind: {clocks: 2, arrows: 2, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 1, choir: 2}, level: {one: 2, three: 1}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
+    retire: {kind: [clocks, arrows]}   # 2026-12-27: worn out. The first looks did 20-94K, the last five 2,544 / 2,322 / 211 / 187 / 241 while the page's other tests stayed at ~1,400. Back in a few weeks
+    dice: {kind: {clocks: 0, arrows: 0, spin: 2, moonwalk: 1, nod: 1, records: 2, bars: 1, choir: 2}, level: {one: 2, three: 1}}   # 2026-12-22: what turns wins (88,804 / 40,275 / 21,916 / 20,094 were clocks and arrows; bars never passed 2,735); four new ones, two with the duo
     # 2026-12-24 `choir` (eighty singing monsters, one with its mouth shut / late / on the wrong part) at 0 until Dylan has seen the sample; then 2.
     # 2026-12-23 (Dylan: "everyone's saying 8bit tests off the beat is too easy"): level three = LEVEL 1, 2, 3 in one video. 0 until he
     # has seen the samples. To turn it on: `level: {one: 2, three: 1}` and `bars: 1` (bars then always come with the levels).
-    per_night: 4             # 2026-12-24: one slot to `follow`; its new kind `choir` is live (Dylan)
+    per_night: 2             # 2026-12-27: 4 -> 2, for `oddscene` and `playtest`. 2026-12-24: one slot to `follow`; its new kind `choir` is live (Dylan)
     # 2026-12-22 Muse builder: 2 -> 3. 8bit.tests' per-post views are readable now: oddone 2,282 median (n=11, none under 405) with
     # 88,282 / 40,274 / 20,066 / 14,793, the page's four biggest; tests8 1,287 on its last 10. posts_per_day 7 -> 8.
     join: 16

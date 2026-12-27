@@ -98,7 +98,7 @@ TAGGED = {'satisfy': dict(size=40, cy=1476), 'oddone': dict(size=34, cy=452, who
           # 2026-12-22: each in the place and the type its own credit already has, only bigger, and naming the band's page
           'illusion': dict(size=38), 'hue': dict(size=34), 'stare': dict(size=36), 'track': dict(size=34), 'duel': dict(size=34), 'tinycode': dict(size=30)}      # the pages with the audience
 HANDLE = '@close__quarters'
-CARDLESS = ('type', 'math', 'race', 'tests8')   # inline credit and a full page of type: no card, no knob
+CARDLESS = ('type', 'math', 'race', 'tests8', 'oddscene', 'playtest')   # inline credit and a full page of type: no card, no knob
 DEFAULT = dict(face='head', line=True, size=30, cy=1470)
 FACES = {'head': ('Montserrat-ExtraBold.ttf', 44, 'Figtree.ttf', 30), 'mono': ('DejaVuSansMono-Bold.ttf', 40, 'DejaVuSansMono-Bold.ttf', 28)}
 _FONTS = {}

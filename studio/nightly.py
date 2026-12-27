@@ -304,6 +304,7 @@ VISUAL['dominoes'] = 'dominoes_video.py'      # physics.bounce.lab (2026-12-21, 
 VISUAL['fits'] = 'fits_video.py'              # earth.data.live (2026-12-21, paused): what fits inside Africa, countries flown over the globe at true size
 VISUAL['timing'] = 'timing_video.py'          # 8bit.tests (2026-12-21, paused): keep the beat / who stops playing / pause on the snare
 VISUAL['missed'] = 'missed_video.py'          # 8bit.tests (2026-12-24, paused until Dylan has seen the sample): a shell game on the beat, and the sofa (duck, chicken, canoe) you did not see; the replay shows it
+VISUAL['oddscene'] = 'oddscene_video.py'; VISUAL['playtest'] = 'playtest_video.py'      # 8bit.tests (2026-12-27): Odd One Out in four places (cats, washers, neighbors, sushi), and two more tests (a tangle of cables, a room that changes in the dark); studio/pixscene/
 VISUAL['follow'] = 'follow_video.py'          # 8bit.tests (2026-12-24, paused until Dylan has seen the sample): twelve clay creatures, one has swallowed a disco ball; ray-marched (studio/shaders/chum.glsl)
 VISUAL['marblerace'] = 'marblerace_video.py'  # physics.bounce.lab (2026-12-21, paused target until Dylan has seen the sample): six marbles down a course whose spinners and bumpers run on the beat
 VISUAL['holo'] = 'holo_video.py'      # psychedelic.station (live 2026-12-20): an iridescent ornate figure, worlds dissolving behind it on the bars (studio/animkit/skills/sims/holo.html)
@@ -1001,6 +1002,7 @@ WHOLE |= {'burst'}; OWN_CREDIT |= {'burst'}; SUBJECT.update(burst='balls')      
 WHOLE |= {'medium'}; OWN_CREDIT |= {'medium'}; SUBJECT.update(medium='scene')      # 2026-12-23, planned in whole beats to the song's drop; the last frames run into the first
 WHOLE |= {'missed'}; OWN_CREDIT |= {'missed'}; OWN_SOUND |= {'missed'}; SUBJECT.update(missed='act')      # 2026-12-24, 8bit.tests: whole bars; its drums version makes its own sound
 VISUAL['madeof'] = 'madeof_video.py'; WHOLE |= {'madeof'}; OWN_CREDIT |= {'madeof'}; SUBJECT.update(madeof='work')      # 2026-12-24, zoom.into.art (paused until Dylan has seen the sample): a famous picture poured into jars by colour, whole again on the drop
+WHOLE |= {'oddscene', 'playtest'}; OWN_CREDIT |= {'oddscene', 'playtest'}; SUBJECT.update(oddscene='scene', playtest='test')      # 2026-12-27, 8bit.tests: whole bars, everything lands on the beat grid
 WHOLE |= {'follow'}; OWN_CREDIT |= {'follow'}; OWN_SOUND |= {'follow'}; SUBJECT.update(follow='thing')      # 2026-12-24, 8bit.tests: whole bars; the gulp and the burps are in its mix
 OWN_CREDIT |= {'carts'}; OWN_SOUND |= {'carts'}; SUBJECT.update(carts='play')      # 2026-12-23: the game's own small sounds are in its mix
 OWN_CREDIT |= {'turn'}; SUBJECT.update(turn='script')      # 2026-12-23, studio/turn_video.py
@@ -1292,7 +1294,7 @@ def run_target(t):
         if style in NEEDS_PROJECT and not os.path.exists(os.path.join(sd, 'project_hits.json')): continue
         if style == 'sides' and not sides_ok(sd): print('   skip %s for sides: no stretch where the drums and the bass both play for a whole game' % slug); continue
         if style == 'crowd' and slug in NO_CROWD: continue
-        if style == 'missed' and slug in LOOSE_GRID: continue
+        if style in ('missed', 'oddscene', 'playtest') and slug in LOOSE_GRID: continue
         if style == 'follow' and slug in NO_FOLLOW: continue
         if style == 'surround' and slug in NO_SURROUND: continue
         if style == 'accel' and slug in NO_ACCEL: continue

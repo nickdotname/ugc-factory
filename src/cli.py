@@ -191,7 +191,7 @@ from src.selector import (
     tuple_hash,
 )
 from src import lookalike
-from src.variety import REST_DAYS, Look, Style, cast_of, clash, read_subjects, since as variety_since, spread
+from src.variety import REST_DAYS, Look, Style, alternate, cast_of, clash, read_subjects, since as variety_since, spread
 from src.vcs import GitVcs, NullVcs, Vcs, VcsError
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -1785,6 +1785,9 @@ def _topup_fanout(
         moved = _space_booked(config, account, publisher, channel, load_history(history_path), clock.now(), alog)
         if moved:
             vcs.commit(moved, f"copies a week apart {account.name}")
+        swapped = _alternate_booked(config, account, publisher, channel, load_history(history_path), clock.now(), alog)
+        if swapped:
+            vcs.commit(swapped, f"no test twice in a row {account.name}")
         state = publisher.queue_state(channel)
         # An account we post to directly has no ten-post limit: that is Buffer's free plan, and what is held is our own
         # outbox. Its cap is the campaign's posting.max_buffer_queue, which until 2026-12-21 this never read (#489 raised
@@ -2372,8 +2375,9 @@ def _match_slots(
     # Of the clips clear for a slot, the one least like the posts on either side of it (2026-12-23, src/variety.py clash:
     # same scene or cast, then colour, then style); the first in line when nothing tells them apart. It only chooses the
     # order: a slot is filled whenever it was filled before.
-    looks = _clip_looks(config)
+    looks = _in_families(config, _clip_looks(config))
     caps = _hand_caps(config)
+    weigh = 2 if config.selection.never_in_a_row is None else 5      # more than the colour's 4
     shown = _shown_looks(history, account, looks, now - timedelta(days=REST_DAYS + 1), outbox_dir or REPO_ROOT / OUTBOX_DIR)
 
     def seen_again(item: QueueItem, slot: datetime) -> tuple[int, int]:
@@ -2381,7 +2385,7 @@ def _match_slots(
         near = [x for x in shown if abs(x[0] - slot) <= timedelta(hours=36)]
         before = max((x for x in near if x[0] <= slot), key=lambda x: x[0], default=None)
         after = min((x for x in near if x[0] > slot), key=lambda x: x[0], default=None)
-        beside = sum(clash(look, x[1]) for x in (before, after) if x is not None)
+        beside = sum(clash(look, x[1], weigh) for x in (before, after) if x is not None)
         # the company most of the waiting clips share goes first when it can, or it is all that is left at the day's end
         same = sum(1 for i in waiting if look.cast and looks.get((i.creative, hook_of(i)), Look()).cast == look.cast)
         return beside, 0 if 2 * same > len(waiting) else 1
@@ -2506,6 +2510,59 @@ def _space_booked(
             kept.append((new, look))
             log.info("copy_moved", post_id=pid, subject=look[0], was=when.isoformat(), now_at=new.isoformat())
         touched.append(publisher.outbox.save(post))
+    return touched
+
+
+def _in_families(config: CampaignConfig, looks: dict[tuple[str, str], Look]) -> dict[tuple[str, str], Look]:
+    """The looks with every style named by the family it reads as (selection.never_in_a_row); unchanged where that is off."""
+    family = config.selection.never_in_a_row
+    return {k: replace(v, style=family.get(v.style, v.style)) for k, v in looks.items()} if family else looks
+
+
+def _alternate_booked(
+    config: CampaignConfig, account: AccountConfig, publisher: Publisher, channel: str, history: History,
+    now: datetime, log: StructuredLogger,
+) -> list[Path]:
+    """Let the posts booked for one day trade times until no style runs twice in a row (selection.never_in_a_row, off
+    unless set). Every time stays taken, so the page stays full; posts made by hand, timed by hand or about to go out keep
+    theirs, and no trade brings two lookalikes within a week. Returns the outbox files it wrote."""
+    if config.selection.never_in_a_row is None or not isinstance(publisher, InstagramPublisher):
+        return []
+    looks, prints, apart = _in_families(config, _clip_looks(config)), _clip_prints(config), _copies_apart(config)
+    marks = _shown_prints(history, account.name, prints, now - _COPY_SPACING, publisher.outbox.directory)
+    print_of = {pid: mark for _, mark, pid in marks}
+    booked: list[tuple[datetime, str, str, bool]] = []                             # when, post id, style, may move
+    for entry in history.entries:
+        pid = entry.post_ids.get(account.name)
+        post = publisher.outbox.load(pid) if pid else None
+        if not pid or post is None or post.get("status") != "queued":
+            continue
+        when = datetime.fromisoformat(str(post["scheduled_for"])).astimezone(config.zone)
+        hook = (entry.variants.get(account.name) or {}).get("hook") or entry.hook
+        look = looks.get((entry.creative, hook), Look())
+        booked.append((when, pid, look.style, bool(look.style) and not entry.lineup_id and when >= now + _MOVE_LEAD))
+    known = {t for t, *_ in booked}
+    booked += [(t.astimezone(config.zone), "", "", False) for t in publisher.scheduled_slots(channel) if t not in known]      # made by hand
+    touched: list[Path] = []
+    days: dict[date, list[tuple[datetime, str, str, bool]]] = {}
+    for row in sorted(booked, key=lambda x: x[0]):
+        days.setdefault(row[0].date(), []).append(row)
+    for day, rows in days.items():
+        mine = {pid for _, pid, _, _ in rows}
+        elsewhere = [(t, mark) for t, mark, pid in marks if pid not in mine]
+
+        def may(k: int, slot: int, rows: list[tuple[datetime, str, str, bool]] = rows,
+                elsewhere: list[tuple[datetime, tuple[str, str]]] = elsewhere) -> bool:
+            return rows[k][3] and rows[slot][3] and not _too_close(apart, rows[slot][0], print_of.get(rows[k][1]), elsewhere)
+
+        order = alternate([style for _, _, style, _ in rows], may)
+        for slot, k in enumerate(order):
+            post = publisher.outbox.load(rows[k][1]) if slot != k else None
+            if post is not None:
+                post["scheduled_for"] = rows[slot][0].isoformat()
+                touched.append(publisher.outbox.save(post))
+        if any(slot != k for slot, k in enumerate(order)):
+            log.info("booked_day_reordered", day=day.isoformat(), styles=[rows[k][2] for k in order])
     return touched
 
 
