@@ -52,7 +52,7 @@ as trials **on accounts that have trial reels** (accounts.yaml `trial_lane: true
 since 2026-12-15; Instagram hands the feature out page by page and the operator says which). Everywhere else a marked
 video is a normal reel. Trial reels report views like any other, so the learner still sees them. When an option has earned its
 place, take it off the `trial` list. Instagram offers trial reels account by account and the API does not say to whom:
-a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item); the two band accounts post
+a lane trial it refuses is posted as a normal reel (`trial_refused` on the outbox item, `trial_optional` asks for it; a post sent by hand with post_file.yml asks for it since 2026-12-27: one fish video for eye.trick.lab failed at its slot without it); the two band accounts post
 trials only and never fall back.
 
 **Through Buffer (@the.loose.change, 2026-12-23).** While the daily show runs, only the show is on that page's grid: every
