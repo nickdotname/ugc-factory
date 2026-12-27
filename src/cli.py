@@ -2576,7 +2576,8 @@ def _alternate_booked(
     theirs, and no trade brings two lookalikes within a week. Returns the outbox files it wrote."""
     if config.selection.never_in_a_row is None or not isinstance(publisher, InstagramPublisher):
         return []
-    looks, prints, apart = _in_families(config, _clip_looks(config)), _clip_prints(config), _copies_apart(config)
+    looks, prints = _in_families(config, _clip_looks(config)), _clip_prints(config)
+    wait = _copy_wait(config, history, account.name, prints, now, publisher.outbox.directory, log)
     marks = _shown_prints(history, account.name, prints, now - _COPY_SPACING, publisher.outbox.directory)
     print_of = {pid: mark for _, mark, pid in marks}
     booked: list[tuple[datetime, str, str, bool]] = []                             # when, post id, style, may move
@@ -2601,7 +2602,7 @@ def _alternate_booked(
 
         def may(k: int, slot: int, rows: list[tuple[datetime, str, str, bool]] = rows,
                 elsewhere: list[tuple[datetime, tuple[str, str]]] = elsewhere) -> bool:
-            return rows[k][3] and rows[slot][3] and not _too_close(apart, rows[slot][0], print_of.get(rows[k][1]), elsewhere)
+            return rows[k][3] and rows[slot][3] and not _too_close(wait, rows[slot][0], print_of.get(rows[k][1]), elsewhere)
 
         order = alternate([style for _, _, style, _ in rows], may)
         for slot, k in enumerate(order):

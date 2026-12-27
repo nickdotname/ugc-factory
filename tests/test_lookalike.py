@@ -283,3 +283,14 @@ def test_posts_booked_for_one_day_trade_times_until_no_test_runs_twice(tmp_path,
     assert len(cli._alternate_booked(config, *args)) == 2                                               # two posts trade, the third stays
     got = times(); assert sorted(got.values()) == sorted(before.values())                              # every time is still taken
     assert sorted(got, key=lambda k: got[k])[1] == "igo-3" and cli._alternate_booked(config, *args) == []
+
+
+def test_a_trade_never_brings_two_copies_within_a_week(tmp_path, monkeypatch) -> None:
+    config = _with_prints(tmp_path, monkeypatch, {"l1.mp4": _film(1), "l2.mp4": _film(3), "seven.mp4": _film(6), "seven-old.mp4": _film(6, 9)}, per_day=4)
+    looks = {("talk", "l1.mp4"): cli.Look(style="odd"), ("talk", "l2.mp4"): cli.Look(style="scene"), ("talk", "seven.mp4"): cli.Look(style="kick")}
+    monkeypatch.setattr(cli, "_clip_looks", lambda c: dict(looks))
+    config = config.model_copy(update={"selection": config.selection.model_copy(update={"never_in_a_row": {"scene": "odd"}})})
+    out = tmp_path / "outbox"; day = NOW + 2 * DAY; last = day + timedelta(hours=2)
+    rows = [_booked(out, "talk", "seven-old.mp4", "igo-0", "published", last - cli._COPY_SPACING),         # a week before the 7's own time, no more
+            _hold(out, "igo-1", "l1.mp4", day), _hold(out, "igo-2", "l2.mp4", day + timedelta(hours=1)), _hold(out, "igo-3", "seven.mp4", last)]
+    assert cli._alternate_booked(config, SimpleNamespace(name="ascii_ig"), _publisher(out), "ch", History(entries=rows), NOW, _log()[0]) == []
