@@ -40,7 +40,7 @@ targets:
   - campaign: retro_arcade     # studio/boss_video.py (2026-12-21): a PS2-era boss fight against an alarm clock, a printer, a vending machine, a cart
     style: boss                # with one bad wheel, a microwave at 2 AM; every beat is a hit, two phases. Paused until Dylan has seen the sample;
     require: [view]            # 2026-12-22: the one clip made before the black shots were fixed has no such knob
-    per_night: 1
+    per_night: 0
     join: 24
   - campaign: nyc_daily        # studio/nyclight_video.py: tonight's sunset in New York (computed, dated) over the city going from sunset to morning
     style: nyclight
@@ -51,7 +51,7 @@ targets:
   - campaign: retro_arcade     # studio/jump_video.py (2026-12-23): an original game, one button, every jump 10x higher, until it goes through the sky of the level
     style: jump                # live 2026-12-23 (Dylan saw the sample: "looking good"); one of arcade3d's two slots
     experiment: true
-    per_night: 1
+    per_night: 2
     join: 26
   - campaign: retro_arcade     # studio/claw_video.py (2026-12-22): a claw machine full of plush Dylans and Nicks, three coins: will it hold on?
     style: claw                # Paused until Dylan has seen the sample; then it takes familiar's slot.
@@ -100,7 +100,7 @@ targets:
   # ("...agree?", "pick one"), which the quota's never-posted-first rule would post next. One look per slot, 3 a day.
   - campaign: lowpoly_stories     # @what.if.town (2026-12-20 Dylan on the first one-take sample: "that sample should be for what if
     style: onetake                # town"): Red and Blue performing the song through 5-6 worlds in one camera move, in the page's own blox look
-    per_night: 1
+    per_night: 0                  # 2026-12-27 Muse builder: 4 of 4 at 61-221 (page median 412; blox's last three 1,511-1,941): its slot to blox. Was 1
     trial_share: 0.5
   - campaign: cq_band       # close__quarters: retro desktop lyric videos
     style: band
@@ -226,7 +226,7 @@ targets:
     trial: true
   - campaign: cq_producer
     style: sides
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: 1 of 5 past 170 (84-435); its slot to the breakdown. Was 1
     join: 20
     trial: true
   - campaign: petri_dish
@@ -312,9 +312,9 @@ targets:
     trial: true
   - campaign: cq_producer   # dylancantor23, 2026-12-16 (review of the trial reels): the breakdown here too. The page's producer
     style: breakdown          # clips that start on the drums do 63 views against 20 for the voice first, so drums lead.
-    per_night: 1
+    per_night: 2              # 2026-12-27 Muse builder: 1 -> 2, sides' slot. Off the garage set 1,211 / 1,359 / 1,559; in the garage 130 / 184 / 459, so garage rests
     join: 20
-    retire: {look: [sprouts]}
+    retire: {look: [sprouts, garage]}
     experiment: true          # 2026-12-16: the breakdown's new takes and rooms, as on cq_band; the mix keeps today's video until switched:
     mix: {order: {drums-bass-vocals: 1}}   # 2026-12-16: the new takes and rooms live (Dylan saw the room and build samples: "These are good")
   # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
@@ -348,7 +348,7 @@ targets:
     style: tripintro           # chrysanthemum breakthrough, a neon dome with jester entities). Live 2026-12-18 (Dylan: "amazing and ready to be posted").
     experiment: true
     trial: {reader: [eleven]}  # 2026-12-22 Dylan: the ElevenLabs runner-up voice goes out as trial reels first (studio/cast.py)
-    per_night: 1   # 2026-12-23 Dylan ("they kind of all just feel the same"): 8 of the page's 10 posts a day had the two dolls; now 5, one after every other video (harmo and holo 2 each, mind as stick figures). 4 from 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
+    per_night: 2   # 2026-12-23 Dylan ("they kind of all just feel the same"): 8 of the page's 10 posts a day had the two dolls; now 5, one after every other video (harmo and holo 2 each, mind as stick figures). 4 from 2026-12-19 Dylan: "the tripping at grandma's funeral was psychedelic's best post ... these psychedelic stories should become our main content format": 4 of the page's 5 a day (harmo keeps 1), every one a plotted, voiced story. 3 from 2026-12-18
     retire: {voice: ['off']}   # the story is the format: no silent trips
     dice: {acts: {one: 1, four: 0}}   # four (2026-12-21): four takes, the impossible thing on frame one. 0 until Dylan has seen the sample
     join: 24                   # 2026-12-19: a plotted trip (talk on, 3 in 4) runs 22.5 s, up to 24 when the last line needs it (moment_video.PLOT_MAX_DUR): sober, onset, escalation, peak, comedown (Muse Story Formats); 13 before
@@ -397,13 +397,13 @@ targets:
   - campaign: psy_station     # studio/holo_video.py (2026-12-20): an iridescent ornate figure (sage, caduceus, the duo as statues),
     # thin-film + contour-line surface, worlds dissolving behind it on the bars, colours stepping on the
     style: holo               # beat. 15-30 s of whole bars. Live 2026-12-20.
-    per_night: 2              # 2026-12-23: 1 -> 2, a statue and seven worlds, not the living room (see tripintro)
+    per_night: 0              # 2026-12-23: 1 -> 2, a statue and seven worlds, not the living room (see tripintro)
     weekly: 14                # set by hand, above its three figures; the first world and the grade take turns too (nightly.py ALSO)
     join: 30
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
     style: track
     experiment: true
-    per_night: 3   # 2026-12-24 experiments: winning 8.53x (1,724 vs 202, n=9, 2 new; 9 of 9 past 800): +1, posts_per_day 10 -> 11. 2 from 2026-12-22: one slot to under. Was 4   : 2026-12-21 experiments: winning 8.78x (1,764 vs 201, n=5; all six posts 12-18..12-20 1,644-3,414): +1, posts_per_day 8 -> 9. 3 from 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
+    per_night: 4   # 2026-12-27: 5 -> 4, one to drops (2,544). Muse builder the same day: 3 -> 5, the slots of under and fits (20 of its 21 read posts past 1,500; under/fits/people/drain 6 of 6 at 141-185). 2026-12-24 experiments: winning 8.53x (1,724 vs 202, n=9, 2 new; 9 of 9 past 800): +1, posts_per_day 10 -> 11. 2 from 2026-12-22: one slot to under. Was 4   : 2026-12-21 experiments: winning 8.78x (1,764 vs 201, n=5; all six posts 12-18..12-20 1,644-3,414): +1, posts_per_day 8 -> 9. 3 from 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
     join: 20
   - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
     style: morph
@@ -441,19 +441,19 @@ targets:
   - campaign: physics_sims     # studio/dominoes_video.py: 2,000 dominoes, a loop let go on every hit, 0 on a bar line. Paused until Dylan has seen
     style: dominoes            # the sample; when live, tubes' slot; posts_per_day stays as it is.
     experiment: true
-    per_night: 1
+    per_night: 0
     join: 24
   - campaign: earth_data     # studio/under_video.py (2026-12-22): every earthquake under a place, at its true depth, scanned down to the sinking plate
     style: under             # Paused until Dylan has seen the samples; then one of track's four slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (151, 141: no post reached the bigger test); its slot back to track. Was 1
     join: 22
   - campaign: earth_data     # studio/drops_video.py (2026-12-22): three raindrops land 200 m apart on one summit; each is followed to where it ends
     style: drops             # Paused until Dylan has seen the samples; then drain's slot or one of track's (style_quota in config.yaml), 9 a day stays.
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
     experiment: true
-    per_night: 1
+    per_night: 2
     join: 20
   - campaign: earth_data     # studio/rise_video.py (2026-12-24): drain the other way round, the sea up to the most it could be
     style: rise              # Both paused until Dylan has seen the samples; then track's or duel's slots, posts a day stay as they are.
@@ -477,19 +477,19 @@ targets:
     style: people            # Paused until Dylan has seen the samples; then one of duel's slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (164, n=1, beside under/fits/drain at 141-185); its slot back to duel. Was 1
     join: 22
   - campaign: earth_data     # studio/drain_video.py (2026-12-22): the oceans drained in 3D
     style: drain
     # live 2026-12-22: one of `duel`'s four slots (Dylan asked for the song's name as the title, then "we can merge these all")
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (159, n=1); its slot back to duel. Was 1
     join: 30
   - campaign: earth_data     # studio/fits_video.py: what fits inside Africa / Australia / Brazil / the lower 48, at true size, one camera, no cut.
     # Paused until Dylan has seen the sample; when live, the globe scene's slot; stays 9.
     style: fits
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (155, 185); its slot to track. Was 1
     join: 30
   - campaign: pixel_tests     # studio/missed_video.py (2026-12-24, after a reel Dylan sent): a shell game on the beat, and what you did not see
     style: missed              # meanwhile. Paused until Dylan has seen the sample; when live it takes a tests8 slot (config.yaml's
@@ -650,12 +650,12 @@ targets:
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     style: duel
     experiment: true
-    per_night: 3   # 2026-12-23 experiments: winning 6.57x (1,328 median vs 202, n=9; 7 of 9 passed 800): back to 3, posts_per_day 9 -> 10. 2 from 2026-12-22: one slot to people. Was 3   : 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
+    per_night: 5   # 2026-12-27 Muse builder: 3 -> 5, the slots of people and drain. 2026-12-23 experiments: winning 6.57x (1,328 median vs 202, n=9; 7 of 9 passed 800): back to 3, posts_per_day 9 -> 10. 2 from 2026-12-22: one slot to people. Was 3   : 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
     join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     style: brick
     experiment: true
-    per_night: 3   # 2026-12-25 Muse builder: arcade3d's slot (brick 118-147 on all 8 since 12-20, the page's steadiest). 2 from 2026-12-24 experiments: winning 1.45x (136 vs 94, n=7): +1, posts_per_day 7 -> 8. Was 1
+    per_night: 1   # 2026-12-25 Muse builder: arcade3d's slot (brick 118-147 on all 8 since 12-20, the page's steadiest). 2 from 2026-12-24 experiments: winning 1.45x (136 vs 94, n=7): +1, posts_per_day 7 -> 8. Was 1
     join: 20
   - campaign: retro_arcade     # studio/listen_video.py: the song on every retro device (PS2 sets in Blender, the audio processed per device)
     style: listen              # live 2026-12-16 (Dylan: "That one's great! Let's make sure we vary them too"); was paused for the sample
@@ -668,7 +668,7 @@ targets:
     # (record store, bedroom, diner, stoop, court, park, rooftop), the duo as PS2 people, a stunt on every downbeat.
     style: arcadetake          # Paused until Dylan has seen the sample.
     # live 2026-12-20 (Dylan: "all these new formats are great let's get them going")
-    per_night: 1
+    per_night: 0
     join: 25
     mix: {grade: {sa: 1}}      # the page's one PS2 grade (Dylan 2026-12-17, as listen); night, golden and snow take turns since 2026-12-23 ("vary more": the page was all purple and brown)
   - campaign: cq_producer   # dylancantor23: the same music-video clips (band footage is allowed here), as trial reels
@@ -704,11 +704,11 @@ targets:
     join: 20
   - campaign: nostalgia     # studio/onenight_video.py (2026-12-21): PICK WHERE YOU WAKE UP. Four places in a grid on frame 0, a stake, a count from
     style: onenight         # three, then each place: two comforts and one quiet wrong detail. Paused until Dylan has seen the sample; then it
-    per_night: 1
+    per_night: 0
     join: 46
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-18 (Dylan: "go for it"): Muse's formats in the PS2-look suburb: "POV: you wake up from a nap" (loops) and the POV day arc with camcorder stamps (studio/nostalgia_video.py)
     style: memory
-    per_night: 2               # 2026-12-23 experiments: winning 3.76x (143 median vs 38, n=5): +1, posts_per_day 4 -> 5. 2 from 2026-12-22: 1 -> 2, the page's best (142 median)
+    per_night: 1               # 2026-12-23 experiments: winning 3.76x (143 median vs 38, n=5): +1, posts_per_day 4 -> 5. 2 from 2026-12-22: 1 -> 2, the page's best (142 median)
     join: 20
   - campaign: nostalgia        # studio/memorytake_video.py (2026-12-20): a childhood day in one camera move through the page's PS2-sims suburb
     # (bedroom, hall, kitchen, TV, backyard, the street at dusk, the mall), a stunt on every downbeat, the kid dancing,
@@ -773,7 +773,7 @@ targets:
     join: 20                   # 30 until 2026-11-27: <=10 s completed 0.35, 20-35 s 0.13
   - campaign: glitch_archive  # 2026-12-21: TOUCH (studio/touch_video.py). Dylan saw the samples ("These are great"): live.
     style: touch               # one of his first-person clips a video, each shown once: with none left the renderer exits 3
-    per_night: 1               # (no video) and the page posts its other glitches
+    per_night: 0               # (no video) and the page posts its other glitches
     join: 24
   - campaign: glitch_archive   # studio/unmosh_video.py: wreckage that repairs itself on the drop, our goals and NASA launches
     style: unmosh
@@ -816,7 +816,7 @@ targets:
     # and strings retired the same day (never over 233); two of their three slots come here: rings 4, circle 1.
     # 2026-12-21 review: circle 187 median (n=13, 2 over 600) leaves too; its slot goes back to the pour (fluid, below).
     mix: {scene: {rings: 1}}
-    per_night: 1   # 2026-12-21: 5 -> 4 (rings only). 3 -> 5 the same morning (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
+    per_night: 2   # 2026-12-21: 5 -> 4 (rings only). 3 -> 5 the same morning (marble/smoke/strings slots). 2026-12-19 Dylan: every page posts its best. two slots to stopit. Was 5.   ; 2026-12-18 Muse audit: the ball that lands on every drum hit is the account (6,940 / 4,246 / 2,438); was 3
     join: 30
   - campaign: physics_sims  # wind-tunnel fluid sims (studio/fluid_video.py): the song title, a guitar or a wing in real Navier-Stokes flow
     style: fluid
@@ -1055,14 +1055,14 @@ targets:
     retire: {scene: [starry_night, great_wave, wheat_cypresses, scream, fuji_red, irises, water_lilies, water_pitcher, blue_marble, awa, ryogoku, cube, glass, launch, horizon, burn, donut, crossing, spill, dragon, rally, station, saturn, lighthouse, tunnel, record, starry, wave, earthrise, nighttrain, narcissus, snowdrop, violet, daffodil,
                      stormsea, waterfall, nightmarket, whale, escalator, snowglobe, campfire, merrygoround, planewindow, balloons, volcano, coaster, tornado, bowling, countdown]}   # the second line: terminal's own (2026-12-23), never here
     # 2026-12-08: Dylan saw the samples and said yes; the band pieces are on, capped as above.
-    per_night: 2               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
+    per_night: 3               # 1 until 2026-12-08: the new format gets two a day to learn from (campaigns/ascii_cinema/config.yaml)
     join: 16                   # 10-15 s pieces, like the reference (cover_video.py clamps to whole bars under 15.5 s)
   - campaign: ascii_cinema  # studio/stunt_video.py (2026-12-24): "they really did this", real stunts of 1920s films in moving ASCII, landing on the drop
     style: stunt            # Paused until Dylan has seen the sample. When it goes live: 1 a day in one of `cover`'s two slots (cover per_night 1),
     paused: false            # live 2026-12-24: Dylan saw the sample ("These are all great!")
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 0
     join: 26
   - campaign: petri_dish    # digital.petri.dish: a slime-mould simulation moving to the song (studio/alife_video.py)
     style: alife
@@ -1129,7 +1129,7 @@ targets:
     retire: {scene: [pendulum, chladni]}   # 2026-12-16: Dylan approved rake (and soapfilm); pendulum and chladni read too small on a phone, kept off until improved
     trial: true
     experiment: true
-    per_night: 2   # 2026-12-22 Muse builder: 1 -> 2, soapfilm's slot (sandart 1,607 / 3,319 / 2,251, n=3).
+    per_night: 1   # 2026-12-22 Muse builder: 1 -> 2, soapfilm's slot (sandart 1,607 / 3,319 / 2,251, n=3).
     join: 24
   - campaign: petri_dish    # a soap film's real thin-film colours, swirled on the beat, then it pops (studio/soapfilm_video.py)
     style: soapfilm
@@ -1156,7 +1156,7 @@ targets:
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     trial: true
     experiment: true
-    per_night: 1
+    per_night: 2
     join: 24
   - campaign: eye_tricks     # @eye.trick.lab: replaced 2026-11-26 by stare_lab (its own format, not rotation.illusions')
     style: illusion
@@ -1374,7 +1374,7 @@ targets:
     join: 16
   - campaign: pixel_tests   # 2026-12-20: PAUSE ON THE KICK (studio/kickgame_video.py), after a reel Dylan sent: the party only has sound
     style: kickgame         # on the song's real kicks; levels every bar / faster / traps; the win held on the last downbeat, loops.
-    per_night: 1            # Paused until Dylan has seen the samples.
+    per_night: 2            # Paused until Dylan has seen the samples.
     # live 2026-12-20 (Dylan: "the 8bit tests are good for posting")
     join: 16
   - campaign: notes_app     # moth.ate.my.notes: one thought on a gradient (studio/text_video.py); short, so nothing is joined
@@ -1464,7 +1464,7 @@ targets:
     # day one (SUBJECT story: none twice in a row while others are fresh); more are added to STORIES as they are written.
     trial_share: 0.5
     trial: {reader: [eleven]}  # 2026-12-22 Dylan: the ElevenLabs runner-up voice goes out as trial reels first (studio/cast.py)
-    per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
+    per_night: 3              # 2026-12-27 Muse builder: 2 -> 3, onetake's slot (its last three 1,511-1,941). ~25 min of software GL each at 0.75 scale
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-23 (Dylan, the fourth time: "still sub par compared to what actually goes viral"):
