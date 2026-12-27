@@ -58,7 +58,7 @@ WHAT.update(gags=['verse'], lyricmat=['verse', 'mat'], clones=['ask', 'palette']
 WHAT.update(bandworlds=['opens', 'walk'])      # 2026-12-23, studio/bandworlds_video.py
 WHAT.update(mazedash=['winner', 'palette'])   # 2026-12-22, studio/mazedash_video.py
 WHAT.update(poolbot=['room', 'winner'], sweeper=['room', 'winner'], windows=['room', 'winner'])   # 2026-12-27, the cleaning races
-WHAT.update(squeeze=['who', 'thing'], ring=['thing', 'palette'], restore=['work'])   # 2026-12-27
+WHAT.update(crush=['who', 'palette'], ring=['thing', 'palette'], restore=['work'])   # 2026-12-27
 WHAT.update(turn=['script'])   # 2026-12-23, studio/turn_video.py
 WHAT.update(medium=['scene'])   # 2026-12-23, studio/medium_video.py
 WHAT.update(doubling=['question', 'take', 'look'])   # 2026-12-22, studio/doubling_video.py

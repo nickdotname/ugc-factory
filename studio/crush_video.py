@@ -111,6 +111,7 @@ class Video(Base):
     def plan(self, r):
         self.bg, self.cols = PALS[K.pick('palette', sorted(PALS), r)]; self.bg = tuple(int(v * .62) for v in self.bg); self.LB, self.LR = lib('balls'), lib('relief'); self.land = min(self.B, key=lambda b: abs(b - (self.drop - self.t0) * FPS)); at = self.B.index(self.land); self.n = min(self.a['n'], self.land + int(self.AFTER * FPS) + TAIL)
         two = 2 if self.spb < .56 else 1; slow = [two * k for k in range(1, 99) if two * k < at]; b = [k for k in slow if k <= 28 or (k - 28) % (2 * two) == 0]; self.hits = [self.B[at - k] for k in b if self.B[at - k] > 34][::-1]
+        if len(self.hits) > 22: self.hits = self.hits[::-1][::2][::-1]              # a quick song would fill the ring long before its drop
         self.total = self.J.TOTAL; self.r = self.J.SIZE; best = None
         self.start()
         for g, self.split in [(g, sp) for sp in (2, 2.25, 2.5, 2.75, 3) for g in (1000, 1600, 2400)]:                     # how heavy the balls are: the one that fills the ring on the last blow before the drop
