@@ -10091,6 +10091,43 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s06_fluid_196996.mp4",
+   "song": "suspended",
+   "section": "s06",
+   "style": "fluid",
+   "seed": 196996,
+   "window": [
+    108.45,
+    114.6
+   ],
+   "plan": {
+    "hook": "how many bars of paint to fill a light bulb to the brim?",
+    "hook_mode": "hold",
+    "trial": true
+   },
+   "knobs": {
+    "scene": "pour",
+    "vessel": "bulb",
+    "paint": "neon",
+    "opener": "punch",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrN0rFKw0AYB/AkT5DrPUHuLg/Q5LKp0OSSVdqmWTqJKK5CivoALg4KivQNdJB2cBR8ACdBd7u4d3Cw4FC/JJd6YgWtLTZ8hO+D5O5+/E8zdU0pE+kof0xTRywUcRjH8BbIqgQiGwPB3VoFRihRlw2UxT2rWvQYOczxGarivMckYMTHxUgc6viYZH32pRPapIblIixMUy/vDUQo7CUaFHoTGeUuBpxKQ9khoTTzFzW7y+Wqi6guX3Ux3ihdBF/02uenpcsGVzhxwb6tpXB9ystVXE7gTVysebXyeETrhYte3ra71/TD1Vm0S/9jXso9ZDvb3aQhRzsdrr0M7Y2prmQJXYRzMnFxsReI0sX7B6N+k//AFS3uHmq5q/gLFrRymlycchdocELL+Opy10elFyOvNT5sSZfLB723wZl0Rfvjk9dxtFu42N3T8c0Dk4l7SacT5aGXrs15usyZXGT1Wckrvhfx1Ly87/MCV7oVLs6F/tM1t7zeAZdo7hI=",
+   "playing": {
+    "vocals": 0.47,
+    "drums": 0.73,
+    "bass": 0.45,
+    "other": 0.8
+   },
+   "lyrics_proven": false,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
