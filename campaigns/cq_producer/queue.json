@@ -205,9 +205,9 @@
         {
           "account": "dylancantor23_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-7b35822c-acf9-413d-b5c5-f8e593de16c7",
           "last_error": null,
           "scheduled_for": "2026-12-27T19:50:00-05:00"
         }
@@ -216,7 +216,7 @@
         "instagram": "Full Ride with the drums on their own, then the bass on its own. then the room\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
