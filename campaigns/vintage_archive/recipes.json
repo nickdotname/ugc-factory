@@ -2775,6 +2775,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_unhear_957009.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "unhear",
+   "seed": 957009,
+   "window": [
+    165.08,
+    182.04
+   ],
+   "plan": {
+    "line": "it's the cycle Tour de France",
+    "t0": 79.923,
+    "t1": 90.209
+   },
+   "knobs": {
+    "line": "80.2",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.72,
+    "bass": 0.6,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "offers": {
