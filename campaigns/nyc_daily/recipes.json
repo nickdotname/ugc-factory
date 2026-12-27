@@ -4213,6 +4213,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_05.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_nycdata_255340.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "nycdata",
+   "seed": 255340,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 55.745,
+    "t1": 75.779,
+    "what": "nye"
+   },
+   "knobs": {
+    "topic": "nye",
+    "palette": "ice",
+    "turn": "left",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqd1E9PGkEUAHCWT9B5g3dgZjgLy+7QG9ACS0+C1VZOgm2jwKFojWnFpNqb1YO0x/Yg3owne+vBRLw3sdYvUL9I38zOgjWtEpPNZnfn3/vNe7OhB1bo78uK4h3UHdjMy1l1NZhqIkBi6tLdAHJc9YnqUXEBOQo5QSbVKzZBRcQrQnUg2KSeSZKqyWOqiUyC35MkBVRwHjWnFU/jQGzS37nzpmBnzTOrOpAEotciKQHZIFqCYdBh5DjcxPOva1xXxSi0q8zqkeEX1hGs4fJN/Upc1pBs2Q1cLj5DNnDlXdYxLkg5UHW1K0xSjrOStnMjl1paBRaGvHvNRWEKgsjVVv8PNbYrnN7yRi6xzvcirC6IWjEsepJvSd5zVQfw+NYT3pP+xlop6R57GIwfG+Ql3wtc+SJrlLWLQr7krBTsCtVZwF0K8oWQvByua8Wu545DFu7ngiQNXJbzoQVTYTNq4p27z1nHhSn1Kno152CO9zScrrvfWqXjMvhBVmtyUEOXyexyWexHrChVu51/7vZryoURVkt8AV1qXSwD3mEmX4Tj7l0rPF3qxuWM9vkOl+27Zo2LsgobugqrX1knqO2Jt94pFpjnV0XioOuedUW/rDaTfsycdb1BC4tTu1qZiy6d912Y2bbYp1aMhvDcPVpCsnYlaKPIpp/ZVbUuqydYBQJXgr8eHShWHz0j+RbUHa4qH7lenWCOzKjIYvkca8+j89R3yYtd0Z8zroudzM8230xoV/vh1QatU+2ior/B99DFraSg00058NQxjOMWOc4LdKn5aUOSZOACb1R4OFvWut0yngsYnuukcaVnT+RpUBK0WDv3IujSGyg+deXZjspXldnFo6XLncyghYeO2enC6nr5qmtchCvXpnJBTrKFpjx1icqdwJ8Je7xoXPWEf661S1rRG6Hew3XjfGG+ikOXXfqROXfNfxWc5m8vsmxcic9+voyrefklM2g7fbm2fXj4/ejo1y7tUJKeWVvbVq73FP94UJFcuRK6JvEnydjTRTuv67DDRy4iQuNZ/gARG/P4",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "odds": {
@@ -4562,7 +4597,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "nycroute": null,
    "nycdata": null,
