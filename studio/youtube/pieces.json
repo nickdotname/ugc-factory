@@ -1,46 +1,70 @@
 [
  {
-  "name": "6a",
-  "text": "[ironic] Once people can CONTROL the sound of a room, the first thing they do... is get rid of it. The BBC hangs its first radio studios with layers of heavy curtain. Every word comes through clean, [flat, boxed in] but music sounds like it's being played in a closet."
+  "name": "8a",
+  "text": "[curious, tinkering] Now take that loop, where the echo keeps feeding itself, and make it shorter."
  },
  {
-  "name": "6b",
-  "text": "[scheming] So in 1926, two engineers in London, Henry Round and Arthur West, file a patent for a TRICK. You send the band to a speaker in an empty, echoey room, put a microphone in there, and mix it back in."
+  "name": "8b",
+  "text": "[idea forming] The echoes run together. And if reverb is just thousands of echoes... maybe you could BUILD a whole room this way."
  },
  {
-  "name": "6c",
-  "text": "[delighted] It's a volume knob... for a ROOM."
+  "name": "8c",
+  "text": "[brisk] In 1961, Manfred Schroeder tries it on a computer at Bell Labs, and the heart of it is ONE line. [slow, precise] What comes out now is whatever's going in, plus a quieter copy of what came out a moment ago."
  },
  {
-  "name": "6d",
-  "text": "[telling a great story] Twenty years later in Chicago, Bill Putnam tries it on a harmonica group, and his echoey room is the women's BATHROOM next to the studio. [can't believe it] The record goes to number one, and sells more than a million copies."
+  "name": "8d",
+  "text": "[wincing] The trouble is, it sounds AWFUL. When a copy comes back two hundred times a second, you stop hearing echoes and hear a NOTE, so everything rings like a metal pipe. [patient] And it takes about a THOUSAND echoes every second, before they blend into something smooth."
  },
  {
-  "name": "6e",
-  "text": "[thoughtful] But you still need a bathroom. [quiet, tempting] So what if... you didn't need a room at all?"
+  "name": "8e",
+  "text": "[determined] So Schroeder runs FOUR loops at once, each a different length so the echoes don't line up, and then adds two more stages that multiply them. [proud] That's a room made out of six delays, and by 1976 you could buy a digital room in a box... for twenty THOUSAND dollars."
  },
  {
-  "name": "7a",
-  "text": "[grinning, pulling up a chair] That's where the guy in the bar comes in. He's Les Paul, like the GUITAR, and the way he tells it, he wants a sound like someone shouting hello in the Alps, and hearing it come back again... and again. [excited, like the friend] And his friend Lloyd says, you mean like if you put a playback head BEHIND the record head? [quick, deadpan] They leave the bar right away."
+  "name": "8f",
+  "text": "[wistful] But that room is always made up. There was no knob for a REAL one, like Hagia Sophia, [leaning in] and that's why we need the balloon."
  },
  {
-  "name": "7b",
-  "text": "[clear, hands-on] On a tape machine, the tape slides past one part that records, and then past another that plays it back. It takes a moment to get from one to the other... [soft, sure] and that moment is an echo."
+  "name": "9a",
+  "text": "[breathless] A balloon pop is close to every pitch at once, and it's over almost instantly. [realizing] So everything AFTER that... is the building. It's a list of every echo that came back, when it arrived, and how loud it was."
  },
  {
-  "name": "7c",
-  "text": "[playful reminder] And remember, an echo is a RULER. If those parts are two inches apart, and the tape moves at fifteen inches per second, the echo takes about an eighth of a second. Put that in the equation, and you get a wall seventy five FEET away... [astonished] in two INCHES of tape."
+  "name": "9b",
+  "text": "[zooming in, fascinated] And if you zoom all the way into a recording of a voice, it's just a row of tiny clicks, forty eight THOUSAND of them every second."
  },
  {
-  "name": "7d",
-  "text": "[smooth] Slide the second part further along, and the wall moves away too. [building] Then feed the echo back IN, so it gets an echo of its own, [triumphant] and there are your Alps!"
+  "name": "9c",
+  "text": "[calm teacher] So take two clicks, one loud, and one half as loud, in a room that gives back three echoes. The first click gets its own copy of those echoes. The second gets a copy too, but half as loud, and one step later. Add up the columns, [warm] and that's how those clicks would sound in that room."
  },
  {
-  "name": "7e",
-  "text": "[cool, late-night radio] Sam Phillips uses this on Elvis, in a studio only about thirty feet long, so that quick slap on his voice is coming off a wall... that was never there."
+  "name": "9d",
+  "text": "[whispers, anticipation] Now do that... for EVERY click in a voice."
  },
  {
-  "name": "7f",
-  "text": "[laid-back, admiring] And in Jamaica in the 1970s, King Tubby plays the echo like an INSTRUMENT. He cuts instruments IN and OUT... and throws a single word into the distance."
+  "name": "9e",
+  "text": "[moved, almost disbelieving] That's a voice in Hagia Sophia... and nobody had to sing there. [bright] It's called convolution, and the concert in California ran forty eight of them at once. [laughing at the size of it] Done the slow way, that's almost two TRILLION multiplications a second."
+ },
+ {
+  "name": "10a",
+  "text": "[warm wonder] Which means fifteen singers can stand on a stage in California, and sing a note, and a building almost seven thousand miles away... will ANSWER them."
+ },
+ {
+  "name": "10b",
+  "text": "[hushed, close] So go back to the cave one more time. Your torch is out... you call into the dark... and something answers."
+ },
+ {
+  "name": "10c",
+  "text": "[gentle, smiling] There was never anybody inside the wall. It was the wall ITSELF, telling you how far away it was, how big the room was, and what it was made of. [tender] It just took us a very long time... to learn how to listen."
+ },
+ {
+  "name": "10d",
+  "text": "[friendly, like goodbye] So the next time you walk into a room, clap your hands once... and hear what it has to say."
+ },
+ {
+  "name": "x-hello",
+  "text": "[calling across a valley] Hello! ... [normal, into a microphone] Hello. ... [singing it, long] Hellooo!"
+ },
+ {
+  "name": "x-space",
+  "text": "[deep, dub reggae] Space! ... [echoing, stretched] Spaaace. ... [sharp] Space!"
  }
 ]
