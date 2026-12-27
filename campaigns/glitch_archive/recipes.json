@@ -3609,6 +3609,86 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "fixation",
+   "file": "fixation_s01_glitch_537040.mp4",
+   "song": "fixation",
+   "section": "s01",
+   "style": "glitch",
+   "seed": 537040,
+   "window": [
+    12.08,
+    41.81
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "source": "band",
+    "mode": "bed",
+    "accent": "blocks",
+    "tone": "xray",
+    "pace": "2",
+    "label": "none",
+    "main": "sort",
+    "opener": "none",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNo1VMtyG0UULT5B+gOPs2Eb6Q8yQ4WwA3c7sMWadgpWlO1u460f0worqmJpWlts2dNaApE0PStC4odaG8AJtqWsCCE29gckVHHuGFRTqu6Z27fPPefcq9pGd5Pw06x37Hs/hVirdqq3lT200XzCheYiMfu5biV6L2WLqUwMFmI1U1tab0sszA9cbPBojpnHSXPfRlyGc2F4z9nDzHwfiiWGmN5BqvczsSl1NrLH3p3mpm/EchwxFn6Y63ZavxNiqzal6afq2yC4FSIPLsW2UqkGt5g7n9oDY/spX2DhZ85fXrnTUXM/03vGZM4eT91vnEul28YMR+PLaXUmqMxUbn7vVQJsq/9vqwH9/ttWa7O3aV27Hdx8Kl/OVmduomgbBLP485dTPMUvIYLrH3l3NnFnXj8SqE6XMMAYsbQr4mXOH2S9J6x+NwUteFBgeKfGFrCOwrspeK7VWfkpUh0ffhLSkUbM7pveryycT+gTi+1BxhqxWi9PcREvMXBicNej2OQA4BGgWtDLIElnYPFebcQqMZ1+qvcyvS0SEHhDEVhtG7mlzMBCJt7gbNEg0vyoIFA0F9ojh09qW0aQ3I4MjjxOhDIgucBFhxbS8GXOFiIIhzLrH4hYJmSDtgk/DuohQzaVWhwEieG9kb/wxnr7TEEv66bjtxPobgYZ8Ngj+ur/iIXUMIw7v/Z/X2szKitK5UOc0krnnUEmIGhXCZXSpTsC8bqldZrpdqbWIyBUm0LvW1QH8wCt7mqswRKLUWmOivQOOZN/4amirgbPINaVFYEuYBPLHKhwUKwo1dJUxZYG1bB9NK+UtjA5Of/zWvEm16ntHWZinYm16fhigiRucg0twB6xdDTSuyp439rRFAXijfgqwFm1Hnag1+kIdcWrVrWUaDp4hsDvClQKzChKbXCzqyAWnmY3QaXxCuS2ZleyBhdfu+Ye6RUvRSgBcpd6iYirztDhFpwVOnenJZKBlRsxbwj4BzRCL/QyW9SkVwK9yIpCJtBL78SV2RqS+79yDb2esFqIXrsi+QakJuiFcMWpcycKWoNV6FWcX93waYcO3edOJCYDsaeBKqcBQkzChKSv2ctIvrahNboe/dI2ndJswA9fUcltIzbhKI1OAckwNsfGOLild+QQI7YSosL64rnGjILW8AYZGB7YEJCMbi+T8BVZZpYUtiIYWgYxOjNDuMuAZ7gRcpNthg6SuReEvJxytjMcEXgsgDNJixOBTiF4QAIdtzSsCCRkQghEbFiyNLUb6srtM0oiNwUeoJIA1kqo6+cTugL+hBsZd79bOBlKIaEd5goJO744UXgPAjFL0YHR/RSG8a9TOMpiLJvcnU2p01P6hFvgPfQUri7HqTM5xtFErEhoh23vqSrQX6voNdTo1EMfLwukRXy8mhWvpP4ugpdUG1NCAkCsMtCO/PapsH0Du5oh2dL0tdQ5YjB4FfqlQSMatyCS2uqBxSmxNoFtgGr8JzXR+K1HFe6FAfnxmu8d5g6SpVauM9NN2JdX48vr8WsaXPbnGFP95bsp6AVCBWnycjK8cbAiCnn57gpOgwGaXT3+5xp1ueeJf6XEN9PiwlMnrvl/AUsisxY=",
+   "playing": {
+    "vocals": 0.27,
+    "drums": 0.14,
+    "bass": 0.31,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "footage": [
+    "band:montage:112",
+    "band:montage:34"
+   ],
+   "segments": [
+    [
+     "band:montage:34",
+     0.0,
+     4.73
+    ],
+    [
+     "band:montage:112",
+     3.8,
+     7.77
+    ],
+    [
+     "band:montage:34",
+     0.7,
+     4.73
+    ],
+    [
+     "band:montage:34",
+     0.7,
+     4.67
+    ],
+    [
+     "band:montage:34",
+     0.7,
+     4.73
+    ],
+    [
+     "band:montage:34",
+     0.7,
+     4.7
+    ],
+    [
+     "band:montage:34",
+     0.7,
+     6.4
+    ]
+   ],
+   "clip": "hook_02.mp4"
   }
  ],
  "odds": {
@@ -3616,7 +3696,6 @@
    "source": {
     "space": 3.0,
     "rocket": 2.0,
-    "nyc": 2.0,
     "band": 1.0
    },
    "mode": {
@@ -3677,7 +3756,6 @@
    "source": [
     "space",
     "rocket",
-    "nyc",
     "band"
    ],
    "mode": [
@@ -3801,7 +3879,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": null,
    "glitch": null,
