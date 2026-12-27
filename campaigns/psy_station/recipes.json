@@ -11363,6 +11363,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s05_triptake_652258.mp4",
+   "song": "talk",
+   "section": "s05",
+   "style": "triptake",
+   "seed": 652258,
+   "window": [
+    102.3,
+    117.04
+   ],
+   "plan": {
+    "t0": 103.6464,
+    "t1": 123.3184,
+    "route": [
+     "bedroom",
+     "dinner",
+     "funeral",
+     "home",
+     "street"
+    ],
+    "stunts": [
+     "push",
+     "loop",
+     "roll",
+     "whip"
+    ]
+   },
+   "knobs": {
+    "open": "bedroom",
+    "pace": "five",
+    "duo": "santa",
+    "message": "Anyone in here? / the model says yes",
+    "wallpaper": "sky",
+    "endcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.85,
+    "bass": 0.77,
+    "other": 0.53
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
