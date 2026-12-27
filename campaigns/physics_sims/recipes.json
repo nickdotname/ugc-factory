@@ -10338,6 +10338,78 @@
    },
    "lyrics_proven": true,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_smash_626697.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "smash",
+   "seed": 626697,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "t0": 65.62,
+    "land": 11.83,
+    "floors": 18,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "lime",
+    "hits": "kick",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqtVFFu1DAQtZeFb4+zFNqvjB3Kt730AMmWPUDU9gCI7QHKCfii4hMoQvxxCiTE4ZgZ222y6a5UIBpZLx6PPc9vxlqBNsWUucPGKGWW8vmaMU3yJy4NaMUAkLENFqLMhOQ6bnmkEJ6svvJIgexy33+47EpeAZrSADhtUxqKMzm45IMY06mYd1Cmwm6BqwV2VW307uQHDgNqhLd45XlIy2rQdFYtwNhMjWYMAe/i2q2ayEw92bMvXgA8ahvf//7cn/h2K4p3nuHrFuVo5gXPr10tvPhQWsN3qvUo4eGvVjuITEzpzCsi4ztekgNYdMAj/TrCyZhX9A7PXWhc9CCuoxuXFs8QLV5f8chRnC6S5A7y5qchZSUyPLnMeFYvqxCrsLT1nmxhL+WhjfUCuTH5+DZyHUpe45uX+RNMVSqVtnhn04VL1Mf34kp6PT1LUVoHb7t113mq5KQX8VIm4xRutkXRJX89Sf5f9GKO9+jFdXjhOme5DmnSH934ohet/3BVVJ7otcSiFxnzUlk7asvS239jD+svI31R+isb8cLGdWvXeVGQ2sod/nQQPTEgvSxe9FmvV1WbbcKLL/zxedbrP/TX6H2h3YteaqIXwMzQC4UEWC8gXSRdk5ro16fSRDRZBV4grltlybV5+WbTdDxi3jzCQK95TCA9xFIcxuzTRe3AD+Ullyi8btUqvHLvZV5irrhccQnGmKLmYbUIq4qMXfGg37zoNsd9ooylDjOveRim/RYHyR9+kwzVH1w3i4g=",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_smash_512878.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "smash",
+   "seed": 512878,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "t0": 184.5,
+    "land": 13.87,
+    "floors": 35,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ice",
+    "hits": "kick",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNq9lM9uEzEQxu2qD7B2q8Ixnmn5c6vXRsCNJLsXbl3USOWY0HLnEh6hz0KPHOmNF+ObWTe7iVpAlWA1isb2jvf7eT7HuuGx1WhQOWNc0ocnko+XnCPnvA994igQ1eQDwnvKSHLHVCcXHHJ69pVkCRWZm8XN9wXPMqpkiROFfh+MqZmR7m+ghJ6v0ykkGeuxeeI64RPWbT32YfH28VxuzOVLOA8BJDK4ZswgyRc3uUscyVOilBerBjp9j0w9F+1wYSa9uW6m5CdGFVKP/3+4IGUDOHARQy1AkAjXvM0fb/Py1fEZiTyitoNIKv3SGPrVjbher1PccJWe3sflXfBFPLaK7KN3k7/ioj/5UIhITShmA1Fqu6zOZK4zv/8h7ZuxHjudd+TvuDangaqUmqtVk+Be9aF7eo3vig976Pu54HaNyP/Ch3qtChegcMXaZdL7RTxlfnsDE3IULry2WMovqtSrGlGahffPpYqUy7ona1fZO66hXzirHkRtqc3SeAQXPcjlR/1KFNEO3C/0KLVLlvsV1Wkvv1GxKB5ef8EFlKo0b7JGimXjkgiXcUef+2SHqzRI0H4rvp9RQFPZrTC2cJ1KbjdHUVm9Wb2xxdt6Yqy/zkUPk/MZoLgc5skFGicJN/lDe/uzzfg/DFpFpaqX0byTxFQGXweXFRk4UU/1Mc0A4mV+EG/15UKxI162G8KMc2NNz1UHYzbzCub2HEKw9kRQ2NgBq3vhbgijVATtXmZIl+gw1gdRmrcfkcvQh/lBCPuxPoyXHNIBIE191F2+WF2eTD9NoLHC4V11QlIVGW5b9j3ifwEuiK8g",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_32.mp4"
   }
  ],
  "odds": {
