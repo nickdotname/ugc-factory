@@ -5000,7 +5000,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "stare": null,
    "stillswim": null,
@@ -5010,7 +5010,7 @@
   },
   "subjects": {
    "stare": null,
-   "stillswim": 0,
+   "stillswim": 7,
    "afterglow": 4,
    "hue": 2,
    "measure": 7
