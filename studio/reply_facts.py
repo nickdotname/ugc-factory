@@ -89,7 +89,7 @@ def where(rec, comment):
 # ---------------------------------------------------------------- every other style
 
 # the knob that says which sort of video it is: reply_context.json may have a sentence of its own for "style:value"
-KIND = dict(illusion='kind', stare='kind', tests8='test', timing='test', race='topic', race2='topic', cs='topic', sides='game', artplay='play', fluid='scene',
+KIND = dict(oddscene='scene', playtest='test', illusion='kind', stare='kind', tests8='test', timing='test', race='topic', race2='topic', cs='topic', sides='game', artplay='play', fluid='scene',
             physics='scene', satisfy='scene', earth='scene', nyc='kind', hue='kind', math='topic')
 # the knob that names what is in the picture, where it is a word a person would use and gives no puzzle away. The other knobs are
 # our own words for looks ("scatter", "swirl", "three"), and the model took them for things in the video

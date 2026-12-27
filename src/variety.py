@@ -13,7 +13,7 @@ from collections import Counter
 from dataclasses import dataclass
 from datetime import date, timedelta
 from statistics import median
-from typing import Any, Iterable, Mapping, Sequence
+from typing import Any, Callable, Iterable, Mapping, Sequence
 
 #: Days a subject (studio/nightly.py SUBJECT) rests before a page shows it again, as far as its other subjects allow.
 #: It is also what limits a style: with 2 subjects it gets 2 posts in REST_DAYS, with 5 it gets 5.
@@ -240,15 +240,43 @@ class Look:
     cast: str = ""
 
 
-def clash(a: Look, b: Look) -> int:
+def clash(a: Look, b: Look, style: int = 2) -> int:
     """How much two posts next to each other look like the same video again: the same scene or the same cast weighs
-    most, then the colour, then the style."""
+    most, then the colour, then the style (``style``: more than the colour on a page that never runs one twice in a row)."""
     return (
         (8 if a.subject and a.subject == b.subject else 0)
         + (6 if a.cast and a.cast == b.cast else 0)
         + (4 if same_colour(a.colour, b.colour) else 0)
-        + (2 if a.style and a.style == b.style else 0)
+        + (style if a.style and a.style == b.style else 0)
     )
+
+
+def alternate(styles: Sequence[str], may: Callable[[int, int], bool]) -> list[int]:
+    """An order for a day's posts with no style twice in a row, or as near to it as swaps get: ``styles`` is what each slot
+    holds now ('' = something else, next to anything), and the answer says which of them goes in each slot. ``may(k, slot)``:
+    whether post k can go out at that slot. Posts trade places two at a time, the best trade first, so a day that is fine is
+    left alone and few posts move."""
+    order = list(range(len(styles)))
+
+    def runs(o: Sequence[int]) -> int:
+        return sum(1 for a, b in zip(o, o[1:]) if styles[a] and styles[a] == styles[b])
+
+    now = runs(order)
+    while now:
+        best: tuple[int, list[int]] | None = None
+        for i in range(len(order)):
+            for j in range(i + 1, len(order)):
+                if styles[order[i]] == styles[order[j]] or not (may(order[i], j) and may(order[j], i)):
+                    continue
+                new = order[:]
+                new[i], new[j] = new[j], new[i]
+                left = runs(new)
+                if left < now and (best is None or left < best[0]):
+                    best = left, new
+        if best is None:
+            return order
+        now, order = best
+    return order
 
 
 def returns(keys: Sequence[tuple[date, str]], days: int, last: int = 14) -> float | None:

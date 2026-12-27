@@ -227,3 +227,19 @@ def test_every_new_look_knob_is_one_its_renderer_offers() -> None:
 def test_nightly_keeps_a_print_of_every_video() -> None:
     src = (Path(cli.__file__).resolve().parents[1] / "studio" / "nightly.py").read_text(encoding="utf-8")
     assert "print=_look.print_of(out)" in src and "kn = last_one(style, menu, kn, rec)" in src and "kn = new_look(" in src
+
+
+def test_posts_booked_for_one_day_trade_times_until_no_test_runs_twice(tmp_path, monkeypatch) -> None:
+    config = _with_prints(tmp_path, monkeypatch, {"l1.mp4": _film(1), "l2.mp4": _film(3), "seven.mp4": _film(6)}, per_day=4)
+    looks = {("talk", "l1.mp4"): cli.Look(style="odd"), ("talk", "l2.mp4"): cli.Look(style="scene"), ("talk", "seven.mp4"): cli.Look(style="kick")}
+    monkeypatch.setattr(cli, "_clip_looks", lambda c: dict(looks))
+    out = tmp_path / "outbox"; day = NOW + 2 * DAY
+    rows = [_hold(out, "igo-1", "l1.mp4", day), _hold(out, "igo-2", "l2.mp4", day + timedelta(hours=1)), _hold(out, "igo-3", "seven.mp4", day + timedelta(hours=2))]
+    pub = _publisher(out); args = (SimpleNamespace(name="ascii_ig"), pub, "ch", History(entries=rows), NOW, _log()[0])
+    times = lambda: {i["id"]: datetime.fromisoformat(i["scheduled_for"]) for i in pub.outbox.items()}
+    before = times()
+    assert cli._alternate_booked(config, *args) == [] and times() == before                             # off unless the page asks for it
+    config = config.model_copy(update={"selection": config.selection.model_copy(update={"never_in_a_row": {"scene": "odd"}})})
+    assert len(cli._alternate_booked(config, *args)) == 2                                               # two posts trade, the third stays
+    got = times(); assert sorted(got.values()) == sorted(before.values())                              # every time is still taken
+    assert sorted(got, key=lambda k: got[k])[1] == "igo-3" and cli._alternate_booked(config, *args) == []
