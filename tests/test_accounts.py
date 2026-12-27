@@ -254,12 +254,13 @@ class TestShippedRegistry:
             account = cfg.by_name(name)
             assert account is not None and account.trial_reels is True, name
 
-    def test_clubs_reaches_only_its_own_six(self) -> None:
+    def test_clubs_reaches_only_its_own_accounts(self) -> None:
         """Clubs and Close Quarters stay separate: a page added to the registry is never a Clubs page by default."""
         from src.config import load_campaign
         cfg = load_accounts(REPO_ROOT / "accounts.yaml")
         reached = accounts_for(cfg, load_campaign(REPO_ROOT / "campaigns", "clubs").accounts)
-        assert len(reached) == 6 and {a.api_key_secret for a in reached} == {"BUFFER_API_KEY", "BUFFER_API_KEY_2"}
+        assert len(reached) == 5 and "nickdotname_ig" not in {a.name for a in reached}  # that is @the.loose.change
+        assert {a.api_key_secret for a in reached} == {"BUFFER_API_KEY", "BUFFER_API_KEY_2"}
 
     def test_every_shipped_campaign_channel_has_an_account(self) -> None:
         """The three clubs campaigns are the three nickdotname channels. If a

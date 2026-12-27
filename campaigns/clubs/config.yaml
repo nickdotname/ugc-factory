@@ -13,11 +13,11 @@ creatives:
   - name: default
   - name: tinder_projects
     assets_release: assets-clubs-tinder_projects
-# Only the six Buffer accounts this brand started with. It used to be a block list, which let every page added since
+# Only the Buffer accounts this brand started with, less nickdotname_ig: that one is @the.loose.change now. It used to be a block list, which let every page added since
 # through: un-pausing this brand would have posted these videos to the Close Quarters pages.
 accounts:
   mode: allow
-  names: [nickdotname_ig, nickdotname_tt, nickdotname_yt, knick_creates_ig, knick_creates_tt, knick_creates_yt]
+  names: [nickdotname_tt, nickdotname_yt, knick_creates_ig, knick_creates_tt, knick_creates_yt]
 
 posting:
   # 12/day = one post every two hours across the 24-hour window below.

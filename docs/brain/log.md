@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-27: Clubs can no longer reach nickdotname_ig either: that account is @the.loose.change now. Five Buffer accounts left.
 - 2026-12-27: Clubs' account filter is an allow list of its own six Buffer accounts now; the old block list named only four pages, so un-pausing Clubs would have posted to the rest.
 - 2026-12-27: **YouTube posts by itself**: `scripts/yt_mirror.py` (daily, `yt_mirror.yml`) sends each connected channel its page's best Instagram videos, 12:30 and 19:00, only ones at 2x the page's median. First channel @algorithmraces (its first two Shorts, by hand, passed 1,200 views each). YouTube refused the first ID check, so the other channels wait.
 - 2026-12-26 (Dylan, on the L train posted 12-24 and again 12-26: "We should schedule it for almost a week later or more"): **what looks like the same video comes back a week later at the earliest, on every page**. Nightly keeps a print of each video (eight tiny frames), booking compares prints, a booked copy moves to a week after its twin, and a subject that comes back wears another palette, arena or paint ([[learning]] Variety 6 and 7; `src/lookalike.py`, `NEW_LOOK`). Why the L went out twice: [[traps]].
