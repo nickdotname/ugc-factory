@@ -36,12 +36,22 @@
       "first_comment": "Talk is on EDUCATION, our album about college at NYU 🎧",
       "caption_knobs": {},
       "cover_at_ms": 11500,
-      "posts": [],
+      "posts": [
+        {
+          "account": "close_quarters_ig",
+          "network": "instagram",
+          "status": "claimed",
+          "attempts": 0,
+          "buffer_post_id": null,
+          "last_error": null,
+          "scheduled_for": "2026-12-28T12:50:00-05:00"
+        }
+      ],
       "captions": {
         "instagram": "you never get to hear a song this way: Talk, one instrument at a time\nTalk – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pending",
+      "status": "claimed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
