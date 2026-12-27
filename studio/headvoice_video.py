@@ -145,7 +145,7 @@ class Film:
                 if T >= x: fl[key] = lerp(fl.get(key, 0.), y, ease(ramp(T, x, x + n)))
         inner = float(s.R.env['inner'][min(int(T * 100), 8999)]) if 'inner' in s.R.env else 0.; lev = float(s.lev[min(int((t if any(x <= T < y for x, y in s.hold) else T) * 100), len(s.lev) - 1)]); real = o.get('real'); kk = lerp(k0, k1, ease(w)); dm = 0.
         if 'dim' in o: x, y = map(s.at, o['dim']); dm = ease(ramp(T, x, y))
-        if o.get('card'): dm = .55
+        if o.get('card'): dm = .55 if not s.d.get('card') else .12
         g = dict(PAINTED); extra = {}
         for x, name, n in s.gran:
             if x <= T < (s.at(s.d['back']) if name == 'away' else x + n) or name == 'gone' and T >= x: extra = GRAN[name]((T - x) / n, T); g.update({q: v for q, v in extra.items() if q in REST or q == 'wink'})
@@ -154,7 +154,12 @@ class Film:
         for w_ in P: P[w_]['brow'] = P[w_].get('brow', 0) + .22 * talk[w_]; P[w_]['dy'] = P[w_].get('dy', 0) - 5 * talk[w_]
         if real: k0 = k1 = 0.; w = 1.; fl = {}; kk = 0.
         return dict(t=t, cam=tuple(c), trip=k0, trip1=k1, wave=w, swell=0. if real else lev * (.35 + .65 * kk), soft=o.get('soft', 0) if o.get('focus') != 'gran' else max(o.get('soft', 0), 9 * dm), far=o.get('far', 0), focus=o.get('focus', 'pair'), red=P['red'], blue=P['blue'], pri=P['priest'],
-                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')) and not real, lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, bare=st, arms=bool(o.get('arms')), sky=bool(o.get('sky')), clear=bool(o.get('clear')), pews=bool(o.get('pews')))
+                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')) and not real, lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, bare=st, arms=bool(o.get('arms')), **s.box(T, o), sky=bool(o.get('sky')), clear=bool(o.get('clear')), pews=bool(o.get('pews')))
+
+    def box(s, T, o):
+        """The casket: how much the lid jumps at each knock, how far it opens, how far his hat is out."""
+        if not o.get('box'): return dict(box=False)
+        kn = max([math.exp(-(T - s.at(a)) * 11) * abs(math.cos((T - s.at(a)) * 26)) for a in s.d['knocks'] if T >= s.at(a)] + [0.]); c = T - s.at(s.d['creak']); return dict(box=True, knock=kn, lift=ease(ramp(c, 0, 1.1)), hatout=back(ramp(c, 1.0, 1.45)) if c > 1. else 0.)
 
     def surf(s, p, T, st):
         """Grandma goes past on an aeroplane: once across the chapel, once close to us; or she waits there for them (hover)."""
@@ -197,10 +202,11 @@ class Film:
             with p.at(540, 1500, 0, .88 + .12 * back(u)): title(p, c['text'], 0, 0, z, SAY[c['who']], WORDS, 25)
         if card and T >= card[0] + .25:
             q = back(ramp(T, card[0] + .25, card[0] + .55)); a, b, c = d.get('end', EP.END)
-            with p.at(540, 1290, -1.2, q):
+            cy = d.get('card', 0)
+            with p.at(540, 1290 + cy, -1.2, q):
                 box(p, -470, -150, 940, 268, CREAM, 34, 11); z = min(108, 820 / k.width(a, WORDS, 1)); p.text(a, 0, -44, z, WORDS, INK); p.poly([(-330, 72), (330, 72)], False).line(INK, 13)
                 if (T * 1.1) % 1 < .55: p.box(-322, -14, 9, 72).fill('#DE342C')
-            u = ease(ramp(T, card[0] + .7, card[0] + .95)); title(p, b, 540, 1492, 68, '#FFD84A', WORDS, 23, u); title(p, c, 540, 1568, 68, '#FFD84A', WORDS, 23, u)
+            u = ease(ramp(T, card[0] + .7, card[0] + .95)); title(p, b, 540, 1492 + cy, 68, '#FFD84A', WORDS, 23, u); title(p, c, 540, 1568 + cy, 68, '#FFD84A', WORDS, 23, u)
         title(p, '%s / close quarters' % s.song['title'].lower(), 540, 1650, 31, CREAM, SMALL, 9)
 
     def inner(s, p, c, T):
@@ -251,6 +257,10 @@ class Film:
             if d > .5: x = X(2.2); add(a - .1, (np.sin(2 * pi * (66 * x + 9 * x * x)) + .5 * np.sin(2 * pi * (99 * x + 14 * x * x))) * np.sin(pi * x / 2.2) ** 2, .07); add(a - .1, band(N(x), 900, 7000) * np.sin(pi * x / 2.2) ** 3, .022)
         for (a, _c, q), z in zip(s.shots, [x[0] for x in s.shots[1:]] + [s.dur]):                   # the engine and the wind, outside
             if q.get('sky'): x = X(z - a); e = np.interp(x, [0, .25, z - a - .06, z - a], [0, 1, 1, 0]); add(a, (np.sign(np.sin(2 * pi * np.cumsum(96 + 10 * np.sin(2 * pi * .35 * x)) / SR)) * .22 + band(N(x), 300, 2600) * .5) * e, .085)
+        for a in s.d.get('knocks', ()):                                                          # knuckles on wood, from inside
+            x = X(.5); add(s.at(a), (np.sin(2 * pi * (92 * x - 30 * x * x)) * np.exp(-x * 17) * 1.2 + band(N(x), 180, 900) * np.exp(-x * 42) * 1.5), .62)
+        if 'creak' in s.d:
+            x = X(1.15); f = 150 + 130 * x + 28 * np.sin(2 * pi * 2.3 * x); add(s.at(s.d['creak']), band(np.sign(np.sin(2 * pi * np.cumsum(f * (1 + .07 * N(x))) / SR)) * (np.sin(2 * pi * 23 * x) > -.3), 400, 3000) * np.sin(pi * x / 1.15) ** .6, .10); x = X(.2); add(s.at(s.d['creak']) + 1.0, np.sin(2 * pi * (300 * x + 900 * x * x)) * np.exp(-x * 16), .14)
         for a, name, d in s.gran:
             if name == 'away':
                 for b, m, how in s.d.get('surf', ()):

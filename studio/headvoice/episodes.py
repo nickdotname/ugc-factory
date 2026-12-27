@@ -106,8 +106,10 @@ def aloud(words, says='shake', does=None, react="She heard that.", more='Keep go
 # she only flew past: "not enough really happens ... something else needs to happen so it's actually entertaining". So she steals Blue's hat, the priest
 # sees that it is gone, she takes them flying on the drop, and the room sees two men being aeroplanes. In the real room her portrait has the hat on.
 # Her voice is the voice in their heads (cast.py), nobody has said so yet.
+# Dylan again: "shouldn't just be about what they say, more intense and better story/control": so it ends on a knock from inside the casket that everybody
+# hears, his hat coming out of it, and a question about what they DO. From here on the top comment is what happens, not a word in a sentence.
 E[2] = dict(
-    song=SONG, swell=SWELL, hit='L5-.15', tail=3.3, hook='L1', hooks=('you said it.', 'he has to read it', 'out loud.'), end=('what do they say?', 'top comment gets said', 'out loud tomorrow'),
+    song=SONG, swell=SWELL, hit='L5-.15', tail=5.0, hook='L1', hooks=('you said it.', 'he has to read it', 'out loud.'), end=('what do they do?', 'the top comment', 'happens tomorrow'),
     lines=[('inner', 'Just say what I say.', '[very close and calm, slow, friendly]', .40),
            ('red', 'Grandma was... as high as a kite. You can see her surfing planes.', '[nervous, reading aloud at a microphone, then regretting it]', 4.25),
            ('blue', 'She took my hat.', '[whispering, frozen]', .55),
@@ -115,7 +117,9 @@ E[2] = dict(
            ('gran', 'Get on, boys!', '[delighted, calling out loudly over an aeroplane engine]', .55),
            ('red', "We're supposed to be at your funeral!", '[screaming over the wind, terrified and thrilled]', .22),
            ('gran', 'So am I!', '[shouting, laughing with joy]', 3.6),
-           ('priest', 'Boys?', '[quiet, worried, in a silent church]', 1.1)],
+           ('priest', 'Boys?', '[quiet, worried, in a silent church]', 2.35),
+           ('blue', 'Tell me you heard that.', '[whispering, terrified, barely moving his lips]', .5),
+           ('priest', 'I heard that.', '[whispering, frozen with fear]', 1.25)],
     shots=[('0', [('0', WIDE), ('L1-.1', IN)], dict(pews=True)),
            ('L1-.1', [('L1-.1', (400, 1090, 1.50, 0)), ('L1.end', (380, 1095, 1.76, -1.5))], dict(far=6)),
            ('L1.end', [('L1.end', GRAN1), ('L1.end+1.15', GRAN2)], dict(focus='gran', soft=6, dim=('L1.end-.1', 'L1.end+.2'))),
@@ -124,10 +128,14 @@ E[2] = dict(
            ('L3-.1', [('L3-.1', (640, 960, 1.16, 0)), ('L3.end+.5', (680, 950, 1.30, 0))], dict(real=True, pews=True)),
            ('L3.end+.5', [('L3.end+.5', (540, 930, 1.04, 0)), ('L5-.2', (560, 950, 1.12, 0))], dict(pews=True)),
            ('L5-.2', [('L5-.2', IN), ('L7-.9', IN)], dict(sky=True)),
-           ('L7-.9', [('L7-.9', (540, 1010, .82, 0)), ('L7.end+.75', (540, 1020, .90, 0))], dict(real=True, pews=True, arms=True)),
-           ('L7.end+.75', [('L7.end+.75', (540, 830, 1.40, 0)), ('end', (540, 822, 1.46, 0))], dict(focus='gran', soft=5, card=True))],
-    trip=[('0', .5, .01), ('L1.end+.2', .85, 1.2), ('L4', 1., 1.2)], room=[('0', dict(breath=.7), .1), ('L1.end+.4', dict(petals=.6), 1.2)], hold=[],
-    gran=[('L1.end-.02', 'away', 9.), ('L7.end+1.7', 'wink', .7)], back='L7-.9', steal='L1.end+2.30', loop=('L6.end+.25', 1.9),
+           ('L7-.9', [('L7-.9', (540, 1010, .82, 0)), ('L7.end+.75', (540, 1020, .87, 0))], dict(real=True, pews=True, arms=True)),
+           ('L7.end+.75', [('L7.end+.75', (540, 1330, 1.30, 0)), ('L8-.15', (540, 1340, 1.46, 0))], dict(real=True, box=True)),
+           ('L8-.15', [('L8-.15', (560, 1120, 1.42, 0)), ('L9-.2', (590, 1100, 1.54, 0))], dict(real=True, box=True)),
+           ('L9-.2', [('L9-.2', (770, 1010, 1.34, 0)), ('L9.end+.3', (800, 1000, 1.44, 0))], dict(real=True, box=True)),
+           ('L9.end+.3', [('L9.end+.3', (540, 1470, 1.12, 0)), ('L9.end+2.1', (660, 1560, 1.42, 0))], dict(real=True, box=True)),
+           ('L9.end+2.1', [('L9.end+2.1', (540, 1215, .96, 0)), ('end', (540, 1235, 1.03, 0))], dict(box=True, card=True))],
+    trip=[('0', .5, .01), ('L1.end+.2', .85, 1.2), ('L4', 1., 1.2), ('L9.end+2.1', .6, 1.4)], room=[('0', dict(breath=.7), .1), ('L1.end+.4', dict(petals=.6), 1.2)], hold=[],
+    gran=[('L1.end-.02', 'away', 9.)], back='L7-.9', knocks=['L7.end+.95', 'L7.end+1.35', 'L7.end+1.75'], creak='L9.end+.55', card=-930, steal='L1.end+2.30', loop=('L6.end+.25', 1.9),
     surf=[('L1.end+1.35', 1.55, 'out'), ('L1.end+3.0', 1.1, 'near'), ('L3.end+.55', 9., 'hover')],
     act=[('0', 'red', dict(lid=0., pupil=.8, mood=.2, ly=-.5, brow=.6, sweat=.8)), ('0', 'blue', dict(lid=0., pupil=.8, mood=.3, ly=-.5, brow=.6)), ('0', 'priest', dict(turn=-.6, lx=-.6, mood=.4, lid=.25)),
          ('L1-.3', 'red', dict(ly=.4, dy=8, dx=22, knit=.4, mood=0.)), ('L1-.1', 'blue', dict(turn=-.5, lx=-.8, ly=0)), ('L1.end-.1', 'red', dict(brow=1.2, knit=.8, ly=0, mood=-.6, pupil=.1, dy=0, dx=0)), ('L1.end', 'blue', dict(brow=1.2, pupil=.1, mood=-.4)),
@@ -137,5 +145,7 @@ E[2] = dict(
          ('L3-.2', 'priest', dict(turn=-.6, lx=-.7, ly=.1, mood=.1, knit=.6, brow=.6, lid=.1, tilt=-7)), ('L3-.1', 'blue', dict(turn=.5, lx=.9, ly=0, mood=-.3, knit=.2)), ('L3-.1', 'red', dict(turn=.6, lx=.9, ly=0, mood=-.4)), ('L3.end+.1', 'red', dict(turn=0., lx=0., pupil=0., mood=-.7)), ('L3.end+.1', 'blue', dict(turn=0., lx=0., pupil=0., mood=-.7)),
          ('L4-.2', 'red', dict(turn=.8, lx=1., ly=-.3, brow=1.3)), ('L4-.2', 'blue', dict(turn=.7, lx=1., ly=-.3, brow=1.3)),
          ('L7-1.3', 'red', dict(turn=0, lx=0, ly=0, lid=1., mood=1., brow=.5, knit=0, tilt=-7, cheek=.9, sweat=0.)), ('L7-1.3', 'blue', dict(turn=0, lx=0, ly=0, lid=1., mood=1., brow=.5, knit=0, tilt=-7, cheek=.9, sweat=0.)), ('L7-.9', 'priest', dict(turn=-.7, lx=-.8, ly=.1, mood=-.35, brow=1.2, knit=.7, lid=0., tilt=0)),
-         ('L7.end+.2', 'red', dict(lid=0., pupil=0., mood=-.5, brow=1.2, tilt=0)), ('L7.end+.3', 'blue', dict(lid=0., pupil=0., mood=-.5, brow=1.2, tilt=0))],
-    caption='a stranger finished the sentence. then grandma took his hat')
+         ('L7.end+.2', 'red', dict(lid=0., pupil=0., mood=-.5, brow=1.2, tilt=0)), ('L7.end+.3', 'blue', dict(lid=0., pupil=0., mood=-.5, brow=1.2, tilt=0)),
+         *[('L7.end+1.0', w, dict(ly=1., pupil=0., knit=.6, mood=-.8, sweat=1.)) for w in ('red', 'blue')], ('L7.end+1.0', 'priest', dict(ly=.9, lx=-.6, mood=-.7, brow=1.3)),
+         ('L8+.1', 'blue', dict(lx=.9, ly=-.1, turn=.35)), ('L8.end', 'red', dict(lx=.9, ly=-.2, turn=.5)), ('L9.end', 'red', dict(turn=0, lx=0, ly=1.)), ('L9.end', 'blue', dict(turn=0, lx=0, ly=1.)), ('L9.end', 'priest', dict(ly=1.))],
+    caption='grandma took his hat. now something is knocking')

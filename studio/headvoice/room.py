@@ -117,6 +117,24 @@ def breath(t, ph=0., T=2.6):
     u = ((t / T) - ph * .25) % 1; return ease(u / .38) if u < .38 else 1 - ease((u - .38) / .62)
 
 
+def casket(p, t, knock, lift, hatout):
+    """In front of them all, closed: walnut, brass, white flowers on it. knock 0..1: the lid jumps. lift 0..1: it opens a hand's width. hatout 0..1: a blue hat comes out."""
+    x, y = 540, 1690; j = -44 * knock; up = -92 * lift; wood, lid = '#8A4B2C', '#A4602F'
+    solid(p, [(x - 430, y + 230), (x + 430, y + 230), (x + 470, y + 900), (x - 470, y + 900)], '#5A2746', 10, -14, -8, .3, 0, False); [p.poly([(x - 400 + 100 * i, y + 250), (x - 420 + 105 * i, y + 900)], False).line(INK, 6, .45) for i in range(9)]
+    solid(p, [(x - 470, y), (x + 470, y), (x + 500, y + 60), (x + 470, y + 250), (x - 470, y + 250), (x - 500, y + 60)], wood, 11, -14, -16, .34, .10, False)
+    for i in (-1, 0, 1): box(p, x + 300 * i - 70, y + 96, 140, 26, '#E8B23A', 13, 7); ball(p, x + 300 * i - 70, y + 109, 17, '#F6CF72', 6); ball(p, x + 300 * i + 70, y + 109, 17, '#F6CF72', 6)
+    p.poly([(x - 452, y + 6), (x + 452, y + 6), (x + 470, y + up + 2), (x - 470, y + up * .35 + 2)]).fill('#1A0E1E'); p.poly([(x - 440, y + 4), (x + 440, y + 4), (x + 440, y - 26 * lift), (x - 440, y - 10 * lift)]).fill('#F4E3EE', .85 * min(1, lift * 2))
+    with p.at(x - 470, y + j + up * .3, -math.degrees(math.atan2(-up * .7, 940)) + 1.6 * knock * sin(t * 60)):
+        solid(p, [(-34, 0), (974, 0), (984, -34), (900, -118), (40, -118), (-44, -34)], lid, 11, -14, -20, .30, .34, False); p.poly([(40, -92), (900, -92)], False).line(k.mix(lid, '#FFFFFF', .35), 6, .7)
+        for i, (a, s_) in enumerate(((330, .62), (430, .78), (530, .74), (620, .6))): lily(p, a, -120, (-26, -8, 10, 28)[i], s_, stem=20)
+    if hatout > 0:                                                                          # her hand, giving it back
+        q = hatout; w = 14 * sin(t * 7) * q; hx, hy = x + 300 + w, y - 20 - 190 * q
+        with p:
+            p.poly([(x - 600, y - 900), (x + 700, y - 900), (x + 700, y + 6), (x - 600, y + 6)], True); p.c.clip()
+            with p.at(hx + 6, hy - 62 * q, 10 + w * .6, .62): solid(p, [(-104, 60), (-66, -70), (0, -232), (24, -232), (74, -70), (104, 60)], '#2F98F0', 9, -24, -8, .36, .12); ball(p, 12, -246, 34, '#FFFDF2'); solid(p, [(-116, 40), (0, 26), (116, 40), (120, 84), (0, 72), (-120, 84)], '#9ADBFF', 9, -10, -14, .26)
+            sleeve(p, (x + 235, y + 40), (x + 262 + w * .4, y - 40 - 60 * q), (hx, hy), 66, GRAN['coat'], GRAN['skin'], .78, 6 + w * .5, 1, curl=.8)
+
+
 def pews(p, t):
     """The backs of the first row, nobody in particular."""
     for i, (x, s, kind) in enumerate(((60, 1.0, 0), (300, .92, 1), (800, .95, 2), (1030, 1.02, 0), (545, .84, 3))):
@@ -181,6 +199,8 @@ def paint(s):
     if s['priest']: pr = look(cam, PRI); player(pr, t, 948, 896, .68, PRIEST, s['pri'], s['say']['priest'], 0, seed=5, blink=not s['frozen']); img = lay(img, pr.layer(), Lb, rim * .7, .5, Z, far * .7)
     if far > .6 and s['focus'] != 'gran': img = img * .90
     img = img + beam * .16; img = lay(img, F, np.clip(Lb + .08, 0, 1.2) * (1 - .5 * s['dim']), rim, .6, cam[2], soft, 1.)
+    if s.get('box'):
+        bx = look(cam, 1.12); casket(bx, t, s['knock'], s['lift'], s['hatout']); img = lay(img, bx.layer(), np.clip(Lb + .10, 0, 1.2) * (1 - .25 * s['dim']), rim, .6, cam[2])
     if s['pews']: pw = look(cam, PEW); pews(pw, t); c, al = pw.layer(); q_ = blur(np.dstack([c, al]), 13); rr = big(np.clip(quarter(q_[..., 3]) - shift(quarter(q_[..., 3]), 0, 5), 0, 1)); img = img * (1 - q_[..., 3:]) + q_[..., :3] + rr[..., None] * rim * .5
     if s['flowers'].get('petals'):                                                         # petals going up past them, some near the lens
         mh = matrix(cam, FIG); hx, hy = mh[0] @ (345, 1130, 1), mh[1] @ (345, 1130, 1)          # `clear`: none of them crosses Red's face
