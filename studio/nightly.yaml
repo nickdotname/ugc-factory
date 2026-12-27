@@ -545,7 +545,7 @@ targets:
     join: 18
   - campaign: circle_atlas     # @fourier.reveal: ride one pen, find out it is one of 48 drawing the same map (studio/pens_video.py, 2026-12-27)
     style: pens
-    paused: true               # until Dylan has seen the sample; then it takes reveal's slot two nights a week (reveal 4 of 51 past 800)
+    paused: false              # live 2026-12-27: Dylan saw the sample ("Yes. And yes"); two nights a week in one of reveal's slots
     experiment: true
     per_night: 1
     weekly: 2                  # eight states to start from, one map
