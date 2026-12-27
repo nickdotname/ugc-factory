@@ -6661,6 +6661,53 @@
    },
    "lyrics_proven": true,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_mower_512172.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "mower",
+   "seed": 512172,
+   "window": [
+    3.3,
+    25.83
+   ],
+   "plan": {
+    "t0": 3.3,
+    "land": 13.53,
+    "winner": "rows",
+    "second": "greedy",
+    "dock": "middle",
+    "steps": 458,
+    "at_the_line": {
+     "spiral": 0.752,
+     "rows": 1.0,
+     "greedy": 0.998,
+     "bounce": 0.814
+    },
+    "missed": 2,
+    "trial": true
+   },
+   "knobs": {
+    "room": "playground",
+    "palette": "arcade",
+    "winner": "rows",
+    "lineup": "bounce+greedy+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "green dark",
+   "print": "eNq91E1y0zAUB/DpDSAZLhDJ6TrWk1uWsS2ppTsp/ujWzrTY7OoUBtxd0hXLJIUDmHKB5gjci+cP2pQOzMBAPG+0kTTzfv4/e+/Z871fVZ+JIMAKNNvre8K2KfUuDSOEnamFpGn4co0rDLRkKWdaQgqeCzSJRcFpovhUDEZAcdcDmEowb49vJE3OTj45LKXExfMSdAiJtF1uFYqZ+habAHWls5LMKGelbBc76Z7ftPpH9cQF0Lq8Ry6SnDauSCzQ5fBVLubKqXBtXGnrUv7Prg+ieHANq8aVxgZdRSkrVOdqU5p0Vy4PHvK6KcWscwE28wVd6uAu94t7F0bwNC/suXbJKhPFeyS0Ln+KMV21LrXJ/GKnrgm6vLOj6yM/DY9vMzHntLgKFhymeef6Vgbbrsd5WcX5yddYLBpXnWwmlpnXuMQaBy//4cp353JbF2e1qxSr8y2X9NNtl3Sqq2gj7NZlpD+r83p1i5B7VxmusnvXfhXXrmXuTeroW5dc5/7uXNC4crFEV67uJBQZtt245CTFOcTpal0RuoiRXuPyH7usAvNC18dokxsXk2pcVWm2XPX6713PG1cwCXwPXTbY+BOoXQI8cTBTcFHnhS6mFaScp5/fnN6uJ441j6Fzxe7IJ1qACcUs9E1weB1DIg4vJTGUajyGF1/zecQ0t5YKZnI4j3FoiT7lywh0xOeK6f/r6g3IYBRYnYsNNe2N33WuMXmhYVi0LuiNoTcSrcsbBwTfRudilhH7Fz61Sc/u9zBKF7D6Y0Fd2td04IbDhBIb8KskGrdEvfuX//nvwv9qtQ==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.17
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -7122,14 +7169,9 @@
     "rows"
    ],
    "lineup": [
-    "bounce+edges+greedy+nearest",
-    "bounce+edges+greedy+rows",
-    "bounce+edges+greedy+spiral",
-    "bounce+edges+nearest+rows",
-    "bounce+edges+rows+spiral",
-    "edges+greedy+nearest+spiral",
-    "edges+greedy+rows+spiral",
-    "edges+nearest+rows+spiral"
+    "bounce+greedy+nearest+rows",
+    "bounce+greedy+rows+spiral",
+    "greedy+nearest+rows+spiral"
    ]
   },
   "plow": {
