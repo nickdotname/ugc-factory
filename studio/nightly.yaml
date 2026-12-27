@@ -171,7 +171,7 @@ targets:
     trial: true
   - campaign: cq_band       # close__quarters, 2026-12-23 (studio/bandworlds_video.py): the two of them dancing in one take, they and the place
     style: bandworlds         # turned into oil paint, glass, thread, clay, paper, neon, a woodblock print, one a bar; the real footage on the drop.
-    paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
+    paused: true   # 2026-12-27: its slot to the breakdown (first post 19 views; the page's styles all sit at 65-100). Paused keeps its stock. Live 2026-12-23: Dylan saw the samples ("Yes yes yes")
     # 2026-12-23: words (the sung words, made of the world's own stuff; only lines in
     # studio/lyrics_confirmed.json are ever printed), film (the band's own Paris video for Won't Be the Same Again, a new stuff at every cut)
     dice: {words: {none: 0, sung: 1}, take: {dance: 1, film: 1}}   # both on since 2026-12-23 (Dylan: "apart from that all perfect")
@@ -198,6 +198,9 @@ targets:
     # value is judged on the experiment board (studio/EXPERIMENTS.md, "Knobs inside the experiments"). Until Dylan has seen
     # the samples a `mix` kept the old breakdown; Dylan saw them 2026-12-17 ("These are good") and the line is gone (every
     # value then starts at equal odds and the learner takes it from there).
+    # 2026-12-27: the take decides it. `room` (one song, five rooms) 1,559 and 1,359 (n=2, dylancantor23), `breakdown` 1,211 (n=1); `filter` 130 and 184,
+    # `solo` 464 (all three in the garage, so take and room are not told apart yet). Half the videos are `room`, filter rests, the untried takes keep a share.
+    dice: {mode: {room: 6, breakdown: 2, build: 1, strip: 1, swap: 1, solo: 1, filter: 0}}
     experiment: true
   # `sides` (studio/sides_video.py): "pick a side", a game played with the song, one picture a page (studio/sideskins/,
   # nightly.py `sides_skins`: a page only ever draws in its own skins). Rebuilt 2026-12-16 from the reel it comes from;
@@ -315,6 +318,9 @@ targets:
     per_night: 2              # 2026-12-27 Muse builder: 1 -> 2, sides' slot. Off the garage set 1,211 / 1,359 / 1,559; in the garage 130 / 184 / 459, so garage rests
     join: 20
     retire: {look: [sprouts, garage]}
+    # 2026-12-27: the take decides it. `room` (one song, five rooms) 1,559 and 1,359 (n=2, dylancantor23), `breakdown` 1,211 (n=1); `filter` 130 and 184,
+    # `solo` 464 (all three in the garage, so take and room are not told apart yet). Half the videos are `room`, filter rests, the untried takes keep a share.
+    dice: {mode: {room: 6, breakdown: 2, build: 1, strip: 1, swap: 1, solo: 1, filter: 0}}
     experiment: true          # 2026-12-16: the breakdown's new takes and rooms, as on cq_band; the mix keeps today's video until switched:
     mix: {order: {drums-bass-vocals: 1}}   # 2026-12-16: the new takes and rooms live (Dylan saw the room and build samples: "These are good")
   # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
@@ -725,7 +731,7 @@ targets:
     join: 15
   - campaign: nick_studio   # 2026-12-16 (Dylan): the 3D pick a side here too (nightly.py sides_skins: sprouts, garage, rooftop)
     style: sides
-    per_night: 1
+    per_night: 0   # 2026-12-27: 136-159 views and no follower from it; the page's other post is the skit
     trial: true                # 2026-12-23 (Dylan): only the show on this page's grid while it runs, so every other video is a trial reel
     join: 20
   - campaign: nick_studio   # 2026-12-21: the till receipt (studio/receipt_video.py): the song as the punchline in a look only this page has.

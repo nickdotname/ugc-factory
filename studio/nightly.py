@@ -1312,6 +1312,7 @@ def run_target(t):
         if style == 'penletter' and not penletter_ok(slug, rec.get('nightly', [])): continue      # a letter is written by hand, and it is the same film every time
         if style == 'held' and not held_ok(slug, rec.get('nightly', [])): continue
         if style in PUNCH and not punch_moments(style, slug): continue      # only songs with a line written up for this page
+        if style == 'skit' and set(punch_moments(style, slug)) <= set(shown_within(rec.get('nightly', []), 'skit', 'moment', today, 14)): continue      # 2026-12-27: Notta Problem's one skit was made four nights running
         if style in ('clones', 'rhymes', 'bandworlds') and not band_ok(style, sd): print('   skip %s for %s: nothing of it can be cut' % (slug, style)); continue
         if style == 'songcity' and not songcity_ok(sd): print('   skip %s for songcity: no stretch where its parts play one after another' % slug); continue
         if style == 'breakdown' and not breakdown_ok(sd): print('   skip %s for breakdown: no stretch where the drums and the bass both play alone' % slug); continue
