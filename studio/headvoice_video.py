@@ -34,7 +34,8 @@ def eyeroll(u, t): e = env(u); return dict(lx=1. * e * sin(u * 2 * pi), ly=.05 -
 def proud(u, t): e = env(u); return dict(dy=-10 * e, tilt=-3 * e, lid=.14 + .75 * e, mood=1., cheek=.7 + .3 * e)
 def peer(u, t): e = env(u); return dict(ly=.05 + .9 * e, lid=.14 + .2 * e, dy=8 * e, mood=.75 - .75 * e)
 def gone(u, t): return dict(gone=True)
-GRAN = dict(shake=shake, nod=nod, laugh=laugh, wink=wink, gasp=gasp, eyeroll=eyeroll, proud=proud, look=peer, gone=gone)
+def away(u, t): return dict(gone=True)
+GRAN = dict(away=away, shake=shake, nod=nod, laugh=laugh, wink=wink, gasp=gasp, eyeroll=eyeroll, proud=proud, look=peer, gone=gone)
 
 
 # ---- the reading -----------------------------------------------------------------------------------------------------
@@ -110,7 +111,7 @@ class Film:
         for l in s.L:
             cur, G = [], []
             for w in l['words']:
-                if cur and (k.width(' '.join(x[0] for x in cur + [w]), WORDS, 84) > 900 or cur[-1][0][-1] in '.,?!' and l['who'] != 'red'): G.append(cur); cur = []
+                if cur and (k.width(' '.join(x[0] for x in cur + [w]), WORDS, 84) > 900 or cur[-1][0][-1] in '.,?!' and (l['who'] != 'red' or s.ep > 1)): G.append(cur); cur = []
                 cur = cur + [w]
             G.append(cur)
             for i, g in enumerate(G): o.append(dict(who=l['who'], a=g[0][1] - .04, b=G[i + 1][0][1] - .04 if i + 1 < len(G) else l['b'] + .35, text=' '.join(x[0] for x in g), words=g))
@@ -147,15 +148,34 @@ class Film:
         if o.get('card'): dm = .55
         g = dict(PAINTED); extra = {}
         for x, name, n in s.gran:
-            if x <= T < x + n or name == 'gone' and T >= x: extra = GRAN[name]((T - x) / n, T); g.update({q: v for q, v in extra.items() if q in REST or q == 'wink'})
+            if x <= T < (s.at(s.d['back']) if name == 'away' else x + n) or name == 'gone' and T >= x: extra = GRAN[name]((T - x) / n, T); g.update({q: v for q, v in extra.items() if q in REST or q == 'wink'})
         say = {w_: s.R.mouth(w_, T) for w_ in ('red', 'blue', 'priest')}; say['gran'] = extra.get('say', (0., 1.)); P = {w_: s.pose(w_, T) for w_ in ('red', 'blue', 'priest')}; say.update({w_: (max(say[w_][0], P[w_]['gape']), lerp(say[w_][1], .95, P[w_]['gape'])) for w_ in P if P[w_].get('gape')}); talk = {w_: say[w_][0] for w_ in ('red', 'blue', 'priest')}
         for w_ in P: P[w_]['brow'] = P[w_].get('brow', 0) + .22 * talk[w_]; P[w_]['dy'] = P[w_].get('dy', 0) - 5 * talk[w_]
         if real: k0 = k1 = 0.; w = 1.; fl = {}; kk = 0.
         return dict(t=t, cam=tuple(c), trip=k0, trip1=k1, wave=w, swell=0. if real else lev * (.35 + .65 * kk), soft=o.get('soft', 0) if o.get('focus') != 'gran' else max(o.get('soft', 0), 9 * dm), far=o.get('far', 0), focus=o.get('focus', 'pair'), red=P['red'], blue=P['blue'], pri=P['priest'],
                     gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')), lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, clear=bool(o.get('clear')), pews=bool(o.get('pews')))
 
+    def surf(s, p, T):
+        """Grandma goes past on an aeroplane: once across the chapel, once close to us."""
+        for a, n, how in s.d.get('surf', ()):
+            u = (T - s.at(a)) / n
+            if not 0 <= u <= 1: continue
+            near = how == 'near'; d = -1 if near else 1; z = 1.55 if near else .92; X = 540 + d * (u - .5) * (2500 if near else 1750); Y = (900 if near else 800) - 210 * sin(pi * u) * (1 if not near else .5) + 14 * sin(T * 9); lean = d * (-13 * cos(pi * u) if not near else 7 - 12 * u)
+            for i in range(7): q = ((T * 1.9 + i * .37) % 1); yy = Y - 260 * z + 95 * i * z; p.poly([(X - d * (420 + 330 * q) * z, yy), (X - d * (760 + 330 * q) * z, yy + 6)], False).line('#FFFFFF', 7 * z, .5 * (1 - q))
+            with p.at(X, Y, lean, z * d, z):
+                w = sin(T * 7); limb(p, [(-40, 60), (-190, 30 + 26 * w), (-330, 66 - 30 * w)], 34, '#E8485A', 8)                      # her scarf
+                with p.at(0, 0, 0, 1):
+                    p.poly([(-900, -900), (900, -900), (900, 230), (-900, 230)], True); p.c.clip(); player(p, T, 0, -40, .92, Q.GRAN, {**PAINTED, 'turn': .55, 'lx': .8, 'mood': 1., 'lid': .30, 'brow': .9, 'cheek': 1., 'tilt': 4 * w}, (.42 + .3 * abs(sin(T * 8)), 1.1), blink=False, body=True)
+                sleeve(p, (-96, 96), (-200, 60), (-290, -30 + 16 * w), 62, Q.GRAN['coat'], Q.GRAN['skin'], .9, -60, 1); sleeve(p, (96, 96), (200, 70), (296, -10 - 16 * w), 62, Q.GRAN['coat'], Q.GRAN['skin'], .9, 60, -1)
+                solid(p, [(-300, 236), (-372, 96), (-300, 96), (-226, 214)], '#E8485A', 11); solid(p, [(-330, 226), (-120, 186), (200, 186), (330, 226), (366, 268), (320, 306), (180, 330), (-150, 326), (-300, 284)], '#FFF3D6', 11, -10, -26, .3, .3)
+                for i in range(6): p.oval(-150 + 66 * i, 250, 17, 19).both('#8FD6FF', INK, 7)
+                p.soft([(262, 206), (330, 226), (352, 258), (270, 252)]); p.both('#8FD6FF', INK, 8); solid(p, [(-60, 290), (110, 290), (10, 400), (-150, 400)], '#F6B63C', 11); p.oval(372, 262, 15, 15).both('#E8485A', INK, 7); p.oval(384, 262, 8, 92 * abs(sin(T * 47)) + 8).fill('#FFFFFF', .55)
+
     def draw(s, T):
-        img = Q.paint(s.state(T)); p = Pen(); s.print(p, T); img = k.over(img, p.layer()); return (np.clip(img * k.paper(3, .020, .010), 0, 1) * 255).astype(np.uint8)
+        img = Q.paint(s.state(T))
+        if s.d.get('surf'):
+            q = Pen(); s.surf(q, T); img = k.over(img, q.layer())
+        p = Pen(); s.print(p, T); img = k.over(img, p.layer()); return (np.clip(img * k.paper(3, .020, .010), 0, 1) * 255).astype(np.uint8)
 
     def print(s, p, T):
         """Everything written: the hook, the words by who says them, the last question, the song."""
@@ -223,6 +243,8 @@ class Film:
         for a, v, d in s.trip:
             if d > .5: x = X(2.2); add(a - .1, (np.sin(2 * pi * (66 * x + 9 * x * x)) + .5 * np.sin(2 * pi * (99 * x + 14 * x * x))) * np.sin(pi * x / 2.2) ** 2, .07); add(a - .1, band(N(x), 900, 7000) * np.sin(pi * x / 2.2) ** 3, .022)
         for a, name, d in s.gran:
+            if name == 'away':
+                for b, m, how in s.d.get('surf', ()): x = X(m + .3); u = x / (m + .3); e = np.sin(pi * np.minimum(1, u)) ** 2.2; f = (118 if how == 'out' else 150) * (1.18 - .36 * u); add(s.at(b) - .1, (np.sign(np.sin(2 * pi * np.cumsum(f) / SR)) * .5 + band(N(x), 300, 3000) * .5) * e, .16 if how == 'out' else .24, .5 * (1 if how == 'out' else -1) * 0)
             if name == 'shake':
                 for i in range(4): x = X(.30); f = 210 + 40 * (i % 2); y = np.sign(np.sin(2 * pi * np.cumsum(f * (1 - .5 * x) * (1 + .05 * N(x))) / SR)) * (np.sin(2 * pi * 31 * x) > .2); add(a + d * (.12 + .195 * i), band(y, 500, 3200) * np.sin(pi * x / .30), .05, .3 * (-1) ** i)
         return o[:n]

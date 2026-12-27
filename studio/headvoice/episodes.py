@@ -100,3 +100,16 @@ def aloud(words, says='shake', does=None, react="She heard that.", more='Keep go
              ('L2-.2', 'blue', dict(cup=1., side=-.4, tilt=-5, dx=-14, knit=.6)), ('L2', 'red', dict(turn=.6, lx=.8)), ('L2.end+.2', 'blue', dict(cup=0., tilt=0, dx=0, side=0)), ('L3+.1', 'red', dict(turn=0, lx=0, ly=-.7, mood=-.2)), ('L3+.1', 'blue', dict(turn=0, lx=0, ly=-.7)),
              ('L4-.3', 'red', dict(ly=0, mood=.6, knit=0, pupil=1.)), ('L4-.3', 'blue', dict(ly=0, mood=.7, knit=0, pupil=1.)), ('L4-.2', 'priest', dict(mood=.8, tilt=-7, lid=.4))],
         caption='yesterday you finished the sentence. today he had to read it out loud')
+
+
+# Day 2 (2026-12-27). The top comment under day 1 (8 likes): "Grandma was as high as a kite you can see her surfing planes". So she does: the frame
+# is empty, and she goes past on an aeroplane, twice. Only the viewer and the two at the microphone see it; the priest hears a lovely eulogy.
+E[2] = aloud('as high as a kite. You can see her surfing planes', react='I can see her surfing planes.', more='So can I.', act=('petals', .6))
+E[2]['lines'][1] = E[2]['lines'][1][:3] + (4.4,); E[2]['lines'][4] = ('priest', 'Beautiful, boys.', '[moved, kindly, close to tears]', .5)
+E[2]['shots'][2:3] = [('L1.end', [('L1.end', GRAN1), ('L1.end+1.25', GRAN2)], dict(focus='gran', soft=6, dim=('L1.end-.1', 'L1.end+.2'))),
+                      ('L1.end+1.25', [('L1.end+1.25', (540, 930, 1.04, 0)), ('L2-.1', (540, 950, 1.12, 0))], dict(pews=True))]
+E[2]['gran'] = [('L1.end-.02', 'away', 9.), ('L4.end+1.7', 'wink', .7)]; E[2]['back'] = 'L4-.1'
+E[2]['surf'] = [('L1.end+1.45', 1.55, 'out'), ('L1.end+3.05', 1.15, 'near')]                 # when, seconds, which way past
+E[2]['act'] += [('L1.end+1.5', 'red', dict(turn=-.6, lx=-1., ly=-.7)), ('L1.end+2.0', 'red', dict(turn=.6, lx=1.)), ('L1.end+1.5', 'blue', dict(turn=-.6, lx=-1., ly=-.7)), ('L1.end+2.1', 'blue', dict(turn=.6, lx=1.)),
+                ('L1.end+3.1', 'red', dict(turn=.7, lx=1.)), ('L1.end+3.7', 'red', dict(turn=-.7, lx=-1.)), ('L1.end+3.1', 'blue', dict(turn=.7, lx=1.)), ('L1.end+3.7', 'blue', dict(turn=-.7, lx=-1.))]
+E[2]['caption'] = 'a stranger finished the sentence. he had to read it out loud at the funeral'
