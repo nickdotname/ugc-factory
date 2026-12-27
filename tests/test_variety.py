@@ -321,3 +321,26 @@ def test_the_share_of_posts_that_come_back() -> None:
     d = D.date(2026, 12, 1)
     keys = [(d + timedelta(days=k), v) for k, v in enumerate("abab" + "c")]
     assert V.returns(keys, 3) == pytest.approx(2 / 5) and V.returns(keys, 1) == 0 and V.returns([(d, "")], 7) is None
+
+
+# --- never one style twice in a row (2026-12-27) ---------------------------------------------------------------------
+
+def test_a_day_of_one_test_is_mixed_with_the_others() -> None:
+    from src.variety import alternate
+    anywhere = lambda k, slot: True
+    day = ["tap", "missed", "odd", "odd", "odd", "follow", "odd", "missed"]            # @8bit.tests, 2026-12-27
+    got = [day[k] for k in alternate(day, anywhere)]
+    assert sorted(got) == sorted(day) and all(a != b for a, b in zip(got, got[1:]))
+    assert alternate(["a", "b", "a", "b"], anywhere) == [0, 1, 2, 3]                    # a day that is fine is left alone
+    assert alternate(["a", "a", "a"], anywhere) == [0, 1, 2]                            # nothing to mix it with
+    assert alternate(["a", "a", "b"], lambda k, slot: k == slot) == [0, 1, 2]           # none of them may move
+    assert alternate(["", "", "a"], anywhere) == [0, 1, 2]                              # posts made by hand are next to anything
+
+
+def test_booking_puts_the_style_first_where_the_page_asks_for_it(tmp_path, monkeypatch) -> None:
+    recipes = [_clip(1, "odd", "purple dark"), _clip(2, "odd", "green dark"), _clip(3, "scene", "blue dark"), _clip(4, "kick", "purple mid"), _clip(5, "missed", "purple mid")]
+    config = _page(tmp_path, monkeypatch, recipes, [])
+    mixed = config.model_copy(update={"selection": config.selection.model_copy(update={"never_in_a_row": {"scene": "odd"}})})
+    assert _order([_item(k) for k in (1, 2, 3, 4, 5)], config, History())[:2] == [1, 3]              # to the old order these are two different things
+    got = _order([_item(k) for k in (1, 2, 3, 4, 5)], mixed, History())
+    assert sorted(got) == [1, 2, 3, 4, 5] and all(not {a, b} <= {1, 2, 3} for a, b in zip(got, got[1:]))
