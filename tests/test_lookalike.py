@@ -243,3 +243,19 @@ def test_posts_booked_for_one_day_trade_times_until_no_test_runs_twice(tmp_path,
     assert len(cli._alternate_booked(config, *args)) == 2                                               # two posts trade, the third stays
     got = times(); assert sorted(got.values()) == sorted(before.values())                              # every time is still taken
     assert sorted(got, key=lambda k: got[k])[1] == "igo-3" and cli._alternate_booked(config, *args) == []
+
+
+def test_a_post_made_by_hand_counts_by_the_style_written_on_it(tmp_path, monkeypatch) -> None:
+    config = _with_prints(tmp_path, monkeypatch, {"l1.mp4": _film(1), "seven.mp4": _film(6)}, per_day=4)
+    config = config.model_copy(update={"selection": config.selection.model_copy(update={"never_in_a_row": {"scene": "odd"}})})
+    looks = {("talk", "l1.mp4"): cli.Look(style="odd"), ("talk", "seven.mp4"): cli.Look(style="kick")}
+    monkeypatch.setattr(cli, "_clip_looks", lambda c: dict(looks))
+    out = tmp_path / "outbox"; day = NOW + 2 * DAY
+    _hold(out, "igo-hand", "none.mp4", day)                                                             # on no history row: made by hand
+    rows = [_hold(out, "igo-1", "l1.mp4", day + timedelta(hours=1)), _hold(out, "igo-2", "seven.mp4", day + timedelta(hours=2))]
+    pub = _publisher(out); args = (SimpleNamespace(name="ascii_ig"), pub, "ch", History(entries=rows), NOW, _log()[0])
+    assert cli._alternate_booked(config, *args) == []                                                   # no style on it: next to anything
+    post = pub.outbox.load("igo-hand"); post["style"] = "scene"; pub.outbox.save(post)
+    assert len(cli._alternate_booked(config, *args)) == 2
+    order = [i["id"] for i in sorted(pub.outbox.items(), key=lambda i: datetime.fromisoformat(i["scheduled_for"]))]
+    assert order == ["igo-hand", "igo-2", "igo-1"]                                                      # it keeps its own time

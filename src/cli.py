@@ -140,7 +140,7 @@ from src.ports import Clock, Rng, SeededRng, SystemClock
 from src.publishers.base import DryRunPublisher, PublishRequest, Publisher
 from src.publishers.buffer import BufferPublisher
 from src.publishers import DIRECT_PROVIDERS, holds_posts_in_repo, real_publisher
-from src.publishers.instagram import OUTBOX_DIR, InstagramPublisher
+from src.publishers.instagram import OUTBOX_DIR, PUBLISHED, PUBLISHING, QUEUED, InstagramPublisher
 from src.publishers.youtube import YouTubePublisher
 from src.analytics import (
     cache_path as analytics_cache_path,
@@ -2531,18 +2531,21 @@ def _alternate_booked(
     looks, prints, apart = _in_families(config, _clip_looks(config)), _clip_prints(config), _copies_apart(config)
     marks = _shown_prints(history, account.name, prints, now - _COPY_SPACING, publisher.outbox.directory)
     print_of = {pid: mark for _, mark, pid in marks}
+    clip_of = {entry.post_ids.get(account.name): entry for entry in history.entries}
+    family = config.selection.never_in_a_row
     booked: list[tuple[datetime, str, str, bool]] = []                             # when, post id, style, may move
-    for entry in history.entries:
-        pid = entry.post_ids.get(account.name)
-        post = publisher.outbox.load(pid) if pid else None
-        if not pid or post is None or post.get("status") != "queued":
+    for held in publisher.outbox.for_channel(channel, QUEUED, PUBLISHING, PUBLISHED):
+        when = datetime.fromisoformat(str(held["scheduled_for"])).astimezone(config.zone)
+        if when.date() < now.astimezone(config.zone).date():
             continue
-        when = datetime.fromisoformat(str(post["scheduled_for"])).astimezone(config.zone)
+        pid, entry = str(held["id"]), clip_of.get(str(held["id"]))
+        if entry is None:                                                          # made by hand: post_file.py wrote its style on it
+            booked.append((when, pid, family.get(str(held.get("style") or ""), str(held.get("style") or "")), False))
+            continue
         hook = (entry.variants.get(account.name) or {}).get("hook") or entry.hook
         look = looks.get((entry.creative, hook), Look())
-        booked.append((when, pid, look.style, bool(look.style) and not entry.lineup_id and when >= now + _MOVE_LEAD))
-    known = {t for t, *_ in booked}
-    booked += [(t.astimezone(config.zone), "", "", False) for t in publisher.scheduled_slots(channel) if t not in known]      # made by hand
+        booked.append((when, pid, look.style, held["status"] == QUEUED and bool(look.style) and not entry.lineup_id
+                       and when >= now + _MOVE_LEAD))
     touched: list[Path] = []
     days: dict[date, list[tuple[datetime, str, str, bool]]] = {}
     for row in sorted(booked, key=lambda x: x[0]):
