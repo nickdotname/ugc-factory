@@ -118,8 +118,10 @@ def _font(name, size):
 
 
 def menu(style):
-    """The credit options a style offers, or [] for the text pages."""
-    return [] if style in TEXT_STYLES else list(MODES) + (['tag'] if style in TAGGED else [])
+    """The credit options a style offers, or [] for the text pages. Four of the 20 biggest posts (12-10 to 12-27) never named the
+    band and six did only in the last 2.4 s, past the median watch; `none` was no better watched on any of these pages taken together."""
+    if style in TAGGED: return ['persistent', 'both', 'tag']      # 2026-12-27: named from the first second. `none` and `end` are gone from the pages with the audience
+    return [] if style in TEXT_STYLES else list(MODES)
 
 
 def handle(seed, line):
@@ -155,7 +157,7 @@ class Credit:
             self.mode = 'persistent'; self.active = False; return
         import knobs as K
         r = random.Random((int(seed) * 2246822519 + 1013) & 0xffffffff)      # own dice: the other knobs come out as before
-        self.mode = K.pick('credit', opts, r, weights=[7 if o == 'tag' else ODDS[MODES.index(o)] for o in opts])      # half of a tagged page's videos: the other half is what it is compared to
+        self.mode = K.pick('credit', opts, r, weights=[4 if o == 'tag' else ODDS[MODES.index(o)] for o in opts])      # half of a tagged page's videos: the other half is what it is compared to
         self.active = True
         self.look = {**DEFAULT, **LOOK.get(style, {}), **(look or {})}
         span = min(int(round(END_S * FPS)), int(0.4 * self.n))
