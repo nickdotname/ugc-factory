@@ -30,6 +30,17 @@ PIECES = {
     'fuji_red': dict(src='art', key='cleveland:111654', flow='sky', focus=(.5, .5), title='Fine Wind, Clear Morning (Red Fuji)'),
     'awa': dict(src='art', key='cleveland:111650', flow='water', focus=(.5, .5), title='The Whirlpools of Awa'),
     'ryogoku': dict(src='art', key='cleveland:120225', flow='sky', focus=(.5, .35), title='Fireworks at Ryōgoku'),
+    # 2026-12-27: for `sorted_` only (unsort.py): six of its first six passed 1,200, and eight paintings last three days
+    'grande_jatte': dict(src='art', key='aic:27992', flow='sky', focus=(0.5, 0.5), title='A Sunday on La Grande Jatte'),
+    'bedroom': dict(src='art', key='aic:28560', flow='sky', focus=(0.5, 0.5), title='The Bedroom'),
+    'van_gogh': dict(src='art', key='nga:106382', flow='sky', focus=(0.5, 0.42), title='Self-Portrait'),
+    'parliament': dict(src='art', key='nga:46523', flow='sky', focus=(0.55, 0.45), title='The Houses of Parliament, Sunset'),
+    'haystacks': dict(src='art', key='aic:81545', flow='sky', focus=(0.45, 0.5), title='Stacks of Wheat (Sunset, Snow Effect)'),
+    'monet_garden': dict(src='art', key='nga:52189', flow='sky', focus=(0.5, 0.5), title="The Artist's Garden at Vétheuil"),
+    'sudden_shower': dict(src='art', key='cleveland:103244', flow='sky', focus=(0.5, 0.55), title='Sudden Shower over Shin-Ōhashi Bridge'),
+    'tiger': dict(src='art', key='cleveland:126769', flow='sky', focus=(0.5, 0.6), title='Fight Between a Tiger and a Buffalo'),
+    'twilight': dict(src='art', key='cleveland:141639', flow='sky', focus=(0.5, 0.5), title='Twilight in the Wilderness'),
+    'poppies': dict(src='art', key='aic:4783', flow='sky', focus=(0.5, 0.5), title='Poppy Field (Giverny)'),
     'education': dict(src='coverart', flow='wind', focus=(.5, .5), band=True, fit=True),     # the whole square cover, black either side
     'paris': dict(src='mv', key='montage', flow='wind', focus=(.5, .5), band=True),
 }
