@@ -4538,6 +4538,76 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s03_memory_877194.mp4",
+   "song": "recess-rewind",
+   "section": "s03",
+   "style": "memory",
+   "seed": 877194,
+   "window": [
+    35.57,
+    53.01
+   ],
+   "plan": {
+    "t0": 35.57,
+    "t1": 55.97
+   },
+   "knobs": {
+    "script": "sick",
+    "format": "nap",
+    "credit": "end",
+    "duo": "santa",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNpVVM+P20QUDs22FbeNk12u8YxTrvXMOOWaGU+C4FR77K3UPdX2ZA890d04FXsBipIUroASjogfzZZrWbFZLqD+2tBbBUjlhED8GbyxN9tifbK+N29+vG/8/CEED8aEYoINRdQ8glFCbauGMCImj9yGKxo2qdtig6tWmLUBgbqU6DYAeJJ5XF9JB90UUjCiWtmVDyhqcQ0jXtjfeeIFNtmwOw07FTaCnS1XtAisCrFtn1vHdTdwfOEITyGOOo7l+tRnPmWCwUxsuQRjGfgEGY4tGgeMO8g65+I6kVeB27zWRHWbWNjwhg0lwdGmvG7oQ509U9ugl5o6RakQHqLaiRMdX3/+0/Xnx44SuuNt//1s+9+Tyc8MUri7vPlwuYiXWIqMkP3eLwac+C1Ovb2uBOxSRuxzNbsBOxK4MdBiUK+5Z/wMVZtgc4clxren08+42uioDTfcVPkgC4EUEA33Fd4Ua2akQDNrp6ClkJOoS0B2816a93a1FIZv7QHPu2nkhZjHXhJ7N2Lsi4juGF3/HG//teN7YfvjZxD+MTxp34GUvvng5Obhk/2vtO+prWsPP90x2FICPpTHsq6KWi6i2EaryoGA5FMhINNaB+Fu3cDwUmxJLihYr1q8AJlMp5OvS87DN/Jcl6kOyDTzqzS7NhqPRzqkvhf5vcF8Np+OBrSt9V40fv9o+eO9PKVRFPtvjZbL5fTzTFCEmcj3T5aHI62oQNRvZ/P5vYHOBJNMiejtUa4zrUScxlms9aAPYb410KGADkdujbY6qkEwZ7iDrZZIN68qxHDgOQETm53M4ZhD/1MsO2qzI2q4sl6pvIZFvcnXXOyiWtOymBs2CPV42uI+ouL85fBCqCOlGKfofw3QPCPVSrNac6uVy9WKW0eCCbh50ALdH0kDHfnCE1k3g9sDRcqnUTfTscp8WqSUcAikRDuDg2Ak6g3yBFJRFmdKKtAI82GVMquyTCoTMNhQZcX+PiX+6iwIqENVOc7gWhB1BBAAx7XL1ZooQkEqRQ9X3DUkMLR65ZXG9m38MmShRHQVno9kElNxGsZ7Cj4EC4tf4+L92w/68HFkguBm7j4+nnw70VlfJrR5cTg7nM2eLPJbLH6Pzg4n+XAy+ya3LUbfXSweT+aHU502BWeL5XL8yeLgQd5Zo/id+dEP46Ojo/4tyQIWGen9eK/vJV0suvA2v0PShRRUeAYsVjzwsCAsgGJWxVdhnNn1VfEpLJeoVHo+iiItU5BmtNx9NNNax7uxWf764svfD4ZfDDXMv0EPnh7Pvpvd/22MXIttDafT6exgOb7jCyqh+Om96cHhmHou217++nQ+//7F8CMaVOXy+MVsPv/z0VgmjMV5no/z0Tg3WmSUxnCuNFqgvOKdxEX9r+gKwN5WAqG3+UtrN21PVhxckIPPF9k6xMbneeHzfIO89Pk3T31eFz4/uJLmxueT0ud7H1IKPg/WKsOdnaeMI7Fhh5f8lFHfrRHLDZnxeVH6fMMOHAEdJcHncYc5IpLQtdIXPi593kEylISc+bwkpc9bbnSVAec1G4Pt2LT0+f8AW73cag==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.54,
+    "bass": 0.68,
+    "other": 0.76
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s02_memory_175484.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s02",
+   "style": "memory",
+   "seed": 175484,
+   "window": [
+    64.72,
+    86.37
+   ],
+   "plan": {
+    "t0": 64.72,
+    "t1": 88.72
+   },
+   "knobs": {
+    "script": "saturday",
+    "format": "dayarc",
+    "credit": "none",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNo1lM9v1EYUx3ezSXtd2+sQbusZ7yZQVbVn7IWAkGKP7V1aVLH22AkSrZr1j5TwQ2qz2TSAVImSDST0RENSSnsKm0hNLy0qRW25FFFoBaeq/JK4FQnoX9BTx5sw+ujpO/Pm7Y7fm3kAQJwODRMMEUglsbQUDQgAQWxpFltDMqI6iapJK6CJ7cWVFDoYtqpR4nhJJYx1s1VtzoxGcSVsMVcprp7BuOTGukdlNajegSYggmYWOEPgMJAQr1oWZlEeBBKfhzyRI4vIlh1hE5oy87J/ppidBMqejRGSsU19glTIqxrAQcM2ZcD3qFBAfl1j2uQkKEhIgqkuSEklSs9WjVpOSMtRerYuiU0SmyZBnOJTv0JlulC7tli7tiBTkpjB4Wf3Dv9z/8vvA1qJ5Pj+xrk/Dz+7KcfMRU5P3E5pEEv3YHl10lmdtFehbCKOk0A6JIlDPCexY3SRmO7h1K5WU51PYaKraXUmiYlXQp6MyPZvL9/YYNmgJYaaBDO+bVAxxSuoRFS9TQpq5eKhysVTtVsXar+d3vXDWO3WZPXa57W/LtRuLUJx8cjtK5vISNJHvz754DvG6EeKJrYWHlxZfHhz8e9zcs5wkLFw4+bG819GSR0jA/bFG0+ezn5W10XaSpLg6NNfX9zTWP5Lvm0nyfTERNPSTBREPjY1C0Go2bZnQVODtmUxi3CqmcvxoImxZVteOo0rFBt8Ny8cxyy3+eV8JssDFgNgapQMC0k0QjHK94CxzoIu1OXXaGxTwHG2Na7zIzErWRCfaycONuQ+GopFjQbn5tu6GPq26vUivpixais/d6jXV/RKhNoWrbZiR/U4p8B+yPFjh7lQbrzCXLFPbE2NJF2O2baYooNloe4TInAq5BQxOyKLxE8HtUaUXA5Z+uZtSXje1CqxhZAGVMtQBM6QOUXIKFol6ckouawiZBWWruADpTtVg2AiiAPtTFWfOuRsXpaLjrM65ixNBlcZR/j+IzNrJ7vMYilv1Wbn10/Or8/GrgL76Pr5T9Yvn19fjmGPYvHK+umVl1/N+3AECCOwz33x6Z0VMqLlcFx147c6/x1fwhCDAsYyZu+UYgxVSTMhy3aadgCBCtLkA4k9Nu5VIYCgppY1AJR6sYy4YpZjI5/JMH8+m9kkwxbzHDMsKp9hlgiS51isBZBQR26J87XIr5CogsMSqIueY9O4SptV6+My52NC2XoZNcrcuOhpWxqMlzlW8rAMGin8uEjAlmZwFKSuTW9YNuWyGb3CRyFrN1vo4S69OeEwpgIttJGrA1OWzELR7FfpoDc37HX2Tj1894vnVbezZ+r6gak7+86yqezEnb3h9X1Lj9/rPI4w3e+ybY+YPn61tX/6xrG1P04tr3wYs49YPrb27zd3nyy024lvlsh0LW47NA6IW1ZDkSGF28y5obA91GgPunQgXH67uVxrtHc3pktGe7i5vr85Pei2Bl2vv9sPRSPqNz2hmPZDLKHePNTyRi7PmgYSVCSi6UEzlCUpm8E5la8Qr8CaHnAFwxJUUrAsG6e9uGD6UGVdzreoCVW2EwsoNrErSiBXRDnV72qXL4LeInt/TNf7WEXTUkoiag55l5Stypolc3q3l+F41uhZ66cOabLLW+wi8WYJZbJZVvgunMqz5bya2yLcZjQHjLnt7tLORmfIvTTcXHtn7qcDc4/eX707ZiztZNOzL078+PLoUnOgnu558+rLE525QePsQDfkjanfsYJ7Fat3hL5ej8SD2WyR70JyCugpkteMNHB749KOxqWdYWdPeH3vFGNt2F3a8Yoh939h3Nse",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.69,
+    "bass": 0.54,
+    "other": 0.42
+   },
+   "lyrics_proven": true,
+   "clip": "hook_12.mp4"
   }
  ],
  "menu": {
