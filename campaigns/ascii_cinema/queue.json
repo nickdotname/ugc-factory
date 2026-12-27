@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T09:33:17.566580Z",
+  "generated_at": "2026-12-27T11:49:34.431918Z",
   "items": [
     {
       "id": "fe6ba801-6816-4978-a3a4-c4978a667684",
@@ -49,6 +49,94 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "1467be40-a8e0-45eb-bd2d-c286c7f35b02",
+      "scheduled_for": "2026-12-27T12:05:00-05:00",
+      "rendered_at": "2026-12-27T11:49:34.431918Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-27/1467be40-a8e0-45eb-bd2d-c286c7f35b02.mp4",
+      "caption": "the front of a house falls on him and he stands in the attic window\nBuster Keaton, Steamboat Bill, Jr., 1928. every frame redrawn in letters\n🎧 Passage (Waiting) – @close__quarters #asciiart #silentfilm #busterkeaton #filmhistory #stunts",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.477,
+        "anchor_y": 0.254,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "passage_waiting",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "song: Passage (Waiting) by @close__quarters, off the album EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 6000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "2a069951-7400-42a8-b8b1-8d0db8a4d198",
+      "scheduled_for": "2026-12-27T15:45:00-05:00",
+      "rendered_at": "2026-12-27T11:49:34.431918Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_cinema-2026-12-27/2a069951-7400-42a8-b8b1-8d0db8a4d198.mp4",
+      "caption": "The Scream, sorted by colour, in ASCII\nthen every mark goes home\nascii art · creative coding · generative art · python art\n🎧 Epilogue: Dismissal – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "title": null,
+      "parts": {
+        "hook": "hook_07.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.307,
+        "anchor_y": 0.403,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "epilogue_dismissal",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 8000,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
