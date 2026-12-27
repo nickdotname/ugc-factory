@@ -8718,6 +8718,70 @@
    },
    "lyrics_proven": false,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s10_fits_659908.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "fits",
+   "seed": 659908,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.3684,
+    "t1": 248.7321,
+    "host": "australia",
+    "pieces": [
+     "Turkey",
+     "France",
+     "Spain",
+     "Sweden",
+     "Japan",
+     "Norway",
+     "Germany",
+     "Poland",
+     "Romania",
+     "United Kingdom",
+     "Greece",
+     "Iceland",
+     "Portugal"
+    ],
+    "landings": [
+     65,
+     131,
+     196,
+     262,
+     327,
+     360,
+     393,
+     425,
+     458,
+     491,
+     524,
+     556,
+     589
+    ]
+   },
+   "knobs": {
+    "host": "australia",
+    "inks": "cool",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrV0ztT20AQAGCdf4G1h3vp9tRLRrJbC/zAQxMbZGQ7DeAHLk3GhpSQMKElZpi0BCa94/yC/LLsnawYh9DQZKK50eydXvvdrgyDGdl0GIxlgVnA9BS3cFDrD6q9qASQr6Dngws0mMWHxy0MJXgIJc5sDp6PRzE2pL4K0OzmfnZ5A9XULuTm3Y15ACEHlzOXm16ReVI/pabM40Dvp8DSn7aYOgss71c2Q0GxkaWvo8ijqWJjlS3F6kgyf3ZklxZ9J4nM9KkM2BBVe9rFmAiw4YMHNOhmvlUhFw8RQqkgnpQfOnIsFdMCiu8u3+KhZtr14NtZbl7ULlDnsE4u00MzsdBiCUwXUhenrwsbxKYvXLXDJAWBwkNNVkmaNphJwmtFWTtY9sml9UH7qV39fokZEIAtgSBUI5djs4oNR576nKpWApYPnB+d4J6KgswOnMVoctp17h2C8L33rU9TZ76rdsAFZxzI8S6/wGQHmJUhKbN9ZXSVUe2SSy5BLlRTlYmC2MuYmQDKpWO9nlz6k/zyoBuiWn/aIldG1wshHwibaFKEEps7wcOB6j3qomDYutupfG2r5POdQX84edfJfa9R8oXH8+H5VXC/y8eSiWrxsubcdDeIXNJNYmX4YZHZmBZLZWiSS6Qu3T9k+e3SI20qZRTETBYTo2mZzyxrK/S2xDV4A8q11yIXesoFeX+0aBcWcdJ7UBtW7naizx1OzK3uNDqZHHecRQyhU3g8+zK6Kszq8kYyHNZuT4JZO7ooJr1nWIBHdfrXktrR1HQzlD+xtreXffg31yrhxJLGAl7h0vVaujyUvZODWeo6GF63+63ZSLma3Wn88arXDh7IFZDr+lWu8n75H7ni6hPXWTtauvZi5erHS9etckWTmrzBxNW6jVcuG/yXXfhfuVS9LgurevWqz1xQ9svKte1vlszXuX4Bpc36Uw==",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_24.mp4"
   }
  ],
  "odds": {
