@@ -853,12 +853,13 @@ targets:
     trial: true                # 2026-12-15: trial lane, like marble
     per_night: 0               # 2026-12-21 Muse builder: 114-143 views (n=5, 2.4-2.9 s watch, the page's shortest): retired early, before the holidays end. 1 from 2026-12-13
     join: 30
-  - campaign: physics_sims     # studio/squeeze_video.py (2026-12-27): something squeezes on the beat, what it catches becomes two, the ring goes on the drop
-    style: squeeze
-    paused: true             # until Dylan has seen the samples. When it goes live: style_quota squeeze 1, out of dominoes
+  - campaign: physics_sims     # studio/crush_video.py (2026-12-27): an octopus closes her arms on the beat, what is between them becomes two, the ring goes on the drop
+    style: crush
+    paused: false            # live 2026-12-27: Dylan saw the sample ("This is all good")
     trial: true
     experiment: true
     per_night: 1
+    weekly: 3                # one machine so far, and copies stay a week apart: daily when there are more of them
     join: 24
   - campaign: physics_sims     # studio/ring_video.py (2026-12-27): a drum, two cymbals or a frying pan doubles what is in a ring on the beat, until it goes on the drop
     style: ring
