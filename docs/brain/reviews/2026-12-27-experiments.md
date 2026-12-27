@@ -36,7 +36,7 @@ Nothing. Every verdict below is on a page moved today, under 8 posts, already at
 ## Every live page has a test running
 
 Untouched pages each still have one: circle.atlas (pentip, mystery), zoom.into.art (madeof), sonic.dancer (five), tiny.code.loops (bauhaus),
-eye.trick.lab (stillswim, afterglow), rotation.illusions (seven trials), toon_edits (math3d), nyc.daily.aesthetic (nycdata, held, slice).
+eye.trick.lab (stillswim, afterglow), rotation.illusions (seven trials), how.does.that (math3d), nyc.daily.aesthetic (nycdata, held, slice).
 Without one: rocket.league.lit (waits on clips), the five notes pages (1 a day since today, the voice is the test), ascii.cinema.tty
 (its new self-sorting paintings are the test, #750), ascii.terminal.dreams (Dylan's test until 12-28).
 
