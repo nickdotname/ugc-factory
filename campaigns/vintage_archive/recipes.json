@@ -2809,6 +2809,100 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_spots_344060.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "spots",
+   "seed": 344060,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "t0": 56.156,
+    "t1": 79.109,
+    "place": "flats",
+    "spots": [
+     0.0,
+     0.384,
+     0.538,
+     0.846
+    ],
+    "sound": {
+     "lufs": -14.0,
+     "peak": -1.5,
+     "true_level_db": [
+      -59.2,
+      -53.7,
+      -53.6,
+      -37.4,
+      -37.2,
+      -33.6,
+      -31.6,
+      -25.7,
+      -25.4,
+      -18.6,
+      -18.6,
+      -19.6,
+      -2.2,
+      -1.4,
+      -1.3,
+      -1.0,
+      -0.7,
+      0.1,
+      0.5,
+      0.0,
+      -2.1,
+      -24.9,
+      -51.0
+     ],
+     "heard_level_db": [
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -10.0,
+      -8.7,
+      -8.6,
+      -6.3,
+      -6.3,
+      -6.7,
+      -0.8,
+      -0.5,
+      -0.4,
+      -0.3,
+      -0.2,
+      0.0,
+      0.2,
+      0.0,
+      -0.7,
+      -8.5,
+      -10.0
+     ]
+    },
+    "trial": true
+   },
+   "knobs": {
+    "place": "flats",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqFVc1u20YQJkXJznGXpGyn6IG7pAQDOVS7pO1ruCv/AO1FEumkx1ginebWWJbknho4iahbCzjRT45BW8kP0CJtXqB9h577Gp0llbRADx2MFrPDJWd25vtGv/3xfvFukU1H54Pz+Mn723dvJsvJcDxM03g4W8yXk/lqMX8b+Gzfe7Rvtmpm6OKGaXWPj77eD3qHbmhhduD1z63eUSQDk7nWo32rOMZcN6zJg3PpY2Ii6h2ZD5pP6yS0ccsmtHYo4IhNO3u+CPzh5elwPMpumr5PqevjEqEuxRheJNLj0UmWTTM4cN6nsp7Ol4vJbDIaj7hFeD3Npso+f0qoBUqbhzEIvEhBTPgRiE5K/+jgy/FsNJxPZqtrh1V4f7f9Yrfdr7GuTUSF9Hfar3bDru2wEmIbzvOd8KKibFLCF3fPXtdFx0JOCYk74fLz11GNsJKGdMTvtF7YDGlKdA2JDYdgZSPYwHdKyNELW3NK65VYGJSZua2eIqIjnB/DKm0lUIG1zfOVFG7uu0pdKBUYvgwC2fRl+ng2z7Lbxer2x14qeTOQ8dFl9ng6H011lRUuIW443CCoiFZuRNX7URGwhKKTq9XVt+tHhhPth5GuY25yl/CSFwUNhC3ePIwCxk1MIC/qNePj5PI4GnT8vORJChInh/FpnMRr7fiFQIKg+S1cypUmIr8cdBh+FhdQfJtJmwnoqc06NV4oeMZfzVaTMcDw9hXv2ET5q0ypTaCbzIB0UQirjnXDaRvQREeUEDVJd6fNt8PupuDbnekXyz9/T95d9aeSND0B2TBbNmtMVCOKUNEcYpD4KE5PkzRpqktuxdGeHBzKKODSpb7nR0Fhq+JTi0vohMchEPV8aBX4sUF9olALPqw0B0GOif9K+jDLhgqH82vCt2kvIMJTdWhXyfe7OCxj5pFwEz/zNAAPgATWRhkMLKpQKwSFcgxgEGZV3AIsmVpo4hDDVsEI6eDBwiWCYMBbdBQnD4fjPlX3spvSBwxRkjeS/gtr/yPqhUIxKiClI3W1zUhgjX4yAxhLor1U/BqsgF/zS2FiRdIqh7XjKeKQikwkkXX53EJtm7Oqz2168dlNaGiOgUBbVe2vQLWV5VfmZdQuI1YhYGtlTsooLKNugGHwvDhpX54kPw0Hg8fRD8f87U46fTLmu/RsiwIkACeJIF2COJSrSrouIRVoELve5WyD/XLvuk9ItM0uLNTdDp/fPQMOQKA1FHSNYe0jZ1Fe/96JmotZls2eKScwtyDyWvW1ofwf7OJT9+/IG7n+mrOBewfN0Fyfb1T8ro8b+eFGGXOPhpbW97VoL45P0/SR5mxyYfkKVBhDqVtbFDqbi6YZ2lldfIRT+15643zYVOjPvTx6vmt9mgBc4+PL+TfL2+xlej+fMQS4JS1C4gfj0cvhZLGaf8d1U7EV6LnsAbppTkmeKwO7syV6daUdj0ErWRmmiSOAehoCrPNyTj0TxSeD4ZPpr2+Wq6sxt/ngOBlEETAucmGqw7ziGFIzCDG43JPRvgSW5ZyCMeFLCO/mMw4Yx9V/AaTjlEnvIGpv+11LDVLNwB0bC8CPpv0NJa5L/A==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "offers": {

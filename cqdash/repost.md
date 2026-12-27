@@ -6,11 +6,11 @@ For each one you want: download the video (the link), post it from @close__quart
 
 | # | account | song | views | shares | saves | follows | what | video |
 |---|---|---|---|---|---|---|---|---|
-| 1 | algorithm.races | Talk | 191338 |  |  | - | plow fuel · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4) |
-| 2 | algorithm.races | Prologue: Before | 81256 |  |  | - | mower campsite · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4) |
+| 1 | algorithm.races | Talk | 193406 |  |  | - | plow fuel · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4) |
+| 2 | algorithm.races | Prologue: Before | 83857 |  |  | - | mower campsite · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4) |
 | 3 | digital.petri.dish | Fixation | 61219 | 1 | 4 | - | satisfy groove · scoop · lilac · rings | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/ddbd175d-8ade-4959-990c-ba25ff510744.mp4) |
-| 4 | algorithm.races | Won't Be the Same Again | 36419 |  |  | - | vacuum kitchen | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4) |
-| 5 | algorithm.races | Notta Problem | 28370 |  |  | - | vacuum hall · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4) |
+| 4 | algorithm.races | Won't Be the Same Again | 39743 |  |  | - | vacuum kitchen | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4) |
+| 5 | algorithm.races | Notta Problem | 29158 |  |  | - | vacuum hall · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4) |
 | 6 | digital.petri.dish | Hair of the Dog | 17569 | 0 | 4 | - | satisfy groove · scoop · cocoa · petals | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4) |
 | 7 | psychedelic.station | Epilogue: Dismissal | 1407 | 14 | 2 | - |  | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4) |
 | 8 | psychedelic.station | Epilogue: Dismissal | 494 | 14 | 3 | - | tripintro grace · Family dinner / the roast is staring · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4) |

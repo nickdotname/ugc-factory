@@ -11660,6 +11660,39 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s03_gags_192833.mp4",
+   "song": "full-ride",
+   "section": "s03",
+   "style": "gags",
+   "seed": 192833,
+   "window": [
+    77.6,
+    92.2
+   ],
+   "plan": {
+    "t0": 77.6,
+    "t1": 92.2
+   },
+   "knobs": {
+    "opener": "none",
+    "verse": "popup",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNpVVNtv21QYT3cRIF7ijq2bBmh2W9oxkBY7Y0kLEovttksHErWdS9sh0dhuekGg1XHaphsC4svWtQiN+NIUntbGbrs31jrpBC9oa5Ih3hgkBd5p+w9wPyndGJ9+OjrfOTqyv+/7/X4u12NRBwEYlyDIXctoHGPCHBNAaunBsJXSS9O6zYdQGDKm8nO57MSybVAhMkrllexK8X58WSbGCCulTKzfX7k3Z4vxpqCsnTevOctLK87gx4zcn6tc2fzpvlM2DYZnluZzhZRkqwofZ4hh21SNq4Y6Lg8qMk+yBBnzkixJRszl0p3l0vpyYX0ub0ghhg8xHENzDEPjyGMB//vPjwdUjyBNBLhy1bkwBFYnFDEu4mdo2q9wQcOelA0xxA9ydLtdnc+XrzvGQCPfZ2+uFJZsszCXSCbx4uVSeXqh1KtZg1yiTSjP56zuz/SgxgcVa3SxOpUrpSQrrsjRRPny2vbMaj7JJ0U6ebm88/UPf07aibB33FDNa3YhaxmgLnW5g2W8OIPhDBNWVyrfAmR/vJPduDNuJNWr5pxtWpNJ0zDRRgz34vgZJIDAKOw6sc8F73PDdW6o7v9F7m/EO8MMhcC7x8XlCV1PpjkvAkHwc1cfzJvVbHxNwnAEcq4b5Vul4nTydgxBj+v5lF5I6XlpEEOR4qhUnS1uf56rjLPos1quf7H0drE64+g9sN4rqqpSTBl6ZBBrYfWI0PHaRjVHhdAeq1cyopI9LMtk7ExLjPFSpJcmSTrUwfEhTuTByjBkbUZoIwCKg7UectfVatlDnQuk7kebOgg+BKMQhNVD0CEYOoBizTgOQ5Crdsu1a6CHOg67nhyT29LVmfLmygLeiDIEy1/I7XxVNDrH9GbEHM2Xs866LB0+O1aMC5FwZojO+AJC4Y2cOeLEw5lrnNT52pfl+Uw+mCm/e68Q/ajiV+91v3X3+Rtbb9643XB6aUnO9QkLx99ZaPEMHLf1aMKalK0hUY+wBSOh8DTV7KGaYeqUvZ7NFwxWOBazkoGlLBhxQQ97tBf5hRDHdIrqhAzeJjpQTz0E+o8f9siv9FBNMPoMluwaK03ZBTkAQZDdv/jg4sb9dZv2S0pUsqKx/AWnNNhDB5XyTLF63eF9l+SXrPywtjP7YDuetts+3l5xdm5ZlRnLGb1pvVGqXMn9+kHu909WK/4Be15fHRHvjSprvSzVetWZ5DLnaS1CSa94JH9MaqHks5TwQiDWQKePnBAaPMLRc0JDQGo9lz7ak2nt0doNiSBosgaGJECZcD1UA+DevofDeji7XfphuE/d010dpAybyTH0ETeZLtX8FKrt9kEEsXeuTBraeUYXsNqrp++UTWrsJH7DR4BULczlOjn6bCCBYa6npvPmW2t+Vmju4AaQn7/b3np3rRI9xyXD9JW///7lj61ZZ2tYSpOdf333284XQHqLWhdNv1fZzEob/ZncUGKNJzdXKT0Yc17dcCIJIWgyNMqeHKi0C2wnrcdF9Bk41kBJXi8bHJcvudGDJ1AvGniBcf3fD+F6QEEQbgRwskZRRCBQCFB0P8T6mM+6MC0SoJqQuxe574doRyU+PAbffFn8/qLujKiaj1rtprZmjdKUYU3SxamcPets38rnU0Z+aq04pFRnN3ayVHWOqk5Lcp9eSglrF5xMG6uHMWtEqnSnF/09GX8i1irqUfxmkFhoS+ghRhxH3n/CBbDQp9SEFubEsCjyDJADemhXbodgBEwNcu3JbVdfKEiBpaNAYqAuN9qE0Z0YS+Kg82xbQu6K6eeFjN8zdor+ppvQ+jQpgn96DN0YFdNtl8SATwsmNt7UShouduBiv1WacQrZJblXkcOclVovZNcLS4LcEeg5QgMfA/4J9EId9gAHViaU5CDHkTjrBV/klEhM9rFAwpaPpb3e1w+4Tx9wnzuI0mRYDtNCF5H24dpQUowhuBcjdj2QakT+Jd4uD4EH/uchoK5/AKhciI0=",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.69,
+    "bass": 0.69,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -12280,7 +12313,8 @@
    "verse": [
     "woodblock",
     "bakery",
-    "manuscript"
+    "manuscript",
+    "popup"
    ],
    "opener": [
     "none",
@@ -13050,7 +13084,7 @@
   },
   "gags": {
    "verse": [
-    "manuscript"
+    "popup"
    ],
    "opener": [
     "none",

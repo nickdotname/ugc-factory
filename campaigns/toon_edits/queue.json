@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:32:49.201891Z",
+  "generated_at": "2026-12-27T09:33:12.857154Z",
   "items": [
     {
       "id": "3c84dd43-b108-4936-8cf9-f8e25d75b940",
@@ -132,6 +132,49 @@
       "first_comment": "track: Hair of the Dog. band: @close__quarters. album: EDUCATION, out now",
       "caption_knobs": {},
       "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "aed02c72-7c3d-4c63-8d0b-fbe26ef4ff68",
+      "scheduled_for": "2026-12-27T17:38:00-05:00",
+      "rendered_at": "2026-12-27T09:33:12.857154Z",
+      "video_url": "https://factory.nickbenak.com/v/render-toon_edits-2026-12-27/aed02c72-7c3d-4c63-8d0b-fbe26ef4ff68.mp4",
+      "caption": "turn it round until it makes sense\n🎧 Subway Maintenance – @close__quarters #math #geometry #3danimation #mathvisualization #stem",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.523,
+        "anchor_y": 0.546,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "subway_maintenance",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "♪ Subway Maintenance — @close__quarters. fifteen songs on EDUCATION; this is one of them",
+      "caption_knobs": {},
+      "cover_at_ms": 8000,
       "posts": [],
       "captions": {},
       "titles": {},

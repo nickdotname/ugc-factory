@@ -1,116 +1,6 @@
 {
-  "generated_at": "2026-12-26T11:33:33.613777Z",
+  "generated_at": "2026-12-27T09:33:21.864657Z",
   "items": [
-    {
-      "id": "01b00c6d-b030-4951-877b-26af0d8c1656",
-      "scheduled_for": "2026-12-26T12:30:00-05:00",
-      "rendered_at": "2026-12-26T02:31:28.623402Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-26/01b00c6d-b030-4951-877b-26af0d8c1656.mp4",
-      "caption": "the same 20 seconds of Suspended, with everything but one part taken away\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.75,
-        "anchor_y": 0.662,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "suspended",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "Suspended – @close__quarters. one of the 15 songs on EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 8000,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-c782d772-e55b-4019-b472-fac9e665c8aa",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T16:10:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "the same 20 seconds of Suspended, with everything but one part taken away\nSuspended – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Suspended — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "8ecf31d1-f108-4a74-872c-14ccb4da8fbc",
-      "scheduled_for": "2026-12-26T16:10:00-05:00",
-      "rendered_at": "2026-12-25T09:33:59.376748Z",
-      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-25/8ecf31d1-f108-4a74-872c-14ccb4da8fbc.mp4",
-      "caption": "Talk with the power cut, then the drums come back on, then the bass, then all of it\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
-      "title": null,
-      "parts": {
-        "hook": "hook_09.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.332,
-        "anchor_y": 0.413,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Talk by @close__quarters, off EDUCATION",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "dylancantor23_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-51bc2cd1-d2af-4518-9334-8863e15e61d2",
-          "last_error": null,
-          "scheduled_for": "2026-12-26T19:50:00-05:00"
-        }
-      ],
-      "captions": {
-        "instagram": "Talk with the power cut, then the drums come back on, then the bass, then all of it\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
-      },
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "417e137e-f6b0-41d7-85dc-e319a3f11efd",
       "scheduled_for": "2026-12-26T19:50:00-05:00",
@@ -269,6 +159,141 @@
       ],
       "captions": {
         "instagram": "the same 20 seconds of Evil Close Quarters, with everything but one part taken away\nEvil Close Quarters – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Evil Close Quarters — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "f5692240-dc39-474b-b405-352fa13754c8",
+      "scheduled_for": "2026-12-27T19:50:00-05:00",
+      "rendered_at": "2026-12-27T09:33:21.864657Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-27/f5692240-dc39-474b-b405-352fa13754c8.mp4",
+      "caption": "Full Ride with the drums on their own, then the bass on its own. then the room\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_08.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.55,
+        "anchor_y": 0.54,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "full_ride",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Full Ride – @close__quarters. one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "Full Ride with the drums on their own, then the bass on its own. then the room\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "a9559aa4-a820-49ce-99aa-dd3b8b72f690",
+      "scheduled_for": "2026-12-28T12:30:00-05:00",
+      "rendered_at": "2026-12-27T09:33:21.864657Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-27/a9559aa4-a820-49ce-99aa-dd3b8b72f690.mp4",
+      "caption": "you never get to hear a song this way: Won't Be the Same Again, one instrument at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_20.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.407,
+        "anchor_y": 0.328,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "wont_be_the_same_again",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "🎧 Won't Be the Same Again by @close__quarters, off EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 9000,
+      "posts": [],
+      "captions": {
+        "instagram": "you never get to hear a song this way: Won't Be the Same Again, one instrument at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
+      },
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "27aa018e-8efe-4666-ae3e-ffc62a714a16",
+      "scheduled_for": "2026-12-28T16:10:00-05:00",
+      "rendered_at": "2026-12-27T09:33:21.864657Z",
+      "video_url": "https://factory.nickbenak.com/v/render-cq_producer-2026-12-27/27aa018e-8efe-4666-ae3e-ffc62a714a16.mp4",
+      "caption": "the street signs are the real track names in Talk. yes some of them are just called audio\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.521,
+        "anchor_y": 0.652,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "Talk – @close__quarters. one of the 15 songs on EDUCATION",
+      "caption_knobs": {},
+      "cover_at_ms": 7500,
+      "posts": [],
+      "captions": {
+        "instagram": "the street signs are the real track names in Talk. yes some of them are just called audio\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
       "status": "pending",
