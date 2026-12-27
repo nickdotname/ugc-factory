@@ -154,7 +154,7 @@ class Film:
         for w_ in P: P[w_]['brow'] = P[w_].get('brow', 0) + .22 * talk[w_]; P[w_]['dy'] = P[w_].get('dy', 0) - 5 * talk[w_]
         if real: k0 = k1 = 0.; w = 1.; fl = {}; kk = 0.
         return dict(t=t, cam=tuple(c), trip=k0, trip1=k1, wave=w, swell=0. if real else lev * (.35 + .65 * kk), soft=o.get('soft', 0) if o.get('focus') != 'gran' else max(o.get('soft', 0), 9 * dm), far=o.get('far', 0), focus=o.get('focus', 'pair'), red=P['red'], blue=P['blue'], pri=P['priest'],
-                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')) and not real, lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, bare=st, arms=bool(o.get('arms')), **s.box(T, o), sky=bool(o.get('sky')), clear=bool(o.get('clear')), pews=bool(o.get('pews')))
+                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')) and not real or 'creak' in s.d and T >= s.at(s.d['creak']) + .95, lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, bare=st, arms=bool(o.get('arms')), **s.box(T, o), sky=bool(o.get('sky')), clear=bool(o.get('clear')), pews=bool(o.get('pews')))
 
     def box(s, T, o):
         """The casket: how much the lid jumps at each knock, how far it opens, how far his hat is out."""

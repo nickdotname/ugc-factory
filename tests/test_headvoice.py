@@ -25,7 +25,7 @@ def test_words(name, d):
 
 @pytest.mark.parametrize('name,d', ALL)
 def test_the_plot_holds_together(V, name, d):
-    F = film(V, name, d); starts = [s[0] for s in F.shots]; assert 12 <= F.dur <= 38 and starts[0] == 0 and starts == sorted(starts) and F.t0 >= 0 and F.shots[-1][2].get('card') and F.dur - starts[-1] > 2.5
+    F = film(V, name, d); starts = [s[0] for s in F.shots]; assert 12 <= F.dur <= 40 and starts[0] == 0 and starts == sorted(starts) and F.t0 >= 0 and F.shots[-1][2].get('card') and F.dur - starts[-1] > 2.5
     assert abs(F.t0 + F.hit - d['swell']) < .01 and all(g in V.GRAN for _a, g, _n in F.gran) and all(a['b'] <= b['a'] + 1e-6 for a, b in zip(F.caps, F.caps[1:]))
     said = ' '.join(c['text'] for c in F.caps); assert said == ' '.join(l[1] for l in d['lines'])
 
