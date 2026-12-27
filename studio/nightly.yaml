@@ -171,7 +171,7 @@ targets:
     trial: true
   - campaign: cq_band       # close__quarters, 2026-12-23 (studio/bandworlds_video.py): the two of them dancing in one take, they and the place
     style: bandworlds         # turned into oil paint, glass, thread, clay, paper, neon, a woodblock print, one a bar; the real footage on the drop.
-    paused: true   # 2026-12-27: its slot to the breakdown (first post 19 views; the page's styles all sit at 65-100). Paused keeps its stock. Live 2026-12-23: Dylan saw the samples ("Yes yes yes")
+    paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
     # 2026-12-23: words (the sung words, made of the world's own stuff; only lines in
     # studio/lyrics_confirmed.json are ever printed), film (the band's own Paris video for Won't Be the Same Again, a new stuff at every cut)
     dice: {words: {none: 0, sung: 1}, take: {dance: 1, film: 1}}   # both on since 2026-12-23 (Dylan: "apart from that all perfect")
