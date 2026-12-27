@@ -11413,6 +11413,42 @@
    },
    "lyrics_proven": true,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "fixation",
+   "file": "fixation_s02_medium_91766.mp4",
+   "song": "fixation",
+   "section": "s02",
+   "style": "medium",
+   "seed": 91766,
+   "window": [
+    80.3,
+    102.55
+   ],
+   "plan": {
+    "t0": 89.1151,
+    "land": 8.0,
+    "scene": "walk",
+    "lift": 2.6,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "walk",
+    "day": "mint",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNqVlc9PG0cUx/+NnqpeW/VUqZeopx4iklBfkkMSDCfSxKFw6g9KQiI1iBS7FlJCMXjZcCg/bLwLF0K8O156IWDvzC5SlQBmZ4YLpBh2hnulLn2zC0mlHqqsnkZvxuvd9/H3+551T8pQ6JhxKc0d6jDhNalOmLNLB+tUb9CpBtXrKs83iN4gZoPm6xRW/W14ggfMoYKHwgnYbg7L+PLQFhnEl7KlcFWwl08ynyyz52VDqzJs9V/8tjix1tOzIRcpQes/Xxwzrq/LaSkZZbUtnj7goyLigtRcVF7mD1UuIfaE3BTRiYxOkpPw9ESenkBCSQ2jJRHBDV6AKzaq2PkGNQOW31CVD8ZrPg6Vb/wPVz7h8qkHXEwAC6fsrz7LFyJBkydVoyjJaigFDYxyWLL0epVMuZMD89r4TO7GivdQCNIwbo0ZV9ZYXxhxKsiOk37FU8dQs6SYlFd46iiSZ1wRb0EuvIAYmPnACCAYxSBoSb2eoDiv4KT+d/E+XCYR/JiZfuBTxvkZSti+498/VoyK7uXdtjVnUMiwHuTLgdbIXJhBOh25Pl4cenrv8ozXFzLS0K7POh2vva5jqJnWGl5630+1opNIMowWXvCvDhMuJQd7c7oXQaIkg3VPxpIpIvp7dBofKrqK9b5cHmUAZboKKgHhDEIoXwBaSEOHMi85pwOd462u6t+rglO7enuMU7cyUvIMXM4MLXw/k0s3+TMBXKhtxut4DX5TAqG62b7Pu5THlC1xw08dS55wyVPZinGUCYVPVc4TEBtNJ6RgABf9lytGc5pned6lPpcgCqDlCTuXRCSuO98SsB+oo4LRYNEWsXaM0/5fLHtqlj0TxBxu3b7FsasNrEi3Whyp3vn6t6mB1xJaD9e9/lknfSCXYhC0NdC+L6cjpQgEeyNH1TmtYbYpEhCGldnA3uoGmXgP+is66zXYavbwje7C7VgORXRt/NIEdA38GLAduvC4PMXURZnT/GyiB0EKT4UxgUyaMO3qw3+mhOg6hNHhucOTdx8HxSfo05Y8wsVsCemlbGau2EtHfijZuQmx8cLIzhNrfiFrV0pruY4tz6S8sq5lqk56m9UwtD8zDnhnSxVPMAwj6RyALrEnYpmgZh3H00OFolukMpYpUlpbZJXKGF+ZjcTdIYS5HQ+3804xCUtAAOzovpBC5Vzg9StXOcxPCtPPXv742uToG64xENEa6S7cLAQf/mF2HsmjUvHH7ybuPGp8/pPWSyeHCwvZ0o10sHBvlpStTMauzD69f3OFKa7nA5dKufZDKJ75lOsHSG+COlAzhk81S+BkFCBkuGgxVJbTLFDEnixEPKQ1GxmKTmxGSXNJXznW9CR/6yjxL3eprTznYoIIPxbOY6z5YMh0Axjp8O+wqxe2Lw9bnWq28+bVRx98NN/WXe6D71pzbV/++oW18OCV1NF2quRmywK7xZtztXKpmLVReb1WWAZFkLahfYO13iPIAYcb26RWB7FAO7EpoRklC5KJpxTcFMqTTiAInszZSUPF5qTgw3fbPfEP+cY5nA==",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.89,
+    "bass": 0.58,
+    "other": 0.44
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -12022,6 +12058,11 @@
     "apricot",
     "rose",
     "white"
+   ],
+   "day": [
+    "blush",
+    "mint",
+    "noon"
    ]
   },
   "gags": {
@@ -12789,6 +12830,11 @@
     "apricot",
     "rose",
     "white"
+   ],
+   "day": [
+    "blush",
+    "mint",
+    "noon"
    ]
   },
   "gags": {
