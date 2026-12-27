@@ -338,6 +338,29 @@ Classic (`studio/lowpoly_video.py`, the fallback): a "what if" story told in big
 ## toon (rubberhose.radio)
 `studio/toon_video.py`: pre-1931 cartoons (footage theme `toons`, no Steamboat Willie, Barnacle Bill, Fiddlesticks, Accordion Joe) cut on the beat with a wash (bw, cream, pop, ink), punch, stutter, frame (tv or full; `fit` off 2026-11-28) and a caption (sung words, or our line; the line holds the top until the first sung word, so frame 0 always has words; `none` off 2026-11-28). Clip choice is vintage_video's Plan, but since 2026-11-28 every second the account has shown (CQ_USED, film time: a film's clips share its key) counts as unusable and an opener with no drawing in it (Canny edges < 4 %) is refused: the old Plan opened every video on one of the same three shots, two of five posted videos on a blank frame. `campaigns/toon_edits/shown.json` holds those three. Knobs: pace, punch, stutter, wash, frame, caption. **2026-12-08, frame `card`** (4 in 6): the whole 4:3 drawing, 1000 x 750 in a black rule on cream paper (or the pop colour, changing on each cut), the sung word under it; `full` (1 in 6) fills the phone but shows 42% of the drawing's width.
 
+## walkin (zoom.into.art; built 2026-12-25, target paused until Dylan has seen the sample)
+`studio/walkin_video.py` + `studio/walkin/`. A famous painting hangs on a wall with one thing wrong in it ("in the real painting, this door is
+shut": it is ajar, and a sunflower is leaning out). The camera goes through the frame, the picture is a room made of its own strokes, through the
+door is a room full of sunflowers with their backs to us, on the drums they all turn round, one of them is in the bed when the song sings "tucked
+up all in your bed", it goes under the red blanket, and the camera steps back to the painting. 17.7 s, Myth of Sisyphus from 34.951 s, bar to bar, loops.
+- **Exact from one place.** `bedroom.py` holds the eye (horizon, vanishing point, height) read off the floor lines, and every outline. Each thing is cut
+  along its painted outline and stands on the floor where its feet meet it. Every surface can show the scan projected from that eye; `film.exact(t)` is 1
+  while the camera is there, so frame 0 is the scan (door and flower aside).
+- **New canvas is his, not a model's.** `paint.py` quilts patches of the scan (Efros and Freeman 2001) over walls, floor and cloth he did not show;
+  contours are drawn with a bristle brush in his colours. The petals are strokes over the chair's yellow, in three mixes (gold, the bed's ochre, the chair's lemon).
+- **What may be said.** The left door led to the guest room kept for Gauguin (Wikipedia, Bedroom in Arles); "white walls with a decoration of great yellow
+  sunflowers": to Theo, 9 September 1888 (letter 677; webexhibits.org/vangogh/letter/18/534.htm). The room we show is imagined from that line.
+- **Sound.** The song is behind the door: low-passed until it opens, whole from the drums, shut in again at the end, so the loop has no seam. Steps, hinge, chair, leaves are synthesised.
+- **Drawing it.** `walkin_try.yml` (push to branch `walkin-try`, message `stills 0,45 60 12` `film 100 12`, or `patch RUN 84-150 100 12` to redraw a stretch of an earlier film): bake once, 14 machines, one join, results on `walkin-out`. Nothing is posted.
+- **The Starry Night** (2026-12-27, not drawn at full size yet): `village.py` (23 layers cut along his outlines, each upright and facing the eye, so from
+  the eye it is the scan), `night.py` (the film), `bake_night.py` (new strokes, each the colour of one he put in that thing, behind, above and below what
+  the picture shows; `--fetch` gets the scan from Commons), `render_night.py`. "a star fell / out of this painting": the big white star is gone from the
+  sky and sits behind the church, whose two dark doors are lit. In past the cypress, down over the roofs to the church; on Suspended's drums (7.69 s) the
+  star shoots up over the roof, goes once round the big swirl while the whole sky flows along its own strokes, and takes its place; back out to the whole
+  painting; it falls again (loop). 18.46 s, twelve bars, the master untouched. Dispatch: put the tree on `walkin-try` with the message
+  `starry stills 0,60,130,225,240,300,350,415,500,545 60 12`, look, then `starry film 100 12`; out comes `starry.mp4` on `walkin-out`.
+- **Another painting** is a new file like `bedroom.py` (outlines, planes, stroke sources) and a new `film.py`; `paint.py`, the slab, cloth, scan and hall code stay. A room with a clear floor works; a portrait does not.
+
 ## zoom (zoom.into.art)
 `studio/zoom_video.py`: a CC0 museum work (studio/art.py) on a wall, then a dive into one detail (a small face, else the busiest patch) on a bar line or beat 1-2.2 s in (2026-11-28; it was the first bar after 30 % of the clip, ~6 s of a still print), a second detail with `tour=two`, a pull-out at the end for the loop. The hook says where to look and is true of the picture. A work the account has shown (CQ_USED, or any earlier zoom video in recipes.json) is never shown again. Knobs: work, dive, mark, wall, tour, hook, **build** (2026-12-02, own dice, [[research/satisfying-artsy]]): none, or tiles: the work starts as 20 scattered pieces (4 x 5, 5 x 4 on a wide one) that snap home one after another with a small overshoot and a white edge, farthest from the detail first and the piece holding the detail last, ~2 s; a white flash round the work when it is whole, the gilt frame only then, and the dive on the first beat 0.3 s later (by 3.2 s). **2026-12-21:** at most 12 s, two stops 3 : 1.
 
@@ -1392,6 +1415,12 @@ Nothing is placed by hand except the last tidal stretch of the Elbe, the Oder an
 ## drain (earth.data.live, paused, 2026-12-22)
 `studio/drain_video.py`, `studio/earth3d.py`, `studio/animkit/skills/terra`: the whole Earth in relief, the sea going down 11 km on the beat, the song's name as the title (Dylan, 2026-12-22). Ground: NOAA ETOPO 2022 (public domain), height x22 and said so; the per cent dry is counted from it (`studio/data/earth3d/facts.json`, made by `scripts/build_earth3d.py` on Actions). Knob `route` (SUBJECT): pacific (Bering land bridge, Hawaii, the Mariana Trench) or atlantic (Britain joined to Europe, the ridge, the Puerto Rico Trench). `terra.html` can also draw `people` (where half a country lives) and `under` (earthquakes at their real depth): their renderers are not written yet.
 
+## pens (fourier.reveal, paused, 2026-12-27)
+`studio/pens_video.py`. What got out of the page's test audience (pentip, a mystery, one US state) held back what was being drawn and started on the
+drawing itself. This starts on one pen on its chain of circles; the camera backs off and there are 3, 14, 40, 48 of them; on the song's step up every line
+closes and the lower 48 states stand up in colour. The counter counts the pens in the frame. 90 circles a state, Natural Earth outlines, Albers map. It
+picks its own stretch (the beat with the biggest step up in level). Knobs: start (8 states), ink. 13 to 14 s, about 2 to 3 minutes on two cores.
+
 ## pentip (fourier.reveal, paused, 2026-12-21)
 `studio/pentip_video.py`: `portrait`'s faces, seen from the pen. One closed line, its Fourier series sorted by size, 700 circles tip to tail; the camera starts 17x in on the last one and backs away while the pen speeds up; the face is whole for the last two seconds and is never named. Knobs `work` (SUBJECT), `ink`. About 5 frames a second on two cores.
 
@@ -1647,3 +1676,12 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
   With the same grey picture and the same 11 s, this inducer beats stare's plain opposite by 19 to 46% in the model on draft stills of our four places (untested on people).
 - The carousel repeats every quarter turn, so 72 pictures make any length; lagoon and reef are filmed at 15 a second and filled in by flow.
   On the runner: carousel 10 minutes, lagoon 17 (whole job).
+
+## frog (@retro.vibes.arcade, 2026-12-27, a sample until Dylan has seen it): THE FROG GAME
+`studio/frog_video.py EPISODE OUT.mp4 [--beats 0,39.9,41 --sheet x.png]`, story and outlines in `studio/frog/episodes.py`. A numbered story in `jump`'s world: he wants the fly, the fly sits down on a piece of the game, he eats that instead, and the next level has to do without it. Level 1, 23 s, Myth of Sisyphus from 22.6 s: eight jumps, each 10x higher, the fly one tongue away every time; out of bounds in the song's quiet bar; the fly lands on the JUMP button; he eats it on the drop (beat 40); it goes off inside him.
+- `jump.html` has two marks, `CAST` and `EPISODE`; `build_jump.py` fills them (`frog.js`, `frog<N>.js`) only when the spec names an episode, so `jump` itself draws as before. An episode is `EP = {state, shot, cam, after, hud}`, written in beats.
+- The JUMP button is a thing in the world held in front of the lens (`onScreen`), so a tongue can reach it and he can swallow it.
+- Trap: in Pixelify Sans a small "fl" reads as an A ("the fly" = "the Ay"): FLY.
+
+## lights (@nostalgia.hub.vhs, 2026-12-27, a sample until Dylan has seen it): be home before the streetlights come on
+`studio/lights_video.py OUT.mp4 [--beats ... --sheet x.png]`, page `studio/animkit/skills/lights/lights.js` on the console kit. 21 s, Fixation from 16.1 s. A boy on a bike at dusk; the lamps come on behind him, one a beat, and catch up (ramp, slipped chain, a dog that joins in); his mother on the porch; the last lamp is his own and comes on where the song drops (beat 32). The clock is real: 8:29:4x to 8:30. `ON(i)` is when each lamp comes on, `VQ` how fast he goes.

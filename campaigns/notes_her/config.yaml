@@ -76,7 +76,7 @@ posting:
   fan_out: true
   # Both switches are ON so nothing can post until you have looked at a
   # sample. To go live: paused -> false, then dry_run -> false.
-  paused: false                # tokens checked with ig-check 2026-11-24
+  paused: true   # 2026-12-27, Dylan: stopped (no new follower since 12-23, two likes a card). Was                # tokens checked with ig-check 2026-11-24
   dry_run: false
 
 video:

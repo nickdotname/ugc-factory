@@ -1,4 +1,6 @@
 {
+ "walkin:starry": "Van Gogh's The Starry Night (June 1889, MoMA) as a 3D valley of its own brush strokes, built by us in Blender. In the painting the church has no light on; the star falling into the village and flying back is our story, not his.",
+ "walkin": "Van Gogh's The Bedroom (1889, Art Institute of Chicago) as a 3D room of its own brush strokes, built by us in Blender. The left door led to the guest room he kept for Gauguin; the sunflower room is our imagination of his letter.",
  "oddone": "a grid of small animated pixel things all doing the same move to the music, except one. Viewers hunt for the odd one; rows are numbers and columns letters, so a comment like 'C4' is their guess",
  "tests8": "a short pixel-art ear or reaction test played to the song; the viewer tries it with their thumb or ears and a number or letter in a comment is their score or guess",
  "kickgame": "a pause game: you try to pause the video exactly on the kick drum",
@@ -35,6 +37,7 @@
  "physics": "a physics simulation of bouncing things hitting on the music",
  "math": "an animated piece of real mathematics",
  "reveal": "circles spinning on circles whose tip draws the outline of a country or state (a Fourier series)",
+ "pens": "48 chains of spinning circles, one for each of the lower 48 US states, each drawing its own state border at the same time; it starts close on one pen and ends on the whole map",
  "pentip": "circles spinning on circles whose tip draws a famous picture in one line",
  "harmo": "a swinging pendulum drawing a pattern in coloured ink",
  "tripintro": "a cartoon story of two guys on a very strange trip",

@@ -179,7 +179,7 @@ def test_a_slot_near_the_show_is_moved(push, hour, minute) -> None:
 def test_every_target_and_slot_of_the_page() -> None:
     targets = [t for t in yaml.safe_load((REPO / "studio/nightly.yaml").read_text(encoding="utf-8"))["targets"] if t["campaign"] == "nick_studio"]
     assert all(t.get("trial") is True for t in targets), "only the show may be a regular reel here while it runs"
-    assert {t["style"]: t["per_night"] for t in targets if t["per_night"] and not t.get("paused")} == {"sides": 1, "skit": 1}
+    assert {t["style"]: t["per_night"] for t in targets if t["per_night"] and not t.get("paused")} == {"skit": 1}   # 2026-12-27: sides off
     account = load_accounts(REPO / "accounts.yaml").by_name("nickdotname_ig")
     assert account.trial_lane and account.trial_graduation.value == "MANUAL", "SS_PERFORMANCE puts a good trial on the grid"
     config = load_campaign(REPO / "campaigns", "nick_studio")

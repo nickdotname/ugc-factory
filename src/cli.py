@@ -3589,7 +3589,7 @@ def _trial_lanes(campaign: str) -> dict[str, Any]:
 # 2026-12-19: `progress` first (satisfy-counter.txt: lines about the counter are only true of a video that has one; it beats
 # the scene's bank) and `kind` last (illusion-walker.txt). A value with no captions/<style>-<value>.txt changes nothing.
 # field: psy-mandala / psy-pour (2026-12-02); length: reveal-long (2026-12-19: its lines promise what only the long video shows)
-BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play", "verse", "question", "night", "stunt")   # stunt: stunt-<stunt>.txt (2026-12-24: each caption names its film); night: held-<night>.txt (2026-12-23: the 7 must not post under #ltrain); play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
+BANK_KNOBS = ("progress", "scene", "field", "length", "kind", "story", "topic", "script", "plot", "play", "verse", "question", "night", "stunt", "mode")   # mode: breakdown-<mode>.txt (2026-12-27: "everything but one part taken away" was posted on a video of five rooms); stunt: stunt-<stunt>.txt (2026-12-24: each caption names its film); night: held-<night>.txt (2026-12-23: the 7 must not post under #ltrain); play: artplay-<play>.txt (2026-12-22: written 12-08 and never read, every zoom.into.art game drew the same three lines); script / plot: spirit-<script>.txt, tripintro-<plot>.txt (2026-12-21: the caption leads with that video's own opening question); story: blox-<story>.txt (2026-12-19: the hook names the town's rule); topic: math-<topic>.txt (2026-12-19: a line true of that explainer)
 
 
 def _clip_banks(config: CampaignConfig, campaign_dir: Path) -> dict[str, dict[str, str]]:
@@ -5544,6 +5544,29 @@ def _paused_campaign_hold(log: Any) -> Callable[[dict[str, Any]], str | None]:
     return hold
 
 
+#: Instagram gives a page trial reels at about this many followers.
+TRIAL_FROM = 200
+
+
+def _trial_first(accounts: list[Any], env: dict[str, str], path: Path = Path("cqdash/followers.json")) -> Callable[[dict[str, Any]], bool]:
+    """Whether a held post goes out as a trial reel although nothing marked it (2026-12-27, Dylan: "Any account that hits
+    200 needs to use trial reels immediately"): the page has the trial lane and, by its last count, 200 followers. Films
+    booked by hand (they carry ``about``) and carousels go out as they were booked: a series has to show on the profile."""
+    try:
+        seen = json.loads(path.read_text(encoding="utf-8")).get("accounts", {})
+    except (OSError, ValueError):
+        seen = {}
+    big = set()
+    for a in accounts:
+        days = seen.get(a.name) or {}
+        if a.trial_lane and days and (days[max(days)].get("followers") or 0) >= TRIAL_FROM:
+            big.add(_account_channel(a, env))
+    return lambda item: (
+        str(item.get("channel_id")) in big and not item.get("about")
+        and not item.get("image_urls") and not item.get("collaborators")
+    )
+
+
 def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
     """Send every held Instagram post whose slot has arrived.
 
@@ -5604,10 +5627,11 @@ def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
                 print(f"{name}: {state.depth} held, next due {state.next_due}")
             continue
         publisher.checkpoint = checkpoint
+        more: dict[str, Any] = {"trial_first": _trial_first(accounts, env)} if isinstance(publisher, InstagramPublisher) else {}
         try:
             changed = publisher.publish_due(
                 channel_ids=set(names), send_next=bool(getattr(args, "now", False)),
-                hold=_paused_campaign_hold(log),
+                hold=_paused_campaign_hold(log), **more,
             )
         except VcsError as exc:
             # A claim was refused: another run holds that post. Everything sent

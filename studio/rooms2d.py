@@ -9,8 +9,8 @@ accent at a time; drawn at 360 x 270 and blown up three times with no smoothing)
     car       the back seat at night: the road coming at the windshield a dash a beat, streetlights going over, the
               driver nodding on the kick, the head unit showing the sound as bars and a light for each part heard, the
               air freshener swinging with the bass
-    phone     a phone lying on a table playing the song: its screen, its little speaker, rattling on the kick
-    door      the hallway outside a party: a closed door, the light under it thumping with the kick, the frame on the
+    phone     a phone lying on a table playing the song: its cover the sound as bars, its little speaker, rattling on the kick
+    door      the hallway outside a party: a closed door, heads going in its frosted glass, the light under it thumping with the kick, the frame on the
               wall shaking with the bass
 
 state: accent (r, g, b), cols {DRUMS, BASS, VOCALS, REST: (r, g, b)}, heard (set of those names), kick, drum, bass,
@@ -258,9 +258,10 @@ class Room:
         scr = [R(-56, -96), R(56, -96), R(56, 92), R(-56, 92)]
         d.polygon(scr, fill=(16, 19, 40), outline=FAINT)
         art = [R(-40, -80), R(40, -80), R(40, 0), R(-40, 0)]; d.polygon(art, fill=lerp((16, 19, 40), acc, 0.35), outline=acc)   # the cover
-        for k in range(5):
-            a = 0.3 + 0.12 * k; d.line([R(-40 + 16 * k, -80), R(-40 + 16 * k + 30, 0)], fill=lerp((16, 19, 40), acc, a))
-        d.text(R(-40, 8), st.get('title', '').upper()[:14], font=self.font, fill=EDGE)
+        for k, v in enumerate(st.get('bars') or [0.0] * 14):                    # the cover is alive: the sound as heard, low notes first (2026-12-27: it lay still till the first kick)
+            x = -36 + k * 5.3; v = float(v)
+            d.polygon([R(x, -6), R(x + 3.4, -6), R(x + 3.4, -8 - 64 * v), R(x, -8 - 64 * v)], fill=lerp((16, 19, 40), acc, 0.45 + 0.55 * v))
+        d.text(R(-40, 8), st.get('title', '').upper()[:16], font=self.font, fill=EDGE)
         d.text(R(-40, 20), 'CLOSE QUARTERS', font=self.font, fill=DIM)
         prog = float(st.get('prog', 0.0))
         d.line([R(-40, 40), R(40, 40)], fill=FAINT); d.line([R(-40, 40), R(-40 + 80 * prog, 40)], fill=acc)
@@ -284,9 +285,16 @@ class Room:
         d.rectangle((dx0 - 6, dy0 - 6, dx1 + 6, dy1), fill=(13, 15, 31), outline=DIM)
         d.rectangle((dx0, dy0, dx1, dy1 - 2), fill=(15, 17, 35), outline=DIM)
         for (a, b, c, e) in ((dx0 + 10, dy0 + 10, dx1 - 10, dy0 + 70), (dx0 + 10, dy0 + 84, dx1 - 10, dy1 - 14)): d.rectangle((a, b, c, e), outline=FAINT)
+        thump = max(kick, 0.6 * bass)                                          # the light under the door thumps with what gets through
+        gx0, gy0, gx1, gy1 = dx0 + 10, dy0 + 10, dx1 - 10, dy0 + 70               # its frosted glass: the party on the other side, heads going with the beat (2026-12-27)
+        d.rectangle((gx0, gy0, gx1, gy1), fill=lerp((15, 17, 35), acc, 0.30 + 0.30 * thump), outline=DIM)
+        beat = float(st.get('beat', 0.0))
+        for k, (px, r, up) in enumerate(((16, 8, 30), (37, 9, 36), (58, 8, 27))):
+            bob = 3.5 * math.sin(math.pi * (beat + 0.33 * k)); hx = gx0 + px + 2.0 * math.sin(0.5 * math.pi * beat + k); hy = gy1 - up + 1.2 * abs(bob) + 3
+            d.ellipse((hx - r, hy - r, hx + r, hy + r), fill=BODY); d.polygon([(hx - r - 4, gy1 - 1), (hx - r - 1, hy + r + 4), (hx + r + 1, hy + r + 4), (hx + r + 4, gy1 - 1)], fill=BODY)
+        d.rectangle((gx0, gy0, gx1, gy1), outline=DIM); d.line(((gx0 + gx1) / 2, gy0, (gx0 + gx1) / 2, gy1), fill=DIM)
         d.ellipse((dx1 - 16, 150, dx1 - 10, 156), outline=EDGE)
         img = np.asarray(im).astype(np.float32)
-        thump = max(kick, 0.6 * bass)                                          # the light under the door thumps with what gets through
         img[dy1 - 2:dy1, dx0:dx1] += np.array(acc, np.float32) * (0.35 + 0.65 * thump)
         ys, xs = np.ogrid[:H, :W]
         spill = np.clip(1 - np.abs(xs - (dx0 + dx1) / 2) / 90.0, 0, 1) * np.exp(-np.clip(ys - dy1, 0, None) / 10.0) * (ys >= dy1)
