@@ -95,3 +95,33 @@ def test_a_hand_posted_file_says_its_style():
     assert F.style_of("band/bandtake_talk.mp4", GENERAL) is None or "bandtake" in GENERAL
     assert F.style_of("samples/bodybeat-wink.mp4", GENERAL) == "bodybeat" and F.style_of("x/lowpoly.mp4", GENERAL) == "lowpoly"
     assert F.style_of("raceway.mp4", GENERAL) is None and F.style_of("", GENERAL) is None
+
+
+def test_a_reply_never_says_where_the_odd_one_is(monkeypatch):
+    """2026-12-26, rotation.illusions: "they're blending in by hanging out with the text", when the odd boat is never near the text."""
+    boats = post("spinodd", plan={"line": "One of these boats is turning the wrong way."})
+    for bad in ("they’re blending in by hanging out with the text", "he's hiding by the title", "the odd one is right next to the words", "it's just sitting there"):
+        assert F.places_it(bad), bad
+        assert answer(boats, "the one up there", bad, monkeypatch=monkeypatch)[0] is None
+    for good in ("you counted out loud, didn't you", "you sound extremely sure. illusions beware", "that's a bold E7, not even a hesitation", "take your time, it's friday"):
+        assert not F.places_it(good), good
+    assert answer(boats, "found it", "you counted out loud, didn't you", monkeypatch=monkeypatch)[0] == "you counted out loud, didn't you"
+    assert answer(post("plow"), "the green one", "he's hiding from his boss", monkeypatch=monkeypatch)[0]          # only in a hunt
+
+
+def test_a_film_made_by_hand_has_its_own_facts(tmp_path):
+    (tmp_path / "outbox").mkdir(); (tmp_path / "studio").mkdir()
+    (tmp_path / "studio" / "reply_videos.json").write_text(json.dumps({"igo-11111111": "a pigeon after his bagel"}), encoding="utf-8")
+    for n, more in (("1", {}), ("2", {"about": "a door that is a fridge"}), ("3", {}), ("4", {"style": "plow"})):
+        d = {"id": "igo-%s-0" % (n * 8), "media_id": n, "video_url": "x", **more}
+        (tmp_path / "outbox" / ("igo-%s.json" % n)).write_text(json.dumps(d), encoding="utf-8")
+    known = F.posts(str(tmp_path), GENERAL)
+    assert known["1"].about == "a pigeon after his bagel" and known["2"].about == "a door that is a fridge"
+    assert "3" not in known and known["4"].about.startswith("snow plows")
+
+
+def test_the_films_own_sentences():
+    films = json.loads((ROOT / "studio" / "reply_videos.json").read_text(encoding="utf-8"))
+    ids = {f.name[:12] for f in (ROOT / "outbox").glob("igo-*.json")}
+    assert all(len(k) == 12 and k.startswith("igo-") and 20 < len(v) < 400 for k, v in films.items())
+    if len(ids) > 100: assert len(set(films) & ids) > 0
