@@ -247,16 +247,16 @@ def _E6():
     st = dict(mk=[0, 0], gown=0)
     def S(cam='W6', **k): return dict(st, cam=cam, **k)
     def two(r, b, x=.5, z=.2, **k): return dict(red=P(r, -x, z, .2), blue=P(b, x, z, -.2), **k)
-    def corner(r, b): return dict(red=P(r, -.86, .3, .15), blue=P(b, -.10, .25, -.05))
+    def corner(r, b): return dict(red=P(r, -.52, .3, .15), blue=P(b, .76, .25, -.15))
     def kerb(r, b): return dict(red=P(r, -1.22, -.35, .5, ), blue=P(b, 1.22, -.35, -.5))
     E = [
     [("This band owes their landlord", S(prop='corner:', cast=corner('arms', 'proud'), sfx=[('hit', 0, .6)])),
      ("eight hundred and eighty dollars.", S('gary', set='sea', cast=dict(gary=P('proud', 0)), stamp=('$880', 'red', 'hundred'), sfx=[('thud', 'eight')])),
-     ("So tonight, they are standing on a corner.", S('M6', prop='corner:', cast=corner('proud', 'arms'), move=(0, 0, -.5), debt=(880, 'So'))),
-     ("Twenty dollars. Anything.", S('S6', prop='corner:', cast=dict(red=P('look', .16, .1, .3), blue=P('look', 1.62, .1, -.6)), sfx=[('ding', 'Twenty'), ('pop', 'Anything')]))],
+     ("So tonight, they are standing on a corner.", S('K6', prop='corner:', cast=corner('proud', 'arms'), move=(0, 0, -.6), debt=(880, 'So'))),
+     ("Twenty dollars. Anything.", S('S6', prop='corner:', cast=corner('hopeful', 'hopeful'), move=(0, 0, -.5), sfx=[('ding', 'Twenty'), ('pop', 'Anything')]))],
     [("The first car stops.", S(prop='limo:lady', cast=dict(red=P('hopeful', -.66, 2.1, -.3), blue=P('hopeful', .66, 2.1, .3), mrs=P('blank', 0, 1.0)), car=[-5, 0], foc=2, sfx=[('whoosh', 0)])),
      ("An old lady looks them", S('L6', prop='limo:lady', cast=dict(mrs=P('look', 0, 1.0)), look=dict(mrs=[-.9, -.4]))),
-     ("up and down.", S('M6', prop='corner:', cast=corner('proud', 'arms'), move=(0, -.5, 0), sfx=[('whoosh', 0, .5)])),
+     ("up and down.", S('M6', prop='corner:bare', cast=corner('proud', 'arms'), move=(0, -.5, 0), sfx=[('whoosh', 0, .5)])),
      ("She says she wants to be held.", S('L6', prop='limo:lady', cast=dict(red=P('freeze', -.95, -.3, .4), blue=P('freeze', .95, -.3, -.4), mrs=P('hopeful', 0, 1.0)), bub=[('hold me.', 'wants', 540, 760)], sfx=[('pop', 'wants')], hold=.35)),
      ("Up.", S('T6', prop='bulb:', cast=dict(red=P('glad', -.22, .1, .15), blue=P('glad', .42, .1, -.15), mrs=(('idea', .1, .1, 0, 1.38))), sfx=[('boing', 0)], hold=.25)),
      ("To change a light bulb.", S('T6', prop='bulb:', cast=dict(red=P('hold', -.22, .1, .15), blue=P('hold', .42, .1, -.15), mrs=(('idea', .1, .1, 0, 1.38))), lit=.55, tilt=dict(mrs=.05), bub=[('+$20', 'bulb', 800, 1010)], debt=(860, 'bulb'), sfx=[('ding', .55), ('chime', 'bulb', .6)], hold=.3))]]
@@ -284,7 +284,7 @@ def _E6():
     [("The bride throws the bouquet.", S(prop='church:chaos', cast=dict(red=P('glad', -.5, .4, .2)), bq=[[-.1, 1.4], [1.5, 1.9], 1.2], splat=0, dogs=2.2, sfx=[('whoosh', 'throws')])),
      ("And the dead guy catches it.", S('M6', prop='coffin:', cast=dict(dead=P('proud', 0, .7, 0, -.02)), cof=[0, 0, 0, 0], cofz=.75, open=1, bq=[[-1.4, 2.4], [.5, 1.05], .2], bub=[('is there cake?', 'it', 640, 700)], sfx=[('ding', 'catches'), ('pop', 'it')], hold=.85))],
     [("Three jobs, sixty dollars.", S('prop', prop='board:$60;MADE;#5fae52|$820;TO GO;#e8503a', cues=['Three', 'sixty'], set='sun', sfx=[('ding', 'Three'), ('thud', 'sixty')])),
-     ("They still owe eight hundred and twenty.", S(prop='corner:', cast=corner('slump', 'slump'), sfx=[('error', .2, .5)])),
+     ("They still owe eight hundred and twenty.", S('K6', prop='corner:', cast=corner('slump', 'slump'), sfx=[('error', .2, .5)])),
      ("Then a black car rolls up, very slowly.", S(prop='limo:', cast=dict(red=P('look', -.6, 2.1, -.5), blue=P('freeze', .6, 2.1, -.5)), car=[-4.4, 0], foc=2, sfx=[('boom', .1, .5)])),
      ("The window comes down.", S('L6', prop='limo:', eyes=1, win=[.2, 1.4], sfx=[('static', .2, .3)]))],
     [("How much,", S('L6', prop='limo:', eyes=1, win=[-2, -1], bub=[('how much?', .05, 540, 700)], sfx=[('pop', .05)], hold=.35)),
@@ -298,7 +298,7 @@ def _E6():
      ("He is also scared of the ball.", S('courtW', prop='court:', cast=dict(gary=P('high', .62, .2, -.4), red=P('blank', -.62, .2, .4)), paddle=['red'], rally=2, sfx=[('siren', 'scared', .5), ('bark', 'ball')], hold=.3))],
     [("So Gary pays them eight hundred and twenty dollars.", S('W6', prop='cash:', cast=dict(gary=P('hopeful', -.88, .3, .5), blue=P('glad', .88, .3, -.5), red=P('glad', 0, -.6, 0)), cash=[-.55, .55], sfx=[('whoosh', .3), ('ding', 'twenty')])),
      ("Which is exactly what they owe Gary.", S('W6', prop='cash:', cast=dict(gary=P('glad', -.88, .3, .5), blue=P('slump', .88, .3, -.5), red=P('slump', 0, -.6, 0)), cash=[.55, -.55], sfx=[('whoosh', .3), ('ding', 'Gary')])),
-     ("The debt is gone.", S('W6', prop='corner:', cast=corner('glad', 'glad'), stamp=('$0', 'green', 'debt'), debt=(0, 'debt'), sfx=[('win', 'debt')], hold=.3))],
+     ("The debt is gone.", S('W6', prop='corner:bare', cast=corner('glad', 'glad'), stamp=('$0', 'green', 'debt'), debt=(0, 'debt'), sfx=[('win', 'debt')], hold=.3))],
     [("Then the husband comes over,", S('W6', prop='corner:', cast=dict(red=P('look', -.85, .25, .4), blue=P('look', -.1, .0, .3), groom=P('glad', 2.2, .9, -.4)), go=dict(groom=(.7, .9)))),
      ("to introduce his brother.", S('M6', prop='corner:bare', cast=dict(red=P('hopeful', -.72, .2, .4), groom=P('proud', .3, .5, -.2)), bub=[('meet my brother', 'introduce', 660, 660)], sfx=[('pop', 'introduce')]))],
     ]
@@ -309,10 +309,16 @@ def _E6():
     [("Tomorrow. A, stay married, and get half the building.", S('twoV', set='coral', cast=dict(red=P('hopeful', -.42, 0, .2), groom=P('hopeful', .42, 0, -.2)), vote='A', sfx=[('pop', .1)])),
      ("Or B, get divorced. That costs two thousand dollars.", S('twoV', set='night', cast=dict(red=P('arms', -.42, 0, .2), gary=P('proud', .42, 0, -.2)), vote='B', sfx=[('pop', .1)])),
      ("You decide.", S('twoV', cast=DUO('point', 'point'), vote='how')),
-     ("And every like and comment gives the band one dollar.", S('twoV', cast=DUO('glad', 'glad'), stamp=None, move=(0, -.1, -.9), bub=[('+$1', 'like', 190, 1380), ('+$1', 'comment', 890, 1380), ('+$1', 'dollar', 540, 1340)], sfx=[('ding', 'like', .7), ('ding', 'comment', .7), ('win', 'dollar', .7)], hold=.5))]]
+     ("And every like and comment gives the band one dollar.", S('twoV', cast=DUO('glad', 'glad'), stamp=None, debt=(0, 'And', 'THE BAND HAS'), move=(0, -.1, -.9), bub=[('+$1', 'like', 190, 1380), ('+$1', 'comment', 890, 1380), ('+$1', 'dollar', 540, 1340)], sfx=[('ding', 'like', .7), ('ding', 'comment', .7), ('win', 'dollar', .7)], hold=.5))]]
     for q in E:
         for _l, x in ([] if q[0] == 'song' else q):
             if x.get('stamp', 1) is None: del x['stamp']
     return E
 E[6] = _E6()
-CAPTION[6] = """Follow @close__quarters."""
+CAPTION[6] = """Follow @close__quarters.
+
+Day 6. They owe their landlord $880, so they stood on a corner and said yes to anything for $20. It got out of hand.
+A: stay married and get half the building. B: get divorced for $2,000. You decide.
+Every like and comment gives the band one dollar.
+
+\U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""

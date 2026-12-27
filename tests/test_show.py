@@ -81,10 +81,10 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     import show_video as SV
     SV.DAY = day
     said = [SV.say(line, 312) for line, _ in shots(day) if line]
-    if day >= 6:      # the debt and the corner first, then what a like does; two choices last
-        first, rule = (" ".join(line for line, _ in para) for para in EP.E[day][:2])
-        assert len(first.split()) <= 24 and "landlord" in first and "like and comment" in rule and "dollar" in rule
-        assert "like and comment" in said[-1] and "Tomorrow" in " ".join(said[-4:]) and not re.search(r"[{}]", " ".join(said))
+    if day >= 6:      # the debt and the corner first; two choices and what a like does last
+        first = " ".join(line for line, _ in EP.E[day][0])
+        assert len(first.split()) <= 24 and "landlord" in first and "like and comment" not in " ".join(said[:-1])
+        assert "like and comment gives the band one dollar" in said[-1] and EP.CAPTION[day].startswith("Follow @close__quarters") and "Tomorrow" in " ".join(said[-4:]) and not re.search(r"[{}]", " ".join(said))
         return
     top = " ".join(said[:len(EP.E[day][0])])
     assert SV.words_of(31 - day) + " days" in " ".join(said[:2])

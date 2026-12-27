@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-27: **the Gary show from day 6 is a chain of events** ([[styles]]): twenty-dollar jobs, costumes, a church, a black car, speech bubbles, a debt tag, sounds under the voice, and A or B at the end. The 36 s rematch and two other stories were turned down first.
 - 2026-12-27: **comment replies, second look**: the first 18 live replies since the B8 fix were read against their videos. One placed the odd boat by the words, where it never is: in a hunt a reply that says where the odd one is no longer goes out (`places_it` in `studio/reply_facts.py`). Eight of the 18 sat under films posted by hand, where the replies knew only the caption: 30 films now have their own sentence (`studio/reply_videos.json`), and `post_file.yml` takes `about` for the next ones.
 - 2026-12-27: Clubs can no longer reach nickdotname_ig either: that account is @the.loose.change now. Five Buffer accounts left.
 - 2026-12-27: Clubs' account filter is an allow list of its own six Buffer accounts now; the old block list named only four pages, so un-pausing Clubs would have posted to the rest.

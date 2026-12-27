@@ -191,7 +191,7 @@ def main():
             s = shot(x, t, end, n); s['cues'] = [round(when(c), 3) for c in x.get('cues', [])]
             if 'dm' in x: s['dm'] = [dict(by=by, text=txt, t0=round(when(c) - .06, 3), dots=txt == '...') for by, txt, c in x['dm']]
             if 'bub' in x: s['bub'] = [dict(text=fill(tx, n), t0=round(when(c), 3), x=bx, y=by, **({'tail': r[0]} if r else {})) for tx, c, bx, by, *r in x['bub']]
-            if 'debt' in x: debt.append([round(when(x['debt'][1]), 3), x['debt'][0]])
+            if 'debt' in x: debt.append([round(when(x['debt'][1]), 3), x['debt'][0], *x['debt'][2:]])
             for fx in x.get('sfx', []): sfx.append((fx[0], round(when(fx[1]) if isinstance(fx[1], str) else t + fx[1], 3), *fx[2:]))
             shots.append(s)
             if 'stamp' in x: stamps.append(dict(text=fill(x['stamp'][0], n), color=x['stamp'][1], t0=0.0 if x['stamp'][2] == 0 else round(when(x['stamp'][2]) - .04, 3), t1=round(end, 3)))
