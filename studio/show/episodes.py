@@ -251,7 +251,7 @@ def _E6():
     def kerb(r, b): return dict(red=P(r, -1.22, -.35, .5, ), blue=P(b, 1.22, -.35, -.5))
     E = [
     [("This band owes their landlord", S(prop='corner:', cast=corner('arms', 'proud'), sfx=[('hit', 0, .6)])),
-     ("eight hundred and eighty dollars.", S('gary', set='sea', cast=dict(gary=P('proud', 0)), stamp=('$880', 'red', 'eight'), sfx=[('thud', 'eight')])),
+     ("eight hundred and eighty dollars.", S('gary', set='sea', cast=dict(gary=P('proud', 0)), stamp=('$880', 'red', 'hundred'), sfx=[('thud', 'eight')])),
      ("So tonight, they are standing on a corner.", S('M6', prop='corner:', cast=corner('proud', 'arms'), move=(0, 0, -.5), debt=(880, 'So'))),
      ("Twenty dollars. Anything.", S('S6', prop='corner:', cast=dict(red=P('look', .16, .1, .3), blue=P('look', 1.62, .1, -.6)), sfx=[('ding', 'Twenty'), ('pop', 'Anything')]))],
     [("Every like and comment on the last video", S('prop', prop='board:2;LIKES;#e8503a|0;COMMENTS;#3a8fe0', cues=['like', 'comment'], set='plum', sfx=[('pop', 'like'), ('pop', 'comment')])),
@@ -312,7 +312,7 @@ def _E6():
     [("Tomorrow. A, stay married, and get half the building.", S('twoV', set='coral', cast=dict(red=P('hopeful', -.42, 0, .2), groom=P('hopeful', .42, 0, -.2)), vote='A', sfx=[('pop', .1)])),
      ("Or B, get divorced. That costs two thousand dollars.", S('twoV', set='night', cast=dict(red=P('arms', -.42, 0, .2), gary=P('proud', .42, 0, -.2)), vote='B', sfx=[('pop', .1)])),
      ("You decide.", S('twoV', cast=DUO('point', 'point'), vote='how')),
-     ("And every like and comment is a dollar.", S('twoV', cast=DUO('hopeful', 'hopeful'), stamp=None, hold=1.0))]]
+     ("And every like and comment is a dollar.", S('twoV', cast=DUO('glad', 'glad'), stamp=None, move=(0, -.1, -.9), bub=[('-$1', 'like', 190, 1380), ('-$1', 'comment', 890, 1380), ('-$1', 'dollar', 540, 1340)], sfx=[('ding', 'like', .7), ('ding', 'comment', .7), ('win', 'dollar', .7)], hold=.5))]]
     for q in E:
         for _l, x in ([] if q[0] == 'song' else q):
             if x.get('stamp', 1) is None: del x['stamp']

@@ -227,7 +227,7 @@ def main():
     r = subprocess.run(VO.mix_cmd(clip, wavs, mix, -15.0, stems, start, mute=talk, duck=talk), capture_output=True, text=True)
     if r.returncode: sys.exit('mix failed: ' + r.stderr[-600:])
     if sfx:          # the little sounds, under the voice
-        import sfx as SX; mix = SX.lay(mix, SX.track(sfx, dur, os.path.join(tmp, 'fx.wav')), os.path.join(tmp, 'mfx.wav'), -10.0)
+        import sfx as SX; mix = SX.lay(mix, SX.track(sfx, dur, os.path.join(tmp, 'fx.wav')), os.path.join(tmp, 'mfx.wav'), -14.0)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled,apad', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     why = faults(out, round(dur * 30))          # -shortest cuts to the shorter one: the sound is padded (apad), or a few ms missing at its end cost day 5 its last frame
     if why: os.remove(out); sys.exit('the finished episode is not whole: ' + why)
