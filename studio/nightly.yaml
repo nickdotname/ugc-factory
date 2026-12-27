@@ -1295,6 +1295,27 @@ targets:
     experiment: true
     per_night: 1
     join: 24
+  - campaign: algo_races     # studio/poolbot_video.py (2026-12-27): vacuum's race on the bottom of a green pool
+    style: poolbot
+    paused: true             # until Dylan has seen the sample. When it goes live: style_quota 1, out of race2, fight and mazedash; posts_per_day stays 10
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/sweeper_video.py (2026-12-27): vacuum's race on a street under autumn leaves
+    style: sweeper
+    paused: true             # until Dylan has seen the sample. When it goes live: style_quota 1, out of race2, fight and mazedash; posts_per_day stays 10
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
+  - campaign: algo_races     # studio/windows_video.py (2026-12-27): vacuum's race on a dirty glass front, the clean glass shows a skyline
+    style: windows
+    paused: true             # until Dylan has seen the sample. When it goes live: style_quota 1, out of race2, fight and mazedash; posts_per_day stays 10
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: pixel_tests   # 8bit.tests: play-along pixel tests built from the song's hits (studio/tests8_video.py); rebuilt 2026-11-24
     style: tests8
     retire: {test: [flashes, read, beat, cups, code]}                  # the pre-rebuild tests: still on recipes.json's menu, so nightly could force them; the renderer has five
@@ -1335,13 +1356,13 @@ targets:
     style: notes
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
     paused: false              # 2026-12-25: Dylan checked Account Status: features, removals and recommendation all clear (only a monetization note). Paused 2026-12-21: page restricted by Instagram
-    per_night: 2               # 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
+    per_night: 1               # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 5 until 2026-11-26: every notes page at 2 while its numbers are still blind
     join: 12
     retire: {look: [dusk, orchid, peach, berry, notes], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no paper "notes" card, no beat reveal, no Remotion page)
   - campaign: notes_her     # crying.in.trader.joes: girl's-voice text page (studio/text_her_video.py)
     style: notes_her
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
-    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
+    per_night: 1               # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [rainbow, citrus, blush, sorbet], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: toon_edits     # @rubberhose.radio
@@ -1403,7 +1424,7 @@ targets:
     style: notes_date          # back 2026-12-18 (Dylan: "situation notes unlocked trials"); paused 2026-11-26 for weak reach
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
     trial_share: 0.5           # half the cards go out as trial reels (to non-followers first)
-    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
+    per_night: 1               # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [sunset, flamingo, ember, mauve], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no beat reveal, no Remotion page)
   - campaign: lowpoly_stories     # @what.if.town
@@ -1447,13 +1468,13 @@ targets:
   - campaign: notes_college     # @dining.hall.philosopher
     style: notes_college
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
-    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
+    per_night: 1               # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [mint, sky, tangerine, lilac, paper], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion], line: [c034, c039]}    # line (2026-12-22): cut from the bank, still in the library. 2026-12-01 Dylan: still gradient cards only (no cream paper card, no beat reveal, no Remotion page)
   - campaign: notes_him     # grip.tape.thoughts: skater guy's-voice text page (studio/text_him_video.py)
     style: notes_him
     require: [tone]            # 2026-12-24: only cards from the rewritten banks (the joke lines' stock is retired)
-    per_night: 2               # 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
+    per_night: 1               # 2026-12-27 (Dylan): 1 a day until something works (no card past 310 views in two weeks). Was 2: 2026-12-24 (Dylan): the still cards are the whole page again; the moving kinds are off
     join: 12
     retire: {look: [meadow, lagoon, reef, cobalt, asphalt], face: [round, tall, strong], set: [block, poster], reveal: [beat], engine: [remotion]}    # 2026-12-01 Dylan: still gradient cards only (no dark asphalt look, no beat reveal, no Remotion page)
   # 2026-12-21 (Dylan: "make the song the punchline"): a setup on the page's card, the sung line answers it on a cue

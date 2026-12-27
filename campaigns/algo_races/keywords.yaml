@@ -40,6 +40,15 @@ mower:
 plow:
   - [snow plow, snow removal, coverage algorithm, algorithms]
   - [snow plowing, algorithm race, simulation, coding]
+poolbot:
+  - [pool cleaning robot, pool cleaning, coverage algorithm, algorithms]
+  - [robotics, algorithm race, simulation, coding]
+sweeper:
+  - [street sweeper, autumn leaves, coverage algorithm, algorithms]
+  - [street cleaning, algorithm race, simulation, coding]
+windows:
+  - [window cleaning robot, window cleaning, coverage algorithm, algorithms]
+  - [robotics, algorithm race, simulation, coding]
 mazedash:
   - [maze solving algorithms, pathfinding, algorithms, computer science]
   - [algorithm race, maze, simulation, coding]
