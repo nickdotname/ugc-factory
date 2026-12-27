@@ -54,6 +54,18 @@
    "views": 30242
   },
   {
+   "handle": "psychedelic.station",
+   "song": "Epilogue: Dismissal",
+   "style": "tripintro",
+   "what": "grace · Family dinner / the roast is staring · mustard",
+   "posted": "2026-12-26T18:31:28.687193Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4",
+   "score": 249.9,
+   "views": 1394,
+   "shares": 27,
+   "saves": 5
+  },
+  {
    "handle": "digital.petri.dish",
    "song": "Hair of the Dog",
    "style": "satisfy",
@@ -68,24 +80,12 @@
   {
    "handle": "psychedelic.station",
    "song": "Epilogue: Dismissal",
-   "style": "tripintro",
-   "what": "grace · Family dinner / the roast is staring · mustard",
-   "posted": "2026-12-26T18:31:28.687193Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4",
-   "score": 177.1,
-   "views": 905,
-   "shares": 19,
-   "saves": 4
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Epilogue: Dismissal",
    "style": null,
    "what": null,
    "posted": "2026-12-26T21:51:32.500630Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4",
    "score": 134.1,
-   "views": 1410,
+   "views": 1411,
    "shares": 14,
    "saves": 2
   }
