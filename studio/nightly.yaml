@@ -28,7 +28,7 @@ targets:
     paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     require: [world]           # the clips of the two old scenes have no such knob: never booked again
     experiment: true
-    per_night: 0               # 2026-12-25 Muse builder: the new worlds read 4 / 83 / 17 / 67 / 14 / 5 / 125 (median 17, n=7 since 12-22, watch 1.4-3.7 s), the page's floor; its slot to brick. 1 from 2026-12-23: one slot to jump. Was 2
+    per_night: 1               # 2026-12-27: back on. The readings below are the two OLD scenes (their posts are `sims` and `ps2`), not the new worlds: those read 1,188 (the farm) and 167, watched 9.1 and 8.2 s. Was 0: 2026-12-25 Muse builder: the new worlds read 4 / 83 / 17 / 67 / 14 / 5 / 125 (median 17, n=7 since 12-22, watch 1.4-3.7 s), the page's floor; its slot to brick. 1 from 2026-12-23: one slot to jump. Was 2
     join: 22                   # 32 beats, 12-22 s
   - campaign: nyc_daily        # studio/nycroute_video.py: a 3D city map, a route drawn to a New York spot, the pin, the walk time, a hook line
     style: nycroute            # live 2026-12-18 (Dylan saw the sample). Learnable: place, hook (incl. none)
@@ -613,8 +613,9 @@ targets:
     style: places
     # live 2026-12-22 (Dylan: "we can merge these all"): one of feel's two slots
     experiment: true
-    paused: true               # 2026-12-23: its slot to spots; what is booked still posts
+    paused: false              # 2026-12-27: back in unhear's slot (Dylan 12-25: the same song in different spots is what this page is). Paused 2026-12-23, its slot to spots
     per_night: 1
+    weekly: 3
     join: 32
   - campaign: vintage_archive     # @sonic.dancer: crowd games (studio/crowd_video.py, 2026-12-22): pick a side, freeze, catch the wave, get low
     style: crowd             # live 2026-12-22 (Dylan: "def good to post"); more movement is being built
@@ -634,12 +635,13 @@ targets:
     paused: false            # live 2026-12-24: Dylan listened ("Yeah these work")
     experiment: true
     per_night: 1
+    weekly: 2                # 2026-12-27: shares the third slot with crowd and surround
     join: 30
   - campaign: vintage_archive     # @sonic.dancer: a sung line as tones and hiss, then sung, then the same sound (studio/unhear_video.py, 2026-12-24)
     style: unhear
     paused: false            # live 2026-12-24: Dylan listened ("Yeah these work")
     experiment: true
-    per_night: 1
+    per_night: 0             # 2026-12-27: off (127, n=1): it has to be explained, and Dylan wants this page simple (explaining is @how.does.that's)
     join: 30
   - campaign: vintage_archive     # @sonic.dancer: one flight through a place, heard from wherever the camera is (studio/spots_video.py)
     style: spots               # live 2026-12-23 (Dylan: yes), in the slot of `places` (the same idea without the flight)
@@ -655,7 +657,7 @@ targets:
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     style: brick
     experiment: true
-    per_night: 1   # 2026-12-25 Muse builder: arcade3d's slot (brick 118-147 on all 8 since 12-20, the page's steadiest). 2 from 2026-12-24 experiments: winning 1.45x (136 vs 94, n=7): +1, posts_per_day 7 -> 8. Was 1
+    per_night: 0   # 2026-12-27: off, 7 posts, median 136, best 147: nobody to follow and no question; its slot back to arcade3d. 2026-12-25 Muse builder: arcade3d's slot (brick 118-147 on all 8 since 12-20, the page's steadiest). 2 from 2026-12-24 experiments: winning 1.45x (136 vs 94, n=7): +1, posts_per_day 7 -> 8. Was 1
     join: 20
   - campaign: retro_arcade     # studio/listen_video.py: the song on every retro device (PS2 sets in Blender, the audio processed per device)
     style: listen              # live 2026-12-16 (Dylan: "That one's great! Let's make sure we vary them too"); was paused for the sample
@@ -700,7 +702,7 @@ targets:
     style: corner           # Paused until Dylan has seen the sample; then it takes memorytake's slot.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 2               # 2026-12-27: 1 -> 2, memory's slot: 163 / 190 / 238, the page's best and the only one here with a question in it
     join: 20
   - campaign: nostalgia     # studio/onenight_video.py (2026-12-21): PICK WHERE YOU WAKE UP. Four places in a grid on frame 0, a stake, a count from
     style: onenight         # three, then each place: two comforts and one quiet wrong detail. Paused until Dylan has seen the sample; then it
@@ -708,7 +710,8 @@ targets:
     join: 46
   - campaign: nostalgia     # nostalgia.hub.vhs, 2026-12-18 (Dylan: "go for it"): Muse's formats in the PS2-look suburb: "POV: you wake up from a nap" (loops) and the POV day arc with camcorder stamps (studio/nostalgia_video.py)
     style: memory
-    per_night: 1               # 2026-12-23 experiments: winning 3.76x (143 median vs 38, n=5): +1, posts_per_day 4 -> 5. 2 from 2026-12-22: 1 -> 2, the page's best (142 median)
+    per_night: 0   # 2026-12-27: off, 9 posts, median 135, best 160: nothing to wait for; its slot to corner. 1 from 12-27.
+    #             # 2026-12-23 experiments: winning 3.76x (143 median vs 38, n=5): +1, posts_per_day 4 -> 5. 2 from 2026-12-22: 1 -> 2, the page's best (142 median)
     join: 20
   - campaign: nostalgia        # studio/memorytake_video.py (2026-12-20): a childhood day in one camera move through the page's PS2-sims suburb
     # (bedroom, hall, kitchen, TV, backyard, the street at dusk, the mall), a stunt on every downbeat, the kid dancing,
@@ -972,7 +975,7 @@ targets:
     style: nycdata          # Paused until Dylan has seen the samples; then it takes both of the postcards' slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0               # 2026-12-27: off, 3 posts at 130 to 154: a chart. The slot goes to the films with somebody in them
     join: 24
   - campaign: nyc_daily     # studio/held_video.py (2026-12-22): the whole L train in 20 seconds as a model cut open; at Bedford Av it is held and the song stops with it
     style: held             # live 2026-12-22 (Dylan: yes). Subway Maintenance only; one film a night of held_video.NIGHTS, each made once (nightly.held_ok).
