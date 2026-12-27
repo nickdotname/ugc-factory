@@ -1,4 +1,4 @@
-"""The places of the clean-up races (algorithm.races: `vacuum`, `mower`, `plow`) and who races where. No numpy: studio/nightly.py reads it too.
+"""The places of the clean-up races (algorithm.races: `vacuum`, `mower`, `plow`, `poolbot`, `sweeper`, `windows`) and who races where. No numpy: studio/nightly.py reads it too.
 
 PLACES[style][place] = the things to go round, (x, y, w, h, kind) in cells of a 48 x 46 floor.
 cleanraces.json (written by `python studio/vacuum_video.py --table`) lists, for every place, the line-ups worth showing, each really run:
@@ -34,10 +34,33 @@ PLACES = {
         'shop': [(0, 0, 48, 8, 'store'), (12, 18, 7, 11, 'car'), (30, 26, 7, 11, 'car')],
         'school': [(0, 0, 21, 14, 'roof'), (34, 21, 7, 14, 'bus')],
         'fuel': [(12, 15, 24, 11, 'canopy'), (0, 36, 12, 10, 'store')],
-        'square': [(17, 16, 14, 13, 'fountain'), (0, 0, 9, 9, 'roof'), (39, 37, 9, 9, 'roof')]}}
+        'square': [(17, 16, 14, 13, 'fountain'), (0, 0, 9, 9, 'roof'), (39, 37, 9, 9, 'roof')]},
+    # 2026-12-27 (Dylan: "Like the first 4": more cleaning races): three more jobs, each with something to see under the dirt
+    'poolbot': {
+        'lap': [(0, 0, 9, 12, 'steps'), (39, 0, 9, 12, 'steps'), (20, 20, 8, 8, 'pillar')],
+        'hotel': [(16, 14, 16, 15, 'palm'), (0, 36, 13, 10, 'steps')],
+        'spa': [(28, 0, 20, 18, 'spa'), (8, 26, 9, 9, 'pillar')],
+        'slide': [(0, 0, 14, 20, 'slide'), (30, 26, 10, 10, 'pillar'), (40, 0, 8, 9, 'ladder')],
+        'baths': [(9, 9, 7, 7, 'pillar'), (32, 9, 7, 7, 'pillar'), (9, 29, 7, 7, 'pillar'), (32, 29, 7, 7, 'pillar')],
+        'bench': [(0, 0, 48, 7, 'ledge'), (14, 20, 20, 8, 'ledge')]},
+    'sweeper': {
+        'avenue': [(0, 7, 7, 12, 'car'), (0, 26, 7, 12, 'car'), (41, 7, 7, 12, 'car'), (41, 26, 7, 12, 'car')],
+        'market': [(8, 8, 13, 8, 'stall'), (28, 8, 13, 8, 'stall'), (8, 28, 13, 8, 'stall'), (28, 28, 13, 8, 'stall')],
+        'park': [(8, 9, 11, 11, 'tree'), (30, 25, 11, 11, 'tree'), (36, 0, 12, 6, 'bench')],
+        'plaza': [(16, 15, 16, 15, 'statue'), (0, 0, 10, 8, 'kiosk')],
+        'corner': [(0, 0, 20, 16, 'block'), (30, 28, 11, 11, 'tree')],
+        'cafe': [(0, 0, 48, 7, 'awning'), (10, 16, 9, 9, 'parasol'), (29, 24, 9, 9, 'parasol')]},
+    'windows': {
+        'sunset': [(0, 0, 13, 10, 'balcony'), (28, 22, 13, 9, 'balcony')],
+        'night': [(17, 14, 14, 14, 'clock'), (0, 0, 9, 9, 'unit')],
+        'harbour': [(0, 14, 16, 7, 'flowers'), (32, 28, 16, 7, 'flowers')],
+        'storm': [(10, 9, 9, 9, 'unit'), (30, 9, 9, 9, 'unit'), (20, 28, 9, 9, 'unit')],
+        'winter': [(0, 0, 48, 6, 'ledge'), (15, 19, 18, 8, 'flowers')],
+        'dawn': [(20, 0, 8, 20, 'pipe'), (0, 36, 12, 10, 'balcony')]}}
 # the plans' names: a key of its own per plan, the same three words of idea in every race
 NAMES = {'bounce': 'Random bounce', 'spiral': 'Spiral', 'nearest': 'Nearest dirt', 'edges': 'Follow the edge', 'rows': 'Mapped rows', 'greedy': 'Dirtiest first'}
-WORDS = {'mower': {'nearest': 'Nearest grass', 'greedy': 'Longest grass'}, 'plow': {'nearest': 'Nearest snow', 'greedy': 'Deepest snow'}}
+WORDS = {'mower': {'nearest': 'Nearest grass', 'greedy': 'Longest grass'}, 'plow': {'nearest': 'Nearest snow', 'greedy': 'Deepest snow'},
+         'poolbot': {'nearest': 'Nearest algae', 'greedy': 'Greenest first'}, 'sweeper': {'nearest': 'Nearest leaf', 'greedy': 'Biggest pile'}, 'windows': {'nearest': 'Nearest smudge'}}
 WEEK = 7
 
 
