@@ -21,6 +21,30 @@
    "creative": "prologue",
    "clip": "hook_12.mp4",
    "made": "2026-12-25",
+   "posted": "2026-12-26T19:57:38.815891+00:00",
+   "post": "igo-c502d321-9be4-4a81-99a4-12780d759028"
+  },
+  {
+   "season": 1,
+   "day": 2,
+   "room": "studio",
+   "dock": "middle",
+   "cells": {
+    "rows": 1631,
+    "greedy": 1625,
+    "bounce": 1009,
+    "spiral": 1056
+   },
+   "points": {
+    "rows": 3,
+    "greedy": 2,
+    "bounce": 0,
+    "spiral": 1
+   },
+   "file": "evil-close-quarters_s06_league_992685.mp4",
+   "creative": "evil_close_quarters",
+   "clip": "hook_14.mp4",
+   "made": "2026-12-27",
    "posted": null
   }
  ]
