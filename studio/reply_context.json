@@ -1,4 +1,6 @@
 {
+ "artstory": "one person in one famous public-domain painting, told in eight short lines while the camera goes to the thing each line names; the painter and museum come last. The facts are from the museum and the painter's letters. Where the background turns violet, how violet is our guess",
+ "gears": "a toothed plastic wheel rolling inside a 96-tooth ring with a pen through one of its holes, three colours; the drawing is computed, not filmed. The line closes after wheel teeth / gcd(wheel, 96) laps",
  "walkin:starry": "Van Gogh's The Starry Night (June 1889, MoMA) as a 3D valley of its own brush strokes, built by us in Blender. In the painting the church has no light on; the star falling into the village and flying back is our story, not his.",
  "walkin": "Van Gogh's The Bedroom (1889, Art Institute of Chicago) as a 3D room of its own brush strokes, built by us in Blender. The left door led to the guest room he kept for Gauguin; the sunflower room is our imagination of his letter.",
  "oddone": "a grid of small animated pixel things all doing the same move to the music, except one. Viewers hunt for the odd one; rows are numbers and columns letters, so a comment like 'C4' is their guess",

@@ -361,6 +361,13 @@ up all in your bed", it goes under the red blanket, and the camera steps back to
   `starry stills 0,60,130,225,240,300,350,415,500,545 60 12`, look, then `starry film 100 12`; out comes `starry.mp4` on `walkin-out`.
 - **Another painting** is a new file like `bedroom.py` (outlines, planes, stroke sources) and a new `film.py`; `paint.py`, the slab, cloth, scan and hall code stay. A room with a clear floor works; a portrait does not.
 
+## artstory (zoom.into.art, 2026-12-27, paused until Dylan has seen the sample)
+`studio/artstory_video.py`, stories in `studio/artstory/works.json`. One person in one painting, eight short lines, the camera on the thing each line names, a turn near the end, painter and museum last. Built after the art pages that win ([[reviews/2026-12-27-niches]]). It picks its own stretch: the line marked `turn` lands on the beat where the song steps up the most (`pens_video.drop_of`), the others on bar lines, two bars each at 120 to 140 bpm. ~32 s.
+- **What may be said:** only what `src` says; `facts` keeps the note. Van Gogh's self-portrait at the NGA: letter 800 to Theo and the museum's article. The violet background is his own word for it; how violet is our guess.
+- The light going round the paint is guessed from the scan's light and dark. `violet` needs the figure's outline (FIGURE, or `figure` in the row).
+- **A new story:** a row with an art-library key, 7 to 9 stops (x, y, w as shares; `at`: where on screen a spot near the edge goes; `whole`: all of it), one `turn`. Look at a sheet with a frame from every line. No real victims, no deaths. One story once.
+- In Myth of Sisyphus the turn ("the first day he got out of bed") is followed by the song's own "tucked up all in your bed".
+
 ## zoom (zoom.into.art)
 `studio/zoom_video.py`: a CC0 museum work (studio/art.py) on a wall, then a dive into one detail (a small face, else the busiest patch) on a bar line or beat 1-2.2 s in (2026-11-28; it was the first bar after 30 % of the clip, ~6 s of a still print), a second detail with `tour=two`, a pull-out at the end for the loop. The hook says where to look and is true of the picture. A work the account has shown (CQ_USED, or any earlier zoom video in recipes.json) is never shown again. Knobs: work, dive, mark, wall, tour, hook, **build** (2026-12-02, own dice, [[research/satisfying-artsy]]): none, or tiles: the work starts as 20 scattered pieces (4 x 5, 5 x 4 on a wide one) that snap home one after another with a small overshoot and a white edge, farthest from the detail first and the piece holding the detail last, ~2 s; a white flash round the work when it is whole, the gilt frame only then, and the dive on the first beat 0.3 s later (by 3.2 s). **2026-12-21:** at most 12 s, two stops 3 : 1.
 
@@ -1248,6 +1255,9 @@ explanation.
 - **spirit**, 8 scripts (color, dreamer, theatre, lastsecond, replace, dontask, oneofus, swap), event `hue` (every colour its opposite), drawings twocolors, halves, oneline,
   swapped. **Close-ups are framed by the eyes** (`eyesIn`), so a wide face keeps both in the picture; `stone` is back (eyes sunk under the lids, gaze held in, brows in the rock). The `eye`
   opening looks at the camera: frame one used to be the white of a rolled eye.
+
+## gears (fourier.reveal, 2026-12-27, paused until Dylan has seen the sample)
+`studio/gears_video.py`. A toothed wheel in a 96-tooth ring, a pen through one of its holes, a colour a hole; every pen is changed on a bar line, the last line closes on the song's step up, then wheel and ring are lifted off. Gear drawings by six makers have 16M to 40M views ([[reviews/2026-12-27-niches]]). True: w teeth in 96 close after w / gcd laps with 96 / gcd petals, and the ink is where the pen was (tests/test_gears.py). Drawn, not filmed; no toy's name on screen or in a caption. Knobs: gear (SUBJECT: 40, 60, 56, 42, 36, 52), inks, plastic. About 4 minutes on two cores.
 
 ## held (@nyc.daily.aesthetic, 2026-12-22, paused until Dylan has seen the sample)
 `studio/held_video.py` (the plan and the sound) and `studio/animkit/skills/held/held.html` (three.js). "The whole L train in 20 seconds": the line as a model cut open along the track, city above, tunnel, East River. 31 s, Subway Maintenance.
