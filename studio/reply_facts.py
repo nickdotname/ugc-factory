@@ -109,7 +109,7 @@ def names(codes, table):
 def details(style, rec):
     """Sentences that are true of this one video."""
     kn, plan = rec.get('knobs') or {}, rec.get('plan') or {}; out = []
-    if style in ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows'): n = names(kn.get('lineup') or kn.get('order'), CLEAN); out += ['The plans racing here: ' + n] if n else []
+    if style in ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows', 'harvest'): n = names(kn.get('lineup') or kn.get('order'), CLEAN); out += ['The plans racing here: ' + n] if n else []
     elif style == 'mazedash': n = names(plan.get('lineup'), MAZE); out += ['The runners here: ' + n] if n else []
     elif style == 'mazerun' or (style == 'race' and kn.get('topic') == 'paths'): n = names(kn.get('maze') or kn.get('lineup'), PLANS); out += ['Racing here: ' + n] if n else []
     elif style == 'sides' and len(plan.get('sides') or ()) == 2: out.append('Left is the %s, right is the %s' % tuple(plan['sides']))

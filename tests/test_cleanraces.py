@@ -1,4 +1,4 @@
-"""algorithm.races' clean-up races (vacuum, mower, plow, poolbot, sweeper, windows): honest, close, and never the same one twice in a week."""
+"""algorithm.races' clean-up races (vacuum, mower, plow, poolbot, sweeper, windows, harvest): honest, close, and never the same one twice in a week."""
 import datetime, importlib, os, random, re, sys
 import pytest, yaml
 
@@ -46,7 +46,7 @@ def test_wired_and_no_more_posts():
     T = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['campaign'] == 'algo_races']; by = {t['style']: t for t in T}
     assert by['vacuum']['per_night'] == 2 and not by['vacuum'].get('paused') and by['mazerun']['per_night'] == 0
     q = yaml.safe_load(_rd('campaigns', 'algo_races', 'config.yaml')); assert sum(q['selection']['style_quota'].values()) == q['posting']['posts_per_day'] == 10 and q['selection']['style_quota']['vacuum'] == 2
-    for s in ('mower', 'plow', 'poolbot', 'sweeper', 'windows'):
+    for s in ('mower', 'plow', 'poolbot', 'sweeper', 'windows', 'harvest'):
         assert by[s]['trial'] and by[s]['per_night'] == 1 and "VISUAL['%s'] = '%s_video.py'" % (s, s) in _rd('studio', 'nightly.py')
         if by[s].get('paused'): assert s not in q['selection']['style_quota']
         blocks = _rd('campaigns', 'algo_races', 'captions', s + '.txt').strip().split('\n---\n'); assert len(blocks) >= 5 and yaml.safe_load(_rd('campaigns', 'algo_races', 'keywords.yaml'))[s]

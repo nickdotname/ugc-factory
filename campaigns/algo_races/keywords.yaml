@@ -49,6 +49,9 @@ sweeper:
 windows:
   - [window cleaning robot, window cleaning, coverage algorithm, algorithms]
   - [robotics, algorithm race, simulation, coding]
+harvest:
+  - [combine harvester, harvest, coverage algorithm, algorithms]
+  - [farming, algorithm race, simulation, coding]
 mazedash:
   - [maze solving algorithms, pathfinding, algorithms, computer science]
   - [algorithm race, maze, simulation, coding]

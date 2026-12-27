@@ -194,7 +194,7 @@ VISUAL['vacuum'] = 'vacuum_video.py'   # algorithm.races (2026-12-22, paused tar
 VISUAL['league'] = 'league_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen day 1): Vacuum League, the same four vacuums, a table, a final (studio/vacuumleague.py)
 VISUAL['stunt'] = 'stunt_video.py'   # ascii.cinema.tty (2026-12-24, paused target until Dylan has seen the sample): real stunts of 1920s films in ASCII, landing on the song's drop
 VISUAL['mower'] = 'mower_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a long lawn, stripes left behind
-VISUAL['poolbot'] = 'poolbot_video.py'; VISUAL['sweeper'] = 'sweeper_video.py'; VISUAL['windows'] = 'windows_video.py'   # algorithm.races (2026-12-27, paused until Dylan has seen the samples): vacuum's race in a green pool, on a street under leaves, on a dirty glass front
+VISUAL['poolbot'] = 'poolbot_video.py'; VISUAL['sweeper'] = 'sweeper_video.py'; VISUAL['windows'] = 'windows_video.py'; VISUAL['harvest'] = 'harvest_video.py'   # algorithm.races (2026-12-27, paused until Dylan has seen the samples): vacuum's race in a green pool, on a street under leaves, on a dirty glass front
 VISUAL['plow'] = 'plow_video.py'   # algorithm.races (2026-12-24, paused target until Dylan has seen the sample): vacuum's race on a snowed-in lot or a street grid
 VISUAL['smash'] = 'smash_video.py'   # physics.bounce.lab (2026-12-22, paused target until Dylan has seen the sample): a ball breaks one glass floor on every hit, down to a gold one
 VISUAL['mystery'] = 'mystery_video.py'   # fourier.reveal (2026-12-22, paused target until Dylan has seen the sample): one line drawn by 160 circles; what is it, before it closes
@@ -989,7 +989,7 @@ WHOLE |= {'accel', 'unhear'}; OWN_CREDIT |= {'accel', 'unhear'}; OWN_SOUND |= {'
 WHOLE |= {'jump'}; OWN_CREDIT |= {'jump'}; SUBJECT.update(jump='start')      # 2026-12-23, retro.vibes.arcade: every landing is on a beat (studio/jump_video.py)
 
 
-CLEAN = ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows'); WHOLE |= {*CLEAN, 'league'}; OWN_CREDIT |= {*CLEAN, 'league'}; SUBJECT.update(mower='room', plow='room', poolbot='room', sweeper='room', windows='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
+CLEAN = ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows', 'harvest'); WHOLE |= {*CLEAN, 'league'}; OWN_CREDIT |= {*CLEAN, 'league'}; SUBJECT.update(mower='room', plow='room', poolbot='room', sweeper='room', windows='room', harvest='room')      # 2026-12-24, algorithm.races: the clean-up races; who races in the room is studio/cleanrooms.py fresh()
 WHOLE |= {'stunt'}; OWN_CREDIT |= {'stunt'}; SUBJECT.update(stunt='stunt')      # 2026-12-24, ascii.cinema.tty (studio/stunt_video.py): planned in whole bars to the song's drop
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
