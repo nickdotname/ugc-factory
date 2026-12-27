@@ -41,6 +41,13 @@ PIECES = {
     'tiger': dict(src='art', key='cleveland:126769', flow='sky', focus=(0.5, 0.6), title='Fight Between a Tiger and a Buffalo'),
     'twilight': dict(src='art', key='cleveland:141639', flow='sky', focus=(0.5, 0.5), title='Twilight in the Wilderness'),
     'poppies': dict(src='art', key='aic:4783', flow='sky', focus=(0.5, 0.5), title='Poppy Field (Giverny)'),
+    # 2026-12-27 (later): at three a day eighteen paintings come round in six days; these make it more than a week
+    'two_sisters': dict(src='art', key='aic:14655', flow='sky', focus=(0.5, 0.4), title='Two Sisters (On the Terrace)'),
+    'mousme': dict(src='art', key='nga:46626', flow='sky', focus=(0.5, 0.2), title='La Mousmé'),
+    'farmhouse': dict(src='art', key='nga:52178', flow='sky', focus=(0.5, 0.45), title='Farmhouse in Provence'),
+    'apples': dict(src='art', key='aic:111436', flow='sky', focus=(0.5, 0.5), title='The Basket of Apples'),
+    'watering_can': dict(src='art', key='nga:46681', flow='sky', focus=(0.5, 0.2), title='A Girl with a Watering Can'),
+    'argenteuil': dict(src='art', key='nga:61374', flow='sky', focus=(0.5, 0.5), title='The Bridge at Argenteuil'),
     'education': dict(src='coverart', flow='wind', focus=(.5, .5), band=True, fit=True),     # the whole square cover, black either side
     'paris': dict(src='mv', key='montage', flow='wind', focus=(.5, .5), band=True),
 }

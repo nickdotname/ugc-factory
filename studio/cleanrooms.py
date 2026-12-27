@@ -1,4 +1,4 @@
-"""The places of the clean-up races (algorithm.races: `vacuum`, `mower`, `plow`, `poolbot`, `sweeper`, `windows`) and who races where. No numpy: studio/nightly.py reads it too.
+"""The places of the clean-up races (algorithm.races: `vacuum`, `mower`, `plow`, `poolbot`, `sweeper`, `windows`, `harvest`) and who races where. No numpy: studio/nightly.py reads it too.
 
 PLACES[style][place] = the things to go round, (x, y, w, h, kind) in cells of a 48 x 46 floor.
 cleanraces.json (written by `python studio/vacuum_video.py --table`) lists, for every place, the line-ups worth showing, each really run:
@@ -56,11 +56,20 @@ PLACES = {
         'harbour': [(0, 14, 16, 7, 'flowers'), (32, 28, 16, 7, 'flowers')],
         'storm': [(10, 9, 9, 9, 'unit'), (30, 9, 9, 9, 'unit'), (20, 28, 9, 9, 'unit')],
         'winter': [(0, 0, 48, 6, 'ledge'), (15, 19, 18, 8, 'flowers')],
-        'dawn': [(20, 0, 8, 20, 'pipe'), (0, 36, 12, 10, 'balcony')]}}
+        'dawn': [(20, 0, 8, 20, 'pipe'), (0, 36, 12, 10, 'balcony')]},
+    # 2026-12-27: harvest, a crop of another colour in every place
+    'harvest': {
+        'wheat': [(28, 8, 12, 12, 'oak'), (0, 30, 11, 16, 'barn')],
+        'corn': [(0, 0, 13, 20, 'barn'), (31, 24, 9, 9, 'silo')],
+        'lavender': [(17, 15, 14, 12, 'hut'), (0, 0, 8, 8, 'cypress'), (40, 38, 8, 8, 'cypress')],
+        'canola': [(8, 9, 9, 9, 'silo'), (31, 28, 9, 9, 'oak')],
+        'sunflower': [(16, 14, 15, 15, 'mill'), (39, 0, 9, 9, 'bales')],
+        'barley': [(26, 0, 22, 16, 'pond'), (8, 27, 9, 9, 'oak')]}}
 # the plans' names: a key of its own per plan, the same three words of idea in every race
 NAMES = {'bounce': 'Random bounce', 'spiral': 'Spiral', 'nearest': 'Nearest dirt', 'edges': 'Follow the edge', 'rows': 'Mapped rows', 'greedy': 'Dirtiest first'}
 WORDS = {'mower': {'nearest': 'Nearest grass', 'greedy': 'Longest grass'}, 'plow': {'nearest': 'Nearest snow', 'greedy': 'Deepest snow'},
-         'poolbot': {'nearest': 'Nearest algae', 'greedy': 'Greenest first'}, 'sweeper': {'nearest': 'Nearest leaf', 'greedy': 'Biggest pile'}, 'windows': {'nearest': 'Nearest smudge'}}
+         'poolbot': {'nearest': 'Nearest algae', 'greedy': 'Greenest first'}, 'sweeper': {'nearest': 'Nearest leaf', 'greedy': 'Biggest pile'}, 'windows': {'nearest': 'Nearest smudge'},
+         'harvest': {'nearest': 'Nearest crop', 'greedy': 'Thickest first'}}
 WEEK = 7
 
 

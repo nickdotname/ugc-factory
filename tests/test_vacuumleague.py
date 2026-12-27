@@ -45,6 +45,6 @@ def test_the_result_does_not_depend_on_the_song_or_the_seed(monkeypatch):
 
 def test_wired():
     with open(os.path.join(REPO, 'studio', 'nightly.yaml'), encoding='utf-8') as fh: t, = [t for t in yaml.safe_load(fh)['targets'] if t['style'] == 'league']
-    assert t['campaign'] == 'algo_races' and t['per_night'] == 1 and t['first'] is True and t['trial'] is False
+    assert t['campaign'] == 'algo_races' and t['per_night'] == 0 and t['first'] is True and t['trial'] is False
     with open(os.path.join(REPO, 'campaigns', 'algo_races', 'config.yaml'), encoding='utf-8') as fh: c = yaml.safe_load(fh)
-    assert c['posting']['posts_per_day'] == sum(c['selection']['style_quota'].values()) and bool(t.get('paused')) == ('league' not in c['selection']['style_quota'])
+    assert c['posting']['posts_per_day'] == sum(c['selection']['style_quota'].values()) and 'league' not in c['selection']['style_quota']      # off since 2026-12-27

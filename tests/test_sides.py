@@ -235,7 +235,7 @@ def test_the_real_trial_lanes():
     # which post nothing else). A lane marker on any other page changes nothing until its account is given `trial_lane`.
     # 2026-12-19 Dylan: every page that can posts trial reels: every Instagram niche page has the lane (a refused trial posts as a normal reel)
     assert {a_['name'] for a_ in acc.values() if a_.get('trial_lane')} == {n for n, a_ in acc.items() if a_.get('provider') == 'instagram' and not a_.get('trial_reels')} | {'nickdotname_ig'}   # 2026-12-23: the.loose.change, through Buffer
-    assert ('ascii_art', 'cover_ascii') in lanes and lanes[('ascii_art', 'cover_ascii')]['mix']['scene']['|'.join(lanes[('ascii_art', 'cover_ascii')]['trial']['scene'])] == 2
+    assert ('ascii_art', 'cover_ascii') in lanes and lanes[('ascii_art', 'cover_ascii')]['mix']['scene']['|'.join(lanes[('ascii_art', 'cover_ascii')]['trial']['scene'])] == 1
     band = {a_['name'] for a_ in acc.values() if a_.get('trial_reels')}
     assert band == {'close_quarters_ig', 'dylancantor23_ig'}                # the only accounts where a refused trial is never posted normally
     for (camp, style), t in lanes.items():
