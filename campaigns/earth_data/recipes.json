@@ -8782,6 +8782,135 @@
    },
    "lyrics_proven": true,
    "clip": "hook_24.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_duel_103115.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "duel",
+   "seed": 103115,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "pair": "quakes_tornadoes",
+    "mode": "duel",
+    "reveal": 493,
+    "winner": "tornadoes",
+    "tally": [
+     16,
+     35
+    ],
+    "seconds": 21.0,
+    "source": "Earthquakes: USGS; Tornadoes: NOAA SPC, 2026"
+   },
+   "knobs": {
+    "pair": "quakes_tornadoes",
+    "palette": "night",
+    "order": "shuffle",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrt081Kw0AQAGDyBs7U4rWZKfVqdjZ6tUmTBzBr4tG/Q3uueQCRPoDoA7s/wURLRRDai8tASJbMzsfMRkcQ7YqR+KVFcQTQXphWUblZ6luIx7lJkKTWd4gxEEKMhLF7RMikmBICQJuEFduwX2ACERAryd2uyw8xIDHGFI7rVjjabihy2ba3/h47XGnnIu+i4ILYVfjFha5gIxJcOPHVajFK8xyDK59lPO9c0bByAO+CA7iUd90T9S7fr3HGojkrgbzrPFtIoasyuGS361u/SEno+N5d7F08cLlRjE4y+XQBbE6r64cyXTd0BtFYiV4YKX/jsl0+zBz+5Cr4yrokuOqnJl3f8KVz2ddWGju9wVWdZpxN+zmEfg7pYHPYuXDLtZkZ5+LeVb4NXHpVPjuXQqhmvQuGLj+HtPd+2Zo5IRz0CxPGxLuOVaWL4sX2S9u/TJrX7bJ5XzrXiEy6MMWqfGWbPwZQU9FV4RuElNnp7a4eTuvi0Ya/lf+uQXwAuCfMNA==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_duel_262707.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "duel",
+   "seed": 262707,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "pair": "most_ihop",
+    "mode": "most",
+    "reveal": 508,
+    "winner": null,
+    "tally": [
+     0,
+     0
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05",
+    "trial": true
+   },
+   "knobs": {
+    "pair": "most_ihop",
+    "palette": "night",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal dark",
+   "print": "eNrV1MFOg0AQBuDwBp3BB7AzcLcOcLbtGnsF3AeoTbibNOm5J1/bGXYra6KJxmiE/BBmd2fhSwjZArLPkgtLJVu9ipYAxOJ4RXANmVYLS1hJt2xZAeoUyqVE6yLmsbTFgACo47aDbZg8CygMhsRjmn1f/jBfd4kvO2eum+CSYvOhi+bn6n3qqjvh6HJ6X2wkcdF3XUSEei7/2qUoTbUeXfm9QurOBReSq7Tsq8QlOCtX2eLF5ZuDL9YUXHXvmyc3Exelrjq6iCfXULejiwdzHXzsmpVLX3tyXZ2Cq9lbV7kddscXLWNX7ndnKe6sC5c8hoyZi28jMPxtIPkk/qvrNLnw8eH5zUUxv+B6Bf+Zn7M=",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s04_duel_422201.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "duel",
+   "seed": 422201,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "pair": "diners",
+    "mode": "duel",
+    "reveal": 526,
+    "winner": "ihop",
+    "tally": [
+     13,
+     36
+    ],
+    "seconds": 21.0,
+    "source": "All The Places (CC0), 2026-12-05"
+   },
+   "knobs": {
+    "pair": "diners",
+    "palette": "night",
+    "order": "suspense",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrF1M1SgzAQAOAB0Rlv7Kb1TDZ4LyT1bK3Atfgz6M1x9ORFx59z+wbe9BF8Bd/ODVCh2voz40gmByAJ2Y/d4PjgrOpCc9uPtYoV3z5tTp83p0SF2AXayo+RMEpQIgXgDtAJqg4OGJ5PUehIu4qvbR8ZtEOkYk121L4fJCAplFRtZ9v71oA8EwDnt7Y5/h/1n7iI8JNLHGgcDCuXyFO1Z8QotC7fiHzYuALEeKWLpzWWDlyqzheHV7n8TOTGO6tdPXaNEn6yxCUXXPZJa3cigqALF2Dp0iQ/urzr1LqCkFetT1MxyXZmBgc8NOT0ifFYlS5exS6Ovwm+7Yo7ciF/9jJfEhTQ1y7vXDeu7PyltJQufelFS/LF9c0nsZvzpWy+lPnOlXlnmXdx5JYuZianNy+uXOpyWudLx1yI0JmryhfKRVfWuGZF/6bo311g7TrZvnp8Xatda5P0fmMCreDr+KGsQ/nfLlBaR9R2uY2r6M+Yxv+Nlus2aVwPB5c0d+XZuFfnC6PQHalyGtehCQ+TMDd1fSLxfwR+E/wbbzazLg==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
