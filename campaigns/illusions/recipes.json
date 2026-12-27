@@ -9796,6 +9796,185 @@
    },
    "lyrics_proven": false,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s04_illusion_209702.mp4",
+   "song": "suspended",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 209702,
+   "window": [
+    72.44,
+    94.21
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "cloud",
+    "shape": "elephant",
+    "palette": "candy",
+    "ask": "sure",
+    "phase": "secs",
+    "stage": "void",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrNVD1vFDEQdS53x4kqliKEUpHhQKILaz6KNEj2QkED0jpAx4fsABUCyc5RJZEi7yEKRAF2ygiB9n7C3k/In8LeXW8OiQQkDule5dHY43kzbwah07GEWQX5DKOz0RfyBcCl6rwM+cgKztmdYImM2IOUP5J4BaEuQQMttpWuAvr75i3Q27IJ0svwKqlf/V/8PS/PZWxC5hX4/bIYu8bogDcmn6G2YM1NJwXZaJx6lMvnjQt1qVGyKc6vwBj7ZNr4/w5yg7GUz/51WnC8ypL22sDonUhzOXFGmTcx4OZk+n0rVoPo1y6LDSK3uN2HmVrR9gjrOGB+vOAK97za8p51c8impau/9qrLPx6XP1TFUfN76vgbsXvBMlrZDw71K+2dk/RmZj8hcj3ogVGAq/L3wefLqwM+29AvgD/zugy+ufVZbEnxxJlKvfiCEGlaHGTiQXCpbSUe6zBoYSolTcC3sq4bSTwvvnC8huykrecLd+gaWS7hYmzLo/VGrhd1WeTt/MpXud2Nr7oku7twvMiQtWMI13IzylfqNDq4nFi7HzfPYKf4qiFmaIyWD6Orl2Y0WSxePUZJQmKD8vdOCy6f1prk5RcuZva8eqlV5fIr3bwjJ3u+Hz6iG/Ph9RMODovX",
+   "playing": {
+    "vocals": 0.8,
+    "drums": 0.67,
+    "bass": 0.49,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s04_illusion_432931.mp4",
+   "song": "talk",
+   "section": "s04",
+   "style": "illusion",
+   "seed": 432931,
+   "window": [
+    77.99,
+    91.76
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "ames",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "tag",
+    "songcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNlFFugzAMhkPS7dk/SHvGoTsAsBOkXGCpuP9VZqdA2Ea3TtpWLIQSf5j4V2wb85X5ph/H0dfzvgBo4zO24GLeWKinpLZMCxiykIdpRjATEqdQcwe7UZcYFYYrtEIdBxGlC00+VCAHoeo5cEBGl6j2ErVXXcGvgEP71GVU4Vxvo+hxUx5I9lvyrR+GQXSNr9+ffl5neOjkFjLqVzfyAXV716V1aIlS5qJRhaSOOzWMVIef0RRVEu1VV53mxnSs1ZdMhnjUelO/Axyf6gVRfO5+Njfud1/GUlya6NGviy02CAt6eIdkQubW+zddBfoX1eU5Z3L155YCbSevuuiqrkB/ousNDQIujg==",
+   "playing": {
+    "vocals": 0.32,
+    "drums": 0.82,
+    "bass": 0.68,
+    "other": 0.72
+   },
+   "lyrics_proven": false,
+   "clip": "hook_21.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "wont_be_the_same_again",
+   "file": "wont-be-the-same-again_s07_illusion_426458.mp4",
+   "song": "wont-be-the-same-again",
+   "section": "s07",
+   "style": "illusion",
+   "seed": 426458,
+   "window": [
+    168.55,
+    177.12
+   ],
+   "plan": {
+    "question": "can you tell / which way it faces? | there was never / a right answer",
+    "flipto": "away",
+    "seconds": 15.43,
+    "flip_at": 4.37,
+    "second_flip_at": null,
+    "closer_at": 11.67
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "acid",
+    "flipto": "away",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNlP0RwiAMxflwAMIEwARiHUA93ED2X0WuZzXUvl7Fw/Md/5SU5v1IUiGwJA3HlHMeIj12lC+bU9SQNOhoFdIxoNfG9WnoWy1wRcblrHTgZI28uwRwAXZcT5D3aCcVrnTNw1686sXz1o/sQoxgXEFHmEAfYMXRx/tz0TauFYekIm8P8Ss1cs1MlvkCfRgMTu3+kYs4l/LLJqUpXBLPVz8VqHxL6TSltp67gv/DWR/qMy4rLljP+Wrmonq+qMH8CvIG3QHglBp5",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.76,
+    "bass": 0.61,
+    "other": 0.37
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s08_illusion_347640.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s08",
+   "style": "illusion",
+   "seed": 347640,
+   "window": [
+    181.63,
+    188.65
+   ],
+   "plan": {
+    "question": "coming closer / or leaving? | same walk the whole time. / you pick",
+    "flipto": "towards",
+    "seconds": 15.8,
+    "flip_at": 4.67,
+    "second_flip_at": null,
+    "closer_at": 11.73
+   },
+   "knobs": {
+    "kind": "walker",
+    "palette": "candy",
+    "flipto": "towards",
+    "credit": "end",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNlNENwyAMRHGygA0dAEw7QVdIR+j+q9T5QIIqF4WoKD3xAQJzPINxbk/6eJs0lvHkhUufiIW2w4jWVsS3nBgYkEDvybth+g1XwFxfh6+imv4AruUFuOzAHqY0pWowZ7gsYuvo/pBLRI5w2W7cjzycSwRWTfWKxDdR7TtU6I2zMf6+5Eh9GRdM/iVc81Pvi0lVN8p899/gGj8E5GDLmLunruSqbjLlfI6rrtZVPZgfByAX/g==",
+   "playing": {
+    "vocals": 0.35,
+    "drums": 0.35,
+    "bass": 0.38,
+    "other": 0.7
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s05_illusion_990533.mp4",
+   "song": "passage-waiting",
+   "section": "s05",
+   "style": "illusion",
+   "seed": 990533,
+   "window": [
+    76.42,
+    94.33
+   ],
+   "plan": null,
+   "knobs": {
+    "kind": "binding",
+    "palette": "ember",
+    "phase": "pct",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNlN0NwjAMhO1O4KvEAMkGFRugMACILMAD+49A/pOWtFIfKFhV5bpfrJycC9F6DBona65WK5QaxD/LYHKEcGbCW3otPcNU2gnV/LjYqatAoNnm25j9mq/6R11he6UMPxTpz6sZaGTAP9BlH8bpMhcdtgGMuopinKdGLyOpdxh7SDEqE5PMODiuUhn+bEiMX+kyN5RzqFB1qcC4SmViEnUFOOkaE7xs+GVdTpSTZu86DQVYeKrk0rhGmr9TaiV1CecTy/4QStvkqHO4pWvhr0G6/kr2iZ+9YvUXy8RH+ct6Xa+nbu8NWrkQFJfLPPirh0Wm9FAZ3g7E2DPONzS6Izk=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.36,
+    "bass": 0.43,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -10375,7 +10554,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": null,
    "illusion": null,
@@ -10403,7 +10582,7 @@
    "hollow": 4,
    "spinodd": 3,
    "freeze": 3,
-   "finespin": 0,
+   "finespin": 7,
    "shadowplay": 4,
    "mirrorshape": 5,
    "turbine": 5
