@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:34:14.258297Z",
+  "generated_at": "2026-12-27T09:33:58.826354Z",
   "items": [
     {
       "id": "2e1e8d27-98af-466e-b278-95ccfc852c2d",
@@ -112,116 +112,6 @@
       "last_error": null
     },
     {
-      "id": "7c935f5d-797b-49a7-b41a-f94bb845fc4f",
-      "scheduled_for": "2026-12-26T14:38:00-05:00",
-      "rendered_at": "2026-12-26T09:33:50.719772Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7c935f5d-797b-49a7-b41a-f94bb845fc4f.mp4",
-      "caption": "the fastest mower here is the one that wastes the fewest turns\n🎧 Full Ride – @close__quarters #algorithms #computerscience #lawnmower #lawnstripes #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_06.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.254,
-        "anchor_y": 0.715,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Full Ride, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-253d0250-d74c-49f0-9405-912db1eaf164",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T21:14:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "1dc8b9ac-00ed-4d97-926e-2996bb421ed7",
-      "scheduled_for": "2026-12-26T15:44:00-05:00",
-      "rendered_at": "2026-12-26T09:33:50.719772Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/1dc8b9ac-00ed-4d97-926e-2996bb421ed7.mp4",
-      "caption": "the route matters more than the engine\n[snow plow] [snow removal] [coverage algorithm] [algorithms]\n🎧 Full Ride – @close__quarters #algorithms #computerscience #snowplow #snowremoval #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.719,
-        "anchor_y": 0.674,
-        "rotate_deg": -0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "full_ride",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "this one is set to Full Ride by @close__quarters, off EDUCATION",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 3000,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-b2d9a82f-2695-4901-a6de-6ff57a2fce31",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T14:38:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
       "id": "29616712-4814-402b-8799-4aef1bf006b7",
       "scheduled_for": "2026-12-26T16:50:00-05:00",
       "rendered_at": "2026-12-26T03:44:24.041116Z",
@@ -327,61 +217,6 @@
       "captions": {},
       "titles": {},
       "status": "pending",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "a2058678-9428-4497-9fc0-e455f720b78a",
-      "scheduled_for": "2026-12-26T19:02:00-05:00",
-      "rendered_at": "2026-12-26T03:44:24.041116Z",
-      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/a2058678-9428-4497-9fc0-e455f720b78a.mp4",
-      "caption": "the winner is not the busiest one\n🎧 Myth of Sisyphus – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.274,
-        "anchor_y": 0.311,
-        "rotate_deg": 0.0,
-        "brightness": 0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "the sound is Myth of Sisyphus, by @close__quarters. album: EDUCATION",
-      "caption_knobs": {
-        "kw": "none"
-      },
-      "cover_at_ms": 10500,
-      "posts": [
-        {
-          "account": "races_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-970f0437-babc-4872-8f30-1ecada029704",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T19:02:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
@@ -870,6 +705,141 @@
           "scheduled_for": null
         }
       ],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "7d0db812-5dd7-424b-87b4-6d959f822f1b",
+      "scheduled_for": "2026-12-27T19:02:00-05:00",
+      "rendered_at": "2026-12-27T09:33:58.826354Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-27/7d0db812-5dd7-424b-87b4-6d959f822f1b.mp4",
+      "caption": "nobody picks the winner. the floor does\n🎧 Evil Close Quarters – @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_14.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.503,
+        "anchor_y": 0.364,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "evil_close_quarters",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "track: Evil Close Quarters. band: @close__quarters. album: EDUCATION, out now",
+      "caption_knobs": {
+        "kw": "none"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "578b5a69-9c29-48d8-b22d-906335fae4c3",
+      "scheduled_for": "2026-12-27T20:08:00-05:00",
+      "rendered_at": "2026-12-27T09:33:58.826354Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-27/578b5a69-9c29-48d8-b22d-906335fae4c3.mp4",
+      "caption": "every lawn has that one strip by the fence\n[lawn mower] [lawn stripes] [coverage algorithm] [algorithms]\n🎧 Hair of the Dog – @close__quarters #algorithms #computerscience #lawnmower #lawnstripes #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_04.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.526,
+        "anchor_y": 0.525,
+        "rotate_deg": 0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": -0.0
+      },
+      "creative": "hair_of_the_dog",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "the sound is Hair of the Dog, by @close__quarters. album: EDUCATION",
+      "caption_knobs": {
+        "kw": "brackets"
+      },
+      "cover_at_ms": 10000,
+      "posts": [],
+      "captions": {},
+      "titles": {},
+      "status": "pending",
+      "attempts": 0,
+      "buffer_post_id": null,
+      "last_error": null
+    },
+    {
+      "id": "c3ee6f29-aa86-4511-be59-654aadb8b7d8",
+      "scheduled_for": "2026-12-27T21:14:00-05:00",
+      "rendered_at": "2026-12-27T09:33:58.826354Z",
+      "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-27/c3ee6f29-aa86-4511-be59-654aadb8b7d8.mp4",
+      "caption": "count how often each one drives over bare asphalt\nsnow plow · snow removal · coverage algorithm · algorithms\n🎧 Talk – @close__quarters #algorithms #computerscience #snowplow #snowremoval #simulation",
+      "title": null,
+      "parts": {
+        "hook": "hook_11.mp4",
+        "bodies": "",
+        "music": "",
+        "music_offset_sec": "0"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.264,
+        "anchor_y": 0.26,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": -0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "creative": "talk",
+      "overlay": null,
+      "accounts": null,
+      "lineup_id": null,
+      "variants": {},
+      "first_comment": "this one is set to Talk by @close__quarters, off EDUCATION",
+      "caption_knobs": {
+        "kw": "line"
+      },
+      "cover_at_ms": 2500,
+      "posts": [],
       "captions": {},
       "titles": {},
       "status": "pending",
