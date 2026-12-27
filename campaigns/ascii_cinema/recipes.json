@@ -4791,6 +4791,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s02_stunt_122369.mp4",
+   "song": "passage-waiting",
+   "section": "s02",
+   "style": "stunt",
+   "seed": 122369,
+   "window": [
+    21.18,
+    39.81
+   ],
+   "plan": {
+    "t0": 22.86,
+    "land": 3.4,
+    "stunt": "wall",
+    "film": "Steamboat Bill, Jr.",
+    "year": 1928,
+    "page": "https://archive.org/details/steamboat_bill_ipod",
+    "again": 8.43,
+    "lift": 4.7,
+    "trial": true
+   },
+   "knobs": {
+    "stunt": "wall",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "red dark",
+   "print": "eNqtlc2S2yAMxyEf7lWisXO1zCbnxW5zrp0nMNkn8ExeYN//UEngjdNpp5u0DMMIkBX9xB9izF3rgusCNo1vapkiIiFadBYMrGHcQo/ODSfaQFhD4Oka8QC9Tnns1zBVNBUkY1VPe3pnYy9TMUrZjdt63MBYkPhvQRYL2eKVy5HGohZn/qQcYikOLjSO3LnmHNCCs2yQjrUzn25/4OKAFjbCFZ137XcSIuEalYvz5CTTOBUZ513Ty+P+xiUO4ka9loIX45JrO3NVw5S5PPczeSQ39waDGM9zgUVgODmvubmvw2n5Cb7+LhBYA87AJ3/WclgeW/1Rs6F4wLEaGKpPpeBT3iv7ytTawTzW7rgyVOJCzRYteR+XXOh+/EIkh6tq8ba2Cqhdt2YK+VB25yBWi9Alrh3GkvriMjJOKZ25zgfgUx5XwFB8Yo9yOd/5rmu6b3JANuuQNQhJaVu9RHPnadJeLOpxsS5Xb30zPq5eYM8NnHe3raG6DDtIguQI10PQLd+2DR4H0pKy6hz5N75lor2kRrY9S/E5LlhpDI7Ndf0iMuAESNNjQ/TA9gqIC7i6IQT16RdT8VnYZ5d9eGyrmB00wvWFZCuJrYjJUAHgW1K7ze8GytOBT55XFiHaD/2ANf/YwDY5CAsPmyomSaVLdD2lFyO9M0HHumcp6q6oRUm5JvBgLndcxiau/4CToaRW6eZK5cm1x4voAYz+EYTr8faETmXgF5KNXq9Y3MGCC+u/cf0ER49+pQ==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.81,
+    "bass": 0.73,
+    "other": 0.75
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
