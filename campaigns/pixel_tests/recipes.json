@@ -6938,6 +6938,49 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_timing_795622.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "timing",
+   "seed": 795622,
+   "window": [
+    33.42,
+    50.15
+   ],
+   "plan": {
+    "caption": "who stops playing",
+    "source": "stems",
+    "hits": [],
+    "final": 503,
+    "traps": [],
+    "levels": [
+     1.781,
+     7.099,
+     12.369
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "test": "band",
+    "palette": "aurora",
+    "crowd": "critters",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqt1L1y2kAQB3AdT6BdjVNLe0qv0516CR3UdvSRlJ5xDJ4kRSpSpXCTVKmT58gj5A3yRtk7AcaADMxEwwynQwz747+3QSiC7SsQtkKRaEiQbwXp1Z3t5vdtyZuSrLvaWlMlRcw7iEkkssittcEsoqkRGWJu3jdmYubtZymUXHztvz+mdvEWKwlmpu2M8jSfpshPmjllyDuoUID88FuLK/uNCwCkdEm5rIuaFPEvay1zLbWmBPyFw1sIIlivBHiBWwDwZhDsu2iS0MYlvzhX11XExaOxtjG2NvIm2nHh1oWDS6Vr161zLX/0vx7TdvHgXLrQtjhw2TFXM7jobBeMu0pX53AL/E8VHJCB2G2CTnPlQ/G33oVHXNu8bp/yahfvxvMacemTLjjbBbMbV7BweQHmctXYrh/6MCLOq3ZMUj4vRaRwbdzL682ZefVUPvXhp79avLI/B5fsOa/c6Mv6cNxlr1GEvgn5SzHKomOILHkHhUynUwkqgspZuE6XV3wir+XpvNauj392XL4PL3aNni90eQGnQ4JpyOfLcF7dNX+K27y4JI4PFJ1wPZsbR139gasdd+mXXLBxwVEXWe/iueFdetUY34cwSSI3N1qmaefiVhzOVxxB9sw12bjszvnqlg9nuY7OjVEXn6/wwBU6lzjow3JoQi5Y8IS37eyeIa9bdIMiJe7DzEPiaEgKVLSX1+SCOd/vzo3/5ILB9Q+j2/VH",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
