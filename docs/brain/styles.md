@@ -773,6 +773,17 @@ size. "FIND IT BEFORE IT LOOPS".
   one blue one the yellow part). Rows and columns are named in larger letters.
 - Captions: `campaigns/pixel_tests/captions/oddone.txt` (a style bank beats the campaign's `captions.txt`, which the tests keep).
 
+## oddscene and playtest (8bit.tests, 2026-12-27)
+`studio/oddscene_video.py`, `studio/playtest_video.py`, the drawing in `studio/pixscene/` (one file a scene, `kit.py` shared: 360 x 640 shown at three times the
+size, the page's 5 x 7 letters, outlined sprites, the song's beat map; numpy and Pillow only, so a scene draws in seconds anywhere). ~10 s of render a video.
+- **oddscene**, knob `scene` (SUBJECT): `cats` (42 cats follow a feather, one looks at you), `washers` (30 drums, one backwards), `neighbors` (30 lit windows, ten
+  things to be busy with, one half a beat late), `sushi` (a winding belt, one piece opens its eyes on every second beat; the menu repeats every eight plates, so it loops).
+- **playtest**, knob `test` (SUBJECT): `cables` (WHO GETS THE DRUMS? each cone moves with its own stem; four colours, two, one; a tangle is drawn again until no two cables
+  lie along each other, `longest`), `blackout` (a room, dark for eight frames on every bar line, one of fifteen things different each time, all put back at the end).
+- Knob `colour`: three of its own for each. Never answered on screen; `plan.answer` has it. Not on the songs with loose drums (LOOSE_GRID). Credit: the small line or none.
+- A new scene = a file with a class (CLAIM, plan, draw) and a line in SCENES. Give it another place, layout, colour and another way of being odd, or it is `oddone` again.
+- After the first night: add both to NEW_LOOK in nightly.py (`['colour']`); a test wants the knob on the menu in recipes.json first.
+
 ## kickgame (8bit.tests; 2026-12-20, target paused until Dylan has seen the samples)
 `studio/kickgame_video.py`, after a reel Dylan sent ("LEVEL 1 · Pause on the kick · Plug it in, save the party": a jack
 swinging over a socket in a DJ booth, a crowd covering its ears, one hidden frame with the party on). The idea only;

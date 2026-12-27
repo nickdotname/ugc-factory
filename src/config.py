@@ -606,6 +606,11 @@ class SelectionConfig(StrictModel):
     #: the band style they were meant to replace. A quota is a promise.
     style_quota: dict[str, int] | None = None
 
+    #: Never one style twice in a row on this page (2026-12-27, @8bit.tests: four Odd One Outs one after another, twice).
+    #: ``{}`` turns it on; ``{oddscene: oddone}`` says which styles read as one to a viewer. Booking then puts the style
+    #: before the colour, and top-up lets posts booked for one day trade places. None: the order is as it was.
+    never_in_a_row: dict[str, str] | None = None
+
     #: Who takes a quota style's slot when that style has nothing left to post, ``{gags: lyricmat}`` (zoom.into.art 2026-12-23: a
     #: hand-made lyric film a day while they last, the one that stages itself on the days without).
     stand_in: dict[str, str] | None = None
