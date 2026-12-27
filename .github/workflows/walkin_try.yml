@@ -1,4 +1,5 @@
 # The walk into a painting (studio/walkin). Runs only on pushes to walkin-try; the commit message says what:
+# Put "starry" in front for The Starry Night ("starry stills 0,240 50 12", "starry film 100 12"); without it, The Bedroom.
 # "stills 0,45,75 50 16" (frames, scale %, samples), "film 100 12", or "patch RUN 84-150 100 12" (redraws those frames over an earlier film run's, two days at most). Results: branch walkin-out (stills/, walkin.mp4). Nothing is posted.
 name: walkin-try
 on:
@@ -11,7 +12,7 @@ concurrency: {group: walkin-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}"}
+    outputs: {what: "${{ steps.p.outputs.what }}", jobs: "${{ steps.p.outputs.jobs }}", scale: "${{ steps.p.outputs.scale }}", spp: "${{ steps.p.outputs.spp }}", old: "${{ steps.p.outputs.old }}", film: "${{ steps.p.outputs.film }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,8 +23,8 @@ jobs:
           pip install -q numpy
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re, sys
-          sys.path.insert(0, 'studio/walkin'); import film
-          w = os.environ['M'].split('\n')[0].split(); n = round(film.DUR * 30)
+          sys.path.insert(0, 'studio/walkin'); import film, night
+          w = os.environ['M'].split('\n')[0].split(); star = w[0] == 'starry'; w = w[star:]; n = round((night if star else film).DUR * 30); print('film=' + ('starry' if star else 'bedroom'))
           if w[0] == 'stills' and re.fullmatch(r'[\d,]+', w[1]): f = [int(x) for x in w[1].split(',')]; k = min(6, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]; what = 'stills'; w = w[2:]
           elif w[0] == 'film': k = 14; jobs = [','.join(map(str, range(i, n, k))) for i in range(k)]; what = 'film'; w = w[1:]
           elif w[0] == 'patch' and w[1].isdigit() and re.fullmatch(r'\d+-\d+', w[2]): a, b = map(int, w[2].split('-')); f = list(range(a, b + 1)); k = min(14, len(f)); jobs = [','.join(map(str, f[i::k])) for i in range(k)]; what = 'film'; print('old=' + w[1]); w = w[3:]
@@ -33,10 +34,11 @@ jobs:
           P
       - uses: actions/cache@v4
         id: c
-        with: {path: tex, key: "walkin-tex-${{ hashFiles('studio/walkin/bake.py', 'studio/walkin/paint.py', 'studio/walkin/bedroom.py') }}"}
+        with: {path: tex, key: "walkin-tex-${{ steps.p.outputs.film }}-${{ hashFiles('studio/walkin/bake*.py', 'studio/walkin/paint.py', 'studio/walkin/bedroom.py', 'studio/walkin/village.py') }}"}
       - if: steps.c.outputs.cache-hit != 'true'
         run: |
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12"
+          if [ "${{ steps.p.outputs.film }}" = starry ]; then python3 studio/walkin/bake_night.py --fetch scan.jpg; python3 studio/walkin/bake_night.py scan.jpg tex --px 2; exit 0; fi
           curl -sSfL --retry 4 -o scan.jpg "https://github.com/$GITHUB_REPOSITORY/releases/download/art-library/aic_28560.jpg"
           python3 studio/walkin/bake.py scan.jpg tex
       - uses: actions/upload-artifact@v4
@@ -58,7 +60,7 @@ jobs:
       - run: |
           set -o pipefail; bash scripts/apt_install.sh libegl1 libgl1 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6
           pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy "bpy>=4.2,<5"
-          python3 studio/walkin/render.py tex frames --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} | grep -E "@@|Error|error"
+          python3 studio/walkin/${{ needs.plan.outputs.film == 'starry' && 'render_night' || 'render' }}.py tex frames --frames "${{ matrix.frames }}" --scale ${{ needs.plan.outputs.scale }} --spp ${{ needs.plan.outputs.spp }} | grep -E "@@|Error|error"
       - uses: actions/upload-artifact@v4
         with: {name: "frames-${{ strategy.job-index }}", path: frames, retention-days: 2, if-no-files-found: error}
   join:
@@ -78,7 +80,7 @@ jobs:
         run: |
           bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy soundfile pillow
           mkdir -p out
-          if [ "$WHAT" = film ]; then python3 studio/walkin_video.py studio/songs/myth-of-sisyphus 1 out/walkin.mp4 --join frames
+          if [ "$WHAT" = film ]; then python3 studio/walkin_video.py studio/songs/${{ needs.plan.outputs.film == 'starry' && 'suspended' || 'myth-of-sisyphus' }} 1 out/${{ needs.plan.outputs.film == 'starry' && 'starry' || 'walkin' }}.mp4 --join frames
           else mkdir -p out/stills; python3 -c "
           import cv2, glob, os
           for f in glob.glob('frames/*.png'): cv2.imwrite('out/stills/' + os.path.basename(f)[:-4] + '.jpg', cv2.imread(f), [cv2.IMWRITE_JPEG_QUALITY, 92])"; fi

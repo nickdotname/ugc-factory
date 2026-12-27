@@ -351,7 +351,14 @@ up all in your bed", it goes under the red blanket, and the camera steps back to
   sunflowers": to Theo, 9 September 1888 (letter 677; webexhibits.org/vangogh/letter/18/534.htm). The room we show is imagined from that line.
 - **Sound.** The song is behind the door: low-passed until it opens, whole from the drums, shut in again at the end, so the loop has no seam. Steps, hinge, chair, leaves are synthesised.
 - **Drawing it.** `walkin_try.yml` (push to branch `walkin-try`, message `stills 0,45 60 12` `film 100 12`, or `patch RUN 84-150 100 12` to redraw a stretch of an earlier film): bake once, 14 machines, one join, results on `walkin-out`. Nothing is posted.
-- **A second painting** is a new file like `bedroom.py` (outlines, planes, stroke sources) and a new `film.py`; `paint.py`, the slab, cloth, scan and hall code stay. A room with a clear floor works; a portrait does not.
+- **The Starry Night** (2026-12-27, not drawn at full size yet): `village.py` (23 layers cut along his outlines, each upright and facing the eye, so from
+  the eye it is the scan), `night.py` (the film), `bake_night.py` (new strokes, each the colour of one he put in that thing, behind, above and below what
+  the picture shows; `--fetch` gets the scan from Commons), `render_night.py`. "a star fell / out of this painting": the big white star is gone from the
+  sky and sits behind the church, whose two dark doors are lit. In past the cypress, down over the roofs to the church; on Suspended's drums (7.69 s) the
+  star shoots up over the roof, goes once round the big swirl while the whole sky flows along its own strokes, and takes its place; back out to the whole
+  painting; it falls again (loop). 18.46 s, twelve bars, the master untouched. Dispatch: put the tree on `walkin-try` with the message
+  `starry stills 0,60,130,225,240,300,350,415,500,545 60 12`, look, then `starry film 100 12`; out comes `starry.mp4` on `walkin-out`.
+- **Another painting** is a new file like `bedroom.py` (outlines, planes, stroke sources) and a new `film.py`; `paint.py`, the slab, cloth, scan and hall code stay. A room with a clear floor works; a portrait does not.
 
 ## zoom (zoom.into.art)
 `studio/zoom_video.py`: a CC0 museum work (studio/art.py) on a wall, then a dive into one detail (a small face, else the busiest patch) on a bar line or beat 1-2.2 s in (2026-11-28; it was the first bar after 30 % of the clip, ~6 s of a still print), a second detail with `tour=two`, a pull-out at the end for the loop. The hook says where to look and is true of the picture. A work the account has shown (CQ_USED, or any earlier zoom video in recipes.json) is never shown again. Knobs: work, dive, mark, wall, tour, hook, **build** (2026-12-02, own dice, [[research/satisfying-artsy]]): none, or tiles: the work starts as 20 scattered pieces (4 x 5, 5 x 4 on a wide one) that snap home one after another with a small overshoot and a white edge, farthest from the detail first and the piece holding the detail last, ~2 s; a white flash round the work when it is whole, the gilt frame only then, and the dive on the first beat 0.3 s later (by 3.2 s). **2026-12-21:** at most 12 s, two stops 3 : 1.
@@ -1406,6 +1413,12 @@ Nothing is placed by hand except the last tidal stretch of the Elbe, the Oder an
 
 ## drain (earth.data.live, paused, 2026-12-22)
 `studio/drain_video.py`, `studio/earth3d.py`, `studio/animkit/skills/terra`: the whole Earth in relief, the sea going down 11 km on the beat, the song's name as the title (Dylan, 2026-12-22). Ground: NOAA ETOPO 2022 (public domain), height x22 and said so; the per cent dry is counted from it (`studio/data/earth3d/facts.json`, made by `scripts/build_earth3d.py` on Actions). Knob `route` (SUBJECT): pacific (Bering land bridge, Hawaii, the Mariana Trench) or atlantic (Britain joined to Europe, the ridge, the Puerto Rico Trench). `terra.html` can also draw `people` (where half a country lives) and `under` (earthquakes at their real depth): their renderers are not written yet.
+
+## pens (fourier.reveal, paused, 2026-12-27)
+`studio/pens_video.py`. What got out of the page's test audience (pentip, a mystery, one US state) held back what was being drawn and started on the
+drawing itself. This starts on one pen on its chain of circles; the camera backs off and there are 3, 14, 40, 48 of them; on the song's step up every line
+closes and the lower 48 states stand up in colour. The counter counts the pens in the frame. 90 circles a state, Natural Earth outlines, Albers map. It
+picks its own stretch (the beat with the biggest step up in level). Knobs: start (8 states), ink. 13 to 14 s, about 2 to 3 minutes on two cores.
 
 ## pentip (fourier.reveal, paused, 2026-12-21)
 `studio/pentip_video.py`: `portrait`'s faces, seen from the pen. One closed line, its Fourier series sorted by size, 700 circles tip to tail; the camera starts 17x in on the last one and backs away while the pen speeds up; the face is whole for the last two seconds and is never named. Knobs `work` (SUBJECT), `ink`. About 5 frames a second on two cores.

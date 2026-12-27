@@ -7,6 +7,8 @@ painter kept shut, and comes back out to the painting.
     python studio/walkin_video.py studio/songs/myth-of-sisyphus SEED SHEET.png --frames 0,45,222
     python studio/walkin_video.py studio/songs/myth-of-sisyphus SEED OUT.mp4 --join DIR  (the frames are drawn: sound, sharpening, film)
 
+The second (2026-12-27): The Starry Night, June 1889 (MoMA; public domain, Wikimedia Commons), on Suspended: village.py, night.py, bake_night.py,
+render_night.py. A star has fallen behind the church; on the drums it goes back up and the sky turns.
 The first one: The Bedroom, Vincent van Gogh, 1889 (Art Institute of Chicago, CC0, in the art library). studio/walkin/
   bedroom.py  the room measured off the scan, every outline, where each stroke is taken from, and the sources of what is behind the door
   paint.py    more canvas in the painter's own strokes (patches of the scan laid along their seams), and a bristle brush
@@ -17,7 +19,8 @@ import json, os, subprocess, sys, tempfile
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from walkin import bedroom, film as M
+from walkin import bedroom, film, night, village
+FILMS = {film.SONG: ('bedroom', film), night.SONG: ('starry', night)}; NAME, M = FILMS.get(os.path.basename(os.path.normpath(sys.argv[1])) if len(sys.argv) > 1 else '', ('bedroom', film))      # each film is cut to one song
 
 SR, FPS, W, H = 48000, 30, 1080, 1920; N = round(M.DUR * FPS)
 
@@ -55,6 +58,8 @@ def foley(n):
 def sound(song_dir, out):
     """The song is playing behind that door: dull and far while it is shut, all there from the drums on, shut in again at the end. Ends where it starts."""
     import soundfile as sf
+    if NAME == 'starry':                                      # the song as it is, from the first second (Dylan: the master is never touched)
+        n = int(round(N / FPS * SR)); y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % M.T0, '-t', '%.4f' % (n / SR + .1), '-i', os.path.join(song_dir, 'master.ogg'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, 'f4').reshape(-1, 2)[:n].copy(); f = int(.008 * SR); y[:f] *= np.linspace(0, 1, f)[:, None]; y[-f:] *= np.linspace(1, 0, f)[:, None]; sf.write(out, y, SR); return 'the master'
     n = int(round(N / FPS * SR)); p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.4f' % M.T0, '-t', '%.4f' % (n / SR + .2), '-i', os.path.join(song_dir, 'master.ogg'), '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     y = np.frombuffer(p, 'f4').reshape(-1, 2)[:n]; t = np.arange(n) / SR; a = np.interp(t, [0, 2.85, 3.9, M.DROP - .03, M.DROP, 14.8, 15.92, 99], [0, 0, .62, .72, 1, 1, 0, 0])[:, None]              # how open the door is to the ear
     far = low(y, 620, 2); r = np.random.RandomState(2); ir = r.normal(0, 1, int(.5 * SR)) * np.exp(-np.arange(int(.5 * SR)) / SR * 11)
@@ -81,6 +86,9 @@ def join(frames, song_dir, out):
 
 def draw(tmp, frames, scale, spp):
     """Bakes the room's paint once and draws the frames asked for."""
+    if NAME == 'starry':
+        scan, tex = os.path.join(tmp, 'scan.jpg'), os.path.join(tmp, 'tex'); run = lambda *a: subprocess.run([sys.executable, os.path.join(HERE, 'walkin', a[0]), *a[1:]], check=True); run('bake_night.py', '--fetch', scan); run('bake_night.py', scan, tex)
+        run('render_night.py', tex, os.path.join(tmp, 'f'), '--frames', ','.join(map(str, frames)), '--scale', str(scale), '--spp', str(spp)); return os.path.join(tmp, 'f')
     import art
     scan, tex = os.path.join(tmp, 'scan.jpg'), os.path.join(tmp, 'tex')
     with open(scan, 'wb') as f: f.write(art.download(bedroom.ASSET))
@@ -89,8 +97,8 @@ def draw(tmp, frames, scale, spp):
 
 def main():
     a = sys.argv[1:]; song_dir, seed, out = a[0], int(a[1]), a[2]; slug = os.path.basename(os.path.normpath(song_dir)); import random, knobs as K
-    if slug != M.SONG: print('skip: the walk is cut to %s' % M.SONG); sys.exit(3)
-    K.pick('painting', ['bedroom'], random.Random(seed))
+    if slug not in FILMS: print('skip: the walks are cut to %s' % ', '.join(FILMS)); sys.exit(3)
+    K.pick('painting', [NAME], random.Random(seed))
     if '--join' in a: join(a[a.index('--join') + 1], song_dir, out)
     elif '--frames' in a:
         import cv2

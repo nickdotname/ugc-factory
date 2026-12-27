@@ -275,6 +275,7 @@ VISUAL['pangea'] = 'pangea_video.py'    # earth.data.live (2026-12-24): a pin on
 VISUAL['journeys'] = 'journeys_video.py'  # earth.data.live (2026-12-24): a text message followed from New York to Tokyo; paused until Dylan has seen it
 VISUAL['drops'] = 'drops_video.py'      # earth.data.live (2026-12-22): three raindrops from one summit, each followed to where it ends; paused until Dylan has seen it
 VISUAL['drain'] = 'drain_video.py'      # earth.data.live (2026-12-22): the oceans drained in 3D, NOAA's relief of the whole Earth; paused until Dylan has seen it
+VISUAL['pens'] = 'pens_video.py'    # fourier.reveal (2026-12-27): one pen, then 48, one map; paused until Dylan has said yes
 VISUAL['pentip'] = 'pentip_video.py'    # fourier.reveal (2026-12-21): riding the pen tip through 700 circles, back to a face; paused until Dylan has said yes
 VISUAL['portrait'] = 'portrait_video.py'  # fourier.reveal (2026-12-18, from PR #414): GUESS WHO, a public-domain portrait drawn by 3 to 2,000 Fourier circles
 VISUAL['flight'] = 'flight_video.py'  # zoom.into.art (2026-12-21): a painting in planes, one camera path through it (studio/flight/)
@@ -412,6 +413,7 @@ def style_menu(rec, style):
     if style == 'tripintro': menu = trip_menu(menu)                # every plot of every place
     if style == 'held': menu = dict(menu, night=sorted(held_nights() - {(e.get('knobs') or {}).get('night') for e in rec.get('nightly', []) if e.get('style') == 'held'}))   # only the films not made yet
     if style == 'reveal' and reveal_shapes(): menu = dict(menu, country=sorted(reveal_shapes()))   # every outline in shapes.json, before the renderer has recorded its new menu
+    if style == 'hue': menu = dict(menu, set=[x for v in HUE_SETS.values() for x in v])      # every pair, before its first render
     if style in CLEAN:                                             # every room of studio/cleanrooms.py, before the renderer has recorded its new menu
         import cleanrooms as _cl
         menu = _cl.menu_of(style, menu)
@@ -605,6 +607,18 @@ def punch_moment(style, slug, past, learned, r):
 # views to 133). REPEAT_NIGHTS is a count of videos; these styles also keep every subject of the last N days out, and
 # when none is left the video is skipped (freshen alone would bring back the one shown longest ago).
 REPEAT_DAYS = {'reveal': 60, 'turn': 60, 'carts': 60, 'tale': 45}
+# 2026-12-27, eye.trick.lab: a colour pair the page had not shown for a week passed 800 views on 12 of 13 posts, one shown inside the
+# week on 4 of 14 (munker and confetti since 11-30; Fisher p = 0.001). So a hue video is about its colours, and they rest 8 days.
+# stare's scene rests a week too (Dylan, 12-26: copies almost a week apart or more).
+REPEAT_DAYS.update(hue=8, stare=7); SUBJECT.update(hue='set')
+HUE_SETS = {'munker': ('yb_red', 'rc_pink', 'gm_white', 'ob_yellow', 'om_teal', 'rg_gold', 'rb_violet', 'yb_green', 'gv_white', 'ym_orange', 'yv_pink', 'cm_white'),
+            'confetti': ('rc_grey', 'yb_grey', 'gm_grey', 'ob_grey', 'rg_grey', 'ym_grey', 'cm_grey', 'gv_grey', 'om_grey', 'yv_grey')}      # studio/hue_video.py's, tests/test_hue_rest.py
+
+
+def hue_kind(kn):
+    """A colour pair belongs to one kind of picture: the kind follows the pair (asked for apart, the renderer drew another pair)."""
+    k = next((k for k, v in HUE_SETS.items() if kn.get('set') in v), None)
+    return dict(kn, kind=k) if k else kn
 
 
 def shown_within(entries, style, sub, today, days):
@@ -993,6 +1007,7 @@ CLEAN = ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows'); WHOLE |= {
 WHOLE |= {'stunt'}; OWN_CREDIT |= {'stunt'}; SUBJECT.update(stunt='stunt')      # 2026-12-24, ascii.cinema.tty (studio/stunt_video.py): planned in whole bars to the song's drop
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
+WHOLE |= {'pens'}; OWN_CREDIT |= {'pens'}; SUBJECT.update(pens='start')      # 2026-12-27: it picks its own stretch, ends on the song's step up, credit on screen
 VISUAL['walkin'] = 'walkin_video.py'; WHOLE |= {'walkin'}; OWN_CREDIT |= {'walkin'}; OWN_SOUND |= {'walkin'}; SUBJECT.update(walkin='painting')      # 2026-12-25, zoom.into.art: into a painting and through its shut door; the sound opens with the door, so it is never swapped
 WHOLE |= {'inside'}; OWN_CREDIT |= {'inside'}; SUBJECT.update(inside='route')      # 2026-12-23, nostalgia.hub.vhs: every way through is on a beat, its last frame is its first (studio/inside_video.py)
 WHOLE |= {'clones', 'rhymes', 'gags'}; OWN_CREDIT |= {'clones', 'rhymes', 'gags'}; SUBJECT.update(clones='ask', rhymes='verse')      # 2026-12-22, close__quarters (studio/clones_video.py, rhymes_video.py)
@@ -1417,6 +1432,7 @@ def run_target(t):
             kn = {k: v for k, v in kn.items() if k not in ('moment', 'setup')}
             kn['moment'] = punch_moment(style, slug, past_m + tonight_moments, L, random.Random(seed + 5)); tonight_moments.append(kn['moment'])
         kn = dict(kn, **mix_for(t.get('mix'), len(jobs), L, random.Random(seed + 4), sub, recent, tonight))   # the night's fixed share of a knob (nightly.yaml `mix:`)
+        if style == 'hue': kn = hue_kind(kn)
         if style == 'sides':                                     # pick a side: each page only ever draws in its own skins (studio/sideskins/ CAMPAIGN)
             own = sides_skins(t['campaign'])
             if not own: continue
