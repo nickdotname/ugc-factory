@@ -9975,6 +9975,75 @@
    },
    "lyrics_proven": false,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s05_lift_908485.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "lift",
+   "seed": 908485,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes"
+   },
+   "knobs": {
+    "palette": "night",
+    "floor": "grid",
+    "way": "right",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue dark",
+   "print": "eNpjYMANmI2NlJQUhY2AFJqMoKIQElIRckQg42BTBArJcGtBoPRlVWioPK0qfRqCm7GsC8RYWglEYa2V4VNBDGUjY2UnEzAyVjYA2w4EAgzkA1r7a3lHehtuf00dCv5qTQ9NwRJfIE8h/NWF7K9wmvlLUEgJDtDMoVY6hHoNFHftyP6CRNbg91dYa0YY3F/Ly5H81QWLry6wv6qQ4wuYxYaSv6alIcdXOIq/hlg6RPEX9nRYnj4N4a9wWqZDBkZBY7CnjA0FKSw3wtrKw0rw+gtHfAER0F9KxsZKRiBEvL8AdNtc9w==",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s01_lift_592986.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s01",
+   "style": "lift",
+   "seed": 592986,
+   "window": [
+    0.36,
+    17.88
+   ],
+   "plan": {
+    "caption": "the ball does the same thing every time. only the shadow changes",
+    "trial": true
+   },
+   "knobs": {
+    "palette": "paper",
+    "floor": "checker",
+    "way": "left",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey mid",
+   "print": "eNrV09ENgjAQBuAaJ6hOIBto47sJOIEwjCPoBpqwQMVnlesAJnduAG6gM1hEoaJEJZLgnwscPPXLnzJWnrYYWFavO9Av1uJmTsfYmNO5bCIygwoQVrMAkkUBKbw+9Y4E6ZLsIGWMIUIIisJ15NjCmwhn7Iqh44xYdhJWOXW4jEldcrc0XXB36U8I4OZym+faz0nlLhkUXWV9Ja6sL9f+u74KLthMDRdK//cu3rGycP6xKzb+RCT1gR9cSEUXPvdFoayxrxYXV5To8+p9Heg710NftPAb6oLtrEJfr+6X16y+6F1fkNyjzLVYQe7Sq1/RdQF+yPFT",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.22,
+    "bass": 0.71,
+    "other": 0.18
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
