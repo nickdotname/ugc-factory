@@ -6837,6 +6837,40 @@
    },
    "lyrics_proven": true,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_math3d_382564.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "math3d",
+   "seed": 382564,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 24.116,
+    "t1": 37.986,
+    "trial": true
+   },
+   "knobs": {
+    "topic": "gradient",
+    "look": "ink",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNpjEGBkwIWETVxcXE1cXF2DTUBcIWWXEBcXCBuIBIUQKkWMb4Y6Q0WUPCLnHJ+7ebX34UpGRTWxQ73RW/dFPu6LeGTOoOgldrkm43CMcKEq2ARL1cM5xgFwG4UZFHA5RhCMGKmDSPHXy7BgKFspMnPOCaC/ojdXgPx1CeqvyEcWDIreYld6Ig7HqEwyB3qB0dBb7Ui2kgHMEIXB4S8hJItEQ15FlEDYjEpRUatu9W5e7TkpjEFATe3SXO/r+ywfz/V85MGg6CN2pdf9Uozp4WghB0bhphjTI24w05SNg02NjYyNjZQH2F8iSkj+Cn2dNZVRAeKv6KiVt3sPr3YvVAb56+ocr6frNK/s9byoyhSU63GkxuxSrvmTWqEEYZFFXiYJQC1CoGgSUlY2NlY2NlEecH8hpUNGk7CXUa3KARB/5WStvrl28WrTBiYGAVG1p2u8n6zTunrGYoOIUFFuxOFas0u1HiB/iahs8jIJYGJ0VBMKGFh/GbuWuMH8JWy6GehCC4hKlSVzZ0/f7X4RXBoI51bvm3a7ZK3ZQREg1/TonFMdu6yPrjE7AJSKyTjSa3FlbfThWpCuxdmhE9VUJkeD/CUobJJsomRsYuwoNMz8peQoxAhKAyD3AxmCimCkMKz8JaioRKG/ABDXB14=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
   }
  ],
  "odds": {
@@ -6934,7 +6968,6 @@
   "math3d": {
    "look": {
     "ink": 3.0,
-    "cream": 2.0,
     "plum": 2.0
    }
   },
@@ -7181,7 +7214,6 @@
    ],
    "look": [
     "ink",
-    "cream",
     "plum"
    ]
   },
@@ -7222,7 +7254,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "math3d": 2,
    "math": 19,
