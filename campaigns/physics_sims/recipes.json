@@ -10055,6 +10055,42 @@
    },
    "lyrics_proven": true,
    "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s02_physics_410455.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "physics",
+   "seed": 410455,
+   "window": [
+    31.47,
+    39.11
+   ],
+   "plan": null,
+   "knobs": {
+    "scene": "rings",
+    "hits": "drums",
+    "palette": "rainbow",
+    "trail": "ribbon",
+    "hook": "ask",
+    "duo": "none",
+    "opener": "typed",
+    "credit": "both",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrNlFFuwyAMQHFyAZv0ADPZAQZk/5vSG+wIu8Lur9k4kKRaO1Wa0lkqNRiDH7bj3C2hMYsQ2oTIyw9UByoif2qjtt/0nqLXbQRqjZ6+3sUFUdY6iEMQRQxcvbiNsC7maT6/tUDA2b1/JDuuQrbosLDYbZdcErynxsWnHHHDJaY9l7kzrMf+Wy72ltaSr1PacJGZrnEdki+QIIiJnmoAEpu7g8vy9RGJL7h+rMNHccmlOqt6IeR9f8miBWb43KHsTIbXIQtazzScscSfCKcgg0tK7fLzJ3aU6ln5dZ5fDsqXznDPBeuDm0LFz8dBHZVrDLqJfCDqz1LIYgXSbXKCTl09yrPklHHNVz6K64a0+ixj+Vxi6SNVZSytZjxgrae1iIuDq/W9Shin0Li6IOIeL6WXKirS5tl/eZdrXGNI410RfAOgRSfX",
+   "playing": {
+    "vocals": 0.86,
+    "drums": 0.69,
+    "bass": 0.67,
+    "other": 0.42
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -10651,7 +10687,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": null,
    "tubes": 3,
@@ -10676,7 +10712,7 @@
    "marble": 10,
    "smoke": 3,
    "burst": 4,
-   "smash": 4
+   "smash": null
   },
   "extra": [
    "burst",
@@ -10689,6 +10725,7 @@
   "winners": [
    "fluid",
    "physics",
+   "smash",
    "stopit"
   ]
  }
