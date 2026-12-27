@@ -8554,6 +8554,41 @@
    },
    "lyrics_proven": false,
    "clip": "hook_23.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s09_under_396828.mp4",
+   "song": "evil-close-quarters",
+   "section": "s09",
+   "style": "under",
+   "seed": 396828,
+   "window": [
+    184.5,
+    206.47
+   ],
+   "plan": {
+    "place": "tonga",
+    "quakes": 18811,
+    "deepest": 701,
+    "t0": 185.047,
+    "t1": 208.747
+   },
+   "knobs": {
+    "place": "tonga",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqtlM1z20QYxrUucNau5BmO1mrlXuPdlZyrrZUd3ItdybHacEhqp3YCF39gAtMDDk5Kj2ZwYXInA9demvrICfireNcf4MzAhOnknT34lfVqn98+z6xh/Hc9kEIIVRZRZ1+3ppspeVbDtw4JcoLsJLWOAr3qzGqk2Ulr1Wbq7OEszc+qy9ZHvGf3oQ3sowppsOKsZQ++yk4qQd8j6gqm8qMrb/SK1N3iLLX7Lfj9ZOaRci/4NvUGrWy/ajWYN+h5gzTbhzYgqsmO/EypopU0fLfBSMNHO8hAzCorskMM07ij1lyuVOrWc5OgHCGlit1fch16mVIre95bt3WWn6T5ycmy9az4Feh5OKvagxYJz/LANTzb/b71ZMby5yAVnvf2pt8BiDdpAaYWP1Wy5LNnkd+v2Ec+eyytEsM5EIwME98t+876QAkZqlAo4ELYIdjBUPq71CoIq8CJQzE2Pur8enq9GCfJ7hfUIcqLj4N26Doc/oIXlms1hzf1L3tlqFSRkBHEAzpMqOCuLLsIdsMYaRz0/kTI3B51bKWkSoArUtjmIePCpcLlgvHFZ/NFq5P48bjaefno8s/Pr9+dXr7cP1ahev11d7m+HLcjGVMuKKeUMtdxMCxTa4Rt0NL3W9lotiEXuvS5URhzBRd4m8t4fy68mTaR6WTXXEmUOHZZsbJyeeKH4MiGKzwuxpe10c3Bxc3T6Y/VDqdOuyrbRdEuhgl4SQhXXjl2tWc5pP32PhEDFg49SDJ2XDlM5aAin/ko29RcSQQLeIk+P1eEAufQPfh1u7D2a51D84HDLQeCp9NI8C8H14uT6TiIk93R+NHopjZ9dzC/FA61nOGeHAKXT3XgCAaPH8esUCCgDZsIu144YGpCIGrwIdZ5UX2TBjPKmt3uRTd9fXXy8xmrY+wKEUoZK1ogG657Q9vmMjKaC07dWar96WC+OL0YVzpJEAPX29r0j0/nCdVc7d0lF1txEc2VMF7YqLLs8NxT35CVTuK/qLwJ2CEyPtRhkNHzfRVCWKkl9JUlBDW3/UL34pe5fW9k/r43dD2vdsZ7U+A6DuJmbfR7bfRWcb68IpyPxQ97srx+lRSYW47yOk4rVYS05zVa3yi0n+7/VkU5hLKhcqmMzrqdBOewpuJcX8c7GHb9h+t/+/UXhKP5fg==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.66,
+    "bass": 0.8,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_27.mp4"
   }
  ],
  "odds": {
