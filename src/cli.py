@@ -5544,6 +5544,29 @@ def _paused_campaign_hold(log: Any) -> Callable[[dict[str, Any]], str | None]:
     return hold
 
 
+#: Instagram gives a page trial reels at about this many followers.
+TRIAL_FROM = 200
+
+
+def _trial_first(accounts: list[Any], env: dict[str, str], path: Path = Path("cqdash/followers.json")) -> Callable[[dict[str, Any]], bool]:
+    """Whether a held post goes out as a trial reel although nothing marked it (2026-12-27, Dylan: "Any account that hits
+    200 needs to use trial reels immediately"): the page has the trial lane and, by its last count, 200 followers. Films
+    booked by hand (they carry ``about``) and carousels go out as they were booked: a series has to show on the profile."""
+    try:
+        seen = json.loads(path.read_text(encoding="utf-8")).get("accounts", {})
+    except (OSError, ValueError):
+        seen = {}
+    big = set()
+    for a in accounts:
+        days = seen.get(a.name) or {}
+        if a.trial_lane and days and (days[max(days)].get("followers") or 0) >= TRIAL_FROM:
+            big.add(_account_channel(a, env))
+    return lambda item: (
+        str(item.get("channel_id")) in big and not item.get("about")
+        and not item.get("image_urls") and not item.get("collaborators")
+    )
+
+
 def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
     """Send every held Instagram post whose slot has arrived.
 
@@ -5604,10 +5627,11 @@ def cmd_publish_due(args: argparse.Namespace, env: dict[str, str]) -> int:
                 print(f"{name}: {state.depth} held, next due {state.next_due}")
             continue
         publisher.checkpoint = checkpoint
+        more = {"trial_first": _trial_first(accounts, env)} if isinstance(publisher, InstagramPublisher) else {}
         try:
             changed = publisher.publish_due(
                 channel_ids=set(names), send_next=bool(getattr(args, "now", False)),
-                hold=_paused_campaign_hold(log),
+                hold=_paused_campaign_hold(log), **more,
             )
         except VcsError as exc:
             # A claim was refused: another run holds that post. Everything sent

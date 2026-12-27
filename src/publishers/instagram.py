@@ -707,8 +707,13 @@ class InstagramPublisher(Publisher):
         send_next: bool = False,
         min_gap: timedelta = MIN_GAP,
         hold: Callable[[dict[str, Any]], str | None] | None = None,
+        trial_first: Callable[[dict[str, Any]], bool] | None = None,
     ) -> list[dict[str, Any]]:
         """Send every held post whose slot has arrived. Returns what changed.
+
+        ``trial_first`` says whether a normal reel goes out as a trial instead (a page
+        with 200 followers): Instagram shares a good one with everyone by itself, and a
+        refused one is posted the ordinary way.
 
         ``send_next`` sends each account's earliest held post now, whatever its
         slot: the "post one right now" switch, for a first post or a check.
@@ -772,6 +777,8 @@ class InstagramPublisher(Publisher):
                 changed.append(item)
                 self._log.warning("instagram_post_expired", post_id=item["id"])
                 continue
+            if trial_first is not None and item.get("status") == QUEUED and not item.get("container_id") and not item.get("trial") and trial_first(item):
+                item.update(trial=True, trial_optional=True, trial_graduation="SS_PERFORMANCE")
             try:
                 self._publish_one(item)
             except (AuthError, QuotaError) as exc:

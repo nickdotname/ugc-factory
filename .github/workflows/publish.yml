@@ -193,7 +193,9 @@ jobs:
         run: |
           pip install -q Pillow || true
           python scripts/dash_data.py
+          python scripts/trial_watch.py || true          # which trials to share with everyone now
           git add cqdash/data.json
+          git add cqdash/trials.json 2>/dev/null || true
           git add cqdash/followers.json 2>/dev/null || true
           git add cqdash/repost.md cqdash/repost.json 2>/dev/null || true
           for f in cqdash/d cqdash/views.json cqdash/links.json; do git add "$f" 2>/dev/null || true; done   # what the page loads
