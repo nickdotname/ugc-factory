@@ -555,7 +555,7 @@ class Groove:
         self.v = v; self.r = r
         self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[MATERIAL_ODDS[m] for m in sorted(MATERIALS)])
         self.mat = MATERIALS[self.mat_name]
-        self.below = K.pick('below', ['nothing', 'name'], r, weights=[1, 0])          # 2026-12-27: the spoon finds the band's name on the bottom of the dish; the bar covers it again
+        self.below = K.pick('below', ['nothing', 'name'], r, weights=[3, 1])          # 2026-12-27: the spoon finds the band's name on the bottom of the dish; the bar covers it again
         self.bar = K.pick('bar', BARS, r, weights=[2, 1])
         self.disturb = K.pick('disturb', DISTURB, r, weights=DISTURB_ODDS)
         r6 = random.Random(getattr(v, 'seed', 0) * 23 + 11)                                   # the 2026-12-21 knobs, on their own dice

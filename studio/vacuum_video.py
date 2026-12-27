@@ -266,7 +266,7 @@ class Video(Base):
     BG = (16, 18, 26); LOOKS = ''
 
     def plan(self, r):
-        S0 = self.STYLE; self.under = K.pick('floor', ['plain', 'name'], r, weights=[1, 0]); self.room = K.pick('room', sorted(C.PLACES[S0]), r); self.pal = PALS[K.pick('palette', sorted(PALS), r)]
+        S0 = self.STYLE; self.under = K.pick('floor', ['plain', 'name'], r, weights=[2, 1]); self.room = K.pick('room', sorted(C.PLACES[S0]), r); self.pal = PALS[K.pick('palette', sorted(PALS), r)]
         R = C.races(S0, self.room); win = K.pick('winner', sorted({x[0] for x in R}), r); R = [x for x in R if x[0] == win]
         line = K.pick('lineup', sorted({C.key(x) for x in R}), r); race = r.choice([x for x in R if C.key(x) == line and x[6] == min(y[6] for y in R if C.key(y) == line)])     # of its docks, the one with the fewest spots missed
         ok, self.floor, self.solid = free_map(self.room, S0); dock = dock_at(ok, race[3]); order = race[:2] + race[2]; r.shuffle(order); self.plans = order; need = race[4] + 4
@@ -295,7 +295,7 @@ class Video(Base):
     def printed(self, c):
         """Knob `floor`: `name` puts a carpet with the band's name on it under the mess, in the biggest place with no furniture; it is read as the
         floor gets clean, and the dirt hides all of it until then."""
-        if self.under != 'name': return c
+        if getattr(self, 'under', 'plain') != 'name': return c
         free = self.solid == 0; h = np.zeros(GW, int); best = (0, 0, 0, 0, 0)
         for y in range(GH):                                                       # the largest free rectangle, weighed for a wide one
             h = np.where(free[y], h + 1, 0)
@@ -415,7 +415,7 @@ class Video(Base):
         im = Image.fromarray(o); d = ImageDraw.Draw(im)
         for j, x, y, pc, col, won in words:
             nm = self.label(j); near = end and j == self.second; c = tuple(col) if won or near or not end else mix(col, (120, 120, 130), .5); d.text((x, y + 28), nm, font=fit(nm, HEAD, 35, 330), fill=c, anchor='lm'); d.text((x + w2, y + 27), pc, font=font(HEAD, 46), fill=(255, 255, 255) if won or near or not end else (170, 172, 182), anchor='rm')
-            if won and self.under == 'name': y = y + 62 + (8 if (self.rugbox[1] + self.rugbox[3]) / 2 > rh / 2 else th - 106) - 236
+            if won and getattr(self, 'under', 'plain') == 'name': y = y + 62 + (8 if (self.rugbox[1] + self.rugbox[3]) / 2 > rh / 2 else th - 106) - 236
             if won: d.rounded_rectangle((x + w2 / 2 - 118, y + 236, x + w2 / 2 + 118, y + 334), 22, fill=tuple(col)); d.text((x + w2 / 2, y + 284), '1st', font=font(HEAD, 74), fill=(14, 16, 22), anchor='mm')
             if near: self.rings(d, x, y + 62, f, th, w2, i - self.land)
         self.extra(im, d, i); return self.type(np.asarray(im), [(self.headline(end), HEAD, 52, (255, 255, 255), W / 2, 298)], credit=(170, 174, 188), cy=self.FOOT)

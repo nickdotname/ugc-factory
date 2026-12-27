@@ -14,7 +14,7 @@ def test_artplay_is_wired_beside_the_dives():
     plan = yaml.safe_load((STUDIO / "nightly.yaml").read_text(encoding="utf-8"))
     by = {t["style"]: t for t in plan["targets"] if t["campaign"] == "museum_zoom"}
     assert by["artplay"]["per_night"] == 1 and by["zoom"]["per_night"] == 0 and "gags" not in by      # 2026-12-24: the lyric films moved to psychedelic.station
-    film = next(t for t in plan["targets"] if t["style"] == "gags" and t["campaign"] == "psy_station"); assert film["per_night"] == 1 and film["trial_share"] == 0
+    film = next(t for t in plan["targets"] if t["style"] == "gags" and t["campaign"] == "cq_band"); assert film["per_night"] == 1 and film["trial"] is True and not any(t["style"] in ("gags", "lyricmat") and t["campaign"] != "cq_band" for t in plan["targets"])      # 2026-12-27: lyric films only on close__quarters
     cfg = yaml.safe_load((REPO / "campaigns" / "museum_zoom" / "config.yaml").read_text(encoding="utf-8"))
     assert cfg["selection"]["style_quota"] == {"madeof": 1, "artplay": 1} and cfg["posting"]["posts_per_day"] == 2  # 2026-12-22: spot off (median 41). Before: 2026-12-22 experiments: artplay 2 -> 3
     src = (STUDIO / "nightly.py").read_text(encoding="utf-8")
