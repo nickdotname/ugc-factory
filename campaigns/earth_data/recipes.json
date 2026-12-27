@@ -8425,6 +8425,135 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s05_track_949008.mp4",
+   "song": "evil-close-quarters",
+   "section": "s05",
+   "style": "track",
+   "seed": 949008,
+   "window": [
+    99.48,
+    119.15
+   ],
+   "plan": {
+    "caption": "where the space station goes in 24 hours",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "51.6\u00b0",
+     "s": "51.6\u00b0",
+     "n2": "51.6\u00b0"
+    },
+    "lon0": 90.7,
+    "lap_frames": 22.22,
+    "seconds": 13.3
+   },
+   "knobs": {
+    "palette": "night",
+    "ink": "rainbow",
+    "subject": "iss",
+    "credit": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlVFy4yAQRCEn8Aw+gGHIPwj0L+QLJM7975IeBMpXamtrq1Yql0qDLNxP3TM25veDmD0HH8gHczuW7HnT+sgtUhrXsldpzqK0wktFyVlQ4Myt8sY2WdwyDyas6C1jH4TSerGPvolex+PaWJKllkTjx25kbzQ1/PPxR65cOQ1JvCtL2FA5zh1zX1VfFgfGFnnDs0xewEg5jqeyU5yDC4DJnVxlL2W7gIsA1QYXdNrs1KPuVxc8uRIfbobNzlsiLQ4QQIXpl3eUTy5WrnyFX1lzyDOHrkVdSd0vBWS7KBfU8ga1Tj7wrAMLJ8Fi9+tNy8mi3zy5DHIIv+wVfoGrzv66875KE4Iqiy5z8lq5aX+pI9piI4daJgUfXNpTbm7iaIl0cpV6UQ4jHBk5XN6h3L1W6TmkfOcG8Ud/MSUNGKeRQyST+twgr5j93DcBFz7n3CjXzI3Dr8FVYlGD3vXNv8XwXMPnnbSJLC2atMmlRKTlMQ976X/mBlpvcrHm8L/0FxEkBGKi2/F6f+Y8SS3PtbwGlzxr+VpD5+JFgv4FCPe5gS0QNu5zg7pZOiHPHPrJZQz8kjSFeFXCj7/Q/g3b6VqR",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s04_track_907307.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s04",
+   "style": "track",
+   "seed": 907307,
+   "window": [
+    77.14,
+    100.07
+   ],
+   "plan": {
+    "caption": "why does this satellite draw an 8?",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "39.1\u00b0",
+     "s": "39.1\u00b0",
+     "n2": "39.1\u00b0"
+    },
+    "lon0": 25.57,
+    "lap_frames": 328.08,
+    "seconds": 12.97
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "single",
+    "subject": "michibiki",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrVlF1qhDAUhYlLyHUFk2SeR4nxdbRUfTQWSh+NMxuI3UG78SaOJrEgVArFwiUc8kPuxzkJugDaKFxmpJsLXR+TsVuFoaEfDfSTlnlstBbQAkoEjLXVSpj9WGZGYHWGPkYJiwrB3+tpCXAb48JsY7idrpMMF7NGCeUvFVfUN3Pd7HNv/YKrCbgYqDzkIoPnikoBfcD1VJEHV8otl/zPXIMg3q/M+3U7oF/fc0hH4bisdjksq3UOD8dltVq4dE7HfOayL+gMi1+4tFxYLlzdmkuyI3I5v7Sgzi/LJTxXt+ICaY5scN1fj8FVB36tue5vVO/n+iu/Tik5pdyOP8gh0T6HZBBhDp8/680cun/+AvY/bH0z0U6uL/it9u4=",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.71,
+    "bass": 0.68,
+    "other": 0.53
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s06_track_60362.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "track",
+   "seed": 60362,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "caption": "this satellite photographs all of Earth",
+    "source": "orbit: CelesTrak \u00b7 the 24 h to 25 Dec 2026, 12:41 UTC",
+    "facts": {
+     "n": "81.8\u00b0",
+     "s": "81.8\u00b0",
+     "n2": "81.8\u00b0"
+    },
+    "lon0": -65.09,
+    "lap_frames": 16.36,
+    "seconds": 10.1
+   },
+   "knobs": {
+    "palette": "blueprint",
+    "ink": "single",
+    "subject": "landsat",
+    "credit": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrFlMFuozAQhgWPYPMGHu85RBiuhErgI1CpIrdC9rK3LnmBNn2Dtg+8/9gG9tCs1MOmkg+eGJL58v2eaCejK0tURvVhidJ9mJI4kD+VfUOzVY/uya6gl0LOg0SZGvm7kGNOFxvtEtHlovshRkvPSZRqlHLUcir4rZbwmGi1aP2XGNGFPX4oO9XZSEszFJcUXW/1S+sTrl2ynjLXqwPhlnQyWwM0dJXquMv1mwUdc5Va9JbmQj4yV1xqRp4bx5XEVS5BGrgIaH4f7TPm6jYucTOuqaHz0fvi3uaGLkfniwU5XwNztYyJUj2By4DLKcv5rZbiA05XX1ocFl+ea7wVV0pq+Q/lydJ5CFxwd7GE+KHcQwf2aJ59yZ4peDlfa+kFyb6WG5dRiOKVHN7O131jlhw6rqNB9trAZd6OiCWeVxB3HvSlUcwFlZog2uVQInh3tZryNczisOTwG+/XaTCvWw7VGVyuTA0uFI70++DnBgIJLnI5FH3B02YKvkTfqNEs90v/w1f8n3O4zcOfQ/2+5TBD5x4TvqBgssZxKRc8RsM83BsO4eKLpwSgOh2k8zz8Bi6xV6rKVKVEyOHw8PErewpXA1CGw+bmfG8xDxU3n6BtUOC6+bnBSWOuOvjispbrnK/CbMTK7uus/auZMvlS838A8LwE1g==",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_23.mp4"
   }
  ],
  "odds": {
@@ -8852,7 +8981,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": 2,
    "track": null,
