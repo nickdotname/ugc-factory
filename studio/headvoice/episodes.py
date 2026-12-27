@@ -107,9 +107,9 @@ def aloud(words, says='shake', does=None, react="She heard that.", more='Keep go
 # sees that it is gone, she takes them flying on the drop, and the room sees two men being aeroplanes. In the real room her portrait has the hat on.
 # Her voice is the voice in their heads (cast.py), nobody has said so yet.
 # Dylan again: "shouldn't just be about what they say, more intense and better story/control": so it ends on a knock from inside the casket that everybody
-# hears, his hat coming out of it, and a question about what they DO. From here on the top comment is what happens, not a word in a sentence.
+# hears, his hat coming out of it, and a question about what SHE does (Dylan: "make it about what grandma does, not what they do"). From here on the top comment is what happens, not a word in a sentence.
 E[2] = dict(
-    song=SONG, swell=SWELL, hit='L5-.15', tail=5.0, hook='L1', hooks=('you said it.', 'he has to read it', 'out loud.'), end=('what do they do?', 'the top comment', 'happens tomorrow'),
+    song=SONG, swell=SWELL, hit='L5-.15', tail=5.0, hook='L1', hooks=('you said it.', 'he has to read it', 'out loud.'), end=('what does grandma do?', 'the top comment', 'happens tomorrow'),
     lines=[('inner', 'Just say what I say.', '[very close and calm, slow, friendly]', .40),
            ('red', 'Grandma was... as high as a kite. You can see her surfing planes.', '[nervous, reading aloud at a microphone, then regretting it]', 4.25),
            ('blue', 'She took my hat.', '[whispering, frozen]', .55),

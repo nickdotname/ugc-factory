@@ -12,7 +12,7 @@ Two brothers are tripping at grandma's funeral, at the microphone, and nobody ca
 
 **From day 2 on (Dylan, 2026-12-27: "it shouldn't just be about what they say, it should be more intense and better story/control"):** the top comment is
 what HAPPENS next, not a word in a sentence. Every film: the comment happens, something real goes wrong because of it (here his hat is really gone), a big
-moment on the drop (here the flight, `sky.py`), and a cliffhanger in the real room with the card "what do they do?". `aloud()` below is only the day 1 idea.
+moment on the drop (here the flight, `sky.py`), and a cliffhanger in the real room with the card "what does grandma do?" (Dylan: she drives it, not them). `aloud()` below is only the day 1 idea.
 Kit: `sky=True` shots, `arms=True`, `box=True` (the casket: `knocks`, `creak`), `steal`, `surf`. Two lines added to a finished reading can be read alone
 (a spare episode number holding just those lines) and joined, so the day's voice budget is not spent twice.
 
