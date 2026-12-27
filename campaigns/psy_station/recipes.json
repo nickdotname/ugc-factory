@@ -11449,6 +11449,53 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s03_harmo_545902.mp4",
+   "song": "notta-problem",
+   "section": "s03",
+   "style": "harmo",
+   "seed": 545902,
+   "window": [
+    67.12,
+    82.67
+   ],
+   "plan": {
+    "caption": "let the pendulums run down",
+    "freqs": [
+     1.09663,
+     2.19325,
+     1.10056,
+     2.22474
+    ],
+    "phases": [
+     0.0,
+     3.496,
+     1.571,
+     1.925
+    ],
+    "damping": 0.00494,
+    "seconds": 14.17
+   },
+   "knobs": {
+    "ratio": "1:2",
+    "palette": "neon",
+    "credit": "persistent",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNpjYMANGAWVgEARRGJImTAqICt0AXMFGQXAXAVjYWd3IQNlRrCskKEx0CRBA4hSZWYDhEYhQ2UkQ5WEHJDNVGagEcDnL1OjIBFFQ4jDGQSVwwUVmQQNhSH+Mk4A+cs50RgkzSxiHOwmZGRqHACSUnRxNw5kFBCAGuOc4obsL+OEQeCvYFElJxEGAai/lJ1FFZ3NIP5yKXJTDnYPnQj2F4uZcWqEUrA7xF9Grp7pm1UFYHHtUuI++P3lXOoB95dLeTXMX+alK2qMk2H+couccRjJX6Ueg99fTnB/FYeHzahJhflr+qm5Ic0If628PPj9pYLdXyUR5St74P5acWZd6mSYv9yjdg1lf7Xv6kX46+y+UX9Ry18A+FZyrg==",
+   "playing": {
+    "vocals": 0.53,
+    "drums": 0.48,
+    "bass": 0.72,
+    "other": 0.6
+   },
+   "lyrics_proven": false,
+   "clip": "hook_27.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
