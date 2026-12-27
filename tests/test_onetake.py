@@ -32,9 +32,9 @@ def test_onetake_is_wired_but_not_live():
     yaml = pytest.importorskip('yaml')
     t = {x['campaign']: x for x in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if x.get('style') == 'onetake'}
     assert set(t) == {'lowpoly_stories'}                     # 2026-12-20 Dylan: the blox avatars are what.if.town's only
-    assert not t['lowpoly_stories'].get('paused') and t['lowpoly_stories']['per_night'] == 1                # what.if.town: Dylan 2026-12-20
+    assert not t['lowpoly_stories'].get('paused') and t['lowpoly_stories']['per_night'] == 0                # 2026-12-27 Muse builder: off (4 of 4 at 61-221), its slot to blox
     q = yaml.safe_load(_rd('campaigns', 'lowpoly_stories', 'config.yaml'))['selection']['style_quota']
-    assert q.get('onetake') == 1 and 'lowpoly' not in q
+    assert 'onetake' not in q and 'lowpoly' not in q and q.get('blox') == 3
 
 
 def test_every_world_named_in_the_plan_is_built_by_the_page():

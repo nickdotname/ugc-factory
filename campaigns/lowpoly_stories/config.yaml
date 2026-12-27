@@ -63,7 +63,7 @@ accounts:
   names: [lowpoly_ig]
 
 posting:
-  posts_per_day: 2            # 3 stories (2026-12-19); 2 stories + 1 planet 2026-12-15 to 12-18
+  posts_per_day: 3            # 3 stories (2026-12-19); 2 stories + 1 planet 2026-12-15 to 12-18
   cover_at_sec: 0          # the grid cover: frame 0 asks the story's question (docs/brain/styles.md town); the auto pick could land on a later shot
   start_hour: 12             # noon NY (docs/brain/reviews/2026-11-26): 10-11 is the weakest hour, 17 and 20-23 the best
   end_hour: 23
@@ -161,7 +161,7 @@ funnel:
   end_card_sec: 2.0
 
 selection:
-  style_quota: {blox: 2}   # 2026-12-27 (Dylan: "continue pushing it in that direction"; docs/brain/reviews/2026-12-27-crowds.md): onetake (141, n=4) off; the hand-booked films (1,436 to 1,975, seven of nine) are the page.   # 2026-12-20: onetake takes the old lowpoly slot. Before: 2026-12-19: the rebuilt blox stories take two of three. Before: 2026-12-19: planet retired (Muse overhaul: the page's worst format); 2 stories + 1 planet 2026-12-15 to 12-18
+  style_quota: {blox: 3}   # 2026-12-27 Muse builder: onetake out (4 of 4 at 61-221). Before: 2026-12-20: onetake takes the old lowpoly slot. Before: 2026-12-19: the rebuilt blox stories take two of three. Before: 2026-12-19: planet retired (Muse overhaul: the page's worst format); 2 stories + 1 planet 2026-12-15 to 12-18
   dedupe_on: [hook]          # each video once: a new caption does not make it a new post
   repeats: false             # and never again later, even when the library runs short (the slot stays empty)
   caption_cooldown_days: 0
