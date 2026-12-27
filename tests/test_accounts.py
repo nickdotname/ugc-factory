@@ -217,8 +217,8 @@ class TestShippedRegistry:
         # Six Buffer channels, plus the accounts that post to Instagram
         # directly (including the nostalgia, Math In Time, glitch, ASCII, physics, earth, retro, Rocket League,
         # vintage, NYC and tiny code accounts), then ASCII cinema, the petri dish, the rotation illusions the algorithm races, the 8-bit tests, the notes account and the girl's and guy's text pages.
-        assert len(cfg.accounts) == 35
-        assert len(cfg.live) == 35
+        assert len(cfg.accounts) == 36
+        assert len(cfg.live) == 36
 
     def test_it_covers_both_logins_on_all_three_networks(self) -> None:
         cfg = load_accounts(REPO_ROOT / "accounts.yaml")
@@ -242,6 +242,8 @@ class TestShippedRegistry:
             "IG_TOKEN_9": {Service.INSTAGRAM},
             "IG_TOKEN_10": {Service.INSTAGRAM},
             "IG_TOKEN_11": {Service.INSTAGRAM},
+            # One slot per YouTube channel, same connect page.
+            "YT_REFRESH_TOKEN_1": {Service.YOUTUBE},
         }
 
     def test_the_band_accounts_post_trial_reels_only(self) -> None:
@@ -251,6 +253,13 @@ class TestShippedRegistry:
         for name in ("close_quarters_ig", "dylancantor23_ig"):
             account = cfg.by_name(name)
             assert account is not None and account.trial_reels is True, name
+
+    def test_clubs_reaches_only_its_own_six(self) -> None:
+        """Clubs and Close Quarters stay separate: a page added to the registry is never a Clubs page by default."""
+        from src.config import load_campaign
+        cfg = load_accounts(REPO_ROOT / "accounts.yaml")
+        reached = accounts_for(cfg, load_campaign(REPO_ROOT / "campaigns", "clubs").accounts)
+        assert len(reached) == 6 and {a.api_key_secret for a in reached} == {"BUFFER_API_KEY", "BUFFER_API_KEY_2"}
 
     def test_every_shipped_campaign_channel_has_an_account(self) -> None:
         """The three clubs campaigns are the three nickdotname channels. If a
