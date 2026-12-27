@@ -236,11 +236,41 @@ The top comment is what happens.
 \U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
 
 
-# Day 6 (2026-12-27), third story, a ROUGH: Gary tries to break in every day and the comments decide what is behind the door. The picture is
-# studio/chase_video.py (real rooms, falling balls, a chase); only the words are here, so the usual voice can read them. Not final.
+# Day 6 (2026-12-27), a ROUGH for Dylan to see. "Let's make something where they do something crazy in order to make money ... we need chaos";
+# "They need to do something insane to make their money ... in a clean enough way ... absolutely absurd"; "Fishnets and makeup etc". Two men on a corner in
+# fur coats and terrible makeup; it looks like one thing and never is. Every like and comment on day 5 took a dollar off ($880 - 2, counted
+# 2026-12-27 07:17 UTC), three jobs at $20 leave $818, and Gary pays the rest himself.
 WAS[6] = 312
-VOTE[6] = ("What's behind the door tomorrow?",)
-_X6 = dict(cam='two', cast=DUO('blank', 'blank'))
-E[6] = [[(l, _X6)] for l in ("This landlord wants the band out.", "But the comments decide what's behind the door.", "And the comments said, kayak.",
-                             "Gary's coming back tomorrow.", "So, what's behind the door?", "Aaaaaaah! Pickleballs!")]
+VOTE[6] = ('Stay married. Get half the building.', 'Get divorced. It costs $2,000.')
+_C6 = lambda r, b: dict(red=P(r, -.52, .1, .15), blue=P(b, .52, .1, -.15))
+E[6] = [
+    [("This band owes their landlord eight hundred and eighty dollars.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("So tonight, they are standing on a corner. Twenty dollars. Anything.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("Every like and comment on the last video took a dollar off. That was two dollars.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("And at the end, you pick what happens next.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("The first car stops. An old lady looks them up and down.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("She says she wants to be held.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("Up. To change a light bulb.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("Then a man runs over, crying. His bride ran off, and the church is full.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("Ten minutes later, the red one is getting married.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("The blue one can't come. Somebody paid him to carry a coffin.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("Same church. Same time.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("And then somebody lets the dogs in.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    ('song', ('evil-close-quarters.1',), dict(cam='two', cast=DUO('arms', 'proud'))),
+    [("The bride throws the bouquet.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("And the dead guy catches it.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("Three jobs, sixty dollars. They still owe eight hundred and eighteen.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("Then a black car rolls up, very slowly. The window comes down.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("How much, for the whole night?", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("The blue one does the math. Eight hundred and eighteen dollars.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("Deal. It's Gary.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("He wants somebody to play pickleball with. That is why he wants a court.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("He is also scared of the ball.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("So Gary pays them eight hundred and eighteen dollars. Which is exactly what they owe Gary.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("The debt is gone.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("Then the husband comes over, to introduce his brother.", dict(cam='two', cast=DUO('arms', 'proud'))),
+     ("It's Gary. The red one just married into the family that owns the building.", dict(cam='two', cast=DUO('arms', 'proud')))],
+    [("Tomorrow. A, stay married, and get half the building.", dict(cam='two', cast=DUO('arms', 'proud'), vote='A')),
+     ("Or B, get divorced. That costs two thousand dollars.", dict(cam='two', cast=DUO('arms', 'proud'), vote='B')),
+     ("You decide. And every like and comment is a dollar.", dict(cam='two', cast=DUO('arms', 'proud'), vote='how', hold=1.0))]]
 CAPTION[6] = """Follow @close__quarters."""
