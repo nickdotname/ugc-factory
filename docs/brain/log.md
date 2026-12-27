@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-27: **a trial reel sent by hand falls back to a normal reel** where Instagram gives the page no trials (eye.trick.lab: refused every time since 12-19), and rotation.illusions and eye.trick.lab render on runners of their own: the 12-27 night ran out of time before eye.trick.lab and made it nothing.
 - 2026-12-27: Clubs can no longer reach nickdotname_ig either: that account is @the.loose.change now. Five Buffer accounts left.
 - 2026-12-27: Clubs' account filter is an allow list of its own six Buffer accounts now; the old block list named only four pages, so un-pausing Clubs would have posted to the rest.
 - 2026-12-27: **YouTube posts by itself**: `scripts/yt_mirror.py` (daily, `yt_mirror.yml`) sends each connected channel its page's best Instagram videos, 12:30 and 19:00, only ones at 2x the page's median. First channel @algorithmraces (its first two Shorts, by hand, passed 1,200 views each). YouTube refused the first ID check, so the other channels wait.

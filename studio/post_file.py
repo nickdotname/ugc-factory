@@ -49,6 +49,7 @@ pid = 'igo-' + str(uuid.uuid4())
 item = dict(id=pid, channel_id=str(acct['channel_id']), status='queued', video_url='%s/%s/%s' % (base, tag, nm),
             caption=text, ai_voice=a.ai_voice.strip().lower() in ('yes', 'true', '1'), first_comment=None, share_to_feed=True,
             trial=trial, trial_graduation=acct.get('trial_graduation') if trial else None,
+            trial_optional=trial and not acct.get('trial_reels'),          # a page Instagram gives no trial reels: the reel goes out the ordinary way, as the nightly's do
             audio_id=None, audio_volume=None, video_volume=None, audio_name='%s – Close Quarters' % title,
             scheduled_for=at.isoformat(), created_at=now.isoformat(), attempts=0)
 sys.path.insert(0, HERE); import reply_facts
