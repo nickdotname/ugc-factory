@@ -10,8 +10,10 @@ Knobs: work (the subject)."""
 from onewait import *
 import art
 
-# asset: (left edge of the crop 0..1, zoom, focus x, focus y) on the phone's 1080 x 1920
-WORKS = {'nga_106382': (.24, 1.0, 420, 760), 'aic_80607': (.5, 1.0, 470, 830), 'aic_14655': (.62, 1.0, 560, 800)}
+# asset: (left edge of the crop 0..1, zoom, focus x, focus y on the phone's 1080 x 1920, the question on frame 0); looked at one by one
+WHO, WHAT_ = 'who is under all that?', 'what is under all that?'
+WORKS = {'nga_106382': (.24, 1.0, 420, 760, WHO), 'aic_80607': (.52, 1.0, 540, 740, WHO), 'aic_14655': (.5, 1.0, 498, 830, WHO), 'nga_46626': (.5, 1.0, 545, 420, WHO), 'nga_37637': (.72, 1.0, 540, 760, WHO),
+         'aic_14591': (.91, 1.0, 540, 760, WHO), 'nga_46523': (.33, 1.0, 540, 720, WHAT_)}
 GAP, REACH = 128, 92                                          # between two turns of the path, and how far from its middle the swab cleans
 
 
@@ -22,7 +24,10 @@ class Video(Base):
     STYLE, SECS, AFTER = 'restore', (15.5, 19.5), 3.2
 
     def plan(self, r):
-        k = K.pick('work', sorted(WORKS), r); self.work = meta(k); left, z, fx, fy = WORKS[k]; p = os.path.join(art.CACHE, self.work['asset'])
+        k = K.pick('work', sorted(WORKS), r); self.work = meta(k); left, z, fx, fy, self.ask = WORKS[k]; p = os.path.join(art.CACHE, self.work['asset'])
+        if not os.path.exists(p):
+            try: os.makedirs(art.CACHE, exist_ok=True); art.download(self.work['asset'])
+            except Exception as e: print('restore: %s' % e)
         if not os.path.exists(p): print('not rendered: %s is not in the library here' % p); sys.exit(3)
         im = cv2.imread(p)[..., ::-1]; m = int(.012 * min(im.shape[:2])); im = im[m:-m, m:-m]; s = max(W / im.shape[1], H / im.shape[0]) * z; im = cv2.resize(im, (int(math.ceil(im.shape[1] * s)), int(math.ceil(im.shape[0] * s))), interpolation=cv2.INTER_AREA)
         x = int((im.shape[1] - W) * left); y = (im.shape[0] - H) // 2; self.clean = np.ascontiguousarray(im[y:y + H, x:x + W]); self.dirt(); self.path(fx, fy); self.facts = dict(work=self.work['title'], artist=self.work['artist'])
@@ -101,9 +106,9 @@ class Video(Base):
 
     def words(self, o, i):
         end = i >= self.land + 6; e = self.work
-        if not end: T = [('who is under all that?', HEAD, 62, (255, 255, 255), W / 2, 270, 6)]
-        else: T = [('%s, %s' % (e['title'], e['date']), HEAD, 56, (255, 255, 255), W / 2, 262, 6), (e['artist'], HEAD, 44, (255, 226, 120), W / 2, 326, 5), ('the painting is real. the dirt was ours.', HEAD, 36, (255, 255, 255), W / 2, 1420, 5)]
-        return self.type(o, T, credit=(236, 236, 240))
+        if not end: T = [(self.ask, HEAD, 62, (255, 255, 255), W / 2, 270, 6)]
+        else: T = [('%s, %s' % (e['title'], e['date']), HEAD, 56, (255, 255, 255), W / 2, 1270, 6), (e['artist'], HEAD, 44, (255, 226, 120), W / 2, 1338, 5), ('the painting is real. the dirt was ours.', HEAD, 36, (255, 255, 255), W / 2, 1404, 5)]
+        return self.type(o, T, credit=(236, 236, 240), cy=1462)
 
 
 if __name__ == '__main__': main(Video)

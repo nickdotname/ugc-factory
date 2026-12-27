@@ -414,7 +414,7 @@ targets:
   - campaign: algo_races     # studio/race2_video.py: four ways to find pi; every prime up to 400 three ways
     style: race2
     experiment: true
-    per_night: 2             # 2026-12-25 experiments: winning 4.25x (1,628 vs 383, n=7; 6 of 7 past 800): +1, posts_per_day 9 -> 10. 1 from 2026-12-24: one slot to the plow race
+    per_night: 1   # 2026-12-27: one slot to the cleaning races. Was 2             # 2026-12-25 experiments: winning 4.25x (1,628 vs 383, n=7; 6 of 7 past 800): +1, posts_per_day 9 -> 10. 1 from 2026-12-24: one slot to the plow race
     join: 20
   - campaign: algo_races     # studio/cs_video.py: CS explainers (memory hierarchy, Big-O race, binary search), cairo vectors on the beat
     style: cs                  # live 2026-12-17 (Dylan saw the samples: "this all looks ready")
@@ -518,7 +518,7 @@ targets:
   - campaign: algo_races     # studio/fight_video.py (2026-12-20, after a reel Dylan sent): algorithms fight for one arena,
     style: fight               # same speed, own strategy (studio/fight_sim.py). Live 2026-12-20 after Dylan saw the samples
     experiment: true           # ("These are strong"); no narration on this page (Dylan).
-    per_night: 2              # the page's second best (median 1,720, one 16.8K)
+    per_night: 1   # 2026-12-27: one slot to the cleaning races. Was 2              # the page's second best (median 1,720, one 16.8K)
     join: 20
   - campaign: toon_edits     # @math.explainer: one idea as a solid 3D object (studio/math3d_video.py), what Dylan asked for on 2026-12-18
     style: math3d
@@ -560,6 +560,12 @@ targets:
     # opener: paused, the switch is on the cutout target
     dice: *cold_open
     join: 20
+  - campaign: museum_zoom     # studio/restore_video.py (2026-12-27): a painting under brown varnish, a cotton swab from the edge in, the face last on a bar line
+    style: restore
+    paused: true             # 2026-12-27, Dylan: "we don't want a lot of these cleaning paintings ... pretty weak compared to walking inside". One film, posted by hand; `walkin` is the series
+    experiment: true
+    per_night: 0
+    join: 26
   - campaign: museum_zoom     # studio/madeof_video.py (2026-12-24): what a famous picture is made of, one colour a bar into its own jar, whole again on the drop
     style: madeof
     paused: false            # live 2026-12-24: Dylan saw the sample ("Perfect")
@@ -847,6 +853,13 @@ targets:
     trial: true                # 2026-12-15: trial lane, like marble
     per_night: 0               # 2026-12-21 Muse builder: 114-143 views (n=5, 2.4-2.9 s watch, the page's shortest): retired early, before the holidays end. 1 from 2026-12-13
     join: 30
+  - campaign: physics_sims     # studio/ring_video.py (2026-12-27): a drum, two cymbals or a frying pan doubles what is in a ring on the beat, until it goes on the drop
+    style: ring
+    paused: true             # 2026-12-27: Dylan saw the drum with marbles ("looks good"), then: "it should also squeeze between two. Some are octopuses". Off until he has seen those
+    trial: true
+    experiment: true
+    per_night: 1
+    join: 24
   - campaign: physics_sims     # studio/burst_video.py (2026-12-23): twice the balls every time into one tank of glass, until it bursts on the drop
     style: burst
     paused: false   # live 2026-12-23: Dylan saw the samples ("Yes yes yes")
@@ -1270,7 +1283,7 @@ targets:
   - campaign: algo_races     # studio/mazedash_video.py (2026-12-22): four rules RUN up one tall maze, one step apart at the line, the lava behind them
     style: mazedash            # live 2026-12-23 (Dylan saw the sample: "looking good"), in `race`'s slot; the winner is another rule each night
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27: its slot to the cleaning races. Was 1
     join: 22
   - campaign: algo_races     # studio/vacuum_video.py (2026-12-22): four robot vacuums, one messy room, first to 100%
     style: vacuum
@@ -1302,21 +1315,21 @@ targets:
     join: 24
   - campaign: algo_races     # studio/poolbot_video.py (2026-12-27): vacuum's race on the bottom of a green pool
     style: poolbot
-    paused: true             # until Dylan has seen the sample. When it goes live: style_quota 1, out of race2, fight and mazedash; posts_per_day stays 10
+    paused: false            # live 2026-12-27: Dylan saw the sample ("it's all good")
     trial: true
     experiment: true
     per_night: 1
     join: 24
   - campaign: algo_races     # studio/sweeper_video.py (2026-12-27): vacuum's race on a street under autumn leaves
     style: sweeper
-    paused: true             # until Dylan has seen the sample. When it goes live: style_quota 1, out of race2, fight and mazedash; posts_per_day stays 10
+    paused: false            # live 2026-12-27: Dylan saw the sample ("it's all good")
     trial: true
     experiment: true
     per_night: 1
     join: 24
   - campaign: algo_races     # studio/windows_video.py (2026-12-27): vacuum's race on a dirty glass front, the clean glass shows a skyline
     style: windows
-    paused: true             # until Dylan has seen the sample. When it goes live: style_quota 1, out of race2, fight and mazedash; posts_per_day stays 10
+    paused: false            # live 2026-12-27: Dylan saw the sample ("it's all good")
     trial: true
     experiment: true
     per_night: 1
