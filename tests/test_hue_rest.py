@@ -1,4 +1,5 @@
 """2026-12-27, eye.trick.lab: a colour pair rests eight days, and the pair decides the kind of picture."""
+import pytest
 import ast, os, re, sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(REPO, 'studio'))
 SRC = open(os.path.join(REPO, 'studio', 'nightly.py'), encoding='utf-8').read()
@@ -12,7 +13,7 @@ def defs(*names):
 
 
 def test_the_pairs_are_the_renderers():
-    import hue_video as H
+    pytest.importorskip('numpy'); import hue_video as H
     s = defs('HUE_SETS')['HUE_SETS']
     assert set(s['munker']) == set(H.Munker.SETS) and set(s['confetti']) == set(H.Confetti.SETS)
     assert not set(s['munker']) & set(s['confetti']) and sum(map(len, s.values())) >= 2 * 8      # two a night for eight nights without a repeat

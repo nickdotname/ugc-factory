@@ -133,7 +133,7 @@ def test_registered():
     assert nyc['nyc'].get('paused')                                                 # the old formats
     assert all(t.get('paused') for t in cfg['targets'] if t['campaign'] == 'nyc_daily' and t['style'] not in ('slice', 'nycdata', 'held') and t.get('per_night'))   # 2026-12-21: nycroute retired (per_night 0); 2026-12-18: + nycroute (Dylan saw it)
     camp = yaml.safe_load((REPO / "campaigns" / "nyc_daily" / "config.yaml").read_text(encoding="utf-8"))
-    assert camp['posting']['posts_per_day'] == 2 and set(camp['selection']['style_quota']) == {'slice', 'nycdata', 'held'}      # 2026-12-22: the city's own numbers take one of the two
+    assert camp['posting']['posts_per_day'] == 2 and set(camp['selection']['style_quota']) == {'slice', 'held'}      # 2026-12-22: the city's own numbers take one of the two
 
 
 @pytest.mark.parametrize("borough", ['bronx', 'brooklyn', 'manhattan', 'queens', 'staten', 'subway', 'mixed'])

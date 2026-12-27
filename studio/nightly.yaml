@@ -375,7 +375,8 @@ targets:
     style: medium             # physical medium and palette, no figures: oil light show, a dive through fruit, ink city, 1970s kitchen, blanket desert,
     paused: false              # live 2026-12-23, Dylan: "Yes switch it all on"
     experiment: true
-    per_night: 1
+    per_night: 2   # 2026-12-27: the lyric film's slot (1,453, n=1), no dolls in it. Was 1:
+    # 1
     join: 26                  # it picks the bar line where the song lifts most and starts about 9 s before it
   - campaign: psy_station     # studio/harmo_video.py: a harmonograph drawn by damped pendulums on the beat
     style: harmo
