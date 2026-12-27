@@ -1,7 +1,8 @@
 """zoom.into.art's `walkin` (studio/walkin_video.py, 2026-12-25): from the painter's eye the room is the scan, the film starts and ends
 there, everything lands on the song's own beats, and nothing walks through a wall."""
 import json, os, sys
-import numpy as np, pytest
+import pytest
+np = pytest.importorskip('numpy')
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'studio'))
 from walkin import bedroom as R, film as M

@@ -11,10 +11,11 @@
   "id": "igo-2a0161ca-f2f5-4d8d-ac73-4013e91ccd5d",
   "scheduled_for": "2026-12-28T12:29:00-05:00",
   "share_to_feed": true,
-  "status": "queued",
+  "status": "cancelled",
   "trial": false,
   "trial_graduation": null,
   "trial_optional": false,
   "video_url": "https://factory.nickbenak.com/v/render-lowpoly_stories-2026-12-26/f4d82007-4c4a-452b-8b8e-74f3394687ca.mp4",
-  "video_volume": null
+  "video_volume": null,
+  "error": "lyric videos stay on @close__quarters (Dylan, 2026-12-27)"
 }

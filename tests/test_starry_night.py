@@ -1,6 +1,7 @@
 """zoom.into.art's second walk (2026-12-27): The Starry Night. From the eye it is the painting; the star falls, goes home on the drums, and the film loops."""
 import json, os, sys
-import numpy as np, pytest
+import pytest
+np = pytest.importorskip('numpy')
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(REPO, 'studio'))
 from walkin import village as R, night as M
 
