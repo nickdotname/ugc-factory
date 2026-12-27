@@ -64,3 +64,5 @@ Sections are 14–24 s stretches; nightly glues neighbours up to a style's `join
 to its strongest line (10–20 s) or a 6–9 s loop for picture styles.
 
 Source audio (masters, vocal/instrumental splits, lyrics text) is kept outside the repo by Dylan.
+
+**Evil Close Quarters opens with a plane, 0 to 11.6 s: a sound effect, not music. Never start or build a video on it.** `song.json` says so (`not_music`) and `studio/mathviz/beat.py` stops a render that takes it in; put any other effect-only stretch in the same key. The song's own drop is at 82.8 s (`ring_video.DROPS` has one for every song).

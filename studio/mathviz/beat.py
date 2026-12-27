@@ -77,8 +77,15 @@ def stretch(sd, stem, t0, t1, off=0.0):
     return y, sr
 
 
+def music_only(song, t0, t1, most=.75):
+    """Stops the render (exit 3, nightly's "no video") when the stretch takes in what song.json calls `not_music`: a sound effect, not the song.
+    Dylan, 2026-12-27, on Evil Close Quarters' first 11.6 s: "you keep doing this, that intro is a plane sound effect. Not really music"."""
+    for a, b in song.get('not_music') or ():
+        if min(t1, b) - max(t0, a) > most: print('not rendered: %.1f-%.1f s of %s is a sound effect, not music; start at %.1f or later' % (a, b, song.get('title'), b)); raise SystemExit(3)
+
+
 def load(slug, t0, t1):
-    sd = os.path.join(SONGS, slug); song = _load(os.path.join(sd, 'song.json'))
+    sd = os.path.join(SONGS, slug); song = _load(os.path.join(sd, 'song.json')); music_only(song, t0, t1)
     n = int(round((t1 - t0) * FPS)); out = dict(song=song, n=n, t0=t0, t1=t1)
     off = float(song.get('stems_start_sec') or 0.0)                 # where the stems' time zero sits in the master
     for stem in ('Vocals', 'Drums', 'Bass', 'Other'):
