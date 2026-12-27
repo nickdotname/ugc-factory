@@ -11583,6 +11583,83 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s04_holo_773835.mp4",
+   "song": "notta-problem",
+   "section": "s04",
+   "style": "holo",
+   "seed": 773835,
+   "window": [
+    82.82,
+    97.95
+   ],
+   "plan": {
+    "t0": 62.53,
+    "t1": 84.92,
+    "figure": "caduceus"
+   },
+   "knobs": {
+    "figure": "caduceus",
+    "grade": "solar",
+    "pace": "bar",
+    "open": "space",
+    "q": "on",
+    "ask": "Why is there something instead of nothing?",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNo9Vc9v3EQU/htIThyz3nDj0PXM0gOo0s6MvSkqEfW88Sa0qsTO2LtJBRK79jpBCAl2nWyk0kOymxA4NU2alkMP9JfEoZf+OEDVCwUJJDhRgUTbS1HaQmKe04L1ZH1vvvfs8cw3n6ktKZNlhnduMU/spw7XgnFKtANGqSgETSuECBNKgyOiLgsVwrn0hY4liFLR4pwwGhyllMtCqUg8SSQUmSaV0YItHE8rHKkQpGwukCpUrEKJWB7hjIijiEetCuWeVSByrDQ6hhSjNkfWGiuNFCrFArNKNtnvKuKrC5XRUmm0UMobC3n9yFgBA4H1Hx7hNj5CCvwum5GyEly+CCJXF33BtS/arpDpXH9zVYXa4Cc3Gwtr6zOp1qrXeac7WFzqX7kWOEQutCWtLm5/dXJzRQsVUK4XltZv/3QSuwJt4rnk/PmmCcDUAumr1VRIAZHhGNoFmzKkpKM8Tjxm41cLV6UdkIy0Xa4daXOwmY0UK0vJbIwCsUfGrBFCer6MXN5+uzBywGIHoVcDbMnu7maPMPayX3cfXMd7luNsN8v+zsf3HqyvrX2Xj+9mD/8MGCOMrX95B8vWl/N9lW2VPXqw92SVEBbgJCZ3d+5+dHXZ42VJqNr5tnpjqQYeBykunZramKI9Hydp8L1dl3UnoDfrDGZE12GtKu+ddG8k6myTtibo1yfdlWnVa+Ca2hvTdGNKdHF9UVUHyXJNtB1mUE/FSv1/qdkVTPMgOSZWyVmZd8++CGcw5w+WaoPE7/X9lbnGsN/oGmzjEIo4THpBFSIdgjxbxv0UclzXgkSOU0XrEhjQhiHMg5ZPQVJPofQc6dNWmCpdDo3TCmnLL8eh0w7iVljGspavMI075edU1MGaTo4Vpk634eYjPq3nD3HaoY9UPafK3Tx1sAypto9d+2U5lbPPcZZld7PP7m89PuGaT05g9uj+H2HTH5xp5NQ3l8ueIO9OlKffv/jwL8dru2DCWX5v5+mdo4IoUxMx6Rz/4pShngAT8frEK9fmL2uDJ1NJH2anBhfCRTDUxNEJ8f3nU1v9ZudDP12dcc6Eg35jNWkuLCabs3Cz4eMipucayWo4mPF787XhWnJltjNMGzSp4VoP+81wTv72htqcr6VJOJhtqE8hmnE2e+bWSpi+paIPxEpD9RK4uax6r8ve2MvRj4f11rQeuhoqLy0ca2+iJN7UV6u69OpWCrivhDkQHRn+CMTxIlBRpODKYahwTo1yJTGH9aYsMiYClIWQVyZMXRIOwIGLY3pYCzwoguFCwq0JEzSjWKUBAJnSqR8HgQk1CA8ixwQmUEEs6oIAXh1lAl8r4qEwQEgldMDrwvYE9UBoR9Qd4lHiAZEBLiJiG1MJWG/v49x5ciC2ewox8RwArZwI6ogFnmWqDQWfbgjwJJVVtz0LbaAGKAMSd0hdOp4CjRoXYUtQblTUMChBhb6gVdyIFzoGeBBDJw5RvPFMspAsriUdyW1wo0DJZG4hbtmSsFhpcOJAGSjLwI0YseNGJIldsArwWne7lipmMRttEj2DAFrlOEMlKi4PFO0S2mbRU2XJOQsc3XHqO6drjz8u3zum7x1hNw492V2PQybHmU6PsOzi00RJg/Ovyu7k3i8bsii4qWrDZbb7My1x2w94hdDJ7OElPV4ReKIsIbPrz/p1SZ1YMG9z8tneMF4zGq2uV/X2Tv9+4b3tH5pB6tbh0O1/+unwOGwpLbh37ng8RN90I3RmMiEjFQx8iVtJGNGuNLhhuP2MWLaNZgWMQJ1YFcsqERt/MWiV+U/EstFiUV77+F+7s4jg",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.27,
+    "bass": 0.3,
+    "other": 0.9
+   },
+   "lyrics_proven": false,
+   "clip": "hook_28.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s04_holo_347361.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "holo",
+   "seed": 347361,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 73.81,
+    "t1": 95.213,
+    "figure": "duo",
+    "trial": true
+   },
+   "knobs": {
+    "figure": "duo",
+    "grade": "acid",
+    "pace": "bar",
+    "open": "burst",
+    "q": "on",
+    "ask": "What if we already died and this is the replay?",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_07.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
