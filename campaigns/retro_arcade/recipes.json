@@ -4289,6 +4289,73 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "notta_problem",
+   "file": "notta-problem_s06_boss_331612.mp4",
+   "song": "notta-problem",
+   "section": "s06",
+   "style": "boss",
+   "seed": 331612,
+   "window": [
+    123.3,
+    137.59
+   ],
+   "plan": {
+    "t0": 123.3,
+    "t1": 140.5
+   },
+   "knobs": {
+    "boss": "printer",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNp9lEtz2mYUhpsuug6up5OtYy7psoC4TFfhIrB3QRLgJpugGzhpFwF0sdN2WnTFTbuoLYHIZNVaGIF3TQDZ6aqtMfYP8C3r1In7C9ppPxmPnVW/eRdHR6MZPd97zluQbhXOhUsR/KKO4BPJYZEvampRkyNlOVLjwhOV2SguR/tWHWgw4BE2Wnm6cbRtA7V/dJcbc7s9pz4aqtfDUfGpPd5y1G7Py7VAPMzKIhaAkrrCnRyzFMuaX58oDVZe6uzoHLOsjvucvGyM986/sq2hZcj1jiJR7JLdMal2g3Ndc713zQUO9pnq99+8OLMBNJlCSRgl4ASRTKDJTNXniPEVmAvAS11wKcUqEwaYEygc1IyDCf5fbCxU9GgZqLl4vL/3dreeYaOgX13ujO0OUw1luLlGvbO+wJi8YcpR0WgOu/ZG1x72tl+M2GG7iSUSVEkZ7Pek0pBfTQTiQSybHT0PsJzKyEVGKgapHA7BBOUIvRNC8NkY6omjEIJCH6KQP+GJYRCChWKJYDwLx1AojsEoCcUy7guuCZroFLhaGmxZg/5Cpc4PWhuyTEtKkVkx1hVMymEEnMRpGlDH0Fni4dbZ2T4DLkGJ/CIGM59a434RvBK+H0o8Lz2wd/RIWcX697Sjfevs1YmgR9YNmSmpzVbn7CDdtwxqxRo+zw43T4Q8bX4LD7esja29498gHINmwrl2u9gwDCQbiiFuBPw/KLAQQngQCkZQD+gQpNMhSCgOHrOgCaHgBsgQYJxY80i+5VhwWUykpBy/ZMcvZw5LyZ8Xs2Ixq7HArOjpZud00zrd7tT06Ooz+81LR6f9aFnJn760gA67aq1Jx6GAtsQiiUDlLmd+tfcHl9OWlb/HqrlE7/aa60v0zjPbrNMHPetwu3PYM0bd5k6D2mh1ZJYF5koP1GrGNTPluv7+jN+b6OuzBc/UHc/U7WlXOZoVislaHqrlg7V0sDaXW+OvFCO8l7pN+q7sI7yaHhY5WuKLkujNcKVaPik4IhHMV5DTFSni3Anjy3ALo97wbH9f1MAV+cyWcby19tdrluFL+BPryG6Of/337b69u8mPNjg8FFDAeWL/2bNM6SYRYYhkfPS0eWQbJJUdODurArS+wQ1azYFlAK1xqQqXEorwailVITxgDoEQEowfNKljiMdxDfd8kpmeiXvioKbg/+EqsA5XlaXJqhdMaZkOlakwwdAI6QObpTUWpHZLeR7JLFt9HdO/2Ov9nsclH8nSuy1G45iBweFSTlrpjEeJcdfqf1fS1SKJBvAwht1tng45gg0UvNcLnpur93hNTols8P6NnMjl1pXUOk8TyJRYojWeXi3CFdKNZ6FaCRbOufxBjz/pyWDnUBjkx2CwYkQBQE37UWdKwQJeQREfvcPldHAmRbC5Cy46X6mGEDKEM6EM6RtvWaKeBvsC5jPzuHPYp9o/nGhrXhAv5op6vEuNGmR7RRXq9VHXWr9n/vNq77DLyxt1koovSiz70Djo1CUpcP+DAAEFzGVl1OEqWZemcnqd67eabTnr/5g265xZV8BQITCE52EB+EUCd9yxhDuDQYDLDwKEOI8REvh1xYUQUOEq298NfOcRvwx8MHJg3UDuaRevqmakzKbKMsj8MK509Tyupwk9T0ihSOvgS+CmaT/WXkRjpa62My90V16/+Vz4yStxc0JjvvJgcdWcFxrpcjotmPBqI11R0rViUuAjldJclc0JjcA3N5ICnRXQnJuHyynXJA+Tj1I4FSxAkDOEIM+ZUNwJQCcPHTTEHT/HJHmOqXj+Aytw64Q=",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.81,
+    "bass": 0.31,
+    "other": 0.29
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s04_boss_126449.mp4",
+   "song": "prologue",
+   "section": "s04",
+   "style": "boss",
+   "seed": 126449,
+   "window": [
+    86.86,
+    104.49
+   ],
+   "plan": {
+    "t0": 87.2775,
+    "t1": 107.5325,
+    "trial": true
+   },
+   "knobs": {
+    "boss": "microwave",
+    "view": "clear",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple mid",
+   "print": "eNpdletvU3UYx19pDGoQmC7RIdnas46LmvVceorBuXPfNJP13DpYMtdzaQcBQ09PT4vi3HpZ5yTK1q4boDio64h75RywvXFR2QV8YeILLvIawwZ/gNASf6djkNh8cvI8v9/vJH1+z/f7nEC6IVBBSePKkxgEuJHHlYycigVHB0OpeAikiZgnEeeyGTaXaTHy3uRYK3gaox7e8hpjrckpL0jdpFPQGU2XtKAkqAj5wam5PTPzu/vzu/qjCCW8/H1p0xdU9celTQntoDXftDB19I/HvQsXPdbq17+WNi+u/XK3/GJ27OTSnRNLdz6/Ud785xxn1TncMAxTTQulTclocL/2/H7hufdLmxemGF1jBN2jRHFjwKNqIs1TCGlDUTQ1ezYze7qlABjnlj7lIoe4n8+AFDz1Qkwyg5KpixQnp5Q6H+oAEI46N4TUVX4kpsKNblOFBzrS98fM6ykRRlGhbaV4ZPn2uVsC6eAFpDw+oAvkgOBwMwzJaSqCEDSqBlk1yigipOoxNYKmMn5eQyMaE8sxvMQIGsqrqMIivIiRPMrrDC8iBAWpGipoGCGggoqC84SIqSpK+KoaGQasgLdUDaslIVKAeIn1ma6nBJ7GUVcg2hCIySlL1ixZ1dlA2hUOYgEVAh0hKbRRavCZ9SRNaG64yl0VSBFzL3TP1RRAsaDjy++O3ur65xqFUGyDcfLCg5NLay8VYIQyBnrmqmC185sVEoZxjyALc4fzYw0qaEdEoM0DIRO0GGwh6DadVlg4QKM+EYLbMV5EVRX8W3QYxbY4wW0w9opOqwEHKTGgXrJSIy/YRbkpcJLpj7kAQGP9QGYbsU0GT8TlnCWblhwJsokYNuJHDbmCH7N31xnERzL4yGCFjAc8+3GHjdcxDNjXd3N7382a7kvbjw2jsLL72L3q5lTbqYev04G3pNWuiRu9Pz5qmih0OB71/vRwR+FR7wTYGt5rTQ1lrnyVe7jD3mrctgUQ2WFv9e3pXnyj+1LNsXtv9hX8W/sannFq19aJemdYcnYzVX1eR2C9Nen/gduOq/grHQtGoqwygD+p1/IoOh6WoWd0Dms1w7d3hc2afrWZKL03P39kZvSTm6s76fA7fz2e/vdx10r56PmsDJf3Xh4qWtaJ86s7RaPptzyejFa3r709s5xnwi634aoLA3YiSdkRdiGGhBocxfNYGH2lnYKaBcjHOhy6s/1VFDQLQBBO3rcNdApokuedQN5AS27B7iZobm4oDpyVjTHZQ9zdPGKwsOGxSXwoJ1rE0R7dlEWVFQ0/mfSSOZxPe3jBRS17w3/vm9H2FSZDdLLr9/lBtdRWLLeIBoautS3OD0S1tgtJCVaOjNxG3RGvmsARXmaNFltawDWKjk1OYkA2isaYJsoHWcX2FxZLh4CuSM0WnsLRwE284gRmsf2FQDxIbX9BtiYrRgPeJPiqWhoD/rJ1KDFuHuJViJAYn1pP2LzWDNA2/FVZUWKyFrUBI47QPUkT82n166RicsTuaeVw71Vz7+iD6ctmRzBisaWu+6vfLs51Tq75o+hHV8tDYw/Olcvfza6ctkodhq9eEDt/WDs4Xvx8doqtVb3Ja22zV760ivFoc7U4ddwqAuKhXNLJ9/hzg8FUmr4cl0CZ2Tg7edzvk1BwA+BCwDABtgKlgTIB4K5UBaolqkBd6157OtiVZ4HNxuTfSAe8lan+JDVBnMdzRa7yOZhOFb2jPZFiqNVnec/cOmyOH1q+/llq0mOMn01dac1ODy0ttyaK3lSGA1+HZIgRMlxiik3GWrJFJhkTk5nWBOdIDLZENI7OcdmLdQEXnQxKkXbOOMD01zvUIAPUhaUYRUVJqSI8AcxJDEwwu4mhICnYK24aJSTnMESD6fEfz4mWeA==",
+   "playing": {
+    "vocals": 0.75,
+    "drums": 0.64,
+    "bass": 0.65,
+    "other": 0.23
+   },
+   "lyrics_proven": true,
+   "clip": "hook_10.mp4"
   }
  ],
  "offers": {
@@ -4737,10 +4804,10 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "arcade3d": null,
-   "boss": null,
+   "boss": 5,
    "jump": null,
    "claw": null,
    "carts": null,
