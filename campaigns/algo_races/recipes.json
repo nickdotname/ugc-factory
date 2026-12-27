@@ -351,7 +351,8 @@
   },
   "league": {
    "room": [
-    "salon"
+    "salon",
+    "studio"
    ]
   },
   "mower": {
@@ -6608,6 +6609,58 @@
    },
    "lyrics_proven": true,
    "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s06_league_992685.mp4",
+   "song": "evil-close-quarters",
+   "section": "s06",
+   "style": "league",
+   "seed": 992685,
+   "window": [
+    119.28,
+    141.91
+   ],
+   "plan": {
+    "t0": 119.28,
+    "land": 12.43,
+    "steps": 428,
+    "winner": "rows",
+    "league": {
+     "season": 1,
+     "day": 2,
+     "room": "studio",
+     "dock": "middle",
+     "cells": {
+      "rows": 1631,
+      "greedy": 1625,
+      "bounce": 1009,
+      "spiral": 1056
+     },
+     "points": {
+      "rows": 3,
+      "greedy": 2,
+      "bounce": 0,
+      "spiral": 1
+     }
+    }
+   },
+   "knobs": {
+    "room": "studio",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrd1E9v0zAUAHD1G5CyD8CSol1RnGxsnKifJ+59L51ybe2k4chqU65DCRu7DQjizCESZyT4drym3doNqeNCkYieLMd6dvzzn3QeeJ316O76HF5bfxgBkSKiQdTZUTQKRARuJEQgyL0BBZRdogIhBEagkLgEmdALWyoAJeuhBojGCJIzIjEGMLMvGEtKv6GSohfTKXdI5qUkGcup4m9JSxSjwENba8ADXRvs3Jmh53m7XY677Ztjo0uuufDGFaPNZpm1ZWbYpdOSXWaI9XC8cPFDSur7XJZa14mbu45sYxGfls0/dO1T5XJ21VluXyXTtKwJ2dWklWYX0WaXebt0lYmhk6pcuA5tk+l6si0XrFzG6rnrGFcul7vW9aOobFo2xcKFmpBd2Lr4XK1cbmjGK1dlDKVrrtx+nm3DZcb8hk7zDCW5i+qdTbJLO3P6mF2Te136d5cdutPMfbh2ZS4rbrmaybZcil3AK3/jqs4Xrjz71LrOlq6qKJuXt12qdU2cLdZcU+M+KhwsXaao6tf1X3d5XWCVJnjudXbIaDBMEj6fw6S6qM4rNVKSf4d7evb9ff6Vpvso+sK2Lp0M+CqJHmgeADnJF77v884EvhBQH53pntA8UCj8g1EtQvvsSoowCEIZhN290c+4z5myFwI39mMBof/oGuV1/f/FBaofhSjU4/DJn+7XLzdTjYM=",
+   "playing": {
+    "vocals": 0.6,
+    "drums": 0.76,
+    "bass": 0.77,
+    "other": 0.74
+   },
+   "lyrics_proven": true,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
@@ -7046,7 +7099,7 @@
   },
   "league": {
    "room": [
-    "salon"
+    "studio"
    ]
   },
   "mower": {
