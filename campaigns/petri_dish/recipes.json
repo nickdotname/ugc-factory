@@ -9094,6 +9094,40 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_turing_59777.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "turing",
+   "seed": 59777,
+   "window": [
+    28.0,
+    51.13
+   ],
+   "plan": {
+    "trial": true
+   },
+   "knobs": {
+    "pattern": "holes",
+    "palette": "ochre",
+    "credit": "persistent",
+    "songcard": "on",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNqllFtu00AUhtfgxnYREg8Tj9O+8DAnSRFCfZkxFwl46QykBfFUp2ygzgpKWAHqCiKxhLCEbqGr4f9nTJIiioSQRtZcz/m/c/Htp9Xtzli/vurH29V89O7r5/nidLG4CK1WbS3LsZKBwjcceMlVO7JuwB0ZZDwqrS0tjOCom4irFIysG7WcWpvL8pj2cRmmuuPenex7eXiZ5jdnl+Hw/CYpObvsXvjuaX+0/vgF48ddqf80Nlzf33yTMpBrdrF4H2yugBAqUsy12MJiEmrptLKDTEFtpUxBzOtX58DsJsblpn28QjSAD155tLo9xRHt9CwzbwqRQnquYMyAoei5Xob/4WLYKUngsZtCsEgu2PHIRQ6nLhw10IZNV4ivrdvLWm0wRwpwGXNf8207zIBpB0rh2jDz2uAUOvEw1JZhqVR6gq/TysfhODd0hChp8ckyXTDdQIZZf3ACy0EP/aGHQVzojiwkOZQHNNcMsoqOkH3IM/Cyf0JHUYzJWWkuAvoKubDwaMswb4gjuXFEsFJYj3zlBjswiKKKXFmIXK4WclVZiFxwZ3K+wn14wQ5lF9QfweGCjHy1l8VNkCrZw3Ny4RQhwo7XQy5ruGaRwCMMch6XkEQ9DLvgLeYOOzGA3NS/cTGSyFf73DkK45INlZugY7LQaM+urhs1j2lKfbF2KoxiycUlpAK8r43AXJgH55x/uEJY2FyFXT7xpmTAoVyhdKtMyBi56silt1whsgfGWVLGQwz1livVQ9EXBr5hwxXnDAsT1ISpQ03yMohgpLS8w3zRUfyfpOAwGv0S2SkZAZa0NrHSKBICklkiwEgJnUxKV1uFMoByZAFHWy6buBy4EMwN1yjeT1wjcuEhFPqkJFYFxw5XAg9UiAIOi9kcP405/xsUGabjMEk9aPgHGNHRLlc0YpNB6GGDUBXUopwM8uJjE4XYR4mLy8iV5onLTZqmcWNh7lztggyHGrWqtvnq3+5ymXu4TAr1Ly7zJy634WILl/dyubtcjm1ihFxml6tNLImr2nI1U3A1Y5MNI5cDoGa3brmKv3Ll8hN3FcNu",
+   "playing": {
+    "vocals": 0.64,
+    "drums": 0.55,
+    "bass": 0.48,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
   }
  ],
  "odds": {
