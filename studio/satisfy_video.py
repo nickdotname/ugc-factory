@@ -94,6 +94,7 @@ MATERIALS.update({
     'cocoa':  dict(alb=(0.36, 0.20, 0.13), under=(0.99, 0.84, 0.62), grain=0.5, foam=0.0, sheen=0.05, spark=0.05, sss=(0.03, 0.015, 0.0), dish=(0.92, 0.90, 0.86)),
     'lagoon': dict(alb=(0.86, 0.70, 0.48), under=(0.02, 0.62, 0.66), grain=0.55, foam=0.0, sheen=0.03, spark=0.12, sss=(0.03, 0.03, 0.01), dish=(0.92, 0.91, 0.89)),
 })
+PLATE, GOLD = (.055, .05, .075), (1.0, .72, .22)
 UNDER_FROM = 9.0               # how far under the surface the second colour starts, px (the comb's grooves are 8-9 deep: they just show it)
 DISHES = {'white': (0.90, 0.90, 0.89), 'steel': (0.55, 0.57, 0.60), 'blush': (0.93, 0.80, 0.80)}   # ferro's dish
 BARS = ['comb', 'tines']
@@ -554,6 +555,7 @@ class Groove:
         self.v = v; self.r = r
         self.mat_name = K.pick('material', sorted(MATERIALS), r, weights=[MATERIAL_ODDS[m] for m in sorted(MATERIALS)])
         self.mat = MATERIALS[self.mat_name]
+        self.below = K.pick('below', ['nothing', 'name'], r, weights=[1, 0])          # 2026-12-27: the spoon finds the band's name on the bottom of the dish; the bar covers it again
         self.bar = K.pick('bar', BARS, r, weights=[2, 1])
         self.disturb = K.pick('disturb', DISTURB, r, weights=DISTURB_ODDS)
         r6 = random.Random(getattr(v, 'seed', 0) * 23 + 11)                                   # the 2026-12-21 knobs, on their own dice
@@ -589,6 +591,7 @@ class Groove:
         # timing: one turn = 8 beats (16 on fast songs, 4 on slow ones); the clip is a whole number of half turns
         spb = v.spb
         bpr = 8 if 3.2 <= 8 * spb <= 6.4 else (16 if 8 * spb < 3.2 else 4)
+        if self.below == 'name' and 2 * bpr * spb <= 7.5: bpr *= 2                       # slower: there is something to read
         self.rev = bpr * spb; self.omega = 2 * np.pi / self.rev
         L = v.n / FPS
         self.counter = getattr(v, 'progress', 'none') == 'counter'             # the progress device (Video picks the knob)
@@ -631,7 +634,7 @@ class Groove:
             end0 = self.tool.keys[-1][0] - self.tool.keys[0][0]                # how long the tool needs the dish
             opts = [f / FPS - self.tb for f in v.beat_frames if f / FPS - self.tb >= max(end0 + 0.2, self.T * 0.36)]
             opts = [o for o in opts if self.T - (o + self.tool.keys[-1][0]) >= max(1.2 * self.rev / 2, 1.8)]
-            if want_acts == 'two' and opts: self.act2 = opts[0]
+            if want_acts == 'two' and opts and self.below != 'name': self.act2 = opts[0]
             K.CHOSEN['acts'] = 'two' if self.act2 else 'one'                   # what was made
         self.act = 0
         # how much a pass leaves: SETTLE, or less when there are few passes left after the disturbance, so the dish is
@@ -889,9 +892,10 @@ class Groove:
             if z < LEVEL + 6 and any(abs(tt - p) < 0.05 for p in self.pokes):
                 dx, dy = self.world_to_dish(x, y, phi); _plough(self.h, self.loose, self.rr, dx, dy, 36.0, 17.0, max(z, LEVEL - 22))
         elif self.disturb == 'scoop':
+            big = 1.6 if self.below == 'name' else 1.0
             if self.carve[0] <= tt <= self.carve[1] + 1e-6:
                 dx, dy = self.world_to_dish(x, y, phi); ca, sa = math.cos(a - phi), math.sin(a - phi)
-                self.taken += _carve(self.h, self.loose, self.rr, dx, dy, ca, sa, 84.0, 62.0, z, 30.0, 10.0)
+                self.taken += _carve(self.h, self.loose, self.rr, dx, dy, ca, sa, 84.0 * big, 62.0 * big, z if big == 1 else z - 3, 30.0, 10.0)
             if self.td - 0.05 <= tt and not self.dropped and self.taken > 0:
                 dx, dy = self.world_to_dish(x, y, phi)
                 _mound(self.h, self.loose, self.rr, dx, dy, 66.0, self.taken, 3.0 + self.r.random()); self.dropped = True
@@ -948,8 +952,14 @@ class Groove:
         under = self.mat.get('under'); show = None
         if under is not None:                                                  # the second colour, from UNDER_FROM px down (measured before the grain)
             show = np.clip((LEVEL - (terr - grain) - (UNDER_FROM - 5.5)) / 4.0, 0, 1).astype(np.float32)
+        name = None
+        if self.below == 'name' and self.disturb == 'scoop':                   # printed on the bottom: a dark plate, gold letters, turning with the dish
+            deep = np.clip((LEVEL - (terr - grain) - 10.5) / 5.0, 0, 1).astype(np.float32)
+            if not hasattr(self, 'plate') and t > self.carve[1] + .02 and deep.max() > .9: self.plate = self._plate(deep, phi)
+            if hasattr(self, 'plate'): name = (deep, rot(self.plate))
         for ch in range(3):
             top_ = base[ch] if under is None else base[ch] * (1 - show) + under[ch] * show
+            if name is not None: top_ = top_ * (1 - name[0]) + (PLATE[ch] * (1 - name[1]) + GOLD[ch] * name[1]) * name[0]
             alb[..., ch] = top_ * tint * mm + dish[ch] * self.dish_m + 0.012 * (1 - mm - self.dish_m)
         metal = np.zeros((S, S), np.float32)
         spec = (self.mat['sheen'] * mm + 0.25 * self.dish_m).astype(np.float32)
@@ -966,6 +976,17 @@ class Groove:
         metal = np.maximum(metal, bm)
         spec = spec * (1 - bm)
         return Hm, Hs, alb, metal, spec, sparkle, phi
+
+    def _plate(self, deep, phi):
+        """The letters on the dish's own map: in the hole the spoon really left, along its long side, the right way up while it can be seen."""
+        n, lab, st, mid = cv2.connectedComponentsWithStats((deep > .5).astype(np.uint8)); k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); yy, xx = np.nonzero(lab == k); x, y = mid[k]; c = np.cov(np.stack([xx - x, yy - y])); w, v = np.linalg.eigh(c); ax = v[:, 1]; L, B = 4 * math.sqrt(w[1]), 4 * math.sqrt(w[0])
+        a0 = math.degrees(math.atan2(ax[1], ax[0])); later = math.degrees(self.phi(self.carve[1] + .28 * self.rev) - self.phi(self.carve[1])); a0 += 180 * (abs((a0 + later + 180) % 360 - 180) > 90)      # of the two ways round, the one that is upright then
+        im = Image.new('L', (S, S), 0); d = ImageDraw.Draw(im); F = 'Montserrat-ExtraBold.ttf'; z = 140
+        while z > 14 and (font(F, z).getlength('QUARTERS') > .86 * L or 1.95 * z > B * .98): z -= 1
+        z0 = z
+        while font(F, z0).getlength('CLOSE') < font(F, z).getlength('QUARTERS') and (z0 + z) * .95 < B * .98: z0 += 1
+        d.text((x, y - z * .47), 'CLOSE', font=font(F, z0), fill=255, anchor='mm'); d.text((x, y + z0 * .47), 'QUARTERS', font=font(F, z), fill=255, anchor='mm')
+        a = np.asarray(im, np.float32) / 255; a = cv2.warpAffine(a, cv2.getRotationMatrix2D((float(x), float(y)), -a0, 1.0), (S, S)); return cv2.warpAffine(a, cv2.getRotationMatrix2D((S / 2 - .5, S / 2 - .5), math.degrees(phi), 1.0), (S, S))
 
     def tool_layer(self, i, Hm, alb, metal, spec):
         """Draw the spoon or stylus into the height/albedo/metal maps; returns (its mask, its shadow on the rest)."""

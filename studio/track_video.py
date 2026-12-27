@@ -67,10 +67,13 @@ SUBJECTS = {
     'stations':  dict(sats=[[25544], [48274]], names=['ISS', 'Tiangong'], view='space', lines=['both space stations, one full day', 'ISS vs Tiangong, one full day'], end='ISS reaches {n} N, Tiangong {n2} N'),
     'landsat':   dict(sats=[[49260]], names=['Landsat 9'], view='space', lines=['this satellite photographs all of Earth', 'one day of a satellite that maps the Earth'], end='16 days of this covers the planet'),
     'michibiki': dict(sats=[[42738, 49336, 42965]], names=['Michibiki'], view=(10, 133), lines=['Japan to Australia: a satellite drawing an 8', 'why does this satellite draw an 8?'], end='one lap takes one day, so the line closes'),
+    # 2026-12-27, after the station on paper passed 11,000: more of what moves in a way nobody expects
+    'starlink':  dict(sats='train', names=['Starlink'], view='space', lines=['{k} Starlinks, launched together', 'one Starlink launch, one full day'], end='{k} satellites, {t} laps in a day'),
+    'gps':       dict(sats=[[62339, 55268], [48859, 46826], [45854, 44506], [43873, 41328], [40730, 40534], [39741, 39166]], names=['GPS'], view='space', lines=['your phone finds you with these', 'six GPS satellites, one full day'], end='two laps a day, back where they began'),
     'sun':       dict(sats=[], names=['noon sun'], view=(2, 3), zoom=1.6, lines=['where the noon sun is straight overhead', 'the sun at noon UTC, every day of a year'], end='the tilt and the oval orbit draw this 8'),
     'pole':      dict(sats=[], names=['magnetic north'], view=(74, -100), zoom=1.9, lines=['magnetic north will not stay still', 'where magnetic north has been since {y0}'], end='{km} km of wandering since {y0}'),
 }
-ODDS = {'iss': 2, 'stations': 2}
+ODDS = {'iss': 3, 'stations': 2, 'starlink': 2}
 
 
 def _open(p):
@@ -92,7 +95,24 @@ def elements():
     out = {}
     for a, b in zip(rows, rows[1:]):
         if a.startswith('1 ') and b.startswith('2 ') and a[2:7].strip().isdigit(): out[int(a[2:7])] = (a, b)
-    return out, taken
+    TRAIN[:] = train(rows); return out, taken
+
+
+TRAIN = []                                      # the catalogue numbers of one Starlink launch still flying in a line
+
+
+def train(rows, most=30):
+    """Of the newest Starlink launches, the one that still flies closest together: its satellites, front to back."""
+    g = {}
+    for n, a, b in zip(rows, rows[1:], rows[2:]):
+        if n.startswith('STARLINK') and a.startswith('1 ') and b.startswith('2 '): g.setdefault(a[9:14], []).append(((float(b[34:42]) + float(b[43:51])) % 360, float(b[52:63]), int(a[2:7])))
+    best = None
+    for k in sorted(g, key=lambda k: (int('20' + k[:2]), int(k[2:])), reverse=True)[:10]:
+        v = sorted(g[k]); 
+        if len(v) < 15: continue
+        u = [x[0] for x in v]; gaps = [(u[(i + 1) % len(u)] - u[i]) % 360 for i in range(len(u))]; i = max(range(len(u)), key=lambda i: gaps[i]); span = 360 - gaps[i]; v = (v[i + 1:] + v[:i + 1])[::-1]
+        if best is None or span < best[0]: best = (span, [x[2] for x in v[:most]])
+    return best[1] if best and best[0] < 200 else []
 
 
 def flown(two, t0, minutes):
@@ -179,7 +199,7 @@ class Video:
     # ------------------------------------------------------------ what is drawn: every line as minutes -> (lat, lon)
     def offered(self):
         have = lambda spares: any(x in self.els for x in spares)
-        out = [k for k, v in SUBJECTS.items() if v['sats'] and all(have(x) for x in v['sats'])] or ['iss']
+        out = [k for k, v in SUBJECTS.items() if v['sats'] and (len(TRAIN) > 14 if v['sats'] == 'train' else all(have(x) for x in v['sats']))] or ['iss']
         return out + ['sun'] + (['pole'] if poles() else [])
 
     def tracks(self):
@@ -196,13 +216,13 @@ class Video:
             km = 6371 * np.arccos(np.clip(c, -1, 1)).sum()
             self.facts = dict(y0=int(y[0]), y1=int(y[-1]), km=f'{int(round(km, -2)):,}'); self.pts = [(la, (lo + 180) % 360 - 180)]
         else:
-            self.ts = np.arange(0, DAY + 0.01, 0.25); two = [next((self.els[x] for x in sp if x in self.els), None) for sp in self.S['sats']]
+            self.ts = np.arange(0, DAY + 0.01, 0.25); two = [next((self.els[x] for x in sp if x in self.els), None) for sp in ([[x] for x in TRAIN] if self.S['sats'] == 'train' else self.S['sats'])]
             if all(two):
                 self.real = True; self.begin = self.taken - dt.timedelta(days=1)
                 self.period = DAY / float(two[0][1][52:63]); self.pts = [flown(t, self.begin, self.ts) for t in two]
             else: self.pts = [ground(self.ts, self.lon0)]
             la = self.pts[0][0]
-            self.facts = dict(n='%.1f°' % la.max(), s='%.1f°' % -la.min(), n2='%.1f°' % self.pts[-1][0].max())
+            self.facts = dict(n='%.1f°' % la.max(), s='%.1f°' % -la.min(), n2='%.1f°' % self.pts[-1][0].max(), k=len(self.pts), t=int(self.total / self.period))
         self.view = self.S['view']; self.R = R * self.S.get('zoom', 1.0); self.tilt = TILT; self.mid = None
         if self.view != 'space':
             la, lo = self.view
@@ -270,14 +290,16 @@ class Video:
             X = (lon[j0:j1 + 1] + 180) / 360 * TW; Y = (90 - lat[j0:j1 + 1]) / 180 * TH
             # a line of the same weight on the globe at any latitude: the map stretches east-west towards the poles
             for k in range(len(X) - 1):
-                if abs(X[k + 1] - X[k]) > TW / 2: continue
                 t = float(self.ts[j0 + k]); c = self.lap_col(int(t // self.period) if self.total / self.period > 1.5 else 16 * t / self.total, q)
-                p0, p1 = (int(X[k] * 4), int(Y[k] * 4)), (int(X[k + 1] * 4), int(Y[k + 1] * 4)); wd = 7 if self.total / self.period > 4 else 10
-                cv2.line(self.trail, p0, p1, 1.0, wd, cv2.LINE_AA, 2)
-                cv2.line(self.trail_col, p0, p1, c, wd, cv2.LINE_AA, 2)
+                p0, p1 = (int(X[k] * 4), int(Y[k] * 4)), (int(X[k + 1] * 4), int(Y[k + 1] * 4)); wd = (5 if len(self.pts) > 10 else 7) if self.total / self.period > 4 else 10
+                jump = X[k + 1] - X[k]; w4 = TW * 4
+                if abs(jump) > TW / 2: ends = [(p0, (p1[0] - int(math.copysign(w4, jump)), p1[1])), ((p0[0] + int(math.copysign(w4, jump)), p0[1]), p1)]      # over the edge of the map: both halves
+                else: ends = [(p0, p1)]
+                for e0, e1 in ends: cv2.line(self.trail, e0, e1, 1.0, wd, cv2.LINE_AA, 2); cv2.line(self.trail_col, e0, e1, c, wd, cv2.LINE_AA, 2)
         self.drawn = tb
 
     def lap_col(self, k, q=0):
+        if len(self.pts) > 2: return tuple(v / 255 for v in hsv(.52 + .95 * q / len(self.pts), .78, 1.0))        # many: the rainbow runs down the line
         if len(self.pts) > 1: return tuple(v / 255 for v in ((255, 150, 40), (40, 170, 255))[q])     # two lines: a colour each
         if self.ink == 'single': return tuple(v / 255 for v in self.P['one'])
         return tuple(v / 255 for v in hsv(0.55 + 0.9 * (k % 16) / 16, 0.75, 1.0))
@@ -288,7 +310,7 @@ class Video:
         lon = (self.plon - self.spin(i) + 180) % 360 - 180
         mx = ((lon + 180) / 360 * TW - 0.5).astype(np.float32); my = ((90 - self.plat) / 180 * TH - 0.5).astype(np.float32)
         tex = cv2.remap(self.base, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        a = cv2.remap(self.trail, mx, my, cv2.INTER_LINEAR)[..., None]; col = cv2.remap(self.trail_col, mx, my, cv2.INTER_LINEAR) * 255
+        a = cv2.remap(self.trail, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]; col = cv2.remap(self.trail_col, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) * 255
         a = np.clip(a, 0, 1); col = col / np.maximum(a, 1e-3)
         surf = tex * (1 - a * 0.92) + col * a * 0.92
         f[self.disc] = (surf * self.shade[..., None])[self.disc]
@@ -301,7 +323,7 @@ class Video:
             # the orbit ring (fixed in space): one lap round the present moment, seen without the Earth's turning; the far
             # half dim, behind the globe hidden; lifted 7% off the ground so it reads (not to scale)
             ring = np.zeros((H, W), np.float32)
-            for q in range(len(self.pts)):
+            for q in range(1 if len(self.pts) > 10 else len(self.pts)):
                 T = self.period; t0 = min(max(mm - T / 2, 0), self.total - T); tt = np.linspace(t0, t0 + T, 361)
                 la = np.interp(tt, self.ts, self.pts[q][0]); lo = np.interp(tt, self.ts, np.degrees(np.unwrap(np.radians(self.pts[q][1]))))
                 sx, sy, vis, z = self.screen(la, lo + 360.0 * (tt - mm) / SIDEREAL, i, 1.07); pts = np.stack([sx * 4, sy * 4], 1).astype(np.int32)
@@ -313,13 +335,13 @@ class Video:
             la1, lo1 = self.at(q, mm); x, y, vis, z = self.screen(la1, lo1, i, lift)
             if not vis: continue
             px, py = int(x), int(y); lapk = int(mm // self.period) if self.total / self.period > 1.5 else 16 * mm / self.total
-            col = tuple(int(255 * v) for v in self.lap_col(lapk, q)); rad = int(16 + 14 * self.kick[min(i, self.n - 1)])
+            col = tuple(int(255 * v) for v in self.lap_col(lapk, q)); small = len(self.pts) > 10; rad = int((16 + 14 * self.kick[min(i, self.n - 1)]) * (.5 if small else 1))
             halo = np.zeros((H, W), np.float32); cv2.circle(halo, (px, py), rad, 1.0, -1, cv2.LINE_AA); halo = cv2.GaussianBlur(halo, (0, 0), 8)[..., None]
             f = (f * (1 - halo) + np.array(col, np.float32) * halo).astype(np.uint8)                 # reads on paper too (an added glow was white on white)
-            if space:
+            if space and not small:
                 gx, gy, _, _ = self.screen(la1, lo1, i); cv2.line(f, (px, py), (int(gx), int(gy)), P['text'], 1, cv2.LINE_AA)
-            cv2.circle(f, (px, py), 9, (255, 255, 255), -1, cv2.LINE_AA); cv2.circle(f, (px, py), 9, col, 2, cv2.LINE_AA)
-            self.tags.append((px, py, self.S['names'][q]))
+            rd = 5 if small else 9; cv2.circle(f, (px, py), rd, (255, 255, 255), -1, cv2.LINE_AA); cv2.circle(f, (px, py), rd, col, 2, cv2.LINE_AA)
+            if q < len(self.S['names']): self.tags.append((px, py, self.S['names'][q]))
         return self.text(f, i)
 
     def clock(self, i):
