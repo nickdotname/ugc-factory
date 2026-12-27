@@ -8936,6 +8936,216 @@
    },
    "lyrics_proven": false,
    "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s01_cover_ascii_780925.mp4",
+   "song": "silver-and-gold",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 780925,
+   "window": [
+    28.29,
+    41.32
+   ],
+   "plan": {
+    "window": [
+     28.29,
+     41.32
+    ],
+    "piece": "rally",
+    "band": false,
+    "trial": true,
+    "title": "Night rally",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "rally",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq1lOt1gzAMhWEDJBbAUhbwIwMUmw4ApxO0+89QSTYhadPSP+X4JAYZrM/3Sl33cJED/euBpo6IYBjkDpDokpECeXlG4yWzCyxzT9EHmae88KYjzWHkZXlf0vuyfCwj5bJeeUu8XsuWmSKH2H4dACAM0Nchdw5hgm7oO2CeE3lGT+iwk92DTmSJRIkjeQRXV6ImKddgISL2SI56Cf2Riw8u5IOLvnC97Fyb/jau9RrnVNadK9B3Lt3C6aRx5cJzZEVTLq5cFpW7ulKTB80HHFVM5dKVMu/OuLo7Ltlax8Hl5HyMKy6cdSSvXMW4yqZcaU2ck5x/2rnomV5gooCr2bJ+bZa3jAssJM9tSCpkW+sTzUkx4RYKcotwrtdPXDJBGyRclweuIkTGVUaKwkUh0Y1LNlbJ4viEi+3woXG97D5sojTvyTLWE8Cu6cXVis2icnkLnXMNhw+dWZ2/1Vf81Yez1VfTKzytL2ii7HrNKapeqfrQRDEVBpDkWb7hzZagSUkUpl0vyZnon/VaVK8tmaOaXs2ETS+46xt3lQIcc0n6VhSuXqWMVZTeuMyKJgpavTu0mqrfsEqc/qzXrR+GUPuhzVnrS3yWX02v11s/LNoP36pecb7u/TC3pqF64VcfEqNwTdWHxQ5ErWhcRj2ZXnI4Ya8v0IPVt8yWyhUa/ilX/6gX7n2DfNUrnOglfWO+cDj6xkM/nO65mihQ+2E2vVzVSw2muSkXm21MlNrnXdVdfSgWRWsjnweN0pI=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.52,
+    "bass": 0.48,
+    "other": 0.56
+   },
+   "lyrics_proven": true,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s08_cover_ascii_196336.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "cover_ascii",
+   "seed": 196336,
+   "window": [
+    176.13,
+    182.68
+   ],
+   "plan": {
+    "window": [
+     176.13,
+     182.68
+    ],
+    "piece": "crossing",
+    "band": false,
+    "trial": true,
+    "title": "Crossing",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "crossing",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNptlctW2zAQhuP2BSKFB0AjGVjWkmOzreXQdknshMOywZd1cyDpmpYDD1B6edvOSMoNyPFCvkiaT///TwaDvd87rscqEQwk1GMr5EgAPgF71qw0x3HXrNopWAAhuM761aoDwRjjTKr14/f10uBHLBmJrO/uuuzm6chmdqnAptL0+f2kfv6iC1WaMl6m6pKDBvjA2BBXYBFjIDiNjtmAc20At/PXgAMkHJ9HQzYYRoDFCawAbyN6BcDwOo7olZbcL4KvDrmKsbIFLWvjKnDh+LRZFTzRvOv7bgFGatox76/6UghGSyHXQ9cjF0jPtZ612c1fVed2KU2hgLjm7fNnwLEeE9cUCOQ4ihwXHg4OfOWOy+y4sG7tPvZcWnrMgefCkySQLTJn9OUh13uexEonDKd6riSbGGvsaR30Ws1nxEV6UfHzdk+vdbfA4wpc2byMq39qRlxgrVp05/fzu185cpW6VNNSFYAFCM81dIvsc6WpNnLH5X4bLoNceJgHXCxweb2iV1xCSfIhoA8Lvywxnja15gx4c9WiDw2uJKIk79p2vuVCT6bfaAJzyF05OameRjZGrsoa0LN8OWlQLyvTNJUfU1ns9EITRt5sXjvPlRqttz6EUO1GL9oIb5kbiMDFnEWZW/aQa1SkUkuhR8hVJehDCVpDef6z9Xr1/ezGbPP1WG64lHro1yFfYgT5pJld5ZivKq7v0XgYsT5fzus/17qQspioyzReeC62xxUqZBu9dlxauhCxlyEKXDxwOfnEm1wl6YVHUmdVYoirgYk9u8V84RarvutuTKlpbnI+v7vY7xueC33IAfVa9cilqnH9Q93iYTmu5ve1riem+hR/3XGR/TBc3IfIme01F+kVMkUhSjYhIhLHJRwXc255g4sn45Cv0ut1klYSDHJZ6iEtci3AOi6dY/Ev+qH0fcNzYd+IG9cPUSPT5fdX2DdQL9AXahr6BuaL0LxeuAEELpumaAvfFXdcYr85sEMuihuj5OAYXvdDoVSRRIJDmWqfL5xoMF9A+Wo74sLdKF8Z3niud5Sv9bpfShby1WGfj6vHI5cvco7LV019A28pXyO91w+HGx/6EG31cq0jNAfxgovTl4zAOASu0F7cX8B/gZwKEg==",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.79,
+    "bass": 0.55,
+    "other": 0.32
+   },
+   "lyrics_proven": true,
+   "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01_cover_ascii_970059.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 970059,
+   "window": [
+    23.73,
+    29.66
+   ],
+   "plan": {
+    "window": [
+     23.73,
+     29.66
+    ],
+    "piece": "snowglobe",
+    "band": false,
+    "trial": false,
+    "title": "Snow Globe",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "snowglobe",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqVlE1y2zAMhUm3ByAw6d4Ee4Ba1Akq6wJ1pWSdTqUTJMwNcu0CoGhLttSxOVrwB6PBN+89GHOznDHWgW6JQqjb5ofs4amNzXF868EZ9yXWxza99cdfgYtj03TPqTs1dDBuR2NKn2MaXsFZ477Gv33XnSLv/c79fKpOwQP/3wJ54CV/dhYcgEf9wCDFWFWhisTL85H4HhD2YJzlltATl8nfAflRjvqEUi5PvDePcGWWwtXxvlWu+orrY87VLLi+Vb9XuQDlTj6rXDEyV5BGgds9kCDDxMW3cuQe+crrfm8L8lRmVteSK27oNQoXGWsuXP5Wr+ZKr1subkOa94TSMFj0jEW6pIRvK3kV1bgyC+RRmgcqjBOXYhJscpk5VzXjSis+VK6XNPyZ9ErpMb2EC7Rtr2ZDULmWXPmQzVaduVAtCqKdIMcL5h1ctC9cx3ZQLrNbcGm+3s8+HBhsfN/I12E9X1i4nOarbsSKUXjYbLg0m1aqY5WLX9EXLk9Wtbvfh/Sdua71agtX/zzTi/OVHswXBhFIG+ZmY4h58ZUoVGlwHBSz4SQKl1Z0flJXbuu1nBuxcKFwzeeG5OsyD19Sf0++1rjkgNlp2iQ3GzLUxYeQi8WHMjcwh4jfDoR7sFO+KM8N++A8vNKLuerZnD/rNfx3zm/kK9tJzab5mkbHLF+o+YKQQ1R8mFkmH4b8Ty77B69X0uo=",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.67,
+    "bass": 0.76,
+    "other": 0.72
+   },
+   "lyrics_proven": true,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_cover_ascii_412619.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "cover_ascii",
+   "seed": 412619,
+   "window": [
+    40.83,
+    47.85
+   ],
+   "plan": {
+    "window": [
+     40.83,
+     47.85
+    ],
+    "piece": "coaster",
+    "band": false,
+    "trial": true,
+    "title": "Front Seat",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "coaster",
+    "opener": "none",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNptVEty4zYUlPLZG5gLmI/07A0QSmUZgqTsbUhQ0mwNuSxnS8rlylqaqhxA1Fwg9hWS06UfSM2MVKFQqAfxU92vX/dk8t31g4x0TEpao+s0VjqxReqLvHOpmuW2MN4VvilsnWCvmsI/NV1jHpZut1wfNi/vr9v9ar2/b/vn7fufx/dVeyiz7pe6nbt2brtZZhPl3Muie3FOWYrwk9dieiVwTYWgSIoo1FIQyYgXH4WUfMRdPHs1xYFuCQ9PrqYTPKhwL9RXU6KY34kEH7+/foozDTqxNanVcVWmflH4hetA4a4G5v755Z+/toflev+r7zdd/6nvV34/y/zHel1aP7P+I4O3N7o2mouwfJk/5KGOVRF4FZXSjPkbL6BHERYQCoAXgSYQRh9IxUAFBiJi8BoNEdcBvGSO4CUCL0ExcQvk9ILXz6o21hu7bmpvsuqG6/omw6pOIIelw56FXUHhmGxCNhRcx1RpZsHHRFcpL25YoprAq6mVhjRnelHQK0CSgonwwPB/DF4FmqMomugkChpwG3QdbsV6PF5f6KUrk6O967L2hd3PoVHXbz73S78vFHM0tjKqYi4MO4sH8Mpqxs+MiBeujD/PNbAzO+LZgihpwbzS32TQ6MQLMmHahjkMvND4IJDkwZTEn6ZxDsFLUnziNczhSJN5qXiU78xfZFMNkBFDgdcSVeStSz1USRPvTL1wOzirSLOvXnNpVRoU7VPj4bXG7FaP8NrhFfsabXn7tHvbbP9etf2dr2/sqBf7S0RnesFFPEU8YEIorZWiKBomlFCzciDN/uI20aAs8wpEgsXgL+j1P/76kc3FK9Uw2kOZ+zmD75q8uvOcCatHhMNu4TCi61m1Xx2Pm+5giV+60dAODQg25/5glCgKqBJdKxYRAg16mYz41kmvKWcFDdZgVFICAMMIfzD425NrRlF4DsTgr6EWzEV+/cKlXjIoRQquR24UqcoT7DZPEYzt0kGyBweaRbdw7aLolk339Ngt/eEeGdK9/dH/+2ULasy6tN3demuJjyav0tGJY27USkXiLA8hQ+h88NcFL0lDW86GLZhIBFIn60kK2nGkTC544RWlPpBJK6Mxh5Sn1byo5s6WeZUbZHuNbHTGL13bYPzK/dNjyznvePyej1DzcM80kfzH1897C3RkTV5raMrYwGsJXr+r+CI3viWbCLnBvGjM+cFf3Ab2lx6NNx1yIwzhKQ/5C4Ha9D9dhztA",
+   "playing": {
+    "vocals": 0.71,
+    "drums": 0.8,
+    "bass": 0.79,
+    "other": 0.36
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s01_cover_ascii_155895.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s01",
+   "style": "cover_ascii",
+   "seed": 155895,
+   "window": [
+    16.31,
+    23.07
+   ],
+   "plan": {
+    "window": [
+     16.31,
+     23.07
+    ],
+    "piece": "tornado",
+    "band": false,
+    "trial": false,
+    "title": "Tornado",
+    "artist": "",
+    "year": ""
+   },
+   "knobs": {
+    "scene": "tornado",
+    "opener": "typed",
+    "endcard": "off",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "yellow dark",
+   "print": "eNp1lVF2mzAQRaErsHS6gEjE/o+E6b8l2f9Y4C5AkA2U0A20p8vumxEQp3E5HBuMAF3dN+OiuNu+aNqUktLgW2r+VNryVtPu6trjM9TRHmMXYudjaNIYr/Ntmvtp7NN4TuNlmm8pHuMYTvFw7fZt3J/cVxMP7bA/xecX/3xyQlmtKyXyVgq8SEp6nSykrngiEjPBNZyaCtOQGLwrcRPGCCXLXVkIHqa1UKJYLi3HxSeuSul1sxXQlK4Iy3nvrfW197VzIUR89SH1XQqgiG7+/vsnowFwvE1/blNq4mtoh8N1aNp0cEDrmIv2Q9vxCmqxbZgPQdBsJVbSWWP47arEvF/46jp5Wm/c+kQjcYkwcdeuxAoQ1w7DiuKBL1oBPJAYsz42BlPszZEvH72z5CvEcE5zn8I3InrtSdZ4GeArwZc/AWdorgNzZV/ABFf8yAVfdEYWROaqTV5Vxb50FlFmrhcMlsSFa5gd/05cmvF3j33lBFaEk7k0CyMcjuLiq/OuPmauHyDyTWKuaYa+no7TmkPi2jMgcbXDkZT9y4WXmXVWQuGFlclVQDm0Bpm1NPwubJxDoTmfmUsuXOVjX3iaXHJbsXFKZC4uvG711SGWR66vM1GM3m2+cDBchiHc+WrY10YHZfTcuxxuYRPsq2ZfhpaXwqb0VjgCXLoSTyyFfS3H7IvQnh5zcc0azqHhkIPOkC8UmHO2Xnz1Idoan1xft19zZyOU9fnYDef0hnILJzSNRFzXBYr6BgMyFyPtlhxuRSSYCysJNM6hNlxEXH1Cb0XEfWOtu+yLpBPX4xyuafzoq86twyy+0Dqc8cfVF06bBF+v7Cs17o1+JIRu75C99/piLv/ZFy0hl9iSQ9SXXvshqCWvQanfw8a+uIXmHJKT/9dX7rEVc1lu9VsO0Q0RdVtxfXGJ2b0P54mbfOqCi80wX/Lp8IYq82v2GnT7xRfvbfxfDsmX4E5fSfaJP50cG7oGXzmTmYtXI/d/yiE1VboFx38BFWcmKQ==",
+   "playing": {
+    "vocals": 0.72,
+    "drums": 0.93,
+    "bass": 0.9,
+    "other": 0.16
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
