@@ -5204,6 +5204,111 @@
       "lineup_id": null,
       "variants": {},
       "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "dcc090de95a41629b71daed8645e1cee0c862fed856bb930a5b40cfdc5f43372",
+      "timestamp": "2026-12-27T09:33:21.864657Z",
+      "item_id": "f5692240-dc39-474b-b405-352fa13754c8",
+      "hook": "hook_08.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "Full Ride with the drums on their own, then the bass on its own. then the room\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "creative": "full_ride",
+      "captions": {
+        "instagram": "Full Ride with the drums on their own, then the bass on its own. then the room\nFull Ride – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Full Ride — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.55,
+        "anchor_y": 0.54,
+        "rotate_deg": -0.0,
+        "brightness": -0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "b8a115bf0eccb1f976ee66b9b1c73d5215d6e1820a5f356c5a39501de34feb43",
+      "timestamp": "2026-12-27T09:33:21.864657Z",
+      "item_id": "a9559aa4-a820-49ce-99aa-dd3b8b72f690",
+      "hook": "hook_20.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "you never get to hear a song this way: Won't Be the Same Again, one instrument at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic",
+      "title": null,
+      "creative": "wont_be_the_same_again",
+      "captions": {
+        "instagram": "you never get to hear a song this way: Won't Be the Same Again, one instrument at a time\nWon't Be the Same Again – @close__quarters · EDUCATION out now #producer #musicproducer #stems #beatbreakdown #newmusic\n\n🎧 Won't Be the Same Again — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.407,
+        "anchor_y": 0.328,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
+    },
+    {
+      "tuple_hash": "c544e8ea1087abf53ce2403c69e0828cd6aee90b4b63cf389ef1016b1ce3ddce",
+      "timestamp": "2026-12-27T09:33:21.864657Z",
+      "item_id": "27aa018e-8efe-4666-ae3e-ffc62a714a16",
+      "hook": "hook_11.mp4",
+      "bodies": [],
+      "music": null,
+      "music_offset_sec": 0.0,
+      "caption": "the street signs are the real track names in Talk. yes some of them are just called audio\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic",
+      "title": null,
+      "creative": "talk",
+      "captions": {
+        "instagram": "the street signs are the real track names in Talk. yes some of them are just called audio\nTalk – @close__quarters · EDUCATION out now #producer #musicproducer #ableton #daw #newmusic\n\n🎧 Talk — Close Quarters · EDUCATION"
+      },
+      "treatment": {
+        "zoom": 0.0,
+        "anchor_x": 0.521,
+        "anchor_y": 0.652,
+        "rotate_deg": -0.0,
+        "brightness": 0.0,
+        "saturation": 1.0,
+        "hue_deg": 0.0,
+        "grain": 0.0,
+        "speed": 1.0,
+        "mirror": 0.0,
+        "music_tempo": 1.0,
+        "music_tilt_db": 0.0
+      },
+      "buffer_post_id": null,
+      "post_ids": {},
+      "overlay": null,
+      "lineup_id": null,
+      "variants": {},
+      "caption_knobs": {}
     }
   ]
 }
