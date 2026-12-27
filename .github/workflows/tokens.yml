@@ -30,6 +30,7 @@ jobs:
           SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
           META_APP_ID: ${{ secrets.META_APP_ID }}
           META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          FB_TOKEN: ${{ secrets.FB_TOKEN }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_PAGE_TOKENS: ${{ secrets.IG_PAGE_TOKENS }}
           IG_TOKEN_2: ${{ secrets.IG_TOKEN_2 }}

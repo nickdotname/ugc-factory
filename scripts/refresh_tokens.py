@@ -72,6 +72,7 @@ def main() -> int:
     jobs = [(n, refresh_ig) for n in IG_LOGIN]
     if os.environ.get('META_APP_SECRET'):
         jobs.append(('IG_TOKEN', refresh_fb))
+        jobs.append(('FB_TOKEN', refresh_fb))      # Facebook posting (scripts/fb_mirror.py), when it is set
     failed = 0
     for name, fn in jobs:
         old = os.environ.get(name, '').strip()
