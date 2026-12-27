@@ -411,7 +411,8 @@
    "place": [
     "dresser",
     "nursery",
-    "veranda"
+    "veranda",
+    "window"
    ]
   },
   "mirrorshape": {
@@ -10205,6 +10206,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_18.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s03_shadowplay_442284.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s03",
+   "style": "shadowplay",
+   "seed": 442284,
+   "window": [
+    35.51,
+    52.98
+   ],
+   "plan": {
+    "t0": 37.21,
+    "land": 7.1,
+    "truth": "left",
+    "turn_beats": 8,
+    "caption": "the same shadow for both ways",
+    "lift": 10.6,
+    "trial": true
+   },
+   "knobs": {
+    "toy": "birds",
+    "way": "left",
+    "place": "window",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNqdlMtymzAUhp+wj9An6LaLJJ1MVp0OjWl2NbghXRZhE3aNEbazRhLTdXXJC1h6BDw5kjAmLu5NwwiYwxHn06/zmydllDJ2lrNcwWANk41SdQbPktkhGwhhfpmKcCnClJ9H4r5uC2EeRXtfowk2hdj92O4ehckgxNuNMBvRPnIU2hD6GEG0tSHSrglNsCw4+oJ0UspC44SYLCZuwXZdyrsaJ3T7qdYFh8W3IZZNSsJUJCWZpHJtq1W2Qga1VYNBH+KzaXA2jQOUzdKZOXApxyU9iOdiPdei51ryi1Eu3XEVfNdzTXBbbHckiq6E4+JyUVIA2XB0jXRO8I3WixKy8F0NmK1bECcYuMwxl5t/w7V0XNFJLnngkopRtmawzmxR8svlKa72JVf7gktEF71e3Op1W1q9rpFZlBr0ConnGuiF9ZBr7YhCN288l1RjXEFkrxi4UHbM5bYCjqLXyyoGz1av/+ayeqEbp1fBZQ7nkLROL5MT8lXLvV7y9qDXERd3XDz8NuCCPWfVaoRrNsqlXMq+v4DLvkLo3n6j/PWzy1ICs6brSkjMPr9l5dy3KuxP/A77rNWKylVEuxAVOV6+pnNfDa6qLJvjyh942EM3q+Gw/z0xjvQ6d1zB33NB8aNcspJDruk4lxJ0vkg7riepG/z9leNaVe6GD1yMregJLre9f+Caxl1/oWF/7SsccjVjXPWBSw25PrxnZdZzBW86Lla91GuNH3q9Kq/X/F/0kt05POI66Ye+QuZ8ft9fzujhNvDDY5+Pf+mvzg831ud9f6VXEIo7P7yjZkOsz3s/zEs9sz6vk9r3F83xwOcr54eo93nHNfRD3IE9BI4r8FzPTZw/lg==",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.53,
+    "bass": 0.65,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_19.mp4"
   }
  ],
  "odds": {
@@ -10740,7 +10780,7 @@
     "left"
    ],
    "place": [
-    "veranda"
+    "window"
    ]
   },
   "mirrorshape": {
