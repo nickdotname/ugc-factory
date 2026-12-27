@@ -1,70 +1,14 @@
 [
  {
-  "name": "8a",
-  "text": "[curious, tinkering] Now take that loop, where the echo keeps feeding itself, and make it shorter."
+  "name": "10c-2",
+  "text": "[gentle, slow, smiling] There was never anybody inside the wall. ... It was the wall ITSELF, telling you how far away it was... how big the room was... and what it was made of. [tender, unhurried] It just took us... a very long time... to learn... how to listen."
  },
  {
-  "name": "8b",
-  "text": "[idea forming] The echoes run together. And if reverb is just thousands of echoes... maybe you could BUILD a whole room this way."
+  "name": "10d-2",
+  "text": "[warm goodbye, taking his time] So the next time... you walk into a room... clap your hands, once. ... [soft] And hear... what it has to say."
  },
  {
-  "name": "8c",
-  "text": "[brisk] In 1961, Manfred Schroeder tries it on a computer at Bell Labs, and the heart of it is ONE line. [slow, precise] What comes out now is whatever's going in, plus a quieter copy of what came out a moment ago."
- },
- {
-  "name": "8d",
-  "text": "[wincing] The trouble is, it sounds AWFUL. When a copy comes back two hundred times a second, you stop hearing echoes and hear a NOTE, so everything rings like a metal pipe. [patient] And it takes about a THOUSAND echoes every second, before they blend into something smooth."
- },
- {
-  "name": "8e",
-  "text": "[determined] So Schroeder runs FOUR loops at once, each a different length so the echoes don't line up, and then adds two more stages that multiply them. [proud] That's a room made out of six delays, and by 1976 you could buy a digital room in a box... for twenty THOUSAND dollars."
- },
- {
-  "name": "8f",
-  "text": "[wistful] But that room is always made up. There was no knob for a REAL one, like Hagia Sophia, [leaning in] and that's why we need the balloon."
- },
- {
-  "name": "9a",
-  "text": "[breathless] A balloon pop is close to every pitch at once, and it's over almost instantly. [realizing] So everything AFTER that... is the building. It's a list of every echo that came back, when it arrived, and how loud it was."
- },
- {
-  "name": "9b",
-  "text": "[zooming in, fascinated] And if you zoom all the way into a recording of a voice, it's just a row of tiny clicks, forty eight THOUSAND of them every second."
- },
- {
-  "name": "9c",
-  "text": "[calm teacher] So take two clicks, one loud, and one half as loud, in a room that gives back three echoes. The first click gets its own copy of those echoes. The second gets a copy too, but half as loud, and one step later. Add up the columns, [warm] and that's how those clicks would sound in that room."
- },
- {
-  "name": "9d",
-  "text": "[whispers, anticipation] Now do that... for EVERY click in a voice."
- },
- {
-  "name": "9e",
-  "text": "[moved, almost disbelieving] That's a voice in Hagia Sophia... and nobody had to sing there. [bright] It's called convolution, and the concert in California ran forty eight of them at once. [laughing at the size of it] Done the slow way, that's almost two TRILLION multiplications a second."
- },
- {
-  "name": "10a",
-  "text": "[warm wonder] Which means fifteen singers can stand on a stage in California, and sing a note, and a building almost seven thousand miles away... will ANSWER them."
- },
- {
-  "name": "10b",
-  "text": "[hushed, close] So go back to the cave one more time. Your torch is out... you call into the dark... and something answers."
- },
- {
-  "name": "10c",
-  "text": "[gentle, smiling] There was never anybody inside the wall. It was the wall ITSELF, telling you how far away it was, how big the room was, and what it was made of. [tender] It just took us a very long time... to learn how to listen."
- },
- {
-  "name": "10d",
-  "text": "[friendly, like goodbye] So the next time you walk into a room, clap your hands once... and hear what it has to say."
- },
- {
-  "name": "x-hello",
-  "text": "[calling across a valley] Hello! ... [normal, into a microphone] Hello. ... [singing it, long] Hellooo!"
- },
- {
-  "name": "x-space",
-  "text": "[deep, dub reggae] Space! ... [echoing, stretched] Spaaace. ... [sharp] Space!"
+  "name": "x-space-2",
+  "text": "[deep, confident voice] Space. ... [long, sung low] Spaaaace. ... [loud, calling out] SPACE!"
  }
 ]
