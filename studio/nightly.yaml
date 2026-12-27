@@ -604,10 +604,11 @@ targets:
     join: 18
   - campaign: museum_zoom     # studio/artstory_video.py (2026-12-27): one person in one painting, told line by line (the build behind 11.7M, 4.3M and 1.6M on other art pages)
     style: artstory
-    paused: true               # until Dylan has seen the sample. One story so far (studio/artstory/works.json), so a film is booked by hand; per_night 1 once there are seven
+    paused: true               # until Dylan has seen the sample. One story so far (studio/artstory/works.json), so stay paused and book it by hand until there are more
     experiment: true
     trial: true
-    per_night: 0
+    per_night: 1
+    weekly: 1
     join: 34
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
