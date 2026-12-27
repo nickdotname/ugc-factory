@@ -6883,6 +6883,61 @@
    },
    "lyrics_proven": true,
    "clip": "hook_09.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s03_follow_407283.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s03",
+   "style": "follow",
+   "seed": 407283,
+   "window": [
+    55.62,
+    77.61
+   ],
+   "plan": {
+    "caption": "who ate the disco ball",
+    "t0": 56.156,
+    "t1": 77.213,
+    "answer": 2,
+    "moves": [
+     5.264,
+     6.142,
+     7.019,
+     7.896,
+     8.774,
+     9.651,
+     10.09,
+     10.529,
+     10.967,
+     11.406,
+     11.845,
+     12.283,
+     14.038
+    ],
+    "question": [
+     14.038,
+     17.548
+    ]
+   },
+   "knobs": {
+    "thing": "disco",
+    "cast": "toad",
+    "room": "butter",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNq9lE1P20AQhv9gJW5VE2L7WBLbu8d+QOITRU24IlCs3uKFxuddKwnXLCLmTNuY3qvY/AHsSH3Hdlo4VCpVQRpZux7v7Dx+Zya35gXXBZ/nlsytecqilCkyLvPts8nu8WRwPOkf5JZetALY0gguLYkja369rg/ief3dg+midGVvxOFblVQupj99/HHYVYhfWDp7fdR+uZ/QXbJofRnsiHfNoLxaDpyvt37UZ7TOTTlo7/ddrEfYpq3g24tgtTW62xrlplgysXTFXbn9k+UPuQoQ9YgrLzNMBieT3bNLMFLyekFQipK3iescCA6+1DNg2goIMZd4Zvz6BjFdcp3vqaITZUz7cJkUJIOrTL6PL3dE4agx4rdUatLxhALKGc428UaGfITF1JJ+N0gaAmipQVCw1VNw8Zrrl17ExfXGpbO2ql22nnXUzNOVXlddBVfGZS1fW1QgsKSjwq7yuyRW6KjwfRQbMmSEk75SU1PmzWhhjVaGWOw9E9eVe5HZKnNLvUDhqrWrxx1RncKbhNdchatnPcKnraFjW12VjLja78miEcUtujptR+k2xfGhlyEh6MwOUiOghEmv4Knq0CGNiMumYouZvgUXQ0HSqRtbrZ2LuJZSlwJtuLgOvQ1XqVdWXy3jjgDLtFxDr7itYqhGdRgtTDnsyaRx+u91yDUNDa/8aaZc2hgdJws3wJqGRmmXZoDqus9V9xfXU3C55Lrx6v4KmS7aAk035CQQUdetJ32mCvQXU/2qvygORoQgLjRgQ6EgSa+mSMDFZNVfq//KlT+Wi/89l34OLprzUV2HTE37HzDnP/cwinXqlHO+dZTSPIyQPKYBFlSHD7gu7us1Rjd1TpH82AMXfZNsuIY0Q05TVw69imv+m6un8sZZaqqxF4Bracox6rD5CK6fbSCAig==",
+   "playing": {
+    "vocals": 0.67,
+    "drums": 0.7,
+    "bass": 0.77,
+    "other": 0.45
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
