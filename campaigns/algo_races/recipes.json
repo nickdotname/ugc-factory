@@ -6281,6 +6281,83 @@
    },
    "lyrics_proven": true,
    "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_race2_994013.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "race2",
+   "seed": 994013,
+   "window": [
+    127.0,
+    149.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "pi",
+    "beats": "44",
+    "theme": "paper",
+    "font": "poppins",
+    "grid": "grid",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "persistent",
+    "lanes": "fixed",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey bright",
+   "print": "eNq9lIFxgzAMRfffoQs07QQlZIBYeIHowwKVu0GukixCkgskabhyPg6Q9fWfZUMtSy+lFwFTS8j2rAMdcUdN06Rt07SMjnn7vv/82r9tDvZKQkQ7nQkNSUYVKWBVUCXq2EXsPoYAuxN7CUDr6idEVgfx3Jql4citH4dy/CkRMrVSQ+xzqgJTQnY1laWUWprn4u+sns12rVKGUcS4Utph5JLyGJc8wyXBBeMqy1y4wZXnuOCNsOEOIYM+s9sg6Yjy2K/JvHmTOa7sazJxadETF59z2fDQS/3K/BQXqg2doPuQra0nLlaF/qJfcsGFa67+NhetxGX+X+LCHBeWuDBxkcsGF9F2LS71+RhX9oWd4Tq4QuxDJD01GEObjwa+eve5iNbr122uyAouUfFjiUNkr0PU0v+JhbQ0ONRskDfIL7dhGy9CvgNjzVx/NK/6CmhFz2vd58I8F/2dq1/gkn/huu7XL2ay5iM=",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.8,
+    "bass": 0.15,
+    "other": 0.46
+   },
+   "lyrics_proven": false,
+   "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s05_race2_989927.mp4",
+   "song": "suspended",
+   "section": "s05",
+   "style": "race2",
+   "seed": 989927,
+   "window": [
+    93.56,
+    108.81
+   ],
+   "plan": null,
+   "knobs": {
+    "topic": "primes",
+    "beats": "24",
+    "theme": "synth",
+    "font": "montserrat",
+    "grid": "dots",
+    "shake": "0.6",
+    "glow": "0.6",
+    "chip": "tag",
+    "credit": "tag",
+    "duo": "none",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrNlEtugzAQhhV6AT/oHo/dA/jBAbAhBwicoIt2396q216wM4YmJCStCF1U+mVhz3g0n38bpgp2FN+dvtWOmS4Nddsb1wZcsals2rJJpW0KZUIaOh81eMNBuGR8Cj4Z1wgGEpxUWfid2tp5TWqE0iZn0sgV7XJRc8y0Bc+hUWPBSVhw3qE675DPQmw2ZTv2AxdI60sbHypb0BaQlXtAYXQd1/51xhU+PsOJKxm15JpC4Teu4q+41JHLE4hzgppXOGogSbDEpazgILE9BrrtuuyXcdh/5rrwa+QSLugY/MHouDioe/2qYLVfNjz1Qx17aROaIkZ3lJcWM3GKXIrEtB66lrhCPoSJK1znOoyiEFAOyW+5h5A7v58L7Sutl/j63p5ltjULJNOQkCt40gouvMkByMFaN3KDX1O3m7keF1x65ErffvlbXPHML05cRvf7l3ez5R5Sw9e4OD2WxQu9LSqiBP5FXVunmI9al9h/7MsxwfmWuMaaIPGK5hd6syC/XFntV7XctZ6L/RuuL3p4xgc=",
+   "playing": {
+    "vocals": 0.73,
+    "drums": 0.51,
+    "bass": 0.23,
+    "other": 0.64
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -6782,7 +6859,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": 2,
    "race2": null,
