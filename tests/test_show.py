@@ -29,13 +29,13 @@ def shots(day):
 @pytest.mark.parametrize("day", sorted(DAYS))
 def test_an_episode_is_whole(day):
     votes = [x["vote"] for _, x in shots(day) if "vote" in x]
-    assert votes == (["A", "B", "how"] if day < 3 else ["ask", "how"]) and len(EP.VOTE[day]) == len(votes) - 1
+    assert votes == (["A", "B", "how"] if day < 3 or day >= 6 else ["ask", "how"]) and len(EP.VOTE[day]) == len(votes) - 1
     moments = {m["id"]: m["slug"] for m in json.loads(Path(ROOT, "studio/punchlines.json").read_text(encoding="utf-8"))["moments"]}
     songs = [para for para in DAYS[day] if para[0] == "song"]
     assert len(songs) == 1 and all(i in moments for i in songs[0][1])
     words = sum(len(line.split()) for line, _ in shots(day) if line)
-    lo, hi = (180, 235) if day < 6 else (90, 140)      # from day 6 (Dylan, 2026-12-27: "optimize the beginning") an episode is about 37 s
-    assert lo <= words <= hi, "about a minute of telling; from day 6 about 37 s"
+    lo, hi = (180, 235) if day < 6 else (180, 290)      # from day 6 (Dylan, 2026-12-27: "more to actually happen") up to about 80 s, a new picture every 1.5 s
+    assert lo <= words <= hi, "a minute of telling; from day 6 up to about 80 s"
 
 
 @pytest.mark.parametrize("day", sorted(DAYS))
@@ -58,11 +58,12 @@ def test_every_cue_is_a_word_of_its_line(day):
 def test_the_page_can_draw_every_shot(day):
     for _, x in shots(day):
         if "prop" in x:
-            assert "k === '%s'" % x["prop"].split(":")[0] in PAGE, x["prop"]
+            kind = x["prop"].split(":")[0]
+            assert "k === '%s'" % kind in PAGE or "\n  %s(q" % kind in PAGE, x["prop"]
         if "cam" in x:
             assert re.search(r"\b%s: \[\[" % x["cam"], PAGE), x["cam"]
         for who, (act, *_) in (x.get("cast") or {}).items():
-            assert who in ("red", "blue", "gary") and "a === '%s'" % act in PAGE, act
+            assert who in ("red", "blue", "gary") + (("mrs", "groom", "dead") if EP.SHOW.get(day, {}).get("extra") else ()) and "a === '%s'" % act in PAGE, act
 
 
 def test_the_day_opens_on_the_count_it_was_left_at():
@@ -80,14 +81,14 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     import show_video as SV
     SV.DAY = day
     said = [SV.say(line, 312) for line, _ in shots(day) if line]
-    if day < 6:
-        top = " ".join(said[:len(EP.E[day][0])])
-        assert SV.words_of(31 - day) + " days" in " ".join(said[:2])
-        assert SV.words_of(31 - day) + " days" in top
-    else:      # the joke first, in ten to twenty words, then the stakes at once (the days left are on the screen all through)
-        hook, stakes = (" ".join(line for line, _ in para) for para in EP.E[day][:2])
-        assert len(hook.split()) <= 20 and len(stakes.split()) <= 26
-        top = stakes
+    if day >= 6:      # the debt and the corner first, then what a like does; two choices last
+        first, rule = (" ".join(line for line, _ in para) for para in EP.E[day][:2])
+        assert len(first.split()) <= 24 and "landlord" in first and "like and comment" in rule and "dollar" in rule
+        assert "like and comment" in said[-1] and "Tomorrow" in " ".join(said[-4:]) and not re.search(r"[{}]", " ".join(said))
+        return
+    top = " ".join(said[:len(EP.E[day][0])])
+    assert SV.words_of(31 - day) + " days" in " ".join(said[:2])
+    assert SV.words_of(31 - day) + " days" in top
     assert "thousand followers" in top and "landlord" in top and "practice room" in top
     assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
     assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]
