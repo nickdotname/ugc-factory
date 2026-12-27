@@ -1,0 +1,21 @@
+{
+  "about": "Dylan of Close Quarters, filmed on a boat, looks at the camera without talking while the band's song plays. The text on screen is a joke about breaking the record for shares.",
+  "ai_voice": false,
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Full Ride \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "\u270c\ufe0f song: Full Ride by Close Quarters",
+  "channel_id": "17841400966563600",
+  "created_at": "2026-12-27T21:28:53.407699+00:00",
+  "first_comment": null,
+  "id": "igo-1d4498e1-eb62-4e14-afd0-340c7b04fa63",
+  "scheduled_for": "2026-12-28T02:00:00+00:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-tries-2026-12-27/b0a5844b-dad9-4c59-8427-0632eddb1507.mp4",
+  "video_volume": null
+}
