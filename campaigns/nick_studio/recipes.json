@@ -4213,6 +4213,45 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s02_skit_893384.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s02",
+   "style": "skit",
+   "seed": 893384,
+   "window": [
+    50.871,
+    61.49
+   ],
+   "plan": {
+    "t0": 50.871,
+    "t1": 61.49,
+    "hit": 55.954,
+    "moment": "myth-of-sisyphus.1",
+    "line": "I'm not alright, I ain't pushing up this boulder by tonight,",
+    "explicit": true,
+    "trial": true
+   },
+   "knobs": {
+    "moment": "myth-of-sisyphus.1",
+    "script": "myth-of-sisyphus.1#1",
+    "room": "yellow",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp1VF1MU2cY7i6mp3+n8cY5NovxYnN1gV25KBk4MsRJzU5rCwwwgNADFEqWedqSgmab0APVosk8PYdkQpetpcdtWeVHgXlRJ61AHTaincOydRc1YSWRuJQbSrr3Kz/iz5onJ8/X9/3ec57vfb8nLvPFZb4k7kVPxL1JmXcZwRfHB6eUrmDF1WCzPy73J+9EknfmktO349e/j0u+nZRcAMxKnfG1/GfwSHpySvndbLZ3GffOi3cxBzjexsH/SfGZ2VYrcP48SpuQu0bKWN7CwkvjYmbiiBU4f9o5K6bGc3fP7NXCMi6+eEMuiOKCkFjDnxrgTzvuZannldREkXXyADtZlH9DInB/avW0MpB8QSxwinRAlmRE4n/wSE7dqqAmmqhAbnUM70itPJ4GJB+nVjoeHJ2be/jb9YU/U6nURCWRwInYK+dIAzGOE+E8IiE5IfzXgoqION5+ouvrS1TOQVjyXRx/lua7al3ZRAKjTXqOUaj7lSoU6qQ5m3Ve2c7koV09XTRvd7B1ZHhnFU3V7/H2CaPd719Wx15twUK9wsVuLHpqey/RcKUB8wG3b3G2OcqtPV+dw6LdWwZL+w3tL9NVtbRJ10ij8UVdvx+NrOp6nErdqkTJMYH9rZ+Ie6Ark0iIKcWTS/fTukaaVZaB3trDu9Z0tbE/XDa2o4/vga4xr394ragGhaCDNgp0XU3rguXoqfZrhWRYWgW7ui7+qB+ywLn5d/Rg0T7h4nnQtc9evcPXJlzsAy1bfW1Gdeu+L+zAsVDZ1nEbGjzcuYI7V0fxH1loHWg403PoDjZDjnchc27lr9vJ6UhQjmZ1UuKckjpncQjdjOcCBtPPm5HmwMI6IoanfMEQiDS6x8rdY3pmrMkNIb6MQShnxo4HIk0Qco1C9PhVqBCEHD2EXMFN1V7E6nsXVl+dhy7UBjZ6FJNVbXB4LuGIuxTH3PuPuXMJ1EGR2lSv6ziiRjk4QZpIgBta+Wyv1whejZqYLpIQUagLsqrhTPR/fxlqUExYAxvDbzLDMJPSak5fE5ZX9+cSMenngQzOXN3wzq92s6nTn0lwZvKwsxd70jAE24W0SWeDmTR+ggpCWw97u7GH6JMoBcfDHIbsqOCWfCTheV1Pv/B+htrxsQaNFnApYSwkXVkEGjBMR8LPVNdRSK7mM/vMxsr1vThSFM5GfEaqiklUCczoT89nv57ztNYEcihUUAEuwbFkZz1nvIsLfHDfbVyhs/fQ2Y6QeNuInuU7e7BY/ahBcOUNB2R2Xeh+e8zaXlrgsbCeFnOJtcVUXEdaWJrU6LSktlFVoNGaSa3ukLZAU7ChaGnzaa9CrHYcOcbsr3XloAOxluqMJVqyRONCh09YS1C/TJUvMZylTS0b30mEs5BSayXS5dFz1goqrDAm8IMzGSbeQtP1tPvoCXA8r4jmabMwajcWaaIizaie4z7rfu0Xlf8DwdABFm4Z9nfr8B4z2WIGu+ukLIXfqEmyjm4xmYq1xaY6/3aNFonS6DTFBQZV/HmfR3zd5wfWfN4wBMuFn+F+RcDnp/q8y1Lnhs8vv9zn35tqS/s8GPi7+WdE7LrPfzlZwXosaz7/x7M+/2DD5yUnZ7J2392rSfv8GTB55POSj8Dnb5VvCwEX7g4oHf0KijUIolKBu4z2lDMePeuDzLTP/wcqpW+k",
+   "playing": {
+    "vocals": 0.54,
+    "drums": 0.51,
+    "bass": 0.51,
+    "other": 0.52
+   },
+   "lyrics_proven": false,
+   "clip": "hook_03.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4428,10 +4467,12 @@
   },
   "skit": {
    "moment": [
-    "notta-problem.1"
+    "notta-problem.1",
+    "myth-of-sisyphus.1"
    ],
    "script": [
-    "notta-problem.1#1"
+    "notta-problem.1#1",
+    "myth-of-sisyphus.1#1"
    ],
    "room": [
     "mint",
@@ -4546,10 +4587,10 @@
   },
   "skit": {
    "moment": [
-    "notta-problem.1"
+    "myth-of-sisyphus.1"
    ],
    "script": [
-    "notta-problem.1#1"
+    "myth-of-sisyphus.1#1"
    ],
    "room": [
     "mint",
