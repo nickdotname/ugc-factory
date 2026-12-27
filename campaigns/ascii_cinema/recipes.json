@@ -4746,6 +4746,51 @@
    },
    "lyrics_proven": false,
    "clip": "hook_06.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s08_cover_478408.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s08",
+   "style": "cover",
+   "seed": 478408,
+   "window": [
+    123.35,
+    140.89
+   ],
+   "plan": {
+    "window": [
+     123.35,
+     137.47
+    ],
+    "piece": "sorted_scream",
+    "band": false,
+    "trial": false,
+    "title": "The Scream",
+    "artist": "Edvard Munch",
+    "year": "1893",
+    "source": "Wikimedia Commons",
+    "licence": "Public domain (PD-Art: artist died before 1930; Wikimedia Commons)",
+    "page": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg"
+   },
+   "knobs": {
+    "scene": "sorted_scream",
+    "opener": "typed",
+    "endcard": "on",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNqN1E1z2kYYB3CYSe9InanbnKrFnRjnxK54sX0KkgCTG5KAklulhZDeYlbgJicHSc7klikStFc7Be5JG+sD5JIP1Wcl1cV13emODqx2R7M//s8+mczWuKeadWMAj0aNNqEVwztmi/67KesYjdr4wA5b82jom8xsP8DBwdh//H7K6qaJrIL+2+EsqvuqqdllaV44WR9dDK2S0bDbO7Vg/+zqO5pX1dCQ9J2aU3grP8qrNUQw4kMS4iEKOSHLn2xGlMguIXnM10UhI4gI5QXYlhMyuSz8RpIY789mBAG2XC/BRlJE/D08N12aZhglhaoaQoSWBqyh+8fBZDCYDGvjqsEOXHDRAdW/wm5V947A1aFm8WSvFsQuwzS9Ep4VLO6yNaM1Z5XUpZrqqu/Z5Zp3+FZVZANcYJJSk8APjxJh6iIYaLAlcYlg+TY9fP768LELSelU4Eb+rextl6qqmiLXSrFrSLu602SDoQMuxl1sM/QGIw/+drdqeY8vp455bhatB7XgYBY1HNpz/AoeF6zV0cWEmpP+nJaVoPB8Xaa0a4NLL2Gv+hxKguHUlRMFJMasopi4sqKEd4mSuHhecF4iShyVuHiMyRQmANnKCz6S/de8VD5IO3F1oR5phZld7nKrlFXHG/g9CvWdRwxcrUu/S9e0aO3oUJZXDeYch16lCOTw8Ge+9GxOIdaqtSxTp3XGXTIay5hp+B8ufiYchyLxvMClEqhD6S8XQng7FCENhS/l/yYn4y6XIpO2HLs6mtWZNJgcu1jFcZrjdZedn4Y1cFV0r3XhNz3u+voHr3qybtiLUeiVi0HT8g9mfusVuOyqThsGLWF2/2zRd7mLILt025WEIib3C+UxFCJJLh+kIInXZ+bIrTpMSzeeSuk1/I+8tl1jOc3L8Z+8j3re8pTn5e7PFv35ehRuwPWN5R3Pln13NeJ5BXWFaop7/1WSl60RvItil3eXK7lf/PxJ30iaRlxwSSiwdA3J5lIIXyqmdyqTy6Qvb7u+MDsmH5qlYaL63WnXnb5+GnSmi+VrK2wt1i8/fX62ijZru9AOjy4/v/wUvfkYee3Z/izsv7t6EkS/flw023/0KJVx+PAyevM7dFRvqCllEj68uHqxGtfJXCVeQ/UVHAcCIAnq7UYo8CbP+0ZSh0lbubZIvPBiy7aCP3e77hlcZWiyriEiO/VJZzw877naU/98qofH58sXH6Lvw80vK32vHRzNox8/bH5abRi29izWdBc9tjj1VUJUhUAbV0uGppkm9EtDgRowDehIBgRBkKRCNfBK450sdt3s87mkJvk9gin6EsHNIHm4YZL0v/v8n0+7hf0=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.73,
+    "bass": 0.65,
+    "other": 0.58
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
   }
  ],
  "odds": {
@@ -5039,7 +5084,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": null,
    "cinema": null,
