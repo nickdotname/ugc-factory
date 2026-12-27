@@ -59,6 +59,12 @@ def words_of(n):
     return words_of(n // 1000) + ' thousand' + (' ' + words_of(n % 1000) if n % 1000 else '')
 
 
+def still(y, sr, end, word):
+    """The quietest instant between one line's last sound and the middle of the next line's first WORD: a recogniser often hears that word start too early."""
+    lo, hi = end - .02, max(end + .06, (word[1] + word[2]) / 2); ts = np.arange(lo, hi, .01); h = int(.02 * sr)
+    return float(ts[int(np.argmin([np.mean(np.square(y[max(int(t * sr) - h, 0):int(t * sr) + h])) for t in ts]))])
+
+
 def on_words(lines, heard, dur):
     """Each written word's (start, end) in the paragraph's recording, from what a recogniser heard; gaps are filled by length."""
     W = [w for l in lines for w in l.replace('-', ' ').split()]; a = [KEY(w) for w in W]; b = [KEY(h[0]) for h in heard]; T = [None] * len(W)
@@ -177,9 +183,10 @@ def main():
                 if row: sung.append(row)
             t = send + .1; continue
         L = [say(l, n) for l, _ in para]; v = V[' '.join(L)]; y, sr = sf.read(os.path.join(vdir, v['wav'])); y = y if y.ndim == 1 else y.mean(1); T = on_words(L, v['heard'], len(y) / sr)
+        cuts = [0.0] + [still(y, sr, p[-1][2], q[0]) if x.get('hold') else (p[-1][2] + q[0][1]) / 2 for (_l, x), p, q in zip(para, T, T[1:])] + [len(y) / sr]
         for k, ((_l, x), W) in enumerate(zip(para, T)):              # the reading stays whole; it is only opened up where a line asks for a silence
-            a = 0.0 if k == 0 else (T[k - 1][-1][2] + W[0][1]) / 2; b = len(y) / sr if k == len(T) - 1 else (W[-1][2] + T[k + 1][0][1]) / 2; f = os.path.join(tmp, '%d_%d.wav' % (pi, k)); piece = y[int(a * sr):int(b * sr)].copy(); q = int(.006 * sr); piece[:q] *= np.linspace(0, 1, q); piece[-q:] *= np.linspace(1, 0, q); sf.write(f, piece, sr)
-            d = len(piece) / sr; end = t + d + x.get('hold', 0) + (.16 if k == len(T) - 1 else 0); at = [(w, round(t + p - a, 3), round(t + r - a, 3)) for w, p, r in W]; wavs.append((f, t, d)); lines.append(dict(who='nar', t0=round(t, 3), t1=round(t + d, 3), env=[], phrases=phrase_rows(at, end)))
+            a, b = cuts[k], cuts[k + 1]; f = os.path.join(tmp, '%d_%d.wav' % (pi, k)); piece = y[int(a * sr):int(b * sr)].copy(); q = int(.006 * sr); piece[:q] *= np.linspace(0, 1, q); piece[-q:] *= np.linspace(1, 0, q); sf.write(f, piece, sr)
+            d = len(piece) / sr; end = t + d + x.get('hold', 0) + (.16 if k == len(T) - 1 else 0); at = [(w, round(t + max(p - a, 0), 3), round(t + r - a, 3)) for w, p, r in W]; wavs.append((f, t, d)); lines.append(dict(who='nar', t0=round(t, 3), t1=round(t + d, 3), env=[], phrases=phrase_rows(at, end)))
             when = lambda c: at[0][1] if c == 0 else t + c if not isinstance(c, str) else ([q[1] for q in at if KEY(q[0]) == KEY(say(c.split('#')[0], n).split()[0])][int((c + '#1').split('#')[1]) - 1:] or [t])[0]      # 'twelve#2': the second time it is said
             s = shot(x, t, end, n); s['cues'] = [round(when(c), 3) for c in x.get('cues', [])]
             if 'dm' in x: s['dm'] = [dict(by=by, text=txt, t0=round(when(c) - .06, 3), dots=txt == '...') for by, txt, c in x['dm']]

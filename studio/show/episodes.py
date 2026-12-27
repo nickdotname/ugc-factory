@@ -242,7 +242,7 @@ The top comment is what happens.
 WAS[6] = 312
 VOTE[6] = ('Who should play the dog next?',)
 E[6] = [
-    [("Gary has lost one game of pickleball in his life.", dict(cam='court', prop='court:', cast=dict(gary=P('freeze', 0, .4)))),
+    [("Gary has lost one game of pickleball in his life.", dict(cam='court', prop='court:', cast=dict(gary=P('freeze', 0, .4)), hold=.3)),
      ("To a dog.", dict(cam='prop', prop='dog:alert', set='sky', stamp=('A DOG', 'yellow', 'dog'), hold=.35))],
     [("Day six. Gary, the landlord, wants this band's practice room for a pickleball court.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 6', 'red', 'six'))),
      ("Only a thousand followers can stop him.", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), stamp=('25 DAYS', 'yellow', 'only'), count='followers'))],
