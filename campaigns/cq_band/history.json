@@ -6070,8 +6070,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-b9dbd8af-eb8d-454a-a8b9-96f61c2a3939",
+      "post_ids": {
+        "close_quarters_ig": "igo-b9dbd8af-eb8d-454a-a8b9-96f61c2a3939"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},

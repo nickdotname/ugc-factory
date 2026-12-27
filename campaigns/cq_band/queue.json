@@ -40,9 +40,9 @@
         {
           "account": "close_quarters_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "igo-b9dbd8af-eb8d-454a-a8b9-96f61c2a3939",
           "last_error": null,
           "scheduled_for": "2026-12-28T12:50:00-05:00"
         }
@@ -51,7 +51,7 @@
         "instagram": "you never get to hear a song this way: Talk, one instrument at a time\nTalk – Close Quarters · EDUCATION out now #newmusic #indiemusic #psychedelichiphop #musicproduction #stems\n\n🎧 Talk — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
