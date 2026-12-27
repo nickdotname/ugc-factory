@@ -25,7 +25,7 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow', 'boat', 'broom'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow', 'boat', 'broom', 'gown', 'mk', 'tilt', 'car', 'win', 'cof', 'cofz', 'open', 'splat', 'dogs', 'cash', 'lit', 'bq', 'eyes', 'foc'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
@@ -169,12 +169,12 @@ def main():
     if '--script' in sys.argv: json.dump([[say(l, n) for l, _ in para] for para in ep if para[0] != 'song'], open(out, 'w'), indent=1); print(out); return
     V = {' '.join(v['lines']): v for v in json.load(open(os.path.join(vdir, 'read.json')))}          # by its words, so a line can be cut into two shots after it is read
     M = {m['id']: m for m in json.load(open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8'))['moments']}; tmp = tempfile.mkdtemp(prefix='show-')
-    t, shots, lines, stamps, wavs, hit, sung, send, song0, votes, count = .0, [], [], [], [], None, [], 0, 0, {}, [[-1, was(n)]]
+    t, shots, lines, stamps, wavs, hit, sung, send, song0, votes, count = .0, [], [], [], [], None, [], 0, 0, {}, [[-1, was(n)]]; debt, sfx = [], []
     for pi, para in enumerate(ep):
         if para[0] == 'song':
             ms = [M[i] for i in para[1]]; hit = t; song0 = ms[0]['hit'] - t; until = para[3] if len(para) > 3 else None; send = (until or ms[-1]['t_end'] + 1.3) - song0; x = para[2]          # until: the song runs on to this second of it, the words after the moment on screen too
             X = x if isinstance(x, list) else [(0, x)]          # one shot, or several, each from so many seconds after the first word
-            for (a, y), b in zip(X, [q[0] for q in X[1:]] + [None]): shots.append(shot(y, t + a, send if b is None else t + b, n))
+            for (a, y), b in zip(X, [q[0] for q in X[1:]] + [None]): shots.append(shot(y, t + a, send if b is None else t + b, n)); sfx += [(fx[0], round(t + a + fx[1], 3), *fx[2:]) for fx in y.get('sfx', [])]
             for m in ms + ([None] if until else []):
                 row = []
                 for w, a in sung_words(song_dir, m) if m else [(w, a) for _, l in SC.load_lines(song_dir) for w, a in l if ms[-1]['t_end'] <= a < until - .1]:
@@ -190,6 +190,9 @@ def main():
             when = lambda c: at[0][1] if c == 0 else t + c if not isinstance(c, str) else ([q[1] for q in at if KEY(q[0]) == KEY(say(c.split('#')[0], n).split()[0])][int((c + '#1').split('#')[1]) - 1:] or [t])[0]      # 'twelve#2': the second time it is said
             s = shot(x, t, end, n); s['cues'] = [round(when(c), 3) for c in x.get('cues', [])]
             if 'dm' in x: s['dm'] = [dict(by=by, text=txt, t0=round(when(c) - .06, 3), dots=txt == '...') for by, txt, c in x['dm']]
+            if 'bub' in x: s['bub'] = [dict(text=fill(tx, n), t0=round(when(c), 3), x=bx, y=by, **({'tail': r[0]} if r else {})) for tx, c, bx, by, *r in x['bub']]
+            if 'debt' in x: debt.append([round(when(x['debt'][1]), 3), x['debt'][0]])
+            for fx in x.get('sfx', []): sfx.append((fx[0], round(when(fx[1]) if isinstance(fx[1], str) else t + fx[1], 3), *fx[2:]))
             shots.append(s)
             if 'stamp' in x: stamps.append(dict(text=fill(x['stamp'][0], n), color=x['stamp'][1], t0=0.0 if x['stamp'][2] == 0 else round(when(x['stamp'][2]) - .04, 3), t1=round(end, 3)))
             if 'count' in x: count.append([round(when(x['count']), 3), n])
@@ -200,9 +203,12 @@ def main():
     import segno
     qr = [''.join('1' if c else '0' for c in r) for r in segno.make('https://closequarters.vip', error='m', micro=False).matrix]
     sp = dict(beats=beats, shots=shots, sung=sung, sungEnd=send, hit=hit or 0, dur=dur, title=song['title'], seed=7, qr=qr, credit='\u266a %s / close quarters' % song['title'].lower(),
-              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, vote=EP.VOTE.get(day), voteT=[votes.get('ask', votes.get('A')), votes.get('B', 1e9), votes['how']] if 'how' in votes else None, **getattr(EP, 'SHOW', {}).get(day, {})), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
+              show=dict(day=day, left=EP.DAYS + 1 - day, n=n, goal=EP.GOAL, lines=lines, stamps=stamps, count=count, debt=debt, vote=EP.VOTE.get(day), voteT=[votes.get('ask', votes.get('A')), votes.get('B', 1e9), votes['how']] if 'how' in votes else None, **getattr(EP, 'SHOW', {}).get(day, {})), scale=float(os.environ.get('CQ_TAKE_SCALE', '.75')))
+    rough = os.environ.get('CQ_ROUGH') or EP.SHOW.get(day, {}).get('rough')      # a rough cut: fewer pixels, to judge the timing
+    if rough: sp['rough'] = float(rough)
     vid = os.path.join(tmp, 'v.mp4'); sj = os.path.join(tmp, 'v.json'); sp['out'] = vid; json.dump(sp, open(sj, 'w'), ensure_ascii=False)
     print('show: day %d, %.1f s, the band at %.1f-%.1f' % (day, dur, hit or 0, send), flush=True)
+    if '--sfx' in sys.argv: json.dump(sfx, open(arg('--sfx'), 'w'))
     if '--frames' in sys.argv:
         a = arg('--frames'); times = [.02] + [(s['t0'] * .35 + s['t1'] * .65) for s in shots] if a == 'auto' else [float(q) for q in a.split(',')]
         rr = subprocess.run([sys.executable, BUILD, sj, '--snap', ','.join('%.3f' % q for q in times)], env=PT.chrome_env(), capture_output=True, text=True); print(rr.stdout[-400:], rr.stderr[-1500:]); snaps = sj[:-5] + '.snaps'
@@ -220,6 +226,8 @@ def main():
     talk = [(0.0, hit - .12), (send, dur)] if hit else [(0.0, dur)]
     r = subprocess.run(VO.mix_cmd(clip, wavs, mix, -15.0, stems, start, mute=talk, duck=talk), capture_output=True, text=True)
     if r.returncode: sys.exit('mix failed: ' + r.stderr[-600:])
+    if sfx:          # the little sounds, under the voice
+        import sfx as SX; mix = SX.lay(mix, SX.track(sfx, dur, os.path.join(tmp, 'fx.wav')), os.path.join(tmp, 'mfx.wav'), -10.0)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled,apad', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     why = faults(out, round(dur * 30))          # -shortest cuts to the shorter one: the sound is padded (apad), or a few ms missing at its end cost day 5 its last frame
     if why: os.remove(out); sys.exit('the finished episode is not whole: ' + why)
