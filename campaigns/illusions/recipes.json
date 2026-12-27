@@ -10084,6 +10084,48 @@
    },
    "lyrics_proven": false,
    "clip": "hook_14.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s03_spinodd_715110.mp4",
+   "song": "suspended",
+   "section": "s03",
+   "style": "spinodd",
+   "seed": 715110,
+   "window": [
+    50.1,
+    73.09
+   ],
+   "plan": {
+    "t0": 50.817,
+    "t1": 56.983,
+    "turns": 2,
+    "toys": 128,
+    "line": "Over 110 ducks.\nOne turns the wrong way.",
+    "answer": [
+     335,
+     608
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "duck",
+    "water": "peach",
+    "field": "swirl",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed bright",
+   "print": "eNqtVMlxGzEQjJAZEIjA2BAYwuqj5fEQX7tTpqr8MzYHKgMACZBABPp5Dhwry0XRkqpQrFkcM9090/TGemODwgVez8nM3oA3k1fTtT/4p2f/69kfD5eH/XXz87rZ0er3fj3QUlPq5qAocGpwCl+Bw1TaetoECrrJ0+dWcuZXBo/4k9/SkierHDv1/pSCWDbT2wt8f8vx6LgElTNTQEYdIEJntrjOBmHAtT/5I/GKx9OlR0Z7ZCTUqFBnE7HAohAFs+Q3hCHpOUNSdlH6TUAiYLmMbXwR2KRqFkquEYX1uCRIGVbTeV1Yy02NeKYocuVfbBYHnTSr9Ss+Ca/DpTDita9VUA0pnRoFW07x6LfnC4gkCKQfj6w5b5qhgkcAruFEdgMPQNsp81CVAUlybnegXibK1C/L/ZqJr4JMrQPhFYXXw+6V+pWp4dyyGtwUPXO/IEjXDNUKGkLB09CuB6dnZ6rIIMIGmU8S3HIqbGJtq2Wcj0WrosaKf0k0CviCLdRwB/wtf53+x19T9VfKdlj6a1j4C+cWj+Buf9nb/kq5dJ7nrKRBBbK/0gf+2sXN3/7yC3/Fz/hLhm1osD/yV20lDltoqW75y32/v+w//RX13f5afcFfqvnLV38pqLxoDvvda9/+D8lf1C+79BenGqPU0vM7f43sr+WMNSSu+kuLQUpbeT7v8RdmZtj5+R90LUV7",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.66,
+    "bass": 0.3,
+    "other": 0.48
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
