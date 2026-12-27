@@ -9256,6 +9256,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s02_rink_210392.mp4",
+   "song": "evil-close-quarters",
+   "section": "s02",
+   "style": "rink",
+   "seed": 210392,
+   "window": [
+    33.78,
+    56.16
+   ],
+   "plan": {
+    "t0": 33.78,
+    "land": 14.97,
+    "drive_px": 8613,
+    "px_s": 556,
+    "trial": true
+   },
+   "knobs": {
+    "ice": "mint",
+    "tracks": "hearts",
+    "line": "2",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "teal mid",
+   "print": "eNrF1D1u2zAUB/BDxEeQD2A4FzDc9CtzM7RdnfgEdgFn6dIUaObGaZG9ttS1QGJqDRrzkdmy6FGaA4vyARK4fU+UbBnw0AJNKhACSdEUf/o/uNZo1xrNLb63txrNWj50jYbeTm+vs++1uN8dQCiRWvd9c+ctKAkqAjWVT/f6ACAEgpT+jyNaJiQ3mI4Pev1gAgJ4OPncOxgAX1IKIelRsYz2uex7Lyf5kPaX9Drv2dA/H385GdZbfLDa9r7XfuW12uXB8snVmd1Ms5xZ9v/UpdFQW3NFWHWJy4qLvsCHlSukR4eydGG31xsNCldIrhcj/hUg7cmu56fs+nbqXN6Tja7mv3F94rAU2nfkes0if3xiwJJLiMKl1lyGXXLp+thd5UWufljmpW8oLxlGGILRs82u+sO5jo3ivHLXGwZSP55xXsrlBcihDNC5VESuo+9V1yE6lwJ26UhOJsAWcu2iuhoKMHHpCs4vvj5OXsdGV1yaPy8md4Zc1BFXo4szm+eFLghambswd2F4wy5VcYVgFRWAyXIX6BltniUzdC5RcdW2Ow/pslVXklp3DM5LW4NGGecyMVUaGFpArnA68gOKzBYuSZWHMZHJhRnV3spFG5pFcodlHa7lVX8kl0nuM53yMdilshhRm8y5EmvpHyC5z11gwYcAMueKb4d+gFmau8yCLfbXRlfwn1zzqkuzK166UkOc0pWFP+m+cK55auDMzktXYhdJVriu11yjqqve7vyt6zcnmRz4",
+   "playing": {
+    "vocals": 0.78,
+    "drums": 0.64,
+    "bass": 0.75,
+    "other": 0.62
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "odds": {
