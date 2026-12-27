@@ -10167,6 +10167,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_15.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s07_finespin_268866.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s07",
+   "style": "finespin",
+   "seed": 268866,
+   "window": [
+    105.89,
+    123.35
+   ],
+   "plan": {
+    "t0": 105.89,
+    "land": 12.1,
+    "points": 58466,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "tophat",
+    "tint": "ice",
+    "line": "try to make it\nturn the other way",
+    "way": "1",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "grey dark",
+   "print": "eNrFVE1PwzAMXdoirkt34AoOP2DU4Q6rc2cfyXmTxvYDOPAX+rNxRWsHJu2AmBblEOtFsZ/fiyeTcwscwiPBfX+2NWDT7+9wUpJf4HjRpn0Mb2N0c6BNlEfCOihUOFrWAqVjZ6djcNulDxLIISn03+scrwJ9q2WETUxbOwRVDPGQQYGEl7FhBQLh8zHtrHQjvR/cXFJ7nF+DF+vVeu38PsbtGFQpZHp5Sv5FeSl91o4pjzTDmh+kQVljXYNubq7ES3xofvrwF6+Y6QVBBCqAr9HSil35Jg4dMMzrOnqd+nCnPqTch/n/MjWtnED2rkuicknps1NoRu6SvHgNRIzteT2NxZfoGsiKJzVbxZ0P+olan/8v/2rlHPfRTDO7LrKv1+BF54by6nOBnFkvtorcpDVp8RXlUqIPWeetysrvIwkXO+sflObUAPBgL8SLc/Ea+lZwJtCwPJ2HJpuHSSlvYj43wg7kzJCMR/TRt+pY7OfG3yv/AtL1ZH4=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.59,
+    "bass": 0.68,
+    "other": 0.88
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "odds": {
