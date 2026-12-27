@@ -6056,6 +6056,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "myth_of_sisyphus",
+   "file": "myth-of-sisyphus_s05_bauhaus_714364.mp4",
+   "song": "myth-of-sisyphus",
+   "section": "s05",
+   "style": "bauhaus",
+   "seed": 714364,
+   "window": [
+    137.81,
+    148.34
+   ],
+   "plan": {
+    "look": "cylinders",
+    "palette": "bauhaus",
+    "chars": 115,
+    "lines": 4,
+    "beats": [
+     0.951,
+     24.884
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "cylinders",
+    "palette": "bauhaus",
+    "credit": "end",
+    "songcard": "on",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNqllE2T20QQhm34Aztjb86oR3LgFk2PtMAp1vTYKU6spNEGbvGHNhzZze6dhC3upAI/AX4m7yi7VSRVwAGX7YNdmu53nn56PHjXh/FIfRhiqTjLZ59SS0otrfcsHYllIk1EGT4l/lDqZM6OTat5Q5aozxSzqAV7Jny/u6L4vLk1LD9cUBHZOJFQ5iIdk2sWL5Q/o1JTXzjZXHZFH+PgRfZP51SUXs2pcurR2HOQYdwVEsdeofhnCsXViaIvBq7Hu8d7CZd31yxrRYY92naOcjnaLSq+dcR11zkZf8wlxj6QCM2U1muaLanJlHjjvZMGgYwt08nIhlhzpXeZNmWB/tqCcCBKI5Vasl8rebY5tHT7zRUz/7wnCVEhWc82lzZTpqypVLsVofkuhDiMfRHHo1On3DyZ+UfnOL+pGZEXKbHsnaD0FG2ONtRpvLsceHvzJy7q+ZCZFI2dJ9ztmaU8LK4dnfFrovFoI44/ONxPV6p2aWdzg/bUMjOJl0kYMg1SEy99z6siIW2kwm9tptklXtIkXvkV9d+5zppb4CyizRm8kD12RKsMcE2YnjKVXFy2ExEjohMvU57MPSVe3Qqpxq4PceQU6olKoTLQ2YLX243Is5vqmh145Y7Bi51aypvHe8o3r64ZGftcxhvGKTE2EtazT6gzZrYwB6WkRTIna5xr9D0v/Z7XDbLU3lvym/Y9L+9cilZq8dUbS4euNii2t+AFUnhZ424VbtV3pe6e7dA8BwYvcmHcB6VNezLDjaN5Xe/B61DhuodjLpypVDvxInU6yHPP29HvJfYXafjXKRRmgL+6oiL8Vgdbxz/AC37hauAXRqJUPvllMDDwq5v8Srzgl/3Ir8Y02m9S1p7uefmJ190OvM6TVy+TXwS/QvIrdpaKZnGu/HZ6qhDw6k772McO8j2dZ0XJJ/d+yXu/cOdj98ArlabPk1/vVr2Ei3u/ck680MASfm1oFd+y4bN9i2dfJL9ihAsZeOm1OVnQCzWH6R/6ZR54KfjF8KshX1OWu+QXJ14gKNvwbkfx+596w4eOfIiaE69y4a5gQVnoc+2/zNKwbSa/EO0Y1NIgml2t7YNfBkM4xJ1xNPHSD7zuXg58dvt70cWLIU3I5BeY8leTX1c11/Jr4sVHrI59jlHs18quzmfa2LTZiMALq8OmOHh/4JfQEZjENZbaUtvKowRe+F6+Jrlwbwwfm62ugs1xSvJLBPuQfsEoVhXQNVTJZuxqkSEmv76dU07YGljI89UYI1aNsMVmA4hkEAYm+UXJr1dblu2t2zGnfWj85BdK7L9+jQk5HB1X7gO/NpNfOfzi/+UXxgx++X/wa/0fflHd/d0v+5FfL//Vr03gya+/AFYCaQg=",
+   "playing": {
+    "vocals": 0.57,
+    "drums": 0.79,
+    "bass": 0.15,
+    "other": 0.48
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
@@ -6308,7 +6350,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": 2,
    "bauhaus": null,
