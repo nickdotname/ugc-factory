@@ -2663,6 +2663,118 @@
    },
    "lyrics_proven": false,
    "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "full_ride",
+   "file": "full-ride_s02_accel_341787.mp4",
+   "song": "full-ride",
+   "section": "s02",
+   "style": "accel",
+   "seed": 341787,
+   "window": [
+    28.72,
+    51.91
+   ],
+   "plan": {
+    "route": "coast",
+    "lands": [
+     "sea",
+     "blossom",
+     "city",
+     "meadow",
+     "clouds",
+     "mesa",
+     "shroom",
+     "pines",
+     "blossom"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 27.897,
+    "t1": 43.235
+   },
+   "knobs": {
+    "route": "coast",
+    "hook": "0",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange mid",
+   "print": "eNp9lftPU2cYx/8GFsGo+wUV2cbUWMSgTBKuAqILUC5y0XAtWC4RSi9IazYoUAo0m0ChPZRkA0qvJlPa056Cyxz0nNKDcVHglPY0WWKEcyk/bFMzW7bTgnP7ZW8+efN8n/c55z3v8+R9Djalw0wqxKjCTDoCGIRNjBHGo7GRIzpCPWlTT5IakByBwwzrVlV6RlIj4I5knpRDTT4dqYDfKYq2W62UBiRGQLLVQojHSInV1a0kJVpCnL6SMGq/PyTQgJi4/2FC4YvPpXO5dR7mDRzWi9TC5ZSa2fwJZ1X6H2dr3qaOYtw6q1iJcMdBLt9ZUb9wtSgo7kEqlWB3n6UsU3trMyiBQ2YEEys98rp3t1ZCCiw07QmZQRKQwtdn37VthqY3gwoP6vWhW6gjgpGxI7gj0seMLcgOQagXdfv2B+rDcSqAenEf8RgPBVASVxNrDmptMujH0YCDQA007t0ZQUm3YRWFAv4ATaowowDRuOnd3QDu3ZRMEBol+SCwR7spZh8T6F3y0bgvgNNh/IG93cBegI7MgX1n2H7PQcC+HaBDu3jowGaCw9H7knm2OutkeubJjKykouKkusrcbzlJvIbsOk6p0Db0NTd3RsiZkAm1SrNqOa6DE8dr5IyLGl1mbW1j6fOKEqmoUakW6Puze7uFoLCs3yZS/TScVnLhh4QGUKXq7J7oY59iVST25BXPlou0cl7iV9FROZxHlcV9wCQi4rQnH3+Ukvhzfv2OmFc3cKIg5/wol20VFS2cSC4abxJMCJWiht7k9OPt8cXSG/zx0tgkdgYrnpEMUYUxUWkfRRUePpDV0cerD0WdO8R4YtsPx96JiZwO3cJR5qSRw+IUjtIBH720usdkm4IgyECvodTTcB6YxDKEAxiDyRUZLi8jKTxcu1LnEuIGaP8A6TYiWNfAIgCvuV5eF1hV9TOfchAU2Frss5Sz1k+3v0o1IHCZ527R+pnC9WYZ5h7iGSc28ovnjP1Yt3pO320z2m32QbBbhzjkiIu7tQh43EbQ2OVxNcMoRPvx8Mf4A+OAgVrzHlSQUm+tuel/Cjq9838AtlXAFrG3w7MGO/Ar/h22+R+p2P5gKDYi8wGhto3QPYZ9uR5qW494XoWdB0v7rFAtzPXUuiSWYNsyedNJTSHeYYTSMBJjLhSlQSgFRkpgyuyhPwCH/e9J6z2SNvoe6ZGC2aMHzBzp0V6ud97u05ZXLxwtmE+oXwb4WOu4NaHacqzOMqTHTR6ruHY2pQh6eu/NXy5Hac5yTsajlNCev+tp4i/HBOyaG3Gax8Rb7m+nWYLxkphvbvDWKwf0AzahrOFOU/RYHt/W9OuZjJU8Qdx35cUzl+omTt6/1mFlV2R9fzFDW6YUCmyieratntWbbJPx55uVys4Udkceqzv2ycfnnsRfSX+YkDh6qp53qKD0QlFvAuvhxc4yDi/7PL8hm1kSgoBq+W7ejkkGA43WIREMXHimyHszJVyRNzoB2Ya8ccGY93q4cWXKQCzG/dj6ye+P5TtL8m3T5DJX6HJ4txaNr6YGUDel6kSGoVUHXgJ2BfwkUjVGir2G50kDamgVgnQCuQwezBQNrjog6NnVmJdTyrEmodoxP2mMftaaS8iKO7MaugZcs12n5gb7e7IgWK83QHwOS8m+UtIn1IGyfhFfWS6bsAP2VXW/Tlb7Gc9H+4mlXR9pcFkypKfn7Y7MjRbexrWa2fh065c0NqXymPSEWe9hur1JRWjspNlOmBipx8w6EtDZ1ZORAJDUICTT/BmYAI2WkCDUlKsLt1Pm+e2bbMps80JuzzRC3rNgrWBQAQcl1uCIdbuKRTK/gD5A9wBD8jvH8nnrXyzMV0jpyRrLpdqXqbWb+R3wdXC7tZDp86/PdvxZVei8DBLNWtvtfvAuf+GaNDRi3WqxeU0uuGXeepPp5M5guLdjoQceZi8i4gkpNkNSkUuxGYx4iFuWvwGwWWAb",
+   "playing": {
+    "vocals": 0.85,
+    "drums": 0.67,
+    "bass": 0.66,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s02_accel_326264.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "accel",
+   "seed": 326264,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "route": "grand",
+    "lands": [
+     "meadow",
+     "sea",
+     "pines",
+     "mesa",
+     "shroom",
+     "clouds",
+     "city",
+     "blossom",
+     "sea"
+    ],
+    "cuts": [
+     2.095,
+     3.923,
+     6.439,
+     8.074,
+     10.0,
+     12.095,
+     13.923,
+     16.439,
+     18.074
+    ],
+    "t0": 121.536,
+    "t1": 136.971
+   },
+   "knobs": {
+    "route": "grand",
+    "hook": "1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "offers": {
@@ -2857,7 +2969,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "years": null,
    "feel": 4,
