@@ -100,7 +100,7 @@ targets:
   # ("...agree?", "pick one"), which the quota's never-posted-first rule would post next. One look per slot, 3 a day.
   - campaign: lowpoly_stories     # @what.if.town (2026-12-20 Dylan on the first one-take sample: "that sample should be for what if
     style: onetake                # town"): Red and Blue performing the song through 5-6 worlds in one camera move, in the page's own blox look
-    per_night: 1
+    per_night: 0                  # 2026-12-27 Muse builder: 4 of 4 at 61-221 (page median 412; blox's last three 1,511-1,941): its slot to blox. Was 1
     trial_share: 0.5
   - campaign: cq_band       # close__quarters: retro desktop lyric videos
     style: band
@@ -226,7 +226,7 @@ targets:
     trial: true
   - campaign: cq_producer
     style: sides
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: 1 of 5 past 170 (84-435); its slot to the breakdown. Was 1
     join: 20
     trial: true
   - campaign: petri_dish
@@ -312,9 +312,9 @@ targets:
     trial: true
   - campaign: cq_producer   # dylancantor23, 2026-12-16 (review of the trial reels): the breakdown here too. The page's producer
     style: breakdown          # clips that start on the drums do 63 views against 20 for the voice first, so drums lead.
-    per_night: 1
+    per_night: 2              # 2026-12-27 Muse builder: 1 -> 2, sides' slot. Off the garage set 1,211 / 1,359 / 1,559; in the garage 130 / 184 / 459, so garage rests
     join: 20
-    retire: {look: [sprouts]}
+    retire: {look: [sprouts, garage]}
     experiment: true          # 2026-12-16: the breakdown's new takes and rooms, as on cq_band; the mix keeps today's video until switched:
     mix: {order: {drums-bass-vocals: 1}}   # 2026-12-16: the new takes and rooms live (Dylan saw the room and build samples: "These are good")
   # 2026-12-16: new formats from Dylan's references and the breakout search; he saw every sample ("All looks good").
@@ -403,7 +403,7 @@ targets:
   - campaign: earth_data     # studio/track_video.py: one day of the ISS ground track, a lap a beat
     style: track
     experiment: true
-    per_night: 3   # 2026-12-24 experiments: winning 8.53x (1,724 vs 202, n=9, 2 new; 9 of 9 past 800): +1, posts_per_day 10 -> 11. 2 from 2026-12-22: one slot to under. Was 4   : 2026-12-21 experiments: winning 8.78x (1,764 vs 201, n=5; all six posts 12-18..12-20 1,644-3,414): +1, posts_per_day 8 -> 9. 3 from 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
+    per_night: 5   # 2026-12-27 Muse builder: 3 -> 5, the slots of under and fits (20 of its 21 read posts past 1,500; under/fits/people/drain 6 of 6 at 141-185). 2026-12-24 experiments: winning 8.53x (1,724 vs 202, n=9, 2 new; 9 of 9 past 800): +1, posts_per_day 10 -> 11. 2 from 2026-12-22: one slot to under. Was 4   : 2026-12-21 experiments: winning 8.78x (1,764 vs 201, n=5; all six posts 12-18..12-20 1,644-3,414): +1, posts_per_day 8 -> 9. 3 from 2026-12-20 Muse builder: track 1,907 median (paper, n=3) and 1,661 (night) against flights 154 (n=48): flights' slot comes here. 2 from 2026-12-19 Dylan: every page posts its best. track 1,728 median (n=3) and duel 1,361 (n=2) against 209 for the globe scenes (n=66): two each. Was 1.
     join: 20
   - campaign: circle_atlas     # studio/morph_video.py: the same 60 Fourier circles morphing country to country
     style: morph
@@ -447,7 +447,7 @@ targets:
     style: under             # Paused until Dylan has seen the samples; then one of track's four slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (151, 141: no post reached the bigger test); its slot back to track. Was 1
     join: 22
   - campaign: earth_data     # studio/drops_video.py (2026-12-22): three raindrops land 200 m apart on one summit; each is followed to where it ends
     style: drops             # Paused until Dylan has seen the samples; then drain's slot or one of track's (style_quota in config.yaml), 9 a day stays.
@@ -477,19 +477,19 @@ targets:
     style: people            # Paused until Dylan has seen the samples; then one of duel's slots.
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (164, n=1, beside under/fits/drain at 141-185); its slot back to duel. Was 1
     join: 22
   - campaign: earth_data     # studio/drain_video.py (2026-12-22): the oceans drained in 3D
     style: drain
     # live 2026-12-22: one of `duel`'s four slots (Dylan asked for the song's name as the title, then "we can merge these all")
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (159, n=1); its slot back to duel. Was 1
     join: 30
   - campaign: earth_data     # studio/fits_video.py: what fits inside Africa / Australia / Brazil / the lower 48, at true size, one camera, no cut.
     # Paused until Dylan has seen the sample; when live, the globe scene's slot; stays 9.
     style: fits
     experiment: true
-    per_night: 1
+    per_night: 0   # 2026-12-27 Muse builder: rests (155, 185); its slot to track. Was 1
     join: 30
   - campaign: pixel_tests     # studio/missed_video.py (2026-12-24, after a reel Dylan sent): a shell game on the beat, and what you did not see
     style: missed              # meanwhile. Paused until Dylan has seen the sample; when live it takes a tests8 slot (config.yaml's
@@ -644,7 +644,7 @@ targets:
   - campaign: earth_data     # studio/duel_video.py: "does your state have more X or Y?", a US map filling in on the beats
     style: duel
     experiment: true
-    per_night: 3   # 2026-12-23 experiments: winning 6.57x (1,328 median vs 202, n=9; 7 of 9 passed 800): back to 3, posts_per_day 9 -> 10. 2 from 2026-12-22: one slot to people. Was 3   : 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
+    per_night: 5   # 2026-12-27 Muse builder: 3 -> 5, the slots of people and drain. 2026-12-23 experiments: winning 6.57x (1,328 median vs 202, n=9; 7 of 9 passed 800): back to 3, posts_per_day 9 -> 10. 2 from 2026-12-22: one slot to people. Was 3   : 2026-12-21 review: 1,320 median (n=7), two of earth's slots; 33 subjects now (scripts/fetch_duel_data.py), a subject held 3 nights. 2 from 2026-12-19 Dylan: every page posts its best. see track. Was 1.
     join: 22
   - campaign: retro_arcade     # studio/brick_video.py: a pixel brick breaker, one brick a beat
     style: brick
@@ -1444,7 +1444,7 @@ targets:
     # day one (SUBJECT story: none twice in a row while others are fresh); more are added to STORIES as they are written.
     trial_share: 0.5
     trial: {reader: [eleven]}  # 2026-12-22 Dylan: the ElevenLabs runner-up voice goes out as trial reels first (studio/cast.py)
-    per_night: 2              # ~25 min of software GL each at 0.75 scale; the old low-poly look keeps one slot until the story bank is deeper
+    per_night: 3              # 2026-12-27 Muse builder: 2 -> 3, onetake's slot (its last three 1,511-1,941). ~25 min of software GL each at 0.75 scale
     join: 44                  # the renderer sets its own length (25-45 s) from where its window starts
     retire: {voice: ['off']}  # no narrator, no video
   - campaign: lowpoly_stories     # @what.if.town, 2026-12-23 (Dylan, the fourth time: "still sub par compared to what actually goes viral"):
