@@ -1,14 +1,22 @@
 [
  {
-  "name": "10c-2",
-  "text": "[gentle, slow, smiling] There was never anybody inside the wall. ... It was the wall ITSELF, telling you how far away it was... how big the room was... and what it was made of. [tender, unhurried] It just took us... a very long time... to learn... how to listen."
+  "name": "v2-1a",
+  "text": "[whispers, sleepy, close] You're in bed... it's dark... and you're JUST about to fall asleep. Your eyes are closed, so there's nothing to look at. [whispers, intrigued] And then... for a second... something shows up ANYWAY."
  },
  {
-  "name": "10d-2",
-  "text": "[warm goodbye, taking his time] So the next time... you walk into a room... clap your hands, once. ... [soft] And hear... what it has to say."
+  "name": "v2-1b",
+  "text": "[hushed, mesmerized] Maybe it's just some colors... or a grid... or a TUNNEL, that seems to pull you in. [snapping awake] Then you open your eyes, and it's gone."
  },
  {
-  "name": "x-space-2",
-  "text": "[deep, confident voice] Space. ... [long, sung low] Spaaaace. ... [loud, calling out] SPACE!"
+  "name": "v2-1c",
+  "text": "[bright, curious] A lot of people see patterns like that, and the same FOUR keep coming back: tunnels... spirals... honeycombs... and cobwebs. [storytelling] They show up for people falling asleep, for people losing their sight, [amused] and for a scientist in the nineteen twenties, with a pretty STRANGE experiment."
+ },
+ {
+  "name": "v2-1d",
+  "text": "[puzzled, slow] Most of those people never compared notes. So why are they ALL... seeing the same thing?"
+ },
+ {
+  "name": "v2-1e",
+  "text": "[playful, quick] To find out, we'll need a ZEBRA, a map hidden in the back of your HEAD, [laughing] and a computer that saw DOGS... in everything."
  }
 ]
