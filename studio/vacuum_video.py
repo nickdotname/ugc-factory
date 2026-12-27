@@ -257,13 +257,16 @@ LOOK = {   # floor, mess, how dark the dirty floor is, the dust on it
 WOOD, RUG = (150, 118, 92), (92, 84, 118)
 
 
+RUGS = [(196, 52, 58), (36, 74, 150), (30, 110, 92), (110, 58, 150)]
+
+
 class Video(Base):
     STYLE, SECS, AFTER = 'vacuum', (14.6, 17.7), 3
     HOOK, WHICH, LEFT = 'same room. same speed.', 'which vacuum finishes first?', 'spot'
     BG = (16, 18, 26); LOOKS = ''
 
     def plan(self, r):
-        S0 = self.STYLE; self.room = K.pick('room', sorted(C.PLACES[S0]), r); self.pal = PALS[K.pick('palette', sorted(PALS), r)]
+        S0 = self.STYLE; self.under = K.pick('floor', ['plain', 'name'], r, weights=[1, 0]); self.room = K.pick('room', sorted(C.PLACES[S0]), r); self.pal = PALS[K.pick('palette', sorted(PALS), r)]
         R = C.races(S0, self.room); win = K.pick('winner', sorted({x[0] for x in R}), r); R = [x for x in R if x[0] == win]
         line = K.pick('lineup', sorted({C.key(x) for x in R}), r); race = r.choice([x for x in R if C.key(x) == line and x[6] == min(y[6] for y in R if C.key(y) == line)])     # of its docks, the one with the fewest spots missed
         ok, self.floor, self.solid = free_map(self.room, S0); dock = dock_at(ok, race[3]); order = race[:2] + race[2]; r.shuffle(order); self.plans = order; need = race[4] + 4
@@ -287,7 +290,33 @@ class Video(Base):
         """The floor clean and dirty, drawn once; every machine gets the same one."""
         if self.room in LOOK: f, kind, k, dust, a = LOOK[self.room]; c = f(rh, rw, self.seed)
         else: c = boards(rh, rw, WOOD, self.seed); rug(c, RUG); kind, k, dust, a = 'crumbs', .5, (122, 116, 106), .4
-        self.cleaned = np.clip(c * 1.12 + 10, 0, 255).astype(np.uint8); d = np.ascontiguousarray(dusty(c, k, dust, a)).astype(np.float32); mess(kind, d, rng); self.dirty = np.clip(d, 0, 255).astype(np.uint8)
+        plain = c; c = self.printed(c); self.cleaned = np.clip(c * 1.12 + 10, 0, 255).astype(np.uint8); c = plain; d = np.ascontiguousarray(dusty(c, k, dust, a)).astype(np.float32); mess(kind, d, rng); self.dirty = np.clip(d, 0, 255).astype(np.uint8)
+
+    def printed(self, c):
+        """Knob `floor`: `name` puts a carpet with the band's name on it under the mess, in the biggest place with no furniture; it is read as the
+        floor gets clean, and the dirt hides all of it until then."""
+        if self.under != 'name': return c
+        free = self.solid == 0; h = np.zeros(GW, int); best = (0, 0, 0, 0, 0)
+        for y in range(GH):                                                       # the largest free rectangle, weighed for a wide one
+            h = np.where(free[y], h + 1, 0)
+            for x in range(GW):
+                m = 10 ** 6
+                for x1 in range(x, GW):
+                    m = min(m, h[x1])
+                    if m < 8: break
+                    w = x1 - x + 1; q = min(w, m * 2.4) * min(m, w * .8)
+                    if q > best[0]: best = (q, x, y - m + 1, w, m)
+        _, x, y, w, m = best; x0, y0, x1, y1 = [int(v * CELL) for v in (x + .8, y + .8, x + w - .8, y + m - .8)]; ink, ground = (255, 236, 196), RUGS[self.seed % len(RUGS)]; im = Image.fromarray(np.clip(c, 0, 255).astype(np.uint8)); d = ImageDraw.Draw(im)
+        d.rectangle((x0, y0, x1, y1), fill=ground); d.rectangle((x0 + 7, y0 + 7, x1 - 7, y1 - 7), outline=ink, width=4); bw, bh = x1 - x0 - 34, y1 - y0 - 30; rows_ = ['CLOSE', 'QUARTERS']; sz = 400
+        while sz > 20:
+            f = font(HEAD, sz); B = [f.getbbox(t) for t in rows_]; hs = [b[3] - b[1] for b in B]
+            if max(b[2] - b[0] for b in B) <= bw and sum(hs) + .22 * sz <= bh: break
+            sz -= 4
+        f1 = f; big = 400                                                         # the short word as wide as the long one, when there is height for it
+        while big > sz and (font(HEAD, big).getbbox('CLOSE')[2] > font(HEAD, sz).getbbox('QUARTERS')[2] or (font(HEAD, big).getbbox('CLOSE')[3] - font(HEAD, big).getbbox('CLOSE')[1]) + hs[1] + .22 * sz > bh): big -= 4
+        f0 = font(HEAD, big); b0 = f0.getbbox('CLOSE'); h0 = b0[3] - b0[1]; tot = h0 + hs[1] + .22 * sz; top = (y0 + y1) / 2 - tot / 2; cx = (x0 + x1) / 2
+        d.text((cx, top + h0 / 2), 'CLOSE', font=f0, fill=ink, anchor='mm'); d.text((cx, top + h0 + .22 * sz + hs[1] / 2), 'QUARTERS', font=f1, fill=ink, anchor='mm')
+        o = np.asarray(im).astype(np.float32); wv = 1 + .05 * noise(o.shape[0], o.shape[1], .8, 5)[..., None]; k = np.zeros(o.shape[:2] + (1,), np.float32); k[y0:y1, x0:x1] = 1; self.rugbox = (x0, y0, x1, y1); return o * (1 + (wv - 1) * k)
 
     def rect(self, x0, y0, x1, y1, c): cv2.rectangle(self.furn, (int(x0), int(y0)), (int(x1) - 1, int(y1) - 1), tuple(map(float, c)) + (1.0,), -1)
     def blob(self, x, y, rx, ry, c, a=0): cv2.ellipse(self.furn, (int(x), int(y)), (int(rx), int(ry)), a, 0, 360, tuple(map(float, c)) + (1.0,), -1, cv2.LINE_AA)
@@ -386,6 +415,7 @@ class Video(Base):
         im = Image.fromarray(o); d = ImageDraw.Draw(im)
         for j, x, y, pc, col, won in words:
             nm = self.label(j); near = end and j == self.second; c = tuple(col) if won or near or not end else mix(col, (120, 120, 130), .5); d.text((x, y + 28), nm, font=fit(nm, HEAD, 35, 330), fill=c, anchor='lm'); d.text((x + w2, y + 27), pc, font=font(HEAD, 46), fill=(255, 255, 255) if won or near or not end else (170, 172, 182), anchor='rm')
+            if won and self.under == 'name': y = y + 62 + (8 if (self.rugbox[1] + self.rugbox[3]) / 2 > rh / 2 else th - 106) - 236
             if won: d.rounded_rectangle((x + w2 / 2 - 118, y + 236, x + w2 / 2 + 118, y + 334), 22, fill=tuple(col)); d.text((x + w2 / 2, y + 284), '1st', font=font(HEAD, 74), fill=(14, 16, 22), anchor='mm')
             if near: self.rings(d, x, y + 62, f, th, w2, i - self.land)
         self.extra(im, d, i); return self.type(np.asarray(im), [(self.headline(end), HEAD, 52, (255, 255, 255), W / 2, 298)], credit=(170, 174, 188), cy=self.FOOT)
