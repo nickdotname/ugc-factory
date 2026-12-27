@@ -22723,6 +22723,65 @@
     ]
    ],
    "clip": "hook_51.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s02_breakdown_166871.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "breakdown",
+   "seed": 166871,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "caption": "Talk, one part first.",
+    "window": [
+     46.6,
+     64.3
+    ],
+    "parts": [
+     "BASS"
+    ],
+    "hits": "project",
+    "mode": "solo",
+    "sections": [
+     [
+      "BASS",
+      0.0,
+      9.83
+     ],
+     [
+      "FULL MIX",
+      9.83,
+      17.67
+     ]
+    ],
+    "lift_db": {
+     "G0": 7.6
+    }
+   },
+   "knobs": {
+    "ask": "nod",
+    "accent": "ember",
+    "look": "car",
+    "order": "bass-drums-vocals",
+    "mode": "solo",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrFlIGNgzAMReNOEJsFgn0DlMIALeFW6Ah3K3T82gmltMqhIrVcFBlbJMEv38a52dgxs0wRfg3DcYrA+aeJWJNa9aEmZNYQAwCSOtyYBW9W4pk0DOSwokbEfNuVFoCugQDj+aO1TNrYtT27t4xXufSdDstZHzlDZMlcZm9cabLEnxw6FDool97AbVeNWORCkr7VG7BvbcmVnKSXOZoYZLF0eoRg6kDArBcdOtpraHphQ6qdgSzr9d9c+MBFj1xjHVb9eTUXSOKSz9Th95wL/+4vXO6v4SKndf2lRc5tZ4d4d4f9OJczqNf7K3MV+wvL/VXg8ttwFftrN9UhzepQ4m91XFeHJS7YkguW+mv8b1Tx8h6uNZJdAQEJS2o=",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_09.mp4"
   }
  ],
  "since": "2026-11-22T06:56:33.728767+00:00",
