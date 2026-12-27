@@ -1647,3 +1647,12 @@ Why: `stare` colour · sunset is the page's best post (9,595 views, 13.6 s watch
   With the same grey picture and the same 11 s, this inducer beats stare's plain opposite by 19 to 46% in the model on draft stills of our four places (untested on people).
 - The carousel repeats every quarter turn, so 72 pictures make any length; lagoon and reef are filmed at 15 a second and filled in by flow.
   On the runner: carousel 10 minutes, lagoon 17 (whole job).
+
+## frog (@retro.vibes.arcade, 2026-12-27, a sample until Dylan has seen it): THE FROG GAME
+`studio/frog_video.py EPISODE OUT.mp4 [--beats 0,39.9,41 --sheet x.png]`, story and outlines in `studio/frog/episodes.py`. A numbered story in `jump`'s world: he wants the fly, the fly sits down on a piece of the game, he eats that instead, and the next level has to do without it. Level 1, 23 s, Myth of Sisyphus from 22.6 s: eight jumps, each 10x higher, the fly one tongue away every time; out of bounds in the song's quiet bar; the fly lands on the JUMP button; he eats it on the drop (beat 40); it goes off inside him.
+- `jump.html` has two marks, `CAST` and `EPISODE`; `build_jump.py` fills them (`frog.js`, `frog<N>.js`) only when the spec names an episode, so `jump` itself draws as before. An episode is `EP = {state, shot, cam, after, hud}`, written in beats.
+- The JUMP button is a thing in the world held in front of the lens (`onScreen`), so a tongue can reach it and he can swallow it.
+- Trap: in Pixelify Sans a small "fl" reads as an A ("the fly" = "the Ay"): FLY.
+
+## lights (@nostalgia.hub.vhs, 2026-12-27, a sample until Dylan has seen it): be home before the streetlights come on
+`studio/lights_video.py OUT.mp4 [--beats ... --sheet x.png]`, page `studio/animkit/skills/lights/lights.js` on the console kit. 21 s, Fixation from 16.1 s. A boy on a bike at dusk; the lamps come on behind him, one a beat, and catch up (ramp, slipped chain, a dog that joins in); his mother on the porch; the last lamp is his own and comes on where the song drops (beat 32). The clock is real: 8:29:4x to 8:30. `ON(i)` is when each lamp comes on, `VQ` how fast he goes.
