@@ -33,11 +33,11 @@ smash:
   - [physics simulation, glass breaking simulation, satisfying, countdown]
   - [breaking glass, oddly satisfying, music visualizer, simulation]
 squeeze:
-  - [physics simulation, balls multiplying, satisfying, squeeze simulation]
-  - [oddly satisfying, balls in a circle, simulation, exponential growth]
+  - [physics simulation, doubling, satisfying, squeeze simulation]
+  - [oddly satisfying, will it burst, simulation, exponential growth]
 ring:
   - [physics simulation, doubling, satisfying, exponential growth]
-  - [oddly satisfying, balls in a circle, simulation, music visualizer]
+  - [oddly satisfying, will it burst, simulation, music visualizer]
 burst:
   - [physics simulation, glass breaking simulation, satisfying, countdown]
   - [oddly satisfying, contact physics, doubling, 3d simulation]
