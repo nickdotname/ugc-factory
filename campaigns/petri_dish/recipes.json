@@ -9128,6 +9128,96 @@
    },
    "lyrics_proven": true,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "suspended",
+   "file": "suspended_s02_sandart_926582.mp4",
+   "song": "suspended",
+   "section": "s02",
+   "style": "sandart",
+   "seed": 926582,
+   "window": [
+    28.88,
+    50.75
+   ],
+   "plan": {
+    "palette": "desert",
+    "pitch": 80.0,
+    "drag": 79,
+    "strokes": 4,
+    "beats_a_stroke": 8,
+    "first_stroke": -1.663,
+    "done": 12.183,
+    "line": "",
+    "s_per_frame": 0.773,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "desert",
+    "line": "none",
+    "opener": "punch",
+    "credit": "none",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrN1MFu2yAYAGBPapXrrG0vsijReoa0NTv6dxM7x4FjNzsGrHW9GvoCQN8g9hNUztMNTKf2sGnTpGa1/gPiB+v//GOi6K+fU1B1oxj244kwSapdXJRufvi6P9w+HG73hx1W121XhOCqFpqAJlQnoBNxf2MHH7K/kXccunXrw60EHL/HMJu6oBjHb6PoBItKCEDREZ5/d0FwsStg54jOEZ2hbIG7nD8G4GhS+jVnYNwLo9FVK0Hxi6PexPG7abkpyy/TOI5dGXIJcpnKpXf1W33YmmGrB+pc3BZ8X3Cbc+lcSWgW6Etx990OWztcGxfu+7wy18fgsolsP9F778o04UMNdq0txbKm3dqOM1TWSpPWDVzK5EKFVMKHCkSG/cDtKrR1521SdoXUZ7th8+hSVXkMlz+HmfomFIPxHJa2MK4X/Ua4+Zbw3ruMAdzUabc2vuYVlbl3hZRMRLZAbE5hjtgCweKXLv4aXZ//4FJVug+7VtT1q012XQWGGOnujQ+YnUM6Q+znvaEq9p9dJ5jOQVwhdkEZmooqtWQ8oisQuWoT3ldgiZaXovEp0ya0cy4IrtSQVo7/ly38ru6pX0dzgaqeuUKFyyY6xaF4Q7Trl3d5MvPF581vXPDSrh/oWmOJ",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.7,
+    "bass": 0.38,
+    "other": 0.39
+   },
+   "lyrics_proven": true,
+   "clip": "hook_13.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s03_sandart_2884.mp4",
+   "song": "subway-maintenance",
+   "section": "s03",
+   "style": "sandart",
+   "seed": 2884,
+   "window": [
+    65.62,
+    85.59
+   ],
+   "plan": {
+    "palette": "pastel",
+    "pitch": 64.0,
+    "drag": 70,
+    "strokes": 4,
+    "beats_a_stroke": 4,
+    "first_stroke": -1.29,
+    "done": 10.71,
+    "line": "coloured sand, combed on the beat",
+    "s_per_frame": 0.846,
+    "trial": true
+   },
+   "knobs": {
+    "scene": "rake",
+    "palette": "pastel",
+    "line": "top",
+    "opener": "none",
+    "credit": "persistent",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed dark",
+   "print": "eNrNlF+O1DAMxgeJ1T4DN2CPwA1QhxM0wwna4QDTtbu8DrLd5REpdvYAk5YLzHI6nMyAeEFCQvvHsionkdzvl6/uavX3ePHqd5TlReBp5i+h1JdgltL9Ygf0/Xyr91/1eEt517B8l6PnHR4mEEvzkuYfd/40o8909Jw4T0xD2MYRdCTF6D0vwvYaPD8Nben/siER2jerh4j/52ITnSebk6dqtwndxzCUbLt2LTnJYcKD4LemNFSb1FKEM9fItHt4Lq9fXzUf+ub927K8BL/syMwuw3l10uQunLiW4lHVDMKzefiOcxndFKfyDeUR3K/ClSfMwpVLrN7AH1yweyS/CBn365NfaMBsRL1r6Lu+2/SbPnSt65llYdNFhXFkB8yS3Gd1rnHmhUx9R3BYJ50ymsyglYsTSJQM2zOXv2D/FFypSqXil3CRKoa6L3qcS9Ri5ZJYxRsyqx/hQuXI+wwBCSMwMsBQ5itsg9/P0DbPmIvOXOhcEgsTEHMIfejbTbfpgkdTj6z4vi9+gYGQROh/celjcHn95l2dr6vTfKEAERNdl/nipCjif7bKhalwkWMVv+TkF538qh9bRMThH7ieZr5Iy3w9U66f6dGjsQ==",
+   "playing": {
+    "vocals": 0.83,
+    "drums": 0.75,
+    "bass": 0.32,
+    "other": 0.51
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "odds": {
