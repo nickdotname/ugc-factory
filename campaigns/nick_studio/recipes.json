@@ -4126,6 +4126,93 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s02_sides_465112.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "sides",
+   "seed": 465112,
+   "window": [
+    55.45,
+    61.35
+   ],
+   "plan": {
+    "caption": "Talk: pick a side.",
+    "window": [
+     62.34,
+     87.91
+    ],
+    "sections": [
+     [
+      "both",
+      0,
+      59
+     ],
+     [
+      "left",
+      59,
+      177
+     ],
+     [
+      "right",
+      177,
+      295
+     ],
+     [
+      "swap2",
+      295,
+      413
+     ],
+     [
+      "swap1",
+      413,
+      472
+     ],
+     [
+      "count",
+      472,
+      531
+     ],
+     [
+      "all",
+      531,
+      766
+     ]
+    ],
+    "sides": [
+     "drums",
+     "bass"
+    ],
+    "egg": "right",
+    "hits": "project",
+    "lift_db": {
+     "drums": -0.6,
+     "bass": 6.7
+    },
+    "trial": true
+   },
+   "knobs": {
+    "skin": "rooftop",
+    "palette": "amber",
+    "egg": "right",
+    "script": "go",
+    "game": "parts",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNq9lE2u0zAQx19vUFsc4GWcA9DYQSxpPU62SLWTSmyQUqdIbED9YotaeOIAFXAD4JSM4/RD8MQC6LNGUZzYHv/m438zHNycjHEAcZoygfj8+IsLyASMBJ+kME7NrlbLmdnN8n1p9rWtLTaFWhb0Ra3M3KCmZVjier598e2jVVg50+QL574eNOpcVxVW1hlrUUlr0BoAYAnv7XbAEpBayRHQ+83wn+1XLnXJxTuu6DpyYYNKK4U1XRKnuaRB0zlaJbMRA6Ekavd04yWEgxPuUG9sliWMCckeIW3WGeGwMOJzyE7eQWTJ8H9A/ZmLxWAKmKR8nBKO1IgN5YuypiADKQ2uCrOfyYxiT9HOpZ2Z94xRIlLVftq2h7o7gUms/d22fcMGBALKret286r3mPAQvcfdO6Tsobh4IvhIwP1cOS7PXEALLrj8u9bti8gFWNjtwr+MXCnOK9cuOi+sWwC8qz2QeQS8PhfVjKBk8dEF167Mey7V9VfZc1HYdanedlxCaGewUT2XVNI5fBa5ROgjNL1H1vdX5OK3D1aHvUWuNvaX7rieLGJ/9VxJuLIcd1y0hXPo97IB5UUIaqXBqa0Y+/0ydCZci+sePaQiDHq4L/FCD33t7DTqYWm884VFnVIfmbv1l9ffPzu0lXOrgprsx0FbnWNFted85TwGMUTjII6jHtJNoh5ePV9HPTxzrWbUTb3OG9LDQjWBK+ghSjkRpPPmg12Xfm2CzjtfE/3GSk0672hKekimcBq4YhmcuXgobDnmf83yE7074Rg=",
+   "playing": {
+    "vocals": 0.91,
+    "drums": 0.84,
+    "bass": 0.79,
+    "other": 0.37
+   },
+   "lyrics_proven": false,
+   "clip": "hook_06.mp4"
   }
  ],
  "since": "2026-11-22T20:42:47.589548+00:00",
@@ -4437,10 +4524,9 @@
     "sprouts"
    ],
    "palette": [
-    "candy",
-    "ember",
-    "royal",
-    "siren"
+    "amber",
+    "lime",
+    "neon"
    ],
    "egg": [
     "right",
@@ -4474,7 +4560,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": null,
    "skit": null,
