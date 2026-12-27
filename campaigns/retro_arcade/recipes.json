@@ -4356,6 +4356,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s10_jump_120510.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "jump",
+   "seed": 120510,
+   "window": [
+    226.24,
+    243.87
+   ],
+   "plan": {
+    "t0": 226.3684,
+    "t1": 249.18640000000002,
+    "route": [
+     "jump"
+    ],
+    "stunts": [],
+    "what": "penguin, garden, giant: every jump is 10x higher",
+    "trial": true
+   },
+   "knobs": {
+    "hero": "penguin",
+    "light": "day",
+    "start": "garden",
+    "beyond": "giant",
+    "line": "every jump is\n10x higher",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNqFkctvE1cUxkn5Dwh40RWlBCdBlSgJGCdUosSP2KGt8vD4EVhA4hnPOFRCdmzP2FkUv23YGHv8ZFFijx+TLAJ2bGMbKSQucROSVZESBFlQqUJAsugmIVT0zsQloaqo9NPV9517zrlzzrjTmdjq2u2ttcr2xoMt2p2uTL5d2yEcDrvc4XA6Q9fKdLlr7mx/rmegeqGLlBiqZxnbxm+b6+x3oAN2iXp0QCx0OUK4M+wKLYRDTdctJk8B64cgc3Ex6eLORzKG+EKsdt95PqQIl9JJ7GJtMVpQtyZohFLycoQiSaDzmNCvgAIx+3jUEFedGsdEtqrkkZRfxCC/SWJzSVPagfGYK4912p/GUk9JvwTkSFeLKl1IElC231KdzmJiq4LrD3XoPkzxEdtrS2DM7Y3K2zL9a7nyauPBu42ldyCyVhev1h+8Xl/a4Q8K1wTdTheOp3CENOFOJ2IMh0LuEAjRpYVSJAFF6FIpk4FNTpfReCwdAhtzU2qZtozcUgixEgyrBcrws1U6ks6sb7rb5aZSygnDiPFmOdslfPb6sWwYEg5Dz18/FiJuxCps7xcKtYuLvyFA7CAYgNplsg8W6Buby7tssWwux1h7e2s59nIiWivHXi7H2Hkn3i5NsKKy55xkN/ABMPXS9hoSZTfDLmHiBbHEitjqs8mVRQ+9zqxlczpqmvYicbMmXynOR4lCVJMzi7NY97RZHse744Q0G1HaquJ4pUBF5AmvMkeLrWnxND2YwyTxkiob6Yl7B38p9iQWBnO0Io5Lqs8rb97/9ebxRD5zIcGZGfkE3JxZnjMfm/onclfLmRr5dEm9cG/aLPb/VVkCvMIFhTNaYHl+nDd+gzeHZfssnIdaXs5LBJMxm4dJqEa8GmZ2Qmc5M2NBC9NeRY6A4t5rlu5qFHyuR5Ezq4r7Dn/WcGI/OPcd3s9w4iMOCCDBMHTgXN02fN3YcOLfOf/J3rTGy431br2nGq9oj15uOnLuYMNJ7WmwpZxb48MO/azk3CNECeLVD3Oin1SHprRiPy6/OV47pcj2DoJlHrurjRRCnCkVs+Ep7S4ze+3IXhvEjbsQxuQeCmZnCnelPK6U2Vn4mHkLwMieDI9uOPMmKG/RAJH1dmddvDYFjxGeZp+neej6WB/efMfd7AM4pdwnUka4uD5Pi98kvwWEt8Xn6dZhZ3wm7p0g97qBMyQVV8OiPnHTbE/r7P2OK5ozVm/HbPxgr7TlxbwSlN+JtFxDOF98dTbz/jtgZ4v8P5+Yfbd/vJdu/vb7S3a6dWUsuDJGrlwNMmLnBHZsRwRrRKjocQWv1iM1s6O972jyErky4sgP6udhNYwOr4xYqQ69A4L0gi/PH3cYPh8l1QKBJoJY27tO9yalo05DNExp1KLzVOtwUGk0hWBSpac6dRTfQKoMpBImO4byHTaKP0oODuT4VwLHdYVOa5Lf//s3J+eYK31Squ+/0Paw6Ui+U8fAHzp55ID++BDQ02yEaumjOm31W9aiogAm86NQQCkKoHKKEVAAlflxOEDAARxhfiMqB1cJcAVQyAI4sGJqxzIlMj8Bk6gMWBKUKEVMJi4GQaYP29bhdpBMZyHzkAhSozBZfxG2a2ASh+2o3F5vCNlRJGCS29jmo3OigAayayAShdkrNgerZ+5SjzA5CQxiPuBvtfJSjw==",
+   "playing": {
+    "vocals": 0.49,
+    "drums": 0.64,
+    "bass": 0.56,
+    "other": 0.89
+   },
+   "lyrics_proven": true,
+   "clip": "hook_11.mp4"
   }
  ],
  "offers": {
