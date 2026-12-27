@@ -11496,6 +11496,55 @@
    },
    "lyrics_proven": false,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s01-s04_mind_371450.mp4",
+   "song": "evil-close-quarters",
+   "section": "s01-s04",
+   "style": "mind",
+   "seed": 371450,
+   "window": [
+    11.6,
+    100.13
+   ],
+   "plan": {
+    "t0": 11.6,
+    "t1": 81.714,
+    "topic": "bonnet",
+    "kind": "mind",
+    "sources": [
+     "BONNET 1760",
+     "BURKE 2002 \u00b7 J NEUROL NEUROSURG PSYCH",
+     "FFYTCHE 1998 \u00b7 NAT NEUROSCI",
+     "MENON 2003 \u00b7 SURV OPHTHALMOL",
+     "NHS \u00b7 CHARLES BONNET SYNDROME",
+     "SACKS 2009 \u00b7 TED TALK",
+     "TEUNISSE 1996 \u00b7 LANCET"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "kind": "mind",
+    "topic": "bonnet",
+    "pace": "snap",
+    "voice": "on",
+    "look": "stick",
+    "reader": "eleven",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNqllE1PE0Ecxmm7H2B3usXrzr6AR/el4pHuS0Fu3e6uJXCRdosQvfQV680XKClHedH0RIylBk8GAzTx4IFg7dWT4icwfgZndlkKJBBTkifNf3ZmZ/bX55k/CcOkGCHFMAk94dpXmJJoqBKMSkCVJ6UILtIx/CQRIdFUOiZmY9AkGImAWkzM3cJDlWZUutpuvjluVrdjaCU0Jqzl6fz6JHqRhGgrGq9BO4ihIRgZovChQ0hkqC8K2CXHKTt22XEK/IWp/9Y5lqu5NB49gR6XaBLQ4xJRjYc0KREM5hpGXHjxRK3aWqzsNPLrGYSguRNa+Z71ckwv0NdxUYCCAELgczklwyjPy2acYkKDc0EPJPDLO/SMi8afKmMuZISEQLyvYq70C/0PdHqpUT9u2M+9d7VYujJtvfL9ilzmgn2/SIRAhQIuxy4aTjHOjd+EK3yeCyP49p355XNpglWetIoCTpcmuK2Z3N6U/SKOuKzlmfLRrNv9kt8mGP2e9X7WPXr89gfyi9CKt7XXU/a7+1qBIDlByo5KxVEpK2AuTmDNGGvyfb9E/ItzmHP0nGOXDPbOgFycqnBqnDPjXhHUWEr72U63sdNd28+7znwlX31UrS9V69Wlk589tEzJ1uQHxsaTk95Xhcusdj4ZnU7n959eu9H+3jw8bB58+Pi3120dru13dg+6W/WTX73203K7tnJQ21ypbXX2LMuwXcd2bdt18z6XL1QbOcfI4Wl5/IY57PcN5uy6XfJL9e4UTmYE+jlEbcSkgxwO+30DJhdQl3A3F/MbC2goWSOqO5kujWlzdJDDqHfExRx6XGTQNxCXko5zKTAYVNA3AsHItX2D9hsF4mLOcZEBV8K/X8mF+ufF1W+7q3sZlFi9kqm0Ftz1jF649n5d8CuKmobuRXFgv0KwvyGuxeipIOB0R3nIAUVOKwrFxY1iklV59a6silEZTc3xfIFnVU5PRIHE6868bvJAVigFJATOtbkEDygJ1SAlKCkBJFgAeZAaYdNJNsUDyHiHip4YnD2KxTrt81kDXS5p0MuF9A9sRRKy",
+   "playing": {
+    "vocals": 0.69,
+    "drums": 0.74,
+    "bass": 0.69,
+    "other": 0.63
+   },
+   "lyrics_proven": true,
+   "clip": "hook_17.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
