@@ -34,7 +34,8 @@ def test_an_episode_is_whole(day):
     songs = [para for para in DAYS[day] if para[0] == "song"]
     assert len(songs) == 1 and all(i in moments for i in songs[0][1])
     words = sum(len(line.split()) for line, _ in shots(day) if line)
-    assert 180 <= words <= 235, "about a minute of telling"
+    lo, hi = (180, 235) if day < 6 else (90, 140)      # from day 6 (Dylan, 2026-12-27: "optimize the beginning") an episode is about 37 s
+    assert lo <= words <= hi, "about a minute of telling; from day 6 about 37 s"
 
 
 @pytest.mark.parametrize("day", sorted(DAYS))
@@ -79,9 +80,15 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     import show_video as SV
     SV.DAY = day
     said = [SV.say(line, 312) for line, _ in shots(day) if line]
-    top = " ".join(said[:len(EP.E[day][0])])
-    assert SV.words_of(31 - day) + " days" in " ".join(said[:2])
-    assert "thousand followers" in top and "landlord" in top and "practice room" in top and SV.words_of(31 - day) + " days" in top
+    if day < 6:
+        top = " ".join(said[:len(EP.E[day][0])])
+        assert SV.words_of(31 - day) + " days" in " ".join(said[:2])
+        assert SV.words_of(31 - day) + " days" in top
+    else:      # the joke first, in ten to twenty words, then the stakes at once (the days left are on the screen all through)
+        hook, stakes = (" ".join(line for line, _ in para) for para in EP.E[day][:2])
+        assert len(hook.split()) <= 20 and len(stakes.split()) <= 26
+        top = stakes
+    assert "thousand followers" in top and "landlord" in top and "practice room" in top
     assert "?" in EP.VOTE[day][0] and "top comment" in said[-1] and not re.search(r"[{}]", " ".join(said))
     assert EP.CAPTION[day].startswith("Follow @close__quarters") and "%d days" % (31 - day) in EP.CAPTION[day] and "top comment" in EP.CAPTION[day]
 

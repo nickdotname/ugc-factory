@@ -234,3 +234,33 @@ Day 5. The top comment said he's scared of pickleball. He is. He still wants the
 The top comment is what happens.
 
 \U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
+
+
+# Day 6 (2026-12-27). Dylan: "Can we optimize the beginning": days 1 to 4 were watched for 8 to 10 s of 60, and the first 7 s were the same recap.
+# So from here the funniest thing comes first, the stakes are said in two short lines after it, and an episode is about 37 s. Day 5 had no
+# comment, so nothing in this one says a comment asked for it. The dog with the flyer is day 1's "one very slow dog".
+WAS[6] = 312
+VOTE[6] = ('Who should play the dog next?',)
+E[6] = [
+    [("Gary has lost one game of pickleball in his life.", dict(cam='court', prop='court:', cast=dict(gary=P('freeze', 0, .4)))),
+     ("To a dog.", dict(cam='prop', prop='dog:alert', set='sky', stamp=('A DOG', 'yellow', 'dog'), hold=.35))],
+    [("Day six. Gary, the landlord, wants this band's practice room for a pickleball court.", dict(cam='two', cast=DUO('jam', 'jam'), stamp=('DAY 6', 'red', 'six'))),
+     ("Only a thousand followers can stop him.", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'), stamp=('25 DAYS', 'yellow', 'only'), count='followers'))],
+    [("But he is scared of pickleball. And yesterday, he would not say why he wants it.", dict(dm=[('s', '9:26 PM', -9), ('r', 'gary why do you want a court', -9), ('l', 'no reason', 'why')])),
+     ("Then they find the old score.", dict(cam='prop', prop='board:11;DOG;#c98a4b|0;GARY;#e8503a', cues=['find', 'score'], hold=.3))],
+    [("He does not want a court. He wants a rematch.", dict(cam='garyX', set='plum', cast=dict(gary=P('proud', 0)), stamp=('REMATCH', 'yellow', 'rematch'))),
+     ("So the band brings back the dog, and eleven friends.", dict(cam='run', prop='run:'))],
+    ('song', ('subway-maintenance.2',), dict(cam='propX', prop='dog:alert', set='coral')),
+    [("Gary serves.", dict(cam='court', prop='court:', cast=dict(gary=P('proud', -.3, .4, .2)))),
+     ("The dog does not move.", dict(cam='prop', prop='dog:alert', set='sky', hold=.25)),
+     ("Gary still loses.", dict(cam='garyX', set='sea', cast=dict(gary=P('freeze', 0)), hold=.3))],
+    [("So the room is saved?", dict(cam='two', set='coral', cast=DUO('hopeful', 'hopeful'))),
+     ("No. Best of three.", dict(dm=[('s', '6:12 PM', -9), ('r', 'so we can keep the room??', -9), ('l', 'no', 'no'), ('l', 'best of 3', 'best')], hold=.35))],
+    [("Who should play the dog next?", dict(cam='garyV', set='sea', cast=dict(gary=P('arms', 0)), vote='ask')),
+     ("You decide. The top comment is what happens.", dict(cam='twoV', cast=DUO('point', 'hopeful'), vote='how', hold=1.0))]]
+CAPTION[6] = """Follow @close__quarters. They need 1,000 followers in 25 days or Gary, their landlord, turns their practice room into a pickleball court.
+
+Day 6. Gary lost to a dog once. He wants a rematch. Who should play the dog next?
+The top comment is what happens.
+
+\U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
