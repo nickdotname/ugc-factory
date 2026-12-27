@@ -274,7 +274,7 @@ def ai_reply(account, caption, comment, title, comment_id, key, game=None, about
     comment say is not sent (2026-12-26, Dylan: "B8 is not the corner")."""
     if not re.search(r'\w', str(comment or '')) and not game: return None      # only emoji, a sticker or a picture: nothing to answer
     post = about if isinstance(about, reply_facts.Post) else None; shows = post.about if post else about; square, true = '', set()
-    guess = bool(_guess.match(str(comment or '')))
+    guess = bool(_guess.match(str(comment or ''))); hunt = 'hunt for' in str(shows or '') and not game
     if post and post.style == 'oddone' and post.rec and reply_facts.squares(comment):
         square, true, on = reply_facts.where(post.rec, comment)
         if guess and not on: return None                                       # no such square: any answer would say the guess is wrong
@@ -286,6 +286,7 @@ def ai_reply(account, caption, comment, title, comment_id, key, game=None, about
         a = clean_ai(text, False, game)
         if not a: return None, 'breaks the rules above'
         if guess and not game and _hint.search(a): return None, 'tells them whether the guess is right'
+        if hunt and reply_facts.places_it(a): return None, 'says where the odd one is, which you do not know'
         extra = reply_facts.made_up(a, facts, comment, true)
         return (None, 'says something about the video that you were not told (%s)' % ', '.join(x.split(':')[-1] for x in extra)) if extra else (a, '')
     text = ask_model(prompt, key); a, why = check(text)

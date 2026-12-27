@@ -154,16 +154,16 @@ def recipes(repo):
 class Post:
     """What is known about one posted video: `style` and `rec` (its recipe; either may be empty) and `about` (for the model, or None)."""
 
-    def __init__(self, style, rec, general):
+    def __init__(self, style, rec, general, about=None):
         self.style, self.rec = style, rec or {}; kn = self.rec.get('knobs') or {}
         s = oddone(self.rec) if style == 'oddone' and kn else general.get('%s:%s' % (style, kn.get(KIND.get(style)))) or general.get(style)
-        self.about = '. '.join([s] + details(style, self.rec)) if s else None
+        self.about = about or ('. '.join([s] + details(style, self.rec)) if s else None)      # one film's own sentence beats its style's
 
 
 def posts(repo, general):
     """media id -> Post, for every post the outbox knows and whose style has a sentence. The recipe comes first; the
     dashboard's row (the style) stands in where the recipe is gone."""
-    made = recipes(repo); rows = read(os.path.join(repo, 'cqdash', 'data.json'), {}).get('posts', [])
+    films = read(os.path.join(repo, 'studio', 'reply_videos.json'), {}); made = recipes(repo); rows = read(os.path.join(repo, 'cqdash', 'data.json'), {}).get('posts', [])
     dash = {p.get('id'): p for p in rows}; dash.update({p['video']: p for p in rows if p.get('video')}); out = {}
     for f in glob.glob(os.path.join(repo, 'outbox', 'igo-*.json')):
         d = read(f, {}); pid = str(d.get('id') or '')
@@ -171,7 +171,7 @@ def posts(repo, general):
         row = dash.get(d.get('video_url')) or dash.get(pid) or {}; rec = made.get(pid) or {}
         style = rec.get('style') or row.get('style') or d.get('style') or next((s for k, s in BY_HAND.items() if pid.startswith(k)), None)
         if not style and '/render-factreels-' in str(d.get('video_url')): style = 'factreel'
-        p = Post(style, rec, general)
+        p = Post(style, rec, general, d.get('about') or films.get(pid[:12]))
         if p.about: out[str(d['media_id'])] = p
     return out
 
@@ -213,6 +213,18 @@ def claims(text, known=False):
     out |= {m[1] or m[2] for m in _side.finditer(t)}
     out |= {k for k, rx in _places.items() if rx.search(t)} | {'colour:' + m[1].replace('grey', 'gray') for m in _colour.finditer(t)}
     return out | {'number:%s' % int(x) for x in re.findall(r'(?<![\w.])\d{1,9}(?!\w)', t.replace(',', ''))}
+
+
+_words = re.compile(r"\b(?:by|near|next to|beside|behind|under|below|above|around|with) (?:the|that|those) (?:text|words?|title|writing|letter(?:s|ing)|caption|song name)\b")
+_who = r"\b(?:he|she|it|they|the odd one|the (?:right|wrong|other|real) one)"
+_spot = re.compile(_who + r"(?:'s|'re| is| are| was| were)(?: \w+ly| just| still)? (?:hiding|blending|hanging|sitting|lurking|camping|tucked|swimming|floating|by|near|next to|behind|under|right (?:there|by|next))\b"
+                   r"|" + _who + r" (?:hides?|blends?|hangs?|sits?|lurks?)\b")
+
+
+def places_it(reply):
+    """Does a reply say where the odd one of a hunt is? Nobody told it, so it is made up, or it tells them their guess is right."""
+    t = ' '.join(str(reply or '').lower().replace('\u2019', "'").split())
+    return bool(_words.search(t) or _spot.search(t))
 
 
 def made_up(reply, facts, comment, true=()):
