@@ -418,9 +418,9 @@ class Video(Base):
             if won and getattr(self, 'under', 'plain') == 'name': y = y + 62 + (8 if (self.rugbox[1] + self.rugbox[3]) / 2 > rh / 2 else th - 106) - 236
             if won: d.rounded_rectangle((x + w2 / 2 - 118, y + 236, x + w2 / 2 + 118, y + 334), 22, fill=tuple(col)); d.text((x + w2 / 2, y + 284), '1st', font=font(HEAD, 74), fill=(14, 16, 22), anchor='mm')
             if near: self.rings(d, x, y + 62, f, th, w2, i - self.land)
-        self.extra(im, d, i); return self.type(np.asarray(im), [(self.headline(end), HEAD, 52, (255, 255, 255), W / 2, 298)], credit=(170, 174, 188), cy=self.FOOT)
+        self.extra(im, d, i); return self.type(np.asarray(im), [(self.headline(end), HEAD, 52, (255, 255, 255), W / 2, 298)], credit=(255, 255, 255), cy=self.FOOT, face='DejaVuSans-Bold.ttf', size=36)
 
-    FOOT = 1476
+    FOOT = 1476; NAMED = '@close__quarters'                              # 2026-12-27: the cleaning races' credit, white and 36 px (was grey, 26): 1.1M views in five days, nobody could read whose song it was
     def label(self, j): return C.name(self.STYLE, self.plans[j])
     def extra(self, im, d, i): pass                                     # the league's table (league_video.py)
 

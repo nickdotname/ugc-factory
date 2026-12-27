@@ -35,6 +35,7 @@ creatives:
     title: "Suspended"
     assets_release: assets-petri_dish-suspended
   - name: prologue
+    weight: 1.2   # 2026-12-27: 41% over 1,000 against 33% expected of the same page and style (n=112, p=.004); a small lean, no song dropped
     title: "Prologue: Before"
     assets_release: assets-petri_dish-prologue
   - name: subway_maintenance
