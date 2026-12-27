@@ -95,9 +95,9 @@
         {
           "account": "nickdotname_ig",
           "network": "instagram",
-          "status": "claimed",
+          "status": "pushed",
           "attempts": 0,
-          "buffer_post_id": null,
+          "buffer_post_id": "6b30d56fe1a66c0620ad5515",
           "last_error": null,
           "scheduled_for": "2026-12-30T17:30:00-05:00"
         }
@@ -106,7 +106,7 @@
         "instagram": "only move when your side is lit. the sound decides who goes\nPrologue: Before – @close__quarters · EDUCATION out now #newmusic #jam #rhythm #indiemusic #animation\n\n🎧 Prologue: Before — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "claimed",
+      "status": "pushed",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
