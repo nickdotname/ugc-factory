@@ -44,7 +44,30 @@ class Glsl(gl.Shader):
 
 # ---------------------------------------------------------------- food: (from, r, to, r, colour, kind), about one unit across
 
+def kid_parts(t=0.0, cap=True, cross=False):
+    """A toy of a boy: big head, red shirt, propeller hat, both arms up and waving. t: seconds."""
+    G, S = 2, 3; ball = lambda x, y, z, q, c, k=G: (v3(x, y, z), q, v3(x, y, z), q, c, k); rod = lambda a, q, b, s, c, k=G: (v3(*a), q, v3(*b), s, c, k)
+    sk, red, blue, dark, hair, white = (.98, .74, .56), (.93, .20, .16), (.16, .34, .86), (.10, .07, .12), (.42, .22, .12), (.98, .96, .92); w = math.sin(t * 9); o = []
+    for s in (-1, 1):
+        kick = .05 * math.sin(t * 7 + (s > 0) * math.pi); o += [rod((s * .075, -.27, 0), .072, (s * .10, -.43, kick), .062, blue), rod((s * .10, -.43, kick), .05, (s * .10, -.50, kick), .045, sk), rod((s * .10, -.55, kick + .03), .055, (s * .12, -.55, kick + .11), .05, white)]
+        el, ha = ((s * .24, -.20, .10), (s * -.06, -.12, .20)) if cross else ((s * .27, -.02 + .02 * w * s, .02), (s * (.34 + .05 * w), .20 + .03 * w * s, .04)); o += [rod((s * .13, -.08, 0), .062, el, .055, red), rod(el, .045, ha, .045, sk), ball(*ha, .062, sk)]
+    o += [rod((0, -.06, 0), .125, (0, -.24, 0), .14, red), ball(0, .17, 0, .235, sk), ball(-.225, .15, 0, .05, sk), ball(.225, .15, 0, .05, sk), ball(0, .13, .235, .032, (.96, .62, .48)), *[ball(s * .085, .20, .195, .036, dark) for s in (-1, 1)], *[ball(s * .15, .10, .165, .045, (1., .52, .50), S) for s in (-1, 1)]]
+    if cross: o += [rod((-.045, .045, .20), .014, (.045, .045, .20), .014, dark), *[rod((s * .13, .29, .17), .016, (s * .05, .255, .20), .016, hair) for s in (-1, 1)]]
+    else: o += [rod((s * .075, .085, .19), .017, (s * .03, .045, .215), .024, (.55, .06, .10)) for s in (-1, 1)] + [rod((-.03, .045, .215), .024, (.03, .045, .215), .024, (.55, .06, .10))]
+    o += [rod((-.10, .33, -.06), .13, (.10, .33, -.06), .13, hair)] + ([rod((-.12, .36, .10), .05, (.10, .38, .10), .05, hair)] if not cap else cap_parts(v3(0, .30, 0), .245, t)); return o
+
+
+def cap_parts(c, q, t, up=None, side=None, fwd=None):
+    """The propeller hat, on a head of radius q whose crown is above c."""
+    up, side, fwd = up if up is not None else v3(0, 1, 0), side if side is not None else v3(1, 0, 0), fwd if fwd is not None else v3(0, 0, 1); C_ = [(1., .80, .10), (.93, .20, .16), (.16, .34, .86)]; o = []
+    for k, a in enumerate(np.linspace(0, 2 * math.pi, 6, endpoint=False)): d = side * math.cos(a) + fwd * math.sin(a); o.append((c + d * q * .52 + up * q * .16, q * .40, c + d * q * .10 + up * q * .46, q * .38, C_[k % 3], 2))
+    o += [(c + side * s_ * q * .34 + fwd * q * .80 + up * q * .10, q * .13, c + side * s_ * q * .05 + fwd * q * 1.02 + up * q * .06, q * .13, C_[1], 2) for s_ in (-1, 1)]; top = c + up * q * .84; o.append((top, q * .07, top + up * q * .28, q * .06, C_[1], 2)); a = t * 11; e = top + up * q * .30
+    for s, cc in ((-1, C_[0]), (1, C_[1])): o.append((e, q * .07, e + (side * math.cos(a) + fwd * math.sin(a)) * s * q * .62 + up * q * .05, q * .14, cc, 2))
+    return o
+
+
 def food_parts(f):
+    if f == 'kid': return kid_parts()
     r = random.Random(f); G, S = 2, 3; ball = lambda x, y, z, q, c, k=G: (v3(x, y, z), q, v3(x, y, z), q, c, k); rod = lambda a, q, b, s, c, k=G: (v3(*a), q, v3(*b), s, c, k)
     leaf = (.20, .62, .20)
     if f == 'algae': return [ball(.24 * math.cos(a) * s, .24 * math.sin(a) * s, .1 * math.cos(a * 3), .15, (.08, .82, .40)) for s, m in ((1.25, 8), (.55, 4)) for a in np.linspace(0, 2 * math.pi, m, endpoint=False)]
@@ -139,12 +162,15 @@ class Video(Base):
         at = lambda s: min(self.B, key=lambda f: abs(f - s * FPS)); beats = lambda f, k: self.B[min(len(self.B) - 1, self.B.index(f) + k)]; T = self.T = {}
         if not m: T['open'] = at(1.45); T['meal'] = at(4.4); T['bite'] = [beats(T['meal'], k) for k in (1, 2, 3)]; T['gulp'] = beats(T['bite'][2], 1); T['still'] = beats(T['gulp'], 2); T['pop'] = None; T['ask'] = at(8.3)
         else: T['open'] = None; T['bite'] = [at(s) for s in (1.95, 2.45, 2.95)]; T['gulp'] = at(3.45); T['pop'] = at(4.4); T['ask'] = at(9.0)
+        self.kid = bool(m and m.get('thing') == 'kid')
+        if self.kid: T['bite'] = [at(2.3)] * 3; T['gulp'] = at(2.9); T['pop'] = at(3.4); T['ask'] = at(9.6); T['burp'] = at(7.2)
         step = 1 if (self.B[-1] - self.B[0]) / (len(self.B) - 1) > 12.5 else 2; self.turns = [f for f in self.B if f > T['ask']][::step]          # the thought bubble turns over at most 2.4 times a second
         had = {q['thing'] for q in x['before'] + ([m] if m else []) if q.get('thing')}; self.dream = [d for d in DREAMS if d not in had]; random.Random(self.day).shuffle(self.dream)
         self.dream = ['pizza', 'guitar', 'moon', 'sock', 'cactus', 'car', 'donut', 'bell'] if not m else self.dream[:8]; self.facts = dict(creature=dict(day=x['day'], meal=m), song=self.slug)
         self.sh = Glsl(open(os.path.join(HERE, 'shaders', 'creature.glsl')).read(), (W, H)); self.wsh = gl.Shader(open(os.path.join(HERE, 'shaders', 'creature_water.glsl')).read(), (W // 2, H // 2))
         self.food = {f: self.sprite(f) for f in self.dream}
         if m: self.food['meal'] = self.sprite(m['thing']) if m.get('thing') else letters(m['name'], C.HUES[hue or 'yellow']); self.crumb = tuple(food_parts(m['thing'])[0][4]) if m.get('thing') else C.HUES[hue or 'yellow']
+        if self.kid: self.kids = [self.sprite_of(kid_parts(j / 8 * 2 * math.pi / 9)) for j in range(8)]; self.sulk = [self.sprite_of(kid_parts(j / 8 * 2 * math.pi / 9, False, True)) for j in range(4)]; self.crumb = (1., .86, .4)
         self.egg = self.shell(); self.beat = [max([math.exp(-(i - f) / 6.) for f in self.B if 0 <= i - f < 40] or [0.]) for i in range(int(self.n))]
         self.walk(); self.bubbles()
 
@@ -155,7 +181,7 @@ class Video(Base):
         if T['open'] is not None:
             o = T['open']; marks += [(0, v3(0, .38, 0), 5, cam), (o, v3(0, .85, .6), 7.5, cam), (o + 16, v3(-.95, .55, -.6), 5, None), (o + 34, v3(-.2, -.75, -1.6), 5, None), (o + 52, v3(1.0, -.1, -.4), 5, None), (o + 70, v3(.15, .35, 2.2), 5.5, cam), (T['meal'], v3(0, .55, .5), 5, 'food')]
         else:
-            p = T['pop']; marks += [(0, v3(0, .02, .2), 5, 'above'), (T['bite'][0] - 12, v3(0, .35, .4), 6, 'food'), (T['gulp'], v3(0, .35, .6), 5, cam), (p, v3(0, .5, 1.5), 8, cam), (p + 30, v3(-.9, .55, -.4), 5, None), (p + 48, v3(-.1, -.7, -1.4), 5, None), (p + 66, v3(.95, .1, -.3), 5, None), (p + 84, v3(.1, .35, 1.8), 5.5, cam)]
+            p = T['pop']; marks += [(0, v3(-.35 if self.kid else 0, .02, .2), 5, 'thought' if self.kid else 'above'), (T['bite'][0] - 12, v3(0, .35, .4), 6, 'thought' if self.kid else 'food'), (T['gulp'], v3(0, .35, .6), 5, cam), (p, v3(0, .5, 1.5), 8, cam), (p + 30, v3(-.9, .55, -.4), 5, None), (p + 48, v3(-.1, -.7, -1.4), 5, None), (p + 66, v3(.95, .1, -.3), 5, None), (p + 84, v3(.1, .35, 1.8), 5.5, cam)]
         if 'still' in T: marks += [(T['still'], v3(0, .30, 1.2), 5, cam)]
         after = [f for f in self.bars if f > T['ask'] + 60]; T['lunge'] = after[1] if len(after) > 2 else after[0]
         k = [f for f in self.bars if f > T['ask'] + 20 and abs(f - T['lunge']) > 40][:4]; marks += [(T['ask'], v3(-.40, .02, .2), 5, 'thought')] + [(f, v3(-.40 + .08 * (j % 2), -.04 + .12 * (j % 2), .3 + .5 * (j % 2)), 5, cam if j % 2 == 0 else 'thought') for j, f in enumerate(k)] + [(T['lunge'] - 7, v3(-.55, -.14, 0), 7, 'thought'), (T['lunge'], v3(.62, .62, .5), 9, 'thought'), (T['lunge'] + 18, v3(-.05, .20, 1.3), 5, cam), (T['lunge'] + 40, v3(-.40, .02, .2), 5, 'thought')]          # it goes for the thought itself, which pops
@@ -194,6 +220,8 @@ class Video(Base):
 
     def shape(self, i):
         """The body at frame i: yesterday's, then today's with a spring past it from the pop on."""
+        if self.kid:
+            g, e = self.T['gulp'] - 12, self.T['burp']; u = 0. if i < g else 1 - math.exp(-.16 * (i - g)) * math.cos(.42 * (i - g)); u = u if i < e else math.exp(-.22 * (i - e)) * math.cos(.5 * (i - e)); f = .92 * u + (.05 * math.sin(i * .55) if g + 20 < i < e else 0); return dict(self.old, fat=max(0., self.old['fat'] + f), cap=int(i >= e), clear=self.old['clear'] + .0)
         if self.T['pop'] is None or i < self.T['pop']: return self.old
         t = (i - self.T['pop']) / FPS; u = 1 - math.exp(-6 * t) * math.cos(11 * t); out = {}
         for k, a in self.old.items():
@@ -234,6 +262,8 @@ class Video(Base):
             for d in range(3): o = L(1.03 * math.sin(an) + .10 * math.cos(d * 2.1 + k), .10 + 1.02 * math.cos(an) + .10 * math.sin(d * 2.1 + k), -.05 - .06 * d); add(hard, o, .15 * g, o, .15 * g, (1., .95, .80) if d else (1., .86, .48), 3)
         for k in range(b['leaves']):                                                      # a tuft on the crown
             g = grown('leaves'); an = math.radians((k - (b['leaves'] - 1) / 2) * 30); o = L(.20 * math.sin(an), .92, -.05); m = o + (side * math.sin(an) * .30 + up * .34) * H0 * g; e = o + (side * math.sin(an) * .85 + up * (.70 - .30 * abs(math.sin(an)) + .06 * bt)) * H0 * g; cc = (.26, .70, .24) if k % 2 else (.42, .84, .28); add(hard, o, .06, m, .13 * g, cc, 1); add(hard, m, .13 * g, e, .03, cc, 1)
+        if b.get('cap'):
+            g = min(1., (i - self.T['burp']) / 7.) if self.kid else 1.; g = 1 + .5 * (1 - g); hard += cap_parts(L(0, .80, .02), .80 * H0 * g, i / FPS, up, side, fwd)
         if b['ears'] > .02:
             for s in (-1, 1): g = b['ears']; o = L(s * (.78 + .24 * g), .60 + .20 * g, -.12) + side * s * .05 * bt * H0; add(skin, o, .36 * g, o, .36 * g); f_ = o + fwd * .22 * H0; add(hard, f_, .20 * g, f_, .20 * g, (1., .55, .60), 1)
         if b['fins'] > .02:
@@ -245,7 +275,11 @@ class Video(Base):
         if w < 4 or h < 4: return None
         T = self.T; chew = any(0 <= i - f < 12 for f in T['bite']); near = min([abs(i - f) for f in T['bite']] + [99]); hatch = T['open'] is not None and 0 <= i - T['open'] < 26
         ask = i >= T['ask']; mo = .05
-        if near < 5: mo = .30 * (1 - near / 5)
+        k_ = i - T['bite'][0] if self.kid else -99
+        if -12 <= k_ < 6: mo = .62 * ease((k_ + 12) / 6.) * (1 - ease(k_ / 6.))
+        elif self.kid and 0 <= i - T['burp'] < 12: mo = .55 * (1 - (i - T['burp']) / 12.)
+        elif self.kid and T['burp'] - 16 <= i < T['burp']: mo = .02
+        elif near < 5: mo = .30 * (1 - near / 5)
         elif 0 <= i - T['lunge'] < 8: mo = .32
         elif 'still' in T and T['still'] <= i < T['ask']: mo = .16 + .12 * bt                      # still hungry
         elif chew: mo = .06 + .05 * abs(math.sin(i * .9))
@@ -254,15 +288,17 @@ class Video(Base):
         elif T['pop'] and T['gulp'] <= i < T['pop']: mo = .03
         lid = 0.
         for f in (20, 95, 150, 215, 268, 330, 372, 430): lid = max(lid, 1 - abs(i - f - 2) / 3.) if not (hatch or near < 5) else lid
-        happy = 1. if (chew and near > 3) or T['gulp'] <= i < T['gulp'] + 18 else .0; gl_ = T['gulp']; full = 0. if i < gl_ else min(1., (i - gl_) / 8.) * max(0., 1 - max(0, i - gl_ - 45) / 60.)
-        fc = self.crumb; tum = N_[1] * .6 + N_[2] * .4 + fwd * .1 * H0
+        happy = 1. if (chew and near > 3) or T['gulp'] <= i < T['gulp'] + 18 else .0; gl_ = T['gulp']; full = 0. if i < gl_ or self.kid else min(1., (i - gl_) / 8.) * max(0., 1 - max(0, i - gl_ - 45) / 60.)
+        fc = self.crumb; tum = N_[1] * .6 + N_[2] * .4 + fwd * .1 * H0; self.tum = (N_[1] * .45 + N_[2] * .55 + fwd * .3 * H0, H0)
         self.sh.prims(parts); self.sh.set(uNB=len(base), uNS=len(base) + len(skin), uN=len(parts), uC=((x0 + w / 2 - W / 2) / U, (H / 2 - y0 - h / 2) / U), uSpan=(w / U, h / U), uHead=(*c, H0), uNE=len(E_), uLook=q['look'], uLid=max(0., lid), uPupil=(1.13 if ask else 1.) + .05 * kick, uHappy=happy)
         ee = np.zeros((8, 4), 'f4'); ee[:len(E_)] = E_; ue = self.sh.prog['uE']; ue.write(ee[:ue.array_length].tobytes()); self.sh.prog['uM'].write(R.astype('f4').tobytes())
         a = self.sh.rgba(w, h, uCol=col, uBelly=np.clip(col * .55 + .50, 0, 1), uSss=np.clip(col * .8 + np.array([.22, .06, .10]), 0, 1.1), uMouth=(.17 + mo * .25, mo, .55 if mo < .2 else .15, 1.), uSpots=b['spots'], uStripes=b['stripes'], uGlow=b['glow'] * (.34 if b['spots'] > .5 else 1.), uClear=b['clear'], uStars=b['stars'], uMetal=b['metal'], uT=i / FPS, uBeat=kick,
                          uHeart=(*(N_[1] + (fwd * .30 + up * .10) * H0), (.19 + .06 * kick) * H0), uFood=(*tum, .30 * H0 * full), uFoodC=fc); return a, x0, y0, L(0, .92, .12), r, H0
 
-    def sprite(self, f, s=360):
-        parts = food_parts(f); self.sh.prims(parts); soft = len(parts) if f in SOFT else 0; self.sh.set(uNB=soft, uNS=soft, uN=len(parts), uC=(0, 0), uSpan=(1.42, 1.42), uHead=(0, 50, 0, 1), uNE=0, uLook=(0, 0), uLid=0, uPupil=1, uHappy=0); self.sh.prog['uM'].write(np.eye(3, dtype='f4').tobytes())
+    def sprite(self, f, s=360): parts = food_parts(f); return self.sprite_of(parts, s, len(parts) if f in SOFT else 0)
+
+    def sprite_of(self, parts, s=360, soft=0):
+        self.sh.prims(parts); self.sh.set(uNB=soft, uNS=soft, uN=len(parts), uC=(0, 0), uSpan=(1.42, 1.42), uHead=(0, 50, 0, 1), uNE=0, uLook=(0, 0), uLid=0, uPupil=1, uHappy=0); self.sh.prog['uM'].write(np.eye(3, dtype='f4').tobytes())
         return self.sh.rgba(s * 2, s * 2, uCol=(1, 1, 1), uBelly=(1, 1, 1), uSss=(.25, .2, .2), uMouth=(0, 0, 0, 0), uSpots=0, uStripes=0, uGlow=0., uClear=0, uStars=0, uMetal=0, uT=0, uBeat=.4, uHeart=(0, 50, 0, .1), uFood=(0, 50, 0, 0), uFoodC=(0, 0, 0))
 
     def shell(self):
@@ -338,6 +374,16 @@ class Video(Base):
                 u = ease((i - T['meal']) / 10.); cx, cy = P2(crown[0] * CAM / (CAM - crown[2]), crown[1] * CAM / (CAM - crown[2])); fx, fy = P2(c[0], c[1] - .60); n = sum(i >= f for f in T['bite']); self.put(img, self.bitten(self.egg[0], n) if n < 3 else self.egg[0] * 0, cx + (fx - cx) * u + 300 * math.sin(math.pi * u), cy + 6 + (fy - cy - 6) * u, .76 - .10 * u, -360 * u, (280, 200))
             fx, fy = P2(c[0], c[1] - .45); self.bits(img, o, i, *P2(0, .1), (.98, .93, .84), 4, 1.7)
             for j, f in enumerate(T['bite']): self.bits(img, f, i, fx, fy, (.98, .93, .84), j)
+        elif self.kid:
+            t = i - T['bite'][0]; j = self.kids[int(i * .30 * 8 / (2 * math.pi) * 1.0) % 8]; mx, my = P2(c[0], c[1] - .16)
+            if t < 0: u = ease(i / float(T['bite'][0] - 7)); q = ease((t + 7) / 7.); x = 850 - 120 * u; y = 690 + 60 * u + 16 * math.sin(i * .12); self.put(img, j, x + (mx - x) * q, y + (my - y) * q, .74 - .38 * q, 10 * math.sin(i * .13))
+            elif T['gulp'] - 4 <= i < T['burp']:                              # in there, fine, waving
+                p, h0 = self.tum; k_ = CAM / (CAM - p[2]); x, y = P2(p[0] * k_, p[1] * k_); a = ease((i - T['gulp'] + 4) / 8.); y += 10 * math.sin(i * .3); r_ = h0 * U * k_ * 1.02; s = j * (.93 * a); self.put(img, s, x, y + 4, r_ / 360 * 1.0, 8 * math.sin(i * .2) + math.degrees(-c[0]) * .1)
+                q = int(r_ * 1.05); yy, xx = np.mgrid[-q:q, -q:q].astype(np.float32) / q; d = np.hypot(xx, yy); col = np.array(b['color'], np.float32); al = np.clip((1 - d) * 14, 0, 1) * (.16 + .55 * d ** 3) * a; hi = np.clip(1.4 - np.hypot(xx + .42, yy + .46) / .16, 0, 1) * .75 * a; al2 = np.clip(al + hi, 0, 1); self.over(img, np.dstack([al[..., None] * (1 - hi[..., None]) * col * 1.05 + hi[..., None], al2]).astype(np.float32), int(x - q), int(y - q))
+            elif i >= T['burp']:                                             # out again, without his hat, and not happy about it
+                t = i - T['burp']; s0 = self.sulk[(i // 4) % 4]; u = 1 - math.exp(-t / 9.); x = mx - 300 * u; y = my - 60 * u - max(0, t - 34) ** 1.55 * 1.15 + 9 * math.sin(i * .12)
+                if y > -300: z = .22 + .34 * u; self.put(img, s0, x, y, z, 7 * math.sin(i * .09)); self.put(img, cv2.resize(self.bs, (460, 460), interpolation=cv2.INTER_LINEAR), x, y, z * 1.0 * 1.35)
+                self.bits(img, T['burp'], i, mx, my, (.9, 1., 1.), 2)
         elif i < T['gulp']:
             n = sum(i >= f for f in T['bite']); fx, fy = P2(c[0] * ease(i / T['bite'][0]), self.falls(i)); word = not self.meal.get('thing')
             if n < 3: self.put(img, self.bitten(self.food['meal'], n), fx, fy - 8 * self.beat[i] + (-40 + 185 * ease(i / T['bite'][0]) if self.meal.get('thing') == 'whole moon' else 0), 1.2 if self.meal.get('thing') == 'whole moon' else .86 if word else .70, (3 if word else 9) * math.sin(i * .15))
@@ -363,6 +409,9 @@ class Video(Base):
     def says(self, i):
         """The headline at frame i: (words, the frame it came up on)."""
         T, m = self.T, self.meal
+        if self.kid and i < T['ask']:
+            for f, t in ((T['burp'] + 4, 'It kept the hat.'), (T['pop'], 'He is fine.'), (T['bite'][0] + 3, 'Whole.')):
+                if i >= f: return t, f
         if i >= T['ask']: return 'What does it eat %s?' % ('next' if m else 'first'), T['ask']
         if not m:
             for k, t in (('still', 'Still hungry.'), ('bite', 'It ate its own egg.'), ('open', 'It just hatched.')):

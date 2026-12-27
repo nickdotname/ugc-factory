@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.dirname(HERE)
 CAMP, WAIT_H, LONGEST = 'petri_dish', 6, 32
 
 # What a body is on day 1: butter yellow jelly, two eyes, two little arms, two feelers. Every number is drawn (creature_video.py draw_nub).
-START = dict(color=(1.0, .74, .30), size=1.0, fat=0.0, glow=0.0, horns=0, spikes=0, legs=0, eyes=2, eye=1.0, tail=1.0, spots=0.0, stripes=0.0, fins=0.0, frills=0.0, stars=0.0, puffs=0, clear=0.0, metal=0.0, leaves=0, ears=0.0, zoom=1.0)
+START = dict(color=(1.0, .74, .30), size=1.0, fat=0.0, glow=0.0, horns=0, spikes=0, legs=0, eyes=2, eye=1.0, tail=1.0, spots=0.0, stripes=0.0, fins=0.0, frills=0.0, stars=0.0, puffs=0, clear=0.0, metal=0.0, leaves=0, ears=0.0, zoom=1.0, cap=0)
 GROW, BIGGEST = 1.02, 1.35                            # it grows a little a day whatever it eats, up to what fits the dish
 
 # A change: what it does to the body, how far it can go, and what the video says (the first time, and again).
@@ -50,6 +50,7 @@ GROUPS = {
 # The things with a picture of their own: name: (group, the change it tries first, its colour or None, other names)
 THINGS = {
     'hot pepper': ('spicy', 'horns', 'red', 'pepper chili chilli jalapeno'), 'hot sauce': ('spicy', 'zoom', 'red', 'sriracha tabasco'), 'garlic': ('spicy', 'spikes', 'white', ''), 'onion': ('spicy', 'eye', 'purple', ''),
+    'kid': ('meals', 'legs', None, 'child boy toddler'),          # swallowed whole, waves from inside, comes out again without his hat (creature_video.py)
     'spoon': ('metal', 'metal', 'grey', ''), 'key': ('metal', 'horns', 'yellow', 'keys'), 'magnet': ('metal', 'horns', 'red', 'magnets'), 'coin': ('metal', 'metal', 'yellow', 'coins money gold'),
     'donut': ('sweet', 'spots', 'pink', 'doughnut'), 'candy': ('sweet', 'stripes', 'pink', 'candies sweets'), 'ice cream': ('sweet', 'frills', 'pink', 'icecream gelato'), 'strawberry': ('sweet', 'frills', 'pink', 'strawberries'), 'cherry': ('sweet', 'eyes', 'red', 'cherries'),
     'light bulb': ('light', 'glow', 'yellow', 'lightbulb bulb lamp'), 'moon': ('light', 'glow', 'white', ''), 'whole moon': ('light', 'glow', 'moon', ''), 'candle': ('light', 'glow', 'orange', ''), 'star': ('light', 'stars', 'yellow', 'stars'),
@@ -122,6 +123,7 @@ def meal(comment, group=None):
 def eat(b, m):
     """(the body after one meal, what the video says it did). Every meal changes something you can see: what the thing does, else what its group
     does, else a change it has not had yet, else its colour."""
+    if m.get('thing') == 'kid': return dict(b, size=round(min(BIGGEST, b['size'] * GROW), 4), cap=1), 'It kept the hat.'
     does, hue, _ = GROUPS[m['group']]; first = [THINGS[m['thing']][1]] if m.get('thing') else []; hue = THINGS[m['thing']][2] if m.get('thing') else hue
     out = dict(b, size=round(min(BIGGEST, b['size'] * GROW), 4)); k = next((k for k in first + does + SPARE if b[k] < CHANGES[k][1] - 1e-6), None)
     if hue is None and k == 'zoom': k = None                                  # a change of pace alone cannot be seen in a still
