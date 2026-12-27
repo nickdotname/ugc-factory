@@ -91,7 +91,7 @@ def frame(p, t, g, say=(0, 1.), empty=False, glowq=0.):
     with p:
         p.oval(x, y, 146, 188).clip(); glow(p, x - 30, y - 50, 230, '#C9DDB8', .8); [p.oval(x - 120 + 60 * i, y + 150 - 14 * (i % 2), 24, 24).fill('#D98C9E', .35) for i in range(6)]
         if not empty:
-            player(p, t, x, y - 6, .80, GRAN, g, say, blink=False, body=True)
+            player(p, t, x, y - 6, .80, dict(GRAN, hat='elf') if g.get('elf') else GRAN, g, say, blink=False, body=True)
             for i in range(-5, 6): ball(p, x + 13.5 * i, y + 150 - .50 * i * i - 8, 8, '#FFF6DF', 4)
         p.poly([(x - 150, y + 40), (x - 40, y - 200), (x + 10, y - 200), (x - 150, y + 150)]).fill('#FFFFFF', .07)
     p.oval(x, y, 146, 188).line(INK, 9); solid(p, [(x - 62, y - 262), (x + 62, y - 262), (x + 74, y - 236), (x - 74, y - 236)], '#C08A35', 7, -4, -6, .3, 0, False); limb(p, [(x, y - 236), (x, y - 220)], 8, '#C08A35', 5); box(p, x - 66, y + 214, 132, 36, '#E8B23A', 8, 7); p.text('GRANDMA', x, y + 240, 23, WORDS, INK)
@@ -158,7 +158,11 @@ def paint(s):
     t, cam, K0, K1 = s['t'], s['cam'], s['trip'], s['trip1']; Pm, Gm, Bm = wall(); lift = s['swell']; soft = s['soft']; far = s['far']
     # who is in it
     pf = look(cam, FIG)
-    for n, (c, x, y) in dict(red=(RED, 345, 1150), blue=(BLUE, 735, 1158)).items(): player(pf, t, x, y, .88, c, s[n], s['say'][n], s['rings'], seed={'red': 1., 'blue': 2.3}[n], blink=not s['frozen'])
+    if s.get('arms'):                                                                   # they are aeroplanes
+        for x, c, q in ((345, RED, 1), (735, BLUE, -1)):
+            w = q * (16 + 5 * sin(t * 2.2))
+            for sx in (-1, 1): inn = sx == q; e = 1430 if inn else 1330 - sx * w * 5; sleeve(pf, (x + sx * 150, 1400), (x + sx * 235, (1400 + e) / 2 + 10), (x + sx * (205 if inn else 318), e), 92, c['coat'], c['skin'], .80, sx * 78 - w * .6, sx)
+    for n, (c, x, y) in dict(red=(RED, 345, 1150), blue=(dict(BLUE, hat='none') if s.get('bare') else BLUE, 735, 1158)).items(): player(pf, t, x, y, .88, c, s[n], s['say'][n], s['rings'], seed={'red': 1., 'blue': 2.3}[n], blink=not s['frozen'])
     mic(pf, 540, 1392, t); F = pf.layer(); pp = look(cam, PORT); frame(pp, t, s['gran'], s['say'].get('gran', (0, 1.)), s['gone']); G = pp.layer()
     # how far gone each point is: the change arrives as a wave from the middle
     y, x = np.mgrid[0:H // 4, 0:W // 4].astype('f4') * 4; r = np.hypot(x - 540, (y - 900) * .8); q = s['wave']; w = np.clip((q * 1700 - r) / 420, 0, 1); w = w * w * (3 - 2 * w); K = K0 + (K1 - K0) * w; crest = (np.exp(-((q * 1700 - r - 160) / 120) ** 2) * (0 < q < 1) * abs(K1 - K0)).astype('f4'); K = big(K.astype('f4'))[..., None]; kk = lerp(K0, K1, ease(q))

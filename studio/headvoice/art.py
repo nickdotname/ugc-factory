@@ -92,6 +92,9 @@ def curls(p, hw, hh, c, front, sway=0.):
 
 
 def hat(p, kind, hw, t, y, fx, sw=1.):
+    if kind == 'none':                                                                      # somebody took it: hair that has been under a hat
+        for a, n in ((-.66, 26), (-.36, 40), (-.02, 34), (.62, 30), (.30, 66)): q = hw * a + fx; b = (30 if a > .2 else -26) + 6 * sin(t * 2.3 + a * 5); solid(p, [(q - 40, y + 4), (q - 24 + b * .5, y - 14 - n * .7), (q + b, y - 22 - n), (q + 22 + b * .4, y - 14 - n * .5), (q + 40, y + 4)], '#C9822E', 8, -6, -6, .3)
+        return
     w = sw * 9 * sin(t * 2.3); f = hw + 16; X = lambda q: [(x + fx, v) for x, v in q]
     if kind == 'santa':
         solid(p, X([(-f + 6, y), (-hw * .8, y - 120), (-hw * .1, y - 214), (hw * .75, y - 196 + w), (hw * 1.45, y - 70 + w), (hw * 1.62, y + 26 + w), (hw * 1.38, y + 30 + w), (hw * 1.06, y - 58), (f - 6, y)]), '#E2372E', 9, -22, -14, .36, .10)

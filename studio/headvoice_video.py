@@ -12,11 +12,11 @@ import json, math, os, random, re, subprocess, sys, tempfile, time
 import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import knobs as KN
-from headvoice import episodes as EP, room as Q
+from headvoice import episodes as EP, room as Q, sky as SKY
 from headvoice.art import *
 from tale_video import pcm, low, loud, SR, FPS
 
-SAY = dict(priest='#FFF1D0', red='#FF9A85', blue='#8FD6FF', inner='#FBE7FF'); clean = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('\u2019', "'"))
+SAY = dict(priest='#FFF1D0', red='#FF9A85', blue='#8FD6FF', inner='#FBE7FF', gran='#FFC4EE'); clean = lambda w: re.sub(r"[^a-z0-9']", '', w.lower().replace('\u2019', "'"))
 OPEN = {**{c: (.92, .92) for c in 'a'}, **{c: (.5, 1.12) for c in 'e'}, **{c: (.36, 1.18) for c in 'iy'}, **{c: (.8, .58) for c in 'o'}, **{c: (.36, .45) for c in 'uwq'}, **{c: (0., .9) for c in 'mbp'}, **{c: (.12, .95) for c in 'fv'}}
 
 
@@ -149,32 +149,39 @@ class Film:
         g = dict(PAINTED); extra = {}
         for x, name, n in s.gran:
             if x <= T < (s.at(s.d['back']) if name == 'away' else x + n) or name == 'gone' and T >= x: extra = GRAN[name]((T - x) / n, T); g.update({q: v for q, v in extra.items() if q in REST or q == 'wink'})
+        st = 'steal' in s.d and T >= s.at(s.d['steal']); g['elf'] = st
         say = {w_: s.R.mouth(w_, T) for w_ in ('red', 'blue', 'priest')}; say['gran'] = extra.get('say', (0., 1.)); P = {w_: s.pose(w_, T) for w_ in ('red', 'blue', 'priest')}; say.update({w_: (max(say[w_][0], P[w_]['gape']), lerp(say[w_][1], .95, P[w_]['gape'])) for w_ in P if P[w_].get('gape')}); talk = {w_: say[w_][0] for w_ in ('red', 'blue', 'priest')}
         for w_ in P: P[w_]['brow'] = P[w_].get('brow', 0) + .22 * talk[w_]; P[w_]['dy'] = P[w_].get('dy', 0) - 5 * talk[w_]
         if real: k0 = k1 = 0.; w = 1.; fl = {}; kk = 0.
         return dict(t=t, cam=tuple(c), trip=k0, trip1=k1, wave=w, swell=0. if real else lev * (.35 + .65 * kk), soft=o.get('soft', 0) if o.get('focus') != 'gran' else max(o.get('soft', 0), 9 * dm), far=o.get('far', 0), focus=o.get('focus', 'pair'), red=P['red'], blue=P['blue'], pri=P['priest'],
-                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')), lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, clear=bool(o.get('clear')), pews=bool(o.get('pews')))
+                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')) and not real, lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, bare=st, arms=bool(o.get('arms')), sky=bool(o.get('sky')), clear=bool(o.get('clear')), pews=bool(o.get('pews')))
 
-    def surf(s, p, T):
-        """Grandma goes past on an aeroplane: once across the chapel, once close to us."""
+    def surf(s, p, T, st):
+        """Grandma goes past on an aeroplane: once across the chapel, once close to us; or she waits there for them (hover)."""
+        c = dict(Q.GRAN, hat='elf') if st['bare'] else Q.GRAN
         for a, n, how in s.d.get('surf', ()):
             u = (T - s.at(a)) / n
             if not 0 <= u <= 1: continue
-            near = how == 'near'; d = -1 if near else 1; z = 1.55 if near else .92; X = 540 + d * (u - .5) * (2500 if near else 1750); Y = (900 if near else 800) - 210 * sin(pi * u) * (1 if not near else .5) + 14 * sin(T * 9); lean = d * (-13 * cos(pi * u) if not near else 7 - 12 * u)
-            for i in range(7): q = ((T * 1.9 + i * .37) % 1); yy = Y - 260 * z + 95 * i * z; p.poly([(X - d * (420 + 330 * q) * z, yy), (X - d * (760 + 330 * q) * z, yy + 6)], False).line('#FFFFFF', 7 * z, .5 * (1 - q))
+            near = how == 'near'; d = -1 if near else 1; z = 1.55 if near else .92; X = 540 + d * (u - .5) * (2500 if near else 1750); Y = (900 if near else 800) - 210 * sin(pi * u) * (1 if not near else .5) + 14 * sin(T * 9); lean = d * (-13 * cos(pi * u) if not near else 7 - 12 * u); say = (.42 + .3 * abs(sin(T * 8)), 1.1); face = dict(turn=.55, lx=.8)
+            if how == 'hover': t = T - s.at(a); d = -1; z = 1.12; X = 640 + 900 * (1 - ease(ramp(t, 0, .55))); Y = 730 + 16 * sin(T * 6); lean = 5 * sin(T * 3) - 8 * (1 - ease(ramp(t, 0, .7))); say = s.R.mouth('gran', T); face = dict(turn=.35, lx=.7, ly=.5)
+            if how != 'hover':
+                for i in range(7): q = ((T * 1.9 + i * .37) % 1); yy = Y - 260 * z + 95 * i * z; p.poly([(X - d * (420 + 330 * q) * z, yy), (X - d * (760 + 330 * q) * z, yy + 6)], False).line('#FFFFFF', 7 * z, .5 * (1 - q))
             with p.at(X, Y, lean, z * d, z):
-                w = sin(T * 7); limb(p, [(-40, 60), (-190, 30 + 26 * w), (-330, 66 - 30 * w)], 34, '#E8485A', 8)                      # her scarf
-                with p.at(0, 0, 0, 1):
-                    p.poly([(-900, -900), (900, -900), (900, 230), (-900, 230)], True); p.c.clip(); player(p, T, 0, -40, .92, Q.GRAN, {**PAINTED, 'turn': .55, 'lx': .8, 'mood': 1., 'lid': .30, 'brow': .9, 'cheek': 1., 'tilt': 4 * w}, (.42 + .3 * abs(sin(T * 8)), 1.1), blink=False, body=True)
+                w = sin(T * 7); SKY.plane(p, T, [(0, c, {**PAINTED, 'mood': 1., 'lid': .30, 'brow': .9, 'cheek': 1., 'tilt': 4 * w, **face}, say, .92)])
+                q = Pen
                 sleeve(p, (-96, 96), (-200, 60), (-290, -30 + 16 * w), 62, Q.GRAN['coat'], Q.GRAN['skin'], .9, -60, 1); sleeve(p, (96, 96), (200, 70), (296, -10 - 16 * w), 62, Q.GRAN['coat'], Q.GRAN['skin'], .9, 60, -1)
-                solid(p, [(-300, 236), (-372, 96), (-300, 96), (-226, 214)], '#E8485A', 11); solid(p, [(-330, 226), (-120, 186), (200, 186), (330, 226), (366, 268), (320, 306), (180, 330), (-150, 326), (-300, 284)], '#FFF3D6', 11, -10, -26, .3, .3)
-                for i in range(6): p.oval(-150 + 66 * i, 250, 17, 19).both('#8FD6FF', INK, 7)
-                p.soft([(262, 206), (330, 226), (352, 258), (270, 252)]); p.both('#8FD6FF', INK, 8); solid(p, [(-60, 290), (110, 290), (10, 400), (-150, 400)], '#F6B63C', 11); p.oval(372, 262, 15, 15).both('#E8485A', INK, 7); p.oval(384, 262, 8, 92 * abs(sin(T * 47)) + 8).fill('#FFFFFF', .55)
+
+    def fly(s, T, st):
+        """The three of them outside. He screams, then he does not want it to end."""
+        i = max(j for j, q in enumerate(s.shots) if q[0] <= T + 1e-6); a, n = s.d['loop']; a = s.at(a); u = clamp((T - a) / n); loop = u * u * (3 - 2 * u); joy = ease(ramp(T, a - .3, a + .8)); up = dict(turn=.45, lx=.8, sweat=0.)
+        red = {**up, 'mood': -.6 + 1.6 * joy, 'brow': 1.2, 'pupil': .5 * joy, 'lid': 0., 'knit': .8 * (1 - joy), 'tilt': -6}; blue = {**up, 'mood': -.8 + 1.8 * joy, 'brow': 1.3, 'pupil': .4 * joy, 'lid': 0., 'knit': .9 * (1 - joy), 'tilt': -9}
+        sr = max(s.R.mouth('red', T), (.85 * joy * (.7 + .3 * abs(sin(T * 9))), 1.1)); sb = ((.8 - .1 * joy) * (.8 + .2 * abs(sin(T * 11))), 1.); sg = max(s.R.mouth('gran', T), (.5 * joy, 1.1))
+        return SKY.fly(T, T - s.shots[i][0], float(s.lev[min(int(T * 100), len(s.lev) - 1)]), [(-330, dict(Q.BLUE, hat='none'), blue, sb, .66), (-60, Q.RED, red, sr, .66), (235, dict(Q.GRAN, hat='elf'), {**PAINTED, **up, 'mood': 1., 'lid': .2, 'brow': .9, 'cheek': 1.}, sg, .72)], loop)
 
     def draw(s, T):
-        img = Q.paint(s.state(T))
-        if s.d.get('surf'):
-            q = Pen(); s.surf(q, T); img = k.over(img, q.layer())
+        st = s.state(T); img = s.fly(T, st) if st['sky'] else Q.paint(st)
+        if s.d.get('surf') and not st['sky'] and st['trip1'] > 0:
+            q = Pen(); s.surf(q, T, st); img = k.over(img, q.layer())
         p = Pen(); s.print(p, T); img = k.over(img, p.layer()); return (np.clip(img * k.paper(3, .020, .010), 0, 1) * 255).astype(np.uint8)
 
     def print(s, p, T):
@@ -242,9 +249,13 @@ class Film:
                 t += 1 / 60
         for a, v, d in s.trip:
             if d > .5: x = X(2.2); add(a - .1, (np.sin(2 * pi * (66 * x + 9 * x * x)) + .5 * np.sin(2 * pi * (99 * x + 14 * x * x))) * np.sin(pi * x / 2.2) ** 2, .07); add(a - .1, band(N(x), 900, 7000) * np.sin(pi * x / 2.2) ** 3, .022)
+        for (a, _c, q), z in zip(s.shots, [x[0] for x in s.shots[1:]] + [s.dur]):                   # the engine and the wind, outside
+            if q.get('sky'): x = X(z - a); e = np.interp(x, [0, .25, z - a - .06, z - a], [0, 1, 1, 0]); add(a, (np.sign(np.sin(2 * pi * np.cumsum(96 + 10 * np.sin(2 * pi * .35 * x)) / SR)) * .22 + band(N(x), 300, 2600) * .5) * e, .085)
         for a, name, d in s.gran:
             if name == 'away':
-                for b, m, how in s.d.get('surf', ()): x = X(m + .3); u = x / (m + .3); e = np.sin(pi * np.minimum(1, u)) ** 2.2; f = (118 if how == 'out' else 150) * (1.18 - .36 * u); add(s.at(b) - .1, (np.sign(np.sin(2 * pi * np.cumsum(f) / SR)) * .5 + band(N(x), 300, 3000) * .5) * e, .16 if how == 'out' else .24, .5 * (1 if how == 'out' else -1) * 0)
+                for b, m, how in s.d.get('surf', ()):
+                    if how == 'hover': continue
+                    x = X(m + .3); u = x / (m + .3); e = np.sin(pi * np.minimum(1, u)) ** 2.2; f = (118 if how == 'out' else 150) * (1.18 - .36 * u); add(s.at(b) - .1, (np.sign(np.sin(2 * pi * np.cumsum(f) / SR)) * .5 + band(N(x), 300, 3000) * .5) * e, .16 if how == 'out' else .24, .5 * (1 if how == 'out' else -1) * 0)
             if name == 'shake':
                 for i in range(4): x = X(.30); f = 210 + 40 * (i % 2); y = np.sign(np.sin(2 * pi * np.cumsum(f * (1 - .5 * x) * (1 + .05 * N(x))) / SR)) * (np.sin(2 * pi * 31 * x) > .2); add(a + d * (.12 + .195 * i), band(y, 500, 3200) * np.sin(pi * x / .30), .05, .3 * (-1) ** i)
         return o[:n]
