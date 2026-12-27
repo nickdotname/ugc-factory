@@ -4505,6 +4505,39 @@
    },
    "lyrics_proven": false,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s02-s03_onenight_206785.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s02-s03",
+   "style": "onenight",
+   "seed": 206785,
+   "window": [
+    25.8,
+    67.11
+   ],
+   "plan": {
+    "t0": 25.8,
+    "t1": 67.556
+   },
+   "knobs": {
+    "choice": "night",
+    "duo": "elf",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNotlc+P20QUx7PJVr2uf2RbcfKM42R7i2cc77YIVM+Mm13BgXjG3rYSQm08TqFcUGN7aTmhrlct5zZUQhy7yz8A6j9Q0RVnLnCGA/8Ez9mOnqI3M3H8fnzfJ5hSygPsYhoIJRFxMR/QNOZqInSYF9M8nSjl8TSTeiLDnKqJw21OA8Iwoh5PNpHJWBAIwUjgOczArulTKrDNlRAUwZ4SguEllGAygEPOJ0LA0bVlvajrgtFdXSTj1a0C1une8u0+V6GsU60PEx1yOSQBZ7SPlEupR2aXmOqzfDcRIX8xdJTHpMfKUfLixvzFgKcxTQ+T1x8++u2TJV6/E1JrjcDD4IhAioAHyMR0IlKIhFMy8Nl2msZKZ6nypA5lMUnUaF5N8+KWLMK5niTVdFkf5jqcF6FMPT39ngZeAtVQA3aYnUN+3IyZbUSWQTEipi8U0TGTLkLmlmuKQS74QMQ5Zi4bYCKoCFQbDBRqALUK3FjGlPiwdU2cJTENsLnRbrMkIAPMDOSaiKC1byOn2xl3O87aUM8hFuK2D6bsCKqRQvyhSiEFT6a7xcXSqUrTtP72VV1Vi6LK0izVxVFTL3R1VFXgZ/ClqsgWJ8+qxaIq6qqGdfT4l6KuU+gR9Ono5I/X9aLMYAOXWQ4P1O9XVS++cXAbvE8tn7rE3HDMjbG1trXvuOB3x+6GA/ma3YtMfRMMrkw/sCI45wMCMmvuNm+evDxNib7RnH1Zvvnu7N3jYzWUb47Kk7sn5z+dnaVMjbS+Xf/4/NX582NIee6p4uHq/IfVmWLwCxDP2cPV2d1j7jEx8ZfXyrOvytO1estd2Rzq5qBsri+z2S1bUoIMsjM77nN7NhGg0J38+IN7Gk3cVGklnl6NXtjMnsVQTLo3yy9HuU3IVsew6HITsUtQdmSYCI9uNlOlJr7chqaT+WXV7OfS8/NRxPtOdVC++fr0/MnL1aHWU7X6/PTvn9/99aypMsVsoqd5M83VhCZDf77NdSzKqTzeud+AjRJ19f7q+qPVXgLb0osa8A8egdrLYSL7rQ75tp97kbScbPq7SxGzEKVbfm+LmIbf87mHylEkXQNtdGjXNwMibSoUZlYUwK3NRUw4ZN0b054D0lScM2tMQFQ9rBllfYRb39eEJn006zp404lMnPSd2aWtyEZwGPURaDLq+/Mr0RJs25/3/eNry9X+cnWwXO3NIZeTtNVXprPiAeRVZhoUmaVF0ewkJ3CzqAtd1A/ul2F93hRFeZjWRQlKzlQai3YwYwJoolakZRT0CTNCe8nSeBELds/e4IFwbZ5qFXgEOp5vQxisuV3lfTLfjvIhWw5ZPoykaWBPiRgFscIwpDioJL1v0QpGDOEgTmmIeaiDyIhGwVM+Fr0xBulepk8PlNq8CdLlptPpdPJQak/mxKFdgw5Eead6qWGQHcCF+Ej/c4f7l1j+8a//5fztF8u33ACe6N1c7Ot/P835FfloQPmEU2fLtLaWE4IBRBiZBkJQSYgQBV3fMCzjs16H9X1zbEJD5RVj3DXmRrBBDGSjWa9DbESxAYPPgDDrT/DBsOVffEId9K4qBVEjWe7lzb4qpwo4DCQUlIiJqC44P5Qt50N1wfkqXnP+VptgqFnL+f57zqs154HjLecFC6DpFrngPKhIxUL5a86viXvB+QvuUkzwzrxeVHXu07DlfBO2RDoJ1Z8ZyUPVch4mes15lzMx5NSlrm/4m6TlPPx9OCayOtzj0uNQqXaZVAkSJwi7BGj+P2SDxsM=",
+   "playing": {
+    "vocals": 0.82,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_04.mp4"
   }
  ],
  "menu": {
