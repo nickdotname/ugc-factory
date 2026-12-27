@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T11:34:31.528115Z",
+  "generated_at": "2026-12-27T09:34:12.353075Z",
   "items": [
     {
       "id": "90a7a0cf-ec61-40e0-a74d-9f33c1aceb48",
@@ -479,23 +479,23 @@
       "last_error": null
     },
     {
-      "id": "85e3eeb8-69cc-4ece-9725-e02839251290",
-      "scheduled_for": "2026-12-26T19:26:00-05:00",
-      "rendered_at": "2026-12-25T12:00:02.516965Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-25/85e3eeb8-69cc-4ece-9725-e02839251290.mp4",
-      "caption": "a storm at sea in ASCII, one lightning strike a bar\n7,200 letters a frame, drawn by the python under them\n🎧 Full Ride – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
+      "id": "54be2b1c-ffe1-4745-aa1b-1adbbd28f861",
+      "scheduled_for": "2026-12-27T12:50:00-05:00",
+      "rendered_at": "2026-12-27T09:34:12.353075Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/54be2b1c-ffe1-4745-aa1b-1adbbd28f861.mp4",
+      "caption": "it only looks shaded because some letters are fatter than others\nthe umbrellas have three bars, the cab has the fourth; the code is underneath\n🎧 Subway Maintenance – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.489,
-        "anchor_y": 0.466,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.289,
+        "anchor_y": 0.383,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
         "hue_deg": -0.0,
@@ -505,53 +505,43 @@
         "music_tempo": 1.0,
         "music_tilt_db": -0.0
       },
-      "creative": "full_ride",
+      "creative": "subway_maintenance",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Full Ride – @close__quarters (EDUCATION, out now)",
+      "first_comment": "music: Subway Maintenance · @close__quarters · EDUCATION (2026)",
       "caption_knobs": {},
-      "cover_at_ms": 3500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-6aadb65f-0a53-4a61-85c3-cb2ca62e7079",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T12:50:00-05:00"
-        }
-      ],
+      "cover_at_ms": 7500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
     },
     {
-      "id": "24dce650-88de-41cd-b52f-d2faa4febd2d",
-      "scheduled_for": "2026-12-26T21:38:00-05:00",
-      "rendered_at": "2026-12-26T09:34:29.537789Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-26/24dce650-88de-41cd-b52f-d2faa4febd2d.mp4",
-      "caption": "the snare throws sparks off the brightest letters\n[ascii art] [galaxy] [generative art] [creative coding]\n🎧 Passage (Waiting) – @close__quarters #asciiart #creativecoding #generativeart #codeart #python",
+      "id": "0d465727-4670-40bd-9847-6e290f1145d4",
+      "scheduled_for": "2026-12-27T15:02:00-05:00",
+      "rendered_at": "2026-12-27T09:34:12.353075Z",
+      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-27/0d465727-4670-40bd-9847-6e290f1145d4.mp4",
+      "caption": "a tennis court drawn in letters, in ASCII\nabout a hundred lines of numpy play the rally; it is running under the picture\n🎧 Passage (Waiting) – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
       "title": null,
       "parts": {
-        "hook": "hook_11.mp4",
+        "hook": "hook_12.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.493,
-        "anchor_y": 0.646,
-        "rotate_deg": 0.0,
+        "anchor_x": 0.609,
+        "anchor_y": 0.668,
+        "rotate_deg": -0.0,
         "brightness": -0.0,
         "saturation": 1.0,
-        "hue_deg": -0.0,
+        "hue_deg": 0.0,
         "grain": 0.0,
         "speed": 1.0,
         "mirror": 0.0,
@@ -563,184 +553,13 @@
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "🎧 Passage (Waiting) – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {
-        "kw": "brackets"
-      },
-      "cover_at_ms": 9000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-0608aa0b-68ec-4d48-8c2e-a11a36e6fd4c",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T17:14:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "f24e3ce8-ca2f-4d41-9ad1-32765a67f5ed",
-      "scheduled_for": "2026-12-27T12:50:00-05:00",
-      "rendered_at": "2026-12-26T09:34:29.537789Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-26/f24e3ce8-ca2f-4d41-9ad1-32765a67f5ed.mp4",
-      "caption": "the lanterns glow on the kick; the code is underneath\nASCII, drawn by the code on screen\n🎧 Silver and Gold – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_07.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.53,
-        "anchor_y": 0.703,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "silver_and_gold",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "music: Silver and Gold · @close__quarters · EDUCATION (2026)",
+      "first_comment": "♪ Passage (Waiting) — @close__quarters. fifteen songs on EDUCATION; this is one of them",
       "caption_knobs": {},
-      "cover_at_ms": 5000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-21deb4d7-cf4a-4bfb-bf69-e01a6848ed8b",
-          "last_error": null,
-          "scheduled_for": "2026-12-27T21:38:00-05:00"
-        }
-      ],
+      "cover_at_ms": 8500,
+      "posts": [],
       "captions": {},
       "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "c8acdf21-2992-413d-8297-1682e9e87335",
-      "scheduled_for": "2026-12-27T15:02:00-05:00",
-      "rendered_at": "2026-12-26T09:34:29.537789Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-26/c8acdf21-2992-413d-8297-1682e9e87335.mp4",
-      "caption": "a waterfall in ASCII, and the water never stops\nthe whole picture is letters, and the code that draws it runs underneath\n🎧 Myth of Sisyphus – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_12.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.53,
-        "anchor_y": 0.515,
-        "rotate_deg": -0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": -0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": -0.0
-      },
-      "creative": "myth_of_sisyphus",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "♪ Myth of Sisyphus — @close__quarters. fifteen songs on EDUCATION; this is one of them",
-      "caption_knobs": {},
-      "cover_at_ms": 6000,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-a7afe941-43ec-48cd-a022-d3e4e739a6ff",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T15:02:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
-    {
-      "id": "fc978d6a-e9f3-47bf-ab2a-e8cc48e6d53c",
-      "scheduled_for": "2026-12-27T17:14:00-05:00",
-      "rendered_at": "2026-12-26T09:34:29.537789Z",
-      "video_url": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-26/fc978d6a-e9f3-47bf-ab2a-e8cc48e6d53c.mp4",
-      "caption": "the window seat in ASCII, a city under the wing\n7,200 letters a frame, drawn by the python under them\n🎧 Talk – @close__quarters #asciiart #creativecoding #generativeart #python #textart",
-      "title": null,
-      "parts": {
-        "hook": "hook_19.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.579,
-        "anchor_y": 0.503,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "talk",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Talk – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 4500,
-      "posts": [
-        {
-          "account": "ascii_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-1c6e9967-15a6-4337-9728-397a41b82734",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T17:14:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
