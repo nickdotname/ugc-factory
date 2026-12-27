@@ -1,0 +1,21 @@
+{
+  "about": "Dylan of Close Quarters, filmed on a boat, looks at the camera without talking while the band's song plays. The text asks where people are from, in GIFs.",
+  "ai_voice": false,
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Notta Problem \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "song: Notta Problem by Close Quarters",
+  "channel_id": "17841400966563600",
+  "created_at": "2026-12-27T21:29:15.970048+00:00",
+  "first_comment": null,
+  "id": "igo-4e183471-5620-4d39-9882-34da7e7930d6",
+  "scheduled_for": "2026-12-30T02:00:00+00:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": false,
+  "video_url": "https://factory.nickbenak.com/v/render-tries-2026-12-27/157c9fbe-f83a-49bb-903e-4004629cce31.mp4",
+  "video_volume": null
+}
