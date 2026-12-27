@@ -12,5 +12,5 @@ For each one you want: download the video (the link), post it from @close__quart
 | 4 | algorithm.races | Won't Be the Same Again | 36419 |  |  | - | vacuum kitchen | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4) |
 | 5 | algorithm.races | Notta Problem | 28370 |  |  | - | vacuum hall · greedy | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4) |
 | 6 | digital.petri.dish | Hair of the Dog | 17569 | 0 | 4 | - | satisfy groove · scoop · cocoa · petals | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4) |
-| 7 | psychedelic.station | Epilogue: Dismissal | 1402 | 14 | 2 | - |  | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4) |
-| 8 | tiny.code.loops | Silver and Gold | 1590 | 1 | 14 | - | tinycode julia · editor | [mp4](https://factory.nickbenak.com/v/render-tiny_code-2026-12-24/9ac7cfce-730d-4d4f-a1ca-687f365b39a4.mp4) |
+| 7 | psychedelic.station | Epilogue: Dismissal | 1407 | 14 | 2 | - |  | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4) |
+| 8 | psychedelic.station | Epilogue: Dismissal | 494 | 14 | 3 | - | tripintro grace · Family dinner / the roast is staring · mustard | [mp4](https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4) |
