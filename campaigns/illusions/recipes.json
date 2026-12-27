@@ -10044,6 +10044,46 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "passage_waiting",
+   "file": "passage-waiting_s04_hollow_517039.mp4",
+   "song": "passage-waiting",
+   "section": "s04",
+   "style": "hollow",
+   "seed": 517039,
+   "window": [
+    58.14,
+    76.42
+   ],
+   "plan": {
+    "t0": 58.14,
+    "t1": 74.74,
+    "turns": 5,
+    "turn_s": 3.32,
+    "s_per_frame": 1.37,
+    "trial": true
+   },
+   "knobs": {
+    "paint": "gold",
+    "way": "left",
+    "ask": "watch",
+    "credit": "both",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "print": "eNqllE1O20AUx8URbF8AexyKuqN2jFPYjD9CgLCx41ACUaXaURcFdVHDomUZc4Ik7QUc+QKg+AbYR0iOkB6ib2YcJ9AvEJIVjfPejN9v/u/91/k1kee3JF7k19b5tS3EF49E1mbdC9q2adJ/ZN6tW661WL/tp40Aq+QV18K8e5t5CCs8rqDkIJpfj0NLwDLv7MbT9/f5R8tQaegonp8PQ1XAsGvbzLrxxCa74EAHDtyz2IHwalSVYo14Q0XkgTSJW6mQg4JFgaxZ8Y8ekedEiWMhlsYyxZJL4cXfuXb6k8O+Sz9tvO5DhVmnb0CoomSdaNqJMk8habuD2afB7HzgUq7JUZwzFuDa9POOn7/zMQOByzkJjZKrohgyrWSFS5RIVUWFEiseFs/matXtXtt2TcpVUQmXrbLvYj1IDwouKDjr3kJVtEIhbI5n34aJJUHaB72Vf76fnsWOSkO7w/lFTEKowMyOXcYF8sGBzoILP4OLeymXrZZcju5HFir6cNOf7AdOlagAeiWHg5GHHFWAtNHhID3rkRBkbiiTRYjplTRaxS6Z92thZKNlH1YQfhIX93eu5Xyt7qJcHnC1TCaKGlC9yrZJD0J2veSqj27Thk/mSxZGzfH8a5R6pDBcC4he3TtfJaGoSfRKWR9qCug1PTbZfGG9BdRLvaqK8Yf5euAAj4r/l14PuQytHbTb7NLIsIBei/nCmnmpmYVeG+6V/uVKYx0l9Tb9SPd7soRfIVdzbmrhjeZAUwFXsO0nx37A9KogRzNLvXAVFbKyV1nAL5wvoUx74Dbw22qDb3hMLzpfyz6kftgiVyozP7zL2sTBiOk1hz+vxyMbUT8c/+je5SeBQ0OzC+KHo4ZCpNTdrBkne/RyIHOnnzTcogEoJjntP37IiQUj91S92HwtuOh8odX5wiqK9n1n4RtOLZg0mLMJcO3fT4eJrRQq7Fxmp4MbqwiNTgcTCD3eRTKj/dBd+gYqfePN8/X6BdptbYE=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.74,
+    "bass": 0.89,
+    "other": 0.73
+   },
+   "lyrics_proven": false,
+   "clip": "hook_14.mp4"
   }
  ],
  "odds": {
