@@ -4546,6 +4546,60 @@
    },
    "lyrics_proven": true,
    "clip": "hook_11.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "prologue",
+   "file": "prologue_s06_arcadetake_336578.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "arcadetake",
+   "seed": 336578,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 128.1866,
+    "t1": 152.1866,
+    "route": [
+     "stoop",
+     "court",
+     "store",
+     "park",
+     "diner",
+     "rooftop"
+    ],
+    "stunts": [
+     "orbit",
+     "push",
+     "roll",
+     "whip",
+     "loop"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "open": "stoop",
+    "pace": "six",
+    "light": "night",
+    "grade": "sa",
+    "tag": "levels",
+    "duo": "elf",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNpVU0tvG1UU/g0p5MEGyTOxXdjl3utM+tgwc2fGTneeOzN2ipCw52GnlSoxrzx4COKZSQo7ao+d0B11YlOxgzQNa5SmSGxYVKj8AKASe9RS7kwMgatPR98597N9v3OOXQ44M7nGbO692ZzzmtIpLjizFGn6581OcrERzjWSQs55ffhEXzBVFUupuHtJcWYFfjq3VaRK4BTBUMx9cwk0ZnLNAlCKauey8MnsQmNWaC4Khix06KdmcmGZhJjtIMaVBWeJdMvEuAK33iDdOgkraq/u91atIeUidOltRbh32RguG/w8o+QFgyO9ZfOQMDRNKwVgLJEzngEo55wR5pmo3z7H9n/4YD1KWv2KG1fc/rXdFyftKKlpnq3atWiwlglaNCaj9Sho+0m7N/ms7SetaLvVXbejfisKWqale2viVrkdxbqhakTDoYSIKRkGghASDAWcHghYmjIsxEjAMDvsWQRnxCSQSNhToJAHsKDCeWAuH8D8gjMN3EWgLGJbgbAAnDmejqY5vXA8Ho3p2R0NdsfjvZQcfzUeDbbHew+fPuqPKnf69TujSv+XR76nE0uzTF3xKn5c2zl4P9i31ZPN+PB2fPf3iHZ7eMNONrz+h0fDunf0Wf9o1fdVbe+nTa9Mvr1uuotCvPGdFSjGJWs/MK2WQd0oeSBgZHIadYnLQRwEgqz4Gk9E3KtbJsFGgffKVlRLpxlZglEktJ6s+r266ZX43grtqJm0rcQWyJtBr2aGdOjXt/dbJrXz+OGovxPEtuotD8Z7x6Pd+GDdi3RjvDsYVTrJ5c4BR/yV0WjbosfUiScTqjl82//1U78rE68eP9kIwhX/yWYcSiReDQ434mFdOGxZRLZGe36vRlxOoE8NdnaPIs0oAbpXphyMHw6knkX9erpKH2/t3LdD7NG30Z+QVNXUiIpNmWRQTRGn89LS1DtDmcpoqngcCctmT1M8OUvLRlS3oFL6F0hBUDgH3dSYa5jFZgDmGQlDbNumhXiGHk8AT7vY4xkHAkRxLcJVhlz1GJbJvYKOu7A6C7qIoXuFKrG5SL68YpKCgFgAFnmjKIRY8BWeLpjHKQIEwjwQCwpZMiK6lpxBOONgJUoqhlESIszvr4RJ3UvqYVwzLKqRjaRsJBU3kpvJskcJvY2oF0pokZIMLkfovzgsq2FN7bxz8OBm7+RmfLIZDNvWyx+fPb5x7+h696gSRLdOX3x9uO0H9sZxZIsv/3j+7O7p8y/6D3as7q2f/7ofP/jo9GiA/br22wejsGb9cDrYKjHgohrRx8m4WmS/vz14d26KLzENlm1c1e/gqbcuTC1MX2DYVz7WckoJLORx5ImAQ03aY8QKJcgj2JRFpYQF2nIRZsB8CQqpgIIBeajgdCZ0Dook8oglmAUFUYGMuyZ3ArmzpodrutuikXKZ8jCQaDGpONGSk3Cia0tuIKW7oYmuLrmW5NqiIyFXFw0buZrocLBRQE2pVM3TNzBOianmKdgqSsHns5SSEstnsZoC0qjglNNlySqTqGS3WWQVMb1VJkWUianB9Ev+kaGJcrJ3KW/63DkC2f0/krKbzleW3TW9k/qyrHYrjKUw0DPvmteSaDfM7bQPn5elji6F62qnJTbL2ClLrimZbsm1mS0O0c4onN5czDXmcHU6V51hAGKqr+YAmqpOT1VhZhmkrquZd9oEgNiJTRFlIzvjmZIaRNQymhhPCZzYFFObfwOhLWfV",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "offers": {
