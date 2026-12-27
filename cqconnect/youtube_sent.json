@@ -1,0 +1,18 @@
+{
+ "algorithm.races": [
+  {
+   "id": "igo-e608b677-2230-4201-b1f4-ccd8d7b5bd14",
+   "style": "vacuum",
+   "title": "Same room. Same speed. Which vacuum finishes first?",
+   "at": "2026-12-25T17:58:00+00:00",
+   "views": 484000
+  },
+  {
+   "id": "igo-57d70dcc-d7fc-47a5-822e-24694057b4de",
+   "style": "fight",
+   "title": "Same speed. Different strategies. Who ends up with the most?",
+   "at": "2026-12-26T00:00:00+00:00",
+   "views": 27406
+  }
+ ]
+}
