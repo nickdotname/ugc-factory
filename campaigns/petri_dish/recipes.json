@@ -9218,6 +9218,44 @@
    },
    "lyrics_proven": false,
    "clip": "hook_10.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_wash_641866.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "wash",
+   "seed": 641866,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "t0": 22.92,
+    "land": 11.87,
+    "rows": 10,
+    "row_s": 1.23,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "star",
+    "colours": "lisbon",
+    "line": "3",
+    "songcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrN1L9y0zAYAPB34HiBBt+xSw7tbKmwczYDK5e4K0Midy+N3AegibIyECsjR5tE2bgLdaLMpWm905bmBcrBp9hJ1GNiCfi+8+mP/ck/f7JFR4pUibFWF0qecN4UcVO0Om04lx5tYQebo7RFXUQdj5hA2CHUJb5LCMw6mLimS0xgUiZ+Gbq4aBdTmMJgGa7PZxe3Y2TG3byL0RO0SIVM/tIWLE23GUWmgWGqiBJy8uSImNsXK7pocYZUmC4bcLGwXacg6opeV6Y66cmgUn3FWMh4eBhV96VIFK9X4QiCQPSVGNUgycrlP3BRM7501R3PcnkVx3Z51Fm7sOXyn1eptyGXUDoZ6ARQEDo7usyO+kP5hfg7XE0yOZkOxhpcldfH4X6L8ZgfGA6lyK6Xb7t23tquCrZdlY3Va+Vqp8O1K1XSoAqXhLjMBHRnU3XdleOpmmmZDmVf0bJf2fWDRbA31j58Fvy5D4MX9c3Xy7iu/toFU8ObqZyZW2A5GE9O47jZgm9Z9KX42qC5y6GUEtjwlgvbLt/1bFf9MVq7yp756v+1a3Am5Rksp4zrTMYdIXqJ+ETpbhA1GHsXVmshdhA8Bz9k/DiKDvL/jF0vSpx1vfynL/+Hej10JYXrcxjWwqgR5a64GUfvI0DFxzwSSo7aatSenEt5oRgz3laD8QZLPqz3IdlmK5f+MVfnuUvBT0B9W7o4h7RLV6Zvr5auu+HP+VFauPTdL3VZuBS0bwuX0vPsZumaZPP7rHDNdHZvVsldajyRK9cJB9FevbFXMy7x0XZp2yXTAbwffQ1vKc8z1N9NQOl/AyHyR0A=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "odds": {
