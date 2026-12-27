@@ -8,8 +8,8 @@
    "what": "fuel · greedy",
    "posted": "2026-12-26T22:24:59.814055Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/77c16ae2-f881-4d32-a0d6-c4b14e2fa01d.mp4",
-   "score": 1913.4,
-   "views": 191338
+   "score": 1940.3,
+   "views": 194026
   },
   {
    "handle": "algorithm.races",
@@ -18,8 +18,8 @@
    "what": "campsite · greedy",
    "posted": "2026-12-26T21:08:16.636185Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/6aee8fbe-df1d-49bb-8d55-75b071ecaa54.mp4",
-   "score": 812.6,
-   "views": 81256
+   "score": 856.3,
+   "views": 85626
   },
   {
    "handle": "digital.petri.dish",
@@ -28,8 +28,8 @@
    "what": "groove · scoop · lilac · rings",
    "posted": "2026-12-26T16:07:31.868875Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-23/ddbd175d-8ade-4959-990c-ba25ff510744.mp4",
-   "score": 636.2,
-   "views": 61219,
+   "score": 653.1,
+   "views": 62909,
    "shares": 1,
    "saves": 4
   },
@@ -40,8 +40,8 @@
    "what": "kitchen",
    "posted": "2026-12-26T17:30:03.028363Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-24/0737f563-ec33-425b-915c-7416b9ef7262.mp4",
-   "score": 364.2,
-   "views": 36419
+   "score": 430.6,
+   "views": 43055
   },
   {
    "handle": "algorithm.races",
@@ -50,8 +50,8 @@
    "what": "hall · greedy",
    "posted": "2026-12-27T00:48:27.948319Z",
    "video": "https://factory.nickbenak.com/v/render-algo_races-2026-12-25/0295de51-77cd-462a-9f3e-05696e6ea0bd.mp4",
-   "score": 283.7,
-   "views": 28370
+   "score": 298.4,
+   "views": 29843
   },
   {
    "handle": "digital.petri.dish",
@@ -60,9 +60,21 @@
    "what": "groove · scoop · cocoa · petals",
    "posted": "2026-12-26T18:42:30.953062Z",
    "video": "https://factory.nickbenak.com/v/render-petri_dish-2026-12-24/5dd97725-2acf-483f-a985-679bbf621a6b.mp4",
-   "score": 191.7,
-   "views": 17569,
+   "score": 193.4,
+   "views": 17737,
    "shares": 0,
+   "saves": 4
+  },
+  {
+   "handle": "psychedelic.station",
+   "song": "Epilogue: Dismissal",
+   "style": "tripintro",
+   "what": "grace · Family dinner / the roast is staring · mustard",
+   "posted": "2026-12-26T18:31:28.687193Z",
+   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4",
+   "score": 177.1,
+   "views": 905,
+   "shares": 19,
    "saves": 4
   },
   {
@@ -73,21 +85,9 @@
    "posted": "2026-12-26T21:51:32.500630Z",
    "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/beedb370-24ff-40f2-a594-efe50f906d55.mp4",
    "score": 134.1,
-   "views": 1407,
+   "views": 1410,
    "shares": 14,
    "saves": 2
-  },
-  {
-   "handle": "psychedelic.station",
-   "song": "Epilogue: Dismissal",
-   "style": "tripintro",
-   "what": "grace · Family dinner / the roast is staring · mustard",
-   "posted": "2026-12-26T18:31:28.687193Z",
-   "video": "https://factory.nickbenak.com/v/render-psy_station-2026-12-24/d0751140-e191-4126-b87e-29f28be6986e.mp4",
-   "score": 128.9,
-   "views": 494,
-   "shares": 14,
-   "saves": 3
   }
  ]
 }

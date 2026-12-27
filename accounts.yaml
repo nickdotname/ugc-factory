@@ -563,3 +563,13 @@ accounts:
   #   title_strategy: require                 # Shorts show ~40 characters of a 100-character title
   #   notify_subscribers: false               # on only for a channel posting once or twice a day
   #   slot_offset_min: 0
+
+  # Fed by scripts/yt_mirror.py: the page's best Instagram videos, two a day at most. In no campaign.
+  - name: races_yt
+    network: youtube
+    provider: youtube
+    api_key_secret: YT_REFRESH_TOKEN_1
+    channel_id: UC4A1zSZprqGQZ4dYbMn3Gww
+    post_type: short
+    title_strategy: require
+    notify_subscribers: false

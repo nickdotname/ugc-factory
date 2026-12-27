@@ -66,8 +66,8 @@ with a Desktop client.
      slot_offset_min: 0
    ```
 2. `tests/test_accounts.py`: bump the account count.
-3. The campaign: `accounts: allow [rotation_yt]` and a `title:` on every description record (the hook line);
-   the song credit goes in the description, the first comment is appended to it (Shorts have no first-comment API).
+3. No campaign: `scripts/yt_mirror.py` feeds every channel that is in both `cqconnect/youtube.json` and `accounts.yaml` from
+   its page's best Instagram videos. A channel with videos uploaded by hand gets them listed in `cqconnect/youtube_sent.json`.
 4. Workflows that build publishers (`publish.yml`, `topup.yml`, `metrics.yml`) need the env lines
    `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN_1` … `YT_REFRESH_TOKEN_30` (and `YT_DAILY_UPLOADS` to change
    the cap). Like the `IG_TOKEN_n` slots, they are named once and never edited per account.
