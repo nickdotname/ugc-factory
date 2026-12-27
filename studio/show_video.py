@@ -161,7 +161,7 @@ def main():
     global DAY
     song_dir, day, out = sys.argv[1], int(sys.argv[2]), os.path.abspath(sys.argv[3]); ep = EP.E[day]; n = int(arg('--n', '312')); vdir = arg('--voices'); speed = float(arg('--speed', '1')); DAY = day
     if '--script' in sys.argv: json.dump([[say(l, n) for l, _ in para] for para in ep if para[0] != 'song'], open(out, 'w'), indent=1); print(out); return
-    V = {tuple(v['lines']): v for v in json.load(open(os.path.join(vdir, 'read.json')))}
+    V = {' '.join(v['lines']): v for v in json.load(open(os.path.join(vdir, 'read.json')))}          # by its words, so a line can be cut into two shots after it is read
     M = {m['id']: m for m in json.load(open(os.path.join(HERE, 'punchlines.json'), encoding='utf-8'))['moments']}; tmp = tempfile.mkdtemp(prefix='show-')
     t, shots, lines, stamps, wavs, hit, sung, send, song0, votes, count = .0, [], [], [], [], None, [], 0, 0, {}, [[-1, was(n)]]
     for pi, para in enumerate(ep):
@@ -176,7 +176,7 @@ def main():
                     row.append([w.strip(',.;:"'), round(a - song0, 3)])
                 if row: sung.append(row)
             t = send + .1; continue
-        L = [say(l, n) for l, _ in para]; v = V[tuple(L)]; y, sr = sf.read(os.path.join(vdir, v['wav'])); y = y if y.ndim == 1 else y.mean(1); T = on_words(L, v['heard'], len(y) / sr)
+        L = [say(l, n) for l, _ in para]; v = V[' '.join(L)]; y, sr = sf.read(os.path.join(vdir, v['wav'])); y = y if y.ndim == 1 else y.mean(1); T = on_words(L, v['heard'], len(y) / sr)
         for k, ((_l, x), W) in enumerate(zip(para, T)):              # the reading stays whole; it is only opened up where a line asks for a silence
             a = 0.0 if k == 0 else (T[k - 1][-1][2] + W[0][1]) / 2; b = len(y) / sr if k == len(T) - 1 else (W[-1][2] + T[k + 1][0][1]) / 2; f = os.path.join(tmp, '%d_%d.wav' % (pi, k)); piece = y[int(a * sr):int(b * sr)].copy(); q = int(.006 * sr); piece[:q] *= np.linspace(0, 1, q); piece[-q:] *= np.linspace(1, 0, q); sf.write(f, piece, sr)
             d = len(piece) / sr; end = t + d + x.get('hold', 0) + (.16 if k == len(T) - 1 else 0); at = [(w, round(t + p - a, 3), round(t + r - a, 3)) for w, p, r in W]; wavs.append((f, t, d)); lines.append(dict(who='nar', t0=round(t, 3), t1=round(t + d, 3), env=[], phrases=phrase_rows(at, end)))
