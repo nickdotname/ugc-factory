@@ -11319,6 +11319,50 @@
    },
    "lyrics_proven": true,
    "clip": "hook_16.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s02_tripintro_770556.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "tripintro",
+   "seed": 770556,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "t0": 45.76,
+    "t1": 68.25999999999999,
+    "trial": true
+   },
+   "knobs": {
+    "place": "home",
+    "plot": "haunted",
+    "message": "You close your eyes / and the room melts",
+    "wallpaper": "teal",
+    "flavor": "mandala",
+    "angle": "low",
+    "duo": "santa",
+    "talk": "on",
+    "voice": "on",
+    "reader": "eleven",
+    "acts": "one",
+    "endcard": "off",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_17.mp4"
   }
  ],
  "since": "2026-11-22T07:03:36.615150+00:00",
@@ -12353,9 +12397,16 @@
     "home"
    ],
    "message": [
-    "You take a huge hit / at grandma's funeral",
-    "Mood: Inappropriate / grandma: awake?",
-    "Respect -100 / vibes +100"
+    "You take a huge hit / off to the DMT realm",
+    "Fun +1000 / reality: loading...",
+    "Third eye: OPEN / please do not disturb",
+    "You close your eyes / and the room melts",
+    "You hear colours / Fun: maxed out",
+    "Reality -50 / vibes +500",
+    "The walls breathe / just a little",
+    "Leaving the body / back in 3 minutes",
+    "Mind: expanding / please wait...",
+    "Ego: deleted / vibes: immaculate"
    ],
    "wallpaper": [
     "teal",
@@ -12395,11 +12446,11 @@
     "jesters"
    ],
    "plot": [
-    "eulogy",
-    "casket",
-    "hymn",
-    "replay",
-    "gone"
+    "breathing",
+    "haunted",
+    "lamp",
+    "oven",
+    "second"
    ],
    "acts": [
     "one",
@@ -12704,11 +12755,11 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "sides": null,
    "tripintro": 20,
-   "triptake": 5,
+   "triptake": null,
    "medium": null,
    "harmo": 7,
    "mind": 32,
@@ -12722,7 +12773,7 @@
   "subjects": {
    "sides": 2,
    "tripintro": 20,
-   "triptake": 5,
+   "triptake": null,
    "medium": 6,
    "harmo": 3,
    "mind": 32,
@@ -12742,6 +12793,8 @@
    "tripintro",
    "triptake"
   ],
-  "winners": []
+  "winners": [
+   "triptake"
+  ]
  }
 }
