@@ -24938,6 +24938,62 @@
    },
    "lyrics_proven": false,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-27",
+   "creative": "talk",
+   "file": "talk_s07_songcity_805221.mp4",
+   "song": "talk",
+   "section": "s07",
+   "style": "songcity",
+   "seed": 805221,
+   "window": [
+    139.48,
+    159.69
+   ],
+   "plan": {
+    "t0": 130.691,
+    "t1": 150.363,
+    "tracks": 33,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 8
+     },
+     {
+      "q": "BASS",
+      "bar": 3,
+      "n": 12
+     },
+     {
+      "q": "MELODY",
+      "bar": 5,
+      "n": 4
+     }
+    ],
+    "allbar": 7,
+    "bar": 1.9672,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "snow",
+    "lap": "right",
+    "ask": "song",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNo1VM1z20QUb5z8AbWVDMMtsaQCt8beVYdbbGvXbU+tLK0cesGytKtCD8SWpTVwoYltqVMOQD5s50an+bBvDB+ZhCMXBv4D+GN4CjDzZuent7tP7/d+b1+xrJYraqWqlreVYqWU40ruKVXULRXFA8Y5454GnyZjgRCTASvXtTKmPmPjRDRauNJC/PP5JJNxhFsN3P+gdfTQOX8eDFziN7cr7/L++42uXrbuVbpK8ffX079+nZ4P4xNevrtWrr9nRo+T8xeL+nuVA33L2qi0tC1rXfV3Z/ZuMHh2cvSwYbaT9JAMOOcDNhnLSSxQi5g2sTmbX3GnS5Cdm/N8uThisJXvOqxUQdUGUuvqFtDZVtUG+FG5njMFP3KdgJmAK9sqCQTxSNVGdROVTCHfuIqNGw5uWVjrt/EeNQPqc1q1mprX1AJqcxp1CU1m4XfChi2Xmsy5Wd4Qh/qCnkWEBJz2+ei5OP4yc4JQ86gWihPpXhwQ2qOaR+CWzVjVZjhyqZQnCQsgm4AOfBqEcpKlyZjlBAMCx6anS9vO+QahiGO2ul29c3dlZbO8sllaKTvrO6XC/erajrpyX233+FqdG92kcF9dfbTY3ee6R7QOWrP4659mGx26/hSvtdLXP//x6BuxsSc2PmZfXP397Pvs/cPFix/SD4//ePHjZHd0+enFn1///veLHxcfHV0+Orp89vby8eHswXjx0dv57tHlO3tJc5C2Zze7h9mjb9m9IA0PxPAsC7+TGx1mRCnmMpzMwpNZ+0AafmL0hNHncGU4u37+RtzzuOExPZDD84XRY7rHsOfoflLYVkvbpeJW6c5mobSNFJNU66haA6em1BCI7Q4mak1Ta47KWJwkvE+qLar3yPT05vp6djmV2bcMOSx5Nb++uVmcQ5JJOArjSQhFC/zQtFyt5+KIIp9qQuAuzXXxqNPBCGS9xYpNVeKyAxew+hRXbYL7lHThlqvaxH3JHJ+RLkO+YD2CHCfwKIYKt5hmkdxugf4vtkW+ZbFbsQrFCnQgquYyrdy5WyiWEWrhwo5S1HGDUbtLyjtaqaaV6tj0qdnRV5/ohSc66lHkGWrHWP3swWq/qYFFTcVr6r2mM24HI9rqGCQKcdRG/SY0lcJleixI5Dr7VAVqLCC+60Qu6hsI+hCiRU2nD/Fx3niJjMdt08OQNvIZl1l6MTwZCbGfl4j4LEmz5W+3D8pnkFUyDgFDAZwuRY5rWgieVXGzAATvbCq3vFZuyQJHpYhxg+BKTSvsaKqFb6kR5YlWaLjaxzk1pWMoT3S8H+Kvmqt7zfU9o2C19b2m/hVgqngImQQ9ba57RHlqKBbVLAxnoLCKR+k+1bpkHSTrGKoT4j4oC56mYmF3kolRiEFKkBVyjeXsYu4eMJVJR8D4kvLAFSOZvaEa8AIpPYIDAWGBGsn1IkrNVBumWkdaPisIskythpQ6qVQRFIrCrAiSZMTNFlut4duLGGy9Q9Y7VIe2sXDVYvogc0cyPHJNmA7j+fCtZBNYXchneD53D0NY5bGQJ3MAYNnVHMo+vDh9dbUcnmfyWCI+zM6knM5JLABkVzMxybJfMhYLRy6y81TOlvMzwSMG40uMJYsY/+Sa8AQA7jIAcpolI0G6lHAxv5ijhglmtkytbmomwS0HO/9NyzhOxDiVk1SMExqGvM8Nnhgegccbj90HURIeSPeloHGbj6XRZxseezjmDPohkEYkscgSSCDJIKvsbCgmEmYyUAunczgfcKCZ5XbInFgkYwEn4UfpiUiSTI6EnEgRi2km0yORTrM0zRZLeL8ZzMFsOk9ns8XlMrs6hYAQ5NXF8tUvp8Or0+x/+wfRElTY",
+   "playing": {
+    "vocals": 0.3,
+    "drums": 0.85,
+    "bass": 0.7,
+    "other": 0.55
+   },
+   "lyrics_proven": false,
+   "clip": "hook_11.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -25325,7 +25381,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "allowed": {
    "producer": null,
    "sides": 2,
