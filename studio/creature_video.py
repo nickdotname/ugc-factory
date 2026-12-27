@@ -77,6 +77,11 @@ def food_parts(f):
     if f == 'ice cream': return [rod((0, -.52, 0), .03, (0, .0, 0), .21, wood, S), ball(-.14, .16, 0, .20, pink), ball(.14, .16, 0, .20, (.62, .90, .72)), ball(0, .36, .02, .20, white), ball(0, .56, .05, .07, red)]
     if f == 'cherry': return [ball(-.20, -.20, 0, .19, red), ball(.20, -.26, .03, .19, red), rod((-.20, -.05, 0), .025, (.06, .40, 0), .025, leaf), rod((.20, -.10, 0), .025, (.06, .40, 0), .025, leaf), rod((.08, .40, 0), .05, (.32, .44, 0), .09, leaf)]
     if f == 'light bulb': return [ball(0, .14, 0, .33, (1., .90, .36)), rod((0, -.05, 0), .22, (0, -.20, 0), .15, (1., .90, .36))] + [rod((-.08, y, 0), .085, (.08, y, 0), .085, steel) for y in (-.30, -.38, -.46)]
+    if f == 'whole moon':
+        R0 = random.Random(5); c = (.93, .91, .82); out = [ball(0, 0, 0, .56, c, S)]
+        for _ in range(26):
+            a, b = R0.uniform(-1.25, 1.25), R0.uniform(-1.2, 1.2); q = R0.choice((.04, .05, .07, .10, .13)); d = v3(math.sin(a) * math.cos(b), math.sin(b), math.cos(a) * math.cos(b)); e = d * (.56 - q * .80); out.append((e, q, e, q, (.72, .70, .66) if q > .06 else (.80, .78, .72), S))
+        return out
     if f == 'moon': return [rod((.10 + .32 * math.cos(a), .36 * math.sin(a), 0), .05 + .12 * math.sin((a - 1.1) / 4.1 * math.pi), (.10 + .32 * math.cos(a + .34), .36 * math.sin(a + .34), 0), .05 + .12 * math.sin((a + .34 - 1.1) / 4.1 * math.pi), (1., .92, .60)) for a in np.linspace(1.1, 4.86, 12)]
     if f == 'candle': return [rod((0, -.38, 0), .19, (0, .06, 0), .19, white, S), rod((0, .24, 0), .02, (0, .30, 0), .02, dark, S), rod((0, .36, 0), .085, (.02, .58, 0), .015, (1., .66, .14)), rod((.13, .10, .13), .05, (.13, -.12, .13), .05, white, S)]
     if f == 'water': return [rod((0, -.12, 0), .30, (0, .48, 0), .02, (.30, .66, 1.)), rod((-.12, -.20, .24), .04, (-.16, -.05, .22), .04, white)]
@@ -253,7 +258,7 @@ class Video(Base):
         fc = self.crumb; tum = N_[1] * .6 + N_[2] * .4 + fwd * .1 * H0
         self.sh.prims(parts); self.sh.set(uNB=len(base), uNS=len(base) + len(skin), uN=len(parts), uC=((x0 + w / 2 - W / 2) / U, (H / 2 - y0 - h / 2) / U), uSpan=(w / U, h / U), uHead=(*c, H0), uNE=len(E_), uLook=q['look'], uLid=max(0., lid), uPupil=(1.13 if ask else 1.) + .05 * kick, uHappy=happy)
         ee = np.zeros((8, 4), 'f4'); ee[:len(E_)] = E_; ue = self.sh.prog['uE']; ue.write(ee[:ue.array_length].tobytes()); self.sh.prog['uM'].write(R.astype('f4').tobytes())
-        a = self.sh.rgba(w, h, uCol=col, uBelly=np.clip(col * .55 + .50, 0, 1), uSss=np.clip(col * .8 + np.array([.22, .06, .10]), 0, 1.1), uMouth=(.17 + mo * .25, mo, .55 if mo < .2 else .15, 1.), uSpots=b['spots'], uStripes=b['stripes'], uGlow=b['glow'], uClear=b['clear'], uStars=b['stars'], uMetal=b['metal'], uT=i / FPS, uBeat=kick,
+        a = self.sh.rgba(w, h, uCol=col, uBelly=np.clip(col * .55 + .50, 0, 1), uSss=np.clip(col * .8 + np.array([.22, .06, .10]), 0, 1.1), uMouth=(.17 + mo * .25, mo, .55 if mo < .2 else .15, 1.), uSpots=b['spots'], uStripes=b['stripes'], uGlow=b['glow'] * (.34 if b['spots'] > .5 else 1.), uClear=b['clear'], uStars=b['stars'], uMetal=b['metal'], uT=i / FPS, uBeat=kick,
                          uHeart=(*(N_[1] + (fwd * .30 + up * .10) * H0), (.19 + .06 * kick) * H0), uFood=(*tum, .30 * H0 * full), uFoodC=fc); return a, x0, y0, L(0, .92, .12), r, H0
 
     def sprite(self, f, s=360):
@@ -303,8 +308,12 @@ class Video(Base):
             for q in (-.36, -.12, .12, .36): m *= np.clip(np.hypot(xx - w * (.5 + q + .04 * (k % 2)), yy - (t + g * (.10 + .34 * k + .10 * abs(q)))) - g * .25, 0, 1)
         return s * m[..., None]
 
+    def dark(self, i):
+        """0 day .. 1 night: it swallowed the moon."""
+        return ease((i - self.T['bite'][2]) / 12.) * (1 - .30 * ease((i - self.T['pop']) / 10.)) if self.meal and self.meal.get('thing') in C.NIGHT and i >= self.T['bite'][2] else 0.
+
     def picture(self, i):
-        T, q = self.T, self.pose[i]; top, low, sand = WATERS[self.water]; k = float(self.kick[min(i, len(self.kick) - 1)]); b = self.shape(i); c = q['pos']
+        T, q = self.T, self.pose[i]; top, low, sand = WATERS[self.water]; nt = self.dark(i); top, low, sand = [tuple(a + (b * z - a) * nt for a, b in zip(c, (.10, .16, .40))) for c, z in ((top, 1.), (low, .30), (sand, .9))]; k = float(self.kick[min(i, len(self.kick) - 1)]); b = self.shape(i); c = q['pos']
         bg = self.wsh.render(uT=i / FPS, uBeat=k, uLight=1. - .22 * b['glow'], uTop=top, uLow=low, uSand=sand, uShadow=(c[0], c[2] - .4, .55 + .45 * max(0, 1 - (c[1] + 1) / 3)), uCam=(0, 0)); img = cv2.resize(bg, (W, H), interpolation=cv2.INTER_LINEAR)
         for f, x, y, r, v, life in self.bub:
             t = i - f
@@ -331,7 +340,7 @@ class Video(Base):
             for j, f in enumerate(T['bite']): self.bits(img, f, i, fx, fy, (.98, .93, .84), j)
         elif i < T['gulp']:
             n = sum(i >= f for f in T['bite']); fx, fy = P2(c[0] * ease(i / T['bite'][0]), self.falls(i)); word = not self.meal.get('thing')
-            if n < 3: self.put(img, self.bitten(self.food['meal'], n), fx, fy - 8 * self.beat[i], .86 if word else .70, (3 if word else 9) * math.sin(i * .15))
+            if n < 3: self.put(img, self.bitten(self.food['meal'], n), fx, fy - 8 * self.beat[i] + (-40 + 185 * ease(i / T['bite'][0]) if self.meal.get('thing') == 'whole moon' else 0), 1.2 if self.meal.get('thing') == 'whole moon' else .86 if word else .70, (3 if word else 9) * math.sin(i * .15))
             for j, f in enumerate(T['bite']): self.bits(img, f, i, fx, fy - 60, self.crumb, j)
         else: self.bits(img, T['pop'], i, *P2(c[0], c[1]), tuple(min(1., x * 1.15) for x in self.new['color']), 4, 1.8)
         if T['ask'] + 6 <= i < T['lunge'] + 6: self.thought(img, i, T['ask'] + 6)

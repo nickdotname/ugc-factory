@@ -31,7 +31,7 @@ CHANGES = {
     'metal': (1.0, 1.0, 'It turned to metal.', ''), 'leaves': (3, 6, 'It is sprouting.', 'It is sprouting more.'), 'ears': (1.0, 1.0, 'It grew ears.', ''), 'fat': (.5, 1.0, 'It got very round.', 'It got even rounder.'),
     'zoom': (.5, 1.5, 'It cannot sit still.', '')}
 SPARE = ['eyes', 'legs', 'spots', 'tail', 'stripes', 'fins', 'ears', 'horns', 'stars', 'frills', 'spikes', 'leaves', 'fat', 'eye', 'puffs', 'glow', 'zoom']      # when a thing's own changes are used up
-HUES = {'red': (1.0, .20, .12), 'orange': (1.0, .52, .10), 'yellow': (1.0, .86, .14), 'green': (.30, .82, .24), 'mint': (.24, .95, .64), 'blue': (.20, .42, 1.0), 'purple': (.62, .28, .95), 'pink': (1.0, .42, .66), 'white': (.96, .93, .92), 'brown': (.60, .36, .20), 'grey': (.62, .66, .74)}
+HUES = {'moon': (.70, .76, .95), 'red': (1.0, .20, .12), 'orange': (1.0, .52, .10), 'yellow': (1.0, .86, .14), 'green': (.30, .82, .24), 'mint': (.24, .95, .64), 'blue': (.20, .42, 1.0), 'purple': (.62, .28, .95), 'pink': (1.0, .42, .66), 'white': (.96, .93, .92), 'brown': (.60, .36, .20), 'grey': (.62, .66, .74)}
 
 # group: (what it does, best first; colour or None; words that belong to it)
 GROUPS = {
@@ -52,7 +52,7 @@ THINGS = {
     'hot pepper': ('spicy', 'horns', 'red', 'pepper chili chilli jalapeno'), 'hot sauce': ('spicy', 'zoom', 'red', 'sriracha tabasco'), 'garlic': ('spicy', 'spikes', 'white', ''), 'onion': ('spicy', 'eye', 'purple', ''),
     'spoon': ('metal', 'metal', 'grey', ''), 'key': ('metal', 'horns', 'yellow', 'keys'), 'magnet': ('metal', 'horns', 'red', 'magnets'), 'coin': ('metal', 'metal', 'yellow', 'coins money gold'),
     'donut': ('sweet', 'spots', 'pink', 'doughnut'), 'candy': ('sweet', 'stripes', 'pink', 'candies sweets'), 'ice cream': ('sweet', 'frills', 'pink', 'icecream gelato'), 'strawberry': ('sweet', 'frills', 'pink', 'strawberries'), 'cherry': ('sweet', 'eyes', 'red', 'cherries'),
-    'light bulb': ('light', 'glow', 'yellow', 'lightbulb bulb lamp'), 'moon': ('light', 'glow', 'white', ''), 'candle': ('light', 'glow', 'orange', ''), 'star': ('light', 'stars', 'yellow', 'stars'),
+    'light bulb': ('light', 'glow', 'yellow', 'lightbulb bulb lamp'), 'moon': ('light', 'glow', 'white', ''), 'whole moon': ('light', 'glow', 'moon', ''), 'candle': ('light', 'glow', 'orange', ''), 'star': ('light', 'stars', 'yellow', 'stars'),
     'ice cube': ('water', 'clear', None, 'ice'), 'water': ('water', 'clear', 'blue', 'raindrop'), 'fish': ('water', 'fins', 'orange', 'goldfish'), 'kelp': ('water', 'fins', 'green', 'seaweed'), 'algae': ('water', 'glow', 'mint', ''),
     'drum': ('music', 'ears', 'red', 'drums'), 'guitar': ('music', 'stripes', 'orange', ''), 'bell': ('music', 'ears', 'yellow', 'bells'), 'headphones': ('music', 'ears', 'purple', 'earphones'),
     'carrot': ('plants', 'eye', 'orange', 'carrots'), 'potato': ('plants', 'eyes', 'brown', 'potatoes'), 'mushroom': ('plants', 'spots', 'red', 'mushrooms'), 'flower': ('plants', 'frills', 'pink', 'flowers daisy'), 'cactus': ('plants', 'spikes', 'green', ''),
@@ -96,6 +96,9 @@ _NAMES = {w: n for n, (_, _, _, more) in THINGS.items() for w in [n, *more.split
 _WORDS = {w: g for g, (_, _, words) in reversed(list(GROUPS.items())) for w in words.split()}
 
 
+NIGHT = {'whole moon': 'It is the moon now.'}               # who eats this puts the light out, and is the light (creature_video.py)
+
+
 def meal(comment, group=None):
     """A comment as a meal: dict(said, name, thing or None, group). `thing` has a picture; without one it comes in as its letters. How the group was
     found is in `by`: thing, word, spelling, or guess (nothing near: the same one every time for the same word; look at it, and set --group)."""
@@ -105,6 +108,7 @@ def meal(comment, group=None):
     # a picture only when it is what the comment asks for ('two pizzas', not 'a pizza oven' and not 'my old car keys and a sofa')
     small = {'my', 'your', 'our', 'his', 'her', 'big', 'giant', 'huge', 'tiny', 'small', 'little', 'hot', 'cold', 'old', 'new', 'raw', 'two', 'three', 'ten', 'hundred', 'thousand', 'million', 'of', 'a', 'slice', 'piece', 'bowl', 'bag', 'box', 'cup', 'pile', 'red', 'green', 'blue', 'super', 'very', 'really', 'more', 'spicy'}
     rest = ' '.join(w[next((k for k, x in enumerate(w) if x not in small), max(0, len(w) - 1)):]); hit = next((_NAMES[x] for x in (name, rest, rest[:-1] if rest.endswith('s') else rest) if x in _NAMES), None)
+    if hit == 'moon' and re.search(r'\b(?:whole|entire|full)\b', said, re.I): hit = 'whole moon'
     if hit: return dict(said=said, name=name, thing=hit, group=group or THINGS[hit][0], by='thing')
     by = 'word'; g = next((_WORDS[k] for x in spans for k in (x.replace(' ', ''), x.replace(' ', '')[:-1] if x.endswith('s') else x) if k in _WORDS), None) or next((THINGS[_NAMES[x]][0] for x in spans if x in _NAMES), None)
     if not g:
@@ -125,6 +129,7 @@ def eat(b, m):
         far = lambda h: sum((x - y) ** 2 for x, y in zip(HUES[h], b['color'])); hue = hue if hue and far(hue) > .25 else max(HUES, key=far)
     says = 'It turned %s.' % hue
     if k: step, cap, once, again = CHANGES[k]; out[k] = min(cap, round(b[k] + step, 4)); says = again if again and b[k] > START[k] else once
+    if m.get('thing') in NIGHT: says = NIGHT[m['thing']]; out['spots'] = 1.0
     if hue: out['color'] = tuple(round(x + (y - x) * .78, 4) for x, y in zip(b['color'], HUES[hue]))
     return out, says
 
