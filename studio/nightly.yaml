@@ -1312,10 +1312,10 @@ targets:
     join: 24
   - campaign: algo_races     # studio/league_video.py (2026-12-24): Vacuum League, the same four vacuums, a new room a race, points, a final on day 7
     style: league            # Paused until Dylan has seen day 1. When it goes live: style_quota league: 1 first in the list, and take sinksort's slot
-    paused: false            # off by per_night 0 (which also keeps the made day 2 from being booked): 2026-12-27 page pass: 2,443 (n=1) beside 46K-195K for the plain cleaning races of the same day; day 2 is made, not posted. Was live 2026-12-24 (Dylan: "And yes to all of those")
+    paused: false            # live 2026-12-24: Dylan saw the sample and said yes ("And yes to all of those")
     first: true              # profile has to show the days in order. `first`: booked before the backlog, so it can go out the day it was made (src/cli.py).
     trial: false
-    per_night: 0
+    per_night: 1
     join: 24
   - campaign: algo_races     # studio/mower_video.py (2026-12-24): vacuum's race on a long lawn, every mower leaves its stripes
     style: mower             # Paused until Dylan has seen the sample. When it goes live: 1 a day as trials, style_quota mower: 1, and take
