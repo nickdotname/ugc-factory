@@ -228,7 +228,8 @@ def main():
     if r.returncode: sys.exit('mix failed: ' + r.stderr[-600:])
     if sfx:          # the little sounds, under the voice
         import sfx as SX; mix = SX.lay(mix, SX.track(sfx, dur, os.path.join(tmp, 'fx.wav')), os.path.join(tmp, 'mfx.wav'), -14.0)
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled,apad', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-maxrate', '8M', '-bufsize', '16M', '-pix_fmt', 'yuv420p', '-af', 'volume=5dB,alimiter=limit=0.89:attack=3:release=60:level=disabled,apad', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', out], check=True)
+    # 128k: over that Buffer says it encodes a video again before it hands it on
     why = faults(out, round(dur * 30))          # -shortest cuts to the shorter one: the sound is padded (apad), or a few ms missing at its end cost day 5 its last frame
     if why: os.remove(out); sys.exit('the finished episode is not whole: ' + why)
     json.dump(dict(knobs=dict(day=day), plan=dict(t0=round(song0, 3), t1=round(song0 + dur, 3), n=n)), open(out[:-4] + '.json', 'w')); shutil.rmtree(tmp, ignore_errors=True); print('done', out)

@@ -154,3 +154,10 @@ def test_a_pose_the_runner_always_tears_is_held_over(tmp_path):
         assert SV.mend(f) and SV.faults(f, 30) == ""
         os.remove(f)
     assert not SV.mend(make("b.mp4", "between(n,5,20)")), "half a second is not one pose"
+
+
+def test_the_light_that_is_squeezed_is_opened_again():
+    """clay.html squeezes the light before a pixel's samples are averaged; without the other half the picture is grey."""
+    assert PAGE.count("gl_FragColor.rgb /= 1. + max(") == 1 and PAGE.count("a /= max(1. - max(") == 1
+    assert "was = 'a = a * 1.02;'" in PAGE and PAGE.count("a = a * 1.02;") == 2      # the line it opens before is still there
+    assert "dFdx(cl)" not in PAGE, "bumps from dFdx(height) come out in 2x2 blocks"
