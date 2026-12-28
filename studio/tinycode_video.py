@@ -466,7 +466,9 @@ class Video:
             if show != line:
                 if left <= 0: d.rectangle((x + 2, y + 4, x + 16, y + self.lh - 6), fill=(236, 238, 245))
                 break
-        noun = NOUNS.get(self.prog); d.text((40, 1112), '%d lines of python %s' % (len(self.lines), 'draw this ' + noun if noun else 'draw all of this'), font=self.f_wide, fill=(250, 250, 252), anchor='lm')
+        noun = NOUNS.get(self.prog); head = '%d lines of python %s' % (len(self.lines), 'draw this ' + noun if noun else 'draw all of this')
+        room = 1036 - d.textlength('t = 00.00', font=self.f_t) - 28 - 40; wide = d.textlength(head, font=self.f_wide)       # never into the clock
+        d.text((40, 1112), head, font=self.f_wide if wide <= room else self.f_wide.font_variant(size=int(self.f_wide.size * room / wide)), fill=(250, 250, 252), anchor='lm')
         d.text((1036, 1112), 't = %5.2f' % (i / FPS + self.ahead), font=self.f_t, fill=(255, 121, 198), anchor='rm')
         d.text((40, 1536), self.credit, font=self.f_ui, fill=(214, 216, 226), anchor='lm')
         return np.asarray(im)

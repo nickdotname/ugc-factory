@@ -45,9 +45,9 @@ def test_one_toy_turns_the_wrong_way_and_the_loop_closes():
     assert _rd('studio', 'spinodd_video.py').count('answer=') == 1                               # kept for us in the recipe, never drawn
 
 
-def test_the_wide_layout_waits_for_dylan_and_the_new_programs_run():
+def test_the_wide_layout_is_the_only_one_and_the_new_programs_run():
     t = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'tinycode'][0]
-    assert t['retire']['layout'] == ['wide']
+    assert t['retire']['layout'] == ['editor']       # 2026-12-27 Dylan: full width from now on
     t = [t for t in yaml.safe_load(_rd('studio', 'nightly.yaml'))['targets'] if t['style'] == 'illusion' and t['campaign'] == 'illusions'][0]
     assert t['retire']['stage'] == ['lit']
     np = pytest.importorskip('numpy'); pytest.importorskip('cv2'); pytest.importorskip('PIL'); pytest.importorskip('librosa')

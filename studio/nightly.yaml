@@ -550,6 +550,13 @@ targets:
     per_night: 1
     weekly: 2                  # eight states to start from, one map
     join: 18
+  - campaign: circle_atlas     # @fourier.reveal: a gear, a ring and a pen until the line meets itself (studio/gears_video.py, 2026-12-27; six makers of these have 16M to 40M views)
+    style: gears
+    paused: false              # live 2026-12-27: Dylan saw the sample ("These are good")
+    dice: {gear: {'52': 3, '42': 3, '40': 1, '56': 1, '60': 0, '36': 0}}   # the fuller flowers lead (24, 16, 12 petals; 8 looks empty)
+    experiment: true
+    per_night: 1
+    join: 18
   - campaign: circle_atlas     # @fourier.reveal: GUESS WHO, a public-domain portrait drawn by Fourier circles (studio/portrait_video.py; from PR #414)
     style: portrait
     paused: true               # until Dylan has seen a sample; then it takes `morph`'s slot (morph 151, n = 5, against reveal 170)
@@ -595,6 +602,13 @@ targets:
     experiment: true
     per_night: 0
     join: 18
+  - campaign: museum_zoom     # studio/artstory_video.py (2026-12-27): one person in one painting, told line by line (the build behind 11.7M, 4.3M and 1.6M on other art pages)
+    style: artstory
+    paused: true               # until Dylan has seen the sample. One story so far (studio/artstory/works.json), so stay paused and book it by hand until there are more
+    experiment: true
+    per_night: 1
+    weekly: 1
+    join: 34
   - campaign: museum_zoom     # studio/detail_video.py: hidden details of famous paintings, found by hand and checked (review 2026-12-21)
     style: detail
     experiment: true
@@ -1046,7 +1060,7 @@ targets:
     # 2026-12-23: sixteen new programs live (studio/tinycode_fresh.py; Dylan saw the sheet: "the other videos etc are perfect").
     # 2026-12-26 (docs/brain/reviews/2026-12-26-slowing-pages.md): knot, rose, sunflower, heart and symbols passed 450 views on 3 of 15 since
     # 12-14, every other program on 49 of 58. One thin line on black: what the retired ones above were too.
-    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph, knot, rose, sunflower, heart, symbols], layout: [wide]}
+    retire: {program: [lissajous, galaxy, ridges, orbits, interference, tunnel, spirograph, knot, rose, sunflower, heart, symbols], layout: [editor]}   # 2026-12-27 Dylan: the picture fills the phone's width from now on
     # Three of the five a night are the winners (no program twice in a night: mix_for keeps a group's pick off tonight's
     # and, where it can, the window's programs); the other two are the learner's (attractor, rose, knot, sunflower...).
     # 2026-12-14: six new programs of the two kinds that win (dense: julia, voronoi, kaleido, flow; a process that ends:
@@ -1060,7 +1074,7 @@ targets:
     # 2026-12-27 (first two seconds, n=86 since 12-10): sort 46% (4 of 4 over 1,200), tiles 53% (n=9), plasma 54% (n=9): two a night; the page's
     # other full squares (flow 56, seeds 57, voronoi 57, metaballs 61, julia 61) one; kaleido (66%, n=3) only as the learner's pick. palette ice 53% (n=16)
     # against 60-63% for the others, and 12 of 14 over 800 with the retired programs left out (32 of 49): it leads.
-    dice: {palette: {ice: 3, neon: 2, sunset: 1, acid: 1}}
+    dice: {palette: {ice: 3, neon: 2, sunset: 1, acid: 1}, layout: {wide: 1, editor: 0}}
     mix: {program: {'sort|tiles|plasma': 2, 'seeds|metaballs|flow|voronoi|julia': 1}, opener: {live: 5}}   # live 2026-12-21; since 2026-12-22 every opener has the picture running on frame 0 (none: the program whole; live: typed in; fast: in 0.6 s)
     trial: {program: [seeds, metaballs, flow, voronoi, julia]}   # 2026-12-27: sort joined the winners
     # nightly.py window_of now caps the no-repeat window at live programs - per_night, so several a night
@@ -1676,6 +1690,7 @@ targets:
     paused: false  # live 2026-12-22: Dylan saw the samples and said yes
     experiment: true
     per_night: 1
+    weekly: 1                  # 2026-12-27: its daily slot went to gears
     join: 24
   - campaign: stare_lab        # stare-at-the-dot illusions (studio/stare_video.py)
     style: stare
