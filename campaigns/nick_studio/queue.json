@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-27T11:55:24.858143Z",
+  "generated_at": "2026-12-28T09:33:57.577383Z",
   "items": [
     {
-      "id": "cfa8b9fa-8686-4ffa-a55f-fb9c7cacf8ab",
-      "scheduled_for": "2026-12-27T17:30:00-05:00",
-      "rendered_at": "2026-12-27T09:33:21.736563Z",
-      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-27/cfa8b9fa-8686-4ffa-a55f-fb9c7cacf8ab.mp4",
-      "caption": "creative differences\nMyth of Sisyphus – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
+      "id": "768269f4-0cad-4293-88b8-039978b7a3f5",
+      "scheduled_for": "2026-12-28T17:30:00-05:00",
+      "rendered_at": "2026-12-28T09:33:57.577383Z",
+      "video_url": "https://factory.nickbenak.com/v/render-nick_studio-2026-12-28/768269f4-0cad-4293-88b8-039978b7a3f5.mp4",
+      "caption": "every band has one of these conversations\nFixation – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop",
       "title": null,
       "parts": {
-        "hook": "hook_03.mp4",
+        "hook": "hook_04.mp4",
         "bodies": "",
         "music": "",
         "music_offset_sec": "0"
       },
       "treatment": {
         "zoom": 0.0,
-        "anchor_x": 0.309,
-        "anchor_y": 0.348,
+        "anchor_x": 0.63,
+        "anchor_y": 0.272,
         "rotate_deg": 0.0,
         "brightness": -0.0,
         "saturation": 1.0,
@@ -28,30 +28,20 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "creative": "myth_of_sisyphus",
+      "creative": "fixation",
       "overlay": null,
       "accounts": null,
       "lineup_id": null,
       "variants": {},
-      "first_comment": "this is Myth of Sisyphus, from the album EDUCATION by @close__quarters",
+      "first_comment": "🎧 Fixation by @close__quarters, off EDUCATION",
       "caption_knobs": {},
-      "cover_at_ms": 2500,
-      "posts": [
-        {
-          "account": "nickdotname_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "6b316f79099bea9d032de5b9",
-          "last_error": null,
-          "scheduled_for": "2026-12-28T17:30:00-05:00"
-        }
-      ],
+      "cover_at_ms": 5000,
+      "posts": [],
       "captions": {
-        "instagram": "creative differences\nMyth of Sisyphus – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Myth of Sisyphus — Close Quarters · EDUCATION"
+        "instagram": "every band has one of these conversations\nFixation – @close__quarters · EDUCATION out now #bandhumor #cartoon #newmusic #indiemusic #psychedelichiphop\n\n🎧 Fixation — Close Quarters · EDUCATION"
       },
       "titles": {},
-      "status": "pushed",
+      "status": "pending",
       "attempts": 0,
       "buffer_post_id": null,
       "last_error": null
