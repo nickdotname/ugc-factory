@@ -5,7 +5,7 @@ import base64, hashlib, json, os, sys, urllib.error
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import cast, eleven as E
 
-CAP, TODAY, RATE = 4450, 1850, {      # Dylan's yeses: the cave (365) and about 2,300 for the rest, 2026-12-26; about 200 for video 2's scene 1 and about 1,800 for its other scenes, 2026-12-27
+CAP, TODAY, RATE = 4600, 1910, {      # Dylan's yeses: the cave (365) and about 2,300 for the rest, 2026-12-26; about 200 for video 2's scene 1 and about 1,800 for its other scenes, 2026-12-27; about 150 for video 3's scene 1, 2026-12-27
     'eleven_v4': .40, 'eleven_v4_turbo': .20}
 cast.PAGES['youtube'] = dict(account='youtube', live=False, night=3200, model='eleven_v4', mood='plain', roles={})
 
