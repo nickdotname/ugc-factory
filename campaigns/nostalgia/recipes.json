@@ -4608,6 +4608,72 @@
    },
    "lyrics_proven": true,
    "clip": "hook_12.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "recess_rewind",
+   "file": "recess-rewind_s01_inside_157043.mp4",
+   "song": "recess-rewind",
+   "section": "s01",
+   "style": "inside",
+   "seed": 157043,
+   "window": [
+    0.42,
+    17.83
+   ],
+   "plan": {
+    "t0": 0.4209,
+    "t1": 14.504233333333334,
+    "route": [
+     "bedroom",
+     "book",
+     "tank",
+     "play",
+     "globe",
+     "bedroom"
+    ],
+    "seen": {
+     "1 book": [
+      2.542,
+      3.583
+     ],
+     "2 tank": [
+      4.708,
+      5.083
+     ],
+     "3 play": [
+      7.417,
+      8.042
+     ],
+     "4 globe": [
+      10.458,
+      11.333
+     ],
+     "5 bedroom": [
+      12.792,
+      12.917
+     ]
+    },
+    "line": "a yellow duck is hiding in every toy",
+    "trial": true
+   },
+   "knobs": {
+    "route": "book",
+    "hunt": "duck",
+    "words": "hunt",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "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",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.49,
+    "bass": 0.67,
+    "other": 0.67
+   },
+   "lyrics_proven": false,
+   "clip": "hook_10.mp4"
   }
  ],
  "menu": {
@@ -5168,14 +5234,14 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": 2,
    "defrag": null,
    "liminal": 5,
    "inside": null,
    "corner": 3,
-   "onenight": null,
+   "onenight": 3,
    "memory": 17,
    "memorytake": null,
    "dream": 3
@@ -5193,9 +5259,7 @@
   },
   "extra": [
    "corner",
-   "inside",
-   "memory",
-   "onenight"
+   "inside"
   ],
   "winners": []
  }
