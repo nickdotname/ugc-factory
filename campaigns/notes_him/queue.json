@@ -1,59 +1,6 @@
 {
-  "generated_at": "2026-12-27T11:55:27.366146Z",
+  "generated_at": "2026-12-28T09:34:18.311334Z",
   "items": [
-    {
-      "id": "42e9d44f-55e2-4d5f-a851-eb4bc25e81b3",
-      "scheduled_for": "2026-12-26T15:23:00-05:00",
-      "rendered_at": "2026-12-26T11:08:55.147343Z",
-      "video_url": "https://factory.nickbenak.com/v/render-notes_him-2026-12-26/42e9d44f-55e2-4d5f-a851-eb4bc25e81b3.mp4",
-      "caption": "its different\n🎧 Epilogue: Dismissal – @close__quarters #skater #skatelife #relatable #mood",
-      "title": null,
-      "parts": {
-        "hook": "hook_08.mp4",
-        "bodies": "",
-        "music": "",
-        "music_offset_sec": "0"
-      },
-      "treatment": {
-        "zoom": 0.0,
-        "anchor_x": 0.668,
-        "anchor_y": 0.321,
-        "rotate_deg": 0.0,
-        "brightness": -0.0,
-        "saturation": 1.0,
-        "hue_deg": 0.0,
-        "grain": 0.0,
-        "speed": 1.0,
-        "mirror": 0.0,
-        "music_tempo": 1.0,
-        "music_tilt_db": 0.0
-      },
-      "creative": "epilogue_dismissal",
-      "overlay": null,
-      "accounts": null,
-      "lineup_id": null,
-      "variants": {},
-      "first_comment": "🎧 Epilogue: Dismissal – @close__quarters (EDUCATION, out now)",
-      "caption_knobs": {},
-      "cover_at_ms": 4000,
-      "posts": [
-        {
-          "account": "him_ig",
-          "network": "instagram",
-          "status": "pushed",
-          "attempts": 0,
-          "buffer_post_id": "igo-73011445-89c4-420b-9572-b69d67ea427b",
-          "last_error": null,
-          "scheduled_for": "2026-12-29T20:23:00-05:00"
-        }
-      ],
-      "captions": {},
-      "titles": {},
-      "status": "pushed",
-      "attempts": 0,
-      "buffer_post_id": null,
-      "last_error": null
-    },
     {
       "id": "99fcb060-ed75-4592-8a5b-dee351d58cd6",
       "scheduled_for": "2026-12-26T20:23:00-05:00",
