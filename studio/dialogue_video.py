@@ -252,7 +252,9 @@ def foley(d, N, SR, a):
         if i < 0: c = c[-i:]; i = 0
         c = c[:max(0, N - i)]; y[i:i + len(c), 0] += c * (1 - max(0, pan)); y[i:i + len(c), 1] += c * (1 + min(0, pan))
     for k, (t0, t1, g) in (d.get('room') or {}).items():
-        i, j = max(0, int((t0 - a) * SR)), min(N, int((t1 - a) * SR)); n = j - i; e = np.minimum(1, np.minimum(np.arange(n), np.arange(n)[::-1]) / (SR * .04))
+        i, j = max(0, int((t0 - a) * SR)), min(N, int((t1 - a) * SR)); n = j - i
+        if n <= 0: continue                              # over before this part of the film begins
+        e = np.minimum(1, np.minimum(np.arange(n), np.arange(n)[::-1]) / (SR * .04))
         if k == 'rain': x = np.stack([low(rng.uniform(-1, 1, n), 2600) + .5 * low(rng.uniform(-1, 1, n), 400) for _ in range(2)], 1) * .5
         elif k == 'wind': q = np.arange(n) / SR; x = np.stack([low(rng.uniform(-1, 1, n), 420) * (1 + .5 * np.sin(2 * np.pi * .31 * q + p)) for p in (0, 1.1)], 1) * 1.6
         else: q = np.arange(n) / SR; x = (sum(np.sin(2 * np.pi * f * q) * v for f, v in ((60, .5), (120, 1), (180, .3), (240, .4), (361, .12))) * .4)[:, None].repeat(2, 1)
