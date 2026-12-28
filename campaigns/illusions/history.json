@@ -9077,8 +9077,10 @@
         "music_tempo": 1.0,
         "music_tilt_db": 0.0
       },
-      "buffer_post_id": null,
-      "post_ids": {},
+      "buffer_post_id": "igo-51edaf27-4f16-4085-b142-0a47e0d81e4c",
+      "post_ids": {
+        "illusions_ig": "igo-51edaf27-4f16-4085-b142-0a47e0d81e4c"
+      },
       "overlay": null,
       "lineup_id": null,
       "variants": {},
