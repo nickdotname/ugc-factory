@@ -69,11 +69,39 @@ def beard(h, rgb):
     V = [P[v] + N_[v] * ((.0045 + .006 * np.clip((mz - .015 - P[v][2]) / .03, 0, 1)) if ok[v] else -.001) for v in sel]; n = C.N('beard'); p = n.new('TexCoord').outputs['Object']; w = n.noise(n.new('Mapping', None, Vector=p, Scale=(420, 420, 90)).outputs[0], 1.0, 3.0, .7); c = tuple((x / 255) ** 2.2 for x in rgb); m = n.done(n.bsdf(n.ramp(w, (.3, tuple(x * .35 for x in c)), (.7, tuple(min(1, x * 1.5) for x in c))), .75, n.bump(w, .004), spec=.2)); return _cloth(h, 'beard', V, [tuple(loc[v] for v in f) for f in fs], sel, m, 2, 0)
 
 
+def collar(h, rgb):
+    """A dress shirt's collar that stays on the shoulders when he bends his neck: a stand, and two leaves folded over it, each with its point on the chest."""
+    import bmesh
+    P, L, arg, F, _w = _arrays(h); nb = L['neckbase']; ch = int(np.argmin(((P - np.array((0, .1, nb - .1))) ** 2).sum(1))); nm = h.c['name']
+    for o in list(bpy.data.objects):                                                                                      # the kit's collar off, the neckline off the neck's bone
+        if o.name.startswith(nm + '_detail'): b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z > nb - .056 and abs(v.co.x) < .2 and not (abs(v.co.x) < .0156 and v.co.z < nb - .03)], context='VERTS'); b.to_mesh(o.data); b.free()
+    sh = bpy.data.objects[nm + '_shirt']; hi = [v.index for v in sh.data.vertices if v.co.z > nb - .05 and abs(v.co.x) < .10]; w = {bn: x for bn, l in HR.base()['w'].items() for vi, x in l if vi == ch}
+    for g in sh.vertex_groups: g.remove(hi)
+    for bn, x in w.items(): (sh.vertex_groups.get(bn) or sh.vertex_groups.new(name=bn)).add(hi, x, 'REPLACE')
+    nk = P[(np.abs(P[:, 2] - nb - .015) < .02) & (np.abs(P[:, 0]) < .1) & np.isin(arg, [PB.BONES.index('neck'), PB.BONES.index('chest')])]; cx, cy = 0.0, (nk[:, 1].min() + nk[:, 1].max()) / 2; ra = np.abs(nk[:, 0]).max() + .009; rb = (nk[:, 1].max() - nk[:, 1].min()) / 2 + .010
+    pt = lambda a, r, z: np.array((cx + (ra + r) * math.sin(a), cy + (rb + r) * math.cos(a), z)); fy = lambda x, z: max([p[1] for p in P[(np.abs(P[:, 0] - x) < .02) & (np.abs(P[:, 2] - z) < .016) & (arg != PB.BONES.index('head'))]] + [-.2]) + .016
+    m = HR.cloth_mat(nm + '_collar', rgb, fold=.12); V, f = [], []; K = 30
+    for k in range(K + 1): a = math.radians(14 + 332 * k / K); q = .5 + .5 * math.cos(a); V += [tuple(pt(a, 0, nb - .025)), tuple(pt(a, 0, nb + .036 - .016 * q))]
+    _cloth(h, 'stand', V, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(K)], [ch] * len(V), m, 1, .002)
+    for sx in (-1, 1):
+        V = []; N1, N2 = 16, 5
+        for i in range(N1 + 1):
+            u = i / N1; a = sx * math.radians(180 - 171 * u); q = .5 + .5 * math.cos(a); t = pt(a, .002, nb + .038 - .016 * q); e = u ** 3; ao = sx * math.radians(180 - 171 * u + 22 * e); b = pt(ao, .020 + .012 * e, nb - .006 - .050 * e); b[1] = max(b[1], fy(b[0], b[2])) if u > .55 else b[1]
+            for j in range(N2 + 1): v = j / N2; c = t * (1 - v) + b * v; r = np.array((c[0] - cx, c[1] - cy, 0)); r /= np.linalg.norm(r); V.append(tuple(c + r * .009 * math.sin(math.pi * min(1, v * 1.25)) ** .7))
+        _cloth(h, 'leaf', V, [(i * (N2 + 1) + j, i * (N2 + 1) + j + 1, (i + 1) * (N2 + 1) + j + 1, (i + 1) * (N2 + 1) + j) for i in range(N1) for j in range(N2)], [ch] * len(V), m, 1, .003)
+
+
+def nolegs(h):
+    """under a duvet nobody needs any"""
+    P, L, arg, F, _w = _arrays(h); b = PB.BONES; leg = np.isin(arg, [b.index(x) for x in b if x.startswith(('thigh', 'shin', 'foot'))]) | (P[:, 2] < L['waist'] - .2); HR.hide_body(h, {tuple(vs) for vs, _t, g in F if g == 'body' and any(leg[v] and abs(P[v][0]) < .3 and P[v][2] < L['waist'] for v in vs)})
+
+
 def man(shirt=(116, 166, 224), name='him', full=True, sub=1, tie=False):
     c = dict(SK['row']); c['name'] = name; h = MO.extra(c, name, (0, 0, 0), top=None, sub=sub); n0 = set(bpy.data.objects); HR.garment(h, 'shirt', shirt, sleeve='long', tuck=True)
     for o in set(bpy.data.objects) - n0:                                                                                  # a tucked shirt has no ribbed hem
         if o.name.startswith(name + '_detail'):
             import bmesh; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < h.L['waist'] + .045 and abs(v.co.x) < .23 and not abs(v.co.x) < .0155], context='VERTS'); b.to_mesh(o.data); b.free()
+    collar(h, shirt)
     if full: trousers(h, (44, 48, 66)); shoes(h)
     beard(h, (132, 56, 20)); PC.glasses(h); h.dress = shirt; return h
 
@@ -94,7 +122,7 @@ def tote(h, side='R', col=(.09, .30, .17)):
         for k in range(12): a = 2 * math.pi * k / 12; V.append((sx * (x + b * math.cos(a) * 1.0), -.0 + .19 * math.copysign(abs(math.sin(a)) ** .45, math.sin(a)), z))
     f = [(i * 12 + k, i * 12 + (k + 1) % 12, i * 12 + 12 + (k + 1) % 12, i * 12 + 12 + k) for i in range(8) for k in range(12)] + [tuple(range(12))]; o = _cloth(h, 'tote', V, f, [v] * len(V), m, 1, .003); top = z0 + .36
     for y in (-.09, .09):
-        pts = [Vector((sx * (x + .01), y, top)), Vector((sx * (abs(sh.x) + .055), y * .7, top + .17)), Vector((sx * (abs(sh.x) - .015), y * .25, sh.z + .068)), Vector((sx * (abs(sh.x) + .0), y * .1 - .03, sh.z + .072))]; V = [tuple(p + Vector((0, d, 0))) for p in pts for d in (-.013, .013)]; _cloth(h, 'strap', V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(3)], [v] * len(V), m, 0, .003)
+        pts = [Vector((sx * (x + .01), y, top)), Vector((sx * (abs(sh.x) + .075), y * .7, top + .17)), Vector((sx * (abs(sh.x) - .015), y * .25, sh.z + .088)), Vector((sx * (abs(sh.x) - .01), y * .1 - .03, sh.z + .092))]; V = [tuple(p + Vector((0, d, 0))) for p in pts for d in (-.013, .013)]; _cloth(h, 'strap', V, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(3)], [v] * len(V), m, 0, .003)
     return o
 
 
