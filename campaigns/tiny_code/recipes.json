@@ -6280,6 +6280,49 @@
    },
    "lyrics_proven": false,
    "clip": "hook_17.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "epilogue_dismissal",
+   "file": "epilogue-dismissal_s04_bauhaus_244133.mp4",
+   "song": "epilogue-dismissal",
+   "section": "s04",
+   "style": "bauhaus",
+   "seed": 244133,
+   "window": [
+    52.98,
+    71.12
+   ],
+   "plan": {
+    "look": "pack",
+    "palette": "okazz",
+    "chars": 126,
+    "lines": 4,
+    "beats": [
+     0.008,
+     39.887
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "look": "pack",
+    "palette": "okazz",
+    "credit": "both",
+    "songcard": "off",
+    "endcard": "off",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNrd000vA0EYB/DvIPEF2pC4biX04KSbOoqYVVztViUcvHQXjRPtLq7szqomDrRmteLgpd1ylKrt0XtXbxLB9AO06dpVyoGDuOCfOTyTSWaeX/IMxtiopoKtFF93ZgmXvazfXAygAR9kCEczQTjshN3WyKAYzy95XR28GZTAuZu0OGoTZ2TzEqOk2Vs44BGkBc0o6X0bTGokdjepxgvGwg4fPwOZSM9W7rJSMB730EmcfQycHhYMXMTKvkwPX1cSGD/pel5X0pqmW0Gb0IoEq28Ztbw0/FXz1aOi2c/LkX6FUuuwSdbNOjQOACDJLtLRTrL+bhvhIEwUYatroNhOsrkduNxs0E1zrJ8T+aDlguW2Y9CvvLkOtBCquaZ30dTau+tpHl5vvLrC2XyvyKKo5dLmoIyiSkBCgX1qgB+KqssMmPCMia1z9YD1rOrnM1QpnkyLki98hbF6v31Zdp5CWX1z4dui5VpJCc6V5L2cn4+pXi6n7MEkDZsklfIKzLvLRTG/wxU++eh6WAxlIhflFjQocJsRfsKXzh5lBDn2MB36HS7tb7qkT13ZP+/6r3Mo/dM5/PH/8s1KzmAj/Q3XMyHGyAE=",
+   "playing": {
+    "vocals": 0.0,
+    "drums": 0.65,
+    "bass": 0.7,
+    "other": 0.56
+   },
+   "lyrics_proven": false,
+   "clip": "hook_13.mp4"
   }
  ],
  "odds": {
@@ -6532,7 +6575,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "sides": 2,
    "bauhaus": null,
