@@ -1,0 +1,36 @@
+# The people of the whatif films tell their stories (studio/whatif/tell.py: Chatterbox, free, invented voices). Runs only on a push to
+# whatif-read that changes studio/whatif/tell/want.txt: one line a job, "<script in studio/whatif/tell> <voice>". Readings: the run's artifacts.
+name: whatif read
+on:
+  push:
+    branches: [whatif-read]
+    paths: [studio/whatif/tell/want.txt]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: "${{ steps.p.outputs.jobs }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: grep -E '^[a-z0-9_]+ [a-z_]+$' studio/whatif/tell/want.txt | jq -Rsc 'split("\n") | map(select(. != ""))' | sed 's/^/jobs=/' >> "$GITHUB_OUTPUT"
+  read:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy: {fail-fast: false, max-parallel: 3, matrix: {job: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
+    env: {JOB: "${{ matrix.job }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          read -r SCRIPT VOICE <<< "$JOB"
+          bash scripts/apt_install.sh ffmpeg libsndfile1
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
+          python -u studio/whatif/tell.py --read "studio/whatif/tell/$SCRIPT.json" "$VOICE" out
+          echo "name=${SCRIPT}-${VOICE}" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ env.name }}", path: out}
