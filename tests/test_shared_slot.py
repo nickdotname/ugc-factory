@@ -144,8 +144,8 @@ def test_the_two_pages_as_they_are_set():
     T = yaml.safe_load((REPO / "studio" / "nightly.yaml").read_text(encoding="utf-8"))["targets"]
     races, toys = load_campaign(REPO / "campaigns", "algo_races"), load_campaign(REPO / "campaigns", "nostalgia")
     assert races.selection.style_quota[KEY] == 1 and sum(races.selection.style_quota.values()) == races.posting.posts_per_day == 11 == cli._slots_a_day(races)
-    assert toys.selection.style_quota == {"corner": 1, "toys": 1} and toys.posting.posts_per_day == 2
+    assert toys.selection.style_quota == {"inside": 1, "corner": 1, "toys": 1} and toys.posting.posts_per_day == 3
     for camp, style in [("algo_races", s) for s in FIVE] + [("nostalgia", "toys")]:
         t, = [t for t in T if t["campaign"] == camp and t["style"] == style]; assert not t.get("paused") and t["per_night"] == 1 and t["posts_from"] == START and t["shown"]
-    for config, before, after in ((races, 10, 11), (toys, 1, 2)): assert cli._made_a_day(config, date(2027, 1, 1)) == before and cli._made_a_day(config, START) == after
+    for config, before, after in ((races, 10, 11), (toys, 2, 3)): assert cli._made_a_day(config, date(2027, 1, 1)) == before and cli._made_a_day(config, START) == after
     quotas = [k for f in (REPO / "campaigns").glob("*/config.yaml") for k in ((yaml.safe_load(f.read_text(encoding="utf-8")).get("selection") or {}).get("style_quota") or {}) if "|" in k]; assert quotas == [KEY]
