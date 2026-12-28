@@ -56,16 +56,14 @@
    "views": 14132
   },
   {
-   "handle": "psychedelic.station",
-   "song": "Won't Be the Same Again",
+   "handle": "8bit.tests",
+   "song": "Talk",
    "style": null,
    "what": null,
-   "posted": "2026-12-28T01:06:59.057005Z",
-   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4",
-   "score": 121.6,
-   "views": 1363,
-   "shares": 10,
-   "saves": 7
+   "posted": "2026-12-27T21:41:34.981609Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/7e55ee66-d465-40d5-bab3-888ec4f7d968.mp4",
+   "score": 132.4,
+   "views": 13241
   },
   {
    "handle": "8bit.tests",
@@ -74,20 +72,20 @@
    "what": "choir · shut · one",
    "posted": "2026-12-28T00:26:29.216504Z",
    "video": "https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4",
-   "score": 109.9,
-   "views": 10990
+   "score": 122.8,
+   "views": 12279
   },
   {
-   "handle": "ascii.terminal.dreams",
-   "song": "Silver and Gold",
-   "style": "cover_ascii",
-   "what": "nightmarket",
-   "posted": "2026-12-28T02:41:26.893135Z",
-   "video": "https://factory.nickbenak.com/v/render-ascii_art-2026-12-26/f24e3ce8-ca2f-4d41-9ad1-32765a67f5ed.mp4",
-   "score": 104.2,
-   "views": 1220,
-   "shares": 9,
-   "saves": 5
+   "handle": "psychedelic.station",
+   "song": "Won't Be the Same Again",
+   "style": null,
+   "what": null,
+   "posted": "2026-12-28T01:06:59.057005Z",
+   "video": "https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4",
+   "score": 121.7,
+   "views": 1367,
+   "shares": 10,
+   "saves": 7
   }
  ]
 }

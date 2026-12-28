@@ -11,6 +11,6 @@ For each one you want: download the video (the link), post it from @close__quart
 | 3 | algorithm.races | Full Ride | 56004 |  |  | - | mower cottage · edges | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/7c935f5d-797b-49a7-b41a-f94bb845fc4f.mp4) |
 | 4 | digital.petri.dish | Passage (Waiting) | 8815 | 7 | 2 | - | rink pond · loops | [mp4](https://factory.nickbenak.com/v/render-petri_dish-2026-12-26/e05aaffa-f2a7-47fb-97e5-0a85c83047c7.mp4) |
 | 5 | algorithm.races | Won't Be the Same Again | 14132 |  |  | - | mower orchard · rows | [mp4](https://factory.nickbenak.com/v/render-algo_races-2026-12-26/9091bf4e-3d50-427b-bbf8-2b8100465699.mp4) |
-| 6 | psychedelic.station | Won't Be the Same Again | 1363 | 10 | 7 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4) |
-| 7 | 8bit.tests | Passage (Waiting) | 10990 |  |  | - | oddone choir · shut · one | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4) |
-| 8 | ascii.terminal.dreams | Silver and Gold | 1220 | 9 | 5 | - | cover_ascii nightmarket | [mp4](https://factory.nickbenak.com/v/render-ascii_art-2026-12-26/f24e3ce8-ca2f-4d41-9ad1-32765a67f5ed.mp4) |
+| 6 | 8bit.tests | Talk | 13241 |  |  | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-27/7e55ee66-d465-40d5-bab3-888ec4f7d968.mp4) |
+| 7 | 8bit.tests | Passage (Waiting) | 12279 |  |  | - | oddone choir · shut · one | [mp4](https://factory.nickbenak.com/v/render-pixel_tests-2026-12-26/a364fa13-3fa9-44fb-ac11-80f8a147d247.mp4) |
+| 8 | psychedelic.station | Won't Be the Same Again | 1367 | 10 | 7 | - |  | [mp4](https://factory.nickbenak.com/v/render-tries-2026-12-27/b69b39ef-85cd-4dd6-aa63-7cbff9ca2ff8.mp4) |
