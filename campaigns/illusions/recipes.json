@@ -426,7 +426,8 @@
    "place": [
     "studio",
     "morning",
-    "evening"
+    "evening",
+    "terrace"
    ]
   },
   "finespin": {
@@ -10584,6 +10585,56 @@
    },
    "lyrics_proven": false,
    "clip": "hook_26.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s07_mirrorshape_969073.mp4",
+   "song": "prologue",
+   "section": "s07",
+   "style": "mirrorshape",
+   "seed": 969073,
+   "window": [
+    148.5,
+    168.33
+   ],
+   "plan": {
+    "t0": 150.0048,
+    "land": 8.73,
+    "pair": [
+     [
+      "house",
+      "heart"
+     ]
+    ],
+    "outlines": [
+     {
+      "camera": 0.9993238880237019,
+      "mirror": 0.99873478598646,
+      "turned_camera": 0.9873684210526316,
+      "turned_mirror": 0.9880854218517146
+     }
+    ],
+    "caption": "one block, two shapes",
+    "lift": 0.1,
+    "trial": true
+   },
+   "knobs": {
+    "pair": "home",
+    "place": "terrace",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange bright",
+   "print": "eNqN1TFv20YUB/DPUeQTBEmGdmlQwEu2rvZUtMgSDUUTZ6qMAKm4BHWQ2KQXC7wg4nlreUHEbjF5jtSxIulk1pGyd93R+QL20P+7E2U5CdoAhHASyef3u/feeTaSzbhsxkf0+b5Uvqh2We7HmpfNSFaDV8VrUURiNi41zwxdsY7wpDQ8bXiuA3vLz+ogqx53pz1Ei6vd8M/vN/ZvduvhkY7Y5HH3ybWu9oXhZRFlDZcVriCe+7EJ0osonnvxPGDmYGIOcvVbBzE1RxzZvN1WvdgkmY5i5WWaCx0gMXxleH5Oa8SUJgrdmm7hKy3EzLrMWF66fKaca5wVQ1nCxUVDLqnuppW/dB0ar3UFwvTi/H534lzPO79fX9+/0XGuwx/uYK161sWLJimwP9bFzF5+wbN/7pJL8/x8Lzcvl64MC2RiEgFX5TLHZ0Au9f8uytkkkkr2Xrp6rbqKFRe2buEaY8NTw3MEsfUKtZciviKXyB+t//rV+v7N7Xoo9SDsf/tN/7uN6aYwSVlx95Z1BZmtV+hczZi8kwdb1pXhK4VduNiKS9p6xdaCu0uXQy1c9aVL/odr9gWu5mPXVuv6un994aqdKyGXRoTPuLptvb7UpcnFli78SF3kXENpW1FWn/Thar2qh6nmC5ftw6KdL4kMqQ83bR/uPO0v+pBymPyMPuxix+AqUAjXh9zOF/VhPH1o5ytJzV5hXt5b9iH4003nEupqH7Yu0daL2T50Ljwmavw+FK4WzUhUiLCLzaEcgK1evyoGdG5YiKRzI4grTvMISJOk1MljJC9MkE3uI/myHsZqZ/uP23f6ayGGt/LDyS+d/hrDjJjkCOcG6oW38CfoJPHSC55ece10VOtqRjguhD03hPKWLswUxs3OV+Ayp5MH63OOi3bDzlc5ezf7cHpG1wkaidXDk7PTE3yFsRqI2fExHjg7xYsQ4TG6RfF9hsdwoUB0K8D6CLunPATBdiFtpl9svFkLTZBfHFDHHv4YKl82f+coGVKdbG7XSWmnAJmwORFwBKH3QuVh/6VrrTc/bVWYxISqoAdPrRprRsBEnh/Yd4N46tme5Ez1wrkf1pGsR8cL1ylSCquodfnkOl64ECdWwUnrEqsuhFUe1iVqal2stkOhn3X2b7WuKCZXAFfxseuvz7oy+5/lqisK9aUrW3GxtrKhdbF/AYyl2Rs=",
+   "playing": {
+    "vocals": 0.65,
+    "drums": 0.65,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_31.mp4"
   }
  ],
  "odds": {
@@ -11127,7 +11178,7 @@
     "coins"
    ],
    "place": [
-    "evening"
+    "terrace"
    ]
   },
   "finespin": {
