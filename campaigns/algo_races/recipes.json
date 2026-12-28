@@ -332,6 +332,10 @@
     "edges+greedy+nearest+spiral",
     "bounce+nearest+rows+spiral",
     "bounce+edges+nearest+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "mazedash": {
@@ -6809,6 +6813,102 @@
    },
    "lyrics_proven": true,
    "clip": "hook_19.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s06_vacuum_295063.mp4",
+   "song": "prologue",
+   "section": "s06",
+   "style": "vacuum",
+   "seed": 295063,
+   "window": [
+    126.2,
+    148.99
+   ],
+   "plan": {
+    "t0": 126.2,
+    "land": 12.9,
+    "winner": "greedy",
+    "second": "nearest",
+    "dock": "middle",
+    "steps": 435,
+    "at_the_line": {
+     "nearest": 0.986,
+     "bounce": 0.74,
+     "greedy": 1.0,
+     "spiral": 0.55
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "name",
+    "room": "office",
+    "palette": "candy",
+    "winner": "greedy",
+    "lineup": "bounce+greedy+nearest+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrF1M2O0zAQAGD1DWhB3OtkX8B2UxVx2nH6w3Xt5gEatylXsNOfcx0W7XXJLvdV4RH6doyTonYLLAiJkowSRZqJ8mU8bjxrNn4Vz7lQKlZKXfHGiwAYYYxz4HiTHQGcyUiAYCxkUgjZAcm55Awi4TKNjybRwCh0hBSc4QlYBeBrfRHBfMFlBDaNhWBiMNYK8LVuAxApk001JgynWrBGs0UoaRFC2qTxxNf+efzoAu8Kalek0v7BVU6FMeO9661zi6wo0tqlVSyVEOjqGe/qSnvlXVZWrmQu0TWcH7nG27vZGV0MXUKI2mVzrUc2f1+54rjMlXHJz12x+O6yRh5chZ3pPrhZ5XqzthvABVDcntt1xb0rlpUrUseujRl7VzH3rt6y/HhwIeqoXyeuxCapm2W1C/PNMCsfKtd9/mUqzXJxBlcq9i7sm+zltctahdPjbr2rKOdaMnh1c3BxZhT268Sl9648u8vTYupdZrUqrq0ZLWtX+T9cwYkrit2nBF2u8C6zqlyrm+3Wu7Ty/Yp/59KrdXHtzGi979fnReVa/hNXK0AXHuIyaLQIUEJogNFsE3qBSEpDilcSBIBzxxllge1OaNyXMfgNZjCxjOBSlLjjUAIhpK8fdsMULi6BtJsvKxcKg2A3mBjvsk6EMHxnu+j6sJtJ/JNfu5Nm5SLncYX82CUHqeT0kQunrlu5OFVPuuixC0LWe+Ta/a3rG57Tco0=",
+   "playing": {
+    "vocals": 0.88,
+    "drums": 0.65,
+    "bass": 0.6,
+    "other": 0.24
+   },
+   "lyrics_proven": false,
+   "clip": "hook_20.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "talk",
+   "file": "talk_s02_vacuum_851733.mp4",
+   "song": "talk",
+   "section": "s02",
+   "style": "vacuum",
+   "seed": 851733,
+   "window": [
+    45.76,
+    68.23
+   ],
+   "plan": {
+    "t0": 45.76,
+    "land": 14.6,
+    "winner": "edges",
+    "second": "rows",
+    "dock": "right",
+    "steps": 327,
+    "at_the_line": {
+     "nearest": 0.951,
+     "rows": 0.993,
+     "spiral": 0.611,
+     "edges": 1.0
+    },
+    "missed": 3,
+    "trial": true
+   },
+   "knobs": {
+    "floor": "plain",
+    "room": "kitchen",
+    "palette": "candy",
+    "winner": "edges",
+    "lineup": "edges+nearest+rows+spiral",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrN1MFy2jAQANDhD0raDyg2ZHq2jEk5RsImyS2sZMw1XseQswVM7nKmH4D5g/gT2r/rikJN2qbTHprUs94Z2ZZm36ys1pt267l46wspR1LKid96504EA1/QxX3G+wJGFFyMBPNZcWUwlEBZ0CueBlAojiEI32OuQ9/wkZI08XSCwQQCkYZ2EYgk9DmEADTrFKo4xRGvFNAK9FxHaTpelkpQJe2OQ1f7/fOl/lX83hUhHrmMgsb1URdTrJJCpdaFUoCSCHtXGkLjCgDV3vUYpybGvWto6hyrHEsFL+YSO1cx19YV3vKdq9LWtdXSuobGumYG4SfXANIB6imNrKvMCx0jKmX7lehXc4mDa5Dptc7iDHNNParuNo3rDH/p2u/Dpy6To3XF0vYrMeUU6wwKeXAtynopX95lEq3Xy71rKfFqszWSD/XjonGBz3C065c8uM6eupJVuZT8A9ZzTa7Pc02u4tJ8sS7zH7iy7G5D/YJhWS+MmRnK1tUXx/uwiI5cF5p2Wr0+cs3K7676NVw41o0rkvX9plrp7f03lxWZpPzRteuXGdMpt3fhRVnlxXa1rI5d1Otjl1b/wMWylFxKXrPWyYnntGlx13Md1yYK1mV0GHLXY12Psj2cgwnv2iHr2rOa23Icz3EZY5zu3jnNgjGaKabRTc08EUBdLrYV6rMb6J3j5UP16UFfd0rf4z2x+79uG1en3f7j4r8C3JGI1Q==",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.87,
+    "bass": 0.77,
+    "other": 0.39
+   },
+   "lyrics_proven": false,
+   "clip": "hook_12.mp4"
   }
  ],
  "odds": {
@@ -6906,6 +7006,12 @@
    "size": {
     "17": 1.0,
     "21": 1.0
+   }
+  },
+  "vacuum": {
+   "floor": {
+    "plain": 2.0,
+    "name": 1.0
    }
   }
  },
@@ -7227,7 +7333,15 @@
     "rows"
    ],
    "lineup": [
-    "bounce+nearest+rows+spiral"
+    "bounce+edges+greedy+rows",
+    "bounce+edges+nearest+rows",
+    "bounce+edges+rows+spiral",
+    "edges+greedy+rows+spiral",
+    "edges+nearest+rows+spiral"
+   ],
+   "floor": [
+    "plain",
+    "name"
    ]
   },
   "mazedash": {
