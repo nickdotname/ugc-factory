@@ -19,9 +19,11 @@ import gl
 from realrace import *
 
 NAMES = {'page': 'PAGE BY PAGE', 'half': 'TEAR IT IN HALF', 'guess': 'GUESS BY LETTER', 'random': 'RANDOM PAGE'}
-DESKS = {'oak': (176, 128, 84), 'walnut': (112, 76, 54), 'grey': (124, 130, 140)}
-PW, PH, THICK = 8.5, 11.0, 2.7                             # a page and the whole book, in inches
-N = P.SPREADS; SEG, LAY = 22, 7
+DESKS = {'felt': .62, 'deep': .46}                          # the table under each book is in its method's colour, this strong
+TABS = 13                                                  # A-B, C-D, ...: the tabs that stick out of the pages
+TAB = [(236, 64, 60), (250, 140, 40), (252, 204, 44), (120, 196, 66), (30, 170, 130), (40, 170, 220), (54, 104, 226), (128, 84, 220), (214, 74, 180)]
+PW, PH, THICK = 6.3, 12.4, 3.9                             # a page and the whole book, in inches
+N = P.SPREADS; SEG, LAY = 20, 6
 TW, TH, SS = 476, 462, 1.35                                # a tile, and how much bigger it is drawn
 S_ = np.linspace(0, 1, SEG + 1) ** 1.35                    # along the page: closer together by the spine
 CARD = (250, 204, 40)
@@ -35,7 +37,7 @@ uniform vec3 eye, sun; uniform int mat; uniform float torn, dim, gut, shadow; un
 float nz(vec2 u){ return texture(noi, u).r; }
 void main(){
   float s = uq.x, y = uq.y, leaf = uq.z;                    // along the page 0..1, up the page 0..1, which leaf of the book
-  if (torn > .5 && mat != 4) {                             // the spine edge, ripped: every layer its own line
+  if (torn > .5 && mat < 4) {                             // the spine edge, ripped: every layer its own line
     float e = .012 + .055 * pow(nz(vec2(y * 1.7 + leaf * .37, leaf * .113)), 1.5) + .02 * nz(vec2(y * 9., leaf * .7));
     if (s < e) discard;
   }
@@ -45,15 +47,16 @@ void main(){
      if (torn > .5) { float e = .03 + .07 * nz(vec2(y * 1.7 + leaf * .37, leaf * .113)); c = mix(vec3(.97,.96,.93), c, smoothstep(e, e + .03, s)); } }
   else if (mat == 1) { float a = nz(vec2(leaf * .173, .3)), b = nz(vec2(leaf * .041, .7 + s * .02)); c = vec3(.90,.875,.80) * (.60 + .34 * a + .22 * b); }
   else if (mat == 2) { float a = nz(vec2(leaf * .173, .3)); c = vec3(.92,.89,.82) * (.68 + .34 * a); float t = texture(tabs, vec2((leaf + .5) / 256., 1. - y)).r; c = mix(c, vec3(.07,.07,.09), t); }
+  else if (mat == 5) { c = texture(tex, vec2(s, 1. - y)).rgb; spec = .3; }
   else if (mat == 3) { c = tint; if (gut > 1.5) c = texture(tex, vec2(s, 1. - y)).rgb; spec = .25; }
-  else { c = texture(tex, wp.xy / 26. + .5).rgb; spec = .10; }
+  else { c = tint * (.35 + 1.3 * texture(tex, wp.xy / 26. + .5).r); spec = .10; }
   float vis = 0.; for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) vis += texture(sh, vec3(sp.xy + vec2(i, j) * 1.3 / 1024., sp.z - .0022)); vis /= 9.;
   float ndl = max(dot(N, sun), 0.); float up = .5 + .5 * N.z;
-  vec3 sky = mix(vec3(.40,.37,.36), vec3(.60,.66,.78), up);
+  vec3 sky = mix(vec3(.46,.42,.40), vec3(.68,.72,.80), up);
   float ao = 1.; if (mat < 3 && gut > .5) ao = mix(.42, 1., smoothstep(0., .16, s));
   if (mat == 4) ao = 1.;
   vec3 H = normalize(sun + V); float sp2 = spec * pow(max(dot(N, H), 0.), 40.) * vis;
-  vec3 L = c * (sky * .56 * ao + vec3(1.02,.94,.80) * ndl * vis * mix(ao, 1., .5)) + sp2;
+  vec3 L = c * (sky * .56 * ao + vec3(1.12,1.04,.90) * ndl * vis * mix(ao, 1., .5)) + sp2;
   if (mat == 0) L += c * .06 * (1. - ndl) * vis;           // a little light through the paper
   L = L * L * (3. - 2. * min(L, 1.)) * .22 + L * .80;
   o = vec4(clamp(L, 0., 1.) * dim, 1.);
@@ -163,7 +166,7 @@ class GL:
 
 Half = collections.namedtuple('Half', 'left f0 f1 page tick at rot')
 
-EYE, AT, FOV = np.float64((0, -26.0, 32.0)), np.float64((0, 2.2, 0)), 25.6
+EYE, AT, FOV = np.float64((0, -18.0, 24.5)), np.float64((0, 4.8, 0)), 25.2
 
 
 class Video(Race):
@@ -171,7 +174,7 @@ class Video(Race):
     SOURCES = ('phonebook', 'phonebook_video')
 
     def plan(self, r):
-        self.pal = PALS[K.pick('palette', sorted(PALS), r)]; self.desk = K.pick('desk', sorted(DESKS), r); win = K.pick('winner', ['half', 'guess'], r); self.finish()
+        self.pal = PALS[K.pick('palette', sorted(PALS), r)]; self.desk = K.pick('table', sorted(DESKS), r); win = K.pick('winner', ['half', 'guess'], r); self.finish()
         self.B, self.want = None, None; self.B, self.want = P.race(self.seed, win); plans = ['page', 'half', 'guess', 'random']; r.shuffle(plans)
         if plans.index('half') > 1: k = plans.index('half'); j = r.randrange(2); plans[k], plans[j] = plans[j], plans[k]          # the one that tears is in the top row
         self.plans = plans; self.S = [P.Search(p, self.B, self.want, self.seed) for p in plans]; self.win = plans.index(win); self.total = len(self.S[self.win].looks); self.D = self.land / self.total
@@ -187,13 +190,12 @@ class Video(Race):
         k = (s, right)
         if k in self.pages: self.pages[k] = self.pages.pop(k); return self.pages[k]
         for old in [q for q in self.pages if q != 'blank'][:-60]: self.pages.pop(old).release()      # the oldest pages go, so a long race does not fill the memory
-        w, h = 616, 800; im = Image.new('RGB', (w, h), (238, 232, 214)); d = ImageDraw.Draw(im); L = self.spread_heads(s)[right]; f = font('Inter-SemiBold.otf', 16); fb = font('BarlowCondensed-Bold.ttf', 66); ink = (52, 50, 54)
-        g = L[-1][0] if right else L[0][0]; d.text((w - 74 if right else 74, 46), g.upper(), font=fit(g.upper(), 'BarlowCondensed-Bold.ttf', 66, 400), fill=(20, 20, 26), anchor='rm' if right else 'lm'); no = s * 2 + 1 + right; d.text((40 if right else w - 40, 46), str(no), font=font('BarlowCondensed-Bold.ttf', 40), fill=(70, 66, 66), anchor='lm' if right else 'rm')
-        d.line((36, 84, w - 36, 84), fill=ink, width=3); x0 = 34 if right else 62; cw = 174; rng = random.Random(no)
+        w, h = 616, 1000; im = Image.new('RGB', (w, h), (252, 243, 212)); d = ImageDraw.Draw(im); L = self.spread_heads(s)[right]; f = font('BarlowCondensed-Medium.ttf', 27); ink = (40, 38, 46)
+        g = L[-1][0] if right else L[0][0]; d.text((w - 26 if right else 26, 52), g.upper(), font=fit(g.upper(), 'BarlowCondensed-Bold.ttf', 92, 470), fill=(20, 20, 26), anchor='rm' if right else 'lm'); no = s * 2 + 1 + right; d.text((24 if right else w - 24, 52), str(no), font=font('BarlowCondensed-Bold.ttf', 46), fill=(96, 90, 86), anchor='lm' if right else 'rm')
+        d.line((22, 98, w - 22, 98), fill=ink, width=5); cw = 184
         for q, (a, b, num) in enumerate(L):
-            c, r_ = divmod(q, P.ROWS); x, y = x0 + c * (cw + 6), 98 + r_ * 23; d.text((x, y), '%s %s' % (a, b), font=f, fill=ink); d.text((x + cw - 4, y), num[-4:], font=f, fill=ink, anchor='ra'); nw = f.getlength('%s %s' % (a, b)); d.line((x + nw + 5, y + 13, x + cw - 42, y + 13), fill=(176, 170, 156), width=1)
-        for c in (1, 2): d.line((x0 + c * (cw + 6) - 6, 96, x0 + c * (cw + 6) - 6, h - 22), fill=(168, 162, 150), width=1)
-        t = ord(L[len(L) // 2][0][0].lower()) - 97; y = 40 + t * 27; X = (w - 44, w) if right else (0, 44); d.rectangle((X[0], y, X[1], y + 46), fill=(18, 18, 24)); d.text((sum(X) / 2, y + 23), chr(65 + t), font=font('BarlowCondensed-Bold.ttf', 44), fill=(255, 255, 255), anchor='mm')
+            c, r_ = divmod(q, P.ROWS); x, y = 24 + c * (cw + 10), 108 + r_ * 29; d.text((x, y), '%s %s' % (a, b[0]), font=f, fill=ink); d.text((x + cw, y), num[-4:], font=f, fill=ink, anchor='ra')
+        for c in (1, 2): d.line((24 + c * (cw + 10) - 6, 106, 24 + c * (cw + 10) - 6, h - 20), fill=(176, 166, 146), width=2)
         T = self.pages[k] = self.g.tex(np.asarray(im)); return T
 
     def where(self, j):
@@ -204,17 +206,17 @@ class Video(Race):
         """The page with the name on it, the line under a highlighter and ringed."""
         k = ('m', j, col); self.pages.update({k: self.pages.pop(k)} if k in self.pages else {})
         if k not in self.pages:
-            s, right, c, r_ = self.where(j); self.page(s, right); raw = np.frombuffer(self.pages[s, right].read(alignment=1), np.uint8).reshape(800, 616, 3); im = Image.fromarray(raw.copy()); d = ImageDraw.Draw(im); x, y = (34 if right else 62) + c * 180, 98 + r_ * 23
-            hl = Image.new('RGB', im.size, (255, 255, 255)); ImageDraw.Draw(hl).rounded_rectangle((x - 14, y - 17, x + 182, y + 36), 8, fill=(255, 236, 40)); a = np.asarray(im).astype(np.float32) * np.asarray(hl) / 255; im = Image.fromarray(a.astype(np.uint8)); d = ImageDraw.Draw(im)
-            d.ellipse((x - 44, y - 48, x + 212, y + 66), outline=(226, 30, 44), width=10); self.pages[k] = self.g.tex(np.asarray(im))
+            s, right, c, r_ = self.where(j); self.page(s, right); im = Image.fromarray(np.frombuffer(self.pages[s, right].read(alignment=1), np.uint8).reshape(1000, 616, 3).copy()); d = ImageDraw.Draw(im); y = min(max(108 + r_ * 29 + 14, 250), 800); t = self.want[j]
+            d.rectangle((16, y - 66, 600, y + 66), fill=(255, 236, 40)); d.text((308, y), t[0].upper(), font=fit(t[0].upper(), 'BarlowCondensed-Bold.ttf', 124, 450), fill=(16, 16, 22), anchor='mm'); d.ellipse((14, y - 104, 602, y + 104), outline=(232, 24, 40), width=17); self.pages[k] = self.g.tex(np.asarray(im))
         return self.pages[k]
 
     def surfaces(self):
-        w = np.zeros((512, N), np.uint8)
-        for l in range(N): t = ord(self.B[l * 2 * P.PER + P.PER][0][0].lower()) - 97; y = int((40 + t * 27) / 800 * 512); w[y:y + 30, l] = 255
-        self.g.tabs = self.g.tex(w[..., None], False); c = np.float32(DESKS[self.desk]); h = 1024; yy, xx = np.mgrid[0:h, 0:h].astype(np.float32); pl = (yy // 256).astype(int); rs = np.random.default_rng(8)
-        st = cv2.resize(cv2.GaussianBlur(rs.standard_normal((h, 40)).astype(np.float32), (0, 0), 1.1), (h, h), interpolation=cv2.INTER_CUBIC); st /= st.std(); warp = 9 * np.sin(xx / 150 + pl * 2.1); st = cv2.remap(st, ((xx + pl * 311) % h).astype(np.float32), np.clip(yy + warp, 0, h - 1).astype(np.float32), cv2.INTER_LINEAR)
-        img = c * (1 + .075 * st + .02 * noise(h, h, 1.5, 4) + rs.uniform(-.06, .06, 4)[pl % 4])[..., None] * (1 - .45 * ((yy % 256) < 3))[..., None]; self.wood = self.g.tex(np.clip(img, 0, 255).astype(np.uint8))
+        self.g.tabs = self.g.tex(np.zeros((8, 8, 1), np.uint8)); h = 1024; yy, xx = np.mgrid[0:h, 0:h].astype(np.float32); rs = np.random.default_rng(8)
+        st = cv2.resize(cv2.GaussianBlur(rs.standard_normal((h, 40)).astype(np.float32), (0, 0), 1.1), (h, h), interpolation=cv2.INTER_CUBIC); st /= st.std(); g_ = .5 * (1 + .07 * st + .03 * noise(h, h, 1.5, 4)); self.wood = self.g.tex(np.clip(g_ * 255, 0, 255).astype(np.uint8)[..., None])
+        first = [ord(self.B[l * 2 * P.PER][0][0].lower()) - 97 for l in range(N)]; self.tabat = [next((l for l in range(N) if first[l] // 2 >= g), N - 1) for g in range(TABS)]          # the leaf each tab is glued to
+        im = Image.new('RGB', (128, 128 * TABS)); d = ImageDraw.Draw(im)
+        for g in range(TABS): d.rectangle((0, g * 128, 128, g * 128 + 128), fill=TAB[g % len(TAB)]); d.text((64, g * 128 + 62), chr(65 + 2 * g) + chr(66 + 2 * g), font=font('BarlowCondensed-Bold.ttf', 92), fill=(255, 255, 255) if g % 9 != 2 else (30, 26, 20), anchor='mm')
+        self.atlas = self.g.tex(np.asarray(im), False)
         im = Image.new('RGB', (616, 800), CARD); d = ImageDraw.Draw(im); d.rectangle((0, 0, 616, 800), fill=CARD); d.rectangle((40, 40, 576, 760), outline=(24, 22, 20), width=8)
         d.text((308, 190), 'PHONE', font=font('Anton-Regular.ttf', 178), fill=(24, 22, 20), anchor='mm'); d.text((308, 390), 'BOOK', font=font('Anton-Regular.ttf', 206), fill=(24, 22, 20), anchor='mm'); d.rectangle((40, 520, 576, 640), fill=(24, 22, 20)); d.text((308, 580), 'A – Z', font=font('Anton-Regular.ttf', 92), fill=CARD, anchor='mm'); d.text((308, 700), '512 PAGES', font=font('Anton-Regular.ttf', 54), fill=(24, 22, 20), anchor='mm'); self.cover = self.g.tex(np.asarray(im))
 
@@ -246,6 +248,7 @@ class Video(Race):
     def solid(self, it, B, M, top, back, torn, gut, card=False, lft=False, under=None, title=False):
         if card:                                                                 # the cover under the stack, a little bigger than the pages
             v, t = B.sheet(0, 0); v = v.copy(); v[:, 0] *= 1.035; v[:, 1] = (v[:, 1] - PH / 2) * 1.03 + PH / 2; v[:, 2] += .015; it.append((v, t, 3, None, M, 0, 0, CARD))
+        self.tabs(it, B, M, lft)
         for y in (0.0, 1.0): it.append((*B.front(y), 1, None, M, torn, gut, CARD))
         it.append((*B.fore(), 2, None, M, 0, 0, CARD))
         if torn: it.append((*B.fore(3), 1, None, M, 0, 0, CARD)); [it.append((*B.sheet(k, back), 0, self.blank(), M, 1, gut, CARD)) for k in range(1, LAY - 1, 2)]
@@ -257,67 +260,114 @@ class Video(Race):
         if 'blank' not in self.pages: self.pages['blank'] = self.g.tex(np.full((8, 8, 3), (238, 232, 214), np.uint8))
         return self.pages['blank']
 
-    def swing(self, it, k, rest_from, rest_to, from_left, u, f0, f1, M, top0, top1, torn, title=False, card=False):
-        """k leaves going over from one side to the other. top0: the page you see on them before, top1: after. rest_*: leaves already lying there."""
-        # layers from the table up on the side they leave; the outer end trails, so the paper bends
-        up0, _ = stack(rest_from, rest_from + k, from_left); up1, _ = stack(rest_to, rest_to + k, not from_left); up1 = up1[::-1]; lag = .34 if k > 1.5 else .42; lift = np.linspace(0, .10, LAY)[:, None] * min(1, k / 12)
-        e = smooth(u * (1 + lag) - lag * S_[None] ** 1.3 + lift * 4 * u * (1 - u)); phi = up0 + (up1 - up0) * e; B = Block(phi, np.zeros(LAY), f0, f1, torn); self.solid(it, B, M, top0, 1 if from_left else 0, torn, True, card, from_left, top1, title)
+    def tabs(self, it, B, M, lft):
+        """The coloured tabs on the leaves of this block, sticking out where the leaf ends, wherever the leaf is right now."""
+        lo, hi = min(B.f[0], B.f[-1]), max(B.f[0], B.f[-1]); v = []; t = []
+        for g, l in enumerate(self.tabat):
+            if not lo - .3 <= l < hi + .2: continue
+            k = float(np.interp(l, *((B.f, np.arange(LAY)) if B.f[-1] >= B.f[0] else (B.f[::-1], np.arange(LAY)[::-1])))); i = int(min(k, LAY - 2)); f = k - i; x, z, a = [float(q[i, -1] * (1 - f) + q[i + 1, -1] * f) for q in (B.x, B.z, B.phi)]; h = PH / TABS; y1 = PH - g * h - .05; y0 = y1 - h + .10
+            nx, nz = -math.sin(a), math.cos(a); up = .03 if nz > 0 else -.03; b = len(v)
+            for u, y in ((0, y0), (1, y0), (1, y1), (0, y1)): r = (-.12 + .92 * u); v.append((x + r * math.cos(a) + nx * up, y + (.10 if u and y == y0 else -.10 if u else 0), z + r * math.sin(a) + nz * up, nx, 0, nz, (1 - u) if nz < 0 else u, 1 - (g + (1 - (y == y1))) / TABS, 0, 0))
+            t += [[b, b + 1, b + 2], [b, b + 2, b + 3]]
+        if v: it.append((np.float32(v), np.int32(t), 5, self.atlas, M, 0, 0, CARD))
+
+    def swing(self, it, k, rest_from, rest_to, from_left, u, f0, f1, M, top0, top1, torn, title=False, card=False, parts=1, spread=.5, lag=None):
+        """k leaves going over from one side to the other, in `parts` wads one after another (a riffle). top0: the page you see on them before, top1: after.
+        rest_*: leaves already lying there. f0..f1: which leaves, the lowest first."""
+        parts = max(1, min(parts, int(k / 3))); lag = lag if lag is not None else .34 if k > 1.5 else .42
+        for q in range(parts):                                                     # the wad on top goes first
+            a, b = q / parts, (q + 1) / parts; uq = float(np.clip(u * (1 + spread * (parts > 1)) - spread * (q / max(1, parts - 1)) * (parts > 1), 0, 1)); g1, g0 = f1 + (f0 - f1) * a, f1 + (f0 - f1) * b
+            up0, _ = stack(rest_from + k * (1 - b), rest_from + k * (1 - a), from_left); up1, _ = stack(rest_to + k * a, rest_to + k * b, not from_left); up1 = up1[::-1]; lift = np.linspace(0, .10, LAY)[:, None] * min(1, k / 12)
+            e = smooth(uq * (1 + lag) - lag * S_[None] ** 1.3 + lift * 4 * uq * (1 - uq)); B = Block(up0 + (up1 - up0) * e, np.zeros(LAY), g0, g1, torn)
+            pg = lambda leaf, r_: self.page(int(min(N - 1, max(0, leaf))), r_); self.solid(it, B, M, top0 if q == 0 else pg(g1, 0 if from_left else 1), 1 if from_left else 0, torn, True, card and q == 0, from_left, top1 if q == parts - 1 else pg(g0, 1 if from_left else 0), title and q == 0)
+
+    def orb(self, it, at, size, col, M=np.eye(4)):
+        """A smooth ball, for the thumb."""
+        if not hasattr(self, '_orb'):
+            u, v = np.meshgrid(np.linspace(0, 2 * math.pi, 17), np.linspace(-math.pi / 2, math.pi / 2, 10)); n = np.stack([np.cos(v) * np.cos(u), np.cos(v) * np.sin(u), np.sin(v)], -1).reshape(-1, 3); i = (np.arange(16)[None] + 17 * np.arange(9)[:, None]).ravel(); self._orb = n, np.stack([i, i + 1, i + 17, i + 1, i + 18, i + 17], 1)
+        n, t = self._orb; o = np.zeros((len(n), 10), np.float32); o[:, :3] = n * size + np.float64(at); m = n / np.float64(size); o[:, 3:6] = m / np.linalg.norm(m, axis=1, keepdims=True); it.append((o, t, 3, None, M, 0, 0, col))
+
+    def thumb(self, it, s, y, z, out):
+        """A thumb at the tabs, from the side s; out: how far away it is."""
+        x = s * (PW - .35 + out * 6); c = (244, 186, 146); self.orb(it, (x + s * .9, y, z + .75), (1.35, .68, .55), c); self.orb(it, (x + s * 2.7, y - .2, z + 1.1), (1.8, .78, .70), c); self.orb(it, (x + s * 4.8, y - .7, z + 1.4), (1.8, 1.1, 1.0), c); self.orb(it, (x + s * .35, y, z + 1.14), (.52, .40, .20), (255, 226, 212))
+
+    def still(self, it, j, k, found):
+        """The book as look k leaves it."""
+        jn, m, left, hit, goal = self.S[j].looks[k]; lo, hi, new = self.state[j][k]; c = m + .5; T_ = lambda r_: self.marked(jn, self.pal[j]) if found and hit and self.where(jn)[:2] == (m, r_) else self.page(m, r_); half = self.plans[j] == 'half'; torn = half and hi - lo < N - .1; self.book(it, lo if half else 0, c, hi if half else N, np.eye(4), T_(0), T_(1), torn)
+
+    HOLD = .26
 
     def tile(self, j, i):
-        """Frame i of method j's table."""
-        S = self.S[j]; pl = self.plans[j]; T = min(i, self.land) / self.D; k = min(int(T + 1e-6), self.total - 1); u = T - k; end = i >= self.land; u = 1.0 if end else u
-        jn, m, left, hit, goal = S.looks[k]; lo, hi, new = self.state[j][k]; pm = S.looks[k - 1][1] if k else None; it = []; I = np.eye(4); d = 14.0
-        it.append((np.float32([[-d, -d - 6, 0, 0, 0, 1, 0, 0, 0, 0], [d, -d - 6, 0, 0, 0, 1, 1, 0, 0, 0], [d, d + 6, 0, 0, 0, 1, 1, 1, 0, 0], [-d, d + 6, 0, 0, 0, 1, 0, 1, 0, 0]]), np.int32([[0, 1, 2], [0, 2, 3]]), 4, self.wood, I, 0, 0, CARD))
-        col = self.pal[j]; found = hit and u > (.80 if k < self.total - 1 or j != self.win else .995); go = np.clip(u / .74, 0, 1); T_ = lambda s, r_: self.marked(jn, col) if found and s == m and self.where(jn)[:2] == (s, r_) else self.page(s, r_); c = m + .5; torn = 0
-        if k == 0: go = .10 + .90 * go                                              # the first frame is already opening
-        if pl == 'half':
-            torn = hi - lo < N - .1
-            if new:                                                               # a new book comes down closed, then opens in the middle
-                dn = 1.0 if k == 0 else float(smooth(u / .34)); gg = go if k == 0 else np.clip((u - .28) / .50, 0, 1); M = move(0, 0, (1 - dn) * 13) @ turnx((1 - dn) * .3); f = float(gg)
-                if f < 1: self.solid(it, Block(*stack(0, N - c, False), N, c), M, T_(m, 1), 0, False, True, True, False); self.swing(it, c, N - c, 0, False, f, c, 0, M, self.page(0, 0), T_(m, 0), False, True)
-                else: self.book(it, 0, c, N, M, T_(m, 0), T_(m, 1), False)
+        """Frame i of method j's table. Every look takes the same time; how the pages get there is each method's own."""
+        S = self.S[j]; pl = self.plans[j]; T = min(i, self.land) / self.D; k = min(int(T + 1e-6), self.total - 1); u = T - k; end = i >= self.land; u = 1.0 if end else u; jn, m, left, hit, goal = S.looks[k]; lo, hi, new = self.state[j][k]; pm = S.looks[k - 1][1] if k else None; it = []; I = np.eye(4); d = 20.0; col = self.pal[j]; shake = (0.0, 0.0)
+        it.append((np.float32([[-d, -d, 0, 0, 0, 1, 0, 0, 0, 0], [d, -d, 0, 0, 0, 1, 1, 0, 0, 0], [d, d + 8, 0, 0, 0, 1, 1, 1, 0, 0], [-d, d + 8, 0, 0, 0, 1, 0, 1, 0, 0]]), np.int32([[0, 1, 2], [0, 2, 3]]), 4, self.wood, I, 0, 0, tuple(v * DESKS[self.desk] for v in col)))
+        after = k > 0 and S.looks[k - 1][3]; info = dict(k=k, u=u, name=jn, left=left); found = hit and u > (.80 if k < self.total - 1 or j != self.win else .995)
+        if pl == 'half': self.litter(it, j, k, u)
+        if after and u < self.HOLD: self.still(it, j, k - 1, True); return self.shot(it, shake), dict(info, left=S.looks[k - 1][2])      # a moment to read the name that was found
+        if after: u = (u - self.HOLD) / (1 - self.HOLD)
+        c = m + .5; T_ = lambda r_: self.marked(jn, col) if found and self.where(jn)[:2] == (m, r_) else self.page(m, r_); go = {'page': u / .92, 'random': u / .70, 'guess': (u - .30) / .46, 'half': u / .8}[pl]
+        if k == 0: go = .10 + .90 * (u / .8)                                       # the first frame is already opening
+        go = float(np.clip(go, 0, 1)); parts, lag = {'page': (1, .55), 'random': (9, .5), 'guess': (4, .3), 'half': (3, .34)}[pl]
+        if k == 0 or (pl == 'half' and new):                                       # a closed book is opened
+            M = I; f = go
+            if k:                                                                  # another copy comes down, and what is left of the last one is swept off
+                dn = float(smooth((u - .10) / .32)); f = float(np.clip((u - .36) / .46, 0, 1)); M = move(0, 0, (1 - dn) * 15 + .7 * abs(math.sin(math.pi * np.clip((u - .40) / .14, 0, 1)))) @ turnx((1 - dn) * .35)
+                if u < .3: a_, b_, _ = self.state[j][k - 1]; pc = pm + .5; self.book(it, a_, pc, b_, move(-24 * float(smooth(u / .3)), 0, 1.2 * math.sin(math.pi * u / .3)), self.page(pm, 0), self.page(pm, 1), True)
+            if f < 1: self.solid(it, Block(*stack(0, N - c, False), N, c), M, T_(1), 0, False, True, True, False); self.swing(it, c, N - c, 0, False, f, c, 0, M, self.page(0, 0), T_(0), False, True, True, 1 if pl == 'page' else 4, .3)
+            else: self.book(it, 0, c, N, M, T_(0), T_(1), False)
+        elif pl == 'half':
+            R = goal < pm; f = float(np.clip((u - .34) / .44, 0, 1)); pc = pm + .5; torn = True
+            if R:                                                                   # lo..pc stays, on the left; its upper part c..pc goes over to the right
+                if c - lo > .05: self.solid(it, Block(*stack(0, c - lo, True), lo, c, torn), I, T_(0), 1, torn, True, False, True)
+                self.swing(it, pc - c, c - lo, 0, True, f, c, pc, I, self.page(pm, 0), T_(1), torn, parts=3, spread=.35)
             else:
-                R = goal < pm; f = float(np.clip((u - .22) / .56, 0, 1)); pc = pm + .5; n = hi - lo; I2 = I
-                if R:                                                               # lo..pc stays, on the left; its upper part c..pc goes over to the right
-                    if c - lo > .05: self.solid(it, Block(*stack(0, c - lo, True), lo, c, torn), I, T_(m, 0), 1, torn, True, False, True)
-                    self.swing(it, pc - c, c - lo, 0, True, f, c, pc, I, self.page(pm, 0), T_(m, 1), torn)
-                else:
-                    if hi - c > .05: self.solid(it, Block(*stack(0, hi - c, False), hi, c, torn), I, T_(m, 1), 0, torn, True)
-                    self.swing(it, c - pc, hi - c, 0, False, f, c, pc, I, self.page(pm, 1), T_(m, 0), torn)
-        elif k == 0:
-            self.solid(it, Block(*stack(0, N - c, False), N, c), I, T_(m, 1), 0, False, True, True, False); self.swing(it, c, N - c, 0, False, float(go), c, 0, I, self.page(0, 0), T_(m, 0), False, True)
+                if hi - c > .05: self.solid(it, Block(*stack(0, hi - c, False), hi, c, torn), I, T_(1), 0, torn, True)
+                self.swing(it, c - pc, hi - c, 0, False, f, c, pc, I, self.page(pm, 1), T_(0), torn, parts=3, spread=.35)
+            self.thrown(it, j, k, u); shake = (0.0, 3.0 * math.sin(u * 70) * max(0, 1 - u / .22))
         else:
-            pc = pm + .5; f = float(go)
-            if c == pc or f >= 1: self.book(it, 0, c, N, I, T_(m, 0), T_(m, 1), False)
+            pc = pm + .5; f = go; z = 0.0
+            if pl == 'random': w = (u - .66) / .2; z = .55 * math.sin(math.pi * w) if 0 < w < 1 else 0.0; shake = (0.0, 7 * math.exp(-(u - .64) * 16) * math.cos((u - .64) * 60) if u > .64 else 0.0)      # the thump
+            M = move(0, 0, z); more = dict(parts=parts, spread=.8 if pl == 'random' else .45, lag=lag)
+            if c == pc or f >= 1: self.book(it, 0, c, N, M, T_(0), T_(1), False)
             elif c > pc:                                                            # forward: pc..c goes from the right to the left
-                self.solid(it, Block(*stack(0, pc, True), 0, pc), I, self.page(pm, 0), 1, False, True, True, True); self.solid(it, Block(*stack(0, N - c, False), N, c), I, T_(m, 1), 0, False, True, True)
-                self.swing(it, c - pc, N - c, pc, False, f, c, pc, I, self.page(pm, 1), T_(m, 0), False)
+                self.solid(it, Block(*stack(0, pc, True), 0, pc), M, self.page(pm, 0), 1, False, True, True, True); self.solid(it, Block(*stack(0, N - c, False), N, c), M, T_(1), 0, False, True, True)
+                self.swing(it, c - pc, N - c, pc, False, f, c, pc, M, self.page(pm, 1), T_(0), False, **more)
             else:
-                self.solid(it, Block(*stack(0, c, True), 0, c), I, T_(m, 0), 1, False, True, True, True); self.solid(it, Block(*stack(0, N - pc, False), N, pc), I, self.page(pm, 1), 0, False, True, True)
-                self.swing(it, pc - c, c, N - pc, True, f, c, pc, I, self.page(pm, 0), T_(m, 1), False)
-        self.thrown(it, j, k, u)
-        if pl == 'half' and not new and u < .8:                                    # bits of paper off the rip
-            rg = random.Random(k * 31 + j); t = u * self.D / FPS * 1.5; v = []; tr = []
-            for q in range(16):
-                x, y, z = rg.uniform(-.3, .3) + rg.uniform(-9, 9) * t, rg.uniform(0, PH) + rg.uniform(-9, 5) * t, 2.0 + rg.uniform(8, 21) * t - 34 * t * t; a = rg.uniform(0, 6.3) + t * rg.uniform(-9, 9); e = rg.uniform(.15, .55); tl = a * 1.7
-                if z < .05 or u < .05: continue
-                c, s = math.cos(a) * e, math.sin(a) * e; nn = (math.sin(tl) * .6, 0, .8); w = math.cos(tl) * .5
-                for g, h in ((-1, -1), (1, -.7), (.8, 1), (-1, .8)): v.append((x + g * c - h * s, y + g * s + h * c, z + h * w, *nn, .5, .5, 0, 0))
-                b0 = len(v) - 4; tr += [[b0, b0 + 1, b0 + 2], [b0, b0 + 2, b0 + 3]]
-            if v: it.append((np.float32(v), np.int32(tr), 0, self.blank(), I, 0, 0, CARD))
-        o = self.g.draw(it, EYE, AT, FOV)
-        return o, dict(found=found, k=k, u=u, name=jn, left=left)
+                self.solid(it, Block(*stack(0, c, True), 0, c), M, T_(0), 1, False, True, True, True); self.solid(it, Block(*stack(0, N - pc, False), N, pc), M, self.page(pm, 1), 0, False, True, True)
+                self.swing(it, pc - c, c, N - pc, True, f, c, pc, M, self.page(pm, 0), T_(1), False, **more)
+            if pl == 'guess':                                                      # the thumb runs along the tabs to the letter, lets the pages go, and is away
+                s = 1 if c > pc else -1; tab = lambda q: PH - (min(TABS - 1, (ord(self.B[q * 2 * P.PER + P.PER][0][0].lower()) - 97) // 2) + .5) * PH / TABS; y0, y1 = tab(pm), tab(m)
+                if abs(y0 - y1) < .5: y0 = y1 + 1.6 * s
+                e = float(smooth(u / .30)); away = float(smooth((u - .42) / .28)); near = float(smooth(u / .08)) if after or k == 1 or (S.looks[k - 2][1] < pm) != (s > 0) else 1.0
+                if away < 1: self.thumb(it, s, y0 + (y1 - y0) * e, th((N - pc) if s > 0 else pc) * .8, max(away, 1 - near))
+        return self.shot(it, shake), info
+
+    def shot(self, it, shake=(0, 0)):
+        o = self.g.draw(it, EYE, AT, FOV); return o if abs(shake[1]) < .3 else cv2.warpAffine(o, np.float32([[1, 0, shake[0]], [0, 1, shake[1]]]), (TW, TH), borderMode=cv2.BORDER_REFLECT)
 
     def thrown(self, it, j, k, u):
-        """The halves torn off so far, on the table in front of the book; the newest still in the air."""
-        L = [h for h in self.torn[j] if h.tick <= k]; z = 0.0
-        for n, h in enumerate(L):
-            t = 1.0 if h.tick < k else float(np.clip(u / .62, 0, 1)); z0 = z; z += .5 * th(h.f1 - h.f0) + .02
-            if len(L) - n > 8: continue
-            rip = smooth(t / .32); fl = smooth((t - .18) / .82); s = -1 if h.left else 1; phi, z1 = stack(0, h.f1 - h.f0, h.left, 0.0, True, fl); B = Block(phi, z1, *((h.f1, h.f0) if h.left else (h.f0, h.f1))[::-1 if not h.left else 1], True); hop = math.sin(math.pi * t) if t < 1 else 0.0
-            cx = s * PW / 2; x = cx + 1.3 * s * rip * (1 - fl) + (h.at[0] - cx) * fl; y = PH / 2 + (h.at[1] - PH / 2) * fl
-            M = move(x, y, 5.0 * hop + z0 * fl) @ turnz(h.rot * fl) @ turny(-s * .6 * hop) @ turnx(.45 * hop) @ move(-cx, -PH / 2, 0)
-            self.solid(it, B, M, self.page(h.page, 0 if h.left else 1), 1 if h.left else 0, True, fl < .5, False, h.left)
+        """The half that goes: it is wrenched loose from the front to the back, then thrown out of the picture."""
+        for h in self.torn[j]:
+            if h.tick != k or u > .72: continue
+            s = -1 if h.left else 1; rip = float(smooth(u / .26)); fl = max(0.0, (u - .20) / .50); fl = fl * fl * (1.6 - .6 * fl); B = Block(*stack(0, h.f1 - h.f0, h.left), *((h.f0, h.f1) if h.left else (h.f1, h.f0)), True); cx = s * PW / 2
+            M = move(cx + s * (1.0 * rip + 17 * fl), PH / 2 - 9 * fl, 1.3 * rip + 9.5 * fl * (1.35 - fl)) @ turnz(-s * (.20 * rip + 1.1 * fl) + .03 * math.sin(u * 90) * (1 - rip)) @ turny(s * (.45 * rip + 1.5 * fl)) @ turnx(.5 * fl) @ move(-cx, -PH / 2, 0)
+            self.solid(it, B, M, self.page(h.page, 0 if h.left else 1), 1 if h.left else 0, True, True, False, h.left)
+
+    def litter(self, it, j, k, u):
+        """Bits of paper off every rip: they fly, and stay on the table."""
+        v, tr = [], []
+        for h in self.torn[j]:
+            if h.tick > k: continue
+            rg = random.Random(h.tick * 31 + j); t = ((k - h.tick) + u) * self.D / FPS * 1.4 - .10
+            for q in range(18):
+                x0, y0, vx, vy, vz = rg.uniform(-.3, .3), rg.uniform(0, PH), rg.uniform(-13, 13), rg.uniform(-15, 4), rg.uniform(9, 22); z0 = 2.0; land = (vz + math.sqrt(vz * vz + 4 * 17 * (z0 - .06))) / 34; w = min(t, land); a = rg.uniform(0, 6.3) + w * rg.uniform(-9, 9); e = rg.uniform(.15, .48); tl = a * 1.7 if t < land else 0.0
+                if t < 0: continue
+                x, y, z = x0 + vx * w, y0 + vy * w, max(.05, z0 + vz * w - 17 * w * w)
+                if t >= land and abs(x) < PW + .3 and 0 < y < PH + .3: continue        # what lands on the book goes with the next page
+                c, s = math.cos(a) * e, math.sin(a) * e; nn = (math.sin(tl) * .6, 0, .8); wz = math.sin(tl) * .5; b0 = len(v)
+                for g, h_ in ((-1, -1), (1, -.7), (.8, 1), (-1, .8)): v.append((x + g * c - h_ * s, y + g * s + h_ * c, z + h_ * wz * e, *nn, .5, .5, 0, 0))
+                tr += [[b0, b0 + 1, b0 + 2], [b0, b0 + 2, b0 + 3]]
+        if v: it.append((np.float32(v), np.int32(tr), 0, self.blank(), np.eye(4), 0, 0, CARD))
 
     # ---- the picture
     def count(self, j, i):
@@ -342,19 +392,19 @@ class Video(Race):
         x, y = self.at[j]; col = self.pal[j]; won = end and j == self.win; near = end and j == self.second; c = tuple(col) if won or near or not end else mix(col, (120, 120, 130), .5); n = self.count(j, i)
         d.text((x, y + 28), NAMES[self.plans[j]], font=fit(NAMES[self.plans[j]], HEAD, 35, 350), fill=c, anchor='lm'); d.text((x + TW, y + 27), '%d/3' % n, font=font(HEAD, 46), fill=(255, 255, 255) if won or near or not end else (170, 172, 182), anchor='rm')
         # the note with the names, stuck to the corner of the table
-        nx, ny, nw, nh = x + TW - 186, y + 62 + TH - 138, 176, 128; d.rectangle((nx + 5, ny + 6, nx + nw + 5, ny + nh + 6), fill=(30, 22, 16)); d.rectangle((nx, ny, nx + nw, ny + nh), fill=(255, 238, 128) if not end or won or near else (150, 140, 84)); cur = min(n, 2)
+        nx, ny, nw, nh = x + TW - 122, y + 62 + TH - 94, 116, 88; d.rectangle((nx + 3, ny + 4, nx + nw + 3, ny + nh + 4), fill=(20, 18, 20)); d.rectangle((nx, ny, nx + nw, ny + nh), fill=(255, 238, 128) if not end or won or near else (150, 140, 84))
         for q, t in enumerate(self.want):
-            yy = ny + 24 + q * 40; ok = q < n; s = t[0]; ft = fit(s, 'BarlowCondensed-Bold.ttf', 34, nw - 50); d.text((nx + 38, yy), s, font=ft, fill=(120, 108, 60) if ok else (28, 26, 30) if q == n else (110, 100, 66), anchor='lm')
-            if ok: d.line([(nx + 9, yy), (nx + 17, yy + 9), (nx + 31, yy - 11)], fill=(20, 150, 70), width=7, joint='curve')
-            elif q == n and not end: d.polygon([(nx + 12, yy - 9), (nx + 28, yy), (nx + 12, yy + 9)], fill=(214, 40, 50))
+            yy = ny + 16 + q * 28; ok = q < n; ft = fit(t[0], 'BarlowCondensed-Bold.ttf', 25, nw - 32); d.text((nx + 27, yy), t[0], font=ft, fill=(128, 114, 62) if ok else (28, 26, 30) if q == n else (110, 100, 66), anchor='lm')
+            if ok: d.line([(nx + 6, yy), (nx + 12, yy + 7), (nx + 22, yy - 8)], fill=(20, 150, 70), width=5, joint='curve')
+            elif q == n and not end: d.polygon([(nx + 8, yy - 7), (nx + 20, yy), (nx + 8, yy + 7)], fill=(214, 40, 50))
         # found: the name off the page, large, for the length of a look
         F = [self.land if j == self.win and q == 2 else (self.S[j].done(q) - .2) * self.D for q in range(3) if q < n]; age = i - F[-1] if F else 99
         if 0 <= age < 24 and (won or not end):
-            b = 1 + .25 * math.exp(-age / 2.5) * math.cos(age * .8); t = self.want[len(F) - 1]; a_ = '%s  %s' % (t[0], t[2]); ft = font(HEAD, int(31 * b)); w = ft.getlength(a_) + 60; cy = y + 62 + 226
+            b = 1 + .25 * math.exp(-age / 2.5) * math.cos(age * .8); t = self.want[len(F) - 1]; a_ = '%s  %s' % (t[0], t[2]); ft = font(HEAD, int(31 * b)); w = ft.getlength(a_) + 60; cy = y + 62 + TH - 128
             d.rounded_rectangle((x + TW / 2 - w / 2 + 4, cy - 30 * b + 5, x + TW / 2 + w / 2 + 4, cy + 30 * b + 5), 16, fill=(20, 14, 12)); d.rounded_rectangle((x + TW / 2 - w / 2, cy - 30 * b, x + TW / 2 + w / 2, cy + 30 * b), 16, fill=tuple(col)); d.text((x + TW / 2, cy), a_, font=ft, fill=(14, 16, 22), anchor='mm')
         # how much is left to look through
         L = f['left'] * 2; t = 'found all 3' if won else '%d pages left' % L; ft = font(HEAD, 27); w = ft.getlength(t) + 24; d.rounded_rectangle((x + 8, y + 70, x + 8 + w, y + 110), 10, fill=(16, 18, 26)); d.text((x + 20, y + 90), t, font=ft, fill=(255, 255, 255), anchor='lm')
-        if won: d.rounded_rectangle((x + 26, y + TH - 58, x + 262, y + TH + 40), 22, fill=tuple(col)); d.text((x + 144, y + TH - 10), '1st', font=font(HEAD, 74), fill=(14, 16, 22), anchor='mm')
+        if won: d.rounded_rectangle((x + 14, y + TH - 34, x + 214, y + TH + 50), 20, fill=tuple(col)); d.text((x + 114, y + TH + 7), '1st', font=font(HEAD, 64), fill=(14, 16, 22), anchor='mm')
 
     def paper(self, d, k):
         """Scraps of the torn books over the winner's table, on the drop."""
