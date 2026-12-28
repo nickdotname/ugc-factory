@@ -8,7 +8,12 @@ CLERK, GUY, OLD = 'flat', 'guy_dry', 'elder'
 # line: (take, first word, last word + 1)
 PICK = {'g1': (GUY + '-a1', 0, 5), 'g2': (GUY + '-a1', 5, 10), 'c1': (CLERK + '-a3', 0, 3), 'c2': (CLERK + '-a3', 3, 8), 'c3': (CLERK + '-b1', 0, 3), 'c4': (CLERK + '-b1', 3, 8), 'g3': (GUY + '-b2', 0, 6), 'c5': (CLERK + '-c2', 0, 8), 'g4': (GUY + '-b2', 6, 10),
         'c7': (CLERK + '-d2', 0, 5), 'g5': (GUY + '-c1', 0, 9), 'g6': (GUY + '-c1', 9, 15), 'c8': (CLERK + '-d2', 5, 9), 'g7': (GUY + '-d4', 0, 3), 'c9': (CLERK + '-e2', 0, 7), 'g8': (GUY + '-d4', 3, 8), 'c10': (CLERK + '-f4', 0, 9)}
-SR = 48000; TUNE = {GUY: (.8, 1.0), CLERK: (-3.2, 1.08)}          # semitones (the whole throat: a bigger animal), and how much slower it talks
+SR = 48000; EP = os.environ.get('PAINTED_EP', '1'); OUT = os.path.join(HERE, 'reads' if EP == '1' else 'reads' + EP); TUNE = {GUY: (.8, 1.0), CLERK: (-3.2, 1.08), 'guy_soft': (2.0, 1.0), 'calm': (-2.0, 1.05), 'suit': (.0, 1.0), 'blue': (-1.5, 1.0)}          # semitones (the whole throat: a bigger animal), and how much slower it talks
+
+if EP == '2':
+    M, G, B = 'calm', 'guy_soft', 'suit'
+    PICK = {'b1': (B + '-a5', 0, 6), 'b2': (B + '-a5', 6, 10), 'g1': (G + '-a3', 0, 6), 'g2': (G + '-a3', 6, 10), 'r1': (M + '-a1', 0, 5), 'r2': (M + '-a1', 5, 8), 'b3': (B + '-b0', 0, 2), 'b4': (B + '-b0', 2, 6), 'r3': (M + '-b2', 0, 6), 'g3': (G + '-b0', 0, 5), 'b5': (B + '-c1', 0, 2), 'r4': (M + '-c3', 0, 4), 'g4': (G + '-c3', 0, 2), 'b6': (B + '-d3', 0, 6), 'b7': (B + '-e3', 0, 5), 'g5': (G + '-d0', 0, 6), 'b8': (B + '-f1', 0, 4), 'b9': (B + '-f1', 4, 9), 'r5': (M + '-d3', 0, 3)}
+SONG = {'1': ('prologue', 110.56, 126.1), '2': ('wont-be-the-same-again', 37.90, 51.7)}[EP]
 
 
 def env(y, sr, fps=30):
@@ -34,10 +39,11 @@ def main(d):
             t = n / 30; c = next((w for w in words if w[1] - .03 <= t <= w[2] + .03), None); wd.append(shape(c[0]) if c and j[n] > .05 else 0.)
             if c and re.match("[mbp]", c[0].lower()) and t < c[1] + .05: j[n] *= .15
             if c and re.search("[mbp][^a-z]*$", c[0].lower()) and t > c[2] - .05: j[n] *= .3
-        wd = np.convolve(np.pad(wd, 1, 'edge'), [.25, .5, .25], 'valid'); sf.write(os.path.join(HERE, 'reads', i + '.flac'), x, SR); out[i] = dict(take=f, dur=round(len(x) / SR, 3), words=words, jaw=[round(float(q), 2) for q in j], wide=[round(float(q), 2) for q in wd]); print(i, f, out[i]['dur'], ' '.join(w[0] for w in words), 'edge level %.3f %.3f' % (abs(x[:400]).max(), abs(x[-2400:-1200]).max()))
-    y, sr = sf.read(os.path.join(d, OLD + '-l22.flac'), dtype='float32'); W = T[OLD + '-l22']['raw']; e1 = W[4][2] + .10 if len(W) > 4 else 2.; y = y[max(0, int((W[0][1] - .05) * sr)):int(e1 * sr)].copy(); m = int(.12 * sr); y[-m:] *= np.linspace(1, 0, m); x = resample_poly(y, SR, sr).astype('f4'); x *= .09 / np.sqrt(np.mean(x ** 2)); sf.write(os.path.join(HERE, 'reads', 'l1.flac'), x, SR); ev = env(x, SR); out['l1'] = dict(take=OLD + '-l22', dur=round(len(x) / SR, 3), words=[], jaw=[round(float(q), 2) for q in np.clip(ev / .2, 0, 1)], wide=[]); print('l1', out['l1']['dur'])
-    v, sr = sf.read(os.path.join(HERE, '..', 'songs', 'prologue', 'stems', 'Vocals.ogg'), dtype='float32', always_2d=True); v = v.mean(1)[int(110.56 * sr):int(126.1 * sr)]; ev = env(v, sr); out['voc'] = dict(dur=0, jaw=[round(float(q), 2) for q in np.clip((ev / np.percentile(ev, 92)) ** 1.2, 0, 1)])
-    json.dump(out, open(os.path.join(HERE, 'reads', 'script.json'), 'w'))
+        wd = np.convolve(np.pad(wd, 1, 'edge'), [.25, .5, .25], 'valid'); sf.write(os.path.join(OUT, i + '.flac'), x, SR); out[i] = dict(take=f, dur=round(len(x) / SR, 3), words=words, jaw=[round(float(q), 2) for q in j], wide=[round(float(q), 2) for q in wd]); print(i, f, out[i]['dur'], ' '.join(w[0] for w in words), 'edge level %.3f %.3f' % (abs(x[:400]).max(), abs(x[-2400:-1200]).max()))
+    if EP == '1':
+      y, sr = sf.read(os.path.join(d, OLD + '-l22.flac'), dtype='float32'); W = T[OLD + '-l22']['raw']; e1 = W[4][2] + .10 if len(W) > 4 else 2.; y = y[max(0, int((W[0][1] - .05) * sr)):int(e1 * sr)].copy(); m = int(.12 * sr); y[-m:] *= np.linspace(1, 0, m); x = resample_poly(y, SR, sr).astype('f4'); x *= .09 / np.sqrt(np.mean(x ** 2)); sf.write(os.path.join(OUT, 'l1.flac'), x, SR); ev = env(x, SR); out['l1'] = dict(take=OLD + '-l22', dur=round(len(x) / SR, 3), words=[], jaw=[round(float(q), 2) for q in np.clip(ev / .2, 0, 1)], wide=[]); print('l1', out['l1']['dur'])
+    v, sr = sf.read(os.path.join(HERE, '..', 'songs', SONG[0], 'stems', 'Vocals.ogg'), dtype='float32', always_2d=True); v = v.mean(1)[int(SONG[1] * sr):int(SONG[2] * sr)]; ev = env(v, sr); out['voc'] = dict(dur=0, jaw=[round(float(q), 2) for q in np.clip((ev / np.percentile(ev, 92)) ** 1.2, 0, 1)])
+    json.dump(out, open(os.path.join(OUT, 'script.json'), 'w'))
 
 
 if __name__ == '__main__': main(sys.argv[1])

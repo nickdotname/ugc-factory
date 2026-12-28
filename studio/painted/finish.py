@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import numpy as np, soundfile as sf
 import timeline as T
 SR, FPS = 48000, 30; W, H = 1080, 1920
-FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
+FONT = os.path.join(HERE, '..', '..', 'fonts'); SUBS = {'b3': ["Ah.", "Consulting."], 'b5': ["Married!", "Nice."], 'b6': ["Good for you.", "I never could."], 'b7': ["There he is.", "Recognize him?"], 'c9': ["That's you.", "The one who kept drawing."], 'c5': ["Nobody does.", "They come in about the umbrella."], 'g4': ["Wait.", "That's my grandpa."], 'g5': ["I can't carry all this.", "I took the bus."], 'c10': ["No.", "He thinks you went to get a pencil."], 'g1': ["Hi.", "I lost an umbrella."]}
 
 
 def bed(n):
@@ -28,22 +28,36 @@ def hall_verb(x, wet=.16, d=1.1, seed=4):
     n = int(d * SR); t = np.arange(n) / SR; r = np.random.default_rng(seed).normal(size=(n, 2)) * np.exp(-t / (d / 5))[:, None]; r = sosfilt(butter(1, [200, 4200], 'band', fs=SR, output='sos'), r, axis=0); r /= np.sqrt((r ** 2).sum(0)); m = x.mean(1) if x.ndim == 2 else x; w = np.stack([fftconvolve(m, r[:, c])[:len(m)] for c in (0, 1)], 1); return (x if x.ndim == 2 else x[:, None]) + wet * w
 
 
+def foley(put):
+    L = T.T; put(ding(), .06, .10, -.05); r = np.random.default_rng(1)
+    for k in range(11): put(thud(20 + k, 95 + 7 * (k % 4)), L['c2'][0] - .10 + .05 + .045 * k + .22, .16 * r.uniform(.6, 1.1), .1)
+    put(slide(.75, 5), L['c3'][0] + .1, .13, .1); put(thud(7, 130), L['c3'][0] + .85, .16)
+    a = L['c5'][1] + .2; k = 0                                                            # their steps down the hall, and the clerk gliding
+    w = np.pi / 5.4; t = a + .1
+    while t < L['l1'][0] + .85: put(step(40 + k), t, .13, -.2); t += w; k += 1
+    put(slide(1.5, 9), a, .05, .3)
+    for q in range(5): put(thud(60 + q, 170), L['l1'][0] + .15 + .33 * q, .05, .4)     # the drawer that cannot keep it in
+    put(slide(.9, 12), T.DROP - 1.0, .14, .2); put(thud(13, 90), T.DROP - .12, .10)
+
+
+def snip(seed): x = np.zeros(int(.16 * SR)); a = noise(.05, 2600, 9000, .010, seed); b = noise(.04, 3500, 11000, .006, seed + 1); x[:len(a)] += .7 * a; i = int(.075 * SR); x[i:i + len(b)] += b; return x
+def foley2(put):
+    """Scissors that never stop, until they do; a chair; a radio nobody listens to is left out."""
+    L = T.T; r = np.random.default_rng(3); t, k, stop = .1, 0, L['b6'][1] + .15; talk = [L[i] for i, w, _g, _x in T.LINES if w != 'barber']
+    while t < stop:
+        if not any(a - .05 < t < b for a, b in talk): put(snip(100 + k), t, .10 * r.uniform(.6, 1.1), .35)
+        t += r.choice([.20, .24, .28, .62]); k += 1
+    put(slide(1.0, 5), L['b7'][0] - .22, .12, 0.); put(thud(7, 85), L['b7'][0] + .80, .16); put(step(3), L['b9'][0] + .2, .08, .3); put(slide(.7, 12), T.DROP - .75, .10, .2)
+
+
 def mix_():
     n = round(T.N / FPS * SR); di = round(T.DROP * SR); dry = np.zeros((n, 2)); fx = np.zeros((n, 2))
     def put(b, x, t, g=1., pan=0.):
         i = int(t * SR); x = x[:max(0, n - i)]; b[i:i + len(x), 0] += x * g * np.sqrt((1 - pan) / 2) * 1.414; b[i:i + len(x), 1] += x * g * np.sqrt((1 + pan) / 2) * 1.414
     for i, who, _g, _x in T.LINES:
-        y, sr = sf.read(os.path.join(HERE, 'reads', i + '.flac')); assert sr == SR; put(dry, y, T.T[i][0], {'laugh': .55}.get(who, 1.), {'guy': -.12, 'clerk': .12, 'laugh': .3}[who])
-    L = T.T; put(fx, ding(), .06, .10, -.05); r = np.random.default_rng(1)
-    for k in range(11): put(fx, thud(20 + k, 95 + 7 * (k % 4)), L['c2'][0] - .10 + .05 + .045 * k + .22, .16 * r.uniform(.6, 1.1), .1)
-    put(fx, slide(.75, 5), L['c3'][0] + .1, .13, .1); put(fx, thud(7, 130), L['c3'][0] + .85, .16)
-    a = L['c5'][1] + .2; k = 0                                                            # their steps down the hall, and the clerk gliding
-    w = np.pi / 5.4; t = a + .1
-    while t < L['l1'][0] + .85: put(fx, step(40 + k), t, .13, -.2); t += w; k += 1
-    put(fx, slide(1.5, 9), a, .05, .3)
-    for q in range(5): put(fx, thud(60 + q, 170), L['l1'][0] + .15 + .33 * q, .05, .4)     # the drawer that cannot keep it in
-    put(fx, slide(.9, 12), T.DROP - 1.0, .14, .2); put(fx, thud(13, 90), T.DROP - .12, .10)
-    y = hall_verb(dry, .13) + hall_verb(fx, .35) + bed(n); lvl = 1.55; y *= lvl; y[di:] *= 0; m = int(.012 * SR); y[di - m:di] *= np.linspace(1, 0, m)[:, None]; y = np.tanh(y * .9) / .9
+        y, sr = sf.read(os.path.join(HERE, T.READS, i + '.flac')); assert sr == SR; put(dry, y, T.T[i][0], {'laugh': .55}.get(who, 1.), {'guy': -.12, 'clerk': .12, 'laugh': .3, 'barber': .28, 'me': 0.}[who])
+    (foley if T.EP == '1' else foley2)(lambda x, t, g=1., pan=0.: put(fx, x, t, g, pan)); L = T.T
+    y = hall_verb(dry, .13 if T.EP == '1' else .07) + hall_verb(fx, .35) + bed(n); lvl = 1.55; y *= lvl; y[di:] *= 0; m = int(.012 * SR); y[di - m:di] *= np.linspace(1, 0, m)[:, None]; y = np.tanh(y * .9) / .9
     s, sr = sf.read(os.path.join(HERE, '..', 'songs', T.SONG, 'master.ogg'), always_2d=True); from scipy.signal import resample_poly; from math import gcd; g = gcd(SR, sr); s = resample_poly(s[int(T.S_IN * sr) - sr // 10:int((T.S_END + 1) * sr)], SR // g, sr // g, axis=0)[SR // 10:]; s = s[:n - di]; m = int(.004 * SR); s[:m] *= np.linspace(0, 1, m)[:, None]; m = int(.10 * SR); s[-m:] *= np.linspace(1, 0, m)[:, None]; pk = np.abs(s).max(); y[di:di + len(s)] += s * min(1, .97 / pk); return y
 
 
@@ -61,13 +75,13 @@ def titles():
         L = [' '.join(q) for q in L]
         if len(L) == 2: w = s.split(); k = min(range(1, len(w)), key=lambda k: abs(d.textlength(' '.join(w[:k]), font=font) - d.textlength(' '.join(w[k:]), font=font))); L = [' '.join(w[:k]), ' '.join(w[k:])]      # no word alone on the second row
         return L
-    q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card(['what if everything', 'you ever lost', 'is in one place?'], q, 300, gap=1.14)))
+    q = f('Inter-Bold.otf', 74); out.append((0, 2.55, card({'1': ['what if everything', 'you ever lost', 'is in one place?'], '2': ['tripping at the barber.', 'my reflection', 'has questions.']}[T.EP], q, 300, gap=1.14)))
     for i, who, _g, text in T.LINES:
         if who == 'laugh': continue
-        fo = f('Inter-SemiBoldItalic.otf' if who == 'clerk' else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
+        fo = f('Inter-SemiBoldItalic.otf' if who in ('clerk', 'me') else 'Inter-SemiBold.otf', 50); a, b = T.T[i]; ws = T.R[i]['words']; parts = SUBS.get(i, [text]); k = 0; st = []
         for p in parts: st.append(a + ws[k][1]); k += len(p.split())
         for j, p in enumerate(parts): out.append((max(0, st[j] - .06), st[j + 1] - .06 if j + 1 < len(parts) else b + .22, card(wrap(p, fo), fo, {'c5': 1500, 'c8': 1500, 'c10': 1376}.get(i, 1392))))
-    out.append((T.DROP + .3, T.END - .15, card(['\u266a Prologue: Before \u00b7 Close Quarters'], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
+    out.append((T.DROP + .3, T.END - .15, card(['\u266a %s \u00b7 Close Quarters' % {'1': 'Prologue: Before', '2': "Won't Be the Same Again"}[T.EP]], f('LiberationSans-Regular.ttf', 40), 1478, (255, 246, 226)))); return out
 
 
 def main(a):
