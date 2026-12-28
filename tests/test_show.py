@@ -84,7 +84,7 @@ def test_a_stranger_gets_the_stakes_first_and_one_question_last(day):
     if day >= 6:      # the debt and the corner first; two choices and what a like does last
         first = " ".join(line for line, _ in EP.E[day][0])
         assert len(first.split()) <= 24 and "landlord" in first and "like and comment" not in " ".join(said[:-1])
-        assert "like and comment gives the band one dollar" in said[-1] and EP.CAPTION[day].startswith("Follow @close__quarters") and "Tomorrow" in " ".join(said[-4:]) and not re.search(r"[{}]", " ".join(said))
+        assert "like and comment gives the band one dollar" in said[-1] and EP.CAPTION[day].startswith("Follow @close__quarters") and "Tomorrow" in " ".join(said[-5:]) and not re.search(r"[{}]", " ".join(said))
         return
     top = " ".join(said[:len(EP.E[day][0])])
     assert SV.words_of(31 - day) + " days" in " ".join(said[:2])

@@ -25,12 +25,13 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 def shot(x, t0, t1, n):
     s = dict(t0=round(t0, 3), t1=round(t1, 3), cam=x.get('cam', 'two'), text=''); c = x.get('cast') or {}
     s['cast'] = {k: list(v[1:]) for k, v in c.items()}; s.update({k: v[0] for k, v in c.items()})
-    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow', 'boat', 'broom', 'gown', 'mk', 'tilt', 'car', 'win', 'cof', 'cofz', 'open', 'splat', 'dogs', 'cash', 'lit', 'bq', 'eyes', 'foc'):
+    for k in ('set', 'look', 'go', 'move', 'paddle', 'mic', 'wear', 'sing', 'rally', 'snow', 'boat', 'broom', 'gown', 'mk', 'tilt', 'car', 'win', 'cof', 'cofz', 'open', 'splat', 'dogs', 'cash', 'lit', 'bq', 'eyes', 'foc', 'fit', 'stache', 'clip', 'size', 'yak', 'crew', 'water', 'wk', 'blow', 'broke', 'shake', 'dial', 'steam', 'jet', 'pk', 'therm', 'fine'):
         if k in x: s[k] = x[k]
     if 'prop' in x: s['prop'] = fill(x['prop'], n)
     return s
 
 
+clean = lambda w: re.sub(r'(?i)\b(f|b|s)(uck|itch|hit)', lambda m: m[1] + '*' * len(m[2]), w)          # a swear is sung whole and printed f***
 KEY = lambda w: re.sub(r"[^a-z0-9']", '', w.lower())
 
 
@@ -179,8 +180,9 @@ def main():
                 row = []
                 for w, a in sung_words(song_dir, m) if m else [(w, a) for _, l in SC.load_lines(song_dir) for w, a in l if ms[-1]['t_end'] <= a < until - .1]:
                     if row and (len(' '.join(q for q, _ in row)) + 1 + len(w) > 22 or len(row) == 5): sung.append(row); row = []
-                    row.append([w.strip(',.;:"'), round(a - song0, 3)])
-                if row: sung.append(row)
+                    row.append([clean(w.strip(',.;:"')), round(a - song0, 3)])
+                if row and len(row) == 1 and sung: sung[-1] += row          # one word never stands alone
+                elif row: sung.append(row)
             t = send + .1; continue
         L = [say(l, n) for l, _ in para]; v = V[' '.join(L)]; y, sr = sf.read(os.path.join(vdir, v['wav'])); y = y if y.ndim == 1 else y.mean(1); T = on_words(L, v['heard'], len(y) / sr)
         cuts = [0.0] + [still(y, sr, p[-1][2], q[0]) if x.get('hold') else (p[-1][2] + q[0][1]) / 2 for (_l, x), p, q in zip(para, T, T[1:])] + [len(y) / sr]

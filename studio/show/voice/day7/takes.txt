@@ -1,0 +1,49 @@
+   36 s  ready
+   67 s  0.0  heard 1.00  2.73 words/s  pitch [117, 159, 202]  = 6.07   Nobody voted. So Gary, their landlord, did. He picked Stay Married.
+   86 s  0.1  heard 1.00  3.20 words/s  pitch [108, 173, 239]  = 6.55   Nobody voted. So Gary, their landlord, did. He picked stay married.
+  108 s  0.2  heard 1.00  2.55 words/s  pitch [107, 149, 223]  = 6.16   Nobody voted, so Gary, their landlord, did. He picked stay married.
+  127 s  0.3  heard 1.00  3.24 words/s  pitch [92, 185, 268]  = 6.61   Nobody voted, so Gary, their landlord, did. He picked stay married.
+  162 s  5.0  heard 0.95  3.41 words/s  pitch [110, 152, 218]  = 4.72   Fixing it costs $9 ,000. They have four. Then Gary calls. He is cold. And a landlord owes you 68 degrees. That's the law.
+  194 s  5.1  heard 0.95  3.76 words/s  pitch [110, 153, 202]  = 4.76   Fixing it costs $9 ,000. They have four. Then Gary calls. He is cold. And a landlord owes you 68 degrees. That's the law.
+  229 s  5.2  heard 0.95  3.29 words/s  pitch [98, 133, 228]  = 4.81   Fixing it costs $9 ,000. They have four. Then Gary calls, he is cold, and a landlord owes you 68 degrees. That's the law.
+  260 s  5.3  heard 0.95  3.90 words/s  pitch [164, 214, 273]  = 4.59   Fixing it costs $9 ,000. They have four. Then Gary calls. He is cold. And a landlord owes you 68 degrees. That's the law.
+  298 s  10.0  heard 1.00  3.87 words/s  pitch [101, 124, 187]  = 6.51   tomorrow. A. Kick out Gary, he lives in the kayak. Or B. Keep Gary, but he joins the band, you decide. And every like and comment gives the band $1.
+  333 s  10.1  heard 1.00  4.14 words/s  pitch [93, 135, 224]  = 6.59   Tomorrow. A. Kick out Gary. He lives in the kayak. Or B. Keep Gary. But he joins the band. You decide. And every like and comment gives the band $1.
+  371 s  10.2  heard 1.00  3.69 words/s  pitch [109, 142, 212]  = 6.67   Tomorrow, A, kick out Gary, he lives in the kayak, or B, keep Gary, but he joins the band. You decide, and every like and comment gives the band one dollar.
+  408 s  10.3  heard 1.00  3.84 words/s  pitch [125, 181, 230]  = 6.55   Tomorrow. A. Kick out Gary. He lives in the kayak. Or B. Keep Gary. But he joins the band. You decide. And every like and comment gives the band one dollar.
+   34 s  ready
+  118 s  1.0  heard 1.00  3.95 words/s  pitch [109, 154, 214]  = 6.56   because the red one married Gary's brother for $20. So now the band gets half the building. Gary feels very generous. Then he does the math. They are his landlords.
+  181 s  1.1  heard 1.00  4.17 words/s  pitch [105, 188, 241]  = 6.61   because the red one married Gary's brother for $20 so now the band gets half the building. Gary feels very generous, then he does the math, they are his landlords.
+  248 s  1.2  heard 1.00  3.77 words/s  pitch [100, 141, 208]  = 6.70   because the red one married Gary's brother for $20, so now the band gets half the building. Gary feels very generous, then he does the math. They are his landlords.
+  314 s  1.3  heard 1.00  3.92 words/s  pitch [95, 193, 251]  = 6.73   because the red one married Gary's brother for $20, so now the band gets half the building. Gary feels very generous, then he does the math. They are his landlords.
+  344 s  6.0  heard 1.00  4.75 words/s  pitch [106, 115, 141]  = 5.76   so the blue one turns it up and hits it with a paddle.
+  375 s  6.1  heard 1.00  4.71 words/s  pitch [161, 169, 274]  = 6.03   So the blue one turns it up, and hits it with a paddle.
+  407 s  6.2  heard 1.00  4.28 words/s  pitch [91, 144, 208]  = 6.55   so the blue one turns it up and hits it with a paddle.
+  438 s  6.3  heard 1.00  4.34 words/s  pitch [142, 198, 280]  = 6.37   so the blue one turns it up and hits it with a paddle.
+   47 s  ready
+  100 s  2.0  heard 0.96  2.84 words/s  pitch [101, 122, 203]  = 4.56   so they fine him with his own rules. One kayak, $50, 12 dogs, $600, Gary screams, no screaming. 60.
+  135 s  2.1  heard 0.93  3.35 words/s  pitch [94, 168, 224]  = 4.73   So they find him with his own rules. One kayak, $50, 12 dogs, $600. Gary screams, no screaming.
+  176 s  2.2  heard 0.92  2.90 words/s  pitch [86, 160, 198]  = 4.47   so they find him with his own rules. One kayak, $50, 12 dogs, $600, Gary screams, no screaming, $60.
+  214 s  2.3  heard 0.93  3.08 words/s  pitch [88, 138, 257]  = 4.62   So they fine him with his own rules. One kayak, $50, 12 dogs, $600, Gary screams, no screaming, $60.
+  259 s  7.0  heard 1.00  3.94 words/s  pitch [98, 146, 215]  = 6.67   The basement is a lake now, but somebody parked a kayak down there, so the water lifts them up through the hole and into Gary's living room. Gary checks, 68 degrees.
+  301 s  7.1  heard 0.99  4.15 words/s  pitch [99, 135, 215]  = 5.99   basement is a lake now, but somebody parked a kayak down there, so the water lifts them up through the hole and into Gary's living room. Gary checks, 68 degrees.
+  344 s  7.2  heard 1.00  3.98 words/s  pitch [91, 163, 201]  = 6.66   The basement is a lake now, but somebody parked a kayak down there, so the water lifts them up through the hole and into Gary's living room. Gary checks, 68 degrees.
+  387 s  7.3  heard 0.99  4.20 words/s  pitch [96, 175, 254]  = 6.02   basement is a lake now. But somebody parked a kayak down there so the water lifts them up through the hole and into Gary's living room. Gary checks, 68 degrees.
+   36 s  ready
+   78 s  3.0  heard 0.99  3.50 words/s  pitch [91, 141, 203]  = 6.15   They spend it all on suits and clipboards. By lunch, they find a pigeon. By dinner, they have mustaches. They turned into Gary.
+  104 s  3.1  heard 0.99  4.23 words/s  pitch [105, 155, 237]  = 6.00   They spend it all on suits and clipboards. By lunch, they find a pigeon. By dinner, they have mustaches. They turned into Gary.
+  137 s  3.2  heard 0.99  3.29 words/s  pitch [99, 121, 239]  = 6.07   They spend it all on suits and clipboards. By lunch, they find a pigeon. By dinner, they have mustaches. They turned into Gary.
+  164 s  3.3  heard 0.98  4.22 words/s  pitch [113, 168, 274]  = 5.96   They spend it all on suits and clipboards. By lunch, they find a pigeon. By dinner, they have mustaches. They turn into Gary.
+  187 s  8.0  heard 1.00  3.51 words/s  pitch [90, 178, 203]  = 6.73   Then a coffin floats in, it's the dead guy, he was napping, and Gary says, Dad?
+  209 s  8.1  heard 1.00  3.64 words/s  pitch [92, 187, 237]  = 6.81   then a coffin floats in. It's the dead guy. He was napping. And Gary says, Dad?
+  232 s  8.2  heard 1.00  3.20 words/s  pitch [105, 190, 261]  = 6.59   Then a coffin floats in. It's the dead guy. He was napping. And Gary says, Dad?
+  254 s  8.3  heard 0.97  3.63 words/s  pitch [108, 141, 288]  = 6.15   Then a coffin floats in. If the dead guy, he was napping. And Gary says, dad?
+   47 s  ready
+  114 s  4.0  heard 1.00  3.94 words/s  pitch [95, 117, 180]  = 6.53   then they go to see their half. It's the bottom half. Gary kept the top. Theirs has the hole, the pipe, and the boiler.
+  163 s  4.1  heard 1.00  4.26 words/s  pitch [104, 140, 209]  = 6.42   Then they go to see their half. It's the bottom half. Gary kept the top. Theirs has the hole, the pipe, and the boiler.
+  214 s  4.2  heard 1.00  4.12 words/s  pitch [105, 148, 222]  = 6.55   Then they go to see their half, it's the bottom half, Gary kept the top, theirs has the hole, the pipe, and the boiler.
+  255 s  4.3  heard 0.99  5.18 words/s  pitch [117, 177, 215]  = 5.31   Then they go to see their half. It's the bottom half. Gary kept the top. Theirs has the hole, the pite, and the boiler.
+  284 s  9.0  heard 0.93  3.99 words/s  pitch [167, 202, 242]  = 4.31   It's dad's building, all of it, and you want somebody out.
+  310 s  9.1  heard 1.00  4.59 words/s  pitch [96, 139, 228]  = 6.39   It's dad's building, all of it. And he wants somebody out.
+  337 s  9.2  heard 1.00  4.32 words/s  pitch [168, 197, 232]  = 6.02   It's dad's building, all of it, and he wants somebody out.
+  366 s  9.3  heard 0.93  3.96 words/s  pitch [203, 251, 278]  = 4.27   It's dad's building, all of it, and you want somebody out.
