@@ -277,6 +277,7 @@ VISUAL['pangea'] = 'pangea_video.py'    # earth.data.live (2026-12-24): a pin on
 VISUAL['journeys'] = 'journeys_video.py'  # earth.data.live (2026-12-24): a text message followed from New York to Tokyo; paused until Dylan has seen it
 VISUAL['drops'] = 'drops_video.py'      # earth.data.live (2026-12-22): three raindrops from one summit, each followed to where it ends; paused until Dylan has seen it
 VISUAL['drain'] = 'drain_video.py'      # earth.data.live (2026-12-22): the oceans drained in 3D, NOAA's relief of the whole Earth; paused until Dylan has seen it
+VISUAL['gears'] = 'gears_video.py'; VISUAL['artstory'] = 'artstory_video.py'      # 2026-12-27, paused until Dylan has seen the samples: a gear, a ring and a pen (fourier.reveal); one person in one painting, line by line (zoom.into.art)
 VISUAL['pens'] = 'pens_video.py'    # fourier.reveal (2026-12-27): one pen, then 48, one map; paused until Dylan has said yes
 VISUAL['pentip'] = 'pentip_video.py'    # fourier.reveal (2026-12-21): riding the pen tip through 700 circles, back to a face; paused until Dylan has said yes
 VISUAL['portrait'] = 'portrait_video.py'  # fourier.reveal (2026-12-18, from PR #414): GUESS WHO, a public-domain portrait drawn by 3 to 2,000 Fourier circles
@@ -1009,6 +1010,7 @@ CLEAN = ('vacuum', 'mower', 'plow', 'poolbot', 'sweeper', 'windows', 'harvest');
 WHOLE |= {'stunt'}; OWN_CREDIT |= {'stunt'}; SUBJECT.update(stunt='stunt')      # 2026-12-24, ascii.cinema.tty (studio/stunt_video.py): planned in whole bars to the song's drop
 OWN_CREDIT |= {'mazedash'}; SUBJECT['mazedash'] = 'winner'      # 2026-12-23: another rule wins every night
 OWN_CREDIT |= {'insides'}; OWN_SOUND |= {'insides'}; SUBJECT.update(insides='story')      # 2026-12-22: the march is part of its sound, so the sound is never swapped
+WHOLE |= {'gears', 'artstory'}; OWN_CREDIT |= {'gears', 'artstory'}; SUBJECT.update(gears='gear', artstory='work')      # 2026-12-27: both pick their own stretch (pens_video.drop_of)
 WHOLE |= {'pens'}; OWN_CREDIT |= {'pens'}; SUBJECT.update(pens='start')      # 2026-12-27: it picks its own stretch, ends on the song's step up, credit on screen
 VISUAL['walkin'] = 'walkin_video.py'; WHOLE |= {'walkin'}; OWN_CREDIT |= {'walkin'}; OWN_SOUND |= {'walkin'}; SUBJECT.update(walkin='painting')      # 2026-12-25, zoom.into.art: into a painting and through its shut door; the sound opens with the door, so it is never swapped
 WHOLE |= {'inside'}; OWN_CREDIT |= {'inside'}; SUBJECT.update(inside='route')      # 2026-12-23, nostalgia.hub.vhs: every way through is on a beat, its last frame is its first (studio/inside_video.py)

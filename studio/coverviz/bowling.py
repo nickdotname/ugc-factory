@@ -154,7 +154,7 @@ def draw(i):
         q = throw[k]
         if beat > 4.2 and b > S.hit:
             y, lean = 1.9 * down, 0
-        elif beat < 4.2 and gone > row * .05:   # hit
+        elif b >= S.hit and beat < 4.2 and gone > row * .05:  # hit
             u = gone - row * .05
             x = x + (x * 2.4 + (q[0] - .5) * 2.6) * u
             y = max((1.2 + 3.4 * q[1]) * u - 4.6 * u * u, -.2)
@@ -178,8 +178,10 @@ def draw(i):
             ray = [(x + r * np.cos(a), y + r * np.sin(a))
                     for r in (r0, r1)]
             light(img, GOLD if k % 2 else CYAN, line(ray, 2) * won)
-    if beat > 4.6 or beat < .5:                  # the ball, on its way
+    first = 1 - (S.hit - b) / 4.6                # the first is rolling
+    if beat > 4.6 or beat < .5 or 0 <= first < 1:
         u = (beat - 4.6) / 3.4 if beat > 4 else 1 + beat / 3.4
+        u = first if b < S.hit else u
         z = 1.05 + (PINS - .35 - 1.05) * u
         hook = .42 * np.sin(np.pi * min(u, 1)) * (1 - .4 * u)
         ball(img, hook, 0, z, 16 * u)
