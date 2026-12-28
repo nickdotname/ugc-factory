@@ -1,14 +1,28 @@
 """When everything happens. The words' times come from reads/script.json (cut.py), the song's from its own beats. No libraries: the workflow's plan reads this too."""
 import json, os
 HERE = os.path.dirname(os.path.abspath(__file__)); FPS = 30
-SONG, S_IN, S_BAR, S_END = 'prologue', 110.56, 110.73, 126.02          # the song comes in on "another wonder" and goes out on "echoes in the hallway"
-#        id   who      gap before, words
-LINES = [('g1', 'guy', .30, "Hi. I lost an umbrella."), ('c1', 'clerk', .30, "You've lost eleven."), ('g2', 'guy', .40, "Um, just the black one."), ('c2', 'clerk', .30, "They're all the black one."),
-         ('c3', 'clerk', .75, "While you're here."), ('c4', 'clerk', .30, "The summer you were nine."), ('g3', 'guy', .85, "I didn't know I lost that."), ('c5', 'clerk', .35, "Nobody does. They come in about the umbrella."),
-         ('l1', 'laugh', .55, ""), ('g4', 'guy', -.35, "Wait. That's my grandpa."), ('c7', 'clerk', .35, "The night shift loves him."), ('g5', 'guy', .50, "I can't carry all this. I took the bus."), ('g6', 'guy', 1.15, "Is there, like, a storage fee?"), ('c8', 'clerk', .45, "You've been paying it."),
-         ('g7', 'guy', 1.30, "And this one?"), ('c9', 'clerk', .40, "That's you. The one who kept drawing."), ('g8', 'guy', .90, "Is he mad at me?"), ('c10', 'clerk', .45, "No. He thinks you went to get a pencil.")]
-HUSH = 1.45                                                     # after the last word, before the song
-try: R = json.load(open(os.path.join(HERE, 'reads', 'script.json')))
+EP = os.environ.get('PAINTED_EP', '1'); READS = 'reads' if EP == '1' else 'reads' + EP
+if EP == '1':
+    SONG, S_IN, S_BAR, S_END = 'prologue', 110.56, 110.73, 126.02          # the song comes in on "another wonder" and goes out on "echoes in the hallway"
+    #        id   who      gap before, words
+    LINES = [('g1', 'guy', .30, "Hi. I lost an umbrella."), ('c1', 'clerk', .30, "You've lost eleven."), ('g2', 'guy', .40, "Um, just the black one."), ('c2', 'clerk', .30, "They're all the black one."),
+             ('c3', 'clerk', .75, "While you're here."), ('c4', 'clerk', .30, "The summer you were nine."), ('g3', 'guy', .85, "I didn't know I lost that."), ('c5', 'clerk', .35, "Nobody does. They come in about the umbrella."),
+             ('l1', 'laugh', .55, ""), ('g4', 'guy', -.35, "Wait. That's my grandpa."), ('c7', 'clerk', .35, "The night shift loves him."), ('g5', 'guy', .50, "I can't carry all this. I took the bus."), ('g6', 'guy', 1.15, "Is there, like, a storage fee?"), ('c8', 'clerk', .45, "You've been paying it."),
+             ('g7', 'guy', 1.30, "And this one?"), ('c9', 'clerk', .40, "That's you. The one who kept drawing."), ('g8', 'guy', .90, "Is he mad at me?"), ('c10', 'clerk', .45, "No. He thinks you went to get a pencil.")]
+    HUSH = 1.45                                                     # after the last word, before the song
+elif EP == '2':                                                # the barber. The man in the mirror speaks to him alone; what he answers, the barber takes for an answer to him
+    SONG, S_IN, S_BAR, S_END = 'wont-be-the-same-again', 37.90, 37.92, 51.64      # "you keep on thinking about me ... this shit won't be the same again ... no, you can't keep looking at that"
+    LINES = [('b1', 'barber', .35, "So, what are we doing today?"), ('g1', 'guy', .30, "Just a little off the top."), ('r1', 'me', .45, "Off the top of what?"), ('b2', 'barber', .55, "What do you do?"), ('r2', 'me', .35, "Not for money."), ('g2', 'guy', .55, "I don't know, honestly."), ('b3', 'barber', .35, "Ah. Consulting."),
+             ('b4', 'barber', .50, "Big plans this weekend?"), ('r3', 'me', .35, "Is there anything you actually want?"), ('g3', 'guy', .75, "I'd have to ask somebody."), ('b5', 'barber', .30, "Married! Nice."), ('r4', 'me', 1.0, "You used to sing."), ('g4', 'guy', .80, "I stopped."), ('b6', 'barber', .45, "Good for you. I never could."),
+             ('b7', 'barber', 1.35, "There he is. Recognize him?"), ('g5', 'guy', .75, "I don't know who that is."), ('b8', 'barber', .30, "That's the fade, man."), ('b9', 'barber', .45, "You wanna see the back?"), ('r5', 'me', .55, "You should look.")]
+    HUSH = 1.0
+elif EP == 'dinner':                                                       # the dinner. The roast speaks to him alone; what he answers, they take for an answer to them
+    SONG, S_IN, S_BAR, S_END = 'talk', 15.12, 15.12, 28.89      # one bar of breath in, then the drums; "I go to talk" at 23.75
+    LINES = [('r1', 'roast', .45, "You look tired."), ('s1', 'son', .60, "I'm fine."), ('m1', 'mom', .35, "Nobody asked, honey."), ('m2', 'mom', .35, "Potatoes?"), ('r2', 'roast', .40, "Do you ever feel invisible?"), ('s2', 'son', .60, "Just a little."),
+             ('d1', 'dad', 1.35, "How's the car?"), ('r3', 'roast', .35, "When did you last cry?"), ('s3', 'son', .65, "Tuesday. On the highway."), ('d2', 'dad', .45, "That'll be the brakes."), ('r4', 'roast', 1.0, "Have you told them?"), ('s4', 'son', .65, "They didn't ask."),
+             ('m3', 'mom', .50, "Ask what, honey?"), ('s5', 'son', 1.40, "Nothing. It's really good."), ('r5', 'roast', .45, "Thank you."), ('d3', 'dad', .75, "Who wants to say grace?"), ('r6', 'roast', .60, "I would love to.")]
+    HUSH = 1.0
+try: R = json.load(open(os.path.join(HERE, READS, 'script.json')))
 except OSError: R = {}
 T, t = {}, 0.0
 for i, who, gap, text in LINES:

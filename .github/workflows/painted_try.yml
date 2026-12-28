@@ -1,3 +1,4 @@
+# ("ep2" in front of any of these: the dinner)
 # The painted conversations of @psychedelic.station (studio/painted). Runs only on pushes to painted-talk-try; the first line of the commit message says what:
 #   "read guy_soft flat ..."            the free voices, every take (artifacts read-*)
 #   "stills SHOT:0.5,1.2 ... 60 24"     single pictures at seconds of the film ("stills 0.5,3.2,8 60 24": scale %, samples)
@@ -14,7 +15,7 @@ concurrency: {group: painted-try, cancel-in-progress: false}
 jobs:
   plan:
     runs-on: ubuntu-latest
-    outputs: {what: "${{ steps.p.outputs.what }}", old: "${{ steps.p.outputs.old }}", jobs: "${{ steps.p.outputs.jobs }}", args: "${{ steps.p.outputs.args }}"}
+    outputs: {what: "${{ steps.p.outputs.what }}", old: "${{ steps.p.outputs.old }}", ep: "${{ steps.p.outputs.ep }}", jobs: "${{ steps.p.outputs.jobs }}", args: "${{ steps.p.outputs.args }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +25,7 @@ jobs:
         run: |
           python3 - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, re, sys
-          w = os.environ['M'].split('\n')[0].split(); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part', 'patch') else 'none'; jobs = []; args = ''
+          w = os.environ['M'].split('\n')[0].split(); ep = '2' if w[0] == 'ep2' else '1'; w = w[ep == '2':]; os.environ['PAINTED_EP'] = ep; print('ep=' + ep); what = w[0] if w and w[0] in ('read', 'keep', 'stills', 'film', 'part', 'patch') else 'none'; jobs = []; args = ''
           if what == 'read': jobs = [x for x in w[1:] if re.fullmatch(r'[a-z_]+', x)]
           elif what == 'keep': args = w[1] if re.fullmatch(r'\d+', w[1]) else ''
           elif what != 'none':
@@ -55,7 +56,7 @@ jobs:
           bash scripts/apt_install.sh ffmpeg libsndfile1
           pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -q --extra-index-url https://download.pytorch.org/whl/cpu soundfile chatterbox-tts librosa faster-whisper
-          mkdir -p out; set -o pipefail; python -u studio/painted/read.py ${{ matrix.v }} out 2>&1 | tee out/${{ matrix.v }}.log
+          mkdir -p out; set -o pipefail; python -u studio/painted/read.py ${{ matrix.v }} out ${{ needs.plan.outputs.ep }} 2>&1 | tee out/${{ matrix.v }}.log
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: "read-${{ matrix.v }}", path: out, retention-days: 3}
@@ -64,6 +65,7 @@ jobs:
     if: contains(fromJSON('["stills","film","part","patch"]'), needs.plan.outputs.what)
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env: {PAINTED_EP: "${{ needs.plan.outputs.ep }}"}
     strategy: {fail-fast: false, max-parallel: 4, matrix: {f: "${{ fromJSON(needs.plan.outputs.jobs) }}"}}
     steps:
       - uses: actions/checkout@v4
@@ -81,7 +83,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions: {contents: write, actions: read}
-    env: {T: "${{ github.token }}", GH_TOKEN: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", OLD: "${{ needs.plan.outputs.args }}", BASE: "${{ needs.plan.outputs.old }}"}
+    env: {PAINTED_EP: "${{ needs.plan.outputs.ep }}", T: "${{ github.token }}", GH_TOKEN: "${{ github.token }}", WHAT: "${{ needs.plan.outputs.what }}", OLD: "${{ needs.plan.outputs.args }}", BASE: "${{ needs.plan.outputs.old }}"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -89,13 +91,13 @@ jobs:
       - run: |
           mkdir -p in out; if [ "$WHAT" = keep ]; then gh run download "$OLD" -D in; else gh run download "$GITHUB_RUN_ID" -D in; fi
           case "$WHAT" in
-            read|keep) mkdir -p out/read; cp -r in/*/. out/read/;;
-            stills) mkdir -p out/stills; cp in/*/*.jpg in/*/*.log out/stills/;;
+            read|keep) mkdir -p out/read$PAINTED_EP; cp -r in/*/. out/read$PAINTED_EP/;;
+            stills) mkdir -p out/stills$PAINTED_EP; cp in/*/*.jpg in/*/*.log out/stills$PAINTED_EP/;;
             *) bash scripts/apt_install.sh ffmpeg libsndfile1; pip install -q "numpy<2.3" "opencv-python-headless>=4.8,<4.12" scipy soundfile pillow
-               mkdir -p out/film frames; if [ -n "$BASE" ]; then gh run download "$BASE" -p 'draw-*' -D base; cp base/*/*.jpg frames/; rm -rf base; fi; cp in/*/*.jpg frames/; cat in/*/*.log > out/film/draw.log; python3 studio/painted/finish.py frames "out/film/$WHAT.mp4"
+               mkdir -p out/film$PAINTED_EP frames; if [ -n "$BASE" ]; then gh run download "$BASE" -p 'draw-*' -D base; cp base/*/*.jpg frames/; rm -rf base; fi; cp in/*/*.jpg frames/; cat in/*/*.log > out/film$PAINTED_EP/draw.log; python3 studio/painted/finish.py frames "out/film$PAINTED_EP/$WHAT.mp4"
                pip install -q faster-whisper && python3 -c "
           from faster_whisper import WhisperModel
-          for x in WhisperModel('small.en', compute_type='int8').transcribe('out/film/$WHAT.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > out/film/heard.txt || true;;
+          for x in WhisperModel('small.en', compute_type='int8').transcribe('out/film$PAINTED_EP/$WHAT.mp4', language='en', condition_on_previous_text=False)[0]: print('%.1f-%.1f %s' % (x.start, x.end, x.text))" > out/film$PAINTED_EP/heard.txt || true;;
           esac
           url="https://x-access-token:$T@github.com/$GITHUB_REPOSITORY"; git config --global user.name cq-bot; git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do

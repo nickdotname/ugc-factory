@@ -11,19 +11,28 @@ CLERK = {'a': "You've lost eleven. They're all the black one.", 'b': "While you'
          'd': "The night shift loves him. You've been paying it.", 'e': "That's you. The one who kept drawing.", 'f': "No. He thinks you went to get a pencil."}
 LAUGH = {'l1': "Heh heh heh. Ha ha ha ha! Oh, dear. Ha ha!", 'l2': "Ha! Ha ha ha ha ha. Oh, ho ho, that's good."}
 
+SET.update(calm=dict(ex=(.25, .35, .3, .4), cfg=(.5, .45, .4, .5), pace=2.5), blue=dict(ex=(.55, .7, .6, .75), cfg=(.4, .35, .45, .3), pace=3.5)); SET['suit'] = dict(ex=(.6, .75, .65, .8), cfg=(.45, .4, .35, .5), pace=3.5)
+# episode 2, the barber: who reads what (calm is his own voice, as the mirror has it)
+_G = {'a': "Just a little off the top. I don't know, honestly.", 'b': "I'd have to ask somebody.", 'c': "I stopped.", 'd': "I don't know who that is."}
+_R = {'a': "Off the top of what? Not for money.", 'b': "Is there anything you actually want?", 'c': "You used to sing.", 'd': "You should look."}
+_B = {'a': "So, what are we doing today? What do you do?", 'b': "Ah. Consulting. Big plans this weekend?", 'c': "Married! Nice.", 'd': "Good for you. I never could.", 'e': "There he is. Recognize him?", 'f': "That's the fade, man. You wanna see the back?"}
+TWO = {'guy_soft': _G, 'calm': _R, 'suit': _B, 'blue': _B}
+STOCK = ('elder', 'blue', 'suit')
 
-def main(who, out):
+
+def main(who, out, ep='1'):
     import numpy as np, soundfile as sf, torch, librosa, narrator as N
-    N.VOICES[who] = dict(SET[who], ref=who if who == 'elder' else 'tell_' + who); os.makedirs(out, exist_ok=True); m, asr = N.models(); v = N.VOICES[who]; rec = []
+    N.VOICES[who] = dict(SET[who], ref=who if who in STOCK else 'tell_guy_soft' if who == 'calm' else 'tell_' + who); os.makedirs(out, exist_ok=True); m, asr = N.models(); v = N.VOICES[who]; rec = []
     todo = dict(GUY if who.startswith('guy') else CLERK)
     if who == 'elder': todo.update(LAUGH)
+    if ep == '2': todo = TWO[who]
     for b, text in todo.items():
         N.conds(m, who)
-        for k in range(5):
+        for k in range(6 if ep == '2' else 5):
             torch.manual_seed(31 + 97 * k + ord(b[0])); y = np.asarray(m.generate(text, exaggeration=v['ex'][k % 4], cfg_weight=v['cfg'][k % 4], temperature=.8).squeeze(), 'float32').reshape(-1); sr = m.sr
             h = [(x.word.strip(), float(x.start), float(x.end)) for s in asr.transcribe(librosa.resample(y, orig_sr=sr, target_sr=16000), word_timestamps=True, language='en', condition_on_previous_text=False)[0] for x in s.words]
             f = '%s-%s%d' % (who, b, k); sf.write(os.path.join(out, f + '.flac'), y, sr); r = dict(f=f, text=text, dur=round(len(y) / sr, 2), heard=' '.join(x[0] for x in h), raw=h, words=N.fit(text, h) if h else [], pitch=N.pitch(y, sr)); rec.append(r); print('@@', f, r['dur'], r['pitch'], r['heard'], flush=True)
     json.dump(rec, open(os.path.join(out, who + '.json'), 'w'), indent=0)
 
 
-if __name__ == '__main__': main(*sys.argv[1:3])
+if __name__ == '__main__': main(*sys.argv[1:4])
