@@ -19,7 +19,7 @@ jobs:
           import json, os, re
           w = os.environ['M'].split('\n')[0].split(); assert re.fullmatch(r'stills|film', w[0]) and re.fullmatch(r'[\d,-]+', w[1]) and w[2].isdigit() and w[3].isdigit()
           if w[0] == 'stills': f = w[1].split(','); k = min(8, len(f)); jobs = [','.join(f[i::k]) for i in range(k)]
-          else: a, b = map(int, w[1].split('-')); K = min(28, b - a); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % x for x in zip(e, e[1:])]
+          else: a, b = map(int, w[1].split('-')); K = min(44, b - a); e = [round(a + (b - a) * i / K) for i in range(K + 1)]; jobs = ['%d-%d' % x for x in zip(e, e[1:])]
           print('jobs=' + json.dumps(jobs)); print('scale=' + w[2]); print('spp=' + w[3])
           P
   draw:
@@ -28,7 +28,7 @@ jobs:
     timeout-minutes: 170
     strategy:
       fail-fast: false
-      max-parallel: 14
+      max-parallel: 4
       matrix: {frames: "${{ fromJSON(needs.plan.outputs.jobs) }}"}
     steps:
       - uses: actions/checkout@v4
