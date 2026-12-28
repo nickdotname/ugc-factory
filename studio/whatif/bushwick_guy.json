@@ -1,0 +1,16 @@
+{"title":"hooking up with a guy in","big":"bushwick","credit":"♪ Won't Be the Same Again · @close__quarters","song":"wont-be-the-same-again","drop":27.0,"drop_shot":"band","beat":0.85714,"song_db":-7,"voice_db":-17,
+"voice":"am_onyx","speed":1.27,"gap":0.16,
+"film":[
+{"id":"title","half":4,"words":[],"clock":""},
+{"id":"bus","half":5,"clock":"9:40 pm","words":["he","said","it's","right","off","the","*L.","it","was","a","*bus."],"break":7,"cue":{"bus":10}},
+{"id":"mattress","half":5,"clock":"10:31 pm","words":["his","mattress","is","on","the","*floor.","by","*choice."],"break":6,"cue":{"choice":7}},
+{"id":"kitchen","half":5,"clock":"10:34 pm","words":["six","roommates.","one","lives","in","the","*kitchen."],"break":2,"cue":{"kitchen":6}},
+{"id":"movie","half":4,"clock":"10:50 pm","words":["he","put","on","a","movie.","it's","a","*field."],"break":5,"cue":{"field":7}},
+{"id":"landlord","half":5,"clock":"12:15 am","words":["he","explained","*landlords","for","an","hour."]},
+{"id":"dad","half":4,"clock":"1:15 am","words":["his","dad","is","*one."]},
+{"id":"band","half":5,"clock":"2:00 am","words":["it's","two","in","the","morning.","*band","*practice."],"break":5},
+{"id":"songs","half":4,"clock":"2:20 am","words":["four","guys.","*five","*songs."],"break":2,"cue":{"five":2}},
+{"id":"cry","half":5,"clock":"3:05 am","words":["he","asked","for","honest","feedback.","then","he","*cried."],"break":5,"cue":{"cried":7}},
+{"id":"milk","half":4,"clock":"6:12 am","words":["he","charged","you","for","the","*oat","*milk."]},
+{"id":"tote","half":5,"clock":"6:40 am","words":["you","left","with","a","tote","bag.","it's","his","*ex's."],"break":6,"cue":{"ex":8}},
+{"id":"end","half":3,"clock":"7:03 am","words":["the","*L","isn't","running."]}]}

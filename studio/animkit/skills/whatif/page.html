@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(fonts/inter-tight-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Inter Tight';font-weight:800;color:#fff}
+#c{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:radial-gradient(ellipse 75% 62% at 50% 46%,rgba(0,0,0,0) 60%,rgba(6,4,14,.5) 100%)}
+.s{-webkit-text-stroke:14px #120e18;paint-order:stroke fill;text-align:center;letter-spacing:-.015em}
+#title{position:absolute;left:40px;right:40px;top:258px;font-size:84px;line-height:.98}
+#title b{color:#ffe14a;font-weight:800;font-size:168px;display:block;line-height:.95}
+#clock{position:absolute;left:84px;top:252px;font-size:64px;-webkit-text-stroke:11px #120e18;paint-order:stroke fill;font-variant-numeric:tabular-nums}
+#cap{position:absolute;left:80px;right:80px;top:1196px;height:210px;font-size:82px;line-height:1.02;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;gap:0 20px}
+#cap span.y{color:#ffe14a}
+#credit{position:absolute;left:0;right:0;top:1436px;font-size:36px;-webkit-text-stroke:9px #120e18;letter-spacing:0}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head><body>
+<div id="root"><canvas id="c" width="1080" height="1920"></canvas><div id="shade"></div>
+<div id="title" class="s"></div><div id="clock"></div><div id="cap" class="s"></div><div id="credit" class="s"></div></div>
+<script type="module">
+// Style `whatif` (@nyc.daily.aesthetic): the frame round a film. The film (films/<name>.js) builds its sets and moves its people; this page has the
+// renderer, the light, the words and the clock. spec: {film, title, big, credit, shots: [{id, at, end, clock}], says: [{w, at, end, y, page}]}
+window.pageReady = false;
+await Promise.all([document.fonts.load("800 80px 'Inter Tight'"), document.fonts.load("500 40px 'JetBrains Mono'")]);
+const spec = __SPEC__, K = await import('./kit.js'), { THREE, clamp, sm, pop } = K;
+const canvas = document.getElementById('c'), renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color('#0c1020'); const cam = new THREE.PerspectiveCamera(42, 9 / 16, .1, 120);
+const hemi = new THREE.HemisphereLight('#8fa6d8', '#3b2a2a', .8), key = new THREE.SpotLight('#ffd9a8', 60, 30, .75, .6, 1.6), rim = new THREE.PointLight('#7a6cff', 12, 14, 1.8), fill = new THREE.PointLight('#ff9a5a', 8, 12, 1.8); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -.0006; key.shadow.normalBias = .02; key.shadow.radius = 5; key.shadow.camera.near = 1; scene.add(hemi, key, key.target, rim, fill);
+const S = { scene, cam, hemi, key, rim, fill, K, spec,
+  // light: every shot says its own: [colour, strength, [x, y, z]]
+  light(o) { scene.background.set(o.bg || '#0c1020'); hemi.color.set(o.sky || '#8fa6d8'); hemi.groundColor.set(o.ground || '#4a3530'); hemi.intensity = o.hemi ?? .9; for (const [l, q] of [[key, o.key], [rim, o.rim], [fill, o.fill]]) { l.intensity = q ? q[1] : 0; if (q) { l.color.set(q[0]); l.position.set(...q[2]); } } key.target.position.set(...(o.look || [0, .8, 0])); key.angle = o.angle || .7; scene.fog = o.fog ? new THREE.Fog(o.fog[0], o.fog[1], o.fog[2]) : null; renderer.toneMappingExposure = o.exp || .92; },
+  shoot(from, to, fov = 42, roll = 0) { cam.fov = fov; cam.position.set(...from); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.lookAt(...to); cam.updateProjectionMatrix(); } };
+const film = (await import('./film.js')).default(S);
+const $ = (i) => document.getElementById(i); $('title').innerHTML = `${spec.title}<b>${spec.big}</b>`; $('credit').textContent = spec.credit; let shown = '';
+function draw(t) { t = clamp(t, 0, spec.dur - 1e-4); let i = spec.shots.length - 1; while (i > 0 && spec.shots[i].at > t + 1e-4) i--; const s = spec.shots[i]; film.draw(s.id, t - s.at, s.end - s.at, t); renderer.render(scene, cam);
+  $('title').style.display = i === 0 ? 'block' : 'none'; $('clock').style.display = s.clock && i ? 'block' : 'none'; $('clock').textContent = s.clock || ''; 
+  const pg = spec.says.filter((w) => w.at <= t + .02 && t < w.off), html = pg.map((w) => `<span${w.y ? ' class="y"' : ''} style="transform:scale(${(.8 + .2 * pop(w.at - .02, .14, t)).toFixed(3)})">${w.w}</span>`).join(''); if (html !== shown) { $('cap').innerHTML = html; shown = html; } }
+window.addEventListener('hf-seek', (e) => draw(e.detail.time)); draw(0); window.pageReady = true;
+</script></body></html>
