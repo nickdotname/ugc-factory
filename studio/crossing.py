@@ -11,6 +11,7 @@ import numpy as np
 
 RULES = ['ring', 'lights', 'stop4', 'none']; N, DT, DS = 32, .05, .25
 LANE, BOX, UP, OFF = 2.0, 7.0, 110.0, 60.0                 # middle of a lane, half the crossing, how much road before and after it
+OUT = 14.5                                                 # a car is through when it is this far from the middle
 RR = 9.0                                                   # the ring's middle line
 
 
@@ -69,7 +70,8 @@ def drive(rule, seed, secs=110, green=14.0):
     if ring: st = st.copy()
     p = lambda a: a.ctypes.data_as(ctypes.c_void_p); PX, PY = np.ascontiguousarray(P[..., 0]), np.ascontiguousarray(P[..., 1])
     lib().run(RULES.index(rule), P.shape[1], p(PX), p(PY), p(V), p(line), p(clear), p(C), p(r0), p(r1), N, p(w), p(st), p(lag), K, p(out), p(done), p(sig), ctypes.c_double(green))
-    through = np.array([(out[:, i] > clear[w[i]] + 2).argmax() * DT if (out[:, i] > clear[w[i]] + 2).any() else np.inf for i in range(N)])
+    far = np.hypot(P[..., 0], P[..., 1]) > OUT; gone = [int(line[q] / DS) + int(far[q, int(line[q] / DS) + 24:].argmax()) + 24 for q in range(12)]      # through: the same distance from the middle for every rule
+    through = np.array([(out[:, i] > gone[w[i]] * DS).argmax() * DT if (out[:, i] > gone[w[i]] * DS).any() else np.inf for i in range(N)])
     return dict(s=out, way=w, P=P, through=through, last=float(through.max()), sig=sig)
 
 
