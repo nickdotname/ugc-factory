@@ -745,7 +745,7 @@
      "hair_of_the_dog/s03": [
       1,
       0.84,
-      0.317
+      0.318
      ],
      "myth_of_sisyphus/s02": [
       1,
@@ -29976,7 +29976,7 @@
      ],
      "full": [
       53,
-      37.24,
+      37.25,
       0.415
      ]
     },
@@ -57497,7 +57497,7 @@
      "doubling": [
       1,
       0.92,
-      0.438
+      0.437
      ],
      "blocks": [
       1,
@@ -57633,7 +57633,7 @@
      "suspended/s01": [
       1,
       0.92,
-      0.438
+      0.437
      ],
      "prologue/s02": [
       1,
@@ -57737,7 +57737,7 @@
      "the first grain never gets buried": [
       1,
       0.92,
-      0.438
+      0.437
      ],
      "make the block a hundred times heavier, get one more digit": [
       1,
@@ -57869,7 +57869,7 @@
      "slate": [
       1,
       0.92,
-      0.438
+      0.437
      ],
      "ink": [
       1,
@@ -57895,7 +57895,7 @@
      "sand": [
       1,
       0.92,
-      0.438
+      0.437
      ]
     },
     "knob:rival": {
@@ -59559,7 +59559,7 @@
     "knob:credit": {
      "persistent": [
       13,
-      9.03,
+      9.04,
       0.472
      ],
      "both": [
