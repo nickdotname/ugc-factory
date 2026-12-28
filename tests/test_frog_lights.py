@@ -10,7 +10,8 @@ def test_he_eats_on_the_drop():
     for n, ep in E.items():
         song = PT.song_of(os.path.join(HERE, 'studio', 'songs', ep['song'])); a, at, sp = F.plan(song, ep); dn = song.get('downbeats') or song.get('downbeat_times') or song['beat_times'][::4]
         assert min(abs(a + at(40) - d) for d in dn) < .06 and 18 < sp['dur'] < 35 and CAPTION[n]
-        J = sp['jumps']; assert len(J) == 8 and all(x['t1'] == y['t0'] for x, y in zip(J, J[1:])) and J[-1]['t1'] == sp['pop'] and all(0 < j['hold'] < .8 for j in J)
+        # level 1's eight jumps are `jump`'s own ten-times ladder; later levels write their own way (tests/test_frog.py)
+        J = sp['jumps']; assert n != 1 or len(J) == 8 and all(x['t1'] == y['t0'] for x, y in zip(J, J[1:])) and J[-1]['t1'] == sp['pop'] and all(0 < j['hold'] < .8 for j in J)
         assert 'fl' not in ' '.join(ep['say'].values()) and 'fi' not in ' '.join(ep['say'].values())      # the pixel font reads them as an A
 
 
