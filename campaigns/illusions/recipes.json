@@ -10508,6 +10508,82 @@
    },
    "lyrics_proven": false,
    "clip": "hook_29.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s09_finespin_617473.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "finespin",
+   "seed": 617473,
+   "window": [
+    189.82,
+    209.24
+   ],
+   "plan": {
+    "t0": 189.82,
+    "land": 12.53,
+    "points": 47795,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "mohawk",
+    "tint": "white",
+    "line": "try to make it\nturn the other way",
+    "way": "-1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "grey dark",
+   "print": "eNrFVLFOwzAQdVqKGHuAQDAVg5hLXMraKtfOFHLNCkK1xIpQ3T8gv8JfcqHJnbsgkKj6lMGXcxw/v/dszE+wl85eoe1VYzi0Lq2edclwfZ3p7gLdN0UHae6lRRPCUVMk4B+sjLlFTemGhJNcFnGMvtkSfs8Lzj/lvenknkhaOF1s8HqGetyyxEQe05p+joyaVwIVrxvYAa8ElEjSZYFk83DiWQjViyFStl14U73C6kO+ckPviyBfZYMs7e1GL3sBkSjqKNMhnHqZFpbePxnRyL84Vfms1NZeFlalto5xNz5MQN3FohRBt7HPNkSlzCEaRbxmkQ8ZY2hkzflwZJFt54uhgYrEqrrRGE4DdOXkOSiZXim3uluTGJqJJ1OeV7c4d8xrQmpyu/Gvf+ZlrfLiLLNekuU4X9+nrSXzGqhehBkqL8CxupeTqHFrOyqWkkQ42qJe1eLO1UK07JpmXca82FFzvczttceNewMXem+kGkNj/GupKh+U4T1SeYDa+ju+AG5pZqg=",
+   "playing": {
+    "vocals": 0.84,
+    "drums": 0.67,
+    "bass": 0.51,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_30.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "notta_problem",
+   "file": "notta-problem_s02_finespin_178445.mp4",
+   "song": "notta-problem",
+   "section": "s02",
+   "style": "finespin",
+   "seed": 178445,
+   "window": [
+    47.66,
+    67.67
+   ],
+   "plan": {
+    "t0": 47.66,
+    "land": 12.57,
+    "points": 59206,
+    "turns": 3,
+    "trial": true
+   },
+   "knobs": {
+    "thing": "helmet",
+    "tint": "amber",
+    "line": "which way\nis it turning?",
+    "way": "-1",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNrNlb9OwzAQxpO0asWWtGVvrv8Yi48W2JAuqOxxq7LHFLEx1I+QiCdoXoG3xEodO0GAhFBUPOV0Odu/+75LHOenFQwiRAz8InADAMDLwGYrb4qHvbzTzzRLxErQsAjamD/LLEGdO8ve3zJThWNGoLeBAWN90FUq7IXgOw2tX3E9Ga7rgmteBC0mV4mMmc51Rb4T+tkNcMSw5OJXTIXRscp1cAQs9E/OJbd7UXLhhVBcOCy5NrzKdbBcTrQgZgQ6p2gRmw1pzEzqZFyun70c8lfdXrqR6aM0eqV1rmy3N3V+h/N5GbSAL7ndvAX/wYdVvfhtmm2lvnCb1HzlCX3hQy9QomApCinjDZhhaXS+YKSwEMqjkQFUvFE9VrXadJ6mMV/GpQ9hveQCQec6PNtwM1/q8mEFJOyFpleBWs1xKYEMlxpzVtPrE9e61ItNuQr1dHgg7kmQ5ZIbazblUjIbeiFOiObWh9jcfPXR+tCDI6Zp43c+pJmQ9e9GWpsvUe2GbU5XCGL2FzChv+j1AXnKaaA=",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.71,
+    "bass": 0.28,
+    "other": 0.38
+   },
+   "lyrics_proven": false,
+   "clip": "hook_26.mp4"
   }
  ],
  "odds": {
