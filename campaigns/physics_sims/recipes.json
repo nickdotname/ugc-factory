@@ -10519,6 +10519,175 @@
    },
    "lyrics_proven": true,
    "clip": "hook_40.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s10_stopit_511153.mp4",
+   "song": "prologue",
+   "section": "s10",
+   "style": "stopit",
+   "seed": 511153,
+   "window": [
+    228.49,
+    239.4
+   ],
+   "plan": {
+    "things": [
+     "tv"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "tv",
+    "sky": "golden",
+    "ask": "pause",
+    "duo": "santa",
+    "world": "desert",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "none",
+    "cut": "tight"
+   },
+   "chosen": "learned",
+   "colour": "blue mid",
+   "print": "eNrFlM1OwkAYRZ9KeQBLCXU7w99WiuiaQolbO/1hS7QzsDQWZrZaoO2aoPShnBZrSxS0BjT5Mrlf0i5OztwpPNyUnuJxB213UHsetJfjq+XYWjHLueurjmU4luqQBWPm1DTuTXPCRoE5Z2Q16s8Ze2FkRojHKP9gHfDVZME68INXxn+hC0KoTymjnk+m1LQoezSusR16xBx2qmWlplG9qnUV2ZY0BM/AiYCgoIsAxiPHJygCuSig6ORZgDyUmjzDovC+JhlEIRqeC5+53F9wERunXN4EbnP5Gy5MKGN+GKxDz8MYXZYUvaxjFVWLF6tap1uBcgWiemeygarKciXh4mslwyVmuEQwFTNc58OdXHl9uS2VpL6EU5z6mvVUy/e8DJefcBHUk7SepBsqMtqdVUNBCdc8xpGjNeXSRZjhAllfMPUl7PN16Hu4xZXx5XBfkm4jZdpqzuvNja9uQ9O/9VW+zfpa/NCX+wf9wsfuV+kf+hUetl/H8pWrXx9cufsFdvXrmO9hrn6F+fsF9/Try/fwDeVlaeI=",
+   "playing": {
+    "vocals": 0.46,
+    "drums": 0.63,
+    "bass": 0.56,
+    "other": 1.0
+   },
+   "lyrics_proven": true,
+   "clip": "hook_43.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s09_stopit_223222.mp4",
+   "song": "prologue",
+   "section": "s09",
+   "style": "stopit",
+   "seed": 223222,
+   "window": [
+    191.79,
+    198.34
+   ],
+   "plan": {
+    "things": [
+     "mushroom",
+     "donut"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "mushroom",
+    "sky": "golden",
+    "ask": "timing",
+    "duo": "santa",
+    "world": "town",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "short"
+   },
+   "chosen": "free",
+   "colour": "mixed mid",
+   "print": "eNrN079S2zAAx/En6laeAKelQzcrdpgjWS4rkWyuYyLZaceCLcPYw8GGGSy5W+8KibdOXF+mchI7Bvq/9K4acsmS0+d++oaXb/3rk+T2Ynp9Esoyn39QtxfJ9XkyL/PiMg/TaZAmXhomKgtFEs4SMUtCkckym5+rRa4WZXaWq3meqUSqPJMimNY/9T/JIokp4u6xKqvFJacuJy4BflgVnGAeOIhSxF4LbkERkMAj714uPj+R1I0FgcAG8nh7xhDoQ6CPRcQErI9pEDcyeuD+MY3u9/Cea/EdV9Z15a1LqlJ9dPOVq8xFSvvhuXYVb2J5RLZ62MlypYSMGerD/tgeDkR1xTkygxF+xhE6iDkmcId7PKAQIAAo5oIt79bvfALAH0J+y/WNvU4FPm1d3N6PBo3rBoxf0Eyp9V7Sy2asqqrVXpHPOUYMT/Ve1Q2JfdPCJvRrFxnw8VM0eeagA0HsUewZvsfpCOht9F4RWolg99Z3XNb+Y7ge7pVs9ioCvte4ypxZI0CnK9fiCpJdc0u/YP0OC8Fs8n7b5st3SDHkrrEVUOTGDHNmwdTx9F61y+OCdFzNXrRLsB/PVfcVa1d2p69y05dcttb0pcpSStH2NU/rjdq+jlyqTbov9CqMTuxPMdV96VfIuAMdJ2JL0e5zNgFjy1vddLKH42MLrjY0e8DpDbuQv9qrdeVd17qvpavtq3alTV9lVZw5pO2rcA4d4xf6gv+4r5+41n3VLpXN+Kov7Up9Gnnrvr4U9BBbTV+UDfr7xv/TV+tKNq6bpq/lXm1f2jW/Gt7pa2fTF8fDti/+477AH/b1FX3+eyk=",
+   "playing": {
+    "vocals": 0.81,
+    "drums": 0.72,
+    "bass": 0.62,
+    "other": 0.27
+   },
+   "lyrics_proven": true,
+   "clip": "hook_42.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "evil_close_quarters",
+   "file": "evil-close-quarters_s08_stopit_46475.mp4",
+   "song": "evil-close-quarters",
+   "section": "s08",
+   "style": "stopit",
+   "seed": 46475,
+   "window": [
+    167.17,
+    181.98
+   ],
+   "plan": {
+    "things": [
+     "plane",
+     "umbrella",
+     "snowman",
+     "sofa",
+     "cone"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "plane",
+    "sky": "noon",
+    "ask": "pause",
+    "duo": "elf",
+    "world": "town",
+    "mode": "three",
+    "opener": "punch",
+    "credit": "persistent",
+    "cut": "tight"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "print": "eNql1D1TE0EcBvDe0tovYC+j1kJi63gvMGOZ3btYItn/Xmouu5drdXIvoXOEe0mrzCRLqbEgnRKCk8oZcuFLuLm8cIyAg2xBwqTZ3zzPPptf996edNyhePtzr/q1HZ6KMDtKM9E8Sev9L6F3GAb9kO9bh2ngxIEfhVEUBqI+FMFpJ50O2pMjd9TrnolkJMTFIMziyKNWdNT9dSymx7wZIawfBImYkJJOohbVgIvMJwqCqgcN0HbrYKCSRmKPY6SqSAWD+Q11djSU/1Xnh2yol2dzR/37KOvF75s3u6yDgusLv3T5CeNpcCpyl+BAu6NBMhrMXOdA3ST+3kkvxmLq22VuUD8cjXtZbL9UoNEA6kuXYSp2CcwqxyYFTOyy4nAmXVIClHl4cbmiCxcJW7vF/w7WCq45+WaXO3Ptr1z1Q9x4zlZ5gfdw+3G6yOuHuv30oR/PXR1VV1tOKl29b5UNDTQzlC5plBkZO4gyR7oaGpY/lXSpTsBEuKI6jEFtdnkwGSXqpUhbXJgV85pH+V95ubf00M97OFq6hlJxnJylM9fQcdxe87vono3FRY+ZLd7A6SRwDoBSwqmDTSfyAWuEmQTXCFg+I9gwCdQ06UK5yyNFwrKHN+eF79jD+uGlq/6ZFF3YTJYuAQQH3YXL2VewlbSz3JV5tRJQJ571cBrbZaRjkDSZF5gKVrFh5XkZxC4hh3NAi7w4ueZ9gfqvc7+8kmVebnaUjHpxX8i85ONqnydPXgbhSceoYSsatH+rpaqjA9UMpz0d0/fraB2BjQ3pmvhSUJIVxQzyHmqyh3zZQ2PVwyuuKz3UK/fZjdv30M2WezgU6YVIpvkeTqjZ7CWn892Id9eIb+N0OpYWz3pRrnoG5fKtaVts9wn2AH96lgBCHn1hUUbetOZ5zT62Xp+UK0uX8vHRqw9riyuj8mv7+bsiyNu4ztXHHx9UVq5mXwmigouvduPK+9JZuHQJuRvg9uYu2gJVg4XrHMmMDCvJdyMgcig0oJDvho7wDpJG2WeZF9EwpXy1G9f3cONuPfwDqZ96xw==",
+   "playing": {
+    "vocals": 0.97,
+    "drums": 0.63,
+    "bass": 0.69,
+    "other": 0.55
+   },
+   "lyrics_proven": true,
+   "clip": "hook_33.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s05_stopit_251171.mp4",
+   "song": "prologue",
+   "section": "s05",
+   "style": "stopit",
+   "seed": 251171,
+   "window": [
+    109.85,
+    116.4
+   ],
+   "plan": {
+    "things": [
+     "piano"
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "piano",
+    "sky": "overcast",
+    "ask": "pause",
+    "duo": "none",
+    "world": "town",
+    "mode": "loop",
+    "opener": "none",
+    "credit": "none",
+    "cut": "short"
+   },
+   "chosen": "learned",
+   "colour": "mixed mid",
+   "print": "eNrtk0Fv0zAYhn9DEXDg1k7ixKlROcCNOUWaONE4HUfEnLJ7GiflOIk43XXS7PSI6Gp7R7SNOEcOU+Oe4bL/gtNmWoQqUdAmLnyy4nz6ZMmP3/cllKVCyUzJryKhjAmpCp0XucpMO02jMzk6l+bLuYhmYnwh05k61ELluVbz01ybuiRsojJplj6JEI6oOlVKSTaz3j2jWcqvrnRxhg+ebrMxTwhb/MBeYHf2qaDURU57y2q3LT5m2AfNew2zWg8RXBaCTvXnWKtR80HZAavV3mqZgrUCANw0DiCbcrEbrjHLUlVxzZW/w5PDiis8ARml+tLbfp6Kaei/ykjEyUHjxePAC80o7kecHVmuOzCnyDAkCXeHgYfLU3gIPQgxJsde7bputcc2/E05v3IBYIEdseJKPsPmfSBVySXoNIRv7UdLLjETYQw7vZVe2SQXnxqvnyz1mnNVqF7HKrkw5oTrQnAp5RdEPvCXXqQXuriA7hsqjoIB44vvMbQRiagZhQnz9lx3F4vj2HAZdfAgZh9XRKh+66DO1fc34drUh6NrvQir+9B1BlJVeulvqDMcmVcxPhSC2L1+l9HSh+fGKKjj7wtmfBjvOahrRhNecqF+14HvY1Jx4TgMalzXeuE61+4fcyX/83Xr+QruJl/Zkusf5itYly/37vMVrc9X97byFazLF/zLfP0EG61PJw==",
+   "playing": {
+    "vocals": 0.93,
+    "drums": 0.69,
+    "bass": 0.74,
+    "other": 0.14
+   },
+   "lyrics_proven": false,
+   "clip": "hook_41.mp4"
   }
  ],
  "odds": {
@@ -10607,11 +10776,11 @@
     "none": 1.0
    },
    "world": {
-    "town": 2.0,
+    "town": 3.0,
     "desert": 1.0,
-    "neon": 2.0,
-    "snow": 2.0,
-    "moon": 1.0
+    "neon": 0.0,
+    "snow": 1.0,
+    "moon": 0.0
    },
    "opener": {
     "none": 1.0,
