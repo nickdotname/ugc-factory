@@ -13,7 +13,8 @@ from stage3d import Stage, Scene, rot
 NAMES = {'ring': 'ROUNDABOUT', 'lights': 'TRAFFIC LIGHTS', 'stop4': 'FOUR-WAY STOP', 'none': 'NO SIGNS'}; SAY = {'ring': 'The roundabout', 'lights': 'Traffic lights', 'stop4': 'The four-way stop', 'none': 'No signs'}; SHORT = {'ring': 'Roundabout', 'lights': 'Lights', 'stop4': 'Four-way stop', 'none': 'No signs'}
 CARS = [(236, 70, 62), (250, 190, 50), (64, 140, 236), (240, 242, 246), (52, 58, 70), (90, 190, 130), (240, 130, 60), (150, 110, 214), (110, 200, 214), (178, 186, 198)]
 PLACES = {'park': ((112, 164, 84), (74, 134, 66), (98, 160, 74)), 'town': ((178, 176, 170), (92, 142, 82), (126, 168, 96)), 'autumn': ((166, 152, 88), (214, 122, 48), (232, 176, 62))}
-TW, TH, SS, WIDE = 476, 462, 1.35, 43.0; TILT = math.radians(37)
+TW, TH, SS, WIDE = 476, 462, 1.35, 35.0; TILT = math.radians(37)
+START = 3.4                                                # seconds already driven on the first frame, for all four: the first cars are at the crossing
 ROAD, LINE = (74, 78, 88), (236, 236, 230)
 
 
@@ -29,14 +30,14 @@ class Video(Race):
             R.update({p: X.drive(p, s) for p in ('lights', 'stop4')})
             if all(np.isfinite(q['last']) and X.touch(q) > 1.75 for q in R.values()): break
         else: print('not rendered: no close race'); sys.exit(3)
-        o = sorted(R, key=lambda p: R[p]['last']); plans = list(o); r.shuffle(plans); self.plans = plans; self.R = [R[p] for p in plans]; self.win = plans.index(o[0]); self.second = plans.index(o[1]); self.T = R[o[0]]['last']; self.go = self.T / self.land
+        o = sorted(R, key=lambda p: R[p]['last']); plans = list(o); r.shuffle(plans); self.plans = plans; self.R = [R[p] for p in plans]; self.win = plans.index(o[0]); self.second = plans.index(o[1]); self.T = R[o[0]]['last']; self.go = (self.T - START) / self.land
         self.facts = dict(winner=o[0], cars=s, seconds={p: round(R[p]['last'], 1) for p in o}, waiting={p: self.left(R[p], self.T) for p in o}, sped=round(self.go * FPS, 2)); self.g = Stage((TW, TH), SS, WIDE, (0, -.8), TILT); rr = random.Random(s); self.col = [rr.choice(CARS) for _ in range(X.N)]; self.kind = [rr.choice('cccsv') for _ in range(X.N)]
-        self.at = [(48, 372), (556, 372), (48, 922), (556, 922)]; self.base = [self.ground(p) for p in plans]
+        self.at = [(48, 372), (556, 372), (48, 922), (556, 922)]; self.base = [self.ground(p, c) for p, c in zip(plans, self.pal)]
 
     def left(self, R, t): return int((R['through'] > t + 1e-6).sum())
 
-    def ground(self, plan):
-        S = Scene(); g, leaf, leaf2 = PLACES[self.place]; rr = random.Random(self.seed + 9); S.add('box', (0, 0, -.6), (60, 60, .5), g); ring = plan == 'ring'; b = 16 if ring else X.BOX
+    def ground(self, plan, col):
+        S = Scene(); g, leaf, leaf2 = PLACES[self.place]; g = tuple(.18 * a + .82 * (.60 * b + 34) for a, b in zip(g, col)); rr = random.Random(self.seed + 9); S.add('box', (0, 0, -.6), (60, 60, .5), g); ring = plan == 'ring'; b = 16 if ring else X.BOX
         for a in range(4):
             Rz = rot(a * math.pi / 2); at = lambda x, y, z: (Rz[0, 0] * x + Rz[0, 1] * y, Rz[1, 0] * x + Rz[1, 1] * y, z); put = lambda k, x, y, z, s, c, gl_=0.0: S.add(k, at(x, y, z), s, c, Rz, gl_)
             put('box', 0, -32, -.07, (4.9, 32, .07), (196, 194, 186)); put('box', 0, -32, -.05, (4.1, 32, .07), ROAD)
@@ -52,7 +53,7 @@ class Video(Race):
             S.add('box', (0, 0, -.045), (X.BOX + .6, X.BOX + .6, .07), ROAD)
         for sx in (-1, 1):                                                        # the four corners: a house, trees
             for sy in (-1, 1):
-                q = (17.0, 15.6) if ring else (14.0, 13.0); c = rr.choice([(214, 96, 78), (236, 206, 150), (120, 150, 190), (230, 226, 214)]); hx, hy = sx * q[0], sy * q[1]; w = 3.0 if ring else 4.0; S.add('box', (hx, hy, 1.5), (w, w * .8, 1.6), c); S.add('box', (hx, hy, 3.2), (w + .35, w * .8 + .35, .22), tuple(.62 * v for v in c)); S.add('box', (hx + w * .4, hy + w * .3, 3.7), (.4, .4, .6), (150, 92, 78))
+                q = (15.6, 15.0) if ring else (13.0, 12.6); c = rr.choice([(214, 96, 78), (236, 206, 150), (120, 150, 190), (230, 226, 214)]); hx, hy = sx * q[0], sy * q[1]; w = 3.0 if ring else 4.0; S.add('box', (hx, hy, 1.5), (w, w * .8, 1.6), c); S.add('box', (hx, hy, 3.2), (w + .35, w * .8 + .35, .22), tuple(.62 * v for v in c)); S.add('box', (hx + w * .4, hy + w * .3, 3.7), (.4, .4, .6), (150, 92, 78))
                 for dx, dy in ((-1.5, .9), (1.45, -.6), (-.4, -1.35), (.7, 1.5)): x, y = hx + dx * (w + 1.0), hy + dy * (w + .3); self.tree(S, x, y, rr.uniform(.6, .95), rr.choice([leaf, leaf2]), 0) if abs(x) > 6.8 and abs(y) > 6.8 and (not ring or math.hypot(x, y) > 14) else None
         return {k: list(v) for k, v in S.items()}
 
@@ -68,7 +69,7 @@ class Video(Race):
         for s in (-1, 1): put('box', s * .64, 2.16, .78, (.24, .07, .13), (255, 246, 206), .9); put('box', s * .64, -2.16, .80, (.27, .07, .14), (255, 44, 36) if brake else (150, 30, 30), .95 if brake else .2)
 
     def tile(self, j, i):
-        t = min(i, self.land) * self.go; R = self.R[j]; pl = self.plans[j]; S = Scene(); k = min(t / X.DT, len(R['s']) - 2); a = int(k); f = k - a; P = R['P']; end = P.shape[1] * X.DS
+        t = START + min(i, self.land) * self.go; R = self.R[j]; pl = self.plans[j]; S = Scene(); k = min(t / X.DT, len(R['s']) - 2); a = int(k); f = k - a; P = R['P']; end = P.shape[1] * X.DS
         for q, v in self.base[j].items(): S[q].extend(v)
         for n in range(X.N):
             s = float(R['s'][a, n] * (1 - f) + R['s'][a + 1, n] * f); v = (R['s'][a + 1, n] - R['s'][a, n]) / X.DT; v0 = (R['s'][max(0, a - 3), n] - R['s'][max(0, a - 4), n]) / X.DT; W_ = P[R['way'][n]]
