@@ -1,22 +1,74 @@
 [
  {
-  "name": "v2-1a",
-  "text": "[whispers, sleepy, close] You're in bed... it's dark... and you're JUST about to fall asleep. Your eyes are closed, so there's nothing to look at. [whispers, intrigued] And then... for a second... something shows up ANYWAY."
+  "name": "v2-2a",
+  "text": "[storytelling, amused] People have been writing about this for a LONG time. In eighteen nineteen, a Czech scientist named Yahn Purkin-yay closes his eyes, faces the sun, and waves his hand in front of his face, so the light flickers. [hushed, intrigued] And behind his eyelids... he sees patterns."
  },
  {
-  "name": "v2-1b",
-  "text": "[hushed, mesmerized] Maybe it's just some colors... or a grid... or a TUNNEL, that seems to pull you in. [snapping awake] Then you open your eyes, and it's gone."
+  "name": "v2-2b",
+  "text": "[quick, half laughing] Please don't try that one. [sincere] Flickering light can set off seizures in some people, so nothing in this video is going to flash."
  },
  {
-  "name": "v2-1c",
-  "text": "[bright, curious] A lot of people see patterns like that, and the same FOUR keep coming back: tunnels... spirals... honeycombs... and cobwebs. [storytelling] They show up for people falling asleep, for people losing their sight, [amused] and for a scientist in the nineteen twenties, with a pretty STRANGE experiment."
+  "name": "v2-2c",
+  "text": "[gentle, curious] It also happens when people lose their sight. In one survey of almost five hundred people who see things because their eyesight is going, SIXTY-THREE percent saw patterns. [warm, reassuring] There's nothing wrong with their minds. Their eyes just aren't sending much... and the brain seems to fill some of it in."
  },
  {
-  "name": "v2-1d",
-  "text": "[puzzled, slow] Most of those people never compared notes. So why are they ALL... seeing the same thing?"
+  "name": "v2-2d",
+  "text": "[relaxed, clear] That's all a hallucination is, seeing something that isn't there. You don't need to be sick, or ON anything, for it to happen."
  },
  {
-  "name": "v2-1e",
-  "text": "[playful, quick] To find out, we'll need a ZEBRA, a map hidden in the back of your HEAD, [laughing] and a computer that saw DOGS... in everything."
+  "name": "v2-3a",
+  "text": "[storytelling] The person who sorts them out is Heinrich Kl\u00fcver, a young psychologist at the University of Minnesota. [intrigued] He's studying people who can look AWAY from a picture and still see it, and he wonders if a cactus called peyote, which causes visions, could help explain that."
+ },
+ {
+  "name": "v2-3b",
+  "text": "[dry, amused] So he tries it in the lab, with an assistant there, and writes down what he sees. For the thing he's studying, he decides it's pretty much... useless. [leaning in, excited] But he notices that the patterns aren't RANDOM. By nineteen twenty-eight, he's got them sorted into FOUR groups."
+ },
+ {
+  "name": "v2-3c",
+  "text": "[showing them off, unhurried] There are tunnels and funnels... there are spirals... there are lattices, like a honeycomb or a checkerboard... and there are cobwebs. [impressed] He calls them form constants."
+ },
+ {
+  "name": "v2-3d",
+  "text": "[hushed, awed] Once you know the four, you start SPOTTING them. There are grids and lines on cave walls, right next to the animals, and in nineteen eighty-eight, two researchers suggested that some of them are what people saw in a TRANCE."
+ },
+ {
+  "name": "v2-3e",
+  "text": "[deflating, amused] Critics say the evidence isn't there, and a grid is also just an easy thing to draw. So that one stays... a maybe."
+ },
+ {
+  "name": "v2-4a",
+  "text": "[curious, working it out] So where ARE the shapes? People usually see them in both eyes at once, and when their eyes move, the shapes move too. So it's not in the room, and it's probably not in the eyes either. [low, intrigued] It's further BACK."
+ },
+ {
+  "name": "v2-4b",
+  "text": "[fascinated] Everything you see gets sent to the back of your head, to a sheet of brain that's a few millimeters thick. There's one on each side, [playful] but let's tape them together."
+ },
+ {
+  "name": "v2-4c",
+  "text": "[clear, easy] It works like a screen, where every spot in your view has its own spot on the sheet. But the picture on it is really WARPED... [daring you] and you can feel that right now. [calm, slow] Look at the dot in the middle, and keep your eyes there. Now try to read the letters around the edge."
+ },
+ {
+  "name": "v2-4d",
+  "text": "[laughing softly] It's hard... until we make them HUGE. [explaining to a friend] The middle of your view gets a big piece of the sheet, and the edges get squeezed into what's left."
+ },
+ {
+  "name": "v2-4e",
+  "text": "[storytelling] In nineteen ninety-five, scientists put people in a scanner, showed them a growing ring and a turning wedge, and watched the activity MOVE across the sheet. [satisfied] So we know pretty well what the map looks like."
+ },
+ {
+  "name": "v2-5a",
+  "text": "[eager, drawing it out] So here's how it's warped. Say you're looking at a target, with rings that are one inch out, two inches, four, and eight. On the sheet, every time you DOUBLE the distance, you only take one more step to the side. [steady] So one, two, four, eight... turns into zero, one, two, three. [it clicks] That's a LOGARITHM, and it turns the rings into straight stripes, all evenly spaced."
+ },
+ {
+  "name": "v2-5b",
+  "text": "[building] And when you go AROUND the circle, you go up the sheet. So the spokes of a wheel turn into stripes too, but these ones lie flat. [delighted] A spiral goes out and around at the same time, so on the sheet... it's just a stripe on a slant."
+ },
+ {
+  "name": "v2-5c",
+  "text": "[hushed, conspiratorial] Now run it BACKWARDS. Say there's nothing in front of you, and stripes show up on the sheet by themselves. What would you see?"
+ },
+ {
+  "name": "v2-5d",
+  "text": "[mesmerized, slow] If the stripes stand up... you're looking down a tunnel. Tip them over a bit... and it starts to spiral. Lay them flat... and it opens up like a funnel."
  }
 ]
