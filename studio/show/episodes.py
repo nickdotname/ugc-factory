@@ -322,3 +322,20 @@ A: stay married and get half the building. B: get divorced for $2,000. You decid
 Every like and comment gives the band one dollar.
 
 \U0001f3a7 {name} by @close__quarters, off EDUCATION #claymation #bandlife #animation #indiemusic #psychedelichiphop"""
+
+
+# Day 7: words first, to be read.
+E[7] = [
+    [("Nobody voted.", {}), ("So Gary, their landlord, did.", {}), ("He picked, stay married.", {})],
+    [("Because the red one married Gary's brother.", {}), ("For twenty dollars.", {}), ("So now, the band gets half the building.", {}), ("Gary feels very generous.", {}), ("Then he does the math.", {}), ("They are his landlords.", {})],
+    [("So they fine him, with his own rules.", {}), ("One kayak. Fifty dollars.", {}), ("Twelve dogs. Six hundred.", {}), ("Gary screams.", {}), ("No screaming. Sixty.", {})],
+    [("They spend it all on suits.", {}), ("And clipboards.", {}), ("By lunch, they fine a pigeon.", {}), ("By dinner, they have mustaches.", {}), ("They turned into Gary.", {})],
+    [("Then they go to see their half.", {}), ("It's the bottom half.", {}), ("Gary kept the top.", {}), ("Theirs has the hole,", {}), ("the pipe,", {}), ("and the boiler.", {})],
+    [("Fixing it costs nine thousand dollars.", {}), ("They have four.", {}), ("Then Gary calls. He is cold.", {}), ("And a landlord owes you sixty-eight degrees. That's the law.", {})],
+    [("So the blue one turns it up.", {}), ("And hits it, with a paddle.", {})],
+    ('song', ('full-ride.3',), {}),
+    [("The basement is a lake now.", {}), ("But somebody parked a kayak down there.", {}), ("So the water lifts them up, through the hole,", {}), ("and into Gary's living room.", {}), ("Gary checks. Sixty-eight degrees.", {})],
+    [("Then a coffin floats in.", {}), ("It's the dead guy.", {}), ("He was napping.", {}), ("And Gary says, Dad?", {})],
+    [("It's Dad's building. All of it.", {}), ("And he wants somebody out.", {})],
+    [("Tomorrow. A, kick out Gary. He lives in the kayak.", {}), ("Or B, keep Gary. But he joins the band.", {}), ("You decide.", {}), ("And every like and comment gives the band one dollar.", {})]]
+WAS[7] = 313
