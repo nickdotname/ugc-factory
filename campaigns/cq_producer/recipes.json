@@ -25128,6 +25128,57 @@
    },
    "lyrics_proven": false,
    "clip": "hook_08.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s03_songcity_257504.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "songcity",
+   "seed": 257504,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 135.276,
+    "t1": 157.094,
+    "tracks": 38,
+    "stages": [
+     {
+      "q": "DRUMS",
+      "bar": 1,
+      "n": 9
+     },
+     {
+      "q": "BASS",
+      "bar": 4,
+      "n": 5
+     }
+    ],
+    "allbar": 7,
+    "bar": 2.18183,
+    "hifi": true,
+    "trial": true
+   },
+   "knobs": {
+    "sky": "gold",
+    "lap": "right",
+    "ask": "wait",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "pink dark",
+   "print": "eNpNVc2S3DQQZpcXyNopoDhlLHkht9iSJjlwyNgtzWRva0vybhWXjG15tsJpZ+zZXLM/s6E4soG8QAi8AEWKB4ADTwC8C63ZQFHVM9Vqya7v6+9T+04QJFEwuo3RTkICjNvlvX3ZVE4b2bYyiXaLqW2sbIzMWJjs01rxQtK5JAWEyyfdpeNzRQ8fihf32Zsj+PYJP3/El9NR8qk7/Sx6+tFo/nk0Dz747ZvrP3+9fnPiXrV7dz6Mko9hdbB+89VPk0+i0/29QzwWRwUlNxWfjKP5ffj9a53sk3lOUsGbL9+9WgaHMUFsKScIoJaRB09IQoOC8ybfIifBhPoiYyxNyU7qiwxAA2dZuD1AYGb6I5MyJBtmyradqYEnPMym8oe1QV4YE0Hns/HSIke/zKbxeSeQ43y7dXokatxSNIOwwC3Mp7RASIpeHInTKXLnpzOYH6wvOrH0RXku6cWJxWR5JOe+e+RU8dVU1k/cStO5CBF2JshyZibj8AENntKwt3ypwgnZfbofTIiPe6Nw54GPYMtrtM13Eop5Qmg0lahRkIcJJaU1KJzWYsLDWmKvEGrcd3zyyFweu0sjyiOLaGvjrjdnw6DqBX8xFfL49R9//d2txPmUNsba4WxxYXLL51LWRoARuuEXlRjOuhJoYVQ2FdstngHVmhZjziQvDS+lzMa8YNQjx8ZKcvlsfcq9NIc8qA/ObjoyobuPvXBBPTN7qFdKopTsIZ00HHHIc/zx4EE4SkMtXTWsNQDJ72bKtM42rYSCJFKsnGqc0jVNIV4tbOOqy0FmOc2OLQIuO9VoAU793I7LdnzpLGiRHWy0UfrEtdqahv7Si9KM3w4y1yKfdcNQ9c8H7FsKSmsJeLI6u75+2TZICsAAttj2vM44yThkhIFE5CE6EmSU8oh5VwWMswlB5VCdvSTEIhby5L12EVKTgLz2MiTQYd4WYQrjXKu2c8NiSCCu3bjprOmtW8ZFpS4WlW4VNCo1cdmKplV6pcwqRr61U93NwvbPM8T5qlu1lemVbuLWGl1Z11d5I8qqwm74pxrfq3LWtV23vurMUOXA65kdnr/0y5pCSUohv79yoNE0dJSSlHO8RykT27FAWIYyhSznqF/wGL2HcyMY3bv1oRdrFIXBlpfPWaCl8o3Ftudh9tCgXnUTo1tSICuLiowLHWc69p3WvDA+zzTJJc/lbR4XQmAdj+UAgKBQVknRfpmm5bQqsSE+RKa8Rf0u5mgAQTIcGsfXg5OlJgkL5oJ/9/K6BKTjp0TKWcpIxnCe7PqRkv47Bil7n0QEj2UpTshdP2eobJ3z4js5Itw/C2j7EO2dIxhAO4QF4HwQGgHAXbxchYpLjVu3UwInhsR8s1lvLsJa88ZALkEbKJX0AaytbI6vHZtWM43yVgYpoI5D56466eVyEipzdbJuUGQr8dkaTWGhlFwfvN4MBkVDgqhpf7z+8Qbrcmihr+wtI/bfqP8fzSSW2nbOub5FXiRiIViTA0kEis4zxv29Bk9NWxRJFGN6qLjGOw4i387GQkitpK46bejhmOZK9gvXGF4Ieihke7zeLBwixJdsHCCL3nD/+fjiXW/R0dBIVk7F254PXdtI3gAu0bauweZIaLCBnJTKc/R3Dr8+DNX0/01O/gFSes7+",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_18.mp4"
   }
  ],
  "since": "2026-11-22T06:46:46.461118+00:00",
@@ -25515,7 +25566,7 @@
   }
  },
  "variety": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "allowed": {
    "producer": null,
    "sides": 2,
@@ -25532,7 +25583,6 @@
   },
   "extra": [
    "breakdown",
-   "sides",
    "songcity"
   ],
   "winners": [
