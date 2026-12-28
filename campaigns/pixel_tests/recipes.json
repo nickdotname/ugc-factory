@@ -7630,6 +7630,140 @@
    },
    "lyrics_proven": true,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "subway_maintenance",
+   "file": "subway-maintenance_s01_kickgame_412842.mp4",
+   "song": "subway-maintenance",
+   "section": "s01",
+   "style": "kickgame",
+   "seed": 412842,
+   "window": [
+    22.92,
+    36.03
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     19,
+     100,
+     140,
+     175,
+     194,
+     219,
+     255,
+     275,
+     299,
+     319,
+     340,
+     380,
+     420
+    ],
+    "final": 500,
+    "traps": [
+     290,
+     330,
+     354,
+     369,
+     400,
+     410,
+     440,
+     455,
+     465,
+     480
+    ],
+    "levels": [
+     0.0,
+     3.187,
+     8.52
+    ],
+    "half_time": false
+   },
+   "knobs": {
+    "device": "switch",
+    "crowd": "round",
+    "speed": "rush",
+    "palette": "crystal",
+    "duo": "santa",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNrN089v0zAUB3CHv8DP5g+Yn3vgWtsR7Ah2ep6UuEvFjcWtxhUYE+KGBEJcEAf4P9h1p535o3hOoctoJygKEk5k2W5+vE++NWMF4z9PGgNwEDxPGU3jch5q2xyx3KS1ng6bx1AoBbmpfAscFFjO6Qk0BZRM6JcfCyYkKIFTQSugIA+UUFYbo2kAKNBoRI1G0IqPKfhZFWNIwc1D067ef52crVr6wTT6eXOKxvkTLej5m0ZFQkGlAgwIMLBsueAWl88us3ZRqXThGC6klbBxxd61yK63q9Zeu6pfXdC7YA8X/7cuuTuvcJ1XJNdFdg3yKrddfEyXHdv1t3nxvfO65X/o8v7SaxfQ/lK5HyuvOMxrs7/svvuL73SxG3nxH64wskv/1hWyS2dXHW64YLeLD0T8P3Lhn+a15aKe73JlBb1FSeoZ3OnfKMFIflBw1KnW6Tgtj/KVOLHWheAcKXLBhk6Evlo0snr8TUwlFW8edCbML6/uwr3Oe935ibYOH4rO6/qwsyEt3gQ87Gqrgy/L5sx5HVzZpJi6tlrGKlXk6p6ev7oq352f2royx7Mvnz/YetY8KxFlvXpdfaKvIdVUqPL+8qLFRxL6r3fyYuGeuHVJ3wFCO/GN",
+   "playing": {
+    "vocals": 0.76,
+    "drums": 0.74,
+    "bass": 0.34,
+    "other": 0.59
+   },
+   "lyrics_proven": false,
+   "clip": "hook_07.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "silver_and_gold",
+   "file": "silver-and-gold_s03_kickgame_207161.mp4",
+   "song": "silver-and-gold",
+   "section": "s03",
+   "style": "kickgame",
+   "seed": 207161,
+   "window": [
+    75.82,
+    91.21
+   ],
+   "plan": {
+    "caption": "pause on the kick",
+    "source": "stems",
+    "hits": [
+     17,
+     116,
+     228,
+     260,
+     277,
+     303,
+     326,
+     342,
+     357,
+     375
+    ],
+    "final": 408,
+    "traps": [
+     289,
+     335,
+     368,
+     401
+    ],
+    "levels": [
+     0.0,
+     4.784,
+     9.144
+    ],
+    "half_time": false,
+    "trial": true
+   },
+   "knobs": {
+    "device": "plug",
+    "crowd": "round",
+    "speed": "steady",
+    "palette": "aurora",
+    "duo": "none",
+    "credit": "tag",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "blue dark",
+   "print": "eNqtlM9y0zAQxq0+QVbmAWLJvXBqvDLDNZFk6C1pLOdObYdzYRJOzDBlKDM8AM/QR+rbsLLyFwhJAI9Gs5Zla3/+vt0oYlEvWl8MB5yBYD2/yIBX7dxM0Y4ZSzhHRbFGpBgSLmgWggJ/e8VDwAe0GIOQkEiexTyTYiCRZh/4PQnKLJPgY1oXGWKSSTo0NZWa5o01zhnUlUJX32NTFFjO6JQRqiyVOKIXe8DAD6AgojQB/Nzluw7YiuUgV4+3C8/lxpxikCsuSp79ytXfcmGX9oZLnMNlA5c+gQv2udifuQTJtNZLVE1rptqOeUSfwVxN0SjD+rDiSrZcbFcvj3wKl9znsoFLn6KXRzuDSw1JLx4eUxquae3UmDEEvTwX+bDHgxV39Qoru1zibL3sVi90JXHZQu9wZcSV/K1eWy5iAdfObefDaO1D4lqxHPZhV1/icH3Fx32omnKjV/Yf6ksNRccVdkPoG24M3oeBSyH0IfQNsXJjp1d/Xy+f9iG9ApfY4RKBq972jeZf+kbvZy5Y+zDs9v3QlYb64VYvRT78HddefUnPuNFrdJTrnL4Bq+I6wkXF0l/fg/rwSbIk5gN5cXXB0La3arlctOM4Hl1KOvO9M8aKScqHqRhJn/bwUk4ofhFPLuObXAxTfF2ru8LdztK3dVnmtX61/PjUvitqY8vrhj757d7gde1uVKmVcV+QZo1pWeV10RTW1EZPnbLL5rNpihlxCZQPi7nOldYoMsiePz7cia4CIHmGj9+X4dfSKF9+rd50fxrgBztj8w8=",
+   "playing": {
+    "vocals": 0.77,
+    "drums": 0.74,
+    "bass": 0.8,
+    "other": 0.65
+   },
+   "lyrics_proven": false,
+   "clip": "hook_05.mp4"
   }
  ],
  "odds": {
