@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-28 (Dylan: "we should make stuff like this for how does that"): **three Blender samples for @how.does.that**, `studio/hdt/` (hen, eardrum, giraffe), booked nowhere until Dylan has seen them. [[hdt]]
 - 2026-12-28: `trial_mix` on @physics.bounce.lab and @tiny.code.loops too (Dylan).
 - 2026-12-28: `trial_mix` on an account (@what.if.town first): trials and normal reels take turns at the send, so the profile always has something new. Four trials on 12-27 left it looking dead.
 - 2026-12-28 (Dylan approved the five object races and the three toys): from **2027-01-02** one object race a day on algorithm.races (`boarding|socks|phonebook|crossing|checkout`: 1, one shared slot, least recently posted first, none twice in 4 days; 10 -> 11 a day) and one toy a day on nostalgia (corner 2 -> 1). Until then they are booked by hand. New: a `style_quota` key may name several styles, and `posts_from:` on a nightly target ([[pipeline]]). The five films booked by hand are not made again: the nightly's seeds start at 1,000, theirs were 1 to 4.
