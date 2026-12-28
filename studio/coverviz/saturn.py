@@ -80,7 +80,7 @@ def draw(i):
     tone = lit(mix(ICE, WHITE, grooves * .7), np.clip(light, 0, 1))
     paint(ch, col, ring, np.where(crowd > .8, ':', letter), tone)
     # the moon, in front, behind, or eclipsed
-    a = 2 * np.pi * S.beat[i] / 8
+    a = 2 * np.pi * (S.beat[i] - S.beat[0] + .4) / 8
     at = AWAY * (np.cos(a) * E3 + np.sin(a) * E4)
     hit, n = ball(eye, rays, at, .40)
     moon = (hit < far) & ~(ring & (reach < hit))

@@ -21,8 +21,8 @@ def setup(s):
     X, Y = sheet(s)
     r = np.random.default_rng(s.seed)
     town = r.random((700, 5))
-    # the drop: on the bar line nearest a fifth of the way in
-    go = np.round((s.beat[0] + .21 * (s.beat[-1] - s.beat[0])) / 4) * 4
+    # the drop: on a bar line, about two seconds in
+    go = np.round((s.beat[0] + .15 * (s.beat[-1] - s.beat[0])) / 4) * 4
     # the track, metre by metre: a hill, the drop, then humps
     z = np.arange(0, 900.)
     crest = 60.
