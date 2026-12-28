@@ -48,11 +48,18 @@ def loud(y):
     f = tempfile.mktemp(suffix='.wav'); sf.write(f, y, SR); e = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr; os.remove(f); return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', e)[-1])
 
 
+def slow(x, k):
+    '''Longer, at the same pitch.'''
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'rubberband=tempo=%g:transients=smooth' % k, '-f', 'f32le', '-'], input=x.astype('f4').tobytes(), capture_output=True)
+    if r.returncode: r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'atempo=%g' % k, '-f', 'f32le', '-'], input=x.astype('f4').tobytes(), capture_output=True, check=True)
+    return np.frombuffer(r.stdout, 'f4').copy()
+
+
 def speech(J, mix, level):
     """The takes chosen in the film's json: [{f, a, b, at}] (from a to b of the take, laid at `at`), a dry voice, brought to one loudness."""
     parts = []
     for q in J['voice']:
-        x = load(os.path.join(HERE, 'voice', q['f']), 1)[:, 0]; x = x[int(q['a'] * SR):int(q['b'] * SR)].copy(); n = int(.008 * SR); x[:n] *= np.linspace(0, 1, n); x[-n * 3:] *= np.linspace(1, 0, n * 3); parts.append((filt(x, 75) * q.get('g', 1.), q['at']))
+        x = load(os.path.join(HERE, 'voice', q['f']), 1)[:, 0]; x = x[int(q['a'] * SR):int(q['b'] * SR)].copy(); x = slow(x, q['tempo']) if 'tempo' in q else x; n = int(.008 * SR); x[:n] *= np.linspace(0, 1, n); x[-n * 3:] *= np.linspace(1, 0, n * 3); parts.append((filt(x, 75) * q.get('g', 1.), q['at']))
     y = np.zeros(int((max(a + len(x) / SR for x, a in parts) + .1) * SR))
     for x, a in parts: i = int(a * SR); y[i:i + len(x)] += x
     pres = filt(y, 2200, 6500) * .35; y = y + pres; e = np.sqrt(np.convolve(y ** 2, np.ones(960) / 960, 'same')) + 1e-6; th = np.percentile(e[e > .01], 60); y = y * np.minimum(1, (th / e)) ** .45; y *= 10 ** ((level - loud(np.stack([y, y], 1))) / 20); mix.add(np.tanh(y * 1.05) / 1.05, 0)
@@ -75,7 +82,7 @@ def caps(J, W=1080, H=1920):
         t = i / 30; im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); any_ = False
         for c in J['caps']:                                                    # {words: [[word, from]], to, y}
             if c['words'][0][1] - .03 <= t < c['to']:
-                k = max([q for q, (_, a) in enumerate(c['words']) if a - .03 <= t] or [0]); a = (t - c['words'][0][1] + .03) / .10; s = .72 + .28 * min(1, a) + .08 * math.sin(math.pi * min(1, a)); row(d, [w for w, _ in c['words']], k, c.get('y', J.get('capy', 1310)), round(s * c.get('s', 1.), 2)); any_ = True
+                k = max([q for q, (_, a) in enumerate(c['words']) if a - .03 <= t] or [0]); a = (t - c['words'][0][1] + .03) / .10; s = .72 + .28 * min(1, a) + .08 * math.sin(math.pi * min(1, a)); row(d, [w.upper() if J.get('upper') else w for w, _ in c['words']], k, c.get('y', J.get('capy', 1310)), round(s * c.get('s', 1.), 2)); any_ = True
         if t >= J.get('credit_from', J['drop']): x = J['credit']; d.text((W / 2, J.get('credity', 1470)), x, font=fc, fill=(255, 255, 255, 215), stroke_width=3, stroke_fill=(20, 10, 25, 150), anchor='mm'); any_ = True
         return np.asarray(im) if any_ else None
     return draw

@@ -255,24 +255,9 @@ def cam(t):
 def cam2(t): e, a, fv, ro, _ = cam(t); return e, a, fv, ro + .01 * math.sin(t * 1.3), float(np.linalg.norm(e - a))
 CMO = camera(F, cam2, 7.)
 
-# ---------- labels: an arrow and a word, held in front of the camera; the sung words
-DEP = 1.; LM = mat('label', C('111111'), rough=1., emit=1., emitcol=C('FFFFFF')); LO = mat('labelo', C('1A1210'), rough=1.)
-def toscreen(t, p):
-    e, a, fv, ro, _ = cam2(t); z = (np.asarray(a) - e) / np.linalg.norm(np.asarray(a) - e); x = np.cross(z, (0, 0, 1)); x /= np.linalg.norm(x); y = np.cross(x, z); d = np.asarray(p) - e; u_, v_ = d @ x / (d @ z), d @ y / (d @ z); c, s = math.cos(ro), math.sin(ro); return V(u_ * c + v_ * s, -u_ * s + v_ * c)
-def label(s, anchor, off, t0, t1, size=.040):
-    """off: where the word stands from the thing, in halves of the picture's height."""
-    o = text(s, size, LM, .0005); o2 = text(s, size, LO, .0004, size * .075); o2.parent = o; o2.location = (0, 0, -.002); X, q = lathe([(.0022, 0), (.0022, .84), (.0075, .84), (.0001, 1.)], 12); ar = mesh('arrow', X, q, mats=[LM]); X, q = lathe([(.0042, -.01), (.0042, .82), (.0110, .815), (.0002, 1.03)], 12); ab = mesh('arrowb', X * [1, .3, 1], q, mats=[LO])
-    for z in (o, ar, ab): z.parent = CMO; z.visible_shadow = z.visible_diffuse = z.visible_glossy = False
-    o2.visible_shadow = False
-    def pts(t):
-        if not t0 <= t < t1: return None
-        p = toscreen(t, anchor(t)); h = math.tan(math.radians(cam2(t)[2]) / 2); return p, p + V(*off) * h, back((t - t0) / .13, 2.) * h / .306
-    def ft(t): q = pts(t); return None if q is None else T(q[1][0], q[1][1], -DEP) @ S(q[2])
-    def fa(t, dz):
-        q = pts(t)
-        if q is None: return None
-        p, b, k = q; d = p - b; L_ = np.linalg.norm(d); d = d / L_; s0 = b + d * (.034 + .018 * abs(d[0]) * len(s) * .55); L_ = max(.02, np.linalg.norm(p - s0) - .012); M = np.eye(4); M[:3, 2] = [d[0], d[1], 0]; M[:3, 0] = [d[1], -d[0], 0]; M[:3, 1] = [0, 0, 1]; M[:3, 3] = [s0[0], s0[1], -DEP - dz]; M[:3, 1] = np.cross(M[:3, 2], M[:3, 0]); return M @ S(1, 1, L_ * min(1, k * .306 / math.tan(math.radians(cam2(t)[2]) / 2)))
-    place(o, F, ft); place(ar, F, lambda t: fa(t, .0)); place(ab, F, lambda t: fa(t, .004))
+# ---------- labels, the sung words
+from screen import Screen
+SC = Screen(F, cam2, CMO, J.get('sungcol', 'FFD23B'), '6A1B2E'); label = SC.label
 def on(p, kind='w'):
     """A point of the rest pose, carried by the skin."""
     P = np.array([p], float)
@@ -294,15 +279,5 @@ label('heart', on((.17, -.07, 1.03), 'b'), (.32, -.06), w(5, 'heart') - .1, w(5,
 label('4.5 m', on(NB + (NH - NB) * .5 + V(.09, -.02, 0)), (.28, .04), w(5, 'four') - .02, C_['tongue'], .055)
 label('2 m', lambda t: V(RX, .40, 2 * M_), (-.0 + .30, .20), w(9, 'two') - .05, C_['up'], .055)
 
-WM = mat('sung', C('7A2A10'), rough=.35, coat=.3, emit=.95, emitcol=C(J.get('sungcol', 'FFD23B'))); WE = mat('sunge', C('6A1B2E'), rough=.5, emit=.2)
-for g in J['lines']:
-    big_ = g.get('big', [1] * 9); y0 = g.get('y', .335); h = g.get('h', .135); off = at(g['off'])
-    for r_, row in enumerate(g['rows']):
-        obs = []
-        for s, ts in row:
-            z = h * big_[r_]; o = text(s, z, WM, z * .10); o.data.align_y = 'BOTTOM_BASELINE'; o.data.bevel_depth = z * .02; o2 = text(s, z, WE, z * .15, z * .045); o2.data.align_y = 'BOTTOM_BASELINE'; o2.parent = o; o2.location = (0, 0, -z * .12); obs.append((o, at(ts), z)); o.visible_shadow = o2.visible_shadow = False
-        bpy.context.view_layer.update(); wi = [o.dimensions.x for o, _, _ in obs]; gp = obs[0][2] * .24; tot = sum(wi) + gp * (len(wi) - 1); fit = min(1., .49 / tot); x = -tot * fit / 2; yy = y0 - sum(h * .98 * big_[j] for j in range(1, r_ + 1))
-        for (o, ts, z), b in zip(obs, wi):
-            cx = x + b * fit / 2; x += (b + gp) * fit; o.parent = CMO
-            place(o, F, lambda t, ts=ts, cx=cx, yy=yy, fit=fit, z=z: None if t < ts - .05 or t > off else T(cx, yy + .008 * bob(t), -DEP * 1.25 * .4245 / 1.25 / math.tan(math.radians(cam2(t)[2]) / 2) * 1.0) @ R('x', -.10) @ T(0, z * .35, 0) @ S(fit * back((t - ts + .05) / .13, 1.6) * (1 - ss(off - .05, off, t)) * (1 + .035 * bob(t))) @ T(0, -z * .35, 0))
+SC.sung(J['lines'], at, bob)
 linear(); draw(F, A.out, 'giraffe', still)
