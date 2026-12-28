@@ -10425,6 +10425,48 @@
    },
    "lyrics_proven": true,
    "clip": "hook_27.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s08_spinodd_268173.mp4",
+   "song": "prologue",
+   "section": "s08",
+   "style": "spinodd",
+   "seed": 268173,
+   "window": [
+    168.4,
+    190.47
+   ],
+   "plan": {
+    "t0": 169.641,
+    "t1": 176.175,
+    "turns": 3,
+    "toys": 128,
+    "line": "Over 110 boats.\nOne turns the wrong way.",
+    "answer": [
+     475,
+     606
+    ],
+    "trial": true
+   },
+   "knobs": {
+    "thing": "boat",
+    "water": "night",
+    "field": "scatter",
+    "cut": "full"
+   },
+   "chosen": "free",
+   "colour": "blue mid",
+   "print": "eNptVUtS4zAQvQzcAG4QTcgBJMvskaWsJyGZLZa8YBcss+czc815r1swDJUqlcuOWlK/nxJKcjW6msLzMVSPF1uSHflyMW+737+GP4/d2/bitMG4fuovME4bt8RQk1vSgPrM5Tb7MHrsgM9Qox37MGNn7wo3DNm76eimgy0Rla5E7DBUH0rUJW7sUIwywxFdjmbHWdT/mD2edz+9rOVBaE+nsAnq8YspcVUOFsctqOGUWVLAqOhwix54Ip4zNz+D67UHtMuXDWsqV5ETYMxbLAnliP2JqEaemznl5h5Tjq0mQ0QJ72HuA1/YD7BokzZ3hI8lVSCgt8J9QJedOEtCUCxth6JHAOPa7kgI5cCGoG5cgxMz9sNCsdycjEiAITXE5b7ieuqvAE0AikBoicV8EmZvSlMNrKr62jyPI8/RPtwYQQGwRI3OR4G2RAWC4mE5Kif4vMr+Huzp5yRCL3Evcq/0x/Em5O6uDLQKXMGjZey6IJYLEAut1l5xGWn4q17XL4DTNyueNkGOgy4DJUviXjYZoBreYSrghSij/2w4TGQYNmh9yovLnSH2ZGaxcXOpSCl+I1Fq8p1qdKS3hQ3UiM/xY2dUxCy2xNQklVl6A1GsFL1gnrP5em35gnXJhpCgHuPRBCUs0Y2y1dd84SDxOSuFeQhNaJVpQquIWFC2NSAf+aKNoci3fGWVuH0adaBsy98neJgxCSpZSW0IXedw3Wq+rFJR1LdiSGhNCJovAGkxcSPzpfXM1yL3TMtX/C9fKgHz1cL1ka/OTgez03x1iqhRBIAPayEqagoMbg/UE2kKaB7tvW3VfjyaETuTr+vPfGFVbVcin2zbt3zJhXa/aMNJpcSU+Z4vNmZkKmiiBRrDvsiFgHztkK/4GTcnkdxrMNulwZvE7iVfOe1llSUDLV/Du/A5+5avcjZft5qvy9NmeOfmmi91L47+l6+smZV8qWEA55n+t6MQLtEIgt2o9MwXp5zky2pSsJx3XVSLot7pv9LoV3tBWqWNMpgmfWMA+v4FIUbXSg==",
+   "playing": {
+    "vocals": 0.68,
+    "drums": 0.68,
+    "bass": 0.54,
+    "other": 0.3
+   },
+   "lyrics_proven": true,
+   "clip": "hook_28.mp4"
   }
  ],
  "odds": {
