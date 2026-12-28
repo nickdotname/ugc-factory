@@ -116,16 +116,16 @@ LANES = [([(-100, 66), (-60, 69), (-30, 66), (-10, 60), (R.lane(58), 58)], 1.1),
 def ground(L, r, px, gp):
     """Seen from above, gp pixels a metre: fields in furrows, each its own way and colour, hedges dark between them, the lanes."""
     x0, x1, (z0, z1) = -GX, GX, GZ; H, W = int((z1 - z0) * gp), int((x1 - x0) * gp); q = 6; h, w = H // q + 1, W // q + 1; X, Z = np.meshgrid(x0 + (np.arange(w) + .5) * q / gp, z1 - (np.arange(h) + .5) * q / gp); wx = X + .30 * Z + 1.3 * noise(h, w, 26 * gp / q, r); wz = Z - .10 * X + 1.1 * noise(h, w, 26 * gp / q, r)
-    seeds = []
+    seeds = []; rs = np.random.RandomState(31)                # the plan of the fields is the same at every size
     for j, z in enumerate(np.arange(-10, 184, 13)):
-        for x in np.arange(-108, 164, 23): seeds.append((x + (j % 2) * 7 + r.uniform(-6, 6), z + r.uniform(-1.6, 1.6)))
+        for x in np.arange(-108, 164, 23): seeds.append((x + (j % 2) * 7 + rs.uniform(-6, 6), z + rs.uniform(-1.6, 1.6)))
     seeds = np.float32(seeds); best = np.full((h, w), 1e9, 'f4'); two = best.copy(); who = np.zeros((h, w), 'i4')
     for i, (a, b) in enumerate(seeds): d = np.hypot((wx - a) * .72, wz - b); n = d < best; two = np.where(n, best, np.minimum(two, d)); who[n] = i; best = np.where(n, d, best)
     #            olive           wheat          green          teal           blue           violet blue    grass
-    cols = np.float32([(44, 104, 92), (72, 134, 142), (60, 96, 64), (108, 108, 64), (134, 92, 58), (126, 80, 62), (62, 122, 104), (96, 128, 116)]); cols = cols * .72 + cols.mean(0) * .28; k = np.array([r.randint(len(cols)) for _ in seeds])
+    cols = np.float32([(44, 104, 92), (72, 134, 142), (60, 96, 64), (108, 108, 64), (134, 92, 58), (126, 80, 62), (62, 122, 104), (96, 128, 116)]); cols = cols * .72 + cols.mean(0) * .28; k = np.array([rs.randint(len(cols)) for _ in seeds])
     for i in range(1, len(k)):
-        while k[i] == k[i - 1] or (i > 10 and k[i] == k[i - 10]): k[i] = r.randint(len(cols))
-    turn = np.array([r.choice([.12, -.2, 1.45, 1.7, .75, -.8, 1.2, -1.15]) + r.normal(0, .1) for _ in seeds]); edge = (two - best) / 2; ang = turn[who] + .16 * np.sin(X / 9 + Z / 13); per = np.array([r.uniform(1.0, 1.7) for _ in seeds])[who]; ph = (-np.sin(ang) * X - np.cos(ang) * Z) / per * 2 * math.pi             # image y runs towards us: z down
+        while k[i] == k[i - 1] or (i > 10 and k[i] == k[i - 10]): k[i] = rs.randint(len(cols))
+    turn = np.array([rs.choice([.12, -.2, 1.45, 1.7, .75, -.8, 1.2, -1.15]) + rs.normal(0, .1) for _ in seeds]); edge = (two - best) / 2; ang = turn[who] + .16 * np.sin(X / 9 + Z / 13); per = np.array([rs.uniform(1.0, 1.7) for _ in seeds])[who]; ph = (-np.sin(ang) * X - np.cos(ang) * Z) / per * 2 * math.pi             # image y runs towards us: z down
     T = cols[k[who]] * (1 + .20 * np.sin(ph) + .22 * noise(h, w, 3.5 * gp / q, r))[..., None]; bump = 1 + .16 * noise(h, w, 14 * gp / q, r); T *= bump[..., None]; close = np.clip((34 - Z) / 14, 0, 1)[..., None]; T = T * (1 - .5 * close) + np.float32((112, 88, 56)) * .5 * close                 # nearest to us it is night blue
     hedge = (np.clip(1.1 - edge / .6, 0, 1) * (.45 + .55 * np.clip((Z - 30) / 25, 0, 1)))[..., None]; T = T * (1 - hedge) + np.float32((44, 46, 26)) * hedge; verge = np.exp(-((edge - 1.1) / .5) ** 2)[..., None] * .5; T = T * (1 - verge) + np.float32((66, 128, 112)) * verge; gy, gx = np.gradient(cv2.GaussianBlur(edge, (0, 0), 1.5)); along = np.arctan2(gx, -gy); ang = np.where(edge < 1.1, along, ang)
     def road(d, a, wide, col):

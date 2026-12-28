@@ -70,7 +70,7 @@ def bake(scan, out, px):
         far = spread(rgb, al > 128, 10); cv2.imwrite(os.path.join(out, 'star%d.png' % i), np.dstack([np.clip(np.where((al > 100)[..., None], rgb, far), 0, 255), al]).astype('u1'))
     say('star')
     # ---- the ground, and the picture with that ground round it: what the ground shows while we stand before the picture
-    gp = 15 * px; g, fine = ground(L, r, px, gp); A('ground', g); A('near', fine); say('ground'); H, W = h + round(R.PAD[1] * px), w + 2 * round(R.PAD[0] * px); X, Y = np.meshgrid((np.arange(W) + .5) / px - R.PAD[0], (np.arange(H) + .5) / px); Z = R.F * R.EYE / np.maximum(Y - R.CY, 1); u, v = ((X - R.CX) / R.F * Z + GX) * gp, (GZ[1] - Z) * gp; big = cv2.remap(g, np.float32(u), np.float32(v), cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); M = np.float32([[1, 0, R.PAD[0] * px], [0, 1, 0]])
+    gp = 15 * px; g, fine = ground(L, np.random.RandomState(12), px, gp); A('ground', g); A('near', fine); say('ground'); H, W = h + round(R.PAD[1] * px), w + 2 * round(R.PAD[0] * px); X, Y = np.meshgrid((np.arange(W) + .5) / px - R.PAD[0], (np.arange(H) + .5) / px); Z = R.F * R.EYE / np.maximum(Y - R.CY, 1); u, v = ((X - R.CX) / R.F * Z + GX) * gp, (GZ[1] - Z) * gp; big = cv2.remap(g, np.float32(u), np.float32(v), cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); M = np.float32([[1, 0, R.PAD[0] * px], [0, 1, 0]])
     from lift import noise
     d = cv2.distanceTransform(inn.astype('u1'), cv2.DIST_L2, 5) / px; e = np.clip((d - 9 - 9 * noise(h, w, 16 * px, r)) / 4, 0, 1).astype('f4'); e[:round(R.CY * px)] = 1; e = cv2.warpAffine(e, M, (W, H))[..., None]; A('scan', cv2.warpAffine(img, M, (W, H), borderMode=cv2.BORDER_REPLICATE) * e + big * (1 - e))
     # his windows' yellow, for the church's doors
