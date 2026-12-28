@@ -149,3 +149,57 @@ E[2] = dict(
          *[('L7.end+1.0', w, dict(ly=1., pupil=0., knit=.6, mood=-.8, sweat=1.)) for w in ('red', 'blue')], ('L7.end+1.0', 'priest', dict(ly=.9, lx=-.6, mood=-.7, brow=1.3)),
          ('L8+.1', 'blue', dict(lx=.9, ly=-.1, turn=.35)), ('L8.end', 'red', dict(lx=.9, ly=-.2, turn=.5)), ('L9.end', 'red', dict(turn=0, lx=0, ly=1.)), ('L9.end', 'blue', dict(turn=0, lx=0, ly=1.)), ('L9.end', 'priest', dict(ly=1.))],
     caption='grandma took his hat. now something is knocking')
+
+
+# Day 3 (2026-12-28). Two comments become one film: "Like lebron" (under day 1) and "Grandma starts rapping at her funeral!" (under day 2). No player is drawn
+# or named beyond the comment itself: she has a basketball, her own lid as the board and the funeral wreath as the hoop. Every spoken line was already paid
+# for (voice/ep3 is joined out of older readings: the notes in docs/brain/headvoice.md), so she answers the knock with "Some of us are trying to SLEEP!".
+# The verse is Subway Maintenance's, confirmed words on proven times; `rap` is what the renderer needs of it, 'S59.6' is an anchor in the song's own seconds.
+PILE = (540, 1235, 1.03, 0)
+E[3] = dict(
+    song='subway-maintenance', swell=54.68, hit='L4.end+.32', tail=5.0, lead=1.05, hook='L1', hooks=('you said it.', 'so grandma does it.'), end=('what does grandma do?', 'the top comment', 'happens tomorrow'),
+    rap=dict(words=(54.7, 69.75), intro=3.0, quiet='L3.end+2.05'),
+    said=[('Like lebron', '0', 'L1-.06', 458, 74), ('Grandma starts rapping at her funeral! \U0001F525', '0', 'L1-.06', 648, 62), ('Like lebron', 'L1.end+.12', 'L2-.12', 372, 84), ('Grandma starts rapping at her funeral! \U0001F525', 'L4-.05', 'L4:words-.1', 372, 62)],
+    lines=[('red', "Who's there?", '[already read: tale, 12-24]', .30),
+           ('gran', 'Some of us are trying to SLEEP!', '[already read: dialogue, 12-25]', 1.95),
+           ('blue', 'Nope.', '[already read: blox, 12-23]', .30),
+           ('priest', "She can. That's the problem.", '[already read: test, 12-23]', 6.25),
+           ('priest', 'And now... a few words from her.', '[episode 1, cut before "grandsons"]', .32 + 15.70),
+           ('priest', 'Beautiful, boys.', '[already read: headvoice, 12-27]', 1.75),
+           ('red', "Don't let go!", '[already read: blox, 12-24]', .3)],
+    shots=[('0', [('0', PILE), ('L1-.06', (540, 1200, 1.10, 0))], dict(box=True)),
+           ('L1-.06', [('L1-.06', (540, 1130, 1.02, 0)), ('L1.end', (540, 1120, 1.14, 0)), ('L1.end+.5', (560, 1090, 1.20, 0)), ('L2-.1', (570, 1080, 1.26, 0))], dict(do='rise')),
+           ('L2-.1', [('L2-.1', (745, 1070, 1.84, 1.5)), ('L3-.1', (745, 1060, 1.98, 2.5))], dict(far=6)),
+           ('L3-.1', [('L3-.1', (860, 960, 1.66, 0)), ('L3.end+.2', (870, 950, 1.84, 0))], dict(nofig=True)),
+           ('L3.end+.2', [('L3.end+.2', (540, 1180, .98, 0)), ('L3.end+.95', (560, 1090, 1.04, 0))], dict(do='leap')),
+           ('L3.end+.95', [('L3.end+.95', (540, 1070, 1.20, 0)), ('L3.end+1.95', (540, 1060, 1.30, 0))], dict(do='pewfaces')),
+           ('L3.end+1.95', [('L3.end+1.95', (300, 900, 1.20, -2)), ('L3.end+3.1', (470, 850, 1.10, 1)), ('L3.end+4.2', (500, 840, 1.16, 1.5)), ('L3.end+4.7', (690, 860, 1.30, 0)), ('L3.end+6.15', (720, 900, 1.36, 0))], dict(do='flight')),
+           ('L4-.1', [('L4-.1', (860, 960, 1.60, 0)), ('L4:words-.12', (865, 950, 1.72, 0))], dict(nofig=True, do='words')),
+           ('L4:words-.12', [('L4:words-.12', (540, 1090, 1.24, 0)), ('L4.end+.32', (540, 1080, 1.36, 0))], dict(do='words')),
+           ('S54.68', [('S54.68', (540, 1060, 1.42, 0)), ('S57.0', (540, 1070, 1.58, 1.5))], dict(do='verse')),
+           ('S57.0', [('S57.0', (430, 1110, 1.30, -2)), ('S59.55', (440, 1100, 1.42, -3))], dict(do='platter')),
+           ('S59.55', [('S59.55', (540, 1180, .98, 0)), ('S61.85', (540, 1150, 1.10, 0))], dict(do='ontop')),
+           ('S61.85', [('S61.85', (540, 1090, 1.38, 0)), ('S64.42', (540, 1085, 1.54, -1.5))], dict(do='between')),
+           ('S64.42', [('S64.42', (540, 1010, 2.05, 2)), ('S65.95', (540, 1010, 2.25, -2))], dict(do='verse')),
+           ('S65.95', [('S65.95', (500, 980, 1.0, -1)), ('S67.88', (560, 960, 1.10, 1))], dict(do='surfing')),
+           ('S67.88', [('S67.88', (640, 1010, 1.10, 0)), ('S69.2', (700, 990, 1.16, 0)), ('S70.1', (760, 970, 1.30, 0))], dict(do='bonk')),
+           ('S70.1', [('S70.1', (670, 1040, 1.14, 0)), ('L5.end+.2', (680, 1040, 1.20, 0)), ('L5.end+.55', (540, 1215, .96, 0)), ('L6-.3', (560, 1215, .98, 0))], dict(real=True, box=True, shut=True, do='after')),
+           ('L6-.3', [('L6-.3', (540, 960, 1., 0)), ('end', (540, 960, 1., 0))], dict(do='hill', card=True))],
+    trip=[('0', .6, .01), ('L1-.06', .85, 1.0), ('L3.end+1.0', 1., 1.2)], room=[('0', dict(breath=.8, petals=.6), .1), ('S54.68', dict(breath=1., grow=.3), .4)], hold=[('L3.end+3.15', 'L3.end+4.15')],
+    gran=[('0', 'away', 90.)], back='end', steal='0', creak='0', creaked=3., knocks=['.22', '.50', '.78'], bounce=['L1.end+1.75'], card=-930, roll='L5.end+.40', bob=('S56.7', 'S69.3', 'red', 'blue', 'priest'),
+    fx=[('L1-.08', 'bang', .75), ('L1.end+.12', 'tap', .30), ('L1.end+.98', 'whoosh', .10), ('L3.end+.42', 'whoosh', .34), ('L3.end+1.0', 'gasp', .30), ('L3.end+1.1', 'whoosh', .22), ('L3.end+1.95', 'air', .26), ('L3.end+2.6', 'heart', .5), ('L3.end+3.45', 'heart', .5), ('L3.end+4.05', 'whoosh', .30), ('L3.end+4.7', 'slam', .85), ('L3.end+4.97', 'ball', .6), ('L3.end+5.65', 'ball', .3),
+        ('L4-.05', 'tap', .30), ('L4:words+.12', 'feedback', .05), ('S69.31', 'bonk', .38), ('L5.end+.42', 'squeak', .12), ('L5.end+1.0', 'squeak', .12)],
+    act=[*[('0', w, dict(lid=0., pupil=0., brow=1.2, knit=.6, mood=-.8, sweat=1., ly=1.)) for w in ('red', 'blue')], ('0', 'priest', dict(turn=-.5, lx=-.6, ly=.9, brow=1.3, mood=-.7, lid=0., pupil=.1)),
+         ('L0-.1', 'red', dict(tilt=5, dy=10)), ('L0+.3', 'blue', dict(lx=-.8, turn=-.4, ly=.3)),
+         *[('L1-.02', w, dict(dx=q, turn=-q / 110, lx=-q / 90, ly=.1, brow=1.4, pupil=0., mood=-.7, tilt=q / 12, dy=0)) for w, q in (('red', -78), ('blue', 78))], ('L1-.02', 'priest', dict(ly=.4, lx=-.8)),
+         ('L1.end+.2', 'red', dict(ly=-.7, lx=.5, brow=.9)), ('L1.end+.2', 'blue', dict(ly=-.7, lx=-.5, brow=.9)), ('L1.end+1.0', 'red', dict(ly=.2, lx=1.)), ('L1.end+1.0', 'blue', dict(ly=.2, lx=-.4)),
+         ('L2-.2', 'blue', dict(dx=0, tilt=-3, turn=-.4, lx=-.7, ly=.1, lid=.38, low=.2, brow=0., knit=.4, mood=-.4, pupil=.5, sweat=0.)), ('L2-.2', 'red', dict(dx=0, turn=.4, lx=.6)),
+         ('L3-.2', 'priest', dict(turn=-.4, lx=-.8, ly=.1, lid=.40, brow=.1, knit=.3, mood=-.2, tilt=-4)), ("L3:that's", 'priest', dict(lx=.0, turn=0., ly=.0, lid=.46)), ("L3:that's+.2", 'blue', dict(turn=.6, lx=1.)),
+         ('L3.end+.1', 'red', dict(dx=-78, turn=.7, ly=-.4, brow=1.3, pupil=.1, lid=0.)), ('L3.end+.1', 'blue', dict(dx=78, turn=-.7, lx=-.9, ly=-.4, brow=1.3, pupil=.1, lid=0., low=0.)), ('L3.end+.2', 'priest', dict(turn=-.6, lx=-.9, ly=-.5, lid=0., brow=1.3)), *[('L3.end+.5', w, dict(ly=-1.)) for w in ('red', 'blue')],
+         ('L4-.3', 'priest', dict(turn=-.2, lx=-.3, ly=0., lid=.36, brow=.4, knit=0., mood=.1, tilt=0)), ('L4-.3', 'red', dict(dx=-96, turn=.7, lx=1., ly=-.1, mood=-.3, knit=.2, pupil=.6)), ('L4-.3', 'blue', dict(dx=96, turn=-.7, lx=-1., ly=-.1, mood=-.3, knit=.2, pupil=.6)), ('L4.end-.1', 'priest', dict(turn=-.7, lx=-.9, tilt=-5, mood=.4)),
+         *[('S55.2', w, dict(brow=1.3, pupil=.2, mood=0., knit=0.)) for w in ('red', 'blue')], *[('S57.4', w, dict(brow=.9, pupil=.9, mood=.7, sweat=0.)) for w in ('red', 'blue')], ('S55.2', 'priest', dict(mood=.5, brow=.9)),
+         *[('S59.6', w, dict(ly=-.6, lid=.1, mood=.9)) for w in ('red', 'blue')], *[('S63.2', w, dict(ly=0., lx=0., turn=0., brow=1.3, pupil=.0, lid=0., mood=-.8, knit=.5, sweat=1.)) for w in ('red', 'blue')], *[('S63.95', w, dict(lid=1.)) for w in ('red', 'blue')], *[('S64.4', w, dict(lid=.1, pupil=.8, mood=.9, knit=0., sweat=0.)) for w in ('red', 'blue')], *[('S64.4', w, dict(lx=q, turn=q * .7)) for w, q in (('red', 1.), ('blue', -1.))],
+         ('S69.35', 'red', dict(turn=.8, lx=1., ly=-.2, brow=1.3, pupil=.1, lid=0., mood=-.5)), ('S69.35', 'blue', dict(turn=.8, lx=1., ly=-.2, brow=1.3, pupil=.1, lid=0., mood=-.5)),
+         *[('S70.0', w, dict(dx=0, turn=0., lx=0., ly=0., brow=.9, pupil=.6, mood=.5, sweat=1., knit=0.)) for w in ('red', 'blue')], ('S70.0', 'red', dict(gape=.5)), ('S70.0', 'blue', dict(gape=.4)), *[('L5+.1', w, dict(gape=0., lx=.9, turn=.4)) for w in ('red', 'blue')],
+         *[('L5.end+.45', w, dict(turn=0., lx=0., ly=1., brow=1.3, pupil=0., mood=-.6, knit=.5)) for w in ('red', 'blue')], *[('L5.end+.95', w, dict(turn=.7, lx=1., ly=.5)) for w in ('red', 'blue')]],
+    caption="tripping at grandma's funeral, part 3. she was only supposed to be in the picture")

@@ -176,12 +176,20 @@ def paint(s):
     t, cam, K0, K1 = s['t'], s['cam'], s['trip'], s['trip1']; Pm, Gm, Bm = wall(); lift = s['swell']; soft = s['soft']; far = s['far']
     # who is in it
     pf = look(cam, FIG)
+    def more(img, name, light, r_=1.):                                                       # what a scene of its own (encore.py) puts there
+        for d, f in s.get(name, ()): e = look(cam, d); f(e); img = lay(img, e.layer(), light, rim * r_, .5, cam[2])
+        return img
     if s.get('arms'):                                                                   # they are aeroplanes
         for x, c, q in ((345, RED, 1), (735, BLUE, -1)):
             w = q * (16 + 5 * sin(t * 2.2))
             for sx in (-1, 1): inn = sx == q; e = 1430 if inn else 1330 - sx * w * 5; sleeve(pf, (x + sx * 150, 1400), (x + sx * 235, (1400 + e) / 2 + 10), (x + sx * (205 if inn else 318), e), 92, c['coat'], c['skin'], .80, sx * 78 - w * .6, sx)
-    for n, (c, x, y) in dict(red=(RED, 345, 1150), blue=(dict(BLUE, hat='none') if s.get('bare') else BLUE, 735, 1158)).items(): player(pf, t, x, y, .88, c, s[n], s['say'][n], s['rings'], seed={'red': 1., 'blue': 2.3}[n], blink=not s['frozen'])
-    mic(pf, 540, 1392, t); F = pf.layer(); pp = look(cam, PORT); frame(pp, t, s['gran'], s['say'].get('gran', (0, 1.)), s['gone']); G = pp.layer()
+    for n, (c, x, y) in dict(red=(RED, 345, 1150), blue=(dict(BLUE, hat='none') if s.get('bare') else BLUE, 735, 1158)).items() if not s.get('nofig') else (): player(pf, t, x, y, .88, c, s[n], s['say'][n], s['rings'], seed={'red': 1., 'blue': 2.3}[n], blink=not s['frozen'])
+    if not (s.get('nofig') or s.get('nomic')): mic(pf, 540, 1392, t)
+    F = pf.layer(); pp = look(cam, PORT)
+    if not s.get('noport'):
+        with pp.at(s.get('tremble', 0.), 0): frame(pp, t, s['gran'], s['say'].get('gran', (0, 1.)), s['gone'])
+    elif not s.get('nofig'): pp.oval(GX, GY, 172, 214).fill('#FFF1D0', .16); pp.oval(GX, GY - 226, 8).both('#C08A35', INK, 4)       # where she hung
+    G = pp.layer()
     # how far gone each point is: the change arrives as a wave from the middle
     y, x = np.mgrid[0:H // 4, 0:W // 4].astype('f4') * 4; r = np.hypot(x - 540, (y - 900) * .8); q = s['wave']; w = np.clip((q * 1700 - r) / 420, 0, 1); w = w * w * (3 - 2 * w); K = K0 + (K1 - K0) * w; crest = (np.exp(-((q * 1700 - r - 160) / 120) ** 2) * (0 < q < 1) * abs(K1 - K0)).astype('f4'); K = big(K.astype('f4'))[..., None]; kk = lerp(K0, K1, ease(q))
     # the wall
@@ -195,12 +203,14 @@ def paint(s):
     beam = small(Bm, u, v) * (1.15 + .5 * lift + .5 * K) * (1 - .55 * s['dim']); img = img + beam * .46
     rim = (warm * (.42 + .25 * lift) * (1 - .6 * kk) + (bgr('#7CF0E0') * .5 + bgr('#FF9BD0') * .5) * .62 * kk) * (1 - .5 * s['dim'])
     img = lay(img, G, 1.02 + .06 * s['lamp'], warm * .30, .55, Z, far * .5 if s['focus'] != 'gran' else 0)
-    pl = look(cam, FLOW); flowers(pl, t, s['flowers']); Lb = np.clip(L * .55 + .52, 0, 1.25); img = lay(img, pl.layer(), Lb, rim * .7, .5, Z, far * .8)
+    pl = look(cam, FLOW); s.get('noflow') or flowers(pl, t, s['flowers']); Lb = np.clip(L * .55 + .52, 0, 1.25); img = lay(img, pl.layer(), Lb, rim * .7, .5, Z, far * .8)
     if s['priest']: pr = look(cam, PRI); player(pr, t, 948, 896, .68, PRIEST, s['pri'], s['say']['priest'], 0, seed=5, blink=not s['frozen']); img = lay(img, pr.layer(), Lb, rim * .7, .5, Z, far * .7)
     if far > .6 and s['focus'] != 'gran': img = img * .90
-    img = img + beam * .16; img = lay(img, F, np.clip(Lb + .08, 0, 1.2) * (1 - .5 * s['dim']), rim, .6, cam[2], soft, 1.)
+    img = more(img, 'behind', Lb, .7)
+    img = img + beam * .16; img = lay(img, F, np.clip(Lb + .08, 0, 1.2) * (1 - .5 * s['dim']), rim, .6, cam[2], soft, 1.); up = np.clip(Lb + .10, 0, 1.2); img = more(img, 'front', up); img = more(img, 'under', up)
     if s.get('box'):
-        bx = look(cam, 1.12); casket(bx, t, s['knock'], s['lift'], s['hatout']); img = lay(img, bx.layer(), np.clip(Lb + .10, 0, 1.2) * (1 - .25 * s['dim']), rim, .6, cam[2])
+        bx = look(cam, 1.12); bx.c.translate(s.get('roll', 0.), 0); casket(bx, t, s['knock'], s['lift'], s['hatout']); img = lay(img, bx.layer(), np.clip(Lb + .10, 0, 1.2) * (1 - .25 * s['dim']), rim, .6, cam[2])
+    img = more(img, 'over', up)
     if s['pews']: pw = look(cam, PEW); pews(pw, t); c, al = pw.layer(); q_ = blur(np.dstack([c, al]), 13); rr = big(np.clip(quarter(q_[..., 3]) - shift(quarter(q_[..., 3]), 0, 5), 0, 1)); img = img * (1 - q_[..., 3:]) + q_[..., :3] + rr[..., None] * rim * .5
     if s['flowers'].get('petals'):                                                         # petals going up past them, some near the lens
         mh = matrix(cam, FIG); hx, hy = mh[0] @ (345, 1130, 1), mh[1] @ (345, 1130, 1)          # `clear`: none of them crosses Red's face

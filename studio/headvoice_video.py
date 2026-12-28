@@ -12,7 +12,8 @@ import json, math, os, random, re, subprocess, sys, tempfile, time
 import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import knobs as KN
-from headvoice import episodes as EP, room as Q, sky as SKY
+from headvoice import episodes as EP, room as Q, sky as SKY, encore as EN
+import lyrics as LY
 from headvoice.art import *
 from tale_video import pcm, low, loud, SR, FPS
 
@@ -87,24 +88,54 @@ class Reading:
 
 class Film:
     def __init__(s, ep, song_dir, data=None):
-        s.ep, s.d = ep, data or EP.E[ep]; d = s.d; s.dir = song_dir; s.R = R = Reading(None if data else os.path.join(HERE, 'headvoice', 'voice', 'ep%d' % ep), d['lines']); s.L = R.lines; s.dur = round((s.L[-1]['b'] + .3 + d['tail']) * FPS) / FPS
+        s.ep, s.d = ep, data or EP.E[ep]; d = s.d; s.dir = song_dir; s.R = R = Reading(None if data else os.path.join(HERE, 'headvoice', 'voice', 'ep%d' % ep), d['lines'], d.get('lead', .12)); s.L = R.lines; s.dur = round((s.L[-1]['b'] + .3 + d['tail']) * FPS) / FPS
         with open(os.path.join(song_dir, 'song.json')) as f: s.song = json.load(f)
-        s.shots = [(s.at(a), [(s.at(x), np.array(c, 'f8')) for x, c in cams], o) for a, cams, o in d['shots']]; s.hold = [(s.at(a), s.at(b)) for a, b in d['hold']]; s.hit = s.at(d['hit']); s.t0 = max(0., d['swell'] - s.hit)
+        s.hit = s.at(d['hit']); s.shots = [(s.at(a), [(s.at(x), np.array(c, 'f8')) for x, c in cams], o) for a, cams, o in d['shots']]; s.hold = [(s.at(a), s.at(b)) for a, b in d['hold']]; s.t0 = max(0., d['swell'] - s.hit) if 'rap' not in d else d['rap']['intro']
+        s.rap = None
+        if 'rap' in d: s.verse()
         s.trip = [(s.at(a), v, n) for a, v, n in d['trip']]; s.room = [(s.at(a), v, n) for a, v, n in d['room']]; s.gran = [(s.at(a), g, n) for a, g, n in d['gran']]; s.tracks = {}
         for a, who, ch in d['act']:
             for key, v in ch.items(): s.tracks.setdefault((who, key), []).append((s.at(a), v))
         for v in s.tracks.values(): v.sort()
-        y = pcm(os.path.join(song_dir, 'master.ogg'), s.t0, s.dur + 1); n = SR // 100; e = np.sqrt((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1)); e = np.convolve(np.pad(e, (20, 20), 'edge'), np.hanning(41) / np.hanning(41).sum(), 'valid'); s.lev = np.clip(e / (np.percentile(e, 97) + 1e-6), 0, 1); s.caps = s.captions()
+        y = s.music(1)[:, 0] if s.rap else pcm(os.path.join(song_dir, 'master.ogg'), s.t0, s.dur + 1); n = SR // 100; e = np.sqrt((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1)); e = np.convolve(np.pad(e, (20, 20), 'edge'), np.hanning(41) / np.hanning(41).sum(), 'valid'); s.lev = np.clip(e / (np.percentile(e, 97) + 1e-6), 0, 1); s.caps = s.captions()
 
     def at(s, a):
         """'L9:just-.15' -> seconds."""
-        m = re.fullmatch(r'(?:(end)|L(\d+)(\.end|:[a-z\']+)?|(\d*\.?\d+))([+-]\d*\.?\d+)?', a)
+        m = re.fullmatch(r'(?:(end)|S(\d+\.?\d*)|L(\d+)(\.end|:[a-z\']+)?|(\d*\.?\d+))([+-]\d*\.?\d+)?', a)
         if not m: raise ValueError(a)
-        end, i, part, num, off = m.groups()
+        end, song, i, part, num, off = m.groups()
         if end: v = s.dur
+        elif song: v = s.hit + float(song) - s.d['swell']                                  # 'S59.6': that second of the song, after the drop
         elif num: v = float(num)
         else: l = s.L[int(i)]; v = l['a'] if not part else l['b'] if part == '.end' else next(x for w, x, _ in l['words'] if clean(w) == part[1:])
         return max(0., v + float(off or 0))
+
+    # ---- the verse she raps (`rap`) ---------------------------------------------------------------------------------
+    def verse(s):
+        """The confirmed words of the verse on their proven times, in handfuls, and her mouth on them."""
+        import sync_check
+        r = s.d['rap']; a, b = r['words']; W = LY.words(s.dir, a, b + .35); s.rap = [w for w in W if w[1] < b]
+        if not s.rap or not all(w[2] for w in s.rap) or not sync_check.window_ok(s.dir, a, b): sys.exit('the times of this verse are not proven')
+        y = pcm(os.path.join(s.dir, 'stems', 'Vocals.ogg'), 0, b + 2); n = SR // 100; q = np.sqrt((y[:len(y) // n * n].reshape(-1, n) ** 2).mean(1)); s.rapenv = np.clip(q / np.percentile(q[int(a * 100):int(b * 100)], 85), 0, 1.15); s.rapkeys = []
+        for w, z in zip(s.rap, [x[1] for x in s.rap[1:]] + [b + .1]): e = min(z, w[1] + .11 * len(w[0])); s.rapkeys += [(w[1] + (e - w[1]) * j / len(w[0]), w[1] + (e - w[1]) * (j + 1) / len(w[0]), c.lower()) for j, c in enumerate(w[0])]
+        s.rapcards = LY.cards(s.rap, b + .1, 4, 17)
+
+    def sung(s, T): return s.d['swell'] + T - s.hit
+
+    def rapmouth(s, T):
+        t = s.sung(T) + .02; O = W_ = n = 0
+        for dt in (-.03, 0, .03):
+            c = next((c for a, b, c in s.rapkeys if a <= t + dt < b), None)
+            if c and c.isalpha(): o, w = OPEN.get(c, (.34, 1.0)); O += o; W_ += w; n += 1
+        if not n: return 0., 1.
+        return min(1., O / 3 * clamp(1.8 * float(s.rapenv[min(int(t * 100), len(s.rapenv) - 1)]), .25, 1.15)), W_ / n
+
+    def music(s, ch):
+        """The song under this film: its own quiet beginning up to `quiet`, silence, and the verse from the drop on."""
+        n = int((s.dur + 1) * SR); q = int(s.at(s.d['rap']['quiet']) * SR); h = int(s.hit * SR); o = np.zeros((n, ch), 'f4'); m = os.path.join(s.dir, 'master.ogg'); r = lambda *a: pcm(m, *a, ch).reshape(-1, ch)
+        a = r(s.t0, q / SR + .1)[:q]; f = int(.5 * SR); a[-f:] *= np.linspace(1, 0, f)[:, None]; o[:len(a)] = a; b = r(s.d['swell'], s.dur - s.hit + .5); e = int(.004 * SR); b[:e] *= np.linspace(0, 1, e)[:, None]; o[h:h + len(b)] += b[:n - h]; return o
+
+    def levat(s, T): return float(s.lev[min(int(T * 100), len(s.lev) - 1)])
 
     def captions(s):
         o = []
@@ -116,6 +147,8 @@ class Film:
             G.append(cur)
             for i, g in enumerate(G): o.append(dict(who=l['who'], a=g[0][1] - .04, b=G[i + 1][0][1] - .04 if i + 1 < len(G) else l['b'] + .35, text=' '.join(x[0] for x in g), words=g))
         for x, y in zip(o, o[1:]): x['b'] = min(x['b'], y['a'])
+        s.big = [dict(a=s.hit + a - s.d['swell'] - .03, b=s.hit + b - s.d['swell'], words=[(re.sub(r'(?i)fuck', 'f***', w), s.hit + t - s.d['swell']) for w, t in ws]) for a, b, ws in s.rapcards] if s.rap else []
+        for x, y in zip(s.big, s.big[1:]): x['b'] = min(x['b'], y['a'])
         return o
 
     def world(s, T): return T - sum(max(0., min(T, b) - a) for a, b in s.hold)
@@ -129,6 +162,7 @@ class Film:
                 if T < a and a > 0: break
                 u = 1. if a <= 0 else ramp(T, a, a + (.26 if key in ('turn', 'tilt', 'dx', 'dy', 'plead', 'cup') else .16)); x = lerp(x, y, back(u, 1.4) if key in ('tilt', 'brow', 'dy', 'turn') else ease(u))
             o[key] = x
+        if s.rap and 'bob' in s.d and s.at(s.d['bob'][0]) <= T < s.at(s.d['bob'][1]) and who in s.d['bob'][2:]: b = (s.sung(T) - 54.12) * 1.5; o['dy'] = o.get('dy', 0) + 15 * (1 - ease((b % 1) / .8)); o['tilt'] = o.get('tilt', 0) + 4 * sin(pi * b)       # they cannot help it
         if who == 'red' and o.get('sweat'): o['dx'] = o.get('dx', 0) + 1.1 * o['sweat'] * sin(T * 27)            # he is shaking a little
         return o
 
@@ -138,7 +172,7 @@ class Film:
             if T >= x: u = ramp(T, x, y); c = p + (q - p) * (ease(u) if len(cams) > 2 else .5 * u + .5 * ease(u))
         c = c + np.array([5 * sin(t * .8), 4 * sin(t * 1.1 + 1), 0, .25 * sin(t * .6)]) * (0 if o.get('real') else 1); k0 = k1 = 0.; w = 1.
         for x, v, n in s.trip:
-            if T >= x: k0, k1, w = k1, v, ramp(T, x, x + n)
+            if T >= x: k0, k1, w = (k1 if x > 0 or not s.rap else v), v, ramp(T, x, x + n)
         fl = {}
         for x, v, n in s.room:
             for key, y in v.items():
@@ -153,13 +187,15 @@ class Film:
         say = {w_: s.R.mouth(w_, T) for w_ in ('red', 'blue', 'priest')}; say['gran'] = extra.get('say', (0., 1.)); P = {w_: s.pose(w_, T) for w_ in ('red', 'blue', 'priest')}; say.update({w_: (max(say[w_][0], P[w_]['gape']), lerp(say[w_][1], .95, P[w_]['gape'])) for w_ in P if P[w_].get('gape')}); talk = {w_: say[w_][0] for w_ in ('red', 'blue', 'priest')}
         for w_ in P: P[w_]['brow'] = P[w_].get('brow', 0) + .22 * talk[w_]; P[w_]['dy'] = P[w_].get('dy', 0) - 5 * talk[w_]
         if real: k0 = k1 = 0.; w = 1.; fl = {}; kk = 0.
-        return dict(t=t, cam=tuple(c), trip=k0, trip1=k1, wave=w, swell=0. if real else lev * (.35 + .65 * kk), soft=o.get('soft', 0) if o.get('focus') != 'gran' else max(o.get('soft', 0), 9 * dm), far=o.get('far', 0), focus=o.get('focus', 'pair'), red=P['red'], blue=P['blue'], pri=P['priest'],
-                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')) and not real or 'creak' in s.d and T >= s.at(s.d['creak']) + .95, lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, bare=st, arms=bool(o.get('arms')), **s.box(T, o), sky=bool(o.get('sky')), clear=bool(o.get('clear')), pews=bool(o.get('pews')))
+        return dict(t=t, cam=tuple(c), trip=k0, trip1=k1, wave=w, swell=0. if real else lev * (.35 + .65 * kk), soft=o.get('soft', 0) if o.get('focus') != 'gran' else max(o.get('soft', 0), 9 * dm), far=o.get('far', 0), nofig=bool(o.get('nofig')), focus=o.get('focus', 'pair'), red=P['red'], blue=P['blue'], pri=P['priest'],
+                    gran=g, say=say, rings=1., frozen=any(x <= T < y for x, y in s.hold), gone=bool(extra.get('gone')) and not real or 'creak' in s.d and T >= s.at(s.d['creak']) + .95, lean=0 if real else 1.25 * max(0, kk - .2) + .5 * inner * kk, lamp=dm, dim=dm, flowers=fl, priest=True, bare=st, arms=bool(o.get('arms')), **s.box(T, o), since=a, sky=bool(o.get('sky')), clear=bool(o.get('clear')), pews=bool(o.get('pews')))
 
     def box(s, T, o):
         """The casket: how much the lid jumps at each knock, how far it opens, how far his hat is out."""
         if not o.get('box'): return dict(box=False)
-        kn = max([math.exp(-(T - s.at(a)) * 11) * abs(math.cos((T - s.at(a)) * 26)) for a in s.d['knocks'] if T >= s.at(a)] + [0.]); c = T - s.at(s.d['creak']); return dict(box=True, knock=kn, lift=ease(ramp(c, 0, 1.1)), hatout=back(ramp(c, 1.0, 1.45)) if c > 1. else 0.)
+        kn = max([math.exp(-(T - s.at(a)) * 11) * abs(math.cos((T - s.at(a)) * 26)) for a in s.d['knocks'] if T >= s.at(a)] + [0.]); c = T - s.at(s.d['creak']) + s.d.get('creaked', 0)
+        if o.get('shut'): return dict(box=True, knock=0., lift=0., hatout=0.)
+        return dict(box=True, knock=kn, lift=ease(ramp(c, 0, 1.1)), hatout=back(ramp(c, 1.0, 1.45)) if c > 1. else 0.)
 
     def surf(s, p, T, st):
         """Grandma goes past on an aeroplane: once across the chapel, once close to us; or she waits there for them (hover)."""
@@ -184,7 +220,11 @@ class Film:
         return SKY.fly(T, T - s.shots[i][0], float(s.lev[min(int(T * 100), len(s.lev) - 1)]), [(-330, dict(Q.BLUE, hat='none'), blue, sb, .66), (-60, Q.RED, red, sr, .66), (235, dict(Q.GRAN, hat='elf'), {**PAINTED, **up, 'mood': 1., 'lid': .2, 'brow': .9, 'cheek': 1.}, sg, .72)], loop)
 
     def draw(s, T):
-        st = s.state(T); img = s.fly(T, st) if st['sky'] else Q.paint(st)
+        st = s.state(T); do = next(o for x, _c, o in reversed(s.shots) if x <= T + 1e-6).get('do')
+        if do and do != 'hill': EN.SCENES[do](s, T, st)
+        img = EN.hill(s, T, st) if do == 'hill' else s.fly(T, st) if st['sky'] else Q.paint(st)
+        if 'shade' in st: x = np.arange(W, dtype='f4')[None, :, None]; img = img * (1 - .42 * np.exp(-((x - st['shade']) / 260) ** 2))               # her shadow going over them
+        if st.get('shake'): img = cv2.warpAffine(img, np.float32([[1.03, 0, -16], [0, 1.03, -28 + st['shake']]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
         if s.d.get('surf') and not st['sky'] and st['trip1'] > 0:
             q = Pen(); s.surf(q, T, st); img = k.over(img, q.layer())
         p = Pen(); s.print(p, T); img = k.over(img, p.layer()); return (np.clip(img * k.paper(3, .020, .010), 0, 1) * 255).astype(np.uint8)
@@ -192,7 +232,7 @@ class Film:
     def print(s, p, T):
         """Everything written: the hook, the words by who says them, the last question, the song."""
         d = s.d; h = s.at(d['hook']); card = next((q for q in s.shots if q[2].get('card')), None)
-        if T < h - .1:
+        if T < h - .1 and not d.get('said'):
             q = 1 - ease(ramp(T, h - .35, h - .1)); a, b, c = d.get('hooks', EP.HOOK)
             for tx, y, z, col in ((a, 262, 92, CREAM), (b, 352, 92, CREAM), (c, 440, 74, '#FFD84A')): z = min(z, 940 / k.width(tx, WORDS, 1)); title(p, tx, 540, y, z, col, WORDS, 24, q)
         for c in s.caps:
@@ -200,6 +240,26 @@ class Film:
             z = min(84, 940 / k.width(c['text'], WORDS, 1)); u = ramp(T, c['a'], c['a'] + .12)
             if c['who'] == 'inner': s.inner(p, c, T); continue
             with p.at(540, 1500, 0, .88 + .12 * back(u)): title(p, c['text'], 0, 0, z, SAY[c['who']], WORDS, 25)
+        for tx, a, b, y, z in d.get('said', ()):                                              # what they wrote, as they wrote it
+            a, b = s.at(a), s.at(b)
+            if a <= T < b:
+                u = back(ramp(T, a, a + .22)) if a > 0 else 1.; u *= 1 - ease(ramp(T, b - .16, b)); fire = tx.endswith('\U0001F525'); tx = tx.rstrip('\U0001F525 '); R = k.wrap(tx, WORDS, z, 800); n = max(k.width(r, WORDS, z) for r in R); v = 1.16 * z
+                with p.at(540, y, (-1.6, 1.2)[len(tx) > 20], u):
+                    f = 74 if fire else 0; m = n + 84 + f; hh = v * len(R) + 40; box(p, -m / 2, -hh / 2, m, hh, CREAM, 30, 11); p.poly([(-m / 2 + 60, hh / 2 - 4), (-m / 2 + 52, hh / 2 + 38), (-m / 2 + 118, hh / 2 - 4)], False).both(CREAM, INK, 11); p.box(-m / 2 + 56, hh / 2 - 22, 66, 18).fill(CREAM)
+                    for i, r in enumerate(R): p.text(r, -f / 2, -hh / 2 + 20 + v * (i + .80), z, WORDS, INK)
+                    if fire:
+                        with p.at(m / 2 - 70, hh / 2 - 34, 3 * sin(T * 7), 1.): p.soft([(0, 0), (-32, -16), (-34, -50), (-14, -78), (-8, -58), (4, -104), (30, -60), (36, -28), (24, -6)]).both('#F0812E', INK, 7); p.soft([(2, -4), (-14, -18), (-8, -40), (4, -60), (18, -34), (16, -14)]).fill('#FFD84A')
+        if d.get('said') and T < s.at(d['said'][0][2]):
+            q = 1 - ease(ramp(T, s.at(d['said'][0][2]) - .16, s.at(d['said'][0][2])))
+            for tx, y, col in ((d['hooks'][0], 262, CREAM), (d['hooks'][1], 346, '#FFD84A')): title(p, tx, 540, y, min(84, 940 / k.width(tx, WORDS, 1)), col, WORDS, 24, q)
+        for c in s.big:                                                                     # the verse: the same letters, bigger, each word as she says it
+            if c['a'] <= T < c['b']:
+                tx = ' '.join(w for w, _ in c['words']); z = min(136, 960 / k.width(tx, WORDS, 1)); x = 540 - k.width(tx, WORDS, z) / 2
+                for w, t in c['words']:
+                    n = k.width(w, WORDS, z); u = ramp(T, t - .03, t + .10)
+                    if u > 0:
+                        with p.at(x + n / 2, 1500, 0, .72 + .28 * back(u, 2.4)): title(p, w, 0, 0, z, '#FFFFFF' if T < t + .22 else SAY['gran'], WORDS, 27)
+                    x += n + k.width(' ', WORDS, z)
         if card and T >= card[0] + .25:
             q = back(ramp(T, card[0] + .25, card[0] + .55)); a, b, c = d.get('end', EP.END)
             cy = d.get('card', 0)
@@ -227,6 +287,7 @@ class Film:
         for x, v, d in s.trip: K = K + (v - K) * np.clip((t - x) / max(d, .05), 0, 1)
         for a, _c, o in s.shots:
             if o.get('real'): b = next((q[0] for q in s.shots if q[0] > a), s.dur); K = K * (1 - np.interp(t, [a - .05, a, b - .05, b], [0, 1, 1, 0]))
+        if s.rap: return s.mixed(wav, n, t, rev)
         w = np.clip((K - .15) / .6, 0, 1)[:, None]; mus = far * np.sqrt(1 - w) + song * np.sqrt(w); base = loud(mus[:int(s.hit * SR)]); talk = np.zeros(n)
         for l in s.L: talk = np.maximum(talk, np.interp(t, [l['a'] - .22, l['a'] - .02, l['b'] + .02, l['b'] + .45], [0, 1, 1, 0]))
         lift = 1 - np.interp(t, [s.hit - .05, s.hit], [0, 1]); lv = -17.5 * lift + (1 - lift) * (-15.5 - (loud(mus[int(s.hit * SR):int((s.hit + 2.6) * SR)]) - base)); duck = np.where(lift > .5, 8.5, 13.5); g = lv - base - duck * talk
@@ -240,6 +301,17 @@ class Film:
         v = low(v[:n], 85, 2, 'high'); v = v * 10 ** ((-15.5 - loud(v)) / 20); y = mus + v + s.effects(n); y = y * 10 ** ((-14.3 - loud(y)) / 20); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .22 * np.tanh((np.abs(y) - .7) / .22)), y)
         import soundfile as sf
         sf.write(wav, y, SR); D = lambda a, b, x: round(loud(x[int(a * SR):int(b * SR)]), 1); return dict(all=round(loud(y), 1), peak=round(float(np.abs(y).max()), 2), under=[(l['who'], D(l['a'], l['b'] + .3, v) - D(l['a'], l['b'] + .3, mus)) for l in s.L], reveal=D(s.hit, s.hit + 2.6, mus))
+
+    def mixed(s, wav, n, t, rev):
+        """A film with a verse in it: before the drop the song's own beginning out of the chapel's loudspeaker, under the voices; from the drop on the song
+        as it is on the record, at one level to the end. The voices after it stand on top of it, nothing is taken away from under them."""
+        import soundfile as sf
+        song = s.music(2)[:n]; h = int(s.hit * SR); pre = np.zeros((n, 2), 'f4'); pre[:h] = song[:h]; m = low(low(pre.mean(1), 3400), 150, 2, 'high'); pre = m[:, None] * .75 + .5 * rev(m); pre[h:] = 0; e = int(.03 * SR); pre[h - e:h] *= np.linspace(1, 0, e)[:, None]; talk = np.zeros(n)
+        for l in s.L: talk = np.maximum(talk, np.interp(t, [l['a'] - .22, l['a'] - .02, l['b'] + .02, l['b'] + .45], [0, 1, 1, 0]))
+        q = int(s.at(s.d['rap']['quiet']) * SR); pre *= (10 ** ((-18.5 - loud(pre[:q]) - 6 * talk) / 20))[:, None]; rec = song.copy(); rec[:h] = 0; rec *= 10 ** ((-14.0 - loud(rec[h:])) / 20); v = np.zeros((n + 2 * SR, 2), 'f4')
+        for who, a, y in s.R.clips: i = int(a * SR); late = a > s.hit; y = y * 10 ** ((8. if late else 3.2) / 20); v[i:i + len(y)] += y[:, None] * .95; b = rev(np.pad(y, (0, SR)))[:len(v) - i]; v[i:i + len(b)] += b * (.30 if who == 'priest' else .12) * (0 if late else 1)
+        v = low(v[:n], 85, 2, 'high'); fx = s.effects(n); y = rec + pre + v + fx; y *= np.interp(t, [0, .02, s.dur - .3, s.dur], [0, 1, 1, 0])[:, None]; y = np.where(np.abs(y) > .8, np.sign(y) * (.8 + .17 * np.tanh((np.abs(y) - .8) / .17)), y); sf.write(wav, y, SR)
+        D = lambda a, b, x: round(loud(x[int(a * SR):int(b * SR)]), 1); return dict(all=round(loud(y), 1), before=D(0, s.hit, y), verse=D(s.hit, s.hit + 15, y), end=D(s.hit + 15, s.dur, y), peak=round(float(np.abs(y).max()), 2), over=[(l['who'], D(l['a'], l['b'] + .3, v) - D(l['a'], l['b'] + .3, rec + pre)) for l in s.L])
 
     def effects(s, n):
         """The flowers' breath, the hum when the room changes, a frame creaking as she turns."""
@@ -259,7 +331,20 @@ class Film:
             if q.get('sky'): x = X(z - a); e = np.interp(x, [0, .25, z - a - .06, z - a], [0, 1, 1, 0]); add(a, (np.sign(np.sin(2 * pi * np.cumsum(96 + 10 * np.sin(2 * pi * .35 * x)) / SR)) * .22 + band(N(x), 300, 2600) * .5) * e, .085)
         for a in s.d.get('knocks', ()):                                                          # knuckles on wood, from inside
             x = X(.5); add(s.at(a), (np.sin(2 * pi * (92 * x - 30 * x * x)) * np.exp(-x * 17) * 1.2 + band(N(x), 180, 900) * np.exp(-x * 42) * 1.5), .62)
-        if 'creak' in s.d:
+        for a, kind, g in s.d.get('fx', ()):                                                     # day 3's own noises
+            a = s.at(a)
+            if kind == 'bang': x = X(.9); add(a, np.sin(2 * pi * (70 * x - 20 * x * x)) * np.exp(-x * 9) * 1.1 + band(N(x), 200, 3000) * np.exp(-x * 22) * 1.3, g)
+            elif kind == 'ball': x = X(.32); add(a, np.sin(2 * pi * (118 * x + 26 * np.exp(-x * 40))) * np.exp(-x * 20) + band(N(x), 500, 2400) * np.exp(-x * 90) * .9 + .25 * np.sin(2 * pi * 880 * x) * np.exp(-x * 34), g)
+            elif kind == 'whoosh': x = X(.9); u = x / .9; add(a, band(N(x), 300, 4200) * np.sin(pi * u ** .7) ** 2.4, g)
+            elif kind == 'air': x = X(2.7); u = x / 2.7; add(a, (band(N(x), 160, 900) * .8 + .5 * np.sin(2 * pi * (58 * x))) * np.sin(pi * u) ** .8, g)
+            elif kind == 'heart': [add(a + d, np.sin(2 * pi * (54 * X(.4) - 22 * X(.4) ** 2)) * np.exp(-X(.4) * 12), g * z) for d, z in ((0, 1.), (.24, .7))]
+            elif kind == 'gasp': x = X(1.0); u = x / 1.0; e = np.minimum(1, u * 7) * (1 - u) ** 1.4; add(a, sum(band(N(x), f * .86, f * 1.16) * z for f, z in ((520, 1.), (980, .9), (2500, .55))) * e, g)
+            elif kind == 'slam': x = X(1.3); add(a, np.sin(2 * pi * (62 * x + 5 * np.exp(-x * 30))) * np.exp(-x * 6) * 1.2 + band(N(x), 150, 5200) * np.exp(-x * 13) + .22 * np.sign(np.sin(2 * pi * 173 * x)) * np.exp(-x * 9), g)
+            elif kind == 'tap': x = X(.35); add(a, np.sin(2 * pi * 140 * x) * np.exp(-x * 34) + band(N(x), 700, 3800) * np.exp(-x * 60) * .7, g)
+            elif kind == 'feedback': x = X(.42); add(a, np.sin(2 * pi * (1480 * x + 90 * x * x)) * np.sin(pi * x / .42) ** 1.5, g)
+            elif kind == 'bonk': x = X(.8); add(a, sum(np.sin(2 * pi * f * x) * np.exp(-x * d) * z for f, d, z in ((392, 7, .8), (1048, 10, .5), (1733, 14, .3))) + np.sin(2 * pi * (110 * x)) * np.exp(-x * 20), g)
+            elif kind == 'squeak': x = X(.5); f = 900 + 500 * np.sin(2 * pi * 3.2 * x); add(a, np.sin(2 * pi * np.cumsum(f) / SR) * np.sin(pi * x / .5) ** 1.5, g)
+        if 'creak' in s.d and 'creaked' not in s.d:
             x = X(1.15); f = 150 + 130 * x + 28 * np.sin(2 * pi * 2.3 * x); add(s.at(s.d['creak']), band(np.sign(np.sin(2 * pi * np.cumsum(f * (1 + .07 * N(x))) / SR)) * (np.sin(2 * pi * 23 * x) > -.3), 400, 3000) * np.sin(pi * x / 1.15) ** .6, .10); x = X(.2); add(s.at(s.d['creak']) + 1.0, np.sin(2 * pi * (300 * x + 900 * x * x)) * np.exp(-x * 16), .14)
         for a, name, d in s.gran:
             if name == 'away':
@@ -293,7 +378,7 @@ def main():
     p.stdin.close()
     if p.wait(): sys.exit('encode failed')
     os.remove(wav); os.rmdir(tmp)
-    with open(os.path.splitext(out)[0] + '.json', 'w') as f: json.dump(dict(KN.record(), plan=dict(t0=round(F.t0, 3), t1=round(F.t0 + F.dur, 3), dur=round(F.dur, 2), hit=round(F.hit, 2), levels=lv)), f)
+    with open(os.path.splitext(out)[0] + '.json', 'w') as f: json.dump(dict(KN.record(), plan=dict(t0=round(F.t0, 3), t1=round(F.t0 + F.dur, 3), dur=round(F.dur, 2), hit=round(F.hit, 2), levels=lv, **(dict(verse=[F.d['swell'], round(F.sung(F.dur), 2)]) if F.rap else {}))), f)
     print('done', out, '%.1f s of film in %.0f s' % (F.dur, time.time() - b0))
 
 

@@ -16,6 +16,14 @@ moment on the drop (here the flight, `sky.py`), and a cliffhanger in the real ro
 Kit: `sky=True` shots, `arms=True`, `box=True` (the casket: `knocks`, `creak`), `steal`, `surf`. Two lines added to a finished reading can be read alone
 (a spare episode number holding just those lines) and joined, so the day's voice budget is not spent twice.
 
+**Day 3 (2026-12-28, `encore.py`, song Subway Maintenance):** two real comments, "Like lebron" and "Grandma starts rapping at her funeral!". She comes out of
+the casket, dunks through the wreath (her lid is the board) and raps the verse at 54.7 to 69.75 s; her portrait falls on the priest; the casket rolls off
+downhill towards a wedding. No player is drawn or named beyond the comment. Kit: a shot's `do=` names a scene of `encore.py`; `rap=` (the confirmed words, the
+quiet beginning, when it goes silent), `S59.6` is an anchor in the song's own seconds, `said=` are the comment cards, `fx=` the noises. From the drop on the song is as
+on the record, never ducked. `granny()` is all of her, `mourner()`/`crowd()` the pews from the front.
+**Voices for nothing:** voice/ep3 is joined out of lines already paid for (ep 1 cut before "grandsons", and the `voice-cache` branch: every read there names its
+voice; the four voices of this series are LAWRENCE, WARREN, SAWYER, SORREL in cast.py). Look there before buying a line.
+
 ## Day 2 (under an hour)
 1. Read the comments of the last film. Take the most liked one that finishes "Grandma was ..." and is kind enough to grandma; never invent one, no user name. If nothing fits, wait a day.
 2. Look at it first, without voices, in two minutes: `python studio/headvoice_video.py studio/songs/wont-be-the-same-again 1 /tmp/s.jpg --frames auto --aloud "the comment's words" --gran proud`. Choose what grandma does by what is funniest against the words.

@@ -25,8 +25,8 @@ def test_words(name, d):
 
 @pytest.mark.parametrize('name,d', ALL)
 def test_the_plot_holds_together(V, name, d):
-    F = film(V, name, d); starts = [s[0] for s in F.shots]; assert 12 <= F.dur <= 42 and starts[0] == 0 and starts == sorted(starts) and F.t0 >= 0 and F.shots[-1][2].get('card') and F.dur - starts[-1] > 2.5
-    assert abs(F.t0 + F.hit - d['swell']) < .01 and all(g in V.GRAN for _a, g, _n in F.gran) and all(a['b'] <= b['a'] + 1e-6 for a, b in zip(F.caps, F.caps[1:]))
+    F = film(V, name, d); starts = [s[0] for s in F.shots]; assert 12 <= F.dur <= 45 and starts[0] == 0 and starts == sorted(starts) and F.t0 >= 0 and F.shots[-1][2].get('card') and F.dur - starts[-1] > 2.5
+    assert (F.rap or abs(F.t0 + F.hit - d['swell']) < .01) and all(g in V.GRAN for _a, g, _n in F.gran) and all(a['b'] <= b['a'] + 1e-6 for a, b in zip(F.caps, F.caps[1:]))
     said = ' '.join(c['text'] for c in F.caps); assert said == ' '.join(l[1] for l in d['lines'])
 
 
@@ -44,6 +44,11 @@ def test_the_last_what_is_held_open(V):
 def test_it_draws(V, name, d):
     F = film(V, name, d)
     for t in (0, F.hit + .6, F.dur - .2): a = F.draw(t); assert a.shape == (1920, 1080, 3) and a.std() > 25
+
+
+def test_she_raps_only_confirmed_words_on_proven_times(V):
+    F = film(V, 'ep3', EP.E[3]); a, b = F.d['rap']['words']; assert len(F.rap) > 40 and all(a <= w[1] < b and w[2] for w in F.rap) and abs(F.at('S54.68') - F.hit) < 1e-6 and not any('fuck' in w.lower() for c in F.big for w, _t in c['words'])
+    assert F.rapmouth(F.at('S59.95'))[0] > .2 and all(x['b'] <= y['a'] + 1e-6 for x, y in zip(F.big, F.big[1:]))
 
 
 def test_registered_and_paused():

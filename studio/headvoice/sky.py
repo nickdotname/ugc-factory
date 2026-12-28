@@ -30,12 +30,17 @@ def plane(p, T, riders, z=1.0, long=1.0):
     p.soft([(262 * L, 206), (330 * L, 226), (352 * L, 258), (270 * L, 252)]); p.both('#8FD6FF', INK, 8); solid(p, [(-60, 290), (140, 290), (10, 420), (-190, 420)], '#F6B63C', 11); x = 372 * L; p.oval(x, 262, 15, 15).both('#E8485A', INK, 7); p.oval(x + 12, 262, 8, 92 * abs(sin(T * 47)) + 8).fill('#FFFFFF', .55)
 
 
-def fly(T, u0, lev, riders, loop, roll=0.):
-    """T: seconds; u0: seconds since they left; lev: how loud the song is 0..1; loop: 0..1 through the loop."""
+def evening(T, lev):
+    """The sky by itself: rings out of the sun."""
     y, x = np.mgrid[0:H // 4, 0:W // 4].astype('f4') * 4; v = y / H; hue = .5 + .5 * sin(T * .35); img = np.zeros((H // 4, W // 4, 3), 'f4')
     stops = [(0., '#3A2A7A'), (.30, '#A8479A'), (.52, '#F2836B'), (.72, '#FFCF7A'), (1., '#FFE6AE')]; c = np.stack([np.interp(v, [q for q, _ in stops], [bgr(h)[i] for _, h in stops]) for i in range(3)], -1).astype('f4')
     sx, sy = 700, 800; d = np.hypot(x - sx, y - sy); d = d + 22 * np.sin(x / 130 + T) + 20 * np.sin(y / 150 - T * .8); q = d / 120 - T * .42; i = np.floor(q).astype('i4'); f = q - i; C = np.array([bgr(h) for h in RINGS[2]], 'f4'); e = np.clip((f - .5) * 10 + .5, 0, 1)[..., None]; rg = C[i % 4] * (1 - e) + C[(i + 1) % 4] * e; m = np.clip(1.15 - d / 1050, 0, 1)[..., None] * (.55 + .25 * lev); img = c * (1 - m) + rg * m
-    sun = np.clip((150 + 16 * lev - np.hypot(x - sx, y - sy)) / 6, 0, 1)[..., None]; img = img * (1 - sun) + bgr('#FFF6CF') * sun; img = img + np.exp(-(np.hypot(x - sx, y - sy) / 420) ** 2)[..., None] * bgr('#FFC36B') * (.25 + .3 * lev); img = big(img)
+    sun = np.clip((150 + 16 * lev - np.hypot(x - sx, y - sy)) / 6, 0, 1)[..., None]; img = img * (1 - sun) + bgr('#FFF6CF') * sun; img = img + np.exp(-(np.hypot(x - sx, y - sy) / 420) ** 2)[..., None] * bgr('#FFC36B') * (.25 + .3 * lev); img = big(img); return img
+
+
+def fly(T, u0, lev, riders, loop, roll=0.):
+    """T: seconds; u0: seconds since they left; lev: how loud the song is 0..1; loop: 0..1 through the loop."""
+    img = evening(T, lev)
     p = Pen()
     with p.at(540, 1560 + 60 * min(1, u0 / 2), 0, 1):                                            # the ground, going away
         F = ['#5E9C6B', '#83B56A', '#C9B45C', '#4F8A74', '#A3C06F']; g = -(T * 210) % 270
