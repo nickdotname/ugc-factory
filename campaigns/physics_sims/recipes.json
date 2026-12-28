@@ -10730,6 +10730,42 @@
    },
    "lyrics_proven": false,
    "clip": "hook_44.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "prologue",
+   "file": "prologue_s03_smash_548361.mp4",
+   "song": "prologue",
+   "section": "s03",
+   "style": "smash",
+   "seed": 548361,
+   "window": [
+    69.4,
+    85.95
+   ],
+   "plan": {
+    "t0": 69.4,
+    "land": 12.97,
+    "floors": 30,
+    "gravity_px": 5200.0,
+    "trial": true
+   },
+   "knobs": {
+    "palette": "ember",
+    "hits": "both",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "orange dark",
+   "print": "eNq1VUuO2zAMle0cQJTd+a1MZdIC3UnOols7OUGa9gAzTQ/QRbMv0M+6QIA5Q2/SK/Q0fdQnTjKYAmlRgyAoUZTeE0VaF5qy6ELROFSqUN20w+dZ7EMXlZqzwPZGc8VcERcyhNyb4Co0Zvj6jklnF//4zhRdEs6icXTV+sZt5s7XrVYKSOzlFucGG1HEhO8UoX4avH5ahFc38gqBKoUc8ILtDAUbpyfKLroKhUl3tfBYAHtiVzP78NkOtxYrZVlNDjcQN6x43ck+ideLzAv3VrOIOQP8Wbz0freQFGCmBD7TjHZNq5q4lgwK8pvXrqHeEE1omNmfuw68chTFKNmzssuFzINLW+rFq6/rQbeBo+QL4XQWftIUcgzBcB9Lj3hR/MBNkZGDXNCwHSjUFnTYJLn3JDmiINdvfV4J/fApghwXsxwtABYuIFFKvFffrDgE4cEyReOHqwj3FuSf8lWmfLXy9nS68PDYuBrLDbqP3lhEF6mICDAa+2vnAQP7QPvGeqCKl1nS0lPMF4RRX22sL5Xr67/mi/b54oMsHElNwzS4aiEyvNzi4fXTtPLjXcoXJof5dJjbgSVf8HY+5Qv3xpfv2eR3aMZ3eJQvgC8KeULFab4OyjA0upN+OPLK8xR0mUBCY2hNrGuy6Hs1D4Y3U+ZGKh2u7mZna4aBZsiGtx9ESz+UHWBrS2lzHw0VYEx8tPXELWfDejYsb90xWv0H8H/PK9ZySRlhLAEdwMchB8rJZZNLCGYXx0ZnQe1Zv27conbQOM1frDbPV5tZ/64NzcrQ2sY+H34Q11+Y9jjpTU+Pwf8GVaKEpw==",
+   "playing": {
+    "vocals": 0.59,
+    "drums": 0.62,
+    "bass": 0.71,
+    "other": 0.35
+   },
+   "lyrics_proven": false,
+   "clip": "hook_46.mp4"
   }
  ],
  "odds": {
