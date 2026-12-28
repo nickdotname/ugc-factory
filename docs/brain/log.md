@@ -1,6 +1,7 @@
 # Log
 
 Back to [[README]]. Newest first; one line per change worth remembering.
+- 2026-12-28 (Dylan: "I feel liek this high def fix we tried to do hasnt worked still", about Gary too): Instagram starts a reel at 720p and adds 1080p to most, on every page, through Buffer or not; what decides is its own ([[traps]]). Gary is drawn cleaner from the next episode: smooth edges, no pixel noise in the clay and the makeup (`clay.html`); his sound goes out at 128k, and an episode is drawn in six parts, not four.
 - 2026-12-27 (night): race2 (pi, primes) off on algorithm.races, three queued ones taken back; 11 -> 10 a day. How a hit grows there: about 100 views at 25 minutes, 2-4K at 1-2 hours, then the jump at 3-6 hours: never judge one before 6 hours.
 - 2026-12-27 (night): Dylan saw the brick wall, the moth maze and the ring toy ("Yea these are good"): remade live on retro.vibes.arcade in insides' place; toys waits for its second toy. Frog Game level 2 booked.
 - 2026-12-27 (evening, Dylan: "old games in a modern restyling", "different toys that people remember", and then a maze chase with a character of our own): **`remade`** (retro.vibes.arcade: `wayin`, blocks behind three walls and one ball; `moth`, a moth that eats the lamps of a maze) and **`toys`** (nostalgia.hub.vhs: the water ring toy, one ring left), both **paused** until he has seen the samples; a ray tracer of our own instead of Blender. [[reviews/2026-12-27-remade]], [[styles]]
