@@ -289,6 +289,22 @@
     "pine",
     "plum"
    ]
+  },
+  "pens": {
+   "start": [
+    "ID",
+    "MI",
+    "LA",
+    "MD",
+    "WV",
+    "FL",
+    "MA",
+    "KY"
+   ],
+   "ink": [
+    "plum",
+    "rose"
+   ]
   }
  },
  "nightly": [
@@ -2636,6 +2652,74 @@
    },
    "lyrics_proven": false,
    "clip": "hook_04.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "hair_of_the_dog",
+   "file": "hair-of-the-dog_s03_pens_659372.mp4",
+   "song": "hair-of-the-dog",
+   "section": "s03",
+   "style": "pens",
+   "seed": 659372,
+   "window": [
+    47.62,
+    67.11
+   ],
+   "plan": {
+    "t0": 96.692,
+    "drop": 106.833,
+    "t1": 110.213
+   },
+   "knobs": {
+    "start": "FL",
+    "ink": "plum",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrFVMuO0zAUVfMFtc0P2A4fkBsXwbJx0hmWM9MpSLABtYhhiSgwI7FB4tHOdniUDyhMxX4EfAB8Fuc6SZMCAglGQrqKbMf3+px7jt3VUVd0OHTrKyIMjHPeu/2x80Whk7BopMZ+jk74ypASNSHColGalE6kSC2RpdE2ZSrbldhAeW94W+k01nUFQbJKbGBEDYxQX+BcI8UGwtaGdeifphsr1Zh55W4CXvuFLjEAs64OotQGsp2uteScsJhGaySpj3kaQILF9KkqjxA6AmWRRBXCdZd+ja0aB15K6Na6biFvtGhyRd1kgSbXPTfFAJiH46LUKwcvG3M6N41zfYaeMx3D1CQRU9bW8tH16ZqsqA7i+kipf0k0wfcbbPrSVgPPKH+r5QEja15SbCj1h+AGJpJ8TGnMPbcxPEOkqC+pN/JDN5kUk8kAf9lXRplgG5PGSPE7Ep0XBllsLWFjcDGJhFIslrGVIVGW1zvEfkYRhMXX75T6Rt3YNZbTkpK1dgysxav16x+CXJEPiztQDXhgNhgP7MALp5ACNZMGIhjjEvkQxZZmdkyTclzP0CXPTaDMUoZEG/pmgZOVCmXRQx2QgzUS2QNBpvJG/51ev4nyflXvRm2hxtjrnSoOgBVrZG3ga/E+YADvMWwoWz4XsAEWhz2/54KrFW5Nhp2VCpGojfejqc6VV1da3CxI5jNbm7YqLqo3JLC7kC+Opq8H071dqS+mo8Xp8eJ0Nbv76vAxFVe/PXnxdT57//bo4X2pL28vP95bfpp/fjAIYqmTG6MpvN4PdUyUBB/+R17hbazfH+VmB+PnxcRDtTgdvVwdv/uwmh08O3xEPfB6czafnZW8rlxfftnkdfPaNG/zkufF6ztsrcwh",
+   "playing": {
+    "vocals": 0.87,
+    "drums": 0.9,
+    "bass": 0.89,
+    "other": 0.17
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
+  },
+  {
+   "date": "2026-12-28",
+   "creative": "full_ride",
+   "file": "full-ride_s04_pens_792531.mp4",
+   "song": "full-ride",
+   "section": "s04",
+   "style": "pens",
+   "seed": 792531,
+   "window": [
+    73.1,
+    95.63
+   ],
+   "plan": {
+    "t0": 62.726,
+    "drop": 71.899,
+    "t1": 74.956
+   },
+   "knobs": {
+    "start": "MD",
+    "ink": "plum",
+    "cut": "full"
+   },
+   "chosen": "learned",
+   "colour": "purple dark",
+   "print": "eNrFVMtuEzEUVfIFGbs/4EcktuPxZM88UhBsSCbQLe2kSgUrUIoQ69L0sSx9ih1tgQ8AtWLf3+Jc25OmUsUCISFZI499fe855x67E7U6UbsjaESi5Sc0j5m0aV6k4zrNR6WM3brk7rvUxLc7jNEpyQVG3BYx81v0a2iF5mkvG2qRaDouWbW+YjKOsxH9cmGtUKoThdIR5khIv+7rB0N+dvsLwNHC7mLkfKshQuM2kubS2jy3I/AqSxHOOhaLYV6NIA52mV+PnAiOFxO95eGAV6ukCcgO1xQtOl6ySF0MHQHxarAUlJEMfEEf8U4NlVc20ql5SBlQxSSKSkRt/xVGmbgVfpHqFpin1ooCR0pOvArwssXouTtFvFDFlOlcnEjxRl7qkYkbXhqomOeFUdcECckBW6T96q2mLaik9MdPqclUQ60rEiD0qFgUt4N6oCl9Ie+HVicICKuQmN4YNJQC5mrcR4sDMDQavFy70XQ0SNqyqux4XBajkkyFLWWlUYQ/1wTDZ+v2SRnvn6ZEnnHHixEXpUzRq6Z9U/ahs1B6uKbzTPmcxnDfXzjQGOBnMqZsiJSGeYXRSuHDJEfmucFy2Fs0F0Sn1GtlkUrGd416d4AXuI9rSz5EOcMlUDkRoHAkAYzokwhKSyrN4AewIOKFJuWBLdGwE3TI+y8oQ8wwN4XTRyHG+gAccRlgvNBKCkh0uKGJJjp0Z1kgQt7joWvhFrT+wOUur+DDxft1z6XmmlojXUWUTuiJAHjwygcc8MAORHC/gMTQVkqXhQQBHUWRjcldBnYPGLxO967/3WAKDiyqEp7xK+T5xrTCOYTmuvvjw/SwXB8O0Lju1uud3a/XeyeT88l28qi6mZ0dXc9OT95vvmHmwcrV54uTy/3jg2X/9B0+ma5VPfOy7XPG/mr/R16LT6jW5xv1tBhlGd6B7vTVzunx1d63jYPJpnlc3WyfXf6afd+dvVsFrwl47fzcP/pCvODYi6dbdd0zz+a8oBX/J7x+A9yj2pU=",
+   "playing": {
+    "vocals": 0.7,
+    "drums": 0.74,
+    "bass": 0.68,
+    "other": 0.61
+   },
+   "lyrics_proven": true,
+   "clip": "hook_03.mp4"
   }
  ],
  "offers": {
@@ -2924,6 +3008,22 @@
     "paper",
     "pine",
     "plum"
+   ]
+  },
+  "pens": {
+   "start": [
+    "ID",
+    "MI",
+    "LA",
+    "MD",
+    "WV",
+    "FL",
+    "MA",
+    "KY"
+   ],
+   "ink": [
+    "plum",
+    "rose"
    ]
   }
  },
