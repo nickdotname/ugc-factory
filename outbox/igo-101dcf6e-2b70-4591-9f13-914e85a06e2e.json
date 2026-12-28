@@ -1,0 +1,20 @@
+{
+  "attempts": 0,
+  "audio_id": null,
+  "audio_name": "Full Ride \u2013 Close Quarters",
+  "audio_volume": null,
+  "caption": "the messier the room, the more the plan shows\n\ud83c\udfa7 Full Ride \u2013 @close__quarters #algorithms #computerscience #robotvacuum #coding #simulation",
+  "channel_id": "17841454673847359",
+  "cover_at_ms": 4000,
+  "created_at": "2026-12-28T09:03:17.006634+00:00",
+  "first_comment": "this one is set to Full Ride by @close__quarters, off EDUCATION",
+  "id": "igo-101dcf6e-2b70-4591-9f13-914e85a06e2e",
+  "scheduled_for": "2026-12-29T15:44:00-05:00",
+  "share_to_feed": true,
+  "status": "queued",
+  "trial": true,
+  "trial_graduation": "SS_PERFORMANCE",
+  "trial_optional": true,
+  "video_url": "https://factory.nickbenak.com/v/render-algo_races-2026-12-26/89985d67-75ac-46a1-8813-c79f21493cc7.mp4",
+  "video_volume": null
+}
