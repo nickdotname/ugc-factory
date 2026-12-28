@@ -25,7 +25,7 @@ jobs:
           fi
           mkdir -p out; S=studio/songs/evil-close-quarters; V="--voices studio/show/voice/day6 --n 312"
           if [ "${{ matrix.what }}" = newpart ]; then
-            time python studio/show_video.py $S 6 "$PWD/out/part2.mp4" $V --part 2
+            time python studio/show_video.py $S 6 "$PWD/out/part2.mp4" $V --part 2; ffmpeg -v error -y -i out/part2.mp4 -t 8 -c:v libx264 -crf 20 -an out/p.mp4; rm out/part2.mp4
           else
             time python studio/show_video.py $S 6 "$PWD/out/x.mp4" $V --frames 3,8,20,33,45,60 --sheet "$PWD/out/${{ matrix.what }}.png"
             find /tmp -name '*.png' -path '*snaps*' -exec cp {} out/ \; 2>/dev/null || true
